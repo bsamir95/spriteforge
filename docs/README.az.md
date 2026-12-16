@@ -1,0 +1,36 @@
+![Spriteforge · Lokal 2D resurs studiyası](images/banner.png)
+
+[English](../README.md)
+
+Spriteforge lokal 2D resurs studiyasıdır. Brauzerdə resurs yaradın, qatları redaktə edin, animasiya hazırlayın və oyun üçün ixrac edin. Eyni mühərrik CLI, JavaScript SDK, REST və MCP ilə işləyir.
+
+## Quraşdırma
+
+Node.js 24 və ya yeni versiya tələb olunur. Layihənin qovluğunda işlədin.
+
+```sh
+npm ci
+npm start
+```
+
+[127.0.0.1:4173](http://127.0.0.1:4173) ünvanını açın. **Settings → General → Interface language** bölməsindən Azərbaycanca, English və ya Русский seçin. Standart dil ingiliscədir. **Kömək** düyməsində redaktora, animasiyaya, generatora və alət reyestrinə aparan təlimat var.
+
+Eyni əmrlər Windows, macOS və Linux üçün nəzərdə tutulub. Port tutulubsa, PowerShell-də `$env:PORT=0`, Bash və Zsh-də `export PORT=0` yazıb serveri yenidən başladın. Terminalda göstərilən ünvanı açın. Bu versiya lokal Node.js serveri tələb edir.
+
+Mənbə kodundan başladıqda layihələr `data/studio.sqlite` faylında saxlanır. npm arxivindən quraşdırılmış versiya istifadəçinin ev qovluğunda `.spriteforge/studio.sqlite` faylından istifadə edir. Tarixçəni köçürmək üçün bütün yazan prosesləri dayandırın, bazanın yerləşdiyi qovluğu kopyalayın və `SPRITEFORGE_DB` dəyişənini yeni faylın tam yoluna yönəldin.
+
+## İlk resurs
+
+1. **Yarat → Müqayisə et** seçin. Eyni obyekt və toxum üçün altı üsluba baxın.
+2. Variantı seçib **Yarat** düyməsi ilə redaktə edilə bilən resurs saxlayın.
+3. **Studiya** bölməsində qatları redaktə edin və **Xüsusiyyətlər** panelindən keyfiyyəti yoxlayın.
+4. **İxrac** bölməsində PNG, SVG, animasiya, atlas və ya oyun mühərriki paketi seçin.
+
+![Eyni kottecin altı fərqli üslubda müqayisəsi](images/compare.png)
+
+```sh
+node cli.js make cottage --style watercolor --seed 59 --size 256 --out cottage.png
+node cli.js make oak,pine,tower --style cartoon --out woodland.zip
+```
+
+Ətraflı CLI, SDK və MCP nümunələri üçün [ingiliscə README](../README.md#use-in-a-build-pipeline), provayderlər üçün isə [quraşdırma bələdçisi](PROVIDERS.md) mövcuddur. [Qalan işlər](ROADMAP.md) və [MIT lisenziyası](../LICENSE) repozitoriyadadır.

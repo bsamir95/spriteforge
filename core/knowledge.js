@@ -1,0 +1,75 @@
+import { register, label } from './registry.js'
+const entries = [
+  [
+    'Pixel clusters',
+    ['Nature', 'Props'],
+    'Keep a clear silhouette at 1×. Work in connected clusters.',
+    'Limit isolated dots to intentional highlights. Check transparency on dark and light grounds.',
+    'draw.stroke',
+    'oak',
+    'Check that clusters read at native resolution.',
+  ],
+  [
+    'Color and materials',
+    ['Terrain', 'Architecture'],
+    'Separate light, middle and shadow values.',
+    'Keep wood grain directional and mortar darker than brick. Match the lighting direction.',
+    'palette.extract',
+    'well',
+    'Inspect adjacent ranges and compare with the project palette.',
+  ],
+  [
+    'Animation',
+    ['Effects', 'Nature'],
+    'Choose one moving region and leave the anchor fixed.',
+    'Use cyclic offsets and compare both sides of the loop.',
+    'animation.create_loop',
+    'campfire',
+    'Review motion at target speed. Check for base drift and empty frames.',
+  ],
+  [
+    'Terrain',
+    ['Terrain'],
+    'Test inside corners as well as straight transitions.',
+    'Use the runtime lookup table with the exported atlas.',
+    'autotile.build_blob47',
+    '010/111/010',
+    'Check all 256 masks, isolated paths, holes and shared edges.',
+  ],
+  [
+    'Delivery',
+    ['all'],
+    'Preserve source bounds and normalized anchors.',
+    'Export original frame names, tags and durations.',
+    'spritesheet.build',
+    'campfire',
+    'Round-trip the packed regions and inspect extruded borders.',
+  ],
+]
+export const guides = entries.map(([title, types, purpose, rules, tool, example, criteria]) => ({
+  title,
+  types,
+  purpose,
+  rules,
+  tool,
+  example,
+  criteria,
+  workflow: [
+    'style.get',
+    'workspace.inspect',
+    tool,
+    'render.preview',
+    'quality.validate_asset',
+    'visual review',
+  ],
+}))
+register(
+  'knowledge.list',
+  'Read only matching local art guides, or list them all.',
+  { category: label.optional() },
+  {},
+  (_, o) => ({
+    guides: guides.filter((g) => !o.category || g.types.includes('all') || g.types.includes(o.category)),
+  }),
+  'read',
+)

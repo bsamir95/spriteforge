@@ -1,0 +1,387 @@
+.tracks {
+  overflow: auto;
+  max-height: 118px;
+  background: var(--field);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.trackRow {
+  display: flex;
+  min-width: max-content;
+  height: 24px;
+}
+.trackRow.selected {
+  background: var(--tint);
+}
+.trackRow button {
+  border-radius: 0;
+  padding: 2px 5px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--muted);
+  min-width: 27px;
+  width: 27px;
+}
+.trackRow button:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--panel);
+  width: 118px;
+  justify-content: start;
+}
+.trackRow.selected button:first-child {
+  color: var(--accent);
+  background: var(--tint);
+}
+.trackRow button.now {
+  color: var(--accent);
+  background: var(--tint);
+}
+.trackRow.selected button.now {
+  background: var(--solid);
+  color: #211932;
+}
+#dock > .row {
+  overflow: auto;
+  scrollbar-width: none;
+}
+@media (max-width: 980px) {
+  #dock .row {
+    gap: 3px;
+  }
+  #dock .row > strong {
+    display: none;
+  }
+}
+@media (max-width: 550px) {
+  #options {
+    overflow: auto;
+    scrollbar-width: none;
+  }
+}
+dialog.forge {
+  width: min(880px, 96vw);
+  max-height: 96dvh;
+}
+.forge .dh {
+  padding: 13px 20px;
+}
+.forge .dh button,
+.forgeStage button {
+  font-size: 12px;
+}
+.forge .dh button svg,
+.forgeStage button svg {
+  width: 15px;
+}
+.forgeMain {
+  display: grid;
+  grid-template-columns: 43% 57%;
+  max-height: calc(96dvh - 123px);
+  overflow: auto;
+}
+.forgeControls,
+.forgeStage {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-width: 0;
+}
+.forgeControls {
+  border-right: 1px solid var(--border);
+}
+.forgeControls > *,
+.forgeStage > * {
+  flex-shrink: 0;
+}
+.forge .subjects,
+.forge .styleCards {
+  display: grid;
+  gap: 6px;
+}
+.forge .subjects {
+  grid-template-columns: repeat(6, 1fr);
+}
+.forge .styleCards {
+  grid-template-columns: repeat(3, 1fr);
+}
+.forge .subjects button,
+.forge .styleCards button {
+  border: 1px solid var(--line);
+  background: var(--raised);
+  position: relative;
+  min-width: 0;
+  gap: 5px;
+  padding: 3px;
+  border-radius: 7px;
+  font-size: 11px;
+}
+.forge .subjects button {
+  aspect-ratio: 1;
+}
+.forge .styleCards button {
+  justify-content: flex-start;
+  padding-left: 5px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.forge .subjects i,
+.forge .styleCards i {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  background-repeat: no-repeat;
+}
+.forge .styleCards i {
+  width: 31%;
+  flex: none;
+}
+.forge .subjects button:hover,
+.forge .styleCards button:hover {
+  border-color: var(--muted);
+}
+.forge button.picked {
+  border-color: var(--accent);
+  background: var(--tint);
+  color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent) inset;
+}
+#subjectName,
+.forgeStage #artInfo,
+.localTag {
+  font-size: 12px;
+  color: var(--muted);
+}
+#packMode {
+  font-size: 11px;
+  padding: 2px 4px;
+  gap: 5px;
+}
+.forge .split {
+  gap: 9px;
+}
+.forge .split input,
+.forge .split select {
+  padding: 7px 3px;
+  font-size: 12px;
+}
+.forge .split select {
+  padding-left: 7px;
+}
+.forgeStage {
+  background: var(--field);
+  align-self: start;
+  position: sticky;
+  top: 0;
+  height: min(603px, 96dvh - 125px);
+  min-height: 380px;
+}
+.forgeBack {
+  display: grid;
+  position: relative;
+  place-items: center;
+  flex: 1;
+  min-height: 175px;
+  overflow: hidden;
+  background-size: 31px 31px;
+}
+.forgeBack[data-tone='ivory'] {
+  background: #f5f0e7;
+}
+.forgeBack[data-tone='night'] {
+  background: #121523;
+}
+.forgeBack img {
+  width: 97%;
+  height: 92%;
+  object-fit: contain;
+  position: absolute;
+  top: 2%;
+}
+#compareSet {
+  position: absolute;
+  inset: 5px 7px 30px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 5px;
+}
+#compareSet button {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 2px;
+  font-size: 11px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel) 14%, transparent);
+  color: var(--ink);
+}
+#compareSet button:hover {
+  border-color: var(--accent);
+}
+#compareSet button i {
+  flex: 1;
+  min-height: 0;
+  max-width: 100%;
+  aspect-ratio: 1;
+  background-repeat: no-repeat;
+}
+#compareSet button[data-style='pixel'] i {
+  image-rendering: pixelated;
+}
+#compareSet button[data-style='ink'] {
+  background: #ece8db;
+  color: #211d35;
+}
+#compareSet button[data-style='neon'] {
+  background: #14122c;
+  color: #fbf9ff;
+}
+.forgeBack[data-tone='ivory'] #compareSet button:not([data-style='neon']) {
+  color: #211d35;
+}
+.forgeBack small {
+  position: absolute;
+  padding: 4px 8px;
+  bottom: 10px;
+  left: 10px;
+  background: var(--field);
+  border-radius: 5px;
+  font-size: 11px;
+}
+.forgeStage #err:empty {
+  display: none;
+}
+.forge .actions {
+  padding: 13px 18px;
+  gap: 9px;
+}
+.forge .localTag {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.forge #shuffle {
+  flex: 0;
+  min-width: 32px;
+  padding: 7px;
+}
+.forge .moreSettings summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--muted);
+}
+.moreSettings .split,
+.moreSettings .row {
+  margin-top: 12px;
+}
+#recipeBox {
+  max-height: 42%;
+  overflow: auto;
+}
+#recipeBox pre {
+  margin-top: 5px;
+}
+@media (max-height: 760px) {
+  .forgeControls,
+  .forgeStage {
+    gap: 10px;
+    padding: 12px 18px;
+  }
+  .forge .subjects button {
+    aspect-ratio: 1.1;
+  }
+  .forge .dh,
+  .forge .actions {
+    padding-block: 10px;
+  }
+}
+@media (max-width: 850px) {
+  .forgeMain {
+    grid-template-columns: minmax(315px, 48%) 1fr;
+  }
+  .forgeControls,
+  .forgeStage {
+    padding: 12px;
+    gap: 10px;
+  }
+  .forge .styleCards button {
+    font-size: 10px;
+    gap: 2px;
+  }
+}
+@media (max-width: 645px) {
+  .forge .dh button,
+  .forge .actions button,
+  .forge #packMode {
+    white-space: normal;
+  }
+  .forge .dh > svg,
+  .forge .actions .grow {
+    display: none;
+  }
+  .forge .actions #createArt {
+    flex: 1;
+  }
+  .forge .styleCards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .forgeMain {
+    display: flex;
+    flex-direction: column;
+  }
+  .forgeStage {
+    order: -1;
+    position: static;
+    width: 100%;
+    height: 320px;
+    min-height: 320px;
+  }
+  .forgeStage:has(#compareSet:not([hidden])) {
+    height: 405px;
+    min-height: 405px;
+  }
+  .forgeControls {
+    border: 0;
+  }
+  .forge .localTag {
+    display: none;
+  }
+  .forge .actions {
+    padding: 9px;
+  }
+  .forge .actions button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .forge .dh {
+    padding: 10px;
+    gap: 5px;
+  }
+  .forge .dh button {
+    font-size: 11px;
+    padding: 3px;
+  }
+  .forge .dh h2 {
+    font-size: 15px;
+  }
+  .forgeStage:has(#recipeBox:not([hidden])) {
+    height: 505px;
+  }
+}
+@media (max-width: 1300px) and (min-width: 926px) {
+  .nav button {
+    padding-inline: 5px;
+    font-size: 12px;
+  }
+  .nav {
+    gap: 1px;
+  }
+  .brand span {
+    display: none;
+  }
+}

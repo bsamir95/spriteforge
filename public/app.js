@@ -1,0 +1,1056 @@
+import { panelAction } from './panels.js'
+import { t, setLocale, errorText } from './i18n.js'
+import { readPreferences, applyTheme, browserValue, remember } from './preferences.js'
+export const $ = (s) => document.querySelector(s)
+export const esc = (x) =>
+  String(x ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;')
+export const I = (name, cls = '') => `<i class="${cls}" data-lucide="${name}"></i>`
+export const B = (cmd, icon, title, cls = '', label = '') => {
+  const message = !cmd.startsWith('switch:')
+  if (message) {
+    title = t(title)
+    label = t(label)
+  }
+  return `<button type="button" class="${cls}" data-do="${esc(cmd)}" title="${esc(title)}" aria-label="${esc(title)}">${icon ? I(icon) : ''}${label ? `<span class="cut">${esc(label)}</span>` : ''}</button>`
+}
+export const grow = '<span class="grow"></span>',
+  line = '<span class="line"></span>'
+export const icons = () => lucide.createIcons({ attrs: { 'aria-hidden': 'true' } })
+const params = new URLSearchParams(location.search)
+const linked = params.get('asset')
+const preferences = readPreferences()
+setLocale(preferences.language)
+applyTheme(preferences.theme)
+export const s = {
+  projectId: params.get('project') || browserValue('project') || 'woodland',
+  id: linked || 'cottage',
+  tabs: linked ? [linked] : ['cottage', 'oak', 'campfire'],
+  layer: null,
+  frame: 0,
+  mode: 'studio',
+  ins: 'layers',
+  tool: 'pencil',
+  size: 1,
+  opacity: 100,
+  brush: {},
+  radial: 1,
+  selectMode: 'rectangle',
+  tracks: true,
+  fg: '#f7c453',
+  bg: '#221e32',
+  grid: preferences.grid,
+  snap: preferences.snap,
+  flat: !preferences.checkerboard,
+  query: '',
+  filter: 'All assets',
+  zoom: 0,
+  dx: 0,
+  dy: 0,
+  prompt: '',
+  version: 0,
+}
+export const asset = () => s.p?.assets.find((a) => a.id === s.id)
+export const layer = () => asset()?.layers.find((l) => l.id === s.layer)
+export const preview = (id = s.id, frame = 0, layerId = '', extra = {}) =>
+  '/api/preview?' +
+  new URLSearchParams({
+    projectId: s.projectId,
+    assetId: id,
+    frame,
+    layerId,
+    v: s.p.assets.find((a) => a.id === id)?.previewKey || s.version,
+    ...extra,
+  })
+let timer,
+  playing,
+  drag,
+  loading = 0,
+  writing = Promise.resolve()
+export function toast(message) {
+  clearTimeout(timer)
+  $('#toast').textContent = t(message)
+  timer = setTimeout(() => ($('#toast').textContent = ''), 4000)
+}
+export async function api(tool, args = {}, write = false) {
+  const response = await fetch('/api/call', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Studio': 'editor' },
+    body: JSON.stringify({
+      tool,
+      args: { projectId: s.projectId, ...(write ? { expectedVersion: s.version } : {}), ...args },
+    }),
+  })
+  const out = await response.json()
+  if (!out.ok) {
+    if (out.error.code === 'CONFLICT') await load()
+    throw Object.assign(new Error(errorText(out.error, out.error?.code)), { code: out.error?.code })
+  }
+  return out
+}
+export function change(tool, args = {}, open = false, msg = '') {
+  const projectId = s.projectId
+  const next = writing.then(() => {
+    if (s.projectId !== projectId) throw Error(t('Project changed'))
+    return applyChange(tool, args, open, msg)
+  })
+  writing = next.catch(() => {})
+  return next
+}
+async function applyChange(tool, args, open, msg) {
+  stop()
+  let r = await api(tool, args, true)
+  if (open && r.result.assetId) select(r.result.assetId)
+  if (r.result.layerId) s.layer = r.result.layerId
+  await load()
+  if (msg) toast(msg)
+  return r.result
+}
+export function select(id) {
+  s.id = id
+  s.frame = 0
+  s.layer = null
+  s.paintTiles = false
+  s.ins = 'layers'
+  fit()
+  if (id && !s.tabs.includes(id)) s.tabs.push(id)
+  document.body.classList.remove('mobile-left', 'mobile-right')
+}
+export async function load() {
+  let ticket = ++loading
+  let r = await api('workspace.inspect')
+  if (ticket !== loading) return
+  s.p = r.result
+  s.version = r.version
+  s.tabs = s.tabs.filter((id) => s.p.assets.some((a) => a.id === id))
+  if (!asset()) select(s.tabs[0] || s.p.assets[0]?.id)
+  let a = asset()
+  if (a && !layer()) s.layer = (a.layers.find((l) => l.name === 'Cottage') || a.layers.at(-1)).id
+  if (a && s.frame >= a.frames.length) s.frame = a.frames.length - 1
+  drawUI()
+}
+export async function switchProject(id) {
+  if (params.has('project') || params.has('compare')) {
+    history.replaceState(null, '', location.pathname)
+    for (const k of ['project', 'asset', 'compare', 'kind']) params.delete(k)
+  }
+  remember('project', id)
+  s.renderStyle = null
+  s.projectId = id
+  s.tabs = []
+  s.id = null
+  s.filter = 'All assets'
+  s.query = ''
+  $('#search').value = ''
+  await load()
+}
+const logo = `<img src="/spriteforge.svg" alt="" width="36" height="36">`
+export const tools = [
+  ['move', 'move', 'Move', 'V'],
+  ['select', 'square-dashed', 'Select', 'M'],
+  null,
+  ['pencil', 'pencil', 'Pencil', 'B'],
+  ['eraser', 'eraser', 'Eraser', 'E'],
+  ['fill', 'paint-bucket', 'Fill', 'G'],
+  ['picker', 'pipette', 'Eyedropper', 'I'],
+  null,
+  ['line', 'slash', 'Line', 'L'],
+  ['rectangle', 'square', 'Rectangle', 'R'],
+  ['ellipse', 'circle', 'Ellipse', 'O'],
+  ['gradient', 'blend', 'Gradient', 'D'],
+  null,
+  ['hand', 'hand', 'Pan', 'H'],
+  ['zoom', 'zoom-in', 'Zoom', 'Z'],
+]
+export function drawUI() {
+  const a = asset(),
+    p = s.p
+  $('#top').innerHTML = `<div class="group"><div class="brand">${logo}<span>Sprite<b>forge</b></span></div>${line}
+   <button id="project" data-do="project">${I('folder')}<span class="cut">${esc(p.name)}</span>${I('chevron-down', 'tiny')}</button></div>
+   <div class="nav">${[
+     ['studio', 'pen-tool', 'Studio'],
+     ['forge', 'wand-sparkles', 'Create'],
+     ['animation', 'clapperboard', 'Animation'],
+     ['environment', 'map', 'Environment'],
+     ['center', 'sparkles', 'AI Center'],
+   ]
+     .map(([id, ic, n]) => B(id, ic, n, id === s.mode ? 'sel' : '', n))
+     .join('')}</div>
+   <div class="group">${B('undo', 'undo-2', 'Undo (Ctrl+Z)')}${B('redo', 'redo-2', 'Redo (Ctrl+Y)')}${line}${B('guide', 'circle-help', 'Help')}${B('settings', 'settings', 'Settings')}${B('export', 'download', 'Export asset', 'primary', 'Export')}</div>`
+  $('[data-do=undo]').disabled = !p.undo
+  $('[data-do=redo]').disabled = !p.redo
+  renderAssets()
+  $('#tabs').innerHTML =
+    s.tabs
+      .map((id) => {
+        let doc = p.assets.find((v) => v.id === id)
+        return `<div class="tab ${id === s.id ? 'current' : ''}" data-do="open:${id}"><img src="${preview(id)}" alt=""><span class="cut">${esc(doc.name)}</span>${B('close:' + id, 'x', 'Close tab')}</div>`
+      })
+      .join('') + B('new', 'plus', 'Add asset')
+  if ($('.current')) $('.current').scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  $('#blank').innerHTML = a
+    ? ''
+    : `<h2>${esc(t('Start a new asset'))}</h2>${B('create', 'plus', 'Create canvas', 'primary', 'Create canvas')}${B('import', 'import', 'Import PNG', 'outline', 'Import PNG')}${B('guide', 'circle-help', 'Quick start', 'outline', 'Quick start')}`
+  for (let el of ['#board', '#rail', '#view', '#options', '#dock']) $(el).hidden = !a
+  inspector()
+  renderPalette()
+  if (a) {
+    options()
+    dock()
+    renderImage()
+    layout()
+  }
+  $('footer').innerHTML =
+    `${B('toggleleft', 'panel-left', 'Toggle library')}${line}<button data-do="center"><i class="dot"></i>${esc(t('Engine ready'))}</button>${line}<button data-do="tools">${I('cable')}${esc(t('MCP tools'))}</button>${grow}
+    ${a ? `<span>${a.width} × ${a.height} px</span>${line}<span class="wideOnly">RGBA</span>${line}<span class="wideOnly">${esc(t('Frame count: {count}', { count: a.frames.length }))}</span>${line}` : ''}
+    <button data-do="history">${I('cloud-check')}${esc(t('Saved locally'))}</button>${line}${B('toggleright', 'panel-right', 'Toggle inspector')}`
+  icons()
+}
+function renderAssets() {
+  let p = s.p
+  $('#filter').innerHTML =
+    `<button data-do="filter"><span class="cut">${esc(t(s.filter))}</span>${I('chevron-down')}</button>${grow}${B('thumbs', 'layout-grid', 'Grid view', s.list ? '' : 'selected')}${B('list', 'list', 'List view', s.list ? 'selected' : '')}`
+  let items = p.assets.filter(
+    (a) =>
+      (s.filter === 'All assets'
+        ? a.status !== 'Archived'
+        : s.filter === 'Favorites'
+          ? a.favorite
+          : s.filter === 'Archived'
+            ? a.status === 'Archived'
+            : a.category === s.filter) &&
+      [a.name, a.category, ...a.tags].join(' ').toLowerCase().includes(s.query.toLowerCase()),
+  )
+  $('#assets').className = s.list ? 'list' : ''
+  $('#assets').innerHTML =
+    items
+      .map(
+        (a) =>
+          `<div class="asset ${a.id === s.id ? 'selected' : ''}" draggable="true" tabindex="0" data-id="${a.id}" data-do="open:${a.id}" title="${esc(a.name)} · ${a.width} × ${a.height}"><div class="thumb"><img loading="lazy" draggable="false" src="${preview(a.id)}" alt="">${B('favorite:' + a.id, 'star', 'Favorite', 'tiny star ' + (a.favorite ? 'on' : ''))}</div><span class="cut">${esc(a.name)}</span></div>`,
+      )
+      .join('') || `<small style="grid-column:1/-1;text-align:center">${esc(t('No assets found'))}</small>`
+}
+function options() {
+  let [, ic, title] = tools.find((t) => t?.[0] === s.tool)
+  let shape = ['rectangle', 'ellipse'].includes(s.tool)
+  $('#options').innerHTML =
+    `<button class="toolname" data-do="toolsMenu">${I(ic)}<span>${esc(t(title))}</span>${I('chevron-down', 'tiny')}</button>${line}
+  <div class="control"><span>${esc(t('Size'))}</span><div class="row step">${B('smaller', 'minus', 'Smaller')}<input id="size" type="number" min="1" max="64" value="${s.size}" aria-label="${esc(t('Brush size'))}"><span>px</span>${B('larger', 'plus', 'Larger')}</div></div>
+  <div class="control"><span>${esc(t('Opacity'))}</span><input type="range" min="1" max="100" id="opacity" aria-label="${esc(t('Brush opacity'))}" value="${s.opacity}"><span id="pct">${s.opacity}%</span></div>
+  ${s.tool === 'select' ? B('selectionOptions', 'scan', 'Selection controls', 'active') : B('brushSettings', 'brush', 'Brush settings', s.brush.name || s.radial > 1 ? 'active' : '')}
+  ${asset().grid ? B('paintTiles', 'map', 'Paint terrain · right click for background', s.paintTiles ? 'active' : '') : asset().tileset ? B('makeMap', 'map', 'Build tilemap', 'soft', 'Tilemap') : ''}
+  ${shape ? B('filled', 'paint-bucket', 'Fill shape', s.filled ? 'active' : '') : ''}${grow}
+  <div class="group">${B('mirror', 'flip-horizontal-2', 'Mirror drawing', s.mirror ? 'active' : '')}${B('grid', 'grid-3x3', 'Pixel grid', s.grid ? 'active' : '')}${B('snap', 'magnet', 'Snap to tile grid', s.snap ? 'active' : '')}${line}${B('focus', 'maximize', 'Focus mode (F)')}</div>`
+  $('#rail').innerHTML =
+    tools
+      .map((t) =>
+        t
+          ? B('tool:' + t[0], t[1], t[2] + ' (' + t[3] + ')', t[0] === s.tool ? 'active' : '')
+          : '<div class="sep"></div>',
+      )
+      .join('') +
+    `<div class="sep"></div><button class="swatch" data-do="color" title="Foreground · X to swap" aria-label="${esc(t('Foreground color'))}" style="--fg:${s.fg};--bg:${s.bg}"></button>`
+  $('#size').onchange = (e) => {
+    s.size = Math.max(1, Math.min(64, Math.round(+e.target.value || 1)))
+    options()
+    icons()
+  }
+  $('#opacity').oninput = (e) => {
+    $('#pct').textContent = (s.opacity = +e.target.value) + '%'
+  }
+  $('#canvas').style.imageRendering = asset().renderer && asset().renderer !== 'pixel' ? 'auto' : 'pixelated'
+  $('#board').style.cursor =
+    { hand: 'grab', move: 'move', zoom: 'zoom-in', picker: 'copy' }[s.tool] || 'crosshair'
+}
+function inspector() {
+  const a = asset(),
+    l = layer(),
+    node = $('#insBody'),
+    scroll = $('.layerlist')?.scrollTop || 0
+  $('#insTabs').innerHTML =
+    B('layers', 'layers', 'Layers', s.ins === 'layers' ? 'sel' : '', 'Layers') +
+    B('properties', 'sliders-horizontal', 'Properties', s.ins === 'properties' ? 'sel' : '', 'Properties') +
+    B('layerMenu', 'ellipsis', 'Layer actions')
+  if (!a || !l) {
+    node.innerHTML = ''
+    return
+  }
+  if (s.ins === 'properties') {
+    node.innerHTML = `<div class="props">
+      <h3>${esc(a.name)}</h3>
+      ${a.tileset ? B('makeMap', 'map', 'Build tilemap', 'outline', 'Build tilemap') : ''}
+      <div class="row muted">${a.width} × ${a.height} px ${grow}v${a.version}</div>
+      <div class="row">${esc(t(a.category))} ${grow}<span class="accent">${esc(t(a.status))}</span></div>
+      <small>${esc(a.source)} · ${esc(a.perspective)}</small>
+      ${B('metadata', 'pencil', 'Edit properties', 'outline', 'Edit properties')}${B('resize', 'scaling', 'Resize canvas', 'outline', 'Resize canvas')}
+      ${B('adjust', 'sun', 'Color adjustments', 'outline', 'Color adjustments')}${B('quality', 'scan-line', 'Quality lab', 'outline', 'Quality lab')}
+      ${a.artVersion ? B('remix', 'wand-sparkles', 'Change style', 'soft', 'Change style') : ''}
+      ${B('duplicate', 'copy', 'Duplicate asset', 'outline', 'Duplicate asset')}
+      <small>Asset ID · ${a.id}</small></div>`
+    return
+  }
+  node.innerHTML = `<div class="row blend"><select aria-label="${esc(t('Blend mode'))}" id="blend">${['Normal', 'Multiply', 'Screen', 'Add'].map((v) => `<option value="${v.toLowerCase()}" ${l.blend === v.toLowerCase() ? 'selected' : ''}>${esc(t(v))}</option>`).join('')}</select>${esc(t('Opacity'))}<label class="field"><input aria-label="${esc(t('Layer opacity'))}" id="alpha" type="number" min="0" max="100" value="${Math.round(l.opacity * 100)}">%</label></div>
+  <div class="layerlist">${[...a.layers]
+    .reverse()
+    .map(
+      (
+        v,
+      ) => `<div class="layer ${v.id === s.layer ? 'chosen' : ''} ${v.visible ? '' : 'hidden'}" data-do="selectLayer:${v.id}" data-layer="${v.id}" draggable="true">
+    ${B('visible:' + v.id, v.visible ? 'eye' : 'eye-off', v.visible ? 'Hide layer' : 'Show layer', v.visible ? 'on' : '')}
+    <div class="thumb"><img draggable="false" src="${preview(a.id, s.frame, v.id)}" alt=""></div><span class="cut grow">${esc(v.name)}</span>
+    ${B('lock:' + v.id, v.locked ? 'lock' : 'lock-open', v.locked ? 'Unlock' : 'Lock', v.locked ? 'on' : '')}
+  </div>`,
+    )
+    .join('')}</div>
+  <div class="row layerActions">${B('newLayer', 'plus', 'New layer')}${B('copyLayer', 'copy', 'Duplicate layer')}${B('up', 'arrow-up', 'Move up')}${B('down', 'arrow-down', 'Move down')}${grow}${B('deleteLayer', 'trash-2', 'Delete layer')}</div>`
+  $('.layerlist').scrollTop = scroll
+  $('#alpha').onchange = (e) => run(patchLayer({ opacity: +e.target.value / 100 }))
+  $('#blend').onchange = (e) => run(patchLayer({ blend: e.target.value.toLowerCase() }))
+}
+function renderPalette() {
+  const st = s.p.style
+  $('#palette').innerHTML =
+    `<div class="row heading">${I('palette')}${esc(t('Color Palette'))}${grow}${B('addColor', 'plus', 'Add foreground to palette')}${B('paletteMenu', 'ellipsis', 'Palette options')}</div>
+  <button data-do="style" class="field"><span class="cut">${esc(st.name)}</span>${grow}<small>${st.palette.length}</small>${I('chevron-down', 'tiny')}</button>
+  <div class="colors">${st.palette.map((c) => `<button style="background:${c}" class="${s.fg === c ? 'picked' : ''}" aria-label="${c}" title="${c}" data-do="pick:${c}"></button>`).join('')}</div>
+  <div class="row colorpick"><button data-do="color" aria-label="${esc(t('Choose foreground'))}" style="background:${s.fg}"></button><input id="hex" value="${s.fg}" aria-label="${esc(t('Color hex'))}" maxlength="7">${B('tool:picker', 'pipette', 'Pick from canvas')}${B('swap', 'arrow-left-right', 'Swap foreground and background')}</div>`
+  $('#hex').onchange = (e) => {
+    let c = e.target.value.replace(/^#/, '')
+    if (/^[0-9a-f]{6}$/i.test(c)) pick('#' + c.toLowerCase())
+    else e.target.value = s.fg
+  }
+}
+function pick(c) {
+  s.fg = c
+  renderPalette()
+  if ($('.swatch')) $('.swatch').style.cssText = `--fg:${s.fg};--bg:${s.bg}`
+  icons()
+}
+function dock() {
+  const a = asset()
+  $('#dock').className = s.fold ? 'folded' : ''
+  if (s.mode === 'animation') {
+    $('#dock').innerHTML =
+      `<div class="row">${B('play', playing ? 'pause' : 'play', 'Play / pause', 'accent')}<strong>${esc(t('Timeline'))}</strong>${B('prev', 'skip-back', 'Previous frame')}<span id="frameNo">${s.frame + 1} / ${a.frames.length}</span>${B('next', 'skip-forward', 'Next frame')}${B('time', 'timer', 'Frame settings', '', a.frames[s.frame].duration + ' ms')}${grow}${B('onion', 'layers', 'Onion skin', s.onion ? 'active' : '')}${B('tracks', 'rows-3', 'Layer tracks', s.tracks ? 'active' : '')}${B('keyframe', 'diamond', 'Edit keyframe')}${B('timelineMenu', 'ellipsis', 'Timeline tools')}${B('ping', 'repeat', 'Ping-pong', s.ping ? 'active' : '')}${B('loop', 'wand-sparkles', 'Create loop', '', 'Loop')}${B('delFrame', 'trash-2', 'Delete frame')}</div>
+    <div class="frames">${a.frames.map((f, i) => `<button data-do="frame:${i}" class="${s.frame === i ? 'active' : ''}"><img loading="lazy" src="${preview(a.id, i)}" alt="${esc(f.tag)}"><span>${i + 1}</span></button>`).join('')}${B('dupFrame', 'plus', 'Duplicate frame')}</div>`
+    if (s.tracks) {
+      const tracks = document.createElement('div')
+      tracks.className = 'tracks'
+      tracks.innerHTML = [...a.layers]
+        .reverse()
+        .map(
+          (l) =>
+            `<div class="trackRow ${l.id === s.layer ? 'selected' : ''}"><button data-do="selectLayer:${l.id}"><span class="cut">${esc(l.name)}</span></button>${a.frames
+              .map((f, i) => {
+                const o = f.overrides[l.id]
+                return `<button data-do="cel:${l.id}:${i}" data-index="${i}" title="${esc(l.name)} · ${i + 1} · ${esc(f.tag)} (${f.duration}ms)" class="${s.frame === i ? 'now' : ''}">${o?.cel ? '■' : o ? '◆' : '·'}</button>`
+              })
+              .join('')}</div>`,
+        )
+        .join('')
+      $('#dock').append(tracks)
+      const selected = tracks.querySelector('.selected .now')
+      selected?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+      tracks.scrollLeft = Math.max(0, s.frame * 27 - tracks.clientWidth / 2 + 120)
+    }
+    $('.frames .active')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    return
+  }
+  $('#dock').innerHTML =
+    `<div class="row"><strong>${I('sparkles')}${esc(t('AI Assistant'))}</strong>${grow}<button data-do="provider">${I('cpu')} ${esc(t('Local generator'))} ${I('chevron-down')}</button>${line}${B('history', 'history', 'Operation history')}${B('fold', s.fold ? 'chevron-up' : 'chevron-down', 'Collapse assistant')}</div>
+    ${s.fold ? '' : `<form id="prompt">${B('attach', 'plus', 'Input options')}<input id="task" autocomplete="off" placeholder="${esc(t('Describe an asset or edit the current one...'))}" aria-label="${esc(t('Describe a task'))}" value="${esc(s.prompt)}">${B('promptSettings', 'sliders-horizontal', 'Generation parameters')}<button class="primary" aria-label="${esc(t('Run task'))}">${I('arrow-up')}</button></form>`}`
+  if ($('#task')) {
+    $('#task').oninput = (e) => (s.prompt = e.target.value)
+    $('#prompt').onsubmit = (e) => {
+      e.preventDefault()
+      run(action('submitPrompt'))
+    }
+  }
+}
+export function fit() {
+  s.zoom = 0
+  s.dx = 0
+  s.dy = 0
+}
+function layout() {
+  const a = asset()
+  if (!a) return
+  let w = $('#workspace').clientWidth,
+    h = $('#workspace').clientHeight
+  let factor = Math.max(0.04, Math.min((w - 110) / a.width, (h - 96) / a.height))
+  let z = s.zoom || Math.max(0.04, Math.round(factor * 20) / 20)
+  s.actual = z
+  Object.assign($('#board').style, {
+    width: Math.round(a.width * z) + 'px',
+    height: Math.round(a.height * z) + 'px',
+    left: Math.round(w / 2 + 20 + s.dx) + 'px',
+    top: Math.round(h / 2 - 14 + s.dy) + 'px',
+  })
+  $('#board').classList.toggle('solid', !!s.flat)
+  $('#grid').hidden = !s.grid
+  let step = z < 4 ? a.tileSize : 1
+  $('#grid').style.backgroundSize = `${(100 * step) / a.width}% ${(100 * step) / a.height}%`
+  if ($('#view').dataset.z !== String(z)) {
+    $('#view').dataset.z = z
+    $('#view').innerHTML =
+      B('out', 'minus', 'Zoom out') +
+      `<button data-do="zoomMenu">${Math.round(z * 100)}% ${I('chevron-down')}</button>` +
+      B('in', 'plus', 'Zoom in') +
+      line +
+      B('fit', 'scan', 'Fit to view (0)') +
+      B('flat', 'blend', 'Toggle checkerboard')
+    icons()
+  }
+}
+function showImage(url, canvas, alpha = 1) {
+  canvas.dataset.url = url
+  let img = new Image()
+  img.onload = () => {
+    if (canvas.dataset.url !== url) return
+    canvas.width = img.width
+    canvas.height = img.height
+    const ctx = canvas.getContext('2d')
+    ctx.globalAlpha = alpha
+    ctx.drawImage(img, 0, 0)
+  }
+  img.src = url
+}
+function renderImage() {
+  const a = asset()
+  if (!a) return
+  showImage(preview(a.id, s.frame), $('#canvas'))
+  let ov = $('#overlay')
+  ov.dataset.url = ''
+  ov.width = a.width
+  ov.height = a.height
+  if (a.hasSelection) showImage(preview(s.id, 0, '', { selection: true }), ov, 0.22)
+  if (s.mode === 'animation' && s.onion && s.frame) $('#onion').src = preview(a.id, s.frame - 1)
+  else $('#onion').removeAttribute('src')
+}
+
+function stop() {
+  clearTimeout(playing)
+  playing = null
+}
+function setFrame(i, refresh = true) {
+  let a = asset()
+  s.frame = (i + a.frames.length) % a.frames.length
+  renderImage()
+  if (refresh) {
+    dock()
+    inspector()
+    icons()
+  } else {
+    $('#frameNo').textContent = `${s.frame + 1} / ${a.frames.length}`
+    $('.frames .active')?.classList.remove('active')
+    $('.frames').children[s.frame]?.classList.add('active')
+    for (const el of document.querySelectorAll('.trackRow .now')) el.classList.remove('now')
+    for (const el of document.querySelectorAll('.trackRow [data-index="' + s.frame + '"]'))
+      el.classList.add('now')
+  }
+}
+function play() {
+  if (playing) {
+    stop()
+    setFrame(s.frame)
+    return
+  }
+  if (asset().frames.length === 1) return action('loop')
+  let dir = 1
+  function tick() {
+    if (s.ping && (s.frame === asset().frames.length - 1 || s.frame === 0)) dir = s.frame ? -1 : 1
+    setFrame(s.frame + dir, false)
+    playing = setTimeout(tick, asset().frames[s.frame].duration)
+  }
+  playing = setTimeout(tick, asset().frames[s.frame].duration)
+  dock()
+  icons()
+}
+function zoom(delta) {
+  s.zoom = Math.min(64, Math.max(0.04, s.actual * (delta > 0 ? 1.25 : 0.8)))
+  layout()
+}
+export function menu(el, items, ev) {
+  const pop = $('#popover'),
+    r = el?.getBoundingClientRect() || { bottom: 50, left: 24 }
+  pop.innerHTML = items
+    .map((item) => (item ? B(item[0], item[1], item[2], item[3] || '', item[2]) : '<div class="sep"></div>'))
+    .join('')
+  icons()
+  pop.showPopover()
+  const left = Math.min(ev?.clientX ?? r.left, innerWidth - pop.offsetWidth - 8),
+    top = Math.min(ev?.clientY ?? r.bottom + 4, innerHeight - pop.offsetHeight - 8)
+  pop.style.left = Math.max(6, left) + 'px'
+  pop.style.top = Math.max(6, top) + 'px'
+}
+export function patchLayer(patch, id = s.layer) {
+  return change('layer.update', { assetId: s.id, layerId: id, patch })
+}
+export function run(promise) {
+  Promise.resolve(promise).catch((e) => {
+    if ($('dialog').open && $('#err')) $('#err').textContent = errorText(e)
+    else toast(errorText(e))
+  })
+}
+export async function action(cmd, el) {
+  let [key, ...rest] = cmd.split(':'),
+    v = rest.join(':'),
+    p = s.p,
+    a = asset(),
+    l = layer()
+  let args = { assetId: s.id, layerId: s.layer }
+  if (playing && key !== 'play') {
+    stop()
+    dock()
+    icons()
+  }
+  switch (key) {
+    case 'studio':
+    case 'animation':
+      s.mode = key
+      s.fold = false
+      s.frame = 0
+      drawUI()
+      break
+    case 'open':
+      select(v)
+      drawUI()
+      break
+    case 'close':
+      s.tabs = s.tabs.filter((id) => id !== v)
+      if (v === s.id) select(s.tabs.at(-1))
+      drawUI()
+      break
+    case 'cel':
+      s.layer = rest[0]
+      setFrame(Number(rest[1]))
+      break
+    case 'selectLayer':
+      s.layer = v
+      if (s.mode === 'animation') dock()
+      inspector()
+      icons()
+      break
+    case 'visible':
+    case 'lock': {
+      const k = key === 'lock' ? 'locked' : 'visible'
+      await patchLayer({ [k]: !a.layers.find((l) => l.id === v)[k] }, v)
+      break
+    }
+    case 'copyLayer':
+    case 'deleteLayer':
+      await change(key === 'copyLayer' ? 'layer.duplicate' : 'layer.delete', args)
+      break
+    case 'newLayer':
+      await change('layer.create', { assetId: s.id, name: 'Layer ' + (a.layers.length + 1) })
+      break
+    case 'up':
+    case 'down':
+      await patchLayer({ index: Math.max(0, a.layers.indexOf(l) + (key === 'up' ? 1 : -1)) })
+      break
+    case 'properties':
+    case 'layers':
+      s.ins = key
+      inspector()
+      icons()
+      break
+    case 'filter':
+      menu(
+        el,
+        ['All assets', 'Favorites', 'Archived', ...p.categories].map((n) => [
+          'category:' + n,
+          n === s.filter ? 'check' : 'folder',
+          n,
+        ]),
+      )
+      break
+    case 'category':
+      s.filter = v
+      renderAssets()
+      icons()
+      break
+    case 'thumbs':
+    case 'list':
+      s.list = key === 'list'
+      renderAssets()
+      icons()
+      break
+    case 'favorite':
+      await change('asset.update', {
+        assetId: v,
+        patch: { favorite: !p.assets.find((x) => x.id === v).favorite },
+      })
+      break
+    case 'pick':
+      pick(v)
+      if (['picker', 'eraser'].includes(s.tool)) return action('tool:pencil')
+      break
+    case 'swap':
+      ;[s.fg, s.bg] = [s.bg, s.fg]
+      pick(s.fg)
+      break
+    case 'color':
+      $('#color').value = s.fg
+      $('#color').click()
+      break
+    case 'addColor':
+      if (p.style.palette.includes(s.fg)) return toast('Already in this palette')
+      await change('style.update', { patch: { palette: [...p.style.palette, s.fg] } })
+      break
+    case 'paintTiles':
+      s.paintTiles = !s.paintTiles
+      if (s.paintTiles) {
+        s.tool = 'pencil'
+        s.layer = a.layers[0].id
+        inspector()
+        toast('Paint tiles · right click for background')
+      }
+      options()
+      icons()
+      break
+    case 'tool':
+      s.paintTiles = false
+      s.tool = v
+      options()
+      icons()
+      break
+    case 'toolsMenu':
+      menu(
+        el,
+        tools.map((t) => t && ['tool:' + t[0], t[1], t[2]]),
+      )
+      break
+    case 'larger':
+    case 'smaller':
+      s.size = Math.max(1, Math.min(64, s.size + (key === 'larger' ? 1 : -1)))
+      options()
+      icons()
+      break
+    case 'filled':
+    case 'mirror':
+    case 'snap':
+    case 'grid':
+    case 'flat':
+      s[key] = !s[key]
+      options()
+      layout()
+      icons()
+      break
+    case 'fit':
+      fit()
+      layout()
+      break
+    case 'zoomMenu':
+      menu(el, [
+        ['fit', 'scan', 'Fit to view'],
+        ...[50, 100, 200, 300, 400, 800, 1200].map((z) => ['zoom:' + z, 'zoom-in', z + '%']),
+      ])
+      break
+    case 'zoom':
+      s.zoom = +v / 100
+      layout()
+      break
+    case 'in':
+    case 'out':
+      zoom(key === 'in' ? 1 : -1)
+      break
+    case 'undo':
+    case 'redo':
+      await change('history.' + key)
+      break
+    case 'focus':
+      document.body.classList.toggle('focus')
+      break
+    case 'toggleleft':
+    case 'toggleright': {
+      let left = key === 'toggleleft'
+      if (innerWidth <= 740) {
+        document.body.classList.remove('mobile-' + (left ? 'right' : 'left'))
+        document.body.classList.toggle('mobile-' + (left ? 'left' : 'right'))
+      } else {
+        let el = $(left ? '#library' : '#inspector')
+        el.hidden = !el.hidden
+      }
+      break
+    }
+    case 'tracks':
+    case 'fold':
+    case 'ping':
+    case 'onion':
+      s[key] = !s[key]
+      dock()
+      renderImage()
+      icons()
+      break
+    case 'play':
+      return play()
+    case 'next':
+    case 'prev':
+    case 'frame':
+      setFrame(v ? +v : s.frame + (key === 'next' ? 1 : -1))
+      break
+    case 'dupFrame':
+    case 'delFrame': {
+      let dup = key === 'dupFrame'
+      await change('timeline.frame', { assetId: s.id, action: dup ? 'duplicate' : 'delete', index: s.frame })
+      if (dup) setFrame(s.frame + 1)
+      break
+    }
+    case 'import':
+      $('#import').click()
+      break
+    case 'deselect':
+      await change('selection.create_mask', { assetId: s.id, mode: 'clear' })
+      break
+    default:
+      return panelAction(key, v, el)
+  }
+}
+document.addEventListener('click', (e) => {
+  let el = e.target.closest('[data-do]')
+  if (!el) return
+  if (el.closest('#matches')) $('dialog').close()
+  if (el.closest('#popover')) $('#popover').hidePopover()
+  run(action(el.dataset.do, el))
+})
+$('#color').oninput = (e) => pick(e.target.value)
+$('#search').oninput = (e) => {
+  s.query = e.target.value
+  renderAssets()
+  icons()
+}
+$('#import').onchange = () =>
+  run(
+    (async () => {
+      for (let file of $('#import').files) {
+        let png = await new Promise((resolve) => {
+          let r = new FileReader()
+          r.onload = () => resolve(r.result.split(',')[1])
+          r.readAsDataURL(file)
+        })
+        await change('image.import', { name: file.name.replace(/\.png$/i, ''), png }, true)
+      }
+      $('#import').value = ''
+    })(),
+  )
+document.addEventListener('contextmenu', (e) => {
+  let row = e.target.closest('[data-layer]'),
+    card = e.target.closest('.asset')
+  if (!row && !card) return
+  e.preventDefault()
+  if (row) {
+    s.layer = row.dataset.layer
+    inspector()
+    menu(
+      null,
+      [
+        ['renameLayer', 'pencil', 'Rename'],
+        ['copyLayer', 'copy', 'Duplicate'],
+        ['deleteLayer', 'trash-2', 'Delete'],
+      ],
+      e,
+    )
+  }
+  if (card) {
+    select(card.dataset.id)
+    drawUI()
+    menu(
+      null,
+      [
+        ['metadata', 'pencil', 'Edit properties'],
+        ['duplicate', 'copy', 'Duplicate'],
+        ['quality', 'scan-line', 'Quality lab'],
+        ['export', 'download', 'Export'],
+        ['delete', 'trash-2', 'Delete'],
+      ],
+      e,
+    )
+  }
+})
+document.ondblclick = (e) => {
+  let row = e.target.closest('[data-layer]')
+  if (row && !e.target.closest('button')) run(action('renameLayer'))
+}
+document.ondragstart = (e) => {
+  let row = e.target.closest('[data-layer]'),
+    card = e.target.closest('.asset')
+  if (row) e.dataTransfer.setData('layer', row.dataset.layer)
+  if (card) e.dataTransfer.setData('asset', card.dataset.id)
+}
+$('#insBody').ondragover = $('#workspace').ondragover = (e) => e.preventDefault()
+$('#insBody').ondrop = (e) => {
+  let row = e.target.closest('[data-layer]'),
+    id = e.dataTransfer.getData('layer')
+  if (row && id) run(patchLayer({ index: asset().layers.findIndex((l) => l.id === row.dataset.layer) }, id))
+}
+function pos(e) {
+  let r = $('#board').getBoundingClientRect(),
+    a = asset()
+  let x = Math.floor(((e.clientX - r.left) * a.width) / r.width),
+    y = Math.floor(((e.clientY - r.top) * a.height) / r.height)
+  if (s.snap) {
+    x = Math.floor(x / a.tileSize) * a.tileSize
+    y = Math.floor(y / a.tileSize) * a.tileSize
+  }
+  return [Math.max(0, Math.min(x, a.width - 1)), Math.max(0, Math.min(y, a.height - 1))]
+}
+$('#workspace').ondrop = (e) => {
+  let id = e.dataTransfer.getData('asset')
+  if (!id || !asset()) return
+  let [x, y] = pos(e)
+  run(
+    change('scene.place', {
+      assetId: s.id,
+      source: id,
+      x,
+      y,
+      width: Math.max(1, Math.floor(asset().width / 4)),
+    }),
+  )
+}
+for (let grip of document.querySelectorAll('.resize'))
+  grip.onpointerdown = (e) => {
+    grip.setPointerCapture(e.pointerId)
+    grip.onpointermove = (e) => {
+      let side = grip.dataset.side
+      document.documentElement.style.setProperty(
+        '--' + side,
+        Math.min(innerWidth * 0.32, Math.max(204, side === 'left' ? e.clientX : innerWidth - e.clientX)) +
+          'px',
+      )
+    }
+    grip.onpointerup = () => (grip.onpointermove = null)
+  }
+const ws = $('#workspace')
+ws.onwheel = (e) => {
+  if (asset() && !e.target.closest('#rail')) {
+    e.preventDefault()
+    zoom(-e.deltaY)
+  }
+}
+ws.onpointerdown = (e) => {
+  if (!asset() || e.target.closest('button,#rail,#view') || playing || drag) return
+  let tool = e.button === 1 || s.space ? 'hand' : s.tool
+  if (!e.target.closest('#board') && tool !== 'hand') return
+  let [x, y] = pos(e)
+  if (tool === 'zoom') return zoom(e.shiftKey ? -1 : 1)
+  if (tool === 'picker' || e.altKey) {
+    let data = $('#canvas').getContext('2d').getImageData(x, y, 1, 1).data
+    pick('#' + [...data.slice(0, 3)].map((n) => n.toString(16).padStart(2, '0')).join(''))
+    return
+  }
+  ws.setPointerCapture(e.pointerId)
+  drag = {
+    tool,
+    x: e.clientX,
+    y: e.clientY,
+    dx: s.dx,
+    dy: s.dy,
+    points: [[x, y]],
+    right: e.button === 2,
+    color: e.button === 2 ? s.bg : s.fg,
+  }
+  ghost()
+}
+ws.oncontextmenu = (e) => e.preventDefault()
+ws.onpointermove = (e) => {
+  if (!asset()) return
+  let [x, y] = pos(e)
+  $('#coords').textContent = e.target.closest('#board') ? `X ${x}   Y ${y}` : ''
+  if (!drag) return
+  if (drag.tool === 'hand') {
+    s.dx = drag.dx + e.clientX - drag.x
+    s.dy = drag.dy + e.clientY - drag.y
+    layout()
+    return
+  }
+  let pts = drag.points
+  if (pts.at(-1)[0] === x && pts.at(-1)[1] === y) return
+  if (['pencil', 'eraser'].includes(drag.tool)) pts.push([x, y])
+  else pts[1] = [x, y]
+  ghost()
+}
+function ghost() {
+  let { points, tool, color } = drag
+  if (tool === 'hand') return
+  let cv = $('#overlay'),
+    ctx = cv.getContext('2d'),
+    [x, y] = points[0],
+    [u, v] = points.at(-1)
+  ctx.clearRect(0, 0, cv.width, cv.height)
+  ctx.globalAlpha = tool === 'select' ? 0.35 : s.opacity / 100
+  ctx.strokeStyle = ctx.fillStyle = tool === 'eraser' ? '#777777' : tool === 'select' ? '#bb9aff' : color
+  ctx.lineWidth = s.size
+  ctx.lineCap = s.brush.round ? 'round' : 'square'
+  ctx.beginPath()
+  if (tool === 'select' && s.selectMode === 'ellipse')
+    ctx.ellipse((x + u) / 2, (y + v) / 2, Math.abs(x - u) / 2, Math.abs(y - v) / 2, 0, 0, 7)
+  else if (tool === 'select' || tool === 'rectangle') ctx.rect(x, y, u - x + 1, v - y + 1)
+  else if (tool === 'ellipse')
+    ctx.ellipse((x + u) / 2, (y + v) / 2, Math.abs(x - u) / 2, Math.abs(y - v) / 2, 0, 0, 7)
+  else if (tool === 'move') {
+    ctx.globalAlpha = 0.4
+    ctx.drawImage($('#canvas'), u - x, v - y)
+    return
+  } else if (points.length === 1)
+    ctx.fillRect(x - Math.floor(s.size / 2), y - Math.floor(s.size / 2), s.size, s.size)
+  else for (let [a, b] of points) ctx.lineTo(a + 0.5, b + 0.5)
+  if (tool === 'select' || (s.filled && ['rectangle', 'ellipse'].includes(tool))) ctx.fill()
+  else ctx.stroke()
+}
+ws.onpointercancel = () => {
+  drag = null
+  renderImage()
+}
+ws.onpointerup = () => {
+  if (!drag) return
+  let { tool, points, color, right } = drag
+  drag = null
+  if (tool === 'hand') return
+  let [x, y] = points[0],
+    [u, v] = points.at(-1),
+    a = asset(),
+    l = layer()
+  let job =
+    s.paintTiles && a.grid && tool === 'pencil'
+      ? change('tilemap.paint', {
+          assetId: s.id,
+          terrain: right ? 0 : 1,
+          points: points.map((xy) => xy.map((x) => Math.floor(x / a.tileSize))),
+        })
+      : tool === 'select'
+        ? change('selection.create_mask', {
+            assetId: s.id,
+            mode: s.selectMode,
+            x: s.selectMode === 'wand' ? x : Math.min(x, u),
+            y: Math.min(y, v),
+            width: Math.abs(x - u) + 1,
+            height: Math.abs(y - v) + 1,
+          })
+        : tool === 'move'
+          ? a.hasSelection
+            ? change('selection.transform', {
+                assetId: a.id,
+                layerId: l.id,
+                mode: right ? 'copy' : 'move',
+                x: u - x,
+                y: v - y,
+                frame: s.mode === 'animation' ? s.frame : undefined,
+              })
+            : patchLayer({ x: l.x + u - x, y: l.y + v - y })
+          : change('draw.stroke', {
+              assetId: a.id,
+              layerId: l.id,
+              kind: tool,
+              points,
+              color,
+              endColor: s.bg,
+              opacity: s.opacity / 100,
+              size: s.size,
+              hardness: s.brush.hardness,
+              pattern: s.brush.pattern,
+              spacing: s.brush.spacing,
+              round: s.brush.round,
+              radial: s.radial,
+              mirror: s.mirror ? 'x' : 'none',
+              filled: !!s.filled,
+              frame: s.mode === 'animation' ? s.frame : undefined,
+            })
+  run(
+    job.catch((e) => {
+      renderImage()
+      throw e
+    }),
+  )
+}
+document.onkeydown = (e) => {
+  if (e.isComposing || e.altKey || $('dialog').open || e.target.closest('input,select,textarea,[contenteditable=true]')) return
+  let k = e.key.toLowerCase()
+  // Keep letter shortcuts usable with Cyrillic layouts while respecting Latin layouts.
+  if (!/^[a-z]$/.test(k) && /^Key[A-Z]$/.test(e.code)) k = e.code.slice(3).toLowerCase()
+  if (k === ' ' && e.target.closest('button,summary')) return
+  if ((k === 'enter' || k === ' ') && e.target.matches('.asset')) {
+    e.preventDefault()
+    return e.target.click()
+  }
+  if (e.shiftKey && !e.metaKey && !e.ctrlKey && k === 'g') {
+    e.preventDefault()
+    run(action('generate'))
+    return
+  }
+  let cmd =
+    e.ctrlKey || e.metaKey
+      ? { z: e.shiftKey ? 'redo' : 'undo', y: 'redo', k: 'commands', d: 'deselect', s: 'export' }[k]
+      : {
+          0: 'fit',
+          '+': 'in',
+          '=': 'in',
+          '-': 'out',
+          '[': 'smaller',
+          ']': 'larger',
+          x: 'swap',
+          f: 'focus',
+          escape: document.body.classList.contains('focus')
+            ? 'focus'
+            : asset()?.hasSelection
+              ? 'deselect'
+              : null,
+          ' ': s.mode === 'animation' ? 'play' : null,
+        }[k]
+  if (!cmd && !e.ctrlKey && !e.metaKey) {
+    let t = tools.find((t) => t?.[3] === k.toUpperCase())
+    if (t) cmd = 'tool:' + t[0]
+    if (k === ' ') {
+      e.preventDefault()
+      s.space = true
+    }
+  }
+  if (cmd) {
+    e.preventDefault()
+    if (asset() || ['undo', 'redo', 'commands', 'focus', 'guide', 'settings'].includes(cmd)) run(action(cmd))
+  }
+}
+document.onkeyup = (e) => {
+  if (e.key === ' ') s.space = false
+}
+window.addEventListener('blur', () => (s.space = false))
+new ResizeObserver(layout).observe(ws)
+run(
+  load()
+    .then(() => {
+      if (params.has('compare')) run(action('forge'))
+    })
+    .catch(() => {
+      remember('project', null)
+      s.projectId = 'woodland'
+      return load()
+    }),
+)
+setInterval(async () => {
+  if (
+    drag ||
+    playing ||
+    !s.p ||
+    $('dialog').open ||
+    document.hidden ||
+    document.activeElement.matches('input,select,textarea')
+  )
+    return
+  try {
+    const { version } = await (await fetch('/api/version?projectId=' + s.projectId)).json()
+    if (version !== s.version) await load()
+    if ($('.dot')) {
+      $('.dot').style.background = ''
+      $('.dot').nextSibling.textContent = t('Engine ready')
+    }
+  } catch {
+    if ($('.dot')) {
+      $('.dot').style.background = '#e88'
+      $('.dot').nextSibling.textContent = t('Offline')
+    }
+  }
+}, 2000)

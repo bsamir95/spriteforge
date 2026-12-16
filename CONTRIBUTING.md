@@ -1,0 +1,28 @@
+# Contributing to Spriteforge
+
+Use Node.js 24 and run `npm ci` from the repository root. Keep optional native dependencies enabled so npm can install the renderer for your platform.
+
+## Run checks
+
+```sh
+npm test
+npx playwright install chromium
+npm run test:browser
+```
+
+The browser check starts disposable local servers on available ports. It uses in-memory projects and writes screenshots to `output/playwright/`. To use an installed Microsoft Edge browser, set `SPRITEFORGE_BROWSER` to `msedge` before running the browser check. Tests do not require API credentials.
+
+- For generator changes, compare `npm run gallery` output and add a regression test for the relevant recipe, revision and seed.
+- For editor changes, check the normal and narrow layouts in English, Azerbaijani and Russian. Add translations to `public/locales.js` and keep API parameters and user content unchanged.
+- For engine changes, cover validation, history and the relevant CLI, REST or MCP behavior. Use temporary databases for tests.
+
+Include the OS, Node version, browser, steps and expected result in issue reports. Use a small reproduction and remove credentials, private project names and artwork you cannot share.
+
+## Prepare a release
+
+1. Update the package version and lockfile together. Check that the install example in the README matches the package name.
+2. Run the checks above, review `npm audit` and inspect `npm pack --dry-run`.
+3. Run `npm run release:source` to generate the source ZIP and SHA-256 file in `output/release/`. The ZIP includes the lockfile, docs, screenshots, tests and GitHub workflow. Extract it into a fresh directory and run `npm ci` and `npm test` there.
+4. Use `npm pack` for a local SDK and CLI package. The package is marked private to prevent accidental registry publication.
+
+For GitHub, commit the project files including dotfiles and the lockfile. Review `git status --short` and the staged file list before pushing. Keep databases, provider settings, generated output and dependencies out of commits.

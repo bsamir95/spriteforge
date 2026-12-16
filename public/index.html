@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#18191e" />
+    <title>Spriteforge · Asset Studio</title>
+    <link rel="icon" href="/spriteforge.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/touch-icon.png" />
+    <link rel="stylesheet" href="/studio.css" />
+    <link rel="stylesheet" href="/forge.css" />
+    <link rel="stylesheet" href="/preferences.css" />
+    <script src="/icons.js"></script>
+    <script src="/app.js" type="module"></script>
+  </head>
+  <body>
+    <header id="top"></header>
+    <main>
+      <aside id="library">
+        <div class="row heading">
+          <i data-lucide="library"></i><span data-i18n="Asset Library">Asset Library</span
+          ><span class="grow"></span>
+          <button
+            data-do="new"
+            data-i18n-aria-label="New asset"
+            data-i18n-title="Add asset"
+            aria-label="New asset"
+            title="Add asset"
+          >
+            <i data-lucide="plus"></i>
+          </button>
+        </div>
+        <div class="row search">
+          <i data-lucide="search"></i
+          ><input
+            data-i18n-placeholder="Search assets..."
+            data-i18n-aria-label="Search assets"
+            placeholder="Search assets..."
+            aria-label="Search assets"
+            id="search"
+          /><button
+            data-do="filter"
+            data-i18n-title="Filter assets"
+            data-i18n-aria-label="Filter assets"
+            title="Filter assets"
+            aria-label="Filter assets"
+          >
+            <i data-lucide="sliders-horizontal"></i>
+          </button>
+        </div>
+        <div id="filter" class="row"></div>
+        <div id="assets"></div>
+        <div class="row" id="importbar">
+          <button data-do="import"><i data-lucide="import"></i><span data-i18n="Import">Import</span></button
+          ><button data-do="generate" class="soft">
+            <i data-lucide="sparkles"></i><span data-i18n="Generate">Generate</span>
+          </button>
+        </div>
+        <div class="resize" data-side="left"></div>
+      </aside>
+      <section id="editor">
+        <div id="tabs" class="row"></div>
+        <div id="options" class="row"></div>
+        <div id="workspace">
+          <div id="board">
+            <img id="onion" alt="" /><canvas id="canvas"></canvas><canvas id="overlay"></canvas>
+            <div id="grid"></div>
+          </div>
+          <div id="rail"></div>
+          <div id="view" class="row"></div>
+          <div id="coords"></div>
+          <div id="blank"></div>
+        </div>
+        <div id="dock"></div>
+      </section>
+      <aside id="inspector">
+        <div class="resize" data-side="right"></div>
+        <div id="insTabs" class="row"></div>
+        <div id="insBody"></div>
+        <div id="palette"></div>
+      </aside>
+    </main>
+    <footer class="row"></footer>
+    <div id="popover" popover="auto"></div>
+    <dialog></dialog>
+    <div id="toast" role="status"></div>
+    <input type="file" hidden id="import" accept="image/png" multiple />
+    <input type="color" hidden id="color" />
+  </body>
+</html>

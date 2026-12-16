@@ -1,0 +1,221 @@
+import { DatabaseSync } from 'node:sqlite'
+import { mkdirSync } from 'node:fs'
+import { dirname, join, sep } from 'node:path'
+import { homedir } from 'node:os'
+import { fileURLToPath } from 'node:url'
+import { createHash, randomUUID } from 'node:crypto'
+import { deflateRawSync, inflateRawSync } from 'node:zlib'
+import { bitmap, blit, check } from './raster.js'
+import { newProject, sample, library } from './content.js'
+
+export const uid = () => randomUUID().slice(0, 12)
+export const now = () => new Date().toISOString()
+export const digest = (data) => createHash('sha256').update(data).digest('hex')
+const root = fileURLToPath(new URL('../', import.meta.url))
+// npm can replace the whole package directory on upgrade.
+const dataDir = root.split(sep).includes('node_modules')
+  ? join(homedir(), '.spriteforge')
+  : join(root, 'data')
+export const defaultPath = process.env.SPRITEFORGE_DB || join(dataDir, 'studio.sqlite')
+export function findAsset(p, id) {
+  check(Object.hasOwn(p.assets, id), 'Asset not found: ' + id, 'NOT_FOUND')
+  return p.assets[id]
+}
+export function findLayer(a, id) {
+  let l = id ? a.layers.find((l) => l.id === id) : a.layers.at(-1)
+  check(l, 'Layer not found', 'NOT_FOUND')
+  return l
+}
+export function editable(a, layer) {
+  check(!a.approved, 'Approved asset is protected. Duplicate it to edit.', 'APPROVED')
+  if (layer) check(!layer.locked, 'Unlock the layer first', 'LOCKED')
+}
+export const frame = () => ({ duration: 125, tag: 'Idle', overrides: {} })
+export function visualKey(a) {
+  return digest(JSON.stringify([a.width, a.height, a.layers, a.frames, a.selection])).slice(0, 24)
+}
+export function describe(a) {
+  const { selection, ...meta } = a
+  const frames = a.frames.map((f) => ({
+    ...f,
+    overrides: Object.fromEntries(
+      Object.entries(f.overrides).map(([key, { pixels, ...rest }]) => [key, { ...rest, cel: !!pixels }]),
+    ),
+  }))
+  return {
+    ...meta,
+    frames,
+    previewKey: visualKey(a),
+    hasSelection: !!selection,
+    layers: a.layers.map(({ pixels, mask, ...l }) => ({ ...l, hasMask: !!mask })),
+  }
+}
+export class Store {
+  constructor(path = defaultPath) {
+    if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true })
+    this.db = new DatabaseSync(path)
+    this.db.exec(`PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL;
+      CREATE TABLE IF NOT EXISTS blobs (id TEXT PRIMARY KEY, data BLOB NOT NULL);
+      CREATE TABLE IF NOT EXISTS projects (id TEXT PRIMARY KEY, version INTEGER, head INTEGER, redo TEXT);
+      CREATE TABLE IF NOT EXISTS revisions (n INTEGER PRIMARY KEY, project TEXT, parent INTEGER, doc TEXT, operation TEXT, created TEXT);
+      CREATE TABLE IF NOT EXISTS audit (n INTEGER PRIMARY KEY, project TEXT, detail TEXT);
+      CREATE TABLE IF NOT EXISTS snapshots (project TEXT,name TEXT,head INTEGER,PRIMARY KEY(project,name));`)
+    this.db.exec('BEGIN IMMEDIATE')
+    try {
+      if (!this.row('woodland')) {
+        const p = newProject('woodland', 'Woodland Tales')
+        for (let [id, name, category] of library) {
+          let w = id === 'cottage' ? 192 : 96,
+            h = id === 'cottage' ? 144 : 96
+          let a = this.add(p, name, category, sample(id, w, h), {
+            id,
+            source: 'Sample artwork',
+            provenance: 'Built-in image_gen · sample/PROMPTS.md',
+            tags: ['woodland'],
+          })
+          if (id === 'campfire')
+            a.frames = Array.from({ length: 6 }, (_, i) => ({
+              ...frame(),
+              duration: 100,
+              tag: 'Fire',
+              overrides: { [a.layers[1].id]: { x: [0, 1, 1, 0, -1, -1][i], y: [0, 1, 2, 1, 0, -1][i] } },
+            }))
+        }
+        this.save(p, null, 'Initialize')
+      }
+      this.db.exec('COMMIT')
+    } catch (e) {
+      this.db.exec('ROLLBACK')
+      throw e
+    }
+  }
+  row(id) {
+    return this.db.prepare('SELECT * FROM projects WHERE id=?').get(id)
+  }
+  load(id, head) {
+    const row = this.row(id)
+    check(row, 'Unknown project', 'NOT_FOUND')
+    const r = this.db.prepare('SELECT * FROM revisions WHERE n=? AND project=?').get(head ?? row.head, id)
+    check(r, 'Unknown revision', 'NOT_FOUND')
+    return { p: JSON.parse(r.doc), row, r }
+  }
+  save(p, row, op) {
+    const head = this.db
+      .prepare('INSERT INTO revisions(project,parent,doc,operation,created) VALUES(?,?,?,?,?)')
+      .run(p.id, row?.head ?? null, JSON.stringify(p), op, now()).lastInsertRowid
+    this.db
+      .prepare("INSERT OR REPLACE INTO projects VALUES(?,?,?,'[]')")
+      .run(p.id, (row?.version || 0) + 1, head)
+  }
+  restore(ctx, head, redo) {
+    const { p } = this.load(ctx.p.id, head)
+    for (const a of Object.values(ctx.p.assets)) {
+      if (a.approved)
+        check(
+          JSON.stringify(p.assets[a.id]) === JSON.stringify(a),
+          'History would change an approved asset. Duplicate it or explicitly revoke approval first.',
+          'APPROVED',
+        )
+    }
+    ctx.p = p
+    this.db
+      .prepare('UPDATE projects SET head=?,version=version+1,redo=? WHERE id=?')
+      .run(head, JSON.stringify(redo), p.id)
+  }
+  record(id, detail) {
+    this.db.prepare('INSERT INTO audit(project,detail) VALUES(?,?)').run(
+      id,
+      JSON.stringify(detail, (k, v) =>
+        typeof v === 'string' && v.length > 1024 ? '[large input ' + digest(v) + ']' : v,
+      ),
+    )
+  }
+  put(b) {
+    const id = digest(b.data)
+    if (!this.db.prepare('SELECT 1 FROM blobs WHERE id=?').get(id))
+      this.db.prepare('INSERT INTO blobs VALUES(?,?)').run(id, deflateRawSync(b.data, { level: 3 }))
+    return id
+  }
+  pixels(a, id) {
+    const buf = this.db.prepare('SELECT data FROM blobs WHERE id=?').get(id)
+    check(buf, 'Missing pixel data')
+    const data = inflateRawSync(buf.data)
+    check(data.length === a.width * a.height * 4, 'Mismatched pixel dimensions')
+    return { w: a.width, h: a.height, data }
+  }
+  layer(name, image) {
+    return {
+      name,
+      id: uid(),
+      visible: true,
+      locked: false,
+      opacity: 1,
+      blend: 'normal',
+      x: 0,
+      y: 0,
+      pixels: this.put(image),
+    }
+  }
+  add(p, name, category, parts, meta = {}) {
+    check(parts.length > 0, 'Asset has no layers')
+    let { w: width, h: height } = parts[0].image
+    let a = {
+      id: uid(),
+      name,
+      category,
+      width,
+      height,
+      description: '',
+      tags: [],
+      favorite: false,
+      projectId: p.id,
+      styleId: p.style.id,
+      styleVersion: p.style.version,
+      pixelScale: p.style.pixelScale,
+      tileSize: p.style.tileSize,
+      worldScale: p.style.worldScale,
+      perspective: p.style.perspective,
+      created: now(),
+      modified: now(),
+      version: 1,
+      source: 'Drawing',
+      license: 'Unspecified',
+      provenance: '',
+      references: [],
+      anchor: [0.5, 1],
+      pivot: [0.5, 0.5],
+      frames: [frame()],
+      layers: parts.map((part) => this.layer(part.name, part.image)),
+      ...meta,
+      status: 'Draft',
+      approved: false,
+    }
+    check(!Object.hasOwn(p.assets, a.id), 'Asset ID exists', 'CONFLICT')
+    p.assets[a.id] = a
+    if (!p.categories.includes(category)) p.categories.push(category)
+    return a
+  }
+  render(a, index = 0, layerId) {
+    let f = a.frames[index]
+    check(f, 'Invalid frame index')
+    let image = bitmap(a.width, a.height)
+    for (let l of layerId ? [findLayer(a, layerId)] : a.layers) {
+      if (!layerId && !l.visible) continue
+      let over = f.overrides[l.id] || {}
+      let b = this.pixels(a, over.pixels || l.pixels)
+      if (l.mask) {
+        let mask = this.pixels(a, l.mask)
+        for (let i = 3; i < b.data.length; i += 4) b.data[i] = Math.round((b.data[i] * mask.data[i]) / 255)
+      }
+      blit(
+        image,
+        b,
+        l.x + (over.x || 0),
+        l.y + (over.y || 0),
+        layerId ? 1 : l.opacity * (over.opacity ?? 1),
+        layerId ? 'normal' : l.blend,
+      )
+    }
+    return image
+  }
+}

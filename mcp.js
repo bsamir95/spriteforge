@@ -1,0 +1,184 @@
+#!/usr/bin/env node
+import { Server } from '@modelcontextprotocol/sdk/server/index.js'
+import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
+import {
+  ListToolsRequestSchema,
+  CallToolRequestSchema,
+  ListResourcesRequestSchema,
+  ReadResourceRequestSchema,
+  ListResourceTemplatesRequestSchema,
+  ListPromptsRequestSchema,
+  GetPromptRequestSchema,
+  McpError,
+  ErrorCode,
+} from '@modelcontextprotocol/sdk/types.js'
+import { Engine, list } from './core/index.js'
+import pkg from './package.json' with { type: 'json' }
+const engine = new Engine()
+const compact = process.argv.includes('--compact')
+const shortlist = new Set([
+  'workspace.brief',
+  'system.search',
+  'system.describe',
+  'system.invoke',
+  'style.get',
+  'generator.catalog',
+  'generator.preview',
+  'generator.create',
+  'generator.variants',
+  'generator.pack',
+  'asset.inspect',
+  'render.preview',
+  'quality.validate_asset',
+  'workflow.preview',
+  'workflow.batch',
+  'export.asset',
+  'export.svg',
+])
+const available = list().filter((t) => !compact || shortlist.has(t.name))
+const server = new Server(
+  { name: pkg.name, version: pkg.version },
+  {
+    capabilities: { tools: {}, resources: {}, prompts: {} },
+    instructions:
+      'Start with workspace.brief, style.get and generator.catalog. Inspect generator.preview without saving. Commit with generator.create. For multi-step work use workflow.preview before workflow.batch with expectedVersion. Read PNGs, inspect technical QA separately, and never approve or transmit to a provider without human consent. Discover more tools using system.search and system.describe, then use system.invoke.',
+  },
+)
+const prompts = [
+  {
+    name: 'make-sprite',
+    description: 'Design, preview, verify and save an editable sprite.',
+    arguments: [{ name: 'subject', required: true }, { name: 'style' }, { name: 'projectId' }],
+  },
+  {
+    name: 'review-sprite',
+    description: 'Review visual and technical issues, then propose a reversible correction.',
+    arguments: [{ name: 'assetId', required: true }, { name: 'projectId' }],
+  },
+  {
+    name: 'build-pack',
+    description: 'Plan a seeded, consistent collection and render an atlas for review.',
+    arguments: [{ name: 'subjects', required: true }, { name: 'style' }, { name: 'projectId' }],
+  },
+]
+function invalid(message) {
+  throw new McpError(ErrorCode.InvalidParams, message)
+}
+server.setRequestHandler(ListPromptsRequestSchema, () => ({ prompts }))
+server.setRequestHandler(GetPromptRequestSchema, (req) => {
+  const prompt = prompts.find((p) => p.name === req.params.name),
+    o = req.params.arguments || {}
+  if (!prompt || !o[prompt.arguments[0].name]?.trim()) invalid('Missing prompt or required input')
+  const body = {
+    'make-sprite': `Subject: ${o.subject}. Style: ${o.style || 'project default'}. Compare suitable variations via generator.preview. Choose by silhouette, material detail and consistency. Save a draft with generator.create and show the PNG.`,
+    'review-sprite': `For asset ${o.assetId}, inspect asset.inspect, render.preview and quality.validate_asset. Distinguish visible defects from technical errors. Use workflow.preview for a suggested repair on an asset.duplicate. Show the comparison before committing.`,
+    'build-pack': `Subjects: ${o.subjects}. Style: ${o.style || 'project default'}. Check generator.catalog. Use generator.pack with a shared seed and review the contact sheet and each QA result. Preserve IDs, pivots and file names in exported metadata.`,
+  }[prompt.name]
+  return {
+    description: prompt.description,
+    messages: [
+      {
+        role: 'user',
+        content: {
+          type: 'text',
+          text: `Inspect workspace.brief and style.get for project ${o.projectId || 'woodland'}. ${body} Keep asset approvals with the user. Use only local tools unless explicitly authorized.`,
+        },
+      },
+    ],
+  }
+})
+server.setRequestHandler(ListToolsRequestSchema, () => ({ tools: available }))
+server.setRequestHandler(CallToolRequestSchema, async (req) => {
+  const { name, arguments: args = {} } = req.params
+  if (compact && !shortlist.has(name)) invalid('Compact mode: use system.invoke for this tool')
+  const r = await engine.execute(name, args, 'mcp')
+  const content = [],
+    out = r.result
+  if (out?.mimeType === 'image/png') {
+    content.push({ type: 'image', mimeType: 'image/png', data: out.data })
+    delete out.data
+  }
+  if (out?.contactSheet) {
+    content.push({ type: 'image', mimeType: 'image/png', data: out.contactSheet })
+    delete out.contactSheet
+  }
+  if (out?.preview && !content.length && r.tool.startsWith('generator.')) {
+    const image = engine.call(
+      'render.preview',
+      { assetId: out.assetId, projectId: r.projectId, expectedVersion: r.version },
+      'mcp',
+    )
+    if (image.ok) content.push({ type: 'image', mimeType: 'image/png', data: image.result.data })
+  }
+  if (out?.preview)
+    content.push({
+      type: 'resource_link',
+      uri: out.preview,
+      name: out.asset?.name || out.assetId,
+      mimeType: 'image/png',
+    })
+  content.unshift({
+    type: 'text',
+    text: JSON.stringify(r, (k, v) => (k === 'data' ? '[binary in structuredContent]' : v)),
+  })
+  return { content, structuredContent: r, isError: !r.ok }
+})
+const templates = [
+  ['{projectId}/{assetId}?frame={frame}', 'Frame', 'image/png'],
+  ['{projectId}/{assetId}?layerId={layerId}', 'Layer', 'image/png'],
+  ['{projectId}/{assetId}?head={head}', 'Revision', 'image/png'],
+  ['{projectId}/{assetId}/metadata', 'Metadata', 'application/json'],
+  ['{projectId}/{assetId}/quality', 'Technical QA', 'application/json'],
+  ['{projectId}/style/current', 'Art direction', 'application/json'],
+].map(([uri, name, mimeType]) => ({ uriTemplate: 'spriteforge://' + uri, name, mimeType }))
+server.setRequestHandler(ListResourceTemplatesRequestSchema, () => ({ resourceTemplates: templates }))
+server.setRequestHandler(ListResourcesRequestSchema, (req) => {
+  let resources = []
+  for (const { id, head } of engine.store.db.prepare('SELECT * FROM projects ORDER BY id').all()) {
+    const p = engine.store.load(id, head).p
+    resources.push({
+      uri: 'spriteforge://' + id + '/style/current',
+      name: p.name + ' · style',
+      mimeType: 'application/json',
+    })
+    for (const a of Object.values(p.assets))
+      resources.push({ uri: 'spriteforge://' + id + '/' + a.id, name: a.name, mimeType: 'image/png' })
+  }
+  const start = Number(req.params?.cursor || 0)
+  if (!Number.isSafeInteger(start) || start < 0) invalid('Invalid cursor')
+  return {
+    resources: resources.slice(start, start + 100),
+    nextCursor: start + 100 < resources.length ? String(start + 100) : undefined,
+  }
+})
+server.setRequestHandler(ReadResourceRequestSchema, (req) => {
+  const uri = req.params.uri,
+    url = new URL(uri)
+  if (url.protocol !== 'spriteforge:' || url.username || url.password || url.port) invalid('Unsupported URI')
+  const [assetId, kind, ...extra] = url.pathname.slice(1).split('/')
+  const projectId = url.host
+  if (extra.length) invalid('Invalid resource')
+  const op =
+    assetId === 'style' && kind === 'current'
+      ? 'style.get'
+      : kind === 'metadata'
+        ? 'asset.inspect'
+        : kind === 'quality'
+          ? 'quality.validate_asset'
+          : null
+  if (op) {
+    const r = engine.call(op, op === 'style.get' ? { projectId } : { projectId, assetId }, 'mcp')
+    if (!r.ok) invalid(r.error.message)
+    return { contents: [{ uri, mimeType: 'application/json', text: JSON.stringify(r.result) }] }
+  }
+  if (kind) invalid('Unknown resource type')
+  const params = { projectId, assetId }
+  for (const [k, v] of url.searchParams) {
+    if (!['layerId', 'frame', 'head', 'scale'].includes(k)) invalid('Unknown parameter ' + k)
+    params[k] = k === 'layerId' ? v : Number(v)
+  }
+  const r = engine.call('render.preview', params, 'mcp')
+  if (!r.ok) invalid(r.error.message)
+  return { contents: [{ uri, mimeType: 'image/png', blob: r.result.data }] }
+})
+await server.connect(new StdioServerTransport())

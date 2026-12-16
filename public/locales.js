@@ -1,0 +1,2423 @@
+// English UI text is the source key. User content and protocol values stay verbatim.
+export const translations = {
+  "Storage unavailable. Settings apply until you reload.": [
+    "Brauzerdə saxlamaq mümkün olmadı. Parametrlər səhifə yenilənənədək qüvvədədir.",
+    "Хранилище недоступно. Настройки действуют до перезагрузки страницы."
+  ],
+  "Settings": [
+    "Parametrlər",
+    "Настройки"
+  ],
+  "Studio": [
+    "Studiya",
+    "Студия"
+  ],
+  "Create": [
+    "Yarat",
+    "Создать"
+  ],
+  "Animation": [
+    "Animasiya",
+    "Анимация"
+  ],
+  "Environment": [
+    "Mühit",
+    "Окружение"
+  ],
+  "AI Center": [
+    "AI mərkəzi",
+    "Центр ИИ"
+  ],
+  "AI Control Center": [
+    "AI idarəetmə mərkəzi",
+    "Центр управления ИИ"
+  ],
+  "AI Assistant": [
+    "AI köməkçisi",
+    "ИИ-ассистент"
+  ],
+  "Asset Library": [
+    "Resurs kitabxanası",
+    "Библиотека ресурсов"
+  ],
+  "Search assets...": [
+    "Resursları axtar...",
+    "Поиск ресурсов…"
+  ],
+  "Search assets": [
+    "Resursları axtar",
+    "Поиск ресурсов"
+  ],
+  "Filter assets": [
+    "Resursları süzgəcdən keçir",
+    "Фильтр ресурсов"
+  ],
+  "Import": [
+    "İdxal et",
+    "Импорт"
+  ],
+  "Export": [
+    "İxrac et",
+    "Экспорт"
+  ],
+  "Generate": [
+    "Yarat",
+    "Создать"
+  ],
+  "Export asset": [
+    "Resursu ixrac et",
+    "Экспорт ресурса"
+  ],
+  "Add asset": [
+    "Resurs əlavə et",
+    "Добавить ресурс"
+  ],
+  "New asset": [
+    "Yeni resurs",
+    "Новый ресурс"
+  ],
+  "Start a new asset": [
+    "Yeni resurs yarat",
+    "Новый ресурс"
+  ],
+  "No assets found": [
+    "Resurs tapılmadı",
+    "Ресурсы не найдены"
+  ],
+  "All assets": [
+    "Bütün resurslar",
+    "Все ресурсы"
+  ],
+  "Favorites": [
+    "Seçilmişlər",
+    "Избранное"
+  ],
+  "Favorite": [
+    "Seçilmişə əlavə et",
+    "В избранное"
+  ],
+  "Archived": [
+    "Arxivdə",
+    "В архиве"
+  ],
+  "Draft": [
+    "Qaralama",
+    "Черновик"
+  ],
+  "Generated": [
+    "Yaradılıb",
+    "Создано"
+  ],
+  "Approved": [
+    "Təsdiqlənib",
+    "Утверждено"
+  ],
+  "Under Review": [
+    "Baxışda",
+    "На проверке"
+  ],
+  "Needs Revision": [
+    "Düzəliş tələb edir",
+    "Требует доработки"
+  ],
+  "Passed": [
+    "Keçdi",
+    "Пройдено"
+  ],
+  "Warning": [
+    "Xəbərdarlıq",
+    "Предупреждение"
+  ],
+  "Failed": [
+    "Uğursuz",
+    "Не пройдено"
+  ],
+  "Human Review Required": [
+    "İnsan baxışı tələb olunur",
+    "Нужна ручная проверка"
+  ],
+  "Grid view": [
+    "Tor görünüşü",
+    "Сетка"
+  ],
+  "List view": [
+    "Siyahı görünüşü",
+    "Список"
+  ],
+  "New project": [
+    "Yeni layihə",
+    "Новый проект"
+  ],
+  "Project name": [
+    "Layihə adı",
+    "Имя проекта"
+  ],
+  "Rename project": [
+    "Layihənin adını dəyiş",
+    "Переименовать проект"
+  ],
+  "Project changed": [
+    "Layihə dəyişib",
+    "Проект изменился"
+  ],
+  "Create canvas": [
+    "Kətan yarat",
+    "Создать холст"
+  ],
+  "New canvas": [
+    "Yeni kətan",
+    "Новый холст"
+  ],
+  "Add": [
+    "Toplama",
+    "Сложение"
+  ],
+  "Normal": [
+    "Normal",
+    "Обычный"
+  ],
+  "Multiply": [
+    "Vurma",
+    "Умножение"
+  ],
+  "Screen": [
+    "Ekran",
+    "Экран"
+  ],
+  "Layers": [
+    "Qatlar",
+    "Слои"
+  ],
+  "Properties": [
+    "Xüsusiyyətlər",
+    "Свойства"
+  ],
+  "Layer actions": [
+    "Qat əməliyyatları",
+    "Действия со слоем"
+  ],
+  "New layer": [
+    "Yeni qat",
+    "Новый слой"
+  ],
+  "Rename layer": [
+    "Qatın adını dəyiş",
+    "Переименовать слой"
+  ],
+  "Duplicate layer": [
+    "Qatın surətini çıxar",
+    "Дублировать слой"
+  ],
+  "Delete layer": [
+    "Qatı sil",
+    "Удалить слой"
+  ],
+  "Layer name": [
+    "Qatın adı",
+    "Имя слоя"
+  ],
+  "Layer opacity": [
+    "Qatın qeyri-şəffaflığı",
+    "Непрозрачность слоя"
+  ],
+  "Blend mode": [
+    "Qarışdırma rejimi",
+    "Режим наложения"
+  ],
+  "Opacity": [
+    "Qeyri-şəffaflıq",
+    "Непрозрачность"
+  ],
+  "Opacity %": [
+    "Qeyri-şəffaflıq, %",
+    "Непрозрачность, %"
+  ],
+  "Size": [
+    "Ölçü",
+    "Размер"
+  ],
+  "Brush size": [
+    "Fırça ölçüsü",
+    "Размер кисти"
+  ],
+  "Brush opacity": [
+    "Fırçanın qeyri-şəffaflığı",
+    "Непрозрачность кисти"
+  ],
+  "Brush settings": [
+    "Fırça parametrləri",
+    "Настройки кисти"
+  ],
+  "Brush studio": [
+    "Fırça studiyası",
+    "Настройка кистей"
+  ],
+  "Move": [
+    "Daşı",
+    "Перемещение"
+  ],
+  "Move up": [
+    "Yuxarı daşı",
+    "Переместить вверх"
+  ],
+  "Move down": [
+    "Aşağı daşı",
+    "Переместить вниз"
+  ],
+  "Select": [
+    "Seç",
+    "Выделение"
+  ],
+  "Pencil": [
+    "Karandaş",
+    "Карандаш"
+  ],
+  "Eraser": [
+    "Pozan",
+    "Ластик"
+  ],
+  "Fill": [
+    "Doldur",
+    "Заливка"
+  ],
+  "Eyedropper": [
+    "Pipet",
+    "Пипетка"
+  ],
+  "Line": [
+    "Xətt",
+    "Линия"
+  ],
+  "Rectangle": [
+    "Düzbucaqlı",
+    "Прямоугольник"
+  ],
+  "Ellipse": [
+    "Ellips",
+    "Эллипс"
+  ],
+  "Gradient": [
+    "Qradiyent",
+    "Градиент"
+  ],
+  "Pan": [
+    "Görünüşü sürüşdür",
+    "Панорамирование"
+  ],
+  "Zoom": [
+    "Miqyas",
+    "Масштаб"
+  ],
+  "Zoom in": [
+    "Yaxınlaşdır",
+    "Увеличить"
+  ],
+  "Zoom out": [
+    "Uzaqlaşdır",
+    "Уменьшить"
+  ],
+  "Fit to view": [
+    "Pəncərəyə sığdır",
+    "По размеру окна"
+  ],
+  "Focus mode": [
+    "Fokus rejimi",
+    "Режим фокуса"
+  ],
+  "Toggle checkerboard": [
+    "Damalı fonu göstər və ya gizlət",
+    "Переключить шахматный фон"
+  ],
+  "Pixel grid": [
+    "Piksel toru",
+    "Пиксельная сетка"
+  ],
+  "Snap to tile grid": [
+    "Tayl toruna hizala",
+    "Привязка к сетке тайлов"
+  ],
+  "Mirror drawing": [
+    "Simmetrik çəkim",
+    "Зеркальное рисование"
+  ],
+  "Fill shape": [
+    "Fiquru doldur",
+    "Заполнить фигуру"
+  ],
+  "Larger": [
+    "Böyüt",
+    "Увеличить размер"
+  ],
+  "Smaller": [
+    "Kiçilt",
+    "Уменьшить размер"
+  ],
+  "Color Palette": [
+    "Rəng palitrası",
+    "Палитра"
+  ],
+  "Palette options": [
+    "Palitra seçimləri",
+    "Параметры палитры"
+  ],
+  "Color hex": [
+    "Rəngin HEX kodu",
+    "HEX-код цвета"
+  ],
+  "Add foreground to palette": [
+    "Ön plan rəngini palitraya əlavə et",
+    "Добавить основной цвет в палитру"
+  ],
+  "Choose foreground": [
+    "Ön plan rəngini seç",
+    "Выбрать основной цвет"
+  ],
+  "Foreground color": [
+    "Ön plan rəngi",
+    "Основной цвет"
+  ],
+  "Swap foreground and background": [
+    "Ön plan və fon rənglərini dəyiş",
+    "Поменять основной и фоновый цвета"
+  ],
+  "Pick from canvas": [
+    "Kətandan rəng seç",
+    "Взять цвет с холста"
+  ],
+  "Already in this palette": [
+    "Bu rəng artıq palitradadır",
+    "Цвет уже есть в палитре"
+  ],
+  "Palette locked": [
+    "Palitra kilidlidir",
+    "Палитра заблокирована"
+  ],
+  "Style Lab": [
+    "Üslub studiyası",
+    "Студия стилей"
+  ],
+  "Style profile": [
+    "Üslub profili",
+    "Профиль стиля"
+  ],
+  "Change style": [
+    "Üslubu dəyiş",
+    "Изменить стиль"
+  ],
+  "Art style": [
+    "Bədii üslub",
+    "Стиль"
+  ],
+  "Redo": [
+    "Təkrarla",
+    "Повторить"
+  ],
+  "Undo": [
+    "Geri al",
+    "Отменить"
+  ],
+  "Hide layer": [
+    "Qatı gizlət",
+    "Скрыть слой"
+  ],
+  "Show layer": [
+    "Qatı göstər",
+    "Показать слой"
+  ],
+  "Lock": [
+    "Kilidlə",
+    "Заблокировать"
+  ],
+  "Unlock": [
+    "Kilidi aç",
+    "Разблокировать"
+  ],
+  "Close": [
+    "Bağla",
+    "Закрыть"
+  ],
+  "Close tab": [
+    "Tabı bağla",
+    "Закрыть вкладку"
+  ],
+  "Cancel": [
+    "Ləğv et",
+    "Отмена"
+  ],
+  "Apply": [
+    "Tətbiq et",
+    "Применить"
+  ],
+  "Save": [
+    "Saxla",
+    "Сохранить"
+  ],
+  "Download": [
+    "Endir",
+    "Скачать"
+  ],
+  "Preview": [
+    "Önizləmə",
+    "Предпросмотр"
+  ],
+  "History": [
+    "Tarixçə",
+    "История"
+  ],
+  "Version history": [
+    "Versiya tarixçəsi",
+    "История версий"
+  ],
+  "Saved locally": [
+    "Lokal saxlanılıb",
+    "Сохранено локально"
+  ],
+  "Engine ready": [
+    "Mühərrik hazırdır",
+    "Движок готов"
+  ],
+  "Offline": [
+    "Bağlantı yoxdur",
+    "Нет соединения"
+  ],
+  "Toggle library": [
+    "Kitabxananı aç və ya bağla",
+    "Переключить библиотеку"
+  ],
+  "Toggle inspector": [
+    "Xüsusiyyətlər panelini aç və ya bağla",
+    "Переключить инспектор"
+  ],
+  "MCP tools": [
+    "MCP alətləri",
+    "Инструменты MCP"
+  ],
+  "Local generator": [
+    "Lokal generator",
+    "Локальный генератор"
+  ],
+  "Operation history": [
+    "Əməliyyat tarixçəsi",
+    "История операций"
+  ],
+  "Collapse assistant": [
+    "Köməkçini yığ",
+    "Свернуть ассистент"
+  ],
+  "Describe a task": [
+    "Tapşırığı təsvir et",
+    "Описать задачу"
+  ],
+  "Describe an asset or edit the current one...": [
+    "Resursu və ya istədiyiniz dəyişikliyi təsvir edin…",
+    "Опишите ресурс или нужное изменение…"
+  ],
+  "Run task": [
+    "Tapşırığı icra et",
+    "Запустить задачу"
+  ],
+  "Input options": [
+    "Daxiletmə seçimləri",
+    "Параметры ввода"
+  ],
+  "Generation parameters": [
+    "Yaratma parametrləri",
+    "Параметры генерации"
+  ],
+  "Timeline": [
+    "Zaman xətti",
+    "Шкала времени"
+  ],
+  "Previous frame": [
+    "Əvvəlki kadr",
+    "Предыдущий кадр"
+  ],
+  "Next frame": [
+    "Növbəti kadr",
+    "Следующий кадр"
+  ],
+  "Frame settings": [
+    "Kadr parametrləri",
+    "Параметры кадра"
+  ],
+  "Onion skin": [
+    "Qonşu kadrları göstər",
+    "Калька кадров"
+  ],
+  "Layer tracks": [
+    "Qat cığırları",
+    "Дорожки слоёв"
+  ],
+  "Edit keyframe": [
+    "Açar kadrı redaktə et",
+    "Изменить ключевой кадр"
+  ],
+  "Timeline tools": [
+    "Zaman xətti alətləri",
+    "Инструменты шкалы времени"
+  ],
+  "Ping-pong": [
+    "İrəli və geri",
+    "Туда и обратно"
+  ],
+  "Loop": [
+    "Dövr",
+    "Цикл"
+  ],
+  "Create loop": [
+    "Dövr yarat",
+    "Создать цикл"
+  ],
+  "Play / pause": [
+    "Oynat / dayandır",
+    "Воспроизведение / пауза"
+  ],
+  "Delete frame": [
+    "Kadrı sil",
+    "Удалить кадр"
+  ],
+  "Duplicate frame": [
+    "Kadrın surətini çıxar",
+    "Дублировать кадр"
+  ],
+  "Duplicate asset": [
+    "Resursun surətini çıxar",
+    "Дублировать ресурс"
+  ],
+  "Duplicate": [
+    "Surətini çıxar",
+    "Дублировать"
+  ],
+  "Delete": [
+    "Sil",
+    "Удалить"
+  ],
+  "Rename": [
+    "Adını dəyiş",
+    "Переименовать"
+  ],
+  "Quality Lab": [
+    "Keyfiyyət yoxlaması",
+    "Проверка качества"
+  ],
+  "Quality lab": [
+    "Keyfiyyət yoxlaması",
+    "Проверка качества"
+  ],
+  "Tilemap": [
+    "Tayl xəritəsi",
+    "Карта тайлов"
+  ],
+  "Build tilemap": [
+    "Tayl xəritəsi qur",
+    "Создать карту тайлов"
+  ],
+  "Paint terrain · right click for background": [
+    "Ərazini boya · sağ klik fon üçündür",
+    "Рисовать местность · правая кнопка для фона"
+  ],
+  "Paint tiles · right click for background": [
+    "Taylları boya · sağ klik fon üçündür",
+    "Рисовать тайлы · правая кнопка для фона"
+  ],
+  "Selection controls": [
+    "Seçim parametrləri",
+    "Параметры выделения"
+  ],
+  "Environment Lab": [
+    "Mühit studiyası",
+    "Студия окружения"
+  ],
+  "Generator Lab": [
+    "Generator studiyası",
+    "Студия генерации"
+  ],
+  "More generators": [
+    "Digər generatorlar",
+    "Другие генераторы"
+  ],
+  "Remix asset": [
+    "Resursu üslublaşdır",
+    "Переработать ресурс"
+  ],
+  "Remix style": [
+    "Üslubu dəyiş",
+    "Сменить стиль"
+  ],
+  "Subject": [
+    "Obyekt",
+    "Объект"
+  ],
+  "Multi-select": [
+    "Çoxlu seçim",
+    "Выбрать несколько"
+  ],
+  "6 styles": [
+    "6 üslub",
+    "6 стилей"
+  ],
+  "Width": [
+    "En",
+    "Ширина"
+  ],
+  "Height": [
+    "Hündürlük",
+    "Высота"
+  ],
+  "Width · px": [
+    "En, px",
+    "Ширина, пикс."
+  ],
+  "Height · px": [
+    "Hündürlük, px",
+    "Высота, пикс."
+  ],
+  "Seed": [
+    "Toxum",
+    "Сид"
+  ],
+  "Random seed": [
+    "Təsadüfi toxum",
+    "Случайный сид"
+  ],
+  "Season": [
+    "Fəsil",
+    "Сезон"
+  ],
+  "Summer": [
+    "Yay",
+    "Лето"
+  ],
+  "Spring": [
+    "Yaz",
+    "Весна"
+  ],
+  "Autumn": [
+    "Payız",
+    "Осень"
+  ],
+  "Winter": [
+    "Qış",
+    "Зима"
+  ],
+  "Light": [
+    "Açıq",
+    "Светлая"
+  ],
+  "Lighting": [
+    "İşıqlandırma",
+    "Освещение"
+  ],
+  "Left": [
+    "Sol",
+    "Слева"
+  ],
+  "Right": [
+    "Sağ",
+    "Справа"
+  ],
+  "Mood": [
+    "Atmosfer",
+    "Настроение"
+  ],
+  "Day": [
+    "Gündüz",
+    "День"
+  ],
+  "Dusk": [
+    "Alaqaranlıq",
+    "Сумерки"
+  ],
+  "Frost": [
+    "Şaxta",
+    "Мороз"
+  ],
+  "Shadow": [
+    "Kölgə",
+    "Тень"
+  ],
+  "Density %": [
+    "Sıxlıq, %",
+    "Плотность, %"
+  ],
+  "Detail %": [
+    "Detal, %",
+    "Детализация, %"
+  ],
+  "Trunk %": [
+    "Gövdə, %",
+    "Ствол, %"
+  ],
+  "Wind %": [
+    "Külək, %",
+    "Ветер, %"
+  ],
+  "Pixel resolution": [
+    "Piksel ayırdetməsi",
+    "Разрешение пикселей"
+  ],
+  "Details & color": [
+    "Detallar və rəng",
+    "Детали и цвет"
+  ],
+  "Accent": [
+    "Vurğu rəngi",
+    "Цвет акцента"
+  ],
+  "Custom accent": [
+    "Xüsusi vurğu rəngi",
+    "Свой цвет акцента"
+  ],
+  "Compare": [
+    "Müqayisə et",
+    "Сравнить"
+  ],
+  "Cycle backdrop": [
+    "Fonu dəyiş",
+    "Сменить фон"
+  ],
+  "Generated preview": [
+    "Yaradılmış resursun önizləməsi",
+    "Предпросмотр ресурса"
+  ],
+  "Local render": [
+    "Lokal render",
+    "Локальный рендер"
+  ],
+  "Code": [
+    "Kod",
+    "Код"
+  ],
+  "Copy": [
+    "Kopyala",
+    "Копировать"
+  ],
+  "Copied": [
+    "Kopyalandı",
+    "Скопировано"
+  ],
+  "Select text below": [
+    "Aşağıdakı mətni seçin",
+    "Выделите текст ниже"
+  ],
+  "Asset pack": [
+    "Resurs paketi",
+    "Набор ресурсов"
+  ],
+  "Create all 6": [
+    "Altısını da yarat",
+    "Создать все 6"
+  ],
+  "Rendering…": [
+    "Render edilir…",
+    "Рендеринг…"
+  ],
+  "Check parameters": [
+    "Parametrləri yoxlayın",
+    "Проверьте параметры"
+  ],
+  "Check settings": [
+    "Parametrləri yoxlayın",
+    "Проверьте настройки"
+  ],
+  "Contact sheet": [
+    "Önizləmə vərəqi",
+    "Лист предпросмотра"
+  ],
+  "Select a style to inspect it": [
+    "Baxmaq üçün üslub seçin",
+    "Выберите стиль для просмотра"
+  ],
+  "Same seed · 6 styles": [
+    "Eyni toxum · 6 üslub",
+    "Один сид · 6 стилей"
+  ],
+  "Includes textures and atlas": [
+    "Teksturalar və atlas daxildir",
+    "Текстуры и атлас в комплекте"
+  ],
+  "Draft saved · inspect in Quality Lab": [
+    "Qaralama saxlanıldı · keyfiyyəti yoxlayın",
+    "Черновик сохранён · проверьте качество"
+  ],
+  "{count} selected": [
+    "{count} seçilib",
+    "Выбрано: {count}"
+  ],
+  "Create {count}": [
+    "{count} resurs yarat",
+    "Создать {count}"
+  ],
+  "{count} editable layers · {format}": [
+    "{count} redaktə edilən qat · {format}",
+    "Слоёв для редактирования: {count} · {format}"
+  ],
+  "Pixel art": [
+    "Piksel sənəti",
+    "Пиксель-арт"
+  ],
+  "Flat vector": [
+    "Yastı vektor",
+    "Плоский вектор"
+  ],
+  "Cartoon": [
+    "Cizgi üslubu",
+    "Мультяшный"
+  ],
+  "Watercolor": [
+    "Akvarel",
+    "Акварель"
+  ],
+  "Pen & ink": [
+    "Qələm və mürəkkəb",
+    "Перо и тушь"
+  ],
+  "Neon": [
+    "Neon",
+    "Неон"
+  ],
+  "Wild Oak": [
+    "Yabanı palıd",
+    "Дикий дуб"
+  ],
+  "Mountain Pine": [
+    "Dağ şamı",
+    "Горная сосна"
+  ],
+  "Cherry Blossom": [
+    "Albalı çiçəyi",
+    "Цветущая вишня"
+  ],
+  "Island Palm": [
+    "Ada palması",
+    "Островная пальма"
+  ],
+  "Berry Bush": [
+    "Giləmeyvə kolu",
+    "Ягодный куст"
+  ],
+  "Fly Agaric": [
+    "Milçəkqıran",
+    "Мухомор"
+  ],
+  "Wildflowers": [
+    "Çöl çiçəkləri",
+    "Полевые цветы"
+  ],
+  "Meadow Grass": [
+    "Çəmən otu",
+    "Луговая трава"
+  ],
+  "Mossy Rocks": [
+    "Mamırlı qayalar",
+    "Камни со мхом"
+  ],
+  "Desert Cactus": [
+    "Səhra kaktusu",
+    "Пустынный кактус"
+  ],
+  "Cloud": [
+    "Bulud",
+    "Облако"
+  ],
+  "Forest Cottage": [
+    "Meşə evi",
+    "Лесной домик"
+  ],
+  "Watchtower": [
+    "Gözətçi qülləsi",
+    "Сторожевая башня"
+  ],
+  "Wooden Fence": [
+    "Taxta hasar",
+    "Деревянный забор"
+  ],
+  "Brass Lantern": [
+    "Bürünc fənər",
+    "Латунный фонарь"
+  ],
+  "Treasure Chest": [
+    "Xəzinə sandığı",
+    "Сундук с сокровищами"
+  ],
+  "Elixir": [
+    "İksir",
+    "Эликсир"
+  ],
+  "Crystal Cluster": [
+    "Kristal topası",
+    "Группа кристаллов"
+  ],
+  "Nature": [
+    "Təbiət",
+    "Природа"
+  ],
+  "Architecture": [
+    "Memarlıq",
+    "Архитектура"
+  ],
+  "Effects": [
+    "Effektlər",
+    "Эффекты"
+  ],
+  "Props": [
+    "Dekor",
+    "Реквизит"
+  ],
+  "Characters": [
+    "Personajlar",
+    "Персонажи"
+  ],
+  "Terrain": [
+    "Ərazi",
+    "Ландшафт"
+  ],
+  "Items": [
+    "Əşyalar",
+    "Предметы"
+  ],
+  "": [
+    null,
+    null
+  ],
+  "Export Center": [
+    "İxrac mərkəzi",
+    "Центр экспорта"
+  ],
+  "PNG · current frame": [
+    "PNG · cari kadr",
+    "PNG · текущий кадр"
+  ],
+  "SVG · vector paths and embedded raster layers": [
+    "SVG · vektor konturları və raster qatlar",
+    "SVG · векторные контуры и растровые слои"
+  ],
+  "Sprite sheet · PNG + JSON": [
+    "Sprayt vərəqi · PNG + JSON",
+    "Таблица спрайтов · PNG + JSON"
+  ],
+  "Individual frames · ZIP": [
+    "Ayrı kadrlar · ZIP",
+    "Отдельные кадры · ZIP"
+  ],
+  "Animated GIF": [
+    "Animasiyalı GIF",
+    "Анимированный GIF"
+  ],
+  "Animated PNG": [
+    "Animasiyalı PNG",
+    "Анимированный PNG"
+  ],
+  "Metadata · JSON": [
+    "Metaməlumat · JSON",
+    "Метаданные · JSON"
+  ],
+  "Project atlas · PNG + JSON": [
+    "Layihə atlası · PNG + JSON",
+    "Атлас проекта · PNG + JSON"
+  ],
+  "Phaser · atlas and loader": [
+    "Phaser · atlas və yükləyici",
+    "Phaser · атлас и загрузчик"
+  ],
+  "Godot 4 · SpriteFrames loader": [
+    "Godot 4 · SpriteFrames yükləyicisi",
+    "Godot 4 · загрузчик SpriteFrames"
+  ],
+  "Project pack · ZIP": [
+    "Layihə paketi · ZIP",
+    "Пакет проекта · ZIP"
+  ],
+  "Approved assets · ZIP": [
+    "Təsdiqli resurslar · ZIP",
+    "Утверждённые ресурсы · ZIP"
+  ],
+  "Select an asset first": [
+    "Əvvəlcə resurs seçin",
+    "Сначала выберите ресурс"
+  ],
+  "Open an asset first": [
+    "Əvvəlcə resurs açın",
+    "Сначала откройте ресурс"
+  ],
+  "Export created": [
+    "İxrac hazırdır",
+    "Экспорт готов"
+  ],
+  "Format": [
+    "Format",
+    "Формат"
+  ],
+  "Nearest-neighbor scale": [
+    "Ən yaxın qonşu miqyası",
+    "Масштаб ближайшим соседом"
+  ],
+  "Columns · 0 for auto": [
+    "Sütunlar · avtomatik üçün 0",
+    "Столбцы · 0 для авто"
+  ],
+  "Padding": [
+    "Boşluq",
+    "Отступ"
+  ],
+  "Extrusion": [
+    "Kənar piksellərin uzadılması",
+    "Расширение краёв"
+  ],
+  "Trim transparent margins": [
+    "Şəffaf kənarları kəs",
+    "Обрезать прозрачные поля"
+  ],
+  "Asset properties": [
+    "Resurs xüsusiyyətləri",
+    "Свойства ресурса"
+  ],
+  "Edit asset properties": [
+    "Resurs xüsusiyyətlərini dəyiş",
+    "Изменить свойства ресурса"
+  ],
+  "Edit properties": [
+    "Xüsusiyyətləri dəyiş",
+    "Изменить свойства"
+  ],
+  "Asset name": [
+    "Resurs adı",
+    "Имя ресурса"
+  ],
+  "Asset ID": [
+    "Resurs ID-si",
+    "ID ресурса"
+  ],
+  "Category": [
+    "Kateqoriya",
+    "Категория"
+  ],
+  "Name": [
+    "Ad",
+    "Имя"
+  ],
+  "Description": [
+    "Təsvir",
+    "Описание"
+  ],
+  "License": [
+    "Lisenziya",
+    "Лицензия"
+  ],
+  "Perspective": [
+    "Perspektiv",
+    "Перспектива"
+  ],
+  "Review status": [
+    "Baxış vəziyyəti",
+    "Статус проверки"
+  ],
+  "Tags · comma separated": [
+    "Teqlər · vergüllə ayırın",
+    "Теги · через запятую"
+  ],
+  "Pixel scale": [
+    "Piksel miqyası",
+    "Масштаб пикселя"
+  ],
+  "World scale": [
+    "Dünya miqyası",
+    "Масштаб мира"
+  ],
+  "Tile size": [
+    "Tayl ölçüsü",
+    "Размер тайла"
+  ],
+  "Resize canvas": [
+    "Kətanın ölçüsünü dəyiş",
+    "Изменить размер холста"
+  ],
+  "Resize": [
+    "Ölçünü dəyiş",
+    "Изменить размер"
+  ],
+  "All layers and frames use nearest-neighbor scaling.": [
+    "Bütün qat və kadrlar ən yaxın qonşu üsulu ilə miqyaslanır.",
+    "Все слои и кадры масштабируются методом ближайшего соседа."
+  ],
+  "Color adjustments": [
+    "Rəng düzəlişləri",
+    "Коррекция цвета"
+  ],
+  "Adjust colors": [
+    "Rəngləri tənzimlə",
+    "Настроить цвета"
+  ],
+  "Hue °": [
+    "Rəng tonu, °",
+    "Цветовой тон, °"
+  ],
+  "Brightness": [
+    "Parlaqlıq",
+    "Яркость"
+  ],
+  "Saturation %": [
+    "Doyğunluq, %",
+    "Насыщенность, %"
+  ],
+  "Contrast %": [
+    "Kontrast, %",
+    "Контраст, %"
+  ],
+  "Apply to asset": [
+    "Resursa tətbiq et",
+    "Применить к ресурсу"
+  ],
+  "Correction options": [
+    "Düzəliş seçimləri",
+    "Параметры коррекции"
+  ],
+  "Map colors to the active palette": [
+    "Rəngləri aktiv palitraya uyğunlaşdır",
+    "Сопоставить цвета с активной палитрой"
+  ],
+  "Remove isolated pixels": [
+    "Tək pikselləri sil",
+    "Удалить одиночные пиксели"
+  ],
+  "Choose a correction first": [
+    "Əvvəlcə düzəliş seçin",
+    "Сначала выберите коррекцию"
+  ],
+  "Check the preview after correction. Intentional single-pixel details can be lost.": [
+    "Düzəlişdən sonra önizləməni yoxlayın. Tək piksellik detallar itə bilər.",
+    "Проверьте результат после коррекции. Одиночные пиксели в деталях могут исчезнуть."
+  ],
+  "Run corrections": [
+    "Düzəlişləri icra et",
+    "Запустить коррекцию"
+  ],
+  "Technical checks": [
+    "Texniki yoxlamalar",
+    "Технические проверки"
+  ],
+  "Visual review": [
+    "Vizual baxış",
+    "Визуальная проверка"
+  ],
+  "Detailed report": [
+    "Ətraflı hesabat",
+    "Подробный отчёт"
+  ],
+  "Approve and lock": [
+    "Təsdiqlə və kilidlə",
+    "Утвердить и заблокировать"
+  ],
+  "Revoke approval": [
+    "Təsdiqi geri götür",
+    "Отозвать утверждение"
+  ],
+  "Visually inspect the asset before approving. Approval locks this version.": [
+    "Təsdiqdən əvvəl resursa baxın. Təsdiq bu versiyanı kilidləyir.",
+    "Осмотрите ресурс перед утверждением. Утверждённая версия блокируется."
+  ],
+  "Revoking approval allows further changes.": [
+    "Təsdiqi geri götürdükdə yenidən redaktə etmək olur.",
+    "После отзыва утверждения редактирование снова доступно."
+  ],
+  "Delete asset": [
+    "Resursu sil",
+    "Удалить ресурс"
+  ],
+  "Generate asset": [
+    "Resurs yarat",
+    "Создать ресурс"
+  ],
+  "Import PNG": [
+    "PNG idxal et",
+    "Импорт PNG"
+  ],
+  "Animation, tiles and textures": [
+    "Animasiya, tayllar və teksturalar",
+    "Анимация, тайлы и текстуры"
+  ],
+  "Create animation loop": [
+    "Animasiya dövrü yarat",
+    "Создать цикл анимации"
+  ],
+  "Motion layer": [
+    "Hərəkət qatı",
+    "Слой движения"
+  ],
+  "Motion": [
+    "Hərəkət",
+    "Движение"
+  ],
+  "Frames": [
+    "Kadrlar",
+    "Кадры"
+  ],
+  "FPS": [
+    "Kadr/san",
+    "Кадр/с"
+  ],
+  "Travel · px": [
+    "Yerdəyişmə, px",
+    "Смещение, пикс."
+  ],
+  "This replaces the timeline. Other layers keep their base pixels.": [
+    "Zaman xətti yenidən qurulur. Digər qatların əsas pikselləri saxlanılır.",
+    "Шкала времени будет заменена. Базовые пиксели остальных слоёв сохранятся."
+  ],
+  "Frame range & FPS": [
+    "Kadr aralığı və sürəti",
+    "Диапазон кадров и частота"
+  ],
+  "Frame range": [
+    "Kadr aralığı",
+    "Диапазон кадров"
+  ],
+  "First frame": [
+    "İlk kadr",
+    "Первый кадр"
+  ],
+  "Last frame": [
+    "Son kadr",
+    "Последний кадр"
+  ],
+  "Animation tag": [
+    "Animasiya teqi",
+    "Тег анимации"
+  ],
+  "Frames per second": [
+    "Saniyədə kadr",
+    "Кадров в секунду"
+  ],
+  "Reverse the selected frames": [
+    "Kadr sırasını tərsinə çevir",
+    "Развернуть порядок кадров"
+  ],
+  "Insert base frame": [
+    "Əsas kadrı əlavə et",
+    "Вставить базовый кадр"
+  ],
+  "Copy previous cel": [
+    "Əvvəlki qat kadrını kopyala",
+    "Копировать предыдущую ячейку"
+  ],
+  "Blank cel": [
+    "Qat kadrını boşalt",
+    "Очистить ячейку"
+  ],
+  "Restore base cel": [
+    "Qatın əsas kadrını bərpa et",
+    "Восстановить базовую ячейку"
+  ],
+  "Update frames": [
+    "Kadrları yenilə",
+    "Обновить кадры"
+  ],
+  "Duration · milliseconds": [
+    "Müddət, millisaniyə",
+    "Длительность, мс"
+  ],
+  "Tag": [
+    "Teq",
+    "Тег"
+  ],
+  "Event": [
+    "Hadisə",
+    "Событие"
+  ],
+  "Layer keyframe": [
+    "Qatın açar kadrı",
+    "Ключевой кадр слоя"
+  ],
+  "Offset X": [
+    "X yerdəyişməsi",
+    "Смещение X"
+  ],
+  "Offset Y": [
+    "Y yerdəyişməsi",
+    "Смещение Y"
+  ],
+  "Target frame": [
+    "Hədəf kadr",
+    "Целевой кадр"
+  ],
+  "Interpolation": [
+    "İnterpolyasiya",
+    "Интерполяция"
+  ],
+  "Set keyframe": [
+    "Açar kadrı təyin et",
+    "Задать ключевой кадр"
+  ],
+  "Choose a later target to interpolate from the current position. The other tracks remain fixed.": [
+    "Cari mövqedən keçid üçün sonrakı kadrı seçin. Digər cığırlar sabit qalır.",
+    "Выберите более поздний кадр для перехода из текущего положения. Остальные дорожки останутся неподвижны."
+  ],
+  "Slice sprite sheet": [
+    "Sprayt vərəqini böl",
+    "Нарезать таблицу спрайтов"
+  ],
+  "Slice sheet": [
+    "Vərəqi böl",
+    "Нарезать таблицу"
+  ],
+  "Extract frames": [
+    "Kadrları çıxar",
+    "Извлечь кадры"
+  ],
+  "No regular transparent gutters detected. Enter a cell size.": [
+    "Bərabər şəffaf aralıq tapılmadı. Xana ölçüsünü daxil edin.",
+    "Равномерные прозрачные промежутки не найдены. Введите размер ячейки."
+  ],
+  "Detected {columns} × {rows} cells from transparent gutters. Check cell size before extracting.": [
+    "Şəffaf aralıqlara görə {columns} × {rows} xana tapıldı. Kəsməzdən əvvəl ölçünü yoxlayın.",
+    "По прозрачным промежуткам найдено {columns} × {rows} ячеек. Проверьте размер перед нарезкой."
+  ],
+  "Commands": [
+    "Əmrlər",
+    "Команды"
+  ],
+  "Search": [
+    "Axtar",
+    "Поиск"
+  ],
+  "Keyboard shortcuts": [
+    "Klaviatura qısayolları",
+    "Горячие клавиши"
+  ],
+  "Generator": [
+    "Generator",
+    "Генератор"
+  ],
+  "Tree · procedural": [
+    "Ağac · prosedur",
+    "Дерево · процедурное"
+  ],
+  "Cottage · procedural": [
+    "Ev · prosedur",
+    "Домик · процедурный"
+  ],
+  "Character · woodland traveler": [
+    "Personaj · meşə səyyahı",
+    "Персонаж · лесной путник"
+  ],
+  "Particles · loop": [
+    "Zərrəciklər · dövr",
+    "Частицы · цикл"
+  ],
+  "Seamless material": [
+    "Tikişsiz material",
+    "Бесшовный материал"
+  ],
+  "Autotile atlas": [
+    "Avtotayl atlası",
+    "Атлас автотайлов"
+  ],
+  "Species": [
+    "Növ",
+    "Вид"
+  ],
+  "Leaf density %": [
+    "Yarpaq sıxlığı, %",
+    "Плотность листвы, %"
+  ],
+  "Trunk height %": [
+    "Gövdə hündürlüyü, %",
+    "Высота ствола, %"
+  ],
+  "Material": [
+    "Material",
+    "Материал"
+  ],
+  "Mask set": [
+    "Maska dəsti",
+    "Набор масок"
+  ],
+  "Foreground": [
+    "Ön plan",
+    "Передний план"
+  ],
+  "Background": [
+    "Fon",
+    "Фон"
+  ],
+  "Variants": [
+    "Variantlar",
+    "Варианты"
+  ],
+  "Hue range °": [
+    "Ton aralığı, °",
+    "Диапазон тона, °"
+  ],
+  "Scale": [
+    "Miqyas",
+    "Масштаб"
+  ],
+  "Hood": [
+    "Başlıq",
+    "Капюшон"
+  ],
+  "Scarf": [
+    "Şərf",
+    "Шарф"
+  ],
+  "Skin": [
+    "Dəri",
+    "Кожа"
+  ],
+  "Effect": [
+    "Effekt",
+    "Эффект"
+  ],
+  "Count": [
+    "Say",
+    "Количество"
+  ],
+  "Builds a house with editable roof, window, wall and garden layers.": [
+    "Damı, pəncərələri, divarları və bağı ayrı qatlardan ibarət ev yaradır.",
+    "Создаёт дом с отдельными слоями крыши, окон, стен и сада."
+  ],
+  "Generated locally · ready for review": [
+    "Lokal yaradılıb · baxışa hazırdır",
+    "Создано локально · готово к проверке"
+  ],
+  "Created with local generator": [
+    "Lokal generatorla yaradılıb",
+    "Создано локальным генератором"
+  ],
+  "Create map": [
+    "Xəritəni yarat",
+    "Создать карту"
+  ],
+  "Create scene": [
+    "Səhnə yarat",
+    "Создать сцену"
+  ],
+  "Scene name": [
+    "Səhnə adı",
+    "Имя сцены"
+  ],
+  "Columns": [
+    "Sütunlar",
+    "Столбцы"
+  ],
+  "Rows": [
+    "Sətirlər",
+    "Строки"
+  ],
+  "River width %": [
+    "Çay eni, %",
+    "Ширина реки, %"
+  ],
+  "Vegetation %": [
+    "Bitki örtüyü, %",
+    "Растительность, %"
+  ],
+  "Map · 1 foreground, 0 background": [
+    "Xəritə · 1 ön plan, 0 fon",
+    "Карта · 1 передний план, 0 фон"
+  ],
+  "Each row must have the same length. Use the map brush to repaint and update adjacent tiles.": [
+    "Sətirlər eyni uzunluqda olmalıdır. Taylları və qonşularını yeniləmək üçün xəritə fırçasından istifadə edin.",
+    "Все строки должны быть одинаковой длины. Кисть карты обновляет выбранные и соседние тайлы."
+  ],
+  "Compose a layered environment using nature sprites from this project. Drag library assets onto the resulting scene to place more objects.": [
+    "Layihədəki təbiət resursları ilə qatlı mühit qurun. Daha çox obyekt əlavə etmək üçün kitabxanadan səhnəyə sürükləyin.",
+    "Создайте многослойную сцену из природных спрайтов проекта. Дополнительные объекты перетащите из библиотеки на сцену."
+  ],
+  "Brush": [
+    "Fırça",
+    "Кисть"
+  ],
+  "Preset": [
+    "Hazır parametr",
+    "Набор настроек"
+  ],
+  "Diameter · px": [
+    "Diametr, px",
+    "Диаметр, пикс."
+  ],
+  "Spacing": [
+    "Addım",
+    "Интервал"
+  ],
+  "Hardness %": [
+    "Sərtlik, %",
+    "Жёсткость, %"
+  ],
+  "Texture": [
+    "Tekstura",
+    "Текстура"
+  ],
+  "Radial copies": [
+    "Radial nüsxələr",
+    "Радиальные копии"
+  ],
+  "Round tip": [
+    "Dairəvi uc",
+    "Круглый кончик"
+  ],
+  "Use brush": [
+    "Fırçanı seç",
+    "Выбрать кисть"
+  ],
+  "Magic wand": [
+    "Sehrli çubuq",
+    "Волшебная палочка"
+  ],
+  "Select foreground color": [
+    "Ön plan rəngini seç",
+    "Выделить основной цвет"
+  ],
+  "Grow, shrink or feather": [
+    "Genişləndir, daralt və ya yumşalt",
+    "Расширить, сузить или растушевать"
+  ],
+  "Refine selection": [
+    "Seçimi dəqiqləşdir",
+    "Уточнить выделение"
+  ],
+  "Invert": [
+    "Tərsinə çevir",
+    "Инвертировать"
+  ],
+  "Clear pixels": [
+    "Pikselləri sil",
+    "Очистить пиксели"
+  ],
+  "Deselect": [
+    "Seçimi ləğv et",
+    "Снять выделение"
+  ],
+  "Clear selection": [
+    "Seçimi ləğv et",
+    "Снять выделение"
+  ],
+  "Operation": [
+    "Əməliyyat",
+    "Операция"
+  ],
+  "Radius · px": [
+    "Radius, px",
+    "Радиус, пикс."
+  ],
+  "Mask from selection": [
+    "Seçimdən maska yarat",
+    "Создать маску из выделения"
+  ],
+  "Remove mask": [
+    "Maskanı sil",
+    "Удалить маску"
+  ],
+  "Flip horizontal": [
+    "Üfüqi çevir",
+    "Отразить по горизонтали"
+  ],
+  "Rotate layer": [
+    "Qatı fırlat",
+    "Повернуть слой"
+  ],
+  "Rotate": [
+    "Fırlat",
+    "Повернуть"
+  ],
+  "Angle · degrees": [
+    "Bucaq, dərəcə",
+    "Угол, градусы"
+  ],
+  "Pixels outside the canvas will be clipped.": [
+    "Kətandan kənardakı piksellər kəsiləcək.",
+    "Пиксели за пределами холста будут обрезаны."
+  ],
+  "Merge down": [
+    "Aşağı qatla birləşdir",
+    "Объединить с нижним слоем"
+  ],
+  "Vector paths": [
+    "Vektor konturları",
+    "Векторные контуры"
+  ],
+  "Paths": [
+    "Konturlar",
+    "Контуры"
+  ],
+  "Apply paths": [
+    "Konturları tətbiq et",
+    "Применить контуры"
+  ],
+  "Replace the selected vector layer": [
+    "Seçilmiş vektor qatını əvəz et",
+    "Заменить выбранный векторный слой"
+  ],
+  "Edit paths in canvas coordinates. SVG export preserves the curves.": [
+    "Konturları kətan koordinatları ilə redaktə edin. SVG ixracı əyriləri saxlayır.",
+    "Редактируйте контуры в координатах холста. Экспорт SVG сохраняет кривые."
+  ],
+  "Dither alternates the foreground and background colors. X swaps them. Radial copies rotate around the layer center.": [
+    "Dithering ön plan və fon rənglərini növbələyir. X rənglərin yerini dəyişir. Radial nüsxələr qatın mərkəzi ətrafında fırlanır.",
+    "Дизеринг чередует основной и фоновый цвета. Клавиша X меняет их местами. Радиальные копии вращаются вокруг центра слоя."
+  ],
+  "Profile name": [
+    "Profil adı",
+    "Имя профиля"
+  ],
+  "Default local renderer": [
+    "Standart lokal renderer",
+    "Локальный рендерер по умолчанию"
+  ],
+  "Atmosphere": [
+    "Atmosfer",
+    "Атмосфера"
+  ],
+  "Lighting direction": [
+    "İşıq istiqaməti",
+    "Направление света"
+  ],
+  "Shading": [
+    "Kölgələmə",
+    "Затенение"
+  ],
+  "Palette · hex codes": [
+    "Palitra · HEX kodları",
+    "Палитра · HEX-коды"
+  ],
+  "Constrain generated colors and brush ink": [
+    "Yaranan rəngləri və fırçanı palitra ilə məhdudlaşdır",
+    "Ограничить цвета генерации и кисти палитрой"
+  ],
+  "Save profile": [
+    "Profili saxla",
+    "Сохранить профиль"
+  ],
+  "Save palette JSON": [
+    "Palitranı JSON kimi saxla",
+    "Сохранить палитру в JSON"
+  ],
+  "Extract from asset": [
+    "Resursdan çıxar",
+    "Извлечь из ресурса"
+  ],
+  "Extract palette": [
+    "Palitranı çıxar",
+    "Извлечь палитру"
+  ],
+  "Map to palette": [
+    "Palitraya uyğunlaşdır",
+    "Сопоставить с палитрой"
+  ],
+  "Use palette": [
+    "Palitranı istifadə et",
+    "Использовать палитру"
+  ],
+  "Asset has no visible pixels": [
+    "Resursda görünən piksel yoxdur",
+    "В ресурсе нет видимых пикселей"
+  ],
+  "Replace the active palette and keep this asset as a style reference.": [
+    "Aktiv palitranı əvəz et və resursu üslub istinadı kimi saxla.",
+    "Замените активную палитру и сохраните ресурс как референс стиля."
+  ],
+  "Tool registry": [
+    "Alət reyestri",
+    "Реестр инструментов"
+  ],
+  "MCP tool registry": [
+    "MCP alət reyestri",
+    "Реестр инструментов MCP"
+  ],
+  "Tool": [
+    "Alət",
+    "Инструмент"
+  ],
+  "JSON arguments": [
+    "JSON arqumentləri",
+    "Аргументы JSON"
+  ],
+  "Schema and example": [
+    "Sxem və nümunə",
+    "Схема и пример"
+  ],
+  "Run tool": [
+    "Aləti icra et",
+    "Запустить инструмент"
+  ],
+  "Tool calls": [
+    "Alət çağırışları",
+    "Вызовы инструментов"
+  ],
+  "Workflow Builder": [
+    "İş axını qurucusu",
+    "Конструктор процессов"
+  ],
+  "Run workflow": [
+    "İş axınını icra et",
+    "Запустить процесс"
+  ],
+  "Run batch": [
+    "Toplu əməliyyatı icra et",
+    "Выполнить пакет"
+  ],
+  "Run an atomic transaction. $last refers to the previous asset.": [
+    "Atomik tranzaksiyanı icra edin. $last əvvəlki resursu bildirir.",
+    "Выполните атомарную транзакцию. $last ссылается на предыдущий ресурс."
+  ],
+  "Image providers": [
+    "Şəkil provayderləri",
+    "Поставщики изображений"
+  ],
+  "Not configured": [
+    "Quraşdırılmayıb",
+    "Не настроено"
+  ],
+  "Provider": [
+    "Provayder",
+    "Поставщик"
+  ],
+  "Image prompt": [
+    "Şəkil təsviri",
+    "Запрос изображения"
+  ],
+  "Send current PNG as reference": [
+    "Cari PNG-ni istinad kimi göndər",
+    "Отправить текущий PNG как референс"
+  ],
+  "Mask from current selection": [
+    "Cari seçimdən maska yarat",
+    "Маска из текущего выделения"
+  ],
+  "Remove solid border and trim": [
+    "Bircins çərçivəni sil və kəs",
+    "Удалить однотонную рамку и обрезать"
+  ],
+  "Map to active palette": [
+    "Aktiv palitraya uyğunlaşdır",
+    "Сопоставить с активной палитрой"
+  ],
+  "Send request": [
+    "Sorğu göndər",
+    "Отправить запрос"
+  ],
+  "Draft ready for visual review": [
+    "Qaralama vizual baxışa hazırdır",
+    "Черновик готов к визуальной проверке"
+  ],
+  "Art guides": [
+    "Rəsm bələdçiləri",
+    "Руководства по рисованию"
+  ],
+  "Supported prompts": [
+    "Dəstəklənən sorğular",
+    "Поддерживаемые запросы"
+  ],
+  "Open Generator Lab": [
+    "Generator studiyasını aç",
+    "Открыть студию генерации"
+  ],
+  "Randomize seed each time": [
+    "Hər dəfə təsadüfi toxum seç",
+    "Каждый раз выбирать случайный сид"
+  ],
+  "Name snapshot": [
+    "Anlıq görüntüyə ad ver",
+    "Назвать снимок"
+  ],
+  "Snapshot name": [
+    "Anlıq görüntünün adı",
+    "Имя снимка"
+  ],
+  "Snapshot": [
+    "Anlıq görüntü",
+    "Снимок"
+  ],
+  "Current": [
+    "Cari",
+    "Текущий"
+  ],
+  "Compare and restore": [
+    "Müqayisə et və bərpa et",
+    "Сравнить и восстановить"
+  ],
+  "Restore revision": [
+    "Versiyanı bərpa et",
+    "Восстановить версию"
+  ],
+  "Restore project": [
+    "Layihəni bərpa et",
+    "Восстановить проект"
+  ],
+  "Untitled": [
+    "Adsız",
+    "Без названия"
+  ],
+  "Language": [
+    "Dil",
+    "Язык"
+  ],
+  "Interface language": [
+    "İnterfeys dili",
+    "Язык интерфейса"
+  ],
+  "Appearance": [
+    "Görünüş",
+    "Оформление"
+  ],
+  "Dark": [
+    "Tünd",
+    "Тёмная"
+  ],
+  "System": [
+    "Sistem",
+    "Системная"
+  ],
+  "Preferences": [
+    "Seçimlər",
+    "Параметры"
+  ],
+  "Editor": [
+    "Redaktor",
+    "Редактор"
+  ],
+  "Shortcuts": [
+    "Qısayollar",
+    "Горячие клавиши"
+  ],
+  "Help": [
+    "Kömək",
+    "Справка"
+  ],
+  "Quick start": [
+    "İşə başlama",
+    "Быстрый старт"
+  ],
+  "Show pixel grid on startup": [
+    "Başlanğıcda piksel torunu göstər",
+    "Показывать пиксельную сетку при запуске"
+  ],
+  "Snap to tile grid on startup": [
+    "Başlanğıcda tayl toruna hizala",
+    "Привязывать к тайлам при запуске"
+  ],
+  "Use checkerboard for transparency": [
+    "Şəffaflığı damalı fonda göstər",
+    "Показывать прозрачность на шахматном фоне"
+  ],
+  "Theme": [
+    "Mövzu",
+    "Тема"
+  ],
+  "Reset preferences": [
+    "Seçimləri sıfırla",
+    "Сбросить параметры"
+  ],
+  "Save settings": [
+    "Parametrləri saxla",
+    "Сохранить настройки"
+  ],
+  "Settings saved": [
+    "Parametrlər saxlanıldı",
+    "Настройки сохранены"
+  ],
+  "Preferences reset": [
+    "Seçimlər sıfırlandı",
+    "Параметры сброшены"
+  ],
+  "Language and appearance are saved in this browser.": [
+    "Dil və görünüş bu brauzerdə saxlanılır.",
+    "Язык и оформление сохраняются в этом браузере."
+  ],
+  "These defaults apply when the editor opens. Use the canvas toolbar to change them for the current session.": [
+    "Bu seçimlər redaktor açıldıqda tətbiq edilir. Cari sessiyada onları kətan panelindən dəyişin.",
+    "Эти параметры действуют при открытии редактора. В текущем сеансе их можно изменить на панели холста."
+  ],
+  "Project data": [
+    "Layihə məlumatları",
+    "Данные проекта"
+  ],
+  "Active project": [
+    "Aktiv layihə",
+    "Активный проект"
+  ],
+  "Export project backup": [
+    "Layihə paketini ixrac et",
+    "Экспортировать пакет проекта"
+  ],
+  "The export includes asset images and metadata. The SQLite database holds the full editing history.": [
+    "İxraca resurs təsvirləri və metaməlumat daxildir. Tam redaktə tarixçəsi SQLite bazasında saxlanılır.",
+    "Экспорт включает изображения и метаданные ресурсов. Полная история правок хранится в базе SQLite."
+  ],
+  "Open export center": [
+    "İxrac mərkəzini aç",
+    "Открыть центр экспорта"
+  ],
+  "Search shortcuts…": [
+    "Qısayolları axtar…",
+    "Поиск сочетаний…"
+  ],
+  "No matching shortcuts": [
+    "Uyğun qısayol tapılmadı",
+    "Подходящих сочетаний нет"
+  ],
+  "Keyboard shortcut": [
+    "Klaviatura qısayolu",
+    "Сочетание клавиш"
+  ],
+  "New to Spriteforge?": [
+    "Spriteforge ilə ilk dəfə işləyirsiniz?",
+    "Впервые в Spriteforge?"
+  ],
+  "Start with the bundled Woodland Tales project or generate a test asset to learn the editor.": [
+    "Redaktoru öyrənmək üçün Woodland Tales layihəsini açın və ya sınaq resursu yaradın.",
+    "Откройте встроенный проект Woodland Tales или создайте пробный ресурс, чтобы освоить редактор."
+  ],
+  "Create and compare": [
+    "Yarat və müqayisə et",
+    "Создание и сравнение"
+  ],
+  "Open Create, choose a subject, and use Compare to preview six styles with the same seed. Generate saves an editable asset. ZIP exports the preview as a pack.": [
+    "Yarat menyusunda obyekt seçin və eyni toxumla altı üsluba baxmaq üçün Müqayisə et düyməsini basın. Yarat resursu saxlayır, ZIP isə paketi ixrac edir.",
+    "В разделе «Создать» выберите объект и нажмите «Сравнить», чтобы увидеть шесть стилей с одним сидом. «Создать» сохранит редактируемый ресурс, ZIP экспортирует пакет."
+  ],
+  "Draw on layers": [
+    "Qatlarda çək",
+    "Рисование по слоям"
+  ],
+  "Select an asset in the library. Choose or add a layer, then use Pencil or Eraser on the canvas. The eye toggles visibility and the lock protects a layer.": [
+    "Kitabxanada resurs seçin. Qat seçin və ya əlavə edin. Kətanda karandaş və ya pozandan istifadə edin. Göz görünüşü dəyişir, kilid qatı qoruyur.",
+    "Выберите ресурс в библиотеке. Выберите или добавьте слой и используйте карандаш или ластик. Значок глаза переключает видимость, а замок защищает слой."
+  ],
+  "Animate a layer": [
+    "Qatı animasiya et",
+    "Анимация слоя"
+  ],
+  "Open Animation, select a layer, and use Loop to add motion. Select a frame and use the diamond button to adjust a keyframe.": [
+    "Animasiya bölməsində qat seçin və hərəkət vermək üçün Dövr düyməsini basın. Kadr seçin və açar kadrı dəyişmək üçün romb düyməsini basın.",
+    "Откройте «Анимация», выберите слой и добавьте движение кнопкой «Цикл». Выберите кадр и нажмите на ромб, чтобы изменить ключевой кадр."
+  ],
+  "Review and export": [
+    "Yoxla və ixrac et",
+    "Проверка и экспорт"
+  ],
+  "Open Quality Lab from Properties and inspect the image after technical checks. Use Export for a PNG or choose an atlas, animation, or engine pack.": [
+    "Xüsusiyyətlərdən keyfiyyət yoxlamasını açın və texniki yoxlamalardan sonra şəklə baxın. İxrac menyusundan PNG, atlas, animasiya və ya oyun mühərriki paketi seçin.",
+    "Откройте проверку качества в свойствах и осмотрите изображение после технических проверок. В меню «Экспорт» выберите PNG, атлас, анимацию или пакет для движка."
+  ],
+  "Work from an MCP client": [
+    "MCP klientindən işlə",
+    "Работа через клиент MCP"
+  ],
+  "Start mcp.js with Node.js in your client configuration. Use the tool registry to find operations, inspect schemas, and try example arguments.": [
+    "Klient konfiqurasiyasında mcp.js faylını Node.js ilə başladın. Əməliyyatları, sxemləri və nümunə arqumentləri alət reyestrində görün.",
+    "Запустите mcp.js через Node.js в конфигурации клиента. В реестре найдите операции, схемы и примеры аргументов."
+  ],
+  "Open Create": [
+    "Yarat bölməsini aç",
+    "Открыть генерацию"
+  ],
+  "Open Studio": [
+    "Studiyanı aç",
+    "Открыть студию"
+  ],
+  "Open Animation": [
+    "Animasiyanı aç",
+    "Открыть анимацию"
+  ],
+  "Open Quality Lab": [
+    "Keyfiyyət yoxlamasını aç",
+    "Открыть проверку качества"
+  ],
+  "Open tool registry": [
+    "Alət reyestrini aç",
+    "Открыть реестр инструментов"
+  ],
+  "Back to settings": [
+    "Parametrlərə qayıt",
+    "Вернуться в настройки"
+  ],
+  "Canvas": [
+    "Kətan",
+    "Холст"
+  ],
+  "General": [
+    "Ümumi",
+    "Общие"
+  ],
+  "Data": [
+    "Məlumat",
+    "Данные"
+  ],
+  "Playback": [
+    "Oynatma",
+    "Воспроизведение"
+  ],
+  "Swap colors": [
+    "Rənglərin yerini dəyiş",
+    "Поменять цвета местами"
+  ],
+  "Frame count: {count}": [
+    "Kadr sayı: {count}",
+    "Кадров: {count}"
+  ],
+  "{count} × {height} px · {frames} frames · {status}": [
+    "{count} × {height} px · {frames} kadr · {status}",
+    "{count} × {height} пикс. · кадров: {frames} · {status}"
+  ],
+  "Language updated": [
+    "Dil dəyişdirildi",
+    "Язык изменён"
+  ],
+  "Project conflict": [
+    "Layihədə yenilik var. Məlumatı yeniləyib təkrar cəhd edin.",
+    "Проект изменился. Обновите данные и повторите попытку."
+  ],
+  "Network error": [
+    "Lokal serverə qoşulmaq mümkün olmadı.",
+    "Не удалось подключиться к локальному серверу."
+  ],
+  "Color variants": [
+    "Rəng variantları",
+    "Цветовые варианты"
+  ],
+  "Select a layer": [
+    "Qat seçin",
+    "Выберите слой"
+  ],
+  "Delete {name} from this project?": [
+    "{name} bu layihədən silinsin?",
+    "Удалить «{name}» из проекта?"
+  ],
+  "Apply {tool} to this project?": [
+    "{tool} bu layihəyə tətbiq edilsin?",
+    "Применить {tool} к этому проекту?"
+  ],
+  "Version {version}. Edits apply to this project. Use Map to palette to update existing pixels.": [
+    "Versiya {version}. Dəyişikliklər bu layihəyə tətbiq olunur. Mövcud piksellər üçün Palitraya uyğunlaşdır əmrini seçin.",
+    "Версия {version}. Правки действуют в этом проекте. Для существующих пикселей используйте сопоставление с палитрой."
+  ],
+  "Left is current. Right is revision {head} if this asset existed. This restores the entire project.": [
+    "Solda cari görünüş var. Resurs həmin vaxt mövcud idisə, sağda {head} versiyası göstərilir. Bütün layihə bərpa olunacaq.",
+    "Слева текущая версия. Справа версия {head}, если ресурс уже существовал. Будет восстановлен весь проект."
+  ],
+  "Fields containing asset names, project names, or tool arguments keep their original values.": [
+    "Resurs və layihə adları, eləcə də alət arqumentləri ilkin dəyərlərini saxlayır.",
+    "Названия ресурсов и проектов, а также аргументы инструментов сохраняют исходные значения."
+  ],
+  "The current style profile controls palette locking, material colors and tree lighting.": [
+    "Cari üslub profili palitra kilidini, material rənglərini və ağac işığını idarə edir.",
+    "Текущий профиль стиля управляет блокировкой палитры, цветами материалов и светом для деревьев."
+  ],
+  "Use the local prompt router for supported sprites and materials. A connected MCP client can inspect previews and operate every registered tool.": [
+    "Dəstəklənən sprayt və materiallar üçün lokal mətn sorğularından istifadə edin. Qoşulmuş MCP klienti önizləmələri oxuya və bütün alətləri işlədə bilər.",
+    "Используйте локальные запросы для поддерживаемых спрайтов и материалов. Клиент MCP может просматривать результат и вызывать все инструменты."
+  ],
+  "Changes from the editor, CLI, REST and MCP will appear here.": [
+    "Redaktor, CLI, REST və MCP dəyişiklikləri burada görünəcək.",
+    "Здесь отображаются правки из редактора, CLI, REST и MCP."
+  ],
+  "External generation is off. Choose a model and configure its environment variables before starting Spriteforge. See README.md for setup.": [
+    "Xarici generasiya söndürülüb. Spriteforge-u işə salmazdan əvvəl modeli və mühit dəyişənlərini README.md təlimatına uyğun seçin.",
+    "Внешняя генерация выключена. Перед запуском выберите модель и настройте переменные среды по README.md."
+  ],
+  "This sends your prompt, style and any selected image to the chosen provider. Charges may apply. The result is saved as a draft.": [
+    "Təsvir, üslub və seçilmiş şəkil provayderə göndərilir. Ödəniş yarana bilər. Nəticə qaralama kimi saxlanılır.",
+    "Запрос, стиль и выбранное изображение отправляются поставщику. Возможна оплата. Результат сохранится как черновик."
+  ],
+  "Try “cartoon cherry tree”, “watercolor cottage”, “neon potion” or “ink mushroom”. Use Create for style previews or More generators for textures and animation. Use “autumn”, “winter”, “brighten”, “darken”, “duplicate” or “animate” alone to edit. No model or API key is needed.": [
+    "“cartoon cherry tree”, “watercolor cottage”, “neon potion” və ya “ink mushroom” yazın. Üslublar üçün Yarat, tekstura və animasiya üçün Digər generatorlar bölməsinə baxın. “autumn”, “winter”, “brighten”, “darken”, “duplicate” və “animate” ayrıca redaktə əmrləridir. Lokal iş üçün API açarı lazım deyil.",
+    "Попробуйте «cartoon cherry tree», «watercolor cottage», «neon potion» или «ink mushroom». Стили доступны в разделе «Создать», текстуры и анимация — в «Других генераторах». Команды «autumn», «winter», «brighten», «darken», «duplicate» и «animate» меняют текущий ресурс. Для локальной работы ключ API не нужен."
+  ],
+  "Tree": [
+    "Ağac",
+    "Дерево"
+  ],
+  "Autotile": [
+    "Avtotayl",
+    "Автотайл"
+  ],
+  "Grow": [
+    "Genişləndir",
+    "Расширить"
+  ],
+  "Contract": [
+    "Daralt",
+    "Сузить"
+  ],
+  "Feather": [
+    "Yumşalt",
+    "Растушевать"
+  ],
+  "Linear": [
+    "Xətti",
+    "Линейная"
+  ],
+  "Smooth": [
+    "Hamar",
+    "Плавная"
+  ],
+  "Solid": [
+    "Bütöv",
+    "Сплошная"
+  ],
+  "Dither": [
+    "Dithering",
+    "Дизеринг"
+  ],
+  "Spray": [
+    "Püskürtmə",
+    "Распыление"
+  ],
+  "Hatch": [
+    "Ştrix",
+    "Штриховка"
+  ],
+  "Pixel": [
+    "Piksel",
+    "Пиксель"
+  ],
+  "Round": [
+    "Dairəvi",
+    "Круглая"
+  ],
+  "Soft": [
+    "Yumşaq",
+    "Мягкая"
+  ],
+  "Dots": [
+    "Nöqtələr",
+    "Точки"
+  ],
+  "Idle": [
+    "Sakit",
+    "Покой"
+  ],
+  "Walk": [
+    "Yerimə",
+    "Ходьба"
+  ],
+  "Still": [
+    "Hərəkətsiz",
+    "Неподвижно"
+  ],
+  "Sway": [
+    "Yellənmə",
+    "Покачивание"
+  ],
+  "Bob": [
+    "Yuxarı-aşağı",
+    "Подпрыгивание"
+  ],
+  "Pulse": [
+    "Nəbz",
+    "Пульсация"
+  ],
+  "Oak": [
+    "Palıd",
+    "Дуб"
+  ],
+  "Pine": [
+    "Şam",
+    "Сосна"
+  ],
+  "Fireflies": [
+    "İşıldaquşlar",
+    "Светлячки"
+  ],
+  "Snow": [
+    "Qar",
+    "Снег"
+  ],
+  "Rain": [
+    "Yağış",
+    "Дождь"
+  ],
+  "Embers": [
+    "Köz",
+    "Угли"
+  ],
+  "Grass": [
+    "Ot",
+    "Трава"
+  ],
+  "Water": [
+    "Su",
+    "Вода"
+  ],
+  "Stone": [
+    "Daş",
+    "Камень"
+  ],
+  "Wood": [
+    "Taxta",
+    "Дерево"
+  ],
+  "Soil": [
+    "Torpaq",
+    "Почва"
+  ],
+  "Sand": [
+    "Qum",
+    "Песок"
+  ],
+  "Brick": [
+    "Kərpic",
+    "Кирпич"
+  ],
+  "Ice": [
+    "Buz",
+    "Лёд"
+  ],
+  "Metal": [
+    "Metal",
+    "Металл"
+  ],
+  "Glass": [
+    "Şüşə",
+    "Стекло"
+  ],
+  "Fabric": [
+    "Parça",
+    "Ткань"
+  ],
+  "Leather": [
+    "Dəri",
+    "Кожа"
+  ],
+  "Ceramic": [
+    "Keramika",
+    "Керамика"
+  ],
+  "Leaves": [
+    "Yarpaqlar",
+    "Листья"
+  ],
+  "Bark": [
+    "Qabıq",
+    "Кора"
+  ],
+  "Mud": [
+    "Palçıq",
+    "Грязь"
+  ],
+  "Marble": [
+    "Mərmər",
+    "Мрамор"
+  ],
+  "Farming": [
+    "Əkinçilik",
+    "Земледелие"
+  ],
+  "Interiors": [
+    "İnteryerlər",
+    "Интерьеры"
+  ],
+  "Environments": [
+    "Mühitlər",
+    "Окружения"
+  ],
+  "Asset Studio": [
+    "Resurs studiyası",
+    "Студия ресурсов"
+  ],
+  "Local engine": [
+    "Lokal mühərrik",
+    "Локальный движок"
+  ],
+  "{count} tools": [
+    "{count} alət",
+    "Инструментов: {count}"
+  ],
+  "No changes yet": [
+    "Hələ dəyişiklik yoxdur",
+    "Изменений пока нет"
+  ],
+  "Your asset was not found.": [
+    "Resurs tapılmadı.",
+    "Ресурс не найден."
+  ],
+  "Check the entered values.": [
+    "Daxil edilmiş dəyərləri yoxlayın.",
+    "Проверьте введённые значения."
+  ],
+  "Unlock the layer first.": [
+    "Əvvəlcə qatın kilidini açın.",
+    "Сначала разблокируйте слой."
+  ],
+  "{type} selection": [
+    "{type} seçimi",
+    "Выделение · {type}"
+  ],
+  "Review": [
+    "Yoxlama",
+    "Проверка"
+  ],
+  "Pixel clusters": [
+    "Piksel qrupları",
+    "Группы пикселей"
+  ],
+  "Keep a clear silhouette at 1×. Work in connected clusters.": [
+    "Siluet 1× ölçüdə aydın görünsün. Pikselləri birləşən qruplarla çəkin.",
+    "Сохраняйте чёткий силуэт в масштабе 1×. Рисуйте связанными группами пикселей."
+  ],
+  "Limit isolated dots to intentional highlights. Check transparency on dark and light grounds.": [
+    "Tək pikselləri məqsədli işıq vurğuları üçün saxlayın. Şəffaflığı tünd və açıq fonda yoxlayın.",
+    "Оставляйте одиночные точки для бликов. Проверьте прозрачность на тёмном и светлом фоне."
+  ],
+  "Check that clusters read at native resolution.": [
+    "Piksel qruplarının ilkin ölçüdə seçildiyini yoxlayın.",
+    "Проверьте читаемость групп в исходном размере."
+  ],
+  "Color and materials": [
+    "Rəng və materiallar",
+    "Цвет и материалы"
+  ],
+  "Separate light, middle and shadow values.": [
+    "Açıq, orta və kölgə tonlarını ayırın.",
+    "Разделяйте светлые, средние и теневые тона."
+  ],
+  "Keep wood grain directional and mortar darker than brick. Match the lighting direction.": [
+    "Taxtanın liflərini eyni istiqamətdə çəkin, məhlulu kərpicdən tünd edin. İşıq istiqamətini uyğun saxlayın.",
+    "Сохраняйте направление волокон дерева, а швы делайте темнее кирпича. Учитывайте направление света."
+  ],
+  "Inspect adjacent ranges and compare with the project palette.": [
+    "Qonşu ton aralıqlarına baxın və layihə palitrası ilə müqayisə edin.",
+    "Сравните соседние тональные диапазоны с палитрой проекта."
+  ],
+  "Choose one moving region and leave the anchor fixed.": [
+    "Hərəkət edəcək sahəni seçin və dayaq nöqtəsini sabit saxlayın.",
+    "Выберите движущуюся область и закрепите опорную точку."
+  ],
+  "Use cyclic offsets and compare both sides of the loop.": [
+    "Dövri yerdəyişmələrdən istifadə edin və dövrün əvvəlini sonu ilə müqayisə edin.",
+    "Используйте циклические смещения и сравнивайте начало и конец цикла."
+  ],
+  "Review motion at target speed. Check for base drift and empty frames.": [
+    "Hərəkətə hədəf sürətdə baxın. Əsasın sürüşməsini və boş kadrları yoxlayın.",
+    "Проверяйте движение на целевой скорости. Следите за смещением основы и пустыми кадрами."
+  ],
+  "Test inside corners as well as straight transitions.": [
+    "Düz keçidlərlə yanaşı daxili küncləri də sınaqdan keçirin.",
+    "Проверяйте внутренние углы и прямые переходы."
+  ],
+  "Use the runtime lookup table with the exported atlas.": [
+    "İxrac edilmiş atlasla uyğun baxış cədvəlindən istifadə edin.",
+    "Используйте таблицу соответствий вместе с экспортированным атласом."
+  ],
+  "Check all 256 masks, isolated paths, holes and shared edges.": [
+    "256 maskanı, ayrı yolları, deşikləri və ortaq kənarları yoxlayın.",
+    "Проверьте все 256 масок, отдельные дорожки, отверстия и общие края."
+  ],
+  "Delivery": [
+    "İxrac",
+    "Подготовка к экспорту"
+  ],
+  "Preserve source bounds and normalized anchors.": [
+    "İlkin çərçivəni və normallaşdırılmış dayaq nöqtələrini saxlayın.",
+    "Сохраняйте исходные границы и нормализованные опорные точки."
+  ],
+  "Export original frame names, tags and durations.": [
+    "Kadr adlarını, teqləri və müddətləri ixrac edin.",
+    "Экспортируйте исходные имена, теги и длительности кадров."
+  ],
+  "Round-trip the packed regions and inspect extruded borders.": [
+    "Atlas sahələrini yenidən idxal edin və uzadılmış kənarlara baxın.",
+    "Импортируйте упакованные области обратно и проверьте расширенные края."
+  ]
+}

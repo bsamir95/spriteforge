@@ -1,0 +1,364 @@
+import { inflateRawSync } from 'node:zlib'
+import {
+  register,
+  tools,
+  z,
+  int,
+  label,
+  id,
+  point,
+  coord,
+  rgb,
+  ink,
+  unit,
+  asset,
+  result,
+  frameIndex,
+  update,
+} from './registry.js'
+import { bitmap, blit, resize, png, check, bounds } from './raster.js'
+import { findAsset, findLayer, editable, digest } from './store.js'
+import { renderArt, svgRaster, documentSVG, styles, subjects } from './illustration.js'
+import { zip, pack, jsonFile } from './pack.js'
+
+const kind = z.enum(Object.keys(subjects)),
+  renderer = z.enum(Object.keys(styles))
+const dimension = int(16, 1024)
+const settings = {
+  kind,
+  revision: int(1, 2).default(2),
+  style: renderer.optional(),
+  seed: int(0, 2147483647).default(42),
+  width: dimension.default(192),
+  height: dimension.default(192),
+  season: z.enum(['spring', 'summer', 'autumn', 'winter']).default('summer'),
+  mood: z.enum(['day', 'dusk', 'frost']).default('day'),
+  light: z.enum(['left', 'right']).optional(),
+  accent: rgb.optional(),
+  shadow: z.boolean().default(true),
+  resolution: int(16, 512).default(80),
+  detail: z.number().min(0).max(2).default(1),
+  density: z.number().min(0.1).max(2).default(1),
+  trunk: z.number().min(0.36).max(0.54).default(0.46),
+  wind: z.number().min(-1).max(1).default(0),
+  thickness: z.number().min(0.65).max(1.45).default(1),
+  name: label.optional(),
+}
+export const recipe = z.strictObject(settings)
+const example = { kind: 'oak', style: 'cartoon', seed: 221 }
+const sample = (data, name = 'preview.png') => ({
+  mimeType: 'image/png',
+  fileName: name,
+  data: png(data).toString('base64'),
+})
+function options(input, profile) {
+  const { projectId, expectedVersion, ...raw } = input
+  return recipe.parse({ ...raw, style: raw.style || profile.renderer || 'pixel' })
+}
+export function compose(input, profile = {}) {
+  const config = options(input, profile)
+  const { image, svg, parts } = renderArt(config, profile)
+  const [name, category] = subjects[config.kind]
+  const box = bounds(image)
+  check(box, 'Output is empty')
+  const validation = {
+    status: 'Passed',
+    visual: 'Human Review Required',
+    bounds: box,
+    sha256: digest(image.data),
+    warnings: [],
+  }
+  if (box.x === 0 || box.y === 0 || box.x + box.w === image.w || box.y + box.h === image.h) {
+    validation.status = 'Warning'
+    validation.warnings.push('Check edge clearance')
+  }
+  return { config, image, svg, parts, name: config.name || name, category, validation }
+}
+export function saveArt(c, art, extra = {}) {
+  const { config, parts, category, name, svg } = art
+  const a = c.store.add(c.p, name, category, parts, {
+    generator: config,
+    source: 'Procedural',
+    seed: config.seed,
+    renderer: config.style,
+    artVersion: config.revision,
+    tags: [config.kind, config.style, config.season],
+    ...extra,
+  })
+  a.status = 'Generated'
+  if (svg)
+    for (let i = 0; i < parts.length; i++) {
+      let l = a.layers[i]
+      l.vector = { blob: c.store.put({ data: Buffer.from(parts[i].vector) }), original: l.pixels }
+    }
+  const { validation } = tools.get('quality.validate_asset').run(c, { assetId: a.id })
+  return { ...result(a), validation: { ...validation, sha256: art.validation.sha256 } }
+}
+export function createArt(c, config, extra) {
+  return saveArt(c, compose(config, c.p.style), extra)
+}
+register(
+  'generator.catalog',
+  'List local renderers, supported subjects, groups and editable parameters. No API keys.',
+  {},
+  {},
+  ({ p }) => ({
+    defaultStyle: p.style.renderer || 'pixel',
+    styles: Object.entries(styles).map(([id, name]) => ({
+      id,
+      name,
+      vector: !p.style.locked && !['pixel', 'watercolor'].includes(id),
+    })),
+    subjects: Object.entries(subjects).map(([id, [name, category]]) => ({ id, name, category })),
+    examples: [example, { kind: 'cottage', style: 'watercolor', mood: 'dusk' }],
+  }),
+  'read',
+)
+register(
+  'generator.preview',
+  'Render a seeded transparent PNG in memory. No project changes. Pass the same recipe to generator.create.',
+  settings,
+  example,
+  (c, o) => {
+    const art = compose(o, c.p.style)
+    return {
+      ...sample(art.image),
+      ...(c.actor === 'ui' && art.svg ? { vectorPreview: Buffer.from(art.svg).toString('base64') } : {}),
+      recipe: art.config,
+      layers: art.parts.map((p) => p.name),
+      validation: art.validation,
+      vector: !!art.svg,
+    }
+  },
+  'read',
+)
+register(
+  'generator.create',
+  'Create an editable draft from a local recipe, validate its pixels and return a preview reference. See generator.catalog.',
+  settings,
+  example,
+  createWithoutExtras,
+)
+function createWithoutExtras(c, o) {
+  return createArt(c, o)
+}
+register(
+  'generator.remix',
+  'Regenerate an editable design in a new style or change its parameters, preserving the source and all manual edits on the original.',
+  {
+    ...asset,
+    patch: z.strictObject(
+      Object.fromEntries(
+        Object.entries(settings).map(([k, v]) => [
+          k,
+          (v instanceof z.ZodDefault ? v.unwrap() : v).optional(),
+        ]),
+      ),
+    ),
+  },
+  { assetId: 'oak', patch: { style: 'ink' } },
+  (c, o) => {
+    const source = findAsset(c.p, o.assetId)
+    const spec = source.artVersion
+      ? { revision: source.artVersion, ...source.generator }
+      : Object.hasOwn(subjects, source.id)
+        ? { kind: source.id }
+        : {}
+    const kind = o.patch.kind || spec.kind
+    check(kind, 'Supply patch.kind for assets without a procedural recipe')
+    const patch = Object.fromEntries(Object.entries(o.patch).filter(([k]) => Object.hasOwn(o.patch, k)))
+    return createArt(c, { ...spec, ...patch, kind }, { references: [source.id] })
+  },
+)
+const groupSettings = { items: z.array(recipe).min(1).max(32) }
+const groupExample = { items: [example, { kind: 'pine', style: 'cartoon', seed: 19 }] }
+function group(c, o) {
+  check(
+    o.items.reduce((n, r) => n + r.width * r.height, 0) <= 4194304,
+    'Group exceeds 4 megapixels. Reduce dimensions or batch size.',
+  )
+  return o.items.map((item) => compose(item, c.p.style))
+}
+function contact(arts) {
+  const n = arts.length,
+    s = n > 12 ? 144 : 208,
+    cols = Math.min(n, n <= 4 ? 4 : Math.ceil(Math.sqrt(n * 1.4)))
+  const board = bitmap(cols * s, Math.ceil(n / cols) * s)
+  arts.forEach(({ image }, i) => {
+    const factor = (s - 12) / Math.max(image.w, image.h)
+    const b = resize(
+      image,
+      Math.max(1, Math.round(image.w * factor)),
+      Math.max(1, Math.round(image.h * factor)),
+    )
+    blit(
+      board,
+      b,
+      (i % cols) * s + Math.floor((s - b.w) / 2),
+      Math.floor(i / cols) * s + Math.floor((s - b.h) / 2),
+    )
+  })
+  return board
+}
+function summarize(a) {
+  return { name: a.name, category: a.category, recipe: a.config, validation: a.validation, vector: !!a.svg }
+}
+register(
+  'generator.compare',
+  'Preview up to 32 variations side by side as a single PNG without saving.',
+  groupSettings,
+  groupExample,
+  (c, o) => {
+    const arts = group(c, o)
+    return { ...sample(contact(arts)), items: arts.map(summarize) }
+  },
+  'read',
+)
+register(
+  'generator.variants',
+  'Create several recipes as editable drafts in one transaction with QA and a PNG contact sheet.',
+  groupSettings,
+  groupExample,
+  (c, o) => {
+    const arts = group(c, o)
+    const assets = arts.map((a) => {
+      const { assetId, preview, validation } = saveArt(c, a)
+      return { assetId, preview, validation }
+    })
+    return { assets, assetId: assets[0].assetId, contactSheet: sample(contact(arts)).data }
+  },
+)
+export function buildPack(arts) {
+  const files = {},
+    manifest = { version: 1, items: [] }
+  let entries = arts.map((a, i) => {
+    const key = `${String(i + 1).padStart(2, '0')}-${a.config.kind}-${a.config.style}`
+    files[key + '.png'] = png(a.image)
+    if (a.svg) files[key + '.svg'] = Buffer.from(a.svg)
+    const pivot = [0.5, 0.5],
+      anchor = [0.5, 1]
+    manifest.items.push({ ...summarize(a), id: key, pivot, anchor })
+    return {
+      asset: { id: key, name: a.name, pivot, anchor, frames: [{ duration: 100, tag: 'Still' }] },
+      frame: 0,
+      image: a.image,
+    }
+  })
+  const atlas = pack(entries, { padding: 1, extrude: 1, trim: true, atlas: true })
+  files['atlas.png'] = png(atlas.image)
+  files['atlas.json'] = jsonFile(atlas.metadata)
+  files['manifest.json'] = jsonFile(manifest)
+  files['preview.png'] = png(contact(arts))
+  return { files, manifest }
+}
+register(
+  'generator.pack',
+  'Render local recipes directly into a ZIP of PNGs, eligible SVGs, atlas, metadata and contact sheet. Does not change any project.',
+  groupSettings,
+  groupExample,
+  (c, o) => {
+    const { files, manifest } = buildPack(group(c, o))
+    return {
+      mimeType: 'application/zip',
+      fileName: 'spriteforge-pack.zip',
+      data: zip(files).toString('base64'),
+      metadata: manifest,
+      contactSheet: files['preview.png'].toString('base64'),
+    }
+  },
+  'read',
+)
+
+// Accept path commands only. User-supplied SVG attributes, URLs and scripts cannot enter the document.
+const pathShape = z.strictObject({
+  d: z
+    .string()
+    .max(8192)
+    .regex(/^[Mm][MmZzLlHhVvCcSsQqTtAa0-9eE., +\-]*$/),
+  fill: z.union([ink, z.literal('none')]).default('none'),
+  stroke: z.union([ink, z.literal('none')]).default('#201c34'),
+  width: z.number().min(0).max(128).default(1),
+  opacity: unit.default(1),
+})
+register(
+  'vector.draw',
+  'Add a vector path layer or replace the paths on an existing vector layer. Coordinates are canvas pixels. Supports cubic and quadratic curves.',
+  {
+    ...asset,
+    layerId: id.optional(),
+    name: label.default('Paths'),
+    paths: z.array(pathShape).min(1).max(128),
+  },
+  { assetId: 'cottage', paths: [{ d: 'M10 12 Q25 2 34 16', stroke: '#ffc542', width: 2 }] },
+  ({ p, store }, o) => {
+    let a = findAsset(p, o.assetId),
+      l = o.layerId ? findLayer(a, o.layerId) : null
+    editable(a, l)
+    check(!l || l.vector, 'Choose a vector layer or omit layerId to create one')
+    const body = o.paths
+      .map(
+        (v) =>
+          `<path d="${v.d}" fill="${v.fill}" stroke="${v.stroke}" stroke-width="${v.width}" opacity="${v.opacity}"/>`,
+      )
+      .join('')
+    const svg = documentSVG(a.width, a.height, body, `0 0 ${a.width} ${a.height}`)
+    const image = svgRaster(svg)
+    check(bounds(image), 'No visible path. Check fill, stroke and coordinates.')
+    if (!l) {
+      l = store.layer(o.name, image)
+      a.layers.push(l)
+    } else l.pixels = store.put(image)
+    l.vector = { blob: store.put({ data: Buffer.from(svg) }), original: l.pixels, paths: o.paths }
+    return { ...update(a, [l.id]), layerId: l.id }
+  },
+)
+const xml = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;')
+register(
+  'export.svg',
+  'Export vector layers as grouped SVG paths. Edited raster tracks, masks and painterly styles are embedded as PNG with a layer report.',
+  {
+    ...asset,
+    frame: frameIndex.default(0),
+  },
+  { assetId: 'oak' },
+  ({ store, p }, o) => {
+    const a = findAsset(p, o.assetId),
+      frame = a.frames[o.frame]
+    check(frame, 'No such frame')
+    const layers = [],
+      width = a.width,
+      height = a.height
+    const raster = (b) =>
+      `<image width="${width}" height="${height}" href="data:image/png;base64,${png(b).toString('base64')}"/>`
+    let content = ''
+    if (a.layers.some((l) => l.visible && l.blend !== 'normal')) {
+      content = raster(store.render(a, o.frame))
+      layers.push({ name: 'Composite', type: 'png' })
+    } else
+      for (const l of a.layers) {
+        if (!l.visible) continue
+        const over = frame.overrides[l.id] || {}
+        const vector = l.vector && !l.mask && (over.pixels || l.pixels) === l.vector.original
+        const op = l.opacity * (over.opacity ?? 1)
+        let body
+        if (vector) {
+          let row = store.db.prepare('SELECT data FROM blobs WHERE id=?').get(l.vector.blob)
+          body = inflateRawSync(row.data)
+            .toString()
+            .replaceAll('id="', 'id="l' + l.id + '-')
+            .replaceAll('url(#', 'url(#l' + l.id + '-')
+          body = `<g transform="translate(${l.x + (over.x || 0)} ${l.y + (over.y || 0)})">${body}</g>`
+        } else body = raster(store.render(a, o.frame, l.id))
+        content += `<g id="layer-${l.id}" opacity="${op}"><title>${xml(l.name)}</title>${body}</g>`
+        layers.push({ name: l.name, type: vector ? 'vector' : 'png' })
+      }
+    const svg = documentSVG(width, height, content, `0 0 ${width} ${height}`)
+    return {
+      data: Buffer.from(svg).toString('base64'),
+      mimeType: 'image/svg+xml',
+      fileName: a.id + '.svg',
+      metadata: { layers },
+    }
+  },
+  'read',
+)

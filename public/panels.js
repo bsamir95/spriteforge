@@ -1,0 +1,1129 @@
+import {
+  $,
+  B,
+  I,
+  s,
+  esc,
+  api,
+  asset,
+  layer,
+  preview,
+  change,
+  drawUI,
+  menu,
+  action,
+  icons,
+  grow,
+  line,
+  run,
+  toast,
+  patchLayer,
+  switchProject,
+  tools,
+} from './app.js'
+import { t, optionLabel, formatDate, errorText } from './i18n.js'
+import { openPreferences, openGuide } from './guidance.js'
+const field = (name, text, val = '', type = 'text', attrs = '') =>
+  `<label class="control">${esc(t(text))}<input name="${name}" type="${type}" value="${esc(val)}" ${attrs}></label>`
+const num = (key, title, v, min = 1, max = 2048) =>
+  field(key, title, v, 'number', `min="${min}" max="${max}" required`)
+const opts = (key, title, items, val) =>
+  `<label class="control">${esc(t(title))}<select name="${key}">${items
+    .map((item) => {
+      let [v, t] = Array.isArray(item) ? item : [item, item]
+      return `<option value="${esc(v)}" ${v === val ? 'selected' : ''}>${esc(optionLabel(t))}</option>`
+    })
+    .join('')}</select></label>`
+const area = (name, title, val, rows = 4) =>
+  `<label class="control">${esc(t(title))}<textarea name="${name}" rows="${rows}" required>${esc(val)}</textarea></label>`
+const tick = (name, text, v) =>
+  `<label class="toggle"><input type="checkbox" name="${name}" ${v ? 'checked' : ''}>${esc(t(text))}</label>`
+const split = (...items) => `<div class="split">${items.join('')}</div>`
+const info = (text) => `<p class="muted">${esc(t(text))}</p>`
+const view = (id = s.id, head) =>
+  `<img class="preview" src="${preview(id, 0, '', head ? { head } : {})}" alt="${esc(t('Preview'))}">`
+const command = (cmd, ic, t) => B(cmd, ic, t, 'command', t)
+const seed = () => Math.floor(Math.random() * 1000000)
+const seedField = () => num('seed', 'Seed', s.seed ?? seed(), 0, 2147483647)
+const dims = (w, h) => split(num('width', 'Width · px', w), num('height', 'Height · px', h))
+const json = (v) => `<pre>${esc(JSON.stringify(v, null, 2))}</pre>`
+function dialog(title, ic, body, label, submit, wide = false) {
+  let dialog = $('dialog')
+  dialog.className = wide ? 'wide' : ''
+  dialog.setAttribute('aria-labelledby', 'dialog-title')
+  dialog.innerHTML = `<form><div class="row dh">${I(ic)}<h2 id="dialog-title">${esc(t(title))}</h2>${grow}${B('dismiss', 'x', 'Close')}</div><div class="content">${body}<div class="danger" id="err"></div></div>
+   ${label ? `<div class="row actions">${B('dismiss', '', 'Cancel', 'outline', 'Cancel')}<button class="primary">${esc(t(label))}</button></div>` : ''}</form>`
+  icons()
+  const form = $('dialog form')
+  form.onsubmit = async (e) => {
+    e.preventDefault()
+    const f = Object.fromEntries(new FormData(form))
+    for (let el of form.querySelectorAll('[type=number]')) f[el.name] = Number(el.value)
+    for (let el of form.querySelectorAll('[type=checkbox]')) f[el.name] = el.checked
+    const btn = form.querySelector('.actions .primary')
+    if (!btn || !submit) return
+    try {
+      btn.disabled = true
+      let keep = await submit(f)
+      if (keep !== false && form.isConnected) dialog.close()
+    } catch (e) {
+      if (form.isConnected) $('#err').textContent = errorText(e)
+    } finally {
+      btn.disabled = false
+    }
+  }
+  if (!dialog.open) dialog.showModal()
+  dialog.onclose = () => {
+    if (!dialog.open) {
+      dialog.removeAttribute('aria-labelledby')
+      dialog.replaceChildren()
+    }
+  }
+  dialog.onclick = (e) => {
+    if (e.target === dialog) dialog.close()
+  }
+}
+function download({ data, mimeType, fileName }) {
+  const blob = new Blob([Uint8Array.from(atob(data), (v) => v.charCodeAt(0))], { type: mimeType })
+  let a = document.createElement('a')
+  a.href = URL.createObjectURL(blob)
+  a.download = fileName
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000)
+}
+async function exportDialog() {
+  let a = asset()
+  if (!a) return toast('Select an asset first')
+  dialog(
+    'Export Center',
+    'download',
+    view(s.id) +
+      info(
+        a.name +
+          ' · ' +
+          t('{count} × {height} px · {frames} frames · {status}', {
+            count: a.width,
+            height: a.height,
+            frames: a.frames.length,
+            status: t(a.status),
+          }),
+      ) +
+      opts('format', 'Format', [
+        ['png', 'PNG · current frame'],
+        ['svg', 'SVG · vector paths and embedded raster layers'],
+        ['sheet', 'Sprite sheet · PNG + JSON'],
+        ['frames', 'Individual frames · ZIP'],
+        ['gif', 'Animated GIF'],
+        ['apng', 'Animated PNG'],
+        ['json', 'Metadata · JSON'],
+        ['atlas', 'Project atlas · PNG + JSON'],
+        ['phaser', 'Phaser · atlas and loader'],
+        ['godot', 'Godot 4 · SpriteFrames loader'],
+        ['project', 'Project pack · ZIP'],
+        ['approved', 'Approved assets · ZIP'],
+      ]) +
+      '<div id="scale">' +
+      num('scale', 'Nearest-neighbor scale', 1, 1, 16) +
+      '</div><div id="packing" hidden>' +
+      split(
+        num('columns', 'Columns · 0 for auto', 0, 0, 240),
+        num('padding', 'Padding', 1, 0, 64),
+        num('extrude', 'Extrusion', 0, 0, 16),
+      ) +
+      tick('trim', 'Trim transparent margins', true) +
+      '</div>',
+    'Download',
+    async (f) => {
+      let { format, ...args } = f,
+        r
+      if (format === 'svg') r = await api('export.svg', { assetId: s.id, frame: s.frame })
+      else if (['godot', 'phaser'].includes(format))
+        r = await api('export.engine', { engine: format, ids: [s.id] })
+      else if (format === 'atlas') r = await api('atlas.pack', { ids: s.p.assets.map((a) => a.id), ...args })
+      else if (['project', 'approved'].includes(format))
+        r = await api('export.export_project', { approvedOnly: format === 'approved' })
+      else r = await api('export.asset', { assetId: s.id, frame: s.frame, ...f })
+      download(r.result)
+      toast('Export created')
+    },
+  )
+  $('[name=format]').onchange = (e) => {
+    $('#packing').hidden = !['atlas', 'sheet'].includes(e.target.value)
+    $('#scale').hidden = ['project', 'approved', 'json', 'svg', 'godot', 'phaser'].includes(e.target.value)
+    $('[name=columns]').parentElement.hidden = e.target.value === 'atlas'
+  }
+}
+const materialNames = [
+  'grass',
+  'water',
+  'stone',
+  'wood',
+  'soil',
+  'snow',
+  'sand',
+  'brick',
+  'ice',
+  'metal',
+  'glass',
+  'fabric',
+  'leather',
+  'ceramic',
+  'leaves',
+  'bark',
+  'mud',
+  'marble',
+]
+async function generateDialog() {
+  let a = asset()
+  dialog(
+    'More generators',
+    'blocks',
+    opts('kind', 'Generator', [
+      ['tree', 'Tree · procedural'],
+      ['character', 'Character · woodland traveler'],
+      ['particle', 'Particles · loop'],
+      ['texture', 'Seamless material'],
+      ['tiles', 'Autotile atlas'],
+      ['building', 'Cottage · procedural'],
+      ...(a ? [['variants', t('Color variants') + ' · ' + a.name]] : []),
+    ]) +
+      '<div id="params"></div>' +
+      seedField(),
+    'Generate',
+    async (f) => {
+      let { kind, ...params } = f
+      let tool = {
+        character: 'generator.create_character',
+        particle: 'particle.create_loop',
+        variants: 'asset.generate_variants',
+        tree: 'generator.create_tree',
+        texture: 'texture.create_seamless',
+        building: 'generator.create_building',
+        tiles: 'autotile.build',
+      }[kind]
+      if (kind === 'variants') params.assetId = s.id
+      if (kind === 'character') delete params.seed
+      if (kind === 'particle') {
+        params.kind = params.kindOfEffect
+        delete params.kindOfEffect
+      }
+      if (kind === 'tree') {
+        params.density /= 100
+        params.trunk /= 100
+      }
+      await change(tool, params, true, 'Generated locally · ready for review')
+      if (kind === 'character' || kind === 'particle') await action('animation')
+    },
+  )
+  function params() {
+    let v = $('[name=kind]').value
+    $('#params').innerHTML = {
+      character:
+        split(opts('motion', 'Motion', ['idle', 'walk', 'still']), num('scale', 'Scale', 1, 1, 8)) +
+        split(
+          field('hood', 'Hood', '#368782', 'color'),
+          field('scarf', 'Scarf', '#c94736', 'color'),
+          field('skin', 'Skin', '#ffc88a', 'color'),
+        ),
+      particle:
+        split(
+          opts('kindOfEffect', 'Effect', ['fireflies', 'snow', 'rain', 'embers']),
+          num('count', 'Count', 30, 1, 400),
+        ) +
+        dims(96, 96) +
+        split(num('frames', 'Frames', 20, 4, 60), num('fps', 'FPS', 12, 1, 60)),
+      tree:
+        split(
+          opts('species', 'Species', ['oak', 'pine']),
+          opts('season', 'Season', ['summer', 'spring', 'autumn', 'winter']),
+        ) +
+        dims(96, 96) +
+        split(num('density', 'Leaf density %', 100, 10, 200), num('trunk', 'Trunk height %', 46, 36, 54)),
+      texture: opts('material', 'Material', materialNames) + dims(32, 32),
+      tiles:
+        split(
+          opts('system', 'Mask set', ['blob47', 'edge16', 'raw256']),
+          num('tileSize', 'Tile size', 16, 8, 64),
+        ) +
+        split(
+          opts('foreground', 'Foreground', materialNames),
+          opts('background', 'Background', materialNames, 'water'),
+        ),
+      building: dims(192, 144) + info('Builds a house with editable roof, window, wall and garden layers.'),
+      variants: split(num('count', 'Variants', 3, 1, 16), num('hueRange', 'Hue range °', 55, 1, 180)),
+    }[v]
+    $('[name=seed]').parentElement.hidden = v === 'character'
+    $('#params').style = 'display:grid;gap:13px'
+  }
+  $('[name=kind]').onchange = params
+  params()
+}
+async function center() {
+  let [{ result: r }, { result: cap }] = await Promise.all([api('history.list'), api('system.capabilities')])
+  const audit = r.audit
+    .slice(0, 20)
+    .map(
+      (row) =>
+        `<details class="item"><summary>${esc(row.tool)} · ${esc(row.actor)} · ${formatDate(row.at, true)}</summary>${json(row)}</details>`,
+    )
+    .join('')
+  dialog(
+    'AI Control Center',
+    'sparkles',
+    `<div class="row"><span class="dot"></span>${esc(t('Local engine'))}${grow}<small>${esc(t('{count} tools', { count: cap.tools.length }))}</small></div>` +
+      info(
+        'Use the local prompt router for supported sprites and materials. A connected MCP client can inspect previews and operate every registered tool.',
+      ) +
+      split(
+        B('tools', 'terminal', 'Tool registry', 'outline', 'Tool registry'),
+        B('workflow', 'workflow', 'Run workflow', 'outline', 'Run workflow'),
+      ) +
+      split(
+        B('quality', 'scan-line', 'Quality lab', 'outline', 'Quality lab'),
+        B('skills', 'book-open', 'Art guides', 'outline', 'Art guides'),
+      ) +
+      command('providers', 'image-plus', 'Image providers') +
+      `<h3>${esc(t('Operation history'))}</h3><div>` +
+      (audit || info('Changes from the editor, CLI, REST and MCP will appear here.')) +
+      '</div>',
+    null,
+    null,
+    true,
+  )
+}
+async function registry() {
+  const items = await (await fetch('/api/tools')).json()
+  dialog(
+    'Tool registry',
+    'terminal',
+    opts(
+      'tool',
+      'Tool',
+      items.map((t) => t.name),
+      'workspace.inspect',
+    ) +
+      '<p class="muted" id="desc"></p>' +
+      area('args', 'JSON arguments', '{}', 6) +
+      `<details><summary>${esc(t('Schema and example'))}</summary><div id="schema"></div></details><div id="output"></div>`,
+    'Run tool',
+    async (f) => {
+      let tool = items.find((t) => t.name === f.tool)
+      if (!tool.annotations.readOnlyHint && !confirm(t('Apply {tool} to this project?', { tool: tool.name })))
+        return false
+      const args = JSON.parse(f.args)
+      delete args.projectId
+      let r = await api(tool.name, args, !tool.annotations.readOnlyHint)
+      if (!tool.annotations.readOnlyHint) await loadCurrent()
+      const { data, ...out } = r.result
+      if (data && out.mimeType === 'image/png')
+        $('#output').innerHTML = `<img class="preview" src="data:image/png;base64,${data}">` + json(out)
+      else {
+        if (data) download(r.result)
+        $('#output').innerHTML = json(out)
+      }
+      $('#output').scrollIntoView({ block: 'nearest' })
+      return false
+    },
+    true,
+  )
+  function schema() {
+    let t = items.find((t) => t.name === $('[name=tool]').value)
+    $('#desc').textContent = t.description
+    $('#schema').innerHTML = json(t)
+    let args = { ...t.inputSchema.examples[0] }
+    if (args.assetId) args.assetId = s.id
+    $('[name=args]').value = JSON.stringify(args, null, 2)
+    $('#output').innerHTML = ''
+  }
+  $('[name=tool]').onchange = schema
+  schema()
+}
+async function loadCurrent() {
+  const { load } = await import('./app.js')
+  await load()
+}
+const actionItems = [
+  ['create', 'file-plus', 'New canvas'],
+  ['metadata', 'pencil', 'Edit asset properties'],
+  ['generate', 'sparkles', 'Generator Lab'],
+  ['advanced', 'blocks', 'Animation, tiles and textures'],
+  ['remix', 'wand-sparkles', 'Remix style'],
+  ['style', 'palette', 'Style Lab'],
+  ['environment', 'map', 'Environment Lab'],
+  ['loop', 'clapperboard', 'Create animation loop'],
+  ['brushSettings', 'brush', 'Brush studio'],
+  ['vector', 'pen-tool', 'Vector paths'],
+  ['slice', 'grid-2x2', 'Slice sprite sheet'],
+  ['quality', 'scan-line', 'Quality Lab'],
+  ['center', 'sparkles', 'AI Control Center'],
+  ['tools', 'terminal', 'Tool registry'],
+  ['workflow', 'workflow', 'Workflow Builder'],
+  ['history', 'history', 'Version history'],
+  ['export', 'download', 'Export Center'],
+  ['settings', 'settings', 'Settings'],
+  ['guide', 'circle-help', 'Quick start'],
+]
+export async function panelAction(key, v, el) {
+  let p = s.p,
+    a = asset(),
+    l = layer(),
+    st = p.style,
+    id = s.id,
+    ref = { assetId: id }
+  let apply = (tool, args, open = false) => change(tool, { ...ref, ...args }, open)
+  const update = (patch) => apply('asset.update', { patch })
+  const style = (patch) => change('style.update', { patch })
+  const canvasForm =
+    field('name', 'Asset name', 'Untitled', 'text', 'required maxlength="96"') +
+    dims(64, 64) +
+    field('category', 'Category', 'Items')
+  switch (key) {
+    case 'dismiss':
+      $('dialog').close()
+      break
+    case 'new':
+      return menu(el, [
+        ['create', 'file-plus', 'New canvas'],
+        ['generate', 'sparkles', 'Generate asset'],
+        ['import', 'import', 'Import PNG'],
+        ['newProject', 'folder-plus', 'New project'],
+      ])
+    case 'project':
+      return menu(el, [
+        ...p.projects.map((x) => ['switch:' + x.id, x.id === p.id ? 'check' : 'folder', x.name]),
+        null,
+        ['newProject', 'folder-plus', 'New project'],
+        ['renameProject', 'pencil', 'Rename project'],
+        ['history', 'history', 'History'],
+        ['commands', 'command', 'Commands'],
+      ])
+    case 'switch':
+      return switchProject(v)
+    case 'renameProject':
+      return dialog('Rename project', 'folder', field('name', 'Project name', p.name), 'Save', (f) =>
+        change('project.update', f),
+      )
+    case 'newProject':
+      return dialog(
+        'New project',
+        'folder-plus',
+        field('name', 'Project name', '', 'text', 'required autofocus'),
+        'Create',
+        async (f) => {
+          let r = await api('project.create', f)
+          await switchProject(r.result.id)
+        },
+      )
+    case 'create':
+      return dialog('New canvas', 'file-plus', canvasForm, 'Create', (f) => change('asset.create', f, true))
+    case 'generate':
+    case 'remix':
+    case 'forge':
+      return (await import('./generator.js')).openGenerator(download, key === 'remix')
+    case 'advanced':
+      return generateDialog()
+    case 'export':
+      return exportDialog()
+    case 'center':
+      return center()
+    case 'tools':
+      return registry()
+    case 'commands': {
+      dialog(
+        'Commands',
+        'command',
+        field('query', 'Search', '', 'search', 'autofocus') + '<div id="matches"></div>',
+      )
+      const search = () => {
+        $('#matches').innerHTML = actionItems
+          .filter((item) =>
+            [t(item[2]), item[2]].some((label) =>
+              label.toLowerCase().includes($('[name=query]').value.toLowerCase()),
+            ),
+          )
+          .map((item) => command(...item))
+          .join('')
+        icons()
+      }
+      $('[name=query]').oninput = search
+      search()
+      break
+    }
+    case 'settings':
+      return openPreferences(v)
+    case 'guide':
+      return openGuide()
+    case 'projectBundle': {
+      const { result } = await api('export.export_project', {})
+      download(result)
+      toast('Export created')
+      return
+    }
+    case 'makeMap':
+      return dialog(
+        'Tilemap',
+        'map',
+        view() +
+          area(
+            'grid',
+            'Map · 1 foreground, 0 background',
+            [
+              '000000000000',
+              '011100011110',
+              '011100010010',
+              '001111110010',
+              '001101011110',
+              '000100010000',
+              '000111111100',
+              '000000000000',
+            ].join('\n'),
+            8,
+          ) +
+          info('Each row must have the same length. Use the map brush to repaint and update adjacent tiles.'),
+        'Create map',
+        async (f) => {
+          await apply('tilemap.create', { grid: f.grid.trim().split(/\s+/) }, true)
+          await action('paintTiles')
+        },
+      )
+    case 'environment':
+      return dialog(
+        'Environment Lab',
+        'map',
+        info(
+          'Compose a layered environment using nature sprites from this project. Drag library assets onto the resulting scene to place more objects.',
+        ) +
+          field('name', 'Scene name', 'River valley') +
+          split(
+            num('cols', 'Columns', 24, 4, 64),
+            num('rows', 'Rows', 16, 4, 64),
+            num('tileSize', 'Tile size', 16, 8, 32),
+          ) +
+          split(num('water', 'River width %', 16, 0, 100), num('density', 'Vegetation %', 9, 0, 100)) +
+          seedField(),
+        'Create scene',
+        async (f) => {
+          f.water /= 100
+          f.density /= 100
+          await change('scene.generate_environment', f, true)
+        },
+      )
+    case 'workflow':
+      return dialog(
+        'Workflow Builder',
+        'workflow',
+        info('Run an atomic transaction. $last refers to the previous asset.') +
+          area(
+            'steps',
+            'Tool calls',
+            JSON.stringify(
+              [
+                { tool: 'generator.create_tree', args: { name: 'Autumn oak', seed: 21, season: 'autumn' } },
+                { tool: 'animation.create_loop', args: { assetId: '$last', frames: 8, amount: 1 } },
+              ],
+              null,
+              2,
+            ),
+            15,
+          ),
+        'Run batch',
+        (f) => change('workflow.batch', { steps: JSON.parse(f.steps) }, true),
+        true,
+      )
+    case 'skills': {
+      let r = await api('knowledge.list')
+      dialog(
+        'Art guides',
+        'book-open',
+        r.result.guides
+           .map((g) => `<details class="item guide-entry"><summary>${esc(t(g.title))}</summary><p>${esc(t(g.purpose))}</p><p>${esc(t(g.rules))}</p><div><strong>${esc(t('Review'))}</strong><p>${esc(t(g.criteria))}</p></div><code>${esc(g.tool)}</code></details>`)
+          .join(''),
+      )
+      break
+    }
+    case 'provider':
+      return menu(el, [
+        ['local', 'check', 'Local generator'],
+        ['providers', 'image-plus', 'Image providers'],
+        ['center', 'sparkles', 'AI Control Center'],
+        ['tools', 'terminal', 'MCP tool registry'],
+      ])
+    case 'providers': {
+      let {
+        result: { providers },
+      } = await api('provider.list')
+      const enabled = providers.filter((v) => v.enabled)
+      const summary = providers
+        .map(
+          (v) =>
+            '<div class="row item">' +
+            esc(v.name) +
+            grow +
+            '<small>' +
+            esc(v.enabled ? v.model : 'Not configured') +
+            '</small></div>',
+        )
+        .join('')
+      if (!enabled.length)
+        return dialog(
+          'Image providers',
+          'image-plus',
+          summary +
+            info(
+              'External generation is off. Choose a model and configure its environment variables before starting Spriteforge. See README.md for setup.',
+            ),
+        )
+      dialog(
+        'Image providers',
+        'image-plus',
+        summary +
+          opts(
+            'provider',
+            'Provider',
+            enabled.map((v) => [v.id, v.name + ' · ' + v.model]),
+          ) +
+          area('prompt', 'Image prompt', s.prompt) +
+          tick('source', 'Send current PNG as reference', false) +
+          tick('useSelection', 'Mask from current selection', false) +
+          tick('removeBorder', 'Remove solid border and trim', false) +
+          tick('normalize', 'Map to active palette', st.locked) +
+          info(
+            'This sends your prompt, style and any selected image to the chosen provider. Charges may apply. The result is saved as a draft.',
+          ),
+        'Send request',
+        async (f) => {
+          let adapter = enabled.find((v) => v.id === f.provider),
+            { source, ...opts } = f
+          await change(
+            'image.generate',
+            {
+              ...opts,
+              model: adapter.model,
+              confirm: true,
+              sourceId: source ? id : undefined,
+              seed: s.seed ?? seed(),
+            },
+            true,
+            'Draft ready for visual review',
+          )
+        },
+      )
+      break
+    }
+    case 'local':
+      return dialog(
+        'Local generator',
+        'cpu',
+        info(
+          'Try “cartoon cherry tree”, “watercolor cottage”, “neon potion” or “ink mushroom”. Use Create for style previews or More generators for textures and animation. Use “autumn”, “winter”, “brighten”, “darken”, “duplicate” or “animate” alone to edit. No model or API key is needed.',
+        ) + command('generate', 'sparkles', 'Open Generator Lab'),
+      )
+    case 'promptSettings':
+      return dialog(
+        'Generation parameters',
+        'sliders-horizontal',
+        seedField() +
+          tick('random', 'Randomize seed each time', s.seed === undefined) +
+          info('The current style profile controls palette locking, material colors and tree lighting.'),
+        'Apply',
+        (f) => {
+          s.seed = f.random ? undefined : f.seed
+        },
+      )
+    case 'attach':
+      return menu(el, [
+        ['import', 'import', 'Import PNG'],
+        ['generate', 'sparkles', 'Generator Lab'],
+        ['style', 'palette', 'Style profile'],
+        ['local', 'circle-help', 'Supported prompts'],
+      ])
+    case 'submitPrompt': {
+      let prompt = s.prompt.trim()
+      if (!prompt) return panelAction('local')
+      let task = prompt.toLowerCase()
+      if (['animate', 'animasiya'].includes(task)) return action('loop')
+      if (task === 'duplicate') return action('duplicate')
+      let edits = {
+        autumn: { hue: -40 },
+        winter: { saturation: 0.35, brightness: 50 },
+        brighten: { brightness: 22 },
+        darken: { brightness: -22 },
+      }
+      if (Object.hasOwn(edits, task)) await apply('palette.adjust', edits[task])
+      else
+        await change(
+          'asset.create_from_description',
+          { prompt, seed: s.seed ?? seed(), style: s.renderStyle || st.renderer },
+          true,
+          'Created with local generator',
+        )
+      s.prompt = ''
+      if ($('#task')) $('#task').value = ''
+      break
+    }
+    case 'paletteMenu':
+      return menu(el, [
+        ['style', 'palette', 'Style Lab'],
+        ['extract', 'pipette', 'Extract from asset'],
+        ['normalize', 'swatch-book', 'Map to palette'],
+        ['adjust', 'sun', 'Adjust colors'],
+        ['downloadPalette', 'download', 'Save palette JSON'],
+      ])
+    case 'downloadPalette':
+      return download({
+        data: btoa(JSON.stringify(st.palette)),
+        mimeType: 'application/json',
+        fileName: 'palette.json',
+      })
+    case 'style':
+      return dialog(
+        'Style Lab',
+        'palette',
+        split(field('name', 'Profile name', st.name), field('primary', 'Art style', st.primary)) +
+          opts(
+            'renderer',
+            'Default local renderer',
+            ['pixel', 'flat', 'cartoon', 'watercolor', 'ink', 'neon'],
+            st.renderer || 'pixel',
+          ) +
+          split(
+            field('atmosphere', 'Atmosphere', st.atmosphere),
+            field('perspective', 'Perspective', st.perspective),
+          ) +
+          split(
+            field('lighting', 'Lighting direction', st.lighting),
+            field('shading', 'Shading', st.shading),
+          ) +
+          split(
+            num('pixelScale', 'Pixel scale', st.pixelScale),
+            num('worldScale', 'World scale', st.worldScale),
+            num('tileSize', 'Tile size', st.tileSize),
+          ) +
+          area('palette', 'Palette · hex codes', st.palette.join(' '), 4) +
+          tick('locked', 'Constrain generated colors and brush ink', st.locked) +
+          info(
+            t('Version {version}. Edits apply to this project. Use Map to palette to update existing pixels.', {version:st.version}),
+          ),
+        'Save profile',
+        async (f) => {
+          await style({ ...f, palette: f.palette.trim().split(/[\s,]+/) })
+          s.renderStyle = f.renderer
+        },
+        true,
+      )
+    case 'extract': {
+      let {
+        result: { colors },
+      } = await api('palette.extract', ref)
+      if (!colors.length) throw Error('Asset has no visible pixels')
+      return dialog(
+        'Extract palette',
+        'pipette',
+        view() +
+          `<div class="colors">${colors.map((c) => `<span style="background:${c};aspect-ratio:1;border-radius:4px" title="${c}"></span>`).join('')}</div>` +
+          info('Replace the active palette and keep this asset as a style reference.'),
+        'Use palette',
+        () => apply('style.from_reference', { count: 32, lock: st.locked }),
+      )
+    }
+    case 'normalize':
+      return apply('style.normalize')
+    case 'adjust':
+      return dialog(
+        'Color adjustments',
+        'sun',
+        view() +
+          split(num('hue', 'Hue °', 0, -360, 360), num('brightness', 'Brightness', 0, -255, 255)) +
+          split(num('contrast', 'Contrast %', 100, 0, 400), num('saturation', 'Saturation %', 100, 0, 400)),
+        'Apply to asset',
+        (f) => apply('palette.adjust', { ...f, contrast: f.contrast / 100, saturation: f.saturation / 100 }),
+      )
+    case 'brushSettings': {
+      const {
+        result: { presets },
+      } = await api('brush.list')
+      const active = presets.find((v) => v.name === s.brush.name) || presets[0]
+      dialog(
+        'Brush studio',
+        'brush',
+        opts(
+          'preset',
+          'Preset',
+          presets.map((p) => p.name),
+          active.name,
+        ) +
+          split(
+            num('size', 'Diameter · px', s.size, 1, 64),
+            num('spacing', 'Spacing', s.brush.spacing || 1, 1, 64),
+            num('hardness', 'Hardness %', Math.round((s.brush.hardness ?? 1) * 100), 0, 100),
+          ) +
+          split(
+            opts('pattern', 'Texture', ['solid', 'dither', 'spray', 'hatch'], s.brush.pattern),
+            num('radial', 'Radial copies', s.radial, 1, 16),
+          ) +
+          tick('round', 'Round tip', s.brush.round) +
+          info(
+            'Dither alternates the foreground and background colors. X swaps them. Radial copies rotate around the layer center.',
+          ),
+        'Use brush',
+        (f) => {
+          s.brush = {
+            name: f.preset,
+            pattern: f.pattern,
+            round: f.round,
+            hardness: f.hardness / 100,
+            spacing: f.spacing,
+          }
+          s.radial = f.radial
+          s.size = f.size
+          s.tool = 'pencil'
+          s.paintTiles = false
+          drawUI()
+        },
+      )
+      $('[name=preset]').onchange = (e) => {
+        const p = presets.find((p) => p.name === e.target.value)
+        for (let name of ['size', 'spacing', 'pattern']) $('[name=' + name + ']').value = p[name]
+        $('[name=round]').checked = p.round
+        $('[name=hardness]').value = Math.round(p.hardness * 100)
+      }
+      return
+    }
+    case 'selectionOptions':
+      return menu(el, [
+        ['selectMode:rectangle', 'square-dashed', 'Rectangle'],
+        ['selectMode:ellipse', 'circle-dashed', 'Ellipse'],
+        ['selectMode:wand', 'wand', 'Magic wand'],
+        ['filterSelection', 'pipette', 'Select foreground color'],
+        ...(a.hasSelection
+          ? [
+              null,
+              ['refine', 'scan', 'Grow, shrink or feather'],
+              ['invert', 'flip-vertical', 'Invert'],
+              ['clearPixels', 'eraser', 'Clear pixels'],
+              ['deselect', 'x', 'Deselect'],
+            ]
+          : []),
+      ])
+    case 'selectMode':
+      s.selectMode = v
+      toast(t('{type} selection', { type: optionLabel(v) }))
+      return
+    case 'filterSelection':
+      return apply('selection.color', { color: s.fg, frame: s.frame })
+    case 'refine':
+      return dialog(
+        'Refine selection',
+        'scan',
+        opts('mode', 'Operation', ['grow', 'contract', 'feather']) + num('radius', 'Radius · px', 2, 1, 32),
+        'Apply',
+        (f) => apply('selection.refine', f),
+      )
+    case 'invert':
+      return apply('selection.create_mask', { mode: 'invert' })
+    case 'clearPixels':
+      return apply('selection.transform', {
+        layerId: s.layer,
+        mode: 'clear',
+        frame: s.mode === 'animation' ? s.frame : undefined,
+      })
+    case 'vector': {
+      const paths = l.vector?.paths || [
+        {
+          d: 'M4 4 Q' + Math.floor(a.width / 2) + ' ' + Math.floor(a.height / 2) + ' ' + (a.width - 4) + ' 4',
+          stroke: s.fg,
+          width: 2,
+        },
+      ]
+      return dialog(
+        'Vector paths',
+        'pen-tool',
+        info('Edit paths in canvas coordinates. SVG export preserves the curves.') +
+          area('paths', 'Paths', JSON.stringify(paths, null, 2), 10) +
+          tick('replace', 'Replace the selected vector layer', !!l.vector?.paths),
+        'Apply paths',
+        (f) => apply('vector.draw', { layerId: f.replace ? l.id : undefined, paths: JSON.parse(f.paths) }),
+      )
+    }
+    case 'layerMenu':
+      return menu(el, [
+        ['newLayer', 'plus', 'New layer'],
+        ['renameLayer', 'pencil', 'Rename layer'],
+        ['vector', 'pen-tool', 'Vector paths'],
+        ['flip', 'flip-horizontal', 'Flip horizontal'],
+        ['rotate', 'rotate-cw', 'Rotate layer'],
+        ['merge', 'layers', 'Merge down'],
+        ['mask', 'scan', 'Mask from selection'],
+        ['unmask', 'square', 'Remove mask'],
+        ['deselect', 'square-dashed', 'Clear selection'],
+        null,
+        ['quality', 'scan-line', 'Quality Lab'],
+      ])
+    case 'rotate':
+      return dialog(
+        'Rotate layer',
+        'rotate-cw',
+        num('degrees', 'Angle · degrees', 90, -360, 360) + info('Pixels outside the canvas will be clipped.'),
+        'Rotate',
+        (f) => apply('transform.rotate', { layerId: s.layer, ...f }),
+      )
+    case 'merge':
+      return apply('layer.merge_down', { layerId: s.layer })
+    case 'flip':
+      return apply('transform.flip', { layerId: s.layer, axis: 'x' })
+    case 'mask':
+    case 'unmask':
+      return apply('layer.mask', { layerId: s.layer, clear: key === 'unmask' })
+    case 'renameLayer':
+      return dialog('Rename layer', 'pencil', field('name', 'Layer name', l.name), 'Save', (patchLayerName) =>
+        patchLayer(patchLayerName),
+      )
+    case 'metadata':
+      return dialog(
+        'Asset properties',
+        'sliders-horizontal',
+        field('name', 'Name', a.name) +
+          split(
+            field('category', 'Category', a.category),
+            field('tags', 'Tags · comma separated', a.tags.join(', ')),
+          ) +
+          field('description', 'Description', a.description) +
+          field('license', 'License', a.license) +
+          split(
+            num('pixelScale', 'Pixel scale', a.pixelScale),
+            num('worldScale', 'World scale', a.worldScale),
+          ) +
+          field('perspective', 'Perspective', a.perspective) +
+          opts('status', 'Review status', ['Draft', 'Under Review', 'Needs Revision', 'Archived'], a.status),
+        'Save',
+        (f) =>
+          update({
+            ...f,
+            tags: f.tags
+              .split(',')
+              .map((t) => t.trim())
+              .filter(Boolean),
+          }),
+      )
+    case 'resize':
+      return dialog(
+        'Resize canvas',
+        'scaling',
+        dims(a.width, a.height) + info('All layers and frames use nearest-neighbor scaling.'),
+        'Resize',
+        (f) => apply('transform.resize', f),
+      )
+    case 'duplicate':
+      return apply('asset.duplicate', {}, true)
+    case 'delete':
+      return dialog(
+        'Delete asset',
+        'trash-2',
+        info(t('Delete {name} from this project?', { name: a.name })),
+        'Delete',
+        () => apply('asset.delete'),
+      )
+    case 'loop':
+      return dialog(
+        'Create animation loop',
+        'clapperboard',
+        opts(
+          'layerId',
+          'Motion layer',
+          a.layers.map((l) => [l.id, l.name]),
+          s.layer,
+        ) +
+          opts('mode', 'Motion', ['sway', 'bob', 'pulse']) +
+          split(
+            num('frames', 'Frames', 8, 2, 120),
+            num('fps', 'FPS', 8, 1, 60),
+            num('amount', 'Travel · px', 2, 1, 64),
+          ) +
+          field('tag', 'Tag', 'Loop') +
+          info('This replaces the timeline. Other layers keep their base pixels.'),
+        'Create loop',
+        async (f) => {
+          await apply('animation.create_loop', f)
+          await action('animation')
+        },
+      )
+    case 'timelineMenu':
+      return menu(el, [
+        ['range', 'between-horizontal-start', 'Frame range & FPS'],
+        ['insertFrame', 'plus', 'Insert base frame'],
+        ['copyCel', 'copy', 'Copy previous cel'],
+        ['clearCel', 'eraser', 'Blank cel'],
+        ['resetCel', 'refresh-ccw', 'Restore base cel'],
+      ])
+    case 'range':
+      return dialog(
+        'Frame range',
+        'between-horizontal-start',
+        split(
+          num('start', 'First frame', 1, 1, a.frames.length),
+          num('end', 'Last frame', a.frames.length, 1, a.frames.length),
+        ) +
+          field('tag', 'Animation tag', a.frames[s.frame].tag) +
+          num(
+            'fps',
+            'Frames per second',
+            Math.max(1, Math.min(100, Math.round(1000 / a.frames[s.frame].duration))),
+            1,
+            100,
+          ) +
+          tick('reverse', 'Reverse the selected frames', false),
+        'Update frames',
+        (f) => apply('timeline.range', { ...f, start: f.start - 1, end: f.end - 1 }),
+      )
+    case 'insertFrame':
+      return apply('timeline.frame', { index: s.frame, action: 'insert' })
+    case 'copyCel':
+    case 'clearCel':
+    case 'resetCel':
+      return apply('timeline.cel', {
+        layerId: s.layer,
+        index: s.frame,
+        op: key === 'copyCel' ? 'copy' : key === 'clearCel' ? 'clear' : 'reset',
+        from: Math.max(0, s.frame - 1),
+      })
+    case 'keyframe': {
+      const cur = a.frames[s.frame].overrides[l.id] || {}
+      return dialog(
+        'Layer keyframe',
+        'diamond',
+        info(l.name + ' · frame ' + (s.frame + 1)) +
+          split(
+            num('x', 'Offset X', cur.x || 0, -4096, 4096),
+            num('y', 'Offset Y', cur.y || 0, -4096, 4096),
+            num('opacity', 'Opacity %', Math.round((cur.opacity ?? 1) * 100), 0, 100),
+          ) +
+          split(
+            num('to', 'Target frame', s.frame + 1, s.frame + 1, a.frames.length),
+            opts('ease', 'Interpolation', ['linear', 'smooth']),
+          ) +
+          info(
+            'Choose a later target to interpolate from the current position. The other tracks remain fixed.',
+          ),
+        'Set keyframe',
+        (f) =>
+          apply('timeline.keyframe', {
+            ...f,
+            index: s.frame,
+            layerId: s.layer,
+            to: f.to - 1,
+            opacity: f.opacity / 100,
+          }),
+      )
+    }
+    case 'time': {
+      let f = a.frames[s.frame]
+      return dialog(
+        'Frame settings',
+        'timer',
+        num('duration', 'Duration · milliseconds', f.duration, 10, 60000) +
+          field('tag', 'Tag', f.tag) +
+          field('event', 'Event', f.event),
+        'Save',
+        (args) => apply('timeline.frame', { action: 'update', index: s.frame, ...args }),
+      )
+    }
+    case 'slice': {
+      const {
+        result: { suggested },
+      } = await api('spritesheet.detect_grid', ref)
+      return dialog(
+        'Slice sheet',
+        'grid-2x2',
+        view() +
+          info(
+            suggested
+              ? t('Detected {columns} × {rows} cells from transparent gutters. Check cell size before extracting.', suggested)
+              : 'No regular transparent gutters detected. Enter a cell size.',
+          ) +
+          dims(suggested?.width || 16, suggested?.height || 16),
+        'Extract frames',
+        async (f) => {
+          await apply('spritesheet.slice', f, true)
+          await action('animation')
+        },
+      )
+    }
+    case 'correct':
+      return dialog(
+        'Correction options',
+        'wrench',
+        view() +
+          tick('removeOrphans', 'Remove isolated pixels', false) +
+          tick('normalize', 'Map colors to the active palette', false) +
+          info('Check the preview after correction. Intentional single-pixel details can be lost.'),
+        'Run corrections',
+        async (f) => {
+          if (!f.removeOrphans && !f.normalize) throw Error('Choose a correction first')
+          await apply('workflow.correct', f)
+          await panelAction('quality')
+        },
+      )
+    case 'quality': {
+      if (!a) throw Error('Open an asset first')
+      let {
+        result: { validation: q },
+      } = await api('quality.validate_asset', ref)
+      return dialog(
+        'Quality Lab',
+        'scan-line',
+        view() +
+          `<div class="row"><strong>${esc(t('Technical checks'))}</strong>${grow}${esc(t(q.status))}</div>
+        <div class="row"><strong>${esc(t('Visual review'))}</strong>${grow}${esc(t(q.visual))}</div>` +
+          info(
+            `${q.dimensions.join(' × ')} px · ${q.colors} colors · ${q.frames.length} frames · ${(q.rgbaBytes / 1024).toFixed(1)} KiB`,
+          ) +
+          [...q.errors, ...q.warnings].map((t) => info(t)).join('') +
+          `<details><summary>${esc(t('Detailed report'))}</summary>` +
+          json(q) +
+          '</details>' +
+          (a.approved ? '' : command('correct', 'wrench', 'Correction options')) +
+          info(
+            a.approved
+              ? 'Revoking approval allows further changes.'
+              : 'Visually inspect the asset before approving. Approval locks this version.',
+          ),
+        q.errors.length && !a.approved ? null : a.approved ? 'Revoke approval' : 'Approve and lock',
+        () => apply('asset.approve', { approved: !a.approved, confirm: true }),
+      )
+    }
+    case 'history': {
+      let { result: r } = await api('history.list')
+      return dialog(
+        'Version history',
+        'history',
+        B('snapshot', 'bookmark-plus', 'Name snapshot', 'outline', 'Name snapshot') +
+          '<div>' +
+          [...r.snapshots, ...r.history]
+            .map(
+              (h) =>
+                `<div class="row item"><div class="grow cut">${esc(h.name || h.operation)}<br><small>${h.created ? formatDate(h.created) : t('Snapshot')}</small></div>${(h.head || h.n) === r.head ? esc(t('Current')) : B('restore:' + (h.head || h.n), 'history', 'Compare and restore')}</div>`,
+            )
+            .join('') +
+          '</div>',
+      )
+    }
+    case 'restore':
+      return dialog(
+        'Restore revision',
+        'history',
+        (a ? split(view(), view(id, +v)) : '') +
+          info(
+            t(
+              'Left is current. Right is revision {head} if this asset existed. This restores the entire project.',
+              { head: v },
+            ),
+          ),
+        'Restore project',
+        () => change('history.rollback', { head: +v }),
+      )
+    case 'snapshot':
+      return dialog('Name snapshot', 'bookmark', field('name', 'Snapshot name'), 'Save', (f) =>
+        change('history.snapshot', f),
+      )
+  }
+}
