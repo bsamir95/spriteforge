@@ -6,7 +6,35 @@
 
 **A local 2D asset studio for creating, editing, animating, and exporting game art.** Generate layered assets from reproducible recipes, refine them on the canvas, and use the same engine through the browser, CLI, JavaScript SDK, REST, or MCP.
 
-![Spriteforge editor with a pixel-art cottage, asset library, editable layers, and palette](docs/images/editor.png)
+## Made with Spriteforge
+
+These examples were generated locally with Spriteforge's procedural tools. They show the current built-in subjects and styles. The generator uses templates and seeds. The character uses a simple layered animation template.
+
+### One subject, six styles
+
+The same cottage, oak, elixir, and mushrooms in Pixel art, Flat vector, Cartoon, Watercolor, Pen & ink, and Neon.
+
+![Four objects rendered in all six built-in styles](docs/images/styles.png)
+
+### An animation and its sprite sheet
+
+The forest traveler has four editable layers and an eight-frame walk cycle. The GIF and PNG sheet were exported from the same animation.
+
+| Walk cycle | Sprite sheet |
+| --- | --- |
+| ![Eight-frame forest traveler walk animation](docs/images/walk.gif) | ![Eight frames of the forest traveler packed into a sprite sheet](docs/images/walk-sheet.png) |
+
+### A generated environment
+
+This river clearing uses a grass-and-water tile grid and procedurally generated trees, bushes, and mushrooms. It is a simple generated scene with editable layers.
+
+![Generated tile-based clearing with a river, trees, bushes and mushrooms](docs/images/environment.png)
+
+See the [pixel art collection](docs/images/pixel-collection.png) and [cartoon collection](docs/images/cartoon-collection.png) for more local generator output.
+
+The editor screenshot below shows the bundled starter project. Its detailed cottage and other starter artwork were made with an image generator, as documented in [sample artwork notes](sample/PROMPTS.md).
+
+![Spriteforge editor with an AI-generated sample cottage, editable layers, and palette](docs/images/editor.png)
 
 ## Quick start
 

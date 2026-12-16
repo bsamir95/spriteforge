@@ -21,7 +21,6 @@ const paths = [
   'sdk.d.ts',
   'public/spriteforge.svg',
   'public/touch-icon.png',
-  'docs/images/banner.png',
   'sample/PROMPTS.md',
   'sample/cottage.png',
   'sample/woodland.png',
@@ -32,7 +31,7 @@ for (const [dir, pattern] of Object.entries({
   scripts: /^[\w-]+\.js$/,
   tests: /^[\w-]+\.test\.js$/,
   docs: /^[\w.-]+\.md$/,
-  'docs/images': /^(?:compare|editor|guide|settings|styles)\.png$/,
+  'docs/images': /^[\w-]+\.(?:png|gif)$/,
 })) {
   assert.ok(lstatSync(dir).isDirectory(), dir)
   for (const entry of readdirSync(dir, { withFileTypes: true })) {

@@ -13,6 +13,7 @@ npm run test:browser
 The browser check starts disposable local servers on available ports. It uses in-memory projects and writes screenshots to `output/playwright/`. To use an installed Microsoft Edge browser, set `SPRITEFORGE_BROWSER` to `msedge` before running the browser check. Tests do not require API credentials.
 
 - For generator changes, compare `npm run gallery` output and add a regression test for the relevant recipe, revision and seed.
+- Run `node scripts/readme-showcase.js` to rebuild the README walk animation, its sprite sheet and the environment using an in-memory project.
 - For editor changes, check the normal and narrow layouts in English, Azerbaijani and Russian. Add translations to `public/locales.js` and keep API parameters and user content unchanged.
 - For engine changes, cover validation, history and the relevant CLI, REST or MCP behavior. Use temporary databases for tests.
 
