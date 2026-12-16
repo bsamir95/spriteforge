@@ -327,7 +327,10 @@ register(
     const { layers, placements, grid } = environment(
       o,
       p.style,
-      ids.map((id) => ({ id, b: store.render(findAsset(p, id)) })),
+      ids.map((id) => {
+        const asset = findAsset(p, id)
+        return { id, kind: asset.generator?.kind || asset.id, b: store.render(asset) }
+      }),
     )
     return result(
       store.add(p, o.name || 'River valley', 'Environments', layers, {

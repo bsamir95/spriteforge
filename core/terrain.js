@@ -170,8 +170,8 @@ export function environment(o, style, sources) {
   for (let y = 2; y < rows; y++)
     for (let x = 1; x < cols - 1; x++) {
       if (grid[y][x] === '0' || rand() >= density || !sources.length) continue
-      let { id, b } = sources[Math.floor(rand() * sources.length)]
-      let size = id === 'mushroom' ? 0.85 : id === 'rock' ? 1.25 : 2.6
+      let { id, kind = id, b } = sources[Math.floor(rand() * sources.length)]
+      let size = kind === 'mushroom' ? 0.85 : kind === 'rock' ? 1.25 : kind === 'bush' ? 1.5 : 2.6
       let scale = (s * size * (0.8 + rand() * 0.42)) / Math.max(b.w, b.h)
       let w = Math.max(1, Math.round(b.w * scale)),
         h = Math.max(1, Math.round(b.h * scale))

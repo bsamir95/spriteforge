@@ -36,6 +36,18 @@ function run(tool, args) {
   assert.ok(r.ok, tool + ': ' + r.error?.message)
   return r.result
 }
+test('environment scales generated mushrooms by subject instead of random asset ID', () => {
+  const mushroom = run('generator.create', { kind: 'mushroom', style: 'pixel', seed: 61 })
+  const tree = run('generator.create', { kind: 'oak', style: 'pixel', seed: 57 })
+  const scene = run('scene.generate_environment', {
+    cols: 30, rows: 18, tileSize: 16, seed: 42, water: 0.17, density: 0.3,
+    sources: [mushroom.assetId, tree.assetId],
+  })
+  const mushrooms = scene.asset.placements.filter(p => p.id === mushroom.assetId)
+  const trees = scene.asset.placements.filter(p => p.id === tree.assetId)
+  assert.ok(mushrooms.length && trees.length)
+  assert.ok(Math.max(...mushrooms.map(p => p.w)) < Math.min(...trees.map(p => p.w)))
+})
 test('painted tiles use the same mapping as a new raster, including diagonal neighbors', () => {
   let { assetId } = run('autotile.build_blob47')
   const old = run('tilemap.create', { assetId, grid: ['111', '111', '111'] })
