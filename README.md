@@ -28,7 +28,7 @@ The forest traveler has four editable layers and an eight-frame walk cycle. The 
 
 This river clearing uses a grass-and-water tile grid and procedurally generated trees, bushes, and mushrooms. It is a simple generated scene with editable layers.
 
-![Generated tile-based clearing with a river, trees, bushes and mushrooms](docs/images/environment.png)
+![Generated tile-based clearing with a river, trees, bushes and mushrooms](docs/images/environment-scaled.png)
 
 See the [pixel art collection](docs/images/pixel-collection.png) and [cartoon collection](docs/images/cartoon-collection.png) for more local generator output.
 

@@ -28,7 +28,7 @@ try {
     name: 'River clearing', cols: 30, rows: 18, tileSize: 16,
     seed: 42, water: 0.17, density: 0.07, sources: ids,
   })
-  save('environment.png', call('scene.render_preview', { assetId: map.assetId, scale: 2 }))
+  save('environment-scaled.png', call('scene.render_preview', { assetId: map.assetId, scale: 2 }))
   console.log('Saved eight-frame walk, sprite sheet and generated environment')
 } finally {
   engine.store.db.close()
