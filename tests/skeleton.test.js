@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { unzipSync } from 'fflate'
 import { Engine } from '../core/index.js'
-import { bitmap, blit, bounds, decode, region } from '../core/raster.js'
+import { bitmap, blit, bounds, decode, get, map, region } from '../core/raster.js'
 import { solveSkeleton, skeletonToWorld } from '../core/skeleton.js'
 
 test('skeletal traveler keeps planted feet in world space and waters with the same rig', () => {
@@ -298,6 +298,53 @@ test('plant and harvest hand off crop artwork on their game event frames', () =>
       }
       assert.deepEqual(asset.clips.slice(-2).map(({ tag, loop }) => [tag, loop]), [['plant', false], ['harvest', false]])
     }
+  } finally {
+    engine.store.db.close()
+  }
+})
+
+test('side-facing farm rigs reflect artwork and keep the hoe grip on contact', () => {
+  const engine = new Engine(':memory:')
+  const call = (tool, args) => {
+    const result = engine.call(tool, args)
+    assert.ok(result.ok, result.error?.message)
+    return result.result
+  }
+  try {
+    const options = { character: 'orchard-keeper', motion: 'farm-study', hairstyle: 'long' }
+    const right = call('generator.create_character', options)
+    const left = call('generator.create_character', { ...options, facing: 'left' })
+    const width = right.asset.width
+    const render = (assetId, frame, layerId, projectId) =>
+      decode(Buffer.from(call('render.preview', { assetId, frame, layerId, projectId }).data, 'base64'))
+    assert.deepEqual(left.asset.clips, right.asset.clips.map((clip) => ({ ...clip, direction: 'left' })))
+    assert.equal(right.asset.frames.length, 71)
+    for (const [index, frame] of right.asset.frames.entries()) {
+      const image = render(right.assetId, index)
+      assert.deepEqual(render(left.assetId, index), map(image, (_, x, y) => get(image, width - 1 - x, y)))
+      assert.equal(left.asset.frames[index].event, frame.event)
+    }
+    for (const { assetId, asset } of [right, left]) {
+      const till = asset.frames.flatMap((frame, index) => frame.tag === 'till' ? [index] : [])
+      const contact = till.filter((index) => asset.frames[index].event === 'till_soil')
+      assert.equal(contact.length, 1)
+      const hoe = asset.layers.find(({ name }) => name === 'Hoe').id
+      const contactBox = bounds(render(assetId, contact[0], hoe))
+      assert.equal(contactBox.y + contactBox.h, 29)
+      for (const index of till) {
+        const frame = asset.frames[index]
+        const joints = solveSkeleton(asset.skeleton, frame)
+        const near = joints.get('near-hand'), far = joints.get('far-hand')
+        const [x, y] = skeletonToWorld({ joint: near, pivot: [0, 0] }, ...frame.ikTargets['far-hand'].offset)
+        assert.ok(Math.hypot(x - far.x, y - far.y) < 1e-6)
+      }
+      assert.ok(!bounds(render(assetId, till[0] - 1, hoe)))
+      assert.ok(!bounds(render(assetId, till.at(-1) + 1, hoe)))
+    }
+    const file = call('project.export_file', {})
+    const copy = call('project.import_file', { data: file.data })
+    const index = left.asset.frames.findIndex(({ event }) => event === 'till_soil')
+    assert.deepEqual(render(left.assetId, index, undefined, copy.id), render(left.assetId, index))
   } finally {
     engine.store.db.close()
   }

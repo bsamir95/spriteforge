@@ -9,6 +9,7 @@ import { orderedIkChains } from './skeleton.js'
 const hash = z.string().regex(/^[a-f0-9]{64}$/)
 const offset = z.tuple([z.number(), z.number()])
 const skeleton = z.object({
+  mirrorX: z.boolean().optional(),
   bones: z.array(z.object({ id, parentId: id.optional(), offset })).min(1).max(128),
   chains: z.array(z.object({ id, upperId: id, lowerId: id, endId: id, bend: z.union([z.literal(-1), z.literal(1)]) })).max(64),
   bindings: z.array(z.object({ layerId: id, boneId: id, pivot: offset })).max(256),

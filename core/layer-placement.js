@@ -45,7 +45,7 @@ export function framePlacements(asset, frame, onlyLayer) {
     let x = layer.x + (over.x ?? 0), y = layer.y + (over.y ?? 0)
     let rig = rigs.get(layer.id)
     const binding = bindings.get(layer.id)
-    let bone = binding && { joint: joints.get(binding.boneId), pivot: binding.pivot }
+    let bone = binding && { joint: joints.get(binding.boneId), pivot: binding.pivot, mirrorX: asset.skeleton.mirrorX }
     if (layer.attachment) {
       const { parentId, socket, grip } = layer.attachment
       const parent = transform(layers.get(parentId))

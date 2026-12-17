@@ -103,6 +103,7 @@ register(
       .filter(({ name }) => donorCounts.get(name) === 1 && layers.has(name) && !duplicates.has(name))
       .map(({ name, id }) => [id, layers.get(name)]))
     fork.skeleton = {
+      ...(donor.skeleton.mirrorX ? { mirrorX: true } : {}),
       bones: structuredClone(donor.skeleton.bones),
       chains: structuredClone(donor.skeleton.chains),
       bindings: donor.skeleton.bindings.flatMap(({ layerId, boneId, pivot }) =>

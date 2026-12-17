@@ -26,12 +26,14 @@ function runGodot(dir, file, args) {
 }
 
 try {
-  for (const character of ['forest-traveler', 'orchard-keeper']) {
-    const dir = join(work, character)
+  const characters = ['forest-traveler', 'orchard-keeper']
+  for (const [character, facing] of characters.flatMap((character) => ['right', 'left'].map((facing) => [character, facing]))) {
+    const dir = join(work, character + '-' + facing)
     const pack = join(dir, 'pack')
     mkdirSync(pack, { recursive: true })
-    const { assetId } = call('generator.create_character', { character, motion: 'farm-study', hairstyle: 'long' })
-    const { data } = call('export.engine', { engine: 'godot', ids: [assetId] })
+    const { assetId } = call('generator.create_character', { character, facing, motion: 'farm-study', hairstyle: 'long' })
+    const { data, metadata } = call('export.engine', { engine: 'godot', ids: [assetId] })
+    assert.ok(metadata.clips.every((clip) => clip.direction === facing))
     for (const [name, bytes] of Object.entries(unzipSync(Buffer.from(data, 'base64'))))
       writeFileSync(join(pack, name), bytes)
     writeFileSync(join(dir, 'project.godot'), `config_version=5
@@ -48,8 +50,8 @@ file_logging/enable_file_logging=false
     const report = runGodot(dir, 'playback.log', ['--fixed-fps', '60', '--quit-after', '900', '--script', 'res://verify.gd'])
     assert.match(report, /Four boundaries matched the rendered pixels\./)
     assert.match(report, /Carry handoff and both loops passed\./)
-    assert.match(report, /Plant and harvest markers passed\./)
-    console.log(character + '\n' + report.trim())
+    assert.match(report, /Tilling, plant and harvest markers passed\./)
+    console.log(character + ' ' + facing + '\n' + report.trim())
   }
 } finally {
   engine.store.db.close()

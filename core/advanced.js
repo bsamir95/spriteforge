@@ -3,7 +3,7 @@ import { bitmap, map, get, set, check, hex, inPolygon, bounds, blit, clamp } fro
 import { findLayer, editable, uid } from './store.js'
 import { updateClipOrders } from './clip-edit.js'
 import { framePlacements, orderedLayers, validateAttachments } from './layer-placement.js'
-import { orderedIkChains, skeletonToLocal } from './skeleton.js'
+import { orderedIkChains, skeletonPixel, skeletonToLocal } from './skeleton.js'
 
 export const presets = [
   { name: 'Pixel', size: 1, round: false, pattern: 'solid', spacing: 1, hardness: 1 },
@@ -333,7 +333,7 @@ edit(
     const { x: dx, y: dy, bone } = f || l.attachment || a.skeleton ? framePlacements(a, f ?? a.frames[0], l)[0] : l
     const local = (x, y) => {
       const [u, v] = bone ? skeletonToLocal(bone, x, y) : [x, y]
-      return [Math.round(u - dx), Math.round(v - dy)]
+      return skeletonPixel(u - dx, v - dy, bone?.mirrorX)
     }
     const src = store.pixels(a, off.pixels || l.pixels),
       cut = bitmap(a.width, a.height),

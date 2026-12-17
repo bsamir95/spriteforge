@@ -45,6 +45,7 @@ const travelerDirections = [
 ]
 const rigCharacters = [['forest-traveler', 'Forest Traveler'], ['orchard-keeper', 'Orchard Keeper']]
 const skeletalMotions = ['rig-study', 'tool-study', 'farm-study']
+const skeletalDirections = ['right', 'left']
 const info = (text) => `<p class="muted">${esc(t(text))}</p>`
 const view = (id = s.id, head) =>
   `<img class="preview" src="${preview(id, 0, '', head ? { head } : {})}" alt="${esc(t('Preview'))}">`
@@ -294,10 +295,10 @@ async function generateDialog() {
       const motion = $('[name=motion]'), facing = $('[name=facing]'), character = $('[name=character]')
       const updateRigFields = () => {
         const rigged = skeletalMotions.includes(motion.value)
-        facing.disabled = rigged
+        for (const option of facing.options) option.disabled = rigged && !skeletalDirections.includes(option.value)
         character.disabled = !rigged
         character.parentElement.hidden = !rigged
-        if (rigged) facing.value = 'right'
+        if (rigged && !skeletalDirections.includes(facing.value)) facing.value = 'right'
       }
       motion.onchange = updateRigFields
       updateRigFields()
@@ -509,7 +510,7 @@ export async function panelAction(key, v, el) {
           'Creates a new character using the original generator settings. Hand-painted edits are not copied.',
         ) +
           field('name', 'Asset name', a.name + ' variant', 'text', 'required maxlength="96"') +
-          opts('facing', 'Facing', skeletalMotions.includes(g.motion) ? ['right'] : travelerDirections, g.facing || 'right') +
+          opts('facing', 'Facing', skeletalMotions.includes(g.motion) ? skeletalDirections : travelerDirections, g.facing || 'right') +
           (a.skeleton ? opts('character', 'Rig character', rigCharacters, g.character || 'forest-traveler') : '') +
           split(
             field('hood', 'Hood', g.hood, 'color'),

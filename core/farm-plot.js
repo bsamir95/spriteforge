@@ -3,9 +3,30 @@ export const beetArt = [
   '.dd..dd.', 'dGGddGGd', '.dFGGFd.', '..dFFd..',
   '..dQQqd.', '.dQqqQQd', '.dQqQQQd', '..dQQQd.', '...dQd..', '....d...',
 ]
+export const hoeArt = [
+  '...........ddd',
+  '.dddddddddddZd',
+  'duubbuubbuubyd',
+  '.dddddddddddyZd',
+  '...........dZZd',
+  '...........dddd',
+]
+const hoeGrip = { boneId: 'near-hand', offset: [-4, 0], align: true }
 
 const ready = { hand: [18, 23], support: [19, 22], angle: 0, ms: 110 }
-const plotClips = [
+const hoe = { hand: [18, 22], support: hoeGrip, angle: -13, item: 'hoe', ms: 110 }
+export const plotClips = [
+  {
+    tag: 'till',
+    poses: [
+      hoe,
+      { ...hoe, hand: [17, 18], angle: -67, hips: -0.25, torso: -6, ms: 135 },
+      { ...hoe, hand: [18, 17], angle: -90, hips: -0.4, torso: -8, ms: 100 },
+      { ...hoe, hand: [20, 19], angle: -8, torso: 4, ms: 70 },
+      { ...hoe, hand: [20, 21], angle: 35, hips: 0.75, torso: 11, event: 'till_soil', ms: 120 },
+      { ...hoe, hand: [19, 22], angle: 6, hips: 0.2, torso: 3, ms: 155 },
+    ],
+  },
   {
     tag: 'plant',
     poses: [
@@ -29,5 +50,3 @@ const plotClips = [
     ],
   },
 ]
-
-export { plotClips }

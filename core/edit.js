@@ -19,7 +19,7 @@ import {
 } from './registry.js'
 import { findAsset, describe, uid, editable, now } from './store.js'
 import { framePlacements, mapAttachmentPoints } from './layer-placement.js'
-import { skeletonToLocal, skeletonToWorld } from './skeleton.js'
+import { skeletonPixel, skeletonToLocal, skeletonToWorld } from './skeleton.js'
 import {
   bitmap,
   blit,
@@ -411,7 +411,7 @@ export function paint({ store, p }, o, a, l) {
   const mask = selection && (bone
     ? map(bitmap(b.w, b.h), (_, u, v) => {
       const [wx, wy] = skeletonToWorld(bone, u + x, v + y)
-      return get(selection, Math.round(wx), Math.round(wy))
+      return get(selection, ...skeletonPixel(wx, wy, bone.mirrorX))
     })
     : region(selection, x, y, b.w, b.h))
   let style = p.style
@@ -420,8 +420,9 @@ export function paint({ store, p }, o, a, l) {
     o.color = hex(match(color(o.color)) || [0, 0, 0])
   }
   const points = o.points.map(([u, v]) => {
-    const [px, py] = bone ? skeletonToLocal(bone, u, v).map(Math.round) : [u, v]
-    return [px - x, py - y]
+    if (!bone) return [u - x, v - y]
+    const [px, py] = skeletonToLocal(bone, u, v)
+    return skeletonPixel(px - x, py - y, bone.mirrorX)
   })
   stroke(b, { ...o, points }, mask)
   if (style.locked && o.kind !== 'eraser') {
@@ -574,11 +575,12 @@ edit(
     if (a.skeleton) {
       const factor = o.width / a.width
       const scalePair = ([x, y]) => [x * factor, y * factor]
-      for (const bone of a.skeleton.bones) bone.offset = scalePair(bone.offset)
-      for (const binding of a.skeleton.bindings) binding.pivot = scalePair(binding.pivot)
+      const scalePosition = ([x, y]) => [x * factor + (a.skeleton.mirrorX ? factor - 1 : 0), y * factor]
+      for (const bone of a.skeleton.bones) bone.offset = (bone.parentId ? scalePair : scalePosition)(bone.offset)
+      for (const binding of a.skeleton.bindings) binding.pivot = scalePosition(binding.pivot)
       for (const frame of a.frames) {
         for (const [key, target] of Object.entries(frame.ikTargets ?? {})) {
-          frame.ikTargets[key] = Array.isArray(target) ? scalePair(target) : { ...target, offset: scalePair(target.offset) }
+          frame.ikTargets[key] = Array.isArray(target) ? scalePosition(target) : { ...target, offset: scalePair(target.offset) }
         }
         for (const pose of Object.values(frame.bonePose ?? {})) {
           if (pose.x !== undefined) pose.x *= factor

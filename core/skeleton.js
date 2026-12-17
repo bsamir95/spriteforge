@@ -91,3 +91,9 @@ export function skeletonToWorld({ joint, pivot }, x, y) {
   const [u, v] = rotate([x - pivot[0], y - pivot[1]], joint.angle)
   return [u + joint.x, v + joint.y]
 }
+
+export function skeletonPixel(x, y, mirrorX = false) {
+  // Quantize half-pixel ties in opposite directions for opposed views.
+  const epsilon = 1e-9
+  return [Math.round(x + (mirrorX ? -epsilon : epsilon)), Math.round(y + epsilon)]
+}

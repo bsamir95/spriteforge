@@ -8,7 +8,7 @@ import { deflateRawSync, inflateRawSync } from 'node:zlib'
 import { bitmap, blit, check, map, get } from './raster.js'
 import { newProject, sample, library } from './content.js'
 import { framePlacements } from './layer-placement.js'
-import { skeletonToLocal } from './skeleton.js'
+import { skeletonPixel, skeletonToLocal } from './skeleton.js'
 
 export const uid = () => randomUUID().slice(0, 12)
 export const now = () => new Date().toISOString()
@@ -210,7 +210,7 @@ export class Store {
     if (bone) {
       const source = map(bitmap(a.width, a.height), (_, u, v) => {
         const [px, py] = skeletonToLocal(bone, u, v)
-        return get(image, Math.round(px - x), Math.round(py - y))
+        return get(image, ...skeletonPixel(px - x, py - y, bone.mirrorX))
       })
       return { image: source, x: 0, y: 0 }
     }

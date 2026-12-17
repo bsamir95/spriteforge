@@ -73,8 +73,8 @@ func verify_carry(sprite: AnimatedSprite2D, clips: Dictionary) -> void:
     require(ready == pixels(sprite, clips["pick-up"], clips["pick-up"].frames.size() - 1), "pick-up changed the carry-ready pose")
     require(ready == pixels(sprite, clips["carry-walk"], 0), "carry walk does not enter on the ready pose")
     require(ready == pixels(sprite, clips["put-down"], 0), "put-down does not enter on the ready pose")
-    var events := {"pick-up": ["grab"], "put-down": ["release"], "plant": ["plant_seed"], "harvest": ["harvest_crop"]}
-    for tag: String in ["pick-up", "carry-idle", "carry-walk", "put-down", "plant", "harvest"]:
+    var events := {"pick-up": ["grab"], "put-down": ["release"], "till": ["till_soil"], "plant": ["plant_seed"], "harvest": ["harvest_crop"]}
+    for tag: String in ["pick-up", "carry-idle", "carry-walk", "put-down", "till", "plant", "harvest"]:
         var clip: Dictionary = clips[tag]
         var name := StringName(clip.name)
         var loop := tag.begins_with("carry-")
@@ -106,4 +106,4 @@ func verify_carry(sprite: AnimatedSprite2D, clips: Dictionary) -> void:
             require(counts.looped == 0 and counts.finished == 1 and not sprite.is_playing(), tag + " must finish once")
             require(markers == events[tag], tag + " emitted the wrong marker")
     print("Carry handoff and both loops passed.")
-    print("Plant and harvest markers passed.")
+    print("Tilling, plant and harvest markers passed.")

@@ -4,7 +4,7 @@ import { axeArt, axeGripOffset, toolClips } from './traveler-chop.js'
 import { createProfileHumanoid, profileLimbs } from './humanoid-rig.js'
 import { drawOrchardKeeper, keyOrchardSecondary, orchardSecondary } from './orchard-keeper.js'
 import { basketGripOffset, basketArt, carryClips, carryFeet, carryIdle, carryReady, pickup, putdown } from './farm-carry.js'
-import { seedArt, beetArt, plotClips } from './farm-plot.js'
+import { seedArt, beetArt, hoeArt, plotClips } from './farm-plot.js'
 
 const walkFeet = [[19, 27], [18, 27], [17, 27], [16, 27], [15, 27], [15, 25], [17, 24], [18, 25]]
 const walkHands = [[10, 21], [10, 22], [12, 23], [15, 23], [18, 22], [17, 22], [15, 23], [12, 22]]
@@ -20,6 +20,7 @@ const waterDrops = [
 
 export function buildTravelerSkeleton(project, store, options, art, draw, canUpright, canTipped) {
   const { scale } = options
+  const direction = options.facing
   const withCarry = options.motion === 'farm-study'
   const withAxe = options.motion === 'tool-study' || withCarry
   const orchard = options.character === 'orchard-keeper'
@@ -74,6 +75,9 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
     bind('Harvest beet', 'near-hand', 16, 22)
     part('Harvest beet')
     stamp('Beet cel', 16, 19, beetArt)
+    bind('Hoe', 'near-hand', 16, 22)
+    part('Hoe')
+    stamp('Hoe cel', 11, 20, hoeArt)
   }
   stamp('Can upright', 16, 21, canUpright)
   stamp('Can tipped', 16, 21, canTipped)
@@ -87,7 +91,7 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
     'Scarf tail', 'Far thigh', 'Far shin', 'Far boot', 'Far upper sleeve', 'Far forearm', 'Far glove',
     'Near thigh', 'Near shin', 'Near boot', 'Backpack', 'Tunic', 'Hood', 'Feather', 'Face', 'Hair', 'Eyes',
     'Near upper sleeve', 'Near forearm', 'Watering can', ...(withAxe ? ['Axe'] : []),
-    ...(withCarry ? ['Basket', 'Seeds', 'Harvest beet'] : []),
+    ...(withCarry ? ['Basket', 'Hoe', 'Seeds', 'Harvest beet'] : []),
     'Near glove', 'Water drops', 'Scarf',
   ]
   const scaled = new Map([...sources].map(([name, image]) => [name, resize(image, 32 * scale, 32 * scale)]))
@@ -98,12 +102,12 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
     generator: options,
     anchor: [0.5, 29 / 32],
     clips: [
-      { tag: 'walk', direction: 'right', loop: true },
-      { tag: 'water', direction: 'right', loop: false },
-      ...(withAxe ? toolClips.map(({ tag }) => ({ tag, direction: 'right', loop: false })) : []),
+      { tag: 'walk', direction, loop: true },
+      { tag: 'water', direction, loop: false },
+      ...(withAxe ? toolClips.map(({ tag }) => ({ tag, direction, loop: false })) : []),
       ...(withCarry ? [
-        ...carryClips.map((clip) => ({ ...clip, direction: 'right' })),
-        ...plotClips.map(({ tag }) => ({ tag, direction: 'right', loop: false })),
+        ...carryClips.map((clip) => ({ ...clip, direction })),
+        ...plotClips.map(({ tag }) => ({ tag, direction, loop: false })),
       ] : []),
     ],
   })
@@ -207,7 +211,7 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
       }, { 'near-foot': foot, 'far-foot': walkFeet[(index + 4) % 8] })),
       ...putdown.map((pose) => carryFrame('put-down', pose)),
     )
-    const plotItems = new Map([['seed', ['Seeds', 'Seeds cel']], ['beet', ['Harvest beet', 'Beet cel']]]
+    const plotItems = new Map([['seed', ['Seeds', 'Seeds cel']], ['beet', ['Harvest beet', 'Beet cel']], ['hoe', ['Hoe', 'Hoe cel']]]
       .map(([item, [name, art]]) => [
         item,
         { layerId: asset.layers.find((layer) => layer.name === name).id, pixels: store.put(scaled.get(art)) },
@@ -220,6 +224,7 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
         if (item) {
           const { layerId, pixels } = plotItems.get(item)
           pose.overrides[layerId] = { pixels }
+          if (item === 'hoe') pose.layerOrder = heldOrder(layerId)
         }
         if (event) pose.event = event
         return pose
