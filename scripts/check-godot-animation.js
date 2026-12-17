@@ -48,6 +48,7 @@ file_logging/enable_file_logging=false
     const report = runGodot(dir, 'playback.log', ['--fixed-fps', '60', '--quit-after', '900', '--script', 'res://verify.gd'])
     assert.match(report, /Four boundaries matched the rendered pixels\./)
     assert.match(report, /Carry handoff and both loops passed\./)
+    assert.match(report, /Plant and harvest markers passed\./)
     console.log(character + '\n' + report.trim())
   }
 } finally {

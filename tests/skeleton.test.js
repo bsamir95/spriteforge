@@ -267,3 +267,38 @@ test('farming study hands off a basket without slipping or changing poses across
     engine.store.db.close()
   }
 })
+
+test('plant and harvest hand off crop artwork on their game event frames', () => {
+  const engine = new Engine(':memory:')
+  const call = (tool, args) => {
+    const result = engine.call(tool, args)
+    assert.ok(result.ok, result.error?.message)
+    return result.result
+  }
+  try {
+    for (const character of ['forest-traveler', 'orchard-keeper']) {
+      const { assetId, asset } = call('generator.create_character', { character, motion: 'farm-study' })
+      const render = (frame, layerId) =>
+        decode(Buffer.from(call('render.preview', { assetId, frame, layerId }).data, 'base64'))
+      const indexFor = (tag) => asset.frames.flatMap((frame, i) => frame.tag === tag ? [i] : [])
+      const seed = asset.layers.find(({ name }) => name === 'Seeds').id
+      const crop = asset.layers.find(({ name }) => name === 'Harvest beet').id
+      const plant = indexFor('plant'), harvest = indexFor('harvest')
+      assert.deepEqual(plant.map((i) => Boolean(bounds(render(i, seed)))), [false, true, true, true, false, false])
+      assert.deepEqual(harvest.map((i) => Boolean(bounds(render(i, crop)))), [false, false, false, true, true, true])
+      assert.deepEqual(plant.map((i) => asset.frames[i].event), [undefined, undefined, undefined, undefined, 'plant_seed', undefined])
+      assert.deepEqual(harvest.map((i) => asset.frames[i].event), [undefined, undefined, undefined, 'harvest_crop', undefined, undefined])
+      for (const i of [...plant, ...harvest]) {
+        const box = bounds(render(i))
+        assert.ok(box.x > 0 && box.y > 0 && box.x + box.w < 32 && box.y + box.h < 32)
+        const pose = solveSkeleton(asset.skeleton, asset.frames[i])
+        const hand = pose.get('near-hand')
+        const [x, y] = asset.frames[i].ikTargets['near-hand']
+        assert.ok(Math.hypot(x - hand.x, y - hand.y) < 1e-6)
+      }
+      assert.deepEqual(asset.clips.slice(-2).map(({ tag, loop }) => [tag, loop]), [['plant', false], ['harvest', false]])
+    }
+  } finally {
+    engine.store.db.close()
+  }
+})

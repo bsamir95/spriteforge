@@ -40,7 +40,9 @@ Run `node scripts/check-godot-animation.js path/to/godot` with Godot 4.5 to veri
 
 Choose **Skeletal farming set** to add `pick-up → carry-idle → carry-walk → put-down` on either character. The basket follows the near hand and the far hand tracks the other grip. Start and stop carrying on the first frame of `carry-walk` to match the standing and put-down poses. The `grab` and `release` markers tell the game when to swap between its world item and the carried sprite. The carried walk travels eight native pixels per cycle, like the normal walk. Export the sequence as separate tagged clips or use `motion: "farm-study"` from MCP or the SDK.
 
-We use the [Mana Seed Farmer Sprite System](https://seliel-the-shaper.itch.io/farmer-base) as a reference for action coverage and layered outfits. The current Spriteforge examples cover locomotion, watering, chopping, equipment changes and item carrying with original artwork.
+The same set adds one-shot `plant` and `harvest` clips. At `plant_seed`, the seeds leave the hand. At `harvest_crop`, the uprooted beet appears on the hand layer. Games can use these markers to update the crop tile and inventory at the visible point of interaction.
+
+We use the [Mana Seed Farmer Sprite System](https://seliel-the-shaper.itch.io/farmer-base) as a reference for action coverage and layered outfits. The current Spriteforge examples cover locomotion, watering, chopping, equipment changes, item carrying, planting and harvesting with original artwork.
 
 To separate part of a drawing, select an area on the canvas, select its raster layer and click the scissors in the Layers panel. **Separate selected pixels** moves the selected pixels into a new layer across the timeline. It uses the selection's position in each frame and applies a 50% threshold to soft selections. Vector layers and layers with masks must first be converted or handled separately.
 

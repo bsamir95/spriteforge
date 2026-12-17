@@ -81,6 +81,10 @@ function palette(o, style) {
     Z: '#6c8493',
     y: '#a9bdc4',
     W: '#6bc5ea',
+    G: '#78a354',
+    F: '#456944',
+    Q: '#9b4566',
+    q: '#da7885',
   }
   const match = style.locked ? nearest(style.palette) : (c) => c
   return Object.fromEntries(

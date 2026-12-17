@@ -4,6 +4,7 @@ import { axeArt, axeGripOffset, toolClips } from './traveler-chop.js'
 import { createProfileHumanoid, profileLimbs } from './humanoid-rig.js'
 import { drawOrchardKeeper, keyOrchardSecondary, orchardSecondary } from './orchard-keeper.js'
 import { basketGripOffset, basketArt, carryClips, carryFeet, carryIdle, carryReady, pickup, putdown } from './farm-carry.js'
+import { seedArt, beetArt, plotClips } from './farm-plot.js'
 
 const walkFeet = [[19, 27], [18, 27], [17, 27], [16, 27], [15, 27], [15, 25], [17, 24], [18, 25]]
 const walkHands = [[10, 21], [10, 22], [12, 23], [15, 23], [18, 22], [17, 22], [15, 23], [12, 22]]
@@ -67,6 +68,12 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
     bind('Basket', 'near-hand', 16, 22)
     part('Basket')
     stamp('Basket cel', 15, 20, basketArt)
+    bind('Seeds', 'near-hand', 16, 22)
+    part('Seeds')
+    stamp('Seeds cel', 17, 22, seedArt)
+    bind('Harvest beet', 'near-hand', 16, 22)
+    part('Harvest beet')
+    stamp('Beet cel', 16, 19, beetArt)
   }
   stamp('Can upright', 16, 21, canUpright)
   stamp('Can tipped', 16, 21, canTipped)
@@ -79,7 +86,8 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
     ...(orchard ? orchardSecondary.map(({ layer }) => layer) : []),
     'Scarf tail', 'Far thigh', 'Far shin', 'Far boot', 'Far upper sleeve', 'Far forearm', 'Far glove',
     'Near thigh', 'Near shin', 'Near boot', 'Backpack', 'Tunic', 'Hood', 'Feather', 'Face', 'Hair', 'Eyes',
-    'Near upper sleeve', 'Near forearm', 'Watering can', ...(withAxe ? ['Axe'] : []), ...(withCarry ? ['Basket'] : []),
+    'Near upper sleeve', 'Near forearm', 'Watering can', ...(withAxe ? ['Axe'] : []),
+    ...(withCarry ? ['Basket', 'Seeds', 'Harvest beet'] : []),
     'Near glove', 'Water drops', 'Scarf',
   ]
   const scaled = new Map([...sources].map(([name, image]) => [name, resize(image, 32 * scale, 32 * scale)]))
@@ -93,7 +101,10 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
       { tag: 'walk', direction: 'right', loop: true },
       { tag: 'water', direction: 'right', loop: false },
       ...(withAxe ? toolClips.map(({ tag }) => ({ tag, direction: 'right', loop: false })) : []),
-      ...(withCarry ? carryClips.map((clip) => ({ ...clip, direction: 'right' })) : []),
+      ...(withCarry ? [
+        ...carryClips.map((clip) => ({ ...clip, direction: 'right' })),
+        ...plotClips.map(({ tag }) => ({ tag, direction: 'right', loop: false })),
+      ] : []),
     ],
   })
   for (const layer of asset.layers) {
@@ -196,6 +207,24 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
       }, { 'near-foot': foot, 'far-foot': walkFeet[(index + 4) % 8] })),
       ...putdown.map((pose) => carryFrame('put-down', pose)),
     )
+    const plotItems = new Map([['seed', ['Seeds', 'Seeds cel']], ['beet', ['Harvest beet', 'Beet cel']]]
+      .map(([item, [name, art]]) => [
+        item,
+        { layerId: asset.layers.find((layer) => layer.name === name).id, pixels: store.put(scaled.get(art)) },
+      ]))
+    asset.frames.push(...plotClips.flatMap(({ tag, poses }) =>
+      poses.map(({ hand, support, angle, hips = 0, torso, item, event, ms }) => {
+        const pose = frame(tag, ms, {
+          'near-foot': [14, 27], 'far-foot': [19, 27], 'near-hand': hand, 'far-hand': support,
+        }, hips, angle, torso)
+        if (item) {
+          const { layerId, pixels } = plotItems.get(item)
+          pose.overrides[layerId] = { pixels }
+        }
+        if (event) pose.event = event
+        return pose
+      }),
+    ))
   }
   if (orchard) keyOrchardSecondary(asset)
   return asset
