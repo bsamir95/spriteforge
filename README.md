@@ -8,7 +8,7 @@
 
 ## Made with Spriteforge
 
-These examples were generated locally with Spriteforge's procedural tools. They show the current built-in subjects and styles. The generator uses templates and seeds. The character uses a simple layered animation template.
+These examples were generated locally with Spriteforge's procedural tools. You can reproduce them with the [showcase scripts](CONTRIBUTING.md).
 
 ### One subject, six styles
 
@@ -16,17 +16,23 @@ The same cottage, oak, elixir, and mushrooms in Pixel art, Flat vector, Cartoon,
 
 ![Four objects rendered in all six built-in styles](docs/images/styles.png)
 
-### An animation and its sprite sheet
+### One traveler, 17 layers, three actions
 
-The forest traveler has four editable layers and an eight-frame walk cycle. The GIF and PNG sheet were exported from the same animation.
+Open **Generate → More generators → Character → All cycles**. The traveler has 24 frames facing left or right. Pick a clip in the timeline to loop one action. Select **Solo selected layer** to inspect a glove, boot, or scarf while it moves.
 
-| Walk cycle | Sprite sheet |
-| --- | --- |
-| ![Eight-frame forest traveler walk animation](docs/images/walk.gif) | ![Eight frames of the forest traveler packed into a sprite sheet](docs/images/walk-sheet.png) |
+| Idle | Walk | Run |
+| --- | --- | --- |
+| ![Breathing and blinking](docs/images/idle.gif) | ![Walking](docs/images/walk.gif) | ![Running](docs/images/run.gif) |
+
+**Export → Parts atlas** saves a transparent texture, a JSON animation manifest and an offline `preview.html`. Open the preview to toggle equipment, switch actions and scrub through frames. This works with layered assets. An imported flat PNG starts as one layer.
+
+For a game runtime, read `parts.json` in drawing order. For each visible part, crop `rects[part.cel]` from `parts.png` as `[x,y,width,height]` and draw it at `part.x, part.y` on a canvas of `size` pixels. Apply the part opacity and layer blend mode. Frames use milliseconds and carry action tags. The traveler marks foot contact with `step_near` and `step_far`. With MCP or the SDK, use `generator.create_character` with `motion: "set"`, then `export.asset` with `format: "parts"` and the returned asset ID.
+
+![Eight walking frames exported as a sheet](docs/images/walk-sheet.png)
 
 ### A generated environment
 
-This river clearing uses a grass-and-water tile grid and procedurally generated trees, bushes, and mushrooms. It is a simple generated scene with editable layers.
+This river clearing uses a grass-and-water tile grid with editable terrain and vegetation layers. In **Environment**, choose rounded or classic edges. Paint foreground with the left mouse button and background with the right. The brush connects fast strokes and updates nearby tiles, including inner corners. The atlas validator checks compatible neighbor pairs for 16, 47 and 256 tile layouts.
 
 ![Generated tile-based clearing with a river, trees, bushes and mushrooms](docs/images/environment-scaled.png)
 

@@ -112,6 +112,8 @@ async function exportDialog() {
         ['png', 'PNG · current frame'],
         ['svg', 'SVG · vector paths and embedded raster layers'],
         ['sheet', 'Sprite sheet · PNG + JSON'],
+        ['clips', 'One sprite sheet per clip · ZIP'],
+        ['parts', 'Parts atlas · PNG + JSON'],
         ['frames', 'Individual frames · ZIP'],
         ['gif', 'Animated GIF'],
         ['apng', 'Animated PNG'],
@@ -122,6 +124,9 @@ async function exportDialog() {
         ['project', 'Project pack · ZIP'],
         ['approved', 'Approved assets · ZIP'],
       ]) +
+      '<div id="exportClip" hidden>' +
+      opts('tag', 'Animation clip', [['', 'All frames'], ...[...new Set(a.frames.map((f) => f.tag).filter(Boolean))]]) +
+      '</div>' +
       '<div id="scale">' +
       num('scale', 'Nearest-neighbor scale', 1, 1, 16) +
       '</div><div id="packing" hidden>' +
@@ -134,7 +139,7 @@ async function exportDialog() {
       '</div>',
     'Download',
     async (f) => {
-      let { format, ...args } = f,
+      let { format, tag, ...args } = f,
         r
       if (format === 'svg') r = await api('export.svg', { assetId: s.id, frame: s.frame })
       else if (['godot', 'phaser'].includes(format))
@@ -142,13 +147,17 @@ async function exportDialog() {
       else if (format === 'atlas') r = await api('atlas.pack', { ids: s.p.assets.map((a) => a.id), ...args })
       else if (['project', 'approved'].includes(format))
         r = await api('export.export_project', { approvedOnly: format === 'approved' })
-      else r = await api('export.asset', { assetId: s.id, frame: s.frame, ...f })
+      else {
+        if (!tag || !['sheet', 'gif', 'apng', 'frames'].includes(format)) delete f.tag
+        r = await api('export.asset', { assetId: s.id, frame: s.frame, ...f })
+      }
       download(r.result)
       toast('Export created')
     },
   )
   $('[name=format]').onchange = (e) => {
-    $('#packing').hidden = !['atlas', 'sheet'].includes(e.target.value)
+    $('#packing').hidden = !['atlas', 'sheet', 'clips'].includes(e.target.value)
+    $('#exportClip').hidden = !['sheet', 'gif', 'apng', 'frames'].includes(e.target.value)
     $('#scale').hidden = ['project', 'approved', 'json', 'svg', 'godot', 'phaser'].includes(e.target.value)
     $('[name=columns]').parentElement.hidden = e.target.value === 'atlas'
   }
@@ -219,7 +228,12 @@ async function generateDialog() {
     let v = $('[name=kind]').value
     $('#params').innerHTML = {
       character:
-        split(opts('motion', 'Motion', ['idle', 'walk', 'still']), num('scale', 'Scale', 1, 1, 8)) +
+        split(
+          opts('motion', 'Motion', [['set', 'All cycles'], 'idle', 'walk', 'run', 'still']),
+          opts('facing', 'Facing', ['right', 'left']),
+          num('scale', 'Scale', 1, 1, 8),
+        ) +
+        info('Edit 17 layers independently. Choose a clip in the timeline to loop just that action.') +
         split(
           field('hood', 'Hood', '#368782', 'color'),
           field('scarf', 'Scarf', '#c94736', 'color'),
@@ -245,6 +259,7 @@ async function generateDialog() {
           opts('system', 'Mask set', ['blob47', 'edge16', 'raw256']),
           num('tileSize', 'Tile size', 16, 8, 64),
         ) +
+        opts('edgeStyle', 'Terrain edges', ['rounded', 'classic']) +
         split(
           opts('foreground', 'Foreground', materialNames),
           opts('background', 'Background', materialNames, 'water'),
@@ -500,6 +515,8 @@ export async function panelAction(key, v, el) {
             num('tileSize', 'Tile size', 16, 8, 32),
           ) +
           split(num('water', 'River width %', 16, 0, 100), num('density', 'Vegetation %', 9, 0, 100)) +
+          opts('edgeStyle', 'Terrain edges', ['rounded', 'classic']) +
+          tick('extend', 'Extend terrain to map edges', true) +
           seedField(),
         'Create scene',
         async (f) => {
@@ -1040,7 +1057,9 @@ export async function panelAction(key, v, el) {
               ? t('Detected {columns} × {rows} cells from transparent gutters. Check cell size before extracting.', suggested)
               : 'No regular transparent gutters detected. Enter a cell size.',
           ) +
-          dims(suggested?.width || 16, suggested?.height || 16),
+          dims(suggested?.width || 16, suggested?.height || 16) +
+          split(num('margin', 'Sheet margin', 0, 0, 2048), num('spacing', 'Cell spacing', 0, 0, 2048)) +
+          num('duration', 'Frame duration · ms', 100, 10, 60000),
         'Extract frames',
         async (f) => {
           await apply('spritesheet.slice', f, true)

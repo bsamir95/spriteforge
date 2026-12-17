@@ -14,7 +14,7 @@ import {
   frameIndex,
 } from './registry.js'
 import { findAsset, findLayer, editable, frame, uid, now } from './store.js'
-import { bitmap, resize, blit, check, map, adjust, region, nearest } from './raster.js'
+import { bitmap, resize, blit, check, map, adjust, region, nearest, line } from './raster.js'
 import { createArt } from './studio.js'
 import { styles, subjects } from './illustration.js'
 import { sample, adapt, materials, texture, library, random } from './content.js'
@@ -235,7 +235,9 @@ register(
     return { ...result(p.assets[assets[0]]), assets }
   },
 )
+const edgeStyle = z.enum(['rounded', 'classic']).default('rounded')
 const tile = {
+  edgeStyle,
   tileSize: int(8, 64).default(16),
   foreground: material.default('grass'),
   background: material.default('water'),
@@ -312,6 +314,8 @@ register(
     cols: int(4, 64).default(24),
     rows: int(4, 64).default(16),
     tileSize: int(8, 32).default(16),
+    edgeStyle,
+    extend: z.boolean().default(true),
     water: unit.default(0.18),
     density: unit.default(0.1),
     sources: z.array(id).max(24).optional(),
@@ -354,6 +358,7 @@ edit(
       .min(1)
       .max(4096),
     terrain: int(0, 1),
+    continuous: z.boolean().default(false),
   },
   { points: [[2, 1]], terrain: 1 },
   ({ p, store }, o, a) => {
@@ -363,13 +368,18 @@ edit(
     editable(a, layer)
     check(a.width === a.grid[0].length * s && a.height === a.grid.length * s, 'Map dimensions changed')
     const affected = new Set()
-    for (let [x, y] of o.points) {
+    function paint(x, y) {
       check(a.grid[y]?.[x], 'Tile coordinate outside map')
       const row = a.grid[y]
+      if (row[x] === String(o.terrain)) return
       a.grid[y] = row.slice(0, x) + String(o.terrain) + row.slice(x + 1)
       for (let v = y - 1; v <= y + 1; v++)
-        for (let u = x - 1; u <= x + 1; u++) if (a.grid[v]?.[u]) affected.add(v * a.width + u)
+        for (let u = x - 1; u <= x + 1; u++) if (a.grid[v]?.[u]) affected.add(v * a.grid[0].length + u)
     }
+    o.points.forEach((point, i) => {
+      if (o.continuous && i) line(...o.points[i - 1], ...point, paint)
+      else paint(...point)
+    })
     let image, info
     if (a.atlasId) {
       const atlas = findAsset(p, a.atlasId)
@@ -382,16 +392,7 @@ edit(
         p.style,
       ))
     }
-    let newMap = renderMap(a.grid, image, info, p.style),
-      base = store.pixels(a, layer.pixels)
-    for (let key of affected) {
-      let x = (key % a.width) * s,
-        y = Math.floor(key / a.width) * s
-      for (let i = 0; i < s; i++) {
-        let j = ((y + i) * a.width + x) * 4
-        newMap.data.copy(base.data, j, j, j + s * 4)
-      }
-    }
+    const base = renderMap(a.grid, image, info, p.style, store.pixels(a, layer.pixels), affected)
     layer.pixels = store.put(base)
     return { changedLayers: [layer.id], cells: affected.size }
   },
@@ -499,32 +500,36 @@ edit(
 )
 register(
   'spritesheet.slice',
-  'Slice a uniform grid into animation frames.',
-  { ...asset, width: size, height: size, duration: int(10, 60000).default(100) },
+  'Slice a uniform grid into animation frames, with optional margins and spacing.',
+  { ...asset, width: size, height: size, margin: int(0, 2048).default(0), spacing: int(0, 2048).default(0), duration: int(10, 60000).default(100) },
   { assetId: 'oak', width: 48, height: 48 },
   ({ p, store }, o) => {
     const a = findAsset(p, o.assetId),
       src = store.render(a),
       w = o.width,
-      h = o.height
+      h = o.height,
+      innerW = src.w - 2 * o.margin,
+      innerH = src.h - 2 * o.margin,
+      cols = (innerW + o.spacing) / (w + o.spacing),
+      rows = (innerH + o.spacing) / (h + o.spacing)
     check(
-      !(src.w % w || src.h % h) && (src.w * src.h) / (w * h) <= 240,
+      Number.isInteger(cols) && Number.isInteger(rows) && cols > 0 && rows > 0 && cols * rows <= 240,
       'Grid must divide the sheet into 1–240 frames',
     )
     let b = store.add(
       p,
       a.name + ' animation',
       a.category,
-      [{ name: 'Sprite', image: region(src, 0, 0, w, h) }],
+      [{ name: 'Sprite', image: region(src, o.margin, o.margin, w, h) }],
       { source: 'Slice', references: [a.id] },
     )
     b.frames = []
-    for (let y = 0; y < src.h; y += h)
-      for (let x = 0; x < src.w; x += w)
+    for (let row = 0; row < rows; row++)
+      for (let col = 0; col < cols; col++)
         b.frames.push({
           duration: o.duration,
           tag: 'Loop',
-          overrides: { [b.layers[0].id]: { pixels: store.put(region(src, x, y, w, h)) } },
+          overrides: { [b.layers[0].id]: { pixels: store.put(region(src, o.margin + col * (w + o.spacing), o.margin + row * (h + o.spacing), w, h)) } },
         })
     return result(b)
   },

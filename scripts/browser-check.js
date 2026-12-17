@@ -1,3 +1,5 @@
+import { unzipSync } from 'fflate'
+
 export default async (page, url) => {
   const errors = []
   page.on('pageerror', (e) => errors.push(e.message))
@@ -85,16 +87,79 @@ export default async (page, url) => {
   await button('Paint terrain · right click for background').click()
   const map = await page.locator('#canvas').boundingBox()
   await Promise.all([
-    page.waitForResponse((r) => r.url().includes('/api/preview') && r.ok()),
-    page.mouse.click(map.x + map.width * 0.45, map.y + map.height * 0.5),
+    page.waitForResponse((r) => r.url().includes('/api/call') && r.request().postData()?.includes('tilemap.paint') && r.ok()),
+    page.mouse.click(map.x + map.width * 0.1, map.y + map.height * 0.5, { button: 'right' }),
   ])
   await button('Generate').click()
   await button('More generators', box).click()
   await box.getByLabel('Generator').selectOption('character')
+  await box.getByLabel('Motion').selectOption('set')
   await button('Generate', box).click()
   await box.waitFor({ state: 'hidden' })
   await page.locator('#insBody').getByText('Scarf', { exact: true }).waitFor()
+  await page.getByLabel('Animation clip').selectOption('run')
+  await page.getByText('17 / 24', { exact: true }).waitFor()
+  await button('Previous frame').click()
+  await page.getByText('24 / 24', { exact: true }).waitFor()
+  await button('Play / pause').click()
+  await page.getByText('18 / 24', { exact: true }).waitFor()
+  await button('Play / pause').click()
+  await button('Solo selected layer').click()
+  await page.waitForFunction(() =>
+    new URLSearchParams(document.querySelector('#canvas').dataset.url.split('?')[1]).get('layerId'),
+  )
+  await button('Solo selected layer').click()
+  await page.getByLabel('Animation clip').selectOption('walk')
   await shot('character')
+  await button('Export asset').click()
+  await box.getByLabel('Format').selectOption('sheet')
+  await box.getByLabel('Animation clip').selectOption('run')
+  const clipDownload = page.waitForEvent('download')
+  await button('Download').click()
+  const clipFile = await clipDownload
+  const clipChunks = []
+  for await (const chunk of await clipFile.createReadStream()) clipChunks.push(chunk)
+  const clipFiles = unzipSync(Buffer.concat(clipChunks))
+  const clipMeta = JSON.parse(Buffer.from(clipFiles['sheet.json']).toString())
+  if (clipMeta.frames.length !== 8 || clipMeta.frames.some(f => f.tag !== 'run')) throw Error('Clip export failed')
+  await button('Export asset').click()
+  await box.getByLabel('Format').selectOption('clips')
+  const batchDownload = page.waitForEvent('download')
+  await button('Download').click()
+  const batchFile = await batchDownload
+  const batchChunks = []
+  for await (const chunk of await batchFile.createReadStream()) batchChunks.push(chunk)
+  const batchFiles = unzipSync(Buffer.concat(batchChunks))
+  const batchMeta = JSON.parse(Buffer.from(batchFiles['clips.json']).toString())
+  if (batchMeta.clips.length !== 3) throw Error('Batch clip export failed')
+  await button('Export asset').click()
+  await box.getByLabel('Format').selectOption('parts')
+  const parts = page.waitForEvent('download')
+  await button('Download').click()
+  const partFile = await parts
+  if (await partFile.failure()) throw Error('Parts download failed')
+  const chunks = []
+  for await (const chunk of await partFile.createReadStream()) chunks.push(chunk)
+  const files = unzipSync(Buffer.concat(chunks))
+  const player = await page.context().browser().newPage()
+  player.setDefaultTimeout(6000)
+  player.on('pageerror', (e) => errors.push(e.message))
+  await player.setContent(Buffer.from(files['preview.html']).toString())
+  await player.locator('output').filter({ hasText: /24/ }).waitFor()
+  await player.locator('select').selectOption('run')
+  await player.locator('#play').click()
+  await player
+    .locator('output')
+    .filter({ hasText: /8 · 65 ms/ })
+    .waitFor()
+  const pixels = () => player.locator('canvas').evaluate((c) => c.toDataURL())
+  const before = await pixels()
+  await player.getByLabel('Hood', { exact: true }).uncheck()
+  if ((await pixels()) === before) throw Error('Parts player did not hide the hood')
+  await player.locator('#reset').click()
+  if ((await pixels()) !== before) throw Error('Parts player did not restore the hood')
+  await player.screenshot({ path: 'output/playwright/parts.png' })
+  await player.close()
   await page.reload()
   await page.setViewportSize({ width: 1280, height: 720 })
   await button('Pencil (B)').waitFor()

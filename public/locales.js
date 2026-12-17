@@ -1,5 +1,24 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Sheet margin": ["Vərəqin kənar boşluğu", "Отступ листа"],
+  "Cell spacing": ["Kadrlar arası məsafə", "Расстояние между кадрами"],
+  "Frame duration · ms": ["Kadr müddəti · ms", "Длительность кадра · мс"],
+  "One sprite sheet per clip · ZIP": ["Hər hərəkət üçün ayrıca sprite sheet · ZIP", "Отдельный спрайт-лист для каждого клипа · ZIP"],
+  "Run": ["Qaçış", "Бег"],
+  "Facing": ["İstiqamət", "Направление"],
+  "All cycles": ["Bütün hərəkətlər", "Все циклы"],
+  "Animation clip": ["Animasiya hissəsi", "Клип анимации"],
+  "All frames": ["Bütün kadrlar", "Все кадры"],
+  "Edit 17 layers independently. Choose a clip in the timeline to loop just that action.": [
+    "17 qatı ayrı-ayrılıqda redaktə edin. Tək hərəkəti təkrarlamaq üçün vaxt xəttində həmin hərəkəti seçin.",
+    "Редактируйте 17 слоёв по отдельности. Выберите клип на шкале времени для повтора одного действия."
+  ],
+  "Solo selected layer": ["Yalnız seçilmiş qatı göstər", "Показать только выбранный слой"],
+  "Parts atlas · PNG + JSON": ["Hissələr atlası · PNG + JSON", "Атлас частей · PNG + JSON"],
+  "Terrain edges": ["Relyefin kənarları", "Края ландшафта"],
+  "Extend terrain to map edges": ["Relyefi xəritənin kənarına qədər uzat", "Продлить ландшафт до краёв карты"],
+  "Rounded": ["Yumru", "Скруглённые"],
+  "Classic": ["Klassik", "Классические"],
   "Storage unavailable. Settings apply until you reload.": [
     "Brauzerdə saxlamaq mümkün olmadı. Parametrlər səhifə yenilənənədək qüvvədədir.",
     "Хранилище недоступно. Настройки действуют до перезагрузки страницы."

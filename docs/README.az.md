@@ -28,6 +28,18 @@ Mənbə kodundan başladıqda layihələr `data/studio.sqlite` faylında saxlan�
 
 ![Eyni kottecin altı fərqli üslubda müqayisəsi](images/compare.png)
 
+## Personaj və xəritə
+
+**Generate → More generators → Character → All cycles** seçimi ilə 17 qatlı səyyah yaradın. Vaxt xəttində dayanma, yerimə və qaçışı ayrıca oynadın. Seçilmiş qatı tək göstərərək çəkmənin, əlcəyin və ya şərfin hərəkətinə baxın.
+
+| Dayanma | Yerimə | Qaçış |
+| --- | --- | --- |
+| ![Dayanma](images/idle.gif) | ![Yerimə](images/walk.gif) | ![Qaçış](images/run.gif) |
+
+**İxrac → Hissələr atlası** paketini açın. `preview.html` faylında qatları gizlədib göstərə, hərəkəti seçə və animasiyanı kadr-kadr yoxlaya bilərsiniz. `parts.png` hissələri, `parts.json` isə hər kadr üçün mövqeləri, müddəti və ayağın yerə dəydiyi anları saxlayır. Təkqatlı PNG idxal etdikdə şəkil bir qat kimi qalır.
+
+Xəritədə yumru və ya klassik kənarları seçin. Siçanın sol düyməsi ilə torpağı, sağ düyməsi ilə suyu çəkin. Fırça sürətli hərəkətlər arasındakı boşluqları doldurur və sahil künclərini yeniləyir.
+
 ```sh
 node cli.js make cottage --style watercolor --seed 59 --size 256 --out cottage.png
 node cli.js make oak,pine,tower --style cartoon --out woodland.zip

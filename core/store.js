@@ -195,6 +195,14 @@ export class Store {
     if (!p.categories.includes(category)) p.categories.push(category)
     return a
   }
+  layerPixels(a, l, over) {
+    const b = this.pixels(a, over.pixels || l.pixels)
+    if (l.mask) {
+      const mask = this.pixels(a, l.mask)
+      for (let i = 3; i < b.data.length; i += 4) b.data[i] = Math.round((b.data[i] * mask.data[i]) / 255)
+    }
+    return b
+  }
   render(a, index = 0, layerId) {
     let f = a.frames[index]
     check(f, 'Invalid frame index')
@@ -202,11 +210,7 @@ export class Store {
     for (let l of layerId ? [findLayer(a, layerId)] : a.layers) {
       if (!layerId && !l.visible) continue
       let over = f.overrides[l.id] || {}
-      let b = this.pixels(a, over.pixels || l.pixels)
-      if (l.mask) {
-        let mask = this.pixels(a, l.mask)
-        for (let i = 3; i < b.data.length; i += 4) b.data[i] = Math.round((b.data[i] * mask.data[i]) / 255)
-      }
+      const b = this.layerPixels(a, l, over)
       blit(
         image,
         b,

@@ -1,5 +1,5 @@
 import { panelAction } from './panels.js'
-import { t, setLocale, errorText } from './i18n.js'
+import { t, setLocale, optionLabel, errorText } from './i18n.js'
 import { readPreferences, applyTheme, browserValue, remember } from './preferences.js'
 export const $ = (s) => document.querySelector(s)
 export const esc = (x) =>
@@ -111,6 +111,9 @@ async function applyChange(tool, args, open, msg) {
   return r.result
 }
 export function select(id) {
+  stop()
+  s.clip = ''
+  s.solo = false
   s.id = id
   s.frame = 0
   s.layer = null
@@ -337,6 +340,25 @@ function dock() {
     $('#dock').innerHTML =
       `<div class="row">${B('play', playing ? 'pause' : 'play', 'Play / pause', 'accent')}<strong>${esc(t('Timeline'))}</strong>${B('prev', 'skip-back', 'Previous frame')}<span id="frameNo">${s.frame + 1} / ${a.frames.length}</span>${B('next', 'skip-forward', 'Next frame')}${B('time', 'timer', 'Frame settings', '', a.frames[s.frame].duration + ' ms')}${grow}${B('onion', 'layers', 'Onion skin', s.onion ? 'active' : '')}${B('tracks', 'rows-3', 'Layer tracks', s.tracks ? 'active' : '')}${B('keyframe', 'diamond', 'Edit keyframe')}${B('timelineMenu', 'ellipsis', 'Timeline tools')}${B('ping', 'repeat', 'Ping-pong', s.ping ? 'active' : '')}${B('loop', 'wand-sparkles', 'Create loop', '', 'Loop')}${B('delFrame', 'trash-2', 'Delete frame')}</div>
     <div class="frames">${a.frames.map((f, i) => `<button data-do="frame:${i}" class="${s.frame === i ? 'active' : ''}"><img loading="lazy" src="${preview(a.id, i)}" alt="${esc(f.tag)}"><span>${i + 1}</span></button>`).join('')}${B('dupFrame', 'plus', 'Duplicate frame')}</div>`
+    $('#dock [data-do="tracks"]').insertAdjacentHTML(
+      'afterend', B('solo', 'scan-eye', 'Solo selected layer', s.solo ? 'active' : ''),
+    )
+    const tags = new Set(a.frames.map((f) => f.tag))
+    if (s.clip && a.frames[s.frame].tag !== s.clip) s.clip = ''
+    if (tags.size > 1) {
+      const picker = document.createElement('select')
+      picker.id = 'clip'
+      picker.setAttribute('aria-label', t('Animation clip'))
+      picker.add(new Option(t('All frames'), ''))
+      for (const tag of tags) if (tag) picker.add(new Option(optionLabel(tag), tag))
+      picker.value = s.clip || ''
+      picker.onchange = () => {
+        stop()
+        s.clip = picker.value
+        setFrame(clipFrames()[0])
+      }
+      $('#frameNo').after(picker)
+    }
     if (s.tracks) {
       const tracks = document.createElement('div')
       tracks.className = 'tracks'
@@ -422,13 +444,15 @@ function showImage(url, canvas, alpha = 1) {
 function renderImage() {
   const a = asset()
   if (!a) return
-  showImage(preview(a.id, s.frame), $('#canvas'))
+  const solo = s.mode === 'animation' && s.solo ? s.layer : ''
+  showImage(preview(a.id, s.frame, solo), $('#canvas'))
   let ov = $('#overlay')
   ov.dataset.url = ''
   ov.width = a.width
   ov.height = a.height
   if (a.hasSelection) showImage(preview(s.id, 0, '', { selection: true }), ov, 0.22)
-  if (s.mode === 'animation' && s.onion && s.frame) $('#onion').src = preview(a.id, s.frame - 1)
+  if (s.mode === 'animation' && s.onion && s.frame && (!s.clip || a.frames[s.frame - 1].tag === s.clip))
+    $('#onion').src = preview(a.id, s.frame - 1, solo)
   else $('#onion').removeAttribute('src')
 }
 
@@ -453,6 +477,9 @@ function setFrame(i, refresh = true) {
       el.classList.add('now')
   }
 }
+function clipFrames() {
+  return asset().frames.flatMap((f, i) => (!s.clip || f.tag === s.clip ? [i] : []))
+}
 function play() {
   if (playing) {
     stop()
@@ -460,10 +487,13 @@ function play() {
     return
   }
   if (asset().frames.length === 1) return action('loop')
-  let dir = 1
+  const frames = clipFrames()
+  if (frames.length < 2) return
+  let dir = 1, index = frames.indexOf(s.frame)
   function tick() {
-    if (s.ping && (s.frame === asset().frames.length - 1 || s.frame === 0)) dir = s.frame ? -1 : 1
-    setFrame(s.frame + dir, false)
+    if (s.ping && (index === frames.length - 1 || index === 0)) dir = index ? -1 : 1
+    index = (index + dir + frames.length) % frames.length
+    setFrame(frames[index], false)
     playing = setTimeout(tick, asset().frames[s.frame].duration)
   }
   playing = setTimeout(tick, asset().frames[s.frame].duration)
@@ -512,6 +542,8 @@ export async function action(cmd, el) {
     case 'studio':
     case 'animation':
       s.mode = key
+      s.clip = ''
+      s.solo = false
       s.fold = false
       s.frame = 0
       drawUI()
@@ -531,6 +563,7 @@ export async function action(cmd, el) {
       break
     case 'selectLayer':
       s.layer = v
+      if (s.solo) renderImage()
       if (s.mode === 'animation') dock()
       inspector()
       icons()
@@ -679,6 +712,7 @@ export async function action(cmd, el) {
     }
     case 'tracks':
     case 'fold':
+    case 'solo':
     case 'ping':
     case 'onion':
       s[key] = !s[key]
@@ -689,9 +723,14 @@ export async function action(cmd, el) {
     case 'play':
       return play()
     case 'next':
-    case 'prev':
+    case 'prev': {
+      const frames = clipFrames()
+      const index = frames.indexOf(s.frame) + (key === 'next' ? 1 : -1)
+      setFrame(frames[(index + frames.length) % frames.length])
+      break
+    }
     case 'frame':
-      setFrame(v ? +v : s.frame + (key === 'next' ? 1 : -1))
+      setFrame(+v)
       break
     case 'dupFrame':
     case 'delFrame': {
@@ -920,7 +959,9 @@ ws.onpointerup = () => {
       ? change('tilemap.paint', {
           assetId: s.id,
           terrain: right ? 0 : 1,
-          points: points.map((xy) => xy.map((x) => Math.floor(x / a.tileSize))),
+          continuous: true,
+          points: points.map((xy) => xy.map((x) => Math.floor(x / a.tileSize)))
+            .filter(([x, y], i, cells) => !i || x !== cells[i - 1][0] || y !== cells[i - 1][1]),
         })
       : tool === 'select'
         ? change('selection.create_mask', {

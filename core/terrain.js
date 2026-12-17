@@ -1,4 +1,4 @@
-import { bitmap, blit, get, set, check, resize } from './raster.js'
+import { bitmap, blit, get, set, check, resize, nearest } from './raster.js'
 import { texture, random } from './content.js'
 
 // Low nibble N,E,S,W. High nibble NE,SE,SW,NW.
@@ -30,17 +30,61 @@ export function layout(system) {
     columns: system === 'edge16' ? 4 : system === 'raw256' ? 16 : 8,
   }
 }
-export function maskAt(grid, x, y) {
-  return directions.reduce(
-    (mask, [dx, dy], k) => (grid[y + dy]?.[x + dx] === '1' ? mask | (1 << k) : mask),
-    0,
-  )
+export function maskAt(grid, x, y, extend = false) {
+  return directions.reduce((mask, [dx, dy], k) => {
+    let u = x + dx,
+      v = y + dy
+    if (extend) {
+      u = Math.max(0, Math.min(grid[0].length - 1, u))
+      v = Math.max(0, Math.min(grid.length - 1, v))
+    }
+    return grid[v]?.[u] === '1' ? mask | (1 << k) : mask
+  }, 0)
+}
+
+// Signed distance to the foreground. A missing diagonal cuts an inner arc
+// only when both connecting sides are present. The arc meets the straight
+// edge at the same inset, including where it continues on the next tile.
+function roundedDistance(mask, edge, size, system) {
+  // Four-bit masks have no diagonal information. Keep joined edges solid
+  // so that a block of full tiles never develops holes at its vertices.
+  const simple = system === 'edge16'
+  if (simple && edge.some((v, k) => !v && mask & (1 << k))) return size
+  const inset = simple ? 1 : Math.max(1.5, size * 0.22)
+  const radius = size * 0.21
+  let distance = size
+  for (let k = 0; k < 4; k++) {
+    const next = (k + 1) % 4
+    const a = edge[k],
+      b = edge[next]
+    const side = mask & (1 << k),
+      other = mask & (1 << next)
+    if (!side) distance = Math.min(distance, a - inset)
+    if (!side && !other) {
+      const center = inset + radius
+      distance = Math.min(distance, radius - Math.hypot(Math.max(0, center - a), Math.max(0, center - b)))
+    }
+    if (!simple && side && other && !(mask & (16 << k)))
+      distance = Math.min(distance, Math.hypot(a, b) - inset)
+  }
+  return distance
+}
+
+function transitionPixel(distance, foreground, background, water) {
+  if (distance >= 1.2) return foreground
+  if (distance < -3) return background
+  const tint = (c, amount) => c.map((v, i) => (i === 3 ? v : Math.max(0, Math.min(255, v + amount))))
+  if (distance >= 0) return tint(foreground, 26)
+  if (distance >= -1) return tint(foreground, -45)
+  if (!water) return background
+  return distance >= -2 ? [149, 224, 210, 255] : tint(background, 22)
 }
 export function tiles(config, style) {
   let { tileSize: s, foreground, background, seed, system } = config
   const info = { ...config, ...layout(system) }
   const fg = texture(foreground, s, s, seed, style),
     bg = texture(background, s, s, seed + 1, style)
+  const snap = style?.locked ? nearest(style.palette) : (c) => c
   let { columns, masks } = info,
     image = bitmap(columns * s, Math.ceil(masks.length / columns) * s)
   masks.forEach((m, i) => {
@@ -48,6 +92,12 @@ export function tiles(config, style) {
       for (let x = 0; x < s; x++) {
         const edge = [y, s - x - 1, s - y - 1, x],
           thick = Math.max(1, Math.round(s * 0.18))
+        if (config.edgeStyle === 'rounded') {
+          const distance = roundedDistance(m, edge, s, system)
+          const pixel = transitionPixel(distance, get(fg, x, y), get(bg, x, y), background === 'water')
+          set(image, (i % columns) * s + x, Math.floor(i / columns) * s + y, snap(pixel))
+          continue
+        }
         let gap = s
         for (let k = 0; k < 4; k++) {
           let next = (k + 1) % 4
@@ -60,7 +110,7 @@ export function tiles(config, style) {
           gap = edge.filter((v) => !v).length === 2 ? -2 : m & (1 << edge.indexOf(0)) ? 1 : -2
         let c = get(gap < 0 ? bg : fg, x, y)
         if (gap === -1) c = c.map((v, j) => (j < 3 ? Math.floor(v * 0.78) : v))
-        set(image, (i % columns) * s + x, Math.floor(i / columns) * s + y, c)
+        set(image, (i % columns) * s + x, Math.floor(i / columns) * s + y, snap(c))
       }
   })
   return { info, image }
@@ -69,45 +119,56 @@ export function validateTiles(image, info) {
   let { tileSize: s, columns, masks, lookup, system } = info,
     ref = layout(system)
   let errors = []
-  if (image.w !== columns * s || image.h !== Math.ceil(masks.length / columns) * s)
+  if (columns !== ref.columns || image.w !== columns * s || image.h !== Math.ceil(masks.length / columns) * s)
     errors.push('Atlas size mismatch')
   if (JSON.stringify(ref.masks) !== JSON.stringify(masks) || ref.lookup.some((n, i) => n !== lookup[i]))
     errors.push('Invalid mask mapping')
-  let empty = [],
-    seams = 0
+  const empty = [],
+    mismatches = [],
+    pairs = new Set()
   const pixel = (i, x, y) =>
     image.data.readUInt32BE(((Math.floor(i / columns) * s + y) * image.w + (i % columns) * s + x) * 4)
-  if (!errors.length)
-    for (let i = 0; i < masks.length; i++) {
-      if (!pixel(i, s >> 1, s >> 1)) empty.push(i)
-      // Enumerate mutually compatible neighborhoods at shared horizontal and vertical edges.
-      for (let k = 0; k < 2; k++)
-        for (let m = 0; m < 256; m++) {
-          if (!(m & (1 << k)) || lookup[m] !== i) continue
-          let n =
-            k === 1
-              ? 8 | (m & 16 ? 1 : 0) | (m & 32 ? 4 : 0) | (m & 1 ? 128 : 0) | (m & 4 ? 64 : 0)
-              : 4 | (m & 16 ? 2 : 0) | (m & 128 ? 8 : 0) | (m & 2 ? 32 : 0) | (m & 8 ? 64 : 0)
-          let j = lookup[n]
+  if (!errors.length) {
+    for (let i = 0; i < masks.length; i++) if (!(pixel(i, s >> 1, s >> 1) & 255)) empty.push(i)
+    // Each neighboring cell has three unknown neighbors outside the shared
+    // 3x3 area. Try all eight assignments, then deduplicate atlas pairs.
+    for (let k = 0; k < 2; k++) {
+      const free = k ? [2, 16, 32] : [1, 16, 128]
+      for (let m = 0; m < 256; m++) {
+        if (!(m & (1 << k))) continue
+        const i = lookup[m]
+        const shared = k
+          ? 8 | (m & 16 ? 1 : 0) | (m & 32 ? 4 : 0) | (m & 1 ? 128 : 0) | (m & 4 ? 64 : 0)
+          : 4 | (m & 16 ? 2 : 0) | (m & 128 ? 8 : 0) | (m & 2 ? 32 : 0) | (m & 8 ? 64 : 0)
+        for (let bits = 0; bits < 8; bits++) {
+          const neighbor = free.reduce((n, flag, b) => (bits & (1 << b) ? n | flag : n), shared)
+          const j = lookup[neighbor]
+          const key = (k * 256 + i) * 256 + j
+          if (pairs.has(key)) continue
+          pairs.add(key)
           for (let u = 0; u < s; u++) {
             if (pixel(i, k ? s - 1 : u, k ? u : 0) !== pixel(j, k ? 0 : u, k ? u : s - 1)) {
-              seams++
+              mismatches.push({ tile: i, side: k ? 'east' : 'north', neighbor: j, offset: u })
               break
             }
           }
         }
+      }
     }
+  }
   if (empty.length) errors.push('Missing tiles')
   return {
-    status: errors.length ? 'Failed' : seams ? 'Warning' : 'Passed',
+    status: errors.length ? 'Failed' : mismatches.length ? 'Warning' : 'Passed',
     combinations: 256,
     unique: masks.length,
     empty,
-    seams,
+    pairsChecked: pairs.size,
+    seams: mismatches.length,
+    examples: mismatches.slice(0, 8),
     errors,
   }
 }
-export function renderMap(grid, atlas, info, style) {
+export function renderMap(grid, atlas, info, style, target, cells) {
   const { tileSize: s, columns, lookup, seed, background } = info
   check(
     grid.every((row) => row.length === grid[0].length),
@@ -116,17 +177,25 @@ export function renderMap(grid, atlas, info, style) {
   let w = grid[0].length * s,
     h = grid.length * s
   check(w <= 2048 && h <= 2048, 'Map exceeds 2048px per side')
-  let result = bitmap(w, h),
-    blank = texture(background, s, s, seed + 1, style)
-  for (let y = 0; y < h / s; y++)
-    for (let x = 0; x < w / s; x++) {
-      let i = lookup[maskAt(grid, x, y)]
-      for (let v = 0; v < s; v++) {
-        const src = grid[y][x] === '1' ? atlas : blank
-        const offset = src === blank ? v * s : (Math.floor(i / columns) * s + v) * atlas.w + (i % columns) * s
-        src.data.copy(result.data, ((y * s + v) * w + x * s) * 4, offset * 4, (offset + s) * 4)
-      }
+  let result = target ?? bitmap(w, h)
+  const blank = texture(background, s, s, seed + 1, style)
+  if (style?.locked) {
+    const snap = nearest(style.palette)
+    for (let y = 0; y < s; y++) for (let x = 0; x < s; x++) set(blank, x, y, snap(get(blank, x, y)))
+  }
+  function paint(x, y) {
+    const i = lookup[maskAt(grid, x, y, info.extend)]
+    for (let v = 0; v < s; v++) {
+      const src = grid[y][x] === '1' ? atlas : blank
+      const offset = src === blank ? v * s : (Math.floor(i / columns) * s + v) * atlas.w + (i % columns) * s
+      src.data.copy(result.data, ((y * s + v) * w + x * s) * 4, offset * 4, (offset + s) * 4)
     }
+  }
+  if (cells) {
+    for (const index of cells) paint(index % grid[0].length, Math.floor(index / grid[0].length))
+  } else {
+    for (let y = 0; y < grid.length; y++) for (let x = 0; x < grid[0].length; x++) paint(x, y)
+  }
   return result
 }
 export function environment(o, style, sources) {
@@ -141,6 +210,7 @@ export function environment(o, style, sources) {
   const ground = renderMap(grid, image, info, style),
     objects = bitmap(ground.w, ground.h)
   let placements = []
+  const snap = style.locked ? nearest(style.palette) : (c) => c
   // Scatter short, directional blades in the interior of grass patches.
   for (let n = 0; n < cols * rows * 1.2; n++) {
     const x = 1 + Math.floor(rand() * (ground.w - 3)),
@@ -159,12 +229,7 @@ export function environment(o, style, sources) {
     ]) {
       const pixel = get(ground, x + dx, y + dy)
       if (pixel[1] > pixel[2])
-        set(
-          ground,
-          x + dx,
-          y + dy,
-          c.map((u, i) => (i < 3 ? Math.min(255, Math.max(0, u + v)) : u)),
-        )
+        set(ground, x + dx, y + dy, snap(c.map((u, i) => (i < 3 ? Math.min(255, Math.max(0, u + v)) : u))))
     }
   }
   for (let y = 2; y < rows; y++)

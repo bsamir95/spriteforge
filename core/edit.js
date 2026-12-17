@@ -389,7 +389,7 @@ export function paint({ store, p }, o, a, l) {
   let f =
     o.frame === undefined ? (a.frames[0].overrides[l.id]?.pixels ? a.frames[0] : null) : a.frames[o.frame]
   check(o.frame === undefined || f, 'No such frame')
-  const off = f?.overrides[l.id] || {}
+  const off = (f ?? a.frames[0]).overrides[l.id] || {}
   const x = l.x + (off.x || 0),
     y = l.y + (off.y || 0)
   let b = store.pixels(a, off.pixels || l.pixels)

@@ -9,12 +9,13 @@ export function pack(
 ) {
   check(inputs.length, 'Nothing to pack')
   const margin = padding + extrude
-  const items = inputs.map(({ asset, frame, image }) => {
+  const items = inputs.map(({ asset, frame, image, cel }) => {
     const box = (trim && bounds(image)) || { x: 0, y: 0, w: image.w, h: image.h }
     const { x, y, w, h } = box
     return {
       image: trim ? region(image, x, y, w, h) : image,
       meta: {
+        ...(cel === undefined ? {} : { cel }),
         id: asset.id,
         name: asset.name,
         frame,

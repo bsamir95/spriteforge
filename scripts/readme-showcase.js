@@ -15,6 +15,10 @@ const save = (name, result) => writeFileSync(out + '/' + name, Buffer.from(resul
 try {
   const hero = call('generator.create_character', { name: 'Forest traveler', motion: 'walk', scale: 2 })
   save('walk.gif', call('export.asset', { assetId: hero.assetId, format: 'gif', scale: 3 }))
+  for (const motion of ['idle', 'run']) {
+    const { assetId } = call('generator.create_character', { motion })
+    save(motion + '.gif', call('export.asset', { assetId, format: 'gif', scale: 6 }))
+  }
   const sheet = call('export.asset', { assetId: hero.assetId, format: 'sheet', scale: 2, columns: 4, padding: 2 })
   const files = unzipSync(Buffer.from(sheet.data, 'base64'))
   const metadata = JSON.parse(Buffer.from(files['sheet.json']).toString())
@@ -29,7 +33,7 @@ try {
     seed: 42, water: 0.17, density: 0.07, sources: ids,
   })
   save('environment-scaled.png', call('scene.render_preview', { assetId: map.assetId, scale: 2 }))
-  console.log('Saved eight-frame walk, sprite sheet and generated environment')
+  console.log('Saved idle, walk, run, sprite sheet and generated environment')
 } finally {
   engine.store.db.close()
 }

@@ -2,6 +2,7 @@ import { register, edit, result, z, int, label, rgb, id, point } from './registr
 import { adjust, bitmap, check, color, get, map, nearest, resize, set } from './raster.js'
 import { adapt, random } from './content.js'
 import { editable } from './store.js'
+import { buildTraveler } from './traveler.js'
 
 // Hand-authored pixel clusters. Each glyph belongs to a separate editable costume region.
 const traveler = [
@@ -33,17 +34,21 @@ const traveler = [
 ]
 register(
   'generator.create_character',
-  'Render an original layered woodland traveler with a configurable hood, scarf, complexion and idle or walk cycle.',
+  'Create an editable traveler facing left or right. Choose still, idle, walk, run or a tagged set of all three cycles.',
   {
     name: label.default('Forest traveler'),
     hood: rgb.default('#368782'),
     scarf: rgb.default('#c94736'),
     skin: rgb.default('#ffc88a'),
-    motion: z.enum(['idle', 'walk', 'still']).default('idle'),
+    motion: z.enum(['idle', 'walk', 'run', 'still', 'set']).default('idle'),
+    facing: z.enum(['left', 'right']).default('right'),
+    revision: int(1, 2).default(2),
     scale: int(1, 8).default(1),
   },
   { motion: 'walk' },
   ({ p, store }, o) => {
+    if (o.revision === 2) return result(buildTraveler(p, store, o))
+    check(o.facing === 'right' && !['run', 'set'].includes(o.motion), 'Use revision 2 for this motion or direction')
     const shade = (ink, brightness) => adjust(color(ink), { brightness })
     const inks = {
       d: color('#291e35'),

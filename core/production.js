@@ -1,9 +1,10 @@
 import { z, register, asset, layer, result, label, id, int, frameIndex, list } from './registry.js'
 import { findAsset, digest, now, describe, visualKey } from './store.js'
-import { check, png, resize, bounds, hex, palette } from './raster.js'
+import { check, png, resize, bounds, hex, palette, region } from './raster.js'
 import { validateTiles } from './terrain.js'
 import { capabilities } from './providers.js'
 import { apng, gif, pack, zip, jsonFile } from './pack.js'
+import { partsPlayer } from './parts-player.js'
 import pkg from '../package.json' with { type: 'json' }
 
 const sample = { assetId: 'cottage' }
@@ -213,19 +214,21 @@ const packing = {
   columns: int(0, 240).default(0),
   trim: z.boolean().default(false),
 }
-function collect(c, ids, scale) {
+function collect(c, ids, scale, tag) {
   let items = [],
     area = 0
   for (let key of ids) {
     const asset = findAsset(c.p, key)
-    area += asset.width * asset.height * asset.frames.length * scale * scale
+    const indices = asset.frames.flatMap((f, i) => (!tag || f.tag === tag ? [i] : []))
+    area += asset.width * asset.height * indices.length * scale * scale
     check(area <= 16777216, 'Export exceeds 16 megapixels')
-    asset.frames.forEach((f, frame) => items.push({ asset, frame, image: c.store.render(asset, frame) }))
+    indices.forEach((frame) => items.push({ asset, frame, image: c.store.render(asset, frame) }))
   }
+  check(items.length, 'No frames match the selected animation clip')
   return items
 }
 function sheet(c, o, atlas) {
-  let items = collect(c, o.ids || [o.assetId], o.scale)
+  let items = collect(c, o.ids || [o.assetId], o.scale, o.tag)
   let { image, metadata } = pack(items, { ...o, atlas })
   const name = atlas ? 'atlas' : 'sheet'
   return o.bundle
@@ -256,12 +259,13 @@ register(
 )
 register(
   'export.asset',
-  'Download a frame, GIF, APNG, separate PNG frames or a sheet with metadata.',
+  'Download a frame, GIF, APNG, PNG frames, sheet or reusable parts atlas with per-frame placements.',
   {
     ...asset,
     ...packing,
     frame: frameIndex.default(0),
-    format: z.enum(['png', 'apng', 'gif', 'frames', 'sheet', 'json']).default('png'),
+    tag: label.optional(),
+    format: z.enum(['png', 'apng', 'gif', 'frames', 'sheet', 'clips', 'parts', 'json']).default('png'),
   },
   sample,
   (c, o) => {
@@ -272,16 +276,93 @@ register(
     }
     if (o.format === 'json') return payload(jsonFile(describe(a)), 'application/json', a.id + '.json')
     if (o.format === 'sheet') return sheet(c, { ...o, bundle: true }, false)
-    let items = collect(c, [a.id], o.scale)
+    if (o.format === 'clips') {
+      const tags = [...new Set(a.frames.map((f) => f.tag).filter(Boolean))]
+      check(tags.length, 'No named animation clips')
+      const files = {}, index = []
+      tags.forEach((tag, i) => {
+        const name = String(i + 1).padStart(3, '0')
+        const { image, metadata } = pack(collect(c, [a.id], o.scale, tag), o)
+        files[name + '.png'] = png(image)
+        files[name + '.json'] = jsonFile(metadata)
+        index.push({ tag, image: name + '.png', metadata: name + '.json' })
+      })
+      files['clips.json'] = jsonFile({ asset: a.name, clips: index })
+      return payload(zip(files), 'application/zip', a.id + '-clips.zip', { clips: index })
+    }
+    if (o.format === 'parts') return partsAtlas(c.store, a, o.scale)
+    let items = collect(c, [a.id], o.scale, o.tag)
     if (o.format === 'apng') return payload(apng(items, o.scale), 'image/apng', a.id + '.apng')
     if (o.format === 'gif') return payload(gif(items, o.scale), 'image/gif', a.id + '.gif')
-    let files = { 'metadata.json': jsonFile({ ...describe(a), exportScale: o.scale }) }
+    let files = { 'metadata.json': jsonFile({ ...describe(a), frames: items.map(({frame}) => ({...describe(a).frames[frame], index: frame})), exportScale: o.scale }) }
     for (let { frame, image: b } of items)
       files[frame + '.png'] = png(resize(b, b.w * o.scale, b.h * o.scale))
     return payload(zip(files), 'application/zip', a.id + '.zip')
   },
   'read',
 )
+// One trimmed texture per unique cel. Keep the layer stack and animation
+// transforms separate so a runtime can replace equipment without rebaking.
+function partsAtlas(store, asset, scale) {
+  const cache = new Map(),
+    items = []
+  let area = 0
+  const frames = asset.frames.map(({ tag, duration, event, overrides }, frame) => {
+    const parts = asset.layers.flatMap((layer, index) => {
+      const over = overrides[layer.id] || {}
+      const key = (over.pixels || layer.pixels) + '/' + (layer.mask || '')
+      if (!cache.has(key)) {
+        const b = store.layerPixels(asset, layer, over)
+        const box = bounds(b)
+        if (box) {
+          const { x, y, w, h } = box
+          area += w * h * scale * scale
+          check(area <= 16777216, 'Parts atlas exceeds 16 megapixels')
+          cache.set(key, { x, y, cel: items.length })
+          items.push({ asset, frame, cel: items.length, image: region(b, x, y, w, h) })
+        } else cache.set(key, null)
+      }
+      const entry = cache.get(key)
+      if (!entry) return []
+      return [
+        {
+          layer: index,
+          cel: entry.cel,
+          x: (entry.x + layer.x + (over.x || 0)) * scale,
+          y: (entry.y + layer.y + (over.y || 0)) * scale,
+          opacity: layer.opacity * (over.opacity ?? 1),
+        },
+      ]
+    })
+    return { tag, duration, event, parts }
+  })
+  const { image, metadata } = pack(items, { atlas: true, scale })
+  // Shelf packing can reorder textures. Restore the indices used by parts.
+  const rects = []
+  for (const { cel, rect } of metadata.frames) rects[cel] = rect
+  const manifest = {
+    version: 1,
+    scale,
+    size: [asset.width * scale, asset.height * scale],
+    anchor: asset.anchor,
+    pivot: asset.pivot,
+    layers: asset.layers.map(({ id, name, blend, visible }) => ({ id, name, blend, visible })),
+    rects,
+    frames,
+  }
+  const texture = png(image),
+    metadataFile = jsonFile(manifest)
+  return payload(
+    zip({
+      'parts.png': texture,
+      'parts.json': metadataFile,
+      'preview.html': partsPlayer(texture, metadataFile),
+    }),
+    'application/zip',
+    asset.id + '-parts.zip',
+    manifest,
+  )
+}
 register(
   'export.export_project',
   'Export project metadata, style, all frame PNGs and tileset mappings. Can filter to approved assets.',
