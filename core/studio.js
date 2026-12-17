@@ -18,6 +18,7 @@ import {
 } from './registry.js'
 import { bitmap, blit, resize, png, check, bounds } from './raster.js'
 import { findAsset, findLayer, editable, digest } from './store.js'
+import { framePlacements } from './layer-placement.js'
 import { renderArt, svgRaster, documentSVG, styles, subjects } from './illustration.js'
 import { zip, pack, jsonFile } from './pack.js'
 
@@ -331,13 +332,12 @@ register(
     const raster = (b) =>
       `<image width="${width}" height="${height}" href="data:image/png;base64,${png(b).toString('base64')}"/>`
     let content = ''
-    if (a.rigs?.length || a.layers.some((l) => l.visible && l.blend !== 'normal')) {
+    if (a.skeleton || a.rigs?.length || a.layers.some((l) => l.visible && l.blend !== 'normal')) {
       content = raster(store.render(a, o.frame))
       layers.push({ name: 'Composite', type: 'png' })
     } else
-      for (const l of a.layers) {
+      for (const { layer: l, over, x, y } of framePlacements(a, frame)) {
         if (!l.visible) continue
-        const over = frame.overrides[l.id] || {}
         const vector = l.vector && !l.mask && (over.pixels || l.pixels) === l.vector.original
         const op = l.opacity * (over.opacity ?? 1)
         let body
@@ -347,7 +347,7 @@ register(
             .toString()
             .replaceAll('id="', 'id="l' + l.id + '-')
             .replaceAll('url(#', 'url(#l' + l.id + '-')
-          body = `<g transform="translate(${l.x + (over.x || 0)} ${l.y + (over.y || 0)})">${body}</g>`
+          body = `<g transform="translate(${x} ${y})">${body}</g>`
         } else body = raster(store.render(a, o.frame, l.id))
         content += `<g id="layer-${l.id}" opacity="${op}"><title>${xml(l.name)}</title>${body}</g>`
         layers.push({ name: l.name, type: vector ? 'vector' : 'png' })

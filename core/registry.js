@@ -12,12 +12,19 @@ export const size = int(1, 2048),
   coord = int(-4096, 4096),
   unit = z.number().min(0).max(1)
 export const point = z.tuple([coord, coord])
+export const attachmentFields = { parentId: id, socket: point, grip: point }
 export const rect = { x: coord, y: coord, width: size, height: size }
 export const rgb = z.string().regex(/^#[\da-fA-F]{6}$/)
 export const ink = z.string().regex(/^#[\da-fA-F]{6}([\da-fA-F]{2})?$/)
 export const asset = { assetId: id },
   layer = { ...asset, layerId: id.optional() },
   frameIndex = int(0, 239)
+export const clipFields = {
+  tag: label,
+  direction: z.enum(['none', 'up', 'down', 'left', 'right']),
+  loop: z.boolean(),
+  order: z.array(frameIndex).min(1).max(240).optional(),
+}
 const base = { projectId: id.default('woodland'), expectedVersion: int(1, 2147483647).optional() }
 const outputSchema = {
   type: 'object',

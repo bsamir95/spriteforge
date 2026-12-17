@@ -1,9 +1,17 @@
 import { inflateRawSync } from 'node:zlib'
-import { register, z, id, label, size } from './registry.js'
+import { register, z, id, label, size, clipFields, attachmentFields } from './registry.js'
 import { uid, digest } from './store.js'
 import { check } from './raster.js'
+import { validateClips } from './clip-edit.js'
+import { validateAttachments } from './layer-placement.js'
 
 const hash = z.string().regex(/^[a-f0-9]{64}$/)
+const offset = z.tuple([z.number(), z.number()])
+const skeleton = z.object({
+  bones: z.array(z.object({ id, parentId: id.optional(), offset })).min(1).max(128),
+  chains: z.array(z.object({ id, upperId: id, lowerId: id, endId: id, bend: z.union([z.literal(-1), z.literal(1)]) })).max(64),
+  bindings: z.array(z.object({ layerId: id, boneId: id, pivot: offset })).max(256),
+})
 const layer = z
   .object({
     id,
@@ -16,6 +24,7 @@ const layer = z
     locked: z.boolean(),
     opacity: z.number().min(0).max(1),
     blend: z.enum(['normal', 'multiply', 'screen', 'add']),
+    attachment: z.object(attachmentFields).optional(),
     vector: z.object({ blob: hash, original: hash }).passthrough().optional(),
   })
   .passthrough()
@@ -24,6 +33,9 @@ const frame = z
     duration: z.number().int().min(10).max(60000),
     tag: z.string().max(96),
     overrides: z.record(id, z.object({ pixels: hash.optional() }).passthrough()),
+    layerOrder: z.array(id).max(256).optional(),
+    bonePose: z.record(id, z.object({ x: z.number().optional(), y: z.number().optional(), degrees: z.number().optional() })).optional(),
+    ikTargets: z.record(id, offset).optional(),
   })
   .passthrough()
 const asset = z
@@ -35,6 +47,8 @@ const asset = z
     height: size,
     layers: z.array(layer).min(1).max(256),
     frames: z.array(frame).min(1).max(240),
+    clips: z.array(z.object(clipFields)).max(240).optional(),
+    skeleton: skeleton.optional(),
     selection: hash.optional(),
     references: z.array(id),
     category: label,
@@ -71,6 +85,9 @@ function references(p) {
     check(a.id === key && a.projectId === p.id, 'Invalid project asset identity')
     const ids = new Set(a.layers.map((l) => l.id))
     check(ids.size === a.layers.length, 'Duplicate layer ID')
+    validateClips(a)
+    validateAttachments(a.layers)
+    validateSkeleton(a, ids)
     check(
       a.references.every((ref) => Object.hasOwn(p.assets, ref)),
       'Missing asset reference',
@@ -86,11 +103,18 @@ function references(p) {
         add(l.vector.original, length)
       }
     }
-    for (const f of a.frames)
+    for (const f of a.frames) {
+      if (f.layerOrder) {
+        check(
+          new Set(f.layerOrder).size === f.layerOrder.length && f.layerOrder.every((id) => ids.has(id)),
+          'Invalid frame layer order',
+        )
+      }
       for (const [layerId, over] of Object.entries(f.overrides)) {
         check(ids.has(layerId), 'Frame refers to a missing layer')
         add(over.pixels, length)
       }
+    }
   }
   check(
     p.style.references.every((ref) => Object.hasOwn(p.assets, ref)) &&
@@ -98,6 +122,34 @@ function references(p) {
     'Missing style reference',
   )
   return found
+}
+
+function validateSkeleton(asset, layerIds) {
+  if (!asset.skeleton) return
+  const { bones, chains, bindings } = asset.skeleton
+  const parents = new Map()
+  for (const bone of bones) {
+    // Parents precede children in the serialized hierarchy.
+    check(!parents.has(bone.id) && (!bone.parentId || parents.has(bone.parentId)), 'Invalid skeleton hierarchy')
+    parents.set(bone.id, bone.parentId)
+  }
+  const chainIds = new Set()
+  for (const chain of chains) {
+    check(
+      !chainIds.has(chain.id) && parents.get(chain.lowerId) === chain.upperId && parents.get(chain.endId) === chain.lowerId,
+      'Invalid skeleton IK chain',
+    )
+    chainIds.add(chain.id)
+  }
+  const boundLayers = new Set()
+  for (const { layerId, boneId } of bindings) {
+    check(layerIds.has(layerId) && parents.has(boneId) && !boundLayers.has(layerId), 'Invalid skeleton layer binding')
+    boundLayers.add(layerId)
+  }
+  for (const frame of asset.frames) {
+    check(Object.keys(frame.bonePose ?? {}).every((id) => parents.has(id)), 'Frame refers to a missing bone')
+    check(Object.keys(frame.ikTargets ?? {}).every((id) => chainIds.has(id)), 'Frame refers to a missing IK chain')
+  }
 }
 
 register(

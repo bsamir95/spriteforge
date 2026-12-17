@@ -18,6 +18,8 @@ import {
   frameIndex,
 } from './registry.js'
 import { findAsset, describe, uid, editable, now } from './store.js'
+import { framePlacements, mapAttachmentPoints } from './layer-placement.js'
+import { skeletonToLocal, skeletonToWorld } from './skeleton.js'
 import {
   bitmap,
   blit,
@@ -328,13 +330,23 @@ edit(
 edit('layer.duplicate', 'Copy a layer and its animation track.', layerKey, {}, (_, o, a, l) => {
   let dup = { ...l, id: uid(), name: l.name + ' copy' }
   a.layers.splice(a.layers.indexOf(l) + 1, 0, dup)
-  for (let f of a.frames) if (f.overrides[l.id]) f.overrides[dup.id] = { ...f.overrides[l.id] }
+  const binding = a.skeleton?.bindings.find((part) => part.layerId === l.id)
+  if (binding) a.skeleton.bindings.push({ ...binding, layerId: dup.id })
+  for (const f of a.frames) {
+    if (f.overrides[l.id]) f.overrides[dup.id] = { ...f.overrides[l.id] }
+    if (f.layerOrder?.includes(l.id)) f.layerOrder.splice(f.layerOrder.indexOf(l.id) + 1, 0, dup.id)
+  }
   return { layerId: dup.id, changedLayers: [dup.id] }
 })
 edit('layer.delete', 'Remove one unlocked layer and its track.', layerKey, {}, (_, o, a, l) => {
   check(a.layers.length > 1, 'Keep at least one layer')
   a.layers.splice(a.layers.indexOf(l), 1)
-  a.frames.forEach((f) => delete f.overrides[l.id])
+  if (a.skeleton) a.skeleton.bindings = a.skeleton.bindings.filter((part) => part.layerId !== l.id)
+  for (const layer of a.layers) if (layer.attachment?.parentId === l.id) delete layer.attachment
+  for (const frame of a.frames) {
+    delete frame.overrides[l.id]
+    if (frame.layerOrder) frame.layerOrder = frame.layerOrder.filter((id) => id !== l.id)
+  }
   for (const rig of a.rigs || []) rig.layers = rig.layers.filter((key) => key !== l.id)
   const empty = (a.rigs || []).filter((r) => !r.layers.length).map((r) => r.id)
   a.rigs = (a.rigs || []).filter((r) => r.layers.length)
@@ -393,17 +405,25 @@ export function paint({ store, p }, o, a, l) {
   let f =
     o.frame === undefined ? (a.frames[0].overrides[l.id]?.pixels ? a.frames[0] : null) : a.frames[o.frame]
   check(o.frame === undefined || f, 'No such frame')
-  const off = (f ?? a.frames[0]).overrides[l.id] || {}
-  const x = l.x + (off.x || 0),
-    y = l.y + (off.y || 0)
+  const { over: off, x, y, bone } = framePlacements(a, f ?? a.frames[0], l)[0]
   let b = store.pixels(a, off.pixels || l.pixels)
-  let mask = a.selection && region(store.pixels(a, a.selection), x, y, b.w, b.h)
+  const selection = a.selection && store.pixels(a, a.selection)
+  const mask = selection && (bone
+    ? map(bitmap(b.w, b.h), (_, u, v) => {
+      const [wx, wy] = skeletonToWorld(bone, u + x, v + y)
+      return get(selection, Math.round(wx), Math.round(wy))
+    })
+    : region(selection, x, y, b.w, b.h))
   let style = p.style
   if (style.locked && o.kind !== 'eraser') {
     const match = nearest(style.palette)
     o.color = hex(match(color(o.color)) || [0, 0, 0])
   }
-  stroke(b, { ...o, points: o.points.map(([u, v]) => [u - x, v - y]) }, mask)
+  const points = o.points.map(([u, v]) => {
+    const [px, py] = bone ? skeletonToLocal(bone, u, v).map(Math.round) : [u, v]
+    return [px - x, py - y]
+  })
+  stroke(b, { ...o, points }, mask)
   if (style.locked && o.kind !== 'eraser') {
     const match = nearest(style.palette)
     const original = store.pixels(a, off.pixels || l.pixels)
@@ -525,13 +545,20 @@ edit(
   { width: 96, height: 72 },
   ({ store }, o, a) => {
     check(
-      !a.rigs?.length || o.width * a.height === o.height * a.width,
+      (!a.rigs?.length && !a.skeleton) || o.width * a.height === o.height * a.width,
       'Jointed assets require proportional resizing',
     )
     let scale = (b) => resize(b, o.width, o.height)
     transform(store, a, scale)
+    const scalePoint = ([x, y]) => [
+      Math.max(0, Math.min(o.width - 1, Math.round((x * o.width) / a.width))),
+      Math.max(0, Math.min(o.height - 1, Math.round((y * o.height) / a.height))),
+    ]
     for (let l of a.layers) {
       if (l.mask) l.mask = store.put(scale(store.pixels(a, l.mask)))
+      if (l.attachment) {
+        l.attachment = { ...l.attachment, socket: scalePoint(l.attachment.socket), grip: scalePoint(l.attachment.grip) }
+      }
       for (let v of [l, ...a.frames.map((f) => f.overrides[l.id])])
         if (v) {
           if (v.x) v.x = Math.round((v.x * o.width) / a.width)
@@ -544,6 +571,19 @@ edit(
         Math.round((rig.pivot[0] * o.width) / a.width),
         Math.round((rig.pivot[1] * o.height) / a.height),
       ]
+    if (a.skeleton) {
+      const factor = o.width / a.width
+      const scalePair = ([x, y]) => [x * factor, y * factor]
+      for (const bone of a.skeleton.bones) bone.offset = scalePair(bone.offset)
+      for (const binding of a.skeleton.bindings) binding.pivot = scalePair(binding.pivot)
+      for (const frame of a.frames) {
+        for (const key of Object.keys(frame.ikTargets ?? {})) frame.ikTargets[key] = scalePair(frame.ikTargets[key])
+        for (const pose of Object.values(frame.bonePose ?? {})) {
+          if (pose.x !== undefined) pose.x *= factor
+          if (pose.y !== undefined) pose.y *= factor
+        }
+      }
+    }
     a.width = o.width
     a.height = o.height
   },
@@ -558,6 +598,9 @@ edit(
       map(b, (_, x, y) => get(b, o.axis === 'x' ? b.w - 1 - x : x, o.axis === 'y' ? b.h - 1 - y : y))
     transform(store, a, flip, l)
     if (l.mask) l.mask = store.put(flip(store.pixels(a, l.mask)))
+    mapAttachmentPoints(a, l, ([x, y]) =>
+      o.axis === 'x' ? [a.width - 1 - x, y] : [x, a.height - 1 - y],
+    )
   },
 )
 register(

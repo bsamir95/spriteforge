@@ -1,6 +1,9 @@
-import { register, edit, id, label, z, int, coord, point, rgb, frameIndex } from './registry.js'
+import { register, edit, id, label, z, int, coord, point, rgb, frameIndex, attachmentFields } from './registry.js'
 import { bitmap, map, get, set, check, hex, inPolygon, bounds, blit, clamp } from './raster.js'
 import { findLayer, editable, uid } from './store.js'
+import { updateClipOrders } from './clip-edit.js'
+import { framePlacements, orderedLayers, validateAttachments } from './layer-placement.js'
+import { skeletonToLocal } from './skeleton.js'
 
 export const presets = [
   { name: 'Pixel', size: 1, round: false, pattern: 'solid', spacing: 1, hardness: 1 },
@@ -35,7 +38,9 @@ edit(
     const layers = o.layerIds.map((key) => {
       const layer = findLayer(a, key)
       editable(a, layer)
-      check(!(a.rigs || []).some((r) => r.layers.includes(key)), 'Remove the joint before baking a rotation')
+      const placement = framePlacements(a, a.frames[o.sourceFrame], layer)[0]
+      check(!placement.rig && !placement.bone, 'Use pose keys to rotate this rigged layer')
+      check(!layer.attachment, 'Detach this layer before baking a rotation')
       check(!layer.mask, 'Remove layer masks before rotating this group')
       return { layer, source: store.render(a, o.sourceFrame, key) }
     })
@@ -75,8 +80,10 @@ edit(
   (_, o, a) => {
     check(new Set(o.layerIds).size === o.layerIds.length, 'Duplicate layer')
     for (const key of o.layerIds) {
-      editable(a, findLayer(a, key))
+      const layer = findLayer(a, key)
+      editable(a, layer)
       check(!(a.rigs || []).some((r) => r.layers.includes(key)), 'Layer already belongs to a joint')
+      check(!framePlacements(a, a.frames[0], layer)[0].bone, 'Layer already follows a skeleton bone')
     }
     const rig = { id: uid(), name: o.name, layers: o.layerIds, pivot: o.pivot }
     ;(a.rigs ??= []).push(rig)
@@ -116,14 +123,88 @@ edit('rig.unbind', 'Remove a joint and its frame angles.', { rigId: id }, { rigI
   return { changedLayers: rig.layers }
 })
 edit(
+  'skeleton.pose',
+  'Key a skeleton bone’s local translation and angle on one frame. Active IK targets control their two joints.',
+  {
+    index: frameIndex, boneId: id,
+    x: z.number().min(-4096).max(4096).default(0),
+    y: z.number().min(-4096).max(4096).default(0),
+    degrees: z.number().min(-360).max(360).default(0),
+  },
+  { index: 0, boneId: 'torso', degrees: 10 },
+  (_, { index, boneId, x, y, degrees }, asset) => {
+    const frame = asset.frames[index]
+    check(frame && asset.skeleton?.bones.some((bone) => bone.id === boneId), 'Invalid skeleton bone or frame')
+    ;(frame.bonePose ??= {})[boneId] = { x, y, degrees }
+  },
+)
+edit(
+  'skeleton.target',
+  'Pin a hand or foot chain to a point in canvas space for one frame. Omit target to restore FK.',
+  { index: frameIndex, chainId: id, target: point.optional() },
+  { index: 0, chainId: 'near-hand', target: [22, 19] },
+  (_, { index, chainId, target }, asset) => {
+    const frame = asset.frames[index]
+    check(frame && asset.skeleton?.chains.some((chain) => chain.id === chainId), 'Invalid IK chain or frame')
+    if (target) (frame.ikTargets ??= {})[chainId] = target
+    else if (frame.ikTargets) delete frame.ikTargets[chainId]
+  },
+)
+edit(
+  'layer.attach',
+  'Align the selected layer’s grip to a socket on another layer and follow its frame offsets and joint.',
+  { layerId: id.optional(), ...attachmentFields },
+  { layerId: 'tool', parentId: 'hand', socket: [16, 22], grip: [14, 10] },
+  (_, { parentId, socket, grip }, a, layer) => {
+    check(
+      [socket, grip].every(([x, y]) => x >= 0 && x < a.width && y >= 0 && y < a.height),
+      'Attachment points must be inside the canvas',
+    )
+    layer.attachment = { parentId, socket, grip }
+    validateAttachments(a.layers)
+  },
+)
+edit(
+  'layer.detach',
+  'Remove the selected layer’s attachment and use its own timeline offsets.',
+  { layerId: id.optional() },
+  { layerId: 'tool' },
+  (_, __, ___, layer) => { delete layer.attachment },
+)
+edit(
+  'timeline.layer_order',
+  'Move a layer behind or in front of another layer in one frame, or reset that frame to the base stack.',
+  {
+    index: frameIndex,
+    layerId: id.optional(),
+    referenceId: id.optional(),
+    position: z.enum(['behind', 'front', 'reset']),
+  },
+  { index: 0, layerId: 'tool', referenceId: 'hand', position: 'behind' },
+  (_, o, a, layer) => {
+    const frame = a.frames[o.index]
+    check(frame, 'Frame not found')
+    if (o.position === 'reset') {
+      delete frame.layerOrder
+      return
+    }
+    check(o.referenceId && o.referenceId !== layer.id, 'Choose another layer as a reference')
+    findLayer(a, o.referenceId)
+    const order = orderedLayers(a.layers, frame.layerOrder).filter((part) => part !== layer).map((part) => part.id)
+    order.splice(order.indexOf(o.referenceId) + (o.position === 'front' ? 1 : 0), 0, layer.id)
+    frame.layerOrder = order
+  },
+)
+edit(
   'layer.split_selection',
   'Move the selected pixels from one raster layer into a new editable layer across every frame.',
   { layerId: id.optional(), name: label.default('Separated part') },
   { name: 'Arm' },
   ({ store }, o, a, l) => {
     check(a.selection, 'Create a selection first')
+    const placement = framePlacements(a, a.frames[0], l)[0]
     check(
-      !(a.rigs || []).some((r) => r.layers.includes(l.id)),
+      !placement.rig && !placement.bone,
       'Remove the joint before separating this layer',
     )
     check(!l.mask && !l.vector, 'Split requires a raster layer without a mask')
@@ -134,8 +215,7 @@ edit(
       const over = f.overrides[l.id] || {}
       const source = store.pixels(a, over.pixels || l.pixels)
       const separated = bitmap(a.width, a.height)
-      const ox = l.x + (over.x || 0),
-        oy = l.y + (over.y || 0)
+      const { x: ox, y: oy } = framePlacements(a, f, l)[0]
       for (let y = 0; y < a.height; y++)
         for (let x = 0; x < a.width; x++) {
           if (get(selection, x + ox, y + oy)[3] < 128) continue
@@ -151,6 +231,8 @@ edit(
     results.forEach(({ over, source, separated }, i) => {
       a.frames[i].overrides[l.id] = { ...over, pixels: source }
       a.frames[i].overrides[newLayer.id] = { ...over, pixels: separated }
+      const order = a.frames[i].layerOrder
+      if (order?.includes(l.id)) order.splice(order.indexOf(l.id) + 1, 0, newLayer.id)
     })
     return { layerId: newLayer.id, changedLayers: [l.id, newLayer.id] }
   },
@@ -244,9 +326,12 @@ edit(
     check(box, 'Empty selection')
     let f = o.frame === undefined ? null : a.frames[o.frame]
     check(o.frame === undefined || f, 'No such frame')
-    const off = f?.overrides[l.id] || {},
-      dx = l.x + (off.x || 0),
-      dy = l.y + (off.y || 0)
+    const off = f?.overrides[l.id] || {}
+    const { x: dx, y: dy, bone } = f || l.attachment || a.skeleton ? framePlacements(a, f ?? a.frames[0], l)[0] : l
+    const local = (x, y) => {
+      const [u, v] = bone ? skeletonToLocal(bone, x, y) : [x, y]
+      return [Math.round(u - dx), Math.round(v - dy)]
+    }
     const src = store.pixels(a, off.pixels || l.pixels),
       cut = bitmap(a.width, a.height),
       next = bitmap(a.width, a.height)
@@ -254,14 +339,16 @@ edit(
       for (let x = box.x; x < box.x + box.w; x++) {
         let alpha = mask.data[(y * a.width + x) * 4 + 3]
         if (!alpha) continue
-        let c = get(src, x - dx, y - dy)
+        const [sx, sy] = local(x, y)
+        let c = get(src, sx, sy)
         if (o.mode !== 'copy')
-          set(src, x - dx, y - dy, [...c.slice(0, 3), Math.round(c[3] * (1 - alpha / 255))])
+          set(src, sx, sy, [...c.slice(0, 3), Math.round(c[3] * (1 - alpha / 255))])
         if (o.mode === 'clear') continue
         let u = (o.mode === 'flipX' ? 2 * box.x + box.w - 1 - x : x) + o.x
         let v = (o.mode === 'flipY' ? 2 * box.y + box.h - 1 - y : y) + o.y
         set(next, u, v, [255, 255, 255, alpha])
-        set(cut, u - dx, v - dy, [...c.slice(0, 3), Math.round((c[3] * alpha) / 255)])
+        const [tx, ty] = local(u, v)
+        set(cut, tx, ty, [...c.slice(0, 3), Math.round((c[3] * alpha) / 255)])
       }
     const pixels = store.put(blit(src, cut))
     if (f) f.overrides[l.id] = { ...off, pixels }
@@ -303,11 +390,13 @@ edit(
   { start: 0, end: 0, tag: 'Idle' },
   (_, o, a) => {
     check(o.start <= o.end && a.frames[o.end], 'Invalid frame range')
+    const previousFrames = a.clips?.length ? a.frames.slice() : null
     let frames = a.frames.slice(o.start, o.end + 1)
     for (const f of frames) {
       if (o.tag) f.tag = o.tag
       if (o.fps) f.duration = Math.round(1000 / o.fps)
     }
     if (o.reverse) a.frames.splice(o.start, frames.length, ...frames.reverse())
+    if (previousFrames) updateClipOrders(a, previousFrames)
   },
 )

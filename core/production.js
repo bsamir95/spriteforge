@@ -5,6 +5,8 @@ import { validateTiles } from './terrain.js'
 import { capabilities } from './providers.js'
 import { apng, gif, pack, zip, jsonFile } from './pack.js'
 import { partsPlayer } from './parts-player.js'
+import { clipOrder, clipSettings } from './clips.js'
+import { framePlacements } from './layer-placement.js'
 import pkg from '../package.json' with { type: 'json' }
 
 const sample = { assetId: 'cottage' }
@@ -214,12 +216,14 @@ const packing = {
   columns: int(0, 240).default(0),
   trim: z.boolean().default(false),
 }
-function collect(c, ids, scale, tag) {
+function collect(c, ids, scale, tag, playback = false) {
   let items = [],
     area = 0
   for (let key of ids) {
     const asset = findAsset(c.p, key)
-    const indices = asset.frames.flatMap((f, i) => (!tag || f.tag === tag ? [i] : []))
+    const indices = playback && tag
+      ? clipOrder(asset, tag)
+      : asset.frames.flatMap((f, i) => (!tag || f.tag === tag ? [i] : []))
     area += asset.width * asset.height * indices.length * scale * scale
     check(area <= 16777216, 'Export exceeds 16 megapixels')
     indices.forEach((frame) => items.push({ asset, frame, image: c.store.render(asset, frame) }))
@@ -227,9 +231,24 @@ function collect(c, ids, scale, tag) {
   check(items.length, 'No frames match the selected animation clip')
   return items
 }
+function packSheet(items, options) {
+  const packed = pack(items, options)
+  const a = items[0].asset
+  if (a.clips?.length && items.every(({ asset }) => asset === a)) {
+    const indices = new Map(packed.metadata.frames.map(({ frame }, index) => [frame, index]))
+    const tags = new Set(packed.metadata.frames.map(({ tag }) => tag))
+    packed.metadata.clips = a.clips
+      .filter((clip) => tags.has(clip.tag))
+      .map((clip) => {
+        const order = clipOrder(a, clip.tag).map((index) => indices.get(index))
+        return clip.order || order.some((index, i) => index < order[i - 1]) ? { ...clip, order } : clip
+      })
+  }
+  return packed
+}
 function sheet(c, o, atlas) {
   let items = collect(c, o.ids || [o.assetId], o.scale, o.tag)
-  let { image, metadata } = pack(items, { ...o, atlas })
+  let { image, metadata } = packSheet(items, { ...o, atlas })
   const name = atlas ? 'atlas' : 'sheet'
   return o.bundle
     ? payload(
@@ -283,21 +302,31 @@ register(
         index = []
       tags.forEach((tag, i) => {
         const name = String(i + 1).padStart(3, '0')
-        const { image, metadata } = pack(collect(c, [a.id], o.scale, tag), o)
+        const { image, metadata } = packSheet(collect(c, [a.id], o.scale, tag), o)
         files[name + '.png'] = png(image)
         files[name + '.json'] = jsonFile(metadata)
-        index.push({ tag, image: name + '.png', metadata: name + '.json' })
+        const settings = clipSettings(a, tag)
+        index.push({
+          tag,
+          direction: settings?.direction ?? 'none',
+          loop: settings?.loop ?? true,
+          image: name + '.png',
+          metadata: name + '.json',
+        })
       })
       files['clips.json'] = jsonFile({ asset: a.name, clips: index })
       return payload(zip(files), 'application/zip', a.id + '-clips.zip', { clips: index })
     }
-    if (o.format === 'parts') {
-      check(!a.rigs?.length, 'Parts atlas does not yet support joints. Export a sprite sheet instead.')
-      return partsAtlas(c.store, a, o.scale)
+    if (o.format === 'parts') return partsAtlas(c.store, a, o.scale)
+    if (o.format === 'apng' || o.format === 'gif') {
+      const tag = o.tag ?? (a.frames.every((frame) => frame.tag === a.frames[0].tag) ? a.frames[0].tag : '')
+      const items = collect(c, [a.id], o.scale, tag, true)
+      const loop = clipSettings(a, tag)?.loop ?? true
+      return o.format === 'apng'
+        ? payload(apng(items, o.scale, loop), 'image/apng', a.id + '.apng')
+        : payload(gif(items, o.scale, loop), 'image/gif', a.id + '.gif')
     }
-    let items = collect(c, [a.id], o.scale, o.tag)
-    if (o.format === 'apng') return payload(apng(items, o.scale), 'image/apng', a.id + '.apng')
-    if (o.format === 'gif') return payload(gif(items, o.scale), 'image/gif', a.id + '.gif')
+    const items = collect(c, [a.id], o.scale, o.tag)
     let files = {
       'metadata.json': jsonFile({
         ...describe(a),
@@ -316,13 +345,22 @@ register(
 function partsAtlas(store, asset, scale) {
   const cache = new Map(),
     items = []
-  let area = 0
-  const frames = asset.frames.map(({ tag, duration, event, overrides }, frame) => {
-    const parts = asset.layers.flatMap((layer, index) => {
-      const over = overrides[layer.id] || {}
-      const key = (over.pixels || layer.pixels) + '/' + (layer.mask || '')
+  const layerIndices = new Map(asset.layers.map((layer, index) => [layer.id, index]))
+  let area = 0, rotationWork = 0
+  const frames = asset.frames.map((source, frame) => {
+    const { tag, duration, event } = source
+    const parts = framePlacements(asset, source).flatMap((placement) => {
+      const { layer, over, x, y, rig, bone, degrees } = placement
+      const transformed = bone || degrees
+      const pose = bone ? [x, y, ...bone.pivot, bone.joint.x, bone.joint.y, bone.joint.angle]
+        : degrees ? [x, y, ...rig.pivot, degrees] : []
+      const key = [over.pixels || layer.pixels, layer.mask || '', ...pose].join('/')
       if (!cache.has(key)) {
-        const b = store.layerPixels(asset, layer, over)
+        if (transformed) {
+          rotationWork += asset.width * asset.height
+          check(rotationWork <= 48000000, 'Parts atlas rotation exceeds work limit')
+        }
+        const { image: b } = store.placedLayer(asset, placement)
         const box = bounds(b)
         if (box) {
           const { x, y, w, h } = box
@@ -336,10 +374,10 @@ function partsAtlas(store, asset, scale) {
       if (!entry) return []
       return [
         {
-          layer: index,
+          layer: layerIndices.get(layer.id),
           cel: entry.cel,
-          x: (entry.x + layer.x + (over.x || 0)) * scale,
-          y: (entry.y + layer.y + (over.y || 0)) * scale,
+          x: (entry.x + (transformed ? 0 : x)) * scale,
+          y: (entry.y + (transformed ? 0 : y)) * scale,
           opacity: layer.opacity * (over.opacity ?? 1),
         },
       ]
@@ -357,6 +395,7 @@ function partsAtlas(store, asset, scale) {
     anchor: asset.anchor,
     pivot: asset.pivot,
     layers: asset.layers.map(({ id, name, blend, visible }) => ({ id, name, blend, visible })),
+    ...(asset.clips?.length ? { clips: asset.clips } : {}),
     rects,
     frames,
   }

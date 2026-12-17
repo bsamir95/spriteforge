@@ -12,6 +12,7 @@ import {
   coord,
   unit,
   frameIndex,
+  clipFields,
 } from './registry.js'
 import { findAsset, findLayer, editable, frame, uid, now } from './store.js'
 import { bitmap, resize, blit, check, map, adjust, region, nearest, line } from './raster.js'
@@ -19,6 +20,7 @@ import { createArt } from './studio.js'
 import { styles, subjects } from './illustration.js'
 import { sample, adapt, materials, texture, library, random } from './content.js'
 import { tiles, validateTiles, renderMap, environment, layout } from './terrain.js'
+import { updateClipOrders, validateClip, validateClips } from './clip-edit.js'
 
 const seed = int(0, 2147483647).default(42),
   name = label.optional(),
@@ -427,6 +429,7 @@ edit(
   },
   { mode: 'pulse' },
   (_, o, a, l) => {
+    delete a.clips
     a.frames = Array.from({ length: o.frames }, (_, i) => {
       let s = Math.sin((2 * Math.PI * i) / o.frames),
         n = Math.round(s * o.amount)
@@ -456,6 +459,7 @@ edit(
     let frames = a.frames,
       f = frames[o.index]
     check(f, 'Frame not found')
+    const previousFrames = a.clips?.length ? frames.slice() : null
     if (o.action === 'delete') {
       check(frames.length > 1, 'Keep one frame')
       frames.splice(o.index, 1)
@@ -468,6 +472,21 @@ edit(
       check(frames.length < 240, '240 frame maximum')
       frames.splice(o.index + 1, 0, o.action === 'duplicate' ? structuredClone(f) : frame())
     }
+    if (previousFrames) updateClipOrders(a, previousFrames)
+  },
+)
+edit(
+  'timeline.clip',
+  'Set a named clip’s facing direction, loop behavior and optional playback order. Frame indices begin at zero. Omit order to follow the timeline.',
+  clipFields,
+  { tag: 'Idle', direction: 'down', loop: true },
+  (_, { tag, direction, loop, order }, a) => {
+    const clip = { tag, direction, loop, ...(order ? { order } : {}) }
+    validateClip(a, clip)
+    const clips = (a.clips ??= [])
+    const index = clips.findIndex((item) => item.tag === tag)
+    if (index < 0) clips.push(clip)
+    else clips[index] = clip
   },
 )
 edit(
@@ -507,6 +526,7 @@ register(
       width: size,
       height: size,
       scale: int(1, 16),
+      clips: z.array(z.object(clipFields)).max(240).optional(),
       frames: z
         .array(
           z.object({
@@ -589,6 +609,10 @@ register(
       ...(f.event === undefined ? {} : { event: f.event }),
       overrides: { [a.layers[0].id]: { pixels: store.put(restored[i]) } },
     }))
+    if (meta.clips) {
+      a.clips = meta.clips
+      validateClips(a)
+    }
     return result(a)
   },
 )

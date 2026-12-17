@@ -96,7 +96,7 @@ export function pack(
     },
   }
 }
-export function gif(inputs, scale) {
+export function gif(inputs, scale, loop = true) {
   let encoder = gifenc.GIFEncoder()
   for (let { image, asset, frame } of inputs) {
     let b = resize(image, image.w * scale, image.h * scale)
@@ -111,7 +111,7 @@ export function gif(inputs, scale) {
       transparent: true,
       transparentIndex,
       dispose: 2,
-      repeat: 0,
+      repeat: loop ? 0 : -1,
     })
   }
   encoder.finish()
@@ -127,13 +127,13 @@ function chunk(type, data) {
   return Buffer.concat([u32(data.length), body, u32(crc32(body))])
 }
 // Full-frame APNG with source replacement keeps transparent pixels and millisecond durations.
-export function apng(inputs, scale) {
+export function apng(inputs, scale, loop = true) {
   let seq = 0,
     chunks = []
   for (let [index, { asset, frame, image }] of inputs.entries()) {
     let b = resize(image, image.w * scale, image.h * scale),
       file = png(b)
-    if (!index) chunks.push(file.subarray(0, 33), chunk('acTL', u32(inputs.length, 0)))
+    if (!index) chunks.push(file.subarray(0, 33), chunk('acTL', u32(inputs.length, loop ? 0 : 1)))
     let delay = Buffer.alloc(6)
     delay.writeUInt16BE(asset.frames[frame].duration)
     delay.writeUInt16BE(1000, 2)

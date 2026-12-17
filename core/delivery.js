@@ -2,6 +2,7 @@ import { register, tools, z, asset, id, label, int, frameIndex } from './registr
 import { findAsset } from './store.js'
 import { check, color, palette, png } from './raster.js'
 import { pack, jsonFile, zip } from './pack.js'
+import { clipSettings } from './clips.js'
 
 const toRGB = (c) =>
   color(c)
@@ -113,23 +114,27 @@ export function createClips(scene,key){
  return clips.map(clip=>{
   const tick=Math.min(...clip.frames.map(f=>f.ms))
   const animationKey=key+'-'+clip.name
-  scene.anims.create({key:animationKey,frameRate:1000/tick,repeat:-1,
+  scene.anims.create({key:animationKey,frameRate:1000/tick,repeat:clip.loop===false?0:-1,
     frames:clip.frames.map(f=>({key,frame:f.key,duration:f.ms-tick}))})
   return animationKey
  })
 }`
 const godot = `extends RefCounted
 
+# Direction and frame events are available in this manifest.
+static func load_animations(directory: String) -> Array:
+    return JSON.parse_string(FileAccess.get_file_as_string(directory.path_join("animations.json")))
+
 # Pass a res:// directory containing atlas.png and animations.json.
 static func load_pack(directory: String) -> SpriteFrames:
     var sheet: Texture2D = load(directory.path_join("atlas.png"))
-    var clips = JSON.parse_string(FileAccess.get_file_as_string(directory.path_join("animations.json")))
+    var clips := load_animations(directory)
     var frames := SpriteFrames.new()
     frames.remove_animation(&"default")
     for clip in clips:
         var tag := StringName(clip.name)
         frames.add_animation(tag)
-        frames.set_animation_loop(tag, true)
+        frames.set_animation_loop(tag, clip.get("loop", true))
         frames.set_animation_speed(tag, 10.0)
         for entry in clip.frames:
             var texture := AtlasTexture.new()
@@ -141,7 +146,7 @@ static func load_pack(directory: String) -> SpriteFrames:
 `
 register(
   'export.engine',
-  'Create an engine bundle for Phaser or Godot 4. Frames preserve size, names, tags, events and millisecond timing.',
+  'Create a Phaser or Godot 4 bundle with clip direction, loop settings and ordered frames with event and duration metadata.',
   {
     ids: z.array(id).min(1).max(64),
     engine: z.enum(['phaser', 'godot']),
@@ -173,18 +178,28 @@ register(
         pivot: { x: f.pivot[0], y: f.pivot[1] },
       }
       const tag = f.tag || 'Default',
-        group = JSON.stringify([f.id, tag])
-      if (!groups.has(group))
+        group = JSON.stringify([f.id, f.tag])
+      if (!groups.has(group)) {
+        const settings = clipSettings(findAsset(p, f.id), f.tag)
         groups.set(group, {
           name: f.id + '_' + groups.size + '_' + tag.replace(/[^a-zA-Z0-9_-]/g, '_'),
           tag,
           assetId: f.id,
+          direction: settings?.direction ?? 'none',
+          loop: settings?.loop ?? true,
+          order: settings?.order,
           frames: [],
         })
+      }
       groups.get(group).frames.push({ key, index: f.frame, ms: f.duration, rect: f.rect, event: f.event })
     }
-    const clips = Array.from(groups.values())
-    for (let clip of clips) clip.frames.sort((a, b) => a.index - b.index)
+    const clips = Array.from(groups.values(), ({ order, ...clip }) => {
+      if (order) {
+        const byIndex = new Map(clip.frames.map((frame) => [frame.index, frame]))
+        clip.frames = order.map((index) => byIndex.get(index))
+      } else clip.frames.sort((a, b) => a.index - b.index)
+      return clip
+    })
     const god = o.engine === 'godot'
     const files = {
       'atlas.png': png(image),
@@ -197,7 +212,7 @@ register(
       [god ? 'spriteforge.gd' : 'spriteforge.js']: Buffer.from(god ? godot : phaser),
       'README.txt': Buffer.from(
         god
-          ? 'Import the directory into Godot 4. Assign preload("res://pack/spriteforge.gd").load_pack("res://pack") to an AnimatedSprite2D sprite_frames property. Adjust the path to match your directory. Include animations.json in exported builds and use nearest filtering for pixel art.'
+          ? 'Import the directory into Godot 4. Assign preload("res://pack/spriteforge.gd").load_pack("res://pack") to an AnimatedSprite2D sprite_frames property. Adjust the path to match your directory. Use load_animations() for facing direction and frame events, indexed in playback order. Include animations.json in exported builds and use nearest filtering for pixel art.'
           : 'Import preloadPack and createClips from spriteforge.js. Call preloadPack(this, "art", "pack") in preload() then const keys = createClips(this, "art") in create(). Play keys[0] on a sprite with the art texture. Serve the folder over HTTP.',
       ),
     }

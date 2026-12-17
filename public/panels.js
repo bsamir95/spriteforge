@@ -23,6 +23,7 @@ import {
 } from './app.js'
 import { t, optionLabel, formatDate, errorText } from './i18n.js'
 import { openPreferences, openGuide } from './guidance.js'
+import { clipFrameIndices, clipSettings } from './clips.js'
 const field = (name, text, val = '', type = 'text', attrs = '') =>
   `<label class="control">${esc(t(text))}<input name="${name}" type="${type}" value="${esc(val)}" ${attrs}></label>`
 const num = (key, title, v, min = 1, max = 2048) =>
@@ -39,6 +40,9 @@ const area = (name, title, val, rows = 4) =>
 const tick = (name, text, v) =>
   `<label class="toggle"><input type="checkbox" name="${name}" ${v ? 'checked' : ''}>${esc(t(text))}</label>`
 const split = (...items) => `<div class="split">${items.join('')}</div>`
+const travelerDirections = [
+  'right', 'left', ['down', 'Front (down)'], ['up', 'Back (up)'], ['all', 'All four directions'],
+]
 const info = (text) => `<p class="muted">${esc(t(text))}</p>`
 const view = (id = s.id, head) =>
   `<img class="preview" src="${preview(id, 0, '', head ? { head } : {})}" alt="${esc(t('Preview'))}">`
@@ -232,11 +236,14 @@ async function generateDialog() {
     $('#params').innerHTML = {
       character:
         split(
-          opts('motion', 'Motion', [['set', 'All cycles'], 'idle', 'walk', 'run', 'still']),
-          opts('facing', 'Facing', ['right', 'left']),
+          opts('motion', 'Motion', [
+            ['set', 'All cycles'], ['farming', 'Farming set'], ['rig-study', 'Skeletal walk and water'],
+            'idle', 'walk', 'run', ['water', 'Watering'], 'still',
+          ]),
+          opts('facing', 'Facing', travelerDirections),
           num('scale', 'Scale', 1, 1, 8),
         ) +
-        info('Edit 17 layers independently. Choose a clip in the timeline to loop just that action.') +
+        info('Choose a clip in the timeline to preview that action.') +
         split(
           field('hood', 'Hood', '#368782', 'color'),
           field('outfit', 'Outfit color', '#368782', 'color'),
@@ -279,6 +286,13 @@ async function generateDialog() {
       variants: split(num('count', 'Variants', 3, 1, 16), num('hueRange', 'Hue range °', 55, 1, 180)),
     }[v]
     $('[name=seed]').parentElement.hidden = v === 'character'
+    if (v === 'character') {
+      const motion = $('[name=motion]'), facing = $('[name=facing]')
+      motion.onchange = () => {
+        facing.disabled = motion.value === 'rig-study'
+        if (facing.disabled) facing.value = 'right'
+      }
+    }
     $('#params').style = 'display:grid;gap:13px'
   }
   $('[name=kind]').onchange = params
@@ -486,6 +500,7 @@ export async function panelAction(key, v, el) {
           'Creates a new character using the original generator settings. Hand-painted edits are not copied.',
         ) +
           field('name', 'Asset name', a.name + ' variant', 'text', 'required maxlength="96"') +
+          opts('facing', 'Facing', g.motion === 'rig-study' ? ['right'] : travelerDirections, g.facing || 'right') +
           split(
             field('hood', 'Hood', g.hood, 'color'),
             field('outfit', 'Outfit color', g.outfit || g.hood, 'color'),
@@ -946,6 +961,8 @@ export async function panelAction(key, v, el) {
       return menu(el, [
         ['newLayer', 'plus', 'New layer'],
         ['renameLayer', 'pencil', 'Rename layer'],
+        ...(l && a.layers.length > 1 ? [['attachLayer', 'link', 'Attach layer']] : []),
+        ...(l?.attachment ? [['detachLayer', 'unlink', 'Detach layer']] : []),
         ['vector', 'pen-tool', 'Vector paths'],
         ['flip', 'flip-horizontal', 'Flip horizontal'],
         ['rotate', 'rotate-cw', 'Rotate layer'],
@@ -1058,7 +1075,19 @@ export async function panelAction(key, v, el) {
       )
     case 'timelineMenu':
       return menu(el, [
+        ...(a.frames[s.frame].tag ? [['clipSettings', 'list-video', 'Clip settings']] : []),
+        ...(a.skeleton ? [
+          ['bonePose', 'bone', 'Edit bone pose'],
+          ['ikTarget', 'crosshair', 'Edit IK target'],
+        ] : []),
         ['range', 'between-horizontal-start', 'Frame range & FPS'],
+        ...(l && a.layers.length > 1
+          ? [
+              ['attachLayer', 'link', 'Attach layer'],
+              ['frameLayerOrder', 'layers', 'Frame layer order'],
+              ...(l.attachment ? [['detachLayer', 'unlink', 'Detach layer']] : []),
+            ]
+          : []),
         ['rotateGroup', 'rotate-cw', 'Rotate layers together'],
         ['bindJoint', 'link', 'Bind layers to joint'],
         ...(a.rigs?.length
@@ -1072,6 +1101,85 @@ export async function panelAction(key, v, el) {
         ['clearCel', 'eraser', 'Blank cel'],
         ['resetCel', 'refresh-ccw', 'Restore base cel'],
       ])
+    case 'bonePose': {
+      const index = s.frame
+      const bind = (name, label) => field(name, label, 0, 'number', 'min="-360" max="360" step="any" required')
+      dialog(
+        'Edit bone pose', 'bone',
+        opts('boneId', 'Bone', a.skeleton.bones.map(({ id }) => [id, id])) +
+          split(bind('x', 'Offset X'), bind('y', 'Offset Y'), bind('degrees', 'Angle · degrees')),
+        'Save', (pose) => apply('skeleton.pose', { index, ...pose }),
+      )
+      const form = $('dialog form')
+      const fillPose = () => {
+        const pose = a.frames[index].bonePose?.[form.elements.boneId.value]
+        for (const key of ['x', 'y', 'degrees']) form.elements[key].value = pose?.[key] ?? 0
+      }
+      form.elements.boneId.onchange = fillPose
+      fillPose()
+      return
+    }
+    case 'ikTarget': {
+      const index = s.frame
+      dialog(
+        'Edit IK target', 'crosshair',
+        opts('chainId', 'IK chain', a.skeleton.chains.map(({ id }) => [id, id])) +
+          split(num('x', 'Target X', 0, -4096, 4096), num('y', 'Target Y', 0, -4096, 4096)) +
+          tick('enabled', 'Pin to target', true),
+        'Save', ({ chainId, x, y, enabled }) => apply('skeleton.target', { index, chainId, ...(enabled ? { target: [x, y] } : {}) }),
+      )
+      const form = $('dialog form')
+      const fillTarget = () => {
+        const target = a.frames[index].ikTargets?.[form.elements.chainId.value]
+        form.elements.x.value = Math.round(target?.[0] ?? a.width / 2)
+        form.elements.y.value = Math.round(target?.[1] ?? a.height / 2)
+        form.elements.enabled.checked = !!target
+      }
+      form.elements.chainId.onchange = fillTarget
+      fillTarget()
+      return
+    }
+    case 'attachLayer': {
+      if (!l || a.layers.length < 2) return
+      const attachment = l.attachment
+      const middle = [Math.floor(a.width / 2), Math.floor(a.height / 2)]
+      const [sx, sy] = attachment?.socket ?? middle
+      const [gx, gy] = attachment?.grip ?? middle
+      const parents = a.layers.filter((part) => part.id !== l.id).map(({ id, name }) => [id, name])
+      return dialog(
+        'Attach layer',
+        'link',
+        info(l.name) +
+          opts('parentId', 'Parent layer', parents, attachment?.parentId) +
+          split(num('sx', 'Socket X', sx, 0, a.width - 1), num('sy', 'Socket Y', sy, 0, a.height - 1)) +
+          split(num('gx', 'Grip X', gx, 0, a.width - 1), num('gy', 'Grip Y', gy, 0, a.height - 1)) +
+          info('The grip is on the selected layer. The socket is on the parent layer. Frame offsets can fine-tune the grip placement.'),
+        'Save',
+        ({ parentId, sx, sy, gx, gy }) =>
+          apply('layer.attach', { layerId: l.id, parentId, socket: [sx, sy], grip: [gx, gy] }),
+      )
+    }
+    case 'detachLayer':
+      return l?.attachment && apply('layer.detach', { layerId: l.id })
+    case 'frameLayerOrder': {
+      if (!l || a.layers.length < 2) return
+      const index = s.frame
+      const arm = a.layers.find((part) => part.id === l.attachment?.parentId)
+      return dialog(
+        'Frame layer order',
+        'layers',
+        info(l.name + ' · ' + t('Frame') + ' ' + (index + 1)) +
+          opts('referenceId', 'Reference layer', a.layers.filter((part) => part !== l).map(({ id, name }) => [id, name]), arm?.id) +
+          opts('position', 'Draw selected layer', [
+            ['behind', 'Behind reference'],
+            ['front', 'In front of reference'],
+            ['reset', 'Restore default stack for this frame'],
+          ]) +
+          info('This change applies only to the current frame.'),
+        'Save',
+        (args) => apply('timeline.layer_order', { layerId: l.id, index, ...args }),
+      )
+    }
     case 'bindJoint': {
       const choices = a.layers
         .map(
@@ -1252,6 +1360,36 @@ export async function panelAction(key, v, el) {
             to: f.to - 1,
             opacity: f.opacity / 100,
           }),
+      )
+    }
+    case 'clipSettings': {
+      const tag = a.frames[s.frame].tag
+      if (!tag) return
+      const clip = clipSettings(a, tag)
+      const timelineOrder = clipFrameIndices(a, tag).map((index) => index + 1).join(', ')
+      return dialog(
+        'Clip settings',
+        'list-video',
+        info(optionLabel(tag)) +
+          split(
+            opts('direction', 'Facing', [['none', 'Unspecified'], 'up', 'down', 'left', 'right'], clip?.direction ?? 'none'),
+            opts('playback', 'Playback', [['loop', 'Loop'], ['once', 'One-shot']], clip?.loop === false ? 'once' : 'loop'),
+          ) +
+          field('order', 'Frame order', clip?.order?.map((index) => index + 1).join(', ') ?? '', 'text',
+            `placeholder="${esc(timelineOrder)}" maxlength="1440"`) +
+          info('Enter timeline frame numbers separated by commas. Include every frame of this clip. Repeat numbers to reuse frames, or leave blank to follow the timeline.'),
+        'Save',
+        ({ direction, playback, order }) => {
+          const sequence = order.trim()
+          if (sequence && !/^\d+(?:\s*,\s*\d+)*$/.test(sequence))
+            throw Error(t('Use comma-separated frame numbers'))
+          return apply('timeline.clip', {
+            tag,
+            direction,
+            loop: playback === 'loop',
+            ...(sequence ? { order: sequence.split(',').map((number) => Number(number) - 1) } : {}),
+          })
+        },
       )
     }
     case 'time': {

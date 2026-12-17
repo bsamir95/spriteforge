@@ -69,6 +69,7 @@ const tags = [...new Set(data.frames.map(f=>f.tag).filter(Boolean))]
 select.add(new Option(all,''))
 for (const tag of tags) select.add(new Option(tag, tag))
 let clip = data.frames, index = 0, timer, playing = true
+let loop = true
 function draw(){
   const frame = clip[index]
   ctx.clearRect(0,0,canvas.width,canvas.height)
@@ -87,18 +88,26 @@ function tick(){
   clearTimeout(timer)
   play.textContent = playing ? pause : start
   draw()
-  if(playing && clip.length>1) timer = setTimeout(()=>{
-    index = (index+1)%clip.length
+  if(playing && (clip.length>1 || !loop)) timer = setTimeout(()=>{
+    if(!loop && index===clip.length-1) playing = false
+    else index = (index+1)%clip.length
     tick()
   }, clip[index].duration)
 }
 select.onchange = () => {
-  clip = data.frames.filter(f=>!select.value || f.tag===select.value)
+  const tag = select.value || (tags.length===1 && data.frames.every(f=>f.tag===tags[0]) ? tags[0] : '')
+  const settings = data.clips?.find(c=>c.tag===tag)
+  clip = settings?.order ? settings.order.map(i=>data.frames[i]) : data.frames.filter(f=>!tag || f.tag===tag)
+  loop = settings?.loop ?? true
   index = 0
   seek.max = clip.length-1
   tick()
 }
-play.onclick = () => { playing = !playing; tick() }
+play.onclick = () => {
+  playing = !playing
+  if(playing && !loop && index===clip.length-1) index = 0
+  tick()
+}
 seek.oninput = () => { playing = false; index = Number(seek.value); tick() }
 image.onload = select.onchange
 image.src = 'data:image/png;base64,${texture.toString('base64')}'

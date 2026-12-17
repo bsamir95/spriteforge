@@ -7,6 +7,8 @@ import { createHash, randomUUID } from 'node:crypto'
 import { deflateRawSync, inflateRawSync } from 'node:zlib'
 import { bitmap, blit, check, map, get } from './raster.js'
 import { newProject, sample, library } from './content.js'
+import { framePlacements } from './layer-placement.js'
+import { skeletonToLocal } from './skeleton.js'
 
 export const uid = () => randomUUID().slice(0, 12)
 export const now = () => new Date().toISOString()
@@ -32,7 +34,7 @@ export function editable(a, layer) {
 }
 export const frame = () => ({ duration: 125, tag: 'Idle', overrides: {} })
 export function visualKey(a) {
-  return digest(JSON.stringify([a.width, a.height, a.layers, a.frames, a.selection, a.rigs])).slice(0, 24)
+  return digest(JSON.stringify([a.width, a.height, a.layers, a.frames, a.selection, a.rigs, a.skeleton])).slice(0, 24)
 }
 export function describe(a) {
   const { selection, ...meta } = a
@@ -203,35 +205,41 @@ export class Store {
     }
     return b
   }
+  placedLayer(a, { layer, over, x, y, rig, bone, degrees }) {
+    const image = this.layerPixels(a, layer, over)
+    if (bone) {
+      const source = map(bitmap(a.width, a.height), (_, u, v) => {
+        const [px, py] = skeletonToLocal(bone, u, v)
+        return get(image, Math.round(px - x), Math.round(py - y))
+      })
+      return { image: source, x: 0, y: 0 }
+    }
+    if (!degrees) return { image, x, y }
+    const [px, py] = rig.pivot
+    const angle = (degrees * Math.PI) / 180
+    const c = Math.cos(angle), s = Math.sin(angle)
+    const placed = blit(bitmap(a.width, a.height), image, x, y)
+    return {
+      image: map(placed, (_, u, v) =>
+        get(
+          placed,
+          Math.round(px + (u - px) * c + (v - py) * s),
+          Math.round(py - (u - px) * s + (v - py) * c),
+        ),
+      ),
+      x: 0,
+      y: 0,
+    }
+  }
   render(a, index = 0, layerId) {
     let f = a.frames[index]
     check(f, 'Invalid frame index')
     let image = bitmap(a.width, a.height)
-    for (let l of layerId ? [findLayer(a, layerId)] : a.layers) {
-      if (!layerId && !l.visible) continue
-      let over = f.overrides[l.id] || {}
-      let b = this.layerPixels(a, l, over)
-      let x = l.x + (over.x || 0),
-        y = l.y + (over.y || 0)
-      const rig = a.rigs?.find((r) => r.layers.includes(l.id))
-      const degrees = rig ? f.rigAngles?.[rig.id] || 0 : 0
-      if (degrees) {
-        const [px, py] = rig.pivot,
-          t = (degrees * Math.PI) / 180
-        const c = Math.cos(t),
-          s = Math.sin(t)
-        const placed = blit(bitmap(a.width, a.height), b, x, y)
-        b = map(placed, (_, u, v) =>
-          get(
-            placed,
-            Math.round(px + (u - px) * c + (v - py) * s),
-            Math.round(py - (u - px) * s + (v - py) * c),
-          ),
-        )
-        x = 0
-        y = 0
-      }
-      blit(image, b, x, y, layerId ? 1 : l.opacity * (over.opacity ?? 1), layerId ? 'normal' : l.blend)
+    for (const part of framePlacements(a, f, layerId ? findLayer(a, layerId) : null)) {
+      const { layer, over } = part
+      if (!layerId && !layer.visible) continue
+      const { image: pixels, x, y } = this.placedLayer(a, part)
+      blit(image, pixels, x, y, layerId ? 1 : layer.opacity * (over.opacity ?? 1), layerId ? 'normal' : layer.blend)
     }
     return image
   }
