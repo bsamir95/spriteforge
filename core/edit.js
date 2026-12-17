@@ -335,6 +335,10 @@ edit('layer.delete', 'Remove one unlocked layer and its track.', layerKey, {}, (
   check(a.layers.length > 1, 'Keep at least one layer')
   a.layers.splice(a.layers.indexOf(l), 1)
   a.frames.forEach((f) => delete f.overrides[l.id])
+  for (const rig of a.rigs || []) rig.layers = rig.layers.filter((key) => key !== l.id)
+  const empty = (a.rigs || []).filter((r) => !r.layers.length).map((r) => r.id)
+  a.rigs = (a.rigs || []).filter((r) => r.layers.length)
+  for (const f of a.frames) for (const key of empty) if (f.rigAngles) delete f.rigAngles[key]
 })
 edit(
   'layer.mask',
@@ -520,6 +524,10 @@ edit(
   { width: size, height: size },
   { width: 96, height: 72 },
   ({ store }, o, a) => {
+    check(
+      !a.rigs?.length || o.width * a.height === o.height * a.width,
+      'Jointed assets require proportional resizing',
+    )
     let scale = (b) => resize(b, o.width, o.height)
     transform(store, a, scale)
     for (let l of a.layers) {
@@ -531,6 +539,11 @@ edit(
         }
     }
     if (a.selection) a.selection = store.put(scale(store.pixels(a, a.selection)))
+    for (const rig of a.rigs || [])
+      rig.pivot = [
+        Math.round((rig.pivot[0] * o.width) / a.width),
+        Math.round((rig.pivot[1] * o.height) / a.height),
+      ]
     a.width = o.width
     a.height = o.height
   },

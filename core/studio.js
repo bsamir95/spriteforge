@@ -331,7 +331,7 @@ register(
     const raster = (b) =>
       `<image width="${width}" height="${height}" href="data:image/png;base64,${png(b).toString('base64')}"/>`
     let content = ''
-    if (a.layers.some((l) => l.visible && l.blend !== 'normal')) {
+    if (a.rigs?.length || a.layers.some((l) => l.visible && l.blend !== 'normal')) {
       content = raster(store.render(a, o.frame))
       layers.push({ name: 'Composite', type: 'png' })
     } else

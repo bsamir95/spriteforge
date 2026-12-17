@@ -24,6 +24,8 @@ In Character Creator, choose the outfit and hair colors, short or long hair, and
 
 For a swing, select **Animation → Timeline tools → Rotate layers together**, choose the arm and equipment layers, and enter their shared pivot, source frame, frame range and angles. The tool writes editable raster cels into those frames and clips pixels outside the canvas. It does not create a persistent skeletal constraint. Undo restores the previous frames.
 
+For a persistent shared joint, use **Animation → Timeline tools → Bind layers to joint** and select the arm, hand and weapon with a shared pivot. **Pose joint** stores angles in the timeline, so later edits to the underlying layers follow those angles. This is one rigid rotation joint, not a full bone hierarchy or inverse kinematics. The project file keeps joints and sprite-sheet exports render them. Parts-atlas export currently requires removing joints first. When painting a rotated pose, account for the unrotated layer coordinates.
+
 To separate part of a drawing, select an area on the canvas, select its raster layer and click the scissors in the Layers panel. **Separate selected pixels** moves the selected pixels into a new layer across the timeline. It uses the selection's position in each frame and applies a 50% threshold to soft selections. Vector layers and layers with masks must first be converted or handled separately.
 
 | Idle | Walk | Run |

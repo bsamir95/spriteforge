@@ -5,7 +5,7 @@ import { homedir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import { createHash, randomUUID } from 'node:crypto'
 import { deflateRawSync, inflateRawSync } from 'node:zlib'
-import { bitmap, blit, check } from './raster.js'
+import { bitmap, blit, check, map, get } from './raster.js'
 import { newProject, sample, library } from './content.js'
 
 export const uid = () => randomUUID().slice(0, 12)
@@ -32,7 +32,7 @@ export function editable(a, layer) {
 }
 export const frame = () => ({ duration: 125, tag: 'Idle', overrides: {} })
 export function visualKey(a) {
-  return digest(JSON.stringify([a.width, a.height, a.layers, a.frames, a.selection])).slice(0, 24)
+  return digest(JSON.stringify([a.width, a.height, a.layers, a.frames, a.selection, a.rigs])).slice(0, 24)
 }
 export function describe(a) {
   const { selection, ...meta } = a
@@ -210,15 +210,28 @@ export class Store {
     for (let l of layerId ? [findLayer(a, layerId)] : a.layers) {
       if (!layerId && !l.visible) continue
       let over = f.overrides[l.id] || {}
-      const b = this.layerPixels(a, l, over)
-      blit(
-        image,
-        b,
-        l.x + (over.x || 0),
-        l.y + (over.y || 0),
-        layerId ? 1 : l.opacity * (over.opacity ?? 1),
-        layerId ? 'normal' : l.blend,
-      )
+      let b = this.layerPixels(a, l, over)
+      let x = l.x + (over.x || 0),
+        y = l.y + (over.y || 0)
+      const rig = a.rigs?.find((r) => r.layers.includes(l.id))
+      const degrees = rig ? f.rigAngles?.[rig.id] || 0 : 0
+      if (degrees) {
+        const [px, py] = rig.pivot,
+          t = (degrees * Math.PI) / 180
+        const c = Math.cos(t),
+          s = Math.sin(t)
+        const placed = blit(bitmap(a.width, a.height), b, x, y)
+        b = map(placed, (_, u, v) =>
+          get(
+            placed,
+            Math.round(px + (u - px) * c + (v - py) * s),
+            Math.round(py - (u - px) * s + (v - py) * c),
+          ),
+        )
+        x = 0
+        y = 0
+      }
+      blit(image, b, x, y, layerId ? 1 : l.opacity * (over.opacity ?? 1), layerId ? 'normal' : l.blend)
     }
     return image
   }

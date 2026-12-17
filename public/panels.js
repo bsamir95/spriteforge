@@ -1060,11 +1060,87 @@ export async function panelAction(key, v, el) {
       return menu(el, [
         ['range', 'between-horizontal-start', 'Frame range & FPS'],
         ['rotateGroup', 'rotate-cw', 'Rotate layers together'],
+        ['bindJoint', 'link', 'Bind layers to joint'],
+        ...(a.rigs?.length
+          ? [
+              ['poseJoint', 'move', 'Pose joint'],
+              ['unbindJoint', 'unlink', 'Remove joint'],
+            ]
+          : []),
         ['insertFrame', 'plus', 'Insert base frame'],
         ['copyCel', 'copy', 'Copy previous cel'],
         ['clearCel', 'eraser', 'Blank cel'],
         ['resetCel', 'refresh-ccw', 'Restore base cel'],
       ])
+    case 'bindJoint': {
+      const choices = a.layers
+        .map(
+          (part) =>
+            '<label class="toggle"><input type="checkbox" name="jointPart" value="' +
+            esc(part.id) +
+            '" ' +
+            (part.id === s.layer ? 'checked' : '') +
+            '>' +
+            esc(part.name) +
+            '</label>',
+        )
+        .join('')
+      return dialog(
+        'Bind layers to joint',
+        'link',
+        info('Choose the arm, hand and weapon. They will rotate together around the same pivot.') +
+          field('name', 'Joint name', 'Weapon arm') +
+          '<div class="layerlist">' +
+          choices +
+          '</div>' +
+          split(
+            num('pivotX', 'Pivot X', Math.floor(a.width / 2), 0, a.width - 1),
+            num('pivotY', 'Pivot Y', Math.floor(a.height / 2), 0, a.height - 1),
+          ),
+        'Bind layers',
+        (f) =>
+          apply('rig.bind', {
+            name: f.name,
+            layerIds: [...document.querySelectorAll('dialog input[name=jointPart]:checked')].map(
+              (el) => el.value,
+            ),
+            pivot: [f.pivotX, f.pivotY],
+          }),
+      )
+    }
+    case 'poseJoint':
+      return dialog(
+        'Pose joint',
+        'move',
+        opts(
+          'rigId',
+          'Joint',
+          a.rigs.map((r) => [r.id, r.name]),
+        ) +
+          split(
+            num('start', 'First frame', s.frame + 1, 1, a.frames.length),
+            num('end', 'Last frame', s.frame + 1, 1, a.frames.length),
+          ) +
+          split(
+            num('startAngle', 'Start angle °', 0, -360, 360),
+            num('endAngle', 'End angle °', 30, -360, 360),
+            opts('ease', 'Interpolation', ['linear', 'smooth']),
+          ),
+        'Apply pose',
+        (f) => apply('rig.pose', { ...f, start: f.start - 1, end: f.end - 1 }),
+      )
+    case 'unbindJoint':
+      return dialog(
+        'Remove joint',
+        'unlink',
+        opts(
+          'rigId',
+          'Joint',
+          a.rigs.map((r) => [r.id, r.name]),
+        ) + info('Removing a joint resets its rotation in every frame.'),
+        'Remove joint',
+        (f) => apply('rig.unbind', f),
+      )
     case 'rotateGroup': {
       const options = a.layers
         .map(

@@ -35,6 +35,7 @@ edit(
     const layers = o.layerIds.map((key) => {
       const layer = findLayer(a, key)
       editable(a, layer)
+      check(!(a.rigs || []).some((r) => r.layers.includes(key)), 'Remove the joint before baking a rotation')
       check(!layer.mask, 'Remove layer masks before rotating this group')
       return { layer, source: store.render(a, o.sourceFrame, key) }
     })
@@ -67,12 +68,64 @@ edit(
 )
 register('brush.list', 'List shared brush presets for draw.stroke.', {}, {}, () => ({ presets }), 'read')
 edit(
+  'rig.bind',
+  'Bind layers to a persistent shared rotation joint. Each layer can belong to one joint.',
+  { name: label, layerIds: z.array(id).min(1).max(32), pivot: point },
+  { name: 'Sword arm', layerIds: ['arm', 'sword'], pivot: [32, 32] },
+  (_, o, a) => {
+    check(new Set(o.layerIds).size === o.layerIds.length, 'Duplicate layer')
+    for (const key of o.layerIds) {
+      editable(a, findLayer(a, key))
+      check(!(a.rigs || []).some((r) => r.layers.includes(key)), 'Layer already belongs to a joint')
+    }
+    const rig = { id: uid(), name: o.name, layers: o.layerIds, pivot: o.pivot }
+    ;(a.rigs ??= []).push(rig)
+    return { rig }
+  },
+)
+edit(
+  'rig.pose',
+  'Set a persistent joint angle for one frame or interpolate over a range.',
+  {
+    rigId: id,
+    start: frameIndex,
+    end: frameIndex,
+    startAngle: z.number().min(-360).max(360),
+    endAngle: z.number().min(-360).max(360),
+    ease: z.enum(['linear', 'smooth']).default('linear'),
+  },
+  { rigId: 'joint', start: 0, end: 3, startAngle: 0, endAngle: 45 },
+  (_, o, a) => {
+    const rig = a.rigs?.find((r) => r.id === o.rigId)
+    check(rig && o.start <= o.end && a.frames[o.end], 'Invalid joint or frame range')
+    for (const key of rig.layers) editable(a, findLayer(a, key))
+    for (let i = o.start; i <= o.end; i++) {
+      let t = o.start === o.end ? 1 : (i - o.start) / (o.end - o.start)
+      if (o.ease === 'smooth') t = t * t * (3 - 2 * t)
+      ;(a.frames[i].rigAngles ??= {})[rig.id] = o.startAngle + (o.endAngle - o.startAngle) * t
+    }
+    return { changedLayers: rig.layers }
+  },
+)
+edit('rig.unbind', 'Remove a joint and its frame angles.', { rigId: id }, { rigId: 'joint' }, (_, o, a) => {
+  const rig = a.rigs?.find((r) => r.id === o.rigId)
+  check(rig, 'Joint not found')
+  for (const key of rig.layers) editable(a, findLayer(a, key))
+  a.rigs = a.rigs.filter((r) => r.id !== o.rigId)
+  for (const f of a.frames) if (f.rigAngles) delete f.rigAngles[o.rigId]
+  return { changedLayers: rig.layers }
+})
+edit(
   'layer.split_selection',
   'Move the selected pixels from one raster layer into a new editable layer across every frame.',
   { layerId: id.optional(), name: label.default('Separated part') },
   { name: 'Arm' },
   ({ store }, o, a, l) => {
     check(a.selection, 'Create a selection first')
+    check(
+      !(a.rigs || []).some((r) => r.layers.includes(l.id)),
+      'Remove the joint before separating this layer',
+    )
     check(!l.mask && !l.vector, 'Split requires a raster layer without a mask')
     check(a.width * a.height * a.frames.length <= 48000000, 'Split exceeds work limit')
     const selection = store.pixels(a, a.selection)

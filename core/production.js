@@ -279,7 +279,8 @@ register(
     if (o.format === 'clips') {
       const tags = [...new Set(a.frames.map((f) => f.tag).filter(Boolean))]
       check(tags.length, 'No named animation clips')
-      const files = {}, index = []
+      const files = {},
+        index = []
       tags.forEach((tag, i) => {
         const name = String(i + 1).padStart(3, '0')
         const { image, metadata } = pack(collect(c, [a.id], o.scale, tag), o)
@@ -290,11 +291,20 @@ register(
       files['clips.json'] = jsonFile({ asset: a.name, clips: index })
       return payload(zip(files), 'application/zip', a.id + '-clips.zip', { clips: index })
     }
-    if (o.format === 'parts') return partsAtlas(c.store, a, o.scale)
+    if (o.format === 'parts') {
+      check(!a.rigs?.length, 'Parts atlas does not yet support joints. Export a sprite sheet instead.')
+      return partsAtlas(c.store, a, o.scale)
+    }
     let items = collect(c, [a.id], o.scale, o.tag)
     if (o.format === 'apng') return payload(apng(items, o.scale), 'image/apng', a.id + '.apng')
     if (o.format === 'gif') return payload(gif(items, o.scale), 'image/gif', a.id + '.gif')
-    let files = { 'metadata.json': jsonFile({ ...describe(a), frames: items.map(({frame}) => ({...describe(a).frames[frame], index: frame})), exportScale: o.scale }) }
+    let files = {
+      'metadata.json': jsonFile({
+        ...describe(a),
+        frames: items.map(({ frame }) => ({ ...describe(a).frames[frame], index: frame })),
+        exportScale: o.scale,
+      }),
+    }
     for (let { frame, image: b } of items)
       files[frame + '.png'] = png(resize(b, b.w * o.scale, b.h * o.scale))
     return payload(zip(files), 'application/zip', a.id + '.zip')

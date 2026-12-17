@@ -1,5 +1,14 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Bind layers to joint": ["Qatları oynağa bağla", "Привязать слои к суставу"],
+  "Choose the arm, hand and weapon. They will rotate together around the same pivot.": ["Qolu, əli və silahı seçin. Onlar eyni nöqtə ətrafında birlikdə dönəcək.", "Выберите руку, кисть и оружие. Они будут вращаться вокруг общей точки."],
+  "Joint name": ["Oynağın adı", "Название сустава"],
+  "Bind layers": ["Qatları bağla", "Связать слои"],
+  "Pose joint": ["Oynağı hərəkət etdir", "Задать позу сустава"],
+  "Remove joint": ["Oynağı sil", "Удалить сустав"],
+  "Joint": ["Oynaq", "Сустав"],
+  "Apply pose": ["Pozanı tətbiq et", "Применить позу"],
+  "Removing a joint resets its rotation in every frame.": ["Oynaq silinəndə bütün kadrlarda dönmə sıfırlanır.", "При удалении сустава вращение сбрасывается во всех кадрах."],
   "Separate selected pixels": ["Seçilmiş pikselləri ayır", "Отделить выбранные пиксели"],
   "Select an area on the canvas first. Selected pixels move to a new layer across all frames.": ["Əvvəlcə kətanda sahə seçin. Seçilmiş piksellər bütün kadrlarda yeni qata köçürülür.", "Сначала выделите область на холсте. Выбранные пиксели будут перенесены на новый слой во всех кадрах."],
   "New layer name": ["Yeni qatın adı", "Имя нового слоя"],

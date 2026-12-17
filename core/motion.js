@@ -233,6 +233,10 @@ edit(
     let index = a.layers.indexOf(l)
     check(index > 0, 'Select a layer above the bottom layer')
     const lower = a.layers[index - 1]
+    check(
+      !(a.rigs || []).some((r) => r.layers.includes(l.id) || r.layers.includes(lower.id)),
+      'Remove joints before merging layers',
+    )
     editable(a, lower)
     check(
       l.visible && lower.visible && lower.blend === 'normal' && l.blend === 'normal',
