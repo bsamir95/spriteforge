@@ -23,7 +23,7 @@ function validate({ store, p }, a) {
   for (let i = 0; i < a.frames.length; i++) {
     let b = store.render(a, i),
       box = bounds(b),
-      hash = digest(b.data)
+      hash = a.frames[i].tag + '/' + digest(b.data)
     if (!box) errors.push('Empty frame ' + (i + 1))
     if (seen.has(hash)) warnings.push('Duplicate frame ' + (i + 1))
     seen.add(hash)

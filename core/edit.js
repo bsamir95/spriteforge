@@ -577,7 +577,9 @@ edit(
       for (const bone of a.skeleton.bones) bone.offset = scalePair(bone.offset)
       for (const binding of a.skeleton.bindings) binding.pivot = scalePair(binding.pivot)
       for (const frame of a.frames) {
-        for (const key of Object.keys(frame.ikTargets ?? {})) frame.ikTargets[key] = scalePair(frame.ikTargets[key])
+        for (const [key, target] of Object.entries(frame.ikTargets ?? {})) {
+          frame.ikTargets[key] = Array.isArray(target) ? scalePair(target) : { ...target, offset: scalePair(target.offset) }
+        }
         for (const pose of Object.values(frame.bonePose ?? {})) {
           if (pose.x !== undefined) pose.x *= factor
           if (pose.y !== undefined) pose.y *= factor

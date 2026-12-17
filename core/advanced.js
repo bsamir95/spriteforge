@@ -1,9 +1,9 @@
-import { register, edit, id, label, z, int, coord, point, rgb, frameIndex, attachmentFields } from './registry.js'
+import { register, edit, id, label, z, int, coord, point, rgb, frameIndex, attachmentFields, ikTarget } from './registry.js'
 import { bitmap, map, get, set, check, hex, inPolygon, bounds, blit, clamp } from './raster.js'
 import { findLayer, editable, uid } from './store.js'
 import { updateClipOrders } from './clip-edit.js'
 import { framePlacements, orderedLayers, validateAttachments } from './layer-placement.js'
-import { skeletonToLocal } from './skeleton.js'
+import { orderedIkChains, skeletonToLocal } from './skeleton.js'
 
 export const presets = [
   { name: 'Pixel', size: 1, round: false, pattern: 'solid', spacing: 1, hardness: 1 },
@@ -140,14 +140,17 @@ edit(
 )
 edit(
   'skeleton.target',
-  'Pin a hand or foot chain to a point in canvas space for one frame. Omit target to restore FK.',
-  { index: frameIndex, chainId: id, target: point.optional() },
+  'Pin a hand or foot to a canvas point or a local point on another bone. Omit target to restore FK.',
+  { index: frameIndex, chainId: id, target: ikTarget.optional() },
   { index: 0, chainId: 'near-hand', target: [22, 19] },
   (_, { index, chainId, target }, asset) => {
     const frame = asset.frames[index]
     check(frame && asset.skeleton?.chains.some((chain) => chain.id === chainId), 'Invalid IK chain or frame')
-    if (target) (frame.ikTargets ??= {})[chainId] = target
-    else if (frame.ikTargets) delete frame.ikTargets[chainId]
+    const targets = { ...frame.ikTargets }
+    if (target) targets[chainId] = target
+    else delete targets[chainId]
+    orderedIkChains(asset.skeleton, targets)
+    frame.ikTargets = targets
   },
 )
 edit(

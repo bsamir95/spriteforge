@@ -283,7 +283,7 @@ function profilePose(motion, frame, dy, hairstyle, withWater, { part, stamp, lim
 export function buildTraveler(project, store, options) {
   const inks = palette(options, project.style)
   const { scale, motion, facing } = options
-  if (motion === 'rig-study') {
+  if (['rig-study', 'tool-study', 'farm-study'].includes(motion)) {
     const rest = drawing(inks)
     profilePose('still', 0, 0, options.hairstyle, true, rest)
     return buildTravelerSkeleton(project, store, options, rest.parts, () => drawing(inks), canUpright, canTipped)

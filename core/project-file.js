@@ -1,9 +1,10 @@
 import { inflateRawSync } from 'node:zlib'
-import { register, z, id, label, size, clipFields, attachmentFields } from './registry.js'
+import { register, z, id, label, size, clipFields, attachmentFields, ikTarget } from './registry.js'
 import { uid, digest } from './store.js'
 import { check } from './raster.js'
 import { validateClips } from './clip-edit.js'
 import { validateAttachments } from './layer-placement.js'
+import { orderedIkChains } from './skeleton.js'
 
 const hash = z.string().regex(/^[a-f0-9]{64}$/)
 const offset = z.tuple([z.number(), z.number()])
@@ -35,7 +36,7 @@ const frame = z
     overrides: z.record(id, z.object({ pixels: hash.optional() }).passthrough()),
     layerOrder: z.array(id).max(256).optional(),
     bonePose: z.record(id, z.object({ x: z.number().optional(), y: z.number().optional(), degrees: z.number().optional() })).optional(),
-    ikTargets: z.record(id, offset).optional(),
+    ikTargets: z.record(id, ikTarget).optional(),
   })
   .passthrough()
 const asset = z
@@ -149,6 +150,7 @@ function validateSkeleton(asset, layerIds) {
   for (const frame of asset.frames) {
     check(Object.keys(frame.bonePose ?? {}).every((id) => parents.has(id)), 'Frame refers to a missing bone')
     check(Object.keys(frame.ikTargets ?? {}).every((id) => chainIds.has(id)), 'Frame refers to a missing IK chain')
+    orderedIkChains(asset.skeleton, frame.ikTargets)
   }
 }
 

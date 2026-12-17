@@ -1,5 +1,9 @@
 import { resize } from './raster.js'
 import { radians, solveSkeleton } from './skeleton.js'
+import { axeArt, axeGripOffset, toolClips } from './traveler-chop.js'
+import { createProfileHumanoid, profileLimbs } from './humanoid-rig.js'
+import { drawOrchardKeeper, keyOrchardSecondary, orchardSecondary } from './orchard-keeper.js'
+import { basketGripOffset, basketArt, carryClips, carryFeet, carryIdle, carryReady, pickup, putdown } from './farm-carry.js'
 
 const walkFeet = [[19, 27], [18, 27], [17, 27], [16, 27], [15, 27], [15, 25], [17, 24], [18, 25]]
 const walkHands = [[10, 21], [10, 22], [12, 23], [15, 23], [18, 22], [17, 22], [15, 23], [12, 22]]
@@ -15,32 +19,20 @@ const waterDrops = [
 
 export function buildTravelerSkeleton(project, store, options, art, draw, canUpright, canTipped) {
   const { scale } = options
+  const withCarry = options.motion === 'farm-study'
+  const withAxe = options.motion === 'tool-study' || withCarry
+  const orchard = options.character === 'orchard-keeper'
   const px = ([x, y]) => [x * scale, y * scale]
-  const bones = []
-  const add = (id, parentId, x, y) => bones.push({ id, ...(parentId ? { parentId } : {}), offset: px([x, y]) })
-  add('root', null, 16, 29)
-  add('hips', 'root', 0, -8)
-  add('torso', 'hips', 0, -3)
-  add('head', 'torso', 0, -5)
-  const chains = []
+  const { bones, chains, addBone } = createProfileHumanoid(scale)
   const sources = new Map(art.map(({ name, image }) => [name, image]))
-  const { parts, part, stamp, limb } = draw()
+  const drawing = draw()
+  const { parts, part, stamp, limb } = drawing
   const resting = new Map()
   function bind(name, boneId, x, y) {
     resting.set(name, { boneId, pivot: px([x, y]) })
   }
-  for (const [side, hip, shoulder] of [['Far', 17, 19], ['Near', 16, 13]]) {
+  for (const { side, hip, shoulder } of profileLimbs) {
     const id = side.toLowerCase()
-    add(id + '-thigh', 'hips', hip - 16, -1)
-    add(id + '-shin', id + '-thigh', 0, 4)
-    add(id + '-foot', id + '-shin', 0, 4)
-    add(id + '-upper-arm', 'torso', shoulder - 16, 0)
-    add(id + '-forearm', id + '-upper-arm', 0, 5)
-    add(id + '-hand', id + '-forearm', 0, 5)
-    chains.push(
-      { id: id + '-foot', upperId: id + '-thigh', lowerId: id + '-shin', endId: id + '-foot', bend: -1 },
-      { id: id + '-hand', upperId: id + '-upper-arm', lowerId: id + '-forearm', endId: id + '-hand', bend: 1 },
-    )
     const far = side === 'Far'
     const segments = [
       ['thigh', 'thigh', hip, 20, 4, far ? 'p' : 'v', 'v'],
@@ -59,6 +51,23 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
   for (const name of ['Backpack', 'Tunic', 'Scarf', 'Scarf tail']) bind(name, 'torso', 16, 18)
   for (const name of ['Hood', 'Feather', 'Face', 'Hair', 'Eyes']) bind(name, 'head', 16, 13)
   for (const name of ['Watering can', 'Water drops']) bind(name, 'near-hand', 16, 22)
+  if (orchard) {
+    drawOrchardKeeper(drawing, options.hairstyle === 'long')
+    for (const { layer, id, parent, offset, pivot } of orchardSecondary) {
+      addBone(id, parent, ...offset)
+      bind(layer, id, ...pivot)
+    }
+  }
+  if (withAxe) {
+    bind('Axe', 'near-hand', 16, 22)
+    part('Axe')
+    stamp('Axe cel', 11, 17, axeArt)
+  }
+  if (withCarry) {
+    bind('Basket', 'near-hand', 16, 22)
+    part('Basket')
+    stamp('Basket cel', 15, 20, basketArt)
+  }
   stamp('Can upright', 16, 21, canUpright)
   stamp('Can tipped', 16, 21, canTipped)
   for (const [index, drops] of waterDrops.entries()) {
@@ -67,9 +76,11 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
   }
   for (const { name, image } of parts) sources.set(name, image)
   const drawOrder = [
+    ...(orchard ? orchardSecondary.map(({ layer }) => layer) : []),
     'Scarf tail', 'Far thigh', 'Far shin', 'Far boot', 'Far upper sleeve', 'Far forearm', 'Far glove',
     'Near thigh', 'Near shin', 'Near boot', 'Backpack', 'Tunic', 'Hood', 'Feather', 'Face', 'Hair', 'Eyes',
-    'Near upper sleeve', 'Near forearm', 'Watering can', 'Near glove', 'Water drops', 'Scarf',
+    'Near upper sleeve', 'Near forearm', 'Watering can', ...(withAxe ? ['Axe'] : []), ...(withCarry ? ['Basket'] : []),
+    'Near glove', 'Water drops', 'Scarf',
   ]
   const scaled = new Map([...sources].map(([name, image]) => [name, resize(image, 32 * scale, 32 * scale)]))
   const asset = store.add(project, options.name, 'Characters', drawOrder.map((name) => ({
@@ -78,7 +89,12 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
     source: 'Character template',
     generator: options,
     anchor: [0.5, 29 / 32],
-    clips: [{ tag: 'walk', direction: 'right', loop: true }, { tag: 'water', direction: 'right', loop: false }],
+    clips: [
+      { tag: 'walk', direction: 'right', loop: true },
+      { tag: 'water', direction: 'right', loop: false },
+      ...(withAxe ? toolClips.map(({ tag }) => ({ tag, direction: 'right', loop: false })) : []),
+      ...(withCarry ? carryClips.map((clip) => ({ ...clip, direction: 'right' })) : []),
+    ],
   })
   for (const layer of asset.layers) {
     if (layer.name === 'Backpack') layer.visible = options.backpack
@@ -88,13 +104,17 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
   const bindings = asset.layers.map(({ id: layerId, name }) => ({ layerId, ...resting.get(name) }))
   const skeleton = { bones, chains, bindings }
   asset.skeleton = skeleton
-  function frame(tag, index, targets, body, wrist) {
-    const ikTargets = Object.fromEntries(Object.entries(targets).map(([id, point]) => [id, px(point)]))
-    const bonePose = { hips: { y: body * scale }, torso: { degrees: tag === 'walk' ? 3 : 0 } }
-    const pose = { tag, duration: tag === 'walk' ? 95 : waterTiming[index], overrides: {}, bonePose, ikTargets }
+  function frame(tag, duration, targets, body, wrist, torso = 0) {
+    const ikTargets = Object.fromEntries(Object.entries(targets).map(([id, point]) => [
+      id,
+      Array.isArray(point) ? px(point) : { ...point, offset: px(point.offset) },
+    ]))
+    const bonePose = { hips: { y: body * scale }, torso: { degrees: torso } }
+    const pose = { tag, duration, overrides: {}, bonePose, ikTargets }
     const joints = solveSkeleton(skeleton, pose)
     // Keep the boots level during contact and aim the dominant wrist independently of the forearm.
     for (const id of ['near-foot', 'far-foot', 'near-hand', 'far-hand']) {
+      if (ikTargets[id]?.align) continue
       const degrees = id === 'near-hand' ? wrist : 0
       bonePose[id] = { degrees: degrees - joints.get(id).angle / radians }
     }
@@ -102,9 +122,9 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
   }
   const walk = walkFeet.map((foot, index) => {
     const other = (index + 4) % 8
-    const pose = frame('walk', index, {
+    const pose = frame('walk', 95, {
       'near-foot': foot, 'far-foot': walkFeet[other], 'near-hand': walkHands[index], 'far-hand': walkHands[other],
-    }, walkRise[index], 0)
+    }, walkRise[index], 0, 3)
     if (index % 4 === 0) pose.event = index ? 'step_far' : 'step_near'
     return pose
   })
@@ -112,7 +132,7 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
   const drops = asset.layers.find((layer) => layer.name === 'Water drops').id
   const glove = asset.layers.find((layer) => layer.name === 'Near glove').id
   const water = waterHands.map((hand, index) => {
-    const pose = frame('water', index, {
+    const pose = frame('water', waterTiming[index], {
       'near-foot': [14, 27], 'far-foot': [19, 27], 'near-hand': hand, 'far-hand': [19, 22],
     }, index === 1 ? -0.65 : 0, waterWrist[index])
     const pouring = Boolean(waterDrops[index - 2])
@@ -126,5 +146,57 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
     return pose
   })
   asset.frames = [...walk, ...water]
+  function heldOrder(prop) {
+    const farGlove = asset.layers.find((layer) => layer.name === 'Far glove').id
+    const farForearm = asset.layers.find((layer) => layer.name === 'Far forearm').id
+    const order = asset.layers.map((layer) => layer.id).filter((id) => id !== farGlove && id !== farForearm)
+    order.splice(order.indexOf(prop), 1, farForearm, prop, farGlove)
+    return order
+  }
+  if (withAxe) {
+    const axe = asset.layers.find((layer) => layer.name === 'Axe').id
+    const drawAxe = heldOrder(axe)
+    const axePixels = store.put(scaled.get('Axe cel')), canPixels = store.put(scaled.get('Can upright'))
+    asset.frames.push(...toolClips.flatMap(({ tag, poses }) =>
+      poses.map(({ hand, support, angle, torso, hips = 0, item, event, ms }) => {
+        const pose = frame(tag, ms, {
+          'near-foot': [14, 27], 'far-foot': [19, 27], 'near-hand': hand,
+          'far-hand': support ?? { boneId: 'near-hand', offset: axeGripOffset, align: true },
+        }, hips, angle, torso)
+        const [layer, pixels] = item === 'axe' ? [axe, axePixels] : [can, canPixels]
+        pose.overrides[layer] = { pixels }
+        if (item === 'axe') pose.layerOrder = [...drawAxe]
+        if (event) pose.event = event
+        return pose
+      }),
+    ))
+  }
+  if (withCarry) {
+    const basket = asset.layers.find((layer) => layer.name === 'Basket').id
+    const order = heldOrder(basket)
+    const pixels = store.put(scaled.get('Basket cel'))
+    function carryFrame(tag, { hand, support, hips, torso, held, event, ms }, feet = carryFeet) {
+      const pose = frame(tag, ms, {
+        ...feet, 'near-hand': hand,
+        'far-hand': held ? { boneId: 'near-hand', offset: basketGripOffset, align: true } : support,
+      }, hips, 0, torso)
+      if (held) {
+        pose.overrides[basket] = { pixels }
+        pose.layerOrder = [...order]
+      }
+      if (event) pose.event = event
+      return pose
+    }
+    asset.frames.push(
+      ...pickup.map((pose) => carryFrame('pick-up', pose)),
+      ...carryIdle.map((pose) => carryFrame('carry-idle', pose)),
+      ...walkFeet.map((foot, index) => carryFrame('carry-walk', {
+        ...carryReady, hand: [20, 20 + walkRise[index]], hips: walkRise[index], ms: 95,
+        event: index === 0 ? 'step_near' : index === 4 ? 'step_far' : undefined,
+      }, { 'near-foot': foot, 'far-foot': walkFeet[(index + 4) % 8] })),
+      ...putdown.map((pose) => carryFrame('put-down', pose)),
+    )
+  }
+  if (orchard) keyOrchardSecondary(asset)
   return asset
 }

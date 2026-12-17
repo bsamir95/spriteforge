@@ -5,6 +5,36 @@ function rotate([x, y], angle) {
   return [x * cos - y * sin, x * sin + y * cos]
 }
 
+export function orderedIkChains(skeleton, targets = {}) {
+  const active = skeleton.chains.filter((chain) => Object.hasOwn(targets, chain.id))
+  const parents = new Map(skeleton.bones.map((bone) => [bone.id, bone.parentId]))
+  function within(id, root) {
+    for (let boneId = id; boneId; boneId = parents.get(boneId)) {
+      if (boneId === root) return true
+    }
+    return false
+  }
+  const visiting = new Set(), finished = new Set(), order = []
+  function visit(chain) {
+    if (finished.has(chain.id)) return
+    if (visiting.has(chain.id)) throw new Error('IK targets form a dependency cycle')
+    visiting.add(chain.id)
+    const target = targets[chain.id]
+    if (!Array.isArray(target) && !parents.has(target.boneId)) throw new Error('IK target refers to a missing bone')
+    for (const dependency of active) {
+      if (
+        within(target.boneId, dependency.upperId) ||
+        within(parents.get(chain.upperId), dependency.upperId)
+      ) visit(dependency)
+    }
+    visiting.delete(chain.id)
+    finished.add(chain.id)
+    order.push(chain)
+  }
+  for (const chain of active) visit(chain)
+  return order
+}
+
 export function solveSkeleton(skeleton, frame) {
   const byId = new Map(skeleton.bones.map((bone) => [bone.id, bone]))
   const poses = new Map(Object.entries(frame.bonePose ?? {}))
@@ -24,15 +54,16 @@ export function solveSkeleton(skeleton, frame) {
     joints.set(id, joint)
     return joint
   }
-  for (const chain of skeleton.chains) {
-    const target = frame.ikTargets?.[chain.id]
-    if (!target) continue
+  for (const chain of orderedIkChains(skeleton, frame.ikTargets)) {
+    const target = frame.ikTargets[chain.id]
+    const source = Array.isArray(target) ? null : world(target.boneId)
+    const [x, y] = source ? skeletonToWorld({ joint: source, pivot: [0, 0] }, ...target.offset) : target
     const upper = byId.get(chain.upperId), lower = byId.get(chain.lowerId), end = byId.get(chain.endId)
     const start = world(upper.id)
     const [ax, ay] = offset(lower), [bx, by] = offset(end)
     const a = Math.hypot(ax, ay), b = Math.hypot(bx, by)
     if (!a || !b) continue
-    const dx = target[0] - start.x, dy = target[1] - start.y
+    const dx = x - start.x, dy = y - start.y
     const axis = Math.hypot(dx, dy) ? Math.atan2(dy, dx) : start.angle + Math.atan2(ay, ax)
     const distance = Math.min(a + b, Math.max(Math.abs(a - b), Math.hypot(dx, dy), 1e-8))
     const cosine = (a * a + distance * distance - b * b) / (2 * a * distance)
@@ -42,7 +73,9 @@ export function solveSkeleton(skeleton, frame) {
     const upperAngle = first - Math.atan2(ay, ax)
     const parentAngle = upper.parentId ? world(upper.parentId).angle : 0
     rotations.set(upper.id, upperAngle - parentAngle)
-    rotations.set(lower.id, second - Math.atan2(by, bx) - upperAngle)
+    const lowerAngle = second - Math.atan2(by, bx)
+    rotations.set(lower.id, lowerAngle - upperAngle)
+    if (source && target.align) rotations.set(end.id, source.angle - lowerAngle)
     joints.clear()
   }
   for (const bone of skeleton.bones) world(bone.id)

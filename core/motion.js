@@ -35,9 +35,10 @@ const traveler = [
 ]
 register(
   'generator.create_character',
-  'Create an editable traveler in one or four directions. The right-facing rig study includes a 16-bone skeleton, walk and water.',
+  'Create an editable traveler in one or four directions, or build a right-facing rig study with Forest Traveler or Orchard Keeper artwork.',
   {
-    name: label.default('Forest traveler'),
+    name: label.optional(),
+    character: z.enum(['forest-traveler', 'orchard-keeper']).default('forest-traveler'),
     hood: rgb.default('#368782'),
     outfit: rgb.optional(),
     scarf: rgb.default('#c94736'),
@@ -47,14 +48,18 @@ register(
     backpack: z.boolean().default(true),
     feather: z.boolean().default(true),
     showScarf: z.boolean().default(true),
-    motion: z.enum(['idle', 'walk', 'run', 'still', 'set', 'water', 'farming', 'rig-study']).default('idle'),
+    motion: z.enum(['idle', 'walk', 'run', 'still', 'set', 'water', 'farming', 'rig-study', 'tool-study', 'farm-study']).default('idle'),
     facing: z.enum(['left', 'right', 'down', 'up', 'all']).default('right'),
     revision: int(1, 2).default(2),
     scale: int(1, 8).default(1),
   },
   { motion: 'walk' },
   ({ p, store }, o) => {
-    if (o.motion === 'rig-study') check(o.facing === 'right', 'The rig study faces right')
+    const skeletal = ['rig-study', 'tool-study', 'farm-study'].includes(o.motion)
+    if (skeletal)
+      check(o.revision === 2 && o.facing === 'right', 'The skeletal studies require a right-facing revision 2 traveler')
+    check(o.character !== 'orchard-keeper' || skeletal, 'Orchard Keeper is available in the skeletal studies')
+    o.name ??= o.character === 'orchard-keeper' ? 'Orchard Keeper' : 'Forest traveler'
     if (o.revision === 2) return result(buildTraveler(p, store, o))
     check(
       o.facing === 'right' && ['idle', 'walk', 'still'].includes(o.motion),

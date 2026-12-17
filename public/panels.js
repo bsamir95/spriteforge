@@ -43,6 +43,8 @@ const split = (...items) => `<div class="split">${items.join('')}</div>`
 const travelerDirections = [
   'right', 'left', ['down', 'Front (down)'], ['up', 'Back (up)'], ['all', 'All four directions'],
 ]
+const rigCharacters = [['forest-traveler', 'Forest Traveler'], ['orchard-keeper', 'Orchard Keeper']]
+const skeletalMotions = ['rig-study', 'tool-study', 'farm-study']
 const info = (text) => `<p class="muted">${esc(t(text))}</p>`
 const view = (id = s.id, head) =>
   `<img class="preview" src="${preview(id, 0, '', head ? { head } : {})}" alt="${esc(t('Preview'))}">`
@@ -238,11 +240,13 @@ async function generateDialog() {
         split(
           opts('motion', 'Motion', [
             ['set', 'All cycles'], ['farming', 'Farming set'], ['rig-study', 'Skeletal walk and water'],
+            ['tool-study', 'Skeletal tool study'], ['farm-study', 'Skeletal farming set'],
             'idle', 'walk', 'run', ['water', 'Watering'], 'still',
           ]),
           opts('facing', 'Facing', travelerDirections),
           num('scale', 'Scale', 1, 1, 8),
         ) +
+        opts('character', 'Rig character', rigCharacters, 'forest-traveler') +
         info('Choose a clip in the timeline to preview that action.') +
         split(
           field('hood', 'Hood', '#368782', 'color'),
@@ -287,11 +291,16 @@ async function generateDialog() {
     }[v]
     $('[name=seed]').parentElement.hidden = v === 'character'
     if (v === 'character') {
-      const motion = $('[name=motion]'), facing = $('[name=facing]')
-      motion.onchange = () => {
-        facing.disabled = motion.value === 'rig-study'
-        if (facing.disabled) facing.value = 'right'
+      const motion = $('[name=motion]'), facing = $('[name=facing]'), character = $('[name=character]')
+      const updateRigFields = () => {
+        const rigged = skeletalMotions.includes(motion.value)
+        facing.disabled = rigged
+        character.disabled = !rigged
+        character.parentElement.hidden = !rigged
+        if (rigged) facing.value = 'right'
       }
+      motion.onchange = updateRigFields
+      updateRigFields()
     }
     $('#params').style = 'display:grid;gap:13px'
   }
@@ -500,7 +509,8 @@ export async function panelAction(key, v, el) {
           'Creates a new character using the original generator settings. Hand-painted edits are not copied.',
         ) +
           field('name', 'Asset name', a.name + ' variant', 'text', 'required maxlength="96"') +
-          opts('facing', 'Facing', g.motion === 'rig-study' ? ['right'] : travelerDirections, g.facing || 'right') +
+          opts('facing', 'Facing', skeletalMotions.includes(g.motion) ? ['right'] : travelerDirections, g.facing || 'right') +
+          (a.skeleton ? opts('character', 'Rig character', rigCharacters, g.character || 'forest-traveler') : '') +
           split(
             field('hood', 'Hood', g.hood, 'color'),
             field('outfit', 'Outfit color', g.outfit || g.hood, 'color'),
@@ -1076,7 +1086,14 @@ export async function panelAction(key, v, el) {
     case 'timelineMenu':
       return menu(el, [
         ...(a.frames[s.frame].tag ? [['clipSettings', 'list-video', 'Clip settings']] : []),
+        ['addBone', 'bone', 'Add bone'],
+        ...(p.assets.some((candidate) => candidate.skeleton && candidate.id !== a.id && candidate.width === a.width && candidate.height === a.height)
+          ? [['reuseSkeleton', 'copy', 'Reuse skeleton']]
+          : []),
         ...(a.skeleton ? [
+          ['boneRest', 'bone', 'Edit rest offset'],
+          ['bindBone', 'link', 'Bind layer to bone'],
+          ['addIkChain', 'crosshair', 'Add IK chain'],
           ['bonePose', 'bone', 'Edit bone pose'],
           ['ikTarget', 'crosshair', 'Edit IK target'],
         ] : []),
@@ -1101,6 +1118,74 @@ export async function panelAction(key, v, el) {
         ['clearCel', 'eraser', 'Blank cel'],
         ['resetCel', 'refresh-ccw', 'Restore base cel'],
       ])
+    case 'addBone': {
+      const bones = a.skeleton?.bones ?? []
+      return dialog(
+        'Add bone', 'bone',
+        field('boneId', 'Bone ID', bones.length ? 'new-bone' : 'root', 'text', 'required maxlength="64"') +
+          (bones.length ? opts('parentId', 'Parent bone', bones.map(({ id }) => [id, id]), bones[0].id) : '') +
+          split(
+            num('x', 'Offset X', bones.length ? 0 : Math.floor(a.width / 2), -4096, 4096),
+            num('y', 'Offset Y', bones.length ? 0 : a.height - 1, -4096, 4096),
+          ),
+        'Add bone',
+        ({ x, y, ...values }) => apply('skeleton.add_bone', { ...values, offset: [x, y] }),
+      )
+    }
+    case 'boneRest': {
+      const bones = a.skeleton.bones
+      dialog(
+        'Edit rest offset', 'bone',
+        opts('boneId', 'Bone', bones.map(({ id }) => [id, id]), bones[0].id) +
+          split(num('x', 'Offset X', 0, -4096, 4096), num('y', 'Offset Y', 0, -4096, 4096)),
+        'Save',
+        ({ boneId, x, y }) => apply('skeleton.rest_pose', { boneId, offset: [x, y] }),
+      )
+      const form = $('dialog form')
+      const showRest = () => {
+        const [x, y] = bones.find(({ id }) => id === form.elements.boneId.value).offset
+        form.elements.x.value = Math.round(x)
+        form.elements.y.value = Math.round(y)
+      }
+      form.elements.boneId.onchange = showRest
+      showRest()
+      return
+    }
+    case 'bindBone': {
+      const current = a.skeleton.bindings.find(({ layerId }) => layerId === l.id)
+      const [x, y] = current?.pivot ?? [Math.floor(a.width / 2), Math.floor(a.height / 2)]
+      return dialog(
+        'Bind layer to bone', 'link',
+        info(l.name) + opts('boneId', 'Bone', [['', 'Unbound'], ...a.skeleton.bones.map(({ id }) => [id, id])], current?.boneId ?? '') +
+          split(num('x', 'Pivot X', Math.round(x), -4096, 4096), num('y', 'Pivot Y', Math.round(y), -4096, 4096)),
+        'Save',
+        ({ boneId, x, y }) => apply('skeleton.bind_layer', { layerId: l.id, ...(boneId ? { boneId, pivot: [x, y] } : {}) }),
+      )
+    }
+    case 'addIkChain': {
+      const bones = a.skeleton.bones.map(({ id }) => [id, id])
+      return dialog(
+        'Add IK chain', 'crosshair',
+        field('chainId', 'IK chain', 'new-chain', 'text', 'required') +
+          opts('upperId', 'Upper bone', bones) + opts('lowerId', 'Lower bone', bones) + opts('endId', 'End bone', bones) +
+          opts('bend', 'Bend direction', [['1', 'Positive'], ['-1', 'Negative']], '1'),
+        'Add IK chain',
+        ({ bend, ...values }) => apply('skeleton.add_chain', { ...values, bend: Number(bend) }),
+      )
+    }
+    case 'reuseSkeleton': {
+      const templates = p.assets
+        .filter((candidate) => candidate.skeleton && candidate.id !== a.id && candidate.width === a.width && candidate.height === a.height)
+        .map(({ id, name }) => [id, name])
+      return dialog(
+        'Reuse skeleton', 'copy',
+        opts('templateId', 'Rig template', templates) +
+          field('name', 'Asset name', a.name + ' rig', 'text', 'required maxlength="96"') +
+          info('Creates a separate asset with this artwork and the template poses. Layers with matching names are bound automatically.'),
+        'Create',
+        (values) => apply('skeleton.reuse', values, true),
+      )
+    }
     case 'bonePose': {
       const index = s.frame
       const bind = (name, label) => field(name, label, 0, 'number', 'min="-360" max="360" step="any" required')
@@ -1124,18 +1209,36 @@ export async function panelAction(key, v, el) {
       dialog(
         'Edit IK target', 'crosshair',
         opts('chainId', 'IK chain', a.skeleton.chains.map(({ id }) => [id, id])) +
-          split(num('x', 'Target X', 0, -4096, 4096), num('y', 'Target Y', 0, -4096, 4096)) +
+          opts('space', 'Target space', [['canvas', 'Canvas point'], ['bone', 'Follow bone']], 'canvas') +
+          '<div id="targetBoneSettings">' +
+          opts('boneId', 'Target bone', a.skeleton.bones.map(({ id }) => [id, id])) +
+          tick('align', 'Match target bone angle', false) + '</div>' +
+          split(
+            field('x', 'Target X', 0, 'number', 'step="any" required'),
+            field('y', 'Target Y', 0, 'number', 'step="any" required'),
+          ) +
           tick('enabled', 'Pin to target', true),
-        'Save', ({ chainId, x, y, enabled }) => apply('skeleton.target', { index, chainId, ...(enabled ? { target: [x, y] } : {}) }),
+        'Save', ({ chainId, x, y, enabled, space, boneId, align }) => {
+          const target = space === 'bone' ? { boneId, offset: [x, y], align } : [x, y]
+          return apply('skeleton.target', { index, chainId, ...(enabled ? { target } : {}) })
+        },
       )
       const form = $('dialog form')
+      const showBoneSettings = () => { $('#targetBoneSettings').hidden = form.elements.space.value !== 'bone' }
       const fillTarget = () => {
         const target = a.frames[index].ikTargets?.[form.elements.chainId.value]
-        form.elements.x.value = Math.round(target?.[0] ?? a.width / 2)
-        form.elements.y.value = Math.round(target?.[1] ?? a.height / 2)
+        const reference = target && !Array.isArray(target) ? target : null
+        const [x, y] = reference?.offset ?? target ?? [Math.round(a.width / 2), Math.round(a.height / 2)]
+        form.elements.space.value = reference ? 'bone' : 'canvas'
+        form.elements.boneId.value = reference?.boneId ?? a.skeleton.bones[0].id
+        form.elements.align.checked = reference?.align ?? false
+        form.elements.x.value = x
+        form.elements.y.value = y
         form.elements.enabled.checked = !!target
+        showBoneSettings()
       }
       form.elements.chainId.onchange = fillTarget
+      form.elements.space.onchange = showBoneSettings
       fillTarget()
       return
     }

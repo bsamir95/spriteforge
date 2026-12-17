@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { unzipSync } from 'fflate'
 import { Engine } from '../core/index.js'
 import { bitmap, blit, bounds, decode, region } from '../core/raster.js'
-import { solveSkeleton } from '../core/skeleton.js'
+import { solveSkeleton, skeletonToWorld } from '../core/skeleton.js'
 
 test('skeletal traveler keeps planted feet in world space and waters with the same rig', () => {
   const engine = new Engine(':memory:')
@@ -70,6 +70,198 @@ test('skeletal traveler keeps planted feet in world space and waters with the sa
 
     function render(frame, projectId) {
       return decode(Buffer.from(call('render.preview', { assetId, frame, projectId }).data, 'base64'))
+    }
+  } finally {
+    engine.store.db.close()
+  }
+})
+
+test('tool study keeps both grips on the axe through chop and changes tools cleanly', () => {
+  const engine = new Engine(':memory:')
+  const call = (tool, args = {}) => {
+    const result = engine.call(tool, args)
+    assert.ok(result.ok, result.error?.message)
+    return result.result
+  }
+  try {
+    const { assetId, asset } = call('generator.create_character', { motion: 'tool-study' })
+    assert.deepEqual(asset.clips.map(({ tag, loop }) => [tag, loop]), [
+      ['walk', true], ['water', false], ['equip-axe', false], ['chop', false], ['equip-can', false],
+    ])
+    const id = (name) => asset.layers.find((layer) => layer.name === name).id
+    const axeId = id('Axe'), canId = id('Watering can')
+    const binding = asset.skeleton.bindings.find(({ layerId }) => layerId === axeId)
+    assert.equal(binding.boneId, 'near-hand')
+    const range = (tag) => asset.frames.flatMap((frame, index) => frame.tag === tag ? [index] : [])
+    const render = (frame, layerId, projectId) =>
+      decode(Buffer.from(call('render.preview', { assetId, frame, layerId, projectId }).data, 'base64'))
+    const chop = range('chop')
+    assert.equal(chop.length, 8)
+    assert.deepEqual(chop.flatMap((index) => asset.frames[index].event ?? []), ['contact'])
+
+    function checkGrips(frame) {
+      const joints = solveSkeleton(asset.skeleton, frame)
+      const near = joints.get('near-hand'), far = joints.get('far-hand')
+      const target = frame.ikTargets['far-hand']
+      assert.equal(target.boneId, 'near-hand')
+      const [x, y] = skeletonToWorld({ joint: near, pivot: [0, 0] }, ...target.offset)
+      assert.ok(Math.hypot(far.x - x, far.y - y) < 1e-6)
+      assert.ok(Math.abs(1 - Math.cos(far.angle - near.angle)) < 1e-10)
+    }
+    for (const index of [...range('equip-axe'), ...chop, ...range('equip-can')]) {
+      const can = Boolean(bounds(render(index, canId)))
+      assert.notEqual(Boolean(bounds(render(index, axeId))), can)
+      if (!can) checkGrips(asset.frames[index])
+      const { x, y, w, h } = bounds(render(index))
+      assert.ok(x > 0 && y > 0 && x + w < 32 && y + h < 32, 'no cell-edge contact in frame ' + index)
+    }
+    assert.deepEqual(render(range('water').at(-1)), render(range('equip-axe')[0]))
+    assert.deepEqual(render(range('equip-axe').at(-1)), render(chop[0]))
+    assert.deepEqual(render(chop.at(-1)), render(range('equip-can')[0]))
+    assert.deepEqual(render(range('equip-can').at(-1)), render(range('water')[0]))
+
+    const sheet = unzipSync(Buffer.from(call('export.asset', { assetId, tag: 'chop', format: 'sheet', columns: 8 }).data, 'base64'))
+    const image = decode(Buffer.from(sheet['sheet.png']))
+    const meta = JSON.parse(Buffer.from(sheet['sheet.json']))
+    for (const { frame, rect } of meta.frames) assert.deepEqual(region(image, ...rect), render(frame))
+    const manifest = call('export.engine', { ids: [assetId], engine: 'godot' }).metadata
+    const exportedChop = manifest.clips.find(({ tag }) => tag === 'chop')
+    assert.equal(exportedChop.loop, false)
+    assert.deepEqual(exportedChop.frames.flatMap(({ event }) => event ?? []), ['contact'])
+
+    const key = chop[3]
+    const edited = call('skeleton.pose', { assetId, index: key, boneId: 'near-hand', degrees: -25 })
+    checkGrips(edited.asset.frames[key])
+    assert.equal(engine.call('skeleton.target', {
+      assetId, index: key, chainId: 'near-hand', target: { boneId: 'far-hand', offset: [0, 0] },
+    }).ok, false)
+    const file = call('project.export_file')
+    const copy = call('project.import_file', { data: file.data })
+    assert.deepEqual(render(key, undefined, copy.id), render(key))
+  } finally {
+    engine.store.db.close()
+  }
+})
+
+test('Orchard Keeper reuses the humanoid with independent braid and coat animation', () => {
+  const engine = new Engine(':memory:')
+  const call = (tool, args) => {
+    const result = engine.call(tool, args)
+    assert.ok(result.ok, result.error?.message)
+    return result.result
+  }
+  try {
+    const traveler = call('generator.create_character', { motion: 'tool-study' })
+    const keeper = call('generator.create_character', {
+      motion: 'tool-study', character: 'orchard-keeper', hairstyle: 'long',
+    })
+    assert.equal(keeper.asset.name, 'Orchard Keeper')
+    assert.equal(keeper.asset.skeleton.bones.length, 20)
+    assert.deepEqual(keeper.asset.skeleton.bones.slice(0, 16), traveler.asset.skeleton.bones)
+    assert.deepEqual(keeper.asset.skeleton.chains, traveler.asset.skeleton.chains)
+    assert.deepEqual(keeper.asset.clips, traveler.asset.clips)
+    const render = (assetId, frame, layerId) =>
+      decode(Buffer.from(call('render.preview', { assetId, frame, layerId }).data, 'base64'))
+    assert.notDeepEqual(render(traveler.assetId, 0), render(keeper.assetId, 0))
+    for (const name of ['Braid end', 'Coat hem']) {
+      const layer = keeper.asset.layers.find((l) => l.name === name)
+      assert.ok(bounds(render(keeper.assetId, 0, layer.id)))
+      assert.ok(new Set(Array.from({ length: 8 }, (_, i) => render(keeper.assetId, i, layer.id).data.toString('hex'))).size > 3)
+    }
+    for (const [index, frame] of keeper.asset.frames.entries()) {
+      const rest = traveler.asset.frames[index]
+      const joints = solveSkeleton(keeper.asset.skeleton, frame)
+      const oldJoints = solveSkeleton(traveler.asset.skeleton, rest)
+      for (const id of ['near-foot', 'far-foot', 'near-hand', 'far-hand']) assert.deepEqual(joints.get(id), oldJoints.get(id))
+      const box = bounds(render(keeper.assetId, index))
+      assert.ok(box.x > 0 && box.y > 0 && box.x + box.w < 32 && box.y + box.h < 32)
+    }
+    for (const [last, first] of [[13, 14], [17, 18], [25, 26], [29, 8]])
+      assert.deepEqual(render(keeper.assetId, last), render(keeper.assetId, first))
+  } finally {
+    engine.store.db.close()
+  }
+})
+
+test('custom artwork can reuse a template and author a skeleton from its own layers', () => {
+  const engine = new Engine(':memory:')
+  const call = (tool, args = {}) => {
+    const result = engine.call(tool, args)
+    assert.ok(result.ok, result.error?.message)
+    return result.result
+  }
+  try {
+    const donor = call('generator.create_character', { motion: 'tool-study' })
+    const { assetId, asset } = call('asset.create', { name: 'Custom Sprout', width: 32, height: 32 })
+    const torso = asset.layers[0].id
+    call('layer.update', { assetId, layerId: torso, patch: { name: 'Tunic' } })
+    call('draw.set_pixel', { assetId, layerId: torso, x: 16, y: 18, color: '#d0a060' })
+    const custom = call('skeleton.reuse', { assetId, templateId: donor.assetId })
+    assert.equal(custom.asset.frames.length, donor.asset.frames.length)
+    assert.deepEqual(custom.asset.clips, donor.asset.clips)
+    assert.deepEqual(custom.asset.skeleton.bindings, [
+      { layerId: custom.asset.layers[0].id, boneId: 'torso', pivot: [16, 18] },
+    ])
+    assert.ok(!call('asset.inspect', { assetId }).asset.skeleton)
+    const pose = decode(Buffer.from(call('render.preview', { assetId: custom.assetId, frame: 0 }).data, 'base64'))
+    assert.deepEqual(pose.data.subarray((18 * 32 + 16) * 4, (18 * 32 + 17) * 4), Buffer.from([208, 160, 96, 255]))
+
+    call('skeleton.add_bone', { assetId, boneId: 'root', offset: [16, 18] })
+    call('skeleton.add_bone', { assetId, boneId: 'joint', parentId: 'root', offset: [4, 0] })
+    call('skeleton.add_bone', { assetId, boneId: 'tip', parentId: 'joint', offset: [4, 0] })
+    call('skeleton.add_chain', { assetId, chainId: 'tip', upperId: 'root', lowerId: 'joint', endId: 'tip', bend: 1 })
+    call('skeleton.bind_layer', { assetId, layerId: torso, boneId: 'tip', pivot: [16, 18] })
+    const moved = call('skeleton.target', { assetId, index: 0, chainId: 'tip', target: [19, 20] })
+    const tip = solveSkeleton(moved.asset.skeleton, moved.asset.frames[0]).get('tip')
+    assert.ok(Math.hypot(tip.x - 19, tip.y - 20) < 1e-6)
+    const rest = call('skeleton.rest_pose', { assetId, boneId: 'joint', offset: [5, 0] })
+    assert.deepEqual(rest.asset.skeleton.bones[1].offset, [5, 0])
+    assert.equal(engine.call('skeleton.rest_pose', { assetId, boneId: 'joint', offset: [0, 0] }).ok, false)
+    const copied = call('project.import_file', { data: call('project.export_file').data })
+    const portable = call('asset.inspect', { assetId: custom.assetId, projectId: copied.id })
+    assert.deepEqual(portable.asset.skeleton, custom.asset.skeleton)
+  } finally {
+    engine.store.db.close()
+  }
+})
+
+test('farming study hands off a basket without slipping or changing poses across clips', () => {
+  const engine = new Engine(':memory:')
+  const call = (tool, args) => {
+    const result = engine.call(tool, args)
+    assert.ok(result.ok, result.error?.message)
+    return result.result
+  }
+  try {
+    for (const character of ['forest-traveler', 'orchard-keeper']) {
+      const { assetId, asset } = call('generator.create_character', { character, motion: 'farm-study', hairstyle: 'long' })
+      const indices = (tag) => asset.frames.flatMap((frame, i) => frame.tag === tag ? [i] : [])
+      const basket = asset.layers.find((layer) => layer.name === 'Basket').id
+      const render = (frame, layerId) =>
+        decode(Buffer.from(call('render.preview', { assetId, frame, layerId }).data, 'base64'))
+      const grab = indices('pick-up'), stand = indices('carry-idle'), walk = indices('carry-walk'), drop = indices('put-down')
+      const heldClips = [...grab, ...stand, ...walk, ...drop]
+      const handoff = heldClips.filter((index) => ['grab', 'release'].includes(asset.frames[index].event))
+      assert.deepEqual(handoff.map((index) => asset.frames[index].event), ['grab', 'release'])
+      for (const index of heldClips) {
+        const shown = index >= handoff[0] && index < handoff[1]
+        assert.equal(Boolean(bounds(render(index, basket))), shown)
+        const box = bounds(render(index))
+        assert.ok(box.x > 0 && box.x + box.w < 32 && box.y + box.h < 32)
+        if (!shown) continue
+        const frame = asset.frames[index]
+        const joints = solveSkeleton(asset.skeleton, frame)
+        const near = joints.get('near-hand'), far = joints.get('far-hand')
+        const [x, y] = skeletonToWorld({ joint: near, pivot: [0, 0] }, ...frame.ikTargets['far-hand'].offset)
+        assert.ok(Math.hypot(far.x - x, far.y - y) < 1e-6)
+      }
+      assert.deepEqual(render(grab.at(-1)), render(stand[0]))
+      assert.deepEqual(render(stand[0]), render(walk[0]))
+      assert.deepEqual(render(walk[0]), render(drop[0]))
+      for (const [start, key] of [[0, 'near-foot'], [4, 'far-foot']]) {
+        const joints = walk.slice(start, start + 4).map((index) => solveSkeleton(asset.skeleton, asset.frames[index]).get(key))
+        assert.ok(joints.every(({ x, y }, index) => Math.abs(x + index - joints[0].x) < 1e-6 && Math.abs(y - 27) < 1e-6))
+      }
     }
   } finally {
     engine.store.db.close()

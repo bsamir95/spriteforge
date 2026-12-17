@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, writeFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { unzipSync } from 'fflate'
+import { Engine } from '../core/index.js'
+
+const executable = process.argv[2] || 'godot'
+const output = resolve('output')
+mkdirSync(output, { recursive: true })
+const work = mkdtempSync(join(output, 'godot-animation-'))
+const engine = new Engine(':memory:')
+function call(tool, args) {
+  const response = engine.call(tool, args)
+  assert.ok(response.ok, response.error?.message)
+  return response.result
+}
+
+function runGodot(dir, file, args) {
+  const run = spawnSync(executable, ['--headless', '--path', dir, '--log-file', join(dir, file), ...args], {
+    timeout: 45000, encoding: 'utf8', windowsHide: true,
+  })
+  if (run.error) throw run.error
+  assert.equal(run.status, 0, run.stdout + run.stderr)
+  return run.stdout
+}
+
+try {
+  for (const character of ['forest-traveler', 'orchard-keeper']) {
+    const dir = join(work, character)
+    const pack = join(dir, 'pack')
+    mkdirSync(pack, { recursive: true })
+    const { assetId } = call('generator.create_character', { character, motion: 'farm-study', hairstyle: 'long' })
+    const { data } = call('export.engine', { engine: 'godot', ids: [assetId] })
+    for (const [name, bytes] of Object.entries(unzipSync(Buffer.from(data, 'base64'))))
+      writeFileSync(join(pack, name), bytes)
+    writeFileSync(join(dir, 'project.godot'), `config_version=5
+[application]
+config/name="Spriteforge tool animation check"
+[rendering]
+renderer/rendering_method="gl_compatibility"
+[debug]
+file_logging/enable_file_logging=false
+`)
+    copyFileSync(new URL('./fixtures/verify-tool-animation.gd', import.meta.url), join(dir, 'verify.gd'))
+    runGodot(dir, 'import.log', ['--import'])
+    assert.ok(readdirSync(join(dir, '.godot', 'imported')).some((name) => /^atlas\.png-.*\.ctex$/.test(name)))
+    const report = runGodot(dir, 'playback.log', ['--fixed-fps', '60', '--quit-after', '900', '--script', 'res://verify.gd'])
+    assert.match(report, /Four boundaries matched the rendered pixels\./)
+    assert.match(report, /Carry handoff and both loops passed\./)
+    console.log(character + '\n' + report.trim())
+  }
+} finally {
+  engine.store.db.close()
+  console.log('Godot logs and generated projects: ' + work)
+}
