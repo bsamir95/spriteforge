@@ -1,6 +1,8 @@
 import { panelAction } from './panels.js'
 import { t, setLocale, optionLabel, errorText } from './i18n.js'
 import { readPreferences, applyTheme, browserValue, remember } from './preferences.js'
+import { clipOrder, clipSettings } from './clips.js'
+import { solveSkeleton } from './skeleton.js'
 export const $ = (s) => document.querySelector(s)
 export const esc = (x) =>
   String(x ?? '')
@@ -344,6 +346,10 @@ function dock() {
     $('#dock [data-do="tracks"]').insertAdjacentHTML(
       'afterend', B('solo', 'scan-eye', 'Solo selected layer', s.solo ? 'active' : ''),
     )
+    if (a.frames[s.frame].tag)
+      $('#dock [data-do="time"]').insertAdjacentHTML('afterend', B('clipSettings', 'list-video', 'Clip settings'))
+    if (a.skeleton)
+      $('#dock [data-do="tracks"]').insertAdjacentHTML('afterend', B('skeletonOverlay', 'bone', 'Show skeleton', s.skeletonOverlay ? 'active' : ''))
     const tags = new Set(a.frames.map((f) => f.tag))
     if (s.clip && a.frames[s.frame].tag !== s.clip) s.clip = ''
     if (tags.size > 1) {
@@ -356,7 +362,7 @@ function dock() {
       picker.onchange = () => {
         stop()
         s.clip = picker.value
-        setFrame(clipFrames()[0])
+        setFrame(s.clip ? clipOrder(a, s.clip)[0] : 0)
       }
       $('#frameNo').after(picker)
     }
@@ -452,8 +458,32 @@ function renderImage() {
   ov.width = a.width
   ov.height = a.height
   if (a.hasSelection) showImage(preview(s.id, 0, '', { selection: true }), ov, 0.22)
-  if (s.mode === 'animation' && s.onion && s.frame && (!s.clip || a.frames[s.frame - 1].tag === s.clip))
-    $('#onion').src = preview(a.id, s.frame - 1, solo)
+  const bones = $('#skeleton-overlay')
+  bones.hidden = !(s.skeletonOverlay && s.mode === 'animation' && a.skeleton)
+  if (!bones.hidden) {
+    bones.width = a.width * 4
+    bones.height = a.height * 4
+    const ctx = bones.getContext('2d')
+    ctx.scale(4, 4)
+    ctx.lineWidth = 0.35
+    ctx.strokeStyle = '#fde58a'
+    ctx.fillStyle = '#d4fbff'
+    const joints = solveSkeleton(a.skeleton, a.frames[s.frame])
+    for (const bone of a.skeleton.bones) {
+      const { x, y } = joints.get(bone.id)
+      const parent = joints.get(bone.parentId)
+      if (parent) {
+        ctx.beginPath()
+        ctx.moveTo(parent.x + 0.5, parent.y + 0.5)
+        ctx.lineTo(x + 0.5, y + 0.5)
+        ctx.stroke()
+      }
+      ctx.fillRect(x + 0.2, y + 0.2, 0.6, 0.6)
+    }
+  }
+  const sequence = s.mode === 'animation' && s.onion ? clipFrames() : []
+  const previous = sequence[clipPosition(sequence) - 1]
+  if (previous !== undefined) $('#onion').src = preview(a.id, previous, solo)
   else $('#onion').removeAttribute('src')
 }
 
@@ -461,9 +491,10 @@ function stop() {
   clearTimeout(playing)
   playing = null
 }
-function setFrame(i, refresh = true) {
+function setFrame(i, refresh = true, position = null) {
   let a = asset()
   s.frame = (i + a.frames.length) % a.frames.length
+  s.clipPosition = position
   renderImage()
   if (refresh) {
     dock()
@@ -478,23 +509,41 @@ function setFrame(i, refresh = true) {
       el.classList.add('now')
   }
 }
+function activeClipTag(a) {
+  const tag = a.frames[s.frame].tag
+  return (s.clip === tag || a.frames.every((frame) => frame.tag === tag)) ? tag : ''
+}
 function clipFrames() {
-  return asset().frames.flatMap((f, i) => (!s.clip || f.tag === s.clip ? [i] : []))
+  const a = asset()
+  const tag = activeClipTag(a)
+  return tag ? clipOrder(a, tag) : a.frames.map((_, index) => index)
+}
+function clipPosition(frames) {
+  return frames[s.clipPosition] === s.frame ? s.clipPosition : frames.indexOf(s.frame)
 }
 function play() {
   if (playing) {
     stop()
-    setFrame(s.frame)
+    setFrame(s.frame, true, s.clipPosition)
     return
   }
-  if (asset().frames.length === 1) return action('loop')
+  const a = asset()
+  const settings = clipSettings(a, activeClipTag(a))
+  const loop = settings?.loop ?? true
   const frames = clipFrames()
-  if (frames.length < 2) return
-  let dir = 1, index = frames.indexOf(s.frame)
+  if (a.frames.length === 1 && frames.length === 1 && loop) return action('loop')
+  if (frames.length < 2 && loop) return
+  let dir = 1, index = loop ? Math.max(0, clipPosition(frames)) : 0
+  if (s.frame !== frames[index]) setFrame(frames[index], false, index)
   function tick() {
-    if (s.ping && (index === frames.length - 1 || index === 0)) dir = index ? -1 : 1
+    if (!loop && index === frames.length - 1) {
+      stop()
+      setFrame(frames[index], true, index)
+      return
+    }
+    if (loop && s.ping && (index === frames.length - 1 || index === 0)) dir = index ? -1 : 1
     index = (index + dir + frames.length) % frames.length
-    setFrame(frames[index], false)
+    setFrame(frames[index], false, index)
     playing = setTimeout(tick, asset().frames[s.frame].duration)
   }
   playing = setTimeout(tick, asset().frames[s.frame].duration)
@@ -716,6 +765,7 @@ export async function action(cmd, el) {
     case 'solo':
     case 'ping':
     case 'onion':
+    case 'skeletonOverlay':
       s[key] = !s[key]
       dock()
       renderImage()
@@ -726,8 +776,8 @@ export async function action(cmd, el) {
     case 'next':
     case 'prev': {
       const frames = clipFrames()
-      const index = frames.indexOf(s.frame) + (key === 'next' ? 1 : -1)
-      setFrame(frames[(index + frames.length) % frames.length])
+      const index = (clipPosition(frames) + (key === 'next' ? 1 : -1) + frames.length) % frames.length
+      setFrame(frames[index], true, index)
       break
     }
     case 'frame':

@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { unzipSync } from 'fflate'
 import { Engine } from '../core/index.js'
-import { decode, get } from '../core/raster.js'
+import { bitmap, blit, decode, get, region, resize } from '../core/raster.js'
 
 test('rotate attached hand and sword on a shared pivot without changing the source frame', () => {
   const e = new Engine(':memory:')
@@ -100,7 +101,7 @@ test('persistent joint moves edited weapon with its hand and survives project ex
     assert.deepEqual(get(getImage(), 12, 8), [0, 255, 0, 255])
     call('draw.set_pixel', { assetId, layerId: sword, x: 8, y: 3, color: '#0000ff' })
     assert.deepEqual(get(getImage(), 13, 8), [0, 0, 255, 255])
-    assert.equal(e.call('export.asset', { assetId, format: 'parts' }).ok, false)
+    assert.ok(call('export.asset', { assetId, format: 'parts' }).data)
     const saved = call('project.export_file')
     const copy = call('project.import_file', { data: saved.data })
     assert.deepEqual(getImage(copy.id), getImage())
@@ -109,6 +110,55 @@ test('persistent joint moves edited weapon with its hand and survives project ex
     assert.deepEqual(call('asset.inspect', { assetId }).asset.rigs[0].pivot, [16, 16])
     call('rig.unbind', { assetId, rigId: rig.id })
     assert.deepEqual(get(getImage(), 16, 6), [0, 0, 255, 255])
+  } finally {
+    e.store.db.close()
+  }
+})
+
+test('attached layers follow hand offsets and joints and keep frame depth in a parts export', () => {
+  const e = new Engine(':memory:')
+  function call(tool, args = {}) {
+    const outcome = e.call(tool, args)
+    assert.ok(outcome.ok, outcome.error?.message)
+    return outcome.result
+  }
+  try {
+    const { assetId, asset } = call('asset.create', { name: 'Tool grip', width: 16, height: 16 })
+    const hand = asset.layers[0].id
+    const tool = call('layer.create', { assetId, name: 'Tool' }).layerId
+    call('draw.set_pixel', { assetId, layerId: hand, x: 7, y: 7, color: '#ff0000' })
+    call('draw.set_pixel', { assetId, layerId: tool, x: 2, y: 3, color: '#00ff00' })
+    call('draw.set_pixel', { assetId, layerId: tool, x: 2, y: 1, color: '#0000ff' })
+    call('layer.attach', { assetId, layerId: tool, parentId: hand, socket: [7, 7], grip: [2, 3] })
+    call('draw.set_pixel', { assetId, layerId: tool, x: 8, y: 7, color: '#ffff00' })
+    assert.equal(e.call('layer.attach', { assetId, layerId: hand, parentId: tool, socket: [2, 3], grip: [7, 7] }).ok, false)
+    call('timeline.frame', { assetId, index: 0, action: 'duplicate' })
+    call('timeline.keyframe', { assetId, layerId: hand, index: 1, x: 2, y: 1 })
+    const rig = call('rig.bind', { assetId, name: 'Wrist', layerIds: [hand], pivot: [7, 7] }).rig
+    call('rig.pose', { assetId, rigId: rig.id, start: 1, end: 1, startAngle: 90, endAngle: 90 })
+    call('timeline.layer_order', { assetId, layerId: tool, referenceId: hand, index: 1, position: 'behind' })
+    const render = (frame, projectId) =>
+      decode(Buffer.from(call('render.preview', { assetId, frame, projectId }).data, 'base64'))
+    assert.deepEqual(get(render(0), 7, 7), [0, 255, 0, 255])
+    assert.deepEqual(get(render(0), 8, 7), [255, 255, 0, 255])
+    assert.deepEqual(get(render(1), 6, 9), [255, 0, 0, 255])
+    assert.deepEqual(get(render(1), 8, 9), [0, 0, 255, 255])
+
+    const files = unzipSync(Buffer.from(call('export.asset', { assetId, format: 'parts', scale: 2 }).data, 'base64'))
+    const atlas = decode(Buffer.from(files['parts.png']))
+    const { frames, size, rects } = JSON.parse(Buffer.from(files['parts.json']))
+    assert.deepEqual(frames.map((frame) => frame.parts.map((part) => part.layer)), [[0, 1], [1, 0]])
+    for (const [index, frame] of frames.entries()) {
+      const rebuilt = bitmap(...size)
+      for (const part of frame.parts) blit(rebuilt, region(atlas, ...rects[part.cel]), part.x, part.y, part.opacity)
+      assert.deepEqual(rebuilt, resize(render(index), ...size))
+    }
+    const saved = call('project.export_file')
+    const copy = call('project.import_file', { data: saved.data })
+    assert.deepEqual(render(1, copy.id), render(1))
+    call('layer.delete', { assetId, layerId: hand })
+    assert.deepEqual(get(render(1), 2, 3), [0, 255, 0, 255])
+    assert.ok(call('project.export_file').data)
   } finally {
     e.store.db.close()
   }

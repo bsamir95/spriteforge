@@ -77,6 +77,138 @@ test('one-cel edits survive a complete parts atlas round trip', () => {
   }
 })
 
+test('farming clips export one-shot playback, repeated frames and events', () => {
+  const { assetId, asset } = call('generator.create_character', { motion: 'farming', facing: 'left' })
+  const water = { tag: 'water', direction: 'left', loop: false }
+  assert.deepEqual(asset.clips, [
+    { tag: 'idle', direction: 'left', loop: true },
+    { tag: 'walk', direction: 'left', loop: true },
+    water,
+  ])
+  assert.ok(asset.layers.some((layer) => layer.name === 'Watering can'))
+  const can = asset.layers.find((layer) => layer.name === 'Watering can')
+  const glove = asset.layers.find((layer) => layer.name === 'Near glove')
+  assert.equal(can.attachment.parentId, glove.id)
+  assert.ok(asset.frames[18].layerOrder.indexOf(can.id) > asset.frames[18].layerOrder.indexOf(glove.id))
+  const order = [16, 17, 18, 20, 19, 20, 21]
+  call('timeline.clip', { assetId, ...water, order })
+  for (const engine of ['godot', 'phaser']) {
+    const files = unzipSync(Buffer.from(call('export.engine', { ids: [assetId], engine }).data, 'base64'))
+    const clips = JSON.parse(Buffer.from(files['animations.json']))
+    assert.deepEqual(clips.map(({ tag, direction, loop }) => ({ tag, direction, loop })), asset.clips)
+    assert.deepEqual(clips[2].frames.map(({ index }) => index), order)
+    assert.deepEqual(clips[2].frames.map(({ ms }) => ms), order.map((index) => asset.frames[index].duration))
+    assert.equal(clips[2].frames[2].event, 'pour')
+    assert.equal(clips[2].frames[3].key, clips[2].frames[5].key)
+    assert.equal(Object.keys(JSON.parse(Buffer.from(files['atlas.json'])).frames).length, 22)
+  }
+  const readExport = (format) =>
+    Buffer.from(call('export.asset', { assetId, format, tag: 'water' }).data, 'base64')
+  const apng = readExport('apng')
+  assert.equal(apng.readUInt32BE(41), order.length)
+  assert.equal(apng.readUInt32BE(45), 1)
+  assert.equal(readExport('gif').includes('NETSCAPE2.0'), false)
+
+  const sheet = unzipSync(readExport('sheet'))
+  const image = call('image.import', {
+    name: 'Water sheet',
+    png: Buffer.from(sheet['sheet.png']).toString('base64'),
+  })
+  const restored = call('spritesheet.restore', {
+    assetId: image.assetId,
+    metadata: JSON.parse(Buffer.from(sheet['sheet.json'])),
+  })
+  assert.deepEqual(restored.asset.clips, [{ ...water, order: order.map((index) => index - 16) }])
+})
+
+test('four-direction farming sheet preserves poses, contacts, and clip metadata', () => {
+  const directions = ['down', 'left', 'right', 'up']
+  const actions = ['idle', 'walk', 'water']
+  const { asset, assetId } = call('generator.create_character', { motion: 'farming', facing: 'all' })
+  assert.deepEqual(
+    asset.clips,
+    directions.flatMap((direction) => actions.map((action) => ({
+      tag: action + '-' + direction,
+      direction,
+      loop: action !== 'water',
+    }))),
+  )
+  assert.equal(asset.frames.length, 88)
+  const sheet = unzipSync(Buffer.from(call('export.asset', { assetId, format: 'sheet', columns: 22 }).data, 'base64'))
+  const atlas = decode(Buffer.from(sheet['sheet.png']))
+  const metadata = JSON.parse(Buffer.from(sheet['sheet.json']))
+  assert.deepEqual([atlas.w, atlas.h], [704, 128])
+  assert.deepEqual(metadata.clips, asset.clips)
+  const layer = (name) => asset.layers.find((l) => l.name === name).id
+  const uniqueFacing = new Set()
+  for (const [row, direction] of directions.entries()) {
+    const standalone = call('generator.create_character', { motion: 'farming', facing: direction })
+    uniqueFacing.add(render(assetId, row * 22).data.toString('hex'))
+    const eyes = render(assetId, row * 22, layer('Eyes'))
+    assert.equal(Boolean(bounds(eyes)), direction !== 'up')
+    for (const action of actions) {
+      const tag = action + '-' + direction
+      const frames = metadata.frames.filter((frame) => frame.tag === tag)
+      assert.equal(frames.length, action === 'water' ? 6 : 8)
+      const unique = new Set()
+      for (const { frame, rect } of frames) {
+        const image = render(assetId, frame)
+        assert.deepEqual(rect, [(frame % 22) * 32, row * 32, 32, 32])
+        assert.deepEqual(region(atlas, ...rect), image)
+        assert.deepEqual(image, render(standalone.assetId, frame - row * 22))
+        const box = bounds(image)
+        assert.ok(box.x > 0 && box.y > 0 && box.x + box.w < 32 && box.y + box.h < 32, tag + ' clips at the canvas edge')
+        if (action !== 'water') assert.equal(box.y + box.h, 29)
+        unique.add(image.data.toString('hex'))
+      }
+      assert.equal(unique.size, frames.length)
+      assert.equal(frames.reduce((ms, frame) => ms + frame.duration, 0), { idle: 1630, walk: 760, water: 1010 }[action])
+      if (action === 'walk') {
+        assert.deepEqual(frames.map((frame) => frame.event), ['step_near', undefined, undefined, undefined, 'step_far', undefined, undefined, undefined])
+        for (const [index, boot] of [[0, 'Near boot'], [4, 'Far boot']]) {
+          const box = bounds(render(assetId, frames[index].frame, layer(boot)))
+          assert.equal(box.y + box.h, 29)
+        }
+      }
+      if (action === 'water') {
+        assert.deepEqual(frames.map((frame) => frame.event), [undefined, undefined, 'pour', undefined, undefined, undefined])
+        for (const [index, { frame }] of frames.entries()) {
+          assert.ok(bounds(render(assetId, frame, layer('Watering can'))), tag + ' lost its can')
+          assert.equal(Boolean(bounds(render(assetId, frame, layer('Water drops')))), index >= 2 && index <= 4)
+        }
+      }
+    }
+  }
+  assert.equal(uniqueFacing.size, 4)
+})
+
+test('custom clip sequences follow frame edits and survive project portability', () => {
+  const { assetId } = call('generator.create_character', { motion: 'farming' })
+  const settings = { assetId, tag: 'water', direction: 'right', loop: false }
+  const order = [16, 17, 18, 19, 20, 19, 21]
+  call('timeline.clip', { ...settings, order })
+  assert.equal(engine.call('timeline.clip', { ...settings, order: [0, ...order] }).ok, false)
+  const moved = call('timeline.frame', { assetId, action: 'move', index: 18, to: 16 })
+  assert.deepEqual(moved.asset.clips.at(-1).order, [17, 18, 16, 19, 20, 19, 21])
+  assert.equal(moved.asset.frames[16].event, 'pour')
+  const removed = call('timeline.frame', { assetId, action: 'delete', index: 19 })
+  assert.deepEqual(removed.asset.clips.at(-1).order, [17, 18, 16, 19, 20])
+  const retagged = call('timeline.range', { assetId, tag: 'reaction', start: 19, end: 20, reverse: true })
+  assert.deepEqual(retagged.asset.clips.at(-1).order, [17, 18, 16])
+  const file = call('project.export_file', {})
+  const clean = new Engine(':memory:')
+  try {
+    const imported = clean.call('project.import_file', { data: file.data })
+    assert.ok(imported.ok, imported.error?.message)
+    const projectId = imported.result.id
+    const result = clean.call('export.asset', { projectId, assetId, format: 'json' })
+    assert.ok(result.ok, result.error?.message)
+    assert.deepEqual(JSON.parse(Buffer.from(result.result.data, 'base64')).clips, retagged.asset.clips)
+  } finally {
+    clean.store.db.close()
+  }
+})
+
 test('exporting one animation clip preserves its original frames and timing', () => {
   const { assetId } = call('generator.create_character', { motion: 'set' })
   const sheet = call('export.asset', { assetId, format: 'sheet', tag: 'run' })

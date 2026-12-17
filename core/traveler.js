@@ -1,4 +1,6 @@
 import { bitmap, color, adjust, set, line, resize, nearest } from './raster.js'
+import { axialPose } from './traveler-axial.js'
+import { buildTravelerSkeleton } from './traveler-skeleton.js'
 
 // Coordinates are on the native 32 px grid. Each row gives the ankle position
 // relative to the hip, lift above the ground, and the forward bend of the knee.
@@ -30,8 +32,23 @@ const rise = {
   idle: [0, 0, -1, -1, -1, 0, 0, 0],
   walk: [0, 1, 0, -1, 0, 1, 0, -1],
   run: [-1, 0, 1, 0, -1, 0, 1, 0],
+  water: [0, -1, 0, 1, 0, 0],
 }
-const timing = { still: [125], idle: [320, 200, 180, 260, 180, 190, 80, 220], walk: [95], run: [65] }
+const timing = {
+  still: [125],
+  idle: [320, 200, 180, 260, 180, 190, 80, 220],
+  walk: [95],
+  run: [65],
+  water: [220, 140, 150, 150, 150, 200],
+}
+const wateringHands = [[20, 22], [21, 17], [22, 19], [22, 19], [22, 20], [20, 22]]
+const canUpright = ['.ddd.....', 'd...d..d.', 'ddddd.dd.', 'dZZydZd..', 'dZZyZdd..', '.dddd....']
+const canTipped = ['.ddd.....', 'd...d....', 'ddddd....', 'dZZyZdd..', '.dZZyZZd.', '..ddddddd']
+const drops = [
+  [[28, 23], [30, 24], [29, 26]],
+  [[29, 24], [28, 26], [30, 27]],
+  [[28, 25], [30, 27], [29, 29]],
+]
 
 function palette(o, style) {
   const shade = (ink, delta) => adjust(color(ink), { brightness: delta })
@@ -61,6 +78,9 @@ function palette(o, style) {
     a: o.skin,
     s: shade(o.skin, -46),
     k: shade(o.skin, 30),
+    Z: '#6c8493',
+    y: '#a9bdc4',
+    W: '#6bc5ea',
   }
   const match = style.locked ? nearest(style.palette) : (c) => c
   return Object.fromEntries(
@@ -68,17 +88,15 @@ function palette(o, style) {
   )
 }
 
-function pose(motion, frame, inks, left, hairstyle) {
-  const moving = !!steps[motion]
-  const running = motion === 'run'
-  const dy = rise[motion][frame]
-  const lean = running ? 2 : 0
+function drawing(inks, left = false, centeredGrip = false) {
   const parts = []
   // Shared rigid parts use timeline offsets. Only changing silhouettes need cels.
   function part(name, dx = 0, dy = 0) {
     const image = bitmap(32, 32)
-    parts.push({ name, image, x: left ? -dx : dx, y: dy })
-    return (x, y, ink) => set(image, left ? 31 - x : x, y, inks[ink])
+    const gripShift = left && centeredGrip && ['Near glove', 'Watering can'].includes(name) ? 1 : 0
+    // The can inherits the glove's one-pixel offset in the combined directional set.
+    parts.push({ name, image, x: left ? -dx - (name === 'Near glove' ? gripShift : 0) : dx, y: dy })
+    return (x, y, ink) => set(image, left ? 31 - x + gripShift : x, y, inks[ink])
   }
   function stamp(name, x, y, rows, dx = 0, dy = 0) {
     const dot = part(name, dx, dy)
@@ -99,6 +117,14 @@ function pose(motion, frame, inks, left, hairstyle) {
       }
     }
   }
+  return { parts, part, stamp, limb }
+}
+
+function profilePose(motion, frame, dy, hairstyle, withWater, { part, stamp, limb }) {
+  const moving = !!steps[motion]
+  const running = motion === 'run'
+  const lean = running ? 2 : 0
+  const waterHand = motion === 'water' ? wateringHands[frame] : null
   function leg(far) {
     const [reach, lift, bend] = moving ? steps[motion][(frame + (far ? 4 : 0)) % 8] : [far ? 3 : -2, 0, 0]
     const side = far ? 'Far' : 'Near'
@@ -117,9 +143,12 @@ function pose(motion, frame, inks, left, hairstyle) {
     const side = far ? 'Far' : 'Near'
     const shoulder = (far ? 19 : 13) + lean
     const swing = moving ? -steps[motion][(frame + (far ? 4 : 0)) % 8][0] : 0
-    const handX = shoulder + swing + (running ? 1 : 0)
-    const handY = 22 + dy - Math.round(Math.abs(swing) * (running ? 0.45 : 0.24))
-    const elbow = [shoulder + Math.round(swing * 0.55) - 1, Math.min(21 + dy, handY + 1)]
+    const reach = !far && waterHand
+    const handX = reach ? waterHand[0] : shoulder + swing + (running ? 1 : 0)
+    const handY = reach ? waterHand[1] : 22 + dy - Math.round(Math.abs(swing) * (running ? 0.45 : 0.24))
+    const elbow = reach
+      ? [17, 22 + dy]
+      : [shoulder + Math.round(swing * 0.55) - 1, Math.min(21 + dy, handY + 1)]
     limb(side + ' arm', [[shoulder, 18 + dy], elbow, [handX, handY - 1]], far ? 'C' : 'T', far ? 'T' : 'I')
     stamp(
       side + ' glove',
@@ -232,7 +261,15 @@ function pose(motion, frame, inks, left, hairstyle) {
     lean,
     dy,
   )
+  if (withWater) {
+    if (waterHand) stamp('Watering can', 16, 21, drops[frame - 2] ? canTipped : canUpright)
+    else part('Watering can')
+  }
   arm(false)
+  if (withWater) {
+    const dot = part('Water drops')
+    if (waterHand) for (const [x, y] of drops[frame - 2] ?? []) dot(x, y, 'W')
+  }
   stamp(
     'Scarf',
     10,
@@ -241,47 +278,85 @@ function pose(motion, frame, inks, left, hairstyle) {
     lean,
     dy,
   )
-  return parts
 }
 
 export function buildTraveler(project, store, options) {
   const inks = palette(options, project.style)
   const { scale, motion, facing } = options
+  if (motion === 'rig-study') {
+    const rest = drawing(inks)
+    profilePose('still', 0, 0, options.hairstyle, true, rest)
+    return buildTravelerSkeleton(project, store, options, rest.parts, () => drawing(inks), canUpright, canTipped)
+  }
   const size = scale * 32
-  const clips = motion === 'set' ? ['idle', 'walk', 'run'] : [motion]
-  const draw = (clip, i) =>
-    pose(clip, i, inks, facing === 'left', options.hairstyle).map((part) => ({
+  const actions = { set: ['idle', 'walk', 'run'], farming: ['idle', 'walk', 'water'] }[motion] ?? [motion]
+  const directions = facing === 'all' ? ['down', 'left', 'right', 'up'] : [facing]
+  const tracks = directions.flatMap((direction) =>
+    actions.map((action) => ({
+      action,
+      direction,
+      tag: facing === 'all' ? action + '-' + direction : action,
+      loop: action !== 'water',
+    })),
+  )
+  const withWater = actions.includes('water')
+  function draw({ action, direction }, index) {
+    const tools = drawing(inks, direction === 'left', facing === 'all')
+    const dy = rise[action][index]
+    if (direction === 'up' || direction === 'down')
+      axialPose(action, index, dy, direction === 'up', options.hairstyle, withWater, tools)
+    else profilePose(action, index, dy, options.hairstyle, withWater, tools)
+    return tools.parts.map((part) => ({
       ...part,
       image: resize(part.image, size, size),
     }))
-  const base = draw(clips[0], 0)
+  }
+  const base = draw(tracks[0], 0)
   const asset = store.add(project, options.name, 'Characters', base, {
     source: 'Character template',
     generator: options,
     anchor: [0.5, 29 / 32],
+    clips: tracks.map(({ tag, direction, loop }) => ({ tag, direction, loop })),
   })
   for (const layer of asset.layers) {
     if (layer.name === 'Backpack') layer.visible = options.backpack
     if (layer.name === 'Feather') layer.visible = options.feather
     if (layer.name === 'Scarf' || layer.name === 'Scarf tail') layer.visible = options.showScarf
   }
-  asset.frames = clips.flatMap((clip) =>
-    rise[clip].map((_, index) => {
+  const byName = new Map(asset.layers.map((layer) => [layer.name, layer]))
+  const can = byName.get('Watering can')
+  const glove = byName.get('Near glove')
+  if (withWater) {
+    const hand = [(facing === 'left' ? 15 : 16) * scale, 22 * scale]
+    can.attachment = { parentId: glove.id, socket: hand, grip: [...hand] }
+  }
+  asset.frames = tracks.flatMap((track) =>
+    rise[track.action].map((_, index) => {
+      const { action, direction, tag } = track
       const overrides = {}
-      const parts = index === 0 && clip === clips[0] ? base : draw(clip, index)
-      parts.forEach(({ image, x, y }, i) => {
-        const layer = asset.layers[i]
+      const parts = index === 0 && track === tracks[0] ? base : draw(track, index)
+      const order = parts.map(({ name, image, x, y }) => {
+        const layer = byName.get(name)
         const pixels = store.put(image)
         const offset = {}
         if (pixels !== layer.pixels) offset.pixels = pixels
         if (x) offset.x = x * scale
         if (y) offset.y = y * scale
         if (Object.keys(offset).length) overrides[layer.id] = offset
+        return layer.id
       })
-      const frame = { tag: clip, duration: timing[clip][index] ?? timing[clip][0], overrides }
+      const frame = { tag, duration: timing[action][index] ?? timing[action][0], overrides }
       // A contact event marks the first grounded frame of each step.
-      if (steps[clip] && index % 4 === (clip === 'run' ? 1 : 0))
+      if (steps[action] && index % 4 === (action === 'run' ? 1 : 0))
         frame.event = index < 4 ? 'step_near' : 'step_far'
+      if (action === 'water') {
+        if (index === 2) frame.event = 'pour'
+        if (drops[index - 2] && direction !== 'up') {
+          order.splice(order.indexOf(can.id), 1)
+          order.splice(order.indexOf(glove.id) + 1, 0, can.id)
+        }
+      }
+      if (order.some((id, i) => id !== asset.layers[i].id)) frame.layerOrder = order
       return frame
     }),
   )

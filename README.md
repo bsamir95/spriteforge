@@ -18,13 +18,17 @@ The same cottage, oak, elixir, and mushrooms in Pixel art, Flat vector, Cartoon,
 
 ### One traveler, 17 layers, three actions
 
-Open **Generate → More generators → Character → All cycles**. The traveler has 24 frames facing left or right. Pick a clip in the timeline to loop one action. Select **Solo selected layer** to inspect a glove, boot, or scarf while it moves.
+Open **Generate → More generators → Character Creator** and choose **All cycles** for idle, walk and run or **Farming set** for idle, walk and water. Choose a side, front or back view, or **All four directions**. The four-direction farming set has 88 frames and 12 tagged clips. For a sprite sheet with one direction per row, use 22 columns, turn off trimming and set padding and extrusion to 0. Rows are front, left, right and back. Select **Solo selected layer** to inspect a glove, boot, or scarf while it moves.
 
 In Character Creator, choose the outfit and hair colors, short or long hair, and the backpack, feather, and scarf. To explore another combination, select a generated traveler and open **Properties → Create character variant**. A variant is a new asset generated from the original settings. Hand-painted edits remain on the original asset.
 
 For a swing, select **Animation → Timeline tools → Rotate layers together**, choose the arm and equipment layers, and enter their shared pivot, source frame, frame range and angles. The tool writes editable raster cels into those frames and clips pixels outside the canvas. It does not create a persistent skeletal constraint. Undo restores the previous frames.
 
-For a persistent shared joint, use **Animation → Timeline tools → Bind layers to joint** and select the arm, hand and weapon with a shared pivot. **Pose joint** stores angles in the timeline, so later edits to the underlying layers follow those angles. This is one rigid rotation joint, not a full bone hierarchy or inverse kinematics. The project file keeps joints and sprite-sheet exports render them. Parts-atlas export currently requires removing joints first. When painting a rotated pose, account for the unrotated layer coordinates.
+For a persistent shared joint, use **Animation → Timeline tools → Bind layers to joint** and select the layers that share a pivot. **Pose joint** stores angles in the timeline, so later edits to the underlying layers follow those angles. When painting a rotated pose, account for the unrotated layer coordinates.
+
+To make a tool follow a hand, select the tool layer and use **Animation → Timeline tools → Attach layer**. The **socket** is a point on the hand layer and the **grip** is a point on the tool layer. Use **Edit keyframe** for a placement adjustment and **Frame layer order** to draw the tool behind or in front of another layer in the current frame. In **Farming set**, the watering can follows the glove and changes drawing order during the pour. Parts Atlas writes resolved placements in drawing order and renders rotated cels into the atlas. Each part can still be toggled independently in the exported preview.
+
+Choose **Skeletal walk and water** in Character Creator for the right-facing 16-bone Traveler. **Show skeleton** overlays the solved hierarchy. Use **Timeline tools → Edit bone pose** for local keys and **Edit IK target** to pin a hand or foot in canvas coordinates. Uncheck **Pin to target** to use FK for that chain. The walk advances 8 native pixels per 760 ms cycle at its authored pace. Use 8 columns and zero padding for the walk and water sheet. The editable project retains the rig and targets. Sprite sheets and Parts Atlas contain the rendered poses. Via MCP or the SDK, generate the example with `motion: "rig-study"`.
 
 To separate part of a drawing, select an area on the canvas, select its raster layer and click the scissors in the Layers panel. **Separate selected pixels** moves the selected pixels into a new layer across the timeline. It uses the selection's position in each frame and applies a 50% threshold to soft selections. Vector layers and layers with masks must first be converted or handled separately.
 
@@ -33,6 +37,10 @@ To separate part of a drawing, select an area on the canvas, select its raster l
 | ![Breathing and blinking](docs/images/idle.gif) | ![Walking](docs/images/walk.gif) | ![Running](docs/images/run.gif) |
 
 **Export → Parts atlas** saves a transparent texture, a JSON animation manifest and an offline `preview.html`. Open the preview to toggle equipment, switch actions and scrub through frames. This works with layered assets. An imported flat PNG starts as one layer.
+
+In **Animation**, select a tagged frame and open **Clip settings** to set the facing direction and choose **Loop** or **One-shot**. Leave the frame order blank to follow the timeline, or enter its frame numbers in playback order. Repeat a number to reuse its drawing with the same duration and event. Direction describes the facing of the artwork. The **Farming set** traveler includes looping `idle` and `walk` clips and a one-shot `water` clip with a `pour` marker. From MCP or the SDK, use `motion: "farming"` and `timeline.clip`, which takes zero-based indices.
+
+The Godot 4 export builds `SpriteFrames` with each clip’s playback order, duration and loop flag. Use the generated loader’s `load_animations()` method to read facing direction and frame events from the same bundle. Entries in `clip.frames` follow playback order and correspond to `AnimatedSprite2D.frame`.
 
 To restore a Spriteforge sprite sheet, import its PNG, select it, open Commands with Ctrl+K and choose **Restore sprite sheet JSON**. Select the accompanying JSON file. Frame pixels, durations, tags, events, anchor and pivot are restored to a new single-layer animation. The sheet export is flattened, so its original layers and editing history are not included.
 

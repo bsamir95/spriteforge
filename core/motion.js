@@ -3,6 +3,7 @@ import { adjust, bitmap, check, color, get, map, nearest, resize, set } from './
 import { adapt, random } from './content.js'
 import { editable } from './store.js'
 import { buildTraveler } from './traveler.js'
+import { orderedLayers, mapAttachmentPoints } from './layer-placement.js'
 
 // Hand-authored pixel clusters. Each glyph belongs to a separate editable costume region.
 const traveler = [
@@ -34,7 +35,7 @@ const traveler = [
 ]
 register(
   'generator.create_character',
-  'Create an editable traveler facing left or right. Choose still, idle, walk, run or a tagged set of all three cycles.',
+  'Create an editable traveler in one or four directions. The right-facing rig study includes a 16-bone skeleton, walk and water.',
   {
     name: label.default('Forest traveler'),
     hood: rgb.default('#368782'),
@@ -46,16 +47,17 @@ register(
     backpack: z.boolean().default(true),
     feather: z.boolean().default(true),
     showScarf: z.boolean().default(true),
-    motion: z.enum(['idle', 'walk', 'run', 'still', 'set']).default('idle'),
-    facing: z.enum(['left', 'right']).default('right'),
+    motion: z.enum(['idle', 'walk', 'run', 'still', 'set', 'water', 'farming', 'rig-study']).default('idle'),
+    facing: z.enum(['left', 'right', 'down', 'up', 'all']).default('right'),
     revision: int(1, 2).default(2),
     scale: int(1, 8).default(1),
   },
   { motion: 'walk' },
   ({ p, store }, o) => {
+    if (o.motion === 'rig-study') check(o.facing === 'right', 'The rig study faces right')
     if (o.revision === 2) return result(buildTraveler(p, store, o))
     check(
-      o.facing === 'right' && !['run', 'set'].includes(o.motion),
+      o.facing === 'right' && ['idle', 'walk', 'still'].includes(o.motion),
       'Use revision 2 for this motion or direction',
     )
     const shade = (ink, brightness) => adjust(color(ink), { brightness })
@@ -222,6 +224,10 @@ edit(
     for (let target of [l, ...a.frames.map((f) => f.overrides[l.id])])
       if (target?.pixels) target.pixels = rotate(target.pixels)
     if (l.mask) l.mask = rotate(l.mask)
+    mapAttachmentPoints(a, l, ([x, y]) => [
+      Math.round(u + (x - u) * c - (y - v) * s),
+      Math.round(v + (x - u) * s + (y - v) * c),
+    ])
   },
 )
 edit(
@@ -233,9 +239,16 @@ edit(
     let index = a.layers.indexOf(l)
     check(index > 0, 'Select a layer above the bottom layer')
     const lower = a.layers[index - 1]
+    const merging = new Set([l.id, lower.id])
+    check(!a.skeleton?.bindings.some((part) => merging.has(part.layerId)), 'Keep bone-bound layers separate')
     check(
       !(a.rigs || []).some((r) => r.layers.includes(l.id) || r.layers.includes(lower.id)),
       'Remove joints before merging layers',
+    )
+    check(
+      !a.layers.some((layer) => layer.attachment &&
+        (merging.has(layer.id) || merging.has(layer.attachment.parentId))),
+      'Remove attachments before merging their layers',
     )
     editable(a, lower)
     check(
@@ -243,6 +256,12 @@ edit(
       'Choose two visible layers with normal blending',
     )
     check(a.width * a.height * a.frames.length <= 16777216, 'Reduce frame count before merging')
+    const orders = a.frames.map((frame) => {
+      if (!frame.layerOrder) return null
+      const order = orderedLayers(a.layers, frame.layerOrder).map((layer) => layer.id)
+      check(Math.abs(order.indexOf(l.id) - order.indexOf(lower.id)) === 1, 'Layers must be adjacent in every frame')
+      return order
+    })
     const pair = { ...a, layers: [lower, l] }
     let merged = store.layer(lower.name, store.render(pair))
     a.frames.forEach((frame, i) => {
@@ -250,6 +269,11 @@ edit(
       if (pixels !== merged.pixels) frame.overrides[merged.id] = { pixels }
       delete frame.overrides[lower.id]
       delete frame.overrides[l.id]
+      const order = orders[i]
+      if (order) {
+        order.splice(Math.min(order.indexOf(l.id), order.indexOf(lower.id)), 2, merged.id)
+        frame.layerOrder = order
+      }
     })
     a.layers.splice(index - 1, 2, merged)
     return { layerId: merged.id, changedLayers: [l.id, lower.id, merged.id] }

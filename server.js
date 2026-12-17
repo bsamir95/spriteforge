@@ -27,6 +27,8 @@ const files = {
   '/generator.js': ['public/generator.js', 'text/javascript'],
   '/studio.css': ['public/studio.css', 'text/css'],
   '/app.js': ['public/app.js', 'text/javascript'],
+  '/clips.js': ['core/clips.js', 'text/javascript'],
+  '/skeleton.js': ['core/skeleton.js', 'text/javascript'],
   '/panels.js': ['public/panels.js', 'text/javascript'],
   '/icons.js': [import.meta.resolve('lucide/dist/umd/lucide.min.js'), 'text/javascript'],
   '/inter.woff2': [
