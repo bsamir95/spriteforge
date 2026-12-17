@@ -38,6 +38,8 @@ Mənbə kodundan başladıqda layihələr `data/studio.sqlite` faylında saxlan�
 
 **İxrac → Hissələr atlası** paketini açın. `preview.html` faylında qatları gizlədib göstərə, hərəkəti seçə və animasiyanı kadr-kadr yoxlaya bilərsiniz. `parts.png` hissələri, `parts.json` isə hər kadr üçün mövqeləri, müddəti və ayağın yerə dəydiyi anları saxlayır. Təkqatlı PNG idxal etdikdə şəkil bir qat kimi qalır.
 
+Spriteforge sprite sheet faylını bərpa etmək üçün əvvəlcə onun PNG faylını idxal edib seçin. Ctrl+K ilə əmrləri açın və **Restore sprite sheet JSON** əmrində həmin sheet-in JSON faylını seçin. Kadrlar, müddətlər və hərəkət adları bərpa olunur. Sprite sheet ixracı bütün qatları birləşdirdiyindən bərpa edilmiş animasiya bir qatlı olur.
+
 Xəritədə yumru və ya klassik kənarları seçin. Siçanın sol düyməsi ilə torpağı, sağ düyməsi ilə suyu çəkin. Fırça sürətli hərəkətlər arasındakı boşluqları doldurur və sahil künclərini yeniləyir.
 
 ```sh

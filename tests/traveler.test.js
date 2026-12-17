@@ -81,22 +81,31 @@ test('exporting one animation clip preserves its original frames and timing', ()
   const { assetId } = call('generator.create_character', { motion: 'set' })
   const sheet = call('export.asset', { assetId, format: 'sheet', tag: 'run' })
   assert.equal(sheet.metadata.frames.length, 8)
-  assert.deepEqual(sheet.metadata.frames.map(f => f.frame), [16, 17, 18, 19, 20, 21, 22, 23])
-  assert.ok(sheet.metadata.frames.every(f => f.tag === 'run' && f.duration === 65))
+  assert.deepEqual(
+    sheet.metadata.frames.map((f) => f.frame),
+    [16, 17, 18, 19, 20, 21, 22, 23],
+  )
+  assert.ok(sheet.metadata.frames.every((f) => f.tag === 'run' && f.duration === 65))
   const frames = call('export.asset', { assetId, format: 'frames', tag: 'walk' })
   const zip = unzipSync(Buffer.from(frames.data, 'base64'))
   const metadata = JSON.parse(Buffer.from(zip['metadata.json']))
   assert.equal(metadata.frames.length, 8)
-  assert.deepEqual(metadata.frames.map(f => f.index), [8, 9, 10, 11, 12, 13, 14, 15])
+  assert.deepEqual(
+    metadata.frames.map((f) => f.index),
+    [8, 9, 10, 11, 12, 13, 14, 15],
+  )
   assert.equal(engine.call('export.asset', { assetId, format: 'gif', tag: 'missing' }).ok, false)
   const batch = call('export.asset', { assetId, format: 'clips', columns: 4 })
   const batchFiles = unzipSync(Buffer.from(batch.data, 'base64'))
   const list = JSON.parse(Buffer.from(batchFiles['clips.json']))
-  assert.deepEqual(list.clips.map(c => c.tag), ['idle', 'walk', 'run'])
+  assert.deepEqual(
+    list.clips.map((c) => c.tag),
+    ['idle', 'walk', 'run'],
+  )
   for (const clip of list.clips) {
     const data = JSON.parse(Buffer.from(batchFiles[clip.metadata]))
     assert.equal(data.frames.length, 8)
-    assert.ok(data.frames.every(f => f.tag === clip.tag))
+    assert.ok(data.frames.every((f) => f.tag === clip.tag))
     assert.ok(batchFiles[clip.image])
   }
 })
@@ -168,10 +177,48 @@ test('sprite sheet import skips margins and spacing without shifting pixels', ()
   set(image, 1, 1, [255, 0, 0, 255])
   set(image, 5, 1, [0, 255, 0, 255])
   const source = call('image.import', { name: 'Padded', png: png(image).toString('base64') })
-  const sliced = call('spritesheet.slice', { assetId: source.assetId, width: 3, height: 4, margin: 1, spacing: 1, duration: 90 })
+  const sliced = call('spritesheet.slice', {
+    assetId: source.assetId,
+    width: 3,
+    height: 4,
+    margin: 1,
+    spacing: 1,
+    duration: 90,
+  })
   assert.equal(sliced.asset.frames.length, 2)
   assert.deepEqual(get(render(sliced.assetId, 0), 0, 0), [255, 0, 0, 255])
   assert.deepEqual(get(render(sliced.assetId, 1), 0, 0), [0, 255, 0, 255])
   assert.equal(sliced.asset.frames[1].duration, 90)
-  assert.equal(engine.call('spritesheet.slice', { assetId: source.assetId, width: 3, height: 4, margin: 0, spacing: 1 }).ok, false)
+  assert.equal(
+    engine.call('spritesheet.slice', { assetId: source.assetId, width: 3, height: 4, margin: 0, spacing: 1 })
+      .ok,
+    false,
+  )
+})
+
+test('exported trimmed and scaled sheet restores animation pixels, tags and timing', () => {
+  const original = call('generator.create_character', { motion: 'set' })
+  const exported = call('export.asset', {
+    assetId: original.assetId,
+    format: 'sheet',
+    trim: true,
+    padding: 2,
+    scale: 2,
+  })
+  const files = unzipSync(Buffer.from(exported.data, 'base64'))
+  const metadata = JSON.parse(Buffer.from(files['sheet.json']))
+  const sheet = call('image.import', {
+    name: 'Sheet',
+    png: Buffer.from(files['sheet.png']).toString('base64'),
+  })
+  const restored = call('spritesheet.restore', { assetId: sheet.assetId, metadata })
+  assert.equal(restored.asset.frames.length, 24)
+  for (let i = 0; i < 24; i++) {
+    assert.deepEqual(render(restored.assetId, i), render(original.assetId, i))
+    assert.equal(restored.asset.frames[i].duration, original.asset.frames[i].duration)
+    assert.equal(restored.asset.frames[i].tag, original.asset.frames[i].tag)
+    assert.equal(restored.asset.frames[i].event, original.asset.frames[i].event)
+  }
+  metadata.frames[0].rect[0] = metadata.width
+  assert.equal(engine.call('spritesheet.restore', { assetId: sheet.assetId, metadata }).ok, false)
 })

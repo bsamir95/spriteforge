@@ -369,6 +369,7 @@ const actionItems = [
   ['brushSettings', 'brush', 'Brush studio'],
   ['vector', 'pen-tool', 'Vector paths'],
   ['slice', 'grid-2x2', 'Slice sprite sheet'],
+  ['restoreSheet', 'file-json', 'Restore sprite sheet JSON'],
   ['quality', 'scan-line', 'Quality Lab'],
   ['center', 'sparkles', 'AI Control Center'],
   ['tools', 'terminal', 'Tool registry'],
@@ -1044,6 +1045,21 @@ export async function panelAction(key, v, el) {
         (args) => apply('timeline.frame', { action: 'update', index: s.frame, ...args }),
       )
     }
+    case 'restoreSheet':
+      return dialog(
+        'Restore sprite sheet JSON',
+        'file-json',
+        info('First import the sheet PNG and select it. Choose its Spriteforge JSON metadata to restore animation frames.') +
+          '<label class="control">' + esc(t('Sheet metadata JSON')) + '<input name="metadataFile" type="file" accept=".json,application/json" required></label>',
+        'Restore animation',
+        async (f) => {
+          let metadata
+          try { metadata = JSON.parse(await f.metadataFile.text()) }
+          catch { throw Error(t('Invalid sheet metadata JSON')) }
+          await apply('spritesheet.restore', { metadata }, true)
+          await action('animation')
+        },
+      )
     case 'slice': {
       const {
         result: { suggested },

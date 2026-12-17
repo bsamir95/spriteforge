@@ -26,6 +26,8 @@ Open **Generate → More generators → Character → All cycles**. The traveler
 
 **Export → Parts atlas** saves a transparent texture, a JSON animation manifest and an offline `preview.html`. Open the preview to toggle equipment, switch actions and scrub through frames. This works with layered assets. An imported flat PNG starts as one layer.
 
+To restore a Spriteforge sprite sheet, import its PNG, select it, open Commands with Ctrl+K and choose **Restore sprite sheet JSON**. Select the accompanying JSON file. Frame pixels, durations, tags, events, anchor and pivot are restored to a new single-layer animation. The sheet export is flattened, so its original layers and editing history are not included.
+
 For a game runtime, read `parts.json` in drawing order. For each visible part, crop `rects[part.cel]` from `parts.png` as `[x,y,width,height]` and draw it at `part.x, part.y` on a canvas of `size` pixels. Apply the part opacity and layer blend mode. Frames use milliseconds and carry action tags. The traveler marks foot contact with `step_near` and `step_far`. With MCP or the SDK, use `generator.create_character` with `motion: "set"`, then `export.asset` with `format: "parts"` and the returned asset ID.
 
 ![Eight walking frames exported as a sheet](docs/images/walk-sheet.png)

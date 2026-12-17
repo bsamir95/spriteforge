@@ -499,9 +499,110 @@ edit(
   },
 )
 register(
+  'spritesheet.restore',
+  'Reconstruct an animation from an imported Spriteforge sheet and its JSON metadata.',
+  {
+    ...asset,
+    metadata: z.object({
+      width: size,
+      height: size,
+      scale: int(1, 16),
+      frames: z
+        .array(
+          z.object({
+            id,
+            rect: z.tuple([int(0, 2048), int(0, 2048), size, size]),
+            sourceSize: z.tuple([size, size]),
+            trim: z.tuple([int(0, 2048), int(0, 2048), size, size]),
+            duration: int(10, 60000),
+            tag: z.string().max(96),
+            event: z.string().max(4096).optional(),
+            anchor: z.tuple([z.number(), z.number()]).optional(),
+            pivot: z.tuple([z.number(), z.number()]).optional(),
+            rotated: z.literal(false),
+          }),
+        )
+        .min(1)
+        .max(240),
+    }),
+  },
+  {
+    assetId: 'sheet',
+    metadata: {
+      width: 32,
+      height: 32,
+      scale: 1,
+      frames: [
+        {
+          id: 'hero',
+          rect: [0, 0, 32, 32],
+          sourceSize: [32, 32],
+          trim: [0, 0, 32, 32],
+          duration: 100,
+          tag: 'idle',
+          rotated: false,
+        },
+      ],
+    },
+  },
+  ({ p, store }, o) => {
+    const source = findAsset(p, o.assetId),
+      image = store.render(source),
+      meta = o.metadata
+    check(image.w === meta.width && image.h === meta.height, 'Sheet dimensions do not match metadata')
+    const first = meta.frames[0],
+      [w, h] = first.sourceSize
+    check(w * h * meta.frames.length <= 16777216, 'Restored animation exceeds 16 megapixels')
+    check(
+      meta.frames.every((f) => f.id === first.id && f.sourceSize[0] === w && f.sourceSize[1] === h),
+      'Frames must belong to one asset with one canvas size',
+    )
+    const restored = meta.frames.map((f) => {
+      const [x, y, rw, rh] = f.rect,
+        [tx, ty, tw, th] = f.trim
+      check(
+        x + rw <= image.w &&
+          y + rh <= image.h &&
+          tx + tw <= w &&
+          ty + th <= h &&
+          rw === tw * meta.scale &&
+          rh === th * meta.scale,
+        'Invalid frame bounds in metadata',
+      )
+      return blit(bitmap(w, h), resize(region(image, x, y, rw, rh), tw, th), tx, ty)
+    })
+    const a = store.add(
+      p,
+      source.name + ' animation',
+      source.category,
+      [{ name: 'Sprite', image: restored[0] }],
+      {
+        source: 'Sheet import',
+        references: [source.id],
+        anchor: first.anchor || [0.5, 1],
+        pivot: first.pivot || [0.5, 0.5],
+      },
+    )
+    a.frames = meta.frames.map((f, i) => ({
+      tag: f.tag,
+      duration: f.duration,
+      ...(f.event === undefined ? {} : { event: f.event }),
+      overrides: { [a.layers[0].id]: { pixels: store.put(restored[i]) } },
+    }))
+    return result(a)
+  },
+)
+register(
   'spritesheet.slice',
   'Slice a uniform grid into animation frames, with optional margins and spacing.',
-  { ...asset, width: size, height: size, margin: int(0, 2048).default(0), spacing: int(0, 2048).default(0), duration: int(10, 60000).default(100) },
+  {
+    ...asset,
+    width: size,
+    height: size,
+    margin: int(0, 2048).default(0),
+    spacing: int(0, 2048).default(0),
+    duration: int(10, 60000).default(100),
+  },
   { assetId: 'oak', width: 48, height: 48 },
   ({ p, store }, o) => {
     const a = findAsset(p, o.assetId),
@@ -529,7 +630,13 @@ register(
         b.frames.push({
           duration: o.duration,
           tag: 'Loop',
-          overrides: { [b.layers[0].id]: { pixels: store.put(region(src, o.margin + col * (w + o.spacing), o.margin + row * (h + o.spacing), w, h)) } },
+          overrides: {
+            [b.layers[0].id]: {
+              pixels: store.put(
+                region(src, o.margin + col * (w + o.spacing), o.margin + row * (h + o.spacing), w, h),
+              ),
+            },
+          },
         })
     return result(b)
   },

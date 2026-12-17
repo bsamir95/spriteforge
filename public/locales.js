@@ -1,5 +1,10 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Restore sprite sheet JSON": ["Sprite sheet JSON məlumatından bərpa et", "Восстановить спрайт-лист из JSON"],
+  "First import the sheet PNG and select it. Choose its Spriteforge JSON metadata to restore animation frames.": ["Əvvəlcə sprite sheet PNG faylını idxal edib seçin. Animasiya kadrlarını bərpa etmək üçün ona aid Spriteforge JSON faylını seçin.", "Сначала импортируйте и выберите PNG спрайт-листа. Затем выберите его JSON-файл Spriteforge для восстановления кадров."],
+  "Sheet metadata JSON": ["Sprite sheet JSON faylı", "JSON спрайт-листа"],
+  "Restore animation": ["Animasiyanı bərpa et", "Восстановить анимацию"],
+  "Invalid sheet metadata JSON": ["Sprite sheet JSON faylı düzgün deyil", "Некорректный JSON спрайт-листа"],
   "Sheet margin": ["Vərəqin kənar boşluğu", "Отступ листа"],
   "Cell spacing": ["Kadrlar arası məsafə", "Расстояние между кадрами"],
   "Frame duration · ms": ["Kadr müddəti · ms", "Длительность кадра · мс"],

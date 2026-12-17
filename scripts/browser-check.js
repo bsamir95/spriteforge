@@ -87,7 +87,9 @@ export default async (page, url) => {
   await button('Paint terrain · right click for background').click()
   const map = await page.locator('#canvas').boundingBox()
   await Promise.all([
-    page.waitForResponse((r) => r.url().includes('/api/call') && r.request().postData()?.includes('tilemap.paint') && r.ok()),
+    page.waitForResponse(
+      (r) => r.url().includes('/api/call') && r.request().postData()?.includes('tilemap.paint') && r.ok(),
+    ),
     page.mouse.click(map.x + map.width * 0.1, map.y + map.height * 0.5, { button: 'right' }),
   ])
   await button('Generate').click()
@@ -121,7 +123,8 @@ export default async (page, url) => {
   for await (const chunk of await clipFile.createReadStream()) clipChunks.push(chunk)
   const clipFiles = unzipSync(Buffer.concat(clipChunks))
   const clipMeta = JSON.parse(Buffer.from(clipFiles['sheet.json']).toString())
-  if (clipMeta.frames.length !== 8 || clipMeta.frames.some(f => f.tag !== 'run')) throw Error('Clip export failed')
+  if (clipMeta.frames.length !== 8 || clipMeta.frames.some((f) => f.tag !== 'run'))
+    throw Error('Clip export failed')
   await button('Export asset').click()
   await box.getByLabel('Format').selectOption('clips')
   const batchDownload = page.waitForEvent('download')
@@ -160,6 +163,27 @@ export default async (page, url) => {
   if ((await pixels()) !== before) throw Error('Parts player did not restore the hood')
   await player.screenshot({ path: 'output/playwright/parts.png' })
   await player.close()
+  await page
+    .locator('#import')
+    .setInputFiles({
+      name: 'test-sheet.png',
+      mimeType: 'image/png',
+      buffer: Buffer.from(clipFiles['sheet.png']),
+    })
+  await page.getByText('test-sheet', { exact: true }).first().waitFor()
+  await page.keyboard.press('Control+k')
+  await box.getByLabel('Search').fill('Restore sprite sheet JSON')
+  await button('Restore sprite sheet JSON', box).click()
+  await box
+    .getByLabel('Sheet metadata JSON')
+    .setInputFiles({
+      name: 'sheet.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(clipFiles['sheet.json']),
+    })
+  await button('Restore animation', box).click()
+  await box.waitFor({ state: 'hidden' })
+  await page.getByText('1 / 8', { exact: true }).waitFor()
   await page.reload()
   await page.setViewportSize({ width: 1280, height: 720 })
   await button('Pencil (B)').waitFor()
