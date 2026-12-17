@@ -17,6 +17,8 @@ npm start
 
 Eyni əmrlər Windows, macOS və Linux üçün nəzərdə tutulub. Port tutulubsa, PowerShell-də `$env:PORT=0`, Bash və Zsh-də `export PORT=0` yazıb serveri yenidən başladın. Terminalda göstərilən ünvanı açın. Bu versiya lokal Node.js serveri tələb edir.
 
+Layihə menyusundan **Redaktə edilən layihəni saxla** seçərək `.spriteforge` faylı yaradın. Digər kompüterdə **Redaktə edilən layihəni aç** ilə qatları, kadrları, vektorları və əlaqələri yeni layihə kimi bərpa edə bilərsiniz. Fayl layihənin hazırkı vəziyyətini saxlayır. Undo tarixçəsi və snapshot-lar orijinal bazada qalır. Hazırkı hədd sıxılmamış təsvir məlumatları üçün 12 MB-dır.
+
 Mənbə kodundan başladıqda layihələr `data/studio.sqlite` faylında saxlanır. npm arxivindən quraşdırılmış versiya istifadəçinin ev qovluğunda `.spriteforge/studio.sqlite` faylından istifadə edir. Tarixçəni köçürmək üçün bütün yazan prosesləri dayandırın, bazanın yerləşdiyi qovluğu kopyalayın və `SPRITEFORGE_DB` dəyişənini yeni faylın tam yoluna yönəldin.
 
 ## İlk resurs
@@ -31,6 +33,8 @@ Mənbə kodundan başladıqda layihələr `data/studio.sqlite` faylında saxlan�
 ## Personaj və xəritə
 
 **Generate → More generators → Character → All cycles** seçimi ilə 17 qatlı səyyah yaradın. Vaxt xəttində dayanma, yerimə və qaçışı ayrıca oynadın. Seçilmiş qatı tək göstərərək çəkmənin, əlcəyin və ya şərfin hərəkətinə baxın.
+
+Character Creator-da geyim və saç rəngini, saçın uzunluğunu, çantanı, lələyi və şərfi seçin. Yaradılmış səyyahın **Properties → Create character variant** bölməsində yeni variant yarada bilərsiniz. Variant ilkin generator parametrlərindən yaranır. Əllə çəkilmiş dəyişikliklər orijinal personajda qalır.
 
 | Dayanma | Yerimə | Qaçış |
 | --- | --- | --- |

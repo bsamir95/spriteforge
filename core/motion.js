@@ -38,8 +38,14 @@ register(
   {
     name: label.default('Forest traveler'),
     hood: rgb.default('#368782'),
+    outfit: rgb.optional(),
     scarf: rgb.default('#c94736'),
     skin: rgb.default('#ffc88a'),
+    hair: rgb.default('#895039'),
+    hairstyle: z.enum(['short', 'long']).default('short'),
+    backpack: z.boolean().default(true),
+    feather: z.boolean().default(true),
+    showScarf: z.boolean().default(true),
     motion: z.enum(['idle', 'walk', 'run', 'still', 'set']).default('idle'),
     facing: z.enum(['left', 'right']).default('right'),
     revision: int(1, 2).default(2),
@@ -48,7 +54,10 @@ register(
   { motion: 'walk' },
   ({ p, store }, o) => {
     if (o.revision === 2) return result(buildTraveler(p, store, o))
-    check(o.facing === 'right' && !['run', 'set'].includes(o.motion), 'Use revision 2 for this motion or direction')
+    check(
+      o.facing === 'right' && !['run', 'set'].includes(o.motion),
+      'Use revision 2 for this motion or direction',
+    )
     const shade = (ink, brightness) => adjust(color(ink), { brightness })
     const inks = {
       d: color('#291e35'),

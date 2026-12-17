@@ -292,6 +292,7 @@ function inspector() {
       ${B('metadata', 'pencil', 'Edit properties', 'outline', 'Edit properties')}${B('resize', 'scaling', 'Resize canvas', 'outline', 'Resize canvas')}
       ${B('adjust', 'sun', 'Color adjustments', 'outline', 'Color adjustments')}${B('quality', 'scan-line', 'Quality lab', 'outline', 'Quality lab')}
       ${a.artVersion ? B('remix', 'wand-sparkles', 'Change style', 'soft', 'Change style') : ''}
+      ${a.source === 'Character template' && a.generator?.revision === 2 ? B('characterVariant', 'user-round', 'Create character variant', 'soft', 'Create character variant') : ''}
       ${B('duplicate', 'copy', 'Duplicate asset', 'outline', 'Duplicate asset')}
       <small>Asset ID · ${a.id}</small></div>`
     return

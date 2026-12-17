@@ -20,6 +20,8 @@ The same cottage, oak, elixir, and mushrooms in Pixel art, Flat vector, Cartoon,
 
 Open **Generate → More generators → Character → All cycles**. The traveler has 24 frames facing left or right. Pick a clip in the timeline to loop one action. Select **Solo selected layer** to inspect a glove, boot, or scarf while it moves.
 
+In Character Creator, choose the outfit and hair colors, short or long hair, and the backpack, feather, and scarf. To explore another combination, select a generated traveler and open **Properties → Create character variant**. A variant is a new asset generated from the original settings. Hand-painted edits remain on the original asset.
+
 | Idle | Walk | Run |
 | --- | --- | --- |
 | ![Breathing and blinking](docs/images/idle.gif) | ![Walking](docs/images/walk.gif) | ![Running](docs/images/run.gif) |
@@ -58,6 +60,8 @@ Open [http://127.0.0.1:4173](http://127.0.0.1:4173) and try the bundled **Woodla
 If that port is busy, set `PORT` to `0` and open the URL printed in the terminal. Stop the server with **Ctrl+C**. For a fixed alternative port, use `$env:PORT=4190` in PowerShell or `export PORT=4190` in Bash or Zsh before starting the server. Preferences belong to each browser origin, including its port.
 
 The editor runs on a local Node.js server. GitHub Pages alone cannot run the SQLite engine. The UI adapts to narrow screens, though a keyboard and a larger canvas are recommended for detailed drawing. Local command parsing, MCP descriptions and some diagnostics use English.
+
+Open the project menu and choose **Save editable project** to download a `.spriteforge` file. On another installation, choose **Open editable project** to create a separate copy with layers, cels, vectors, tiles, and asset references intact. The file stores the current project state. Undo history and snapshots remain in the original database. The current format supports up to 12 MB of uncompressed blob data.
 
 | To do this | Open |
 | --- | --- |

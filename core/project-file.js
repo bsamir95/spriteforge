@@ -1,0 +1,171 @@
+import { inflateRawSync } from 'node:zlib'
+import { register, z, id, label, size } from './registry.js'
+import { uid, digest } from './store.js'
+import { check } from './raster.js'
+
+const hash = z.string().regex(/^[a-f0-9]{64}$/)
+const layer = z
+  .object({
+    id,
+    name: label,
+    pixels: hash,
+    mask: hash.optional(),
+    x: z.number().int(),
+    y: z.number().int(),
+    visible: z.boolean(),
+    locked: z.boolean(),
+    opacity: z.number().min(0).max(1),
+    blend: z.enum(['normal', 'multiply', 'screen', 'add']),
+    vector: z.object({ blob: hash, original: hash }).passthrough().optional(),
+  })
+  .passthrough()
+const frame = z
+  .object({
+    duration: z.number().int().min(10).max(60000),
+    tag: z.string().max(96),
+    overrides: z.record(id, z.object({ pixels: hash.optional() }).passthrough()),
+  })
+  .passthrough()
+const asset = z
+  .object({
+    id,
+    name: label,
+    projectId: id,
+    width: size,
+    height: size,
+    layers: z.array(layer).min(1).max(256),
+    frames: z.array(frame).min(1).max(240),
+    selection: hash.optional(),
+    references: z.array(id),
+    category: label,
+  })
+  .passthrough()
+const project = z
+  .object({
+    id,
+    name: label,
+    categories: z.array(label).max(500),
+    style: z
+      .object({
+        palette: z
+          .array(z.string().regex(/^#[0-9a-fA-F]{6}$/))
+          .min(1)
+          .max(256),
+        locked: z.boolean(),
+        references: z.array(id),
+        masters: z.array(id),
+      })
+      .passthrough(),
+    assets: z.record(id, asset),
+  })
+  .passthrough()
+
+function references(p) {
+  const found = new Map()
+  function add(key, length) {
+    if (!key) return
+    if (found.has(key) && found.get(key) !== length) check(false, 'Blob is used with incompatible dimensions')
+    found.set(key, length)
+  }
+  for (const [key, a] of Object.entries(p.assets)) {
+    check(a.id === key && a.projectId === p.id, 'Invalid project asset identity')
+    const ids = new Set(a.layers.map((l) => l.id))
+    check(ids.size === a.layers.length, 'Duplicate layer ID')
+    check(
+      a.references.every((ref) => Object.hasOwn(p.assets, ref)),
+      'Missing asset reference',
+    )
+    if (a.atlasId) check(Object.hasOwn(p.assets, a.atlasId), 'Missing tile atlas')
+    const length = a.width * a.height * 4
+    add(a.selection, length)
+    for (const l of a.layers) {
+      add(l.pixels, length)
+      add(l.mask, length)
+      if (l.vector) {
+        add(l.vector.blob, 0)
+        add(l.vector.original, length)
+      }
+    }
+    for (const f of a.frames)
+      for (const [layerId, over] of Object.entries(f.overrides)) {
+        check(ids.has(layerId), 'Frame refers to a missing layer')
+        add(over.pixels, length)
+      }
+  }
+  check(
+    p.style.references.every((ref) => Object.hasOwn(p.assets, ref)) &&
+      p.style.masters.every((ref) => Object.hasOwn(p.assets, ref)),
+    'Missing style reference',
+  )
+  return found
+}
+
+register(
+  'project.export_file',
+  'Export the current editable project as a portable Spriteforge file.',
+  {},
+  {},
+  ({ p, store }) => {
+    const required = references(project.parse(p)),
+      blobs = {}
+    let total = 0
+    for (const [key, length] of required) {
+      const row = store.db.prepare('SELECT data FROM blobs WHERE id=?').get(key)
+      check(row, 'Missing project blob')
+      const data = inflateRawSync(row.data, { maxOutputLength: length || 4000000 })
+      check((!length || data.length === length) && digest(data) === key, 'Invalid project blob')
+      total += data.length
+      check(total <= 12000000, 'Project file exceeds 12 MB of uncompressed content')
+      blobs[key] = data.toString('base64')
+    }
+    const data = Buffer.from(JSON.stringify({ format: 'spriteforge-project', version: 1, project: p, blobs }))
+    check(data.length <= 18000000, 'Project file exceeds 18 MB')
+    return { data: data.toString('base64'), mimeType: 'application/json', fileName: p.id + '.spriteforge' }
+  },
+  'read',
+)
+
+register(
+  'project.import_file',
+  'Import an editable project file as a separate project.',
+  { data: z.string().max(24000000) },
+  {},
+  (c, o) => {
+    let archive
+    try {
+      archive = JSON.parse(Buffer.from(o.data, 'base64').toString('utf8'))
+    } catch {
+      check(false, 'Invalid project file')
+    }
+    check(archive?.format === 'spriteforge-project' && archive.version === 1, 'Unsupported project file')
+    const p = project.parse(archive.project),
+      required = references(p)
+    check(archive.blobs && typeof archive.blobs === 'object', 'Missing project blobs')
+    let total = 0
+    for (const [key, length] of required) {
+      const encoded = archive.blobs[key]
+      check(
+        typeof encoded === 'string' &&
+          encoded.length <= 16000000 &&
+          /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(encoded),
+        'Invalid project blob encoding',
+      )
+      const data = Buffer.from(encoded, 'base64')
+      total += data.length
+      check(
+        total <= 12000000 &&
+          (!length || data.length === length) &&
+          (length || data.length <= 4000000) &&
+          digest(data) === key,
+        'Invalid project blob',
+      )
+      c.store.put({ data })
+    }
+    p.id = uid()
+    for (const a of Object.values(p.assets)) a.projectId = p.id
+    c.store.save(p, null, 'Import project file')
+    c.p = p
+    return { id: p.id, name: p.name }
+  },
+  'control',
+)

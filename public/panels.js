@@ -125,7 +125,10 @@ async function exportDialog() {
         ['approved', 'Approved assets · ZIP'],
       ]) +
       '<div id="exportClip" hidden>' +
-      opts('tag', 'Animation clip', [['', 'All frames'], ...[...new Set(a.frames.map((f) => f.tag).filter(Boolean))]]) +
+      opts('tag', 'Animation clip', [
+        ['', 'All frames'],
+        ...[...new Set(a.frames.map((f) => f.tag).filter(Boolean))],
+      ]) +
       '</div>' +
       '<div id="scale">' +
       num('scale', 'Nearest-neighbor scale', 1, 1, 16) +
@@ -189,7 +192,7 @@ async function generateDialog() {
     'blocks',
     opts('kind', 'Generator', [
       ['tree', 'Tree · procedural'],
-      ['character', 'Character · woodland traveler'],
+      ['character', 'Character Creator · woodland traveler'],
       ['particle', 'Particles · loop'],
       ['texture', 'Seamless material'],
       ['tiles', 'Autotile atlas'],
@@ -236,8 +239,16 @@ async function generateDialog() {
         info('Edit 17 layers independently. Choose a clip in the timeline to loop just that action.') +
         split(
           field('hood', 'Hood', '#368782', 'color'),
+          field('outfit', 'Outfit color', '#368782', 'color'),
           field('scarf', 'Scarf', '#c94736', 'color'),
           field('skin', 'Skin', '#ffc88a', 'color'),
+          field('hair', 'Hair', '#895039', 'color'),
+        ) +
+        opts('hairstyle', 'Hairstyle', ['short', 'long']) +
+        split(
+          tick('backpack', 'Backpack', true),
+          tick('feather', 'Feather', true),
+          tick('showScarf', 'Show scarf', true),
         ),
       particle:
         split(
@@ -410,6 +421,8 @@ export async function panelAction(key, v, el) {
         null,
         ['newProject', 'folder-plus', 'New project'],
         ['renameProject', 'pencil', 'Rename project'],
+        ['saveProjectFile', 'download', 'Save editable project'],
+        ['openProjectFile', 'upload', 'Open editable project'],
         ['history', 'history', 'History'],
         ['commands', 'command', 'Commands'],
       ])
@@ -418,6 +431,33 @@ export async function panelAction(key, v, el) {
     case 'renameProject':
       return dialog('Rename project', 'folder', field('name', 'Project name', p.name), 'Save', (f) =>
         change('project.update', f),
+      )
+    case 'saveProjectFile': {
+      const r = await api('project.export_file')
+      download(r.result)
+      toast('Editable project saved')
+      break
+    }
+    case 'openProjectFile':
+      return dialog(
+        'Open editable project',
+        'upload',
+        info('The file opens as a new project. Your existing projects are preserved.') +
+          '<label class="control">' +
+          esc(t('Spriteforge project file')) +
+          '<input name="projectFile" type="file" accept=".spriteforge,application/json" required></label>',
+        'Open project',
+        async (f) => {
+          if (f.projectFile.size > 18000000) throw Error(t('Project file is too large'))
+          const data = await new Promise((resolve, reject) => {
+            const reader = new FileReader()
+            reader.onload = () => resolve(String(reader.result).split(',')[1])
+            reader.onerror = () => reject(Error(t('Could not read project file')))
+            reader.readAsDataURL(f.projectFile)
+          })
+          const r = await api('project.import_file', { data })
+          await switchProject(r.result.id)
+        },
       )
     case 'newProject':
       return dialog(
@@ -436,6 +476,39 @@ export async function panelAction(key, v, el) {
     case 'remix':
     case 'forge':
       return (await import('./generator.js')).openGenerator(download, key === 'remix')
+    case 'characterVariant': {
+      if (a.source !== 'Character template' || a.generator?.revision !== 2) return
+      const g = a.generator
+      return dialog(
+        'Create character variant',
+        'user-round',
+        info(
+          'Creates a new character using the original generator settings. Hand-painted edits are not copied.',
+        ) +
+          field('name', 'Asset name', a.name + ' variant', 'text', 'required maxlength="96"') +
+          split(
+            field('hood', 'Hood', g.hood, 'color'),
+            field('outfit', 'Outfit color', g.outfit || g.hood, 'color'),
+            field('scarf', 'Scarf', g.scarf, 'color'),
+          ) +
+          split(
+            field('skin', 'Skin', g.skin, 'color'),
+            field('hair', 'Hair', g.hair || '#895039', 'color'),
+            opts('hairstyle', 'Hairstyle', ['short', 'long'], g.hairstyle || 'short'),
+          ) +
+          split(
+            tick('backpack', 'Backpack', g.backpack ?? true),
+            tick('feather', 'Feather', g.feather ?? true),
+            tick('showScarf', 'Show scarf', g.showScarf ?? true),
+          ),
+        'Create variant',
+        async (f) => {
+          const { projectId, expectedVersion, ...settings } = g
+          await change('generator.create_character', { ...settings, ...f }, true)
+          await action('animation')
+        },
+      )
+    }
     case 'advanced':
       return generateDialog()
     case 'export':
@@ -554,7 +627,10 @@ export async function panelAction(key, v, el) {
         'Art guides',
         'book-open',
         r.result.guides
-           .map((g) => `<details class="item guide-entry"><summary>${esc(t(g.title))}</summary><p>${esc(t(g.purpose))}</p><p>${esc(t(g.rules))}</p><div><strong>${esc(t('Review'))}</strong><p>${esc(t(g.criteria))}</p></div><code>${esc(g.tool)}</code></details>`)
+          .map(
+            (g) =>
+              `<details class="item guide-entry"><summary>${esc(t(g.title))}</summary><p>${esc(t(g.purpose))}</p><p>${esc(t(g.rules))}</p><div><strong>${esc(t('Review'))}</strong><p>${esc(t(g.criteria))}</p></div><code>${esc(g.tool)}</code></details>`,
+          )
           .join(''),
       )
       break
@@ -720,7 +796,10 @@ export async function panelAction(key, v, el) {
           area('palette', 'Palette · hex codes', st.palette.join(' '), 4) +
           tick('locked', 'Constrain generated colors and brush ink', st.locked) +
           info(
-            t('Version {version}. Edits apply to this project. Use Map to palette to update existing pixels.', {version:st.version}),
+            t(
+              'Version {version}. Edits apply to this project. Use Map to palette to update existing pixels.',
+              { version: st.version },
+            ),
           ),
         'Save profile',
         async (f) => {
@@ -1049,13 +1128,20 @@ export async function panelAction(key, v, el) {
       return dialog(
         'Restore sprite sheet JSON',
         'file-json',
-        info('First import the sheet PNG and select it. Choose its Spriteforge JSON metadata to restore animation frames.') +
-          '<label class="control">' + esc(t('Sheet metadata JSON')) + '<input name="metadataFile" type="file" accept=".json,application/json" required></label>',
+        info(
+          'First import the sheet PNG and select it. Choose its Spriteforge JSON metadata to restore animation frames.',
+        ) +
+          '<label class="control">' +
+          esc(t('Sheet metadata JSON')) +
+          '<input name="metadataFile" type="file" accept=".json,application/json" required></label>',
         'Restore animation',
         async (f) => {
           let metadata
-          try { metadata = JSON.parse(await f.metadataFile.text()) }
-          catch { throw Error(t('Invalid sheet metadata JSON')) }
+          try {
+            metadata = JSON.parse(await f.metadataFile.text())
+          } catch {
+            throw Error(t('Invalid sheet metadata JSON'))
+          }
           await apply('spritesheet.restore', { metadata }, true)
           await action('animation')
         },
@@ -1070,7 +1156,10 @@ export async function panelAction(key, v, el) {
         view() +
           info(
             suggested
-              ? t('Detected {columns} × {rows} cells from transparent gutters. Check cell size before extracting.', suggested)
+              ? t(
+                  'Detected {columns} × {rows} cells from transparent gutters. Check cell size before extracting.',
+                  suggested,
+                )
               : 'No regular transparent gutters detected. Enter a cell size.',
           ) +
           dims(suggested?.width || 16, suggested?.height || 16) +

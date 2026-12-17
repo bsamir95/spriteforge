@@ -40,6 +40,9 @@ function palette(o, style) {
     h: '#54303a',
     b: '#895039',
     u: '#bc7447',
+    H: shade(o.hair, -53),
+    B: o.hair,
+    U: shade(o.hair, 51),
     w: '#fff5de',
     g: '#ffce58',
     p: '#462e47',
@@ -49,6 +52,9 @@ function palette(o, style) {
     c: shade(o.hood, -32),
     i: shade(o.hood, 51),
     l: shade(o.hood, 101),
+    T: o.outfit || o.hood,
+    C: shade(o.outfit || o.hood, -32),
+    I: shade(o.outfit || o.hood, 51),
     r: o.scarf,
     f: shade(o.scarf, -51),
     o: shade(o.scarf, 57),
@@ -62,7 +68,7 @@ function palette(o, style) {
   )
 }
 
-function pose(motion, frame, inks, left) {
+function pose(motion, frame, inks, left, hairstyle) {
   const moving = !!steps[motion]
   const running = motion === 'run'
   const dy = rise[motion][frame]
@@ -114,7 +120,7 @@ function pose(motion, frame, inks, left) {
     const handX = shoulder + swing + (running ? 1 : 0)
     const handY = 22 + dy - Math.round(Math.abs(swing) * (running ? 0.45 : 0.24))
     const elbow = [shoulder + Math.round(swing * 0.55) - 1, Math.min(21 + dy, handY + 1)]
-    limb(side + ' arm', [[shoulder, 18 + dy], elbow, [handX, handY - 1]], far ? 'c' : 't', far ? 't' : 'i')
+    limb(side + ' arm', [[shoulder, 18 + dy], elbow, [handX, handY - 1]], far ? 'C' : 'T', far ? 'T' : 'I')
     stamp(
       side + ' glove',
       14,
@@ -150,13 +156,13 @@ function pose(motion, frame, inks, left) {
     16,
     [
       '..dddddddd.',
-      '.dctittttcd',
-      '.dctittgtcd',
-      '.dctittttcd',
-      '.dchhhghhhd',
-      '.dcbubgbbhd',
-      'dctitttttcd',
-      'dcccccccccd',
+      '.dCTITTTTCd',
+      '.dCTITTgTCd',
+      '.dCTITTTTCd',
+      '.dChhhghhhd',
+      '.dCbubgbbhd',
+      'dCTITTTTTCd',
+      'dCCCCCCCCCd',
       '.ddddddddd.',
     ],
     running ? 1 : 0,
@@ -206,7 +212,15 @@ function pose(motion, frame, inks, left) {
     'Hair',
     12,
     9,
-    ['..bbbbubbbhh', '.hubbbbhhbhh', 'hbubhhb..hh.', 'hbbh..h.....', 'hbh.........', '.h..........'],
+    [
+      '..BBBBUBBBHH',
+      '.HUBBBBHHBHH',
+      'HBUBHHB..HH.',
+      'HBBH..H.....',
+      'HBH.........',
+      '.H..........',
+      ...(hairstyle === 'long' ? ['.HBH........', '.HBBH.......', '..HH........'] : []),
+    ],
     lean,
     dy,
   )
@@ -236,7 +250,7 @@ export function buildTraveler(project, store, options) {
   const size = scale * 32
   const clips = motion === 'set' ? ['idle', 'walk', 'run'] : [motion]
   const draw = (clip, i) =>
-    pose(clip, i, inks, facing === 'left').map((part) => ({
+    pose(clip, i, inks, facing === 'left', options.hairstyle).map((part) => ({
       ...part,
       image: resize(part.image, size, size),
     }))
@@ -246,6 +260,11 @@ export function buildTraveler(project, store, options) {
     generator: options,
     anchor: [0.5, 29 / 32],
   })
+  for (const layer of asset.layers) {
+    if (layer.name === 'Backpack') layer.visible = options.backpack
+    if (layer.name === 'Feather') layer.visible = options.feather
+    if (layer.name === 'Scarf' || layer.name === 'Scarf tail') layer.visible = options.showScarf
+  }
   asset.frames = clips.flatMap((clip) =>
     rise[clip].map((_, index) => {
       const overrides = {}

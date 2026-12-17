@@ -96,6 +96,10 @@ export default async (page, url) => {
   await button('More generators', box).click()
   await box.getByLabel('Generator').selectOption('character')
   await box.getByLabel('Motion').selectOption('set')
+  await box.locator('[name="hair"]').fill('#d1a737')
+  await box.getByLabel('Outfit color').fill('#8c49b2')
+  await box.getByLabel('Hairstyle').selectOption('long')
+  await box.getByLabel('Feather').uncheck()
   await button('Generate', box).click()
   await box.waitFor({ state: 'hidden' })
   await page.locator('#insBody').getByText('Scarf', { exact: true }).waitFor()
@@ -113,6 +117,13 @@ export default async (page, url) => {
   await button('Solo selected layer').click()
   await page.getByLabel('Animation clip').selectOption('walk')
   await shot('character')
+  await button('Properties').click()
+  await button('Create character variant').click()
+  await box.getByLabel('Asset name').fill('Violet traveler')
+  await box.getByLabel('Outfit color').fill('#9955bb')
+  await button('Create variant', box).click()
+  await box.waitFor({ state: 'hidden' })
+  await page.getByText('Violet traveler', { exact: true }).first().waitFor()
   await button('Export asset').click()
   await box.getByLabel('Format').selectOption('sheet')
   await box.getByLabel('Animation clip').selectOption('run')
@@ -163,27 +174,41 @@ export default async (page, url) => {
   if ((await pixels()) !== before) throw Error('Parts player did not restore the hood')
   await player.screenshot({ path: 'output/playwright/parts.png' })
   await player.close()
-  await page
-    .locator('#import')
-    .setInputFiles({
-      name: 'test-sheet.png',
-      mimeType: 'image/png',
-      buffer: Buffer.from(clipFiles['sheet.png']),
-    })
+  await page.locator('#import').setInputFiles({
+    name: 'test-sheet.png',
+    mimeType: 'image/png',
+    buffer: Buffer.from(clipFiles['sheet.png']),
+  })
   await page.getByText('test-sheet', { exact: true }).first().waitFor()
   await page.keyboard.press('Control+k')
   await box.getByLabel('Search').fill('Restore sprite sheet JSON')
   await button('Restore sprite sheet JSON', box).click()
-  await box
-    .getByLabel('Sheet metadata JSON')
-    .setInputFiles({
-      name: 'sheet.json',
-      mimeType: 'application/json',
-      buffer: Buffer.from(clipFiles['sheet.json']),
-    })
+  await box.getByLabel('Sheet metadata JSON').setInputFiles({
+    name: 'sheet.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(clipFiles['sheet.json']),
+  })
   await button('Restore animation', box).click()
   await box.waitFor({ state: 'hidden' })
   await page.getByText('1 / 8', { exact: true }).waitFor()
+  const beforeProject = await page.evaluate(async () => (await import('/app.js')).s.projectId)
+  await page.locator('[data-do="project"]').click()
+  const projectDownload = page.waitForEvent('download')
+  await button('Save editable project').click()
+  const downloadedProject = await projectDownload
+  const projectChunks = []
+  for await (const chunk of await downloadedProject.createReadStream()) projectChunks.push(chunk)
+  const projectBytes = Buffer.concat(projectChunks)
+  await page.locator('[data-do="project"]').click()
+  await button('Open editable project').click()
+  await box
+    .getByLabel('Spriteforge project file')
+    .setInputFiles({ name: 'project.spriteforge', mimeType: 'application/json', buffer: projectBytes })
+  await button('Open project', box).click()
+  await box.waitFor({ state: 'hidden' })
+  await page.getByText('Woodland Tales', { exact: true }).first().waitFor()
+  const afterProject = await page.evaluate(async () => (await import('/app.js')).s.projectId)
+  if (afterProject === beforeProject) throw Error('Project import did not open a separate project')
   await page.reload()
   await page.setViewportSize({ width: 1280, height: 720 })
   await button('Pencil (B)').waitFor()
