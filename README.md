@@ -22,6 +22,10 @@ Open **Generate → More generators → Character → All cycles**. The traveler
 
 In Character Creator, choose the outfit and hair colors, short or long hair, and the backpack, feather, and scarf. To explore another combination, select a generated traveler and open **Properties → Create character variant**. A variant is a new asset generated from the original settings. Hand-painted edits remain on the original asset.
 
+For a swing, select **Animation → Timeline tools → Rotate layers together**, choose the arm and equipment layers, and enter their shared pivot, source frame, frame range and angles. The tool writes editable raster cels into those frames and clips pixels outside the canvas. It does not create a persistent skeletal constraint. Undo restores the previous frames.
+
+To separate part of a drawing, select an area on the canvas, select its raster layer and click the scissors in the Layers panel. **Separate selected pixels** moves the selected pixels into a new layer across the timeline. It uses the selection's position in each frame and applies a 50% threshold to soft selections. Vector layers and layers with masks must first be converted or handled separately.
+
 | Idle | Walk | Run |
 | --- | --- | --- |
 | ![Breathing and blinking](docs/images/idle.gif) | ![Walking](docs/images/walk.gif) | ![Running](docs/images/run.gif) |

@@ -117,6 +117,12 @@ export default async (page, url) => {
   await button('Solo selected layer').click()
   await page.getByLabel('Animation clip').selectOption('walk')
   await shot('character')
+  await button('Timeline tools').click()
+  await button('Rotate layers together').click()
+  await box.getByLabel('Last frame').fill('9')
+  await box.getByLabel('End angle °').fill('0')
+  await button('Rotate frames', box).click()
+  await box.waitFor({ state: 'hidden' })
   await button('Properties').click()
   await button('Create character variant').click()
   await box.getByLabel('Asset name').fill('Violet traveler')
@@ -174,6 +180,22 @@ export default async (page, url) => {
   if ((await pixels()) !== before) throw Error('Parts player did not restore the hood')
   await player.screenshot({ path: 'output/playwright/parts.png' })
   await player.close()
+  await page.evaluate(async () => {
+    const app = await import('/app.js')
+    await app.change('selection.create_mask', {
+      assetId: app.s.id,
+      mode: 'rectangle',
+      x: 0,
+      y: 0,
+      width: 8,
+      height: 8,
+    })
+  })
+  await button('Separate selected pixels').click()
+  await box.getByLabel('New layer name').fill('Selected detail')
+  await button('Separate', box).click()
+  await box.waitFor({ state: 'hidden' })
+  await page.getByText('Selected detail', { exact: true }).first().waitFor()
   await page.locator('#import').setInputFiles({
     name: 'test-sheet.png',
     mimeType: 'image/png',

@@ -1,6 +1,6 @@
 import { register, edit, id, label, z, int, coord, point, rgb, frameIndex } from './registry.js'
 import { bitmap, map, get, set, check, hex, inPolygon, bounds, blit, clamp } from './raster.js'
-import { findLayer, editable } from './store.js'
+import { findLayer, editable, uid } from './store.js'
 
 export const presets = [
   { name: 'Pixel', size: 1, round: false, pattern: 'solid', spacing: 1, hardness: 1 },
@@ -11,7 +11,97 @@ export const presets = [
   { name: 'Hatch', size: 10, round: true, pattern: 'hatch', spacing: 1, hardness: 1 },
   { name: 'Dots', size: 3, round: true, pattern: 'solid', spacing: 5, hardness: 1 },
 ]
+edit(
+  'timeline.rotate_group',
+  'Rotate several layers together around a shared pivot and write separate frame cels.',
+  {
+    layerIds: z.array(id).min(1).max(32),
+    sourceFrame: frameIndex,
+    start: frameIndex,
+    end: frameIndex,
+    pivot: point,
+    startAngle: z.number().min(-360).max(360).default(0),
+    endAngle: z.number().min(-360).max(360),
+    ease: z.enum(['linear', 'smooth']).default('linear'),
+  },
+  { layerIds: ['arm', 'sword'], sourceFrame: 0, start: 0, end: 3, pivot: [16, 16], endAngle: 60 },
+  ({ store }, o, a) => {
+    check(a.frames[o.sourceFrame] && o.start <= o.end && a.frames[o.end], 'Invalid frame range')
+    check(new Set(o.layerIds).size === o.layerIds.length, 'Duplicate layer')
+    check(
+      a.width * a.height * (o.end - o.start + 1) * o.layerIds.length <= 48000000,
+      'Rotation exceeds work limit',
+    )
+    const layers = o.layerIds.map((key) => {
+      const layer = findLayer(a, key)
+      editable(a, layer)
+      check(!layer.mask, 'Remove layer masks before rotating this group')
+      return { layer, source: store.render(a, o.sourceFrame, key) }
+    })
+    const [px, py] = o.pivot
+    for (let frame = o.start; frame <= o.end; frame++) {
+      let t = o.end === o.start ? 1 : (frame - o.start) / (o.end - o.start)
+      if (o.ease === 'smooth') t = t * t * (3 - 2 * t)
+      const angle = ((o.startAngle + (o.endAngle - o.startAngle) * t) * Math.PI) / 180
+      const c = Math.cos(angle),
+        s = Math.sin(angle)
+      for (const { layer, source } of layers) {
+        const image = map(source, (_, x, y) =>
+          get(
+            source,
+            Math.round(px + (x - px) * c + (y - py) * s),
+            Math.round(py - (x - px) * s + (y - py) * c),
+          ),
+        )
+        const previous = a.frames[frame].overrides[layer.id] || {}
+        a.frames[frame].overrides[layer.id] = {
+          ...previous,
+          pixels: store.put(image),
+          x: -layer.x,
+          y: -layer.y,
+        }
+      }
+    }
+    return { changedLayers: o.layerIds }
+  },
+)
 register('brush.list', 'List shared brush presets for draw.stroke.', {}, {}, () => ({ presets }), 'read')
+edit(
+  'layer.split_selection',
+  'Move the selected pixels from one raster layer into a new editable layer across every frame.',
+  { layerId: id.optional(), name: label.default('Separated part') },
+  { name: 'Arm' },
+  ({ store }, o, a, l) => {
+    check(a.selection, 'Create a selection first')
+    check(!l.mask && !l.vector, 'Split requires a raster layer without a mask')
+    check(a.width * a.height * a.frames.length <= 48000000, 'Split exceeds work limit')
+    const selection = store.pixels(a, a.selection)
+    const newLayer = { ...l, id: uid(), name: o.name }
+    const results = a.frames.map((f) => {
+      const over = f.overrides[l.id] || {}
+      const source = store.pixels(a, over.pixels || l.pixels)
+      const separated = bitmap(a.width, a.height)
+      const ox = l.x + (over.x || 0),
+        oy = l.y + (over.y || 0)
+      for (let y = 0; y < a.height; y++)
+        for (let x = 0; x < a.width; x++) {
+          if (get(selection, x + ox, y + oy)[3] < 128) continue
+          const i = (y * a.width + x) * 4
+          source.data.copy(separated.data, i, i, i + 4)
+          source.data.fill(0, i, i + 4)
+        }
+      return { over, source: store.put(source), separated: store.put(separated) }
+    })
+    l.pixels = results[0].source
+    newLayer.pixels = results[0].separated
+    a.layers.splice(a.layers.indexOf(l) + 1, 0, newLayer)
+    results.forEach(({ over, source, separated }, i) => {
+      a.frames[i].overrides[l.id] = { ...over, pixels: source }
+      a.frames[i].overrides[newLayer.id] = { ...over, pixels: separated }
+    })
+    return { layerId: newLayer.id, changedLayers: [l.id, newLayer.id] }
+  },
+)
 edit(
   'selection.polygon',
   'Create a closed lasso or polygon selection in canvas space.',

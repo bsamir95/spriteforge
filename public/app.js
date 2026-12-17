@@ -310,7 +310,7 @@ function inspector() {
   </div>`,
     )
     .join('')}</div>
-  <div class="row layerActions">${B('newLayer', 'plus', 'New layer')}${B('copyLayer', 'copy', 'Duplicate layer')}${B('up', 'arrow-up', 'Move up')}${B('down', 'arrow-down', 'Move down')}${grow}${B('deleteLayer', 'trash-2', 'Delete layer')}</div>`
+  <div class="row layerActions">${B('newLayer', 'plus', 'New layer')}${B('copyLayer', 'copy', 'Duplicate layer')}${B('splitLayer', 'scissors', 'Separate selected pixels')}${B('up', 'arrow-up', 'Move up')}${B('down', 'arrow-down', 'Move down')}${grow}${B('deleteLayer', 'trash-2', 'Delete layer')}</div>`
   $('.layerlist').scrollTop = scroll
   $('#alpha').onchange = (e) => run(patchLayer({ opacity: +e.target.value / 100 }))
   $('#blend').onchange = (e) => run(patchLayer({ blend: e.target.value.toLowerCase() }))

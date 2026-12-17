@@ -1012,6 +1012,18 @@ export async function panelAction(key, v, el) {
       )
     case 'duplicate':
       return apply('asset.duplicate', {}, true)
+    case 'splitLayer':
+      return dialog(
+        'Separate selected pixels',
+        'scissors',
+        info('Select an area on the canvas first. Selected pixels move to a new layer across all frames.') +
+          field('name', 'New layer name', 'Separated part', 'text', 'required maxlength="96"') +
+          info(
+            'This works with raster layers without masks. Semi-transparent selections use a 50% threshold.',
+          ),
+        'Separate',
+        (f) => apply('layer.split_selection', { layerId: s.layer, name: f.name }),
+      )
     case 'delete':
       return dialog(
         'Delete asset',
@@ -1047,11 +1059,65 @@ export async function panelAction(key, v, el) {
     case 'timelineMenu':
       return menu(el, [
         ['range', 'between-horizontal-start', 'Frame range & FPS'],
+        ['rotateGroup', 'rotate-cw', 'Rotate layers together'],
         ['insertFrame', 'plus', 'Insert base frame'],
         ['copyCel', 'copy', 'Copy previous cel'],
         ['clearCel', 'eraser', 'Blank cel'],
         ['resetCel', 'refresh-ccw', 'Restore base cel'],
       ])
+    case 'rotateGroup': {
+      const options = a.layers
+        .map(
+          (part) =>
+            '<label class="toggle"><input type="checkbox" name="part" value="' +
+            esc(part.id) +
+            '" ' +
+            (part.id === s.layer ? 'checked' : '') +
+            '>' +
+            esc(part.name) +
+            '</label>',
+        )
+        .join('')
+      return dialog(
+        'Rotate layers together',
+        'rotate-cw',
+        info(
+          'Choose the arm and equipment to rotate together around one pivot. This writes pixels into the selected frames.',
+        ) +
+          '<div class="layerlist">' +
+          options +
+          '</div>' +
+          split(
+            num('pivotX', 'Pivot X', Math.floor(a.width / 2), 0, a.width - 1),
+            num('pivotY', 'Pivot Y', Math.floor(a.height / 2), 0, a.height - 1),
+          ) +
+          split(
+            num('sourceFrame', 'Source frame', s.frame + 1, 1, a.frames.length),
+            num('start', 'First frame', s.frame + 1, 1, a.frames.length),
+            num('end', 'Last frame', a.frames.length, 1, a.frames.length),
+          ) +
+          split(
+            num('startAngle', 'Start angle °', 0, -360, 360),
+            num('endAngle', 'End angle °', 45, -360, 360),
+            opts('ease', 'Interpolation', ['linear', 'smooth']),
+          ) +
+          info(
+            'Pixels beyond the canvas are clipped. Duplicate the asset first if you need to keep the original frames.',
+          ),
+        'Rotate frames',
+        (f) =>
+          apply('timeline.rotate_group', {
+            layerIds: [...document.querySelectorAll('dialog input[name=part]:checked')].map((el) => el.value),
+            sourceFrame: f.sourceFrame - 1,
+            start: f.start - 1,
+            end: f.end - 1,
+            pivot: [f.pivotX, f.pivotY],
+            startAngle: f.startAngle,
+            endAngle: f.endAngle,
+            ease: f.ease,
+          }),
+      )
+    }
     case 'range':
       return dialog(
         'Frame range',
