@@ -27,6 +27,8 @@ const shortlist = new Set([
   'generator.create',
   'generator.variants',
   'generator.pack',
+  'character.preview_direction_set',
+  'character.create_direction_set',
   'asset.inspect',
   'render.preview',
   'quality.validate_asset',

@@ -80,6 +80,14 @@ For a game runtime, read `parts.json` in drawing order. For each visible part, c
 
 For field tools, `mine`, `scythe` and `dig` are one-shot clips. Listen for `mine_impact`, `cut_grass`, `dig_ground` and `lift_soil` at the contact poses. Drive fishing as `fish-cast` → `fish-wait` (loop) → `fish-reel` (one-shot). `cast_line`, `line_land`, `reel_pull` and `line_clear` are animation cues, not gameplay decisions. The local line and float are editable preview cels; use a game-side line if the target can be outside the character cell.
 
+### Build a four-direction character from your artwork
+
+Choose **New asset → Build your character**. For each of front, left, right and back, select a project asset, upload a PNG, or choose a blank canvas and paint it after creating the set. The views need matching canvas dimensions. **Preview four views** validates the selection without saving. **Create editable set** saves independent copies together; it does not overwrite their sources.
+
+To transfer idle and walk onto static layered drawings, choose an optional linked **Rig template** and map each artwork layer to a bound template slot, or match by name. The preview lists unbound layers. It does not automatically split a flat drawing or copy the template’s animated tool cels. Choose **Keep existing animation** to preserve hand-authored frames and their existing rig.
+
+Use **Properties** to switch directions and **Export Center → Four-direction sprite sheet** for PNG+JSON, or **Godot 4 → all four directions**. Use matching clip tags across views. For MCP, call `character.preview_direction_set` and then `character.create_direction_set` with the preview’s `expectedVersion`; `character.export_direction_set` accepts any member of the new set. In compact MCP mode, call the export through `system.invoke`.
+
 ### A generated environment
 
 This river clearing uses a grass-and-water tile grid with editable terrain and vegetation layers. In **Environment**, choose rounded or classic edges. Paint foreground with the left mouse button and background with the right. The brush connects fast strokes and updates nearby tiles, including inner corners. The atlas validator checks compatible neighbor pairs for 16, 47 and 256 tile layouts.

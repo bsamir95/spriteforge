@@ -1,6 +1,7 @@
 import { asset, edit, id, label, point, register, result, z } from './registry.js'
 import { check } from './raster.js'
 import { findAsset } from './store.js'
+import { clipOrder } from './clips.js'
 
 edit(
   'skeleton.add_bone',
@@ -74,7 +75,7 @@ edit(
 register(
   'skeleton.reuse',
   'Create a separate character from base artwork and an equal-size skeleton template. Bind layers with matching names and reuse its pose timelines.',
-  { ...asset, templateId: id, name: label.optional() },
+  { ...asset, templateId: id, name: label.optional(), layerMap: z.record(id, id).optional(), tags: z.array(label).min(1).max(32).optional() },
   { assetId: 'custom-character', templateId: 'rig-template' },
   ({ p, store }, o) => {
     const art = findAsset(p, o.assetId), donor = findAsset(p, o.templateId)
@@ -102,6 +103,25 @@ register(
     const match = new Map(donor.layers
       .filter(({ name }) => donorCounts.get(name) === 1 && layers.has(name) && !duplicates.has(name))
       .map(({ name, id }) => [id, layers.get(name)]))
+    // Mapping keys are artwork layers; values are template layers. Explicit mapping wins over a name match.
+    const explicit = new Set()
+    for (const [sourceId, templateId] of Object.entries(o.layerMap ?? {})) {
+      const index = art.layers.findIndex(({ id }) => id === sourceId)
+      check(index >= 0 && donor.skeleton.bindings.some(({ layerId }) => layerId === templateId),
+        'Map an artwork layer to a bound template layer')
+      check(!explicit.has(templateId), 'Choose one artwork layer for each template slot')
+      explicit.add(templateId)
+      const target = fork.layers[index].id
+      for (const [key, value] of match) if (value === target) match.delete(key)
+      match.set(templateId, target)
+    }
+    const filter = o.tags ? new Set(o.tags) : null
+    const frameMap = new Map(donor.frames.flatMap(({ tag }, index) => !filter || filter.has(tag) ? [[index, 0]] : []))
+    let position = 0
+    for (const index of frameMap.keys()) frameMap.set(index, position++)
+    check(position > 0 && (!filter || o.tags.every((tag) => clipOrder(donor, tag).length)), 'Choose existing template clips')
+    if (filter && fork.clips) fork.clips = fork.clips.filter(({ tag }) => filter.has(tag)).map((clip) =>
+      clip.order ? { ...clip, order: clip.order.map((index) => frameMap.get(index)) } : clip)
     fork.skeleton = {
       ...(donor.skeleton.mirrorX ? { mirrorX: true } : {}),
       bones: structuredClone(donor.skeleton.bones),
@@ -110,7 +130,7 @@ register(
         match.has(layerId) ? [{ layerId: match.get(layerId), boneId, pivot: [...pivot] }] : [],
       ),
     }
-    fork.frames = donor.frames.map(({ tag, duration, event, bonePose, ikTargets, layerOrder }) => ({
+    fork.frames = donor.frames.filter((_, index) => frameMap.has(index)).map(({ tag, duration, event, bonePose, ikTargets, layerOrder }) => ({
       tag, duration, event,
       ...(bonePose ? { bonePose: structuredClone(bonePose) } : {}),
       ...(ikTargets ? { ikTargets: structuredClone(ikTargets) } : {}),

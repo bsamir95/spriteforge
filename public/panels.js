@@ -46,7 +46,7 @@ const travelerDirections = [
 const rigCharacters = [['forest-traveler', 'Forest Traveler'], ['orchard-keeper', 'Orchard Keeper']]
 const skeletalMotions = ['rig-study', 'tool-study', 'farm-study', 'modular-study']
 const skeletalDirections = ['right', 'left']
-const linkedDirectionSet = (a) => Boolean(a?.directionSet && a.directionSet.members?.[a.generator?.facing] === a.id)
+const linkedDirectionSet = (a) => Boolean(a?.directionSet && Object.values(a.directionSet.members).includes(a.id))
 const groupName = (a) => a.name.replace(/ · (Front|Left|Right|Back)$/, '')
 const info = (text) => `<p class="muted">${esc(t(text))}</p>`
 const view = (id = s.id, head) =>
@@ -198,7 +198,7 @@ const materialNames = [
   'mud',
   'marble',
 ]
-async function generateDialog() {
+async function generateDialog(characterPreset = false) {
   let a = asset()
   dialog(
     'More generators',
@@ -319,8 +319,16 @@ async function generateDialog() {
     }
     $('#params').style = 'display:grid;gap:13px'
   }
-  $('[name=kind]').onchange = params
+  const kind = $('[name=kind]')
+  if (characterPreset) kind.value = 'character'
+  kind.onchange = params
   params()
+  if (characterPreset) {
+    const motion = $('[name=motion]')
+    motion.value = 'modular-study'
+    motion.onchange()
+    $('[name=facing]').value = 'all'
+  }
 }
 async function center() {
   let [{ result: r }, { result: cap }] = await Promise.all([api('history.list'), api('system.capabilities')])
@@ -406,7 +414,111 @@ async function loadCurrent() {
   const { load } = await import('./app.js')
   await load()
 }
+
+const customViews = [['down', 'Front (down)'], ['left', 'Left'], ['right', 'Right'], ['up', 'Back (up)']]
+function pngData(file) {
+  if (file.size > 3700000) throw Error(t('Choose a PNG under 3.7 MB.'))
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onerror = () => reject(Error(t('Could not read this PNG.')))
+    reader.onload = () => resolve(String(reader.result).split(',')[1])
+    reader.readAsDataURL(file)
+  })
+}
+function customCharacterDialog(project) {
+  const assetMap = new Map(project.assets.map((a) => [a.id, a]))
+  const sources = project.assets.map((a) => [a.id, a.name])
+  const templates = project.assets.filter((a) => a.skeleton && a.directionSet?.members?.down === a.id)
+  let review, revision = 0
+  dialog('Build your character', 'user-round-plus',
+    B('quickCharacterTemplate', 'copy', 'Start from a built-in template', 'outline', 'Start from a built-in template') +
+    field('name', 'Asset name', 'New character', 'text', 'required maxlength="96"') +
+    info('Choose existing artwork, upload a PNG, or start with a blank canvas for each direction.') +
+    customViews.map(([direction, label]) => `<fieldset class="custom-view"><legend>${esc(t(label))}</legend>` +
+      split(opts(direction, label + ' · source', [['', 'Blank canvas'], ...sources], ''),
+        `<label class="control">${esc(t('Or upload PNG'))}<input type="file" name="png_${direction}" accept="image/png,.png"></label>`) +
+      '<div data-mapping="' + direction + '"></div></fieldset>').join('') +
+    '<details><summary>' + esc(t('Canvas and optional rig')) + '</summary>' +
+    info('Blank canvases use the size below. All four views need the same size.') +
+    split(num('width', 'Width', 32, 8, 512), num('height', 'Height', 32, 8, 512)) +
+    opts('templateId', 'Rig template', [['', 'Keep existing animation'], ...templates.map((a) => [a.id, groupName(a)])], '') +
+    info('A rig template needs static layered assets. It transfers idle and walk, not tool artwork.') + '</details>' +
+    '<section id="custom-review" aria-live="polite"></section>',
+    'Preview four views', async (f) => {
+      if (review) {
+        if (s.projectId !== project.id) throw Error(t('Project changed'))
+        try {
+          await change('character.create_direction_set', { ...review.args, expectedVersion: review.version }, true)
+        } catch (error) {
+          if (error.code === 'CONFLICT') {
+            review = null
+            $('#custom-review').replaceChildren()
+            form.querySelector('.primary').textContent = t('Preview four views')
+          }
+          throw error
+        }
+        return
+      }
+      const generation = revision
+      const views = Object.fromEntries(await Promise.all(customViews.map(async ([direction]) => {
+        const file = f['png_' + direction]
+        if (file?.size) return [direction, { kind: 'png', png: await pngData(file) }]
+        if (!f[direction]) return [direction, { kind: 'blank' }]
+        const layerMap = Object.fromEntries(Object.entries(f)
+          .filter(([key, value]) => key.startsWith('map_' + direction + '_') && value)
+          .map(([key, value]) => [key.slice(('map_' + direction + '_').length), value]))
+        return [direction, { kind: 'asset', assetId: f[direction], ...(f.templateId ? { layerMap } : {}) }]
+      })))
+      const args = { name: f.name, views, width: f.width, height: f.height, ...(f.templateId ? { templateId: f.templateId } : {}) }
+      const { result, version } = await api('character.preview_direction_set', args)
+      if (generation !== revision || !form.isConnected || project.id !== s.projectId) return false
+      review = { args, version }
+      const diagnostics = result.diagnostics
+      $('#custom-review').innerHTML =
+        `<img class="preview" style="width:100%;image-rendering:pixelated" alt="${esc(t('Front, left, right and back'))}" src="data:image/png;base64,${result.data}">` +
+        '<ul>' + diagnostics.views.map((row) => {
+          const title = customViews.find(([direction]) => direction === row.direction)[1]
+          return '<li><strong>' + esc(t(title)) + '</strong>: ' + esc(row.size) +
+            (row.unboundLayers.length ? ' · ' + esc(t('Unbound layers')) + ': ' + esc(row.unboundLayers.join(', ')) : '') + '</li>'
+        }).join('') + '</ul>' +
+        (diagnostics.anchorsDiffer ? info('The foot anchors differ between views.') : '') +
+        (diagnostics.commonClips.length ? info(t('Shared clips') + ': ' + diagnostics.commonClips.join(', ')) :
+          info('No shared animation tag yet. Match tags before exporting.'))
+      form.querySelector('.primary').textContent = t('Create editable set')
+      return false
+    }, true)
+  const form = $('dialog form')
+  const refreshMaps = () => {
+    const before = new FormData(form)
+    const template = assetMap.get(form.elements.templateId.value)
+    for (const [direction] of customViews) {
+      const target = form.querySelector('[data-mapping="' + direction + '"]')
+      const source = assetMap.get(form.elements[direction].value)
+      const donor = assetMap.get(template?.directionSet?.members?.[direction])
+      if (!source || !donor?.skeleton) { target.innerHTML = ''; continue }
+      const bound = new Set(donor.skeleton.bindings.map(({ layerId }) => layerId))
+      const slots = donor.layers.filter(({ id }) => bound.has(id)).map(({ id, name }) => [id, name])
+      target.innerHTML = '<details><summary>' + esc(t('Match artwork layers')) + '</summary>' +
+        source.layers.map((layer) => {
+          const key = 'map_' + direction + '_' + layer.id
+          const prior = before.get(key)
+          return opts(key, layer.name, [['', 'Match by name'], ...slots], prior && bound.has(prior) ? prior : '')
+        }).join('') + '</details>'
+    }
+  }
+  form.addEventListener('input', () => {
+    revision++
+    review = null
+    $('#custom-review').replaceChildren()
+    form.querySelector('.primary').textContent = t('Preview four views')
+  })
+  form.addEventListener('change', (event) => {
+    if (event.target.name === 'templateId' || customViews.some(([d]) => d === event.target.name)) refreshMaps()
+  })
+}
+
 const actionItems = [
+  ['customCharacter', 'user-round-plus', 'Build your character'],
   ['create', 'file-plus', 'New canvas'],
   ['metadata', 'pencil', 'Edit asset properties'],
   ['generate', 'sparkles', 'Generator Lab'],
@@ -449,10 +561,15 @@ export async function panelAction(key, v, el) {
     case 'new':
       return menu(el, [
         ['create', 'file-plus', 'New canvas'],
+        ['customCharacter', 'user-round-plus', 'Build your character'],
         ['generate', 'sparkles', 'Generate asset'],
         ['import', 'import', 'Import PNG'],
         ['newProject', 'folder-plus', 'New project'],
       ])
+    case 'customCharacter':
+      return customCharacterDialog(p)
+    case 'quickCharacterTemplate':
+      return generateDialog(true)
     case 'project':
       return menu(el, [
         ...p.projects.map((x) => ['switch:' + x.id, x.id === p.id ? 'check' : 'folder', x.name]),

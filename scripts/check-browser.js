@@ -4,11 +4,12 @@ import { chromium } from 'playwright'
 import { testServer } from './test-server.js'
 import settings from './settings-check.js'
 import editor from './browser-check.js'
+import customCharacter from './custom-character-check.js'
 
 await mkdir('output/playwright', { recursive: true })
 const browser = await chromium.launch({ channel: process.env.SPRITEFORGE_BROWSER || undefined })
 try {
-  for (const check of [settings, editor]) {
+  for (const check of [settings, editor, customCharacter]) {
     const server = await testServer()
     const page = await browser.newPage()
     page.setDefaultTimeout(12000)

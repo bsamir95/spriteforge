@@ -92,3 +92,32 @@ test('CLI serve exposes the editor, fonts, icons and version on the assigned por
     await server.stop()
   }
 })
+
+test('compact MCP creates the same editable character workflow with a real PNG preview', async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'sf-character-'))
+  const client = new Client({ name: 'character-workflow', version: '1' })
+  t.after(async () => {
+    await client.close()
+    rmSync(dir, { recursive: true, force: true, maxRetries: 5 })
+  })
+  const env = { ...process.env, SPRITEFORGE_DB: join(dir, 'test.sqlite') }
+  await client.connect(new StdioClientTransport({ command: process.execPath, args: ['mcp.js', '--compact'], env }))
+  const { tools } = await client.listTools()
+  const dirs = ['down', 'left', 'right', 'up']
+  const args = { name: 'MCP artist', views: Object.fromEntries(dirs.map((dir) => [dir, { kind: 'blank' }])) }
+  const call = (name, arguments_) => client.callTool({ name, arguments: arguments_ })
+  assert.ok(tools.some(({ name }) => name === 'character.preview_direction_set'))
+  const preview = await call('character.preview_direction_set', args)
+  assert.ok(!preview.isError, JSON.stringify(preview.structuredContent))
+  assert.equal(preview.content.find(({ type }) => type === 'image')?.mimeType, 'image/png')
+  assert.deepEqual(preview.structuredContent.result.diagnostics.views.map(({ direction }) => direction), dirs)
+  const created = await call('character.create_direction_set', { ...args, expectedVersion: preview.structuredContent.version })
+  assert.ok(!created.isError, JSON.stringify(created.structuredContent))
+  assert.deepEqual(Object.keys(created.structuredContent.result.directionSet.members), dirs)
+  const stale = await call('character.create_direction_set', { ...args, expectedVersion: preview.structuredContent.version })
+  assert.equal(stale.structuredContent.error.code, 'CONFLICT')
+  assert.ok(tools.length < 20)
+  const sheet = await call('system.invoke', { tool: 'character.export_direction_set', args: { assetId: created.structuredContent.result.assetId } })
+  assert.ok(!sheet.isError, JSON.stringify(sheet.structuredContent))
+  assert.equal(sheet.structuredContent.result.metadata.frames.length, 4)
+})

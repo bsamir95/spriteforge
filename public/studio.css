@@ -1506,3 +1506,8 @@ body.focus {
     display: none;
   }
 }
+
+.custom-view { border: 1px solid var(--line); border-radius: 8px; margin: 0; padding: 8px 12px 12px; min-width: 0; }
+.custom-view legend { padding: 0 7px; font-weight: 600; }
+.custom-view details { margin-top: 8px; }
+#custom-review img { display: block; margin-top: 10px; }
