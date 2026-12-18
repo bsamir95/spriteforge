@@ -47,3 +47,13 @@ Godot 4-də sağa gediş yoxlamasında eyni sürətlə Knight-ın dayaq sürüş
 2. **Mütləq: mövcud axını başdan sona sınat.** Bir yaradıcı hazır və ya öz qatlı rəsmi ilə dörd görünüşü toplasın, bir kadrı redaktə etsin, geri alsın və oyunda oxutsun. Eyni kiçik işi MCP ilə təkrarla; yalnız bu sınağı dayandıran qüsurları düzəlt.
 3. **Mütləq: bir real mühərrik ixracı və qısa nümunə.** Godot-da dayanma, gediş və bir mövcud iş klipini yoxla. Müddət, təmas hadisəsi və dövr davranışı pozulmasın. Sınaqdan keçən qısa nümunəni istifadəyə hazır saxla. Phaser canlı sınağı yalnız hədəf oyun Phaser-dirsə bu mərhələni bloklayır.
 4. **Sonraya: yeni kliplər, daha zəngin geyimlər, avtomatik qatlara bölmə, mesh və geniş kataloq.** İtələmə, dartma və dırmaşmanı ehtiyat siyahıda saxla. Mütləq üç addım keçəndə animasiya mərhələsini bağla və növbəti modula keç; kosmetik istəklər bölməni açıq saxlamasın.
+
+### Təkrar yoxlama
+
+Əvvəlki redaktə olunan iki pilotun `.spriteforge` faylını götür. Yeni qovluq seç; skript ilkin fayla və istehsal generatoruna toxunmur:
+
+```text
+node scripts/refine-character-pilots.js <pilot.spriteforge> output/character-review [godot-executable]
+```
+
+Nəticə: ayrıca layihə nüsxəsi, iki PNG+JSON dəsti, 1× siluet müqayisəsi və `walk-audit.json`. Ölçü 8 px / 760 ms sürətində hər dayaq fazasının **kadr başlanğıclarına** aiddir; bütün mümkün sürətlər, döngələr və kadrlar arasındakı vizual sürüşmə haqqında iddia deyil. Godot veriləndə 16 pilot klipi və bir mövcud suvarma klipi mühərrikdə oxudulur. Real yeni istifadəçi sınağı bu daxili testdən ayrı qalır.
