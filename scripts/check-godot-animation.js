@@ -27,11 +27,19 @@ function runGodot(dir, file, args) {
 
 try {
   const characters = ['forest-traveler', 'orchard-keeper']
-  for (const [character, facing] of characters.flatMap((character) => ['right', 'left'].map((facing) => [character, facing]))) {
-    const dir = join(work, character + '-' + facing)
+  const studies = [...characters.map((character) => ({ character, motion: 'farm-study' })),
+    { character: 'forest-traveler', motion: 'modular-study', handProp: 'lantern' }]
+  for (const [study, facing] of studies.flatMap((study) => ['right', 'left'].map((facing) => [study, facing]))) {
+    const dir = join(work, study.motion + '-' + study.character + '-' + facing)
     const pack = join(dir, 'pack')
     mkdirSync(pack, { recursive: true })
-    const { assetId } = call('generator.create_character', { character, facing, motion: 'farm-study', hairstyle: 'long' })
+    const { assetId } = call('generator.create_character', { ...study, facing, hairstyle: 'long' })
+    if (study.motion === 'modular-study') {
+      const donor = call('generator.create_character', { ...study, character: 'orchard-keeper', facing,
+        hairstyle: 'long', outfit: '#8c4960', hair: '#d1a737', handProp: 'parcel' })
+      for (const slot of ['hair', 'outfit', 'headwear', 'prop'])
+        call('character.swap_attachment', { assetId, sourceAssetId: donor.assetId, slot })
+    }
     const { data, metadata } = call('export.engine', { engine: 'godot', ids: [assetId] })
     assert.ok(metadata.clips.every((clip) => clip.direction === facing))
     for (const [name, bytes] of Object.entries(unzipSync(Buffer.from(data, 'base64'))))
@@ -47,11 +55,12 @@ file_logging/enable_file_logging=false
     copyFileSync(new URL('./fixtures/verify-tool-animation.gd', import.meta.url), join(dir, 'verify.gd'))
     runGodot(dir, 'import.log', ['--import'])
     assert.ok(readdirSync(join(dir, '.godot', 'imported')).some((name) => /^atlas\.png-.*\.ctex$/.test(name)))
-    const report = runGodot(dir, 'playback.log', ['--fixed-fps', '60', '--quit-after', '900', '--script', 'res://verify.gd'])
+    const report = runGodot(dir, 'playback.log', ['--fixed-fps', '60', '--quit-after', '1200', '--script', 'res://verify.gd'])
     assert.match(report, /Four boundaries matched the rendered pixels\./)
     assert.match(report, /Carry handoff and both loops passed\./)
     assert.match(report, /Tilling, plant and harvest markers passed\./)
-    console.log(character + ' ' + facing + '\n' + report.trim())
+    if (study.motion === 'modular-study') assert.match(report, /Modular idle and walk loops passed\./)
+    console.log(study.motion + ' ' + study.character + ' ' + facing + '\n' + report.trim())
   }
 } finally {
   engine.store.db.close()

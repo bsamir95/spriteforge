@@ -17,11 +17,16 @@ const waterDrops = [
   [[24, 25], [26, 26], [25, 28]],
   [[24, 26], [25, 27], [26, 29]],
 ]
+const handProps = {
+  lantern: ['..ddd..', '..d.d..', '.ddddd.', '.dgygd.', '.dygyd.', '.dgygd.', '..ddd..'],
+  parcel: ['...ddd.', '..ddbd.', '.dugudd', '.dububd', '.dbgbbd', '.dbbbbd', '..dddd.'],
+}
 
 export function buildTravelerSkeleton(project, store, options, art, draw, canUpright, canTipped) {
   const { scale } = options
   const direction = options.facing
-  const withCarry = options.motion === 'farm-study'
+  const modular = options.motion === 'modular-study'
+  const withCarry = options.motion === 'farm-study' || modular
   const withAxe = options.motion === 'tool-study' || withCarry
   const orchard = options.character === 'orchard-keeper'
   const px = ([x, y]) => [x * scale, y * scale]
@@ -53,12 +58,19 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
   for (const name of ['Backpack', 'Tunic', 'Scarf', 'Scarf tail']) bind(name, 'torso', 16, 18)
   for (const name of ['Hood', 'Feather', 'Face', 'Hair', 'Eyes']) bind(name, 'head', 16, 13)
   for (const name of ['Watering can', 'Water drops']) bind(name, 'near-hand', 16, 22)
-  if (orchard) {
-    drawOrchardKeeper(drawing, options.hairstyle === 'long')
+  if (orchard || modular) {
+    if (orchard) drawOrchardKeeper(drawing, options.hairstyle === 'long')
+    else for (const { layer } of orchardSecondary) part(layer)
     for (const { layer, id, parent, offset, pivot } of orchardSecondary) {
       addBone(id, parent, ...offset)
       bind(layer, id, ...pivot)
     }
+  }
+  if (modular) {
+    bind('Hand prop', 'near-hand', 16, 22)
+    const rows = handProps[options.handProp]
+    if (rows) stamp('Hand prop', 13, 21, rows)
+    else part('Hand prop')
   }
   if (withAxe) {
     bind('Axe', 'near-hand', 16, 22)
@@ -87,12 +99,12 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
   }
   for (const { name, image } of parts) sources.set(name, image)
   const drawOrder = [
-    ...(orchard ? orchardSecondary.map(({ layer }) => layer) : []),
+    ...(orchard || modular ? orchardSecondary.map(({ layer }) => layer) : []),
     'Scarf tail', 'Far thigh', 'Far shin', 'Far boot', 'Far upper sleeve', 'Far forearm', 'Far glove',
     'Near thigh', 'Near shin', 'Near boot', 'Backpack', 'Tunic', 'Hood', 'Feather', 'Face', 'Hair', 'Eyes',
     'Near upper sleeve', 'Near forearm', 'Watering can', ...(withAxe ? ['Axe'] : []),
     ...(withCarry ? ['Basket', 'Hoe', 'Seeds', 'Harvest beet'] : []),
-    'Near glove', 'Water drops', 'Scarf',
+    ...(modular ? ['Hand prop'] : []), 'Near glove', 'Water drops', 'Scarf',
   ]
   const scaled = new Map([...sources].map(([name, image]) => [name, resize(image, 32 * scale, 32 * scale)]))
   const asset = store.add(project, options.name, 'Characters', drawOrder.map((name) => ({
@@ -102,6 +114,7 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
     generator: options,
     anchor: [0.5, 29 / 32],
     clips: [
+      ...(modular ? [{ tag: 'idle', direction, loop: true }] : []),
       { tag: 'walk', direction, loop: true },
       { tag: 'water', direction, loop: false },
       ...(withAxe ? toolClips.map(({ tag }) => ({ tag, direction, loop: false })) : []),
@@ -143,6 +156,9 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
     if (index % 4 === 0) pose.event = index ? 'step_far' : 'step_near'
     return pose
   })
+  const idle = modular ? [0, -0.35, -0.55, -0.2].map((hips, index) => frame('idle', [320, 210, 260, 210][index], {
+    'near-foot': [16, 27], 'far-foot': [19, 27], 'near-hand': [14, 22 + hips], 'far-hand': [19, 22 + hips],
+  }, hips, 0)) : []
   const can = asset.layers.find((layer) => layer.name === 'Watering can').id
   const drops = asset.layers.find((layer) => layer.name === 'Water drops').id
   const glove = asset.layers.find((layer) => layer.name === 'Near glove').id
@@ -160,7 +176,7 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
     if (index === 2) pose.event = 'pour'
     return pose
   })
-  asset.frames = [...walk, ...water]
+  asset.frames = [...idle, ...walk, ...water]
   function heldOrder(prop) {
     const farGlove = asset.layers.find((layer) => layer.name === 'Far glove').id
     const farForearm = asset.layers.find((layer) => layer.name === 'Far forearm').id
@@ -231,6 +247,12 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
       }),
     ))
   }
-  if (orchard) keyOrchardSecondary(asset)
+  if (modular) {
+    const prop = asset.layers.find(({ name }) => name === 'Hand prop').id
+    for (const pose of asset.frames) {
+      if (!['idle', 'walk'].includes(pose.tag)) pose.overrides[prop] = { opacity: 0 }
+    }
+  }
+  if (orchard || modular) keyOrchardSecondary(asset)
   return asset
 }

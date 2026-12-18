@@ -35,7 +35,7 @@ const traveler = [
 ]
 register(
   'generator.create_character',
-  'Create an editable traveler in one or four directions, or build a left- or right-facing rig study with Forest Traveler or Orchard Keeper artwork.',
+  'Create an editable traveler, a side-facing rig study, or a modular character with interchangeable appearance slots.',
   {
     name: label.optional(),
     character: z.enum(['forest-traveler', 'orchard-keeper']).default('forest-traveler'),
@@ -48,17 +48,19 @@ register(
     backpack: z.boolean().default(true),
     feather: z.boolean().default(true),
     showScarf: z.boolean().default(true),
-    motion: z.enum(['idle', 'walk', 'run', 'still', 'set', 'water', 'farming', 'rig-study', 'tool-study', 'farm-study']).default('idle'),
+    motion: z.enum(['idle', 'walk', 'run', 'still', 'set', 'water', 'farming', 'rig-study', 'tool-study', 'farm-study', 'modular-study']).default('idle'),
+    handProp: z.enum(['none', 'lantern', 'parcel']).optional(),
     facing: z.enum(['left', 'right', 'down', 'up', 'all']).default('right'),
     revision: int(1, 2).default(2),
     scale: int(1, 8).default(1),
   },
   { motion: 'walk' },
   ({ p, store }, o) => {
-    const skeletal = ['rig-study', 'tool-study', 'farm-study'].includes(o.motion)
+    const skeletal = ['rig-study', 'tool-study', 'farm-study', 'modular-study'].includes(o.motion)
     if (skeletal)
       check(o.revision === 2 && ['right', 'left'].includes(o.facing), 'The skeletal studies require a side-facing revision 2 traveler')
     check(o.character !== 'orchard-keeper' || skeletal, 'Orchard Keeper is available in the skeletal studies')
+    check(o.handProp === undefined || o.motion === 'modular-study', 'Hand props require the modular character study')
     o.name ??= o.character === 'orchard-keeper' ? 'Orchard Keeper' : 'Forest traveler'
     if (o.revision === 2) return result(buildTraveler(p, store, o))
     check(

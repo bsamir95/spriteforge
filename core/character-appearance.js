@@ -1,0 +1,101 @@
+import { asset, id, register, rgb, update, z } from './registry.js'
+import { check, color, hex, map } from './raster.js'
+import { editable, findAsset, findLayer } from './store.js'
+
+// Each appearance slot is a group of independent raster layers. The skeleton,
+// drawing order and clip timeline belong to the character receiving the art.
+const slots = {
+  hair: ['Hair', 'Braid upper', 'Braid end'],
+  outfit: ['Tunic', 'Far upper sleeve', 'Far forearm', 'Near upper sleeve', 'Near forearm', 'Coat back', 'Coat hem'],
+  headwear: ['Hood', 'Feather'],
+  footwear: ['Far boot', 'Near boot'],
+  trousers: ['Far thigh', 'Far shin', 'Near thigh', 'Near shin'],
+  scarf: ['Scarf', 'Scarf tail'],
+  backpack: ['Backpack'],
+  prop: ['Hand prop'],
+}
+
+function slotLayer(character, name) {
+  const layers = character.layers.filter((layer) => layer.name === name)
+  check(layers.length === 1, `Slot requires one ${name} layer`)
+  return layers[0]
+}
+
+register(
+  'character.swap_attachment',
+  'Swap a modular character appearance slot from a compatible character asset. Preserve the target rig, pose timeline and all other artwork. Set replaceCels to replace individually painted cels in the chosen slot.',
+  { ...asset, sourceAssetId: id, slot: z.enum(Object.keys(slots)), replaceCels: z.boolean().default(false) },
+  { assetId: 'character', sourceAssetId: 'wardrobe', slot: 'outfit' },
+  ({ p }, o) => {
+    const target = findAsset(p, o.assetId), source = findAsset(p, o.sourceAssetId)
+    editable(target)
+    check(target.id !== source.id, 'Choose another asset as the appearance source')
+    check(target.skeleton && source.skeleton && target.width === source.width && target.height === source.height,
+      'Appearance requires matching skeletal canvas sizes')
+    check(Boolean(target.skeleton.mirrorX) === Boolean(source.skeleton.mirrorX), 'Choose artwork facing the same direction')
+    const directions = (a) => [...new Set((a.clips ?? []).map(({ direction }) => direction))].sort().join(',')
+    check(directions(target) === directions(source), 'Choose artwork facing the same direction')
+    const targetBones = new Map(target.skeleton.bones.map((bone) => [bone.id, bone]))
+    const sourceBones = new Map(source.skeleton.bones.map((bone) => [bone.id, bone]))
+    const changes = slots[o.slot].map((name) => {
+      const dest = slotLayer(target, name), art = slotLayer(source, name)
+      editable(target, dest)
+      check(!dest.vector && !art.vector, 'Appearance slots require raster layers')
+      const destBinding = target.skeleton.bindings.find(({ layerId }) => layerId === dest.id)
+      const sourceBinding = source.skeleton.bindings.find(({ layerId }) => layerId === art.id)
+      check(destBinding && sourceBinding && destBinding.boneId === sourceBinding.boneId &&
+        destBinding.pivot.every((value, index) => value === sourceBinding.pivot[index]) && dest.x === art.x && dest.y === art.y,
+      `Incompatible binding or pivot for ${name}`)
+      for (let bone = targetBones.get(destBinding.boneId); bone; bone = targetBones.get(bone.parentId)) {
+        const donor = sourceBones.get(bone.id)
+        check(donor && donor.parentId === bone.parentId && bone.offset.every((value, index) => value === donor.offset[index]),
+          `Incompatible rest pose for ${name}`)
+      }
+      check(!source.frames.some((frame) => frame.overrides[art.id]?.pixels), `Source ${name} has frame-specific artwork`)
+      const cels = target.frames.map((frame) => frame.overrides[dest.id]).filter((over) => over?.pixels)
+      check(o.replaceCels || !cels.length, `Target ${name} has painted cels. Explicitly allow replacing them to swap this slot.`)
+      return { dest, art, cels }
+    })
+    for (const { dest, art, cels } of changes) {
+      dest.pixels = art.pixels
+      dest.visible = art.visible
+      dest.opacity = art.opacity
+      dest.blend = art.blend
+      if (art.mask) dest.mask = art.mask
+      else delete dest.mask
+      for (const cel of cels) delete cel.pixels
+    }
+    if (!target.references.includes(source.id)) target.references.push(source.id)
+    return update(target, changes.map(({ dest }) => dest.id))
+  },
+)
+
+register(
+  'palette.map_layers',
+  'Map RGB colors simultaneously within selected raster layers and their painted cels. Preserve alpha, masks and all unselected artwork.',
+  { ...asset, layerIds: z.array(id).min(1).max(256), mapping: z.array(z.object({ from: rgb, to: rgb })).min(1).max(256) },
+  { assetId: 'character', layerIds: ['hair'], mapping: [{ from: '#895039', to: '#6a4f8d' }] },
+  ({ p, store }, o) => {
+    const target = findAsset(p, o.assetId)
+    editable(target)
+    const layers = [...new Set(o.layerIds)].map((layerId) => findLayer(target, layerId))
+    const mapping = new Map(o.mapping.map(({ from, to }) => [from.toLowerCase(), color(to)]))
+    check(mapping.size === o.mapping.length, 'Each source color must appear only once')
+    if (p.style.locked) {
+      const allowed = new Set(p.style.palette.map((ink) => ink.toLowerCase()))
+      check(o.mapping.every(({ to }) => allowed.has(to.toLowerCase())), 'Mapped colors must belong to the locked palette')
+    }
+    for (const layer of layers) {
+      editable(target, layer)
+      check(!layer.vector, 'Palette mapping requires raster layers')
+      for (const cel of [layer, ...target.frames.map((frame) => frame.overrides[layer.id])]) {
+        if (!cel?.pixels) continue
+        cel.pixels = store.put(map(store.pixels(target, cel.pixels), (rgba) => {
+          const replacement = rgba[3] && mapping.get(hex(rgba))
+          return replacement ? [...replacement.slice(0, 3), rgba[3]] : rgba
+        }))
+      }
+    }
+    return update(target, layers.map(({ id }) => id))
+  },
+)

@@ -44,7 +44,7 @@ const travelerDirections = [
   'right', 'left', ['down', 'Front (down)'], ['up', 'Back (up)'], ['all', 'All four directions'],
 ]
 const rigCharacters = [['forest-traveler', 'Forest Traveler'], ['orchard-keeper', 'Orchard Keeper']]
-const skeletalMotions = ['rig-study', 'tool-study', 'farm-study']
+const skeletalMotions = ['rig-study', 'tool-study', 'farm-study', 'modular-study']
 const skeletalDirections = ['right', 'left']
 const info = (text) => `<p class="muted">${esc(t(text))}</p>`
 const view = (id = s.id, head) =>
@@ -242,12 +242,14 @@ async function generateDialog() {
           opts('motion', 'Motion', [
             ['set', 'All cycles'], ['farming', 'Farming set'], ['rig-study', 'Skeletal walk and water'],
             ['tool-study', 'Skeletal tool study'], ['farm-study', 'Skeletal farming set'],
+            ['modular-study', 'Modular character study'],
             'idle', 'walk', 'run', ['water', 'Watering'], 'still',
           ]),
           opts('facing', 'Facing', travelerDirections),
           num('scale', 'Scale', 1, 1, 8),
         ) +
         opts('character', 'Rig character', rigCharacters, 'forest-traveler') +
+        opts('handProp', 'Hand prop', ['none', 'lantern', 'parcel'], 'none') +
         info('Choose a clip in the timeline to preview that action.') +
         split(
           field('hood', 'Hood', '#368782', 'color'),
@@ -292,12 +294,14 @@ async function generateDialog() {
     }[v]
     $('[name=seed]').parentElement.hidden = v === 'character'
     if (v === 'character') {
-      const motion = $('[name=motion]'), facing = $('[name=facing]'), character = $('[name=character]')
+      const motion = $('[name=motion]'), facing = $('[name=facing]'), character = $('[name=character]'), handProp = $('[name=handProp]')
       const updateRigFields = () => {
         const rigged = skeletalMotions.includes(motion.value)
         for (const option of facing.options) option.disabled = rigged && !skeletalDirections.includes(option.value)
         character.disabled = !rigged
         character.parentElement.hidden = !rigged
+        handProp.disabled = motion.value !== 'modular-study'
+        handProp.parentElement.hidden = handProp.disabled
         if (rigged && !skeletalDirections.includes(facing.value)) facing.value = 'right'
       }
       motion.onchange = updateRigFields
@@ -534,6 +538,35 @@ export async function panelAction(key, v, el) {
           await action('animation')
         },
       )
+    }
+    case 'characterAppearance': {
+      const sources = p.assets.filter((other) => other.id !== id && other.skeleton &&
+        other.width === a.width && other.height === a.height &&
+        Boolean(other.skeleton.mirrorX) === Boolean(a.skeleton.mirrorX))
+      if (!sources.length) {
+        toast('Create another compatible character to use as an appearance source.')
+        return
+      }
+      return dialog('Swap appearance', 'shirt',
+        opts('sourceAssetId', 'Appearance source', sources.map((other) => [other.id, other.name])) +
+        opts('slot', 'Appearance slot', ['hair', 'outfit', 'headwear', 'footwear', 'trousers', 'scarf', 'backpack', 'prop']) +
+        tick('replaceCels', 'Replace painted cels in this slot', false) +
+        info('Uses the source artwork with this character’s existing rig and clip timings.'),
+        'Apply', (f) => apply('character.swap_attachment', f))
+    }
+    case 'hairPalette': {
+      const hair = a.layers.filter(({ name }) => ['Hair', 'Braid upper', 'Braid end'].includes(name))
+      return dialog('Map hair colors', 'palette',
+        info('Enter one original and replacement hex color per line. Only hair layers and their painted cels are changed.') +
+        area('mapping', 'Original and replacement colors', '#895039 #6a4f8d', 4),
+        'Apply', ({ mapping }) => apply('palette.map_layers', {
+          layerIds: hair.map(({ id }) => id),
+          mapping: mapping.trim().split(/\r?\n/).filter((line) => line.trim()).map((line) => {
+            const [from, to, ...rest] = line.trim().split(/\s+/)
+            if (!from || !to || rest.length) throw Error('Enter two hex colors per line')
+            return { from, to }
+          }),
+        }))
     }
     case 'advanced':
       return generateDialog()

@@ -65,8 +65,29 @@ func verify() -> void:
     require(sprite.sprite_frames.get_animation_loop(StringName(walk.name)), "walk must loop")
     print("Four boundaries matched the rendered pixels.")
     await verify_carry(sprite, clips)
+    if clips.has("idle"):
+        await verify_idle_walk(sprite, clips)
     sprite.queue_free()
     quit(1 if failures else 0)
+
+func verify_idle_walk(sprite: AnimatedSprite2D, clips: Dictionary) -> void:
+    var loops := {"count": 0}
+    var repeat := func(): loops.count += 1
+    sprite.animation_looped.connect(repeat)
+    for tag: String in ["idle", "walk", "idle"]:
+        var clip: Dictionary = clips[tag]
+        var name := StringName(clip.name)
+        require(sprite.sprite_frames.get_animation_loop(name), tag + " must loop")
+        loops.count = 0
+        sprite.stop()
+        sprite.play(name)
+        var total := 0.0
+        for frame in clip.frames:
+            total += float(frame.ms) / 1000.0
+        await create_timer(total + 0.08).timeout
+        require(loops.count == 1 and sprite.is_playing(), tag + " did not loop")
+    sprite.animation_looped.disconnect(repeat)
+    print("Modular idle and walk loops passed.")
 
 func verify_carry(sprite: AnimatedSprite2D, clips: Dictionary) -> void:
     var ready := pixels(sprite, clips["carry-idle"], 0)
