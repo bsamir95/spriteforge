@@ -46,6 +46,8 @@ const travelerDirections = [
 const rigCharacters = [['forest-traveler', 'Forest Traveler'], ['orchard-keeper', 'Orchard Keeper']]
 const skeletalMotions = ['rig-study', 'tool-study', 'farm-study', 'modular-study']
 const skeletalDirections = ['right', 'left']
+const linkedDirectionSet = (a) => Boolean(a?.directionSet && a.directionSet.members?.[a.generator?.facing] === a.id)
+const groupName = (a) => a.name.replace(/ · (Front|Left|Right|Back)$/, '')
 const info = (text) => `<p class="muted">${esc(t(text))}</p>`
 const view = (id = s.id, head) =>
   `<img class="preview" src="${preview(id, 0, '', head ? { head } : {})}" alt="${esc(t('Preview'))}">`
@@ -119,6 +121,7 @@ async function exportDialog() {
         ['png', 'PNG · current frame'],
         ['svg', 'SVG · vector paths and embedded raster layers'],
         ['sheet', 'Sprite sheet · PNG + JSON'],
+        ...(linkedDirectionSet(a) ? [['directions', 'Four-direction sprite sheet · PNG + JSON'], ['godot-set', 'Godot 4 · all four directions']] : []),
         ['clips', 'One sprite sheet per clip · ZIP'],
         ['parts', 'Parts atlas · PNG + JSON'],
         ['frames', 'Individual frames · ZIP'],
@@ -152,6 +155,8 @@ async function exportDialog() {
       let { format, tag, ...args } = f,
         r
       if (format === 'svg') r = await api('export.svg', { assetId: s.id, frame: s.frame })
+      else if (format === 'directions') r = await api('character.export_direction_set', { assetId: s.id, columns: args.columns || 16, ...(tag ? { tags: [tag] } : {}) })
+      else if (format === 'godot-set') r = await api('export.engine', { engine: 'godot', ids: ['down', 'left', 'right', 'up'].map((direction) => a.directionSet.members[direction]) })
       else if (['godot', 'phaser'].includes(format))
         r = await api('export.engine', { engine: format, ids: [s.id] })
       else if (format === 'atlas') r = await api('atlas.pack', { ids: s.p.assets.map((a) => a.id), ...args })
@@ -166,10 +171,11 @@ async function exportDialog() {
     },
   )
   $('[name=format]').onchange = (e) => {
-    $('#packing').hidden = !['atlas', 'sheet', 'clips'].includes(e.target.value)
-    $('#exportClip').hidden = !['sheet', 'gif', 'apng', 'frames'].includes(e.target.value)
-    $('#scale').hidden = ['project', 'approved', 'json', 'svg', 'godot', 'phaser'].includes(e.target.value)
+    $('#packing').hidden = !['atlas', 'sheet', 'clips', 'directions'].includes(e.target.value)
+    $('#exportClip').hidden = !['sheet', 'gif', 'apng', 'frames', 'directions'].includes(e.target.value)
+    $('#scale').hidden = ['project', 'approved', 'json', 'svg', 'godot', 'phaser', 'directions', 'godot-set'].includes(e.target.value)
     $('[name=columns]').parentElement.hidden = e.target.value === 'atlas'
+    for (const key of ['padding', 'extrude', 'trim']) $(`[name=${key}]`).parentElement.hidden = e.target.value === 'directions'
   }
 }
 const materialNames = [
@@ -298,7 +304,7 @@ async function generateDialog() {
       const motion = $('[name=motion]'), facing = $('[name=facing]'), character = $('[name=character]'), handProp = $('[name=handProp]'), bodyShape = $('[name=bodyShape]')
       const updateRigFields = () => {
         const rigged = skeletalMotions.includes(motion.value)
-        const directions = motion.value === 'modular-study' ? ['right', 'left', 'down', 'up'] : skeletalDirections
+        const directions = motion.value === 'modular-study' ? travelerDirections.map((entry) => Array.isArray(entry) ? entry[0] : entry) : skeletalDirections
         for (const option of facing.options) option.disabled = rigged && !directions.includes(option.value)
         character.disabled = !rigged
         character.parentElement.hidden = !rigged
@@ -560,19 +566,36 @@ export async function panelAction(key, v, el) {
         info('Uses the source artwork with this character’s existing rig and clip timings.'),
         'Apply', (f) => apply('character.swap_attachment', f))
     }
+    case 'directionAppearance': {
+      const sources = p.assets.filter((other) => other.generator?.facing === 'down' && linkedDirectionSet(other) &&
+        other.directionSet.id !== a.directionSet.id && other.width === a.width && other.height === a.height &&
+        (other.generator?.bodyShape || 'standard') === (a.generator?.bodyShape || 'standard'))
+      if (!sources.length) return toast('Create another compatible four-direction set first.')
+      return dialog('Swap appearance in all directions', 'shirt',
+        opts('sourceAssetId', 'Appearance source', sources.map((other) => [other.id, groupName(other)])) +
+        opts('slot', 'Appearance slot', ['hair', 'outfit', 'headwear', 'footwear', 'trousers', 'scarf', 'backpack', 'prop', 'weapon']) +
+        tick('replaceCels', 'Replace painted cels in this slot', false),
+        'Apply', ({ slot, ...f }) => apply('character.swap_direction_set', { ...f, slots: [slot] }))
+    }
+    case 'duplicateDirectionSet':
+      return dialog('Duplicate all directions', 'copy',
+        field('name', 'Asset name', groupName(a) + ' variant', 'text', 'required maxlength="96"'),
+        'Create variant', (f) => apply('character.duplicate_direction_set', f, true))
     case 'hairPalette': {
       const hair = a.layers.filter(({ name }) => ['Hair', 'Braid upper', 'Braid end'].includes(name))
       return dialog('Map hair colors', 'palette',
         info('Enter one original and replacement hex color per line. Only hair layers and their painted cels are changed.') +
-        area('mapping', 'Original and replacement colors', '#895039 #6a4f8d', 4),
-        'Apply', ({ mapping }) => apply('palette.map_layers', {
-          layerIds: hair.map(({ id }) => id),
-          mapping: mapping.trim().split(/\r?\n/).filter((line) => line.trim()).map((line) => {
+        area('mapping', 'Original and replacement colors', '#895039 #6a4f8d', 4) +
+        (linkedDirectionSet(a) ? tick('allDirections', 'Apply to all four directions', true) : ''),
+        'Apply', ({ mapping, allDirections }) => {
+          const colors = mapping.trim().split(/\r?\n/).filter((line) => line.trim()).map((line) => {
             const [from, to, ...rest] = line.trim().split(/\s+/)
             if (!from || !to || rest.length) throw Error('Enter two hex colors per line')
             return { from, to }
-          }),
-        }))
+          })
+          return allDirections ? apply('character.map_hair_direction_set', { mapping: colors }) :
+            apply('palette.map_layers', { layerIds: hair.map(({ id }) => id), mapping: colors })
+        })
     }
     case 'advanced':
       return generateDialog()
@@ -890,18 +913,20 @@ export async function panelAction(key, v, el) {
     }
     case 'bodyVariant':
       return dialog('Create body variant', 'person-standing',
-        field('name', 'Asset name', a.name + ' variant', 'text', 'required maxlength="96"') +
+        field('name', 'Asset name', (linkedDirectionSet(a) ? groupName(a) : a.name) + ' variant', 'text', 'required maxlength="96"') +
         opts('shape', 'Body proportions', ['compact', 'slender'], 'compact') +
+        (linkedDirectionSet(a) ? tick('allDirections', 'Apply to all four directions', true) : '') +
         info('Retargets the current standard character and its appearance to a new editable body. The master stays available.'),
-        'Create variant', (f) => apply('character.retarget_body', f, true))
+        'Create variant', ({ allDirections, ...f }) => apply(allDirections ? 'character.retarget_direction_set' : 'character.retarget_body', f, true))
     case 'secondaryMotion': {
       const settings = a.secondaryMotion || { hair: 100, coat: 100, scarf: 100 }
       return dialog('Secondary motion', 'wind',
         info('Recalculates hair, coat and scarf keys using the existing body poses and clip timing.') +
         num('hair', 'Hair motion %', settings.hair, 0, 150) +
         num('coat', 'Coat motion %', settings.coat, 0, 150) +
-        num('scarf', 'Scarf motion %', settings.scarf, 0, 150),
-        'Apply', (f) => apply('character.secondary_motion', f))
+        num('scarf', 'Scarf motion %', settings.scarf, 0, 150) +
+        (linkedDirectionSet(a) ? tick('allDirections', 'Apply to all four directions', true) : ''),
+        'Apply', ({ allDirections, ...f }) => apply(allDirections ? 'character.secondary_direction_set' : 'character.secondary_motion', f))
     }
     case 'normalize':
       return apply('style.normalize')

@@ -1,5 +1,11 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Four-direction sprite sheet · PNG + JSON": ["Dörd istiqamətli sprite sheet · PNG + JSON", "Спрайт-лист четырех направлений · PNG + JSON"],
+  "Godot 4 · all four directions": ["Godot 4 · dörd istiqamət", "Godot 4 · четыре направления"],
+  "Swap appearance in all directions": ["Bütün istiqamətlərdə görünüşü dəyiş", "Заменить внешний вид во всех направлениях"],
+  "Duplicate all directions": ["Dörd istiqaməti kopyala", "Копировать все направления"],
+  "Apply to all four directions": ["Dörd istiqamətə tətbiq et", "Применить ко всем четырем направлениям"],
+  "Create another compatible four-direction set first.": ["Əvvəl uyğun dörd istiqamətli personaj dəsti yarat.", "Сначала создайте другой совместимый комплект четырех направлений."],
   "Modular character study": ["Modul personaj dəsti", "Модульный персонаж"],
   "Hand prop": ["Əl əşyası", "Предмет в руке"],
   "Swap appearance": ["Görünüşü dəyiş", "Заменить внешний вид"],

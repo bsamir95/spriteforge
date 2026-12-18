@@ -297,6 +297,7 @@ function inspector() {
       ${a.generator?.motion === 'modular-study' && a.skeleton ? B('characterAppearance', 'shirt', 'Swap appearance', 'soft', 'Swap appearance') + B('hairPalette', 'palette', 'Map hair colors', 'outline', 'Map hair colors') : a.source === 'Character template' && a.generator?.revision === 2 ? B('characterVariant', 'user-round', 'Create character variant', 'soft', 'Create character variant') : ''}
       ${a.generator?.motion === 'modular-study' && a.skeleton && (!a.generator.bodyShape || a.generator.bodyShape === 'standard') ? B('bodyVariant', 'person-standing', 'Create body variant', 'outline', 'Create body variant') : ''}
       ${a.generator?.motion === 'modular-study' && a.skeleton ? B('secondaryMotion', 'wind', 'Secondary motion', 'outline', 'Secondary motion') : ''}
+      ${a.directionSet?.members?.[a.generator?.facing] === a.id ? B('directionAppearance', 'shirt', 'Swap appearance in all directions', 'soft', 'Swap appearance in all directions') + B('duplicateDirectionSet', 'copy', 'Duplicate all directions', 'outline', 'Duplicate all directions') : ''}
       ${B('duplicate', 'copy', 'Duplicate asset', 'outline', 'Duplicate asset')}
       <small>Asset ID · ${a.id}</small></div>`
     return
