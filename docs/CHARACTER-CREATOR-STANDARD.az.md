@@ -40,3 +40,10 @@ Godot 4-də sağa gediş yoxlamasında eyni sürətlə Knight-ın dayaq sürüş
 - [Aseprite Timeline](https://aseprite.org/docs/timeline/) və [Onion Skinning](https://aseprite.org/docs/onion-skinning/): kadrı çəkərkən əvvəlki və sonrakı kadrı görmək, kadr və qatları bir vaxt xəttində idarə etmək.
 - [Spine First Steps](https://esotericsoftware.com/spine-first-steps) və [Skins](https://en.esotericsoftware.com/spine-skins): skeletin quruluşunu hərəkətdən ayırmaq və dəyişən geyimi eyni bağlama nöqtələrinə taxmaq. Meshlə deformasiya bu mərhələnin şərti deyil.
 - [MCP Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools): önizləmədə şəkil və struktur nəticəni ayrı təqdim etmək. Texniki hesabat rəssamın gözünü əvəz etmir.
+
+## Animasiya bölməsini bağlama planı
+
+1. **Mütləq: iki pilotun əsas qüsurunu düzəlt.** Orkdan şərfi və ucunu ayrı qatlarda çıxar, Knight üçün qısa plaşı ayrıca saxla. Əvvəl rəngsiz 1× silueti təsdiqlə, sonra yalnız gedişdə addım və oyun sürətini uyğunlaşdır. Yeni klip lazım deyil.
+2. **Mütləq: mövcud axını başdan sona sınat.** Bir yaradıcı hazır və ya öz qatlı rəsmi ilə dörd görünüşü toplasın, bir kadrı redaktə etsin, geri alsın və oyunda oxutsun. Eyni kiçik işi MCP ilə təkrarla; yalnız bu sınağı dayandıran qüsurları düzəlt.
+3. **Mütləq: bir real mühərrik ixracı və qısa nümunə.** Godot-da dayanma, gediş və bir mövcud iş klipini yoxla. Müddət, təmas hadisəsi və dövr davranışı pozulmasın. Sınaqdan keçən qısa nümunəni istifadəyə hazır saxla. Phaser canlı sınağı yalnız hədəf oyun Phaser-dirsə bu mərhələni bloklayır.
+4. **Sonraya: yeni kliplər, daha zəngin geyimlər, avtomatik qatlara bölmə, mesh və geniş kataloq.** İtələmə, dartma və dırmaşmanı ehtiyat siyahıda saxla. Mütləq üç addım keçəndə animasiya mərhələsini bağla və növbəti modula keç; kosmetik istəklər bölməni açıq saxlamasın.
