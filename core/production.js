@@ -5,6 +5,7 @@ import { validateTiles } from './terrain.js'
 import { capabilities } from './providers.js'
 import { apng, gif, pack, zip, jsonFile } from './pack.js'
 import { partsPlayer } from './parts-player.js'
+import { frameGameMetadata } from './game-metadata.js'
 import { clipOrder, clipSettings } from './clips.js'
 import { framePlacements } from './layer-placement.js'
 import pkg from '../package.json' with { type: 'json' }
@@ -382,7 +383,7 @@ function partsAtlas(store, asset, scale) {
         },
       ]
     })
-    return { tag, duration, event, parts }
+    return { tag, duration, event, parts, ...frameGameMetadata(asset, frame) }
   })
   const { image, metadata } = pack(items, { atlas: true, scale })
   // Shelf packing can reorder textures. Restore the indices used by parts.

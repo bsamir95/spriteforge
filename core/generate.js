@@ -21,6 +21,7 @@ import { styles, subjects } from './illustration.js'
 import { sample, adapt, materials, texture, library, random } from './content.js'
 import { tiles, validateTiles, renderMap, environment, layout } from './terrain.js'
 import { updateClipOrders, validateClip, validateClips } from './clip-edit.js'
+import { gameBoxSchema, resolvedSocketSchema, validateGameMetadata } from './game-metadata.js'
 
 const seed = int(0, 2147483647).default(42),
   name = label.optional(),
@@ -540,6 +541,9 @@ register(
             anchor: z.tuple([z.number(), z.number()]).optional(),
             pivot: z.tuple([z.number(), z.number()]).optional(),
             rotated: z.literal(false),
+            hitboxes: z.array(gameBoxSchema).max(32).optional(),
+            hurtboxes: z.array(gameBoxSchema).max(32).optional(),
+            sockets: z.array(resolvedSocketSchema).max(32).optional(),
           }),
         )
         .min(1)
@@ -607,12 +611,17 @@ register(
       tag: f.tag,
       duration: f.duration,
       ...(f.event === undefined ? {} : { event: f.event }),
+      ...((f.hitboxes || f.hurtboxes || f.sockets) ? { gameplay: {
+        hitboxes: f.hitboxes ?? [], hurtboxes: f.hurtboxes ?? [],
+        ...(f.sockets ? { resolvedSockets: f.sockets } : {}),
+      } } : {}),
       overrides: { [a.layers[0].id]: { pixels: store.put(restored[i]) } },
     }))
     if (meta.clips) {
       a.clips = meta.clips
       validateClips(a)
     }
+    validateGameMetadata(a)
     return result(a)
   },
 )

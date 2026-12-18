@@ -52,8 +52,21 @@ export function describe(a) {
     layers: a.layers.map(({ pixels, mask, ...l }) => ({ ...l, hasMask: !!mask })),
   }
 }
+const renderCacheEntryLimit = 192
+const copyBitmap = ({ w, h, data }) => ({ w, h, data: Buffer.from(data) })
+
 export class Store {
-  constructor(path = defaultPath) {
+  #renderCache = new Map()
+  #renderBytes = 0
+  #renderCheck
+  #renderBudget
+  #renderHits = 0
+  #renderMisses = 0
+  #renderEvictions = 0
+
+  constructor(path = defaultPath, { renderCacheBytes = 16 * 1024 * 1024 } = {}) {
+    check(Number.isSafeInteger(renderCacheBytes) && renderCacheBytes >= 0 && renderCacheBytes <= 64 * 1024 * 1024, 'Invalid render cache budget')
+    this.#renderBudget = renderCacheBytes
     if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true })
     this.db = new DatabaseSync(path)
     this.db.exec(`PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL;
@@ -231,16 +244,64 @@ export class Store {
       y: 0,
     }
   }
+  renderCacheStats() {
+    return {
+      hits: this.#renderHits, misses: this.#renderMisses, evictions: this.#renderEvictions,
+      entries: this.#renderCache.size, bytes: this.#renderBytes, budget: this.#renderBudget,
+    }
+  }
+
+  #dropRender(key, entry) {
+    this.#renderCache.delete(key)
+    this.#renderBytes -= entry.image.data.length
+  }
+
   render(a, index = 0, layerId) {
-    let f = a.frames[index]
+    const f = a.frames[index]
     check(f, 'Invalid frame index')
-    let image = bitmap(a.width, a.height)
+    // Hash the inputs to this frame, not the entire timeline or its playback metadata.
+    // In-place edits, undo/redo, historical previews and other editor processes share no stale keys.
+    const canCache = this.#renderBudget > 0 && a.width * a.height * 4 <= this.#renderBudget / 4 &&
+      (a.skeleton || a.rigs?.length || a.layers.length >= 4)
+    const key = canCache && digest(JSON.stringify([a.width, a.height, a.layers, a.rigs, a.skeleton,
+      f.overrides, f.layerOrder, f.rigAngles, f.bonePose, f.ikTargets, layerId]))
+    if (key) {
+      const cached = this.#renderCache.get(key)
+      if (cached) {
+        // A preview may have rendered blob IDs that were subsequently rolled back.
+        // Prove the content still exists in this database before reusing its pixels.
+        this.#renderCheck ??= this.db.prepare('SELECT count(*) AS n FROM json_each(?) WHERE value IN (SELECT id FROM blobs)')
+        if (this.#renderCheck.get(cached.dependencies).n === cached.dependencyCount) {
+          this.#renderHits++
+          this.#renderCache.delete(key)
+          this.#renderCache.set(key, cached)
+          return copyBitmap(cached.image)
+        }
+        this.#dropRender(key, cached)
+      }
+      this.#renderMisses++
+    }
+    const image = bitmap(a.width, a.height)
+    const dependencies = key && new Set()
     for (const part of framePlacements(a, f, layerId ? findLayer(a, layerId) : null)) {
       const { layer, over } = part
       const opacity = layerId ? 1 : layer.opacity * (over.opacity ?? 1)
       if (!layerId && (!layer.visible || opacity === 0)) continue
       const { image: pixels, x, y } = this.placedLayer(a, part)
       blit(image, pixels, x, y, opacity, layerId ? 'normal' : layer.blend)
+      if (dependencies) {
+        dependencies.add(over.pixels || layer.pixels)
+        if (layer.mask) dependencies.add(layer.mask)
+      }
+    }
+    if (key) {
+      while (this.#renderBytes + image.data.length > this.#renderBudget || this.#renderCache.size >= renderCacheEntryLimit) {
+        const [oldKey, oldest] = this.#renderCache.entries().next().value
+        this.#dropRender(oldKey, oldest)
+        this.#renderEvictions++
+      }
+      this.#renderCache.set(key, { image: copyBitmap(image), dependencies: JSON.stringify([...dependencies]), dependencyCount: dependencies.size })
+      this.#renderBytes += image.data.length
     }
     return image
   }

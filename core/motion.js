@@ -4,6 +4,7 @@ import { adapt, random } from './content.js'
 import { editable } from './store.js'
 import { buildTraveler } from './traveler.js'
 import { bodyProfiles, retargetBody } from './body-profile.js'
+import { applyArchetype, archetypePalette, archetypes } from './archetypes.js'
 import { characterDirections, directionName, linkDirectionSet } from './direction-set.js'
 import { orderedLayers, mapAttachmentPoints } from './layer-placement.js'
 
@@ -53,6 +54,8 @@ register(
     motion: z.enum(['idle', 'walk', 'run', 'still', 'set', 'water', 'farming', 'rig-study', 'tool-study', 'farm-study', 'modular-study']).default('idle'),
     handProp: z.enum(['none', 'lantern', 'parcel']).optional(),
     bodyShape: z.enum(Object.keys(bodyProfiles)).optional(),
+    actionPack: z.enum(['standard', 'extended']).optional(),
+    archetype: z.enum(archetypes).optional(),
     facing: z.enum(['left', 'right', 'down', 'up', 'all']).default('right'),
     revision: int(1, 2).default(2),
     scale: int(1, 8).default(1),
@@ -66,11 +69,16 @@ register(
     check(o.character !== 'orchard-keeper' || skeletal, 'Orchard Keeper is available in the skeletal studies')
     check(o.handProp === undefined || o.motion === 'modular-study', 'Hand props require the modular character study')
     check(o.bodyShape === undefined || o.motion === 'modular-study', 'Body profiles require the modular character study')
-    o.name ??= o.character === 'orchard-keeper' ? 'Orchard Keeper' : 'Forest traveler'
+    check(o.actionPack !== 'extended' || o.motion === 'modular-study', 'The extended action pack requires the modular character study')
+    check(!o.archetype || o.motion === 'modular-study', 'Archetypes require the modular character study')
+    o.name ??= ({ male: 'Male traveler', female: 'Female traveler', farmer: 'Farmer', warrior: 'Warrior', 'temple-knight': 'Temple Knight', orc: 'Orc' })[o.archetype] ??
+      (o.character === 'orchard-keeper' ? 'Orchard Keeper' : 'Forest traveler')
     if (o.revision === 2) {
       const { bodyShape, ...settings } = o
       const create = (config) => {
-        const character = buildTraveler(p, store, config)
+        const styled = archetypePalette(config)
+        const character = buildTraveler(p, store, styled)
+        applyArchetype(character, store, p.style, styled)
         return bodyShape ? retargetBody(character, store, bodyShape) : character
       }
       if (o.motion === 'modular-study' && o.facing === 'all')

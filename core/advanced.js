@@ -2,6 +2,7 @@ import { register, edit, id, label, z, int, coord, point, rgb, frameIndex, attac
 import { bitmap, map, get, set, check, hex, inPolygon, bounds, blit, clamp } from './raster.js'
 import { findLayer, editable, uid } from './store.js'
 import { updateClipOrders } from './clip-edit.js'
+import { resetCelPixels, setCelPixels } from './cels.js'
 import { framePlacements, orderedLayers, validateAttachments } from './layer-placement.js'
 import { orderedIkChains, skeletonPixel, skeletonToLocal } from './skeleton.js'
 
@@ -354,30 +355,42 @@ edit(
         set(cut, tx, ty, [...c.slice(0, 3), Math.round((c[3] * alpha) / 255)])
       }
     const pixels = store.put(blit(src, cut))
-    if (f) f.overrides[l.id] = { ...off, pixels }
+    if (f) setCelPixels(a, f, l.id, pixels)
     else l.pixels = pixels
     if (o.mode !== 'clear') a.selection = store.put(next)
   },
 )
 edit(
   'timeline.cel',
-  'Copy a cel from another frame, reset a cel to its base, or clear a cel using independent pixels.',
+  'Copy, clear, or link a cel. Reset removes painted pixels only; reset-all also removes layer keys. Linked pixels share edits, not transforms.',
   {
     layerId: id.optional(),
     index: frameIndex,
-    op: z.enum(['copy', 'reset', 'clear']),
+    op: z.enum(['copy', 'reset', 'reset-all', 'clear', 'link', 'unlink']),
     from: frameIndex.optional(),
   },
   { index: 0, op: 'reset' },
   ({ store }, o, a, l) => {
     let f = a.frames[o.index]
     check(f, 'Unknown frame')
-    if (o.op === 'copy') {
-      let other = a.frames[o.from]
-      check(other, 'Select a source frame')
-      f.overrides[l.id] = { pixels: l.pixels, ...other.overrides[l.id] }
-    } else if (o.op === 'clear') f.overrides[l.id] = { pixels: store.put(bitmap(a.width, a.height)) }
-    else delete f.overrides[l.id]
+    if (o.op === 'copy' || o.op === 'link') {
+      const other = a.frames[o.from]
+      check(other && other !== f, 'Select a different source frame')
+      const { celLink, ...src } = other.overrides[l.id] ?? {}
+      const pixels = src.pixels ?? l.pixels
+      if (o.op === 'copy') f.overrides[l.id] = { ...src, pixels }
+      else {
+        const link = celLink ?? uid()
+        other.overrides[l.id] = { ...src, pixels, celLink: link }
+        f.overrides[l.id] = { ...f.overrides[l.id], pixels, celLink: link }
+      }
+    } else if (o.op === 'reset-all') delete f.overrides[l.id]
+    else if (o.op === 'unlink') {
+      if (f.overrides[l.id]) delete f.overrides[l.id].celLink
+    } else {
+      resetCelPixels(f, l.id)
+      if (o.op === 'clear') setCelPixels(a, f, l.id, store.put(bitmap(a.width, a.height)))
+    }
   },
 )
 edit(

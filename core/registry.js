@@ -23,7 +23,7 @@ export const asset = { assetId: id },
   frameIndex = int(0, 239)
 export const clipFields = {
   tag: label,
-  direction: z.enum(['none', 'up', 'down', 'left', 'right']),
+  direction: z.enum(['none', 'up', 'down', 'left', 'right', 'down-left', 'down-right', 'up-left', 'up-right']),
   loop: z.boolean(),
   order: z.array(frameIndex).min(1).max(240).optional(),
 }

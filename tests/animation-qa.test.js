@@ -1,0 +1,112 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import '../core/animation-qa.js'
+import { Engine } from '../core/index.js'
+import { decode, get } from '../core/raster.js'
+
+function fixture(t) {
+  const engine = new Engine(':memory:')
+  t.after(() => engine.store.db.close())
+  return {
+    engine,
+    run(tool, args) {
+      const response = engine.call(tool, args)
+      assert.ok(response.ok, tool + ': ' + response.error?.message)
+      return response.result
+    },
+  }
+}
+
+test('animation QA reports evidence per clip position and never implies visual approval', (t) => {
+  const { engine, run } = fixture(t)
+  const { assetId, asset } = run('asset.create', { name: 'Boundary actor', width: 16, height: 16 })
+  const behindId = asset.layers[0].id
+  const { layerId: aboveId } = run('layer.create', { assetId, name: 'Top' })
+  run('draw.set_pixel', { assetId, layerId: behindId, x: 5, y: 5, color: '#ff0000' })
+  run('draw.set_pixel', { assetId, layerId: aboveId, x: 0, y: 7, color: '#00ff00' })
+  run('timeline.frame', { assetId, index: 0, action: 'duplicate' })
+  run('timeline.cel', { assetId, layerId: aboveId, index: 1, op: 'clear' })
+  run('timeline.clip', { assetId, tag: 'Idle', direction: 'right', loop: true, order: [1, 0, 1] })
+  const version = engine.store.row('woodland').version
+  const before = { tag: 'Idle', position: 0 }, after = { tag: 'Idle', position: 1 }
+  const { validation, data } = run('quality.audit_animation', {
+    assetId, tags: ['Idle'],
+    boundaries: [{ from: before, to: after, maxChanged: 0 }],
+    drawOrder: [{ frame: after, behindId: aboveId, aboveId: behindId }],
+    preview: { tag: 'Idle', positions: [0, 1, 2], cellSize: 16 },
+  })
+  assert.equal(engine.store.row('woodland').version, version)
+  assert.equal(validation.visual, 'Human Review Required')
+  assert.equal(validation.status, 'Warning')
+  const edge = validation.issues.find((issue) => issue.code === 'canvas-edge-contact')
+  assert.deepEqual([edge.direction, edge.index, edge.position, edge.sides], ['right', 0, 1, ['left']])
+  const order = validation.issues.find((issue) => issue.code === 'draw-order-mismatch')
+  assert.deepEqual([order.behindId, order.aboveId, order.index], [aboveId, behindId, 0])
+  assert.equal(validation.boundaries[0].changed, 0.5)
+  const image = decode(Buffer.from(data, 'base64'))
+  assert.deepEqual([image.w, image.h], [48, 16])
+  assert.deepEqual(get(image, 0, 7), [0, 0, 0, 0])
+  assert.deepEqual(get(image, 16, 7), [0, 255, 0, 255])
+})
+
+test('authored planted-foot drift measures world speed and non-uniform frame durations', (t) => {
+  const { run } = fixture(t)
+  const { assetId } = run('asset.create', { name: 'Planted actor', width: 16, height: 16 })
+  run('draw.set_pixel', { assetId, x: 5, y: 5 })
+  run('skeleton.add_bone', { assetId, boneId: 'foot', offset: [8, 12] })
+  run('timeline.frame', { assetId, index: 0, action: 'update', duration: 100 })
+  run('timeline.frame', { assetId, index: 0, action: 'duplicate' })
+  run('timeline.frame', { assetId, index: 1, action: 'update', duration: 300 })
+  run('timeline.frame', { assetId, index: 1, action: 'duplicate' })
+  run('skeleton.pose', { assetId, index: 1, boneId: 'foot', x: -1, y: -0.75 })
+  run('skeleton.pose', { assetId, index: 2, boneId: 'foot', x: -4, y: 0 })
+  const contact = { tag: 'Idle', boneId: 'foot', start: 0, end: 2, axis: 'x', velocity: [10, 0], tolerance: 0.25 }
+  const stable = run('quality.audit_animation', { assetId, contacts: [contact] })
+  assert.equal(stable.validation.contacts[0].drift, 0)
+  assert.ok(!stable.validation.issues.some((issue) => issue.code === 'foot-drift'))
+  const sliding = run('quality.audit_animation', { assetId, contacts: [{ ...contact, velocity: [0, 0] }] })
+  const drift = sliding.validation.issues.find((issue) => issue.code === 'foot-drift')
+  assert.deepEqual([drift.position, drift.ms, drift.drift], [2, 400, 4])
+  const bounced = run('quality.audit_animation', { assetId, contacts: [{ ...contact, axis: 'xy' }] })
+  assert.equal(bounced.validation.contacts[0].drift, 0.75)
+})
+
+test('linked audit synchronizes independent views into a real PNG and flags missing requested clips', (t) => {
+  const { run } = fixture(t)
+  const directions = ['down', 'left', 'right', 'up']
+  const views = Object.fromEntries(directions.map((direction) => [direction, { kind: 'blank' }]))
+  const { assetId, directionSet } = run('character.create_direction_set', { name: 'Comparison actor', width: 16, height: 16, views })
+  for (const [i, id] of Object.values(directionSet.members).entries()) {
+    run('draw.set_pixel', { assetId: id, x: i + 1, y: 5, color: '#c4823d' })
+    run('timeline.frame', { assetId: id, index: 0, action: 'duplicate' })
+  }
+  const { validation, metadata, data } = run('quality.audit_animation', {
+    assetId, linkedSet: true, tags: ['Idle', 'Missing'], preview: { tag: 'Idle', positions: [1], cellSize: 16 },
+  })
+  assert.deepEqual(metadata.rows.map(({ direction }) => direction), directions)
+  assert.deepEqual(validation.issues.filter(({ code }) => code === 'missing-clip').map(({ direction }) => direction), directions)
+  assert.equal(validation.status, 'Failed')
+  const image = decode(Buffer.from(data, 'base64'))
+  for (const [i] of directions.entries()) assert.deepEqual(get(image, i + 1, 16 * i + 5), [196, 130, 61, 255])
+})
+
+test('attachment audit identifies the exact frame where a support hand misses its socket', (t) => {
+  const { run } = fixture(t)
+  const { assetId, asset } = run('asset.create', { name: 'Double grip actor', width: 16, height: 16 })
+  const layerId = asset.layers[0].id, layerName = asset.layers[0].name
+  run('draw.set_pixel', { assetId, x: 5, y: 5 })
+  run('skeleton.add_bone', { assetId, boneId: 'holder', offset: [7, 7] })
+  run('skeleton.add_bone', { assetId, boneId: 'support', parentId: 'holder', offset: [2, 0] })
+  run('skeleton.bind_layer', { assetId, layerId, boneId: 'holder', pivot: [0, 0] })
+  run('timeline.frame', { assetId, index: 0, action: 'duplicate' })
+  run('skeleton.pose', { assetId, index: 1, boneId: 'support', y: 1 })
+  const grip = { tag: 'Idle', holderBoneId: 'holder', supportBoneId: 'support', offset: [2, 0], start: 0, end: 1 }
+  const { validation } = run('quality.audit_animation', {
+    assetId, grips: [grip], requiredBindings: [{ layerName, boneId: 'holder' }, { layerName: 'Sword', boneId: 'holder' }],
+  })
+  assert.equal(validation.grips[0].distance, 1)
+  const detached = validation.issues.find(({ code }) => code === 'grip-detached')
+  assert.deepEqual([detached.position, detached.index], [1, 1])
+  const missing = validation.issues.filter(({ code }) => code === 'required-binding-mismatch')
+  assert.deepEqual(missing.map(({ layerName, matchingLayers }) => [layerName, matchingLayers]), [['Sword', 0]])
+})

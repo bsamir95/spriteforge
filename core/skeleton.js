@@ -35,6 +35,18 @@ export function orderedIkChains(skeleton, targets = {}) {
   return order
 }
 
+// Authored FK degrees are clamped as written. IK angles are periodic, so pick the
+// equivalent angle nearest the centre of the allowed local interval first.
+function limitRotation(bone, angle, periodic = false) {
+  if (!bone.rotationLimits) return angle
+  const lower = bone.rotationLimits.min * radians, upper = bone.rotationLimits.max * radians
+  if (periodic) {
+    const middle = (lower + upper) / 2, circle = 2 * Math.PI
+    angle += Math.round((middle - angle) / circle) * circle
+  }
+  return Math.max(lower, Math.min(upper, angle))
+}
+
 export function solveSkeleton(skeleton, frame) {
   const byId = new Map(skeleton.bones.map((bone) => [bone.id, bone]))
   const poses = new Map(Object.entries(frame.bonePose ?? {}))
@@ -49,7 +61,7 @@ export function solveSkeleton(skeleton, frame) {
     const bone = byId.get(id)
     const parent = bone.parentId ? world(bone.parentId) : { x: 0, y: 0, angle: 0 }
     const [x, y] = rotate(offset(bone), parent.angle)
-    const angle = rotations.get(id) ?? (poses.get(id)?.degrees ?? 0) * radians
+    const angle = rotations.get(id) ?? limitRotation(bone, (poses.get(id)?.degrees ?? 0) * radians)
     const joint = { x: parent.x + x, y: parent.y + y, angle: parent.angle + angle }
     joints.set(id, joint)
     return joint
@@ -72,14 +84,38 @@ export function solveSkeleton(skeleton, frame) {
       distance * Math.cos(axis) - a * Math.cos(first))
     const upperAngle = first - Math.atan2(ay, ax)
     const parentAngle = upper.parentId ? world(upper.parentId).angle : 0
-    rotations.set(upper.id, upperAngle - parentAngle)
-    const lowerAngle = second - Math.atan2(by, bx)
-    rotations.set(lower.id, lowerAngle - upperAngle)
-    if (source && target.align) rotations.set(end.id, source.angle - lowerAngle)
+    const desiredUpper = upperAngle - parentAngle
+    const appliedUpper = limitRotation(upper, desiredUpper, true)
+    rotations.set(upper.id, appliedUpper)
+    const upperWorld = appliedUpper === desiredUpper ? upperAngle : parentAngle + appliedUpper
+    let secondSegment = second
+    if (Math.abs(Math.sin((appliedUpper - desiredUpper) / 2)) > 1e-10) {
+      const [elbowX, elbowY] = rotate([ax, ay], upperWorld)
+      const aimX = dx - elbowX, aimY = dy - elbowY
+      if (Math.hypot(aimX, aimY) > 1e-10) secondSegment = Math.atan2(aimY, aimX)
+    }
+    const lowerAngle = secondSegment - Math.atan2(by, bx)
+    const desiredLower = lowerAngle - upperWorld
+    const appliedLower = limitRotation(lower, desiredLower, true)
+    rotations.set(lower.id, appliedLower)
+    const lowerWorld = appliedLower === desiredLower ? lowerAngle : upperWorld + appliedLower
+    if (source && target.align)
+      rotations.set(end.id, limitRotation(end, source.angle - lowerWorld, true))
     joints.clear()
   }
   for (const bone of skeleton.bones) world(bone.id)
   return joints
+}
+
+export function skeletonContacts(skeleton, frame, joints = solveSkeleton(skeleton, frame)) {
+  return skeleton.chains.flatMap((chain) => {
+    const target = frame.ikTargets?.[chain.id]
+    if (!target) return []
+    const joint = joints.get(chain.endId)
+    const point = Array.isArray(target) ? [...target] :
+      skeletonToWorld({ joint: joints.get(target.boneId), pivot: [0, 0] }, ...target.offset)
+    return [{ chainId: chain.id, target: point, actual: [joint.x, joint.y], error: Math.hypot(joint.x - point[0], joint.y - point[1]) }]
+  })
 }
 
 export function skeletonToLocal({ joint, pivot }, x, y) {

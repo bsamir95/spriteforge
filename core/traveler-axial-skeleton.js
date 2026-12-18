@@ -4,6 +4,7 @@ import { keyModularSecondary } from './secondary-motion.js'
 import { handProps } from './traveler-skeleton.js'
 import { appendFieldTools, drawFieldTools, fieldToolLayers } from './field-tools.js'
 import { appendHumanoidActions, swordArt } from './humanoid-actions.js'
+import { appendExtendedActions } from './extended-actions.js'
 import { appendAxialFarm, axialFarmClips, drawAxialFarm, farmLayers } from './traveler-axial-farm.js'
 
 export function axialLimbs(back) {
@@ -147,6 +148,7 @@ export function buildAxialSkeleton(project, store, options, art, draw, canUprigh
   appendAxialFarm(asset, store, scaled, scale, limbs, back)
   appendHumanoidActions(asset, scale, direction, limbs, true)
   appendFieldTools(asset, store, scaled, scale, direction, limbs, draw, true)
+  if (options.actionPack === 'extended') appendExtendedActions(asset, scale, direction, limbs, true)
   keyModularSecondary(asset)
   return asset
 }

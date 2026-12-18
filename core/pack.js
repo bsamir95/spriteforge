@@ -2,6 +2,7 @@ import { bitmap, blit, get, set, bounds, region, resize, png, check } from './ra
 import { zipSync, strToU8 } from 'fflate'
 import gifenc from 'gifenc'
 import { crc32 } from 'node:zlib'
+import { frameGameMetadata } from './game-metadata.js'
 
 export function pack(
   inputs,
@@ -25,6 +26,7 @@ export function pack(
         anchor: asset.anchor,
         pivot: asset.pivot,
         collision: asset.collision,
+        ...frameGameMetadata(asset, frame),
         nineSlice: asset.nineSlice,
         sourceSize: [image.w, image.h],
         trim: [x, y, w, h],

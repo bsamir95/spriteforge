@@ -1,7 +1,10 @@
-import { asset, edit, id, label, point, register, result, z } from './registry.js'
+import { asset, edit, frameIndex, id, label, point, register, result, tools, z } from './registry.js'
 import { check } from './raster.js'
 import { findAsset } from './store.js'
 import { clipOrder } from './clips.js'
+import { poseLibrarySchema, rotationLimitsSchema } from './rig-pose-schema.js'
+import { radians, skeletonContacts, solveSkeleton } from './skeleton.js'
+import { retargetBody } from './body-profile.js'
 
 edit(
   'skeleton.add_bone',
@@ -88,6 +91,7 @@ register(
       anchor: donor.anchor,
       references: [...new Set([art.id, donor.id])],
       clips: donor.clips ? structuredClone(donor.clips) : undefined,
+      poseLibrary: donor.poseLibrary ? structuredClone(donor.poseLibrary) : undefined,
     })
     const layers = new Map()
     const duplicates = new Set()
@@ -138,5 +142,194 @@ register(
       overrides: {},
     }))
     return result(fork)
+  },
+)
+
+edit(
+  'skeleton.rotation_limits',
+  'Set or remove minimum and maximum local rotation in degrees. Limits affect the solved FK or IK pose but never erase authored frame keys.',
+  { boneId: id, limits: rotationLimitsSchema.nullable() },
+  { boneId: 'forearm', limits: { min: -55, max: 80 } },
+  (_, { boneId, limits }, a) => {
+    const bone = a.skeleton?.bones.find((bone) => bone.id === boneId)
+    check(bone, 'Choose an existing bone')
+    if (limits) bone.rotationLimits = limits
+    else delete bone.rotationLimits
+  },
+)
+
+const findPose = (a, name) => (a.poseLibrary ?? []).find((pose) => pose.name === name)
+function rigOrigin(a) {
+  const root = a.skeleton?.bones.find((bone) => !bone.parentId)
+  check(root, 'Choose an asset with a skeleton')
+  return root.offset
+}
+
+edit(
+  'skeleton.save_pose',
+  'Save frame bone keys and IK targets as a named pose on this asset. No pixel or timing data is copied.',
+  { name: label, index: frameIndex, replace: z.boolean().default(false) },
+  { name: 'Ready', index: 0 },
+  (_, { name, index, replace }, a) => {
+    const origin = rigOrigin(a)
+    const f = a.frames[index]
+    check(f, 'Unknown frame')
+    const poses = (a.poseLibrary ??= [])
+    const found = poses.findIndex((pose) => pose.name === name)
+    check(found < 0 ? poses.length < 64 : replace, found < 0 ? 'A rig can have at most 64 saved poses' : 'Pose exists; set replace to overwrite it')
+    const saved = {
+      name, canvas: [a.width, a.height], origin: [...origin], mirrorX: !!a.skeleton.mirrorX,
+      bonePose: structuredClone(f.bonePose ?? {}), ikTargets: structuredClone(f.ikTargets ?? {}),
+    }
+    poseLibrarySchema.parse([...poses.filter((pose) => pose.name !== name), saved])
+    if (found < 0) poses.push(saved)
+    else poses[found] = saved
+    return { pose: saved }
+  },
+)
+
+register(
+  'skeleton.list_poses',
+  'List saved rig poses with their channels and targets, without editing the project.',
+  asset,
+  { assetId: 'character' },
+  ({ p }, { assetId }) => ({ poses: findAsset(p, assetId).poseLibrary ?? [] }),
+  'read',
+)
+
+edit(
+  'skeleton.delete_pose',
+  'Delete a named pose from this asset without removing any application of it to frames.',
+  { name: label },
+  { name: 'Ready' },
+  (_, { name }, a) => {
+    check(findPose(a, name), 'Unknown saved pose')
+    a.poseLibrary = a.poseLibrary.filter((pose) => pose.name !== name)
+  },
+)
+
+edit(
+  'skeleton.apply_pose',
+  'Apply a saved pose to a frame or range without changing artwork, timing or events. Supports explicit bone/IK chain mapping, automatic mirroring and optional canvas scaling.',
+  { name: label, sourceAssetId: id.optional(), index: frameIndex, through: frameIndex.optional(),
+    mode: z.enum(['replace', 'merge']).default('replace'), mirror: z.enum(['auto', 'yes', 'no']).default('auto'),
+    scaleToCanvas: z.boolean().default(false), boneMap: z.record(id, id).optional(), chainMap: z.record(id, id).optional() },
+  { name: 'Ready', index: 0 },
+  ({ p }, o, a) => {
+    const origin = rigOrigin(a)
+    const source = o.sourceAssetId ? findAsset(p, o.sourceAssetId) : a
+    const pose = findPose(source, o.name)
+    check(pose, 'Unknown saved pose')
+    const end = o.through ?? o.index
+    check(end >= o.index && a.frames[end], 'Invalid pose frame range')
+    const negate = o.mirror === 'yes' || (o.mirror === 'auto' && pose.mirrorX !== !!a.skeleton.mirrorX) ? -1 : 1
+    const sx = o.scaleToCanvas ? a.width / pose.canvas[0] : 1
+    const sy = o.scaleToCanvas ? a.height / pose.canvas[1] : 1
+    const channels = new Map(), targets = new Map()
+    const bone = (name) => {
+      const next = Object.hasOwn(o.boneMap ?? {}, name) ? o.boneMap[name] : name
+      check(a.skeleton.bones.some((bone) => bone.id === next), 'Missing target bone: ' + next)
+      return next
+    }
+    for (const [name, channel] of Object.entries(pose.bonePose)) {
+      const next = bone(name)
+      check(!channels.has(next), 'Two pose channels map to the same bone')
+      channels.set(next, {
+        ...(channel.x === undefined ? {} : { x: channel.x * sx * negate }),
+        ...(channel.y === undefined ? {} : { y: channel.y * sy }),
+        ...(channel.degrees === undefined ? {} : { degrees: channel.degrees * negate }),
+      })
+    }
+    for (const [name, target] of Object.entries(pose.ikTargets)) {
+      const next = Object.hasOwn(o.chainMap ?? {}, name) ? o.chainMap[name] : name
+      check(a.skeleton.chains.some((chain) => chain.id === next) && !targets.has(next), 'Missing or duplicate target IK chain: ' + next)
+      targets.set(next, Array.isArray(target)
+        ? [origin[0] + (target[0] - pose.origin[0]) * sx * negate, origin[1] + (target[1] - pose.origin[1]) * sy]
+        : { ...target, boneId: bone(target.boneId), offset: [target.offset[0] * sx * negate, target.offset[1] * sy] })
+    }
+    const applied = []
+    for (let i = o.index; i <= end; i++) {
+      const frame = a.frames[i]
+      const bonePose = o.mode === 'merge' ? { ...frame.bonePose } : {}
+      for (const [id, channel] of channels) {
+        const prior = Object.hasOwn(bonePose, id) ? bonePose[id] : {}
+        Object.defineProperty(bonePose, id, { value: { ...prior, ...channel }, enumerable: true, configurable: true, writable: true })
+      }
+      frame.bonePose = bonePose
+      frame.ikTargets = { ...(o.mode === 'merge' ? frame.ikTargets : {}), ...Object.fromEntries(targets) }
+      applied.push({ frame: i, contacts: skeletonContacts(a.skeleton, frame) })
+    }
+    return { applied }
+  },
+)
+
+register(
+  'skeleton.inspect_pose',
+  'Read solved joint positions, active rotation limits and IK contacts, including the remaining pixel error.',
+  { ...asset, index: frameIndex },
+  { assetId: 'character', index: 0 },
+  ({ p }, { assetId, index }) => {
+    const a = findAsset(p, assetId)
+    check(a.skeleton && a.frames[index], 'Choose a skeleton frame')
+    const frame = a.frames[index]
+    const joints = solveSkeleton(a.skeleton, frame)
+    return {
+      joints: a.skeleton.bones.map((bone) => {
+        const joint = joints.get(bone.id), parent = joints.get(bone.parentId)
+        return { boneId: bone.id, x: joint.x, y: joint.y, angle: joint.angle / radians,
+          localRotation: (joint.angle - (parent?.angle ?? 0)) / radians, limits: bone.rotationLimits ?? null }
+      }),
+      contacts: skeletonContacts(a.skeleton, frame, joints),
+    }
+  },
+  'read',
+)
+
+edit(
+  'skeleton.lock_contact',
+  'Plant one IK contact over a frame range. Specify canvas pixels per second for world movement; the tool compensates by frame time. Unreachable locks roll back.',
+  { chainId: id, start: frameIndex, end: frameIndex,
+    target: z.tuple([z.number(), z.number()]).optional(),
+    velocity: z.tuple([z.number().min(-4096).max(4096), z.number().min(-4096).max(4096)]).default([0, 0]),
+    tolerance: z.number().min(.000001).max(2).default(.01) },
+  { chainId: 'near-foot', start: 0, end: 3, velocity: [10, 0] },
+  (_, { chainId, start, end, target, velocity, tolerance }, a) => {
+    const chain = a.skeleton?.chains.find((c) => c.id === chainId)
+    check(chain && end >= start && a.frames[end], 'Choose an existing IK chain and frame range')
+    const joint = solveSkeleton(a.skeleton, a.frames[start]).get(chain.endId)
+    const origin = target ?? [joint.x, joint.y]
+    let elapsed = 0, worstError = 0
+    for (let i = start; i <= end; i++) {
+      const frame = a.frames[i]
+      ;(frame.ikTargets ??= {})[chainId] = origin.map((coordinate, axis) => coordinate - velocity[axis] * elapsed / 1000)
+      const contact = skeletonContacts(a.skeleton, frame).find((contact) => contact.chainId === chainId)
+      check(contact.error <= tolerance, 'Cannot plant contact on frame ' + (i + 1) + '; reduce motion or revise the rig')
+      worstError = Math.max(worstError, contact.error)
+      elapsed += frame.duration
+    }
+    return { contact: { chainId, start, end, velocity, maxError: worstError } }
+  },
+)
+
+register(
+  'skeleton.retarget_dimensions',
+  'Create a separate raster humanoid variant with numeric width and height ratios. Keep the root, editable pixels, event timing and IK contacts. The operation rolls back if a contact is unreachable.',
+  { ...asset, name: label.optional(), scaleX: z.number().min(.7).max(1.3), scaleY: z.number().min(.7).max(1.3) },
+  { assetId: 'character', name: 'Compact variant', scaleX: .94, scaleY: .86 },
+  (context, o) => {
+    const source = findAsset(context.p, o.assetId)
+    const bones = new Set(source.skeleton?.bones.map(({ id }) => id))
+    const chains = new Set(source.skeleton?.chains.map(({ id }) => id))
+    check(['head', 'hips', 'near-hand', 'far-hand', 'near-foot', 'far-foot'].every((id) => bones.has(id)) &&
+      ['near-hand', 'far-hand', 'near-foot', 'far-foot'].every((id) => chains.has(id)),
+    'Numeric body proportions require a compatible humanoid rig')
+    const { assetId } = tools.get('asset.duplicate').run(context, { assetId: source.id, name: o.name || source.name.slice(0, 74) + ' proportions' })
+    const target = findAsset(context.p, assetId)
+    retargetBody(target, context.store, [o.scaleX, o.scaleY])
+    // The custom rig no longer has a single generator recipe or membership in the source direction set.
+    delete target.generator
+    delete target.directionSet
+    target.rigProportions = { scaleX: o.scaleX, scaleY: o.scaleY }
+    return result(target)
   },
 )

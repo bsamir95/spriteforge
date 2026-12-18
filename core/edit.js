@@ -1,3 +1,4 @@
+import { setCelPixels } from './cels.js'
 import {
   z,
   register,
@@ -19,6 +20,7 @@ import {
 } from './registry.js'
 import { findAsset, describe, uid, editable, now } from './store.js'
 import { framePlacements, mapAttachmentPoints } from './layer-placement.js'
+import { scaleGameMetadata } from './game-metadata.js'
 import { skeletonPixel, skeletonToLocal, skeletonToWorld } from './skeleton.js'
 import {
   bitmap,
@@ -433,7 +435,7 @@ export function paint({ store, p }, o, a, l) {
         b.data.set(match(b.data.subarray(j, j + 4)), j)
   }
   let pixels = store.put(b)
-  if (f) f.overrides[l.id] = { ...off, pixels }
+  if (f) setCelPixels(a, f, l.id, pixels)
   else l.pixels = pixels
 }
 const brush = {
@@ -588,6 +590,7 @@ edit(
         }
       }
     }
+    scaleGameMetadata(a, o.width / a.width, o.height / a.height)
     a.width = o.width
     a.height = o.height
   },

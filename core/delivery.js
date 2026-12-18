@@ -3,6 +3,7 @@ import { findAsset } from './store.js'
 import { check, color, palette, png } from './raster.js'
 import { pack, jsonFile, zip } from './pack.js'
 import { clipSettings } from './clips.js'
+import { unityManifest, unityPlayer, unityReadme } from './unity-export.js'
 
 const toRGB = (c) =>
   color(c)
@@ -146,10 +147,11 @@ static func load_pack(directory: String) -> SpriteFrames:
 `
 register(
   'export.engine',
-  'Create a Phaser or Godot 4 bundle with clip direction, loop settings and ordered frames with event and duration metadata.',
+  'Create a Phaser, Godot 4 or Unity runtime bundle with clip direction, loop settings and ordered frames with event, duration and gameplay metadata.',
   {
     ids: z.array(id).min(1).max(64),
-    engine: z.enum(['phaser', 'godot']),
+    engine: z.enum(['phaser', 'godot', 'unity']),
+    pixelsPerUnit: int(1, 2048).default(32),
     padding: int(0, 16).default(1),
   },
   { ids: ['campfire'], engine: 'godot' },
@@ -191,7 +193,10 @@ register(
           frames: [],
         })
       }
-      groups.get(group).frames.push({ key, index: f.frame, ms: f.duration, rect: f.rect, event: f.event })
+      const { hitboxes, hurtboxes, sockets } = f
+      groups.get(group).frames.push({ key, index: f.frame, ms: f.duration, rect: f.rect, event: f.event,
+        pivot: f.pivot, anchor: f.anchor,
+        ...(hitboxes === undefined ? {} : { hitboxes, hurtboxes }), ...(sockets === undefined ? {} : { sockets }) })
     }
     const clips = Array.from(groups.values(), ({ order, ...clip }) => {
       if (order) {
@@ -200,7 +205,7 @@ register(
       } else clip.frames.sort((a, b) => a.index - b.index)
       return clip
     })
-    const god = o.engine === 'godot'
+    const god = o.engine === 'godot', unity = o.engine === 'unity'
     const files = {
       'atlas.png': png(image),
       'atlas.json': jsonFile({
@@ -209,9 +214,12 @@ register(
       }),
       'animations.json': jsonFile(clips),
       'metadata.json': jsonFile(metadata),
-      [god ? 'spriteforge.gd' : 'spriteforge.js']: Buffer.from(god ? godot : phaser),
+      ...(unity ? {
+        'SpriteforgePlayer.cs': Buffer.from(unityPlayer),
+        'unity.json': jsonFile(unityManifest(clips, image, o.pixelsPerUnit)),
+      } : { [god ? 'spriteforge.gd' : 'spriteforge.js']: Buffer.from(god ? godot : phaser) }),
       'README.txt': Buffer.from(
-        god
+        unity ? unityReadme : god
           ? 'Import the directory into Godot 4. Assign preload("res://pack/spriteforge.gd").load_pack("res://pack") to an AnimatedSprite2D sprite_frames property. Adjust the path to match your directory. Use load_animations() for facing direction and frame events, indexed in playback order. Include animations.json in exported builds and use nearest filtering for pixel art.'
           : 'Import preloadPack and createClips from spriteforge.js. Call preloadPack(this, "art", "pack") in preload() then const keys = createClips(this, "art") in create(). Play keys[0] on a sprite with the art texture. Serve the folder over HTTP.',
       ),

@@ -5,6 +5,7 @@ import { drawOrchardKeeper, keyOrchardSecondary, orchardSecondary } from './orch
 import { basketGripOffset, basketArt, carryClips, carryFeet, carryIdle, carryReady, pickup, putdown } from './farm-carry.js'
 import { seedArt, beetArt, hoeArt, plotClips } from './farm-plot.js'
 import { appendHumanoidActions, swordArt } from './humanoid-actions.js'
+import { appendExtendedActions } from './extended-actions.js'
 import { keyModularSecondary } from './secondary-motion.js'
 import { appendFieldTools, drawFieldTools, fieldToolLayers } from './field-tools.js'
 
@@ -244,6 +245,7 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
   }
   if (modular) appendHumanoidActions(asset, scale, direction, limbs)
   if (modular) appendFieldTools(asset, store, scaled, scale, direction, limbs, draw)
+  if (modular && options.actionPack === 'extended') appendExtendedActions(asset, scale, direction, limbs)
   if (modular) keyModularSecondary(asset)
   else if (orchard) keyOrchardSecondary(asset)
   return asset

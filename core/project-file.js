@@ -5,12 +5,14 @@ import { check } from './raster.js'
 import { validateClips } from './clip-edit.js'
 import { validateAttachments } from './layer-placement.js'
 import { orderedIkChains } from './skeleton.js'
+import { poseLibrarySchema, rotationLimitsSchema } from './rig-pose-schema.js'
+import { gameFrameSchema, gameSocketsSchema, validateGameMetadata } from './game-metadata.js'
 
 const hash = z.string().regex(/^[a-f0-9]{64}$/)
 const offset = z.tuple([z.number(), z.number()])
 const skeleton = z.object({
   mirrorX: z.boolean().optional(),
-  bones: z.array(z.object({ id, parentId: id.optional(), offset })).min(1).max(128),
+  bones: z.array(z.object({ id, parentId: id.optional(), offset, rotationLimits: rotationLimitsSchema.optional() })).min(1).max(128),
   chains: z.array(z.object({ id, upperId: id, lowerId: id, endId: id, bend: z.union([z.literal(-1), z.literal(1)]) })).max(64),
   bindings: z.array(z.object({ layerId: id, boneId: id, pivot: offset })).max(256),
 })
@@ -38,6 +40,7 @@ const frame = z
     layerOrder: z.array(id).max(256).optional(),
     bonePose: z.record(id, z.object({ x: z.number().optional(), y: z.number().optional(), degrees: z.number().optional() })).optional(),
     ikTargets: z.record(id, ikTarget).optional(),
+    gameplay: gameFrameSchema.optional(),
   })
   .passthrough()
 const asset = z
@@ -51,6 +54,8 @@ const asset = z
     frames: z.array(frame).min(1).max(240),
     clips: z.array(z.object(clipFields)).max(240).optional(),
     skeleton: skeleton.optional(),
+    poseLibrary: poseLibrarySchema.optional(),
+    gameSockets: gameSocketsSchema.optional(),
     selection: hash.optional(),
     references: z.array(id),
     category: label,
@@ -90,6 +95,7 @@ function references(p) {
     validateClips(a)
     validateAttachments(a.layers)
     validateSkeleton(a, ids)
+    validateGameMetadata(a)
     check(
       a.references.every((ref) => Object.hasOwn(p.assets, ref)),
       'Missing asset reference',
@@ -127,7 +133,10 @@ function references(p) {
 }
 
 function validateSkeleton(asset, layerIds) {
-  if (!asset.skeleton) return
+  if (!asset.skeleton) {
+    check(!asset.poseLibrary?.length, 'Saved poses require a skeleton')
+    return
+  }
   const { bones, chains, bindings } = asset.skeleton
   const parents = new Map()
   for (const bone of bones) {
@@ -148,7 +157,9 @@ function validateSkeleton(asset, layerIds) {
     check(layerIds.has(layerId) && parents.has(boneId) && !boundLayers.has(layerId), 'Invalid skeleton layer binding')
     boundLayers.add(layerId)
   }
-  for (const frame of asset.frames) {
+  const poses = asset.poseLibrary ?? []
+  check(new Set(poses.map(({ name }) => name)).size === poses.length, 'Duplicate saved pose name')
+  for (const frame of [...asset.frames, ...poses]) {
     check(Object.keys(frame.bonePose ?? {}).every((id) => parents.has(id)), 'Frame refers to a missing bone')
     check(Object.keys(frame.ikTargets ?? {}).every((id) => chainIds.has(id)), 'Frame refers to a missing IK chain')
     orderedIkChains(asset.skeleton, frame.ikTargets)

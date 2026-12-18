@@ -1,6 +1,7 @@
 import { check, get, map } from './raster.js'
 import { radians, skeletonPixel, skeletonToWorld, solveSkeleton } from './skeleton.js'
 import { fitHumanoidArms } from './humanoid-rig.js'
+import { scaleGameMetadata } from './game-metadata.js'
 
 export const bodyProfiles = {
   standard: [1, 1],
@@ -45,8 +46,9 @@ function fitBodyContacts(skeleton, frame, wrist, scale) {
 // Keep the editing cell and ground anchor fixed while retargeting the rest
 // skeleton, source art, animation translations, IK targets and equipment pivots.
 export function retargetBody(asset, store, shape) {
-  const [sx, sy] = bodyProfiles[shape]
-  if (shape === 'standard') return asset
+  const preset = typeof shape === 'string'
+  const [sx, sy] = preset ? bodyProfiles[shape] : shape
+  if ((preset && shape === 'standard') || (sx === 1 && sy === 1)) return asset
   check(asset.skeleton && !asset.rigs?.length && !asset.layers.some((layer) => layer.vector || layer.attachment),
     'Body retargeting requires raster artwork bound to the modular skeleton')
   const skeleton = asset.skeleton
@@ -122,6 +124,7 @@ export function retargetBody(asset, store, shape) {
       check(Math.hypot(joint.x - expected[0], joint.y - expected[1]) < 1e-5, `Body profile cannot reach ${id} in frame ${index + 1}`)
     }
   }
-  asset.generator.bodyShape = shape
+  scaleGameMetadata(asset, sx, sy, { origin: anchor, preserveSocketBones: headBones })
+  if (preset) asset.generator.bodyShape = shape
   return asset
 }

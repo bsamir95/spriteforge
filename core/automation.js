@@ -26,6 +26,10 @@ register(
           words.every((w) => (name + ' ' + description).toLowerCase().includes(w)),
       )
       .map(({ effect, info: { name, description } }) => ({ name, description, effect }))
+    // A match in the tool name outranks a keyword mentioned only in the description.
+    const keywords = (name) => name.toLowerCase().split(/[._-]/)
+    const rank = (name) => words.reduce((sum, term) => sum + (keywords(name).includes(term) ? 2 : name.toLowerCase().includes(term) ? 1 : 0), 0)
+    if (words.length) results.sort((a, b) => rank(b.name) - rank(a.name))
     return {
       total: results.length,
       tools: results.slice(o.offset, o.offset + o.limit),
