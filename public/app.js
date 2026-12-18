@@ -26,6 +26,14 @@ export const icons = () => lucide.createIcons({ attrs: { 'aria-hidden': 'true' }
 const params = new URLSearchParams(location.search)
 const linked = params.get('asset')
 const preferences = readPreferences()
+export const playbackRates = [0.25, 0.5, 0.75, 1, 1.5, 2, 4]
+const savedPlaybackRate = Number(browserValue('spriteforge.playbackRate'))
+export const directionLabels = {
+  down: 'Front (down)', left: 'Left', right: 'Right', up: 'Back (up)',
+  'down-left': 'Down-left', 'down-right': 'Down-right', 'up-left': 'Up-left', 'up-right': 'Up-right',
+}
+export const directionEntries = (a) => Object.entries(a?.directionSet?.members ?? {})
+  .sort(([left], [right]) => Object.keys(directionLabels).indexOf(left) - Object.keys(directionLabels).indexOf(right))
 setLocale(preferences.language)
 applyTheme(preferences.theme)
 export const s = {
@@ -34,6 +42,10 @@ export const s = {
   tabs: linked ? [linked] : ['cottage', 'oak', 'campfire'],
   layer: null,
   frame: 0,
+  frameSelection: new Set(),
+  frameSelectionMode: false,
+  frameAnchor: null,
+  playbackRate: playbackRates.includes(savedPlaybackRate) ? savedPlaybackRate : 1,
   mode: 'studio',
   ins: 'layers',
   tool: 'pencil',
@@ -70,6 +82,7 @@ export const preview = (id = s.id, frame = 0, layerId = '', extra = {}) =>
   })
 let timer,
   playing,
+  playbackTimer,
   drag,
   loading = 0,
   writing = Promise.resolve()
@@ -118,6 +131,8 @@ export function select(id) {
   s.solo = false
   s.id = id
   s.frame = 0
+  s.frameSelection.clear()
+  s.frameAnchor = null
   s.layer = null
   s.paintTiles = false
   s.ins = 'layers'
@@ -136,6 +151,7 @@ export async function load() {
   let a = asset()
   if (a && !layer()) s.layer = (a.layers.find((l) => l.name === 'Cottage') || a.layers.at(-1)).id
   if (a && s.frame >= a.frames.length) s.frame = a.frames.length - 1
+  if (a) s.frameSelection = new Set([...s.frameSelection].filter((index) => index < a.frames.length))
   drawUI()
 }
 export async function switchProject(id) {
@@ -296,8 +312,9 @@ function inspector() {
       ${a.artVersion ? B('remix', 'wand-sparkles', 'Change style', 'soft', 'Change style') : ''}
       ${a.generator?.motion === 'modular-study' && a.skeleton ? B('characterAppearance', 'shirt', 'Swap appearance', 'soft', 'Swap appearance') + B('hairPalette', 'palette', 'Map hair colors', 'outline', 'Map hair colors') : a.source === 'Character template' && a.generator?.revision === 2 ? B('characterVariant', 'user-round', 'Create character variant', 'soft', 'Create character variant') : ''}
       ${a.generator?.motion === 'modular-study' && a.skeleton && (!a.generator.bodyShape || a.generator.bodyShape === 'standard') ? B('bodyVariant', 'person-standing', 'Create body variant', 'outline', 'Create body variant') : ''}
+      ${a.skeleton?.bones.some(({ id }) => id === 'hips') ? B('numericBody', 'person-standing', 'Custom body proportions', 'outline', 'Custom body proportions') : ''}
       ${a.generator?.motion === 'modular-study' && a.skeleton ? B('secondaryMotion', 'wind', 'Secondary motion', 'outline', 'Secondary motion') : ''}
-      ${a.directionSet && Object.values(a.directionSet.members).includes(a.id) ? `<div class="row">${[['down', 'Front (down)'], ['left', 'Left'], ['right', 'Right'], ['up', 'Back (up)']].map(([direction, title]) => B('open:' + a.directionSet.members[direction], '', title, a.directionSet.members[direction] === a.id ? 'active' : 'outline', title)).join('')}</div>` + (a.generator?.motion === 'modular-study' ? B('directionAppearance', 'shirt', 'Swap appearance in all directions', 'soft', 'Swap appearance in all directions') : '') + B('duplicateDirectionSet', 'copy', 'Duplicate all directions', 'outline', 'Duplicate all directions') : ''}
+      ${a.directionSet && Object.values(a.directionSet.members).includes(a.id) ? `<div class="row direction-nav">${directionEntries(a).map(([direction, id]) => B('open:' + id, '', directionLabels[direction] || direction, id === a.id ? 'active' : 'outline', directionLabels[direction] || direction)).join('')}</div>` + (a.generator?.motion === 'modular-study' ? B('directionAppearance', 'shirt', 'Swap appearance in all directions', 'soft', 'Swap appearance in all directions') : '') + B('duplicateDirectionSet', 'copy', 'Duplicate all directions', 'outline', 'Duplicate all directions') : ''}
       ${B('duplicate', 'copy', 'Duplicate asset', 'outline', 'Duplicate asset')}
       <small>Asset ID · ${a.id}</small></div>`
     return
@@ -344,8 +361,22 @@ function dock() {
   $('#dock').className = s.fold ? 'folded' : ''
   if (s.mode === 'animation') {
     $('#dock').innerHTML =
-      `<div class="row">${B('play', playing ? 'pause' : 'play', 'Play / pause', 'accent')}<strong>${esc(t('Timeline'))}</strong>${B('prev', 'skip-back', 'Previous frame')}<span id="frameNo">${s.frame + 1} / ${a.frames.length}</span>${B('next', 'skip-forward', 'Next frame')}${B('time', 'timer', 'Frame settings', '', a.frames[s.frame].duration + ' ms')}${grow}${B('onion', 'layers', 'Onion skin', s.onion ? 'active' : '')}${B('tracks', 'rows-3', 'Layer tracks', s.tracks ? 'active' : '')}${B('keyframe', 'diamond', 'Edit keyframe')}${B('timelineMenu', 'ellipsis', 'Timeline tools')}${B('ping', 'repeat', 'Ping-pong', s.ping ? 'active' : '')}${B('loop', 'wand-sparkles', 'Create loop', '', 'Loop')}${B('delFrame', 'trash-2', 'Delete frame')}</div>
-    <div class="frames">${a.frames.map((f, i) => `<button data-do="frame:${i}" class="${s.frame === i ? 'active' : ''}"><img loading="lazy" src="${preview(a.id, i)}" alt="${esc(f.tag)}"><span>${i + 1}</span></button>`).join('')}${B('dupFrame', 'plus', 'Duplicate frame')}</div>`
+      `<div class="row">${B('play', playing ? 'pause' : 'play', 'Play / pause', 'accent')}<strong>${esc(t('Timeline'))}</strong>${B('prev', 'skip-back', 'Previous frame')}<span id="frameNo">${s.frame + 1} / ${a.frames.length}</span>${B('next', 'skip-forward', 'Next frame')}${B('time', 'timer', 'Frame settings', '', a.frames[s.frame].duration + ' ms')}${grow}${B('directionBoard', 'grid-2x2', 'Animation preview board')}${B('onion', 'layers', 'Onion skin', s.onion ? 'active' : '')}${B('tracks', 'rows-3', 'Layer tracks', s.tracks ? 'active' : '')}${B('keyframe', 'diamond', 'Edit keyframe')}${B('timelineMenu', 'ellipsis', 'Timeline tools')}${B('ping', 'repeat', 'Ping-pong', s.ping ? 'active' : '')}${B('loop', 'wand-sparkles', 'Create loop', '', 'Loop')}${B('delFrame', 'trash-2', 'Delete frame')}</div>
+    <div class="row timeline-selection-controls">
+      <label class="timeline-rate">${esc(t('Preview speed'))}
+        <select id="playbackRate" aria-label="${esc(t('Preview speed'))}">${playbackRates.map((rate) =>
+          `<option value="${rate}"${rate === s.playbackRate ? ' selected' : ''}>${rate}×</option>`).join('')}</select>
+      </label>
+      <button type="button" data-do="frameSelectionMode" aria-pressed="${s.frameSelectionMode}">${esc(t('Select frames'))}</button>
+      ${s.frameSelection.size ? B('editSelected', 'layers', 'Edit selected frames', 'soft', 'Edit selected frames') +
+        B('clearFrameSelection', 'x', 'Clear frame selection') : ''}
+      <output aria-live="polite">${s.frameSelection.size ? esc(t('{count} frames selected', { count: s.frameSelection.size })) : ''}</output>
+    </div>
+    <div class="frames" aria-label="${esc(t('Timeline frames'))}">${a.frames.map((f, i) => {
+      const marked = s.frameSelection.has(i)
+      return `<button data-do="frame:${i}" aria-label="${esc(t('Frame {number}', { number: i + 1 }))}" aria-pressed="${marked}" aria-current="${s.frame === i ? 'step' : 'false'}" class="${s.frame === i ? 'active ' : ''}${marked ? 'frame-marked' : ''}"><img loading="lazy" src="${preview(a.id, i)}" alt=""><span>${i + 1}</span></button>`
+    }).join('')}${B('dupFrame', 'plus', 'Duplicate frame')}</div>`
+    $('#playbackRate').onchange = ({ target }) => updatePlaybackRate(Number(target.value))
     $('#dock [data-do="tracks"]').insertAdjacentHTML(
       'afterend', B('solo', 'scan-eye', 'Solo selected layer', s.solo ? 'active' : ''),
     )
@@ -365,6 +396,8 @@ function dock() {
       picker.onchange = () => {
         stop()
         s.clip = picker.value
+        s.frameSelection.clear()
+        s.frameAnchor = null
         setFrame(s.clip ? clipOrder(a, s.clip)[0] : 0)
       }
       $('#frameNo').after(picker)
@@ -493,8 +526,9 @@ function renderImage() {
 function stop() {
   clearTimeout(playing)
   playing = null
+  playbackTimer = null
 }
-function setFrame(i, refresh = true, position = null) {
+export function setFrame(i, refresh = true, position = null) {
   let a = asset()
   s.frame = (i + a.frames.length) % a.frames.length
   s.clipPosition = position
@@ -505,8 +539,11 @@ function setFrame(i, refresh = true, position = null) {
     icons()
   } else {
     $('#frameNo').textContent = `${s.frame + 1} / ${a.frames.length}`
-    $('.frames .active')?.classList.remove('active')
-    $('.frames').children[s.frame]?.classList.add('active')
+    const was = $('.frames .active'), now = $('.frames').children[s.frame]
+    was?.classList.remove('active')
+    was?.setAttribute('aria-current', 'false')
+    now?.classList.add('active')
+    now?.setAttribute('aria-current', 'step')
     for (const el of document.querySelectorAll('.trackRow .now')) el.classList.remove('now')
     for (const el of document.querySelectorAll('.trackRow [data-index="' + s.frame + '"]'))
       el.classList.add('now')
@@ -523,6 +560,40 @@ function clipFrames() {
 }
 function clipPosition(frames) {
   return frames[s.clipPosition] === s.frame ? s.clipPosition : frames.indexOf(s.frame)
+}
+function queuePlayback(callback, remaining) {
+  const rate = s.playbackRate
+  playbackTimer = { callback, remaining, started: performance.now(), rate }
+  playing = setTimeout(callback, Math.max(1, remaining / rate))
+}
+function updatePlaybackRate(rate) {
+  if (!playbackRates.includes(rate)) return
+  s.playbackRate = rate
+  remember('spriteforge.playbackRate', String(rate))
+  if (playbackTimer) {
+    const { callback, remaining, started, rate: previous } = playbackTimer
+    clearTimeout(playing)
+    queuePlayback(callback, Math.max(0, remaining - (performance.now() - started) * previous))
+  }
+}
+function chooseFrame(index, event, focus = false) {
+  const a = asset()
+  if (!a?.frames[index]) return
+  if (event?.shiftKey) {
+    const anchor = s.frameAnchor ?? s.frame
+    if (!(event.ctrlKey || event.metaKey)) s.frameSelection.clear()
+    for (let i = Math.min(anchor, index); i <= Math.max(anchor, index); i++) s.frameSelection.add(i)
+    s.frameAnchor = anchor
+  } else if (s.frameSelectionMode || event?.ctrlKey || event?.metaKey) {
+    if (s.frameSelection.has(index)) s.frameSelection.delete(index)
+    else s.frameSelection.add(index)
+    s.frameAnchor = index
+  } else {
+    s.frameSelection.clear()
+    s.frameAnchor = index
+  }
+  setFrame(index)
+  if (focus) $(`[data-do="frame:${index}"]`)?.focus({ preventScroll: true })
 }
 function play() {
   if (playing) {
@@ -547,9 +618,9 @@ function play() {
     if (loop && s.ping && (index === frames.length - 1 || index === 0)) dir = index ? -1 : 1
     index = (index + dir + frames.length) % frames.length
     setFrame(frames[index], false, index)
-    playing = setTimeout(tick, asset().frames[s.frame].duration)
+    queuePlayback(tick, asset().frames[s.frame].duration)
   }
-  playing = setTimeout(tick, asset().frames[s.frame].duration)
+  queuePlayback(tick, asset().frames[s.frame].duration)
   dock()
   icons()
 }
@@ -579,7 +650,7 @@ export function run(promise) {
     else toast(errorText(e))
   })
 }
-export async function action(cmd, el) {
+export async function action(cmd, el, event) {
   let [key, ...rest] = cmd.split(':'),
     v = rest.join(':'),
     p = s.p,
@@ -595,6 +666,8 @@ export async function action(cmd, el) {
     case 'studio':
     case 'animation':
       s.mode = key
+      s.frameSelection.clear()
+      s.frameAnchor = null
       s.clip = ''
       s.solo = false
       s.fold = false
@@ -612,7 +685,7 @@ export async function action(cmd, el) {
       break
     case 'cel':
       s.layer = rest[0]
-      setFrame(Number(rest[1]))
+      chooseFrame(Number(rest[1]), event)
       break
     case 'selectLayer':
       s.layer = v
@@ -784,11 +857,26 @@ export async function action(cmd, el) {
       break
     }
     case 'frame':
-      setFrame(+v)
+      chooseFrame(+v, event, Boolean(el))
+      break
+    case 'frameSelectionMode':
+      s.frameSelectionMode = !s.frameSelectionMode
+      dock()
+      icons()
+      $('[data-do="frameSelectionMode"]')?.focus()
+      break
+    case 'clearFrameSelection':
+      s.frameSelection.clear()
+      s.frameAnchor = null
+      dock()
+      icons()
+      $('[data-do="frameSelectionMode"]')?.focus()
       break
     case 'dupFrame':
     case 'delFrame': {
       let dup = key === 'dupFrame'
+      s.frameSelection.clear()
+      s.frameAnchor = null
       await change('timeline.frame', { assetId: s.id, action: dup ? 'duplicate' : 'delete', index: s.frame })
       if (dup) setFrame(s.frame + 1)
       break
@@ -808,7 +896,7 @@ document.addEventListener('click', (e) => {
   if (!el) return
   if (el.closest('#matches')) $('dialog').close()
   if (el.closest('#popover')) $('#popover').hidePopover()
-  run(action(el.dataset.do, el))
+  run(action(el.dataset.do, el, e))
 })
 $('#color').oninput = (e) => pick(e.target.value)
 $('#search').oninput = (e) => {
@@ -905,19 +993,55 @@ $('#workspace').ondrop = (e) => {
     }),
   )
 }
-for (let grip of document.querySelectorAll('.resize'))
-  grip.onpointerdown = (e) => {
-    grip.setPointerCapture(e.pointerId)
-    grip.onpointermove = (e) => {
-      let side = grip.dataset.side
-      document.documentElement.style.setProperty(
-        '--' + side,
-        Math.min(innerWidth * 0.32, Math.max(204, side === 'left' ? e.clientX : innerWidth - e.clientX)) +
-          'px',
-      )
-    }
-    grip.onpointerup = () => (grip.onpointermove = null)
+for (const grip of document.querySelectorAll('.resize')) {
+  const side = grip.dataset.side, key = 'spriteforge.panelWidth.' + side
+  const css = document.documentElement.style, desktop = matchMedia('(min-width: 926px)')
+  const clampWidth = (value) => Math.round(Math.min(innerWidth * .32, Math.max(204, value)))
+  const actualWidth = () => Math.round(grip.parentElement.getBoundingClientRect().width)
+  function setWidth(value, save = true) {
+    if (!desktop.matches || !Number.isFinite(value)) return
+    const next = clampWidth(value)
+    css.setProperty('--' + side, next + 'px')
+    grip.setAttribute('aria-valuenow', String(next))
+    if (save) remember(key, String(next))
   }
+  function syncWidth() {
+    css.removeProperty('--' + side)
+    grip.tabIndex = desktop.matches ? 0 : -1
+    grip.setAttribute('aria-valuemin', '204')
+    grip.setAttribute('aria-valuemax', String(Math.round(innerWidth * .32)))
+    const saved = Number(browserValue(key))
+    if (saved >= 204) setWidth(saved, false)
+    grip.setAttribute('aria-valuenow', String(actualWidth()))
+  }
+  grip.setAttribute('role', 'separator')
+  grip.setAttribute('aria-orientation', 'vertical')
+  grip.setAttribute('aria-label', side === 'left' ? 'Resize asset library' : 'Resize inspector')
+  syncWidth()
+  addEventListener('resize', syncWidth)
+  grip.onpointerdown = (e) => {
+    if (!desktop.matches || e.button !== 0) return
+    grip.setPointerCapture(e.pointerId)
+    grip.onpointermove = (move) => setWidth(side === 'left' ? move.clientX : innerWidth - move.clientX, false)
+    const release = () => {
+      grip.onpointermove = null
+      remember(key, String(actualWidth()))
+    }
+    grip.onpointerup = release
+    grip.onpointercancel = release
+  }
+  grip.onkeydown = (e) => {
+    if (!desktop.matches || !['ArrowLeft','ArrowRight','Home','End','Enter'].includes(e.key)) return
+    e.preventDefault()
+    e.stopPropagation()
+    if (e.key === 'Enter') {
+      remember(key, null)
+      syncWidth()
+    } else if (e.key === 'Home') setWidth(204)
+    else if (e.key === 'End') setWidth(innerWidth * .32)
+    else setWidth(actualWidth() + (e.key === 'ArrowRight' ? 1 : -1) * (side === 'left' ? 1 : -1) * (e.shiftKey ? 32 : 8))
+  }
+}
 const ws = $('#workspace')
 ws.onwheel = (e) => {
   if (asset() && !e.target.closest('#rail')) {
@@ -1065,6 +1189,14 @@ ws.onpointerup = () => {
 document.onkeydown = (e) => {
   if (e.isComposing || e.altKey || $('dialog').open || e.target.closest('input,select,textarea,[contenteditable=true]')) return
   let k = e.key.toLowerCase()
+  const timelineFrame = e.target.closest('.frames [data-do^="frame:"]')
+  if (timelineFrame && (k === 'arrowleft' || k === 'arrowright') && asset()) {
+    e.preventDefault()
+    stop()
+    const index = Number(timelineFrame.dataset.do.slice(6)) + (k === 'arrowleft' ? -1 : 1)
+    chooseFrame(Math.min(asset().frames.length - 1, Math.max(0, index)), e, true)
+    return
+  }
   // Keep letter shortcuts usable with Cyrillic layouts while respecting Latin layouts.
   if (!/^[a-z]$/.test(k) && /^Key[A-Z]$/.test(e.code)) k = e.code.slice(3).toLowerCase()
   if (k === ' ' && e.target.closest('button,summary')) return
@@ -1137,7 +1269,12 @@ setInterval(async () => {
     return
   try {
     const { version } = await (await fetch('/api/version?projectId=' + s.projectId)).json()
-    if (version !== s.version) await load()
+    if (version !== s.version) {
+      stop()
+      s.frameSelection.clear()
+      s.frameAnchor = null
+      await load()
+    }
     if ($('.dot')) {
       $('.dot').style.background = ''
       $('.dot').nextSibling.textContent = t('Engine ready')

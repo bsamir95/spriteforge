@@ -1,0 +1,25 @@
+# Spriteforge · Character / Animation Studio genişləndirilməsi
+
+Köhnə hazır personajlar və 24-klip standart dəst saxlanır. Geniş paket və yeni alətlər ayrıca seçimdir. **Texniki keçid dizayn təsdiqi deyil.** Yoxlamanın və sürət ölçməsinin həddi aşağıda ayrıca göstərilir.
+
+| Sahə | Tətbiq olunan iş | Hələ yerində qalan sərhəd |
+| --- | --- | --- |
+| Hibrid cels | Piksel sıfırlaması qatın mövqe/şəffaflıq açarlarına, skelet pozasına və hadisəyə toxunmur. Tam sıfırlama ayrıca əməliyyatdır. Əlaqəli cels paylaşılmış pikseli yeniləyir, qat mövqeyi və vaxtı paylaşmır. Cari və baza kadrlarının read-only müqayisəsi var. | Birqatlı şəkli avtomatik anatomik hissələrə bölmürük. |
+| Personaj qurucusu | Əl ilə hazırlanmış 4/8 görünüşü bir dəstdə bağlama, PNG və mövcud asset mənbəyi, preview və uyğun saylı template. Fermer, döyüşçü, Knight, ork və iki redaktə olunan insan başlanğıc görünüşü; ayrıca qatlı zireh və aksesuarlar. Rəqəmlə bədən nisbəti ayrıca variant yaradır. | Generatorun hazır animasiyaları 4 istiqamətlidir; 8 fokus üçün istifadəçi həqiqi diaqonal rəsmləri gətirir. |
+| Rig və poza | FK/IK bucaq limitləri, adlandırılmış və layihə ilə daşınan poza kitabxanası, seçilmiş kadrlara poza tətbiqi, güzgü və açıq sümük xəritəsi, kontaktı dünya sürətinə görə kilidləmə. | Limit/ayaq aləti reach mümkün deyilsə əməliyyatı saxlamır; avtomatik mesh deformasiya və flat-raster rig deyil. |
+| Timeline | Mənbə müddətinə toxunmayan oxutma sürəti, çoxkadr seçimi və eyni undo əməliyyatı, Bezier qat interpolation, klip lövhəsi, skelet və piksel keçid önizləməsi. | Keçid önizləmədir, oyun üçün state machine deyil; skelet əyrilərinin tam qraf redaktoru deyil. |
+| Kliplər | Standart 24 klipdən ayrıca seçimlə geniş paket: 37 klip, 206 kadr/görünüş. Sprint, ağır zərbə, blok, yayınma, itələmə/dartma, oturma, açma və ifadələr əlavə olunub. | Bunlar oyun hadisələrinin animasiyasıdır, oyun mexanikası deyil. Hər yeni klipə vizual insan təsdiqi verilməyib. |
+| Oyun metadata-sı | Adlandırılmış kadr hitbox/hurtbox, sümük və kətana bağlı nöqtələr, düzülüşə uyğun ixrac; yerli layihədə redaktə. PNG+JSON-a geri gətirilən nöqtələrin mövqeyi qalır, skelet süni yaradılmır. | Eyni nöqtənin oyun mühərrikində davranışı layihənin oyun məntiqindən asılıdır. |
+| Preview və QA | Per-clip və per-view kadr nömrəsi ilə kənar təması, boş kadr, seçilmiş keçid və qat sırası; müəllifin verdiyi sürət və təmas aralığı ilə ayaq sürüşməsi. Ayrı layer/bone və tutuş yoxlaması. | “Human Review Required” qalır. Hərəkətin keyfiyyətinə avtomatik bədii qiymət, jitter/hiss ölçən model yoxdur. |
+| Creator və MCP | Eyni layihə və backend əməliyyatları. Dəyişiklikdən əvvəl PNG preview, versiya konflikti, undo. Compact rejimdə yeni alətləri `system.search` və `system.invoke` ilə tap. | Ayrı bir AI-redaktor məlumat formatı yaratmırıq. |
+| İxrac | PNG, ayrı kadrlar, sheet/atlas, hissələr, daşına bilən layihə, Godot/Phaser və Unity paket profili. | Unity paketinin məzmunu yoxlanır; Unity Editor ayrıca faktiki işlədilmədən “run təsdiqləndi” demirik. |
+| Performans və davamlılıq | Limitli cache, dəyişən qat/rig üçün etibarlı açarlar, isti render üçün benchmark, SQLite bütövlük yoxlamalı ayrıca backup CLI, proses itkisindən sınaq, saxlanan panel ölçüləri. | İsti render ölçüləri bütün tətbiq sürəti deyil; ayrıca qəza-bərpa sehrbazı və bütün böyük layihələr üçün sertifikat yoxdur. |
+
+İstifadə qaydaları: [personajın qəbul standartı](CHARACTER-CREATOR-STANDARD.az.md), [oyun metadata-sı](GAME-METADATA.az.md). Daxili sınaqları təkrar etmək üçün `npm test`, `npm run test:browser`, Windows Edge olduqda `SPRITEFORGE_BROWSER=msedge` mühit parametri ilə `node scripts/check-pro-character-workflow.js` və `node scripts/check-timeline-workbench.js` işlət. Böyük sınaqlarda ayrı test nəticələrini və konkret mühərrik versiyasını qeyd et. Tətbiqi ilk dəfə görən müstəqil istifadəçi ilə sınaq avtomatik testin əvəzi deyil.
+
+## Yoxlanmış nəticələr
+
+- Bütün Node dəsti: **91/91**. Fərqli istiqamətlərin import/export-u, timeline və hibrid cels, sürüşmə və tutuş diaqnostikası, metadata, rig, SQLite backup/recovery və MCP transport regressiyaları daxildir.
+- Həqiqi Edge: timeline seçimi və 4× önizləmə, səkkiz istiqamətli Creator, PNG import/ixrac, ayrıca transition/QA, bədən nisbəti, resize yaddaşı, hitbox və socket redaktəsi. Bu, müstəqil ilk istifadəçi sınağı deyil.
+- Godot 4.5.1: fermer, Temple Knight və ork × dörd istiqamət × 13 yeni klip = **156 klip real AnimatedSprite2D oxutmasında**. Kadr sayı, müddət, loop/one-shot və hadisə ardıcıllığı yoxlanıb. Hər üç personajın layihə faylı açılıb və 12 native idle önizləməsi yoxlanıb. Unity-də yalnız ixrac paketi yoxlanıb.
+- MSI-də 12 kadrın isti composite medianı: 32 px üçün 804,66 → 2,08 ms; 64 px üçün 2266,74 → 2,07 ms. Render baytları eynidir. Bunlar eyni kadrların təkrar kompozitidir; soyuq start, ümumi UI və ixrac vaxtı deyil.

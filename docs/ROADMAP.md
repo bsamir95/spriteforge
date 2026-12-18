@@ -2,6 +2,7 @@
 
 See the [tool-by-tool quality audit and acceptance checks](QUALITY-AUDIT.az.md).
 For character work, start with the [creator acceptance standard](CHARACTER-CREATOR-STANDARD.az.md).
+See the [Character / Animation Studio implementation status](ANIMATION-STUDIO-STATUS.az.md) for scope and remaining verification.
 
 Spriteforge covers local procedural generation, layered drawing, frame animation, autotiling, asset review, and a shared tool registry.
 

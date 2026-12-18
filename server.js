@@ -30,6 +30,7 @@ const files = {
   '/clips.js': ['core/clips.js', 'text/javascript'],
   '/skeleton.js': ['core/skeleton.js', 'text/javascript'],
   '/panels.js': ['public/panels.js', 'text/javascript'],
+  '/game-metadata-panel.js': ['public/game-metadata-panel.js', 'text/javascript'],
   '/icons.js': [import.meta.resolve('lucide/dist/umd/lucide.min.js'), 'text/javascript'],
   '/inter.woff2': [
     import.meta.resolve('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2'),

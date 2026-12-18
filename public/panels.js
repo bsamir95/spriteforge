@@ -20,10 +20,15 @@ import {
   patchLayer,
   switchProject,
   tools,
+  directionEntries,
+  directionLabels,
+  playbackRates,
+  setFrame,
 } from './app.js'
 import { t, optionLabel, formatDate, errorText } from './i18n.js'
 import { openPreferences, openGuide } from './guidance.js'
-import { clipFrameIndices, clipSettings } from './clips.js'
+import { clipFrameIndices, clipSettings, clipOrder } from './clips.js'
+import { openGameMetadataPanel } from './game-metadata-panel.js'
 const field = (name, text, val = '', type = 'text', attrs = '') =>
   `<label class="control">${esc(t(text))}<input name="${name}" type="${type}" value="${esc(val)}" ${attrs}></label>`
 const num = (key, title, v, min = 1, max = 2048) =>
@@ -121,7 +126,7 @@ async function exportDialog() {
         ['png', 'PNG · current frame'],
         ['svg', 'SVG · vector paths and embedded raster layers'],
         ['sheet', 'Sprite sheet · PNG + JSON'],
-        ...(linkedDirectionSet(a) ? [['directions', 'Four-direction sprite sheet · PNG + JSON'], ['godot-set', 'Godot 4 · all four directions']] : []),
+        ...(linkedDirectionSet(a) ? [['directions', directionEntries(a).length === 8 ? 'Eight-direction sprite sheet · PNG + JSON' : 'Four-direction sprite sheet · PNG + JSON'], ['godot-set', 'Godot 4 · all directions']] : []),
         ['clips', 'One sprite sheet per clip · ZIP'],
         ['parts', 'Parts atlas · PNG + JSON'],
         ['frames', 'Individual frames · ZIP'],
@@ -130,6 +135,7 @@ async function exportDialog() {
         ['json', 'Metadata · JSON'],
         ['atlas', 'Project atlas · PNG + JSON'],
         ['phaser', 'Phaser · atlas and loader'],
+        ['unity', 'Unity · atlas and player'],
         ['godot', 'Godot 4 · SpriteFrames loader'],
         ['project', 'Project pack · ZIP'],
         ['approved', 'Approved assets · ZIP'],
@@ -156,8 +162,8 @@ async function exportDialog() {
         r
       if (format === 'svg') r = await api('export.svg', { assetId: s.id, frame: s.frame })
       else if (format === 'directions') r = await api('character.export_direction_set', { assetId: s.id, columns: args.columns || 16, ...(tag ? { tags: [tag] } : {}) })
-      else if (format === 'godot-set') r = await api('export.engine', { engine: 'godot', ids: ['down', 'left', 'right', 'up'].map((direction) => a.directionSet.members[direction]) })
-      else if (['godot', 'phaser'].includes(format))
+      else if (format === 'godot-set') r = await api('export.engine', { engine: 'godot', ids: directionEntries(a).map(([, id]) => id) })
+      else if (['godot', 'phaser', 'unity'].includes(format))
         r = await api('export.engine', { engine: format, ids: [s.id] })
       else if (format === 'atlas') r = await api('atlas.pack', { ids: s.p.assets.map((a) => a.id), ...args })
       else if (['project', 'approved'].includes(format))
@@ -173,7 +179,7 @@ async function exportDialog() {
   $('[name=format]').onchange = (e) => {
     $('#packing').hidden = !['atlas', 'sheet', 'clips', 'directions'].includes(e.target.value)
     $('#exportClip').hidden = !['sheet', 'gif', 'apng', 'frames', 'directions'].includes(e.target.value)
-    $('#scale').hidden = ['project', 'approved', 'json', 'svg', 'godot', 'phaser', 'directions', 'godot-set'].includes(e.target.value)
+    $('#scale').hidden = ['project', 'approved', 'json', 'svg', 'godot', 'phaser', 'unity', 'directions', 'godot-set'].includes(e.target.value)
     $('[name=columns]').parentElement.hidden = e.target.value === 'atlas'
     for (const key of ['padding', 'extrude', 'trim']) $(`[name=${key}]`).parentElement.hidden = e.target.value === 'directions'
   }
@@ -227,7 +233,11 @@ async function generateDialog(characterPreset = false) {
         tiles: 'autotile.build',
       }[kind]
       if (kind === 'variants') params.assetId = s.id
-      if (kind === 'character') delete params.seed
+      if (kind === 'character') {
+        delete params.seed
+        if (!params.archetype) delete params.archetype
+        else if (params.outfit === '#368782') delete params.outfit
+      }
       if (kind === 'particle') {
         params.kind = params.kindOfEffect
         delete params.kindOfEffect
@@ -255,6 +265,8 @@ async function generateDialog(characterPreset = false) {
           num('scale', 'Scale', 1, 1, 8),
         ) +
         opts('character', 'Rig character', rigCharacters, 'forest-traveler') +
+        split(opts('archetype', 'Character archetype', [['', 'Custom'], ['male', 'Male traveler'], ['female', 'Female traveler'], 'farmer', 'warrior', ['temple-knight', 'Temple Knight'], 'orc']),
+          opts('actionPack', 'Animation library', [['standard', 'Standard actions'], ['extended', 'Extended actions']])) +
         opts('handProp', 'Hand prop', ['none', 'lantern', 'parcel'], 'none') +
         opts('bodyShape', 'Body proportions', ['standard', 'compact', 'slender'], 'standard') +
         info('Choose a clip in the timeline to preview that action.') +
@@ -312,6 +324,11 @@ async function generateDialog(characterPreset = false) {
         handProp.parentElement.hidden = handProp.disabled
         bodyShape.disabled = handProp.disabled
         bodyShape.parentElement.hidden = bodyShape.disabled
+        for (const field of ['archetype', 'actionPack']) {
+          const control = $('[name=' + field + ']')
+          control.disabled = motion.value !== 'modular-study'
+          control.parentElement.hidden = control.disabled
+        }
         if (rigged && !directions.includes(facing.value)) facing.value = 'right'
       }
       motion.onchange = updateRigFields
@@ -415,7 +432,102 @@ async function loadCurrent() {
   await load()
 }
 
-const customViews = [['down', 'Front (down)'], ['left', 'Left'], ['right', 'Right'], ['up', 'Back (up)']]
+function animationBoard(a, project) {
+  const byId = new Map(project.assets.map((item) => [item.id, item]))
+  const views = directionEntries(a).flatMap(([key, id]) => byId.has(id) ? [[key, byId.get(id)]] : [])
+  if (!views.length) views.push(['', a])
+  const tags = [...new Set(views.flatMap(([, item]) => item.frames.map((frame) => frame.tag).filter(Boolean)))]
+  const rate = s.playbackRate
+  dialog('Animation preview board', 'grid-2x2',
+    info('Compare matching clips at the same elapsed time without changing any frame.') +
+    split(opts('tag', 'Clip', [['', 'All frames'], ...tags.map((tag) => [tag, tag])], tags.includes(s.clip) ? s.clip : ''),
+      opts('rate', 'Preview speed', playbackRates.map((value) => [String(value), value + '×']), String(rate)),
+      opts('zoom', 'Pixel scale', [['1','1×'], ['2','2×'], ['3','3×'], ['4','4×']], '2')) +
+    '<div class="row board-controls"><button type="button" class="soft" data-board-play aria-pressed="false">' + esc(t('Play preview')) +
+    '</button><label class="control">' + esc(t('Preview time')) +
+    '<input name="seek" type="range" value="0" min="0" max="1" step="1"></label><output data-board-time></output></div>' +
+    '<div class="animation-board">' + views.map(([key, item]) => '<figure><figcaption>' +
+      esc(key ? t(directionLabels[key] || key) : item.name) + '</figcaption><div class="board-stage"><img alt=""></div>' +
+      '<p data-frame></p></figure>').join('') + '</div>',
+    '', null, true)
+  const form = $('dialog form')
+  const cards = [...form.querySelectorAll('figure')]
+  const seek = form.elements.seek
+  const button = form.querySelector('[data-board-play]')
+  const output = form.querySelector('[data-board-time]')
+  let time = 0, max = 1, tracks = [], last = 0, raf = 0
+  function draw() {
+    const rulerTime = Math.min(max, Math.floor(time))
+    seek.value = rulerTime
+    output.textContent = rulerTime + ' / ' + max + ' ms'
+    tracks.forEach(({ frames, duration, repeat }, i) => {
+      const card = cards[i]
+      const img = card.querySelector('img')
+      const caption = card.querySelector('[data-frame]')
+      img.hidden = !frames.length
+      if (!frames.length) { caption.textContent = t('Clip unavailable in this direction'); return }
+      const local = repeat ? time % duration : Math.min(time, duration - 1)
+      const current = frames.find(({ end }) => end > local) ?? frames.at(-1)
+      if (img.dataset.frame !== String(current.index)) {
+        img.src = preview(views[i][1].id, current.index)
+        img.dataset.frame = String(current.index)
+      }
+      caption.textContent = t('Frame {frame} · {duration} ms', { frame: current.index + 1, duration })
+    })
+  }
+  function reset() {
+    const tag = form.elements.tag.value
+    tracks = views.map(([, item]) => {
+      const order = tag ? clipOrder(item, tag) : item.frames.map((_, index) => index)
+      let duration = 0
+      const frames = order.map((index) => ({ index, end: duration += item.frames[index].duration }))
+      return { frames, duration, repeat: !tag || clipSettings(item, tag)?.loop !== false }
+    })
+    max = Math.max(1, ...tracks.map(({ duration }) => duration))
+    seek.max = max
+    time = 0
+    draw()
+  }
+  function pause() {
+    cancelAnimationFrame(raf)
+    raf = 0
+    button.textContent = t('Play preview')
+    button.setAttribute('aria-pressed', 'false')
+  }
+  function tick(now) {
+    if (!form.isConnected || !$('dialog').open) { pause(); return }
+    time += Math.max(0, now - last) * Number(form.elements.rate.value)
+    last = now
+    if (time >= max && !tracks.some(({ frames, repeat }) => repeat && frames.length)) {
+      time = max
+      draw()
+      pause()
+      return
+    }
+    draw()
+    raf = requestAnimationFrame(tick)
+  }
+  function zoom() {
+    const scale = Number(form.elements.zoom.value)
+    cards.forEach((card, i) => { card.querySelector('img').width = views[i][1].width * scale })
+  }
+  button.onclick = () => {
+    if (raf) { pause(); return }
+    if (time >= max && !tracks.some(({ frames, repeat }) => repeat && frames.length)) time = 0
+    last = performance.now()
+    button.textContent = t('Pause preview')
+    button.setAttribute('aria-pressed', 'true')
+    raf = requestAnimationFrame(tick)
+  }
+  form.elements.tag.onchange = reset
+  form.elements.zoom.onchange = zoom
+  seek.oninput = () => { time = Number(seek.value); draw() }
+  reset()
+  zoom()
+}
+
+const customViews = () => Object.entries(directionLabels)
+const directionPreviewLabel = (count) => count === 8 ? 'Preview eight views' : 'Preview four views'
 function pngData(file) {
   if (file.size > 3700000) throw Error(t('Choose a PNG under 3.7 MB.'))
   return new Promise((resolve, reject) => {
@@ -434,17 +546,19 @@ function customCharacterDialog(project) {
     B('quickCharacterTemplate', 'copy', 'Start from a built-in template', 'outline', 'Start from a built-in template') +
     field('name', 'Asset name', 'New character', 'text', 'required maxlength="96"') +
     info('Choose existing artwork, upload a PNG, or start with a blank canvas for each direction.') +
-    customViews.map(([direction, label]) => `<fieldset class="custom-view"><legend>${esc(t(label))}</legend>` +
+    opts('directionCount', 'Directions', [['4', 'Four views'], ['8', 'Eight views']], '4') +
+    customViews().map(([direction, label], index) => `<fieldset class="custom-view" ${index >= 4 ? 'data-diagonal hidden disabled' : ''}><legend>${esc(t(label))}</legend>` +
       split(opts(direction, label + ' · source', [['', 'Blank canvas'], ...sources], ''),
         `<label class="control">${esc(t('Or upload PNG'))}<input type="file" name="png_${direction}" accept="image/png,.png"></label>`) +
       '<div data-mapping="' + direction + '"></div></fieldset>').join('') +
     '<details><summary>' + esc(t('Canvas and optional rig')) + '</summary>' +
-    info('Blank canvases use the size below. All four views need the same size.') +
+    info('Blank canvases use the size below. All views need the same size.') +
     split(num('width', 'Width', 32, 8, 512), num('height', 'Height', 32, 8, 512)) +
     opts('templateId', 'Rig template', [['', 'Keep existing animation'], ...templates.map((a) => [a.id, groupName(a)])], '') +
     info('A rig template needs static layered assets. It transfers idle and walk, not tool artwork.') + '</details>' +
     '<section id="custom-review" aria-live="polite"></section>',
     'Preview four views', async (f) => {
+      const directionCount = Number(f.directionCount)
       if (review) {
         if (s.projectId !== project.id) throw Error(t('Project changed'))
         try {
@@ -453,14 +567,14 @@ function customCharacterDialog(project) {
           if (error.code === 'CONFLICT') {
             review = null
             $('#custom-review').replaceChildren()
-            form.querySelector('.primary').textContent = t('Preview four views')
+            form.querySelector('.primary').textContent = t(directionPreviewLabel(directionCount))
           }
           throw error
         }
         return
       }
       const generation = revision
-      const views = Object.fromEntries(await Promise.all(customViews.map(async ([direction]) => {
+      const views = Object.fromEntries(await Promise.all(customViews().slice(0, directionCount).map(async ([direction]) => {
         const file = f['png_' + direction]
         if (file?.size) return [direction, { kind: 'png', png: await pngData(file) }]
         if (!f[direction]) return [direction, { kind: 'blank' }]
@@ -469,15 +583,15 @@ function customCharacterDialog(project) {
           .map(([key, value]) => [key.slice(('map_' + direction + '_').length), value]))
         return [direction, { kind: 'asset', assetId: f[direction], ...(f.templateId ? { layerMap } : {}) }]
       })))
-      const args = { name: f.name, views, width: f.width, height: f.height, ...(f.templateId ? { templateId: f.templateId } : {}) }
+      const args = { name: f.name, directionCount, views, width: f.width, height: f.height, ...(f.templateId ? { templateId: f.templateId } : {}) }
       const { result, version } = await api('character.preview_direction_set', args)
       if (generation !== revision || !form.isConnected || project.id !== s.projectId) return false
       review = { args, version }
       const diagnostics = result.diagnostics
       $('#custom-review').innerHTML =
-        `<img class="preview" style="width:100%;image-rendering:pixelated" alt="${esc(t('Front, left, right and back'))}" src="data:image/png;base64,${result.data}">` +
+        `<img class="preview" style="width:100%;image-rendering:pixelated" alt="${esc(t(directionCount === 8 ? 'All eight directions' : 'Front, left, right and back'))}" src="data:image/png;base64,${result.data}">` +
         '<ul>' + diagnostics.views.map((row) => {
-          const title = customViews.find(([direction]) => direction === row.direction)[1]
+          const title = customViews().find(([direction]) => direction === row.direction)[1]
           return '<li><strong>' + esc(t(title)) + '</strong>: ' + esc(row.size) +
             (row.unboundLayers.length ? ' · ' + esc(t('Unbound layers')) + ': ' + esc(row.unboundLayers.join(', ')) : '') + '</li>'
         }).join('') + '</ul>' +
@@ -491,7 +605,7 @@ function customCharacterDialog(project) {
   const refreshMaps = () => {
     const before = new FormData(form)
     const template = assetMap.get(form.elements.templateId.value)
-    for (const [direction] of customViews) {
+    for (const [direction] of customViews()) {
       const target = form.querySelector('[data-mapping="' + direction + '"]')
       const source = assetMap.get(form.elements[direction].value)
       const donor = assetMap.get(template?.directionSet?.members?.[direction])
@@ -510,11 +624,22 @@ function customCharacterDialog(project) {
     revision++
     review = null
     $('#custom-review').replaceChildren()
-    form.querySelector('.primary').textContent = t('Preview four views')
+    form.querySelector('.primary').textContent = t(directionPreviewLabel(Number(form.elements.directionCount.value)))
   })
+  function refreshDirections() {
+    const count = Number(form.elements.directionCount.value)
+    for (const view of form.querySelectorAll('[data-diagonal]')) view.hidden = view.disabled = count !== 8
+    for (const option of form.elements.templateId.options) {
+      option.hidden = option.disabled = Boolean(option.value && directionEntries(assetMap.get(option.value)).length !== count)
+    }
+    if (form.elements.templateId.selectedOptions[0]?.disabled) form.elements.templateId.value = ''
+    refreshMaps()
+  }
   form.addEventListener('change', (event) => {
-    if (event.target.name === 'templateId' || customViews.some(([d]) => d === event.target.name)) refreshMaps()
+    if (event.target.name === 'directionCount') refreshDirections()
+    else if (event.target.name === 'templateId' || customViews().some(([d]) => d === event.target.name)) refreshMaps()
   })
+  refreshDirections()
 }
 
 const actionItems = [
@@ -1280,14 +1405,85 @@ export async function panelAction(key, v, el) {
           await action('animation')
         },
       )
+    case 'gameMetadata':
+      return openGameMetadataPanel({
+        assetId: a.id, index: s.frame, t,
+        run: async (tool, args) => (await api(tool, args, tool !== 'game.inspect')).result,
+        changed: loadCurrent,
+      })
+    case 'directionBoard':
+      return animationBoard(a, p)
+    case 'editSelected': {
+      const indices = [...s.frameSelection].sort((x, y) => x - y)
+      if (!indices.length) return
+      const version = s.version
+      dialog('Edit selected frames', 'layers',
+        info(t('{count} frames selected', { count: indices.length })) +
+        opts('operation', 'Operation', [['update', 'Set frame timing or tag'], ['duplicate', 'Duplicate selected frames'],
+          ['apply-pose', 'Copy pose to selected frames'], ['delete', 'Delete selected frames']], 'update') +
+        '<fieldset data-select-op="update">' + tick('setDuration', 'Set duration', true) +
+          num('duration', 'Duration (ms)', a.frames[s.frame].duration, 10, 10000) +
+          tick('setTag', 'Set tag', false) + field('tag', 'Tag', a.frames[s.frame].tag || '', 'text', 'maxlength="64"') + '</fieldset>' +
+        '<fieldset data-select-op="apply-pose" hidden disabled>' +
+          num('source', 'Source frame', s.frame + 1, 1, a.frames.length) + info('Copies only the pose, not timing or artwork.') + '</fieldset>' +
+        '<p data-select-op="delete" class="danger" hidden>' + esc(t('Deletes these frames. One Undo restores the entire selection.')) + '</p>',
+        'Apply to selection', async (f) => {
+          const result = await change('timeline.selection', { assetId: a.id, expectedVersion: version, indices,
+            operation: f.operation, ...(f.operation === 'update'
+              ? { ...(f.setDuration ? { duration: f.duration } : {}), ...(f.setTag ? { tag: f.tag } : {}) }
+              : f.operation === 'apply-pose' ? { source: f.source - 1 } : {}) })
+          s.frameSelection = new Set(result.indices)
+          setFrame(result.indices[0] ?? Math.min(indices[0], asset().frames.length - 1))
+        })
+      const form = $('dialog form')
+      const refresh = () => {
+        for (const node of form.querySelectorAll('[data-select-op]')) {
+          node.hidden = node.dataset.selectOp !== form.elements.operation.value
+          if (node.matches('fieldset')) node.disabled = node.hidden
+        }
+        form.elements.duration.disabled = !form.elements.setDuration.checked
+        form.elements.tag.disabled = !form.elements.setTag.checked
+      }
+      form.addEventListener('change', refresh)
+      refresh()
+      return
+    }
+    case 'easeLayer': {
+      const chosen = [...s.frameSelection].sort((x, y) => x - y)
+      const start = chosen[0] ?? Math.max(0, Math.min(s.frame, a.frames.length - 3))
+      const end = Math.max(start + 2, chosen.at(-1) ?? Math.min(s.frame + 2, a.frames.length - 1))
+      dialog('Ease between layer keys', 'activity',
+        info('Interpolates offset and opacity. Cel pixels and both endpoint keys stay unchanged.') +
+        split(num('start', 'First frame', start + 1, 1, a.frames.length), num('end', 'Last frame', end + 1, 1, a.frames.length)) +
+        '<svg class="easing-preview" viewBox="0 0 100 100" role="img" aria-label="' + esc(t('Easing curve')) +
+        '"><path d="M0 100L100 0" class="easing-guide"/><path id="easing-line"/></svg>' +
+        split(num('x1', 'Control 1 X %', 42, 0, 100), num('y1', 'Control 1 Y %', 0, 0, 100)) +
+        split(num('x2', 'Control 2 X %', 58, 0, 100), num('y2', 'Control 2 Y %', 100, 0, 100)),
+        'Apply easing', (f) => apply('timeline.ease_layer', { layerId: l.id, start: f.start - 1, end: f.end - 1,
+          curve: [f.x1, f.y1, f.x2, f.y2].map((v) => v / 100) }))
+      const form = $('dialog form')
+      const draw = () => {
+        const [x1, y1, x2, y2] = ['x1', 'y1', 'x2', 'y2'].map((key) => Math.min(100, Math.max(0, Number(form.elements[key].value))))
+        form.querySelector('#easing-line').setAttribute('d', 'M0 100C' + [x1, 100 - y1, x2, 100 - y2, 100, 0].join(' '))
+      }
+      form.addEventListener('input', draw)
+      draw()
+      return
+    }
     case 'timelineMenu':
       return menu(el, [
+        ['auditAnimation', 'scan-line', 'Animation quality audit'],
+        ...(a.frames.length > 1 ? [['transitionPreview', 'blend', 'Preview a transition']] : []),
+        ['gameMetadata', 'boxes', 'Hitboxes and sockets'],
         ...(a.frames[s.frame].tag ? [['clipSettings', 'list-video', 'Clip settings']] : []),
         ['addBone', 'bone', 'Add bone'],
         ...(p.assets.some((candidate) => candidate.skeleton && candidate.id !== a.id && candidate.width === a.width && candidate.height === a.height)
           ? [['reuseSkeleton', 'copy', 'Reuse skeleton']]
           : []),
         ...(a.skeleton ? [
+          ['poseLibrary', 'library', 'Pose library'],
+          ['boneLimits', 'bone', 'Bone rotation limits'],
+          ...(a.skeleton.chains.some(({ id }) => id.endsWith('foot')) ? [['lockFoot', 'crosshair', 'Lock a planted foot']] : []),
           ['boneRest', 'bone', 'Edit rest offset'],
           ['bindBone', 'link', 'Bind layer to bone'],
           ['addIkChain', 'crosshair', 'Add IK chain'],
@@ -1295,6 +1491,7 @@ export async function panelAction(key, v, el) {
           ['ikTarget', 'crosshair', 'Edit IK target'],
         ] : []),
         ['range', 'between-horizontal-start', 'Frame range & FPS'],
+        ...(l && a.frames.length > 2 ? [['easeLayer', 'activity', 'Ease between layer keys']] : []),
         ...(l && a.layers.length > 1
           ? [
               ['attachLayer', 'link', 'Attach layer'],
@@ -1313,8 +1510,104 @@ export async function panelAction(key, v, el) {
         ['insertFrame', 'plus', 'Insert base frame'],
         ['copyCel', 'copy', 'Copy previous cel'],
         ['clearCel', 'eraser', 'Blank cel'],
-        ['resetCel', 'refresh-ccw', 'Restore base cel'],
+        ['resetCel', 'refresh-ccw', 'Restore base pixels'],
+        ['resetAllCel', 'rotate-ccw', 'Restore base pixels and keys'],
+        ...(s.frame ? [['linkCel', 'link', 'Link cel pixels to a frame']] : []),
+        ...(l && a.frames[s.frame].overrides[l.id]?.celLink ? [['unlinkCel', 'unlink', 'Unlink cel pixels']] : []),
       ])
+
+    case 'numericBody': {
+      const decimal = (name, title) => field(name, title, 1, 'number', 'min="0.7" max="1.3" step="0.01" required')
+      return dialog('Custom body proportions', 'person-standing',
+        field('name', 'Asset name', groupName(a).slice(0, 70) + ' proportions', 'text', 'required maxlength="96"') +
+        split(decimal('scaleX', 'Width ratio'), decimal('scaleY', 'Height ratio')) +
+        (linkedDirectionSet(a) ? tick('allDirections', 'Apply to all directions', true) : '') +
+        info('Creates a copy. Existing artwork, animation and the original rig stay in the project.'),
+        'Create variant', ({ allDirections, ...f }) => apply(allDirections
+          ? 'character.retarget_dimensions_set' : 'skeleton.retarget_dimensions', f, true))
+    }
+    case 'transitionPreview': {
+      return dialog('Preview a transition', 'blend',
+        split(num('from', 'From frame', s.frame + 1, 1, a.frames.length), num('to', 'To frame',
+          s.frame === a.frames.length - 1 ? 1 : s.frame + 2, 1, a.frames.length)) +
+        opts('mode', 'Preview mode', a.skeleton ? [['pose', 'Blend skeleton poses'], ['crossfade', 'Crossfade pixels']]
+          : [['crossfade', 'Crossfade pixels']]) +
+        '<div id="transitionResult" aria-live="polite"></div>', 'Preview', async ({ from, to, mode }) => {
+          const { result } = await api('timeline.preview_transition', { assetId: a.id, from: from - 1, to: to - 1, mode })
+          $('#transitionResult').innerHTML = `<img class="preview" style="width:100%;image-rendering:pixelated" alt="${esc(t('Transition samples'))}" src="data:image/png;base64,${result.data}">` +
+            info('This preview does not add or change frames.') +
+            (result.snappedTargets.length ? info(t('Targets that switch at the midpoint') + ': ' + result.snappedTargets.join(', ')) : '')
+          return false
+        }, true)
+    }
+    case 'auditAnimation': {
+      const tags = [...new Set(a.frames.map(({tag}) => tag).filter(Boolean))]
+      return dialog('Animation quality audit', 'scan-line',
+        opts('tag', 'Animation clip', tags, a.frames[s.frame]?.tag) +
+        (linkedDirectionSet(a) ? tick('linkedSet', 'Apply to all directions', true) : '') +
+        '<section id="animationAuditResult" aria-live="polite"></section>',
+        'Check', async ({ tag, linkedSet }) => {
+          const args = { assetId: a.id, tags: [tag], linkedSet: Boolean(linkedSet) }
+          const all = linkedSet ? Object.values(a.directionSet.members).map((id) => p.assets.find((x) => x.id === id)) : [a]
+          const length = Math.min(...all.map((x) => x ? clipSettings(x, tag)?.order?.length ?? clipFrameIndices(x, tag).length : 0))
+          if (length > 0) args.preview = { tag, positions: Array.from({ length: Math.min(length, 6) }, (_, i) =>
+            Math.round(i * (length - 1) / Math.max(1, Math.min(length, 6) - 1))) }
+          const { result } = await api('quality.audit_animation', args)
+          const q = result.validation, preview = result.data
+            ? `<img class="preview" style="width:100%;image-rendering:pixelated" alt="${esc(t('Animation audit samples'))}" src="data:image/png;base64,${result.data}">` : ''
+          $('#animationAuditResult').innerHTML = preview + info(q.status + ' · ' + t(q.visual)) +
+            (q.issues.length ? '<ul>' + q.issues.slice(0, 40).map((issue) =>
+              '<li>' + esc([issue.direction, issue.tag, issue.index !== undefined ? t('Frame') + ' ' + (issue.index + 1) : null,
+                t(issue.code)].filter(Boolean).join(' · ')) + '</li>').join('') + '</ul>' : info('No issue detected by these checks.')) +
+            (q.issues.length > 40 ? info(String(q.issues.length) + ' ' + t('issues in total')) : '')
+          return false
+        }, true)
+    }
+    case 'boneLimits': {
+      return dialog('Bone rotation limits', 'bone',
+        opts('boneId', 'Bone', a.skeleton.bones.map(({ id }) => [id, id])) +
+        split(num('min', 'Minimum degrees', -45, -360, 360), num('max', 'Maximum degrees', 45, -360, 360)) +
+        tick('disable', 'Remove limits', false), 'Save',
+        ({ boneId, min, max, disable }) => apply('skeleton.rotation_limits', { boneId, limits: disable ? null : { min, max } }))
+    }
+    case 'lockFoot': {
+      const chains = a.skeleton.chains.filter(({ id }) => id.endsWith('foot'))
+      return dialog('Lock a planted foot', 'crosshair',
+        opts('chainId', 'IK chain', chains.map(({ id }) => [id, id])) +
+        split(num('start', 'First frame', s.frame + 1, 1, a.frames.length), num('end', 'Last frame', s.frame + 1, 1, a.frames.length)) +
+        split(num('vx', 'World speed X · px/s', 0, -4096, 4096), num('vy', 'World speed Y · px/s', 0, -4096, 4096)) +
+        info('Uses the first frame as the contact point. An unreachable edit does not save.'),
+        'Apply', ({ chainId, start, end, vx, vy }) =>
+          apply('skeleton.lock_contact', { chainId, start: start - 1, end: end - 1, velocity: [vx, vy] }))
+    }
+    case 'poseLibrary': {
+      const index = s.frame
+      const { result: { poses } } = await api('skeleton.list_poses', { assetId: a.id })
+      const names = poses.map((pose) => pose.name)
+      dialog('Pose library', 'library',
+        opts('operation', 'Operation', [['save', 'Save current pose'],
+          ...(names.length ? [['apply', 'Apply saved pose'], ['delete', 'Delete saved pose']] : [])], 'save') +
+        '<fieldset data-pose-op="save">' + field('name', 'Pose name', '', 'text', 'required maxlength="64"') +
+          tick('replace', 'Replace pose with the same name', false) + '</fieldset>' +
+        (names.length ? '<fieldset data-pose-op="saved" hidden disabled>' +
+          opts('saved', 'Saved pose', names.map((name) => [name, name]), names[0]) + '</fieldset>' +
+          '<fieldset data-pose-op="apply" hidden disabled>' +
+          num('through', 'Through frame', index + 1, index + 1, a.frames.length) +
+          opts('mode', 'Pose application', ['replace', 'merge'], 'replace') +
+          opts('mirror', 'Mirror pose', ['no', 'auto', 'yes'], 'no') + '</fieldset>' : ''),
+        'Update pose library', (f) => f.operation === 'save' ? apply('skeleton.save_pose', { name: f.name, index, replace: f.replace })
+          : f.operation === 'delete' ? apply('skeleton.delete_pose', { name: f.saved })
+          : apply('skeleton.apply_pose', { name: f.saved, index, through: f.through - 1, mode: f.mode, mirror: f.mirror }))
+      const form = $('dialog form')
+      form.elements.operation.onchange = () => {
+        const operation = form.elements.operation.value
+        for (const node of form.querySelectorAll('[data-pose-op]')) {
+          const kind = node.dataset.poseOp
+          node.disabled = node.hidden = kind === 'saved' ? operation === 'save' : kind !== operation
+        }
+      }
+      return
+    }
     case 'addBone': {
       const bones = a.skeleton?.bones ?? []
       return dialog(
@@ -1624,13 +1917,20 @@ export async function panelAction(key, v, el) {
       )
     case 'insertFrame':
       return apply('timeline.frame', { index: s.frame, action: 'insert' })
+    case 'linkCel':
+      return dialog('Link cel pixels to a frame', 'link',
+        num('from', 'Source frame', s.frame, 1, a.frames.length) +
+        info('Linked frames share pixels but keep their own motion keys.'), 'Link pixels',
+        ({ from }) => apply('timeline.cel', { layerId: s.layer, index: s.frame, op: 'link', from: from - 1 }))
     case 'copyCel':
     case 'clearCel':
+    case 'resetAllCel':
+    case 'unlinkCel':
     case 'resetCel':
       return apply('timeline.cel', {
         layerId: s.layer,
         index: s.frame,
-        op: key === 'copyCel' ? 'copy' : key === 'clearCel' ? 'clear' : 'reset',
+        op: { copyCel: 'copy', clearCel: 'clear', resetCel: 'reset', resetAllCel: 'reset-all', unlinkCel: 'unlink' }[key],
         from: Math.max(0, s.frame - 1),
       })
     case 'keyframe': {

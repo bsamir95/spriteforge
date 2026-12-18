@@ -1511,3 +1511,23 @@ body.focus {
 .custom-view legend { padding: 0 7px; font-weight: 600; }
 .custom-view details { margin-top: 8px; }
 #custom-review img { display: block; margin-top: 10px; }
+
+.timeline-selection-controls { flex-wrap: wrap; gap: 6px 12px; margin: 6px 0; align-items: center; }
+.timeline-rate { display: inline-flex; align-items: center; gap: 6px; }
+.timeline-selection-controls button[aria-pressed="true"], .frames .frame-marked { box-shadow: inset 0 0 0 2px currentColor; }
+.frames .frame-marked span { font-weight: 750; text-decoration: underline; }
+.frames button:focus-visible, .board-controls button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.board-controls { gap: 12px; margin: 12px 0; }
+.board-controls label { flex: 1; }
+.animation-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 8px; }
+.animation-board figure { margin: 0; padding: 8px; min-width: 0; border: 1px solid var(--line); border-radius: 8px; }
+.animation-board figcaption { font-weight: 650; }
+.animation-board p { margin: 0; font-variant-numeric: tabular-nums; }
+.board-stage { min-height: 80px; max-height: 170px; overflow: auto; display: grid; justify-items: start; align-content: center;
+  background: repeating-conic-gradient(#a5abb231 0% 25%, #50545929 0% 50%) 0 0 / 16px 16px;
+}
+.board-stage img { max-width: none; height: auto; image-rendering: pixelated; }
+.easing-preview { width: 110px; height: 110px; display: block; margin-block: 8px; overflow: visible; border: 1px solid var(--line); }
+.easing-preview path { fill: none; stroke: currentColor; stroke-width: 2px; }
+.easing-preview .easing-guide { opacity: .35; stroke-dasharray: 3 3; }
+[data-select-op][hidden], .custom-view[hidden], .board-stage img[hidden] { display: none; }
