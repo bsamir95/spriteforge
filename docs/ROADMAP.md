@@ -30,10 +30,10 @@ This list tracks the major parts of the original brief that still need work.
 | Priority | Work remaining | What completion looks like |
 | --- | --- | --- |
 | Next | Generator breadth and art direction | More character, item, interface, agriculture and interior generators. Independently configurable camera angles, silhouettes and style constraints. |
-| Next | Interoperability | Validate Phaser and Godot loaders in their actual runtimes. Add reliable round-trip import and export for common layered and tile formats. |
+| Next | Interoperability | Validate the Phaser loader in its actual runtime; keep the Godot playback regressions passing. Add reliable round-trip import and export for common layered and tile formats. |
 | Next | Accessibility and localization | Exercise the full editor under EN, AZ and RU, including narrow layouts, keyboard-only use, and complete translation of runtime diagnostics and MCP tool descriptions. |
 | Next | Live provider integration | Exercise adapters with configured endpoints, example workflows and representative real responses. Add integration fixtures for errors, queued work and cancellation. |
-| Later | Drawing and animation | Richer vector editing, adjustment and clipping layers, raster transforms, skeletal animation and mesh deformation. |
+| Later | Drawing and animation | Richer vector editing, adjustment and clipping layers, raster transforms, and optional freeform mesh deformation beyond the existing two-bone grid. |
 | Later | Environments and output | Wang and dual-grid authoring, larger scenes, plus WebP and video export. |
 | Later | Automation | Granular permission profiles, cost and time budgets, asynchronous queues, visual evaluation, and multi-agent orchestration. |
 | Later | Distribution and scaling | Native desktop installers, signed releases, and performance work on large projects and long timelines. |

@@ -2,6 +2,17 @@
 
 Köhnə hazır personajlar və 24-klip standart dəst saxlanır. Geniş paket və yeni alətlər ayrıca seçimdir. **Texniki keçid dizayn təsdiqi deyil.** Yoxlamanın və sürət ölçməsinin həddi aşağıda ayrıca göstərilir.
 
+## Animasiya mərhələsinin yekunu
+
+- **Bone curve editor** seçilmiş sümüyün X, Y və ya dönmə kanalını real kadr vaxtına görə önizləyir. Tətbiq aralıq FK açarlarını yazır; mövcud açarları dəyişmək ayrıca seçimdir. IK həlli və piksel kadrları dəyişmir.
+- **Layer mesh** birbaşa sümüyə bağlanan rastr qatını iki sümük arasında 3×3 çəki ilə əyir. Sərbəst vertex quruluşu, avtomatik qat ayırma və parça fizikası deyil. [Təlimat](LAYER-MESH.md)
+- **Animasiya yoxlaması** bir kadrda bütün siluetin kiçik piksel sıçrayışını ayrıca namizəd kimi göstərə bilər. Bu, kadrın qüsurlu və ya sənət baxımından zəif olduğunu təsdiqləmir.
+- **Ehtiyat nüsxə və bərpa** bütöv iş sahəsinin və tarixçənin nüsxəsini saxlayır. Bərpa seçilmiş layihəni yeni redaktə olunan surət kimi açır, cari layihənin üstünə yazmır. [Təlimat](WORKSPACE-RECOVERY.md)
+- **İlk istifadə axını** təmiz brauzerdə bələdçidən başlayaraq PNG, əl ilə kadr dəyişikliyi, diaqonal klip, müddət və hadisə, PNG+JSON və redaktə olunan faylın yenidən açılması ilə yoxlanıb. Bu sınaq müstəqil yeni istifadəçinin müşahidəsini əvəz etmir.
+- Unity Editor sınağı bu mərhələyə daxil deyil. Yeni kliplər yalnız konkret oyun və ya istifadəçi ehtiyacı olanda əlavə olunur.
+
+Aşağıdakı cədvəl əvvəlki genişləndirmənin tarixçəsini saxlayır; mesh, sümük əyrisi və bərpa üçün son vəziyyət yuxarıda göstərilib.
+
 | Sahə | Tətbiq olunan iş | Hələ yerində qalan sərhəd |
 | --- | --- | --- |
 | Hibrid cels | Piksel sıfırlaması qatın mövqe/şəffaflıq açarlarına, skelet pozasına və hadisəyə toxunmur. Tam sıfırlama ayrıca əməliyyatdır. Əlaqəli cels paylaşılmış pikseli yeniləyir, qat mövqeyi və vaxtı paylaşmır. Cari və baza kadrlarının read-only müqayisəsi var. | Birqatlı şəkli avtomatik anatomik hissələrə bölmürük. |
