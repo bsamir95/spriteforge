@@ -297,12 +297,13 @@ async function generateDialog() {
       const motion = $('[name=motion]'), facing = $('[name=facing]'), character = $('[name=character]'), handProp = $('[name=handProp]')
       const updateRigFields = () => {
         const rigged = skeletalMotions.includes(motion.value)
-        for (const option of facing.options) option.disabled = rigged && !skeletalDirections.includes(option.value)
+        const directions = motion.value === 'modular-study' ? ['right', 'left', 'down', 'up'] : skeletalDirections
+        for (const option of facing.options) option.disabled = rigged && !directions.includes(option.value)
         character.disabled = !rigged
         character.parentElement.hidden = !rigged
         handProp.disabled = motion.value !== 'modular-study'
         handProp.parentElement.hidden = handProp.disabled
-        if (rigged && !skeletalDirections.includes(facing.value)) facing.value = 'right'
+        if (rigged && !directions.includes(facing.value)) facing.value = 'right'
       }
       motion.onchange = updateRigFields
       updateRigFields()

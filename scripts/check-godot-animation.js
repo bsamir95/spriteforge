@@ -29,7 +29,8 @@ try {
   const characters = ['forest-traveler', 'orchard-keeper']
   const studies = [...characters.map((character) => ({ character, motion: 'farm-study' })),
     { character: 'forest-traveler', motion: 'modular-study', handProp: 'lantern' }]
-  for (const [study, facing] of studies.flatMap((study) => ['right', 'left'].map((facing) => [study, facing]))) {
+  for (const [study, facing] of studies.flatMap((study) =>
+    (study.motion === 'modular-study' ? ['right', 'left', 'down', 'up'] : ['right', 'left']).map((facing) => [study, facing]))) {
     const dir = join(work, study.motion + '-' + study.character + '-' + facing)
     const pack = join(dir, 'pack')
     mkdirSync(pack, { recursive: true })
@@ -56,9 +57,11 @@ file_logging/enable_file_logging=false
     runGodot(dir, 'import.log', ['--import'])
     assert.ok(readdirSync(join(dir, '.godot', 'imported')).some((name) => /^atlas\.png-.*\.ctex$/.test(name)))
     const report = runGodot(dir, 'playback.log', ['--fixed-fps', '60', '--quit-after', '1200', '--script', 'res://verify.gd'])
-    assert.match(report, /Four boundaries matched the rendered pixels\./)
-    assert.match(report, /Carry handoff and both loops passed\./)
-    assert.match(report, /Tilling, plant and harvest markers passed\./)
+    if (metadata.clips.some(({ tag }) => tag === 'water')) {
+      assert.match(report, /Four boundaries matched the rendered pixels\./)
+      assert.match(report, /Carry handoff and both loops passed\./)
+      assert.match(report, /Tilling, plant and harvest markers passed\./)
+    }
     if (study.motion === 'modular-study') assert.match(report, /Modular idle and walk loops passed\./)
     console.log(study.motion + ' ' + study.character + ' ' + facing + '\n' + report.trim())
   }

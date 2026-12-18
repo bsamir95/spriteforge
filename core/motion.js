@@ -58,7 +58,8 @@ register(
   ({ p, store }, o) => {
     const skeletal = ['rig-study', 'tool-study', 'farm-study', 'modular-study'].includes(o.motion)
     if (skeletal)
-      check(o.revision === 2 && ['right', 'left'].includes(o.facing), 'The skeletal studies require a side-facing revision 2 traveler')
+      check(o.revision === 2 && (o.motion === 'modular-study' ? o.facing !== 'all' : ['right', 'left'].includes(o.facing)),
+        'Choose a single supported direction for the revision 2 skeleton')
     check(o.character !== 'orchard-keeper' || skeletal, 'Orchard Keeper is available in the skeletal studies')
     check(o.handProp === undefined || o.motion === 'modular-study', 'Hand props require the modular character study')
     o.name ??= o.character === 'orchard-keeper' ? 'Orchard Keeper' : 'Forest traveler'

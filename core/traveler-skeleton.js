@@ -1,7 +1,6 @@
 import { resize } from './raster.js'
-import { radians, solveSkeleton } from './skeleton.js'
 import { axeArt, axeGripOffset, toolClips } from './traveler-chop.js'
-import { createProfileHumanoid, profileLimbs } from './humanoid-rig.js'
+import { createProfileHumanoid, humanoidFrame, profileLimbs } from './humanoid-rig.js'
 import { drawOrchardKeeper, keyOrchardSecondary, orchardSecondary } from './orchard-keeper.js'
 import { basketGripOffset, basketArt, carryClips, carryFeet, carryIdle, carryReady, pickup, putdown } from './farm-carry.js'
 import { seedArt, beetArt, hoeArt, plotClips } from './farm-plot.js'
@@ -17,7 +16,7 @@ const waterDrops = [
   [[24, 25], [26, 26], [25, 28]],
   [[24, 26], [25, 27], [26, 29]],
 ]
-const handProps = {
+export const handProps = {
   lantern: ['..ddd..', '..d.d..', '.ddddd.', '.dgygd.', '.dygyd.', '.dgygd.', '..ddd..'],
   parcel: ['...ddd.', '..ddbd.', '.dugudd', '.dububd', '.dbgbbd', '.dbbbbd', '..dddd.'],
 }
@@ -133,20 +132,7 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
   const skeleton = { bones, chains, bindings }
   asset.skeleton = skeleton
   function frame(tag, duration, targets, body, wrist, torso = 0) {
-    const ikTargets = Object.fromEntries(Object.entries(targets).map(([id, point]) => [
-      id,
-      Array.isArray(point) ? px(point) : { ...point, offset: px(point.offset) },
-    ]))
-    const bonePose = { hips: { y: body * scale }, torso: { degrees: torso } }
-    const pose = { tag, duration, overrides: {}, bonePose, ikTargets }
-    const joints = solveSkeleton(skeleton, pose)
-    // Keep the boots level during contact and aim the dominant wrist independently of the forearm.
-    for (const id of ['near-foot', 'far-foot', 'near-hand', 'far-hand']) {
-      if (ikTargets[id]?.align) continue
-      const degrees = id === 'near-hand' ? wrist : 0
-      bonePose[id] = { degrees: degrees - joints.get(id).angle / radians }
-    }
-    return pose
+    return humanoidFrame(skeleton, scale, tag, duration, targets, body, wrist, torso)
   }
   const walk = walkFeet.map((foot, index) => {
     const other = (index + 4) % 8

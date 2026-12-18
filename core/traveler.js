@@ -2,6 +2,7 @@ import { bitmap, color, adjust, set, line, resize, nearest } from './raster.js'
 import { axialPose } from './traveler-axial.js'
 import { buildTravelerSkeleton } from './traveler-skeleton.js'
 import { mirrorSkeletonAsset } from './mirror-skeleton.js'
+import { buildAxialSkeleton } from './traveler-axial-skeleton.js'
 
 // Coordinates are on the native 32 px grid. Each row gives the ankle position
 // relative to the hip, lift above the ground, and the forward bend of the knee.
@@ -290,6 +291,10 @@ export function buildTraveler(project, store, options) {
   const { scale, motion, facing } = options
   if (['rig-study', 'tool-study', 'farm-study', 'modular-study'].includes(motion)) {
     const rest = drawing(inks)
+    if (motion === 'modular-study' && ['up', 'down'].includes(facing)) {
+      axialPose('still', 0, 0, facing === 'up', options.hairstyle, false, rest)
+      return buildAxialSkeleton(project, store, options, rest.parts, () => drawing(inks))
+    }
     profilePose('still', 0, 0, options.hairstyle, true, rest)
     const asset = buildTravelerSkeleton(project, store, options, rest.parts, () => drawing(inks), canUpright, canTipped)
     if (facing === 'left') mirrorSkeletonAsset(asset, store)

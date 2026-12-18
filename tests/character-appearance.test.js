@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { Engine } from '../core/index.js'
 import { unzipSync } from 'fflate'
-import { adjust, color, hex, map } from '../core/raster.js'
+import { adjust, bounds, color, hex, map } from '../core/raster.js'
 import { solveSkeleton } from '../core/skeleton.js'
 
 test('a modular character swaps wardrobe parts and hair colors without changing its animations', () => {
@@ -97,6 +97,51 @@ test('a modular character swaps wardrobe parts and hair colors without changing 
       assert.deepEqual(raw(assetId, project.id).skeleton, raw(assetId).skeleton)
       assert.equal(run('render.preview', { assetId, projectId: project.id, frame: 1 }).data,
         run('render.preview', { assetId, frame: 1 }).data)
+    }
+  } finally {
+    engine.store.db.close()
+  }
+})
+
+test('four modular facings share bone names, outfit slots and stable locomotion contacts', () => {
+  const engine = new Engine(':memory:')
+  const run = (tool, args) => {
+    const result = engine.call(tool, args)
+    assert.ok(result.ok, result.error?.message)
+    return result.result
+  }
+  try {
+    let boneNames
+    for (const facing of ['down', 'up', 'right', 'left']) {
+      const { assetId } = run('generator.create_character', { motion: 'modular-study', facing, handProp: 'lantern' })
+      const donor = run('generator.create_character', { motion: 'modular-study', facing,
+        character: 'orchard-keeper', hairstyle: 'long', hair: '#d1a737', outfit: '#8c4960', handProp: 'parcel' })
+      const before = engine.store.load('woodland').p.assets[assetId]
+      const names = before.skeleton.bones.map(({ id }) => id).sort()
+      boneNames ??= names
+      assert.deepEqual(names, boneNames)
+      for (const slot of ['hair', 'outfit', 'headwear', 'prop']) run('character.swap_attachment', { assetId, sourceAssetId: donor.assetId, slot })
+      const after = engine.store.load('woodland').p.assets[assetId]
+      assert.deepEqual(after.frames, before.frames)
+      assert.deepEqual(after.skeleton, before.skeleton)
+      assert.ok(after.clips.every(({ direction }) => direction === facing))
+      for (const [index, frame] of after.frames.slice(0, 12).entries()) {
+        const joints = solveSkeleton(after.skeleton, frame)
+        for (const [bone, [x, y]] of Object.entries(frame.ikTargets)) {
+          const joint = joints.get(bone)
+          assert.ok(Math.hypot(x - joint.x, y - joint.y) < 1e-6, `${facing} ${index} ${bone}`)
+        }
+        assert.ok(bounds(engine.store.render(after, index)))
+      }
+      if (['down', 'up'].includes(facing)) {
+        assert.deepEqual(after.clips.map(({ tag }) => tag), ['idle', 'walk'])
+        for (const [start, foot] of [[4, 'near-foot'], [8, 'far-foot']]) {
+          const stance = after.frames.slice(start, start + 4).map((frame) => frame.ikTargets[foot])
+          assert.ok(stance.every((point) => point[1] === 27 && point[0] === stance[0][0]))
+        }
+        const face = after.layers.find(({ name }) => name === 'Face')
+        assert.equal(Boolean(bounds(engine.store.pixels(after, face.pixels))), facing === 'down')
+      }
     }
   } finally {
     engine.store.db.close()

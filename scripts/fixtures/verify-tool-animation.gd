@@ -22,6 +22,11 @@ func verify() -> void:
     var sprite := AnimatedSprite2D.new()
     sprite.sprite_frames = Loader.load_pack("res://pack")
     root.add_child(sprite)
+    if not clips.has("water"):
+        await verify_idle_walk(sprite, clips)
+        sprite.queue_free()
+        quit(1 if failures else 0)
+        return
     var state := {"finished": 0, "looped": 0}
     sprite.animation_finished.connect(func(): state.finished += 1)
     sprite.animation_looped.connect(func(): state.looped += 1)
