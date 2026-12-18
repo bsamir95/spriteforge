@@ -2,6 +2,7 @@ import { resize } from './raster.js'
 import { createProfileHumanoid, humanoidFrame } from './humanoid-rig.js'
 import { keyModularSecondary } from './secondary-motion.js'
 import { handProps } from './traveler-skeleton.js'
+import { appendFieldTools, drawFieldTools, fieldToolLayers } from './field-tools.js'
 import { appendHumanoidActions, swordArt } from './humanoid-actions.js'
 import { appendAxialFarm, axialFarmClips, drawAxialFarm, farmLayers } from './traveler-axial-farm.js'
 
@@ -101,10 +102,11 @@ export function buildAxialSkeleton(project, store, options, art, draw, canUprigh
   else part('Hand prop')
   bind('Sword', 'near-hand', 16, 22)
   stamp('Sword', 13, 20, swordArt)
+  drawFieldTools(drawing, bind)
   drawAxialFarm(drawing, bind, back, canUpright, canTipped)
   for (const { name, image } of drawing.parts) rest.set(name, image)
   const legs = ['Far thigh', 'Far shin', 'Far boot', 'Near thigh', 'Near shin', 'Near boot']
-  const arms = (side) => [`${side} upper sleeve`, `${side} forearm`, ...(side === 'Near' ? [...farmLayers, 'Hand prop', 'Sword'] : []), `${side} glove`]
+  const arms = (side) => [`${side} upper sleeve`, `${side} forearm`, ...(side === 'Near' ? [...farmLayers, 'Hand prop', 'Sword', ...fieldToolLayers] : []), `${side} glove`]
   const head = ['Hood', 'Feather', 'Face', 'Hair', 'Eyes', 'Braid upper', 'Braid end']
   const drawOrder = back
     ? [...legs, ...arms('Far'), ...arms('Near'), 'Water drops', 'Coat back', 'Coat hem', 'Tunic', 'Backpack', 'Basket rim', 'Scarf tail', 'Scarf', ...head]
@@ -144,6 +146,7 @@ export function buildAxialSkeleton(project, store, options, art, draw, canUprigh
   ]
   appendAxialFarm(asset, store, scaled, scale, limbs, back)
   appendHumanoidActions(asset, scale, direction, limbs, true)
+  appendFieldTools(asset, store, scaled, scale, direction, limbs, true)
   keyModularSecondary(asset)
   return asset
 }

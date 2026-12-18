@@ -6,6 +6,7 @@ import { basketGripOffset, basketArt, carryClips, carryFeet, carryIdle, carryRea
 import { seedArt, beetArt, hoeArt, plotClips } from './farm-plot.js'
 import { appendHumanoidActions, swordArt } from './humanoid-actions.js'
 import { keyModularSecondary } from './secondary-motion.js'
+import { appendFieldTools, drawFieldTools, fieldToolLayers } from './field-tools.js'
 
 const walkFeet = [[19, 27], [18, 27], [17, 27], [16, 27], [15, 27], [15, 25], [17, 24], [18, 25]]
 const walkHands = [[10, 21], [10, 22], [12, 23], [15, 23], [18, 22], [17, 22], [15, 23], [12, 22]]
@@ -75,6 +76,7 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
     else part('Hand prop')
     bind('Sword', 'near-hand', 16, 22)
     stamp('Sword', 13, 20, swordArt)
+    drawFieldTools(drawing, bind)
   }
   if (withAxe) {
     bind('Axe', 'near-hand', 16, 22)
@@ -108,7 +110,7 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
     'Near thigh', 'Near shin', 'Near boot', 'Backpack', 'Tunic', 'Hood', 'Feather', 'Face', 'Hair', 'Eyes',
     'Near upper sleeve', 'Near forearm', 'Watering can', ...(withAxe ? ['Axe'] : []),
     ...(withCarry ? ['Basket', 'Hoe', 'Seeds', 'Harvest beet'] : []),
-    ...(modular ? ['Hand prop', 'Sword'] : []), 'Near glove', 'Water drops', 'Scarf',
+    ...(modular ? ['Hand prop', 'Sword', ...fieldToolLayers] : []), 'Near glove', 'Water drops', 'Scarf',
   ]
   const scaled = new Map([...sources].map(([name, image]) => [name, resize(image, 32 * scale, 32 * scale)]))
   const asset = store.add(project, options.name, 'Characters', drawOrder.map((name) => ({
@@ -241,6 +243,7 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
     ))
   }
   if (modular) appendHumanoidActions(asset, scale, direction, limbs)
+  if (modular) appendFieldTools(asset, store, scaled, scale, direction, limbs)
   if (modular) keyModularSecondary(asset)
   else if (orchard) keyOrchardSecondary(asset)
   return asset

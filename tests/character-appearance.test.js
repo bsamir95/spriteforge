@@ -22,7 +22,7 @@ test('a modular character swaps wardrobe parts and hair colors without changing 
       const assetId = run('asset.duplicate', { assetId: base.assetId }).assetId
       const before = raw(assetId), source = raw(donor.assetId)
       assert.deepEqual(before.clips.slice(0, 2).map(({ tag, loop }) => [tag, loop]), [['idle', true], ['walk', true]])
-      assert.equal(before.frames.length, 106)
+      assert.equal(before.frames.length, 126)
       for (const pose of before.frames.filter(({ tag }) => tag === 'idle')) {
         const joints = solveSkeleton(before.skeleton, pose)
         for (const foot of ['near-foot', 'far-foot']) {
@@ -132,7 +132,7 @@ test('four modular facings share clips, short arms, appearance slots and stable 
       const timeline = after.frames.map(({ tag, duration, event }) => [tag, duration, event])
       referenceTimeline ??= timeline
       assert.deepEqual(timeline, referenceTimeline)
-      assert.equal(after.frames.length, 106)
+      assert.equal(after.frames.length, 126)
       for (const [index, frame] of after.frames.slice(0, 12).entries()) {
         const joints = solveSkeleton(after.skeleton, frame)
         for (const [bone, [x, y]] of Object.entries(frame.ikTargets)) {
