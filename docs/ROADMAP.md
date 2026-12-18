@@ -1,6 +1,7 @@
 # Roadmap and current scope
 
 See the [tool-by-tool quality audit and acceptance checks](QUALITY-AUDIT.az.md).
+For character work, start with the [creator acceptance standard](CHARACTER-CREATOR-STANDARD.az.md).
 
 Spriteforge covers local procedural generation, layered drawing, frame animation, autotiling, asset review, and a shared tool registry.
 
