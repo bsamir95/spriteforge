@@ -5,6 +5,7 @@ import { check } from './raster.js'
 import { validateClips } from './clip-edit.js'
 import { validateAttachments } from './layer-placement.js'
 import { orderedIkChains } from './skeleton.js'
+import { layerMeshSchema, validateLayerMesh } from './layer-mesh-schema.js'
 import { poseLibrarySchema, rotationLimitsSchema } from './rig-pose-schema.js'
 import { gameFrameSchema, gameSocketsSchema, validateGameMetadata } from './game-metadata.js'
 
@@ -14,7 +15,7 @@ const skeleton = z.object({
   mirrorX: z.boolean().optional(),
   bones: z.array(z.object({ id, parentId: id.optional(), offset, rotationLimits: rotationLimitsSchema.optional() })).min(1).max(128),
   chains: z.array(z.object({ id, upperId: id, lowerId: id, endId: id, bend: z.union([z.literal(-1), z.literal(1)]) })).max(64),
-  bindings: z.array(z.object({ layerId: id, boneId: id, pivot: offset })).max(256),
+  bindings: z.array(z.object({ layerId: id, boneId: id, pivot: offset, mesh: layerMeshSchema.optional() })).max(256),
 })
 const layer = z
   .object({
@@ -153,8 +154,10 @@ function validateSkeleton(asset, layerIds) {
     chainIds.add(chain.id)
   }
   const boundLayers = new Set()
-  for (const { layerId, boneId } of bindings) {
+  for (const binding of bindings) {
+    const { layerId, boneId, mesh } = binding
     check(layerIds.has(layerId) && parents.has(boneId) && !boundLayers.has(layerId), 'Invalid skeleton layer binding')
+    if (mesh) validateLayerMesh(asset, binding, mesh)
     boundLayers.add(layerId)
   }
   const poses = asset.poseLibrary ?? []
@@ -166,35 +169,37 @@ function validateSkeleton(asset, layerIds) {
   }
 }
 
+export function exportProjectFile(p, db) {
+  const required = references(project.parse(p)),
+    blobs = {}
+  let total = 0
+  for (const [key, length] of required) {
+    const row = db.prepare('SELECT data FROM blobs WHERE id=?').get(key)
+    check(row, 'Missing project blob')
+    const data = inflateRawSync(row.data, { maxOutputLength: length || 4000000 })
+    check((!length || data.length === length) && digest(data) === key, 'Invalid project blob')
+    total += data.length
+    check(total <= 12000000, 'Project file exceeds 12 MB of uncompressed content')
+    blobs[key] = data.toString('base64')
+  }
+  const data = Buffer.from(JSON.stringify({ format: 'spriteforge-project', version: 1, project: p, blobs }))
+  check(data.length <= 18000000, 'Project file exceeds 18 MB')
+  return { data: data.toString('base64'), mimeType: 'application/json', fileName: p.id + '.spriteforge' }
+}
+
 register(
   'project.export_file',
   'Export the current editable project as a portable Spriteforge file.',
   {},
   {},
-  ({ p, store }) => {
-    const required = references(project.parse(p)),
-      blobs = {}
-    let total = 0
-    for (const [key, length] of required) {
-      const row = store.db.prepare('SELECT data FROM blobs WHERE id=?').get(key)
-      check(row, 'Missing project blob')
-      const data = inflateRawSync(row.data, { maxOutputLength: length || 4000000 })
-      check((!length || data.length === length) && digest(data) === key, 'Invalid project blob')
-      total += data.length
-      check(total <= 12000000, 'Project file exceeds 12 MB of uncompressed content')
-      blobs[key] = data.toString('base64')
-    }
-    const data = Buffer.from(JSON.stringify({ format: 'spriteforge-project', version: 1, project: p, blobs }))
-    check(data.length <= 18000000, 'Project file exceeds 18 MB')
-    return { data: data.toString('base64'), mimeType: 'application/json', fileName: p.id + '.spriteforge' }
-  },
+  ({ p, store }) => exportProjectFile(p, store.db),
   'read',
 )
 
 register(
   'project.import_file',
   'Import an editable project file as a separate project.',
-  { data: z.string().max(24000000) },
+  { data: z.string().max(24000000), name: label.optional() },
   {},
   (c, o) => {
     let archive
@@ -228,6 +233,7 @@ register(
       c.store.put({ data })
     }
     p.id = uid()
+    if (o.name) p.name = o.name
     for (const a of Object.values(p.assets)) a.projectId = p.id
     c.store.save(p, null, 'Import project file')
     c.p = p

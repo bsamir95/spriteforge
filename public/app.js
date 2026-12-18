@@ -133,7 +133,8 @@ export function select(id) {
   s.frame = 0
   s.frameSelection.clear()
   s.frameAnchor = null
-  s.layer = null
+  const layers = asset()?.layers
+  s.layer = (layers?.find(({ name }) => name === 'Cottage') ?? layers?.at(-1))?.id ?? null
   s.paintTiles = false
   s.ins = 'layers'
   fit()

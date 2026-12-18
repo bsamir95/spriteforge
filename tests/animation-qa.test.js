@@ -110,3 +110,42 @@ test('attachment audit identifies the exact frame where a support hand misses it
   const missing = validation.issues.filter(({ code }) => code === 'required-binding-mismatch')
   assert.deepEqual(missing.map(({ layerName, matchingLayers }) => [layerName, matchingLayers]), [['Sword', 0]])
 })
+
+test('visual jitter review isolates a shifted pose without flagging clean or intentional changing art', (t) => {
+  const { run, engine } = fixture(t)
+  const { assetId, asset } = run('asset.create', { name: 'Jitter actor', width: 16, height: 16 })
+  const layerId = asset.layers[0].id
+  run('draw.set_pixel', { assetId, x: 5, y: 5, color: '#ffee11' })
+  run('draw.set_pixel', { assetId, x: 6, y: 6, color: '#4499ff' })
+  for (const index of [0, 1]) run('timeline.frame', { assetId, index, action: 'duplicate' })
+  const review = (options = {}) => run('quality.audit_animation', { assetId, jitter: options }).validation
+  const shift = (index, x, y = 0) => run('timeline.keyframe', { assetId, layerId, index, x, y })
+
+  assert.deepEqual(review().jitter.candidates, [])
+  shift(2, 2, -1)
+  run('timeline.clip', { assetId, tag: 'Idle', direction: 'none', loop: false, order: [1, 2, 0] })
+  const version = engine.store.row('woodland').version
+  assert.equal(run('quality.audit_animation', { assetId }).validation.jitter, null)
+  const shifted = review()
+  assert.equal(engine.store.row('woodland').version, version)
+  assert.equal(shifted.status, 'Passed')
+  assert.deepEqual(shifted.issues, [])
+  assert.equal(shifted.jitter.candidates.length, 1)
+  const candidate = shifted.jitter.candidates[0]
+  assert.deepEqual([candidate.index, candidate.position, candidate.offset, candidate.before.index, candidate.after.index],
+    [2, 1, [2, -1], 1, 0])
+  assert.deepEqual(review({ maxShift: 1 }).jitter.candidates, [])
+
+  run('draw.set_pixel', { assetId, layerId, frame: 2, x: 6, y: 6, color: '#7a0033' })
+  assert.deepEqual(review().jitter.candidates, [], 'a redrawn pose is not an exact translation')
+  run('timeline.cel', { assetId, layerId, index: 2, op: 'reset' })
+  shift(0, 4, -2)
+  assert.deepEqual(review().jitter.candidates, [], 'steady travel is not a reversal')
+  shift(0, 0)
+  run('timeline.clip', { assetId, tag: 'Idle', direction: 'none', loop: false, order: [2, 0, 1] })
+  assert.deepEqual(review().jitter.candidates, [], 'no wrap for one-shot clips')
+  run('timeline.clip', { assetId, tag: 'Idle', direction: 'none', loop: true, order: [2, 0, 1] })
+  assert.equal(review().jitter.candidates[0]?.position, 0)
+  shift(2, -5)
+  assert.deepEqual(review({ maxShift: 8 }).jitter.candidates, [], 'clipped or edge-touching poses are not compared')
+})

@@ -4,6 +4,7 @@ import { findLayer, editable, uid } from './store.js'
 import { updateClipOrders } from './clip-edit.js'
 import { resetCelPixels, setCelPixels } from './cels.js'
 import { framePlacements, orderedLayers, validateAttachments } from './layer-placement.js'
+import { layerMeshCoordinates } from './layer-mesh.js'
 import { orderedIkChains, skeletonPixel, skeletonToLocal } from './skeleton.js'
 
 export const presets = [
@@ -331,8 +332,11 @@ edit(
     let f = o.frame === undefined ? null : a.frames[o.frame]
     check(o.frame === undefined || f, 'No such frame')
     const off = f?.overrides[l.id] || {}
-    const { x: dx, y: dy, bone } = f || l.attachment || a.skeleton ? framePlacements(a, f ?? a.frames[0], l)[0] : l
+    const part = f || l.attachment || a.skeleton ? framePlacements(a, f ?? a.frames[0], l)[0] : l
+    const { x: dx, y: dy, bone } = part
+    const warp = part.mesh && layerMeshCoordinates(store.layerPixels(a, l, off), part)
     const local = (x, y) => {
+      if (warp) return warp.toLocal(x, y) ?? [-1, -1]
       const [u, v] = bone ? skeletonToLocal(bone, x, y) : [x, y]
       return skeletonPixel(u - dx, v - dy, bone?.mirrorX)
     }

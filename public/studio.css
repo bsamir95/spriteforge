@@ -1531,3 +1531,14 @@ body.focus {
 .easing-preview path { fill: none; stroke: currentColor; stroke-width: 2px; }
 .easing-preview .easing-guide { opacity: .35; stroke-dasharray: 3 3; }
 [data-select-op][hidden], .custom-view[hidden], .board-stage img[hidden] { display: none; }
+
+.bone-curve-graph { display: block; width: min(100%, 650px); height: auto; color: var(--ink); }
+.bone-curve-graph text { fill: currentColor; font: 9px system-ui, sans-serif; }
+.bone-curve-graph .curve-axis, .bone-curve-graph polyline { fill: none; stroke: currentColor; }
+.bone-curve-graph .curve-axis { opacity: .4; }
+.bone-curve-graph .curve-original { stroke-dasharray: 4 3; opacity: .55; }
+.bone-curve-graph .curve-baked { stroke-width: 2; }
+.bone-curve-graph .curve-key { fill: currentColor; }
+.bone-curve-graph .curve-sample { fill: currentColor; opacity: .55; }
+.curve-values { width: 100%; border-collapse: collapse; text-align: start; }
+.curve-values th, .curve-values td { text-align: start; padding: 4px 8px; border-block-end: 1px solid var(--line); }

@@ -38,6 +38,7 @@ export function framePlacements(asset, frame, onlyLayer) {
   const rigs = new Map((asset.rigs ?? []).flatMap((rig) => rig.layers.map((id) => [id, rig])))
   const bindings = new Map(asset.skeleton?.bindings.map((binding) => [binding.layerId, binding]))
   const joints = asset.skeleton ? solveSkeleton(asset.skeleton, frame) : null
+  const rest = asset.skeleton?.bindings.some(({ mesh }) => mesh) ? solveSkeleton(asset.skeleton, {}) : null
   const transforms = new Map()
   function transform(layer) {
     if (transforms.has(layer.id)) return transforms.get(layer.id)
@@ -54,7 +55,11 @@ export function framePlacements(asset, frame, onlyLayer) {
       rig ??= parent.rig
       bone ??= parent.bone
     }
-    const placed = { layer, over, x, y, rig, bone, degrees: rig && !bone ? frame.rigAngles?.[rig.id] ?? 0 : 0 }
+    const mesh = binding?.mesh && {
+      weights: binding.mesh.weights, primaryRest: rest.get(binding.boneId),
+      secondaryRest: rest.get(binding.mesh.boneId), secondaryPose: joints.get(binding.mesh.boneId),
+    }
+    const placed = { layer, over, x, y, rig, bone, mesh, degrees: rig && !bone ? frame.rigAngles?.[rig.id] ?? 0 : 0 }
     transforms.set(layer.id, placed)
     return placed
   }

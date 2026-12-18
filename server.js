@@ -1,6 +1,7 @@
 import { createServer } from 'node:http'
 import { readFileSync } from 'node:fs'
 import { Engine, list } from './core/index.js'
+import { downloadWorkspaceBackup, readWorkspaceBackup, workspaceBackupLimit } from './core/workspace-backup.js'
 
 let port = Number(process.env.PORT || 4173)
 if (!Number.isInteger(port) || port < 0 || port > 65535)
@@ -31,12 +32,15 @@ const files = {
   '/skeleton.js': ['core/skeleton.js', 'text/javascript'],
   '/panels.js': ['public/panels.js', 'text/javascript'],
   '/game-metadata-panel.js': ['public/game-metadata-panel.js', 'text/javascript'],
+  '/mesh-panel.js': ['public/mesh-panel.js', 'text/javascript'],
+  '/workspace-recovery-panel.js': ['public/workspace-recovery-panel.js', 'text/javascript'],
   '/icons.js': [import.meta.resolve('lucide/dist/umd/lucide.min.js'), 'text/javascript'],
   '/inter.woff2': [
     import.meta.resolve('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2'),
     'font/woff2',
   ],
 }
+let backupBusy = false
 const server = createServer(async (req, res) => {
   function send(code, body, type = 'application/json', immutable = false) {
     res.writeHead(code, {
@@ -56,6 +60,44 @@ const server = createServer(async (req, res) => {
     )
       return send(403, { error: 'Local origin required' })
     const { pathname: path, searchParams: q } = new URL(req.url, 'http://' + host)
+    if (
+      (req.method === 'GET' && path === '/api/workspace-backup') ||
+      (req.method === 'POST' && path === '/api/workspace-recover')
+    ) {
+      // Keep full-database backup/recovery out of generic MCP/REST tools.
+      if (req.headers['x-studio'] !== 'editor') return send(403, { error: 'Studio editor required' })
+      if (backupBusy) return send(409, { error: 'Another backup or recovery is in progress' })
+      backupBusy = true
+      try {
+        if (req.method === 'GET') return send(200, await downloadWorkspaceBackup(engine.store), 'application/octet-stream')
+        if (req.headers['content-type'] !== 'application/octet-stream')
+          return send(415, { error: 'Expected a Spriteforge SQLite backup' })
+        if (Number(req.headers['content-length']) > workspaceBackupLimit)
+          return send(413, { error: 'Workspace backup exceeds the 64 MiB browser limit' })
+        const chunks = []
+        let size = 0
+        for await (const chunk of req) {
+          size += chunk.length
+          if (size > workspaceBackupLimit)
+            return send(413, { error: 'Workspace backup exceeds the 64 MiB browser limit' })
+          chunks.push(chunk)
+        }
+        const file = Buffer.concat(chunks)
+        chunks.length = 0
+        const selected = q.get('project')
+        const result = await readWorkspaceBackup(file, selected)
+        if (!selected) return send(200, result)
+        // A normal validated project import creates a fresh ID and runs transactionally.
+        const requestedName = q.get('name')?.trim()
+        const imported = engine.call('project.import_file', {
+          data: result.data,
+          name: requestedName || result.name.slice(0, 84) + ' (recovered)',
+        }, 'ui')
+        return send(imported.ok ? 200 : 400, imported.ok ? imported.result : imported)
+      } finally {
+        backupBusy = false
+      }
+    }
     if (req.method === 'GET') {
       if (Object.hasOwn(files, path)) {
         let [f, mime] = files[path]

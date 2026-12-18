@@ -29,6 +29,8 @@ import { t, optionLabel, formatDate, errorText } from './i18n.js'
 import { openPreferences, openGuide } from './guidance.js'
 import { clipFrameIndices, clipSettings, clipOrder } from './clips.js'
 import { openGameMetadataPanel } from './game-metadata-panel.js'
+import { openWorkspaceRecovery } from './workspace-recovery-panel.js'
+import { openMeshPanel } from './mesh-panel.js'
 const field = (name, text, val = '', type = 'text', attrs = '') =>
   `<label class="control">${esc(t(text))}<input name="${name}" type="${type}" value="${esc(val)}" ${attrs}></label>`
 const num = (key, title, v, min = 1, max = 2048) =>
@@ -146,6 +148,9 @@ async function exportDialog() {
         ...[...new Set(a.frames.map((f) => f.tag).filter(Boolean))],
       ]) +
       '</div>' +
+      '<div id="directionExportHelp" hidden>' +
+      info('A directional sheet needs the same clip tags in every view. Use a single-view sheet if the clip is still in progress.') +
+      '</div>' +
       '<div id="scale">' +
       num('scale', 'Nearest-neighbor scale', 1, 1, 16) +
       '</div><div id="packing" hidden>' +
@@ -179,6 +184,7 @@ async function exportDialog() {
   $('[name=format]').onchange = (e) => {
     $('#packing').hidden = !['atlas', 'sheet', 'clips', 'directions'].includes(e.target.value)
     $('#exportClip').hidden = !['sheet', 'gif', 'apng', 'frames', 'directions'].includes(e.target.value)
+    $('#directionExportHelp').hidden = e.target.value !== 'directions'
     $('#scale').hidden = ['project', 'approved', 'json', 'svg', 'godot', 'phaser', 'unity', 'directions', 'godot-set'].includes(e.target.value)
     $('[name=columns]').parentElement.hidden = e.target.value === 'atlas'
     for (const key of ['padding', 'extrude', 'trim']) $(`[name=${key}]`).parentElement.hidden = e.target.value === 'directions'
@@ -430,6 +436,101 @@ async function registry() {
 async function loadCurrent() {
   const { load } = await import('./app.js')
   await load()
+}
+
+function boneCurveDialog(a, apply) {
+  const chosen = [...s.frameSelection].sort((x, y) => x - y)
+  const version = s.version
+  const firstBone = a.skeleton.bones.find(({ id }) => a.frames.filter(({ bonePose }) => bonePose?.[id]?.degrees !== undefined).length > 1)?.id
+    ?? a.skeleton.bones[0].id
+  const starterKeys = a.frames.flatMap(({ bonePose }, i) => bonePose?.[firstBone]?.degrees !== undefined ? [i + 1] : [])
+  const first = chosen.length > 1 ? chosen[0] + 1 : starterKeys[0] ?? 1
+  const last = chosen.length > 1 ? chosen.at(-1) + 1 : starterKeys.at(-1) ?? a.frames.length
+  const names = { x: 'Offset X', y: 'Offset Y', degrees: 'Angle · degrees' }
+  const presets = { linear: [0, 0, 100, 100], smooth: [42, 0, 58, 100], in: [42, 0, 100, 100], out: [0, 0, 58, 100] }
+  const inputKeys = ['x1', 'y1', 'x2', 'y2']
+  let plan
+  dialog('Bone curve editor', 'activity',
+    info('Bake just one bone channel. Start and end need authored keys. Existing middle keys stay unless you enable replacement.') +
+    split(opts('boneId', 'Bone', a.skeleton.bones.map(({ id }) => [id, id]), firstBone),
+      opts('channel', 'Bone channel', Object.entries(names), 'degrees')) +
+    split(num('start', 'First frame', first, 1, a.frames.length), num('end', 'Last frame', last, 1, a.frames.length)) +
+    opts('preset', 'Curve preset', [['linear','Linear'], ['smooth','Ease in and out'], ['in','Ease in'], ['out','Ease out'], ['custom','Custom']], 'smooth') +
+    split(num('x1', 'Control 1 X %', 42, 0, 100), num('y1', 'Control 1 Y %', 0, 0, 100),
+      num('x2', 'Control 2 X %', 58, 0, 100), num('y2', 'Control 2 Y %', 100, 0, 100)) +
+    tick('replace', 'Replace existing keys between endpoints', false) +
+    '<p class="muted" role="status" data-bone-curve-status></p><div data-bone-curve-result></div>',
+    'Bake bone curve', async () => {
+      if (!plan) return false
+      await apply('timeline.ease_bone', { ...plan, expectedVersion: version })
+    }, true)
+  const form = $('dialog form')
+  const status = form.querySelector('[data-bone-curve-status]')
+  const resultNode = form.querySelector('[data-bone-curve-result]')
+  const submit = form.querySelector('.actions .primary')
+  let generation = 0, timer
+  const n = (key) => Number(form.elements[key].value)
+  const displayValue = (value) => String(Math.round(value * 100) / 100)
+  function draw({ points, duration, writes, ikFrames, limitedFrames }) {
+    const extent = points.flatMap(({ existing, value }) => existing === null ? [value] : [value, existing])
+    const lo = Math.min(...extent), hi = Math.max(...extent)
+    const px = (time) => 44 + time / duration * 386
+    const py = (value) => hi === lo ? 66 : 110 - (value - lo) / (hi - lo) * 88
+    const geometry = (key) => points.filter((point) => point[key] !== null)
+      .map((point) => px(point.time) + ',' + py(point[key])).join(' ')
+    resultNode.innerHTML = '<svg class="bone-curve-graph" viewBox="0 0 450 142" role="img" aria-label="' + esc(t('Bone curve by elapsed time')) +
+      '"><path class="curve-axis" d="M44 18V114H430"/><text x="38" y="26" text-anchor="end">' + displayValue(hi) +
+      '</text><text x="38" y="114" text-anchor="end">' + displayValue(lo) + '</text><text x="44" y="136">0 ms</text>' +
+      '<text x="430" y="136" text-anchor="end">' + duration + ' ms</text>' +
+      '<polyline class="curve-original" points="' + geometry('existing') + '"/>' +
+      '<polyline class="curve-baked" points="' + geometry('value') + '"/>' +
+      points.map(({ index, time, key, value }) => '<circle cx="' + px(time) + '" cy="' + py(value) + '" r="' + (key ? 4 : 2.5) +
+        '" class="' + (key ? 'curve-key' : 'curve-sample') + '"><title>' + esc(t('Frame {number}', { number: index + 1 })) + ': ' +
+        displayValue(value) + '</title></circle>').join('') + '</svg>' +
+      info('Dashed: original keys. Solid: baked values. Larger dots: retained keys.') +
+      (ikFrames.length ? info('Active IK can override the displayed local pose on these frames:') + '<p>' + ikFrames.map((i) => i + 1).join(', ') + '</p>' : '') +
+      (limitedFrames.length ? info('Rotation limits clamp the rendered angle on these frames:') + '<p>' + limitedFrames.map((i) => i + 1).join(', ') + '</p>' : '') +
+      '<details><summary>' + esc(t('Frame values')) + '</summary><table class="curve-values"><thead><tr>' +
+      ['Frame', 'Elapsed time', 'Original key', 'Baked value'].map((key) => '<th scope="col">' + esc(t(key)) + '</th>').join('') +
+      '</tr></thead><tbody>' + points.map(({ index, time, existing, value }) =>
+        '<tr><th scope="row">' + (index + 1) + '</th><td>' + time + ' ms</td><td>' + (existing === null ? '–' : displayValue(existing)) +
+        '</td><td>' + displayValue(value) + '</td></tr>').join('') + '</tbody></table></details>'
+    status.textContent = writes ? t('{count} frames to bake', { count: writes }) : t('No unkeyed frames. Choose a wider range or allow key replacement.')
+  }
+  function refresh(event) {
+    if (event?.target.name === 'preset' && presets[form.elements.preset.value]) {
+      presets[form.elements.preset.value].forEach((v, i) => { form.elements[inputKeys[i]].value = v })
+    } else if (event && inputKeys.includes(event.target.name)) form.elements.preset.value = 'custom'
+    if (['boneId', 'channel'].includes(event?.target.name)) {
+      const keys = a.frames.flatMap(({ bonePose }, index) => bonePose?.[form.elements.boneId.value]?.[form.elements.channel.value] !== undefined ? [index + 1] : [])
+      if (keys.length > 1) {
+        form.elements.start.value = keys[0]
+        form.elements.end.value = keys.at(-1)
+      }
+    }
+    const ticket = ++generation
+    clearTimeout(timer)
+    submit.disabled = true
+    plan = null
+    resultNode.replaceChildren()
+    if (!form.checkValidity()) { status.textContent = t('Correct the frame or curve values to preview.'); return }
+    status.textContent = t('Preparing curve preview')
+    timer = setTimeout(async () => {
+      if (!form.isConnected || ticket !== generation) return
+      const options = { boneId: form.elements.boneId.value, channel: form.elements.channel.value,
+        start: n('start') - 1, end: n('end') - 1, curve: inputKeys.map((key) => n(key) / 100), replace: form.elements.replace.checked }
+      try {
+        const { result } = await api('timeline.preview_bone_curve', { assetId: a.id, ...options, expectedVersion: version })
+        if (!form.isConnected || ticket !== generation) return
+        draw(result)
+        if (result.writes) { plan = options; submit.disabled = false }
+      } catch (error) {
+        if (form.isConnected && ticket === generation) status.textContent = errorText(error)
+      }
+    }, 100)
+  }
+  form.addEventListener('input', refresh)
+  refresh()
 }
 
 function animationBoard(a, project) {
@@ -703,11 +804,14 @@ export async function panelAction(key, v, el) {
         ['renameProject', 'pencil', 'Rename project'],
         ['saveProjectFile', 'download', 'Save editable project'],
         ['openProjectFile', 'upload', 'Open editable project'],
+        ['workspaceRecovery', 'shield-check', 'Backup & recovery'],
         ['history', 'history', 'History'],
         ['commands', 'command', 'Commands'],
       ])
     case 'switch':
       return switchProject(v)
+    case 'workspaceRecovery':
+      return openWorkspaceRecovery({ dialog, esc, switchProject, toast })
     case 'renameProject':
       return dialog('Rename project', 'folder', field('name', 'Project name', p.name), 'Save', (f) =>
         change('project.update', f),
@@ -1448,6 +1552,8 @@ export async function panelAction(key, v, el) {
       refresh()
       return
     }
+    case 'boneCurve':
+      return boneCurveDialog(a, apply)
     case 'easeLayer': {
       const chosen = [...s.frameSelection].sort((x, y) => x - y)
       const start = chosen[0] ?? Math.max(0, Math.min(s.frame, a.frames.length - 3))
@@ -1486,8 +1592,12 @@ export async function panelAction(key, v, el) {
           ...(a.skeleton.chains.some(({ id }) => id.endsWith('foot')) ? [['lockFoot', 'crosshair', 'Lock a planted foot']] : []),
           ['boneRest', 'bone', 'Edit rest offset'],
           ['bindBone', 'link', 'Bind layer to bone'],
+          ...(a.skeleton.bones.length > 1 && a.skeleton.bindings.some(({ layerId }) => layerId === l?.id)
+            ? [['layerMesh', 'grid-3x3', 'Layer mesh']]
+            : []),
           ['addIkChain', 'crosshair', 'Add IK chain'],
           ['bonePose', 'bone', 'Edit bone pose'],
+          ...(a.frames.length > 2 ? [['boneCurve', 'activity', 'Bone curve editor']] : []),
           ['ikTarget', 'crosshair', 'Edit IK target'],
         ] : []),
         ['range', 'between-horizontal-start', 'Frame range & FPS'],
@@ -1545,9 +1655,11 @@ export async function panelAction(key, v, el) {
       return dialog('Animation quality audit', 'scan-line',
         opts('tag', 'Animation clip', tags, a.frames[s.frame]?.tag) +
         (linkedDirectionSet(a) ? tick('linkedSet', 'Apply to all directions', true) : '') +
+        tick('jitter', 'Look for single-frame shifts', true) +
         '<section id="animationAuditResult" aria-live="polite"></section>',
-        'Check', async ({ tag, linkedSet }) => {
+        'Check', async ({ tag, linkedSet, jitter }) => {
           const args = { assetId: a.id, tags: [tag], linkedSet: Boolean(linkedSet) }
+          if (jitter) args.jitter = {}
           const all = linkedSet ? Object.values(a.directionSet.members).map((id) => p.assets.find((x) => x.id === id)) : [a]
           const length = Math.min(...all.map((x) => x ? clipSettings(x, tag)?.order?.length ?? clipFrameIndices(x, tag).length : 0))
           if (length > 0) args.preview = { tag, positions: Array.from({ length: Math.min(length, 6) }, (_, i) =>
@@ -1555,11 +1667,19 @@ export async function panelAction(key, v, el) {
           const { result } = await api('quality.audit_animation', args)
           const q = result.validation, preview = result.data
             ? `<img class="preview" style="width:100%;image-rendering:pixelated" alt="${esc(t('Animation audit samples'))}" src="data:image/png;base64,${result.data}">` : ''
+          const shifts = q.jitter?.candidates ?? []
+          const shiftReview = shifts.length ? info('Possible frame shifts (review only)') + '<ul>' +
+            shifts.slice(0, 40).map(({ direction, tag, index, offset, before, after }) =>
+              '<li>' + esc([direction, tag, t('Frame') + ' ' + (index + 1),
+                '(' + offset.map((value) => value > 0 ? '+' + value : value).join(', ') + ') px',
+                t('Compare frames') + ' ' + (before.index + 1) + ' / ' + (after.index + 1)].filter(Boolean).join(' · ')) +
+              '</li>').join('') + '</ul>' + info('Only exact whole-sprite shifts are reported. Intentional motion can match.') +
+            (shifts.length > 40 ? info(String(shifts.length) + ' ' + t('candidates in total')) : '') : ''
           $('#animationAuditResult').innerHTML = preview + info(q.status + ' · ' + t(q.visual)) +
             (q.issues.length ? '<ul>' + q.issues.slice(0, 40).map((issue) =>
               '<li>' + esc([issue.direction, issue.tag, issue.index !== undefined ? t('Frame') + ' ' + (issue.index + 1) : null,
                 t(issue.code)].filter(Boolean).join(' · ')) + '</li>').join('') + '</ul>' : info('No issue detected by these checks.')) +
-            (q.issues.length > 40 ? info(String(q.issues.length) + ' ' + t('issues in total')) : '')
+            (q.issues.length > 40 ? info(String(q.issues.length) + ' ' + t('issues in total')) : '') + shiftReview
           return false
         }, true)
     }
@@ -1641,6 +1761,11 @@ export async function panelAction(key, v, el) {
       showRest()
       return
     }
+    case 'layerMesh':
+      return openMeshPanel({ asset: a, layer: l, frame: s.frame, t,
+        run: async (args) => (await api('skeleton.preview_layer_mesh', args)).result,
+        save: (mesh) => apply('skeleton.layer_mesh', { layerId: l.id, mesh }),
+      })
     case 'bindBone': {
       const current = a.skeleton.bindings.find(({ layerId }) => layerId === l.id)
       const [x, y] = current?.pivot ?? [Math.floor(a.width / 2), Math.floor(a.height / 2)]
@@ -1972,7 +2097,7 @@ export async function panelAction(key, v, el) {
         'list-video',
         info(optionLabel(tag)) +
           split(
-            opts('direction', 'Facing', [['none', 'Unspecified'], 'up', 'down', 'left', 'right'], clip?.direction ?? 'none'),
+            opts('direction', 'Facing', [['none', 'Unspecified'], ...Object.entries(directionLabels)], clip?.direction ?? 'none'),
             opts('playback', 'Playback', [['loop', 'Loop'], ['once', 'One-shot']], clip?.loop === false ? 'once' : 'loop'),
           ) +
           field('order', 'Frame order', clip?.order?.map((index) => index + 1).join(', ') ?? '', 'text',

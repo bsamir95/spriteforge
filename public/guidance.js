@@ -190,6 +190,13 @@ const topics = [
   ],
   [
     'clapperboard',
+    'Make a playable character',
+    'Start from a template for an animated character, or draw and import your own views. For a first custom clip, draw one pose, duplicate the frame and change the pose. In Frame settings, give both frames the same tag. Check the loop before exporting.',
+    'customCharacter',
+    'Open Character Creator',
+  ],
+  [
+    'clapperboard',
     'Animate a layer',
     'Open Animation, select a layer, and use Loop to add motion. Select a frame and use the diamond button to adjust a keyframe.',
     'animation',

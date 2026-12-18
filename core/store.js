@@ -9,6 +9,7 @@ import { bitmap, blit, check, map, get } from './raster.js'
 import { newProject, sample, library } from './content.js'
 import { framePlacements } from './layer-placement.js'
 import { skeletonPixel, skeletonToLocal } from './skeleton.js'
+import { renderLayerMesh } from './layer-mesh.js'
 
 export const uid = () => randomUUID().slice(0, 12)
 export const now = () => new Date().toISOString()
@@ -218,8 +219,9 @@ export class Store {
     }
     return b
   }
-  placedLayer(a, { layer, over, x, y, rig, bone, degrees }) {
+  placedLayer(a, { layer, over, x, y, rig, bone, degrees, mesh }) {
     const image = this.layerPixels(a, layer, over)
+    if (mesh) return { image: renderLayerMesh(image, { x, y, bone, mesh }), x: 0, y: 0 }
     if (bone) {
       const source = map(bitmap(a.width, a.height), (_, u, v) => {
         const [px, py] = skeletonToLocal(bone, u, v)

@@ -36,6 +36,49 @@ function changedFraction(a, b) {
   return covered ? changed / covered : 0
 }
 
+// Compare exact visible pixels after translating, not just the center of the bounds.
+function sameCrop(a, ab, b, bb) {
+  if (ab.w !== bb.w || ab.h !== bb.h) return false
+  if (a === b && ab.x === bb.x && ab.y === bb.y) return true
+  for (let y = 0; y < ab.h; y++) {
+    for (let x = 0; x < ab.w; x++) {
+      const i = ((y + ab.y) * a.w + x + ab.x) * 4
+      const j = ((y + bb.y) * b.w + x + bb.x) * 4
+      const alpha = a.data[i + 3]
+      if (alpha !== b.data[j + 3] || (alpha && (a.data[i] !== b.data[j] ||
+          a.data[i + 1] !== b.data[j + 1] || a.data[i + 2] !== b.data[j + 2]))) return false
+    }
+  }
+  return true
+}
+
+function touchedSides(b, image) {
+  return [b.x === 0 && 'left', b.y === 0 && 'top', b.x + b.w === image.w && 'right',
+    b.y + b.h === image.h && 'bottom'].filter(Boolean)
+}
+
+function jitterCandidates(frames, loop, maxShift) {
+  if (frames.length < 3) return []
+  const candidates = []
+  for (let i = 0; i < frames.length; i++) {
+    if (!loop && (i === 0 || i === frames.length - 1)) continue
+    const before = frames[(i + frames.length - 1) % frames.length]
+    const mid = frames[i]
+    const after = frames[(i + 1) % frames.length]
+    if (![before, mid, after].every(({ b, sides }) => b && !sides.length)) continue
+    if (before.b.x !== after.b.x || before.b.y !== after.b.y) continue
+    const dx = mid.b.x - before.b.x, dy = mid.b.y - before.b.y
+    if ((!dx && !dy) || Math.max(Math.abs(dx), Math.abs(dy)) > maxShift) continue
+    if (!sameCrop(before.image, before.b, after.image, after.b) || !sameCrop(before.image, before.b, mid.image, mid.b)) continue
+    candidates.push({
+      ...mid.sample, code: 'isolated-translation-candidate', offset: [dx, dy],
+      before: before.sample, after: after.sample,
+      suggestion: 'Compare the adjacent poses; if the offset was accidental, align this frame to its neighbors.',
+    })
+  }
+  return candidates
+}
+
 function groupViews(project, selected, linkedSet) {
   const group = selected.directionSet
   if (!linkedSet || !group) return [{ asset: selected }]
@@ -184,29 +227,31 @@ function audit({ p, store }, o) {
     if (behind >= 0 && above >= 0 && behind > above)
       issues.push({ ...f, behindId: s.behindId, aboveId: s.aboveId, code: 'draw-order-mismatch', severity: 'warning' })
   }
-  const coverage = []
+  const coverage = [], candidates = []
   for (const view of views) for (const [tag, samples] of view.clips) {
     const a = view.asset
-    coverage.push({ assetId: a.id, direction: samples[0].direction, tag, frames: samples.length,
-      loop: clipSettings(a, tag)?.loop ?? true })
+    const loop = clipSettings(a, tag)?.loop ?? true
+    const inspected = []
+    coverage.push({ assetId: a.id, direction: samples[0].direction, tag, frames: samples.length, loop })
     for (const f of samples) {
-      const b = bounds(getImage(a, f.index))
+      const image = getImage(a, f.index)
+      const b = bounds(image)
+      const sides = b ? touchedSides(b, image) : []
       if (!b) issues.push({ ...f, code: 'empty-frame', severity: 'warning' })
-      else {
-        const sides = [b.x === 0 && 'left', b.y === 0 && 'top', b.x + b.w === a.width && 'right',
-          b.y + b.h === a.height && 'bottom'].filter(Boolean)
-        // A frame may intentionally hit the edge. The clipped canvas cannot prove what lies outside it.
-        if (sides.length) issues.push({ ...f, sides, code: 'canvas-edge-contact', severity: 'warning' })
-      }
+      // A frame may intentionally hit the edge. The clipped canvas cannot prove what lies outside it.
+      else if (sides.length) issues.push({ ...f, sides, code: 'canvas-edge-contact', severity: 'warning' })
+      if (o.jitter) inspected.push({ sample: f, image, b, sides })
     }
+    if (o.jitter) candidates.push(...jitterCandidates(inspected, loop, o.jitter.maxShift))
   }
   const status = issues.some((i) => i.severity === 'error') ? 'Failed' : issues.length ? 'Warning' : 'Passed'
   const validation = {
-    status, visual: 'Human Review Required', issues, coverage, contacts, grips, boundaries,
+    status, visual: 'Human Review Required', issues, coverage, contacts, grips, boundaries, jitter: o.jitter ? { maxShift: o.jitter.maxShift, candidates } : null,
     limitations: [
       'Canvas-edge contact is a clipping risk, not proof of lost pixels.',
       'Foot drift is measured at frame starts using authored contact ranges and world velocity.',
       'Boundary and layer ordering checks require explicit expectations; deliberate motion and overlap are not otherwise judged.',
+      'Jitter review only finds exact whole-sprite translations that revert on the next playback frame. Intentional bounce or impact may match; partial, redrawn or clipped motion is not assessed.',
     ],
   }
   if (!o.preview) return { validation }
@@ -221,12 +266,12 @@ function audit({ p, store }, o) {
 
 register(
   'quality.audit_animation',
-  'Check render edge contact and opt-in pose boundaries, planted-foot drift, and layer order. All positions are zero-based clip playback positions. An optional PNG shows the same positions in each view. Visual approval is separate.',
+  'Check render edge contact and opt-in pose boundaries, planted-foot drift, and layer order. An optional jitter review identifies isolated exact pixel translations as candidates, not errors. All positions are zero-based clip playback positions. An optional PNG shows the same positions in each view. Visual approval is separate.',
   {
     ...asset, linkedSet: z.boolean().default(false), tags: z.array(label).min(1).max(32).optional(),
     contacts: z.array(contact).max(32).default([]), grips: z.array(grip).max(32).default([]),
     requiredBindings: z.array(binding).max(64).default([]), boundaries: z.array(boundary).max(32).default([]),
-    drawOrder: z.array(orderCheck).max(32).default([]),
+    drawOrder: z.array(orderCheck).max(32).default([]), jitter: z.strictObject({ maxShift: int(1, 8).default(3) }).optional(),
     preview: z.strictObject({ tag: label, positions: z.array(frameIndex).min(1).max(12), cellSize: int(16, 160).default(64) }).optional(),
   },
   { assetId: 'character', tags: ['walk'], preview: { tag: 'walk', positions: [0, 2, 4] } },

@@ -20,6 +20,7 @@ import {
 } from './registry.js'
 import { findAsset, describe, uid, editable, now } from './store.js'
 import { framePlacements, mapAttachmentPoints } from './layer-placement.js'
+import { layerMeshCoordinates } from './layer-mesh.js'
 import { scaleGameMetadata } from './game-metadata.js'
 import { skeletonPixel, skeletonToLocal, skeletonToWorld } from './skeleton.js'
 import {
@@ -407,13 +408,15 @@ export function paint({ store, p }, o, a, l) {
   let f =
     o.frame === undefined ? (a.frames[0].overrides[l.id]?.pixels ? a.frames[0] : null) : a.frames[o.frame]
   check(o.frame === undefined || f, 'No such frame')
-  const { over: off, x, y, bone } = framePlacements(a, f ?? a.frames[0], l)[0]
+  const part = framePlacements(a, f ?? a.frames[0], l)[0]
+  const { over: off, x, y, bone } = part
   let b = store.pixels(a, off.pixels || l.pixels)
+  const warp = part.mesh && layerMeshCoordinates(store.layerPixels(a, l, off), part)
   const selection = a.selection && store.pixels(a, a.selection)
   const mask = selection && (bone
     ? map(bitmap(b.w, b.h), (_, u, v) => {
-      const [wx, wy] = skeletonToWorld(bone, u + x, v + y)
-      return get(selection, ...skeletonPixel(wx, wy, bone.mirrorX))
+      const point = warp ? warp.toWorld(u, v) : skeletonPixel(...skeletonToWorld(bone, u + x, v + y), bone.mirrorX)
+      return point ? get(selection, ...point) : [0, 0, 0, 0]
     })
     : region(selection, x, y, b.w, b.h))
   let style = p.style
@@ -422,6 +425,11 @@ export function paint({ store, p }, o, a, l) {
     o.color = hex(match(color(o.color)) || [0, 0, 0])
   }
   const points = o.points.map(([u, v]) => {
+    if (warp) {
+      const point = warp.toLocal(u, v)
+      check(point, 'This brush point is outside the posed mesh; choose a less folded frame or turn the mesh off while drawing')
+      return point
+    }
     if (!bone) return [u - x, v - y]
     const [px, py] = skeletonToLocal(bone, u, v)
     return skeletonPixel(px - x, py - y, bone.mirrorX)

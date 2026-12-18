@@ -50,8 +50,10 @@ edit(
       check(rig.bones.some((bone) => bone.id === boneId) && pivot, 'Choose a bone and a layer pivot')
       check(!layer.attachment && !a.rigs?.some((joint) => joint.layers.includes(layer.id)), 'Detach the existing layer link or joint first')
     }
+    const existing = rig.bindings.find(({ layerId }) => layerId === layer.id)
     rig.bindings = rig.bindings.filter(({ layerId }) => layerId !== layer.id)
-    if (boneId) rig.bindings.push({ layerId: layer.id, boneId, pivot })
+    if (boneId) rig.bindings.push({ layerId: layer.id, boneId, pivot,
+      ...(existing?.mesh && existing.boneId === boneId ? { mesh: existing.mesh } : {}) })
   },
 )
 
@@ -130,8 +132,8 @@ register(
       ...(donor.skeleton.mirrorX ? { mirrorX: true } : {}),
       bones: structuredClone(donor.skeleton.bones),
       chains: structuredClone(donor.skeleton.chains),
-      bindings: donor.skeleton.bindings.flatMap(({ layerId, boneId, pivot }) =>
-        match.has(layerId) ? [{ layerId: match.get(layerId), boneId, pivot: [...pivot] }] : [],
+      bindings: donor.skeleton.bindings.flatMap(({ layerId, ...binding }) =>
+        match.has(layerId) ? [{ ...structuredClone(binding), layerId: match.get(layerId) }] : [],
       ),
     }
     fork.frames = donor.frames.filter((_, index) => frameMap.has(index)).map(({ tag, duration, event, bonePose, ikTargets, layerOrder }) => ({

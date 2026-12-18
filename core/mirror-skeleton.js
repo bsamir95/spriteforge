@@ -21,7 +21,13 @@ export function mirrorSkeletonAsset(asset, store) {
   skeleton.mirrorX = true
   for (const bone of skeleton.bones)
     bone.offset = bone.parentId ? [-bone.offset[0], bone.offset[1]] : reflect(bone.offset)
-  for (const binding of skeleton.bindings) binding.pivot = reflect(binding.pivot)
+  for (const binding of skeleton.bindings) {
+    binding.pivot = reflect(binding.pivot)
+    if (binding.mesh) {
+      const w = binding.mesh.weights
+      binding.mesh.weights = [w[2], w[1], w[0], w[5], w[4], w[3], w[8], w[7], w[6]]
+    }
+  }
   for (const chain of skeleton.chains) chain.bend = -chain.bend
   for (const frame of asset.frames) {
     for (const over of Object.values(frame.overrides)) {
