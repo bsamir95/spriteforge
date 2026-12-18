@@ -45,6 +45,20 @@ Mənbə kodundan başladıqda layihələr `data/studio.sqlite` faylında saxlan�
 
 Godot-da real oxutma yoxlanılıb. Unity paketi yoxlanılıb, amma Unity Editor-da işə salınmayıb. [Ətraflı personaj və animasiya nümunələri](CHARACTER-ANIMATION-RECIPES.md) · [Vizual qəbul qaydaları](CHARACTER-CREATOR-STANDARD.az.md) · [MCP istifadəsi](../README.md#export-for-a-game-or-automate-with-mcp)
 
+### Animasiya qalereyası
+
+| Suvarma | Mədən | Oraq |
+| --- | --- | --- |
+| ![Suvarma](images/animation-gallery/water.gif) | ![Külünglə mədən işi](images/animation-gallery/mine.gif) | ![Oraqla biçmə](images/animation-gallery/scythe.gif) |
+| **Tilovu at** | **Gözlə** | **Sarğı ilə çək** |
+| ![Tilovu atmaq](images/animation-gallery/fish-cast.gif) | ![Balığı gözləmək](images/animation-gallery/fish-wait.gif) | ![Tilovu çəkmək](images/animation-gallery/fish-reel.gif) |
+
+[Bütün 37 klipə bax](ANIMATION-GALLERY.md). Nümunələr Spriteforge-dan çıxan həqiqi kadrlardır. Burada GIF-lər baxış üçün təkrarlanır; oyunda birdəfəlik kliplər birdəfəlik qalır.
+
+![Dörd redaktə olunan personaj variantı, ön, yan və arxa görünüş](images/character-wardrobe.png)
+
+Bu dörd görünüş hazır şablonların fərqli palitra, avadanlıq və nisbətlərlə hazırlanmış variantlarıdır, ayrıca konsept rəsmi deyil.
+
 ## Xəritə
 
 Xəritədə yumru və ya klassik kənarları seçin. Siçanın sol düyməsi ilə torpağı, sağ düyməsi ilə suyu çəkin. Fırça sürətli hərəkətlər arasındakı boşluqları doldurur və sahil künclərini yeniləyir.

@@ -34,6 +34,22 @@ Build an editable pixel-art character, give it a set of game actions, and export
 | --- | --- | --- |
 | ![Idle animation](docs/images/idle.gif) | ![Walk animation](docs/images/walk.gif) | ![Run animation](docs/images/run.gif) |
 
+### Animation gallery
+
+| Watering | Mining | Scythe |
+| --- | --- | --- |
+| ![Keeper waters the ground](docs/images/animation-gallery/water.gif) | ![Keeper swings a pickaxe](docs/images/animation-gallery/mine.gif) | ![Keeper swings a scythe](docs/images/animation-gallery/scythe.gif) |
+| **Cast a line** | **Wait for a bite** | **Reel in** |
+| ![Keeper casts a fishing line](docs/images/animation-gallery/fish-cast.gif) | ![Keeper holds the fishing rod](docs/images/animation-gallery/fish-wait.gif) | ![Keeper reels the line in](docs/images/animation-gallery/fish-reel.gif) |
+| **Knight: heavy attack** | **Orc: dodge** | **Courier: carry walk** |
+| ![Knight heavy attack](docs/images/animation-gallery/heavy-attack.gif) | ![Orc dodge](docs/images/animation-gallery/dodge.gif) | ![Courier walks with a load](docs/images/animation-gallery/carry-walk.gif) |
+
+[Watch all 37 clips](docs/ANIMATION-GALLERY.md), including planting, harvest, tool swaps, digging, sprint, block, push/pull and expressions. The GIFs use actual Spriteforge frames at 4× and loop here so you can rewatch them; one-shot clips still export as one-shots.
+
+![Copperfield Keeper, Harbor Sentinel, Ashridge Bruiser, and Lantern Courier in three views](docs/images/character-wardrobe.png)
+
+Four editable variants built from the existing templates, with different palettes, equipment and proportions. They are examples of what the generator makes today, not hand-drawn concept art.
+
 ### Edit motion without repainting every frame
 
 | Work on | Start here |

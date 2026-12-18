@@ -15,6 +15,7 @@ The browser check starts disposable local servers on available ports. It uses in
 - For generator changes, compare `npm run gallery` output and add a regression test for the relevant recipe, revision and seed.
 - Run `node scripts/readme-showcase.js` to rebuild the README walk animation, its sprite sheet and the environment using an in-memory project.
 - Run `node scripts/readme-characters.js` to rebuild the four-view character template illustration.
+- Run `node scripts/readme-animation-gallery.js` to rebuild the character wardrobe and 37 README animation previews from an in-memory project.
 - For editor changes, check the normal and narrow layouts in English, Azerbaijani and Russian. Add translations to `public/locales.js` and keep API parameters and user content unchanged.
 - For engine changes, cover validation, history and the relevant CLI, REST or MCP behavior. Use temporary databases for tests.
 
