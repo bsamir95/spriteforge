@@ -126,6 +126,7 @@ async function exportDialog() {
       ) +
       opts('format', 'Format', [
         ['png', 'PNG · current frame'],
+        ['reusable', 'Reusable asset · PNG + JSON'],
         ['svg', 'SVG · vector paths and embedded raster layers'],
         ['sheet', 'Sprite sheet · PNG + JSON'],
         ...(linkedDirectionSet(a) ? [['directions', directionEntries(a).length === 8 ? 'Eight-direction sprite sheet · PNG + JSON' : 'Four-direction sprite sheet · PNG + JSON'], ['godot-set', 'Godot 4 · all directions']] : []),
@@ -165,7 +166,8 @@ async function exportDialog() {
     async (f) => {
       let { format, tag, ...args } = f,
         r
-      if (format === 'svg') r = await api('export.svg', { assetId: s.id, frame: s.frame })
+      if (format === 'reusable') r = await api('export.reusable_asset', { assetId: s.id, frame: s.frame })
+      else if (format === 'svg') r = await api('export.svg', { assetId: s.id, frame: s.frame })
       else if (format === 'directions') r = await api('character.export_direction_set', { assetId: s.id, columns: args.columns || 16, ...(tag ? { tags: [tag] } : {}) })
       else if (format === 'godot-set') r = await api('export.engine', { engine: 'godot', ids: directionEntries(a).map(([, id]) => id) })
       else if (['godot', 'phaser', 'unity'].includes(format))
@@ -185,7 +187,7 @@ async function exportDialog() {
     $('#packing').hidden = !['atlas', 'sheet', 'clips', 'directions'].includes(e.target.value)
     $('#exportClip').hidden = !['sheet', 'gif', 'apng', 'frames', 'directions'].includes(e.target.value)
     $('#directionExportHelp').hidden = e.target.value !== 'directions'
-    $('#scale').hidden = ['project', 'approved', 'json', 'svg', 'godot', 'phaser', 'unity', 'directions', 'godot-set'].includes(e.target.value)
+    $('#scale').hidden = ['project', 'approved', 'json', 'svg', 'godot', 'phaser', 'unity', 'directions', 'godot-set', 'reusable'].includes(e.target.value)
     $('[name=columns]').parentElement.hidden = e.target.value === 'atlas'
     for (const key of ['padding', 'extrude', 'trim']) $(`[name=${key}]`).parentElement.hidden = e.target.value === 'directions'
   }
@@ -1438,6 +1440,10 @@ export async function panelAction(key, v, el) {
             field('tags', 'Tags · comma separated', a.tags.join(', ')),
           ) +
           field('description', 'Description', a.description) +
+          split(
+            field('assetPivotX', 'Asset pivot X · px', (a.pivot?.[0] ?? .5) * a.width, 'number', `min="0" max="${a.width}" step="any" required`),
+            field('assetPivotY', 'Asset pivot Y · px', (a.pivot?.[1] ?? .5) * a.height, 'number', `min="0" max="${a.height}" step="any" required`),
+          ) +
           field('license', 'License', a.license) +
           split(
             num('pixelScale', 'Pixel scale', a.pixelScale),
@@ -1446,9 +1452,10 @@ export async function panelAction(key, v, el) {
           field('perspective', 'Perspective', a.perspective) +
           opts('status', 'Review status', ['Draft', 'Under Review', 'Needs Revision', 'Archived'], a.status),
         'Save',
-        (f) =>
+        ({ assetPivotX, assetPivotY, ...f }) =>
           update({
             ...f,
+            pivot: [assetPivotX / a.width, assetPivotY / a.height],
             tags: f.tags
               .split(',')
               .map((t) => t.trim())

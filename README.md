@@ -16,6 +16,12 @@ The same cottage, oak, elixir, and mushrooms in Pixel art, Flat vector, Cartoon,
 
 ![Four objects rendered in all six built-in styles](docs/images/styles.png)
 
+## Procedural Asset Generator
+
+Use the **Generator Lab** to choose a subject, preview a seeded result, and save it as editable layers. **Export → Reusable asset · PNG + JSON** writes a single full-canvas image, its pixel-space pivot, recipe, bounds, palette and hashes. The optional design note is saved as metadata; it does not prompt an external model.
+
+[Single-item workflow and Godot proof](docs/PROCEDURAL-VERTICAL-SLICE.az.md) · [Generator source catalog and limits](docs/PROCEDURAL-CATALOG.md) · [72-item consistency check](docs/PROCEDURAL-ITEM-PACK.md)
+
 ## Character & Animation Studio
 
 Build an editable pixel-art character, give it a set of game actions, and export it without flattening your source project.

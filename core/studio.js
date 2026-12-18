@@ -21,6 +21,8 @@ import { findAsset, findLayer, editable, digest } from './store.js'
 import { framePlacements } from './layer-placement.js'
 import { renderArt, svgRaster, documentSVG, styles, subjects } from './illustration.js'
 import { zip, pack, jsonFile } from './pack.js'
+import { snapshotRenderProfile } from './asset-contract.js'
+import { generatorCatalog, generatorGroupPixels } from './generator-catalog.js'
 
 const kind = z.enum(Object.keys(subjects)),
   renderer = z.enum(Object.keys(styles))
@@ -44,6 +46,7 @@ const settings = {
   wind: z.number().min(-1).max(1).default(0),
   thickness: z.number().min(0.65).max(1.45).default(1),
   name: label.optional(),
+  description: z.string().max(300).optional(),
 }
 export const recipe = z.strictObject(settings)
 const example = { kind: 'oak', style: 'cartoon', seed: 221 }
@@ -79,6 +82,9 @@ export function saveArt(c, art, extra = {}) {
   const { config, parts, category, name, svg } = art
   const a = c.store.add(c.p, name, category, parts, {
     generator: config,
+    description: config.description ?? '',
+    renderProfile: snapshotRenderProfile(c.p.style),
+    generatedPixelHash: art.validation.sha256,
     source: 'Procedural',
     seed: config.seed,
     renderer: config.style,
@@ -100,19 +106,10 @@ export function createArt(c, config, extra) {
 }
 register(
   'generator.catalog',
-  'List local renderers, supported subjects, groups and editable parameters. No API keys.',
+  'List Generator Lab recipes, source families, and actual tool parameters. Does not call external providers.',
   {},
   {},
-  ({ p }) => ({
-    defaultStyle: p.style.renderer || 'pixel',
-    styles: Object.entries(styles).map(([id, name]) => ({
-      id,
-      name,
-      vector: !p.style.locked && !['pixel', 'watercolor'].includes(id),
-    })),
-    subjects: Object.entries(subjects).map(([id, [name, category]]) => ({ id, name, category })),
-    examples: [example, { kind: 'cottage', style: 'watercolor', mood: 'dusk' }],
-  }),
+  ({ p }) => generatorCatalog(p.style),
   'read',
 )
 register(
@@ -175,7 +172,7 @@ const groupSettings = { items: z.array(recipe).min(1).max(32) }
 const groupExample = { items: [example, { kind: 'pine', style: 'cartoon', seed: 19 }] }
 function group(c, o) {
   check(
-    o.items.reduce((n, r) => n + r.width * r.height, 0) <= 4194304,
+    o.items.reduce((n, r) => n + r.width * r.height, 0) <= generatorGroupPixels,
     'Group exceeds 4 megapixels. Reduce dimensions or batch size.',
   )
   return o.items.map((item) => compose(item, c.p.style))

@@ -1,5 +1,17 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Design note": ["Dizayn qeydi", "Заметка о дизайне"],
+  "Optional. Saved with the asset; does not change the artwork.": ["İstəyə görə. Resursla saxlanır, rəsmi dəyişmir.", "Необязательно. Сохраняется с ресурсом и не меняет изображение."],
+  "Asset pivot X · px": ["Bağlama nöqtəsi X · px", "Опорная точка X · пкс"],
+  "Asset pivot Y · px": ["Bağlama nöqtəsi Y · px", "Опорная точка Y · пкс"],
+  "Generator catalog & limits": ["Generator kataloqu və limitlər", "Каталог генераторов и ограничения"],
+  "Built-in procedural": ["Daxili prosedur generatoru", "Встроенный процедурный"],
+  "Template-based": ["Şablon əsasında", "На основе шаблона"],
+  "AI-assisted": ["AI dəstəyi ilə", "С помощью ИИ"],
+  "Imported / sample artwork": ["İdxal / nümunə rəsmlər", "Импорт / образцы"],
+  "Experimental": ["Eksperimental", "Экспериментальное"],
+  "No entries currently designated.": ["Hələ bu kateqoriyaya aid element yoxdur.", "В этой категории пока нет элементов."],
+  "Reusable asset · PNG + JSON": ["Təkrar istifadə olunan resurs · PNG + JSON", "Переиспользуемый ресурс · PNG + JSON"],
   "A directional sheet needs the same clip tags in every view. Use a single-view sheet if the clip is still in progress.": ["İstiqamətli sprite sheet üçün bütün görünüşlərdə klip etiketləri eyni olmalıdır. Klip hələ hazır deyilsə, bir görünüşün sheet-ini ixrac et.", "Для листа направлений теги клипов должны совпадать во всех ракурсах. Если клип ещё не готов, экспортируйте лист для одного ракурса."],
   "Layer mesh": ["Qatın deformasiya toru","Сетка слоя"],
   "Secondary bone": ["İkinci sümük","Вторая кость"],

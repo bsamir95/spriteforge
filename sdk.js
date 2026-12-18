@@ -7,8 +7,8 @@ import { zip } from './core/pack.js'
 export { styles, subjects } from './core/illustration.js'
 
 // These two functions are stateless. They open no database and perform no file or network I/O.
-export function render(options) {
-  const art = compose(options)
+export function render(options, profile = {}) {
+  const art = compose(options, profile)
   return {
     png: png(art.image),
     svg: art.svg,

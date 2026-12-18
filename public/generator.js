@@ -41,9 +41,44 @@ async function tiles(root, key, items) {
   if (root.isConnected && root.dataset[key] === items[0].kind)
     thumbnailGrid(result, [...root.querySelectorAll('[data-' + key + ']')])
 }
+function catalogBrowser(catalog) {
+  const range = (field) => field?.minimum != null && field?.maximum != null
+    ? field.minimum + '–' + field.maximum : ''
+  const extra = ({ parameters = {}, subjects = [], styles = [], availability, example, tool, note }) => {
+    const axes = ['width', 'height', 'tileSize', 'cols', 'rows', 'scale']
+      .filter((key) => range(parameters[key]))
+      .map((key) => key + ' ' + range(parameters[key]))
+    const choices = ['kind', 'material', 'species', 'system', 'character', 'facing']
+      .filter((key) => parameters[key]?.enum)
+      .map((key) => key + ': ' + parameters[key].enum.join(', '))
+    const sample = example ? tool + ' ' + JSON.stringify(example) : ''
+    return [
+      [availability, ...axes, ...(styles.length ? styles : parameters.style?.enum ?? [])].filter(Boolean).join(' · '),
+      ...choices,
+      subjects.map((item) => typeof item === 'string' ? item : item.name).join(', '),
+      note, sample,
+    ].filter(Boolean).map((line) => '<div>' + esc(t(line)) + '</div>').join('')
+  }
+  return `<details class="moreSettings" id="generatorCatalog">
+    <summary>${esc(t('Generator catalog & limits'))}</summary>
+    <div>${esc(t('Only built-in illustration recipes appear as selectable thumbnails here.'))}</div>
+    <div>${esc(t('Recipe batches: {min}–{max} items, at most {pixels} output pixels.', {
+      ...catalog.limits.items, pixels: catalog.limits.totalPixels.toLocaleString(),
+    }))}</div>
+    ${catalog.sources.map((source) => `<h3>${esc(t(source.name))}</h3>${
+      source.entries.length ? `<ul>${source.entries.map((id) => {
+        const entry = catalog.entries.find((item) => item.id === id)
+        return `<li><strong>${esc(t(entry.name))}</strong>${extra(entry)}</li>`
+      }).join('')}</ul>` : `<div>${esc(t('No entries currently designated.'))}</div>`
+    }`).join('')}
+  </details>`
+}
 export async function openGenerator(download, remix = false) {
+  const projectId = s.projectId
   const catalog = (await api('generator.catalog')).result
+  if (projectId !== s.projectId) return
   const { styles, subjects } = catalog
+  const limits = catalog.entries.find(({ id }) => id === 'illustration').parameters
   const original = remix ? asset() : null
   let base = original?.artVersion ? original.generator : {}
   let kind =
@@ -53,6 +88,7 @@ export async function openGenerator(download, remix = false) {
     'oak'
   let style = base.style || s.renderStyle || catalog.defaultStyle
   let currentPng = '',
+    acceptedPreview,
     group = false,
     queue = new Set([kind]),
     revision = 0,
@@ -68,15 +104,17 @@ export async function openGenerator(download, remix = false) {
  <div class="forgeControls">
  <div class="row"><strong>${esc(t('Subject'))}</strong><span id="subjectName"></span>${grow}<button type="button" class="tiny" id="packMode">${I('layers')} ${esc(t('Multi-select'))}</button></div>
  <div class="subjects">${thumbnailList(subjects, 'kind')}</div>
- <div class="row"><strong>${esc(t('Art style'))}</strong>${grow}<small>${esc(t(s.p.style.locked ? 'Palette locked' : '6 styles'))}</small></div>
+ ${catalogBrowser(catalog)}
+ <div class="row"><strong>${esc(t('Art style'))}</strong>${grow}<small id="generatorStyleStatus"></small></div>
  <div class="styleCards">${thumbnailList(styles, 'style')}</div>
  <div class="split">
- ${number('Width', 'width', base.width || 192, 16, 1024)}
- ${number('Height', 'height', base.height || 192, 16, 1024)}
+ ${number('Width', 'width', base.width ?? limits.width.default, limits.width.minimum, limits.width.maximum)}
+ ${number('Height', 'height', base.height ?? limits.height.default, limits.height.minimum, limits.height.maximum)}
  ${number('Seed', 'seed', base.seed ?? s.seed ?? 221, 0, 2147483647)}
  <button type="button" id="shuffle" aria-label="${esc(t('Random seed'))}" title="${esc(t('Random seed'))}" class="outline">${I('dices')}</button>
  </div>
  <div class="split">${control('Season', 'season', ['summer', 'autumn', 'winter', 'spring'], base.season || 'summer')}${control('Lighting', 'light', ['left', 'right'], base.light || (/right/i.test(s.p.style.lighting) ? 'right' : 'left'))}${control('Mood', 'mood', ['day', 'dusk', 'frost'], base.mood || 'day')}</div>
+ <label class="control">${esc(t('Design note'))}<input name="description" type="text" maxlength="300" value="${esc(base.description || original?.description || '')}" placeholder="${esc(t('Optional. Saved with the asset; does not change the artwork.'))}"></label>
  <details class="moreSettings"><summary>${esc(t('Details & color'))}</summary>
  <div class="split">${number('Detail %', 'detail', Math.round((base.detail ?? 1) * 100), 0, 200)}${number('Pixel resolution', 'resolution', base.resolution || 80, 16, 512)}
  <label class="toggle"><input type="checkbox" name="shadow" ${base.shadow === false ? '' : 'checked'}> ${esc(t('Shadow'))}</label></div>
@@ -125,6 +163,7 @@ export async function openGenerator(download, remix = false) {
       shadow: fields.shadow.checked,
       detail: +detail.value / 100,
     }
+    if (fields.description.value.trim()) o.description = fields.description.value.trim()
     if (style === 'pixel') o.resolution = +resolution.value
     if (fields.tint.checked) o.accent = accent.value
     if (['oak', 'pine', 'cherry'].includes(subject))
@@ -158,9 +197,12 @@ export async function openGenerator(download, remix = false) {
       btn.classList.toggle('picked', group ? queue.has(btn.dataset.kind) : btn.dataset.kind === kind)
     for (let btn of root.querySelectorAll('button[data-style]'))
       btn.classList.toggle('picked', btn.dataset.style === style)
-    const name = t(subjects.find((item) => item.id === kind).name)
-    $('#subjectName').textContent = group ? t('{count} selected', { count: queue.size }) : name
+    const subject = subjects.find((item) => item.id === kind)
+    const name = t(subject.name)
+    const source = t(catalog.sources.find(({ id }) => id === subject.source).name)
+    $('#subjectName').textContent = group ? t('{count} selected', { count: queue.size }) : name + ' · ' + source
     $('#assetTitle').textContent = group ? t('Asset pack') : name
+    $('#generatorStyleStatus').textContent = t(s.p.style.locked ? 'Palette locked' : '6 styles')
     $('#createArt span').textContent = group
       ? t('Create {count}', { count: queue.size })
       : comparing
@@ -184,6 +226,7 @@ export async function openGenerator(download, remix = false) {
     }
     $('#stageLabel').textContent = t('Rendering…')
     const current = ++revision
+    acceptedPreview = null
     clearTimeout(timer)
     valid = false
     $('#err').textContent = ''
@@ -195,11 +238,13 @@ export async function openGenerator(download, remix = false) {
     code()
     timer = setTimeout(async () => {
       try {
-        const { result: r } = await api(
-          group || comparing ? 'generator.compare' : 'generator.preview',
-          group || comparing ? { items: choices() } : spec(),
-        )
-        if (current !== revision || !form.isConnected) return
+        if (projectId !== s.projectId) return
+        const multiple = group || comparing
+        const items = choices()
+        const args = multiple ? { items } : items[0]
+        const { result: r, version } = await api(multiple ? 'generator.compare' : 'generator.preview', args)
+        if (current !== revision || !form.isConnected || s.projectId !== projectId) return
+        acceptedPreview = { tool: multiple ? 'generator.variants' : 'generator.create', args, items, version }
         currentPng = r.data
         if (comparing) thumbnailGrid(r, [...$('#compareSet').querySelectorAll('button')])
         $('#art').src = r.vectorPreview ? 'data:image/svg+xml;base64,' + r.vectorPreview : img(r.data)
@@ -294,33 +339,43 @@ export async function openGenerator(download, remix = false) {
     if (valid) download({ fileName: kind + '-' + style + '.png', mimeType: 'image/png', data: currentPng })
   }
   $('#saveZip').onclick = async (e) => {
-    if (!valid) return
+    const slated = acceptedPreview
+    if (!valid || !slated || projectId !== s.projectId) return
     const b = e.currentTarget
     b.disabled = true
     try {
-      download((await api('generator.pack', { items: choices() })).result)
+      const { result } = await api('generator.pack', { items: slated.items, expectedVersion: slated.version })
+      if (acceptedPreview === slated && projectId === s.projectId) download(result)
     } catch (e) {
-      error(e)
+      if (acceptedPreview !== slated || !form.isConnected) return
+      if (e.code === 'CONFLICT') sync()
+      else error(e)
     } finally {
-      b.disabled = false
+      if (acceptedPreview === slated) b.disabled = false
     }
   }
   form.onsubmit = async (e) => {
     e.preventDefault()
-    if (!valid) return
+    const slated = acceptedPreview
+    if (!valid || !slated || projectId !== s.projectId) return
     const button = $('#createArt')
     button.disabled = true
     valid = false
     try {
       s.renderStyle = style
       await change(
-        group || comparing ? 'generator.variants' : 'generator.create',
-        group || comparing ? { items: choices() } : spec(),
+        slated.tool,
+        { ...slated.args, expectedVersion: slated.version },
         true,
         'Draft saved · inspect in Quality Lab',
       )
       if (form.isConnected) modal.close()
     } catch (e) {
+      if (acceptedPreview !== slated || !form.isConnected) return
+      if (e.code === 'CONFLICT') {
+        sync()
+        return
+      }
       error(e)
       valid = true
       button.disabled = false

@@ -23,6 +23,7 @@ export interface Recipe {
   kind: Subject
   revision?: 1 | 2
   name?: string
+  description?: string
   style?: Style
   seed?: number
   width?: number
@@ -41,7 +42,14 @@ export interface Recipe {
 }
 export const subjects: Record<Subject, [string, string]>
 export const styles: Record<Style, string>
-export function render(options: Recipe): {
+export interface RenderProfile {
+  palette?: string[]
+  locked?: boolean
+  lighting?: string
+  outlineColor?: string
+  materials?: { wood?: [string, string, string, string] }
+}
+export function render(options: Recipe, profile?: RenderProfile): {
   png: Buffer
   svg: string | null
   recipe: Recipe
