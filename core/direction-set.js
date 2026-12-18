@@ -118,9 +118,9 @@ register(
         return clipOrder(a, tag).map((index) => ({ index, tag, loop: clip.loop, duration: a.frames[index].duration, event: a.frames[index].event ?? null }))
       })
     })
-    const timing = (sequence) => JSON.stringify(sequence.map(({ tag, loop, duration, event }) => [tag, loop, duration, event]))
-    check(sequences.every((sequence) => timing(sequence) === timing(sequences[0])), 'Clip frame order, events and durations must match across directions')
-    const columns = Math.min(o.columns, sequences[0].length), rows = Math.ceil(sequences[0].length / columns)
+    // Reserve the same band height for every view; shorter views leave transparent cells.
+    const longest = Math.max(...sequences.map((sequence) => sequence.length))
+    const columns = Math.min(o.columns, longest), rows = Math.ceil(longest / columns)
     const width = columns * first.width, height = rows * assets.length * first.height
     check(width <= 4096 && height <= 4096 && width * height <= 16777216, 'Choose fewer clips or a smaller cell size for this sheet')
     const sheet = bitmap(width, height)

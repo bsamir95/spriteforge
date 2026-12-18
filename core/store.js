@@ -237,9 +237,10 @@ export class Store {
     let image = bitmap(a.width, a.height)
     for (const part of framePlacements(a, f, layerId ? findLayer(a, layerId) : null)) {
       const { layer, over } = part
-      if (!layerId && !layer.visible) continue
+      const opacity = layerId ? 1 : layer.opacity * (over.opacity ?? 1)
+      if (!layerId && (!layer.visible || opacity === 0)) continue
       const { image: pixels, x, y } = this.placedLayer(a, part)
-      blit(image, pixels, x, y, layerId ? 1 : layer.opacity * (over.opacity ?? 1), layerId ? 'normal' : layer.blend)
+      blit(image, pixels, x, y, opacity, layerId ? 'normal' : layer.blend)
     }
     return image
   }

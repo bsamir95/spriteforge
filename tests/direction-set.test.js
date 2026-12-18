@@ -58,3 +58,42 @@ test('four-direction master variants and sheet export retain aligned clips and a
     engine.store.db.close()
   }
 })
+
+test('directional sheets preserve independently edited animation timing, events and frame order', () => {
+  const engine = new Engine(':memory:')
+  const run = (tool, args) => {
+    const response = engine.call(tool, args)
+    assert.ok(response.ok, response.error?.message)
+    return response.result
+  }
+  try {
+    const master = run('generator.create_character', { name: 'Walk', motion: 'modular-study', facing: 'all' })
+    const assetId = master.directionSet.members.left
+    const raw = engine.store.load('woodland').p.assets[assetId]
+    const natural = raw.frames.flatMap((frame, index) => frame.tag === 'walk' ? [index] : [])
+    const order = [...natural].reverse().concat(natural.at(-1))
+    run('timeline.frame', { assetId, index: order[0], action: 'update', duration: 150, event: 'step-left' })
+    run('timeline.clip', { assetId, tag: 'walk', direction: 'left', loop: false, order })
+    const { data, metadata } = run('character.export_direction_set', {
+      assetId: master.assetId, tags: ['walk'], columns: natural.length,
+    })
+    const files = unzipSync(Buffer.from(data, 'base64'))
+    const sheet = decode(Buffer.from(files['sheet.png']))
+    assert.equal(metadata.rowsPerDirection, 2)
+    const left = metadata.clips.find((clip) => clip.direction === 'left')
+    const right = metadata.clips.find((clip) => clip.direction === 'right')
+    const frames = left.frames.map((index) => metadata.frames[index])
+    assert.deepEqual(frames.map((frame) => frame.index), order)
+    assert.equal(left.loop, false)
+    assert.equal(right.loop, true)
+    assert.equal(right.frames.length, natural.length)
+    assert.equal(frames[0].duration, 150)
+    assert.equal(frames[0].event, 'step-left')
+    assert.equal(frames[0].rect[1], 2 * raw.height)
+    assert.equal(frames.at(-1).rect[1], 3 * raw.height)
+    assert.deepEqual(region(sheet, ...frames[0].rect), engine.store.render(raw, order[0]))
+    assert.ok(region(sheet, 0, raw.height, raw.width, raw.height).data.every((value) => value === 0))
+  } finally {
+    engine.store.db.close()
+  }
+})

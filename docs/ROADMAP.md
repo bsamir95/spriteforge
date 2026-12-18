@@ -1,5 +1,7 @@
 # Roadmap and current scope
 
+See the [tool-by-tool quality audit and acceptance checks](QUALITY-AUDIT.az.md).
+
 Spriteforge covers local procedural generation, layered drawing, frame animation, autotiling, asset review, and a shared tool registry.
 
 ## Adoption priorities

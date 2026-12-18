@@ -349,3 +349,33 @@ test('side-facing farm rigs reflect artwork and keep the hoe grip on contact', (
     engine.store.db.close()
   }
 })
+
+test('rear Orchard Keeper boots remain visible in every walk and run frame', () => {
+  const engine = new Engine(':memory:')
+  try {
+    const generated = engine.call('generator.create_character', {
+      motion: 'modular-study', facing: 'up', character: 'orchard-keeper',
+    })
+    assert.ok(generated.ok, generated.error?.message)
+    const asset = engine.store.load('woodland').p.assets[generated.result.assetId]
+    const withoutBoots = structuredClone(asset)
+    for (const layer of withoutBoots.layers) {
+      if (layer.name.endsWith(' boot')) layer.visible = false
+    }
+    for (const tag of ['walk', 'run']) {
+      const frames = asset.frames.flatMap((frame, index) => frame.tag === tag ? [index] : [])
+      assert.equal(frames.length, 8)
+      for (const index of frames) {
+        const actual = engine.store.render(asset, index).data
+        const hidden = engine.store.render(withoutBoots, index).data
+        let visible = 0
+        for (let p = 0; p < actual.length; p += 4) {
+          if (!actual.subarray(p, p + 4).equals(hidden.subarray(p, p + 4))) visible++
+        }
+        assert.ok(visible >= 5, tag + ' frame ' + index + ': only ' + visible + ' visible boot pixels')
+      }
+    }
+  } finally {
+    engine.store.db.close()
+  }
+})

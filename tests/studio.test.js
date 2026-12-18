@@ -176,3 +176,24 @@ test('another process sees committed versions and rejects a stale writer', (t) =
   e1.store.db.close()
   e2.store.db.close()
 })
+
+test('zero-opacity cels skip compositing but remain visible in layer preview', () => {
+  const a = make()
+  const { layerId } = call('layer.create', a)
+  call('draw.set_pixel', { ...a, layerId, x: 5, y: 6, color: '#ff8800' })
+  const asset = engine.store.load('woodland').p.assets[a.assetId]
+  asset.frames[0].overrides[layerId] = { opacity: 0 }
+  const placed = engine.store.placedLayer
+  const visited = []
+  engine.store.placedLayer = function (asset, part) {
+    visited.push(part.layer.id)
+    return placed.call(this, asset, part)
+  }
+  try {
+    assert.equal(get(engine.store.render(asset), 5, 6)[3], 0)
+    assert.ok(!visited.includes(layerId))
+    assert.deepEqual(get(engine.store.render(asset, 0, layerId), 5, 6), [255, 136, 0, 255])
+  } finally {
+    delete engine.store.placedLayer
+  }
+})

@@ -49,7 +49,10 @@ function orchardAxial({ part, stamp }, back, longHair) {
     part('Braid end')
   }
   stamp('Coat back', 8, 19, ['.dddddddddddddd.', 'dTTTTTTTTTTTTTCd', 'dTTTTTTTTTTTTTCd', 'dCTTTTTTTTTTTCd'])
-  stamp('Coat hem', 8, 23, ['dTTTTTTTTTTTTTCd', 'dTTTTTTTTTTTTTCd', 'dTTTTTTTTTTTTTCd', '.dCCCCCCCCCCCCd.', '..dddddddddddd..'])
+  // At 1x a long back hem hides the planted boot in several running poses.
+  stamp('Coat hem', 8, 23, back
+    ? ['dTTTTTTTTTTTTTCd', '.dCCCCCCCCCCCCd.', '..dddddddddddd..']
+    : ['dTTTTTTTTTTTTTCd', 'dTTTTTTTTTTTTTCd', 'dTTTTTTTTTTTTTCd', '.dCCCCCCCCCCCCd.', '..dddddddddddd..'])
 }
 
 export function buildAxialSkeleton(project, store, options, art, draw, canUpright, canTipped) {
