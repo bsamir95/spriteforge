@@ -1,0 +1,122 @@
+import { check, get, map } from './raster.js'
+import { radians, skeletonPixel, skeletonToWorld, solveSkeleton } from './skeleton.js'
+
+export const bodyProfiles = {
+  standard: [1, 1],
+  compact: [0.94, 0.86],
+  slender: [0.82, 0.98],
+}
+
+function fitBodyContacts(skeleton, frame) {
+  const joints = solveSkeleton(skeleton, frame)
+  const bones = new Map(skeleton.bones.map((bone) => [bone.id, bone]))
+  let lowerHips = 0
+  for (const chain of skeleton.chains.filter(({ id }) => id.endsWith('-foot'))) {
+    const target = frame.ikTargets?.[chain.id]
+    if (!Array.isArray(target)) continue
+    const start = joints.get(chain.upperId)
+    const reach = [chain.lowerId, chain.endId].reduce((length, id) => {
+      const [x, y] = bones.get(id).offset, pose = frame.bonePose?.[id]
+      return length + Math.hypot(x + (pose?.x ?? 0), y + (pose?.y ?? 0))
+    }, 0)
+    const dx = target[0] - start.x
+    if (Math.abs(dx) < reach)
+      lowerHips = Math.max(lowerHips, target[1] - start.y - Math.sqrt(reach * reach - dx * dx))
+  }
+  if (lowerHips > 1e-8) {
+    const hips = ((frame.bonePose ??= {}).hips ??= {})
+    hips.y = (hips.y ?? 0) + lowerHips
+  }
+  // For a free arm, shorten the requested reach to the new physical limb.
+  // Bone-relative support-hand constraints retain their exact grip offsets.
+  for (const id of ['near-hand', 'far-hand']) {
+    const target = frame.ikTargets?.[id]
+    if (!Array.isArray(target)) continue
+    const joint = solveSkeleton(skeleton, frame).get(id)
+    if (Math.hypot(target[0] - joint.x, target[1] - joint.y) > 1e-8) frame.ikTargets[id] = [joint.x, joint.y]
+  }
+}
+
+// Keep the editing cell and ground anchor fixed while retargeting the rest
+// skeleton, source art, animation translations, IK targets and equipment pivots.
+export function retargetBody(asset, store, shape) {
+  const [sx, sy] = bodyProfiles[shape]
+  if (shape === 'standard') return asset
+  check(asset.skeleton && !asset.rigs?.length && !asset.layers.some((layer) => layer.vector || layer.attachment),
+    'Body retargeting requires raster artwork bound to the modular skeleton')
+  const skeleton = asset.skeleton
+  const anchor = skeleton.bones.find(({ parentId }) => !parentId).offset
+  const delta = ([x, y]) => [x * sx, y * sy]
+  const point = ([x, y]) => [anchor[0] + (x - anchor[0]) * sx, anchor[1] + (y - anchor[1]) * sy]
+  const head = solveSkeleton(skeleton, {}).get('head')
+  const newHead = point([head.x, head.y])
+  const headShift = skeletonPixel(newHead[0] - head.x, newHead[1] - head.y, skeleton.mirrorX)
+  const headBones = new Set(['head'])
+  for (const bone of skeleton.bones) if (headBones.has(bone.parentId)) headBones.add(bone.id)
+  const headLayers = new Set(skeleton.bindings.filter(({ boneId }) => headBones.has(boneId)).map(({ layerId }) => layerId))
+  const moveHead = ([x, y]) => [x + headShift[0], y + headShift[1]]
+  const angles = asset.frames.map((frame) => solveSkeleton(skeleton, frame))
+  const cache = new Map()
+  function pixels(id, isHead = false) {
+    const key = `${id}:${isHead}`
+    if (!cache.has(key)) {
+      const image = store.pixels(asset, id)
+      const next = map(image, (_, x, y) => isHead ? get(image, x - headShift[0], y - headShift[1]) :
+        get(image, ...skeletonPixel(anchor[0] + (x - anchor[0]) / sx, anchor[1] + (y - anchor[1]) / sy, skeleton.mirrorX)))
+      cache.set(key, store.put(next))
+    }
+    return cache.get(key)
+  }
+  for (const layer of asset.layers) {
+    const isHead = headLayers.has(layer.id)
+    layer.pixels = pixels(layer.pixels, isHead)
+    if (layer.mask) layer.mask = pixels(layer.mask, isHead)
+    if (!isHead) {
+      layer.x = Math.round(layer.x * sx)
+      layer.y = Math.round(layer.y * sy)
+    }
+  }
+  if (asset.selection) asset.selection = pixels(asset.selection)
+  for (const bone of skeleton.bones) {
+    if (!headBones.has(bone.parentId)) bone.offset = bone.parentId ? delta(bone.offset) : point(bone.offset)
+  }
+  for (const binding of skeleton.bindings) binding.pivot = headLayers.has(binding.layerId) ? moveHead(binding.pivot) : point(binding.pivot)
+  for (const [index, frame] of asset.frames.entries()) {
+    for (const [layerId, over] of Object.entries(frame.overrides)) {
+      const isHead = headLayers.has(layerId)
+      if (over.pixels) over.pixels = pixels(over.pixels, isHead)
+      if (!isHead) {
+        if (over.x !== undefined) over.x = Math.round(over.x * sx)
+        if (over.y !== undefined) over.y = Math.round(over.y * sy)
+      }
+    }
+    for (const [id, pose] of Object.entries(frame.bonePose ?? {})) {
+      if (id !== 'head' && headBones.has(id)) continue
+      if (pose.x !== undefined) pose.x *= sx
+      if (pose.y !== undefined) pose.y *= sy
+    }
+    for (const [id, target] of Object.entries(frame.ikTargets ?? {})) {
+      frame.ikTargets[id] = Array.isArray(target) ? point(target) : {
+        ...target, offset: headBones.has(target.boneId) ? target.offset : delta(target.offset),
+      }
+    }
+    fitBodyContacts(skeleton, frame)
+    // End effector angles are expressed locally. Recalculate them relative to
+    // the retargeted parent chain to keep planted boots and prop grips level.
+    for (const id of ['near-foot', 'far-foot', 'near-hand', 'far-hand']) {
+      if (!frame.ikTargets?.[id] || frame.ikTargets[id].align) continue
+      const original = angles[index].get(id), current = solveSkeleton(skeleton, frame).get(id)
+      const pose = ((frame.bonePose ??= {})[id] ??= {})
+      pose.degrees = (pose.degrees ?? 0) + (original.angle - current.angle) / radians
+    }
+    const solved = solveSkeleton(skeleton, frame)
+    for (const [id, target] of Object.entries(frame.ikTargets ?? {})) {
+      const chain = skeleton.chains.find((chain) => chain.id === id)
+      const joint = solved.get(chain.endId)
+      const expected = Array.isArray(target) ? target : skeletonToWorld({ joint: solved.get(target.boneId), pivot: [0, 0] }, ...target.offset)
+      check(Math.hypot(joint.x - expected[0], joint.y - expected[1]) < 1e-5, `Body profile cannot reach ${id} in frame ${index + 1}`)
+    }
+  }
+  asset.generator.bodyShape = shape
+  return asset
+}

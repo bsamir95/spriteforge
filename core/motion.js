@@ -3,6 +3,7 @@ import { adjust, bitmap, check, color, get, map, nearest, resize, set } from './
 import { adapt, random } from './content.js'
 import { editable } from './store.js'
 import { buildTraveler } from './traveler.js'
+import { bodyProfiles, retargetBody } from './body-profile.js'
 import { orderedLayers, mapAttachmentPoints } from './layer-placement.js'
 
 // Hand-authored pixel clusters. Each glyph belongs to a separate editable costume region.
@@ -50,6 +51,7 @@ register(
     showScarf: z.boolean().default(true),
     motion: z.enum(['idle', 'walk', 'run', 'still', 'set', 'water', 'farming', 'rig-study', 'tool-study', 'farm-study', 'modular-study']).default('idle'),
     handProp: z.enum(['none', 'lantern', 'parcel']).optional(),
+    bodyShape: z.enum(Object.keys(bodyProfiles)).optional(),
     facing: z.enum(['left', 'right', 'down', 'up', 'all']).default('right'),
     revision: int(1, 2).default(2),
     scale: int(1, 8).default(1),
@@ -62,8 +64,12 @@ register(
         'Choose a single supported direction for the revision 2 skeleton')
     check(o.character !== 'orchard-keeper' || skeletal, 'Orchard Keeper is available in the skeletal studies')
     check(o.handProp === undefined || o.motion === 'modular-study', 'Hand props require the modular character study')
+    check(o.bodyShape === undefined || o.motion === 'modular-study', 'Body profiles require the modular character study')
     o.name ??= o.character === 'orchard-keeper' ? 'Orchard Keeper' : 'Forest traveler'
-    if (o.revision === 2) return result(buildTraveler(p, store, o))
+    if (o.revision === 2) {
+      const character = buildTraveler(p, store, o)
+      return result(o.bodyShape ? retargetBody(character, store, o.bodyShape) : character)
+    }
     check(
       o.facing === 'right' && ['idle', 'walk', 'still'].includes(o.motion),
       'Use revision 2 for this motion or direction',

@@ -1,6 +1,7 @@
-import { asset, id, register, rgb, update, z } from './registry.js'
+import { asset, id, label, register, result, rgb, tools, update, z } from './registry.js'
 import { check, color, hex, map } from './raster.js'
 import { editable, findAsset, findLayer } from './store.js'
+import { bodyProfiles, retargetBody } from './body-profile.js'
 
 // Each appearance slot is a group of independent raster layers. The skeleton,
 // drawing order and clip timeline belong to the character receiving the art.
@@ -15,6 +16,21 @@ const slots = {
   prop: ['Hand prop'],
   weapon: ['Sword'],
 }
+
+register(
+  'character.retarget_body',
+  'Create a proportional character variant from a standard modular master, preserving its artwork, clips and editable skeleton.',
+  { ...asset, shape: z.enum(Object.keys(bodyProfiles).filter((shape) => shape !== 'standard')), name: label.optional() },
+  { assetId: 'character', shape: 'compact' },
+  (context, o) => {
+    const source = findAsset(context.p, o.assetId)
+    check(source.generator?.motion === 'modular-study' && (!source.generator.bodyShape || source.generator.bodyShape === 'standard'),
+      'Choose a standard modular master to derive a body profile')
+    const { assetId } = tools.get('asset.duplicate').run(context, { assetId: source.id, name: o.name || `${source.name} ${o.shape}` })
+    const target = findAsset(context.p, assetId)
+    return result(retargetBody(target, context.store, o.shape))
+  },
+)
 
 function slotLayer(character, name) {
   const layers = character.layers.filter((layer) => layer.name === name)

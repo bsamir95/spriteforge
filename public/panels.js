@@ -250,6 +250,7 @@ async function generateDialog() {
         ) +
         opts('character', 'Rig character', rigCharacters, 'forest-traveler') +
         opts('handProp', 'Hand prop', ['none', 'lantern', 'parcel'], 'none') +
+        opts('bodyShape', 'Body proportions', ['standard', 'compact', 'slender'], 'standard') +
         info('Choose a clip in the timeline to preview that action.') +
         split(
           field('hood', 'Hood', '#368782', 'color'),
@@ -294,7 +295,7 @@ async function generateDialog() {
     }[v]
     $('[name=seed]').parentElement.hidden = v === 'character'
     if (v === 'character') {
-      const motion = $('[name=motion]'), facing = $('[name=facing]'), character = $('[name=character]'), handProp = $('[name=handProp]')
+      const motion = $('[name=motion]'), facing = $('[name=facing]'), character = $('[name=character]'), handProp = $('[name=handProp]'), bodyShape = $('[name=bodyShape]')
       const updateRigFields = () => {
         const rigged = skeletalMotions.includes(motion.value)
         const directions = motion.value === 'modular-study' ? ['right', 'left', 'down', 'up'] : skeletalDirections
@@ -303,6 +304,8 @@ async function generateDialog() {
         character.parentElement.hidden = !rigged
         handProp.disabled = motion.value !== 'modular-study'
         handProp.parentElement.hidden = handProp.disabled
+        bodyShape.disabled = handProp.disabled
+        bodyShape.parentElement.hidden = bodyShape.disabled
         if (rigged && !directions.includes(facing.value)) facing.value = 'right'
       }
       motion.onchange = updateRigFields
@@ -543,7 +546,9 @@ export async function panelAction(key, v, el) {
     case 'characterAppearance': {
       const sources = p.assets.filter((other) => other.id !== id && other.skeleton &&
         other.width === a.width && other.height === a.height &&
-        Boolean(other.skeleton.mirrorX) === Boolean(a.skeleton.mirrorX))
+        Boolean(other.skeleton.mirrorX) === Boolean(a.skeleton.mirrorX) &&
+        other.clips?.[0]?.direction === a.clips?.[0]?.direction &&
+        (other.generator?.bodyShape || 'standard') === (a.generator?.bodyShape || 'standard'))
       if (!sources.length) {
         toast('Create another compatible character to use as an appearance source.')
         return
@@ -883,6 +888,12 @@ export async function panelAction(key, v, el) {
         () => apply('style.from_reference', { count: 32, lock: st.locked }),
       )
     }
+    case 'bodyVariant':
+      return dialog('Create body variant', 'person-standing',
+        field('name', 'Asset name', a.name + ' variant', 'text', 'required maxlength="96"') +
+        opts('shape', 'Body proportions', ['compact', 'slender'], 'compact') +
+        info('Retargets the current standard character and its appearance to a new editable body. The master stays available.'),
+        'Create variant', (f) => apply('character.retarget_body', f, true))
     case 'normalize':
       return apply('style.normalize')
     case 'adjust':

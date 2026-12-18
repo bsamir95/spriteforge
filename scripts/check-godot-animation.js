@@ -27,11 +27,14 @@ function runGodot(dir, file, args) {
 
 try {
   const characters = ['forest-traveler', 'orchard-keeper']
-  const studies = [...characters.map((character) => ({ character, motion: 'farm-study' })),
-    { character: 'forest-traveler', motion: 'modular-study', handProp: 'lantern' }]
+  const modular = { character: 'forest-traveler', motion: 'modular-study', handProp: 'lantern' }
+  const studies = process.argv.includes('--body-profiles')
+    ? ['compact', 'slender'].map((bodyShape) => ({ ...modular, bodyShape }))
+    : process.argv.includes('--modular') ? [modular]
+      : [...characters.map((character) => ({ character, motion: 'farm-study' })), modular]
   for (const [study, facing] of studies.flatMap((study) =>
     (study.motion === 'modular-study' ? ['right', 'left', 'down', 'up'] : ['right', 'left']).map((facing) => [study, facing]))) {
-    const dir = join(work, study.motion + '-' + study.character + '-' + facing)
+    const dir = join(work, study.motion + '-' + study.character + '-' + (study.bodyShape || 'standard') + '-' + facing)
     const pack = join(dir, 'pack')
     mkdirSync(pack, { recursive: true })
     const { assetId } = call('generator.create_character', { ...study, facing, hairstyle: 'long' })
@@ -64,7 +67,7 @@ file_logging/enable_file_logging=false
     }
     if (study.motion === 'modular-study') assert.match(report, /Modular idle and walk loops passed\./)
     if (study.motion === 'modular-study') assert.match(report, /Run, jump, attack, hurt and KO passed\./)
-    console.log(study.motion + ' ' + study.character + ' ' + facing + '\n' + report.trim())
+    console.log(study.motion + ' ' + study.character + ' ' + (study.bodyShape || 'standard') + ' ' + facing + '\n' + report.trim())
   }
 } finally {
   engine.store.db.close()
