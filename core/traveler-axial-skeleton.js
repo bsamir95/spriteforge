@@ -3,6 +3,7 @@ import { createProfileHumanoid, humanoidFrame } from './humanoid-rig.js'
 import { keyModularSecondary } from './secondary-motion.js'
 import { handProps } from './traveler-skeleton.js'
 import { appendHumanoidActions, swordArt } from './humanoid-actions.js'
+import { appendAxialFarm, axialFarmClips, drawAxialFarm, farmLayers } from './traveler-axial-farm.js'
 
 export function axialLimbs(back) {
   return ['Far', 'Near'].map((side) => {
@@ -51,7 +52,7 @@ function orchardAxial({ part, stamp }, back, longHair) {
   stamp('Coat hem', 8, 23, ['dTTTTTTTTTTTTTCd', 'dTTTTTTTTTTTTTCd', 'dTTTTTTTTTTTTTCd', '.dCCCCCCCCCCCCd.', '..dddddddddddd..'])
 }
 
-export function buildAxialSkeleton(project, store, options, art, draw) {
+export function buildAxialSkeleton(project, store, options, art, draw, canUpright, canTipped) {
   const { facing: direction, scale } = options
   const back = direction === 'up'
   const limbs = axialLimbs(back)
@@ -68,7 +69,7 @@ export function buildAxialSkeleton(project, store, options, art, draw) {
       ['upper sleeve', 'upper-arm', shoulder, 18, 4, far ? 'C' : 'T', 'I'],
       ['forearm', 'forearm', shoulder, 22, 3, far ? 'C' : 'T', 'I'],
     ]) {
-      limb(`${side} ${name}`, [[x, y], [x, y + length]], fill, light)
+      limb(`${side} ${name}`, [[x, y], [x, y + length]], fill, light, bone === 'forearm' ? 1 : 2)
       bind(`${side} ${name}`, `${id}-${bone}`, x, y)
     }
     // The axial raster boot is drawn at its hip's x position on the rest canvas.
@@ -97,18 +98,20 @@ export function buildAxialSkeleton(project, store, options, art, draw) {
   else part('Hand prop')
   bind('Sword', 'near-hand', 16, 22)
   stamp('Sword', 13, 20, swordArt)
+  drawAxialFarm(drawing, bind, back, canUpright, canTipped)
   for (const { name, image } of drawing.parts) rest.set(name, image)
   const legs = ['Far thigh', 'Far shin', 'Far boot', 'Near thigh', 'Near shin', 'Near boot']
-  const arms = (side) => [`${side} upper sleeve`, `${side} forearm`, ...(side === 'Near' ? ['Hand prop', 'Sword'] : []), `${side} glove`]
+  const arms = (side) => [`${side} upper sleeve`, `${side} forearm`, ...(side === 'Near' ? [...farmLayers, 'Hand prop', 'Sword'] : []), `${side} glove`]
   const head = ['Hood', 'Feather', 'Face', 'Hair', 'Eyes', 'Braid upper', 'Braid end']
   const drawOrder = back
-    ? [...legs, ...arms('Far'), ...arms('Near'), 'Coat back', 'Coat hem', 'Tunic', 'Backpack', 'Scarf tail', 'Scarf', ...head]
-    : ['Coat back', 'Coat hem', ...legs, 'Backpack', 'Tunic', 'Scarf tail', ...head, 'Scarf', ...arms('Far'), ...arms('Near')]
+    ? [...legs, ...arms('Far'), ...arms('Near'), 'Water drops', 'Coat back', 'Coat hem', 'Tunic', 'Backpack', 'Basket rim', 'Scarf tail', 'Scarf', ...head]
+    : ['Coat back', 'Coat hem', ...legs, 'Backpack', 'Tunic', 'Scarf tail', ...head, 'Scarf', ...arms('Far'), ...arms('Near'), 'Water drops', 'Basket rim']
+  const scaled = new Map([...rest].map(([name, image]) => [name, resize(image, 32 * scale, 32 * scale)]))
   const asset = store.add(project, options.name, 'Characters', drawOrder.map((name) => ({
-    name, image: resize(rest.get(name), 32 * scale, 32 * scale),
+    name, image: scaled.get(name),
   })), {
     source: 'Character template', generator: options, anchor: [0.5, 29 / 32],
-    clips: ['idle', 'walk'].map((tag) => ({ tag, direction, loop: true })),
+    clips: [...['idle', 'walk'].map((tag) => ({ tag, direction, loop: true })), ...axialFarmClips.map((clip) => ({ ...clip, direction }))],
   })
   for (const layer of asset.layers) {
     if (layer.name === 'Backpack') layer.visible = options.backpack
@@ -128,7 +131,7 @@ export function buildAxialSkeleton(project, store, options, art, draw) {
       targets[id + '-foot'] = [hip, 27 - height]
       targets[id + '-hand'] = [shoulder + (shoulder < 16 ? -1 : 0.5), 24.8 + body + swing]
     }
-    const frame = humanoidFrame(skeleton, scale, tag, duration, targets, body, 0)
+    const frame = humanoidFrame(skeleton, scale, tag, duration, targets, body, 0, 0, 0, true)
     if (tag === 'walk' && index % 4 === 0) frame.event = index ? 'step_far' : 'step_near'
     return frame
   }
@@ -136,6 +139,7 @@ export function buildAxialSkeleton(project, store, options, art, draw) {
     ...[0, -0.35, -0.55, -0.2].map((body, index) => pose('idle', index, body, [320, 210, 260, 210][index])),
     ...[0, 0.35, 0, -0.45, 0, 0.35, 0, -0.45].map((body, index) => pose('walk', index, body, 95)),
   ]
+  appendAxialFarm(asset, store, scaled, scale, limbs, back)
   appendHumanoidActions(asset, scale, direction, limbs, true)
   keyModularSecondary(asset)
   return asset

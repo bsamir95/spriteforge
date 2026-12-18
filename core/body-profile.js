@@ -1,5 +1,6 @@
 import { check, get, map } from './raster.js'
 import { radians, skeletonPixel, skeletonToWorld, solveSkeleton } from './skeleton.js'
+import { fitHumanoidArms } from './humanoid-rig.js'
 
 export const bodyProfiles = {
   standard: [1, 1],
@@ -7,7 +8,7 @@ export const bodyProfiles = {
   slender: [0.82, 0.98],
 }
 
-function fitBodyContacts(skeleton, frame) {
+function fitBodyContacts(skeleton, frame, wrist, scale) {
   const joints = solveSkeleton(skeleton, frame)
   const bones = new Map(skeleton.bones.map((bone) => [bone.id, bone]))
   let lowerHips = 0
@@ -26,6 +27,10 @@ function fitBodyContacts(skeleton, frame) {
   if (lowerHips > 1e-8) {
     const hips = ((frame.bonePose ??= {}).hips ??= {})
     hips.y = (hips.y ?? 0) + lowerHips
+  }
+  if (Array.isArray(frame.ikTargets?.['near-hand']) && frame.ikTargets['far-hand']?.boneId === 'near-hand') {
+    fitHumanoidArms(skeleton, frame, wrist, scale)
+    return
   }
   // For a free arm, shorten the requested reach to the new physical limb.
   // Bone-relative support-hand constraints retain their exact grip offsets.
@@ -100,7 +105,7 @@ export function retargetBody(asset, store, shape) {
         ...target, offset: headBones.has(target.boneId) ? target.offset : delta(target.offset),
       }
     }
-    fitBodyContacts(skeleton, frame)
+    fitBodyContacts(skeleton, frame, angles[index].get('near-hand').angle / radians, asset.height / 32)
     // End effector angles are expressed locally. Recalculate them relative to
     // the retargeted parent chain to keep planted boots and prop grips level.
     for (const id of ['near-foot', 'far-foot', 'near-hand', 'far-hand']) {

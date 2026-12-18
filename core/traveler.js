@@ -110,15 +110,15 @@ function drawing(inks, left = false, centeredGrip = false) {
       for (let i = 0; i < row.length; i++) if (row[i] !== '.') dot(x + i, y + j, row[i])
     })
   }
-  function limb(name, points, fill, light) {
+  function limb(name, points, fill, light, thickness = 2) {
     const dot = part(name)
-    for (const radius of [2, 1]) {
+    for (const radius of [thickness, thickness - 1]) {
       for (let i = 1; i < points.length; i++) {
         line(...points[i - 1], ...points[i], (x, y) => {
           for (let v = -radius; v <= radius; v++)
             for (let u = -radius; u <= radius; u++)
               if (Math.abs(u) + Math.abs(v) <= radius + 1)
-                dot(x + u, y + v, radius === 2 ? 'd' : u === -1 ? light : fill)
+                dot(x + u, y + v, radius === thickness ? 'd' : u === -1 ? light : fill)
         })
       }
     }
@@ -293,7 +293,7 @@ export function buildTraveler(project, store, options) {
     const rest = drawing(inks)
     if (motion === 'modular-study' && ['up', 'down'].includes(facing)) {
       axialPose('still', 0, 0, facing === 'up', options.hairstyle, false, rest)
-      return buildAxialSkeleton(project, store, options, rest.parts, () => drawing(inks))
+      return buildAxialSkeleton(project, store, options, rest.parts, () => drawing(inks), canUpright, canTipped)
     }
     profilePose('still', 0, 0, options.hairstyle, true, rest)
     const asset = buildTravelerSkeleton(project, store, options, rest.parts, () => drawing(inks), canUpright, canTipped)

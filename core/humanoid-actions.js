@@ -15,7 +15,7 @@ export function appendHumanoidActions(asset, scale, direction, limbs, axial = fa
   const near = limbs.find(({ side }) => side === 'Near')
   const far = limbs.find(({ side }) => side === 'Far')
   const frame = (tag, ms, targets, body, wrist = 0, torso = 0) =>
-    humanoidFrame(asset.skeleton, scale, tag, ms, targets, body, wrist, torso)
+    humanoidFrame(asset.skeleton, scale, tag, ms, targets, body, wrist, torso, 0, true)
   const stand = axial ? { 'near-foot': [near.hip, 27], 'far-foot': [far.hip, 27] }
     : { 'near-foot': [14, 27], 'far-foot': [19, 27] }
   const hand = (limb, y) => [limb.shoulder + (axial ? limb.shoulder < 16 ? -1 : 0.5 : 1), y]

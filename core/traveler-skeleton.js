@@ -1,6 +1,6 @@
 import { resize } from './raster.js'
 import { axeArt, axeGripOffset, toolClips } from './traveler-chop.js'
-import { createProfileHumanoid, humanoidFrame, profileLimbs } from './humanoid-rig.js'
+import { createProfileHumanoid, humanoidFrame, modularProfileLimbs, profileLimbs } from './humanoid-rig.js'
 import { drawOrchardKeeper, keyOrchardSecondary, orchardSecondary } from './orchard-keeper.js'
 import { basketGripOffset, basketArt, carryClips, carryFeet, carryIdle, carryReady, pickup, putdown } from './farm-carry.js'
 import { seedArt, beetArt, hoeArt, plotClips } from './farm-plot.js'
@@ -10,10 +10,10 @@ import { keyModularSecondary } from './secondary-motion.js'
 const walkFeet = [[19, 27], [18, 27], [17, 27], [16, 27], [15, 27], [15, 25], [17, 24], [18, 25]]
 const walkHands = [[10, 21], [10, 22], [12, 23], [15, 23], [18, 22], [17, 22], [15, 23], [12, 22]]
 const walkRise = [0, 0.6, 0, -0.6, 0, 0.6, 0, -0.6]
-const waterHands = [[18, 23], [21, 17], [22, 19], [22, 19], [21, 20], [18, 22]]
-const waterWrist = [0, -13, 27, 27, 19, 0]
-const waterTiming = [220, 140, 150, 150, 150, 200]
-const waterDrops = [
+export const waterHands = [[18, 23], [21, 17], [22, 19], [22, 19], [21, 20], [18, 22]]
+export const waterWrist = [0, -13, 27, 27, 19, 0]
+export const waterTiming = [220, 140, 150, 150, 150, 200]
+export const waterDrops = [
   [[23, 25], [25, 25], [26, 27]],
   [[24, 25], [26, 26], [25, 28]],
   [[24, 26], [25, 27], [26, 29]],
@@ -30,8 +30,9 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
   const withCarry = options.motion === 'farm-study' || modular
   const withAxe = options.motion === 'tool-study' || withCarry
   const orchard = options.character === 'orchard-keeper'
+  const limbs = modular ? modularProfileLimbs : profileLimbs
   const px = ([x, y]) => [x * scale, y * scale]
-  const { bones, chains, addBone } = createProfileHumanoid(scale)
+  const { bones, chains, addBone } = createProfileHumanoid(scale, limbs)
   const sources = new Map(art.map(({ name, image }) => [name, image]))
   const drawing = draw()
   const { parts, part, stamp, limb } = drawing
@@ -39,18 +40,18 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
   function bind(name, boneId, x, y) {
     resting.set(name, { boneId, pivot: px([x, y]) })
   }
-  for (const { side, hip, shoulder } of profileLimbs) {
+  for (const { side, hip, shoulder, armUpper = 5, armLower = 5 } of limbs) {
     const id = side.toLowerCase()
     const far = side === 'Far'
     const segments = [
       ['thigh', 'thigh', hip, 20, 4, far ? 'p' : 'v', 'v'],
       ['shin', 'shin', hip, 24, 2, far ? 'p' : 'v', 'v'],
-      ['upper sleeve', 'upper-arm', shoulder, 18, 5, far ? 'C' : 'T', 'I'],
-      ['forearm', 'forearm', shoulder, 23, 5, far ? 'C' : 'T', 'I'],
+      ['upper sleeve', 'upper-arm', shoulder, 18, armUpper, far ? 'C' : 'T', 'I'],
+      ['forearm', 'forearm', shoulder, 18 + armUpper, modular ? armLower - 1 : armLower, far ? 'C' : 'T', 'I'],
     ]
     for (const [label, key, x, y, length, fill, light] of segments) {
       const name = side + ' ' + label
-      limb(name, [[x, y], [x, y + length]], fill, light)
+      limb(name, [[x, y], [x, y + length]], fill, light, modular && key === 'forearm' ? 1 : 2)
       bind(name, id + '-' + key, x, y)
     }
     bind(side + ' boot', id + '-foot', 16, 27)
@@ -136,18 +137,19 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
   const skeleton = { bones, chains, bindings }
   asset.skeleton = skeleton
   function frame(tag, duration, targets, body, wrist, torso = 0) {
-    return humanoidFrame(skeleton, scale, tag, duration, targets, body, wrist, torso)
+    return humanoidFrame(skeleton, scale, tag, duration, targets, body, wrist, torso, 0, modular)
   }
   const walk = walkFeet.map((foot, index) => {
     const other = (index + 4) % 8
+    const swing = (shoulder, phase) => [shoulder + [-2, -1, 0, 2, 3, 2, 0, -1][phase], [22, 23, 24, 23, 22, 23, 24, 23][phase]]
     const pose = frame('walk', 95, {
-      'near-foot': foot, 'far-foot': walkFeet[other], 'near-hand': walkHands[index], 'far-hand': walkHands[other],
+      'near-foot': foot, 'far-foot': walkFeet[other], 'near-hand': modular ? swing(13, index) : walkHands[index], 'far-hand': modular ? swing(19, other) : walkHands[other],
     }, walkRise[index], 0, 3)
     if (index % 4 === 0) pose.event = index ? 'step_far' : 'step_near'
     return pose
   })
   const idle = modular ? [0, -0.35, -0.55, -0.2].map((hips, index) => frame('idle', [320, 210, 260, 210][index], {
-    'near-foot': [16, 27], 'far-foot': [19, 27], 'near-hand': [14, 22 + hips], 'far-hand': [19, 22 + hips],
+    'near-foot': [16, 27], 'far-foot': [19, 27], 'near-hand': [14, 24 + hips], 'far-hand': [19, 24 + hips],
   }, hips, 0)) : []
   const can = asset.layers.find((layer) => layer.name === 'Watering can').id
   const drops = asset.layers.find((layer) => layer.name === 'Water drops').id
@@ -197,6 +199,7 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
     const order = heldOrder(basket)
     const pixels = store.put(scaled.get('Basket cel'))
     function carryFrame(tag, { hand, support, hips, torso, held, event, ms }, feet = carryFeet) {
+      if (modular) hips = Math.max(-0.4, hips)
       const pose = frame(tag, ms, {
         ...feet, 'near-hand': hand,
         'far-hand': held ? { boneId: 'near-hand', offset: basketGripOffset, align: true } : support,
@@ -237,7 +240,7 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
       }),
     ))
   }
-  if (modular) appendHumanoidActions(asset, scale, direction, profileLimbs)
+  if (modular) appendHumanoidActions(asset, scale, direction, limbs)
   if (modular) keyModularSecondary(asset)
   else if (orchard) keyOrchardSecondary(asset)
   return asset

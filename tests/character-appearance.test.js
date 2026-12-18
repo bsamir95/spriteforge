@@ -103,7 +103,7 @@ test('a modular character swaps wardrobe parts and hair colors without changing 
   }
 })
 
-test('four modular facings share bone names, outfit slots and stable locomotion contacts', () => {
+test('four modular facings share clips, short arms, appearance slots and stable tool contacts', () => {
   const engine = new Engine(':memory:')
   const run = (tool, args) => {
     const result = engine.call(tool, args)
@@ -111,7 +111,7 @@ test('four modular facings share bone names, outfit slots and stable locomotion 
     return result.result
   }
   try {
-    let boneNames
+    let boneNames, referenceTimeline
     for (const facing of ['down', 'up', 'right', 'left']) {
       const { assetId } = run('generator.create_character', { motion: 'modular-study', facing, handProp: 'lantern' })
       const donor = run('generator.create_character', { motion: 'modular-study', facing,
@@ -120,11 +120,19 @@ test('four modular facings share bone names, outfit slots and stable locomotion 
       const names = before.skeleton.bones.map(({ id }) => id).sort()
       boneNames ??= names
       assert.deepEqual(names, boneNames)
+      for (const side of ['near', 'far']) {
+        const arm = before.skeleton.bones.filter(({ id }) => [side + '-forearm', side + '-hand'].includes(id))
+        assert.equal(arm.reduce((length, bone) => length + Math.hypot(...bone.offset), 0), 8)
+      }
       for (const slot of ['hair', 'outfit', 'headwear', 'prop']) run('character.swap_attachment', { assetId, sourceAssetId: donor.assetId, slot })
       const after = engine.store.load('woodland').p.assets[assetId]
       assert.deepEqual(after.frames, before.frames)
       assert.deepEqual(after.skeleton, before.skeleton)
       assert.ok(after.clips.every(({ direction }) => direction === facing))
+      const timeline = after.frames.map(({ tag, duration, event }) => [tag, duration, event])
+      referenceTimeline ??= timeline
+      assert.deepEqual(timeline, referenceTimeline)
+      assert.equal(after.frames.length, 106)
       for (const [index, frame] of after.frames.slice(0, 12).entries()) {
         const joints = solveSkeleton(after.skeleton, frame)
         for (const [bone, [x, y]] of Object.entries(frame.ikTargets)) {
@@ -134,7 +142,6 @@ test('four modular facings share bone names, outfit slots and stable locomotion 
         assert.ok(bounds(engine.store.render(after, index)))
       }
       if (['down', 'up'].includes(facing)) {
-        assert.deepEqual(after.clips.map(({ tag }) => tag), ['idle', 'walk', 'run', 'jump', 'attack', 'hurt', 'ko'])
         for (const [start, foot] of [[4, 'near-foot'], [8, 'far-foot']]) {
           const stance = after.frames.slice(start, start + 4).map((frame) => frame.ikTargets[foot])
           assert.ok(stance.every((point) => point[1] === 27 && point[0] === stance[0][0]))
@@ -143,10 +150,15 @@ test('four modular facings share bone names, outfit slots and stable locomotion 
         assert.equal(Boolean(bounds(engine.store.pixels(after, face.pixels))), facing === 'down')
       }
       const sword = after.layers.find(({ name }) => name === 'Sword')
-      const expectedEvents = { run: ['step_near', 'step_far'], jump: ['takeoff', 'land'], attack: ['impact'], hurt: ['hurt'], ko: ['down'] }
+      const expectedEvents = {
+        water: ['pour'], 'equip-axe': ['equip_axe'], chop: ['contact'], 'equip-can': ['equip_can'],
+        'pick-up': ['grab'], 'carry-idle': [], 'carry-walk': ['step_near', 'step_far'], 'put-down': ['release'],
+        till: ['till_soil'], plant: ['plant_seed'], harvest: ['harvest_crop'],
+        run: ['step_near', 'step_far'], jump: ['takeoff', 'land'], attack: ['impact'], hurt: ['hurt'], ko: ['down'],
+      }
       for (const [tag, events] of Object.entries(expectedEvents)) {
         const clip = after.clips.find((clip) => clip.tag === tag)
-        assert.equal(clip.loop, tag === 'run')
+        assert.equal(clip.loop, ['run', 'carry-idle', 'carry-walk'].includes(tag))
         const frames = after.frames.filter((frame) => frame.tag === tag)
         assert.deepEqual(frames.flatMap(({ event }) => event ? [event] : []), events)
         for (const [index, frame] of frames.entries()) {
@@ -162,6 +174,11 @@ test('four modular facings share bone names, outfit slots and stable locomotion 
             `${facing} ${tag} ${index} crosses its cell margin`)
         }
       }
+      const contact = after.frames.findIndex(({ event }) => event === 'till_soil')
+      const hoe = after.layers.find(({ name }) => name === 'Hoe')
+      const contactBox = bounds(engine.store.render(after, contact, hoe.id))
+      if (facing === 'up') assert.ok(contactBox.y < 18)
+      else assert.equal(contactBox.y + contactBox.h, 29)
     }
   } finally {
     engine.store.db.close()
