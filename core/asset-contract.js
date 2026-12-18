@@ -2,6 +2,7 @@ import { asset, frameIndex, register } from './registry.js'
 import { bounds, check, png } from './raster.js'
 import { digest, findAsset } from './store.js'
 import { zip, jsonFile } from './pack.js'
+import { itemKitCamera } from './item-kit.js'
 
 export function snapshotRenderProfile(style) {
   const { palette, locked, lighting, outlineColor, materials } = style
@@ -69,6 +70,7 @@ export function describeAssetContract(a, image, bytes, style, frame) {
     source: a.source, seed: a.seed ?? null, renderer: a.renderer ?? null, rendererRevision: a.artVersion ?? null,
     ...(collision ? { collision } : {}),
     recipe: a.generator ?? null, renderProfile: profile,
+    ...(a.generator?.projection === 'item-kit' ? { camera: itemKitCamera } : {}),
     generatorPixelsChanged: a.generatedPixelHash ? a.generatedPixelHash !== pixelHash : null,
     bounds: box, margin,
     alpha: { transparent, partial, opaque: width * height - transparent - partial },

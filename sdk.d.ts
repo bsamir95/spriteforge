@@ -21,6 +21,7 @@ export type Subject =
 export type Style = 'pixel' | 'flat' | 'cartoon' | 'watercolor' | 'ink' | 'neon'
 export interface Recipe {
   kind: Subject
+  projection?: 'item-kit'
   revision?: 1 | 2
   name?: string
   description?: string

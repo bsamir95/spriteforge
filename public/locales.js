@@ -1,5 +1,7 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Item kit 3/4": ["3/4 item dəsti", "Набор предметов 3/4"],
+  "Kit size": ["Dəstin ölçüsü", "Размер набора"],
   "Design note": ["Dizayn qeydi", "Заметка о дизайне"],
   "Optional. Saved with the asset; does not change the artwork.": ["İstəyə görə. Resursla saxlanır, rəsmi dəyişmir.", "Необязательно. Сохраняется с ресурсом и не меняет изображение."],
   "Asset pivot X · px": ["Bağlama nöqtəsi X · px", "Опорная точка X · пкс"],
