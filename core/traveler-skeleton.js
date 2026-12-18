@@ -243,7 +243,7 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
     ))
   }
   if (modular) appendHumanoidActions(asset, scale, direction, limbs)
-  if (modular) appendFieldTools(asset, store, scaled, scale, direction, limbs)
+  if (modular) appendFieldTools(asset, store, scaled, scale, direction, limbs, draw)
   if (modular) keyModularSecondary(asset)
   else if (orchard) keyOrchardSecondary(asset)
   return asset

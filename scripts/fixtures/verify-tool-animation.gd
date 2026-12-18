@@ -100,10 +100,15 @@ func verify_idle_walk(sprite: AnimatedSprite2D, clips: Dictionary) -> void:
 
 func verify_actions(sprite: AnimatedSprite2D, clips: Dictionary) -> void:
     var expected := {"run": ["step_near", "step_far"], "jump": ["takeoff", "land"], "attack": ["impact"], "hurt": ["hurt"], "ko": ["down"]}
+    if clips.has("fish-wait"):
+        expected.merge({"mine": ["mine_impact"], "scythe": ["cut_grass"], "fish-cast": ["cast_line", "line_land"], "fish-wait": [], "fish-reel": ["reel_pull", "line_clear"], "dig": ["dig_ground", "lift_soil"]})
+        var ready := pixels(sprite, clips["fish-wait"], 0)
+        require(ready == pixels(sprite, clips["fish-cast"], clips["fish-cast"].frames.size() - 1), "cast does not land on the fishing ready pose")
+        require(ready == pixels(sprite, clips["fish-reel"], 0), "reel does not start at the fishing ready pose")
     for tag: String in expected:
         var clip: Dictionary = clips[tag]
         var name := StringName(clip.name)
-        var loop := tag == "run"
+        var loop := tag in ["run", "fish-wait"]
         require(sprite.sprite_frames.get_animation_loop(name) == loop, tag + " has the wrong loop mode")
         var counters := {"loops": 0, "finished": 0}
         var markers: Array = []
@@ -134,6 +139,8 @@ func verify_actions(sprite: AnimatedSprite2D, clips: Dictionary) -> void:
         if not loop:
             require(not sprite.is_playing() and sprite.frame == clip.frames.size() - 1, tag + " did not hold its final pose")
     print("Run, jump, attack, hurt and KO passed.")
+    if clips.has("fish-wait"):
+        print("Mine, scythe, fishing and dig passed.")
 
 func verify_carry(sprite: AnimatedSprite2D, clips: Dictionary) -> void:
     var ready := pixels(sprite, clips["carry-idle"], 0)

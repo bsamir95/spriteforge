@@ -146,7 +146,7 @@ export function buildAxialSkeleton(project, store, options, art, draw, canUprigh
   ]
   appendAxialFarm(asset, store, scaled, scale, limbs, back)
   appendHumanoidActions(asset, scale, direction, limbs, true)
-  appendFieldTools(asset, store, scaled, scale, direction, limbs, true)
+  appendFieldTools(asset, store, scaled, scale, direction, limbs, draw, true)
   keyModularSecondary(asset)
   return asset
 }

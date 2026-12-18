@@ -4,7 +4,8 @@ import { check } from './raster.js'
 
 export const secondaryDefaults = { hair: 100, coat: 100, scarf: 100 }
 const accessoryBones = ['braid-root', 'braid-tip', 'coat-root', 'coat-hem', 'scarf-root']
-const amplitude = { idle: 3, walk: 8, run: 13, jump: 10, attack: 12, hurt: 9, ko: 6, 'carry-idle': 3, 'carry-walk': 7 }
+const amplitude = { idle: 3, walk: 8, run: 13, jump: 10, attack: 12, hurt: 9, ko: 6, 'carry-idle': 3, 'carry-walk': 7,
+  mine: 10, scythe: 9, 'fish-cast': 8, 'fish-wait': 2, 'fish-reel': 6, dig: 8 }
 const clamp = (value, max) => Math.max(-max, Math.min(max, value))
 
 function bindScarf(asset) {

@@ -32,3 +32,12 @@ Bunlar iş axını üçün meyardır, funksiya bərabərliyi iddiası deyil. Spr
 | 7 | Performans | 32 və 64 px-lik 424 kadrı eyni maşında ixrac et. Soyuq və təkrar ixracı ayrı ölç; medianı, ən yavaş nəticəni və yaddaşı qeyd et. Yalnız ölçülən darboğazı optimallaşdır, əvvəl/sonra eyni sınağı təkrarla. |
 
 Hər qüsur üçün minimum qeyd: təkrarlama addımı, gözlənilən və real nəticə, düzəliş, regresiya testi və yoxlanmamış hissə. Eyni işi həm texniki, həm vizual sınaqdan keçir; ayrıca istifadəçi təsdiqi olmayan dizayna “qəbul olunub” yazma.
+
+## Mərhələ 2: İş alətləri
+
+[The Mana Seed Farmer Sprite System](https://seliel-the-shaper.itch.io/farmer-base) iş animasiyalarının çeşidi üçün meyardır. Onun bütün çeşidini əhatə etdiyimizi və ya vizual baxımdan onu keçdiyimizi iddia etmirik. Spriteforge-da bu mərhələ eyni redaktə olunan dörd istiqamətli rig-də 24 klip və 572 kadr verir (hər görünüşdə 143 kadr).
+
+- `mine`, `scythe` və `dig`: aləti ayrıca qat kimi redaktə et; kontakt animasiyada hadisə kimi gəlir, daş/ot/torpaq nəticəsini oyun özü qərarlaşdırır.
+- `fish-cast` → `fish-wait` → `fish-reel`: atma və yığma bir dəfə oynayır, gözləmə dövr edir. Atmanın son kadrı və yığmanın ilk kadrı gözləmə başlanğıcına piksel üzrə bərabər olmalıdır. Lokal sap və üzgəc redaktə oluna bilir; uzaq su nöqtəsi üçün real oyunda sapı runtime idarə etməlidir.
+- Qəbul meyarı: hər görünüşdə ayaqlar yerdə qalsın, ikiəlli alətlərdə ikinci əl tutuşdan ayrılmasın, alət kadr kənarından kəsilməsin, tilov sapı ucuna toxunsun, ixracda hadisələr və dövr növü saxlanılsın. Node testi ilə yanaşı Godot 4 ixracını `scripts/check-godot-animation.js` ilə oynat.
+- Açıq: push/pull, climb və bug-net; bunlar hazır klip siyahısına daxil deyil. Phaser-də canlı qəbul və rəqibə qarşı eyni səhnədə yan-yana vizual qiymətləndirmə ayrıca qalır.

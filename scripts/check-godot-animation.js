@@ -67,6 +67,7 @@ file_logging/enable_file_logging=false
     }
     if (study.motion === 'modular-study') assert.match(report, /Modular idle and walk loops passed\./)
     if (study.motion === 'modular-study') assert.match(report, /Run, jump, attack, hurt and KO passed\./)
+    if (metadata.clips.some(({ tag }) => tag === 'fish-wait')) assert.match(report, /Mine, scythe, fishing and dig passed\./)
     console.log(study.motion + ' ' + study.character + ' ' + (study.bodyShape || 'standard') + ' ' + facing + '\n' + report.trim())
   }
 } finally {
