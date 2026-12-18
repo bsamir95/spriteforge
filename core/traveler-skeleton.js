@@ -4,6 +4,7 @@ import { createProfileHumanoid, humanoidFrame, profileLimbs } from './humanoid-r
 import { drawOrchardKeeper, keyOrchardSecondary, orchardSecondary } from './orchard-keeper.js'
 import { basketGripOffset, basketArt, carryClips, carryFeet, carryIdle, carryReady, pickup, putdown } from './farm-carry.js'
 import { seedArt, beetArt, hoeArt, plotClips } from './farm-plot.js'
+import { appendHumanoidActions, swordArt } from './humanoid-actions.js'
 
 const walkFeet = [[19, 27], [18, 27], [17, 27], [16, 27], [15, 27], [15, 25], [17, 24], [18, 25]]
 const walkHands = [[10, 21], [10, 22], [12, 23], [15, 23], [18, 22], [17, 22], [15, 23], [12, 22]]
@@ -70,6 +71,8 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
     const rows = handProps[options.handProp]
     if (rows) stamp('Hand prop', 13, 21, rows)
     else part('Hand prop')
+    bind('Sword', 'near-hand', 16, 22)
+    stamp('Sword', 13, 20, swordArt)
   }
   if (withAxe) {
     bind('Axe', 'near-hand', 16, 22)
@@ -103,7 +106,7 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
     'Near thigh', 'Near shin', 'Near boot', 'Backpack', 'Tunic', 'Hood', 'Feather', 'Face', 'Hair', 'Eyes',
     'Near upper sleeve', 'Near forearm', 'Watering can', ...(withAxe ? ['Axe'] : []),
     ...(withCarry ? ['Basket', 'Hoe', 'Seeds', 'Harvest beet'] : []),
-    ...(modular ? ['Hand prop'] : []), 'Near glove', 'Water drops', 'Scarf',
+    ...(modular ? ['Hand prop', 'Sword'] : []), 'Near glove', 'Water drops', 'Scarf',
   ]
   const scaled = new Map([...sources].map(([name, image]) => [name, resize(image, 32 * scale, 32 * scale)]))
   const asset = store.add(project, options.name, 'Characters', drawOrder.map((name) => ({
@@ -233,12 +236,7 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
       }),
     ))
   }
-  if (modular) {
-    const prop = asset.layers.find(({ name }) => name === 'Hand prop').id
-    for (const pose of asset.frames) {
-      if (!['idle', 'walk'].includes(pose.tag)) pose.overrides[prop] = { opacity: 0 }
-    }
-  }
+  if (modular) appendHumanoidActions(asset, scale, direction, profileLimbs)
   if (orchard || modular) keyOrchardSecondary(asset)
   return asset
 }

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { Engine } from '../core/index.js'
 import { unzipSync } from 'fflate'
 import { adjust, bounds, color, hex, map } from '../core/raster.js'
-import { solveSkeleton } from '../core/skeleton.js'
+import { solveSkeleton, skeletonToWorld } from '../core/skeleton.js'
 
 test('a modular character swaps wardrobe parts and hair colors without changing its animations', () => {
   const engine = new Engine(':memory:')
@@ -22,7 +22,7 @@ test('a modular character swaps wardrobe parts and hair colors without changing 
       const assetId = run('asset.duplicate', { assetId: base.assetId }).assetId
       const before = raw(assetId), source = raw(donor.assetId)
       assert.deepEqual(before.clips.slice(0, 2).map(({ tag, loop }) => [tag, loop]), [['idle', true], ['walk', true]])
-      assert.equal(before.frames.length, 75)
+      assert.equal(before.frames.length, 106)
       for (const pose of before.frames.filter(({ tag }) => tag === 'idle')) {
         const joints = solveSkeleton(before.skeleton, pose)
         for (const foot of ['near-foot', 'far-foot']) {
@@ -54,7 +54,7 @@ test('a modular character swaps wardrobe parts and hair colors without changing 
       assert.deepEqual(raw(donor.assetId), source)
       const prop = parts(after).get('Hand prop')
       assert.equal(after.skeleton.bindings.find(({ layerId }) => layerId === prop.id).boneId, 'near-hand')
-      assert.ok(after.frames.filter(({ tag }) => !['idle', 'walk'].includes(tag)).every((f) => f.overrides[prop.id].opacity === 0))
+      assert.ok(after.frames.filter(({ tag }) => !['idle', 'walk', 'run', 'jump'].includes(tag)).every((f) => f.overrides[prop.id].opacity === 0))
       const hair = after.layers.filter(({ name }) => name === 'Hair' || name.startsWith('Braid '))
       for (const shade of ['#6a4f8d', '#d1a737']) {
         const original = shade === '#6a4f8d' ? '#895039' : '#6a4f8d'
@@ -134,13 +134,33 @@ test('four modular facings share bone names, outfit slots and stable locomotion 
         assert.ok(bounds(engine.store.render(after, index)))
       }
       if (['down', 'up'].includes(facing)) {
-        assert.deepEqual(after.clips.map(({ tag }) => tag), ['idle', 'walk'])
+        assert.deepEqual(after.clips.map(({ tag }) => tag), ['idle', 'walk', 'run', 'jump', 'attack', 'hurt', 'ko'])
         for (const [start, foot] of [[4, 'near-foot'], [8, 'far-foot']]) {
           const stance = after.frames.slice(start, start + 4).map((frame) => frame.ikTargets[foot])
           assert.ok(stance.every((point) => point[1] === 27 && point[0] === stance[0][0]))
         }
         const face = after.layers.find(({ name }) => name === 'Face')
         assert.equal(Boolean(bounds(engine.store.pixels(after, face.pixels))), facing === 'down')
+      }
+      const sword = after.layers.find(({ name }) => name === 'Sword')
+      const expectedEvents = { run: ['step_near', 'step_far'], jump: ['takeoff', 'land'], attack: ['impact'], hurt: ['hurt'], ko: ['down'] }
+      for (const [tag, events] of Object.entries(expectedEvents)) {
+        const clip = after.clips.find((clip) => clip.tag === tag)
+        assert.equal(clip.loop, tag === 'run')
+        const frames = after.frames.filter((frame) => frame.tag === tag)
+        assert.deepEqual(frames.flatMap(({ event }) => event ? [event] : []), events)
+        for (const [index, frame] of frames.entries()) {
+          const joints = solveSkeleton(after.skeleton, frame)
+          for (const [bone, target] of Object.entries(frame.ikTargets)) {
+            const joint = joints.get(bone)
+            const [x, y] = Array.isArray(target) ? target : skeletonToWorld({ joint: joints.get(target.boneId), pivot: [0, 0] }, ...target.offset)
+            assert.ok(Math.hypot(x - joint.x, y - joint.y) < 1e-6, `${facing} ${tag} ${index} ${bone}`)
+          }
+          assert.equal(frame.overrides[sword.id]?.opacity === 0, tag !== 'attack')
+          const box = bounds(engine.store.render(after, after.frames.indexOf(frame)))
+          assert.ok(box && box.x >= 1 && box.y >= 1 && box.x + box.w <= after.width - 1 && box.y + box.h <= after.height - 1,
+            `${facing} ${tag} ${index} crosses its cell margin`)
+        }
       }
     }
   } finally {

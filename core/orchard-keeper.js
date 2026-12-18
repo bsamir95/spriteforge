@@ -44,6 +44,11 @@ export function keyOrchardSecondary(asset) {
       frame.bonePose['braid-tip'] = { degrees: motion(0.9, 15) }
       frame.bonePose['coat-root'] = { degrees: motion(0.15, 8) }
       frame.bonePose['coat-hem'] = { degrees: motion(0.75, 13) }
+      if (tag === 'ko') {
+        const lean = frame.bonePose.torso.degrees
+        frame.bonePose['coat-root'].degrees = -lean * 0.55
+        frame.bonePose['coat-hem'].degrees = -lean * 0.15
+      }
     }
   }
 }

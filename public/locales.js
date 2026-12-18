@@ -15,6 +15,7 @@ export const translations = {
   "scarf": ["Şərf", "Шарф"],
   "backpack": ["Çanta", "Рюкзак"],
   "prop": ["Əl əşyası", "Предмет в руке"],
+  "weapon": ["Silah", "Оружие"],
   "Map hair colors": ["Saç rənglərini dəyiş", "Заменить цвета волос"],
   "Replace painted cels in this slot": ["Bu hissədə çəkilmiş kadrları əvəz et", "Заменить нарисованные кадры в этой области"],
   "Uses the source artwork with this character’s existing rig and clip timings.": ["Mənbə rəsmini bu personajın mövcud skeleti və animasiya vaxtları ilə istifadə edir.", "Использует исходный рисунок с существующим скелетом и временем клипов персонажа."],

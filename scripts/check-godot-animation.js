@@ -56,13 +56,14 @@ file_logging/enable_file_logging=false
     copyFileSync(new URL('./fixtures/verify-tool-animation.gd', import.meta.url), join(dir, 'verify.gd'))
     runGodot(dir, 'import.log', ['--import'])
     assert.ok(readdirSync(join(dir, '.godot', 'imported')).some((name) => /^atlas\.png-.*\.ctex$/.test(name)))
-    const report = runGodot(dir, 'playback.log', ['--fixed-fps', '60', '--quit-after', '1200', '--script', 'res://verify.gd'])
+    const report = runGodot(dir, 'playback.log', ['--fixed-fps', '60', '--quit-after', '1800', '--script', 'res://verify.gd'])
     if (metadata.clips.some(({ tag }) => tag === 'water')) {
       assert.match(report, /Four boundaries matched the rendered pixels\./)
       assert.match(report, /Carry handoff and both loops passed\./)
       assert.match(report, /Tilling, plant and harvest markers passed\./)
     }
     if (study.motion === 'modular-study') assert.match(report, /Modular idle and walk loops passed\./)
+    if (study.motion === 'modular-study') assert.match(report, /Run, jump, attack, hurt and KO passed\./)
     console.log(study.motion + ' ' + study.character + ' ' + facing + '\n' + report.trim())
   }
 } finally {

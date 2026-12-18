@@ -24,6 +24,8 @@ func verify() -> void:
     root.add_child(sprite)
     if not clips.has("water"):
         await verify_idle_walk(sprite, clips)
+        if clips.has("attack"):
+            await verify_actions(sprite, clips)
         sprite.queue_free()
         quit(1 if failures else 0)
         return
@@ -72,6 +74,8 @@ func verify() -> void:
     await verify_carry(sprite, clips)
     if clips.has("idle"):
         await verify_idle_walk(sprite, clips)
+    if clips.has("attack"):
+        await verify_actions(sprite, clips)
     sprite.queue_free()
     quit(1 if failures else 0)
 
@@ -93,6 +97,43 @@ func verify_idle_walk(sprite: AnimatedSprite2D, clips: Dictionary) -> void:
         require(loops.count == 1 and sprite.is_playing(), tag + " did not loop")
     sprite.animation_looped.disconnect(repeat)
     print("Modular idle and walk loops passed.")
+
+func verify_actions(sprite: AnimatedSprite2D, clips: Dictionary) -> void:
+    var expected := {"run": ["step_near", "step_far"], "jump": ["takeoff", "land"], "attack": ["impact"], "hurt": ["hurt"], "ko": ["down"]}
+    for tag: String in expected:
+        var clip: Dictionary = clips[tag]
+        var name := StringName(clip.name)
+        var loop := tag == "run"
+        require(sprite.sprite_frames.get_animation_loop(name) == loop, tag + " has the wrong loop mode")
+        var counters := {"loops": 0, "finished": 0}
+        var markers: Array = []
+        var first: String = clip.frames[0].get("event", "")
+        if not first.is_empty():
+            markers.append(first)
+        var visit := func():
+            if sprite.animation == name and sprite.frame > 0:
+                var marker: String = clip.frames[sprite.frame].get("event", "")
+                if not marker.is_empty():
+                    markers.append(marker)
+        var repeat := func(): counters.loops += 1
+        var finish := func(): counters.finished += 1
+        sprite.stop()
+        sprite.frame_changed.connect(visit)
+        sprite.animation_looped.connect(repeat)
+        sprite.animation_finished.connect(finish)
+        sprite.play(name)
+        var total := 0.0
+        for f in clip.frames:
+            total += float(f.ms) / 1000.0
+        await create_timer(total + 0.08).timeout
+        sprite.frame_changed.disconnect(visit)
+        sprite.animation_looped.disconnect(repeat)
+        sprite.animation_finished.disconnect(finish)
+        require(markers == expected[tag], tag + " emitted the wrong markers")
+        require(counters.loops == int(loop) and counters.finished == int(not loop), tag + " playback mode changed")
+        if not loop:
+            require(not sprite.is_playing() and sprite.frame == clip.frames.size() - 1, tag + " did not hold its final pose")
+    print("Run, jump, attack, hurt and KO passed.")
 
 func verify_carry(sprite: AnimatedSprite2D, clips: Dictionary) -> void:
     var ready := pixels(sprite, clips["carry-idle"], 0)

@@ -13,6 +13,7 @@ const slots = {
   scarf: ['Scarf', 'Scarf tail'],
   backpack: ['Backpack'],
   prop: ['Hand prop'],
+  weapon: ['Sword'],
 }
 
 function slotLayer(character, name) {

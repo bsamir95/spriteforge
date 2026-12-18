@@ -550,7 +550,7 @@ export async function panelAction(key, v, el) {
       }
       return dialog('Swap appearance', 'shirt',
         opts('sourceAssetId', 'Appearance source', sources.map((other) => [other.id, other.name])) +
-        opts('slot', 'Appearance slot', ['hair', 'outfit', 'headwear', 'footwear', 'trousers', 'scarf', 'backpack', 'prop']) +
+        opts('slot', 'Appearance slot', ['hair', 'outfit', 'headwear', 'footwear', 'trousers', 'scarf', 'backpack', 'prop', 'weapon']) +
         tick('replaceCels', 'Replace painted cels in this slot', false) +
         info('Uses the source artwork with this character’s existing rig and clip timings.'),
         'Apply', (f) => apply('character.swap_attachment', f))

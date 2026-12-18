@@ -2,6 +2,7 @@ import { resize } from './raster.js'
 import { createProfileHumanoid, humanoidFrame } from './humanoid-rig.js'
 import { keyOrchardSecondary } from './orchard-keeper.js'
 import { handProps } from './traveler-skeleton.js'
+import { appendHumanoidActions, swordArt } from './humanoid-actions.js'
 
 export function axialLimbs(back) {
   return ['Far', 'Near'].map((side) => {
@@ -94,9 +95,11 @@ export function buildAxialSkeleton(project, store, options, art, draw) {
   const rows = handProps[options.handProp]
   if (rows) stamp('Hand prop', 13, 21, rows)
   else part('Hand prop')
+  bind('Sword', 'near-hand', 16, 22)
+  stamp('Sword', 13, 20, swordArt)
   for (const { name, image } of drawing.parts) rest.set(name, image)
   const legs = ['Far thigh', 'Far shin', 'Far boot', 'Near thigh', 'Near shin', 'Near boot']
-  const arms = (side) => [`${side} upper sleeve`, `${side} forearm`, ...(side === 'Near' ? ['Hand prop'] : []), `${side} glove`]
+  const arms = (side) => [`${side} upper sleeve`, `${side} forearm`, ...(side === 'Near' ? ['Hand prop', 'Sword'] : []), `${side} glove`]
   const head = ['Hood', 'Feather', 'Face', 'Hair', 'Eyes', 'Braid upper', 'Braid end']
   const drawOrder = back
     ? [...legs, ...arms('Far'), ...arms('Near'), 'Coat back', 'Coat hem', 'Tunic', 'Backpack', 'Scarf tail', 'Scarf', ...head]
@@ -133,6 +136,7 @@ export function buildAxialSkeleton(project, store, options, art, draw) {
     ...[0, -0.35, -0.55, -0.2].map((body, index) => pose('idle', index, body, [320, 210, 260, 210][index])),
     ...[0, 0.35, 0, -0.45, 0, 0.35, 0, -0.45].map((body, index) => pose('walk', index, body, 95)),
   ]
+  appendHumanoidActions(asset, scale, direction, limbs, true)
   keyOrchardSecondary(asset)
   return asset
 }
