@@ -2,6 +2,7 @@ import { asset, id, label, register, result, rgb, tools, update, z } from './reg
 import { check, color, hex, map } from './raster.js'
 import { editable, findAsset, findLayer } from './store.js'
 import { bodyProfiles, retargetBody } from './body-profile.js'
+import { keyModularSecondary, secondaryDefaults } from './secondary-motion.js'
 
 // Each appearance slot is a group of independent raster layers. The skeleton,
 // drawing order and clip timeline belong to the character receiving the art.
@@ -16,6 +17,20 @@ const slots = {
   prop: ['Hand prop'],
   weapon: ['Sword'],
 }
+
+register(
+  'character.secondary_motion',
+  'Recalculate editable hair, coat and scarf motion keys from the modular character’s clip poses and timings. Set each strength as a percentage.',
+  { ...asset, hair: z.int().min(0).max(150).default(secondaryDefaults.hair), coat: z.int().min(0).max(150).default(secondaryDefaults.coat),
+    scarf: z.int().min(0).max(150).default(secondaryDefaults.scarf) },
+  { assetId: 'character', hair: 120, coat: 80, scarf: 100 },
+  ({ p }, { assetId, hair, coat, scarf }) => {
+    const target = findAsset(p, assetId)
+    editable(target)
+    check(target.generator?.motion === 'modular-study' && target.skeleton, 'Choose a modular character with a skeleton')
+    return update(target, keyModularSecondary(target, { hair, coat, scarf }))
+  },
+)
 
 register(
   'character.retarget_body',

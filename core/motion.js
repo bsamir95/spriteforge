@@ -67,8 +67,9 @@ register(
     check(o.bodyShape === undefined || o.motion === 'modular-study', 'Body profiles require the modular character study')
     o.name ??= o.character === 'orchard-keeper' ? 'Orchard Keeper' : 'Forest traveler'
     if (o.revision === 2) {
-      const character = buildTraveler(p, store, o)
-      return result(o.bodyShape ? retargetBody(character, store, o.bodyShape) : character)
+      const { bodyShape, ...settings } = o
+      const character = buildTraveler(p, store, settings)
+      return result(bodyShape ? retargetBody(character, store, bodyShape) : character)
     }
     check(
       o.facing === 'right' && ['idle', 'walk', 'still'].includes(o.motion),

@@ -1,6 +1,6 @@
 import { resize } from './raster.js'
 import { createProfileHumanoid, humanoidFrame } from './humanoid-rig.js'
-import { keyOrchardSecondary } from './orchard-keeper.js'
+import { keyModularSecondary } from './secondary-motion.js'
 import { handProps } from './traveler-skeleton.js'
 import { appendHumanoidActions, swordArt } from './humanoid-actions.js'
 
@@ -137,6 +137,6 @@ export function buildAxialSkeleton(project, store, options, art, draw) {
     ...[0, 0.35, 0, -0.45, 0, 0.35, 0, -0.45].map((body, index) => pose('walk', index, body, 95)),
   ]
   appendHumanoidActions(asset, scale, direction, limbs, true)
-  keyOrchardSecondary(asset)
+  keyModularSecondary(asset)
   return asset
 }

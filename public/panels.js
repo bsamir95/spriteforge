@@ -894,6 +894,15 @@ export async function panelAction(key, v, el) {
         opts('shape', 'Body proportions', ['compact', 'slender'], 'compact') +
         info('Retargets the current standard character and its appearance to a new editable body. The master stays available.'),
         'Create variant', (f) => apply('character.retarget_body', f, true))
+    case 'secondaryMotion': {
+      const settings = a.secondaryMotion || { hair: 100, coat: 100, scarf: 100 }
+      return dialog('Secondary motion', 'wind',
+        info('Recalculates hair, coat and scarf keys using the existing body poses and clip timing.') +
+        num('hair', 'Hair motion %', settings.hair, 0, 150) +
+        num('coat', 'Coat motion %', settings.coat, 0, 150) +
+        num('scarf', 'Scarf motion %', settings.scarf, 0, 150),
+        'Apply', (f) => apply('character.secondary_motion', f))
+    }
     case 'normalize':
       return apply('style.normalize')
     case 'adjust':

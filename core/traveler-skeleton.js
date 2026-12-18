@@ -5,6 +5,7 @@ import { drawOrchardKeeper, keyOrchardSecondary, orchardSecondary } from './orch
 import { basketGripOffset, basketArt, carryClips, carryFeet, carryIdle, carryReady, pickup, putdown } from './farm-carry.js'
 import { seedArt, beetArt, hoeArt, plotClips } from './farm-plot.js'
 import { appendHumanoidActions, swordArt } from './humanoid-actions.js'
+import { keyModularSecondary } from './secondary-motion.js'
 
 const walkFeet = [[19, 27], [18, 27], [17, 27], [16, 27], [15, 27], [15, 25], [17, 24], [18, 25]]
 const walkHands = [[10, 21], [10, 22], [12, 23], [15, 23], [18, 22], [17, 22], [15, 23], [12, 22]]
@@ -237,6 +238,7 @@ export function buildTravelerSkeleton(project, store, options, art, draw, canUpr
     ))
   }
   if (modular) appendHumanoidActions(asset, scale, direction, profileLimbs)
-  if (orchard || modular) keyOrchardSecondary(asset)
+  if (modular) keyModularSecondary(asset)
+  else if (orchard) keyOrchardSecondary(asset)
   return asset
 }
