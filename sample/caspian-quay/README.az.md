@@ -50,3 +50,6 @@ Bu ayrıca **gündüz, 384×256 px, 1×** redaktə nümunəsidir. Əvvəlki demo
 - `SPRITEFORGE_SCENE_RUNTIME_ONLY=1 node scripts/check-scene-godot.js output/caspian-market/caspian-market-godot.zip`
 
 Scene Editor planı və Godot TileMapLayer redaktə oluna bilir. Atlasın `extendEdges` seçimi yalnız bu nümunə üçün aktivdir; köhnə xəritələrin kənarları dəyişmir. Köşkün və qayığın təsviri Style Family generatorunun yeni üslubları kimi təqdim olunmur.
+
+**Gediş düzəlişi:** Körpünün girişində daş bənd kəsilib və taxta səth üstündə yalnız bir tam 32×32 xana açıqdır. Su xanaları hələ bağlıdır. Standart kvadratın yerinə həmin səhnə üçün 24×32 px liman işçisi əlavə edilib: 2 Idle, 4 Walk kadrı, sabit ayaq nöqtəsi. Sınaq personajının bir görünüşü var; ayrıca dörd istiqamətli set deyil. Su və qayıq statik qalır.
+`node scripts/check-caspian-market-walk.js` ixrac edilmiş Godot səhnəsində meydandan körpüyə keçidi, kənar toqquşmasını və meydançaya qayıtmağı yoxlayır.

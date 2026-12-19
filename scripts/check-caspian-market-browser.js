@@ -30,6 +30,10 @@ try{
   await b('Open saved scene').click()
   const before=(await (await opened).json()).result
   assert.equal(before.scene.props.length,25)
+  assert.ok(before.scene.player?.assetId)
+  assert.doesNotMatch(await d.getByLabel('Scene player',{exact:true}).locator('option:checked').innerText(),/Test avatar/)
+  assert.ok(!before.scene.blocked.some(([x,y])=>x===9&&y===3))
+  assert.ok(before.scene.blocked.some(([x,y])=>x===10&&y===3))
   await d.getByLabel('Scene tool',{exact:true}).selectOption('move')
   const placed=d.getByLabel('Placed prop',{exact:true})
   const name=(await placed.locator('option').allTextContents()).find(o=>o.startsWith('Moored Workboat #'))

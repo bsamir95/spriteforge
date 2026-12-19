@@ -69,11 +69,12 @@ const imported=run(terrainCheck,'tileset.import',{data:terrain.data})
 assert.equal(imported.tileset.recipe.extend,true)
 assert.deepEqual(imported.map.cells,preview.map.cells)
 assert.equal(imported.map.sha256.png,preview.map.sha256.png)
-const blocked=grid.flatMap((row,y)=>[...row].flatMap((v,x)=>v==='0'?[[x,y]]:[]))
+const pierCell=[9,3]
+const blocked=grid.flatMap((row,y)=>[...row].flatMap((v,x)=>v==='0'&&(x!==pierCell[0]||y!==pierCell[1])?[[x,y]]:[]))
 const places=[
   ['ripples',336,144],['ripples-low',338,255],
   ['shore-top',281,126],['shore-bottom',281,253],
-  ['dock',302,128],['mooring',336,150],['skiff',348,155],
+  ['dock',305,139],['mooring',333,159],['skiff',348,166],
   ['entry-paving',108,125],['market-stone',213,175],
   ['office',106,105,55,12],['crates',164,109,24,10],['lantern',65,107,6,6],
   ['planter',205,116,36,13],['lantern',231,118,6,6],
@@ -82,7 +83,19 @@ const places=[
   ['shade-house',85,223,48,9],['gear',117,231,20,8],['crates',54,232,20,9],
   ['lantern',137,224,6,6],['planter',42,152,36,13],
 ]
-const scene={mapId,spawn:[4,5],blocked,props:places.map(([slug,x,y,width,height])=>({
+const [dockSlug,dockX,dockY]=places.find(([slug])=>slug==='dock')
+const dockRaster=await raster(dockSlug)
+for(let y=pierCell[1]*32;y<(pierCell[1]+1)*32;y++)for(let x=pierCell[0]*32;x<(pierCell[0]+1)*32;x++){
+  const px=x-(dockX-dockRaster.w/2),py=y-(dockY-dockRaster.h)
+  assert.equal(dockRaster.data[(py*dockRaster.w+px)*4+3],255,'Walkable deck exposes a water pixel')
+}
+const sheet=go('image.import',{name:'Dockhand source poses',category:'Market characters',
+  png:(await bytes('dockhand-sheet')).toString('base64'),provenance:'Author-drawn Caspian Fish Market character',license:'MIT'})
+const {assetId:actorId}=go('spritesheet.slice',{assetId:sheet.assetId,width:24,height:32})
+go('asset.update',{assetId:actorId,patch:{name:'Quay dockhand',anchor:[.5,29/32],pivot:[.5,29/32],license:'MIT'}})
+for(let i=0;i<6;i++)go('timeline.frame',{assetId:actorId,action:'update',index:i,tag:i<2?'Idle':'Walk',duration:[470,210,102,105,103,108][i]})
+for(const tag of ['Idle','Walk'])go('timeline.clip',{assetId:actorId,tag,direction:'down',loop:true})
+const scene={mapId,spawn:[5,4],player:{assetId:actorId},blocked,props:places.map(([slug,x,y,width,height])=>({
   assetId:ids[slug],x,y,...(width?{collision:{width,height}}:{})
 }))}
 const {data}=go('scene.stage.preview',{scene})
@@ -95,6 +108,8 @@ assert.equal(JSON.parse(Buffer.from(files['tileset.json'])).recipe.extend,true)
 assert.equal(manifest.terrainMode,'tilemap')
 assert.equal(manifest.props.length,places.length)
 assert.deepEqual(manifest.blocked,blocked)
+assert.equal(manifest.player.clips.idle.length,2)
+assert.equal(manifest.player.clips.walk.length,4)
 for(const [i,prop] of manifest.props.entries())
   assert.equal(Buffer.from(files[prop.image]).toString('base64'),go('export.asset',{assetId:scene.props[i].assetId}).data)
 await writeFile(join(path,'caspian-market-godot.zip'),godot)

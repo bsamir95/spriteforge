@@ -40,6 +40,8 @@ def quay_edge(height,offset):
     s=Sprite(29,height)
     for y in range(height):
         gy=y+offset
+        if 94<=gy<=133:
+            continue  # The deck takes over here; do not draw a wall through its entrance.
         end=24+int(gy%42 in (14,15,16,17))+int(gy%31 in (10,11))
         s.line('w1',(20,y),(28,y))
         s.line('w2',(20,y),(end+1,y))
@@ -56,19 +58,48 @@ def quay_edge(height,offset):
     return s
 
 def dock():
-    s=Sprite(68,45)
-    # Horizontal working pier: bottom side darker, far stiles share the same perspective.
-    s.poly('t0',(3,28),(57,28),(66,34),(63,40),(12,40),(3,35))
-    s.poly('ink',(0,16),(9,9),(58,9),(66,16),(66,32),(0,32))
-    s.poly('b0',(1,25),(65,25),(65,31),(1,31))
-    s.poly('b2',(1,17),(10,10),(58,10),(64,16),(64,24),(1,24))
-    for x in range(6,62,7):
-        s.line('b1',(x,23),(min(63,x+5),12))
-        s.dot('b3',x+1,21)
-    s.line('b3',(2,24),(63,24))
-    for x,y in [(11,7),(51,7),(60,21),(41,23)]:
-        s.rect('b0',x,y,x+3,y+11);s.line('b1',(x,y),(x,y+10));s.rect('s2',x,y-1,x+3,y+1)
-        if y>15:s.line('w3',(x-4,y+12),(x+5,y+12))
+    s=Sprite(72,49)
+    # Solid-looking deck completely covers the one passable 32×32 cell.
+    s.poly('t0',(2,35),(60,35),(70,40),(66,47),(15,47),(4,42))
+    s.poly('ink',(0,10),(8,5),(62,5),(69,10),(69,42),(1,42))
+    s.poly('b0',(1,36),(68,36),(68,41),(1,41))
+    s.poly('b2',(1,11),(9,6),(61,6),(67,11),(67,37),(1,37))
+    for x in range(8,66,7):
+        s.line('b1',(x,36),(min(67,x+3),8))
+        for y in (11,32):
+            s.dot('b3',x-1,y);s.dot('b0',x+1,y+1)
+    s.line('b3',(2,37),(66,37))
+    s.line('b1',(3,38),(66,38))
+    for x,y in [(12,7),(54,7),(60,31),(43,34)]:
+        s.rect('b0',x,y,x+3,y+9);s.line('b1',(x,y),(x,y+7));s.rect('s2',x,y-1,x+3,y+1)
+        if y>15:s.line('w3',(x-4,y+11),(x+5,y+11))
+    # Closed far side and lit bollards: the player can tell where the safe deck ends.
+    s.line('ink',(64,12),(64,33),w=2);s.line('b3',(63,13),(63,31))
+    return s
+
+def dockhand(phase):
+    s=Sprite(24,32)
+    s.ellipse('p1',3,25,21,28)
+    step=[0,0,2,1,-2,-1][phase]
+    bob=phase in (1,3,5)
+    y=int(bob)
+    for x,offset in [(8,step),(15,-step)]:
+        s.poly('ink',(x-2,20),(x+2,20),(x+2+(offset//2),25),(x+2+(offset//2),27-abs(offset)//2),(x-3+(offset//2),27-abs(offset)//2))
+        s.line('s0',(x-1,22),(x-1+(offset//2),25))
+    s.poly('t0',(7,13+y),(16,13+y),(19,18+y),(17,23+y),(6,23+y),(4,18+y))
+    s.poly('t1',(7,14+y),(15,14+y),(17,17+y),(15,21+y),(8,22+y),(6,18+y))
+    s.line('t2',(8,15+y),(7,18+y),(8,19+y))
+    s.line('b0',(8,22+y),(15,22+y))
+    s.rect('s1',10,21+y,12,22+y)
+    s.rect('s2',4,17+y-((step>0)*1),6,20+y-((step>0)*1))
+    s.rect('s1',17,17+y-((step<0)*1),19,20+y-((step<0)*1))
+    s.poly('s0',(8,7+y),(15,7+y),(16,10+y),(14,14+y),(9,14+y),(7,11+y))
+    s.poly('s2',(8,8+y),(14,8+y),(15,10+y),(13,13+y),(9,12+y))
+    s.dot('ink',13,10+y);s.line('s3',(9,9+y),(11,9+y))
+    s.poly('ink',(6,6+y),(8,3+y),(14,3+y),(17,6+y),(17,8+y),(6,8+y))
+    s.poly('t2',(7,6+y),(9,4+y),(13,4+y),(16,6+y))
+    s.line('t1',(7,7+y),(17,7+y))
+    s.dot('r2',15,14+y)
     return s
 
 def working_skiff():
@@ -185,5 +216,8 @@ def main():
     }
     for name,s in sprites.items():s.png('day',f/(name+'.png'))
     for i in range(7):limestone(i).png('day',f/f'paver-{i}.png')
+    hand=Sprite(24*6,32)
+    for i in range(6):hand.im.paste(dockhand(i).im,(24*i,0))
+    hand.png('day',f/'dockhand-sheet.png')
 
 if __name__=='__main__': main()
