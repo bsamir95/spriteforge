@@ -7,7 +7,7 @@ import { readPackage, decodeReusableZip, reusableData } from './reusable-asset-i
 import { tilesetGodotProjectFiles } from './tileset-godot-project.js'
 import { tilesetTiledFiles } from './tileset-tiled.js'
 import { decodeAuthoredPng, readAuthoredAtlas } from './authored-tileset.js'
-import { baseTileAtlas } from './base-tile-atlas.js'
+import { baseTileAtlas, repairBaseTile } from './base-tile-atlas.js'
 
 export const pilotGrid = Object.freeze([
   '11111111000000000000',
@@ -94,11 +94,13 @@ const authoredSchema = z.strictObject({
   png: z.string().min(4).max(699_052),
   assignments: z.array(z.strictObject({ mask: int(0,255), tileId: int(0,55) })).max(47).optional(),
   backgroundTileId: int(0,55).optional(),
+  variants: z.array(z.strictObject({ mask: int(0,255), tileId: int(0,55) })).max(7).optional(),
 })
 const basePng = z.string().min(4).max(87_384)
+const baseOptions = { repairEdges: z.boolean().optional(), variants: z.boolean().optional() }
 const baseTilesSchema = z.union([
-  z.strictObject({ foregroundPng: basePng, backgroundPng: basePng }),
-  z.strictObject({ foregroundAssetId: id, backgroundAssetId: id }),
+  z.strictObject({ foregroundPng: basePng, backgroundPng: basePng, ...baseOptions }),
+  z.strictObject({ foregroundAssetId: id, backgroundAssetId: id, ...baseOptions }),
 ])
 const fields = {
   system: systemSchema.optional(), edgeStyle: styleSchema.optional(),
@@ -114,7 +116,8 @@ function source(ctx, o) {
   check([explicit, !!o.assetId, !!o.recipe, !!o.authored, !!o.baseTiles].filter(Boolean).length <= 1,
     'Choose a pair of base tiles, PNG atlas, stored map, standalone recipe, or generator settings')
   if (o.authored || o.baseTiles) {
-    let { png: data, assignments, backgroundTileId } = o.authored ?? {}
+    let { png: data, assignments, backgroundTileId, variants } = o.authored ?? {}
+    let baseTileRepair
     if (o.baseTiles) {
       const input = o.baseTiles
       const resolve = (key, label) => {
@@ -123,11 +126,24 @@ function source(ctx, o) {
         check(asset.width === tileSize && asset.height === tileSize, label + ' must be 32×32')
         return ctx.store.render(asset)
       }
-      data = png(baseTileAtlas(resolve('foreground', 'Foreground tile'), resolve('background', 'Background tile')))
+      const labels = { foreground: 'Foreground tile', background: 'Background tile' }
+      const bases = { foreground: resolve('foreground', labels.foreground), background: resolve('background', labels.background) }
+      if (input.repairEdges) {
+        baseTileRepair = {}
+        for (const key of ['foreground', 'background']) {
+          const before = bases[key]
+          const { image, changedPixels } = repairBaseTile(before, labels[key])
+          baseTileRepair[key] = { beforePng: png(before).toString('base64'), afterPng: png(image).toString('base64'), changedPixels }
+          bases[key] = image
+        }
+      }
+      const generated = baseTileAtlas(bases.foreground, bases.background, input)
+      data = png(generated.atlas)
+      variants = generated.alternatives
     }
-    const authored = readAuthoredAtlas(data, assignments, backgroundTileId)
+    const authored = readAuthoredAtlas(data, assignments, backgroundTileId, variants)
     if (o.baseTiles) check(authored.validation.status === 'Passed', 'Generated Blob47 seams failed validation')
-    return { image: authored.image, authored, grid: o.grid ?? stonePilotGrid,
+    return { image: authored.image, authored, baseTileRepair, grid: o.grid ?? stonePilotGrid,
       recipe: recipeSchema.parse({ version: 1, rendererRevision: 4, tileSize, foreground: 'stone', background: 'grass',
         system: 'blob47', edgeStyle: 'rounded', seed: 0, extend: false, preset: 'project', profile: profile(ctx.p.style, true) }) }
   }
@@ -149,7 +165,7 @@ function source(ctx, o) {
       const layer = asset.layers.find(l => l.id === info.authoredSourceLayer)
       check(layer && info.authored, 'Stored source atlas is missing')
       const authored = readAuthoredAtlas(png(ctx.store.pixels(asset, layer.pixels)),
-        info.authored.assignments, info.authored.backgroundTileId)
+        info.authored.assignments, info.authored.backgroundTileId, info.authored.variants)
       return { image: authored.image, authored, grid, recipe, storedMap: map, originalInfo: info, storedAtlas }
     }
     return { image: storedAtlas, grid, recipe, storedMap: map, originalInfo: info }
@@ -269,10 +285,21 @@ function inspect(input) {
     }
     transitionIds.set(baseId, ids)
   }
+  if (authored?.variants.length) {
+    info.authored = { variants: authored.variants }
+    for (const [index, { mask, tile }] of authored.alternativeTiles.entries()) {
+      const id = backgroundTileId + 1 + index, col = id % columns, row = Math.floor(id / columns)
+      entries.push({ id, col, row, mask, material: recipe.foreground })
+      blit(atlas, tile, col * tileSize, row * tileSize)
+      const baseId = lookup[mask]
+      if (!transitionIds.has(baseId)) transitionIds.set(baseId, [baseId])
+      transitionIds.get(baseId).push(id)
+    }
+  }
   const width = grid[0].length, height = grid.length
   const cells = grid.flatMap((row,y) => [...row].map((v,x) => {
     const baseId = lookup[maskAt(grid,x,y,recipe.extend)]
-    if (v === '1' && baseId !== lookup[255]) {
+    if (v === '1' && (baseId !== lookup[255] || authored?.variants.length)) {
       const ids = transitionIds.get(baseId)
       return ids ? ids[terrainSurfaceChoice(x,y,recipe.seed,ids.length)] : baseId
     }
@@ -308,6 +335,7 @@ function inspect(input) {
   const sourceBytes = authored ? png(authored.source) : null
   const authoredMeta = authored ? { image: 'source-atlas.png', assignments: authored.assignments,
     backgroundTileId: authored.backgroundTileId,
+    ...(authored.variants.length ? { variants: authored.variants } : {}),
     sha256: { png: digest(sourceBytes), rgba: rgba(authored.source) } } : null
   if (authoredMeta) info.authored = authoredMeta
   const tileset = { schemaVersion: 1, tileSize, system: recipe.system, columns, rows, ...(recipe.rendererRevision >= 3 ? { backgroundTileId } : { waterTileId: backgroundTileId }),
@@ -354,12 +382,13 @@ function save(ctx, pilot, name) {
   return { assetId: map.id, atlasId: a.id, ...publicResult(pilot) }
 }
 
-register('tileset.preview', 'Preview a 32px terrain without changing the project. For a new Blob47 atlas from two seamless opaque 32px tiles, pass baseTiles with foregroundAssetId/backgroundAssetId or foregroundPng/backgroundPng.',
+register('tileset.preview', 'Preview a 32px terrain without changing the project. For a new Blob47 atlas from two seamless opaque 32px tiles, pass baseTiles with foregroundAssetId/backgroundAssetId or foregroundPng/backgroundPng. Opt into repairEdges or variants to preview safe edge repair or additional visuals.',
   fields, example, (ctx,o) => {
     const p = inspect(source(ctx,o))
     assertMatchingMap(ctx,p,o)
     return { ...publicResult(p), data: p.mapBytes.toString('base64'), atlasData: p.atlasBytes.toString('base64'),
       ...(p.sourceBytes ? { sourceAtlasData: p.sourceBytes.toString('base64') } : {}),
+      ...(p.baseTileRepair ? { baseTileRepair: p.baseTileRepair } : {}),
       fileName: 'preview.png', mimeType: 'image/png' }
   }, 'read')
 register('tileset.export', 'Export a validated terrain atlas, stable tile IDs, cell map, and complete Godot project.',
@@ -406,7 +435,7 @@ register('tileset.import', 'Import a SpriteForge terrain package after verifying
       'Terrain package does not include its authored atlas and role assignments')
     const input = { recipe, grid, image: region(full,0,0,full.w,h) }
     if (isAuthored) {
-      input.authored = readAuthoredAtlas(files['source-atlas.png'], tilesetMeta.authored.assignments, tilesetMeta.authored.backgroundTileId)
+      input.authored = readAuthoredAtlas(files['source-atlas.png'], tilesetMeta.authored.assignments, tilesetMeta.authored.backgroundTileId, tilesetMeta.authored.variants)
       input.image = input.authored.image
     }
     const p = inspect(input)

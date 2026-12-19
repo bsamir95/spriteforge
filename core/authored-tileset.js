@@ -52,7 +52,7 @@ function mismatch(a, sideIndex, b) {
   return -1
 }
 
-export function readAuthoredAtlas(data, assignments = [], backgroundTileId = 48) {
+export function readAuthoredAtlas(data, assignments = [], backgroundTileId = 48, variants = []) {
   sourceIndex(backgroundTileId)
   check(Array.isArray(assignments) && assignments.length <= blob.masks.length, 'Too many authored assignments')
   const changed = new Map()
@@ -66,6 +66,14 @@ export function readAuthoredAtlas(data, assignments = [], backgroundTileId = 48)
   const resolved = blob.masks.map((mask, i) => ({ mask, tileId: changed.get(mask) ?? i }))
   const used = new Set([backgroundTileId, ...resolved.map(({ tileId }) => tileId)])
   check(used.size === blob.masks.length + 1, 'Duplicate authored source tile or background conflicts with an assignment')
+  check(Array.isArray(variants) && variants.length <= 7, 'Too many authored variation slots')
+  const variantList = variants.map(entry => {
+    check(entry && Object.keys(entry).length === 2 && maskSet.has(entry.mask), 'Invalid authored variation mask')
+    const tileId = sourceIndex(entry.tileId)
+    check(!used.has(tileId), 'Variation source tile conflicts with a role or another variation')
+    used.add(tileId)
+    return { mask: entry.mask, tileId }
+  }).sort((a, b) => a.mask - b.mask || a.tileId - b.tileId)
   const { source, sourceBytes } = decodeAuthoredPng(data)
   const tiles = new Map()
   const palette = new Set()
@@ -97,13 +105,29 @@ export function readAuthoredAtlas(data, assignments = [], backgroundTileId = 48)
     const offset = mismatch(background, k, background)
     if (offset >= 0) repeat.push({ sourceTile: backgroundTileId, side: sides[k], neighbor: backgroundTileId, offset })
   }
+  const variantErrors = []
+  let variantPairs = 0
+  const alternativeTiles = variantList.map(({ mask, tileId }) => {
+    const canonical = resolved.find(role => role.mask === mask)
+    const tile = tiles.get(tileId), baseTile = tiles.get(canonical.tileId)
+    for (const [sideIndex, side] of sides.entries()) {
+      variantPairs++
+      const coords = positions[sideIndex]
+      for (let offset = 0; offset < tileSize; offset++) {
+        if (pixel(tile, ...coords(offset)) === pixel(baseTile, ...coords(offset))) continue
+        variantErrors.push({ sourceTile: tileId, side, neighbor: canonical.tileId, offset })
+        break
+      }
+    }
+    return { mask, tileId, tile }
+  })
   const legacy = validateTiles(image, { ...blob, tileSize })
   const validation = {
     ...legacy,
-    status: legacy.errors.length ? 'Failed' : legacy.seams || shore.length || repeat.length ? 'Warning' : 'Passed',
-    pairsChecked: legacy.pairsChecked + shorePairsChecked + 2,
-    seams: legacy.seams + shore.length + repeat.length,
-    examples: [...legacy.examples, ...shore, ...repeat].slice(0, 8),
+    status: legacy.errors.length ? 'Failed' : legacy.seams || shore.length || repeat.length || variantErrors.length ? 'Warning' : 'Passed',
+    pairsChecked: legacy.pairsChecked + shorePairsChecked + 2 + variantPairs,
+    seams: legacy.seams + shore.length + repeat.length + variantErrors.length,
+    examples: [...legacy.examples, ...shore, ...repeat, ...variantErrors].slice(0, 8),
     foregroundSeams: legacy.seams,
     backgroundSeams: shore.length,
     repeatSeams: repeat.length,
@@ -111,5 +135,5 @@ export function readAuthoredAtlas(data, assignments = [], backgroundTileId = 48)
     repeatExamples: repeat,
     palette: [...palette].sort((a, b) => a - b).map((rgb) => '#' + rgb.toString(16).padStart(6, '0')),
   }
-  return { image, background, source, sourceBytes, assignments: resolved, backgroundTileId, validation }
+  return { image, background, source, sourceBytes, assignments: resolved, backgroundTileId, variants: variantList, alternativeTiles, validation }
 }

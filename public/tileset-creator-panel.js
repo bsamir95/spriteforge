@@ -29,7 +29,11 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     '<p class="muted">' + label('Choose two opaque 32 × 32 PNGs. In each tile, left and right edges must match exactly, and top and bottom edges must match exactly. Spriteforge creates 47 Blob transitions; you can then edit their roles.') + '</p>' +
     '<label class="control">' + label('Foreground tile PNG') + '<input name="baseForeground" type="file" accept=".png,image/png"></label>' +
     '<label class="control">' + label('Background tile PNG') + '<input name="baseBackground" type="file" accept=".png,image/png"></label>' +
+    '<label class="toggle"><input type="checkbox" name="repairBaseEdges">' + label('Repair mismatched outer edges') + '</label>' +
+    '<p class="muted">' + label('Only the outermost pixels change. Review both versions before saving or downloading.') + '</p>' +
+    '<label class="toggle"><input type="checkbox" name="generateVariants">' + label('Add alternate tile artwork') + '</label>' +
     button('baseTiles', 'Generate 47-tile atlas') + '</details>' +
+    '<details id="base-tile-repair" hidden><summary>' + label('Review edge repair') + '</summary><div></div></details>' +
     '<details id="authored-atlas-panel"><summary>' + label('Import own atlas PNG') + '</summary>' +
     '<p class="muted">' + label('Use a 256 × 224 PNG with 8 × 7 cells of 32 px. Slots 0–46 are Blob 47 masks; slot 48 is the default background.') + '</p>' +
     '<label class="control">' + label('Open atlas PNG') + '<input name="authoredPng" type="file" accept=".png,image/png"></label>' +
@@ -77,7 +81,8 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       const stoneSetting = stone() && /^(terrainSystem|terrainEdge|terrainSurface)$/.test(el.name)
       const locked = linkedSetting || stoneSetting
       const noBaseTiles = el.dataset.terrain === 'baseTiles' && (!form.elements.baseForeground.files[0] || !form.elements.baseBackground.files[0])
-      const noAuthoredSelection = el.dataset.terrain === 'authoredRole' && (selectedSlot === undefined || !authoredData?.assignments?.length)
+      const noAuthoredSelection = el.dataset.terrain === 'authoredRole' &&
+        (selectedSlot === undefined || !authoredData?.assignments?.length || isAlternate(selectedSlot))
       el.disabled = busy || locked || noAuthoredSelection || noBaseTiles || (['save', 'export'].includes(el.dataset.terrain) && !fresh) || (el.dataset.terrain === 'undo' && !undo.length) || (el.dataset.terrain === 'blank' && !draft?.length)
     }
     const detach = $('[data-terrain=detach]')
@@ -238,6 +243,8 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     const neighbors = bits.filter((_, i) => mask & (1 << i)).join(' + ') || t('Isolated')
     return t('Mask {mask}: {neighbors}', { mask, neighbors })
   }
+  const isAlternate = slot => !!authoredData?.variants?.some(variant => variant.tileId === slot)
+  const alternateSource = contract => contract.variants?.length ? { variants: contract.variants } : {}
   function authoritativeAuthored(result) {
     const contract = result.tileset?.authored
     if (!contract) return
@@ -253,6 +260,8 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     sheet.style.backgroundImage = 'url("data:image/png;base64,' + authoredData.png + '")'
     const bySlot = new Map((authoredData.assignments ?? []).map(({ mask, tileId }) => [tileId, maskLabel(mask)]))
     if (authoredData.backgroundTileId !== undefined) bySlot.set(authoredData.backgroundTileId, t('Background'))
+    for (const { mask, tileId } of authoredData.variants ?? [])
+      bySlot.set(tileId, t('Alternate for {role}', { role: maskLabel(mask) }))
     sheet.innerHTML = Array.from({ length: 56 }, (_, slot) => {
       const description = t('Slot {slot}: {role}', { slot, role: bySlot.get(slot) ?? t('Unused') })
       return '<button type="button" data-authored-cell="' + slot + '" aria-pressed="' + (slot === selectedSlot) +
@@ -265,15 +274,17 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
         '<option value="' + mask + '">' + esc(maskLabel(mask)) + '</option>').join('')
     if ([...role.options].some(option => option.value === current)) role.value = current
     $('#authored-atlas-selection').textContent = selectedSlot === undefined ? t('Select a source cell.') :
-      t('Slot {slot}: {role}', { slot: selectedSlot, role: bySlot.get(selectedSlot) ?? t('Unused') })
+      (t('Slot {slot}: {role}', { slot: selectedSlot, role: bySlot.get(selectedSlot) ?? t('Unused') }) +
+        (isAlternate(selectedSlot) ? ' ' + t('Alternate slots are reserved and cannot be assigned a normal role.') : ''))
   }
   function clearAuthored() {
     authored = authoredData = selectedSlot = undefined
+    showBaseTileRepair()
     form.elements.authoredPng.value = ''
     drawAuthored()
   }
   function assignRole() {
-    if (!authoredData?.png || selectedSlot === undefined) return
+    if (!authoredData?.png || selectedSlot === undefined || isAlternate(selectedSlot)) return
     const role = form.elements.authoredRole.value
     const assignments = authoredData.assignments.map(x => ({ mask: x.mask, tileId: x.tileId }))
     let backgroundTileId = authoredData.backgroundTileId
@@ -285,11 +296,37 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     if (occupied) occupied.tileId = previous
     if (backgroundTileId === selectedSlot || role === 'background') backgroundTileId = role === 'background' ? selectedSlot : previous
     if (target) target.tileId = selectedSlot
-    authored = { png: authoredData.png, assignments, backgroundTileId }
+    authored = { png: authoredData.png, assignments, backgroundTileId, ...alternateSource(authoredData) }
     authoredData = { ...authoredData, ...authored }
     source = undefined
     drawAuthored()
     void preview()
+  }
+  function showBaseTileRepair(repair) {
+    const panel = $('#base-tile-repair')
+    const content = panel.querySelector('div')
+    content.replaceChildren()
+    panel.hidden = !repair
+    if (!repair) return
+    panel.open = true
+    for (const [part, name] of [['foreground', 'Foreground'], ['background', 'Background']]) {
+      const data = repair[part]
+      if (!data) continue
+      const section = document.createElement('section')
+      const title = document.createElement('h3')
+      title.textContent = t('{material}: {count} changed pixels', { material: t(name), count: data.changedPixels })
+      const comparison = document.createElement('div')
+      comparison.className = 'row base-repair-preview'
+      for (const [key, text] of [['beforePng', 'Before repair'], ['afterPng', 'After repair']]) {
+        const figure = document.createElement('figure')
+        const caption = document.createElement('figcaption')
+        caption.textContent = t(text)
+        figure.append(image(data[key], text), caption)
+        comparison.append(figure)
+      }
+      section.append(title, comparison)
+      content.append(section)
+    }
   }
   function request(baseTiles) {
     const { terrainSystem, terrainSeed, terrainEdge, terrainPreset, terrainSurface } = form.elements
@@ -319,7 +356,8 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
         if (!contract || !result.sourceAtlasData) throw Error(t('Generated atlas is missing editable source data.'))
         source = undefined
         selectedSlot = undefined
-        authored = { png: result.sourceAtlasData, assignments: contract.assignments, backgroundTileId: contract.backgroundTileId }
+        authored = { png: result.sourceAtlasData, assignments: contract.assignments, backgroundTileId: contract.backgroundTileId, ...alternateSource(contract) }
+        showBaseTileRepair(result.baseTileRepair)
         args = { authored, grid: result.map.grid }
         $('#base-tiles-panel').open = false
       }
@@ -330,6 +368,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       paintGrid()
       if (!result.validation.errors?.length && result.validation.seams === 0 && version === s.version) accepted = { args, version }
       status(accepted ? 'Preview ready.' : 'Check the terrain before downloading.')
+      if (baseTiles && result.baseTileRepair) $('#base-tile-repair').scrollIntoView({ block: 'nearest' })
     } catch (e) {
       status('')
       error(e)
@@ -356,7 +395,9 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       if (!form.isConnected || !projectCurrent()) return
       // The upload is only a construction step; subsequent previews and exports use its editable atlas.
       busy = false
-      await preview({ foregroundPng, backgroundPng })
+      const repairEdges = form.elements.repairBaseEdges.checked
+      const variants = form.elements.generateVariants.checked
+      await preview({ foregroundPng, backgroundPng, ...(repairEdges ? { repairEdges: true } : {}), ...(variants ? { variants: true } : {}) })
     } catch (e) { error(e) }
     finally { busy = false; if (form.isConnected) controls() }
   }
@@ -462,7 +503,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
   map.addEventListener('pointercancel', finishStroke)
   map.addEventListener('lostpointercapture', finishStroke)
   form.addEventListener('input', event => {
-    if (['baseForeground', 'baseBackground'].includes(event.target.name)) { controls(); return }
+    if (['baseForeground', 'baseBackground', 'repairBaseEdges', 'generateVariants'].includes(event.target.name)) { controls(); return }
     if (['terrainImport', 'authoredPng', 'authoredRole'].includes(event.target.name) || event.target === brush) return
     if (event.target === rows) {
       undo.length = 0

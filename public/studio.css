@@ -1563,3 +1563,6 @@ body.focus {
 #authored-atlas-cells { width: min(100%, 384px); aspect-ratio: 8 / 7; display: grid; grid-template: repeat(7, 1fr) / repeat(8, 1fr); background-size: 100% 100%; image-rendering: pixelated; margin: 8px 0; }
 #authored-atlas-cells button { min-width: 0; min-height: 0; padding: 0; background: #191c2340; border: 1px solid #fff6; border-radius: 0; color: white; text-shadow: 1px 1px 2px black; }
 #authored-atlas-cells button[aria-pressed='true'] { border: 2px solid #f8ce49; background: #ffd01940; }
+.base-repair-preview { flex-wrap: wrap; gap: 12px; }
+.base-repair-preview figure { margin: 0; }
+.base-repair-preview img { display: block; width: 96px; height: 96px; image-rendering: pixelated; }

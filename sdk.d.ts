@@ -151,8 +151,8 @@ export interface TilesetRecipe {
 }
 export type TilesetRequest = { grid?: string[]; expectedVersion?: number } & (
   | { assetId: string }
-  | { authored: { png: string; assignments?: { mask: number; tileId: number }[]; backgroundTileId?: number } }
-  | { baseTiles: { foregroundPng: string; backgroundPng: string } | { foregroundAssetId: string; backgroundAssetId: string } }
+  | { authored: { png: string; assignments?: { mask: number; tileId: number }[]; backgroundTileId?: number; variants?: { mask: number; tileId: number }[] } }
+  | { baseTiles: ({ foregroundPng: string; backgroundPng: string } | { foregroundAssetId: string; backgroundAssetId: string }) & { repairEdges?: boolean; variants?: boolean } }
   | { recipe: TilesetRecipe }
   | { system?: TerrainLayout; edgeStyle?: 'rounded' | 'classic'; seed?: number; preset?: 'shore' | 'project'; surface?: 'natural' | 'original'; materialPair?: 'grass-water' | 'grass-stone' }
 )
@@ -176,6 +176,7 @@ export interface TilesetResult {
       image: 'source-atlas.png'
       assignments: { mask: number; tileId: number }[]
       backgroundTileId: number
+      variants?: { mask: number; tileId: number }[]
       sha256: { png: string; rgba: string }
     }
     recipe: TilesetRecipe
@@ -198,6 +199,7 @@ export interface TilesetResult {
   data?: string
   atlasData?: string
   sourceAtlasData?: string
+  baseTileRepair?: Record<'foreground' | 'background', { beforePng: string; afterPng: string; changedPixels: number }>
   fileName?: string
   mimeType?: string
 }

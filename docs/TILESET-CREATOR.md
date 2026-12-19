@@ -72,9 +72,9 @@ Make the independent Rust Clay + Moss Grass sample using `node scripts/fixtures/
 
 ## Generate Blob47 from two base tiles
 
-Open **Build atlas from two PNG tiles** inside Tileset Creator. Upload one foreground tile (e.g. brick) and one background tile (e.g. earth). Each must be an opaque 32×32 PNG and must repeat exactly: north must match south and east must match west. The two images may differ from each other at the edges. Use at most 64 colors across both, and honor the active palette if the project has it locked. The generator reports an incompatible side and pixel instead of silently repairing or recoloring it.
+Open **Build atlas from two PNG tiles** inside Tileset Creator. Upload one foreground tile (e.g. brick) and one background tile (e.g. earth). Each must be an opaque 32×32 PNG and must repeat exactly: north must match south and east must match west. The two images may differ from each other at the edges. Use at most 64 colors across both, and honor the active palette if the project has it locked. The generator reports an incompatible side and pixel instead of silently repairing or recoloring it by default.
 
-Select **Generate 47-tile atlas**. SpriteForge applies the 47 different outer-edge and corner masks to the original pixels, adds the background slot and opens the result as an editable authored atlas. The existing map grid stays in place. Paint and erase on the map, assign alternative source slots if available, then save or export the PNG, manifests, and runnable Godot project. A saved atlas is a snapshot: later edits to the two input assets do not change it. The initial generator does not invent additional artwork, irregular trim or alternative versions of the same mask.
+Select **Generate 47-tile atlas**. SpriteForge applies the 47 different outer-edge and corner masks to the original pixels, adds the background slot and opens the result as an editable authored atlas. The existing map grid stays in place. Paint and erase on the map, assign alternative source slots if available, then save or export the PNG, manifests, and runnable Godot project. A saved atlas is a snapshot: later edits to the two input assets do not change it. The generator composites the supplied artwork; it does not draw new materials.
 
 With MCP, use existing assets in the current project:
 
@@ -88,3 +88,10 @@ With MCP, use existing assets in the current project:
 ```
 
 Pass the object to `tileset.preview`, `tileset.save` or `tileset.export`. The base images can be created with `asset.create` and drawn with existing canvas tools. For standalone PNG input, use `baseTiles: { foregroundPng, backgroundPng }`, where both values are raw base64. The UI, REST, SDK, CLI and MCP use the same generator. Reproduce the MCP-to-Godot proof with `node scripts/fixtures/base-tiles/check-mcp.js output/base-tiles` followed by `node scripts/check-tileset-godot.js output/base-tiles/brick-and-earth.zip`.
+
+### Optional repair and variants
+
+- **Preview edge repair** copies the north edge onto the south and the west edge onto the east, resolving all four corners to the north-west pixel. It shows before/after and the count of pixels changed per input. It changes at most 63 border pixels per tile, never touches interior pixels or the original asset, and cannot repair inconsistent shapes or transparency. It is off by default.
+- **Generate visual variants** adds one alternate for each of the four straight edges and up to two distinct interior alternatives. It keeps every canonical tile ID and RGB color. Adjacent cells still have identical joining pixels, and position picks a repeatable variant. Featureless interior art may yield no distinct alternatives. Corners do not get variants. The result retains the sparse source-variant assignments through save, reopen, painting and ZIP import/export.
+
+Pass `repairEdges: true` and/or `variants: true` inside `baseTiles` in MCP. Review the returned `baseTileRepair` before saving with the same options. To keep generated variations while assigning roles, pass `tileset.authored.variants` in the `authored` request along with the source and role assignments; do not reuse an alternate slot as a canonical slot.

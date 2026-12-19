@@ -1,5 +1,14 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Repair mismatched outer edges": ["Uyğun gəlməyən xarici kənarları düzəlt", "Исправить несовпадающие внешние края"],
+  "Only the outermost pixels change. Review both versions before saving or downloading.": ["Yalnız ən kənardakı piksellər dəyişir. Saxlamadan və ya endirmədən əvvəl hər iki versiyaya baxın.", "Меняются только крайние пиксели. Просмотрите обе версии перед сохранением или скачиванием."],
+  "Add alternate tile artwork": ["Alternativ tayl rəsmləri əlavə et", "Добавить варианты рисунка тайлов"],
+  "Review edge repair": ["Kənar düzəlişinə bax", "Проверить исправление краёв"],
+  "{material}: {count} changed pixels": ["{material}: {count} piksel dəyişdi", "{material}: изменено пикселей — {count}"],
+  "Before repair": ["Düzəlişdən əvvəl", "До исправления"],
+  "After repair": ["Düzəlişdən sonra", "После исправления"],
+  "Alternate for {role}": ["{role} üçün alternativ", "Вариант для роли {role}"],
+  "Alternate slots are reserved and cannot be assigned a normal role.": ["Alternativ xanalar ayrılıb və onlara adi rol vermək olmaz.", "Ячейки вариантов зарезервированы; им нельзя назначить обычную роль."],
   "Build atlas from two PNG tiles": ["İki PNG tayldan atlas yarat", "Создать атлас из двух PNG-тайлов"],
   "Choose two opaque 32 × 32 PNGs. In each tile, left and right edges must match exactly, and top and bottom edges must match exactly. Spriteforge creates 47 Blob transitions; you can then edit their roles.": ["İki 32 × 32 ölçülü, şəffaflığı olmayan PNG seçin. Hər taylın sol və sağ kənarları, eləcə də üst və alt kənarları tam eyni olmalıdır. Spriteforge 47 Blob keçidi yaradır; sonra rolları dəyişə bilərsiniz.", "Выберите два непрозрачных PNG 32 × 32. Левый и правый края каждого тайла должны полностью совпадать, как и верхний и нижний. Spriteforge создаст 47 Blob-переходов; затем можно изменить их роли."],
   "Foreground tile PNG": ["Ön material taylının PNG-si", "PNG тайла переднего плана"],

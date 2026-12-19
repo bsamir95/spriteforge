@@ -4,10 +4,29 @@ import { layout, roundedDistance } from './terrain.js'
 const size = 32
 const last = size - 1
 const blob = layout('blob47')
+const straightMasks = [55, 110, 155, 205]
+const offset = (x, y) => (y * size + x) * 4
 
-// Preserve the source pixels. Both materials sample at the same local
-// coordinates, so contour masks can switch materials without introducing
-// colors. Exact opposing borders are required; no pixels are auto-repaired.
+export function repairBaseTile(tile, label) {
+  check(tile.w === size && tile.h === size, label + ' must be 32×32')
+  for (let i = 3; i < tile.data.length; i += 4)
+    check(tile.data[i] === 255, label + ' must be fully opaque')
+  const data = Buffer.from(tile.data)
+  let changedPixels = 0
+  // Anchor the north and west borders. All four corners are one equivalence
+  // class led by north-west. Only the bottom row and right column can change.
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    if (x !== last && y !== last) continue
+    const dst = offset(x, y), src = offset(x % last, y % last)
+    const pixel = tile.data.readUInt32BE(src)
+    if (pixel !== data.readUInt32BE(dst)) {
+      data.writeUInt32BE(pixel, dst)
+      changedPixels++
+    }
+  }
+  return { image: { ...tile, data }, changedPixels }
+}
+
 function validate(tile, label, palette) {
   check(tile.w === size && tile.h === size, label + ' must be 32×32')
   for (let i = 0; i < tile.data.length; i += 4) {
@@ -15,28 +34,58 @@ function validate(tile, label, palette) {
     palette.add(tile.data.readUIntBE(i, 3))
     check(palette.size <= 64, 'Both base tiles combined must use at most 64 colors')
   }
-  const at = (x, y) => tile.data.readUInt32BE((y * size + x) * 4)
+  const at = (x, y) => tile.data.readUInt32BE(offset(x,y))
   for (let i = 0; i < size; i++) {
     check(at(i, 0) === at(i, last), label + ': north/south edges differ at pixel ' + (i + 1))
     check(at(0, i) === at(last, i), label + ': west/east edges differ at pixel ' + (i + 1))
   }
 }
 
-export function baseTileAtlas(foreground, background) {
+function composite(mask, foreground, background, variant = 0) {
+  const result = bitmap(size,size)
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const edge = [y, last - x, last - y, x]
+    const taper = Math.min(1, Math.min(...edge) / 5)
+    let distance = roundedDistance(mask, edge, size, 'blob47')
+    if (variant && mask !== 255) distance += taper * (1.8 * Math.sin(x * .53 + y * .47 + mask * .3))
+    const tile = distance >= 0 ? foreground : background
+    const dst = offset(x,y)
+    let src = dst
+    if (variant && mask === 255 && taper === 1) {
+      // Two sparse patches redistribute nearby existing colors instead of
+      // tinting the interior or stretching the whole texture across a join.
+      const cx = variant === 1 ? 10 : 22, cy = variant === 1 ? 12 : 19
+      const dx = x - cx, dy = y - cy
+      if (dx * dx + dy * dy < 47 && (x * 13 + y * 17) % 7 < 3) src = offset(x + (variant === 1 ? 1 : -1), y)
+    }
+    tile.data.copy(result.data,dst,src,src+4)
+  }
+  return result
+}
+
+export function baseTileAtlas(foreground, background, { variants = false } = {}) {
   const palette = new Set()
   validate(foreground, 'Foreground tile', palette)
   validate(background, 'Background tile', palette)
   check(!foreground.data.equals(background.data), 'Foreground and background tiles must differ')
   const atlas = bitmap(blob.columns * size, 7 * size)
+  const add = (id, tile) => blit(atlas, tile, id % blob.columns * size, Math.floor(id / blob.columns) * size)
+  const alternatives = []
   for (const [id, mask] of blob.masks.entries()) {
-    const col = (id % blob.columns) * size
-    const row = Math.floor(id / blob.columns) * size
-    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
-      const edge = [y, last - x, last - y, x]
-      const tile = roundedDistance(mask, edge, size, 'blob47') >= 0 ? foreground : background
-      const pixel = (y * size + x) * 4
-      tile.data.copy(atlas.data, ((row + y) * atlas.w + col + x) * 4, pixel, pixel + 4)
+    const tile = composite(mask, foreground, background)
+    add(id,tile)
+    if (variants && (mask === 255 || straightMasks.includes(mask))) {
+      const seen = [tile]
+      for (let variant = 1; variant <= (mask === 255 ? 2 : 1); variant++) {
+        const alt = composite(mask,foreground,background,variant)
+        if (seen.some(other => alt.data.equals(other.data))) continue
+        seen.push(alt)
+        const tileId = 49 + alternatives.length
+        add(tileId,alt)
+        alternatives.push({ mask, tileId })
+      }
     }
   }
-  return blit(atlas, background, 0, size * 6)
+  add(48,background)
+  return { atlas, alternatives }
 }

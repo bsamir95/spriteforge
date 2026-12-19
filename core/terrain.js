@@ -240,12 +240,21 @@ export function renderMap(grid, atlas, info, style, target, cells, variants = te
     h = grid.length * s
   check(w <= 2048 && h <= 2048, 'Map exceeds 2048px per side')
   let result = target ?? bitmap(w, h)
+  const authoredStart = Math.ceil(info.masks.length / columns) * columns
+  const authoredChoices = new Map()
+  for (const [index,{ mask }] of (info.authored?.variants ?? []).entries()) {
+    const baseId = lookup[mask]
+    if (!authoredChoices.has(baseId)) authoredChoices.set(baseId,[baseId])
+    authoredChoices.get(baseId).push(authoredStart + 1 + index)
+  }
   const blank = info.rendererRevision === 4
-    ? region(atlas, 0, Math.ceil(info.masks.length / columns) * s, s, s)
+    ? region(atlas, 0, authoredStart / columns * s, s, s)
     : variants?.water[0] ?? terrainBackgroundTile(info, info.renderProfile ?? style)
   function paint(x, y) {
     const grass = grid[y][x] === '1'
-    const i = lookup[maskAt(grid, x, y, info.extend)]
+    let i = lookup[maskAt(grid, x, y, info.extend)]
+    const choice = grass && authoredChoices.get(i)
+    if (choice) i = choice[terrainSurfaceChoice(x, y, info.seed, choice.length)]
     let src = grass ? atlas : blank
     if (variants) {
       if (!grass) src = variants.water[terrainSurfaceChoice(x, y, info.seed, variants.water.length)]

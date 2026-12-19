@@ -66,3 +66,73 @@ test('base tile input rejects mismatched joins, alpha, dimensions, and conflicts
   assert.equal(after.version,before.version)
   assert.deepEqual(after.result,before.result)
 })
+
+test('opt-in repair previews only bottom and right changes, leaves original assets intact, and does not permit bad alpha', async t => {
+  const app = studio({ database: ':memory:' })
+  t.after(() => app.close())
+  const call = async (tool,args) => (await app.call(tool,args)).result
+  const { foreground, background } = brickPair()
+  set(foreground,7,31,[28,40,55,255])
+  set(foreground,31,11,[84,89,99,255])
+  set(foreground,31,31,[78,223,155,255])
+  const original = b64(foreground)
+  const fg = (await call('image.import',{name:'Uneven edge',png:original})).assetId
+  const bg = (await call('image.import',{name:'Repeat ground',png:b64(background)})).assetId
+  const input = { foregroundAssetId:fg, backgroundAssetId:bg }
+  const before = await call('workspace.inspect')
+  await assert.rejects(app.call('tileset.preview',{baseTiles:input}),/edges differ/)
+  const { baseTileRepair, validation } = await call('tileset.preview',{baseTiles:{...input,repairEdges:true}})
+  assert.deepEqual(await call('workspace.inspect'),before)
+  assert.equal(validation.seams,0)
+  assert.equal(baseTileRepair.foreground.changedPixels,3)
+  assert.equal(baseTileRepair.background.changedPixels,0)
+  assert.deepEqual(decode(bytes(baseTileRepair.foreground.beforePng)), foreground)
+  const repaired = decode(bytes(baseTileRepair.foreground.afterPng))
+  for (let y=0;y<32;y++) for (let x=0;x<32;x++) {
+    assert.equal(repaired.data.readUInt32BE(4*(y*32+x)),foreground.data.readUInt32BE(4*((y%31)*32+(x%31))))
+  }
+  const raw = await call('canvas.read_region',{assetId:fg,x:0,y:0,width:32,height:32})
+  assert.deepEqual(bytes(raw.rgba),foreground.data)
+  set(foreground,31,11,[0,0,0,0])
+  await assert.rejects(app.call('tileset.preview',{baseTiles:{foregroundPng:b64(foreground),backgroundPng:b64(background),repairEdges:true}}),/opaque/)
+})
+
+test('optional custom variants preserve canonical pixels, all joins, paint stability and saved ZIP metadata', async t => {
+  const app = studio({ database: ':memory:' })
+  t.after(() => app.close())
+  const call = async (tool,args) => (await app.call(tool,args)).result
+  const { baseTiles } = brickPair()
+  const wide = Array.from({length:12},(_,y)=> y>=3 && y<=8 ? '001111111111111111111100' : '0'.repeat(24))
+  const plain = await call('tileset.preview',{baseTiles,grid:wide})
+  const styled = await call('tileset.preview',{baseTiles:{...baseTiles,variants:true},grid:wide})
+  assert.equal(styled.validation.seams,0)
+  assert.equal(styled.tileset.authored.variants.length,6)
+  assert.equal(styled.validation.pairsChecked,plain.validation.pairsChecked+24)
+  assert.deepEqual(styled.tileset.lookup,plain.tileset.lookup)
+  assert.deepEqual(styled.map.grid,plain.map.grid)
+  const atlas = decode(bytes(styled.sourceAtlasData))
+  const sourceAtlas = decode(bytes(plain.sourceAtlasData))
+  const extract = (r,id) => region(r,id%8*32,Math.floor(id/8)*32,32,32)
+  for (let id=0;id<47;id++) assert.deepEqual(extract(atlas,id),extract(sourceAtlas,id))
+  const options = styled.tileset.transitionVariants
+  assert.equal(Object.keys(options).length,5)
+  assert.equal(options[styled.tileset.lookup[255]].length,3)
+  const active = styled.map.cells.filter((_,i)=>styled.map.cells[i]!==plain.map.cells[i])
+  assert.ok(new Set(active).size>=3)
+  assert.notEqual(styled.map.sha256.rgba,plain.map.sha256.rgba)
+  const authored = { png: styled.sourceAtlasData, variants: styled.tileset.authored.variants }
+  assert.deepEqual(await call('tileset.preview',{authored,grid:wide}),styled)
+  const saved = await call('tileset.save',{authored,grid:wide})
+  const pack = await call('tileset.export',{assetId:saved.assetId})
+  const result = await call('tileset.import',{data:pack.data})
+  assert.deepEqual(await call('tileset.preview',{assetId:result.assetId}),styled)
+  await call('tilemap.paint',{assetId:saved.assetId,terrain:1,points:[[0,0]]})
+  const painted = await call('tileset.preview',{assetId:saved.assetId})
+  assert.equal(painted.map.grid[0][0],'1')
+  for(let y=0;y<12;y++) for(let x=0;x<24;x++)
+    if(x>1 || y>1) assert.equal(painted.map.cells[y*24+x],styled.map.cells[y*24+x])
+  const { tileId } = authored.variants[0]
+  const corrupt = decode(bytes(authored.png))
+  set(corrupt,(tileId%8)*32+7,Math.floor(tileId/8)*32,[18,32,63,255])
+  await assert.rejects(app.call('tileset.export',{authored:{...authored,png:b64(corrupt)},grid:wide}),/incompatible edges/)
+})
