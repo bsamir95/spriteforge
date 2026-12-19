@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Harbor Court | Phaser scene proof</title>
+  <style>
+    :root{color-scheme:dark;--text:#eef5ec;--muted:#afc5b8;--line:#314b40;--mint:#a7e2b8;--panel:#192d24}
+    *{box-sizing:border-box}
+    body{margin:0;background:#101d19;color:var(--text);font:15px system-ui,sans-serif}
+    main{width:min(722px,100%);margin:0 auto;padding:27px clamp(18px,5vw,58px) 24px}
+    header{margin-bottom:17px}
+    .eyebrow{font-size:12px;letter-spacing:.16em;color:var(--mint);font-weight:700;text-transform:uppercase}
+    h1{font-size:clamp(26px,5vw,43px);letter-spacing:-.055em;margin:2px 0 4px}
+    p{margin:0;color:var(--muted);line-height:1.45}
+    #stage{width:fit-content;max-width:100%;overflow:auto;border:1px solid var(--line);border-radius:6px;background:#172b21;box-shadow:0 9px 32px #0004}
+    #stage canvas{display:block;image-rendering:pixelated;outline:none}
+    .strip{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:11px 0}
+    .tag{color:var(--mint);font-size:12px;font-weight:650}
+    .notes{font-size:13px;border-top:1px solid var(--line);padding-top:12px}
+    kbd{padding:1px 5px;border:1px solid var(--line);border-radius:3px;background:var(--panel);color:var(--text);font:inherit;font-size:12px}
+    #status[data-state=error]{color:#ffd3aa}
+  </style>
+</head>
+<body>
+  <main>
+    <header><div class="eyebrow">SpriteForge scene / local Phaser runtime</div><h1>Harbor Court</h1><p>Walk the exported scene. The atlas, terrain grid and prop use the original SpriteForge package data.</p></header>
+    <div id="stage" aria-label="Playable Harbor Court scene"></div>
+    <div class="strip"><span id="status" class="tag" role="status">Loading local scene…</span><span><kbd>↑ ↓ ← →</kbd> or <kbd>W A S D</kbd> to walk</span></div>
+    <p class="notes">The tree canopy can cover the actor from behind; only the trunk blocks movement. Invisible blockers come from the scene manifest.</p>
+  </main>
+  <script src="vendor/phaser.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

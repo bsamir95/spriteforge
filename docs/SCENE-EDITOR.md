@@ -19,6 +19,10 @@ This slice supports linked 32px tilemaps up to 32×32 cells and up to 32 static 
 
 For a new user-authored terrain, choose **Build atlas from two PNG tiles** in Tileset Creator, upload two opaque seamless 32×32 textures, generate 47 roles and save the painted map. In Scene Editor choose that saved map, place props and prepare collisions as above. The same flow is available over MCP: draw with `canvas.write_region`, use `tileset.preview/save` with `baseTiles`, paint with `tilemap.paint`, then use `scene.stage.preview/save/export`. SpriteForge refuses a native export if the map bitmap has diverged from its saved grid; this avoids silently discarding paint edits that are not represented by tiles.
 
+## Run a first-use check
+
+Use the [first-use test in Azerbaijani](TERRAIN-FIRST-USE.az.md) with someone who has not seen these menus. Give them the two base PNGs and the prop from the Harbor Court fixture. Let them find the route without telling them which menu to open. The automated Chromium check confirms the controls work; it does not establish that a new person will find them.
+
 ## Reproduce Harbor Court
 
 ```sh
@@ -37,3 +41,15 @@ node scripts/check-scene-godot.js output/scene-editor/crossroads-godot.zip
 ```
 
 Pass a viewport PNG path as the second argument to the checker when a display is available. The checker drives a real CharacterBody2D through movement and blockers; a graphical run also checks the drawn order with pixel samples.
+
+## Cross-engine proof: Phaser
+
+The Harbor Court proof loads the same unmodified `map.json`, `tileset.json`, `atlas.png`, scene metadata and prop sprites in a standalone Phaser project. It does not load the flattened `terrain.png` to play the game. Phaser uses a real TilemapLayer and Arcade Physics to check spawn, movement, world bounds, blocked cells, prop footprints, and front/back draw order. The browser checker compares native terrain pixels to the exported reference. No Green Valley code or runtime CDN is involved.
+
+To regenerate and verify this specific demonstration:
+
+1. Run `node scripts/fixtures/editable-terrain-scene/check-mcp.js`.
+2. Unpack the official npm package for `phaser@4.0.0` locally; keep its `package.json`, `dist/phaser.min.js` and MIT license.
+3. Run `node scripts/check-phaser-scene-browser.js output/editable-terrain-scene/harbor-court-mcp.zip path/to/phaser/package output/phaser-scene`. Set `CHROMIUM` to the executable path if the system Chromium is not usable.
+
+The resulting ZIP includes Phaser and the assets. Extract it and run `node serve.mjs`, then open the printed loopback URL. Move with the arrow keys or WASD. No install or internet access is needed to play that ZIP. This is a tested integration example, not a new Phaser button in the SpriteForge UI or a Phaser terrain brush.
