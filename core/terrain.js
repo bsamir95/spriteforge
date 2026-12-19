@@ -168,8 +168,18 @@ export function validateTiles(image, info) {
     errors,
   }
 }
+export function terrainBackgroundTile(info, style) {
+  const { tileSize: s, seed, background } = info
+  const blank = texture(background, s, s, seed + 1, style)
+  if (style?.locked) {
+    const snap = nearest(style.palette)
+    for (let y = 0; y < s; y++) for (let x = 0; x < s; x++) set(blank, x, y, snap(get(blank, x, y)))
+  }
+  return blank
+}
+
 export function renderMap(grid, atlas, info, style, target, cells) {
-  const { tileSize: s, columns, lookup, seed, background } = info
+  const { tileSize: s, columns, lookup } = info
   check(
     grid.every((row) => row.length === grid[0].length),
     'Rows must have the same width',
@@ -178,11 +188,7 @@ export function renderMap(grid, atlas, info, style, target, cells) {
     h = grid.length * s
   check(w <= 2048 && h <= 2048, 'Map exceeds 2048px per side')
   let result = target ?? bitmap(w, h)
-  const blank = texture(background, s, s, seed + 1, style)
-  if (style?.locked) {
-    const snap = nearest(style.palette)
-    for (let y = 0; y < s; y++) for (let x = 0; x < s; x++) set(blank, x, y, snap(get(blank, x, y)))
-  }
+  const blank = terrainBackgroundTile(info, info.renderProfile ?? style)
   function paint(x, y) {
     const i = lookup[maskAt(grid, x, y, info.extend)]
     for (let v = 0; v < s; v++) {

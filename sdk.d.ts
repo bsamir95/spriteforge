@@ -130,3 +130,62 @@ export interface KitEditResult {
   committed: boolean
   assetIds?: string[]
 }
+
+export type TerrainLayout = 'blob47' | 'edge16'
+export interface TilesetRecipe {
+  version: 1
+  rendererRevision: 1
+  tileSize: 32
+  foreground: 'grass'
+  background: 'water'
+  system: TerrainLayout
+  edgeStyle: 'rounded' | 'classic'
+  seed: number
+  extend: boolean
+  preset: 'shore' | 'project'
+  profile: {
+    palette: string[]
+    locked: boolean
+    materials: { grass?: [string, string, string, string]; water?: [string, string, string, string] }
+  }
+}
+export type TilesetRequest = { grid?: string[]; expectedVersion?: number } & (
+  | { assetId: string }
+  | { recipe: TilesetRecipe }
+  | { system?: TerrainLayout; edgeStyle?: 'rounded' | 'classic'; seed?: number; preset?: 'shore' | 'project' }
+)
+export interface TilesetResult {
+  tileset: {
+    schemaVersion: 1
+    tileSize: 32
+    system: TerrainLayout
+    columns: number
+    rows: number
+    waterTileId: number
+    image: 'atlas.png'
+    tiles: { id: number; col: number; row: number; mask: number | null; material: 'grass' | 'water' }[]
+    lookup: number[]
+    directions: [number, number][]
+    palette: string[]
+    recipe: TilesetRecipe
+    sha256: { png: string; rgba: string }
+  }
+  map: {
+    schemaVersion: 1
+    width: number
+    height: number
+    tileSize: 32
+    tileset: 'tileset.json'
+    grid: string[]
+    cells: number[]
+    atlasSha256: string
+    sha256: { png: string; rgba: string }
+  }
+  validation: { status: 'Passed' | 'Warning' | 'Failed'; seams: number; unique: number; pairsChecked: number; errors: string[] }
+  assetId?: string
+  atlasId?: string
+  data?: string
+  atlasData?: string
+  fileName?: string
+  mimeType?: string
+}

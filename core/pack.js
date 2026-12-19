@@ -157,4 +157,4 @@ export function apng(inputs, scale, loop = true) {
   return Buffer.concat(chunks)
 }
 export const jsonFile = (data) => strToU8(JSON.stringify(data, null, 2))
-export const zip = (files) => Buffer.from(zipSync(files, { level: 1 }))
+export const zip = (files, options = {}) => Buffer.from(zipSync(files, { level: 1, ...options }))

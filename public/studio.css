@@ -1549,3 +1549,11 @@ body.focus {
 .kit-pictures figure { margin: 0; flex: 1 1 130px; }
 .kit-pictures img { width: min(160px, 100%); aspect-ratio: auto; image-rendering: pixelated; }
 #kit-results article { border-top: 1px solid var(--line); margin: 8px 0; padding: 8px 0; }
+
+.terrain-workbench { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px; }
+.terrain-actions { flex-wrap: wrap; margin: 12px 0; }
+#terrain-map { display: grid; grid-template-columns: repeat(var(--terrain-cols, 1), minmax(14px, 1fr)); gap: 1px; max-width: 100%; overflow-x: auto; margin: 8px 0; }
+#terrain-map button { aspect-ratio: 1; width: 100%; min-height: 0; height: auto; padding: 0; border: 1px solid #0003; border-radius: 1px; background: #37768a; }
+#terrain-map button[data-bit='1'] { background: #739955; }
+#terrain-map button:focus-visible { outline: 2px solid currentColor; outline-offset: -1px; }
+#terrain-preview img, #terrain-atlas img { display: block; max-width: 100%; height: auto; image-rendering: pixelated; }

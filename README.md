@@ -81,7 +81,7 @@ Four editable variants built from the existing templates, with different palette
 
 ## A generated environment
 
-This river clearing uses a grass-and-water tile grid with editable terrain and vegetation layers. In **Environment**, choose rounded or classic edges. Paint foreground with the left mouse button and background with the right. The brush connects fast strokes and updates nearby tiles, including inner corners. The atlas validator checks compatible neighbor pairs for 16, 47 and 256 tile layouts.
+This river clearing uses a grass-and-water tile grid with editable terrain and vegetation layers. In **Environment**, choose rounded or classic edges. Paint foreground with the left mouse button and background with the right. The brush connects fast strokes and updates nearby tiles, including inner corners. The atlas validator checks compatible neighbor pairs for 16, 47 and 256 tile layouts. Use **Environment → Tileset Creator** for the 32×32 Grass + Water pilot and [terrain atlas, Tiled and Godot workflow](docs/TILESET-CREATOR.md).
 
 ![Generated tile-based clearing with a river, trees, bushes and mushrooms](docs/images/environment-scaled.png)
 
