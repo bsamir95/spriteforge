@@ -1,6 +1,11 @@
 import { bitmap, blit, get, set, check, resize, nearest } from './raster.js'
 import { texture, random } from './content.js'
 import { naturalMaterialTile, naturalCoastPixel } from './natural-shore-art.js'
+import { mossyStoneTile, mossyPathPixel } from './mossy-path-art.js'
+
+const naturalSurface = (material, size, seed, variant, style) => material === 'stone'
+  ? mossyStoneTile(size, seed, variant, style)
+  : naturalMaterialTile(material, size, seed, variant, style)
 
 // Low nibble N,E,S,W. High nibble NE,SE,SW,NW.
 export const directions = [
@@ -83,9 +88,9 @@ function transitionPixel(distance, foreground, background, water) {
 export function tiles(config, style) {
   let { tileSize: s, foreground, background, seed, system } = config
   const info = { ...config, ...layout(system) }
-  const natural = config.rendererRevision === 2
-  const fg = natural ? naturalMaterialTile(foreground, s, seed, 0, style) : texture(foreground, s, s, seed, style),
-    bg = natural ? naturalMaterialTile(background, s, seed + 1, 0, style) : texture(background, s, s, seed + 1, style)
+  const natural = config.rendererRevision >= 2
+  const fg = natural ? naturalSurface(foreground, s, seed, 0, style) : texture(foreground, s, s, seed, style),
+    bg = natural ? naturalSurface(background, s, seed + 1, 0, style) : texture(background, s, s, seed + 1, style)
   const snap = style?.locked ? nearest(style.palette) : (c) => c
   let { columns, masks } = info,
     image = bitmap(columns * s, Math.ceil(masks.length / columns) * s)
@@ -105,7 +110,8 @@ export function tiles(config, style) {
               + 0.55 * Math.sin(x * 0.92 - y * 0.74 + (m & 15) * 0.39))
           }
           const foregroundPixel = get(fg, x, y), backgroundPixel = get(bg, x, y)
-          const pixel = natural ? naturalCoastPixel(distance, foregroundPixel, backgroundPixel, x, y, s, style)
+          const naturalEdge = config.rendererRevision === 3 ? mossyPathPixel : naturalCoastPixel
+          const pixel = natural ? naturalEdge(distance, foregroundPixel, backgroundPixel, x, y, s, style)
             : transitionPixel(distance, foregroundPixel, backgroundPixel, background === 'water')
           set(image, (i % columns) * s + x, Math.floor(i / columns) * s + y, snap(pixel))
           continue
@@ -182,8 +188,8 @@ export function validateTiles(image, info) {
 }
 export function terrainBackgroundTile(info, style) {
   const { tileSize: s, seed, background } = info
-  const blank = info.rendererRevision === 2
-    ? naturalMaterialTile(background, s, seed + 1, 0, style)
+  const blank = info.rendererRevision >= 2
+    ? naturalSurface(background, s, seed + 1, 0, style)
     : texture(background, s, s, seed + 1, style)
   if (style?.locked) {
     const snap = nearest(style.palette)
@@ -193,11 +199,11 @@ export function terrainBackgroundTile(info, style) {
 }
 
 export function terrainVariants(info, style) {
-  if (info.rendererRevision !== 2) return null
-  const { tileSize, seed } = info
+  if (!(info.rendererRevision >= 2)) return null
+  const { tileSize, seed, foreground, background } = info
   const profile = info.renderProfile ?? style
-  const grass = Array.from({ length: 5 }, (_, i) => naturalMaterialTile('grass', tileSize, seed, i + 1, profile))
-  const water = Array.from({ length: 6 }, (_, i) => naturalMaterialTile('water', tileSize, seed + 1, i, profile))
+  const grass = Array.from({ length: 5 }, (_, i) => naturalSurface(foreground, tileSize, seed, i + 1, profile))
+  const water = Array.from({ length: 6 }, (_, i) => naturalSurface(background, tileSize, seed + 1, i, profile))
   return { grass, water }
 }
 

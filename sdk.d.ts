@@ -134,10 +134,10 @@ export interface KitEditResult {
 export type TerrainLayout = 'blob47' | 'edge16'
 export interface TilesetRecipe {
   version: 1
-  rendererRevision: 1 | 2
+  rendererRevision: 1 | 2 | 3
   tileSize: 32
-  foreground: 'grass'
-  background: 'water'
+  foreground: 'grass' | 'stone'
+  background: 'water' | 'grass'
   system: TerrainLayout
   edgeStyle: 'rounded' | 'classic'
   seed: number
@@ -146,13 +146,13 @@ export interface TilesetRecipe {
   profile: {
     palette: string[]
     locked: boolean
-    materials: { grass?: [string, string, string, string]; water?: [string, string, string, string] }
+    materials: { grass?: [string, string, string, string]; water?: [string, string, string, string]; stone?: [string, string, string, string] }
   }
 }
 export type TilesetRequest = { grid?: string[]; expectedVersion?: number } & (
   | { assetId: string }
   | { recipe: TilesetRecipe }
-  | { system?: TerrainLayout; edgeStyle?: 'rounded' | 'classic'; seed?: number; preset?: 'shore' | 'project'; surface?: 'natural' | 'original' }
+  | { system?: TerrainLayout; edgeStyle?: 'rounded' | 'classic'; seed?: number; preset?: 'shore' | 'project'; surface?: 'natural' | 'original'; materialPair?: 'grass-water' | 'grass-stone' }
 )
 export interface TilesetResult {
   tileset: {
@@ -161,11 +161,12 @@ export interface TilesetResult {
     system: TerrainLayout
     columns: number
     rows: number
-    waterTileId: number
+    waterTileId?: number
+    backgroundTileId?: number
     image: 'atlas.png'
-    tiles: { id: number; col: number; row: number; mask: number | null; material: 'grass' | 'water' }[]
+    tiles: { id: number; col: number; row: number; mask: number | null; material: 'grass' | 'water' | 'stone' }[]
     lookup: number[]
-    variants?: { grass: number[]; water: number[] }
+    variants?: { grass: number[]; water?: number[]; stone?: number[] }
     directions: [number, number][]
     palette: string[]
     recipe: TilesetRecipe
@@ -182,7 +183,7 @@ export interface TilesetResult {
     atlasSha256: string
     sha256: { png: string; rgba: string }
   }
-  validation: { status: 'Passed' | 'Warning' | 'Failed'; seams: number; unique: number; pairsChecked: number; errors: string[]; variants?: { pairsChecked: number; seams: number; distinctGrass: number; distinctWater: number } }
+  validation: { status: 'Passed' | 'Warning' | 'Failed'; seams: number; unique: number; pairsChecked: number; errors: string[]; variants?: { pairsChecked: number; seams: number; distinctGrass: number; distinctWater?: number; distinctStone?: number } }
   assetId?: string
   atlasId?: string
   data?: string

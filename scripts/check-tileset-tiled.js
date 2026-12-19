@@ -22,8 +22,8 @@ assert.equal(atlasInfo.image, 'atlas.png')
 assert.equal(atlasInfo.wangsets, undefined)
 assert.deepEqual(data, map.cells.map((id) => id + 1))
 assert.deepEqual(atlasInfo.tiles.map(({ id }) => id), tileset.tiles.map(({ id }) => id))
-assert.deepEqual(atlasInfo.tiles.find(({ id }) => id === tileset.waterTileId).properties,
-  [{ name: 'material', type: 'string', value: 'water' }])
+assert.deepEqual(atlasInfo.tiles.find(({ id }) => id === (tileset.backgroundTileId ?? tileset.waterTileId)).properties,
+  [{ name: 'material', type: 'string', value: tileset.recipe.background }])
 const atlas = decode(Buffer.from(files['atlas.png']))
 const expected = decode(Buffer.from(files['preview.png']))
 const size = tiled.tilewidth

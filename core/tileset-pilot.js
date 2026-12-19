@@ -21,6 +21,22 @@ export const pilotGrid = Object.freeze([
   '00001110011110000000',
   '00000000001111100000',
 ])
+const stonePilotGrid = Object.freeze([
+  '000000000000000000000000',
+  '000000000000000110000000',
+  '000000000000001110000000',
+  '000000000000011110000000',
+  '000000110000111100000000',
+  '000011111111111110000000',
+  '111111111111111111000000',
+  '111111111111111111111111',
+  '001111110000111111111111',
+  '000001100000111110001100',
+  '000001100000011100000000',
+  '000000110000001100000000',
+  '000000110000000100000000',
+  '000000000000000000000000',
+])
 const tileSize = 32
 const systemSchema = z.enum(['edge16', 'blob47'])
 const styleSchema = z.enum(['rounded', 'classic'])
@@ -29,14 +45,16 @@ const tuple = z.tuple([hex, hex, hex, hex])
 const paletteSchema = z.array(hex).min(1).max(64)
 const profileSchema = z.strictObject({
   palette: paletteSchema, locked: z.boolean(),
-  materials: z.strictObject({ grass: tuple.optional(), water: tuple.optional() }),
+  materials: z.strictObject({ grass: tuple.optional(), water: tuple.optional(), stone: tuple.optional() }),
 })
 const recipeSchema = z.strictObject({
-  version: z.literal(1), rendererRevision: z.union([z.literal(1), z.literal(2)]), tileSize: z.literal(tileSize),
-  foreground: z.literal('grass'), background: z.literal('water'),
+  version: z.literal(1), rendererRevision: z.union([z.literal(1), z.literal(2), z.literal(3)]), tileSize: z.literal(tileSize),
+  foreground: z.enum(['grass','stone']), background: z.enum(['water','grass']),
   system: systemSchema, edgeStyle: styleSchema, seed: int(0, 2147483647), extend: z.boolean(),
   preset: z.enum(['shore', 'project']), profile: profileSchema,
-}).refine(r => r.rendererRevision !== 2 || r.edgeStyle === 'rounded', 'Natural surface requires rounded shoreline')
+}).refine(r => r.rendererRevision < 2 || r.edgeStyle === 'rounded', 'Natural surface requires rounded edges')
+  .refine(r => r.rendererRevision === 3 ? r.system === 'blob47' && r.foreground === 'stone' && r.background === 'grass'
+    : r.foreground === 'grass' && r.background === 'water', 'Mossy path requires rounded Blob47 and stone over grass')
 const shore = {
   locked: true,
   palette: ['#35582e','#477438','#639440','#79a94a','#98bf56','#b6d27c',
@@ -53,11 +71,19 @@ const naturalShore = {
     water: ['#254c61', '#2c586b', '#326474', '#487b85'],
   },
 }
-function profile(style) {
-  const { palette, locked, materials: { grass, water } = {} } = style
+const mossyShore = {
+  locked: true,
+  palette: ['#394832','#485834','#52683a','#5f7541','#6c8148','#7b8d51','#89955a','#9b9c64',
+    '#4b493e','#5e594b','#716957','#857b64','#958a73','#a79a82','#b6aa90','#c2b79c'],
+  materials: { grass: ['#485834','#5f7541','#6c8148','#7b8d51'],
+    stone: ['#514e42','#756c59','#94866d','#a99c80'] },
+}
+function profile(style, stonePath = false) {
+  const { palette, locked, materials: { grass, water, stone } = {} } = style
   return profileSchema.parse({ palette: palette.map(c => c.toLowerCase()), locked, materials: {
     ...(grass ? { grass: grass.map(c => c.toLowerCase()) } : {}),
-    ...(water ? { water: water.map(c => c.toLowerCase()) } : {}),
+    ...(water && !stonePath ? { water: water.map(c => c.toLowerCase()) } : {}),
+    ...(stone && stonePath ? { stone: stone.map(c => c.toLowerCase()) } : {}),
   } })
 }
 const gridSchema = z.array(z.string().regex(/^[01]{1,32}$/)).min(1).max(32)
@@ -67,32 +93,37 @@ const fields = {
   seed: int(0, 2147483647).optional(), preset: z.enum(['shore', 'project']).optional(),
   assetId: id.optional(), grid: gridSchema.optional(), recipe: recipeSchema.optional(),
   surface: z.enum(['original', 'natural']).optional(),
+  materialPair: z.enum(['grass-water', 'grass-stone']).optional(),
 }
 const example = { system: 'blob47', seed: 37 }
 function source(ctx, o) {
-  const explicit = o.system !== undefined || o.edgeStyle !== undefined || o.seed !== undefined || o.preset !== undefined || o.surface !== undefined
+  const explicit = o.system !== undefined || o.edgeStyle !== undefined || o.seed !== undefined || o.preset !== undefined || o.surface !== undefined || o.materialPair !== undefined
   check(!(o.recipe && (explicit || o.assetId)) && !(o.assetId && explicit), 'Choose a stored map, a standalone recipe, or generator settings')
   if (o.assetId) {
     const map = findAsset(ctx.p, o.assetId)
     check(map.grid && map.atlasId, 'Choose a linked tilemap with a Grass + Water atlas')
     const asset = findAsset(ctx.p, map.atlasId)
     const info = asset.tileset
+    const isStone = info?.foreground === 'stone' && info.background === 'grass' && info.rendererRevision === 3
     check(info && map.tileSize === tileSize && info.tileSize === tileSize &&
-      info.foreground === 'grass' && info.background === 'water' && ['edge16','blob47'].includes(info.system),
-      'Existing map must use the 32px Grass + Water 16/47 layout')
+      (isStone ? info.system === 'blob47' : info.foreground === 'grass' && info.background === 'water' &&
+        ['edge16','blob47'].includes(info.system)), 'Existing map must use a supported 32px terrain pair')
     return { image: ctx.store.render(asset), grid: gridSchema.parse(o.grid ?? map.grid),
-      recipe: recipeSchema.parse({ version: 1, rendererRevision: info.rendererRevision ?? 1, tileSize, foreground: 'grass', background: 'water',
+      recipe: recipeSchema.parse({ version: 1, rendererRevision: info.rendererRevision ?? 1, tileSize, foreground: info.foreground, background: info.background,
         preset: info.preset ?? 'project', system: info.system, seed: info.seed, extend: Boolean(info.extend),
-        edgeStyle: info.edgeStyle, profile: profile(info.renderProfile ?? ctx.p.style) }),
+        edgeStyle: info.edgeStyle, profile: profile(info.renderProfile ?? ctx.p.style, isStone) }),
       storedMap: map, originalInfo: info }
   }
-  const preset = o.preset ?? 'shore', revision = o.surface === 'natural' ? 2 : 1
+  const isStone = o.materialPair === 'grass-stone'
+  const preset = o.preset ?? 'shore', revision = isStone ? 3 : o.surface === 'natural' ? 2 : 1
+  check(!isStone || o.surface !== 'original', 'Mossy path requires Natural surface')
   const recipe = o.recipe ?? recipeSchema.parse({
-    version: 1, rendererRevision: revision, tileSize, foreground: 'grass', background: 'water',
+    version: 1, rendererRevision: revision, tileSize, foreground: isStone ? 'stone' : 'grass',
+    background: isStone ? 'grass' : 'water',
     system: o.system ?? 'blob47', seed: o.seed ?? 37, edgeStyle: o.edgeStyle ?? 'rounded',
-    extend: false, preset, profile: profile(preset === 'shore' ? (revision === 2 ? naturalShore : shore) : ctx.p.style),
+    extend: false, preset, profile: profile(preset === 'shore' ? (isStone ? mossyShore : revision === 2 ? naturalShore : shore) : ctx.p.style, isStone),
   })
-  return { image: tiles(recipe, recipe.profile).image, grid: o.grid ?? pilotGrid, recipe }
+  return { image: tiles(recipe, recipe.profile).image, grid: o.grid ?? (recipe.rendererRevision === 3 ? stonePilotGrid : pilotGrid), recipe }
 }
 const rgba = image => digest(image.data)
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
@@ -112,7 +143,7 @@ function paletteOf(image, allowed) {
 }
 function appendRows(recipe, columns) {
   // Original adds one base water tile. Natural adds six water and five interior grass alternatives.
-  return Math.ceil((recipe.rendererRevision === 2 ? 11 : 1) / columns)
+  return Math.ceil((recipe.rendererRevision >= 2 ? 11 : 1) / columns)
 }
 function edgePixels(tile, side) {
   const { w, h, data } = tile
@@ -122,7 +153,7 @@ function edgePixels(tile, side) {
     return data.readUInt32BE((y * w + x) * 4)
   })
 }
-function variantQa(entries, byId, choices, lookup, system) {
+function variantQa(entries, byId, choices, lookup, recipe) {
   const variantBorders = new Map()
   const side = (id, n) => {
     if (!variantBorders.has(id)) variantBorders.set(id, Array.from({ length: 4 }, (_, i) => edgePixels(byId.get(id), i)))
@@ -134,20 +165,23 @@ function variantQa(entries, byId, choices, lookup, system) {
     const first = side(a,s), second = side(b,(s+2)%4)
     // Edge16 never encodes diagonal endpoints. Preserve the orthogonal
     // connection at those two vertices rather than opening grass pinholes.
-    const crop = openEdge && system === 'edge16'
+    const crop = openEdge && recipe.system === 'edge16'
     if (!same(crop ? first.slice(1,-1) : first, crop ? second.slice(1,-1) : second)) seams++
   }
-  for (const ids of [choices.grass, choices.water])
+  const foreground = choices[recipe.foreground], background = choices[recipe.background]
+  for (const ids of [foreground, background])
     for (const a of ids) for (const b of ids) for (let side = 0; side < 2; side++) match(a, b, side)
-  const grass = entries.filter(e => e.material === 'grass' && e.id < choices.water[0])
+  const grass = entries.filter(e => e.material === recipe.foreground && e.id < background[0])
   for (const e of grass) for (let side = 0; side < 4; side++) {
-    if (!(e.mask & (1 << side))) for (const id of choices.water) match(e.id, id, side, true)
+    if (!(e.mask & (1 << side))) for (const id of background) match(e.id, id, side, true)
     // validateTiles already checked that each compatible adjacent grass tile
     // matches the canonical full grass in all tested configurations.
-    if (e.id === lookup[255]) for (const id of choices.grass) match(e.id, id, side)
+    if (e.id === lookup[255]) for (const id of foreground) match(e.id, id, side)
   }
-  return { pairsChecked, seams, distinctGrass: new Set(choices.grass.map(id => rgba(byId.get(id)))).size,
-    distinctWater: new Set(choices.water.map(id => rgba(byId.get(id)))).size }
+  const distinct = ids => new Set(ids.map(id => rgba(byId.get(id)))).size
+  return recipe.rendererRevision === 3
+    ? { pairsChecked, seams, distinctStone: distinct(foreground), distinctGrass: distinct(background) }
+    : { pairsChecked, seams, distinctGrass: distinct(foreground), distinctWater: distinct(background) }
 }
 function inspect(input) {
   const { image, grid, recipe } = input
@@ -159,33 +193,33 @@ function inspect(input) {
   check(!validation.errors.length, validation.errors.join('; '))
   const { columns, masks, lookup, directions } = info
   const grassRows = image.h / tileSize, rows = grassRows + appendRows(recipe, columns)
-  const waterTileId = grassRows * columns
+  const backgroundTileId = grassRows * columns
   const variants = terrainVariants(info, recipe.profile)
   const water = variants?.water ?? [terrainBackgroundTile(info, recipe.profile)]
   const grass = variants?.grass ?? []
   const atlas = blit(bitmap(image.w, rows * tileSize), image)
-  const entries = masks.map((mask, id) => ({ id, col: id % columns, row: Math.floor(id / columns), mask, material: 'grass' }))
-  const variantIds = { water: [], grass: [lookup[255]] }
+  const entries = masks.map((mask, id) => ({ id, col: id % columns, row: Math.floor(id / columns), mask, material: recipe.foreground }))
+  const variantIds = { [recipe.background]: [], [recipe.foreground]: [lookup[255]] }
   const addTiles = (images, material, offset, mask) => images.forEach((tile, i) => {
     const id = offset + i, col = id % columns, row = Math.floor(id / columns)
     blit(atlas, tile, col * tileSize, row * tileSize)
     entries.push({ id, col, row, mask, material })
     variantIds[material].push(id)
   })
-  addTiles(water, 'water', waterTileId, null)
-  addTiles(grass, 'grass', waterTileId + water.length, masks[lookup[255]])
+  addTiles(water, recipe.background, backgroundTileId, null)
+  addTiles(grass, recipe.foreground, backgroundTileId + water.length, masks[lookup[255]])
   const width = grid[0].length, height = grid.length
   const cells = grid.flatMap((row,y) => [...row].map((v,x) => {
     const baseId = lookup[maskAt(grid,x,y,recipe.extend)]
     if (v === '1' && baseId !== lookup[255]) return baseId
-    const ids = v === '1' ? variantIds.grass : variantIds.water
+    const ids = variantIds[v === '1' ? recipe.foreground : recipe.background]
     return ids[terrainSurfaceChoice(x,y,recipe.seed,ids.length)]
   }))
   const preview = renderMap(grid, image, info, recipe.profile)
   const recomposed = bitmap(preview.w, preview.h)
   const byId = new Map(entries.map(e => [e.id, region(atlas, e.col * tileSize, e.row * tileSize, tileSize, tileSize)]))
   if (variants) {
-    validation.variants = variantQa(entries, byId, variantIds, lookup, recipe.system)
+    validation.variants = variantQa(entries, byId, variantIds, lookup, recipe)
     if (validation.variants.seams) validation.errors.push('Natural variants have incompatible edges')
   }
   cells.forEach((id,i) => blit(recomposed, byId.get(id), (i%width)*tileSize, Math.floor(i/width)*tileSize))
@@ -205,7 +239,7 @@ function inspect(input) {
   if (validation.errors.length) validation.status = 'Failed'
   const atlasBytes = png(atlas), mapBytes = png(preview)
   const sha256 = { png: digest(atlasBytes), rgba: rgba(atlas) }
-  const tileset = { schemaVersion: 1, tileSize, system: recipe.system, columns, rows, waterTileId,
+  const tileset = { schemaVersion: 1, tileSize, system: recipe.system, columns, rows, ...(recipe.rendererRevision === 3 ? { backgroundTileId } : { waterTileId: backgroundTileId }),
     image: 'atlas.png', lookup, directions, tiles: entries, ...(variants ? { variants: variantIds } : {}), recipe, palette: colors.colors, sha256 }
   const map = { schemaVersion: 1, width, height, tileSize, tileset: 'tileset.json', grid, cells,
     atlasSha256: sha256.png, sha256: { png: digest(mapBytes), rgba: rgba(preview) } }
@@ -229,7 +263,7 @@ function assertMatchingMap(ctx, pilot, o) {
 function save(ctx, pilot, name) {
   permitted(pilot)
   const { p, store } = ctx
-  const nameBase = name ?? 'Grass + Water (' + pilot.recipe.system + ')'
+  const nameBase = name ?? (pilot.recipe.rendererRevision === 3 ? 'Grass + Mossy Stone' : 'Grass + Water') + ' (' + pilot.recipe.system + ')'
   const a = store.add(p, nameBase.slice(0, 88) + ' atlas', 'Terrain', [{ name: 'Tiles', image: pilot.image }], {
     source: 'Autotile', seed: pilot.recipe.seed, tileSize, tileset: pilot.info,
   })
@@ -239,7 +273,7 @@ function save(ctx, pilot, name) {
   return { assetId: map.id, atlasId: a.id, ...publicResult(pilot) }
 }
 
-register('tileset.preview', 'Preview a 32px Grass+Water pilot atlas and editable terrain grid without mutating the project.',
+register('tileset.preview', 'Preview a 32px Grass + Water or Grass + Mossy Stone atlas and terrain grid without mutating the project.',
   fields, example, (ctx,o) => {
     const p = inspect(source(ctx,o))
     assertMatchingMap(ctx,p,o)
@@ -254,7 +288,7 @@ register('tileset.export', 'Export a validated terrain atlas, stable tile IDs, c
     const bytes = zip({ 'atlas.png': p.atlasBytes, 'preview.png': p.mapBytes, 'tileset.json': jsonFile(p.tileset),
       'map.json': jsonFile(p.map), ...tilesetTiledFiles(p.tileset, p.map), ...Object.fromEntries(Object.entries(tilesetGodotProjectFiles())
         .map(([name, content]) => [name, Buffer.from(content, 'utf8')])) }, { mtime: new Date(2000, 0, 1) })
-    return { ...publicResult(p), data: bytes.toString('base64'), fileName: 'grass-water-' + p.recipe.system + '.zip',
+    return { ...publicResult(p), data: bytes.toString('base64'), fileName: (p.recipe.rendererRevision === 3 ? 'grass-mossy-stone-' : 'grass-water-') + p.recipe.system + '.zip',
       mimeType: 'application/zip' }
   }, 'read')
 const name = z.string().trim().min(1).max(96).optional()
