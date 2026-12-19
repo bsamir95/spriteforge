@@ -1,5 +1,12 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Build atlas from two PNG tiles": ["İki PNG tayldan atlas yarat", "Создать атлас из двух PNG-тайлов"],
+  "Choose two opaque 32 × 32 PNGs. In each tile, left and right edges must match exactly, and top and bottom edges must match exactly. Spriteforge creates 47 Blob transitions; you can then edit their roles.": ["İki 32 × 32 ölçülü, şəffaflığı olmayan PNG seçin. Hər taylın sol və sağ kənarları, eləcə də üst və alt kənarları tam eyni olmalıdır. Spriteforge 47 Blob keçidi yaradır; sonra rolları dəyişə bilərsiniz.", "Выберите два непрозрачных PNG 32 × 32. Левый и правый края каждого тайла должны полностью совпадать, как и верхний и нижний. Spriteforge создаст 47 Blob-переходов; затем можно изменить их роли."],
+  "Foreground tile PNG": ["Ön material taylının PNG-si", "PNG тайла переднего плана"],
+  "Background tile PNG": ["Fon taylının PNG-si", "PNG фонового тайла"],
+  "Generate 47-tile atlas": ["47 tayllıq atlas yarat", "Создать атлас из 47 тайлов"],
+  "Choose valid 32 × 32 PNG tiles.": ["Etibarlı 32 × 32 PNG taylları seçin.", "Выберите действительные PNG-тайлы 32 × 32."],
+  "Generated atlas is missing editable source data.": ["Yaradılmış atlasın redaktə edilə bilən mənbə məlumatı yoxdur.", "В созданном атласе нет редактируемых исходных данных."],
   "Locate seam mismatches in source atlas": ["Mənbə atlasında uyğunsuz keçidləri tap", "Найти несовпадающие стыки в исходном атласе"],
   "Slot {slot} → {neighbor} · {side}, edge pixel {pixel}": ["Xana {slot} → {neighbor} · {side}, kənar pikseli {pixel}", "Ячейка {slot} → {neighbor} · {side}, пиксель края {pixel}"],
   "Assigning a cell already in use swaps the two roles.": ["İstifadədə olan xana seçilərsə, iki rol yerini dəyişir.", "Если выбранная ячейка занята, две роли меняются местами."],

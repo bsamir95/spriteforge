@@ -69,3 +69,22 @@ const { result } = await app.call('tileset.preview', {
 Use the same authored payload with `tileset.save` and `tileset.export`; use `assetId` alone after saving. Authored ZIPs include `source-atlas.png`, with the imported pixels faithfully re-encoded, and the canonical `atlas.png` with the resolved assignments for Godot/Tiled. The recorded hash is of the PNG in the package; it is not a guarantee of preserving the original PNG's compression or ancillary chunks. An import verifies the source art, canonical atlas, assignments, cell IDs and preview before creating either asset. Reusable old ZIPs still import unchanged. This does not guess an arbitrary atlas layout or provide a general-purpose Tiled Wang importer.
 
 Make the independent Rust Clay + Moss Grass sample using `node scripts/fixtures/authored-atlas/make-fixture.js`. Generate the default and changed-role Godot/Tiled ZIPs using `node scripts/fixtures/authored-atlas/export-demo.js`. For the browser check, run `node scripts/check-authored-atlas-browser.js`. The fixture was authored independently of the built-in terrain renderer and has one compatible alternate in slot 49.
+
+## Generate Blob47 from two base tiles
+
+Open **Build atlas from two PNG tiles** inside Tileset Creator. Upload one foreground tile (e.g. brick) and one background tile (e.g. earth). Each must be an opaque 32×32 PNG and must repeat exactly: north must match south and east must match west. The two images may differ from each other at the edges. Use at most 64 colors across both, and honor the active palette if the project has it locked. The generator reports an incompatible side and pixel instead of silently repairing or recoloring it.
+
+Select **Generate 47-tile atlas**. SpriteForge applies the 47 different outer-edge and corner masks to the original pixels, adds the background slot and opens the result as an editable authored atlas. The existing map grid stays in place. Paint and erase on the map, assign alternative source slots if available, then save or export the PNG, manifests, and runnable Godot project. A saved atlas is a snapshot: later edits to the two input assets do not change it. The initial generator does not invent additional artwork, irregular trim or alternative versions of the same mask.
+
+With MCP, use existing assets in the current project:
+
+```json
+{
+  "baseTiles": {
+    "foregroundAssetId": "brick",
+    "backgroundAssetId": "earth"
+  }
+}
+```
+
+Pass the object to `tileset.preview`, `tileset.save` or `tileset.export`. The base images can be created with `asset.create` and drawn with existing canvas tools. For standalone PNG input, use `baseTiles: { foregroundPng, backgroundPng }`, where both values are raw base64. The UI, REST, SDK, CLI and MCP use the same generator. Reproduce the MCP-to-Godot proof with `node scripts/fixtures/base-tiles/check-mcp.js output/base-tiles` followed by `node scripts/check-tileset-godot.js output/base-tiles/brick-and-earth.zip`.

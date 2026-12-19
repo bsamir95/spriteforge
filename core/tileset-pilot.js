@@ -6,7 +6,8 @@ import { jsonFile, zip } from './pack.js'
 import { readPackage, decodeReusableZip, reusableData } from './reusable-asset-import.js'
 import { tilesetGodotProjectFiles } from './tileset-godot-project.js'
 import { tilesetTiledFiles } from './tileset-tiled.js'
-import { readAuthoredAtlas } from './authored-tileset.js'
+import { decodeAuthoredPng, readAuthoredAtlas } from './authored-tileset.js'
+import { baseTileAtlas } from './base-tile-atlas.js'
 
 export const pilotGrid = Object.freeze([
   '11111111000000000000',
@@ -94,23 +95,38 @@ const authoredSchema = z.strictObject({
   assignments: z.array(z.strictObject({ mask: int(0,255), tileId: int(0,55) })).max(47).optional(),
   backgroundTileId: int(0,55).optional(),
 })
+const basePng = z.string().min(4).max(87_384)
+const baseTilesSchema = z.union([
+  z.strictObject({ foregroundPng: basePng, backgroundPng: basePng }),
+  z.strictObject({ foregroundAssetId: id, backgroundAssetId: id }),
+])
 const fields = {
   system: systemSchema.optional(), edgeStyle: styleSchema.optional(),
   seed: int(0, 2147483647).optional(), preset: z.enum(['shore', 'project']).optional(),
   assetId: id.optional(), grid: gridSchema.optional(), recipe: recipeSchema.optional(),
   surface: z.enum(['original', 'natural']).optional(),
   materialPair: z.enum(['grass-water', 'grass-stone']).optional(),
-  authored: authoredSchema.optional(),
+  authored: authoredSchema.optional(), baseTiles: baseTilesSchema.optional(),
 }
 const example = { system: 'blob47', seed: 37 }
 function source(ctx, o) {
   const explicit = o.system !== undefined || o.edgeStyle !== undefined || o.seed !== undefined || o.preset !== undefined || o.surface !== undefined || o.materialPair !== undefined
-  check(!(o.authored && (explicit || o.assetId || o.recipe)) &&
-    !(o.recipe && (explicit || o.assetId)) && !(o.assetId && explicit),
-    'Choose a PNG atlas, stored map, standalone recipe, or generator settings')
-  if (o.authored) {
-    const { png: data, assignments, backgroundTileId } = o.authored
+  check([explicit, !!o.assetId, !!o.recipe, !!o.authored, !!o.baseTiles].filter(Boolean).length <= 1,
+    'Choose a pair of base tiles, PNG atlas, stored map, standalone recipe, or generator settings')
+  if (o.authored || o.baseTiles) {
+    let { png: data, assignments, backgroundTileId } = o.authored ?? {}
+    if (o.baseTiles) {
+      const input = o.baseTiles
+      const resolve = (key, label) => {
+        if (input[key + 'Png']) return decodeAuthoredPng(input[key + 'Png'], tileSize, tileSize, label).source
+        const asset = findAsset(ctx.p, input[key + 'AssetId'])
+        check(asset.width === tileSize && asset.height === tileSize, label + ' must be 32×32')
+        return ctx.store.render(asset)
+      }
+      data = png(baseTileAtlas(resolve('foreground', 'Foreground tile'), resolve('background', 'Background tile')))
+    }
     const authored = readAuthoredAtlas(data, assignments, backgroundTileId)
+    if (o.baseTiles) check(authored.validation.status === 'Passed', 'Generated Blob47 seams failed validation')
     return { image: authored.image, authored, grid: o.grid ?? stonePilotGrid,
       recipe: recipeSchema.parse({ version: 1, rendererRevision: 4, tileSize, foreground: 'stone', background: 'grass',
         system: 'blob47', edgeStyle: 'rounded', seed: 0, extend: false, preset: 'project', profile: profile(ctx.p.style, true) }) }
@@ -338,7 +354,7 @@ function save(ctx, pilot, name) {
   return { assetId: map.id, atlasId: a.id, ...publicResult(pilot) }
 }
 
-register('tileset.preview', 'Preview a built-in 32px terrain or a user-authored Blob47 PNG and terrain grid without mutating the project.',
+register('tileset.preview', 'Preview a 32px terrain without changing the project. For a new Blob47 atlas from two seamless opaque 32px tiles, pass baseTiles with foregroundAssetId/backgroundAssetId or foregroundPng/backgroundPng.',
   fields, example, (ctx,o) => {
     const p = inspect(source(ctx,o))
     assertMatchingMap(ctx,p,o)

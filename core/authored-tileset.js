@@ -19,7 +19,7 @@ function sourceIndex(id) {
   return id
 }
 
-function decodeAtlas(data) {
+export function decodeAuthoredPng(data, w = width, h = height, label = "Authored atlas") {
   check(typeof data === 'string' || data instanceof Uint8Array, 'Expected an authored atlas PNG')
   if (typeof data === 'string') check(data.length <= Math.ceil(maxBytes / 3) * 4, 'Authored atlas PNG exceeds 512 KiB')
   else check(data.byteLength <= maxBytes, 'Authored atlas PNG exceeds 512 KiB')
@@ -28,14 +28,14 @@ function decodeAtlas(data) {
     'Invalid authored atlas base64 or PNG exceeds 512 KiB')
   check(sourceBytes.length >= 33 && sourceBytes.subarray(0, 8).equals(signature) &&
     sourceBytes.readUInt32BE(8) === 13 && sourceBytes.toString('ascii', 12, 16) === 'IHDR' &&
-    sourceBytes.readUInt32BE(16) === width && sourceBytes.readUInt32BE(20) === height &&
+    sourceBytes.readUInt32BE(16) === w && sourceBytes.readUInt32BE(20) === h &&
     ((sourceBytes[24] === 8 && [2, 6].includes(sourceBytes[25])) ||
       (sourceBytes[25] === 3 && [1, 2, 4, 8].includes(sourceBytes[24]))) && sourceBytes[26] === 0 &&
     sourceBytes[27] === 0 && sourceBytes[28] === 0,
-  'Authored atlas must be a non-interlaced 256×224 RGB, RGBA or indexed PNG')
+  `${label} must be a non-interlaced ${w}×${h} RGB, RGBA or indexed PNG`)
   let source
-  try { source = decode(sourceBytes, width) } catch { check(false, 'Invalid authored atlas PNG') }
-  check(source.w === width && source.h === height && source.data.length === width * height * 4, 'Invalid authored atlas raster')
+  try { source = decode(sourceBytes, Math.max(w, h)) } catch { check(false, 'Invalid authored atlas PNG') }
+  check(source.w === w && source.h === h && source.data.length === w * h * 4, 'Invalid authored atlas raster')
   for (let i = 3; i < source.data.length; i += 4)
     check(source.data[i] === 0 || source.data[i] === 255, 'Authored atlas requires binary alpha')
   return { source, sourceBytes }
@@ -66,7 +66,7 @@ export function readAuthoredAtlas(data, assignments = [], backgroundTileId = 48)
   const resolved = blob.masks.map((mask, i) => ({ mask, tileId: changed.get(mask) ?? i }))
   const used = new Set([backgroundTileId, ...resolved.map(({ tileId }) => tileId)])
   check(used.size === blob.masks.length + 1, 'Duplicate authored source tile or background conflicts with an assignment')
-  const { source, sourceBytes } = decodeAtlas(data)
+  const { source, sourceBytes } = decodeAuthoredPng(data)
   const tiles = new Map()
   const palette = new Set()
   for (const id of used) {

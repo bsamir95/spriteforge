@@ -134,7 +134,7 @@ export interface KitEditResult {
 export type TerrainLayout = 'blob47' | 'edge16'
 export interface TilesetRecipe {
   version: 1
-  rendererRevision: 1 | 2 | 3 | 4
+  rendererRevision: 1 | 2 | 3 | 4 | 5
   tileSize: 32
   foreground: 'grass' | 'stone'
   background: 'water' | 'grass'
@@ -152,6 +152,7 @@ export interface TilesetRecipe {
 export type TilesetRequest = { grid?: string[]; expectedVersion?: number } & (
   | { assetId: string }
   | { authored: { png: string; assignments?: { mask: number; tileId: number }[]; backgroundTileId?: number } }
+  | { baseTiles: { foregroundPng: string; backgroundPng: string } | { foregroundAssetId: string; backgroundAssetId: string } }
   | { recipe: TilesetRecipe }
   | { system?: TerrainLayout; edgeStyle?: 'rounded' | 'classic'; seed?: number; preset?: 'shore' | 'project'; surface?: 'natural' | 'original'; materialPair?: 'grass-water' | 'grass-stone' }
 )
@@ -168,6 +169,7 @@ export interface TilesetResult {
     tiles: { id: number; col: number; row: number; mask: number | null; material: 'grass' | 'water' | 'stone' }[]
     lookup: number[]
     variants?: { grass: number[]; water?: number[]; stone?: number[] }
+    transitionVariants?: Record<string, number[]>
     directions: [number, number][]
     palette: string[]
     authored?: {
@@ -190,7 +192,7 @@ export interface TilesetResult {
     atlasSha256: string
     sha256: { png: string; rgba: string }
   }
-  validation: { status: 'Passed' | 'Warning' | 'Failed'; seams: number; unique: number; pairsChecked: number; errors: string[]; variants?: { pairsChecked: number; seams: number; distinctGrass: number; distinctWater?: number; distinctStone?: number } }
+  validation: { status: 'Passed' | 'Warning' | 'Failed'; seams: number; unique: number; pairsChecked: number; errors: string[]; variants?: { pairsChecked: number; seams: number; distinctGrass: number; distinctWater?: number; distinctStone?: number; distinctTransitions?: Record<string, number> } }
   assetId?: string
   atlasId?: string
   data?: string

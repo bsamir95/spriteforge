@@ -25,6 +25,11 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     button('save', 'Save editable tileset') + button('export', 'Download tileset ZIP') + '</div>' +
     '<details><summary>' + label('Import tileset ZIP') + '</summary><label class="control">' + label('Open tileset ZIP') +
     '<input name="terrainImport" type="file" accept=".zip,application/zip"></label></details>' +
+    '<details id="base-tiles-panel"><summary>' + label('Build atlas from two PNG tiles') + '</summary>' +
+    '<p class="muted">' + label('Choose two opaque 32 × 32 PNGs. In each tile, left and right edges must match exactly, and top and bottom edges must match exactly. Spriteforge creates 47 Blob transitions; you can then edit their roles.') + '</p>' +
+    '<label class="control">' + label('Foreground tile PNG') + '<input name="baseForeground" type="file" accept=".png,image/png"></label>' +
+    '<label class="control">' + label('Background tile PNG') + '<input name="baseBackground" type="file" accept=".png,image/png"></label>' +
+    button('baseTiles', 'Generate 47-tile atlas') + '</details>' +
     '<details id="authored-atlas-panel"><summary>' + label('Import own atlas PNG') + '</summary>' +
     '<p class="muted">' + label('Use a 256 × 224 PNG with 8 × 7 cells of 32 px. Slots 0–46 are Blob 47 masks; slot 48 is the default background.') + '</p>' +
     '<label class="control">' + label('Open atlas PNG') + '<input name="authoredPng" type="file" accept=".png,image/png"></label>' +
@@ -71,8 +76,9 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       const linkedSetting = !!(source || authoredData) && /^(terrainPair|terrainSystem|terrainSeed|terrainEdge|terrainPreset|terrainSurface)$/.test(el.name)
       const stoneSetting = stone() && /^(terrainSystem|terrainEdge|terrainSurface)$/.test(el.name)
       const locked = linkedSetting || stoneSetting
+      const noBaseTiles = el.dataset.terrain === 'baseTiles' && (!form.elements.baseForeground.files[0] || !form.elements.baseBackground.files[0])
       const noAuthoredSelection = el.dataset.terrain === 'authoredRole' && (selectedSlot === undefined || !authoredData?.assignments?.length)
-      el.disabled = busy || locked || noAuthoredSelection || (['save', 'export'].includes(el.dataset.terrain) && !fresh) || (el.dataset.terrain === 'undo' && !undo.length) || (el.dataset.terrain === 'blank' && !draft?.length)
+      el.disabled = busy || locked || noAuthoredSelection || noBaseTiles || (['save', 'export'].includes(el.dataset.terrain) && !fresh) || (el.dataset.terrain === 'undo' && !undo.length) || (el.dataset.terrain === 'blank' && !draft?.length)
     }
     const detach = $('[data-terrain=detach]')
     if (detach) detach.hidden = !source || !!authoredData
@@ -285,22 +291,22 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     drawAuthored()
     void preview()
   }
-  function request() {
+  function request(baseTiles) {
     const { terrainSystem, terrainSeed, terrainEdge, terrainPreset, terrainSurface } = form.elements
-    if (!form.reportValidity()) return
+    if (!baseTiles && !source && !authored && !form.reportValidity()) return
     const grid = rows.value.trim().split(/\s+/)
     if (rows.value.trim() && (grid.some(row => !/^[01]+$/.test(row)) ||
       grid.some(row => row.length !== grid[0].length))) throw Error(t('Map rows must use only 0 and 1 and have equal lengths.'))
     return {
-      ...(source ? { assetId: source } : authored ? { authored } : { system: terrainSystem.value, seed: Number(terrainSeed.value),
+      ...(baseTiles ? { baseTiles } : source ? { assetId: source } : authored ? { authored } : { system: terrainSystem.value, seed: Number(terrainSeed.value),
         edgeStyle: terrainEdge.value, preset: terrainPreset.value, surface: terrainSurface.value, materialPair: terrainPair.value }),
       ...(rows.value.trim() ? { grid } : {}),
     }
   }
-  async function preview() {
+  async function preview(baseTiles) {
     invalidate()
     try {
-      const args = request()
+      let args = request(baseTiles)
       if (!args) return
       busy = true
       controls()
@@ -308,6 +314,15 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       const version = s.version
       const { result } = await api('tileset.preview', args)
       if (!form.isConnected || !projectCurrent()) return
+      if (baseTiles) {
+        const { authored: contract } = result.tileset
+        if (!contract || !result.sourceAtlasData) throw Error(t('Generated atlas is missing editable source data.'))
+        source = undefined
+        selectedSlot = undefined
+        authored = { png: result.sourceAtlasData, assignments: contract.assignments, backgroundTileId: contract.backgroundTileId }
+        args = { authored, grid: result.map.grid }
+        $('#base-tiles-panel').open = false
+      }
       draft = result.map.grid
       rows.value = draft.join('\n')
       authoritativeAuthored(result)
@@ -319,6 +334,31 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       status('')
       error(e)
     } finally { busy = false; if (form.isConnected) controls() }
+  }
+  async function readBaseTile(file) {
+    if (file.size > 32000) throw Error(t('Choose valid 32 × 32 PNG tiles.'))
+    const header = new DataView(await file.slice(0, 24).arrayBuffer())
+    if (header.byteLength !== 24 || header.getUint32(0) !== 0x89504e47 ||
+        header.getUint32(4) !== 0x0d0a1a0a || header.getUint32(12) !== 0x49484452 ||
+        header.getUint32(16) !== 32 || header.getUint32(20) !== 32) throw Error(t('Choose valid 32 × 32 PNG tiles.'))
+    const bytes = new Uint8Array(await file.arrayBuffer())
+    return btoa(String.fromCharCode(...bytes))
+  }
+  async function generateBaseTiles() {
+    const foreground = form.elements.baseForeground.files[0]
+    const background = form.elements.baseBackground.files[0]
+    if (!foreground || !background) return
+    busy = true
+    $('#err').textContent = ''
+    controls()
+    try {
+      const [foregroundPng, backgroundPng] = await Promise.all([readBaseTile(foreground), readBaseTile(background)])
+      if (!form.isConnected || !projectCurrent()) return
+      // The upload is only a construction step; subsequent previews and exports use its editable atlas.
+      busy = false
+      await preview({ foregroundPng, backgroundPng })
+    } catch (e) { error(e) }
+    finally { busy = false; if (form.isConnected) controls() }
   }
   form.addEventListener('submit', event => event.preventDefault())
   form.elements.authoredPng.addEventListener('change', async event => {
@@ -422,6 +462,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
   map.addEventListener('pointercancel', finishStroke)
   map.addEventListener('lostpointercapture', finishStroke)
   form.addEventListener('input', event => {
+    if (['baseForeground', 'baseBackground'].includes(event.target.name)) { controls(); return }
     if (['terrainImport', 'authoredPng', 'authoredRole'].includes(event.target.name) || event.target === brush) return
     if (event.target === rows) {
       undo.length = 0
@@ -462,6 +503,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       controls()
       return
     }
+    if (key === 'baseTiles') return generateBaseTiles()
     if (key === 'authoredRole') return assignRole()
     if (key === 'authoredExit') {
       source = undefined

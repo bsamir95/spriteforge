@@ -51,7 +51,7 @@ export function maskAt(grid, x, y, extend = false) {
 // Signed distance to the foreground. A missing diagonal cuts an inner arc
 // only when both connecting sides are present. The arc meets the straight
 // edge at the same inset, including where it continues on the next tile.
-function roundedDistance(mask, edge, size, system, natural = false) {
+export function roundedDistance(mask, edge, size, system, natural = false) {
   // Four-bit masks have no diagonal information. Keep joined edges solid
   // so that a block of full tiles never develops holes at its vertices.
   const simple = system === 'edge16'
