@@ -379,14 +379,7 @@ export function linkedTerrainExport(ctx, map, rendered) {
   assertMatchingMap(ctx, pilot, request)
   check(pilot.preview.data.equals(rendered.data),
     'Scene terrain has edits not represented by its tile grid; save a matching Tileset Creator map first', 'CONFLICT')
-  return {
-    'atlas.png': pilot.atlasBytes,
-    'tileset.json': jsonFile(pilot.tileset),
-    'map.json': jsonFile(pilot.map),
-    ...Object.fromEntries(Object.entries(tilesetGodotProjectFiles(pilot.tileset, pilot.map))
-      .filter(([name]) => godotEditableFilenames.includes(name))
-      .map(([name, content]) => [name, Buffer.from(content,'utf8')])),
-  }
+  return { atlas: pilot.atlasBytes, tileset: pilot.tileset, map: pilot.map }
 }
 
 function save(ctx, pilot, name) {

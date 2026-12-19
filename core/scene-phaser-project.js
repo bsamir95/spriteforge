@@ -1,0 +1,42 @@
+// Offline playable scene export. Phaser is a pinned package dependency so
+// our repository never has to carry a copy of the distribution.
+import { readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { dirname, join } from 'node:path'
+import { jsonFile } from './pack.js'
+
+const require = createRequire(import.meta.url)
+const runtimeFiles = ['README.md', 'index.html', 'game.js', 'serve.mjs']
+let runtime
+function projectBoilerplate() {
+  if (runtime) return runtime
+  const phaserRoot = dirname(require.resolve('phaser/package.json'))
+  runtime = {
+    ...Object.fromEntries(runtimeFiles.map(file => [file, readFileSync(new URL('./phaser-scene/' + file, import.meta.url))])),
+    'vendor/phaser.min.js': readFileSync(join(phaserRoot, 'dist', 'phaser.min.js')),
+    'vendor/PHASER-LICENSE.md': readFileSync(join(phaserRoot, 'LICENSE.md')),
+  }
+  return runtime
+}
+
+function pngBytes(bytes, label) {
+  if (!(bytes instanceof Uint8Array) || !bytes.byteLength) throw new Error('Missing Phaser scene PNG: ' + label)
+  return Buffer.from(bytes)
+}
+
+export function scenePhaserProjectFiles({ manifest, tileset, map, atlas, props = {} }) {
+  if (!Array.isArray(manifest?.props) || !tileset || !map) throw new Error('Phaser export requires a native tilemap scene.')
+  const output = {
+    ...Object.fromEntries(Object.entries(projectBoilerplate()).map(([name, bytes]) => [name, Buffer.from(bytes)])),
+    'assets/scene.json': jsonFile(manifest),
+    'assets/tileset.json': jsonFile(tileset),
+    'assets/map.json': jsonFile(map),
+    'assets/atlas.png': pngBytes(atlas,'atlas.png'),
+  }
+  for (const { image } of manifest.props) {
+    if (typeof image !== 'string' || !/^prop-[a-z0-9-]+[.]png$/i.test(image)) throw new Error('Invalid Phaser scene prop filename')
+    const bytes = props instanceof Map ? props.get(image) : props[image]
+    output['assets/' + image] = pngBytes(bytes,image)
+  }
+  return output
+}

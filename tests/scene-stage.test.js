@@ -123,6 +123,23 @@ test('Two user-painted base tiles export as a native scene without losing map ed
   assert.match(Buffer.from(files['terrain-editable.tres']).toString(), /terrains_peering_bit/)
   assert.equal((await app.call('workspace.inspect')).version, before.version)
 
+  const phaserArgs = { assetId: saved.assetId, target: 'phaser' }
+  const phaser = await call('scene.stage.export', phaserArgs)
+  assert.equal(phaser.target, 'phaser')
+  assert.equal(phaser.fileName, 'playable-scene-phaser.zip')
+  assert.equal(phaser.terrainMode, 'tilemap')
+  assert.deepEqual(phaser.scene, scene)
+  const phaserFiles = unpack(phaser)
+  for (const path of ['index.html','game.js','serve.mjs','README.md','vendor/phaser.min.js','vendor/PHASER-LICENSE.md'])
+    assert.ok(phaserFiles[path]?.length, 'Missing standalone Phaser file: ' + path)
+  for (const name of ['scene.json','tileset.json','map.json','atlas.png','prop-0.png'])
+    assert.deepEqual(phaserFiles['assets/' + name], files[name])
+  for (const name of ['project.godot','terrain.png','assets/terrain.png'])
+    assert.equal(phaserFiles[name], undefined)
+  assert.doesNotMatch(Buffer.from(phaserFiles['index.html']).toString(), /(?:src|href)=["']https?:/)
+  assert.deepEqual(data(await call('scene.stage.export', phaserArgs)),data(phaser))
+  assert.equal((await app.call('workspace.inspect')).version, before.version)
+
   await call('canvas.write_region', { assetId: map.assetId, x: 0, y: 0, width: 1, height: 1,
     rgba: Buffer.from([252,0,128,255]).toString('base64') })
   await assert.rejects(app.call('scene.stage.export', { assetId: saved.assetId }), /pixels differ|grid/i)
@@ -139,4 +156,6 @@ test('Legacy low-level atlas scenes still export an image-mode standalone projec
   const files = unzipSync(Buffer.from(data, 'base64'))
   assert.equal(files['terrain-editable.tscn'], undefined)
   assert.ok(files['terrain.png'] && files['scene-main.tscn'])
+  await assert.rejects(app.call('scene.stage.export', { target:'phaser',
+    scene: { mapId:map.assetId, spawn:[0,0], blocked:[], props:[] } }), /needs a map saved in Tileset Creator/)
 })

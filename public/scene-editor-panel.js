@@ -7,7 +7,8 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
   const props = project.assets.filter(a => !a.atlasId && !a.tileset && !a.sceneStage && a.frames?.length === 1 && a.width <= 256 && a.height <= 256)
   const saved = project.assets.filter(a => a.sceneStage)
   const choices = values => values.map(({ id, name }) => '<option value="' + esc(id) + '">' + esc(name) + '</option>').join('')
-  const btn = (key, text) => '<button type="button" data-stage="' + key + '">' + label(text) + '</button>'
+  const btn = (key, text, help) => '<button type="button" data-stage="' + key + '"' +
+    (help ? ' aria-describedby="' + help + '"' : '') + '>' + label(text) + '</button>'
   dialog('Scene Editor', 'map',
     '<p>' + label('Compose a scene on a saved 32 px tilemap. Set a player spawn, place props, and mark blocked cells.') + '</p>' +
     (!maps.length ? '<section class="terrain-first-run"><div><strong>' + label('Make a map first') + '</strong><p class="muted">' +
@@ -34,7 +35,8 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
     (saved.length ? '<label class="control">' + label('Saved scene') + '<select name="stageSaved" aria-label="' + label('Saved scene') +
       '">' + choices(saved) + '</select></label>' : '') +
     '<div class="row stage-actions">' + btn('open','Open saved scene') + btn('save','Save scene') +
-    btn('export','Download Godot scene ZIP') + '</div>' +
+    btn('export','Download Godot scene ZIP') + btn('phaser','Download Phaser scene ZIP','stage-phaser-help') + '</div>' +
+    '<p class="muted" id="stage-phaser-help">' + label('Phaser runs in a browser. Extract the ZIP, run node serve.mjs in the extracted folder, then open the local address it prints.') + '</p>' +
     '<p id="stage-status" role="status"></p><p class="stage-legend muted"><span>● ' + label('Player spawn') +
     '</span><span>× ' + label('Blocked cell') + '</span><span class="stage-legend-foot">' + label('Prop collision footprint') +
     '</span></p><div id="stage-board-viewport"><div id="stage-board"></div></div></div>',
@@ -67,7 +69,7 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
     f.stageBoxW.disabled = f.stageBoxH.disabled = busy || !scene?.props.length
     for (const key of ['box','clearBox']) $('[data-stage=' + key + ']').disabled = busy || !scene?.props.length
     $('[data-stage=open]').hidden = !saved.length
-    for (const key of ['save','export']) $('[data-stage=' + key + ']').disabled = busy || !state()
+    for (const key of ['save','export','phaser']) $('[data-stage=' + key + ']').disabled = busy || !state()
   }
   function paint() {
     if (!scene) return
@@ -217,7 +219,7 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
       schedule()
       return
     }
-    if (!['open','save','export'].includes(key) || (key !== 'open' && !state())) return
+    if (!['open','save','export','phaser'].includes(key) || (key !== 'open' && !state())) return
     if (key === 'save' && !f.stageName.reportValidity()) return
     clearTimeout(timer)
     busy = true
@@ -246,9 +248,10 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
           accepted.version = s.version
           status('Scene saved to Asset Library.')
         } else {
-          const { result } = await api('scene.stage.export', args)
+          const { result } = await api('scene.stage.export', key === 'phaser' ? { ...args, target: 'phaser' } : args)
           if (!current()) return
           download(result)
+          if (key === 'phaser') return status('Phaser ZIP downloaded.')
           status(result.terrainMode === 'tilemap'
             ? 'Godot ZIP downloaded. Edit terrain-editable.tscn and press F5 to play.'
             : 'Godot scene ZIP downloaded.')

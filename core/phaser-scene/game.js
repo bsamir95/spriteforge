@@ -14,6 +14,10 @@
   }
   async function start() {
     const [scene, map, tileset] = await Promise.all(['scene.json', 'map.json', 'tileset.json'].map(file))
+    if (typeof scene.name === 'string' && scene.name.trim()) {
+      document.querySelector('#scene-title').textContent = scene.name
+      document.title = scene.name + ' | SpriteForge'
+    }
     const size = scene.tileSize
     requireFit([scene, map, tileset].every(m => m.schemaVersion === 1 && m.tileSize === size) && size === 32, 'Expected the exported 32px scene format.')
     requireFit(scene.width === map.width * size && scene.height === map.height * size && map.cells.length === map.width * map.height, 'Terrain dimensions do not match the scene.')
@@ -24,8 +28,8 @@
     const cellCenter = (value) => value * size + size / 2
     const start = { x: cellCenter(scene.spawn[0]), y: cellCenter(scene.spawn[1]) }
 
-    class HarborCourt extends Phaser.Scene {
-      constructor() { super('HarborCourt') }
+    class ExportedScene extends Phaser.Scene {
+      constructor() { super('SpriteForgeScene') }
       preload() {
         this.load.image('atlas', path('atlas.png'))
         scene.props.forEach((prop, i) => {
@@ -81,7 +85,7 @@
         status.textContent = 'Phaser ' + Phaser.VERSION + ' · ' + scene.width + '×' + scene.height + ' native pixels'
         status.dataset.state = 'ready'
         if (proof) {
-          window.harborProof = {
+          window.spriteforgeProof = {
             sample: () => ({
               x: foot.x, y: foot.y, depth: actor.depth, contacts: [...contacts], world: [scene.width, scene.height],
               tilemap: layer instanceof Phaser.Tilemaps.TilemapLayer, physics: foot.body instanceof Phaser.Physics.Arcade.Body,
@@ -99,7 +103,7 @@
     }
     new Phaser.Game({
       type: Phaser.CANVAS, parent: 'stage', width: scene.width, height: scene.height,
-      backgroundColor: '#15201c', pixelArt: true, roundPixels: true, scene: HarborCourt,
+      backgroundColor: '#15201c', pixelArt: true, roundPixels: true, scene: ExportedScene,
       physics: { default:'arcade', arcade:{ debug:false, gravity:{x:0,y:0}, fixedStep:true } },
       scale: { mode: Phaser.Scale.NONE },
     })

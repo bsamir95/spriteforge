@@ -1,5 +1,9 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Download Phaser scene ZIP": ["Phaser səhnə ZIP-ni endir", "Скачать ZIP сцены Phaser"],
+  "Phaser runs in a browser. Extract the ZIP, run node serve.mjs in the extracted folder, then open the local address it prints.": ["Phaser brauzerdə işləyir. ZIP-i açın, həmin qovluqda node serve.mjs əmrini çalışdırın və çıxan yerli ünvanı açın.", "Phaser работает в браузере. Распакуйте ZIP, запустите node serve.mjs в этой папке и откройте выведенный локальный адрес."],
+  "Phaser ZIP downloaded.": ["Phaser ZIP endirildi.", "ZIP Phaser скачан."],
+  "Phaser export needs a map saved in Tileset Creator. Save or import a 32px map there first.": ["Phaser ixracı üçün Tileset Creator-da saxlanmış xəritə lazımdır. Orada 32 piksellik xəritəni saxlayın və ya idxal edin.", "Для экспорта Phaser нужна карта из Tileset Creator. Сохраните или импортируйте там карту с тайлами 32 пикселя."],
   "This tile fills the areas you paint (for example, a path).": ["Bu tayl çəkdiyiniz sahələri, məsələn, yolu doldurur.", "Этот тайл заполняет участки, которые вы рисуете, например дорожку."],
   "This tile fills everything around the painted areas (for example, grass).": ["Bu tayl çəkilən sahələrin ətrafını, məsələn, ot örtüyünü doldurur.", "Этот тайл заполняет пространство вокруг нарисованных участков, например траву."],
   "No PNG selected.": ["PNG seçilməyib.", "PNG не выбран."],

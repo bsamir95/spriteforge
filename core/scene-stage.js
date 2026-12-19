@@ -3,6 +3,8 @@ import { bitmap, blit, bounds, check, png } from './raster.js'
 import { digest, findAsset } from './store.js'
 import { zip, jsonFile } from './pack.js'
 import { sceneGodotProjectFiles } from './scene-godot-project.js'
+import { scenePhaserProjectFiles } from './scene-phaser-project.js'
+import { godotEditableFilenames, tilesetGodotProjectFiles } from './tileset-godot-project.js'
 import { linkedTerrainExport } from './tileset-pilot.js'
 
 const tileSize = 32
@@ -87,21 +89,39 @@ register('scene.stage.save','Save the editable scene layout as a separate asset,
     return {...publicResult(p),assetId:saved.id}
   })
 
-register('scene.stage.export','Export a playable Godot 4 scene with editable Tileset Creator terrain, foot-anchor depth sorting and collision.',
-  fields,example,(ctx,o) => {
+register('scene.stage.export','Export a playable Godot 4 project (default) or a standalone offline Phaser 4 project. Phaser needs a linked 32px Tileset Creator map.',
+  {...fields,target:z.enum(['godot','phaser']).default('godot')},example,(ctx,o) => {
     const p=prepare(ctx,o)
-    const terrain=png(p.terrain), preview=png(p.preview)
+    const terrain=png(p.terrain)
     const editable=linkedTerrainExport(ctx,p.map,p.terrain)
     const terrainMode=editable ? 'tilemap' : 'image'
-    const entries={'terrain.png':terrain,'preview.png':preview,...editable}
+    if (o.target === 'phaser')
+      check(editable, 'Phaser export needs a map saved in Tileset Creator. Save or import a 32px map there first.')
+    const files={}
     const props=p.props.map(({raster,assetId,...info})=>{
       const bytes=png(raster)
-      entries[info.image]=bytes
+      files[info.image]=bytes
       return {...info,width:raster.w,height:raster.h,sha256:digest(bytes)}
     })
-    entries['scene.json']=jsonFile({schemaVersion:1,width:p.width,height:p.height,tileSize,terrainMode,
-      spawn:p.scene.spawn,blocked:p.scene.blocked,props,terrainSha256:digest(terrain)})
-    for (const [name,contents] of Object.entries(sceneGodotProjectFiles({ nativeTerrain: !!editable }))) entries[name]=Buffer.from(contents,'utf8')
+    const manifest={schemaVersion:1,width:p.width,height:p.height,tileSize,terrainMode,
+      spawn:p.scene.spawn,blocked:p.scene.blocked,props,terrainSha256:digest(terrain)}
+    let entries
+    if (o.target === 'phaser') {
+      entries=scenePhaserProjectFiles({manifest,...editable,props:files})
+    } else {
+      entries={'terrain.png':terrain,'preview.png':png(p.preview)}
+      if (editable) {
+        entries['atlas.png']=editable.atlas
+        entries['tileset.json']=jsonFile(editable.tileset)
+        entries['map.json']=jsonFile(editable.map)
+        const native=tilesetGodotProjectFiles(editable.tileset,editable.map)
+        for (const name of godotEditableFilenames) entries[name]=Buffer.from(native[name],'utf8')
+      }
+      Object.assign(entries,files)
+      entries['scene.json']=jsonFile(manifest)
+      for (const [name,contents] of Object.entries(sceneGodotProjectFiles({ nativeTerrain: !!editable }))) entries[name]=Buffer.from(contents,'utf8')
+    }
     const archive=zip(entries,{mtime:new Date(2000,0,1)})
-    return {...publicResult(p),terrainMode,data:archive.toString('base64'),mimeType:'application/zip',fileName:'playable-scene-godot.zip'}
+    return {...publicResult(p),target:o.target,terrainMode,data:archive.toString('base64'),mimeType:'application/zip',
+      fileName:'playable-scene-'+o.target+'.zip'}
   },'read')

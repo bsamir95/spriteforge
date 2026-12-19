@@ -65,12 +65,22 @@ try {
   assert.equal(b64(Buffer.from(files['preview.png'])), reopened.image)
   assert.equal(b64(Buffer.from(files['terrain.png'])), updated.image)
   assert.ok(files['terrain-editable.tres']?.length && files['terrain-editable.tscn']?.length)
+  const phaser = await call('scene.stage.export', { assetId: saved.assetId, target: 'phaser' })
+  assert.equal(phaser.target, 'phaser')
+  assert.equal(phaser.fileName, 'playable-scene-phaser.zip')
+  const phaserZip = Buffer.from(phaser.data, 'base64')
+  const phaserFiles = unzipSync(phaserZip)
+  for (const name of ['scene.json','tileset.json','map.json','atlas.png','prop-0.png'])
+    assert.deepEqual(phaserFiles['assets/' + name], files[name], 'Both engines use the same ' + name)
+  assert.ok(phaserFiles['vendor/phaser.min.js'])
+  assert.ok(phaserFiles['vendor/PHASER-LICENSE.md'])
+  assert.equal(phaserFiles['terrain.png'], undefined)
   const output = process.argv[2] || 'output/editable-terrain-scene'
   await mkdir(output,{ recursive:true })
-  for (const [name, data] of [['harbor-court-mcp.zip', archive], ['harbor-court-mcp-preview.png', files['preview.png']],
+  for (const [name, data] of [['harbor-court-mcp.zip', archive], ['harbor-court-phaser-mcp.zip', phaserZip], ['harbor-court-mcp-preview.png', files['preview.png']],
     ['quay-terracotta.png', foreground],['quay-gravel.png', background],['quay-tree.png', prop]])
     await writeFile(join(output,name), data)
-  console.log('Real MCP stdio: painted two 32px inputs, generated 47 masks, edited grid, saved/reopened anchors and blockers, and exported an exact editable Godot package.')
+  console.log('Real MCP stdio: painted two 32px inputs, generated 47 masks, edited grid, saved/reopened anchors and blockers, and exported identical scene data in native Godot and standalone Phaser packages.')
 } finally {
   await client.close()
   await rm(temp, { recursive: true, force: true })

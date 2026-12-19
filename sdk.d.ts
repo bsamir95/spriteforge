@@ -211,12 +211,14 @@ export interface SceneStage {
   blocked: [number, number][]
 }
 export type SceneStageRequest = ({ scene: SceneStage } | { assetId: string }) & { expectedVersion?: number }
+export type SceneStageExportRequest = SceneStageRequest & { target?: 'godot' | 'phaser' }
 export interface SceneStageResult {
   scene: SceneStage
   width: number
   height: number
   tileSize: 32
   assetId?: string
+  target?: 'godot' | 'phaser'
   terrainMode?: 'tilemap' | 'image'
   data?: string
   mimeType?: 'image/png' | 'application/zip'

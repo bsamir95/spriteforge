@@ -4,48 +4,39 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
-import { createHash } from 'node:crypto'
-import { unzipSync, zipSync } from 'fflate'
+import { unzipSync } from 'fflate'
 import { PNG } from 'pngjs'
 import { chromium } from 'playwright'
+import { scenePhaserProjectFiles } from '../core/scene-phaser-project.js'
 
 const args = process.argv.slice(2)
-if (args.length !== 3) {
-  console.error('Usage: node scripts/check-phaser-scene-browser.js <scene.zip> <phaser-4.0.0 package root> <output-dir>')
+if (args.length < 2 || args.length > 3) {
+  console.error('Usage: node scripts/check-phaser-scene-browser.js <production-phaser.zip> <output-dir> [reference-godot.zip]')
   process.exit(2)
 }
-const [source, phaser, output] = args.map(arg => resolve(arg))
-const pkg = JSON.parse(await readFile(join(phaser, 'package.json')))
-assert.equal(pkg.name, 'phaser')
-assert.equal(pkg.version, '4.0.0')
-const file = unzipSync(await readFile(source))
+const [source, output, reference] = args.map(arg => resolve(arg))
+const raw = await readFile(source)
+const unpacked = unzipSync(raw, { filter: ({ name }) =>
+  ['README.md','index.html','game.js','serve.mjs','vendor/phaser.min.js','vendor/PHASER-LICENSE.md',
+    'assets/scene.json','assets/map.json','assets/tileset.json','assets/atlas.png'].includes(name) ||
+    /^assets[/]prop-[a-z0-9-]+[.]png$/i.test(name),
+})
+const file = Object.fromEntries(Object.entries(unpacked).filter(([name])=>name.startsWith('assets/'))
+  .map(([name, bytes])=>[name.slice(7),bytes]))
 const manifest = JSON.parse(Buffer.from(file['scene.json']))
 const tilemap = JSON.parse(Buffer.from(file['map.json']))
 const tileset = JSON.parse(Buffer.from(file['tileset.json']))
-const assets = ['scene.json','map.json','tileset.json','atlas.png',...manifest.props.map(prop => {
-  assert.match(prop.image,/^prop-[a-z0-9-]+[.]png$/i)
-  return prop.image
-})]
+const templates = scenePhaserProjectFiles({ manifest, map:tilemap, tileset, atlas:file['atlas.png'], props:file })
+assert.deepEqual(Object.keys(unpacked).sort(),Object.keys(templates).sort())
+for (const [name, bytes] of Object.entries(templates)) {
+  // Only start the exact trusted official runtime shipped by production.
+  assert.ok(Buffer.from(unpacked[name]).equals(Buffer.from(bytes)), 'Unexpected Phaser production ZIP entry: ' + name)
+}
 const work = await mkdtemp(join(tmpdir(), 'spriteforge-phaser-scene-'))
 let server, browser
 try {
-  const bundle = {}
-  for (const name of ['index.html','game.js','serve.mjs','README.md'])
-    bundle[name] = await readFile(new URL('./fixtures/phaser-scene/' + name,import.meta.url))
-  bundle['vendor/phaser.min.js'] = await readFile(join(phaser,'dist','phaser.min.js'))
-  bundle['vendor/PHASER-LICENSE.md'] = await readFile(join(phaser,'LICENSE.md'))
-  for (const name of assets) {
-    assert.ok(file[name]?.byteLength, 'Missing source asset ' + name)
-    bundle['assets/' + name] = file[name]
-  }
-  const sha = (data) => createHash('sha256').update(data).digest('hex')
-  bundle['provenance.json'] = Buffer.from(JSON.stringify({
-    spriteforgeSceneSha256:sha(await readFile(source)), phaser: pkg.version, phaserDistSha256:sha(bundle['vendor/phaser.min.js']),
-    originalAssets:Object.fromEntries(assets.map(name => [name, sha(file[name])])),
-  },null,2) + '\n')
   await mkdir(join(work,'assets')); await mkdir(join(work,'vendor')); await mkdir(output,{recursive:true})
-  for (const [name, bytes] of Object.entries(bundle)) await writeFile(join(work,name),bytes)
-  await writeFile(join(output,'harbor-court-phaser.zip'),zipSync(bundle))
+  for (const [name, bytes] of Object.entries(unpacked)) await writeFile(join(work,name),bytes)
   server = launchServer(process.execPath,['serve.mjs'], { cwd:work, env: { ...process.env, PORT:'0' }, stdio:['ignore','pipe','inherit'] })
   const address = await new Promise((done,fail) => {
     const timeout = setTimeout(() => fail(new Error('Timed out starting isolated server')),5000)
@@ -62,10 +53,10 @@ try {
   page.on('request',request => requests.add(request.url()))
   await page.route('**/*',route => route.request().url().startsWith(address) ? route.continue() : route.abort())
   await page.goto(address + '?proof=1')
-  await page.waitForFunction(() => window.harborProof || document.querySelector('#status')?.dataset.state === 'error')
+  await page.waitForFunction(() => window.spriteforgeProof || document.querySelector('#status')?.dataset.state === 'error')
   assert.equal(await page.locator('#status').getAttribute('data-state'),'ready',errors.join('\n'))
-  const state = () => page.evaluate(() => window.harborProof.sample())
-  const place = (x,y,hold=false) => page.evaluate(([x,y,hold]) => window.harborProof.place(x,y,hold),[x,y,hold])
+  const state = () => page.evaluate(() => window.spriteforgeProof.sample())
+  const place = (x,y,hold=false) => page.evaluate(([x,y,hold]) => window.spriteforgeProof.place(x,y,hold),[x,y,hold])
   const atlasSlots = new Map(tileset.tiles.map(({id,col,row}) => [id,row*tileset.columns+col]))
   const spawn = manifest.spawn.map(n => n*32+16)
   const initial = await state()
@@ -80,14 +71,28 @@ try {
     ...manifest.props.flatMap((p,i)=>p.collision ? [{key:'prop-'+i,x:p.x-p.collision.width/2,y:p.y-p.collision.height/2,w:p.collision.width,h:p.collision.height}] : []),
   ])
   await page.locator('canvas').focus()
-  await page.evaluate(() => window.harborProof.terrainOnly(true))
+  await page.evaluate(() => window.spriteforgeProof.terrainOnly(true))
   await page.waitForTimeout(100)
-  const terrain = PNG.sync.read(Buffer.from(file['terrain.png']))
+  const atlasPng = PNG.sync.read(Buffer.from(file['atlas.png']))
+  const terrain = new PNG({width:manifest.width,height:manifest.height})
+  for (let i=0;i<tilemap.cells.length;i++) {
+    const source = atlasSlots.get(tilemap.cells[i])
+    PNG.bitblt(atlasPng,terrain,source%tileset.columns*32,Math.floor(source/tileset.columns)*32,32,32,
+      i%tilemap.width*32,Math.floor(i/tilemap.width)*32)
+  }
+  if (reference) {
+    const godot = unzipSync(await readFile(reference))
+    for (const [name, bytes] of Object.entries(file)) {
+      assert.ok(godot[name] && Buffer.from(godot[name]).equals(Buffer.from(bytes)), 'Engine packages differ at ' + name)
+    }
+    const captured = PNG.sync.read(Buffer.from(godot['terrain.png']))
+    assert.ok(captured.data.equals(terrain.data), 'Godot reference pixels differ')
+  }
   const framebuffer = () => page.locator('canvas').evaluate(canvas => canvas.toDataURL('image/png').split(',')[1]).then(png => Buffer.from(png,'base64'))
   const display = PNG.sync.read(await framebuffer())
   assert.deepEqual([display.width,display.height],[terrain.width,terrain.height])
   assert.ok(display.data.equals(terrain.data),'Live Phaser terrain pixels differ from package terrain.png')
-  await page.evaluate(() => window.harborProof.terrainOnly(false))
+  await page.evaluate(() => window.spriteforgeProof.terrainOnly(false))
 
   const move = async (key,ms) => {
     await page.keyboard.down(key)
@@ -155,7 +160,7 @@ try {
     const [x,y] = [prop.x-art.width/2+point[0],prop.y-art.height+point[1]]
     await place(x,y+11,true)
     await page.waitForTimeout(100)
-    const rendered = await page.evaluate(([x,y])=>window.harborProof.pixel(x,y),[x,y])
+    const rendered = await page.evaluate(([x,y])=>window.spriteforgeProof.pixel(x,y),[x,y])
     assert.deepEqual(rendered,i===0?px(...point):[243,211,136,255],'Actual framebuffer ordering: ' + colors[i])
   }
   permissions.framebufferYSort = true

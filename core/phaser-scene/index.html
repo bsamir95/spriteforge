@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Harbor Court | Phaser scene proof</title>
+  <title>SpriteForge | Phaser scene</title>
   <style>
     :root{color-scheme:dark;--text:#eef5ec;--muted:#afc5b8;--line:#314b40;--mint:#a7e2b8;--panel:#192d24}
     *{box-sizing:border-box}
@@ -24,10 +24,10 @@
 </head>
 <body>
   <main>
-    <header><div class="eyebrow">SpriteForge scene / local Phaser runtime</div><h1>Harbor Court</h1><p>Walk the exported scene. The atlas, terrain grid and prop use the original SpriteForge package data.</p></header>
-    <div id="stage" aria-label="Playable Harbor Court scene"></div>
+    <header><div class="eyebrow">SpriteForge scene / local Phaser runtime</div><h1 id="scene-title">SpriteForge scene</h1><p>Walk the exported scene. The atlas, terrain grid and props come from the original SpriteForge project.</p></header>
+    <div id="stage" aria-label="Playable SpriteForge scene"></div>
     <div class="strip"><span id="status" class="tag" role="status">Loading local scene…</span><span><kbd>↑ ↓ ← →</kbd> or <kbd>W A S D</kbd> to walk</span></div>
-    <p class="notes">The tree canopy can cover the actor from behind; only the trunk blocks movement. Invisible blockers come from the scene manifest.</p>
+    <p class="notes">Props draw by their foot positions. Movement stops at configured prop collisions, blocked terrain cells and world edges.</p>
   </main>
   <script src="vendor/phaser.min.js"></script>
   <script src="game.js"></script>

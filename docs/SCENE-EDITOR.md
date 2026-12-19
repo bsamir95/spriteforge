@@ -7,7 +7,7 @@
 5. **Save scene** creates a new stage asset; it doesn't change the terrain or input props. The stage retains links to the tileset map and prop assets, so keep these in the project. Use **Open saved scene** to continue editing. A normal .spriteforge project backup includes the linked assets.
 6. **Download Godot scene ZIP**, extract it, open `project.godot` in Godot 4.3 or newer, then press F5. Use arrow keys or WASD. Sprites sort by their feet and collide only at their footprint. Tileset Creator maps export as a real `TileMapLayer`, with atlas, original tile IDs, terrain rules, separate prop sprites, and scene metadata.
 
-Tools: `scene.stage.preview`, `scene.stage.save`, `scene.stage.export`. Pass `{scene:{mapId,spawn,props,blocked}}` for a new draft or `{assetId}` for a saved scene. Spawn and blocked cells use zero-based tile coordinates. Prop anchors `x,y` and optional `collision:{width,height}` use native map pixels. Place the foot anchor at the center of the collider. The browser currently places anchors on its grid; MCP and SDK can request exact pixel positions.
+Tools: `scene.stage.preview`, `scene.stage.save`, `scene.stage.export`. Export defaults to Godot; pass `target: 'phaser'` for a standalone web game. Pass `{scene:{mapId,spawn,props,blocked}}` for a new draft or `{assetId}` for a saved scene. Spawn and blocked cells use zero-based tile coordinates. Prop anchors `x,y` and optional `collision:{width,height}` use native map pixels. Place the foot anchor at the center of the collider. The browser currently places anchors on its grid; MCP and SDK can request exact pixel positions.
 
 This slice supports linked 32px tilemaps up to 32×32 cells and up to 32 static props. The editor does not create arbitrary collision polygons, navigation meshes, animated props, or gameplay scripts. It does not automatically interpret water or other material as blocked; use the blocking tool for that. Older maps from the low-level autotile tools without a Tileset Creator render profile still export with an image backdrop for compatibility. The default player is a test character.
 
@@ -42,14 +42,19 @@ node scripts/check-scene-godot.js output/scene-editor/crossroads-godot.zip
 
 Pass a viewport PNG path as the second argument to the checker when a display is available. The checker drives a real CharacterBody2D through movement and blockers; a graphical run also checks the drawn order with pixel samples.
 
-## Cross-engine proof: Phaser
+## Export for Phaser
+
+Choose **Download Phaser scene ZIP** for the same current scene you would export to Godot. Extract the ZIP, run `node serve.mjs` in its folder, and open the printed localhost URL. Use arrows or WASD. The package ships with its pinned Phaser runtime and needs no internet after download. The tiny test character is not part of your art and can be replaced in the sample JavaScript.
+
+Phaser uses the saved tile grid and atlas, placed sprites, per-prop collision rectangles, blocked tiles, and player spawn. It needs a 32px map saved in Tileset Creator; older bitmap-backed terrain still exports through Godot, which remains the default. Both targets use the same original scene metadata. Painting in an external editor does not sync back into SpriteForge.
 
 The Harbor Court proof loads the same unmodified `map.json`, `tileset.json`, `atlas.png`, scene metadata and prop sprites in a standalone Phaser project. It does not load the flattened `terrain.png` to play the game. Phaser uses a real TilemapLayer and Arcade Physics to check spawn, movement, world bounds, blocked cells, prop footprints, and front/back draw order. The browser checker compares native terrain pixels to the exported reference. No Green Valley code or runtime CDN is involved.
 
 To regenerate and verify this specific demonstration:
 
-1. Run `node scripts/fixtures/editable-terrain-scene/check-mcp.js`.
-2. Unpack the official npm package for `phaser@4.0.0` locally; keep its `package.json`, `dist/phaser.min.js` and MIT license.
-3. Run `node scripts/check-phaser-scene-browser.js output/editable-terrain-scene/harbor-court-mcp.zip path/to/phaser/package output/phaser-scene`. Set `CHROMIUM` to the executable path if the system Chromium is not usable.
+1. Run `npm ci` to install the pinned Phaser version.
+2. Run `node scripts/fixtures/editable-terrain-scene/check-mcp.js output/phaser-export` to produce both real engine exports.
+3. Verify the Phaser ZIP: `node scripts/check-phaser-scene-browser.js output/phaser-export/harbor-court-phaser-mcp.zip output/phaser-export output/phaser-export/harbor-court-mcp.zip`. Set `CHROMIUM` to the executable path if the system Chromium is not usable.
+4. For the Studio export button proof, run `node scripts/check-phaser-download-browser.js` (set `SPRITEFORGE_BROWSER_PATH` for a custom Chromium binary).
 
-The resulting ZIP includes Phaser and the assets. Extract it and run `node serve.mjs`, then open the printed loopback URL. Move with the arrow keys or WASD. No install or internet access is needed to play that ZIP. This is a tested integration example, not a new Phaser button in the SpriteForge UI or a Phaser terrain brush.
+The resulting ZIP includes Phaser and the assets. Extract it and run `node serve.mjs`, then open the printed loopback URL. Move with the arrow keys or WASD. No install or internet access is needed to play that ZIP. The demo and the Scene Editor ZIP share the runtime code. This is a playable Phaser project, not an editor terrain brush or a game deployment service.
