@@ -22,6 +22,17 @@ const scene = `[gd_scene load_steps=2 format=3]
 script = ExtResource("1")
 `
 
+const nativeScene = `[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scene-main.gd" id="1"]
+[ext_resource type="PackedScene" path="res://terrain-editable.tscn" id="2"]
+
+[node name="SpriteforgeScene" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Terrain" parent="." instance=ExtResource("2")]
+`
+
 const script = `extends Node2D
 
 const TILE := 32
@@ -337,6 +348,28 @@ func verify(args: PackedStringArray) -> void:
     get_tree().quit()
 `
 
-export function sceneGodotProjectFiles() {
-  return { 'project.godot': project, 'scene-main.tscn': scene, 'scene-main.gd': script }
+const nativeScript = script.replace(`    var ground := load_png("res://terrain.png")
+    if ground == null or ground.get_size() != Vector2i(bounds):
+        return fail("Terrain PNG does not match native world dimensions.")
+`, `    if data.get("terrainMode") != "tilemap":
+        return fail("Expected native tilemap terrain mode.")
+    var terrain := get_node_or_null("Terrain") as TileMapLayer
+    if terrain == null or terrain.tile_set == null or terrain.tile_set.tile_size != Vector2i(TILE, TILE):
+        return fail("Expected an editable native Terrain TileMapLayer.")
+    if terrain.tile_set.get_terrain_sets_count() == 0 or terrain.tile_set.get_terrains_count(0) == 0:
+        return fail("Missing native Terrain Connect brush.")
+    print("PASS: scene uses native editable Terrain TileMapLayer (%d cells), with no flattened backdrop." % terrain.get_used_cells().size())
+`).replace(`    var backdrop := Sprite2D.new()
+    backdrop.centered = false
+    backdrop.texture = ImageTexture.create_from_image(ground)
+    add_child(backdrop)
+`, `    # Terrain is the first static scene child; dynamic props/player sort above it.
+`)
+
+export function sceneGodotProjectFiles({ nativeTerrain = false } = {}) {
+  return {
+    'project.godot': project,
+    'scene-main.tscn': nativeTerrain ? nativeScene : scene,
+    'scene-main.gd': nativeTerrain ? nativeScript : script,
+  }
 }

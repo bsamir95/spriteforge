@@ -236,7 +236,9 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
           const { result } = await api('scene.stage.export', args)
           if (!current()) return
           download(result)
-          status('Godot scene ZIP downloaded.')
+          status(result.terrainMode === 'tilemap'
+            ? 'Godot ZIP downloaded. Edit terrain-editable.tscn and press F5 to play.'
+            : 'Godot scene ZIP downloaded.')
         }
       }
     } catch (e) { error(e) }

@@ -217,6 +217,7 @@ export interface SceneStageResult {
   height: number
   tileSize: 32
   assetId?: string
+  terrainMode?: 'tilemap' | 'image'
   data?: string
   mimeType?: 'image/png' | 'application/zip'
   fileName?: string

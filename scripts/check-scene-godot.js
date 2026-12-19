@@ -4,6 +4,8 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { unzipSync } from 'fflate'
 import { sceneGodotProjectFiles } from '../core/scene-godot-project.js'
+import { godotEditableFilenames, tilesetGodotProjectFiles } from '../core/tileset-godot-project.js'
+import { verifyNativeSceneEdit } from './verify-native-scene-edit.js'
 
 const [input, screenshotPath, extra] = process.argv.slice(2)
 if (!input || extra) {
@@ -14,14 +16,31 @@ const project = mkdtempSync(join(tmpdir(), 'spriteforge-scene-godot-'))
 try {
   const path = resolve(input)
   const unpacked = statSync(path).isDirectory()
-  const templates = Object.entries(sceneGodotProjectFiles())
   const png = /^prop-[a-z0-9-]+[.]png$/i
-  const names = new Set(['terrain.png', 'scene.json', ...templates.map(([name]) => name)])
+  const names = new Set(['terrain.png', 'scene.json', 'atlas.png', 'tileset.json', 'map.json', ...godotEditableFilenames,
+    ...Object.keys(sceneGodotProjectFiles())])
   const zip = unpacked ? null : unzipSync(readFileSync(path), { filter: ({ name }) => names.has(name) || png.test(name) })
   const get = (name) => unpacked ? existsSync(join(path, name)) && readFileSync(join(path, name)) : zip[name]
   const manifest = get('scene.json')
   if (!manifest) throw new Error('Scene bundle missing scene.json')
-  const { props } = JSON.parse(Buffer.from(manifest))
+  const { props, terrainMode } = JSON.parse(Buffer.from(manifest))
+  const nativeTerrain = terrainMode === 'tilemap'
+  const templates = Object.entries(sceneGodotProjectFiles({ nativeTerrain }))
+  if (nativeTerrain) {
+    const tileset = JSON.parse(Buffer.from(get('tileset.json')))
+    const map = JSON.parse(Buffer.from(get('map.json')))
+    const expected = tilesetGodotProjectFiles(tileset, map)
+    for (const name of godotEditableFilenames) {
+      const bytes = get(name)
+      if (!bytes || !Buffer.from(expected[name]).equals(Buffer.from(bytes))) throw new Error('Unexpected native scene terrain resource: ' + name)
+      writeFileSync(join(project, name), bytes)
+    }
+    for (const name of ['atlas.png', 'tileset.json', 'map.json']) {
+      const bytes = get(name)
+      if (!bytes?.length) throw new Error('Native scene bundle missing ' + name)
+      writeFileSync(join(project, name), bytes)
+    }
+  }
   if (props != null && !Array.isArray(props)) throw new Error('Invalid props list')
   for (const name of new Set(['terrain.png', 'scene.json', ...(props || []).map(({ image }) => {
     if (typeof image !== 'string' || !png.test(image)) throw new Error('Invalid prop filename')
@@ -39,12 +58,15 @@ try {
   const screenshot = screenshotPath && resolve(screenshotPath)
   if (screenshot) mkdirSync(dirname(screenshot), { recursive: true })
   const godot = process.env.GODOT || 'godot'
-  const args = ['--audio-driver', 'Dummy', '--path', project, '--log-file', join(project, 'godot.log'), '--', '--verify']
+  const env = { ...process.env, XDG_DATA_HOME: project, XDG_CACHE_HOME: project, XDG_CONFIG_HOME: project }
+  const baseArgs = ['--audio-driver', 'Dummy', '--path', project, '--log-file', join(project, 'godot.log')]
+  if (nativeTerrain) verifyNativeSceneEdit({ godot, baseArgs, project, env })
+  const args = [...baseArgs, '--', '--verify']
   if (screenshot) args.push(screenshot)
   else args.unshift('--headless')
   const wrap = screenshot && process.platform === 'linux' && !process.env.DISPLAY
   const run = spawnSync(wrap ? 'xvfb-run' : godot, wrap ? ['-a', godot, ...args] : args, {
-    env: { ...process.env, XDG_DATA_HOME: project, XDG_CACHE_HOME: project },
+    env,
     stdio: 'inherit', timeout: 60_000, windowsHide: true,
   })
   if (run.error) {

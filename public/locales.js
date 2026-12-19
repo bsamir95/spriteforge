@@ -29,6 +29,7 @@ export const translations = {
   "Scene preview ready.": ["Səhnə önizləməsi hazırdır.", "Предпросмотр сцены готов."],
   "A scene can contain up to 32 props.": ["Səhnədə ən çox 32 obyekt ola bilər.", "В сцене может быть до 32 объектов."],
   "Scene saved to Asset Library.": ["Səhnə resurs kitabxanasına saxlanıldı.", "Сцена сохранена в библиотеке ресурсов."],
+  "Godot ZIP downloaded. Edit terrain-editable.tscn and press F5 to play.": ["Godot ZIP-i endirildi. terrain-editable.tscn faylında xəritəni redaktə edin və oynamaq üçün F5 basın.", "ZIP Godot скачан. Измените карту в terrain-editable.tscn и нажмите F5 для запуска."],
   "Godot scene ZIP downloaded.": ["Godot səhnə ZIP-i endirildi.", "ZIP сцены Godot скачан."],
   "Repair mismatched outer edges": ["Uyğun gəlməyən xarici kənarları düzəlt", "Исправить несовпадающие внешние края"],
   "Only the outermost pixels change. Review both versions before saving or downloading.": ["Yalnız ən kənardakı piksellər dəyişir. Saxlamadan və ya endirmədən əvvəl hər iki versiyaya baxın.", "Меняются только крайние пиксели. Просмотрите обе версии перед сохранением или скачиванием."],

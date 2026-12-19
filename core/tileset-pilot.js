@@ -366,6 +366,29 @@ function assertMatchingMap(ctx, pilot, o) {
     'Saved terrain pixels differ from its linked atlas; preview an explicit grid or repair the saved map', 'CONFLICT')
 }
 
+// Use the same verified cell IDs, atlas, and terrain metadata for both
+// standalone terrain exports and playable Scene Editor exports.
+export function linkedTerrainExport(ctx, map, rendered) {
+  const atlas = findAsset(ctx.p, map.atlasId)
+  // tilemap.create also accepts legacy generator atlases, which did not
+  // save a Tileset Creator render profile. Keep their existing PNG path.
+  if (!atlas.tileset?.renderProfile) return null
+  const request = { assetId: map.id }
+  const pilot = inspect(source(ctx, request))
+  permitted(pilot)
+  assertMatchingMap(ctx, pilot, request)
+  check(pilot.preview.data.equals(rendered.data),
+    'Scene terrain has edits not represented by its tile grid; save a matching Tileset Creator map first', 'CONFLICT')
+  return {
+    'atlas.png': pilot.atlasBytes,
+    'tileset.json': jsonFile(pilot.tileset),
+    'map.json': jsonFile(pilot.map),
+    ...Object.fromEntries(Object.entries(tilesetGodotProjectFiles(pilot.tileset, pilot.map))
+      .filter(([name]) => godotEditableFilenames.includes(name))
+      .map(([name, content]) => [name, Buffer.from(content,'utf8')])),
+  }
+}
+
 function save(ctx, pilot, name) {
   permitted(pilot)
   const { p, store } = ctx

@@ -3,6 +3,7 @@ import { bitmap, blit, bounds, check, png } from './raster.js'
 import { digest, findAsset } from './store.js'
 import { zip, jsonFile } from './pack.js'
 import { sceneGodotProjectFiles } from './scene-godot-project.js'
+import { linkedTerrainExport } from './tileset-pilot.js'
 
 const tileSize = 32
 const stageSize = 32
@@ -66,7 +67,7 @@ function prepare(ctx, o) {
   for (const {x,y,raster} of props.slice().sort((a,b)=>a.y-b.y)) {
     blit(preview,raster,Math.floor(x-raster.w/2),y-raster.h)
   }
-  return {scene,width,height,terrain,props,preview}
+  return {scene,map,width,height,terrain,props,preview}
 }
 const publicResult = p => ({ scene:p.scene,width:p.width,height:p.height,tileSize })
 const example = {scene:{mapId:'existing-tileset-map',spawn:[1,1],blocked:[],props:[]}}
@@ -86,19 +87,21 @@ register('scene.stage.save','Save the editable scene layout as a separate asset,
     return {...publicResult(p),assetId:saved.id}
   })
 
-register('scene.stage.export','Export a playable Godot 4 scene with foot-anchor depth sorting and collision.',
+register('scene.stage.export','Export a playable Godot 4 scene with editable Tileset Creator terrain, foot-anchor depth sorting and collision.',
   fields,example,(ctx,o) => {
     const p=prepare(ctx,o)
     const terrain=png(p.terrain), preview=png(p.preview)
-    const entries={'terrain.png':terrain,'preview.png':preview}
+    const editable=linkedTerrainExport(ctx,p.map,p.terrain)
+    const terrainMode=editable ? 'tilemap' : 'image'
+    const entries={'terrain.png':terrain,'preview.png':preview,...editable}
     const props=p.props.map(({raster,assetId,...info})=>{
       const bytes=png(raster)
       entries[info.image]=bytes
       return {...info,width:raster.w,height:raster.h,sha256:digest(bytes)}
     })
-    entries['scene.json']=jsonFile({schemaVersion:1,width:p.width,height:p.height,tileSize,
+    entries['scene.json']=jsonFile({schemaVersion:1,width:p.width,height:p.height,tileSize,terrainMode,
       spawn:p.scene.spawn,blocked:p.scene.blocked,props,terrainSha256:digest(terrain)})
-    for (const [name,contents] of Object.entries(sceneGodotProjectFiles())) entries[name]=Buffer.from(contents,'utf8')
+    for (const [name,contents] of Object.entries(sceneGodotProjectFiles({ nativeTerrain: !!editable }))) entries[name]=Buffer.from(contents,'utf8')
     const archive=zip(entries,{mtime:new Date(2000,0,1)})
-    return {...publicResult(p),data:archive.toString('base64'),mimeType:'application/zip',fileName:'playable-scene-godot.zip'}
+    return {...publicResult(p),terrainMode,data:archive.toString('base64'),mimeType:'application/zip',fileName:'playable-scene-godot.zip'}
   },'read')

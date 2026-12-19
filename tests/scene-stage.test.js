@@ -4,6 +4,7 @@ import { unzipSync } from 'fflate'
 import { studio } from '../sdk.js'
 import { digest } from '../core/store.js'
 import { decode, get, png, bitmap, set } from '../core/raster.js'
+import { courtGrid, makeTextures } from '../scripts/fixtures/editable-terrain-scene/materials.js'
 import { makeSceneDemo } from '../scripts/fixtures/scene-editor/demo.js'
 
 const unpack=r=>unzipSync(Buffer.from(r.data,'base64'))
@@ -83,4 +84,59 @@ test('Scene preview sorts prop pixels by foot Y, not by input order',async t=>{
   ]}})
   assert.deepEqual(get(decode(data(result)),200,112),[200,73,61,255])
   assert.deepEqual(blob(await call('scene.stage.export',{scene:result.scene}),'preview.png'),data(result))
+})
+
+test('Two user-painted base tiles export as a native scene without losing map edits, props, or collision', async t => {
+  const app = studio({ database: ':memory:' })
+  t.after(() => app.close())
+  const call = async (tool, args) => (await app.call(tool, args)).result
+  const { foreground, background, prop } = makeTextures()
+  const baseTiles = { foregroundPng: foreground.toString('base64'), backgroundPng: background.toString('base64'), variants: true }
+  const map = await call('tileset.save', { baseTiles, grid: courtGrid })
+  await call('tilemap.paint', { assetId: map.assetId, points: [[7,3],[7,4]], terrain: 1 })
+  const updated = await call('tileset.preview', { assetId: map.assetId })
+  assert.equal(updated.tileset.authored.assignments.length, 47)
+  assert.equal(updated.validation.seams, 0)
+  const scenery = await call('image.import', { png: prop.toString('base64'), name: 'Harbor shade' })
+  const scene = { mapId: map.assetId, spawn: [2,5], blocked: [[15,4],[15,5]], props: [
+    { assetId: scenery.assetId, x: 224, y: 144, collision: { width: 14, height: 12 } },
+  ] }
+  const saved = await call('scene.stage.save', { scene })
+  const before = await app.call('workspace.inspect')
+  const exported = await call('scene.stage.export', { assetId: saved.assetId })
+  assert.equal(exported.terrainMode, 'tilemap')
+  assert.deepEqual(exported.scene, scene)
+  const files = unpack(exported)
+  const parse = name => JSON.parse(Buffer.from(files[name]))
+  const meta = parse('scene.json')
+  assert.equal(meta.terrainMode, 'tilemap')
+  assert.deepEqual(meta.spawn, scene.spawn)
+  assert.deepEqual(meta.blocked, scene.blocked)
+  assert.deepEqual(meta.props[0].collision, scene.props[0].collision)
+  assert.deepEqual([meta.props[0].x, meta.props[0].y], [224,144])
+  assert.deepEqual(parse('map.json'), updated.map)
+  assert.deepEqual(parse('tileset.json'), updated.tileset)
+  assert.equal(Buffer.from(files['terrain.png']).toString('base64'), updated.data)
+  assert.equal(Buffer.from(files['atlas.png']).toString('base64'), updated.atlasData)
+  assert.match(Buffer.from(files['scene-main.tscn']).toString(), /terrain-editable\.tscn/)
+  assert.match(Buffer.from(files['terrain-editable.tscn']).toString(), /type="TileMapLayer"/)
+  assert.match(Buffer.from(files['terrain-editable.tres']).toString(), /terrains_peering_bit/)
+  assert.equal((await app.call('workspace.inspect')).version, before.version)
+
+  await call('canvas.write_region', { assetId: map.assetId, x: 0, y: 0, width: 1, height: 1,
+    rgba: Buffer.from([252,0,128,255]).toString('base64') })
+  await assert.rejects(app.call('scene.stage.export', { assetId: saved.assetId }), /pixels differ|grid/i)
+})
+
+test('Legacy low-level atlas scenes still export an image-mode standalone project', async t => {
+  const app = studio({ database: ':memory:' })
+  t.after(() => app.close())
+  const call = async (tool, args) => (await app.call(tool, args)).result
+  const atlas = await call('autotile.build_blob47', { tileSize: 32, name: 'Legacy atlas', seed: 8 })
+  const map = await call('tilemap.create', { assetId: atlas.assetId, grid: ['000','110','000'] })
+  const { data, terrainMode } = await call('scene.stage.export', { scene: { mapId: map.assetId, spawn:[0,0], blocked:[], props:[] } })
+  assert.equal(terrainMode, 'image')
+  const files = unzipSync(Buffer.from(data, 'base64'))
+  assert.equal(files['terrain-editable.tscn'], undefined)
+  assert.ok(files['terrain.png'] && files['scene-main.tscn'])
 })
