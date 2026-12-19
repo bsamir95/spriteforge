@@ -1,5 +1,8 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Imported demo sample (AI-generated original)": ["İdxal edilmiş demo nümunəsi (əsli AI ilə çəkilib)", "Импортированный демо-образец (оригинал создан ИИ)"],
+  "Generated locally from a SpriteForge recipe": ["SpriteForge resepti ilə yerli yaradılıb", "Создано локально из рецепта SpriteForge"],
+  "This bundled illustration is not a local generator result.": ["Bu hazır nümunə yerli generatorun nəticəsi deyil.", "Этот готовый образец не является результатом локального генератора."],
   "Scene player": ["Oyunçu personajı", "Персонаж игрока"],
   "Test avatar": ["Sınaq personajı", "Тестовый персонаж"],
   "Choose a library sprite with Idle and Walk clips. This uses the selected view, not a four-direction set.": ["Kitabxanadan Idle və Walk klipləri olan sprit seçin. Dörd istiqamət dəsti yox, seçilmiş görünüş istifadə olunur.", "Выберите спрайт из библиотеки с клипами Idle и Walk. Используется выбранный ракурс, а не набор из четырёх направлений."],

@@ -302,12 +302,17 @@ function inspector() {
     return
   }
   if (s.ins === 'properties') {
+    const aiDemo = a.source === 'Sample artwork' && a.provenance === 'Built-in image_gen · sample/PROMPTS.md'
+    const localIllustration = a.source === 'Procedural' && !!a.generator?.kind && !!a.artVersion
+    const origin = aiDemo ? 'Imported demo sample (AI-generated original)'
+      : localIllustration ? 'Generated locally from a SpriteForge recipe' : a.source
     node.innerHTML = `<div class="props">
       <h3>${esc(a.name)}</h3>
       ${a.tileset ? B('makeMap', 'map', 'Build tilemap', 'outline', 'Build tilemap') : ''}
       <div class="row muted">${a.width} × ${a.height} px ${grow}v${a.version}</div>
       <div class="row">${esc(t(a.category))} ${grow}<span class="accent">${esc(t(a.status))}</span></div>
-      <small>${esc(a.source)} · ${esc(a.perspective)}</small>
+      <small data-asset-origin>${esc(t(origin))} · ${esc(a.perspective)}</small>
+      ${aiDemo ? `<small>${esc(t('This bundled illustration is not a local generator result.'))}</small>` : ''}
       ${B('metadata', 'pencil', 'Edit properties', 'outline', 'Edit properties')}${B('resize', 'scaling', 'Resize canvas', 'outline', 'Resize canvas')}
       ${B('adjust', 'sun', 'Color adjustments', 'outline', 'Color adjustments')}${B('quality', 'scan-line', 'Quality lab', 'outline', 'Quality lab')}
       ${a.artVersion ? B('remix', 'wand-sparkles', 'Change style', 'soft', 'Change style') : ''}

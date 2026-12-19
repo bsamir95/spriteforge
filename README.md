@@ -118,7 +118,7 @@ Open the project menu and choose **Save editable project** to download a `.sprit
 
 ## Compare styles before committing an asset
 
-The same cottage is rendered with one seed in Pixel art, Flat vector, Cartoon, Watercolor, Pen & ink, and Neon. Click a version to inspect it, use **Generate** to save it as editable layers, or export the group as a ZIP.
+The same **local cottage recipe** is rendered with one seed in Pixel art, Flat vector, Cartoon, Watercolor, Pen & ink, and Neon. This is separate from the imported AI-generated starter cottage in Woodland Tales. Compare does not restyle the starter PNG or other uploaded images. Click a version to inspect it, use **Generate** to save it as editable layers, or export the group as a ZIP.
 
 ![Generator Lab showing the same cottage in six styles side by side](docs/images/compare.png)
 
@@ -129,7 +129,7 @@ The same cottage is rendered with one seed in Pixel art, Flat vector, Cartoon, W
 | Watercolor PNG | Painterly sprites with continuous tones and alpha. |
 | Sprite sheet or atlas ZIP | Groups of sprites or animated frames with metadata. Check frame order and crop bounds before import. |
 
-The [style contact sheet](docs/images/styles.png) also compares an oak, potion, and mushroom across all six styles.
+The [style contact sheet](docs/images/styles.png) also compares an oak, potion, and mushroom across all six styles. To rerender this procedural showcase, run `node scripts/showcase.js`. To check a fresh project, a neutral backdrop, and PNG pixel parity across interfaces, see [Local style pilot](docs/LOCAL-STYLE-PILOT.md).
 
 <details>
 <summary>In-app guide and settings screenshots</summary>
