@@ -33,6 +33,7 @@ import { clipFrameIndices, clipSettings, clipOrder } from './clips.js'
 import { openGameMetadataPanel } from './game-metadata-panel.js'
 import { openWorkspaceRecovery } from './workspace-recovery-panel.js'
 import { openMeshPanel } from './mesh-panel.js'
+import { openKitEdit } from './kit-edit-panel.js'
 const field = (name, text, val = '', type = 'text', attrs = '') =>
   `<label class="control">${esc(t(text))}<input name="${name}" type="${type}" value="${esc(val)}" ${attrs}></label>`
 const num = (key, title, v, min = 1, max = 2048) =>
@@ -2144,6 +2145,8 @@ export async function panelAction(key, v, el) {
         ['importReusableAsset', 'package-open', 'Import reusable asset ZIP'],
         ['importReusablePack', 'package', 'Import reusable asset pack ZIP'],
       ])
+    case 'kitEdit':
+      return openKitEdit({ dialog, esc, api, change, action, download, project: p, s })
     case 'exportReusablePack': {
       const limit = 12
       if (!p.assets.length) return toast('No assets to export')

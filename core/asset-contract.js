@@ -10,6 +10,11 @@ export function snapshotRenderProfile(style) {
 }
 
 function pixelGrid(a) {
+  if (Number.isSafeInteger(a.kitPixelGrid) && a.kitPixelGrid > 0 &&
+    a.kitPixelGrid <= Math.min(a.width, a.height)) {
+    const step = a.kitPixelGrid
+    return { step, span: [a.width, a.height].map(n => Math.floor(n / step) * step), origin: [0, 0] }
+  }
   const { style, revision, width, height, resolution } = a.generator ?? {}
   if (style !== 'pixel' || revision !== 2 || width !== a.width || height !== a.height || !resolution) return null
   const step = Math.max(1, Math.min(Math.floor(Math.min(width, height) / 16), Math.round(Math.max(width, height) / resolution)))
@@ -77,6 +82,7 @@ export function describeAssetContract(a, image, bytes, style, frame) {
     pixelGrid: grid ? { ...grid, aligned: aligned(image, grid) } : null,
     palette: { colors: paletteColors, truncated: tooManyColors, locked: style.locked, outsidePalettePixels },
     sha256: { png: digest(bytes), rgba: pixelHash },
+    ...(a.kitEdit ? { kitEdit: a.kitEdit } : {}),
     ...(a.importedContract ? { originalProvenance: a.importedContract.originalProvenance ?? { source: a.importedContract.source, sha256: a.importedContract.sha256 } } : {}),
   }
 }

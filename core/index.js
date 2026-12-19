@@ -1,4 +1,5 @@
 import './automation.js'
+import './kit-edit.js'
 import './advanced.js'
 import './hybrid.js'
 import './transition-preview.js'

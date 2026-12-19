@@ -196,6 +196,10 @@ In other stdio clients use `node` as the command and the same two arguments. Omi
 
 For REST, run the Studio server. `GET /api/tools` returns the tool schemas. Call `POST /api/call` with JSON in the form `{"tool":"workspace.brief","args":{"projectId":"woodland"}}`. Paths, tool names and argument values are shared across locales.
 
+### Kit Edit
+
+Preview and apply one reusable edit recipe to 1–12 static sprites, with per-asset QA and one whole-kit Undo. See the [Kit Edit workflow and API](docs/KIT-EDIT.md).
+
 ## Local data and providers
 
 The server binds to `127.0.0.1` and is intended for a trusted local user. Keep it local. Connect only trusted MCP clients. Tools can modify projects and configured providers may transmit images.

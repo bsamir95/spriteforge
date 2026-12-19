@@ -1,6 +1,7 @@
 import { z, register, tools, label, id, int, list } from './registry.js'
 import { findAsset } from './store.js'
 import { png, resize, check } from './raster.js'
+import { kitEditFields, kitEditCommitFields, runKitEdit } from './kit-edit.js'
 
 register(
   'system.search',
@@ -179,7 +180,7 @@ function batch(ctx, o, preview) {
     try {
       const entry = tools.get(step.tool)
       check(
-        entry?.effect === 'write' && step.tool !== 'workflow.batch',
+        entry?.effect === 'write' && !['workflow.batch', 'workflow.kit_edit_commit'].includes(step.tool),
         'Only direct local edits are supported',
       )
       if (step.as) check(step.as !== 'last' && !bindings.has(step.as), 'Step aliases must be unique')
@@ -225,16 +226,23 @@ function batch(ctx, o, preview) {
 register(
   'workflow.batch',
   'Execute local mutations atomically. Bind an output with as and reuse $name.assetId, $name.layerId, or $last. Enable review to include a preview and QA.',
-  { steps, review: z.boolean().default(false) },
+  { steps: steps.optional(), review: z.boolean().default(false), kitEdit: z.strictObject(kitEditCommitFields).optional() },
   example,
-  (c, o) => batch(c, o, false),
+  (c, o) => {
+    check(Boolean(o.steps) !== Boolean(o.kitEdit), 'Supply either steps or kitEdit')
+    check(!o.kitEdit || o.expectedVersion !== undefined, 'Kit commit requires expectedVersion')
+    return o.kitEdit ? runKitEdit(c, o.kitEdit, true) : batch(c, o, false)
+  },
 )
 register(
   'workflow.preview',
   'Dry run a batch in a rolled-back transaction. Returns preview and QA. All generated IDs are temporary. Reuse the same steps and expectedVersion with workflow.batch to commit.',
-  { steps },
+  { steps: steps.optional(), kitEdit: z.strictObject(kitEditFields).optional() },
   example,
-  (c, o) => batch(c, o, true),
+  (c, o) => {
+    check(Boolean(o.steps) !== Boolean(o.kitEdit), 'Supply either steps or kitEdit')
+    return o.kitEdit ? runKitEdit(c, o.kitEdit, false) : batch(c, o, true)
+  },
   'preview',
 )
 register(

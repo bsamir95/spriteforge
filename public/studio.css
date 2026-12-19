@@ -1542,3 +1542,10 @@ body.focus {
 .bone-curve-graph .curve-sample { fill: currentColor; opacity: .55; }
 .curve-values { width: 100%; border-collapse: collapse; text-align: start; }
 .curve-values th, .curve-values td { text-align: start; padding: 4px 8px; border-block-end: 1px solid var(--line); }
+
+.kit-assets, .kit-fields, .kit-actions, .kit-pictures { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+.kit-assets { max-height: 175px; overflow: auto; padding: 8px 0; }
+#kit-operations code { overflow-wrap: anywhere; }
+.kit-pictures figure { margin: 0; flex: 1 1 130px; }
+.kit-pictures img { width: min(160px, 100%); aspect-ratio: auto; image-rendering: pixelated; }
+#kit-results article { border-top: 1px solid var(--line); margin: 8px 0; padding: 8px 0; }

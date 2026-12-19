@@ -2,6 +2,7 @@ import { crc32, inflateRawSync } from 'node:zlib'
 import { register, result, z } from './registry.js'
 import { bounds, check, decode } from './raster.js'
 import { digest } from './store.js'
+import { kitEditRecipeSchema } from './kit-edit-operations.js'
 
 export const zipLimit = 18_000_000
 export const metadataLimit = 512 * 1024
@@ -73,6 +74,10 @@ const text = z.string()
 const hash = z.string().regex(/^[a-f0-9]{64}$/)
 const pixels = z.int().nonnegative()
 const origin = z.object({ source: text.max(128), sha256: z.object({ png: hash, rgba: hash }) })
+const kitEdit = z.strictObject({
+  schemaVersion: z.literal(1), recipe: kitEditRecipeSchema, recipeSha256: hash,
+  source: z.strictObject({ assetId: z.string().regex(/^[a-zA-Z0-9_-]{1,64}$/), pngSha256: hash, version: z.int().positive() }),
+})
 const contract = z.strictObject({
   schemaVersion: z.literal(1), name: text.min(1).max(96), description: text.max(metadataLimit),
   image: z.literal('asset.png'), width: axis, height: axis, pivot: z.tuple([number, number]),
@@ -80,7 +85,7 @@ const contract = z.strictObject({
   source: text.max(128), seed: number.nullable(), renderer: text.max(128).nullable(), rendererRevision: number.nullable(),
   collision: z.strictObject({ x: number, y: number, width: number, height: number }).optional(),
   recipe: z.record(text, z.unknown()).nullable(), renderProfile: z.record(text, z.unknown()).nullable(),
-  camera: z.record(text, z.unknown()).optional(), originalProvenance: origin.optional(),
+  camera: z.record(text, z.unknown()).optional(), originalProvenance: origin.optional(), kitEdit: kitEdit.optional(),
   generatorPixelsChanged: z.boolean().nullable(),
   bounds: z.strictObject({ x: pixels, y: pixels, w: axis, h: axis }),
   margin: z.strictObject({ left: pixels, top: pixels, right: pixels, bottom: pixels }),
@@ -156,7 +161,9 @@ export function parseReusableMetadata(json) {
     const parsed = contract.safeParse(raw)
     check(parsed.success, 'Invalid reusable asset metadata contract')
     const meta = parsed.data
-  return meta
+    check(!meta.kitEdit || digest(JSON.stringify(meta.kitEdit.recipe)) === meta.kitEdit.recipeSha256,
+      'Kit Edit recipe hash mismatch')
+    return meta
 }
 export const verifyReusablePixels = verify
 export function addReusableAsset(p, store, meta, image) {
@@ -165,6 +172,9 @@ export function addReusableAsset(p, store, meta, image) {
       source: 'Import',
       provenance: 'Spriteforge reusable asset ZIP',
       importedContract: meta,
+      ...(meta.kitEdit ? { kitEdit: meta.kitEdit } : {}),
+      ...(meta.kitEdit && meta.pixelGrid?.aligned && meta.pixelGrid?.origin.every(n => n === 0)
+        ? { kitPixelGrid: meta.pixelGrid.step } : {}),
       pivot: [meta.pivot[0] / meta.width, meta.pivot[1] / meta.height],
       ...(meta.collision ? { collision: meta.collision } : {}),
     })

@@ -85,3 +85,48 @@ export function studio(options?: { projectId?: string; database?: string }): {
   ): Promise<ResponseMeta & { file: string; mimeType: string }>
   close(): void
 }
+
+export type KitEditOperation =
+  | { type: 'remap'; mapping: { from: string; to: string }[] }
+  | { type: 'normalize'; palette: string[] }
+  | { type: 'outline'; color: string }
+  | { type: 'shadow'; color: string; dx?: number; dy?: number }
+  | { type: 'margin'; pixels: number }
+  | { type: 'pivot'; x: number; y: number }
+  | { type: 'resize'; scale: 1 | 2 | 3 | 4 }
+  | { type: 'mirror'; axis: 'x' | 'y' }
+
+export interface KitEditRecipe { version: 1; operations: KitEditOperation[] }
+export interface KitEditRequest {
+  assetIds: string[]
+  recipe: KitEditRecipe
+  mode?: 'copy' | 'in-place'
+  expectedVersion?: number
+}
+export interface KitEditCommitRequest extends KitEditRequest {
+  expectedVersion: number
+  previewToken: string
+}
+export interface KitEditImage {
+  width: number
+  height: number
+  pngSha256: string
+  data?: string
+  metadata: Record<string, unknown>
+}
+export interface KitEditResult {
+  items: {
+    assetId: string
+    name: string
+    outputAssetId?: string
+    before: KitEditImage | null
+    after: KitEditImage | null
+    qa: { pass: boolean; issues: string[]; warnings: string[]; code?: string }
+  }[]
+  pass: boolean
+  previewToken: string | null
+  recipe: KitEditRecipe
+  mode: 'copy' | 'in-place'
+  committed: boolean
+  assetIds?: string[]
+}
