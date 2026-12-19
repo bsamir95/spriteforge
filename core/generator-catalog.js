@@ -2,6 +2,7 @@ import { library } from './content.js'
 import { styles, subjects } from './illustration.js'
 import { capabilities } from './providers.js'
 import { tools } from './registry.js'
+import { itemKitCamera, itemKitFullSubjects, itemKitSubjects } from './item-kit.js'
 
 const families = [
   ['built-in', 'Built-in procedural'],
@@ -90,6 +91,10 @@ export function generatorCatalog(profile) {
     defaultStyle: profile.renderer || 'pixel',
     styles: renderStyles,
     subjects: renderSubjects,
+    itemKit: { projection: 'item-kit', subjects: itemKitSubjects, sizes: [32,64], resolution: 32,
+      style: 'pixel', camera: itemKitCamera, revision: 2,
+      framing: { full: { subjects: itemKitFullSubjects } },
+      example: { kind: 'lantern', style: 'pixel', width: 32, height: 32, resolution: 32, projection: 'item-kit', seed: 193 } },
     examples: [illustration.example, { kind: 'cottage', style: 'watercolor', mood: 'dusk' }],
     sources: families.map(([id, name]) => ({ id, name, entries: entries.filter((entry) => entry.source === id).map((entry) => entry.id) })),
     entries,

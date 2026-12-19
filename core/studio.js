@@ -29,6 +29,8 @@ const kind = z.enum(Object.keys(subjects)),
 const dimension = int(16, 1024)
 const settings = {
   kind,
+  projection: z.literal('item-kit').optional(),
+  framing: z.enum(['original', 'full']).optional(),
   revision: int(1, 2).default(2),
   style: renderer.optional(),
   seed: int(0, 2147483647).default(42),
@@ -57,6 +59,7 @@ const sample = (data, name = 'preview.png') => ({
 })
 function options(input, profile) {
   const { projectId, expectedVersion, ...raw } = input
+  if (raw.framing === 'original') delete raw.framing
   return recipe.parse({ ...raw, style: raw.style || profile.renderer || 'pixel' })
 }
 export function compose(input, profile = {}) {
@@ -85,6 +88,7 @@ export function saveArt(c, art, extra = {}) {
     description: config.description ?? '',
     renderProfile: snapshotRenderProfile(c.p.style),
     generatedPixelHash: art.validation.sha256,
+    ...(config.projection === 'item-kit' ? { pivot: [.5, 25 / 32], perspective: 'Three-quarter' } : {}),
     source: 'Procedural',
     seed: config.seed,
     renderer: config.style,

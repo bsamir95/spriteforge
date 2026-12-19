@@ -87,6 +87,8 @@ export async function openGenerator(download, remix = false) {
     subjects.find((v) => v.id === new URLSearchParams(location.search).get('kind'))?.id ||
     'oak'
   let style = base.style || s.renderStyle || catalog.defaultStyle
+  let kit = base.projection === 'item-kit'
+  const fullFramingSubjects = new Set(catalog.itemKit?.framing?.full?.subjects ?? [])
   let currentPng = '',
     acceptedPreview,
     group = false,
@@ -114,6 +116,11 @@ export async function openGenerator(download, remix = false) {
  <button type="button" id="shuffle" aria-label="${esc(t('Random seed'))}" title="${esc(t('Random seed'))}" class="outline">${I('dices')}</button>
  </div>
  <div class="split">${control('Season', 'season', ['summer', 'autumn', 'winter', 'spring'], base.season || 'summer')}${control('Lighting', 'light', ['left', 'right'], base.light || (/right/i.test(s.p.style.lighting) ? 'right' : 'left'))}${control('Mood', 'mood', ['day', 'dusk', 'frost'], base.mood || 'day')}</div>
+ <div class="split" id="itemKitControls" hidden>
+ <label class="toggle"><input type="checkbox" name="itemKit" ${kit ? 'checked' : ''}> ${esc(t('Item kit 3/4'))}</label>
+ <label class="control">${esc(t('Kit size'))}<select name="kitSize"><option value="32">32 × 32</option><option value="64" ${base.width === 64 ? 'selected' : ''}>64 × 64</option></select></label>
+ ${control('Framing', 'framing', ['original', 'full'], base.framing || 'original')}
+ </div>
  <label class="control">${esc(t('Design note'))}<input name="description" type="text" maxlength="300" value="${esc(base.description || original?.description || '')}" placeholder="${esc(t('Optional. Saved with the asset; does not change the artwork.'))}"></label>
  <details class="moreSettings"><summary>${esc(t('Details & color'))}</summary>
  <div class="split">${number('Detail %', 'detail', Math.round((base.detail ?? 1) * 100), 0, 200)}${number('Pixel resolution', 'resolution', base.resolution || 80, 16, 512)}
@@ -165,6 +172,9 @@ export async function openGenerator(download, remix = false) {
     }
     if (fields.description.value.trim()) o.description = fields.description.value.trim()
     if (style === 'pixel') o.resolution = +resolution.value
+    if (kit) Object.assign(o, { projection: 'item-kit', width: +fields.kitSize.value, height: +fields.kitSize.value, resolution: 32 })
+    if (kit && !group && !comparing && style === 'pixel' && fullFramingSubjects.has(subject) && fields.framing.value === 'full')
+      o.framing = 'full'
     if (fields.tint.checked) o.accent = accent.value
     if (['oak', 'pine', 'cherry'].includes(subject))
       Object.assign(o, {
@@ -193,6 +203,18 @@ export async function openGenerator(download, remix = false) {
           : `import { studio } from 'spriteforge'\nconst client = studio({ projectId: '${s.projectId}' })\nawait client.save('${name}', ${opts}, 'output.${group || comparing ? 'zip' : 'png'}')\nclient.close()`
   }
   function sync() {
+    const eligible = !group && !comparing && style === 'pixel' && catalog.itemKit?.subjects.includes(kind)
+    if (!eligible) kit = false
+    fields.itemKit.checked = kit
+    fields.kitSize.disabled = !kit
+    const framingEligible = eligible && kit && fullFramingSubjects.has(kind)
+    fields.framing.disabled = !framingEligible
+    fields.framing.closest('label').hidden = !framingEligible
+    $('#itemKitControls').hidden = !eligible
+    for (const key of ['width','height','resolution','detail','season','mood']) {
+      fields[key].disabled = kit
+      fields[key].parentElement.hidden = kit
+    }
     for (let btn of root.querySelectorAll('button[data-kind]'))
       btn.classList.toggle('picked', group ? queue.has(btn.dataset.kind) : btn.dataset.kind === kind)
     for (let btn of root.querySelectorAll('button[data-style]'))
@@ -215,7 +237,7 @@ export async function openGenerator(download, remix = false) {
     $('#packMode').classList.toggle('active', group)
     $('#savePng').hidden = group || comparing
     $('.treeSettings').hidden = !group && !['oak', 'pine', 'cherry'].includes(kind)
-    fields.resolution.parentElement.hidden = style !== 'pixel' && !comparing
+    fields.resolution.parentElement.hidden = kit || (style !== 'pixel' && !comparing)
     if (root.dataset.style !== kind) {
       root.dataset.style = kind
       tiles(
@@ -253,7 +275,7 @@ export async function openGenerator(download, remix = false) {
           ? t('Select a style to inspect it')
           : group
             ? t('Contact sheet')
-            : `${fields.width.value} × ${fields.height.value} px`
+            : `${r.recipe.width} × ${r.recipe.height} px`
         $('#artInfo').textContent = comparing
           ? t('Same seed · 6 styles')
           : group
@@ -303,6 +325,7 @@ export async function openGenerator(download, remix = false) {
     sync()
   }
   root.oninput = (e) => {
+    if (e.target.name === 'itemKit') kit = e.target.checked
     if (e.target.name === 'accent') fields.tint.checked = true
     sync()
   }

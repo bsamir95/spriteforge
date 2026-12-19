@@ -2,6 +2,7 @@ import { renderArt as v1 } from './art-v1.js'
 import { Resvg } from '@resvg/resvg-js'
 import { bitmap, blit, resize, nearest, map, clamp, color, hex, check } from './raster.js'
 import { random } from './content.js'
+import { renderItemKit } from './item-kit.js'
 
 export const styles = {
   pixel: 'Pixel art',
@@ -1153,6 +1154,8 @@ function washPaper(b, seed) {
   return b
 }
 export function renderArt(o, profile = {}) {
+  check(o.framing === undefined || o.projection === 'item-kit', 'Full framing requires Item Kit projection')
+  if (o.projection === 'item-kit') return renderItemKit(o, profile)
   if (o.revision === 1) return v1(o, profile)
   const g = painter(o, profile)
   if (['pine', 'oak', 'cherry', 'palm'].includes(o.kind)) forest(g, o)
