@@ -202,11 +202,13 @@ def fishing_gear():
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output',type=Path)
+    parser.add_argument('--lighting',choices=('day','dusk'),default='day')
     args=parser.parse_args(); f=args.output;f.mkdir(parents=True,exist_ok=True)
+    light=args.lighting
     recipes=json.loads(Path(__file__).with_name('facades.json').read_text())
     for slug,key in [('office','customs-house'),('shade-house','dye-shop')]:
-        full,parts=facade_layers(recipes[key]);full.png('day',f/(slug+'.png'))
-        for i,layer in enumerate(parts.values()): layer.png('day',f/f'{slug}-{i}.png')
+        full,parts=facade_layers(recipes[key]);full.png(light,f/(slug+'.png'))
+        for i,layer in enumerate(parts.values()): layer.png(light,f/f'{slug}-{i}.png')
     sprites={
       'shore-top':quay_edge(126,0),'shore-bottom':quay_edge(127,126),
       'dock':dock(),'skiff':working_skiff(),'ripples':ribbons(501),'ripples-low':ribbons(879),'planter':curb_planter(),
@@ -214,10 +216,10 @@ def main():
       'water':basin(),'mooring':mooring(),'entry-paving':entry_paving(),
       'market-stone':market_shade(),
     }
-    for name,s in sprites.items():s.png('day',f/(name+'.png'))
-    for i in range(7):limestone(i).png('day',f/f'paver-{i}.png')
+    for name,s in sprites.items():s.png(light,f/(name+'.png'))
+    for i in range(7):limestone(i).png(light,f/f'paver-{i}.png')
     hand=Sprite(24*6,32)
     for i in range(6):hand.im.paste(dockhand(i).im,(24*i,0))
-    hand.png('day',f/'dockhand-sheet.png')
+    hand.png(light,f/'dockhand-sheet.png')
 
 if __name__=='__main__': main()
