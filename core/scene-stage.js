@@ -6,6 +6,7 @@ import { sceneGodotProjectFiles } from './scene-godot-project.js'
 import { scenePhaserProjectFiles } from './scene-phaser-project.js'
 import { godotEditableFilenames, tilesetGodotProjectFiles } from './tileset-godot-project.js'
 import { linkedTerrainExport } from './tileset-pilot.js'
+import { scenePlayerClips } from '../public/scene-player-clips.js'
 
 const tileSize = 32
 const stageSize = 32
@@ -16,10 +17,39 @@ const collisionSpec = z.strictObject({ width: int(1,64), height: int(1,64) })
 const sceneSchema = z.strictObject({
   mapId: id,
   spawn: cell,
+  player: z.strictObject({ assetId: id }).optional(),
   props: z.array(z.strictObject({ assetId: id, x: point, y: point, collision: collisionSpec.optional() })).max(32),
   blocked: z.array(cell).max(stageSize ** 2),
 })
 const fields = { scene: sceneSchema.optional(), assetId: id.optional() }
+
+function preparePlayer(ctx, player) {
+  if (!player) return undefined
+  const asset = findAsset(ctx.p, player.assetId)
+  const orders = scenePlayerClips(asset)
+  check(orders, 'Choose a player with an Idle clip and a Walk clip with at least two frames (up to 32 frames per clip).')
+  const still = ctx.store.render(asset, orders.idle[0])
+  const visible = bounds(still)
+  check(visible, 'The first Idle frame has no visible pixels.')
+  // Use the first Idle frame's baseline as a stable ground point. Preserve
+  // the full source canvas and use this SAME anchor for every frame.
+  const anchor = [Math.floor(asset.width / 2), visible.y + visible.h]
+  return { asset, still, orders, anchor }
+}
+
+function exportPlayer(ctx, player) {
+  if (!player) return {}
+  const { asset, orders, anchor } = player
+  const playerFrames = {}
+  const clips = Object.fromEntries(Object.entries(orders).map(([state, indices]) => [state, indices.map(index => {
+    const image = 'player-' + index + '.png'
+    const pixels = index === orders.idle[0] ? player.still : ctx.store.render(asset, index)
+    check(bounds(pixels), 'Player ' + state + ' frame ' + (index + 1) + ' has no visible pixels.')
+    playerFrames[image] = png(pixels)
+    return { image, duration: asset.frames[index].duration }
+  })]))
+  return { actor: { width: asset.width, height: asset.height, anchor, clips }, playerFrames }
+}
 
 function prepare(ctx, o) {
   check(Boolean(o.scene) !== Boolean(o.assetId), 'Choose a scene draft or saved scene')
@@ -65,15 +95,18 @@ function prepare(ctx, o) {
     }
     return {...entry, raster:propRasters.get(asset.id), image:'prop-'+i+'.png'}
   })
+  const player=preparePlayer(ctx,scene.player)
+  const drawn=props.map(({x,y,raster})=>({x,y,raster,anchor:[raster.w/2,raster.h]}))
+  if (player) drawn.push({x:playerX,y:playerY,raster:player.still,anchor:player.anchor})
   const preview=blit(bitmap(width,height),terrain)
-  for (const {x,y,raster} of props.slice().sort((a,b)=>a.y-b.y)) {
-    blit(preview,raster,Math.floor(x-raster.w/2),y-raster.h)
+  for (const {x,y,raster,anchor} of drawn.sort((a,b)=>a.y-b.y)) {
+    blit(preview,raster,Math.floor(x-anchor[0]),y-anchor[1])
   }
-  return {scene,map,width,height,terrain,props,preview}
+  return {scene,map,width,height,terrain,props,preview,player}
 }
 const publicResult = p => ({ scene:p.scene,width:p.width,height:p.height,tileSize })
 const example = {scene:{mapId:'existing-tileset-map',spawn:[1,1],blocked:[],props:[]}}
-register('scene.stage.preview','Preview a linked tilemap, static props, blocked cells and player start without writing.',
+register('scene.stage.preview','Preview a linked tilemap, static props, blocked cells, player start and optional library player without writing.',
   fields,example,(ctx,o) => {
     const p=prepare(ctx,o)
     return {...publicResult(p),data:png(p.preview).toString('base64'),mimeType:'image/png',fileName:'scene-preview.png'}
@@ -82,14 +115,14 @@ register('scene.stage.preview','Preview a linked tilemap, static props, blocked 
 register('scene.stage.save','Save the editable scene layout as a separate asset, without modifying source terrain or props.',
   {...fields,name:label.optional()},example,(ctx,o) => {
     const p=prepare(ctx,o)
-    const references=[...new Set([p.scene.mapId,...p.scene.props.map(prop=>prop.assetId)])]
+    const references=[...new Set([p.scene.mapId,...p.scene.props.map(prop=>prop.assetId),...(p.scene.player ? [p.scene.player.assetId] : [])])]
     const saved=ctx.store.add(ctx.p,o.name??'Playable scene','Environments',[{name:'Scene preview',image:p.preview}],
       {sceneStage:p.scene,references,tileSize,source:'Scene Editor'})
     saved.layers[0].locked=true
     return {...publicResult(p),assetId:saved.id}
   })
 
-register('scene.stage.export','Export a playable Godot 4 project (default) or a standalone offline Phaser 4 project. Phaser needs a linked 32px Tileset Creator map.',
+register('scene.stage.export','Export a playable Godot 4 project (default) or a standalone offline Phaser 4 project, with the selected player Idle and Walk clips when provided. Phaser needs a linked 32px Tileset Creator map.',
   {...fields,target:z.enum(['godot','phaser']).default('godot')},example,(ctx,o) => {
     const p=prepare(ctx,o)
     const terrain=png(p.terrain)
@@ -103,11 +136,12 @@ register('scene.stage.export','Export a playable Godot 4 project (default) or a 
       files[info.image]=bytes
       return {...info,width:raster.w,height:raster.h,sha256:digest(bytes)}
     })
+    const { actor, playerFrames }=exportPlayer(ctx,p.player)
     const manifest={schemaVersion:1,width:p.width,height:p.height,tileSize,terrainMode,
-      spawn:p.scene.spawn,blocked:p.scene.blocked,props,terrainSha256:digest(terrain)}
+      spawn:p.scene.spawn,blocked:p.scene.blocked,props,terrainSha256:digest(terrain),...(actor ? {player:actor} : {})}
     let entries
     if (o.target === 'phaser') {
-      entries=scenePhaserProjectFiles({manifest,...editable,props:files})
+      entries=scenePhaserProjectFiles({manifest,...editable,props:files,playerFrames})
     } else {
       entries={'terrain.png':terrain,'preview.png':png(p.preview)}
       if (editable) {
@@ -117,9 +151,9 @@ register('scene.stage.export','Export a playable Godot 4 project (default) or a 
         const native=tilesetGodotProjectFiles(editable.tileset,editable.map)
         for (const name of godotEditableFilenames) entries[name]=Buffer.from(native[name],'utf8')
       }
-      Object.assign(entries,files)
+      Object.assign(entries,files,playerFrames)
       entries['scene.json']=jsonFile(manifest)
-      for (const [name,contents] of Object.entries(sceneGodotProjectFiles({ nativeTerrain: !!editable }))) entries[name]=Buffer.from(contents,'utf8')
+      for (const [name,contents] of Object.entries(sceneGodotProjectFiles({ nativeTerrain: !!editable, animatedPlayer: !!actor }))) entries[name]=Buffer.from(contents,'utf8')
     }
     const archive=zip(entries,{mtime:new Date(2000,0,1)})
     return {...publicResult(p),target:o.target,terrainMode,data:archive.toString('base64'),mimeType:'application/zip',

@@ -46,6 +46,12 @@ try {
   const scene = { mapId, spawn: [2,5], blocked: [[15,4],[15,5]], props: [
     { assetId: propId, x: 224, y: 144, collision: { width: 14, height: 12 } },
   ] }
+  if (process.argv.includes('--player')) {
+    const keeper = await call('generator.create_character', {
+      name: 'Harbor keeper', character: 'orchard-keeper', motion: 'modular-study', facing: 'down',
+    })
+    scene.player = { assetId: keeper.assetId }
+  }
   const draftScene = await call('scene.stage.preview', { scene })
   const saved = await call('scene.stage.save', { scene, name: 'Harbor Court MCP' })
   const reopened = await call('scene.stage.preview', { assetId: saved.assetId })
@@ -72,15 +78,25 @@ try {
   const phaserFiles = unzipSync(phaserZip)
   for (const name of ['scene.json','tileset.json','map.json','atlas.png','prop-0.png'])
     assert.deepEqual(phaserFiles['assets/' + name], files[name], 'Both engines use the same ' + name)
+  if (scene.player) {
+    assert.equal(meta.player.clips.idle.length, 4)
+    assert.equal(meta.player.clips.walk.length, 8)
+    for (const { image, duration } of [...meta.player.clips.idle, ...meta.player.clips.walk]) {
+      const expected = await call('render.preview', { assetId: scene.player.assetId, frame: Number(image.match(/\d+/)[0]) })
+      assert.equal(b64(Buffer.from(files[image])), expected.image)
+      assert.deepEqual(phaserFiles['assets/' + image], files[image])
+      assert.ok(duration >= 10)
+    }
+  } else assert.equal(meta.player, undefined)
   assert.ok(phaserFiles['vendor/phaser.min.js'])
   assert.ok(phaserFiles['vendor/PHASER-LICENSE.md'])
   assert.equal(phaserFiles['terrain.png'], undefined)
-  const output = process.argv[2] || 'output/editable-terrain-scene'
+  const output = process.argv.slice(2).find(arg=>!arg.startsWith('--')) ?? (scene.player ? 'output/playable-scene-character' : 'output/editable-terrain-scene')
   await mkdir(output,{ recursive:true })
   for (const [name, data] of [['harbor-court-mcp.zip', archive], ['harbor-court-phaser-mcp.zip', phaserZip], ['harbor-court-mcp-preview.png', files['preview.png']],
     ['quay-terracotta.png', foreground],['quay-gravel.png', background],['quay-tree.png', prop]])
     await writeFile(join(output,name), data)
-  console.log('Real MCP stdio: painted two 32px inputs, generated 47 masks, edited grid, saved/reopened anchors and blockers, and exported identical scene data in native Godot and standalone Phaser packages.')
+  console.log('Real MCP stdio: painted two 32px inputs, generated 47 masks, edited grid, saved/reopened anchors and blockers, and exported identical scene data in native Godot and standalone Phaser packages.' + (scene.player ? ' Existing 4 Idle and 8 Walk frames are pixel-identical.' : ''))
 } finally {
   await client.close()
   await rm(temp, { recursive: true, force: true })

@@ -207,6 +207,7 @@ export interface TilesetResult {
 export interface SceneStage {
   mapId: string
   spawn: [number, number]
+  player?: { assetId: string }
   props: { assetId: string; x: number; y: number; collision?: { width: number; height: number } }[]
   blocked: [number, number][]
 }

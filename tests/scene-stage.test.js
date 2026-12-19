@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { unzipSync } from 'fflate'
 import { studio } from '../sdk.js'
 import { digest } from '../core/store.js'
-import { decode, get, png, bitmap, set } from '../core/raster.js'
+import { bounds, decode, get, png, bitmap, set } from '../core/raster.js'
 import { courtGrid, makeTextures } from '../scripts/fixtures/editable-terrain-scene/materials.js'
 import { makeSceneDemo } from '../scripts/fixtures/scene-editor/demo.js'
 
@@ -158,4 +158,57 @@ test('Legacy low-level atlas scenes still export an image-mode standalone projec
   assert.ok(files['terrain.png'] && files['scene-main.tscn'])
   await assert.rejects(app.call('scene.stage.export', { target:'phaser',
     scene: { mapId:map.assetId, spawn:[0,0], blocked:[], props:[] } }), /needs a map saved in Tileset Creator/)
+})
+
+test('Chosen player keeps the original Idle and Walk artwork, order and durations in both engines', async t => {
+  const app = studio({ database: ':memory:' })
+  t.after(()=>app.close())
+  const { call, scene } = await makeSceneDemo(app)
+  const keeper = await call('generator.create_character', {
+    name: 'Harbor keeper', character:'orchard-keeper', motion:'modular-study', facing:'down',
+  })
+  const playerId = keeper.assetId
+  const order = [6,5,4,7,8,9,10,11]
+  await call('timeline.clip',{assetId:playerId,tag:'walk',direction:'down',loop:true,order})
+  await call('timeline.frame',{assetId:playerId,index:6,action:'update',duration:231})
+  const draft = { ...scene, player:{assetId:playerId} }
+  const preview = await call('scene.stage.preview',{scene:draft})
+  const noPlayer = await call('scene.stage.preview',{scene})
+  assert.notEqual(preview.data,noPlayer.data)
+  const saved = await call('scene.stage.save',{scene:draft})
+  assert.deepEqual((await call('scene.stage.preview',{assetId:saved.assetId})).scene,draft)
+  const savedAsset = await call('asset.inspect',{assetId:saved.assetId})
+  assert.ok(savedAsset.asset.references.includes(playerId))
+  const before = await app.call('workspace.inspect')
+  const godot = unpack(await call('scene.stage.export',{assetId:saved.assetId}))
+  const phaser = unpack(await call('scene.stage.export',{assetId:saved.assetId,target:'phaser'}))
+  assert.deepEqual(phaser['assets/scene.json'],godot['scene.json'])
+  const {player,spawn,blocked} = JSON.parse(Buffer.from(godot['scene.json']))
+  assert.deepEqual(spawn,scene.spawn)
+  assert.deepEqual(blocked,scene.blocked)
+  assert.deepEqual([player.width,player.height],[32,32])
+  assert.deepEqual(Object.keys(player.clips),['idle','walk'])
+  assert.equal(player.clips.idle.length,4)
+  assert.deepEqual(player.clips.walk.map(f=>f.image),order.map(i=>'player-'+i+'.png'))
+  assert.equal(player.clips.walk[0].duration,231)
+  const first = decode(Buffer.from(godot[player.clips.idle[0].image]))
+  const box = bounds(first)
+  assert.deepEqual(player.anchor,[16,box.y+box.h])
+  const all = [...player.clips.idle,...player.clips.walk]
+  for (const {image} of all) {
+    const source = await call('render.preview',{assetId:playerId,frame:Number(image.match(/[0-9]+/)[0])})
+    assert.deepEqual(godot[image],phaser['assets/'+image])
+    assert.equal(Buffer.from(godot[image]).toString('base64'),source.data)
+  }
+  assert.ok(new Set(player.clips.walk.map(f=>digest(godot[f.image]))).size>1)
+  assert.equal((await app.call('workspace.inspect')).version,before.version)
+})
+
+test('An ineligible scene player is rejected without creating anything', async t=>{
+  const app = studio({database:':memory:'})
+  t.after(()=>app.close())
+  const { scene } = await makeSceneDemo(app)
+  const before=await app.call('workspace.inspect')
+  await absent(app,{scene:{...scene,player:{assetId:scene.props[0].assetId}}},/Idle clip and a Walk clip/)
+  assert.equal((await app.call('workspace.inspect')).version,before.version)
 })

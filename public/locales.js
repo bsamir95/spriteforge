@@ -1,5 +1,8 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Scene player": ["Oyunçu personajı", "Персонаж игрока"],
+  "Test avatar": ["Sınaq personajı", "Тестовый персонаж"],
+  "Choose a library sprite with Idle and Walk clips. This uses the selected view, not a four-direction set.": ["Kitabxanadan Idle və Walk klipləri olan sprit seçin. Dörd istiqamət dəsti yox, seçilmiş görünüş istifadə olunur.", "Выберите спрайт из библиотеки с клипами Idle и Walk. Используется выбранный ракурс, а не набор из четырёх направлений."],
   "Download Phaser scene ZIP": ["Phaser səhnə ZIP-ni endir", "Скачать ZIP сцены Phaser"],
   "Phaser runs in a browser. Extract the ZIP, run node serve.mjs in the extracted folder, then open the local address it prints.": ["Phaser brauzerdə işləyir. ZIP-i açın, həmin qovluqda node serve.mjs əmrini çalışdırın və çıxan yerli ünvanı açın.", "Phaser работает в браузере. Распакуйте ZIP, запустите node serve.mjs в этой папке и откройте выведенный локальный адрес."],
   "Phaser ZIP downloaded.": ["Phaser ZIP endirildi.", "ZIP Phaser скачан."],

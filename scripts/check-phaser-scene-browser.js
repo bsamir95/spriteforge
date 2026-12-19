@@ -19,14 +19,14 @@ const raw = await readFile(source)
 const unpacked = unzipSync(raw, { filter: ({ name }) =>
   ['README.md','index.html','game.js','serve.mjs','vendor/phaser.min.js','vendor/PHASER-LICENSE.md',
     'assets/scene.json','assets/map.json','assets/tileset.json','assets/atlas.png'].includes(name) ||
-    /^assets[/]prop-[a-z0-9-]+[.]png$/i.test(name),
+    /^assets[/]prop-[a-z0-9-]+[.]png$/i.test(name) || /^assets[/]player-[0-9]+[.]png$/.test(name),
 })
 const file = Object.fromEntries(Object.entries(unpacked).filter(([name])=>name.startsWith('assets/'))
   .map(([name, bytes])=>[name.slice(7),bytes]))
 const manifest = JSON.parse(Buffer.from(file['scene.json']))
 const tilemap = JSON.parse(Buffer.from(file['map.json']))
 const tileset = JSON.parse(Buffer.from(file['tileset.json']))
-const templates = scenePhaserProjectFiles({ manifest, map:tilemap, tileset, atlas:file['atlas.png'], props:file })
+const templates = scenePhaserProjectFiles({ manifest, map:tilemap, tileset, atlas:file['atlas.png'], props:file, playerFrames:file })
 assert.deepEqual(Object.keys(unpacked).sort(),Object.keys(templates).sort())
 for (const [name, bytes] of Object.entries(templates)) {
   // Only start the exact trusted official runtime shipped by production.
@@ -52,7 +52,8 @@ try {
   page.on('pageerror',error => errors.push(String(error)))
   page.on('request',request => requests.add(request.url()))
   await page.route('**/*',route => route.request().url().startsWith(address) ? route.continue() : route.abort())
-  await page.goto(address + '?proof=1')
+  const physicsFps = process.env.PHASER_TEST_FPS === '30' ? 30 : 60
+  await page.goto(address + '?proof=1&physicsFps=' + physicsFps)
   await page.waitForFunction(() => window.spriteforgeProof || document.querySelector('#status')?.dataset.state === 'error')
   assert.equal(await page.locator('#status').getAttribute('data-state'),'ready',errors.join('\n'))
   const state = () => page.evaluate(() => window.spriteforgeProof.sample())
@@ -62,6 +63,7 @@ try {
   const initial = await state()
   assert.deepEqual([initial.x,initial.y],spawn)
   assert.equal(initial.version,'4.0.0')
+  assert.equal(initial.physicsFps,physicsFps)
   assert.ok(initial.tilemap && initial.physics)
   assert.deepEqual(initial.cells,tilemap.cells.map(id=>atlasSlots.get(id)))
   assert.deepEqual(initial.world,[manifest.width,manifest.height])
@@ -102,6 +104,38 @@ try {
     return state()
   }
   const permissions = {}
+  if (manifest.player) {
+    assert.equal(initial.player.clip,'idle')
+    assert.deepEqual(initial.player.anchor,manifest.player.anchor)
+    if (manifest.player.clips.idle.length > 1) {
+      await page.waitForFunction(() => window.spriteforgeProof.sample().player.frame !== 0,{}, {timeout:5000})
+    }
+    const idle = (await state()).player
+    assert.equal(idle.image,manifest.player.clips.idle[idle.frame].image)
+    await page.keyboard.down('ArrowRight')
+    await page.waitForFunction((multi) => {
+      const p=window.spriteforgeProof.sample().player
+      return p.clip === 'walk' && (!multi || p.frame > 0)
+    },manifest.player.clips.walk.length > 1, {timeout:5000})
+    const walk = (await state()).player
+    assert.deepEqual(walk.anchor,manifest.player.anchor)
+    assert.equal(walk.image,manifest.player.clips.walk[walk.frame].image)
+    if (physicsFps === 30) {
+      const frames = await page.evaluate(async () => {
+        const states = []
+        for (let i=0;i<14;i++) {
+          await new Promise(requestAnimationFrame)
+          states.push(window.spriteforgeProof.sample().player.clip)
+        }
+        return states
+      })
+      assert.ok(frames.every(tag=>tag==='walk'), 'Walk flickered on interstitial render frames: ' + frames.join(','))
+    }
+    await page.keyboard.up('ArrowRight')
+    await page.waitForFunction(() => window.spriteforgeProof.sample().player.clip === 'idle')
+    await place(...spawn)
+    permissions.authoredIdleWalk = true
+  }
   let moved = await move('ArrowRight',300)
   assert.ok(moved.x > spawn[0]+16 && Math.abs(moved.y-spawn[1])<1)
   moved = await move('w',230)
@@ -114,6 +148,12 @@ try {
     await place(wall[0]*32-26,wall[1]*32+16)
     moved = await move('ArrowRight',650)
     assert.ok(moved.contacts.includes('tile-'+i))
+    if (manifest.player) {
+      await page.keyboard.down('ArrowRight')
+      await page.waitForTimeout(160)
+      assert.equal((await state()).player.clip,'idle')
+      await page.keyboard.up('ArrowRight')
+    }
     assert.ok(Math.abs(moved.x - (wall[0]*32 - 5)) < 1.1)
   }
   permissions.blockedCell = true
@@ -147,6 +187,7 @@ try {
     assert.ok(Math.abs(moved[coord]-target)<1.1,'World edge ' + key + ' at ' + moved[coord])
   }
   permissions.worldBounds = true
+  if (!manifest.player) {
   const art = PNG.sync.read(Buffer.from(file[prop.image]))
   const px = (x,y) => [...art.data.subarray((y*art.width+x)*4,(y*art.width+x)*4+4)]
   const opaque = (low,high) => {
@@ -164,6 +205,7 @@ try {
     assert.deepEqual(rendered,i===0?px(...point):[243,211,136,255],'Actual framebuffer ordering: ' + colors[i])
   }
   permissions.framebufferYSort = true
+  }
   // Keep the packaged default spawn unchanged; capture the actor in front of the tree.
   await place(prop.x+18,prop.y+20)
   await page.waitForTimeout(120)
@@ -171,7 +213,7 @@ try {
   await writeFile(join(output,'harbor-court-phaser-viewport.png'),await framebuffer())
   assert.deepEqual(errors,[])
   assert.ok([...requests].every(url=>url.startsWith(address)))
-  const proof = { ...permissions, phaser:initial.version,renderer:'Canvas',nativePixels:terrain.width*terrain.height,
+  const proof = { ...permissions, phaser:initial.version,renderer:'Canvas',physicsFps,nativePixels:terrain.width*terrain.height,
     grid:[tilemap.width,tilemap.height], spawn, blockedCells:manifest.blocked.length, props:manifest.props.length, allRequestsLocal:true }
   await writeFile(join(output,'harbor-court-phaser-proof.json'),JSON.stringify(proof,null,2)+'\n')
   console.log(JSON.stringify(proof))

@@ -34,6 +34,7 @@ const files = {
   '/game-metadata-panel.js': ['public/game-metadata-panel.js', 'text/javascript'],
   '/tileset-creator-panel.js': ['public/tileset-creator-panel.js', 'text/javascript'],
   '/scene-editor-panel.js': ['public/scene-editor-panel.js', 'text/javascript'],
+  '/scene-player-clips.js': ['public/scene-player-clips.js', 'text/javascript'],
   '/kit-edit-panel.js': ['public/kit-edit-panel.js', 'text/javascript'],
   '/mesh-panel.js': ['public/mesh-panel.js', 'text/javascript'],
   '/workspace-recovery-panel.js': ['public/workspace-recovery-panel.js', 'text/javascript'],

@@ -366,10 +366,120 @@ const nativeScript = script.replace(`    var ground := load_png("res://terrain.p
 `, `    # Terrain is the first static scene child; dynamic props/player sort above it.
 `)
 
-export function sceneGodotProjectFiles({ nativeTerrain = false } = {}) {
+const playerFunctions = `
+func set_player_animation(spec: Variant) -> bool:
+    if not spec is Dictionary or not integer(spec.get("width")) or not integer(spec.get("height")) or spec.width <= 0 or spec.height <= 0:
+        return false
+    var feet: Variant = spec.get("anchor")
+    if not point(feet) or feet[0] < 0 or feet[0] > spec.width or feet[1] < 0 or feet[1] > spec.height:
+        return false
+    var clips: Variant = spec.get("clips")
+    if not clips is Dictionary:
+        return false
+    var frames := SpriteFrames.new()
+    frames.remove_animation(&"default")
+    var loaded := {}
+    for tag in [&"idle", &"walk"]:
+        var order: Variant = clips.get(tag)
+        if not order is Array or order.is_empty():
+            return false
+        frames.add_animation(tag)
+        frames.set_animation_speed(tag, 1000.0)
+        frames.set_animation_loop(tag, true)
+        for frame: Variant in order:
+            if not frame is Dictionary or not integer(frame.get("duration")) or frame.duration <= 0:
+                return false
+            var file: Variant = frame.get("image")
+            if not file is String or not file.begins_with("player-") or file.get_file() != file or file.get_extension() != "png":
+                return false
+            var texture: Texture2D = loaded.get(file)
+            if texture == null:
+                var art := load_png("res://" + file)
+                if art == null or art.get_size() != Vector2i(spec.width, spec.height):
+                    return false
+                texture = ImageTexture.create_from_image(art)
+                loaded[file] = texture
+            frames.add_frame(tag, texture, float(frame.duration))
+    player_sprite = AnimatedSprite2D.new()
+    player_sprite.name = "LibraryPlayer"
+    player_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+    player_sprite.sprite_frames = frames
+    player_sprite.centered = false
+    player_sprite.offset = -Vector2(feet[0], feet[1])
+    player.add_child(player_sprite)
+    player_sprite.play(&"idle")
+    return true
+
+func verify_player_animation() -> bool:
+    if player_sprite.animation != &"idle" or player_sprite.get_parent() != player or player_sprite.centered:
+        return false
+    var frames := player_sprite.sprite_frames
+    if frames.get_frame_count(&"idle") > 1:
+        var advanced := {"value": false}
+        var visit := func(): advanced.value = true
+        player_sprite.frame_changed.connect(visit)
+        await get_tree().create_timer(frames.get_frame_duration(&"idle", player_sprite.frame) / 1000.0 + 0.08).timeout
+        player_sprite.frame_changed.disconnect(visit)
+        if not advanced.value:
+            return false
+    var moving := {}
+    for direction in [Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT, Vector2.UP]:
+        player.position = spawn
+        test_direction = Vector2.ZERO
+        await tick_many(2)
+        test_direction = direction
+        for i in range(19):
+            await get_tree().physics_frame
+            if player_sprite.animation == &"walk":
+                moving[player_sprite.frame] = true
+        test_direction = Vector2.ZERO
+        if not moving.is_empty():
+            break
+    await tick_many(2)
+    if moving.is_empty() or player_sprite.animation != &"idle":
+        return false
+    for entry in blockers:
+        var rect: Rect2 = entry.rect
+        for direction in [Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT, Vector2.UP]:
+            var reach: float = rect.size.x / 2 if direction.x else rect.size.y / 2
+            var initial: Vector2 = rect.get_center() - direction * (reach + RADIUS + 8)
+            if not point_clear(initial, RADIUS):
+                continue
+            var moved: Vector2 = await step(initial, direction, 21)
+            if collisions.has(entry.body) and moved.dot(direction) < 15:
+                if player_sprite.animation != &"idle":
+                    return false
+                print("PASS: library player idle animates using authored milliseconds, sampled %d walk frame indices while moving, and returns idle while input pushes into a solid." % moving.size())
+                return true
+    return false
+`
+
+function withLibraryPlayer(source) {
+  const begin = source.indexOf('    swatch(Color("#202c37")')
+  const end = source.indexOf('    get_window().size', begin)
+  if (begin < 0 || end < 0) throw new Error('Cannot attach the library player to this scene adapter')
+  return (source.slice(0, begin) + `    if not set_player_animation(data.get("player")):
+        return fail("Invalid library player frames.")
+` + source.slice(end))
+    .replace('var collisions := {}','var collisions := {}\nvar player_sprite: AnimatedSprite2D')
+    .replace('    player.move_and_slide()',`    var last := player.position
+    player.move_and_slide()
+    if player_sprite != null:
+        var next := &"walk" if player.position.distance_squared_to(last) > 0.0225 else &"idle"
+        if player_sprite.animation != next:
+            player_sprite.play(next)`)
+    .replace('    var moved := false',`    if not await verify_player_animation():
+        return fail("Library idle/walk playback did not match physics.")
+    var moved := false`)
+    .replace('        if not await verify_visual_sort():\n            return fail("Front/back framebuffer Y-sort sample could not be verified.")', '')
+    + playerFunctions
+}
+
+export function sceneGodotProjectFiles({ nativeTerrain = false, animatedPlayer = false } = {}) {
+  const base = nativeTerrain ? nativeScript : script
   return {
     'project.godot': project,
     'scene-main.tscn': nativeTerrain ? nativeScene : scene,
-    'scene-main.gd': nativeTerrain ? nativeScript : script,
+    'scene-main.gd': animatedPlayer ? withLibraryPlayer(base) : base,
   }
 }

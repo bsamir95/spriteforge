@@ -17,15 +17,16 @@ try {
   const path = resolve(input)
   const unpacked = statSync(path).isDirectory()
   const png = /^prop-[a-z0-9-]+[.]png$/i
+  const playerPng = /^player-[0-9]+[.]png$/
   const names = new Set(['terrain.png', 'scene.json', 'atlas.png', 'tileset.json', 'map.json', ...godotEditableFilenames,
     ...Object.keys(sceneGodotProjectFiles())])
-  const zip = unpacked ? null : unzipSync(readFileSync(path), { filter: ({ name }) => names.has(name) || png.test(name) })
+  const zip = unpacked ? null : unzipSync(readFileSync(path), { filter: ({ name }) => names.has(name) || png.test(name) || playerPng.test(name) })
   const get = (name) => unpacked ? existsSync(join(path, name)) && readFileSync(join(path, name)) : zip[name]
   const manifest = get('scene.json')
   if (!manifest) throw new Error('Scene bundle missing scene.json')
-  const { props, terrainMode } = JSON.parse(Buffer.from(manifest))
+  const { props, terrainMode, player } = JSON.parse(Buffer.from(manifest))
   const nativeTerrain = terrainMode === 'tilemap'
-  const templates = Object.entries(sceneGodotProjectFiles({ nativeTerrain }))
+  const templates = Object.entries(sceneGodotProjectFiles({ nativeTerrain, animatedPlayer: !!player }))
   if (nativeTerrain) {
     const tileset = JSON.parse(Buffer.from(get('tileset.json')))
     const map = JSON.parse(Buffer.from(get('map.json')))
@@ -42,7 +43,11 @@ try {
     }
   }
   if (props != null && !Array.isArray(props)) throw new Error('Invalid props list')
-  for (const name of new Set(['terrain.png', 'scene.json', ...(props || []).map(({ image }) => {
+  const playerNames = player ? ['idle','walk'].flatMap(tag => player.clips[tag].map(({image}) => {
+    if (!playerPng.test(image)) throw new Error('Invalid player frame file')
+    return image
+  })) : []
+  for (const name of new Set(['terrain.png', 'scene.json', ...playerNames, ...(props || []).map(({ image }) => {
     if (typeof image !== 'string' || !png.test(image)) throw new Error('Invalid prop filename')
     return image
   })])) {

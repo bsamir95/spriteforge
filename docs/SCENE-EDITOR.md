@@ -9,7 +9,15 @@
 
 Tools: `scene.stage.preview`, `scene.stage.save`, `scene.stage.export`. Export defaults to Godot; pass `target: 'phaser'` for a standalone web game. Pass `{scene:{mapId,spawn,props,blocked}}` for a new draft or `{assetId}` for a saved scene. Spawn and blocked cells use zero-based tile coordinates. Prop anchors `x,y` and optional `collision:{width,height}` use native map pixels. Place the foot anchor at the center of the collider. The browser currently places anchors on its grid; MCP and SDK can request exact pixel positions.
 
-This slice supports linked 32px tilemaps up to 32×32 cells and up to 32 static props. The editor does not create arbitrary collision polygons, navigation meshes, animated props, or gameplay scripts. It does not automatically interpret water or other material as blocked; use the blocking tool for that. Older maps from the low-level autotile tools without a Tileset Creator render profile still export with an image backdrop for compatibility. The default player is a test character.
+This slice supports linked 32px tilemaps up to 32×32 cells and up to 32 static props. The editor does not create arbitrary collision polygons, navigation meshes, animated props, or gameplay scripts. It does not automatically interpret water or other material as blocked; use the blocking tool for that. Older maps from the low-level autotile tools without a Tileset Creator render profile still export with an image backdrop for compatibility. If no player is selected, the default player is a test character.
+
+## Use your own player
+
+Choose **Scene player** in Scene Editor. The picker shows project sprites (no larger than 256×256) with one unambiguous **Idle** clip and one **Walk** clip. Clip names are case-insensitive. Idle needs 1–32 frames; Walk needs 2–32. Set both tags with Timeline before choosing a custom sprite. A multi-view character's individual views are separate options. This version uses the selected view in every direction; it does not synthesize or switch directional art.
+
+Preview draws the first Idle frame at the spawn using the same foot anchor both engines use. The exports copy the original transparent full-size frame PNGs and preserve frame order and millisecond timing. They loop Idle when still, Walk while moving, and return to Idle when a solid stops movement. The radius, spawn and obstacle geometry are unchanged. Select **Test avatar** to skip the library player. Save keeps a reference to the library asset; the ZIP contains an independent snapshot.
+
+MCP/SDK: add `player: { assetId: 'existing-animated-sprite' }` to the same scene draft sent to `scene.stage.preview/save/export`. Reproduce with `node scripts/fixtures/editable-terrain-scene/check-mcp.js output/playable-scene-character --player`.
 
 ## Extend the road in Godot
 
@@ -44,7 +52,7 @@ Pass a viewport PNG path as the second argument to the checker when a display is
 
 ## Export for Phaser
 
-Choose **Download Phaser scene ZIP** for the same current scene you would export to Godot. Extract the ZIP, run `node serve.mjs` in its folder, and open the printed localhost URL. Use arrows or WASD. The package ships with its pinned Phaser runtime and needs no internet after download. The tiny test character is not part of your art and can be replaced in the sample JavaScript.
+Choose **Download Phaser scene ZIP** for the same current scene you would export to Godot. Extract the ZIP, run `node serve.mjs` in its folder, and open the printed localhost URL. Use arrows or WASD. The package ships with its pinned Phaser runtime and needs no internet after download. Choose a library character in Scene Editor to replace the tiny test character before exporting.
 
 Phaser uses the saved tile grid and atlas, placed sprites, per-prop collision rectangles, blocked tiles, and player spawn. It needs a 32px map saved in Tileset Creator; older bitmap-backed terrain still exports through Godot, which remains the default. Both targets use the same original scene metadata. Painting in an external editor does not sync back into SpriteForge.
 

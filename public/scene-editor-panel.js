@@ -1,10 +1,12 @@
 import { t, errorText } from './i18n.js'
+import { scenePlayerClips } from './scene-player-clips.js'
 
 export function openSceneEditor({ dialog, esc, api, change, download, s, project, selected, openTileset }) {
   const projectId = s.projectId
   const label = key => esc(t(key))
   const maps = project.assets.filter(a => a.grid && a.atlasId && a.tileSize === 32)
   const props = project.assets.filter(a => !a.atlasId && !a.tileset && !a.sceneStage && a.frames?.length === 1 && a.width <= 256 && a.height <= 256)
+  const actors = project.assets.filter(a => scenePlayerClips(a))
   const saved = project.assets.filter(a => a.sceneStage)
   const choices = values => values.map(({ id, name }) => '<option value="' + esc(id) + '">' + esc(name) + '</option>').join('')
   const btn = (key, text, help) => '<button type="button" data-stage="' + key + '"' +
@@ -24,6 +26,9 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
     '<label class="control">' + label('Library prop') + '<select name="stageProp" aria-label="' + label('Library prop') +
     '">' + choices(props) + '</select></label></div>' +
     (!props.length ? '<p class="muted">' + label('No prop sprites yet. Import a static PNG into the Asset Library to place scenery. You can still set the player start and blocked cells.') + '</p>' : '') +
+    '<label class="control">' + label('Scene player') + '<select name="stageActor" aria-label="' + label('Scene player') +
+    '" aria-describedby="stage-actor-hint"><option value="">' + label('Test avatar') + '</option>' + choices(actors) + '</select></label>' +
+    '<p id="stage-actor-hint" class="muted">' + label('Choose a library sprite with Idle and Walk clips. This uses the selected view, not a four-direction set.') + '</p>' +
     '<label class="toggle"><input type="checkbox" name="stageCollision">' + label('Add collision to new props') + '</label>' +
     '<label class="control">' + label('Placed prop') + '<select name="placedProp" aria-label="' + label('Placed prop') + '"></select></label>' +
     '<details id="stage-footprint"><summary>' + label('Selected prop collision') + '</summary>' +
@@ -57,6 +62,7 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
   function controls() {
     for (const el of form.querySelectorAll('input,select,[data-stage],[data-stage-cell]')) el.disabled = busy
     f.stageMap.disabled = busy || !maps.length
+    f.stageActor.disabled = busy || !scene
     f.stageProp.disabled = busy || !props.length
     for (const mode of ['place','move','remove']) {
       const item = f.stageMode.querySelector('[value=' + mode + ']')
@@ -164,12 +170,24 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
       }
     }, 100)
   }
+  function syncActor() {
+    const id = scene?.player?.assetId || ''
+    for (const option of [...f.stageActor.options]) if (option.dataset.savedActor) option.remove()
+    if (id && !actors.some(a => a.id === id)) {
+      const option = new Option(assetName(id), id)
+      option.dataset.savedActor = ''
+      f.stageActor.add(option)
+    }
+    f.stageActor.value = id
+  }
   function chooseMap(id) {
     const map = maps.find(a => a.id === id)
     if (!map) return
     f.stageMap.value = id
-    scene = { mapId: id, spawn: [Math.floor(map.grid[0].length / 2), Math.floor(map.grid.length / 2)], props: [], blocked: [] }
+    const player = scene?.player
+    scene = { ...(player ? { player } : {}), mapId: id, spawn: [Math.floor(map.grid[0].length / 2), Math.floor(map.grid.length / 2)], props: [], blocked: [] }
     board.replaceChildren()
+    syncActor()
     syncProps()
     schedule()
   }
@@ -200,6 +218,11 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
   form.addEventListener('change', event => {
     if (event.target === f.stageMap) chooseMap(f.stageMap.value)
     if (event.target === f.placedProp) { syncFootprint(); paint() }
+    if (event.target === f.stageActor && scene) {
+      if (f.stageActor.value) scene.player = { assetId: f.stageActor.value }
+      else delete scene.player
+      schedule()
+    }
   })
   form.addEventListener('click', async event => {
     if (busy || !current()) return
@@ -235,6 +258,7 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
         scene = result.scene
         f.stageName.value = savedScene.name
         f.stageMap.value = scene.mapId
+        syncActor()
         syncProps()
         paint()
         receive(result)

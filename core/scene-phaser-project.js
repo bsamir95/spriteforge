@@ -24,7 +24,7 @@ function pngBytes(bytes, label) {
   return Buffer.from(bytes)
 }
 
-export function scenePhaserProjectFiles({ manifest, tileset, map, atlas, props = {} }) {
+export function scenePhaserProjectFiles({ manifest, tileset, map, atlas, props = {}, playerFrames = {} }) {
   if (!Array.isArray(manifest?.props) || !tileset || !map) throw new Error('Phaser export requires a native tilemap scene.')
   const output = {
     ...Object.fromEntries(Object.entries(projectBoilerplate()).map(([name, bytes]) => [name, Buffer.from(bytes)])),
@@ -37,6 +37,17 @@ export function scenePhaserProjectFiles({ manifest, tileset, map, atlas, props =
     if (typeof image !== 'string' || !/^prop-[a-z0-9-]+[.]png$/i.test(image)) throw new Error('Invalid Phaser scene prop filename')
     const bytes = props instanceof Map ? props.get(image) : props[image]
     output['assets/' + image] = pngBytes(bytes,image)
+  }
+  if (manifest.player) {
+    for (const tag of ['idle','walk']) {
+      const frames = manifest.player.clips?.[tag]
+      if (!Array.isArray(frames) || !frames.length) throw new Error('Phaser player requires idle and walk frames')
+      for (const { image } of frames) {
+        if (typeof image !== 'string' || !/^player-[0-9]+[.]png$/.test(image)) throw new Error('Invalid Phaser player frame filename')
+        const bytes = playerFrames instanceof Map ? playerFrames.get(image) : playerFrames[image]
+        output['assets/' + image] = pngBytes(bytes,image)
+      }
+    }
   }
   return output
 }
