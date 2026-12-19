@@ -1,0 +1,15 @@
+config_version=5
+
+[application]
+config/name="Spriteforge inventory in Godot"
+
+[display]
+window/size/viewport_width=940
+window/size/viewport_height=652
+window/size/window_width_override=940
+window/size/window_height_override=652
+window/size/resizable=false
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.043, 0.067, 0.098, 1)

@@ -37,6 +37,36 @@ Brauzer, CLI, SDK və MCP idxalda eyni `import.reusable_asset` əməliyyatını
 JSON-u standart girişdən oxutmaq üçün `node cli.js import.reusable_asset -`
 istifadə et. JSON-da `projectId` və ZIP-in Base64 məzmunu kimi `data` ver.
 
+## Bir neçə asseti bir ZIP-də köçürmək
+
+1. **Asset Library → Export reusable asset pack ZIP** düyməsinə bas. 1–12
+   asset seç və **Download pack ZIP** ilə saxla.
+2. Hədəfdə **Asset Library → Import → Import reusable asset pack ZIP → Import pack**.
+   Hər element yeni draft kimi əlavə olunur; eyni adlı asset əvəzlənmir.
+   Bir fayl yoxlamadan keçməsə, paketdən heç nə əlavə olunmur.
+   Uğurlu idxalı bir **Undo** ilə bütöv geri qaytarmaq olur.
+3. ZIP-in kökündə sıra göstərən `manifest.json`, hər item üçün isə
+   `01/asset.png`, `01/asset.json` kimi cütlər var. Bu, atlas deyil:
+   hər PNG ayrıca tam kətandır. Hər assetin yalnız ilk kadrı çıxarılır;
+   mənbə qatları və animasiya üçün yenə `.spriteforge` faylından istifadə et.
+
+SDK, CLI və MCP eyni `export.reusable_pack({assetIds})` və
+`import.reusable_pack({data})` əməliyyatlarını çağırır.
+Limitlər: 18 MB ZIP, 24 MB açılmış arxiv faylları, hər tərəfə ən çox
+2048 piksel və paket üzrə cəmi 12 milyon kətan pikseli.
+
+Paketin Godot sınağı ayrıca layihədə manifestin sırasını, PNG ölçüsünü və
+pivotu yoxlayır. 1× və 2× inventar görünüşündə faktiki viewport pikselləri
+mənbə şəkillərlə müqayisə olunur. Bu ekran sınaq paketidir, yekun oyun
+inventar interfeysi deyil.
+
+![Godot 4: altı item eyni inventarda, hər biri 1× və 2×](images/reusable-pack-godot.png)
+
+```sh
+node scripts/check-reusable-pack-godot.js path/to/unpacked-pack
+node scripts/check-reusable-pack-godot.js path/to/unpacked-pack inventory.png
+```
+
 ## İxrac qaydası
 
 | Sahə | Mənası |
@@ -56,6 +86,7 @@ node scripts/check-procedural-godot.js output/procedural-pilot
 node scripts/check-procedural-godot.js output/procedural-pilot output/procedural-pilot/godot-preview.png
 node scripts/check-procedural-item-pack.js
 node scripts/check-reusable-roundtrip.js --classic-only
+node scripts/check-reusable-pack.js --classic-only
 ```
 
 Brauzer skripti üçün Playwright Chromium və ya `SPRITEFORGE_BROWSER_PATH`

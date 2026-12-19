@@ -3,22 +3,25 @@ import { register, result, z } from './registry.js'
 import { bounds, check, decode } from './raster.js'
 import { digest } from './store.js'
 
-const zipLimit = 18_000_000
-const metadataLimit = 512 * 1024
+export const zipLimit = 18_000_000
+export const metadataLimit = 512 * 1024
 const entryLimits = new Map([['asset.png', zipLimit], ['asset.json', metadataLimit]])
 const invalid = (message) => check(false, message)
 
-function readPackage(zip) {
+export function readPackage(zip, allowed = () => entryLimits, expandedLimit = zipLimit + metadataLimit) {
   const end = zip.length - 22
   check(end >= 0 && zip.readUInt32LE(end) === 0x06054b50 &&
-    zip.readUInt32LE(end + 4) === 0 && zip.readUInt16LE(end + 8) === 2 &&
-    zip.readUInt16LE(end + 10) === 2 && zip.readUInt16LE(end + 20) === 0,
-  'Expected a two-file reusable asset ZIP')
+    zip.readUInt32LE(end + 4) === 0 && zip.readUInt16LE(end + 8) === zip.readUInt16LE(end + 10) && zip.readUInt16LE(end + 20) === 0,
+  'Invalid reusable asset ZIP')
+  const count = zip.readUInt16LE(end + 10)
+  const limits = allowed(count)
+  check(limits.size === count, 'Unexpected number of reusable ZIP entries')
   const start = zip.readUInt32LE(end + 16)
   check(start + zip.readUInt32LE(end + 12) === end, 'Invalid ZIP directory')
   let cursor = start
   const entries = new Map()
-  for (let i = 0; i < 2; i++) {
+  let expanded = 0
+  for (let i = 0; i < count; i++) {
     check(cursor + 46 <= end && zip.readUInt32LE(cursor) === 0x02014b50, 'Invalid ZIP entry')
     const flags = zip.readUInt16LE(cursor + 8)
     const method = zip.readUInt16LE(cursor + 10)
@@ -30,8 +33,10 @@ function readPackage(zip) {
     check(next <= end && (flags & ~0x0800) === 0 && [0, 8].includes(method) &&
       zip.readUInt16LE(cursor + 34) === 0, 'Unsupported ZIP entry')
     const name = zip.toString('latin1', cursor + 46, cursor + 46 + nameSize)
-    check(entryLimits.has(name) && !entries.has(name) && size > 0 && size <= entryLimits.get(name),
+    check(limits.has(name) && !entries.has(name) && size > 0 && size <= limits.get(name),
       'Unexpected ZIP entry, duplicate or oversized asset file')
+    expanded += size
+    check(expanded <= expandedLimit, "Reusable ZIP exceeds expanded-size limit")
     const local = zip.readUInt32LE(cursor + 42)
     check(local + 30 <= start && zip.readUInt32LE(local) === 0x04034b50 &&
       zip.readUInt16LE(local + 6) === flags && zip.readUInt16LE(local + 8) === method &&
@@ -129,17 +134,15 @@ function verify(bytes, meta) {
   return image
 }
 
-register(
-  'import.reusable_asset',
-  'Import a Spriteforge reusable asset ZIP as a new editable one-layer draft. Checks the original PNG and RGBA hashes.',
-  { data: text.min(4).max(Math.ceil(zipLimit / 3) * 4) },
-  { data: '<base64 ZIP from export.reusable_asset>' },
-  ({ p, store }, { data }) => {
-    const zip = Buffer.from(data, 'base64')
-    check(zip.length <= zipLimit && zip.toString('base64') === data, 'Invalid base64 or ZIP exceeds 18 MB')
-    const entries = readPackage(zip)
+export const reusableData = text.min(4).max(Math.ceil(zipLimit / 3) * 4)
+export function decodeReusableZip(data) {
+  const zip = Buffer.from(data, 'base64')
+  check(zip.length <= zipLimit && zip.toString('base64') === data, 'Invalid base64 or ZIP exceeds 18 MB')
+  return zip
+}
+export function parseReusableMetadata(json) {
     let raw
-    try { raw = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(entries['asset.json'])) }
+    try { raw = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(json)) }
     catch { invalid('Invalid reusable asset metadata JSON') }
     const stack = [[raw, 0]]
     while (stack.length) {
@@ -153,14 +156,28 @@ register(
     const parsed = contract.safeParse(raw)
     check(parsed.success, 'Invalid reusable asset metadata contract')
     const meta = parsed.data
-    const image = verify(entries['asset.png'], meta)
-    return result(store.add(p, meta.name, 'Imports', [{ name: 'Imported raster', image }], {
+  return meta
+}
+export const verifyReusablePixels = verify
+export function addReusableAsset(p, store, meta, image) {
+    return store.add(p, meta.name, 'Imports', [{ name: 'Imported raster', image }], {
       description: meta.description,
       source: 'Import',
       provenance: 'Spriteforge reusable asset ZIP',
       importedContract: meta,
       pivot: [meta.pivot[0] / meta.width, meta.pivot[1] / meta.height],
       ...(meta.collision ? { collision: meta.collision } : {}),
-    }))
+    })
+}
+register(
+  'import.reusable_asset',
+  'Import a Spriteforge reusable asset ZIP as a new editable one-layer draft. Checks the original PNG and RGBA hashes.',
+  { data: reusableData },
+  { data: '<base64 ZIP from export.reusable_asset>' },
+  ({ p, store }, { data }) => {
+    const entries = readPackage(decodeReusableZip(data))
+    const meta = parseReusableMetadata(entries['asset.json'])
+    const image = verify(entries['asset.png'], meta)
+    return result(addReusableAsset(p, store, meta, image))
   },
 )

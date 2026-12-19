@@ -9,6 +9,8 @@ import {
   layer,
   preview,
   change,
+  select,
+  load,
   drawUI,
   menu,
   action,
@@ -2140,15 +2142,53 @@ export async function panelAction(key, v, el) {
       return menu(el, [
         ['import', 'image', 'Import PNG'],
         ['importReusableAsset', 'package-open', 'Import reusable asset ZIP'],
+        ['importReusablePack', 'package', 'Import reusable asset pack ZIP'],
       ])
-    case 'importReusableAsset':
+    case 'exportReusablePack': {
+      const limit = 12
+      if (!p.assets.length) return toast('No assets to export')
+      dialog(
+        'Export reusable asset pack ZIP',
+        'package',
+        info(t('Select up to {limit} assets to include in the pack.', { limit })) +
+          info('Each asset contributes only its first frame. Layers and animation stay in the editable project.') +
+          '<fieldset><legend>' + esc(t('Assets to export')) + '</legend>' +
+          p.assets.map(({ id, name }) => '<label class="toggle"><input type="checkbox" name="asset_' + esc(id) + '">' + esc(name) + '</label>').join('') +
+          '</fieldset><p id="pack-selection-count" role="status"></p>',
+        'Download pack ZIP',
+        async (values) => {
+          if (s.projectId !== p.id) throw Error(t('Project changed'))
+          const assetIds = p.assets.filter(({ id }) => values['asset_' + id] === true).map(({ id }) => id)
+          if (!assetIds.length || assetIds.length > limit)
+            throw Error(t('Select between 1 and {limit} assets.', { limit }))
+          const { result } = await api('export.reusable_pack', { assetIds })
+          download(result)
+        },
+      )
+      const form = $('dialog form')
+      const boxes = [...form.querySelectorAll('input[type=checkbox]')]
+      const sync = () => {
+        const count = boxes.filter(box => box.checked).length
+        form.querySelector('#pack-selection-count').textContent = t('Selected assets: {count}', { count })
+        form.querySelector('.primary').disabled = count === 0
+        for (const box of boxes) box.disabled = !box.checked && count >= limit
+      }
+      form.addEventListener('change', sync)
+      sync()
+      break
+    }
+    case 'importReusablePack':
+    case 'importReusableAsset': {
+      const pack = key === 'importReusablePack'
       return dialog(
-        'Import reusable asset ZIP',
+        pack ? 'Import reusable asset pack ZIP' : 'Import reusable asset ZIP',
         'package-open',
-        info('Choose a reusable asset ZIP exported by Spriteforge. It opens as a new editable asset in this project without replacing existing assets.') +
-          '<label class="control">' + esc(t('Reusable asset ZIP')) +
+        info(pack
+          ? 'Choose a reusable asset pack ZIP exported by Spriteforge. Its editable assets are added to this project without replacing existing assets.'
+          : 'Choose a reusable asset ZIP exported by Spriteforge. It opens as a new editable asset in this project without replacing existing assets.') +
+          '<label class="control">' + esc(t(pack ? 'Reusable asset pack ZIP' : 'Reusable asset ZIP')) +
           '<input name="archive" type="file" accept=".zip,application/zip" required></label>',
-        'Import asset',
+        pack ? 'Import pack' : 'Import asset',
         async ({ archive }) => {
           if (archive.size > 18000000) throw Error(t('Reusable asset ZIP exceeds 18 MB'))
           const projectId = s.projectId
@@ -2159,9 +2199,16 @@ export async function panelAction(key, v, el) {
             reader.readAsDataURL(archive)
           })
           if (s.projectId !== projectId) throw Error(t('Project changed'))
-          await change('import.reusable_asset', { data }, true, 'Reusable asset imported')
+          if (!pack) return change('import.reusable_asset', { data }, true, 'Reusable asset imported')
+          const { assetIds, count } = await change('import.reusable_pack', { data })
+          if (assetIds?.length && s.projectId === projectId) {
+            select(assetIds[0])
+            await load()
+          }
+          toast(t('Imported assets: {count}', { count }))
         },
       )
+    }
     case 'restoreSheet':
       return dialog(
         'Restore sprite sheet JSON',
