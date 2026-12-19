@@ -1019,9 +1019,11 @@ export async function panelAction(key, v, el) {
         },
       )
     case 'tilesetCreator':
-      return openTilesetCreator({ dialog, esc, api, change, download, s, selectedAsset: a })
+      return openTilesetCreator({ dialog, esc, api, change, download, s, selectedAsset: a,
+        openScene: mapId => panelAction('sceneEditor', mapId) })
     case 'sceneEditor':
-      return openSceneEditor({ dialog, esc, api, change, download, s, project: p, selected: a })
+      return openSceneEditor({ dialog, esc, api, change, download, s, project: p,
+        selected: v ? p.assets.find(asset => asset.id === v) : a, openTileset: () => panelAction('tilesetCreator') })
     case 'environment':
       return dialog(
         'Environment Lab',

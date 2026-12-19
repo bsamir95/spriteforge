@@ -2,7 +2,7 @@
 
 1. In **Environment → Tileset Creator**, make or import a tileset and save its linked map. Built-in and user-authored tilesets both work.
 2. Add any static PNG prop to the SpriteForge Asset Library, or use an existing one. This is not tied to any particular game's palette or samples.
-3. Open **Environment → Scene Editor**. Pick the saved map. Choose the player spawn and mark blocked cells. Place, move, or remove scenery on the map.
+3. After saving, choose **Continue in Scene Editor** to open that exact map. You can also open **Environment → Scene Editor** and pick a saved map. Choose the player spawn and mark blocked cells. Place, move, or remove scenery on the map.
 4. For a solid prop, enable collision and set its footprint size under **Selected prop collision**. Size the footprint around the trunk or base rather than the whole sprite. The orange outline shows the physical footprint; red tiles block the entire cell. The player cannot start inside either.
 5. **Save scene** creates a new stage asset; it doesn't change the terrain or input props. The stage retains links to the tileset map and prop assets, so keep these in the project. Use **Open saved scene** to continue editing. A normal .spriteforge project backup includes the linked assets.
 6. **Download Godot scene ZIP**, extract it, open `project.godot` in Godot 4.3 or newer, then press F5. Use arrow keys or WASD. Sprites sort by their feet and collide only at their footprint. Tileset Creator maps export as a real `TileMapLayer`, with atlas, original tile IDs, terrain rules, separate prop sprites, and scene metadata.

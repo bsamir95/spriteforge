@@ -1,6 +1,6 @@
 import { t, errorText } from './i18n.js'
 
-export function openSceneEditor({ dialog, esc, api, change, download, s, project, selected }) {
+export function openSceneEditor({ dialog, esc, api, change, download, s, project, selected, openTileset }) {
   const projectId = s.projectId
   const label = key => esc(t(key))
   const maps = project.assets.filter(a => a.grid && a.atlasId && a.tileSize === 32)
@@ -10,7 +10,10 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
   const btn = (key, text) => '<button type="button" data-stage="' + key + '">' + label(text) + '</button>'
   dialog('Scene Editor', 'map',
     '<p>' + label('Compose a scene on a saved 32 px tilemap. Set a player spawn, place props, and mark blocked cells.') + '</p>' +
-    (!maps.length ? '<p class="muted">' + label('Save an editable 32 px tilemap in Tileset Creator first.') + '</p>' : '') +
+    (!maps.length ? '<section class="terrain-first-run"><div><strong>' + label('Make a map first') + '</strong><p class="muted">' +
+      label('Save a 32 px map in Tileset Creator, then come back here to place scenery and set a player start.') +
+      '</p></div>' + btn('makeMap', 'Open Tileset Creator') + '</section>' : '') +
+    '<div' + (!maps.length ? ' hidden' : '') + '>' +
     '<div class="split"><label class="control">' + label('Scene map') + '<select name="stageMap" aria-label="' + label('Scene map') +
     '">' + choices(maps) + '</select></label><label class="control">' + label('Scene name') +
     '<input name="stageName" required maxlength="96" value="New scene"></label></div>' +
@@ -19,6 +22,7 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
       .map(([k, v]) => '<option value="' + k + '">' + label(v) + '</option>').join('') + '</select></label>' +
     '<label class="control">' + label('Library prop') + '<select name="stageProp" aria-label="' + label('Library prop') +
     '">' + choices(props) + '</select></label></div>' +
+    (!props.length ? '<p class="muted">' + label('No prop sprites yet. Import a static PNG into the Asset Library to place scenery. You can still set the player start and blocked cells.') + '</p>' : '') +
     '<label class="toggle"><input type="checkbox" name="stageCollision">' + label('Add collision to new props') + '</label>' +
     '<label class="control">' + label('Placed prop') + '<select name="placedProp" aria-label="' + label('Placed prop') + '"></select></label>' +
     '<details id="stage-footprint"><summary>' + label('Selected prop collision') + '</summary>' +
@@ -31,7 +35,9 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
       '">' + choices(saved) + '</select></label>' : '') +
     '<div class="row stage-actions">' + btn('open','Open saved scene') + btn('save','Save scene') +
     btn('export','Download Godot scene ZIP') + '</div>' +
-    '<p id="stage-status" role="status"></p><div id="stage-board-viewport"><div id="stage-board"></div></div>',
+    '<p id="stage-status" role="status"></p><p class="stage-legend muted"><span>● ' + label('Player spawn') +
+    '</span><span>× ' + label('Blocked cell') + '</span><span class="stage-legend-foot">' + label('Prop collision footprint') +
+    '</span></p><div id="stage-board-viewport"><div id="stage-board"></div></div></div>',
     undefined, undefined, true)
   const form = document.querySelector('#dialog-title').closest('form')
   const $ = q => form.querySelector(q)
@@ -50,6 +56,12 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
     for (const el of form.querySelectorAll('input,select,[data-stage],[data-stage-cell]')) el.disabled = busy
     f.stageMap.disabled = busy || !maps.length
     f.stageProp.disabled = busy || !props.length
+    for (const mode of ['place','move','remove']) {
+      const item = f.stageMode.querySelector('[value=' + mode + ']')
+      item.disabled = mode === 'place' ? !props.length : !scene?.props.length
+    }
+    if (f.stageMode.selectedOptions[0]?.disabled) f.stageMode.value = 'spawn'
+    f.stageCollision.disabled = busy || !props.length
     f.placedProp.disabled = busy || !scene?.props.length
     $('#stage-footprint').hidden = !scene?.props.length
     f.stageBoxW.disabled = f.stageBoxH.disabled = busy || !scene?.props.length
@@ -192,6 +204,7 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
     const button = event.target.closest('button')
     if (button?.dataset.stageCell && scene) return edit(...button.dataset.stageCell.split(',').map(Number), f.stageMode.value)
     const key = button?.dataset.stage
+    if (key === 'makeMap') return openTileset?.()
     if (key === 'box' || key === 'clearBox') {
       const prop = scene?.props[f.placedProp.value]
       if (!prop) return
@@ -247,4 +260,7 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
   if (f.stageSaved && selected?.sceneStage) f.stageSaved.value = selected.id
   chooseMap(maps.find(a => a.id === selected?.id)?.id ?? maps[0]?.id)
   controls()
+  const heading = $('#dialog-title')
+  heading.tabIndex = -1
+  heading.focus({ preventScroll: true })
 }

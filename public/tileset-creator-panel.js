@@ -1,14 +1,23 @@
 import { t, errorText } from './i18n.js'
 
-export function openTilesetCreator({ dialog, esc, api, change, download, s, selectedAsset }) {
+export function openTilesetCreator({ dialog, esc, api, change, download, s, selectedAsset, openScene }) {
   const label = key => esc(t(key))
   const projectId = s.projectId
-  let draft, source, accepted, waterOptions, stroke, authored, authoredData, selectedSlot, busy = false
+  const baseInputNames = ['baseForeground', 'baseBackground']
+  const baseInputs = new Map()
+  const baseField = (name, title, hint) => '<div class="base-tile-input"><label class="control">' + label(title) +
+    '<input name="' + name + '" type="file" accept=".png,image/png" aria-describedby="' + name + '-hint ' + name + '-feedback"></label>' +
+    '<p id="' + name + '-hint" class="muted">' + label(hint) + '</p><p id="' + name + '-feedback" class="base-tile-feedback" role="status">' +
+    label('No PNG selected.') + '</p></div>'
+  let draft, source, accepted, waterOptions, stroke, authored, authoredData, selectedSlot, savedMap, busy = false
   const undo = []
   const projectCurrent = () => projectId === s.projectId
-  const button = (name, key) => '<button type="button" data-terrain="' + name + '">' + label(key) + '</button>'
+  const button = (name, key, style = '') => '<button type="button" data-terrain="' + name +
+    '" class="' + style + '">' + label(key) + '</button>'
   dialog('Tileset Creator', 'grid-2x2',
-    '<p>' + label('Build a terrain tileset. Change the map, preview its seams, and download the tile images and map data.') + '</p>' +
+    '<section class="terrain-first-run" aria-label="' + label('Terrain workflow') + '"><div><strong>' +
+    label('Create a playable map') + '</strong><p class="muted">' + label('Make tiles, paint your map, then save it to add scenery and a player start.') +
+    '</p></div>' + button('ownTiles', 'Start with your own PNGs', 'outline') + '</section>' +
     '<label class="control">' + label('Terrain materials') + '<select name="terrainPair" aria-label="' + label('Terrain materials') + '">' +
     '<option value="grass-water">' + label('Grass and water') + '</option><option value="grass-stone">' + label('Mossy stone path') + '</option>' +
     '<option value="grass-flagstone">' + label('Weathered flagstone path') + '</option>' +
@@ -25,16 +34,19 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     '<div class="row terrain-actions">' + button('preview', 'Preview terrain') + button('reset', 'Reset practice map') +
     (selectedAsset?.grid ? button('existing', 'Use selected tilemap layout') : '') + button('detach', 'Generate a new atlas') +
     button('save', 'Save editable tileset') + button('export', 'Download tileset ZIP') + '</div>' +
+    '<section class="terrain-next-step" id="terrain-next-step" hidden><div><strong>' + label('Your map is saved') + '</strong>' +
+    '<p class="muted">' + label('Use this exact map to place scenery, set a spawn and export a playable Godot scene.') +
+    '</p></div>' + button('scene', 'Continue in Scene Editor', 'primary') + '</section>' +
     '<details><summary>' + label('Import tileset ZIP') + '</summary><label class="control">' + label('Open tileset ZIP') +
     '<input name="terrainImport" type="file" accept=".zip,application/zip"></label></details>' +
     '<details id="base-tiles-panel"><summary>' + label('Build atlas from two PNG tiles') + '</summary>' +
     '<p class="muted">' + label('Choose two opaque 32 × 32 PNGs. In each tile, left and right edges must match exactly, and top and bottom edges must match exactly. Spriteforge creates 47 Blob transitions; you can then edit their roles.') + '</p>' +
-    '<label class="control">' + label('Foreground tile PNG') + '<input name="baseForeground" type="file" accept=".png,image/png"></label>' +
-    '<label class="control">' + label('Background tile PNG') + '<input name="baseBackground" type="file" accept=".png,image/png"></label>' +
+    baseField('baseForeground', 'Foreground tile PNG', 'This tile fills the areas you paint (for example, a path).') +
+    baseField('baseBackground', 'Background tile PNG', 'This tile fills everything around the painted areas (for example, grass).') +
     '<label class="toggle"><input type="checkbox" name="repairBaseEdges">' + label('Repair mismatched outer edges') + '</label>' +
-    '<p class="muted">' + label('Only the outermost pixels change. Review both versions before saving or downloading.') + '</p>' +
+    '<p class="muted">' + label('Optional and off by default. Only the outermost pixels change. Review both versions before saving or downloading.') + '</p>' +
     '<label class="toggle"><input type="checkbox" name="generateVariants">' + label('Add alternate tile artwork') + '</label>' +
-    button('baseTiles', 'Generate 47-tile atlas') + '</details>' +
+    button('baseTiles', 'Generate 47-tile atlas') + '<p id="base-tile-remedy" class="base-tile-feedback" role="status"></p></details>' +
     '<details id="base-tile-repair" hidden><summary>' + label('Review edge repair') + '</summary><div></div></details>' +
     '<details id="authored-atlas-panel"><summary>' + label('Import own atlas PNG') + '</summary>' +
     '<p class="muted">' + label('Use a 256 × 224 PNG with 8 × 7 cells of 32 px. Slots 0–46 are Blob 47 masks; slot 48 is the default background.') + '</p>' +
@@ -70,8 +82,14 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     : path() ? (bit === '1' ? terrainPair.value === 'grass-soil' ? 'Soil' : 'Stone' : 'Grass') : (bit === '1' ? 'Grass' : 'Water')
   const status = (key, params) => { if (form.isConnected) $('#terrain-status').textContent = t(key, params) }
   const error = e => { if (form.isConnected) $('#err').textContent = errorText(e) }
+  function canContinue() {
+    return Boolean(savedMap && accepted?.version === s.version && accepted?.mapKey === savedMap.key &&
+      projectCurrent() && s.p.assets.some(asset => asset.id === savedMap.id) && typeof openScene === 'function')
+  }
   function controls() {
     const fresh = accepted && accepted.version === s.version && projectCurrent()
+    const canOpenScene = canContinue()
+    $('#terrain-next-step').hidden = !canOpenScene
     const natural = terrainSurface.querySelector('[value=natural]')
     $('#terrain-surface-hint').textContent = t(authoredData ? 'The authored PNG supplies the tile artwork. Select a cell and assign its role.' : path()
       ? (terrainPair.value === 'grass-stone' ? 'Mossy stone path uses Blob 47, rounded edges and natural detail.'
@@ -86,10 +104,10 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       const linkedSetting = !!(source || authoredData) && /^(terrainPair|terrainSystem|terrainSeed|terrainEdge|terrainPreset|terrainSurface)$/.test(el.name)
       const pathSetting = path() && /^(terrainSystem|terrainEdge|terrainSurface)$/.test(el.name)
       const locked = linkedSetting || pathSetting
-      const noBaseTiles = el.dataset.terrain === 'baseTiles' && (!form.elements.baseForeground.files[0] || !form.elements.baseBackground.files[0])
+      const noBaseTiles = el.dataset.terrain === 'baseTiles' && !baseInputNames.every(name => baseInputs.get(name)?.png && baseInputs.get(name).file === form.elements[name].files[0])
       const noAuthoredSelection = el.dataset.terrain === 'authoredRole' &&
         (selectedSlot === undefined || !authoredData?.assignments?.length || isAlternate(selectedSlot))
-      el.disabled = busy || locked || noAuthoredSelection || noBaseTiles || (['save', 'export'].includes(el.dataset.terrain) && !fresh) || (el.dataset.terrain === 'undo' && !undo.length) || (el.dataset.terrain === 'blank' && !draft?.length)
+      el.disabled = busy || el.dataset.terrain === 'scene' && !canOpenScene || locked || noAuthoredSelection || noBaseTiles || (['save', 'export'].includes(el.dataset.terrain) && !fresh) || (el.dataset.terrain === 'undo' && !undo.length) || (el.dataset.terrain === 'blank' && !draft?.length)
     }
     const detach = $('[data-terrain=detach]')
     if (detach) detach.hidden = !source || !!authoredData
@@ -375,40 +393,76 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       authoritativeAuthored(result)
       render(result)
       paintGrid()
-      if (!result.validation.errors?.length && result.validation.seams === 0 && version === s.version) accepted = { args, version }
+      if (!result.validation.errors?.length && result.validation.seams === 0 && version === s.version) {
+        const { atlasSha256, sha256, grid } = result.map
+        accepted = { args, version, mapKey: JSON.stringify([atlasSha256, sha256.rgba, grid]) }
+      }
       status(accepted ? 'Preview ready.' : 'Check the terrain before downloading.')
       if (baseTiles && result.baseTileRepair) $('#base-tile-repair').scrollIntoView({ block: 'nearest' })
     } catch (e) {
       status('')
-      error(e)
+      if (baseTiles && form.isConnected) {
+        const message = e.message || ''
+        const remedy = /edges differ/i.test(message) ? 'Make the opposite edges match in your image editor, or turn on optional edge repair and review the result.'
+          : /must be fully opaque/i.test(message) ? 'Fill all transparent pixels and export both tiles as opaque PNGs.'
+          : /64 colors/i.test(message) ? 'Reduce the combined palette to 64 colors or fewer and upload again.'
+          : /tiles must differ/i.test(message) ? 'Choose two different tiles: one for painted areas and one for the background.'
+          : ''
+        $('#base-tile-remedy').textContent = [errorText(e), remedy && t(remedy)].filter(Boolean).join(' ')
+      } else error(e)
     } finally { busy = false; if (form.isConnected) controls() }
   }
   async function readBaseTile(file) {
-    if (file.size > 32000) throw Error(t('Choose valid 32 × 32 PNG tiles.'))
     const header = new DataView(await file.slice(0, 24).arrayBuffer())
     if (header.byteLength !== 24 || header.getUint32(0) !== 0x89504e47 ||
-        header.getUint32(4) !== 0x0d0a1a0a || header.getUint32(12) !== 0x49484452 ||
-        header.getUint32(16) !== 32 || header.getUint32(20) !== 32) throw Error(t('Choose valid 32 × 32 PNG tiles.'))
+        header.getUint32(4) !== 0x0d0a1a0a || header.getUint32(12) !== 0x49484452)
+      throw Error(t('{file} is not a PNG. Choose a PNG file.', { file: file.name }))
+    const width = header.getUint32(16), height = header.getUint32(20)
+    if (width !== 32 || height !== 32)
+      throw Error(t('{file} is {width} × {height} px. This tile must be 32 × 32 px.', { file: file.name, width, height }))
+    if (file.size > 32000)
+      throw Error(t('{file} exceeds 32 KB. Export it again without extra PNG metadata.', { file: file.name }))
+    try {
+      const bitmap = await createImageBitmap(file)
+      bitmap.close()
+    } catch {
+      throw Error(t('{file} could not be decoded as a PNG. Export it again.', { file: file.name }))
+    }
     const bytes = new Uint8Array(await file.arrayBuffer())
     return btoa(String.fromCharCode(...bytes))
   }
-  async function generateBaseTiles() {
-    const foreground = form.elements.baseForeground.files[0]
-    const background = form.elements.baseBackground.files[0]
-    if (!foreground || !background) return
-    busy = true
-    $('#err').textContent = ''
+  for (const name of baseInputNames) form.elements[name].addEventListener('change', async event => {
+    const input = event.target
+    const file = input.files[0]
+    const check = { file }
+    baseInputs.set(name, check)
+    const feedback = $('#' + name + '-feedback')
+    $('#base-tile-remedy').textContent = ''
+    input.removeAttribute('aria-invalid')
+    feedback.dataset.state = ''
+    feedback.textContent = file ? t('Checking {file}…', { file: file.name }) : t('No PNG selected.')
     controls()
+    if (!file) return
     try {
-      const [foregroundPng, backgroundPng] = await Promise.all([readBaseTile(foreground), readBaseTile(background)])
-      if (!form.isConnected || !projectCurrent()) return
-      // The upload is only a construction step; subsequent previews and exports use its editable atlas.
-      busy = false
-      const repairEdges = form.elements.repairBaseEdges.checked
-      const variants = form.elements.generateVariants.checked
-      await preview({ foregroundPng, backgroundPng, ...(repairEdges ? { repairEdges: true } : {}), ...(variants ? { variants: true } : {}) })
-    } catch (e) { error(e) }
-    finally { busy = false; if (form.isConnected) controls() }
+      const png = await readBaseTile(file)
+      if (!form.isConnected || baseInputs.get(name) !== check) return
+      check.png = png
+      feedback.dataset.state = 'ready'
+      feedback.textContent = t('{file} · 32 × 32 px · PNG ready', { file: file.name })
+    } catch (e) {
+      if (!form.isConnected || baseInputs.get(name) !== check) return
+      input.setAttribute('aria-invalid', 'true')
+      feedback.dataset.state = 'error'
+      feedback.textContent = e.message
+    } finally { if (form.isConnected && baseInputs.get(name) === check) controls() }
+  })
+  async function generateBaseTiles() {
+    const [foregroundPng, backgroundPng] = baseInputNames.map(name => baseInputs.get(name)?.png)
+    if (!foregroundPng || !backgroundPng || !projectCurrent()) return
+    $('#base-tile-remedy').textContent = ''
+    const repairEdges = form.elements.repairBaseEdges.checked
+    const variants = form.elements.generateVariants.checked
+    await preview({ foregroundPng, backgroundPng, ...(repairEdges ? { repairEdges: true } : {}), ...(variants ? { variants: true } : {}) })
   }
   form.addEventListener('submit', event => event.preventDefault())
   form.elements.authoredPng.addEventListener('change', async event => {
@@ -465,6 +519,9 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       undo.length = 0
       rows.value = ''
       await preview()
+      if (!form.isConnected || !projectCurrent()) return
+      if (accepted) savedMap = { id: result.assetId, key: accepted.mapKey }
+      controls()
       status('Tileset imported as editable assets.')
     } catch (e) {
       status('')
@@ -554,6 +611,17 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       controls()
       return
     }
+    if (key === 'ownTiles') {
+      const panel = $('#base-tiles-panel')
+      panel.open = true
+      panel.scrollIntoView({ block: 'nearest' })
+      panel.querySelector('input[type=file]').focus({ preventScroll: true })
+      return
+    }
+    if (key === 'scene') {
+      if (canContinue()) openScene(savedMap.id)
+      return
+    }
     if (key === 'baseTiles') return generateBaseTiles()
     if (key === 'authoredRole') return assignRole()
     if (key === 'authoredExit') {
@@ -605,9 +673,10 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       controls()
       try {
         if (key === 'save') {
-          await change('tileset.save', { ...accepted.args, expectedVersion: accepted.version }, true)
-          if (!form.isConnected) return
+          const saved = await change('tileset.save', { ...accepted.args, expectedVersion: accepted.version }, true)
+          if (!form.isConnected || !projectCurrent()) return
           accepted.version = s.version
+          savedMap = { id: saved.assetId, key: accepted.mapKey }
           return status('Editable tileset saved to Asset Library.')
         }
         const { result } = await api('tileset.export', { ...accepted.args, expectedVersion: accepted.version })
