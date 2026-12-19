@@ -37,6 +37,7 @@ import { openKitEdit } from './kit-edit-panel.js'
 import { openTilesetCreator } from './tileset-creator-panel.js'
 import { openSceneEditor } from './scene-editor-panel.js'
 import { openStyleFamily } from './style-family.js'
+import { importStyleSVG } from './style-svg-import.js'
 const field = (name, text, val = '', type = 'text', attrs = '') =>
   `<label class="control">${esc(t(text))}<input name="${name}" type="${type}" value="${esc(val)}" ${attrs}></label>`
 const num = (key, title, v, min = 1, max = 2048) =>
@@ -800,6 +801,7 @@ export async function panelAction(key, v, el) {
         ['customCharacter', 'user-round-plus', 'Build your character'],
         ['generate', 'sparkles', 'Generate asset'],
         ['import', 'import', 'Import PNG'],
+        ['importStyleSVG', 'shapes', 'Import SVG as linked styles'],
         ['newProject', 'folder-plus', 'New project'],
       ])
     case 'customCharacter':
@@ -1413,6 +1415,19 @@ export async function panelAction(key, v, el) {
     }
     case 'styleFamily':
       return openStyleFamily({ asset: a, api, dialog, toast, refresh: load, download })
+    case 'importStyleSVG':
+      return dialog('Import SVG as linked styles', 'shapes',
+        info('Bring a plain SVG drawing. SpriteForge keeps the geometry and assigns new style colors.') +
+        '<label class="control">' + esc(t('SVG file')) + '<input name="styleSVG" type="file" accept=".svg,image/svg+xml" required></label>' +
+        field('name','Asset name','', 'text','maxlength="96"') +
+        num('edge','Long edge · px',64,16,512),
+        'Import linked styles', async f => {
+          if (f.styleSVG.size > 256000) throw Error(t('SVG file exceeds 256 KB.'))
+          const shape=importStyleSVG(await f.styleSVG.text(),{longEdge:f.edge})
+          const name=(f.name.trim()||f.styleSVG.name.replace(/\.svg$/i,'')||'SVG artwork').slice(0,96)
+          const created=await change('style_family.create',{...shape,name,origin:'svg'},true)
+          await openStyleFamily({ asset:created.assetId, api, dialog, toast, refresh:load, download })
+      })
     case 'adoptStyleFamily':
       return dialog('Link styles from this drawing', 'shapes',
         info('Creates a new asset using the same vector shapes. The original stays unchanged.') +

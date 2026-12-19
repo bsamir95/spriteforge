@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 128">
+ <g id="legs" fill="#725344">
+  <rect x="24" y="65" width="12" height="44"/>
+  <rect x="116" y="65" width="12" height="44"/>
+  <path d="M30 93 h92 v8 H30 z"/>
+ </g>
+ <g id="worktop">
+  <title>Worktop and brass details</title>
+  <polygon fill="#c17b54" points="11,52 116,52 144,66 134,79 25,79 11,68"/>
+  <path fill="#d5ab6a" d="M11 52 l20 -10 h85 l28 24 H29 z"/>
+  <circle fill="#e5c27e" cx="40" cy="69" r="3"/>
+  <circle fill="#e5c27e" cx="121" cy="70" r="3"/>
+ </g>
+ <g id="tool">
+  <path d="m74 49 q-4 -8 2 -14 t15 1 C98 45 99 49 93 52 Z" fill="#5a9d8a"/>
+  <line stroke="#4d3d39" x1="72" y1="53" x2="94" y2="53"/>
+ </g>
+</svg>

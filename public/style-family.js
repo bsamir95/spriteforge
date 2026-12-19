@@ -92,7 +92,8 @@ export async function openStyleFamily({ asset, api, dialog, toast, refresh, down
   const ready = () => form.isConnected
   let familyVersion = initialVersion
   let model = initial, activeStyle = model.activeStyle, picked, drag, busy = false, generation = 0
-  let svg, handles, selectedNode
+  let svg, handles, selectedNode, drawnShape, dragFrame, pendingDrag
+  const plotted = new Map()
   const moves = new Map()
   const shapes = () => model.layers.flatMap(layer => layer.paths.map(path => ({ ...path, layer: layer.name })))
   const shape = () => shapes().find(path => path.id === picked)
@@ -156,12 +157,17 @@ export async function openStyleFamily({ asset, api, dialog, toast, refresh, down
   function transform() {
     const current = shape()
     const d = current ? geometry() : ''
-    const original = new Map(shapes().map(entry => [entry.id, entry.d]))
-    for (const path of svg.querySelectorAll('path')) {
-      const selected = path.dataset.shape === picked
-      path.dataset.picked = selected ? 'true' : 'false'
-      path.setAttribute('d', selected ? d : original.get(path.dataset.shape))
+    if (drawnShape !== picked && plotted.has(drawnShape)) {
+      const { element, d } = plotted.get(drawnShape)
+      element.dataset.picked = 'false'
+      element.setAttribute('d', d)
     }
+    if (picked && plotted.has(picked)) {
+      const { element } = plotted.get(picked)
+      if (drawnShape !== picked) element.dataset.picked = 'true'
+      if (element.getAttribute('d') !== d) element.setAttribute('d', d)
+    }
+    drawnShape = picked
     const parsed = current ? pathNodes(d) : { commands: [], nodes: [] }
     const lines = []
     let previous, start
@@ -211,6 +217,8 @@ export async function openStyleFamily({ asset, api, dialog, toast, refresh, down
     $('#family-path').replaceChildren(...items.map(a => new Option(a.layer + ' · ' + (a.role || a.id), a.id)))
     $('#family-path').value = picked || ''
     $('#family-role').value = shape()?.role || 'base'
+    plotted.clear()
+    drawnShape = undefined
     svg = document.createElementNS(xml, 'svg')
     svg.setAttribute('viewBox', '0 0 ' + model.width + ' ' + model.height)
     svg.setAttribute('aria-label', t('Shared artwork'))
@@ -224,6 +232,7 @@ export async function openStyleFamily({ asset, api, dialog, toast, refresh, down
       path.setAttribute('fill', isStroke ? 'none' : tone)
       if (isStroke) { path.classList.add('family-stroke-shape'); path.style.setProperty('--shape-ink',tone) }
       path.dataset.shape = entry.id
+      plotted.set(entry.id, { element: path, d: entry.d })
       svg.append(path)
     }))
     handles = document.createElementNS(xml, 'g')
@@ -251,17 +260,28 @@ export async function openStyleFamily({ asset, api, dialog, toast, refresh, down
       drag = { start, id: event.pointerId, joint: isJoint, origin: isJoint ? jxy() : xy() }
       svg.setPointerCapture(event.pointerId)
     })
+    function flushDrag() {
+      dragFrame = undefined
+      const next = pendingDrag
+      pendingDrag = undefined
+      if (!next || !drag || !ready()) return
+      if (drag.joint) moveNode(...next)
+      else offsets(...next)
+    }
     svg.addEventListener('pointermove', event => {
       if (drag?.id !== event.pointerId) return
       const here = point(event)
       if (!here) return
-      const next = [drag.origin[0] + Math.round(here.x-drag.start.x), drag.origin[1] + Math.round(here.y-drag.start.y)]
-      if (drag.joint) {
-        moveNode(...next)
-      } else offsets(...next)
+      pendingDrag = [drag.origin[0] + Math.round(here.x-drag.start.x), drag.origin[1] + Math.round(here.y-drag.start.y)]
+      if (dragFrame === undefined) dragFrame = requestAnimationFrame(flushDrag)
     })
     for (const type of ['pointerup','pointercancel','lostpointercapture'])
-      svg.addEventListener(type, event => { if (drag?.id === event.pointerId) drag = undefined })
+      svg.addEventListener(type, event => {
+        if (drag?.id !== event.pointerId) return
+        if (dragFrame !== undefined) cancelAnimationFrame(dragFrame)
+        flushDrag()
+        drag = undefined
+      })
     svg.addEventListener('keydown', event => {
       if (busy || !shape() || !/^Arrow(Left|Right|Up|Down)$/.test(event.key)) return
       event.preventDefault()
@@ -282,7 +302,8 @@ export async function openStyleFamily({ asset, api, dialog, toast, refresh, down
     const ticket = ++generation
     const root = $('#family-previews')
     root.replaceChildren()
-    await Promise.all(model.styles.map(async style => {
+    const images = new Map()
+    for (const style of model.styles) {
       const button = document.createElement('button'), image = document.createElement('img')
       button.type = 'button'
       button.dataset.style = style.id
@@ -290,13 +311,18 @@ export async function openStyleFamily({ asset, api, dialog, toast, refresh, down
       image.alt = ''
       button.append(image, document.createTextNode(t(style.label ?? style.id)))
       root.append(button)
-      try {
-        const { result } = await api('style_family.preview', { assetId, style: style.id })
-        if (ready() && generation === ticket) image.src = 'data:image/png;base64,' + result.data
-      } catch (error) {
-        if (generation === ticket) show('#err', errorText(error))
+      images.set(style.id, image)
+    }
+    try {
+      const { result } = await api('style_family.previews', { assetId })
+      if (!ready() || generation !== ticket) return
+      for (const item of result.items) {
+        const image = images.get(item.style)
+        if (image) image.src = 'data:image/png;base64,' + item.data
       }
-    }))
+    } catch (error) {
+      if (generation === ticket) show('#err', errorText(error))
+    }
     if (ready() && generation === ticket) markStyles()
   }
   async function reload() {

@@ -18,6 +18,8 @@
 
 `node --test tests/style-family*.test.js` və `node scripts/render-style-family-proof.js`. Hazır 40 PNG, 40 SVG və qatlı sınaq layihəsi şəbəkəyə çıxmadan əl işi həndəsə mənbələrindən istehsal olunur. Alətlər REST, MCP və SDK-da `style_family.create/adopt/inspect/edit/activate/preview/export/pack/upgrade`; CLI-də `node cli.js style_family.preview OPTIONS_JSON` və analoji əmrlər. Compact MCP-də `system.invoke` vasitəsilə çağırılır. Browser sübutu: `SPRITEFORGE_BROWSER_PATH=/path/to/chromium node scripts/check-style-family-browser.js`.
 
+Əlavə: [80/100 iş axını qiyməti və SVG/Godot sınaqları](STYLE-FAMILY-SCORECARD.az.md).
+
 ## Sərhədlər
 
 İlkin mərhələ statik vektor rəsmləri üçündür. PNG, AI referansı, raster fırça izi və animasiyanı avtomatik üslublaşdırmır. Vektor girişi mütləq explicit M/L/H/V/Q/C/Z əmrləri, normal görünüş və 16–512 px kətandır. Redaktor mövcud düyünləri və Q/C tutacaqlarını redaktə edir. Düyün əlavə/silmə, formaları birləşdirmə/kəsmə və sərbəst vektor çəkmə alətləri bu mərhələyə daxil deyil. Bağlı resursda raster və timeline dəyişikliklərinin bloklanması aktiv görünüşün ortaq mənbədən ayrılmasının qarşısını alır.

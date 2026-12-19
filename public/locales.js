@@ -1,5 +1,18 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Import SVG as linked styles": ["SVG-ni bağlı üslublar kimi idxal et", "Импортировать SVG как связанные стили"],
+  "Bring a plain SVG drawing. SpriteForge keeps the geometry and assigns new style colors.": ["Sadə SVG rəsm seçin. SpriteForge formanı saxlayır və üslub rənglərini tətbiq edir.", "Выберите простой SVG. SpriteForge сохранит формы и применит цвета стилей."],
+  "SVG file": ["SVG faylı", "Файл SVG"],
+  "Long edge · px": ["Uzun tərəf · px", "Длинная сторона · px"],
+  "Import linked styles": ["Bağlı üslubları idxal et", "Импортировать связанные стили"],
+  "SVG file exceeds 256 KB.": ["SVG faylı 256 KB-dan böyükdür.", "Файл SVG превышает 256 КБ."],
+  "SVG imported as linked styles": ["SVG bağlı üslublar kimi idxal edildi", "SVG импортирован как связанные стили"],
+  "This SVG uses features not supported by linked styles.": ["Bu SVG bağlı üslubların dəstəkləmədiyi elementlərdən istifadə edir.", "SVG содержит элементы, которые не поддерживаются связанными стилями."],
+  "SVG points exceed the supported canvas range.": ["SVG nöqtələri dəstəklənən kətan sahəsini aşır.", "Точки SVG выходят за допустимые пределы холста."],
+  "Choose a valid SVG file.": ["Etibarlı SVG faylı seçin.", "Выберите корректный SVG-файл."],
+  "The scaled SVG must be at least 16 px on both sides.": ["Ölçüləndirilmiş SVG hər iki tərəfdə ən az 16 px olmalıdır.", "Масштабированный SVG должен быть не менее 16 пикселей по каждой стороне."],
+  "No supported visible vector shapes were found.": ["Dəstəklənən görünən vektor forması tapılmadı.", "Поддерживаемые видимые векторные формы не найдены."],
+
   "Apply or discard the current shape changes first.": ["Əvvəlcə bu forma dəyişikliklərini tətbiq et və ya ləğv et.", "Сначала примените или отмените изменения текущей формы."],
   "Discard shape changes": ["Forma dəyişikliklərini ləğv et", "Отменить изменения формы"],
   "Style rendering upgraded.": ["Üslub renderi yeniləndi.", "Рендер стилей обновлён."],

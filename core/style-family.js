@@ -1,5 +1,5 @@
 import { register, z, label, id, asset, int, unit, result, update } from './registry.js'
-import { findAsset, editable } from './store.js'
+import { findAsset, editable, digest } from './store.js'
 import { bitmap, blit, check, bounds, png } from './raster.js'
 import { documentSVG, svgRaster } from './illustration.js'
 import { zip, jsonFile } from './pack.js'
@@ -88,7 +88,7 @@ function create(c,o,{source}={}) {
   const rendered=paint({...o,styleFamily},o.style)
   const a=c.store.add(c.p,o.name,o.category??'Items',rendered.layers,{
     styleFamily, pivot:o.pivot, anchor:o.anchor??o.pivot, source:'Linked vector styles',
-    provenance:source?'Derived from an existing vector drawing':'Authored shared geometry',
+    provenance:source?'Derived from an existing vector drawing':o.origin==='svg'?'Imported SVG geometry':'Authored shared geometry',
     references:source?[source.id]:[], perspective:source?.perspective??c.p.style.perspective,
   })
   materialize(c,a,o.style,rendered,a.layers)
@@ -96,7 +96,7 @@ function create(c,o,{source}={}) {
 }
 register('style_family.create','Create a draw-once style family from named vector layers and semantic roles. No AI or template.',{
   name:label,width:int(16,512).default(64),height:int(16,512).default(64),pivot:point.default([.5,.875]),
-  category:label.optional(),style:styleId.default('cartoon'),layers:familyLayers,
+  category:label.optional(),style:styleId.default('cartoon'),layers:familyLayers,origin:z.literal('svg').optional(),
 },{name:'Workshop',layers:[{name:'Wall',paths:[{id:'wall',role:'base',d:'M10 10 H40 V40 H10 Z'}]}]},create)
 
 register('style_family.adopt','Create a new linked style asset from compatible plain vector layers. The original is unchanged.',{
@@ -154,15 +154,45 @@ register('style_family.activate','Make one linked style the visible style on the
     return {...update(a),...inspect(a)}
   })
 
-function output(p,o) {
-  const a=family(p,o.assetId)
-  const style=o.style??a.styleFamily.activeStyle
-  const r=paint(a,style)
-  const svg=o.format==='svg'
-  return {fileName:`${a.id}-${style}.${svg?'svg':'png'}`,
-    mimeType:svg?'image/svg+xml':'image/png',data:(svg?Buffer.from(r.svg):png(r.image)).toString('base64'),
+// The preview cache is keyed by every input to the pixels, never by mutable asset ID.
+const previewCache=new Map()
+const maxPreviewBytes=4*1024*1024
+let previewBytes=0
+function cachedPNG(a,style) {
+  const key=digest(JSON.stringify([a.width,a.height,a.styleFamily.revision,a.styleFamily.layers,style]))
+  const hit=previewCache.get(key)
+  if(hit!==undefined) {
+    previewCache.delete(key)
+    previewCache.set(key,hit)
+    return hit
+  }
+  const data=png(paint(a,style).image).toString('base64')
+  if(data.length<=maxPreviewBytes) {
+    while(previewCache.size>=30||previewBytes+data.length>maxPreviewBytes) {
+      const oldest=previewCache.keys().next().value
+      previewBytes-=previewCache.get(oldest).length
+      previewCache.delete(oldest)
+    }
+    previewCache.set(key,data)
+    previewBytes+=data.length
+  }
+  return data
+}
+function outputFor(a,style,format='png') {
+  const svg=format==='svg'
+  return {fileName:`${a.id}-${style}.${svg?'svg':'png'}`,style,
+    mimeType:svg?'image/svg+xml':'image/png',data:svg?Buffer.from(paint(a,style).svg).toString('base64'):cachedPNG(a,style),
     metadata:{assetId:a.id,style,width:a.width,height:a.height,pivot:a.pivot,anchor:a.anchor,revision:a.styleFamily.revision}}
 }
+function output(p,o) {
+  const a=family(p,o.assetId)
+  return outputFor(a,o.style??a.styleFamily.activeStyle,o.format)
+}
+register('style_family.previews','Render all five linked style previews from one revision without changing the project.',asset,
+  {assetId:'workshop'},({p},o)=>{
+    const a=family(p,o.assetId)
+    return {assetId:a.id,items:familyStyles.map(({id})=>outputFor(a,id))}
+  },'read')
 register('style_family.preview','Render one linked style without writing project state.',{...asset,style:styleId.optional()},
   {assetId:'workshop',style:'flat'},({p},o)=>output(p,o),'read')
 register('style_family.export','Export a linked style as transparent PNG or layered vector SVG without changing the active style.',{
