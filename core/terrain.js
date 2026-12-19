@@ -1,5 +1,6 @@
 import { bitmap, blit, get, set, check, resize, nearest } from './raster.js'
 import { texture, random } from './content.js'
+import { naturalMaterialTile, naturalCoastPixel } from './natural-shore-art.js'
 
 // Low nibble N,E,S,W. High nibble NE,SE,SW,NW.
 export const directions = [
@@ -45,12 +46,12 @@ export function maskAt(grid, x, y, extend = false) {
 // Signed distance to the foreground. A missing diagonal cuts an inner arc
 // only when both connecting sides are present. The arc meets the straight
 // edge at the same inset, including where it continues on the next tile.
-function roundedDistance(mask, edge, size, system) {
+function roundedDistance(mask, edge, size, system, natural = false) {
   // Four-bit masks have no diagonal information. Keep joined edges solid
   // so that a block of full tiles never develops holes at its vertices.
   const simple = system === 'edge16'
   if (simple && edge.some((v, k) => !v && mask & (1 << k))) return size
-  const inset = simple ? 1 : Math.max(1.5, size * 0.22)
+  const inset = simple ? (natural ? 4 : 1) : Math.max(1.5, size * 0.22)
   const radius = size * 0.21
   let distance = size
   for (let k = 0; k < 4; k++) {
@@ -82,8 +83,9 @@ function transitionPixel(distance, foreground, background, water) {
 export function tiles(config, style) {
   let { tileSize: s, foreground, background, seed, system } = config
   const info = { ...config, ...layout(system) }
-  const fg = texture(foreground, s, s, seed, style),
-    bg = texture(background, s, s, seed + 1, style)
+  const natural = config.rendererRevision === 2
+  const fg = natural ? naturalMaterialTile(foreground, s, seed, 0, style) : texture(foreground, s, s, seed, style),
+    bg = natural ? naturalMaterialTile(background, s, seed + 1, 0, style) : texture(background, s, s, seed + 1, style)
   const snap = style?.locked ? nearest(style.palette) : (c) => c
   let { columns, masks } = info,
     image = bitmap(columns * s, Math.ceil(masks.length / columns) * s)
@@ -93,8 +95,18 @@ export function tiles(config, style) {
         const edge = [y, s - x - 1, s - y - 1, x],
           thick = Math.max(1, Math.round(s * 0.18))
         if (config.edgeStyle === 'rounded') {
-          const distance = roundedDistance(m, edge, s, system)
-          const pixel = transitionPixel(distance, get(fg, x, y), get(bg, x, y), background === 'water')
+          let distance = roundedDistance(m, edge, s, system, natural)
+          // Move the contour a pixel or two inside a tile only. Taper exactly
+          // to zero on the joins so it never changes a neighboring tile.
+          if (natural && distance > -5 && distance < 3) {
+            const taper = Math.min(1, Math.min(...edge) / 4)
+            const phase = (seed % 521) * 0.27
+            distance += taper * (1.4 * Math.sin(x * 0.43 + y * 0.31 + phase)
+              + 0.55 * Math.sin(x * 0.92 - y * 0.74 + (m & 15) * 0.39))
+          }
+          const foregroundPixel = get(fg, x, y), backgroundPixel = get(bg, x, y)
+          const pixel = natural ? naturalCoastPixel(distance, foregroundPixel, backgroundPixel, x, y, s, style)
+            : transitionPixel(distance, foregroundPixel, backgroundPixel, background === 'water')
           set(image, (i % columns) * s + x, Math.floor(i / columns) * s + y, snap(pixel))
           continue
         }
@@ -170,12 +182,30 @@ export function validateTiles(image, info) {
 }
 export function terrainBackgroundTile(info, style) {
   const { tileSize: s, seed, background } = info
-  const blank = texture(background, s, s, seed + 1, style)
+  const blank = info.rendererRevision === 2
+    ? naturalMaterialTile(background, s, seed + 1, 0, style)
+    : texture(background, s, s, seed + 1, style)
   if (style?.locked) {
     const snap = nearest(style.palette)
     for (let y = 0; y < s; y++) for (let x = 0; x < s; x++) set(blank, x, y, snap(get(blank, x, y)))
   }
   return blank
+}
+
+export function terrainVariants(info, style) {
+  if (info.rendererRevision !== 2) return null
+  const { tileSize, seed } = info
+  const profile = info.renderProfile ?? style
+  const grass = Array.from({ length: 5 }, (_, i) => naturalMaterialTile('grass', tileSize, seed, i + 1, profile))
+  const water = Array.from({ length: 6 }, (_, i) => naturalMaterialTile('water', tileSize, seed + 1, i, profile))
+  return { grass, water }
+}
+
+export function terrainSurfaceChoice(x, y, seed, count) {
+  let n = seed ^ Math.imul(x + 1, 0x9e3779b1) ^ Math.imul(y + 1, 0x85ebca77)
+  n = Math.imul(n ^ n >>> 16, 0x7feb352d)
+  n = Math.imul(n ^ n >>> 15, 0x846ca68b)
+  return ((n ^ n >>> 16) >>> 0) % count
 }
 
 export function renderMap(grid, atlas, info, style, target, cells) {
@@ -188,12 +218,21 @@ export function renderMap(grid, atlas, info, style, target, cells) {
     h = grid.length * s
   check(w <= 2048 && h <= 2048, 'Map exceeds 2048px per side')
   let result = target ?? bitmap(w, h)
-  const blank = terrainBackgroundTile(info, info.renderProfile ?? style)
+  const variants = terrainVariants(info, style)
+  const blank = variants?.water[0] ?? terrainBackgroundTile(info, info.renderProfile ?? style)
   function paint(x, y) {
+    const grass = grid[y][x] === '1'
     const i = lookup[maskAt(grid, x, y, info.extend)]
+    let src = grass ? atlas : blank
+    if (variants) {
+      if (!grass) src = variants.water[terrainSurfaceChoice(x, y, info.seed, variants.water.length)]
+      else if (i === lookup[255]) {
+        const choice = terrainSurfaceChoice(x, y, info.seed, variants.grass.length + 1)
+        if (choice) src = variants.grass[choice - 1]
+      }
+    }
     for (let v = 0; v < s; v++) {
-      const src = grid[y][x] === '1' ? atlas : blank
-      const offset = src === blank ? v * s : (Math.floor(i / columns) * s + v) * atlas.w + (i % columns) * s
+      const offset = src !== atlas ? v * s : (Math.floor(i / columns) * s + v) * atlas.w + (i % columns) * s
       src.data.copy(result.data, ((y * s + v) * w + x * s) * 4, offset * 4, (offset + s) * 4)
     }
   }

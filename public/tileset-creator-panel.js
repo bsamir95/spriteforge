@@ -11,10 +11,13 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     '<div class="split"><label class="control">' + label('Terrain system') + '<select name="terrainSystem"><option value="blob47">Blob 47</option><option value="edge16">Edge 16</option></select></label>' +
     '<label class="control">' + label('Terrain edges') + '<select name="terrainEdge"><option value="rounded">' + label('Rounded') +
     '</option><option value="classic">' + label('Classic') + '</option></select></label>' +
+    '<label class="control">' + label('Surface detail') + '<select name="terrainSurface" aria-label="' + label('Surface detail') + '"><option value="natural">' +
+    label('Natural shoreline') + '</option><option value="original">' + label('Original') + '</option></select></label>' +
     '<label class="control">' + label('Terrain palette') + '<select name="terrainPreset"><option value="shore">' + label('Grass and water') + '</option><option value="project">' + label('Project palette') + '</option></select></label>' +
     '<label class="control">' + label('Seed') + '<input name="terrainSeed" type="number" min="0" max="2147483647" required value="37"></label></div>' +
+    '<p class="muted" id="terrain-surface-hint">' + label('Natural shoreline detail is available with rounded edges. Switch surfaces to compare without changing your map.') + '</p>' +
     '<div class="row terrain-actions">' + button('preview', 'Preview terrain') + button('reset', 'Reset practice map') +
-    (selectedAsset?.grid ? button('existing', 'Use selected tilemap layout') + button('detach', 'Generate a new atlas') : '') +
+    (selectedAsset?.grid ? button('existing', 'Use selected tilemap layout') : '') + button('detach', 'Generate a new atlas') +
     button('save', 'Save editable tileset') + button('export', 'Download tileset ZIP') + '</div>' +
     '<details><summary>' + label('Import tileset ZIP') + '</summary><label class="control">' + label('Open tileset ZIP') +
     '<input name="terrainImport" type="file" accept=".zip,application/zip"></label></details>' +
@@ -36,8 +39,11 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
   const error = e => { if (form.isConnected) $('#err').textContent = errorText(e) }
   function controls() {
     const fresh = accepted && accepted.version === s.version && projectCurrent()
+    const natural = form.elements.terrainSurface.querySelector('[value=natural]')
+    natural.disabled = form.elements.terrainEdge.value !== 'rounded' && !source
+    if (natural.disabled && natural.selected) form.elements.terrainSurface.value = 'original'
     for (const el of form.querySelectorAll('[data-terrain], input, select, textarea, [data-terrain-cell]')) {
-      const locked = !!source && /^(terrainSystem|terrainSeed|terrainEdge|terrainPreset)$/.test(el.name)
+      const locked = !!source && /^(terrainSystem|terrainSeed|terrainEdge|terrainPreset|terrainSurface)$/.test(el.name)
       el.disabled = busy || locked || (['save', 'export'].includes(el.dataset.terrain) && !fresh)
     }
     const detach = $('[data-terrain=detach]')
@@ -93,6 +99,30 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       status: t(String(qa.status)), tiles: qa.unique, pairs: qa.pairsChecked,
     })
     panel.append(counts)
+    const recipe = result.tileset?.recipe
+    if (recipe?.rendererRevision) {
+      const renderer = document.createElement('p')
+      renderer.textContent = t('Surface: {surface} · Renderer revision: {revision}', {
+        surface: t(recipe.rendererRevision === 2 ? 'Natural shoreline' : 'Original'),
+        revision: recipe.rendererRevision,
+      })
+      panel.append(renderer)
+      if (source) {
+        form.elements.terrainSurface.value = recipe.rendererRevision === 2 ? 'natural' : 'original'
+        form.elements.terrainEdge.value = recipe.edgeStyle
+        form.elements.terrainSystem.value = recipe.system
+        form.elements.terrainPreset.value = recipe.preset
+        form.elements.terrainSeed.value = recipe.seed
+      }
+    }
+    if (qa.variants) {
+      const details = document.createElement('p')
+      details.textContent = t('Variants: {grass} grass, {water} water · Variant pairs checked: {pairs} · Seams: {seams}', {
+        grass: qa.variants.distinctGrass, water: qa.variants.distinctWater,
+        pairs: qa.variants.pairsChecked, seams: qa.variants.seams,
+      })
+      panel.append(details)
+    }
     if (qa.seams !== undefined) {
       const seams = document.createElement('p')
       seams.textContent = t('Seams: {seams}', { seams: typeof qa.seams === 'object' ? JSON.stringify(qa.seams) : qa.seams })
@@ -109,14 +139,14 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     }
   }
   function request() {
-    const { terrainSystem, terrainSeed, terrainEdge, terrainPreset } = form.elements
+    const { terrainSystem, terrainSeed, terrainEdge, terrainPreset, terrainSurface } = form.elements
     if (!form.reportValidity()) return
     const grid = rows.value.trim().split(/\s+/)
     if (rows.value.trim() && (grid.some(row => !/^[01]+$/.test(row)) ||
       grid.some(row => row.length !== grid[0].length))) throw Error(t('Map rows must use only 0 and 1 and have equal lengths.'))
     return {
       ...(source ? { assetId: source } : { system: terrainSystem.value, seed: Number(terrainSeed.value),
-        edgeStyle: terrainEdge.value, preset: terrainPreset.value }),
+        edgeStyle: terrainEdge.value, preset: terrainPreset.value, surface: terrainSurface.value }),
       ...(rows.value.trim() ? { grid } : {}),
     }
   }
@@ -181,6 +211,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       draft = undefined
       paintGrid()
     }
+    if (event.target.name === 'terrainSurface') { void preview(); return }
     invalidate()
   })
   form.addEventListener('click', async event => {

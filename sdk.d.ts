@@ -134,7 +134,7 @@ export interface KitEditResult {
 export type TerrainLayout = 'blob47' | 'edge16'
 export interface TilesetRecipe {
   version: 1
-  rendererRevision: 1
+  rendererRevision: 1 | 2
   tileSize: 32
   foreground: 'grass'
   background: 'water'
@@ -152,7 +152,7 @@ export interface TilesetRecipe {
 export type TilesetRequest = { grid?: string[]; expectedVersion?: number } & (
   | { assetId: string }
   | { recipe: TilesetRecipe }
-  | { system?: TerrainLayout; edgeStyle?: 'rounded' | 'classic'; seed?: number; preset?: 'shore' | 'project' }
+  | { system?: TerrainLayout; edgeStyle?: 'rounded' | 'classic'; seed?: number; preset?: 'shore' | 'project'; surface?: 'natural' | 'original' }
 )
 export interface TilesetResult {
   tileset: {
@@ -165,6 +165,7 @@ export interface TilesetResult {
     image: 'atlas.png'
     tiles: { id: number; col: number; row: number; mask: number | null; material: 'grass' | 'water' }[]
     lookup: number[]
+    variants?: { grass: number[]; water: number[] }
     directions: [number, number][]
     palette: string[]
     recipe: TilesetRecipe
@@ -181,7 +182,7 @@ export interface TilesetResult {
     atlasSha256: string
     sha256: { png: string; rgba: string }
   }
-  validation: { status: 'Passed' | 'Warning' | 'Failed'; seams: number; unique: number; pairsChecked: number; errors: string[] }
+  validation: { status: 'Passed' | 'Warning' | 'Failed'; seams: number; unique: number; pairsChecked: number; errors: string[]; variants?: { pairsChecked: number; seams: number; distinctGrass: number; distinctWater: number } }
   assetId?: string
   atlasId?: string
   data?: string
