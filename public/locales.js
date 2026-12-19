@@ -72,6 +72,10 @@ export const translations = {
   "Reshape endpoint": ["Uc nöqtəsini dəyiş", "Изменить конечную точку"],
   "Shape updated in every style.": ["Forma bütün üslublarda yeniləndi.", "Форма обновилась во всех стилях."],
   "Active style updated.": ["Aktiv üslub yeniləndi.", "Активный стиль обновлён."],
+  "Open editable raster copy": ["Redaktə olunan piksel nüsxəsini aç", "Открыть редактируемую растровую копию"],
+  "Editable raster copy opened.": ["Redaktə olunan piksel nüsxəsi açıldı.", "Открыта редактируемая растровая копия."],
+  "Paint or animate the selected style in a separate copy. It keeps the layers but does not follow changes to the linked styles.": ["Seçilmiş üslubu ayrıca nüsxədə çəkin və ya animasiya edin. Qatlar qalır, amma nüsxə bağlı üslublardakı dəyişiklikləri izləmir.", "Рисуйте или анимируйте выбранный стиль в отдельной копии. Слои сохраняются, но правки связанных стилей не переносятся."],
+  "Linked style raster copy": ["Bağlı üslubun piksel nüsxəsi", "Растровая копия связанного стиля"],
   "Edit linked geometry in Style Family, not with raster or timeline tools.": ["Bağlı formanı “Bağlı üslublar” panelində dəyişin.", "Изменяйте связанную форму в панели «Связанные стили»."],
 
   "Imported demo sample (AI-generated original)": ["İdxal edilmiş demo nümunəsi (əsli AI ilə çəkilib)", "Импортированный демо-образец (оригинал создан ИИ)"],

@@ -222,6 +222,27 @@ register('style_family.activate','Make one linked style the visible style on the
     return {...update(a),...inspect(a)}
   })
 
+register('style_family.fork_raster',
+  'Open one linked style as an independent, layered raster draft for painting and animation. The family is unchanged.',
+  {...asset,style:styleId.optional(),name:label.optional()},
+  {assetId:'workshop',style:'wash'},(c,o)=>{
+    const source=family(c.p,o.assetId)
+    const style=o.style??source.styleFamily.activeStyle
+    const {label:styleLabel}=familyStyles.find(row=>row.id===style)
+    const suffix=' / '+styleLabel+' raster'
+    const {layers}=paint(c.p,source,style)
+    const draft=c.store.add(c.p,o.name??source.name.slice(0,96-suffix.length)+suffix,source.category,layers,{
+      pivot:source.pivot,anchor:source.anchor,perspective:source.perspective,
+      pixelScale:source.pixelScale,worldScale:source.worldScale,tileSize:source.tileSize,
+      license:source.license,description:source.description,tags:source.tags,
+      source:'Linked style raster copy',
+      provenance:'Raster copy of '+source.id+' / '+style+' (renderer '+source.styleFamily.revision+')',
+      references:[source.id],
+      ...(source.collision ? {collision:source.collision} : {}),
+    })
+    return result(draft)
+  })
+
 // The preview cache is keyed by every input to the pixels, never by mutable asset ID.
 const previewCache=new Map()
 const maxPreviewBytes=4*1024*1024

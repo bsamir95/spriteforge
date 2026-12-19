@@ -114,6 +114,13 @@ function download({ data, mimeType, fileName }) {
   a.click()
   setTimeout(() => URL.revokeObjectURL(a.href), 5000)
 }
+async function openStyleRasterCopy(id) {
+  await load()
+  select(id)
+  drawUI()
+  $('dialog').close()
+  toast('Editable raster copy opened.')
+}
 async function exportDialog() {
   let a = asset()
   if (!a) return toast('Select an asset first')
@@ -1417,7 +1424,7 @@ export async function panelAction(key, v, el) {
     case 'stylePalette':
       return openStylePalette({ api, dialog, refresh:load, download })
     case 'styleFamily':
-      return openStyleFamily({ asset: a, api, dialog, toast, refresh: load, download })
+      return openStyleFamily({ asset: a, api, dialog, toast, refresh: load, download, openRasterCopy:openStyleRasterCopy })
     case 'importStyleSVG': {
       dialog('Import SVG as linked styles', 'shapes',
         info('Import a drawing, edit one shared shape, then download all five styles together.') +
@@ -1439,7 +1446,7 @@ export async function panelAction(key, v, el) {
           const shape=importStyleSVG(await file.text(),{longEdge:f.edge})
           const name=(f.name.trim()||file.name.replace(/\.svg$/i,'')||'SVG artwork').slice(0,96)
           const created=await change('style_family.create',{...shape,name,origin:'svg'},true)
-          await openStyleFamily({ asset:created.assetId, api, dialog, toast, refresh:load, download })
+          await openStyleFamily({ asset:created.assetId, api, dialog, toast, refresh:load, download, openRasterCopy:openStyleRasterCopy })
         })
       const example=$('dialog input[name=example]'), file=$('dialog input[name=styleSVG]')
       example.onchange=()=>{file.disabled=example.checked;file.required=!example.checked}

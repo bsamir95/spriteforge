@@ -80,6 +80,7 @@ try {
   await d.getByLabel('Layer and shape',{exact:true}).selectOption('wall')
   assert.equal(await d.getByLabel('Layer and shape',{exact:true}).inputValue(),'roof')
   assert.ok(await btn('Download all styles').isDisabled())
+  assert.ok(await btn('Open editable raster copy').isDisabled())
   await d.getByText('Apply or discard the current shape changes first.',{exact:true}).waitFor()
   await node.selectOption('6') // H endpoint, moving Y converts it to L without moving following V endpoint
   await d.getByLabel('Endpoint Y offset',{exact:true}).fill('2')
@@ -135,7 +136,33 @@ try {
   await btn('Apply shape edit').click()
   await d.getByText('This family changed in another editor. Review the current shapes and try again.', { exact:true }).waitFor()
   assert.equal((await api('style_family.inspect',{assetId})).layers[1].paths[0].role,'shade')
+  await btn('Color Wash').click()
+  const wash = await api('style_family.preview', {assetId,style:'wash'})
+  const response=page.waitForResponse(r=>r.url().endsWith('/api/call') &&
+    r.request().method()==='POST' && r.request().postDataJSON().tool==='style_family.fork_raster')
+  await btn('Open editable raster copy').click()
+  const fork=(await (await response).json()).result.asset
+  await d.waitFor({state:'hidden'})
+  await page.waitForFunction(id=>document.querySelector('#canvas')?.dataset.url?.includes(id),fork.id)
+  assert.equal((await api('render.preview',{assetId:fork.id})).data,wash.data)
+  assert.deepEqual(fork.layers.map(l=>l.name),['Roof','Facade'])
+  assert.equal((await api('style_family.inspect',{assetId})).activeStyle,'neon')
+  await page.keyboard.press('b')
+  const stroke=page.waitForResponse(r=>r.url().endsWith('/api/call') &&
+    r.request().method()==='POST' && r.request().postDataJSON().tool==='draw.stroke')
+  const canvas=await page.locator('#canvas').boundingBox()
+  await page.mouse.click(canvas.x+canvas.width*.3,canvas.y+canvas.height*.5)
+  assert.ok((await (await stroke).json()).ok)
+  assert.notEqual((await api('render.preview',{assetId:fork.id})).data,wash.data)
+  await page.getByRole('button',{name:'Animation',exact:true}).click()
+  await page.getByRole('button',{name:'Timeline tools',exact:true}).click()
+  const frameChange=page.waitForResponse(r=>r.url().endsWith('/api/call') &&
+    r.request().method()==='POST' && r.request().postDataJSON().tool==='timeline.frame')
+  await page.getByText('Insert base frame',{exact:true}).click()
+  assert.ok((await (await frameChange).json()).ok)
+  assert.equal((await api('asset.inspect',{assetId:fork.id})).asset.frames.length,2)
+  assert.equal((await api('style_family.preview',{assetId,style:'wash'})).data,wash.data)
   assert.deepEqual(errors,[])
   console.log('Style Family performance: 1 request for 5 PNGs per initial load/edit; 0 API requests and 0 unselected path attribute writes during drag.')
-  console.log('Style Family Chromium: layer select, endpoint and Q/C controls, staged edits, role, five previews, activation, SVG and pack exports, stale-edit protection.')
+  console.log('Style Family Chromium: geometry, five previews, exports, stale-edit protection; independent raster copy, brush stroke and Timeline insertion.')
 } finally { await browser?.close(); await server.stop() }

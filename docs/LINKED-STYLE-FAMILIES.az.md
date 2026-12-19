@@ -29,3 +29,7 @@
 İlkin mərhələ statik vektor rəsmləri üçündür. PNG, AI referansı, raster fırça izi və animasiyanı avtomatik üslublaşdırmır. Vektor girişi mütləq explicit M/L/H/V/Q/C/Z əmrləri, normal görünüş və 16–512 px kətandır. Redaktor mövcud düyünləri və Q/C tutacaqlarını redaktə edir. Düz və ya əyri seqmentə orta düyün əlavə etmək, etibarlı son düyünü silmək mümkündür. Formanı birləşdirmə/kəsmə və sərbəst vektor çəkmə daxil deyil. Bağlı resursda raster və timeline dəyişikliklərinin bloklanması aktiv görünüşün ortaq mənbədən ayrılmasının qarşısını alır.
 
 İnterfeys qərarlarında [Inkscape-in düyün və tutacaq anlayışları](https://wiki.inkscape.org/wiki/InkscapeTerminology) və [Illustrator-un ortaq rəng nümunələri](https://helpx.adobe.com/ph_fil/illustrator/how-to/global-color-swatch.html) istinad kimi istifadə olunub. Buradakı konkret fərq bir ortaq vektor formasını beş oyun üslubuna və ortaq pivotlu ixraca bağlamaqdır. Məhsul müqayisəsində üstünlük iddiası deyil.
+
+### Piksel redaktoru və Timeline üçün nüsxə
+
+Style Family-də istədiyiniz önizləməni seçin və **Open editable raster copy** düyməsini basın. Yeni qaralama əsas kətanda açılır. Qat adları, sırası, seçilən görünüş və pivot qalır. Fırça və Timeline nüsxədə işləyir; orijinal və onun aktiv üslubu dəyişmir. Nüsxə vektor düyünlərini daşımır və sonrakı üslub dəyişikliklərini izləməz. REST, MCP, SDK və CLI üçün eyni əməliyyat: `style_family.fork_raster` (`assetId`, istəyə görə `style` və `name`).
