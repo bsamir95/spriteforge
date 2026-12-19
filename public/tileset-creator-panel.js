@@ -3,7 +3,7 @@ import { t, errorText } from './i18n.js'
 export function openTilesetCreator({ dialog, esc, api, change, download, s, selectedAsset }) {
   const label = key => esc(t(key))
   const projectId = s.projectId
-  let draft, source, accepted, waterOptions, stroke, busy = false
+  let draft, source, accepted, waterOptions, stroke, authored, authoredData, selectedSlot, busy = false
   const undo = []
   const projectCurrent = () => projectId === s.projectId
   const button = (name, key) => '<button type="button" data-terrain="' + name + '">' + label(key) + '</button>'
@@ -25,6 +25,14 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     button('save', 'Save editable tileset') + button('export', 'Download tileset ZIP') + '</div>' +
     '<details><summary>' + label('Import tileset ZIP') + '</summary><label class="control">' + label('Open tileset ZIP') +
     '<input name="terrainImport" type="file" accept=".zip,application/zip"></label></details>' +
+    '<details id="authored-atlas-panel"><summary>' + label('Import own atlas PNG') + '</summary>' +
+    '<p class="muted">' + label('Use a 256 × 224 PNG with 8 × 7 cells of 32 px. Slots 0–46 are Blob 47 masks; slot 48 is the default background.') + '</p>' +
+    '<label class="control">' + label('Open atlas PNG') + '<input name="authoredPng" type="file" accept=".png,image/png"></label>' +
+    '<div id="authored-atlas-editor" hidden><div id="authored-atlas-cells" aria-label="' + label('Source atlas cells') + '"></div>' +
+    '<p class="muted">' + label('Assigning a cell already in use swaps the two roles.') + '</p>' +
+    '<p id="authored-atlas-selection" role="status"></p><div class="row terrain-actions"><label class="control">' + label('Tile role') +
+    '<select name="authoredRole" aria-label="' + label('Tile role') + '"></select></label>' +
+    button('authoredRole', 'Assign selected cell') + button('authoredExit', 'Use generated atlas') + '</div></div></details>' +
     '<div class="terrain-workbench"><section><h3>' + label('Map layout') + '</h3>' +
     '<p class="muted">' + label('Click a cell to switch materials. Preview terrain to update the result.') + '</p>' +
     '<div class="row terrain-actions"><label class="control">' + label('Map brush') +
@@ -44,14 +52,14 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
   const rows = form.elements.terrainRows
   const map = $('#terrain-map')
   const { terrainPair, terrainSystem, terrainEdge, terrainSurface, terrainPreset } = form.elements
-  const stone = () => terrainPair.value === 'grass-stone'
-  const material = bit => stone() ? (bit === '1' ? 'Stone' : 'Grass') : (bit === '1' ? 'Grass' : 'Water')
+  const stone = () => !authoredData && terrainPair.value === 'grass-stone'
+  const material = bit => authoredData ? t(bit === '1' ? 'Foreground' : 'Background') : stone() ? (bit === '1' ? 'Stone' : 'Grass') : (bit === '1' ? 'Grass' : 'Water')
   const status = (key, params) => { if (form.isConnected) $('#terrain-status').textContent = t(key, params) }
   const error = e => { if (form.isConnected) $('#err').textContent = errorText(e) }
   function controls() {
     const fresh = accepted && accepted.version === s.version && projectCurrent()
     const natural = terrainSurface.querySelector('[value=natural]')
-    $('#terrain-surface-hint').textContent = t(stone()
+    $('#terrain-surface-hint').textContent = t(authoredData ? 'The authored PNG supplies the tile artwork. Select a cell and assign its role.' : stone()
       ? 'Mossy stone path uses Blob 47, rounded edges and natural detail.'
       : 'Natural shoreline detail is available with rounded edges. Switch surfaces to compare without changing your map.')
     $('#terrain-legend').textContent = t('0 = {background} · 1 = {foreground}', { background: t(material('0')), foreground: t(material('1')) })
@@ -59,14 +67,15 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     terrainPreset.querySelector('[value=shore]').textContent = t(stone() ? 'Mossy stone path' : 'Grass and water')
     natural.disabled = form.elements.terrainEdge.value !== 'rounded' && !source
     if (natural.disabled && natural.selected) form.elements.terrainSurface.value = 'original'
-    for (const el of form.querySelectorAll('[data-terrain], input, select, textarea, [data-terrain-cell]')) {
-      const linkedSetting = !!source && /^(terrainPair|terrainSystem|terrainSeed|terrainEdge|terrainPreset|terrainSurface)$/.test(el.name)
+    for (const el of form.querySelectorAll('[data-terrain], input, select, textarea, [data-terrain-cell], [data-authored-cell]')) {
+      const linkedSetting = !!(source || authoredData) && /^(terrainPair|terrainSystem|terrainSeed|terrainEdge|terrainPreset|terrainSurface)$/.test(el.name)
       const stoneSetting = stone() && /^(terrainSystem|terrainEdge|terrainSurface)$/.test(el.name)
       const locked = linkedSetting || stoneSetting
-      el.disabled = busy || locked || (['save', 'export'].includes(el.dataset.terrain) && !fresh) || (el.dataset.terrain === 'undo' && !undo.length) || (el.dataset.terrain === 'blank' && !draft?.length)
+      const noAuthoredSelection = el.dataset.terrain === 'authoredRole' && (selectedSlot === undefined || !authoredData?.assignments?.length)
+      el.disabled = busy || locked || noAuthoredSelection || (['save', 'export'].includes(el.dataset.terrain) && !fresh) || (el.dataset.terrain === 'undo' && !undo.length) || (el.dataset.terrain === 'blank' && !draft?.length)
     }
     const detach = $('[data-terrain=detach]')
-    if (detach) detach.hidden = !source
+    if (detach) detach.hidden = !source || !!authoredData
   }
   function invalidate() {
     accepted = undefined
@@ -144,7 +153,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     if (recipe?.rendererRevision) {
       const renderer = document.createElement('p')
       renderer.textContent = t('Surface: {surface} · Renderer revision: {revision}', {
-        surface: t(recipe.foreground === 'stone' ? 'Mossy stone path' : recipe.rendererRevision === 2 ? 'Natural shoreline' : 'Original'),
+        surface: t(result.tileset.authored ? 'Authored atlas' : recipe.foreground === 'stone' ? 'Mossy stone path' : recipe.rendererRevision === 2 ? 'Natural shoreline' : 'Original'),
         revision: recipe.rendererRevision,
       })
       panel.append(renderer)
@@ -167,6 +176,13 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       })
       panel.append(details)
     }
+    if (result.tileset?.authored && qa.backgroundSeams !== undefined) {
+      const background = document.createElement('p')
+      background.textContent = t('Foreground-to-background seams: {background} · Background repeat seams: {repeat}', {
+        background: qa.backgroundSeams, repeat: qa.repeatSeams,
+      })
+      panel.append(background)
+    }
     if (qa.seams !== undefined) {
       const seams = document.createElement('p')
       seams.textContent = t('Seams: {seams}', { seams: typeof qa.seams === 'object' ? JSON.stringify(qa.seams) : qa.seams })
@@ -182,6 +198,66 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       panel.append(list)
     }
   }
+  function maskLabel(mask) {
+    const inner = { 239: 'NE', 223: 'SE', 191: 'SW', 127: 'NW' }
+    if (inner[mask]) return t('Inner corner {direction} (mask {mask})', { direction: inner[mask], mask })
+    const bits = ['N', 'E', 'S', 'W', 'NE', 'SE', 'SW', 'NW']
+    const neighbors = bits.filter((_, i) => mask & (1 << i)).join(' + ') || t('Isolated')
+    return t('Mask {mask}: {neighbors}', { mask, neighbors })
+  }
+  function authoritativeAuthored(result) {
+    const contract = result.tileset?.authored
+    if (!contract) return
+    authoredData = { ...contract, png: result.sourceAtlasData || authoredData?.png || authored?.png }
+    $('#authored-atlas-panel').open = true
+    drawAuthored()
+  }
+  function drawAuthored() {
+    const editor = $('#authored-atlas-editor')
+    editor.hidden = !authoredData?.png
+    if (editor.hidden) return
+    const sheet = $('#authored-atlas-cells')
+    sheet.style.backgroundImage = 'url("data:image/png;base64,' + authoredData.png + '")'
+    const bySlot = new Map((authoredData.assignments ?? []).map(({ mask, tileId }) => [tileId, maskLabel(mask)]))
+    if (authoredData.backgroundTileId !== undefined) bySlot.set(authoredData.backgroundTileId, t('Background'))
+    sheet.innerHTML = Array.from({ length: 56 }, (_, slot) => {
+      const description = t('Slot {slot}: {role}', { slot, role: bySlot.get(slot) ?? t('Unused') })
+      return '<button type="button" data-authored-cell="' + slot + '" aria-pressed="' + (slot === selectedSlot) +
+        '" aria-label="' + esc(description) + '" title="' + esc(description) + '">' + slot + '</button>'
+    }).join('')
+    const role = form.elements.authoredRole
+    const current = role.value
+    role.innerHTML = '<option value="background">' + label('Background') + '</option>' +
+      [...(authoredData.assignments ?? [])].sort((a, b) => a.mask - b.mask).map(({ mask }) =>
+        '<option value="' + mask + '">' + esc(maskLabel(mask)) + '</option>').join('')
+    if ([...role.options].some(option => option.value === current)) role.value = current
+    $('#authored-atlas-selection').textContent = selectedSlot === undefined ? t('Select a source cell.') :
+      t('Slot {slot}: {role}', { slot: selectedSlot, role: bySlot.get(selectedSlot) ?? t('Unused') })
+  }
+  function clearAuthored() {
+    authored = authoredData = selectedSlot = undefined
+    form.elements.authoredPng.value = ''
+    drawAuthored()
+  }
+  function assignRole() {
+    if (!authoredData?.png || selectedSlot === undefined) return
+    const role = form.elements.authoredRole.value
+    const assignments = authoredData.assignments.map(x => ({ mask: x.mask, tileId: x.tileId }))
+    let backgroundTileId = authoredData.backgroundTileId
+    const target = role === 'background' ? null : assignments.find(x => x.mask === Number(role))
+    if (role !== 'background' && !target) return
+    const previous = target?.tileId ?? backgroundTileId
+    if (previous === selectedSlot) return
+    const occupied = assignments.find(x => x.tileId === selectedSlot)
+    if (occupied) occupied.tileId = previous
+    if (backgroundTileId === selectedSlot || role === 'background') backgroundTileId = role === 'background' ? selectedSlot : previous
+    if (target) target.tileId = selectedSlot
+    authored = { png: authoredData.png, assignments, backgroundTileId }
+    authoredData = { ...authoredData, ...authored }
+    source = undefined
+    drawAuthored()
+    void preview()
+  }
   function request() {
     const { terrainSystem, terrainSeed, terrainEdge, terrainPreset, terrainSurface } = form.elements
     if (!form.reportValidity()) return
@@ -189,7 +265,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     if (rows.value.trim() && (grid.some(row => !/^[01]+$/.test(row)) ||
       grid.some(row => row.length !== grid[0].length))) throw Error(t('Map rows must use only 0 and 1 and have equal lengths.'))
     return {
-      ...(source ? { assetId: source } : { system: terrainSystem.value, seed: Number(terrainSeed.value),
+      ...(source ? { assetId: source } : authored ? { authored } : { system: terrainSystem.value, seed: Number(terrainSeed.value),
         edgeStyle: terrainEdge.value, preset: terrainPreset.value, surface: terrainSurface.value, materialPair: terrainPair.value }),
       ...(rows.value.trim() ? { grid } : {}),
     }
@@ -207,6 +283,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       if (!form.isConnected || !projectCurrent()) return
       draft = result.map.grid
       rows.value = draft.join('\n')
+      authoritativeAuthored(result)
       render(result)
       paintGrid()
       if (!result.validation.errors?.length && result.validation.seams === 0 && version === s.version) accepted = { args, version }
@@ -217,6 +294,37 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     } finally { busy = false; if (form.isConnected) controls() }
   }
   form.addEventListener('submit', event => event.preventDefault())
+  form.elements.authoredPng.addEventListener('change', async event => {
+    const input = event.target
+    const file = input.files[0]
+    if (!file || busy || !projectCurrent()) return
+    busy = true
+    controls()
+    try {
+      const header = new DataView(await file.slice(0, 24).arrayBuffer())
+      if (file.size > 1_000_000 || header.byteLength !== 24 || header.getUint32(0) !== 0x89504e47 ||
+          header.getUint32(4) !== 0x0d0a1a0a || header.getUint32(12) !== 0x49484452 ||
+          header.getUint32(16) !== 256 || header.getUint32(20) !== 224)
+        throw Error(t('Choose a valid 256 × 224 PNG atlas.'))
+      const png = await new Promise((resolve, reject) => {
+        const reader = new FileReader()
+        reader.onload = () => resolve(String(reader.result).split(',')[1])
+        reader.onerror = reader.onabort = () => reject(Error(t('Could not read atlas PNG.')))
+        reader.readAsDataURL(file)
+      })
+      if (!form.isConnected || !projectCurrent()) return
+      clearAuthored()
+      source = undefined
+      authored = authoredData = { png }
+      await preview()
+    } catch (e) {
+      error(e)
+    } finally {
+      input.value = ''
+      busy = false
+      if (form.isConnected) controls()
+    }
+  })
   form.elements.terrainImport.addEventListener('change', async event => {
     const input = event.currentTarget, [file] = input.files
     if (!file || busy || !projectCurrent()) return
@@ -235,6 +343,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       if (!form.isConnected || !projectCurrent()) return
       const result = await change('tileset.import', { data, expectedVersion: version }, true)
       if (!form.isConnected || !projectCurrent()) return
+      clearAuthored()
       source = result.assetId
       undo.length = 0
       rows.value = ''
@@ -286,7 +395,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
   map.addEventListener('pointercancel', finishStroke)
   map.addEventListener('lostpointercapture', finishStroke)
   form.addEventListener('input', event => {
-    if (event.target.name === 'terrainImport' || event.target === brush) return
+    if (['terrainImport', 'authoredPng', 'authoredRole'].includes(event.target.name) || event.target === brush) return
     if (event.target === rows) {
       undo.length = 0
       draft = undefined
@@ -318,6 +427,19 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     const clicked = event.target.closest('button')
     const key = clicked?.dataset.terrain
     const position = clicked?.dataset.terrainCell
+    if (clicked?.dataset.authoredCell !== undefined) {
+      selectedSlot = Number(clicked.dataset.authoredCell)
+      drawAuthored()
+      $('[data-authored-cell="' + selectedSlot + '"]')?.focus()
+      controls()
+      return
+    }
+    if (key === 'authoredRole') return assignRole()
+    if (key === 'authoredExit') {
+      source = undefined
+      clearAuthored()
+      return preview()
+    }
     if (position) {
       if (brush.value !== 'toggle' && event.detail !== 0) return
       const before = draft ? [...draft] : undefined
@@ -344,7 +466,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       return
     }
     if (key === 'reset' || key === 'existing') {
-      source = key === 'existing' ? selectedAsset.id : undefined
+      if (key === 'existing') { clearAuthored(); source = selectedAsset.id }
       rows.value = ''
       undo.length = 0
       draft = undefined
@@ -352,6 +474,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       await preview()
     } else if (key === 'detach') {
       source = undefined
+      clearAuthored()
       undo.length = 0
       await preview()
     } else if (key === 'preview') await preview()

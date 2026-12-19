@@ -1,4 +1,4 @@
-import { bitmap, blit, get, set, check, resize, nearest } from './raster.js'
+import { bitmap, blit, get, set, check, resize, nearest, region } from './raster.js'
 import { texture, random } from './content.js'
 import { naturalMaterialTile, naturalCoastPixel } from './natural-shore-art.js'
 import { mossyStoneTile, mossyPathPixel } from './mossy-path-art.js'
@@ -137,7 +137,9 @@ export function validateTiles(image, info) {
   let { tileSize: s, columns, masks, lookup, system } = info,
     ref = layout(system)
   let errors = []
-  if (columns !== ref.columns || image.w !== columns * s || image.h !== Math.ceil(masks.length / columns) * s)
+  const rows = Math.ceil(masks.length / columns)
+  const authoredBackgroundRow = info.rendererRevision === 4 && image.h === (rows + 1) * s
+  if (columns !== ref.columns || image.w !== columns * s || (!authoredBackgroundRow && image.h !== rows * s))
     errors.push('Atlas size mismatch')
   if (JSON.stringify(ref.masks) !== JSON.stringify(masks) || ref.lookup.some((n, i) => n !== lookup[i]))
     errors.push('Invalid mask mapping')
@@ -199,7 +201,7 @@ export function terrainBackgroundTile(info, style) {
 }
 
 export function terrainVariants(info, style) {
-  if (!(info.rendererRevision >= 2)) return null
+  if (![2, 3].includes(info.rendererRevision)) return null
   const { tileSize, seed, foreground, background } = info
   const profile = info.renderProfile ?? style
   const grass = Array.from({ length: 5 }, (_, i) => naturalSurface(foreground, tileSize, seed, i + 1, profile))
@@ -225,7 +227,9 @@ export function renderMap(grid, atlas, info, style, target, cells) {
   check(w <= 2048 && h <= 2048, 'Map exceeds 2048px per side')
   let result = target ?? bitmap(w, h)
   const variants = terrainVariants(info, style)
-  const blank = variants?.water[0] ?? terrainBackgroundTile(info, info.renderProfile ?? style)
+  const blank = info.rendererRevision === 4
+    ? region(atlas, 0, Math.ceil(info.masks.length / columns) * s, s, s)
+    : variants?.water[0] ?? terrainBackgroundTile(info, info.renderProfile ?? style)
   function paint(x, y) {
     const grass = grid[y][x] === '1'
     const i = lookup[maskAt(grid, x, y, info.extend)]

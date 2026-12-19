@@ -26,7 +26,7 @@ export function tilesetTiledFiles(tileset, map) {
         data: map.cells.map((id) => firstgid + id),
       }],
       tilesets: [{
-        firstgid, name: tileset.recipe.foreground === 'stone' ? 'Grass and Mossy Stone' : 'Grass and Water', columns, tilecount: columns * rows,
+        firstgid, name: tileset.authored ? 'Imported Terrain' : tileset.recipe.foreground === 'stone' ? 'Grass and Mossy Stone' : 'Grass and Water', columns, tilecount: columns * rows,
         image: tileset.image, imagewidth: columns * tileSize, imageheight: rows * tileSize,
         tilewidth: tileSize, tileheight: tileSize, margin: 0, spacing: 0,
         tiles: tileset.tiles.map(({ id, mask, material }) => ({

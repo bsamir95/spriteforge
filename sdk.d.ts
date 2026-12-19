@@ -134,7 +134,7 @@ export interface KitEditResult {
 export type TerrainLayout = 'blob47' | 'edge16'
 export interface TilesetRecipe {
   version: 1
-  rendererRevision: 1 | 2 | 3
+  rendererRevision: 1 | 2 | 3 | 4
   tileSize: 32
   foreground: 'grass' | 'stone'
   background: 'water' | 'grass'
@@ -151,6 +151,7 @@ export interface TilesetRecipe {
 }
 export type TilesetRequest = { grid?: string[]; expectedVersion?: number } & (
   | { assetId: string }
+  | { authored: { png: string; assignments?: { mask: number; tileId: number }[]; backgroundTileId?: number } }
   | { recipe: TilesetRecipe }
   | { system?: TerrainLayout; edgeStyle?: 'rounded' | 'classic'; seed?: number; preset?: 'shore' | 'project'; surface?: 'natural' | 'original'; materialPair?: 'grass-water' | 'grass-stone' }
 )
@@ -169,6 +170,12 @@ export interface TilesetResult {
     variants?: { grass: number[]; water?: number[]; stone?: number[] }
     directions: [number, number][]
     palette: string[]
+    authored?: {
+      image: 'source-atlas.png'
+      assignments: { mask: number; tileId: number }[]
+      backgroundTileId: number
+      sha256: { png: string; rgba: string }
+    }
     recipe: TilesetRecipe
     sha256: { png: string; rgba: string }
   }
@@ -188,6 +195,7 @@ export interface TilesetResult {
   atlasId?: string
   data?: string
   atlasData?: string
+  sourceAtlasData?: string
   fileName?: string
   mimeType?: string
 }
