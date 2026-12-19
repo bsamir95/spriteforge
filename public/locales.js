@@ -2797,6 +2797,13 @@ export const translations = {
     "Kadr adlarını, teqləri və müddətləri ixrac edin.",
     "Экспортируйте исходные имена, теги и длительности кадров."
   ],
+  "Import reusable asset ZIP": ["Təkrar istifadə üçün resurs ZIP-ni idxal et", "Импорт ZIP многоразового ресурса"],
+  "Choose a reusable asset ZIP exported by Spriteforge. It opens as a new editable asset in this project without replacing existing assets.": ["Spriteforge-dan ixrac edilmiş resurs ZIP-ni seçin. O, mövcud resursları əvəz etmədən bu layihədə yeni redaktə edilə bilən resurs kimi açılır.", "Выберите ZIP ресурса, экспортированный из Spriteforge. Он откроется как новый редактируемый ресурс в этом проекте без замены существующих."],
+  "Reusable asset ZIP": ["Resurs ZIP faylı", "ZIP многоразового ресурса"],
+  "Import asset": ["Resursu idxal et", "Импортировать ресурс"],
+  "Reusable asset ZIP exceeds 18 MB": ["Resurs ZIP faylı 18 MB limitini aşır", "ZIP ресурса превышает 18 МБ"],
+  "Could not read reusable asset ZIP": ["Resurs ZIP faylını oxumaq olmadı", "Не удалось прочитать ZIP ресурса"],
+  "Reusable asset imported": ["Resurs idxal edildi", "Ресурс импортирован"],
   "Round-trip the packed regions and inspect extruded borders.": [
     "Atlas sahələrini yenidən idxal edin və uzadılmış kənarlara baxın.",
     "Импортируйте упакованные области обратно и проверьте расширенные края."

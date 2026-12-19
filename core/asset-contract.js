@@ -75,6 +75,7 @@ export function describeAssetContract(a, image, bytes, style, frame) {
     pixelGrid: grid ? { ...grid, aligned: aligned(image, grid) } : null,
     palette: { colors: paletteColors, truncated: tooManyColors, locked: style.locked, outsidePalettePixels },
     sha256: { png: digest(bytes), rgba: pixelHash },
+    ...(a.importedContract ? { originalProvenance: a.importedContract.originalProvenance ?? { source: a.importedContract.source, sha256: a.importedContract.sha256 } } : {}),
   }
 }
 

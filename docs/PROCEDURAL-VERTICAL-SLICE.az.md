@@ -20,6 +20,23 @@ deyil. Formanı subject, stil, toxum, işıq, palitra və digər ayarlar dəyiş
 5. ZIP-i açıb `asset.png` və `asset.json` fayllarını eyni qovluqda saxla.
    Godot yoxlayıcısı bu faylları faktiki oxuyur; atlas və ya sprite sheet lazım deyil.
 
+## Başqa layihədə yenidən istifadə
+
+1. Hədəf layihəni aç: **Asset Library → Import → Import reusable asset ZIP**.
+   İxrac olunmuş ZIP-i seç; arxivi açmağa məcbur deyilsən.
+2. Asset bir raster qatında yeni draft kimi açılır. Şəffaf kətan, PNG pikselləri,
+   ad, qeyd, pivot və varsa collision köçürülür. Hədəf layihənin palitrası
+   və mövcud assetləri dəyişmir. İdxal mənbəyi yeni generator çıxışı deyil.
+3. Variant üçün **Duplicate** et, surəti çək və ixrac et. Seed dəyişməklə
+   yeni prosedural forma istəyirsənsə, bunu ayrıca Generator Lab-da et.
+   PNG+JSON əvvəlki qatları, vektorları və animasiya kadrlarını bərpa etmir.
+   Bunlar lazımdırsa, `.spriteforge` mənbə layihəsini saxla.
+
+Brauzer, CLI, SDK və MCP idxalda eyni `import.reusable_asset` əməliyyatını
+çağırır. CLI-da böyük Base64 dəyərini komanda arqumentinə yazmaqdansa,
+JSON-u standart girişdən oxutmaq üçün `node cli.js import.reusable_asset -`
+istifadə et. JSON-da `projectId` və ZIP-in Base64 məzmunu kimi `data` ver.
+
 ## İxrac qaydası
 
 | Sahə | Mənası |
@@ -38,6 +55,7 @@ node scripts/check-procedural-vertical.js output/procedural-pilot
 node scripts/check-procedural-godot.js output/procedural-pilot
 node scripts/check-procedural-godot.js output/procedural-pilot output/procedural-pilot/godot-preview.png
 node scripts/check-procedural-item-pack.js
+node scripts/check-reusable-roundtrip.js --classic-only
 ```
 
 Brauzer skripti üçün Playwright Chromium və ya `SPRITEFORGE_BROWSER_PATH`

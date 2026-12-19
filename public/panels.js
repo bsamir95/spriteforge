@@ -2136,6 +2136,32 @@ export async function panelAction(key, v, el) {
         (args) => apply('timeline.frame', { action: 'update', index: s.frame, ...args }),
       )
     }
+    case 'importMenu':
+      return menu(el, [
+        ['import', 'image', 'Import PNG'],
+        ['importReusableAsset', 'package-open', 'Import reusable asset ZIP'],
+      ])
+    case 'importReusableAsset':
+      return dialog(
+        'Import reusable asset ZIP',
+        'package-open',
+        info('Choose a reusable asset ZIP exported by Spriteforge. It opens as a new editable asset in this project without replacing existing assets.') +
+          '<label class="control">' + esc(t('Reusable asset ZIP')) +
+          '<input name="archive" type="file" accept=".zip,application/zip" required></label>',
+        'Import asset',
+        async ({ archive }) => {
+          if (archive.size > 18000000) throw Error(t('Reusable asset ZIP exceeds 18 MB'))
+          const projectId = s.projectId
+          const data = await new Promise((resolve, reject) => {
+            const reader = new FileReader()
+            reader.onload = () => resolve(String(reader.result).split(',')[1])
+            reader.onerror = reader.onabort = () => reject(Error(t('Could not read reusable asset ZIP')))
+            reader.readAsDataURL(archive)
+          })
+          if (s.projectId !== projectId) throw Error(t('Project changed'))
+          await change('import.reusable_asset', { data }, true, 'Reusable asset imported')
+        },
+      )
     case 'restoreSheet':
       return dialog(
         'Restore sprite sheet JSON',
