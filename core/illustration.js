@@ -1154,6 +1154,7 @@ function washPaper(b, seed) {
   return b
 }
 export function renderArt(o, profile = {}) {
+  check(o.framing === undefined || o.projection === 'item-kit', 'Full framing requires Item Kit projection')
   if (o.projection === 'item-kit') return renderItemKit(o, profile)
   if (o.revision === 1) return v1(o, profile)
   const g = painter(o, profile)

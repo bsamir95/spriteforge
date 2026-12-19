@@ -55,6 +55,7 @@ test('catalog exposes support; generated asset and portable reopen retain pivot 
     resolution: 32,
     style: 'pixel',
     camera: itemKitCamera,
+    framing: { full: { subjects: ['potion', 'mushroom', 'chest'] } },
     revision: 2,
     example: {
       kind: 'lantern',

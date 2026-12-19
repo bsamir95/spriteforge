@@ -1,6 +1,7 @@
 import { bitmap, blit, check, color, nearest, resize } from './raster.js'
 
 export const itemKitSubjects = Object.freeze(['lantern', 'potion', 'chest', 'gem', 'rock', 'mushroom'])
+export const itemKitFullSubjects = Object.freeze(['potion', 'mushroom', 'chest'])
 export const itemKitCamera = Object.freeze({ yaw: 26, pitch: 32, projection: 'orthographic' })
 const radians = Math.PI / 180
 const cx = Math.cos(itemKitCamera.yaw * radians),
@@ -332,6 +333,8 @@ export function renderItemKit(recipe, profile = {}) {
       recipe.resolution === 32,
     'Item Kit 3/4 requires a supported subject, pixel style, revision 2, 32 or 64 square canvas and resolution 32',
   )
+  check(recipe.framing === undefined || (recipe.framing === 'full' && itemKitFullSubjects.includes(recipe.kind)),
+    'Full framing is only available for Item Kit potion, mushroom and chest')
   let state = (recipe.seed ^ 0x197ae2bd) >>> 0
   const rand = () => {
     state = (Math.imul(state, 1664525) + 1013904223) >>> 0
@@ -349,6 +352,11 @@ export function renderItemKit(recipe, profile = {}) {
   const stretch = [0.92 + rand() * 0.16, 0.94 + rand() * 0.1, 0.91 + rand() * 0.18].map(
     (n, i) => n * form[i],
   )
+  if (recipe.framing === 'full') {
+    stretch[0] *= 1.26
+    stretch[1] *= 1.16
+    stretch[2] *= 1.26
+  }
   const renderLayer = new Map()
   const z = new Float64Array(1024).fill(-Infinity),
     shade = new Array(1024)

@@ -1,5 +1,8 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Full": ["Dolu", "Полное"],
+  "Original": ["Orijinal", "Исходное"],
+  "Framing": ["Kadr doluluğu", "Кадрирование"],
   "Item kit 3/4": ["3/4 item dəsti", "Набор предметов 3/4"],
   "Kit size": ["Dəstin ölçüsü", "Размер набора"],
   "Design note": ["Dizayn qeydi", "Заметка о дизайне"],

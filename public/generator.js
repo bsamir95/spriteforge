@@ -88,6 +88,7 @@ export async function openGenerator(download, remix = false) {
     'oak'
   let style = base.style || s.renderStyle || catalog.defaultStyle
   let kit = base.projection === 'item-kit'
+  const fullFramingSubjects = new Set(catalog.itemKit?.framing?.full?.subjects ?? [])
   let currentPng = '',
     acceptedPreview,
     group = false,
@@ -118,6 +119,7 @@ export async function openGenerator(download, remix = false) {
  <div class="split" id="itemKitControls" hidden>
  <label class="toggle"><input type="checkbox" name="itemKit" ${kit ? 'checked' : ''}> ${esc(t('Item kit 3/4'))}</label>
  <label class="control">${esc(t('Kit size'))}<select name="kitSize"><option value="32">32 × 32</option><option value="64" ${base.width === 64 ? 'selected' : ''}>64 × 64</option></select></label>
+ ${control('Framing', 'framing', ['original', 'full'], base.framing || 'original')}
  </div>
  <label class="control">${esc(t('Design note'))}<input name="description" type="text" maxlength="300" value="${esc(base.description || original?.description || '')}" placeholder="${esc(t('Optional. Saved with the asset; does not change the artwork.'))}"></label>
  <details class="moreSettings"><summary>${esc(t('Details & color'))}</summary>
@@ -171,6 +173,8 @@ export async function openGenerator(download, remix = false) {
     if (fields.description.value.trim()) o.description = fields.description.value.trim()
     if (style === 'pixel') o.resolution = +resolution.value
     if (kit) Object.assign(o, { projection: 'item-kit', width: +fields.kitSize.value, height: +fields.kitSize.value, resolution: 32 })
+    if (kit && !group && !comparing && style === 'pixel' && fullFramingSubjects.has(subject) && fields.framing.value === 'full')
+      o.framing = 'full'
     if (fields.tint.checked) o.accent = accent.value
     if (['oak', 'pine', 'cherry'].includes(subject))
       Object.assign(o, {
@@ -203,6 +207,9 @@ export async function openGenerator(download, remix = false) {
     if (!eligible) kit = false
     fields.itemKit.checked = kit
     fields.kitSize.disabled = !kit
+    const framingEligible = eligible && kit && fullFramingSubjects.has(kind)
+    fields.framing.disabled = !framingEligible
+    fields.framing.closest('label').hidden = !framingEligible
     $('#itemKitControls').hidden = !eligible
     for (const key of ['width','height','resolution','detail','season','mood']) {
       fields[key].disabled = kit
