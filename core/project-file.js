@@ -8,7 +8,7 @@ import { orderedIkChains } from './skeleton.js'
 import { layerMeshSchema, validateLayerMesh } from './layer-mesh-schema.js'
 import { poseLibrarySchema, rotationLimitsSchema } from './rig-pose-schema.js'
 import { gameFrameSchema, gameSocketsSchema, validateGameMetadata } from './game-metadata.js'
-import { validateFamilyState, familyPalettes } from './style-family-schema.js'
+import { validateFamilyState, familyPalettes, familyFinishes, familyRecipeNames } from './style-family-schema.js'
 
 const hash = z.string().regex(/^[a-f0-9]{64}$/)
 const offset = z.tuple([z.number(), z.number()])
@@ -81,6 +81,8 @@ const project = z
       .passthrough(),
     assets: z.record(id, asset),
     styleFamilyPalettes: familyPalettes.optional(),
+    styleFamilyFinishes: familyFinishes.optional(),
+    styleFamilyRecipeNames: familyRecipeNames.optional(),
   })
   .passthrough()
 

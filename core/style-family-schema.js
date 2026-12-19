@@ -84,7 +84,20 @@ export const familyLayers = z.array(z.strictObject({
   const regions=effects.flatMap(e=>[...(e.clip?.paths??[]),...(e.mask?.paths??[])])
   return regions.length<=160&&regions.reduce((total,p)=>total+p.d.length,0)<=120_000
 }, 'Simplify SVG masks and clips: up to 160 contours and 120 KB of geometry')
-export const styleFamily = z.strictObject({ revision: z.union([z.literal(1),z.literal(2)]), activeStyle: styleId, layers: familyLayers })
+export const familyFinish = z.strictObject({
+  outline:z.number().min(0).max(3).optional(),
+  shadow:z.number().min(0).max(.5).optional(),
+  texture:z.number().min(0).max(1).optional(),
+})
+export const familyFinishes = z.partialRecord(styleId,familyFinish)
+export const familyRecipeNames = z.partialRecord(styleId,label)
+export const finishRecipe = z.strictObject({
+  schema:z.literal('spriteforge.linked-style-recipe.v1'),name:label,style:styleId,
+  colors:familyColors,finish:familyFinish,
+})
+export const styleFamily = z.strictObject({
+  revision:z.union([z.literal(1),z.literal(2)]),activeStyle:styleId,layers:familyLayers,finishes:familyFinishes.optional(),
+})
 export function validateFamilyState(a) {
   if (!a.styleFamily) return
   const family = styleFamily.parse(a.styleFamily)

@@ -38,6 +38,7 @@ import { openTilesetCreator } from './tileset-creator-panel.js'
 import { openSceneEditor } from './scene-editor-panel.js'
 import { openStyleFamily } from './style-family.js'
 import { openStylePalette } from './style-palette.js'
+import { openStyleFinish } from './style-finish.js'
 const field = (name, text, val = '', type = 'text', attrs = '') =>
   `<label class="control">${esc(t(text))}<input name="${name}" type="${type}" value="${esc(val)}" ${attrs}></label>`
 const num = (key, title, v, min = 1, max = 2048) =>
@@ -120,6 +121,10 @@ async function openStyleRasterCopy(id) {
   drawUI()
   $('dialog').close()
   toast('Editable raster copy opened.')
+}
+function linkedStyleDialog(asset,initialStyle) {
+  return openStyleFamily({asset,initialStyle,api,dialog,toast,refresh:load,download,openRasterCopy:openStyleRasterCopy,
+    openFinish:(assetId,style)=>openStyleFinish({assetId,initialStyle:style,api,dialog,download,refresh:load,back:next=>linkedStyleDialog(assetId,next)})})
 }
 async function exportDialog() {
   let a = asset()
@@ -824,6 +829,7 @@ export async function panelAction(key, v, el) {
         ['saveProjectFile', 'download', 'Save editable project'],
         ['openProjectFile', 'upload', 'Open editable project'],
         ['stylePalette', 'palette', 'Linked style palettes'],
+        ['styleRecipe', 'palette', 'Project style recipes'],
         ['workspaceRecovery', 'shield-check', 'Backup & recovery'],
         ['history', 'history', 'History'],
         ['commands', 'command', 'Commands'],
@@ -1423,8 +1429,10 @@ export async function panelAction(key, v, el) {
     }
     case 'stylePalette':
       return openStylePalette({ api, dialog, refresh:load, download })
+    case 'styleRecipe':
+      return openStyleFinish({api,dialog,download,refresh:load})
     case 'styleFamily':
-      return openStyleFamily({ asset: a, api, dialog, toast, refresh: load, download, openRasterCopy:openStyleRasterCopy })
+      return linkedStyleDialog(a)
     case 'importStyleSVG': {
       dialog('Import SVG as linked styles', 'shapes',
         info('Import a drawing, edit one shared shape, then download all five styles together.') +
@@ -1446,7 +1454,7 @@ export async function panelAction(key, v, el) {
           const shape=importStyleSVG(await file.text(),{longEdge:f.edge})
           const name=(f.name.trim()||file.name.replace(/\.svg$/i,'')||'SVG artwork').slice(0,96)
           const created=await change('style_family.create',{...shape,name,origin:'svg'},true)
-          await openStyleFamily({ asset:created.assetId, api, dialog, toast, refresh:load, download, openRasterCopy:openStyleRasterCopy })
+          await linkedStyleDialog(created.assetId)
         })
       const example=$('dialog input[name=example]'), file=$('dialog input[name=styleSVG]')
       example.onchange=()=>{file.disabled=example.checked;file.required=!example.checked}

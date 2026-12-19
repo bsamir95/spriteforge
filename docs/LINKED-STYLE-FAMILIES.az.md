@@ -33,3 +33,15 @@
 ### Piksel redaktoru və Timeline üçün nüsxə
 
 Style Family-də istədiyiniz önizləməni seçin və **Open editable raster copy** düyməsini basın. Yeni qaralama əsas kətanda açılır. Qat adları, sırası, seçilən görünüş və pivot qalır. Fırça və Timeline nüsxədə işləyir; orijinal və onun aktiv üslubu dəyişmir. Nüsxə vektor düyünlərini daşımır və sonrakı üslub dəyişikliklərini izləməz. REST, MCP, SDK və CLI üçün eyni əməliyyat: `style_family.fork_raster` (`assetId`, istəyə görə `style` və `name`).
+
+### Eyni xəritədə 1× müqayisə
+
+**Environment → Scene Editor**: xəritədə bağlı üslublu dekor yerləşdirib **Compare linked styles on map** seçin. Yan-yana beş kadrda xəritə, işçi ölçü, prop mövqeləri və oyunçu eyni qalır; yalnız bağlı dekorlar həmin üsluba keçir. Böyük xəritədə önizləmə seçilmiş bağlı dekorun ətrafından ən çox 480×320 px göstərir. Bu yalnız müqayisədir, ixrac üçün aktiv üslubu və səhnəni dəyişmir.
+
+### Layihə resepti və fərdi istisna
+
+**Project → Project style recipes**: bir üslubun rəng rollarını, konturunu, kölgəsini və teksturasını seçin. Ad verib tətbiq edin və JSON kimi endirin. Eyni resepti başqa layihədə yükləyin, baxın və tətbiq edin. Köhnə palitra reseptləri ayrıca işləyir. Köhnə layihələr yeni ayar yazılmayınca əvvəlki PNG/SVG çıxışlarını saxlayır.
+
+Yalnız bir prop fərqli olmalıdırsa **Style Family → üslubu seç → Edit this asset’s style finish**. Boş sahə layihədəki ayarı götürür; 0 həmin effekti söndürür. Dəyişiklik ancaq seçilmiş üsluba və bu resursa aiddir. Ortaq həndəsəni dəyişdikdə isə beş görünüş yenə yenilənir. Hər əməliyyat bir Undo addımıdır.
+
+MCP, SDK, CLI və REST: `scene.stage.compare_styles`, `style_family.look`, `style_family.recipe_apply`, `style_family.recipe_export`, `style_family.finish_set`. Compact MCP-də `system.invoke` istifadə olunur; müqayisə beş PNG şəkli qaytarır. `node scripts/style-scene-proof.js` eyni ev, sidr ağacı və sandığı olan nümunə layihə yaradır.

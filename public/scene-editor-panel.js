@@ -40,11 +40,14 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
     (saved.length ? '<label class="control">' + label('Saved scene') + '<select name="stageSaved" aria-label="' + label('Saved scene') +
       '">' + choices(saved) + '</select></label>' : '') +
     '<div class="row stage-actions">' + btn('open','Open saved scene') + btn('save','Save scene') +
-    btn('export','Download Godot scene ZIP') + btn('phaser','Download Phaser scene ZIP','stage-phaser-help') + '</div>' +
+    btn('export','Download Godot scene ZIP') + btn('phaser','Download Phaser scene ZIP','stage-phaser-help') +
+    btn('compare','Compare linked styles on map') + '</div>' +
     '<p class="muted" id="stage-phaser-help">' + label('Phaser runs in a browser. Extract the ZIP, run node serve.mjs in the extracted folder, then open the local address it prints.') + '</p>' +
     '<p id="stage-status" role="status"></p><p class="stage-legend muted"><span>● ' + label('Player spawn') +
     '</span><span>× ' + label('Blocked cell') + '</span><span class="stage-legend-foot">' + label('Prop collision footprint') +
-    '</span></p><div id="stage-board-viewport"><div id="stage-board"></div></div></div>',
+    '</span></p><div id="stage-board-viewport"><div id="stage-board"></div></div>' +
+    '<section id="stage-style-comparison" hidden><h3>'+label('Same map at 1×')+'</h3><p class="muted">'+label('Only linked props change. Scroll to compare the same area without scaling.')+
+    '</p><div id="stage-style-views" class="stage-style-views" tabindex="0" aria-label="'+label('Same map at 1×')+'"></div></section></div>',
     undefined, undefined, true)
   const form = document.querySelector('#dialog-title').closest('form')
   const $ = q => form.querySelector(q)
@@ -75,7 +78,8 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
     f.stageBoxW.disabled = f.stageBoxH.disabled = busy || !scene?.props.length
     for (const key of ['box','clearBox']) $('[data-stage=' + key + ']').disabled = busy || !scene?.props.length
     $('[data-stage=open]').hidden = !saved.length
-    for (const key of ['save','export','phaser']) $('[data-stage=' + key + ']').disabled = busy || !state()
+    for (const key of ['save','export','phaser','compare']) $('[data-stage=' + key + ']').disabled = busy || !state()
+    $('[data-stage=compare]').disabled ||= !scene?.props.some(p=>props.some(a=>a.id===p.assetId&&a.styleFamily))
   }
   function paint() {
     if (!scene) return
@@ -147,6 +151,7 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
     clearTimeout(timer)
     accepted = undefined
     const ticket = ++revision
+    $('#stage-style-comparison').hidden = true
     paint()
     controls()
     if (!scene) return
@@ -242,7 +247,7 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
       schedule()
       return
     }
-    if (!['open','save','export','phaser'].includes(key) || (key !== 'open' && !state())) return
+    if (!['open','save','export','phaser','compare'].includes(key) || (key !== 'open' && !state())) return
     if (key === 'save' && !f.stageName.reportValidity()) return
     clearTimeout(timer)
     busy = true
@@ -250,6 +255,7 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
     $('#err').textContent = ''
     try {
       if (key === 'open') {
+        $('#stage-style-comparison').hidden = true
         status('Rendering…')
         const savedScene = saved.find(a => a.id === f.stageSaved.value)
         if (!savedScene) return
@@ -266,7 +272,26 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
         status('Scene preview ready.')
       } else {
         const args = { scene: accepted.scene, expectedVersion: accepted.version }
-        if (key === 'save') {
+        if (key === 'compare') {
+          const focused = scene.props[f.placedProp.value]
+          const center = focused && props.some(a=>a.id===focused.assetId&&a.styleFamily) ? Number(f.placedProp.value)
+            : scene.props.findIndex(p=>props.some(a=>a.id===p.assetId&&a.styleFamily))
+          const {result} = await api('scene.stage.compare_styles',{...args,...(center>=0?{focusPropIndex:center}:{})})
+          if (!current()) return
+          const cards=result.items.map(item=>{
+            const fig=document.createElement('figure'), img=document.createElement('img'), caption=document.createElement('figcaption')
+            caption.textContent=t(item.label)
+            img.alt=t(item.label)
+            img.width=result.viewport.width
+            img.height=result.viewport.height
+            img.src='data:image/png;base64,'+item.data
+            fig.append(caption,img)
+            return fig
+          })
+          $('#stage-style-views').replaceChildren(...cards)
+          $('#stage-style-comparison').hidden=false
+          $('#stage-style-views').focus()
+        } else if (key === 'save') {
           await change('scene.stage.save', { ...args, name: f.stageName.value }, true)
           if (!current()) return
           accepted.version = s.version

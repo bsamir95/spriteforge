@@ -100,6 +100,12 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
     content.push({ type: 'image', mimeType: 'image/png', data: out.data })
     delete out.data
   }
+  if (name==='scene.stage.compare_styles'||r.tool==='scene.stage.compare_styles') {
+    for (const item of out?.items??[]) {
+      content.push({type:'image',mimeType:'image/png',data:item.data})
+      delete item.data
+    }
+  }
   if (out?.contactSheet) {
     content.push({ type: 'image', mimeType: 'image/png', data: out.contactSheet })
     delete out.contactSheet

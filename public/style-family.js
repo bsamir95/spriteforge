@@ -109,7 +109,7 @@ function topologyEdit(d, selectedNode, insert) {
   return { path, nextNode }
 }
 
-export async function openStyleFamily({ asset, api, dialog, toast, refresh, download, openRasterCopy }) {
+export async function openStyleFamily({ asset, api, dialog, toast, refresh, download, openRasterCopy, openFinish, initialStyle }) {
   const assetId = typeof asset === 'string' ? asset : asset?.id
   if (!assetId) return
   const { result: initial, version: initialVersion } = await api('style_family.inspect', { assetId })
@@ -132,7 +132,8 @@ export async function openStyleFamily({ asset, api, dialog, toast, refresh, down
     btn('insertAnchor', 'Insert midpoint anchor') + btn('removeAnchor', 'Remove selected anchor') + btn('apply', 'Apply shape edit') + btn('reset', 'Discard shape changes') + '</div></section>' +
     '<section><h3>' + label('Style previews') + '</h3><div id="family-previews" class="family-previews"></div>' +
     '<div class="row family-buttons">' + btn('activate','Set active style') + btn('upgrade','Upgrade style rendering') + (download ? btn('png','Download PNG') + btn('svg','Download SVG') + btn('pack','Download all styles') : '') +
-    '</div>' + (openRasterCopy ? '<div class="row family-buttons">' + btn('rasterCopy','Open editable raster copy') + '</div>' +
+    '</div>' + (openFinish ? '<div class="row family-buttons">' + btn('finish','Edit this asset’s style finish') + '</div>' : '') +
+    (openRasterCopy ? '<div class="row family-buttons">' + btn('rasterCopy','Open editable raster copy') + '</div>' +
       '<p class="muted">' + label('Paint or animate the selected style in a separate copy. It keeps the layers but does not follow changes to the linked styles.') + '</p>' : '') +
     '</section></div><p id="family-status" role="status"></p>',
     undefined, undefined, true)
@@ -140,7 +141,7 @@ export async function openStyleFamily({ asset, api, dialog, toast, refresh, down
   const $ = selector => form.querySelector(selector)
   const ready = () => form.isConnected
   let familyVersion = initialVersion
-  let model = initial, activeStyle = model.activeStyle, picked, drag, busy = false, generation = 0
+  let model = initial, activeStyle = initialStyle??model.activeStyle, picked, drag, busy = false, generation = 0
   let svg, handles, selectedNode, drawnShape, dragFrame, pendingDrag
   const plotted = new Map()
   const moves = new Map()
@@ -176,7 +177,7 @@ export async function openStyleFamily({ asset, api, dialog, toast, refresh, down
     $('[data-family=upgrade]').hidden = !(model.rendererRevision < model.latestRendererRevision)
     $('[data-family=activate]').disabled = busy || pending() || activeStyle === model.activeStyle
     $('[data-family=upgrade]').disabled = busy || pending()
-    for (const cmd of ['png','svg','pack','rasterCopy']) {
+    for (const cmd of ['png','svg','pack','rasterCopy','finish']) {
       const button = $(`[data-family=${cmd}]`)
       if (button) button.disabled = busy || pending()
     }
@@ -436,6 +437,8 @@ export async function openStyleFamily({ asset, api, dialog, toast, refresh, down
         await api('style_family.upgrade', { assetId, expectedVersion: familyVersion }, true)
         await reload()
         show('#family-status', t('Style rendering upgraded.'))
+      } else if (openFinish && cmd === 'finish') {
+        await openFinish(assetId,activeStyle)
       } else if (openRasterCopy && cmd === 'rasterCopy') {
         const { result } = await api('style_family.fork_raster', { assetId, style: activeStyle, expectedVersion: familyVersion }, true)
         await openRasterCopy(result.assetId)
