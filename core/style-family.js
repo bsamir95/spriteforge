@@ -43,6 +43,31 @@ function gradientDefinition(id,{kind,coords,stops,transform},palette) {
     stops.map(s=>'<stop offset="'+s.offset+'" stop-color="'+palette[s.role]+'" stop-opacity="'+s.opacity+'"/>').join('')+
     '</'+tag+'>'
 }
+function effectDefinition(id,{clip,mask,blur,shadow,filterRegion}) {
+  const region=box=>(box??[-.1,-.1,1.2,1.2]).map((v,i)=>['x','y','width','height'][i]+'="'+v+'"').join(' ')
+  const defs=[], tags=[]
+  if(blur||shadow){
+    const primitive=shadow?`<feGaussianBlur in="SourceAlpha" stdDeviation="${shadow.softness}" result="soft"/>
+      <feOffset in="soft" dx="${shadow.dx}" dy="${shadow.dy}" result="shifted"/>
+      <feFlood flood-color="${shadow.color}" flood-opacity="${shadow.opacity}" result="pigment"/>
+      <feComposite in="pigment" in2="shifted" operator="in" result="silhouette"/>
+      <feMerge><feMergeNode in="silhouette"/><feMergeNode in="SourceGraphic"/></feMerge>`:
+      `<feGaussianBlur stdDeviation="${blur}"/>`
+    defs.push(`<filter id="${id}-blur" filterUnits="objectBoundingBox" ${region(filterRegion)}>${primitive}</filter>`)
+    tags.push(`filter="url(#${id}-blur)"`)
+  }
+  if(clip){
+    defs.push(`<clipPath id="${id}-clip" clipPathUnits="${clip.units}">`+
+      clip.paths.map(p=>`<path d="${p.d}" clip-rule="${p.rule??'nonzero'}"/>`).join('')+'</clipPath>')
+    tags.push(`clip-path="url(#${id}-clip)"`)
+  }
+  if(mask){
+    defs.push(`<mask id="${id}-mask" maskUnits="objectBoundingBox" maskContentUnits="${mask.units}" mask-type="${mask.mode}" ${region(mask.region)}>`+
+      mask.paths.map(p=>`<path d="${p.d}" fill-rule="${p.rule??'nonzero'}" fill="${p.color??'#ffffff'}" fill-opacity="${p.opacity??1}"/>`).join('')+'</mask>')
+    tags.push(`mask="url(#${id}-mask)"`)
+  }
+  return {svg:defs.join(''),wrap:body=>tags.length?`<g ${tags.join(' ')}>${body}</g>`:body}
+}
 function paint(p,a,style,{raster=true}={}) {
   const textured = style === 'wash' && a.styleFamily.revision >= 2
   const palette = paletteFor(p,a,style)
@@ -51,10 +76,18 @@ function paint(p,a,style,{raster=true}={}) {
   const defs = style !== 'wash' ? '' : textured ? washDefs(palette, scale) : `<defs>${roleNames.filter(covered).map((r) =>
     `<linearGradient id="wash-${r}" x2="0.7" y2="1"><stop offset="0" stop-color="${palette.light}" stop-opacity=".86"/><stop offset=".39" stop-color="${palette[r]}"/><stop offset="1" stop-color="${palette[r]}" stop-opacity=".88"/></linearGradient>`,
   ).join('')}</defs>`
-  const definitions=new Map()
+  const definitions=new Map(), effectDefs=new Map()
   const layers = a.styleFamily.layers.map((layer) => {
     const used=new Set()
-    const paths = layer.paths.map(({d,role,fillRule,gradient}) => {
+    const effectFor=effects=>{
+      if(!effects)return body=>body
+      const key=JSON.stringify(effects)
+      if(!effectDefs.has(key))effectDefs.set(key,effectDefinition('family-effect-'+effectDefs.size,effects))
+      const effect=effectDefs.get(key)
+      used.add(effect.svg)
+      return effect.wrap
+    }
+    const paths = layer.paths.map(({d,role,fillRule,gradient,effects,lettering}) => {
       let gradientId
       if(gradient&&covered(role)){
         const key=JSON.stringify([gradient.kind,gradient.coords,gradient.transform,gradient.stops.map(s=>[s.role,s.offset,s.opacity])])
@@ -66,30 +99,34 @@ function paint(p,a,style,{raster=true}={}) {
         used.add(entry.svg)
         gradientId=entry.id
       }
-      const fill = covered(role) ? palette[role] : 'none'
-      const width = covered(role) ? edge[style] : role === 'ink' ? 1.12 : .62
+      // The dark Neon body needs a luminous default label. Explicit project
+      // overrides for the text's role still take precedence.
+      const labelColor=style==='neon'&&role==='light'&&!p.styleFamilyPalettes?.neon?.light?palette.ink:palette[role]
+      const fill = lettering ? labelColor : covered(role) ? palette[role] : 'none'
+      const width = lettering ? 0 : covered(role) ? edge[style] : role === 'ink' ? 1.12 : .62
       const stroke = covered(role) ? style === 'neon' && role === 'accent' ? palette.detail : palette.ink : palette[role]
-      const fillValue = gradientId ? `url(#${gradientId})` : style === 'wash' && covered(role) ? `url(#wash-${role})` : fill
+      const fillValue = gradientId ? `url(#${gradientId})` : style === 'wash' && covered(role) && !lettering ? `url(#wash-${role})` : fill
       const opacity = style === 'flat' && role === 'detail' ? .46 : style === 'wash' && role === 'detail' ? .50 : 1
       return {
-        d, role, fillRule, gradientId, fill: fillValue, stroke: width ? stroke : 'none', width: width * scale, opacity,
+        d, role, fillRule, gradientId, lettering, wrap:effectFor(effects), fill: fillValue, stroke: width ? stroke : 'none', width: width * scale, opacity,
       }
     })
-    const body = paths.map((p) => {
+    const body = effectFor(layer.effects)(paths.map((p) => {
       const rule=p.fillRule==='evenodd'?' fill-rule="evenodd"':''
       const glow = style === 'neon' && p.width > 0 ? `<path d="${p.d}" fill="none" stroke="${p.stroke}" stroke-width="${p.width+2.3*scale}" stroke-opacity=".18"/>` : ''
-      if (textured && covered(p.role) && !p.gradientId) return [
+      if (textured && covered(p.role) && !p.gradientId && !p.lettering) return p.wrap([
         `<path d="${p.d}"${rule} fill="${p.fill}" stroke="${palette[p.role]}" stroke-width="${1.3*scale}" stroke-opacity=".27"/>`,
         `<path d="${p.d}"${rule} fill="url(#wash-grain)" stroke="none"/>`,
         `<path d="${p.d}" fill="none" stroke="${palette.ink}" stroke-width="${.47*scale}" stroke-opacity=".42"/>`,
-      ].join('')
-      return glow + `<path d="${p.d}"${rule} fill="${p.fill}" stroke="${p.stroke}" stroke-width="${p.width}" opacity="${p.opacity}" stroke-linejoin="round" stroke-linecap="round"/>`
-    }).join('')
+      ].join(''))
+      return p.wrap(glow + `<path d="${p.d}"${rule} fill="${p.fill}" stroke="${p.stroke}" stroke-width="${p.width}" opacity="${p.opacity}" stroke-linejoin="round" stroke-linecap="round"/>`)
+    }).join(''))
     if(!raster)return {name:layer.name,body}
     const svg = canvas(defs + (used.size?'<defs>'+[...used].join('')+'</defs>':'') + body)
     return {...layer, body, svg, image:svgRaster(svg)}
   })
-  const svg=canvas(defs + (definitions.size?'<defs>'+[...definitions.values()].map(g=>g.svg).join('')+'</defs>':'') +
+  const shared=[...definitions.values(),...effectDefs.values()]
+  const svg=canvas(defs + (shared.length?'<defs>'+shared.map(g=>g.svg).join('')+'</defs>':'') +
     layers.map(l=>`<g><title>${escape(l.name)}</title>${l.body}</g>`).join(''))
   if(!raster)return {svg}
   const image = bitmap(a.width,a.height)

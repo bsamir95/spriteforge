@@ -38,7 +38,6 @@ import { openTilesetCreator } from './tileset-creator-panel.js'
 import { openSceneEditor } from './scene-editor-panel.js'
 import { openStyleFamily } from './style-family.js'
 import { openStylePalette } from './style-palette.js'
-import { importStyleSVG } from './style-svg-import.js'
 const field = (name, text, val = '', type = 'text', attrs = '') =>
   `<label class="control">${esc(t(text))}<input name="${name}" type="${type}" value="${esc(val)}" ${attrs}></label>`
 const num = (key, title, v, min = 1, max = 2048) =>
@@ -1419,19 +1418,33 @@ export async function panelAction(key, v, el) {
       return openStylePalette({ api, dialog, refresh:load, download })
     case 'styleFamily':
       return openStyleFamily({ asset: a, api, dialog, toast, refresh: load, download })
-    case 'importStyleSVG':
-      return dialog('Import SVG as linked styles', 'shapes',
-        info('SpriteForge keeps editable geometry and supported gradients. Colors are remapped to the five style palettes. Clipping, masks, text and filters are not supported.') +
+    case 'importStyleSVG': {
+      dialog('Import SVG as linked styles', 'shapes',
+        info('Import a drawing, edit one shared shape, then download all five styles together.') +
         '<label class="control">' + esc(t('SVG file')) + '<input name="styleSVG" type="file" accept=".svg,image/svg+xml" required></label>' +
+        '<label class="row"><input type="checkbox" name="example">' + esc(t('Use the included Glass Harbor example instead')) + '</label>' +
+        '<p class="muted">' + esc(t('Supported effects: gradients, clips, masks, Gaussian blur and drop shadows. Simple Inter text becomes editable outlines. Style palettes recolor the source.')) + '</p>' +
         field('name','Asset name','', 'text','maxlength="96"') +
         num('edge','Long edge · px',64,16,512),
         'Import linked styles', async f => {
-          if (f.styleSVG.size > 256000) throw Error(t('SVG file exceeds 256 KB.'))
-          const shape=importStyleSVG(await f.styleSVG.text(),{longEdge:f.edge})
-          const name=(f.name.trim()||f.styleSVG.name.replace(/\.svg$/i,'')||'SVG artwork').slice(0,96)
+          let file=f.styleSVG
+          if(f.example){
+            const response=await fetch('./style-family-example.svg')
+            if(!response.ok)throw Error(t('The example could not be loaded.'))
+            file=new File([await response.text()],'Glass Harbor.svg',{type:'image/svg+xml'})
+          }
+          if (!file?.size) throw Error(t('Choose a valid SVG file.'))
+          if (file.size>256000) throw Error(t('SVG file exceeds 256 KB.'))
+          const { importStyleSVG }=await import('./style-svg-import.js')
+          const shape=importStyleSVG(await file.text(),{longEdge:f.edge})
+          const name=(f.name.trim()||file.name.replace(/\.svg$/i,'')||'SVG artwork').slice(0,96)
           const created=await change('style_family.create',{...shape,name,origin:'svg'},true)
           await openStyleFamily({ asset:created.assetId, api, dialog, toast, refresh:load, download })
-      })
+        })
+      const example=$('dialog input[name=example]'), file=$('dialog input[name=styleSVG]')
+      example.onchange=()=>{file.disabled=example.checked;file.required=!example.checked}
+      return
+    }
     case 'adoptStyleFamily':
       return dialog('Link styles from this drawing', 'shapes',
         info('Creates a new asset using the same vector shapes. The original stays unchanged.') +

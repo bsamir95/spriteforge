@@ -119,6 +119,7 @@ export async function openStyleFamily({ asset, api, dialog, toast, refresh, down
   dialog('Style Family', 'shapes',
     '<p>' + label('Move a shared shape once. Every style uses the updated shape.') + '</p>' +
     '<div class="family-edit-grid"><section><h3>' + label('Shared artwork') + '</h3><div id="family-editor"></div>' +
+    (initial.layers.some(l=>l.effects||l.paths.some(p=>p.effects||p.gradient))?'<p class="muted">'+label('The editing canvas shows geometry. Check the style previews for rendered effects.')+'</p>':'') +
     '<label class="control">' + label('Layer and shape') + '<select id="family-path" aria-label="' + label('Layer and shape') + '"></select></label>' +
     '<label class="control">' + label('Color role') + '<select id="family-role" aria-label="' + label('Color role') + '">' +
       (initial.roles ?? roles).map(role => '<option value="' + role + '">' + label(role[0].toUpperCase() + role.slice(1)) + '</option>').join('') + '</select></label>' +

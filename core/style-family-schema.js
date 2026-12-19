@@ -56,13 +56,34 @@ export function validFamilyPath(d) {
   return true
 }
 export const familyPath = z.string().min(5).max(2048).refine(validFamilyPath, 'Use explicit absolute M, L, H, V, Q, C and Z commands')
+const regionPath=z.strictObject({
+  d:familyPath,rule:z.literal('evenodd').optional(), color:rgb.optional(),opacity:fraction.optional(),
+})
+const regionUnits=z.enum(['userSpaceOnUse','objectBoundingBox'])
+const plainRegion={
+  units:regionUnits, paths:z.array(regionPath).min(1).max(8),
+}
+const regionBox=z.tuple([z.number().min(-4).max(4),z.number().min(-4).max(4),z.number().gt(0).max(8),z.number().gt(0).max(8)])
+const familyEffects=z.strictObject({
+  clip:z.strictObject(plainRegion).optional(),
+  mask:z.strictObject({...plainRegion,mode:z.enum(['alpha','luminance']), region:regionBox.optional()}).optional(),
+  blur:z.number().gt(0).max(16).optional(),
+  shadow:z.strictObject({dx:z.number().min(-64).max(64),dy:z.number().min(-64).max(64),
+    softness:z.number().min(0).max(16),color:rgb,opacity:fraction}).optional(),
+  filterRegion:regionBox.optional(),
+}).refine(e=>!(e.blur&&e.shadow)&&(!e.filterRegion||e.blur||e.shadow),'Use one filter and its optional region')
 export const familyLayers = z.array(z.strictObject({
   name: label,
-  paths: z.array(z.strictObject({ id, d: familyPath, role: roleId, fillRule: z.literal('evenodd').optional(), gradient: familyGradient.optional() })).min(1).max(48),
+  effects: familyEffects.optional(),
+  paths: z.array(z.strictObject({ id, d: familyPath, role: roleId, fillRule: z.literal('evenodd').optional(), gradient: familyGradient.optional(), effects: familyEffects.optional(), lettering:z.literal(true).optional() })).min(1).max(48),
 })).min(1).max(12).refine((layers) => {
   const ids = layers.flatMap(({ paths }) => paths.map(({ id }) => id))
   return ids.length <= 96 && ids.length === new Set(ids).size
-}, 'Use 1–96 unique shape IDs per family')
+}, 'Use 1–96 unique shape IDs per family').refine(layers=>{
+  const effects=layers.flatMap(l=>[l.effects,...l.paths.map(p=>p.effects)]).filter(Boolean)
+  const regions=effects.flatMap(e=>[...(e.clip?.paths??[]),...(e.mask?.paths??[])])
+  return regions.length<=160&&regions.reduce((total,p)=>total+p.d.length,0)<=120_000
+}, 'Simplify SVG masks and clips: up to 160 contours and 120 KB of geometry')
 export const styleFamily = z.strictObject({ revision: z.union([z.literal(1),z.literal(2)]), activeStyle: styleId, layers: familyLayers })
 export function validateFamilyState(a) {
   if (!a.styleFamily) return

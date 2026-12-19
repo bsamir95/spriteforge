@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 88" width="96" height="88">
+  <title>Glass Harbor</title>
+  <defs>
+    <clipPath id="lens" clipPathUnits="objectBoundingBox">
+      <circle cx=".5" cy=".5" r=".43"/>
+    </clipPath>
+    <mask id="beam-fade" mask-type="alpha">
+      <path d="M51 16 L90 9 L90 41 L51 34 Z" fill="#ffffff" fill-opacity=".48"/>
+    </mask>
+    <filter id="glow"><feGaussianBlur stdDeviation="1.8"/></filter>
+    <filter id="shadow" x="-35%" y="-90%" width="170%" height="270%">
+      <feDropShadow dx="1" dy="2" stdDeviation="1.25" flood-color="#342228" flood-opacity=".55"/>
+    </filter>
+    <linearGradient id="beacon" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#fff6df"/>
+      <stop offset="1" stop-color="#764d33"/>
+    </linearGradient>
+  </defs>
+  <g id="Beacon">
+    <path d="M52 17 L91 8 L91 42 L52 33 Z" fill="#ffefad" mask="url(#beam-fade)"/>
+    <circle cx="47" cy="25" r="12" fill="#fff3aa" filter="url(#glow)"/>
+  </g>
+  <g id="Tower">
+    <path d="M26 70 L35 34 H58 L67 70 Z" fill="#b15d47"/>
+    <rect x="22" y="69" width="49" height="8" rx="3" fill="#875841" filter="url(#shadow)"/>
+    <path d="M33 18 L46 10 L60 18 V37 H33 Z" fill="#745648"/>
+    <circle cx="46.5" cy="24" r="9" fill="url(#beacon)" clip-path="url(#lens)"/>
+    <path d="M43 69 V59 Q46 53 50 59 V69 Z" fill="#35332c"/>
+  </g>
+  <g id="Lettering">
+    <text x="47" y="51" font-family="Inter" font-size="8" text-anchor="middle" fill="#fff5df">SAHİL</text>
+  </g>
+</svg>

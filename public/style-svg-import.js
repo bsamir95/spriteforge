@@ -1,4 +1,5 @@
 import { t } from './i18n.js'
+import { glyphs, kerning } from './style-lettering.js'
 
 const SVG='http://www.w3.org/2000/svg'
 const n='[-+]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][-+]?\\d+)?'
@@ -63,10 +64,14 @@ function affine(text) {
   if(!count||text.slice(index).trim())fail('Unsupported SVG transform.')
   return result
 }
-function transformPoints(p,[a,b,c,d,e,f],vx,vy,scale) {
+function transformPoints(p,[a,b,c,d,e,f],vx,vy,scale,precision=2) {
+  const fixed=precision===2?round:v=>{
+    if(!Number.isFinite(v)||Math.abs(v)>2048)fail('SVG points exceed the supported canvas range.')
+    return Number(v.toFixed(precision))
+  }
   const out=[]
   for(let i=0;i<p.length;i+=2) {
-    out.push(round((a*p[i]+c*p[i+1]+e-vx)*scale),round((b*p[i]+d*p[i+1]+f-vy)*scale))
+    out.push(fixed((a*p[i]+c*p[i+1]+e-vx)*scale),fixed((b*p[i]+d*p[i+1]+f-vy)*scale))
   }
   return out
 }
@@ -162,7 +167,9 @@ function pathFor(el) {
     case 'line': return `M ${pn('x1')} ${pn('y1')} L ${pn('x2')} ${pn('y2')}`
     case 'rect': {
       const x=pn('x'),y=pn('y'),w=pn('width'),h=pn('height')
-      if(w<=0||h<=0||pn('rx')||pn('ry'))fail()
+      const rx=Math.min(w/2,pn('rx',pn('ry'))),ry=Math.min(h/2,pn('ry',pn('rx')))
+      if(w<=0||h<=0||rx<0||ry<0)fail()
+      if(rx&&ry)return `M ${x+rx} ${y} H ${x+w-rx} A ${rx} ${ry} 0 0 1 ${x+w} ${y+ry} V ${y+h-ry} A ${rx} ${ry} 0 0 1 ${x+w-rx} ${y+h} H ${x+rx} A ${rx} ${ry} 0 0 1 ${x} ${y+h-ry} V ${y+ry} A ${rx} ${ry} 0 0 1 ${x+rx} ${y} Z`
       return `M ${x} ${y} L ${x+w} ${y} L ${x+w} ${y+h} L ${x} ${y+h} Z`
     }
     case 'ellipse':
@@ -199,6 +206,7 @@ const ratio=text=>{
   return Number(m[1])/(m[2]?100:1)
 }
 const clamp=(v,min,max)=>Math.min(max,Math.max(min,v))
+const effectTags=['clipPath','mask','filter']
 function readGradients(root) {
   const all=new Map(), ready=new Map()
   const kinds=['linearGradient','radialGradient']
@@ -208,7 +216,9 @@ function readGradients(root) {
     if(defs.namespaceURI!==SVG||defs.localName!=='defs')continue
     if([...defs.attributes].some(a=>!localAttr(a)))fail()
     for(const el of defs.children){
-      if(el.namespaceURI!==SVG||!kinds.includes(el.localName))fail()
+      if(el.namespaceURI!==SVG)fail()
+      if(effectTags.includes(el.localName))continue
+      if(!kinds.includes(el.localName))fail()
       if(!/^[a-zA-Z_][\w.-]{0,63}$/.test(el.id)||all.has(el.id)||all.size>=32)gradientError()
       all.set(el.id,el)
     }
@@ -338,6 +348,130 @@ function attachGradient(raw,segments,normalized,matrix,[vx,vy,vw,vh],scale){
   return {kind,coords,stops,...(transform?{transform}:{})}
 }
 
+function readEffects(root,box,scale){
+  const defs=new Map(), ids=new Set()
+  const unsupported=()=>fail('SVG clip, mask or filter uses a feature this importer does not support.')
+  for(const group of root.children)if(group.namespaceURI===SVG&&group.localName==='defs'){
+    for(const el of group.children){
+      if(!/^[a-zA-Z_][\w.-]{0,63}$/.test(el.id)||ids.has(el.id)||ids.size>=48)unsupported()
+      ids.add(el.id)
+      if(effectTags.includes(el.localName))defs.set(el.id,el)
+    }
+  }
+  const [vx,vy]=box
+  const attrs=(el,names)=>{if([...el.attributes].some(a=>a.namespaceURI!==null||!names.includes(a.name)))unsupported()}
+  const colorOf=value=>{
+    const v=value.toLowerCase().trim()
+    if(v==='white')return '#ffffff'
+    if(v==='black')return '#000000'
+    if(/^#[a-f\d]{3}$/.test(v))return '#'+[...v.slice(1)].map(c=>c+c).join('')
+    if(/^#[a-f\d]{6}$/.test(v))return v
+    return unsupported()
+  }
+  const effectBox=el=>{
+    const box=['x','y','width','height'].map((k,i)=>el.hasAttribute(k)?ratio(el.getAttribute(k)):[-.1,-.1,1.2,1.2][i])
+    if(box.slice(0,2).some(n=>Math.abs(n)>4)||box.slice(2).some(n=>n<=0||n>8))unsupported()
+    return box
+  }
+  const region=(el,matrix)=>{
+    const isMask=el.localName==='mask'
+    attrs(el,isMask?['id','maskContentUnits','maskUnits','mask-type','x','y','width','height']:['id','clipPathUnits','transform','clip-rule'])
+    const units=el.getAttribute(isMask?'maskContentUnits':'clipPathUnits')??'userSpaceOnUse'
+    const mode=el.getAttribute('mask-type')??'luminance'
+    if(!['userSpaceOnUse','objectBoundingBox'].includes(units)||!['alpha','luminance'].includes(mode))unsupported()
+    if(isMask&&(el.getAttribute('maskUnits')??'objectBoundingBox')!=='objectBoundingBox')unsupported()
+    const relative=units==='objectBoundingBox'
+    const parent=matrixProduct(relative?identity:matrix,affine(el.getAttribute('transform')))
+    const paths=[]
+    const walk=(node,outer,base,depth)=>{
+      if(depth>4||node.namespaceURI!==SVG)unsupported()
+      const geometry=['x','y','width','height','rx','ry','cx','cy','r','d','points']
+      const paints=isMask?['fill','fill-opacity','opacity','fill-rule']:['clip-rule']
+      attrs(node,['id','transform',...paints,...(node.localName==='g'?[]:geometry)])
+      const transform=matrixProduct(outer,affine(node.getAttribute('transform')))
+      const rule=node.getAttribute(isMask?'fill-rule':'clip-rule')??base.rule
+      const color=colorOf(node.getAttribute('fill')??base.color)
+      const opacity=base.opacity*clamp(ratio(node.getAttribute('opacity')??'1'),0,1)
+      const fillOpacity=node.hasAttribute('fill-opacity')?clamp(ratio(node.getAttribute('fill-opacity')),0,1):base.fillOpacity
+      if(!['nonzero','evenodd'].includes(rule))unsupported()
+      if(node.localName==='g'){
+        if(node.hasAttribute('opacity'))unsupported() // Group opacity is composited after its children.
+        for(const child of node.children)walk(child,transform,{rule,color,opacity,fillOpacity},depth+1)
+        return
+      }
+      if(!['path','rect','circle','ellipse','polygon'].includes(node.localName)||node.children.length||paths.length>=8)unsupported()
+      const d=pathSegments(pathFor(node)).map(({k,p})=>k+(p.length?' '+transformPoints(p,transform,relative?0:vx,relative?0:vy,relative?1:scale,relative?5:2).join(' '):'')).join(' ')
+      if(!d||d.length>2048)unsupported()
+      paths.push({d,...(rule==='evenodd'?{rule}:{}),...(isMask?{color,opacity:opacity*fillOpacity}:{})})
+    }
+    const rule=el.getAttribute('clip-rule')??'nonzero'
+    for(const child of el.children)walk(child,parent,{rule,color:'#000000',opacity:1,fillOpacity:1},1)
+    if(!paths.length)unsupported()
+    return {units,paths,...(isMask?{mode,region:effectBox(el)}:{})}
+  }
+  return (el,matrix)=>{
+    const data={}
+    const table=[['clip-path','clipPath','clip'],['mask','mask','mask'],['filter','filter','blur']]
+    for(const [attr,tag,key] of table){
+      const value=el.getAttribute(attr)
+      if(value===null||value==='none')continue
+      const id=gradientRef.exec(value)?.[1],definition=defs.get(id)
+      if(!definition||definition.localName!==tag)unsupported()
+      if(tag!=='filter'){data[key]=region(definition,matrix);continue}
+      attrs(definition,['id','x','y','width','height','filterUnits','primitiveUnits'])
+      if((definition.getAttribute('filterUnits')??'objectBoundingBox')!=='objectBoundingBox'||
+        (definition.getAttribute('primitiveUnits')??'userSpaceOnUse')!=='userSpaceOnUse')unsupported()
+      const [primitive]=definition.children,sx=Math.hypot(matrix[0],matrix[1]),sy=Math.hypot(matrix[2],matrix[3])
+      if(definition.children.length!==1||!['feGaussianBlur','feDropShadow'].includes(primitive.localName)||
+        primitive.namespaceURI!==SVG||primitive.children.length||
+        Math.abs(sx-sy)>1e-8||Math.abs(matrix[0]*matrix[2]+matrix[1]*matrix[3])>1e-8)unsupported()
+      const shadow=primitive.localName==='feDropShadow'
+      attrs(primitive,shadow?['stdDeviation','in','dx','dy','flood-color','flood-opacity']:['stdDeviation','in'])
+      if((primitive.getAttribute('in')??'SourceGraphic')!=='SourceGraphic')unsupported()
+      const deviation=values(primitive.getAttribute('stdDeviation')??(shadow?'2':'0'))
+      const px=(deviation[0]??0)*sx*scale
+      if((deviation.length!==1&&(deviation.length!==2||deviation[1]!==deviation[0]))||px<0||px>16)unsupported()
+      if(shadow){
+        const x=scalar(primitive.getAttribute('dx')??'2'),y=scalar(primitive.getAttribute('dy')??'2')
+        const dx=scale*(matrix[0]*x+matrix[2]*y),dy=scale*(matrix[1]*x+matrix[3]*y)
+        const color=colorOf(primitive.getAttribute('flood-color')??'#000000')
+        const opacity=clamp(ratio(primitive.getAttribute('flood-opacity')??'1'),0,1)
+        if(Math.abs(dx)>64||Math.abs(dy)>64)unsupported()
+        data.shadow={dx,dy,softness:px,color,opacity}
+      }else if(px)data.blur=px
+      if(px||shadow)data.filterRegion=effectBox(definition)
+    }
+    return Object.keys(data).length?data:undefined
+  }
+}
+
+function importLettering(el,paint,outer,geometry){
+  const unsupported=()=>fail('SVG text supports single-line Inter Regular labels. Convert other text to paths first.')
+  const allowed=['id','x','y','font-size','font-family','font-weight','font-style','font-kerning',
+    'letter-spacing','text-anchor','fill','fill-rule','stroke','style','transform']
+  if([...el.attributes].some(a=>a.namespaceURI!==null||!allowed.includes(a.name))||el.children.length)unsupported()
+  const value=el.textContent.replace(/\s+/g,' ').trim()
+  if(!value||value.length>28||[...value].some(c=>!Object.hasOwn(glyphs,c)))unsupported()
+  if(!/^['"]?Inter['"]?$/i.test(el.getAttribute('font-family')??'')||
+    !['400','normal'].includes(el.getAttribute('font-weight')??'400')||
+    (el.getAttribute('font-style')??'normal')!=='normal'||paint.stroke!=='none'||gradientRef.test(paint.fill))unsupported()
+  const size=scalar(el.getAttribute('font-size')??'16')/2048
+  const tracking=scalar(el.getAttribute('letter-spacing')??'0')
+  const anchor=el.getAttribute('text-anchor')??'start',kern=el.getAttribute('font-kerning')??'auto'
+  if(size<=0||size>2||Math.abs(tracking)>256||!['start','middle','end'].includes(anchor)||!['auto','normal','none'].includes(kern))unsupported()
+  const x=scalar(el.getAttribute('x')??'0'), y=scalar(el.getAttribute('y')??'0')
+  const items=[]
+  let dx=0
+  for(let i=0;i<value.length;i++){
+    const char=value[i], [advance,outline]=glyphs[char]
+    if(i&&kern!=='none')dx+=(kerning[value[i-1]+char]??0)*size
+    if(outline)items.push({outline,dx})
+    dx+=advance*size+(i+1<value.length?tracking:0)
+  }
+  const shift=anchor==='middle'?dx/2:anchor==='end'?dx:0
+  return items.map(({outline,dx})=>geometry(outline,matrixProduct(outer,[size,0,0,-size,x+dx-shift,y])))
+}
+
 export function importStyleSVG(text,{longEdge=64}={}) {
   if(text.length>256000||/<!DOCTYPE|<!ENTITY|<\?xml-stylesheet/i.test(text))fail()
   const doc=new DOMParser().parseFromString(text,'image/svg+xml')
@@ -351,9 +485,10 @@ export function importStyleSVG(text,{longEdge=64}={}) {
   const width=Math.round(vw*scale), height=Math.round(vh*scale)
   if(width<16||height<16)fail('The scaled SVG must be at least 16 px on both sides.')
   const gradients=readGradients(root)
+  const getEffects=readEffects(root,box,scale)
   const limits=new Set(['title','desc','metadata','namedview'])
   const palette=(el,base)=> {
-    const no=['transform-origin','transform-box','filter','clip-path','mask','class','display','visibility','opacity','fill-opacity','stroke-opacity','stroke-dasharray','marker-start','marker-mid','marker-end','vector-effect']
+    const no=['transform-origin','transform-box','class','display','visibility','opacity','fill-opacity','stroke-opacity','stroke-dasharray','marker-start','marker-mid','marker-end','vector-effect']
     if(no.some(attr=>el.hasAttribute(attr))||[...el.attributes].some(a =>
        /^on/i.test(a.name)||a.localName==='href'))fail()
     const raw=el.getAttribute('style')||''
@@ -369,19 +504,33 @@ export function importStyleSVG(text,{longEdge=64}={}) {
     if(Object.entries(paint).some(([k,v])=>/url\(|var\(|currentcolor|inherit/i.test(v)&&!(k==='fill'&&gradientRef.test(v)))||!['nonzero','evenodd'].includes(paint['fill-rule']))fail()
     return paint
   }
+  if(['filter','clip-path','mask'].some(k=>root.hasAttribute(k)))fail()
   const base=palette(root,{fill:'#000000',stroke:'none','fill-rule':'nonzero'})
   const rootMatrix=affine(root.getAttribute('transform'))
   let next=0
   const layers=[]
-  function walk(el,paths,appearance,depth,outer) {
+  function walk(el,paths,appearance,depth,outer,allowGroupEffects=false) {
     if(depth>8)fail()
     if(limits.has(el.localName))return
     if(el.namespaceURI!==SVG)fail()
     const matrix=matrixProduct(outer,affine(el.getAttribute('transform')))
     const paint=palette(el,appearance)
     if(el.localName==='g') {
+      if(!allowGroupEffects&&['filter','clip-path','mask'].some(k=>el.hasAttribute(k)))fail()
       for(const child of el.children)walk(child,paths,paint,depth+1,matrix)
     } else {
+      if(el.localName==='text'){
+        const role=mapRole(paint.fill,'none','path')
+        if(!role)return
+        const outlines=importLettering(el,paint,matrix,(d,m)=>pathSegments(d).map(({k,p})=>
+          k+(p.length?' '+transformPoints(p,m,vx,vy,scale).join(' '):'')).join(' '))
+        for(const d of outlines){
+          if(d.length>2048||next>=96||paths.length>=48)fail('SVG lettering has too many outlines for one layer.')
+          paths.push({id:'svg-shape-'+(++next),role,d,lettering:true})
+        }
+        return
+      }
+      const effects=getEffects(el,matrix)
       const d=pathFor(el)
       const ref=gradientRef.exec(paint.fill)?.[1]
       const role=mapRole(paint.fill,paint.stroke,el.localName)
@@ -396,7 +545,7 @@ export function importStyleSVG(text,{longEdge=64}={}) {
       }
       const normalized=transformed.map(({k,p})=>k+(p.length?' '+p.join(' '):'')).join(' ')
       if(normalized.length>2048)fail()
-      paths.push({id:'svg-shape-'+(++next),role,d:normalized,...(gradient?{gradient}:{}),...(paint['fill-rule']==='evenodd'?{fillRule:'evenodd'}:{})})
+      paths.push({id:'svg-shape-'+(++next),role,d:normalized,...(effects?{effects}:{}),...(gradient?{gradient}:{}),...(paint['fill-rule']==='evenodd'?{fillRule:'evenodd'}:{})})
     }
   }
   let loose
@@ -407,7 +556,9 @@ export function importStyleSVG(text,{longEdge=64}={}) {
       const title=[...child.children].find(x=>x.localName==='title')?.textContent
       const name=(child.getAttribute('inkscape:label')||title||child.id||('Group '+(layers.length+1))).trim().slice(0,96)
       const row={name:name||'Group',paths:[]}
-      walk(child,row.paths,base,1,rootMatrix)
+      const effects=getEffects(child,matrixProduct(rootMatrix,affine(child.getAttribute('transform'))))
+      if(effects)row.effects=effects
+      walk(child,row.paths,base,1,rootMatrix,true)
       if(row.paths.length)layers.push(row)
     } else {
       if(!loose) {loose={name:'Shapes '+(layers.length+1),paths:[]};layers.push(loose)}
