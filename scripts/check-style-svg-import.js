@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
-import { readFile } from 'node:fs/promises'
+import { readFile, mkdir, writeFile } from 'node:fs/promises'
 import { unzipSync } from 'fflate'
 import { testServer } from './test-server.js'
 
@@ -107,7 +107,74 @@ try{
   await page.getByRole('heading',{name:'Style Family',exact:true}).waitFor()
   assert.equal(calls.filter(n=>n==='style_family.create').length,2)
   await page.waitForFunction(()=>[...document.querySelectorAll('#family-previews img')].filter(img=>img.complete&&img.naturalWidth).length===5)
+  const paint=await readFile(new URL('../tests/fixtures/style-svg/paint-gradients.svg',import.meta.url))
+  const verified=await page.evaluate(async source=>{
+    const {importStyleSVG}=await import('/style-svg-import.js')
+    const warnings=[]
+    for(const bad of [
+      source.replace('href="#daylight"','href="https://example.com/defs.svg#daylight"'),
+      source.replace('href="#daylight"','href="#timber"'),
+      source.replace('id="daylight"','id="timber"'),
+      source.replace('id="daylight"','id="daylight" gradientUnits="invalid"'),
+      source.replace('id="glass"','id="glass" spreadMethod="repeat"'),
+      source.replace('fill="url(#timber)"','fill="url(#missing)"'),
+      source.replace('fill="url(#timber)"','fill="url(#timber)" transform="scale(0)"'),
+    ]) try{importStyleSVG(bad)}catch(e){warnings.push(e.message)}
+    const {layers}=importStyleSVG(source)
+    return {warnings, gradients:layers.map(l=>l.paths[0].gradient)}
+  },paint.toString())
+  assert.equal(verified.warnings.length,7)
+  assert.deepEqual(verified.gradients.map(g=>g.kind),['linear','radial','linear'])
+  assert.deepEqual(verified.gradients[0].stops.map(s=>s.role),['light','base','shade'])
+  assert.equal(verified.gradients[1].stops[1].opacity,.35)
+  await page.keyboard.press('Escape')
+  await page.locator('dialog[open]').waitFor({state:'hidden'})
+  await launch()
+  await chooser.setInputFiles({name:'paint-gradients.svg',mimeType:'image/svg+xml',buffer:paint})
+  await button('Import linked styles').click()
+  await page.getByRole('heading',{name:'Style Family',exact:true}).waitFor()
+  assert.equal(calls.filter(n=>n==='style_family.create').length,3)
+  await page.waitForFunction(()=>[...document.querySelectorAll('#family-previews img')].filter(img=>img.complete&&img.naturalWidth).length===5)
+  const [gradientDownload]=await Promise.all([page.waitForEvent('download'),button('Download all styles').click()])
+  const gradientPack=await readFile(await gradientDownload.path())
+  if(process.env.SPRITEFORGE_GRADIENT_PROOF){
+    const folder=process.env.SPRITEFORGE_GRADIENT_PROOF
+    await mkdir(folder,{recursive:true})
+    await writeFile(folder+'/five-styles.zip',gradientPack)
+    await page.locator('#family-previews').screenshot({path:folder+'/style-family.png'})
+  }
+  const gradZip=unzipSync(gradientPack)
+  for(const style of ['flat','cartoon','wash','ink','neon']){
+    const svg=Buffer.from(gradZip['svg/'+style+'.svg']).toString()
+    assert.match(svg,/<linearGradient id="authored-gradient-0"/)
+    assert.match(svg,/<radialGradient id="authored-gradient-1"/)
+    assert.match(svg,/gradientTransform="matrix/)
+    assert.match(svg,/stop-opacity="0.35"/)
+    assert.ok(gradZip['png/'+style+'.png'].length>100)
+  }
+  // Reference is the actual Chromium SVG rasterizer, after matching the Flat
+  // theme's stop colors since intentionally remapping those is the product behavior.
+  const refSource=paint.toString().replaceAll('#fff4da','#efcb9e').replaceAll('#a96944','#bf866e')
+    .replaceAll('#433223','#8b6054').replaceAll('#ebfaff','#efcb9e').replaceAll('#477db1','#41788a')
+  const diff=await page.evaluate(async ({refSource,flatSvg})=>{
+    const raster=async text=>{
+      const url=URL.createObjectURL(new Blob([text],{type:'image/svg+xml'}))
+      try{
+        const image=new Image();image.src=url;await image.decode()
+        const canvas=new OffscreenCanvas(64,64), context=canvas.getContext('2d')
+        context.drawImage(image,0,0,64,64)
+        return context.getImageData(0,0,64,64).data
+      }finally{URL.revokeObjectURL(url)}
+    }
+    const [ref,out]=await Promise.all([raster(refSource),raster(flatSvg)])
+    const samples=[[16,16],[32,22],[48,20],[29,42],[38,49],[13,45],[14,51]]
+    return samples.map(([x,y])=>{
+      const index=(64*y+x)*4
+      return Math.max(...Array.from(ref.slice(index,index+4),(n,i)=>Math.abs(n-out[index+i])))
+    })
+  },{refSource,flatSvg:Buffer.from(gradZip['svg/flat.svg']).toString()})
+  assert.ok(diff.every(v=>v<=3),JSON.stringify(diff))
   assert.deepEqual(offsite,[])
   assert.deepEqual(errors,[])
-  console.log('Chromium: local SVG from a blank entry, retained groups and aspect, 5 variants in one ZIP, affine transforms, endpoint arcs, nonzero holes, and unsupported features refused without writes or network.')
+  console.log('Chromium: local SVG from a blank entry, retained groups and aspect, 5 variants in one ZIP, affine transforms, endpoint arcs, nonzero holes, editable affine paint gradients in PNG/SVG packs, and unsupported features refused without writes or network.')
 }finally{await browser?.close();await server.stop()}

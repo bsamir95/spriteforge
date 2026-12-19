@@ -1421,7 +1421,7 @@ export async function panelAction(key, v, el) {
       return openStyleFamily({ asset: a, api, dialog, toast, refresh: load, download })
     case 'importStyleSVG':
       return dialog('Import SVG as linked styles', 'shapes',
-        info('Bring a plain SVG drawing. SpriteForge keeps the geometry and assigns new style colors.') +
+        info('SpriteForge keeps editable geometry and supported gradients. Colors are remapped to the five style palettes. Clipping, masks, text and filters are not supported.') +
         '<label class="control">' + esc(t('SVG file')) + '<input name="styleSVG" type="file" accept=".svg,image/svg+xml" required></label>' +
         field('name','Asset name','', 'text','maxlength="96"') +
         num('edge','Long edge · px',64,16,512),

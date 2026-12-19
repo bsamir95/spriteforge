@@ -34,7 +34,16 @@ const defaultsFor=(style,revision=latestRevision)=>Object.fromEntries(
   roleNames.map((r,i)=>[r,(style==='wash'&&revision>=2?pigment:theme[style])[i]]),
 )
 const paletteFor=(p,a,style)=>({...defaultsFor(style,a.styleFamily.revision),...p.styleFamilyPalettes?.[style]})
-function paint(p,a,style) {
+function gradientDefinition(id,{kind,coords,stops,transform},palette) {
+  const tag=kind==='linear'?'linearGradient':'radialGradient'
+  const names=kind==='linear'?['x1','y1','x2','y2']:['cx','cy','r','fx','fy']
+  const coordinates=names.map((name,i)=>name+'="'+coords[i]+'"').join(' ')
+  const matrix=transform?' gradientTransform="matrix('+transform.join(' ')+')"':''
+  return '<'+tag+' id="'+id+'" '+coordinates+matrix+'>'+
+    stops.map(s=>'<stop offset="'+s.offset+'" stop-color="'+palette[s.role]+'" stop-opacity="'+s.opacity+'"/>').join('')+
+    '</'+tag+'>'
+}
+function paint(p,a,style,{raster=true}={}) {
   const textured = style === 'wash' && a.styleFamily.revision >= 2
   const palette = paletteFor(p,a,style)
   const scale = Math.min(a.width,a.height) / 64
@@ -42,34 +51,51 @@ function paint(p,a,style) {
   const defs = style !== 'wash' ? '' : textured ? washDefs(palette, scale) : `<defs>${roleNames.filter(covered).map((r) =>
     `<linearGradient id="wash-${r}" x2="0.7" y2="1"><stop offset="0" stop-color="${palette.light}" stop-opacity=".86"/><stop offset=".39" stop-color="${palette[r]}"/><stop offset="1" stop-color="${palette[r]}" stop-opacity=".88"/></linearGradient>`,
   ).join('')}</defs>`
+  const definitions=new Map()
   const layers = a.styleFamily.layers.map((layer) => {
-    const paths = layer.paths.map(({d,role,fillRule}) => {
+    const used=new Set()
+    const paths = layer.paths.map(({d,role,fillRule,gradient}) => {
+      let gradientId
+      if(gradient&&covered(role)){
+        const key=JSON.stringify([gradient.kind,gradient.coords,gradient.transform,gradient.stops.map(s=>[s.role,s.offset,s.opacity])])
+        if(!definitions.has(key)){
+          const id='authored-gradient-'+definitions.size
+          definitions.set(key,{id,svg:gradientDefinition(id,gradient,palette)})
+        }
+        const entry=definitions.get(key)
+        used.add(entry.svg)
+        gradientId=entry.id
+      }
       const fill = covered(role) ? palette[role] : 'none'
       const width = covered(role) ? edge[style] : role === 'ink' ? 1.12 : .62
       const stroke = covered(role) ? style === 'neon' && role === 'accent' ? palette.detail : palette.ink : palette[role]
-      const fillValue = style === 'wash' && covered(role) ? `url(#wash-${role})` : fill
+      const fillValue = gradientId ? `url(#${gradientId})` : style === 'wash' && covered(role) ? `url(#wash-${role})` : fill
       const opacity = style === 'flat' && role === 'detail' ? .46 : style === 'wash' && role === 'detail' ? .50 : 1
       return {
-        d, role, fillRule, fill: fillValue, stroke: width ? stroke : 'none', width: width * scale, opacity,
+        d, role, fillRule, gradientId, fill: fillValue, stroke: width ? stroke : 'none', width: width * scale, opacity,
       }
     })
     const body = paths.map((p) => {
       const rule=p.fillRule==='evenodd'?' fill-rule="evenodd"':''
       const glow = style === 'neon' && p.width > 0 ? `<path d="${p.d}" fill="none" stroke="${p.stroke}" stroke-width="${p.width+2.3*scale}" stroke-opacity=".18"/>` : ''
-      if (textured && covered(p.role)) return [
+      if (textured && covered(p.role) && !p.gradientId) return [
         `<path d="${p.d}"${rule} fill="${p.fill}" stroke="${palette[p.role]}" stroke-width="${1.3*scale}" stroke-opacity=".27"/>`,
         `<path d="${p.d}"${rule} fill="url(#wash-grain)" stroke="none"/>`,
         `<path d="${p.d}" fill="none" stroke="${palette.ink}" stroke-width="${.47*scale}" stroke-opacity=".42"/>`,
       ].join('')
       return glow + `<path d="${p.d}"${rule} fill="${p.fill}" stroke="${p.stroke}" stroke-width="${p.width}" opacity="${p.opacity}" stroke-linejoin="round" stroke-linecap="round"/>`
     }).join('')
-    const svg = canvas(defs + body)
+    if(!raster)return {name:layer.name,body}
+    const svg = canvas(defs + (used.size?'<defs>'+[...used].join('')+'</defs>':'') + body)
     return {...layer, body, svg, image:svgRaster(svg)}
   })
+  const svg=canvas(defs + (definitions.size?'<defs>'+[...definitions.values()].map(g=>g.svg).join('')+'</defs>':'') +
+    layers.map(l=>`<g><title>${escape(l.name)}</title>${l.body}</g>`).join(''))
+  if(!raster)return {svg}
   const image = bitmap(a.width,a.height)
   for (const l of layers) blit(image,l.image)
   check(bounds(image), 'No visible shape in the canvas')
-  return { image, layers, svg:canvas(defs + layers.map(l=>`<g><title>${escape(l.name)}</title>${l.body}</g>`).join('')) }
+  return { image, layers, svg }
 }
 function materialize({store}, a, style, rendered, previous) {
   a.styleFamily.activeStyle=style
@@ -163,7 +189,7 @@ register('style_family.activate','Make one linked style the visible style on the
 const previewCache=new Map()
 const maxPreviewBytes=4*1024*1024
 let previewBytes=0
-function cachedPNG(p,a,style) {
+function cachedRaster(p,a,style) {
   const key=digest(JSON.stringify([a.width,a.height,a.styleFamily.revision,a.styleFamily.layers,style,paletteFor(p,a,style)]))
   const hit=previewCache.get(key)
   if(hit!==undefined) {
@@ -171,22 +197,25 @@ function cachedPNG(p,a,style) {
     previewCache.set(key,hit)
     return hit
   }
-  const data=png(paint(p,a,style).image).toString('base64')
+  const {image}=paint(p,a,style)
+  const data=png(image).toString('base64')
+  const item={data,bounds:bounds(image)}
   if(data.length<=maxPreviewBytes) {
     while(previewCache.size>=30||previewBytes+data.length>maxPreviewBytes) {
       const oldest=previewCache.keys().next().value
-      previewBytes-=previewCache.get(oldest).length
+      previewBytes-=previewCache.get(oldest).data.length
       previewCache.delete(oldest)
     }
-    previewCache.set(key,data)
+    previewCache.set(key,item)
     previewBytes+=data.length
   }
-  return data
+  return item
 }
 function outputFor(p,a,style,format='png') {
   const svg=format==='svg'
+  const preview=cachedRaster(p,a,style)
   return {fileName:`${a.id}-${style}.${svg?'svg':'png'}`,style,
-    mimeType:svg?'image/svg+xml':'image/png',data:svg?Buffer.from(paint(p,a,style).svg).toString('base64'):cachedPNG(p,a,style),
+    mimeType:svg?'image/svg+xml':'image/png',data:svg?Buffer.from(paint(p,a,style,{raster:false}).svg).toString('base64'):preview.data,
     metadata:{assetId:a.id,style,width:a.width,height:a.height,pivot:a.pivot,anchor:a.anchor,revision:a.styleFamily.revision}}
 }
 function output(p,o) {
@@ -219,11 +248,12 @@ register('style_family.pack','Download all five linked styles as PNG and SVG, wi
   {assetId:'workshop'},({p},o)=>{
     const a=family(p,o.assetId), files={}
     const styles=familyStyles.map(({id,label})=>{
-      const render=paint(p,a,id)
+      const preview=cachedRaster(p,a,id)
+      const {svg}=paint(p,a,id,{raster:false})
       const pngPath=`png/${id}.png`, svgPath=`svg/${id}.svg`
-      files[pngPath]=png(render.image)
-      files[svgPath]=Buffer.from(render.svg)
-      return {id,label,png:pngPath,svg:svgPath,bounds:bounds(render.image),palette:paletteFor(p,a,id)}
+      files[pngPath]=Buffer.from(preview.data,'base64')
+      files[svgPath]=Buffer.from(svg)
+      return {id,label,png:pngPath,svg:svgPath,bounds:{...preview.bounds},palette:paletteFor(p,a,id)}
     })
     const metadata={
       schema:'spriteforge.style-family-pack.v1',name:a.name,assetId:a.id,

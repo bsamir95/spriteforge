@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="daylight">
+      <stop offset="0%" stop-color="#fff4da"/>
+      <stop offset="60%" style="stop-color:#a96944;stop-opacity:100%"/>
+      <stop offset="100%" stop-color="#433223"/>
+    </linearGradient>
+    <linearGradient id="timber" href="#daylight" gradientTransform="rotate(22 .5 .5)"/>
+    <radialGradient id="glass" fx="30%" fy="30%" r="55%">
+      <stop offset="0" stop-color="#ebfaff"/>
+      <stop offset="100%" stop-color="#477db1" stop-opacity=".35"/>
+    </radialGradient>
+    <linearGradient id="skyline" gradientUnits="userSpaceOnUse" x1="5" y1="39" x2="13" y2="55">
+      <stop offset="0" stop-color="#fff4da"/>
+      <stop offset="1" stop-color="#433223"/>
+    </linearGradient>
+  </defs>
+  <g id="Timber">
+    <rect x="5" y="5" width="54" height="24" fill="url(#timber)"/>
+  </g>
+  <g id="Glass">
+    <ellipse cx="32" cy="45" rx="17" ry="12" fill="url(#glass)"/>
+  </g>
+  <g id="Tile" transform="translate(4 0) rotate(12 9 48)">
+    <path d="M5 39 Q11 35 16 40 L16 52 Q11 57 5 53 Z" fill="url(#skyline)"/>
+  </g>
+</svg>

@@ -1,7 +1,7 @@
 extends Node2D
 
 const STYLE_LABELS = ["Flat","Cartoon","Color Wash","Ink","Neon"]
-const ROWS = 8
+const DEFAULT_ROWS = 8
 var seen = 0
 
 func fail_with(message: String) -> void:
@@ -16,11 +16,19 @@ func add_label(value: String, where: Vector2, color := Color("#f5e3ce")) -> void
 	add_child(label)
 
 func _ready() -> void:
-	var viewport_proof = "--verify-style-pack" in OS.get_cmdline_user_args()
+	var args := OS.get_cmdline_user_args()
+	var viewport_proof = "--verify-style-pack" in args
+	var rows := DEFAULT_ROWS
+	for arg in args:
+		if arg.begins_with("--style-pack-rows="):
+			rows = int(arg.get_slice("=", 1))
+	if rows < 1 or rows > 12:
+		fail_with("Godot proof expects 1–12 style packs")
+		return
 	add_label("SpriteForge / Linked styles", Vector2(18, 11))
 	for j in range(5):
 		add_label(STYLE_LABELS[j], Vector2(226 + j * 90, 33))
-	for i in range(ROWS):
+	for i in range(rows):
 		var root := "res://kits/family-%d/" % (i+1)
 		var parsed = JSON.parse_string(FileAccess.get_file_as_string(root+"asset.json"))
 		if not parsed is Dictionary or parsed.get("schema") != "spriteforge.style-family-pack.v1":

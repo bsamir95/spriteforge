@@ -22,6 +22,8 @@ export const translations = {
   "Bring a plain SVG drawing. SpriteForge keeps the geometry and assigns new style colors.": ["Sadə SVG rəsm seçin. SpriteForge formanı saxlayır və üslub rənglərini tətbiq edir.", "Выберите простой SVG. SpriteForge сохранит формы и применит цвета стилей."],
   "SVG file": ["SVG faylı", "Файл SVG"],
   "Long edge · px": ["Uzun tərəf · px", "Длинная сторона · px"],
+  "SpriteForge keeps editable geometry and supported gradients. Colors are remapped to the five style palettes. Clipping, masks, text and filters are not supported.": ["SpriteForge redaktə olunan həndəsəni və dəstəklənən rəng keçidlərini saxlayır. Rənglər beş üslubun palitrasına uyğunlaşdırılır. Kəsmə, maska, mətn və filtrlər dəstəklənmir.", "SpriteForge сохраняет редактируемую геометрию и поддерживаемые градиенты. Цвета заменяются палитрами пяти стилей. Отсечение, маски, текст и фильтры не поддерживаются."],
+  "SVG uses an unsupported gradient. Use a local linear or radial fill with hex-color stops.": ["SVG bu rəng keçidini dəstəkləmir. Fayl daxilində HEX rəngli xətti və ya radiuslu keçid seç.", "Этот градиент SVG не поддерживается. Используйте локальный линейный или радиальный градиент с HEX-цветами."],
   "Import linked styles": ["Bağlı üslubları idxal et", "Импортировать связанные стили"],
   "SVG file exceeds 256 KB.": ["SVG faylı 256 KB-dan böyükdür.", "Файл SVG превышает 256 КБ."],
   "SVG imported as linked styles": ["SVG bağlı üslublar kimi idxal edildi", "SVG импортирован как связанные стили"],

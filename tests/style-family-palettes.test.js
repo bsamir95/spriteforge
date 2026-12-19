@@ -70,3 +70,42 @@ test('an SVG-style even-odd hole survives five style raster renders and editable
   const imported=run('project.import_file',{data:file}).result.id
   assert.equal(tool(e,imported)('style_family.inspect',{assetId}).result.layers[0].paths[0].fillRule,'evenodd')
 })
+
+test('linked gradients keep color stops, palette isolation, editability and one SVG definition per distinct fill',()=>{
+  const e=new Engine(':memory:')
+  const run=tool(e,'woodland')
+  const gradient={kind:'linear',coords:[0,0,1,0],stops:[
+    {role:'light',offset:0,opacity:1},{role:'shade',offset:1,opacity:.35},
+  ]}
+  const {assetId}=run('style_family.create',{name:'Gradient stamp',origin:'svg',style:'flat',layers:[
+    {name:'Lower',paths:[{id:'a',role:'base',d:'M8 8 H56 V26 H8 Z',gradient}]},
+    {name:'Upper',paths:[{id:'b',role:'base',d:'M8 32 H56 V56 H8 Z',gradient}]},
+  ]}).result
+  const variants=()=>run('style_family.previews',{assetId}).result.items
+  const first=variants()
+  const picture=decode(Buffer.from(first.find(s=>s.style==='flat').data,'base64'))
+  assert.ok(get(picture,10,12)[3]>240)
+  assert.ok(get(picture,53,12)[3]<115)
+  assert.equal(get(picture,1,1)[3],0)
+  for(const style of first.map(s=>s.style)){
+    const svg=Buffer.from(run('style_family.export',{assetId,style,format:'svg'}).result.data,'base64').toString()
+    assert.equal((svg.match(/id="authored-gradient-0"/g)||[]).length,1)
+    assert.equal((svg.match(/url\(#authored-gradient-0\)/g)||[]).length,2)
+  }
+  run('style_family.palette_set',{style:'flat',colors:{light:'#E900AB'}})
+  const changed=variants()
+  assert.notEqual(changed.find(v=>v.style==='flat').data,first.find(v=>v.style==='flat').data)
+  assert.equal(changed.find(v=>v.style==='ink').data,first.find(v=>v.style==='ink').data)
+  const file=run('project.export_file').result.data
+  const imported=run('project.import_file',{data:file}).result.id
+  const reopen=tool(e,imported)
+  assert.deepEqual(reopen('style_family.inspect',{assetId}).result.layers[0].paths[0].gradient,gradient)
+  assert.deepEqual(reopen('style_family.previews',{assetId}).result.items,changed)
+  run('history.undo')
+  assert.deepEqual(variants(),first)
+  for(const invalid of [{...gradient,coords:[0,0,33,0]},{...gradient,stops:gradient.stops.toReversed()},
+    {...gradient,transform:[1,0,0,0,0,0]},{...gradient,stops:[{...gradient.stops[0],role:'invalid'},gradient.stops[1]]}]){
+    const args={name:'Invalid gradient',layers:[{name:'Shape',paths:[{id:'a',role:'base',d:'M8 8 H56 V26 H8 Z',gradient:invalid}]}]}
+    assert.equal(e.call('style_family.create',{projectId:'woodland',...args}).error.code,'VALIDATION')
+  }
+})

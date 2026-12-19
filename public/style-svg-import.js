@@ -191,6 +191,153 @@ function mapRole(fill,stroke,tag) {
   return value>205?'light':value<80?'shade':(g>r*1.12&&g>b*1.07)?'foliage':(b>r*1.16)?'glass':'base'
 }
 
+const gradientRef=/^url\(\s*#([a-zA-Z_][\w.-]{0,63})\s*\)$/
+const gradientError=()=>fail('SVG uses an unsupported gradient. Use a local linear or radial fill with hex-color stops.')
+const ratio=text=>{
+  const m=new RegExp('^('+n+')(%)?$').exec(String(text).trim())
+  if(!m||!Number.isFinite(Number(m[1])))gradientError()
+  return Number(m[1])/(m[2]?100:1)
+}
+const clamp=(v,min,max)=>Math.min(max,Math.max(min,v))
+function readGradients(root) {
+  const all=new Map(), ready=new Map()
+  const kinds=['linearGradient','radialGradient']
+  const localAttr=(a)=>a.namespaceURI==='http://www.w3.org/2000/xmlns/'||
+    (a.localName==='href'&&a.namespaceURI==='http://www.w3.org/1999/xlink')
+  for(const defs of root.children){
+    if(defs.namespaceURI!==SVG||defs.localName!=='defs')continue
+    if([...defs.attributes].some(a=>!localAttr(a)))fail()
+    for(const el of defs.children){
+      if(el.namespaceURI!==SVG||!kinds.includes(el.localName))fail()
+      if(!/^[a-zA-Z_][\w.-]{0,63}$/.test(el.id)||all.has(el.id)||all.size>=32)gradientError()
+      all.set(el.id,el)
+    }
+  }
+  const read=(id,chain=[])=>{
+    if(ready.has(id))return ready.get(id)
+    if(!all.has(id)||chain.length>=8||chain.includes(id))gradientError()
+    const el=all.get(id), linear=el.localName==='linearGradient'
+    const keys=linear?['x1','y1','x2','y2']:['cx','cy','r','fx','fy']
+    const permitted=['id','href','gradientUnits','gradientTransform','spreadMethod',...keys]
+    if([...el.attributes].some(a=>!(a.namespaceURI===null&&permitted.includes(a.name))&&!localAttr(a)))gradientError()
+    const href=el.getAttribute('href')??el.getAttributeNS('http://www.w3.org/1999/xlink','href')
+    let parent
+    if(href!==null){
+      if(!/^#[a-zA-Z_][\w.-]{0,63}$/.test(href)||all.get(href.slice(1))?.localName!==el.localName)gradientError()
+      parent=read(href.slice(1),[...chain,id])
+    }
+    const units=el.getAttribute('gradientUnits')??parent?.units??'objectBoundingBox'
+    if(!['objectBoundingBox','userSpaceOnUse'].includes(units)||
+      (el.getAttribute('spreadMethod')??'pad')!=='pad')gradientError()
+    const attrs={...parent?.attrs}
+    for(const key of keys)if(el.hasAttribute(key)){
+      const raw=el.getAttribute(key).trim()
+      attrs[key]=raw.endsWith('px')?String(scalar(raw)):raw
+      ratio(attrs[key])
+    }
+    const transform=el.hasAttribute('gradientTransform')?affine(el.getAttribute('gradientTransform')):parent?.transform
+    const stops=[]
+    for(const stop of el.children){
+      if(stop.namespaceURI!==SVG||stop.localName!=='stop'||stop.children.length||stops.length>=12||
+        [...stop.attributes].some(a=>a.namespaceURI!==null||!['offset','stop-color','stop-opacity','style'].includes(a.name)))gradientError()
+      const inline={}
+      for(const pair of (stop.getAttribute('style')??'').split(';').map(v=>v.trim()).filter(Boolean)){
+        const [k,v,...extra]=pair.split(':').map(v=>v.trim())
+        if(extra.length||!v||!['stop-color','stop-opacity'].includes(k))gradientError()
+        inline[k]=v
+      }
+      const color=inline['stop-color']??stop.getAttribute('stop-color')??'#000'
+      if(!/^#(?:[a-f\d]{3}|[a-f\d]{6})$/i.test(color))gradientError()
+      const opacity=clamp(ratio(inline['stop-opacity']??stop.getAttribute('stop-opacity')??'1'),0,1)
+      const offset=Math.max(stops.at(-1)?.offset??0,clamp(ratio(stop.getAttribute('offset')??'0'),0,1))
+      stops.push({role:mapRole(color,'none','path'),offset,opacity})
+    }
+    if(!stops.length&&parent)stops.push(...parent.stops)
+    if(stops.length===1)stops.push({...stops[0],offset:1})
+    if(!stops.length)gradientError()
+    const value={kind:linear?'linear':'radial',units,attrs,stops,transform}
+    ready.set(id,value)
+    return value
+  }
+  for(const id of all.keys())read(id)
+  return ready
+}
+
+// Bounds of the actual curves, not their control polygons. This makes
+// transformed paint follow the original silhouette rather than the editor grid.
+function curveBounds(segments) {
+  let [x,y]=segments[0].p, startX=x, startY=y
+  let left=Infinity,top=Infinity,right=-Infinity,bottom=-Infinity
+  const include=(px,py)=>{left=Math.min(left,px);top=Math.min(top,py);right=Math.max(right,px);bottom=Math.max(bottom,py)}
+  for(const {k,p} of segments){
+    if(k==='Z'){x=startX;y=startY;continue} // Both edge endpoints were included.
+    if(k==='M'){startX=p[0];startY=p[1]}
+    const end=p.slice(-2)
+    if(k!=='M'){
+      include(x,y)
+      include(...end)
+      if(k==='Q'||k==='C'){
+        const roots=[]
+        for(let axis=0;axis<2;axis++){
+          const start=axis?y:x, one=p[axis], two=p[axis+2], finish=end[axis]
+          if(k==='Q'){
+            const d=start-2*one+finish
+            if(d)roots.push((start-one)/d)
+          }else{
+            const a=-start+3*one-3*two+finish,b=2*(start-2*one+two),c=one-start
+            if(Math.abs(a)<1e-12){if(b)roots.push(-c/b)}
+            else {
+              const v=b*b-4*a*c
+              if(v>=0)roots.push((-b+Math.sqrt(v))/(2*a),(-b-Math.sqrt(v))/(2*a))
+            }
+          }
+        }
+        for(const t of roots)if(t>0&&t<1){
+          const u=1-t
+          if(k==='Q')include(u*u*x+2*u*t*p[0]+t*t*end[0],u*u*y+2*u*t*p[1]+t*t*end[1])
+          else include(u**3*x+3*u*u*t*p[0]+3*u*t*t*p[2]+t**3*end[0],
+            u**3*y+3*u*u*t*p[1]+3*u*t*t*p[3]+t**3*end[1])
+        }
+      }
+    }
+    ;[x,y]=end
+  }
+  const w=right-left,h=bottom-top
+  if(!Number.isFinite(w+h)||w<=1e-8||h<=1e-8)gradientError()
+  return [left,top,w,h]
+}
+function attachGradient(raw,segments,normalized,matrix,[vx,vy,vw,vh],scale){
+  const {kind,units,attrs,stops}=raw
+  const isUser=units==='userSpaceOnUse',basis=Math.max(vw,vh)
+  const position=(value,axis)=>{
+    const v=ratio(value)
+    if(!isUser)return v
+    const origin=axis==='x'?vx:axis==='y'?vy:0
+    const span=axis==='x'?vw:axis==='y'?vh:Math.hypot(vw,vh)/Math.SQRT2
+    return (value.endsWith('%')?v*span:v-origin)/basis
+  }
+  const cx=attrs.cx??'50%',cy=attrs.cy??'50%'
+  const coords=kind==='linear'?
+    [position(attrs.x1??'0%','x'),position(attrs.y1??'0%','y'),position(attrs.x2??'100%','x'),position(attrs.y2??'0%','y')]:
+    [position(cx,'x'),position(cy,'y'),position(attrs.r??'50%','r'),position(attrs.fx??cx,'x'),position(attrs.fy??cy,'y')]
+  if(coords.some(x=>Math.abs(x)>8)||(kind==='radial'&&coords[2]<=0))gradientError()
+  let transform=raw.transform
+  if(isUser||matrix[0]<=0||matrix[3]<=0||Math.abs(matrix[1])>1e-10||Math.abs(matrix[2])>1e-10){
+    const [x,y,w,h]=curveBounds(normalized)
+    const original=()=>{
+      const [sx,sy,sw,sh]=curveBounds(segments)
+      return [sw,0,0,sh,sx,sy]
+    }
+    const paintMap=isUser?
+      matrixProduct(transform??identity,[basis,0,0,basis,vx,vy]):
+      matrixProduct(original(),transform??identity)
+    const canvas=matrixProduct([scale,0,0,scale,-vx*scale,-vy*scale],matrix)
+    transform=matrixProduct([1/w,0,0,1/h,-x/w,-y/h],matrixProduct(canvas,paintMap))
+  }
+  if(transform&&(transform.some(v=>Math.abs(v)>32)||Math.abs(transform[0]*transform[3]-transform[1]*transform[2])<=1e-10))gradientError()
+  return {kind,coords,stops,...(transform?{transform}:{})}
+}
+
 export function importStyleSVG(text,{longEdge=64}={}) {
   if(text.length>256000||/<!DOCTYPE|<!ENTITY|<\?xml-stylesheet/i.test(text))fail()
   const doc=new DOMParser().parseFromString(text,'image/svg+xml')
@@ -203,6 +350,7 @@ export function importStyleSVG(text,{longEdge=64}={}) {
   const [vx,vy,vw,vh]=box, scale=longEdge/Math.max(vw,vh)
   const width=Math.round(vw*scale), height=Math.round(vh*scale)
   if(width<16||height<16)fail('The scaled SVG must be at least 16 px on both sides.')
+  const gradients=readGradients(root)
   const limits=new Set(['title','desc','metadata','namedview'])
   const palette=(el,base)=> {
     const no=['transform-origin','transform-box','filter','clip-path','mask','class','display','visibility','opacity','fill-opacity','stroke-opacity','stroke-dasharray','marker-start','marker-mid','marker-end','vector-effect']
@@ -210,6 +358,7 @@ export function importStyleSVG(text,{longEdge=64}={}) {
        /^on/i.test(a.name)||a.localName==='href'))fail()
     const raw=el.getAttribute('style')||''
     const paint={...base}
+    for(const k of ['fill','stroke','fill-rule'])if(el.hasAttribute(k))paint[k]=el.getAttribute(k)
     if(raw) {
       for(const pair of raw.split(';').map(s=>s.trim()).filter(Boolean)) {
         const [key,v,...extra]=pair.split(':').map(s=>s.trim())
@@ -217,8 +366,7 @@ export function importStyleSVG(text,{longEdge=64}={}) {
         if(key==='fill'||key==='stroke'||key==='fill-rule')paint[key]=v
       }
     }
-    for(const k of ['fill','stroke','fill-rule'])if(el.hasAttribute(k))paint[k]=el.getAttribute(k)
-    if(Object.values(paint).some(v=>/url\(|var\(|currentcolor|inherit/i.test(v))||!['nonzero','evenodd'].includes(paint['fill-rule']))fail()
+    if(Object.entries(paint).some(([k,v])=>/url\(|var\(|currentcolor|inherit/i.test(v)&&!(k==='fill'&&gradientRef.test(v)))||!['nonzero','evenodd'].includes(paint['fill-rule']))fail()
     return paint
   }
   const base=palette(root,{fill:'#000000',stroke:'none','fill-rule':'nonzero'})
@@ -235,18 +383,25 @@ export function importStyleSVG(text,{longEdge=64}={}) {
       for(const child of el.children)walk(child,paths,paint,depth+1,matrix)
     } else {
       const d=pathFor(el)
+      const ref=gradientRef.exec(paint.fill)?.[1]
       const role=mapRole(paint.fill,paint.stroke,el.localName)
-      if(!role)return
+      if(!role&&!ref)return
       const segments=pathSegments(d)
       if(!segments.length||next>=96||paths.length>=48)fail()
-      const normalized=segments.map(({k,p})=>k+(p.length?' '+transformPoints(p,matrix,vx,vy,scale).join(' '):'')).join(' ')
+      const transformed=segments.map(({k,p})=>({k,p:transformPoints(p,matrix,vx,vy,scale)}))
+      let gradient
+      if(ref){
+        if(!gradients.has(ref)||el.localName==='line'||el.localName==='polyline')gradientError()
+        gradient=attachGradient(gradients.get(ref),segments,transformed,matrix,box,scale)
+      }
+      const normalized=transformed.map(({k,p})=>k+(p.length?' '+p.join(' '):'')).join(' ')
       if(normalized.length>2048)fail()
-      paths.push({id:'svg-shape-'+(++next),role,d:normalized,...(paint['fill-rule']==='evenodd'?{fillRule:'evenodd'}:{})})
+      paths.push({id:'svg-shape-'+(++next),role,d:normalized,...(gradient?{gradient}:{}),...(paint['fill-rule']==='evenodd'?{fillRule:'evenodd'}:{})})
     }
   }
   let loose
   for(const child of root.children) {
-    if(limits.has(child.localName))continue
+    if(limits.has(child.localName)||(child.namespaceURI===SVG&&child.localName==='defs'))continue
     if(child.localName==='g') {
       loose=undefined
       const title=[...child.children].find(x=>x.localName==='title')?.textContent

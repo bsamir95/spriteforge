@@ -19,6 +19,21 @@ export const paletteRecipe = z.strictObject({
   palettes:familyPalettes,
 })
 
+const fraction = z.number().min(0).max(1)
+const gradientCoordinate = z.number().min(-8).max(8)
+const gradientStop = z.strictObject({ offset:fraction, opacity:fraction, role:roleId })
+const matrixPart=z.number().min(-32).max(32)
+const gradientBase = {
+  transform:z.tuple([matrixPart,matrixPart,matrixPart,matrixPart,matrixPart,matrixPart])
+    .refine(([a,b,c,d])=>Math.abs(a*d-b*c)>1e-10).optional(),
+  stops:z.array(gradientStop).min(2).max(12).refine(stops=>stops.every((s,i)=>i===0||s.offset>=stops[i-1].offset)),
+}
+const familyGradient = z.discriminatedUnion('kind',[
+  z.strictObject({...gradientBase,kind:z.literal('linear'),
+    coords:z.tuple([gradientCoordinate,gradientCoordinate,gradientCoordinate,gradientCoordinate])}),
+  z.strictObject({...gradientBase,kind:z.literal('radial'),
+    coords:z.tuple([gradientCoordinate,gradientCoordinate,z.number().gt(0).max(8),gradientCoordinate,gradientCoordinate])}),
+])
 const coordinates = { M: 2, L: 2, H: 1, V: 1, Q: 4, C: 6, Z: 0 }
 const token = /[MLHVQCZ]|-?(?:\d+(?:\.\d+)?|\.\d+)/g
 
@@ -43,7 +58,7 @@ export function validFamilyPath(d) {
 export const familyPath = z.string().min(5).max(2048).refine(validFamilyPath, 'Use explicit absolute M, L, H, V, Q, C and Z commands')
 export const familyLayers = z.array(z.strictObject({
   name: label,
-  paths: z.array(z.strictObject({ id, d: familyPath, role: roleId, fillRule: z.literal('evenodd').optional() })).min(1).max(48),
+  paths: z.array(z.strictObject({ id, d: familyPath, role: roleId, fillRule: z.literal('evenodd').optional(), gradient: familyGradient.optional() })).min(1).max(48),
 })).min(1).max(12).refine((layers) => {
   const ids = layers.flatMap(({ paths }) => paths.map(({ id }) => id))
   return ids.length <= 96 && ids.length === new Set(ids).size

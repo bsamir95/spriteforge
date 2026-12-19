@@ -21,12 +21,19 @@
 
 - **Layihə palitrası (+5):** hər üslubun rəng rolları üzrə bir ortaq resept saxlanır; ayrıca üsluba tətbiq olunur. Beş üslubdan yalnız seçilənin rəngi dəyişir. Resept başqa layihəyə daşınır, Undo əvvəlki rəngi bərpa edir, təsdiqlənmiş resurslar gizlicə dəyişmir.
 - **Düyün topologiyası (+5):** mövcud düz və əyri seqmentin ortasına düyün əlavə edilir; etibarlı qalırsa seçilən son düyün silinə bilir. Testdə Bézier bölünməsi, minimum düyün limiti, beş üslub və tək Undo/Redo yoxlandı.
-- **Daha geniş SVG:** iç-içə affine transformlar, SVG elliptik qövsləri və nonzero/evenodd dəliklər indi dəstəklənir. Lakin mətn, maska, filtr və gradient mənbə faylı kimi hələ qəbul edilmir, ona görə mürəkkəb SVG meyarına **bal əlavə edilməyib**.
+- **Daha geniş SVG:** iç-içə affine transformlar, SVG elliptik qövsləri və nonzero/evenodd dəliklər indi dəstəklənir. Mətn, maska və filtr hələ qəbul edilmir, ona görə mürəkkəb SVG meyarına **bal əlavə edilməyib**.
+
+## Rəng keçidləri və ixracın təkrar istifadəsi
+
+- Yerli, HEX dayanacaqlı xətti və radiuslu dolğu keçidləri beş üsluba daşınır. Fayl daxilindəki `href`, şəffaflıq, `gradientTransform`, `objectBoundingBox` və `userSpaceOnUse` sınaqdan keçirilib. Rənglər olduğu kimi kopyalanmır: dayanacaqların rəng rolları palitra ilə dəyişir. `userSpaceOnUse` idxalda fiqurun nisbi koordinatlarına uyğunlaşdırılır ki, sonrakı redaktədə keçid fiqurla birlikdə hərəkət etsin. [SVG 2 keçid qaydaları](https://www.w3.org/TR/SVG2/pservers.html) müqayisə üçün istinaddır.
+- Xarici istinad, gradient konturu, təkrarlanan keçid, maska, klip, mətn, filtr və CSS sinifləri bu axında dəstəklənmir. Keçiddəki rəngləri layihə palitrası vasitəsilə dəyişmək olur; dayanacaqları ayrıca vizual redaktə etmək olmur.
+- Beş önizləmə hazırlanıbsa, ZIP eyni ölçü, həndəsə və palitra üçün PNG-ləri və sərhəd məlumatını keşdən götürür. SVG yenə vektor kimi yaradılır. Soyuq və isti ixraclar byte-byte eyni qalır.
+- Bu addım 20 meyarın çəkisini dəyişmir: nəticə **90/100** qalır.
 
 ## Qalan iki meyar
 
 1. İlk dəfə açan real istifadəçi öz rəsmini təlimatsız gətirir və ixrac edir. Avtomatik sınaq bu meyar sayılmır.
-2. Mürəkkəb SVG uyğunluğu: maskalar/kliplər, mətn, gradient və digər effektlər. Yarımçıq şəkildə onları itirməkdənsə, tətbiq hazırda dəstəklənməyən elementləri aydın rədd edir.
+2. Mürəkkəb SVG uyğunluğu: maskalar/kliplər, mətn və digər effektlər. Yarımçıq şəkildə onları itirməkdənsə, tətbiq hazırda dəstəklənməyən elementləri aydın rədd edir.
 
 İlk istifadəçi tapşırığı ayrıca paketdədir. Köhnə 20 meyarı və bal çəkisini dəyişmədən nəticəni müqayisə et.
 
@@ -35,5 +42,6 @@
 - SPRITEFORGE_BROWSER_PATH=/path/to/chromium node scripts/check-style-svg-import.js
 - SPRITEFORGE_BROWSER_PATH=/path/to/chromium node scripts/check-style-family-browser.js
 - SPRITEFORGE_BROWSER_PATH=/path/to/chromium node scripts/check-style-family-palette-browser.js
+- node scripts/benchmark-style-family-pack.js
 - node scripts/render-style-family-proof.js
 - node scripts/build-style-family-godot-proof.js
