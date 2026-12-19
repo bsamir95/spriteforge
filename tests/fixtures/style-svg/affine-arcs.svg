@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <g id="arc-shapes" transform="translate(4 3)">
+    <title>Arc tile details</title>
+    <path fill="#3f8751" d="M 40 20 A 20 20 0 1 1 0 20 A 20 20 0 1 1 40 20 Z"/>
+    <g transform="translate(42,15) rotate(90) scale(2 1)">
+      <path fill="#658baf" d="M 0 0 L 5 0 L 5 9 L 0 9 Z"/>
+    </g>
+  </g>
+  <g id="donut" transform="matrix(1 0 0 1 0 0)">
+    <path fill="#eee4ce" fill-rule="nonzero" d="M 46 36 H 62 V 52 H 46 Z M 50 40 V 48 H 58 V 40 Z"/>
+  </g>
+</svg>

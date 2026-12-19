@@ -37,6 +37,7 @@ import { openKitEdit } from './kit-edit-panel.js'
 import { openTilesetCreator } from './tileset-creator-panel.js'
 import { openSceneEditor } from './scene-editor-panel.js'
 import { openStyleFamily } from './style-family.js'
+import { openStylePalette } from './style-palette.js'
 import { importStyleSVG } from './style-svg-import.js'
 const field = (name, text, val = '', type = 'text', attrs = '') =>
   `<label class="control">${esc(t(text))}<input name="${name}" type="${type}" value="${esc(val)}" ${attrs}></label>`
@@ -816,6 +817,7 @@ export async function panelAction(key, v, el) {
         ['renameProject', 'pencil', 'Rename project'],
         ['saveProjectFile', 'download', 'Save editable project'],
         ['openProjectFile', 'upload', 'Open editable project'],
+        ['stylePalette', 'palette', 'Linked style palettes'],
         ['workspaceRecovery', 'shield-check', 'Backup & recovery'],
         ['history', 'history', 'History'],
         ['commands', 'command', 'Commands'],
@@ -1413,6 +1415,8 @@ export async function panelAction(key, v, el) {
         (f) => apply('vector.draw', { layerId: f.replace ? l.id : undefined, paths: JSON.parse(f.paths) }),
       )
     }
+    case 'stylePalette':
+      return openStylePalette({ api, dialog, refresh:load, download })
     case 'styleFamily':
       return openStyleFamily({ asset: a, api, dialog, toast, refresh: load, download })
     case 'importStyleSVG':

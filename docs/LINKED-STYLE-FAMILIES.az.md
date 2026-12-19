@@ -18,10 +18,14 @@
 
 `node --test tests/style-family*.test.js` və `node scripts/render-style-family-proof.js`. Hazır 40 PNG, 40 SVG və qatlı sınaq layihəsi şəbəkəyə çıxmadan əl işi həndəsə mənbələrindən istehsal olunur. Alətlər REST, MCP və SDK-da `style_family.create/adopt/inspect/edit/activate/preview/export/pack/upgrade`; CLI-də `node cli.js style_family.preview OPTIONS_JSON` və analoji əmrlər. Compact MCP-də `system.invoke` vasitəsilə çağırılır. Browser sübutu: `SPRITEFORGE_BROWSER_PATH=/path/to/chromium node scripts/check-style-family-browser.js`.
 
-Əlavə: [80/100 iş axını qiyməti və SVG/Godot sınaqları](STYLE-FAMILY-SCORECARD.az.md).
+Əlavə: [90/100 iş axını qiyməti və SVG/Godot sınaqları](STYLE-FAMILY-SCORECARD.az.md).
+
+## Layihə palitrası
+
+**Project → Linked style palettes** hər üslubun material və işıq rənglərini bütün bağlı resurslar üçün saxlayır. **Download palette recipe** eyni rəngləri başqa layihəyə daşıyır. Resept yüklənəndə layihəyə avtomatik yazılmır, **Save project palettes** tələb olunur.
 
 ## Sərhədlər
 
-İlkin mərhələ statik vektor rəsmləri üçündür. PNG, AI referansı, raster fırça izi və animasiyanı avtomatik üslublaşdırmır. Vektor girişi mütləq explicit M/L/H/V/Q/C/Z əmrləri, normal görünüş və 16–512 px kətandır. Redaktor mövcud düyünləri və Q/C tutacaqlarını redaktə edir. Düyün əlavə/silmə, formaları birləşdirmə/kəsmə və sərbəst vektor çəkmə alətləri bu mərhələyə daxil deyil. Bağlı resursda raster və timeline dəyişikliklərinin bloklanması aktiv görünüşün ortaq mənbədən ayrılmasının qarşısını alır.
+İlkin mərhələ statik vektor rəsmləri üçündür. PNG, AI referansı, raster fırça izi və animasiyanı avtomatik üslublaşdırmır. Vektor girişi mütləq explicit M/L/H/V/Q/C/Z əmrləri, normal görünüş və 16–512 px kətandır. Redaktor mövcud düyünləri və Q/C tutacaqlarını redaktə edir. Düz və ya əyri seqmentə orta düyün əlavə etmək, etibarlı son düyünü silmək mümkündür. Formanı birləşdirmə/kəsmə və sərbəst vektor çəkmə daxil deyil. Bağlı resursda raster və timeline dəyişikliklərinin bloklanması aktiv görünüşün ortaq mənbədən ayrılmasının qarşısını alır.
 
 İnterfeys qərarlarında [Inkscape-in düyün və tutacaq anlayışları](https://wiki.inkscape.org/wiki/InkscapeTerminology) və [Illustrator-un ortaq rəng nümunələri](https://helpx.adobe.com/ph_fil/illustrator/how-to/global-color-swatch.html) istinad kimi istifadə olunub. Buradakı konkret fərq bir ortaq vektor formasını beş oyun üslubuna və ortaq pivotlu ixraca bağlamaqdır. Məhsul müqayisəsində üstünlük iddiası deyil.

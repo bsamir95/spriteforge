@@ -1,5 +1,23 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Linked style palettes": ["Bağlı üslub palitraları", "Палитры связанных стилей"],
+  "Set colors once for every linked asset in this project.": ["Bu layihədəki bütün bağlı resursların rəngini bir yerdə seçin.", "Настройте цвета один раз для всех связанных ресурсов проекта."],
+  "Linked style": ["Bağlı üslub", "Связанный стиль"],
+  "Reset this palette": ["Bu palitranı sıfırla", "Сбросить эту палитру"],
+  "Save project palettes": ["Layihə palitralarını saxla", "Сохранить палитры проекта"],
+  "Download palette recipe": ["Palitra reseptini endir", "Скачать рецепт палитр"],
+  "Load palette recipe": ["Palitra reseptini aç", "Загрузить рецепт палитр"],
+  "Project palettes saved.": ["Layihə palitraları saxlanıldı.", "Палитры проекта сохранены."],
+  "Palette changes are not saved yet.": ["Palitra dəyişiklikləri hələ saxlanmayıb.", "Изменения палитр ещё не сохранены."],
+  "Palette recipe loaded. Save to apply it to this project.": ["Palitra resepti oxundu. Layihəyə tətbiq etmək üçün saxlayın.", "Рецепт загружен. Сохраните его, чтобы применить к проекту."],
+  "Choose a valid linked palette recipe.": ["Düzgün bağlı palitra resepti seçin.", "Выберите корректный рецепт связанных палитр."],
+  "Project palettes changed elsewhere. Review the current colors and try again.": ["Layihə palitrası başqa yerdə dəyişib. Yeni rəngləri yoxlayıb yenidən cəhd edin.", "Палитры были изменены в другом редакторе. Проверьте текущие цвета и повторите попытку."],
+  "A linked style family is approved. Reopen its review before changing project palettes.": ["Bağlı resurs artıq təsdiqlənib. Layihə palitrasından əvvəl onun təsdiqini geri açın.", "Связанный ресурс уже утверждён. Откройте его проверку, прежде чем менять палитры проекта."],
+  "Insert midpoint anchor": ["Orta nöqtəyə düyün əlavə et", "Добавить узел в середине"],
+  "Remove selected anchor": ["Seçilən düyünü sil", "Удалить выбранный узел"],
+  "Anchor changes staged. Apply to update every style.": ["Düyün dəyişiklikləri hazırdır. Bütün üslublara tətbiq et.", "Изменения узлов подготовлены. Примените их ко всем стилям."],
+  "The path is too complex to insert another anchor.": ["Kontur daha bir düyün üçün həddən artıq mürəkkəbdir.", "Контур слишком сложен, чтобы добавить ещё один узел."],
+
   "Import SVG as linked styles": ["SVG-ni bağlı üslublar kimi idxal et", "Импортировать SVG как связанные стили"],
   "Bring a plain SVG drawing. SpriteForge keeps the geometry and assigns new style colors.": ["Sadə SVG rəsm seçin. SpriteForge formanı saxlayır və üslub rənglərini tətbiq edir.", "Выберите простой SVG. SpriteForge сохранит формы и применит цвета стилей."],
   "SVG file": ["SVG faylı", "Файл SVG"],

@@ -1,4 +1,4 @@
-import { z, id, label } from './registry.js'
+import { z, id, label, rgb } from './registry.js'
 import { check } from './raster.js'
 
 export const familyStyles = Object.freeze([
@@ -12,6 +12,13 @@ export const styleId = z.enum(familyStyles.map((s) => s.id))
 export const roleNames = ['base', 'light', 'shade', 'accent', 'glass', 'ink', 'detail',
   'foliage', 'foliageLight', 'foliageShade', 'stone', 'stoneLight', 'stoneShade']
 export const roleId = z.enum(roleNames)
+export const familyColors = z.partialRecord(roleId,rgb)
+export const familyPalettes = z.partialRecord(styleId,familyColors)
+export const paletteRecipe = z.strictObject({
+  schema:z.literal('spriteforge.linked-palettes.v1'),
+  palettes:familyPalettes,
+})
+
 const coordinates = { M: 2, L: 2, H: 1, V: 1, Q: 4, C: 6, Z: 0 }
 const token = /[MLHVQCZ]|-?(?:\d+(?:\.\d+)?|\.\d+)/g
 
@@ -36,7 +43,7 @@ export function validFamilyPath(d) {
 export const familyPath = z.string().min(5).max(2048).refine(validFamilyPath, 'Use explicit absolute M, L, H, V, Q, C and Z commands')
 export const familyLayers = z.array(z.strictObject({
   name: label,
-  paths: z.array(z.strictObject({ id, d: familyPath, role: roleId })).min(1).max(48),
+  paths: z.array(z.strictObject({ id, d: familyPath, role: roleId, fillRule: z.literal('evenodd').optional() })).min(1).max(48),
 })).min(1).max(12).refine((layers) => {
   const ids = layers.flatMap(({ paths }) => paths.map(({ id }) => id))
   return ids.length <= 96 && ids.length === new Set(ids).size

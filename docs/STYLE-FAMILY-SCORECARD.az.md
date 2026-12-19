@@ -2,14 +2,14 @@
 
 **100 balın mənası:** istifadəçi öz rəsmini gətirir, formanı vizual dəyişir, beş üslub hazırlayır və nəticəni eyni pivotla mühərrikdə işlədir. Bu, SpriteForge-un bütün məhsul kimi və ya vizual zövq əsasında verilən balı deyil. İstinad kimi [Inkscape-in düyün və tutacaq davranışı](https://wiki.inkscape.org/wiki/InkscapeTerminology) və [Illustrator-un formatlara toplu ixracı](https://helpx.adobe.com/illustrator/desktop/save-and-export/export-files-to-different-formats/collect-and-export-assets-from-asset-export-panel.html) götürülüb. Onların bütün funksiyaları ilə müqayisə aparılmır.
 
-| Sahə · 20 bal | 5 ballıq meyarlar | Əvvəl (3b5d5c1) | İndi |
-|---|---|---:|---:|
-| Öz rəsmi ilə başlama | Öz vektoru; sadə SVG-ni JSON-suz açmaq; mürəkkəb SVG; ilk dəfə girən şəxsin köməksiz tamamlaması | 5 | 10 |
-| Vizual redaktə | Düyünlər; Bézier tutacaqları; Undo/Redo; düyün əlavə etmək və silmək | 15 | 15 |
-| Üslublar | 8×5 çıxış; ortaq həndəsə/pivot; 64px yan-yana görünüş yoxlaması; istifadəçi palitrası | 15 | 15 |
-| Oyuna çatdırma | PNG; SVG; ZIP/pivot; real Godot Sprite2D yükləməsi | 15 | 20 |
-| Sürət və etibarlılıq | Sürükləmədə API yazısı yoxdur; beş önizləmə bir sorğudır; köhnə redaktəni qoruyan konflikt yoxlaması; geriyə uyğun açılış | 15 | 20 |
-| **Cəmi** | **20 yoxlama × 5 bal** | **65/100** | **80/100** |
+| Sahə · 20 bal | 5 ballıq meyarlar | 3b5d5c1 | e98a27f | İndi |
+|---|---|---:|---:|---:|
+| Öz rəsmi ilə başlama | Öz vektoru; sadə SVG-ni JSON-suz açmaq; mürəkkəb SVG; ilk dəfə girən şəxsin köməksiz tamamlaması | 5 | 10 | 10 |
+| Vizual redaktə | Düyünlər; Bézier tutacaqları; Undo/Redo; düyün əlavə etmək və silmək | 15 | 15 | 20 |
+| Üslublar | 8×5 çıxış; ortaq həndəsə/pivot; 64px yan-yana görünüş yoxlaması; istifadəçi palitrası | 15 | 15 | 20 |
+| Oyuna çatdırma | PNG; SVG; ZIP/pivot; real Godot Sprite2D yükləməsi | 15 | 20 | 20 |
+| Sürət və etibarlılıq | Sürükləmədə API yazısı yoxdur; beş önizləmə bir sorğudur; köhnə redaktəni qoruyan konflikt yoxlaması; geriyə uyğun açılış | 15 | 20 | 20 |
+| **Cəmi** | **20 yoxlama × 5 bal** | **65/100** | **80/100** | **90/100** |
 
 ## Bu mərhələnin sübutu
 
@@ -17,18 +17,23 @@
 - Beş önizləmə: **5 → 1 API sorğusu** (80% az sorğu, 80% az ümumi vaxt demək deyil). Brauzer sınağı beş PNG-nin tək-tək nəticə ilə eyni olduğunu yoxladı. Sürükləmədə **0 API sorğusu**, seçilməyən yolların d atributunda **0 yazı**. Eyni həndəsə yenidən açıldıqda məhdud keşdən istifadə olunur.
 - Godot 4.8 sınaq layihəsi səkkiz ZIP-in manifestindən **40 şəffaf PNG** oxudu; ölçü, görünən sərhəd və ümumi pivotu Sprite2D üzərində yoxladı. Bu real mühərrik sınağıdır, tam oyun inteqrasiyası və ya başqa mühərrik uyğunluğu iddiası deyil.
 
-## Qalan dörd meyar
+## 80 → 90
 
-1. İlk dəfə açan real istifadəçi öz rəsmini təlimatsız gətirir və ixrac edir.
-2. Düyün əlavə/silmə və bunun Undo/Redo davranışı.
-3. İstifadəçi hər üslubun palitrasını layihə üzrə dəyişib təkrar istifadə edir.
-4. Daha mürəkkəb SVG uyğunluğu: qövslər, transformlar, gradientlər, maskalar və mətn. Bu formatlar hazırkı girişdə məhduddur.
+- **Layihə palitrası (+5):** hər üslubun rəng rolları üzrə bir ortaq resept saxlanır; ayrıca üsluba tətbiq olunur. Beş üslubdan yalnız seçilənin rəngi dəyişir. Resept başqa layihəyə daşınır, Undo əvvəlki rəngi bərpa edir, təsdiqlənmiş resurslar gizlicə dəyişmir.
+- **Düyün topologiyası (+5):** mövcud düz və əyri seqmentin ortasına düyün əlavə edilir; etibarlı qalırsa seçilən son düyün silinə bilir. Testdə Bézier bölünməsi, minimum düyün limiti, beş üslub və tək Undo/Redo yoxlandı.
+- **Daha geniş SVG:** iç-içə affine transformlar, SVG elliptik qövsləri və nonzero/evenodd dəliklər indi dəstəklənir. Lakin mətn, maska, filtr və gradient mənbə faylı kimi hələ qəbul edilmir, ona görə mürəkkəb SVG meyarına **bal əlavə edilməyib**.
 
-Mənim prioritetim: ilk istifadəçi sınağı və layihə palitrası. Birincisi axının öyrənilməsini, ikincisi məhsulun öz oyununun görünüşünə uyğunlaşmasını ölçür. Yeni şablon artırmaq bu boşluqları bağlamır.
+## Qalan iki meyar
+
+1. İlk dəfə açan real istifadəçi öz rəsmini təlimatsız gətirir və ixrac edir. Avtomatik sınaq bu meyar sayılmır.
+2. Mürəkkəb SVG uyğunluğu: maskalar/kliplər, mətn, gradient və digər effektlər. Yarımçıq şəkildə onları itirməkdənsə, tətbiq hazırda dəstəklənməyən elementləri aydın rədd edir.
+
+İlk istifadəçi tapşırığı ayrıca paketdədir. Köhnə 20 meyarı və bal çəkisini dəyişmədən nəticəni müqayisə et.
 
 ## Təkrarlamaq
 
 - SPRITEFORGE_BROWSER_PATH=/path/to/chromium node scripts/check-style-svg-import.js
 - SPRITEFORGE_BROWSER_PATH=/path/to/chromium node scripts/check-style-family-browser.js
+- SPRITEFORGE_BROWSER_PATH=/path/to/chromium node scripts/check-style-family-palette-browser.js
 - node scripts/render-style-family-proof.js
 - node scripts/build-style-family-godot-proof.js

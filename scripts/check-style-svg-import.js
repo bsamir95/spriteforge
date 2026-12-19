@@ -17,6 +17,60 @@ try{
     if(r.url().endsWith('/api/call')&&r.request().method()==='POST')calls.push(r.request().postDataJSON().tool)
   })
   await page.goto(server.url)
+  const affine=await readFile(new URL('../tests/fixtures/style-svg/affine-arcs.svg',import.meta.url),'utf8')
+  const shapes=await page.evaluate(async source=>{
+    const {importStyleSVG}=await import('/style-svg-import.js')
+    const from=(body,attrs='')=>importStyleSVG('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" '+attrs+'>'+body+'</svg>')
+    const outline=(d)=>{
+      const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+      const path=document.createElementNS(svg.namespaceURI,'path')
+      path.setAttribute('d',d)
+      svg.style.position='absolute'
+      svg.style.top='-2000px'
+      svg.append(path)
+      document.body.append(svg)
+      const box=path.getBBox()
+      const hole=path.isPointInFill(new DOMPoint(54,44))
+      const ring=path.isPointInFill(new DOMPoint(48,44))
+      svg.remove()
+      return {box:[box.x,box.y,box.width,box.height],hole,ring}
+    }
+    const converted=importStyleSVG(source)
+    const [circle,rotate]=converted.layers[0].paths
+    const [donut]=converted.layers[1].paths
+    const root=from('<g transform="translate(9,14)"><g transform="scale(2)"><path d="M 5 4 L 8 4 L 8 9 Z"/></g></g>','transform="translate(2 1)"')
+    const compressed=from('<path d="M0 0 a10 10 0 0110 10 s2 2 4 0"/>').layers[0].paths[0].d
+    const degenerate=from('<path d="M3 4 A0 8 0 0 1 10 11 A8 8 0 0 0 10 11"/>').layers[0].paths[0].d
+    const skew=from('<path d="M 0 0 L 0 16 L 16 16 Z" transform="skewX(45)"/>').layers[0].paths[0].d
+    const evenodd=from('<path fill-rule="evenodd" d="M4 4 H60 V60 H4 Z M20 20 H44 V44 H20 Z"/>').layers[0].paths[0]
+    const errors=[]
+    for(const bad of [
+      '<path d="M 0 0 L 30 20" transform="translate(2) url(https://example.com/a)"/>',
+      '<path d="M 0 0 L 30 20" transform="matrix(1 0 0 0 0 0)"/>',
+      '<path d="M 0 0 A 10 10 0 2 1 10 10"/>',
+      '<path d="M 0 0 L 30 20" fill="url(https://example.com/a)"/>',
+      '<path d="M 0 0 L 30 20" fill-rule="inherit"/>',
+      '<path d="M 0 0 L 30 20" filter="url(#soft)"/>',
+      '<path d="M 0 0 L 30 20" mask="url(#a)"/>',
+      '<text x="5" y="5">no text</text>',
+      '<defs><linearGradient id="x"/></defs><path d="M 0 0 L 30 20"/>',
+      '<script href="https://example.com/a"></script><path d="M 0 0 L 30 20"/>',
+    ]) {
+      try{from(bad)}catch(error){errors.push(error.message)}
+    }
+    return {converted,circle:outline(circle.d),rotate:outline(rotate.d),donut:outline(donut.d),
+      root:outline(root.layers[0].paths[0].d),compressed,degenerate,skew,errors,evenodd}
+  },affine)
+  assert.deepEqual(shapes.circle.box,[4,3,40,40])
+  assert.deepEqual(shapes.rotate.box,[37,18,9,10])
+  assert.deepEqual(shapes.root.box,[21,23,6,10])
+  assert.equal(shapes.donut.hole,false)
+  assert.equal(shapes.donut.ring,true)
+  assert.match(shapes.compressed,/C 10 10 12 12 14 10$/)
+  assert.equal(shapes.degenerate,'M 3 4 L 10 11')
+  assert.equal(shapes.skew,'M 0 0 L 16 16 L 32 16 Z')
+  assert.equal(shapes.errors.length,10)
+  assert.equal(shapes.evenodd.fillRule,'evenodd')
   const button=(name)=>page.getByRole('button',{name,exact:true})
   const launch=async()=>{
     await button("New asset").click()
@@ -43,7 +97,17 @@ try{
   assert.deepEqual(meta.pivot.px,[40,56])
   assert.equal(meta.styles.length,5)
   assert.match(Buffer.from(zip['svg/cartoon.svg']).toString(),/<title>Worktop and brass details<\/title>/)
+  // Upload transformed/arced geometry through the same product importer, not just
+  // the isolated parser, and prove all style previews complete.
+  await page.keyboard.press('Escape')
+  await page.locator('dialog[open]').waitFor({state:'hidden'})
+  await launch()
+  await chooser.setInputFiles({name:'affine-arcs.svg',mimeType:'image/svg+xml',buffer:Buffer.from(affine)})
+  await button('Import linked styles').click()
+  await page.getByRole('heading',{name:'Style Family',exact:true}).waitFor()
+  assert.equal(calls.filter(n=>n==='style_family.create').length,2)
+  await page.waitForFunction(()=>[...document.querySelectorAll('#family-previews img')].filter(img=>img.complete&&img.naturalWidth).length===5)
   assert.deepEqual(offsite,[])
   assert.deepEqual(errors,[])
-  console.log('Chromium: local SVG from a blank entry, retained groups and aspect, 5 variants in one ZIP, unsupported image refused without writes or network.')
+  console.log('Chromium: local SVG from a blank entry, retained groups and aspect, 5 variants in one ZIP, affine transforms, endpoint arcs, nonzero holes, and unsupported features refused without writes or network.')
 }finally{await browser?.close();await server.stop()}

@@ -63,6 +63,52 @@ function reshape(d, moves) {
   }).join(' ')
 }
 
+function topologyInfo(d, selectedNode) {
+  const { commands } = pathNodes(d)
+  const index = commands.findIndex(c => c.points.at(-1)?.id === selectedNode)
+  if (index < 1 || commands[index].cmd === 'M') return {}
+  let from = index - 1, to = index + 1
+  while (from >= 0 && commands[from].cmd !== 'M') from--
+  while (to < commands.length && !['M','Z'].includes(commands[to].cmd)) to++
+  if (from < 0 || !commands[index-1].points.length) return {}
+  const closed = commands[to]?.cmd === 'Z'
+  return { commands, index, remove: to - from - 1 > (closed ? 2 : 1) }
+}
+function topologyEdit(d, selectedNode, insert) {
+  const {commands,index,remove} = topologyInfo(d, selectedNode)
+  if (!commands || (!insert && !remove)) return
+  let nextNode = commands[index-1].points.at(-1).id
+  if (!insert) commands.splice(index,1)
+  else {
+    const {cmd,points} = commands[index]
+    const start = commands[index-1].points.at(-1)
+    const mean = (a,b) => ({x:(a.x+b.x)/2, y:(a.y+b.y)/2})
+    const trunk = [start,...points], left = [], right = []
+    while (trunk.length > 1) {
+      left.push(trunk[0])
+      right.unshift(trunk.at(-1))
+      const level = trunk.slice(1).map((b,i) => mean(trunk[i],b))
+      trunk.splice(0,trunk.length,...level)
+    }
+    left.push(trunk[0])
+    commands.splice(index,1,{cmd,points:left.slice(1)},{cmd,points:right})
+    nextNode = String(commands.slice(0,index+1).reduce((n,c)=>n+c.points.length,0)-1)
+  }
+  let x = 0, y = 0, start = [0,0]
+  const path = commands.map(({cmd,points}) => {
+    if (cmd === 'Z') { [x,y] = start; return 'Z' }
+    const coords = points.map(p => [Number(number(p.x)),Number(number(p.y))])
+    const [nx,ny] = coords.at(-1)
+    const op = cmd === 'H' && ny === y ? 'H' : cmd === 'V' && nx === x ? 'V' : ['H','V'].includes(cmd) ? 'L' : cmd
+    ;[x,y] = [nx,ny]
+    if (cmd === 'M') start = [x,y]
+    const args = op === 'H' ? [nx] : op === 'V' ? [ny] : coords.flat()
+    return op + ' ' + args.map(number).join(' ')
+  }).join(' ')
+  if (path.length > 2048 || (path.match(pathParts) ?? []).length > 525) throw Error(t('The path is too complex to insert another anchor.'))
+  return { path, nextNode }
+}
+
 export async function openStyleFamily({ asset, api, dialog, toast, refresh, download }) {
   const assetId = typeof asset === 'string' ? asset : asset?.id
   if (!assetId) return
@@ -82,7 +128,7 @@ export async function openStyleFamily({ asset, api, dialog, toast, refresh, down
     '<label class="control">' + label('Vertical offset') + '<input id="family-y" type="number" step="1" value="0"></label>' +
     '<label class="control">' + label('Endpoint X offset') + '<input id="family-jx" type="number" step="1" value="0"></label>' +
     '<label class="control">' + label('Endpoint Y offset') + '<input id="family-jy" type="number" step="1" value="0"></label>' +
-    btn('apply', 'Apply shape edit') + btn('reset', 'Discard shape changes') + '</div></section>' +
+    btn('insertAnchor', 'Insert midpoint anchor') + btn('removeAnchor', 'Remove selected anchor') + btn('apply', 'Apply shape edit') + btn('reset', 'Discard shape changes') + '</div></section>' +
     '<section><h3>' + label('Style previews') + '</h3><div id="family-previews" class="family-previews"></div>' +
     '<div class="row family-buttons">' + btn('activate','Set active style') + btn('upgrade','Upgrade style rendering') + (download ? btn('png','Download PNG') + btn('svg','Download SVG') + btn('pack','Download all styles') : '') +
     '</div></section></div><p id="family-status" role="status"></p>',
@@ -95,11 +141,13 @@ export async function openStyleFamily({ asset, api, dialog, toast, refresh, down
   let svg, handles, selectedNode, drawnShape, dragFrame, pendingDrag
   const plotted = new Map()
   const moves = new Map()
+  let topology
   const shapes = () => model.layers.flatMap(layer => layer.paths.map(path => ({ ...path, layer: layer.name })))
   const shape = () => shapes().find(path => path.id === picked)
   const xy = () => [Number($('#family-x').value), Number($('#family-y').value)]
   const jxy = () => [Number($('#family-jx').value), Number($('#family-jy').value)]
-  const geometry = () => translate(reshape(shape().d, moves), ...xy())
+  const draftPath = () => topology ?? shape()?.d
+  const geometry = () => translate(reshape(draftPath(), moves), ...xy())
   const show = (selector, value) => { if (ready()) $(selector).textContent = value }
   function offsets(dx, dy) {
     $('#family-x').value = number(dx)
@@ -112,13 +160,16 @@ export async function openStyleFamily({ asset, api, dialog, toast, refresh, down
     offsets(0, 0)
   }
   function pending() {
-    return !!shape() && (xy().some(Boolean) || moves.size > 0 || $('#family-role').value !== shape().role)
+    return !!shape() && (topology !== undefined || xy().some(Boolean) || moves.size > 0 || $('#family-role').value !== shape().role)
   }
   function controls() {
     const [x, y] = xy(), [jx, jy] = jxy()
     for (const el of form.querySelectorAll('button[data-family],select,input')) el.disabled = busy
     $('[data-family=apply]').disabled = busy || !shape() || ![x,y,jx,jy].every(Number.isFinite) || !pending()
     for (const id of ['family-jx','family-jy']) $('#' + id).disabled = busy || selectedNode === undefined
+    const segment = shape() && topologyInfo(draftPath(), selectedNode)
+    $('[data-family=insertAnchor]').disabled = busy || !segment?.commands
+    $('[data-family=removeAnchor]').disabled = busy || !segment?.remove
     $('[data-family=upgrade]').hidden = !(model.rendererRevision < model.latestRendererRevision)
     $('[data-family=activate]').disabled = busy || pending() || activeStyle === model.activeStyle
     $('[data-family=upgrade]').disabled = busy || pending()
@@ -139,7 +190,7 @@ export async function openStyleFamily({ asset, api, dialog, toast, refresh, down
     transform()
   }
   function chooseNodes() {
-    const options = shape() ? pathNodes(shape().d).nodes : []
+    const options = shape() ? pathNodes(draftPath()).nodes : []
     const choose = $('#family-node')
     choose.replaceChildren(new Option(t('Whole shape'), ''), ...options.map((node, i) =>
       new Option(t(node.control ? 'Curve handle {number} ({command})' : 'Endpoint {number} ({command})',
@@ -212,6 +263,7 @@ export async function openStyleFamily({ asset, api, dialog, toast, refresh, down
     return true
   }
   function buildEditor() {
+    topology = undefined
     const items = shapes()
     if (!items.some(a => a.id === picked)) picked = items[0]?.id
     $('#family-path').replaceChildren(...items.map(a => new Option(a.layer + ' · ' + (a.role || a.id), a.id)))
@@ -230,6 +282,7 @@ export async function openStyleFamily({ asset, api, dialog, toast, refresh, down
       const tone = tones[(i + j) % tones.length]
       const isStroke = ['ink','detail'].includes(entry.role)
       path.setAttribute('fill', isStroke ? 'none' : tone)
+      if (entry.fillRule === 'evenodd') path.setAttribute('fill-rule', 'evenodd')
       if (isStroke) { path.classList.add('family-stroke-shape'); path.style.setProperty('--shape-ink',tone) }
       path.dataset.shape = entry.id
       plotted.set(entry.id, { element: path, d: entry.d })
@@ -347,19 +400,27 @@ export async function openStyleFamily({ asset, api, dialog, toast, refresh, down
     const cmd = button?.dataset.family
     if (busy || (!cmd && !button?.dataset.style)) return
     if (button.dataset.style) { activeStyle = button.dataset.style; markStyles(); return }
-    if (cmd === 'reset') { $('#family-role').value = shape()?.role || 'base'; reset(); show('#family-status', ''); return }
+    if (cmd === 'reset') { topology = undefined; chooseNodes(); $('#family-role').value = shape()?.role || 'base'; reset(); show('#family-status', ''); return }
     show('#err', '')
     show('#family-status', '')
     busy = true
     controls()
     try {
-      if (cmd === 'apply') {
+      if (cmd === 'insertAnchor' || cmd === 'removeAnchor') {
+        const next = topologyEdit(geometry(), selectedNode, cmd === 'insertAnchor')
+        if (!next) return
+        topology = next.path
+        chooseNodes()
+        reset()
+        selectNode(next.nextNode)
+        show('#family-status', t('Anchor changes staged. Apply to update every style.'))
+      } else if (cmd === 'apply') {
         const current = shape()
         const role = $('#family-role').value
         if (!current) return
         const d = geometry()
         await api('style_family.edit', { assetId, expectedVersion: familyVersion, pathId: current.id,
-          ...((xy().some(Boolean) || moves.size) ? { d } : {}),
+          ...((topology !== undefined || xy().some(Boolean) || moves.size) ? { d } : {}),
           ...(role !== current.role ? { role } : {}),
         }, true)
         await reload()
