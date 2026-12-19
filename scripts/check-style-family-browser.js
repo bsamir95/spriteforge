@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
+import { unzipSync } from 'fflate'
 import { chromium } from 'playwright'
 import { testServer } from './test-server.js'
 const server = await testServer()
@@ -16,7 +17,7 @@ try {
     return r.result
   }
   const {assetId} = await api('style_family.create', {name:'Linked browser workshop', width:64,height:64,layers:[
-    {name:'Roof',paths:[{id:'roof',role:'accent',d:'M12 24 L32 10 L52 24 Z'}]},
+    {name:'Roof',paths:[{id:'roof',role:'accent',d:'M12 24 Q20 7 30 10 C36 6 48 10 52 24 H45 V27 Z'}]},
     {name:'Facade',paths:[{id:'wall',role:'base',d:'M16 25 L48 25 L48 47 L16 47 Z'}]}]})
   await page.goto(server.url+'/?asset='+assetId)
   await page.getByRole('button',{name:'Properties',exact:true}).click()
@@ -29,7 +30,7 @@ try {
   const before=await getViews()
   await d.locator('#family-editor path[data-shape=wall]').click({position:{x:30,y:30}})
   assert.equal(await d.getByLabel('Layer and shape',{exact:true}).inputValue(),'wall')
-  const circ = d.locator('#family-editor circle')
+  const circ = d.locator('#family-editor [data-joint="3"]')
   await circ.evaluate(el=>el.scrollIntoView({block:'center'}))
   const box=await circ.boundingBox()
   await page.mouse.move(box.x+box.width/2,box.y+box.height/2)
@@ -46,17 +47,45 @@ try {
   assert.equal(family.layers[1].paths[0].id,'wall')
   assert.equal(family.layers[1].paths[0].role,'glass')
   assert.match(family.layers[1].paths[0].d,/^M 16 25 L 48 25 L 48 47 L(?! 16 47)/)
+  await d.getByLabel('Layer and shape',{exact:true}).selectOption('roof')
+  const node = d.getByLabel('Path node',{exact:true})
+  assert.equal(await d.locator('#family-editor [data-control="true"]').count(), 3)
+  await node.selectOption('1') // Q control
+  await d.getByLabel('Endpoint X offset',{exact:true}).fill('2')
+  await node.selectOption('4') // C second control
+  await d.locator('#family-editor svg').focus()
+  await page.keyboard.press('ArrowDown')
+  const uncommitted = await api('style_family.inspect',{assetId})
+  assert.equal(uncommitted.layers[0].paths[0].d,'M12 24 Q20 7 30 10 C36 6 48 10 52 24 H45 V27 Z')
+  await d.getByLabel('Layer and shape',{exact:true}).selectOption('wall')
+  assert.equal(await d.getByLabel('Layer and shape',{exact:true}).inputValue(),'roof')
+  assert.ok(await btn('Download all styles').isDisabled())
+  await d.getByText('Apply or discard the current shape changes first.',{exact:true}).waitFor()
+  await node.selectOption('6') // H endpoint, moving Y converts it to L without moving following V endpoint
+  await d.getByLabel('Endpoint Y offset',{exact:true}).fill('2')
+  await btn('Apply shape edit').click()
+  await d.getByText('Shape updated in every style.',{exact:true}).waitFor()
+  const reshaped = await api('style_family.inspect',{assetId})
+  assert.equal(reshaped.layers[0].paths[0].id,'roof')
+  assert.equal(reshaped.layers[0].paths[0].d,'M 12 24 Q 22 7 30 10 C 36 6 48 11 52 24 L 45 26 V 27 Z')
   await btn('Neon').click()
   await btn('Set active style').click()
   await d.getByText('Active style updated.',{exact:true}).waitFor()
   assert.equal((await api('style_family.inspect',{assetId})).activeStyle,'neon')
   const [image]=await Promise.all([page.waitForEvent('download'),btn('Download SVG').click()])
   assert.match(String(await readFile(await image.path())),/<svg/)
+  const [all]=await Promise.all([page.waitForEvent('download'),btn('Download all styles').click()])
+  const packed=unzipSync(await readFile(await all.path()))
+  const names=Object.keys(packed)
+  assert.equal(names.filter(n=>n.endsWith('.png')).length,5)
+  assert.equal(names.filter(n=>n.endsWith('.svg')).length,5)
+  await d.getByLabel('Layer and shape',{exact:true}).selectOption('wall')
+  await node.selectOption('0')
   await api('style_family.edit', { assetId, pathId:'wall', role:'shade' })
   await d.getByLabel('Endpoint Y offset',{exact:true}).fill('2')
   await btn('Apply shape edit').click()
   await d.getByText('This family changed in another editor. Review the current shapes and try again.', { exact:true }).waitFor()
   assert.equal((await api('style_family.inspect',{assetId})).layers[1].paths[0].role,'shade')
   assert.deepEqual(errors,[])
-  console.log('Style Family Chromium: layer select, endpoint deformation, role, five previews, activation, SVG export and stale-edit protection.')
+  console.log('Style Family Chromium: layer select, endpoint and Q/C controls, staged edits, role, five previews, activation, SVG and pack exports, stale-edit protection.')
 } finally { await browser?.close(); await server.stop() }

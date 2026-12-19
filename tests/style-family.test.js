@@ -49,7 +49,7 @@ test('adoption preserves source, linked draw state is protected, and editable fi
   const vector=e2.call('style_family.export',{projectId:copy.result.id,assetId,style:'wash',format:'svg'})
   const svg=Buffer.from(vector.result.data,'base64').toString()
   assert.match(svg,/<g><title>Roof and walls<\/title>/)
-  assert.match(svg,/<linearGradient/)
+  assert.match(svg,/<radialGradient/)
   assert.doesNotMatch(svg,/<image/)
   const originalAsset=e2.call('render.preview',{projectId:copy.result.id,assetId:source})
   assert.equal(originalAsset.result.data,before)

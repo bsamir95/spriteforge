@@ -2,6 +2,7 @@ import { register, z, label, id, asset, int, unit, result, update } from './regi
 import { findAsset, editable } from './store.js'
 import { bitmap, blit, check, bounds, png } from './raster.js'
 import { documentSVG, svgRaster } from './illustration.js'
+import { zip, jsonFile } from './pack.js'
 import { familyStyles, styleId, familyLayers, familyPath, validFamilyPath, roleNames } from './style-family-schema.js'
 
 const theme = {
@@ -11,30 +12,50 @@ const theme = {
   ink:     ['#d3c8aa', '#f2e8cb', '#8c847c', '#aaa48c', '#717878', '#26282e', '#3e4042', '#969482', '#c3bea1', '#6e7066', '#bab5aa', '#e8dec6', '#7b7a74'],
   neon:    ['#34285d', '#524296', '#1e1a42', '#29487d', '#14596c', '#73f6ec', '#f397e7', '#216655', '#3f736b', '#16464b', '#3f345d', '#55517b', '#281f43'],
 }
+const latestRevision = 2
+const pigment = ['#b65038','#f3ca75','#88385c','#3c8e80','#3d7698','#543e59','#784d65',
+  '#398771','#98b453','#526068','#828399','#d9c7b4','#5d627f']
 const edge = { flat: 0, cartoon: 1.1, wash: .45, ink: 1.05, neon: 1.3 }
 const escape = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 const covered = (r) => r !== 'ink' && r !== 'detail'
 
+// Scaled analytic texture is reproducible, vector-only, and clipped by SVG shape.
+function washDefs(palette, scale) {
+  const gradients = roleNames.filter(covered).map(r =>
+    `<radialGradient id="wash-${r}" cx=".16" cy=".12" r=".93" fx=".02" fy=".02"><stop offset="0" stop-color="#fff2ce" stop-opacity=".55"/><stop offset=".38" stop-color="${palette[r]}" stop-opacity=".72"/><stop offset=".72" stop-color="${palette[r]}" stop-opacity=".94"/><stop offset="1" stop-color="${palette[r]}" stop-opacity=".86"/></radialGradient>`,
+  ).join('')
+  const specks = [[1,4,.55,.32],[3,8,.69,.40],[3.3,2,.32,.41],[5,5,.75,.35],[6.5,8,.64,.42],[7,2,.47,.29],[9,6,.55,.33],[8.4,9.3,.31,.35]].map(([x,y,rx,ry], i) =>
+    `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${i%2 ? '#fff5e0' : '#493647'}" opacity="${i%2 ? .30 : .26}"/>`,
+  ).join('')
+  return `<defs>${gradients}<pattern id="wash-grain" patternUnits="userSpaceOnUse" width="${10*scale}" height="${10*scale}" viewBox="0 0 10 10">${specks}<path d="M-2 8 Q3 7 6 11 M5 -1 Q7 2 11 2" fill="none" stroke="#ffead6" stroke-width=".5" stroke-opacity=".38"/></pattern></defs>`
+}
+
 function paint(a, style) {
-  const palette = Object.fromEntries(roleNames.map((r, i) => [r, theme[style][i]]))
+  const textured = style === 'wash' && a.styleFamily.revision >= 2
+  const palette = Object.fromEntries(roleNames.map((r, i) => [r, (textured ? pigment : theme[style])[i]]))
   const scale = Math.min(a.width,a.height) / 64
   const canvas = (s) => documentSVG(a.width, a.height, s, `0 0 ${a.width} ${a.height}`)
-  const defs = style !== 'wash' ? '' : `<defs>${roleNames.filter(covered).map((r) =>
+  const defs = style !== 'wash' ? '' : textured ? washDefs(palette, scale) : `<defs>${roleNames.filter(covered).map((r) =>
     `<linearGradient id="wash-${r}" x2="0.7" y2="1"><stop offset="0" stop-color="${palette.light}" stop-opacity=".86"/><stop offset=".39" stop-color="${palette[r]}"/><stop offset="1" stop-color="${palette[r]}" stop-opacity=".88"/></linearGradient>`,
   ).join('')}</defs>`
   const layers = a.styleFamily.layers.map((layer) => {
-    const paths = layer.paths.map(({id,d,role}) => {
+    const paths = layer.paths.map(({d,role}) => {
       const fill = covered(role) ? palette[role] : 'none'
       const width = covered(role) ? edge[style] : role === 'ink' ? 1.12 : .62
       const stroke = covered(role) ? style === 'neon' && role === 'accent' ? palette.detail : palette.ink : palette[role]
       const fillValue = style === 'wash' && covered(role) ? `url(#wash-${role})` : fill
       const opacity = style === 'flat' && role === 'detail' ? .46 : style === 'wash' && role === 'detail' ? .50 : 1
       return {
-        id, d, fill: fillValue, stroke: width ? stroke : 'none', width: width * scale, opacity,
+        d, role, fill: fillValue, stroke: width ? stroke : 'none', width: width * scale, opacity,
       }
     })
     const body = paths.map((p) => {
       const glow = style === 'neon' && p.width > 0 ? `<path d="${p.d}" fill="none" stroke="${p.stroke}" stroke-width="${p.width+2.3*scale}" stroke-opacity=".18"/>` : ''
+      if (textured && covered(p.role)) return [
+        `<path d="${p.d}" fill="${p.fill}" stroke="${palette[p.role]}" stroke-width="${1.3*scale}" stroke-opacity=".27"/>`,
+        `<path d="${p.d}" fill="url(#wash-grain)" stroke="none"/>`,
+        `<path d="${p.d}" fill="none" stroke="${palette.ink}" stroke-width="${.47*scale}" stroke-opacity=".42"/>`,
+      ].join('')
       return glow + `<path d="${p.d}" fill="${p.fill}" stroke="${p.stroke}" stroke-width="${p.width}" opacity="${p.opacity}" stroke-linejoin="round" stroke-linecap="round"/>`
     }).join('')
     const svg = canvas(defs + body)
@@ -55,7 +76,7 @@ function materialize({store}, a, style, rendered, previous) {
     return l
   })
 }
-const inspect = (a) => ({assetId:a.id,width:a.width,height:a.height,pivot:a.pivot,activeStyle:a.styleFamily.activeStyle,styles:familyStyles,roles:roleNames,layers:a.styleFamily.layers})
+const inspect = (a) => ({assetId:a.id,width:a.width,height:a.height,pivot:a.pivot,activeStyle:a.styleFamily.activeStyle,rendererRevision:a.styleFamily.revision,latestRendererRevision:latestRevision,styles:familyStyles,roles:roleNames,layers:a.styleFamily.layers})
 function family(p,id) {
   const a=findAsset(p,id)
   check(a.styleFamily,'This asset has no linked styles')
@@ -63,7 +84,7 @@ function family(p,id) {
 }
 const point=z.tuple([unit,unit])
 function create(c,o,{source}={}) {
-  const styleFamily={revision:1,activeStyle:o.style,layers:o.layers}
+  const styleFamily={revision:latestRevision,activeStyle:o.style,layers:o.layers}
   const rendered=paint({...o,styleFamily},o.style)
   const a=c.store.add(c.p,o.name,o.category??'Items',rendered.layers,{
     styleFamily, pivot:o.pivot, anchor:o.anchor??o.pivot, source:'Linked vector styles',
@@ -147,3 +168,36 @@ register('style_family.preview','Render one linked style without writing project
 register('style_family.export','Export a linked style as transparent PNG or layered vector SVG without changing the active style.',{
   ...asset,style:styleId.optional(),format:z.enum(['png','svg']).default('png'),
 },{assetId:'workshop',style:'flat',format:'svg'},({p},o)=>output(p,o),'read')
+
+register('style_family.upgrade','Upgrade one linked family to the latest style rendering in an undoable edit.',asset,
+  {assetId:'workshop'},(c,o)=>{
+    const a=family(c.p,o.assetId)
+    editable(a)
+    check(a.styleFamily.revision<latestRevision,'This family already uses the latest renderer')
+    a.styleFamily.revision=latestRevision
+    const style=a.styleFamily.activeStyle
+    materialize(c,a,style,paint(a,style),a.layers)
+    return {...update(a),...inspect(a)}
+  })
+
+register('style_family.pack','Download all five linked styles as PNG and SVG, with common canvas and pivot metadata.',asset,
+  {assetId:'workshop'},({p},o)=>{
+    const a=family(p,o.assetId), files={}
+    const styles=familyStyles.map(({id,label})=>{
+      const render=paint(a,id)
+      const pngPath=`png/${id}.png`, svgPath=`svg/${id}.svg`
+      files[pngPath]=png(render.image)
+      files[svgPath]=Buffer.from(render.svg)
+      return {id,label,png:pngPath,svg:svgPath,bounds:bounds(render.image)}
+    })
+    const metadata={
+      schema:'spriteforge.style-family-pack.v1',name:a.name,assetId:a.id,
+      rendererRevision:a.styleFamily.revision,canvas:{width:a.width,height:a.height},
+      pivot:{normalized:a.pivot,px:[a.pivot[0]*a.width,a.pivot[1]*a.height]},
+      anchor:{normalized:a.anchor,px:[a.anchor[0]*a.width,a.anchor[1]*a.height]},
+      styles,
+    }
+    files['asset.json']=jsonFile(metadata)
+    const data=zip(files,{mtime:new Date(2000,0,1,0,0,0)})
+    return {data:data.toString('base64'),fileName:`${a.id}-linked-styles.zip`,mimeType:'application/zip',metadata}
+  },'read')

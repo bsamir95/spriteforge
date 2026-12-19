@@ -9,3 +9,9 @@
 .family-previews button[aria-pressed='true'] { border-color: #ffe177; }
 .family-previews img { width: 100%; aspect-ratio: 1; object-fit: contain; image-rendering: pixelated; }
 #family-editor circle { cursor: crosshair; fill: #fff0a1; stroke: #282130; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.family-nodes [data-joint] { cursor: crosshair; fill: #fff0a1; stroke: #282130; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.family-nodes [data-control='true'] { fill: #a2f5ff; }
+.family-nodes [data-selected='true'] { fill: #ff905f; stroke: #fff; }
+
+#family-editor .family-stroke-shape:not([data-picked='true']) { stroke: var(--shape-ink); }
+.family-nodes line { stroke: #a2f5ff; stroke-width: 1; stroke-opacity: .68; stroke-dasharray: 3 2; vector-effect: non-scaling-stroke; pointer-events: none; }

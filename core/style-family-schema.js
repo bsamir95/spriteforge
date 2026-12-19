@@ -41,7 +41,7 @@ export const familyLayers = z.array(z.strictObject({
   const ids = layers.flatMap(({ paths }) => paths.map(({ id }) => id))
   return ids.length <= 96 && ids.length === new Set(ids).size
 }, 'Use 1–96 unique shape IDs per family')
-export const styleFamily = z.strictObject({ revision: z.literal(1), activeStyle: styleId, layers: familyLayers })
+export const styleFamily = z.strictObject({ revision: z.union([z.literal(1),z.literal(2)]), activeStyle: styleId, layers: familyLayers })
 export function validateFamilyState(a) {
   if (!a.styleFamily) return
   const family = styleFamily.parse(a.styleFamily)

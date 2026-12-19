@@ -1,5 +1,16 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Apply or discard the current shape changes first.": ["Əvvəlcə bu forma dəyişikliklərini tətbiq et və ya ləğv et.", "Сначала примените или отмените изменения текущей формы."],
+  "Discard shape changes": ["Forma dəyişikliklərini ləğv et", "Отменить изменения формы"],
+  "Style rendering upgraded.": ["Üslub renderi yeniləndi.", "Рендер стилей обновлён."],
+  "Path node": ["Vektor düyünü", "Узел контура"],
+  "Whole shape": ["Bütöv forma", "Вся форма"],
+  "Curve handle {number} ({command})": ["Əyri tutacağı {number} ({command})", "Ручка кривой {number} ({command})"],
+  "Endpoint {number} ({command})": ["Düyün {number} ({command})", "Конечная точка {number} ({command})"],
+  "Select or drag any endpoint or curve handle. Arrow keys move the selected node; click the shape to move it as a whole.": ["Düyünü və ya əyri tutacağını seçib sürüşdürün. Oxlar seçilən nöqtəni, formaya klik isə bütöv formanı hərəkət etdirməyə imkan verir.", "Выберите или перетащите точку или ручку кривой. Стрелки двигают точку; нажмите на саму форму, чтобы переместить её целиком."],
+  "Download all styles": ["Bütün üslubları endir", "Скачать все стили"],
+  "Upgrade style rendering": ["Üslub renderini yenilə", "Обновить рендер стилей"],
+
   "Style Family": ["Bağlı üslublar", "Связанные стили"],
   "Linked vector styles": ["Bağlı vektor üslubları", "Связанные векторные стили"],
   "Link styles from this drawing": ["Bu rəsmdən bağlı üslublar yarat", "Связать стили из рисунка"],

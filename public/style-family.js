@@ -14,24 +14,53 @@ function translate(d, dx, dy) {
   }).join(' ')
 }
 
-function endpoint(d) {
+function pathNodes(d) {
   const tokens = d.match(pathParts) ?? []
   const lengths = { M:2, L:2, H:1, V:1, Q:4, C:6, Z:0 }
-  let end
+  const commands = [], nodes = []
+  let x = 0, y = 0, start = [0,0]
   for (let i = 0; i < tokens.length;) {
     const cmd = tokens[i++], count = lengths[cmd]
     if (count === undefined) break
-    if (count > 1) end = i + count - 2
-    i += count
+    const args = tokens.slice(i, i += count).map(Number), points = []
+    const add = (px, py, control = false) => {
+      const node = { id: String(nodes.length), x: px, y: py, control, cmd }
+      nodes.push(node)
+      points.push(node)
+    }
+    if (cmd === 'Z') [x,y] = start
+    else {
+      if (cmd === 'H') x = args[0]
+      else if (cmd === 'V') y = args[0]
+      else {
+        for (let a = 0; a < count - 2; a += 2) add(args[a], args[a+1], true)
+        ;[x,y] = args.slice(-2)
+      }
+      add(x,y)
+      if (cmd === 'M') start = [x,y]
+    }
+    commands.push({ cmd, points })
   }
-  return end === undefined ? null : { tokens, end, x: Number(tokens[end]), y: Number(tokens[end+1]) }
+  return { commands, nodes }
 }
-function reshape(d, dx, dy) {
-  const joint = endpoint(d)
-  if (!joint || (!dx && !dy)) return d
-  joint.tokens[joint.end] = number(joint.x + dx)
-  joint.tokens[joint.end+1] = number(joint.y + dy)
-  return joint.tokens.join(' ')
+function reshape(d, moves) {
+  if (!moves.size) return d
+  let x = 0, y = 0, start = [0,0]
+  return pathNodes(d).commands.map(({ cmd, points }) => {
+    if (cmd === 'Z') { [x,y] = start; return 'Z' }
+    const coords = points.map(p => {
+      const [dx,dy] = moves.get(p.id) ?? [0,0]
+      return [Number(number(p.x + dx)), Number(number(p.y + dy))]
+    })
+    const [nx,ny] = coords.at(-1)
+    let result
+    if (cmd === 'H' && ny === y) result = 'H ' + number(nx)
+    else if (cmd === 'V' && nx === x) result = 'V ' + number(ny)
+    else result = (cmd === 'H' || cmd === 'V' ? 'L' : cmd) + ' ' + coords.flat().map(number).join(' ')
+    ;[x,y] = [nx,ny]
+    if (cmd === 'M') start = [x,y]
+    return result
+  }).join(' ')
 }
 
 export async function openStyleFamily({ asset, api, dialog, toast, refresh, download }) {
@@ -47,14 +76,15 @@ export async function openStyleFamily({ asset, api, dialog, toast, refresh, down
     '<label class="control">' + label('Layer and shape') + '<select id="family-path" aria-label="' + label('Layer and shape') + '"></select></label>' +
     '<label class="control">' + label('Color role') + '<select id="family-role" aria-label="' + label('Color role') + '">' +
       (initial.roles ?? roles).map(role => '<option value="' + role + '">' + label(role[0].toUpperCase() + role.slice(1)) + '</option>').join('') + '</select></label>' +
-    '<p class="muted">' + label('Drag a shape or its round endpoint. Use arrow keys or enter pixel offsets.') + '</p>' +
+    '<p class="muted">' + label('Select or drag any endpoint or curve handle. Arrow keys move the selected node; click the shape to move it as a whole.') + '</p>' +
+    '<label class="control">' + label('Path node') + '<select id="family-node" aria-label="' + label('Path node') + '"></select></label>' +
     '<div class="row family-buttons"><label class="control">' + label('Horizontal offset') + '<input id="family-x" type="number" step="1" value="0"></label>' +
     '<label class="control">' + label('Vertical offset') + '<input id="family-y" type="number" step="1" value="0"></label>' +
     '<label class="control">' + label('Endpoint X offset') + '<input id="family-jx" type="number" step="1" value="0"></label>' +
     '<label class="control">' + label('Endpoint Y offset') + '<input id="family-jy" type="number" step="1" value="0"></label>' +
-    btn('apply', 'Apply shape edit') + btn('reset', 'Reset offsets') + '</div></section>' +
+    btn('apply', 'Apply shape edit') + btn('reset', 'Discard shape changes') + '</div></section>' +
     '<section><h3>' + label('Style previews') + '</h3><div id="family-previews" class="family-previews"></div>' +
-    '<div class="row family-buttons">' + btn('activate','Set active style') + (download ? btn('png','Download PNG') + btn('svg','Download SVG') : '') +
+    '<div class="row family-buttons">' + btn('activate','Set active style') + btn('upgrade','Upgrade style rendering') + (download ? btn('png','Download PNG') + btn('svg','Download SVG') + btn('pack','Download all styles') : '') +
     '</div></section></div><p id="family-status" role="status"></p>',
     undefined, undefined, true)
   const form = document.querySelector('#dialog-title').closest('form')
@@ -62,12 +92,13 @@ export async function openStyleFamily({ asset, api, dialog, toast, refresh, down
   const ready = () => form.isConnected
   let familyVersion = initialVersion
   let model = initial, activeStyle = model.activeStyle, picked, drag, busy = false, generation = 0
-  let svg, handle
+  let svg, handles, selectedNode
+  const moves = new Map()
   const shapes = () => model.layers.flatMap(layer => layer.paths.map(path => ({ ...path, layer: layer.name })))
   const shape = () => shapes().find(path => path.id === picked)
   const xy = () => [Number($('#family-x').value), Number($('#family-y').value)]
   const jxy = () => [Number($('#family-jx').value), Number($('#family-jy').value)]
-  const geometry = () => translate(reshape(shape().d, ...jxy()), ...xy())
+  const geometry = () => translate(reshape(shape().d, moves), ...xy())
   const show = (selector, value) => { if (ready()) $(selector).textContent = value }
   function offsets(dx, dy) {
     $('#family-x').value = number(dx)
@@ -75,34 +106,104 @@ export async function openStyleFamily({ asset, api, dialog, toast, refresh, down
     transform()
   }
   function reset() {
-    $('#family-jx').value = $('#family-jy').value = '0'
+    moves.clear()
+    syncNode()
     offsets(0, 0)
+  }
+  function pending() {
+    return !!shape() && (xy().some(Boolean) || moves.size > 0 || $('#family-role').value !== shape().role)
   }
   function controls() {
     const [x, y] = xy(), [jx, jy] = jxy()
     for (const el of form.querySelectorAll('button[data-family],select,input')) el.disabled = busy
-    $('[data-family=apply]').disabled = busy || !shape() || ![x,y,jx,jy].every(Number.isFinite) || (!x && !y && !jx && !jy && $('#family-role').value === shape().role)
-    $('[data-family=activate]').disabled = busy || activeStyle === model.activeStyle
+    $('[data-family=apply]').disabled = busy || !shape() || ![x,y,jx,jy].every(Number.isFinite) || !pending()
+    for (const id of ['family-jx','family-jy']) $('#' + id).disabled = busy || selectedNode === undefined
+    $('[data-family=upgrade]').hidden = !(model.rendererRevision < model.latestRendererRevision)
+    $('[data-family=activate]').disabled = busy || pending() || activeStyle === model.activeStyle
+    $('[data-family=upgrade]').disabled = busy || pending()
+    for (const cmd of ['png','svg','pack']) {
+      const button = $(`[data-family=${cmd}]`)
+      if (button) button.disabled = busy || pending()
+    }
+  }
+  function syncNode() {
+    const [x,y] = moves.get(selectedNode) ?? [0,0]
+    $('#family-node').value = selectedNode ?? ''
+    $('#family-jx').value = x
+    $('#family-jy').value = y
+  }
+  function selectNode(id) {
+    selectedNode = id || undefined
+    syncNode()
+    transform()
+  }
+  function chooseNodes() {
+    const options = shape() ? pathNodes(shape().d).nodes : []
+    const choose = $('#family-node')
+    choose.replaceChildren(new Option(t('Whole shape'), ''), ...options.map((node, i) =>
+      new Option(t(node.control ? 'Curve handle {number} ({command})' : 'Endpoint {number} ({command})',
+        { number: i + 1, command: node.cmd }), node.id)))
+    selectedNode = undefined
+    syncNode()
+  }
+  function moveNode(dx, dy) {
+    if (selectedNode === undefined || ![dx,dy].every(Number.isFinite)) return
+    if (dx || dy) moves.set(selectedNode, [dx,dy])
+    else moves.delete(selectedNode)
+    syncNode()
+    transform()
   }
   function transform() {
-    const [x, y] = xy()
+    const current = shape()
+    const d = current ? geometry() : ''
+    const original = new Map(shapes().map(entry => [entry.id, entry.d]))
     for (const path of svg.querySelectorAll('path')) {
       const selected = path.dataset.shape === picked
       path.dataset.picked = selected ? 'true' : 'false'
-      const own = shapes().find(entry => entry.id === path.dataset.shape)
-      path.setAttribute('d', selected ? geometry() : own.d)
+      path.setAttribute('d', selected ? d : original.get(path.dataset.shape))
     }
-    const joint = shape() && endpoint(geometry())
-    handle.style.display = joint ? '' : 'none'
-    if (joint) {
-      handle.setAttribute('cx', joint.x)
-      handle.setAttribute('cy', joint.y)
+    const parsed = current ? pathNodes(d) : { commands: [], nodes: [] }
+    const lines = []
+    let previous, start
+    for (const {cmd, points} of parsed.commands) {
+      if (cmd === 'Z') { previous = start; continue }
+      if (cmd === 'M') start = points[0]
+      const end = points.at(-1)
+      if ((cmd === 'Q' || cmd === 'C') && previous) {
+        const anchors = cmd === 'Q' ? [[previous,points[0]],[points[0],end]] : [[previous,points[0]],[points[1],end]]
+        for (const [a,b] of anchors) {
+          const line = document.createElementNS(xml, 'line')
+          for (const [key,val] of Object.entries({x1:a.x,y1:a.y,x2:b.x,y2:b.y})) line.setAttribute(key,val)
+          lines.push(line)
+        }
+      }
+      previous = end
     }
+    handles.replaceChildren(...lines, ...parsed.nodes.map(point => {
+      const node = document.createElementNS(xml, point.control ? 'rect' : 'circle')
+      const size = Math.max(1, Math.max(model.width, model.height) / 55)
+      node.dataset.joint = point.id
+      node.dataset.selected = String(point.id === selectedNode)
+      node.dataset.control = String(point.control)
+      if (point.control) {
+        node.setAttribute('x', point.x-size); node.setAttribute('y', point.y-size)
+        node.setAttribute('width', size*2); node.setAttribute('height', size*2)
+      } else {
+        node.setAttribute('cx', point.x); node.setAttribute('cy', point.y); node.setAttribute('r', size)
+      }
+      return node
+    }))
     controls()
   }
   function pick(id) {
-    if (picked !== id) { picked = id; $('#family-role').value = shape()?.role || 'base'; reset() }
+    if (picked !== id && pending()) {
+      $('#family-path').value = picked
+      show('#family-status', t('Apply or discard the current shape changes first.'))
+      return false
+    }
+    if (picked !== id) { picked = id; $('#family-role').value = shape()?.role || 'base'; chooseNodes(); reset() }
     $('#family-path').value = picked
+    return true
   }
   function buildEditor() {
     const items = shapes()
@@ -118,16 +219,18 @@ export async function openStyleFamily({ asset, api, dialog, toast, refresh, down
     model.layers.forEach((layer, i) => layer.paths.forEach((entry, j) => {
       const path = document.createElementNS(xml, 'path')
       path.setAttribute('d', entry.d)
-      path.setAttribute('fill', tones[(i + j) % tones.length])
+      const tone = tones[(i + j) % tones.length]
+      const isStroke = ['ink','detail'].includes(entry.role)
+      path.setAttribute('fill', isStroke ? 'none' : tone)
+      if (isStroke) { path.classList.add('family-stroke-shape'); path.style.setProperty('--shape-ink',tone) }
       path.dataset.shape = entry.id
       svg.append(path)
     }))
-    handle = document.createElementNS(xml, 'circle')
-    handle.dataset.joint = 'true'
-    handle.setAttribute('r', Math.max(model.width, model.height) / 38)
-    handle.setAttribute('aria-label', t('Reshape endpoint'))
-    svg.append(handle)
+    handles = document.createElementNS(xml, 'g')
+    handles.classList.add('family-nodes')
+    svg.append(handles)
     $('#family-editor').replaceChildren(svg)
+    chooseNodes()
     reset()
     function point(event) {
       const matrix = svg.getScreenCTM()
@@ -136,14 +239,16 @@ export async function openStyleFamily({ asset, api, dialog, toast, refresh, down
     }
     svg.addEventListener('pointerdown', event => {
       const joint = event.target.dataset?.joint
-      const id = joint ? picked : event.target.dataset?.shape
+      const isJoint = joint !== undefined
+      const id = isJoint ? picked : event.target.dataset?.shape
       if (!id || event.button !== 0 || busy) return
       event.preventDefault()
-      pick(id)
+      if (!pick(id)) return
+      selectNode(isJoint ? joint : '')
       svg.focus()
       const start = point(event)
       if (!start) return
-      drag = { start, id: event.pointerId, joint, origin: joint ? jxy() : xy() }
+      drag = { start, id: event.pointerId, joint: isJoint, origin: isJoint ? jxy() : xy() }
       svg.setPointerCapture(event.pointerId)
     })
     svg.addEventListener('pointermove', event => {
@@ -152,9 +257,7 @@ export async function openStyleFamily({ asset, api, dialog, toast, refresh, down
       if (!here) return
       const next = [drag.origin[0] + Math.round(here.x-drag.start.x), drag.origin[1] + Math.round(here.y-drag.start.y)]
       if (drag.joint) {
-        $('#family-jx').value = next[0]
-        $('#family-jy').value = next[1]
-        transform()
+        moveNode(...next)
       } else offsets(...next)
     })
     for (const type of ['pointerup','pointercancel','lostpointercapture'])
@@ -163,8 +266,9 @@ export async function openStyleFamily({ asset, api, dialog, toast, refresh, down
       if (busy || !shape() || !/^Arrow(Left|Right|Up|Down)$/.test(event.key)) return
       event.preventDefault()
       event.stopPropagation()
-      const [x,y] = xy(), step = event.shiftKey ? 5 : 1
-      offsets(x + (event.key === 'ArrowLeft' ? -step : event.key === 'ArrowRight' ? step : 0),
+      const editNode = selectedNode !== undefined
+      const [x,y] = editNode ? jxy() : xy(), step = event.shiftKey ? 5 : 1
+      ;(editNode ? moveNode : offsets)(x + (event.key === 'ArrowLeft' ? -step : event.key === 'ArrowRight' ? step : 0),
         y + (event.key === 'ArrowUp' ? -step : event.key === 'ArrowDown' ? step : 0))
     })
   }
@@ -206,8 +310,10 @@ export async function openStyleFamily({ asset, api, dialog, toast, refresh, down
   }
   form.addEventListener('submit', event => event.preventDefault())
   form.addEventListener('input', event => {
-    if (['family-x','family-y','family-jx','family-jy'].includes(event.target.id)) transform()
+    if (['family-jx','family-jy'].includes(event.target.id)) moveNode(...jxy())
+    if (['family-x','family-y'].includes(event.target.id)) transform()
   })
+  $('#family-node').addEventListener('change', event => selectNode(event.target.value))
   $('#family-role').addEventListener('change', controls)
   $('#family-path').addEventListener('change', event => { pick(event.target.value); transform() })
   form.addEventListener('click', async event => {
@@ -215,7 +321,7 @@ export async function openStyleFamily({ asset, api, dialog, toast, refresh, down
     const cmd = button?.dataset.family
     if (busy || (!cmd && !button?.dataset.style)) return
     if (button.dataset.style) { activeStyle = button.dataset.style; markStyles(); return }
-    if (cmd === 'reset') { reset(); return }
+    if (cmd === 'reset') { $('#family-role').value = shape()?.role || 'base'; reset(); show('#family-status', ''); return }
     show('#err', '')
     show('#family-status', '')
     busy = true
@@ -227,7 +333,7 @@ export async function openStyleFamily({ asset, api, dialog, toast, refresh, down
         if (!current) return
         const d = geometry()
         await api('style_family.edit', { assetId, expectedVersion: familyVersion, pathId: current.id,
-          ...([...xy(), ...jxy()].some(Boolean) ? { d } : {}),
+          ...((xy().some(Boolean) || moves.size) ? { d } : {}),
           ...(role !== current.role ? { role } : {}),
         }, true)
         await reload()
@@ -236,6 +342,13 @@ export async function openStyleFamily({ asset, api, dialog, toast, refresh, down
         await api('style_family.activate', { assetId, style: activeStyle, expectedVersion: familyVersion }, true)
         await reload()
         show('#family-status', t('Active style updated.'))
+      } else if (cmd === 'upgrade') {
+        await api('style_family.upgrade', { assetId, expectedVersion: familyVersion }, true)
+        await reload()
+        show('#family-status', t('Style rendering upgraded.'))
+      } else if (download && cmd === 'pack') {
+        const { result } = await api('style_family.pack', { assetId })
+        if (ready()) download(result)
       } else if (download && ['png','svg'].includes(cmd)) {
         const { result } = await api('style_family.export', { assetId, style: activeStyle, format: cmd })
         if (ready()) download(result)

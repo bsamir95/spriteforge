@@ -31,9 +31,11 @@ for(let i=0;i<input.length;i++){
     const image=decode(b)
     return {id,label,file,bounds:bounds(image),pivot:preview.metadata.pivot}
   })
+  const pack=call('style_family.pack',{projectId,assetId:a.assetId})
+  writeFileSync(resolve(out,'family-'+(i+1)+'.zip'),Buffer.from(pack.data,'base64'))
   report.push({name:input[i].name,previews})
 }
 const project=call('project.export_file',{projectId})
 writeFileSync(resolve(out,'spriteforge-8-linked-families.spriteforge'),Buffer.from(project.data,'base64'))
 writeFileSync(resolve(out,'proof.json'),JSON.stringify(report,null,2))
-console.log('40 PNG and 40 SVG exports, plus an editable .spriteforge project.')
+console.log('40 PNG and 40 SVG exports, eight variant ZIPs, and an editable .spriteforge project.')
