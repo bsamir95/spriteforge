@@ -7,6 +7,8 @@ import { scenePhaserProjectFiles } from './scene-phaser-project.js'
 import { godotEditableFilenames, tilesetGodotProjectFiles } from './tileset-godot-project.js'
 import { linkedTerrainExport } from './tileset-pilot.js'
 import { scenePlayerClips } from '../public/scene-player-clips.js'
+import { familyStyles } from './style-family-schema.js'
+import { styleFamilyRaster } from './style-family.js'
 
 const tileSize = 32
 const stageSize = 32
@@ -110,6 +112,35 @@ register('scene.stage.preview','Preview a linked tilemap, static props, blocked 
   fields,example,(ctx,o) => {
     const p=prepare(ctx,o)
     return {...publicResult(p),data:png(p.preview).toString('base64'),mimeType:'image/png',fileName:'scene-preview.png'}
+  },'read')
+
+register('scene.stage.compare_styles',
+  'Compare the same scene viewport at 1× across five linked styles. Only linked props change; terrain, player and placement stay fixed.',
+  {...fields,focusPropIndex:int(0,31).optional()},example,(ctx,o)=>{
+    const p=prepare(ctx,o)
+    const w=Math.min(480,p.width), h=Math.min(320,p.height)
+    const focus=o.focusPropIndex===undefined?null:p.props[o.focusPropIndex]
+    check(o.focusPropIndex===undefined||focus,'Choose a placed prop to focus')
+    const x=Math.max(0,Math.min(p.width-w,Math.floor((focus?.x??p.width/2)-w/2)))
+    const y=Math.max(0,Math.min(p.height-h,Math.floor((focus?focus.y-focus.raster.h/2:p.height/2)-h/2)))
+    const visible=p.props.map(prop=>({...prop,asset:findAsset(ctx.p,prop.assetId),left:Math.floor(prop.x-prop.raster.w/2),top:prop.y-prop.raster.h}))
+      .filter(prop=>prop.left<x+w&&prop.top<y+h&&prop.left+prop.raster.w>x&&prop.y>y)
+    const linked=visible.filter(prop=>prop.asset.styleFamily)
+    check(linked.length,'Place a linked-style prop in the comparison area.')
+    const drawn=[...visible]
+    if(p.player) drawn.push({raster:p.player.still,left:p.scene.spawn[0]*32+16-p.player.anchor[0],
+      top:p.scene.spawn[1]*32+16-p.player.anchor[1],y:p.scene.spawn[1]*32+16})
+    drawn.sort((a,b)=>a.y-b.y)
+    const items=familyStyles.map(style=>{
+      const images=new Map()
+      const view=blit(bitmap(w,h),p.terrain,-x,-y)
+      for(const prop of drawn) {
+        if(prop.asset?.styleFamily&&!images.has(prop.assetId))images.set(prop.assetId,styleFamilyRaster(ctx.p,prop.asset,style.id))
+        blit(view,images.get(prop.assetId)??prop.raster,prop.left-x,prop.top-y)
+      }
+      return {...style,mimeType:'image/png',data:png(view).toString('base64')}
+    })
+    return {viewport:{x,y,width:w,height:h},linkedProps:linked.length,items}
   },'read')
 
 register('scene.stage.save','Save the editable scene layout as a separate asset, without modifying source terrain or props.',

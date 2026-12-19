@@ -1,9 +1,9 @@
 import { register, z, label, id, asset, int, unit, result, update } from './registry.js'
 import { findAsset, editable, digest } from './store.js'
-import { bitmap, blit, check, bounds, png } from './raster.js'
+import { bitmap, blit, check, bounds, decode, png } from './raster.js'
 import { documentSVG, svgRaster } from './illustration.js'
 import { zip, jsonFile } from './pack.js'
-import { familyStyles, styleId, familyLayers, familyPath, validFamilyPath, roleNames, familyColors, paletteRecipe } from './style-family-schema.js'
+import { familyStyles, styleId, familyLayers, familyPath, validFamilyPath, roleNames, familyColors, paletteRecipe, familyFinish, finishRecipe } from './style-family-schema.js'
 
 const theme = {
   flat:    ['#bf866e', '#efcb9e', '#8b6054', '#5b8f78', '#41788a', '#704658', '#806f61', '#528164', '#94a96b', '#365e59', '#948f8d', '#cbc3af', '#696569'],
@@ -20,6 +20,12 @@ const escape = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replace
 const covered = (r) => r !== 'ink' && r !== 'detail'
 
 // Scaled analytic texture is reproducible, vector-only, and clipped by SVG shape.
+function grainPattern(scale) {
+  const specks = [[1,4,.55,.32],[3,8,.69,.40],[5,5,.75,.35],[3.3,2,.32,.41],[6.5,8,.64,.42],[7,2,.47,.29],[9,6,.49,.48],[8.4,9.3,.31,.53]].map(([x,y,rx,ry], i) =>
+    `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${i%2 ? '#fff5e0' : '#493647'}" opacity="${i%2 ? .30 : .26}"/>`,
+  ).join('')
+  return `<pattern id="style-grain" patternUnits="userSpaceOnUse" width="${10*scale}" height="${10*scale}" viewBox="0 0 10 10">${specks}</pattern>`
+}
 function washDefs(palette, scale) {
   const gradients = roleNames.filter(covered).map(r =>
     `<radialGradient id="wash-${r}" cx=".16" cy=".12" r=".93" fx=".02" fy=".02"><stop offset="0" stop-color="#fff2ce" stop-opacity=".55"/><stop offset=".38" stop-color="${palette[r]}" stop-opacity=".72"/><stop offset=".72" stop-color="${palette[r]}" stop-opacity=".94"/><stop offset="1" stop-color="${palette[r]}" stop-opacity=".86"/></radialGradient>`,
@@ -34,6 +40,10 @@ const defaultsFor=(style,revision=latestRevision)=>Object.fromEntries(
   roleNames.map((r,i)=>[r,(style==='wash'&&revision>=2?pigment:theme[style])[i]]),
 )
 const paletteFor=(p,a,style)=>({...defaultsFor(style,a.styleFamily.revision),...p.styleFamilyPalettes?.[style]})
+const finishKeys=['outline','shadow','texture']
+const finishFor=(p,a,style)=>({...p.styleFamilyFinishes?.[style],...a?.styleFamily.finishes?.[style]})
+const finishDefaults=(style,revision=latestRevision)=>style==='wash'&&revision>=2
+  ? {outline:.47,shadow:0,texture:1} : {outline:edge[style],shadow:0,texture:0}
 function gradientDefinition(id,{kind,coords,stops,transform},palette) {
   const tag=kind==='linear'?'linearGradient':'radialGradient'
   const names=kind==='linear'?['x1','y1','x2','y2']:['cx','cy','r','fx','fy']
@@ -70,12 +80,14 @@ function effectDefinition(id,{clip,mask,blur,shadow,filterRegion}) {
 }
 function paint(p,a,style,{raster=true}={}) {
   const textured = style === 'wash' && a.styleFamily.revision >= 2
+  const finish = finishFor(p,a,style)
   const palette = paletteFor(p,a,style)
   const scale = Math.min(a.width,a.height) / 64
   const canvas = (s) => documentSVG(a.width, a.height, s, `0 0 ${a.width} ${a.height}`)
-  const defs = style !== 'wash' ? '' : textured ? washDefs(palette, scale) : `<defs>${roleNames.filter(covered).map((r) =>
+  const defs = (!textured && finish.texture ? '<defs>'+grainPattern(scale)+'</defs>' : '') +
+    (style !== 'wash' ? '' : textured ? washDefs(palette, scale) : `<defs>${roleNames.filter(covered).map((r) =>
     `<linearGradient id="wash-${r}" x2="0.7" y2="1"><stop offset="0" stop-color="${palette.light}" stop-opacity=".86"/><stop offset=".39" stop-color="${palette[r]}"/><stop offset="1" stop-color="${palette[r]}" stop-opacity=".88"/></linearGradient>`,
-  ).join('')}</defs>`
+  ).join('')}</defs>`)
   const definitions=new Map(), effectDefs=new Map()
   const layers = a.styleFamily.layers.map((layer) => {
     const used=new Set()
@@ -103,7 +115,7 @@ function paint(p,a,style,{raster=true}={}) {
       // overrides for the text's role still take precedence.
       const labelColor=style==='neon'&&role==='light'&&!p.styleFamilyPalettes?.neon?.light?palette.ink:palette[role]
       const fill = lettering ? labelColor : covered(role) ? palette[role] : 'none'
-      const width = lettering ? 0 : covered(role) ? edge[style] : role === 'ink' ? 1.12 : .62
+      const width = lettering ? 0 : covered(role) ? (finish.outline??edge[style]) : role === 'ink' ? 1.12 : .62
       const stroke = covered(role) ? style === 'neon' && role === 'accent' ? palette.detail : palette.ink : palette[role]
       const fillValue = gradientId ? `url(#${gradientId})` : style === 'wash' && covered(role) && !lettering ? `url(#wash-${role})` : fill
       const opacity = style === 'flat' && role === 'detail' ? .46 : style === 'wash' && role === 'detail' ? .50 : 1
@@ -111,15 +123,20 @@ function paint(p,a,style,{raster=true}={}) {
         d, role, fillRule, gradientId, lettering, wrap:effectFor(effects), fill: fillValue, stroke: width ? stroke : 'none', width: width * scale, opacity,
       }
     })
-    const body = effectFor(layer.effects)(paths.map((p) => {
+    const shadows = finish.shadow ? paths.filter(p=>covered(p.role)&&!p.lettering).map(p=>p.wrap(
+      `<path d="${p.d}"${p.fillRule==='evenodd'?' fill-rule="evenodd"':''} transform="translate(${1.35*scale} ${1.8*scale})" fill="${palette.ink}"/>`
+    )).join(''):''
+    const body = effectFor(layer.effects)((shadows?`<g opacity="${finish.shadow}">${shadows}</g>`:'')+paths.map((p) => {
       const rule=p.fillRule==='evenodd'?' fill-rule="evenodd"':''
       const glow = style === 'neon' && p.width > 0 ? `<path d="${p.d}" fill="none" stroke="${p.stroke}" stroke-width="${p.width+2.3*scale}" stroke-opacity=".18"/>` : ''
       if (textured && covered(p.role) && !p.gradientId && !p.lettering) return p.wrap([
         `<path d="${p.d}"${rule} fill="${p.fill}" stroke="${palette[p.role]}" stroke-width="${1.3*scale}" stroke-opacity=".27"/>`,
-        `<path d="${p.d}"${rule} fill="url(#wash-grain)" stroke="none"/>`,
-        `<path d="${p.d}" fill="none" stroke="${palette.ink}" stroke-width="${.47*scale}" stroke-opacity=".42"/>`,
+        finish.texture===0 ? '' : `<path d="${p.d}"${rule} fill="url(#wash-grain)" stroke="none"${finish.texture===undefined?'':` opacity="${finish.texture}"`}/>`,
+        (finish.outline??.47)===0 ? '' : `<path d="${p.d}" fill="none" stroke="${palette.ink}" stroke-width="${(finish.outline??.47)*scale}" stroke-opacity=".42"/>`,
       ].join(''))
-      return p.wrap(glow + `<path d="${p.d}"${rule} fill="${p.fill}" stroke="${p.stroke}" stroke-width="${p.width}" opacity="${p.opacity}" stroke-linejoin="round" stroke-linecap="round"/>`)
+      const grain=!textured&&finish.texture&&covered(p.role)&&!p.lettering?
+        `<path d="${p.d}"${rule} fill="url(#style-grain)" opacity="${finish.texture}"/>`:''
+      return p.wrap(glow + `<path d="${p.d}"${rule} fill="${p.fill}" stroke="${p.stroke}" stroke-width="${p.width}" opacity="${p.opacity}" stroke-linejoin="round" stroke-linecap="round"/>`+grain)
     }).join(''))
     if(!raster)return {name:layer.name,body}
     const svg = canvas(defs + (used.size?'<defs>'+[...used].join('')+'</defs>':'') + body)
@@ -248,7 +265,7 @@ const previewCache=new Map()
 const maxPreviewBytes=4*1024*1024
 let previewBytes=0
 function cachedRaster(p,a,style) {
-  const key=digest(JSON.stringify([a.width,a.height,a.styleFamily.revision,a.styleFamily.layers,style,paletteFor(p,a,style)]))
+  const key=digest(JSON.stringify([a.width,a.height,a.styleFamily.revision,a.styleFamily.layers,style,paletteFor(p,a,style),finishFor(p,a,style)]))
   const hit=previewCache.get(key)
   if(hit!==undefined) {
     previewCache.delete(key)
@@ -268,6 +285,9 @@ function cachedRaster(p,a,style) {
     previewBytes+=data.length
   }
   return item
+}
+export function styleFamilyRaster(p,a,style) {
+  return decode(Buffer.from(cachedRaster(p,a,style).data,'base64'))
 }
 function outputFor(p,a,style,format='png') {
   const svg=format==='svg'
@@ -311,7 +331,9 @@ register('style_family.pack','Download all five linked styles as PNG and SVG, wi
       const pngPath=`png/${id}.png`, svgPath=`svg/${id}.svg`
       files[pngPath]=Buffer.from(preview.data,'base64')
       files[svgPath]=Buffer.from(svg)
-      return {id,label,png:pngPath,svg:svgPath,bounds:{...preview.bounds},palette:paletteFor(p,a,id)}
+      const finish=finishFor(p,a,id)
+      return {id,label,png:pngPath,svg:svgPath,bounds:{...preview.bounds},palette:paletteFor(p,a,id),
+        ...(Object.keys(finish).length?{finish}:{})}
     })
     const metadata={
       schema:'spriteforge.style-family-pack.v1',name:a.name,assetId:a.id,
@@ -330,14 +352,17 @@ const describePalette=p=>({styles:familyStyles.map(s=>({
   overrides:p.styleFamilyPalettes?.[s.id]??{},
 })),roles:roleNames})
 
-function replacePalettes(c,palettes) {
+function replaceProjectLook(c,palettes,finishes=c.p.styleFamilyFinishes??{}) {
   const linked=Object.values(c.p.assets).filter(a=>a.styleFamily)
   const current=c.p.styleFamilyPalettes??{}
+  const oldFinish=c.p.styleFamilyFinishes??{}
   const changed=new Set(familyStyles.map(s=>s.id).filter(style=>roleNames.some(role=>
-    (current[style]?.[role]??null)!==(palettes[style]?.[role]??null))))
+    (current[style]?.[role]??null)!==(palettes[style]?.[role]??null))||finishKeys.some(key=>oldFinish[style]?.[key]!==finishes[style]?.[key])))
   // A review approval cannot be bypassed by editing an off-canvas style for that family.
   if(changed.size) check(!linked.some(a=>a.approved),'A linked style family is approved. Reopen its review before changing project palettes.','APPROVED')
   c.p.styleFamilyPalettes=palettes
+  if(Object.keys(finishes).length) c.p.styleFamilyFinishes=finishes
+  else delete c.p.styleFamilyFinishes
   let updated=0
   for(const a of linked) {
     const style=a.styleFamily.activeStyle
@@ -353,7 +378,7 @@ register('style_family.palette_set','Replace one style’s project color overrid
   const palettes={...c.p.styleFamilyPalettes}
   if(Object.keys(o.colors).length)palettes[o.style]=o.colors
   else delete palettes[o.style]
-  return replacePalettes(c,palettes)
+  return replaceProjectLook(c,palettes)
 })
 register('style_family.palette_export','Export project linked style color overrides as a reusable JSON recipe.',{}, {},({p})=> {
   const recipe={schema:'spriteforge.linked-palettes.v1',palettes:p.styleFamilyPalettes??{}}
@@ -363,4 +388,48 @@ register('style_family.palette_export','Export project linked style color overri
 register('style_family.palette_import','Replace linked style color overrides with a reusable project recipe in one undoable commit.',{
   recipe:paletteRecipe,
 },{recipe:{schema:'spriteforge.linked-palettes.v1',palettes:{flat:{base:'#bb754e'}}}},
-  (c,o)=>replacePalettes(c,o.recipe.palettes))
+  (c,o)=>replaceProjectLook(c,o.recipe.palettes))
+
+const describeFinish=(p,a)=>({assetId:a?.id,roles:roleNames,styles:familyStyles.map(s=>({
+  ...s,defaults:finishDefaults(s.id,a?.styleFamily.revision),
+  recipeName:p.styleFamilyRecipeNames?.[s.id]??s.label,
+  defaultColors:defaultsFor(s.id,a?.styleFamily.revision),
+  colorOverrides:p.styleFamilyPalettes?.[s.id]??{},
+  project:p.styleFamilyFinishes?.[s.id]??{},local:a?.styleFamily.finishes?.[s.id]??{},
+}))})
+register('style_family.look','Inspect project paint recipes and optional per-asset style finish overrides.',
+  {assetId:id.optional()},{},({p},o)=>describeFinish(p,o.assetId?family(p,o.assetId):null),'read')
+
+const recipeExample={schema:'spriteforge.linked-style-recipe.v1',name:'Coastal ink',style:'ink',
+  colors:{ink:'#28342b'},finish:{outline:.65,shadow:.15,texture:.2}}
+register('style_family.recipe_apply','Apply a named paint-and-finish recipe to one project style for every linked asset. One Undo restores it.',
+  {recipe:finishRecipe},{recipe:recipeExample},(c,{recipe})=>{
+    const palettes={...c.p.styleFamilyPalettes},finishes={...c.p.styleFamilyFinishes}
+    if(Object.keys(recipe.colors).length)palettes[recipe.style]=recipe.colors
+    else delete palettes[recipe.style]
+    if(Object.keys(recipe.finish).length)finishes[recipe.style]=recipe.finish
+    else delete finishes[recipe.style]
+    replaceProjectLook(c,palettes,finishes)
+    c.p.styleFamilyRecipeNames={...c.p.styleFamilyRecipeNames,[recipe.style]:recipe.name}
+    return {...describeFinish(c.p,null),name:recipe.name}
+  })
+register('style_family.recipe_export','Export one project style as a reusable named palette-and-finish JSON recipe.',
+  {style:styleId,name:label.optional()},{style:'ink',name:'Coastal ink'},({p},o)=>{
+    const recipe={schema:recipeExample.schema,name:o.name??p.styleFamilyRecipeNames?.[o.style]??familyStyles.find(s=>s.id===o.style).label,
+      style:o.style,colors:p.styleFamilyPalettes?.[o.style]??{},
+      finish:p.styleFamilyFinishes?.[o.style]??{}}
+    return {fileName:'spriteforge-'+o.style+'-recipe.json',mimeType:'application/json',
+      data:Buffer.from(jsonFile(recipe)).toString('base64'),recipe}
+  },'read')
+register('style_family.finish_set','Set only one asset’s finish for one style; missing keys inherit. Shared geometry stays linked.',
+  {...asset,style:styleId,finish:familyFinish},{assetId:'workshop',style:'ink',finish:{outline:.6}},(c,o)=>{
+    const a=family(c.p,o.assetId)
+    editable(a)
+    const finishes={...a.styleFamily.finishes}
+    if(Object.keys(o.finish).length)finishes[o.style]=o.finish
+    else delete finishes[o.style]
+    if(Object.keys(finishes).length)a.styleFamily.finishes=finishes
+    else delete a.styleFamily.finishes
+    if(a.styleFamily.activeStyle===o.style)materialize(c,a,o.style,paint(c.p,a,o.style),a.layers)
+    return {...update(a),...describeFinish(c.p,a)}
+  })

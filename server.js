@@ -39,6 +39,7 @@ const files = {
   '/kit-edit-panel.js': ['public/kit-edit-panel.js', 'text/javascript'],
   '/style-family.js': ['public/style-family.js', 'text/javascript'],
   '/style-palette.js': ['public/style-palette.js', 'text/javascript'],
+  '/style-finish.js': ['public/style-finish.js', 'text/javascript'],
   '/style-lettering.js': ['public/style-lettering.js', 'text/javascript'],
   '/style-family-example.svg': ['public/style-family-example.svg', 'image/svg+xml'],
   '/style-svg-import.js': ['public/style-svg-import.js', 'text/javascript'],
