@@ -38,7 +38,7 @@ try{
   assert.ok(after.ok,JSON.stringify(after.error))
   assert.notEqual(after.result.data,initial)
   assert.deepEqual(errors,[])
-  console.log('Chromium: opened portable day project, loaded editable scene, moved the Quay House and verified different live pixels.')
+  console.log('Chromium: opened portable day project, loaded editable scene, moved the lead building and verified different live pixels.')
 }finally{
   await browser?.close()
   await server.stop()

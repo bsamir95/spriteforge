@@ -1,10 +1,8 @@
 """Original game-pixel sample. Replay with Python 3 + Pillow. No remote inputs."""
 from PIL import Image, ImageDraw
 from pathlib import Path
-import json, random, sys
+import argparse, json, random
 
-OUT=Path(sys.argv[1] if len(sys.argv)>1 else 'output/caspian-pixels')
-PALETTES={}
 ROLES=[
  ('ink','27323a','24243c'),('deep','433c46','35304f'),('haze','456063','313550'),
  ('s0','8b6857','544962'),('s1','b78b65','77607b'),('s2','d3ad78','9b7e8f'),('s3','e9cc90','c6a497'),('s4','f5dea2','eed0a5'),
@@ -237,17 +235,110 @@ def sea_wall():
   s.line('s0',(x,16),(x,19));s.dot('s2',x+3,16)
  return s
 
-def terrain(mode):
+def facade_layers(spec):
+ # One shared coordinate grid; every module below is an independent editable layer.
+ kind=spec['roof']
+ face=spec['face']
+ wall=spec['wall']
+ w=32+len(face)*20
+ h=spec['height']
+ xs=8; xe=w-16; yb=h-12; yt=yb-spec['floors']*23
+ def blank(): return Sprite(w,h)
+ layers={}
+ s=blank()
+ shadow(s,7,h-17,w-1,h-4)
+ layers['Ground shadow']=s
+ s=blank()
+ dark,medium,light=('s0','s2','s3') if wall=='limestone' else ('r0','r2','r3')
+ s.poly('ink',(xs-2,yt),(xs+13,yt-11),(w-3,yt-11),(w-3,yb-9),(xe+2,yb+1),(xs-2,yb+1))
+ s.poly(dark,(xe,yt),(w-4,yt-9),(w-4,yb-9),(xe,yb))
+ s.poly('s1' if wall=='limestone' else 'r1',(xe+1,yt+2),(w-5,yt-6),(w-5,yb-13),(xe+1,yb-4))
+ s.rect(medium,xs,yt,xe-1,yb-1)
+ s.rect(light,xs,yt,xs+2,yb-2)
+ if wall=='limestone': courses(s,xs+4,yt+5,xe-2,yb-4,37)
+ else:
+  for tx,ty in [(12,9),(30,15),(43,23),(53,18),(17,26),(65,13)]:
+   if xs+tx<xe-2 and yt+ty<yb-2:s.line('r1',(xs+tx,yt+ty),(xs+tx+2,yt+ty))
+ for y in range(yt+4,yb-4,7):s.line(dark,(xe+2,y+2),(w-4,y-6))
+ s.line(dark,(xs+1,yb-3),(xe-1,yb-3))
+ layers['Wall shell']=s
+ s=blank()
+ if kind=='teal':
+  s.poly('ink',(xs-4,yt-2),(xs+12,yt-16),(w-4,yt-16),(w-1,yt-10),(xe+2,yt+3),(xs-4,yt+3))
+  s.poly('t1',(xs-2,yt-3),(xs+12,yt-14),(w-5,yt-14),(xe,yt-3))
+  s.rect('t2',xs-3,yt-3,xe,yt-1)
+  for tx in range(xs+12,xe,6):s.line('t0',(tx,yt-5),(tx+7,yt-12))
+  s.line('t3',(xs+12,yt-14),(w-6,yt-14))
+ elif kind=='steps':
+  s.poly('ink',(xs-3,yt),(xs+9,yt-11),(w-4,yt-11),(xe+3,yt+1),(xs-3,yt+2))
+  s.poly('s2',(xs-1,yt-2),(xs+10,yt-10),(w-6,yt-10),(xe,yt-2))
+  s.rect('s1',xs-3,yt-4,xe+1,yt)
+  for tx in range(xs-3,xe-3,9):
+   s.rect('s3',tx,yt-7,tx+4,yt-4);s.line('s4',(tx,yt-7),(tx+3,yt-7))
+ elif kind=='canvas':
+  s.poly('ink',(xs-4,yt+3),(xs+9,yt-13),(w-7,yt-13),(xe+5,yt+3))
+  for tx in range(xs-2,xe+4,7):
+   k='s4' if (tx-xs+2)//7%2 else 'r2'
+   s.poly(k,(tx,yt+2),(tx+8,yt-11),(min(w-5,tx+13),yt-11),(tx+5,yt+2))
+  s.line('r0',(xs-3,yt+2),(xe+3,yt+2),w=2)
+ layers['Roof and cornice']=s
+ s=blank()
+ for col,item in enumerate(face):
+  x=xs+5+20*col
+  if item=='arch':arch(s,x,yb-21,12,18)
+  elif item=='door':
+   arch(s,x,yb-24,13,22,'b1')
+   s.dot('a2',x+9,yb-9)
+   s.rect('s1',x-3,yb-2,x+15,yb+1);s.line('s3',(x-2,yb-2),(x+14,yb-2))
+  elif item=='shutter':
+   s.rect('s3',x-1,yb-21,x+13,yb-9);s.rect('deep',x,yb-20,x+12,yb-10)
+   s.rect('t0',x+1,yb-19,x+11,yb-11);s.line('t2',(x+2,yb-18),(x+10,yb-18))
+   s.line('b2',(x+6,yb-19),(x+6,yb-11))
+  elif item=='open':
+   s.rect('deep',x-2,yb-22,x+14,yb-4);s.rect('b1',x-1,yb-10,x+13,yb-6)
+   s.line('b3',(x-1,yb-10),(x+13,yb-10));s.dot('t2',x+2,yb-11)
+ if spec['floors']==2:
+  for x in range(xs+8,xe-8,18):arch(s,x,yt+5,7,11,'t0')
+ layers['Doors, windows and shelves']=s
+ s=blank()
+ if spec['awning']:
+  x0=xs+1;x1=xe-1;y=yb-28
+  s.poly('deep',(x0,y),(x1,y),(x1+2,y+8),(x0-2,y+8))
+  for x in range(x0,x1,6):
+   k='r2' if ((x-x0)//6)%2 else 's4'
+   s.poly(k,(x,y+1),(min(x+4,x1),y+1),(min(x+6,x1+1),y+6),(x-1,y+6))
+   s.dot('r0',x+1,y+7)
+ elif kind!='canvas':
+  s.rect('b0',xe-9,yb-27,xe-5,yb-23);s.dot('a2',xe-7,yb-25)
+ layers['Awning and signs']=s
+ combined=blank()
+ for layer in layers.values():combined.im.paste(layer.im,(0,0),Image.frombytes('L',layer.im.size,bytes(255 if v else 0 for v in layer.im.tobytes())))
+ return combined,layers
+
+def check_facade_spec(row):
+ required={'roof','wall','floors','height','face','awning'}
+ if set(row)!=required or row['roof'] not in {'teal','steps','canvas'} or row['wall'] not in {'limestone','clay'} or type(row['floors'])!=int or row['floors'] not in (1,2) or type(row['height'])!=int or not 62<=row['height']<=112 or row['height']<33+23*row['floors'] or not isinstance(row['face'],list) or not 2<=len(row['face'])<=5 or any(v not in {'arch','door','shutter','open','blank'} for v in row['face']) or type(row['awning'])!=bool:
+  raise ValueError('Invalid facade recipe: use the documented wall, roof, height and bay choices')
+
+def terrain(mode,variant=0):
  s=Sprite(32,32);rng=random.Random(216 if mode=='sand' else 840)
  s.rect('p2' if mode=='sand' else 'w1',0,0,31,31)
- # The outer ring remains shared, guaranteeing repeated edge pixels.
  if mode=='sand':
-  for y in range(4,30,6):
-   for x in range(3+(y//6)%2*3,28,9):
-    z=rng.randrange(3,6)
-    s.line('p3',(x,y),(x+z,y))
-    s.line('p1',(x+1,y+2),(x+z,y+2))
-    s.dot('p2',x+z,y+1)
+  # Whole blocks of neighbouring pixels, rather than scattered speckle.
+  rng.seed(70+variant*331)
+  for y in range(4+variant%3,29,6):
+   row=rng.choice([3,5,8,10])
+   for x in range(row,28,7+variant%4):
+    z=min(29-x,rng.randint(2,6));q=y+rng.choice([0,0,1])
+    s.line('p3',(x,q),(x+z,q))
+    if q<28 and (x+q+variant)%4:s.line('p1',(x+1,q+2),(x+z,q+2))
+    if variant in (2,5) and x<20 and y<22:s.dot('p1',x+1,q+1)
+  if variant in (3,6):
+   x,y=(8,14) if variant==3 else (18,8)
+   s.line('p1',(x,y),(x+3,y+2),(x+4,y+5),(x+8,y+5))
+   s.line('p3',(x+5,y+6),(x+8,y+6))
+  if variant==4:
+   s.line('p1',(9,24),(14,25),(19,24));s.line('g2',(11,24),(12,23));s.dot('g1',15,24)
  else:
   for y in range(3,30,5):
    for x in range(3+(y//5)%2*4,26,11):
@@ -258,8 +349,30 @@ def terrain(mode):
 
 assets={'quay-house':quay_house,'wind-tower':wind_tower,'sailboat':skiff,'olive':olive,'fish-stall':stall,
         'ceramics':ceramics,'rug':carpet,'lantern':lantern,'jetty':jetty,'sea-wall':sea_wall}
-for mood in ('day','dusk'):
- folder=OUT/mood;folder.mkdir(parents=True,exist_ok=True)
- for name,fn in assets.items():fn().png(mood,folder/(name+'.png'))
- for name in ('sand','water'):terrain(name).png(mood,folder/(name+'.png'))
-(OUT/'palette.json').write_text(json.dumps({k:{'day':'#'+a,'dusk':'#'+b} for k,a,b in ROLES},indent=2)+'\n')
+def main():
+ parser=argparse.ArgumentParser(description=__doc__)
+ parser.add_argument('output',nargs='?',type=Path,default=Path('output/caspian-pixels'))
+ parser.add_argument('--facades',type=Path,default=Path(__file__).with_name('facades.json'))
+ args=parser.parse_args()
+ recipes=json.loads(args.facades.read_text(encoding='utf8'))
+ if not isinstance(recipes,dict) or not 1<=len(recipes)<=12:
+  raise ValueError('Choose 1–12 facade recipes')
+ for name,spec in recipes.items():
+  if not name or not name.isascii() or len(name)>48 or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789-' for c in name):
+   raise ValueError('Choose a lowercase filename-safe facade name')
+  check_facade_spec(spec)
+ for mood in ('day','dusk'):
+  folder=args.output/mood;folder.mkdir(parents=True,exist_ok=True)
+  for name,fn in assets.items():fn().png(mood,folder/(name+'.png'))
+  for name in ('sand','water'):terrain(name).png(mood,folder/(name+'.png'))
+  for i in range(1,7):terrain('sand',i).png(mood,folder/f'sand-{i}.png')
+  moduleDir=folder/'facades';moduleDir.mkdir(exist_ok=True)
+  for name,spec in recipes.items():
+   full,layers=facade_layers(spec)
+   full.png(mood,folder/(name+'.png'))
+   for index,(label,image) in enumerate(layers.items()):
+    image.png(mood,moduleDir/(name+'-'+str(index)+'.png'))
+ (args.output/'palette.json').write_text(json.dumps({k:{'day':'#'+a,'dusk':'#'+b} for k,a,b in ROLES},indent=2)+'\n')
+
+if __name__=='__main__':
+ main()
