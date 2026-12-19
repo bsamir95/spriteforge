@@ -97,6 +97,7 @@ const gridSchema = z.array(z.string().regex(/^[01]{1,32}$/)).min(1).max(32)
   .refine(grid => grid.every(row => row.length === grid[0].length), 'Map rows must share one width')
 const authoredSchema = z.strictObject({
   png: z.string().min(4).max(699_052),
+  extendEdges: z.boolean().optional(),
   assignments: z.array(z.strictObject({ mask: int(0,255), tileId: int(0,55) })).max(47).optional(),
   backgroundTileId: int(0,55).optional(),
   variants: z.array(z.strictObject({ mask: int(0,255), tileId: int(0,55) })).max(7).optional(),
@@ -150,7 +151,7 @@ function source(ctx, o) {
     if (o.baseTiles) check(authored.validation.status === 'Passed', 'Generated Blob47 seams failed validation')
     return { image: authored.image, authored, baseTileRepair, grid: o.grid ?? stonePilotGrid,
       recipe: recipeSchema.parse({ version: 1, rendererRevision: 4, tileSize, foreground: 'stone', background: 'grass',
-        system: 'blob47', edgeStyle: 'rounded', seed: 0, extend: false, preset: 'project', profile: profile(ctx.p.style, true) }) }
+        system: 'blob47', edgeStyle: 'rounded', seed: 0, extend: o.authored?.extendEdges??false, preset: 'project', profile: profile(ctx.p.style, true) }) }
   }
   if (o.assetId) {
     const map = findAsset(ctx.p, o.assetId)

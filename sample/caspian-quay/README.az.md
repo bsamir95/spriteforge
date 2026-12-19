@@ -39,3 +39,14 @@ SPRITEFORGE_BROWSER_PATH=/path/to/chromium node scripts/check-caspian-quay-brows
 SPRITEFORGE_SCENE_RUNTIME_ONLY=1 node scripts/check-scene-godot.js output/caspian-pixels/day/caspian-day-godot.zip
 SPRITEFORGE_SCENE_RUNTIME_ONLY=1 node scripts/check-scene-godot.js output/caspian-pixels/dusk/caspian-dusk-godot.zip
 ```
+
+## Tək səhnə: Caspian Fish Market
+
+Bu ayrıca **gündüz, 384×256 px, 1×** redaktə nümunəsidir. Əvvəlki demo və üslub müqayisəsi dəyişməyib. Daş meydan kadrın kənarından davam edir; sahildə daş bənd, yaş xətt və suya çıxan taxta iş körpüsü var. Balıq köşkü, yeşiklər və torlar bir iş sahəsinə yığılıb; qayıq körpüyə iplə bağlıdır. İki tikilinin beş qatı müstəqildir. Suyun xətləri yerləşdirilən statik dekorlardır, animasiya deyil. Qayığın yerini dəyişsəniz, ipi də ayrıca köçürün.
+
+- `python sample/caspian-quay/market.py output/caspian-market`
+- `node scripts/build-caspian-market.js`
+- `SPRITEFORGE_BROWSER_PATH=/path/to/chromium node scripts/check-caspian-market-browser.js`
+- `SPRITEFORGE_SCENE_RUNTIME_ONLY=1 node scripts/check-scene-godot.js output/caspian-market/caspian-market-godot.zip`
+
+Scene Editor planı və Godot TileMapLayer redaktə oluna bilir. Atlasın `extendEdges` seçimi yalnız bu nümunə üçün aktivdir; köhnə xəritələrin kənarları dəyişmir. Köşkün və qayığın təsviri Style Family generatorunun yeni üslubları kimi təqdim olunmur.

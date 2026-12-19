@@ -136,3 +136,23 @@ test('optional custom variants preserve canonical pixels, all joins, paint stabi
   set(corrupt,(tileId%8)*32+7,Math.floor(tileId/8)*32,[18,32,63,255])
   await assert.rejects(app.call('tileset.export',{authored:{...authored,png:b64(corrupt)},grid:wide}),/incompatible edges/)
 })
+
+test('authored map edges can continue out of frame without changing the atlas or old defaults',async t=>{
+  const app=studio({database:':memory:'})
+  t.after(()=>app.close())
+  const call=async(tool,args)=>(await app.call(tool,args)).result
+  const grid=['11100','11100','11100']
+  const {sourceAtlasData}=await call('tileset.preview',{baseTiles:brickPair().baseTiles,grid})
+  const input={grid,authored:{png:sourceAtlasData}}
+  const old=await call('tileset.preview',input)
+  const scene=await call('tileset.preview',{...input,authored:{...input.authored,extendEdges:true}})
+  assert.equal(old.tileset.recipe.extend,false)
+  assert.equal(scene.tileset.recipe.extend,true)
+  assert.equal(scene.tileset.sha256.png,old.tileset.sha256.png)
+  assert.equal(scene.validation.seams,0)
+  assert.notDeepEqual(scene.map.cells,old.map.cells)
+  const {assetId}=await call('tileset.save',{...input,authored:{...input.authored,extendEdges:true}})
+  assert.deepEqual((await call('tileset.preview',{assetId})).map,scene.map)
+  const {data}=await call('tileset.export',{assetId})
+  assert.deepEqual((await call('tileset.import',{data})).map,scene.map)
+})
