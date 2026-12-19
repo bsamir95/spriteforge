@@ -134,9 +134,9 @@ export interface KitEditResult {
 export type TerrainLayout = 'blob47' | 'edge16'
 export interface TilesetRecipe {
   version: 1
-  rendererRevision: 1 | 2 | 3 | 4 | 5
+  rendererRevision: 1 | 2 | 3 | 4 | 5 | 6 | 7
   tileSize: 32
-  foreground: 'grass' | 'stone'
+  foreground: 'grass' | 'stone' | 'soil'
   background: 'water' | 'grass'
   system: TerrainLayout
   edgeStyle: 'rounded' | 'classic'
@@ -146,7 +146,7 @@ export interface TilesetRecipe {
   profile: {
     palette: string[]
     locked: boolean
-    materials: { grass?: [string, string, string, string]; water?: [string, string, string, string]; stone?: [string, string, string, string] }
+    materials: { grass?: [string, string, string, string]; water?: [string, string, string, string]; stone?: [string, string, string, string]; soil?: [string, string, string, string] }
   }
 }
 export type TilesetRequest = { grid?: string[]; expectedVersion?: number } & (
@@ -154,7 +154,7 @@ export type TilesetRequest = { grid?: string[]; expectedVersion?: number } & (
   | { authored: { png: string; assignments?: { mask: number; tileId: number }[]; backgroundTileId?: number; variants?: { mask: number; tileId: number }[] } }
   | { baseTiles: ({ foregroundPng: string; backgroundPng: string } | { foregroundAssetId: string; backgroundAssetId: string }) & { repairEdges?: boolean; variants?: boolean } }
   | { recipe: TilesetRecipe }
-  | { system?: TerrainLayout; edgeStyle?: 'rounded' | 'classic'; seed?: number; preset?: 'shore' | 'project'; surface?: 'natural' | 'original'; materialPair?: 'grass-water' | 'grass-stone' }
+  | { system?: TerrainLayout; edgeStyle?: 'rounded' | 'classic'; seed?: number; preset?: 'shore' | 'project'; surface?: 'natural' | 'original'; materialPair?: 'grass-water' | 'grass-stone' | 'grass-flagstone' | 'grass-soil' }
 )
 export interface TilesetResult {
   tileset: {
@@ -193,7 +193,7 @@ export interface TilesetResult {
     atlasSha256: string
     sha256: { png: string; rgba: string }
   }
-  validation: { status: 'Passed' | 'Warning' | 'Failed'; seams: number; unique: number; pairsChecked: number; errors: string[]; variants?: { pairsChecked: number; seams: number; distinctGrass: number; distinctWater?: number; distinctStone?: number; distinctTransitions?: Record<string, number> } }
+  validation: { status: 'Passed' | 'Warning' | 'Failed'; seams: number; unique: number; pairsChecked: number; errors: string[]; variants?: { pairsChecked: number; seams: number; distinctGrass: number; distinctWater?: number; distinctStone?: number; distinctSoil?: number; distinctTransitions?: Record<string, number> } }
   assetId?: string
   atlasId?: string
   data?: string

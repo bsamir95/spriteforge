@@ -12,14 +12,23 @@ const files = unzipSync(await readFile(pack))
 const parse = (data) => JSON.parse(Buffer.from(data).toString('utf8'))
 const tileset = parse(files['tileset.json']), map = parse(files['map.json'])
 const tmj = tilesetTiledFiles(tileset, map)['tiled.tmj']
-if (files['tiled.tmj']) assert.deepEqual(parse(files['tiled.tmj']), parse(tmj))
+if (files['tiled.tmj']) {
+  const actual = parse(files['tiled.tmj']), expected = parse(tmj)
+  // Legacy exports had a native placed map without editor brush metadata.
+  if (!actual.tilesets[0].wangsets) {
+    delete expected.tilesets[0].wangsets
+    for (const tile of expected.tilesets[0].tiles)
+      tile.properties = tile.properties.filter(({ name }) => name !== 'manualIsolatedStamp')
+  }
+  assert.deepEqual(actual, expected)
+}
 const tiled = parse(tmj)
 const [{ data }] = tiled.layers
 const [atlasInfo] = tiled.tilesets
 assert.equal(tiled.layers.length, 1)
 assert.equal(atlasInfo.firstgid, 1)
 assert.equal(atlasInfo.image, 'atlas.png')
-assert.equal(atlasInfo.wangsets, undefined)
+assert.equal(atlasInfo.wangsets?.length, 1)
 assert.deepEqual(data, map.cells.map((id) => id + 1))
 assert.deepEqual(atlasInfo.tiles.map(({ id }) => id), tileset.tiles.map(({ id }) => id))
 assert.deepEqual(atlasInfo.tiles.find(({ id }) => id === (tileset.backgroundTileId ?? tileset.waterTileId)).properties,

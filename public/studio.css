@@ -1557,6 +1557,9 @@ body.focus {
 #terrain-map button[data-bit='1'] { background: #739955; }
 #terrain-map button:focus-visible { outline: 2px solid currentColor; outline-offset: -1px; }
 #terrain-preview img, #terrain-atlas img { display: block; max-width: 100%; height: auto; image-rendering: pixelated; }
+#terrain-map:is([data-pair='grass-flagstone'], [data-pair='grass-soil']) button { background: #739955; }
+#terrain-map[data-pair='grass-flagstone'] button[data-bit='1'] { background: #867c72; }
+#terrain-map[data-pair='grass-soil'] button[data-bit='1'] { background: #987851; }
 #terrain-map[data-pair='grass-stone'] button { background: #739955; }
 #terrain-map[data-pair='grass-stone'] button[data-bit='1'] { background: #867c72; }
 #terrain-map { touch-action: none; }

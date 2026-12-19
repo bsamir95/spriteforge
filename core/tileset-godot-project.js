@@ -142,6 +142,89 @@ func _ready() -> void:
     get_tree().quit()
 `
 
-export function tilesetGodotProjectFiles() {
-  return { 'project.godot': project, 'tileset-main.tscn': scene, 'tileset-main.gd': script }
+export const godotEditableFilenames = ['terrain-editable.tres', 'terrain-editable.tscn']
+
+const godotNeighbors = [
+  'top_side', 'right_side', 'bottom_side', 'left_side',
+  'top_right_corner', 'bottom_right_corner', 'bottom_left_corner', 'top_left_corner',
+]
+
+function editableTileset(meta) {
+  const patternWeights = new Map()
+  for (const { mask } of meta.tiles) {
+    if (mask !== null) patternWeights.set(mask, (patternWeights.get(mask) ?? 0) + 1)
+  }
+  const lines = [
+    '[gd_resource type="TileSet" load_steps=3 format=3]',
+    '',
+    '[ext_resource type="Texture2D" path="res://atlas.png" id="1"]',
+    '',
+    '[sub_resource type="TileSetAtlasSource" id="TerrainAtlas"]',
+    'texture = ExtResource("1")',
+    'texture_region_size = Vector2i(32, 32)',
+  ]
+  for (const { col, row, mask } of meta.tiles) {
+    const key = col + ':' + row + '/0'
+    lines.push(key + ' = 0')
+    if (mask === null) continue
+    lines.push(key + '/terrain_set = 0', key + '/terrain = 0')
+    const weight = patternWeights.get(mask)
+    if (weight > 1) lines.push(key + '/probability = ' + (1 / weight))
+    for (const [bit, neighbor] of godotNeighbors.entries()) {
+      if (bit >= 4 && meta.system === 'edge16') break
+      // Missing bits stay at Godot's native empty terrain ID (-1).
+      if (mask & (1 << bit)) lines.push(key + '/terrains_peering_bit/' + neighbor + ' = 0')
+    }
+  }
+  const material = meta.recipe?.foreground || 'Terrain'
+  const name = meta.authored ? 'Foreground' : meta.recipe?.rendererRevision === 6 && material === 'stone' ? 'Flagstone' : material.charAt(0).toUpperCase() + material.slice(1)
+  const color = material === 'soil' ? '0.60, 0.38, 0.24'
+    : material === 'stone' ? '0.66, 0.62, 0.49'
+      : '0.35, 0.63, 0.41'
+  lines.push(
+    '',
+    '[resource]',
+    'tile_size = Vector2i(32, 32)',
+    'terrain_set_0/mode = ' + (meta.system === 'edge16' ? 2 : 0),
+    'terrain_set_0/terrain_0/name = ' + JSON.stringify(name),
+    'terrain_set_0/terrain_0/color = Color(' + color + ', 1)',
+    'sources/0 = SubResource("TerrainAtlas")',
+    '',
+  )
+  return lines.join('\n')
+}
+
+function editableMap(meta, map) {
+  const byId = new Map(meta.tiles.map(tile => [tile.id, tile]))
+  // Godot 4 TileMapLayer packed format 0: uint16 header, then six little
+  // endian signed 16-bit fields per cell: x, y, source, atlas x/y, alternative.
+  const data = Buffer.alloc(2 + map.cells.length * 12)
+  for (const [i, id] of map.cells.entries()) {
+    const tile = byId.get(id)
+    if (!tile) throw new Error('Unknown native Godot atlas tile ID ' + id)
+    const fields = [i % map.width, Math.floor(i / map.width), 0, tile.col, tile.row, 0]
+    for (const [j, value] of fields.entries()) data.writeInt16LE(value, 2 + i * 12 + j * 2)
+  }
+  return [
+    '[gd_scene load_steps=2 format=3]',
+    '',
+    '[ext_resource type="TileSet" path="res://terrain-editable.tres" id="1"]',
+    '',
+    '[node name="Terrain" type="TileMapLayer"]',
+    'texture_filter = 1',
+    'tile_map_data = PackedByteArray(' + [...data].join(', ') + ')',
+    'tile_set = ExtResource("1")',
+    '',
+  ].join('\n')
+}
+
+export function tilesetGodotProjectFiles(tileset, map) {
+  const files = { 'project.godot': project, 'tileset-main.tscn': scene, 'tileset-main.gd': script }
+  if (!tileset || !map) return files
+  if (tileset.system !== 'blob47' && tileset.system !== 'edge16') throw new Error('Unsupported native Godot terrain system')
+  return {
+    ...files,
+    [godotEditableFilenames[0]]: editableTileset(tileset),
+    [godotEditableFilenames[1]]: editableMap(tileset, map),
+  }
 }

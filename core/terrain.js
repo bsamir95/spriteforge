@@ -2,6 +2,7 @@ import { bitmap, blit, get, set, check, resize, nearest, region } from './raster
 import { texture, random } from './content.js'
 import { naturalMaterialTile, naturalCoastPixel } from './natural-shore-art.js'
 import { mossyStoneTile, mossyPathPixel } from './mossy-path-art.js'
+import { trailMaterialTile } from './trail-material-art.js'
 
 const naturalSurface = (material, size, seed, variant, style) => material === 'stone'
   ? mossyStoneTile(size, seed, variant, style)
@@ -86,14 +87,20 @@ function transitionPixel(distance, foreground, background, water) {
   return distance >= -2 ? [149, 224, 210, 255] : tint(background, 22)
 }
 const straightMasks = [55, 110, 155, 205]
-const stoneRevision = revision => revision === 3 || revision === 5
+const pathRevision = revision => [3, 5, 6, 7].includes(revision)
+const variedTrailRevision = revision => revision === 6 || revision === 7
+function surfaceFor(info, material, seed, variant, style) {
+  return variedTrailRevision(info.rendererRevision)
+    ? trailMaterialTile(material, info.tileSize, seed, variant, style)
+    : naturalSurface(material, info.tileSize, seed, variant, style)
+}
 
 export function tiles(config, style, transitionVariant = 0) {
   let { tileSize: s, foreground, background, seed, system } = config
   const info = { ...config, ...layout(system) }
   const natural = config.rendererRevision >= 2
-  const fg = natural ? naturalSurface(foreground, s, seed, transitionVariant, style) : texture(foreground, s, s, seed, style),
-    bg = natural ? naturalSurface(background, s, seed + 1, transitionVariant, style) : texture(background, s, s, seed + 1, style)
+  const fg = natural ? surfaceFor(config, foreground, seed, transitionVariant, style) : texture(foreground, s, s, seed, style),
+    bg = natural ? surfaceFor(config, background, seed + 1, transitionVariant, style) : texture(background, s, s, seed + 1, style)
   const snap = style?.locked ? nearest(style.palette) : (c) => c
   let { columns, masks } = info,
     image = bitmap(columns * s, Math.ceil(masks.length / columns) * s)
@@ -114,7 +121,7 @@ export function tiles(config, style, transitionVariant = 0) {
               + 0.55 * Math.sin(x * 0.92 - y * 0.74 + (m & 15) * 0.39))
           }
           const foregroundPixel = get(fg, x, y), backgroundPixel = get(bg, x, y)
-          const naturalEdge = stoneRevision(config.rendererRevision) ? mossyPathPixel : naturalCoastPixel
+          const naturalEdge = pathRevision(config.rendererRevision) ? mossyPathPixel : naturalCoastPixel
           const pixel = natural ? naturalEdge(distance, foregroundPixel, backgroundPixel, x, y, s, style)
             : transitionPixel(distance, foregroundPixel, backgroundPixel, background === 'water')
           set(image, (i % columns) * s + x, Math.floor(i / columns) * s + y, snap(pixel))
@@ -195,7 +202,7 @@ export function validateTiles(image, info) {
 export function terrainBackgroundTile(info, style) {
   const { tileSize: s, seed, background } = info
   const blank = info.rendererRevision >= 2
-    ? naturalSurface(background, s, seed + 1, 0, style)
+    ? surfaceFor(info, background, seed + 1, 0, style)
     : texture(background, s, s, seed + 1, style)
   if (style?.locked) {
     const snap = nearest(style.palette)
@@ -205,13 +212,14 @@ export function terrainBackgroundTile(info, style) {
 }
 
 export function terrainVariants(info, style) {
-  if (![2, 3, 5].includes(info.rendererRevision)) return null
+  if (![2, 3, 5, 6, 7].includes(info.rendererRevision)) return null
   const { tileSize, seed, foreground, background } = info
+  const varied = variedTrailRevision(info.rendererRevision)
   const profile = info.renderProfile ?? style
-  const grass = Array.from({ length: 5 }, (_, i) => naturalSurface(foreground, tileSize, seed, i + 1, profile))
-  const water = Array.from({ length: 6 }, (_, i) => naturalSurface(background, tileSize, seed + 1, i, profile))
+  const grass = Array.from({ length: varied ? 4 : 5 }, (_, i) => surfaceFor(info, foreground, seed, i + 1, profile))
+  const water = Array.from({ length: varied ? 5 : 6 }, (_, i) => surfaceFor(info, background, seed + 1, i, profile))
   const transitions = new Map()
-  if (info.rendererRevision === 5) {
+  if (info.rendererRevision === 5 || varied) {
     const { columns, masks } = layout(info.system)
     const alternates = [1, 2].map(variant => tiles(info, profile, variant).image)
     straightMasks.forEach(mask => {

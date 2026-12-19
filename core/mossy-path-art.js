@@ -17,7 +17,7 @@ const noise = (seed, x, y) => {
   return (n ^ n >>> 16) >>> 0
 }
 
-export function mossyStoneTile(size, seed, variant = 0, style = {}) {
+export function mossyStoneTile(size, seed, variant = 0, style = {}, { varied = false } = {}) {
   check(Number.isInteger(size) && size >= 4 && size <= 64, 'Mossy path tiles must be 4–64 pixels')
   const ramp = style.materials?.stone ?? stoneDefault
   check(Array.isArray(ramp) && ramp.length === 4, 'Expected four stone colors')
@@ -53,12 +53,13 @@ export function mossyStoneTile(size, seed, variant = 0, style = {}) {
   for (let y = 0; y < period; y++) for (let x = 0; x < period; x++) {
     const edge = Math.min(x, y, period - x, period - y)
     const fade = Math.min(1, Math.max(0, edge - 1) / Math.max(2, unit * .44))
+    const strength = varied ? 1.7 + (variant % 3) * .36 : 1
     const waveX = Math.sin(y / period * Math.PI * 4) * unit * .1
     const waveY = Math.cos(x / period * Math.PI * 6) * unit * .075
     let first = Infinity, next = Infinity, index = 0
     sites.forEach((site, i) => {
-      const dx = dist(wrap(x + waveX + site.dx * fade, period), site.x)
-      const dy = dist(wrap(y + waveY + site.dy * fade, period), site.y)
+      const dx = dist(wrap(x + waveX + site.dx * fade * strength, period), site.x)
+      const dy = dist(wrap(y + waveY + site.dy * fade * strength, period), site.y)
       // Blend squared and rectilinear metrics: no perfect squares or regular gemstones.
       const d = (dx * dx / site.shape + dy * dy * site.shape + Math.max(dx, dy) ** 2 * .35) * site.density
       if (d < first) { next = first; first = d; index = i }
@@ -81,14 +82,20 @@ export function mossyStoneTile(size, seed, variant = 0, style = {}) {
     // otherwise sample variant-specific interior geometry around the join.
     const high = !joined && (get(x - 1, y) !== index || get(x, y - 1) !== index)
     const low = !joined && (get(x + 1, y) !== index || get(x, y + 1) !== index)
-    let rgba = fill[tone]
+    // Keep fixed edge colours, but let slab values change toward the
+    // interior. Low-amplitude lighting breaks the repeated dark diamonds.
+    const toneFade = varied ? Math.max(0, Math.min(1, (edge - 2) / 8)) : 0
+    const alternateTone = (tone + variant + (index % 3 === 0 ? 1 : 0)) % 3
+    const toneColor = ramp => toneFade === 0 || variant === 0 ? ramp[tone] :
+      palette(mix(ramp[tone], ramp[alternateTone], toneFade * .82))
+    let rgba = toneColor(fill)
     const colonized = cluster % 11 < 2
     if (gap < .56) rgba = colonized ? moss : mortar
     else if (gap < 1.45 && colonized && tiny % 7 < 4) rgba = tiny % 3 ? moss : mossLight
-    else if (high || gap < .88 && (tiny & 7) === 0) rgba = bevel[tone]
+    else if (high || gap < .88 && (tiny & 7) === 0) rgba = toneColor(bevel)
     else if (low || gap < .94) rgba = shade
     else if (!joined && (cluster & 31) === 0 && ((x + 2 * y + index) % 7 === 1)) rgba = crack
-    else if (tiny % 83 === 0) rgba = bevel[tone]
+    else if (tiny % 83 === 0) rgba = toneColor(bevel)
     set(image, xx, yy, rgba)
   }
   return image

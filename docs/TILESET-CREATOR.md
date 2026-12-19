@@ -1,4 +1,4 @@
-# Tileset Creator: Grass + Water pilot
+# Tileset Creator
 
 In the Studio, open **Environment → Tileset Creator**. Pick the layout and seed, paint the small terrain grid, and preview. The texture preview, technical QA and export run through the same engine. Save creates a linked atlas and terrain map in one project revision. Export does not write to the project. **Import tileset ZIP** restores a validated SpriteForge package as new linked assets. Existing maps stay in their existing format.
 
@@ -20,9 +20,9 @@ if (first.tileset.sha256.png !== again.tileset.sha256.png) throw Error('Unexpect
 await app.save('tileset.export', request, './grass-water.zip')
 ```
 
-CLI: `printf '%s' '{"system":"blob47","seed":37}' | node cli.js tileset.export - grass-water.zip`. REST: POST `{ "tool": "tileset.preview", "args": { ... } }` to `/api/call`. MCP: discover the `tileset` namespace or use `system.invoke` in compact mode. A preview of a linked terrain map uses `assetId` instead of seed/style; only 32 px Grass + Water linked maps in the supported layouts qualify. The tileset ZIP has no props or gameplay layers. To add those to a saved map, use the [Scene Editor](SCENE-EDITOR.md).
+CLI: `printf '%s' '{"system":"blob47","seed":37}' | node cli.js tileset.export - grass-water.zip`. REST: POST `{ "tool": "tileset.preview", "args": { ... } }` to `/api/call`. MCP: discover the `tileset` namespace or use `system.invoke` in compact mode. A preview of a linked terrain map uses `assetId` instead of seed/style; only supported 32 px terrain pairs and layouts qualify. The tileset ZIP has no props or gameplay layers. To add those to a saved map, use the [Scene Editor](SCENE-EDITOR.md).
 
-The package contains `atlas.png`, `tileset.json`, `map.json`, and reference `preview.png`. Extract the whole package and open its `project.godot` with Godot 4.3+. The demo uses a real `TileMapLayer` and atlas source; it does not display the reference image as a sprite. To open the same resolved terrain in Tiled, open `tiled.tmj` next to `atlas.png`. This is a native JSON map with an embedded tileset, not a Wang ruleset or a Tiled-to-SpriteForge map importer ([Tiled JSON reference](https://doc.mapeditor.org/en/stable/reference/json-map-format/)).
+The package contains `atlas.png`, `tileset.json`, `map.json`, and reference `preview.png`. Extract the whole package and open its `project.godot` with Godot 4.3+. The demo uses a real `TileMapLayer` and atlas source; it does not display the reference image as a sprite. To open the same resolved terrain in Tiled, open `tiled.tmj` next to `atlas.png`. This is a native JSON map and embedded Wang tileset ([Tiled JSON reference](https://doc.mapeditor.org/en/stable/reference/json-map-format/)). See the engine painting instructions below.
 
 ## Verification
 
@@ -34,20 +34,34 @@ node scripts/check-tileset-godot.js ./grass-water.zip ./godot-viewport.png
 node scripts/check-tileset-tiled.js ./grass-water.zip
 ```
 
-The optional Godot screenshot needs a working graphical display and compares each rendered pixel against `preview.png`. Set `TILED_RASTERIZER` to a native `tmxrasterizer` executable to also verify Tiled's raster output; set `QT_QPA_PLATFORM=xcb` if that release needs a graphical display. The pilot viewport matched pixel-for-pixel in Godot 4.8 and the native Tiled 1.12.2 rasterizer. Use this along with a visual check of a wide lake, isolated island, interior corners and a narrow passage. Atlas source tile editing and derived-variant regeneration, collision/navigation, decorative props, animated water, other terrain pairs, and Wang terrain authoring are outside this pilot.
+The optional Godot screenshot needs a working graphical display and compares each rendered pixel against `preview.png`. Set `TILED_RASTERIZER` to a native `tmxrasterizer` executable to also verify Tiled's raster output; set `QT_QPA_PLATFORM=xcb` if that release needs a graphical display. The pilot viewport matched pixel-for-pixel in Godot 4.8 and the native Tiled 1.12.2 rasterizer. Use this along with a visual check of a wide lake, isolated island, interior corners and a narrow passage. Collision/navigation, animated water and full Wang ruleset authoring are outside this workflow.
 
 ## Grass + Mossy Stone path
 
 Choose **Grass + Mossy Stone** under Terrain pair for the second pilot. Grass is the ground (grid `0`) and stone is the brush material (grid `1`). The starter map includes narrow paths, bends, junctions and a wider paved area. Use Blank map to start from grass, then drag the terrain brush or eraser. It fills any grid cells skipped during a fast stroke and refreshes the authoritative autotile preview on release; Undo restores one whole stroke. This mode uses rounded Blob47, renderer revision 5, a curated olive/taupe preset by default, and six deterministic alternatives per base material. Stone edges use chipped transitions and locally grouped moss, not a solid green outline. Each of the four straight edge roles now has two appended alternatives with pixel-identical joining borders. The seed and cell coordinates select a variant; canonical IDs and corners are unchanged. Existing revision 3 maps and Grass + Water recipes retain their original pixels.
 
-For commands, pass `{ "materialPair": "grass-stone", "seed": 37 }` to `tileset.preview`, `tileset.save`, or `tileset.export`. The exported `backgroundTileId` identifies the first grass background tile; the resolved `map.cells` includes alternative IDs. Existing water packages still use their original `waterTileId`. Every map cell is resolved using the same mask and variant rules in the preview, saved terrain, ZIP, Godot and Tiled. Tiled gets a native map with painted cells; it does not yet get a re-editable Wang terrain set.
+For commands, pass `{ "materialPair": "grass-stone", "seed": 37 }` to `tileset.preview`, `tileset.save`, or `tileset.export`. The exported `backgroundTileId` identifies the first grass background tile; the resolved `map.cells` includes alternative IDs. Existing water packages still use their original `waterTileId`. Every map cell is resolved using the same mask and variant rules in the preview, saved terrain, ZIP, Godot and Tiled. Tiled preserves the placed cells and includes the built-in Wang rules.
+
+## Weathered flagstone and worn soil trails
+
+Select **Weathered flagstone path** (renderer 6) or **Worn soil path** (renderer 7). Each 32×32 rounded Blob47 pack has five grass and five full-path graphics plus two art alternates for each of the four straight edges. Both share the same grass when seed and palette match. Flagstone has irregular slab spacing, material value, local moss, and two deliberately cracked versions; soil uses dispersed footworn patches and a restrained warm ramp. Old Mossy Stone and Natural Shore files keep their original art and IDs. Variations are chosen by seed and position; every shared edge matches the canonical role. These are two separate terrain pairs; use separate layers if using both in one world, rather than expecting a three-material brush.
+
+Use `{ "materialPair": "grass-flagstone", "seed": 271 }` or `{ "materialPair": "grass-soil", "seed": 271 }` through SDK, CLI, HTTP or MCP. Generate both example ZIPs and wide-map previews with `node scripts/fixtures/terrain-variety.js`.
+
+## Paint after exporting
+
+- **Godot 4.3+:** import `project.godot`, let textures import, and open **terrain-editable.tscn**. Select the Terrain TileMapLayer, then **Terrains → Connect** for the foreground. The resource already has the side/corner rules. The foreground can be extended with automatic joins. The grass/water background is a regular atlas tile: paint it manually or on a lower layer for new map space; erasing a terrain cell does not restore a background graphic. Run the default project scene (F5) to see the exact exported preview. Godot painting may pick different allowed variants than SpriteForge's position-based seed.
+- **Tiled:** open **tiled.tmj** and select the terrain set in the Terrain Sets panel. Edge16 exports edge rules; Blob47 exports mixed edge/corner rules. Existing GIDs are unchanged. Use the Terrain Brush on patterns the atlas covers. The isolated foreground tile (mask 0) deliberately stays a manual stamp, because its outer edge/corner signature is identical to plain background. For unsupported combinations, place tiles manually. Tiled is free to choose a different art variant while editing.
+- SpriteForge imports its own complete ZIP, not a foreign editor's mutated map or Godot resource. Re-importing this ZIP uses its verified manifests and PNGs; it never executes its bundled engine files.
+
+Native verification: `node scripts/check-native-godot-terrain.js ./grass-flagstone.zip` exercises Connect against every canonical role. For native Tiled raster and re-save, set `TILED_EDITOR` and `TILED_RASTERIZER` to installed binaries, then run `node scripts/check-tiled-terrain-brush.js`.
 
 ### Art references and acceptance
 
 - [SLYNYRD: Top Down Tiles, Part 2](https://www.slynyrd.com/blog/2023/3/26/pixelblog-43-top-down-tiles-part-2) and [Jason Perry: Tiling Tiles](https://finalbossblues.com/tiling-tiles/) explain grouped pixels and keeping texture from competing with the foreground. The pilot places grass texture in clusters and keeps its contrast below the raised stone faces.
 - [SLYNYRD: Bricks, Walls, Doors, and More](https://www.slynyrd.com/blog/2023/7/26/pixelblog-45-bricks-walls-doors-and-more) is a visual reference for stone shape, joint cues and a consistent light direction. The renderer makes its own pixel shapes.
 - [Stonebit Studio’s 32×32 exterior](https://stonebit-studio.itch.io/medieval-village-exterior-3232) and [wildyard’s Medieval Village](https://wildyard.itch.io/medieval-village-top-down-pixel-art-tileset-32x32) are scope and composition references: vary the paving, carry the palette across materials, and handle edges and both corner classes. No marketplace tiles were imported, sampled as assets, or distributed.
-- [Tiled’s terrain reference](https://doc.mapeditor.org/en/stable/manual/terrain/) documents weighted alternatives; the current SpriteForge pilot instead picks deterministic alternatives by seed and map position, so repainting a neighbor does not shuffle the rest of the map.
+- [Tiled’s terrain reference](https://doc.mapeditor.org/en/stable/manual/terrain/) documents weighted alternatives; SpriteForge’s own editor picks deterministic alternatives by seed and map position, so repainting a neighbor does not shuffle the rest of the map.
 
 Visual acceptance is separate from technical acceptance. Inspect the actual map at 1×: the path should stay readable as stone at a bend, a crossing, and a larger clearing; moss should feel local, not form a uniform outline; nearby grass should stay quieter than the road. Technical tests separately check compatible borders, stable IDs, ZIP round-trip, local repaint and engine pixel parity. This is one material pair, not a full village asset pack or general-purpose scene editor.
 

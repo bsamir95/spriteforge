@@ -10,7 +10,9 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
   dialog('Tileset Creator', 'grid-2x2',
     '<p>' + label('Build a terrain tileset. Change the map, preview its seams, and download the tile images and map data.') + '</p>' +
     '<label class="control">' + label('Terrain materials') + '<select name="terrainPair" aria-label="' + label('Terrain materials') + '">' +
-    '<option value="grass-water">' + label('Grass and water') + '</option><option value="grass-stone">' + label('Mossy stone path') + '</option></select></label>' +
+    '<option value="grass-water">' + label('Grass and water') + '</option><option value="grass-stone">' + label('Mossy stone path') + '</option>' +
+    '<option value="grass-flagstone">' + label('Weathered flagstone path') + '</option>' +
+    '<option value="grass-soil">' + label('Worn soil path') + '</option></select></label>' +
     '<p class="muted">' + label('Changing terrain materials resets the practice map.') + '</p>' +
     '<div class="split"><label class="control">' + label('Terrain system') + '<select name="terrainSystem"><option value="blob47">Blob 47</option><option value="edge16">Edge 16</option></select></label>' +
     '<label class="control">' + label('Terrain edges') + '<select name="terrainEdge"><option value="rounded">' + label('Rounded') +
@@ -61,25 +63,29 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
   const rows = form.elements.terrainRows
   const map = $('#terrain-map')
   const { terrainPair, terrainSystem, terrainEdge, terrainSurface, terrainPreset } = form.elements
-  const stone = () => !authoredData && terrainPair.value === 'grass-stone'
-  const material = bit => authoredData ? t(bit === '1' ? 'Foreground' : 'Background') : stone() ? (bit === '1' ? 'Stone' : 'Grass') : (bit === '1' ? 'Grass' : 'Water')
+  const path = () => !authoredData && terrainPair.value !== 'grass-water'
+  const presetLabels = { 'grass-water': 'Grass and water', 'grass-stone': 'Mossy stone path',
+    'grass-flagstone': 'Weathered flagstone path', 'grass-soil': 'Worn soil path' }
+  const material = bit => authoredData ? t(bit === '1' ? 'Foreground' : 'Background')
+    : path() ? (bit === '1' ? terrainPair.value === 'grass-soil' ? 'Soil' : 'Stone' : 'Grass') : (bit === '1' ? 'Grass' : 'Water')
   const status = (key, params) => { if (form.isConnected) $('#terrain-status').textContent = t(key, params) }
   const error = e => { if (form.isConnected) $('#err').textContent = errorText(e) }
   function controls() {
     const fresh = accepted && accepted.version === s.version && projectCurrent()
     const natural = terrainSurface.querySelector('[value=natural]')
-    $('#terrain-surface-hint').textContent = t(authoredData ? 'The authored PNG supplies the tile artwork. Select a cell and assign its role.' : stone()
-      ? 'Mossy stone path uses Blob 47, rounded edges and natural detail.'
+    $('#terrain-surface-hint').textContent = t(authoredData ? 'The authored PNG supplies the tile artwork. Select a cell and assign its role.' : path()
+      ? (terrainPair.value === 'grass-stone' ? 'Mossy stone path uses Blob 47, rounded edges and natural detail.'
+        : 'Includes five ground and five path variations with matching borders.')
       : 'Natural shoreline detail is available with rounded edges. Switch surfaces to compare without changing your map.')
     $('#terrain-legend').textContent = t('0 = {background} · 1 = {foreground}', { background: t(material('0')), foreground: t(material('1')) })
     map.dataset.pair = terrainPair.value
-    terrainPreset.querySelector('[value=shore]').textContent = t(stone() ? 'Mossy stone path' : 'Grass and water')
+    terrainPreset.querySelector('[value=shore]').textContent = t(presetLabels[terrainPair.value])
     natural.disabled = form.elements.terrainEdge.value !== 'rounded' && !source
     if (natural.disabled && natural.selected) form.elements.terrainSurface.value = 'original'
     for (const el of form.querySelectorAll('[data-terrain], input, select, textarea, [data-terrain-cell], [data-authored-cell]')) {
       const linkedSetting = !!(source || authoredData) && /^(terrainPair|terrainSystem|terrainSeed|terrainEdge|terrainPreset|terrainSurface)$/.test(el.name)
-      const stoneSetting = stone() && /^(terrainSystem|terrainEdge|terrainSurface)$/.test(el.name)
-      const locked = linkedSetting || stoneSetting
+      const pathSetting = path() && /^(terrainSystem|terrainEdge|terrainSurface)$/.test(el.name)
+      const locked = linkedSetting || pathSetting
       const noBaseTiles = el.dataset.terrain === 'baseTiles' && (!form.elements.baseForeground.files[0] || !form.elements.baseBackground.files[0])
       const noAuthoredSelection = el.dataset.terrain === 'authoredRole' &&
         (selectedSlot === undefined || !authoredData?.assignments?.length || isAlternate(selectedSlot))
@@ -164,12 +170,13 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     if (recipe?.rendererRevision) {
       const renderer = document.createElement('p')
       renderer.textContent = t('Surface: {surface} · Renderer revision: {revision}', {
-        surface: t(result.tileset.authored ? 'Authored atlas' : recipe.foreground === 'stone' ? 'Mossy stone path' : recipe.rendererRevision === 2 ? 'Natural shoreline' : 'Original'),
+        surface: t(result.tileset.authored ? 'Authored atlas' : recipe.rendererRevision === 6 ? 'Weathered flagstone path' : recipe.rendererRevision === 7 ? 'Worn soil path' : recipe.foreground === 'stone' ? 'Mossy stone path' : recipe.rendererRevision === 2 ? 'Natural shoreline' : 'Original'),
         revision: recipe.rendererRevision,
       })
       panel.append(renderer)
       if (source) {
-        terrainPair.value = recipe.foreground === 'stone' && recipe.background === 'grass' ? 'grass-stone' : 'grass-water'
+        terrainPair.value = recipe.rendererRevision === 6 ? 'grass-flagstone' : recipe.rendererRevision === 7 ? 'grass-soil'
+          : recipe.foreground === 'stone' && recipe.background === 'grass' ? 'grass-stone' : 'grass-water'
         terrainSurface.value = recipe.rendererRevision >= 2 ? 'natural' : 'original'
         form.elements.terrainEdge.value = recipe.edgeStyle
         form.elements.terrainSystem.value = recipe.system
@@ -179,10 +186,12 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     }
     if (qa.variants) {
       const details = document.createElement('p')
-      details.textContent = t(recipe?.foreground === 'stone'
+      details.textContent = t(recipe?.foreground === 'soil'
+        ? 'Variants: {soil} soil, {grass} grass · Variant pairs checked: {pairs} · Seams: {seams}'
+        : recipe?.foreground === 'stone'
         ? 'Variants: {stone} stone, {grass} grass · Variant pairs checked: {pairs} · Seams: {seams}'
         : 'Variants: {grass} grass, {water} water · Variant pairs checked: {pairs} · Seams: {seams}', {
-        grass: qa.variants.distinctGrass, water: qa.variants.distinctWater, stone: qa.variants.distinctStone,
+        grass: qa.variants.distinctGrass, water: qa.variants.distinctWater, stone: qa.variants.distinctStone, soil: qa.variants.distinctSoil,
         pairs: qa.variants.pairsChecked, seams: qa.variants.seams,
       })
       panel.append(details)
@@ -511,8 +520,8 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       paintGrid()
     }
     if (event.target === terrainPair) {
-      if (stone()) {
-        waterOptions = [terrainSystem.value, terrainEdge.value, terrainSurface.value]
+      if (path()) {
+        waterOptions ??= [terrainSystem.value, terrainEdge.value, terrainSurface.value]
         terrainSystem.value = 'blob47'
         terrainEdge.value = 'rounded'
         terrainSurface.value = 'natural'
@@ -520,6 +529,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
         terrainSystem.value = waterOptions[0]
         terrainEdge.value = waterOptions[1]
         terrainSurface.value = waterOptions[2]
+        waterOptions = undefined
       }
       rows.value = ''
       undo.length = 0

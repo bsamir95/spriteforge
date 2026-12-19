@@ -4,7 +4,7 @@ import { findAsset, digest } from './store.js'
 import { layout, maskAt, renderMap, terrainBackgroundTile, terrainSurfaceChoice, terrainVariants, tiles, validateTiles } from './terrain.js'
 import { jsonFile, zip } from './pack.js'
 import { readPackage, decodeReusableZip, reusableData } from './reusable-asset-import.js'
-import { tilesetGodotProjectFiles } from './tileset-godot-project.js'
+import { godotEditableFilenames, tilesetGodotProjectFiles } from './tileset-godot-project.js'
 import { tilesetTiledFiles } from './tileset-tiled.js'
 import { decodeAuthoredPng, readAuthoredAtlas } from './authored-tileset.js'
 import { baseTileAtlas, repairBaseTile } from './base-tile-atlas.js'
@@ -47,16 +47,16 @@ const tuple = z.tuple([hex, hex, hex, hex])
 const paletteSchema = z.array(hex).min(1).max(64)
 const profileSchema = z.strictObject({
   palette: paletteSchema, locked: z.boolean(),
-  materials: z.strictObject({ grass: tuple.optional(), water: tuple.optional(), stone: tuple.optional() }),
+  materials: z.strictObject({ grass: tuple.optional(), water: tuple.optional(), stone: tuple.optional(), soil: tuple.optional() }),
 })
 const recipeSchema = z.strictObject({
-  version: z.literal(1), rendererRevision: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5)]), tileSize: z.literal(tileSize),
-  foreground: z.enum(['grass','stone']), background: z.enum(['water','grass']),
+  version: z.literal(1), rendererRevision: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5), z.literal(6), z.literal(7)]), tileSize: z.literal(tileSize),
+  foreground: z.enum(['grass','stone','soil']), background: z.enum(['water','grass']),
   system: systemSchema, edgeStyle: styleSchema, seed: int(0, 2147483647), extend: z.boolean(),
   preset: z.enum(['shore', 'project']), profile: profileSchema,
 }).refine(r => r.rendererRevision < 2 || r.edgeStyle === 'rounded', 'Natural surface requires rounded edges')
-  .refine(r => r.rendererRevision >= 3 ? r.system === 'blob47' && r.foreground === 'stone' && r.background === 'grass'
-    : r.foreground === 'grass' && r.background === 'water', 'Mossy path requires rounded Blob47 and stone over grass')
+  .refine(r => r.rendererRevision >= 3 ? r.system === 'blob47' && r.foreground === (r.rendererRevision === 7 ? 'soil' : 'stone') && r.background === 'grass'
+    : r.foreground === 'grass' && r.background === 'water', 'Trail presets require rounded Blob47 and a compatible foreground over grass')
 const shore = {
   locked: true,
   palette: ['#35582e','#477438','#639440','#79a94a','#98bf56','#b6d27c',
@@ -80,8 +80,13 @@ const mossyShore = {
   materials: { grass: ['#485834','#5f7541','#6c8148','#7b8d51'],
     stone: ['#514e42','#756c59','#94866d','#a99c80'] },
 }
+const earthenTrail = {
+  locked: true,
+  palette: [...mossyShore.palette, '#63503f', '#81694e', '#947956', '#a88a61', '#70593f', '#8b7250'],
+  materials: { ...mossyShore.materials, soil: ['#63503f','#81694e','#947956','#a88a61'] },
+}
 function profile(style, stonePath = false) {
-  const { palette, locked, materials: { grass, water, stone } = {} } = style
+  const { palette, locked, materials: { grass, water, stone, soil } = {} } = style
   return profileSchema.parse({ palette: palette.map(c => c.toLowerCase()), locked, materials: {
     ...(grass ? { grass: grass.map(c => c.toLowerCase()) } : {}),
     ...(water && !stonePath ? { water: water.map(c => c.toLowerCase()) } : {}),
@@ -107,7 +112,7 @@ const fields = {
   seed: int(0, 2147483647).optional(), preset: z.enum(['shore', 'project']).optional(),
   assetId: id.optional(), grid: gridSchema.optional(), recipe: recipeSchema.optional(),
   surface: z.enum(['original', 'natural']).optional(),
-  materialPair: z.enum(['grass-water', 'grass-stone']).optional(),
+  materialPair: z.enum(['grass-water', 'grass-stone', 'grass-flagstone', 'grass-soil']).optional(),
   authored: authoredSchema.optional(), baseTiles: baseTilesSchema.optional(),
 }
 const example = { system: 'blob47', seed: 37 }
@@ -152,7 +157,7 @@ function source(ctx, o) {
     check(map.grid && map.atlasId, 'Choose a linked tilemap with a compatible atlas')
     const asset = findAsset(ctx.p, map.atlasId)
     const info = asset.tileset
-    const isStone = info?.foreground === 'stone' && info.background === 'grass' && info.rendererRevision >= 3
+    const isStone = ['stone','soil'].includes(info?.foreground) && info.background === 'grass' && info.rendererRevision >= 3
     check(info && map.tileSize === tileSize && info.tileSize === tileSize &&
       (isStone ? info.system === 'blob47' : info.foreground === 'grass' && info.background === 'water' &&
         ['edge16','blob47'].includes(info.system)), 'Existing map must use a supported 32px terrain pair')
@@ -170,17 +175,19 @@ function source(ctx, o) {
     }
     return { image: storedAtlas, grid, recipe, storedMap: map, originalInfo: info }
   }
-  const isStone = o.materialPair === 'grass-stone'
-  const preset = o.preset ?? 'shore', revision = isStone ? 5 : o.surface === 'natural' ? 2 : 1
-  check(!isStone || o.surface !== 'original', 'Mossy path requires Natural surface')
+  const isPath = ['grass-stone', 'grass-flagstone', 'grass-soil'].includes(o.materialPair)
+  const isSoil = o.materialPair === 'grass-soil'
+  const preset = o.preset ?? 'shore'
+  const revision = isSoil ? 7 : o.materialPair === 'grass-flagstone' ? 6 : isPath ? 5 : o.surface === 'natural' ? 2 : 1
+  check(!isPath || o.surface !== 'original', 'Trail presets require Natural surface')
   const recipe = o.recipe ?? recipeSchema.parse({
-    version: 1, rendererRevision: revision, tileSize, foreground: isStone ? 'stone' : 'grass',
-    background: isStone ? 'grass' : 'water',
+    version: 1, rendererRevision: revision, tileSize, foreground: isPath ? (isSoil ? 'soil' : 'stone') : 'grass',
+    background: isPath ? 'grass' : 'water',
     system: o.system ?? 'blob47', seed: o.seed ?? 37, edgeStyle: o.edgeStyle ?? 'rounded',
-    extend: false, preset, profile: profile(preset === 'shore' ? (isStone ? mossyShore : revision === 2 ? naturalShore : shore) : ctx.p.style, isStone),
+    extend: false, preset, profile: profile(preset === 'shore' ? (isSoil ? earthenTrail : isPath ? mossyShore : revision === 2 ? naturalShore : shore) : ctx.p.style, isPath),
   })
   check(recipe.rendererRevision !== 4, 'An authored recipe requires its source PNG and tile assignments')
-  return { image: tiles(recipe, recipe.profile).image, grid: o.grid ?? (recipe.foreground === 'stone' ? stonePilotGrid : pilotGrid), recipe }
+  return { image: tiles(recipe, recipe.profile).image, grid: o.grid ?? (recipe.background === 'grass' ? stonePilotGrid : pilotGrid), recipe }
 }
 const rgba = image => digest(image.data)
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
@@ -200,7 +207,7 @@ function paletteOf(image, allowed) {
 }
 function appendRows(recipe, columns) {
   // Original adds one base water tile. Natural adds six water and five interior grass alternatives.
-  return Math.ceil((recipe.rendererRevision === 5 ? 19 : [2, 3].includes(recipe.rendererRevision) ? 11 : 1) / columns)
+  return Math.ceil((recipe.rendererRevision >= 6 ? 17 : recipe.rendererRevision === 5 ? 19 : [2, 3].includes(recipe.rendererRevision) ? 11 : 1) / columns)
 }
 function edgePixels(tile, side) {
   const { w, h, data } = tile
@@ -243,8 +250,8 @@ function variantQa(entries, byId, choices, lookup, recipe, transitionIds) {
       pairsChecked++
       if (!same(side(baseId, sideIndex), side(id, sideIndex))) seams++
     }
-  return recipe.foreground === 'stone'
-    ? { pairsChecked, seams, distinctStone: distinct(foreground), distinctGrass: distinct(background),
+  return recipe.background === 'grass'
+    ? { pairsChecked, seams, [recipe.foreground === 'soil' ? 'distinctSoil' : 'distinctStone']: distinct(foreground), distinctGrass: distinct(background),
       ...(transitionIds.size ? { distinctTransitions: Object.fromEntries([...transitionIds].map(([id, ids]) => [id, distinct(ids)])) } : {}) }
     : { pairsChecked, seams, distinctGrass: distinct(foreground), distinctWater: distinct(background) }
 }
@@ -362,8 +369,8 @@ function assertMatchingMap(ctx, pilot, o) {
 function save(ctx, pilot, name) {
   permitted(pilot)
   const { p, store } = ctx
-  const nameBase = name ?? (pilot.authored ? 'Imported PNG' : pilot.recipe.foreground === 'stone'
-    ? 'Grass + Mossy Stone' : 'Grass + Water') + ' (' + pilot.recipe.system + ')'
+  const nameBase = name ?? (pilot.authored ? 'Imported PNG' : pilot.recipe.rendererRevision === 6 ? 'Grass + Flagstone' : pilot.recipe.foreground === 'soil' ? 'Grass + Soil'
+    : pilot.recipe.foreground === 'stone' ? 'Grass + Mossy Stone' : 'Grass + Water') + ' (' + pilot.recipe.system + ')'
   const layers = pilot.authored
     ? [{ name: 'Resolved tiles', image: pilot.atlas }, { name: 'Imported source atlas', image: pilot.authored.source }]
     : [{ name: 'Tiles', image: pilot.image }]
@@ -382,7 +389,7 @@ function save(ctx, pilot, name) {
   return { assetId: map.id, atlasId: a.id, ...publicResult(pilot) }
 }
 
-register('tileset.preview', 'Preview a 32px terrain without changing the project. For a new Blob47 atlas from two seamless opaque 32px tiles, pass baseTiles with foregroundAssetId/backgroundAssetId or foregroundPng/backgroundPng. Opt into repairEdges or variants to preview safe edge repair or additional visuals.',
+register('tileset.preview', 'Preview 32px terrain without changing the project. Use grass-flagstone or grass-soil for five grass and five path variations. For a new Blob47 atlas from two seamless opaque 32px tiles, pass baseTiles with foregroundAssetId/backgroundAssetId or foregroundPng/backgroundPng. Opt into repairEdges or variants to preview safe edge repair or additional visuals.',
   fields, example, (ctx,o) => {
     const p = inspect(source(ctx,o))
     assertMatchingMap(ctx,p,o)
@@ -391,15 +398,15 @@ register('tileset.preview', 'Preview a 32px terrain without changing the project
       ...(p.baseTileRepair ? { baseTileRepair: p.baseTileRepair } : {}),
       fileName: 'preview.png', mimeType: 'image/png' }
   }, 'read')
-register('tileset.export', 'Export a validated terrain atlas, stable tile IDs, cell map, and complete Godot project.',
+register('tileset.export', 'Export a validated atlas and stable map, plus editable Godot terrain and native Tiled Wang rules.',
   fields, example, (ctx,o) => {
     const p = inspect(source(ctx,o))
     assertMatchingMap(ctx,p,o)
     permitted(p)
     const bytes = zip({ 'atlas.png': p.atlasBytes, 'preview.png': p.mapBytes, 'tileset.json': jsonFile(p.tileset),
-      'map.json': jsonFile(p.map), ...(p.sourceBytes ? { 'source-atlas.png': p.sourceBytes } : {}), ...tilesetTiledFiles(p.tileset, p.map), ...Object.fromEntries(Object.entries(tilesetGodotProjectFiles())
+      'map.json': jsonFile(p.map), ...(p.sourceBytes ? { 'source-atlas.png': p.sourceBytes } : {}), ...tilesetTiledFiles(p.tileset, p.map), ...Object.fromEntries(Object.entries(tilesetGodotProjectFiles(p.tileset, p.map))
         .map(([name, content]) => [name, Buffer.from(content, 'utf8')])) }, { mtime: new Date(2000, 0, 1) })
-    return { ...publicResult(p), data: bytes.toString('base64'), fileName: (p.authored ? 'authored-atlas-' : p.recipe.foreground === 'stone' ? 'grass-mossy-stone-' : 'grass-water-') + p.recipe.system + '.zip',
+    return { ...publicResult(p), data: bytes.toString('base64'), fileName: (p.authored ? 'authored-atlas-' : p.recipe.rendererRevision === 6 ? 'grass-flagstone-' : p.recipe.foreground === 'soil' ? 'grass-soil-' : p.recipe.foreground === 'stone' ? 'grass-mossy-stone-' : 'grass-water-') + p.recipe.system + '.zip',
       mimeType: 'application/zip' }
   }, 'read')
 const name = z.string().trim().min(1).max(96).optional()
@@ -416,9 +423,11 @@ register('tileset.import', 'Import a SpriteForge terrain package after verifying
       ...Object.keys(tilesetGodotProjectFiles()).map(file => [file, 64_000]),
     ])
     const withTiled = new Map([...allowed, ['tiled.tmj', 128_000]])
-    const files = readPackage(decodeReusableZip(o.data), count => count === allowed.size + 2
-      ? new Map([...withTiled, ['source-atlas.png', 1_050_000]])
-      : count === allowed.size + 1 ? withTiled : allowed, 9_000_000)
+    const withSource = entries => new Map([...entries, ['source-atlas.png', 1_050_000]])
+    const withNative = new Map([...withTiled, ...godotEditableFilenames.map(file => [file, 256_000])])
+    const allowedByCount = new Map([allowed, withTiled, withSource(withTiled), withNative, withSource(withNative)]
+      .map(entries => [entries.size, entries]))
+    const files = readPackage(decodeReusableZip(o.data), count => allowedByCount.get(count) ?? allowed, 9_000_000)
     let tilesetMeta, mapMeta, full
     try {
       tilesetMeta = JSON.parse(files['tileset.json'].toString('utf8'))
