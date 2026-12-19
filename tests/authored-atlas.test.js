@@ -50,11 +50,10 @@ function stamp(tile, palette) {
     set(tile, 16 + dx, 16 + dy, accent);
   return accent;
 }
-function editedAtlas(call) {
+async function editedAtlas(call) {
+  const current = await call("tileset.preview", { materialPair: "grass-stone", seed: 37, grid });
   return call("tileset.preview", {
-    materialPair: "grass-stone",
-    seed: 37,
-    grid,
+    recipe: { ...current.tileset.recipe, rendererRevision: 3 }, grid,
   }).then((stone) => {
     const sourceImage = decode(bytes(stone.atlasData));
     const source = bitmap(256, 224);

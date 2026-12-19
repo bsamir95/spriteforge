@@ -183,6 +183,33 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       })
       panel.append(background)
     }
+    if (result.tileset?.authored && qa.examples?.length) {
+      const details = document.createElement('details')
+      const summary = document.createElement('summary')
+      summary.textContent = t('Locate seam mismatches in source atlas')
+      details.append(summary)
+      details.open = true
+      const list = document.createElement('ul')
+      for (const seam of qa.examples) {
+        // Foreground-to-foreground diagnostics use canonical tile IDs; background diagnostics
+        // already include source slot IDs, which can differ after a role has been assigned.
+        const slot = seam.sourceTile ?? authoredData?.assignments[seam.tile]?.tileId
+        const neighbor = seam.sourceTile !== undefined ? seam.neighbor : authoredData?.assignments[seam.neighbor]?.tileId
+        if (!Number.isInteger(slot) || !Number.isInteger(neighbor)) continue
+        const row = document.createElement('li')
+        const jump = document.createElement('button')
+        jump.type = 'button'
+        jump.dataset.terrain = 'authoredSeam'
+        jump.dataset.slot = slot
+        jump.textContent = t('Slot {slot} → {neighbor} · {side}, edge pixel {pixel}', {
+          slot, neighbor, side: t(seam.side), pixel: seam.offset + 1,
+        })
+        row.append(jump)
+        list.append(row)
+      }
+      details.append(list)
+      panel.append(details)
+    }
     if (qa.seams !== undefined) {
       const seams = document.createElement('p')
       seams.textContent = t('Seams: {seams}', { seams: typeof qa.seams === 'object' ? JSON.stringify(qa.seams) : qa.seams })
@@ -427,8 +454,9 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     const clicked = event.target.closest('button')
     const key = clicked?.dataset.terrain
     const position = clicked?.dataset.terrainCell
-    if (clicked?.dataset.authoredCell !== undefined) {
-      selectedSlot = Number(clicked.dataset.authoredCell)
+    if (clicked?.dataset.authoredCell !== undefined || key === 'authoredSeam') {
+      selectedSlot = Number(clicked.dataset.authoredCell ?? clicked.dataset.slot)
+      $('#authored-atlas-panel').open = true
       drawAuthored()
       $('[data-authored-cell="' + selectedSlot + '"]')?.focus()
       controls()

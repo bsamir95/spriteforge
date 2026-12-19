@@ -1,5 +1,7 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Locate seam mismatches in source atlas": ["Mənbə atlasında uyğunsuz keçidləri tap", "Найти несовпадающие стыки в исходном атласе"],
+  "Slot {slot} → {neighbor} · {side}, edge pixel {pixel}": ["Xana {slot} → {neighbor} · {side}, kənar pikseli {pixel}", "Ячейка {slot} → {neighbor} · {side}, пиксель края {pixel}"],
   "Assigning a cell already in use swaps the two roles.": ["İstifadədə olan xana seçilərsə, iki rol yerini dəyişir.", "Если выбранная ячейка занята, две роли меняются местами."],
   "Foreground-to-background seams: {background} · Background repeat seams: {repeat}": ["Ön material və fon keçidləri: {background} · Fon təkrarının keçidləri: {repeat}", "Стыки переднего плана с фоном: {background} · Стыки повтора фона: {repeat}"],
   "Import own atlas PNG": ["Öz atlas PNG-ni idxal et", "Импортировать свой PNG-атлас"],

@@ -92,7 +92,7 @@ test("Mossy Stone Path retains blob47 topology, produces exact live brush tile b
   assert.equal(original.tileset.waterTileId, 48);
   const result = await call("tileset.preview", stone);
   const { tileset, map, validation } = result;
-  assert.equal(tileset.recipe.rendererRevision, 3);
+  assert.equal(tileset.recipe.rendererRevision, 5);
   assert.equal(tileset.recipe.foreground, "stone");
   assert.equal(tileset.recipe.background, "grass");
   assert.equal(tileset.backgroundTileId, 48);
@@ -106,6 +106,18 @@ test("Mossy Stone Path retains blob47 topology, produces exact live brush tile b
   assert.equal(validation.variants.seams, 0);
   assert.ok(validation.variants.pairsChecked > 338);
   assert.deepEqual(map.grid, grid);
+  assert.equal(Object.keys(tileset.transitionVariants).length, 4);
+  const usedStraightMasks = new Set();
+  for (const [key, ids] of Object.entries(tileset.transitionVariants)) {
+    assert.equal(ids[0], Number(key));
+    assert.equal(ids.length, 3);
+    assert.equal(validation.variants.distinctTransitions[key], 3);
+    const mask = tileset.tiles[ids[0]].mask;
+    assert.ok([55, 110, 155, 205].includes(mask));
+    assert.ok(ids.every((id) => tileset.tiles.find((tile) => tile.id === id)?.mask === mask));
+    ids.filter((id) => map.cells.includes(id)).forEach((id) => usedStraightMasks.add(id));
+  }
+  assert.ok(usedStraightMasks.size > 4, 'map actually uses alternate straight tiles');
   assert.deepEqual([map.width, map.height], [18, 10]);
   assert.equal(map.cells.length, 180);
   const decoded = board(result);
@@ -140,7 +152,7 @@ test("Mossy Stone Path retains blob47 topology, produces exact live brush tile b
     if (material === "stone") {
       const baseId = tileset.lookup[rawAt(x, y)];
       assert.ok(
-        id === baseId ||
+        id === baseId || tileset.transitionVariants[baseId]?.includes(id) ||
           (baseId === tileset.lookup[255] &&
             tileset.variants.stone.includes(id)),
       );

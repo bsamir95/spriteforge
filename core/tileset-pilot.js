@@ -49,7 +49,7 @@ const profileSchema = z.strictObject({
   materials: z.strictObject({ grass: tuple.optional(), water: tuple.optional(), stone: tuple.optional() }),
 })
 const recipeSchema = z.strictObject({
-  version: z.literal(1), rendererRevision: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]), tileSize: z.literal(tileSize),
+  version: z.literal(1), rendererRevision: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5)]), tileSize: z.literal(tileSize),
   foreground: z.enum(['grass','stone']), background: z.enum(['water','grass']),
   system: systemSchema, edgeStyle: styleSchema, seed: int(0, 2147483647), extend: z.boolean(),
   preset: z.enum(['shore', 'project']), profile: profileSchema,
@@ -139,7 +139,7 @@ function source(ctx, o) {
     return { image: storedAtlas, grid, recipe, storedMap: map, originalInfo: info }
   }
   const isStone = o.materialPair === 'grass-stone'
-  const preset = o.preset ?? 'shore', revision = isStone ? 3 : o.surface === 'natural' ? 2 : 1
+  const preset = o.preset ?? 'shore', revision = isStone ? 5 : o.surface === 'natural' ? 2 : 1
   check(!isStone || o.surface !== 'original', 'Mossy path requires Natural surface')
   const recipe = o.recipe ?? recipeSchema.parse({
     version: 1, rendererRevision: revision, tileSize, foreground: isStone ? 'stone' : 'grass',
@@ -148,7 +148,7 @@ function source(ctx, o) {
     extend: false, preset, profile: profile(preset === 'shore' ? (isStone ? mossyShore : revision === 2 ? naturalShore : shore) : ctx.p.style, isStone),
   })
   check(recipe.rendererRevision !== 4, 'An authored recipe requires its source PNG and tile assignments')
-  return { image: tiles(recipe, recipe.profile).image, grid: o.grid ?? (recipe.rendererRevision === 3 ? stonePilotGrid : pilotGrid), recipe }
+  return { image: tiles(recipe, recipe.profile).image, grid: o.grid ?? (recipe.foreground === 'stone' ? stonePilotGrid : pilotGrid), recipe }
 }
 const rgba = image => digest(image.data)
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
@@ -168,7 +168,7 @@ function paletteOf(image, allowed) {
 }
 function appendRows(recipe, columns) {
   // Original adds one base water tile. Natural adds six water and five interior grass alternatives.
-  return Math.ceil(([2, 3].includes(recipe.rendererRevision) ? 11 : 1) / columns)
+  return Math.ceil((recipe.rendererRevision === 5 ? 19 : [2, 3].includes(recipe.rendererRevision) ? 11 : 1) / columns)
 }
 function edgePixels(tile, side) {
   const { w, h, data } = tile
@@ -178,7 +178,7 @@ function edgePixels(tile, side) {
     return data.readUInt32BE((y * w + x) * 4)
   })
 }
-function variantQa(entries, byId, choices, lookup, recipe) {
+function variantQa(entries, byId, choices, lookup, recipe, transitionIds) {
   const variantBorders = new Map()
   const side = (id, n) => {
     if (!variantBorders.has(id)) variantBorders.set(id, Array.from({ length: 4 }, (_, i) => edgePixels(byId.get(id), i)))
@@ -204,8 +204,16 @@ function variantQa(entries, byId, choices, lookup, recipe) {
     if (e.id === lookup[255]) for (const id of foreground) match(e.id, id, side)
   }
   const distinct = ids => new Set(ids.map(id => rgba(byId.get(id)))).size
-  return recipe.rendererRevision === 3
-    ? { pairsChecked, seams, distinctStone: distinct(foreground), distinctGrass: distinct(background) }
+  // Validate same-oriented borders against the canonical role, not an
+  // opposite border: that role alone may intentionally have different sides.
+  for (const [baseId, ids] of transitionIds)
+    for (const id of ids.slice(1)) for (let sideIndex = 0; sideIndex < 4; sideIndex++) {
+      pairsChecked++
+      if (!same(side(baseId, sideIndex), side(id, sideIndex))) seams++
+    }
+  return recipe.foreground === 'stone'
+    ? { pairsChecked, seams, distinctStone: distinct(foreground), distinctGrass: distinct(background),
+      ...(transitionIds.size ? { distinctTransitions: Object.fromEntries([...transitionIds].map(([id, ids]) => [id, distinct(ids)])) } : {}) }
     : { pairsChecked, seams, distinctGrass: distinct(foreground), distinctWater: distinct(background) }
 }
 function inspect(input) {
@@ -233,20 +241,35 @@ function inspect(input) {
   })
   addTiles(water, recipe.background, backgroundTileId, null)
   addTiles(grass, recipe.foreground, backgroundTileId + water.length, masks[lookup[255]])
+  const transitionIds = new Map()
+  for (const [baseId, alternatives] of variants?.transitions ?? []) {
+    const ids = [baseId]
+    for (const tile of alternatives) {
+      const id = backgroundTileId + entries.length - masks.length
+      const col = id % columns, row = Math.floor(id / columns)
+      entries.push({ id, col, row, mask: masks[baseId], material: recipe.foreground })
+      blit(atlas, tile, col * tileSize, row * tileSize)
+      ids.push(id)
+    }
+    transitionIds.set(baseId, ids)
+  }
   const width = grid[0].length, height = grid.length
   const cells = grid.flatMap((row,y) => [...row].map((v,x) => {
     const baseId = lookup[maskAt(grid,x,y,recipe.extend)]
-    if (v === '1' && baseId !== lookup[255]) return baseId
+    if (v === '1' && baseId !== lookup[255]) {
+      const ids = transitionIds.get(baseId)
+      return ids ? ids[terrainSurfaceChoice(x,y,recipe.seed,ids.length)] : baseId
+    }
     const ids = variantIds[v === '1' ? recipe.foreground : recipe.background]
     return ids[terrainSurfaceChoice(x,y,recipe.seed,ids.length)]
   }))
   if (input.storedAtlas) check(input.storedAtlas.data.equals(atlas.data),
     'Saved normalized atlas differs from its source PNG and role assignments', 'CONFLICT')
-  const preview = renderMap(grid, authored ? atlas : image, info, recipe.profile)
+  const preview = renderMap(grid, authored ? atlas : image, info, recipe.profile, undefined, undefined, variants)
   const recomposed = bitmap(preview.w, preview.h)
   const byId = new Map(entries.map(e => [e.id, region(atlas, e.col * tileSize, e.row * tileSize, tileSize, tileSize)]))
   if (variants) {
-    validation.variants = variantQa(entries, byId, variantIds, lookup, recipe)
+    validation.variants = variantQa(entries, byId, variantIds, lookup, recipe, transitionIds)
     if (validation.variants.seams) validation.errors.push('Natural variants have incompatible edges')
   }
   cells.forEach((id,i) => blit(recomposed, byId.get(id), (i%width)*tileSize, Math.floor(i/width)*tileSize))
@@ -272,7 +295,7 @@ function inspect(input) {
     sha256: { png: digest(sourceBytes), rgba: rgba(authored.source) } } : null
   if (authoredMeta) info.authored = authoredMeta
   const tileset = { schemaVersion: 1, tileSize, system: recipe.system, columns, rows, ...(recipe.rendererRevision >= 3 ? { backgroundTileId } : { waterTileId: backgroundTileId }),
-    image: 'atlas.png', lookup, directions, tiles: entries, ...(variants ? { variants: variantIds } : {}), ...(authoredMeta ? { authored: authoredMeta } : {}), recipe, palette: colors.colors, sha256 }
+    image: 'atlas.png', lookup, directions, tiles: entries, ...(variants ? { variants: variantIds } : {}), ...(transitionIds.size ? { transitionVariants: Object.fromEntries(transitionIds) } : {}), ...(authoredMeta ? { authored: authoredMeta } : {}), recipe, palette: colors.colors, sha256 }
   const map = { schemaVersion: 1, width, height, tileSize, tileset: 'tileset.json', grid, cells,
     atlasSha256: sha256.png, sha256: { png: digest(mapBytes), rgba: rgba(preview) } }
   return { ...input, info, validation, tileset, map, preview, atlas, atlasBytes, mapBytes, sourceBytes }
@@ -295,7 +318,7 @@ function assertMatchingMap(ctx, pilot, o) {
 function save(ctx, pilot, name) {
   permitted(pilot)
   const { p, store } = ctx
-  const nameBase = name ?? (pilot.authored ? 'Imported PNG' : pilot.recipe.rendererRevision === 3
+  const nameBase = name ?? (pilot.authored ? 'Imported PNG' : pilot.recipe.foreground === 'stone'
     ? 'Grass + Mossy Stone' : 'Grass + Water') + ' (' + pilot.recipe.system + ')'
   const layers = pilot.authored
     ? [{ name: 'Resolved tiles', image: pilot.atlas }, { name: 'Imported source atlas', image: pilot.authored.source }]
@@ -331,7 +354,7 @@ register('tileset.export', 'Export a validated terrain atlas, stable tile IDs, c
     const bytes = zip({ 'atlas.png': p.atlasBytes, 'preview.png': p.mapBytes, 'tileset.json': jsonFile(p.tileset),
       'map.json': jsonFile(p.map), ...(p.sourceBytes ? { 'source-atlas.png': p.sourceBytes } : {}), ...tilesetTiledFiles(p.tileset, p.map), ...Object.fromEntries(Object.entries(tilesetGodotProjectFiles())
         .map(([name, content]) => [name, Buffer.from(content, 'utf8')])) }, { mtime: new Date(2000, 0, 1) })
-    return { ...publicResult(p), data: bytes.toString('base64'), fileName: (p.authored ? 'authored-atlas-' : p.recipe.rendererRevision === 3 ? 'grass-mossy-stone-' : 'grass-water-') + p.recipe.system + '.zip',
+    return { ...publicResult(p), data: bytes.toString('base64'), fileName: (p.authored ? 'authored-atlas-' : p.recipe.foreground === 'stone' ? 'grass-mossy-stone-' : 'grass-water-') + p.recipe.system + '.zip',
       mimeType: 'application/zip' }
   }, 'read')
 const name = z.string().trim().min(1).max(96).optional()

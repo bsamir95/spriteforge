@@ -85,16 +85,20 @@ function transitionPixel(distance, foreground, background, water) {
   if (!water) return background
   return distance >= -2 ? [149, 224, 210, 255] : tint(background, 22)
 }
-export function tiles(config, style) {
+const straightMasks = [55, 110, 155, 205]
+const stoneRevision = revision => revision === 3 || revision === 5
+
+export function tiles(config, style, transitionVariant = 0) {
   let { tileSize: s, foreground, background, seed, system } = config
   const info = { ...config, ...layout(system) }
   const natural = config.rendererRevision >= 2
-  const fg = natural ? naturalSurface(foreground, s, seed, 0, style) : texture(foreground, s, s, seed, style),
-    bg = natural ? naturalSurface(background, s, seed + 1, 0, style) : texture(background, s, s, seed + 1, style)
+  const fg = natural ? naturalSurface(foreground, s, seed, transitionVariant, style) : texture(foreground, s, s, seed, style),
+    bg = natural ? naturalSurface(background, s, seed + 1, transitionVariant, style) : texture(background, s, s, seed + 1, style)
   const snap = style?.locked ? nearest(style.palette) : (c) => c
   let { columns, masks } = info,
     image = bitmap(columns * s, Math.ceil(masks.length / columns) * s)
   masks.forEach((m, i) => {
+    if (transitionVariant && !straightMasks.includes(m)) return
     for (let y = 0; y < s; y++)
       for (let x = 0; x < s; x++) {
         const edge = [y, s - x - 1, s - y - 1, x],
@@ -105,12 +109,12 @@ export function tiles(config, style) {
           // to zero on the joins so it never changes a neighboring tile.
           if (natural && distance > -5 && distance < 3) {
             const taper = Math.min(1, Math.min(...edge) / 4)
-            const phase = (seed % 521) * 0.27
+            const phase = (seed % 521) * 0.27 + transitionVariant * 2.21
             distance += taper * (1.4 * Math.sin(x * 0.43 + y * 0.31 + phase)
               + 0.55 * Math.sin(x * 0.92 - y * 0.74 + (m & 15) * 0.39))
           }
           const foregroundPixel = get(fg, x, y), backgroundPixel = get(bg, x, y)
-          const naturalEdge = config.rendererRevision === 3 ? mossyPathPixel : naturalCoastPixel
+          const naturalEdge = stoneRevision(config.rendererRevision) ? mossyPathPixel : naturalCoastPixel
           const pixel = natural ? naturalEdge(distance, foregroundPixel, backgroundPixel, x, y, s, style)
             : transitionPixel(distance, foregroundPixel, backgroundPixel, background === 'water')
           set(image, (i % columns) * s + x, Math.floor(i / columns) * s + y, snap(pixel))
@@ -201,12 +205,22 @@ export function terrainBackgroundTile(info, style) {
 }
 
 export function terrainVariants(info, style) {
-  if (![2, 3].includes(info.rendererRevision)) return null
+  if (![2, 3, 5].includes(info.rendererRevision)) return null
   const { tileSize, seed, foreground, background } = info
   const profile = info.renderProfile ?? style
   const grass = Array.from({ length: 5 }, (_, i) => naturalSurface(foreground, tileSize, seed, i + 1, profile))
   const water = Array.from({ length: 6 }, (_, i) => naturalSurface(background, tileSize, seed + 1, i, profile))
-  return { grass, water }
+  const transitions = new Map()
+  if (info.rendererRevision === 5) {
+    const { columns, masks } = layout(info.system)
+    const alternates = [1, 2].map(variant => tiles(info, profile, variant).image)
+    straightMasks.forEach(mask => {
+      const index = masks.indexOf(mask)
+      transitions.set(index, alternates.map(image =>
+        region(image, index % columns * tileSize, Math.floor(index / columns) * tileSize, tileSize, tileSize)))
+    })
+  }
+  return { grass, water, transitions }
 }
 
 export function terrainSurfaceChoice(x, y, seed, count) {
@@ -216,7 +230,7 @@ export function terrainSurfaceChoice(x, y, seed, count) {
   return ((n ^ n >>> 16) >>> 0) % count
 }
 
-export function renderMap(grid, atlas, info, style, target, cells) {
+export function renderMap(grid, atlas, info, style, target, cells, variants = terrainVariants(info, style)) {
   const { tileSize: s, columns, lookup } = info
   check(
     grid.every((row) => row.length === grid[0].length),
@@ -226,7 +240,6 @@ export function renderMap(grid, atlas, info, style, target, cells) {
     h = grid.length * s
   check(w <= 2048 && h <= 2048, 'Map exceeds 2048px per side')
   let result = target ?? bitmap(w, h)
-  const variants = terrainVariants(info, style)
   const blank = info.rendererRevision === 4
     ? region(atlas, 0, Math.ceil(info.masks.length / columns) * s, s, s)
     : variants?.water[0] ?? terrainBackgroundTile(info, info.renderProfile ?? style)
@@ -239,6 +252,12 @@ export function renderMap(grid, atlas, info, style, target, cells) {
       else if (i === lookup[255]) {
         const choice = terrainSurfaceChoice(x, y, info.seed, variants.grass.length + 1)
         if (choice) src = variants.grass[choice - 1]
+      } else {
+        const alternates = variants.transitions.get(i)
+        if (alternates) {
+          const choice = terrainSurfaceChoice(x, y, info.seed, alternates.length + 1)
+          if (choice) src = alternates[choice - 1]
+        }
       }
     }
     for (let v = 0; v < s; v++) {
