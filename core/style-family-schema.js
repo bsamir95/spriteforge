@@ -1,0 +1,54 @@
+import { z, id, label } from './registry.js'
+import { check } from './raster.js'
+
+export const familyStyles = Object.freeze([
+  { id: 'flat', label: 'Flat' },
+  { id: 'cartoon', label: 'Cartoon' },
+  { id: 'wash', label: 'Color Wash' },
+  { id: 'ink', label: 'Ink' },
+  { id: 'neon', label: 'Neon' },
+])
+export const styleId = z.enum(familyStyles.map((s) => s.id))
+export const roleNames = ['base', 'light', 'shade', 'accent', 'glass', 'ink', 'detail',
+  'foliage', 'foliageLight', 'foliageShade', 'stone', 'stoneLight', 'stoneShade']
+export const roleId = z.enum(roleNames)
+const coordinates = { M: 2, L: 2, H: 1, V: 1, Q: 4, C: 6, Z: 0 }
+const token = /[MLHVQCZ]|-?(?:\d+(?:\.\d+)?|\.\d+)/g
+
+export function validFamilyPath(d) {
+  const parts = d.match(token) ?? []
+  if (parts.length > 525 || parts[0] !== 'M' || d.replace(token, '').replace(/[\s,]/g, '') !== '') return false
+  let drawing = false
+  for (let i = 0; i < parts.length;) {
+    const cmd = parts[i++]
+    const length = coordinates[cmd]
+    if (length === undefined || i + length > parts.length) return false
+    if (cmd === 'M') drawing = true
+    else if (!drawing) return false
+    if (cmd === 'Z') drawing = false
+    for (let j = 0; j < length; j++) {
+      const n = Number(parts[i++])
+      if (!Number.isFinite(n) || Math.abs(n) > 2048) return false
+    }
+  }
+  return true
+}
+export const familyPath = z.string().min(5).max(2048).refine(validFamilyPath, 'Use explicit absolute M, L, H, V, Q, C and Z commands')
+export const familyLayers = z.array(z.strictObject({
+  name: label,
+  paths: z.array(z.strictObject({ id, d: familyPath, role: roleId })).min(1).max(48),
+})).min(1).max(12).refine((layers) => {
+  const ids = layers.flatMap(({ paths }) => paths.map(({ id }) => id))
+  return ids.length <= 96 && ids.length === new Set(ids).size
+}, 'Use 1–96 unique shape IDs per family')
+export const styleFamily = z.strictObject({ revision: z.literal(1), activeStyle: styleId, layers: familyLayers })
+export function validateFamilyState(a) {
+  if (!a.styleFamily) return
+  const family = styleFamily.parse(a.styleFamily)
+  check(a.width <= 512 && a.height <= 512 && a.frames.length === 1 && !a.skeleton && !a.rigs?.length &&
+    !Object.keys(a.frames[0].overrides).length && !a.frames[0].layerOrder &&
+    a.layers.length === family.layers.length && a.layers.every((l, i) =>
+      l.name === family.layers[i].name && l.vector && l.vector.original === l.pixels &&
+      !l.mask && !l.x && !l.y && !l.attachment && l.visible && !l.locked && l.opacity === 1 && l.blend === 'normal'),
+    'Invalid linked style family state')
+}

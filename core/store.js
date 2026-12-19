@@ -38,7 +38,7 @@ export function visualKey(a) {
   return digest(JSON.stringify([a.width, a.height, a.layers, a.frames, a.selection, a.rigs, a.skeleton])).slice(0, 24)
 }
 export function describe(a) {
-  const { selection, ...meta } = a
+  const { selection, styleFamily, ...meta } = a
   const frames = a.frames.map((f) => ({
     ...f,
     overrides: Object.fromEntries(
@@ -47,6 +47,7 @@ export function describe(a) {
   }))
   return {
     ...meta,
+    ...(styleFamily ? { styleFamily:{ revision:styleFamily.revision,activeStyle:styleFamily.activeStyle } } : {}),
     frames,
     previewKey: visualKey(a),
     hasSelection: !!selection,

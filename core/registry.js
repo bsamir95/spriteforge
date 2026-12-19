@@ -107,6 +107,11 @@ export function edit(name, description, shape, example, fn) {
     return { ...result(a, changed), ...extra }
   })
 }
+// Materialized layers are a cache of the linked source. Generic paint/timeline tools
+// must not write only the visible style while leaving previews and exports behind.
+const familyVisualState = a => JSON.stringify([
+  a.styleFamily, a.width, a.height, a.layers, a.frames, a.skeleton, a.rigs, a.clips,
+])
 export class Engine {
   constructor(path) {
     this.store = new Store(path)
@@ -162,7 +167,14 @@ export class Engine {
           'Another client changed this project. Refresh and retry.',
           'CONFLICT',
         )
+      const linkedBefore = (tool.effect === 'write' || tool.effect === 'external') &&
+        !name.startsWith('style_family.') && !['asset.delete', 'asset.duplicate'].includes(name)
+          ? Object.values(ctx.p.assets).filter(a=>a.styleFamily).map(a=>[a.id,familyVisualState(a)])
+          : []
       const result = tool.run(ctx, o)
+      for (const [key, previous] of linkedBefore)
+        check(ctx.p.assets[key] && familyVisualState(ctx.p.assets[key]) === previous,
+          'Edit linked geometry in Style Family, not with raster or timeline tools.', 'LINKED_GEOMETRY')
       if (tool.effect === 'write' || tool.effect === 'external') store.save(ctx.p, ctx.row, name)
       response.projectId = ctx.p.id
       response.version = store.row(ctx.p.id).version

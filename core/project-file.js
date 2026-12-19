@@ -8,6 +8,7 @@ import { orderedIkChains } from './skeleton.js'
 import { layerMeshSchema, validateLayerMesh } from './layer-mesh-schema.js'
 import { poseLibrarySchema, rotationLimitsSchema } from './rig-pose-schema.js'
 import { gameFrameSchema, gameSocketsSchema, validateGameMetadata } from './game-metadata.js'
+import { validateFamilyState } from './style-family-schema.js'
 
 const hash = z.string().regex(/^[a-f0-9]{64}$/)
 const offset = z.tuple([z.number(), z.number()])
@@ -97,6 +98,7 @@ function references(p) {
     validateAttachments(a.layers)
     validateSkeleton(a, ids)
     validateGameMetadata(a)
+    validateFamilyState(a)
     check(
       a.references.every((ref) => Object.hasOwn(p.assets, ref)),
       'Missing asset reference',

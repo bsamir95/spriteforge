@@ -315,6 +315,10 @@ function inspector() {
       ${aiDemo ? `<small>${esc(t('This bundled illustration is not a local generator result.'))}</small>` : ''}
       ${B('metadata', 'pencil', 'Edit properties', 'outline', 'Edit properties')}${B('resize', 'scaling', 'Resize canvas', 'outline', 'Resize canvas')}
       ${B('adjust', 'sun', 'Color adjustments', 'outline', 'Color adjustments')}${B('quality', 'scan-line', 'Quality lab', 'outline', 'Quality lab')}
+      ${a.styleFamily
+        ? B('styleFamily', 'shapes', 'Style Family', 'soft', 'Style Family')
+        : a.layers.some(x=>x.vector?.paths?.length)
+          ? B('adoptStyleFamily', 'shapes', 'Link styles from this drawing', 'outline', 'Link styles from this drawing') : ''}
       ${a.artVersion ? B('remix', 'wand-sparkles', 'Change style', 'soft', 'Change style') : ''}
       ${a.generator?.motion === 'modular-study' && a.skeleton ? B('characterAppearance', 'shirt', 'Swap appearance', 'soft', 'Swap appearance') + B('hairPalette', 'palette', 'Map hair colors', 'outline', 'Map hair colors') : a.source === 'Character template' && a.generator?.revision === 2 ? B('characterVariant', 'user-round', 'Create character variant', 'soft', 'Create character variant') : ''}
       ${a.generator?.motion === 'modular-study' && a.skeleton && (!a.generator.bodyShape || a.generator.bodyShape === 'standard') ? B('bodyVariant', 'person-standing', 'Create body variant', 'outline', 'Create body variant') : ''}
@@ -1064,6 +1068,10 @@ ws.onpointerdown = (e) => {
   if (tool === 'picker' || e.altKey) {
     let data = $('#canvas').getContext('2d').getImageData(x, y, 1, 1).data
     pick('#' + [...data.slice(0, 3)].map((n) => n.toString(16).padStart(2, '0')).join(''))
+    return
+  }
+  if (asset().styleFamily && tool !== 'hand') {
+    run(action('styleFamily', e.target, e))
     return
   }
   ws.setPointerCapture(e.pointerId)

@@ -36,6 +36,7 @@ import { openMeshPanel } from './mesh-panel.js'
 import { openKitEdit } from './kit-edit-panel.js'
 import { openTilesetCreator } from './tileset-creator-panel.js'
 import { openSceneEditor } from './scene-editor-panel.js'
+import { openStyleFamily } from './style-family.js'
 const field = (name, text, val = '', type = 'text', attrs = '') =>
   `<label class="control">${esc(t(text))}<input name="${name}" type="${type}" value="${esc(val)}" ${attrs}></label>`
 const num = (key, title, v, min = 1, max = 2048) =>
@@ -1410,8 +1411,19 @@ export async function panelAction(key, v, el) {
         (f) => apply('vector.draw', { layerId: f.replace ? l.id : undefined, paths: JSON.parse(f.paths) }),
       )
     }
+    case 'styleFamily':
+      return openStyleFamily({ asset: a, api, dialog, toast, refresh: load, download })
+    case 'adoptStyleFamily':
+      return dialog('Link styles from this drawing', 'shapes',
+        info('Creates a new asset using the same vector shapes. The original stays unchanged.') +
+        field('name', 'Asset name', a.name.slice(0, 78) + ' / linked styles', 'text', 'required maxlength="96"'),
+        'Create linked styles', async f => {
+          await change('style_family.adopt', {assetId: a.id, name: f.name}, true)
+        })
     case 'layerMenu':
       return menu(el, [
+        ...(a?.styleFamily ? [['styleFamily', 'shapes', 'Style Family'], null]
+          : a?.layers.some(x=>x.vector?.paths?.length) ? [['adoptStyleFamily', 'shapes', 'Link styles from this drawing'], null] : []),
         ['newLayer', 'plus', 'New layer'],
         ['renameLayer', 'pencil', 'Rename layer'],
         ...(l && a.layers.length > 1 ? [['attachLayer', 'link', 'Attach layer']] : []),

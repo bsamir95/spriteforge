@@ -1,0 +1,772 @@
+[
+  {
+    "name": "Copper Roof Workshop",
+    "layers": [
+      {
+        "name": "Foundation",
+        "paths": [
+          {
+            "id": "platform",
+            "d": "M9 49 L20 44 H47 L56 51 L54 55 L18 59 L7 54 Z",
+            "role": "base"
+          },
+          {
+            "id": "plinth",
+            "d": "M9 52 L19 55 L55 51 L54 55 L18 59 L7 54 Z",
+            "role": "shade"
+          },
+          {
+            "id": "paving",
+            "d": "M16 51 L22 50 M12 54 L17 55 M26 55 L33 54 M41 53 L47 52",
+            "role": "detail"
+          }
+        ]
+      },
+      {
+        "name": "Timber Walls",
+        "paths": [
+          {
+            "id": "front",
+            "d": "M13 29 H42 V51 L13 53 Z",
+            "role": "base"
+          },
+          {
+            "id": "side",
+            "d": "M42 29 L52 23 V46 L42 51 Z",
+            "role": "shade"
+          },
+          {
+            "id": "plaster",
+            "d": "M16 33 H27 V49 L16 50 Z M29 33 H39 V49 H29 Z",
+            "role": "light"
+          },
+          {
+            "id": "beams",
+            "d": "M15 32 V51 M27 32 V49 M40 31 V50 M15 44 L26 38 M43 41 L51 36",
+            "role": "ink"
+          },
+          {
+            "id": "annex",
+            "d": "M43 38 L50 34 L55 36 V47 L43 52 Z",
+            "role": "base"
+          },
+          {
+            "id": "annexfold",
+            "d": "M52 37 L55 36 V47 L52 48 Z",
+            "role": "shade"
+          }
+        ]
+      },
+      {
+        "name": "Roof",
+        "paths": [
+          {
+            "id": "eave",
+            "d": "M9 31 L24 15 L42 33 L55 24",
+            "role": "ink"
+          },
+          {
+            "id": "gable",
+            "d": "M9 31 L23 14 L42 30 L54 23 L40 10 L22 11 Z",
+            "role": "accent"
+          },
+          {
+            "id": "slope",
+            "d": "M22 11 L40 10 L54 23 L42 30 Z",
+            "role": "shade"
+          },
+          {
+            "id": "copperline",
+            "d": "M10 29 L22 13 L25 14 L14 29 Z",
+            "role": "light"
+          },
+          {
+            "id": "tiling",
+            "d": "M24 16 L37 12 M27 19 L41 15 M32 23 L45 18 M36 26 L48 21",
+            "role": "detail"
+          },
+          {
+            "id": "chimney",
+            "d": "M34 9 L39 8 L43 10 V16 L39 18 L34 15 Z",
+            "role": "base"
+          },
+          {
+            "id": "chimneyside",
+            "d": "M39 10 L43 10 V16 L39 18 Z",
+            "role": "shade"
+          }
+        ]
+      },
+      {
+        "name": "Joinery and Light",
+        "paths": [
+          {
+            "id": "door",
+            "d": "M29 50 V40 Q29 36 33 36 Q37 36 37 40 V50 Z",
+            "role": "shade"
+          },
+          {
+            "id": "doorpanels",
+            "d": "M32 40 V48 M35 39 V48",
+            "role": "detail"
+          },
+          {
+            "id": "knob",
+            "d": "M34 45 H36 V46 H34 Z",
+            "role": "accent"
+          },
+          {
+            "id": "window",
+            "d": "M18 36 H24 V42 H18 Z",
+            "role": "glass"
+          },
+          {
+            "id": "windowframe",
+            "d": "M18 36 H24 V42 H18 Z M21 36 V42 M18 39 H24",
+            "role": "ink"
+          },
+          {
+            "id": "lantern",
+            "d": "M45 35 H48 V39 H45 Z",
+            "role": "glass"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Cliff Signal Tower",
+    "layers": [
+      {
+        "name": "Rock Footing",
+        "paths": [
+          {
+            "id": "bedrock",
+            "d": "M11 49 L22 44 L47 45 L55 51 L47 57 L20 59 L9 55 Z",
+            "role": "stone"
+          },
+          {
+            "id": "brokenface",
+            "d": "M9 52 L18 55 L29 56 L32 54 L54 51 L47 57 L20 59 L9 55 Z",
+            "role": "stoneShade"
+          },
+          {
+            "id": "strata",
+            "d": "M15 53 L20 52 L24 53 M36 54 L43 52 L48 52",
+            "role": "detail"
+          }
+        ]
+      },
+      {
+        "name": "Tapered Masonry",
+        "paths": [
+          {
+            "id": "tower",
+            "d": "M21 21 L41 19 L44 50 L18 54 Z",
+            "role": "stone"
+          },
+          {
+            "id": "side",
+            "d": "M36 22 L41 19 L44 50 L37 51 Z",
+            "role": "stoneShade"
+          },
+          {
+            "id": "cornerlights",
+            "d": "M21 23 L25 23 L22 51 L19 52 Z",
+            "role": "stoneLight"
+          },
+          {
+            "id": "course",
+            "d": "M22 28 L32 27 M26 33 L41 31 M20 39 L30 38 M24 45 L36 43 M23 28 V32 M32 38 V42",
+            "role": "detail"
+          },
+          {
+            "id": "arrowwindow",
+            "d": "M28 28 Q31 22 34 27 V35 L28 36 Z",
+            "role": "glass"
+          },
+          {
+            "id": "door",
+            "d": "M26 51 V43 Q30 36 34 41 L35 50 Z",
+            "role": "shade"
+          }
+        ]
+      },
+      {
+        "name": "Lookout and Banner",
+        "paths": [
+          {
+            "id": "capback",
+            "d": "M18 20 L35 11 L46 16 L46 23 L36 28 L17 25 Z",
+            "role": "stoneShade"
+          },
+          {
+            "id": "crenels",
+            "d": "M17 18 L21 17 V21 L25 22 V16 L30 16 V22 L35 22 V16 L40 15 V22 L36 26 L16 25 Z",
+            "role": "stone"
+          },
+          {
+            "id": "lip",
+            "d": "M17 23 L35 24 L44 19 L44 21 L36 26 L17 25 Z",
+            "role": "stoneLight"
+          },
+          {
+            "id": "pole",
+            "d": "M33 10 V5",
+            "role": "ink"
+          },
+          {
+            "id": "banner",
+            "d": "M33 6 Q40 2 47 6 L43 9 L48 12 Q40 9 33 12 Z",
+            "role": "accent"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Wind-Bent Cedar",
+    "layers": [
+      {
+        "name": "Roots and Bank",
+        "paths": [
+          {
+            "id": "bank",
+            "d": "M9 52 Q17 46 26 49 L43 47 L53 52 L47 56 L18 58 L8 55 Z",
+            "role": "base"
+          },
+          {
+            "id": "bank_underside",
+            "d": "M9 53 L21 55 L48 53 L53 52 L47 56 L18 58 L8 55 Z",
+            "role": "shade"
+          },
+          {
+            "id": "stone",
+            "d": "M40 51 L46 49 L50 52 L47 54 L40 54 Z",
+            "role": "stoneLight"
+          },
+          {
+            "id": "roots",
+            "d": "M26 47 L33 49 L40 51 L38 53 L29 51 L22 54 L17 53 Z",
+            "role": "shade"
+          }
+        ]
+      },
+      {
+        "name": "Trunk and Boughs",
+        "paths": [
+          {
+            "id": "trunk",
+            "d": "M25 52 Q25 39 29 31 Q35 20 45 14 L43 20 Q34 29 32 37 L33 51 L30 55 Z",
+            "role": "base"
+          },
+          {
+            "id": "trunkshade",
+            "d": "M29 52 Q28 42 33 31 L43 20 Q35 32 34 43 L35 51 L31 55 Z",
+            "role": "shade"
+          },
+          {
+            "id": "forks",
+            "d": "M29 40 Q25 31 17 28 M33 30 Q38 25 46 25 M37 22 Q37 17 33 14",
+            "role": "ink"
+          },
+          {
+            "id": "bark",
+            "d": "M28 47 Q29 41 30 39 M32 35 Q34 28 39 25",
+            "role": "detail"
+          }
+        ]
+      },
+      {
+        "name": "Wind-Swept Canopy",
+        "paths": [
+          {
+            "id": "lower",
+            "d": "M8 30 Q12 26 20 28 Q25 20 35 25 Q42 25 48 30 Q43 34 33 34 Q28 38 19 34 L9 35 Z",
+            "role": "foliage"
+          },
+          {
+            "id": "lowerfold",
+            "d": "M8 31 Q19 34 24 31 Q30 35 38 32 L48 30 L45 34 L33 35 Q28 38 19 34 L9 35 Z",
+            "role": "foliageShade"
+          },
+          {
+            "id": "middle",
+            "d": "M17 20 Q21 14 30 16 Q36 10 46 14 Q53 12 58 17 Q56 21 46 23 Q36 26 28 22 L17 23 Z",
+            "role": "foliage"
+          },
+          {
+            "id": "upper",
+            "d": "M29 13 Q32 8 39 9 Q44 4 50 7 Q56 5 58 9 Q55 14 46 15 Q39 17 34 15 L29 16 Z",
+            "role": "foliage"
+          },
+          {
+            "id": "canopylight",
+            "d": "M31 12 Q39 9 43 11 Q47 7 55 8 Q52 11 47 12 Q39 13 31 13 Z M19 20 Q25 17 32 18 Q38 14 43 16 L39 19 L30 21 Z M12 29 Q20 28 24 27 L28 28 Q22 32 12 31 Z",
+            "role": "foliageLight"
+          },
+          {
+            "id": "needles",
+            "d": "M39 21 L47 19 M32 31 L39 29 M47 12 L53 11",
+            "role": "detail"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Pitcher Hand Pump",
+    "layers": [
+      {
+        "name": "Stone Pads",
+        "paths": [
+          {
+            "id": "pedestal",
+            "d": "M15 48 L30 42 L49 47 L52 51 L39 57 L18 56 L12 53 Z",
+            "role": "stone"
+          },
+          {
+            "id": "pedestalshade",
+            "d": "M12 51 L21 54 L37 54 L52 51 L39 57 L18 56 L12 53 Z",
+            "role": "stoneShade"
+          },
+          {
+            "id": "puddle",
+            "d": "M34 49 Q41 45 48 48 Q49 50 44 52 Q36 54 33 51 Z",
+            "role": "glass"
+          },
+          {
+            "id": "stonechisel",
+            "d": "M17 51 L22 50 M25 55 L30 54",
+            "role": "detail"
+          }
+        ]
+      },
+      {
+        "name": "Iron Wrought Pump",
+        "paths": [
+          {
+            "id": "flange",
+            "d": "M23 45 L29 42 L38 43 L40 47 L35 50 L23 49 Z",
+            "role": "shade"
+          },
+          {
+            "id": "column",
+            "d": "M25 47 V19 Q28 14 35 15 L38 19 V45 L33 48 Z",
+            "role": "stone"
+          },
+          {
+            "id": "columnlight",
+            "d": "M26 23 L29 21 V43 L26 45 Z",
+            "role": "stoneLight"
+          },
+          {
+            "id": "columnshade",
+            "d": "M34 20 L38 18 V45 L34 47 Z",
+            "role": "stoneShade"
+          },
+          {
+            "id": "spout",
+            "d": "M35 23 Q42 18 48 21 Q52 24 51 30 L47 32 L45 30 Q47 24 43 24 L36 27 Z",
+            "role": "stone"
+          },
+          {
+            "id": "lip",
+            "d": "M45 30 L51 28 L52 31 L48 34 L44 33 Z",
+            "role": "shade"
+          },
+          {
+            "id": "brassring",
+            "d": "M25 31 L34 30 L38 29 V32 L34 33 L25 34 Z",
+            "role": "accent"
+          }
+        ]
+      },
+      {
+        "name": "Handle and Drip",
+        "paths": [
+          {
+            "id": "pivot",
+            "d": "M27 14 L34 11 L38 14 L35 19 L28 19 Z",
+            "role": "accent"
+          },
+          {
+            "id": "lever",
+            "d": "M31 15 Q22 8 20 12 Q20 17 17 21 L12 22",
+            "role": "ink"
+          },
+          {
+            "id": "grip",
+            "d": "M11 20 L18 18 L20 20 L18 24 L11 25 L9 23 Z",
+            "role": "shade"
+          },
+          {
+            "id": "drip",
+            "d": "M48 33 Q48 37 50 39 Q51 43 48 43 Q44 43 46 39 Z",
+            "role": "glass"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Hanging Wharf Lamp",
+    "layers": [
+      {
+        "name": "Wall Bracket",
+        "paths": [
+          {
+            "id": "plaque",
+            "d": "M11 12 L16 9 L20 11 V43 L15 46 L11 43 Z",
+            "role": "shade"
+          },
+          {
+            "id": "plaqueedge",
+            "d": "M12 13 L14 12 V41 L12 42 Z",
+            "role": "light"
+          },
+          {
+            "id": "arm",
+            "d": "M16 32 Q25 25 31 21 Q40 15 47 21 M16 24 Q22 16 30 15 Q37 14 42 19",
+            "role": "ink"
+          },
+          {
+            "id": "arm_knots",
+            "d": "M15 21 L18 20 V24 L15 25 Z M15 37 L18 36 V40 L15 41 Z",
+            "role": "accent"
+          },
+          {
+            "id": "chain",
+            "d": "M42 19 V26 M45 20 V26",
+            "role": "detail"
+          }
+        ]
+      },
+      {
+        "name": "Lantern Body",
+        "paths": [
+          {
+            "id": "cap",
+            "d": "M30 32 L36 28 L39 25 L46 25 L50 28 L56 31 L48 34 L36 34 Z",
+            "role": "accent"
+          },
+          {
+            "id": "capshadow",
+            "d": "M30 32 L38 31 L48 32 L56 31 L50 35 L36 35 Z",
+            "role": "shade"
+          },
+          {
+            "id": "glass",
+            "d": "M34 34 L47 34 L52 32 L49 48 L46 51 L38 49 Z",
+            "role": "glass"
+          },
+          {
+            "id": "rimside",
+            "d": "M47 35 L52 32 L49 48 L46 51 L46 47 Z",
+            "role": "shade"
+          },
+          {
+            "id": "light",
+            "d": "M38 37 L41 37 L43 46 L40 47 Z",
+            "role": "light"
+          },
+          {
+            "id": "rib",
+            "d": "M34 34 L38 49 M46 34 V50 M33 47 L45 49 L51 46 M36 36 L46 47",
+            "role": "ink"
+          },
+          {
+            "id": "foot",
+            "d": "M34 48 L45 50 L50 48 L51 51 L46 54 L36 52 Z",
+            "role": "accent"
+          }
+        ]
+      },
+      {
+        "name": "Warm Wick",
+        "paths": [
+          {
+            "id": "flame",
+            "d": "M42 46 Q39 44 42 39 Q42 42 44 43 Q45 46 42 46 Z",
+            "role": "accent"
+          },
+          {
+            "id": "spark",
+            "d": "M41 45 Q42 43 43 43 Q44 47 41 47 Z",
+            "role": "light"
+          },
+          {
+            "id": "shine",
+            "d": "M38 37 L39 40 M49 36 L48 39",
+            "role": "detail"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Open Market Crate",
+    "layers": [
+      {
+        "name": "Shape and Inside",
+        "paths": [
+          {
+            "id": "silhouette",
+            "d": "M9 28 L25 18 L53 22 L56 27 L53 47 L34 56 L9 48 Z",
+            "role": "base"
+          },
+          {
+            "id": "cavity",
+            "d": "M13 29 L25 22 L51 25 L34 35 Z",
+            "role": "shade"
+          },
+          {
+            "id": "back_board",
+            "d": "M9 28 L25 18 L53 22 L51 25 L25 22 L13 29 Z",
+            "role": "light"
+          },
+          {
+            "id": "contents",
+            "d": "M23 29 L31 24 L41 25 L47 29 L38 33 L33 35 Z",
+            "role": "accent"
+          },
+          {
+            "id": "contentsfold",
+            "d": "M27 30 L31 24 L33 27 L32 32 Z",
+            "role": "shade"
+          },
+          {
+            "id": "packing",
+            "d": "M32 26 L39 28 M35 30 L42 29",
+            "role": "detail"
+          }
+        ]
+      },
+      {
+        "name": "Outer Planks",
+        "paths": [
+          {
+            "id": "front",
+            "d": "M9 29 L34 35 V56 L9 48 Z",
+            "role": "base"
+          },
+          {
+            "id": "side",
+            "d": "M34 35 L56 27 L53 47 L34 56 Z",
+            "role": "shade"
+          },
+          {
+            "id": "frontrim",
+            "d": "M9 29 L34 35 L56 26 L56 29 L34 39 L9 33 Z",
+            "role": "light"
+          },
+          {
+            "id": "seams",
+            "d": "M10 37 L33 44 L55 35 M10 44 L33 50 L53 42",
+            "role": "ink"
+          },
+          {
+            "id": "bracing",
+            "d": "M13 33 L16 34 V49 L13 48 Z M28 37 L31 38 V54 L28 53 Z M47 32 L50 31 L48 49 L45 51 Z",
+            "role": "accent"
+          },
+          {
+            "id": "grain",
+            "d": "M17 38 L23 39 M19 45 L25 47 M38 49 L43 47 M39 41 L44 39",
+            "role": "detail"
+          }
+        ]
+      },
+      {
+        "name": "Fasteners",
+        "paths": [
+          {
+            "id": "nails",
+            "d": "M13 35 L15 35 V36 H13 Z M28 39 H30 V40 H28 Z M13 45 H15 V46 H13 Z M28 49 H30 V50 H28 Z M46 44 L48 43 V44 L46 45 Z",
+            "role": "light"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Terracotta Herb Planter",
+    "layers": [
+      {
+        "name": "Terracotta and Soil",
+        "paths": [
+          {
+            "id": "body",
+            "d": "M13 34 H51 L47 49 L41 55 L22 55 L17 49 Z",
+            "role": "base"
+          },
+          {
+            "id": "lowerbody",
+            "d": "M40 38 H50 L47 49 L41 55 L30 55 L36 51 Z",
+            "role": "shade"
+          },
+          {
+            "id": "bodylight",
+            "d": "M16 38 H19 L22 48 L20 49 Z",
+            "role": "light"
+          },
+          {
+            "id": "lip",
+            "d": "M12 33 Q15 28 30 27 Q47 26 52 31 L53 36 Q50 41 32 42 Q17 41 12 37 Z",
+            "role": "accent"
+          },
+          {
+            "id": "soil",
+            "d": "M15 33 Q18 29 33 29 Q45 29 49 32 Q45 36 33 37 Q20 37 15 33 Z",
+            "role": "shade"
+          },
+          {
+            "id": "rimshine",
+            "d": "M16 31 Q20 29 26 29 L24 31 Q19 31 17 33 Z",
+            "role": "light"
+          },
+          {
+            "id": "rings",
+            "d": "M19 43 Q30 47 47 42 M23 49 Q31 51 42 48",
+            "role": "detail"
+          }
+        ]
+      },
+      {
+        "name": "Tall Sage",
+        "paths": [
+          {
+            "id": "stems",
+            "d": "M29 35 Q25 20 20 13 M33 34 Q34 19 42 11 M29 28 Q20 21 14 21 M35 30 Q44 23 48 22",
+            "role": "ink"
+          },
+          {
+            "id": "leftleaf",
+            "d": "M24 23 Q15 22 12 16 Q19 15 24 23 Z M27 29 Q19 29 16 25 Q22 23 27 29 Z",
+            "role": "foliage"
+          },
+          {
+            "id": "sagepair",
+            "d": "M21 16 Q15 14 16 8 Q22 9 21 16 Z M41 14 Q42 7 48 6 Q48 12 41 14 Z",
+            "role": "foliageLight"
+          },
+          {
+            "id": "rightleaf",
+            "d": "M36 24 Q39 16 46 18 Q44 24 36 24 Z M41 27 Q45 20 53 20 Q49 27 41 27 Z",
+            "role": "foliage"
+          },
+          {
+            "id": "accentbud",
+            "d": "M33 17 Q32 12 35 10 Q38 15 36 18 Z",
+            "role": "foliageShade"
+          }
+        ]
+      },
+      {
+        "name": "Trailing Herb",
+        "paths": [
+          {
+            "id": "trailingstems",
+            "d": "M24 33 Q20 34 18 40 Q16 46 11 45",
+            "role": "ink"
+          },
+          {
+            "id": "trailing",
+            "d": "M23 34 Q20 30 15 32 Q17 37 23 34 Z M19 39 Q16 35 12 37 Q13 42 19 39 Z M15 45 Q10 43 8 47 Q12 50 15 45 Z",
+            "role": "foliage"
+          },
+          {
+            "id": "trailinglight",
+            "d": "M18 38 L14 37 L15 39 Z M13 46 L10 46 L11 48 Z",
+            "role": "foliageLight"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Ruined Ivy Arch",
+    "layers": [
+      {
+        "name": "Stepping Stones",
+        "paths": [
+          {
+            "id": "ground",
+            "d": "M7 49 L18 46 H47 L57 51 L52 55 L13 57 L7 54 Z",
+            "role": "stone"
+          },
+          {
+            "id": "groundside",
+            "d": "M8 51 L19 54 L56 51 L52 55 L13 57 L7 54 Z",
+            "role": "stoneShade"
+          },
+          {
+            "id": "stonejoins",
+            "d": "M11 51 L18 51 L20 49 M20 54 L29 53 L31 51 M38 53 L44 51 L49 52",
+            "role": "detail"
+          }
+        ]
+      },
+      {
+        "name": "Carved Masonry",
+        "paths": [
+          {
+            "id": "archside",
+            "d": "M19 50 L15 47 V29 Q14 15 25 10 L36 8 Q49 11 51 25 L51 48 L45 52 L39 50 V28 Q39 21 32 18 Q25 21 25 28 V49 Z",
+            "role": "stoneShade"
+          },
+          {
+            "id": "archfront",
+            "d": "M14 50 V30 Q14 13 30 10 Q46 11 46 29 V52 L38 53 V29 Q38 19 30 18 Q22 20 22 30 V51 Z",
+            "role": "stone"
+          },
+          {
+            "id": "keystone",
+            "d": "M26 11 L33 10 L35 17 L28 19 Z",
+            "role": "stone"
+          },
+          {
+            "id": "litface",
+            "d": "M16 47 L17 28 Q17 18 24 15 L24 17 Q20 21 19 29 L18 48 Z",
+            "role": "stoneLight"
+          },
+          {
+            "id": "masonry",
+            "d": "M15 30 L22 30 M15 38 L22 38 M15 45 L22 45 M20 19 L25 22 M37 19 L43 17 M38 32 L46 32 M38 40 L46 40 M42 46 L46 45",
+            "role": "detail"
+          },
+          {
+            "id": "crack",
+            "d": "M45 22 L42 26 L45 28 L42 32",
+            "role": "ink"
+          }
+        ]
+      },
+      {
+        "name": "Ivy and Rubble",
+        "paths": [
+          {
+            "id": "ivybase",
+            "d": "M47 45 Q50 42 52 45 L53 49 L48 50 Z M10 49 L13 46 L17 49 L16 52 L11 52 Z",
+            "role": "foliageShade"
+          },
+          {
+            "id": "vine",
+            "d": "M46 49 Q39 42 44 35 Q47 30 43 25 M15 50 Q18 45 17 42",
+            "role": "ink"
+          },
+          {
+            "id": "leaflets",
+            "d": "M43 39 Q38 35 41 33 Q45 34 43 39 Z M44 42 Q47 37 51 39 Q50 43 44 42 Z M42 34 Q44 29 49 29 Q48 34 42 34 Z M17 47 Q19 42 23 43 Q21 47 17 47 Z",
+            "role": "foliage"
+          },
+          {
+            "id": "ivy_glints",
+            "d": "M46 41 L49 40 L48 42 Z M43 34 L47 31 L46 34 Z M17 45 L21 44 L20 46 Z",
+            "role": "foliageLight"
+          }
+        ]
+      }
+    ]
+  }
+]

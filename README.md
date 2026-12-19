@@ -131,6 +131,9 @@ The same **local cottage recipe** is rendered with one seed in Pixel art, Flat v
 
 The [style contact sheet](docs/images/styles.png) also compares an oak, potion, and mushroom across all six styles. To rerender this procedural showcase, run `node scripts/showcase.js`. To check a fresh project, a neutral backdrop, and PNG pixel parity across interfaces, see [Local style pilot](docs/LOCAL-STYLE-PILOT.md).
 
+**Linked styles for your own drawings.** Unlike Generator Lab's recipe gallery, [Style Family](docs/LINKED-STYLE-FAMILIES.az.md) starts from your own compatible vector shapes. Move or reshape a part once and preview it in five styles, keep the original drawing, and export any look as PNG or SVG. This is not an automatic PNG restyle feature.
+
+
 <details>
 <summary>In-app guide and settings screenshots</summary>
 
