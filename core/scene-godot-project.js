@@ -1,0 +1,342 @@
+// Standalone Godot 4 scene. The resource files are embedded in the ZIP by Scene Editor.
+const project = `config_version=5
+
+[application]
+config/name="Spriteforge Scene"
+run/main_scene="res://scene-main.tscn"
+
+[display]
+window/size/viewport_width=640
+window/size/viewport_height=480
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.07, 0.10, 0.12, 1)
+`
+
+const scene = `[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scene-main.gd" id="1"]
+
+[node name="SpriteforgeScene" type="Node2D"]
+script = ExtResource("1")
+`
+
+const script = `extends Node2D
+
+const TILE := 32
+const SPEED := 108.0
+const RADIUS := 5.0
+var world := Node2D.new()
+var player := CharacterBody2D.new()
+var bounds := Vector2.ZERO
+var spawn := Vector2.ZERO
+var blockers: Array[Dictionary] = []
+var props: Array[Sprite2D] = []
+var test_direction := Vector2.ZERO
+var test_mode := false
+var collisions := {}
+
+func fail(reason: String) -> void:
+    printerr("Spriteforge scene: " + reason)
+    get_tree().quit(1)
+
+func number(value: Variant) -> bool:
+    return typeof(value) == TYPE_INT or (typeof(value) == TYPE_FLOAT and is_finite(value))
+
+func integer(value: Variant) -> bool:
+    return number(value) and floor(value) == value
+
+func point(value: Variant) -> bool:
+    return value is Array and value.size() == 2 and number(value[0]) and number(value[1])
+
+func read_json(path: String) -> Variant:
+    if not FileAccess.file_exists(path):
+        return null
+    return JSON.parse_string(FileAccess.get_file_as_string(path))
+
+func load_png(path: String) -> Image:
+    if not FileAccess.file_exists(path):
+        return null
+    return Image.load_from_file(path)
+
+func solid(center: Vector2, size: Vector2, label: String) -> StaticBody2D:
+    var body := StaticBody2D.new()
+    body.position = center
+    var collider := CollisionShape2D.new()
+    var box := RectangleShape2D.new()
+    box.size = size
+    collider.shape = box
+    body.add_child(collider)
+    add_child(body)
+    blockers.append({"body": body, "rect": Rect2(center - size / 2, size), "label": label})
+    return body
+
+func swatch(color: Color, area: Rect2) -> void:
+    var mark := ColorRect.new()
+    mark.color = color
+    mark.position = area.position
+    mark.size = area.size
+    mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    player.add_child(mark)
+
+func cell_inside(value: Variant, width: int, height: int) -> bool:
+    return point(value) and integer(value[0]) and integer(value[1]) and value[0] >= 0 and value[1] >= 0 and value[0] < width and value[1] < height
+
+func _ready() -> void:
+    set_physics_process(false)
+    var data: Variant = read_json("res://scene.json")
+    if not data is Dictionary or data.get("schemaVersion") != 1 or data.get("tileSize") != TILE:
+        return fail("Expected schema 1 and a 32px grid.")
+    var width: Variant = data.get("width")
+    var height: Variant = data.get("height")
+    if not integer(width) or not integer(height) or width < TILE or height < TILE or width > 4096 or height > 4096 or int(width) % TILE != 0 or int(height) % TILE != 0:
+        return fail("Invalid world dimensions.")
+    bounds = Vector2(width, height)
+    var columns := int(width) / TILE
+    var rows := int(height) / TILE
+    var ground := load_png("res://terrain.png")
+    if ground == null or ground.get_size() != Vector2i(bounds):
+        return fail("Terrain PNG does not match native world dimensions.")
+    var start: Variant = data.get("spawn")
+    if not cell_inside(start, columns, rows):
+        return fail("Invalid spawn cell.")
+    spawn = Vector2(start[0] * TILE + TILE / 2, start[1] * TILE + TILE / 2)
+    var blocked: Variant = data.get("blocked", [])
+    var objects: Variant = data.get("props", [])
+    if not blocked is Array or not objects is Array:
+        return fail("Expected blocked and props arrays.")
+
+    texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+    var backdrop := Sprite2D.new()
+    backdrop.centered = false
+    backdrop.texture = ImageTexture.create_from_image(ground)
+    add_child(backdrop)
+    world.y_sort_enabled = true
+    add_child(world)
+    for cell: Variant in blocked:
+        if not cell_inside(cell, columns, rows):
+            return fail("Blocked cell outside the terrain.")
+        solid(Vector2(cell[0] * TILE + TILE / 2, cell[1] * TILE + TILE / 2), Vector2(TILE, TILE), "blocked tile")
+    for obj: Variant in objects:
+        if not obj is Dictionary or not number(obj.get("x")) or not number(obj.get("y")):
+            return fail("Invalid prop anchor.")
+        var file: Variant = obj.get("image")
+        if not file is String or not file.begins_with("prop-") or file.get_file() != file or file.get_extension() != "png":
+            return fail("Invalid prop PNG name.")
+        var art := load_png("res://" + file)
+        if art == null:
+            return fail("Missing prop PNG " + file)
+        var feet := Vector2(obj.x, obj.y)
+        if feet.x < 0 or feet.y < 0 or feet.x > bounds.x or feet.y > bounds.y:
+            return fail("Prop anchor outside the terrain.")
+        var sprite := Sprite2D.new()
+        sprite.centered = false
+        sprite.texture = ImageTexture.create_from_image(art)
+        sprite.offset = Vector2(-art.get_width() / 2.0, -art.get_height())
+        sprite.position = feet
+        sprite.name = "Prop_%d" % props.size()
+        world.add_child(sprite)
+        props.append(sprite)
+        var hit: Variant = obj.get("collision")
+        if hit != null:
+            if not hit is Dictionary or not number(hit.get("width")) or not number(hit.get("height")) or hit.width <= 0 or hit.height <= 0:
+                return fail("Invalid prop collision dimensions.")
+            solid(feet, Vector2(hit.width, hit.height), "prop " + str(props.size() - 1))
+
+    solid(Vector2(-TILE / 2, bounds.y / 2), Vector2(TILE, bounds.y + 2 * TILE), "west boundary")
+    solid(Vector2(bounds.x + TILE / 2, bounds.y / 2), Vector2(TILE, bounds.y + 2 * TILE), "east boundary")
+    solid(Vector2(bounds.x / 2, -TILE / 2), Vector2(bounds.x + 2 * TILE, TILE), "north boundary")
+    solid(Vector2(bounds.x / 2, bounds.y + TILE / 2), Vector2(bounds.x + 2 * TILE, TILE), "south boundary")
+    player.motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
+    var collider := CollisionShape2D.new()
+    var circle := CircleShape2D.new()
+    circle.radius = RADIUS
+    collider.shape = circle
+    player.add_child(collider)
+    player.position = spawn
+    world.add_child(player)
+    swatch(Color("#202c37"), Rect2(-6, -13, 12, 13))
+    swatch(Color("#e9aa4b"), Rect2(-5, -12, 10, 4))
+    swatch(Color("#f7d588"), Rect2(-3, -11, 6, 2))
+    swatch(Color("#60829e"), Rect2(-4, -8, 8, 5))
+    swatch(Color("#233242"), Rect2(-4, -3, 3, 3))
+    swatch(Color("#233242"), Rect2(1, -3, 3, 3))
+    get_window().size = Vector2i(bounds)
+    var args := OS.get_cmdline_user_args()
+    if not args.is_empty() and args[0] != "--verify":
+        return fail("Unknown Scene Editor runtime arguments.")
+    test_mode = not args.is_empty()
+    set_physics_process(true)
+    if test_mode:
+        verify.call_deferred(args)
+
+func _physics_process(_delta: float) -> void:
+    var direction := test_direction
+    if not test_mode:
+        direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+        direction += Vector2(int(Input.is_physical_key_pressed(KEY_D)) - int(Input.is_physical_key_pressed(KEY_A)), int(Input.is_physical_key_pressed(KEY_S)) - int(Input.is_physical_key_pressed(KEY_W)))
+    player.velocity = direction.limit_length() * SPEED
+    player.move_and_slide()
+    if test_mode:
+        for i in range(player.get_slide_collision_count()):
+            collisions[player.get_slide_collision(i).get_collider()] = true
+
+func tick_many(count: int) -> void:
+    for i in range(count):
+        await get_tree().physics_frame
+    await get_tree().process_frame
+
+func step(initial: Vector2, direction: Vector2, count: int) -> Vector2:
+    test_direction = Vector2.ZERO
+    player.position = initial
+    await tick_many(2)
+    collisions.clear()
+    test_direction = direction
+    await tick_many(count)
+    test_direction = Vector2.ZERO
+    return player.position - initial
+
+func point_clear(target: Vector2, margin: float) -> bool:
+    for entry in blockers:
+        if entry.rect.grow(margin).has_point(target):
+            return false
+    return true
+
+func walk_behind_prop() -> bool:
+    for sprite in props:
+        if sprite.texture.get_height() < 38:
+            continue
+        var y: float = roundf(sprite.position.y - 23)
+        var initial := Vector2(sprite.position.x - 25, y)
+        var far := initial + Vector2(50, 0)
+        if not point_clear(initial, RADIUS) or not point_clear(far, RADIUS):
+            continue
+        var art := sprite.texture.get_image()
+        var p := Vector2i(Vector2(sprite.texture.get_width() / 2.0, sprite.texture.get_height() - 23))
+        if not art.get_used_rect().has_point(p) or art.get_pixelv(p).a < 0.5:
+            continue
+        var delta: Vector2 = await step(initial, Vector2.RIGHT, 29)
+        if delta.x >= 47 and collisions.is_empty():
+            print("PASS: CharacterBody2D walked 47+ px through the visible canopy region behind an anchored prop without collision.")
+            return true
+    return false
+
+func close_color(a: Color, b: Color) -> bool:
+    return absf(a.r - b.r) < 0.025 and absf(a.g - b.g) < 0.025 and absf(a.b - b.b) < 0.025
+
+func verify_visual_sort() -> bool:
+    # For overlap probes only, place the same actor in front and behind; body
+    # movement and collision are exercised independently above.
+    set_physics_process(false)
+    for sprite in props:
+        if sprite.texture.get_height() < 38:
+            continue
+        var art := sprite.texture.get_image()
+        var origin := sprite.position + sprite.offset
+        var center_x := int(sprite.texture.get_width()) / 2
+        var behind := Vector2i(-1, -1)
+        var ahead := Vector2i(-1, -1)
+        for x in range(maxi(0, center_x - 9), mini(art.get_width(), center_x + 10)):
+            for y in range(0, art.get_height()):
+                var color := art.get_pixel(x, y)
+                if color.a < 0.99 or close_color(color, Color("#f7d588")):
+                    continue
+                if y < art.get_height() - 16 and behind.x < 0:
+                    behind = Vector2i(x, y)
+                if y >= art.get_height() - 8 and ahead.x < 0:
+                    ahead = Vector2i(x, y)
+        if behind.x < 0 or ahead.x < 0:
+            continue
+        var samples := [behind, ahead]
+        for i in range(samples.size()):
+            var sample: Vector2i = samples[i]
+            var world_pixel := Vector2i(origin + Vector2(sample))
+            player.position = Vector2(world_pixel) + Vector2(0, 10)
+            await RenderingServer.frame_post_draw
+            var frame := get_viewport().get_texture().get_image()
+            if frame == null or not Rect2i(Vector2i.ZERO, frame.get_size()).has_point(world_pixel):
+                return false
+            var target := art.get_pixelv(sample) if i == 0 else Color("#f7d588")
+            if not close_color(frame.get_pixelv(world_pixel), target):
+                return false
+        print("PASS: actual viewport shows the prop covering the player behind its feet and the player covering the same prop in front.")
+        return true
+    print("NOTE: no suitably tall opaque prop for direct framebuffer Y-sort samples.")
+    return true
+
+func verify(args: PackedStringArray) -> void:
+    if args.size() != 1 and args.size() != 2:
+        return fail("Usage: --verify [screenshot.png]")
+    if not point_clear(spawn, RADIUS):
+        return fail("Spawn overlaps solid geometry.")
+    var moved := false
+    for direction in [Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT, Vector2.UP]:
+        var free: Vector2 = await step(spawn, direction, 10)
+        if free.dot(direction) > 11:
+            moved = true
+            break
+    if not moved:
+        return fail("Could not walk on open ground from spawn.")
+    var tested := 0
+    var tested_props := 0
+    var tested_tiles := 0
+    var tested_bounds := 0
+    for entry in blockers:
+        var box: Rect2 = entry.rect
+        var center := box.get_center()
+        for direction in [Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT, Vector2.UP]:
+            var reach: float = box.size.x / 2 if direction.x else box.size.y / 2
+            var start: Vector2 = center - direction * (reach + RADIUS + 9.0)
+            if not point_clear(start, RADIUS):
+                continue
+            var delta: Vector2 = await step(start, direction, 11)
+            if not collisions.has(entry.body):
+                continue
+            if delta.dot(direction) >= 15 or delta.dot(direction) <= 1:
+                return fail("Player did not stop at " + entry.label)
+            tested += 1
+            if entry.label.begins_with("prop "):
+                tested_props += 1
+            elif entry.label == "blocked tile":
+                tested_tiles += 1
+            else:
+                tested_bounds += 1
+            break
+    if tested_bounds < 1:
+        return fail("No accessible world boundary was verified.")
+    var has_prop_collision := blockers.any(func(entry): return entry.label.begins_with("prop "))
+    var has_blocked_tiles := blockers.any(func(entry): return entry.label == "blocked tile")
+    if has_prop_collision and tested_props == 0:
+        return fail("No prop collision was reachable from an approach point.")
+    if has_blocked_tiles and tested_tiles == 0:
+        return fail("No blocked tile was reachable from an approach point.")
+    if not world.y_sort_enabled or player.get_parent() != world:
+        return fail("Player is not a foot-anchored member of the world Y-sort.")
+    for sprite in props:
+        if sprite.get_parent() != world or not is_equal_approx(sprite.offset.y + sprite.texture.get_height(), 0):
+            return fail("A prop is not bottom-anchored in the world Y-sort.")
+    print("PASS: active CharacterBody2D walks from spawn and stops against %d prop anchors, %d blocked terrain tiles, %d world edges (%d total)." % [tested_props, tested_tiles, tested_bounds, tested])
+    print("PASS: %d props plus player share Godot Y-sort and bottom/foot anchors." % props.size())
+    var walked_behind: bool = await walk_behind_prop()
+    if not walked_behind:
+        print("NOTE: no traversable opaque canopy probe found in this scene.")
+    player.position = spawn
+    await tick_many(2)
+    if args.size() == 2:
+        if DisplayServer.get_name() == "headless":
+            return fail("Screenshot requires a non-headless display.")
+        if not await verify_visual_sort():
+            return fail("Front/back framebuffer Y-sort sample could not be verified.")
+        player.position = spawn
+        await RenderingServer.frame_post_draw
+        var image := get_viewport().get_texture().get_image()
+        if image == null or image.is_empty() or image.save_png(args[1]) != OK:
+            return fail("Failed to save live scene viewport.")
+        print("PASS: captured %dx%d real scene viewport: %s" % [image.get_width(), image.get_height(), args[1]])
+    get_tree().quit()
+`
+
+export function sceneGodotProjectFiles() {
+  return { 'project.godot': project, 'scene-main.tscn': scene, 'scene-main.gd': script }
+}

@@ -203,3 +203,21 @@ export interface TilesetResult {
   fileName?: string
   mimeType?: string
 }
+
+export interface SceneStage {
+  mapId: string
+  spawn: [number, number]
+  props: { assetId: string; x: number; y: number; collision?: { width: number; height: number } }[]
+  blocked: [number, number][]
+}
+export type SceneStageRequest = ({ scene: SceneStage } | { assetId: string }) & { expectedVersion?: number }
+export interface SceneStageResult {
+  scene: SceneStage
+  width: number
+  height: number
+  tileSize: 32
+  assetId?: string
+  data?: string
+  mimeType?: 'image/png' | 'application/zip'
+  fileName?: string
+}

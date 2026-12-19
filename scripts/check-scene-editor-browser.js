@@ -1,0 +1,102 @@
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import { chromium } from 'playwright'
+import { unzipSync } from 'fflate'
+import { testServer } from './test-server.js'
+
+const server = await testServer()
+let browser
+try {
+  browser = await chromium.launch({
+    channel: process.env.SPRITEFORGE_BROWSER || undefined,
+    executablePath: process.env.SPRITEFORGE_BROWSER_PATH || undefined,
+  })
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+  page.setDefaultTimeout(15000)
+  const errors = []
+  page.on('pageerror', e => errors.push(e.message))
+  const d = page.getByRole('dialog')
+  const btn = name => d.getByRole('button', { name, exact: true })
+  const environment = () => page.getByRole('button', { name: 'Environment', exact: true }).click()
+  await page.goto(server.url)
+  await environment()
+  await btn('Tileset Creator').click()
+  await d.getByText('Preview ready.', { exact: true }).waitFor()
+  await btn('Save editable tileset').click()
+  await d.getByText('Editable tileset saved to Asset Library.', { exact: true }).waitFor()
+  await btn('Close').click()
+
+  const ready = () => d.getByText('Scene preview ready.', { exact: true }).waitFor()
+  async function open() {
+    await environment()
+    await btn('Scene Editor').click()
+    await ready()
+  }
+  await open()
+  const cells = (x,y) => d.locator('[data-stage-cell="' + x + ',' + y + '"]')
+  const tool = d.getByLabel('Scene tool', { exact: true })
+  const initial = await d.locator('#stage-board img').getAttribute('src')
+  await tool.selectOption('spawn')
+  await cells(0,0).click()
+  await ready()
+  assert.match(await cells(0,0).getAttribute('aria-label'), /Player spawn/)
+  await tool.selectOption('blocked')
+  await cells(0,0).click()
+  await d.getByText('Player start is blocked', { exact: true }).waitFor()
+  assert.ok(await btn('Save scene').isDisabled())
+  await cells(0,0).click()
+  await ready()
+  await cells(1,0).click()
+  await ready()
+  assert.match(await cells(1,0).getAttribute('aria-label'), /Blocked cell/)
+
+  await tool.selectOption('place')
+  await d.getByLabel('Library prop', { exact: true }).selectOption({ label: 'Forest Cottage' })
+  await d.getByRole('checkbox', { name: 'Add collision to new props', exact: true }).check()
+  await cells(3,4).click()
+  await ready()
+  assert.notEqual(await d.locator('#stage-board img').getAttribute('src'), initial)
+  await tool.selectOption('move')
+  await cells(4,4).click()
+  await ready()
+  assert.match(await cells(4,4).getAttribute('aria-label'), /Forest Cottage/)
+  assert.doesNotMatch(await cells(3,4).getAttribute('aria-label'), /Forest Cottage/)
+  await tool.selectOption('remove')
+  await cells(4,4).click()
+  await ready()
+  assert.doesNotMatch(await cells(4,4).getAttribute('aria-label'), /Forest Cottage/)
+  await tool.selectOption('place')
+  await cells(4,4).click()
+  await ready()
+  await d.getByText('Selected prop collision', { exact: true }).click()
+  await d.getByLabel('Collision width (px)', { exact: true }).fill('38')
+  await btn('Apply collision size').click()
+  await ready()
+  assert.equal(await d.locator('.stage-footprint-outline').count(),1)
+  const savedPng = await d.locator('#stage-board img').getAttribute('src')
+  await d.getByLabel('Scene name', { exact: true }).fill('Browser Expedition')
+  await btn('Save scene').click()
+  await d.getByText('Scene saved to Asset Library.', { exact: true }).waitFor()
+  await btn('Close').click()
+  await open()
+  await d.getByLabel('Saved scene', { exact: true }).selectOption({ label: 'Browser Expedition' })
+  const request = page.waitForRequest(r => r.postDataJSON()?.tool === 'scene.stage.preview' && r.postDataJSON()?.args.assetId)
+  await btn('Open saved scene').click()
+  await request
+  await ready()
+  assert.equal(await d.locator('#stage-board img').getAttribute('src'), savedPng)
+  const [file] = await Promise.all([page.waitForEvent('download'), btn('Download Godot scene ZIP').click()])
+  const files = unzipSync(await readFile(await file.path()))
+  assert.ok(files['project.godot']?.length)
+  const scene = JSON.parse(Buffer.from(files['scene.json']))
+  assert.deepEqual(scene.spawn, [0,0])
+  assert.deepEqual(scene.blocked, [[1,0]])
+  assert.equal(scene.props.length, 1)
+  assert.deepEqual(scene.props[0].collision, { width: 38, height: 12 })
+  assert.deepEqual([scene.props[0].x, scene.props[0].y], [144,154])
+  assert.deepEqual(errors, [])
+  console.log('Scene Editor Chromium: stage preview, prop placement/move/removal, blocked spawn rejection, save/reopen and Godot ZIP passed.')
+} finally {
+  await browser?.close()
+  await server.stop()
+}

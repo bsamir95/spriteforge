@@ -1,0 +1,248 @@
+import { t, errorText } from './i18n.js'
+
+export function openSceneEditor({ dialog, esc, api, change, download, s, project, selected }) {
+  const projectId = s.projectId
+  const label = key => esc(t(key))
+  const maps = project.assets.filter(a => a.grid && a.atlasId && a.tileSize === 32)
+  const props = project.assets.filter(a => !a.atlasId && !a.tileset && !a.sceneStage && a.frames?.length === 1 && a.width <= 256 && a.height <= 256)
+  const saved = project.assets.filter(a => a.sceneStage)
+  const choices = values => values.map(({ id, name }) => '<option value="' + esc(id) + '">' + esc(name) + '</option>').join('')
+  const btn = (key, text) => '<button type="button" data-stage="' + key + '">' + label(text) + '</button>'
+  dialog('Scene Editor', 'map',
+    '<p>' + label('Compose a scene on a saved 32 px tilemap. Set a player spawn, place props, and mark blocked cells.') + '</p>' +
+    (!maps.length ? '<p class="muted">' + label('Save an editable 32 px tilemap in Tileset Creator first.') + '</p>' : '') +
+    '<div class="split"><label class="control">' + label('Scene map') + '<select name="stageMap" aria-label="' + label('Scene map') +
+    '">' + choices(maps) + '</select></label><label class="control">' + label('Scene name') +
+    '<input name="stageName" required maxlength="96" value="New scene"></label></div>' +
+    '<div class="split"><label class="control">' + label('Scene tool') + '<select name="stageMode" aria-label="' + label('Scene tool') + '">' +
+    [['spawn','Set player spawn'],['place','Place prop'],['move','Move selected prop'],['remove','Remove prop'],['blocked','Toggle blocked cell']]
+      .map(([k, v]) => '<option value="' + k + '">' + label(v) + '</option>').join('') + '</select></label>' +
+    '<label class="control">' + label('Library prop') + '<select name="stageProp" aria-label="' + label('Library prop') +
+    '">' + choices(props) + '</select></label></div>' +
+    '<label class="toggle"><input type="checkbox" name="stageCollision">' + label('Add collision to new props') + '</label>' +
+    '<label class="control">' + label('Placed prop') + '<select name="placedProp" aria-label="' + label('Placed prop') + '"></select></label>' +
+    '<details id="stage-footprint"><summary>' + label('Selected prop collision') + '</summary>' +
+    '<div class="split"><label class="control">' + label('Collision width (px)') +
+    '<input type="number" name="stageBoxW" min="1" max="64" step="1"></label>' +
+    '<label class="control">' + label('Collision height (px)') +
+    '<input type="number" name="stageBoxH" min="1" max="64" step="1"></label></div>' +
+    '<div class="row">' + btn('box','Apply collision size') + btn('clearBox','Remove prop collision') + '</div></details>' +
+    (saved.length ? '<label class="control">' + label('Saved scene') + '<select name="stageSaved" aria-label="' + label('Saved scene') +
+      '">' + choices(saved) + '</select></label>' : '') +
+    '<div class="row stage-actions">' + btn('open','Open saved scene') + btn('save','Save scene') +
+    btn('export','Download Godot scene ZIP') + '</div>' +
+    '<p id="stage-status" role="status"></p><div id="stage-board-viewport"><div id="stage-board"></div></div>',
+    undefined, undefined, true)
+  const form = document.querySelector('#dialog-title').closest('form')
+  const $ = q => form.querySelector(q)
+  const f = form.elements
+  const board = $('#stage-board')
+  const assetName = id => project.assets.find(a => a.id === id)?.name ?? id
+  let scene, accepted, timer, revision = 0, busy = false
+  const current = () => form.isConnected && projectId === s.projectId
+  const status = (key, params) => { if (current()) $('#stage-status').textContent = t(key, params) }
+  const error = e => { if (current()) $('#err').textContent = errorText(e) }
+  const state = () => accepted?.version === s.version && accepted?.revision === revision
+  const tile = 32
+  const coord = (x, y) => x + ',' + y
+  const cellOf = p => [Math.floor(p.x / tile), Math.max(0, Math.ceil(p.y / tile) - 1)]
+  function controls() {
+    for (const el of form.querySelectorAll('input,select,[data-stage],[data-stage-cell]')) el.disabled = busy
+    f.stageMap.disabled = busy || !maps.length
+    f.stageProp.disabled = busy || !props.length
+    f.placedProp.disabled = busy || !scene?.props.length
+    $('#stage-footprint').hidden = !scene?.props.length
+    f.stageBoxW.disabled = f.stageBoxH.disabled = busy || !scene?.props.length
+    for (const key of ['box','clearBox']) $('[data-stage=' + key + ']').disabled = busy || !scene?.props.length
+    $('[data-stage=open]').hidden = !saved.length
+    for (const key of ['save','export']) $('[data-stage=' + key + ']').disabled = busy || !state()
+  }
+  function paint() {
+    if (!scene) return
+    const map = maps.find(a => a.id === scene.mapId)
+    if (!map) return
+    const cols = map.grid[0].length
+    const height = map.grid.length
+    board.style.setProperty('--stage-cols', cols)
+    board.style.setProperty('--stage-rows', height)
+    const blocked = new Set(scene.blocked.map(([x,y]) => coord(x,y)))
+    const selectedIndex = f.placedProp.value
+    const propsAt = new Map()
+    scene.props.forEach((p, i) => {
+      const key = coord(...cellOf(p))
+      if (!propsAt.has(key)) propsAt.set(key, [])
+      propsAt.get(key).push({ p, i })
+    })
+    for (const child of [...board.children]) if (child.tagName !== 'IMG') child.remove()
+    const cells = document.createDocumentFragment()
+    for (let y=0;y<height;y++) for (let x=0;x<cols;x++) {
+      const c = document.createElement('button')
+      const key = coord(x,y), list = propsAt.get(key) ?? []
+      c.type = 'button'
+      c.dataset.stageCell = key
+      const spawn = scene.spawn[0] === x && scene.spawn[1] === y
+      const hit = blocked.has(key)
+      if (spawn) c.dataset.spawn = ''
+      if (hit) c.dataset.blocked = ''
+      if (list.some(({ i }) => String(i) === selectedIndex)) c.dataset.selected = ''
+      const suffix = [...(spawn ? [t('Player spawn')] : []), ...(hit ? [t('Blocked cell')] : []),
+        ...list.map(({ p }) => assetName(p.assetId))].join(', ')
+      const name = t('Column {column}, row {row}', { column: x + 1, row: y + 1 })
+      c.setAttribute('aria-label', suffix ? name + ' · ' + suffix : name)
+      c.title = c.getAttribute('aria-label')
+      c.textContent = spawn ? '●' : hit ? '×' : list.length ? '·' : ''
+      cells.append(c)
+    }
+    for (const p of scene.props) {
+      if (!p.collision) continue
+      const outline = document.createElement('span')
+      outline.className = 'stage-footprint-outline'
+      outline.setAttribute('aria-hidden','true')
+      const {width:w,height:h}=p.collision
+      outline.style.cssText = 'left:' + ((p.x-w/2)/(cols*tile)*100) + '%;top:' + ((p.y-h/2)/(height*tile)*100) +
+        '%;width:' + (w/(cols*tile)*100) + '%;height:' + (h/(height*tile)*100) + '%'
+      cells.append(outline)
+    }
+    board.append(cells)
+  }
+  function syncFootprint() {
+    const collision = scene?.props[f.placedProp.value]?.collision
+    f.stageBoxW.value = collision?.width ?? 16
+    f.stageBoxH.value = collision?.height ?? 12
+  }
+  function syncProps(index = f.placedProp.value) {
+    f.placedProp.replaceChildren(...(scene?.props ?? []).map((p, i) =>
+      new Option(assetName(p.assetId) + ' #' + (i + 1), String(i))))
+    if ([...f.placedProp.options].some(o => o.value === String(index))) f.placedProp.value = index
+    syncFootprint()
+  }
+  function receive(result) {
+    const img = document.createElement('img')
+    img.src = 'data:image/png;base64,' + result.data
+    img.alt = t('Scene preview')
+    board.querySelector('img')?.remove()
+    board.prepend(img)
+  }
+  function schedule() {
+    clearTimeout(timer)
+    accepted = undefined
+    const ticket = ++revision
+    paint()
+    controls()
+    if (!scene) return
+    $('#err').textContent = ''
+    status('Rendering…')
+    timer = setTimeout(async () => {
+      if (!current() || ticket !== revision) return
+      const version = s.version
+      const draft = structuredClone(scene)
+      try {
+        const { result } = await api('scene.stage.preview', { scene: draft, expectedVersion: version })
+        if (!current() || ticket !== revision || version !== s.version) return
+        receive(result)
+        accepted = { scene: draft, version, revision: ticket }
+        status('Scene preview ready.')
+        controls()
+      } catch (e) {
+        if (!current() || ticket !== revision) return
+        status('')
+        error(e)
+      }
+    }, 100)
+  }
+  function chooseMap(id) {
+    const map = maps.find(a => a.id === id)
+    if (!map) return
+    f.stageMap.value = id
+    scene = { mapId: id, spawn: [Math.floor(map.grid[0].length / 2), Math.floor(map.grid.length / 2)], props: [], blocked: [] }
+    board.replaceChildren()
+    syncProps()
+    schedule()
+  }
+  function edit(x, y, mode) {
+    const here = scene.props.map((p, i) => ({ p, i })).filter(({ p }) => coord(...cellOf(p)) === coord(x,y)).at(-1)
+    const point = { x: x * tile + tile / 2, y: (y + 1) * tile - 6 }
+    let nextSelected
+    if (mode === 'spawn') scene.spawn = [x, y]
+    else if (mode === 'blocked') {
+      const index = scene.blocked.findIndex(([a,b]) => a === x && b === y)
+      if (index < 0) scene.blocked.push([x,y])
+      else scene.blocked.splice(index,1)
+    } else if (mode === 'place' && f.stageProp.value) {
+      if (scene.props.length >= 32) return error(Error(t('A scene can contain up to 32 props.')))
+      const prop = { assetId: f.stageProp.value, ...point }
+      if (f.stageCollision.checked) prop.collision = { width: 16, height: 12 }
+      nextSelected = scene.props.push(prop) - 1
+    } else if (mode === 'move' && f.placedProp.value !== '') {
+      nextSelected = Number(f.placedProp.value)
+      Object.assign(scene.props[nextSelected], point)
+    } else if (mode === 'remove' && here) scene.props.splice(here.i, 1)
+    else return
+    syncProps(nextSelected)
+    schedule()
+    board.querySelector('[data-stage-cell="' + coord(x,y) + '"]')?.focus({ preventScroll: true })
+  }
+  form.addEventListener('submit', event => event.preventDefault())
+  form.addEventListener('change', event => {
+    if (event.target === f.stageMap) chooseMap(f.stageMap.value)
+    if (event.target === f.placedProp) { syncFootprint(); paint() }
+  })
+  form.addEventListener('click', async event => {
+    if (busy || !current()) return
+    const button = event.target.closest('button')
+    if (button?.dataset.stageCell && scene) return edit(...button.dataset.stageCell.split(',').map(Number), f.stageMode.value)
+    const key = button?.dataset.stage
+    if (key === 'box' || key === 'clearBox') {
+      const prop = scene?.props[f.placedProp.value]
+      if (!prop) return
+      if (key === 'clearBox') delete prop.collision
+      else {
+        if (!f.stageBoxW.value || !f.stageBoxH.value || !f.stageBoxW.reportValidity() || !f.stageBoxH.reportValidity()) return
+        prop.collision={width:Number(f.stageBoxW.value),height:Number(f.stageBoxH.value)}
+      }
+      syncFootprint()
+      schedule()
+      return
+    }
+    if (!['open','save','export'].includes(key) || (key !== 'open' && !state())) return
+    if (key === 'save' && !f.stageName.reportValidity()) return
+    clearTimeout(timer)
+    busy = true
+    controls()
+    $('#err').textContent = ''
+    try {
+      if (key === 'open') {
+        status('Rendering…')
+        const savedScene = saved.find(a => a.id === f.stageSaved.value)
+        if (!savedScene) return
+        const { result } = await api('scene.stage.preview', { assetId: savedScene.id })
+        if (!current()) return
+        scene = result.scene
+        f.stageName.value = savedScene.name
+        f.stageMap.value = scene.mapId
+        syncProps()
+        paint()
+        receive(result)
+        accepted = { scene: structuredClone(scene), version: s.version, revision: ++revision }
+        status('Scene preview ready.')
+      } else {
+        const args = { scene: accepted.scene, expectedVersion: accepted.version }
+        if (key === 'save') {
+          await change('scene.stage.save', { ...args, name: f.stageName.value }, true)
+          if (!current()) return
+          accepted.version = s.version
+          status('Scene saved to Asset Library.')
+        } else {
+          const { result } = await api('scene.stage.export', args)
+          if (!current()) return
+          download(result)
+          status('Godot scene ZIP downloaded.')
+        }
+      }
+    } catch (e) { error(e) }
+    finally { busy = false; if (current()) controls() }
+  })
+  if (f.stageSaved && selected?.sceneStage) f.stageSaved.value = selected.id
+  chooseMap(maps.find(a => a.id === selected?.id)?.id ?? maps[0]?.id)
+  controls()
+}

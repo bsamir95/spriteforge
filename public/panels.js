@@ -35,6 +35,7 @@ import { openWorkspaceRecovery } from './workspace-recovery-panel.js'
 import { openMeshPanel } from './mesh-panel.js'
 import { openKitEdit } from './kit-edit-panel.js'
 import { openTilesetCreator } from './tileset-creator-panel.js'
+import { openSceneEditor } from './scene-editor-panel.js'
 const field = (name, text, val = '', type = 'text', attrs = '') =>
   `<label class="control">${esc(t(text))}<input name="${name}" type="${type}" value="${esc(val)}" ${attrs}></label>`
 const num = (key, title, v, min = 1, max = 2048) =>
@@ -759,6 +760,7 @@ const actionItems = [
   ['style', 'palette', 'Style Lab'],
   ['environment', 'map', 'Environment Lab'],
   ['tilesetCreator', 'grid-2x2', 'Tileset Creator'],
+  ['sceneEditor', 'map', 'Scene Editor'],
   ['loop', 'clapperboard', 'Create animation loop'],
   ['brushSettings', 'brush', 'Brush studio'],
   ['vector', 'pen-tool', 'Vector paths'],
@@ -1018,6 +1020,8 @@ export async function panelAction(key, v, el) {
       )
     case 'tilesetCreator':
       return openTilesetCreator({ dialog, esc, api, change, download, s, selectedAsset: a })
+    case 'sceneEditor':
+      return openSceneEditor({ dialog, esc, api, change, download, s, project: p, selected: a })
     case 'environment':
       return dialog(
         'Environment Lab',
@@ -1026,6 +1030,7 @@ export async function panelAction(key, v, el) {
           'Compose a layered environment using nature sprites from this project. Drag library assets onto the resulting scene to place more objects.',
         ) +
           B('tilesetCreator', 'grid-2x2', 'Tileset Creator', 'outline', 'Tileset Creator') +
+          B('sceneEditor', 'map', 'Scene Editor', 'outline', 'Scene Editor') +
           field('name', 'Scene name', 'River valley') +
           split(
             num('cols', 'Columns', 24, 4, 64),

@@ -20,7 +20,7 @@ if (first.tileset.sha256.png !== again.tileset.sha256.png) throw Error('Unexpect
 await app.save('tileset.export', request, './grass-water.zip')
 ```
 
-CLI: `printf '%s' '{"system":"blob47","seed":37}' | node cli.js tileset.export - grass-water.zip`. REST: POST `{ "tool": "tileset.preview", "args": { ... } }` to `/api/call`. MCP: discover the `tileset` namespace or use `system.invoke` in compact mode. A preview of a linked terrain map uses `assetId` instead of seed/style; only 32 px Grass + Water linked maps in the supported layouts qualify. Props and gameplay layers are not exported by this pilot.
+CLI: `printf '%s' '{"system":"blob47","seed":37}' | node cli.js tileset.export - grass-water.zip`. REST: POST `{ "tool": "tileset.preview", "args": { ... } }` to `/api/call`. MCP: discover the `tileset` namespace or use `system.invoke` in compact mode. A preview of a linked terrain map uses `assetId` instead of seed/style; only 32 px Grass + Water linked maps in the supported layouts qualify. The tileset ZIP has no props or gameplay layers. To add those to a saved map, use the [Scene Editor](SCENE-EDITOR.md).
 
 The package contains `atlas.png`, `tileset.json`, `map.json`, and reference `preview.png`. Extract the whole package and open its `project.godot` with Godot 4.3+. The demo uses a real `TileMapLayer` and atlas source; it does not display the reference image as a sprite. To open the same resolved terrain in Tiled, open `tiled.tmj` next to `atlas.png`. This is a native JSON map with an embedded tileset, not a Wang ruleset or a Tiled-to-SpriteForge map importer ([Tiled JSON reference](https://doc.mapeditor.org/en/stable/reference/json-map-format/)).
 
