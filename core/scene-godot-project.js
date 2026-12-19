@@ -67,9 +67,17 @@ func read_json(path: String) -> Variant:
     return JSON.parse_string(FileAccess.get_file_as_string(path))
 
 func load_png(path: String) -> Image:
+    if ResourceLoader.exists(path, "Texture2D"):
+        var texture := ResourceLoader.load(path, "Texture2D") as Texture2D
+        if texture != null:
+            return texture.get_image()
+    # Fresh source bundles can be checked before the editor has imported PNGs.
     if not FileAccess.file_exists(path):
         return null
-    return Image.load_from_file(path)
+    var image := Image.new()
+    if image.load_png_from_buffer(FileAccess.get_file_as_bytes(path)) != OK:
+        return null
+    return image
 
 func solid(center: Vector2, size: Vector2, label: String) -> StaticBody2D:
     var body := StaticBody2D.new()

@@ -65,7 +65,16 @@ try {
   const godot = process.env.GODOT || 'godot'
   const env = { ...process.env, XDG_DATA_HOME: project, XDG_CACHE_HOME: project, XDG_CONFIG_HOME: project }
   const baseArgs = ['--audio-driver', 'Dummy', '--path', project, '--log-file', join(project, 'godot.log')]
-  if (nativeTerrain) verifyNativeSceneEdit({ godot, baseArgs, project, env })
+  // Some maps (e.g. a coastal dock) intentionally block every background cell.
+  // They can verify runtime without attempting the separate dry-terrain edit fixture.
+  if (nativeTerrain) {
+    if (process.env.SPRITEFORGE_SCENE_RUNTIME_ONLY !== '1') verifyNativeSceneEdit({ godot, baseArgs, project, env })
+    else {
+      const imported = spawnSync(godot, ['--headless', '--editor', ...baseArgs, '--import'], {env, encoding: 'utf8', timeout: 60000})
+      if (imported.status !== 0 || imported.error)
+        throw Error('Godot editor import failed: ' + (imported.error?.message ?? imported.stderr))
+    }
+  }
   const args = [...baseArgs, '--', '--verify']
   if (screenshot) args.push(screenshot)
   else args.unshift('--headless')
