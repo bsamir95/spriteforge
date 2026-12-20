@@ -15,9 +15,9 @@ SpriteForge is a local 2D asset studio. The next milestone is a reliable edit-to
 
 ## Next, in order
 
-1. **Keep the supported workflows stable.** Run the native browser suites and engine checks against the exact candidate. Rerun Tiled on a machine with the editor and rasterizer. Windows must pass the Phaser runtime proof including temp-folder cleanup. Keep tests that exercise real engine exports separate from the default headless test count.
+1. **Keep the supported workflows stable.** Run the native browser suites and engine checks against the exact candidate. Native Tiled raster and re-save parity have been retested. A manual Tiled brush acceptance pass is separate. Windows must pass the Phaser runtime proof including temp-folder cleanup. Keep tests that exercise real engine exports separate from the default headless test count.
 2. **Run a real first-use terrain trial.** Give a newcomer two texture PNGs and a decoration PNG. Have them create a terrain, place a prop and collision, export to Godot, play the scene and extend the path in 10–15 minutes. Record the first place they get stuck, fix that, and repeat with a different newcomer. Scripted browser runs do not count.
-3. **Fix daily workflow friction.** Prioritize the verified scene-save behavior: make updating a saved scene and saving a separate copy visibly different. Test reopen and Undo. Verify accessibility and localization where the trial exposes friction.
+3. **Fix daily workflow friction.** Scene updates and saving a separate copy now have distinct controls and tests for reopen and Undo. Use the first-use trial to identify and fix the next concrete workflow, accessibility, or localization problem.
 4. **Decide on the release candidate and distribution.** The local package metadata is still 0.3.1. A new version number should follow the release gate, not imply a package or installer has already been published. Follow the [release checklist](../CONTRIBUTING.md#prepare-a-release).
 
 ## Deferred until users need them

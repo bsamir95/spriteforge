@@ -1,5 +1,11 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Save scene as copy": ["Səhnəni nüsxə kimi saxla", "Сохранить копию сцены"],
+  "This scene is approved. Save a copy to keep the original.": ["Bu səhnə təsdiqlənib. Orijinalı qorumaq üçün nüsxə saxla.", "Сцена утверждена. Сохраните копию, чтобы сохранить оригинал."],
+  "Editing {name}. Save updates this scene; Save as copy makes a separate scene.": ["{name} redaktə olunur. Saxlama bu səhnəni yeniləyir; nüsxə isə ayrı səhnə yaradır.", "Редактируется {name}. Сохранение обновит сцену, а сохранение копии создаст отдельную сцену."],
+  "New scene. Saving creates a scene in the Asset Library.": ["Yeni səhnə. Saxlayanda kitabxanada bir səhnə yaranacaq.", "Новая сцена. При сохранении она появится в библиотеке."],
+  "Saved changes to this scene.": ["Bu səhnənin dəyişiklikləri saxlanıldı.", "Изменения в этой сцене сохранены."],
+  "Scene copy saved.": ["Səhnənin nüsxəsi saxlanıldı.", "Копия сцены сохранена."],
   "FIRST PROJECT": ["İLK LAYİHƏ", "ПЕРВЫЙ ПРОЕКТ"],
   "What do you want to make?": ["Nə yaratmaq istəyirsən?", "Что вы хотите создать?"],
   "Pick one goal. Follow three steps and open the right tool when you need it.": ["Bir məqsəd seç. Üç addımı izlə və lazım olan aləti elə buradan aç.", "Выберите цель. Выполните три шага и откройте нужный инструмент прямо здесь."],

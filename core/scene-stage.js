@@ -1,6 +1,6 @@
-import { z, id, int, label, register } from './registry.js'
+import { z, id, int, label, register, update } from './registry.js'
 import { bitmap, blit, bounds, check, png } from './raster.js'
-import { digest, findAsset } from './store.js'
+import { digest, findAsset, editable } from './store.js'
 import { zip, jsonFile } from './pack.js'
 import { sceneGodotProjectFiles } from './scene-godot-project.js'
 import { scenePhaserProjectFiles } from './scene-phaser-project.js'
@@ -148,12 +148,29 @@ register('scene.stage.compare_styles',
     return {viewport:{x,y,width:w,height:h},linkedProps:linked.length,items}
   },'read')
 
-register('scene.stage.save','Save the editable scene layout as a separate asset, without modifying source terrain or props.',
-  {...fields,name:label.optional()},example,(ctx,o) => {
+register('scene.stage.save','Save a new scene, or explicitly update a saved scene by passing scene and replaceAssetId. Neither changes the source map or props.',
+  {...fields,name:label.optional(),replaceAssetId:id.optional()},example,(ctx,o) => {
+    check(!o.replaceAssetId || (o.scene && !o.assetId),'Pass a scene draft to update a saved scene')
     const p=prepare(ctx,o)
     const references=[...new Set([p.scene.mapId,...p.scene.props.map(prop=>prop.assetId),...(p.scene.player ? [p.scene.player.assetId] : [])])]
+    const meta={sceneStage:p.scene,references,tileSize}
+    if(o.replaceAssetId){
+      const target=findAsset(ctx.p,o.replaceAssetId)
+      check(target.sceneStage,'Choose a saved scene stage to update')
+      editable(target)
+      check(target.sceneStage.mapId===p.scene.mapId,'Save as a copy to use a different map')
+      const layer=target.layers[0]
+      check(target.layers.length===1 && layer.locked && !layer.mask && !layer.vector && !layer.attachment &&
+        !layer.x && !layer.y && layer.opacity===1 && layer.visible && layer.blend==='normal' &&
+        target.frames.length===1 && !Object.keys(target.frames[0].overrides).length,
+      'This scene preview has custom edits. Save as a copy to preserve the original.')
+      Object.assign(target,meta,{width:p.width,height:p.height,...(o.name ? {name:o.name} : {})})
+      layer.pixels=ctx.store.put(p.preview)
+      update(target,[layer.id])
+      return {...publicResult(p),assetId:target.id}
+    }
     const saved=ctx.store.add(ctx.p,o.name??'Playable scene','Environments',[{name:'Scene preview',image:p.preview}],
-      {sceneStage:p.scene,references,tileSize,source:'Scene Editor'})
+      {...meta,source:'Scene Editor'})
     saved.layers[0].locked=true
     return {...publicResult(p),assetId:saved.id}
   })

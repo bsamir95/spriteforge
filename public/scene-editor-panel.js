@@ -7,7 +7,7 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
   const maps = project.assets.filter(a => a.grid && a.atlasId && a.tileSize === 32)
   const props = project.assets.filter(a => !a.atlasId && !a.tileset && !a.sceneStage && a.frames?.length === 1 && a.width <= 256 && a.height <= 256)
   const actors = project.assets.filter(a => scenePlayerClips(a))
-  const saved = project.assets.filter(a => a.sceneStage)
+  let saved = project.assets.filter(a => a.sceneStage)
   const choices = values => values.map(({ id, name }) => '<option value="' + esc(id) + '">' + esc(name) + '</option>').join('')
   const looks=[['flat','Flat'],['cartoon','Cartoon'],['wash','Color Wash'],['ink','Ink'],['neon','Neon']]
   const styleOptions=inherit=>'<option value="">'+label(inherit)+'</option>'+
@@ -45,9 +45,11 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
     '<label class="control">' + label('Collision height (px)') +
     '<input type="number" name="stageBoxH" min="1" max="64" step="1"></label></div>' +
     '<div class="row">' + btn('box','Apply collision size') + btn('clearBox','Remove prop collision') + '</div></details>' +
-    (saved.length ? '<label class="control">' + label('Saved scene') + '<select name="stageSaved" aria-label="' + label('Saved scene') +
-      '">' + choices(saved) + '</select></label>' : '') +
-    '<div class="row stage-actions">' + btn('open','Open saved scene') + btn('save','Save scene') +
+    '<label class="control" id="stage-saved-row">' + label('Saved scene') + '<select name="stageSaved" aria-label="' + label('Saved scene') +
+      '">' + choices(saved) + '</select></label>' +
+    '<p id="stage-save-mode" class="muted"></p>' +
+    '<div class="row stage-actions">' + btn('open','Open saved scene') + btn('save','Save scene','stage-save-mode') +
+    btn('copy','Save scene as copy','stage-save-mode') +
     btn('export','Download Godot scene ZIP') + btn('phaser','Download Phaser scene ZIP','stage-phaser-help') +
     btn('compare','Compare linked styles on map') + '</div>' +
     '<p class="muted" id="stage-phaser-help">' + label('Phaser runs in a browser. Extract the ZIP, run node serve.mjs in the extracted folder, then open the local address it prints.') + '</p>' +
@@ -62,11 +64,16 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
   const f = form.elements
   const board = $('#stage-board')
   const assetName = id => project.assets.find(a => a.id === id)?.name ?? id
-  let scene, accepted, timer, revision = 0, busy = false
+  let scene, accepted, timer, editingId, revision = 0, busy = false
   const current = () => form.isConnected && projectId === s.projectId
   const status = (key, params) => { if (current()) $('#stage-status').textContent = t(key, params) }
   const error = e => { if (current()) $('#err').textContent = errorText(e) }
   const state = () => accepted?.version === s.version && accepted?.revision === revision
+  const refreshSaved = (selectedId=editingId) => {
+    saved=s.p.assets.filter(a=>a.sceneStage)
+    f.stageSaved.replaceChildren(...saved.map(a=>new Option(a.name,a.id)))
+    if(saved.some(a=>a.id===selectedId))f.stageSaved.value=selectedId
+  }
   const tile = 32
   const coord = (x, y) => x + ',' + y
   const cellOf = p => [Math.floor(p.x / tile), Math.max(0, Math.ceil(p.y / tile) - 1)]
@@ -89,7 +96,15 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
     f.stageBoxW.disabled = f.stageBoxH.disabled = busy || !scene?.props.length
     for (const key of ['box','clearBox']) $('[data-stage=' + key + ']').disabled = busy || !scene?.props.length
     $('[data-stage=open]').hidden = !saved.length
-    for (const key of ['save','export','phaser','compare']) $('[data-stage=' + key + ']').disabled = busy || !state()
+    $('#stage-saved-row').hidden=!saved.length
+    const editing=saved.find(a=>a.id===editingId)
+    $('[data-stage=copy]').hidden=!editing
+    $('#stage-save-mode').textContent=editing?.approved
+      ? t('This scene is approved. Save a copy to keep the original.')
+      : editing ? t('Editing {name}. Save updates this scene; Save as copy makes a separate scene.',{name:editing.name})
+      : t('New scene. Saving creates a scene in the Asset Library.')
+    for (const key of ['save','copy','export','phaser','compare']) $('[data-stage=' + key + ']').disabled = busy || !state()
+    $('[data-stage=save]').disabled ||= !!editing?.approved
     $('[data-stage=compare]').disabled ||= !scene?.props.some(p=>linked(p)&&!p.style)
   }
   function paint() {
@@ -204,6 +219,8 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
     const map = maps.find(a => a.id === id)
     if (!map) return
     f.stageMap.value = id
+    editingId = undefined
+    f.stageName.value = t('New scene')
     const player = scene?.player
     scene = { ...(player ? { player } : {}), mapId: id, spawn: [Math.floor(map.grid[0].length / 2), Math.floor(map.grid.length / 2)], props: [], blocked: [] }
     board.replaceChildren()
@@ -276,8 +293,8 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
       schedule()
       return
     }
-    if (!['open','save','export','phaser','compare'].includes(key) || (key !== 'open' && !state())) return
-    if (key === 'save' && !f.stageName.reportValidity()) return
+    if (!['open','save','copy','export','phaser','compare'].includes(key) || (key !== 'open' && !state())) return
+    if ((key === 'save' || key === 'copy') && !f.stageName.reportValidity()) return
     clearTimeout(timer)
     busy = true
     controls()
@@ -288,9 +305,10 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
         status('Rendering…')
         const savedScene = saved.find(a => a.id === f.stageSaved.value)
         if (!savedScene) return
-        const { result } = await api('scene.stage.preview', { assetId: savedScene.id })
+        const { result } = await api('scene.stage.preview', { assetId: savedScene.id, expectedVersion: s.version })
         if (!current()) return
         scene = result.scene
+        editingId = savedScene.id
         f.stageName.value = savedScene.name
         f.stageMap.value = scene.mapId
         syncActor()
@@ -324,11 +342,25 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
           $('#stage-style-views').replaceChildren(...cards)
           $('#stage-style-comparison').hidden=false
           $('#stage-style-views').focus()
-        } else if (key === 'save') {
-          await change('scene.stage.save', { ...args, name: f.stageName.value }, true)
+        } else if (key === 'save' || key === 'copy') {
+          const replacing=key==='save'&&!!editingId
+          let name=f.stageName.value
+          if(key==='copy'&&saved.some(a=>a.name===name)){
+            const base=name
+            let number=1
+            do {
+              const suffix=' · '+t('Copy')+(number>1?' '+number:'')
+              name=base.slice(0,96-suffix.length)+suffix
+              number++
+            } while(saved.some(a=>a.name===name))
+          }
+          const result=await change('scene.stage.save',{...args,name,...(replacing?{replaceAssetId:editingId}:{})},true)
           if (!current()) return
+          editingId=result.assetId
+          f.stageName.value=name
+          refreshSaved()
           accepted.version = s.version
-          status('Scene saved to Asset Library.')
+          status(replacing?'Saved changes to this scene.':key==='copy'?'Scene copy saved.':'Scene saved to Asset Library.')
         } else {
           const { result } = await api('scene.stage.export', key === 'phaser' ? { ...args, target: 'phaser' } : args)
           if (!current()) return

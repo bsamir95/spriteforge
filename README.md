@@ -180,7 +180,7 @@ The repository runs locally from source; the private package metadata currently 
 
 Run `npm test` for engine, renderer and transport tests. GitHub Actions is configured for Windows, macOS and Linux with Node.js 24, plus a Chromium editor check on Linux. See [Contributing](CONTRIBUTING.md) for browser tests and packaging, the [roadmap](docs/ROADMAP.md) for outstanding features and the [research notes](docs/RESEARCH.md) for design references.
 
-Verification baseline (2026-12-20): **153 automated tests passed**, with the optional tileset route parity check enabled. A fresh Harbor Court export passed in Chromium with Phaser 4 and in Godot 4.8, including extending the road with the native terrain brush. The Windows teardown change and the Tiled editor workflow still need a fresh platform run. The first-use human trial is not complete.
+Verification baseline (2026-12-20): **154 automated tests passed**, with the optional tileset route parity check enabled. A fresh Harbor Court export passed in Chromium with Phaser 4 and in Godot 4.8, including extending the road with the native terrain brush. Native Tiled 1.11.0 rendered four terrain fixtures pixel-for-pixel and preserved Wang rules on re-save. That check does not use the interactive brush. The Windows teardown change still needs a fresh Windows run. The first-use human trial is not complete.
 
 ## License
 
