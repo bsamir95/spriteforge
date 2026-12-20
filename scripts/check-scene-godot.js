@@ -18,9 +18,10 @@ try {
   const unpacked = statSync(path).isDirectory()
   const png = /^prop-[a-z0-9-]+[.]png$/i
   const playerPng = /^player-[0-9]+[.]png$/
+  const playerWav = /^player-[0-9]+[.]wav$/
   const names = new Set(['terrain.png', 'scene.json', 'atlas.png', 'tileset.json', 'map.json', ...godotEditableFilenames,
     ...Object.keys(sceneGodotProjectFiles())])
-  const zip = unpacked ? null : unzipSync(readFileSync(path), { filter: ({ name }) => names.has(name) || png.test(name) || playerPng.test(name) })
+  const zip = unpacked ? null : unzipSync(readFileSync(path), { filter: ({ name }) => names.has(name) || png.test(name) || playerPng.test(name) || playerWav.test(name) })
   const get = (name) => unpacked ? existsSync(join(path, name)) && readFileSync(join(path, name)) : zip[name]
   const manifest = get('scene.json')
   if (!manifest) throw new Error('Scene bundle missing scene.json')
@@ -44,9 +45,10 @@ try {
   }
   if (props != null && !Array.isArray(props)) throw new Error('Invalid props list')
   const playerClips = player ? [player.clips, ...Object.values(player.views ?? {})] : []
-  const playerNames = playerClips.flatMap(clips => ['idle','walk','dig'].flatMap(tag => (clips[tag] ?? []).map(({image}) => {
+  const playerNames = playerClips.flatMap(clips => ['idle','walk','dig','mine'].flatMap(tag => (clips[tag] ?? []).flatMap(({image,sound}) => {
     if (!playerPng.test(image)) throw new Error('Invalid player frame file')
-    return image
+    if (sound !== undefined && !playerWav.test(sound)) throw new Error('Invalid player WAV file')
+    return sound === undefined ? [image] : [image,sound]
   })))
   for (const name of new Set(['terrain.png', 'scene.json', ...playerNames, ...(props || []).map(({ image }) => {
     if (typeof image !== 'string' || !png.test(image)) throw new Error('Invalid prop filename')

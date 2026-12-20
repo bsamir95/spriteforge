@@ -1,3 +1,4 @@
+import { mirrorPoints, pencilPoints } from '../public/draw-geometry.js'
 import { PNG } from 'pngjs'
 export const clamp = (v, low = 0, high = 255) => Math.max(low, Math.min(high, v))
 export const hex = (rgba) => '#' + Buffer.from(rgba.slice(0, 3)).toString('hex')
@@ -197,10 +198,7 @@ export function stroke(b, o, mask) {
     for (let k = 0; k < radial; k++) {
       const u = k ? Math.round(cx + (x - cx) * cosines[k] - (y - cy) * sines[k]) : x
       const v = k ? Math.round(cy + (x - cx) * sines[k] + (y - cy) * cosines[k]) : y
-      dot(u, v, force)
-      if (mirror === 'x' || mirror === 'both') dot(b.w - 1 - u, v, force)
-      if (mirror === 'y' || mirror === 'both') dot(u, b.h - 1 - v, force)
-      if (mirror === 'both') dot(b.w - 1 - u, b.h - 1 - v, force)
+      mirrorPoints(u, v, mirror, o.mirrorX ?? cx, o.mirrorY ?? cy, (a, b) => dot(a, b, force))
     }
   }
   let lastX = -Infinity,
@@ -224,7 +222,9 @@ export function stroke(b, o, mask) {
   for (let i = 1; i < points.length; i++)
     work += 1 + Math.max(...points[i].map((p, k) => Math.abs(p - points[i - 1][k])))
   check(work * size * size * radial < 30000000, 'Stroke too large. Split into smaller paths.')
-  if (kind === 'fill') flood(b, x0, y0, dot, allowed)
+  if (kind === 'pencil' && size === 1 && spacing === 1 && o.pixelPerfect && pattern === 'solid' && !mask)
+    pencilPoints(points, true, stamp)
+  else if (kind === 'fill') flood(b, x0, y0, dot, allowed)
   else if (kind === 'gradient') for (let y = 0; y < b.h; y++) for (let x = 0; x < b.w; x++) dot(x, y)
   else if (kind === 'rectangle') {
     if (filled) {

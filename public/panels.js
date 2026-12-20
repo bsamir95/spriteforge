@@ -26,6 +26,7 @@ import {
   directionLabels,
   playbackRates,
   setFrame,
+  applyOnionSettings,
 } from './app.js'
 import { t, optionLabel, formatDate, errorText } from './i18n.js'
 import { openPreferences, openGuide } from './guidance.js'
@@ -34,6 +35,8 @@ import { openGameMetadataPanel } from './game-metadata-panel.js'
 import { openWorkspaceRecovery } from './workspace-recovery-panel.js'
 import { openMeshPanel } from './mesh-panel.js'
 import { openKitEdit } from './kit-edit-panel.js'
+import { openPixelEffects, supportsPixelEffects } from './pixel-effects-panel.js'
+import { openFrameSfx } from './frame-sfx-panel.js'
 import { openTilesetCreator } from './tileset-creator-panel.js'
 import { openSceneEditor } from './scene-editor-panel.js'
 import { openVectorSketch } from './vector-sketch.js'
@@ -1538,6 +1541,8 @@ export async function panelAction(key, v, el) {
         ...(a && !a.styleFamily && a.frames.length===1 && a.width<=512 && a.height<=512
           ? [['vectorSketch','pen-tool','Draw vector shape']] : []),
         ['vector', 'pen-tool', 'Vector paths'],
+        ...(supportsPixelEffects(a, l)
+          ? [['pixelEffects', 'wand-sparkles', 'Pixel effects']] : []),
         ['flip', 'flip-horizontal', 'Flip horizontal'],
         ['rotate', 'rotate-cw', 'Rotate layer'],
         ['merge', 'layers', 'Merge down'],
@@ -1722,6 +1727,7 @@ export async function panelAction(key, v, el) {
     case 'timelineMenu':
       return menu(el, [
         ['auditAnimation', 'scan-line', 'Animation quality audit'],
+        ['frameSfx', 'volume-2', 'Frame sound'],
         ...(a.frames.length > 1 ? [['transitionPreview', 'blend', 'Preview a transition']] : []),
         ['gameMetadata', 'boxes', 'Hitboxes and sockets'],
         ...(a.frames[s.frame].tag ? [['clipSettings', 'list-video', 'Clip settings']] : []),
@@ -1779,6 +1785,13 @@ export async function panelAction(key, v, el) {
         'Create variant', ({ allDirections, ...f }) => apply(allDirections
           ? 'character.retarget_dimensions_set' : 'skeleton.retarget_dimensions', f, true))
     }
+    case 'onionSettings':
+      return dialog('Onion skin settings', 'layers',
+        split(num('previous', 'Previous ghosts (red)', s.onionOptions.previous, 0, 3),
+          num('next', 'Next ghosts (blue)', s.onionOptions.next, 0, 3)) +
+        num('opacity', 'Ghost opacity %', s.onionOptions.opacity, 0, 100) +
+        info('Ghosts are a preview only. They stop at the clip boundary and hide during playback.'),
+        'Apply', applyOnionSettings)
     case 'transitionPreview': {
       return dialog('Preview a transition', 'blend',
         split(num('from', 'From frame', s.frame + 1, 1, a.frames.length), num('to', 'To frame',
@@ -2335,6 +2348,11 @@ export async function panelAction(key, v, el) {
       ])
     case 'kitEdit':
       return openKitEdit({ dialog, esc, api, change, action, download, project: p, s })
+    case 'pixelEffects':
+      if (!supportsPixelEffects(a, l)) return toast('Pixel effects require standalone static, unrigged artwork')
+      return openPixelEffects({ asset: a, layer: l, api, change, t, palette: p.style.locked ? p.style.palette : [] })
+    case 'frameSfx':
+      return openFrameSfx({ $, esc, t, dialog, field, num, split, info, api, change, asset, s })
     case 'exportReusablePack': {
       const limit = 12
       if (!p.assets.length) return toast('No assets to export')

@@ -29,6 +29,10 @@ const files = {
   '/generator.js': ['public/generator.js', 'text/javascript'],
   '/studio.css': ['public/studio.css', 'text/css'],
   '/app.js': ['public/app.js', 'text/javascript'],
+  '/draw-geometry.js': ['public/draw-geometry.js', 'text/javascript'],
+  '/onion-skin.js': ['public/onion-skin.js', 'text/javascript'],
+  '/pixel-effects-panel.js': ['public/pixel-effects-panel.js', 'text/javascript'],
+  '/frame-sfx-panel.js': ['public/frame-sfx-panel.js', 'text/javascript'],
   '/clips.js': ['core/clips.js', 'text/javascript'],
   '/skeleton.js': ['core/skeleton.js', 'text/javascript'],
   '/panels.js': ['public/panels.js', 'text/javascript'],
@@ -60,7 +64,7 @@ const server = createServer(async (req, res) => {
       'Cache-Control': immutable ? 'private, max-age=86400, immutable' : 'no-store',
       'X-Content-Type-Options': 'nosniff',
       'Content-Security-Policy':
-        "default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'",
+        "default-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'",
     })
     res.end(type === 'application/json' ? JSON.stringify(body) : body)
   }

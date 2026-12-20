@@ -98,8 +98,18 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
   const r = await engine.execute(name, args, 'mcp')
   const content = [],
     out = r.result
-  if (out?.mimeType === 'image/png') {
+  if (out?.mimeType === 'image/png' && typeof out.data === 'string') {
     content.push({ type: 'image', mimeType: 'image/png', data: out.data })
+    delete out.data
+  }
+  if (r.tool === 'pixel_effect.preview' && out) {
+    for (const key of ['before', 'after']) if (typeof out[key] === 'string') {
+      content.push({ type: 'image', mimeType: 'image/png', data: out[key] })
+      delete out[key]
+    }
+  }
+  if (out?.mimeType === 'audio/wav') {
+    content.push({ type: 'audio', mimeType: 'audio/wav', data: out.data })
     delete out.data
   }
   if (name==='scene.stage.compare_styles'||r.tool==='scene.stage.compare_styles') {

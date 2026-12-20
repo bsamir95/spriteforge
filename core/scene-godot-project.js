@@ -396,8 +396,8 @@ func set_player_animation(spec: Variant) -> bool:
         var view: Variant = views.get(facing) if player_directional else clips
         if not view is Dictionary:
             return false
-        for tag in [&"idle", &"walk", &"dig"]:
-            if tag == &"dig" and (not player_directional or not view.has(tag)):
+        for tag in [&"idle", &"walk", &"dig", &"mine"]:
+            if tag in [&"dig", &"mine"] and (not player_directional or not view.has(tag)):
                 continue
             var animation := player_animation_name(facing, tag)
             var order: Variant = view.get(tag)
@@ -405,8 +405,9 @@ func set_player_animation(spec: Variant) -> bool:
                 return false
             frames.add_animation(animation)
             frames.set_animation_speed(animation, 1000.0)
-            frames.set_animation_loop(animation, tag != &"dig")
+            frames.set_animation_loop(animation, tag in [&"idle", &"walk"])
             var events := {}
+            var sounds := {}
             for frame: Variant in order:
                 if not frame is Dictionary or not integer(frame.get("duration")) or frame.duration <= 0:
                     return false
@@ -425,8 +426,17 @@ func set_player_animation(spec: Variant) -> bool:
                     return false
                 if event is String and not event.is_empty():
                     events[frames.get_frame_count(animation)] = event
+                var sound: Variant = frame.get("sound")
+                if sound != null:
+                    if not sound is String or sound.get_file() != sound or not sound.begins_with("player-") or sound.get_extension() != "wav" or events.get(frames.get_frame_count(animation), "").is_empty():
+                        return false
+                    var wave := AudioStreamWAV.load_from_file("res://" + sound)
+                    if wave == null:
+                        return false
+                    sounds[frames.get_frame_count(animation)] = wave
                 frames.add_frame(animation, texture, float(frame.duration))
             player_events[animation] = events
+            player_sounds[animation] = sounds
     player_sprite = AnimatedSprite2D.new()
     player_sprite.name = "LibraryPlayer"
     player_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -434,6 +444,9 @@ func set_player_animation(spec: Variant) -> bool:
     player_sprite.centered = false
     player_sprite.offset = -Vector2(feet[0], feet[1])
     player.add_child(player_sprite)
+    player_audio = AudioStreamPlayer.new()
+    player_audio.name = "FrameSfx"
+    player.add_child(player_audio)
     player_sprite.frame_changed.connect(report_player_dig_frame)
     player_sprite.animation_finished.connect(finish_player_dig)
     player_sprite.play(player_animation_name(player_facing, &"idle"))
@@ -447,20 +460,21 @@ func player_direction(direction: Vector2) -> StringName:
         return &"right" if direction.x > 0 else &"left"
     return &"down" if direction.y > 0 else &"up"
 
-func start_player_dig() -> bool:
+func start_player_dig(action: StringName = &"dig") -> bool:
     if player_digging or player_sprite == null or not player_directional:
         return false
-    var animation := player_animation_name(player_facing, &"dig")
+    var animation := player_animation_name(player_facing, action)
     if not player_sprite.sprite_frames.has_animation(animation):
         return false
     player_digging = true
+    player_action = action
     player_dig_last_frame = -1
     player_sprite.play(animation)
     report_player_dig_frame()
     return true
 
 func report_player_dig_frame() -> void:
-    if not player_digging or player_sprite.animation != player_animation_name(player_facing, &"dig"):
+    if not player_digging or player_sprite.animation != player_animation_name(player_facing, player_action):
         return
     var index := player_sprite.frame
     if index <= player_dig_last_frame:
@@ -468,7 +482,12 @@ func report_player_dig_frame() -> void:
     player_dig_last_frame = index
     var event: String = player_events.get(player_sprite.animation, {}).get(index, "")
     if not event.is_empty():
-        player_frame_event.emit(event, player_facing, &"dig", index)
+        var wave: AudioStreamWAV = player_sounds.get(player_sprite.animation, {}).get(index)
+        if wave != null:
+            player_audio.stream = wave
+            player_audio.play()
+            player_sound_events += 1
+        player_frame_event.emit(event, player_facing, player_action, index)
 
 func finish_player_dig() -> void:
     if not player_digging:
@@ -477,8 +496,9 @@ func finish_player_dig() -> void:
     player_sprite.play(player_animation_name(player_facing, &"idle"))
 
 func _unhandled_key_input(event: InputEvent) -> void:
-    if not test_mode and event is InputEventKey and event.pressed and not event.echo and (event.physical_keycode == KEY_E or event.keycode == KEY_E):
-        if start_player_dig():
+    if not test_mode and event is InputEventKey and event.pressed and not event.echo:
+        var key: Key = event.physical_keycode if event.physical_keycode else event.keycode
+        if key in [KEY_E, KEY_Q] and start_player_dig(&"mine" if key == KEY_Q else &"dig"):
             get_viewport().set_input_as_handled()
 
 func verify_directional_player() -> bool:
@@ -538,6 +558,29 @@ func verify_directional_player() -> bool:
     if recorded != expected:
         return false
     print("PASS: nonlooping directional dig locks movement and emits %d authored events once." % recorded.size())
+    for direction: Vector2 in directions_to_check:
+        var facing := player_direction(direction)
+        var mine := player_animation_name(facing, &"mine")
+        if not frames.has_animation(mine) or player_sounds[mine].is_empty():
+            continue
+        player_facing = facing
+        recorded.clear()
+        player_frame_event.connect(record)
+        var played_before := player_sound_events
+        if not start_player_dig(&"mine"):
+            return false
+        if player_digging:
+            await player_sprite.animation_finished
+        player_frame_event.disconnect(record)
+        if player_sound_events - played_before != player_sounds[mine].size():
+            return false
+        for entry: Array in recorded:
+            if entry[2] != &"mine" or entry[0] != player_events[mine].get(entry[3]):
+                return false
+        if recorded.size() != player_events[mine].size():
+            return false
+        print("PASS: authored mining WAV played once at its exported event.")
+        break
     return true
 
 func verify_player_animation() -> bool:
@@ -602,7 +645,11 @@ var player_directional := false
 var player_facing: StringName = &"down"
 var player_digging := false
 var player_dig_last_frame := -1
-var player_events := {}`)
+var player_events := {}
+var player_sounds := {}
+var player_audio: AudioStreamPlayer
+var player_action: StringName = &"dig"
+var player_sound_events := 0`)
     .replace('    player.move_and_slide()',`    if player_digging:
         player.velocity = Vector2.ZERO
         return

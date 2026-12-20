@@ -1,0 +1,79 @@
+import { asset, id, label, register, result, rgb, tools, z } from './registry.js'
+import { check, color, png, resize } from './raster.js'
+import { findAsset, findLayer } from './store.js'
+import { applyKitEditRecipe } from './kit-edit-operations.js'
+
+const light = {
+  'left': [-1, 0], 'right': [1, 0], 'top': [0, -1], 'bottom': [0, 1],
+  'top-left': [-1, -1], 'top-right': [1, -1], 'bottom-left': [-1, 1], 'bottom-right': [1, 1],
+}
+const colorField = { color: rgb }
+const effect = z.discriminatedUnion('type', [
+  z.strictObject({ type: z.literal('outline'), ...colorField }),
+  z.strictObject({ type: z.literal('shadow'), ...colorField, dx: z.int().min(-8).max(8), dy: z.int().min(-8).max(8) }),
+  z.strictObject({ type: z.literal('shade'), ...colorField, light: z.enum(Object.keys(light)),
+    depth: z.int().min(1).max(8), dither: z.boolean().default(false) }),
+])
+const input = { ...asset, layerId: id, effect }
+
+function interiorShade(source, operation) {
+  const { w, h, data } = source
+  const [lx, ly] = light[operation.light]
+  const pixels = Buffer.from(data)
+  const ink = color(operation.color)
+  const opaque = (x, y) => x >= 0 && y >= 0 && x < w && y < h && data[(y * w + x) * 4 + 3] === 255
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const at = (y * w + x) * 4
+    check(data[at + 3] === 0 || data[at + 3] === 255, 'Pixel effects require fully opaque or transparent pixels')
+    if (!data[at + 3]) continue
+    let distance = 1
+    while (distance <= operation.depth && opaque(x - lx * distance, y - ly * distance)) distance++
+    if (distance > operation.depth) continue
+    // The outer edge is solid. Only the inward edge of the shade band is dithered.
+    // Light-relative coordinates preserve horizontal/vertical reflection parity.
+    const gridX = lx > 0 ? w - 1 - x : x, gridY = ly > 0 ? h - 1 - y : y
+    if (operation.dither && distance > 1 && distance === operation.depth && ((gridX + gridY) & 1)) continue
+    pixels.set(ink, at)
+  }
+  return { w, h, data: pixels }
+}
+
+function compute({ p, store }, { assetId, layerId, effect }) {
+  const a = findAsset(p, assetId), layer = findLayer(a, layerId)
+  check(a.frames.length === 1 && !a.skeleton && !a.rigs?.length && !a.directionSet &&
+    !a.styleFamily && !a.tileset && !a.grid && !a.layers.some(({ attachment }) => attachment),
+    'Pixel effects require standalone static, unrigged artwork')
+  check(a.width <= 1024 && a.height <= 1024, 'Pixel effects support up to 1024 pixels per side')
+  check(!layer.vector && !layer.mask && layer.x === 0 && layer.y === 0 &&
+    !Object.keys(a.frames[0].overrides[layer.id] ?? {}).length, 'Choose an unmasked raster layer without offsets or frame keys')
+  check(layer.visible && layer.opacity > 0, 'Choose a visible layer for pixel effects')
+  check(!p.style.locked || p.style.palette.some((value) => value.toLowerCase() === effect.color.toLowerCase()),
+    'Choose an effect color already in the locked project palette')
+  check(effect.type !== 'shadow' || effect.dx !== 0 || effect.dy !== 0, 'Offset shadow requires a nonzero offset')
+  const before = store.pixels(a, layer.pixels)
+  check(before.data.some((value, offset) => offset % 4 === 3 && value), 'Choose a layer with visible pixels')
+  const after = effect.type === 'shade' ? interiorShade(before, effect) :
+    applyKitEditRecipe(before, { version: 1, operations: [effect] }).image
+  return { a, layer, before, after }
+}
+const encode = (image) => {
+  const scale = Math.min(1, 256 / Math.max(image.w, image.h))
+  return png(scale === 1 ? image : resize(image, Math.max(1, Math.round(image.w * scale)),
+    Math.max(1, Math.round(image.h * scale)))).toString('base64')
+}
+const example = { assetId: 'drawing', layerId: 'ink', effect: { type: 'shade', color: '#67495a', light: 'top-left', depth: 2 } }
+register('pixel_effect.preview', 'Preview the selected raster layer before and after a 1 px contour, offset shadow or directional interior pixel shade. Never writes.', input, example,
+  (c, o) => {
+    const { before, after } = compute(c, o)
+    return { before: encode(before), after: encode(after), mimeType: 'image/png', changed: !before.data.equals(after.data) }
+  }, 'read')
+register('pixel_effect.apply', 'Copy a static editable asset and apply the requested pixel effect to its selected raster layer only.',
+  { ...input, name: label.optional() }, example, (c, o) => {
+    const { a, layer, before, after } = compute(c, o)
+    check(!before.data.equals(after.data), 'The effect does not change any pixels')
+    const name = o.name ?? (a.name.slice(0, 82) + ' (pixel effect)')
+    const { assetId } = tools.get('asset.duplicate').run(c, { assetId: a.id, name })
+    const copy = findAsset(c.p, assetId)
+    findLayer(copy, layer.id).pixels = c.store.put(after)
+    return { ...result(copy, [layer.id]), layerId: layer.id }
+  })

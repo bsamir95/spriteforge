@@ -2,7 +2,7 @@
 
 1. Extract the entire ZIP into a folder.
 2. Open a terminal in that folder and run `node serve.mjs` (Node.js 18+).
-3. Open the localhost address printed in the terminal. Walk using Arrow keys or WASD. If the exported player has a dig clip for its current direction, press E to dig.
+3. Open the localhost address printed in the terminal. Walk using Arrow keys or WASD. If the exported player has a dig clip for its current direction, press E to dig. Press Q for the authored mining clip when available. Authored sound cues on those actions play from the exported WAV files.
 
 This package includes pinned Phaser 4.0.0 and its MIT license. No npm install,
 CDN, public server, or internet connection is needed to play. Opening

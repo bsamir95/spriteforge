@@ -6,6 +6,8 @@ import { sceneGodotProjectFiles } from './scene-godot-project.js'
 import { scenePhaserProjectFiles } from './scene-phaser-project.js'
 import { godotEditableFilenames, tilesetGodotProjectFiles } from './tileset-godot-project.js'
 import { linkedTerrainExport } from './tileset-pilot.js'
+import { renderFrameSfx } from './frame-sfx.js'
+import { clipOrder } from './clips.js'
 import { scenePlayerClips, scenePlayerViews } from '../public/scene-player-clips.js'
 import { familyStyles, styleId } from './style-family-schema.js'
 import { styleFamilyRaster } from './style-family.js'
@@ -45,8 +47,18 @@ function preparePlayer(ctx, player) {
 function exportPlayer(ctx, player) {
   if (!player) return {}
   const { asset, orders, anchor, views } = player
-  const playerFrames = {}
+  const playerFrames = {}, playerAudio = {}
+  const addAudio = (frame, image) => {
+    if (!frame.event || !frame.sfx) return {}
+    const sound = image.replace(/\.png$/, '.wav')
+    playerAudio[sound] ??= renderFrameSfx(frame.sfx)
+    return { sound }
+  }
   if (views) {
+    for (const { asset: view, orders: sequence } of Object.values(views)) {
+      const mine = clipOrder(view, 'mine')
+      if (mine.length && mine.length <= 32) sequence.mine = mine
+    }
     const frameCount = Object.values(views).reduce((sum, {orders}) =>
       sum + Object.values(orders).reduce((n, indices)=>n+indices.length,0),0)
     check(frameCount * asset.width * asset.height <= 16777216, 'Scene player frames exceed the export budget')
@@ -62,11 +74,12 @@ function exportPlayer(ctx, player) {
           playerFrames[image] = png(pixels)
         }
         const {duration,event} = view.frames[index]
-        return {image:frameNames.get(key),duration,...(event ? {event} : {})}
+        const image = frameNames.get(key)
+        return {image,duration,...(event ? {event} : {}),...(['mine','dig'].includes(tag) ? addAudio(view.frames[index], image) : {})}
       })])),
     ]))
     const {idle,walk} = exported.down
-    return {actor:{width:asset.width,height:asset.height,anchor,clips:{idle,walk},views:exported},playerFrames}
+    return {actor:{width:asset.width,height:asset.height,anchor,clips:{idle,walk},views:exported},playerFrames,playerAudio}
   }
   const clips = Object.fromEntries(Object.entries(orders).map(([state, indices]) => [state, indices.map(index => {
     const image = 'player-' + index + '.png'
@@ -214,12 +227,12 @@ register('scene.stage.export','Export a playable Godot 4 project or an offline P
       files[info.image]=bytes
       return {...info,width:raster.w,height:raster.h,sha256:digest(bytes)}
     })
-    const { actor, playerFrames }=exportPlayer(ctx,p.player)
+    const { actor, playerFrames, playerAudio }=exportPlayer(ctx,p.player)
     const manifest={schemaVersion:1,width:p.width,height:p.height,tileSize,terrainMode,
       spawn:p.scene.spawn,blocked:p.scene.blocked,props,terrainSha256:digest(terrain),...(p.scene.style ? {style:p.scene.style} : {}),...(actor ? {player:actor} : {})}
     let entries
     if (o.target === 'phaser') {
-      entries=scenePhaserProjectFiles({manifest,...editable,props:files,playerFrames})
+      entries=scenePhaserProjectFiles({manifest,...editable,props:files,playerFrames,playerAudio})
     } else {
       entries={'terrain.png':terrain,'preview.png':png(p.preview)}
       if (editable) {
@@ -229,7 +242,7 @@ register('scene.stage.export','Export a playable Godot 4 project or an offline P
         const native=tilesetGodotProjectFiles(editable.tileset,editable.map)
         for (const name of godotEditableFilenames) entries[name]=Buffer.from(native[name],'utf8')
       }
-      Object.assign(entries,files,playerFrames)
+      Object.assign(entries,files,playerFrames,playerAudio)
       entries['scene.json']=jsonFile(manifest)
       for (const [name,contents] of Object.entries(sceneGodotProjectFiles({ nativeTerrain: !!editable, animatedPlayer: !!actor }))) entries[name]=Buffer.from(contents,'utf8')
     }

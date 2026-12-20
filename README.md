@@ -92,6 +92,10 @@ Open the project menu and choose **Save editable project** to download a `.sprit
 | Inspect an asset and check technical issues | **Properties → Quality Lab** |
 | Deliver sprites to a game | **Export → Sprite sheet**, **Project atlas**, **Phaser**, or **Godot 4** |
 
+## Drawing tools
+
+Draw on the grid with the 1 px Pixel Perfect pencil and mirror axes, review adjacent frames with colored onion skins, or preview a contour or directional shade on a static raster layer before saving a copy. The linked Mining/Dig scene pilot also supports a local, frame-bound stone impact cue. See [Drawing and frame sounds](docs/EDITOR-DRAWING.md) for controls, MCP calls, and export limits.
+
 ## Compare styles before committing an asset
 
 ![The same quay bell in Flat, Cartoon, Color Wash, Ink, and Neon, rendered from linked geometry in Spriteforge](docs/images/native/quay-bell-styles.png)

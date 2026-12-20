@@ -1,6 +1,40 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Pixel effects": ["Piksel effektləri", "Пиксельные эффекты"],
+  "1 px contour": ["1 piksellik kontur", "Контур 1 пиксель"],
+  "Interior directional shade": ["İstiqamətli daxili kölgə", "Внутренняя направленная тень"],
+  "Offset shadow": ["Sürüşdürülmüş kölgə", "Смещённая тень"],
+  "Top left": ["Yuxarı sol", "Сверху слева"],
+  "Top right": ["Yuxarı sağ", "Сверху справа"],
+  "Bottom left": ["Aşağı sol", "Снизу слева"],
+  "Bottom right": ["Aşağı sağ", "Снизу справа"],
+  "Light direction": ["İşığın istiqaməti", "Направление света"],
+  "Shade depth (px)": ["Kölgə dərinliyi (piksel)", "Глубина тени (пиксели)"],
+  "Dither inner transition": ["Daxili keçidi nöqtələrlə yumşalt", "Растушевать внутреннюю границу точками"],
+  "Preview effect": ["Effektə bax", "Предпросмотр эффекта"],
+  "Original layer": ["İlkin qat", "Исходный слой"],
+  "Effect preview": ["Effektin önbaxışı", "Предпросмотр"],
+  "Create effect copy": ["Effektli nüsxə yarat", "Создать копию с эффектом"],
+  "Preview changes to the selected layer only. Create a separate editable copy; the original stays unchanged.": ["Effektə yalnız seçilmiş qatda bax. Orijinal dəyişmədən ayrıca redaktə edilə bilən nüsxə yarat.", "Предпросмотр только для выбранного слоя. Создайте отдельную редактируемую копию, не меняя оригинал."],
+  "The effect does not change any pixels": ["Effekt heç bir pikseli dəyişmir", "Эффект не меняет пиксели"],
+  "Choose an effect color already in the locked project palette": ["Layihənin kilidli palitrasından rəng seç", "Выберите цвет из заблокированной палитры проекта"],
+  "Pixel effects require static, unrigged artwork outside linked direction sets": ["Piksel effektləri animasiyasız, skeletsiz və istiqamət dəstinə bağlı olmayan təsvir üçündür", "Нужно статичное изображение без скелета, не входящее в набор направлений"],
+  "Add transparent margin before outline or shadow": ["Kontur və ya kölgədən əvvəl şəffaf kənar boşluğu əlavə et", "Добавьте прозрачные поля перед контуром или тенью"],
   "Stay in the current project": ["Cari layihədə qal", "Остаться в текущем проекте"],
+  "Frame sound": ["Kadr səsi", "Звук кадра"],
+  "Stone impact · Frame {number}": ["Daş zərbəsi · Kadr {number}", "Удар по камню · кадр {number}"],
+  "Generate a local WAV preview, then attach it to this frame. The preview does not change the project.": ["WAV səsini yaradıb dinlə, sonra bu kadra bağla. Önbaxış layihəni dəyişmir.", "Создайте локальный WAV для прослушивания, затем привяжите его к кадру. Предпросмотр не меняет проект."],
+  "Playable scenes include sounds on linked Mine and Dig clips. Other frame sounds stay in the editable project.": ["Oynana bilən səhnədə səs bağlı Mining və Dig kliplərinə qoşulur. Digər kadr səsləri redaktə olunan layihədə qalır.", "Игровая сцена включает звуки связанных клипов Mine и Dig. Остальные звуки остаются в редактируемом проекте."],
+  "Generate WAV preview": ["WAV önbaxışı yarat", "Создать WAV для прослушивания"],
+  "Remove sound": ["Səsi sil", "Удалить звук"],
+  "Assign sound to frame": ["Səsi kadra bağla", "Привязать звук к кадру"],
+  "Frame changed. Reopen frame sound and try again.": ["Kadr dəyişib. Kadr səsini yenidən aç.", "Кадр изменился. Откройте настройки звука снова."],
+  "Generating sound preview…": ["Səs hazırlanır…", "Создаётся звук…"],
+  "Preview ready. Press Play to listen.": ["Səs hazırdır. Dinləmək üçün oynat.", "Звук готов. Нажмите воспроизведение."],
+  "Sound assigned to frame.": ["Səs kadra bağlandı.", "Звук привязан к кадру."],
+  "Sound removed.": ["Səs silindi.", "Звук удалён."],
+  "Volume %": ["Səs səviyyəsi %", "Громкость %"],
+  "Pixel effects require standalone static, unrigged artwork": ["Piksel effektləri yalnız ayrıca, skeletsiz statik rəsmlərdə işləyir", "Пиксельные эффекты доступны только для отдельных статичных рисунков без скелета"],
   "{count}/{total} views have sources. Remaining views are blank drafts.": ["{count}/{total} görünüşün mənbəyi var. Qalan görünüşlər boş qaralamadır.", "Источники выбраны для {count}/{total} ракурсов. Остальные останутся пустыми черновиками."],
   "{count}/{total} distinct, nonempty first views": ["{count}/{total} görünüşün ilk kadrı dolu və fərqlidir", "{count}/{total} ракурсов с непустым и уникальным первым кадром"],
   "Editable draft: replace blank or repeated views before using this as a finished directional sheet.": ["Redaktə edilən qaralama: hazır istiqamət vərəqi kimi işlətməzdən əvvəl boş və təkrar görünüşləri əvəz et.", "Редактируемый черновик: замените пустые и повторяющиеся ракурсы перед использованием листа."],
@@ -1328,6 +1362,11 @@ export const translations = {
     "Kadr parametrləri",
     "Параметры кадра"
   ],
+  "Onion skin settings": ["Qonşu kadr parametrləri", "Настройки кальки кадров"],
+  "Previous ghosts (red)": ["Əvvəlki kadrlar (qırmızı)", "Предыдущие кадры (красные)"],
+  "Next ghosts (blue)": ["Növbəti kadrlar (mavi)", "Следующие кадры (синие)"],
+  "Ghost opacity %": ["Kölgə kadrlarının örtücülüyü %", "Непрозрачность кальки %"],
+  "Ghosts are a preview only. They stop at the clip boundary and hide during playback.": ["Kölgə kadrları yalnız önbaxış üçündür. Klipin sərhədini keçmir və oynatma zamanı gizlənir.", "Калька только для предпросмотра. Она не выходит за границы клипа и скрывается во время воспроизведения."],
   "Onion skin": [
     "Qonşu kadrları göstər",
     "Калька кадров"
@@ -3237,5 +3276,14 @@ export const translations = {
   "Round-trip the packed regions and inspect extruded borders.": [
     "Atlas sahələrini yenidən idxal edin və uzadılmış kənarlara baxın.",
     "Импортируйте упакованные области обратно и проверьте расширенные края."
-  ]
+  ],
+  "Pixel Perfect": ["Dəqiq piksel", "Пиксельная точность"],
+  "Pixel Perfect works with an unmasked 1 px solid pencil.": ["Dəqiq piksel rejimi maskasız, 1 piksellik bütöv karandaşla işləyir.", "Пиксельная точность работает со сплошным карандашом 1 пиксель без маски."],
+  "Mirror off": ["Güzgüləməni söndür", "Выключить отражение"],
+  "Mirror horizontally": ["Üfüqi güzgülə", "Отразить по горизонтали"],
+  "Mirror vertically": ["Şaquli güzgülə", "Отразить по вертикали"],
+  "Mirror both axes": ["Hər iki ox üzrə güzgülə", "Отразить по обеим осям"],
+  "Mirror X axis": ["Güzgüləmə X oxu", "Ось X отражения"],
+  "Mirror Y axis": ["Güzgüləmə Y oxu", "Ось Y отражения"],
+  "Mirror axes use integer or half-pixel coordinates. Blank uses the layer center.": ["Güzgü oxları tam və ya yarım piksel koordinatlarından istifadə edir. Boş xana qatın mərkəzini bildirir.", "Оси отражения задаются в целых или половинных пикселях. Пустое поле означает центр слоя."]
 }

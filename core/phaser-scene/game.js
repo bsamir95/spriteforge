@@ -23,18 +23,22 @@
     const playerArt = scene.player
     const views = playerArt?.views
     const sets = views ? ['down', 'left', 'right', 'up'].map((facing) => views[facing]) : [playerArt?.clips]
-    const uniqueFrames = new Set()
+    const uniqueFrames = new Set(), uniqueSounds = new Set()
     if (playerArt) {
       requireFit(Number.isInteger(playerArt.width) && Number.isInteger(playerArt.height) && playerArt.width > 0 && playerArt.height > 0, 'Invalid player image dimensions.')
       requireFit(Array.isArray(playerArt.anchor) && playerArt.anchor.length === 2 &&
         playerArt.anchor.every((v,i) => Number.isFinite(v) && v >= 0 && v <= [playerArt.width,playerArt.height][i]), 'Invalid player foot anchor.')
-      for (const clips of sets) for (const tag of ['idle','walk', ...(views && clips?.dig !== undefined ? ['dig'] : [])]) {
+      for (const clips of sets) for (const tag of ['idle','walk', ...['dig','mine'].filter(tag => views && clips?.[tag] !== undefined)]) {
         const frames = clips?.[tag]
         requireFit(Array.isArray(frames) && frames.length > 0, 'Missing player clip: ' + tag)
-        for (const {image,duration,event} of frames) {
+        for (const {image,duration,event,sound} of frames) {
           requireFit(/^player-[0-9]+[.]png$/.test(image) && Number.isInteger(duration) && duration > 0, 'Invalid player frame.')
           requireFit(event === undefined || typeof event === 'string', 'Invalid player event.')
           uniqueFrames.add(image)
+          if (sound !== undefined) {
+            requireFit(typeof sound === 'string' && /^player-[0-9]+[.]wav$/.test(sound) && typeof event === 'string' && event.length, 'Invalid player sound.')
+            uniqueSounds.add(sound)
+          }
         }
       }
     }
@@ -53,6 +57,7 @@
       preload() {
         this.load.image('atlas', path('atlas.png'))
         for (const image of uniqueFrames) this.load.image(image,path(image))
+        for (const sound of uniqueSounds) this.load.audio(sound, path(sound))
         scene.props.forEach((prop, i) => {
           requireFit(/^prop-[a-z0-9-]+[.]png$/i.test(prop.image), 'Invalid local prop image path.')
           this.load.image('prop-' + i, path(prop.image))
@@ -87,9 +92,9 @@
         const actionEvents = []
         const getClips = () => views?.[facing] ?? playerArt?.clips
         const emitAction = (scene, index) => {
-          const event = getClips().dig[index].event
+          const { event, sound } = getClips()[clip][index]
           if (!event) return
-          const record = { event, clip: 'dig', facing, frame: index }
+          const record = { event, clip, facing, frame: index, ...(sound ? { sound, played: this.sound.play(sound) } : {}) }
           if (proof) actionEvents.push(record)
           scene.events.emit('spriteforge:player-event', { ...record })
         }
@@ -122,7 +127,7 @@
             if (acting) {
               if (justStarted) justStarted = false
               else elapsed += delta
-              const list = getClips().dig
+              const list = getClips()[clip]
               while (elapsed >= list[frame].duration) {
                 elapsed -= list[frame].duration
                 if (frame + 1 === list.length) { acting = false; break }
@@ -146,10 +151,11 @@
           actor.setPosition(Math.round(foot.x), Math.round(foot.y)).setDepth(foot.y)
         }
         const arrows = this.input.keyboard.createCursorKeys()
-        const keys = this.input.keyboard.addKeys('W,A,S,D,E')
+        const keys = this.input.keyboard.addKeys('W,A,S,D,E,Q')
         const motion = new Phaser.Math.Vector2()
         this.events.on('update', () => {
           const dig = views && Phaser.Input.Keyboard.JustDown(keys.E)
+          const mine = views && Phaser.Input.Keyboard.JustDown(keys.Q)
           if (!acting) {
             motion.set(Number(arrows.right.isDown || keys.D.isDown) - Number(arrows.left.isDown || keys.A.isDown),
               Number(arrows.down.isDown || keys.S.isDown) - Number(arrows.up.isDown || keys.W.isDown))
@@ -158,9 +164,10 @@
               facing = motion.x && (!motion.y || facing === 'left' || facing === 'right')
                 ? (motion.x > 0 ? 'right' : 'left') : (motion.y > 0 ? 'down' : 'up')
             }
-            if (dig && getClips().dig) {
+            const action = dig && getClips().dig ? 'dig' : mine && getClips().mine ? 'mine' : null
+            if (action) {
               acting = justStarted = true
-              clip = 'dig'; frame = elapsed = 0
+              clip = action; frame = elapsed = 0
               motion.set(0, 0)
               foot.body.setVelocity(0, 0)
               emitAction(this, 0)

@@ -434,7 +434,10 @@ export function paint({ store, p }, o, a, l) {
     const [px, py] = skeletonToLocal(bone, u, v)
     return skeletonPixel(px - x, py - y, bone.mirrorX)
   })
-  stroke(b, { ...o, points }, mask)
+  const customAxis = o.mirrorX !== undefined || o.mirrorY !== undefined
+  check(!customAxis || !bone, 'Custom mirror axes require an unposed layer')
+  stroke(b, { ...o, points, ...(o.mirrorX === undefined ? {} : { mirrorX: o.mirrorX - x }),
+    ...(o.mirrorY === undefined ? {} : { mirrorY: o.mirrorY - y }), pixelPerfect: o.pixelPerfect && !bone && !l.mask }, mask)
   if (style.locked && o.kind !== 'eraser') {
     const match = nearest(style.palette)
     const original = store.pixels(a, off.pixels || l.pixels)
@@ -460,6 +463,9 @@ const brush = {
   opacity: unit.default(1),
   filled: z.boolean().default(false),
   mirror: z.enum(['none', 'x', 'y', 'both']).default('none'),
+  mirrorX: z.number().min(-4096).max(4096).multipleOf(0.5).optional(),
+  mirrorY: z.number().min(-4096).max(4096).multipleOf(0.5).optional(),
+  pixelPerfect: z.boolean().default(false),
 }
 const dots = z.array(point).min(1).max(8192)
 edit(

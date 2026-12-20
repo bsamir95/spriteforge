@@ -705,12 +705,17 @@ aside {
   height: 100%;
   pointer-events: none;
 }
-#onion {
-  opacity: 0.35;
+#onion .onion-ghost {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  mask-mode: alpha;
+  image-rendering: pixelated;
 }
-#onion:not([src]) {
-  display: none;
-}
+#onion .onion-previous { background-color: #ff525b; }
+#onion .onion-next { background-color: #4c9fff; }
 #grid {
   background-image:
     linear-gradient(#eee2 1px, transparent 1px), linear-gradient(90deg, #eee2 1px, transparent 1px);

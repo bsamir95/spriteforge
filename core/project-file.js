@@ -8,6 +8,7 @@ import { orderedIkChains } from './skeleton.js'
 import { layerMeshSchema, validateLayerMesh } from './layer-mesh-schema.js'
 import { poseLibrarySchema, rotationLimitsSchema } from './rig-pose-schema.js'
 import { gameFrameSchema, gameSocketsSchema, validateGameMetadata } from './game-metadata.js'
+import { frameSfxSchema } from './frame-sfx.js'
 import { validateFamilyState, familyPalettes, familyFinishes, familyRecipeNames } from './style-family-schema.js'
 
 const hash = z.string().regex(/^[a-f0-9]{64}$/)
@@ -43,6 +44,7 @@ const frame = z
     bonePose: z.record(id, z.object({ x: z.number().optional(), y: z.number().optional(), degrees: z.number().optional() })).optional(),
     ikTargets: z.record(id, ikTarget).optional(),
     gameplay: gameFrameSchema.optional(),
+    sfx: frameSfxSchema.optional(),
   })
   .passthrough()
 const asset = z

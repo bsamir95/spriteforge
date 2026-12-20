@@ -20,14 +20,14 @@ const raw = await readFile(source)
 const unpacked = unzipSync(raw, { filter: ({ name }) =>
   ['README.md','index.html','game.js','serve.mjs','vendor/phaser.min.js','vendor/PHASER-LICENSE.md',
     'assets/scene.json','assets/map.json','assets/tileset.json','assets/atlas.png'].includes(name) ||
-    /^assets[/]prop-[a-z0-9-]+[.]png$/i.test(name) || /^assets[/]player-[0-9]+[.]png$/.test(name),
+    /^assets[/]prop-[a-z0-9-]+[.]png$/i.test(name) || /^assets[/]player-[0-9]+[.](?:png|wav)$/.test(name),
 })
 const file = Object.fromEntries(Object.entries(unpacked).filter(([name])=>name.startsWith('assets/'))
   .map(([name, bytes])=>[name.slice(7),bytes]))
 const manifest = JSON.parse(Buffer.from(file['scene.json']))
 const tilemap = JSON.parse(Buffer.from(file['map.json']))
 const tileset = JSON.parse(Buffer.from(file['tileset.json']))
-const templates = scenePhaserProjectFiles({ manifest, map:tilemap, tileset, atlas:file['atlas.png'], props:file, playerFrames:file })
+const templates = scenePhaserProjectFiles({ manifest, map:tilemap, tileset, atlas:file['atlas.png'], props:file, playerFrames:file, playerAudio:file })
 assert.deepEqual(Object.keys(unpacked).sort(),Object.keys(templates).sort())
 for (const [name, bytes] of Object.entries(templates)) {
   // Only start the exact trusted official runtime shipped by production.
@@ -121,7 +121,7 @@ try {
     },manifest.player.clips.walk.length > 1, {timeout:5000})
     const walk = (await state()).player
     assert.deepEqual(walk.anchor,manifest.player.anchor)
-    assert.equal(walk.image,manifest.player.clips.walk[walk.frame].image)
+    assert.equal(walk.image,(manifest.player.views?.[walk.facing] ?? manifest.player.clips).walk[walk.frame].image)
     if (physicsFps === 30) {
       const frames = await page.evaluate(async () => {
         const states = []
@@ -137,6 +137,30 @@ try {
     await page.waitForFunction(() => window.spriteforgeProof.sample().player.clip === 'idle')
     await place(...spawn)
     permissions.authoredIdleWalk = true
+    const mine = manifest.player.views?.down.mine
+    if (mine?.some(({sound}) => sound)) {
+      await page.locator('canvas').click({ position: {x: 5, y: 5} })
+      await page.keyboard.down('ArrowDown')
+      await page.waitForFunction(() => window.spriteforgeProof.sample().player.facing === 'down')
+      await page.keyboard.up('ArrowDown')
+      await place(...spawn)
+      await page.keyboard.down('q')
+      await page.waitForFunction(() => window.spriteforgeProof.sample().player.clip === 'mine')
+      const mining = await state()
+      await page.keyboard.down('ArrowLeft')
+      await page.waitForFunction(() => window.spriteforgeProof.sample().player.events.some(({sound}) => sound))
+      const sounded = await state()
+      assert.deepEqual([sounded.x,sounded.y,sounded.player.facing],[mining.x,mining.y,'down'])
+      assert.deepEqual(sounded.player.events.filter(({sound})=>sound), mine.flatMap(({event,sound},frame) =>
+        sound ? [{event,sound,frame,facing:'down',clip:'mine',played:true}] : []))
+      await page.keyboard.up('ArrowLeft')
+      await page.waitForFunction(() => window.spriteforgeProof.sample().player.clip === 'idle')
+      await page.waitForTimeout(150)
+      assert.deepEqual((await state()).player.events.filter(({sound})=>sound), sounded.player.events.filter(({sound})=>sound))
+      await page.keyboard.up('q')
+      await place(...spawn)
+      permissions.authoredMineWav = true
+    }
   }
   let moved = await move('ArrowRight',300)
   assert.ok(moved.x > spawn[0]+16 && Math.abs(moved.y-spawn[1])<1)

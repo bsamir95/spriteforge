@@ -24,7 +24,7 @@ function pngBytes(bytes, label) {
   return Buffer.from(bytes)
 }
 
-export function scenePhaserProjectFiles({ manifest, tileset, map, atlas, props = {}, playerFrames = {} }) {
+export function scenePhaserProjectFiles({ manifest, tileset, map, atlas, props = {}, playerFrames = {}, playerAudio = {} }) {
   if (!Array.isArray(manifest?.props) || !tileset || !map) throw new Error('Phaser export requires a native tilemap scene.')
   const output = {
     ...Object.fromEntries(Object.entries(projectBoilerplate()).map(([name, bytes]) => [name, Buffer.from(bytes)])),
@@ -41,13 +41,19 @@ export function scenePhaserProjectFiles({ manifest, tileset, map, atlas, props =
   if (manifest.player) {
     const views = manifest.player.views
     const sets = views ? ['down', 'left', 'right', 'up'].map((facing) => views[facing]) : [manifest.player.clips]
-    for (const clips of sets) for (const tag of ['idle', 'walk', ...(views && clips?.dig !== undefined ? ['dig'] : [])]) {
+    for (const clips of sets) for (const tag of ['idle', 'walk', ...['dig','mine'].filter(tag => views && clips?.[tag] !== undefined)]) {
       const frames = clips?.[tag]
       if (!Array.isArray(frames) || !frames.length) throw new Error('Phaser player requires idle and walk frames')
-      for (const { image } of frames) {
+      for (const { image, sound } of frames) {
         if (typeof image !== 'string' || !/^player-[0-9]+[.]png$/.test(image)) throw new Error('Invalid Phaser player frame filename')
         const bytes = playerFrames instanceof Map ? playerFrames.get(image) : playerFrames[image]
         output['assets/' + image] = pngBytes(bytes,image)
+        if (sound !== undefined) {
+          if (typeof sound !== 'string' || !/^player-[0-9]+[.]wav$/.test(sound)) throw new Error('Invalid Phaser player sound filename')
+          const wav = playerAudio instanceof Map ? playerAudio.get(sound) : playerAudio[sound]
+          if (!(wav instanceof Uint8Array) || !wav.byteLength) throw new Error('Missing Phaser player WAV: ' + sound)
+          output['assets/' + sound] = Buffer.from(wav)
+        }
       }
     }
   }

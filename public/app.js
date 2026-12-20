@@ -1,9 +1,12 @@
+import { mirrorPoints, pencilPoints } from './draw-geometry.js'
 import { renderFirstUse } from './guidance.js'
 import { panelAction } from './panels.js'
+import { supportsPixelEffects } from './pixel-effects-panel.js'
 import { t, setLocale, optionLabel, errorText } from './i18n.js'
 import { readPreferences, applyTheme, browserValue, remember } from './preferences.js'
 import { clipOrder, clipSettings } from './clips.js'
 import { solveSkeleton } from './skeleton.js'
+import { drawOnion, onionNeighbors, onionPreferences } from './onion-skin.js'
 export const $ = (s) => document.querySelector(s)
 export const esc = (x) =>
   String(x ?? '')
@@ -29,6 +32,8 @@ const linked = params.get('asset')
 const preferences = readPreferences()
 export const playbackRates = [0.25, 0.5, 0.75, 1, 1.5, 2, 4]
 const savedPlaybackRate = Number(browserValue('spriteforge.playbackRate'))
+let savedOnion
+try { savedOnion = JSON.parse(browserValue('spriteforge.onion')) } catch {}
 export const directionLabels = {
   down: 'Front (down)', left: 'Left', right: 'Right', up: 'Back (up)',
   'down-left': 'Down-left', 'down-right': 'Down-right', 'up-left': 'Up-left', 'up-right': 'Up-right',
@@ -47,6 +52,7 @@ export const s = {
   frameSelectionMode: false,
   frameAnchor: null,
   playbackRate: playbackRates.includes(savedPlaybackRate) ? savedPlaybackRate : 1,
+  onionOptions: onionPreferences(savedOnion),
   mode: 'studio',
   ins: 'layers',
   tool: 'pencil',
@@ -54,6 +60,8 @@ export const s = {
   opacity: 100,
   brush: {},
   radial: 1,
+  mirror: 'none',
+  pixelPerfect: false,
   selectMode: 'rectangle',
   tracks: true,
   fg: '#f7c453',
@@ -261,6 +269,11 @@ function renderAssets() {
 function options() {
   let [, ic, title] = tools.find((t) => t?.[0] === s.tool)
   let shape = ['rectangle', 'ellipse'].includes(s.tool)
+  const axes = s.mirror !== 'none' && !asset().skeleton && ['x', 'y'].map(axis => (s.mirror === axis || s.mirror === 'both')
+    ? '<input id="mirror-axis-' + axis + '" type="number" min="-4096" max="4096" step="0.5" value="' +
+      (s['mirror' + axis.toUpperCase()] ?? '') + '" placeholder="' + esc(t('Center')) + '" style="width:5ch" aria-label="' +
+      esc(t(axis === 'x' ? 'Mirror X axis' : 'Mirror Y axis')) + '" title="' + esc(t('Mirror axes use integer or half-pixel coordinates. Blank uses the layer center.')) + '">' : '').join('')
+
   $('#options').innerHTML =
     `<button class="toolname" data-do="toolsMenu">${I(ic)}<span>${esc(t(title))}</span>${I('chevron-down', 'tiny')}</button>${line}
   <div class="control"><span>${esc(t('Size'))}</span><div class="row step">${B('smaller', 'minus', 'Smaller')}<input id="size" type="number" min="1" max="64" value="${s.size}" aria-label="${esc(t('Brush size'))}"><span>px</span>${B('larger', 'plus', 'Larger')}</div></div>
@@ -268,7 +281,7 @@ function options() {
   ${s.tool === 'select' ? B('selectionOptions', 'scan', 'Selection controls', 'active') : B('brushSettings', 'brush', 'Brush settings', s.brush.name || s.radial > 1 ? 'active' : '')}
   ${asset().grid ? B('paintTiles', 'map', 'Paint terrain · right click for background', s.paintTiles ? 'active' : '') : asset().tileset ? B('makeMap', 'map', 'Build tilemap', 'soft', 'Tilemap') : ''}
   ${shape ? B('filled', 'paint-bucket', 'Fill shape', s.filled ? 'active' : '') : ''}${grow}
-  <div class="group">${B('mirror', 'flip-horizontal-2', 'Mirror drawing', s.mirror ? 'active' : '')}${B('grid', 'grid-3x3', 'Pixel grid', s.grid ? 'active' : '')}${B('snap', 'magnet', 'Snap to tile grid', s.snap ? 'active' : '')}${line}${B('focus', 'maximize', 'Focus mode (F)')}</div>`
+  <div class="group">${s.tool === 'pencil' ? B('pixelPerfect', 'crosshair', 'Pixel Perfect', s.pixelPerfect ? 'active' : '') : ''}${B('mirror', 'flip-horizontal-2', 'Mirror drawing', s.mirror !== 'none' ? 'active' : '')}${axes || ''}${B('grid', 'grid-3x3', 'Pixel grid', s.grid ? 'active' : '')}${B('snap', 'magnet', 'Snap to tile grid', s.snap ? 'active' : '')}${line}${B('focus', 'maximize', 'Focus mode (F)')}</div>`
   $('#rail').innerHTML =
     tools
       .map((t) =>
@@ -282,6 +295,19 @@ function options() {
     s.size = Math.max(1, Math.min(64, Math.round(+e.target.value || 1)))
     options()
     icons()
+  }
+  const perfect = $('#options [data-do=pixelPerfect]')
+  if (perfect) {
+    perfect.setAttribute('aria-pressed', String(s.pixelPerfect))
+    perfect.title = t('Pixel Perfect works with an unmasked 1 px solid pencil.')
+  }
+  for (const axis of ['x','y']) {
+    const input = $('#mirror-axis-' + axis)
+    if (input) input.onchange = () => {
+      const key = 'mirror' + axis.toUpperCase()
+      if (!input.validity.valid) { input.value = s[key] ?? ''; return }
+      s[key] = input.value === '' ? undefined : Number(input.value)
+    }
   }
   $('#opacity').oninput = (e) => {
     $('#pct').textContent = (s.opacity = +e.target.value) + '%'
@@ -317,6 +343,8 @@ function inspector() {
       ${aiDemo ? `<small>${esc(t('This bundled illustration is not a local generator result.'))}</small>` : ''}
       ${B('metadata', 'pencil', 'Edit properties', 'outline', 'Edit properties')}${B('resize', 'scaling', 'Resize canvas', 'outline', 'Resize canvas')}
       ${B('adjust', 'sun', 'Color adjustments', 'outline', 'Color adjustments')}${B('quality', 'scan-line', 'Quality lab', 'outline', 'Quality lab')}
+      ${supportsPixelEffects(a, l)
+        ? B('pixelEffects', 'wand-sparkles', 'Pixel effects', 'outline', 'Pixel effects') : ''}
       ${a.styleFamily
         ? B('styleFamily', 'shapes', 'Style Family', 'soft', 'Style Family')
         : a.layers.some(x=>x.vector?.paths?.length)
@@ -373,7 +401,7 @@ function dock() {
   $('#dock').className = s.fold ? 'folded' : ''
   if (s.mode === 'animation') {
     $('#dock').innerHTML =
-      `<div class="row">${B('play', playing ? 'pause' : 'play', 'Play / pause', 'accent')}<strong>${esc(t('Timeline'))}</strong>${B('prev', 'skip-back', 'Previous frame')}<span id="frameNo">${s.frame + 1} / ${a.frames.length}</span>${B('next', 'skip-forward', 'Next frame')}${B('time', 'timer', 'Frame settings', '', a.frames[s.frame].duration + ' ms')}${grow}${B('directionBoard', 'grid-2x2', 'Animation preview board')}${B('onion', 'layers', 'Onion skin', s.onion ? 'active' : '')}${B('tracks', 'rows-3', 'Layer tracks', s.tracks ? 'active' : '')}${B('keyframe', 'diamond', 'Edit keyframe')}${B('timelineMenu', 'ellipsis', 'Timeline tools')}${B('ping', 'repeat', 'Ping-pong', s.ping ? 'active' : '')}${B('loop', 'wand-sparkles', 'Create loop', '', 'Loop')}${B('delFrame', 'trash-2', 'Delete frame')}</div>
+      `<div class="row">${B('play', playing ? 'pause' : 'play', 'Play / pause', 'accent')}<strong>${esc(t('Timeline'))}</strong>${B('prev', 'skip-back', 'Previous frame')}<span id="frameNo">${s.frame + 1} / ${a.frames.length}</span>${B('next', 'skip-forward', 'Next frame')}${B('time', 'timer', 'Frame settings', '', a.frames[s.frame].duration + ' ms')}${grow}${B('directionBoard', 'grid-2x2', 'Animation preview board')}${B('onion', 'layers', 'Onion skin', s.onion ? 'active' : '')}${B('onionSettings', 'settings-2', 'Onion skin settings')}${B('tracks', 'rows-3', 'Layer tracks', s.tracks ? 'active' : '')}${B('keyframe', 'diamond', 'Edit keyframe')}${B('timelineMenu', 'ellipsis', 'Timeline tools')}${B('ping', 'repeat', 'Ping-pong', s.ping ? 'active' : '')}${B('loop', 'wand-sparkles', 'Create loop', '', 'Loop')}${B('delFrame', 'trash-2', 'Delete frame')}</div>
     <div class="row timeline-selection-controls">
       <label class="timeline-rate">${esc(t('Preview speed'))}
         <select id="playbackRate" aria-label="${esc(t('Preview speed'))}">${playbackRates.map((rate) =>
@@ -389,6 +417,9 @@ function dock() {
       return `<button data-do="frame:${i}" aria-label="${esc(t('Frame {number}', { number: i + 1 }))}" aria-pressed="${marked}" aria-current="${s.frame === i ? 'step' : 'false'}" class="${s.frame === i ? 'active ' : ''}${marked ? 'frame-marked' : ''}"><img loading="lazy" src="${preview(a.id, i)}" alt=""><span>${i + 1}</span></button>`
     }).join('')}${B('dupFrame', 'plus', 'Duplicate frame')}</div>`
     $('#playbackRate').onchange = ({ target }) => updatePlaybackRate(Number(target.value))
+    $('#dock [data-do="time"]').insertAdjacentHTML(
+      'afterend', B('frameSfx', 'volume-2', 'Frame sound', a.frames[s.frame].sfx ? 'active' : ''),
+    )
     $('#dock [data-do="tracks"]').insertAdjacentHTML(
       'afterend', B('solo', 'scan-eye', 'Solo selected layer', s.solo ? 'active' : ''),
     )
@@ -483,18 +514,43 @@ function layout() {
     icons()
   }
 }
+const pendingPreview = new WeakMap()
 function showImage(url, canvas, alpha = 1) {
+  if (canvas.dataset.url === url && (canvas.dataset.ready === url || pendingPreview.has(canvas))) return
   canvas.dataset.url = url
-  let img = new Image()
+  delete canvas.dataset.ready
+  const img = new Image()
+  pendingPreview.set(canvas, img)
   img.onload = () => {
-    if (canvas.dataset.url !== url) return
+    if (canvas.dataset.url !== url || pendingPreview.get(canvas) !== img) return
+    pendingPreview.delete(canvas)
     canvas.width = img.width
     canvas.height = img.height
     const ctx = canvas.getContext('2d')
     ctx.globalAlpha = alpha
     ctx.drawImage(img, 0, 0)
+    canvas.dataset.ready = url
+  }
+  img.onerror = () => {
+    if (pendingPreview.get(canvas) === img) pendingPreview.delete(canvas)
   }
   img.src = url
+}
+export function applyOnionSettings(options) {
+  s.onionOptions = onionPreferences(options)
+  remember('spriteforge.onion', JSON.stringify(s.onionOptions))
+  renderOnion(asset())
+}
+function renderOnion(a, solo = s.solo ? s.layer : '') {
+  const container = $('#onion')
+  if (!a || s.mode !== 'animation' || !s.onion || playing) return drawOnion(container, [], 0)
+  // Even from the full timeline, the ghosts belong to the current clip.
+  const tag = a.frames[s.frame].tag
+  const sequence = clipOrder(a, tag)
+  const position = activeClipTag(a) === tag ? clipPosition(sequence) : sequence.indexOf(s.frame)
+  const { previous, next, opacity } = s.onionOptions
+  drawOnion(container, onionNeighbors(sequence, position, previous, next),
+    opacity, (frame) => preview(a.id, frame, solo))
 }
 function renderImage() {
   const a = asset()
@@ -529,10 +585,7 @@ function renderImage() {
       ctx.fillRect(x + 0.2, y + 0.2, 0.6, 0.6)
     }
   }
-  const sequence = s.mode === 'animation' && s.onion ? clipFrames() : []
-  const previous = sequence[clipPosition(sequence) - 1]
-  if (previous !== undefined) $('#onion').src = preview(a.id, previous, solo)
-  else $('#onion').removeAttribute('src')
+  renderOnion(a, solo)
 }
 
 function stop() {
@@ -633,6 +686,7 @@ function play() {
     queuePlayback(tick, asset().frames[s.frame].duration)
   }
   queuePlayback(tick, asset().frames[s.frame].duration)
+  renderOnion(a)
   dock()
   icons()
 }
@@ -801,8 +855,20 @@ export async function action(cmd, el, event) {
       options()
       icons()
       break
-    case 'filled':
     case 'mirror':
+      return menu(el, [
+        ['mirrorMode:none', 'circle-x', 'Mirror off'],
+        ['mirrorMode:x', 'flip-horizontal-2', 'Mirror horizontally'],
+        ['mirrorMode:y', 'flip-vertical-2', 'Mirror vertically'],
+        ['mirrorMode:both', 'move', 'Mirror both axes'],
+      ])
+    case 'mirrorMode':
+      s.mirror = v
+      options()
+      icons()
+      break
+    case 'pixelPerfect':
+    case 'filled':
     case 'snap':
     case 'grid':
     case 'flat':
@@ -1067,6 +1133,8 @@ ws.onpointerdown = (e) => {
   if (!e.target.closest('#board') && tool !== 'hand') return
   let [x, y] = pos(e)
   if (tool === 'zoom') return zoom(e.shiftKey ? -1 : 1)
+  const cv = $('#canvas')
+  if (tool !== 'hand' && (!cv.dataset.url || cv.dataset.ready !== cv.dataset.url)) return
   if (tool === 'picker' || e.altKey) {
     let data = $('#canvas').getContext('2d').getImageData(x, y, 1, 1).data
     pick('#' + [...data.slice(0, 3)].map((n) => n.toString(16).padStart(2, '0')).join(''))
@@ -1079,6 +1147,8 @@ ws.onpointerdown = (e) => {
   ws.setPointerCapture(e.pointerId)
   drag = {
     tool,
+    previewUrl: cv.dataset.url,
+    layerId: s.layer,
     x: e.clientX,
     y: e.clientY,
     dx: s.dx,
@@ -1107,6 +1177,10 @@ ws.onpointermove = (e) => {
   else pts[1] = [x, y]
   ghost()
 }
+const mirrorAxes = a => a.skeleton ? {} : {
+  ...(['x','both'].includes(s.mirror) && s.mirrorX !== undefined ? { mirrorX: s.mirrorX } : {}),
+  ...(['y','both'].includes(s.mirror) && s.mirrorY !== undefined ? { mirrorY: s.mirrorY } : {}),
+}
 function ghost() {
   let { points, tool, color } = drag
   if (tool === 'hand') return
@@ -1117,6 +1191,23 @@ function ghost() {
   ctx.clearRect(0, 0, cv.width, cv.height)
   ctx.globalAlpha = tool === 'select' ? 0.35 : s.opacity / 100
   ctx.strokeStyle = ctx.fillStyle = tool === 'eraser' ? '#777777' : tool === 'select' ? '#bb9aff' : color
+  const a = asset(), l = layer()
+  if (tool === 'pencil' && !s.paintTiles && l && !l.hasMask && !a.hasSelection && !a.skeleton && !l.attachment &&
+      !a.rigs?.some(rig => rig.layers.includes(l.id)) && s.size === 1 && (s.brush.spacing ?? 1) === 1 &&
+      (s.brush.pattern ?? 'solid') === 'solid' && s.radial === 1 && (s.pixelPerfect || s.mirror !== 'none')) {
+    const override = a.frames[s.mode === 'animation' ? s.frame : 0]?.overrides?.[l.id]
+    const off = s.mode === 'animation' || override?.cel ? override : undefined
+    const lx = l.x + (off?.x ?? 0), ly = l.y + (off?.y ?? 0)
+    const { mirrorX = lx + (a.width-1)/2, mirrorY = ly + (a.height-1)/2 } = mirrorAxes(a)
+    const drawn = new Set()
+    pencilPoints(points, s.pixelPerfect, (x,y) => mirrorPoints(x,y,s.mirror,mirrorX,mirrorY,(u,v) => {
+      if (u < lx || u >= lx+a.width || v < ly || v >= ly+a.height ||
+          u < 0 || u >= cv.width || v < 0 || v >= cv.height) return
+      const key = v * cv.width + u
+      if (!drawn.has(key)) { drawn.add(key); ctx.fillRect(u,v,1,1) }
+    }))
+    return
+  }
   ctx.lineWidth = s.size
   ctx.lineCap = s.brush.round ? 'round' : 'square'
   ctx.beginPath()
@@ -1141,9 +1232,13 @@ ws.onpointercancel = () => {
 }
 ws.onpointerup = () => {
   if (!drag) return
-  let { tool, points, color, right } = drag
+  let { tool, points, color, right, previewUrl, layerId } = drag
   drag = null
   if (tool === 'hand') return
+  if ($('#canvas').dataset.ready !== previewUrl || $('#canvas').dataset.url !== previewUrl || s.layer !== layerId) {
+    renderImage()
+    return
+  }
   let [x, y] = points[0],
     [u, v] = points.at(-1),
     a = asset(),
@@ -1191,7 +1286,9 @@ ws.onpointerup = () => {
               spacing: s.brush.spacing,
               round: s.brush.round,
               radial: s.radial,
-              mirror: s.mirror ? 'x' : 'none',
+              mirror: s.mirror,
+              pixelPerfect: s.pixelPerfect,
+              ...mirrorAxes(a),
               filled: !!s.filled,
               frame: s.mode === 'animation' ? s.frame : undefined,
             })
