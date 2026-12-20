@@ -56,6 +56,10 @@ Use `{ "materialPair": "grass-flagstone", "seed": 271 }` or `{ "materialPair": "
 
 Native verification: `node scripts/check-native-godot-terrain.js ./grass-flagstone.zip` exercises Connect against every canonical role. For native Tiled raster and re-save, set `TILED_EDITOR` and `TILED_RASTERIZER` to installed binaries, then run `node scripts/check-tiled-terrain-brush.js`.
 
+### Interactive Tiled proof · 2026-12-20
+
+A fresh 10 × 8 Grass + Flagstone export was opened in Tiled 1.11.0. In **Terrain Sets → Flagstone / Grass**, selecting **Flagstone** and sending two pointer clicks to the real Terrain Brush in whole-tile mode (Ctrl) extended the two-cell-wide road into cells (6,4) and (6,5), zero-based. The clicks changed 12 cells in and around the extension. After saving and reopening in Tiled, all 80 cell IDs were unchanged from the saved result, both new road cells had eight Flagstone values, and all 142 horizontal and vertical joins agreed. This was a native UI automation check, not a new-user trial or a SpriteForge re-import.
+
 ### Art references and acceptance
 
 - [SLYNYRD: Top Down Tiles, Part 2](https://www.slynyrd.com/blog/2023/3/26/pixelblog-43-top-down-tiles-part-2) and [Jason Perry: Tiling Tiles](https://finalbossblues.com/tiling-tiles/) explain grouped pixels and keeping texture from competing with the foreground. The pilot places grass texture in clusters and keeps its contrast below the raised stone faces.
