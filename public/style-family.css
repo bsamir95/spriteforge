@@ -24,3 +24,5 @@
 .stage-style-views figure { margin:0; flex:none; }
 .stage-style-views figcaption { font-weight:600; margin:0 0 6px; }
 .stage-style-views img { display:block; max-width:none; image-rendering:pixelated; border-radius:4px; }
+
+.stage-style-views figure > button { margin-top:8px; }

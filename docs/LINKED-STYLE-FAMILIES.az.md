@@ -36,7 +36,7 @@ Style Family-də istədiyiniz önizləməni seçin və **Open editable raster co
 
 ### Eyni xəritədə 1× müqayisə
 
-**Environment → Scene Editor**: xəritədə bağlı üslublu dekor yerləşdirib **Compare linked styles on map** seçin. Yan-yana beş kadrda xəritə, işçi ölçü, prop mövqeləri və oyunçu eyni qalır; yalnız bağlı dekorlar həmin üsluba keçir. Böyük xəritədə önizləmə seçilmiş bağlı dekorun ətrafından ən çox 480×320 px göstərir. Bu yalnız müqayisədir, ixrac üçün aktiv üslubu və səhnəni dəyişmir.
+**Environment → Scene Editor**: xəritədə bağlı üslublu dekor yerləşdirib **Compare linked styles on map** seçin. Yan-yana beş kadrda xəritə, işçi ölçü, prop mövqeləri və oyunçu eyni qalır; yalnız bağlı dekorlar həmin üsluba keçir. Böyük xəritədə önizləmə seçilmiş bağlı dekorun ətrafından ən çox 480×320 px göstərir. Müqayisə özü heç nə dəyişmir. Kartdakı **Üslubu səhnəyə tətbiq et** düyməsi və ya **Səhnə üslubu** seçimi bağlı dekorların görünüşünü yalnız bu səhnə üçün dəyişir. **Seçilmiş obyektin üslubu** seçimində bir yerləşdirməyə fərqli üslub verə bilərsiniz; başqa yerdəki eyni resursa təsir etmir. Açıq istisnalar müqayisədə sabit qalır. **Səhnəni saxla** seçimi bu parametrləri layihədə saxlayır. Godot və Phaser ZIP-ləri önizləmədə görünən dekorları ixrac edir; kitabxana obyektləri, personaj, xəritə, toqquşmalar və mövqelər dəyişmir. MCP/SDK/CLI-də `scene.stage.preview`, `scene.stage.save`, `scene.stage.export` üçün `scene.style` və istəyə görə `scene.props[i].style` göndərin; seçim olmadıqda kitabxanadakı üslub qalır.
 
 ### Layihə resepti və fərdi istisna
 

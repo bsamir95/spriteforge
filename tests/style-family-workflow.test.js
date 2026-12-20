@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { readFileSync } from 'node:fs'
 import { Engine } from '../core/index.js'
+import { unzipSync } from 'fflate'
 import { bitmap, blit, png, decode } from '../core/raster.js'
 const fixtures=JSON.parse(readFileSync(new URL('./fixtures/style-family-shapes.json',import.meta.url)))
 const styles=['flat','cartoon','wash','ink','neon']
@@ -87,4 +88,44 @@ test('recipe replay, per-asset inheritance, shared geometry, Undo and portable r
   call('history.undo',{projectId})
   assert.equal(call('render.preview',{assetId:c,projectId}).data,initial)
   assert.equal(e.call('style_family.finish_set',{assetId:a,style:'ink',finish:{shadow:.8}}).ok,false)
+})
+
+test('scene style and placement overrides survive save and export without changing source assets',t=>{
+  const {call,e}=setup(t)
+  const {assetId:linked}=call('style_family.create',{...fixtures[0],style:'flat'})
+  const {assetId:raster}=call('style_family.fork_raster',{assetId:linked})
+  const {assetId:mapId}=call('tileset.save',{system:'blob47',grid:Array(6).fill('11111111')})
+  const scene={mapId,spawn:[0,0],props:[
+    {assetId:linked,x:72,y:83},
+    {assetId:linked,x:151,y:93,style:'ink',collision:{width:18,height:10}},
+    {assetId:raster,x:202,y:118},
+  ],blocked:[[7,5]]}
+  const source=call('export.asset',{assetId:linked}).data
+  const stamp=e.call('workspace.inspect').version
+  const compare=call('scene.stage.compare_styles',{scene})
+  const picked={...scene,style:'wash'}
+  const preview=call('scene.stage.preview',{scene:picked}).data
+  assert.equal(preview,compare.items.find(x=>x.id==='wash').data)
+  assert.equal(e.call('scene.stage.preview',{scene:{...picked,props:[{...scene.props[2],style:'neon'}]}}).ok,false)
+  for(const target of ['godot','phaser']){
+    const files=unzipSync(Buffer.from(call('scene.stage.export',{target,scene:picked}).data,'base64'))
+    const root=target==='phaser'?'assets/':''
+    const manifest=JSON.parse(Buffer.from(files[root+'scene.json']))
+    assert.equal(manifest.style,'wash')
+    assert.deepEqual(manifest.blocked,scene.blocked)
+    assert.deepEqual(manifest.props[1].collision,scene.props[1].collision)
+    for(const [i,style] of [[0,'wash'],[1,'ink']]){
+      const expected=call('style_family.preview',{assetId:linked,style}).data
+      assert.equal(Buffer.from(files[root+manifest.props[i].image]).toString('base64'),expected)
+    }
+    assert.equal(Buffer.from(files[root+manifest.props[2].image]).toString('base64'),call('export.asset',{assetId:raster}).data)
+    if(target==='godot')assert.equal(Buffer.from(files['preview.png']).toString('base64'),preview)
+  }
+  assert.equal(e.call('workspace.inspect').version,stamp)
+  assert.equal(call('export.asset',{assetId:linked}).data,source)
+  const {assetId}=call('scene.stage.save',{scene:picked})
+  const imported=call('project.import_file',{data:call('project.export_file').data})
+  const reopened=call('scene.stage.preview',{projectId:imported.id,assetId})
+  assert.equal(reopened.data,preview)
+  assert.deepEqual(reopened.scene,picked)
 })

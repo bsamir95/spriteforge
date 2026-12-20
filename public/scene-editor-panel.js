@@ -9,6 +9,10 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
   const actors = project.assets.filter(a => scenePlayerClips(a))
   const saved = project.assets.filter(a => a.sceneStage)
   const choices = values => values.map(({ id, name }) => '<option value="' + esc(id) + '">' + esc(name) + '</option>').join('')
+  const looks=[['flat','Flat'],['cartoon','Cartoon'],['wash','Color Wash'],['ink','Ink'],['neon','Neon']]
+  const styleOptions=inherit=>'<option value="">'+label(inherit)+'</option>'+
+    looks.map(([id,name])=>'<option value="'+id+'">'+label(name)+'</option>').join('')
+  const linked=prop=>props.some(a=>a.id===prop?.assetId&&a.styleFamily)
   const btn = (key, text, help) => '<button type="button" data-stage="' + key + '"' +
     (help ? ' aria-describedby="' + help + '"' : '') + '>' + label(text) + '</button>'
   dialog('Scene Editor', 'map',
@@ -31,6 +35,10 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
     '<p id="stage-actor-hint" class="muted">' + label('Choose a library sprite with Idle and Walk clips. This uses the selected view, not a four-direction set.') + '</p>' +
     '<label class="toggle"><input type="checkbox" name="stageCollision">' + label('Add collision to new props') + '</label>' +
     '<label class="control">' + label('Placed prop') + '<select name="placedProp" aria-label="' + label('Placed prop') + '"></select></label>' +
+    '<div class="split"><label class="control">' + label('Scene style') +
+    '<select name="sceneStyle" aria-label="' + label('Scene style') + '">' + styleOptions('Use library styles') + '</select></label>' +
+    '<label class="control" id="stage-prop-style">' + label('Selected prop style') +
+    '<select name="propStyle" aria-label="' + label('Selected prop style') + '">' + styleOptions('Follow scene style') + '</select></label></div>' +
     '<details id="stage-footprint"><summary>' + label('Selected prop collision') + '</summary>' +
     '<div class="split"><label class="control">' + label('Collision width (px)') +
     '<input type="number" name="stageBoxW" min="1" max="64" step="1"></label>' +
@@ -46,7 +54,7 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
     '<p id="stage-status" role="status"></p><p class="stage-legend muted"><span>● ' + label('Player spawn') +
     '</span><span>× ' + label('Blocked cell') + '</span><span class="stage-legend-foot">' + label('Prop collision footprint') +
     '</span></p><div id="stage-board-viewport"><div id="stage-board"></div></div>' +
-    '<section id="stage-style-comparison" hidden><h3>'+label('Same map at 1×')+'</h3><p class="muted">'+label('Only linked props change. Scroll to compare the same area without scaling.')+
+    '<section id="stage-style-comparison" hidden><h3>'+label('Same map at 1×')+'</h3><p class="muted">'+label('Only linked props without overrides change. Scroll to compare at actual size.')+
     '</p><div id="stage-style-views" class="stage-style-views" tabindex="0" aria-label="'+label('Same map at 1×')+'"></div></section></div>',
     undefined, undefined, true)
   const form = document.querySelector('#dialog-title').closest('form')
@@ -74,12 +82,15 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
     if (f.stageMode.selectedOptions[0]?.disabled) f.stageMode.value = 'spawn'
     f.stageCollision.disabled = busy || !props.length
     f.placedProp.disabled = busy || !scene?.props.length
+    f.sceneStyle.disabled = busy || !scene?.props.some(linked)
+    f.propStyle.disabled = busy || !linked(scene?.props[f.placedProp.value])
+    $('#stage-prop-style').hidden = !linked(scene?.props[f.placedProp.value])
     $('#stage-footprint').hidden = !scene?.props.length
     f.stageBoxW.disabled = f.stageBoxH.disabled = busy || !scene?.props.length
     for (const key of ['box','clearBox']) $('[data-stage=' + key + ']').disabled = busy || !scene?.props.length
     $('[data-stage=open]').hidden = !saved.length
     for (const key of ['save','export','phaser','compare']) $('[data-stage=' + key + ']').disabled = busy || !state()
-    $('[data-stage=compare]').disabled ||= !scene?.props.some(p=>props.some(a=>a.id===p.assetId&&a.styleFamily))
+    $('[data-stage=compare]').disabled ||= !scene?.props.some(p=>linked(p)&&!p.style)
   }
   function paint() {
     if (!scene) return
@@ -130,7 +141,10 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
     board.append(cells)
   }
   function syncFootprint() {
-    const collision = scene?.props[f.placedProp.value]?.collision
+    const prop=scene?.props[f.placedProp.value]
+    f.propStyle.value=prop?.style??''
+    f.sceneStyle.value=scene?.style??''
+    const collision = prop?.collision
     f.stageBoxW.value = collision?.width ?? 16
     f.stageBoxH.value = collision?.height ?? 12
   }
@@ -147,7 +161,7 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
     board.querySelector('img')?.remove()
     board.prepend(img)
   }
-  function schedule() {
+  function schedule(focusStyle = false) {
     clearTimeout(timer)
     accepted = undefined
     const ticket = ++revision
@@ -168,6 +182,7 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
         accepted = { scene: draft, version, revision: ticket }
         status('Scene preview ready.')
         controls()
+        if (focusStyle) f.sceneStyle.focus()
       } catch (e) {
         if (!current() || ticket !== revision) return
         status('')
@@ -222,17 +237,31 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
   form.addEventListener('submit', event => event.preventDefault())
   form.addEventListener('change', event => {
     if (event.target === f.stageMap) chooseMap(f.stageMap.value)
-    if (event.target === f.placedProp) { syncFootprint(); paint() }
+    if (event.target === f.placedProp) { syncFootprint(); paint(); controls() }
+    if (event.target === f.sceneStyle && scene) applySceneStyle(f.sceneStyle.value, false)
+    if (event.target === f.propStyle && scene && linked(scene.props[f.placedProp.value])) {
+      const p=scene.props[f.placedProp.value]
+      if (f.propStyle.value) p.style=f.propStyle.value
+      else delete p.style
+      schedule()
+    }
     if (event.target === f.stageActor && scene) {
       if (f.stageActor.value) scene.player = { assetId: f.stageActor.value }
       else delete scene.player
       schedule()
     }
   })
+  function applySceneStyle(value, moveFocus = true) {
+    if (value) scene.style=value
+    else delete scene.style
+    f.sceneStyle.value=value
+    schedule(moveFocus)
+  }
   form.addEventListener('click', async event => {
     if (busy || !current()) return
     const button = event.target.closest('button')
     if (button?.dataset.stageCell && scene) return edit(...button.dataset.stageCell.split(',').map(Number), f.stageMode.value)
+    if (button?.dataset.applySceneStyle && state()) return applySceneStyle(button.dataset.applySceneStyle)
     const key = button?.dataset.stage
     if (key === 'makeMap') return openTileset?.()
     if (key === 'box' || key === 'clearBox') {
@@ -274,8 +303,8 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
         const args = { scene: accepted.scene, expectedVersion: accepted.version }
         if (key === 'compare') {
           const focused = scene.props[f.placedProp.value]
-          const center = focused && props.some(a=>a.id===focused.assetId&&a.styleFamily) ? Number(f.placedProp.value)
-            : scene.props.findIndex(p=>props.some(a=>a.id===p.assetId&&a.styleFamily))
+          const center = linked(focused)&&!focused.style ? Number(f.placedProp.value)
+            : scene.props.findIndex(p=>linked(p)&&!p.style)
           const {result} = await api('scene.stage.compare_styles',{...args,...(center>=0?{focusPropIndex:center}:{})})
           if (!current()) return
           const cards=result.items.map(item=>{
@@ -285,7 +314,11 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
             img.width=result.viewport.width
             img.height=result.viewport.height
             img.src='data:image/png;base64,'+item.data
-            fig.append(caption,img)
+            const use=document.createElement('button')
+            use.type='button'
+            use.dataset.applySceneStyle=item.id
+            use.textContent=t('Use {style} in this scene',{style:t(item.label)})
+            fig.append(caption,img,use)
             return fig
           })
           $('#stage-style-views').replaceChildren(...cards)

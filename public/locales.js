@@ -1,5 +1,11 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Scene style": ["Səhnə üslubu", "Стиль сцены"],
+  "Selected prop style": ["Seçilmiş obyektin üslubu", "Стиль выбранного объекта"],
+  "Use library styles": ["Kitabxanadakı üslubları saxla", "Использовать стили библиотеки"],
+  "Follow scene style": ["Səhnənin üslubunu izlə", "Следовать стилю сцены"],
+  "Use {style} in this scene": ["{style} üslubunu səhnəyə tətbiq et", "Применить {style} к сцене"],
+  "Only linked props without overrides change. Scroll to compare at actual size.": ["Yalnız ayrıca üslub təyin edilməmiş bağlı obyektlər dəyişir. 1× müqayisə üçün yana sürüşdürün.", "Меняются только связанные объекты без отдельного стиля. Прокрутите для сравнения в масштабе 1×."],
   "Linked style palettes": ["Bağlı üslub palitraları", "Палитры связанных стилей"],
   "Set colors once for every linked asset in this project.": ["Bu layihədəki bütün bağlı resursların rəngini bir yerdə seçin.", "Настройте цвета один раз для всех связанных ресурсов проекта."],
   "Linked style": ["Bağlı üslub", "Связанный стиль"],

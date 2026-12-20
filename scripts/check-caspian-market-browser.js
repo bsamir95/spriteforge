@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import { unzipSync } from 'fflate'
 import { resolve } from 'node:path'
 import { chromium } from 'playwright'
 import { testServer } from './test-server.js'
@@ -49,6 +51,37 @@ try{
   assert.doesNotMatch(await d.getByLabel('Scene player',{exact:true}).locator('option:checked').innerText(),/Test avatar/)
   assert.ok(!before.scene.blocked.some(([x,y])=>x===9&&y===3))
   assert.ok(before.scene.blocked.some(([x,y])=>x===10&&y===3))
+  if(process.argv.includes('--styled-export')){
+    const wash=await d.getByRole('img',{name:'Color Wash',exact:true}).getAttribute('src')
+    await b('Use Color Wash in this scene').click()
+    const sceneStyle=d.getByLabel('Scene style',{exact:true})
+    assert.equal(await sceneStyle.inputValue(),'wash')
+    await b('Download Godot scene ZIP').waitFor()
+    await page.waitForFunction(expected=>document.querySelector('#stage-board img')?.getAttribute('src')===expected,wash)
+    const placed=d.getByLabel('Placed prop',{exact:true})
+    const rack=(await placed.locator('option').allTextContents()).find(o=>o.startsWith('Fishers’ Buoy Rack #'))
+    await placed.selectOption({label:rack})
+    await d.getByLabel('Selected prop style',{exact:true}).selectOption('ink')
+    await page.waitForFunction(()=>!document.querySelector('[data-stage="export"]').disabled)
+    const picked=await d.locator('#stage-board img').getAttribute('src')
+    assert.notEqual(picked,wash)
+    for(const [target,button,prefix] of [['godot','Download Godot scene ZIP',''],['phaser','Download Phaser scene ZIP','assets/']]){
+      const [download]=await Promise.all([page.waitForEvent('download'),b(button).click()])
+      const files=unzipSync(await readFile(await download.path()))
+      const manifest=JSON.parse(Buffer.from(files[prefix+'scene.json']))
+      assert.equal(manifest.style,'wash')
+      assert.equal(manifest.props[15].style,'ink')
+      assert.deepEqual(manifest.blocked,before.scene.blocked)
+      if(target==='godot'){
+        assert.equal(Buffer.from(files['preview.png']).toString('base64'),picked.split(',')[1])
+        const dest=process.argv.find(x=>x.startsWith('--godot-out='))?.slice(12)
+        if(dest)await download.saveAs(dest)
+      }
+    }
+    await b('Open saved scene').click()
+    await page.waitForFunction(()=>!document.querySelector('[data-stage="export"]').disabled)
+    console.log('Chromium: chose Wash from comparison, set one prop to Ink, and downloaded matching Godot and Phaser ZIPs.')
+  }
   await d.getByLabel('Scene tool',{exact:true}).selectOption('move')
   const placed=d.getByLabel('Placed prop',{exact:true})
   const name=(await placed.locator('option').allTextContents()).find(o=>o.startsWith('Moored Workboat #'))

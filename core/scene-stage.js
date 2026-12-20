@@ -7,7 +7,7 @@ import { scenePhaserProjectFiles } from './scene-phaser-project.js'
 import { godotEditableFilenames, tilesetGodotProjectFiles } from './tileset-godot-project.js'
 import { linkedTerrainExport } from './tileset-pilot.js'
 import { scenePlayerClips } from '../public/scene-player-clips.js'
-import { familyStyles } from './style-family-schema.js'
+import { familyStyles, styleId } from './style-family-schema.js'
 import { styleFamilyRaster } from './style-family.js'
 
 const tileSize = 32
@@ -19,8 +19,9 @@ const collisionSpec = z.strictObject({ width: int(1,64), height: int(1,64) })
 const sceneSchema = z.strictObject({
   mapId: id,
   spawn: cell,
+  style: styleId.optional(),
   player: z.strictObject({ assetId: id }).optional(),
-  props: z.array(z.strictObject({ assetId: id, x: point, y: point, collision: collisionSpec.optional() })).max(32),
+  props: z.array(z.strictObject({ assetId: id, x: point, y: point, style: styleId.optional(), collision: collisionSpec.optional() })).max(32),
   blocked: z.array(cell).max(stageSize ** 2),
 })
 const fields = { scene: sceneSchema.optional(), assetId: id.optional() }
@@ -90,12 +91,15 @@ function prepare(ctx, o) {
       const dx=Math.max(0,Math.abs(playerX-entry.x)-rx),dy=Math.max(0,Math.abs(playerY-entry.y)-ry)
       check(dx*dx+dy*dy>25, 'Player start overlaps a prop collision footprint')
     }
-    if (!propRasters.has(asset.id)) {
-      const raster=store.render(asset)
+    check(!entry.style || asset.styleFamily, 'A prop style requires linked artwork')
+    const style=asset.styleFamily ? entry.style ?? scene.style : undefined
+    const key=asset.id+':'+(style??'')
+    if (!propRasters.has(key)) {
+      const raster=style ? styleFamilyRaster(p,asset,style) : store.render(asset)
       check(bounds(raster), 'Prop has no visible pixels')
-      propRasters.set(asset.id,raster)
+      propRasters.set(key,raster)
     }
-    return {...entry, raster:propRasters.get(asset.id), image:'prop-'+i+'.png'}
+    return {...entry, raster:propRasters.get(key), image:'prop-'+i+'.png'}
   })
   const player=preparePlayer(ctx,scene.player)
   const drawn=props.map(({x,y,raster})=>({x,y,raster,anchor:[raster.w/2,raster.h]}))
@@ -135,8 +139,9 @@ register('scene.stage.compare_styles',
       const images=new Map()
       const view=blit(bitmap(w,h),p.terrain,-x,-y)
       for(const prop of drawn) {
-        if(prop.asset?.styleFamily&&!images.has(prop.assetId))images.set(prop.assetId,styleFamilyRaster(ctx.p,prop.asset,style.id))
-        blit(view,images.get(prop.assetId)??prop.raster,prop.left-x,prop.top-y)
+        // An explicit placement override stays fixed, just as it does when applying the scene default.
+        if(prop.asset?.styleFamily&&!prop.style&&!images.has(prop.assetId))images.set(prop.assetId,styleFamilyRaster(ctx.p,prop.asset,style.id))
+        blit(view,prop.style?prop.raster:images.get(prop.assetId)??prop.raster,prop.left-x,prop.top-y)
       }
       return {...style,mimeType:'image/png',data:png(view).toString('base64')}
     })
@@ -169,7 +174,7 @@ register('scene.stage.export','Export a playable Godot 4 project (default) or a 
     })
     const { actor, playerFrames }=exportPlayer(ctx,p.player)
     const manifest={schemaVersion:1,width:p.width,height:p.height,tileSize,terrainMode,
-      spawn:p.scene.spawn,blocked:p.scene.blocked,props,terrainSha256:digest(terrain),...(actor ? {player:actor} : {})}
+      spawn:p.scene.spawn,blocked:p.scene.blocked,props,terrainSha256:digest(terrain),...(p.scene.style ? {style:p.scene.style} : {}),...(actor ? {player:actor} : {})}
     let entries
     if (o.target === 'phaser') {
       entries=scenePhaserProjectFiles({manifest,...editable,props:files,playerFrames})
