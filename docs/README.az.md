@@ -17,7 +17,7 @@ npm ci
 npm start
 ```
 
-[127.0.0.1:4173](http://127.0.0.1:4173) ünvanını açın. **Settings → General → Interface language** bölməsindən Azərbaycanca, English və ya Русский seçin. Standart dil ingiliscədir. **Kömək** düyməsində redaktora, animasiyaya, generatora və alət reyestrinə aparan təlimat var.
+[127.0.0.1:4173](http://127.0.0.1:4173) ünvanını açın. **Settings → General → Interface language** bölməsindən Azərbaycanca, English və ya Русский seçin. Standart dil ingiliscədir. **Kömək** düyməsində **İşə başlama** bələdçisini açın. Obyekt, xəritə və ya personaj seçəndə üç addımı və həmin alətlərin düymələrini görəcəksiniz.
 
 Eyni əmrlər Windows, macOS və Linux üçün nəzərdə tutulub. Port tutulubsa, PowerShell-də `$env:PORT=0`, Bash və Zsh-də `export PORT=0` yazıb serveri yenidən başladın. Terminalda göstərilən ünvanı açın. Bu versiya lokal Node.js serveri tələb edir.
 

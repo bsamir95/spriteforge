@@ -173,77 +173,93 @@ export function openPreferences(page = 'general') {
   }
 }
 
-const topics = [
-  [
-    'sparkles',
-    'Create and compare',
-    'Open Create, choose a subject, and use Compare to preview six styles with the same seed. Generate saves an editable asset. ZIP exports the preview as a pack.',
-    'forge',
-    'Open Create',
-  ],
-  [
-    'pencil',
-    'Draw on layers',
-    'Select an asset in the library. Choose or add a layer, then use Pencil or Eraser on the canvas. The eye toggles visibility and the lock protects a layer.',
-    'studio',
-    'Open Studio',
-  ],
-  [
-    'clapperboard',
-    'Make a playable character',
-    'Start from a template for an animated character, or draw and import your own views. For a first custom clip, draw one pose, duplicate the frame and change the pose. In Frame settings, give both frames the same tag. Check the loop before exporting.',
-    'customCharacter',
-    'Open Character Creator',
-  ],
-  [
-    'clapperboard',
-    'Animate a layer',
-    'Open Animation, select a layer, and use Loop to add motion. Select a frame and use the diamond button to adjust a keyframe.',
-    'animation',
-    'Open Animation',
-  ],
-  [
-    'download',
-    'Review and export',
-    'Open Quality Lab from Properties and inspect the image after technical checks. Use Export for a PNG or choose an atlas, animation, or engine pack.',
-    'export',
-    'Open export center',
-  ],
-  [
-    'cable',
-    'Work from an MCP client',
-    'Start mcp.js with Node.js in your client configuration. Use the tool registry to find operations, inspect schemas, and try example arguments.',
-    'tools',
-    'Open tool registry',
-  ],
+let selectedGuidePath='draw'
+const guidePaths=[
+  ['draw','pen-tool','Draw an object','Blank canvas to five linked looks'],
+  ['map','map','Build a playable map','Tiles, props and an engine export'],
+  ['character','clapperboard','Make a playable character','From poses to a game-ready sheet'],
 ]
 
+function guideSteps(path) {
+  const a=asset()
+  const compatible=a&&!a.styleFamily&&a.frames?.length===1&&a.width>=16&&a.height>=16&&a.width<=512&&a.height<=512
+  const hasVectors=compatible&&a.layers?.some(l=>l.vector?.paths?.length)
+  if(path==='draw') return [
+    ['Start with a blank canvas','Click the corners, close the contour and save the vector layer. No SVG or path text required.',
+      ['createVectorCanvas','New vector canvas'], ...(compatible?[['vectorSketch','Draw on selected asset']]:[])],
+    ['Preview five linked looks','Link the vector layer to preview five looks. The original stays unchanged. Select your vector drawing in the library first.',
+      ...(a?.styleFamily?[['styleFamily','Open Style Family']]:hasVectors?[['adoptStyleFamily','Link styles from this drawing']]:[])],
+    ['Put the object in a scene','Place it on a saved tile map. Choose the scene style and export the same look to Godot or Phaser.',
+      ['sceneEditor','Open Scene Editor']],
+  ]
+  if(path==='map') return [
+    ['Start with terrain','Choose a preset or bring your own tiles. Paint a small 32 px map and save it as an editable tileset.',
+      ['tilesetCreator','Open Tileset Creator']],
+    ['Add props and a player start','Open the saved map, place scenery and mark blocked cells. Use a test avatar or choose a character with Idle and Walk clips.',
+      ['sceneEditor','Open Scene Editor']],
+    ['Play your scene','Download the Godot or Phaser ZIP from Scene Editor. Check the route, collisions and scale in the game.'],
+  ]
+  return [
+    ['Choose a character source','Start with a ready-to-edit template or bring your own views. A flat PNG stays one layer.',
+      ['customCharacter','Open Character Creator']],
+    ['Make a short loop','Draw one pose, duplicate the frame, and change the second pose. Give both frames the same tag and play the loop.',
+      ...(a?[['animation','Open Animation']]:[])],
+    ['Export the character','Keep an editable project copy. Use Export for a sprite sheet with frame timing, or choose an engine package.',
+      ...(a?[['export','Open export center']]:[])],
+  ]
+}
+
 export function openGuide() {
-  const modal = show(
-    'Quick start',
-    'circle-help',
-    `<div class="pref-content guide-content">
-    <p class="muted">${label('Start with the bundled Woodland Tales project or generate a test asset to learn the editor.')}</p>
-    ${topics
-      .map(
-        ([icon, title, explanation, key, link]) => `<section class="guide-topic">
-      <div class="guide-icon">${I(icon)}</div><div>
-        <h3>${label(title)}</h3>${helpText(explanation)}
-        <button type="button" class="outline" data-guide-open="${key}">${label(link)}${I('arrow-right')}</button>
-      </div></section>`,
-      )
-      .join('')}
-    ${B('settings:shortcuts', 'keyboard', 'Keyboard shortcuts', 'outline', 'Keyboard shortcuts')}
-  </div>`,
-  )
-  for (const button of modal.querySelectorAll('[data-guide-open]'))
-    button.onclick = () => {
-      const target = button.dataset.guideOpen
-      if (!asset() && ['animation', 'export'].includes(target)) {
-        toast('Select an asset first')
-        return
-      }
-      modal.close()
-      run(action(target))
-    }
+  const modal=show('Quick start','circle-help',`
+    <div class="pref-content guide-content">
+      <header class="guide-hero">
+        <p class="guide-kicker">${label('FIRST PROJECT')}</p>
+        <h3>${label('What do you want to make?')}</h3>
+        <p>${label('Pick one goal. Follow three steps and open the right tool when you need it.')}</p>
+      </header>
+      <nav class="guide-paths" aria-label="${label('Choose a starting workflow')}">
+        ${guidePaths.map(([id,icon,name,hint])=>`<button type="button" data-guide-path="${id}" aria-pressed="${id===selectedGuidePath}">
+          <span class="guide-icon" aria-hidden="true">${I(icon)}</span><span><strong>${label(name)}</strong><small>${label(hint)}</small></span>
+        </button>`).join('')}
+      </nav>
+      <section class="guide-selected" aria-labelledby="guide-path-title">
+        <h3 id="guide-path-title"></h3>
+        <ol class="guide-steps"></ol>
+      </section>
+      <div class="guide-secondary">
+        <button type="button" class="outline" data-guide-open="forge">${I('sparkles')}${label('Open Create')}</button>
+        <details class="guide-entry"><summary>${label('Shortcuts and automation')}</summary><div class="guide-secondary-links">
+          ${B('settings:shortcuts','keyboard','Keyboard shortcuts','outline','Keyboard shortcuts')}
+          <button type="button" class="outline" data-guide-open="tools">${I('cable')}${label('Open tool registry')}</button>
+        </div></details>
+      </div>
+    </div>`)
+  modal.classList.add('quick-start')
+  const title=modal.querySelector('#guide-path-title')
+  const list=modal.querySelector('.guide-steps')
+  const region=modal.querySelector('.guide-selected')
+  region.setAttribute('aria-live','polite')
+  const nav=[...modal.querySelectorAll('[data-guide-path]')]
+  function showPath(id){
+    selectedGuidePath=id
+    title.textContent=t(guidePaths.find(([key])=>key===id)[2])
+    for(const b of nav)b.setAttribute('aria-pressed',String(b.dataset.guidePath===id))
+    list.innerHTML=guideSteps(id).map(([heading,body,...actions],i)=>`<li><span class="guide-step-index" aria-hidden="true">0${i+1}</span><div>
+      <h4>${label(heading)}</h4><p>${label(body)}</p>
+      ${actions.length?`<div class="guide-step-actions">${actions.map(([key,name],j)=>`<button type="button" class="${i===0&&j===0?'primary':'outline'}" data-guide-open="${key}">${label(name)}${I('arrow-right')}</button>`).join('')}</div>`:''}
+      </div></li>`).join('')
+    icons()
+  }
+  for(const b of nav)b.onclick=()=>showPath(b.dataset.guidePath)
+  // Delegate only within this guide so replacing the dialog retains no old callbacks.
+  modal.querySelector('.guide-content').addEventListener('click',event=>{
+    const target=event.target.closest('[data-guide-open]')?.dataset.guideOpen
+    if(!target)return
+    modal.close()
+    run(action(target))
+  })
+  showPath(selectedGuidePath)
+  const heading=modal.querySelector('#guide-title')
+  heading.tabIndex=-1
+  heading.focus({preventScroll:true})
 }

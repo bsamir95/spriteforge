@@ -22,6 +22,7 @@ export default async function creatorFirstRun(page, url) {
   // Fresh browser and database. Everything from Help to download uses browser controls.
   await page.goto(url)
   await button('Help').click()
+  await button('Make a playable character From poses to a game-ready sheet', dialog).click()
   await dialog.getByRole('heading', { name: 'Make a playable character' }).waitFor()
   await button('Open Character Creator', dialog).click()
   await dialog.getByRole('heading', { name: 'Build your character' }).waitFor()

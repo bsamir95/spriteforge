@@ -881,6 +881,17 @@ export async function panelAction(key, v, el) {
           await switchProject(r.result.id)
         },
       )
+    case 'createVectorCanvas':
+      return dialog('New vector canvas','pen-tool',
+        info('Start with a small blank canvas. The vector tool opens automatically.') +
+        field('name','Asset name','Untitled vector','text','required maxlength="96"') + dims(48,48),
+        'Create and draw',async f=>{
+          if(f.width<16||f.height<16||f.width>512||f.height>512)
+            throw Error(t('Choose a canvas from 16 to 512 pixels on each side.'))
+          await change('asset.create',{...f,category:'Items'},true)
+          await panelAction('vectorSketch')
+          return false
+        })
     case 'create':
       return dialog('New canvas', 'file-plus', canvasForm, 'Create', (f) => change('asset.create', f, true))
     case 'generate':
