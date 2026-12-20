@@ -16,6 +16,8 @@ const files = {
   '/preferences.js': ['public/preferences.js', 'text/javascript'],
   '/guidance.js': ['public/guidance.js', 'text/javascript'],
   '/preferences.css': ['public/preferences.css', 'text/css'],
+  '/reference-window.js': ['public/reference-window.js', 'text/javascript'],
+  '/reference-window.css': ['public/reference-window.css', 'text/css'],
   '/inter-cyrillic.woff2': [
     import.meta.resolve('@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2'),
     'font/woff2',
@@ -32,6 +34,7 @@ const files = {
   '/draw-geometry.js': ['public/draw-geometry.js', 'text/javascript'],
   '/mirror-guides.js': ['public/mirror-guides.js', 'text/javascript'],
   '/onion-skin.js': ['public/onion-skin.js', 'text/javascript'],
+  '/clip-cleanup-panel.js': ['public/clip-cleanup-panel.js', 'text/javascript'],
   '/pixel-effects-panel.js': ['public/pixel-effects-panel.js', 'text/javascript'],
   '/frame-sfx-panel.js': ['public/frame-sfx-panel.js', 'text/javascript'],
   '/clips.js': ['core/clips.js', 'text/javascript'],

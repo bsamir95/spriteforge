@@ -1656,3 +1656,8 @@ body.focus #first-use { display: none; }
 @media (max-height: 825px) {
   body:not(.focus):has(> #first-use:not([hidden])) { grid-template-rows: 53px auto minmax(0, 1fr) 26px; }
 }
+.clip-cleanup > .content { display: grid; gap: 8px; }
+.clip-cleanup .clip-cleanup-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(156px, 1fr)); gap: 10px; }
+.clip-cleanup [aria-live] .preview { width: 100%; max-height: 36vh; object-fit: contain; image-rendering: pixelated; }
+.clip-cleanup [aria-live] { display: grid; gap: 6px; }
+.clip-cleanup .actions { flex-wrap: wrap; }

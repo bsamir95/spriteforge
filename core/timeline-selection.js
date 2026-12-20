@@ -1,6 +1,7 @@
 import { asset, edit, frameIndex, id, int, label, register, unit, z } from './registry.js'
 import { updateClipOrders } from './clip-edit.js'
-import { check } from './raster.js'
+import { bitmap, blit, bounds, check, png } from './raster.js'
+import { clipOrder, clipSettings } from './clips.js'
 import { findAsset } from './store.js'
 
 edit(
@@ -177,3 +178,95 @@ edit(
     return plan
   },
 )
+
+const idleBounceShape = {
+  tag: label.default('Idle'),
+  pixels: int(1, 2).default(1),
+}
+function bouncedFrame(a, frame, lift) {
+  if (!lift) return frame
+  const next = structuredClone(frame)
+  const bindings = new Set(a.skeleton?.bindings.map(({ layerId }) => layerId))
+  for (const l of a.layers) {
+    if (l.attachment || bindings.has(l.id)) continue
+    const over = next.overrides[l.id] ?? {}
+    next.overrides[l.id] = { ...over, y: (over.y ?? 0) - lift }
+  }
+  if (a.skeleton) {
+    next.bonePose ??= {}
+    for (const { id } of a.skeleton.bones.filter(bone => !bone.parentId)) {
+      const pose = Object.hasOwn(next.bonePose, id) ? next.bonePose[id] : {}
+      Object.defineProperty(next.bonePose, id, { enumerable: true, configurable: true, writable: true,
+        value: { ...pose, y: (pose.y ?? 0) - lift } })
+    }
+    if (next.ikTargets) for (const [chain, target] of Object.entries(next.ikTargets))
+      if (Array.isArray(target)) next.ikTargets[chain] = [target[0], target[1] - lift]
+  }
+  return next
+}
+function idleBouncePlan(store, a, { tag, pixels }) {
+  check(tag.toLowerCase() === 'idle', 'Choose an Idle clip')
+  check(clipSettings(a, tag)?.loop !== false, 'Idle Bounce needs a looping clip')
+  const order = clipOrder(a, tag)
+  check(order.length >= 3 && new Set(order).size === order.length && order.every(i => a.frames[i]?.tag === tag),
+    'Choose a valid Idle clip with at least three unique frames')
+  check(!a.rigs?.length && !Object.keys(a.gameSockets ?? {}).length, 'Idle Bounce does not support rotation groups or gameplay sockets')
+  let time = 0
+  const timestamps = order.map(index => {
+    const at = time
+    time += a.frames[index].duration
+    return at
+  })
+  const shared = new Set((a.clips ?? []).filter(clip => clip.tag !== tag).flatMap(clip => clip.order ?? []))
+  const span = timestamps.at(-1)
+  const frames = order.map((index, pos) => ({ index, elapsed: timestamps[pos],
+    lift: Math.round(pixels * Math.sin(Math.PI * timestamps[pos] / span) ** 2) }))
+  if (!frames.some(({ lift }) => lift > 0)) {
+    const nearest = frames.slice(1, -1).reduce((best, sample) =>
+      Math.abs(sample.elapsed - span / 2) < Math.abs(best.elapsed - span / 2) ? sample : best)
+    nearest.lift = pixels
+  }
+  check(frames.filter(({ lift }) => lift).length * a.width * a.height <= 4194304, 'Idle Bounce exceeds the preview pixel budget')
+  const baked = new Map()
+  for (const { index, lift } of frames.filter(({ lift }) => lift)) {
+    const frame = a.frames[index]
+    check(!shared.has(index), 'Idle Bounce would alter a frame shared with another clip')
+    check(!frame.gameplay, 'Idle Bounce does not change frames with authored gameplay boxes')
+    check(!a.layers.some(layer => layer.locked), 'Unlock layers before applying a whole-character Idle Bounce')
+    const original = store.render(a, index)
+    const silhouette = bounds(original)
+    check(!silhouette || silhouette.y >= lift, 'Idle Bounce would crop frame ' + (index + 1) + '; leave room above the artwork')
+    const next = bouncedFrame(a, frame, lift)
+    const expected = blit(bitmap(a.width, a.height), original, 0, -lift)
+    check(expected.data.equals(store.render({ ...a, frames: [next] }, 0).data),
+      'Idle Bounce cannot translate frame ' + (index + 1) + ' without disturbing the artwork; revise its rig or attachments')
+    baked.set(index, next)
+  }
+  return { frames, baked }
+}
+
+register('timeline.preview_idle_bounce',
+  'Read the authored-millisecond Idle Bounce plan and a bounded PNG comparison strip without changing frames.',
+  { ...asset, ...idleBounceShape }, { assetId: 'character', tag: 'Idle', pixels: 1 },
+  ({ p, store }, { assetId, ...options }) => {
+    const a = findAsset(p, assetId)
+    const { frames, baked } = idleBouncePlan(store, a, options)
+    const count = Math.min(8, frames.length, Math.floor(4096 / a.width), Math.floor(4194304 / (a.width * a.height)))
+    if (count < 2) return { frames }
+    const shown = Array.from({ length: count }, (_, i) => frames[Math.round(i * (frames.length - 1) / (count - 1))].index)
+    const strip = bitmap(a.width * count, a.height)
+    shown.forEach((index, i) => {
+      const next = baked.get(index)
+      blit(strip, next ? store.render({ ...a, frames: [next] }, 0) : store.render(a, index), a.width * i, 0)
+    })
+    return { frames, shown, mimeType: 'image/png', data: png(strip).toString('base64') }
+  }, 'read')
+
+edit('timeline.idle_bounce',
+  'Add 1 or 2 pixels of whole-frame lift to a looping Idle clip with editable layer and bone keys. Preserves timing, artwork, and endpoint frames.',
+  idleBounceShape, { tag: 'Idle', pixels: 1 },
+  ({ store }, options, a) => {
+    const { frames, baked } = idleBouncePlan(store, a, options)
+    for (const [index, frame] of baked) a.frames[index] = frame
+    return { frames, changed: [...baked.keys()] }
+  })

@@ -37,6 +37,7 @@ import { openMeshPanel } from './mesh-panel.js'
 import { openKitEdit } from './kit-edit-panel.js'
 import { openPixelEffects, supportsPixelEffects } from './pixel-effects-panel.js'
 import { openFrameSfx } from './frame-sfx-panel.js'
+import { openClipCleanup } from './clip-cleanup-panel.js'
 import { openTilesetCreator } from './tileset-creator-panel.js'
 import { openSceneEditor } from './scene-editor-panel.js'
 import { openVectorSketch } from './vector-sketch.js'
@@ -1724,10 +1725,76 @@ export async function panelAction(key, v, el) {
       draw()
       return
     }
+    case 'clipCleanup':
+      return openClipCleanup({ asset: a, api, change, t })
+    case 'idleBounce': {
+      const tags = [...new Set(a.frames.map(({ tag }) => tag).filter((tag) => /^idle$/i.test(tag ?? '')))]
+      if (!tags.length) return
+      const version = s.version
+      dialog('Idle bounce', 'activity',
+        opts('tag', 'Clip', tags, a.frames[s.frame]?.tag) +
+        opts('pixels', 'Lift', [['1', '1 px'], ['2', '2 px']], '1') +
+        info('Adds a small lift to the Idle clip. The first and last frames stay unchanged.') +
+        '<button type="button" class="outline" data-bounce-preview>' + esc(t('Preview idle bounce')) + '</button>' +
+        '<div data-bounce-result aria-live="polite"></div>',
+        'Apply idle bounce', async ({ tag, pixels }) => {
+          if (review !== JSON.stringify([tag, Number(pixels)])) return false
+          await change('timeline.idle_bounce', { assetId: a.id, tag, pixels: Number(pixels), expectedVersion: version })
+        }, true)
+      const form = $('dialog form')
+      const resultNode = form.querySelector('[data-bounce-result]')
+      const submit = form.querySelector('.actions .primary')
+      const previewButton = form.querySelector('[data-bounce-preview]')
+      let review, generation = 0
+      submit.disabled = true
+      form.addEventListener('change', () => {
+        review = undefined
+        generation++
+        submit.disabled = true
+        resultNode.replaceChildren()
+        form.querySelector('#err').textContent = ''
+      })
+      previewButton.onclick = async () => {
+        const current = ++generation
+        const tag = form.elements.tag.value, pixels = Number(form.elements.pixels.value)
+        submit.disabled = true
+        review = undefined
+        resultNode.replaceChildren()
+        form.querySelector('#err').textContent = ''
+        previewButton.disabled = true
+        try {
+          const { result } = await api('timeline.preview_idle_bounce', { assetId: a.id, tag, pixels })
+          if (!form.isConnected || current !== generation) return
+          if (result.data) {
+            const img = document.createElement('img')
+            img.className = 'preview'
+            img.style.cssText = 'width:100%;image-rendering:pixelated'
+            img.alt = t('Idle bounce preview')
+            img.src = 'data:image/png;base64,' + result.data
+            resultNode.append(img)
+          }
+          const values = document.createElement('p')
+          const pictured = result.shown ?? result.frames.slice(0, 8).map(({ index }) => index)
+          values.textContent = result.frames.filter(({ index }) => pictured.includes(index))
+            .map(({ index, lift }) => (index + 1) + ': ' + lift + ' px').join(' · ')
+          resultNode.append(values)
+          review = JSON.stringify([tag, pixels])
+          submit.disabled = false
+        } catch (error) {
+          if (form.isConnected && current === generation) form.querySelector('#err').textContent = errorText(error)
+        } finally {
+          previewButton.disabled = false
+        }
+      }
+      return
+    }
     case 'timelineMenu':
       return menu(el, [
         ['auditAnimation', 'scan-line', 'Animation quality audit'],
         ['frameSfx', 'volume-2', 'Frame sound'],
+        ...(a.frames.some(({ tag }) => tag) ? [['clipCleanup', 'scissors', 'Batch cleanup']] : []),
+        ...(a.frames.some(({ tag }) => /^idle$/i.test(tag ?? '') && clipOrder(a, tag).length >= 3)
+          ? [['idleBounce', 'activity', 'Idle bounce']] : []),
         ...(a.frames.length > 1 ? [['transitionPreview', 'blend', 'Preview a transition']] : []),
         ['gameMetadata', 'boxes', 'Hitboxes and sockets'],
         ...(a.frames[s.frame].tag ? [['clipSettings', 'list-video', 'Clip settings']] : []),

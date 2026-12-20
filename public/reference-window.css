@@ -1,0 +1,15 @@
+#floating-reference { position:fixed; z-index:12; right:12px; top:84px; width:min(340px,calc(100vw - 16px)); max-height:calc(100dvh - 88px); overflow:auto; padding:10px; border:1px solid var(--line); border-radius:10px; background:var(--panel); box-shadow:0 12px 30px #0006; }
+#floating-reference h2 { margin:0; font-size:1rem; }
+#floating-reference .reference-heading button { min-width:34px; min-height:34px; }
+#floating-reference [data-ref=move] { touch-action:none; cursor:move; }
+#floating-reference [data-ref=pin][aria-pressed=true] { outline:1px solid var(--accent); }
+#floating-reference :focus-visible { outline:2px solid var(--accent); }
+.reference-controls { display:grid; gap:8px; margin:8px 0; }
+.reference-controls label { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+.reference-controls input[type=file] { max-width:100%; }
+.reference-controls input[type=range] { flex:1; }
+.reference-preview { overflow:auto; max-height:min(300px,45dvh); background:#171922; }
+.reference-preview canvas { display:block; image-rendering:pixelated; cursor:crosshair; }
+.reference-sample { gap:8px; flex-wrap:wrap; margin-top:8px; }
+.reference-sample input { width:5ch; }
+.reference-hint, .reference-status { margin:7px 0 0; overflow-wrap:anywhere; font-size:.9em; }
