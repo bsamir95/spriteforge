@@ -1,5 +1,5 @@
 import { asset, id, label, register, result, rgb, tools, update, z } from './registry.js'
-import { check, color, hex, map } from './raster.js'
+import { bitmap, check, color, hex, map } from './raster.js'
 import { editable, findAsset, findLayer } from './store.js'
 import { bodyProfiles, retargetBody } from './body-profile.js'
 import { keyModularSecondary, secondaryDefaults } from './secondary-motion.js'
@@ -9,7 +9,7 @@ import { keyModularSecondary, secondaryDefaults } from './secondary-motion.js'
 const slots = {
   hair: ['Hair', 'Braid upper', 'Braid end'],
   outfit: ['Tunic', 'Far upper sleeve', 'Far forearm', 'Near upper sleeve', 'Near forearm', 'Coat back', 'Coat hem'],
-  headwear: ['Hood', 'Feather'],
+  headwear: ['Hood', 'Feather', 'Temple helmet'],
   footwear: ['Far boot', 'Near boot'],
   trousers: ['Far thigh', 'Far shin', 'Near thigh', 'Near shin'],
   scarf: ['Scarf', 'Scarf tail'],
@@ -58,7 +58,7 @@ register(
   'Swap a modular character appearance slot from a compatible character asset. Preserve the target rig, pose timeline and all other artwork. Set replaceCels to replace individually painted cels in the chosen slot.',
   { ...asset, sourceAssetId: id, slot: z.enum(Object.keys(slots)), replaceCels: z.boolean().default(false) },
   { assetId: 'character', sourceAssetId: 'wardrobe', slot: 'outfit' },
-  ({ p }, o) => {
+  ({ p, store }, o) => {
     const target = findAsset(p, o.assetId), source = findAsset(p, o.sourceAssetId)
     editable(target)
     check(target.id !== source.id, 'Choose another asset as the appearance source')
@@ -70,6 +70,32 @@ register(
     const targetBones = new Map(target.skeleton.bones.map((bone) => [bone.id, bone]))
     const sourceBones = new Map(source.skeleton.bones.map((bone) => [bone.id, bone]))
     const changes = slots[o.slot].map((name) => {
+      const optional = name === 'Temple helmet'
+      if (optional) {
+        const donors = source.layers.filter((part) => part.name === name)
+        const targets = target.layers.filter((part) => part.name === name)
+        check(donors.length <= 1 && targets.length <= 1, 'Slot requires at most one Temple helmet layer')
+        if (!donors.length && !targets.length) return null
+        if (!donors.length) {
+          const dest = targets[0]
+          editable(target, dest)
+          const cels = target.frames.map((frame) => frame.overrides[dest.id]).filter((over) => over?.pixels)
+          check(o.replaceCels || !cels.length, 'Target Temple helmet has painted cels. Explicitly allow replacing them to swap this slot.')
+          return { dest, art: { pixels: store.put(bitmap(target.width, target.height)), visible: false, opacity: 1, blend: 'normal' }, cels }
+        }
+        if (!targets.length) {
+          if (!donors[0].visible) return null
+          const head = slotLayer(target, 'Hood')
+          const binding = target.skeleton.bindings.find(({ layerId }) => layerId === head.id)
+          check(binding, 'Target headwear requires a bound hood')
+          const dest = store.layer(name, bitmap(target.width, target.height))
+          dest.x = head.x
+          dest.y = head.y
+          const eyes = target.layers.findIndex((part) => part.name === 'Eyes')
+          target.layers.splice(eyes < 0 ? target.layers.indexOf(head) + 1 : eyes + 1, 0, dest)
+          target.skeleton.bindings.push({ layerId: dest.id, boneId: binding.boneId, pivot: [...binding.pivot] })
+        }
+      }
       const dest = slotLayer(target, name), art = slotLayer(source, name)
       editable(target, dest)
       check(!dest.vector && !art.vector, 'Appearance slots require raster layers')
@@ -87,7 +113,7 @@ register(
       const cels = target.frames.map((frame) => frame.overrides[dest.id]).filter((over) => over?.pixels)
       check(o.replaceCels || !cels.length, `Target ${name} has painted cels. Explicitly allow replacing them to swap this slot.`)
       return { dest, art, cels }
-    })
+    }).filter(Boolean)
     for (const { dest, art, cels } of changes) {
       dest.pixels = art.pixels
       dest.visible = art.visible

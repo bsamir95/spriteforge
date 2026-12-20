@@ -144,7 +144,9 @@ test('four modular facings share clips, short arms, appearance slots and stable 
       if (['down', 'up'].includes(facing)) {
         for (const [start, foot] of [[4, 'near-foot'], [8, 'far-foot']]) {
           const stance = after.frames.slice(start, start + 4).map((frame) => frame.ikTargets[foot])
-          assert.ok(stance.every((point) => point[1] === 27 && point[0] === stance[0][0]))
+          const travel = facing === 'down' ? 1 : -1
+          assert.ok(stance.every(([x,y],i) => x === stance[0][0] && y + i * travel === stance[0][1]),
+            'axial plant remains fixed in world space at one logical pixel per sample')
         }
         const face = after.layers.find(({ name }) => name === 'Face')
         assert.equal(Boolean(bounds(engine.store.pixels(after, face.pixels))), facing === 'down')

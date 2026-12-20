@@ -110,6 +110,7 @@ export function appendFieldTools(asset, store, scaled, scale, direction, limbs, 
   const far = limbs.find(({ side }) => side === 'Far')
   const back = direction === 'up', sign = back ? -1 : 1
   const glove = id('Far glove'), forearm = id('Far forearm'), handProp = id('Hand prop')
+  const sword = id('Sword')
   const order = asset.layers.map(({ id }) => id)
   const stance = { 'near-foot': [near.hip, 27], 'far-foot': [axial ? far.hip : 19, 27] }
   for (const [tag, name, poses] of clips) {
@@ -134,6 +135,7 @@ export function appendFieldTools(asset, store, scaled, scale, direction, limbs, 
         if (pixels) pose.overrides[id('Fishing line')] = { pixels }
       }
       pose.overrides[handProp] = { opacity: 0 }
+      pose.overrides[sword] = { opacity: 0 }
       if (twoHands) pose.layerOrder = gripOrder
       if (event) pose.event = event
       asset.frames.push(pose)

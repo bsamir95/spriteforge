@@ -204,6 +204,51 @@ test('Chosen player keeps the original Idle and Walk artwork, order and duration
   assert.equal((await app.call('workspace.inspect')).version,before.version)
 })
 
+test('A linked player exports four independent views and an authored Dig event after a wardrobe edit', async t=>{
+  const app=studio({database:':memory:'})
+  t.after(()=>app.close())
+  const {scene,call}=await makeSceneDemo(app)
+  const options={motion:'modular-study',facing:'all',actionPack:'extended'}
+  const farmer=await call('generator.create_character',{...options,archetype:'farmer'})
+  const knight=await call('generator.create_character',{...options,archetype:'temple-knight'})
+  const members=farmer.directionSet.members
+  const saved=await call('scene.stage.save',{scene:{...scene,player:{assetId:members.left}}})
+  const stage=await call('asset.inspect',{assetId:saved.assetId})
+  for(const id of Object.values(members)) assert.ok(stage.asset.references.includes(id))
+  const earlier=unpack(await call('scene.stage.export',{assetId:saved.assetId}))
+  for(const [view,assetId] of Object.entries(members))
+    await call('character.swap_attachment',{assetId,sourceAssetId:knight.directionSet.members[view],slot:'headwear'})
+  const godot=unpack(await call('scene.stage.export',{assetId:saved.assetId}))
+  const phaser=unpack(await call('scene.stage.export',{assetId:saved.assetId,target:'phaser'}))
+  const readPlayer=files=>JSON.parse(Buffer.from(files['scene.json'])).player
+  const player=readPlayer(godot)
+  assert.deepEqual(readPlayer(earlier),player,'Wardrobe edit keeps scene clip names, frame numbers, timing and events')
+  assert.deepEqual(phaser['assets/scene.json'],godot['scene.json'])
+  assert.deepEqual(Object.keys(player.views),['down','left','right','up'])
+  assert.deepEqual(player.clips,{idle:player.views.down.idle,walk:player.views.down.walk})
+  const names=new Set()
+  for(const [view,clips] of Object.entries(player.views)){
+    assert.ok(clips.dig.some(f=>f.event),'Dig needs an authored contact event')
+    assert.notDeepEqual(godot[clips.idle[0].image],earlier[clips.idle[0].image],'A different helmet must change the selected appearance')
+    for(const [tag,frames] of Object.entries(clips)){
+      const source=(await call('asset.inspect',{assetId:members[view]})).asset
+      const order=source.clips.find(c=>c.tag===tag).order ?? source.frames.flatMap((f,i)=>f.tag===tag?[i]:[])
+      assert.equal(order.length,frames.length)
+      for(const [i,{image,duration,event}] of frames.entries()){
+        assert.ok(!names.has(image),'Distinct views must not overwrite image entries')
+        names.add(image)
+        assert.deepEqual(godot[image],phaser['assets/'+image])
+        assert.equal(duration,source.frames[order[i]].duration)
+        assert.equal(event,source.frames[order[i]].event || undefined)
+        if(i===0) {
+          const pixels=await call('render.preview',{assetId:members[view],frame:order[i]})
+          assert.equal(Buffer.from(godot[image]).toString('base64'),pixels.data)
+        }
+      }
+    }
+  }
+})
+
 test('An ineligible scene player is rejected without creating anything', async t=>{
   const app = studio({database:':memory:'})
   t.after(()=>app.close())

@@ -6,7 +6,7 @@ import { sceneGodotProjectFiles } from './scene-godot-project.js'
 import { scenePhaserProjectFiles } from './scene-phaser-project.js'
 import { godotEditableFilenames, tilesetGodotProjectFiles } from './tileset-godot-project.js'
 import { linkedTerrainExport } from './tileset-pilot.js'
-import { scenePlayerClips } from '../public/scene-player-clips.js'
+import { scenePlayerClips, scenePlayerViews } from '../public/scene-player-clips.js'
 import { familyStyles, styleId } from './style-family-schema.js'
 import { styleFamilyRaster } from './style-family.js'
 
@@ -28,8 +28,10 @@ const fields = { scene: sceneSchema.optional(), assetId: id.optional() }
 
 function preparePlayer(ctx, player) {
   if (!player) return undefined
-  const asset = findAsset(ctx.p, player.assetId)
-  const orders = scenePlayerClips(asset)
+  const selected = findAsset(ctx.p, player.assetId)
+  const views = scenePlayerViews(selected, id => ctx.p.assets[id])
+  const asset = views?.down.asset ?? selected
+  const orders = views?.down.orders ?? scenePlayerClips(asset)
   check(orders, 'Choose a player with an Idle clip and a Walk clip with at least two frames (up to 32 frames per clip).')
   const still = ctx.store.render(asset, orders.idle[0])
   const visible = bounds(still)
@@ -37,13 +39,35 @@ function preparePlayer(ctx, player) {
   // Use the first Idle frame's baseline as a stable ground point. Preserve
   // the full source canvas and use this SAME anchor for every frame.
   const anchor = [Math.floor(asset.width / 2), visible.y + visible.h]
-  return { asset, still, orders, anchor }
+  return { asset, still, orders, anchor, views }
 }
 
 function exportPlayer(ctx, player) {
   if (!player) return {}
-  const { asset, orders, anchor } = player
+  const { asset, orders, anchor, views } = player
   const playerFrames = {}
+  if (views) {
+    const frameCount = Object.values(views).reduce((sum, {orders}) =>
+      sum + Object.values(orders).reduce((n, indices)=>n+indices.length,0),0)
+    check(frameCount * asset.width * asset.height <= 16777216, 'Scene player frames exceed the export budget')
+    const frameNames = new Map()
+    const exported = Object.fromEntries(Object.entries(views).map(([direction,{asset:view,orders:sequences}]) => [
+      direction, Object.fromEntries(Object.entries(sequences).map(([tag,indices]) => [tag,indices.map(index => {
+        const key = view.id + ':' + index
+        if (!frameNames.has(key)) {
+          const image = 'player-' + frameNames.size + '.png'
+          const pixels = view === asset && index === orders.idle[0] ? player.still : ctx.store.render(view,index)
+          check(bounds(pixels), 'Player ' + direction + ' ' + tag + ' frame ' + (index+1) + ' has no visible pixels.')
+          frameNames.set(key,image)
+          playerFrames[image] = png(pixels)
+        }
+        const {duration,event} = view.frames[index]
+        return {image:frameNames.get(key),duration,...(event ? {event} : {})}
+      })])),
+    ]))
+    const {idle,walk} = exported.down
+    return {actor:{width:asset.width,height:asset.height,anchor,clips:{idle,walk},views:exported},playerFrames}
+  }
   const clips = Object.fromEntries(Object.entries(orders).map(([state, indices]) => [state, indices.map(index => {
     const image = 'player-' + index + '.png'
     const pixels = index === orders.idle[0] ? player.still : ctx.store.render(asset, index)
@@ -152,7 +176,8 @@ register('scene.stage.save','Save a new scene, or explicitly update a saved scen
   {...fields,name:label.optional(),replaceAssetId:id.optional()},example,(ctx,o) => {
     check(!o.replaceAssetId || (o.scene && !o.assetId),'Pass a scene draft to update a saved scene')
     const p=prepare(ctx,o)
-    const references=[...new Set([p.scene.mapId,...p.scene.props.map(prop=>prop.assetId),...(p.scene.player ? [p.scene.player.assetId] : [])])]
+    const actors = p.player?.views ? Object.values(p.player.views).map(({asset})=>asset.id) : p.scene.player ? [p.scene.player.assetId] : []
+    const references=[...new Set([p.scene.mapId,...p.scene.props.map(prop=>prop.assetId),...actors])]
     const meta={sceneStage:p.scene,references,tileSize}
     if(o.replaceAssetId){
       const target=findAsset(ctx.p,o.replaceAssetId)
@@ -175,7 +200,7 @@ register('scene.stage.save','Save a new scene, or explicitly update a saved scen
     return {...publicResult(p),assetId:saved.id}
   })
 
-register('scene.stage.export','Export a playable Godot 4 project (default) or a standalone offline Phaser 4 project, with the selected player Idle and Walk clips when provided. Phaser needs a linked 32px Tileset Creator map.',
+register('scene.stage.export','Export a playable Godot 4 project or an offline Phaser 4 project, with Idle and Walk and an optional linked four-direction player and Dig action. Phaser needs a linked 32px Tileset Creator map.',
   {...fields,target:z.enum(['godot','phaser']).default('godot')},example,(ctx,o) => {
     const p=prepare(ctx,o)
     const terrain=png(p.terrain)

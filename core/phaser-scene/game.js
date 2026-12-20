@@ -21,16 +21,19 @@
       document.title = scene.name + ' | SpriteForge'
     }
     const playerArt = scene.player
+    const views = playerArt?.views
+    const sets = views ? ['down', 'left', 'right', 'up'].map((facing) => views[facing]) : [playerArt?.clips]
     const uniqueFrames = new Set()
     if (playerArt) {
       requireFit(Number.isInteger(playerArt.width) && Number.isInteger(playerArt.height) && playerArt.width > 0 && playerArt.height > 0, 'Invalid player image dimensions.')
       requireFit(Array.isArray(playerArt.anchor) && playerArt.anchor.length === 2 &&
         playerArt.anchor.every((v,i) => Number.isFinite(v) && v >= 0 && v <= [playerArt.width,playerArt.height][i]), 'Invalid player foot anchor.')
-      for (const tag of ['idle','walk']) {
-        const frames = playerArt.clips?.[tag]
+      for (const clips of sets) for (const tag of ['idle','walk', ...(views && clips?.dig !== undefined ? ['dig'] : [])]) {
+        const frames = clips?.[tag]
         requireFit(Array.isArray(frames) && frames.length > 0, 'Missing player clip: ' + tag)
-        for (const {image,duration} of frames) {
+        for (const {image,duration,event} of frames) {
           requireFit(/^player-[0-9]+[.]png$/.test(image) && Number.isInteger(duration) && duration > 0, 'Invalid player frame.')
+          requireFit(event === undefined || typeof event === 'string', 'Invalid player event.')
           uniqueFrames.add(image)
         }
       }
@@ -79,7 +82,17 @@
         const contacts = new Set()
         for (const { zone, key } of blockers) this.physics.add.collider(foot, zone, () => contacts.add(key))
 
-        let clip = 'idle', frame = 0, elapsed = 0
+        let clip = 'idle', frame = 0, elapsed = 0, facing = 'down', displayFacing = facing
+        let acting = false, justStarted = false
+        const actionEvents = []
+        const getClips = () => views?.[facing] ?? playerArt?.clips
+        const emitAction = (scene, index) => {
+          const event = getClips().dig[index].event
+          if (!event) return
+          const record = { event, clip: 'dig', facing, frame: index }
+          if (proof) actionEvents.push(record)
+          scene.events.emit('spriteforge:player-event', { ...record })
+        }
         if (!playerArt) {
           const art = this.add.graphics()
           for (const [color, x, y, w, h] of [
@@ -94,7 +107,7 @@
             requireFit(texture.width === playerArt.width && texture.height === playerArt.height,'Player frame size changed.')
           }
         }
-        const actor = this.add.image(start.x, start.y, playerArt?.clips.idle[0].image ?? 'player').setDepth(start.y)
+        const actor = this.add.image(start.x, start.y, getClips()?.idle[0].image ?? 'player').setDepth(start.y)
         if (playerArt) actor.setDisplayOrigin(...playerArt.anchor)
         else actor.setOrigin(.5,1)
         let oldX=foot.x,oldY=foot.y, sinceMove=Infinity
@@ -106,25 +119,55 @@
             // measured walk briefly across no-step renders, never inventing
             // motion from input alone, and drop straight to idle on release.
             sinceMove = moved ? 0 : sinceMove + delta
-            const next = motion.lengthSq() > 0 && sinceMove < 40 ? 'walk' : 'idle'
-            if (next !== clip) { clip=next; frame=0; elapsed=0 }
-            else elapsed += delta
-            const list = playerArt.clips[clip]
-            while (elapsed >= list[frame].duration) {
-              elapsed -= list[frame].duration
-              frame = (frame+1)%list.length
+            if (acting) {
+              if (justStarted) justStarted = false
+              else elapsed += delta
+              const list = getClips().dig
+              while (elapsed >= list[frame].duration) {
+                elapsed -= list[frame].duration
+                if (frame + 1 === list.length) { acting = false; break }
+                emitAction(this, ++frame)
+              }
             }
-            const image = list[frame].image
+            if (!acting) {
+              const next = motion.lengthSq() > 0 && sinceMove < 40 ? 'walk' : 'idle'
+              if (next !== clip || displayFacing !== facing) { clip=next; frame=0; elapsed=0 }
+              else elapsed += delta
+              const list = getClips()[clip]
+              while (elapsed >= list[frame].duration) {
+                elapsed -= list[frame].duration
+                frame = (frame+1)%list.length
+              }
+            }
+            displayFacing = facing
+            const image = getClips()[clip][frame].image
             if (actor.texture.key !== image) actor.setTexture(image).setDisplayOrigin(...playerArt.anchor)
           }
           actor.setPosition(Math.round(foot.x), Math.round(foot.y)).setDepth(foot.y)
         }
         const arrows = this.input.keyboard.createCursorKeys()
-        const keys = this.input.keyboard.addKeys('W,A,S,D')
+        const keys = this.input.keyboard.addKeys('W,A,S,D,E')
         const motion = new Phaser.Math.Vector2()
         this.events.on('update', () => {
-          motion.set(Number(arrows.right.isDown || keys.D.isDown) - Number(arrows.left.isDown || keys.A.isDown),
-            Number(arrows.down.isDown || keys.S.isDown) - Number(arrows.up.isDown || keys.W.isDown)).normalize().scale(110)
+          const dig = views && Phaser.Input.Keyboard.JustDown(keys.E)
+          if (!acting) {
+            motion.set(Number(arrows.right.isDown || keys.D.isDown) - Number(arrows.left.isDown || keys.A.isDown),
+              Number(arrows.down.isDown || keys.S.isDown) - Number(arrows.up.isDown || keys.W.isDown))
+            if (views && motion.lengthSq()) {
+              // Last axis wins while moving diagonally; favor vertical from a standstill.
+              facing = motion.x && (!motion.y || facing === 'left' || facing === 'right')
+                ? (motion.x > 0 ? 'right' : 'left') : (motion.y > 0 ? 'down' : 'up')
+            }
+            if (dig && getClips().dig) {
+              acting = justStarted = true
+              clip = 'dig'; frame = elapsed = 0
+              motion.set(0, 0)
+              foot.body.setVelocity(0, 0)
+              emitAction(this, 0)
+            }
+          }
+          if (acting) motion.set(0, 0)
+          else motion.normalize().scale(110)
           foot.body.setVelocity(motion.x, motion.y)
         })
         this.events.on('postupdate', sync)
@@ -142,7 +185,7 @@
               props: props.map(prop => ({ x: prop.x, y: prop.y, depth: prop.depth, origin: [prop.originX, prop.originY] })),
               blocks: blockers.map(({zone, key}) => ({ key, x:zone.body.x, y:zone.body.y, w:zone.body.width,h:zone.body.height })),
               version: Phaser.VERSION, physicsFps,
-              player: playerArt ? { clip, frame, image: actor.texture.key, anchor: [actor.displayOriginX, actor.displayOriginY] } : null,
+              player: playerArt ? { clip, frame, image: actor.texture.key, anchor: [actor.displayOriginX, actor.displayOriginY], ...(views ? { facing, acting, events: actionEvents.map((item) => ({ ...item })) } : {}) } : null,
             }),
             place: (x,y,hold=false) => { contacts.clear(); foot.body.reset(x,y); foot.body.moves = !hold; oldX=foot.x;oldY=foot.y;sinceMove=Infinity; sync() },
             terrainOnly: (b) => { actor.setVisible(!b); props.forEach(prop => prop.setVisible(!b)) },

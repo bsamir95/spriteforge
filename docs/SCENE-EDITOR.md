@@ -13,11 +13,19 @@ This slice supports linked 32px tilemaps up to 32×32 cells and up to 32 static 
 
 ## Use your own player
 
-Choose **Scene player** in Scene Editor. The picker shows project sprites (no larger than 256×256) with one unambiguous **Idle** clip and one **Walk** clip. Clip names are case-insensitive. Idle needs 1–32 frames; Walk needs 2–32. Set both tags with Timeline before choosing a custom sprite. A multi-view character's individual views are separate options. This version uses the selected view in every direction; it does not synthesize or switch directional art.
+Choose **Scene player** in Scene Editor. The picker shows project sprites (no larger than 256×256) with one unambiguous **Idle** clip and one **Walk** clip. Clip names are case-insensitive. Idle needs 1–32 frames; Walk needs 2–32. Set both tags with Timeline before choosing a custom sprite. If you pick a member of a complete linked set, both engines play its four cardinal views and keep the last direction when idle. Single-view and incomplete sets still use the selected view. The scene does not generate missing views or play diagonal art.
 
 Preview draws the first Idle frame at the spawn using the same foot anchor both engines use. The exports copy the original transparent full-size frame PNGs and preserve frame order and millisecond timing. They loop Idle when still, Walk while moving, and return to Idle when a solid stops movement. The radius, spawn and obstacle geometry are unchanged. Select **Test avatar** to skip the library player. Save keeps a reference to the library asset; the ZIP contains an independent snapshot.
 
-MCP/SDK: add `player: { assetId: 'existing-animated-sprite' }` to the same scene draft sent to `scene.stage.preview/save/export`. Reproduce with `node scripts/fixtures/editable-terrain-scene/check-mcp.js output/playable-scene-character --player`.
+If all four views include a non-looping `dig` clip, press **E** in the exported scene. The player stands still until the action finishes. Godot emits `player_frame_event(event_name, facing, clip, frame_index)` on the scene root. Phaser emits `spriteforge:player-event` on the active scene. Connect your game logic to the event; the demo does not change the terrain by itself.
+
+MCP/SDK: add `player: { assetId: 'existing-animated-sprite' }` to the same scene draft sent to `scene.stage.preview/save/export`. For a single-view proof run `node scripts/fixtures/editable-terrain-scene/check-mcp.js output/playable-scene-character --player`. For the linked wardrobe-and-Dig proof run:
+
+```sh
+node scripts/fixtures/scene-editor/character-audit.js
+node scripts/check-scene-godot.js output/character-audit/farm-godot.zip
+node scripts/check-phaser-directional-player.js output/character-audit/farm-phaser.zip
+```
 
 ## Extend the road in Godot
 

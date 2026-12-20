@@ -43,10 +43,11 @@ try {
     }
   }
   if (props != null && !Array.isArray(props)) throw new Error('Invalid props list')
-  const playerNames = player ? ['idle','walk'].flatMap(tag => player.clips[tag].map(({image}) => {
+  const playerClips = player ? [player.clips, ...Object.values(player.views ?? {})] : []
+  const playerNames = playerClips.flatMap(clips => ['idle','walk','dig'].flatMap(tag => (clips[tag] ?? []).map(({image}) => {
     if (!playerPng.test(image)) throw new Error('Invalid player frame file')
     return image
-  })) : []
+  })))
   for (const name of new Set(['terrain.png', 'scene.json', ...playerNames, ...(props || []).map(({ image }) => {
     if (typeof image !== 'string' || !png.test(image)) throw new Error('Invalid prop filename')
     return image

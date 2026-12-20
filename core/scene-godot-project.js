@@ -387,27 +387,46 @@ func set_player_animation(spec: Variant) -> bool:
     var frames := SpriteFrames.new()
     frames.remove_animation(&"default")
     var loaded := {}
-    for tag in [&"idle", &"walk"]:
-        var order: Variant = clips.get(tag)
-        if not order is Array or order.is_empty():
+    var views: Variant = spec.get("views")
+    player_directional = views != null
+    if player_directional and (not views is Dictionary or views.size() != 4):
+        return false
+    var facings := [&"down", &"left", &"right", &"up"] if player_directional else [&""]
+    for facing: StringName in facings:
+        var view: Variant = views.get(facing) if player_directional else clips
+        if not view is Dictionary:
             return false
-        frames.add_animation(tag)
-        frames.set_animation_speed(tag, 1000.0)
-        frames.set_animation_loop(tag, true)
-        for frame: Variant in order:
-            if not frame is Dictionary or not integer(frame.get("duration")) or frame.duration <= 0:
+        for tag in [&"idle", &"walk", &"dig"]:
+            if tag == &"dig" and (not player_directional or not view.has(tag)):
+                continue
+            var animation := player_animation_name(facing, tag)
+            var order: Variant = view.get(tag)
+            if not order is Array or order.is_empty():
                 return false
-            var file: Variant = frame.get("image")
-            if not file is String or not file.begins_with("player-") or file.get_file() != file or file.get_extension() != "png":
-                return false
-            var texture: Texture2D = loaded.get(file)
-            if texture == null:
-                var art := load_png("res://" + file)
-                if art == null or art.get_size() != Vector2i(spec.width, spec.height):
+            frames.add_animation(animation)
+            frames.set_animation_speed(animation, 1000.0)
+            frames.set_animation_loop(animation, tag != &"dig")
+            var events := {}
+            for frame: Variant in order:
+                if not frame is Dictionary or not integer(frame.get("duration")) or frame.duration <= 0:
                     return false
-                texture = ImageTexture.create_from_image(art)
-                loaded[file] = texture
-            frames.add_frame(tag, texture, float(frame.duration))
+                var file: Variant = frame.get("image")
+                if not file is String or not file.begins_with("player-") or file.get_file() != file or file.get_extension() != "png":
+                    return false
+                var texture: Texture2D = loaded.get(file)
+                if texture == null:
+                    var art := load_png("res://" + file)
+                    if art == null or art.get_size() != Vector2i(spec.width, spec.height):
+                        return false
+                    texture = ImageTexture.create_from_image(art)
+                    loaded[file] = texture
+                var event: Variant = frame.get("event")
+                if event != null and not event is String:
+                    return false
+                if event is String and not event.is_empty():
+                    events[frames.get_frame_count(animation)] = event
+                frames.add_frame(animation, texture, float(frame.duration))
+            player_events[animation] = events
     player_sprite = AnimatedSprite2D.new()
     player_sprite.name = "LibraryPlayer"
     player_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -415,11 +434,118 @@ func set_player_animation(spec: Variant) -> bool:
     player_sprite.centered = false
     player_sprite.offset = -Vector2(feet[0], feet[1])
     player.add_child(player_sprite)
-    player_sprite.play(&"idle")
+    player_sprite.frame_changed.connect(report_player_dig_frame)
+    player_sprite.animation_finished.connect(finish_player_dig)
+    player_sprite.play(player_animation_name(player_facing, &"idle"))
+    return true
+
+func player_animation_name(facing: StringName, clip: StringName) -> StringName:
+    return StringName(String(facing) + "_" + String(clip)) if player_directional else clip
+
+func player_direction(direction: Vector2) -> StringName:
+    if absf(direction.x) > absf(direction.y):
+        return &"right" if direction.x > 0 else &"left"
+    return &"down" if direction.y > 0 else &"up"
+
+func start_player_dig() -> bool:
+    if player_digging or player_sprite == null or not player_directional:
+        return false
+    var animation := player_animation_name(player_facing, &"dig")
+    if not player_sprite.sprite_frames.has_animation(animation):
+        return false
+    player_digging = true
+    player_dig_last_frame = -1
+    player_sprite.play(animation)
+    report_player_dig_frame()
+    return true
+
+func report_player_dig_frame() -> void:
+    if not player_digging or player_sprite.animation != player_animation_name(player_facing, &"dig"):
+        return
+    var index := player_sprite.frame
+    if index <= player_dig_last_frame:
+        return
+    player_dig_last_frame = index
+    var event: String = player_events.get(player_sprite.animation, {}).get(index, "")
+    if not event.is_empty():
+        player_frame_event.emit(event, player_facing, &"dig", index)
+
+func finish_player_dig() -> void:
+    if not player_digging:
+        return
+    player_digging = false
+    player_sprite.play(player_animation_name(player_facing, &"idle"))
+
+func _unhandled_key_input(event: InputEvent) -> void:
+    if not test_mode and event is InputEventKey and event.pressed and not event.echo and (event.physical_keycode == KEY_E or event.keycode == KEY_E):
+        if start_player_dig():
+            get_viewport().set_input_as_handled()
+
+func verify_directional_player() -> bool:
+    var directions_to_check := [Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT, Vector2.UP]
+    var frames := player_sprite.sprite_frames
+    var action_facing: StringName = &""
+    for direction: Vector2 in directions_to_check:
+        var facing := player_direction(direction)
+        var found := false
+        for y in range(-4, 5):
+            for x in range(-4, 5):
+                var origin := spawn + Vector2(x * 12, y * 12)
+                if not point_clear(origin, RADIUS) or not point_clear(origin + direction * 7, RADIUS):
+                    continue
+                player.position = origin
+                test_direction = direction
+                await tick_many(2)
+                found = player_sprite.animation == player_animation_name(facing, &"walk")
+                if found:
+                    break
+            if found:
+                break
+        test_direction = Vector2.ZERO
+        await tick_many(2)
+        if not found or player_sprite.animation != player_animation_name(facing, &"idle"):
+            return false
+        var dig := player_animation_name(facing, &"dig")
+        if frames.has_animation(dig) and (action_facing.is_empty() or not player_events[dig].is_empty()):
+            action_facing = facing
+    print("PASS: all four directional walk states and matching retained idle facings.")
+    if action_facing.is_empty():
+        return true
+    player.position = spawn
+    player_facing = action_facing
+    var dig := player_animation_name(action_facing, &"dig")
+    var recorded := []
+    var record := func(event: String, facing: StringName, clip: StringName, index: int):
+        recorded.append([event, facing, clip, index])
+    player_frame_event.connect(record)
+    if not start_player_dig() or start_player_dig():
+        return false
+    var before := player.position
+    test_direction = Vector2.RIGHT
+    await tick_many(1)
+    test_direction = Vector2.ZERO
+    if not before.is_equal_approx(player.position):
+        return false
+    if player_digging:
+        await player_sprite.animation_finished
+    if player_digging or player_sprite.animation != player_animation_name(action_facing, &"idle"):
+        return false
+    var expected := []
+    for index in range(frames.get_frame_count(dig)):
+        if player_events[dig].has(index):
+            expected.append([player_events[dig][index], action_facing, &"dig", index])
+    player_frame_event.disconnect(record)
+    if recorded != expected:
+        return false
+    print("PASS: nonlooping directional dig locks movement and emits %d authored events once." % recorded.size())
     return true
 
 func verify_player_animation() -> bool:
-    if player_sprite.animation != &"idle" or player_sprite.get_parent() != player or player_sprite.centered:
+    if player_sprite.get_parent() != player or player_sprite.centered:
+        return false
+    if player_directional:
+        return await verify_directional_player()
+    if player_sprite.animation != &"idle":
         return false
     var frames := player_sprite.sprite_frames
     if frames.get_frame_count(&"idle") > 1:
@@ -469,11 +595,24 @@ function withLibraryPlayer(source) {
   return (source.slice(0, begin) + `    if not set_player_animation(data.get("player")):
         return fail("Invalid library player frames.")
 ` + source.slice(end))
-    .replace('var collisions := {}','var collisions := {}\nvar player_sprite: AnimatedSprite2D')
-    .replace('    player.move_and_slide()',`    var last := player.position
+    .replace('var collisions := {}',`var collisions := {}
+signal player_frame_event(event_name: String, facing: StringName, clip: StringName, frame_index: int)
+var player_sprite: AnimatedSprite2D
+var player_directional := false
+var player_facing: StringName = &"down"
+var player_digging := false
+var player_dig_last_frame := -1
+var player_events := {}`)
+    .replace('    player.move_and_slide()',`    if player_digging:
+        player.velocity = Vector2.ZERO
+        return
+    var last := player.position
     player.move_and_slide()
     if player_sprite != null:
-        var next := &"walk" if player.position.distance_squared_to(last) > 0.0225 else &"idle"
+        if player_directional and not direction.is_zero_approx():
+            player_facing = player_direction(direction)
+        var clip := &"walk" if player.position.distance_squared_to(last) > 0.0225 else &"idle"
+        var next := player_animation_name(player_facing, clip)
         if player_sprite.animation != next:
             player_sprite.play(next)`)
     .replace('    var moved := false',`    if not await verify_player_animation():

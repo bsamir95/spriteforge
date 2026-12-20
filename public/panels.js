@@ -2319,7 +2319,7 @@ export async function panelAction(key, v, el) {
           } catch {
             throw Error(t('Invalid sheet metadata JSON'))
           }
-          await apply('spritesheet.restore', { metadata }, true)
+          await apply(Array.isArray(metadata?.directions) ? 'spritesheet.restore_directional' : 'spritesheet.restore', { metadata }, true)
           await action('animation')
         },
       )

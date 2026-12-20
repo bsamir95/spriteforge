@@ -1,9 +1,11 @@
 import { asset, id, int, label, register, result, rgb, tools, z } from './registry.js'
 import { describe, findAsset, uid } from './store.js'
-import { bitmap, blit, check, decode, png, resize } from './raster.js'
+import { bitmap, blit, check, decode, png, region, resize } from './raster.js'
 import { jsonFile, zip } from './pack.js'
 import { clipOrder, clipSettings } from './clips.js'
-import { frameGameMetadata } from './game-metadata.js'
+import { frameGameMetadata, gameBoxSchema, resolvedSocketSchema, validateGameMetadata } from './game-metadata.js'
+import { validateClips } from './clip-edit.js'
+import { decodeReusableZip, readPackage, reusableData, zipLimit } from './reusable-asset-import.js'
 
 export const characterDirections = ['down', 'left', 'right', 'up']
 export const diagonalDirections = ['down-left', 'down-right', 'up-left', 'up-right']
@@ -244,7 +246,7 @@ register(
 register(
   'character.export_direction_set',
   'Export aligned directional sprite sheet PNG and animation manifest from a four- or eight-direction character set.',
-  { ...asset, tags: z.array(label).min(1).max(32).optional(), columns: int(1, 240).default(16) },
+  { ...asset, tags: z.array(label).min(1).max(240).optional(), columns: int(1, 240).default(16) },
   { assetId: 'front', tags: ['idle', 'walk'], columns: 12 },
   ({ p, store }, o) => {
     const { assets, directions } = members(p, o.assetId), first = assets[0]
@@ -284,4 +286,120 @@ register(
       data: zip({ 'sheet.png': png(sheet), 'animations.json': jsonFile(metadata) }).toString('base64'), metadata }
   },
   'read',
+)
+
+const directionField = z.enum(eightCharacterDirections)
+const normalizedPoint = z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)])
+const sheetAxis = int(1, 4096)
+const directionMetadata = z.object({
+  schemaVersion: z.literal(1), size: z.tuple([sheetAxis, sheetAxis]), cell: z.tuple([sheetAxis, sheetAxis]),
+  columns: int(1, 240), rowsPerDirection: int(1, 240),
+  directions: z.array(directionField).min(4).max(8),
+  frames: z.array(z.object({
+    direction: directionField, tag: label, loop: z.boolean(), index: int(0, 239),
+    rect: z.tuple([int(0, 4095), int(0, 4095), sheetAxis, sheetAxis]),
+    duration: int(10, 60000), event: z.string().max(4096).nullish(),
+    anchor: normalizedPoint.optional(), pivot: normalizedPoint.optional(),
+    hitboxes: z.array(gameBoxSchema).max(32).optional(), hurtboxes: z.array(gameBoxSchema).max(32).optional(),
+    sockets: z.array(resolvedSocketSchema).max(32).optional(),
+  })).min(4).max(8192),
+  clips: z.array(z.object({
+    direction: directionField, tag: label, loop: z.boolean(),
+    frames: z.array(int(0, 8191)).min(1).max(240),
+  })).min(4).max(1920),
+})
+
+function restoreDirectional({ p, store }, name, image, meta) {
+  const { directions, cell: [w, h], size: [width, height], columns, rowsPerDirection } = meta
+  const canonical = directions.length === 4 ? characterDirections : eightCharacterDirections
+  check(canonical.length === directions.length && canonical.every((key, i) => key === directions[i]),
+    'Invalid directional sheet order')
+  check(width === image.w && height === image.h && width === w * columns &&
+    height === h * rowsPerDirection * directions.length && width * height <= 16777216,
+  'Directional sheet dimensions do not match its metadata')
+  const used = new Set()
+  const staged = directions.map((direction, band) => {
+    const source = meta.frames.flatMap((f, i) => f.direction === direction ? [{ ...f, global: i }] : [])
+    const clips = meta.clips.filter(c => c.direction === direction)
+    check(source.length && source.length <= columns * rowsPerDirection, 'Invalid directional sheet band length')
+    const anchor = source[0].anchor ?? [0.5, 1], pivot = source[0].pivot ?? [0.5, 0.5]
+    const byIndex = new Map()
+    const snapshots = source.map((f, index) => {
+      const [x, y, rw, rh] = f.rect
+      check(rw === w && rh === h && x === index % columns * w &&
+        y === (band * rowsPerDirection + Math.floor(index / columns)) * h,
+      'Invalid frame position in directional sheet')
+      check((f.anchor ?? [0.5, 1]).every((v, i) => v === anchor[i]) &&
+        (f.pivot ?? [0.5, 0.5]).every((v, i) => v === pivot[i]), 'A direction needs a consistent anchor and pivot')
+      const frame = { tag: f.tag, duration: f.duration, ...(f.event == null ? {} : { event: f.event }),
+        ...((f.hitboxes || f.hurtboxes || f.sockets) ? { gameplay: {
+          hitboxes: f.hitboxes ?? [], hurtboxes: f.hurtboxes ?? [],
+          ...(f.sockets ? { resolvedSockets: f.sockets } : {}),
+        } } : {}) }
+      const pixels = region(image, ...f.rect)
+      const first = byIndex.get(f.index)
+      check(!first || (JSON.stringify(first.frame) === JSON.stringify(frame) && first.pixels.data.equals(pixels.data)),
+        'Repeated directional frame has inconsistent artwork or metadata')
+      if (!first) byIndex.set(f.index, { frame, pixels })
+      return [f.global, f]
+    })
+    const unique = [...byIndex.entries()].sort(([a], [b]) => a - b)
+    const compact = new Map(unique.map(([original], index) => [original, index]))
+    const local = new Map(snapshots)
+    const frames = unique.map(([, snapshot]) => snapshot.frame)
+    const pixels = unique.map(([, snapshot]) => snapshot.pixels)
+    const restored = clips.map(clip => ({
+      direction, tag: clip.tag, loop: clip.loop, order: clip.frames.map(i => {
+        const frame = local.get(i)
+        check(frame && !used.has(i) && frame.tag === clip.tag && frame.loop === clip.loop,
+          'Invalid directional clip frame reference')
+        used.add(i)
+        return compact.get(frame.index)
+      }),
+    }))
+    validateClips({ frames, clips: restored })
+    validateGameMetadata({ frames })
+    return { direction, pixels, frames, clips: restored, anchor, pivot }
+  })
+  check(used.size === meta.frames.length && meta.clips.every(c => directions.includes(c.direction)),
+    'Directional clips must cover every sheet frame exactly once')
+  const assets = staged.map(({ direction, pixels, frames, clips, anchor, pivot }) => {
+    const a = store.add(p, directionName(name, direction), 'Characters', [{ name: 'Flattened artwork', image: pixels[0] }],
+      { source: 'Sheet import', anchor, pivot, description: 'Flattened direction-sheet import. Original layers and rig are not included.' })
+    a.frames = frames.map((f, i) => ({ ...f,
+      overrides: { [a.layers[0].id]: { pixels: store.put(pixels[i]) } } }))
+    a.clips = clips
+    return a
+  })
+  return { ...linkDirectionSet(assets, directions), flattened: true }
+}
+
+register('spritesheet.restore_directional',
+  'Restore four or eight linked views from a selected PNG and directional JSON. Playback is retained, original layers and rig are not.',
+  { ...asset, name: label.optional(), metadata: directionMetadata },
+  { assetId: 'sheet', name: 'Restored character' },
+  (c, { assetId, metadata, name }) => {
+    const source = findAsset(c.p, assetId)
+    return restoreDirectional(c, name ?? source.name, c.store.render(source), metadata)
+  },
+)
+
+register('character.import_direction_set',
+  'Restore an exported directional PNG+JSON ZIP as a new flattened, linked four- or eight-view character.',
+  { data: reusableData, name: label.default('Imported character') },
+  { data: '<base64 directional ZIP>', name: 'Restored character' },
+  (c, { data, name }) => {
+    const files = readPackage(decodeReusableZip(data), () => new Map([
+      ['sheet.png', zipLimit], ['animations.json', 5_000_000],
+    ]), zipLimit + 5_000_000)
+    let parsed
+    try { parsed = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(files['animations.json'])) }
+    catch { check(false, 'Invalid directional sprite-sheet JSON') }
+    const verified = directionMetadata.safeParse(parsed)
+    check(verified.success, 'Invalid directional sprite-sheet metadata')
+    const [w, h] = verified.data.size, bytes = files['sheet.png']
+    check(w * h <= 16777216 && bytes.length >= 24 && bytes.readUInt32BE(16) === w && bytes.readUInt32BE(20) === h,
+      'Directional PNG dimensions do not match metadata')
+    return restoreDirectional(c, name, decode(bytes), verified.data)
+  },
 )

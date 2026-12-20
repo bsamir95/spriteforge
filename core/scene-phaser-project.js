@@ -39,8 +39,10 @@ export function scenePhaserProjectFiles({ manifest, tileset, map, atlas, props =
     output['assets/' + image] = pngBytes(bytes,image)
   }
   if (manifest.player) {
-    for (const tag of ['idle','walk']) {
-      const frames = manifest.player.clips?.[tag]
+    const views = manifest.player.views
+    const sets = views ? ['down', 'left', 'right', 'up'].map((facing) => views[facing]) : [manifest.player.clips]
+    for (const clips of sets) for (const tag of ['idle', 'walk', ...(views && clips?.dig !== undefined ? ['dig'] : [])]) {
+      const frames = clips?.[tag]
       if (!Array.isArray(frames) || !frames.length) throw new Error('Phaser player requires idle and walk frames')
       for (const { image } of frames) {
         if (typeof image !== 'string' || !/^player-[0-9]+[.]png$/.test(image)) throw new Error('Invalid Phaser player frame filename')

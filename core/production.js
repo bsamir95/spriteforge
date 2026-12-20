@@ -8,6 +8,7 @@ import { partsPlayer } from './parts-player.js'
 import { frameGameMetadata } from './game-metadata.js'
 import { clipOrder, clipSettings } from './clips.js'
 import { framePlacements } from './layer-placement.js'
+import { layerMeshGeometry } from './layer-mesh.js'
 import pkg from '../package.json' with { type: 'json' }
 
 const sample = { assetId: 'cottage' }
@@ -351,11 +352,15 @@ function partsAtlas(store, asset, scale) {
   const frames = asset.frames.map((source, frame) => {
     const { tag, duration, event } = source
     const parts = framePlacements(asset, source).flatMap((placement) => {
-      const { layer, over, x, y, rig, bone, degrees } = placement
+      const { layer, over, x, y, rig, bone, degrees, mesh } = placement
       const transformed = bone || degrees
       const pose = bone ? [x, y, ...bone.pivot, bone.joint.x, bone.joint.y, bone.joint.angle]
         : degrees ? [x, y, ...rig.pivot, degrees] : []
-      const key = [over.pixels || layer.pixels, layer.mask || '', ...pose].join('/')
+      // A secondary-bone pose can move mesh vertices without changing the
+      // primary rigid pose. Build the key from the same geometry as the renderer.
+      const meshPose = mesh ? ['mesh', Boolean(bone.mirrorX),
+        ...layerMeshGeometry(asset.width, asset.height, placement).posed.flat()] : []
+      const key = [over.pixels || layer.pixels, layer.mask || '', ...pose, ...meshPose].join('/')
       if (!cache.has(key)) {
         if (transformed) {
           rotationWork += asset.width * asset.height

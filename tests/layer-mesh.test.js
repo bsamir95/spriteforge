@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { unzipSync } from 'fflate'
 import { Engine } from '../core/index.js'
-import { decode, get, map } from '../core/raster.js'
+import { bitmap, blit, decode, get, map, region } from '../core/raster.js'
 import { mirrorSkeletonAsset } from '../core/mirror-skeleton.js'
 
 function call(engine, tool, args) {
@@ -78,5 +79,31 @@ test('mesh draft preview is isolated, valid rigs roundtrip, invalid mesh payload
     const archive = JSON.parse(Buffer.from(exported.data, 'base64').toString('utf8'))
     archive.project.assets[p.assetId].skeleton.bindings[0].mesh.boneId = 'missing'
     assert.equal(engine.call('project.import_file', { data: Buffer.from(JSON.stringify(archive)).toString('base64') }).ok, false)
+  } finally { engine.store.db.close() }
+})
+
+
+test('Parts export reconstructs changing mesh poses and reuses identical posed cels', () => {
+  const engine = new Engine(':memory:')
+  try {
+    const p = sample(engine)
+    const { assetId } = p
+    call(engine, 'skeleton.layer_mesh', { ...p, mesh })
+    call(engine, 'timeline.frame', { assetId, index: 0, action: 'duplicate' })
+    call(engine, 'skeleton.pose', { assetId, boneId: 'lower', index: 1, y: 5 })
+    call(engine, 'timeline.frame', { assetId, index: 1, action: 'duplicate' })
+    const preview = (frame) => decode(Buffer.from(call(engine, 'render.preview', { assetId, frame }).data, 'base64'))
+    assert.notDeepEqual(preview(0), preview(1))
+    assert.deepEqual(preview(1), preview(2))
+    const files = unzipSync(Buffer.from(call(engine, 'export.asset', { assetId, format: 'parts' }).data, 'base64'))
+    const atlas = decode(Buffer.from(files['parts.png']))
+    const { frames, size, rects } = JSON.parse(Buffer.from(files['parts.json']))
+    assert.deepEqual(frames.map(({ parts }) => parts[0].cel), [0, 1, 1])
+    frames.forEach(({ parts }, frame) => {
+      const reconstructed = bitmap(...size)
+      for (const part of parts)
+        blit(reconstructed, region(atlas, ...rects[part.cel]), part.x, part.y, part.opacity)
+      assert.deepEqual(reconstructed, preview(frame), 'frame ' + frame + ' must reconstruct exact pixels')
+    })
   } finally { engine.store.db.close() }
 })

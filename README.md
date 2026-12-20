@@ -54,7 +54,7 @@ These are actual Spriteforge animation frames. GIFs loop for inspection; one-sho
 
 ### Export for a game or automate with MCP
 
-- **Directional PNG + JSON** stores the source frame, direction, timing, loop and events for each clip. **Parts atlas** keeps resolved visual parts separate and includes an offline preview.
+- **Directional PNG + JSON** stores the source frame, direction, timing, loop and events for each clip. Import the sheet PNG and use **Restore sprite sheet JSON**, or call `character.import_direction_set` on the exported ZIP. Restored views keep playback and metadata but are flattened; save a **.spriteforge** project to retain the source rig and layers. **Parts atlas** keeps resolved visual parts separate and includes an offline preview.
 - **Godot 4** has a SpriteFrames loader; **Phaser** and **Unity** have atlas-based profiles. Godot playback was tested; the Unity export was checked as a package, **not run in Unity Editor**.
 - **MCP** works on the same projects as the editor. Start with `character.preview_direction_set`, create with `character.create_direction_set` using the returned version, and deliver with `character.export_direction_set`. Use `system.search` / `system.invoke` in compact mode. Preview before making changes.
 - **Project → Backup & recovery** saves a full workspace backup; recover a project as a separate copy without overwriting work. See [backup and recovery](docs/WORKSPACE-RECOVERY.md).
@@ -65,7 +65,7 @@ These are actual Spriteforge animation frames. GIFs loop for inspection; one-sho
 
 Build a 32×32 map from painted or imported tiles. For connected terrain, generate or assign the transitions, check compatible seams, then paint on the map. In **Scene Editor**, place props, edit collision footprints, and choose a library character or a test avatar.
 
-The market above exports a native Godot TileMapLayer and an offline Phaser project. The quay, pier, water boundaries and props remain separate from the player. [Tileset Creator](docs/TILESET-CREATOR.md) · [Scene Editor](docs/SCENE-EDITOR.md)
+The market above exports a native Godot TileMapLayer and an offline Phaser project. The quay, pier, water boundaries and props remain separate from the player. A linked character plays four cardinal views; with a non-looping Dig clip in each view, **E** plays the action and emits its authored events. [Tileset Creator](docs/TILESET-CREATOR.md) · [Scene Editor](docs/SCENE-EDITOR.md)
 
 ## Quick start
 

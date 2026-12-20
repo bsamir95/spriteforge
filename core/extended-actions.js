@@ -95,11 +95,14 @@ export function appendExtendedActions(asset, scale, direction, limbs, axial = fa
     asset.clips.push({ tag, direction, loop })
     asset.frames.push(...poses)
   }
-  const foot = [[21, 27], [18, 27], [15, 27], [13, 25], [12, 24], [15, 22], [18, 23], [21, 24]]
+  const foot = [[20, 27], [18, 27], [15, 27], [13, 25], [12, 24], [15, 22], [18, 23], [21, 24]]
   const lift = [0, 0, 0, 2, 3, 5, 4, 2]
   const drive = [-3, -2, 0, 2, 3, 2, 0, -2]
   append('sprint', true, foot.map((nearFoot, i) => {
-    const j = (i + 4) % 8, y = [0.45, .85, .38, -.65, -1, -.8, -.65, -.4][i]
+    const j = (i + 4) % 8
+    // The far foot starts its side-view plant at sample four. Lower the hips
+    // at first contact so the branching stride lands without exceeding reach.
+    const y = [0.45, .85, .38, -.65, axial ? -1 : .20, -.8, -.65, -.4][i]
     const pose = hide(make('sprint', [54, 48, 48, 48, 54, 48, 48, 48][i], {
       'near-foot': axial ? [near.hip, 27 - lift[i]] : nearFoot,
       'far-foot': axial ? [far.hip, 27 - lift[j]] : foot[j],

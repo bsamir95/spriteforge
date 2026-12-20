@@ -51,9 +51,9 @@ function orchardAxial({ part, stamp }, back, longHair) {
     part('Braid end')
   }
   stamp('Coat back', 8, 19, ['.dddddddddddddd.', 'dTTTTTTTTTTTTTCd', 'dTTTTTTTTTTTTTCd', 'dCTTTTTTTTTTTCd'])
-  // At 1x a long back hem hides the planted boot in several running poses.
+  // A short rear hem leaves the foreshortened planted boot readable at 1x.
   stamp('Coat hem', 8, 23, back
-    ? ['dTTTTTTTTTTTTTCd', '.dCCCCCCCCCCCCd.', '..dddddddddddd..']
+    ? ['dTTTTTTTTTTTTTCd', '.dddddddddddddd.']
     : ['dTTTTTTTTTTTTTCd', 'dTTTTTTTTTTTTTCd', 'dTTTTTTTTTTTTTCd', '.dCCCCCCCCCCCCd.', '..dddddddddddd..'])
 }
 
@@ -126,15 +126,19 @@ export function buildAxialSkeleton(project, store, options, art, draw, canUprigh
   }
   const skeleton = asset.skeleton = { bones, chains,
     bindings: asset.layers.map(({ id: layerId, name }) => ({ layerId, ...bindings.get(name) })) }
-  const lift = [0, 0, 0, 0, 1, 2, 3, 1]
+  // Eight 95 ms samples move 8 logical pixels per cycle. Counter that
+  // travel by one pixel per stance sample, then clear the floor in recovery.
+  // Front and rear use opposite travel signs, not just a different costume.
+  const walkFeetY = back
+    ? [24, 25, 26, 27, 28, 26, 24, 23]
+    : [28, 27, 26, 25, 24, 22, 23, 25]
   const armSwing = [0.6, 0, -0.6, -0.75, -0.6, 0, 0.6, 0.75]
   function pose(tag, index, body, duration) {
     const targets = {}
     for (const { side, hip, shoulder } of limbs) {
       const id = side.toLowerCase(), phase = (index + (side === 'Far' ? 4 : 0)) % 8
-      const height = tag === 'walk' ? lift[phase] : 0
       const swing = tag === 'walk' ? armSwing[phase] * (back ? -1 : 1) : 0
-      targets[id + '-foot'] = [hip, 27 - height]
+      targets[id + '-foot'] = [hip, tag === 'walk' ? walkFeetY[phase] : 27]
       targets[id + '-hand'] = [shoulder + (shoulder < 16 ? -1 : 0.5), 24.8 + body + swing]
     }
     const frame = humanoidFrame(skeleton, scale, tag, duration, targets, body, 0, 0, 0, true)

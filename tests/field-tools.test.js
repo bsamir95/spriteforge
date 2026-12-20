@@ -27,6 +27,17 @@ test('field tools have readable four-direction poses, planted feet and aligned e
     for (const [direction, assetId] of Object.entries(master.directionSet.members)) {
       const a = p.assets[assetId]
       const prop = a.layers.find(({ name }) => name === 'Hand prop').id
+      const sword = a.layers.find(({ name }) => name === 'Sword').id
+      const attack = a.frames.findIndex(({ tag }) => tag === 'attack')
+      const render = (frame) => run('render.preview', { assetId, frame }).data
+      const probe = a.frames.flatMap(({ tag }, index) => actions.some(([tool]) => tag === tool) ? [index] : [])
+      const before = new Map([...probe, attack].map((index) => [index, render(index)]))
+      run('layer.update', { assetId, layerId: sword, patch: { visible: false } })
+      for (const index of probe) {
+        assert.equal(render(index), before.get(index), direction + ' ' + a.frames[index].tag + ' leaked its sword at frame ' + index)
+      }
+      assert.notEqual(render(attack), before.get(attack), direction + ' attack must retain its sword')
+      run('layer.update', { assetId, layerId: sword, patch: { visible: true } })
       const lineLayer = a.layers.find(({ name }) => name === 'Fishing line').id
       for (const [tag, name, count, events] of actions) {
         const layer = a.layers.find((layer) => layer.name === name)
@@ -47,6 +58,7 @@ test('field tools have readable four-direction poses, planted feet and aligned e
             assert.ok(aligned(joints.get('far-hand'), grip))
           }
           assert.equal(frame.overrides[prop].opacity, 0)
+          assert.equal(frame.overrides[sword].opacity, 0)
           const tool = engine.store.render(a, index, layer.id)
           const box = bounds(tool)
           assert.ok(box && box.x > 0 && box.y > 0 && box.x + box.w < a.width && box.y + box.h < a.height,

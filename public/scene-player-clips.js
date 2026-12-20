@@ -21,3 +21,37 @@ export function scenePlayerClips(asset) {
   }
   return result
 }
+
+const cardinalViews = ['down', 'left', 'right', 'up']
+
+// One selected member can drive the whole linked actor. An incomplete set
+// remains usable as a single view instead of breaking existing saved scenes.
+export function scenePlayerViews(selected, getAsset) {
+  const set = selected?.directionSet
+  if (!set || !cardinalViews.some(direction => set.members?.[direction] === selected.id)) return null
+  const views = {}
+  for (const direction of cardinalViews) {
+    const memberId = set.members[direction]
+    const member = typeof memberId === 'string' ? getAsset(memberId) : null
+    const order = scenePlayerClips(member)
+    if (!order || member.directionSet?.id !== set.id ||
+        !cardinalViews.every(name => member.directionSet.members?.[name] === set.members[name]) ||
+        member.width !== selected.width || member.height !== selected.height) return null
+    const dig = member.clips?.find(clip => clip.tag === 'dig' && clip.loop === false)
+    if (dig) {
+      const tagged = member.frames.flatMap((f,index)=>f.tag === dig.tag ? [index] : [])
+      const frames = dig.order ?? tagged
+      if (tagged.length > 0 && tagged.length <= 32 && frames.length === tagged.length &&
+          new Set(frames).size === frames.length && frames.every(index =>
+            tagged.includes(index) && Number.isInteger(member.frames[index].duration) &&
+            member.frames[index].duration >= 10 && member.frames[index].duration <= 60000)) order.dig = frames
+    }
+    views[direction] = {asset:member, orders:order}
+  }
+  if (new Set(Object.values(views).map(({asset})=>asset.id)).size !== cardinalViews.length) return null
+  // Keep the control predictable: digging is either available in every
+  // direction or absent, never a direction-specific surprise.
+  if (Object.values(views).some(({orders})=>!orders.dig))
+    for (const {orders} of Object.values(views)) delete orders.dig
+  return views
+}

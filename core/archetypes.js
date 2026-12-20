@@ -43,13 +43,13 @@ const shoulderPads = {
 
 export function applyArchetype(asset, store, style, options) {
   const { archetype, facing, scarf, skin } = options
-  if (!['warrior', 'temple-knight', 'orc'].includes(archetype)) return asset
+  if (options.motion !== 'modular-study' || !asset.skeleton) return asset
   const face = facing === 'up' || facing === 'down' ? facing : 'side', mirror = facing === 'left'
   const { width, height } = asset
   const rest = solveSkeleton(asset.skeleton, {})
   const colors = {
     d: outline, h: '#bac9df', m: archetype === 'temple-knight' ? '#8498b5' : '#786748', s: archetype === 'orc' ? skin : '#52627f', g: '#dbbb62',
-    c: '#394274', b: scarf, l: '#7889c9', o: '#584331', t: '#ac8c57',
+    a: skin, k: '#b27d62', n: '#544135', i: '#78584b', c: '#394274', b: scarf, l: '#7889c9', o: '#584331', t: '#ac8c57',
   }
   const match = style.locked ? nearest(style.palette) : (value) => value
   const inks = Object.fromEntries(Object.entries(colors).map(([key, hex]) => [key, match(color(hex))]))
@@ -68,6 +68,23 @@ export function applyArchetype(asset, store, style, options) {
     asset.layers.splice(Math.max(0, index), 0, l)
     asset.skeleton.bindings.push({ layerId: l.id, boneId, pivot: [joint.x, joint.y] })
   }
+  // A complete scalp and nape underneath removable headgear, not a fill
+  // baked into the hood. The back view deliberately has no facial marks.
+  const heads = {
+    up: [10, 5, ['...dddddd...', '..diiinnnd..', '.diiinnnnnd.', 'diiinnnnnnnd', 'diinnnnnnnnd',
+      'dinnnnnnnnnd', 'dnnnnnnnnnnd', 'dnnnnnnnnnnd', '.dnnnnnnnnd.', '..daaaaad...', '...daaad...', '....dad.....']],
+    down: [10, 5, ['...dddddd...', '..diiinnnd..', '.diiinnnnnd.', 'diiinnnnnnnd', 'diiinnnnnnnd',
+      '.daaaaaaaad.', '.daaaaaaaad.', '.daaaaaaaad.', '..daaaaaad..', '...daaaad...', '....daaad...', '....dad.....']],
+    side: [12, 6, ['...dddddd...', '..diiinnnd..', '.diiinnnnnd.', 'diiinnnnnnnd', 'dinnnnnnnnnd',
+      'dnnnaaaaaaad', '.dnaaaaaaaad', '.dnaaaaaaaad', '..daaaaaaad.', '...daaaaad..', '....dad.....']],
+  }
+  add('Head base', heads[face], 'head',
+    Math.min(...['Hood', 'Feather', 'Face', 'Hair'].map(at).filter((index) => index >= 0)))
+  if (archetype !== 'temple-knight') {
+    add('Temple helmet', [0, 0, []], 'head', at('Eyes') + 1)
+    asset.layers[at('Temple helmet')].visible = false
+  }
+  if (!['warrior', 'temple-knight', 'orc'].includes(archetype)) return asset
   for (const layer of asset.layers) if (['Scarf', 'Scarf tail'].includes(layer.name)) layer.visible = false
   if (archetype === 'temple-knight') {
     for (const l of asset.layers) if (['Hood','Feather'].includes(l.name)) l.visible = false
@@ -81,8 +98,10 @@ export function applyArchetype(asset, store, style, options) {
       for (const l of asset.layers) if (['Hood','Feather'].includes(l.name)) l.visible = false
       const hair = face === 'side'
         ? [9,5,['...dddddd.....','..dddddddd....','.ddddddddddd..','.dddddddddddd.','dddddddddddod.','dddd.......dd.']]
+        : face === 'up' ? [10,5,['...dddddd...','..diiinnnd..','.diiinnnnnd.','diiinnnnnnnd','diinnnnnnnnd','dinnnnnnnnnd','dnnnnnnnnnnd','.dnnnnnnnnd.','..dnnnnnd...','...ddddd....']]
         : [9,5,['....ddddddd...','..dddddddddd..','.dddddddddddd.','dddddddddddddd','dddddddddddddd','ddd.......dddd']]
-      add('Orc hairline', hair, 'head', at('Face'))
+      add('Orc hairline', hair, 'head', face === 'up' ? at('Eyes') + 1 : at('Face'))
+      if (face === 'up' && at('Hair') >= 0) asset.layers[at('Hair')].visible = false
       if (facing !== 'up') add('Orc tusks', facing === 'down'
         ? [12,13,['s.....s','h..s..h','shssshs']]
         : [18,13,['s...s','h.s.h','shshs']], 'head', at('Eyes') + 1)

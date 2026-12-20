@@ -145,6 +145,15 @@ static func load_pack(directory: String) -> SpriteFrames:
             frames.add_frame(tag, texture, float(entry.ms) / 100.0)
     return frames
 `
+// The length prefix separates asset IDs with underscores. An underscore in a
+// tag always introduces a fixed-width UTF-16 escape, so even tags with equal
+// old sanitized names remain distinct without looking at other package members.
+function engineClipName(assetId, rawTag) {
+  const tag = (rawTag ?? '').replace(/[^a-zA-Z0-9-]/g, char =>
+    '_' + char.charCodeAt(0).toString(16).padStart(4, '0'))
+  return 'clip_' + assetId.length + '_' + assetId + '_' + tag
+}
+
 register(
   'export.engine',
   'Create a Phaser, Godot 4 or Unity runtime bundle with clip direction, loop settings and ordered frames with event, duration and gameplay metadata.',
@@ -184,7 +193,8 @@ register(
       if (!groups.has(group)) {
         const settings = clipSettings(findAsset(p, f.id), f.tag)
         groups.set(group, {
-          name: f.id + '_' + groups.size + '_' + tag.replace(/[^a-zA-Z0-9_-]/g, '_'),
+          name: engineClipName(f.id, f.tag),
+          legacyName: f.id + '_' + groups.size + '_' + tag.replace(/[^a-zA-Z0-9_-]/g, '_'),
           tag,
           assetId: f.id,
           direction: settings?.direction ?? 'none',
@@ -219,9 +229,10 @@ register(
         'unity.json': jsonFile(unityManifest(clips, image, o.pixelsPerUnit)),
       } : { [god ? 'spriteforge.gd' : 'spriteforge.js']: Buffer.from(god ? godot : phaser) }),
       'README.txt': Buffer.from(
-        unity ? unityReadme : god
+        (unity ? unityReadme : god
           ? 'Import the directory into Godot 4. Assign preload("res://pack/spriteforge.gd").load_pack("res://pack") to an AnimatedSprite2D sprite_frames property. Adjust the path to match your directory. Use load_animations() for facing direction and frame events, indexed in playback order. Include animations.json in exported builds and use nearest filtering for pixel art.'
-          : 'Import preloadPack and createClips from spriteforge.js. Call preloadPack(this, "art", "pack") in preload() then const keys = createClips(this, "art") in create(). Play keys[0] on a sprite with the art texture. Serve the folder over HTTP.',
+          : 'Import preloadPack and createClips from spriteforge.js. Call preloadPack(this, "art", "pack") in preload() then const keys = createClips(this, "art") in create(). Play keys[0] on a sprite with the art texture. Serve the folder over HTTP.') +
+        '\n\nClip IDs: use animations.json name, stable for the same asset ID and exact tag. To migrate an older integration, re-export the same asset list in the same order and find its old name in legacyName. Update references to name (Phaser prefixes the loader key and a hyphen). legacyName is migration metadata only, not a runtime alias. Existing exported ZIPs still use their original names.',
       ),
     }
     return {

@@ -1,5 +1,5 @@
 import { t, errorText } from './i18n.js'
-import { scenePlayerClips } from './scene-player-clips.js'
+import { scenePlayerClips, scenePlayerViews } from './scene-player-clips.js'
 
 export function openSceneEditor({ dialog, esc, api, change, download, s, project, selected, openTileset }) {
   const projectId = s.projectId
@@ -32,7 +32,7 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
     (!props.length ? '<p class="muted">' + label('No prop sprites yet. Import a static PNG into the Asset Library to place scenery. You can still set the player start and blocked cells.') + '</p>' : '') +
     '<label class="control">' + label('Scene player') + '<select name="stageActor" aria-label="' + label('Scene player') +
     '" aria-describedby="stage-actor-hint"><option value="">' + label('Test avatar') + '</option>' + choices(actors) + '</select></label>' +
-    '<p id="stage-actor-hint" class="muted">' + label('Choose a library sprite with Idle and Walk clips. This uses the selected view, not a four-direction set.') + '</p>' +
+    '<p id="stage-actor-hint" class="muted">' + label('Choose a library sprite with Idle and Walk clips.') + '</p>' +
     '<label class="toggle"><input type="checkbox" name="stageCollision">' + label('Add collision to new props') + '</label>' +
     '<label class="control">' + label('Placed prop') + '<select name="placedProp" aria-label="' + label('Placed prop') + '"></select></label>' +
     '<div class="split"><label class="control">' + label('Scene style') +
@@ -81,6 +81,13 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
     for (const el of form.querySelectorAll('input,select,[data-stage],[data-stage-cell]')) el.disabled = busy
     f.stageMap.disabled = busy || !maps.length
     f.stageActor.disabled = busy || !scene
+    const library = s.p?.assets ?? project.assets
+    const byId = id => library.find(a => a.id === id)
+    const actor = byId(f.stageActor.value)
+    const actorViews = actor ? scenePlayerViews(actor,byId) : null
+    $('#stage-actor-hint').textContent = t(!actor ? 'Choose a library sprite with Idle and Walk clips.'
+      : actorViews?.down.orders.dig ? 'Four directions linked. Press E to Dig in the exported scene.'
+      : actorViews ? 'Four directions linked for Idle and Walk.' : 'This sprite uses a single Idle and Walk view.')
     f.stageProp.disabled = busy || !props.length
     for (const mode of ['place','move','remove']) {
       const item = f.stageMode.querySelector('[value=' + mode + ']')
