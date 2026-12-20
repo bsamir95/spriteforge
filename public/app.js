@@ -3,6 +3,7 @@ import { mirrorPoints, pencilPoints } from './draw-geometry.js'
 import { renderFirstUse } from './guidance.js'
 import { panelAction } from './panels.js'
 import { supportsPixelEffects } from './pixel-effects-panel.js'
+import { supportsNineSlice } from './nine-slice-panel.js'
 import { bindMirrorGuides } from './mirror-guides.js'
 import { t, setLocale, optionLabel, errorText } from './i18n.js'
 import { readPreferences, applyTheme, browserValue, remember } from './preferences.js'
@@ -348,6 +349,7 @@ function inspector() {
       ${B('adjust', 'sun', 'Color adjustments', 'outline', 'Color adjustments')}${B('quality', 'scan-line', 'Quality lab', 'outline', 'Quality lab')}
       ${supportsPixelEffects(a, l)
         ? B('pixelEffects', 'wand-sparkles', 'Pixel effects', 'outline', 'Pixel effects') : ''}
+      ${supportsNineSlice(a) ? B('nineSlice','scan','9-Slice panel','outline','9-Slice panel') : ''}
       ${a.styleFamily
         ? B('styleFamily', 'shapes', 'Style Family', 'soft', 'Style Family')
         : a.layers.some(x=>x.vector?.paths?.length)

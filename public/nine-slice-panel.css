@@ -1,0 +1,13 @@
+.nine-inputs,.nine-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:end; }
+.nine-inputs .control { flex:1 1 95px; }
+.nine-inputs input { width:100%; }
+.nine-compare { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr)); gap:12px; margin:12px 0; }
+.nine-compare figure { margin:0; min-width:0; }
+.nine-compare img { display:block; width:100%; max-width:100%; height:auto; image-rendering:pixelated; background:#272a33; }
+.nine-guide-source { position:relative; width:min(100%,calc(300px * var(--nine-source-ratio,1))); }
+.nine-guide-source img { max-height:none; height:auto; }
+.nine-guide { position:absolute; pointer-events:none; opacity:.95; box-shadow:0 0 1px 1px #242434; background:#ffdd66; }
+.nine-guide-left,.nine-guide-right { top:0; bottom:0; width:1px; }
+.nine-guide-left { left:var(--nine-left); }.nine-guide-right { right:var(--nine-right); }
+.nine-guide-top,.nine-guide-bottom { left:0; right:0; height:1px; }
+.nine-guide-top { top:var(--nine-top); }.nine-guide-bottom { bottom:var(--nine-bottom); }

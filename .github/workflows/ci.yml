@@ -58,6 +58,8 @@ jobs:
       - run: node scripts/check-editor-drawing-browser.js output/playwright/editor-drawing
       - run: node scripts/check-drawing-tools-browser.js
       - run: node scripts/check-editor-qol-browser.js output/playwright/editor-qol
+      - run: node scripts/check-nine-slice-browser.js output/playwright/spriteforge-nine-slice.png
+      - run: node scripts/check-nine-slice-phaser.js output/playwright/nine-slice-engines
       - run: node scripts/check-scene-frame-sfx.js
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()

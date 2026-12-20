@@ -36,6 +36,7 @@ import { openWorkspaceRecovery } from './workspace-recovery-panel.js'
 import { openMeshPanel } from './mesh-panel.js'
 import { openKitEdit } from './kit-edit-panel.js'
 import { openPixelEffects, supportsPixelEffects } from './pixel-effects-panel.js'
+import { openNineSlice, supportsNineSlice } from './nine-slice-panel.js'
 import { openFrameSfx } from './frame-sfx-panel.js'
 import { openClipCleanup } from './clip-cleanup-panel.js'
 import { openTilesetCreator } from './tileset-creator-panel.js'
@@ -1544,6 +1545,7 @@ export async function panelAction(key, v, el) {
         ['vector', 'pen-tool', 'Vector paths'],
         ...(supportsPixelEffects(a, l)
           ? [['pixelEffects', 'wand-sparkles', 'Pixel effects']] : []),
+        ...(supportsNineSlice(a) ? [['nineSlice','scan','9-Slice panel']] : []),
         ['flip', 'flip-horizontal', 'Flip horizontal'],
         ['rotate', 'rotate-cw', 'Rotate layer'],
         ['merge', 'layers', 'Merge down'],
@@ -2418,6 +2420,9 @@ export async function panelAction(key, v, el) {
     case 'pixelEffects':
       if (!supportsPixelEffects(a, l)) return toast('Pixel effects require standalone static, unrigged artwork')
       return openPixelEffects({ asset: a, layer: l, api, change, t, palette: p.style.locked ? p.style.palette : [] })
+    case 'nineSlice':
+      if (supportsNineSlice(a)) return openNineSlice({ asset:a, api, change, dialog, t, download, getVersion:()=>s.version })
+      return
     case 'frameSfx':
       return openFrameSfx({ $, esc, t, dialog, field, num, split, info, api, change, asset, s })
     case 'exportReusablePack': {

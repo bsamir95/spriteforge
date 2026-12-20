@@ -36,6 +36,8 @@ const files = {
   '/onion-skin.js': ['public/onion-skin.js', 'text/javascript'],
   '/clip-cleanup-panel.js': ['public/clip-cleanup-panel.js', 'text/javascript'],
   '/pixel-effects-panel.js': ['public/pixel-effects-panel.js', 'text/javascript'],
+  '/nine-slice-panel.js': ['public/nine-slice-panel.js', 'text/javascript'],
+  '/nine-slice-panel.css': ['public/nine-slice-panel.css', 'text/css'],
   '/frame-sfx-panel.js': ['public/frame-sfx-panel.js', 'text/javascript'],
   '/clips.js': ['core/clips.js', 'text/javascript'],
   '/skeleton.js': ['core/skeleton.js', 'text/javascript'],
