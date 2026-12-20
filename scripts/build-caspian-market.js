@@ -5,6 +5,9 @@ import { unzipSync } from 'fflate'
 import { Engine } from '../core/index.js'
 import { baseTileAtlas } from '../core/base-tile-atlas.js'
 import { blit, bounds, decode, png } from '../core/raster.js'
+import { dayArcade, dayArcadeRecipe } from '../sample/caspian-quay/day-arcade.js'
+
+const arcade=process.argv.includes('--arcade')
 
 const path=resolve(process.argv[2]??'output/caspian-market')
 const e=new Engine(':memory:')
@@ -46,6 +49,10 @@ for(const [slug,name] of Object.entries(names)){
     provenance:'Author-drawn Caspian Fish Market sample; no external art',license:'MIT'})
   ids[slug]=asset.assetId
 }
+if(arcade){
+  ids.arcade=go('style_family.create',dayArcade).assetId
+  go('style_family.recipe_apply',{recipe:dayArcadeRecipe})
+}
 const grid=Array(8).fill('111111111000')
 const {atlas}=baseTileAtlas(await raster('paver-0'),await raster('water'))
 const variants=[]
@@ -83,6 +90,13 @@ const places=[
   ['shade-house',85,223,48,9],['gear',117,231,20,8],['crates',54,232,20,9],
   ['lantern',137,224,6,6],['planter',42,152,36,13],
 ]
+if(arcade){
+  places[14]=['arcade',215,185,46,9]
+  for(const [index,x,y] of [[15,243,191],[16,180,190],[17,198,198],[20,89,225]]){
+    places[index][1]=x
+    places[index][2]=y
+  }
+}
 const [dockSlug,dockX,dockY]=places.find(([slug])=>slug==='dock')
 const dockRaster=await raster(dockSlug)
 for(let y=pierCell[1]*32;y<(pierCell[1]+1)*32;y++)for(let x=pierCell[0]*32;x<(pierCell[0]+1)*32;x++){
@@ -95,7 +109,7 @@ const {assetId:actorId}=go('spritesheet.slice',{assetId:sheet.assetId,width:24,h
 go('asset.update',{assetId:actorId,patch:{name:'Quay dockhand',anchor:[.5,29/32],pivot:[.5,29/32],license:'MIT'}})
 for(let i=0;i<6;i++)go('timeline.frame',{assetId:actorId,action:'update',index:i,tag:i<2?'Idle':'Walk',duration:[470,210,102,105,103,108][i]})
 for(const tag of ['Idle','Walk'])go('timeline.clip',{assetId:actorId,tag,direction:'down',loop:true})
-const scene={mapId,spawn:[5,4],player:{assetId:actorId},blocked,props:places.map(([slug,x,y,width,height])=>({
+const scene={mapId,spawn:arcade?[4,4]:[5,4],player:{assetId:actorId},blocked,props:places.map(([slug,x,y,width,height])=>({
   assetId:ids[slug],x,y,...(width?{collision:{width,height}}:{})
 }))}
 const {data}=go('scene.stage.preview',{scene})
@@ -117,4 +131,46 @@ const portable=go('project.export_file')
 const reopened=run('woodland','project.import_file',{data:portable.data}).id
 assert.equal(run(reopened,'scene.stage.preview',{assetId:stage.assetId}).data,data)
 await writeFile(join(path,'caspian-market.spriteforge'),Buffer.from(portable.data,'base64'))
+if(arcade){
+  const assetId=ids.arcade
+  const recipe=go('style_family.recipe_export',{style:'cartoon'}).recipe
+  assert.deepEqual(recipe,dayArcadeRecipe)
+  const version=e.call('workspace.inspect',{projectId}).version
+  const {items,linkedProps,viewport}=go('scene.stage.compare_styles',{assetId:stage.assetId,focusPropIndex:14})
+  assert.equal(e.call('workspace.inspect',{projectId}).version,version)
+  assert.equal(linkedProps,1)
+  assert.equal(new Set(items.map(item=>item.data)).size,5)
+  const base=decode(Buffer.from(data,'base64'))
+  let changed=0
+  for(const item of items){
+    const im=decode(Buffer.from(item.data,'base64'))
+    assert.deepEqual(viewport,{x:0,y:0,width:base.w,height:base.h})
+    for(let y=0;y<base.h;y++)for(let x=0;x<base.w;x++){
+      const a=(y*base.w+x)*4, b=((y-viewport.y)*im.w+x-viewport.x)*4
+      if(base.data.readUInt32BE(a)===im.data.readUInt32BE(b)) continue
+      assert.notEqual(item.id,'cartoon','Active render and selected atlas look disagree')
+      assert.ok(x>=174&&x<256&&y>=129&&y<185,'A nonlinked pixel changed outside the counter')
+      changed++
+    }
+    await writeFile(join(path,'arcade-'+item.id+'.png'),Buffer.from(item.data,'base64'))
+  }
+  assert.ok(changed>300)
+  const original=go('style_family.preview',{assetId,style:'cartoon'}).data
+  assert.equal(run(reopened,'style_family.preview',{assetId,style:'cartoon'}).data,original)
+  assert.deepEqual(run(reopened,'style_family.recipe_export',{style:'cartoon'}).recipe,recipe)
+  const looks=['flat','cartoon','wash','ink','neon']
+  const reopenLooks=()=>looks.map(style=>run(reopened,'style_family.preview',{assetId,style}).data)
+  const frozen=reopenLooks()
+  run(reopened,'style_family.edit',{assetId,pathId:'canvas-edge',d:'M3 9 L12 1 H74 L80 9 L75 21 H3 Z'})
+  assert.ok(reopenLooks().every((value,i)=>value!==frozen[i]),'Shared contour edit did not reach all five looks')
+  run(reopened,'history.undo')
+  assert.deepEqual(reopenLooks(),frozen)
+  const replay=run('woodland','project.create',{name:'Counter reuse'}).id
+  const fork=run(replay,'style_family.create',dayArcade).assetId
+  assert.notEqual(run(replay,'style_family.preview',{assetId:fork,style:'cartoon'}).data,original)
+  run(replay,'style_family.recipe_apply',{recipe})
+  assert.equal(run(replay,'style_family.preview',{assetId:fork,style:'cartoon'}).data,original)
+  await writeFile(join(path,'sea-glass-recipe.json'),JSON.stringify(recipe,null,2)+'\n')
+  console.log('Sea-glass linked counter: five read-only on-map looks; all other scene pixels fixed; exact reopen and recipe replay.')
+}
 console.log('One market scene: 384×256, zero seam mismatches, '+places.length+' placed sprites, native editable Godot tilemap, exact SpriteForge reopen.')

@@ -31,6 +31,19 @@ try{
   const before=(await (await opened).json()).result
   assert.equal(before.scene.props.length,25)
   assert.ok(before.scene.player?.assetId)
+  if(process.argv.includes('--arcade')){
+    await b('Compare linked styles on map').click()
+    await d.getByRole('heading',{name:'Same map at 1×'}).waitFor()
+    const looks=await d.locator('#stage-style-views img').evaluateAll(async list=>Promise.all(list.map(async img=>{
+      await img.decode()
+      const rect=img.getBoundingClientRect()
+      return {name:img.alt,width:rect.width,height:rect.height,source:img.src}
+    })))
+    assert.deepEqual(looks.map(x=>x.name),['Flat','Cartoon','Color Wash','Ink','Neon'])
+    assert.ok(looks.every(x=>x.width===384&&x.height===256))
+    assert.equal(new Set(looks.map(x=>x.source)).size,5)
+    console.log('Chromium: the authored market counter compares in all five looks without scaling the scene.')
+  }
   assert.doesNotMatch(await d.getByLabel('Scene player',{exact:true}).locator('option:checked').innerText(),/Test avatar/)
   assert.ok(!before.scene.blocked.some(([x,y])=>x===9&&y===3))
   assert.ok(before.scene.blocked.some(([x,y])=>x===10&&y===3))
