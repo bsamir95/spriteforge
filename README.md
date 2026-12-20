@@ -2,7 +2,7 @@
 
 **A local 2D game asset studio.** Draw and animate sprites, build tile maps, and export playable scenes for Godot or Phaser. The editor, CLI, SDK, REST, and MCP share the same engine.
 
-[Quick start](#quick-start) · [Azərbaycanca](docs/README.az.md) · [MIT License](LICENSE)
+[Quick start](#quick-start) · [What works today & roadmap](docs/ROADMAP.md) · [Azərbaycanca](docs/README.az.md) · [MIT License](LICENSE)
 
 ![Caspian Fish Market with the handmade quay bell, playable dock, and layered props](docs/images/native/caspian-market.png)
 
@@ -175,7 +175,12 @@ Local procedural workflows use no paid services or API keys. OpenAI, ComfyUI, an
 
 ## Development and checks
 
+The repository runs locally from source; the private package metadata currently reads **0.3.1**. See the [support matrix and next milestones](docs/ROADMAP.md) for the distinction between implemented features, tested routes, and deferred work.
+
+
 Run `npm test` for engine, renderer and transport tests. GitHub Actions is configured for Windows, macOS and Linux with Node.js 24, plus a Chromium editor check on Linux. See [Contributing](CONTRIBUTING.md) for browser tests and packaging, the [roadmap](docs/ROADMAP.md) for outstanding features and the [research notes](docs/RESEARCH.md) for design references.
+
+Verification baseline (2026-12-20): **153 automated tests passed**, with the optional tileset route parity check enabled. A fresh Harbor Court export passed in Chromium with Phaser 4 and in Godot 4.8, including extending the road with the native terrain brush. The Windows teardown change and the Tiled editor workflow still need a fresh platform run. The first-use human trial is not complete.
 
 ## License
 

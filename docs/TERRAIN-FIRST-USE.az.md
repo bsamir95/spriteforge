@@ -8,7 +8,7 @@ Bu sınaq artıq yoxlanmış renderer və ixracı təkrar qiymətləndirmək ü�
 
 İlişsən, hansı ekranda olduğunun və nə axtardığının qeydini et. Səhv xəbərdarlığını olduğu kimi yazmaq və ya ekran görüntüsü saxlamaq kifayətdir. Təsadüfən ilişdiyin yeri bərpa etmək üçün eyni işi sıfırdan başlamağa məcbur deyilsən.
 
-**Fayllar:** `quay-terracotta.png` (yol), `quay-gravel.png` (zəmin), `quay-tree.png` (dekor). Üçüncü fayl plitə deyil.
+**Fayllar (müşahidəçi hazırlayır):** `quay-terracotta.png` (yol), `quay-gravel.png` (zəmin), `quay-tree.png` (dekor). Üçüncü fayl plitə deyil. Bu üç faylı hazır nümunədən çıxarmaq üçün layihə qovluğunda `node scripts/fixtures/editable-terrain-scene/check-mcp.js output/first-use` işlət. İştirakçıya yalnız üç PNG-ni ver; hazır xəritə, mühərrik ZIP-i və proqram addımlarını əvvəlcədən göstərmə. PNG-ləri verməzdən əvvəl Godot-da boş sınaq layihəsinin açıldığını yoxla.
 
 ## Müşahidəçi üçün
 
