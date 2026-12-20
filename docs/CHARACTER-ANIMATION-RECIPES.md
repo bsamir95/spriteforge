@@ -110,3 +110,38 @@ Use `quality.audit_animation` on a draft before applying corrections. With compa
   ranges and world velocity. For isolated exact translations among identical poses, use `jitter`.
 - These checks are read-only: they do not recolor, move, or approve assets. The PNG contact sheet
   still needs a visual review.
+
+## Preview and save a palette/equipment matrix
+
+Choose a linked four-view skeletal character. Give `character.preview_variants` one to three
+named palettes and one or two named equipment presets. Each palette maps RGB values on named raster
+layers, including painted cels. Equipment presets show or hide named layers already authored in the
+master; they do not invent geometry or import gear artwork.
+
+```json
+{
+  "assetId": "orc-front",
+  "name": "Ridge Orc",
+  "tag": "walk",
+  "position": 2,
+  "palettes": [
+    { "name": "Tide", "layers": ["Tunic"], "mapping": [{"from":"#846240","to":"#40748c"}] },
+    { "name": "Ember", "layers": ["Tunic"], "mapping": [{"from":"#846240","to":"#ae4c40"}] }
+  ],
+  "equipment": [
+    { "name": "Scout", "layers": [{"name":"Orc pauldrons","visible":false},{"name":"Backpack","visible":true}] },
+    { "name": "Guard", "layers": [{"name":"Orc pauldrons","visible":true},{"name":"Backpack","visible":false}] }
+  ]
+}
+```
+
+Rows are variants in palette-then-equipment order. Columns are front, left, right and back at the
+original pixel size. The preview checks all frames of the selected clip for unwanted colors, blank or
+edge-touching art, and duplicate appearances per direction. It also checks that the copy retains the
+master's timeline, rig, and clip gameplay metadata. The master is never modified.
+
+Pass the same recipe, `reviewToken`, and `expectedVersion` (the preview's top-level response version)
+to `character.create_variants`. For compact MCP, call `system.invoke` with that tool name, the recipe
+and token in `args`, and `expectedVersion` beside `args`. If the project changed, preview again. All
+copies are saved in one revision or none are saved; one Undo removes exactly those copies. The
+technical checks do not approve the art or certify unreviewed clips.

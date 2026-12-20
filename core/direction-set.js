@@ -52,6 +52,7 @@ function members(project, assetId) {
   })
   return { assets, directions }
 }
+export { members as directionSetMembers }
 
 function groupResult(assets) {
   return { ...result(assets[0]), assets: assets.map(describe), directionSet: assets[0].directionSet }
