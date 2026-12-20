@@ -1,7 +1,7 @@
 import { clipOrder, clipSettings } from './clips.js'
 import { framePlacements } from './layer-placement.js'
 import { bitmap, blit, bounds, check, png, resize } from './raster.js'
-import { asset, frameIndex, id, int, label, register, unit, z } from './registry.js'
+import { asset, frameIndex, id, int, label, point, register, rgb, unit, z } from './registry.js'
 import { skeletonToWorld, solveSkeleton } from './skeleton.js'
 import { findAsset } from './store.js'
 
@@ -21,6 +21,40 @@ const grip = z.strictObject({
 const binding = z.strictObject({ assetId: id.optional(), layerName: label, boneId: id })
 const boundary = z.strictObject({ from: sampleRef, to: sampleRef, maxChanged: unit.default(0) })
 const orderCheck = z.strictObject({ frame: sampleRef, behindId: id, aboveId: id })
+const paletteCheck = z.strictObject({
+  source: z.discriminatedUnion('kind', [
+    z.strictObject({ kind: z.literal('colors'), colors: z.array(rgb).min(1).max(256) }),
+    z.strictObject({ kind: z.literal('master'), assetId: id, frames: z.array(frameIndex).min(1).max(16) }),
+  ]),
+  extraColors: z.array(rgb).max(64).default([]),
+})
+const anchorCheck = z.strictObject({
+  frame: sampleRef,
+  reference: z.strictObject({ assetId: id, index: frameIndex }),
+  expectedOffset: point.default([0, 0]),
+})
+
+const colorNumber = (color) => parseInt(color.slice(1), 16)
+const colorHex = (color) => '#' + color.toString(16).padStart(6, '0')
+const readColor = (data, i) => (data[i] << 16) | (data[i + 1] << 8) | data[i + 2]
+
+function measurePalette(image, allowed) {
+  let pixelsOutside = 0, omittedPixels = 0
+  const colors = new Map()
+  for (let i = 0; i < image.data.length; i += 4) {
+    if (!image.data[i + 3]) continue
+    const color = readColor(image.data, i)
+    if (allowed.has(color)) continue
+    pixelsOutside++
+    const entry = colors.get(color)
+    if (entry) entry.pixels++
+    else if (colors.size < 8) {
+      const pixel = i / 4
+      colors.set(color, { color: colorHex(color), pixels: 1, firstPixel: [pixel % image.w, Math.floor(pixel / image.w)] })
+    } else omittedPixels++
+  }
+  return { pixelsOutside, colors: [...colors.values()], omittedPixels }
+}
 
 // Compare visible RGBA, ignoring RGB hidden under the alpha channel.
 function changedFraction(a, b) {
@@ -159,6 +193,51 @@ function audit({ p, store }, o) {
     check(f, 'Choose an audited asset, tag, and zero-based clip position')
     return { a: view.asset, f }
   }
+  const palette = o.palette ? {
+    source: o.palette.source, allowedColors: 0, framesChecked: 0, framesOutside: 0,
+    pixelsOutside: 0, examples: [],
+  } : null
+  const allowed = new Set()
+  if (palette) {
+    const source = o.palette.source
+    if (source.kind === 'colors') source.colors.forEach((color) => allowed.add(colorNumber(color)))
+    else {
+      const master = findAsset(p, source.assetId)
+      for (const index of new Set(source.frames)) {
+        check(master.frames[index], 'Choose an existing palette master frame')
+        const { data } = getImage(master, index)
+        for (let i = 0; i < data.length; i += 4) {
+          if (!data[i + 3]) continue
+          allowed.add(readColor(data, i))
+          check(allowed.size <= 256, 'The palette master exceeds 256 visible colors')
+        }
+      }
+      check(allowed.size > 0, 'Palette master frames contain no visible pixels')
+    }
+    o.palette.extraColors.forEach((color) => allowed.add(colorNumber(color)))
+    check(allowed.size <= 256, 'The palette limit is 256 unique colors including extra colors')
+    palette.allowedColors = allowed.size
+  }
+  const anchors = o.anchors.map(({ frame, reference, expectedOffset }) => {
+    const { a, f } = resolve(frame)
+    const master = findAsset(p, reference.assetId)
+    check(master.frames[reference.index], 'Choose an existing anchor reference frame')
+    const first = getImage(master, reference.index), next = getImage(a, f.index)
+    const b1 = bounds(first), b2 = bounds(next)
+    const reason = first.w !== next.w || first.h !== next.h ? 'different-canvas'
+      : !b1 || !b2 ? 'empty-frame'
+      : touchedSides(b1, first).length || touchedSides(b2, next).length ? 'canvas-edge-contact'
+      : !sameCrop(first, b1, next, b2) ? 'different-visible-pixels' : null
+    if (reason) {
+      issues.push({ ...f, code: 'anchor-not-comparable', severity: 'warning', reason })
+      return { ...f, reference, expectedOffset, status: 'Not Comparable', reason }
+    }
+    const offset = [b2.x - b1.x, b2.y - b1.y]
+    const drift = offset.map((value, index) => value - expectedOffset[index])
+    const measurement = { ...f, reference, expectedOffset, offset, drift, status: drift.some(Boolean) ? 'Offset' : 'Matched' }
+    if (drift.some(Boolean)) issues.push({ ...measurement, code: 'anchor-offset', severity: 'warning' })
+    return measurement
+  })
   const contacts = []
   for (const s of o.contacts) {
     check(s.start < s.end, 'A contact needs at least two clip positions')
@@ -228,6 +307,7 @@ function audit({ p, store }, o) {
       issues.push({ ...f, behindId: s.behindId, aboveId: s.aboveId, code: 'draw-order-mismatch', severity: 'warning' })
   }
   const coverage = [], candidates = []
+  const paletteFrames = new Map()
   for (const view of views) for (const [tag, samples] of view.clips) {
     const a = view.asset
     const loop = clipSettings(a, tag)?.loop ?? true
@@ -240,18 +320,37 @@ function audit({ p, store }, o) {
       if (!b) issues.push({ ...f, code: 'empty-frame', severity: 'warning' })
       // A frame may intentionally hit the edge. The clipped canvas cannot prove what lies outside it.
       else if (sides.length) issues.push({ ...f, sides, code: 'canvas-edge-contact', severity: 'warning' })
+      if (palette) {
+        palette.framesChecked++
+        const key = a.id + '/' + f.index
+        if (!paletteFrames.has(key)) paletteFrames.set(key, measurePalette(image, allowed))
+        const entry = paletteFrames.get(key)
+        if (entry.pixelsOutside) {
+          palette.framesOutside++
+          palette.pixelsOutside += entry.pixelsOutside
+          if (palette.examples.length < 24) palette.examples.push({ ...f, ...entry })
+        }
+      }
       if (o.jitter) inspected.push({ sample: f, image, b, sides })
     }
     if (o.jitter) candidates.push(...jitterCandidates(inspected, loop, o.jitter.maxShift))
   }
+  if (palette?.framesOutside) issues.push({
+    code: 'palette-outside', severity: 'error', framesOutside: palette.framesOutside,
+    pixelsOutside: palette.pixelsOutside, firstFrame: palette.examples[0],
+  })
   const status = issues.some((i) => i.severity === 'error') ? 'Failed' : issues.length ? 'Warning' : 'Passed'
   const validation = {
     status, visual: 'Human Review Required', issues, coverage, contacts, grips, boundaries, jitter: o.jitter ? { maxShift: o.jitter.maxShift, candidates } : null,
+    ...(palette ? { palette: { ...palette, omittedFrames: palette.framesOutside - palette.examples.length } } : {}),
+    ...(o.anchors.length ? { anchors } : {}),
     limitations: [
       'Canvas-edge contact is a clipping risk, not proof of lost pixels.',
       'Foot drift is measured at frame starts using authored contact ranges and world velocity.',
       'Boundary and layer ordering checks require explicit expectations; deliberate motion and overlap are not otherwise judged.',
       'Jitter review only finds exact whole-sprite translations that revert on the next playback frame. Intentional bounce or impact may match; partial, redrawn or clipped motion is not assessed.',
+      ...(palette ? ['Palette checks rendered RGB for every visible pixel; counts are per playback position. Examples show up to 24 frames and 8 colors per frame.'] : []),
+      ...(o.anchors.length ? ['Anchor comparisons require the same pose and visible pixels on equal, unclipped canvases. They do not infer the intended motion.'] : []),
     ],
   }
   if (!o.preview) return { validation }
@@ -266,12 +365,13 @@ function audit({ p, store }, o) {
 
 register(
   'quality.audit_animation',
-  'Check render edge contact and opt-in pose boundaries, planted-foot drift, and layer order. An optional jitter review identifies isolated exact pixel translations as candidates, not errors. All positions are zero-based clip playback positions. An optional PNG shows the same positions in each view. Visual approval is separate.',
+  'Check animation frames, with optional strict palette, exact-pose anchor comparison, planted-foot drift and layer checks. Jitter flags candidates only. Positions are zero-based clip playback positions. An optional PNG shows the same positions in each view. Visual approval is separate.',
   {
     ...asset, linkedSet: z.boolean().default(false), tags: z.array(label).min(1).max(32).optional(),
     contacts: z.array(contact).max(32).default([]), grips: z.array(grip).max(32).default([]),
     requiredBindings: z.array(binding).max(64).default([]), boundaries: z.array(boundary).max(32).default([]),
     drawOrder: z.array(orderCheck).max(32).default([]), jitter: z.strictObject({ maxShift: int(1, 8).default(3) }).optional(),
+    palette: paletteCheck.optional(), anchors: z.array(anchorCheck).max(24).default([]),
     preview: z.strictObject({ tag: label, positions: z.array(frameIndex).min(1).max(12), cellSize: int(16, 160).default(64) }).optional(),
   },
   { assetId: 'character', tags: ['walk'], preview: { tag: 'walk', positions: [0, 2, 4] } },

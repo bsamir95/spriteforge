@@ -73,3 +73,40 @@ Choose **New asset → Build your character**. For each of front, left, right an
 To transfer idle and walk onto static layered drawings, choose an optional linked **Rig template** and map each artwork layer to a bound template slot, or match by name. The preview lists unbound layers. It does not automatically split a flat drawing or copy the template’s animated tool cels. Choose **Keep existing animation** to preserve hand-authored frames and their existing rig.
 
 Use **Properties** to switch directions and **Export Center → Four-direction sprite sheet** for PNG+JSON, or **Godot 4 → all four directions**. Use matching clip tags across views. For MCP, call `character.preview_direction_set` and then `character.create_direction_set` with the preview’s `expectedVersion`; `character.export_direction_set` accepts any member of the new set. In compact MCP mode, call the export through `system.invoke`.
+## Check an edited animation against an approved master
+
+Use `quality.audit_animation` on a draft before applying corrections. With compact MCP, call
+`system.invoke` with tool `quality.audit_animation` and the arguments below.
+
+```json
+{
+  "assetId": "candidate-orc-right",
+  "tags": ["walk"],
+  "palette": {
+    "source": { "kind": "master", "assetId": "master-orc-right", "frames": [8, 9, 10, 11] },
+    "extraColors": ["#ceac61"]
+  },
+  "anchors": [
+    {
+      "frame": { "tag": "walk", "position": 2 },
+      "reference": { "assetId": "master-orc-right", "index": 10 },
+      "expectedOffset": [0, 0]
+    }
+  ],
+  "preview": { "tag": "walk", "positions": [1, 2, 3], "cellSize": 64 }
+}
+```
+
+- **Palette:** master frame indices refer to the original asset timeline, not playback order.
+  Choose approved frames that cover the intended materials, or provide
+  `{"kind":"colors","colors":["#231c27","#ceac61"]}`. Add approved equipment colors explicitly.
+  An unapproved visible RGB color fails the check. Evidence gives the clip, direction, zero-based
+  playback position and original frame index, plus the first canvas coordinate and pixel count for
+  each reported color. Transparent pixels are ignored. Counts include all evaluated positions;
+  examples show at most 24 frames and eight colors per frame.
+- **Anchor:** compare the same pose on equally sized canvases. `drift: [2,0]` means two pixels
+  right of the expected offset. A redrawn, clipped, or differently sized pose is **not comparable**,
+  not measured drift. For a planted foot through changing poses, use `contacts` with authored bone
+  ranges and world velocity. For isolated exact translations among identical poses, use `jitter`.
+- These checks are read-only: they do not recolor, move, or approve assets. The PNG contact sheet
+  still needs a visual review.

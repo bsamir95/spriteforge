@@ -1,8 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { Client } from '@modelcontextprotocol/sdk/client/index.js'
+import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import '../core/animation-qa.js'
 import { Engine } from '../core/index.js'
-import { decode, get } from '../core/raster.js'
+import { bitmap, blit, bounds, decode, get, png, set } from '../core/raster.js'
 
 function fixture(t) {
   const engine = new Engine(':memory:')
@@ -148,4 +150,113 @@ test('visual jitter review isolates a shifted pose without flagging clean or int
   assert.equal(review().jitter.candidates[0]?.position, 0)
   shift(2, -5)
   assert.deepEqual(review({ maxShift: 8 }).jitter.candidates, [], 'clipped or edge-touching poses are not compared')
+})
+
+test('Orc walk master catches an off-palette pixel and 2px registration fault without rejecting other poses', (t) => {
+  const { run, engine } = fixture(t)
+  const { assetId: masterId } = run('generator.create_character', {
+    motion: 'modular-study', facing: 'right', archetype: 'orc', actionPack: 'extended', scale: 1,
+  })
+  const master = engine.store.load('woodland').p.assets[masterId]
+  const indices = master.frames.flatMap(({ tag }, index) => tag === 'walk' ? [index] : [])
+  assert.equal(indices.length, 8)
+  const originals = indices.map((index) => engine.store.render(master, index))
+  const source = { kind: 'master', assetId: masterId, frames: indices }
+  const makeCandidate = (name, corrupt) => {
+    const { width, height } = master
+    const sheet = bitmap(width * originals.length, height)
+    let badPixel
+    for (const [i, frame] of originals.entries()) {
+      const x = i * width
+      const b = bounds(frame)
+      assert.ok(b.x > 0 && b.x + b.w + 2 < width)
+      blit(sheet, frame, x + (corrupt && i === 4 ? 2 : 0), 0)
+      if (corrupt && i === 2) {
+        const pixel = frame.data.findIndex((byte, j) => j % 4 === 3 && byte === 255) >> 2
+        badPixel = [pixel % width, Math.floor(pixel / width)]
+        set(sheet, x + badPixel[0], badPixel[1], [250, 0, 249, 255])
+        // RGB on an alpha-zero pixel is not rendered and cannot fail the check.
+        set(sheet, x, 0, [13, 251, 253, 0])
+      }
+    }
+    const { assetId } = run('image.import', { name, png: png(sheet).toString('base64') })
+    const result = run('spritesheet.slice', { assetId, width, height })
+    run('timeline.clip', { assetId: result.assetId, tag: 'Loop', direction: 'right', loop: true })
+    return { assetId: result.assetId, badPixel }
+  }
+  const clean = makeCandidate('Accepted walk', false)
+  const changed = makeCandidate('AI candidate walk', true)
+  const compare = (assetId, extraColors = []) => run('quality.audit_animation', {
+    assetId, tags: ['Loop'], palette: { source, extraColors }, jitter: {},
+    anchors: indices.map((index, position) => ({
+      frame: { tag: 'Loop', position }, reference: { assetId: masterId, index },
+    })),
+  }).validation
+  const version = engine.store.row('woodland').version
+  const before = compare(clean.assetId)
+  assert.equal(before.status, 'Passed')
+  assert.equal(before.palette.framesChecked, 8)
+  assert.equal(before.palette.pixelsOutside, 0)
+  assert.equal(before.anchors.filter(({ status }) => status === 'Matched').length, 8)
+  assert.deepEqual(before.jitter.candidates, [])
+  const after = compare(changed.assetId)
+  assert.equal(after.status, 'Failed')
+  assert.deepEqual(after.palette.examples.map(({ position, colors }) => [position, colors]),
+    [[2, [{ color: '#fa00f9', pixels: 1, firstPixel: changed.badPixel }]]])
+  assert.equal(after.palette.framesOutside, 1)
+  assert.equal(after.palette.pixelsOutside, 1)
+  assert.deepEqual(after.anchors.filter(({ status }) => status === 'Offset').map(({ position, offset, drift }) =>
+    [position, offset, drift]), [[4, [2, 0], [2, 0]]])
+  assert.equal(after.anchors[2].status, 'Not Comparable')
+  assert.equal(after.anchors[2].reason, 'different-visible-pixels')
+  const excepted = compare(changed.assetId, ['#FA00F9'])
+  assert.equal(excepted.palette.pixelsOutside, 0)
+  assert.equal(excepted.status, 'Warning')
+  const knownMove = run('quality.audit_animation', { assetId: changed.assetId,
+    anchors: [{ frame: { tag: 'Loop', position: 4 }, reference: { assetId: masterId, index: indices[4] }, expectedOffset: [2, 0] }],
+  }).validation
+  assert.equal(knownMove.anchors[0].status, 'Matched')
+  assert.equal(knownMove.status, 'Passed')
+  assert.equal(engine.store.row('woodland').version, version)
+  assert.equal(engine.call('quality.audit_animation', { assetId: changed.assetId,
+    palette: { source: { kind: 'master', assetId: masterId, frames: [239] } } }).ok, false)
+})
+
+test('compact lean MCP preserves palette and anchor evidence with a native contact sheet', async () => {
+  const client = new Client({ name: 'character-qa-smoke', version: '1' })
+  await client.connect(new StdioClientTransport({ command: process.execPath, args: ['mcp.js', '--compact', '--lean'],
+    env: { PATH: process.env.PATH, SPRITEFORGE_DB: ':memory:' } }))
+  try {
+    const invoke = async (tool, args) => {
+      const reply = await client.callTool({ name: 'system.invoke', arguments: { tool, args } })
+      assert.equal(reply.structuredContent.ok, true)
+      return reply
+    }
+    const { structuredContent: { result: { assetId } } } = await invoke('asset.create',
+      { name: 'QA fixture', width: 16, height: 16 })
+    const { structuredContent: { result: { asset } } } = await client.callTool({ name: 'asset.inspect', arguments: { assetId } })
+    const layerId = asset.layers[0].id
+    await invoke('draw.set_pixel', { assetId, x: 5, y: 5, color: '#222222' })
+    await invoke('timeline.frame', { assetId, action: 'duplicate', index: 0 })
+    await invoke('timeline.frame', { assetId, action: 'duplicate', index: 1 })
+    await invoke('timeline.clip', { assetId, tag: 'Idle', loop: true, direction: 'right' })
+    await invoke('timeline.keyframe', { assetId, index: 1, layerId, x: 2 })
+    await invoke('draw.set_pixel', { assetId, frame: 2, x: 5, y: 5, color: '#fa00f9' })
+    const reply = await invoke('quality.audit_animation', {
+      assetId, palette: { source: { kind: 'colors', colors: ['#222222'] } },
+      anchors: [{ frame: { tag: 'Idle', position: 1 }, reference: { assetId, index: 0 } }],
+      preview: { tag: 'Idle', positions: [0, 1, 2], cellSize: 16 },
+    })
+    const { validation } = reply.structuredContent.result
+    assert.equal(validation.status, 'Failed')
+    assert.equal(validation.palette.examples[0].direction, 'right')
+    assert.deepEqual(validation.anchors[0].drift, [2, 0])
+    const summary = JSON.parse(reply.content.find(({ type }) => type === 'text').text).result.validation
+    assert.deepEqual(summary.palette.firstFrame.firstColor, { color: '#fa00f9', pixels: 1, firstPixel: [5, 5] })
+    assert.deepEqual(summary.anchors.first.drift, [2, 0])
+    assert.equal(reply.content.filter(({ type }) => type === 'image').length, 1)
+    const image = decode(Buffer.from(reply.content.find(({ type }) => type === 'image').data, 'base64'))
+    assert.deepEqual([image.w, image.h], [48, 16])
+    assert.deepEqual(get(image, 32 + 5, 5), [250, 0, 249, 255])
+  } finally { await client.close() }
 })

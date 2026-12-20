@@ -52,6 +52,30 @@ export function leanMcpResponse(response) {
         summary.validation[key + 'Count'] = result.validation[key].length
       }
     }
+    const { issues, jitter } = result.validation
+    if (Array.isArray(issues) && issues.length) {
+      summary.validation.issues = issues.slice(0, 2)
+      summary.validation.issueCount = issues.length
+    }
+    const { palette, anchors } = result.validation
+    if (isObject(palette)) {
+      summary.validation.palette = pick(palette, ['framesChecked', 'framesOutside', 'pixelsOutside'])
+      if (palette.examples?.length) {
+        const first = palette.examples[0]
+        summary.validation.palette.firstFrame = {
+          ...pick(first, ['tag', 'direction', 'position', 'index', 'pixelsOutside']),
+          firstColor: first.colors[0],
+        }
+      }
+    }
+    if (Array.isArray(anchors) && anchors.length) {
+      const flagged = anchors.filter(({ status }) => status !== 'Matched')
+      summary.validation.anchors = { checked: anchors.length, flagged: flagged.length }
+      if (flagged.length) summary.validation.anchors.first = flagged.find(({ status }) => status === 'Offset') ?? flagged[0]
+    }
+    if (jitter?.candidates?.length) {
+      summary.validation.jitter = { candidateCount: jitter.candidates.length, first: jitter.candidates[0] }
+    }
   }
   // No binary in text. Small responses remain useful to text-first clients;
   // keep large ones single-copy in structuredContent, with a textual synopsis.
