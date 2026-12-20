@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict'
 import { spawn as launchServer } from 'node:child_process'
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { unzipSync } from 'fflate'
 import { PNG } from 'pngjs'
 import { chromium } from 'playwright'
+import { cleanupSceneProof, watchProofServer } from './scene-proof-cleanup.js'
 import { scenePhaserProjectFiles } from '../core/scene-phaser-project.js'
 
 const args = process.argv.slice(2)
@@ -33,18 +34,19 @@ for (const [name, bytes] of Object.entries(templates)) {
   assert.ok(Buffer.from(unpacked[name]).equals(Buffer.from(bytes)), 'Unexpected Phaser production ZIP entry: ' + name)
 }
 const work = await mkdtemp(join(tmpdir(), 'spriteforge-phaser-scene-'))
-let server, browser
+let stopServer, browser, proof, testError
 try {
   await mkdir(join(work,'assets')); await mkdir(join(work,'vendor')); await mkdir(output,{recursive:true})
   for (const [name, bytes] of Object.entries(unpacked)) await writeFile(join(work,name),bytes)
-  server = launchServer(process.execPath,['serve.mjs'], { cwd:work, env: { ...process.env, PORT:'0' }, stdio:['ignore','pipe','inherit'] })
+  const server = launchServer(process.execPath,['serve.mjs'], { cwd:work, env: { ...process.env, PORT:'0' }, stdio:['ignore','pipe','inherit'] })
+  stopServer = watchProofServer(server)
   const address = await new Promise((done,fail) => {
     const timeout = setTimeout(() => fail(new Error('Timed out starting isolated server')),5000)
-    server.once('error',fail)
-    server.once('exit',code => fail(new Error('Preview server quit: ' + code)))
+    server.once('error',e => { clearTimeout(timeout); fail(e) })
+    server.once('exit',code => { clearTimeout(timeout); fail(new Error('Preview server quit: ' + code)) })
     server.stdout.once('data',data => { clearTimeout(timeout); done(String(data).trim()) })
   })
-  const executablePath = process.env.CHROMIUM || (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined)
+  const executablePath = process.env.CHROMIUM || process.env.SPRITEFORGE_BROWSER_PATH || (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined)
   browser = await chromium.launch({ executablePath, headless:true, args:['--no-sandbox'] })
   const page = await browser.newPage({ viewport: { width:800,height:647 }, deviceScaleFactor:1 })
   const errors = []
@@ -213,12 +215,16 @@ try {
   await writeFile(join(output,'harbor-court-phaser-viewport.png'),await framebuffer())
   assert.deepEqual(errors,[])
   assert.ok([...requests].every(url=>url.startsWith(address)))
-  const proof = { ...permissions, phaser:initial.version,renderer:'Canvas',physicsFps,nativePixels:terrain.width*terrain.height,
+  proof = { ...permissions, phaser:initial.version,renderer:'Canvas',physicsFps,nativePixels:terrain.width*terrain.height,
     grid:[tilemap.width,tilemap.height], spawn, blockedCells:manifest.blocked.length, props:manifest.props.length, allRequestsLocal:true }
-  await writeFile(join(output,'harbor-court-phaser-proof.json'),JSON.stringify(proof,null,2)+'\n')
-  console.log(JSON.stringify(proof))
-} finally {
-  if (browser) await browser.close()
-  if (server) server.kill()
-  await rm(work,{recursive:true,force:true})
+} catch(error) {
+  testError=error
 }
+try { await cleanupSceneProof({browser,stopServer,work}) }
+catch(error) {
+  if(testError)throw new AggregateError([testError,error],'Scene proof and cleanup both failed')
+  throw error
+}
+if(testError)throw testError
+await writeFile(join(output,'harbor-court-phaser-proof.json'),JSON.stringify(proof,null,2)+'\n')
+console.log(JSON.stringify(proof))

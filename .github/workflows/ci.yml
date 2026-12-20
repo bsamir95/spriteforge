@@ -26,6 +26,14 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: Install Chromium for the Windows scene runtime proof
+        if: runner.os == 'Windows'
+        run: npx playwright install chromium
+      - name: Test the Phaser runtime and teardown on Windows
+        if: runner.os == 'Windows'
+        run: |
+          node scripts/fixtures/editable-terrain-scene/check-mcp.js output/phaser-ci
+          node scripts/check-phaser-scene-browser.js output/phaser-ci/harbor-court-phaser-mcp.zip output/phaser-ci output/phaser-ci/harbor-court-mcp.zip
       - run: npm pack --dry-run
       - run: npm run release:source
   browser:
