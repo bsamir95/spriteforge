@@ -115,7 +115,7 @@ A generator pack includes individual PNGs, eligible SVGs, an atlas, and a manife
 
 ### JavaScript SDK
 
-For a separate Node.js project, run `npm pack` in the Spriteforge source directory. In the consuming project, run `npm install /path/to/spriteforge-0.3.1.tgz`, replacing the path with the generated archive. Use `npx spriteforge serve` to launch the installed editor. The same import works from the source directory.
+For a separate Node.js project, run `npm pack` in the Spriteforge source directory. In the consuming project, run `npm install /path/to/spriteforge-0.4.0.tgz`, replacing the path with the generated archive. Use `npx spriteforge serve` to launch the installed editor. The same import works from the source directory.
 
 ```js
 import { writeFile } from 'node:fs/promises'
@@ -179,12 +179,12 @@ Local procedural workflows use no paid services or API keys. OpenAI, ComfyUI, an
 
 ## Development and checks
 
-The repository runs locally from source; the private package metadata currently reads **0.3.1**. See the [support matrix and next milestones](docs/ROADMAP.md) for the distinction between implemented features, tested routes, and deferred work.
+SpriteForge **0.4.0** is a local source preview, not an npm registry package or a desktop installer. See the [release notes](docs/RELEASE-0.4.0.md) for what changed. See the [support matrix and next milestones](docs/ROADMAP.md) for the distinction between implemented features, tested routes, and deferred work.
 
 
 Run `npm test` for engine, renderer and transport tests. GitHub Actions is configured for Windows, macOS and Linux with Node.js 24, plus a Chromium editor check on Linux. See [Contributing](CONTRIBUTING.md) for browser tests and packaging, the [roadmap](docs/ROADMAP.md) for outstanding features and the [research notes](docs/RESEARCH.md) for design references.
 
-Verification baseline (2026-12-20): **154 automated tests passed**, with the optional tileset route parity check enabled. A fresh Harbor Court export passed in Chromium with Phaser 4 and in Godot 4.8, including extending the road with the native terrain brush. Native Tiled 1.11.0 rendered four terrain fixtures pixel-for-pixel and preserved Wang rules on re-save. A separate Tiled Terrain Brush run extended the flagstone road; the edited map reopened with the same tile IDs and no mismatched terrain joins. On Windows, Microsoft Edge passed the Phaser proof at 30 and 60 physics FPS; no temporary scene directories remained after either run. The first-use human trial is not complete.
+Verification baseline (2026-12-20): **166 automated tests passed**, with the optional tileset route parity check enabled. A fresh Harbor Court export passed in Chromium with Phaser 4 and in Godot 4.8, including extending the road with the native terrain brush. Native Tiled 1.11.0 rendered four terrain fixtures pixel-for-pixel and preserved Wang rules on re-save. A separate Tiled Terrain Brush run extended the flagstone road; the edited map reopened with the same tile IDs and no mismatched terrain joins. On Windows, Microsoft Edge passed the Phaser proof at 30 and 60 physics FPS; no temporary scene directories remained after either run. The first-use human trial is not complete.
 
 ## License
 
