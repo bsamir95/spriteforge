@@ -1595,3 +1595,15 @@ body.focus {
 .base-tile-feedback { overflow-wrap: anywhere; }
 .base-tile-feedback[data-state='error'] { color: var(--danger, #e46666); }
 .base-tile-feedback[data-state='ready'] { color: var(--accent); }
+
+
+/* Optional first-use prompt occupies its own row and never traps focus. */
+body:not(.focus):has(> #first-use:not([hidden])) { grid-template-rows: 60px auto minmax(0, 1fr) 28px; }
+body.focus #first-use { display: none; }
+#first-use { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 4px 12px; background: var(--panel); border-bottom: 1px solid var(--line); }
+#first-use p { flex: 1 0 auto; margin: 0; }
+#first-use button, .start-here-options button { min-height: 44px; }
+.start-here-options { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+@media (max-height: 825px) {
+  body:not(.focus):has(> #first-use:not([hidden])) { grid-template-rows: 53px auto minmax(0, 1fr) 26px; }
+}

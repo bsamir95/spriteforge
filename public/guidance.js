@@ -1,6 +1,6 @@
 import { $, B, I, s, asset, drawUI, icons, esc, action, run, toast, tools } from './app.js'
 import { languages, setLocale, t } from './i18n.js'
-import { defaults, readPreferences, savePreferences } from './preferences.js'
+import { browserValue, defaults, readPreferences, remember, savePreferences } from './preferences.js'
 
 const label = (text) => esc(t(text))
 
@@ -173,6 +173,51 @@ export function openPreferences(page = 'general') {
   }
 }
 
+const starterKey = 'firstUseHandled'
+const starterContext = new URLSearchParams(location.search)
+let starterDismissed = false
+
+function dismissStarter() {
+  starterDismissed = true
+  remember(starterKey, '1')
+  const banner = $('#first-use')
+  if (banner) banner.hidden = true
+}
+
+export function renderFirstUse() {
+  const banner = $('#first-use')
+  if (!banner) return
+  const pristineSample = s.p?.id === 'woodland' && s.p.projects?.length === 1 && !s.p.undo
+  banner.hidden = !pristineSample || starterDismissed || !!browserValue(starterKey) || !!browserValue('project') ||
+    ['project','asset','kind','compare'].some(key => starterContext.has(key))
+  if (banner.hidden) return
+  banner.innerHTML = '<p>' + label('New to Spriteforge?') + '</p>' +
+    '<button type="button" class="outline" data-start-here>' + label('Start here') + '</button>' +
+    '<button type="button" aria-label="' + label('Dismiss getting started') + '" title="' + label('Dismiss getting started') + '" data-start-dismiss>×</button>'
+  banner.querySelector('[data-start-here]').onclick = openStartHere
+  banner.querySelector('[data-start-dismiss]').onclick = dismissStarter
+}
+
+export function openStartHere() {
+  const modal = show('Start here', 'circle-help', `
+    <section class="pref-content start-here-options">
+      <p>${label('Choose how to start. Your existing projects stay unchanged.')}</p>
+      <button type="button" class="primary" data-start-choice="newProject">${label('Start a blank project')}</button>
+      <button type="button" class="outline" data-start-choice="explore">${label(s.projectId==='woodland' ? 'Keep exploring the sample' : 'Stay in the current project')}</button>
+      <button type="button" class="outline" data-start-choice="openProjectFile">${label('Open editable project')}</button>
+    </section>`)
+  modal.querySelector('.start-here-options').addEventListener('click', event => {
+    const choice = event.target.closest('[data-start-choice]')?.dataset.startChoice
+    if (!choice) return
+    dismissStarter()
+    modal.close()
+    if (choice !== 'explore') run(action(choice))
+  })
+  const heading = modal.querySelector('#guide-title')
+  heading.tabIndex = -1
+  heading.focus()
+}
+
 let selectedGuidePath='draw'
 const guidePaths=[
   ['draw','pen-tool','Draw an object','Blank canvas to five linked looks'],
@@ -240,6 +285,7 @@ export function openGuide() {
         <ol class="guide-steps"></ol>
       </section>
       <div class="guide-secondary">
+        <button type="button" class="outline" data-guide-open="startHere">${label('Start here')}</button>
         <button type="button" class="outline" data-guide-open="forge">${I('sparkles')}${label('Open Create')}</button>
         <details class="guide-entry"><summary>${label('Shortcuts and automation')}</summary><div class="guide-secondary-links">
           ${B('settings:shortcuts','keyboard','Keyboard shortcuts','outline','Keyboard shortcuts')}
@@ -276,6 +322,7 @@ export function openGuide() {
       return
     }
     modal.close()
+    if (target === 'startHere') { openStartHere(); return }
     run(action(target))
   })
   showPath(selectedGuidePath)

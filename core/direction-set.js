@@ -1,5 +1,5 @@
 import { asset, id, int, label, register, result, rgb, tools, z } from './registry.js'
-import { describe, findAsset, uid } from './store.js'
+import { describe, digest, findAsset, uid } from './store.js'
 import { bitmap, blit, check, decode, png, region, resize } from './raster.js'
 import { jsonFile, zip } from './pack.js'
 import { clipOrder, clipSettings } from './clips.js'
@@ -87,7 +87,7 @@ function buildCustomSet(c, o, preview) {
   const existing = sources.filter((view) => view.kind === 'asset').map((view) => view.assetId)
   check(new Set(existing).size === existing.length, 'Choose a different source asset for each direction')
   const size = ([w, h]) => w + 'x' + h
-  const reports = []
+  const reports = [], images = [], seenArtwork = new Map()
   const assets = sources.map((view, index) => {
     const direction = directions[index], name = directionName(o.name, direction)
     const title = directionLabels[direction]
@@ -125,7 +125,14 @@ function buildCustomSet(c, o, preview) {
     const tags = [...new Set([...(a.clips ?? []).map(({ tag }) => tag), ...a.frames.map(({ tag }) => tag)])]
     a.clips = tags.map((tag) => ({ loop: true, ...clipSettings(a, tag), tag, direction }))
     const bound = new Set(a.skeleton?.bindings.map(({ layerId }) => layerId))
-    reports.push({ direction, size: size([w, h]), layers: a.layers.length, boundLayers: bound.size,
+    const rendered = c.store.render(a)
+    if (preview) images.push(rendered)
+    const nonempty = rendered.data.some((value, offset) => offset % 4 === 3 && value !== 0)
+    const key = nonempty ? digest(rendered.data) : null
+    const duplicateOf = key ? seenArtwork.get(key) : null
+    if (key && !duplicateOf) seenArtwork.set(key, direction)
+    const artwork = view.kind === 'blank' ? 'blank' : !nonempty ? 'empty' : duplicateOf ? 'duplicate' : 'distinct'
+    reports.push({ direction, sourceKind: view.kind, artwork, ...(duplicateOf ? { duplicateOf } : {}), size: size([w, h]), layers: a.layers.length, boundLayers: bound.size,
       unboundLayers: rig ? a.layers.filter(({ id }) => !bound.has(id)).map(({ name }) => name) : [],
       clips: a.clips.map(({ tag }) => tag) })
     return a
@@ -135,12 +142,13 @@ function buildCustomSet(c, o, preview) {
   const anchorsDiffer = assets.some(({ anchor }) => anchor[0] !== first.anchor[0] || anchor[1] !== first.anchor[1])
   const linked = linkDirectionSet(assets, directions)
   const previewColumns = Math.min(4, directions.length)
-  const diagnostics = { views: reports, commonClips, anchorsDiffer, previewColumns }
+  const distinctArtwork = reports.filter(({ artwork }) => artwork === 'distinct').length
+  const diagnostics = { views: reports, commonClips, anchorsDiffer, previewColumns, distinctArtwork }
   if (!preview) return { ...linked, diagnostics }
   const factor = Math.min(1, 160 / Math.max(first.width, first.height))
   const width = Math.max(1, Math.round(first.width * factor)), height = Math.max(1, Math.round(first.height * factor))
   const sheet = bitmap(width * previewColumns, height * Math.ceil(assets.length / previewColumns))
-  assets.forEach((a, index) => blit(sheet, resize(c.store.render(a), width, height),
+  images.forEach((image, index) => blit(sheet, resize(image, width, height),
     (index % previewColumns) * width, Math.floor(index / previewColumns) * height))
   return { mimeType: 'image/png', data: png(sheet).toString('base64'), fileName: 'character-preview.png', diagnostics }
 }

@@ -1,0 +1,62 @@
+// MCP transport only. Keep Engine/SDK results unchanged and make omitted data
+// explicit. This profile is not used for default or per-call full responses.
+export const responseProfileKey = 'spriteforge/responseProfile'
+
+const isObject = (value) => value && typeof value === 'object' && !Array.isArray(value)
+const pick = (source, keys) => Object.fromEntries(keys.flatMap(key =>
+  Object.hasOwn(source, key) ? [[key, source[key]]] : []))
+const assetKeys = ['id', 'projectId', 'name', 'category', 'width', 'height', 'version',
+  'source', 'status', 'approved', 'renderer', 'pivot', 'anchor', 'direction', 'directionSet', 'previewKey']
+
+export function leanMcpResponse(response) {
+  const original = response.result
+  if (!response.ok || !isObject(original)) return {
+    structured: response,
+    text: JSON.stringify(response),
+  }
+  const result = { ...original }
+  const omitted = new Set()
+  function assetSummary(value, path) {
+    if (!isObject(value) || typeof value.id !== 'string' ||
+      !Array.isArray(value.frames) || !Array.isArray(value.layers)) return value
+    omitted.add(path + ' descriptor details (use asset.inspect)')
+    const summary = pick(value, assetKeys)
+    summary.frameCount = value.frames.length
+    summary.layerCount = value.layers.length
+    if (Array.isArray(value.clips)) summary.clips = value.clips.map(clip =>
+      pick(clip, ['tag', 'direction', 'loop']))
+    return summary
+  }
+  if (response.tool !== 'asset.inspect') {
+    if (result.asset) result.asset = assetSummary(result.asset, 'asset')
+    if (Array.isArray(result.assets)) result.assets = result.assets.map(value => assetSummary(value, 'assets[]'))
+  }
+  if (response.tool === 'tileset.preview' && typeof result.atlasData === 'string') {
+    delete result.atlasData
+    omitted.add('atlasData (use the full response profile)')
+  }
+
+  const structured = { ...response, result, responseProfile: 'lean',
+    ...(omitted.size ? { detailOmitted: [...omitted] } : {}),
+  }
+  const summary = pick(result, ['assetId', 'assetIds', 'atlasId', 'count', 'name', 'preview',
+    'fileName', 'mimeType', 'committed', 'ephemeralIds', 'reviewToken', 'reviewScope', 'unreviewedOutputs',
+    'total', 'next', 'directionSet'])
+  if (Array.isArray(result.assets)) summary.assetCount = result.assets.length
+  if (Array.isArray(result.outputs)) summary.reviewedOutputCount = result.outputs.length
+  if (isObject(result.validation)) {
+    summary.validation = pick(result.validation, ['status', 'visual'])
+    for (const key of ['errors', 'warnings']) {
+      if (Array.isArray(result.validation[key]) && result.validation[key].length) {
+        summary.validation[key] = result.validation[key].slice(0, 2)
+        summary.validation[key + 'Count'] = result.validation[key].length
+      }
+    }
+  }
+  // No binary in text. Small responses remain useful to text-first clients;
+  // keep large ones single-copy in structuredContent, with a textual synopsis.
+  const small = !['data', 'atlasData', 'contactSheet', 'vectorPreview'].some(key => key in result)
+  const text = JSON.stringify({ ...pick(structured, ['ok', 'tool', 'projectId', 'version', 'operationId',
+    'responseProfile', 'detailOmitted']), result: small && JSON.stringify(result).length <= 2048 ? result : summary })
+  return { structured, text }
+}

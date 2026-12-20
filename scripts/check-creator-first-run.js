@@ -79,7 +79,7 @@ export default async function creatorFirstRun(page, url) {
   await dialog.getByText(/First-run character.*Front-left/).first().waitFor()
   assert.equal(await dialog.getByText(/Forest Cottage/).count(), 0)
   await dialog.getByLabel('Format').selectOption('directions')
-  await dialog.getByText('A directional sheet needs the same clip tags in every view.', { exact: false }).waitFor()
+  await dialog.getByText('Directional export includes blank and repeated views as-is.', { exact: false }).waitFor()
   const pack = unzipSync(await clickDownload(() => button('Download', dialog).click()))
   await dialog.waitFor({ state: 'hidden' })
   const atlas = JSON.parse(Buffer.from(pack['animations.json']))

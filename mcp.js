@@ -13,9 +13,11 @@ import {
   ErrorCode,
 } from '@modelcontextprotocol/sdk/types.js'
 import { Engine, list } from './core/index.js'
+import { leanMcpResponse, responseProfileKey } from './core/mcp-response.js'
 import pkg from './package.json' with { type: 'json' }
 const engine = new Engine()
 const compact = process.argv.includes('--compact')
+const lean = process.argv.includes('--lean')
 const shortlist = new Set([
   'workspace.brief',
   'system.search',
@@ -91,7 +93,7 @@ server.setRequestHandler(GetPromptRequestSchema, (req) => {
 })
 server.setRequestHandler(ListToolsRequestSchema, () => ({ tools: available }))
 server.setRequestHandler(CallToolRequestSchema, async (req) => {
-  const { name, arguments: args = {} } = req.params
+  const { name, arguments: args = {}, _meta } = req.params
   if (compact && !shortlist.has(name)) invalid('Compact mode: use system.invoke for this tool')
   const r = await engine.execute(name, args, 'mcp')
   const content = [],
@@ -125,6 +127,11 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
       name: out.asset?.name || out.assetId,
       mimeType: 'image/png',
     })
+  if (lean && _meta?.[responseProfileKey] !== 'full') {
+    const { structured, text } = leanMcpResponse(r)
+    content.unshift({ type: 'text', text })
+    return { content, structuredContent: structured, isError: !r.ok }
+  }
   content.unshift({
     type: 'text',
     text: JSON.stringify(r, (k, v) => (k === 'data' ? '[binary in structuredContent]' : v)),

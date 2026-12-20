@@ -1,3 +1,4 @@
+import { renderFirstUse } from './guidance.js'
 import { panelAction } from './panels.js'
 import { t, setLocale, optionLabel, errorText } from './i18n.js'
 import { readPreferences, applyTheme, browserValue, remember } from './preferences.js'
@@ -203,6 +204,7 @@ export function drawUI() {
      .map(([id, ic, n]) => B(id, ic, n, id === s.mode ? 'sel' : '', n))
      .join('')}</div>
    <div class="group">${B('undo', 'undo-2', 'Undo (Ctrl+Z)')}${B('redo', 'redo-2', 'Redo (Ctrl+Y)')}${line}${B('guide', 'circle-help', 'Help')}${B('settings', 'settings', 'Settings')}${B('export', 'download', 'Export asset', 'primary', 'Export')}</div>`
+  renderFirstUse()
   $('[data-do=undo]').disabled = !p.undo
   $('[data-do=redo]').disabled = !p.redo
   renderAssets()

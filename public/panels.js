@@ -130,6 +130,7 @@ function linkedStyleDialog(asset,initialStyle) {
 async function exportDialog() {
   let a = asset()
   if (!a) return toast('Select an asset first')
+  const projectId = s.projectId
   dialog(
     'Export Center',
     'download',
@@ -144,6 +145,10 @@ async function exportDialog() {
             status: t(a.status),
           }),
       ) +
+      info('Game export makes files for another app. To keep editing layers and rigs here, save an editable project.') +
+      '<div class="row">' +
+      '<button id="export-keep-project" class="outline" type="button">' + esc(t('Save editable project')) + '</button>' +
+      '<button id="export-open-recovery" class="outline" type="button">' + esc(t('Backup & recovery')) + '</button></div>' +
       opts('format', 'Format', [
         ['png', 'PNG · current frame'],
         ['reusable', 'Reusable asset · PNG + JSON'],
@@ -163,6 +168,7 @@ async function exportDialog() {
         ['project', 'Project pack · ZIP'],
         ['approved', 'Approved assets · ZIP'],
       ]) +
+      '<p id="export-format-scope" class="muted" aria-live="polite"></p>' +
       '<div id="exportClip" hidden>' +
       opts('tag', 'Animation clip', [
         ['', 'All frames'],
@@ -170,7 +176,7 @@ async function exportDialog() {
       ]) +
       '</div>' +
       '<div id="directionExportHelp" hidden>' +
-      info('A directional sheet needs the same clip tags in every view. Use a single-view sheet if the clip is still in progress.') +
+      info('Directional export includes blank and repeated views as-is. Preview every direction and match clip tags before shipping; use a single-view sheet for unfinished sets.') +
       '</div>' +
       '<div id="scale">' +
       num('scale', 'Nearest-neighbor scale', 1, 1, 16) +
@@ -203,14 +209,34 @@ async function exportDialog() {
       toast('Export created')
     },
   )
-  $('[name=format]').onchange = (e) => {
-    $('#packing').hidden = !['atlas', 'sheet', 'clips', 'directions'].includes(e.target.value)
-    $('#exportClip').hidden = !['sheet', 'gif', 'apng', 'frames', 'directions'].includes(e.target.value)
-    $('#directionExportHelp').hidden = e.target.value !== 'directions'
-    $('#scale').hidden = ['project', 'approved', 'json', 'svg', 'godot', 'phaser', 'unity', 'directions', 'godot-set', 'reusable'].includes(e.target.value)
-    $('[name=columns]').parentElement.hidden = e.target.value === 'atlas'
-    for (const key of ['padding', 'extrude', 'trim']) $(`[name=${key}]`).parentElement.hidden = e.target.value === 'directions'
+  $('#export-keep-project').onclick = () => {
+    if (s.projectId === projectId) run(action('saveProjectFile'))
   }
+  $('#export-open-recovery').onclick = () => {
+    if (s.projectId === projectId) run(action('workspaceRecovery'))
+  }
+  const format = $('[name=format]')
+  const updateFormat = () => {
+    const value = format.value
+    const guidance = ['sheet','directions','clips','frames','atlas'].includes(value)
+      ? 'Frames and metadata only. The editable layers and rig are not included.'
+      : ['godot','godot-set','phaser','unity'].includes(value)
+        ? 'Runtime images and animation metadata. This does not save the editable project.'
+        : ['project','approved'].includes(value)
+          ? 'Asset delivery ZIP. For a restorable project or version history, use the save or backup options above.'
+          : value === 'parts'
+            ? 'Rendered parts and placements. This is not an editable rig backup.'
+            : 'This format does not include your editable project or version history.'
+    $('#export-format-scope').textContent = t(guidance)
+    $('#packing').hidden = !['atlas', 'sheet', 'clips', 'directions'].includes(value)
+    $('#exportClip').hidden = !['sheet', 'gif', 'apng', 'frames', 'directions'].includes(value)
+    $('#directionExportHelp').hidden = value !== 'directions'
+    $('#scale').hidden = ['project', 'approved', 'json', 'svg', 'godot', 'phaser', 'unity', 'directions', 'godot-set', 'reusable'].includes(value)
+    $('[name=columns]').parentElement.hidden = value === 'atlas'
+    for (const key of ['padding', 'extrude', 'trim']) $(`[name=${key}]`).parentElement.hidden = value === 'directions'
+  }
+  format.onchange = updateFormat
+  updateFormat()
 }
 const materialNames = [
   'grass',
@@ -670,6 +696,7 @@ function customCharacterDialog(project) {
     field('name', 'Asset name', 'New character', 'text', 'required maxlength="96"') +
     info('Choose existing artwork, upload a PNG, or start with a blank canvas for each direction.') +
     opts('directionCount', 'Directions', [['4', 'Four views'], ['8', 'Eight views']], '4') +
+    '<p id="custom-sources" aria-live="polite"></p>' +
     customViews().map(([direction, label], index) => `<fieldset class="custom-view" ${index >= 4 ? 'data-diagonal hidden disabled' : ''}><legend>${esc(t(label))}</legend>` +
       split(opts(direction, label + ' · source', [['', 'Blank canvas'], ...sources], ''),
         `<label class="control">${esc(t('Or upload PNG'))}<input type="file" name="png_${direction}" accept="image/png,.png"></label>`) +
@@ -713,9 +740,17 @@ function customCharacterDialog(project) {
       const diagnostics = result.diagnostics
       $('#custom-review').innerHTML =
         `<img class="preview" style="width:100%;image-rendering:pixelated" alt="${esc(t(directionCount === 8 ? 'All eight directions' : 'Front, left, right and back'))}" src="data:image/png;base64,${result.data}">` +
+        '<p role="status">' + esc(t('{count}/{total} distinct, nonempty first views', { count: diagnostics.distinctArtwork, total: directionCount })) + '</p>' +
+        (diagnostics.distinctArtwork < directionCount
+          ? info('Editable draft: replace blank or repeated views before using this as a finished directional sheet.')
+          : info('All first views contain distinct artwork. Verify facing, shared clips and motion before a game export.')) +
         '<ul>' + diagnostics.views.map((row) => {
           const title = customViews().find(([direction]) => direction === row.direction)[1]
-          return '<li><strong>' + esc(t(title)) + '</strong>: ' + esc(row.size) +
+          const duplicate = customViews().find(([direction]) => direction === row.duplicateOf)?.[1]
+          const status = row.artwork === 'blank' ? t('Blank draft')
+            : row.artwork === 'empty' ? t('Empty first frame')
+            : duplicate ? t('Same first frame as {view}', { view: t(duplicate) }) : t('Distinct artwork')
+          return '<li><strong>' + esc(t(title)) + '</strong>: ' + esc(status) + ' · ' + esc(row.size) +
             (row.unboundLayers.length ? ' · ' + esc(t('Unbound layers')) + ': ' + esc(row.unboundLayers.join(', ')) : '') + '</li>'
         }).join('') + '</ul>' +
         (diagnostics.anchorsDiffer ? info('The foot anchors differ between views.') : '') +
@@ -743,7 +778,14 @@ function customCharacterDialog(project) {
         }).join('') + '</details>'
     }
   }
+  const refreshSources = () => {
+    const total = Number(form.elements.directionCount.value)
+    const count = customViews().slice(0, total).filter(([direction]) =>
+      form.elements[direction].value || form.elements['png_' + direction].files.length).length
+    form.querySelector('#custom-sources').textContent = t('{count}/{total} views have sources. Remaining views are blank drafts.', { count, total })
+  }
   form.addEventListener('input', () => {
+    refreshSources()
     revision++
     review = null
     $('#custom-review').replaceChildren()
@@ -763,6 +805,7 @@ function customCharacterDialog(project) {
     else if (event.target.name === 'templateId' || customViews().some(([d]) => d === event.target.name)) refreshMaps()
   })
   refreshDirections()
+  refreshSources()
 }
 
 const actionItems = [
@@ -1752,19 +1795,42 @@ export async function panelAction(key, v, el) {
     }
     case 'auditAnimation': {
       const tags = [...new Set(a.frames.map(({tag}) => tag).filter(Boolean))]
-      return dialog('Animation quality audit', 'scan-line',
+      const clipLength = (asset, tag) => asset ? clipOrder(asset, tag).length : 0
+      const bones = [...(a.skeleton?.bones ?? [])].sort((first, second) =>
+        Number(/foot|ankle/i.test(second.id)) - Number(/foot|ankle/i.test(first.id)))
+      const vx = (key, label) => field(key, label, 0, 'number', 'min="-4096" max="4096" step="any" required')
+      const contactPanel = bones.length ? tick('measureFoot', 'Measure planted-foot drift', false) +
+        '<fieldset id="footAuditFields" hidden disabled>' +
+        opts('boneId', 'Planted bone', bones.map(({ id }) => id), bones[0].id) +
+        split(num('stanceStart', 'First planted position', 1), num('stanceEnd', 'Last planted position', 2)) +
+        split(vx('vx', 'World speed X · px/s'), vx('vy', 'World speed Y · px/s')) +
+        opts('axis', 'Drift axis', [['xy', 'X and Y'], ['x', 'X only'], ['y', 'Y only']], 'xy') +
+        info('Use inclusive positions in clip playback order, starting at 1, and signed world speed in sprite pixels per second. Leave both speeds at 0 for a stationary stance.') +
+        info('This measures one bone in the selected view only, with a 0.5 px tolerance. With all directions on, the other views still get the visual checks.') +
+        '</fieldset>' : ''
+      let request = 0
+      dialog('Animation quality audit', 'scan-line',
         opts('tag', 'Animation clip', tags, a.frames[s.frame]?.tag) +
         (linkedDirectionSet(a) ? tick('linkedSet', 'Apply to all directions', true) : '') +
-        tick('jitter', 'Look for single-frame shifts', true) +
+        tick('jitter', 'Look for single-frame shifts', true) + contactPanel +
         '<section id="animationAuditResult" aria-live="polite"></section>',
-        'Check', async ({ tag, linkedSet, jitter }) => {
+        'Check', async ({ tag, linkedSet, jitter, measureFoot, boneId, stanceStart, stanceEnd, vx, vy, axis }) => {
+          const ticket = ++request
           const args = { assetId: a.id, tags: [tag], linkedSet: Boolean(linkedSet) }
+          if (measureFoot) {
+            if (!bones.some(b => b.id === boneId) || !Number.isInteger(stanceStart) ||
+              !Number.isInteger(stanceEnd) || stanceStart < 1 || stanceEnd > clipLength(a, tag) || stanceStart >= stanceEnd)
+              throw Error(t('Choose two or more planted positions within this clip.'))
+            args.contacts = [{ tag, boneId, start: stanceStart - 1, end: stanceEnd - 1, velocity: [vx, vy], axis }]
+          }
           if (jitter) args.jitter = {}
           const all = linkedSet ? Object.values(a.directionSet.members).map((id) => p.assets.find((x) => x.id === id)) : [a]
-          const length = Math.min(...all.map((x) => x ? clipSettings(x, tag)?.order?.length ?? clipFrameIndices(x, tag).length : 0))
+          const length = Math.min(...all.map((x) => clipLength(x, tag)))
           if (length > 0) args.preview = { tag, positions: Array.from({ length: Math.min(length, 6) }, (_, i) =>
             Math.round(i * (length - 1) / Math.max(1, Math.min(length, 6) - 1))) }
+          const output = $('#animationAuditResult')
           const { result } = await api('quality.audit_animation', args)
+          if (request !== ticket || !output?.isConnected) return false
           const q = result.validation, preview = result.data
             ? `<img class="preview" style="width:100%;image-rendering:pixelated" alt="${esc(t('Animation audit samples'))}" src="data:image/png;base64,${result.data}">` : ''
           const shifts = q.jitter?.candidates ?? []
@@ -1775,13 +1841,44 @@ export async function panelAction(key, v, el) {
                 t('Compare frames') + ' ' + (before.index + 1) + ' / ' + (after.index + 1)].filter(Boolean).join(' · ')) +
               '</li>').join('') + '</ul>' + info('Only exact whole-sprite shifts are reported. Intentional motion can match.') +
             (shifts.length > 40 ? info(String(shifts.length) + ' ' + t('candidates in total')) : '') : ''
-          $('#animationAuditResult').innerHTML = preview + info(q.status + ' · ' + t(q.visual)) +
+          const format = (n) => new Intl.NumberFormat(document.documentElement.lang || undefined, { maximumFractionDigits: 3 }).format(n)
+          const contactReview = q.contacts?.length ? q.contacts.map((m) => info(t(
+            'Planted-foot drift: {drift} px / {tolerance} px at position {position} ({view}, {bone}, {axis}).',
+            { drift: format(m.drift), tolerance: format(m.tolerance), position: m.position + 1, view: t(m.direction),
+              bone: m.boneId, axis: m.axis.toUpperCase() },
+          ))).join('') : info('Planted-foot drift not checked.')
+          output.innerHTML = preview + info(q.status + ' · ' + t(q.visual)) + contactReview +
             (q.issues.length ? '<ul>' + q.issues.slice(0, 40).map((issue) =>
               '<li>' + esc([issue.direction, issue.tag, issue.index !== undefined ? t('Frame') + ' ' + (issue.index + 1) : null,
                 t(issue.code)].filter(Boolean).join(' · ')) + '</li>').join('') + '</ul>' : info('No issue detected by these checks.')) +
             (q.issues.length > 40 ? info(String(q.issues.length) + ' ' + t('issues in total')) : '') + shiftReview
           return false
         }, true)
+      const form = $('dialog form')
+      const reset = () => {
+        request++
+        if (form.isConnected) { $('#animationAuditResult').replaceChildren(); $('#err').textContent = '' }
+      }
+      const updateContact = () => {
+        if (!bones.length) return
+        const { tag, measureFoot, stanceStart, stanceEnd } = form.elements
+        const max = clipLength(a, tag.value)
+        measureFoot.disabled = max < 2
+        if (max < 2) measureFoot.checked = false
+        const fields = $('#footAuditFields')
+        fields.hidden = fields.disabled = !measureFoot.checked
+        stanceStart.max = stanceEnd.max = max
+        if (+stanceEnd.value > max || +stanceStart.value >= +stanceEnd.value) {
+          stanceStart.value = 1
+          stanceEnd.value = Math.min(2, max)
+        }
+      }
+      form.addEventListener('input', reset)
+      form.addEventListener('change', ({ target }) => {
+        if (target.name === 'tag' || target.name === 'measureFoot') updateContact()
+      })
+      updateContact()
+      return
     }
     case 'boneLimits': {
       return dialog('Bone rotation limits', 'bone',
@@ -2232,6 +2329,7 @@ export async function panelAction(key, v, el) {
     case 'importMenu':
       return menu(el, [
         ['import', 'image', 'Import PNG'],
+        ['importDirectionSet', 'package-open', 'Import directional animation ZIP'],
         ['importReusableAsset', 'package-open', 'Import reusable asset ZIP'],
         ['importReusablePack', 'package', 'Import reusable asset pack ZIP'],
       ])
@@ -2302,13 +2400,38 @@ export async function panelAction(key, v, el) {
         },
       )
     }
+    case 'importDirectionSet':
+      return dialog(
+        'Import directional animation ZIP',
+        'package-open',
+        info('Choose the ZIP from Export Center → Directional sprite sheet. Four or eight linked views are restored with their playback metadata.') +
+          info('This import is flattened: original layers and skeleton rigs are not included. Use an editable project to keep them.') +
+          field('name', 'Character name (optional)', '', 'text', 'maxlength="96"') +
+          '<label class="control">' + esc(t('Directional animation ZIP')) +
+          '<input name="directionArchive" type="file" accept=".zip,application/zip" required></label>',
+        'Import directions',
+        async ({ directionArchive: archive, name }) => {
+          if (archive.size > 18000000) throw Error(t('Directional animation ZIP exceeds 18 MB'))
+          const projectId = s.projectId
+          const data = await new Promise((resolve, reject) => {
+            const reader = new FileReader()
+            reader.onload = () => resolve(String(reader.result).split(',')[1])
+            reader.onerror = reader.onabort = () => reject(Error(t('Could not read directional animation ZIP')))
+            reader.readAsDataURL(archive)
+          })
+          if (s.projectId !== projectId) throw Error(t('Project changed'))
+          await change('character.import_direction_set', { data, ...(name?.trim() ? { name: name.trim() } : {}) },
+            true, 'Imported flattened directional animation')
+          await action('animation')
+        },
+      )
     case 'restoreSheet':
       return dialog(
         'Restore sprite sheet JSON',
         'file-json',
         info(
           'First import the sheet PNG and select it. Choose its Spriteforge JSON metadata to restore animation frames.',
-        ) +
+        ) + info('For a directional sheet larger than 2048 px on either side, use Import directional animation ZIP instead.') +
           '<label class="control">' +
           esc(t('Sheet metadata JSON')) +
           '<input name="metadataFile" type="file" accept=".json,application/json" required></label>',

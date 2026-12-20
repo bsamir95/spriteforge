@@ -30,3 +30,40 @@ single Undo revision.
 Legacy `workflow.batch({ steps })` remains an atomic, unreviewed edit path.
 With only `review: true` it reports per-output QA but does not use QA as a
 commit gate. Kit Edit uses its own existing review contract.
+
+## Make a playable terrain scene in four calls
+
+This example uses an existing static tree sprite from the same project. It
+generates the terrain, places the tree, assigns its trunk collision and saves the
+scene as one operation. The tree is not duplicated or edited.
+
+1. Call `workspace.brief` and take the tree's asset ID (replace `TREE_ASSET_ID` below).
+2. Send this plan to `workflow.preview` in that project:
+
+```json
+{
+  "importantAliases": ["stage"],
+  "steps": [
+    {"tool":"tileset.save","as":"terrain","args":{
+      "name":"Workshop terrain","materialPair":"grass-stone",
+      "grid":["000000","011000","001100","000110","000000"]
+    }},
+    {"tool":"scene.stage.save","as":"stage","args":{
+      "name":"Workshop trail","scene":{
+        "mapId":"$terrain.assetId","spawn":[1,1],"blocked":[],
+        "props":[{"assetId":"TREE_ASSET_ID","x":116,"y":88,"collision":{"width":14,"height":12}}]
+      }
+    }}
+  ]
+}
+```
+
+3. Inspect the scene preview, including the prop footprint. Send the same plan
+   with `reviewToken` and `expectedVersion` to `workflow.batch`. This creates
+   one revision, and `steps` contains the real ID for `stage`.
+4. Call `scene.stage.export` on the committed stage ID. Godot is the default;
+   set `target: "phaser"` for an offline browser project.
+
+If the tree is not in the project yet, import it first or put an `image.import`
+step in the same plan and use its alias. If your MCP client lists only compact
+tools, use `system.invoke` for `scene.stage.export`.

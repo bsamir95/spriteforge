@@ -32,6 +32,13 @@ test('custom character keeps originals, previews atomically and exports four unr
   assert.equal(e.store.row('woodland').version, version)
   assert.deepEqual(load(), before)
   assert.deepEqual(draft.diagnostics.commonClips, ['Idle'])
+  assert.equal(draft.diagnostics.distinctArtwork, 2)
+  assert.deepEqual(draft.diagnostics.views.map(({ artwork })=>artwork), ['distinct','distinct','blank','blank'])
+  const repeated = run('character.preview_direction_set', { ...args, views: { ...args.views,
+    right: { kind:'png', png:pngData }, up: { kind:'png', png:png(bitmap(32,32)).toString('base64') } } })
+  assert.equal(repeated.diagnostics.distinctArtwork, 2)
+  assert.deepEqual(repeated.diagnostics.views.map(({ artwork })=>artwork), ['distinct','distinct','duplicate','empty'])
+  assert.equal(repeated.diagnostics.views[2].duplicateOf, 'left')
   const preview = decode(Buffer.from(draft.data, 'base64'))
   assert.deepEqual([preview.w, preview.h], [128, 32])
   assert.deepEqual(get(preview, 45, 20), [165, 54, 12, 255])
