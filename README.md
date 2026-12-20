@@ -150,9 +150,11 @@ In other stdio clients use `node` as the command and the same two arguments. Omi
 
 1. Read `workspace.brief` and `style.get` to establish project context.
 2. Discover operations with `system.search` and inspect arguments with `system.describe`.
-3. Use `generator.preview` to inspect images or `workflow.preview` to dry-run a sequence.
-4. Commit with `generator.create` or `workflow.batch`. Send `expectedVersion` from the last read when concurrent changes are possible.
-5. Inspect the preview and `quality.validate_asset` before exporting or approving.
+3. Use `generator.preview` to inspect images or `workflow.preview` to dry-run a sequence. Batch previews list technical QA for tracked outputs; set `importantAliases` if intermediate sketches are intentionally incomplete.
+4. Inspect the image separately from technical QA. For a reviewed batch, send the same steps, the preview's `reviewToken` and `expectedVersion` to `workflow.batch`. If the plan or project revision changed, preview again. The token binds the plan and revision; it is not an approval or authentication credential.
+5. Use the committed asset IDs, not temporary preview IDs, when exporting with `export.asset` or an engine profile.
+
+[Reviewed batch workflow and example](docs/WORKFLOW-REVIEW.md)
 
 For REST, run the Studio server. `GET /api/tools` returns the tool schemas. Call `POST /api/call` with JSON in the form `{"tool":"workspace.brief","args":{"projectId":"woodland"}}`. Paths, tool names and argument values are shared across locales.
 

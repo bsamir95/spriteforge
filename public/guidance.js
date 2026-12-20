@@ -182,30 +182,43 @@ const guidePaths=[
 
 function guideSteps(path) {
   const a=asset()
+  const target = (action, name) => [action, name, a.id]
+  const character = !!a && (Boolean(a.directionSet?.members) || (a.category === 'Characters' && Boolean(a.skeleton)))
+  const stageMap = !!a && Array.isArray(a.grid) && !!a.atlasId && a.tileSize === 32
+  const stage = !!a?.sceneStage
   const compatible=a&&!a.styleFamily&&a.frames?.length===1&&a.width>=16&&a.height>=16&&a.width<=512&&a.height<=512
   const hasVectors=compatible&&a.layers?.some(l=>l.vector?.paths?.length)
   if(path==='draw') return [
     ['Start with a blank canvas','Click the corners, close the contour and save the vector layer. No SVG or path text required.',
-      ['createVectorCanvas','New vector canvas'], ...(compatible?[['vectorSketch','Draw on selected asset']]:[])],
+      ['createVectorCanvas','New vector canvas'], ...(compatible?[target('vectorSketch','Draw on selected asset')]:[])],
     ['Preview five linked looks','Link the vector layer to preview five looks. The original stays unchanged. Select your vector drawing in the library first.',
-      ...(a?.styleFamily?[['styleFamily','Open Style Family']]:hasVectors?[['adoptStyleFamily','Link styles from this drawing']]:[])],
+      ...(a?.styleFamily?[target('styleFamily','Open Style Family')]:hasVectors?[target('adoptStyleFamily','Link styles from this drawing')]:[])],
     ['Put the object in a scene','Place it on a saved tile map. Choose the scene style and export the same look to Godot or Phaser.',
       ['sceneEditor','Open Scene Editor']],
   ]
   if(path==='map') return [
     ['Start with terrain','Choose a preset or bring your own tiles. Paint a small 32 px map and save it as an editable tileset.',
       ['tilesetCreator','Open Tileset Creator']],
-    ['Add props and a player start','Open the saved map, place scenery and mark blocked cells. Use a test avatar or choose a character with Idle and Walk clips.',
-      ['sceneEditor','Open Scene Editor']],
-    ['Play your scene','Download the Godot or Phaser ZIP from Scene Editor. Check the route, collisions and scale in the game.'],
+    ['Add props and a player start', stageMap || stage
+      ? 'Open the saved map, place scenery and mark blocked cells. Use a test avatar or choose a character with Idle and Walk clips.'
+      : 'Save a 32 px map in Tileset Creator, then select that map in the Asset Library to continue.',
+      ...(stageMap || stage ? [target(stage ? 'sceneEditorSaved:'+a.id : 'sceneEditor','Open Scene Editor')] : [])],
+    ['Play your scene', stage
+      ? 'Reopen this saved scene in Scene Editor, then download the Godot or Phaser ZIP.'
+      : 'Save your scene in Scene Editor before exporting it to a game.',
+      ...(stage ? [target('sceneEditorSaved:'+a.id,'Open saved scene')] : [])],
   ]
   return [
     ['Choose a character source','Start with a ready-to-edit template or bring your own views. A flat PNG stays one layer.',
       ['customCharacter','Open Character Creator']],
-    ['Make a short loop','Draw one pose, duplicate the frame, and change the second pose. Give both frames the same tag and play the loop.',
-      ...(a?[['animation','Open Animation']]:[])],
-    ['Export the character','Keep an editable project copy. Use Export for a sprite sheet with frame timing, or choose an engine package.',
-      ...(a?[['export','Open export center']]:[])],
+    ['Make a short loop', character
+      ? 'Draw one pose, duplicate the frame, and change the second pose. Give both frames the same tag and play the loop.'
+      : 'Create a character first, or select a character from the Asset Library.',
+      ...(character ? [target('animation','Open Animation')] : [])],
+    ['Export a character draft', character
+      ? 'Keep an editable project copy or export a draft sprite sheet. Check that the views and clips you need are ready before using it in a game.'
+      : 'Select the character you want to export. Other assets will not be used here.',
+      ...(character ? [target('export','Open export center')] : [])],
   ]
 }
 
@@ -240,21 +253,28 @@ export function openGuide() {
   const region=modal.querySelector('.guide-selected')
   region.setAttribute('aria-live','polite')
   const nav=[...modal.querySelectorAll('[data-guide-path]')]
+  let shownProject
   function showPath(id){
     selectedGuidePath=id
+    shownProject=s.projectId
     title.textContent=t(guidePaths.find(([key])=>key===id)[2])
     for(const b of nav)b.setAttribute('aria-pressed',String(b.dataset.guidePath===id))
     list.innerHTML=guideSteps(id).map(([heading,body,...actions],i)=>`<li><span class="guide-step-index" aria-hidden="true">0${i+1}</span><div>
       <h4>${label(heading)}</h4><p>${label(body)}</p>
-      ${actions.length?`<div class="guide-step-actions">${actions.map(([key,name],j)=>`<button type="button" class="${i===0&&j===0?'primary':'outline'}" data-guide-open="${key}">${label(name)}${I('arrow-right')}</button>`).join('')}</div>`:''}
+      ${actions.length?`<div class="guide-step-actions">${actions.map(([key,name,assetId],j)=>`<button type="button" class="${i===0&&j===0?'primary':'outline'}" data-guide-open="${key}"${assetId?` data-guide-asset="${esc(assetId)}"`:''}>${label(name)}${I('arrow-right')}</button>`).join('')}</div>`:''}
       </div></li>`).join('')
     icons()
   }
   for(const b of nav)b.onclick=()=>showPath(b.dataset.guidePath)
   // Delegate only within this guide so replacing the dialog retains no old callbacks.
   modal.querySelector('.guide-content').addEventListener('click',event=>{
-    const target=event.target.closest('[data-guide-open]')?.dataset.guideOpen
+    const button=event.target.closest('[data-guide-open]')
+    const target=button?.dataset.guideOpen
     if(!target)return
+    if (button.dataset.guideAsset && (shownProject!==s.projectId || button.dataset.guideAsset!==asset()?.id)) {
+      showPath(selectedGuidePath)
+      return
+    }
     modal.close()
     run(action(target))
   })

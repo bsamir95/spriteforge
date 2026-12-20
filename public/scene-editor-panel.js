@@ -1,7 +1,7 @@
 import { t, errorText } from './i18n.js'
 import { scenePlayerClips, scenePlayerViews } from './scene-player-clips.js'
 
-export function openSceneEditor({ dialog, esc, api, change, download, s, project, selected, openTileset }) {
+export function openSceneEditor({ dialog, esc, api, change, download, s, project, selected, openTileset, openSavedOnStart = false }) {
   const projectId = s.projectId
   const label = key => esc(t(key))
   const maps = project.assets.filter(a => a.grid && a.atlasId && a.tileSize === 32)
@@ -382,7 +382,10 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
     finally { busy = false; if (current()) controls() }
   })
   if (f.stageSaved && selected?.sceneStage) f.stageSaved.value = selected.id
-  chooseMap(maps.find(a => a.id === selected?.id)?.id ?? maps[0]?.id)
+  if (openSavedOnStart && saved.some(a => a.id === selected?.id)) {
+    // Use the same guarded read as the Open saved scene button. Do not stage a default map.
+    $('[data-stage=open]').click()
+  } else chooseMap(maps.find(a => a.id === selected?.id)?.id ?? maps[0]?.id)
   controls()
   const heading = $('#dialog-title')
   heading.tabIndex = -1

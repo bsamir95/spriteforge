@@ -1,5 +1,12 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Export a character draft": ["Personaj qaralamasını ixrac et", "Экспортировать черновик персонажа"],
+  "Keep an editable project copy or export a draft sprite sheet. Check that the views and clips you need are ready before using it in a game.": ["Redaktə edilə bilən layihə nüsxəsini saxlayın və ya qaralama sprit vərəqini ixrac edin. Oyunda istifadə etməzdən əvvəl bütün lazımi görünüş və klipləri yoxlayın.", "Сохраните редактируемую копию проекта или экспортируйте черновой лист спрайтов. Перед использованием в игре проверьте нужные ракурсы и клипы."],
+  "Save a 32 px map in Tileset Creator, then select that map in the Asset Library to continue.": ["Tayl dəsti yaradıcısında 32 piksellik xəritə saxlayın, sonra davam etmək üçün onu resurs kitabxanasından seçin.", "Сохраните карту с тайлами 32 пикселя и выберите её в библиотеке ресурсов."],
+  "Reopen this saved scene in Scene Editor, then download the Godot or Phaser ZIP.": ["Saxlanmış səhnəni Səhnə redaktorunda yenidən açın, sonra Godot və ya Phaser ZIP faylını endirin.", "Откройте эту сохранённую сцену в редакторе сцен, затем скачайте ZIP для Godot или Phaser."],
+  "Save your scene in Scene Editor before exporting it to a game.": ["Oyuna ixracdan əvvəl səhnəni Səhnə redaktorunda saxlayın.", "Сохраните сцену в редакторе перед экспортом в игру."],
+  "Create a character first, or select a character from the Asset Library.": ["Əvvəl personaj yaradın və ya resurs kitabxanasından personaj seçin.", "Сначала создайте персонажа или выберите персонажа в библиотеке ресурсов."],
+  "Select the character you want to export. Other assets will not be used here.": ["İxrac etmək istədiyiniz personajı seçin. Burada digər resurslar istifadə olunmayacaq.", "Выберите персонажа для экспорта. Другие ресурсы здесь не используются."],
   "Save scene as copy": ["Səhnəni nüsxə kimi saxla", "Сохранить копию сцены"],
   "This scene is approved. Save a copy to keep the original.": ["Bu səhnə təsdiqlənib. Orijinalı qorumaq üçün nüsxə saxla.", "Сцена утверждена. Сохраните копию, чтобы сохранить оригинал."],
   "Editing {name}. Save updates this scene; Save as copy makes a separate scene.": ["{name} redaktə olunur. Saxlama bu səhnəni yeniləyir; nüsxə isə ayrı səhnə yaradır.", "Редактируется {name}. Сохранение обновит сцену, а сохранение копии создаст отдельную сцену."],

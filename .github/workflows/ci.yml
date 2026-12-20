@@ -36,6 +36,9 @@ jobs:
           node scripts/check-phaser-scene-browser.js output/phaser-ci/harbor-court-phaser-mcp.zip output/phaser-ci output/phaser-ci/harbor-court-mcp.zip
       - run: npm pack --dry-run
       - run: npm run release:source
+      - name: Install and verify the actual extracted source ZIP
+        if: runner.os == 'Linux'
+        run: node scripts/check-release-source.js
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 15

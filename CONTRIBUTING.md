@@ -25,7 +25,7 @@ Include the OS, Node version, browser, steps and expected result in issue report
 
 1. Update the package version and lockfile together. Check that the install example in the README matches the package name.
 2. Run the checks above, review `npm audit` and inspect `npm pack --dry-run`.
-3. Run `npm run release:source` to generate the source ZIP and SHA-256 file in `output/release/`. The ZIP includes the lockfile, docs, screenshots, tests and GitHub workflow. Extract it into a fresh directory and run `npm ci` and `npm test` there.
+3. Run `npm run release:source` to generate the source ZIP and SHA-256 file in `output/release/`. The ZIP includes the lockfile, runtime templates, samples, docs, screenshots, tests, fixtures and GitHub workflow. Only approved tracked files are included. Run `node scripts/check-release-source.js` to install from a clean extraction, verify representative fixtures and real exports, and check deterministic repacking. For the full release check, also run `npm test` in a fresh extraction.
 4. Use `npm pack` for a local SDK and CLI package. The package is marked private to prevent accidental registry publication.
 
 For GitHub, commit the project files including dotfiles and the lockfile. Review `git status --short` and the staged file list before pushing. Keep databases, provider settings, generated output and dependencies out of commits.
