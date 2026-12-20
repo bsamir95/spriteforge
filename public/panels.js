@@ -1099,7 +1099,7 @@ export async function panelAction(key, v, el) {
         openScene: mapId => panelAction('sceneEditor', mapId) })
     case 'sceneEditor':
     case 'sceneEditorSaved':
-      return openSceneEditor({ dialog, esc, api, change, download, s, project: p,
+      return openSceneEditor({ dialog, esc, api, change, load, download, s, project: p,
         selected: v ? p.assets.find(asset => asset.id === v) : a, openSavedOnStart:key==='sceneEditorSaved', openTileset: () => panelAction('tilesetCreator') })
     case 'environment':
       return dialog(

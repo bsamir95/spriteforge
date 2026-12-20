@@ -1661,3 +1661,5 @@ body.focus #first-use { display: none; }
 .clip-cleanup [aria-live] .preview { width: 100%; max-height: 36vh; object-fit: contain; image-rendering: pixelated; }
 .clip-cleanup [aria-live] { display: grid; gap: 6px; }
 .clip-cleanup .actions { flex-wrap: wrap; }
+#linked-recolor { margin: 10px 0; }
+#sync-preview img { display: block; max-width: 100%; max-height: 250px; image-rendering: pixelated; }

@@ -383,6 +383,49 @@ export function linkedTerrainExport(ctx, map, rendered) {
   return { atlas: pilot.atlasBytes, tileset: pilot.tileset, map: pilot.map }
 }
 
+// Rebuild from the saved authored source and its exact role mapping, never from painted map pixels.
+export function prepareLinkedRecolor(ctx, atlasId, { from, to, sourceTile }) {
+  const atlas = findAsset(ctx.p, atlasId)
+  check(atlas.tileset?.rendererRevision === 4 && atlas.tileset.authoredSourceLayer,
+    'Linked recolor needs a saved authored Blob 47 atlas')
+  const maps = Object.values(ctx.p.assets).filter(a => a.atlasId === atlasId && a.grid)
+  check(maps.length && maps.length <= 24 && maps.reduce((sum, a) => sum + a.width * a.height, 0) <= 12_582_912,
+    'Linked recolor needs 1–24 saved maps within the pixel budget')
+  const inputs = maps.map(a => source(ctx, { assetId:a.id }))
+  const first = inputs[0]
+  const artwork = { ...first.authored.source, data:Buffer.from(first.authored.source.data) }
+  const rawIds = [first.authored.backgroundTileId, ...first.authored.assignments.map(a=>a.tileId),
+    ...first.authored.variants.map(a=>a.tileId)]
+  check(sourceTile === undefined || rawIds.includes(sourceTile), 'Choose an active source tile')
+  const fromRgb = parseInt(from.slice(1),16), toRgb = parseInt(to.slice(1),16)
+  check(fromRgb !== toRgb, 'Pick two different colors')
+  let changedPixels = 0
+  for (const id of sourceTile === undefined ? rawIds : [sourceTile]) {
+    // Single-tile edits intentionally spare the outermost seam pixels.
+    const inset = sourceTile === undefined ? 0 : 1
+    const col = id % first.originalInfo.columns * tileSize, row = Math.floor(id / first.originalInfo.columns) * tileSize
+    for (let y = inset; y < tileSize-inset; y++) for (let x = inset; x < tileSize-inset; x++) {
+      const at = ((row+y)*artwork.w + col+x) * 4
+      if (artwork.data[at+3] === 255 && artwork.data.readUIntBE(at,3) === fromRgb) {
+        artwork.data.writeUIntBE(toRgb,at,3)
+        changedPixels++
+      }
+    }
+  }
+  check(changedPixels > 0, 'No matching color in the selected tile artwork')
+  const authored = readAuthoredAtlas(png(artwork), first.authored.assignments, first.authored.backgroundTileId, first.authored.variants)
+  const updates = inputs.map(input => {
+    const { storedMap } = input
+    const before = inspect(input)
+    assertMatchingMap(ctx, before, {})
+    const after = inspect({ ...input, storedAtlas:undefined, image:authored.image, authored })
+    permitted(after)
+    check(same(before.map.cells, after.map.cells), 'Tile IDs changed during tile recolor')
+    return { map:storedMap, before, after, changed:!before.preview.data.equals(after.preview.data) }
+  })
+  return { atlas, changes:updates, artwork, changedPixels }
+}
+
 function save(ctx, pilot, name) {
   permitted(pilot)
   const { p, store } = ctx

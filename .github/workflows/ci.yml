@@ -54,6 +54,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
       - run: node scripts/check-scene-save-browser.js
+      - run: node scripts/check-tileset-sync-browser.js output/playwright/tileset-sync
       - run: node scripts/check-editor-drawing-browser.js output/playwright/editor-drawing
       - run: node scripts/check-drawing-tools-browser.js
       - run: node scripts/check-editor-qol-browser.js output/playwright/editor-qol

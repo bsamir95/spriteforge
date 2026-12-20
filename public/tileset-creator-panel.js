@@ -11,6 +11,8 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     label('No PNG selected.') + '</p></div>'
   let draft, source, accepted, waterOptions, stroke, authored, authoredData, selectedSlot, savedMap, busy = false
   const undo = []
+  const linkedAtlases = () => s.p.assets.filter(a => a.tileset?.rendererRevision === 4 &&
+    s.p.assets.some(map => map.grid && map.atlasId === a.id))
   const projectCurrent = () => projectId === s.projectId
   const button = (name, key, style = '') => '<button type="button" data-terrain="' + name +
     '" class="' + style + '">' + label(key) + '</button>'
@@ -34,6 +36,15 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     '<div class="row terrain-actions">' + button('preview', 'Preview terrain') + button('reset', 'Reset practice map') +
     (selectedAsset?.grid ? button('existing', 'Use selected tilemap layout') : '') + button('detach', 'Generate a new atlas') +
     button('save', 'Save editable tileset') + button('export', 'Download tileset ZIP') + '</div>' +
+    '<details id="linked-recolor"><summary>' + label('Recolor a linked atlas') + '</summary>' +
+    '<p class="muted">' + label('Recolor a saved authored Blob 47 atlas without rebuilding its maps. Enter a source slot to change only its interior; leave it blank to recolor the whole atlas.') + '</p>' +
+    '<label class="control">' + label('Saved authored atlas') + '<select name="syncAtlas"></select></label>' +
+    '<div class="split"><label class="control">' + label('Original hex color') + '<input name="syncFrom" placeholder="#445566" maxlength="7" pattern="#[0-9A-Fa-f]{6}"></label>' +
+    '<label class="control">' + label('Replacement hex color') + '<input name="syncTo" placeholder="#556677" maxlength="7" pattern="#[0-9A-Fa-f]{6}"></label>' +
+    '<label class="control">' + label('Source tile slot (optional)') + '<input name="syncSlot" type="number" min="0" max="55" step="1"></label></div>' +
+    '<div class="row terrain-actions">' + button('previewSync','Preview linked recolor') +
+    button('applySync','Apply to linked scenes','primary') + '</div>' +
+    '<p id="sync-status" role="status"></p><div id="sync-preview"></div></details>' +
     '<section class="terrain-next-step" id="terrain-next-step" hidden><div><strong>' + label('Your map is saved') + '</strong>' +
     '<p class="muted">' + label('Use this exact map to place scenery, set a spawn and export a playable Godot scene.') +
     '</p></div>' + button('scene', 'Continue in Scene Editor', 'primary') + '</section>' +
@@ -75,6 +86,14 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
   const rows = form.elements.terrainRows
   const map = $('#terrain-map')
   const { terrainPair, terrainSystem, terrainEdge, terrainSurface, terrainPreset } = form.elements
+  const { syncAtlas, syncFrom, syncTo, syncSlot } = form.elements
+  let reviewedSync
+  function populateSync() {
+    const atlases = linkedAtlases()
+    const selected = syncAtlas.value || selectedAsset?.atlasId || selectedAsset?.id
+    syncAtlas.replaceChildren(...atlases.map(a => new Option(a.name, a.id, false, a.id === selected)))
+    $('#linked-recolor').hidden = !atlases.length
+  }
   const path = () => !authoredData && terrainPair.value !== 'grass-water'
   const presetLabels = { 'grass-water': 'Grass and water', 'grass-stone': 'Mossy stone path',
     'grass-flagstone': 'Weathered flagstone path', 'grass-soil': 'Worn soil path' }
@@ -109,6 +128,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
         (selectedSlot === undefined || !authoredData?.assignments?.length || isAlternate(selectedSlot))
       el.disabled = busy || el.dataset.terrain === 'scene' && !canOpenScene || locked || noAuthoredSelection || noBaseTiles || (['save', 'export'].includes(el.dataset.terrain) && !fresh) || (el.dataset.terrain === 'undo' && !undo.length) || (el.dataset.terrain === 'blank' && !draft?.length)
     }
+    $('[data-terrain=applySync]').disabled = busy || !reviewedSync || reviewedSync.version !== s.version
     const detach = $('[data-terrain=detach]')
     if (detach) detach.hidden = !source || !!authoredData
   }
@@ -171,6 +191,64 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     img.alt = t(key)
     img.src = 'data:image/png;base64,' + data
     return img
+  }
+  function clearSync() {
+    reviewedSync = undefined
+    $('#sync-preview').replaceChildren()
+    $('#sync-status').textContent = ''
+    controls()
+  }
+  for (const field of [syncAtlas,syncFrom,syncTo,syncSlot]) field.addEventListener('input', clearSync)
+  async function recolorLinked(apply) {
+    if (apply && (!reviewedSync || reviewedSync.version !== s.version)) return clearSync()
+    const version = s.version
+    const args = { assetId:syncAtlas.value, from:syncFrom.value.trim(), to:syncTo.value.trim(),
+      ...(syncSlot.value === '' ? {} : { sourceTile:syncSlot.valueAsNumber }) }
+    if (!apply && (![args.from,args.to].every(hex => /^#[0-9A-Fa-f]{6}$/.test(hex)) || !syncSlot.reportValidity())) {
+      $('#sync-status').textContent = t('Enter two hex colors such as #445566.')
+      return
+    }
+    const panel = $('#sync-preview'), note = $('#sync-status')
+    const summarize = result => t('{pixels} pixels · {maps} maps · {scenes} scenes', {
+      pixels:result.changedPixels,maps:result.updatedMaps.length,scenes:result.updatedScenes.length,
+    })
+    busy = true
+    controls()
+    try {
+      if (apply) {
+        const result = await change('tileset.recolor_linked',
+          { ...reviewedSync.args, expectedVersion:version, review:reviewedSync.review })
+        if (!form.isConnected || !projectCurrent()) return
+        clearSync()
+        note.textContent = t('Linked recolor saved. One Undo restores it.') + ' ' + summarize(result)
+        if (source && result.updatedMaps.some(map => map.id === source)) await preview()
+        else invalidate()
+      } else {
+        panel.replaceChildren()
+        reviewedSync = undefined
+        note.textContent = t('Reviewing linked recolor…')
+        const {result} = await api('tileset.preview_recolor_linked', { ...args, expectedVersion:version })
+        if (!form.isConnected || !projectCurrent() || version !== s.version) return
+        reviewedSync = { args, version, review:result.reviewedVersion }
+        note.textContent = summarize(result)
+        const legend = document.createElement('p')
+        legend.className = 'muted'
+        legend.textContent = t('Before on the left, after on the right.')
+        panel.append(legend,image(result.data,'Terrain before and after recolor'))
+        const affected = [...result.updatedMaps, ...result.updatedScenes].map(a=>a.name)
+        if (affected.length) {
+          const names = document.createElement('p')
+          names.className = 'muted'
+          names.textContent = affected.join(' · ')
+          panel.append(names)
+        }
+      }
+    } catch (e) {
+      if (form.isConnected) note.textContent = errorText(e)
+    } finally {
+      busy = false
+      if (form.isConnected) controls()
+    }
   }
   function render(result) {
     $('#terrain-preview').replaceChildren(image(result.data, 'Terrain preview'))
@@ -514,6 +592,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       if (!form.isConnected || !projectCurrent()) return
       const result = await change('tileset.import', { data, expectedVersion: version }, true)
       if (!form.isConnected || !projectCurrent()) return
+      populateSync()
       clearAuthored()
       source = result.assetId
       undo.length = 0
@@ -622,6 +701,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       if (canContinue()) openScene(savedMap.id)
       return
     }
+    if (key === 'previewSync' || key === 'applySync') return recolorLinked(key === 'applySync')
     if (key === 'baseTiles') return generateBaseTiles()
     if (key === 'authoredRole') return assignRole()
     if (key === 'authoredExit') {
@@ -676,6 +756,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
           const saved = await change('tileset.save', { ...accepted.args, expectedVersion: accepted.version }, true)
           if (!form.isConnected || !projectCurrent()) return
           accepted.version = s.version
+          populateSync()
           savedMap = { id: saved.assetId, key: accepted.mapKey }
           return status('Editable tileset saved to Asset Library.')
         }
@@ -687,5 +768,6 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       finally { busy = false; if (form.isConnected) controls() }
     }
   })
+  populateSync()
   preview()
 }

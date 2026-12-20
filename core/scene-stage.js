@@ -147,6 +147,19 @@ function prepare(ctx, o) {
   }
   return {scene,map,width,height,terrain,props,preview,player}
 }
+
+export function refreshLinkedScenePreview(ctx, target) {
+  editable(target)
+  const layer = target.layers[0]
+  check(target.layers.length === 1 && layer.locked && !layer.mask && !layer.vector && !layer.attachment &&
+    !layer.x && !layer.y && layer.opacity === 1 && layer.visible && layer.blend === 'normal' &&
+    target.frames.length === 1 && !Object.keys(target.frames[0].overrides).length,
+  'Linked scene preview has custom edits. Restore its original preview before syncing terrain.')
+  const { preview } = prepare(ctx, { assetId:target.id })
+  check(preview.w === target.width && preview.h === target.height, 'Linked scene preview dimensions have changed')
+  layer.pixels = ctx.store.put(preview)
+  update(target, [layer.id])
+}
 const publicResult = p => ({ scene:p.scene,width:p.width,height:p.height,tileSize })
 const example = {scene:{mapId:'existing-tileset-map',spawn:[1,1],blocked:[],props:[]}}
 register('scene.stage.preview','Preview a linked tilemap, static props, blocked cells, player start and optional library player without writing.',

@@ -1,7 +1,7 @@
 import { t, errorText } from './i18n.js'
 import { scenePlayerClips, scenePlayerViews } from './scene-player-clips.js'
 
-export function openSceneEditor({ dialog, esc, api, change, download, s, project, selected, openTileset, openSavedOnStart = false }) {
+export function openSceneEditor({ dialog, esc, api, change, load, download, s, project, selected, openTileset, openSavedOnStart = false }) {
   const projectId = s.projectId
   const label = key => esc(t(key))
   const maps = project.assets.filter(a => a.grid && a.atlasId && a.tileSize === 32)
@@ -64,11 +64,11 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
   const f = form.elements
   const board = $('#stage-board')
   const assetName = id => project.assets.find(a => a.id === id)?.name ?? id
-  let scene, accepted, timer, editingId, revision = 0, busy = false
+  let scene, accepted, timer, editingId, revision = 0, busy = false, mustReopen = false
   const current = () => form.isConnected && projectId === s.projectId
   const status = (key, params) => { if (current()) $('#stage-status').textContent = t(key, params) }
   const error = e => { if (current()) $('#err').textContent = errorText(e) }
-  const state = () => accepted?.version === s.version && accepted?.revision === revision
+  const state = () => !mustReopen && accepted?.version === s.version && accepted?.revision === revision
   const refreshSaved = (selectedId=editingId) => {
     saved=s.p.assets.filter(a=>a.sceneStage)
     f.stageSaved.replaceChildren(...saved.map(a=>new Option(a.name,a.id)))
@@ -390,4 +390,44 @@ export function openSceneEditor({ dialog, esc, api, change, download, s, project
   const heading = $('#dialog-title')
   heading.tabIndex = -1
   heading.focus({ preventScroll: true })
+  // Workspace polling normally pauses behind dialogs. Track versions while this
+  // editor is open without replacing the user's working scene draft.
+  let polling = false
+  const freshness = setInterval(async () => {
+    if (!current()) return clearInterval(freshness)
+    if (polling || busy || !scene || document.hidden || !load || mustReopen) return
+    const source = s.p.assets.find(a=>a.id===scene.mapId)
+    if (!s.p.assets.some(a=>a.id===source?.atlasId && a.tileset?.rendererRevision===4)) return
+    polling = true
+    try {
+      const versionBefore = s.version
+      const {version} = await (await fetch('/api/version?projectId=' + encodeURIComponent(projectId))).json()
+      if (!current() || busy || s.version !== versionBefore || version === versionBefore) return
+      const checkedMap = scene.mapId
+      const beforeMap = s.p.assets.find(a=>a.id===checkedMap)
+      const checkedScene = editingId
+      const beforeScene = s.p.assets.find(a=>a.id===checkedScene)
+      await load()
+      if (!current() || busy || scene?.mapId !== checkedMap || editingId !== checkedScene) return
+      const afterMap = s.p.assets.find(a=>a.id===checkedMap)
+      const afterScene = s.p.assets.find(a=>a.id===checkedScene)
+      const sameLayout = afterMap && beforeMap && afterMap.atlasId === beforeMap.atlasId &&
+        JSON.stringify(afterMap.grid) === JSON.stringify(beforeMap.grid)
+      const sameSavedScene = !checkedScene || (beforeScene && afterScene && beforeScene.name === afterScene.name &&
+        JSON.stringify(beforeScene.sceneStage) === JSON.stringify(afterScene.sceneStage))
+      if (!sameLayout || !sameSavedScene) {
+        mustReopen = true
+        clearTimeout(timer)
+        revision++
+        accepted = undefined
+        refreshSaved(checkedScene)
+        controls()
+        status('The saved scene or map layout changed in another tab. Close and reopen Scene Editor before saving.')
+        return
+      }
+      refreshSaved()
+      schedule()
+    } catch { /* The current preview remains usable when the local server reconnects. */ }
+    finally { polling = false }
+  }, 1500)
 }
