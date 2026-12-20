@@ -42,6 +42,8 @@ try{
     assert.deepEqual(looks.map(x=>x.name),['Flat','Cartoon','Color Wash','Ink','Neon'])
     assert.ok(looks.every(x=>x.width===384&&x.height===256))
     assert.equal(new Set(looks.map(x=>x.source)).size,5)
+    const screenshot=process.argv.find(v=>v.startsWith('--screenshot='))?.slice(13)
+    if(screenshot)await d.screenshot({path:resolve(screenshot),animations:'disabled'})
     console.log('Chromium: the authored market counter compares in all five looks without scaling the scene.')
   }
   assert.doesNotMatch(await d.getByLabel('Scene player',{exact:true}).locator('option:checked').innerText(),/Test avatar/)

@@ -42,6 +42,28 @@ try {
   assert.equal(mcp.images.length,5)
   assert.deepEqual(mcp.images,viaSdk.items.map(x=>x.data))
   assert.deepEqual(mcp.result.items.map(x=>x.id),viaSdk.items.map(x=>x.id))
+  if(process.argv[2]){
+    const folder=process.argv[2]
+    const {id:projectId}=(await invoke('project.import_file',{
+      data:(await readFile(join(folder,'caspian-market.spriteforge'))).toString('base64'),
+    })).result
+    const {assets}=(await invoke('workspace.inspect',{},projectId)).result
+    const counter=assets.find(a=>a.name==='Sea-glass Market Counter')
+    const rack=assets.find(a=>a.name==='Fishers’ Buoy Rack')
+    const scene=assets.find(a=>a.name==='Caspian Fish Market')
+    assert.ok(counter&&rack&&scene)
+    const vars={assetId:scene.id,focusPropIndex:14}
+    const m=await invoke('scene.stage.compare_styles',vars,projectId)
+    const sdkProof=(await sdk.call('scene.stage.compare_styles',{projectId,...vars})).result
+    assert.equal(m.result.linkedProps,2)
+    assert.deepEqual(m.images,sdkProof.items.map(x=>x.data))
+    for(const [i,{id}] of m.result.items.entries()){
+      assert.equal(m.images[i],(await readFile(join(folder,'arcade-'+id+'.png'))).toString('base64'))
+    }
+    const market=(await invoke('scene.stage.preview',{assetId:scene.id},projectId)).images
+    assert.equal(market[0],(await readFile(join(folder,'caspian-market.png'))).toString('base64'))
+    console.log('Compact MCP: actual packaged market reopened; two linked props, five native PNGs byte-identical to SDK and delivered scene images.')
+  }
   console.log('Compact MCP: recipe saved, carried to a different drawing/project, local style isolated; all five native PNG images match SDK.')
 }finally{
   await client.close()
