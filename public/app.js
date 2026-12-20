@@ -2,6 +2,7 @@ import { mirrorPoints, pencilPoints } from './draw-geometry.js'
 import { renderFirstUse } from './guidance.js'
 import { panelAction } from './panels.js'
 import { supportsPixelEffects } from './pixel-effects-panel.js'
+import { bindMirrorGuides } from './mirror-guides.js'
 import { t, setLocale, optionLabel, errorText } from './i18n.js'
 import { readPreferences, applyTheme, browserValue, remember } from './preferences.js'
 import { clipOrder, clipSettings } from './clips.js'
@@ -306,7 +307,7 @@ function options() {
     if (input) input.onchange = () => {
       const key = 'mirror' + axis.toUpperCase()
       if (!input.validity.valid) { input.value = s[key] ?? ''; return }
-      s[key] = input.value === '' ? undefined : Number(input.value)
+      setMirrorAxis(axis, input.value === '' ? undefined : Number(input.value))
     }
   }
   $('#opacity').oninput = (e) => {
@@ -315,6 +316,7 @@ function options() {
   $('#canvas').style.imageRendering = asset().renderer && asset().renderer !== 'pixel' ? 'auto' : 'pixelated'
   $('#board').style.cursor =
     { hand: 'grab', move: 'move', zoom: 'zoom-in', picker: 'copy' }[s.tool] || 'crosshair'
+  mirrorGuides.render()
 }
 function inspector() {
   const a = asset(),
@@ -555,6 +557,7 @@ function renderOnion(a, solo = s.solo ? s.layer : '') {
 function renderImage() {
   const a = asset()
   if (!a) return
+  mirrorGuides.render()
   const solo = s.mode === 'animation' && s.solo ? s.layer : ''
   showImage(preview(a.id, s.frame, solo), $('#canvas'))
   let ov = $('#overlay')
@@ -687,6 +690,7 @@ function play() {
   }
   queuePlayback(tick, asset().frames[s.frame].duration)
   renderOnion(a)
+  mirrorGuides.render()
   dock()
   icons()
 }
@@ -756,6 +760,7 @@ export async function action(cmd, el, event) {
     case 'selectLayer':
       s.layer = v
       if (s.solo) renderImage()
+      else mirrorGuides.render()
       if (s.mode === 'animation') dock()
       inspector()
       icons()
@@ -1003,6 +1008,7 @@ document.addEventListener('contextmenu', (e) => {
   e.preventDefault()
   if (row) {
     s.layer = row.dataset.layer
+    mirrorGuides.render()
     inspector()
     menu(
       null,
@@ -1121,6 +1127,33 @@ for (const grip of document.querySelectorAll('.resize')) {
   }
 }
 const ws = $('#workspace')
+const board = $('#board')
+function layerOrigin(a, l) {
+  const index = s.mode === 'animation' ? s.frame : 0
+  const override = a.frames[index]?.overrides?.[l.id]
+  return [l.x + (override?.x ?? 0), l.y + (override?.y ?? 0)]
+}
+function describeMirrorAxis(axis) {
+  const a = asset(), l = layer()
+  if (!a || !l || a.skeleton || a.styleFamily || l.attachment ||
+      a.rigs?.some(rig => rig.layers.includes(l.id)) || drag || playing ||
+      (s.paintTiles && a.grid) || !['studio', 'animation'].includes(s.mode) ||
+      !['pencil', 'eraser', 'line', 'rectangle', 'ellipse'].includes(s.tool) ||
+      (s.mirror !== axis && s.mirror !== 'both')) return null
+  const count = axis === 'x' ? a.width : a.height
+  const value = s['mirror' + axis.toUpperCase()]
+  return { count, automatic: value === undefined,
+    value: value ?? layerOrigin(a, l)[axis === 'x' ? 0 : 1] + (count - 1) / 2,
+    context: [s.projectId, a.id, l.id, s.mode, s.frame, a.width, a.height].join('/') }
+}
+function setMirrorAxis(axis, value) {
+  s['mirror' + axis.toUpperCase()] = value
+  const input = $('#mirror-axis-' + axis)
+  if (input) input.value = value ?? ''
+  mirrorGuides.render()
+}
+const mirrorGuides = bindMirrorGuides({ board, container: $('#mirror-guides'),
+  describe: describeMirrorAxis, setValue: setMirrorAxis, t })
 ws.onwheel = (e) => {
   if (asset() && !e.target.closest('#rail')) {
     e.preventDefault()
@@ -1128,7 +1161,7 @@ ws.onwheel = (e) => {
   }
 }
 ws.onpointerdown = (e) => {
-  if (!asset() || e.target.closest('button,#rail,#view') || playing || drag) return
+  if (!asset() || e.target.closest('button,#rail,#view') || playing || drag || mirrorGuides.dragging) return
   let tool = e.button === 1 || s.space ? 'hand' : s.tool
   if (!e.target.closest('#board') && tool !== 'hand') return
   let [x, y] = pos(e)
@@ -1195,9 +1228,7 @@ function ghost() {
   if (tool === 'pencil' && !s.paintTiles && l && !l.hasMask && !a.hasSelection && !a.skeleton && !l.attachment &&
       !a.rigs?.some(rig => rig.layers.includes(l.id)) && s.size === 1 && (s.brush.spacing ?? 1) === 1 &&
       (s.brush.pattern ?? 'solid') === 'solid' && s.radial === 1 && (s.pixelPerfect || s.mirror !== 'none')) {
-    const override = a.frames[s.mode === 'animation' ? s.frame : 0]?.overrides?.[l.id]
-    const off = s.mode === 'animation' || override?.cel ? override : undefined
-    const lx = l.x + (off?.x ?? 0), ly = l.y + (off?.y ?? 0)
+    const [lx, ly] = layerOrigin(a, l)
     const { mirrorX = lx + (a.width-1)/2, mirrorY = ly + (a.height-1)/2 } = mirrorAxes(a)
     const drawn = new Set()
     pencilPoints(points, s.pixelPerfect, (x,y) => mirrorPoints(x,y,s.mirror,mirrorX,mirrorY,(u,v) => {

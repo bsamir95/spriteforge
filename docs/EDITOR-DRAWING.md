@@ -5,7 +5,7 @@ Start with a blank raster canvas in Studio. The canvas is still the source of tr
 | Tool | Try it | Scope |
 | --- | --- | --- |
 | Pixel Perfect | Select the Pencil, enable **Pixel Perfect**, and draw a small elbow. The extra corner in that stroke is skipped. | Solid 1 px pencil; previously painted pixels, larger brushes and eraser strokes are preserved. |
-| Mirror drawing | Choose left/right, top/bottom, or both. Enter the mirror axis in the corresponding canvas field or leave it blank for the layer center. | Whole- or half-pixel coordinates on unposed raster layers. Off-canvas reflections are clipped. |
+| Mirror drawing | Choose left/right, top/bottom, or both. Drag the X or Y handle at the canvas edge, or enter a coordinate in its field. With a handle focused, arrows move half a pixel, Shift+arrow moves one pixel, and Enter returns to the layer center. | Whole- or half-pixel coordinates on unposed raster layers. Off-canvas reflections are clipped. Moving a guide does not edit the artwork. |
 | Onion Skin | In Animation, turn **Onion skin** on and open **Onion skin settings**. | Up to three frames each way, previous in red and next in blue. Opacity is adjustable. Ghosts follow playback order, stop at clip boundaries, and are not exported. |
 | Pixel effects | On a static raster layer, open Properties → **Pixel effects**. Try 1 px contour, offset shadow, or interior shade. Preview, then create an editable copy. | Effects preserve the source. Interior shade uses an explicit light direction, depth, shade color and optional dithering. Requires standalone static artwork and, for outside effects, sufficient transparent margin. |
 

@@ -30,6 +30,7 @@ const files = {
   '/studio.css': ['public/studio.css', 'text/css'],
   '/app.js': ['public/app.js', 'text/javascript'],
   '/draw-geometry.js': ['public/draw-geometry.js', 'text/javascript'],
+  '/mirror-guides.js': ['public/mirror-guides.js', 'text/javascript'],
   '/onion-skin.js': ['public/onion-skin.js', 'text/javascript'],
   '/pixel-effects-panel.js': ['public/pixel-effects-panel.js', 'text/javascript'],
   '/frame-sfx-panel.js': ['public/frame-sfx-panel.js', 'text/javascript'],

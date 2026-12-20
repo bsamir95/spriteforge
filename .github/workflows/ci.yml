@@ -55,6 +55,7 @@ jobs:
       - run: npm run test:browser
       - run: node scripts/check-scene-save-browser.js
       - run: node scripts/check-editor-drawing-browser.js output/playwright/editor-drawing
+      - run: node scripts/check-drawing-tools-browser.js
       - run: node scripts/check-scene-frame-sfx.js
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()

@@ -720,6 +720,50 @@ aside {
   background-image:
     linear-gradient(#eee2 1px, transparent 1px), linear-gradient(90deg, #eee2 1px, transparent 1px);
 }
+#mirror-guides { z-index: 2; }
+.mirror-guide { position: absolute; pointer-events: none; }
+.mirror-guide[hidden], #mirror-guides[hidden] { display: none; }
+.mirror-guide-x {
+  --guide-color: #6edbff;
+  left: var(--guide-pos);
+  top: 0;
+  height: 100%;
+  border-left: 1px dashed var(--guide-color);
+}
+.mirror-guide-y {
+  --guide-color: #ffce82;
+  top: var(--guide-pos);
+  left: 0;
+  width: 100%;
+  border-top: 1px dashed var(--guide-color);
+}
+.mirror-guide.outside { opacity: .62; }
+#board .mirror-guide button {
+  position: absolute;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  width: 26px;
+  height: 26px;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid var(--guide-color);
+  background: #202736;
+  color: var(--guide-color);
+  box-shadow: 0 0 0 1px #050810c9;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 6px;
+}
+.mirror-guide-x button { top: -3px; left: -1px; transform: translate(-50%, -100%); cursor: ew-resize; }
+.mirror-guide-y button { left: -3px; top: -1px; transform: translate(-100%, -50%); cursor: ns-resize; }
+#board .mirror-guide button:focus-visible, #board .mirror-guide button.moving {
+  outline: 2px solid var(--guide-color);
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  #board .mirror-guide button { width: 34px; height: 34px; }
+}
 #rail,
 #view {
   position: absolute;
