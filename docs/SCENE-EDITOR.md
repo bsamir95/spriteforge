@@ -65,4 +65,6 @@ To regenerate and verify this specific demonstration:
 3. Verify the Phaser ZIP: `node scripts/check-phaser-scene-browser.js output/phaser-export/harbor-court-phaser-mcp.zip output/phaser-export output/phaser-export/harbor-court-mcp.zip`. Set `CHROMIUM` to the executable path if the system Chromium is not usable.
 4. For the Studio export button proof, run `node scripts/check-phaser-download-browser.js` (set `SPRITEFORGE_BROWSER_PATH` for a custom Chromium binary).
 
+Windows verification (2026-12-20, candidate `f09d753`): Microsoft Edge ran the Harbor Court proof at 30 and 60 physics FPS. Both passed movement, colliders, draw order and pixel checks, and neither run left a temporary scene directory. The browser also passed scene update, copy and Undo.
+
 The resulting ZIP includes Phaser and the assets. Extract it and run `node serve.mjs`, then open the printed loopback URL. Move with the arrow keys or WASD. No install or internet access is needed to play that ZIP. The demo and the Scene Editor ZIP share the runtime code. This is a playable Phaser project, not an editor terrain brush or a game deployment service.
