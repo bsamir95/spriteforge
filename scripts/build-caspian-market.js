@@ -7,7 +7,12 @@ import { baseTileAtlas } from '../core/base-tile-atlas.js'
 import { blit, bounds, decode, png } from '../core/raster.js'
 import { dayArcade, dayArcadeRecipe } from '../sample/caspian-quay/day-arcade.js'
 
-const arcade=process.argv.includes('--arcade')
+import { buoyRack,tackleBasket } from '../sample/caspian-quay/mooring-gear.js'
+
+const prop=process.argv.find(v=>v.startsWith('--tackle='))?.slice(9)
+assert.ok(!prop||['rack','basket'].includes(prop),'Use --tackle=rack or --tackle=basket')
+const tackle=prop==='rack'?buoyRack:prop==='basket'?tackleBasket:null
+const arcade=process.argv.includes('--arcade')||!!tackle
 
 const path=resolve(process.argv[2]??'output/caspian-market')
 const e=new Engine(':memory:')
@@ -51,6 +56,7 @@ for(const [slug,name] of Object.entries(names)){
 }
 if(arcade){
   ids.arcade=go('style_family.create',dayArcade).assetId
+  if(tackle)ids.tackle=go('style_family.create',tackle).assetId
   go('style_family.recipe_apply',{recipe:dayArcadeRecipe})
 }
 const grid=Array(8).fill('111111111000')
@@ -96,6 +102,7 @@ if(arcade){
     places[index][1]=x
     places[index][2]=y
   }
+  if(tackle)places[15]=['tackle',240,201,18,8]
 }
 const [dockSlug,dockX,dockY]=places.find(([slug])=>slug==='dock')
 const dockRaster=await raster(dockSlug)
@@ -138,7 +145,11 @@ if(arcade){
   const version=e.call('workspace.inspect',{projectId}).version
   const {items,linkedProps,viewport}=go('scene.stage.compare_styles',{assetId:stage.assetId,focusPropIndex:14})
   assert.equal(e.call('workspace.inspect',{projectId}).version,version)
-  assert.equal(linkedProps,1)
+  assert.equal(linkedProps,tackle?2:1)
+  const linkedBounds=[[14,dayArcade],...(tackle?[[15,tackle]]:[])].map(([index,art])=>{
+    const [,x,y]=places[index]
+    return [x-art.width/2,y-art.height,art.width,art.height]
+  })
   assert.equal(new Set(items.map(item=>item.data)).size,5)
   const base=decode(Buffer.from(data,'base64'))
   let changed=0
@@ -149,13 +160,35 @@ if(arcade){
       const a=(y*base.w+x)*4, b=((y-viewport.y)*im.w+x-viewport.x)*4
       if(base.data.readUInt32BE(a)===im.data.readUInt32BE(b)) continue
       assert.notEqual(item.id,'cartoon','Active render and selected atlas look disagree')
-      assert.ok(x>=174&&x<256&&y>=129&&y<185,'A nonlinked pixel changed outside the counter')
+      assert.ok(linkedBounds.some(([l,t,w,h])=>x>=l&&x<l+w&&y>=t&&y<t+h),'A pixel changed outside the linked artwork')
       changed++
     }
     await writeFile(join(path,'arcade-'+item.id+'.png'),Buffer.from(item.data,'base64'))
   }
   assert.ok(changed>300)
   const original=go('style_family.preview',{assetId,style:'cartoon'}).data
+  if(tackle){
+    const arg={assetId:ids.tackle,style:'cartoon'}
+    const second=go('style_family.preview',arg).data
+    assert.equal(run(reopened,'style_family.preview',arg).data,second)
+    const secondLooks=()=>items.map(({id:style})=>run(reopened,'style_family.preview',{...arg,style}).data)
+    const secondBefore=secondLooks()
+    assert.equal(new Set(secondBefore).size,5)
+    run(reopened,'style_family.edit',{assetId:ids.tackle,
+      pathId:tackle===buoyRack?'frame-posts':'base-rim',
+      d:tackle===buoyRack?'M4 5 L27 1 L30 5 V24 H26 V9 L8 11 V24 H4 Z':'M4 10 L12 3 H24 L31 10 L25 15 L15 16 L5 13 Z'})
+    assert.ok(secondLooks().every((render,i)=>render!==secondBefore[i]))
+    assert.equal(run(reopened,'style_family.preview',{assetId,style:'cartoon'}).data,original)
+    run(reopened,'history.undo')
+    assert.deepEqual(secondLooks(),secondBefore)
+    const secondReplay=run('woodland','project.create',{name:'Independent asset recipe replay'}).id
+    const {assetId:secondId}=run(secondReplay,'style_family.create',tackle)
+    const secondLook=()=>run(secondReplay,'style_family.preview',{...arg,assetId:secondId}).data
+    assert.notEqual(secondLook(),second)
+    run(secondReplay,'style_family.recipe_apply',{recipe})
+    assert.equal(secondLook(),second)
+    console.log(tackle.name+': independent geometry with exact fresh-project recipe replay and portable reopen.')
+  }
   assert.equal(run(reopened,'style_family.preview',{assetId,style:'cartoon'}).data,original)
   assert.deepEqual(run(reopened,'style_family.recipe_export',{style:'cartoon'}).recipe,recipe)
   const looks=['flat','cartoon','wash','ink','neon']
