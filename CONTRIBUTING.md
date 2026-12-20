@@ -29,3 +29,18 @@ Include the OS, Node version, browser, steps and expected result in issue report
 4. Use `npm pack` for a local SDK and CLI package. The package is marked private to prevent accidental registry publication.
 
 For GitHub, commit the project files including dotfiles and the lockfile. Review `git status --short` and the staged file list before pushing. Keep databases, provider settings, generated output and dependencies out of commits.
+
+### README gallery: native outputs only
+
+The English and Azerbaijani READMEs share the files in `docs/images/native`. Inventory and character images come from the local renderer; the market and bell come from an editable Spriteforge project. Board labels and layouts are presentation only.
+
+From a source checkout with dependencies installed, run:
+
+```sh
+python sample/caspian-quay/market.py output/readme-market
+node scripts/build-caspian-market.js output/readme-market --tackle=rack
+SPRITEFORGE_BROWSER_PATH=/path/to/chromium node scripts/check-blank-to-atlas-browser.js output/readme-market/caspian-market.spriteforge output/atlas-mouse-canvas --click-draw
+node scripts/readme-native-gallery.js
+```
+
+The market input renderer requires Python with Pillow, and the third command uses Chromium to draw the bell via the vector tool and save the editable scene. Pass an alternative output folder and editable market project as the first and second arguments to the gallery script if needed. The character clips in the README loop for display; they do not change the source clip's loop metadata.

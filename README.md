@@ -1,22 +1,16 @@
-![Spriteforge · Local 2D asset studio](docs/images/banner.png)
+# Spriteforge
 
-[![MIT License](https://img.shields.io/badge/license-MIT-8664e6)](LICENSE)
-[![Node.js 24+](https://img.shields.io/badge/Node.js-24%2B-43853d)](#quick-start)
-[Azərbaycanca](docs/README.az.md)
+**A local 2D game asset studio.** Draw and animate sprites, build tile maps, and export playable scenes for Godot or Phaser. The editor, CLI, SDK, REST, and MCP share the same engine.
 
-**A local 2D asset studio for creating, editing, animating, and exporting game art.** Generate layered assets from reproducible recipes, refine them on the canvas, and use the same engine through the browser, CLI, JavaScript SDK, REST, or MCP.
+[Quick start](#quick-start) · [Azərbaycanca](docs/README.az.md) · [MIT License](LICENSE)
 
-## Made with Spriteforge
+![Caspian Fish Market with the handmade quay bell, playable dock, and layered props](docs/images/native/caspian-market.png)
 
-These examples were generated locally with Spriteforge's procedural tools. You can reproduce them with the [showcase scripts](CONTRIBUTING.md).
-
-### One subject, six styles
-
-The same cottage, oak, elixir, and mushrooms in Pixel art, Flat vector, Cartoon, Watercolor, Pen & ink, and Neon.
-
-![Four objects rendered in all six built-in styles](docs/images/styles.png)
+**Caspian Fish Market** is a Spriteforge Scene Editor export at 2× nearest-neighbor scale. The bell was drawn point by point on a blank Spriteforge canvas. The other market props are original sample artwork brought into the editor; the terrain, placements, and export are assembled in Spriteforge. None of the gallery uses the bundled AI starter art.
 
 ## Procedural Asset Generator
+
+![Six 32 px Spriteforge inventory items in a shared 3/4 view](docs/images/native/field-kit.png)
 
 Use the **Generator Lab** to choose a subject, preview a seeded result, and save it as editable layers. **Export → Reusable asset · PNG + JSON** writes a single full-canvas image, its pixel-space pivot, recipe, bounds, palette and hashes. The optional design note is saved as metadata; it does not prompt an external model.
 
@@ -30,7 +24,7 @@ For several assets, use the **Export reusable asset pack ZIP** button in the Ass
 
 Build an editable pixel-art character, give it a set of game actions, and export it without flattening your source project.
 
-![Farmer, Temple Knight, and Orc templates shown from the front, left, right, and back](docs/images/character-templates.png)
+![Four native character variants: orchard keeper, harbor knight, Ashridge runner, and lamplight courier](docs/images/native/character-cast.png)
 
 ### Start with a template or draw your own
 
@@ -40,25 +34,13 @@ Build an editable pixel-art character, give it a set of game actions, and export
 4. Open **Animation** to scrub, play, or edit a clip. For a first hand-drawn loop, duplicate a frame, redraw the second pose, and set the tag and duration in **Frame settings**. Use the same tag across views for directional export. **Animation preview board** plays the views together.
 5. Keep a **.spriteforge** copy for further editing. In **Export**, choose a directional sheet or an engine profile for delivery.
 
-| Idle | Walk | Run |
-| --- | --- | --- |
-| ![Idle animation](docs/images/idle.gif) | ![Walk animation](docs/images/walk.gif) | ![Run animation](docs/images/run.gif) |
-
 ### Animation gallery
 
-| Watering | Mining | Scythe |
-| --- | --- | --- |
-| ![Keeper waters the ground](docs/images/animation-gallery/water.gif) | ![Keeper swings a pickaxe](docs/images/animation-gallery/mine.gif) | ![Keeper swings a scythe](docs/images/animation-gallery/scythe.gif) |
-| **Cast a line** | **Wait for a bite** | **Reel in** |
-| ![Keeper casts a fishing line](docs/images/animation-gallery/fish-cast.gif) | ![Keeper holds the fishing rod](docs/images/animation-gallery/fish-wait.gif) | ![Keeper reels the line in](docs/images/animation-gallery/fish-reel.gif) |
-| **Knight: heavy attack** | **Orc: dodge** | **Courier: carry walk** |
-| ![Knight heavy attack](docs/images/animation-gallery/heavy-attack.gif) | ![Orc dodge](docs/images/animation-gallery/dodge.gif) | ![Courier walks with a load](docs/images/animation-gallery/carry-walk.gif) |
+| Mining | Guard | Dodge | Carry |
+| --- | --- | --- | --- |
+| ![Keeper mining](docs/images/native/mining.gif) | ![Knight raising a guard](docs/images/native/guard.gif) | ![Orc dodging](docs/images/native/dodge.gif) | ![Courier walking with a load](docs/images/native/carry.gif) |
 
-[Watch all 37 clips](docs/ANIMATION-GALLERY.md), including planting, harvest, tool swaps, digging, sprint, block, push/pull and expressions. The GIFs use actual Spriteforge frames at 4× and loop here so you can rewatch them; one-shot clips still export as one-shots.
-
-![Copperfield Keeper, Harbor Sentinel, Ashridge Bruiser, and Lantern Courier in three views](docs/images/character-wardrobe.png)
-
-Four editable variants built from the existing templates, with different palettes, equipment and proportions. They are examples of what the generator makes today, not hand-drawn concept art.
+These are actual Spriteforge animation frames. GIFs loop for inspection; one-shot clips still export as one-shots. [Watch all 37 clips](docs/ANIMATION-GALLERY.md) for fishing, watering, harvesting and more.
 
 ### Edit motion without repainting every frame
 
@@ -79,17 +61,11 @@ Four editable variants built from the existing templates, with different palette
 
 [Detailed recipes for rigs, tool actions and layered exports](docs/CHARACTER-ANIMATION-RECIPES.md) · [Game metadata](docs/GAME-METADATA.az.md) · [Visual acceptance checklist](docs/CHARACTER-CREATOR-STANDARD.az.md)
 
-## A generated environment
+## Tileset Creator & Scene Editor
 
-This river clearing uses a grass-and-water tile grid with editable terrain and vegetation layers. In **Environment**, choose rounded or classic edges. Paint foreground with the left mouse button and background with the right. The brush connects fast strokes and updates nearby tiles, including inner corners. The atlas validator checks compatible neighbor pairs for 16, 47 and 256 tile layouts. Use **Environment → Tileset Creator** for the 32×32 Grass + Water, Mossy Stone, and user-authored Blob47 PNG pilots in the [terrain atlas, Tiled and Godot workflow](docs/TILESET-CREATOR.md).
+Build a 32×32 map from painted or imported tiles. For connected terrain, generate or assign the transitions, check compatible seams, then paint on the map. In **Scene Editor**, place props, edit collision footprints, and choose a library character or a test avatar.
 
-![Generated tile-based clearing with a river, trees, bushes and mushrooms](docs/images/environment-scaled.png)
-
-See the [pixel art collection](docs/images/pixel-collection.png) and [cartoon collection](docs/images/cartoon-collection.png) for more local generator output.
-
-The editor screenshot below shows the bundled starter project. Its detailed cottage and other starter artwork were made with an image generator, as documented in [sample artwork notes](sample/PROMPTS.md).
-
-![Spriteforge editor with an AI-generated sample cottage, editable layers, and palette](docs/images/editor.png)
+The market above exports a native Godot TileMapLayer and an offline Phaser project. The quay, pier, water boundaries and props remain separate from the player. [Tileset Creator](docs/TILESET-CREATOR.md) · [Scene Editor](docs/SCENE-EDITOR.md)
 
 ## Quick start
 
@@ -118,30 +94,11 @@ Open the project menu and choose **Save editable project** to download a `.sprit
 
 ## Compare styles before committing an asset
 
-The same **local cottage recipe** is rendered with one seed in Pixel art, Flat vector, Cartoon, Watercolor, Pen & ink, and Neon. This is separate from the imported AI-generated starter cottage in Woodland Tales. Compare does not restyle the starter PNG or other uploaded images. Click a version to inspect it, use **Generate** to save it as editable layers, or export the group as a ZIP.
+![The same quay bell in Flat, Cartoon, Color Wash, Ink, and Neon, rendered from linked geometry in Spriteforge](docs/images/native/quay-bell-styles.png)
 
-![Generator Lab showing the same cottage in six styles side by side](docs/images/compare.png)
+**From a blank canvas:** open **Layer actions → Draw vector shape**, click the corners, close the shape and save the layer. **Link styles from this drawing** keeps the original and creates a linked copy. Change one contour to update five looks. In Scene Editor, select the look for the scene or override a single prop. The preview and exported prop pixels match.
 
-| Output | Best fit |
-| --- | --- |
-| Pixel art PNG | Grid-aligned sprites and icons. Compare edges at native resolution before scaling. |
-| Flat vector, Cartoon, Pen & ink, or Neon SVG | Paths that can scale and be edited in a vector editor. SVG export embeds raster edits when needed. |
-| Watercolor PNG | Painterly sprites with continuous tones and alpha. |
-| Sprite sheet or atlas ZIP | Groups of sprites or animated frames with metadata. Check frame order and crop bounds before import. |
-
-The [style contact sheet](docs/images/styles.png) also compares an oak, potion, and mushroom across all six styles. To rerender this procedural showcase, run `node scripts/showcase.js`. To check a fresh project, a neutral backdrop, and PNG pixel parity across interfaces, see [Local style pilot](docs/LOCAL-STYLE-PILOT.md).
-
-**Linked styles for your own drawings.** Unlike Generator Lab's recipe gallery, [Style Family](docs/LINKED-STYLE-FAMILIES.az.md) starts from your own compatible vector shapes. Move or reshape a part once and preview it in five styles, keep the original drawing, and export any look as PNG or SVG. This is not an automatic PNG restyle feature.
-
-
-<details>
-<summary>In-app guide and settings screenshots</summary>
-
-![Quick start with links to creation, drawing, animation, and delivery tools](docs/images/guide.png)
-
-![Settings with interface language, theme, and canvas defaults](docs/images/settings.png)
-
-</details>
+**Generator Lab → Compare** is a separate workflow: it renders built-in recipes in six styles from one seed. Neither feature automatically converts an arbitrary PNG to a new style. [Linked-style workflow](docs/LINKED-STYLE-FAMILIES.az.md) · [Local generator pilot](docs/LOCAL-STYLE-PILOT.md)
 
 ## Use in a build pipeline
 

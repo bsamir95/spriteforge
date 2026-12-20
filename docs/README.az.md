@@ -1,8 +1,12 @@
-![Spriteforge · Lokal 2D resurs studiyası](images/banner.png)
+# Spriteforge
 
 [English](../README.md)
 
 Spriteforge lokal 2D resurs studiyasıdır. Brauzerdə resurs yaradın, qatları redaktə edin, animasiya hazırlayın və oyun üçün ixrac edin. Eyni mühərrik CLI, JavaScript SDK, REST və MCP ilə işləyir.
+
+![Xəzər balıq bazarı və boş kətandan çəkilmiş liman zəngi](images/native/caspian-market.png)
+
+Bazar səhnəsi Spriteforge-dan ixrac edilib. Zəng proqramın kətanında çəkilib; başqa dekorlar orijinal nümunə qrafikası kimi redaktora gətirilib.
 
 ## Quraşdırma
 
@@ -28,36 +32,28 @@ Mənbə kodundan başladıqda layihələr `data/studio.sqlite` faylında saxlan�
 3. **Studiya** bölməsində qatları redaktə edin və **Xüsusiyyətlər** panelindən keyfiyyəti yoxlayın.
 4. **İxrac** bölməsində PNG, SVG, animasiya, atlas və ya oyun mühərriki paketi seçin.
 
-![Eyni kottecin altı fərqli üslubda müqayisəsi](images/compare.png)
+![Eyni baxış bucağında altı 32 px inventar obyekti](images/native/field-kit.png)
+
+### Öz vektor rəsmin
+
+**Qat əməliyyatları → Vektor forma çək** seç. Küncləri kliklə, formanı bağla və qatı saxla. **Bu rəsmdən üslubları bağla** ilə orijinalı qoruyaraq beş görünüş yarat. PNG avtomatik başqa üsluba çevrilmir.
+
+![Bir liman zəngi və onu paylaşan beş vektor üslubu](images/native/quay-bell-styles.png)
 
 ## Personaj və animasiya studiyası
 
-![Fermer, Temple Knight və orkun ön, sol, sağ və arxa görünüşləri](images/character-templates.png)
+![Spriteforge-da yaradılmış dörd redaktə olunan personaj](images/native/character-cast.png)
 
 1. **Kömək → Personaj qurucusunu aç** seç. Hazır şablonla başla və ya öz 4/8 görünüşünü layihədən, PNG-dən, yaxud boş kətandan yığ. Diaqonal görünüşləri özün çəkirsən. Təkqatlı PNG avtomatik hissələrə bölünmür.
 2. **Animasiya** bölməsində bir kadrın surətini yarat, ikinci pozanı dəyiş və kadr müddətini yaz. İstiqamətli sprite sheet üçün bütün görünüşlərdə eyni klip etiketlərindən istifadə et. İlk dəfə hazır personajla başlamaq istəyirsənsə, dörd istiqamətli modul şablonun standart 24 və ya geniş 37 kliplik dəstini seç.
 3. Qatları, skelet pozasını və vaxtı ayrı redaktə et. Sümük əyrisi kadrlararası FK dəyərlərini yazır. İki sümüklü mesh bir qatı əyir. Animasiyanın yoxlaması mümkün piksel sıçrayışını göstərə bilər; bədii qərar yenə sənindir.
 4. Layihəni redaktə üçün **.spriteforge**, oyun üçün **PNG + JSON**, **Hissələr atlası** və ya mühərrik profili kimi ixrac et. Bütün iş sahəsini tarixçə ilə qorumaq üçün **Layihə → Ehtiyat nüsxə və bərpa** bölməsindən istifadə et.
 
-| Dayanma | Yerimə | Qaçış |
-| --- | --- | --- |
-| ![Dayanma](images/idle.gif) | ![Yerimə](images/walk.gif) | ![Qaçış](images/run.gif) |
+| Mədən işi | Müdafiə | Yayınma | Yük daşıma |
+| --- | --- | --- | --- |
+| ![Külünglə mədən işi](images/native/mining.gif) | ![Cəngavərin müdafiəsi](images/native/guard.gif) | ![Orkun yayınması](images/native/dodge.gif) | ![Kuryerin yük daşıması](images/native/carry.gif) |
 
-Godot-da real oxutma yoxlanılıb. Unity paketi yoxlanılıb, amma Unity Editor-da işə salınmayıb. [Ətraflı personaj və animasiya nümunələri](CHARACTER-ANIMATION-RECIPES.md) · [Vizual qəbul qaydaları](CHARACTER-CREATOR-STANDARD.az.md) · [MCP istifadəsi](../README.md#export-for-a-game-or-automate-with-mcp)
-
-### Animasiya qalereyası
-
-| Suvarma | Mədən | Oraq |
-| --- | --- | --- |
-| ![Suvarma](images/animation-gallery/water.gif) | ![Külünglə mədən işi](images/animation-gallery/mine.gif) | ![Oraqla biçmə](images/animation-gallery/scythe.gif) |
-| **Tilovu at** | **Gözlə** | **Sarğı ilə çək** |
-| ![Tilovu atmaq](images/animation-gallery/fish-cast.gif) | ![Balığı gözləmək](images/animation-gallery/fish-wait.gif) | ![Tilovu çəkmək](images/animation-gallery/fish-reel.gif) |
-
-[Bütün 37 klipə bax](ANIMATION-GALLERY.md). Nümunələr Spriteforge-dan çıxan həqiqi kadrlardır. Burada GIF-lər baxış üçün təkrarlanır; oyunda birdəfəlik kliplər birdəfəlik qalır.
-
-![Dörd redaktə olunan personaj variantı, ön, yan və arxa görünüş](images/character-wardrobe.png)
-
-Bu dörd görünüş hazır şablonların fərqli palitra, avadanlıq və nisbətlərlə hazırlanmış variantlarıdır, ayrıca konsept rəsmi deyil.
+Nümunələr Spriteforge-un öz animasiya kadrlarıdır. [Bütün 37 klipə bax](ANIMATION-GALLERY.md). Godot-da oxutma sınağı keçib. Unity paketi yoxlanılıb, amma Unity Editor-da işə salınmayıb.
 
 ## Xəritə
 
