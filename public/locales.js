@@ -1,5 +1,15 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Draw vector shape": ["Vektor forma çək", "Нарисовать векторную форму"],
+  "Click to place corners. Click the first point to close the shape, or use Close shape. Use arrow keys and Enter on the canvas to place points by keyboard.": ["Küncləri kliklə yerləşdir. Formanı bağlamaq üçün ilk nöqtəyə kliklə və ya «Formanı bağla» düyməsini bas. Klaviaturada oxlarla hərəkət et, Enter ilə nöqtə qoy.", "Щёлкайте, чтобы ставить углы. Для замыкания нажмите первую точку или «Замкнуть форму». Клавиши со стрелками перемещают курсор, Enter ставит точку."],
+  "Next shape color": ["Növbəti formanın rəngi", "Цвет следующей формы"],
+  "Close shape": ["Formanı bağla", "Замкнуть форму"],
+  "Undo point or shape": ["Nöqtəni və ya formanı geri al", "Отменить точку или форму"],
+  "Discard unfinished shape": ["Yarımçıq formanı sil", "Удалить незавершённую форму"],
+  "Vector drawing canvas": ["Vektor rəsm kətanı", "Холст векторного рисования"],
+  "Save vector layer": ["Vektor qatını saxla", "Сохранить векторный слой"],
+  "Drawn shapes": ["Çəkilmiş formalar", "Нарисованные формы"],
+  "{shapes} closed · {points} points in current shape": ["{shapes} bağlı forma · cari formada {points} nöqtə", "{shapes} замкнуто · {points} точек в текущей форме"],
   "Scene style": ["Səhnə üslubu", "Стиль сцены"],
   "Selected prop style": ["Seçilmiş obyektin üslubu", "Стиль выбранного объекта"],
   "Use library styles": ["Kitabxanadakı üslubları saxla", "Использовать стили библиотеки"],

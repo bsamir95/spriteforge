@@ -17,8 +17,24 @@ const outline = [
   ['#96704c','M15 28 H30 V30 H15 Z M21 30 H25 L24 33 H22 Z'],
   ['#589783','M27 8 H29 L30 11 L28 12 L26 10 Z M10 31 H14 V34 H10 Z'],
 ].map(([fill,d])=>({fill,d,stroke:'none'}))
-const input=resolve(process.argv[2]??'output/atlas-night/tackle-rack/caspian-market.spriteforge')
-const output=resolve(process.argv[3]??'output/atlas-blank-canvas')
+const cli=process.argv.slice(2)
+const drawnWithClicks=cli.includes('--click-draw')
+const args=cli.filter(v=>!v.startsWith('--'))
+function polygonPoints(path) {
+  const points=[]
+  let x=0,y=0
+  for(const [,command,a,b] of path.matchAll(/([MLHV])(-?\d+)(?: (-?\d+))?/g)){
+    if(command!=='V')x=Number(a)
+    if(command==='V')y=Number(a)
+    else if(command!=='H')y=Number(b)
+    points.push([x,y])
+  }
+  return points
+}
+const expectedContours=outline.map(({d})=>drawnWithClicks?
+  'M'+polygonPoints(d).map(p=>p.join(' ')).join(' L')+' Z':d)
+const input=resolve(args[0]??'output/atlas-night/tackle-rack/caspian-market.spriteforge')
+const output=resolve(args[1]??'output/atlas-blank-canvas')
 await mkdir(output,{recursive:true})
 const server=await testServer()
 let browser
@@ -68,10 +84,43 @@ try {
   assert.ok(empty.every((v,i)=>i%4!==3||!v),'Canvas was not blank')
 
   await b('Layer actions').click()
-  await b('Vector paths').click()
-  await d.locator('textarea[name=paths]').fill(JSON.stringify(outline,null,2))
-  await action('vector.draw',()=>b('Apply paths').click())
-  await d.waitFor({state:'hidden'})
+  if(drawnWithClicks){
+    await b('Draw vector shape').click()
+    const board=d.getByRole('group',{name:'Vector drawing canvas'})
+    const click=async ([x,y])=>{
+      const [left,top]=await board.evaluate((svg,[x,y])=>{
+        const p=new DOMPoint(x,y).matrixTransform(svg.getScreenCTM())
+        return [p.x,p.y]
+      },[x,y])
+      await page.mouse.click(left,top)
+    }
+    const checkpoint=await api('workspace.inspect')
+    // Exercise keyboard placement, point undo, and discard before drawing.
+    await board.press('Enter')
+    await board.press('ArrowRight')
+    await board.press('Enter')
+    await b('Undo point or shape').click()
+    assert.ok(await b('Save vector layer').isDisabled())
+    await b('Discard unfinished shape').click()
+    assert.match(await d.locator('#sketch-status').innerText(),/^0 closed · 0 points/)
+    for(const [i,{d:geometry,fill}] of outline.entries()){
+      await d.locator('input[name=sketchFill]').fill(fill)
+      const points=polygonPoints(geometry)
+      assert.ok(points.length>=3)
+      for(const point of points) await click(point)
+      if(i===0) await click(points[0])
+      else await b('Close shape').click()
+      assert.match(await d.locator('#sketch-status').innerText(),new RegExp('^'+(i+1)+' closed · 0 points'))
+    }
+    assert.equal((await api('workspace.inspect')).head,checkpoint.head)
+    await action('vector.draw',()=>b('Save vector layer').click())
+    await d.waitFor({state:'hidden'})
+  } else {
+    await b('Vector paths').click()
+    await d.locator('textarea[name=paths]').fill(JSON.stringify(outline,null,2))
+    await action('vector.draw',()=>b('Apply paths').click())
+    await d.waitFor({state:'hidden'})
+  }
   const original=(await api('export.asset',{assetId:source})).data
   await b('Layer actions').click()
   await b('Link styles from this drawing').click()
@@ -79,7 +128,7 @@ try {
   const {assetId:linked}=await action('style_family.adopt',()=>b('Create linked styles').click())
   await d.waitFor({state:'hidden'})
   const inspected=await api('style_family.inspect',{assetId:linked})
-  assert.deepEqual(inspected.layers.flatMap(l=>l.paths.map(p=>p.d)),outline.map(p=>p.d))
+  assert.deepEqual(inspected.layers.flatMap(l=>l.paths.map(p=>p.d)),expectedContours)
   await b('Properties').click()
   await b('Style Family').click()
   const views=d.locator('#family-previews img')
@@ -141,7 +190,7 @@ try {
   assert.equal(reopened.data,expected)
   assert.equal((await api('export.asset',{assetId:source})).data,original)
   assert.deepEqual(errors,[])
-  console.log('Chromium: empty canvas → authored vector contours → linked styles → actual map placement → matched Godot ZIP → editable project reopened unchanged.')
+  console.log('Chromium: empty canvas → '+(drawnWithClicks?'mouse-drawn vector contours':'authored vector contours')+' → linked styles → actual map placement → matched Godot ZIP → editable project reopened unchanged.')
 } finally {
   await browser?.close()
   await server.stop()

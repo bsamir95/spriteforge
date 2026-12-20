@@ -26,3 +26,9 @@
 .stage-style-views img { display:block; max-width:none; image-rendering:pixelated; border-radius:4px; }
 
 .stage-style-views figure > button { margin-top:8px; }
+
+.vector-sketch-board { margin:12px auto; width:var(--sketch-width); max-width:100%; }
+.vector-sketch-board svg { display:block; width:100%; height:auto; cursor:crosshair; touch-action:manipulation;
+  background:repeating-conic-gradient(#39404e 0% 25%, #2a303c 0% 50%) 50% / 16px 16px; }
+.vector-sketch-cursor { opacity:0; }
+.vector-sketch-board svg:focus-visible .vector-sketch-cursor { opacity:1; }

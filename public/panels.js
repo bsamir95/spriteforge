@@ -36,6 +36,7 @@ import { openMeshPanel } from './mesh-panel.js'
 import { openKitEdit } from './kit-edit-panel.js'
 import { openTilesetCreator } from './tileset-creator-panel.js'
 import { openSceneEditor } from './scene-editor-panel.js'
+import { openVectorSketch } from './vector-sketch.js'
 import { openStyleFamily } from './style-family.js'
 import { openStylePalette } from './style-palette.js'
 import { openStyleFinish } from './style-finish.js'
@@ -1409,6 +1410,10 @@ export async function panelAction(key, v, el) {
         mode: 'clear',
         frame: s.mode === 'animation' ? s.frame : undefined,
       })
+    case 'vectorSketch':
+      if (!a || a.styleFamily || a.frames.length!==1 || a.width>512 || a.height>512) return
+      return openVectorSketch({asset:a,fg:s.fg,background:preview(a.id),dialog,esc,
+        save:paths=>apply('vector.draw',{name:t('Drawn shapes'),paths})})
     case 'vector': {
       const paths = l.vector?.paths || [
         {
@@ -1475,6 +1480,8 @@ export async function panelAction(key, v, el) {
         ['renameLayer', 'pencil', 'Rename layer'],
         ...(l && a.layers.length > 1 ? [['attachLayer', 'link', 'Attach layer']] : []),
         ...(l?.attachment ? [['detachLayer', 'unlink', 'Detach layer']] : []),
+        ...(a && !a.styleFamily && a.frames.length===1 && a.width<=512 && a.height<=512
+          ? [['vectorSketch','pen-tool','Draw vector shape']] : []),
         ['vector', 'pen-tool', 'Vector paths'],
         ['flip', 'flip-horizontal', 'Flip horizontal'],
         ['rotate', 'rotate-cw', 'Rotate layer'],

@@ -38,6 +38,7 @@ const files = {
   '/scene-player-clips.js': ['public/scene-player-clips.js', 'text/javascript'],
   '/kit-edit-panel.js': ['public/kit-edit-panel.js', 'text/javascript'],
   '/style-family.js': ['public/style-family.js', 'text/javascript'],
+  '/vector-sketch.js': ['public/vector-sketch.js', 'text/javascript'],
   '/style-palette.js': ['public/style-palette.js', 'text/javascript'],
   '/style-finish.js': ['public/style-finish.js', 'text/javascript'],
   '/style-lettering.js': ['public/style-lettering.js', 'text/javascript'],
