@@ -45,3 +45,9 @@ Style Family-də istədiyiniz önizləməni seçin və **Open editable raster co
 Yalnız bir prop fərqli olmalıdırsa **Style Family → üslubu seç → Edit this asset’s style finish**. Boş sahə layihədəki ayarı götürür; 0 həmin effekti söndürür. Dəyişiklik ancaq seçilmiş üsluba və bu resursa aiddir. Ortaq həndəsəni dəyişdikdə isə beş görünüş yenə yenilənir. Hər əməliyyat bir Undo addımıdır.
 
 MCP, SDK, CLI və REST: `scene.stage.compare_styles`, `style_family.look`, `style_family.recipe_apply`, `style_family.recipe_export`, `style_family.finish_set`. Compact MCP-də `system.invoke` istifadə olunur; müqayisə beş PNG şəkli qaytarır. `node scripts/style-scene-proof.js` eyni ev, sidr ağacı və sandığı olan nümunə layihə yaradır.
+
+### Boş kətandan səhnəyə: Xəzər bazarının liman zəngi
+
+**New asset → New canvas** ilə 36×42 şəffaf kətan aç. **Layer actions → Vector paths** bölməsində öz konturlarını əlavə et; **Link styles from this drawing** yeni bağlı obyekt yaradır, mənbəni saxlayır. **Properties → Style Family** bölməsində konturun rəng rolunu düzəldə bilərsən. Sonra **Environment → Scene Editor** ilə obyekti xəritəyə qoy, görünüşü seç və Godot ZIP-i endir. Bu sınaqda hazır şablon, generativ şəkil və SVG idxalı istifadə olunmayıb. Konturlar hazırda mətn formasında daxil edilir; boş kətanda birbaşa siçanla vektor konturu çəkmək bu axında yoxlanmayıb.
+
+Təkrarlanan brauzer sınağı: `SPRITEFORGE_BROWSER_PATH=/path/to/chromium node scripts/check-blank-to-atlas-browser.js <market.spriteforge> <output-dir>`. Sınaq boş kətanı, orijinalın dəyişməməsini, beş görünüşü, eyni ixrac piksellərini və saxlanılan layihənin yenidən açılmasını yoxlayır.
