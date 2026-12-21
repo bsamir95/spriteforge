@@ -18,7 +18,7 @@ const reasons={
   'invalid-correction':'This correction could not be applied. Undo the latest draft and trace a simpler area.',
   'duplicate-component':'Two wanted marks found the same part. Remove a mark or choose a separate part.',
   'incompatible-boundary':'A traced boundary cannot be combined with several wanted marks. Use one wanted mark with the boundary, or remove the boundary.',
-  'incompatible-refinement':'Preview corrections are unavailable with multiple wanted marks. Refine the canvas selection after confirming.',
+  'incompatible-refinement':'Use the 1 px brush, not polygon corrections, with multiple wanted marks.',
   'outside-selection':'Pick a pixel inside your current canvas selection.',
 }
 
@@ -208,7 +208,7 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
     const operations=corrections.operations
     const args={assetId:asset.id,layerId:layer.id,x:wanted[0],y:wanted[1],useExamples:!additional.length&&examples.checked,
       withinSelection:bound.checked,...(additional.length?{additionalAnchors:[...additional]}:{}),...(exclude?{exclude}:{}),...(boundary.length?{boundary:[...boundary]}:{}),
-      ...(operations.length?{corrections:operations}:{})}
+      ...(operations.length?{[additional.length?'brushCorrections':'corrections']:operations}:{})}
     const {result,version}=await api('reference_part.preview',args)
     if(!modal.open||!sameTarget())return
     if(result.status!=='candidate'||!result.candidate){
@@ -228,12 +228,13 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
     await overlay.img.decode()
     if(!modal.open||!sameTarget())return
     overlay.figure.hidden=false
-    corrections.enable(!additional.length)
+    corrections.enable()
     reviewed={...args,expectedVersion:version,fingerprint:result.fingerprint}
     status.textContent=t('{count} pixels suggested. Inspect the highlighted boundary before confirming.',{count:result.candidate.pixels})
-    if(additional.length)status.append(' '+t(reasons['incompatible-refinement']))
+    if(additional.length)status.append(' '+t('Refine the highlighted selection with the 1 px brush.'))
     else status.append(' '+describeMaterial(result.candidate,t))
     if(result.refinement)status.append(' '+t('Draft: {addedPixels} added · {removedPixels} removed · {blockedPixels} blocked.',result.refinement))
+    if(additional.length&&result.refinement?.blockedPixels)status.append(' '+t('Blocked pixels were left unchanged. Check the current selection, protected regions and guidance marks.'))
     apply.disabled=false;refineButton.disabled=false
   }))
   const confirm=correct=>run(async()=>{
@@ -270,7 +271,7 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
   }
   for(const input of [examples,bound])input.addEventListener('input',clear)
   const corrections=createPreviewCorrections({asset,image:overlay.img,t,preview:()=>scan.click(),
-    status:message=>status.textContent=message,allowInput:()=>!busy&&modal.open&&sameTarget()})
+    status:message=>status.textContent=message,isBrush:()=>additional.length>0,allowInput:()=>!busy&&modal.open&&sameTarget()})
   actions.append(scan,apply,refineButton)
   work.append(pictures,corrections.controls,guideLabel,guidance,coordinates,guideInputs,summary,extraSummary,exampleLabel,boundLabel,actions)
   clear();drawGuidance()

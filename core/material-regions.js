@@ -180,7 +180,7 @@ function narrowJoin(queue, membership, w, h) {
 
 const anchor={...asset,layerId:id,x:coord,y:coord,useExamples:z.boolean().default(false),
   withinSelection:z.boolean().default(false),exclude:point.optional(),boundary:z.array(point).min(2).max(32).optional(),
-  additionalAnchors:z.array(point).max(5).optional(),corrections:z.array(z.strictObject({mode:z.enum(['add','subtract']),points:z.array(point).min(3).max(64)})).max(8).optional()}
+  additionalAnchors:z.array(point).max(5).optional(),brushCorrections:z.array(z.strictObject({mode:z.enum(['add','subtract']),points:z.array(point).min(1).max(64)})).max(8).optional(),corrections:z.array(z.strictObject({mode:z.enum(['add','subtract']),points:z.array(point).min(3).max(64)})).max(8).optional()}
 const anchorExample={assetId:'drawing',layerId:'ink',x:13,y:7}
 function guidedRegion(keys,w,h,start,negative,boundary) {
   const seen=new Uint8Array(keys.length)
@@ -226,17 +226,12 @@ function refinementScope(keys,w,h,start,negative,barrier,protection,without) {
   return allowed
 }
 
-function refinePart(initial,operations,scope) {
+function refinePart(initial,operations,scope,brush=false) {
   const {w,h}=initial
   const mask={w,h,data:Buffer.from(initial.data)},blocked=new Set()
   for(const {mode,points} of operations){
-    if(new Set(points.map(v=>v.join(','))).size<3||points.some(([x,y])=>x<0||y<0||x>w||y>h))
-      return {reason:'invalid-correction'}
-    const x0=Math.min(...points.map(p=>p[0])),x1=Math.max(...points.map(p=>p[0]))
-    const y0=Math.min(...points.map(p=>p[1])),y1=Math.max(...points.map(p=>p[1]))
     let covered=0
-    for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){
-      if(!inPolygon(points,x+.5,y+.5))continue
+    const apply=(x,y)=>{
       covered++
       const i=y*w+x, at=i*4
       if(mode==='subtract')mask.data.writeUInt32BE(0,at)
@@ -244,6 +239,17 @@ function refinePart(initial,operations,scope) {
         if(scope[i])mask.data.writeUInt32BE(0xffffffff,at)
         else blocked.add(i)
       }
+    }
+    if(brush){
+      if(points.some(([x,y])=>x<0||y<0||x>=w||y>=h))return {reason:'invalid-correction'}
+      apply(...points[0])
+      for(let i=1;i<points.length;i++)line(...points[i-1],...points[i],apply)
+    }else{
+      if(new Set(points.map(v=>v.join(','))).size<3||points.some(([x,y])=>x<0||y<0||x>w||y>h))
+        return {reason:'invalid-correction'}
+      const x0=Math.min(...points.map(p=>p[0])),x1=Math.max(...points.map(p=>p[0]))
+      const y0=Math.min(...points.map(p=>p[1])),y1=Math.max(...points.map(p=>p[1]))
+      for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++)if(inPolygon(points,x+.5,y+.5))apply(x,y)
     }
     if(!covered)return {reason:'invalid-correction'}
   }
@@ -261,7 +267,7 @@ function refinePart(initial,operations,scope) {
   return {mask,queue,refinement,bounds:pixelBounds(mask)}
 }
 
-function singleAnchor(c,o,prepared){
+function singleAnchor(c,o,prepared,needScope=false){
   const {p,store}=c
   const {a,layer,raster,composite,without,keys:rawKeys,unsafe:rawUnsafe,material,evidence,visiblePixels}=
     prepared??rasterKeys(c,{...o,mode:'color-family',strictAnchor:true})
@@ -275,7 +281,7 @@ function singleAnchor(c,o,prepared){
   if(limit)for(let i=0;i<keys.length;i++)if(limit.data[i*4+3]<128){
     keys[i]=-1;unsafe[i]=-1
   }
-  let candidate,mask,region,reason,refinement
+  let candidate,mask,region,reason,refinement,brushScope
   if(o.x<0||o.x>=w||o.y<0||o.y>=h)reason='outside-canvas'
   else{
     const start=o.y*w+o.x,key=keys[start]
@@ -321,6 +327,7 @@ function singleAnchor(c,o,prepared){
             region={...candidate,queue:revised.queue}
           }
         }else region={...candidate,queue}
+        if(needScope)brushScope=refinementScope(keys,w,h,start,negative,barrier,protection,without)
       }
     }
   }
@@ -331,41 +338,50 @@ function singleAnchor(c,o,prepared){
       ...(o.corrections?.length?[{corrections:o.corrections,refinement}]:[])]))
     .update(raster.data).update(composite.data).update(without.data)
     .update(protection?.data??Buffer.alloc(0)).update(mask?.data??Buffer.alloc(0)).digest('hex')
-  return {a,composite,candidate,region,mask,fingerprint,reason,refinement}
+  return {a,composite,candidate,region,mask,fingerprint,reason,refinement,brushScope}
 }
 
 function anchoredPart(c,o){
-  if(!o.additionalAnchors?.length)return singleAnchor(c,o)
+  const brush=o.brushCorrections?.length?o.brushCorrections:null
+  if(!o.additionalAnchors?.length&&!brush)return singleAnchor(c,o)
   const prepared=rasterKeys(c,{...o,mode:'color-family',strictAnchor:true})
   const {a,composite,visiblePixels}=prepared
-  const points=[[o.x,o.y],...o.additionalAnchors],validated=[],anchors=[]
+  const points=[[o.x,o.y],...(o.additionalAnchors??[])],validated=[],anchors=[]
   const mask=bitmap(a.width,a.height), queue=[]
+  const scope=brush?.some(op=>op.mode==='add')?new Uint8Array(a.width*a.height):null
   const finish=(extra)=>({
     a,composite,...extra,
     fingerprint:createHash('sha256').update(JSON.stringify([o.layerId,points,o.exclude,o.boundary,o.withinSelection,
-      o.useExamples,o.corrections,validated.map(r=>r.fingerprint),extra.reason,extra.failedAnchor]))
-      .update(composite.data).update(mask.data).digest('hex'),
+      o.useExamples,o.corrections,validated.map(r=>r.fingerprint),extra.reason,extra.failedAnchor,...(brush?[brush,extra.refinement]:[])]))
+      .update(composite.data).update(extra.mask?.data??mask.data).digest('hex'),
   })
   if(o.boundary)return finish({reason:'incompatible-boundary'})
-  if(o.corrections?.length)return finish({reason:'incompatible-refinement'})
+  if(o.corrections?.length||!o.additionalAnchors?.length)return finish({reason:'incompatible-refinement'})
   for(const [index,[x,y]] of points.entries()){
-    const part=singleAnchor(c,{...o,x,y,useExamples:false},prepared)
+    const part=singleAnchor(c,{...o,x,y,useExamples:false},prepared,!!scope)
     validated.push(part)
     const failedAnchor={index,x,y}
     if(!part.candidate)return finish({reason:part.reason,failedAnchor})
     if(part.region.queue.some(i=>mask.data[i*4+3]))return finish({reason:'duplicate-component',failedAnchor})
     for(const i of part.region.queue){mask.data.writeUInt32BE(0xffffffff,i*4);queue.push(i)}
     anchors.push({x,y,pixels:part.candidate.pixels})
+    if(scope)for(let i=0;i<scope.length;i++)scope[i]|=part.brushScope[i]
   }
   if(queue.length===visiblePixels||queue.length>Math.max(64,visiblePixels*.6))return finish({reason:'broad-region'})
   const candidate={...validated[0].candidate,pixels:queue.length,bounds:pixelBounds(mask),
     material:'unknown',evidence:'none',colorFamily:null}
   delete candidate.samples
-  return finish({candidate,region:{...candidate,queue},mask,anchors})
+  if(!brush)return finish({candidate,region:{...candidate,queue},mask,anchors})
+  const revised=refinePart(mask,brush,scope,true)
+  if(revised.reason)return finish({reason:revised.reason,refinement:revised.refinement})
+  if(revised.queue.length===visiblePixels||revised.queue.length>Math.max(64,visiblePixels*.6))
+    return finish({reason:'broad-region',refinement:revised.refinement})
+  const final={...candidate,pixels:revised.queue.length,bounds:revised.bounds}
+  return finish({candidate:final,region:{...final,queue:revised.queue},mask:revised.mask,anchors,refinement:revised.refinement})
 }
 
 register('reference_part.preview',
-  'Preview one user-anchored, four-connected color family on a static raster layer. Set withinSelection to use the current canvas mask. Optional exclude [x,y] vetoes a connected neighbor; with exclude, boundary is a nonpainting 2–32-point separator. Abstains on blank, protected, broad or ambiguous boundaries. Optional additionalAnchors unions up to five independently safe, distinct islands with one review; cannot combine with a traced boundary or corrections. Optional corrections apply ordered add/subtract polygons in preview only. Material is unknown without evidence. No writes or external calls.',
+  'Preview one user-anchored, four-connected color family on a static raster layer. Set withinSelection to use the current canvas mask. Optional exclude [x,y] vetoes a connected neighbor; with exclude, boundary is a nonpainting 2–32-point separator. Abstains on blank, protected, broad or ambiguous boundaries. Optional additionalAnchors unions up to five independently safe, distinct islands with one review; cannot combine with a traced boundary or polygon corrections; optional brushCorrections refine only this multi-anchor preview. Optional corrections apply ordered add/subtract polygons in preview only. Material is unknown without evidence. No writes or external calls.',
   anchor,anchorExample,(c,o)=>{
     const {composite,candidate,region,mask,fingerprint,reason,refinement,anchors,failedAnchor}=anchoredPart(c,o)
     const data=candidate?renderOverlay(composite,[region],region.id):png(composite).toString('base64')

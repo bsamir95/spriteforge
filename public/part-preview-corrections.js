@@ -12,7 +12,7 @@ function clean(points){
   return path
 }
 
-export function createPreviewCorrections({asset,image,t,preview,status,allowInput}){
+export function createPreviewCorrections({asset,image,t,preview,status,allowInput,isBrush=()=>false}){
   const el=(tag,text)=>{
     const node=document.createElement(tag)
     if(text!==undefined)node.textContent=t(text)
@@ -24,17 +24,18 @@ export function createPreviewCorrections({asset,image,t,preview,status,allowInpu
   actions.className=commands.className='row'
   actions.style.cssText=commands.style.cssText='gap:8px;flex-wrap:wrap;margin:8px 0'
   controls.style.cssText='margin:12px 0'
-  keyboard.append(el('summary','Place correction vertices with keyboard'))
+  const keySummary=el('summary','Place correction vertices with keyboard')
+  keyboard.append(keySummary)
   guide.style.cssText='position:relative;width:fit-content;max-width:100%'
   image.replaceWith(guide);guide.append(image)
   const svg=tag=>document.createElementNS('http://www.w3.org/2000/svg',tag)
-  const drawing=svg('svg'),path=svg('polygon')
+  const drawing=svg('svg'),path=svg('polygon'),stroke=svg('polyline')
   drawing.setAttribute('viewBox',`0 0 ${asset.width} ${asset.height}`)
   drawing.setAttribute('aria-hidden','true')
   drawing.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none'
   path.setAttribute('vector-effect','non-scaling-stroke')
   path.setAttribute('stroke-width','1.5')
-  drawing.append(path);guide.append(drawing)
+  drawing.append(path,stroke);guide.append(drawing)
   const number=(name,max)=>{
     const input=el('input'),label=el('label',name)
     label.className='control';label.append(input)
@@ -50,9 +51,19 @@ export function createPreviewCorrections({asset,image,t,preview,status,allowInpu
   let mode,enabled=false,operations=[],points=[],drag=null
   function draw(){
     const active=mode&&(drag?.points??points)
-    path.setAttribute('points',active?active.map(p=>p.join(',')).join(' '):'')
+    const brush=isBrush()
+    path.setAttribute('points',active&&!brush?active.map(p=>p.join(',')).join(' '):'')
+    const line=brush&&active?.length?(active.length===1?[...active,[active[0][0]+.01,active[0][1]]]:active):[]
+    stroke.setAttribute('points',line.map(([x,y])=>[x+.5,y+.5].join(',')).join(' '))
+    stroke.setAttribute('fill','none')
+    stroke.setAttribute('stroke-width','1')
+    stroke.setAttribute('stroke-linecap','square')
+    place.textContent=t(brush?'Paint one correction pixel':'Add correction vertex')
+    keySummary.textContent=t(brush?'Paint correction pixels with keyboard':'Place correction vertices with keyboard')
+    for(const [field,limit] of [[x,asset.width],[y,asset.height]])field.input.max=limit-(brush?1:0)
+    boundaryUndo.hidden=applyVertices.hidden=brush
     const color=mode==='add'?'#69edaf':'#ff788c'
-    path.setAttribute('stroke',color)
+    path.setAttribute('stroke',color);stroke.setAttribute('stroke',color)
     path.setAttribute('fill',color)
     path.setAttribute('fill-opacity','.3')
     guide.style.touchAction=mode?'none':''
@@ -67,7 +78,7 @@ export function createPreviewCorrections({asset,image,t,preview,status,allowInpu
     boundaryUndo.disabled=!points.length
     applyVertices.disabled=points.length<3
     count.textContent=t('{count} of 8 draft corrections',{count:operations.length})
-    inside.textContent=t(mode?'Drag around the area on the highlighted image. The draft closes when you release.':
+    inside.textContent=t(brush&&mode?'Paint a 1 px stroke on the highlighted image. Only confirming updates the selection.':mode?'Drag around the area on the highlighted image. The draft closes when you release.':
       'Refine the preview without saving. Only confirming updates the canvas selection.')
   }
   function setMode(value){
@@ -77,7 +88,15 @@ export function createPreviewCorrections({asset,image,t,preview,status,allowInpu
     draw()
   }
   function submit(raw){
-    const vertices=clean(raw)
+    const brush=isBrush()
+    const vertices=brush?raw.filter((point,i)=>!i||!same(raw[i-1],point)):clean(raw)
+    if(brush){
+      if(vertices.length>64){status(t('Use at most 64 points per brush stroke.'));draw();return}
+      if(!vertices.length||operations.length>=8)return
+      operations.push({mode,points:vertices})
+      points=[];if(operations.length>=8)mode=null
+      draw();preview();return
+    }
     const [first,second]=vertices
     if(!second||!vertices.slice(2).some(([x,y])=>(second[0]-first[0])*(y-first[1])!==(second[1]-first[1])*(x-first[0]))){
       status(t('Trace an area with at least three non-collinear points.'))
@@ -103,6 +122,7 @@ export function createPreviewCorrections({asset,image,t,preview,status,allowInpu
   const place=button('Add correction vertex',()=>{
     if(drag||!x.input.reportValidity()||!y.input.reportValidity())return
     const point=[x.input.valueAsNumber,y.input.valueAsNumber]
+    if(isBrush()){submit([point]);return}
     if(points.length>=64){status(t('Simplify this correction to at most 64 points.'));return}
     if(!points.length||!same(points.at(-1),point))points.push(point)
     draw()
@@ -118,7 +138,7 @@ export function createPreviewCorrections({asset,image,t,preview,status,allowInpu
   controls.append(inside,actions,count,keyboard)
   const position=e=>{
     const r=image.getBoundingClientRect()
-    const coord=(v,start,size,max)=>Math.max(0,Math.min(max,Math.round((v-start)/size*max)))
+    const coord=(v,start,size,max)=>isBrush()?Math.max(0,Math.min(max-1,Math.floor((v-start)/size*max))):Math.max(0,Math.min(max,Math.round((v-start)/size*max)))
     return [coord(e.clientX,r.left,r.width,asset.width),coord(e.clientY,r.top,r.height,asset.height)]
   }
   guide.addEventListener('pointerdown',e=>{

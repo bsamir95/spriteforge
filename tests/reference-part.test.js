@@ -429,3 +429,30 @@ test('individually safe anchors still abstain when their combined mask is too br
   assert.equal(e.call(selectTool,{...options,expectedVersion:review.version,fingerprint:review.result.fingerprint}).ok,false)
   assert.equal(call('workspace.inspect').version,before)
 })
+
+test('multi brush previews exact additions and removals, rejects unsafe pixels and commits in one Undo',t=>{
+  const {e,call,args}=fixture(t)
+  const opts={...args,additionalAnchors:[[18,3]]}
+  const {assetId}=args
+  const previous=call('selection.create_mask',{assetId,mode:'rectangle',x:1,y:1,width:1,height:1})
+  const selection=selectionBytes(call,assetId)
+  const art=call('render.preview',{assetId}).result.data
+  const brushCorrections=[{mode:'add',points:[[8,3],[13,3]]},{mode:'subtract',points:[[3,3],[3,4]]}]
+  const r=call(reviewTool,{...opts,brushCorrections})
+  assert.deepEqual(r.result.refinement,{operations:2,addedPixels:4,removedPixels:2,blockedPixels:2})
+  assert.equal(r.result.candidate.pixels,51)
+  assert.equal(r.version,previous.version)
+  assert.equal(selectionBytes(call,assetId),selection)
+  const pin={fingerprint:r.result.fingerprint,expectedVersion:r.version}
+  assert.equal(e.call(selectTool,{...opts,...pin}).error.code,'CONFLICT')
+  call(selectTool,{...opts,brushCorrections,...pin})
+  assert.equal(selectionBytes(call,assetId),r.result.mask)
+  assert.equal(call('render.preview',{assetId}).result.data,art)
+  call('history.undo')
+  assert.equal(selectionBytes(call,assetId),selection)
+  for(const anchors of [undefined,[]])
+    assert.equal(call(reviewTool,{...args,additionalAnchors:anchors,brushCorrections}).result.reason,'incompatible-refinement')
+  assert.equal(call(reviewTool,{...opts,brushCorrections:[{mode:'add',points:[[24,0]]}]}).result.reason,'invalid-correction')
+  assert.equal(e.call(reviewTool,{...opts,brushCorrections:Array(9).fill(brushCorrections[0])}).ok,false)
+  assert.equal(call(reviewTool,{...opts,exclude:[8,3],brushCorrections}).result.refinement.addedPixels,0)
+})

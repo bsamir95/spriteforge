@@ -62,6 +62,10 @@ jobs:
         env:
           SPRITEFORGE_FLOW_SCREENSHOTS: output/playwright
         run: node scripts/check-reference-studio-flow.js
+      - name: Verify the Reference Studio part-selection draft
+        run: node scripts/check-reference-part-suggestions-ui.js output/playwright/reference-part
+      - name: Verify the Reference Studio draft brush across entry points
+        run: node scripts/check-reference-draft-brush-parity.js
       - name: Verify project style integration across programmatic entry points
         run: node scripts/check-style-profile-acceptance.js
       - run: node scripts/check-scene-save-browser.js
