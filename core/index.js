@@ -1,3 +1,4 @@
+import './reference-import.js'
 import './automation.js'
 import './kit-edit.js'
 import './advanced.js'

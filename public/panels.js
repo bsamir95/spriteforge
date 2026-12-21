@@ -575,6 +575,101 @@ const motionSources = (assets, a, tag) => assets.filter(other => other.id !== a.
   other.skeleton && other.width === a.width && other.height === a.height &&
   !!other.skeleton.mirrorX === !!a.skeleton.mirrorX && clipOrder(other, tag).length === clipOrder(a, tag).length)
 
+function referenceImportDialog() {
+  const projectId = s.projectId
+  let reviewed, sequence = 0, running = false
+  dialog('Prepare reference PNG', 'image',
+    info('Use a transparent PNG. Fits the subject to a pixel grid and maps it to this project’s palette. It does not redraw the subject or remove opaque backgrounds.') +
+    '<label class="control">' + esc(t('Transparent reference PNG')) +
+    '<input name="reference" type="file" accept=".png,image/png" required></label>' +
+    field('name', 'Asset name', 'Prepared reference', 'text', 'required maxlength="96"') +
+    split(num('width', 'Width · px', 32, 8, 128), num('height', 'Height · px', 32, 8, 128)) +
+    split(num('padding', 'Padding · px', 2, 0, 16), num('alphaThreshold', 'Alpha cutoff', 128, 1, 255)) +
+    '<button type="button" class="outline" data-reference-preview>' + esc(t('Preview')) + '</button>' +
+    '<div data-reference-result aria-live="polite"></div>', 'Save editable sprite',
+    async ({ name }) => {
+      if (!reviewed || s.projectId !== projectId) return false
+      try {
+        await change('reference.prepare_asset', { ...reviewed.args, name, expectedVersion: reviewed.version,
+          fingerprint: reviewed.fingerprint }, true)
+      } catch (error) {
+        if (error.code === 'CONFLICT') {
+          invalidate()
+          requestAnimationFrame(sync)
+        }
+        throw error
+      }
+    }, true)
+  const form = $('dialog form')
+  const button = form.querySelector('[data-reference-preview]')
+  const save = form.querySelector('.primary')
+  const output = form.querySelector('[data-reference-result]')
+  const err = form.querySelector('#err')
+  function sync() {
+    button.disabled = running
+    save.disabled = !reviewed || running
+  }
+  function invalidate() {
+    sequence++
+    reviewed = undefined
+    output.replaceChildren()
+    err.textContent = ''
+    sync()
+  }
+  form.addEventListener('input', event => {
+    if (event.target.name !== 'name') invalidate()
+  })
+  form.elements.reference.addEventListener('change', invalidate)
+  button.onclick = async () => {
+    if (!form.reportValidity() || s.projectId !== projectId) return
+    invalidate()
+    const current = sequence, file = form.elements.reference.files[0]
+    const args = Object.fromEntries(['width', 'height', 'padding', 'alphaThreshold']
+      .map(key => [key, form.elements[key].valueAsNumber]))
+    running = true
+    sync()
+    try {
+      if (file.size > 9000000) throw Error(t('Reference PNG exceeds 9 MB'))
+      args.data = await new Promise((resolve, reject) => {
+        const reader = new FileReader()
+        reader.onload = () => resolve(String(reader.result).split(',')[1])
+        reader.onerror = reader.onabort = () => reject(Error(t('Could not read the reference PNG')))
+        reader.readAsDataURL(file)
+      })
+      if (!form.isConnected || current !== sequence || s.projectId !== projectId) return
+      const { version, result } = await api('reference.prepare_preview', args)
+      if (!form.isConnected || current !== sequence || s.projectId !== projectId) return
+      const columns = document.createElement('div')
+      columns.className = 'split'
+      for (const [label, data, pixelated] of [['Input reference', args.data, false], ['Prepared sprite', result.data, true]]) {
+        const pane = document.createElement('div')
+        const title = document.createElement('p')
+        title.textContent = t(label)
+        const image = document.createElement('img')
+        image.className = 'preview'
+        image.alt = t(label)
+        image.style.cssText = 'display:block;width:100%;max-height:180px;object-fit:contain' +
+          (pixelated ? ';image-rendering:pixelated' : '')
+        image.src = 'data:image/png;base64,' + data
+        pane.append(title, image)
+        columns.append(pane)
+      }
+      const metrics = document.createElement('p')
+      metrics.textContent = t('{width} × {height} px · {colors} project colors', {
+        ...result.metrics.output, colors: result.metrics.paletteUsed.length,
+      })
+      output.append(columns, metrics)
+      reviewed = { args, version, fingerprint: result.fingerprint }
+    } catch (error) {
+      if (form.isConnected && current === sequence) err.textContent = errorText(error)
+    } finally {
+      running = false
+      sync()
+    }
+  }
+  sync()
+}
+
 function boneCurveDialog(a, apply) {
   const chosen = [...s.frameSelection].sort((x, y) => x - y)
   const version = s.version
@@ -946,9 +1041,12 @@ export async function panelAction(key, v, el) {
         ['customCharacter', 'user-round-plus', 'Build your character'],
         ['generate', 'sparkles', 'Generate asset'],
         ['import', 'import', 'Import PNG'],
+        ['referenceImport', 'image', 'Prepare reference PNG'],
         ['importStyleSVG', 'shapes', 'Import SVG as linked styles'],
         ['newProject', 'folder-plus', 'New project'],
       ])
+    case 'referenceImport':
+      return referenceImportDialog()
     case 'customCharacter':
       return customCharacterDialog(p)
     case 'quickCharacterTemplate':
@@ -2506,6 +2604,7 @@ export async function panelAction(key, v, el) {
     case 'importMenu':
       return menu(el, [
         ['import', 'image', 'Import PNG'],
+        ['referenceImport', 'image', 'Prepare reference PNG'],
         ['importDirectionSet', 'package-open', 'Import directional animation ZIP'],
         ['importReusableAsset', 'package-open', 'Import reusable asset ZIP'],
         ['importReusablePack', 'package', 'Import reusable asset pack ZIP'],
