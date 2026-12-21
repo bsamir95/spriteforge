@@ -20,3 +20,13 @@ In the selected Farmer's **Properties → Custom body proportions**, make a sepa
 
 Run `node scripts/check-hybrid-retarget.js` with the same Chromium and Godot setup. The proof uses a compact farmer (0.82 × 0.82) from the browser and a taller farmer (0.94 × 1.04) from MCP. It exercises only the right-facing Walk clip, preserving its duration, step markers, canvas anchor and manually edited cel. The four-direction and other-action coverage is in the regression tests, not a visual-quality promise.
 The wider, 8%-taller trial touched the 32px canvas edge in several Walk frames; the chosen profile retains at least a one-pixel margin in this clip.
+
+## Reuse skeletal motion on a different character
+
+Create a Farmer and an Orc facing the same direction with the same bone geometry. On the Orc, open its **Walk** clip, then **Timeline tools → Copy skeletal motion**. Select the Farmer, inspect the Orc shown in both preview rows (current motion on top, proposed motion below), then apply. This changes only the destination's bone and IK keys. Art, painted cels, attachments, frame order, timings, events and gameplay metadata remain the Orc's. Review painted silhouettes and any manually positioned gameplay boxes in the new poses.
+
+The first version works with one existing named clip at a time. The rig, canvas, facing and frame count have to match. It does not transfer raw layers, create missing clips, retime the animation, or retarget arbitrary bone geometry. The **Custom body proportions** workflow above is a separate operation. An out-of-reach donor contact blocks the write; the preview flags canvas edge contact in its sampled frames.
+
+For MCP, use `timeline.preview_clip_motion` with `assetId`, `sourceAssetId`, and `tag`. Call `timeline.apply_clip_motion` with the same arguments and the returned `reviewedVersion` as the top-level `expectedVersion` in `system.invoke`. Repeat the preview if the project changes. Undo restores the previous motion in one step.
+
+Run `node scripts/check-clip-motion.js` for the Farmer-to-Orc browser, compact MCP preview and Godot playback proof.

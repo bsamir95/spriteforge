@@ -1,5 +1,18 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Copy skeletal motion": ["Skelet hərəkətini köçür", "Копировать движение скелета"],
+  "Transfer only bone and IK keys. The destination keeps its artwork, frame timing and events.": ["Yalnız sümük və IK açarları köçürülür. Hədəf personajın qrafikası, kadr vaxtları və hadisələri dəyişmir.", "Переносятся только ключи костей и IK. Графика, время кадров и события цели не меняются."],
+  "Motion source": ["Hərəkət mənbəyi", "Источник движения"],
+  "Destination clip: {tag}": ["Hədəf klip: {tag}", "Целевой клип: {tag}"],
+  "Apply motion": ["Hərəkəti tətbiq et", "Применить движение"],
+  "Top: current motion. Bottom: proposed motion.": ["Yuxarıda cari hərəkət, aşağıda təklif edilən hərəkət.", "Сверху текущее движение, снизу предлагаемое."],
+  "Current and proposed skeletal motion": ["Cari və təklif edilən skelet hərəkəti", "Текущее и предлагаемое движение скелета"],
+  "Some sampled frames touch the canvas edge. Check them before export.": ["Bəzi nümunə kadrlar kətanın kənarına toxunur. İxracdan əvvəl yoxla.", "Некоторые кадры касаются края холста. Проверьте их перед экспортом."],
+  "The source motion contains an unreachable IK contact": ["Mənbə hərəkətində skeletin çata bilmədiyi dayaq nöqtəsi var.", "В исходном движении есть недостижимая точка IK."],
+  "Motion transfer requires matching bone geometry, facing and canvas size": ["Köçürmək üçün sümük quruluşu, baxış istiqaməti və kətan ölçüsü eyni olmalıdır.", "Для переноса нужны одинаковая геометрия костей, направление и размер холста."],
+  "Motion transfer requires the same clip direction": ["Köçürmək üçün kliplərin istiqaməti eyni olmalıdır.", "Для переноса нужно одинаковое направление клипов."],
+  "Choose matching clips with at least two unique frames and equal frame counts": ["Kadr sayı eyni və azı iki fərqli kadrı olan kliplər seç.", "Выберите клипы с одинаковым числом кадров и минимум двумя уникальными кадрами."],
+
   "Compare frame pixels": ["Kadr piksellərini müqayisə et", "Сравнить пиксели кадра"],
   "Both sides use the current pose. Only the selected layer’s painted pixels differ.": ["Hər iki tərəfdə cari poza göstərilir. Yalnız seçilmiş qatın əl ilə çəkilmiş pikselləri fərqlənir.", "Обе стороны показывают текущую позу. Различаются только нарисованные пиксели выбранного слоя."],
   "Painted frame": ["Əl ilə düzəldilmiş kadr", "Отредактированный кадр"],

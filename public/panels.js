@@ -513,6 +513,68 @@ async function compareCelDialog(a, l, index) {
   }
 }
 
+function clipMotionDialog(a, candidates, tag, apply) {
+  let reviewed, generation = 0
+  dialog('Copy skeletal motion', 'copy',
+    info('Transfer only bone and IK keys. The destination keeps its artwork, frame timing and events.') +
+    opts('sourceAssetId', 'Motion source', candidates.map(asset => [asset.id, asset.name])) +
+    info(t('Destination clip: {tag}', { tag })) +
+    '<button data-motion-preview class="outline" type="button">' + esc(t('Preview')) + '</button>' +
+    '<div data-motion-output role="status"></div>', 'Apply motion', async ({ sourceAssetId }) => {
+      if (!reviewed || reviewed.sourceAssetId !== sourceAssetId || asset()?.id !== a.id) return false
+      await apply('timeline.apply_clip_motion', { sourceAssetId, tag, expectedVersion: reviewed.version })
+    }, true)
+  const form = $('dialog form')
+  const submit = form.querySelector('.primary'), previewButton = form.querySelector('[data-motion-preview]')
+  const output = form.querySelector('[data-motion-output]')
+  const err = form.querySelector('#err')
+  function reset() {
+    generation++
+    reviewed = undefined
+    submit.disabled = true
+    output.replaceChildren()
+    err.textContent = ''
+  }
+  reset()
+  form.elements.sourceAssetId.onchange = reset
+  previewButton.onclick = async () => {
+    reset()
+    const serial = generation, sourceAssetId = form.elements.sourceAssetId.value
+    previewButton.disabled = true
+    try {
+      const { result } = await api('timeline.preview_clip_motion', { assetId: a.id, sourceAssetId, tag })
+      if (!form.isConnected || generation !== serial) return
+      const note = document.createElement('p')
+      note.textContent = t('Top: current motion. Bottom: proposed motion.')
+      const image = document.createElement('img')
+      image.className = 'preview'
+      image.style.cssText = 'width:100%;height:auto;image-rendering:pixelated'
+      image.alt = t('Current and proposed skeletal motion')
+      image.src = 'data:image/png;base64,' + result.data
+      output.append(note, image)
+      if (result.edgeFrames.length) {
+        const edge = document.createElement('p')
+        edge.textContent = t('Some sampled frames touch the canvas edge. Check them before export.')
+        output.append(edge)
+      }
+      if (result.maxContactError > .01) {
+        err.textContent = t('The source motion contains an unreachable IK contact')
+        return
+      }
+      reviewed = { sourceAssetId, version: result.reviewedVersion }
+      submit.disabled = false
+    } catch (error) {
+      if (form.isConnected && generation === serial) err.textContent = errorText(error)
+    } finally {
+      previewButton.disabled = false
+    }
+  }
+}
+
+const motionSources = (assets, a, tag) => assets.filter(other => other.id !== a.id &&
+  other.skeleton && other.width === a.width && other.height === a.height &&
+  !!other.skeleton.mirrorX === !!a.skeleton.mirrorX && clipOrder(other, tag).length === clipOrder(a, tag).length)
+
 function boneCurveDialog(a, apply) {
   const chosen = [...s.frameSelection].sort((x, y) => x - y)
   const version = s.version
@@ -1725,6 +1787,12 @@ export async function panelAction(key, v, el) {
       refresh()
       return
     }
+    case 'clipMotion': {
+      const tag = a.frames[s.frame].tag
+      const candidates = motionSources(p.assets, a, tag)
+      if (candidates.length) return clipMotionDialog(a, candidates, tag, apply)
+      return
+    }
     case 'boneCurve':
       return boneCurveDialog(a, apply)
     case 'easeLayer': {
@@ -1837,6 +1905,8 @@ export async function panelAction(key, v, el) {
             : []),
           ['addIkChain', 'crosshair', 'Add IK chain'],
           ['bonePose', 'bone', 'Edit bone pose'],
+          ...(!a.approved && clipOrder(a, a.frames[s.frame].tag).length >= 2 && motionSources(p.assets, a, a.frames[s.frame].tag).length
+            ? [['clipMotion', 'copy', 'Copy skeletal motion']] : []),
           ...(a.frames.length > 2 ? [['boneCurve', 'activity', 'Bone curve editor']] : []),
           ['ikTarget', 'crosshair', 'Edit IK target'],
         ] : []),
