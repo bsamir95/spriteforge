@@ -8,7 +8,8 @@ import { protectedRasterMask } from './protected-regions.js'
 const triple=z.tuple([rgb,rgb,rgb])
 const recipeShape=z.strictObject({format:z.literal('spriteforge-material-ramp'),version:z.literal(1),
   name:z.string().trim().min(1).max(64),tones:triple})
-const shape={...asset,layerId:id,sourceColors:triple,recipe:recipeShape}
+const rasterShape={...asset,layerId:id}
+const shape={...rasterShape,sourceColors:triple,recipe:recipeShape}
 const example={assetId:'market-stall',layerId:'wood',sourceColors:['#382729','#6c4940','#986a4b'],
   recipe:{format:'spriteforge-material-ramp',version:1,name:'Warm oak',tones:['#3d2621','#875132','#bc8253']}}
 const encode=image=>png(image).toString('base64')
@@ -17,21 +18,44 @@ function checkOrder(swatches,label) {
   const [dark,mid,light]=swatches.map(s=>luma(color(s)))
   check(dark<mid&&mid<light,`${label} must be ordered darkest to lightest`)
 }
-function analyze({p,store},o) {
+function selectedRaster({p,store},o) {
   const {a,layer}=materialRasterTarget(p,o)
   check(layer.opacity===1&&layer.blend==='normal','Material ramp needs a fully opaque normal-blend layer')
   check(a.selection,'Select a material area first')
+  const raw=store.pixels(a,layer.pixels), {w,h}=raw
+  const selection=store.pixels(a,a.selection)
+  const before=store.render(a)
+  const without=store.render(a,0,undefined,new Map([[layer.id,bitmap(w,h)]]))
+  const protectedMask=protectedRasterMask(store,a)
+  const visibleAt=(at,rgba)=>selection.data[at+3]>=128&&(rgba&255)===255&&
+    before.data.readUInt32BE(at)===rgba&&without.data.readUInt32BE(at)!==rgba
+  return {a,layer,raw,before,protectedMask,visibleAt}
+}
+register('material_ramp.source_swatches',
+  'List up to 24 exact visible source colors in the selected material, ranked by editable pixel count. Excludes fully protected colors and does not change the project.',
+  rasterShape,{assetId:example.assetId,layerId:example.layerId},(c,o)=>{
+    const {raw,protectedMask,visibleAt}=selectedRaster(c,o)
+    const counts=new Map()
+    for(let at=0;at<raw.data.length;at+=4){
+      const rgba=raw.data.readUInt32BE(at)
+      if(!visibleAt(at,rgba))continue
+      if(!counts.has(rgba))counts.set(rgba,{color:'#'+(rgba>>>8).toString(16).padStart(6,'0'),pixels:0,protectedPixels:0})
+      const count=counts.get(rgba)
+      if(protectedMask?.data[at+3])count.protectedPixels++
+      else count.pixels++
+    }
+    const ranked=[...counts.values()].filter(row=>row.pixels).sort((a,b)=>b.pixels-a.pixels||(a.color<b.color?-1:1))
+    return {swatches:ranked.slice(0,24),uniqueColors:ranked.length,omittedColors:Math.max(0,ranked.length-24)}
+  },'read')
+function analyze({p,store},o) {
+  const {a,layer,raw,before,protectedMask,visibleAt}=selectedRaster({p,store},o)
+  const {w,h}=raw
   const source=o.sourceColors.map(c=>c.toLowerCase())
   const recipe={...o.recipe,tones:o.recipe.tones.map(c=>c.toLowerCase())}
   checkOrder(source,'Source colors')
   checkOrder(recipe.tones,'Recipe tones')
   const locked=p.style.locked?new Set(p.style.palette.map(c=>c.toLowerCase())):null
   check(!locked||recipe.tones.every(c=>locked.has(c)),'Choose recipe tones from the locked project palette')
-  const raw=store.pixels(a,layer.pixels), {w,h}=raw
-  const selection=store.pixels(a,a.selection)
-  const before=store.render(a)
-  const without=store.render(a,0,undefined,new Map([[layer.id,bitmap(w,h)]]))
-  const protectedMask=protectedRasterMask(store,a)
   const replacement={...raw,data:Buffer.from(raw.data)},mask=bitmap(w,h), changed=[]
   const inn=source.map(c=>Buffer.from(color(c)).readUInt32BE(0))
   const out=recipe.tones.map(color)
@@ -39,10 +63,9 @@ function analyze({p,store},o) {
   const tones=source.map((from,i)=>({from,to:recipe.tones[i],changed:0,protected:0}))
   let protectedPixels=0
   for(let at=0;at<raw.data.length;at+=4){
-    if(selection.data[at+3]<128)continue
     const rgba=raw.data.readUInt32BE(at), i=lookup.get(rgba)
     if(i===undefined||recipe.tones[i]===source[i]||
-      before.data.readUInt32BE(at)!==rgba||without.data.readUInt32BE(at)===rgba)continue
+      !visibleAt(at,rgba))continue
     if(protectedMask?.data[at+3]){tones[i].protected++;protectedPixels++;continue}
     replacement.data.set(out[i],at)
     changed.push([at,i])

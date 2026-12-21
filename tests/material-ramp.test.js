@@ -119,3 +119,41 @@ test('compact lean MCP returns two native PNGs and no duplicate image data',asyn
     for(const key of ['before','after','detailBefore','detailAfter'])assert.ok(!(key in answer.structuredContent.result))
   }finally{await client.close();t.after(()=>rmSync(temp,{recursive:true,force:true}))}
 })
+test('source swatches count exact visible selected colors, excluding uneditable and protected-only rows',t=>{
+  const {e,call,importAsset,select}=fixture(t)
+  const k=importAsset('Source sample',sources)
+  const args={assetId:k.assetId,layerId:k.layerId}
+  assert.match(e.call('material_ramp.source_swatches',args).error.message,/Select/)
+  select(k,3,2,1,1)
+  call('protected_regions.save',{assetId:k.assetId,name:'One dark pixel'})
+  select(k,5,2,1,2)
+  call('protected_regions.save',{assetId:k.assetId,name:'All highlights'})
+  select(k)
+  const top=call('layer.create',{assetId:k.assetId,name:'Cover'}).result.layerId
+  call('draw.stroke',{assetId:k.assetId,layerId:top,kind:'rectangle',filled:true,color:'#eeeeee',points:[[4,2],[4,2]]})
+  const before=call('workspace.inspect').version
+  const answer=call('material_ramp.source_swatches',args)
+  assert.deepEqual(answer.result,{swatches:[
+    {color:sources[0],pixels:1,protectedPixels:1},
+    {color:sources[1],pixels:1,protectedPixels:0},
+  ],uniqueColors:2,omittedColors:0})
+  assert.equal(answer.version,before)
+  assert.equal(call('workspace.inspect').version,before)
+  select(k,5,2,1,2)
+  assert.deepEqual(call('material_ramp.source_swatches',args).result,{swatches:[],uniqueColors:0,omittedColors:0})
+})
+test('source swatches sort by editable count then color, with a 24-row bound',t=>{
+  const {call}=fixture(t)
+  const view=bitmap(16,16)
+  for(let i=0;i<30;i++)set(view,i%16,Math.floor(i/16),[0,0,i,255])
+  set(view,14,1,[0,0,29,255])
+  const {asset}=call('image.import',{name:'Many colors',png:png(view).toString('base64')}).result
+  call('selection.create_mask',{assetId:asset.id,mode:'rectangle',x:0,y:0,width:16,height:2})
+  const result=call('material_ramp.source_swatches',{assetId:asset.id,layerId:asset.layers[0].id}).result
+  assert.equal(result.uniqueColors,30)
+  assert.equal(result.omittedColors,6)
+  assert.equal(result.swatches.length,24)
+  assert.deepEqual(result.swatches[0],{color:'#00001d',pixels:2,protectedPixels:0})
+  assert.deepEqual(result.swatches.slice(1).map(row=>row.color),
+    Array.from({length:23},(_,i)=>'#0000'+i.toString(16).padStart(2,'0')))
+})
