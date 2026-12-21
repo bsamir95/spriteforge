@@ -34,6 +34,8 @@ export function openComponentReshape({asset,layer,api,change,sameProject,t=trans
   status.setAttribute('role','status')
   const axis=el('select')
   axis.append(new Option(t('Width · add columns'),'x'),new Option(t('Height · add rows'),'y'))
+  const anchor=el('select')
+  anchor.append(new Option(t('Keep the leading edge fixed'),'start'),new Option(t('Keep the center fixed'),'center'))
   const number=(value,min,max)=>{
     const n=el('input')
     Object.assign(n,{type:'number',value,min,max,step:1,required:true})
@@ -50,29 +52,47 @@ export function openComponentReshape({asset,layer,api,change,sameProject,t=trans
   guide.hidden=true
   marker.setAttribute('aria-hidden','true')
   marker.style.cssText='position:absolute;pointer-events:none;background:#ffd174;box-shadow:0 0 0 1px #253038'
-  guide.append(picker,marker)
+  const oppositeMarker=marker.cloneNode()
+  oppositeMarker.style.background='#a48fff'
+  oppositeMarker.hidden=true
+  guide.append(picker,marker,oppositeMarker)
   let approved,busy=false,box
   const button=(key,run)=>{
     const b=el('button',key);b.type='button';b.style.minHeight='40px';b.addEventListener('click',run);return b
   }
   const dimensions=()=>axis.value==='x'?asset.width:asset.height
   const axisBounds=()=> axis.value==='x'?[box?.x,box?.w]:[box?.y,box?.h]
+  const centered=()=>anchor.value==='center'
+  const mirror=coordinate=>{
+    const [start,size]=axisBounds()
+    return Number.isInteger(start)&&size>1 ? 2*start+size-1-coordinate : null
+  }
+  const positionMarker=(line,coordinate)=>{
+    const percent=((coordinate+.5)/dimensions()*100)+'%'
+    Object.assign(line.style,axis.value==='x'
+      ? {left:percent,top:'0',width:'1px',height:'100%'}
+      : {left:'0',top:percent,width:'100%',height:'1px'})
+  }
   const updateMarker=()=>{
     marker.hidden=!seam.validity.valid
-    const percent=((seam.valueAsNumber+.5)/dimensions()*100)+'%'
-    if(axis.value==='x'){
-      Object.assign(marker.style,{left:percent,top:'0',width:'1px',height:'100%'})
-    }else{
-      Object.assign(marker.style,{left:'0',top:percent,width:'100%',height:'1px'})
-    }
+    if(!marker.hidden)positionMarker(marker,seam.valueAsNumber)
+    const other=mirror(seam.valueAsNumber)
+    oppositeMarker.hidden=!centered()||marker.hidden||other===null||other<=seam.valueAsNumber
+    if(!oppositeMarker.hidden)positionMarker(oppositeMarker,other)
   }
+  const amountLabel=label('Pixels to insert',amount)
   const configureAxis=()=>{
     const [start,size]=axisBounds()
     seam.min=size>1?start:0
-    seam.max=size>1?start+size-2:dimensions()-1
-    if(size>1)seam.value=start+Math.floor((size-2)/2)
+    seam.max=size>1?start+(centered()?Math.floor((size-2)/2):size-2):dimensions()-1
+    if(size>1)seam.value=start+Math.floor((size-2)/(centered()?4:2))
     else if(!seam.validity.valid)seam.value=''
-    axisNote.textContent=t(axis.value==='x'
+    const amountKey=centered()?'Pixels to insert per side':'Pixels to insert'
+    amountLabel.firstChild.textContent=t(amountKey)
+    amount.setAttribute('aria-label',t(amountKey))
+    axisNote.textContent=t(centered()
+      ? 'The middle stays fixed. Choose the first seam; the other seam mirrors it. The amount applies to each side.'
+      : axis.value==='x'
       ? 'The left side is fixed. Pixels to the right move out.'
       : 'The top side is fixed. Pixels below move down.')
     updateMarker()
@@ -93,9 +113,16 @@ export function openComponentReshape({asset,layer,api,change,sameProject,t=trans
   const preview=button('Preview reshape',()=>run(async()=>{
     clear()
     if(![seam,amount].every(x=>x.reportValidity()))return
-    const args={assetId:asset.id,layerId:layer.id,axis:axis.value,seam:seam.valueAsNumber,amount:amount.valueAsNumber}
+    const args={assetId:asset.id,layerId:layer.id,axis:axis.value,anchor:anchor.value,seam:seam.valueAsNumber,amount:amount.valueAsNumber}
     const {result,version}=await api('component_reshape.preview',args)
     if(!modal.open||!sameProject())return
+    if(centered()&&Array.isArray(result.metrics.seams)){
+      const [first,second]=result.metrics.seams
+      if(!guide.hidden){
+        positionMarker(marker,first);marker.hidden=false
+        positionMarker(oppositeMarker,second);oppositeMarker.hidden=false
+      }
+    }
     for(const [data,key] of [[result.before,'Before reshape'],[result.after,'After reshape']]){
       const figure=el('figure'), native=el('img'), enlarged=el('img'), zoom=el('div')
       figure.style.cssText='margin:0;min-width:0'
@@ -110,10 +137,11 @@ export function openComponentReshape({asset,layer,api,change,sameProject,t=trans
       zoom.append(enlarged)
       figure.append(el('figcaption',key),actual,zoom);previews.append(figure)
     }
-    const {beforeBounds:before,afterBounds:after,addedPixels:added,movedPixels:moved}=result.metrics
+    const {beforeBounds:before,afterBounds:after,addedPixels:added,movedPixels:moved,seams}=result.metrics
     status.textContent=t('Component: {w1}×{h1} → {w2}×{h2} px. Added: {added}; moved: {moved}.',{
       w1:before.w,h1:before.h,w2:after.w,h2:after.h,added,moved,
     })
+    if(seams)status.append(' '+t('Mirrored seams: {first} and {second}.',{first:seams[0],second:seams[1]}))
     approved={...args,fingerprint:result.fingerprint,expectedVersion:version}
     apply.disabled=false
   }))
@@ -151,19 +179,23 @@ export function openComponentReshape({asset,layer,api,change,sameProject,t=trans
     }catch{if(modal.open)status.textContent=t('The seam guide is unavailable. You can enter the coordinate manually.')}
   }
   axis.addEventListener('change',()=>{configureAxis();clear()})
+  anchor.addEventListener('change',()=>{configureAxis();clear()})
   seam.addEventListener('input',()=>{updateMarker();clear()})
   amount.addEventListener('input',clear)
   picker.addEventListener('click',event=>{
     const bounds=picker.getBoundingClientRect()
     const ratio=axis.value==='x'?(event.clientX-bounds.x)/bounds.width:(event.clientY-bounds.y)/bounds.height
-    seam.value=Math.max(+seam.min,Math.min(+seam.max,Math.floor(ratio*dimensions())))
+    let coordinate=Math.floor(ratio*dimensions())
+    const other=mirror(coordinate)
+    if(centered()&&other!==null)coordinate=Math.min(coordinate,other)
+    seam.value=Math.max(+seam.min,Math.min(+seam.max,coordinate))
     updateMarker();clear()
   })
-  fields.append(label('Reshape axis',axis),label('Seam coordinate',seam),label('Pixels to insert',amount))
+  fields.append(label('Reshape axis',axis),label('Expansion anchor',anchor),label('Seam coordinate',seam),amountLabel)
   actions.append(preview,apply,button('Close',()=>modal.close()))
   work.append(fields,axisNote,guide,actions,status,previews)
   modal.append(el('h2','Reshape component'),
-    el('p','Repeat one row or column inside the selected component. The seam starts at 0. Choose it in the image or enter its coordinate.'),
+    el('p','Choose where to repeat a row or column inside the selected component. Coordinates start at 0. Click the image or enter a coordinate.'),
     el('p','The preview blocks collisions and protected areas. Saving creates a copy; the source remains unchanged.'),
     work)
   modal.addEventListener('close',()=>modal.remove(),{once:true})
