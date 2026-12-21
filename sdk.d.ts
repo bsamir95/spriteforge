@@ -19,9 +19,23 @@ export type Subject =
   | 'potion'
   | 'gem'
 export type Style = 'pixel' | 'flat' | 'cartoon' | 'watercolor' | 'ink' | 'neon'
+export type ItemKitCamera =
+  | {projection:'orthographic'; yaw:26; pitch:32}
+  | {projection:'orthographic'; yaw:0; pitch:0}
+export interface ItemKitGeometry {
+  source: 'manual' | 'project'
+  perspective: 'Three-quarter' | 'Front'
+  camera: ItemKitCamera
+  pixelScale: 1 | 2
+  logicalResolution: 32
+  width: 32 | 64
+  height: 32 | 64
+}
 export interface Recipe {
   kind: Subject
   projection?: 'item-kit'
+  geometrySource?: 'project'
+  camera?: ItemKitCamera
   framing?: 'original' | 'full'
   revision?: 1 | 2
   name?: string
@@ -45,6 +59,8 @@ export interface Recipe {
 export const subjects: Record<Subject, [string, string]>
 export const styles: Record<Style, string>
 export interface RenderProfile {
+  perspective?: string
+  pixelScale?: number
   palette?: string[]
   locked?: boolean
   lighting?: string
@@ -55,6 +71,7 @@ export function render(options: Recipe, profile?: RenderProfile): {
   png: Buffer
   svg: string | null
   recipe: Recipe
+  geometry?: ItemKitGeometry
   layers: Array<{ name: string; png: Buffer }>
   validation: {
     status: string

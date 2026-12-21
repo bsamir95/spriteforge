@@ -2,7 +2,7 @@ import { library } from './content.js'
 import { styles, subjects } from './illustration.js'
 import { capabilities } from './providers.js'
 import { tools } from './registry.js'
-import { itemKitCamera, itemKitFullSubjects, itemKitSubjects } from './item-kit.js'
+import { itemKitCamera, itemKitCameras, itemKitFullSubjects, itemKitSubjects } from './item-kit.js'
 
 const families = [
   ['built-in', 'Built-in procedural'],
@@ -22,6 +22,7 @@ function describe(tool, fields, options) {
 }
 
 export const generatorGroupPixels = 4_194_304
+export const illustrationDefaults=Object.freeze({width:192,height:192,resolution:80})
 
 export function generatorCatalog(profile) {
   const renderStyles = Object.entries(styles).map(([id, name]) => ({
@@ -37,6 +38,8 @@ export function generatorCatalog(profile) {
       subjects: renderSubjects.map(({ id }) => id), styles: renderStyles.map(({ id }) => id),
       note: 'Seeded transparent stills, not text-to-image. Pixel and Watercolor are raster-only; locking the project palette disables SVG.',
       example: { kind: 'oak', style: 'cartoon', seed: 221 } })
+  for(const [key,value] of Object.entries(illustrationDefaults))
+    illustration.parameters[key]={...illustration.parameters[key],default:value}
   const entries = [
     illustration,
     describe('generator.create_tree', ['species', 'width', 'height', 'style', 'seed'],
@@ -92,7 +95,10 @@ export function generatorCatalog(profile) {
     styles: renderStyles,
     subjects: renderSubjects,
     itemKit: { projection: 'item-kit', subjects: itemKitSubjects, sizes: [32,64], resolution: 32,
-      style: 'pixel', camera: itemKitCamera, revision: 2,
+      style: 'pixel', camera: itemKitCamera, cameras:{'three-quarter':itemKitCamera,front:itemKitCameras.Front}, revision: 2,
+      projectGeometry: {geometrySource:'project', perspectives:Object.keys(itemKitCameras), pixelScales:[1,2],
+        cameras:itemKitCameras, logicalResolution:32, omit:['camera','width','height','resolution']},
+      projectGeometryExample: {kind:'lantern',projection:'item-kit',geometrySource:'project',seed:193},
       framing: { full: { subjects: itemKitFullSubjects } },
       example: { kind: 'lantern', style: 'pixel', width: 32, height: 32, resolution: 32, projection: 'item-kit', seed: 193 } },
     examples: [illustration.example, { kind: 'cottage', style: 'watercolor', mood: 'dusk' }],

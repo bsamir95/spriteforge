@@ -3,11 +3,10 @@ import { bitmap, blit, check, color, nearest, resize } from './raster.js'
 export const itemKitSubjects = Object.freeze(['lantern', 'potion', 'chest', 'gem', 'rock', 'mushroom'])
 export const itemKitFullSubjects = Object.freeze(['potion', 'mushroom', 'chest'])
 export const itemKitCamera = Object.freeze({ yaw: 26, pitch: 32, projection: 'orthographic' })
+export const itemKitFrontCamera = Object.freeze({ yaw: 0, pitch: 0, projection: 'orthographic' })
+export const itemKitCameras = Object.freeze({'Three-quarter':itemKitCamera,Front:itemKitFrontCamera})
+export const itemKitPerspective = (camera) => camera?.yaw===0?'Front':'Three-quarter'
 const radians = Math.PI / 180
-const cx = Math.cos(itemKitCamera.yaw * radians),
-  sx = Math.sin(itemKitCamera.yaw * radians)
-const cy = Math.cos(itemKitCamera.pitch * radians),
-  sy = Math.sin(itemKitCamera.pitch * radians)
 const S = 6.7
 const ramp = {
   brass: ['#572f36', '#87513d', '#ac7148', '#ce9662', '#ecc47f', '#f7df9a'],
@@ -344,7 +343,7 @@ export function renderItemKit(recipe, profile = {}) {
       recipe.width === recipe.height &&
       [32, 64].includes(recipe.width) &&
       recipe.resolution === 32,
-    'Item Kit 3/4 requires a supported subject, pixel style, revision 2, 32 or 64 square canvas and resolution 32',
+    'Item Kit requires a supported subject, pixel style, revision 2, 32 or 64 square canvas and resolution 32',
   )
   check(recipe.framing === undefined || (recipe.framing === 'full' && itemKitFullSubjects.includes(recipe.kind)),
     'Full framing is only available for Item Kit potion, mushroom and chest')
@@ -377,6 +376,9 @@ export function renderItemKit(recipe, profile = {}) {
   const ink = match(color(profile.outlineColor || '#302334'))
   const right = recipe.light === 'right' || (!recipe.light && /right/i.test(profile.lighting || ''))
   const light = [right ? 0.84 : -0.84, 1.05, 0.44]
+  const camera=recipe.camera??itemKitCamera
+  const cx = Math.cos(camera.yaw * radians), sx = Math.sin(camera.yaw * radians)
+  const cy = Math.cos(camera.pitch * radians), sy = Math.sin(camera.pitch * radians)
   const project = (p) => {
     const d = sx * p[0] + cx * p[2]
     return [16 + S * (cx * p[0] - sx * p[2]), 25 + S * (sy * d - cy * p[1]), cy * d + sy * p[1]]
