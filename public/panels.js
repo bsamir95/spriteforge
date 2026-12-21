@@ -41,6 +41,7 @@ import { openDetailContrast,supportsDetailContrast } from './detail-contrast-pan
 import { openProtectedRegions } from './protected-regions-panel.js'
 import { openMaterialRamp } from './material-ramp-panel.js'
 import { openReferenceStudio } from './reference-studio-panel.js'
+import { openComponentReshape,supportsComponentReshape } from './component-reshape-panel.js'
 import { openMaterialFinish, supportsMaterialFinish } from './material-finish-panel.js'
 import { openPixelEffects, supportsPixelEffects } from './pixel-effects-panel.js'
 import { openNineSlice, supportsNineSlice } from './nine-slice-panel.js'
@@ -1780,6 +1781,7 @@ export async function panelAction(key, v, el) {
         ...(a && !a.styleFamily && a.frames.length===1 && a.width<=512 && a.height<=512
           ? [['vectorSketch','pen-tool','Draw vector shape']] : []),
         ['vector', 'pen-tool', 'Vector paths'],
+        ...(supportsComponentReshape(a,l) ? [['componentReshape', 'scan', 'Reshape component']] : []),
         ...(supportsDetailContrast(a,l) ? [['detailContrast', 'scan-line', 'Detail contrast'], ['materialRamp', 'palette', 'Material tones'], ...(!a.approved ? [['protectedRegions', 'lock', 'Protected areas']] : [])] : []),
         ...(supportsMaterialFinish(a, l) ? [
           ...(!a.approved ? [['materialRegions', 'scan', 'Suggest material areas'], ['materialExamples', 'book-open', 'Material examples']] : []),
@@ -2695,6 +2697,12 @@ export async function panelAction(key, v, el) {
       if (!supportsMaterialFinish(a,l)||a.approved) return
       const projectId=s.projectId
       return openMaterialExamples({asset:a,layer:l,api,change,t,sameProject:()=>s.projectId===projectId})
+    }
+    case 'componentReshape': {
+      if(!supportsComponentReshape(a,l))return
+      if(!a.hasSelection)return toast(t('Select the component on the canvas first.'))
+      const projectId=s.projectId
+      return openComponentReshape({asset:a,layer:l,api,change,t,sameProject:()=>s.projectId===projectId})
     }
     case 'materialRamp': {
       if(!supportsDetailContrast(a,l))return

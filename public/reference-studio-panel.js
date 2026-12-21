@@ -1,5 +1,6 @@
 import { t as translate } from './i18n.js'
 import { supportsDetailContrast } from './detail-contrast-panel.js'
+import { supportsComponentReshape } from './component-reshape-panel.js'
 
 export function openReferenceStudio({asset,layer,go,t=translate}) {
   const dialog=document.createElement('dialog')
@@ -35,7 +36,7 @@ export function openReferenceStudio({asset,layer,go,t=translate}) {
     ['Protected areas','protectedRegions',editable],
   ])
   step('Review the edit at 1×','Preview the result first and save an editable copy if you like it.',[
-    ['Material tones','materialRamp',selected],['Detail contrast','detailContrast',selected],['Material finish','materialFinish',selected],
+    ['Reshape component','componentReshape',selected&&supportsComponentReshape(asset,layer)],['Material tones','materialRamp',selected],['Detail contrast','detailContrast',selected],['Material finish','materialFinish',selected],
   ])
   step('Save or export','Keep the editable project or export the current sprite as PNG.',[['Export asset','export',!!asset],['Download editable project','saveProjectFile',!!asset]])
   if(asset&&!raster)dialog.append(title,current,text('p',t('Choose an unlocked static raster layer to use material tools.')))
