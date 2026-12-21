@@ -125,7 +125,7 @@ register(
         constraints: z.array(label),
         forbidden: z.array(label),
         notes: z.string(),
-        materials: z.record(z.enum(Object.keys(materials)), z.array(rgb).length(4)),
+        materials: z.partialRecord(z.enum(Object.keys(materials)), z.array(rgb).length(4)),
         rules: z.record(z.string(), z.unknown()),
       })
       .partial(),

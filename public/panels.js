@@ -55,6 +55,7 @@ import { openSceneEditor } from './scene-editor-panel.js'
 import { openVectorSketch } from './vector-sketch.js'
 import { openStyleFamily } from './style-family.js'
 import { openStyleProfile } from './style-profile-panel.js'
+import { openProjectMaterials } from './project-material-panel.js'
 import { openStylePalette } from './style-palette.js'
 import { openStyleFinish } from './style-finish.js'
 const field = (name, text, val = '', type = 'text', attrs = '') =>
@@ -1536,12 +1537,17 @@ export async function panelAction(key, v, el) {
     case 'paletteMenu':
       return menu(el, [
         ['style', 'palette', 'Style Lab'],
+        ['projectMaterials', 'palette', 'Project material ramps'],
         ['portableStyle', 'package-open', 'Portable style profile'],
         ['extract', 'pipette', 'Extract from asset'],
         ['normalize', 'swatch-book', 'Map to palette'],
         ['adjust', 'sun', 'Adjust colors'],
         ['downloadPalette', 'download', 'Save palette JSON'],
       ])
+    case 'projectMaterials': {
+      const projectId=s.projectId
+      return openProjectMaterials({dialog, api, change, sameProject:()=>s.projectId===projectId})
+    }
     case 'portableStyle': {
       const projectId=s.projectId
       return openStyleProfile({dialog,api,change,download,sameProject:()=>s.projectId===projectId,

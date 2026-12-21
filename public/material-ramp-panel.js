@@ -31,15 +31,31 @@ export function openMaterialRamp({asset,layer,style,api,change,sameProject,t=tra
   const title=el('label','Tone recipe name');title.className='control';title.append(name)
   const upload=el('input');upload.type='file';upload.accept='.json,application/json';upload.setAttribute('aria-label',t('Load tone recipe JSON'))
   const uploadLabel=el('label','Load tone recipe JSON');uploadLabel.className='control';uploadLabel.append(upload)
+  const toneSource=el('select')
+  toneSource.setAttribute('aria-label',t('New tones from'))
+  toneSource.append(new Option(t('Manual recipe'),'manual'),new Option(t('Project material'),'project'))
+  const sourceLabel=el('label','New tones from');sourceLabel.className='control';sourceLabel.append(toneSource)
+  const material=el('select')
+  material.setAttribute('aria-label',t('Profile material'))
+  material.required=true
+  material.append(new Option(t('Choose a project material'),''))
+  for(const [key,ramp] of Object.entries(style.materials??{}).sort(([a],[b])=>a.localeCompare(b)))
+    if(Array.isArray(ramp)&&ramp.length===4&&ramp.every(ink))material.append(new Option(t(key[0].toUpperCase()+key.slice(1)),key))
+  const materialLabel=el('label','Profile material');materialLabel.className='control';materialLabel.append(material)
+  const profileNote=el('p','Pick the three current tones yourself. From the project ramp, this tool uses tones 1, 3 and 4.')
+  const targetHeader=el('strong','New color')
+  const previews=[]
   const sources=[],targets=[]
-  slots.append(el('strong','Tone'),el('strong','Current color'),el('strong','New color'))
+  slots.append(el('strong','Tone'),el('strong','Current color'),targetHeader)
   for(const [i,role] of roles.entries()){
     slots.append(el('span',role))
     const src=colorInput(['Current shadow color','Current midtone color','Current highlight color'][i],i,false)
     const dst=colorInput(['New shadow color','New midtone color','New highlight color'][i],i,true)
-    sources.push(src);targets.push(dst);slots.append(src,dst)
+    const target=el('div'), resolved=el('span')
+    resolved.style.cssText='font-family:monospace;overflow-wrap:anywhere'
+    targets.push(dst);previews.push(resolved);sources.push(src);target.append(dst,resolved);slots.append(src,target)
   }
-  let approved,busy=false,activeSource=0,swatches=[]
+  let approved,approvedRecipe,busy=false,activeSource=0,swatches=[]
   const chooser=el('section'), pickerRole=el('div'), pickerColors=el('div'), pickerSummary=el('p')
   chooser.setAttribute('aria-label',t('Colors in selection'))
   chooser.style.cssText='margin:12px 0;padding:10px;border:1px solid var(--line,#505555);border-radius:8px'
@@ -48,7 +64,14 @@ export function openMaterialRamp({asset,layer,style,api,change,sameProject,t=tra
   pickerSummary.setAttribute('role','status')
   const button=(key,fn)=>{const node=el('button',key);node.type='button';node.addEventListener('click',fn);return node}
   const reset=()=>{
-    approved=null;apply.disabled=true;download.disabled=true;status.textContent='';pictures.replaceChildren()
+    approved=null;approvedRecipe=null;apply.disabled=true;download.disabled=true;status.textContent='';pictures.replaceChildren()
+    previews.forEach(n=>{n.textContent='—'})
+  }
+  const showMode=()=>{
+    const project=toneSource.value==='project'
+    for(const n of [materialLabel,profileNote])n.hidden=!project
+    for(const n of [title,uploadLabel,...targets])n.hidden=project
+    for(const n of previews)n.hidden=!project
   }
   const run=async fn=>{
     if(busy||!modal.open||!sameProject())return
@@ -113,9 +136,11 @@ export function openMaterialRamp({asset,layer,style,api,change,sameProject,t=tra
   activate(0)
   const compare=button('Compare material tones',()=>run(async()=>{
     reset()
-    if(![name,...sources,...targets].every(c=>c.reportValidity()))return
-    const recipe={format,version:1,name:name.value.trim(),tones:targets.map(n=>n.value.toLowerCase())}
-    const args={assetId:asset.id,layerId:layer.id,sourceColors:sources.map(n=>n.value.toLowerCase()),recipe}
+    const project=toneSource.value==='project'
+    if(![...sources,...(project?[material]:[name,...targets])].every(c=>c.reportValidity()))return
+    const toneOptions=project?{projectMaterial:material.value}:
+      {recipe:{format,version:1,name:name.value.trim(),tones:targets.map(n=>n.value.toLowerCase())}}
+    const args={assetId:asset.id,layerId:layer.id,sourceColors:sources.map(n=>n.value.toLowerCase()),...toneOptions}
     const {result,version}=await api('material_ramp.preview',args)
     if(!modal.open||!sameProject())return
     for(const [data,key] of [[result.before,'Material before'],[result.after,'Material after']]){
@@ -125,9 +150,11 @@ export function openMaterialRamp({asset,layer,style,api,change,sameProject,t=tra
       fig.append(el('figcaption',key),im);pictures.append(fig)
     }
     const stats=result.metrics
+    if(project)result.recipe.tones.forEach((value,i)=>{previews[i].textContent=value})
     status.textContent=t('Changed by tone: {shadow} / {mid} / {light}. Protected pixels skipped: {protected}.',{
       shadow:stats.tones[0].changed,mid:stats.tones[1].changed,light:stats.tones[2].changed,protected:stats.protectedPixels})
-    approved={...args,recipe:result.recipe,expectedVersion:version,fingerprint:result.fingerprint}
+    approved={...args,expectedVersion:version,fingerprint:result.fingerprint}
+    approvedRecipe=result.recipe
     apply.disabled=!stats.changedPixels;download.disabled=false
   }))
   const apply=button('Save tones as editable copy',()=>run(async()=>{
@@ -137,7 +164,7 @@ export function openMaterialRamp({asset,layer,style,api,change,sameProject,t=tra
   }))
   const download=button('Download tone recipe JSON',()=>{
     if(!approved)return
-    const a=el('a'), url=URL.createObjectURL(new Blob([JSON.stringify(approved.recipe,null,2)+'\n'],{type:'application/json'}))
+    const a=el('a'), url=URL.createObjectURL(new Blob([JSON.stringify(approvedRecipe,null,2)+'\n'],{type:'application/json'}))
     a.href=url;a.download='material-tones.recipe.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),500)
   })
   upload.addEventListener('change',()=>void run(async()=>{
@@ -162,7 +189,9 @@ export function openMaterialRamp({asset,layer,style,api,change,sameProject,t=tra
   apply.disabled=true;download.disabled=true;apply.className='primary'
   fields.addEventListener('input',e=>{if(e.target!==upload)reset()})
   fields.addEventListener('change',e=>{if(e.target!==upload)reset()})
-  fields.append(title,uploadLabel,chooser,slots)
+  toneSource.addEventListener('change',showMode)
+  showMode()
+  fields.append(sourceLabel,materialLabel,profileNote,title,uploadLabel,chooser,slots)
   actions.append(compare,download,apply,button('Close',()=>modal.close()))
   work.append(fields,actions,status,pictures)
   modal.append(el('h2','Material tones'),el('p','Map shadow, midtone and highlight together in the selected area. Saved protections are skipped. The recipe carries colors, not the canvas selection.'),work)
