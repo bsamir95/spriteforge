@@ -20,3 +20,9 @@ Bunlar **eyni qısa düzəliş qaydası ilə avtomatlaşdırılmış seçim əm�
 Ayrı, sadə düzbucaqlı nəzarət nümunəsində hər iki üsul eyni 63 pikseli seçdi və rəsmi dəyişmədi. Əl konturu 3 interfeys addımı və 1 seçim sorğusu, köməkli yol 11 addım və 5 seçim/önizləmə sorğusu tələb etdi. Bu, qəsdən əl konturu üçün asan sınaqdır, bütün şəkillərə ümumiləşdirilmir. Həm də göstərdi ki, artıq hissəni həmin önizləmənin üstündə çıxarmaq olmur; əvvəl seçim təsdiqlənməlidir.
 
 Növbəti dizayn sınağı: **önizləmə maskasına həm əlavə et, həm çıxar; təsdiqləyənə qədər layihəyə yazma**. Sonra iki oxşar, amma fərqli PNG üçün real insan tapşırığını əks sıra ilə et: birində əl konturu, o birində köməkli üsul. Vaxtı şəkil görünəndən ölç, bitəndə maskanı eyni 95/95/0 həddi ilə yoxla. Tək istifadəçidə nəticə istiqamət verir, ümumi sürət sübutu deyil.
+
+## Sərbəst konturu yenidən çəkmədən düzəltmək
+
+Seçim hazırdırsa, **Reference Studio → Add with lasso** və ya **Subtract with lasso** seç. Eyni seçimlər **Selection controls** menyusunda da var. Bir kontur bir seçim dəyişiklikdir; Undo həmin addımı qaytarır. Rəsm pikselləri və adlandırılmış qoruma maskaları dəyişmir. CLI, SDK və MCP üçün `selection.polygon` çağırışına `combine:'add'` və ya `combine:'subtract'` əlavə et; köhnə çağırışlar əvvəlki kimi seçimi əvəz edir.
+
+Tavanın əvvəlki xarici əl konturu metal olmayan 169 pikseli də seçirdi. İçindəki sahəyə bir çıxarma konturu əlavə edəndə bu say 66-ya endi, 347 metal pikselindən 338-i qaldı. Bu, ilkin düzəlişdir: 95/95/0 həddini hələ keçmir və insan vaxtını ölçmür. Eyni alət bunun kimi kəsikləri bütöv seçimi yenidən qurmadan etməyə imkan verir.
