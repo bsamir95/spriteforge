@@ -358,3 +358,51 @@ test('different-color bypass does not make the negative side eligible; Add canno
   assert.deepEqual(bounded.result.refinement,{operations:1,addedPixels:2,removedPixels:0,blockedPixels:2})
   assert.deepEqual(get(asImage(bounded.result.mask),8,5),[0,0,0,0])
 })
+
+test('distinct anchor islands are one exact mask; preview is read-only and one Undo restores the old mask',t=>{
+  const {e,call,args}=fixture(t)
+  const {assetId}=args
+  call('selection.create_mask',{assetId,mode:'rectangle',x:1,y:1,width:1,height:1})
+  const previous=selectionBytes(call,assetId)
+  const art=call('render.preview',{assetId}).result.data
+  const options={...args,additionalAnchors:[[18,3]]}
+  const review=call(reviewTool,options)
+  assert.equal(review.result.status,'candidate')
+  assert.deepEqual(review.result.anchors,[{x:3,y:3,pixels:29},{x:18,y:3,pixels:20}])
+  assert.equal(review.result.candidate.material,'unknown')
+  assert.equal(review.result.candidate.pixels,49)
+  const mask=asImage(review.result.mask)
+  for(let y=0;y<16;y++)for(let x=0;x<24;x++)
+    assert.equal(get(mask,x,y)[3],y>=2&&y<7&&((x>=2&&x<8&&!(x===5&&y===4))||(x>=17&&x<21))?255:0)
+  assert.equal(selectionBytes(call,assetId),previous)
+  const pinned={expectedVersion:review.version,fingerprint:review.result.fingerprint}
+  assert.equal(e.call(selectTool,{...options,additionalAnchors:[[19,3]],...pinned}).error.code,'CONFLICT')
+  const saved=call(selectTool,{...options,...pinned})
+  assert.equal(saved.version,review.version+1)
+  assert.equal(selectionBytes(call,assetId),review.result.mask)
+  assert.equal(e.call(selectTool,{...options,...pinned}).error.code,'CONFLICT')
+  call('history.undo')
+  assert.equal(selectionBytes(call,assetId),previous)
+  assert.equal(call('render.preview',{assetId}).result.data,art)
+})
+
+test('every extra anchor must be eligible and unique; absences never save a partial mask',t=>{
+  const {e,call,args}=fixture(t)
+  const {assetId}=args
+  const before=call('workspace.inspect').version
+  for(const [point,reason] of [[[4,3],'duplicate-component'],[[0,0],'background'],[[-1,0],'outside-canvas'],[[13,10],'too-small']]){
+    const params={...args,additionalAnchors:[point]}
+    const p=call(reviewTool,params)
+    assert.equal(p.result.reason,reason)
+    assert.deepEqual(p.result.failedAnchor,{index:1,x:point[0],y:point[1]})
+    assert.ok(!p.result.mask)
+    assert.equal(e.call(selectTool,{...params,expectedVersion:p.version,fingerprint:p.result.fingerprint}).ok,false)
+  }
+  assert.equal(e.call(reviewTool,{...args,additionalAnchors:Array(6).fill([18,3])}).ok,false)
+  assert.equal(call(reviewTool,{...args,additionalAnchors:[[18,3]],corrections:[poly('subtract',2,2,1,1)]}).result.reason,'incompatible-refinement')
+  assert.equal(call('workspace.inspect').version,before)
+  call('selection.create_mask',{assetId,mode:'rectangle',x:17,y:2,width:1,height:1})
+  call('protected_regions.save',{assetId,name:'Detached island protection'})
+  assert.equal(call(reviewTool,{...args,additionalAnchors:[[18,3]]}).result.reason,'protected-boundary')
+  assert.equal(call(reviewTool,{...args,additionalAnchors:[[18,3]],exclude:[19,3]}).result.reason,'excluded-reachable')
+})

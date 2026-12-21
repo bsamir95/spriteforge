@@ -180,7 +180,7 @@ function narrowJoin(queue, membership, w, h) {
 
 const anchor={...asset,layerId:id,x:coord,y:coord,useExamples:z.boolean().default(false),
   withinSelection:z.boolean().default(false),exclude:point.optional(),boundary:z.array(point).min(2).max(32).optional(),
-  corrections:z.array(z.strictObject({mode:z.enum(['add','subtract']),points:z.array(point).min(3).max(64)})).max(8).optional()}
+  additionalAnchors:z.array(point).max(5).optional(),corrections:z.array(z.strictObject({mode:z.enum(['add','subtract']),points:z.array(point).min(3).max(64)})).max(8).optional()}
 const anchorExample={assetId:'drawing',layerId:'ink',x:13,y:7}
 function guidedRegion(keys,w,h,start,negative,boundary) {
   const seen=new Uint8Array(keys.length)
@@ -261,9 +261,11 @@ function refinePart(initial,operations,scope) {
   return {mask,queue,refinement,bounds:pixelBounds(mask)}
 }
 
-function anchoredPart(c,o){
+function singleAnchor(c,o,prepared){
   const {p,store}=c
-  const {a,layer,raster,composite,without,keys,unsafe,material,evidence,visiblePixels}=rasterKeys(c,{...o,mode:'color-family',strictAnchor:true})
+  const {a,layer,raster,composite,without,keys:rawKeys,unsafe:rawUnsafe,material,evidence,visiblePixels}=
+    prepared??rasterKeys(c,{...o,mode:'color-family',strictAnchor:true})
+  const keys=prepared?rawKeys.slice():rawKeys,unsafe=prepared?rawUnsafe.slice():rawUnsafe
   const {w,h,data}=raster
   const protection=protectedRasterMask(store,a)
   const [nx,ny]=o.exclude??[]
@@ -332,13 +334,43 @@ function anchoredPart(c,o){
   return {a,composite,candidate,region,mask,fingerprint,reason,refinement}
 }
 
+function anchoredPart(c,o){
+  if(!o.additionalAnchors?.length)return singleAnchor(c,o)
+  const prepared=rasterKeys(c,{...o,mode:'color-family',strictAnchor:true})
+  const {a,composite,visiblePixels}=prepared
+  const points=[[o.x,o.y],...o.additionalAnchors],validated=[],anchors=[]
+  const mask=bitmap(a.width,a.height), queue=[]
+  const finish=(extra)=>({
+    a,composite,...extra,
+    fingerprint:createHash('sha256').update(JSON.stringify([o.layerId,points,o.exclude,o.boundary,o.withinSelection,
+      o.useExamples,o.corrections,validated.map(r=>r.fingerprint),extra.reason,extra.failedAnchor]))
+      .update(composite.data).update(mask.data).digest('hex'),
+  })
+  if(o.corrections?.length)return finish({reason:'incompatible-refinement'})
+  for(const [index,[x,y]] of points.entries()){
+    const part=singleAnchor(c,{...o,x,y},prepared)
+    validated.push(part)
+    const failedAnchor={index,x,y}
+    if(!part.candidate)return finish({reason:part.reason,failedAnchor})
+    if(part.region.queue.some(i=>mask.data[i*4+3]))return finish({reason:'duplicate-component',failedAnchor})
+    for(const i of part.region.queue){mask.data.writeUInt32BE(0xffffffff,i*4);queue.push(i)}
+    anchors.push({x,y,pixels:part.candidate.pixels})
+  }
+  if(queue.length===visiblePixels||queue.length>Math.max(64,visiblePixels*.6))return finish({reason:'broad-region'})
+  const candidate={...validated[0].candidate,pixels:queue.length,bounds:pixelBounds(mask),
+    material:'unknown',evidence:'none',colorFamily:null}
+  delete candidate.samples
+  return finish({candidate,region:{...candidate,queue},mask,anchors})
+}
+
 register('reference_part.preview',
-  'Preview one user-anchored, four-connected color family on a static raster layer. Set withinSelection to use the current canvas mask. Optional exclude [x,y] vetoes a connected neighbor; with exclude, boundary is a nonpainting 2–32-point separator. Abstains on blank, protected, broad or ambiguous boundaries. Optional corrections apply ordered add/subtract polygons in preview only. Material is unknown without evidence. No writes or external calls.',
+  'Preview one user-anchored, four-connected color family on a static raster layer. Set withinSelection to use the current canvas mask. Optional exclude [x,y] vetoes a connected neighbor; with exclude, boundary is a nonpainting 2–32-point separator. Abstains on blank, protected, broad or ambiguous boundaries. Optional additionalAnchors unions up to five independently safe, distinct islands with one review; cannot combine with corrections. Optional corrections apply ordered add/subtract polygons in preview only. Material is unknown without evidence. No writes or external calls.',
   anchor,anchorExample,(c,o)=>{
-    const {composite,candidate,region,mask,fingerprint,reason,refinement}=anchoredPart(c,o)
+    const {composite,candidate,region,mask,fingerprint,reason,refinement,anchors,failedAnchor}=anchoredPart(c,o)
     const data=candidate?renderOverlay(composite,[region],region.id):png(composite).toString('base64')
     return {mimeType:'image/png',data,status:candidate?'candidate':'abstain',fingerprint,
-      ...(candidate?{candidate,mask:png(mask).toString('base64')}:{reason}),...(refinement?{refinement}:{})}
+      ...(candidate?{candidate,mask:png(mask).toString('base64')}:{reason}),...(refinement?{refinement}:{}),
+      ...(anchors?{anchors}:{}),...(failedAnchor?{failedAnchor}:{})}
   },'read')
 
 register('reference_part.select',
@@ -346,12 +378,12 @@ register('reference_part.select',
   {...anchor,fingerprint:z.string().regex(/^[a-f0-9]{64}$/),reviewedMaterial:z.enum(supportedVisionMaterials).optional()},
   {...anchorExample,reviewedMaterial:'unknown'},(c,o)=>{
     check(o.expectedVersion!==undefined,'Preview the proposed part before selecting it')
-    const {a,mask,candidate,fingerprint,refinement}=anchoredPart(c,o)
+    const {a,mask,candidate,fingerprint,refinement,anchors}=anchoredPart(c,o)
     check(o.fingerprint===fingerprint,'The anchored part changed; preview again','CONFLICT')
     check(candidate,'No safe part candidate at this anchor')
     editable(a)
     a.selection=c.store.put(mask)
-    return {...update(a,[]),layerId:o.layerId,candidate,...(refinement?{refinement}:{}),
+    return {...update(a,[]),layerId:o.layerId,candidate,...(refinement?{refinement}:{}),...(anchors?{anchors}:{}),
       ...(o.reviewedMaterial?{reviewedMaterial:o.reviewedMaterial}:{})}
   })
 
