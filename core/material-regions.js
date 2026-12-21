@@ -349,7 +349,7 @@ function anchoredPart(c,o){
   if(o.boundary)return finish({reason:'incompatible-boundary'})
   if(o.corrections?.length)return finish({reason:'incompatible-refinement'})
   for(const [index,[x,y]] of points.entries()){
-    const part=singleAnchor(c,{...o,x,y},prepared)
+    const part=singleAnchor(c,{...o,x,y,useExamples:false},prepared)
     validated.push(part)
     const failedAnchor={index,x,y}
     if(!part.candidate)return finish({reason:part.reason,failedAnchor})

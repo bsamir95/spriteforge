@@ -105,6 +105,7 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
     undoPoint.disabled=!boundary.length
     clearGuide.disabled=!exclude&&!boundary.length
     removeAnchor.hidden=clearAnchors.hidden=!additional.length
+    examples.disabled=!!additional.length
     extraSummary.hidden=!additional.length
     extraSummary.textContent=t('Extra wanted marks: {points}',{points:additional.map(p=>p.join(', ')).join(' · ')})
     summary.textContent=t('Wanted: {target} · Unwanted: {exclude} · Boundary points: {count}',{
@@ -205,7 +206,7 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
       status.textContent=t('Mark the unwanted neighbor and add at least two boundary points to preview a line.');return
     }
     const operations=corrections.operations
-    const args={assetId:asset.id,layerId:layer.id,x:wanted[0],y:wanted[1],useExamples:examples.checked,
+    const args={assetId:asset.id,layerId:layer.id,x:wanted[0],y:wanted[1],useExamples:!additional.length&&examples.checked,
       withinSelection:bound.checked,...(additional.length?{additionalAnchors:[...additional]}:{}),...(exclude?{exclude}:{}),...(boundary.length?{boundary:[...boundary]}:{}),
       ...(operations.length?{corrections:operations}:{})}
     const {result,version}=await api('reference_part.preview',args)

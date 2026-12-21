@@ -106,6 +106,7 @@ try {
       assert.ok(await accept.isDisabled())
       await panel.getByText('Extra wanted marks: 5, 17',{exact:true}).waitFor()
       assert.ok(await mode.locator('option[value=boundary]').isDisabled())
+      assert.ok(await panel.getByLabel('Compare with reviewed examples').isDisabled())
       const multi=wait('reference_part.preview')
       await b(panel,'Preview suggested part').click()
       const union=await(await multi).json()
