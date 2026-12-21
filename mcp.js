@@ -102,13 +102,13 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
     content.push({ type: 'image', mimeType: 'image/png', data: out.data })
     delete out.data
   }
-  if (['pixel_effect.preview','material_finish.preview','detail_contrast.preview'].includes(r.tool) && out) {
+  if (['pixel_effect.preview','material_finish.preview','detail_contrast.preview','material_ramp.preview'].includes(r.tool) && out) {
     for (const key of ['before', 'after']) if (typeof out[key] === 'string') {
       content.push({ type: 'image', mimeType: 'image/png', data: out[key] })
       delete out[key]
     }
   }
-  if (r.tool==='detail_contrast.preview' && out) { delete out.detailBefore; delete out.detailAfter }
+  if (['detail_contrast.preview','material_ramp.preview'].includes(r.tool) && out) { delete out.detailBefore; delete out.detailAfter }
   if (out?.mimeType === 'audio/wav') {
     content.push({ type: 'audio', mimeType: 'audio/wav', data: out.data })
     delete out.data
