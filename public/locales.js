@@ -1,5 +1,16 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Start with a transparent PNG, or remove a single solid color connected to the image border. The tool does not redraw the subject.": ["Şəffaf PNG seç və ya şəklin kənarına bağlı tək rəngli fonu sil. Alət obyekti yenidən çəkmir.", "Выберите прозрачный PNG или удалите однородный цвет, связанный с краем. Инструмент не перерисовывает объект."],
+  "Reference PNG file": ["Referans PNG faylı", "Файл PNG-референса"],
+  "Keep existing transparency": ["Mövcud şəffaflığı saxla", "Сохранить текущую прозрачность"],
+  "Remove solid edge color": ["Tək rəngli fonu sil", "Удалить однородный фон с краёв"],
+  "Edge tolerance": ["Fon rənginin fərq həddi", "Допуск фонового цвета"],
+  "Only the edge-connected color is removed. Check the preview if the subject shares that color.": ["Yalnız kənara bağlı rəng silinir. Obyektdə də həmin rəng varsa, önizləməni yoxla.", "Удаляется только цвет, связанный с краем. Проверьте предпросмотр, если он есть на объекте."],
+  "Removed {count} background pixels · {color}": ["{count} fon pikseli silindi · {color}", "Удалено пикселей фона: {count} · {color}"],
+  "The image edges are not a single solid color; use a transparent PNG or clean the background manually": ["Şəklin kənarı tək rəngli deyil. Şəffaf PNG istifadə et və ya fonu əl ilə təmizlə.", "Края изображения неоднородны. Используйте прозрачный PNG или удалите фон вручную."],
+  "Removing the edge color leaves no subject; lower the edge tolerance or use a transparent PNG": ["Fon silinəndə obyekt qalmır. Rəng fərqi həddini azalt və ya şəffaf PNG istifadə et.", "После удаления фона объект не остаётся. Уменьшите допуск или используйте прозрачный PNG."],
+  "Use a PNG with a transparent background or choose Remove solid edge color": ["Şəffaf fonlu PNG seç və ya «Tək rəngli fonu sil» seçimini istifadə et.", "Выберите PNG с прозрачным фоном или удалите однородный фон с краёв."],
+
   "Copy skeletal motion": ["Skelet hərəkətini köçür", "Копировать движение скелета"],
   "Transfer only bone and IK keys. The destination keeps its artwork, frame timing and events.": ["Yalnız sümük və IK açarları köçürülür. Hədəf personajın qrafikası, kadr vaxtları və hadisələri dəyişmir.", "Переносятся только ключи костей и IK. Графика, время кадров и события цели не меняются."],
   "Motion source": ["Hərəkət mənbəyi", "Источник движения"],

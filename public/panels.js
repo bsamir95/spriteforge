@@ -579,12 +579,15 @@ function referenceImportDialog() {
   const projectId = s.projectId
   let reviewed, sequence = 0, running = false
   dialog('Prepare reference PNG', 'image',
-    info('Use a transparent PNG. Fits the subject to a pixel grid and maps it to this project’s palette. It does not redraw the subject or remove opaque backgrounds.') +
-    '<label class="control">' + esc(t('Transparent reference PNG')) +
+    info('Start with a transparent PNG, or remove a single solid color connected to the image border. The tool does not redraw the subject.') +
+    '<label class="control">' + esc(t('Reference PNG file')) +
     '<input name="reference" type="file" accept=".png,image/png" required></label>' +
     field('name', 'Asset name', 'Prepared reference', 'text', 'required maxlength="96"') +
     split(num('width', 'Width · px', 32, 8, 128), num('height', 'Height · px', 32, 8, 128)) +
     split(num('padding', 'Padding · px', 2, 0, 16), num('alphaThreshold', 'Alpha cutoff', 128, 1, 255)) +
+    opts('background', 'Background', [['transparent','Keep existing transparency'], ['flat-edge','Remove solid edge color']], 'transparent') +
+    '<div data-edge-tolerance hidden>' + num('edgeTolerance', 'Edge tolerance', 12, 0, 40) +
+    info('Only the edge-connected color is removed. Check the preview if the subject shares that color.') + '</div>' +
     '<button type="button" class="outline" data-reference-preview>' + esc(t('Preview')) + '</button>' +
     '<div data-reference-result aria-live="polite"></div>', 'Save editable sprite',
     async ({ name }) => {
@@ -606,6 +609,9 @@ function referenceImportDialog() {
   const output = form.querySelector('[data-reference-result]')
   const err = form.querySelector('#err')
   function sync() {
+    const remove = form.elements.background.value === 'flat-edge'
+    form.querySelector('[data-edge-tolerance]').hidden = !remove
+    form.elements.edgeTolerance.disabled = !remove
     button.disabled = running
     save.disabled = !reviewed || running
   }
@@ -620,12 +626,15 @@ function referenceImportDialog() {
     if (event.target.name !== 'name') invalidate()
   })
   form.elements.reference.addEventListener('change', invalidate)
+  form.elements.background.addEventListener('change', invalidate)
   button.onclick = async () => {
     if (!form.reportValidity() || s.projectId !== projectId) return
     invalidate()
     const current = sequence, file = form.elements.reference.files[0]
     const args = Object.fromEntries(['width', 'height', 'padding', 'alphaThreshold']
       .map(key => [key, form.elements[key].valueAsNumber]))
+    args.background = form.elements.background.value
+    if (args.background === 'flat-edge') args.edgeTolerance = form.elements.edgeTolerance.valueAsNumber
     running = true
     sync()
     try {
@@ -659,7 +668,15 @@ function referenceImportDialog() {
         ...result.metrics.output, colors: result.metrics.paletteUsed.length,
       })
       output.append(columns, metrics)
+      if (result.metrics.backgroundRemovedPixels) {
+        const removed = document.createElement('p')
+        removed.textContent = t('Removed {count} background pixels · {color}', {
+          count: result.metrics.backgroundRemovedPixels, color: result.metrics.backgroundColor,
+        })
+        output.append(removed)
+      }
       reviewed = { args, version, fingerprint: result.fingerprint }
+      output.scrollIntoView({ block: 'nearest' })
     } catch (error) {
       if (form.isConnected && current === sequence) err.textContent = errorText(error)
     } finally {

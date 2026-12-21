@@ -5,7 +5,7 @@ import { chromium } from 'playwright'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import { testServer } from './test-server.js'
-import { referenceCutout } from '../tests/fixtures/reference-cutout.js'
+import { flatPotionReference, referenceCutout } from '../tests/fixtures/reference-cutout.js'
 
 const output = resolve('output')
 mkdirSync(output, { recursive: true })
@@ -15,13 +15,14 @@ const server = await testServer(database)
 const mcp = new Client({ name: 'reference-import-proof', version: '1' })
 let browser
 try {
-  const input = referenceCutout()
-  const inputFile = join(dir, 'original-synthetic-lantern.png')
+  const flat = process.argv.includes('--flat-edge')
+  const input = flat ? flatPotionReference() : referenceCutout()
+  const inputFile = join(dir, flat ? 'original-solid-background-potion.png' : 'original-synthetic-lantern.png')
   writeFileSync(inputFile, input)
   await mcp.connect(new StdioClientTransport({ command: process.execPath, args: ['mcp.js', '--compact'],
     env: { ...process.env, SPRITEFORGE_DB: database } }))
   const remote = await mcp.callTool({ name: 'system.invoke', arguments: {
-    tool: 'reference.prepare_preview', args: { data: input.toString('base64') },
+    tool: 'reference.prepare_preview', args: { data: input.toString('base64'), ...(flat ? { background:'flat-edge' } : {}) },
   } })
   assert.equal(remote.isError ?? false, false, JSON.stringify(remote.structuredContent?.error))
   const machineImage = remote.content.find(c => c.type === 'image')
@@ -37,8 +38,12 @@ try {
   const dialog = page.getByRole('dialog')
   const save = dialog.getByRole('button', { name: 'Save editable sprite', exact: true })
   assert.equal(await save.isEnabled(), false)
-  await dialog.getByLabel('Transparent reference PNG').setInputFiles(inputFile)
-  await dialog.getByLabel('Asset name').fill('Woodland lantern from PNG')
+  await dialog.getByLabel('Reference PNG file').setInputFiles(inputFile)
+  await dialog.getByLabel('Asset name').fill(flat ? 'Copper potion from PNG' : 'Woodland lantern from PNG')
+  if (flat) {
+    await dialog.locator('[name=background]').selectOption('flat-edge')
+    await dialog.getByLabel('Edge tolerance').fill('12')
+  }
   const preview = async () => {
     const response = page.waitForResponse(r => r.url().endsWith('/api/call') &&
       r.request().postDataJSON()?.tool === 'reference.prepare_preview')
@@ -50,13 +55,17 @@ try {
   }
   const first = await preview()
   assert.equal(first.result.data, machineImage.data)
+  if (flat) assert.ok(first.result.metrics.backgroundRemovedPixels > 4000)
   assert.equal(first.result.fingerprint, remote.structuredContent.result.fingerprint)
   await dialog.getByLabel('Alpha cutoff').fill('100')
   assert.equal(await save.isEnabled(), false)
   await dialog.getByLabel('Alpha cutoff').fill('128')
   const reviewed = await preview()
   assert.equal(reviewed.version, first.version)
-  await dialog.screenshot({ path: join(dir, 'SpriteForge-reference-preview.png') })
+  await dialog.getByRole('img', { name: 'Prepared sprite', exact: true }).evaluate(image => image.decode())
+  const proof = dialog.locator('[data-reference-result]')
+  await proof.scrollIntoViewIfNeeded()
+  await proof.screenshot({ path: join(dir, 'SpriteForge-reference-preview.png') })
   const saved = page.waitForResponse(r => r.url().endsWith('/api/call') &&
     r.request().postDataJSON()?.tool === 'reference.prepare_asset')
   await save.click()
@@ -71,9 +80,9 @@ try {
   }
   const render = await call('render.preview', { assetId })
   assert.equal(render.data, first.result.data)
-  writeFileSync(join(dir, 'woodland-lantern-32.png'), Buffer.from(render.data, 'base64'))
+  writeFileSync(join(dir, flat ? 'copper-potion-32.png' : 'woodland-lantern-32.png'), Buffer.from(render.data, 'base64'))
   const portable = await call('project.export_file', {})
-  writeFileSync(join(dir, 'woodland-lantern.spriteforge'), Buffer.from(portable.data, 'base64'))
+  writeFileSync(join(dir, flat ? 'copper-potion.spriteforge' : 'woodland-lantern.spriteforge'), Buffer.from(portable.data, 'base64'))
   assert.deepEqual(failures, [])
   console.log('REFERENCE_IMPORT_OK: browser and compact MCP produce the exact same PNG; read-only preview → one editable draft.')
 } finally {
