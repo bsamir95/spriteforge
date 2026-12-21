@@ -151,5 +151,76 @@ test('compact MCP returns the same protected-light measurements and native PNGs'
     assert.equal(reply.isError??false,false,JSON.stringify(reply.structuredContent?.error))
     assert.deepEqual(reply.structuredContent.result.lighting,preview.result.lighting)
     assert.deepEqual(reply.content.filter(p=>p.type==='image').map(p=>p.data),[preview.result.before,preview.result.after])
+    const {light,...finish}=target
+    const opts={...finish,lightSource:'project'}
+    call('style.update',{patch:{lighting:'Upper right'}})
+    const expected=call('material_finish.preview',opts)
+    const reviewed=await client.callTool({name:'system.invoke',arguments:{tool:'material_finish.preview',args:opts}})
+    assert.equal(reviewed.isError??false,false,JSON.stringify(reviewed.structuredContent?.error))
+    assert.equal(reviewed.structuredContent.result.light,'top-right')
+    assert.equal(reviewed.structuredContent.result.styleLighting,'Upper right')
+    assert.deepEqual(reviewed.content.filter(p=>p.type==='image').map(p=>p.data),[expected.result.before,expected.result.after])
+    const {version,result:{fingerprint}}=reviewed.structuredContent
+    const applied=await client.callTool({name:'system.invoke',arguments:{tool:'material_finish.apply',
+      expectedVersion:version,args:{...opts,fingerprint}}})
+    assert.equal(applied.isError??false,false,JSON.stringify(applied.structuredContent?.error))
+    assert.equal(call('render.preview',{assetId:applied.structuredContent.result.assetId}).result.data,expected.result.after)
   }finally{await client.close()}
+})
+
+test('portable project lighting drives the same native finish as manual light, without altering any geometry or originals',t=>{
+  const {e,call,target,select,render}=fixture(t)
+  select()
+  const {light,...finish}=target
+  const opts={...finish,lightSource:'project'}
+  const left=call('material_finish.preview',opts)
+  assert.equal(left.result.light,'top-left')
+  const manualLeft=call('material_finish.preview',finish)
+  assert.equal(left.result.after,manualLeft.result.after)
+  assert.equal(manualLeft.result.fingerprint,call('material_finish.preview',target).result.fingerprint)
+  assert.notEqual(left.result.fingerprint,manualLeft.result.fingerprint)
+  const original=render()
+  const profile=call('style_profile.export').result.profile
+  profile.style.lighting='Upper right'
+  profile.style.perspective='Isometric'
+  const change=call('style_profile.preview',{profile})
+  const adopted=call('style_profile.apply',{profile,fingerprint:change.result.fingerprint,expectedVersion:change.version})
+  assert.equal(render(),original)
+  const current=call('material_finish.preview',opts)
+  assert.equal(current.version,adopted.version)
+  assert.equal(current.result.light,'top-right')
+  assert.equal(current.result.lightSource,'project')
+  assert.equal(current.result.styleLighting,'Upper right')
+  assert.equal(current.result.styleVersion,adopted.result.style.version)
+  const direct=call('material_finish.preview',{...target,light:'top-right'})
+  assert.equal(current.result.after,direct.result.after)
+  assert.notEqual(current.result.after,left.result.after)
+  assert.deepEqual(current.result.bounds,left.result.bounds)
+  assert.equal(e.call('material_finish.apply',{...opts,fingerprint:left.result.fingerprint,expectedVersion:left.version}).error.code,'CONFLICT')
+  assert.equal(e.call('material_finish.apply',{...opts,fingerprint:direct.result.fingerprint,expectedVersion:current.version}).error.code,'CONFLICT')
+  const saved=call('material_finish.apply',{...opts,fingerprint:current.result.fingerprint,expectedVersion:current.version})
+  assert.equal(saved.version,current.version+1)
+  assert.equal(saved.result.asset.materialFinish.lightSource,'project')
+  assert.equal(saved.result.asset.materialFinish.styleLighting,'Upper right')
+  assert.equal(render(saved.result.assetId),current.result.after)
+  assert.equal(render(),original)
+  call('history.undo')
+  assert.equal(e.call('asset.inspect',{assetId:saved.result.assetId}).ok,false)
+  assert.equal(render(),original)
+})
+
+test('unsupported or competing light instructions fail closed and manual mode is still available',t=>{
+  const {e,call,target,select}=fixture(t)
+  select()
+  const {light,...finish}=target
+  const opts={...finish,lightSource:'project'}
+  const setting=call('style.update',{patch:{lighting:'Warm upper right from below'}})
+  assert.match(e.call('material_finish.preview',opts).error.message,/project lighting is not supported/i)
+  assert.match(e.call('material_finish.preview',{...opts,light:'top-right'}).error.message,/not both/i)
+  assert.equal(call('workspace.inspect').version,setting.version)
+  const manual=call('material_finish.preview',finish)
+  assert.equal(manual.result.light,'top-left')
+  assert.equal(manual.result.lightSource,'manual')
+  call('style.update',{patch:{lighting:'TOP-RIGHT'}})
+  assert.equal(call('material_finish.preview',opts).result.light,'top-right')
 })

@@ -13,9 +13,22 @@ const rank = {
   metal: { diffuse: 42, warmth: [0, 0, 1], edge: 32 },
 }
 const shape = { ...asset, layerId: id, material: z.enum(materialNames),
-  light: z.enum(materialLights).default('top-left'), strength: z.int().min(10).max(100).default(65) }
+  light: z.enum(materialLights).optional(), lightSource: z.enum(['manual','project']).default('manual'), strength: z.int().min(10).max(100).default(65) }
 const luminance = (data, at) => 2126 * data[at] + 7152 * data[at+1] + 722 * data[at+2]
 const example = { assetId: 'drawing', layerId: 'ink', material: 'glass', strength: 65 }
+
+const profileLights=new Map([
+  ['upper left','top-left'],['upper-left','top-left'],['top left','top-left'],['top-left','top-left'],
+  ['upper right','top-right'],['upper-right','top-right'],['top right','top-right'],['top-right','top-right'],
+])
+function resolveLight(style,{light,lightSource}) {
+  if(lightSource==='manual')return {light:light??'top-left',lightSource}
+  check(light===undefined,'Choose manual light or use project lighting, not both')
+  const styleLighting=style.lighting, effective=typeof styleLighting==='string'
+    ?profileLights.get(styleLighting.trim().toLowerCase()):undefined
+  check(effective,'Project lighting is not supported by Material Finish. Use Upper left, Upper right, or manual lighting.')
+  return {light:effective,lightSource,styleLighting,styleVersion:style.version}
+}
 
 function plan({ p, store }, o) {
   const a = findAsset(p, o.assetId), layer = findLayer(a, o.layerId)
@@ -36,7 +49,8 @@ function plan({ p, store }, o) {
   const box = bounds(region)
   check(box, 'No visible pixels on this layer in the selection')
   const pixels = { ...base, data: Buffer.from(base.data) }
-  const settings=rank[o.material], factor=o.strength/100, flip=o.light==='top-right'
+  const resolvedLight=resolveLight(p.style,o)
+  const settings=rank[o.material], factor=o.strength/100, flip=resolvedLight.light==='top-right'
   const snap=p.style.locked ? nearest(p.style.palette) : null
   const dx=flip?-1:1
   let changedLayerPixels=0
@@ -71,29 +85,31 @@ function plan({ p, store }, o) {
     else lighting.sameLuminance++
   }
   const fingerprint=createHash('sha256').update(JSON.stringify([a.id,layer.id,a.selection,
-    o.material,o.light,o.strength,box,changedLayerPixels,changedPixels,lighting,a.protectedRegions]))
+    o.material,resolvedLight.light,o.strength,box,changedLayerPixels,changedPixels,lighting,a.protectedRegions,
+    ...(resolvedLight.lightSource==='project'?[resolvedLight]:[])]))
     .update(base.data).update(pixels.data).update(before.data).update(after.data).digest('hex')
-  return {a,layer,box,before,after,pixels,fingerprint,changedPixels,changedLayerPixels,lighting}
+  return {a,layer,box,before,after,pixels,fingerprint,changedPixels,changedLayerPixels,lighting,resolvedLight}
 }
 
 register('material_finish.preview',
-  'Read-only composite before/after for a material chosen by the user. Uses the current canvas selection on one raster layer; keeps named protected areas and alpha unchanged, and reports visibly lighter/darker pixels. It does not infer materials.',
+  'Read-only composite before/after for a material chosen by the user. Uses the current canvas selection on one raster layer; keeps named protected areas and alpha unchanged, and reports visibly lighter/darker pixels. Set lightSource=project to use supported project lighting (upper left or upper right); omit light. It does not infer materials or change perspective.',
   shape,example,(c,o)=>{
-    const {before,after,box,fingerprint,changedPixels,changedLayerPixels,lighting}=plan(c,o)
+    const {before,after,box,fingerprint,changedPixels,changedLayerPixels,lighting,resolvedLight}=plan(c,o)
     return { mimeType:'image/png',before:png(before).toString('base64'),after:png(after).toString('base64'),
-      bounds:box,fingerprint,changedPixels,changedLayerPixels,lighting,material:o.material }
+      bounds:box,fingerprint,changedPixels,changedLayerPixels,lighting,material:o.material,...resolvedLight }
   },'read')
 
 register('material_finish.apply',
   'Save the reviewed material finish as a separate editable copy. Requires the current selection, preview fingerprint and version; original stays unchanged.',
   {...shape,fingerprint:z.string().regex(/^[a-f0-9]{64}$/)},example,(c,o)=>{
     check(o.expectedVersion!==undefined,'Preview the material finish before saving')
-    const {a,layer,pixels,fingerprint,changedPixels,box,lighting}=plan(c,o)
+    const {a,layer,pixels,fingerprint,changedPixels,box,lighting,resolvedLight}=plan(c,o)
     check(o.fingerprint===fingerprint,'The reviewed material finish changed; preview it again','CONFLICT')
     check(changedPixels>0,'This finish does not visibly change the selection')
     const {assetId}=tools.get('asset.duplicate').run(c,{assetId:a.id,name:a.name.slice(0,76)+' · '+o.material+' finish'})
     const copy=findAsset(c.p,assetId)
     findLayer(copy,layer.id).pixels=c.store.put(pixels)
-    copy.materialFinish={ layerId:layer.id, material:o.material, light:o.light, strength:o.strength, bounds:box }
-    return {...result(copy,[layer.id]),layerId:layer.id,changedPixels,lighting}
+    copy.materialFinish={ layerId:layer.id, material:o.material, light:resolvedLight.light, strength:o.strength, bounds:box,
+      ...(resolvedLight.lightSource==='project'?resolvedLight:{}) }
+    return {...result(copy,[layer.id]),layerId:layer.id,changedPixels,lighting,...resolvedLight}
   })
