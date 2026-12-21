@@ -1,5 +1,10 @@
 import { t as translate } from './i18n.js'
 
+const materialTitles={wood:'Wood',stone:'Stone',metal:'Metal',glass:'Glass',water:'Water',fabric:'Fabric',
+  foliage:'Foliage',leather:'Leather',ceramic:'Ceramic','roof-tile':'Roof tile',paper:'Paper',liquid:'Liquid'}
+const evidenceTitles={'confirmed-examples':'{material} (resembles reviewed examples)',
+  'layer-name':'{material} (from layer name)','generator-material':'{material} (from generator)'}
+
 export function openMaterialRegions({asset,layer,api,change,sameProject,assets=[],t=translate}) {
   const el=(tag,text)=>{
     const node=document.createElement(tag)
@@ -29,7 +34,7 @@ export function openMaterialRegions({asset,layer,api,change,sameProject,assets=[
   prior.setAttribute('aria-label',t('Compare with reviewed examples'))
   const priorLabel=el('label',t('Compare with reviewed examples')+' ')
   priorLabel.className='toggle'; priorLabel.prepend(prior)
-  let overview, chosen, busy=false
+  let overview, chosen, packet, busy=false
   const base=()=>({assetId:asset.id,layerId:layer.id,mode:grouping.node.value,useExamples:prior.checked})
   const render=(data,active=false)=>{
     picture.alt=t(active?'Chosen area overlay':'Proposed areas overlay')
@@ -37,8 +42,9 @@ export function openMaterialRegions({asset,layer,api,change,sameProject,assets=[
     picture.style.display='block'
   }
   const message=(r)=>{
-    const type={wood:'Wood',glass:'Glass',metal:'Metal'}[r.material]
-    return type ? t(r.evidence==='confirmed-examples'?'{material} (resembles reviewed examples)':'{material} (from layer name)',{material:t(type)}) : t('Unknown material')
+    const type=Object.hasOwn(materialTitles,r.material)?materialTitles[r.material]:null
+    if(!type)return t('Unknown material')
+    return t(evidenceTitles[r.evidence]??'{material}',{material:t(type)})
   }
   const button=(title,fn)=>{
     const node=el('button',t(title)); node.type='button'; node.addEventListener('click',fn); return node
@@ -47,15 +53,15 @@ export function openMaterialRegions({asset,layer,api,change,sameProject,assets=[
     chosen=null; accept.disabled=true; info.textContent=''
   }
   const reset=()=>{
-    overview=null; selectNone(); status.textContent=''; picture.style.display='none'
+    overview=null; selectNone(); resetVision(); status.textContent=''; picture.style.display='none'
     choices.node.replaceChildren(new Option(t('Choose an area'),''))
     choices.node.disabled=true
   }
-  const safe=async(fn)=>{
+  const safe=async(fn,feedback=status)=>{
     if(busy||!sameProject()) return
     busy=true; work.inert=true; modal.setAttribute('aria-busy','true')
     try{await fn()}
-    catch(error){if(modal.open)status.textContent=t(error?.message??String(error))}
+    catch(error){if(modal.open)feedback.textContent=t(error?.message??String(error))}
     finally{busy=false;work.inert=false;modal.removeAttribute('aria-busy')}
   }
   const scan=button('Find areas',()=>safe(async()=>{
@@ -103,10 +109,97 @@ export function openMaterialRegions({asset,layer,api,change,sameProject,assets=[
     chosen={...request,fingerprint:r.result.fingerprint}
     accept.disabled=false
   }))
+  const vision=el('details'), visionBody=el('div'), visionStatus=el('p'), reviewItems=el('ul')
+  const sheet=el('img'), reviewImage=el('img'), paste=el('textarea'), prompt=el('textarea')
+  const embed=(img,description)=> {
+    img.alt=t(description)
+    img.style.cssText='display:block;width:min(100%,450px);height:auto;image-rendering:pixelated;background:#4a464c'
+    img.hidden=true
+    // The explicit display rule above would override the HTML hidden rendering default.
+    img.style.display='none'
+  }
+  embed(sheet,'Numbered vision packet')
+  embed(reviewImage,'Model suggestions overlay')
+  reviewImage.style.width='min(225px,62vw)'
+  visionStatus.setAttribute('role','status')
+  const labelInput=(title,node)=>{
+    node.setAttribute('aria-label',t(title))
+    const wrap=el('label',t(title)); wrap.className='control'; wrap.append(node)
+    return wrap
+  }
+  paste.rows=5; paste.maxLength=8192; paste.spellcheck=false
+  prompt.rows=4; prompt.readOnly=true
+  const promptWrap=labelInput('Instructions to give a vision model',prompt)
+  const pasteWrap=labelInput('Paste model response (JSON)',paste)
+  const download=el('a',t('Download packet PNG'))
+  download.download='reference-analysis-packet.png'
+  const hide=(node,hidden)=> {
+    node.hidden=hidden
+    node.style.display=hidden?'none':''
+  }
+  const clearReview=()=>{
+    reviewImage.removeAttribute('src'); hide(reviewImage,true);reviewItems.replaceChildren()
+  }
+  const resetVision=()=>{
+    packet=null
+    clearReview()
+    visionStatus.textContent='';paste.value='';prompt.value=''
+    sheet.removeAttribute('src');download.removeAttribute('href')
+    for(const node of [sheet,download,promptWrap,pasteWrap,review])hide(node,true)
+  }
+  const makePacket=button('Create vision packet',()=>safe(async()=>{
+    resetVision()
+    const args=base()
+    const {result,version}=await api('material_regions.analysis_packet',args)
+    if(!modal.open||!sameProject())return
+    packet={args,result,version}
+    sheet.src='data:image/png;base64,'+result.data
+    download.href=sheet.src
+    prompt.value= [
+      t('Identify the visible material in each highlighted region of the attached image. Tile 00 is the original. Use unknown for mixed or unclear areas.'),
+      t('Use only the numbered regions and allowed materials. Return only a JSON object in this format:'),
+      JSON.stringify({fingerprint:result.fingerprint,labels:[{number:1,material:'unknown'}]}),
+      t('Allowed materials: {names}',{names:result.allowedMaterials.join(', ')}),
+      t('Region numbers: {numbers}',{numbers:result.regions.map(r=>r.number).join(', ')}),
+    ].join('\n')
+    for(const node of [sheet,download,promptWrap,pasteWrap,review])hide(node,false)
+  },visionStatus))
+  const review=button('Review model suggestions',()=>safe(async()=>{
+    clearReview()
+    visionStatus.textContent=''
+    if(!packet)return
+    let response
+    try { response=JSON.parse(paste.value) }
+    catch { throw Error('Paste a valid JSON response from the model') }
+    if(!response||typeof response!=='object'||Array.isArray(response)||!Array.isArray(response.labels))
+      throw Error('Paste a valid JSON response from the model')
+    if(response.fingerprint!==packet.result.fingerprint)
+      throw Error('This response is for a different vision packet')
+    const {result}=await api('material_regions.review_labels',{
+      ...packet.args,labels:response.labels,fingerprint:packet.result.fingerprint,expectedVersion:packet.version,
+    })
+    if(!modal.open||!sameProject())return
+    reviewImage.src='data:image/png;base64,'+result.data
+    hide(reviewImage,false)
+    for(const r of result.regions){
+      const material=Object.hasOwn(materialTitles,r.material)?materialTitles[r.material]:'Unknown material'
+      reviewItems.append(el('li',t('Area {number}: {material} ({count} px)',{
+        number:r.number,material:t(material??'Unknown material'),count:r.pixels,
+      })+(r.component?' · '+r.component:'')))
+    }
+    visionStatus.textContent=t('{assigned} suggestions; {unknown} unknown. No artwork changed.',{
+      assigned:result.assigned,unknown:result.regions.length-result.assigned,
+    })
+  },visionStatus))
+  paste.addEventListener('input',()=>{clearReview();visionStatus.textContent=''})
+  visionBody.append(el('p',t('Create a numbered image for a vision model you choose. SpriteForge does not send anything. Paste its reply to preview suggestions, not to edit artwork.')),
+    makePacket,sheet,download,promptWrap,pasteWrap,review,visionStatus,reviewImage,reviewItems)
+  vision.append(el('summary',t('Optional vision review')),visionBody)
+  resetVision()
   grouping.node.addEventListener('change',reset)
   prior.addEventListener('change',reset)
   actions.append(scan,accept,button('Close',()=>modal.close()))
-  work.append(grouping.wrap,priorLabel,choices.wrap,...(asset.hasSelection?[combine.wrap]:[]),actions,picture,info,status)
+  work.append(grouping.wrap,priorLabel,choices.wrap,...(asset.hasSelection?[combine.wrap]:[]),actions,picture,info,status,vision)
   modal.append(el('h2',t('Suggest material areas')),
     el('p',t('Review the proposed pixels before selecting them. Names can come from layer labels or match reviewed examples. Check every suggestion. No artwork changes.')),work)
   modal.addEventListener('close',()=>modal.remove(),{once:true})
