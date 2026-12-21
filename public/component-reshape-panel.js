@@ -10,6 +10,29 @@ async function image(data) {
   return img
 }
 
+const mapColors={added:[124,231,253,255],removed:[255,104,158,255],modified:[255,197,99,255]}
+export function reshapeDifference(before,after){
+  if(before.length!==after.length||before.length%4)throw Error('Invalid RGBA comparison')
+  const data=new Uint8ClampedArray(after.length)
+  const counts={added:0,removed:0,modified:0}
+  for(let i=0;i<after.length;i+=4){
+    const oldAlpha=before[i+3],alpha=after[i+3]
+    if(!oldAlpha&&!alpha)continue
+    const type=!oldAlpha?'added':!alpha?'removed':
+      oldAlpha!==alpha||before[i]!==after[i]||before[i+1]!==after[i+1]||before[i+2]!==after[i+2]?'modified':null
+    if(type){
+      counts[type]++
+      data.set(mapColors[type],i)
+    }else{
+      data[i]=after[i]*.42
+      data[i+1]=after[i+1]*.42
+      data[i+2]=after[i+2]*.42
+      data[i+3]=alpha
+    }
+  }
+  return {data,counts}
+}
+
 export function openComponentReshape({asset,layer,api,change,sameProject,separate=false,refine,t=translate}) {
   const el=(tag,key)=>{
     const element=document.createElement(tag)
@@ -24,7 +47,7 @@ export function openComponentReshape({asset,layer,api,change,sameProject,separat
     return row
   }
   const modal=el('dialog'), work=el('section'), fields=el('div'), actions=el('div'), previews=el('div')
-  const status=el('p'), marker=el('span'), guide=el('div')
+  const status=el('p'), marker=el('span'), guide=el('div'), reviewArea=el('div')
   const title=separate?'Separate and reshape':'Reshape component'
   modal.setAttribute('aria-label',t(title))
   modal.style.cssText='width:min(620px,94vw);max-height:86vh;overflow:auto;padding:16px;box-sizing:border-box'
@@ -110,6 +133,7 @@ export function openComponentReshape({asset,layer,api,change,sameProject,separat
     approved=null
     apply.disabled=true
     previews.replaceChildren()
+    reviewArea.replaceChildren()
     status.textContent=''
   }
   const run=async fn=>{
@@ -160,9 +184,59 @@ export function openComponentReshape({asset,layer,api,change,sameProject,separat
     })
     if(seams)status.append(' '+t('Mirrored seams: {first} and {second}.',{first:seams[0],second:seams[1]}))
     if(separate&&result.metrics.protectedPixels)status.append(' '+t('{protected} protected pixels remain unchanged.',{protected:result.metrics.protectedPixels}))
+    showDifference(result)
     approved={...args,fingerprint:result.fingerprint,expectedVersion:version}
     apply.disabled=false
   }))
+  const showDifference=result=>{
+    const details=el('details'), summary=el('summary','Show changed pixels'), body=el('div')
+    details.style.cssText='margin:10px 0'
+    summary.style.cssText='cursor:pointer;min-height:36px;padding:7px 0;font-weight:600'
+    const message=el('p','Loading change map…')
+    message.setAttribute('role','status')
+    body.append(message);details.append(summary,body);reviewArea.append(details)
+    let drawn=false
+    details.addEventListener('toggle',async()=>{
+      if(!details.open||drawn)return
+      drawn=true
+      try {
+        const [before,after]=await Promise.all([image(result.before),image(result.after)])
+        if(!modal.open||!details.isConnected||!sameProject())return
+        const canvas=el('canvas')
+        const {width:w,height:h}=asset
+        canvas.width=w;canvas.height=h
+        const ctx=canvas.getContext('2d',{willReadFrequently:true})
+        if([before,after].some(img=>img.naturalWidth!==w||img.naturalHeight!==h))throw Error('Invalid RGBA comparison')
+        ctx.drawImage(before,0,0)
+        const old=ctx.getImageData(0,0,w,h).data
+        ctx.clearRect(0,0,w,h);ctx.drawImage(after,0,0)
+        const {data,counts}=reshapeDifference(old,ctx.getImageData(0,0,w,h).data)
+        ctx.putImageData(new ImageData(data,w,h),0,0)
+        const description=t('{added} added, {removed} removed, {modified} changed',{
+          added:counts.added,removed:counts.removed,modified:counts.modified,
+        })
+        canvas.setAttribute('role','img')
+        canvas.setAttribute('aria-label',t('Pixel change map: {counts}',{counts:description}))
+        const factor=Math.max(1,Math.min(4,Math.floor(240/w)))
+        canvas.style.cssText='width:'+w*factor+'px;display:block;image-rendering:pixelated;background:repeating-conic-gradient(#414846 0% 25%,#343a38 0% 50%) 0 0 / 12px 12px'
+        const scroll=el('div'), legend=el('ul')
+        scroll.style.cssText='overflow:auto;max-height:240px'
+        scroll.append(canvas)
+        legend.style.cssText='list-style:none;display:flex;flex-wrap:wrap;gap:8px 14px;padding:0;margin:8px 0'
+        for(const [key,label] of [['added','Added'],['removed','Removed'],['modified','Changed']]){
+          const row=el('li'), swatch=el('span')
+          const [r,g,b]=mapColors[key]
+          swatch.style.cssText='display:inline-block;width:10px;height:10px;margin-inline-end:5px;background:rgb('+[r,g,b].join(',')+')'
+          swatch.setAttribute('aria-hidden','true')
+          row.append(swatch,t(label)+': '+counts[key])
+          legend.append(row)
+        }
+        body.replaceChildren(scroll,legend)
+      }catch{
+        if(details.isConnected)message.textContent=t('The change map is unavailable. Use the before and after previews.')
+      }
+    })
+  }
   const apply=button('Save as editable copy',()=>run(async()=>{
     if(!approved)return
     try{
@@ -221,7 +295,7 @@ export function openComponentReshape({asset,layer,api,change,sameProject,separat
   actions.append(preview,apply)
   if(separate&&refine)actions.append(button('Trim selection on canvas',()=>{modal.close();refine()}))
   actions.append(button('Close',()=>modal.close()))
-  work.append(fields,axisNote,guide,actions,status,previews)
+  work.append(fields,axisNote,guide,actions,status,reviewArea,previews)
   modal.append(el('h2',title),
     ...(separate
       ? [el('p','Expand the selection equally on both sides. Saving puts the edited part on a new layer in a copy; the original stays unchanged.')]

@@ -4,7 +4,7 @@
    Dam və dirək toxunursa, **Seçimə düzbucaqlı sahə əlavə et** və ya **Seçimdən düzbucaqlı sahəni çıxar** ilə sərhədi düzəlt. Silinən yalnız seçim maskasıdır, rəsm deyil. Önizləmədən qayıtmaq üçün **Kətanda seçimi daralt** düyməsi eyni çıxarma rejimini açır.
 2. **Library → Reference Studio → Ayır və formasını dəyiş** aç. Yeni qata ad ver və en/hündürlük istiqamətini seç.
 3. Seçilən hissədə təkrarlanacaq bir sütun və ya sətir seç. İkinci xətt onun güzgü qarşılığıdır. Məsələn, hər tərəfə 2 piksel əlavə edəndə hissə cəmi 4 piksel genişlənir, ortası yerində qalır.
-4. **Preview reshape** ilə həm 1×, həm də böyüdülmüş nəticəyə bax. Uğurlu önizləməni yeni redaktə olunan nüsxə kimi saxla. Bir Undo ayırmanı da, genişləndirməni də geri qaytarır.
+4. **Preview reshape** ilə həm 1×, həm də böyüdülmüş nəticəyə bax. **Dəyişən pikselləri göstər** xəritəsində mavi əlavə edilən, çəhrayı götürülən, sarı isə rəngi və ya şəffaflığı dəyişən piksellərdir. Solğun hissələr dəyişməyib. Bu görünüş heç bir pikseli redaktə etmir. Uğurlu önizləməni yeni redaktə olunan nüsxə kimi saxla. Bir Undo ayırmanı da, genişləndirməni də geri qaytarır.
 
 Önizləmə faylı dəyişmir. Orijinal qalır, nəticə nüsxədə ayrıca rastr qatına yerləşir. Qorunan sahəyə, başqa görünən hissəyə və ya kətanın kənarına dəyən dəyişiklik rədd edilir. Bu, avtomatik obyekt tanıma və ya yeni perspektiv çəkmə aləti deyil. Çox enli əlavə naxış və kölgəni süni təkrarlaya bilər; əvvəl kiçik artımı qiymətləndir.
 

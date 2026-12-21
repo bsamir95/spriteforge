@@ -86,6 +86,23 @@ try{
       flow=await studio();await btn(flow,'Separate and reshape').click()
       let panel=page.getByRole('dialog',{name:'Separate and reshape'})
       await panel.getByLabel('Source image with the current selection and seam',{exact:true}).waitFor()
+      if(config?.checkLooseSelection){
+        await panel.getByLabel('Seam coordinate').fill(String(seam))
+        await panel.getByLabel('Pixels to insert per side').fill(String(amount))
+        const loosePending=pending('reference_component.reshape_preview')
+        await btn(panel,'Preview reshape').click()
+        const loose=await(await loosePending).json()
+        assert.ok(loose.ok,loose.error?.message)
+        const flat=pixels(loose.result.after)
+        let touched=0
+        for(let i=(y2+1)*w*4;i<flat.length;i+=4)
+          if(!flat.subarray(i,i+4).equals(source.data.subarray(i,i+4)))touched++
+        assert.ok(touched>0,'the broad selection should expose affected pixels below the roof')
+        await panel.getByText('Show changed pixels',{exact:true}).click()
+        const map=panel.getByRole('img',{name:/^Pixel change map:/})
+        await map.waitFor()
+        if(output&&width===1280)await map.screenshot({path:output+'/map-untrimmed.png'})
+      }
       await btn(panel,'Trim selection on canvas').click()
       await panel.waitFor({state:'hidden'})
       // Drag backwards so the visual marquee and actual subtraction must both normalize.
@@ -121,8 +138,11 @@ try{
       await panel.getByRole('img',{name:'After reshape · 1×',exact:true}).waitFor()
       await panel.getByRole('img',{name:'Selected part before reshape',exact:true}).waitFor()
       assert.equal(await panel.evaluate(n=>n.scrollWidth<=n.clientWidth+1),true)
+      await panel.getByText('Show changed pixels',{exact:true}).click()
+      await panel.getByRole('img',{name:/^Pixel change map:/}).waitFor()
       await layer.fill('Editable canopy')
       assert.equal(await save.isDisabled(),true)
+      assert.equal(await panel.getByText('Show changed pixels',{exact:true}).count(),0)
       result=await review()
       assert.deepEqual(pixels(result.before),source.data)
       const after=pixels(result.after),component=pixels(result.component)
@@ -135,6 +155,26 @@ try{
         changed++
       }
       assert.ok(changed>0)
+      const types={added:0,removed:0,modified:0}
+      for(let i=0;i<after.length;i+=4){
+        const a=source.data[i+3],b=after[i+3]
+        if(!a&&b)types.added++
+        else if(a&&!b)types.removed++
+        else if(a&&b&&!source.data.subarray(i,i+4).equals(after.subarray(i,i+4)))types.modified++
+      }
+      await panel.getByText('Show changed pixels',{exact:true}).click()
+      const map=panel.getByRole('img',{name:'Pixel change map: '+types.added+' added, '+types.removed+' removed, '+types.modified+' changed',exact:true})
+      await map.waitFor()
+      assert.equal(await panel.evaluate(n=>n.scrollWidth<=n.clientWidth+1),true)
+      const data=await map.evaluate(c=>[...c.getContext('2d').getImageData(0,0,c.width,c.height).data])
+      for(let i=0;i<data.length;i+=4){
+        const a=source.data[i+3],b=after[i+3]
+        if(!a&&b)assert.deepEqual(data.slice(i,i+4),[124,231,253,255])
+        else if(a&&!b)assert.deepEqual(data.slice(i,i+4),[255,104,158,255])
+        else if(a&&b&&!source.data.subarray(i,i+4).equals(after.subarray(i,i+4)))assert.deepEqual(data.slice(i,i+4),[255,197,99,255])
+      }
+      assert.equal((await call(projectId,'workspace.inspect')).version,version,'change map must not write the project')
+      if(output&&width===1280)await map.screenshot({path:output+'/map-trimmed.png'})
       if(output)await panel.screenshot({path:output+'/reference-reshape-'+width+'.png'})
       const applying=pending('reference_component.reshape_apply')
       await save.click()
@@ -154,7 +194,7 @@ try{
       if(output&&width===1280){
         await writeFile(output+'/before.png',Buffer.from(result.before,'base64'))
         await writeFile(output+'/after.png',file)
-        await writeFile(output+'/review.json',JSON.stringify({...result.metrics,changed},null,2))
+        await writeFile(output+'/review.json',JSON.stringify({...result.metrics,changed,types},null,2))
       }
       flow=await studio()
       const editable=page.waitForEvent('download')

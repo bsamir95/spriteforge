@@ -1,5 +1,13 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Show changed pixels": ["Dəyişən pikselləri göstər", "Показать изменившиеся пиксели"],
+  "Loading change map…": ["Dəyişiklik xəritəsi yüklənir…", "Загрузка карты изменений…"],
+  "The change map is unavailable. Use the before and after previews.": ["Dəyişiklik xəritəsi açılmadı. Əvvəl və sonrakı görünüşü müqayisə et.", "Карта изменений недоступна. Сравните предпросмотры до и после."],
+  "{added} added, {removed} removed, {modified} changed": ["{added} əlavə, {removed} silinən, {modified} dəyişən", "{added} добавлено, {removed} удалено, {modified} изменено"],
+  "Pixel change map: {counts}": ["Piksel dəyişiklik xəritəsi: {counts}", "Карта изменений пикселей: {counts}"],
+  "Added": ["Əlavə", "Добавлено"],
+  "Removed": ["Silinən", "Удалено"],
+  "Changed": ["Dəyişən", "Изменено"],
   "Add to selection": ["Seçimə əlavə et", "Добавить к выделению"],
   "Subtract from selection": ["Seçimdən çıxar", "Вычесть из выделения"],
   "Add rectangle to selection": ["Seçimə düzbucaqlı sahə əlavə et", "Добавить прямоугольник к выделению"],
