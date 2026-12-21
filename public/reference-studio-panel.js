@@ -1,0 +1,49 @@
+import { t as translate } from './i18n.js'
+import { supportsDetailContrast } from './detail-contrast-panel.js'
+
+export function openReferenceStudio({asset,layer,toolsAvailable=()=>false,go,t=translate}) {
+  const dialog=document.createElement('dialog')
+  dialog.setAttribute('aria-labelledby','reference-studio-title')
+  dialog.style.cssText='width:min(570px,92vw);max-height:84vh;overflow:auto;padding:16px'
+  const text=(tag,value)=>{const n=document.createElement(tag);n.textContent=value;return n}
+  const title=text('h2',t('Reference Studio'));title.id='reference-studio-title'
+  const current=text('p',asset?t('Current sprite: {name}',{name:asset.name}):t('No sprite open.'))
+  current.style.overflowWrap='anywhere'
+  const list=document.createElement('ol')
+  list.style.cssText='display:grid;gap:11px;padding-left:26px;margin:12px 0'
+  const raster=supportsDetailContrast(asset,layer)
+  const selected=raster&&asset.hasSelection
+  const editable=raster&&!asset.approved
+  const open=key=>{dialog.close();dialog.remove();go(key)}
+  function step(label,detail,entries){
+    const row=document.createElement('li'), description=text('p',t(detail)), buttons=document.createElement('div')
+    description.className='muted';description.style.margin='4px 0 6px'
+    buttons.className='row';buttons.style.cssText='flex-wrap:wrap;gap:5px'
+    row.append(text('strong',t(label)),description,buttons)
+    for(const [label,key,enabled=true] of entries){
+      const button=text('button',t(label));button.type='button';button.className='outline'
+      button.style.minHeight='40px';button.disabled=!enabled
+      button.addEventListener('click',()=>open(key));buttons.append(button)
+    }
+    list.append(row)
+  }
+  step('Prepare a reference','Preview a PNG or JPEG and save an editable sprite.',[['Prepare reference image','referenceImport']])
+  step('Choose pixels on the canvas',selected?'A selection is ready. You can select a different area.':'Return to the canvas and drag over the area. Reopen Reference Studio when you are ready.',[
+    ['Select on canvas','referenceSelect',raster],['Suggest material areas','materialRegions',editable],
+  ])
+  step('Keep parts unchanged',asset?.protectedRegionCount?'Saved protection stays with the sprite.':'Select the part to protect and save it by name. Then select the part you want to edit.',[
+    ['Protected areas','protectedRegions',editable],
+  ])
+  const edits=[['Material tones','materialRamp',selected],['Detail contrast','detailContrast',selected]]
+  for(const [name,key] of [['Material finish','materialFinish'],['Protected relief','protectedRelief']]){
+    if(toolsAvailable(key))edits.push([name,key,selected])
+  }
+  step('Review the edit at 1×','Preview the result first and save an editable copy if you like it.',edits)
+  step('Save or export','Keep the editable project or export the current sprite as PNG.',[['Export asset','export',!!asset]])
+  if(asset&&!raster)dialog.append(title,current,text('p',t('Choose an unlocked static raster layer to use material tools.')))
+  else dialog.append(title,current)
+  const close=text('button',t('Close'));close.type='button';close.addEventListener('click',()=>dialog.close())
+  dialog.append(list,close)
+  dialog.addEventListener('close',()=>dialog.remove(),{once:true})
+  document.body.append(dialog);dialog.showModal()
+}

@@ -537,6 +537,10 @@ aside {
   width: 54px;
   flex: none;
 }
+#reference-studio-entry {
+  flex:none; min-height:40px; margin:6px 12px; border:1px solid var(--border); gap:6px;
+}
+#reference-studio-entry svg { width:15px; }
 #importbar {
   border-top: 1px solid var(--border);
   padding: 13px 14px;

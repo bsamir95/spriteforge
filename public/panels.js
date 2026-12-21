@@ -40,6 +40,7 @@ import { openMaterialRegions } from './material-regions-panel.js'
 import { openDetailContrast,supportsDetailContrast } from './detail-contrast-panel.js'
 import { openProtectedRegions } from './protected-regions-panel.js'
 import { openMaterialRamp } from './material-ramp-panel.js'
+import { openReferenceStudio } from './reference-studio-panel.js'
 import { openMaterialFinish, supportsMaterialFinish } from './material-finish-panel.js'
 import { openPixelEffects, supportsPixelEffects } from './pixel-effects-panel.js'
 import { openNineSlice, supportsNineSlice } from './nine-slice-panel.js'
@@ -1076,9 +1077,17 @@ export async function panelAction(key, v, el) {
         ['generate', 'sparkles', 'Generate asset'],
         ['import', 'import', 'Import PNG'],
         ['referenceImport', 'image', 'Prepare reference image'],
+        ['referenceStudio', 'scan', 'Reference Studio'],
         ['importStyleSVG', 'shapes', 'Import SVG as linked styles'],
         ['newProject', 'folder-plus', 'New project'],
       ])
+    case 'referenceStudio':
+      return openReferenceStudio({asset:a,layer:l,t,go:key=>run(action(key)),toolsAvailable:key=>key==='materialFinish'})
+    case 'referenceSelect':
+      if(s.mode!=='studio')await action('studio')
+      await action('tool:select')
+      document.body.classList.remove('mobile-left','mobile-right')
+      return toast('Drag over the area to select it. Reopen Reference Studio afterward.')
     case 'referenceImport':
       return referenceImportDialog()
     case 'customCharacter':
@@ -1759,6 +1768,7 @@ export async function panelAction(key, v, el) {
         })
     case 'layerMenu':
       return menu(el, [
+        ['referenceStudio', 'scan', 'Reference Studio'],
         ...(a?.styleFamily ? [['styleFamily', 'shapes', 'Style Family'], null]
           : a?.layers.some(x=>x.vector?.paths?.length) ? [['adoptStyleFamily', 'shapes', 'Link styles from this drawing'], null] : []),
         ['newLayer', 'plus', 'New layer'],
@@ -2674,6 +2684,7 @@ export async function panelAction(key, v, el) {
       return menu(el, [
         ['import', 'image', 'Import PNG'],
         ['referenceImport', 'image', 'Prepare reference image'],
+        ['referenceStudio', 'scan', 'Reference Studio'],
         ['importDirectionSet', 'package-open', 'Import directional animation ZIP'],
         ['importReusableAsset', 'package-open', 'Import reusable asset ZIP'],
         ['importReusablePack', 'package', 'Import reusable asset pack ZIP'],

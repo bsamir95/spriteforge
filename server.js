@@ -40,6 +40,7 @@ const files = {
   '/material-examples-panel.js': ['public/material-examples-panel.js', 'text/javascript'],
   '/material-regions-panel.js': ['public/material-regions-panel.js', 'text/javascript'],
   '/detail-contrast-panel.js': ['public/detail-contrast-panel.js', 'text/javascript'],
+  '/reference-studio-panel.js': ['public/reference-studio-panel.js', 'text/javascript'],
   '/material-ramp-panel.js': ['public/material-ramp-panel.js', 'text/javascript'],
   '/protected-regions-panel.js': ['public/protected-regions-panel.js', 'text/javascript'],
   '/material-finish-panel.js': ['public/material-finish-panel.js', 'text/javascript'],
