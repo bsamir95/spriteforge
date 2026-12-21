@@ -1,0 +1,220 @@
+{
+  "frozenBeforeAnySelectionApi": true,
+  "method": "native SpriteForge SDK draw.stroke, no external inputs",
+  "cases": [
+    {
+      "id": "OilLamp",
+      "title": "Dəmir yağ fənəri",
+      "source": "OilLamp-source.png",
+      "target": "OilLamp-metal.png",
+      "forbidden": "OilLamp-forbidden.png",
+      "keptDetailMask": "OilLamp-protected.png",
+      "guide": {
+        "x": 7,
+        "y": 20,
+        "exclude": [
+          29,
+          20
+        ],
+        "boundary": [
+          [
+            28,
+            13
+          ],
+          [
+            28,
+            29
+          ]
+        ]
+      },
+      "lasso": [
+        [
+          11,
+          12
+        ],
+        [
+          15,
+          7
+        ],
+        [
+          23,
+          8
+        ],
+        [
+          26,
+          11
+        ],
+        [
+          25,
+          15
+        ],
+        [
+          29,
+          17
+        ],
+        [
+          29,
+          24
+        ],
+        [
+          27,
+          26
+        ],
+        [
+          26,
+          34
+        ],
+        [
+          23,
+          39
+        ],
+        [
+          13,
+          39
+        ],
+        [
+          8,
+          34
+        ],
+        [
+          9,
+          25
+        ],
+        [
+          6,
+          22
+        ],
+        [
+          6,
+          17
+        ],
+        [
+          11,
+          14
+        ]
+      ],
+      "protectionFollowup": [
+        {
+          "x": 13,
+          "y": 21,
+          "width": 11,
+          "height": 13
+        }
+      ],
+      "masks": {
+        "wood": 311,
+        "metal": 399,
+        "protected": 131,
+        "other": 7,
+        "forbidden": 449
+      },
+      "strokes": 24,
+      "note": "Keep dark iron body, not window/flame or oak brace. Line crosses only adjacent right-side outline, frozen before preview."
+    },
+    {
+      "id": "BronzePan",
+      "title": "Taxta altlıqlı bürünc tava",
+      "source": "BronzePan-source.png",
+      "target": "BronzePan-metal.png",
+      "forbidden": "BronzePan-forbidden.png",
+      "keptDetailMask": "BronzePan-protected.png",
+      "guide": {
+        "x": 8,
+        "y": 24,
+        "exclude": [
+          22,
+          31
+        ],
+        "boundary": [
+          [
+            8,
+            30
+          ],
+          [
+            38,
+            30
+          ]
+        ]
+      },
+      "lasso": [
+        [
+          7,
+          20
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          26,
+          13
+        ],
+        [
+          34,
+          15
+        ],
+        [
+          37,
+          18
+        ],
+        [
+          40,
+          15
+        ],
+        [
+          44,
+          15
+        ],
+        [
+          45,
+          20
+        ],
+        [
+          40,
+          24
+        ],
+        [
+          36,
+          24
+        ],
+        [
+          34,
+          28
+        ],
+        [
+          34,
+          31
+        ],
+        [
+          12,
+          31
+        ],
+        [
+          9,
+          27
+        ],
+        [
+          7,
+          24
+        ]
+      ],
+      "protectionFollowup": [
+        {
+          "x": 13,
+          "y": 17,
+          "width": 21,
+          "height": 8
+        }
+      ],
+      "masks": {
+        "wood": 332,
+        "metal": 347,
+        "protected": 129,
+        "other": 7,
+        "forbidden": 468
+      },
+      "strokes": 22,
+      "note": "Keep bronze pan/rim, not the inset contents or oak plinth. Line crosses the horizontal contact strip, frozen before preview."
+    }
+  ]
+}
