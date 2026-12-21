@@ -33,6 +33,7 @@ export function openReferenceStudio({asset,layer,go,t=translate}) {
   step('Choose pixels on the canvas',selected?'A selection is ready. Add a missed area or remove pixels that belong to a different part.':'Return to the canvas and drag over the area. Reopen Reference Studio when you are ready.',[
     ['Select on canvas','referenceSelect',raster],
     ...(selected?[['Add rectangle to selection','referenceSelectAdd'],['Remove rectangle from selection','referenceSelectRemove']]:[]),
+    ['Keep selected colors','referenceKeepColors',selected&&supportsReferenceComponent(asset,layer)],
     ['Suggest material areas','materialRegions',editable],
     ['Separate component','referenceComponent',selected&&supportsReferenceComponent(asset,layer)],
   ])

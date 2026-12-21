@@ -39,6 +39,7 @@ const files = {
   '/style-profile-panel.js': ['public/style-profile-panel.js', 'text/javascript'],
   '/material-examples-panel.js': ['public/material-examples-panel.js', 'text/javascript'],
   '/material-regions-panel.js': ['public/material-regions-panel.js', 'text/javascript'],
+  '/selection-colors-panel.js': ['public/selection-colors-panel.js', 'text/javascript'],
   '/reference-component-panel.js': ['public/reference-component-panel.js', 'text/javascript'],
   '/component-reshape-panel.js': ['public/component-reshape-panel.js', 'text/javascript'],
   '/detail-contrast-panel.js': ['public/detail-contrast-panel.js', 'text/javascript'],

@@ -43,6 +43,7 @@ import { openMaterialRamp } from './material-ramp-panel.js'
 import { openReferenceStudio } from './reference-studio-panel.js'
 import { openComponentReshape,supportsComponentReshape } from './component-reshape-panel.js'
 import { openReferenceComponent,supportsReferenceComponent } from './reference-component-panel.js'
+import { openSelectionColors } from './selection-colors-panel.js'
 import { openMaterialFinish, supportsMaterialFinish } from './material-finish-panel.js'
 import { openPixelEffects, supportsPixelEffects } from './pixel-effects-panel.js'
 import { openNineSlice, supportsNineSlice } from './nine-slice-panel.js'
@@ -2706,6 +2707,11 @@ export async function panelAction(key, v, el) {
       if (!supportsMaterialFinish(a,l)||a.approved) return
       const projectId=s.projectId
       return openMaterialExamples({asset:a,layer:l,api,change,t,sameProject:()=>s.projectId===projectId})
+    }
+    case 'referenceKeepColors': {
+      if(!a?.hasSelection||!supportsReferenceComponent(a,l))return
+      const projectId=s.projectId
+      return openSelectionColors({asset:a,layer:l,api,change,t,sameProject:()=>s.projectId===projectId})
     }
     case 'referenceComponent': {
       if(!supportsReferenceComponent(a,l))return

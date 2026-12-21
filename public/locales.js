@@ -1,5 +1,16 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Keep selected colors": ["Seçimdə rəngləri saxla", "Оставить цвета в выделении"],
+  "Mark the colors to keep inside the current selection. This only changes the selection, not the sprite. Shared colors stay selected; trim them by hand if needed.": ["Cari seçimdə saxlanacaq rəngləri işarələ. Yalnız seçim dəyişir, rəsm yox. Ortaq rənglər seçimdə qalır; lazım olsa onları əl ilə çıxar.", "Отметьте цвета, которые нужно оставить. Меняется только выделение, а не рисунок. Общие цвета останутся выделенными; при необходимости уберите их вручную."],
+  "Colors inside the selection": ["Seçimin içindəki rənglər", "Цвета внутри выделения"],
+  "Preview filtered selection": ["Süzülmüş seçimə bax", "Предпросмотр отфильтрованного выделения"],
+  "Keep colors in selection": ["Rəngləri seçimdə saxla", "Сохранить цвета в выделении"],
+  "Filtered selection mask": ["Süzülmüş seçim maskası", "Маска отфильтрованного выделения"],
+  "{count} colors marked to keep.": ["Saxlamaq üçün {count} rəng işarələnib.", "Отмечено цветов: {count}."],
+  "{matched} pixels kept in the selection; {removed} excluded.": ["Seçimdə {matched} piksel qalıb, {removed} piksel çıxarılıb.", "Осталось пикселей: {matched}; исключено: {removed}."],
+  "Keep {color} ({count} pixels)": ["{color} saxla ({count} piksel)", "Оставить {color} ({count} пикселей)"],
+  "The canvas changed. Reopen this panel to refresh the colors.": ["Kətan dəyişib. Rəngləri yeniləmək üçün paneli yenidən aç.", "Холст изменился. Откройте панель ещё раз, чтобы обновить цвета."],
+  "Showing the most frequent colors. Use a smaller selection to see the others.": ["Ən çox işlənən rənglər görünür. Qalan rənglər üçün daha kiçik sahə seç.", "Показаны самые частые цвета. Уменьшите выделение, чтобы увидеть остальные."],
   "Show changed pixels": ["Dəyişən pikselləri göstər", "Показать изменившиеся пиксели"],
   "Loading change map…": ["Dəyişiklik xəritəsi yüklənir…", "Загрузка карты изменений…"],
   "The change map is unavailable. Use the before and after previews.": ["Dəyişiklik xəritəsi açılmadı. Əvvəl və sonrakı görünüşü müqayisə et.", "Карта изменений недоступна. Сравните предпросмотры до и после."],
