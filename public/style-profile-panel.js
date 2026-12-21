@@ -26,6 +26,8 @@ export function openStyleProfile({dialog,api,change,download,sameProject,afterAp
   use.className='muted'
   const materialUse=el('p',t('Material tones can use a saved ramp. Pixel effects can use a 1–4 px project contour. Both are opt-in.'))
   materialUse.className='muted'
+  const geometryUse=el('p',t('In Generator Lab, Item Kit can use the project’s Front or Three-quarter camera and pixel scale 1 or 2. It does not reproject imported images.'))
+  geometryUse.className='muted'
   const fileLabel=el('label',t('Choose style profile JSON'))
   fileLabel.className='control'
   const file=el('input')
@@ -129,6 +131,7 @@ export function openStyleProfile({dialog,api,change,download,sameProject,afterAp
   body.insertBefore(description,err)
   body.insertBefore(use,err)
   body.insertBefore(materialUse,err)
+  body.insertBefore(geometryUse,err)
   body.insertBefore(fileLabel,err)
   body.insertBefore(actions,err)
   body.insertBefore(status,err)

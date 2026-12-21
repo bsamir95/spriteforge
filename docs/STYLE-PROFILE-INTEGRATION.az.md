@@ -29,7 +29,7 @@ Bu yanaşma `core/illustration.js`, `core/item-kit.js`, `core/reference-import.j
 - **İnterfeys:** qaydanın haradan gəldiyini və tətbiq olunub-olunmadığını göstər; düzəliş həmişə önizlənə bilsin.
 - **Sınaq:** eyni mürəkkəb rəsmdə iki profil, sabit qorunan sahə, ixrac və geri qaytarma; əlavə materialda eyni qaydanın təkrar istifadəsi.
 
-İşıq, material tonları və kontur aşağıdakı alətlərdə işləyir. Növbəti hissə kamera və piksel miqyasıdır. AI şəkil təmizləmə, avtomatik hissə tanıma və rastr perspektivini rekonstruksiya etmək bu planın cari işinə daxil deyil.
+İşıq, material tonları, kontur və Item Kit həndəsəsi aşağıdakı alətlərdə işləyir. Növbəti hissə profilin başqa layihəyə köçürülməsindən mühərrikdə açılmasına qədər tam qəbul sınağıdır. AI şəkil təmizləmə, avtomatik hissə tanıma və rastr perspektivini rekonstruksiya etmək bu planın cari işinə daxil deyil.
 
 ### İlk sınağın nəticəsi
 
@@ -44,3 +44,11 @@ Eyni seçimdə yuxarı sol və yuxarı sağ profilləri fərqli PNG verir. Layih
 - **Style Lab → Outline width / Outline color**, sonra **Properties → Pixel effects → Project contour:** profilin 1–4 px enini və rəngini yalnız seçilmiş raster qata tətbiq edir. Kəsilmə, qorunan sahəyə girmə və başqa görünən qatla üst-üstə düşmə dayandırılır. Bütöv siluetdə istənilən vaxt ayrıca müstəqil nüsxədə yoxlamaq olar. Əl ilə 1 px kontur əvvəlki kimi işləyir.
 - **API:** `material_ramp.preview/apply` çağırışına `projectMaterial:'wood'` və faktiki `sourceColors` siyahısını göndər; bu rejimdə `recipe` göndərmə. Kontur üçün `pixel_effect.preview/apply` çağırışında `effect:{type:'outline',source:'project'}` seç. Hər iki tətbiqdə nəzərdən keçirilən layihə versiyası, material üçün əlavə olaraq önizləmə izi tələb olunur. Bunlar yalnız açıq seçildikdə işləyir; bütün generatorlara və ya mövcud səhnələrə avtomatik tətbiq olunmur.
 - **1× baxış:** samovarın metalında və su dəyirmanının taxtasında iki profil uyğun olaraq 173 və 876 pikseli dəyişdi. Şəffaflıq, qorunan detallar və mənbələr eyni qaldı. Qatlarla toqquşan kontur dayandı; ayrıca bütöv siluet nüsxəsində 1 və 2 px sınağı keçdi. Samovarda 1 px daha təmiz görünür.
+
+### Həqiqi kamera və piksel miqyası
+
+**Style Lab**-da `Perspective` sahəsini `Front` (öndən, 0°/0°) və ya `Three-quarter` (3/4, 26°/32°) et. `Pixel scale` sahəsində 1 və ya 2 seç. **Generator Lab → Item Kit → Camera and pixel scale from project profile** işarələndikdə yeni əşyanın səthləri bu istiqamətdən hesablanır. Bu, şəkli güzgüləmək və ya dartmaq deyil. Məsələn, öndən görünüşdə fənərin sağ yan səthi görünmür, 3/4 baxışında görünür.
+
+Hər iki miqyas üçün məntiqi kətan 32×32-dir. 2× rejim 64×64 PNG verir: hər məntiqi piksel tam eyni 2×2 kvadratdır, daha çox detal yaranmır. Mühərrikdə hər iki ixracın eyni dünya ölçüsünü tutması üçün 64 px teksturanı 0.5 miqyasda, nearest filtrlə yerləşdir. PNG/JSON öz fiziki ölçüsünü, kamera bucağını, piksel addımını və pivotu göstərir.
+
+`generator.preview` üçün `{ kind:'lantern', projection:'item-kit', geometrySource:'project' }` göndər. Bu rejimdə `camera`, `width`, `height` və `resolution` vermə. Generatorun qaytardığı `recipe` konkret kamera və ölçünü saxlayır; eyni nəticəni başqa mühitdə almaq üçün onu istifadə et. Rəng və işıq üçün eyni profil qaydalarını da saxla. Mövcud Item Kit reseptləri əvvəlki 3/4 nəticəsini saxlayır. Bu, altı Item Kit əşyasına aiddir; ev, personaj, tileset və gətirilən PNG-nin perspektivi dəyişmir. Profilin dəstəklənməyən kamera və ya miqyasını generator səssizcə əvəz etmir.

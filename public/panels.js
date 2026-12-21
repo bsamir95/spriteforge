@@ -1572,7 +1572,8 @@ export async function panelAction(key, v, el) {
           ) +
           split(
             field('atmosphere', 'Atmosphere', st.atmosphere),
-            field('perspective', 'Perspective', st.perspective),
+            field('perspective', 'Perspective', st.perspective, 'text', 'list="style-camera-options"') +
+              '<datalist id="style-camera-options"><option value="Three-quarter"><option value="Front"></datalist>',
           ) +
           split(
             field('lighting', 'Lighting direction', st.lighting),
@@ -1586,6 +1587,7 @@ export async function panelAction(key, v, el) {
           split(num('outline', 'Outline width', st.outline, 0, 64),
             field('outlineColor', 'Outline color', st.outlineColor, 'color')) +
           info('Project contour uses 1–4 px; other widths remain profile settings only.') +
+          info('Item Kit supports Three-quarter or Front, with pixel scale 1 or 2. Other camera notes are still saved in the profile.') +
           area('palette', 'Palette · hex codes', st.palette.join(' '), 4) +
           tick('locked', 'Constrain generated colors and brush ink', st.locked) +
           info(
