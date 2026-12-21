@@ -3,6 +3,7 @@ import { asset, id, register, rgb, update, z } from './registry.js'
 import { bitmap, blit, check, decode, hex, png, resize, set } from './raster.js'
 import { editable } from './store.js'
 import { nativeLayerMaterial } from './native-material.js'
+import { protectedRasterMask } from './protected-regions.js'
 import { materialFeatures, materialRasterTarget, matchMaterial, sampleCandidates, surroundingColors } from './material-samples.js'
 
 const mode = z.enum(['auto','connected','color-family']).default('auto')
@@ -78,12 +79,20 @@ function extract({ p,store },o) {
   regions.sort((a,b)=>b.pixels-a.pixels||a.queue[0]-b.queue[0])
   const top=regions.slice(0,16)
   const examples=o.useExamples && material==='unknown' ? sampleCandidates(p,a,layer) : []
+  const protection=examples.length ? protectedRasterMask(store,a)?.data : null
   const offers=examples.length ? top.map(r=>{
     const found=r.pixels>=8 ? matchMaterial(materialFeatures(raster,r.queue,r.bounds),examples,surroundingColors(raster,r.queue)) : null
+    // Appearance alone cannot assign a mask spanning a user-marked do-not-edit boundary.
+    // Keep the mask available for manual refinement instead of guessing its material.
+    if(found&&protection){
+      const startsProtected=Boolean(protection[r.queue[0]*4+3])
+      if(r.queue.some(i=>Boolean(protection[i*4+3])!==startsProtected))
+        return {...r,suggestionBlocked:'protected-boundary'}
+    }
     return found ? {...r,...found} : r
   }) : top
   const fingerprint=createHash('sha256').update(JSON.stringify([a.id,layer.id,layer.name,activeMode,w,h,o.useExamples,producerKind,nonContributingPixels,
-    offers.map(({material,evidence,samples})=>[material,evidence,samples])]))
+    offers.map(({material,evidence,samples,suggestionBlocked})=>suggestionBlocked?[material,evidence,samples,suggestionBlocked]:[material,evidence,samples])]))
     .update(raster.data).update(composite.data).digest('hex')
   return {a,composite,top:offers,activeMode,total,visiblePixels,smallPixels,fingerprint,nonContributingPixels,eligibleExamples:examples.length,
     omittedPixels:visiblePixels-top.reduce((n,r)=>n+r.pixels,0)}
@@ -108,7 +117,7 @@ function renderOverlay(image, top, regionId, colors) {
 }
 
 register('material_regions.preview',
-  'Read-only region suggestions. An explicit layer label is a hint. Optionally compare against confirmed local material examples; uncertain regions stay unknown. Never changes art.',
+  'Read-only region suggestions. An explicit layer label is a hint. Optionally compare against confirmed local material examples; uncertain regions or example matches crossing a protected boundary stay unknown. Never changes art.',
   {...input,regionId:id.optional()},example,(c,o)=>{
     const {a,composite,top,activeMode,total,visiblePixels,smallPixels,fingerprint,omittedPixels,eligibleExamples,nonContributingPixels}=extract(c,o)
     return {mimeType:'image/png',fileName:'material-region-preview.png',data:renderOverlay(composite,top,o.regionId),

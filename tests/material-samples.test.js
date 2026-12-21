@@ -103,3 +103,37 @@ test('a confirmed counterexample vetoes a misleading hint without becoming a new
   assert.equal(preview(q).material,'unknown')
   assert.equal(preview(glass).material,'glass')
 })
+
+test('a learned hint abstains on a same-ink candidate crossing an authored protected boundary',t=>{
+  const s=setup(t),{call,seed,args}=s
+  examples(s)
+  // Synthetic touching halves: the right half represents painted stone and has
+  // the exact same ink as the left wood edge; no visible color edge exists.
+  const target=seed('Two touching materials, same brown ink','#70462b',10)
+  const preview=()=>call('material_regions.preview',{...args(target),useExamples:true})
+  const initial=preview()
+  assert.equal(initial.result.regions.length,1)
+  assert.equal(initial.result.regions[0].material,'wood')
+  assert.equal(initial.result.regions[0].pixels,100)
+  call('selection.create_mask',{assetId:target.id,mode:'rectangle',x:9,y:4,width:5,height:10})
+  const regionId=call('protected_regions.save',{assetId:target.id,name:'Painted stone'}).result.regionId
+  call('selection.create_mask',{assetId:target.id,mode:'clear'})
+  const original=call('render.preview',{assetId:target.id})
+  const guarded=preview()
+  assert.equal(guarded.result.regions.length,1)
+  assert.deepEqual(guarded.result.regions[0].bounds,initial.result.regions[0].bounds)
+  assert.equal(guarded.result.regions[0].material,'unknown')
+  assert.equal(guarded.result.regions[0].evidence,'none')
+  assert.equal(guarded.result.regions[0].suggestionBlocked,'protected-boundary')
+  assert.notEqual(guarded.result.fingerprint,initial.result.fingerprint)
+  const after=call('render.preview',{assetId:target.id})
+  assert.equal(after.version,original.version)
+  assert.equal(after.result.data,original.result.data)
+  assert.equal(call('asset.inspect',{assetId:target.id}).result.asset.hasSelection,false)
+  call('protected_regions.remove',{assetId:target.id,regionId})
+  assert.equal(preview().result.regions[0].material,'wood')
+  // Guard the entire component: no protected/unprotected boundary inside it.
+  call('selection.create_mask',{assetId:target.id,mode:'alpha'})
+  call('protected_regions.save',{assetId:target.id,name:'Whole component'})
+  assert.equal(preview().result.regions[0].material,'wood')
+})
