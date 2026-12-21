@@ -1,10 +1,15 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { join } from 'node:path'
+import { tmpdir } from 'node:os'
+import { Client } from '@modelcontextprotocol/sdk/client/index.js'
+import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import { Engine } from '../core/index.js'
 import { bitmap, decode, get, hex, png, set } from '../core/raster.js'
 
-function fixture(t) {
-  const e=new Engine(':memory:')
+function fixture(t,database=':memory:') {
+  const e=new Engine(database)
   t.after(()=>e.store.db.close())
   const call=(tool,args={})=>{
     const r=e.call(tool,args)
@@ -86,4 +91,65 @@ test('composite preview respects top layer occlusion and creates no invisible co
   assert.equal(review.result.before,review.result.after)
   assert.match(e.call('material_finish.apply',{...target,expectedVersion:review.version,fingerprint:review.result.fingerprint}).error.message,/visibly/)
   assert.equal(e.store.row('woodland').version,review.version)
+})
+
+test('reference finish protects saved pixels without moving the directional gradient',t=>{
+  const {e,call,target,render,select,asset}=fixture(t)
+  select()
+  const baseline=call('material_finish.preview',target)
+  call('selection.create_mask',{assetId:asset.id,mode:'rectangle',x:4,y:4,width:4,height:15})
+  call('protected_regions.save',{assetId:asset.id,name:'Keep left bevel'})
+  const selection=select()
+  const review=call('material_finish.preview',target)
+  assert.equal(review.version,selection.version)
+  assert.deepEqual(review.result.bounds,baseline.result.bounds)
+  assert.equal(review.result.lighting.protectedPixels,60)
+  const source=read(render()), unguarded=read(baseline.result.after), guarded=read(review.result.after)
+  const expected={lighter:0,darker:0,sameLuminance:0,protectedPixels:60}
+  const luminance=([r,g,b])=>2126*r+7152*g+722*b
+  for(let y=0;y<guarded.h;y++)for(let x=0;x<guarded.w;x++){
+    const a=get(source,x,y), b=get(guarded,x,y)
+    assert.equal(a[3],b[3])
+    assert.deepEqual(b,x>=4&&x<8&&y>=4&&y<19?a:get(unguarded,x,y))
+    if(a.some((n,i)=>n!==b[i])){
+      const delta=luminance(b)-luminance(a)
+      expected[delta>0?'lighter':delta<0?'darker':'sameLuminance']++
+    }
+  }
+  assert.deepEqual(review.result.lighting,expected)
+  assert.ok(expected.lighter>0&&expected.darker>0)
+  assert.equal(expected.lighter+expected.darker+expected.sameLuminance,review.result.changedPixels)
+  const reversed=call('material_finish.preview',{...target,light:'top-right'})
+  assert.notEqual(review.result.after,reversed.result.after)
+  const copy=call('material_finish.apply',{...target,fingerprint:review.result.fingerprint,expectedVersion:review.version})
+  assert.deepEqual(copy.result.lighting,expected)
+  assert.equal(render(copy.result.assetId),review.result.after)
+  assert.equal(render(),review.result.before)
+
+  call('protected_regions.save',{assetId:asset.id,name:'Keep whole selection'})
+  const protectedOnly=call('material_finish.preview',target)
+  assert.equal(protectedOnly.result.changedPixels,0)
+  assert.equal(protectedOnly.result.before,protectedOnly.result.after)
+  assert.match(e.call('material_finish.apply',{...target,fingerprint:protectedOnly.result.fingerprint,
+    expectedVersion:protectedOnly.version}).error.message,/visibly/)
+  assert.equal(call('workspace.inspect').version,protectedOnly.version)
+})
+
+test('compact MCP returns the same protected-light measurements and native PNGs',async t=>{
+  const dir=mkdtempSync(join(tmpdir(),'spriteforge-finish-')), database=join(dir,'fixture.sqlite')
+  t.after(()=>rmSync(dir,{recursive:true,force:true}))
+  const {call,target,select,asset}=fixture(t,database)
+  call('selection.create_mask',{assetId:asset.id,mode:'rectangle',x:4,y:4,width:2,height:3})
+  call('protected_regions.save',{assetId:asset.id,name:'Leave edge intact'})
+  select()
+  const preview=call('material_finish.preview',target)
+  const client=new Client({name:'finish-light-test',version:'1'})
+  try{
+    await client.connect(new StdioClientTransport({command:process.execPath,args:['mcp.js','--compact','--lean'],
+      env:{...process.env,SPRITEFORGE_DB:database}}))
+    const reply=await client.callTool({name:'system.invoke',arguments:{tool:'material_finish.preview',args:target}})
+    assert.equal(reply.isError??false,false,JSON.stringify(reply.structuredContent?.error))
+    assert.deepEqual(reply.structuredContent.result.lighting,preview.result.lighting)
+    assert.deepEqual(reply.content.filter(p=>p.type==='image').map(p=>p.data),[preview.result.before,preview.result.after])
+  }finally{await client.close()}
 })
