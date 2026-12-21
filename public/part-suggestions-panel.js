@@ -16,6 +16,8 @@ const reasons={
   'invalid-exclude':'Mark a different visible pixel on the neighboring part.',
   'empty-refinement':'The draft removes every selected pixel. Undo the last draft or add pixels before confirming.',
   'invalid-correction':'This correction could not be applied. Undo the latest draft and trace a simpler area.',
+  'duplicate-component':'Two wanted marks found the same part. Remove a mark or choose a separate part.',
+  'incompatible-refinement':'Preview corrections are unavailable with multiple wanted marks. Refine the canvas selection after confirming.',
   'outside-selection':'Pick a pixel inside your current canvas selection.',
 }
 
@@ -76,17 +78,18 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
   const guideLabel=el('label','Guidance mode'),mode=el('select'),guidance=el('p'),summary=el('p')
   mode.setAttribute('aria-label',t('Guidance mode'))
   guideLabel.className='control';guideLabel.append(mode)
-  for(const [value,label] of [['target','Mark wanted pixel'],['exclude','Mark unwanted neighbor'],['boundary','Trace boundary']])
+  for(const [value,label] of [['target','Mark wanted pixel'],['additional','Add another wanted mark'],['exclude','Mark unwanted neighbor'],['boundary','Trace boundary']])
     mode.append(new Option(t(label),value))
   const guideInputs=el('div');guideInputs.className='row'
   guideInputs.style.cssText='flex-wrap:wrap;gap:8px;margin:8px 0'
   const tips={
     target:'Pick a pixel you want to keep.',
+    additional:'Place one mark on each separate part, then preview. The tool follows pixels you mark; it does not recognize objects.',
     exclude:'Pick a pixel in the neighboring part you want to leave out.',
     boundary:'Click along the dividing line to add points. Extend it to the edge of the colored area or trace a closed loop. Then preview.',
   }
   const maxPoints=32
-  let target,exclude,boundary=[],reviewed,busy=false
+  let target,exclude,boundary=[],additional=[],reviewed,busy=false
   const coordinate=()=>x.validity.valid&&y.validity.valid?[x.valueAsNumber,y.valueAsNumber]:null
   const currentCoords=()=>mode.value==='target'?coordinate():target
   const eq=(a,b)=>a&&b&&a[0]===b[0]&&a[1]===b[1]
@@ -95,6 +98,9 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
     guidance.textContent=t(tips[mode.value])
     undoPoint.disabled=!boundary.length
     clearGuide.disabled=!exclude&&!boundary.length
+    removeAnchor.hidden=clearAnchors.hidden=!additional.length
+    extraSummary.hidden=!additional.length
+    extraSummary.textContent=t('Extra wanted marks: {points}',{points:additional.map(p=>p.join(', ')).join(' · ')})
     summary.textContent=t('Wanted: {target} · Unwanted: {exclude} · Boundary points: {count}',{
       target:currentCoords()?.join(', ')??'–',exclude:exclude?.join(', ')??'–',count:boundary.length,
     })
@@ -117,6 +123,7 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
       guides.append(dot)
     }
     marker(currentCoords(),'circle','#66f6d7')
+    for(const point of additional)marker(point,'circle','#86bcff')
     marker(exclude,'rect','#ff708d')
     for(const point of boundary)marker(point,'polygon','#fbca64')
   }
@@ -124,20 +131,27 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
   mode.addEventListener('change',()=>{
     if(previousMode==='target')target=coordinate()
     previousMode=mode.value
-    setCoords(mode.value==='target'?target:mode.value==='exclude'?exclude:boundary.at(-1))
+    setCoords(mode.value==='target'?target:mode.value==='exclude'?exclude:mode.value==='additional'?undefined:boundary.at(-1))
     drawGuidance()
   })
   function setPoint(point){
     clear()
     const selected=currentCoords()
     if(mode.value==='target'){
-      if(eq(point,exclude)||boundary.some(v=>eq(v,point))){ status.textContent=t('The marked pixels and boundary points must be separate.');return false }
+      if(eq(point,exclude)||additional.some(v=>eq(v,point))||boundary.some(v=>eq(v,point))){ status.textContent=t('The marked pixels and boundary points must be separate.');return false }
       setCoords(point);target=point
+    } else if(mode.value==='additional'){
+      if(!selected){status.textContent=t('Place the first wanted mark before adding another.');return false}
+      if(additional.length>=5){status.textContent=t('Use at most five extra wanted marks.');return false}
+      if(eq(point,selected)||eq(point,exclude)||[...boundary,...additional].some(v=>eq(v,point))){
+        status.textContent=t('The marked pixels and boundary points must be separate.');return false
+      }
+      additional.push(point)
     } else if(mode.value==='exclude'){
-      if(eq(point,selected)||boundary.some(v=>eq(v,point))){ status.textContent=t('The marked pixels and boundary points must be separate.');return false }
+      if(eq(point,selected)||additional.some(v=>eq(v,point))||boundary.some(v=>eq(v,point))){ status.textContent=t('The marked pixels and boundary points must be separate.');return false }
       exclude=point
     } else {
-      if(eq(point,selected)||eq(point,exclude)){status.textContent=t('The marked pixels and boundary points must be separate.');return false}
+      if(eq(point,selected)||eq(point,exclude)||additional.some(v=>eq(v,point))){status.textContent=t('The marked pixels and boundary points must be separate.');return false}
       if(boundary.length>=maxPoints){status.textContent=t('Use at most 32 boundary points.');return false}
       if(!eq(boundary.at(-1),point))boundary.push(point)
     }
@@ -152,7 +166,11 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
   const clearGuide=button('Clear unwanted mark and boundary',()=>{
     exclude=undefined;boundary=[];clear();drawGuidance()
   })
-  guideInputs.append(place,undoPoint,clearGuide)
+  const extraSummary=el('p')
+  extraSummary.setAttribute('aria-live','polite')
+  const removeAnchor=button('Remove last wanted mark',()=>{additional.pop();clear();drawGuidance()})
+  const clearAnchors=button('Clear extra wanted marks',()=>{additional=[];clear();drawGuidance()})
+  guideInputs.append(place,undoPoint,clearGuide,removeAnchor,clearAnchors)
   function forgetReview(){
     reviewed=null;apply.disabled=true;refineButton.disabled=true;status.textContent=''
   }
@@ -171,7 +189,7 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
     forgetReview()
     const wanted=currentCoords()
     if(!wanted){status.textContent=t(tips.target);return}
-    if(eq(wanted,exclude)||boundary.some(p=>eq(p,wanted)||eq(p,exclude))){
+    if(additional.some(p=>eq(p,wanted))||eq(wanted,exclude)||boundary.some(p=>eq(p,wanted)||eq(p,exclude))){
       status.textContent=t('The marked pixels and boundary points must be separate.');return
     }
     if(boundary.length===1||boundary.length&&!exclude){
@@ -179,7 +197,7 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
     }
     const operations=corrections.operations
     const args={assetId:asset.id,layerId:layer.id,x:wanted[0],y:wanted[1],useExamples:examples.checked,
-      withinSelection:bound.checked,...(exclude?{exclude}:{}),...(boundary.length?{boundary:[...boundary]}:{}),
+      withinSelection:bound.checked,...(additional.length?{additionalAnchors:[...additional]}:{}),...(exclude?{exclude}:{}),...(boundary.length?{boundary:[...boundary]}:{}),
       ...(operations.length?{corrections:operations}:{})}
     const {result,version}=await api('reference_part.preview',args)
     if(!modal.open||!sameTarget())return
@@ -193,16 +211,18 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
         corrections.enable(false);overlay.figure.hidden=true
       }
       status.textContent=t(reasons[result.reason]??'No reliable part found. Try the lasso or choose another layer.')
+      if(result.failedAnchor)status.append(' '+t('Wanted mark {number} ({x}, {y}).',{...result.failedAnchor,number:result.failedAnchor.index+1}))
       return
     }
     overlay.img.src='data:image/png;base64,'+result.data
     await overlay.img.decode()
     if(!modal.open||!sameTarget())return
     overlay.figure.hidden=false
-    corrections.enable()
+    corrections.enable(!additional.length)
     reviewed={...args,expectedVersion:version,fingerprint:result.fingerprint}
     status.textContent=t('{count} pixels suggested. Inspect the highlighted boundary before confirming.',{count:result.candidate.pixels})
-    status.append(' '+describeMaterial(result.candidate,t))
+    if(additional.length)status.append(' '+t(reasons['incompatible-refinement']))
+    else status.append(' '+describeMaterial(result.candidate,t))
     if(result.refinement)status.append(' '+t('Draft: {addedPixels} added · {removedPixels} removed · {blockedPixels} blocked.',result.refinement))
     apply.disabled=false;refineButton.disabled=false
   }))
@@ -232,7 +252,7 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
       Math.max(0,Math.min(asset.height-1,Math.floor((e.clientY-box.top)*asset.height/box.height))),
     ]
     if(mode.value!=='target')setCoords(point)
-    if(setPoint(point)&&mode.value!=='boundary')scan.click()
+    if(setPoint(point)&&!['boundary','additional'].includes(mode.value))scan.click()
   })
   for(const input of [x,y]){
     input.addEventListener('input',()=>{clear();if(mode.value==='target')drawGuidance()})
@@ -242,7 +262,7 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
   const corrections=createPreviewCorrections({asset,image:overlay.img,t,preview:()=>scan.click(),
     status:message=>status.textContent=message,allowInput:()=>!busy&&modal.open&&sameTarget()})
   actions.append(scan,apply,refineButton)
-  work.append(pictures,corrections.controls,guideLabel,guidance,coordinates,guideInputs,summary,exampleLabel,boundLabel,actions)
+  work.append(pictures,corrections.controls,guideLabel,guidance,coordinates,guideInputs,summary,extraSummary,exampleLabel,boundLabel,actions)
   clear();drawGuidance()
   modal.append(el('h2',title),el('p',layer.name),
     el('p','Pick a pixel on the part, or enter its coordinates. Suggestions follow visible pixel boundaries, not object names.'),
