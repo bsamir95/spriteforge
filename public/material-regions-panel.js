@@ -23,6 +23,7 @@ export function openMaterialRegions({asset,layer,api,change,sameProject,t=transl
   picture.style.display='none'
   actions.className='row'; actions.style.cssText='gap:8px;flex-wrap:wrap;margin:12px 0'
   const grouping=select('Grouping',[['auto','Automatic'],['connected','Connected shapes'],['color-family','Color families']])
+  const combine=select('Selection update',[['replace','Replace current selection'],['add','Add to current selection']])
   const choices=select('Proposed area',[['','Choose an area']]); choices.node.disabled=true
   let overview, chosen, busy=false
   const base=()=>({assetId:asset.id,layerId:layer.id,mode:grouping.node.value})
@@ -69,7 +70,7 @@ export function openMaterialRegions({asset,layer,api,change,sameProject,t=transl
   const accept=button('Use as canvas selection',()=>safe(async()=>{
     if(!chosen) return
     try {
-      await change('material_regions.select',chosen)
+      await change('material_regions.select',{...chosen,combine:combine.node.value})
       modal.close()
     } catch(error) { reset();throw error }
   }))
@@ -95,7 +96,7 @@ export function openMaterialRegions({asset,layer,api,change,sameProject,t=transl
   }))
   grouping.node.addEventListener('change',reset)
   actions.append(scan,accept,button('Close',()=>modal.close()))
-  work.append(grouping.wrap,choices.wrap,actions,picture,info,status)
+  work.append(grouping.wrap,choices.wrap,...(asset.hasSelection?[combine.wrap]:[]),actions,picture,info,status)
   modal.append(el('h2',t('Suggest material areas')),
     el('p',t('Review the proposed pixels before selecting them. Material names come from explicit layer labels, not appearance. No artwork changes.')),work)
   modal.addEventListener('close',()=>modal.remove(),{once:true})

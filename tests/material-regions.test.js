@@ -104,3 +104,28 @@ test('selection brush interpolates missing samples and only changes the mask',t=
   assert.equal(e.call('selection.paint_mask',{assetId,mode:'add',points:[[100,100]]}).ok,false)
   assert.equal(call('render.preview',{assetId}).result.data,before)
 })
+
+test('muted blue-gray stone stays separate from blue water, and two reviewed regions can be added',t=>{
+  const {call,seed}=start(t)
+  const art=bitmap(24,20)
+  paint(art,1,1,19,16,'#4b5062')
+  paint(art,4,4,4,6,'#1f235f')
+  paint(art,9,4,4,6,'#2a5fa8')
+  const a=seed('Water and slate',art),args={assetId:a.id,layerId:a.layers[0].id}
+  const p=call('material_regions.preview',args)
+  assert.deepEqual(p.result.regions.map(r=>[r.colorFamily,r.pixels]),[['mid-neutral',256],['blue',24],['blue',24]])
+  const choose=(proposal,index,combine)=>{
+    const {regions,fingerprint}=proposal.result
+    return call('material_regions.select',{...args,regionId:regions[index].id,combine,fingerprint,expectedVersion:proposal.version})
+  }
+  choose(p,1,'replace')
+  const q=call('material_regions.preview',args)
+  choose(q,2,'add')
+  const mask=read(call('render.preview',{assetId:a.id,selection:true}).result.data)
+  for(let y=0;y<20;y++) for(let x=0;x<24;x++)
+    assert.equal(get(mask,x,y)[3],y>=4&&y<10&&((x>=4&&x<8)||(x>=9&&x<13))?255:0)
+  call('history.undo')
+  const undone=read(call('render.preview',{assetId:a.id,selection:true}).result.data)
+  assert.equal(get(undone,5,5)[3],255)
+  assert.equal(get(undone,10,5)[3],0)
+})

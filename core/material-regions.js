@@ -19,7 +19,8 @@ function suggestedMaterial(name) {
 }
 function family([r,g,b]) {
   const hi=Math.max(r,g,b), lo=Math.min(r,g,b), chroma=hi-lo
-  if (chroma<20 || chroma<hi*.21) return 8+Math.min(2,Math.floor(hi/86))
+  // Blue-gray stone should not join saturated blue water just because their hues match.
+  if (chroma<20 || chroma<hi*.34) return 8+Math.min(2,Math.floor(hi/86))
   const angle=(hi===r ? (g-b)/chroma : hi===g ? 2+(b-r)/chroma : 4+(r-g)/chroma)*60
   const hue=(angle+360)%360
   const band=hue<15 || hue>=345 ? 0 : hue<43 ? 1 : hue<70 ? 2 :
@@ -106,8 +107,8 @@ register('material_regions.preview',
       activeMode,totalComponents:total,visiblePixels,omittedPixels,smallPixels,fingerprint,width:a.width,height:a.height }
   },'read')
 register('material_regions.select',
-  'Replace only the current canvas selection with a reviewed region from material_regions.preview. Requires the preview version and fingerprint. Does not edit pixels or apply a material.',
-  {...input,regionId:id,fingerprint:z.string().regex(/^[a-f0-9]{64}$/)},
+  'Replace the canvas selection or add a reviewed region to it. Requires the preview version and fingerprint. Does not edit sprite pixels or apply a material.',
+  {...input,regionId:id,fingerprint:z.string().regex(/^[a-f0-9]{64}$/), combine:z.enum(['replace','add']).default('replace')},
   {...example,regionId:'region-21'},(c,o)=>{
     check(o.expectedVersion!==undefined,'Preview the proposed region before selecting it')
     const {a,top,fingerprint}=extract(c,o)
@@ -115,7 +116,7 @@ register('material_regions.select',
     check(o.fingerprint===fingerprint,'The proposed regions changed; preview again','CONFLICT')
     const r=top.find(x=>x.id===o.regionId)
     check(r,'Choose one of the proposed regions')
-    const mask=bitmap(a.width,a.height)
+    const mask=o.combine==='add'&&a.selection ? c.store.pixels(a,a.selection) : bitmap(a.width,a.height)
     for(const i of r.queue) mask.data.writeUInt32BE(0xffffffff,i*4)
     a.selection=c.store.put(mask)
     const {queue,...selection}=r
