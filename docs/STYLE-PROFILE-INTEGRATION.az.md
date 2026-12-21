@@ -67,3 +67,13 @@ Bu qəbul sınağı daxili və təkrarlana biləndir. SpriteForge-u əvvəldən 
 SpriteForge-un öz alətləri ilə çəkilmiş 32×32 bilet deşicisi düzləşdirilib yenidən idxal edildi. Standart üç ton seçilmiş 134 pikseli uyğunlaşdırdı, 72 piksel köhnə yaşıl tonda qaldı. Dörd ton rejimi seçilmiş 206 pikselin hamısını uyğunlaşdırdı. Qorunan altı piksel, seçimdən kənar iki eyni rəngli piksel, şəffaflıq və orijinal PNG dəyişmədi. Eyni üslub profili ilə təzə layihədə eyni PNG alındı.
 
 Bu rejim dörd dəqiq rəngi istifadəyə verir. İstənilən şəkildə materialı tapmır və başqa rənglərin bir-birinə qarışmayacağına zəmanət vermir. Dörd tonlu nəticəni təkrarlamaq üçün üslub profilini daşıyın; üç tonlu müstəqil JSON resepti olduğu kimi qalır.
+
+### Rəng sərhədi xəbərdarlığı
+
+Tonları müqayisə edəndə proqram əvvəllər fərqli olan yanaşı iki bütöv pikselin önizləmədə tam eyni rəngə çevrildiyi yerləri bildirir. Bu, kölgə pilləsinin və ya detal sərhədinin harada itdiyini görməyə kömək edir. Qorunan və seçimdən kənar piksellər dəyişdirilmir, amma dəyişən qonşu piksel onlarla eyniləşərsə, yenə xəbərdarlıq görünə bilər.
+
+Bu yoxlama zəif kontrastı ölçmür: yalnız tərəfdən toxunan, şəffaf olmayan və nəticədə rəngi tam eyni olan cütlər sayılır. Xəbərdarlıq saxlamanı bloklamır və rəngi özbaşına dəyişmir. Qəsdən birləşdirdiyiniz tonları saxlaya bilərsiniz.
+
+`material_ramp.preview` belə sərhədlər olduqda opsional `mergedEdges` qaytarır: ümumi say, ən çox 12 koordinat cütü və göstərilməyən hissənin sayı. Sərhəd itməyibsə əvvəlki cavab formatı qalır.
+
+Sınaq: `node scripts/check-reference-tone-boundaries.js`. 32×32 köşk nümunəsində bir orta ton **21** sərhədi itirdi: **17** qorunan haşiyəyə, **4** seçimdən kənar haşiyəyə toxunurdu. Başqa bir orta ton həmin nümunədə xəbərdarlığı sıfıra endirdi. Hər iki önizləmə orijinal rəsmi toxunulmaz saxladı.

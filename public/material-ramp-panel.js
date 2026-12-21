@@ -12,6 +12,10 @@ export function openMaterialRamp({asset,layer,style,api,change,sameProject,t=tra
   slots.style.cssText='display:grid;grid-template-columns: minmax(72px,1fr) repeat(2,minmax(96px,1fr));gap:8px;align-items:center'
   pictures.style.cssText='display:flex;gap:16px;flex-wrap:wrap;margin-top:10px'
   status.setAttribute('role','status')
+  const edgeWarning=el('p')
+  edgeWarning.setAttribute('role','status')
+  edgeWarning.style.cssText='padding:10px;border:1px solid currentColor;border-inline-start:4px solid #d09241;border-radius:4px'
+  edgeWarning.hidden=true
   const input=(key,value='')=>{
     const n=el('input');n.setAttribute('aria-label',t(key));n.value=value;return n
   }
@@ -72,7 +76,7 @@ export function openMaterialRamp({asset,layer,style,api,change,sameProject,t=tra
   pickerSummary.setAttribute('role','status')
   const button=(key,fn)=>{const node=el('button',key);node.type='button';node.addEventListener('click',fn);return node}
   const reset=()=>{
-    approved=null;approvedRecipe=null;apply.disabled=true;download.disabled=true;status.textContent='';pictures.replaceChildren()
+    approved=null;approvedRecipe=null;apply.disabled=true;download.disabled=true;status.textContent='';pictures.replaceChildren();edgeWarning.hidden=true;edgeWarning.textContent=''
     previews.forEach(n=>{n.textContent='—'})
   }
   const showMode=()=>{
@@ -170,6 +174,14 @@ export function openMaterialRamp({asset,layer,style,api,change,sameProject,t=tra
       im.style.cssText='display:block;background:#455047;image-rendering:pixelated'
       fig.append(el('figcaption',key),im);pictures.append(fig)
     }
+    const merged=result.mergedEdges
+    if(merged?.count){
+      edgeWarning.hidden=false
+      edgeWarning.append(el('strong','Some color boundaries disappear.'),' ')
+      edgeWarning.append(t('{count} neighboring pixel edges become the same color. Review the before and after images before saving.',{count:merged.count}))
+      const first=merged.samples?.[0]
+      if(first)edgeWarning.append(' '+t('Example edge: ({a}) to ({b}).',{a:first.a.join(', '),b:first.b.join(', ')}))
+    }
     const stats=result.metrics
     if(project)result.recipe.tones.forEach((value,i)=>{previews[activeIndices[i]].textContent=value})
     status.textContent=fourMode()?t('Pixels changed by project tone (1–4): {counts}. Protected pixels skipped: {protected}.',{counts:stats.tones.map(t=>t.changed).join(' / '),protected:stats.protectedPixels}):t('Changed by tone: {shadow} / {mid} / {light}. Protected pixels skipped: {protected}.',{
@@ -215,7 +227,7 @@ export function openMaterialRamp({asset,layer,style,api,change,sameProject,t=tra
   showMode()
   fields.append(sourceLabel,materialLabel,fourLabel,fourNote,profileNote,emptyNote,title,uploadLabel,chooser,slots)
   actions.append(compare,download,apply,button('Close',()=>modal.close()))
-  work.append(fields,actions,status,pictures)
+  work.append(fields,actions,status,edgeWarning,pictures)
   modal.append(el('h2','Material tones'),el('p','Map shadow, midtone and highlight together in the selected area. Saved protections are skipped. The recipe carries colors, not the canvas selection.'),work)
   modal.addEventListener('close',()=>modal.remove(),{once:true})
   document.body.append(modal);modal.showModal();void run(loadSwatches)

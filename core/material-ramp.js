@@ -113,15 +113,35 @@ function analyze({p,store},o) {
   const fingerprint=createHash('sha256').update(JSON.stringify([a.id,a.selection,layer.id,recipe,metrics,crop,a.protectedRegions,
     ...(projectRamp?[projectRamp]:[])]))
     .update(raw.data).update(before.data).update(after.data).digest('hex')
-  return {a,layer,before,after,replacement,metrics,crop,fingerprint,recipe,projectRamp}
+  return {a,layer,before,after,replacement,metrics,crop,fingerprint,recipe,projectRamp,mask}
 }
+function mergedRampEdges(before,after,changed){
+  const {w,h}=after
+  let count=0
+  const samples=[]
+  const edge=(x,y,u,v)=>{
+    const a=(y*w+x)*4,b=(v*w+u)*4
+    if(!changed.data[a+3]&&!changed.data[b+3])return
+    if(before.data[a+3]!==255||before.data[b+3]!==255||after.data[a+3]!==255||after.data[b+3]!==255)return
+    if(after.data.readUInt32BE(a)!==after.data.readUInt32BE(b)||before.data.readUInt32BE(a)===before.data.readUInt32BE(b))return
+    count++
+    if(samples.length<12)samples.push({a:[x,y],b:[u,v]})
+  }
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    if(x+1<w)edge(x,y,x+1,y)
+    if(y+1<h)edge(x,y,x,y+1)
+  }
+  return count?{count,samples,omitted:count-samples.length}:null
+}
+
 register('material_ramp.preview',
   'Preview an exact tone mapping in the current selection, skipping saved protected areas. Use a manual three-tone recipe or a saved projectMaterial ramp. Three project swatches use slots 1, 3 and 4; four project swatches use all four slots and return a project-only v2 recipe description. No material inference or mask transfer.',
   shape,example,(c,o)=>{
-    const {before,after,metrics,crop,fingerprint,recipe,projectRamp}=analyze(c,o)
+    const {before,after,metrics,crop,fingerprint,recipe,projectRamp,mask}=analyze(c,o)
+    const mergedEdges=mergedRampEdges(before,after,mask)
     return {mimeType:'image/png',before:encode(before),after:encode(after),
       detailBefore:encode(region(before,crop.x,crop.y,crop.w,crop.h)),
-      detailAfter:encode(region(after,crop.x,crop.y,crop.w,crop.h)),metrics,crop,fingerprint,recipe,...(projectRamp?{projectRamp}:{})}
+      detailAfter:encode(region(after,crop.x,crop.y,crop.w,crop.h)),metrics,crop,fingerprint,recipe,...(projectRamp?{projectRamp}:{}),...(mergedEdges?{mergedEdges}:{})}
   },'read')
 register('material_ramp.apply',
   'Apply the exact reviewed tonal preview to an editable copy in one Undo. Requires preview fingerprint and project version; preserves the source and its protection.',

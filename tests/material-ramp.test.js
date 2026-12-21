@@ -257,6 +257,7 @@ test('named project ramp: CLI, SDK, REST and compact/lean MCP agree on native pi
   // after hooks run in registration order: close every fixture DB before deleting its files.
   t.after(()=>rmSync(temp,{recursive:true,force:true,maxRetries:5,retryDelay:50}))
   const opts=chooseProject(importAsset('Wheel',fourSources))
+  call('draw.stroke',{assetId:opts.assetId,layerId:opts.layerId,kind:'rectangle',filled:true,color:profileRamp[3],points:[[7,3],[7,3]]})
   select(opts,3,2,4,3)
   setProfileRamp(call,profileRamp)
   const env={...process.env,SPRITEFORGE_DB:database,PORT:'0'}
@@ -283,10 +284,55 @@ test('named project ramp: CLI, SDK, REST and compact/lean MCP agree on native pi
     assert.equal(remote.isError??false,false,JSON.stringify(remote.structuredContent?.error))
     assert.deepEqual(remote.content.filter(p=>p.type==='image').map(p=>p.data),[expected.result.before,expected.result.after])
     assert.deepEqual(remote.structuredContent.result.projectRamp,expected.result.projectRamp)
+    assert.equal(expected.result.mergedEdges.count,1)
+    assert.deepEqual(remote.structuredContent.result.mergedEdges,expected.result.mergedEdges)
     const applied=await rest('material_ramp.apply',{...opts,expectedVersion:expected.version,fingerprint:expected.result.fingerprint})
     assert.equal(call('render.preview',{assetId:applied.result.assetId}).result.data,expected.result.after)
   }finally{
     await client.close();sdk.close()
     if(server.exitCode===null){const exit=once(server,'exit');server.kill();await exit}
   }
+})
+
+test('ramp warns about newly merged opaque edges, including protected or unselected neighboring pixels',async t=>{
+  const temp=mkdtempSync(join(tmpdir(),'spriteforge-merge-edges-')),database=join(temp,'studio.sqlite')
+  const {call,select,apply}=fixture(t,database)
+  t.after(()=>rmSync(temp,{recursive:true,force:true,maxRetries:5,retryDelay:50}))
+  const sdk=studio({database})
+  t.after(()=>sdk.close())
+  const art=bitmap(16,16), from=color(sources[0]), to=color(recipe.tones[0])
+  for(const [x,y] of [[3,3],[3,6],[3,9],[4,9],[3,12],[10,3]])set(art,x,y,from)
+  for(const [x,y] of [[4,3],[2,6],[4,13],[10,4]])set(art,x,y,to)
+  set(art,4,12,[...to.slice(0,3),128])
+  const {asset}=call('image.import',{name:'Boundary test',png:png(art).toString('base64')}).result
+  const args={assetId:asset.id,layerId:asset.layers[0].id,sourceColors:sources,recipe}
+  select(args,4,3,1,1)
+  call('protected_regions.save',{assetId:args.assetId,name:'Protected color'})
+  const chosen=select(args,3,2,9,11)
+  const r=await sdk.call('material_ramp.preview',args)
+  assert.equal(r.version,chosen.version)
+  assert.deepEqual(r.result.mergedEdges,{count:3,omitted:0,samples:[
+    {a:[3,3],b:[4,3]},{a:[10,3],b:[10,4]},{a:[2,6],b:[3,6]},
+  ]})
+  const saved=apply(args,r)
+  assert.equal(call('render.preview',{assetId:saved.result.assetId}).result.data,r.result.after)
+  const noEdge=select(args,3,9,2,1)
+  const clean=await sdk.call('material_ramp.preview',args)
+  assert.equal(clean.version,noEdge.version)
+  assert.equal(Object.hasOwn(clean.result,'mergedEdges'),false,'already-equal edge is not a warning')
+})
+
+test('many merged edges report every edge once and cap coordinate samples',t=>{
+  const {call,select}=fixture(t)
+  const art=bitmap(16,16)
+  for(let y=1;y<=5;y++)for(let x=1;x<=5;x++)
+    set(art,x,y,color((x+y)%2?sources[0]:recipe.tones[0]))
+  const {asset}=call('image.import',{name:'Boundary count',png:png(art).toString('base64')}).result
+  const args={assetId:asset.id,layerId:asset.layers[0].id,sourceColors:sources,recipe}
+  select(args,1,1,5,5)
+  const {mergedEdges}=call('material_ramp.preview',args).result
+  assert.equal(mergedEdges.count,40)
+  assert.equal(mergedEdges.samples.length,12)
+  assert.equal(mergedEdges.omitted,28)
+  assert.equal(new Set(mergedEdges.samples.map(JSON.stringify)).size,12)
 })
