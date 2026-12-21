@@ -16,6 +16,7 @@ export const translations = {
   "Select the part to protect and save it by name. Then select the part you want to edit.": ["Qorunacaq hissəni seç və adla saxla. Sonra düzəldəcəyin hissəni seç.", "Выделите защищаемую часть и сохраните её с названием. Затем выделите область для правки."],
   "Review the edit at 1×": ["Düzəlişə 1× ölçüdə bax", "Проверить правку в масштабе 1×"],
   "Preview the result first and save an editable copy if you like it.": ["Əvvəl nəticəyə bax; bəyənsən, redaktə olunan nüsxə saxla.", "Сначала просмотрите результат. Если он подходит, сохраните редактируемую копию."],
+  "Download editable project": ["Redaktə olunan layihəni endir", "Скачать редактируемый проект"],
   "Save or export": ["Saxla və ya ixrac et", "Сохранить или экспортировать"],
   "Keep the editable project or export the current sprite as PNG.": ["Redaktə olunan layihəni saxla və ya cari spraiti PNG kimi ixrac et.", "Сохраните редактируемый проект или экспортируйте текущий спрайт в PNG."],
   "Choose an unlocked static raster layer to use material tools.": ["Material alətləri üçün kilidsiz statik rastr qatı seç.", "Для инструментов материалов выберите незаблокированный статичный растровый слой."],

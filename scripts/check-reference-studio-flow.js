@@ -86,6 +86,13 @@ try {
       await mkdir(process.env.SPRITEFORGE_FLOW_SCREENSHOTS,{recursive:true})
       await flow.screenshot({path:process.env.SPRITEFORGE_FLOW_SCREENSHOTS+'/reference-flow-'+width+'.png'})
     }
+    const pendingProject=page.waitForEvent('download')
+    await exact(flow,'Download editable project').click()
+    const projectDownload=await pendingProject
+    const archive=JSON.parse(await readFile(await projectDownload.path(),'utf8'))
+    assert.equal(archive.format,'spriteforge-project')
+    assert.ok(Object.values(archive.project.assets).some(a=>a.protectedRegions?.length))
+    flow=await open()
     await exact(flow,'Export asset').click()
     const exportModal=page.getByRole('dialog',{name:'Export Center'})
     const download=page.waitForEvent('download');await exact(exportModal,'Download').click()

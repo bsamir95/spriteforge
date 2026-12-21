@@ -37,7 +37,7 @@ export function openReferenceStudio({asset,layer,go,t=translate}) {
   step('Review the edit at 1×','Preview the result first and save an editable copy if you like it.',[
     ['Material tones','materialRamp',selected],['Detail contrast','detailContrast',selected],['Material finish','materialFinish',selected],
   ])
-  step('Save or export','Keep the editable project or export the current sprite as PNG.',[['Export asset','export',!!asset]])
+  step('Save or export','Keep the editable project or export the current sprite as PNG.',[['Export asset','export',!!asset],['Download editable project','saveProjectFile',!!asset]])
   if(asset&&!raster)dialog.append(title,current,text('p',t('Choose an unlocked static raster layer to use material tools.')))
   else dialog.append(title,current)
   const close=text('button',t('Close'));close.type='button';close.addEventListener('click',()=>dialog.close())
