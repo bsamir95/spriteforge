@@ -1,5 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { execFileSync,spawn } from 'node:child_process'
+import { once } from 'node:events'
+import { studio } from '../sdk.js'
 import { Engine } from '../core/index.js'
 import { bitmap, color, decode, get, png, set } from '../core/raster.js'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
@@ -156,4 +159,111 @@ test('source swatches sort by editable count then color, with a 24-row bound',t=
   assert.deepEqual(result.swatches[0],{color:'#00001d',pixels:2,protectedPixels:0})
   assert.deepEqual(result.swatches.slice(1).map(row=>row.color),
     Array.from({length:23},(_,i)=>'#0000'+i.toString(16).padStart(2,'0')))
+})
+
+const profileRamp=['#343021','#534129','#654c25','#b58f54']
+function setProfileRamp(call,tones,palette){
+  const profile=call('style_profile.export').result.profile
+  profile.style.materials.wood=tones
+  if(palette){profile.style.palette=palette;profile.style.locked=true}
+  const review=call('style_profile.preview',{profile})
+  return call('style_profile.apply',{profile,fingerprint:review.result.fingerprint,expectedVersion:review.version})
+}
+const chooseProject=({recipe,...fixture})=>({...fixture,projectMaterial:'wood'})
+test('project recipe explicitly maps ordered slots 1, 3 and 4, retains protection and portable replay, copy and Undo',t=>{
+  const {e,call,importAsset,select,apply}=fixture(t)
+  const key=importAsset('Watermill casing',sources),opts=chooseProject(key)
+  select(key,3,2,1,1)
+  call('protected_regions.save',{assetId:key.assetId,name:'Hinge edge'})
+  select(key)
+  const profile=call('style_profile.export').result.profile
+  profile.style.materials.wood=[profileRamp[0],profileRamp[1],profileRamp[2],profileRamp[3].toUpperCase()]
+  profile.style.palette=recipe.tones
+  profile.style.locked=true
+  const reviewedProfile=call('style_profile.preview',{profile})
+  const adopted=call('style_profile.apply',{profile,expectedVersion:reviewedProfile.version,fingerprint:reviewedProfile.result.fingerprint})
+  const review=call('material_ramp.preview',opts)
+  assert.equal(review.version,adopted.version)
+  assert.deepEqual(review.result.projectRamp,{material:'wood',slots:[1,3,4],tones:profileRamp,styleVersion:adopted.result.style.version})
+  assert.deepEqual(review.result.recipe,{...recipe,name:'Project wood'})
+  const manual=call('material_ramp.preview',{...key,recipe:review.result.recipe})
+  assert.equal(manual.result.after,review.result.after)
+  assert.notEqual(manual.result.fingerprint,review.result.fingerprint)
+  const shown=read(review.result.after)
+  assert.deepEqual(get(shown,3,2),color(sources[0]))
+  assert.deepEqual(get(shown,3,3),color(profileRamp[0]))
+  assert.deepEqual(get(shown,4,3),color(profileRamp[2]))
+  assert.deepEqual(get(shown,5,3),color(profileRamp[3]))
+  const committed=apply(opts,review)
+  assert.equal(committed.version,review.version+1)
+  assert.deepEqual(committed.result.asset.materialRamp.projectRamp,review.result.projectRamp)
+  assert.equal(call('render.preview',{assetId:committed.result.assetId}).result.data,review.result.after)
+  assert.equal(call('render.preview',{assetId:key.assetId}).result.data,review.result.before)
+  assert.equal(call('protected_regions.list',{assetId:committed.result.assetId}).result.regions.length,1)
+  call('history.undo')
+  assert.equal(e.call('asset.inspect',{assetId:committed.result.assetId}).ok,false)
+})
+
+test('project ramp rejects no explicit preset, competing manual input, bad shade ordering, locked mismatch and stale pins',t=>{
+  const {e,call,importAsset,select}=fixture(t)
+  const key=importAsset('Spokes',sources),opts=chooseProject(key)
+  const preview='material_ramp.preview', apply='material_ramp.apply'
+  select(key)
+  assert.match(e.call(preview,opts).error.message,/no saved project ramp/i)
+  assert.match(e.call(preview,{...key,projectMaterial:'wood'}).error.message,/either/i)
+  const {projectMaterial,...without}=opts
+  assert.match(e.call(preview,without).error.message,/either/i)
+  setProfileRamp(call,[profileRamp[0],profileRamp[3],profileRamp[2],profileRamp[3]])
+  assert.match(e.call(preview,opts).error.message,/project wood ramp colors must be ordered/i)
+  setProfileRamp(call,profileRamp,[...sources])
+  assert.match(e.call(preview,opts).error.message,/project ramp slots 1, 3 and 4.*locked/i)
+  const unchanged=call('style.update',{patch:{locked:false}})
+  const review=call(preview,opts)
+  const fp={expectedVersion:review.version,fingerprint:review.result.fingerprint}
+  assert.equal(review.version,unchanged.version)
+  assert.equal(e.call(apply,{...key,recipe:review.result.recipe,...fp}).error.code,'CONFLICT')
+  setProfileRamp(call,[profileRamp[0],'#5c452a',profileRamp[2],profileRamp[3]])
+  assert.equal(e.call(apply,{...opts,...fp}).error.code,'CONFLICT')
+  const newReview=call(preview,opts)
+  assert.equal(newReview.result.after,review.result.after,'skipped shade is deliberately not used in the mapping')
+  assert.notEqual(newReview.result.fingerprint,review.result.fingerprint,'profile snapshot pins the reviewed ramp')
+})
+
+test('named project ramp: CLI, SDK, REST and compact/lean MCP agree on native pixels and project provenance',async t=>{
+  const temp=mkdtempSync(join(tmpdir(),'spriteforge-project-ramp-')),database=join(temp,'studio.sqlite')
+  t.after(()=>rmSync(temp,{recursive:true,force:true}))
+  const {call,importAsset,select}=fixture(t,database)
+  const opts=chooseProject(importAsset('Wheel',sources))
+  select(opts)
+  setProfileRamp(call,profileRamp)
+  const env={...process.env,SPRITEFORGE_DB:database,PORT:'0'}
+  const sdk=studio({database})
+  const server=spawn(process.execPath,['server.js'],{env})
+  const client=new Client({name:'project-ramp-test',version:'1'})
+  try{
+    const url=String((await once(server.stdout,'data'))[0]).trim().split(' ').at(-1)
+    const rest=async(tool,args)=>{
+      const response=await fetch(url+'/api/call',{
+        method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({tool,args}),
+      })
+      const result=await response.json()
+      assert.equal(response.status,200,result.error?.message)
+      return result
+    }
+    const tool='material_ramp.preview', expected=call(tool,opts)
+    const cli=JSON.parse(execFileSync(process.execPath,['cli.js',tool,JSON.stringify(opts)],{encoding:'utf8',env}))
+    assert.deepEqual(cli.result,expected.result)
+    assert.deepEqual((await sdk.call(tool,opts)).result,expected.result)
+    assert.deepEqual((await rest(tool,opts)).result,expected.result)
+    await client.connect(new StdioClientTransport({command:process.execPath,args:['mcp.js','--compact','--lean'],env}))
+    const remote=await client.callTool({name:'system.invoke',arguments:{tool,args:opts}})
+    assert.equal(remote.isError??false,false,JSON.stringify(remote.structuredContent?.error))
+    assert.deepEqual(remote.content.filter(p=>p.type==='image').map(p=>p.data),[expected.result.before,expected.result.after])
+    assert.deepEqual(remote.structuredContent.result.projectRamp,expected.result.projectRamp)
+    const applied=await rest('material_ramp.apply',{...opts,expectedVersion:expected.version,fingerprint:expected.result.fingerprint})
+    assert.equal(call('render.preview',{assetId:applied.result.assetId}).result.data,expected.result.after)
+  }finally{
+    await client.close();sdk.close()
+    if(server.exitCode===null){const exit=once(server,'exit');server.kill();await exit}
+  }
 })
