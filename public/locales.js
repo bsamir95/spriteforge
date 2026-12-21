@@ -132,6 +132,7 @@ export const translations = {
   "Proposed areas overlay": ["Təklif olunan sahələrin görünüşü", "Предпросмотр областей"],
   "Chosen area overlay": ["Seçilmiş sahənin görünüşü", "Предпросмотр выбранной области"],
   "{material} (from layer name)": ["{material} (qatın adına görə)", "{material} (по названию слоя)"],
+  "This area crosses protection. Refine the boundary before choosing a material.": ["Bu sahə qoruma sərhədini keçir. Material seçməzdən əvvəl sərhədi dəqiqləşdir.", "Область пересекает границу защиты. Уточните выделение перед выбором материала."],
   "Unknown material": ["Material naməlumdur", "Неизвестный материал"],
   "Find areas": ["Sahələri tap", "Найти области"],
   "Use as canvas selection": ["Sahəni kətanda seç", "Выделить на холсте"],

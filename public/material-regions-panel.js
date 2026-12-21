@@ -102,6 +102,7 @@ export function openMaterialRegions({asset,layer,api,change,sameProject,assets=[
     const item=r.result.regions.find(v=>v.id===regionId)
     render(r.result.data,true)
     info.textContent=message(item)
+    if(item.suggestionBlocked==='protected-boundary')info.append(' '+t('This area crosses protection. Refine the boundary before choosing a material.'))
     if(item.samples?.length){
       const names=item.samples.map(sample=>assets.find(a=>a.id===sample.assetId)?.name).filter(Boolean)
       if(names.length) info.append(' '+t('Compared with: {names}',{names:names.join(', ')}))
