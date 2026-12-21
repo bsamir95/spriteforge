@@ -13,3 +13,10 @@ A cel is stored in a layer's local space, so it moves with that layer. It is not
 ## Repeat the proof
 
 With Playwright Chromium and Godot 4 installed, run `node scripts/check-hybrid-pilot.js` from the repository root. Set `SPRITEFORGE_CHROMIUM` to a Chromium executable and `GODOT` to the Godot executable if needed. The script uses an isolated temporary workspace under `output/`; it does not use the live studio database.
+
+## Retarget the same edited walk
+
+In the selected Farmer's **Properties → Custom body proportions**, make a separate variant from the same rig and clips. The original stays untouched. With (0.82 × 0.82), ordinary nearest-neighbor sampling can miss a whole painted or erased pixel. Retargeting keeps that edit at its nearest projected pixel if no already-sampled edit occupies it. When several discarded pixels map to one cell, the closest wins. Canvas cropping, heavy compression or an unrelated rig can still need hand correction.
+
+Run `node scripts/check-hybrid-retarget.js` with the same Chromium and Godot setup. The proof uses a compact farmer (0.82 × 0.82) from the browser and a taller farmer (0.94 × 1.04) from MCP. It exercises only the right-facing Walk clip, preserving its duration, step markers, canvas anchor and manually edited cel. The four-direction and other-action coverage is in the regression tests, not a visual-quality promise.
+The wider, 8%-taller trial touched the 32px canvas edge in several Walk frames; the chosen profile retains at least a one-pixel margin in this clip.
