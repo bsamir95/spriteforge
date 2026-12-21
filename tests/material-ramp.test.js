@@ -297,9 +297,12 @@ test('named project ramp: CLI, SDK, REST and compact/lean MCP agree on native pi
 test('ramp warns about newly merged opaque edges, including protected or unselected neighboring pixels',async t=>{
   const temp=mkdtempSync(join(tmpdir(),'spriteforge-merge-edges-')),database=join(temp,'studio.sqlite')
   const {call,select,apply}=fixture(t,database)
-  t.after(()=>rmSync(temp,{recursive:true,force:true,maxRetries:5,retryDelay:50}))
   const sdk=studio({database})
-  t.after(()=>sdk.close())
+  t.after(()=>{
+    // The fixture closes its Engine first; release the SDK connection before removing the DB on Windows.
+    sdk.close()
+    rmSync(temp,{recursive:true,force:true,maxRetries:5,retryDelay:50})
+  })
   const art=bitmap(16,16), from=color(sources[0]), to=color(recipe.tones[0])
   for(const [x,y] of [[3,3],[3,6],[3,9],[4,9],[3,12],[10,3]])set(art,x,y,from)
   for(const [x,y] of [[4,3],[2,6],[4,13],[10,4]])set(art,x,y,to)
