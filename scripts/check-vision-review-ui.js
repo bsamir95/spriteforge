@@ -82,8 +82,14 @@ try{
   assert.equal(await btn('Use as canvas selection',modal).isEnabled(),false)
   assert.equal((await api('workspace.inspect')).version,initialVersion)
   assert.equal((await api('render.preview',{assetId:a.id})).result.data,before)
-  await overlay.scrollIntoViewIfNeeded()
-  await page.screenshot({path:join(out,'SpriteForge-Vision-Review-UI.png')})
+  if(process.argv[4]){
+    const labels=JSON.parse(readFileSync(process.argv[4],'utf8'))
+    await paste.fill(JSON.stringify({...answer,labels}))
+    const artReview=response('material_regions.review_labels')
+    await review.click()
+    assert.ok((await(await artReview).json()).ok)
+    await modal.getByRole('region',{name:'Suggestions to check'}).screenshot({path:join(out,'SpriteForge-Vision-Review-UI.png')})
+  }
   await api('image.import',{name:'Independent temporary edit',png:before})
   await paste.fill(JSON.stringify(answer,null,2))
   assert.equal(await overlay.count(),0)

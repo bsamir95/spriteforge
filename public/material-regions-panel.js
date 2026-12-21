@@ -111,6 +111,7 @@ export function openMaterialRegions({asset,layer,api,change,sameProject,assets=[
   }))
   const vision=el('details'), visionBody=el('div'), visionStatus=el('p'), reviewItems=el('ul')
   const sheet=el('img'), reviewImage=el('img'), paste=el('textarea'), prompt=el('textarea')
+  const reviewResult=el('section'), reviewBody=el('div')
   const embed=(img,description)=> {
     img.alt=t(description)
     img.style.cssText='display:block;width:min(100%,450px);height:auto;image-rendering:pixelated;background:#4a464c'
@@ -120,7 +121,13 @@ export function openMaterialRegions({asset,layer,api,change,sameProject,assets=[
   }
   embed(sheet,'Numbered vision packet')
   embed(reviewImage,'Model suggestions overlay')
-  reviewImage.style.width='min(225px,62vw)'
+  reviewResult.setAttribute('aria-label',t('Suggestions to check'))
+  reviewResult.style.cssText='padding:12px;border:1px solid #57525f;border-radius:8px;margin:8px 0'
+  reviewBody.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:12px;align-items:start'
+  reviewImage.style.width='100%'
+  reviewItems.style.cssText='padding-inline-start:1.45em;margin:0;max-height:240px;overflow:auto;font-size:.9em'
+  reviewBody.append(reviewImage,reviewItems)
+  reviewResult.append(el('h3',t('Suggestions to check')),reviewBody)
   visionStatus.setAttribute('role','status')
   const labelInput=(title,node)=>{
     node.setAttribute('aria-label',t(title))
@@ -138,7 +145,7 @@ export function openMaterialRegions({asset,layer,api,change,sameProject,assets=[
     node.style.display=hidden?'none':''
   }
   const clearReview=()=>{
-    reviewImage.removeAttribute('src'); hide(reviewImage,true);reviewItems.replaceChildren()
+    reviewImage.removeAttribute('src'); hide(reviewImage,true); hide(reviewResult,true);reviewItems.replaceChildren()
   }
   const resetVision=()=>{
     packet=null
@@ -180,7 +187,7 @@ export function openMaterialRegions({asset,layer,api,change,sameProject,assets=[
     })
     if(!modal.open||!sameProject())return
     reviewImage.src='data:image/png;base64,'+result.data
-    hide(reviewImage,false)
+    hide(reviewImage,false);hide(reviewResult,false)
     for(const r of result.regions){
       const material=Object.hasOwn(materialTitles,r.material)?materialTitles[r.material]:'Unknown material'
       reviewItems.append(el('li',t('Area {number}: {material} ({count} px)',{
@@ -193,7 +200,7 @@ export function openMaterialRegions({asset,layer,api,change,sameProject,assets=[
   },visionStatus))
   paste.addEventListener('input',()=>{clearReview();visionStatus.textContent=''})
   visionBody.append(el('p',t('Create a numbered image for a vision model you choose. SpriteForge does not send anything. Paste its reply to preview suggestions, not to edit artwork.')),
-    makePacket,sheet,download,promptWrap,pasteWrap,review,visionStatus,reviewImage,reviewItems)
+    makePacket,sheet,download,promptWrap,pasteWrap,review,visionStatus,reviewResult)
   vision.append(el('summary',t('Optional vision review')),visionBody)
   resetVision()
   grouping.node.addEventListener('change',reset)

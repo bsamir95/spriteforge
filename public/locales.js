@@ -1,6 +1,7 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
   "{material} (from generator)": ["{material} (generatordan)", "Материал: {material} (из генератора)"],
+  "Suggestions to check": ["Yoxlanmalı təkliflər", "Предложения для проверки"],
   "Optional vision review": ["Görüntü modeli ilə yoxlama (istəyə bağlı)", "Проверка моделью зрения (необязательно)"],
   "Numbered vision packet": ["Nömrələnmiş görüntü paketi", "Нумерованный пакет для модели"],
   "Model suggestions overlay": ["Modelin təklif etdiyi bölgələr", "Области, предложенные моделью"],
