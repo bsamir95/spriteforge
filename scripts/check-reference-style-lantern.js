@@ -1,16 +1,19 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { chromium } from 'playwright'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import { testServer } from './test-server.js'
+import { finishPotionShelf, potionShelfSource, shelfSwatches } from './reference-potion-shelf.js'
 import { studio } from '../sdk.js'
 import { bitmap, blit, decode, get, hex, png, region, resize } from '../core/raster.js'
 
-const ceramic = process.argv.includes('--ceramic')
-const caseName = ceramic ? 'Kuze' : 'Fener'
-const out = resolve(process.argv.slice(2).find(arg=>!arg.startsWith('--')) || (ceramic ? 'output/ceramic-pilot' : 'output/lantern-pilot'))
+const external = process.argv.slice(2).find(arg=>arg.startsWith('--shelf='))?.slice(8)
+const ceramic = !external && process.argv.includes('--ceramic')
+const subjectHeight = external ? 36 : 32
+const caseName = external ? 'Iksir-Refi' : ceramic ? 'Kuze' : 'Fener'
+const out = resolve(process.argv.slice(2).find(arg=>!arg.startsWith('--')) || (external ? 'output/shelf-pilot' : ceramic ? 'output/ceramic-pilot' : 'output/lantern-pilot'))
 const projectFile = caseName+'-Reference-Lab.spriteforge'
 mkdirSync(out, { recursive: true })
 const sdk = studio({ database: ':memory:' })
@@ -121,44 +124,66 @@ const sourcePalette={O:'#2b3441',D:'#53484f',C:'#75566a',M:'#b47663',H:'#d2ba8b'
 const makeShape = ceramic ? jug : lamp
 const read = data => decode(Buffer.from(data,'base64'))
 try {
-  current.id = (await call('project.create',{name:'Reference Lab | 32px '+(ceramic ? 'Ceramic jug' : 'Lantern')})).id
+  current.id = (await call('project.create',{name:'Reference Lab | '+(external ? 'Potion shelf' : ceramic ? '32px Ceramic jug' : '32px Lantern')})).id
   const targetProfile=(await base('style.get')).style
   const targetColors=[...new Set([...Object.values(palette),...targetProfile.palette])]
   await base('style.update',{patch:{locked:false}})
   const make = async (name) => (await base('asset.create',{name,width:32,height:32})).asset
-  const src = await make('01 Reference | right-side light')
-  await draw(src.id,src.layers[0].id,makeShape(false),sourcePalette)
+  const originalBytes = external && readFileSync(external)
+  const original = external && decode(originalBytes)
+  let src
+  if(external) {
+    // The source is opaque edge-to-edge. Preserve every pixel; add a transparent margin only.
+    assert.deepEqual([original.w,original.h],[28,32])
+    save('00-original-untouched.png',originalBytes)
+    await base('image.import',{name:'00 Original | 28 x 32 CC0',png:originalBytes.toString('base64'),provenance:potionShelfSource,license:'CC0-1.0'})
+    src=(await base('image.import',{name:'01 Reference | original pixels, padded only',
+      png:png(blit(bitmap(32,subjectHeight),original,2,2)).toString('base64'),
+      provenance:potionShelfSource,license:'CC0-1.0'})).asset
+  } else {
+    src = await make('01 Reference | right-side light')
+    await draw(src.id,src.layers[0].id,makeShape(false),sourcePalette)
+  }
   const source = await render(src.id)
+  if(external) assert.deepEqual(region(read(source),2,2,28,32),original)
   save('01-reference.png',source)
 
   // Import exactly as a user would in Prepare reference PNG; do not hand-pick recolor pairs.
   await base('style.update',{patch:{palette:targetColors,locked:true,outlineColor:palette.O,
     lighting:'Upper left',shadow:'Down and right',perspective:'Three-quarter',tileSize:32,pixelScale:1}})
-  const prep={data:source,width:32,height:32,padding:3}
+  const prep={data:source,width:32,height:subjectHeight,padding:external ? 2 : 3}
   const preview=await sdk.call('reference.prepare_preview',{...prep,projectId:current.id})
   const middle=(await base('reference.prepare_asset',{...prep,fingerprint:preview.result.fingerprint,
     expectedVersion:preview.version,name:'02 Palette only | no redraw'})).asset
   const baseline=await render(middle.id)
   assert.equal(baseline,preview.result.data)
   save('02-palette-only.png',baseline)
-  const finish=makeShape(true)
+  const inks=external ? {...palette,...shelfSwatches} : palette
+  const authored=external ? finishPotionShelf(original,{...palette,...Object.fromEntries(targetColors.map((c,i)=>['color'+i,c]))}) : null
+  const finish=authored?.keys ?? makeShape(true)
   const b=read(baseline), o=read(source)
   assert.ok(b.data.equals(o.data)===false)
-  for(let y=0;y<32;y++) for(let x=0;x<32;x++) {
+  for(let y=0;y<subjectHeight;y++) for(let x=0;x<32;x++) {
     assert.equal(Boolean(get(b,x,y)[3]), finish[y][x]!=='.','silhouette/pivot must not move')
     assert.equal(get(b,x,y)[3],get(o,x,y)[3])
   }
   const final=(await base('asset.duplicate',{assetId:middle.id,name:'03 SpriteForge redraw | upper-left light'})).asset
-  const layer=(await base('layer.create',{assetId:final.id,name:ceramic ? 'Authored clay and glaze lighting' : 'Authored contours, light and pane'})).layerId
-  const differences=finish.map((row,y)=>row.map((key,x)=> key!=='.' && hex(get(b,x,y))!==palette[key] ? key : '.'))
-  const strokes=await draw(final.id,layer,differences,palette)
+  const layers=[]
+  let strokes=0
+  const parts=authored?.parts ?? [[ceramic ? 'Authored clay and glaze lighting' : 'Authored contours, light and pane',finish]]
+  for(const [name, pixels] of parts) {
+    const layer=(await base('layer.create',{assetId:final.id,name})).layerId
+    layers.push(layer)
+    const differences=pixels.map((row,y)=>row.map((key,x)=> key!=='.' && hex(get(b,x,y))!==inks[key] ? key : '.'))
+    strokes+=await draw(final.id,layer,differences,inks)
+  }
   const finalData=await render(final.id)
   const f=read(finalData)
   save('03-native-redraw.png',finalData)
   let changed=0
-  for(let y=0;y<32;y++) for(let x=0;x<32;x++) {
+  for(let y=0;y<subjectHeight;y++) for(let x=0;x<32;x++) {
     assert.equal(get(f,x,y)[3],get(o,x,y)[3])
-    if(finish[y][x]!=='.') assert.equal(hex(get(f,x,y)),palette[finish[y][x]])
+    if(finish[y][x]!=='.') assert.equal(hex(get(f,x,y)),inks[finish[y][x]])
     if(!f.data.subarray((y*32+x)*4,(y*32+x)*4+4).equals(b.data.subarray((y*32+x)*4,(y*32+x)*4+4))) changed++
   }
   assert.ok(changed>30)
@@ -206,16 +231,16 @@ try {
   const renders=scenes.map(s=>read(s.png))
   for(const scene of renders.slice(1)) {
     for(let y=0;y<scene.h;y++) for(let x=0;x<scene.w;x++) {
-      if(x>=27 && x<59 && y>=41 && y<73) continue
+      if(x>=27 && x<59 && y>=73-subjectHeight && y<73) continue
       assert.deepEqual(get(scene,x,y),get(renders[0],x,y),'nothing outside the subject may change')
     }
   }
   const sceneNative=bitmap(3*84+2*4,63)
   renders.forEach((scene,i)=>blit(sceneNative,region(scene,18,26,84,63),i*88,0))
   save('SpriteForge-'+caseName+'-Sahne-1x.png',png(sceneNative))
-  const sheet=bitmap(780,300)
+  const sheet=bitmap(780,204+subjectHeight*3)
   blit(sheet,resize(sceneNative,780,189))
-  ;[source,baseline,finalData].forEach((data,i)=>blit(sheet,resize(read(data),96,96),78+i*264,196))
+  ;[source,baseline,finalData].forEach((data,i)=>blit(sheet,resize(read(data),96,subjectHeight*3),78+i*264,196))
   save('SpriteForge-'+caseName+'-Muqayise.png',png(sheet))
   const godot=await base('scene.stage.export',{assetId:scenes[2].id,target:'godot'})
   save(caseName+'-Godot.zip',godot.data)
@@ -243,11 +268,13 @@ try {
       assert.ok(imported.ok,imported.error?.message)
       await modal.waitFor({state:'hidden'})
       await page.locator('#assets').getByText(final.name,{exact:true}).click()
-      const overlay=page.locator('[data-layer="'+layer+'"]')
       const checkVisibility=async (action,target)=>{
-        const next=page.waitForResponse(r=>r.url().endsWith('/api/call')&&r.request().postDataJSON()?.tool==='layer.update')
-        await overlay.getByRole('button',{name:action,exact:true}).click()
-        assert.ok((await (await next).json()).ok)
+        for(const layer of layers) {
+          const overlay=page.locator('[data-layer="'+layer+'"]')
+          const next=page.waitForResponse(r=>r.url().endsWith('/api/call')&&r.request().postDataJSON()?.tool==='layer.update')
+          await overlay.getByRole('button',{name:action,exact:true}).click()
+          assert.ok((await (await next).json()).ok)
+        }
         const r=await (await page.request.post(server.url+'/api/call',{data:{tool:'render.preview',
           args:{projectId:imported.result.id,assetId:final.id}}})).json()
         assert.equal(r.result.data,target)
