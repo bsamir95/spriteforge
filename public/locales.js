@@ -1,5 +1,7 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Lighter: {lighter}; darker: {darker}; protected: {protected}.": ["Açılan: {lighter}; tündləşən: {darker}; qorunan: {protected}.", "Светлее: {lighter}; темнее: {darker}; защищено: {protected}."],
+  "Saved areas are skipped by Detail contrast, Material tones and Material finish. This is not a global drawing lock.": ["Detalın kontrastı, Material tonları və Material işləməsi saxlanmış sahələrə toxunmur. Bu, bütün rəsm alətlərini kilidləmir.", "Контраст детали, тона и отделка материала пропускают сохранённые области. Это не общая блокировка рисования."],
   "Colors in selection": ["Seçimdəki rənglər", "Цвета выделения"],
   "Choose a source tone": ["Cari tonu seç", "Выберите исходный тон"],
   "Use color {color}, {pixels} available pixels": ["{color} rəngini seç, {pixels} uyğun piksel", "Выбрать цвет {color}, доступно {pixels} пикселей"],

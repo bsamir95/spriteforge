@@ -82,7 +82,7 @@ export function openProtectedRegions({asset,api,change,sameProject,t=translate})
     ...(asset.hasSelection?[]:[el('p','Draw a canvas selection first to save a new area.')]),
     caption('Saved protected areas',regions),summary,preview,status)
   modal.append(el('h2','Protected areas'),
-    el('p','Save an area once. Detail contrast skips it on later edits. Other tools are not locked.'),work)
+    el('p','Saved areas are skipped by Detail contrast, Material tones and Material finish. This is not a global drawing lock.'),work)
   modal.addEventListener('close',()=>modal.remove(),{once:true})
   document.body.append(modal);modal.showModal();void run(refresh)
 }

@@ -66,11 +66,15 @@ export function openMaterialFinish({ asset, layer, api, change, sameProject, t=t
     for(const [data,title] of [[result.before,'Before finish'],[result.after,'After finish']]) {
       const fig=el('figure')
       fig.style.margin='0'
-      const img=el('img')
-      img.src='data:image/png;base64,'+data
-      img.alt=t(title)
-      img.style.cssText='width:clamp(100px,26vw,185px);image-rendering:pixelated;background:#57535a'
-      fig.append(img,el('figcaption',title))
+      const img=el('img'),detail=el('img')
+      img.src=detail.src='data:image/png;base64,'+data
+      img.alt=t(title)+' · 1×';detail.alt=t(title)+' · '+t('Enlarged view')
+      img.style.cssText='max-width:100%;image-rendering:pixelated;background:#57535a;display:block'
+      img.width=asset.width
+      detail.style.cssText='max-width:100%;image-rendering:pixelated;background:#57535a;display:block;margin-top:8px'
+      detail.width=Math.max(asset.width,Math.min(asset.width*3,170))
+      fig.style.maxWidth='100%'
+      fig.append(el('figcaption',title),img,detail)
       pictures.append(fig)
     }
     if(!result.changedPixels) {
@@ -78,6 +82,9 @@ export function openMaterialFinish({ asset, layer, api, change, sameProject, t=t
       return
     }
     status.textContent=t('Pixels changed: {count}',{count:result.changedPixels})
+    if(result.lighting)status.textContent+=' '+t('Lighter: {lighter}; darker: {darker}; protected: {protected}.',{
+      lighter:result.lighting.lighter,darker:result.lighting.darker,protected:result.lighting.protectedPixels,
+    })
     approved={...args,fingerprint:result.fingerprint,expectedVersion:version}
     apply.disabled=false
   }))
