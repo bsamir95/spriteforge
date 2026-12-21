@@ -1,0 +1,61 @@
+{
+  "frozenBeforeAnyProposal": true,
+  "cases": [
+    {
+      "id": "SteamTrunk",
+      "source": "SteamTrunk-source.png",
+      "target": "SteamTrunk-metal.png",
+      "forbidden": "SteamTrunk-forbidden.png",
+      "protectedRole": "SteamTrunk-keep.png",
+      "positive": [
+        [
+          11,
+          23
+        ],
+        [
+          29,
+          23
+        ]
+      ],
+      "exclude": [
+        18,
+        17
+      ],
+      "counts": {
+        "wood": 351,
+        "metal": 229,
+        "keep": 55,
+        "forbidden": 406
+      },
+      "strokes": 17
+    },
+    {
+      "id": "StationSign",
+      "source": "StationSign-source.png",
+      "target": "StationSign-metal.png",
+      "forbidden": "StationSign-forbidden.png",
+      "protectedRole": "StationSign-keep.png",
+      "positive": [
+        [
+          12,
+          14
+        ],
+        [
+          29,
+          14
+        ]
+      ],
+      "exclude": [
+        20,
+        13
+      ],
+      "counts": {
+        "wood": 388,
+        "metal": 164,
+        "keep": 73,
+        "forbidden": 461
+      },
+      "strokes": 17
+    }
+  ]
+}
