@@ -1717,6 +1717,7 @@ export async function panelAction(key, v, el) {
               ['selectMode:rectangle-remove', 'minus', 'Remove rectangle from selection'],
               ['selectMode:mask-add', 'plus', 'Selection brush: add pixels'],
               ['selectMode:mask-remove', 'eraser', 'Selection brush: remove pixels'],
+              ['referenceTrimTransparent', 'scissors', 'Trim transparent from selection'],
               ['refine', 'scan', 'Grow, shrink or feather'],
               ['invert', 'flip-vertical', 'Invert'],
               ['clearPixels', 'eraser', 'Clear pixels'],
@@ -1730,6 +1731,10 @@ export async function panelAction(key, v, el) {
       toast(t(v==='lasso-add'?'Trace an area to add to the selection. Escape cancels.':v==='lasso-remove'?'Trace an area to subtract from the selection. No pixels are erased. Escape cancels.':v==='lasso'?'Trace around the part, then release to close the selection. Escape cancels.':v==='rectangle-add'?'Add rectangle to selection':v==='rectangle-remove'?'Remove rectangle from selection':v==='mask-add'?'Selection brush: add pixels':v==='mask-remove'?'Selection brush: remove pixels':
         '{type} selection', { type: optionLabel(v) }))
       return
+    case 'referenceTrimTransparent':
+      if(!a?.hasSelection)return
+      document.body.classList.remove('mobile-left','mobile-right')
+      return change('selection.trim_transparent',{assetId:id,frame:s.frame},false,'Only the selection changed. Undo restores it.')
     case 'filterSelection':
       return apply('selection.color', { color: s.fg, frame: s.frame })
     case 'refine':

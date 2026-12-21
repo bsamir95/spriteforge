@@ -31,6 +31,7 @@ try {
       await project.waitFor({state:'hidden'})
       let flow=await open()
       assert.equal(await button(flow,'Reshape component').isDisabled(),true)
+      assert.equal(await button(flow,'Trim transparent from selection').count(),0)
       await button(flow,'Prepare reference image').click()
       const prep=page.getByRole('dialog',{name:'Prepare reference image'})
       const source=new PNG({width:24,height:24});source.data.fill(0)
@@ -132,6 +133,19 @@ try {
       await button(page,'Subtract with lasso').click()
       assert.equal(await follow([[5,7],[7,7],[7,9],[5,9]]),'subtract')
       assert.deepEqual(writes,['selection.polygon','selection.create_mask','selection.polygon','selection.polygon'])
+      const trim=async where=>{
+        const request=response('selection.trim_transparent')
+        await button(where,'Trim transparent from selection').click()
+        const res=await request
+        assert.equal(res.request().postDataJSON().args.frame,0)
+        assert.ok((await res.json()).ok)
+        await page.getByText('Only the selection changed. Undo restores it.',{exact:true}).first().waitFor()
+      }
+      await trim(await open())
+      await page.keyboard.press('Control+z')
+      await page.waitForFunction(()=>document.querySelector('#canvas').dataset.ready===document.querySelector('#canvas').dataset.url)
+      await button(page,'Selection controls').click()
+      await trim(page)
       assert.deepEqual(errors,[])
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width)
       console.log(width+' px: lasso entry, guards, exact outline, rectangle restored')
