@@ -38,6 +38,7 @@ try{
       await options.click()
       await page.getByText('Project material ramps',{exact:true}).click()
       const editor=page.getByRole('dialog',{name:'Project material ramps'})
+      await editor.getByText('With a locked palette, include every tone you use: tones 1, 3 and 4 in three-tone mode, or all four in four-tone mode.',{exact:true}).waitFor()
       await editor.getByLabel('Profile material',{exact:true}).selectOption('wood')
       const labels=['Darkest','Lower midtone','Upper midtone','Lightest']
       for(const [i,label] of labels.entries())await editor.getByLabel(label,{exact:true}).fill(tones[i])

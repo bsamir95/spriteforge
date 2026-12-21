@@ -16,7 +16,7 @@ export function openProjectMaterials({ dialog, api, change, sameProject }) {
   const material=el('select')
   const keyLabel=wrapped('Profile material',material)
   const intro=el('p','Save four colors from darkest to lightest. This changes the profile, not existing artwork.')
-  const lockHint=el('p','With a locked palette, the Material tones preview needs its three colors in the palette.')
+  const lockHint=el('p','With a locked palette, include every tone you use: tones 1, 3 and 4 in three-tone mode, or all four in four-tone mode.')
   lockHint.className='muted'
   const colors=el('div');colors.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px'
   const inputs=[]

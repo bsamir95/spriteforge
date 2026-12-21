@@ -72,6 +72,7 @@ jobs:
         run: |
           node scripts/check-reference-four-tone-proof.js
           node scripts/check-reference-tone-boundaries.js
+          node scripts/check-reference-mixed-material-pilot.js
       - name: Verify project style integration across programmatic entry points
         run: node scripts/check-style-profile-acceptance.js
       - run: node scripts/check-scene-save-browser.js
