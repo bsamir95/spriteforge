@@ -67,6 +67,7 @@ export function openDetailContrast({asset,layer,style,currentInk,api,change,same
     const m=result.metrics
     status.textContent=t('Low-contrast edges: {before} → {after}. Weaker edges: {worse}.',{before:m.weakBefore,after:m.weakAfter,worse:m.worsened})
     if(!m.edges)status.textContent=t('No opaque detail boundary to measure.')
+    if(m.protectedPixels)status.textContent+=' '+t('Protected pixels skipped: {count}.',{count:m.protectedPixels})
     if(!m.visiblePixels)return
     approved={...args,expectedVersion:version,fingerprint:result.fingerprint}
     apply.disabled=false
