@@ -52,3 +52,11 @@ Seçimim: əvvəlcə lokal və aydın yoxlanılan seçim saxlanılsın. Yaxşıl
 Kliklər və xətlər ilk sınaqdan əvvəl müəyyənləşdirildi. Tək kənar nöqtə və qısa xətt yenə bağlı yol olduğunu aşkarlayıb maska vermədi. Qorunan detalları ayrıca göstərdikdə səhv maska təsdiqə buraxılmadı. Bu nəticələr daha çox pikseldən deyil, işarələnən qonşunun düzgün kənarda qalmasından xəbər verir. İstifadəçinin real vaxtına dair nəticə deyil.
 
 Təkrarlamaq: `node scripts/check-reference-boundary-matrix.js` (64 istiqamət/yerləşmə sınağı və 256×256 kətanda bir piksellik boşluq), `node scripts/check-reference-part-parity.js` (SDK/CLI/REST/MCP), `node scripts/check-reference-boundary-browser.js` (Chromium, 1280 px siçan və 390 px toxunuş).
+
+### Seçimi təsdiqləməzdən qabaq düzəlt
+
+İşə yarayan ilkin təklifdən sonra **Add to preview** və ya **Remove from preview** seç. Vurğulu şəklin üzərində kontur çək; klaviatura ilə də nöqtə yerləşdirmək olar. **Undo last draft** yalnız son qaralama düzəlişini geri qaytarır. **Close** bütün qaralamanı atır. **Use as canvas selection** görünən son maskanı bir dəfəyə yazır; bir layihə Undo-su əvvəlki seçimi qaytarır.
+
+Əlavə əməliyyatı yalnız hədəfin tərəfində görünən, qeyri-şəffaf piksellərə şamil olunur. Təyin edilmiş qoruma, başqa görünən qatla üst-üstə düşmə, ayırıcı xətt və seçilmiş kənar nöqtə keçilməz. Başqa rəngdən dolama yol kənar nöqtəyə çatırsa, əlavə etməyə icazə verilmir; çıxarma hələ işləyir. Hər əlavə yeni material tanıması deyil: kənardan piksel əlavə olunanda əvvəlki material təklifi etibarlı sayılmır. Alət əvvəlki seçimdən imtina edibsə, sərbəst kontura keç.
+
+API-də `corrections:[{mode:'add'|'subtract',points:[[x,y],…]}]` əlavə olunur: ən çox 8 kontur, hərəsində 3–64 nöqtə. Ardıcıllıq və son maska önizləmənin izinə bağlıdır. `refinement` statistikası xalis əlavə olunanı, xalis çıxarılanı və bloklanan pikselləri ayrı göstərir. Boş maska təsdiqlənmir. `scripts/check-reference-draft-parity.js` və `scripts/check-reference-draft-browser.js` yoxlama üçün.
