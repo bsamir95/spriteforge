@@ -38,7 +38,8 @@ try {
   // Do not reuse checkout node_modules: install the extracted archive's lock.
   if (process.env.npm_execpath) run(process.execPath, [process.env.npm_execpath, 'ci', '--no-audit', '--no-fund'])
   else run('npm', ['ci', '--no-audit', '--no-fund'], { shell:process.platform === 'win32' })
-  run(process.execPath, ['--test', 'tests/base-tile-atlas.test.js', 'tests/terrain-variety.test.js', 'tests/style-family-production.test.js'])
+  run(process.execPath, ['--test', 'tests/base-tile-atlas.test.js', 'tests/terrain-variety.test.js',
+    'tests/style-family-production.test.js', 'tests/reference-formats.test.js'])
   // Existing acceptance fixture drives real scene export through compact MCP
   // and checks both packages plus pinned Phaser runtime and its license.
   run(process.execPath, ['scripts/fixtures/editable-terrain-scene/check-mcp.js', 'output/source-proof'])

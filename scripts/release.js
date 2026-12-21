@@ -33,7 +33,7 @@ const allowed = {
   core: /\.(?:js|mjs|html|md)$/,
   public: /\.(?:css|html|js|svg|png)$/,
   scripts: /\.(?:js|mjs|md|gd|tscn|tres|godot|json|svg|png|py)$/,
-  tests: /\.(?:test\.js|js|json|svg|png|md)$/,
+  tests: /\.(?:test\.js|js|json|svg|png|jpe?g|md)$/,
   docs: /\.(?:md|txt|png|gif|svg|webp)$/,
   sample: /\.(?:md|png|gif|svg|json|js|py)$/,
 }
