@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { asset, id, register, rgb, update, z } from './registry.js'
+import { asset, coord, id, register, rgb, update, z } from './registry.js'
 import { bitmap, blit, check, decode, hex, png, resize, set } from './raster.js'
 import { editable } from './store.js'
 import { nativeLayerMaterial } from './native-material.js'
@@ -30,8 +30,9 @@ function family([r,g,b]) {
     hue<155 ? 3 : hue<200 ? 4 : hue<256 ? 5 : hue<300 ? 6 : 7
   return hi<88 ? 12+band : band
 }
-function extract({ p,store },o) {
+function rasterKeys({ p,store },o) {
   const {a,layer}=materialRasterTarget(p,o)
+  if(o.strictAnchor)check(layer.opacity===1&&layer.blend==='normal','Choose a normal-blend layer at 100% opacity for an anchored part')
   const raster=store.pixels(a,layer.pixels), composite=store.render(a)
   const {w,h,data}=raster
   const producerKind=nativeLayerMaterial(a,layer)
@@ -42,39 +43,53 @@ function extract({ p,store },o) {
   // An occluded pixel, or one exactly matching what's underneath, contributes
   // nothing to the shown sprite; don't highlight the unrelated top-layer art.
   const without=store.render(a,0,undefined,new Map([[layer.id,bitmap(w,h)]]))
-  const keys=new Int8Array(w*h).fill(-1)
+  const keys=new Int8Array(w*h).fill(-1), unsafe=o.strictAnchor?new Int8Array(w*h).fill(-1):null
   let visiblePixels=0,nonContributingPixels=0
   for(let i=0;i<keys.length;i++) {
     const at=4*i
-    if(data[at+3]<128) continue
-    if(composite.data.readUInt32BE(at)===without.data.readUInt32BE(at)){nonContributingPixels++;continue}
-    keys[i]=activeMode==='connected' ? 0 : family(data.subarray(at,at+3))
+    if(o.strictAnchor?!data[at+3]:data[at+3]<128)continue
+    const shown=composite.data.readUInt32BE(at)
+    if(shown===without.data.readUInt32BE(at)){nonContributingPixels++;continue}
+    const key=activeMode==='connected' ? 0 : family(data.subarray(at,at+3))
+    if(unsafe&&(data[at+3]!==255||shown!==data.readUInt32BE(at))){unsafe[i]=key;continue}
+    keys[i]=key
     visiblePixels++
   }
+  return {a,layer,raster,composite,without,keys,unsafe,material,evidence,activeMode,producerKind,visiblePixels,nonContributingPixels}
+}
+
+function growRegion(keys,seen,w,h,start) {
+  const key=keys[start],queue=[start]
+  seen[start]=1
+  let x0=w,y0=h,x1=0,y1=0
+  const visit=n=>{
+    if(!seen[n]&&keys[n]===key){seen[n]=1;queue.push(n)}
+  }
+  for(let j=0;j<queue.length;j++){
+    const n=queue[j],x=n%w,y=(n-x)/w
+    x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)
+    if(x>0)visit(n-1)
+    if(x+1<w)visit(n+1)
+    if(y>0)visit(n-w)
+    if(y+1<h)visit(n+w)
+  }
+  return {queue,bounds:{x:x0,y:y0,w:x1-x0+1,h:y1-y0+1}}
+}
+const colorFamily=key=>key>=12?'muted-'+hues[key-12]:hues[key]??['dark-neutral','mid-neutral','light-neutral'][key-8]
+
+function extract({p,store},o) {
+  const {a,layer,raster,composite,keys,material,evidence,activeMode,producerKind,visiblePixels,nonContributingPixels}=
+    rasterKeys({p,store},o)
+  const {w,h,data}=raster
   const seen=new Uint8Array(keys.length), regions=[]
   let total=0, smallPixels=0
   for(let i=0;i<keys.length;i++){
     if(seen[i]||keys[i]<0) continue
-    seen[i]=1
-    const queue=[i], key=keys[i]
-    let x0=w,y0=h,x1=0,y1=0
-    const visit=n=>{
-      if(!seen[n]&&keys[n]===key){ seen[n]=1; queue.push(n) }
-    }
-    for(let j=0;j<queue.length;j++){
-      const n=queue[j], x=n%w, y=(n-x)/w
-      x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)
-      if(x>0)visit(n-1)
-      if(x+1<w)visit(n+1)
-      if(y>0)visit(n-w)
-      if(y+1<h)visit(n+w)
-    }
+    const key=keys[i],{queue,bounds}=growRegion(keys,seen,w,h,i)
     total++
     if(queue.length<3){smallPixels+=queue.length;continue}
-    regions.push({ id:'region-'+i,queue,pixels:queue.length,material,
-      evidence,
-      colorFamily:activeMode==='connected'?null:(key>=12?'muted-'+hues[key-12]:hues[key]??['dark-neutral','mid-neutral','light-neutral'][key-8]),
-      sampleColor:hex(data.subarray(i*4,i*4+3)),bounds:{x:x0,y:y0,w:x1-x0+1,h:y1-y0+1} })
+    regions.push({id:'region-'+i,queue,pixels:queue.length,material,evidence,
+      colorFamily:activeMode==='connected'?null:colorFamily(key),sampleColor:hex(data.subarray(i*4,i*4+3)),bounds})
   }
   regions.sort((a,b)=>b.pixels-a.pixels||a.queue[0]-b.queue[0])
   const top=regions.slice(0,16)
@@ -142,6 +157,90 @@ register('material_regions.select',
   })
 
 const supportedVisionMaterials=['wood','stone','metal','glass','water','fabric','foliage','leather','ceramic','roof-tile','paper','liquid','unknown']
+// A single boundary edge between two substantial areas is weak evidence for one
+// editable part. Do not guess where to cut a support, adjoining prop, or trim.
+function narrowJoin(queue, membership, w, h) {
+  const cols=new Uint32Array(w), rows=new Uint32Array(h), xEdges=new Uint32Array(w), yEdges=new Uint32Array(h)
+  for (const i of queue) {
+    const x=i%w,y=(i-x)/w
+    cols[x]++;rows[y]++
+    if(x+1<w&&membership[i+1])xEdges[x]++
+    if(y+1<h&&membership[i+w])yEdges[y]++
+  }
+  const substantial=Math.max(5,Math.ceil(queue.length*.15))
+  const suspect=(axis,edges)=>{
+    let first=0
+    return axis.some((count,i)=>{
+      first+=count
+      return edges[i]===1&&first>=substantial&&queue.length-first>=substantial
+    })
+  }
+  return suspect(cols,xEdges)||suspect(rows,yEdges)
+}
+
+const anchor={...asset,layerId:id,x:coord,y:coord,useExamples:z.boolean().default(false)}
+const anchorExample={assetId:'drawing',layerId:'ink',x:13,y:7}
+function anchoredPart(c,o){
+  const {p,store}=c
+  const {a,layer,raster,composite,without,keys,unsafe,material,evidence,visiblePixels}=rasterKeys(c,{...o,mode:'color-family',strictAnchor:true})
+  const {w,h,data}=raster
+  const protection=protectedRasterMask(store,a)
+  let candidate,mask,region,reason
+  if(o.x<0||o.x>=w||o.y<0||o.y>=h)reason='outside-canvas'
+  else{
+    const start=o.y*w+o.x,key=keys[start]
+    if(key<0)reason=unsafe[start]>=0?'ambiguous-neighbor':'background'
+    else{
+      const seen=new Uint8Array(keys.length),{queue,bounds}=growRegion(keys,seen,w,h,start)
+      if(protection&&queue.some(i=>protection.data[i*4+3]))reason='protected-boundary'
+      else if(queue.length<3)reason='too-small'
+      else if(queue.length===visiblePixels||queue.length>Math.max(64,visiblePixels*.6))reason='broad-region'
+      else if(queue.some(i=>{
+        const x=i%w,y=(i-x)/w
+        return without.data[i*4+3]||(x>0&&unsafe[i-1]===key)||(x+1<w&&unsafe[i+1]===key)||
+          (y>0&&unsafe[i-w]===key)||(y+1<h&&unsafe[i+w]===key)
+      })||narrowJoin(queue,seen,w,h))reason='ambiguous-neighbor'
+      else{
+        mask=bitmap(w,h)
+        for(const i of queue)mask.data.writeUInt32BE(0xffffffff,i*4)
+        const examples=o.useExamples&&material==='unknown'&&queue.length>=8 ? sampleCandidates(p,a,layer):[]
+        const found=examples.length ? matchMaterial(materialFeatures(raster,queue,bounds),examples,surroundingColors(raster,queue)):null
+        candidate={id:'anchor-'+start,pixels:queue.length,bounds,material,evidence,
+          colorFamily:colorFamily(key),sampleColor:hex(data.subarray(start*4,start*4+3)),...found}
+        region={...candidate,queue}
+      }
+    }
+  }
+  const fingerprint=createHash('sha256')
+    .update(JSON.stringify([a.id,layer.id,a.selection,o.x,o.y,o.useExamples,reason,candidate]))
+    .update(raster.data).update(composite.data).update(without.data)
+    .update(protection?.data??Buffer.alloc(0)).update(mask?.data??Buffer.alloc(0)).digest('hex')
+  return {a,composite,candidate,region,mask,fingerprint,reason}
+}
+
+register('reference_part.preview',
+  'Preview one user-anchored, four-connected color family on a static raster layer. Abstains on blank, protected, broad or ambiguous boundaries. Material is unknown without explicit layer evidence or enough confirmed local examples. No writes or external calls.',
+  anchor,anchorExample,(c,o)=>{
+    const {composite,candidate,region,mask,fingerprint,reason}=anchoredPart(c,o)
+    const data=candidate?renderOverlay(composite,[region],region.id):png(composite).toString('base64')
+    return {mimeType:'image/png',data,status:candidate?'candidate':'abstain',fingerprint,
+      ...(candidate?{candidate,mask:png(mask).toString('base64')}:{reason})}
+  },'read')
+
+register('reference_part.select',
+  'Keep one reviewed anchored candidate as the new canvas selection, without changing art or training material examples. Optional reviewedMaterial records the human choice in this operation only. Requires preview fingerprint and project version.',
+  {...anchor,fingerprint:z.string().regex(/^[a-f0-9]{64}$/),reviewedMaterial:z.enum(supportedVisionMaterials).optional()},
+  {...anchorExample,reviewedMaterial:'unknown'},(c,o)=>{
+    check(o.expectedVersion!==undefined,'Preview the proposed part before selecting it')
+    const {a,mask,candidate,fingerprint}=anchoredPart(c,o)
+    check(o.fingerprint===fingerprint,'The anchored part changed; preview again','CONFLICT')
+    check(candidate,'No safe part candidate at this anchor')
+    editable(a)
+    a.selection=c.store.put(mask)
+    return {...update(a,[]),layerId:o.layerId,candidate,
+      ...(o.reviewedMaterial?{reviewedMaterial:o.reviewedMaterial}:{})}
+  })
+
 const visionInk=[[226,154,78],[173,170,208],[184,200,218],[106,223,219],[55,145,255],[243,112,159],
   [94,220,94],[195,138,110],[248,196,110],[232,105,91],[235,233,169],[183,139,248],[156,151,163]]
 const glyphs=['111101101101111','010110010010111','111001111100111','111001111001111','101101111001001',
