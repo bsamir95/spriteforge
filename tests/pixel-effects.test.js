@@ -90,3 +90,50 @@ test('offset shadow uses exterior pixels, clipping, locked palette and animation
   run('timeline.frame', { assetId: target.assetId, index: 0, action: 'duplicate' })
   assert.match(preview({ type: 'shade', color, light: 'top', depth: 2 }).error.message, /static/)
 })
+
+test('project contour uses reviewed width and color, skips original pixels and writes only a copy', t => {
+  const { engine, run, target, version, state } = fixture(t)
+  const layer = state().assets[target.assetId].layers[1].id
+  run('draw.stroke', { assetId:target.assetId, layerId:layer, kind:'eraser', points:[[2,2]], color:'#000000' })
+  run('style.update', { patch: { outline: 2, outlineColor:'#335577', locked:true, palette:['#335577'] } })
+  const request={...target,effect:{type:'outline',source:'project'}}
+  const old=version(), original=state().assets[target.assetId]
+  const preview=run('pixel_effect.preview',request)
+  assert.equal(version(),old)
+  assert.deepEqual(preview.contour,{source:'project',width:2,color:'#335577'})
+  const before=read(preview.before),after=read(preview.after)
+  assert.deepEqual(get(after,3,0),[51,85,119,255])
+  assert.deepEqual(get(after,2,1),[51,85,119,255])
+  assert.equal(get(after,2,0)[3],0)
+  assert.deepEqual(get(after,3,2),get(before,3,2))
+  assert.match(engine.call('pixel_effect.apply',request).error.message,/Preview/)
+  const copy=run('pixel_effect.apply',{...request,expectedVersion:old}).assetId
+  assert.equal(version(),old+1)
+  assert.deepEqual(state().assets[target.assetId],original)
+  assert.deepEqual(engine.store.render(state().assets[copy]).data,after.data)
+  assert.equal(engine.call('pixel_effect.apply',{...request,expectedVersion:old}).error.code,'CONFLICT')
+})
+test('project contour refuses unsupported values, clipping, protection, and overlap without writes', t => {
+  const {engine,run,target,version,state}=fixture(t)
+  const request={...target,effect:{type:'outline',source:'project'}}
+  const reject=pattern=>{
+    const before=version()
+    assert.match(engine.call('pixel_effect.preview',request).error.message,pattern)
+    assert.equal(version(),before)
+  }
+  for(const outline of [0,5,64]){
+    run('style.update',{patch:{outline}})
+    reject(/1–4 px/)
+  }
+  run('style.update',{patch:{outline:1,outlineColor:'#335577',locked:true,palette:['#222222']}})
+  reject(/locked/)
+  run('style.update',{patch:{locked:false}})
+  reject(/visible layer/)
+  const layer=state().assets[target.assetId].layers[1].id
+  run('draw.stroke',{assetId:target.assetId,layerId:layer,kind:'eraser',points:[[2,2]],color:'#000000'})
+  run('selection.create_mask',{assetId:target.assetId,x:3,y:1,width:1,height:1,mode:'rectangle'})
+  run('protected_regions.save',{assetId:target.assetId,name:'Keep border'})
+  reject(/protected area/)
+  run('style.update',{patch:{outline:3}})
+  reject(/margin/)
+})

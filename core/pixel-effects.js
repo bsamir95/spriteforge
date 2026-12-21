@@ -2,14 +2,16 @@ import { asset, id, label, register, result, rgb, tools, z } from './registry.js
 import { check, color, png, resize } from './raster.js'
 import { findAsset, findLayer } from './store.js'
 import { applyKitEditRecipe } from './kit-edit-operations.js'
+import { protectedRasterMask } from './protected-regions.js'
 
 const light = {
   'left': [-1, 0], 'right': [1, 0], 'top': [0, -1], 'bottom': [0, 1],
   'top-left': [-1, -1], 'top-right': [1, -1], 'bottom-left': [-1, 1], 'bottom-right': [1, 1],
 }
 const colorField = { color: rgb }
-const effect = z.discriminatedUnion('type', [
+const effect = z.union([
   z.strictObject({ type: z.literal('outline'), ...colorField }),
+  z.strictObject({ type: z.literal('outline'), source: z.literal('project') }),
   z.strictObject({ type: z.literal('shadow'), ...colorField, dx: z.int().min(-8).max(8), dy: z.int().min(-8).max(8) }),
   z.strictObject({ type: z.literal('shade'), ...colorField, light: z.enum(Object.keys(light)),
     depth: z.int().min(1).max(8), dither: z.boolean().default(false) }),
@@ -47,14 +49,29 @@ function compute({ p, store }, { assetId, layerId, effect }) {
   check(!layer.vector && !layer.mask && layer.x === 0 && layer.y === 0 &&
     !Object.keys(a.frames[0].overrides[layer.id] ?? {}).length, 'Choose an unmasked raster layer without offsets or frame keys')
   check(layer.visible && layer.opacity > 0, 'Choose a visible layer for pixel effects')
+  const fromProject = effect.type === 'outline' && effect.source === 'project'
+  const width = fromProject ? p.style.outline : 1
+  if (fromProject) {
+    check(Number.isInteger(width) && width >= 1 && width <= 4,
+      'Project contour supports 1–4 px. Change the project outline width or choose the manual contour.')
+    effect = { type: 'outline', color: p.style.outlineColor }
+  }
   check(!p.style.locked || p.style.palette.some((value) => value.toLowerCase() === effect.color.toLowerCase()),
     'Choose an effect color already in the locked project palette')
   check(effect.type !== 'shadow' || effect.dx !== 0 || effect.dy !== 0, 'Offset shadow requires a nonzero offset')
   const before = store.pixels(a, layer.pixels)
   check(before.data.some((value, offset) => offset % 4 === 3 && value), 'Choose a layer with visible pixels')
   const after = effect.type === 'shade' ? interiorShade(before, effect) :
-    applyKitEditRecipe(before, { version: 1, operations: [effect] }).image
-  return { a, layer, before, after }
+    applyKitEditRecipe(before, { version: 1, operations: Array(width).fill(effect) }).image
+  if (fromProject) {
+    const composite = store.render(a), protectedMask = protectedRasterMask(store, a)
+    for (let i = 3; i < before.data.length; i += 4) {
+      if (before.data[i] || !after.data[i]) continue
+      check(!protectedMask?.data[i], 'Project contour would enter a protected area')
+      check(!composite.data[i], 'Project contour would overlap another visible layer')
+    }
+  }
+  return { a, layer, before, after, ...(fromProject ? { contour: { source: 'project', width, color: effect.color } } : {}) }
 }
 const encode = (image) => {
   const scale = Math.min(1, 256 / Math.max(image.w, image.h))
@@ -62,13 +79,14 @@ const encode = (image) => {
     Math.max(1, Math.round(image.h * scale)))).toString('base64')
 }
 const example = { assetId: 'drawing', layerId: 'ink', effect: { type: 'shade', color: '#67495a', light: 'top-left', depth: 2 } }
-register('pixel_effect.preview', 'Preview the selected raster layer before and after a 1 px contour, offset shadow or directional interior pixel shade. Never writes.', input, example,
+register('pixel_effect.preview', 'Preview the selected raster layer before and after a manual 1 px contour, an opt-in 1–4 px project contour, offset shadow or directional interior pixel shade. Never writes.', input, example,
   (c, o) => {
-    const { before, after } = compute(c, o)
-    return { before: encode(before), after: encode(after), mimeType: 'image/png', changed: !before.data.equals(after.data) }
+    const { before, after, contour } = compute(c, o)
+    return { before: encode(before), after: encode(after), mimeType: 'image/png', changed: !before.data.equals(after.data), ...(contour ? { contour } : {}) }
   }, 'read')
 register('pixel_effect.apply', 'Copy a static editable asset and apply the requested pixel effect to its selected raster layer only.',
   { ...input, name: label.optional() }, example, (c, o) => {
+    if (o.effect.source === 'project') check(o.expectedVersion !== undefined, 'Preview the project contour before saving a copy')
     const { a, layer, before, after } = compute(c, o)
     check(!before.data.equals(after.data), 'The effect does not change any pixels')
     const name = o.name ?? (a.name.slice(0, 82) + ' (pixel effect)')

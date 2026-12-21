@@ -1583,6 +1583,9 @@ export async function panelAction(key, v, el) {
             num('worldScale', 'World scale', st.worldScale),
             num('tileSize', 'Tile size', st.tileSize),
           ) +
+          split(num('outline', 'Outline width', st.outline, 0, 64),
+            field('outlineColor', 'Outline color', st.outlineColor, 'color')) +
+          info('Project contour uses 1–4 px; other widths remain profile settings only.') +
           area('palette', 'Palette · hex codes', st.palette.join(' '), 4) +
           tick('locked', 'Constrain generated colors and brush ink', st.locked) +
           info(
