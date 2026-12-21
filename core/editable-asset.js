@@ -8,7 +8,8 @@ import { protectedRegionsSchema } from './protected-regions.js'
 
 const format='spriteforge-editable-asset', version=1
 const maxLayers=24, maxSide=256, maxBlobs=maxLayers*2+8+1, maxRaw=maxSide*maxSide*4*maxBlobs
-const hash=z.string().regex(/^[a-f0-9]{64}$/)
+export const editableArchiveHash=z.string().regex(/^[a-f0-9]{64}$/)
+const hash=editableArchiveHash
 const supportedLayer=z.strictObject({
   id,name:label,pixels:hash,mask:hash.optional(),x:coord,y:coord,visible:z.boolean(),locked:z.boolean(),
   opacity:unit,blend:z.enum(['normal','multiply','screen','add']),
@@ -29,12 +30,13 @@ const manifestSchema=z.strictObject({
   blobs:z.array(hash).min(1).max(maxBlobs),compositeSha256:hash,
 })
 const entriesAllowed=new Map([['asset.json',metadataLimit],['pixels.rgba',maxRaw]])
+export const editableAssetRawLimit=maxRaw
 const noKeys=(obj,allowed)=>Object.keys(obj).every(key=>allowed.includes(key))
 const assetExample={assetId:'cottage'}
 const zipExample={data:'<base64 ZIP from editable_asset.export>'}
 const restoredFrame=(meta)=>({...meta.frame,overrides:{}})
 
-function summary(meta){
+export function summarizeEditableAsset(meta){
   const {format,version,name,width,height,pivot,anchor,origin,compositeSha256}=meta
   return {format,version,name,width,height,pivot,anchor,origin,compositeSha256,layerCount:meta.layers.length,
     protectedRegionCount:meta.protectedRegions?.length??0,hasSelection:!!meta.selection}
@@ -66,7 +68,7 @@ function compose(meta,lookup){
   check(digest(image.data)===meta.compositeSha256,'Archive composite does not match the exact RGBA pixels')
   return image
 }
-function packAsset(a,store){
+export function serializeEditableAsset(a,store){
   const f=a.frames[0]
   check(a.frames.length===1&&a.width<=maxSide&&a.height<=maxSide&&a.layers.length<=maxLayers&&
     !a.clips?.length&&!a.rigs?.length&&!a.skeleton&&!a.poseLibrary?.length&&!a.gameSockets?.length&&!a.styleFamily&&
@@ -87,19 +89,14 @@ function packAsset(a,store){
   const pixels=new Map(validated.blobs.map(key=>[key,store.pixels(a,key).data]))
   for(const [key,bytes] of pixels)check(digest(bytes)===key,'Source pixel data does not match its hash')
   compose(validated,pixels)
-  const bytes=zip({'asset.json':Buffer.from(JSON.stringify(validated)),'pixels.rgba':Buffer.concat([...pixels.values()])},
-    {mtime:new Date(2000,0,1)})
-  check(bytes.length<=zipLimit,'Editable ZIP exceeds 18 MB')
-  return {meta:validated,bytes}
+  return {meta:validated,manifest:Buffer.from(JSON.stringify(validated)),rawPixels:Buffer.concat([...pixels.values()])}
 }
-function readAsset(data){
-  const bytes=decodeReusableZip(data)
-  const files=readPackage(bytes,()=>entriesAllowed,maxRaw+metadataLimit)
+export function validateEditableAssetFiles(manifest,packed){
   let raw
-  try{raw=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(files['asset.json']))}
+  try{raw=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(manifest))}
   catch{check(false,'Invalid editable asset JSON')}
   const meta=validateManifest(raw), pixels=new Map()
-  const stride=meta.width*meta.height*4, packed=files['pixels.rgba']
+  const stride=meta.width*meta.height*4
   check(packed.length===stride*meta.blobs.length,'Pixel blob length does not match the editable canvas')
   for(const [i,key] of meta.blobs.entries()){
     const blob=packed.subarray(i*stride,(i+1)*stride)
@@ -107,38 +104,50 @@ function readAsset(data){
     pixels.set(key,blob)
   }
   const image=compose(meta,pixels)
-  return {meta,pixels,image,fingerprint:digest(bytes)}
+  return {meta,pixels,image}
+}
+
+function readAsset(data){
+  const bytes=decodeReusableZip(data)
+  const files=readPackage(bytes,()=>entriesAllowed,maxRaw+metadataLimit)
+  return {...validateEditableAssetFiles(files['asset.json'],files['pixels.rgba']),fingerprint:digest(bytes)}
+}
+
+export function restoreEditableAsset(p,store,{meta,pixels,image}){
+  const raster=key=>({w:meta.width,h:meta.height,data:pixels.get(key)})
+  for(const key of pixels.keys())check(store.put(raster(key))===key,'Restored pixel hash mismatch')
+  const a=store.add(p,meta.name,'Imports',[{name:meta.layers[0].name,image:raster(meta.layers[0].pixels)}],{
+    description:meta.description,tags:meta.tags,license:meta.license,source:'Import',provenance:meta.origin.provenance,
+    editableAssetOrigin:meta.origin,pivot:meta.pivot,anchor:meta.anchor,layers:meta.layers,frames:[restoredFrame(meta)],
+    ...(meta.selection?{selection:meta.selection}:{}),
+    ...(meta.protectedRegions?.length?{protectedRegions:meta.protectedRegions}:{}),
+    ...(meta.collision?{collision:meta.collision}:{}),...(meta.nineSlice?{nineSlice:meta.nineSlice}:{}),
+  })
+  check(store.render(a).data.equals(image.data),'Restored native composite does not match the archive')
+  return a
 }
 
 register('editable_asset.export',
   'Export one static native raster sprite as an editable .sfasset.zip with layers, masks, pivot, provenance and protection; not a whole project or a flattened reusable pack.',
   asset,assetExample,({p,store},o)=>{
-    const {meta,bytes}=packAsset(findAsset(p,o.assetId),store)
+    const {meta,manifest,rawPixels}=serializeEditableAsset(findAsset(p,o.assetId),store)
+    const bytes=zip({'asset.json':manifest,'pixels.rgba':rawPixels},{mtime:new Date(2000,0,1)})
+    check(bytes.length<=zipLimit,'Editable ZIP exceeds 18 MB')
     const name=meta.name.replace(/[^\p{L}\p{N}_-]+/gu,'-').replace(/^-+|-+$/g,'')||'sprite'
     return {assetId:o.assetId,mimeType:'application/zip',data:bytes.toString('base64'),
-      fileName:name+'.sfasset.zip',archiveSha256:digest(bytes),metadata:summary(meta)}
+      fileName:name+'.sfasset.zip',archiveSha256:digest(bytes),metadata:summarizeEditableAsset(meta)}
   },'read')
 register('editable_asset.preview',
   'Validate a static editable asset ZIP and return the exact native PNG composite, metadata and archive fingerprint. No project changes.',
   {data:reusableData},zipExample,(_,o)=>{
     const {meta,image,fingerprint}=readAsset(o.data)
-    return {mimeType:'image/png',data:png(image).toString('base64'),metadata:summary(meta),fingerprint}
+    return {mimeType:'image/png',data:png(image).toString('base64'),metadata:summarizeEditableAsset(meta),fingerprint}
   },'read')
 register('editable_asset.restore',
   'Restore a reviewed editable sprite as a new draft, never overwriting assets or changing the project palette. Requires preview fingerprint and current project version; one Undo.',
   {data:reusableData,fingerprint:hash},zipExample,({p,store},o)=>{
     check(o.expectedVersion!==undefined,'Preview this editable asset archive before restoring')
-    const {meta,pixels,image,fingerprint}=readAsset(o.data)
-    check(fingerprint===o.fingerprint,'The editable asset archive changed; preview again','CONFLICT')
-    const raster=key=>({w:meta.width,h:meta.height,data:pixels.get(key)})
-    for(const key of pixels.keys())check(store.put(raster(key))===key,'Restored pixel hash mismatch')
-    const a=store.add(p,meta.name,'Imports',[{name:meta.layers[0].name,image:raster(meta.layers[0].pixels)}],{
-      description:meta.description,tags:meta.tags,license:meta.license,source:'Import',provenance:meta.origin.provenance,
-      editableAssetOrigin:meta.origin,pivot:meta.pivot,anchor:meta.anchor,layers:meta.layers,frames:[restoredFrame(meta)],
-      ...(meta.selection?{selection:meta.selection}:{}),
-      ...(meta.protectedRegions?.length?{protectedRegions:meta.protectedRegions}:{}),
-      ...(meta.collision?{collision:meta.collision}:{}),...(meta.nineSlice?{nineSlice:meta.nineSlice}:{}),
-    })
-    check(store.render(a).data.equals(image.data),'Restored native composite does not match the archive')
-    return {...result(a),metadata:summary(meta)}
+    const verified=readAsset(o.data)
+    check(verified.fingerprint===o.fingerprint,'The editable asset archive changed; preview again','CONFLICT')
+    return {...result(restoreEditableAsset(p,store,verified)),metadata:summarizeEditableAsset(verified.meta)}
   })

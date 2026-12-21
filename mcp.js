@@ -102,9 +102,9 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
     content.push({ type: 'image', mimeType: 'image/png', data: out.data })
     delete out.data
   }
-  if (r.tool === 'editable_asset.export' && out?.mimeType === 'application/zip' && typeof out.data === 'string') {
+  if (['editable_asset.export','editable_kit.export'].includes(r.tool) && out?.mimeType === 'application/zip' && typeof out.data === 'string') {
     content.push({type:'resource',resource:{
-      uri:'urn:spriteforge:editable-asset:'+out.archiveSha256,
+      uri:'urn:spriteforge:'+r.tool.split('.')[0].replace('_','-')+':'+out.archiveSha256,
       mimeType:out.mimeType,blob:out.data,
     }})
     delete out.data
