@@ -80,7 +80,24 @@ try{
   await call('reference_part.select',{...limited,fingerprint:scope.result.fingerprint,expectedVersion:scope.version})
   assert.equal((await call('render.preview',{assetId,selection:true})).result.data,scope.result.mask)
   assert.equal((await call('render.preview',{assetId})).result.data,original)
-  console.log('Exact SDK/CLI/REST/lean MCP overlay and metadata; protected abstention; bounded selection; one Undo; source PNG unchanged.')
+  const guidance={...args,exclude:[12,9],boundary:[[8,6],[8,15]]}
+  const guided=await call(tool,guidance)
+  assert.equal(guided.result.status,'candidate',guided.result.reason)
+  assert.equal(guided.result.candidate.pixels,32)
+  const guidedCli=JSON.parse(execFileSync(process.execPath,['cli.js',tool,JSON.stringify({projectId,...guidance})],{env,encoding:'utf8'}))
+  const guidedRest=await (await fetch(server.url+'/api/call',{method:'POST',headers:{'content-type':'application/json'},
+    body:JSON.stringify({tool,args:{projectId,...guidance}})})).json()
+  const guidedMcp=await client.callTool({name:'system.invoke',arguments:{projectId,tool,args:guidance}})
+  assert.ok(guidedCli.ok&&guidedRest.ok)
+  assert.deepEqual(guidedCli.result,guided.result)
+  assert.deepEqual(guidedRest.result,guided.result)
+  assert.equal(guidedMcp.isError??false,false)
+  assert.deepEqual(guidedMcp.content.filter(x=>x.type==='image').map(x=>x.data),[guided.result.data,guided.result.mask])
+  assert.equal(guidedMcp.structuredContent.result.fingerprint,guided.result.fingerprint)
+  const disabled=await call(tool,{...guidance,boundary:[[8,7],[8,12]]})
+  assert.equal(disabled.result.reason,'excluded-reachable')
+  assert.equal(disabled.version,guided.version)
+  console.log('Exact SDK/CLI/REST/lean MCP overlay and metadata, with or without a separator; incomplete guide refused, source PNG unchanged.')
 }finally{
   await client.close();sdk.close();await server.stop();await rm(dir,{force:true,recursive:true})
 }
