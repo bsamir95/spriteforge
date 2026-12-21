@@ -5,7 +5,7 @@ import { findAsset, findLayer } from './store.js'
 import { materialRasterTarget } from './material-samples.js'
 import { protectedRasterMask } from './protected-regions.js'
 
-const shape={...asset,layerId:id,axis:z.enum(['x','y']),seam:int(0,255),amount:int(1,8)}
+const shape={...asset,layerId:id,axis:z.enum(['x','y']),seam:int(0,255),amount:int(1,8),anchor:z.enum(['start','center']).default('start')}
 const example={assetId:'cabinet',layerId:'drawer',axis:'x',seam:13,amount:3}
 const encode=image=>png(image).toString('base64')
 
@@ -22,39 +22,56 @@ function plan({p,store},o) {
   const delta=o.axis==='x'?1:w
   const limit=o.axis==='x'?w:h
   const selected=at=>selection.data[at+3]>=128&&raw.data[at+3]>0
+  const occupied=new Uint8Array(limit)
   let min=limit,max=-1,addedPixels=0,movedPixels=0
   for(let i=0;i<w*h;i++){
     const at=i*4
     if(!selected(at))continue
     const v=along(i)
-    min=Math.min(v,min);max=Math.max(v,max)
+    min=Math.min(v,min);max=Math.max(v,max);occupied[v]=1
     owned.data.writeUInt32BE(0xffffffff,at)
-    if(v>o.seam){
+  }
+  check(max>=0,'No component pixels are selected on this layer')
+  const centered=o.anchor==='center', mirrored=min+max-o.seam
+  if(centered){
+    check(o.seam>=min&&o.seam<mirrored&&mirrored<=max&&occupied[o.seam]&&occupied[mirrored],
+      'Place the first seam on the leading half so both mirrored seams cross the selected component')
+    check(occupied.subarray(o.seam,mirrored+1).every(Boolean),
+      'The centered reshape seams cannot span an empty band')
+  }else check(o.seam>=min&&o.seam<max&&occupied[o.seam],
+    'Place the seam on an occupied column or row before the trailing edge of the selected component')
+  const movement=v=>centered?(v<o.seam?-1:v>mirrored?1:0):(v>o.seam?1:0)
+  const cutSide=v=>centered?(v===o.seam?-1:v===mirrored?1:0):(v===o.seam?1:0)
+  const write=(i,v,shift)=>{
+    check(v+shift>=0&&v+shift<limit,'The reshaped component would leave the canvas')
+    writes.push([i,i+shift*delta])
+  }
+  for(let i=0;i<w*h;i++){
+    const at=i*4
+    if(!selected(at))continue
+    const v=along(i), side=movement(v)
+    if(side){
       check(!protectedMask?.data[at+3],'The reshape would move a protected pixel')
       check(!others.data[at+3],'The reshape would move pixels overlapping another layer')
-      check(v+o.amount<limit,'The reshaped component would leave the canvas')
-      writes.push([i,i+o.amount*delta])
+      write(i,v,side*o.amount)
       clears.push(at)
       movedPixels++
     }else{
       finalMask.data.writeUInt32BE(0xffffffff,at)
-      if(v===o.seam){
+      const cut=cutSide(v)
+      if(cut){
         check(!others.data[at+3],'The reshape seam overlaps another layer')
         for(let n=1;n<=o.amount;n++){
-          check(v+n<limit,'The reshaped component would leave the canvas')
-          writes.push([i,i+n*delta]);addedPixels++
+          write(i,v,cut*n);addedPixels++
         }
       }
     }
   }
-  check(max>=0,'No component pixels are selected on this layer')
-  check(o.seam>=min&&o.seam<max&&addedPixels>0&&movedPixels>0,
-    'Place the seam on an occupied column or row before the trailing edge of the selected component')
   for(const [,i] of writes){
     const at=i*4
     check(!protectedMask?.data[at+3],'The reshape would enter a protected area')
     check(!others.data[at+3],'The reshape would overlap another layer')
-    check(!raw.data[at+3]||(selected(at)&&along(i)>o.seam),
+    check(!raw.data[at+3]||(selected(at)&&movement(along(i))),
       'The reshape would overlap pixels outside the selected component')
   }
   const replacement={...raw,data:Buffer.from(raw.data)}
@@ -69,7 +86,8 @@ function plan({p,store},o) {
   for(let at=0;at<before.data.length;at+=4)
     if(before.data.readUInt32BE(at)!==after.data.readUInt32BE(at))changedPixels++
   check(changedPixels>0,'The component would not visibly change')
-  const metrics={addedPixels,movedPixels,changedPixels,beforeBounds:bounds(owned),afterBounds:bounds(finalMask)}
+  const metrics={addedPixels,movedPixels,changedPixels,beforeBounds:bounds(owned),afterBounds:bounds(finalMask),
+    ...(centered?{seams:[o.seam,mirrored]}:{})}
   const fingerprint=createHash('sha256')
     .update(JSON.stringify([a.id,layer.id,a.selection,a.protectedRegions,o.axis,o.seam,o.amount,metrics]))
     .update(raw.data).update(before.data).update(others.data).update(after.data)
@@ -77,7 +95,7 @@ function plan({p,store},o) {
   return {a,layer,before,after,replacement,finalMask,metrics,fingerprint}
 }
 register('component_reshape.preview',
-  'Preview a local pixel-perfect expansion of an explicitly selected component. Repeat the absolute zero-based seam column (x) or row (y), keeping its leading edge fixed and moving the trailing section. No edits or inference.',
+  'Preview a local pixel-perfect expansion of an explicitly selected component. Repeat the absolute zero-based seam column (x) or row (y), keeping the leading edge fixed by default. With anchor=center, the seam is mirrored around the selected bounds, the middle remains fixed, and amount applies per side. No edits or inference.',
   shape,example,(c,o)=>{
     const {before,after,metrics,fingerprint}=plan(c,o)
     return {mimeType:'image/png',before:encode(before),after:encode(after),metrics,fingerprint}
