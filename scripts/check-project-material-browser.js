@@ -80,6 +80,7 @@ try{
       assert.ok(warned.result.mergedEdges.count>0)
       const warning=panel.getByRole('status').filter({hasText:'Some color boundaries disappear.'})
       await warning.waitFor()
+      assert.ok(await panel.evaluate(n=>n.scrollWidth<=n.clientWidth+1),'material warning fits without horizontal scroll')
       if(dir){await warning.scrollIntoViewIfNeeded();await panel.screenshot({path:dir+'/tone-boundary-'+width+'.png'})}
       assert.match(await warning.innerText(),/Review the before and after/)
       assert.ok(await b(panel,'Save tones as editable copy').isEnabled(),'warning is nonblocking')

@@ -9,7 +9,7 @@ export function openMaterialRamp({asset,layer,style,api,change,sameProject,t=tra
   modal.setAttribute('aria-label',t('Material tones'))
   modal.style.cssText='width:min(630px,94vw);max-height:86vh;overflow:auto;padding:16px'
   actions.className='row';actions.style.cssText='gap:8px;flex-wrap:wrap;margin-top:12px'
-  slots.style.cssText='display:grid;grid-template-columns: minmax(72px,1fr) repeat(2,minmax(96px,1fr));gap:8px;align-items:center'
+  slots.style.cssText='display:grid;grid-template-columns: minmax(64px,1fr) repeat(2,minmax(0,1fr));gap:8px;align-items:center'
   pictures.style.cssText='display:flex;gap:16px;flex-wrap:wrap;margin-top:10px'
   status.setAttribute('role','status')
   const edgeWarning=el('p')
@@ -29,6 +29,7 @@ export function openMaterialRamp({asset,layer,style,api,change,sameProject,t=tra
       n=input(key,target?['#442624','#7c5037','#c19462'][index]:'')
       Object.assign(n,{placeholder:'#rrggbb',maxLength:7,pattern:'#[a-fA-F0-9]{6}',required:true})
     }
+    n.style.cssText='min-width:0;width:100%;max-width:100%;box-sizing:border-box'
     return n
   }
   const name=input('Tone recipe name',t('Wood tones'));name.maxLength=64;name.required=true
@@ -61,6 +62,7 @@ export function openMaterialRamp({asset,layer,style,api,change,sameProject,t=tra
     const src=colorInput(['Current shadow color','Current midtone color','Current highlight color','Current low midtone color'][i],i,false)
     const dst=i<3?colorInput(['New shadow color','New midtone color','New highlight color'][i],i,true):null
     const target=el('div'), resolved=el('span')
+    target.style.minWidth='0'
     resolved.style.cssText='font-family:monospace;overflow-wrap:anywhere'
     if(dst){targets.push(dst);target.append(dst)}
     previews.push(resolved);sources.push(src);target.append(resolved)
