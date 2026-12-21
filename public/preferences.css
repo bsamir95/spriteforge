@@ -132,7 +132,7 @@ dialog.guidance {
 .guide-steps p { color:var(--muted); font-size:13px; }
 .guide-step-actions,.guide-secondary,.guide-secondary-links { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
 .guide-step-actions { margin-top:6px; }
-.guide-step-actions button,.guide-secondary button { min-height:33px; white-space:normal; text-align:start; }
+.guide-step-actions button,.guide-secondary button,.guide-direct button { min-height:33px; white-space:normal; text-align:start; }
 .guide-secondary { justify-content:space-between; }
 @media (max-width:560px){
   .quick-start .guide-content { gap:12px; }
@@ -140,7 +140,7 @@ dialog.guidance {
   .guide-paths button { min-height:44px; padding:6px 8px; }
   .guide-paths small { margin:0; }
   .guide-hero { padding:12px; }
-  .guide-step-actions button,.guide-secondary button { min-height:44px; }
+  .guide-step-actions button,.guide-secondary button,.guide-direct button { min-height:44px; }
 }
 :lang(az) .nav button,
 :lang(ru) .nav button {

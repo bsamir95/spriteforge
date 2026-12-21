@@ -220,7 +220,7 @@ export function openStartHere() {
 
 let selectedGuidePath='draw'
 const guidePaths=[
-  ['draw','pen-tool','Draw an object','Blank canvas to five linked looks'],
+  ['draw','pen-tool','Draw a vector prop','Blank canvas to five linked looks'],
   ['map','map','Build a playable map','Tiles, props and an engine export'],
   ['character','clapperboard','Make a playable character','From poses to a game-ready sheet'],
 ]
@@ -242,11 +242,11 @@ function guideSteps(path) {
       ['sceneEditor','Open Scene Editor']],
   ]
   if(path==='map') return [
-    ['Start with terrain','Choose a preset or bring your own tiles. Paint a small 32 px map and save it as an editable tileset.',
+    ['Start with terrain','Use 32×32 px tiles. For two of your own textures, choose “Start with your own PNGs” in Tileset Creator. Paint and save the map.',
       ['tilesetCreator','Open Tileset Creator']],
     ['Add props and a player start', stageMap || stage
       ? 'Open the saved map, place scenery and mark blocked cells. Use a test avatar or choose a character with Idle and Walk clips.'
-      : 'Save a 32 px map in Tileset Creator, then select that map in the Asset Library to continue.',
+      : 'Save a map with 32×32 px tiles in Tileset Creator, then select it in the Asset Library.',
       ...(stageMap || stage ? [target(stage ? 'sceneEditorSaved:'+a.id : 'sceneEditor','Open Scene Editor')] : [])],
     ['Play your scene', stage
       ? 'Reopen this saved scene in Scene Editor, then download the Godot or Phaser ZIP.'
@@ -275,6 +275,10 @@ export function openGuide() {
         <h3>${label('What do you want to make?')}</h3>
         <p>${label('Pick one goal. Follow three steps and open the right tool when you need it.')}</p>
       </header>
+      <div class="guide-secondary-links guide-direct">
+        <button type="button" class="outline" data-guide-open="create">${label('Draw pixel art')}</button>
+        <button type="button" class="outline" data-guide-open="referenceStudio">${label('Reference Studio')}</button>
+      </div>
       <nav class="guide-paths" aria-label="${label('Choose a starting workflow')}">
         ${guidePaths.map(([id,icon,name,hint])=>`<button type="button" data-guide-path="${id}" aria-pressed="${id===selectedGuidePath}">
           <span class="guide-icon" aria-hidden="true">${I(icon)}</span><span><strong>${label(name)}</strong><small>${label(hint)}</small></span>
