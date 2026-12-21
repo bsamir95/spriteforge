@@ -26,6 +26,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: Verify tileset transport parity
+        if: runner.os == 'Linux'
+        env:
+          SPRITEFORGE_TILESET_ROUTE_CHECK: '1'
+        run: node --test tests/tileset-pilot.test.js
       - name: Install Chromium for the Windows scene runtime proof
         if: runner.os == 'Windows'
         run: npx playwright install chromium
@@ -53,6 +58,12 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
+      - name: Verify Reference Studio import, protected edits, and export
+        env:
+          SPRITEFORGE_FLOW_SCREENSHOTS: output/playwright
+        run: node scripts/check-reference-studio-flow.js
+      - name: Verify project style integration across programmatic entry points
+        run: node scripts/check-style-profile-acceptance.js
       - run: node scripts/check-scene-save-browser.js
       - run: node scripts/check-tileset-sync-browser.js output/playwright/tileset-sync
       - run: node scripts/check-editor-drawing-browser.js output/playwright/editor-drawing
