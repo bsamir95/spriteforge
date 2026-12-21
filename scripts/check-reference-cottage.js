@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { bitmap, blit, bounds, decode, get, hex, png, region, resize } from '../core/raster.js'
+import { bitmap, blit, bounds, decode, get, hex, png, region, resize, set } from '../core/raster.js'
 import { studio } from '../sdk.js'
 import { testServer } from './test-server.js'
 import { chromium } from 'playwright'
@@ -135,11 +135,23 @@ try {
   save('03-native-revision.png',native)
   const {assetId:mapId}=await result('tileset.save',{name:'Fixed cottage grass and soil',system:'blob47',
     materialPair:'grass-soil',surface:'natural',seed:51,grid:['00000000','00000000','00000100','00000100','11111111','11111111','00000000']})
+  // A separate non-solid matte. These coordinates are fixture-specific; keep the
+  // same shadow under the aligned source, baseline and final without altering any sprite.
+  const shadow=bitmap(128,128)
+  for(let x=78;x<=143;x++){
+    const lower=x<=89 ? 141+Math.floor((x-78)*.42) : 145-Math.floor((x-89)*.58)
+    const depth=Math.min(x>112?10:7,1+Math.floor((x-78)*.7),1+Math.floor((143-x)*.9))
+    for(let j=0;j<depth;j++) set(shadow,x-24,lower+18-36-j,[42,36,33,j===0?38:j===1?62:94])
+  }
+  const shadowData=png(shadow).toString('base64')
+  const {assetId:shadowId}=await result('image.import',{name:'Shared contact shadow | non-solid prop',png:shadowData})
+  assert.equal(await render(shadowId),shadowData)
+  save('00-contact-shadow.png',shadowData)
   const sceneIds=[]
   const boards=[]
   for(const [i,assetId] of [origin,mid,final].entries()){
     const {assetId:id}=await result('scene.stage.save',{
-      name:'Cottage contact frame '+i,scene:{mapId,spawn:[1,6],blocked:[],props:[{assetId,x:128,y:165}]}
+      name:'Cottage contact frame '+i,scene:{mapId,spawn:[1,6],blocked:[],props:[{assetId:shadowId,x:128,y:164},{assetId,x:128,y:165}]}
     })
     sceneIds.push(id)
     const image=(await result('scene.stage.preview',{assetId:id})).data
