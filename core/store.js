@@ -55,6 +55,11 @@ export function describe(a) {
     layers: a.layers.map(({ pixels, mask, ...l }) => ({ ...l, hasMask: !!mask })),
   }
 }
+export function applyLayerMask(image, mask) {
+  for (let i = 3; i < image.data.length; i += 4)
+    image.data[i] = Math.round((image.data[i] * mask.data[i]) / 255)
+  return image
+}
 const renderCacheEntryLimit = 192
 const copyBitmap = ({ w, h, data }) => ({ w, h, data: Buffer.from(data) })
 
@@ -215,10 +220,7 @@ export class Store {
   }
   layerPixels(a, l, over, replacement) {
     const b = replacement ? copyBitmap(replacement) : this.pixels(a, over.pixels || l.pixels)
-    if (l.mask) {
-      const mask = this.pixels(a, l.mask)
-      for (let i = 3; i < b.data.length; i += 4) b.data[i] = Math.round((b.data[i] * mask.data[i]) / 255)
-    }
+    if (l.mask) applyLayerMask(b, this.pixels(a, l.mask))
     return b
   }
   placedLayer(a, { layer, over, x, y, rig, bone, degrees, mesh }, replacement) {
