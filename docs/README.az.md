@@ -1,6 +1,6 @@
 # Spriteforge
 
-[English](../README.md)
+[English](../README.md) · [0.5.0 yenilikləri](RELEASE-0.5.0.md) · [Hazır imkanlar və limitlər](ROADMAP.md)
 
 Spriteforge lokal 2D resurs studiyasıdır. Brauzerdə resurs yaradın, qatları redaktə edin, animasiya hazırlayın və oyun üçün ixrac edin. Eyni mühərrik CLI, JavaScript SDK, REST və MCP ilə işləyir.
 
@@ -39,6 +39,16 @@ Mənbə kodundan başladıqda layihələr `data/studio.sqlite` faylında saxlan�
 **Qat əməliyyatları → Vektor forma çək** seç. Küncləri kliklə, formanı bağla və qatı saxla. **Bu rəsmdən üslubları bağla** ilə orijinalı qoruyaraq beş görünüş yarat. PNG avtomatik başqa üsluba çevrilmir.
 
 ![Bir liman zəngi və onu paylaşan beş vektor üslubu](images/native/quay-bell-styles.png)
+
+## Reference Studio
+
+![48×48 fənərdə yalnız metal tonları dəyişdirilib; alt sırada oyundakı 1× ölçü](images/native/reference-studio-lantern.png)
+
+**Resurs kitabxanası → Reference Studio** bölməsində PNG/JPEG-i aç, ölçünü və layihənin palitrasını seç. İstədiyin hissəni kətanda əl ilə seç, lazım gələrsə rəngə görə daralt və **Material tonları** ilə üç tonu dəyiş. Nəticəni önizlə, redaktə olunan surəti saxla və PNG + JSON ixrac et. Orijinal yerində qalır.
+
+Avtomatik hissə təklifi sınaq mərhələsindədir. Fənərdə metalın konturu taxta və şüşə ilə eyni rəngi paylaşdığı üçün avtomatik seçim nəticə vermədi. Əl ilə seçim və rəng filtri palitra hazırlığından sonra **189 metal pikselini** dəyişdi, taxta ilə şüşənin **805 pikseli** isə olduğu kimi qaldı.
+
+Bu branch **0.5.0 inkişaf versiyasıdır**; son yayımlanmış mənbə versiyası **0.4.0** olaraq qalır. Son sınaqda **287 test keçdi**, 1 opsional test buraxıldı. Müstəqil ilk istifadəçi sınağı aparılmayıb.
 
 ## Personaj və animasiya studiyası
 
