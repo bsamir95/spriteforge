@@ -369,9 +369,10 @@ edit(
 )
 edit(
   'selection.create_mask',
-  'Select a rectangle, ellipse, alpha silhouette, connected region, or invert or clear the selection.',
+  'Select a rectangle, ellipse, alpha silhouette, connected region, or invert or clear the selection. A rectangle or ellipse can also add to or subtract from an existing mask.',
   {
     mode: z.enum(['rectangle', 'ellipse', 'alpha', 'wand', 'invert', 'clear']),
+    combine: z.enum(['replace', 'add', 'subtract']).default('replace'),
     x: coord.default(0),
     y: coord.default(0),
     width: size.default(8),
@@ -379,21 +380,26 @@ edit(
   },
   { mode: 'rectangle' },
   ({ store }, o, a) => {
+    const geometric = o.mode === 'rectangle' || o.mode === 'ellipse'
+    if (o.combine !== 'replace') {
+      check(geometric, 'Only a rectangle or ellipse can be added to or subtracted from a selection')
+      check(a.selection, 'Create a selection first')
+    }
     if (o.mode === 'clear') {
       delete a.selection
       return
     }
-    let b = bitmap(a.width, a.height),
-      old = a.selection && store.pixels(a, a.selection),
-      src = store.render(a)
+    let b = bitmap(a.width, a.height)
+    const old = a.selection && (o.combine !== 'replace' || o.mode === 'invert') ? store.pixels(a, a.selection) : null
+    const src = o.mode === 'alpha' || o.mode === 'wand' ? store.render(a) : null
     if (o.mode === 'wand') {
       check(inside(src, o.x, o.y), 'Outside image')
       flood(src, o.x, o.y, (x, y) => set(b, x, y, [255, 255, 255, 255]))
-    } else
+    } else {
       b = map(b, (_, x, y) => {
-        let u = (x - o.x + 0.5) / o.width,
+        const u = (x - o.x + 0.5) / o.width,
           v = (y - o.y + 0.5) / o.height
-        let hit =
+        const hit =
           o.mode === 'alpha'
             ? get(src, x, y)[3]
             : o.mode === 'invert'
@@ -401,8 +407,10 @@ edit(
               : o.mode === 'ellipse'
                 ? Math.hypot(u - 0.5, v - 0.5) <= 0.5
                 : u >= 0 && v >= 0 && u < 1 && v < 1
-        if (hit) return [255, 255, 255, 255]
+        if (hit) return o.combine === 'subtract' ? null : [255, 255, 255, 255]
+        if (o.combine !== 'replace') return get(old, x, y)
       })
+    }
     a.selection = store.put(b)
   },
 )
