@@ -1452,10 +1452,13 @@ body.focus {
   .nav button span,
   #options .control > span,
   #options .toolname span,
-  #insTabs button svg,
-  #insTabs button:last-child,
+  #insTabs button:not([data-do='layerMenu']) svg,
   .optional {
     display: none;
+  }
+  #insTabs button[data-do='layerMenu'] {
+    min-width: 40px;
+    min-height: 40px;
   }
   .nav button {
     padding: 0 11px;
