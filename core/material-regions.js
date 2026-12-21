@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { asset, id, register, update, z } from './registry.js'
+import { asset, id, register, rgb, update, z } from './registry.js'
 import { bitmap, blit, check, decode, hex, png, resize, set } from './raster.js'
 import { editable } from './store.js'
 import { nativeLayerMaterial } from './native-material.js'
@@ -192,3 +192,78 @@ register('material_regions.review_labels',
       data:renderOverlay(composite,top.filter(r=>colors.has(r.id)),undefined,colors),regions,omittedPixels,
       fingerprint,assigned:labeled.length}
   },'read')
+
+
+const expandShape={...asset,layerId:id,swatches:z.array(rgb).min(1).max(16),
+  maxAddedPixels:z.int().min(1).max(4096).default(512)}
+const expandExample={assetId:'drawing',layerId:'ink',swatches:['#371712','#4f2c1c'],maxAddedPixels:128}
+function reviewedExpansion({p,store},o) {
+  const {a,layer}=materialRasterTarget(p,o)
+  check(layer.opacity===1&&layer.blend==='normal','Expansion needs a fully opaque normal-blend layer')
+  check(a.selection,'Select a starting area first')
+  const raw=store.pixels(a,layer.pixels), {w,h}=raw
+  const previous=store.pixels(a,a.selection), composite=store.render(a)
+  const without=store.render(a,0,undefined,new Map([[layer.id,bitmap(w,h)]]))
+  const swatches=[...new Set(o.swatches.map(s=>s.toLowerCase()))].sort()
+  const approved=new Set(swatches.map(s=>Number.parseInt(s.slice(1)+'ff',16)))
+  const allowed=at=>approved.has(raw.data.readUInt32BE(at)) &&
+    composite.data.readUInt32BE(at)===raw.data.readUInt32BE(at) &&
+    without.data.readUInt32BE(at)!==raw.data.readUInt32BE(at)
+  const seen=new Uint8Array(w*h), queue=[], added=[]
+  let selectedBefore=0
+  for(let i=0;i<w*h;i++){
+    const at=i*4
+    if(!previous.data[at+3])continue
+    selectedBefore++
+    // A selected but unapproved color cannot bridge separate components.
+    if(allowed(at)){seen[i]=1;queue.push(i)}
+  }
+  const seedPixels=queue.length
+  const visit=i=>{
+    if(seen[i])return
+    seen[i]=1
+    if(!allowed(i*4))return
+    queue.push(i)
+    if(!previous.data[i*4+3])added.push(i)
+  }
+  for(let j=0;j<queue.length&&added.length<=o.maxAddedPixels;j++){
+    const i=queue[j],x=i%w
+    if(x>0)visit(i-1)
+    if(added.length<=o.maxAddedPixels&&x+1<w)visit(i+1)
+    if(added.length<=o.maxAddedPixels&&i>=w)visit(i-w)
+    if(added.length<=o.maxAddedPixels&&i+w<w*h)visit(i+w)
+  }
+  const exceedsLimit=added.length>o.maxAddedPixels
+  const metrics={selectedBefore,seedPixels,addedPixels:exceedsLimit?0:added.length,
+    selectedAfter:selectedBefore+(exceedsLimit?0:added.length),exceedsLimit,maxAddedPixels:o.maxAddedPixels}
+  const fingerprint=createHash('sha256')
+    .update(JSON.stringify([a.id,layer.id,w,h,swatches,o.maxAddedPixels,metrics]))
+    .update(previous.data).update(raw.data).update(composite.data).update(without.data).digest('hex')
+  return {a,previous,composite,added:exceedsLimit?[]:added,metrics,fingerprint}
+}
+register('material_regions.expand_preview',
+  'Read-only preview of expanding an existing selection through visible, orthogonally connected pixels of exact reviewed swatches. Teal is current; gold is added. No automatic material recognition. Exceeding the limit yields no partial expansion.',
+  expandShape,expandExample,(c,o)=>{
+    const {previous,composite,added,metrics,fingerprint}=reviewedExpansion(c,o)
+    const visual={...composite,data:Buffer.from(composite.data)}
+    const shade=(p,ink)=>{
+      for(let k=0;k<3;k++)visual.data[p+k]=Math.round(visual.data[p+k]*.34+ink[k]*.66)
+    }
+    for(let i=0;i<previous.data.length;i+=4)if(previous.data[i+3]&&composite.data[i+3])shade(i,[72,224,203])
+    for(const i of added)shade(i*4,[255,192,68])
+    return {mimeType:'image/png',fileName:'reviewed-selection-expansion.png',data:png(visual).toString('base64'),...metrics,fingerprint}
+  },'read')
+register('material_regions.expand_select',
+  'Apply exactly the reviewed expansion to the selection only, with one Undo. Requires preview fingerprint and project version; does not paint or label any pixels.',
+  {...expandShape,fingerprint:stamp},expandExample,(c,o)=>{
+    check(o.expectedVersion!==undefined,'Preview the selection expansion before applying')
+    const {a,previous,added,metrics,fingerprint}=reviewedExpansion(c,o)
+    editable(a)
+    check(o.fingerprint===fingerprint,'The selection expansion changed; preview again','CONFLICT')
+    check(!metrics.exceedsLimit,'Too many pixels to add; refine the selection or reviewed colors')
+    check(added.length>0,'No matching pixels to add')
+    const mask={...previous,data:Buffer.from(previous.data)}
+    for(const i of added)mask.data.writeUInt32BE(0xffffffff,i*4)
+    a.selection=c.store.put(mask)
+    return {...update(a,[]),...metrics}
+  })

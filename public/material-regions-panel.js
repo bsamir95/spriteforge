@@ -205,8 +205,48 @@ export function openMaterialRegions({asset,layer,api,change,sameProject,assets=[
   resetVision()
   grouping.node.addEventListener('change',reset)
   prior.addEventListener('change',reset)
+  const expand=el('details'), expandStatus=el('p'), expanded=el('img'), swatches=el('input'), limit=el('input')
+  expandStatus.setAttribute('role','status')
+  swatches.type='text';swatches.placeholder='#371712, #4f2c1c';swatches.maxLength=160
+  swatches.autocapitalize='off';swatches.spellcheck=false
+  limit.type='number';limit.min=1;limit.max=4096;limit.step=1;limit.value=512
+  embed(expanded,'Selection expansion preview')
+  let reviewedExpansion
+  const clearExpansion=()=>{
+    reviewedExpansion=null;applyExpansion.disabled=true;hide(expanded,true);expanded.removeAttribute('src')
+    expandStatus.textContent=''
+  }
+  const previewExpansion=button('Preview expansion',()=>safe(async()=>{
+    clearExpansion()
+    const colors=swatches.value.trim().split(/[\s,]+/)
+    if(colors.length>16||!colors.every(c=>/^#[\da-f]{6}$/i.test(c)))
+      throw Error('Enter 1–16 reviewed colors as six-digit hex codes.')
+    if(!limit.reportValidity()||!Number.isInteger(limit.valueAsNumber))return
+    const args={assetId:asset.id,layerId:layer.id,swatches:colors,maxAddedPixels:limit.valueAsNumber}
+    const {result,version}=await api('material_regions.expand_preview',args)
+    if(!modal.open||!sameProject())return
+    expanded.src='data:image/png;base64,'+result.data
+    hide(expanded,false)
+    expandStatus.textContent=result.exceedsLimit?t('Over the limit. Nothing will be selected.'):
+      t('{before} selected; {added} to add.',{before:result.selectedBefore,added:result.addedPixels})
+    if(!result.exceedsLimit&&result.addedPixels){
+      reviewedExpansion={...args,fingerprint:result.fingerprint,expectedVersion:version}
+      applyExpansion.disabled=false
+    }
+  },expandStatus))
+  const applyExpansion=button('Apply selection expansion',()=>safe(async()=>{
+    if(!reviewedExpansion)return
+    try{await change('material_regions.expand_select',reviewedExpansion);modal.close()}
+    catch(error){clearExpansion();throw error}
+  },expandStatus))
+  applyExpansion.disabled=true
+  swatches.addEventListener('input',clearExpansion);limit.addEventListener('input',clearExpansion)
+  expand.append(el('summary',t('Expand reviewed selection')),
+    el('p',t('Use checked colors to add touching visible pixels. Teal is selected; gold is new. No artwork changes.')),
+    labelInput('Reviewed colors',swatches),labelInput('Maximum pixels to add',limit),
+    previewExpansion,applyExpansion,expandStatus,expanded)
   actions.append(scan,accept,button('Close',()=>modal.close()))
-  work.append(grouping.wrap,priorLabel,choices.wrap,...(asset.hasSelection?[combine.wrap]:[]),actions,picture,info,status,vision)
+  work.append(grouping.wrap,priorLabel,choices.wrap,...(asset.hasSelection?[combine.wrap]:[]),actions,picture,info,status,vision,...(asset.hasSelection?[expand]:[]))
   modal.append(el('h2',t('Suggest material areas')),
     el('p',t('Review the proposed pixels before selecting them. Names can come from layer labels or match reviewed examples. Check every suggestion. No artwork changes.')),work)
   modal.addEventListener('close',()=>modal.remove(),{once:true})

@@ -170,3 +170,44 @@ test('packet numbers stay inside each tile even on a one-pixel-wide reference', 
     if(red===245&&green===240&&blue===229)assert.ok(x%cell>=3&&x%cell<=cell-4)
   }
 })
+
+test('reviewed expansion only reaches adjacent approved visible pixels, and is undone in one step',t=>{
+  const {e,call,seed}=start(t),art=bitmap(16,16)
+  const bark='#371712',light='#4f2c1c',leaf='#028034'
+  paint(art,2,4,2,2,bark)
+  paint(art,4,5,2,1,light)
+  paint(art,6,5,1,1,leaf)
+  paint(art,7,5,1,1,bark)
+  paint(art,6,6,1,1,bark)
+  paint(art,4,6,1,1,bark)
+  set(art,5,6,[79,44,28,190])
+  paint(art,10,5,2,1,bark)
+  const a=seed('Anonymous tree',art),assetId=a.id
+  const mask=()=>read(call('render.preview',{assetId,selection:true}).result.data)
+  const source=call('render.preview',{assetId}).result.data
+  const args={assetId,layerId:a.layers[0].id,swatches:[bark,light]}
+  assert.equal(e.call('material_regions.expand_preview',args).ok,false)
+  call('selection.create_mask',{assetId,mode:'rectangle',x:2,y:4,width:2,height:2})
+  const startMask=mask()
+  const trial=call('material_regions.expand_preview',{...args,maxAddedPixels:1})
+  assert.equal(trial.result.exceedsLimit,true)
+  assert.equal(trial.result.addedPixels,0)
+  assert.deepEqual(mask().data,startMask.data)
+  assert.equal(e.call('material_regions.expand_select',{...args,maxAddedPixels:1,
+    fingerprint:trial.result.fingerprint,expectedVersion:trial.version}).ok,false)
+  const p=call('material_regions.expand_preview',args)
+  assert.deepEqual([p.result.selectedBefore,p.result.seedPixels,p.result.addedPixels,p.result.selectedAfter],[4,4,3,7])
+  assert.equal(p.version,trial.version)
+  assert.equal(e.call('material_regions.expand_select',{...args,fingerprint:p.result.fingerprint}).ok,false)
+  assert.equal(e.call('material_regions.expand_select',{...args,fingerprint:'0'.repeat(64),expectedVersion:p.version}).error.code,'CONFLICT')
+  const commit=call('material_regions.expand_select',{...args,fingerprint:p.result.fingerprint,expectedVersion:p.version})
+  assert.equal(commit.version,p.version+1)
+  const expanded=mask()
+  for(const [x,y,want] of [[2,4,255],[4,5,255],[5,5,255],[4,6,255],[5,6,0],[6,5,0],[6,6,0],[7,5,0],[10,5,0]])
+    assert.equal(get(expanded,x,y)[3],want)
+  assert.equal(call('render.preview',{assetId}).result.data,source)
+  assert.equal(e.call('material_regions.expand_select',{...args,fingerprint:p.result.fingerprint,expectedVersion:p.version}).error.code,'CONFLICT')
+  call('history.undo')
+  assert.deepEqual(mask().data,startMask.data)
+  assert.equal(call('render.preview',{assetId}).result.data,source)
+})
