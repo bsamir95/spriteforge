@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { mkdtemp,rm } from 'node:fs/promises'
+import { mkdtemp,readFile,rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
@@ -98,6 +98,33 @@ try{
   assert.equal(disabled.result.reason,'excluded-reachable')
   assert.equal(disabled.version,guided.version)
   console.log('Exact SDK/CLI/REST/lean MCP overlay and metadata, with or without a separator; incomplete guide refused, source PNG unchanged.')
+  const png=await readFile(new URL('./fixtures/reference-multi-anchor/SteamTrunk-source.png',import.meta.url))
+  const flat=(await call('image.import',{name:'Multipart transport reference',png:png.toString('base64')})).result.asset
+  const multiple={assetId:flat.id,layerId:flat.layers[0].id,x:11,y:23,additionalAnchors:[[29,23]],exclude:[18,17]}
+  const prior=(await call('render.preview',{assetId:flat.id})).result.data
+  const exact=await call(tool,multiple)
+  assert.equal(exact.result.candidate.pixels,148)
+  const currentCli=JSON.parse(execFileSync(process.execPath,['cli.js',tool,'-'],
+    {input:JSON.stringify({projectId,...multiple}),env,encoding:'utf8'}))
+  const currentRest=await(await fetch(server.url+'/api/call',{method:'POST',headers:{'content-type':'application/json'},
+    body:JSON.stringify({tool,args:{projectId,...multiple}})})).json()
+  const currentMcp=await client.callTool({name:'system.invoke',arguments:{projectId,tool,args:multiple}})
+  assert.ok(currentCli.ok&&currentRest.ok&&!currentMcp.isError)
+  for(const remote of [currentCli,currentRest])assert.deepEqual(remote.result,exact.result)
+  assert.deepEqual(currentMcp.content.filter(x=>x.type==='image').map(x=>x.data),[exact.result.data,exact.result.mask])
+  assert.deepEqual(currentMcp.structuredContent.result.anchors,exact.result.anchors)
+  assert.equal(currentMcp.structuredContent.result.fingerprint,exact.result.fingerprint)
+  assert.equal((await call('workspace.inspect')).version,exact.version)
+  const saved=await client.callTool({name:'system.invoke',arguments:{projectId,tool:'reference_part.select',
+    args:{...multiple,fingerprint:exact.result.fingerprint},expectedVersion:exact.version}})
+  assert.ok(!saved.isError,JSON.stringify(saved.structuredContent?.error))
+  assert.equal(saved.structuredContent.version,exact.version+1)
+  assert.equal((await call('render.preview',{assetId:flat.id,selection:true})).result.data,exact.result.mask)
+  await call('history.undo')
+  assert.equal((await call('asset.inspect',{assetId:flat.id})).result.asset.hasSelection,false)
+  assert.equal((await call('render.preview',{assetId:flat.id})).result.data,prior)
+  console.log('Exact 148-pixel multi-anchor mask across SDK, CLI, REST and lean MCP; one select and one Undo preserve artwork.')
+
 }finally{
   await client.close();sdk.close();await server.stop();await rm(dir,{force:true,recursive:true})
 }

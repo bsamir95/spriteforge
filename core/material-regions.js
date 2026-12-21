@@ -346,6 +346,7 @@ function anchoredPart(c,o){
       o.useExamples,o.corrections,validated.map(r=>r.fingerprint),extra.reason,extra.failedAnchor]))
       .update(composite.data).update(mask.data).digest('hex'),
   })
+  if(o.boundary)return finish({reason:'incompatible-boundary'})
   if(o.corrections?.length)return finish({reason:'incompatible-refinement'})
   for(const [index,[x,y]] of points.entries()){
     const part=singleAnchor(c,{...o,x,y},prepared)
@@ -364,7 +365,7 @@ function anchoredPart(c,o){
 }
 
 register('reference_part.preview',
-  'Preview one user-anchored, four-connected color family on a static raster layer. Set withinSelection to use the current canvas mask. Optional exclude [x,y] vetoes a connected neighbor; with exclude, boundary is a nonpainting 2–32-point separator. Abstains on blank, protected, broad or ambiguous boundaries. Optional additionalAnchors unions up to five independently safe, distinct islands with one review; cannot combine with corrections. Optional corrections apply ordered add/subtract polygons in preview only. Material is unknown without evidence. No writes or external calls.',
+  'Preview one user-anchored, four-connected color family on a static raster layer. Set withinSelection to use the current canvas mask. Optional exclude [x,y] vetoes a connected neighbor; with exclude, boundary is a nonpainting 2–32-point separator. Abstains on blank, protected, broad or ambiguous boundaries. Optional additionalAnchors unions up to five independently safe, distinct islands with one review; cannot combine with a traced boundary or corrections. Optional corrections apply ordered add/subtract polygons in preview only. Material is unknown without evidence. No writes or external calls.',
   anchor,anchorExample,(c,o)=>{
     const {composite,candidate,region,mask,fingerprint,reason,refinement,anchors,failedAnchor}=anchoredPart(c,o)
     const data=candidate?renderOverlay(composite,[region],region.id):png(composite).toString('base64')
@@ -374,7 +375,7 @@ register('reference_part.preview',
   },'read')
 
 register('reference_part.select',
-  'Keep one reviewed anchored candidate as the new canvas selection, without changing art or training material examples. Optional reviewedMaterial records the human choice in this operation only. Requires preview fingerprint and project version.',
+  'Keep the reviewed single or multi-anchor candidate as the new canvas selection, without changing art or training material examples. Optional reviewedMaterial records the human choice in this operation only. Requires preview fingerprint and project version.',
   {...anchor,fingerprint:z.string().regex(/^[a-f0-9]{64}$/),reviewedMaterial:z.enum(supportedVisionMaterials).optional()},
   {...anchorExample,reviewedMaterial:'unknown'},(c,o)=>{
     check(o.expectedVersion!==undefined,'Preview the proposed part before selecting it')

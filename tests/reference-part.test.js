@@ -399,10 +399,33 @@ test('every extra anchor must be eligible and unique; absences never save a part
     assert.equal(e.call(selectTool,{...params,expectedVersion:p.version,fingerprint:p.result.fingerprint}).ok,false)
   }
   assert.equal(e.call(reviewTool,{...args,additionalAnchors:Array(6).fill([18,3])}).ok,false)
+  const traced=call(reviewTool,{...args,exclude:[18,3],boundary:[[12,0],[12,9]],additionalAnchors:[[18,3]]})
+  assert.equal(traced.result.reason,'incompatible-boundary')
+  assert.ok(!traced.result.mask)
   assert.equal(call(reviewTool,{...args,additionalAnchors:[[18,3]],corrections:[poly('subtract',2,2,1,1)]}).result.reason,'incompatible-refinement')
   assert.equal(call('workspace.inspect').version,before)
   call('selection.create_mask',{assetId,mode:'rectangle',x:17,y:2,width:1,height:1})
   call('protected_regions.save',{assetId,name:'Detached island protection'})
   assert.equal(call(reviewTool,{...args,additionalAnchors:[[18,3]]}).result.reason,'protected-boundary')
   assert.equal(call(reviewTool,{...args,additionalAnchors:[[18,3]],exclude:[19,3]}).result.reason,'excluded-reachable')
+})
+
+
+test('individually safe anchors still abstain when their combined mask is too broad',t=>{
+  const {e,call}=fixture(t)
+  const art=bitmap(24,16)
+  rect(art,1,2,10,4,ink[1])
+  rect(art,13,2,10,4,ink[1])
+  rect(art,3,10,5,4,cool)
+  const {asset,assetId}=call('image.import',{name:'Broad union',png:png(art).toString('base64')}).result
+  const args={assetId,layerId:asset.layers[0].id,x:2,y:3}
+  assert.equal(call(reviewTool,args).result.candidate.pixels,40)
+  assert.equal(call(reviewTool,{...args,x:14,y:3}).result.candidate.pixels,40)
+  const before=call('workspace.inspect').version
+  const options={...args,additionalAnchors:[[14,3]]}
+  const review=call(reviewTool,options)
+  assert.equal(review.result.reason,'broad-region')
+  assert.ok(!review.result.mask)
+  assert.equal(e.call(selectTool,{...options,expectedVersion:review.version,fingerprint:review.result.fingerprint}).ok,false)
+  assert.equal(call('workspace.inspect').version,before)
 })

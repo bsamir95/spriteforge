@@ -8,7 +8,7 @@ Bu, 0.6 mərhələsinin ilk **sınaq funksiyasıdır**, avtomatik material tanı
 2. **Add another wanted mark** rejimini seçib ayrı detala nöqtə qoyun. Əlavə nöqtəni geri almaq və ya hamısını silmək olar. Bir əsas və ən çox beş əlavə nöqtə mümkündür.
 3. Birləşmiş önizləməni yoxlayın, sonra seçimi saxlayın. Bir Undo əvvəlki maskanı qaytarır. Rəsmin pikselləri və qorunan sahələr dəyişmir.
 
-Əlavə nöqtələr eyni artıq seçilən sahədədirsə və ya təhlükəsiz deyil, bütün təklif saxlanılmır. Mövcud kənar/birləşmə, qoruma və geniş seçim yoxlamaları saxlanılır. Eyni sərhəd göstərilibsə, o hər nöqtə üçün mövcud təhlükəsizlik şərtinə cavab verməlidir. Bu ilk dilimdə çoxnöqtəli önizləmə ilə eyni vaxtda poliqon korrektələri etmək olmur. Təsdiqdən sonra lazım gələrsə kətanda əl ilə dəqiqləşdirin.
+Əlavə nöqtələr eyni artıq seçilən sahədədirsə və ya təhlükəsiz deyil, bütün təklif saxlanılmır. Mövcud kənar/birləşmə, qoruma və geniş seçim yoxlamaları saxlanılır. Əl ilə çəkilən sərhəd yalnız tək nöqtəli rejimdə işləyir; çoxnöqtəli rejimdə mənfi nöqtə istifadə edilə bilər. Bu ilk dilimdə çoxnöqtəli önizləmə ilə eyni vaxtda poliqon korrektələri etmək olmur. Təsdiqdən sonra lazım gələrsə kətanda əl ilə dəqiqləşdirin.
 
 **API:** `reference_part.preview` və `reference_part.select` opsional `additionalAnchors:[[x,y],...]` götürür. Təsdiq üçün əvvəlki kimi `fingerprint` və layihənin versiyası lazımdır. Çoxnöqtəli uğurlu cavabda hər nöqtənin piksel sayı ayrıca verilir; birləşmiş maska üçün material adı təxmin edilmir. Köhnə tək nöqtəli axın işləyir.
 

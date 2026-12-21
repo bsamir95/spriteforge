@@ -306,6 +306,7 @@ export const translations = {
   "Remove last wanted mark": ["Son əlavə nöqtəni sil", "Удалить последнюю дополнительную метку"],
   "Clear extra wanted marks": ["Əlavə nöqtələri sil", "Удалить все дополнительные метки"],
   "Two wanted marks found the same part. Remove a mark or choose a separate part.": ["İki nöqtə eyni hissəni tapdı. Birini sil və ya ayrı hissəni seç.", "Две метки нашли одну часть. Удалите метку или выберите отдельную часть."],
+  "A traced boundary cannot be combined with several wanted marks. Use one wanted mark with the boundary, or remove the boundary.": ["Çəkilmiş sərhədlə bir neçə istənən nöqtəni birləşdirmək olmur. Sərhədlə bir nöqtə istifadə et, yaxud sərhədi sil.", "Нельзя объединить нарисованную границу с несколькими нужными метками. Оставьте одну метку с границей или удалите границу."],
   "Preview corrections are unavailable with multiple wanted marks. Refine the canvas selection after confirming.": ["Bir neçə nöqtə ilə önizləməni düzəltmək olmur. Təsdiqdən sonra kətandakı seçimi dəqiqləşdir.", "При нескольких метках нельзя править предпросмотр. После подтверждения уточните выделение на холсте."],
   "Wanted mark {number} ({x}, {y}).": ["İstənən nöqtə {number} ({x}, {y}).", "Нужная метка {number} ({x}, {y})."],
   "Mark wanted pixel": ["Saxlanacaq pikseli işarələ", "Отметить нужный пиксель"],

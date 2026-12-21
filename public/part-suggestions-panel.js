@@ -17,6 +17,7 @@ const reasons={
   'empty-refinement':'The draft removes every selected pixel. Undo the last draft or add pixels before confirming.',
   'invalid-correction':'This correction could not be applied. Undo the latest draft and trace a simpler area.',
   'duplicate-component':'Two wanted marks found the same part. Remove a mark or choose a separate part.',
+  'incompatible-boundary':'A traced boundary cannot be combined with several wanted marks. Use one wanted mark with the boundary, or remove the boundary.',
   'incompatible-refinement':'Preview corrections are unavailable with multiple wanted marks. Refine the canvas selection after confirming.',
   'outside-selection':'Pick a pixel inside your current canvas selection.',
 }
@@ -95,7 +96,12 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
   const eq=(a,b)=>a&&b&&a[0]===b[0]&&a[1]===b[1]
   const setCoords=point=>{ x.value=point?.[0]??'';y.value=point?.[1]??'' }
   function drawGuidance(){
+    for(const option of mode.options){
+      if(option.value==='boundary')option.disabled=!!additional.length
+      if(option.value==='additional')option.disabled=!!boundary.length
+    }
     guidance.textContent=t(tips[mode.value])
+    if(additional.length||boundary.length)guidance.append(' '+t(reasons['incompatible-boundary']))
     undoPoint.disabled=!boundary.length
     clearGuide.disabled=!exclude&&!boundary.length
     removeAnchor.hidden=clearAnchors.hidden=!additional.length
@@ -191,6 +197,9 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
     if(!wanted){status.textContent=t(tips.target);return}
     if(additional.some(p=>eq(p,wanted))||eq(wanted,exclude)||boundary.some(p=>eq(p,wanted)||eq(p,exclude))){
       status.textContent=t('The marked pixels and boundary points must be separate.');return
+    }
+    if(additional.length&&boundary.length){
+      status.textContent=t(reasons['incompatible-boundary']);return
     }
     if(boundary.length===1||boundary.length&&!exclude){
       status.textContent=t('Mark the unwanted neighbor and add at least two boundary points to preview a line.');return
