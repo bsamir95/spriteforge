@@ -58,7 +58,10 @@ export function openMaterialRamp({asset,layer,style,api,change,sameProject,t=tra
   }
   const activate=n=>{
     activeSource=n
-    roleButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)))
+    roleButtons.forEach((b,i)=>{
+      b.setAttribute('aria-pressed',String(n===i))
+      b.classList.toggle('primary',n===i)
+    })
   }
   const roleButtons=roles.map((key,i)=>button(key,()=>activate(i)))
   pickerRole.setAttribute('aria-label',t('Choose a source tone'))
@@ -72,9 +75,11 @@ export function openMaterialRamp({asset,layer,style,api,change,sameProject,t=tra
         reset()
         const next=[1,2].map(offset=>(picked+offset)%3).find(i=>!sources[i].value)
         if(next!==undefined)activate(next)
+        markSwatches()
       })
       b.setAttribute('aria-label',t('Use color {color}, {pixels} available pixels',{color,pixels}))
       b.title=t('{color}: {pixels} available; {protected} protected.',{color,pixels,protected:protectedPixels})
+      b.dataset.sourceSwatch=color
       b.style.cssText='display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 8px'
       const sample=el('span')
       sample.setAttribute('aria-hidden','true')
@@ -82,7 +87,13 @@ export function openMaterialRamp({asset,layer,style,api,change,sameProject,t=tra
       const label=el('span');label.textContent=color+' · '+pixels
       b.append(sample,label);pickerColors.append(b)
     }
+    markSwatches()
   }
+  const markSwatches=()=>{
+    const picked=new Set(sources.map(n=>n.value.toLowerCase()))
+    for(const b of pickerColors.children)b.style.borderColor=picked.has(b.dataset.sourceSwatch)?'#a895ed':''
+  }
+  sources.forEach(n=>n.addEventListener('input',markSwatches))
   const loadSwatches=async()=>{
     try{
       const {result}=await api('material_ramp.source_swatches',{assetId:asset.id,layerId:layer.id})
@@ -145,6 +156,7 @@ export function openMaterialRamp({asset,layer,style,api,change,sameProject,t=tra
     targets.forEach((n,i)=>{n.value=values[i]})
     sources.forEach(n=>{n.value=''})
     activate(0)
+    markSwatches()
     status.textContent=t('Recipe loaded. Set the three current colors for this asset.')
   }))
   apply.disabled=true;download.disabled=true;apply.className='primary'
