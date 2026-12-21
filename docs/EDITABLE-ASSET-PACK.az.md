@@ -12,3 +12,11 @@
 1. `editable_asset.export({assetId})` ZIP-ni qaytarır.
 2. Hədəf layihəsində `editable_asset.preview({data})` ilə ZIP-i yoxla (`data` base64). PNG, metadata və önizləmə izi qayıdır.
 3. `editable_asset.restore({data,fingerprint,expectedVersion})` eyni ZIP-i və önizləmə cavabındakı iz/versiyanı tələb edir. Hədəf layihə dəyişibsə yenidən önizlə.
+
+## Kiçik qatlı dəst
+
+**Project → Export editable kit ZIP** (və ya **Export Center**-də eyni düymə) ilə 2–6 ayrı statik resurs seç. İdxal üçün **Import → Import editable kit ZIP** aç. Önizləmədə dəstin görünüşü, resurs adları və qat sayı görünür. Saxlama yalnız bütün resurslar sağlam olduqda həyata keçirilir. Bir Undo bütöv dəsti geri qaytarır; mövcud resurslara və layihə palitrasına toxunulmur.
+
+- Fayl sonluğu `.sfkit.zip`-dir. 18 MB ZIP və 24 MB açılmış məzmun həddi var. Bir resursun 24 qat, 256×256 piksel və 8 qorunan sahə hədləri dəyişmir.
+- Bu, səhnə və ya layihə ixracı deyil. Resurslar toplusunu daşıyır, onların xəritədə yerləşməsini və animasiyasını yox.
+- SDK, CLI, REST və MCP: `editable_kit.export({assetIds,name})` → `editable_kit.preview({data})` → `editable_kit.restore({data,fingerprint,expectedVersion})`.

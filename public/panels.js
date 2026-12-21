@@ -44,7 +44,7 @@ import { openReferenceStudio } from './reference-studio-panel.js'
 import { openComponentReshape,supportsComponentReshape } from './component-reshape-panel.js'
 import { openReferenceComponent,supportsReferenceComponent } from './reference-component-panel.js'
 import { openSelectionColors } from './selection-colors-panel.js'
-import { openEditableAssetImport, supportsEditableAssetExport } from './editable-asset-panel.js'
+import { openEditableAssetImport, openEditableKitExport, supportsEditableAssetExport } from './editable-asset-panel.js'
 import { openMaterialFinish, supportsMaterialFinish } from './material-finish-panel.js'
 import { openPixelEffects, supportsPixelEffects } from './pixel-effects-panel.js'
 import { openNineSlice, supportsNineSlice } from './nine-slice-panel.js'
@@ -165,7 +165,8 @@ async function exportDialog() {
       info('Use Editable asset to move one layered sprite. Save an editable project to keep the full project or a rig.') +
       '<div class="row">' +
       '<button id="export-keep-project" class="outline" type="button">' + esc(t('Save editable project')) + '</button>' +
-      '<button id="export-open-recovery" class="outline" type="button">' + esc(t('Backup & recovery')) + '</button></div>' +
+      '<button id="export-open-recovery" class="outline" type="button">' + esc(t('Backup & recovery')) + '</button>' +
+      (s.p.assets.filter(supportsEditableAssetExport).length>=2 ? '<button id="export-editable-kit" class="outline" type="button">' + esc(t('Export editable kit ZIP')) + '</button>' : '') + '</div>' +
       opts('format', 'Format', [
         ['png', 'PNG · current frame'],
         ...(supportsEditableAssetExport(a)?[['editable-asset', 'Editable asset · keep layers (ZIP)']]:[]),
@@ -234,6 +235,12 @@ async function exportDialog() {
   }
   $('#export-open-recovery').onclick = () => {
     if (s.projectId === projectId) run(action('workspaceRecovery'))
+  }
+  const kitButton=$('#export-editable-kit')
+  if(kitButton)kitButton.onclick=()=>{
+    if(s.projectId!==projectId)return
+    $('dialog').close()
+    run(action('exportEditableKit'))
   }
   const format = $('[name=format]')
   const updateFormat = () => {
@@ -1086,6 +1093,7 @@ export async function panelAction(key, v, el) {
         ['generate', 'sparkles', 'Generate asset'],
         ['import', 'import', 'Import PNG'],
         ['importEditableAsset', 'package-open', 'Import editable asset ZIP'],
+        ['importEditableKit', 'package-open', 'Import editable kit ZIP'],
         ['referenceImport', 'image', 'Prepare reference image'],
         ['referenceStudio', 'scan', 'Reference Studio'],
         ['importStyleSVG', 'shapes', 'Import SVG as linked styles'],
@@ -1116,6 +1124,7 @@ export async function panelAction(key, v, el) {
         ['newProject', 'folder-plus', 'New project'],
         ['renameProject', 'pencil', 'Rename project'],
         ['saveProjectFile', 'download', 'Save editable project'],
+        ['exportEditableKit', 'package', 'Export editable kit ZIP'],
         ['openProjectFile', 'upload', 'Open editable project'],
         ['stylePalette', 'palette', 'Linked style palettes'],
         ['styleRecipe', 'palette', 'Project style recipes'],
@@ -2705,6 +2714,7 @@ export async function panelAction(key, v, el) {
       return menu(el, [
         ['import', 'image', 'Import PNG'],
         ['importEditableAsset', 'package-open', 'Import editable asset ZIP'],
+        ['importEditableKit', 'package-open', 'Import editable kit ZIP'],
         ['referenceImport', 'image', 'Prepare reference image'],
         ['referenceStudio', 'scan', 'Reference Studio'],
         ['importDirectionSet', 'package-open', 'Import directional animation ZIP'],
@@ -2805,9 +2815,19 @@ export async function panelAction(key, v, el) {
       sync()
       break
     }
+    case 'exportEditableKit': {
+      const projectId=s.projectId
+      return openEditableKitExport({assets:p.assets,assetId:a?.id,api,download,t,sameProject:()=>s.projectId===projectId})
+    }
+    case 'importEditableKit':
     case 'importEditableAsset': {
       const projectId=s.projectId
-      return openEditableAssetImport({api,change,t,sameProject:()=>s.projectId===projectId})
+      return openEditableAssetImport({api,change,t,kit:key==='importEditableKit',sameProject:()=>s.projectId===projectId,afterImport:async result=>{
+        if(s.projectId===projectId&&result.assetIds?.[0]){
+          select(result.assetIds[0])
+          await load()
+        }
+      }})
     }
     case 'importReusablePack':
     case 'importReusableAsset': {
