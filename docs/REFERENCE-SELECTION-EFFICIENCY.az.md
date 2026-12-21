@@ -26,3 +26,11 @@ Növbəti dizayn sınağı: **önizləmə maskasına həm əlavə et, həm çıx
 Seçim hazırdırsa, **Reference Studio → Add with lasso** və ya **Subtract with lasso** seç. Eyni seçimlər **Selection controls** menyusunda da var. Bir kontur bir seçim dəyişiklikdir; Undo həmin addımı qaytarır. Rəsm pikselləri və adlandırılmış qoruma maskaları dəyişmir. CLI, SDK və MCP üçün `selection.polygon` çağırışına `combine:'add'` və ya `combine:'subtract'` əlavə et; köhnə çağırışlar əvvəlki kimi seçimi əvəz edir.
 
 Tavanın əvvəlki xarici əl konturu metal olmayan 169 pikseli də seçirdi. İçindəki sahəyə bir çıxarma konturu əlavə edəndə bu say 66-ya endi, 347 metal pikselindən 338-i qaldı. Bu, ilkin düzəlişdir: 95/95/0 həddini hələ keçmir və insan vaxtını ölçmür. Eyni alət bunun kimi kəsikləri bütöv seçimi yenidən qurmadan etməyə imkan verir.
+
+### Seçimdən şəffaf boşluğu çıxarmaq
+
+Konturu çəkəndən sonra **Reference Studio → Trim transparent from selection** seç. Əmr cari kadrın görünən nəticəsində tam şəffaf olan pikselləri seçimdən çıxarır. Yarımşəffaf kənarları, görünən detalların seçimini, rəsm piksellərini və qoruma maskasını saxlayır. İçəridə materialdan olmayan görünən hissələri özü tanımır. Kadr dəyişəndə əməliyyat yenidən avtomatik işləmir. Dəyişiklik bir Undo ilə geri qayıdır.
+
+API: `selection.trim_transparent {assetId,frame?}`. `node scripts/check-reference-trim-benchmark.js` tavanın eyni iki konturu ilə şəffaf boşluğun çıxmasını və metal seçiminin dəyişməməsini yoxlayır.
+
+Tava sınağında bir addımda **40 şəffaf piksel** çıxarıldı: artıq seçim 66-dan 26-ya düşdü, 338 metal pikselinin hamısı qaldı. Qalan 26 görünən pikselə alət qəsdən toxunmur. Bir Undo əvvəlki maskanı pikselinə qədər qaytardı.
