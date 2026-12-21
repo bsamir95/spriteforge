@@ -1,0 +1,10 @@
+# Reference Studio: hissəni ayır və formasını dəyiş
+
+1. Statik rastr üzərində kətandan dəyişdirmək istədiyin hissəni seç.
+2. **Library → Reference Studio → Ayır və formasını dəyiş** aç. Yeni qata ad ver və en/hündürlük istiqamətini seç.
+3. Seçilən hissədə təkrarlanacaq bir sütun və ya sətir seç. İkinci xətt onun güzgü qarşılığıdır. Məsələn, hər tərəfə 2 piksel əlavə edəndə hissə cəmi 4 piksel genişlənir, ortası yerində qalır.
+4. **Preview reshape** ilə həm 1×, həm də böyüdülmüş nəticəyə bax. Uğurlu önizləməni yeni redaktə olunan nüsxə kimi saxla. Bir Undo ayırmanı da, genişləndirməni də geri qaytarır.
+
+Önizləmə faylı dəyişmir. Orijinal qalır, nəticə nüsxədə ayrıca rastr qatına yerləşir. Qorunan sahəyə, başqa görünən hissəyə və ya kətanın kənarına dəyən dəyişiklik rədd edilir. Bu, avtomatik obyekt tanıma və ya yeni perspektiv çəkmə aləti deyil. Çox enli əlavə naxış və kölgəni süni təkrarlaya bilər; əvvəl kiçik artımı qiymətləndir.
+
+**Avtomatlaşdırma:** REST, SDK, CLI və MCP-də eyni əmrlər işləyir. `reference_component.reshape_preview` üçün `assetId`, `layerId`, `name`, `axis` (`x` və ya `y`), `seam` (başlanğıc yarıda yerləşən sıfır əsaslı koordinat) və hər tərəf üçün `amount` (1–8) ver. Saxlamaq üçün `reference_component.reshape_apply`-a eyni arqumentlərlə önizləmənin `fingerprint` və `expectedVersion` dəyərlərini ötür. Köhnə önizləmə ilə tətbiq bloklanır.

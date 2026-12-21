@@ -1,5 +1,13 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Separate and reshape": ["Ayır və formasını dəyiş", "Отделить и изменить форму"],
+  "Expand the selection equally on both sides. Saving puts the edited part on a new layer in a copy; the original stays unchanged.": ["Seçimi hər iki tərəfdən bərabər genişləndir. Redaktə olunan hissə nüsxədə yeni qata düşür; orijinal dəyişmir.", "Расширьте выделение одинаково с обеих сторон. Изменённая часть сохранится на новом слое копии; оригинал не изменится."],
+  "Click the selected part to place the seam, or enter its coordinate. The other seam mirrors it.": ["Xətti qoymaq üçün seçilmiş hissəyə kliklə və ya koordinatı yaz. İkinci xətt onun güzgü qarşılığıdır.", "Щёлкните по выделенной части или введите координату линии. Вторая линия будет зеркальной."],
+  "The reshape would overlap artwork outside the selected component": ["Dəyişdirilən hissə seçimdən kənardakı rəsmin üstünə düşərdi.", "Изменённая часть наложилась бы на рисунок за пределами выделения."],
+  "Preview the extraction and centered resize before saving": ["Saxlamazdan əvvəl ayırmaya və genişlənməyə bax.", "Перед сохранением проверьте отделение и расширение."],
+  "The component, name or resize changed; preview again": ["Hissə, qat adı və ya ölçü dəyişib; yenidən önizlə.", "Часть, имя слоя или размер изменились; обновите предпросмотр."],
+  "Selected part before reshape": ["Seçilən hissə dəyişiklikdən əvvəl", "Выбранная часть до изменения формы"],
+  "{protected} protected pixels remain unchanged.": ["Qorunan {protected} piksel dəyişməyib.", "{protected} защищённых пикселей не изменились."],
   "Separate component": ["Hissəni ayrıca qata ayır", "Отделить деталь на слой"],
   "Preview separation": ["Ayırmaya əvvəlcədən bax", "Предпросмотр отделения"],
   "Original at 1×": ["Orijinal · 1×", "Оригинал · 1×"],

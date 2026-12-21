@@ -2706,11 +2706,12 @@ export async function panelAction(key, v, el) {
       const projectId=s.projectId
       return openReferenceComponent({asset:a,layer:l,api,change,t,sameProject:()=>s.projectId===projectId})
     }
+    case 'referenceReshape':
     case 'componentReshape': {
       if(!supportsComponentReshape(a,l))return
       if(!a.hasSelection)return toast(t('Select the component on the canvas first.'))
       const projectId=s.projectId
-      return openComponentReshape({asset:a,layer:l,api,change,t,sameProject:()=>s.projectId===projectId})
+      return openComponentReshape({asset:a,layer:l,api,change,t,separate:key==='referenceReshape',sameProject:()=>s.projectId===projectId})
     }
     case 'materialRamp': {
       if(!supportsDetailContrast(a,l))return
