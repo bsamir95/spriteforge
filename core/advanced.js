@@ -249,9 +249,10 @@ edit(
 )
 edit(
   'selection.polygon',
-  'Create a closed lasso or polygon selection in canvas space.',
+  'Create a closed lasso or polygon selection in canvas space; optionally add to or subtract from an existing selection.',
   {
     points: z.array(point).min(3).max(2048),
+    combine: z.enum(['replace', 'add', 'subtract']).default('replace'),
   },
   {
     points: [
@@ -262,9 +263,13 @@ edit(
   },
   ({ store }, o, a) => {
     check(a.width * a.height * o.points.length <= 1e8, 'Simplify this lasso')
-    const mask = map(bitmap(a.width, a.height), (_, x, y) =>
-      inPolygon(o.points, x + 0.5, y + 0.5) ? [255, 255, 255, 255] : null,
-    )
+    if (o.combine !== 'replace') check(a.selection, 'Create a selection first')
+    const old = o.combine === 'replace' ? null : store.pixels(a, a.selection)
+    const mask = map(bitmap(a.width, a.height), (_, x, y) => {
+      if (inPolygon(o.points, x + 0.5, y + 0.5))
+        return o.combine === 'subtract' ? null : [255, 255, 255, 255]
+      return old ? get(old, x, y) : null
+    })
     a.selection = store.put(mask)
   },
 )
