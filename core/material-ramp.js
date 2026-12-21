@@ -10,9 +10,9 @@ const triple=z.tuple([rgb,rgb,rgb])
 const recipeShape=z.strictObject({format:z.literal('spriteforge-material-ramp'),version:z.literal(1),
   name:z.string().trim().min(1).max(64),tones:triple})
 const rasterShape={...asset,layerId:id}
-const shape={...rasterShape,sourceColors:triple,recipe:recipeShape.optional(),
-  projectMaterial:z.enum(Object.keys(materials)).optional()}
 const quad=z.tuple([rgb,rgb,rgb,rgb])
+const shape={...rasterShape,sourceColors:z.union([triple,quad]),recipe:recipeShape.optional(),
+  projectMaterial:z.enum(Object.keys(materials)).optional()}
 const example={assetId:'market-stall',layerId:'wood',sourceColors:['#382729','#6c4940','#986a4b'],
   recipe:{format:'spriteforge-material-ramp',version:1,name:'Warm oak',tones:['#3d2621','#875132','#bc8253']}}
 const encode=image=>png(image).toString('base64')
@@ -21,19 +21,23 @@ function checkOrder(swatches,label) {
   const bright=swatches.map(s=>luma(color(s)))
   check(bright.every((value,i)=>i===0||bright[i-1]<value),`${label} must be ordered darkest to lightest`)
 }
-function resolveRecipe(style,{recipe,projectMaterial}) {
+function resolveRecipe(style,{recipe,projectMaterial,sourceColors}) {
   check(!!recipe!==!!projectMaterial,'Choose either a manual recipe or one named project material ramp')
-  if(recipe)return {recipe:{...recipe,tones:recipe.tones.map(c=>c.toLowerCase())}}
+  if(recipe){
+    check(sourceColors.length===3,'A manual recipe requires three source colors; choose a saved project ramp for four')
+    return {recipe:{...recipe,tones:recipe.tones.map(c=>c.toLowerCase())}}
+  }
   const raw=style.materials&&Object.hasOwn(style.materials,projectMaterial)?style.materials[projectMaterial]:undefined
   check(raw,'No saved project ramp for '+projectMaterial+'. Save it in the Style Profile or use a manual recipe.')
   const parsed=quad.safeParse(raw)
   check(parsed.success,'The saved project '+projectMaterial+' ramp must have four valid colors')
   const tones=parsed.data.map(c=>c.toLowerCase())
   checkOrder(tones,'Project '+projectMaterial+' ramp colors')
-  // Native material slots are ordered darkest to lightest. Preserve endpoints
-  // and use the upper midtone; never invent, interpolate or sort profile tones.
-  const slots=[1,3,4]
-  return {recipe:{format:'spriteforge-material-ramp',version:1,name:'Project '+projectMaterial,tones:slots.map(n=>tones[n-1])},
+  // Keep the legacy upper-mid mapping for three swatches; a four-swatch
+  // review uses every authored slot. Never invent or sort profile tones.
+  const full=sourceColors.length===4
+  const slots=full?[1,2,3,4]:[1,3,4]
+  return {recipe:{format:'spriteforge-material-ramp',version:full?2:1,name:'Project '+projectMaterial,tones:slots.map(n=>tones[n-1])},
     projectRamp:{material:projectMaterial,slots,tones,styleVersion:style.version}}
 }
 
@@ -74,7 +78,7 @@ function analyze({p,store},o) {
   checkOrder(source,'Source colors')
   checkOrder(recipe.tones,'Recipe tones')
   const locked=p.style.locked?new Set(p.style.palette.map(c=>c.toLowerCase())):null
-  check(!locked||recipe.tones.every(c=>locked.has(c)),projectRamp?'The project ramp slots 1, 3 and 4 must be in the locked project palette':'Choose recipe tones from the locked project palette')
+  check(!locked||recipe.tones.every(c=>locked.has(c)),projectRamp?(projectRamp.slots.length===4?'All four project ramp slots must be in the locked project palette':'The project ramp slots 1, 3 and 4 must be in the locked project palette'):'Choose recipe tones from the locked project palette')
   const replacement={...raw,data:Buffer.from(raw.data)},mask=bitmap(w,h), changed=[]
   const inn=source.map(c=>Buffer.from(color(c)).readUInt32BE(0))
   const out=recipe.tones.map(color)
@@ -112,7 +116,7 @@ function analyze({p,store},o) {
   return {a,layer,before,after,replacement,metrics,crop,fingerprint,recipe,projectRamp}
 }
 register('material_ramp.preview',
-  'Preview one three-tone palette recipe against the explicitly matched dark, mid and light source swatches in the current selection. Leaves saved protected areas unchanged. Choose either a three-tone recipe or a named projectMaterial with a saved four-tone ramp; project slots 1, 3 and 4 are used. No material inference or mask transfer.',
+  'Preview an exact tone mapping in the current selection, skipping saved protected areas. Use a manual three-tone recipe or a saved projectMaterial ramp. Three project swatches use slots 1, 3 and 4; four project swatches use all four slots and return a project-only v2 recipe description. No material inference or mask transfer.',
   shape,example,(c,o)=>{
     const {before,after,metrics,crop,fingerprint,recipe,projectRamp}=analyze(c,o)
     return {mimeType:'image/png',before:encode(before),after:encode(after),
@@ -120,7 +124,7 @@ register('material_ramp.preview',
       detailAfter:encode(region(after,crop.x,crop.y,crop.w,crop.h)),metrics,crop,fingerprint,recipe,...(projectRamp?{projectRamp}:{})}
   },'read')
 register('material_ramp.apply',
-  'Apply the exact reviewed three-tone preview to an editable copy in one Undo. Requires preview fingerprint and project version; preserves the source and its protection.',
+  'Apply the exact reviewed tonal preview to an editable copy in one Undo. Requires preview fingerprint and project version; preserves the source and its protection.',
   {...shape,fingerprint:z.string().regex(/^[a-f0-9]{64}$/)},example,(c,o)=>{
     check(o.expectedVersion!==undefined,'Review the material ramp before saving')
     const {a,layer,replacement,metrics,fingerprint,recipe,projectRamp}=analyze(c,o)

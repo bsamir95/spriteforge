@@ -28,7 +28,7 @@ Bring your own PNG or JPEG into [Reference Studio](#reference-studio).
 
 1. Open **Asset Library → Reference Studio → Prepare reference image**. Preview PNG or JPEG cropping, pixel-size fitting, and palette mapping. Use a transparent PNG or remove a nearly uniform edge-connected background. Save one editable raster layer or split by palette color.
 2. Select the area with the freehand lasso or rectangle. Refine it with add/subtract, **Keep selected colors**, or **Trim transparent from selection**. Save protected areas to skip them in supported adjustments.
-3. Open **Material tones** to map shadow, midtone, and highlight. Pick explicit colors or use a named project material ramp. Preview, save an editable copy, then export PNG + JSON or the editable project. The source stays intact.
+3. Open **Material tones** to map shadow, midtone, and highlight. Pick explicit colors or use a named project material ramp. The project ramp can map all four authored source shades when you opt in. Preview, save an editable copy, then export PNG + JSON or the editable project. The source stays intact.
 
 **Use manual selection as the default.** **Suggest a sprite part** is experimental: it may refuse a suggestion when adjoining materials share ink. It doesn't recognize arbitrary objects, recreate source layers, or automatically repaint proportions or camera angles. Style profiles are opt-in; not every tool uses every profile field.
 

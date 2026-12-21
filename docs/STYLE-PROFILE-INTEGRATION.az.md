@@ -40,9 +40,9 @@ Eyni seçimdə yuxarı sol və yuxarı sağ profilləri fərqli PNG verir. Layih
 ### Material və kontur
 
 - **Color Palette → Palette options → Project material ramps:** bir material seç, dörd rəngi tünddən açığa düz, profildə saxla. Standart rampı götürüb dəyişmək və profildəki dəyişiklikdən imtina etmək olur. Keçmiş rəsmlər yenidən rənglənmir.
-- **Reference Studio → Material tones → New tones from → Project material:** hazır rampı və mövcud rəsmdə sənə aid üç tonu seç. Alət profilin **1, 3, 4**-cü tonlarını kölgə, orta və işıqlı roluna uyğunlaşdırır; materialı özü tanımır. Kilidli palitrada hər üç hədəf rəng olmalıdır. Əl reseptləri eyni işləyir və ixracda rənglər reseptə yazılır.
+- **Reference Studio → Material tones → New tones from → Project material:** hazır rampı və rəsmdə uyğun gələn rəngləri seç. Standart rejim profilin **1, 3, 4**-cü tonlarını istifadə edir. Dörd rəngli material üçün **dörd ton** rejimini seç və dörd mənbə rəngini tünddən açığa göstər. Bu rejim profilin **1, 2, 3, 4**-cü tonlarını saxlayır; materialı özü tanımır. Kilidli palitrada istifadə olunan bütün hədəf rənglər olmalıdır. Üç tonlu əl reseptləri dəyişməyib; dörd tonlu uyğunlaşdırmanı eyni layihə üslub profilini daşımaqla təkrar etmək olar.
 - **Style Lab → Outline width / Outline color**, sonra **Properties → Pixel effects → Project contour:** profilin 1–4 px enini və rəngini yalnız seçilmiş raster qata tətbiq edir. Kəsilmə, qorunan sahəyə girmə və başqa görünən qatla üst-üstə düşmə dayandırılır. Bütöv siluetdə istənilən vaxt ayrıca müstəqil nüsxədə yoxlamaq olar. Əl ilə 1 px kontur əvvəlki kimi işləyir. 256 px-dən böyük rəsmdə önizləmə kiçildilir və bu göstərilir; saxlanan nüsxə orijinal ölçüdədir.
-- **API:** `material_ramp.preview/apply` çağırışına `projectMaterial:'wood'` və faktiki `sourceColors` siyahısını göndər; bu rejimdə `recipe` göndərmə. Kontur üçün `pixel_effect.preview/apply` çağırışında `effect:{type:'outline',source:'project'}` seç. Hər iki tətbiqdə nəzərdən keçirilən layihə versiyası, material üçün əlavə olaraq önizləmə izi tələb olunur. Bunlar yalnız açıq seçildikdə işləyir; bütün generatorlara və ya mövcud səhnələrə avtomatik tətbiq olunmur.
+- **API:** `material_ramp.preview/apply` çağırışına `projectMaterial:'wood'` və üç və ya dörd dəqiq rəngdən ibarət `sourceColors` siyahısını göndər; bu rejimdə `recipe` göndərmə. Kontur üçün `pixel_effect.preview/apply` çağırışında `effect:{type:'outline',source:'project'}` seç. Hər iki tətbiqdə nəzərdən keçirilən layihə versiyası, material üçün əlavə olaraq önizləmə izi tələb olunur. Bunlar yalnız açıq seçildikdə işləyir; bütün generatorlara və ya mövcud səhnələrə avtomatik tətbiq olunmur.
 - **1× baxış:** samovarın metalında və su dəyirmanının taxtasında iki profil uyğun olaraq 173 və 876 pikseli dəyişdi. Şəffaflıq, qorunan detallar və mənbələr eyni qaldı. Qatlarla toqquşan kontur dayandı; ayrıca bütöv siluet nüsxəsində 1 və 2 px sınağı keçdi. Samovarda 1 px daha təmiz görünür.
 
 ### Həqiqi kamera və piksel miqyası
@@ -60,3 +60,10 @@ Hər iki miqyas üçün məntiqi kətan 32×32-dir. 2× rejim 64×64 PNG verir: 
 3. Ayrı 1× səhnə sınağı: idxal edilmiş profildə 35 redaktə olunan səhnə kafeli, 5 yeri müəyyən edilmiş prop; Godot həmin səhnəni açdı, görünən pikselləri və pivotu yoxladı. Metal və taxta üçün profildəki rampalar açıq seçimlə tətbiq edildi. Bu, headless mühərrik sınağıdır, qrafik Godot ekran çəkilişi deyil.
 
 Bu qəbul sınağı daxili və təkrarlana biləndir. SpriteForge-u əvvəldən tanımayan bir yaradıcı ilə ilk istifadə sınağı ayrıca qalır. Digər alətlərdən eyni profil sahələrinə avtomatik əməl etdiklərini gözləmə.
+
+
+### Dörd tonlu uyğunlaşdırma sınağı
+
+SpriteForge-un öz alətləri ilə çəkilmiş 32×32 bilet deşicisi düzləşdirilib yenidən idxal edildi. Standart üç ton seçilmiş 134 pikseli uyğunlaşdırdı, 72 piksel köhnə yaşıl tonda qaldı. Dörd ton rejimi seçilmiş 206 pikselin hamısını uyğunlaşdırdı. Qorunan altı piksel, seçimdən kənar iki eyni rəngli piksel, şəffaflıq və orijinal PNG dəyişmədi. Eyni üslub profili ilə təzə layihədə eyni PNG alındı.
+
+Bu rejim dörd dəqiq rəngi istifadəyə verir. İstənilən şəkildə materialı tapmır və başqa rənglərin bir-birinə qarışmayacağına zəmanət vermir. Dörd tonlu nəticəni təkrarlamaq üçün üslub profilini daşıyın; üç tonlu müstəqil JSON resepti olduğu kimi qalır.

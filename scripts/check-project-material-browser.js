@@ -16,6 +16,7 @@ try{
     const b=(scope,name)=>scope.getByRole('button',{name,exact:true})
     const wait=tool=>page.waitForResponse(r=>r.request().method()==='POST'&&r.request().postDataJSON()?.tool===tool)
     const source=['#3c2620','#82513d','#be9563']
+    const extra='#573728'
     const tones=['#162637','#33465d','#648ea3','#c3e1df']
     try{
       await page.goto(server.url)
@@ -30,7 +31,7 @@ try{
         const r=await(await page.request.post(server.url+'/api/call',{data:{tool,args:{projectId,...args}}})).json()
         assert.ok(r.ok,r.error?.message);return r
       }
-      await call('style.update',{patch:{locked:true,palette:[...source,...tones]}})
+      await call('style.update',{patch:{locked:true,palette:[...source,extra,...tones]}})
       await page.reload()
       const options=page.locator('[data-do=paletteMenu]').first()
       if(!await options.isVisible()) await page.locator('[data-do=toggleright]').click()
@@ -53,11 +54,11 @@ try{
       await b(editor,'Close').click()
       const png=new PNG({width:24,height:24})
       for(let y=4;y<20;y++)for(let x=4;x<20;x++){
-        const c=source[x<9?0:x<15?1:2]
+        const c=x>=7&&x<9?extra:source[x<9?0:x<15?1:2]
         png.data.set([...Buffer.from(c.slice(1),'hex'),255],(y*24+x)*4)
       }
       const loading=wait('image.import')
-      await page.locator('#import').setInputFiles({name:'Three native bands.png',mimeType:'image/png',buffer:PNG.sync.write(png)})
+      await page.locator('#import').setInputFiles({name:'Four native bands.png',mimeType:'image/png',buffer:PNG.sync.write(png)})
       const loaded=await(await loading).json();assert.ok(loaded.ok,loaded.error?.message)
       const assetId=loaded.result.assetId
       await call('selection.create_mask',{assetId,mode:'rectangle',x:10,y:10,width:3,height:3})
@@ -84,13 +85,29 @@ try{
       await panel.locator('span:visible').filter({hasText:new RegExp('^'+tones[3]+'$')}).waitFor()
       assert.ok(await panel.evaluate(n=>n.scrollWidth<=n.clientWidth+1))
       if(dir)await panel.screenshot({path:dir+'/material-preview-'+width+'.png'})
+      assert.ok(await b(panel,'Download tone recipe JSON').isEnabled())
+      await panel.getByLabel('Map all four project tones',{exact:true}).check()
+      assert.ok(await b(panel,'Save tones as editable copy').isDisabled())
+      await b(panel,'Low midtone').click()
+      await panel.locator('[data-source-swatch="'+extra+'"]').click()
+      const compareFour=wait('material_ramp.preview')
+      await b(panel,'Compare material tones').click()
+      const resultFour=await compareFour
+      assert.deepEqual(resultFour.request().postDataJSON().args.sourceColors,[source[0],extra,source[1],source[2]])
+      const four=await resultFour.json()
+      assert.ok(four.ok,four.error?.message)
+      assert.deepEqual(four.result.recipe.tones,tones)
+      assert.equal(four.result.metrics.protectedPixels,9)
+      assert.ok(four.result.metrics.tones.every(t=>t.changed>0))
+      await panel.getByText(/Pixels changed by project tone/).waitFor()
+      assert.ok(await b(panel,'Download tone recipe JSON').isDisabled())
       const saving=wait('material_ramp.apply')
       await b(panel,'Save tones as editable copy').click()
       const saved=await(await saving).json();assert.ok(saved.ok,saved.error?.message)
       assert.notEqual(saved.result.assetId,assetId)
       const raster=base64=>PNG.sync.read(Buffer.from(base64,'base64')).data
       assert.deepEqual(raster((await call('render.preview',{assetId})).result.data),png.data)
-      assert.deepEqual(raster((await call('render.preview',{assetId:saved.result.assetId})).result.data),raster(reviewed.result.after))
+      assert.deepEqual(raster((await call('render.preview',{assetId:saved.result.assetId})).result.data),raster(four.result.after))
       assert.deepEqual(errors,[])
       console.log(width+' px: authored only wood ramp; out-of-order blocked; protected 9; preview and copy exact; original unchanged.')
     }catch(error){

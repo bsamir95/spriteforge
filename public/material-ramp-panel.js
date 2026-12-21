@@ -1,6 +1,6 @@
 import { t as translate } from './i18n.js'
 
-const roles=['Shadow','Midtone','Highlight']
+const roles=['Shadow','Midtone','Highlight','Low midtone']
 const format='spriteforge-material-ramp'
 const ink=value=>typeof value==='string'&&/^#[a-f0-9]{6}$/i.test(value)
 export function openMaterialRamp({asset,layer,style,api,change,sameProject,t=translate}) {
@@ -42,18 +42,26 @@ export function openMaterialRamp({asset,layer,style,api,change,sameProject,t=tra
   for(const [key,ramp] of Object.entries(style.materials??{}).sort(([a],[b])=>a.localeCompare(b)))
     if(Array.isArray(ramp)&&ramp.length===4&&ramp.every(ink))material.append(new Option(t(key[0].toUpperCase()+key.slice(1)),key))
   const materialLabel=el('label','Profile material');materialLabel.className='control';materialLabel.append(material)
+  const four=el('input');four.type='checkbox'
+  const fourLabel=el('label','Map all four project tones');fourLabel.className='toggle';fourLabel.prepend(four)
+  const fourNote=el('p','Pick four distinct current colors from darkest to lightest. Each maps to its matching project tone. Recipe download is available in three-tone mode only.')
+  const fourMode=()=>toneSource.value==='project'&&four.checked
+  const order=()=>fourMode()?[0,3,1,2]:[0,1,2]
   const profileNote=el('p','Pick the three current tones yourself. From the project ramp, this tool uses tones 1, 3 and 4.')
   const emptyNote=el('p','No project ramps are saved. Open Palette options → Project material ramps to create one.')
   const previews=[]
   const sources=[],targets=[]
   slots.append(el('strong','Tone'),el('strong','Current color'),el('strong','New color'))
   for(const [i,role] of roles.entries()){
-    slots.append(el('span',role))
-    const src=colorInput(['Current shadow color','Current midtone color','Current highlight color'][i],i,false)
-    const dst=colorInput(['New shadow color','New midtone color','New highlight color'][i],i,true)
+    const caption=el('span',role)
+    const src=colorInput(['Current shadow color','Current midtone color','Current highlight color','Current low midtone color'][i],i,false)
+    const dst=i<3?colorInput(['New shadow color','New midtone color','New highlight color'][i],i,true):null
     const target=el('div'), resolved=el('span')
     resolved.style.cssText='font-family:monospace;overflow-wrap:anywhere'
-    targets.push(dst);previews.push(resolved);sources.push(src);target.append(dst,resolved);slots.append(src,target)
+    if(dst){targets.push(dst);target.append(dst)}
+    previews.push(resolved);sources.push(src);target.append(resolved)
+    const row=[caption,src,target]
+    if(i===3){for(const n of row)n.hidden=true;slots.children[6].before(...row)}else slots.append(...row)
   }
   let approved,approvedRecipe,busy=false,activeSource=0,swatches=[]
   const chooser=el('section'), pickerRole=el('div'), pickerColors=el('div'), pickerSummary=el('p')
@@ -75,6 +83,13 @@ export function openMaterialRamp({asset,layer,style,api,change,sameProject,t=tra
     compare.disabled=project&&!hasRamps
     for(const n of [title,uploadLabel,...targets])n.hidden=project
     for(const n of previews)n.hidden=!project
+    fourLabel.hidden=!project||!hasRamps
+    fourNote.hidden=!fourMode()||!hasRamps
+    profileNote.hidden=profileNote.hidden||fourMode()
+    for(const n of Array.from(slots.children).slice(6,9))n.hidden=!fourMode()
+    roleButtons[3].hidden=!fourMode()
+    if(!fourMode()&&activeSource===3)activate(0)
+    markSwatches()
   }
   const run=async fn=>{
     if(busy||!modal.open||!sameProject())return
@@ -91,7 +106,7 @@ export function openMaterialRamp({asset,layer,style,api,change,sameProject,t=tra
   }
   const roleButtons=roles.map((key,i)=>button(key,()=>activate(i)))
   pickerRole.setAttribute('aria-label',t('Choose a source tone'))
-  pickerRole.append(...roleButtons)
+  pickerRole.append(roleButtons[0],roleButtons[3],roleButtons[1],roleButtons[2])
   const renderPicker=()=>{
     pickerColors.replaceChildren()
     for(const {color,pixels,protectedPixels} of swatches){
@@ -99,7 +114,8 @@ export function openMaterialRamp({asset,layer,style,api,change,sameProject,t=tra
         const picked=activeSource
         sources[picked].value=color
         reset()
-        const next=[1,2].map(offset=>(picked+offset)%3).find(i=>!sources[i].value)
+        const indices=order()
+        const next=indices.slice(indices.indexOf(picked)+1).concat(indices).find(i=>!sources[i].value)
         if(next!==undefined)activate(next)
         markSwatches()
       })
@@ -116,7 +132,7 @@ export function openMaterialRamp({asset,layer,style,api,change,sameProject,t=tra
     markSwatches()
   }
   const markSwatches=()=>{
-    const picked=new Set(sources.map(n=>n.value.toLowerCase()))
+    const picked=new Set(order().map(i=>sources[i].value.toLowerCase()))
     for(const b of pickerColors.children)b.style.borderColor=picked.has(b.dataset.sourceSwatch)?'#a895ed':''
   }
   sources.forEach(n=>n.addEventListener('input',markSwatches))
@@ -140,10 +156,12 @@ export function openMaterialRamp({asset,layer,style,api,change,sameProject,t=tra
   const compare=button('Compare material tones',()=>run(async()=>{
     reset()
     const project=toneSource.value==='project'
-    if(![...sources,...(project?[material]:[name,...targets])].every(c=>c.reportValidity()))return
+    const activeIndices=order()
+    const activeSources=activeIndices.map(i=>sources[i])
+    if(![...activeSources,...(project?[material]:[name,...targets])].every(c=>c.reportValidity()))return
     const toneOptions=project?{projectMaterial:material.value}:
       {recipe:{format,version:1,name:name.value.trim(),tones:targets.map(n=>n.value.toLowerCase())}}
-    const args={assetId:asset.id,layerId:layer.id,sourceColors:sources.map(n=>n.value.toLowerCase()),...toneOptions}
+    const args={assetId:asset.id,layerId:layer.id,sourceColors:activeSources.map(n=>n.value.toLowerCase()),...toneOptions}
     const {result,version}=await api('material_ramp.preview',args)
     if(!modal.open||!sameProject())return
     for(const [data,key] of [[result.before,'Material before'],[result.after,'Material after']]){
@@ -153,12 +171,12 @@ export function openMaterialRamp({asset,layer,style,api,change,sameProject,t=tra
       fig.append(el('figcaption',key),im);pictures.append(fig)
     }
     const stats=result.metrics
-    if(project)result.recipe.tones.forEach((value,i)=>{previews[i].textContent=value})
-    status.textContent=t('Changed by tone: {shadow} / {mid} / {light}. Protected pixels skipped: {protected}.',{
+    if(project)result.recipe.tones.forEach((value,i)=>{previews[activeIndices[i]].textContent=value})
+    status.textContent=fourMode()?t('Pixels changed by project tone (1–4): {counts}. Protected pixels skipped: {protected}.',{counts:stats.tones.map(t=>t.changed).join(' / '),protected:stats.protectedPixels}):t('Changed by tone: {shadow} / {mid} / {light}. Protected pixels skipped: {protected}.',{
       shadow:stats.tones[0].changed,mid:stats.tones[1].changed,light:stats.tones[2].changed,protected:stats.protectedPixels})
     approved={...args,expectedVersion:version,fingerprint:result.fingerprint}
     approvedRecipe=result.recipe
-    apply.disabled=!stats.changedPixels;download.disabled=false
+    apply.disabled=!stats.changedPixels;download.disabled=fourMode()
   }))
   const apply=button('Save tones as editable copy',()=>run(async()=>{
     if(!approved)return
@@ -193,8 +211,9 @@ export function openMaterialRamp({asset,layer,style,api,change,sameProject,t=tra
   fields.addEventListener('input',e=>{if(e.target!==upload)reset()})
   fields.addEventListener('change',e=>{if(e.target!==upload)reset()})
   toneSource.addEventListener('change',showMode)
+  four.addEventListener('change',showMode)
   showMode()
-  fields.append(sourceLabel,materialLabel,profileNote,emptyNote,title,uploadLabel,chooser,slots)
+  fields.append(sourceLabel,materialLabel,fourLabel,fourNote,profileNote,emptyNote,title,uploadLabel,chooser,slots)
   actions.append(compare,download,apply,button('Close',()=>modal.close()))
   work.append(fields,actions,status,pictures)
   modal.append(el('h2','Material tones'),el('p','Map shadow, midtone and highlight together in the selected area. Saved protections are skipped. The recipe carries colors, not the canvas selection.'),work)

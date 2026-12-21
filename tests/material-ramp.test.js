@@ -24,7 +24,7 @@ function fixture(t,database=':memory:'){
   }
   const importAsset=(name,swatches)=>{
     const view=bitmap(16,16)
-    for(let y=2;y<=3;y++)for(let i=0;i<3;i++)for(const x of [3+i,10+i])set(view,x,y,color(swatches[i]))
+    for(let y=2;y<=3;y++)for(let i=0;i<swatches.length;i++)for(const x of [3+i,10+i])set(view,x,y,color(swatches[i]))
     set(view,4,4,[...color(swatches[1]).slice(0,3),128])
     const {asset}=call('image.import',{name,png:png(view).toString('base64')}).result
     return {assetId:asset.id,layerId:asset.layers[0].id,sourceColors:swatches,recipe}
@@ -229,13 +229,35 @@ test('project ramp rejects no explicit preset, competing manual input, bad shade
   assert.notEqual(newReview.result.fingerprint,review.result.fingerprint,'profile snapshot pins the reviewed ramp')
 })
 
+const fourSources=[...sources,'#dfbc82']
+test('four project slots preserve protection and require the complete locked ramp; v1 manual replay stays three-tone',t=>{
+  const {e,call,importAsset,select,apply}=fixture(t)
+  const key=importAsset('Four-tone plate',fourSources),opts=chooseProject(key)
+  select(key,3,2,1,1)
+  call('protected_regions.save',{assetId:key.assetId,name:'Do not edit'})
+  select(key,3,2,4,3)
+  setProfileRamp(call,profileRamp,[profileRamp[0],profileRamp[2],profileRamp[3]])
+  assert.match(e.call('material_ramp.preview',opts).error.message,/all four.*locked/i)
+  setProfileRamp(call,profileRamp,profileRamp)
+  const preview=call('material_ramp.preview',opts)
+  assert.deepEqual(preview.result.projectRamp.slots,[1,2,3,4])
+  assert.equal(preview.result.recipe.version,2)
+  const output=read(preview.result.after)
+  assert.deepEqual(get(output,3,2),color(fourSources[0]))
+  for(let i=0;i<4;i++)assert.deepEqual(get(output,3+i,3),color(profileRamp[i]))
+  assert.equal(e.call('material_ramp.preview',key).ok,false)
+  assert.equal(e.call('material_ramp.preview',{...key,recipe:preview.result.recipe}).ok,false)
+  const saved=apply(opts,preview)
+  assert.equal(call('render.preview',{assetId:saved.result.assetId}).result.data,preview.result.after)
+})
+
 test('named project ramp: CLI, SDK, REST and compact/lean MCP agree on native pixels and project provenance',async t=>{
   const temp=mkdtempSync(join(tmpdir(),'spriteforge-project-ramp-')),database=join(temp,'studio.sqlite')
   const {call,importAsset,select}=fixture(t,database)
   // after hooks run in registration order: close every fixture DB before deleting its files.
   t.after(()=>rmSync(temp,{recursive:true,force:true,maxRetries:5,retryDelay:50}))
-  const opts=chooseProject(importAsset('Wheel',sources))
-  select(opts)
+  const opts=chooseProject(importAsset('Wheel',fourSources))
+  select(opts,3,2,4,3)
   setProfileRamp(call,profileRamp)
   const env={...process.env,SPRITEFORGE_DB:database,PORT:'0'}
   const sdk=studio({database})
