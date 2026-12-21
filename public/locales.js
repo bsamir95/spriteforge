@@ -1,5 +1,13 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Separate component": ["Hissəni ayrıca qata ayır", "Отделить деталь на слой"],
+  "Preview separation": ["Ayırmaya əvvəlcədən bax", "Предпросмотр отделения"],
+  "Original at 1×": ["Orijinal · 1×", "Оригинал · 1×"],
+  "Selected part only": ["Yalnız seçilmiş hissə", "Только выбранная деталь"],
+  "Remaining image": ["Şəklin qalan hissəsi", "Оставшаяся часть изображения"],
+  "{selected} pixels to separate; {protected} protected pixels remain in place.": ["{selected} piksel ayrılacaq; {protected} qorunan piksel yerində qalır.", "Будет отделено {selected} пикселей; {protected} защищённых останутся на месте."],
+  "Save separated editable copy": ["Ayrılmış redaktə olunan surəti saxla", "Сохранить редактируемую копию со слоем"],
+  "Move the selected visible pixels to a named layer in a copy. The combined image and the original are unchanged. Check the separated part before saving.": ["Seçdiyin görünən pikselləri surətdə adlı qata köçür. Birləşmiş görüntü və orijinal dəyişmir. Saxlamazdan əvvəl ayrılan hissəyə bax.", "Перенесите видимые выделенные пиксели в именованный слой копии. Сведённое изображение и оригинал не изменятся. Проверьте деталь перед сохранением."],
   "Lighter: {lighter}; darker: {darker}; protected: {protected}.": ["Açılan: {lighter}; tündləşən: {darker}; qorunan: {protected}.", "Светлее: {lighter}; темнее: {darker}; защищено: {protected}."],
   "Saved areas are skipped by Detail contrast, Material tones and Material finish. This is not a global drawing lock.": ["Detalın kontrastı, Material tonları və Material işləməsi saxlanmış sahələrə toxunmur. Bu, bütün rəsm alətlərini kilidləmir.", "Контраст детали, тона и отделка материала пропускают сохранённые области. Это не общая блокировка рисования."],
   "Reshape needs a fully opaque normal-blend layer": ["Forma dəyişikliyi üçün tam opaq, normal qarışıqlı qat seç.", "Для изменения формы нужен непрозрачный слой с обычным смешиванием."],

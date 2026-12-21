@@ -1,6 +1,7 @@
 import { t as translate } from './i18n.js'
 import { supportsDetailContrast } from './detail-contrast-panel.js'
 import { supportsComponentReshape } from './component-reshape-panel.js'
+import { supportsReferenceComponent } from './reference-component-panel.js'
 
 export function openReferenceStudio({asset,layer,go,t=translate}) {
   const dialog=document.createElement('dialog')
@@ -31,6 +32,7 @@ export function openReferenceStudio({asset,layer,go,t=translate}) {
   step('Prepare a reference','Preview a PNG or JPEG and save an editable sprite.',[['Prepare reference image','referenceImport']])
   step('Choose pixels on the canvas',selected?'A selection is ready. You can select a different area.':'Return to the canvas and drag over the area. Reopen Reference Studio when you are ready.',[
     ['Select on canvas','referenceSelect',raster],['Suggest material areas','materialRegions',editable],
+    ['Separate component','referenceComponent',selected&&supportsReferenceComponent(asset,layer)],
   ])
   step('Keep parts unchanged',asset?.protectedRegionCount?'Saved protection stays with the sprite.':'Select the part to protect and save it by name. Then select the part you want to edit.',[
     ['Protected areas','protectedRegions',editable],
