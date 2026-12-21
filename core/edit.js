@@ -415,6 +415,29 @@ edit(
   },
 )
 edit(
+  'selection.trim_transparent',
+  'Remove fully transparent composite pixels from the current selection for one frame. Keeps all visible pixels, including partial alpha; artwork is unchanged.',
+  { frame: frameIndex.default(0) },
+  { frame: 0 },
+  ({ store }, { frame }, a) => {
+    check(a.selection, 'Create a selection first')
+    const mask = store.pixels(a, a.selection)
+    const composite = store.render(a, frame, undefined, new Map())
+    let removedPixels = 0, retainedPixels = 0
+    for (let i = 3; i < mask.data.length; i += 4) {
+      if (!mask.data[i]) continue
+      if (composite.data[i]) retainedPixels++
+      else {
+        mask.data.writeUInt32BE(0, i - 3)
+        removedPixels++
+      }
+    }
+    check(removedPixels, 'No fully transparent pixels in this selection')
+    a.selection = store.put(mask)
+    return { frame, removedPixels, retainedPixels }
+  },
+)
+edit(
   'selection.paint_mask',
   'Add or remove a connected one-pixel brush stroke from the canvas selection. Does not paint the sprite.',
   { mode: z.enum(['add','subtract']), points: z.array(point).min(1).max(8192) },
