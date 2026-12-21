@@ -5,8 +5,8 @@ import { chromium } from 'playwright'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import { testServer } from './test-server.js'
-import { bitmap, blit, decode, hex, png, resize } from '../core/raster.js'
-import { flatPotionReference, referenceCutout } from '../tests/fixtures/reference-cutout.js'
+import { bitmap, blit, decode, get, hex, png, resize } from '../core/raster.js'
+import { flatPotionReference, referenceCutout, sharedSwatchPotion } from '../tests/fixtures/reference-cutout.js'
 
 const output = resolve('output')
 mkdirSync(output, { recursive: true })
@@ -16,10 +16,11 @@ const server = await testServer(database)
 const mcp = new Client({ name: 'reference-import-proof', version: '1' })
 let browser
 try {
-  const split = process.argv.includes('--by-color')
-  const flat = process.argv.includes('--flat-edge') || split
-  const input = flat ? flatPotionReference() : referenceCutout()
-  const inputFile = join(dir, flat ? 'original-solid-background-potion.png' : 'original-synthetic-lantern.png')
+  const scoped = process.argv.includes('--selection')
+  const split = process.argv.includes('--by-color') || scoped
+  const flat = process.argv.includes('--flat-edge') || (split && !scoped)
+  const input = scoped ? sharedSwatchPotion() : flat ? flatPotionReference() : referenceCutout()
+  const inputFile = join(dir, scoped ? 'original-shared-swatch-potion.png' : flat ? 'original-solid-background-potion.png' : 'original-synthetic-lantern.png')
   writeFileSync(inputFile, input)
   await mcp.connect(new StdioClientTransport({ command: process.execPath, args: ['mcp.js', '--compact'],
     env: { ...process.env, SPRITEFORGE_DB: database } }))
@@ -41,7 +42,7 @@ try {
   const save = dialog.getByRole('button', { name: 'Save editable sprite', exact: true })
   assert.equal(await save.isEnabled(), false)
   await dialog.getByLabel('Reference PNG file').setInputFiles(inputFile)
-  await dialog.getByLabel('Asset name').fill(flat ? 'Copper potion from PNG' : 'Woodland lantern from PNG')
+  await dialog.getByLabel('Asset name').fill(scoped ? 'Shared-swatch potion from PNG' : flat ? 'Copper potion from PNG' : 'Woodland lantern from PNG')
   if (flat) {
     await dialog.locator('[name=background]').selectOption('flat-edge')
     await dialog.getByLabel('Edge tolerance').fill('12')
@@ -84,10 +85,71 @@ try {
   }
   const render = await call('render.preview', { assetId })
   assert.equal(render.data, first.result.data)
-  writeFileSync(join(dir, flat ? 'copper-potion-32.png' : 'woodland-lantern-32.png'), Buffer.from(render.data, 'base64'))
+  writeFileSync(join(dir, scoped ? 'scoped-potion-before.png' : flat ? 'copper-potion-32.png' : 'woodland-lantern-32.png'), Buffer.from(render.data, 'base64'))
   const portable = await call('project.export_file', {})
-  writeFileSync(join(dir, flat ? 'copper-potion.spriteforge' : 'woodland-lantern.spriteforge'), Buffer.from(portable.data, 'base64'))
-  if (split) {
+  writeFileSync(join(dir, scoped ? 'scoped-potion-before.spriteforge' : flat ? 'copper-potion.spriteforge' : 'woodland-lantern.spriteforge'), Buffer.from(portable.data, 'base64'))
+  if (scoped) {
+    const button = (name, root=page) => root.getByRole('button',{name,exact:true})
+    const original = decode(Buffer.from(render.data,'base64'))
+    const from = hex(get(original,14,5))
+    assert.equal(hex(get(original,12,13)),from)
+    const { style } = await call('style.get',{})
+    const to = ['#7163be','#e96b36',...style.palette].find(ink=>style.palette.includes(ink)
+      && !first.result.metrics.paletteUsed.includes(ink))
+    assert.ok(to)
+    const layer = committed.result.asset.layers.find(l=>l.name==='Source '+from)
+    await page.locator('[data-layer="'+layer.id+'"]').click()
+    await page.locator('[data-do="tool:select"]').click()
+    const canvas = page.locator('#canvas')
+    await page.waitForFunction(() => Boolean(document.querySelector('#canvas').dataset.ready))
+    const box = await canvas.boundingBox()
+    const pt = (x,y) => [box.x+(x+.5)*box.width/32, box.y+(y+.5)*box.height/32]
+    const selected = page.waitForResponse(r => r.url().endsWith('/api/call') &&
+      r.request().postDataJSON()?.tool === 'selection.create_mask')
+    await page.mouse.move(...pt(12,13))
+    await page.mouse.down()
+    await page.mouse.move(...pt(19,22),{steps:5})
+    await page.mouse.up()
+    const selection = await (await selected).json()
+    assert.ok(selection.ok, selection.error?.message)
+    await button('Layer actions').click()
+    await button('Replace a color in this layer').click()
+    assert.equal(await dialog.getByLabel('Limit to the canvas selection').isChecked(),true)
+    await dialog.locator('[name=to]').selectOption(to)
+    const submit = page.waitForResponse(r => r.url().endsWith('/api/call') &&
+      r.request().postDataJSON()?.tool === 'palette.map_layers')
+    await button('Apply',dialog).click()
+    const changed = await (await submit).json()
+    assert.ok(changed.ok,changed.error?.message)
+    assert.equal(changed.result.changedPixels,80)
+    assert.equal(changed.version,selection.version+1)
+    const editedPNG = (await call('export.asset',{assetId,format:'png'})).data
+    const edited = decode(Buffer.from(editedPNG,'base64'))
+    for (let y=0;y<32;y++) for(let x=0;x<32;x++) {
+      const before=get(original,x,y), after=get(edited,x,y)
+      if (x>=12 && x<=19 && y>=13 && y<=22) {
+        assert.equal(hex(after),to)
+        assert.equal(after[3],before[3])
+      } else assert.deepEqual(after,before)
+    }
+    const undone = page.waitForResponse(r => r.url().endsWith('/api/call') &&
+      r.request().postDataJSON()?.tool === 'history.undo')
+    await button('Undo (Ctrl+Z)').click()
+    assert.ok((await (await undone).json()).ok)
+    assert.equal((await call('render.preview',{assetId})).data,render.data)
+    const replay = await mcp.callTool({name:'system.invoke',arguments:{tool:'palette.map_layers',
+      args:{assetId,layerIds:[layer.id],mapping:[{from,to}],selectionOnly:true}}})
+    assert.equal(replay.isError??false,false,JSON.stringify(replay.structuredContent))
+    assert.equal((await call('export.asset',{assetId,format:'png'})).data,editedPNG)
+    const sheet=bitmap(71,32)
+    blit(sheet,original,0,0)
+    blit(sheet,edited,39,0)
+    writeFileSync(join(dir,'SpriteForge-Qapaq-ve-suse.png'),png(resize(sheet,568,256)))
+    writeFileSync(join(dir,'scoped-potion-after.png'),Buffer.from(editedPNG,'base64'))
+    const savedProject=await call('project.export_file',{})
+    writeFileSync(join(dir,'scoped-potion.spriteforge'),Buffer.from(savedProject.data,'base64'))
+    console.log('SCOPED_RECOLOR_OK: changed exactly 80 glass pixels; 12 cap pixels, outline and alpha preserved; one UI undo and byte-identical MCP.')
+  } else if (split) {
     const original = decode(Buffer.from(render.data,'base64'))
     const reds = new Map()
     for (let i=0;i<original.data.length;i+=4) {

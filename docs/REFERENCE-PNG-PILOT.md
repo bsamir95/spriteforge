@@ -14,6 +14,12 @@ Choose **Layer layout → Separate by palette color** before previewing. Spritef
 
 Select the color layer, then **Layer actions → Replace a color in this layer**. The change uses a project palette color and changes only matching pixels on the selected layer. Use the color picker to identify the current color if you have already edited that layer. Save a native `.spriteforge` file to retain the layers; PNG export flattens them as usual.
 
+For a static sprite, use **Select** to draw a rectangle (or choose another selection shape) over the area you want to recolor. The layer dialog defaults to **Limit to the canvas selection** when available. The command matches both the chosen color and the selection, so a cap sharing the glass color stays untouched when only the glass is selected. Clear the checkbox to recolor the whole layer. One Undo restores the prior pixels. This does not recognize objects or animate recoloring.
+
+For MCP, make a mask with `selection.create_mask` and set `selectionOnly: true` in `palette.map_layers`. Pin the project version after creating the mask when applying a reviewed edit. The scope supports static raster sprites without a rig or attached layers; the whole-layer mode still handles animation cels as before. An empty or nonmatching selection cannot create a revision.
+
 MCP agents can call `reference.prepare_preview` and inspect its native image along with `metrics`. To save the exact reviewed result, pass the same inputs plus the returned `fingerprint` and `expectedVersion` to `reference.prepare_asset` (`expectedVersion` belongs on the outer `system.invoke` envelope in compact MCP). The save rejects stale project versions and output previews that no longer match.
 
 `node --test tests/reference-import.test.js` checks determinism, no preview writes, invalid inputs, stale versions, pixel equality, editability and project reopening. `node scripts/check-reference-import.js` runs the browser and actual compact MCP, on an original synthetic lantern cutout; pass `--flat-edge` to repeat the proof on a synthetic potion with a solid background, and use `SPRITEFORGE_CHROMIUM` to select the executable. Pass `--by-color` to also create palette layers and recolor one via the browser, verifying the untouched pixels and saving a native project.
+
+Pass `--selection` for the shared-swatch example. It checks an 80-pixel body edit, 12 untouched same-color cap pixels, exact Undo, and byte-identical PNG output through compact MCP.

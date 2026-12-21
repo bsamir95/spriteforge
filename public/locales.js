@@ -1,5 +1,8 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Limit to the canvas selection": ["Yalnız seçilmiş sahəni dəyiş", "Только выделенная область"],
+  "Selection-only recolor is available for static raster sprites. This edit affects the whole layer.": ["Sahə üzrə rəng dəyişimi yalnız statik rastr sprite-larında işləyir. Bu əməliyyat bütün qata tətbiq olunur.", "Перекраска выделения доступна для статичных растровых спрайтов. Эта операция изменяет весь слой."],
+  "No pixels of that color in the canvas selection": ["Seçilmiş sahədə bu rəngdə piksel yoxdur.", "В выделенной области нет пикселей этого цвета."],
   "Current color": ["Cari rəng", "Текущий цвет"],
   "New color": ["Yeni rəng", "Новый цвет"],
   "Layer layout": ["Qatların quruluşu", "Структура слоёв"],

@@ -1769,13 +1769,19 @@ export async function panelAction(key, v, el) {
       const layerId = l.id
       const originalColor = /^Source (#[0-9a-f]{6})$/i.exec(l.name)?.[1] ?? s.fg
       const inks = p.style.palette
+      const hasSelection = a.hasSelection
+      const version = s.version
+      const scoped = hasSelection && a.frames.length === 1 && !a.skeleton && !a.rigs?.length && !l.attachment
       return dialog('Replace a color in this layer', 'palette',
         info('Only matching pixels on the selected layer change; all other layers stay the same.') +
+        (scoped ? tick('selectionOnly', 'Limit to the canvas selection', true) : hasSelection
+          ? info('Selection-only recolor is available for static raster sprites. This edit affects the whole layer.') : '') +
         split(field('from', 'Current color', originalColor, 'text', 'required pattern="#[0-9a-fA-F]{6}" maxlength="7"'),
           opts('to', 'New color', inks, inks.find(ink => ink !== originalColor))),
-        'Apply', ({ from, to }) => {
+        'Apply', ({ from, to, selectionOnly }) => {
           if (from.toLowerCase() === to.toLowerCase()) throw Error(t('Choose a different replacement color.'))
-          return apply('palette.map_layers', { layerIds: [layerId], mapping: [{ from, to }] })
+          const scope = selectionOnly ? { selectionOnly: true, expectedVersion: version } : {}
+          return apply('palette.map_layers', { layerIds: [layerId], mapping: [{ from, to }], ...scope })
         })
     }
     case 'rotate':

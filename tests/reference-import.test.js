@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Engine } from '../core/index.js'
 import { bitmap, decode, get, hex, png, set } from '../core/raster.js'
-import { flatPotionReference, referenceCutout } from './fixtures/reference-cutout.js'
+import { flatPotionReference, referenceCutout, sharedSwatchPotion } from './fixtures/reference-cutout.js'
 
 test('reference preview is read-only; reviewed draft is exact, palette-mapped and editable', t => {
   const engine = new Engine(':memory:')
@@ -174,4 +174,49 @@ test('large palette split reports the layer limit without saving', t => {
   assert.equal(e.call('reference.prepare_preview',args).result.metrics.paletteUsed.length,25)
   assert.match(e.call('reference.prepare_preview',{...args,layerMode:'by-color'}).error.message,/more than 24 colors/)
   assert.deepEqual(e.store.row('woodland'),head)
+})
+
+test('scope follows the canvas selection, preserves same-swatch pixels elsewhere and undoes cleanly', t => {
+  const e = new Engine(':memory:')
+  t.after(() => e.store.db.close())
+  const call = (tool, args) => {
+    const r = e.call(tool,args)
+    assert.ok(r.ok,r.error?.message)
+    return r
+  }
+  const data = sharedSwatchPotion().toString('base64')
+  const args = { data, layerMode:'by-color' }
+  const preview = call('reference.prepare_preview',args)
+  const { assetId,asset } = call('reference.prepare_asset',{...args,
+    expectedVersion:preview.version,fingerprint:preview.result.fingerprint}).result
+  const before = () => call('render.preview',{assetId}).result.data
+  const original = decode(Buffer.from(before(),'base64'))
+  const from = hex(get(original,14,5))
+  const to = call('style.get').result.style.palette.find(c=>!preview.result.metrics.paletteUsed.includes(c))
+  const layer = asset.layers.find(l=>l.name==='Source '+from)
+  const edit = { assetId,layerIds:[layer.id],mapping:[{from,to}],selectionOnly:true }
+  assert.match(e.call('palette.map_layers',edit).error.message,/selection first/)
+  call('selection.create_mask',{assetId,mode:'rectangle',x:1,y:1,width:1,height:1})
+  const blankVersion = e.store.row('woodland').version
+  assert.match(e.call('palette.map_layers',edit).error.message,/No pixels/)
+  assert.equal(e.store.row('woodland').version,blankVersion)
+  // Put the color layer at a non-zero canvas position; the selection is in canvas coordinates.
+  call('layer.update',{assetId,layerId:layer.id,patch:{x:2,y:1}})
+  const selected = call('selection.create_mask',{assetId,mode:'rectangle',x:14,y:14,width:8,height:10})
+  const last = before()
+  const base = decode(Buffer.from(last,'base64'))
+  assert.equal(hex(get(base,16,6)),from)
+  const changed = call('palette.map_layers',{...edit,expectedVersion:selected.version})
+  assert.equal(changed.version,selected.version+1)
+  assert.equal(changed.result.changedPixels,80)
+  const after = decode(Buffer.from(before(),'base64'))
+  for (let y=0;y<32;y++) for (let x=0;x<32;x++) {
+    const pixel=get(after,x,y), old=get(base,x,y)
+    if (x>=14 && x<=21 && y>=14 && y<=23 && old[3] && hex(old)===from) {
+      assert.equal(hex(pixel),to)
+      assert.equal(pixel[3],old[3])
+    } else assert.deepEqual(pixel,old)
+  }
+  call('history.undo')
+  assert.equal(before(),last)
 })
