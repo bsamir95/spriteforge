@@ -90,7 +90,9 @@ npm ci
 npm start
 ```
 
-Open [http://127.0.0.1:4173](http://127.0.0.1:4173) and try the bundled **Woodland Tales** project. The top-bar **Help** button opens the interactive Quick Start. Choose **Draw an object**, **Build a playable map**, or **Make a playable character** to see three steps and open each tool directly. In **Settings → General**, choose English, Azərbaycanca, or Русский. English is the default. Language, theme, and canvas preferences are saved in the browser.
+Open [http://127.0.0.1:4173](http://127.0.0.1:4173) and try the bundled **Woodland Tales** project. The top-bar **Help** button opens the interactive Quick Start. Choose **Draw a vector prop**, **Build a playable map**, or **Make a playable character** for a three-step guide. Use **Draw pixel art** to open a blank raster canvas, or **Reference Studio** to work from an existing image. For two ground textures, choose **Start with your own PNGs** in Tileset Creator; each tile must be 32×32 px. In **Settings → General**, choose English, Azərbaycanca, or Русский. English is the default. Language, theme, and canvas preferences are saved in the browser.
+
+![SpriteForge Quick Start in Chromium, showing separate pixel, reference, vector, map, and character entry points](docs/images/native/quick-start-desktop.png)
 
 If that port is busy, set `PORT` to `0` and open the URL printed in the terminal. Stop the server with **Ctrl+C**. For a fixed alternative port, use `$env:PORT=4190` in PowerShell or `export PORT=4190` in Bash or Zsh before starting the server. Preferences belong to each browser origin, including its port.
 
@@ -199,7 +201,7 @@ Local procedural workflows use no paid services or API keys. OpenAI, ComfyUI, an
 
 ## Development and checks
 
-This branch is the **0.5.0 development preview**, not a published release, npm registry package, or desktop installer. [0.5.0 preview notes](docs/RELEASE-0.5.0.md) · [Latest published source preview: 0.4.0](docs/RELEASE-0.4.0.md) · [Support matrix and roadmap](docs/ROADMAP.md)
+This source is the **0.5.0 development preview**, not a published release, npm registry package, or desktop installer. [0.5.0 preview notes](docs/RELEASE-0.5.0.md) · [Latest published source preview: 0.4.0](docs/RELEASE-0.4.0.md) · [Support matrix and roadmap](docs/ROADMAP.md)
 
 Run `npm test` for engine, renderer, and transport tests. GitHub Actions is configured for Windows, macOS, and Linux with Node.js 24, plus a Chromium editor check on Linux. See [Contributing](CONTRIBUTING.md) for browser tests and packaging.
 

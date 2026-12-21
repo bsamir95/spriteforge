@@ -17,7 +17,9 @@ npm ci
 npm start
 ```
 
-[127.0.0.1:4173](http://127.0.0.1:4173) ünvanını açın. **Settings → General → Interface language** bölməsindən Azərbaycanca, English və ya Русский seçin. Standart dil ingiliscədir. **Kömək** düyməsində **İşə başlama** bələdçisini açın. Obyekt, xəritə və ya personaj seçəndə üç addımı və həmin alətlərin düymələrini görəcəksiniz.
+[127.0.0.1:4173](http://127.0.0.1:4173) ünvanını açın. **Settings → General → Interface language** bölməsindən Azərbaycanca, English və ya Русский seçin. Standart dil ingiliscədir. **Kömək** düyməsində **İşə başlama** bələdçisini açın. Vektor obyekti, oynana bilən xəritə və personaj üçün üçaddımlı bələdçi var. Boş piksel kətanı üçün **Piksel rəsmi çək**, hazır şəkli redaktə etmək üçün **Reference Studio** düyməsini seçin. İki zəmin teksturanızı gətirmək üçün Tileset Creator-da **Öz PNG-lərinlə başla** seçin; hər plitə 32×32 pikseldir.
+
+![SpriteForge-un dar ekranda Azərbaycanca Quick Start bələdçisi](images/native/quick-start-az.png)
 
 Eyni əmrlər Windows, macOS və Linux üçün nəzərdə tutulub. Port tutulubsa, PowerShell-də `$env:PORT=0`, Bash və Zsh-də `export PORT=0` yazıb serveri yenidən başladın. Terminalda göstərilən ünvanı açın. Bu versiya lokal Node.js serveri tələb edir.
 
@@ -48,7 +50,7 @@ Mənbə kodundan başladıqda layihələr `data/studio.sqlite` faylında saxlan�
 
 Avtomatik hissə təklifi sınaq mərhələsindədir. Fənərdə metalın konturu taxta və şüşə ilə eyni rəngi paylaşdığı üçün avtomatik seçim nəticə vermədi. Əl ilə seçim və rəng filtri palitra hazırlığından sonra **189 metal pikselini** dəyişdi, taxta ilə şüşənin **805 pikseli** isə olduğu kimi qaldı.
 
-Bu branch **0.5.0 inkişaf versiyasıdır**; son yayımlanmış mənbə versiyası **0.4.0** olaraq qalır. Son sınaqda **287 test keçdi**, 1 opsional test buraxıldı. Müstəqil ilk istifadəçi sınağı aparılmayıb.
+Bu mənbə **0.5.0 inkişaf versiyasıdır**; son yayımlanmış mənbə versiyası **0.4.0** olaraq qalır. Son sınaqda **287 test keçdi**, 1 opsional test buraxıldı. Müstəqil ilk istifadəçi sınağı aparılmayıb.
 
 ## Personaj və animasiya studiyası
 

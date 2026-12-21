@@ -1,6 +1,6 @@
 # SpriteForge 0.5.0 · Development preview
 
-This is the development branch for 0.5.0, not a tagged or published release. The last published source preview remains [0.4.0](RELEASE-0.4.0.md). Run from source with Node.js 24, `npm ci`, and `npm start`. No installers, registry publication, or itch.io update are included here.
+This is development source for 0.5.0, not a tagged or published release. The last published source preview remains [0.4.0](RELEASE-0.4.0.md). Run from source with Node.js 24, `npm ci`, and `npm start`. No installers, registry publication, or itch.io update are included here.
 
 ## Highlights
 
@@ -15,3 +15,5 @@ This is the development branch for 0.5.0, not a tagged or published release. The
 - The candidate does not demonstrate automatic separation of shared contours. An independent first-use trial and Unity Editor playback were not verified.
 
 See the [README](../README.md#reference-studio) for the workflow and the [roadmap](ROADMAP.md) for what is supported and what remains open.
+
+For the incremental stabilization work, see [Phase 1 evidence and remaining checks](PHASE-1-STABILITY.az.md).
