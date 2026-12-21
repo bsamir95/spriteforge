@@ -274,7 +274,7 @@ function options() {
   if(s.tool==='select'){
     if(['rectangle-add','mask-add'].includes(s.selectMode)){ic='plus';title='Add to selection'}
     else if(['rectangle-remove','mask-remove'].includes(s.selectMode)){ic='minus';title='Subtract from selection'}
-    else if(s.selectMode==='lasso'){ic='scan';title='Freehand lasso'}
+    else if(selectionLasso(s.selectMode)){ic='scan';title=s.selectMode==='lasso-add'?'Add with lasso':s.selectMode==='lasso-remove'?'Subtract with lasso':'Freehand lasso'}
   }
   let shape = ['rectangle', 'ellipse'].includes(s.tool)
   const axes = s.mirror !== 'none' && !asset().skeleton && ['x', 'y'].map(axis => (s.mirror === axis || s.mirror === 'both')
@@ -1177,7 +1177,7 @@ ws.onpointerdown = (e) => {
   if (!asset() || e.target.closest('button,#rail,#view') || playing || drag || mirrorGuides.dragging) return
   let tool = e.button === 1 || s.space ? 'hand' : s.tool
   if (!e.target.closest('#board') && tool !== 'hand') return
-  let [x, y] = pos(e,tool==='select'&&s.selectMode==='lasso')
+  let [x, y] = pos(e,tool==='select'&&selectionLasso(s.selectMode))
   if (tool === 'zoom') return zoom(e.shiftKey ? -1 : 1)
   const cv = $('#canvas')
   if (tool !== 'hand' && (!cv.dataset.url || cv.dataset.ready !== cv.dataset.url)) return
@@ -1215,7 +1215,7 @@ ws.onpointerdown = (e) => {
 ws.oncontextmenu = (e) => e.preventDefault()
 ws.onpointermove = (e) => {
   if (!asset()) return
-  let [x, y] = pos(e,drag?.selectMode==='lasso'&&drag?.tool==='select')
+  let [x, y] = pos(e,selectionLasso(drag?.selectMode)&&drag?.tool==='select')
   $('#coords').textContent = e.target.closest('#board') ? `X ${x}   Y ${y}` : ''
   if (!drag || drag.pointerId!==e.pointerId) return
   if (drag.tool === 'hand') {
@@ -1226,7 +1226,7 @@ ws.onpointermove = (e) => {
   }
   let pts = drag.points
   if (pts.at(-1)[0] === x && pts.at(-1)[1] === y) return
-  if (['pencil', 'eraser'].includes(drag.tool) || (drag.tool==='select' && (selectionBrush(drag.selectMode)||drag.selectMode==='lasso'))) pts.push([x, y])
+  if (['pencil', 'eraser'].includes(drag.tool) || (drag.tool==='select' && (selectionBrush(drag.selectMode)||selectionLasso(drag.selectMode)))) pts.push([x, y])
   else pts[1] = [x, y]
   ghost()
 }
@@ -1235,7 +1235,8 @@ const mirrorAxes = a => a.skeleton ? {} : {
   ...(['y','both'].includes(s.mirror) && s.mirrorY !== undefined ? { mirrorY: s.mirrorY } : {}),
 }
 const selectionBrush=mode=>['mask-add','mask-remove'].includes(mode)
-const selectionCombine=mode=>mode==='rectangle-add'?'add':mode==='rectangle-remove'?'subtract':undefined
+const selectionLasso=mode=>['lasso','lasso-add','lasso-remove'].includes(mode)
+const selectionCombine=mode=>['rectangle-add','lasso-add'].includes(mode)?'add':['rectangle-remove','lasso-remove'].includes(mode)?'subtract':undefined
 function ghost() {
   let { points, tool, color, selectMode } = drag
   if (tool === 'hand') return
@@ -1247,7 +1248,7 @@ function ghost() {
   ctx.globalAlpha = tool === 'select' ? 0.35 : s.opacity / 100
   ctx.strokeStyle = ctx.fillStyle = tool === 'eraser' ? '#777777' : tool === 'select' ? '#bb9aff' : color
   const a = asset(), l = layer()
-  if(tool==='select' && selectMode==='lasso') {
+  if(tool==='select' && selectionLasso(selectMode)) {
     ctx.save()
     ctx.lineWidth=.4
     ctx.lineJoin='round'
@@ -1307,11 +1308,11 @@ function cancelCanvasDrag() {
   const {pointerId,tool,selectMode}=drag
   drag=null
   if(ws.hasPointerCapture(pointerId)) ws.releasePointerCapture(pointerId)
-  if(tool==='select'&&selectMode==='lasso') resetLasso()
+  if(tool==='select'&&selectionLasso(selectMode)) resetLasso()
   renderImage()
 }
 function resetLasso() {
-  if(s.selectMode!=='lasso') return
+  if(!selectionLasso(s.selectMode)) return
   s.selectMode='rectangle'
   options()
   icons()
@@ -1320,7 +1321,7 @@ ws.onpointercancel = e => {
   if(drag?.pointerId===e.pointerId) cancelCanvasDrag()
 }
 ws.onlostpointercapture = e => {
-  if(drag?.pointerId===e.pointerId&&drag.tool==='select'&&drag.selectMode==='lasso') cancelCanvasDrag()
+  if(drag?.pointerId===e.pointerId&&drag.tool==='select'&&selectionLasso(drag.selectMode)) cancelCanvasDrag()
 }
 ws.onpointerup = e => {
   if (!drag || drag.pointerId!==e.pointerId) return
@@ -1331,7 +1332,7 @@ ws.onpointerup = e => {
     renderImage()
     return
   }
-  if(tool==='select'&&selectMode==='lasso'){
+  if(tool==='select'&&selectionLasso(selectMode)){
     const end=pos(e,true)
     if(end[0]!==points.at(-1)[0]||end[1]!==points.at(-1)[1]) points.push(end)
     // Drop intermediate points on a straight segment, but preserve turns and reversals.
@@ -1349,7 +1350,7 @@ ws.onpointerup = e => {
     if(!valid) return toast('Trace around an area instead of drawing a line.')
     if(path.length>2048||path.length*asset().width*asset().height>1e8) return toast('Simplify this lasso')
     resetLasso()
-    return run(change('selection.polygon',{assetId:s.id,points:path}))
+    return run(change('selection.polygon',{assetId:s.id,points:path,combine:selectionCombine(selectMode)}))
   }
   let [x, y] = points[0],
     [u, v] = points.at(-1),
@@ -1417,7 +1418,7 @@ ws.onpointerup = e => {
 document.onkeydown = (e) => {
   if (e.isComposing || e.altKey || $('dialog').open || e.target.closest('input,select,textarea,[contenteditable=true]')) return
   let k = e.key.toLowerCase()
-  if(k==='escape'&&drag?.tool==='select'&&drag.selectMode==='lasso'){
+  if(k==='escape'&&drag?.tool==='select'&&selectionLasso(drag.selectMode)){
     e.preventDefault()
     return cancelCanvasDrag()
   }

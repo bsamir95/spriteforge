@@ -1105,14 +1105,16 @@ export async function panelAction(key, v, el) {
       return openReferenceStudio({asset:a,layer:l,t,go:key=>run(action(key))})
     case 'referenceSelect':
     case 'referenceLasso':
+    case 'referenceLassoAdd':
+    case 'referenceLassoRemove':
     case 'referenceSelectAdd':
     case 'referenceSelectRemove':
-      if(['referenceSelectAdd','referenceSelectRemove'].includes(key)&&!a?.hasSelection)return
+      if(['referenceSelectAdd','referenceSelectRemove','referenceLassoAdd','referenceLassoRemove'].includes(key)&&!a?.hasSelection)return
       if(s.mode!=='studio')await action('studio')
-      s.selectMode=key==='referenceLasso'?'lasso':key==='referenceSelectAdd'?'rectangle-add':key==='referenceSelectRemove'?'rectangle-remove':'rectangle'
+      s.selectMode=key==='referenceLassoAdd'?'lasso-add':key==='referenceLassoRemove'?'lasso-remove':key==='referenceLasso'?'lasso':key==='referenceSelectAdd'?'rectangle-add':key==='referenceSelectRemove'?'rectangle-remove':'rectangle'
       await action('tool:select')
       document.body.classList.remove('mobile-left','mobile-right')
-      return toast(t(key==='referenceLasso'?'Trace around the part, then release to close the selection. Escape cancels.':key==='referenceSelectAdd'?'Drag over the area to include it in the selection.':key==='referenceSelectRemove'?'Drag across the unwanted area to remove it from the selection, not the image.':'Drag over the area to select it. Reopen Reference Studio afterward.'))
+      return toast(t(key==='referenceLassoAdd'?'Trace an area to add to the selection. Escape cancels.':key==='referenceLassoRemove'?'Trace an area to subtract from the selection. No pixels are erased. Escape cancels.':key==='referenceLasso'?'Trace around the part, then release to close the selection. Escape cancels.':key==='referenceSelectAdd'?'Drag over the area to include it in the selection.':key==='referenceSelectRemove'?'Drag across the unwanted area to remove it from the selection, not the image.':'Drag over the area to select it. Reopen Reference Studio afterward.'))
     case 'referenceImport':
       return referenceImportDialog()
     case 'customCharacter':
@@ -1709,6 +1711,8 @@ export async function panelAction(key, v, el) {
         ...(a.hasSelection
           ? [
               null,
+              ['selectMode:lasso-add', 'plus', 'Add with lasso'],
+              ['selectMode:lasso-remove', 'minus', 'Subtract with lasso'],
               ['selectMode:rectangle-add', 'plus', 'Add rectangle to selection'],
               ['selectMode:rectangle-remove', 'minus', 'Remove rectangle from selection'],
               ['selectMode:mask-add', 'plus', 'Selection brush: add pixels'],
@@ -1723,7 +1727,7 @@ export async function panelAction(key, v, el) {
     case 'selectMode':
       s.selectMode = v
       await action('tool:select')
-      toast(t(v==='lasso'?'Trace around the part, then release to close the selection. Escape cancels.':v==='rectangle-add'?'Add rectangle to selection':v==='rectangle-remove'?'Remove rectangle from selection':v==='mask-add'?'Selection brush: add pixels':v==='mask-remove'?'Selection brush: remove pixels':
+      toast(t(v==='lasso-add'?'Trace an area to add to the selection. Escape cancels.':v==='lasso-remove'?'Trace an area to subtract from the selection. No pixels are erased. Escape cancels.':v==='lasso'?'Trace around the part, then release to close the selection. Escape cancels.':v==='rectangle-add'?'Add rectangle to selection':v==='rectangle-remove'?'Remove rectangle from selection':v==='mask-add'?'Selection brush: add pixels':v==='mask-remove'?'Selection brush: remove pixels':
         '{type} selection', { type: optionLabel(v) }))
       return
     case 'filterSelection':

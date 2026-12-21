@@ -106,6 +106,32 @@ try {
       await page.mouse.move(...point(9,9))
       await page.mouse.up()
       assert.ok((await(await rectangle).json()).ok)
+      await button(await open(),'Add with lasso').click()
+      const follow=async vertices=>{
+        const pending=response('selection.polygon')
+        if(width===390){
+          const cdp=await page.context().newCDPSession(page)
+          for(const [i,xy] of vertices.entries()){
+            const [x,y]=point(...xy)
+            await cdp.send('Input.dispatchTouchEvent',{type:i?'touchMove':'touchStart',touchPoints:[{x,y}]})
+          }
+          await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+          await cdp.detach()
+        }else{
+          await page.mouse.move(...point(...vertices[0]))
+          await page.mouse.down()
+          for(const xy of vertices.slice(1)) await page.mouse.move(...point(...xy))
+          await page.mouse.up()
+        }
+        const res=await pending
+        assert.ok((await res.json()).ok)
+        return res.request().postDataJSON().args.combine
+      }
+      assert.equal(await follow([[10,7],[12,7],[12,10],[10,10]]),'add')
+      await button(page,'Selection controls').click()
+      await button(page,'Subtract with lasso').click()
+      assert.equal(await follow([[5,7],[7,7],[7,9],[5,9]]),'subtract')
+      assert.deepEqual(writes,['selection.polygon','selection.create_mask','selection.polygon','selection.polygon'])
       assert.deepEqual(errors,[])
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width)
       console.log(width+' px: lasso entry, guards, exact outline, rectangle restored')
