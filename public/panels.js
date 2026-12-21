@@ -44,6 +44,7 @@ import { openReferenceStudio } from './reference-studio-panel.js'
 import { openComponentReshape,supportsComponentReshape } from './component-reshape-panel.js'
 import { openReferenceComponent,supportsReferenceComponent } from './reference-component-panel.js'
 import { openSelectionColors } from './selection-colors-panel.js'
+import { openEditableAssetImport, supportsEditableAssetExport } from './editable-asset-panel.js'
 import { openMaterialFinish, supportsMaterialFinish } from './material-finish-panel.js'
 import { openPixelEffects, supportsPixelEffects } from './pixel-effects-panel.js'
 import { openNineSlice, supportsNineSlice } from './nine-slice-panel.js'
@@ -161,12 +162,13 @@ async function exportDialog() {
             status: t(a.status),
           }),
       ) +
-      info('Game export makes files for another app. To keep editing layers and rigs here, save an editable project.') +
+      info('Use Editable asset to move one layered sprite. Save an editable project to keep the full project or a rig.') +
       '<div class="row">' +
       '<button id="export-keep-project" class="outline" type="button">' + esc(t('Save editable project')) + '</button>' +
       '<button id="export-open-recovery" class="outline" type="button">' + esc(t('Backup & recovery')) + '</button></div>' +
       opts('format', 'Format', [
         ['png', 'PNG · current frame'],
+        ...(supportsEditableAssetExport(a)?[['editable-asset', 'Editable asset · keep layers (ZIP)']]:[]),
         ['reusable', 'Reusable asset · PNG + JSON'],
         ['svg', 'SVG · vector paths and embedded raster layers'],
         ['sheet', 'Sprite sheet · PNG + JSON'],
@@ -208,7 +210,9 @@ async function exportDialog() {
     async (f) => {
       let { format, tag, ...args } = f,
         r
-      if (format === 'reusable') r = await api('export.reusable_asset', { assetId: s.id, frame: s.frame })
+      if(s.projectId!==projectId)throw Error(t('Project changed'))
+      if (format === 'editable-asset') r=await api('editable_asset.export',{assetId:a.id})
+      else if (format === 'reusable') r = await api('export.reusable_asset', { assetId: s.id, frame: s.frame })
       else if (format === 'svg') r = await api('export.svg', { assetId: s.id, frame: s.frame })
       else if (format === 'directions') r = await api('character.export_direction_set', { assetId: s.id, columns: args.columns || 16, ...(tag ? { tags: [tag] } : {}) })
       else if (format === 'godot-set') r = await api('export.engine', { engine: 'godot', ids: directionEntries(a).map(([, id]) => id) })
@@ -234,7 +238,9 @@ async function exportDialog() {
   const format = $('[name=format]')
   const updateFormat = () => {
     const value = format.value
-    const guidance = ['sheet','directions','clips','frames','atlas'].includes(value)
+    const guidance = value==='editable-asset'
+      ? 'Keeps one static sprite and its layers. Does not include the project, history, animation or rig.'
+      : ['sheet','directions','clips','frames','atlas'].includes(value)
       ? 'Frames and metadata only. The editable layers and rig are not included.'
       : ['godot','godot-set','phaser','unity'].includes(value)
         ? 'Runtime images and animation metadata. This does not save the editable project.'
@@ -247,7 +253,7 @@ async function exportDialog() {
     $('#packing').hidden = !['atlas', 'sheet', 'clips', 'directions'].includes(value)
     $('#exportClip').hidden = !['sheet', 'gif', 'apng', 'frames', 'directions'].includes(value)
     $('#directionExportHelp').hidden = value !== 'directions'
-    $('#scale').hidden = ['project', 'approved', 'json', 'svg', 'godot', 'phaser', 'unity', 'directions', 'godot-set', 'reusable'].includes(value)
+    $('#scale').hidden = ['project', 'approved', 'json', 'svg', 'godot', 'phaser', 'unity', 'directions', 'godot-set', 'reusable', 'editable-asset'].includes(value)
     $('[name=columns]').parentElement.hidden = value === 'atlas'
     for (const key of ['padding', 'extrude', 'trim']) $(`[name=${key}]`).parentElement.hidden = value === 'directions'
   }
@@ -1079,6 +1085,7 @@ export async function panelAction(key, v, el) {
         ['customCharacter', 'user-round-plus', 'Build your character'],
         ['generate', 'sparkles', 'Generate asset'],
         ['import', 'import', 'Import PNG'],
+        ['importEditableAsset', 'package-open', 'Import editable asset ZIP'],
         ['referenceImport', 'image', 'Prepare reference image'],
         ['referenceStudio', 'scan', 'Reference Studio'],
         ['importStyleSVG', 'shapes', 'Import SVG as linked styles'],
@@ -2697,6 +2704,7 @@ export async function panelAction(key, v, el) {
     case 'importMenu':
       return menu(el, [
         ['import', 'image', 'Import PNG'],
+        ['importEditableAsset', 'package-open', 'Import editable asset ZIP'],
         ['referenceImport', 'image', 'Prepare reference image'],
         ['referenceStudio', 'scan', 'Reference Studio'],
         ['importDirectionSet', 'package-open', 'Import directional animation ZIP'],
@@ -2796,6 +2804,10 @@ export async function panelAction(key, v, el) {
       form.addEventListener('change', sync)
       sync()
       break
+    }
+    case 'importEditableAsset': {
+      const projectId=s.projectId
+      return openEditableAssetImport({api,change,t,sameProject:()=>s.projectId===projectId})
     }
     case 'importReusablePack':
     case 'importReusableAsset': {
