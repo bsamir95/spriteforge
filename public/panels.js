@@ -37,6 +37,7 @@ import { openMeshPanel } from './mesh-panel.js'
 import { openKitEdit } from './kit-edit-panel.js'
 import { openMaterialExamples } from './material-examples-panel.js'
 import { openMaterialRegions } from './material-regions-panel.js'
+import { openDetailContrast,supportsDetailContrast } from './detail-contrast-panel.js'
 import { openMaterialFinish, supportsMaterialFinish } from './material-finish-panel.js'
 import { openPixelEffects, supportsPixelEffects } from './pixel-effects-panel.js'
 import { openNineSlice, supportsNineSlice } from './nine-slice-panel.js'
@@ -1767,6 +1768,7 @@ export async function panelAction(key, v, el) {
         ...(a && !a.styleFamily && a.frames.length===1 && a.width<=512 && a.height<=512
           ? [['vectorSketch','pen-tool','Draw vector shape']] : []),
         ['vector', 'pen-tool', 'Vector paths'],
+        ...(supportsDetailContrast(a,l) ? [['detailContrast', 'scan-line', 'Detail contrast']] : []),
         ...(supportsMaterialFinish(a, l) ? [
           ...(!a.approved ? [['materialRegions', 'scan', 'Suggest material areas'], ['materialExamples', 'book-open', 'Material examples']] : []),
           ['materialFinish', 'palette', 'Material finish'],
@@ -2680,6 +2682,12 @@ export async function panelAction(key, v, el) {
       if (!supportsMaterialFinish(a,l)||a.approved) return
       const projectId=s.projectId
       return openMaterialExamples({asset:a,layer:l,api,change,t,sameProject:()=>s.projectId===projectId})
+    }
+    case 'detailContrast': {
+      if(!supportsDetailContrast(a,l))return
+      if(!a.hasSelection)return toast('Select a small detail area first')
+      const projectId=s.projectId
+      return openDetailContrast({asset:a,layer:l,style:p.style,currentInk:s.fg,api,change,t,sameProject:()=>s.projectId===projectId})
     }
     case 'materialRegions': {
       if (!supportsMaterialFinish(a,l) || a.approved) return

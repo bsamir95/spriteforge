@@ -1,5 +1,16 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Detail contrast": ["Detalın kontrastı", "Контраст детали"],
+  "Select a small detail area first": ["Əvvəlcə kiçik detalı seç.", "Сначала выделите небольшую деталь."],
+  "Check one swatch inside the selection at actual size. The contrast count is a guide, not a quality score. Save only if the detail reads better.": ["Seçilmiş rəngi 1× ölçüdə yoxla. Kontrast sayı yalnız göstəricidir. Detal daha aydın görünürsə, saxla.", "Проверьте цвет в масштабе 1×. Число границ — ориентир, а не оценка качества. Сохраните, если деталь стала читаемее."],
+  "Low contrast threshold": ["Zəif kontrast həddi", "Порог слабого контраста"],
+  "Compare detail": ["Detalın əvvəl və sonrasına bax", "Сравнить деталь"],
+  "Before detail edit": ["Əvvəl", "До правки"],
+  "After detail edit": ["Sonra", "После правки"],
+  "Enlarged view": ["Böyüdülmüş görünüş", "Увеличенный вид"],
+  "Low-contrast edges: {before} → {after}. Weaker edges: {worse}.": ["Zəif kontrastlı kənarlar: {before} → {after}. Zəifləyən kənarlar: {worse}.", "Слабоконтрастные границы: {before} → {after}. Ослабленные: {worse}."],
+  "No opaque detail boundary to measure.": ["Ölçülə bilən opaq detal sərhədi yoxdur.", "Нет непрозрачной границы детали для измерения."],
+  "No visible pixels of that color in the selected detail": ["Seçilən detalda bu rəngdə görünən piksel yoxdur.", "В выделенной детали нет видимых пикселей этого цвета."],
   "{material} (from generator)": ["{material} (generatordan)", "Материал: {material} (из генератора)"],
   "Suggestions to check": ["Yoxlanmalı təkliflər", "Предложения для проверки"],
   "Optional vision review": ["Görüntü modeli ilə yoxlama (istəyə bağlı)", "Проверка моделью зрения (необязательно)"],
