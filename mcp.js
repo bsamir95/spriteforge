@@ -108,8 +108,8 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
       delete out[key]
     }
   }
-  if (r.tool === 'reference_component.preview' && out) {
-    for (const key of ['before', 'component', 'rest']) if (typeof out[key] === 'string') {
+  if (['reference_component.preview','reference_component.reshape_preview'].includes(r.tool) && out) {
+    for (const key of ['before', 'component', 'rest', 'after']) if (typeof out[key] === 'string') {
       content.push({ type: 'image', mimeType: 'image/png', data: out[key] })
       delete out[key]
     }

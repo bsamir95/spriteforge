@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { execFileSync } from 'node:child_process'
+import { once } from 'node:events'
+import { execFileSync,spawn } from 'node:child_process'
 import { mkdtempSync,rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -105,4 +106,97 @@ test('CLI, SDK and native compact/lean MCP expose identical PNGs without duplica
     assert.deepEqual(remote.structuredContent.result.metrics,expected.result.metrics)
     for(const field of ['before','component','rest'])assert.ok(!(field in remote.structuredContent.result))
   }finally{await client.close();sdk.close()}
+})
+
+test('combined preview and one-copy apply preserve handcart-style remaining artwork, anchors and transparency',t=>{
+  const {e,call,input,select}=fixture(t)
+  select()
+  const opts={...input,axis:'x',seam:2,amount:1}
+  const source=call('asset.inspect',{assetId:input.assetId}).result
+  const review=call('reference_component.reshape_preview',opts)
+  assert.equal(call('workspace.inspect').version,review.version)
+  assert.deepEqual(review.result.metrics,{selectedPixels:6,protectedPixels:0,addedPixels:4,movedPixels:0,
+    beforeBounds:{x:2,y:3,w:3,h:2},afterBounds:{x:1,y:3,w:5,h:2},seams:[2,4],changedPixels:4})
+  const before=decode64(review.result.before),after=decode64(review.result.after)
+  for(let y=0;y<16;y++)for(let x=0;x<16;x++){
+    const expected=y>=3&&y<=4&&x===1?get(before,2,y):y>=3&&y<=4&&x===5?get(before,4,y):get(before,x,y)
+    assert.deepEqual(get(after,x,y),expected)
+  }
+  const applied=call('reference_component.reshape_apply',{...opts,expectedVersion:review.version,fingerprint:review.result.fingerprint})
+  assert.equal(applied.version,review.version+1)
+  const {assetId,layerId}=applied.result
+  assert.notEqual(assetId,input.assetId)
+  assert.equal(call('render.preview',{assetId}).result.data,review.result.after)
+  assert.deepEqual(get(decode64(call('render.preview',{assetId,layerId}).result.data),3,4),translucent)
+  assert.equal(call('render.preview',{assetId,layerId:input.layerId}).result.data,review.result.rest)
+  assert.deepEqual(call('asset.inspect',{assetId:input.assetId}).result,source)
+  assert.deepEqual(e.store.load('woodland').p.assets[assetId].frames[0].overrides,{})
+  assert.ok(call('component_reshape.preview',{assetId,layerId,axis:'x',seam:2,amount:1,anchor:'center'}).ok)
+  call('history.undo')
+  assert.equal(e.call('asset.inspect',{assetId}).ok,false)
+  assert.deepEqual(call('asset.inspect',{assetId:input.assetId}).result,source)
+})
+
+test('combined workflow rejects rest overlap, clear-but-protected destination, off-canvas and each stale pin',t=>{
+  const {e,call,input,select}=fixture(t)
+  const opts={...input,axis:'x',seam:2,amount:1}, preview='reference_component.reshape_preview', apply='reference_component.reshape_apply'
+  select()
+  const review=call(preview,opts)
+  assert.match(e.call(preview,{...opts,amount:3}).error.message,/leave the canvas/i)
+  const pin={expectedVersion:review.version,fingerprint:review.result.fingerprint}
+  assert.equal(e.call(apply,{...opts,...pin,amount:2}).error.code,'CONFLICT')
+  assert.equal(e.call(apply,{...opts,...pin,name:'Another name'}).error.code,'CONFLICT')
+  assert.match(e.call(apply,{...opts,fingerprint:pin.fingerprint}).error.message,/preview/i)
+  assert.equal(call('workspace.inspect').version,pin.expectedVersion)
+  select(1,3,1,1)
+  const regionId=call('protected_regions.save',{assetId:input.assetId,name:'Protected gap'}).result.regionId
+  const selected=select()
+  assert.match(e.call(preview,opts).error.message,/enter a protected area/i)
+  assert.equal(e.call(apply,{...opts,...pin}).error.code,'CONFLICT')
+  assert.equal(call('workspace.inspect').version,selected.version)
+  call('protected_regions.remove',{assetId:input.assetId,regionId})
+  call('selection.create_mask',{assetId:input.assetId,mode:'clear'})
+  call('draw.stroke',{assetId:input.assetId,layerId:input.layerId,kind:'rectangle',filled:true,color:'#eeeeee',points:[[1,3],[1,4]]})
+  select()
+  assert.match(e.call(preview,opts).error.message,/overlap artwork outside the selected component/i)
+})
+
+test('combined CLI, SDK, REST and compact/lean MCP share all four exact PNGs and REST apply matches preview',async t=>{
+  const temp=mkdtempSync(join(tmpdir(),'spriteforge-combined-component-')),database=join(temp,'component.sqlite')
+  t.after(()=>rmSync(temp,{recursive:true,force:true}))
+  const {call,input,select}=fixture(t,database)
+  select()
+  const env={...process.env,SPRITEFORGE_DB:database,PORT:'0'}
+  const sdk=studio({database})
+  const client=new Client({name:'split-reshape-test',version:'1'})
+  const server=spawn(process.execPath,['server.js'],{env})
+  try{
+    const url=String((await once(server.stdout,'data'))[0]).trim().split(' ').at(-1)
+    const rest=async(tool,args)=>await fetch(url+'/api/call',{
+      method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({tool,args}),
+    })
+    await client.connect(new StdioClientTransport({command:process.execPath,args:['mcp.js','--compact','--lean'],env}))
+    const tool='reference_component.reshape_preview',opts={...input,axis:'x',seam:2,amount:1},expected=call(tool,opts)
+    const cli=JSON.parse(execFileSync(process.execPath,['cli.js',tool,JSON.stringify(opts)],{env,encoding:'utf8'}))
+    assert.deepEqual((await sdk.call(tool,opts)).result,expected.result)
+    assert.deepEqual(cli.result,expected.result)
+    const http=await rest(tool,opts)
+    assert.equal(http.status,200)
+    assert.deepEqual((await http.json()).result,expected.result)
+    const remote=await client.callTool({name:'system.invoke',arguments:{tool,args:opts}})
+    assert.equal(remote.isError??false,false,JSON.stringify(remote.structuredContent?.error))
+    const images=['before','component','rest','after']
+    assert.deepEqual(remote.content.filter(c=>c.type==='image').map(c=>c.data),images.map(k=>expected.result[k]))
+    assert.deepEqual(remote.structuredContent.result.metrics,expected.result.metrics)
+    for(const field of images)assert.ok(!(field in remote.structuredContent.result))
+    const pin={expectedVersion:expected.version,fingerprint:expected.result.fingerprint}
+    const applied=await rest('reference_component.reshape_apply',{...opts,...pin})
+    assert.equal(applied.status,200)
+    const {result:{assetId}}=await applied.json()
+    assert.equal(call('render.preview',{assetId}).result.data,expected.result.after)
+    assert.equal((await rest('reference_component.reshape_apply',{...opts,...pin})).status,409)
+  }finally{
+    await client.close();sdk.close()
+    if(server.exitCode===null){const exit=once(server,'exit');server.kill();await exit}
+  }
 })

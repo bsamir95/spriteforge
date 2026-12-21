@@ -9,14 +9,9 @@ const shape={...asset,layerId:id,axis:z.enum(['x','y']),seam:int(0,255),amount:i
 const example={assetId:'cabinet',layerId:'drawer',axis:'x',seam:13,amount:3}
 const encode=image=>png(image).toString('base64')
 
-function plan({p,store},o) {
-  const {a,layer}=materialRasterTarget(p,o)
-  check(layer.opacity===1&&layer.blend==='normal','Reshape needs a fully opaque normal-blend layer')
-  check(a.selection,'Select a component on the canvas first')
-  const raw=store.pixels(a,layer.pixels),{w,h}=raw
-  const selection=store.pixels(a,a.selection), protectedMask=protectedRasterMask(store,a)
-  const before=store.render(a)
-  const others=store.render(a,0,undefined,new Map([[layer.id,bitmap(w,h)]]))
+// Pure geometry shared by direct layer reshapes and static reference extraction.
+export function planReshapePixels({raw,selection,protectedMask,others,overlapError='The reshape would overlap another layer'},o) {
+  const {w,h}=raw
   const owned=bitmap(w,h), finalMask=bitmap(w,h), writes=[], clears=[]
   const along=i=>o.axis==='x'?i%w:Math.floor(i/w)
   const delta=o.axis==='x'?1:w
@@ -70,7 +65,7 @@ function plan({p,store},o) {
   for(const [,i] of writes){
     const at=i*4
     check(!protectedMask?.data[at+3],'The reshape would enter a protected area')
-    check(!others.data[at+3],'The reshape would overlap another layer')
+    check(!others.data[at+3],overlapError)
     check(!raw.data[at+3]||(selected(at)&&movement(along(i))),
       'The reshape would overlap pixels outside the selected component')
   }
@@ -81,13 +76,30 @@ function plan({p,store},o) {
     replacement.data.writeUInt32BE(raw.data.readUInt32BE(from*4),at)
     finalMask.data.writeUInt32BE(0xffffffff,at)
   }
-  const after=store.render(a,0,undefined,new Map([[layer.id,replacement]]))
+  return {replacement,finalMask,metrics:{addedPixels,movedPixels,
+    beforeBounds:bounds(owned),afterBounds:bounds(finalMask),...(centered?{seams:[o.seam,mirrored]}:{})}}
+}
+
+export function countChangedPixels(before,after) {
   let changedPixels=0
   for(let at=0;at<before.data.length;at+=4)
     if(before.data.readUInt32BE(at)!==after.data.readUInt32BE(at))changedPixels++
-  check(changedPixels>0,'The component would not visibly change')
-  const metrics={addedPixels,movedPixels,changedPixels,beforeBounds:bounds(owned),afterBounds:bounds(finalMask),
-    ...(centered?{seams:[o.seam,mirrored]}:{})}
+  return changedPixels
+}
+
+function plan({p,store},o) {
+  const {a,layer}=materialRasterTarget(p,o)
+  check(layer.opacity===1&&layer.blend==='normal','Reshape needs a fully opaque normal-blend layer')
+  check(a.selection,'Select a component on the canvas first')
+  const raw=store.pixels(a,layer.pixels),{w,h}=raw
+  const selection=store.pixels(a,a.selection), protectedMask=protectedRasterMask(store,a)
+  const before=store.render(a)
+  const others=store.render(a,0,undefined,new Map([[layer.id,bitmap(w,h)]]))
+  const geometry=planReshapePixels({raw,selection,protectedMask,others},o)
+  const {replacement,finalMask}=geometry
+  const after=store.render(a,0,undefined,new Map([[layer.id,replacement]]))
+  const metrics={...geometry.metrics,changedPixels:countChangedPixels(before,after)}
+  check(metrics.changedPixels>0,'The component would not visibly change')
   const fingerprint=createHash('sha256')
     .update(JSON.stringify([a.id,layer.id,a.selection,a.protectedRegions,o.axis,o.seam,o.amount,metrics]))
     .update(raw.data).update(before.data).update(others.data).update(after.data)
