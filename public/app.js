@@ -274,6 +274,7 @@ function options() {
   if(s.tool==='select'){
     if(['rectangle-add','mask-add'].includes(s.selectMode)){ic='plus';title='Add to selection'}
     else if(['rectangle-remove','mask-remove'].includes(s.selectMode)){ic='minus';title='Subtract from selection'}
+    else if(s.selectMode==='lasso'){ic='scan';title='Freehand lasso'}
   }
   let shape = ['rectangle', 'ellipse'].includes(s.tool)
   const axes = s.mirror !== 'none' && !asset().skeleton && ['x', 'y'].map(axis => (s.mirror === axis || s.mirror === 'both')
@@ -1062,11 +1063,13 @@ $('#insBody').ondrop = (e) => {
     id = e.dataTransfer.getData('layer')
   if (row && id) run(patchLayer({ index: asset().layers.findIndex((l) => l.id === row.dataset.layer) }, id))
 }
-function pos(e) {
+function pos(e, boundary=false) {
   let r = $('#board').getBoundingClientRect(),
     a = asset()
-  let x = Math.floor(((e.clientX - r.left) * a.width) / r.width),
-    y = Math.floor(((e.clientY - r.top) * a.height) / r.height)
+  const quantize=boundary?Math.round:Math.floor
+  let x = quantize(((e.clientX - r.left) * a.width) / r.width),
+    y = quantize(((e.clientY - r.top) * a.height) / r.height)
+  if (boundary) return [Math.max(0,Math.min(x,a.width)),Math.max(0,Math.min(y,a.height))]
   if (s.snap) {
     x = Math.floor(x / a.tileSize) * a.tileSize
     y = Math.floor(y / a.tileSize) * a.tileSize
@@ -1174,7 +1177,7 @@ ws.onpointerdown = (e) => {
   if (!asset() || e.target.closest('button,#rail,#view') || playing || drag || mirrorGuides.dragging) return
   let tool = e.button === 1 || s.space ? 'hand' : s.tool
   if (!e.target.closest('#board') && tool !== 'hand') return
-  let [x, y] = pos(e)
+  let [x, y] = pos(e,tool==='select'&&s.selectMode==='lasso')
   if (tool === 'zoom') return zoom(e.shiftKey ? -1 : 1)
   const cv = $('#canvas')
   if (tool !== 'hand' && (!cv.dataset.url || cv.dataset.ready !== cv.dataset.url)) return
@@ -1195,6 +1198,7 @@ ws.onpointerdown = (e) => {
   ws.setPointerCapture(e.pointerId)
   drag = {
     tool,
+    pointerId: e.pointerId,
     selectMode:s.selectMode,
     previewUrl: cv.dataset.url,
     layerId: s.layer,
@@ -1211,9 +1215,9 @@ ws.onpointerdown = (e) => {
 ws.oncontextmenu = (e) => e.preventDefault()
 ws.onpointermove = (e) => {
   if (!asset()) return
-  let [x, y] = pos(e)
+  let [x, y] = pos(e,drag?.selectMode==='lasso'&&drag?.tool==='select')
   $('#coords').textContent = e.target.closest('#board') ? `X ${x}   Y ${y}` : ''
-  if (!drag) return
+  if (!drag || drag.pointerId!==e.pointerId) return
   if (drag.tool === 'hand') {
     s.dx = drag.dx + e.clientX - drag.x
     s.dy = drag.dy + e.clientY - drag.y
@@ -1222,7 +1226,7 @@ ws.onpointermove = (e) => {
   }
   let pts = drag.points
   if (pts.at(-1)[0] === x && pts.at(-1)[1] === y) return
-  if (['pencil', 'eraser'].includes(drag.tool) || (drag.tool==='select' && selectionBrush(drag.selectMode))) pts.push([x, y])
+  if (['pencil', 'eraser'].includes(drag.tool) || (drag.tool==='select' && (selectionBrush(drag.selectMode)||drag.selectMode==='lasso'))) pts.push([x, y])
   else pts[1] = [x, y]
   ghost()
 }
@@ -1243,6 +1247,18 @@ function ghost() {
   ctx.globalAlpha = tool === 'select' ? 0.35 : s.opacity / 100
   ctx.strokeStyle = ctx.fillStyle = tool === 'eraser' ? '#777777' : tool === 'select' ? '#bb9aff' : color
   const a = asset(), l = layer()
+  if(tool==='select' && selectMode==='lasso') {
+    ctx.save()
+    ctx.lineWidth=.4
+    ctx.lineJoin='round'
+    ctx.beginPath()
+    for(const [px,py] of points) ctx.lineTo(px,py)
+    if(points.length>2) { ctx.closePath(); ctx.fill('evenodd') }
+    ctx.globalAlpha=.95
+    ctx.stroke()
+    ctx.restore()
+    return
+  }
   if(tool==='select' && selectionBrush(selectMode)) {
     ctx.globalAlpha=.65
     ctx.fillStyle=selectMode==='mask-add' ? '#75e0aa' : '#ff898c'
@@ -1286,18 +1302,54 @@ function ghost() {
   if (tool === 'select' || (s.filled && ['rectangle', 'ellipse'].includes(tool))) ctx.fill()
   else ctx.stroke()
 }
-ws.onpointercancel = () => {
-  drag = null
+function cancelCanvasDrag() {
+  if(!drag) return
+  const {pointerId,tool,selectMode}=drag
+  drag=null
+  if(ws.hasPointerCapture(pointerId)) ws.releasePointerCapture(pointerId)
+  if(tool==='select'&&selectMode==='lasso') resetLasso()
   renderImage()
 }
-ws.onpointerup = () => {
-  if (!drag) return
+function resetLasso() {
+  if(s.selectMode!=='lasso') return
+  s.selectMode='rectangle'
+  options()
+  icons()
+}
+ws.onpointercancel = e => {
+  if(drag?.pointerId===e.pointerId) cancelCanvasDrag()
+}
+ws.onlostpointercapture = e => {
+  if(drag?.pointerId===e.pointerId&&drag.tool==='select'&&drag.selectMode==='lasso') cancelCanvasDrag()
+}
+ws.onpointerup = e => {
+  if (!drag || drag.pointerId!==e.pointerId) return
   let { tool, points, color, right, previewUrl, layerId, selectMode } = drag
   drag = null
   if (tool === 'hand') return
   if ($('#canvas').dataset.ready !== previewUrl || $('#canvas').dataset.url !== previewUrl || s.layer !== layerId) {
     renderImage()
     return
+  }
+  if(tool==='select'&&selectMode==='lasso'){
+    const end=pos(e,true)
+    if(end[0]!==points.at(-1)[0]||end[1]!==points.at(-1)[1]) points.push(end)
+    // Drop intermediate points on a straight segment, but preserve turns and reversals.
+    const path=[]
+    for(const point of points){
+      const a=path.at(-2), b=path.at(-1)
+      if(a&&b&&(b[0]-a[0])*(point[1]-b[1])===(b[1]-a[1])*(point[0]-b[0])&&
+        (b[0]-a[0])*(point[0]-b[0])+(b[1]-a[1])*(point[1]-b[1])>0) path.pop()
+      path.push(point)
+    }
+    const [first,second]=path
+    const valid=second&&path.slice(2).some(([x,y])=>
+      (second[0]-first[0])*(y-first[1])!==(second[1]-first[1])*(x-first[0]))
+    renderImage()
+    if(!valid) return toast('Trace around an area instead of drawing a line.')
+    if(path.length>2048||path.length*asset().width*asset().height>1e8) return toast('Simplify this lasso')
+    resetLasso()
+    return run(change('selection.polygon',{assetId:s.id,points:path}))
   }
   let [x, y] = points[0],
     [u, v] = points.at(-1),
@@ -1365,6 +1417,10 @@ ws.onpointerup = () => {
 document.onkeydown = (e) => {
   if (e.isComposing || e.altKey || $('dialog').open || e.target.closest('input,select,textarea,[contenteditable=true]')) return
   let k = e.key.toLowerCase()
+  if(k==='escape'&&drag?.tool==='select'&&drag.selectMode==='lasso'){
+    e.preventDefault()
+    return cancelCanvasDrag()
+  }
   const timelineFrame = e.target.closest('.frames [data-do^="frame:"]')
   if (timelineFrame && (k === 'arrowleft' || k === 'arrowright') && asset()) {
     e.preventDefault()

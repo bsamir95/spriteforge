@@ -1087,14 +1087,15 @@ export async function panelAction(key, v, el) {
     case 'referenceStudio':
       return openReferenceStudio({asset:a,layer:l,t,go:key=>run(action(key))})
     case 'referenceSelect':
+    case 'referenceLasso':
     case 'referenceSelectAdd':
     case 'referenceSelectRemove':
-      if(key!=='referenceSelect'&&!a?.hasSelection)return
+      if(['referenceSelectAdd','referenceSelectRemove'].includes(key)&&!a?.hasSelection)return
       if(s.mode!=='studio')await action('studio')
-      s.selectMode=key==='referenceSelectAdd'?'rectangle-add':key==='referenceSelectRemove'?'rectangle-remove':'rectangle'
+      s.selectMode=key==='referenceLasso'?'lasso':key==='referenceSelectAdd'?'rectangle-add':key==='referenceSelectRemove'?'rectangle-remove':'rectangle'
       await action('tool:select')
       document.body.classList.remove('mobile-left','mobile-right')
-      return toast(t(key==='referenceSelectAdd'?'Drag over the area to include it in the selection.':key==='referenceSelectRemove'?'Drag across the unwanted area to remove it from the selection, not the image.':'Drag over the area to select it. Reopen Reference Studio afterward.'))
+      return toast(t(key==='referenceLasso'?'Trace around the part, then release to close the selection. Escape cancels.':key==='referenceSelectAdd'?'Drag over the area to include it in the selection.':key==='referenceSelectRemove'?'Drag across the unwanted area to remove it from the selection, not the image.':'Drag over the area to select it. Reopen Reference Studio afterward.'))
     case 'referenceImport':
       return referenceImportDialog()
     case 'customCharacter':
@@ -1673,6 +1674,7 @@ export async function panelAction(key, v, el) {
     case 'selectionOptions':
       return menu(el, [
         ['selectMode:rectangle', 'square-dashed', 'Rectangle'],
+        ['selectMode:lasso', 'scan', 'Freehand lasso'],
         ['selectMode:ellipse', 'circle-dashed', 'Ellipse'],
         ['selectMode:wand', 'wand', 'Magic wand'],
         ['filterSelection', 'pipette', 'Select foreground color'],
@@ -1693,7 +1695,7 @@ export async function panelAction(key, v, el) {
     case 'selectMode':
       s.selectMode = v
       await action('tool:select')
-      toast(t(v==='rectangle-add'?'Add rectangle to selection':v==='rectangle-remove'?'Remove rectangle from selection':v==='mask-add'?'Selection brush: add pixels':v==='mask-remove'?'Selection brush: remove pixels':
+      toast(t(v==='lasso'?'Trace around the part, then release to close the selection. Escape cancels.':v==='rectangle-add'?'Add rectangle to selection':v==='rectangle-remove'?'Remove rectangle from selection':v==='mask-add'?'Selection brush: add pixels':v==='mask-remove'?'Selection brush: remove pixels':
         '{type} selection', { type: optionLabel(v) }))
       return
     case 'filterSelection':
