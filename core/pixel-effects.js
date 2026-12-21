@@ -73,16 +73,18 @@ function compute({ p, store }, { assetId, layerId, effect }) {
   }
   return { a, layer, before, after, ...(fromProject ? { contour: { source: 'project', width, color: effect.color } } : {}) }
 }
-const encode = (image) => {
+const previewSize = (image) => {
   const scale = Math.min(1, 256 / Math.max(image.w, image.h))
-  return png(scale === 1 ? image : resize(image, Math.max(1, Math.round(image.w * scale)),
-    Math.max(1, Math.round(image.h * scale)))).toString('base64')
+  return {width:Math.max(1,Math.round(image.w*scale)),height:Math.max(1,Math.round(image.h*scale)),fullResolution:scale===1}
 }
+const encode = (image, size) => png(size.fullResolution ? image : resize(image, size.width, size.height)).toString('base64')
 const example = { assetId: 'drawing', layerId: 'ink', effect: { type: 'shade', color: '#67495a', light: 'top-left', depth: 2 } }
 register('pixel_effect.preview', 'Preview the selected raster layer before and after a manual 1 px contour, an opt-in 1–4 px project contour, offset shadow or directional interior pixel shade. Never writes.', input, example,
   (c, o) => {
     const { before, after, contour } = compute(c, o)
-    return { before: encode(before), after: encode(after), mimeType: 'image/png', changed: !before.data.equals(after.data), ...(contour ? { contour } : {}) }
+    const size=previewSize(before)
+    return { before: encode(before,size), after: encode(after,size), mimeType: 'image/png', previewSize:size,
+      changed: !before.data.equals(after.data), ...(contour ? { contour } : {}) }
   }, 'read')
 register('pixel_effect.apply', 'Copy a static editable asset and apply the requested pixel effect to its selected raster layer only.',
   { ...input, name: label.optional() }, example, (c, o) => {

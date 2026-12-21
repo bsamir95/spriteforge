@@ -99,11 +99,15 @@ export function openPixelEffects({ asset, layer, api, change, t = translate, pal
       figure.append(image, el('figcaption', t(name)))
       pictures.append(figure)
     }
-    if (result.contour) status.textContent = t('Project contour: {width} px, {color}', result.contour)
+    const notes=[]
+    if(result.contour)notes.push(t('Project contour: {width} px, {color}', result.contour))
+    if(result.previewSize&&!result.previewSize.fullResolution)
+      notes.push(t('Preview reduced to {width} × {height}; the copy keeps the original dimensions.',result.previewSize))
     if (result.changed) {
       approved = { ...request, expectedVersion: version }
       commit.disabled = false
-    } else status.textContent = t('The effect does not change any pixels')
+    } else notes.push(t('The effect does not change any pixels'))
+    status.textContent=notes.join(' · ')
   }))
   const commit = button('Create effect copy', () => safe(async () => {
     if (!approved) return

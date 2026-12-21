@@ -447,6 +447,7 @@ export const translations = {
   "Project contour": ["Layihə konturu", "Контур проекта"],
   "Use the current project outline color and width (1–4 px only).": ["Layihənin cari kontur rəngini və enini tətbiq et (yalnız 1–4 piksel).", "Использовать цвет и ширину контура проекта (только 1–4 пикселя)."],
   "Project contour: {width} px, {color}": ["Layihə konturu: {width} piksel, {color}", "Контур проекта: {width} пикс., {color}"],
+  "Preview reduced to {width} × {height}; the copy keeps the original dimensions.": ["Önizləmə {width} × {height} ölçüsünə kiçildilib; nüsxə orijinal ölçüdə saxlanır.", "Предпросмотр уменьшен до {width} × {height}; копия сохраняет исходный размер."],
   "Project contour supports 1–4 px. Change the project outline width or choose the manual contour.": ["Layihə konturu 1–4 piksel dəstəkləyir. Layihədə kontur enini dəyiş və ya əl ilə konturu seç.", "Контур проекта поддерживает 1–4 пикселя. Измените ширину контура проекта или выберите ручной контур."],
   "Project contour would enter a protected area": ["Layihə konturu qorunan sahəyə düşür.", "Контур проекта заходит в защищённую область."],
   "Project contour would overlap another visible layer": ["Layihə konturu başqa görünən qatla üst-üstə düşür.", "Контур проекта перекрывает другой видимый слой."],

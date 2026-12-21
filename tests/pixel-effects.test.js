@@ -43,6 +43,23 @@ function fixture(t, edge = false) {
   return { engine, run, target, version: () => engine.store.row('woodland').version,
     state: () => engine.store.load('woodland').p }
 }
+test('large outline explicitly reports reduced preview size and retains full native pixels in the copy',(t)=>{
+  const {run,version}=fixture(t)
+  const {assetId,asset}=run('asset.create',{name:'Wide contour',width:384,height:288})
+  const layerId=asset.layers[0].id
+  run('draw.stroke',{assetId,layerId,points:[[110,90],[130,110]],kind:'rectangle',filled:true,color:'#aacc55'})
+  run('style.update',{patch:{outline:2,outlineColor:'#335577',locked:false}})
+  const target={assetId,layerId,effect:{type:'outline',source:'project'}}
+  const v=version(), p=run('pixel_effect.preview',target)
+  assert.equal(version(),v)
+  assert.deepEqual(p.previewSize,{width:256,height:192,fullResolution:false})
+  assert.deepEqual([read(p.after).w,read(p.after).h],[256,192])
+  const copy=run('pixel_effect.apply',{...target,expectedVersion:v}).assetId
+  const actual=read(run('render.preview',{assetId:copy}).data)
+  assert.deepEqual([actual.w,actual.h],[384,288])
+  assert.deepEqual(get(actual,108,95),[51,85,119,255])
+  assert.equal(get(read(run('render.preview',{assetId}).data),108,95)[3],0)
+})
 test('pixel effect is a nonmutating 1 px contour preview and copy preserves all other layers', (t) => {
   const { run, target, version, state } = fixture(t)
   const outline = { ...target, effect: { type: 'outline', color: '#335577' } }
