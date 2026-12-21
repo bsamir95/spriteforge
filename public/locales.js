@@ -155,6 +155,8 @@ export const translations = {
   "Choose a project material": ["Layihə materialını seç", "Выберите материал проекта"],
   "Pick the three current tones yourself. From the project ramp, this tool uses tones 1, 3 and 4.": ["Üç cari tonu özün seç. Alət layihə profilindən 1-ci, 3-cü və 4-cü tonları götürür.", "Укажите три исходных тона. Из палитры материала проекта берутся тона 1, 3 и 4."],
   "Project material ramps": ["Layihənin material tonları", "Палитры материалов проекта"],
+  "No project ramps are saved. Open Palette options → Project material ramps to create one.": ["Profildə hələ material tonları yoxdur. Əlavə etmək üçün Palitra seçimləri → Layihənin material tonları bölməsini aç.", "В профиле пока нет палитр материала. Откройте «Параметры палитры → Палитры материалов проекта», чтобы добавить её."],
+  "Material tones can use a saved ramp. Pixel effects can use a 1–4 px project contour. Both are opt-in.": ["Material tonları saxlanmış rəng pillələrini, Piksel effektləri isə 1–4 px layihə konturunu götürə bilir. Hər ikisini ayrıca seçirsən.", "Тона материала могут брать сохранённую палитру, а пиксельные эффекты — контур проекта 1–4 px. Оба режима включаются вручную."],
   "Save four colors from darkest to lightest. This changes the profile, not existing artwork.": ["Ən tünddən ən açığa dörd rəng saxla. Yalnız profil dəyişir, mövcud rəsmlər yox.", "Сохраните четыре цвета от тёмного к светлому. Изменится профиль, а не готовые рисунки."],
   "With a locked palette, the Material tones preview needs its three colors in the palette.": ["Palitra kilidlidirsə, Material tonlarının istifadə etdiyi üç rəng həmin palitrada olmalıdır.", "При закреплённой палитре три используемых цвета должны быть в ней."],
   "Darkest": ["Ən tünd", "Самый тёмный"],

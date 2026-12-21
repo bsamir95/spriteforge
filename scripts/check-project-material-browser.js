@@ -33,7 +33,7 @@ try{
       await call('style.update',{patch:{locked:true,palette:[...source,...tones]}})
       await page.reload()
       const options=page.locator('[data-do=paletteMenu]').first()
-      if(!await options.isVisible()) await page.locator('[data-do=toggleleft]').click()
+      if(!await options.isVisible()) await page.locator('[data-do=toggleright]').click()
       await options.click()
       await page.getByText('Project material ramps',{exact:true}).click()
       const editor=page.getByRole('dialog',{name:'Project material ramps'})
@@ -81,7 +81,7 @@ try{
       assert.ok(reviewed.ok,reviewed.error?.message)
       assert.deepEqual(reviewed.result.recipe.tones,[tones[0],tones[2],tones[3]])
       assert.equal(reviewed.result.metrics.protectedPixels,9)
-      await panel.getByText(tones[3],{exact:true}).waitFor()
+      await panel.locator('span:visible').filter({hasText:new RegExp('^'+tones[3]+'$')}).waitFor()
       assert.ok(await panel.evaluate(n=>n.scrollWidth<=n.clientWidth+1))
       if(dir)await panel.screenshot({path:dir+'/material-preview-'+width+'.png'})
       const saving=wait('material_ramp.apply')
@@ -93,6 +93,9 @@ try{
       assert.deepEqual(raster((await call('render.preview',{assetId:saved.result.assetId})).result.data),raster(reviewed.result.after))
       assert.deepEqual(errors,[])
       console.log(width+' px: authored only wood ramp; out-of-order blocked; protected 9; preview and copy exact; original unchanged.')
+    }catch(error){
+      console.error('Visible dialogs:',await page.locator('dialog[open]').allTextContents(),errors)
+      throw error
     }finally{await page.close();await server.stop()}
   }
 }finally{await browser.close()}

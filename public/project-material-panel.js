@@ -8,7 +8,11 @@ export function openProjectMaterials({ dialog, api, change, sameProject }) {
   const body=form.querySelector('.content'), err=body.querySelector('#err')
   const live=()=>form.isConnected&&form.closest('dialog').open&&sameProject()
   const el=(tag,key)=>{const n=document.createElement(tag);if(key)n.textContent=t(key);return n}
-  const wrapped=(key,input)=>{const label=el('label',key);label.className='control';label.append(input);return label}
+  const wrapped=(key,input)=>{
+    const label=el('label',key)
+    label.className='control';input.setAttribute('aria-label',t(key));label.append(input)
+    return label
+  }
   const material=el('select')
   const keyLabel=wrapped('Profile material',material)
   const intro=el('p','Save four colors from darkest to lightest. This changes the profile, not existing artwork.')

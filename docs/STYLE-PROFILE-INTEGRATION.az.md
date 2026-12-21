@@ -29,10 +29,18 @@ Bu yanaşma `core/illustration.js`, `core/item-kit.js`, `core/reference-import.j
 - **İnterfeys:** qaydanın haradan gəldiyini və tətbiq olunub-olunmadığını göstər; düzəliş həmişə önizlənə bilsin.
 - **Sınaq:** eyni mürəkkəb rəsmdə iki profil, sabit qorunan sahə, ixrac və geri qaytarma; əlavə materialda eyni qaydanın təkrar istifadəsi.
 
-İlk icra hissəsi 1-ci sətirdir. Kamera və material üzrə növbəti hissələr bundan sonra ayrıca sınaqla bağlanır. AI şəkil təmizləmə, avtomatik hissə tanıma və rastr perspektivini rekonstruksiya etmək bu planın cari işinə daxil deyil.
+İşıq, material tonları və kontur aşağıdakı alətlərdə işləyir. Növbəti hissə kamera və piksel miqyasıdır. AI şəkil təmizləmə, avtomatik hissə tanıma və rastr perspektivini rekonstruksiya etmək bu planın cari işinə daxil deyil.
 
 ### İlk sınağın nəticəsi
 
 Eyni seçimdə yuxarı sol və yuxarı sağ profilləri fərqli PNG verir. Layihə profilindən və əl ilə eyni istiqamətdən alınan PNG-lər üst-üstə düşür. Naməlum istiqamət bloklanır və əl rejimi işləməyə davam edir. Yerli material işığı mövcud rəsmdəki işığı tam söndürmür və yeni səhnə kölgəsi yaratmır. Rənglərin çox xırda tonlara parçalanmaması üçün kilidli palitra ilə ayrıca 1× baxış et.
 
 İstifadə: **Reference Studio → Material finish → Light direction → From project profile**. API: `material_finish.preview` və `material_finish.apply` üçün `lightSource:'project'`; bu rejimdə `light` vermə. Əl ilə işıq istəyirsənsə, əvvəlki kimi `light:'top-left'` və ya `'top-right'` göndər.
+
+### Material və kontur
+
+- **Color Palette → Palette options → Project material ramps:** bir material seç, dörd rəngi tünddən açığa düz, profildə saxla. Standart rampı götürüb dəyişmək və profildəki dəyişiklikdən imtina etmək olur. Keçmiş rəsmlər yenidən rənglənmir.
+- **Reference Studio → Material tones → New tones from → Project material:** hazır rampı və mövcud rəsmdə sənə aid üç tonu seç. Alət profilin **1, 3, 4**-cü tonlarını kölgə, orta və işıqlı roluna uyğunlaşdırır; materialı özü tanımır. Kilidli palitrada hər üç hədəf rəng olmalıdır. Əl reseptləri eyni işləyir və ixracda rənglər reseptə yazılır.
+- **Style Lab → Outline width / Outline color**, sonra **Properties → Pixel effects → Project contour:** profilin 1–4 px enini və rəngini yalnız seçilmiş raster qata tətbiq edir. Kəsilmə, qorunan sahəyə girmə və başqa görünən qatla üst-üstə düşmə dayandırılır. Bütöv siluetdə istənilən vaxt ayrıca müstəqil nüsxədə yoxlamaq olar. Əl ilə 1 px kontur əvvəlki kimi işləyir.
+- **API:** `material_ramp.preview/apply` çağırışına `projectMaterial:'wood'` və faktiki `sourceColors` siyahısını göndər; bu rejimdə `recipe` göndərmə. Kontur üçün `pixel_effect.preview/apply` çağırışında `effect:{type:'outline',source:'project'}` seç. Hər iki tətbiqdə nəzərdən keçirilən layihə versiyası, material üçün əlavə olaraq önizləmə izi tələb olunur. Bunlar yalnız açıq seçildikdə işləyir; bütün generatorlara və ya mövcud səhnələrə avtomatik tətbiq olunmur.
+- **1× baxış:** samovarın metalında və su dəyirmanının taxtasında iki profil uyğun olaraq 173 və 876 pikseli dəyişdi. Şəffaflıq, qorunan detallar və mənbələr eyni qaldı. Qatlarla toqquşan kontur dayandı; ayrıca bütöv siluet nüsxəsində 1 və 2 px sınağı keçdi. Samovarda 1 px daha təmiz görünür.

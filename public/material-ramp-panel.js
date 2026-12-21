@@ -43,10 +43,10 @@ export function openMaterialRamp({asset,layer,style,api,change,sameProject,t=tra
     if(Array.isArray(ramp)&&ramp.length===4&&ramp.every(ink))material.append(new Option(t(key[0].toUpperCase()+key.slice(1)),key))
   const materialLabel=el('label','Profile material');materialLabel.className='control';materialLabel.append(material)
   const profileNote=el('p','Pick the three current tones yourself. From the project ramp, this tool uses tones 1, 3 and 4.')
-  const targetHeader=el('strong','New color')
+  const emptyNote=el('p','No project ramps are saved. Open Palette options → Project material ramps to create one.')
   const previews=[]
   const sources=[],targets=[]
-  slots.append(el('strong','Tone'),el('strong','Current color'),targetHeader)
+  slots.append(el('strong','Tone'),el('strong','Current color'),el('strong','New color'))
   for(const [i,role] of roles.entries()){
     slots.append(el('span',role))
     const src=colorInput(['Current shadow color','Current midtone color','Current highlight color'][i],i,false)
@@ -69,7 +69,10 @@ export function openMaterialRamp({asset,layer,style,api,change,sameProject,t=tra
   }
   const showMode=()=>{
     const project=toneSource.value==='project'
-    for(const n of [materialLabel,profileNote])n.hidden=!project
+    const hasRamps=material.options.length>1
+    for(const n of [materialLabel,profileNote])n.hidden=!project||!hasRamps
+    emptyNote.hidden=!project||hasRamps
+    compare.disabled=project&&!hasRamps
     for(const n of [title,uploadLabel,...targets])n.hidden=project
     for(const n of previews)n.hidden=!project
   }
@@ -191,7 +194,7 @@ export function openMaterialRamp({asset,layer,style,api,change,sameProject,t=tra
   fields.addEventListener('change',e=>{if(e.target!==upload)reset()})
   toneSource.addEventListener('change',showMode)
   showMode()
-  fields.append(sourceLabel,materialLabel,profileNote,title,uploadLabel,chooser,slots)
+  fields.append(sourceLabel,materialLabel,profileNote,emptyNote,title,uploadLabel,chooser,slots)
   actions.append(compare,download,apply,button('Close',()=>modal.close()))
   work.append(fields,actions,status,pictures)
   modal.append(el('h2','Material tones'),el('p','Map shadow, midtone and highlight together in the selected area. Saved protections are skipped. The recipe carries colors, not the canvas selection.'),work)
