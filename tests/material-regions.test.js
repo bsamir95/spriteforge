@@ -129,3 +129,30 @@ test('muted blue-gray stone stays separate from blue water, and two reviewed reg
   assert.equal(get(undone,5,5)[3],255)
   assert.equal(get(undone,10,5)[3],0)
 })
+
+test('vision packet validates reviewed labels by number without modifying project art',t=>{
+  const {e,call,seed}=start(t)
+  const art=bitmap(22,18)
+  paint(art,2,2,6,6,'#4466ab')
+  paint(art,13,5,4,7,'#a89828')
+  const a=seed('Unlabelled external prop',art),args={assetId:a.id,layerId:a.layers[0].id}
+  const before=call('render.preview',{assetId:a.id}).result.data
+  const p=call('material_regions.analysis_packet',args)
+  assert.ok(read(p.result.data).w>art.w)
+  assert.deepEqual(p.result.regions.map(x=>x.number),[1,2])
+  const review={...args,expectedVersion:p.version,fingerprint:p.result.fingerprint,
+    labels:[{number:1,material:'water',component:'visible basin'}]}
+  assert.equal(e.call('material_regions.review_labels',{...review,expectedVersion:undefined}).ok,false)
+  assert.equal(e.call('material_regions.review_labels',{...review,labels:[{number:3,material:'water'}]}).ok,false)
+  assert.equal(e.call('material_regions.review_labels',{...review,labels:[{number:1,material:'water'},{number:1,material:'glass'}]}).ok,false)
+  assert.equal(e.call('material_regions.review_labels',{...review,fingerprint:'0'.repeat(64)}).error.code,'CONFLICT')
+  const answer=call('material_regions.review_labels',review)
+  assert.equal(answer.version,p.version)
+  assert.equal(answer.result.assigned,1)
+  assert.deepEqual(answer.result.regions.map(r=>r.material),['water','unknown'])
+  assert.equal(answer.result.regions[0].evidence,'client-suggestion')
+  assert.equal(call('render.preview',{assetId:a.id}).result.data,before)
+  assert.ok(!call('asset.inspect',{assetId:a.id}).result.asset.hasSelection)
+  call('selection.create_mask',{assetId:a.id,mode:'alpha'})
+  assert.equal(e.call('material_regions.review_labels',review).error.code,'CONFLICT')
+})

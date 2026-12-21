@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { asset, id, register, update, z } from './registry.js'
-import { bitmap, check, hex, png } from './raster.js'
+import { bitmap, blit, check, decode, hex, png, resize, set } from './raster.js'
 import { editable } from './store.js'
 import { materialFeatures, materialRasterTarget, matchMaterial, sampleCandidates, surroundingColors } from './material-samples.js'
 
@@ -81,7 +81,7 @@ function extract({ p,store },o) {
     omittedPixels:visiblePixels-top.reduce((n,r)=>n+r.pixels,0)}
 }
 
-function renderOverlay(image, top, regionId) {
+function renderOverlay(image, top, regionId, colors) {
   const selected = regionId ? top.filter(r=>r.id===regionId) : top
   check(!regionId || selected.length===1,'Choose one of the proposed regions')
   const data=Buffer.from(image.data)
@@ -89,7 +89,7 @@ function renderOverlay(image, top, regionId) {
     for(let offset=0;offset<data.length;offset+=4) for(let k=0;k<3;k++) data[offset+k]=Math.round(data[offset+k]*.57)
   }
   for(const r of selected){
-    const ink=regionId?overlays[0]:overlays[top.indexOf(r)%overlays.length]
+    const ink=colors?.get(r.id)??(regionId?overlays[0]:overlays[top.indexOf(r)%overlays.length])
     const opacity=!regionId && r.pixels>image.w*image.h*.35 ? .23 : .67
     for(const i of r.queue) {
       const offset=i*4
@@ -123,3 +123,64 @@ register('material_regions.select',
     const {queue,...selection}=r
     return {...update(a,[]),region:selection,layerId:o.layerId}
   })
+
+const supportedVisionMaterials=['wood','stone','metal','glass','water','fabric','foliage','leather','ceramic','roof-tile','paper','liquid','unknown']
+const visionInk=[[226,154,78],[173,170,208],[184,200,218],[106,223,219],[55,145,255],[243,112,159],
+  [94,220,94],[195,138,110],[248,196,110],[232,105,91],[235,233,169],[183,139,248],[156,151,163]]
+const glyphs=['111101101101111','010110010010111','111001111100111','111001111001111','101101111001001',
+  '111100111001111','111100111101111','111001010010010','111101111101111','111101111001111']
+
+function numberedSheet(composite,top) {
+  const scale=Math.max(1,Math.min(4,Math.floor(135/Math.max(composite.w,composite.h))))
+  const w=composite.w*scale,h=composite.h*scale,cellw=w+12,cellh=h+30
+  const out=bitmap(cellw*4,cellh*Math.ceil((top.length+1)/4))
+  for(let i=0;i<=top.length;i++){
+    const left=(i%4)*cellw, upper=Math.floor(i/4)*cellh
+    for(let y=upper+2;y<upper+cellh-2;y++)for(let x=left+2;x<left+cellw-2;x++)
+      set(out,x,y,[31,29,38,255])
+    const tile=i===0?composite:decode(Buffer.from(renderOverlay(composite,top,top[i-1].id),'base64'))
+    blit(out,resize(tile,w,h),left+6,upper+24)
+    for(const [k,digit] of String(i).padStart(2,'0').split('').entries()){
+      const bits=glyphs[Number(digit)]
+      for(let j=0;j<15;j++)if(bits[j]==='1'){
+        const x=left+7+k*10+j%3*2, y=upper+6+Math.floor(j/3)*2
+        set(out,x,y,[245,240,229,255]);set(out,x+1,y,[245,240,229,255])
+        set(out,x,y+1,[245,240,229,255]);set(out,x+1,y+1,[245,240,229,255])
+      }
+    }
+  }
+  return png(out)
+}
+
+const labelShape=z.strictObject({number:z.int().min(1).max(16),material:z.enum(supportedVisionMaterials),
+  component:z.string().trim().min(1).max(48).optional()})
+const stamp=z.string().regex(/^[a-f0-9]{64}$/)
+register('material_regions.analysis_packet',
+  'Read-only numbered PNG for a vision-capable MCP client: tile 00 is the source, each other tile highlights one deterministic pixel mask. Inspect the image and propose only known region numbers; mark uncertain or mixed regions unknown. No model call happens here.',
+  input,example,(c,o)=>{
+    const {composite,top,fingerprint,omittedPixels,activeMode}=extract(c,o)
+    return {mimeType:'image/png',fileName:'reference-analysis-packet.png',data:numberedSheet(composite,top).toString('base64'),
+      fingerprint,omittedPixels,activeMode,allowedMaterials:supportedVisionMaterials,
+      regions:top.map(({queue,id,bounds,pixels},i)=>({number:i+1,id,bounds,pixels}))}
+  },'read')
+
+register('material_regions.review_labels',
+  'Read-only: validate labels supplied by a vision client against the exact analysis packet. Unknown and omitted labels stay unassigned. No label changes a mask, changes pixels, saves an example, or applies a finish.',
+  {...input,fingerprint:stamp,labels:z.array(labelShape).max(16)},
+  {...example,fingerprint:'0'.repeat(64),labels:[{number:1,material:'unknown'}]},(c,o)=>{
+    check(o.expectedVersion!==undefined,'Review labels against the packet version')
+    const {composite,top,fingerprint,omittedPixels}=extract(c,o)
+    check(o.fingerprint===fingerprint,'The analysis packet changed; regenerate it','CONFLICT')
+    const keys=new Map(o.labels.map(x=>[x.number,x]))
+    check(keys.size===o.labels.length && [...keys.keys()].every(n=>n<=top.length),'Labels must use distinct numbers from this packet')
+    const regions=top.map(({queue,id,bounds,pixels},i)=>{
+      const picked=keys.get(i+1)
+      return {number:i+1,id,bounds,pixels,material:picked?.material??'unknown',
+        ...(picked?.component?{component:picked.component}:{}),evidence:picked?'client-suggestion':'unassigned'}
+    })
+    const labeled=regions.filter(r=>r.material!=='unknown')
+    const colors=new Map(labeled.map(r=>[r.id,visionInk[supportedVisionMaterials.indexOf(r.material)]]))
+    return {mimeType:'image/png',fileName:'client-label-review.png',
+      data:renderOverlay(composite,top.filter(r=>colors.has(r.id)),undefined,colors),regions,omittedPixels,
+      fingerprint,assigned:labeled.length}
+  },'read')
