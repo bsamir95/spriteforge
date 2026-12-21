@@ -18,3 +18,9 @@ SPRITEFORGE_CHROMIUM=/path/to/chromium node scripts/check-reference-style-lanter
 ```
 
 **Next gate, not passed by this pilot:** apply the same style brief to a previously unseen prop with a different silhouette/material and evaluate it alongside the crate. A successful manual example on a known asset is not evidence that an agent can infer lighting direction, segment materials, or automatically redraw an arbitrary input.
+
+## Second material: glazed clay
+
+Run the same toolchain with `--ceramic`. The jug is a separately authored synthetic source with a different silhouette, a hollow handle, a dark mouth and painted decorative stripes. Use the **same** 32px grid, project palette, light direction, shadows, ground and neighboring crate. The authored finish trades the lantern's thin highlights for wider clay-value clusters, with a few light pixels confined to the glaze. The open handle still shows the background, the mouth stays recessed and the two stripe segments are not removed during relighting.
+
+The jug adds evidence that the art brief can be applied by an artist to a second material. This is not a blinded test on a user's reference. An independent next test should start from a user-supplied PNG and frozen guidance, scoring identity and material at 1× before revising the brief.
