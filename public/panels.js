@@ -36,6 +36,7 @@ import { openWorkspaceRecovery } from './workspace-recovery-panel.js'
 import { openMeshPanel } from './mesh-panel.js'
 import { openKitEdit } from './kit-edit-panel.js'
 import { openMaterialExamples } from './material-examples-panel.js'
+import { openPartSuggestions, supportsPartSuggestions } from './part-suggestions-panel.js'
 import { openMaterialRegions } from './material-regions-panel.js'
 import { openDetailContrast,supportsDetailContrast } from './detail-contrast-panel.js'
 import { openProtectedRegions } from './protected-regions-panel.js'
@@ -2773,6 +2774,13 @@ export async function panelAction(key, v, el) {
       if(!a.hasSelection)return toast('Select a small detail area first')
       const projectId=s.projectId
       return openDetailContrast({asset:a,layer:l,style:p.style,currentInk:s.fg,api,change,t,sameProject:()=>s.projectId===projectId})
+    }
+    case 'referencePartSuggestions': {
+      if(!supportsPartSuggestions(a,l))return
+      const projectId=s.projectId
+      return openPartSuggestions({asset:a,layer:l,sourceUrl:preview(a.id,0,l.id),api,change,t,
+        sameTarget:()=>s.projectId===projectId&&s.id===a.id&&s.layer===l.id,
+        refine:()=>run(action('referenceSelectRemove')),lasso:()=>run(action('referenceLasso'))})
     }
     case 'materialRegions': {
       if (!supportsMaterialFinish(a,l) || a.approved) return

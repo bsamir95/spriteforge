@@ -2,6 +2,7 @@ import { t as translate } from './i18n.js'
 import { supportsDetailContrast } from './detail-contrast-panel.js'
 import { supportsComponentReshape } from './component-reshape-panel.js'
 import { supportsReferenceComponent } from './reference-component-panel.js'
+import { supportsPartSuggestions } from './part-suggestions-panel.js'
 
 export function openReferenceStudio({asset,layer,go,t=translate}) {
   const dialog=document.createElement('dialog')
@@ -34,6 +35,7 @@ export function openReferenceStudio({asset,layer,go,t=translate}) {
     ['Select on canvas','referenceSelect',raster], ['Freehand lasso','referenceLasso',raster],
     ...(selected?[['Add rectangle to selection','referenceSelectAdd'],['Remove rectangle from selection','referenceSelectRemove']]:[]),
     ['Keep selected colors','referenceKeepColors',selected&&supportsReferenceComponent(asset,layer)],
+    ['Suggest a sprite part','referencePartSuggestions',supportsPartSuggestions(asset,layer)],
     ['Suggest material areas','materialRegions',editable],
     ['Separate component','referenceComponent',selected&&supportsReferenceComponent(asset,layer)],
   ])

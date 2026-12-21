@@ -1,0 +1,124 @@
+import {t as translate} from './i18n.js'
+import {describeMaterial} from './material-regions-panel.js'
+import {supportsDetailContrast} from './detail-contrast-panel.js'
+
+export const supportsPartSuggestions=(asset,layer)=>supportsDetailContrast(asset,layer)&&!asset.approved
+const reasons={
+  background:'Pick a visible pixel on this layer.',
+  'too-small':'This area is too small to suggest a part. Try the lasso.',
+  'protected-boundary':'This part touches a protected area. Try the lasso without including that area.',
+  'broad-region':'The area is too broad to suggest a part. Try the lasso.',
+  'ambiguous-neighbor':'Nearby pixels make the boundary unclear. Try the lasso.',
+  'outside-canvas':'Pick a pixel inside the canvas.',
+}
+
+export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translate,sameTarget,refine,lasso}) {
+  const el=(tag,content)=>{
+    const node=document.createElement(tag)
+    if(content!==undefined)node.textContent=t(content)
+    return node
+  }
+  const modal=el('dialog'),work=el('section'),actions=el('div'),status=el('p')
+  const title='Suggest a sprite part'
+  modal.setAttribute('aria-label',t(title))
+  modal.style.cssText='width:min(590px,94vw);max-height:85vh;overflow:auto;padding:16px'
+  actions.className='row'
+  actions.style.cssText='gap:8px;flex-wrap:wrap;margin:12px 0'
+  status.setAttribute('role','status')
+  const pictures=el('div')
+  pictures.style.cssText='display:flex;flex-wrap:wrap;gap:10px'
+  const image=(caption,alt)=>{
+    const img=el('img'), figure=el('figure')
+    figure.style.cssText='margin:0;min-width:0;max-width:100%'
+    img.style.cssText='display:block;max-width:100%;height:auto;image-rendering:pixelated;background:#45414c'
+    img.width=Math.max(asset.width,Math.min(asset.width*4,235))
+    img.alt=t(alt)
+    figure.append(el('figcaption',caption),img)
+    return {img,figure}
+  }
+  const source=image('Current layer','Source sprite; click a pixel to set the seed')
+  const overlay=image('Highlighted pixels','Suggested part overlay')
+  source.img.src=sourceUrl
+  source.img.style.cursor='crosshair'
+  pictures.append(source.figure,overlay.figure)
+  const coordinates=el('div')
+  coordinates.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,120px));gap:8px;margin:12px 0'
+  const number=(label,max)=>{
+    const node=el('input'),wrap=el('label',label)
+    Object.assign(node,{type:'number',step:1,min:0,max,required:true})
+    node.setAttribute('aria-label',t(label));wrap.className='control';wrap.append(node)
+    coordinates.append(wrap);return node
+  }
+  const x=number('Seed X · px',asset.width-1),y=number('Seed Y · px',asset.height-1)
+  const examples=el('input'),exampleLabel=el('label','Compare with reviewed examples')
+  examples.type='checkbox';exampleLabel.className='toggle';exampleLabel.prepend(examples)
+  function button(label,fn){
+    const n=el('button',label);n.type='button';n.addEventListener('click',fn);return n
+  }
+  let reviewed,busy=false
+  function clear(){
+    reviewed=null;apply.disabled=true;refineButton.disabled=true;overlay.figure.hidden=true
+    overlay.img.removeAttribute('src');status.textContent=''
+  }
+  async function run(fn){
+    if(busy||!modal.open||!sameTarget())return
+    busy=true;work.inert=true;modal.setAttribute('aria-busy','true')
+    try {await fn()}
+    catch(error){if(modal.open)status.textContent=t(error?.message??String(error))}
+    finally{busy=false;work.inert=false;modal.removeAttribute('aria-busy')}
+  }
+  const scan=button('Preview suggested part',()=>run(async()=>{
+    clear()
+    if(!x.reportValidity()||!y.reportValidity())return
+    const args={assetId:asset.id,layerId:layer.id,x:x.valueAsNumber,y:y.valueAsNumber,useExamples:examples.checked}
+    const {result,version}=await api('reference_part.preview',args)
+    if(!modal.open||!sameTarget())return
+    if(result.status!=='candidate'||!result.candidate){
+      status.textContent=t(reasons[result.reason]??'No reliable part found. Try the lasso or choose another layer.')
+      return
+    }
+    overlay.img.src='data:image/png;base64,'+result.data
+    await overlay.img.decode()
+    if(!modal.open||!sameTarget())return
+    overlay.figure.hidden=false
+    reviewed={...args,expectedVersion:version,fingerprint:result.fingerprint}
+    status.textContent=t('{count} pixels suggested. Inspect the highlighted boundary before confirming.',{count:result.candidate.pixels})
+    status.append(' '+describeMaterial(result.candidate,t))
+    apply.disabled=false;refineButton.disabled=false
+  }))
+  const confirm=correct=>run(async()=>{
+    if(!reviewed)return
+    try{
+      await change('reference_part.select',reviewed)
+      modal.close()
+      if(correct&&sameTarget())refine()
+    } catch(error){clear();throw error}
+  })
+  const apply=button('Use as canvas selection',()=>confirm(false))
+  const refineButton=button('Use and refine selection',()=>confirm(true))
+  const close=button('Close',()=>modal.close())
+  const fallback=button('Switch to lasso',()=>{
+    if(busy||!sameTarget())return
+    modal.close()
+    lasso()
+  })
+  apply.className='primary'
+  source.img.addEventListener('click',e=>{
+    const box=source.img.getBoundingClientRect()
+    if(!box.width||!box.height)return
+    x.value=Math.max(0,Math.min(asset.width-1,Math.floor((e.clientX-box.left)*asset.width/box.width)))
+    y.value=Math.max(0,Math.min(asset.height-1,Math.floor((e.clientY-box.top)*asset.height/box.height)))
+    clear()
+    scan.click()
+  })
+  for(const input of [x,y,examples])input.addEventListener('input',clear)
+  actions.append(scan,apply,refineButton)
+  work.append(pictures,coordinates,exampleLabel,actions)
+  clear()
+  modal.append(el('h2',title),el('p',layer.name),
+    el('p','Pick a pixel on the part, or enter its coordinates. Suggestions follow visible pixel boundaries, not object names.'),
+    el('p','Confirming replaces the canvas selection only. Artwork and protection stay unchanged.'),
+    work,status,fallback,close)
+  modal.addEventListener('close',()=>modal.remove(),{once:true})
+  document.body.append(modal);modal.showModal()
+}

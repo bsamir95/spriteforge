@@ -5,6 +5,12 @@ const materialTitles={wood:'Wood',stone:'Stone',metal:'Metal',glass:'Glass',wate
 const evidenceTitles={'confirmed-examples':'{material} (resembles reviewed examples)',
   'layer-name':'{material} (from layer name)','generator-material':'{material} (from generator)'}
 
+export function describeMaterial(r,t=translate){
+  const type=Object.hasOwn(materialTitles,r.material)?materialTitles[r.material]:null
+  if(!type)return t('Unknown material')
+  return t(evidenceTitles[r.evidence]??'{material}',{material:t(type)})
+}
+
 export function openMaterialRegions({asset,layer,api,change,sameProject,assets=[],t=translate}) {
   const el=(tag,text)=>{
     const node=document.createElement(tag)
@@ -41,11 +47,7 @@ export function openMaterialRegions({asset,layer,api,change,sameProject,assets=[
     picture.src='data:image/png;base64,'+data
     picture.style.display='block'
   }
-  const message=(r)=>{
-    const type=Object.hasOwn(materialTitles,r.material)?materialTitles[r.material]:null
-    if(!type)return t('Unknown material')
-    return t(evidenceTitles[r.evidence]??'{material}',{material:t(type)})
-  }
+  const message=r=>describeMaterial(r,t)
   const button=(title,fn)=>{
     const node=el('button',t(title)); node.type='button'; node.addEventListener('click',fn); return node
   }
