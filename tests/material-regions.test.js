@@ -156,3 +156,17 @@ test('vision packet validates reviewed labels by number without modifying projec
   call('selection.create_mask',{assetId:a.id,mode:'alpha'})
   assert.equal(e.call('material_regions.review_labels',review).error.code,'CONFLICT')
 })
+
+test('packet numbers stay inside each tile even on a one-pixel-wide reference', t=>{
+  const {call,seed}=start(t)
+  const art=bitmap(1,19)
+  paint(art,0,0,1,19,'#4466ab')
+  const a=seed('Extremely narrow prop',art)
+  const r=call('material_regions.analysis_packet',{assetId:a.id,layerId:a.layers[0].id}).result
+  const sheet=read(r.data),cell=sheet.w/4
+  assert.ok(cell>=30)
+  for(let y=4;y<=17;y++) for(let x=0;x<sheet.w;x++){
+    const [red,green,blue]=get(sheet,x,y)
+    if(red===245&&green===240&&blue===229)assert.ok(x%cell>=3&&x%cell<=cell-4)
+  }
+})

@@ -26,3 +26,9 @@ Qüsurlu olduğu təsdiqlənən hal: rəngə əsaslanan işarələmə təkbaşı
 Müstəqil görüntü yoxlaması yalnız iki nömrələnmiş PNG-ni gördü: [Pixor quyusu, CC0](https://pixor.art/library/village/well/) və [FreeGameSprites iksir rəfi, CC0](https://freegamesprites.com/en/assets/dungeon-potion-shelf). Quyuda daş və taxta hissələrə təklif verdi və görünən suyun iki ayrı maskasından birini su saydı; o birini naməlum saxladı. Rəfdə yuxarı və orta mərtəbədəki səkkiz flakonu şüşə kimi təklif etdi, aşağıdakı üç qabı isə naməlum saxladı. Bu bütöv maska dəqiqliyi və ya yeni model təlimi deyil. Qarışıq maska hələ fırça düzəlişi tələb edir.
 
 Növbəti nəticə meyarı daha çox etiket deyil: bütöv obyekt üçün neçə əl düzəlişinin azalmasıdır. Büdcəsi məhdud növbəti mərhələ bir yeni tikili və rəngcə oxşar materialları olan bir yeni əşya üzərində eyni meyarla yoxlama, sonra UI-də təhlükəsiz etiket qəbulu.
+
+## Generator materialı artıq şəkildən təxmin etmir
+
+Item Kit 3/4 həndəsəsi materialı çəkilən hissədən götürür. Metal fənər çərçivəsi, şüşə butulka, taxta qapaq və daş layı ayrı metadata verir; taxta və metalı birlikdə saxlayan fənər tutacağı isə qarışıq qalır. Rəng rampasının adı material deyil: pirinç palitrası ilə boyanan butulka mantarı yenə mantardır. Piksel dəyişəndə köhnə istehsalçı etiketi artıq etibarlı sayılmır; orijinal PNG-lər və köhnə asset formatları dəyişmir. Digər generatorların bu metadata-nı verdiyi iddia edilmir.
+
+Keyfiyyət yoxlamasında daha iki qüsur bağlandı: üst qatın altında gizlənmiş piksellər artıq görünən sahə kimi vurğulanmır; çox dar raster referansda iki rəqəmli işarə qonşu xananı pozmur.

@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { asset, id, register, update, z } from './registry.js'
 import { bitmap, blit, check, decode, hex, png, resize, set } from './raster.js'
 import { editable } from './store.js'
+import { nativeLayerMaterial } from './native-material.js'
 import { materialFeatures, materialRasterTarget, matchMaterial, sampleCandidates, surroundingColors } from './material-samples.js'
 
 const mode = z.enum(['auto','connected','color-family']).default('auto')
@@ -32,13 +33,20 @@ function extract({ p,store },o) {
   const {a,layer}=materialRasterTarget(p,o)
   const raster=store.pixels(a,layer.pixels), composite=store.render(a)
   const {w,h,data}=raster
-  const material=suggestedMaterial(layer.name)
+  const producerKind=nativeLayerMaterial(a,layer)
+  const material=producerKind ? (['unassigned','mixed'].includes(producerKind)?'unknown':producerKind) :
+    (layer.nativeMaterial?'unknown':suggestedMaterial(layer.name))
+  const evidence=material==='unknown'?'none':producerKind?'generator-material':'layer-name'
   const activeMode=o.mode==='auto' ? (material==='unknown'?'color-family':'connected') : o.mode
+  // An occluded pixel, or one exactly matching what's underneath, contributes
+  // nothing to the shown sprite; don't highlight the unrelated top-layer art.
+  const without=store.render(a,0,undefined,new Map([[layer.id,bitmap(w,h)]]))
   const keys=new Int8Array(w*h).fill(-1)
-  let visiblePixels=0
+  let visiblePixels=0,nonContributingPixels=0
   for(let i=0;i<keys.length;i++) {
     const at=4*i
     if(data[at+3]<128) continue
+    if(composite.data.readUInt32BE(at)===without.data.readUInt32BE(at)){nonContributingPixels++;continue}
     keys[i]=activeMode==='connected' ? 0 : family(data.subarray(at,at+3))
     visiblePixels++
   }
@@ -63,7 +71,7 @@ function extract({ p,store },o) {
     total++
     if(queue.length<3){smallPixels+=queue.length;continue}
     regions.push({ id:'region-'+i,queue,pixels:queue.length,material,
-      evidence:material==='unknown'?'none':'layer-name',
+      evidence,
       colorFamily:activeMode==='connected'?null:(key>=12?'muted-'+hues[key-12]:hues[key]??['dark-neutral','mid-neutral','light-neutral'][key-8]),
       sampleColor:hex(data.subarray(i*4,i*4+3)),bounds:{x:x0,y:y0,w:x1-x0+1,h:y1-y0+1} })
   }
@@ -74,10 +82,10 @@ function extract({ p,store },o) {
     const found=r.pixels>=8 ? matchMaterial(materialFeatures(raster,r.queue,r.bounds),examples,surroundingColors(raster,r.queue)) : null
     return found ? {...r,...found} : r
   }) : top
-  const fingerprint=createHash('sha256').update(JSON.stringify([a.id,layer.id,layer.name,activeMode,w,h,o.useExamples,
+  const fingerprint=createHash('sha256').update(JSON.stringify([a.id,layer.id,layer.name,activeMode,w,h,o.useExamples,producerKind,nonContributingPixels,
     offers.map(({material,evidence,samples})=>[material,evidence,samples])]))
     .update(raster.data).update(composite.data).digest('hex')
-  return {a,composite,top:offers,activeMode,total,visiblePixels,smallPixels,fingerprint,eligibleExamples:examples.length,
+  return {a,composite,top:offers,activeMode,total,visiblePixels,smallPixels,fingerprint,nonContributingPixels,eligibleExamples:examples.length,
     omittedPixels:visiblePixels-top.reduce((n,r)=>n+r.pixels,0)}
 }
 
@@ -102,10 +110,10 @@ function renderOverlay(image, top, regionId, colors) {
 register('material_regions.preview',
   'Read-only region suggestions. An explicit layer label is a hint. Optionally compare against confirmed local material examples; uncertain regions stay unknown. Never changes art.',
   {...input,regionId:id.optional()},example,(c,o)=>{
-    const {a,composite,top,activeMode,total,visiblePixels,smallPixels,fingerprint,omittedPixels,eligibleExamples}=extract(c,o)
+    const {a,composite,top,activeMode,total,visiblePixels,smallPixels,fingerprint,omittedPixels,eligibleExamples,nonContributingPixels}=extract(c,o)
     return {mimeType:'image/png',fileName:'material-region-preview.png',data:renderOverlay(composite,top,o.regionId),
       regions:top.map(({queue,...meta},i)=>({...meta,color:overlays[i%overlays.length]})),
-      activeMode,totalComponents:total,visiblePixels,omittedPixels,smallPixels,fingerprint,eligibleExamples,width:a.width,height:a.height }
+      activeMode,totalComponents:total,visiblePixels,omittedPixels,smallPixels,fingerprint,eligibleExamples,nonContributingPixels,width:a.width,height:a.height }
   },'read')
 register('material_regions.select',
   'Replace the canvas selection or add a reviewed region to it. Requires the preview version and fingerprint. Does not edit sprite pixels or apply a material.',
@@ -132,14 +140,14 @@ const glyphs=['111101101101111','010110010010111','111001111100111','11100111100
 
 function numberedSheet(composite,top) {
   const scale=Math.max(1,Math.min(4,Math.floor(135/Math.max(composite.w,composite.h))))
-  const w=composite.w*scale,h=composite.h*scale,cellw=w+12,cellh=h+30
+  const w=composite.w*scale,h=composite.h*scale,cellw=Math.max(30,w+12),cellh=h+30
   const out=bitmap(cellw*4,cellh*Math.ceil((top.length+1)/4))
   for(let i=0;i<=top.length;i++){
     const left=(i%4)*cellw, upper=Math.floor(i/4)*cellh
     for(let y=upper+2;y<upper+cellh-2;y++)for(let x=left+2;x<left+cellw-2;x++)
       set(out,x,y,[31,29,38,255])
     const tile=i===0?composite:decode(Buffer.from(renderOverlay(composite,top,top[i-1].id),'base64'))
-    blit(out,resize(tile,w,h),left+6,upper+24)
+    blit(out,resize(tile,w,h),left+Math.floor((cellw-w)/2),upper+24)
     for(const [k,digit] of String(i).padStart(2,'0').split('').entries()){
       const bits=glyphs[Number(digit)]
       for(let j=0;j<15;j++)if(bits[j]==='1'){

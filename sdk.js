@@ -14,7 +14,7 @@ export function render(options, profile = {}) {
     svg: art.svg,
     recipe: art.config,
     validation: art.validation,
-    layers: art.parts.map(({ name, image }) => ({ name, png: png(image) })),
+    layers: art.parts.map(({ name, image, material }) => ({ name, png: png(image), ...(material ? {material} : {}) })),
   }
 }
 export function renderPack(items) {

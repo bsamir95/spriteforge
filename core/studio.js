@@ -21,6 +21,7 @@ import { findAsset, findLayer, editable, digest } from './store.js'
 import { framePlacements } from './layer-placement.js'
 import { renderArt, svgRaster, documentSVG, styles, subjects } from './illustration.js'
 import { zip, pack, jsonFile } from './pack.js'
+import { isNativeMaterial } from './native-material.js'
 import { snapshotRenderProfile } from './asset-contract.js'
 import { generatorCatalog, generatorGroupPixels } from './generator-catalog.js'
 
@@ -97,6 +98,10 @@ export function saveArt(c, art, extra = {}) {
     ...extra,
   })
   a.status = 'Generated'
+  for(let i=0;i<parts.length;i++)if(isNativeMaterial(parts[i].material)){
+    const layer=a.layers[i]
+    layer.nativeMaterial={kind:parts[i].material,sourcePixels:layer.pixels}
+  }
   if (svg)
     for (let i = 0; i < parts.length; i++) {
       let l = a.layers[i]
@@ -129,6 +134,7 @@ register(
       recipe: art.config,
       layers: art.parts.map((p) => p.name),
       validation: art.validation,
+      ...(art.config.projection==='item-kit'?{materialLayers:art.parts.map(({name,material})=>({name,material}))}:{}),
       vector: !!art.svg,
     }
   },
