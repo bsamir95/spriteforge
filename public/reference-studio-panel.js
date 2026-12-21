@@ -1,7 +1,7 @@
 import { t as translate } from './i18n.js'
 import { supportsDetailContrast } from './detail-contrast-panel.js'
 
-export function openReferenceStudio({asset,layer,toolsAvailable=()=>false,go,t=translate}) {
+export function openReferenceStudio({asset,layer,go,t=translate}) {
   const dialog=document.createElement('dialog')
   dialog.setAttribute('aria-labelledby','reference-studio-title')
   dialog.style.cssText='width:min(570px,92vw);max-height:84vh;overflow:auto;padding:16px'
@@ -34,11 +34,9 @@ export function openReferenceStudio({asset,layer,toolsAvailable=()=>false,go,t=t
   step('Keep parts unchanged',asset?.protectedRegionCount?'Saved protection stays with the sprite.':'Select the part to protect and save it by name. Then select the part you want to edit.',[
     ['Protected areas','protectedRegions',editable],
   ])
-  const edits=[['Material tones','materialRamp',selected],['Detail contrast','detailContrast',selected]]
-  for(const [name,key] of [['Material finish','materialFinish'],['Protected relief','protectedRelief']]){
-    if(toolsAvailable(key))edits.push([name,key,selected])
-  }
-  step('Review the edit at 1×','Preview the result first and save an editable copy if you like it.',edits)
+  step('Review the edit at 1×','Preview the result first and save an editable copy if you like it.',[
+    ['Material tones','materialRamp',selected],['Detail contrast','detailContrast',selected],['Material finish','materialFinish',selected],
+  ])
   step('Save or export','Keep the editable project or export the current sprite as PNG.',[['Export asset','export',!!asset]])
   if(asset&&!raster)dialog.append(title,current,text('p',t('Choose an unlocked static raster layer to use material tools.')))
   else dialog.append(title,current)

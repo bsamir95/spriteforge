@@ -1082,7 +1082,7 @@ export async function panelAction(key, v, el) {
         ['newProject', 'folder-plus', 'New project'],
       ])
     case 'referenceStudio':
-      return openReferenceStudio({asset:a,layer:l,t,go:key=>run(action(key)),toolsAvailable:key=>key==='materialFinish'})
+      return openReferenceStudio({asset:a,layer:l,t,go:key=>run(action(key))})
     case 'referenceSelect':
       if(s.mode!=='studio')await action('studio')
       await action('tool:select')
