@@ -39,6 +39,7 @@ import { openMaterialExamples } from './material-examples-panel.js'
 import { openMaterialRegions } from './material-regions-panel.js'
 import { openDetailContrast,supportsDetailContrast } from './detail-contrast-panel.js'
 import { openProtectedRegions } from './protected-regions-panel.js'
+import { openMaterialRamp } from './material-ramp-panel.js'
 import { openMaterialFinish, supportsMaterialFinish } from './material-finish-panel.js'
 import { openPixelEffects, supportsPixelEffects } from './pixel-effects-panel.js'
 import { openNineSlice, supportsNineSlice } from './nine-slice-panel.js'
@@ -1769,7 +1770,7 @@ export async function panelAction(key, v, el) {
         ...(a && !a.styleFamily && a.frames.length===1 && a.width<=512 && a.height<=512
           ? [['vectorSketch','pen-tool','Draw vector shape']] : []),
         ['vector', 'pen-tool', 'Vector paths'],
-        ...(supportsDetailContrast(a,l) ? [['detailContrast', 'scan-line', 'Detail contrast'], ...(!a.approved ? [['protectedRegions', 'lock', 'Protected areas']] : [])] : []),
+        ...(supportsDetailContrast(a,l) ? [['detailContrast', 'scan-line', 'Detail contrast'], ['materialRamp', 'palette', 'Material tones'], ...(!a.approved ? [['protectedRegions', 'lock', 'Protected areas']] : [])] : []),
         ...(supportsMaterialFinish(a, l) ? [
           ...(!a.approved ? [['materialRegions', 'scan', 'Suggest material areas'], ['materialExamples', 'book-open', 'Material examples']] : []),
           ['materialFinish', 'palette', 'Material finish'],
@@ -2683,6 +2684,12 @@ export async function panelAction(key, v, el) {
       if (!supportsMaterialFinish(a,l)||a.approved) return
       const projectId=s.projectId
       return openMaterialExamples({asset:a,layer:l,api,change,t,sameProject:()=>s.projectId===projectId})
+    }
+    case 'materialRamp': {
+      if(!supportsDetailContrast(a,l))return
+      if(!a.hasSelection)return toast('Select a small detail area first')
+      const projectId=s.projectId
+      return openMaterialRamp({asset:a,layer:l,style:p.style,api,change,t,sameProject:()=>s.projectId===projectId})
     }
     case 'protectedRegions': {
       if(!supportsDetailContrast(a,l)||a.approved)return
