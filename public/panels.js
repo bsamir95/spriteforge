@@ -35,6 +35,7 @@ import { openGameMetadataPanel } from './game-metadata-panel.js'
 import { openWorkspaceRecovery } from './workspace-recovery-panel.js'
 import { openMeshPanel } from './mesh-panel.js'
 import { openKitEdit } from './kit-edit-panel.js'
+import { openMaterialExamples } from './material-examples-panel.js'
 import { openMaterialRegions } from './material-regions-panel.js'
 import { openMaterialFinish, supportsMaterialFinish } from './material-finish-panel.js'
 import { openPixelEffects, supportsPixelEffects } from './pixel-effects-panel.js'
@@ -1759,7 +1760,7 @@ export async function panelAction(key, v, el) {
           ? [['vectorSketch','pen-tool','Draw vector shape']] : []),
         ['vector', 'pen-tool', 'Vector paths'],
         ...(supportsMaterialFinish(a, l) ? [
-          ...(!a.approved ? [['materialRegions', 'scan', 'Suggest material areas']] : []),
+          ...(!a.approved ? [['materialRegions', 'scan', 'Suggest material areas'], ['materialExamples', 'book-open', 'Material examples']] : []),
           ['materialFinish', 'palette', 'Material finish'],
         ] : []),
         ...(supportsPixelEffects(a, l)
@@ -2667,10 +2668,15 @@ export async function panelAction(key, v, el) {
       ])
     case 'kitEdit':
       return openKitEdit({ dialog, esc, api, change, action, download, project: p, s })
+    case 'materialExamples': {
+      if (!supportsMaterialFinish(a,l)||a.approved) return
+      const projectId=s.projectId
+      return openMaterialExamples({asset:a,layer:l,api,change,t,sameProject:()=>s.projectId===projectId})
+    }
     case 'materialRegions': {
       if (!supportsMaterialFinish(a,l) || a.approved) return
       const projectId = s.projectId
-      return openMaterialRegions({asset:a,layer:l,api,change,t,sameProject:()=>s.projectId===projectId})
+      return openMaterialRegions({asset:a,layer:l,assets:p.assets,api,change,t,sameProject:()=>s.projectId===projectId})
     }
     case 'materialFinish': {
       if (!supportsMaterialFinish(a,l)) return

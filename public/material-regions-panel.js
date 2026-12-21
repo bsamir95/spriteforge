@@ -1,6 +1,6 @@
 import { t as translate } from './i18n.js'
 
-export function openMaterialRegions({asset,layer,api,change,sameProject,t=translate}) {
+export function openMaterialRegions({asset,layer,api,change,sameProject,assets=[],t=translate}) {
   const el=(tag,text)=>{
     const node=document.createElement(tag)
     if(text!==undefined) node.textContent=text
@@ -25,8 +25,12 @@ export function openMaterialRegions({asset,layer,api,change,sameProject,t=transl
   const grouping=select('Grouping',[['auto','Automatic'],['connected','Connected shapes'],['color-family','Color families']])
   const combine=select('Selection update',[['replace','Replace current selection'],['add','Add to current selection']])
   const choices=select('Proposed area',[['','Choose an area']]); choices.node.disabled=true
+  const prior=el('input'); prior.type='checkbox'
+  prior.setAttribute('aria-label',t('Compare with reviewed examples'))
+  const priorLabel=el('label',t('Compare with reviewed examples')+' ')
+  priorLabel.className='toggle'; priorLabel.prepend(prior)
   let overview, chosen, busy=false
-  const base=()=>({assetId:asset.id,layerId:layer.id,mode:grouping.node.value})
+  const base=()=>({assetId:asset.id,layerId:layer.id,mode:grouping.node.value,useExamples:prior.checked})
   const render=(data,active=false)=>{
     picture.alt=t(active?'Chosen area overlay':'Proposed areas overlay')
     picture.src='data:image/png;base64,'+data
@@ -34,7 +38,7 @@ export function openMaterialRegions({asset,layer,api,change,sameProject,t=transl
   }
   const message=(r)=>{
     const type={wood:'Wood',glass:'Glass',metal:'Metal'}[r.material]
-    return type ? t('{material} (from layer name)',{material:t(type)}) : t('Unknown material')
+    return type ? t(r.evidence==='confirmed-examples'?'{material} (resembles reviewed examples)':'{material} (from layer name)',{material:t(type)}) : t('Unknown material')
   }
   const button=(title,fn)=>{
     const node=el('button',t(title)); node.type='button'; node.addEventListener('click',fn); return node
@@ -66,6 +70,7 @@ export function openMaterialRegions({asset,layer,api,change,sameProject,t=transl
     })
     choices.node.disabled=!result.regions.length
     status.textContent=t('{count} proposed areas; {omitted} pixels not included.',{count:result.regions.length,omitted:result.omittedPixels})
+    if(prior.checked) status.append(' '+t('Eligible examples: {count}',{count:result.eligibleExamples}))
   }))
   const accept=button('Use as canvas selection',()=>safe(async()=>{
     if(!chosen) return
@@ -91,14 +96,19 @@ export function openMaterialRegions({asset,layer,api,change,sameProject,t=transl
     const item=r.result.regions.find(v=>v.id===regionId)
     render(r.result.data,true)
     info.textContent=message(item)
+    if(item.samples?.length){
+      const names=item.samples.map(sample=>assets.find(a=>a.id===sample.assetId)?.name).filter(Boolean)
+      if(names.length) info.append(' '+t('Compared with: {names}',{names:names.join(', ')}))
+    }
     chosen={...request,fingerprint:r.result.fingerprint}
     accept.disabled=false
   }))
   grouping.node.addEventListener('change',reset)
+  prior.addEventListener('change',reset)
   actions.append(scan,accept,button('Close',()=>modal.close()))
-  work.append(grouping.wrap,choices.wrap,...(asset.hasSelection?[combine.wrap]:[]),actions,picture,info,status)
+  work.append(grouping.wrap,priorLabel,choices.wrap,...(asset.hasSelection?[combine.wrap]:[]),actions,picture,info,status)
   modal.append(el('h2',t('Suggest material areas')),
-    el('p',t('Review the proposed pixels before selecting them. Material names come from explicit layer labels, not appearance. No artwork changes.')),work)
+    el('p',t('Review the proposed pixels before selecting them. Names can come from layer labels or match reviewed examples. Check every suggestion. No artwork changes.')),work)
   modal.addEventListener('close',()=>modal.remove(),{once:true})
   document.body.append(modal)
   modal.showModal()

@@ -240,6 +240,7 @@ register(
       modified: now(),
     }
     delete a.validation
+    delete a.materialExamples
     p.assets[a.id] = a
     return result(a)
   },

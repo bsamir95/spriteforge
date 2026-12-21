@@ -1,10 +1,11 @@
 import { createHash } from 'node:crypto'
 import { asset, id, register, update, z } from './registry.js'
 import { bitmap, check, hex, png } from './raster.js'
-import { editable, findAsset, findLayer } from './store.js'
+import { editable } from './store.js'
+import { materialFeatures, materialRasterTarget, matchMaterial, sampleCandidates, surroundingColors } from './material-samples.js'
 
 const mode = z.enum(['auto','connected','color-family']).default('auto')
-const input = { ...asset, layerId:id, mode }
+const input = { ...asset, layerId:id, mode,useExamples:z.boolean().default(false) }
 const example = { assetId:'drawing',layerId:'ink',mode:'auto' }
 const overlays = [[61,225,192],[255,165,82],[126,176,255],[254,131,214],[231,218,104],[184,149,255]]
 const hues = ['red','orange','yellow','green','cyan','blue','violet','magenta']
@@ -28,13 +29,7 @@ function family([r,g,b]) {
   return hi<88 ? 12+band : band
 }
 function extract({ p,store },o) {
-  const a=findAsset(p,o.assetId),layer=findLayer(a,o.layerId)
-  check(a.frames.length===1 && a.width<=256 && a.height<=256 && !a.skeleton &&
-    !a.rigs?.length && !a.styleFamily && !a.directionSet && !a.sceneStage && !a.grid && !a.tileset &&
-    !a.layers.some(l=>l.attachment) && !layer.vector && !layer.mask && !layer.locked &&
-    !layer.x && !layer.y && layer.visible && layer.opacity>0 &&
-    !Object.keys(a.frames[0].overrides[layer.id]??{}).length,
-    'Choose a visible, unlocked static raster layer without a mask or offset, at most 256 pixels per side')
+  const {a,layer}=materialRasterTarget(p,o)
   const raster=store.pixels(a,layer.pixels), composite=store.render(a)
   const {w,h,data}=raster
   const material=suggestedMaterial(layer.name)
@@ -74,9 +69,15 @@ function extract({ p,store },o) {
   }
   regions.sort((a,b)=>b.pixels-a.pixels||a.queue[0]-b.queue[0])
   const top=regions.slice(0,16)
-  const fingerprint=createHash('sha256').update(JSON.stringify([a.id,layer.id,layer.name,activeMode,w,h]))
+  const examples=o.useExamples && material==='unknown' ? sampleCandidates(p,a,layer) : []
+  const offers=examples.length ? top.map(r=>{
+    const found=r.pixels>=8 ? matchMaterial(materialFeatures(raster,r.queue,r.bounds),examples,surroundingColors(raster,r.queue)) : null
+    return found ? {...r,...found} : r
+  }) : top
+  const fingerprint=createHash('sha256').update(JSON.stringify([a.id,layer.id,layer.name,activeMode,w,h,o.useExamples,
+    offers.map(({material,evidence,samples})=>[material,evidence,samples])]))
     .update(raster.data).update(composite.data).digest('hex')
-  return {a,composite,top,activeMode,total,visiblePixels,smallPixels,fingerprint,
+  return {a,composite,top:offers,activeMode,total,visiblePixels,smallPixels,fingerprint,eligibleExamples:examples.length,
     omittedPixels:visiblePixels-top.reduce((n,r)=>n+r.pixels,0)}
 }
 
@@ -99,12 +100,12 @@ function renderOverlay(image, top, regionId) {
 }
 
 register('material_regions.preview',
-  'Read-only material-area suggestions for one static raster layer. Groups neighboring pixels by connected shape or color family. Material is unknown unless the layer name explicitly labels it; never changes art.',
+  'Read-only region suggestions. An explicit layer label is a hint. Optionally compare against confirmed local material examples; uncertain regions stay unknown. Never changes art.',
   {...input,regionId:id.optional()},example,(c,o)=>{
-    const {a,composite,top,activeMode,total,visiblePixels,smallPixels,fingerprint,omittedPixels}=extract(c,o)
+    const {a,composite,top,activeMode,total,visiblePixels,smallPixels,fingerprint,omittedPixels,eligibleExamples}=extract(c,o)
     return {mimeType:'image/png',fileName:'material-region-preview.png',data:renderOverlay(composite,top,o.regionId),
       regions:top.map(({queue,...meta},i)=>({...meta,color:overlays[i%overlays.length]})),
-      activeMode,totalComponents:total,visiblePixels,omittedPixels,smallPixels,fingerprint,width:a.width,height:a.height }
+      activeMode,totalComponents:total,visiblePixels,omittedPixels,smallPixels,fingerprint,eligibleExamples,width:a.width,height:a.height }
   },'read')
 register('material_regions.select',
   'Replace the canvas selection or add a reviewed region to it. Requires the preview version and fingerprint. Does not edit sprite pixels or apply a material.',
