@@ -39,7 +39,13 @@ export function openMaterialRamp({asset,layer,style,api,change,sameProject,t=tra
     const dst=colorInput(['New shadow color','New midtone color','New highlight color'][i],i,true)
     sources.push(src);targets.push(dst);slots.append(src,dst)
   }
-  let approved,busy=false
+  let approved,busy=false,activeSource=0,swatches=[]
+  const chooser=el('section'), pickerRole=el('div'), pickerColors=el('div'), pickerSummary=el('p')
+  chooser.setAttribute('aria-label',t('Colors in selection'))
+  chooser.style.cssText='margin:12px 0;padding:10px;border:1px solid var(--line,#505555);border-radius:8px'
+  pickerRole.className='row';pickerRole.style.cssText='gap:6px;flex-wrap:wrap'
+  pickerColors.style.cssText='display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;max-height:170px;overflow:auto'
+  pickerSummary.setAttribute('role','status')
   const button=(key,fn)=>{const node=el('button',key);node.type='button';node.addEventListener('click',fn);return node}
   const reset=()=>{
     approved=null;apply.disabled=true;download.disabled=true;status.textContent='';pictures.replaceChildren()
@@ -50,6 +56,50 @@ export function openMaterialRamp({asset,layer,style,api,change,sameProject,t=tra
     try{await fn()}catch(error){if(modal.open)status.textContent=t(error?.message??String(error))}
     finally{busy=false;work.inert=false;modal.removeAttribute('aria-busy')}
   }
+  const activate=n=>{
+    activeSource=n
+    roleButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)))
+  }
+  const roleButtons=roles.map((key,i)=>button(key,()=>activate(i)))
+  pickerRole.setAttribute('aria-label',t('Choose a source tone'))
+  pickerRole.append(...roleButtons)
+  const renderPicker=()=>{
+    pickerColors.replaceChildren()
+    for(const {color,pixels,protectedPixels} of swatches){
+      const b=button('',()=>{
+        const picked=activeSource
+        sources[picked].value=color
+        reset()
+        const next=[1,2].map(offset=>(picked+offset)%3).find(i=>!sources[i].value)
+        if(next!==undefined)activate(next)
+      })
+      b.setAttribute('aria-label',t('Use color {color}, {pixels} available pixels',{color,pixels}))
+      b.title=t('{color}: {pixels} available; {protected} protected.',{color,pixels,protected:protectedPixels})
+      b.style.cssText='display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 8px'
+      const sample=el('span')
+      sample.setAttribute('aria-hidden','true')
+      sample.style.cssText='display:block;width:16px;height:16px;border:1px solid #9ca3a0;border-radius:3px;background:'+color
+      const label=el('span');label.textContent=color+' · '+pixels
+      b.append(sample,label);pickerColors.append(b)
+    }
+  }
+  const loadSwatches=async()=>{
+    try{
+      const {result}=await api('material_ramp.source_swatches',{assetId:asset.id,layerId:layer.id})
+      if(!modal.open||!sameProject())return
+      swatches=result.swatches.filter(r=>ink(r.color))
+      renderPicker()
+      pickerSummary.textContent=!swatches.length?t('No selectable colors in this area.'):
+        result.omittedColors?t('{shown} colors shown; {omitted} more. You can still enter a color manually.',{shown:swatches.length,omitted:result.omittedColors}):
+        t('{shown} available colors. Pick one for the active tone.',{shown:swatches.length})
+    }catch(error){
+      if(modal.open)pickerSummary.textContent=t(error?.message??String(error))
+    }
+  }
+  const refresh=button('Refresh source colors',()=>void run(loadSwatches))
+  sources.forEach((n,i)=>n.addEventListener('focus',()=>activate(i)))
+  chooser.append(el('strong','Colors in selection'),pickerRole,pickerColors,pickerSummary,refresh)
+  activate(0)
   const compare=button('Compare material tones',()=>run(async()=>{
     reset()
     if(![name,...sources,...targets].every(c=>c.reportValidity()))return
@@ -94,15 +144,16 @@ export function openMaterialRamp({asset,layer,style,api,change,sameProject,t=tra
     name.value=parsed.name
     targets.forEach((n,i)=>{n.value=values[i]})
     sources.forEach(n=>{n.value=''})
+    activate(0)
     status.textContent=t('Recipe loaded. Set the three current colors for this asset.')
   }))
   apply.disabled=true;download.disabled=true;apply.className='primary'
   fields.addEventListener('input',e=>{if(e.target!==upload)reset()})
   fields.addEventListener('change',e=>{if(e.target!==upload)reset()})
-  fields.append(title,uploadLabel,slots)
+  fields.append(title,uploadLabel,chooser,slots)
   actions.append(compare,download,apply,button('Close',()=>modal.close()))
   work.append(fields,actions,status,pictures)
   modal.append(el('h2','Material tones'),el('p','Map shadow, midtone and highlight together in the selected area. Saved protections are skipped. The recipe carries colors, not the canvas selection.'),work)
   modal.addEventListener('close',()=>modal.remove(),{once:true})
-  document.body.append(modal);modal.showModal()
+  document.body.append(modal);modal.showModal();void run(loadSwatches)
 }

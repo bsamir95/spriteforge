@@ -1,5 +1,13 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Colors in selection": ["Seçimdəki rənglər", "Цвета выделения"],
+  "Choose a source tone": ["Cari tonu seç", "Выберите исходный тон"],
+  "Use color {color}, {pixels} available pixels": ["{color} rəngini seç, {pixels} uyğun piksel", "Выбрать цвет {color}, доступно {pixels} пикселей"],
+  "{color}: {pixels} available; {protected} protected.": ["{color}: {pixels} uyğun, {protected} qorunan piksel.", "{color}: доступно {pixels}; защищено {protected}."],
+  "No selectable colors in this area.": ["Bu sahədə seçilə bilən rəng yoxdur.", "В этой области нет доступных цветов."],
+  "{shown} colors shown; {omitted} more. You can still enter a color manually.": ["{shown} rəng göstərilir; daha {omitted} rəng var. Rəngi əllə də yaza bilərsən.", "Показано цветов: {shown}; ещё {omitted}. Цвет можно ввести вручную."],
+  "{shown} available colors. Pick one for the active tone.": ["{shown} uyğun rəng var. Aktiv ton üçün birini seç.", "Доступно цветов: {shown}. Выберите цвет для активного тона."],
+  "Refresh source colors": ["Cari rəngləri yenilə", "Обновить исходные цвета"],
   "Material tones": ["Material tonları", "Тона материала"],
   "Tone recipe name": ["Ton reseptinin adı", "Название рецепта тонов"],
   "Wood tones": ["Taxta tonları", "Тона дерева"],
