@@ -1,5 +1,10 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Project lighting is not supported by Material Finish. Use Upper left, Upper right, or manual lighting.": ["Bu işıq istiqaməti Material işləməsində dəstəklənmir. Yuxarı sol, yuxarı sağ və ya əl ilə seçilən işıqdan istifadə et.", "Это направление света не поддерживается. Выберите верхний левый, верхний правый или ручной свет."],
+  "From project profile": ["Layihə profilindən", "Из профиля проекта"],
+  "Uses only the profile’s light direction ({direction}). Camera, material and strength do not change.": ["Yalnız profilin işıq istiqamətindən ({direction}) istifadə edir. Kamera, material və güc dəyişmir.", "Используется только направление света профиля ({direction}). Камера, материал и сила не меняются."],
+  "Applied profile light: {direction}.": ["Tətbiq edilən profil işığı: {direction}.", "Свет профиля: {direction}."],
+  "Applying a profile does not repaint existing assets. In Reference Studio, Material finish can use the profile’s top-left or top-right light; it does not change camera angle.": ["Profili tətbiq etmək mövcud rəsmləri dəyişmir. Reference Studio-da Material işləməsi profilin yuxarı sol və ya yuxarı sağ işığını götürə bilir; kamera bucağı dəyişmir.", "Применение профиля не перекрашивает готовые рисунки. В Reference Studio отделка материала может взять свет профиля сверху слева или справа, не меняя ракурс."],
   "Editable kit": ["Qatlı dəst", "Набор со слоями"],
   "Export editable kit ZIP": ["Qatlı dəsti ZIP kimi ixrac et", "Экспортировать ZIP набора со слоями"],
   "Import editable kit ZIP": ["Qatlı dəst ZIP faylını idxal et", "Импортировать ZIP набора со слоями"],

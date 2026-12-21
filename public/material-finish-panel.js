@@ -4,7 +4,7 @@ import { supportsPixelEffects } from './pixel-effects-panel.js'
 export const supportsMaterialFinish = (asset,layer) => supportsPixelEffects(asset,layer) &&
   asset.width <= 256 && asset.height <= 256 && !layer.locked && !asset.sceneStage
 
-export function openMaterialFinish({ asset, layer, api, change, sameProject, t=translate }) {
+export function openMaterialFinish({ asset, layer, style, api, change, sameProject, t=translate }) {
   const el=(tag,text) => {
     const node=document.createElement(tag)
     if(text!==undefined) node.textContent=t(text)
@@ -32,7 +32,13 @@ export function openMaterialFinish({ asset, layer, api, change, sameProject, t=t
     return node
   }
   const pick=select([['wood','Wood'],['glass','Glass'],['metal','Metal']])
-  const light=select([['top-left','Top left'],['top-right','Top right']])
+  const light=select([['top-left','Top left'],['top-right','Top right'],['project','From project profile']])
+  const scope=el('p')
+  scope.className='muted'
+  const updateScope=()=>{
+    scope.hidden=light.value!=='project'
+    scope.textContent=t('Uses only the profile’s light direction ({direction}). Camera, material and strength do not change.',{direction:style?.lighting??t('Not set')})
+  }
   const strength=el('input')
   Object.assign(strength,{type:'number',min:10,max:100,step:1,value:65,required:true})
   const button=(title,callback)=>{
@@ -60,7 +66,8 @@ export function openMaterialFinish({ asset, layer, api, change, sameProject, t=t
   const preview=button('Preview finish',()=>run(async()=>{
     clear()
     if(!sameProject() || !strength.reportValidity()) return
-    const args={assetId:asset.id,layerId:layer.id,material:pick.value,light:light.value,strength:strength.valueAsNumber}
+    const args={assetId:asset.id,layerId:layer.id,material:pick.value,strength:strength.valueAsNumber,
+      ...(light.value==='project'?{lightSource:'project'}:{light:light.value})}
     const {result,version}=await api('material_finish.preview',args)
     if(!modal.open || !sameProject()) return
     for(const [data,title] of [[result.before,'Before finish'],[result.after,'After finish']]) {
@@ -85,6 +92,7 @@ export function openMaterialFinish({ asset, layer, api, change, sameProject, t=t
     if(result.lighting)status.textContent+=' '+t('Lighter: {lighter}; darker: {darker}; protected: {protected}.',{
       lighter:result.lighting.lighter,darker:result.lighting.darker,protected:result.lighting.protectedPixels,
     })
+    if(result.lightSource==='project')status.textContent+=' '+t('Applied profile light: {direction}.',{direction:t(result.light==='top-right'?'Top right':'Top left')})
     approved={...args,fingerprint:result.fingerprint,expectedVersion:version}
     apply.disabled=false
   }))
@@ -97,7 +105,9 @@ export function openMaterialFinish({ asset, layer, api, change, sameProject, t=t
   const close=button('Close',()=>modal.close())
   actions.append(preview,apply,close)
   fields.append(label('Material',pick),label('Light direction',light),label('Strength (%)',strength))
-  controls.append(fields,actions)
+  controls.append(fields,scope,actions)
+  light.addEventListener('change',updateScope)
+  updateScope()
   controls.addEventListener('input',clear)
   controls.addEventListener('change',clear)
   modal.append(el('h2','Material finish'),el('p','The selected area is treated as one material. Pick its type; the tool does not recognize objects. The original stays unchanged.'),controls,pictures,status)

@@ -2772,7 +2772,7 @@ export async function panelAction(key, v, el) {
       if (!supportsMaterialFinish(a,l)) return
       if (!a.hasSelection) return toast('Select the material area on the canvas first')
       const projectId = s.projectId
-      return openMaterialFinish({asset:a,layer:l,api,change,t,sameProject:()=>s.projectId===projectId})
+      return openMaterialFinish({asset:a,layer:l,style:p.style,api,change,t,sameProject:()=>s.projectId===projectId})
     }
     case 'pixelEffects':
       if (!supportsPixelEffects(a, l)) return toast('Pixel effects require standalone static, unrigged artwork')

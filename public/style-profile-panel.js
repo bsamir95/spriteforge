@@ -22,6 +22,8 @@ export function openStyleProfile({dialog,api,change,download,sameProject,afterAp
     return node
   }
   const description=el('p',t('Move palette, scale, light, outline and material ramps between projects. Existing art, references and linked styles stay unchanged.'))
+  const use=el('p',t('Applying a profile does not repaint existing assets. In Reference Studio, Material finish can use the profile’s top-left or top-right light; it does not change camera angle.'))
+  use.className='muted'
   const fileLabel=el('label',t('Choose style profile JSON'))
   fileLabel.className='control'
   const file=el('input')
@@ -123,6 +125,7 @@ export function openStyleProfile({dialog,api,change,download,sameProject,afterAp
   })
   actions.append(get,apply)
   body.insertBefore(description,err)
+  body.insertBefore(use,err)
   body.insertBefore(fileLabel,err)
   body.insertBefore(actions,err)
   body.insertBefore(status,err)
