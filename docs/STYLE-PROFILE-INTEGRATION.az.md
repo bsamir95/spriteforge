@@ -29,7 +29,7 @@ Bu yanaşma `core/illustration.js`, `core/item-kit.js`, `core/reference-import.j
 - **İnterfeys:** qaydanın haradan gəldiyini və tətbiq olunub-olunmadığını göstər; düzəliş həmişə önizlənə bilsin.
 - **Sınaq:** eyni mürəkkəb rəsmdə iki profil, sabit qorunan sahə, ixrac və geri qaytarma; əlavə materialda eyni qaydanın təkrar istifadəsi.
 
-İşıq, material tonları, kontur və Item Kit həndəsəsi aşağıdakı alətlərdə işləyir. Növbəti hissə profilin başqa layihəyə köçürülməsindən mühərrikdə açılmasına qədər tam qəbul sınağıdır. AI şəkil təmizləmə, avtomatik hissə tanıma və rastr perspektivini rekonstruksiya etmək bu planın cari işinə daxil deyil.
+İşıq, material tonları, kontur və Item Kit həndəsəsi aşağıdakı alətlərdə işləyir. Profilin boş layihəyə köçürülməsindən oyun mühərrikinə qədər daxili qəbul sınağı da aşağıdadır. AI şəkil təmizləmə, avtomatik hissə tanıma və rastr perspektivini rekonstruksiya etmək bu planın hazırkı nəticəsinə daxil deyil.
 
 ### İlk sınağın nəticəsi
 
@@ -52,3 +52,11 @@ Eyni seçimdə yuxarı sol və yuxarı sağ profilləri fərqli PNG verir. Layih
 Hər iki miqyas üçün məntiqi kətan 32×32-dir. 2× rejim 64×64 PNG verir: hər məntiqi piksel tam eyni 2×2 kvadratdır, daha çox detal yaranmır. Mühərrikdə hər iki ixracın eyni dünya ölçüsünü tutması üçün 64 px teksturanı 0.5 miqyasda, nearest filtrlə yerləşdir. PNG/JSON öz fiziki ölçüsünü, kamera bucağını, piksel addımını və pivotu göstərir.
 
 `generator.preview` üçün `{ kind:'lantern', projection:'item-kit', geometrySource:'project' }` göndər. Bu rejimdə `camera`, `width`, `height` və `resolution` vermə. Generatorun qaytardığı `recipe` konkret kamera və ölçünü saxlayır; eyni nəticəni başqa mühitdə almaq üçün onu istifadə et. Rəng və işıq üçün eyni profil qaydalarını da saxla. Mövcud Item Kit reseptləri əvvəlki 3/4 nəticəsini saxlayır. Bu, altı Item Kit əşyasına aiddir; ev, personaj, tileset və gətirilən PNG-nin perspektivi dəyişmir. Profilin dəstəklənməyən kamera və ya miqyasını generator səssizcə əvəz etmir.
+
+### Boş layihədən Godot-a qəbul sınağı
+
+1. `scripts/check-style-profile-portable-browser.js`: UI-dan iki ayrı boş layihə yarat. Birincidən real profil JSON-unu endir, ikincidə dəyişiklikləri yazmadan nəzərdən keçir və bir reviziyada tətbiq et. Profil özü asset gətirmir və şəxsi layihə qeydlərini daşımır.
+2. Eyni fənər, seed, palitra və qaydalar ilə iki layihədən çıxan **PNG faylı və bütün asset.json** eyni oldu. Browser, CLI, SDK, REST və compact/lean MCP eyni önizləməni qaytardı. İşıq və material əməliyyatlarını avtomatik tanıma ilə qarışdırma: bu axında istifadəçi lazım olan aləti və materialı özü seçir.
+3. Ayrı 1× səhnə sınağı: idxal edilmiş profildə 35 redaktə olunan səhnə kafeli, 5 yeri müəyyən edilmiş prop; Godot həmin səhnəni açdı, görünən pikselləri və pivotu yoxladı. Metal və taxta üçün profildəki rampalar açıq seçimlə tətbiq edildi. Bu, headless mühərrik sınağıdır, qrafik Godot ekran çəkilişi deyil.
+
+Bu qəbul sınağı daxili və təkrarlana biləndir. SpriteForge-u əvvəldən tanımayan bir yaradıcı ilə ilk istifadə sınağı ayrıca qalır. Digər alətlərdən eyni profil sahələrinə avtomatik əməl etdiklərini gözləmə.
