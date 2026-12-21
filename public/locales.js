@@ -2718,6 +2718,21 @@ export const translations = {
     "Profili saxla",
     "Сохранить профиль"
   ],
+  "Portable style profile": ["Daşına bilən üslub profili", "Переносимый профиль стиля"],
+  "Choose style profile JSON": ["Üslub profilinin JSON faylını seç", "Выберите JSON профиля стиля"],
+  "Move palette, scale, light, outline and material ramps between projects. Existing art, references and linked styles stay unchanged.": ["Palitranı, miqyası, işığı, konturu və material tonlarını layihələr arasında köçür. Mövcud rəsmlər, istinadlar və bağlı üslublar dəyişmir.", "Переносите палитру, масштаб, свет, контур и градации материалов между проектами. Рисунки, референсы и связанные стили не меняются."],
+  "Export style profile": ["Üslub profilini ixrac et", "Экспортировать профиль стиля"],
+  "Apply reviewed profile": ["Yoxlanmış profili tətbiq et", "Применить проверенный профиль"],
+  "Choose a valid SpriteForge style profile file.": ["Düzgün SpriteForge üslub profili faylını seç.", "Выберите действительный файл профиля стиля SpriteForge."],
+  "This profile does not change the project style": ["Bu profil layihənin üslubunu dəyişmir.", "Этот профиль не меняет стиль проекта."],
+  "Review the changes below. Applying the profile is one undoable action.": ["Aşağıdakı dəyişiklikləri yoxla. Profili bir əməliyyatla tətbiq edib geri ala bilərsən.", "Проверьте изменения ниже. Профиль применяется одним отменяемым действием."],
+  "Current style": ["Cari üslub", "Текущий стиль"],
+  "Proposed style": ["Təklif edilən üslub", "Предлагаемый стиль"],
+  "Material ramps": ["Material tonları", "Градации материалов"],
+  "Default material ramps": ["Standart material tonları", "Стандартные градации материалов"],
+  "Outline width": ["Kontur qalınlığı", "Ширина контура"],
+  "Secondary style": ["İkinci üslub", "Дополнительный стиль"],
+  "{count} colors": ["{count} rəng", "Цветов: {count}"],
   "Save palette JSON": [
     "Palitranı JSON kimi saxla",
     "Сохранить палитру в JSON"
