@@ -271,6 +271,10 @@ function renderAssets() {
 }
 function options() {
   let [, ic, title] = tools.find((t) => t?.[0] === s.tool)
+  if(s.tool==='select'){
+    if(['rectangle-add','mask-add'].includes(s.selectMode)){ic='plus';title='Add to selection'}
+    else if(['rectangle-remove','mask-remove'].includes(s.selectMode)){ic='minus';title='Subtract from selection'}
+  }
   let shape = ['rectangle', 'ellipse'].includes(s.tool)
   const axes = s.mirror !== 'none' && !asset().skeleton && ['x', 'y'].map(axis => (s.mirror === axis || s.mirror === 'both')
     ? '<input id="mirror-axis-' + axis + '" type="number" min="-4096" max="4096" step="0.5" value="' +
@@ -973,6 +977,7 @@ export async function action(cmd, el, event) {
       $('#import').click()
       break
     case 'deselect':
+      s.selectMode='rectangle'
       await change('selection.create_mask', { assetId: s.id, mode: 'clear' })
       break
     default:
@@ -1178,6 +1183,11 @@ ws.onpointerdown = (e) => {
     pick('#' + [...data.slice(0, 3)].map((n) => n.toString(16).padStart(2, '0')).join(''))
     return
   }
+  if(tool==='select' && !asset().hasSelection && (selectionCombine(s.selectMode)||selectionBrush(s.selectMode))){
+    s.selectMode='rectangle'
+    options()
+    icons()
+  }
   if (asset().styleFamily && tool !== 'hand') {
     run(action('styleFamily', e.target, e))
     return
@@ -1185,6 +1195,7 @@ ws.onpointerdown = (e) => {
   ws.setPointerCapture(e.pointerId)
   drag = {
     tool,
+    selectMode:s.selectMode,
     previewUrl: cv.dataset.url,
     layerId: s.layer,
     x: e.clientX,
@@ -1211,7 +1222,7 @@ ws.onpointermove = (e) => {
   }
   let pts = drag.points
   if (pts.at(-1)[0] === x && pts.at(-1)[1] === y) return
-  if (['pencil', 'eraser'].includes(drag.tool) || (drag.tool==='select' && selectionBrush())) pts.push([x, y])
+  if (['pencil', 'eraser'].includes(drag.tool) || (drag.tool==='select' && selectionBrush(drag.selectMode))) pts.push([x, y])
   else pts[1] = [x, y]
   ghost()
 }
@@ -1219,9 +1230,10 @@ const mirrorAxes = a => a.skeleton ? {} : {
   ...(['x','both'].includes(s.mirror) && s.mirrorX !== undefined ? { mirrorX: s.mirrorX } : {}),
   ...(['y','both'].includes(s.mirror) && s.mirrorY !== undefined ? { mirrorY: s.mirrorY } : {}),
 }
-const selectionBrush=()=>['mask-add','mask-remove'].includes(s.selectMode)
+const selectionBrush=mode=>['mask-add','mask-remove'].includes(mode)
+const selectionCombine=mode=>mode==='rectangle-add'?'add':mode==='rectangle-remove'?'subtract':undefined
 function ghost() {
-  let { points, tool, color } = drag
+  let { points, tool, color, selectMode } = drag
   if (tool === 'hand') return
   let cv = $('#overlay'),
     ctx = cv.getContext('2d'),
@@ -1231,9 +1243,9 @@ function ghost() {
   ctx.globalAlpha = tool === 'select' ? 0.35 : s.opacity / 100
   ctx.strokeStyle = ctx.fillStyle = tool === 'eraser' ? '#777777' : tool === 'select' ? '#bb9aff' : color
   const a = asset(), l = layer()
-  if(tool==='select' && selectionBrush()) {
+  if(tool==='select' && selectionBrush(selectMode)) {
     ctx.globalAlpha=.65
-    ctx.fillStyle=s.selectMode==='mask-add' ? '#75e0aa' : '#ff898c'
+    ctx.fillStyle=selectMode==='mask-add' ? '#75e0aa' : '#ff898c'
     pencilPoints(points,false,(x,y)=>ctx.fillRect(x,y,1,1))
     return
   }
@@ -1254,9 +1266,14 @@ function ghost() {
   ctx.lineWidth = s.size
   ctx.lineCap = s.brush.round ? 'round' : 'square'
   ctx.beginPath()
-  if (tool === 'select' && s.selectMode === 'ellipse')
-    ctx.ellipse((x + u) / 2, (y + v) / 2, Math.abs(x - u) / 2, Math.abs(y - v) / 2, 0, 0, 7)
-  else if (tool === 'select' || tool === 'rectangle') ctx.rect(x, y, u - x + 1, v - y + 1)
+  if (tool === 'select') {
+    const minX=Math.min(x,u), minY=Math.min(y,v), w=Math.abs(x-u)+1,h=Math.abs(y-v)+1
+    const combine=selectionCombine(selectMode)
+    if(combine)ctx.fillStyle=combine==='add'?'#75e0aa':'#ff898c'
+    if(selectMode==='ellipse')ctx.ellipse(minX+w/2,minY+h/2,w/2,h/2,0,0,7)
+    else ctx.rect(minX,minY,w,h)
+  }
+  else if (tool === 'rectangle') ctx.rect(x, y, u - x + 1, v - y + 1)
   else if (tool === 'ellipse')
     ctx.ellipse((x + u) / 2, (y + v) / 2, Math.abs(x - u) / 2, Math.abs(y - v) / 2, 0, 0, 7)
   else if (tool === 'move') {
@@ -1275,7 +1292,7 @@ ws.onpointercancel = () => {
 }
 ws.onpointerup = () => {
   if (!drag) return
-  let { tool, points, color, right, previewUrl, layerId } = drag
+  let { tool, points, color, right, previewUrl, layerId, selectMode } = drag
   drag = null
   if (tool === 'hand') return
   if ($('#canvas').dataset.ready !== previewUrl || $('#canvas').dataset.url !== previewUrl || s.layer !== layerId) {
@@ -1296,12 +1313,13 @@ ws.onpointerup = () => {
             .filter(([x, y], i, cells) => !i || x !== cells[i - 1][0] || y !== cells[i - 1][1]),
         })
       : tool === 'select'
-        ? selectionBrush()
-          ? change('selection.paint_mask', {assetId:s.id,mode:s.selectMode==='mask-add'?'add':'subtract',points})
+        ? selectionBrush(selectMode)
+          ? change('selection.paint_mask', {assetId:s.id,mode:selectMode==='mask-add'?'add':'subtract',points})
           : change('selection.create_mask', {
             assetId: s.id,
-            mode: s.selectMode,
-            x: s.selectMode === 'wand' ? x : Math.min(x, u),
+            mode: selectionCombine(selectMode)?'rectangle':selectMode,
+            combine:selectionCombine(selectMode),
+            x: selectMode === 'wand' ? x : Math.min(x, u),
             y: Math.min(y, v),
             width: Math.abs(x - u) + 1,
             height: Math.abs(y - v) + 1,

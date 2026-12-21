@@ -1086,10 +1086,14 @@ export async function panelAction(key, v, el) {
     case 'referenceStudio':
       return openReferenceStudio({asset:a,layer:l,t,go:key=>run(action(key))})
     case 'referenceSelect':
+    case 'referenceSelectAdd':
+    case 'referenceSelectRemove':
+      if(key!=='referenceSelect'&&!a?.hasSelection)return
       if(s.mode!=='studio')await action('studio')
+      s.selectMode=key==='referenceSelectAdd'?'rectangle-add':key==='referenceSelectRemove'?'rectangle-remove':'rectangle'
       await action('tool:select')
       document.body.classList.remove('mobile-left','mobile-right')
-      return toast('Drag over the area to select it. Reopen Reference Studio afterward.')
+      return toast(t(key==='referenceSelectAdd'?'Drag over the area to include it in the selection.':key==='referenceSelectRemove'?'Drag across the unwanted area to remove it from the selection, not the image.':'Drag over the area to select it. Reopen Reference Studio afterward.'))
     case 'referenceImport':
       return referenceImportDialog()
     case 'customCharacter':
@@ -1674,6 +1678,8 @@ export async function panelAction(key, v, el) {
         ...(a.hasSelection
           ? [
               null,
+              ['selectMode:rectangle-add', 'plus', 'Add rectangle to selection'],
+              ['selectMode:rectangle-remove', 'minus', 'Remove rectangle from selection'],
               ['selectMode:mask-add', 'plus', 'Selection brush: add pixels'],
               ['selectMode:mask-remove', 'eraser', 'Selection brush: remove pixels'],
               ['refine', 'scan', 'Grow, shrink or feather'],
@@ -1685,7 +1691,8 @@ export async function panelAction(key, v, el) {
       ])
     case 'selectMode':
       s.selectMode = v
-      toast(t(v==='mask-add'?'Selection brush: add pixels':v==='mask-remove'?'Selection brush: remove pixels':
+      await action('tool:select')
+      toast(t(v==='rectangle-add'?'Add rectangle to selection':v==='rectangle-remove'?'Remove rectangle from selection':v==='mask-add'?'Selection brush: add pixels':v==='mask-remove'?'Selection brush: remove pixels':
         '{type} selection', { type: optionLabel(v) }))
       return
     case 'filterSelection':
@@ -2711,7 +2718,7 @@ export async function panelAction(key, v, el) {
       if(!supportsComponentReshape(a,l))return
       if(!a.hasSelection)return toast(t('Select the component on the canvas first.'))
       const projectId=s.projectId
-      return openComponentReshape({asset:a,layer:l,api,change,t,separate:key==='referenceReshape',sameProject:()=>s.projectId===projectId})
+      return openComponentReshape({asset:a,layer:l,api,change,t,separate:key==='referenceReshape',sameProject:()=>s.projectId===projectId,refine:()=>run(action('referenceSelectRemove'))})
     }
     case 'materialRamp': {
       if(!supportsDetailContrast(a,l))return

@@ -10,7 +10,7 @@ async function image(data) {
   return img
 }
 
-export function openComponentReshape({asset,layer,api,change,sameProject,separate=false,t=translate}) {
+export function openComponentReshape({asset,layer,api,change,sameProject,separate=false,refine,t=translate}) {
   const el=(tag,key)=>{
     const element=document.createElement(tag)
     if(key!==undefined)element.textContent=t(key)
@@ -218,7 +218,9 @@ export function openComponentReshape({asset,layer,api,change,sameProject,separat
     updateMarker();clear()
   })
   fields.append(label('Reshape axis',axis),separate?label('New layer name',name):label('Expansion anchor',anchor),label('Seam coordinate',seam),amountLabel)
-  actions.append(preview,apply,button('Close',()=>modal.close()))
+  actions.append(preview,apply)
+  if(separate&&refine)actions.append(button('Trim selection on canvas',()=>{modal.close();refine()}))
+  actions.append(button('Close',()=>modal.close()))
   work.append(fields,axisNote,guide,actions,status,previews)
   modal.append(el('h2',title),
     ...(separate

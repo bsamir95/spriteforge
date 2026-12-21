@@ -55,16 +55,50 @@ try{
       const src=before.assets.find(a=>a.name==='Handcart')
       let flow=await studio()
       assert.equal(await btn(flow,'Separate and reshape').isDisabled(),true)
+      const boardReady=()=>page.waitForFunction(()=>{const c=document.querySelector('#canvas');return c?.dataset.url&&c.dataset.ready===c.dataset.url})
+      const recordBoard=async name=>{
+        if(!output||width!==1280)return
+        // Render the persistent selection overlay after the API response, not the previous drag ghost.
+        await page.waitForFunction(()=>{const c=document.querySelector('#overlay');return c?.dataset.url&&c.dataset.ready===c.dataset.url})
+        await page.locator('#board').screenshot({path:output+'/'+name+'.png'})
+      }
+      const drawSelection=async(x0,y0,xEnd,yEnd,combine)=>{
+        const canvas=page.locator('#canvas')
+        await canvas.waitFor()
+        await boardReady()
+        const box=await canvas.boundingBox()
+        const xy=(x,y)=>[box.x+(x+.5)*box.width/w,box.y+(y+.5)*box.height/h]
+        const selected=pending('selection.create_mask')
+        await page.mouse.move(...xy(x0,y0));await page.mouse.down()
+        await page.mouse.move(...xy(xEnd,yEnd),{steps:8});await page.mouse.up()
+        const sent=await selected
+        assert.equal(sent.request().postDataJSON().args.combine,combine)
+        const res=await sent.json()
+        assert.ok(res.ok,res.error?.message)
+      }
       await btn(flow,'Select on canvas').click()
-      const box=await page.locator('#canvas').boundingBox()
-      const xy=(x,y)=>[box.x+(x+.5)*box.width/w,box.y+(y+.5)*box.height/h]
-      const selected=pending('selection.create_mask')
-      await page.mouse.move(...xy(x1,y1));await page.mouse.down()
-      await page.mouse.move(...xy(x2,y2),{steps:8});await page.mouse.up()
-      assert.ok((await(await selected).json()).ok)
+      // Deliberately miss the first roof row and include two rows of adjoining art.
+      await drawSelection(x1,y1+1,x2,y2+2,undefined)
+      flow=await studio()
+      await btn(flow,'Add rectangle to selection').click()
+      await drawSelection(x1,y1,x2,y1,'add')
+      await recordBoard('selection-before-trim')
+      flow=await studio();await btn(flow,'Separate and reshape').click()
+      let panel=page.getByRole('dialog',{name:'Separate and reshape'})
+      await panel.getByLabel('Source image with the current selection and seam',{exact:true}).waitFor()
+      await btn(panel,'Trim selection on canvas').click()
+      await panel.waitFor({state:'hidden'})
+      // Drag backwards so the visual marquee and actual subtraction must both normalize.
+      await drawSelection(x2,y2+2,x1,y2+1,'subtract')
+      await recordBoard('selection-after-trim')
+      const mask=PNG.sync.read(Buffer.from((await call(projectId,'render.preview',{assetId:src.id,selection:true})).result.data,'base64'))
+      for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+        assert.equal(!!mask.data[(y*w+x)*4+3],x>=x1&&x<=x2&&y>=y1&&y<=y2)
+      }
+      assert.deepEqual(pixels((await call(projectId,'render.preview',{assetId:src.id})).result.data),source.data)
       const version=(await call(projectId,'workspace.inspect')).version
       flow=await studio();await btn(flow,'Separate and reshape').click()
-      const panel=page.getByRole('dialog',{name:'Separate and reshape'})
+      panel=page.getByRole('dialog',{name:'Separate and reshape'})
       const guide=panel.getByLabel('Source image with the current selection and seam',{exact:true})
       await guide.waitFor()
       const view=await guide.boundingBox()
@@ -142,7 +176,7 @@ try{
       assert.ok((await(await redo).json()).ok)
       assert.deepEqual(pixels((await call(projectId,'render.preview',{assetId:copy.id})).result.data),after)
       assert.deepEqual(errors,[])
-      console.log(width+' px: original exact, '+changed+' roof changes, one Undo/Redo, PNG matches')
+      console.log(width+' px: add/trim exact, original exact, '+changed+' roof changes, one Undo/Redo, PNG matches')
     }finally{await page.close();await test.stop()}
   }
 }finally{await browser.close()}

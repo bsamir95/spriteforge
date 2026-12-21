@@ -1,5 +1,13 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Add to selection": ["Seçimə əlavə et", "Добавить к выделению"],
+  "Subtract from selection": ["Seçimdən çıxar", "Вычесть из выделения"],
+  "Add rectangle to selection": ["Seçimə düzbucaqlı sahə əlavə et", "Добавить прямоугольник к выделению"],
+  "Remove rectangle from selection": ["Seçimdən düzbucaqlı sahəni çıxar", "Вычесть прямоугольник из выделения"],
+  "Trim selection on canvas": ["Kətanda seçimi daralt", "Уточнить выделение на холсте"],
+  "A selection is ready. Add a missed area or remove pixels that belong to a different part.": ["Seçim hazırdır. Buraxılan sahəni əlavə et və ya başqa hissəyə aid pikselləri seçimdən çıxar.", "Выделение готово. Добавьте пропущенный участок или уберите пиксели, относящиеся к другой детали."],
+  "Drag over the area to include it in the selection.": ["Seçimə əlavə etmək istədiyin sahəni çək.", "Протяните рамку над участком, чтобы добавить его к выделению."],
+  "Drag across the unwanted area to remove it from the selection, not the image.": ["Artıq sahənin üstündən çək. Piksellər rəsmdən yox, yalnız seçimdən çıxır.", "Протяните рамку по лишнему участку. Пиксели исчезнут только из выделения, не из изображения."],
   "Separate and reshape": ["Ayır və formasını dəyiş", "Отделить и изменить форму"],
   "Expand the selection equally on both sides. Saving puts the edited part on a new layer in a copy; the original stays unchanged.": ["Seçimi hər iki tərəfdən bərabər genişləndir. Redaktə olunan hissə nüsxədə yeni qata düşür; orijinal dəyişmir.", "Расширьте выделение одинаково с обеих сторон. Изменённая часть сохранится на новом слое копии; оригинал не изменится."],
   "Click the selected part to place the seam, or enter its coordinate. The other seam mirrors it.": ["Xətti qoymaq üçün seçilmiş hissəyə kliklə və ya koordinatı yaz. İkinci xətt onun güzgü qarşılığıdır.", "Щёлкните по выделенной части или введите координату линии. Вторая линия будет зеркальной."],
