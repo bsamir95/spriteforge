@@ -1,5 +1,16 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Material finish": ["Materiala işıq ver", "Освещение материала"],
+  "Select the material area on the canvas first": ["Əvvəlcə materialın sahəsini seç.", "Сначала выделите область материала."],
+  "The selected area is treated as one material. Pick its type; the tool does not recognize objects. The original stays unchanged.": ["Seçilən sahənin materialını sən təyin edirsən. Alət obyektlərə görə ayırmır. Orijinal dəyişmir.", "Выберите материал выделения. Инструмент не распознаёт объекты. Оригинал не меняется."],
+  "Before finish": ["Əvvəl", "До обработки"],
+  "Pixels changed: {count}": ["Dəyişən piksel: {count}", "Изменено пикселей: {count}"],
+  "After finish": ["Sonra", "После обработки"],
+  "Preview finish": ["Nəticəyə bax", "Предпросмотр"],
+  "Strength (%)": ["Təsir gücü (%)", "Сила (%)"],
+  "Save as editable copy": ["Redaktə olunan surət kimi saxla", "Сохранить редактируемую копию"],
+  "This finish does not visibly change the selection": ["Seçimdə görünən dəyişiklik yoxdur.", "В выделении нет видимых изменений."],
+  "No visible pixels on this layer in the selection": ["Bu qatda seçilmiş sahədə görünən piksel yoxdur.", "В выделенной области этого слоя нет видимых пикселей."],
   "Limit to the canvas selection": ["Yalnız seçilmiş sahəni dəyiş", "Только выделенная область"],
   "Selection-only recolor is available for static raster sprites. This edit affects the whole layer.": ["Sahə üzrə rəng dəyişimi yalnız statik rastr sprite-larında işləyir. Bu əməliyyat bütün qata tətbiq olunur.", "Перекраска выделения доступна для статичных растровых спрайтов. Эта операция изменяет весь слой."],
   "No pixels of that color in the canvas selection": ["Seçilmiş sahədə bu rəngdə piksel yoxdur.", "В выделенной области нет пикселей этого цвета."],

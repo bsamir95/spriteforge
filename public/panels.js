@@ -35,6 +35,7 @@ import { openGameMetadataPanel } from './game-metadata-panel.js'
 import { openWorkspaceRecovery } from './workspace-recovery-panel.js'
 import { openMeshPanel } from './mesh-panel.js'
 import { openKitEdit } from './kit-edit-panel.js'
+import { openMaterialFinish, supportsMaterialFinish } from './material-finish-panel.js'
 import { openPixelEffects, supportsPixelEffects } from './pixel-effects-panel.js'
 import { openNineSlice, supportsNineSlice } from './nine-slice-panel.js'
 import { openFrameSfx } from './frame-sfx-panel.js'
@@ -1753,6 +1754,7 @@ export async function panelAction(key, v, el) {
         ...(a && !a.styleFamily && a.frames.length===1 && a.width<=512 && a.height<=512
           ? [['vectorSketch','pen-tool','Draw vector shape']] : []),
         ['vector', 'pen-tool', 'Vector paths'],
+        ...(supportsMaterialFinish(a, l) ? [['materialFinish', 'palette', 'Material finish']] : []),
         ...(supportsPixelEffects(a, l)
           ? [['pixelEffects', 'wand-sparkles', 'Pixel effects']] : []),
         ...(supportsNineSlice(a) ? [['nineSlice','scan','9-Slice panel']] : []),
@@ -2658,6 +2660,12 @@ export async function panelAction(key, v, el) {
       ])
     case 'kitEdit':
       return openKitEdit({ dialog, esc, api, change, action, download, project: p, s })
+    case 'materialFinish': {
+      if (!supportsMaterialFinish(a,l)) return
+      if (!a.hasSelection) return toast('Select the material area on the canvas first')
+      const projectId = s.projectId
+      return openMaterialFinish({asset:a,layer:l,api,change,t,sameProject:()=>s.projectId===projectId})
+    }
     case 'pixelEffects':
       if (!supportsPixelEffects(a, l)) return toast('Pixel effects require standalone static, unrigged artwork')
       return openPixelEffects({ asset: a, layer: l, api, change, t, palette: p.style.locked ? p.style.palette : [] })
