@@ -148,7 +148,7 @@ try {
   if(external) assert.deepEqual(region(read(source),2,2,28,32),original)
   save('01-reference.png',source)
 
-  // Import exactly as a user would in Prepare reference PNG; do not hand-pick recolor pairs.
+  // Import exactly as a user would in Prepare reference image; do not hand-pick recolor pairs.
   await base('style.update',{patch:{palette:targetColors,locked:true,outlineColor:palette.O,
     lighting:'Upper left',shadow:'Down and right',perspective:'Three-quarter',tileSize:32,pixelScale:1}})
   const prep={data:source,width:32,height:subjectHeight,padding:external ? 2 : 3}

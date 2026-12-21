@@ -5,7 +5,7 @@ This is a controlled SpriteForge art exercise, not a generative model or a new a
 | Version | What changes |
 | --- | --- |
 | 01 Reference | Cool, right-lit reference with an asymmetric hook, tapering glass, metal grille and stepped foot. |
-| 02 Palette only | The normal Prepare reference PNG workflow maps the source to the project's palette. The source lighting is still on the right. |
+| 02 Palette only | The normal Prepare reference image workflow maps the source to the project's palette. The source lighting is still on the right. |
 | 03 Native redraw | An editable raster overlay changes contour, directs the metal specular light to the upper left, darkens the lower/right pane and adds the small warm inner flame. The silhouette and placement are identical. |
 
 Judging at 1×: the handle and footprint must survive, the glass must read separately from the metal casing, and the main lit edges should agree with the crate. Review on the same terrain with the same crate and common contact shadows throughout; no global filters. Turn off **Authored contours, light and pane** in the third sprite to see version 02 exactly. An orange flame is an authored material detail, not a required rule for arbitrary references.

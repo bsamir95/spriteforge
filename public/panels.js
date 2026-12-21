@@ -582,10 +582,10 @@ const motionSources = (assets, a, tag) => assets.filter(other => other.id !== a.
 function referenceImportDialog() {
   const projectId = s.projectId
   let reviewed, sequence = 0, running = false
-  dialog('Prepare reference PNG', 'image',
-    info('Start with a transparent PNG, or remove a single solid color connected to the image border. The tool does not redraw the subject.') +
-    '<label class="control">' + esc(t('Reference PNG file')) +
-    '<input name="reference" type="file" accept=".png,image/png" required></label>' +
+  dialog('Prepare reference image', 'image',
+    info('Start with a transparent PNG, or remove a single solid edge color from a PNG or JPEG. The tool does not redraw the subject.') +
+    '<label class="control">' + esc(t('Reference PNG or JPEG file')) +
+    '<input name="reference" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" required></label>' +
     field('name', 'Asset name', 'Prepared reference', 'text', 'required maxlength="96"') +
     split(num('width', 'Width · px', 32, 8, 128), num('height', 'Height · px', 32, 8, 128)) +
     split(num('padding', 'Padding · px', 2, 0, 16), num('alphaThreshold', 'Alpha cutoff', 128, 1, 255)) +
@@ -645,11 +645,11 @@ function referenceImportDialog() {
     running = true
     sync()
     try {
-      if (file.size > 9000000) throw Error(t('Reference PNG exceeds 9 MB'))
+      if (file.size > 9000000) throw Error(t('Reference image exceeds 9 MB'))
       args.data = await new Promise((resolve, reject) => {
         const reader = new FileReader()
         reader.onload = () => resolve(String(reader.result).split(',')[1])
-        reader.onerror = reader.onabort = () => reject(Error(t('Could not read the reference PNG')))
+        reader.onerror = reader.onabort = () => reject(Error(t('Could not read the reference image')))
         reader.readAsDataURL(file)
       })
       if (!form.isConnected || current !== sequence || s.projectId !== projectId) return
@@ -666,7 +666,8 @@ function referenceImportDialog() {
         image.alt = t(label)
         image.style.cssText = 'display:block;width:100%;max-height:180px;object-fit:contain' +
           (pixelated ? ';image-rendering:pixelated' : '')
-        image.src = 'data:image/png;base64,' + data
+        const type = label === 'Input reference' ? result.metrics.inputFormat : 'png'
+        image.src = 'data:image/' + type + ';base64,' + data
         pane.append(title, image)
         columns.append(pane)
       }
@@ -1071,7 +1072,7 @@ export async function panelAction(key, v, el) {
         ['customCharacter', 'user-round-plus', 'Build your character'],
         ['generate', 'sparkles', 'Generate asset'],
         ['import', 'import', 'Import PNG'],
-        ['referenceImport', 'image', 'Prepare reference PNG'],
+        ['referenceImport', 'image', 'Prepare reference image'],
         ['importStyleSVG', 'shapes', 'Import SVG as linked styles'],
         ['newProject', 'folder-plus', 'New project'],
       ])
@@ -2668,7 +2669,7 @@ export async function panelAction(key, v, el) {
     case 'importMenu':
       return menu(el, [
         ['import', 'image', 'Import PNG'],
-        ['referenceImport', 'image', 'Prepare reference PNG'],
+        ['referenceImport', 'image', 'Prepare reference image'],
         ['importDirectionSet', 'package-open', 'Import directional animation ZIP'],
         ['importReusableAsset', 'package-open', 'Import reusable asset ZIP'],
         ['importReusablePack', 'package', 'Import reusable asset pack ZIP'],

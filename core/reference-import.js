@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { int, label, register, result, z } from './registry.js'
-import { bitmap, blit, bounds, check, decode, hex, map, nearest, png, region, resize } from './raster.js'
+import { decodeReference } from './reference-decode.js'
+import { bitmap, blit, bounds, check, hex, map, nearest, png, region, resize } from './raster.js'
 
 const shape = {
   data: z.string().min(1).max(12000000).regex(/^[A-Za-z0-9+/]+={0,2}$/),
@@ -11,7 +12,7 @@ const shape = {
   layerMode: z.enum(['single', 'by-color']).default('single'),
 }
 const example = { width: 32, height: 32, padding: 2, alphaThreshold: 128 }
-const signature = Buffer.from('89504e470d0a1a0a', 'hex')
+
 // Conservative local removal: first establish a uniform perimeter, then
 // walk only its 4-connected pixels. Matching colors enclosed by the subject
 // aren't background by inference, so they stay editable on the sprite.
@@ -65,9 +66,8 @@ function prepare(style, { data, width, height, padding, alphaThreshold, backgrou
   check(width > padding * 2 && height > padding * 2, 'Padding must leave room for the sprite')
   check(style.palette?.length, 'Add at least one color to the project palette')
   const bytes = Buffer.from(data, 'base64')
-  check(bytes.length >= 33 && bytes.subarray(0, 8).equals(signature) && bytes.toString('ascii', 12, 16) === 'IHDR',
-    'Choose a valid PNG reference')
-  const original = decode(bytes, 2048)
+  const { image: original, format, orientation } = decodeReference(bytes)
+  check(format !== 'jpeg' || background === 'flat-edge', 'JPEG has no alpha channel; choose Remove solid edge color or use a transparent PNG')
   const edge = background === 'flat-edge' ? removeFlatEdge(original, edgeTolerance) : null
   let transparentPixels = 0, thresholdedPixels = 0
   const cutout = map(original, (c,x,y) => {
@@ -107,7 +107,7 @@ function prepare(style, { data, width, height, padding, alphaThreshold, backgrou
   return {
     image, pngBytes, fingerprint,
     metrics: { input: { width: original.w, height: original.h }, output: { width, height },
-      bounds: extent, paletteUsed: [...used], thresholdedPixels, recoloredPixels: recolored,
+      inputFormat: format, inputOrientation: orientation, bounds: extent, paletteUsed: [...used], thresholdedPixels, recoloredPixels: recolored,
       backgroundRemovedPixels: edge?.removed ?? 0, backgroundColor: edge?.color ?? null,
       layerMode, layerCount: layerMode === 'by-color' ? inks.length : 1,
       layerColors: layerMode === 'by-color' ? inks : [] },
@@ -140,7 +140,7 @@ register('reference.prepare_asset',
     check(args.fingerprint === fingerprint, 'Preview no longer matches the prepared sprite; preview again', 'CONFLICT')
     const parts = args.layerMode === 'by-color' ? layeredParts(image, metrics.layerColors) : [{ name: 'Reference raster', image }]
     const a = store.add(p, args.name, 'Imported', parts, {
-      source: 'Prepared reference PNG', description: args.background === 'flat-edge'
+      source: 'Prepared reference ' + metrics.inputFormat.toUpperCase(), description: args.background === 'flat-edge'
         ? 'Local solid-edge removal, alpha cleanup, fit and project-palette mapping'
         : 'Local alpha cleanup, fit and project-palette mapping',
     })

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { chromium } from 'playwright'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
@@ -18,9 +18,11 @@ let browser
 try {
   const scoped = process.argv.includes('--selection')
   const split = process.argv.includes('--by-color') || scoped
-  const flat = process.argv.includes('--flat-edge') || (split && !scoped)
-  const input = scoped ? sharedSwatchPotion() : flat ? flatPotionReference() : referenceCutout()
-  const inputFile = join(dir, scoped ? 'original-shared-swatch-potion.png' : flat ? 'original-solid-background-potion.png' : 'original-synthetic-lantern.png')
+  const jpeg = process.argv.includes('--jpeg')
+  assert.ok(!(jpeg && scoped), 'Use --jpeg without --selection')
+  const flat = jpeg || process.argv.includes('--flat-edge') || (split && !scoped)
+  const input = jpeg ? readFileSync(new URL('../tests/fixtures/reference-potion-oriented.jpg', import.meta.url)) : scoped ? sharedSwatchPotion() : flat ? flatPotionReference() : referenceCutout()
+  const inputFile = join(dir, jpeg ? 'original-rotated-potion.jpg' : scoped ? 'original-shared-swatch-potion.png' : flat ? 'original-solid-background-potion.png' : 'original-synthetic-lantern.png')
   writeFileSync(inputFile, input)
   await mcp.connect(new StdioClientTransport({ command: process.execPath, args: ['mcp.js', '--compact'],
     env: { ...process.env, SPRITEFORGE_DB: database } }))
@@ -37,12 +39,12 @@ try {
   page.on('pageerror', error => failures.push(error.message))
   await page.goto(server.url, { waitUntil: 'domcontentloaded' })
   await page.getByRole('button', { name: 'New asset', exact: true }).click()
-  await page.getByRole('button', { name: 'Prepare reference PNG', exact: true }).click()
+  await page.getByRole('button', { name: 'Prepare reference image', exact: true }).click()
   const dialog = page.getByRole('dialog')
   const save = dialog.getByRole('button', { name: 'Save editable sprite', exact: true })
   assert.equal(await save.isEnabled(), false)
-  await dialog.getByLabel('Reference PNG file').setInputFiles(inputFile)
-  await dialog.getByLabel('Asset name').fill(scoped ? 'Shared-swatch potion from PNG' : flat ? 'Copper potion from PNG' : 'Woodland lantern from PNG')
+  await dialog.getByLabel('Reference PNG or JPEG file').setInputFiles(inputFile)
+  await dialog.getByLabel('Asset name').fill(jpeg ? 'Copper potion from oriented JPEG' : scoped ? 'Shared-swatch potion from PNG' : flat ? 'Copper potion from PNG' : 'Woodland lantern from PNG')
   if (flat) {
     await dialog.locator('[name=background]').selectOption('flat-edge')
     await dialog.getByLabel('Edge tolerance').fill('12')
@@ -60,6 +62,16 @@ try {
   const first = await preview()
   assert.equal(first.result.data, machineImage.data)
   if (flat) assert.ok(first.result.metrics.backgroundRemovedPixels > 4000)
+  if (jpeg) {
+    assert.equal(first.result.metrics.inputOrientation, 6)
+    assert.equal(first.result.metrics.inputFormat, 'jpeg')
+    const image = dialog.getByRole('img', { name: 'Input reference', exact: true })
+    assert.match(await image.getAttribute('src'), /^data:image\/jpeg;base64,/)
+    assert.deepEqual(await image.evaluate(async img => {
+      await img.decode()
+      return [img.naturalWidth, img.naturalHeight]
+    }), [96, 80])
+  }
   if (split) assert.ok(first.result.metrics.layerCount > 2)
   assert.equal(first.result.fingerprint, remote.structuredContent.result.fingerprint)
   await dialog.getByLabel('Alpha cutoff').fill('100')

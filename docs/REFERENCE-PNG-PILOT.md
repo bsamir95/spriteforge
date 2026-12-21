@@ -1,8 +1,14 @@
-# Prepare a reference PNG
+# Prepare a reference image
 
-Use **New asset → Prepare reference PNG** (also in the import menu). Choose an isolated subject on a transparent PNG, or a subject on a nearly uniform solid color with **Remove solid edge color**. Choose the output grid (8–128 pixels on each side), padding, and the alpha cutoff. **Preview** shows the input and the actual output without saving. **Save editable sprite** creates a separate draft with either one editable raster layer or one layer per palette color.
+Use **New asset → Prepare reference image** (also in the import menu). Choose an isolated subject on a transparent PNG, or a PNG/JPEG subject on a nearly uniform solid color with **Remove solid edge color**. Choose the output grid (8–128 pixels on each side), padding, and the alpha cutoff. **Preview** shows the input and the actual output without saving. **Save editable sprite** creates a separate draft with either one editable raster layer or one layer per palette color.
 
 The deterministic local preparation removes low-alpha edge pixels, makes surviving pixels opaque, trims transparent margins, and fits the subject to the canvas without enlarging it. It uses nearest-neighbor resizing and maps visible pixels to the active project palette even when the palette is unlocked. It does not change the workspace palette or any existing art. A sufficiently thin detail can disappear at smaller sizes: preview the proposed size before saving. It is not a style-transfer model or a silhouette redraw. The workflow runs locally; it does not send an imported AI-generated PNG to any provider.
+
+### Input formats
+
+Input is identified by its bytes, not its file name or declared MIME. PNG keeps the existing behavior. A JPEG must be one complete baseline or progressive 8-bit RGB/grayscale image, each side no larger than 2048 pixels. EXIF orientation 1–8 is applied before measuring, fitting or removing the background. JPEG has no alpha: select **Remove solid edge color**; other backgrounds still need an external cutout saved as PNG. Imported metadata and ICC profiles do not travel into the editable sprite. Output is always PNG, independent of input.
+
+WebP is intentionally not offered by this pilot. A real lossless WebP embedded in the already packaged @resvg/resvg-js 2.6.2 rendered all-transparent, while an equivalent JPEG decoded correctly. [jSquash WebP](https://github.com/jamsinclair/jSquash/tree/main/packages/webp) requires asynchronous initialization and a WASM sidecar; its integration with SpriteForge's synchronous commands and a single-file package has not been verified. The import does not fallback to browser conversion or silently extract animation frames. Convert a still WebP to PNG before import.
 
 ### Remove a simple solid background
 
@@ -21,6 +27,8 @@ For MCP, make a mask with `selection.create_mask` and set `selectionOnly: true` 
 MCP agents can call `reference.prepare_preview` and inspect its native image along with `metrics`. To save the exact reviewed result, pass the same inputs plus the returned `fingerprint` and `expectedVersion` to `reference.prepare_asset` (`expectedVersion` belongs on the outer `system.invoke` envelope in compact MCP). The save rejects stale project versions and output previews that no longer match.
 
 `node --test tests/reference-import.test.js` checks determinism, no preview writes, invalid inputs, stale versions, pixel equality, editability and project reopening. `node scripts/check-reference-import.js` runs the browser and actual compact MCP, on an original synthetic lantern cutout; pass `--flat-edge` to repeat the proof on a synthetic potion with a solid background, and use `SPRITEFORGE_CHROMIUM` to select the executable. Pass `--by-color` to also create palette layers and recolor one via the browser, verifying the untouched pixels and saving a native project.
+
+Pass `--jpeg --by-color` for the EXIF-rotated JPEG fixture and the same browser/MCP parity and editable-layer proof. The baseline and progressive fixtures are encoded with ImageMagick from the original synthetic potion (EXIF orientation 6 added to the physically rotated baseline fixture). ImageMagick is not needed to run the tests. `node --test tests/reference-formats.test.js` exercises pixel-exact rotation, malformed/oversized files and format rejection.
 
 Pass `--selection` for the shared-swatch example. It checks an 80-pixel body edit, 12 untouched same-color cap pixels, exact Undo, and byte-identical PNG output through compact MCP.
 
