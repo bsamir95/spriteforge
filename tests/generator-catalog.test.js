@@ -36,8 +36,9 @@ test('catalog limits are enforced and stale previews cannot produce a changed dr
   const engine = new Engine(':memory:')
   try {
     const catalog = engine.call('generator.catalog').result
-    const { width, height } = catalog.entries.find(({ id }) => id === 'illustration').parameters
+    const { width, height, resolution } = catalog.entries.find(({ id }) => id === 'illustration').parameters
     assert.equal(width.maximum, 1024)
+    assert.deepEqual([width.default,height.default,resolution.default],[192,192,80])
     assert.equal(height.minimum, 16)
     const recipe = { kind: 'oak', style: 'cartoon', width: 64, height: 96 }
     for (const [key, value] of [['width', width.maximum + 1], ['height', height.minimum - 1]])

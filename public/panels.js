@@ -35,6 +35,18 @@ import { openGameMetadataPanel } from './game-metadata-panel.js'
 import { openWorkspaceRecovery } from './workspace-recovery-panel.js'
 import { openMeshPanel } from './mesh-panel.js'
 import { openKitEdit } from './kit-edit-panel.js'
+import { openMaterialExamples } from './material-examples-panel.js'
+import { openPartSuggestions, supportsPartSuggestions } from './part-suggestions-panel.js'
+import { openMaterialRegions } from './material-regions-panel.js'
+import { openDetailContrast,supportsDetailContrast } from './detail-contrast-panel.js'
+import { openProtectedRegions } from './protected-regions-panel.js'
+import { openMaterialRamp } from './material-ramp-panel.js'
+import { openReferenceStudio } from './reference-studio-panel.js'
+import { openComponentReshape,supportsComponentReshape } from './component-reshape-panel.js'
+import { openReferenceComponent,supportsReferenceComponent } from './reference-component-panel.js'
+import { openSelectionColors } from './selection-colors-panel.js'
+import { openEditableAssetImport, openEditableKitExport, supportsEditableAssetExport } from './editable-asset-panel.js'
+import { openMaterialFinish, supportsMaterialFinish } from './material-finish-panel.js'
 import { openPixelEffects, supportsPixelEffects } from './pixel-effects-panel.js'
 import { openNineSlice, supportsNineSlice } from './nine-slice-panel.js'
 import { openFrameSfx } from './frame-sfx-panel.js'
@@ -43,6 +55,8 @@ import { openTilesetCreator } from './tileset-creator-panel.js'
 import { openSceneEditor } from './scene-editor-panel.js'
 import { openVectorSketch } from './vector-sketch.js'
 import { openStyleFamily } from './style-family.js'
+import { openStyleProfile } from './style-profile-panel.js'
+import { openProjectMaterials } from './project-material-panel.js'
 import { openStylePalette } from './style-palette.js'
 import { openStyleFinish } from './style-finish.js'
 const field = (name, text, val = '', type = 'text', attrs = '') =>
@@ -150,12 +164,14 @@ async function exportDialog() {
             status: t(a.status),
           }),
       ) +
-      info('Game export makes files for another app. To keep editing layers and rigs here, save an editable project.') +
+      info('Use Editable asset to move one layered sprite. Save an editable project to keep the full project or a rig.') +
       '<div class="row">' +
       '<button id="export-keep-project" class="outline" type="button">' + esc(t('Save editable project')) + '</button>' +
-      '<button id="export-open-recovery" class="outline" type="button">' + esc(t('Backup & recovery')) + '</button></div>' +
+      '<button id="export-open-recovery" class="outline" type="button">' + esc(t('Backup & recovery')) + '</button>' +
+      (s.p.assets.filter(supportsEditableAssetExport).length>=2 ? '<button id="export-editable-kit" class="outline" type="button">' + esc(t('Export editable kit ZIP')) + '</button>' : '') + '</div>' +
       opts('format', 'Format', [
         ['png', 'PNG · current frame'],
+        ...(supportsEditableAssetExport(a)?[['editable-asset', 'Editable asset · keep layers (ZIP)']]:[]),
         ['reusable', 'Reusable asset · PNG + JSON'],
         ['svg', 'SVG · vector paths and embedded raster layers'],
         ['sheet', 'Sprite sheet · PNG + JSON'],
@@ -197,7 +213,9 @@ async function exportDialog() {
     async (f) => {
       let { format, tag, ...args } = f,
         r
-      if (format === 'reusable') r = await api('export.reusable_asset', { assetId: s.id, frame: s.frame })
+      if(s.projectId!==projectId)throw Error(t('Project changed'))
+      if (format === 'editable-asset') r=await api('editable_asset.export',{assetId:a.id})
+      else if (format === 'reusable') r = await api('export.reusable_asset', { assetId: s.id, frame: s.frame })
       else if (format === 'svg') r = await api('export.svg', { assetId: s.id, frame: s.frame })
       else if (format === 'directions') r = await api('character.export_direction_set', { assetId: s.id, columns: args.columns || 16, ...(tag ? { tags: [tag] } : {}) })
       else if (format === 'godot-set') r = await api('export.engine', { engine: 'godot', ids: directionEntries(a).map(([, id]) => id) })
@@ -220,10 +238,18 @@ async function exportDialog() {
   $('#export-open-recovery').onclick = () => {
     if (s.projectId === projectId) run(action('workspaceRecovery'))
   }
+  const kitButton=$('#export-editable-kit')
+  if(kitButton)kitButton.onclick=()=>{
+    if(s.projectId!==projectId)return
+    $('dialog').close()
+    run(action('exportEditableKit'))
+  }
   const format = $('[name=format]')
   const updateFormat = () => {
     const value = format.value
-    const guidance = ['sheet','directions','clips','frames','atlas'].includes(value)
+    const guidance = value==='editable-asset'
+      ? 'Keeps one static sprite and its layers. Does not include the project, history, animation or rig.'
+      : ['sheet','directions','clips','frames','atlas'].includes(value)
       ? 'Frames and metadata only. The editable layers and rig are not included.'
       : ['godot','godot-set','phaser','unity'].includes(value)
         ? 'Runtime images and animation metadata. This does not save the editable project.'
@@ -236,7 +262,7 @@ async function exportDialog() {
     $('#packing').hidden = !['atlas', 'sheet', 'clips', 'directions'].includes(value)
     $('#exportClip').hidden = !['sheet', 'gif', 'apng', 'frames', 'directions'].includes(value)
     $('#directionExportHelp').hidden = value !== 'directions'
-    $('#scale').hidden = ['project', 'approved', 'json', 'svg', 'godot', 'phaser', 'unity', 'directions', 'godot-set', 'reusable'].includes(value)
+    $('#scale').hidden = ['project', 'approved', 'json', 'svg', 'godot', 'phaser', 'unity', 'directions', 'godot-set', 'reusable', 'editable-asset'].includes(value)
     $('[name=columns]').parentElement.hidden = value === 'atlas'
     for (const key of ['padding', 'extrude', 'trim']) $(`[name=${key}]`).parentElement.hidden = value === 'directions'
   }
@@ -489,6 +515,212 @@ async function registry() {
 async function loadCurrent() {
   const { load } = await import('./app.js')
   await load()
+}
+
+async function compareCelDialog(a, l, index) {
+  dialog('Compare frame pixels', 'columns-2',
+    info('Both sides use the current pose. Only the selected layer’s painted pixels differ.') +
+    '<div class="split"><strong>' + esc(t('Painted frame')) + '</strong><strong>' +
+    esc(t('Base pixels')) + '</strong></div>' +
+    '<div data-cel-comparison role="status">' + esc(t('Loading preview…')) + '</div>', null)
+  const panel = $('dialog form')
+  const result = panel.querySelector('[data-cel-comparison]')
+  try {
+    const { result: comparison } = await api('timeline.preview_cel', { assetId: a.id, layerId: l.id, index })
+    if (!panel.isConnected || !$('dialog').open) return
+    const img = document.createElement('img')
+    img.className = 'preview'
+    img.alt = t('Painted frame on the left, base pixels on the right')
+    img.style.cssText = 'width:100%;height:auto;image-rendering:pixelated'
+    img.src = 'data:image/png;base64,' + comparison.data
+    result.replaceChildren(img)
+  } catch (error) {
+    if (panel.isConnected && $('dialog').open) result.textContent = errorText(error)
+  }
+}
+
+function clipMotionDialog(a, candidates, tag, apply) {
+  let reviewed, generation = 0
+  dialog('Copy skeletal motion', 'copy',
+    info('Transfer only bone and IK keys. The destination keeps its artwork, frame timing and events.') +
+    opts('sourceAssetId', 'Motion source', candidates.map(asset => [asset.id, asset.name])) +
+    info(t('Destination clip: {tag}', { tag })) +
+    '<button data-motion-preview class="outline" type="button">' + esc(t('Preview')) + '</button>' +
+    '<div data-motion-output role="status"></div>', 'Apply motion', async ({ sourceAssetId }) => {
+      if (!reviewed || reviewed.sourceAssetId !== sourceAssetId || asset()?.id !== a.id) return false
+      await apply('timeline.apply_clip_motion', { sourceAssetId, tag, expectedVersion: reviewed.version })
+    }, true)
+  const form = $('dialog form')
+  const submit = form.querySelector('.primary'), previewButton = form.querySelector('[data-motion-preview]')
+  const output = form.querySelector('[data-motion-output]')
+  const err = form.querySelector('#err')
+  function reset() {
+    generation++
+    reviewed = undefined
+    submit.disabled = true
+    output.replaceChildren()
+    err.textContent = ''
+  }
+  reset()
+  form.elements.sourceAssetId.onchange = reset
+  previewButton.onclick = async () => {
+    reset()
+    const serial = generation, sourceAssetId = form.elements.sourceAssetId.value
+    previewButton.disabled = true
+    try {
+      const { result } = await api('timeline.preview_clip_motion', { assetId: a.id, sourceAssetId, tag })
+      if (!form.isConnected || generation !== serial) return
+      const note = document.createElement('p')
+      note.textContent = t('Top: current motion. Bottom: proposed motion.')
+      const image = document.createElement('img')
+      image.className = 'preview'
+      image.style.cssText = 'width:100%;height:auto;image-rendering:pixelated'
+      image.alt = t('Current and proposed skeletal motion')
+      image.src = 'data:image/png;base64,' + result.data
+      output.append(note, image)
+      if (result.edgeFrames.length) {
+        const edge = document.createElement('p')
+        edge.textContent = t('Some sampled frames touch the canvas edge. Check them before export.')
+        output.append(edge)
+      }
+      if (result.maxContactError > .01) {
+        err.textContent = t('The source motion contains an unreachable IK contact')
+        return
+      }
+      reviewed = { sourceAssetId, version: result.reviewedVersion }
+      submit.disabled = false
+    } catch (error) {
+      if (form.isConnected && generation === serial) err.textContent = errorText(error)
+    } finally {
+      previewButton.disabled = false
+    }
+  }
+}
+
+const motionSources = (assets, a, tag) => assets.filter(other => other.id !== a.id &&
+  other.skeleton && other.width === a.width && other.height === a.height &&
+  !!other.skeleton.mirrorX === !!a.skeleton.mirrorX && clipOrder(other, tag).length === clipOrder(a, tag).length)
+
+function referenceImportDialog() {
+  const projectId = s.projectId
+  let reviewed, sequence = 0, running = false
+  dialog('Prepare reference image', 'image',
+    info('Start with a transparent PNG, or remove a single solid edge color from a PNG or JPEG. The tool does not redraw the subject.') +
+    '<label class="control">' + esc(t('Reference PNG or JPEG file')) +
+    '<input name="reference" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" required></label>' +
+    field('name', 'Asset name', 'Prepared reference', 'text', 'required maxlength="96"') +
+    split(num('width', 'Width · px', 32, 8, 128), num('height', 'Height · px', 32, 8, 128)) +
+    split(num('padding', 'Padding · px', 2, 0, 16), num('alphaThreshold', 'Alpha cutoff', 128, 1, 255)) +
+    split(opts('background', 'Background', [['transparent','Keep existing transparency'], ['flat-edge','Remove solid edge color']], 'transparent'),
+      opts('layerMode', 'Layer layout', [['single','One raster layer'], ['by-color','Separate by palette color']], 'single')) +
+    '<div data-edge-tolerance hidden>' + num('edgeTolerance', 'Edge tolerance', 12, 0, 40) +
+    info('Only the edge-connected color is removed. Check the preview if the subject shares that color.') + '</div>' +
+    '<button type="button" class="outline" data-reference-preview>' + esc(t('Preview')) + '</button>' +
+    '<div data-reference-result aria-live="polite"></div>', 'Save editable sprite',
+    async ({ name }) => {
+      if (!reviewed || s.projectId !== projectId) return false
+      try {
+        await change('reference.prepare_asset', { ...reviewed.args, name, expectedVersion: reviewed.version,
+          fingerprint: reviewed.fingerprint }, true)
+      } catch (error) {
+        if (error.code === 'CONFLICT') {
+          invalidate()
+          requestAnimationFrame(sync)
+        }
+        throw error
+      }
+    }, true)
+  const form = $('dialog form')
+  const button = form.querySelector('[data-reference-preview]')
+  const save = form.querySelector('.primary')
+  const output = form.querySelector('[data-reference-result]')
+  const err = form.querySelector('#err')
+  function sync() {
+    const remove = form.elements.background.value === 'flat-edge'
+    form.querySelector('[data-edge-tolerance]').hidden = !remove
+    form.elements.edgeTolerance.disabled = !remove
+    button.disabled = running
+    save.disabled = !reviewed || running
+  }
+  function invalidate() {
+    sequence++
+    reviewed = undefined
+    output.replaceChildren()
+    err.textContent = ''
+    sync()
+  }
+  form.addEventListener('input', event => {
+    if (event.target.name !== 'name') invalidate()
+  })
+  form.elements.reference.addEventListener('change', invalidate)
+  form.elements.background.addEventListener('change', invalidate)
+  form.elements.layerMode.addEventListener('change', invalidate)
+  button.onclick = async () => {
+    if (!form.reportValidity() || s.projectId !== projectId) return
+    invalidate()
+    const current = sequence, file = form.elements.reference.files[0]
+    const args = Object.fromEntries(['width', 'height', 'padding', 'alphaThreshold']
+      .map(key => [key, form.elements[key].valueAsNumber]))
+    args.background = form.elements.background.value
+    args.layerMode = form.elements.layerMode.value
+    if (args.background === 'flat-edge') args.edgeTolerance = form.elements.edgeTolerance.valueAsNumber
+    running = true
+    sync()
+    try {
+      if (file.size > 9000000) throw Error(t('Reference image exceeds 9 MB'))
+      args.data = await new Promise((resolve, reject) => {
+        const reader = new FileReader()
+        reader.onload = () => resolve(String(reader.result).split(',')[1])
+        reader.onerror = reader.onabort = () => reject(Error(t('Could not read the reference image')))
+        reader.readAsDataURL(file)
+      })
+      if (!form.isConnected || current !== sequence || s.projectId !== projectId) return
+      const { version, result } = await api('reference.prepare_preview', args)
+      if (!form.isConnected || current !== sequence || s.projectId !== projectId) return
+      const columns = document.createElement('div')
+      columns.className = 'split'
+      for (const [label, data, pixelated] of [['Input reference', args.data, false], ['Prepared sprite', result.data, true]]) {
+        const pane = document.createElement('div')
+        const title = document.createElement('p')
+        title.textContent = t(label)
+        const image = document.createElement('img')
+        image.className = 'preview'
+        image.alt = t(label)
+        image.style.cssText = 'display:block;width:100%;max-height:180px;object-fit:contain' +
+          (pixelated ? ';image-rendering:pixelated' : '')
+        const type = label === 'Input reference' ? result.metrics.inputFormat : 'png'
+        image.src = 'data:image/' + type + ';base64,' + data
+        pane.append(title, image)
+        columns.append(pane)
+      }
+      const metrics = document.createElement('p')
+      metrics.textContent = t('{width} × {height} px · {colors} project colors', {
+        ...result.metrics.output, colors: result.metrics.paletteUsed.length,
+      })
+      output.append(columns, metrics)
+      if (result.metrics.layerMode === 'by-color') {
+        const layers = document.createElement('p')
+        layers.textContent = t('{count} editable color layers', { count: result.metrics.layerCount }) + ': ' +
+          result.metrics.layerColors.join(' · ')
+        output.append(layers)
+      }
+      if (result.metrics.backgroundRemovedPixels) {
+        const removed = document.createElement('p')
+        removed.textContent = t('Removed {count} background pixels · {color}', {
+          count: result.metrics.backgroundRemovedPixels, color: result.metrics.backgroundColor,
+        })
+        output.append(removed)
+      }
+      reviewed = { args, version, fingerprint: result.fingerprint }
+      output.scrollIntoView({ block: 'nearest' })
+    } catch (error) {
+      if (form.isConnected && current === sequence) err.textContent = errorText(error)
+    } finally {
+      running = false
+      sync()
+    }
+  }
+  sync()
 }
 
 function boneCurveDialog(a, apply) {
@@ -862,9 +1094,29 @@ export async function panelAction(key, v, el) {
         ['customCharacter', 'user-round-plus', 'Build your character'],
         ['generate', 'sparkles', 'Generate asset'],
         ['import', 'import', 'Import PNG'],
+        ['importEditableAsset', 'package-open', 'Import editable asset ZIP'],
+        ['importEditableKit', 'package-open', 'Import editable kit ZIP'],
+        ['referenceImport', 'image', 'Prepare reference image'],
+        ['referenceStudio', 'scan', 'Reference Studio'],
         ['importStyleSVG', 'shapes', 'Import SVG as linked styles'],
         ['newProject', 'folder-plus', 'New project'],
       ])
+    case 'referenceStudio':
+      return openReferenceStudio({asset:a,layer:l,t,go:key=>run(action(key))})
+    case 'referenceSelect':
+    case 'referenceLasso':
+    case 'referenceLassoAdd':
+    case 'referenceLassoRemove':
+    case 'referenceSelectAdd':
+    case 'referenceSelectRemove':
+      if(['referenceSelectAdd','referenceSelectRemove','referenceLassoAdd','referenceLassoRemove'].includes(key)&&!a?.hasSelection)return
+      if(s.mode!=='studio')await action('studio')
+      s.selectMode=key==='referenceLassoAdd'?'lasso-add':key==='referenceLassoRemove'?'lasso-remove':key==='referenceLasso'?'lasso':key==='referenceSelectAdd'?'rectangle-add':key==='referenceSelectRemove'?'rectangle-remove':'rectangle'
+      await action('tool:select')
+      document.body.classList.remove('mobile-left','mobile-right')
+      return toast(t(key==='referenceLassoAdd'?'Trace an area to add to the selection. Escape cancels.':key==='referenceLassoRemove'?'Trace an area to subtract from the selection. No pixels are erased. Escape cancels.':key==='referenceLasso'?'Trace around the part, then release to close the selection. Escape cancels.':key==='referenceSelectAdd'?'Drag over the area to include it in the selection.':key==='referenceSelectRemove'?'Drag across the unwanted area to remove it from the selection, not the image.':'Drag over the area to select it. Reopen Reference Studio afterward.'))
+    case 'referenceImport':
+      return referenceImportDialog()
     case 'customCharacter':
       return customCharacterDialog(p)
     case 'quickCharacterTemplate':
@@ -876,6 +1128,7 @@ export async function panelAction(key, v, el) {
         ['newProject', 'folder-plus', 'New project'],
         ['renameProject', 'pencil', 'Rename project'],
         ['saveProjectFile', 'download', 'Save editable project'],
+        ['exportEditableKit', 'package', 'Export editable kit ZIP'],
         ['openProjectFile', 'upload', 'Open editable project'],
         ['stylePalette', 'palette', 'Linked style palettes'],
         ['styleRecipe', 'palette', 'Project style recipes'],
@@ -1287,11 +1540,22 @@ export async function panelAction(key, v, el) {
     case 'paletteMenu':
       return menu(el, [
         ['style', 'palette', 'Style Lab'],
+        ['projectMaterials', 'palette', 'Project material ramps'],
+        ['portableStyle', 'package-open', 'Portable style profile'],
         ['extract', 'pipette', 'Extract from asset'],
         ['normalize', 'swatch-book', 'Map to palette'],
         ['adjust', 'sun', 'Adjust colors'],
         ['downloadPalette', 'download', 'Save palette JSON'],
       ])
+    case 'projectMaterials': {
+      const projectId=s.projectId
+      return openProjectMaterials({dialog, api, change, sameProject:()=>s.projectId===projectId})
+    }
+    case 'portableStyle': {
+      const projectId=s.projectId
+      return openStyleProfile({dialog,api,change,download,sameProject:()=>s.projectId===projectId,
+        afterApply:style=>{s.renderStyle=style.renderer}})
+    }
     case 'downloadPalette':
       return download({
         data: btoa(JSON.stringify(st.palette)),
@@ -1311,7 +1575,8 @@ export async function panelAction(key, v, el) {
           ) +
           split(
             field('atmosphere', 'Atmosphere', st.atmosphere),
-            field('perspective', 'Perspective', st.perspective),
+            field('perspective', 'Perspective', st.perspective, 'text', 'list="style-camera-options"') +
+              '<datalist id="style-camera-options"><option value="Three-quarter"><option value="Front"></datalist>',
           ) +
           split(
             field('lighting', 'Lighting direction', st.lighting),
@@ -1322,6 +1587,10 @@ export async function panelAction(key, v, el) {
             num('worldScale', 'World scale', st.worldScale),
             num('tileSize', 'Tile size', st.tileSize),
           ) +
+          split(num('outline', 'Outline width', st.outline, 0, 64),
+            field('outlineColor', 'Outline color', st.outlineColor, 'color')) +
+          info('Project contour uses 1–4 px; other widths remain profile settings only.') +
+          info('Item Kit supports Three-quarter or Front, with pixel scale 1 or 2. Other camera notes are still saved in the profile.') +
           area('palette', 'Palette · hex codes', st.palette.join(' '), 4) +
           tick('locked', 'Constrain generated colors and brush ink', st.locked) +
           info(
@@ -1435,12 +1704,20 @@ export async function panelAction(key, v, el) {
     case 'selectionOptions':
       return menu(el, [
         ['selectMode:rectangle', 'square-dashed', 'Rectangle'],
+        ['selectMode:lasso', 'scan', 'Freehand lasso'],
         ['selectMode:ellipse', 'circle-dashed', 'Ellipse'],
         ['selectMode:wand', 'wand', 'Magic wand'],
         ['filterSelection', 'pipette', 'Select foreground color'],
         ...(a.hasSelection
           ? [
               null,
+              ['selectMode:lasso-add', 'plus', 'Add with lasso'],
+              ['selectMode:lasso-remove', 'minus', 'Subtract with lasso'],
+              ['selectMode:rectangle-add', 'plus', 'Add rectangle to selection'],
+              ['selectMode:rectangle-remove', 'minus', 'Remove rectangle from selection'],
+              ['selectMode:mask-add', 'plus', 'Selection brush: add pixels'],
+              ['selectMode:mask-remove', 'eraser', 'Selection brush: remove pixels'],
+              ['referenceTrimTransparent', 'scissors', 'Trim transparent from selection'],
               ['refine', 'scan', 'Grow, shrink or feather'],
               ['invert', 'flip-vertical', 'Invert'],
               ['clearPixels', 'eraser', 'Clear pixels'],
@@ -1450,8 +1727,14 @@ export async function panelAction(key, v, el) {
       ])
     case 'selectMode':
       s.selectMode = v
-      toast(t('{type} selection', { type: optionLabel(v) }))
+      await action('tool:select')
+      toast(t(v==='lasso-add'?'Trace an area to add to the selection. Escape cancels.':v==='lasso-remove'?'Trace an area to subtract from the selection. No pixels are erased. Escape cancels.':v==='lasso'?'Trace around the part, then release to close the selection. Escape cancels.':v==='rectangle-add'?'Add rectangle to selection':v==='rectangle-remove'?'Remove rectangle from selection':v==='mask-add'?'Selection brush: add pixels':v==='mask-remove'?'Selection brush: remove pixels':
+        '{type} selection', { type: optionLabel(v) }))
       return
+    case 'referenceTrimTransparent':
+      if(!a?.hasSelection)return
+      document.body.classList.remove('mobile-left','mobile-right')
+      return change('selection.trim_transparent',{assetId:id,frame:s.frame},false,'Only the selection changed. Undo restores it.')
     case 'filterSelection':
       return apply('selection.color', { color: s.fg, frame: s.frame })
     case 'refine':
@@ -1534,15 +1817,25 @@ export async function panelAction(key, v, el) {
         })
     case 'layerMenu':
       return menu(el, [
+        ['referenceStudio', 'scan', 'Reference Studio'],
         ...(a?.styleFamily ? [['styleFamily', 'shapes', 'Style Family'], null]
           : a?.layers.some(x=>x.vector?.paths?.length) ? [['adoptStyleFamily', 'shapes', 'Link styles from this drawing'], null] : []),
         ['newLayer', 'plus', 'New layer'],
         ['renameLayer', 'pencil', 'Rename layer'],
+        ...(l && !l.vector && !l.locked && !a.approved && !a.styleFamily && !a.grid && !a.tileset
+          ? [['mapSingleLayerColor', 'palette', 'Replace a color in this layer']] : []),
         ...(l && a.layers.length > 1 ? [['attachLayer', 'link', 'Attach layer']] : []),
         ...(l?.attachment ? [['detachLayer', 'unlink', 'Detach layer']] : []),
         ...(a && !a.styleFamily && a.frames.length===1 && a.width<=512 && a.height<=512
           ? [['vectorSketch','pen-tool','Draw vector shape']] : []),
         ['vector', 'pen-tool', 'Vector paths'],
+        ...(supportsComponentReshape(a,l) ? [['componentReshape', 'scan', 'Reshape component']] : []),
+        ...(supportsReferenceComponent(a,l) ? [['referenceComponent', 'scissors', 'Separate component']] : []),
+        ...(supportsDetailContrast(a,l) ? [['detailContrast', 'scan-line', 'Detail contrast'], ['materialRamp', 'palette', 'Material tones'], ...(!a.approved ? [['protectedRegions', 'lock', 'Protected areas']] : [])] : []),
+        ...(supportsMaterialFinish(a, l) ? [
+          ...(!a.approved ? [['materialRegions', 'scan', 'Suggest material areas'], ['materialExamples', 'book-open', 'Material examples']] : []),
+          ['materialFinish', 'palette', 'Material finish'],
+        ] : []),
         ...(supportsPixelEffects(a, l)
           ? [['pixelEffects', 'wand-sparkles', 'Pixel effects']] : []),
         ...(supportsNineSlice(a) ? [['nineSlice','scan','9-Slice panel']] : []),
@@ -1555,6 +1848,25 @@ export async function panelAction(key, v, el) {
         null,
         ['quality', 'scan-line', 'Quality Lab'],
       ])
+    case 'mapSingleLayerColor': {
+      const layerId = l.id
+      const originalColor = /^Source (#[0-9a-f]{6})$/i.exec(l.name)?.[1] ?? s.fg
+      const inks = p.style.palette
+      const hasSelection = a.hasSelection
+      const version = s.version
+      const scoped = hasSelection && a.frames.length === 1 && !a.skeleton && !a.rigs?.length && !l.attachment
+      return dialog('Replace a color in this layer', 'palette',
+        info('Only matching pixels on the selected layer change; all other layers stay the same.') +
+        (scoped ? tick('selectionOnly', 'Limit to the canvas selection', true) : hasSelection
+          ? info('Selection-only recolor is available for static raster sprites. This edit affects the whole layer.') : '') +
+        split(field('from', 'Current color', originalColor, 'text', 'required pattern="#[0-9a-fA-F]{6}" maxlength="7"'),
+          opts('to', 'New color', inks, inks.find(ink => ink !== originalColor))),
+        'Apply', ({ from, to, selectionOnly }) => {
+          if (from.toLowerCase() === to.toLowerCase()) throw Error(t('Choose a different replacement color.'))
+          const scope = selectionOnly ? { selectionOnly: true, expectedVersion: version } : {}
+          return apply('palette.map_layers', { layerIds: [layerId], mapping: [{ from, to }], ...scope })
+        })
+    }
     case 'rotate':
       return dialog(
         'Rotate layer',
@@ -1703,6 +2015,12 @@ export async function panelAction(key, v, el) {
       refresh()
       return
     }
+    case 'clipMotion': {
+      const tag = a.frames[s.frame].tag
+      const candidates = motionSources(p.assets, a, tag)
+      if (candidates.length) return clipMotionDialog(a, candidates, tag, apply)
+      return
+    }
     case 'boneCurve':
       return boneCurveDialog(a, apply)
     case 'easeLayer': {
@@ -1815,6 +2133,8 @@ export async function panelAction(key, v, el) {
             : []),
           ['addIkChain', 'crosshair', 'Add IK chain'],
           ['bonePose', 'bone', 'Edit bone pose'],
+          ...(!a.approved && clipOrder(a, a.frames[s.frame].tag).length >= 2 && motionSources(p.assets, a, a.frames[s.frame].tag).length
+            ? [['clipMotion', 'copy', 'Copy skeletal motion']] : []),
           ...(a.frames.length > 2 ? [['boneCurve', 'activity', 'Bone curve editor']] : []),
           ['ikTarget', 'crosshair', 'Edit IK target'],
         ] : []),
@@ -1838,6 +2158,7 @@ export async function panelAction(key, v, el) {
         ['insertFrame', 'plus', 'Insert base frame'],
         ['copyCel', 'copy', 'Copy previous cel'],
         ['clearCel', 'eraser', 'Blank cel'],
+        ...(l && a.frames[s.frame].overrides[l.id]?.cel ? [['compareCel', 'columns-2', 'Compare frame pixels']] : []),
         ['resetCel', 'refresh-ccw', 'Restore base pixels'],
         ['resetAllCel', 'rotate-ccw', 'Restore base pixels and keys'],
         ...(s.frame ? [['linkCel', 'link', 'Link cel pixels to a frame']] : []),
@@ -2326,6 +2647,8 @@ export async function panelAction(key, v, el) {
         num('from', 'Source frame', s.frame, 1, a.frames.length) +
         info('Linked frames share pixels but keep their own motion keys.'), 'Link pixels',
         ({ from }) => apply('timeline.cel', { layerId: s.layer, index: s.frame, op: 'link', from: from - 1 }))
+    case 'compareCel':
+      return compareCelDialog(a, l, s.frame)
     case 'copyCel':
     case 'clearCel':
     case 'resetAllCel':
@@ -2411,12 +2734,74 @@ export async function panelAction(key, v, el) {
     case 'importMenu':
       return menu(el, [
         ['import', 'image', 'Import PNG'],
+        ['importEditableAsset', 'package-open', 'Import editable asset ZIP'],
+        ['importEditableKit', 'package-open', 'Import editable kit ZIP'],
+        ['referenceImport', 'image', 'Prepare reference image'],
+        ['referenceStudio', 'scan', 'Reference Studio'],
         ['importDirectionSet', 'package-open', 'Import directional animation ZIP'],
         ['importReusableAsset', 'package-open', 'Import reusable asset ZIP'],
         ['importReusablePack', 'package', 'Import reusable asset pack ZIP'],
       ])
     case 'kitEdit':
       return openKitEdit({ dialog, esc, api, change, action, download, project: p, s })
+    case 'materialExamples': {
+      if (!supportsMaterialFinish(a,l)||a.approved) return
+      const projectId=s.projectId
+      return openMaterialExamples({asset:a,layer:l,api,change,t,sameProject:()=>s.projectId===projectId})
+    }
+    case 'referenceKeepColors': {
+      if(!a?.hasSelection||!supportsReferenceComponent(a,l))return
+      const projectId=s.projectId
+      return openSelectionColors({asset:a,layer:l,api,change,t,sameProject:()=>s.projectId===projectId})
+    }
+    case 'referenceComponent': {
+      if(!supportsReferenceComponent(a,l))return
+      if(!a.hasSelection)return toast('Select a small detail area first')
+      const projectId=s.projectId
+      return openReferenceComponent({asset:a,layer:l,api,change,t,sameProject:()=>s.projectId===projectId})
+    }
+    case 'referenceReshape':
+    case 'componentReshape': {
+      if(!supportsComponentReshape(a,l))return
+      if(!a.hasSelection)return toast(t('Select the component on the canvas first.'))
+      const projectId=s.projectId
+      return openComponentReshape({asset:a,layer:l,api,change,t,separate:key==='referenceReshape',sameProject:()=>s.projectId===projectId,refine:()=>run(action('referenceSelectRemove'))})
+    }
+    case 'materialRamp': {
+      if(!supportsDetailContrast(a,l))return
+      if(!a.hasSelection)return toast('Select a small detail area first')
+      const projectId=s.projectId
+      return openMaterialRamp({asset:a,layer:l,style:p.style,api,change,t,sameProject:()=>s.projectId===projectId})
+    }
+    case 'protectedRegions': {
+      if(!supportsDetailContrast(a,l)||a.approved)return
+      const projectId=s.projectId
+      return openProtectedRegions({asset:a,api,change,t,sameProject:()=>s.projectId===projectId})
+    }
+    case 'detailContrast': {
+      if(!supportsDetailContrast(a,l))return
+      if(!a.hasSelection)return toast('Select a small detail area first')
+      const projectId=s.projectId
+      return openDetailContrast({asset:a,layer:l,style:p.style,currentInk:s.fg,api,change,t,sameProject:()=>s.projectId===projectId})
+    }
+    case 'referencePartSuggestions': {
+      if(!supportsPartSuggestions(a,l))return
+      const projectId=s.projectId
+      return openPartSuggestions({asset:a,layer:l,sourceUrl:preview(a.id,0,l.id),api,change,t,
+        sameTarget:()=>s.projectId===projectId&&s.id===a.id&&s.layer===l.id,
+        refine:()=>run(action('referenceSelectRemove')),lasso:()=>run(action('referenceLasso'))})
+    }
+    case 'materialRegions': {
+      if (!supportsMaterialFinish(a,l) || a.approved) return
+      const projectId = s.projectId
+      return openMaterialRegions({asset:a,layer:l,assets:p.assets,api,change,t,sameProject:()=>s.projectId===projectId})
+    }
+    case 'materialFinish': {
+      if (!supportsMaterialFinish(a,l)) return
+      if (!a.hasSelection) return toast('Select the material area on the canvas first')
+      const projectId = s.projectId
+      return openMaterialFinish({asset:a,layer:l,style:p.style,api,change,t,sameProject:()=>s.projectId===projectId})
+    }
     case 'pixelEffects':
       if (!supportsPixelEffects(a, l)) return toast('Pixel effects require standalone static, unrigged artwork')
       return openPixelEffects({ asset: a, layer: l, api, change, t, palette: p.style.locked ? p.style.palette : [] })
@@ -2457,6 +2842,20 @@ export async function panelAction(key, v, el) {
       form.addEventListener('change', sync)
       sync()
       break
+    }
+    case 'exportEditableKit': {
+      const projectId=s.projectId
+      return openEditableKitExport({assets:p.assets,assetId:a?.id,api,download,t,sameProject:()=>s.projectId===projectId})
+    }
+    case 'importEditableKit':
+    case 'importEditableAsset': {
+      const projectId=s.projectId
+      return openEditableAssetImport({api,change,t,kit:key==='importEditableKit',sameProject:()=>s.projectId===projectId,afterImport:async result=>{
+        if(s.projectId===projectId&&result.assetIds?.[0]){
+          select(result.assetIds[0])
+          await load()
+        }
+      }})
     }
     case 'importReusablePack':
     case 'importReusableAsset': {

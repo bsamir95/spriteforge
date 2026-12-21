@@ -75,7 +75,7 @@ export function describeAssetContract(a, image, bytes, style, frame) {
     source: a.source, seed: a.seed ?? null, renderer: a.renderer ?? null, rendererRevision: a.artVersion ?? null,
     ...(collision ? { collision } : {}),
     recipe: a.generator ?? null, renderProfile: profile,
-    ...(a.generator?.projection === 'item-kit' ? { camera: itemKitCamera } : {}),
+    ...(a.generator?.projection === 'item-kit' ? { camera: a.generator.camera??itemKitCamera } : {}),
     generatorPixelsChanged: a.generatedPixelHash ? a.generatedPixelHash !== pixelHash : null,
     bounds: box, margin,
     alpha: { transparent, partial, opaque: width * height - transparent - partial },

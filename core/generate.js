@@ -111,9 +111,9 @@ register(
 register(
   'material.list',
   'Read registered material ramps and project overrides.',
+  { defaultsOnly: z.boolean().default(false) },
   {},
-  {},
-  ({ p }) => ({ materials: { ...materials, ...p.style.materials } }),
+  ({ p }, { defaultsOnly }) => ({ materials: defaultsOnly ? materials : { ...materials, ...p.style.materials } }),
   'read',
 )
 const aliases = {

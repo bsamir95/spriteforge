@@ -19,7 +19,7 @@ try {
   const dlg = page.getByRole('dialog')
   await page.goto(server.url + '?kind=lantern')
   await button('Create').click()
-  const opt = dlg.getByRole('checkbox', { name: 'Item kit 3/4', exact: true })
+  const opt = dlg.getByRole('checkbox', { name: 'Item Kit', exact: true })
   await opt.check()
   const accepted = page.waitForResponse((r) => {
     if (!r.url().endsWith('/api/call')) return false

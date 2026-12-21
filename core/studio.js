@@ -21,27 +21,32 @@ import { findAsset, findLayer, editable, digest } from './store.js'
 import { framePlacements } from './layer-placement.js'
 import { renderArt, svgRaster, documentSVG, styles, subjects } from './illustration.js'
 import { zip, pack, jsonFile } from './pack.js'
+import { isNativeMaterial } from './native-material.js'
 import { snapshotRenderProfile } from './asset-contract.js'
-import { generatorCatalog, generatorGroupPixels } from './generator-catalog.js'
+import { generatorCatalog, generatorGroupPixels, illustrationDefaults } from './generator-catalog.js'
+import { itemKitCamera, itemKitCameras, itemKitPerspective } from './item-kit.js'
 
 const kind = z.enum(Object.keys(subjects)),
   renderer = z.enum(Object.keys(styles))
 const dimension = int(16, 1024)
+const cameraShape=z.union(Object.values(itemKitCameras).map(({yaw,pitch,projection})=>
+  z.strictObject({yaw:z.literal(yaw),pitch:z.literal(pitch),projection:z.literal(projection)})))
 const settings = {
   kind,
   projection: z.literal('item-kit').optional(),
+  camera: cameraShape.optional(),
   framing: z.enum(['original', 'full']).optional(),
   revision: int(1, 2).default(2),
   style: renderer.optional(),
   seed: int(0, 2147483647).default(42),
-  width: dimension.default(192),
-  height: dimension.default(192),
+  width: dimension.default(illustrationDefaults.width),
+  height: dimension.default(illustrationDefaults.height),
   season: z.enum(['spring', 'summer', 'autumn', 'winter']).default('summer'),
   mood: z.enum(['day', 'dusk', 'frost']).default('day'),
   light: z.enum(['left', 'right']).optional(),
   accent: rgb.optional(),
   shadow: z.boolean().default(true),
-  resolution: int(16, 512).default(80),
+  resolution: int(16, 512).default(illustrationDefaults.resolution),
   detail: z.number().min(0).max(2).default(1),
   density: z.number().min(0.1).max(2).default(1),
   trunk: z.number().min(0.36).max(0.54).default(0.46),
@@ -51,6 +56,9 @@ const settings = {
   description: z.string().max(300).optional(),
 }
 export const recipe = z.strictObject(settings)
+const requestSettings={...settings,width:dimension.optional(),height:dimension.optional(),resolution:int(16,512).optional(),
+  geometrySource:z.literal('project').optional()}
+const requestRecipe=z.strictObject(requestSettings)
 const example = { kind: 'oak', style: 'cartoon', seed: 221 }
 const sample = (data, name = 'preview.png') => ({
   mimeType: 'image/png',
@@ -58,12 +66,30 @@ const sample = (data, name = 'preview.png') => ({
   data: png(data).toString('base64'),
 })
 function options(input, profile) {
-  const { projectId, expectedVersion, ...raw } = input
+  const { projectId, expectedVersion, geometrySource, ...raw } = input
   if (raw.framing === 'original') delete raw.framing
-  return recipe.parse({ ...raw, style: raw.style || profile.renderer || 'pixel' })
+  if(geometrySource!==undefined){
+    check(geometrySource==='project'&&raw.projection==='item-kit','Project camera and pixel scale are available only for Item Kit')
+    check([raw.camera,raw.width,raw.height,raw.resolution].every(v=>v===undefined),
+      'Omit camera, width, height and resolution when using project geometry')
+    const name=typeof profile.perspective==='string'?profile.perspective.trim().toLowerCase():''
+    const perspective=Object.keys(itemKitCameras).find(key=>key.toLowerCase()===name)
+    check(perspective,'Item Kit project perspective must be Three-quarter or Front')
+    check([1,2].includes(profile.pixelScale),'Item Kit project pixel scale must be 1 or 2')
+    Object.assign(raw,{camera:itemKitCameras[perspective],width:32*profile.pixelScale,height:32*profile.pixelScale,resolution:32})
+  }
+  check(!raw.camera||raw.projection==='item-kit','Explicit camera is available only for Item Kit')
+  return recipe.parse({ ...raw, style: raw.style || (geometrySource==='project'?'pixel':profile.renderer) || 'pixel' })
+}
+function geometryOf(config,source){
+  if(config.projection!=='item-kit')return undefined
+  const camera=config.camera??itemKitCamera
+  return {source,perspective:itemKitPerspective(camera),camera,pixelScale:config.width/32,
+    logicalResolution:32,width:config.width,height:config.height}
 }
 export function compose(input, profile = {}) {
   const config = options(input, profile)
+  const geometry=geometryOf(config,input.geometrySource??'manual')
   const { image, svg, parts } = renderArt(config, profile)
   const [name, category] = subjects[config.kind]
   const box = bounds(image)
@@ -79,7 +105,7 @@ export function compose(input, profile = {}) {
     validation.status = 'Warning'
     validation.warnings.push('Check edge clearance')
   }
-  return { config, image, svg, parts, name: config.name || name, category, validation }
+  return { config, image, svg, parts, ...(geometry?{geometry}:{}), name: config.name || name, category, validation }
 }
 export function saveArt(c, art, extra = {}) {
   const { config, parts, category, name, svg } = art
@@ -88,7 +114,9 @@ export function saveArt(c, art, extra = {}) {
     description: config.description ?? '',
     renderProfile: snapshotRenderProfile(c.p.style),
     generatedPixelHash: art.validation.sha256,
-    ...(config.projection === 'item-kit' ? { pivot: [.5, 25 / 32], perspective: 'Three-quarter' } : {}),
+    ...(config.projection === 'item-kit' ? { pivot: [.5, 25 / 32], perspective: itemKitPerspective(config.camera),
+      ...(config.camera?{pixelScale:config.width/32}:{}),
+    } : {}),
     source: 'Procedural',
     seed: config.seed,
     renderer: config.style,
@@ -97,6 +125,10 @@ export function saveArt(c, art, extra = {}) {
     ...extra,
   })
   a.status = 'Generated'
+  for(let i=0;i<parts.length;i++)if(isNativeMaterial(parts[i].material)){
+    const layer=a.layers[i]
+    layer.nativeMaterial={kind:parts[i].material,sourcePixels:layer.pixels}
+  }
   if (svg)
     for (let i = 0; i < parts.length; i++) {
       let l = a.layers[i]
@@ -119,7 +151,7 @@ register(
 register(
   'generator.preview',
   'Render a seeded transparent PNG in memory. No project changes. Pass the same recipe to generator.create.',
-  settings,
+  requestSettings,
   example,
   (c, o) => {
     const art = compose(o, c.p.style)
@@ -127,8 +159,10 @@ register(
       ...sample(art.image),
       ...(c.actor === 'ui' && art.svg ? { vectorPreview: Buffer.from(art.svg).toString('base64') } : {}),
       recipe: art.config,
+      ...(art.geometry?{geometry:art.geometry}:{}),
       layers: art.parts.map((p) => p.name),
       validation: art.validation,
+      ...(art.config.projection==='item-kit'?{materialLayers:art.parts.map(({name,material})=>({name,material}))}:{}),
       vector: !!art.svg,
     }
   },
@@ -137,7 +171,7 @@ register(
 register(
   'generator.create',
   'Create an editable draft from a local recipe, validate its pixels and return a preview reference. See generator.catalog.',
-  settings,
+  requestSettings,
   example,
   createWithoutExtras,
 )
@@ -151,7 +185,7 @@ register(
     ...asset,
     patch: z.strictObject(
       Object.fromEntries(
-        Object.entries(settings).map(([k, v]) => [
+        Object.entries(requestSettings).map(([k, v]) => [
           k,
           (v instanceof z.ZodDefault ? v.unwrap() : v).optional(),
         ]),
@@ -169,14 +203,21 @@ register(
     const kind = o.patch.kind || spec.kind
     check(kind, 'Supply patch.kind for assets without a procedural recipe')
     const patch = Object.fromEntries(Object.entries(o.patch).filter(([k]) => Object.hasOwn(o.patch, k)))
+    if(patch.geometrySource==='project'){
+      for(const field of ['camera','width','height','resolution'])
+        if(!Object.hasOwn(patch,field))delete spec[field]
+    }
     return createArt(c, { ...spec, ...patch, kind }, { references: [source.id] })
   },
 )
-const groupSettings = { items: z.array(recipe).min(1).max(32) }
+const groupSettings = { items: z.array(requestRecipe).min(1).max(32) }
 const groupExample = { items: [example, { kind: 'pine', style: 'cartoon', seed: 19 }] }
 function group(c, o) {
   check(
-    o.items.reduce((n, r) => n + r.width * r.height, 0) <= generatorGroupPixels,
+    o.items.reduce((n, item) => {
+      const r=options(item,c.p.style)
+      return n+r.width*r.height
+    }, 0) <= generatorGroupPixels,
     'Group exceeds 4 megapixels. Reduce dimensions or batch size.',
   )
   return o.items.map((item) => compose(item, c.p.style))
@@ -203,7 +244,7 @@ function contact(arts) {
   return board
 }
 function summarize(a) {
-  return { name: a.name, category: a.category, recipe: a.config, validation: a.validation, vector: !!a.svg }
+  return { name: a.name, category: a.category, recipe: a.config, ...(a.geometry?{geometry:a.geometry}:{}), validation: a.validation, vector: !!a.svg }
 }
 register(
   'generator.compare',
@@ -237,7 +278,7 @@ export function buildPack(arts) {
     const key = `${String(i + 1).padStart(2, '0')}-${a.config.kind}-${a.config.style}`
     files[key + '.png'] = png(a.image)
     if (a.svg) files[key + '.svg'] = Buffer.from(a.svg)
-    const pivot = [0.5, 0.5],
+    const pivot = a.config.camera && a.config.projection==='item-kit' ? [.5, 25/32] : [0.5, 0.5],
       anchor = [0.5, 1]
     manifest.items.push({ ...summarize(a), id: key, pivot, anchor })
     return {

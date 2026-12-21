@@ -38,7 +38,7 @@ export function visualKey(a) {
   return digest(JSON.stringify([a.width, a.height, a.layers, a.frames, a.selection, a.rigs, a.skeleton])).slice(0, 24)
 }
 export function describe(a) {
-  const { selection, styleFamily, ...meta } = a
+  const { selection, styleFamily, protectedRegions, ...meta } = a
   const frames = a.frames.map((f) => ({
     ...f,
     overrides: Object.fromEntries(
@@ -51,8 +51,14 @@ export function describe(a) {
     frames,
     previewKey: visualKey(a),
     hasSelection: !!selection,
+    ...(protectedRegions?.length ? { protectedRegionCount:protectedRegions.length } : {}),
     layers: a.layers.map(({ pixels, mask, ...l }) => ({ ...l, hasMask: !!mask })),
   }
+}
+export function applyLayerMask(image, mask) {
+  for (let i = 3; i < image.data.length; i += 4)
+    image.data[i] = Math.round((image.data[i] * mask.data[i]) / 255)
+  return image
 }
 const renderCacheEntryLimit = 192
 const copyBitmap = ({ w, h, data }) => ({ w, h, data: Buffer.from(data) })
@@ -212,16 +218,13 @@ export class Store {
     if (!p.categories.includes(category)) p.categories.push(category)
     return a
   }
-  layerPixels(a, l, over) {
-    const b = this.pixels(a, over.pixels || l.pixels)
-    if (l.mask) {
-      const mask = this.pixels(a, l.mask)
-      for (let i = 3; i < b.data.length; i += 4) b.data[i] = Math.round((b.data[i] * mask.data[i]) / 255)
-    }
+  layerPixels(a, l, over, replacement) {
+    const b = replacement ? copyBitmap(replacement) : this.pixels(a, over.pixels || l.pixels)
+    if (l.mask) applyLayerMask(b, this.pixels(a, l.mask))
     return b
   }
-  placedLayer(a, { layer, over, x, y, rig, bone, degrees, mesh }) {
-    const image = this.layerPixels(a, layer, over)
+  placedLayer(a, { layer, over, x, y, rig, bone, degrees, mesh }, replacement) {
+    const image = this.layerPixels(a, layer, over, replacement)
     if (mesh) return { image: renderLayerMesh(image, { x, y, bone, mesh }), x: 0, y: 0 }
     if (bone) {
       const source = map(bitmap(a.width, a.height), (_, u, v) => {
@@ -259,12 +262,12 @@ export class Store {
     this.#renderBytes -= entry.image.data.length
   }
 
-  render(a, index = 0, layerId) {
+  render(a, index = 0, layerId, pixelOverrides) {
     const f = a.frames[index]
     check(f, 'Invalid frame index')
     // Hash the inputs to this frame, not the entire timeline or its playback metadata.
     // In-place edits, undo/redo, historical previews and other editor processes share no stale keys.
-    const canCache = this.#renderBudget > 0 && a.width * a.height * 4 <= this.#renderBudget / 4 &&
+    const canCache = !pixelOverrides && this.#renderBudget > 0 && a.width * a.height * 4 <= this.#renderBudget / 4 &&
       (a.skeleton || a.rigs?.length || a.layers.length >= 4)
     const key = canCache && digest(JSON.stringify([a.width, a.height, a.layers, a.rigs, a.skeleton,
       f.overrides, f.layerOrder, f.rigAngles, f.bonePose, f.ikTargets, layerId]))
@@ -290,7 +293,7 @@ export class Store {
       const { layer, over } = part
       const opacity = layerId ? 1 : layer.opacity * (over.opacity ?? 1)
       if (!layerId && (!layer.visible || opacity === 0)) continue
-      const { image: pixels, x, y } = this.placedLayer(a, part)
+      const { image: pixels, x, y } = this.placedLayer(a, part, pixelOverrides?.get(layer.id))
       blit(image, pixels, x, y, opacity, layerId ? 'normal' : layer.blend)
       if (dependencies) {
         dependencies.add(over.pixels || layer.pixels)

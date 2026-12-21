@@ -3,11 +3,10 @@ import { bitmap, blit, check, color, nearest, resize } from './raster.js'
 export const itemKitSubjects = Object.freeze(['lantern', 'potion', 'chest', 'gem', 'rock', 'mushroom'])
 export const itemKitFullSubjects = Object.freeze(['potion', 'mushroom', 'chest'])
 export const itemKitCamera = Object.freeze({ yaw: 26, pitch: 32, projection: 'orthographic' })
+export const itemKitFrontCamera = Object.freeze({ yaw: 0, pitch: 0, projection: 'orthographic' })
+export const itemKitCameras = Object.freeze({'Three-quarter':itemKitCamera,Front:itemKitFrontCamera})
+export const itemKitPerspective = (camera) => camera?.yaw===0?'Front':'Three-quarter'
 const radians = Math.PI / 180
-const cx = Math.cos(itemKitCamera.yaw * radians),
-  sx = Math.sin(itemKitCamera.yaw * radians)
-const cy = Math.cos(itemKitCamera.pitch * radians),
-  sy = Math.sin(itemKitCamera.pitch * radians)
 const S = 6.7
 const ramp = {
   brass: ['#572f36', '#87513d', '#ac7148', '#ce9662', '#ecc47f', '#f7df9a'],
@@ -19,6 +18,19 @@ const ramp = {
   moss: ['#294e49', '#4e7556', '#79a161', '#b7c977', '#c0d2b4', '#e9ebd4'],
   red: ['#572f36', '#7c4550', '#993e39', '#ae6259', '#db8c73', '#edaa87'],
   cream: ['#87513d', '#ac7148', '#ce9662', '#ecc47f', '#f7df9a', '#fff9db'],
+}
+const physicalMaterial=(kind, layer, rampName)=>{
+  // A ramp is also an artistic palette. Explicitly handle the places where its
+  // name is not the material of the geometry that won the raster depth test.
+  if(kind==='potion'){
+    if(layer==='Cork')return 'cork'
+    if(layer==='Paper label')return 'paper'
+    if(layer==='Etched glint')return 'glass'
+  }
+  if(kind==='gem'&&layer==='Crystals')return 'crystal'
+  if(kind==='rock'&&layer==='Lichen')return 'moss'
+  if(kind==='mushroom')return 'unassigned'
+  return {brass:'metal',glass:'glass',stone:'stone',wood:'wood'}[rampName]??'unassigned'
 }
 const mix = (a, b, k) => a.map((v, i) => Math.round(v * (1 - k) + b[i] * k))
 
@@ -331,7 +343,7 @@ export function renderItemKit(recipe, profile = {}) {
       recipe.width === recipe.height &&
       [32, 64].includes(recipe.width) &&
       recipe.resolution === 32,
-    'Item Kit 3/4 requires a supported subject, pixel style, revision 2, 32 or 64 square canvas and resolution 32',
+    'Item Kit requires a supported subject, pixel style, revision 2, 32 or 64 square canvas and resolution 32',
   )
   check(recipe.framing === undefined || (recipe.framing === 'full' && itemKitFullSubjects.includes(recipe.kind)),
     'Full framing is only available for Item Kit potion, mushroom and chest')
@@ -359,11 +371,14 @@ export function renderItemKit(recipe, profile = {}) {
   }
   const renderLayer = new Map()
   const z = new Float64Array(1024).fill(-Infinity),
-    shade = new Array(1024)
+    shade = new Array(1024), declarations = new Map()
   const match = profile.locked ? nearest(profile.palette) : (a) => a
   const ink = match(color(profile.outlineColor || '#302334'))
   const right = recipe.light === 'right' || (!recipe.light && /right/i.test(profile.lighting || ''))
   const light = [right ? 0.84 : -0.84, 1.05, 0.44]
+  const camera=recipe.camera??itemKitCamera
+  const cx = Math.cos(camera.yaw * radians), sx = Math.sin(camera.yaw * radians)
+  const cy = Math.cos(camera.pitch * radians), sy = Math.sin(camera.pitch * radians)
   const project = (p) => {
     const d = sx * p[0] + cx * p[2]
     return [16 + S * (cx * p[0] - sx * p[2]), 25 + S * (sy * d - cy * p[1]), cy * d + sy * p[1]]
@@ -384,6 +399,7 @@ export function renderItemKit(recipe, profile = {}) {
       rgba = mix(rgba, color(recipe.accent), 0.33)
     rgba = match(rgba)
     if (!renderLayer.has(layer)) renderLayer.set(layer, bitmap(32, 32))
+    const material=physicalMaterial(recipe.kind,layer,mat)
     const projected = pts.map(project)
     for (let i = 1; i < projected.length - 1; i++) {
       const [a, b, c] = [projected[0], projected[i], projected[i + 1]]
@@ -407,7 +423,7 @@ export function renderItemKit(recipe, profile = {}) {
             at = y * 32 + x
           if (depth <= z[at] + 1e-7) continue
           z[at] = depth
-          shade[at] = [layer, rgba]
+          shade[at] = [layer, rgba, material]
         }
     }
   }
@@ -427,19 +443,24 @@ export function renderItemKit(recipe, profile = {}) {
         const d = ((x - 16 - 2 * dir) / 9) ** 2 + ((y - 27) / 2.5) ** 2
         if (d < 0.5 || (d < 1 && ((x + y) & 1) === 0)) shadow.data.set(shadowInk, (y * 32 + x) * 4)
       }
-    parts.push({ name: 'Ground shadow', image: shadow })
+    parts.push({ name: 'Ground shadow', image: shadow, material:'unassigned' })
   }
   for (let y = 1; y < 31; y++)
     for (let x = 1; x < 31; x++) {
       const i = y * 32 + x
       if (shade[i]) {
-        const [layer, rgba] = shade[i]
+        const [layer, rgba, material] = shade[i]
         renderLayer.get(layer).data.set(rgba, i * 4)
+        if(!declarations.has(layer)) declarations.set(layer,new Set())
+        declarations.get(layer).add(material)
       } else if ([i - 1, i + 1, i - 32, i + 32].some((a) => shade[a])) outline.data.set(ink, i * 4)
     }
-  parts.push({ name: 'Outline', image: outline })
+  parts.push({ name: 'Outline', image: outline, material:'unassigned' })
   for (const [name, image] of renderLayer)
-    if (image.data.some((n, i) => i % 4 === 3 && n)) parts.push({ name, image })
+    if (image.data.some((n, i) => i % 4 === 3 && n)) {
+      const kinds=declarations.get(name)
+      parts.push({name,image,material:kinds.size===1?[...kinds][0]:'mixed'})
+    }
   for (const part of parts) part.image = resize(part.image, recipe.width, recipe.height)
   const image = bitmap(recipe.width, recipe.height)
   for (const part of parts) blit(image, part.image)

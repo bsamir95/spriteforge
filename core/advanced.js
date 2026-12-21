@@ -200,6 +200,18 @@ edit(
     frame.layerOrder = order
   },
 )
+// Move exact RGBA, preserving selection semantics for animated and static callers.
+export function splitSelectedPixels(source, selection, ox = 0, oy = 0) {
+  const separated = bitmap(source.w, source.h)
+  for (let y = 0; y < source.h; y++)
+    for (let x = 0; x < source.w; x++) {
+      if (get(selection, x + ox, y + oy)[3] < 128) continue
+      const i = (y * source.w + x) * 4
+      source.data.copy(separated.data, i, i, i + 4)
+      source.data.fill(0, i, i + 4)
+    }
+  return separated
+}
 edit(
   'layer.split_selection',
   'Move the selected pixels from one raster layer into a new editable layer across every frame.',
@@ -219,15 +231,8 @@ edit(
     const results = a.frames.map((f) => {
       const over = f.overrides[l.id] || {}
       const source = store.pixels(a, over.pixels || l.pixels)
-      const separated = bitmap(a.width, a.height)
       const { x: ox, y: oy } = framePlacements(a, f, l)[0]
-      for (let y = 0; y < a.height; y++)
-        for (let x = 0; x < a.width; x++) {
-          if (get(selection, x + ox, y + oy)[3] < 128) continue
-          const i = (y * a.width + x) * 4
-          source.data.copy(separated.data, i, i, i + 4)
-          source.data.fill(0, i, i + 4)
-        }
+      const separated = splitSelectedPixels(source, selection, ox, oy)
       return { over, source: store.put(source), separated: store.put(separated) }
     })
     l.pixels = results[0].source
@@ -244,9 +249,10 @@ edit(
 )
 edit(
   'selection.polygon',
-  'Create a closed lasso or polygon selection in canvas space.',
+  'Create a closed lasso or polygon selection in canvas space; optionally add to or subtract from an existing selection.',
   {
     points: z.array(point).min(3).max(2048),
+    combine: z.enum(['replace', 'add', 'subtract']).default('replace'),
   },
   {
     points: [
@@ -257,9 +263,13 @@ edit(
   },
   ({ store }, o, a) => {
     check(a.width * a.height * o.points.length <= 1e8, 'Simplify this lasso')
-    const mask = map(bitmap(a.width, a.height), (_, x, y) =>
-      inPolygon(o.points, x + 0.5, y + 0.5) ? [255, 255, 255, 255] : null,
-    )
+    if (o.combine !== 'replace') check(a.selection, 'Create a selection first')
+    const old = o.combine === 'replace' ? null : store.pixels(a, a.selection)
+    const mask = map(bitmap(a.width, a.height), (_, x, y) => {
+      if (inPolygon(o.points, x + 0.5, y + 0.5))
+        return o.combine === 'subtract' ? null : [255, 255, 255, 255]
+      return old ? get(old, x, y) : null
+    })
     a.selection = store.put(mask)
   },
 )

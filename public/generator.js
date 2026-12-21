@@ -88,6 +88,8 @@ export async function openGenerator(download, remix = false) {
     'oak'
   let style = base.style || s.renderStyle || catalog.defaultStyle
   let kit = base.projection === 'item-kit'
+  const isFront = camera => !!camera && camera.yaw===catalog.itemKit?.cameras?.front?.yaw &&
+    camera.pitch===catalog.itemKit?.cameras?.front?.pitch
   const fullFramingSubjects = new Set(catalog.itemKit?.framing?.full?.subjects ?? [])
   let currentPng = '',
     acceptedPreview,
@@ -116,10 +118,20 @@ export async function openGenerator(download, remix = false) {
  <button type="button" id="shuffle" aria-label="${esc(t('Random seed'))}" title="${esc(t('Random seed'))}" class="outline">${I('dices')}</button>
  </div>
  <div class="split">${control('Season', 'season', ['summer', 'autumn', 'winter', 'spring'], base.season || 'summer')}${control('Lighting', 'light', ['left', 'right'], base.light || (/right/i.test(s.p.style.lighting) ? 'right' : 'left'))}${control('Mood', 'mood', ['day', 'dusk', 'frost'], base.mood || 'day')}</div>
- <div class="split" id="itemKitControls" hidden>
- <label class="toggle"><input type="checkbox" name="itemKit" ${kit ? 'checked' : ''}> ${esc(t('Item kit 3/4'))}</label>
+ <div id="itemKitControls" hidden>
+ <label class="toggle"><input type="checkbox" name="itemKit" ${kit ? 'checked' : ''}> ${esc(t('Item Kit'))}</label>
+ <div id="itemKitGeometry" hidden>
+ <label class="toggle"><input type="checkbox" name="projectGeometry"> ${esc(t('Camera and pixel scale from project profile'))}</label>
+ <div class="split">
+ <label class="control">${esc(t('Kit camera'))}<select aria-label="${esc(t('Kit camera'))}" name="kitCamera">
+ <option value="three-quarter">${esc(t('Three-quarter'))}</option>
+ <option value="front" ${isFront(base.camera) ? 'selected' : ''}>${esc(t('Front view'))}</option>
+ </select></label>
  <label class="control">${esc(t('Kit size'))}<select name="kitSize"><option value="32">32 × 32</option><option value="64" ${base.width === 64 ? 'selected' : ''}>64 × 64</option></select></label>
  ${control('Framing', 'framing', ['original', 'full'], base.framing || 'original')}
+ </div>
+ <p id="kitGeometryNote" class="muted" hidden>${esc(t('The project sets the view and the size of each pixel. This only affects new Item Kit renders.'))}</p>
+ </div>
  </div>
  <label class="control">${esc(t('Design note'))}<input name="description" type="text" maxlength="300" value="${esc(base.description || original?.description || '')}" placeholder="${esc(t('Optional. Saved with the asset; does not change the artwork.'))}"></label>
  <details class="moreSettings"><summary>${esc(t('Details & color'))}</summary>
@@ -172,7 +184,18 @@ export async function openGenerator(download, remix = false) {
     }
     if (fields.description.value.trim()) o.description = fields.description.value.trim()
     if (style === 'pixel') o.resolution = +resolution.value
-    if (kit) Object.assign(o, { projection: 'item-kit', width: +fields.kitSize.value, height: +fields.kitSize.value, resolution: 32 })
+    if (kit) {
+      o.projection = 'item-kit'
+      if (fields.projectGeometry.checked) {
+        o.geometrySource = 'project'
+        delete o.width
+        delete o.height
+        delete o.resolution
+      } else {
+        Object.assign(o, { width: +fields.kitSize.value, height: +fields.kitSize.value, resolution: 32 })
+        if (fields.kitCamera.value !== 'three-quarter') o.camera = catalog.itemKit.cameras[fields.kitCamera.value]
+      }
+    }
     if (kit && !group && !comparing && style === 'pixel' && fullFramingSubjects.has(subject) && fields.framing.value === 'full')
       o.framing = 'full'
     if (fields.tint.checked) o.accent = accent.value
@@ -193,7 +216,7 @@ export async function openGenerator(download, remix = false) {
         ? styles.map(({ id }) => ({ ...spec(), style: id, resolution: +fields.resolution.value }))
         : [spec()]
   function code() {
-    const opts = JSON.stringify(group || comparing ? { items: choices() } : spec(), null, 2)
+    const opts = JSON.stringify(group || comparing ? { items: choices() } : acceptedPreview?.resolved ?? spec(), null, 2)
     const name = group || comparing ? 'generator.pack' : 'generator.preview'
     $('#recipeBox pre').textContent =
       fields.language.value === 'mcp'
@@ -206,7 +229,14 @@ export async function openGenerator(download, remix = false) {
     const eligible = !group && !comparing && style === 'pixel' && catalog.itemKit?.subjects.includes(kind)
     if (!eligible) kit = false
     fields.itemKit.checked = kit
-    fields.kitSize.disabled = !kit
+    const profileGeometry=kit&&fields.projectGeometry.checked
+    $('#itemKitGeometry').hidden = !kit
+    fields.projectGeometry.disabled = !kit
+    for(const field of [fields.kitSize,fields.kitCamera]){
+      field.disabled=!kit||profileGeometry
+      field.closest('label').hidden=profileGeometry
+    }
+    $('#kitGeometryNote').hidden=!profileGeometry
     const framingEligible = eligible && kit && fullFramingSubjects.has(kind)
     fields.framing.disabled = !framingEligible
     fields.framing.closest('label').hidden = !framingEligible
@@ -247,6 +277,7 @@ export async function openGenerator(download, remix = false) {
       ).catch(error)
     }
     $('#stageLabel').textContent = t('Rendering…')
+    $('#artInfo').textContent = ''
     const current = ++revision
     acceptedPreview = null
     clearTimeout(timer)
@@ -266,7 +297,9 @@ export async function openGenerator(download, remix = false) {
         const args = multiple ? { items } : items[0]
         const { result: r, version } = await api(multiple ? 'generator.compare' : 'generator.preview', args)
         if (current !== revision || !form.isConnected || s.projectId !== projectId) return
-        acceptedPreview = { tool: multiple ? 'generator.variants' : 'generator.create', args, items, version }
+        acceptedPreview = { tool: multiple ? 'generator.variants' : 'generator.create',
+          args:!multiple&&profileGeometry?r.recipe:args,
+          items:!multiple&&profileGeometry?[r.recipe]:items, version, resolved:!multiple&&profileGeometry?r.recipe:null }
         currentPng = r.data
         if (comparing) thumbnailGrid(r, [...$('#compareSet').querySelectorAll('button')])
         $('#art').src = r.vectorPreview ? 'data:image/svg+xml;base64,' + r.vectorPreview : img(r.data)
@@ -284,10 +317,18 @@ export async function openGenerator(download, remix = false) {
                 count: r.layers.length,
                 format: r.vector ? 'PNG + SVG' : 'PNG',
               })
+        if(!multiple&&kit){
+          const camera=t(isFront(r.recipe.camera)?'Front view':'Three-quarter')
+          $('#artInfo').textContent += ' · '+t('{camera} · {scale}× pixel scale',{camera,scale:r.recipe.width/r.recipe.resolution})
+        }
+        if(profileGeometry)code()
         valid = true
         $('#createArt').disabled = $('#savePng').disabled = $('#saveZip').disabled = false
       } catch (e) {
-        if (current === revision && form.isConnected) error(e)
+        if (current === revision && form.isConnected) {
+          if (profileGeometry) $('#art').removeAttribute('src')
+          error(e)
+        }
       }
     }, 85)
   }

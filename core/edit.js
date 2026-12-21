@@ -29,6 +29,7 @@ import {
   get,
   set,
   map,
+  line,
   stroke,
   adjust,
   inside,
@@ -124,7 +125,7 @@ register(
         constraints: z.array(label),
         forbidden: z.array(label),
         notes: z.string(),
-        materials: z.record(z.enum(Object.keys(materials)), z.array(rgb).length(4)),
+        materials: z.partialRecord(z.enum(Object.keys(materials)), z.array(rgb).length(4)),
         rules: z.record(z.string(), z.unknown()),
       })
       .partial(),
@@ -239,6 +240,7 @@ register(
       modified: now(),
     }
     delete a.validation
+    delete a.materialExamples
     p.assets[a.id] = a
     return result(a)
   },
@@ -367,9 +369,10 @@ edit(
 )
 edit(
   'selection.create_mask',
-  'Select a rectangle, ellipse, alpha silhouette, connected region, or invert or clear the selection.',
+  'Select a rectangle, ellipse, alpha silhouette, connected region, or invert or clear the selection. A rectangle or ellipse can also add to or subtract from an existing mask.',
   {
     mode: z.enum(['rectangle', 'ellipse', 'alpha', 'wand', 'invert', 'clear']),
+    combine: z.enum(['replace', 'add', 'subtract']).default('replace'),
     x: coord.default(0),
     y: coord.default(0),
     width: size.default(8),
@@ -377,21 +380,26 @@ edit(
   },
   { mode: 'rectangle' },
   ({ store }, o, a) => {
+    const geometric = o.mode === 'rectangle' || o.mode === 'ellipse'
+    if (o.combine !== 'replace') {
+      check(geometric, 'Only a rectangle or ellipse can be added to or subtracted from a selection')
+      check(a.selection, 'Create a selection first')
+    }
     if (o.mode === 'clear') {
       delete a.selection
       return
     }
-    let b = bitmap(a.width, a.height),
-      old = a.selection && store.pixels(a, a.selection),
-      src = store.render(a)
+    let b = bitmap(a.width, a.height)
+    const old = a.selection && (o.combine !== 'replace' || o.mode === 'invert') ? store.pixels(a, a.selection) : null
+    const src = o.mode === 'alpha' || o.mode === 'wand' ? store.render(a) : null
     if (o.mode === 'wand') {
       check(inside(src, o.x, o.y), 'Outside image')
       flood(src, o.x, o.y, (x, y) => set(b, x, y, [255, 255, 255, 255]))
-    } else
+    } else {
       b = map(b, (_, x, y) => {
-        let u = (x - o.x + 0.5) / o.width,
+        const u = (x - o.x + 0.5) / o.width,
           v = (y - o.y + 0.5) / o.height
-        let hit =
+        const hit =
           o.mode === 'alpha'
             ? get(src, x, y)[3]
             : o.mode === 'invert'
@@ -399,9 +407,50 @@ edit(
               : o.mode === 'ellipse'
                 ? Math.hypot(u - 0.5, v - 0.5) <= 0.5
                 : u >= 0 && v >= 0 && u < 1 && v < 1
-        if (hit) return [255, 255, 255, 255]
+        if (hit) return o.combine === 'subtract' ? null : [255, 255, 255, 255]
+        if (o.combine !== 'replace') return get(old, x, y)
       })
+    }
     a.selection = store.put(b)
+  },
+)
+edit(
+  'selection.trim_transparent',
+  'Remove fully transparent composite pixels from the current selection for one frame. Keeps all visible pixels, including partial alpha; artwork is unchanged.',
+  { frame: frameIndex.default(0) },
+  { frame: 0 },
+  ({ store }, { frame }, a) => {
+    check(a.selection, 'Create a selection first')
+    const mask = store.pixels(a, a.selection)
+    const composite = store.render(a, frame, undefined, new Map())
+    let removedPixels = 0, retainedPixels = 0
+    for (let i = 3; i < mask.data.length; i += 4) {
+      if (!mask.data[i]) continue
+      if (composite.data[i]) retainedPixels++
+      else {
+        mask.data.writeUInt32BE(0, i - 3)
+        removedPixels++
+      }
+    }
+    check(removedPixels, 'No fully transparent pixels in this selection')
+    a.selection = store.put(mask)
+    return { frame, removedPixels, retainedPixels }
+  },
+)
+edit(
+  'selection.paint_mask',
+  'Add or remove a connected one-pixel brush stroke from the canvas selection. Does not paint the sprite.',
+  { mode: z.enum(['add','subtract']), points: z.array(point).min(1).max(8192) },
+  { mode:'subtract', points:[[4,8],[7,8]] },
+  ({ store },o,a)=>{
+    check(a.selection,'Create a selection first')
+    check(o.points.every(([x,y])=>x>=0&&x<a.width&&y>=0&&y<a.height),'Selection brush points must stay inside the canvas')
+    const b=store.pixels(a,a.selection)
+    const mark=o.mode==='add'?[255,255,255,255]:[0,0,0,0]
+    const dot=(x,y)=>set(b,x,y,mark)
+    dot(...o.points[0])
+    for(let i=1;i<o.points.length;i++) line(...o.points[i-1],...o.points[i],dot)
+    a.selection=store.put(b)
   },
 )
 export function paint({ store, p }, o, a, l) {
@@ -561,6 +610,7 @@ edit(
   { width: size, height: size },
   { width: 96, height: 72 },
   ({ store }, o, a) => {
+    check(!a.protectedRegions?.length||(o.width===a.width&&o.height===a.height), 'Remove protected regions before resizing the canvas')
     check(
       (!a.rigs?.length && !a.skeleton) || o.width * a.height === o.height * a.width,
       'Jointed assets require proportional resizing',

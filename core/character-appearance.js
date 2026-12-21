@@ -1,6 +1,8 @@
 import { asset, id, label, register, result, rgb, tools, update, z } from './registry.js'
-import { bitmap, check, color, hex, map } from './raster.js'
+import { bitmap, check, color, get, hex, map } from './raster.js'
 import { editable, findAsset, findLayer } from './store.js'
+import { framePlacements } from './layer-placement.js'
+import { protectedRasterMask } from './protected-regions.js'
 import { bodyProfiles, retargetBody } from './body-profile.js'
 import { keyModularSecondary, secondaryDefaults } from './secondary-motion.js'
 
@@ -130,8 +132,9 @@ register(
 
 register(
   'palette.map_layers',
-  'Map RGB colors simultaneously within selected raster layers and their painted cels. Preserve alpha, masks and all unselected artwork.',
-  { ...asset, layerIds: z.array(id).min(1).max(256), mapping: z.array(z.object({ from: rgb, to: rgb })).min(1).max(256) },
+  'Map RGB colors within selected raster layers and their painted cels. Use selectionOnly on a static raster asset to limit edits to the current canvas selection. Opt into skipping saved protected regions on static assets with respectProtectedRegions. Preserve alpha and masks.',
+  { ...asset, layerIds: z.array(id).min(1).max(256), mapping: z.array(z.object({ from: rgb, to: rgb })).min(1).max(256),
+    selectionOnly: z.boolean().optional(), respectProtectedRegions: z.boolean().optional() },
   { assetId: 'character', layerIds: ['hair'], mapping: [{ from: '#895039', to: '#6a4f8d' }] },
   ({ p, store }, o) => {
     const target = findAsset(p, o.assetId)
@@ -142,6 +145,32 @@ register(
     if (p.style.locked) {
       const allowed = new Set(p.style.palette.map((ink) => ink.toLowerCase()))
       check(o.mapping.every(({ to }) => allowed.has(to.toLowerCase())), 'Mapped colors must belong to the locked palette')
+    }
+    if (o.selectionOnly || o.respectProtectedRegions) {
+      if(o.selectionOnly)check(target.selection, 'Create a canvas selection first')
+      check(target.frames.length === 1 && !target.skeleton && !target.rigs?.length &&
+        !target.grid && !target.tileset && !target.styleFamily && layers.every(layer => !layer.attachment),
+        'Selection recolor requires a static raster asset with no rig or attachments')
+      const mask = o.selectionOnly ? store.pixels(target,target.selection) : null
+      const protectedMask = o.respectProtectedRegions ? protectedRasterMask(store,target) : null
+      let changed = 0, protectedPixels=0
+      for (const layer of layers) {
+        editable(target, layer)
+        check(!layer.vector, 'Palette mapping requires raster layers')
+        const [{ over, x, y }] = framePlacements(target, target.frames[0], layer)
+        const visibleCel = over.pixels ? over : layer
+        const mapped = map(store.pixels(target, visibleCel.pixels), (rgba, u, v) => {
+          const replacement = rgba[3] && mapping.get(hex(rgba))
+          if (!replacement || hex(replacement) === hex(rgba) || (mask&&!get(mask,u+x,v+y)[3])) return rgba
+          if (protectedMask&&get(protectedMask,u+x,v+y)[3]){protectedPixels++;return rgba}
+          changed++
+          return [...replacement.slice(0, 3), rgba[3]]
+        })
+        visibleCel.pixels = store.put(mapped)
+      }
+      check(changed > 0, protectedPixels?'All matching pixels are in protected regions':
+        o.selectionOnly?'No pixels of that color in the canvas selection':'No matching pixels to recolor')
+      return { ...update(target, layers.map(({ id }) => id)), changedPixels: changed, ...(o.respectProtectedRegions?{protectedPixels}:{}) }
     }
     for (const layer of layers) {
       editable(target, layer)

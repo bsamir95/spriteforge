@@ -35,7 +35,7 @@ export function openPixelEffects({ asset, layer, api, change, t = translate, pal
     if (value) node.value = value
     return node
   }
-  const type = select([['outline', '1 px contour'], ['shade', 'Interior directional shade'], ['shadow', 'Offset shadow']])
+  const type = select([['outline', '1 px contour'], ['project-outline', 'Project contour'], ['shade', 'Interior directional shade'], ['shadow', 'Offset shadow']])
   const light = select([['top-left', 'Top left'], ['top', 'Top'], ['top-right', 'Top right'], ['left', 'Left'],
     ['right', 'Right'], ['bottom-left', 'Bottom left'], ['bottom', 'Bottom'], ['bottom-right', 'Bottom right']], 'top-left')
   const ink = palette.length ? select(palette.map((value) => [value, value])) : el('input')
@@ -56,8 +56,12 @@ export function openPixelEffects({ asset, layer, api, change, t = translate, pal
     node.onclick = callback
     return node
   }
+  const inkField = field('Color', ink)
+  const contourDetails = el('p', t('Use the current project outline color and width (1–4 px only).'))
   let approved
   const clear = () => {
+    inkField.hidden = type.value === 'project-outline'
+    contourDetails.hidden = type.value !== 'project-outline'
     shadeFields.hidden = type.value !== 'shade'
     offsetFields.hidden = type.value !== 'shadow'
     approved = null
@@ -72,7 +76,7 @@ export function openPixelEffects({ asset, layer, api, change, t = translate, pal
     finally { work.inert = false }
   }
   const args = () => ({
-    assetId: asset.id, layerId: layer.id, effect: {
+    assetId: asset.id, layerId: layer.id, effect: type.value === 'project-outline' ? { type: 'outline', source: 'project' } : {
       type: type.value, color: ink.value,
       ...(type.value === 'shade' ? { light: light.value, depth: depth.valueAsNumber, dither: dither.checked } : {}),
       ...(type.value === 'shadow' ? { dx: dx.valueAsNumber, dy: dy.valueAsNumber } : {}),
@@ -95,10 +99,15 @@ export function openPixelEffects({ asset, layer, api, change, t = translate, pal
       figure.append(image, el('figcaption', t(name)))
       pictures.append(figure)
     }
+    const notes=[]
+    if(result.contour)notes.push(t('Project contour: {width} px, {color}', result.contour))
+    if(result.previewSize&&!result.previewSize.fullResolution)
+      notes.push(t('Preview reduced to {width} × {height}; the copy keeps the original dimensions.',result.previewSize))
     if (result.changed) {
       approved = { ...request, expectedVersion: version }
       commit.disabled = false
-    } else status.textContent = t('The effect does not change any pixels')
+    } else notes.push(t('The effect does not change any pixels'))
+    status.textContent=notes.join(' · ')
   }))
   const commit = button('Create effect copy', () => safe(async () => {
     if (!approved) return
@@ -112,7 +121,7 @@ export function openPixelEffects({ asset, layer, api, change, t = translate, pal
   }))
   commit.className = 'primary'
   buttons.append(preview, commit)
-  work.append(field('Effect', type), field('Color', ink), shadeFields, offsetFields, buttons, pictures)
+  work.append(field('Effect', type), inkField, contourDetails, shadeFields, offsetFields, buttons, pictures)
   work.addEventListener('input', clear)
   work.addEventListener('change', clear)
   dialog.append(el('h2', title), el('p', layer.name),

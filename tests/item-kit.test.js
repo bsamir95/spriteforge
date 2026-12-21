@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { decode } from '../core/raster.js'
 import { Engine } from '../core/index.js'
-import { itemKitCamera, itemKitSubjects } from '../core/item-kit.js'
+import { itemKitCamera, itemKitFrontCamera, itemKitSubjects } from '../core/item-kit.js'
 import { render } from '../sdk.js'
 
 const classic = {
@@ -23,6 +23,8 @@ test('explicit item-kit recipes use one actual camera, preserve old recipes, and
   const newRecipe = { ...classic, projection: 'item-kit' }
   const current = render(newRecipe)
   assert.notEqual(current.validation.sha256, old.validation.sha256)
+  assert.equal(current.validation.sha256,'e9f59d2e1e5ceacd517d5f784b464ae0419faecf2ba3e58cd5e2ee32f5c9ab8a')
+  assert.deepEqual(render({...newRecipe,camera:itemKitCamera}).png,current.png)
   assert.equal(current.validation.status, 'Passed')
   assert.ok(current.layers.length > 2)
   const immutable = JSON.stringify(current.recipe)
@@ -35,7 +37,7 @@ test('explicit item-kit recipes use one actual camera, preserve old recipes, and
     { resolution: 80 },
     { width: 64 },
   ]) {
-    assert.throws(() => render({ ...newRecipe, ...patch }), /Item Kit 3\/4 requires/)
+    assert.throws(() => render({ ...newRecipe, ...patch }), /Item Kit requires/)
   }
   assert.deepEqual(decode(render(classic).png).data, decode(old.png).data)
 })
@@ -48,7 +50,12 @@ test('catalog exposes support; generated asset and portable reopen retain pivot 
     assert.ok(r.ok, r.error?.message)
     return r.result
   }
-  assert.deepEqual(call('generator.catalog').itemKit, {
+  const {cameras,projectGeometry,projectGeometryExample,...kit}=call('generator.catalog').itemKit
+  assert.deepEqual(cameras,{'three-quarter':itemKitCamera,front:itemKitFrontCamera})
+  assert.deepEqual(projectGeometry.perspectives,['Three-quarter','Front'])
+  assert.deepEqual(projectGeometry.pixelScales,[1,2])
+  assert.equal(projectGeometryExample.geometrySource,'project')
+  assert.deepEqual(kit, {
     projection: 'item-kit',
     subjects: itemKitSubjects,
     sizes: [32, 64],

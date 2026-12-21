@@ -1,4 +1,4 @@
-import { check, get, map } from './raster.js'
+import { check, get, inside, map } from './raster.js'
 import { radians, skeletonPixel, skeletonToWorld, solveSkeleton } from './skeleton.js'
 import { fitHumanoidArms } from './humanoid-rig.js'
 import { scaleGameMetadata } from './game-metadata.js'
@@ -43,6 +43,35 @@ function fitBodyContacts(skeleton, frame, wrist, scale) {
   }
 }
 
+// Nearest-neighbor keeps normal pixel-art sampling, but can skip an entire
+// painted or erased cel detail on a smaller body. Give skipped edits one
+// chance at their projected pixel, without replacing an already sampled edit.
+function retainSparseCelEdits(cel, resized, base, inverse, forward, mirrorX) {
+  const sampledX = new Set(Array.from({ length: resized.w }, (_, x) => inverse(x, 0)[0]))
+  const sampledY = new Set(Array.from({ length: resized.h }, (_, y) => inverse(0, y)[1]))
+  const candidates = new Map()
+  const diff = (i) => (cel.data[i + 3] || base.data[i + 3]) &&
+    cel.data.readUInt32BE(i) !== base.data.readUInt32BE(i)
+  for (let y = 0; y < cel.h; y++) for (let u = 0; u < cel.w; u++) {
+    const x = mirrorX ? cel.w - 1 - u : u
+    if (sampledX.has(x) && sampledY.has(y)) continue
+    const index = 4 * (y * cel.w + x)
+    if (!diff(index)) continue
+    const projected = forward([x, y])
+    const [tx, ty] = skeletonPixel(...projected, mirrorX)
+    if (!inside(resized, tx, ty)) continue
+    const [ox, oy] = inverse(tx, ty)
+    if (inside(cel, ox, oy) && diff(4 * (oy * cel.w + ox))) continue
+    const out = 4 * (ty * resized.w + tx)
+    const distance = (tx - projected[0]) ** 2 + (ty - projected[1]) ** 2
+    if (!candidates.has(out) || distance < candidates.get(out).distance - 1e-9) candidates.set(out, { index, distance })
+  }
+  for (const [out, { index }] of candidates) {
+    if (cel.data[index + 3]) cel.data.copy(resized.data, out, index, index + 4)
+    else resized.data.fill(0, out, out + 4)
+  }
+}
+
 // Keep the editing cell and ground anchor fixed while retargeting the rest
 // skeleton, source art, animation translations, IK targets and equipment pivots.
 export function retargetBody(asset, store, shape) {
@@ -64,12 +93,17 @@ export function retargetBody(asset, store, shape) {
   const moveHead = ([x, y]) => [x + headShift[0], y + headShift[1]]
   const angles = asset.frames.map((frame) => solveSkeleton(skeleton, frame))
   const cache = new Map()
-  function pixels(id, isHead = false) {
-    const key = `${id}:${isHead}`
+  const originalBase = new Map(asset.layers.map((layer) => [layer.id, layer.pixels]))
+  const inverse = (x, y) => skeletonPixel(anchor[0] + (x - anchor[0]) / sx,
+    anchor[1] + (y - anchor[1]) / sy, skeleton.mirrorX)
+  function pixels(id, isHead = false, base) {
+    const preserve = base && base !== id && !isHead && (sx < 1 || sy < 1)
+    const key = `${id}:${isHead}:${preserve ? base : ''}`
     if (!cache.has(key)) {
       const image = store.pixels(asset, id)
       const next = map(image, (_, x, y) => isHead ? get(image, x - headShift[0], y - headShift[1]) :
-        get(image, ...skeletonPixel(anchor[0] + (x - anchor[0]) / sx, anchor[1] + (y - anchor[1]) / sy, skeleton.mirrorX)))
+        get(image, ...inverse(x, y)))
+      if (preserve) retainSparseCelEdits(image, next, store.pixels(asset, base), inverse, point, skeleton.mirrorX)
       cache.set(key, store.put(next))
     }
     return cache.get(key)
@@ -91,7 +125,7 @@ export function retargetBody(asset, store, shape) {
   for (const [index, frame] of asset.frames.entries()) {
     for (const [layerId, over] of Object.entries(frame.overrides)) {
       const isHead = headLayers.has(layerId)
-      if (over.pixels) over.pixels = pixels(over.pixels, isHead)
+      if (over.pixels) over.pixels = pixels(over.pixels, isHead, originalBase.get(layerId))
       if (!isHead) {
         if (over.x !== undefined) over.x = Math.round(over.x * sx)
         if (over.y !== undefined) over.y = Math.round(over.y * sy)

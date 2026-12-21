@@ -102,12 +102,30 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
     content.push({ type: 'image', mimeType: 'image/png', data: out.data })
     delete out.data
   }
-  if (r.tool === 'pixel_effect.preview' && out) {
+  if (['editable_asset.export','editable_kit.export'].includes(r.tool) && out?.mimeType === 'application/zip' && typeof out.data === 'string') {
+    content.push({type:'resource',resource:{
+      uri:'urn:spriteforge:'+r.tool.split('.')[0].replace('_','-')+':'+out.archiveSha256,
+      mimeType:out.mimeType,blob:out.data,
+    }})
+    delete out.data
+  }
+  if (r.tool === 'reference_part.preview' && typeof out?.mask === 'string') {
+    content.push({type:'image',mimeType:'image/png',data:out.mask})
+    delete out.mask
+  }
+  if (['pixel_effect.preview','material_finish.preview','detail_contrast.preview','material_ramp.preview','component_reshape.preview'].includes(r.tool) && out) {
     for (const key of ['before', 'after']) if (typeof out[key] === 'string') {
       content.push({ type: 'image', mimeType: 'image/png', data: out[key] })
       delete out[key]
     }
   }
+  if (['reference_component.preview','reference_component.reshape_preview'].includes(r.tool) && out) {
+    for (const key of ['before', 'component', 'rest', 'after']) if (typeof out[key] === 'string') {
+      content.push({ type: 'image', mimeType: 'image/png', data: out[key] })
+      delete out[key]
+    }
+  }
+  if (['detail_contrast.preview','material_ramp.preview'].includes(r.tool) && out) { delete out.detailBefore; delete out.detailAfter }
   if (out?.mimeType === 'audio/wav') {
     content.push({ type: 'audio', mimeType: 'audio/wav', data: out.data })
     delete out.data

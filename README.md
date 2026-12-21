@@ -18,7 +18,21 @@ Bring the ZIP into another project with **Asset Library → Import → Import re
 
 For several assets, use the **Export reusable asset pack ZIP** button in the Asset Library to choose up to 12. In the destination, use **Import reusable asset pack ZIP**. The entire pack is validated before any asset is saved; one undo removes the whole import.
 
+Bring your own PNG or JPEG into [Reference Studio](#reference-studio).
+
 [Single-item workflow and Godot proof](docs/PROCEDURAL-VERTICAL-SLICE.az.md) · [Generator source catalog and limits](docs/PROCEDURAL-CATALOG.md) · [72-item consistency check](docs/PROCEDURAL-ITEM-PACK.md) · [Shared Item Kit 3/4 camera](docs/ITEM-KIT-CAMERA.az.md)
+
+## Reference Studio
+
+![The same 48 px wooden lantern before and after changing only its metal tones in Spriteforge, with actual-size 1× previews](docs/images/native/reference-studio-lantern.png)
+
+1. Open **Asset Library → Reference Studio → Prepare reference image**. Preview PNG or JPEG cropping, pixel-size fitting, and palette mapping. Use a transparent PNG or remove a nearly uniform edge-connected background. Save one editable raster layer or split by palette color.
+2. Select the area with the freehand lasso or rectangle. Refine it with add/subtract, **Keep selected colors**, or **Trim transparent from selection**. Save protected areas to skip them in supported adjustments.
+3. Open **Material tones** to map shadow, midtone, and highlight. Pick explicit colors or use a named project material ramp. Preview, save an editable copy, then export PNG + JSON or the editable project. The source stays intact.
+
+**Use manual selection as the default.** **Suggest a sprite part** is experimental: it may refuse a suggestion when adjoining materials share ink. It doesn't recognize arbitrary objects, recreate source layers, or automatically repaint proportions or camera angles. Style profiles are opt-in; not every tool uses every profile field.
+
+The lantern test changed **189 metal-tone pixels** and left all **805 wood and glass pixels** unchanged after palette preparation. The exported PNG matched the Chromium preview byte for byte. Godot 4.8 checked the dimensions and pivot in headless mode. [Reference import guide](docs/REFERENCE-PNG-PILOT.md) · [Style profile limits](docs/STYLE-PROFILE-ACCEPTANCE.md)
 
 ## Character & Animation Studio
 
@@ -48,7 +62,7 @@ These are actual Spriteforge animation frames. GIFs loop for inspection; one-sho
 | --- | --- |
 | Poses and foot contact | **Timeline tools**: edit bone poses and IK targets, save and reuse poses, constrain rotations, or lock a planted foot at the intended game speed. |
 | Timing and transitions | Edit selected frames together, change preview speed without retiming the export, or preview a transition. **Bone curve editor** previews one FK channel over elapsed time and bakes in-between values; it does not edit the IK solution. |
-| Artwork and equipment | Paint on key poses, link cel pixels while keeping motion keys independent, or restore only the original pixels. Swap compatible hair, clothing or props, or recolor just the hair. |
+| Artwork and equipment | Paint on a frame in Animation mode, then use **Timeline tools → Compare frame pixels** to see that cel against the base art in the same pose. A bone-curve re-bake keeps the cel. **Restore base pixels** removes the cel without removing the pose. Swap compatible hair, clothing or props, or recolor just the hair. |
 | Soft joins | **Layer mesh** bends one bound raster layer between two bones using nine weights. Compare it with the rigid result before saving. See [mesh setup and limits](docs/LAYER-MESH.md). |
 | Game timing and checks | Use **Hitboxes and sockets** and frame events for game hooks. **Animation quality audit** checks technical issues, including a planted-foot test at the speed you specify. Its optional pixel-shift suggestions are for visual review, not an art score. |
 
@@ -59,7 +73,7 @@ These are actual Spriteforge animation frames. GIFs loop for inspection; one-sho
 - **MCP** works on the same projects as the editor. Start with `character.preview_direction_set`, create with `character.create_direction_set` using the returned version, and deliver with `character.export_direction_set`. Use `system.search` / `system.invoke` in compact mode. Preview before making changes.
 - **Project → Backup & recovery** saves a full workspace backup; recover a project as a separate copy without overwriting work. See [backup and recovery](docs/WORKSPACE-RECOVERY.md).
 
-[Detailed recipes for rigs, tool actions and layered exports](docs/CHARACTER-ANIMATION-RECIPES.md) · [Game metadata](docs/GAME-METADATA.az.md) · [Visual acceptance checklist](docs/CHARACTER-CREATOR-STANDARD.az.md)
+[Hybrid farmer pilot](docs/HYBRID-ANIMATION-PILOT.md) · [Detailed recipes for rigs, tool actions and layered exports](docs/CHARACTER-ANIMATION-RECIPES.md) · [Game metadata](docs/GAME-METADATA.az.md) · [Visual acceptance checklist](docs/CHARACTER-CREATOR-STANDARD.az.md)
 
 ## Tileset Creator & Scene Editor
 
@@ -121,7 +135,7 @@ A generator pack includes individual PNGs, eligible SVGs, an atlas, and a manife
 
 ### JavaScript SDK
 
-For a separate Node.js project, run `npm pack` in the Spriteforge source directory. In the consuming project, run `npm install /path/to/spriteforge-0.4.0.tgz`, replacing the path with the generated archive. Use `npx spriteforge serve` to launch the installed editor. The same import works from the source directory.
+For a separate Node.js project, run `npm pack` in the Spriteforge source directory. In the consuming project, run `npm install /path/to/spriteforge-0.5.0.tgz`, replacing the path with the generated archive. Use `npx spriteforge serve` to launch the installed editor. The same import works from the source directory.
 
 ```js
 import { writeFile } from 'node:fs/promises'
@@ -185,12 +199,11 @@ Local procedural workflows use no paid services or API keys. OpenAI, ComfyUI, an
 
 ## Development and checks
 
-SpriteForge **0.4.0** is a local source preview, not an npm registry package or a desktop installer. See the [release notes](docs/RELEASE-0.4.0.md) for what changed. See the [support matrix and next milestones](docs/ROADMAP.md) for the distinction between implemented features, tested routes, and deferred work.
+This branch is the **0.5.0 development preview**, not a published release, npm registry package, or desktop installer. [0.5.0 preview notes](docs/RELEASE-0.5.0.md) · [Latest published source preview: 0.4.0](docs/RELEASE-0.4.0.md) · [Support matrix and roadmap](docs/ROADMAP.md)
 
+Run `npm test` for engine, renderer, and transport tests. GitHub Actions is configured for Windows, macOS, and Linux with Node.js 24, plus a Chromium editor check on Linux. See [Contributing](CONTRIBUTING.md) for browser tests and packaging.
 
-Run `npm test` for engine, renderer and transport tests. GitHub Actions is configured for Windows, macOS and Linux with Node.js 24, plus a Chromium editor check on Linux. See [Contributing](CONTRIBUTING.md) for browser tests and packaging, the [roadmap](docs/ROADMAP.md) for outstanding features and the [research notes](docs/RESEARCH.md) for design references.
-
-Verification baseline (2026-12-20): **166 automated tests passed**, with the optional tileset route parity check enabled. A fresh Harbor Court export passed in Chromium with Phaser 4 and in Godot 4.8, including extending the road with the native terrain brush. Native Tiled 1.11.0 rendered four terrain fixtures pixel-for-pixel and preserved Wang rules on re-save. A separate Tiled Terrain Brush run extended the flagstone road; the edited map reopened with the same tile IDs and no mismatched terrain joins. On Windows, Microsoft Edge passed the Phaser proof at 30 and 60 physics FPS; no temporary scene directories remained after either run. The first-use human trial is not complete.
+Reference Studio verification (2026-12-21): **287 automated tests passed**, with one optional Tileset Creator transport-parity test skipped in that run. The lantern flow was also checked separately in Chromium and by a headless Godot asset import. An independent first-time-user trial and Unity Editor playback were not verified.
 
 ## License
 

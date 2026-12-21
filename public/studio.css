@@ -537,6 +537,10 @@ aside {
   width: 54px;
   flex: none;
 }
+#reference-studio-entry {
+  flex:none; min-height:40px; margin:6px 12px; border:1px solid var(--border); gap:6px;
+}
+#reference-studio-entry svg { width:15px; }
 #importbar {
   border-top: 1px solid var(--border);
   padding: 13px 14px;
@@ -1452,10 +1456,13 @@ body.focus {
   .nav button span,
   #options .control > span,
   #options .toolname span,
-  #insTabs button svg,
-  #insTabs button:last-child,
+  #insTabs button:not([data-do='layerMenu']) svg,
   .optional {
     display: none;
+  }
+  #insTabs button[data-do='layerMenu'] {
+    min-width: 40px;
+    min-height: 40px;
   }
   .nav button {
     padding: 0 11px;

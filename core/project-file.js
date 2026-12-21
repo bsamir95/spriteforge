@@ -11,6 +11,8 @@ import { gameFrameSchema, gameSocketsSchema, validateGameMetadata } from './game
 import { frameSfxSchema } from './frame-sfx.js'
 import { validateFamilyState, familyPalettes, familyFinishes, familyRecipeNames } from './style-family-schema.js'
 
+import { protectedRegionsSchema } from './protected-regions.js'
+
 const hash = z.string().regex(/^[a-f0-9]{64}$/)
 const offset = z.tuple([z.number(), z.number()])
 const skeleton = z.object({
@@ -61,6 +63,7 @@ const asset = z
     poseLibrary: poseLibrarySchema.optional(),
     gameSockets: gameSocketsSchema.optional(),
     selection: hash.optional(),
+    protectedRegions: protectedRegionsSchema.optional(),
     references: z.array(id),
     category: label,
   })
@@ -111,6 +114,8 @@ function references(p) {
     if (a.atlasId) check(Object.hasOwn(p.assets, a.atlasId), 'Missing tile atlas')
     const length = a.width * a.height * 4
     add(a.selection, length)
+    check(!a.protectedRegions?.length || (a.width<=256&&a.height<=256), 'Protected regions exceed canvas limits')
+    for (const r of a.protectedRegions??[]) add(r.mask, length)
     for (const l of a.layers) {
       add(l.pixels, length)
       add(l.mask, length)
@@ -176,15 +181,29 @@ function validateSkeleton(asset, layerIds) {
   }
 }
 
+function protectedMaskKeys(p) {
+  return new Set(Object.values(p.assets).flatMap(a=>(a.protectedRegions??[]).map(r=>r.mask)))
+}
+function validateProtectedMask(data) {
+  let nonempty=false
+  for(let i=0;i<data.length;i+=4){
+    const value=data.readUInt32BE(i)
+    check(value===0||value===0xffffffff, 'Invalid protected region mask')
+    if(value)nonempty=true
+  }
+  check(nonempty,'Empty protected region mask')
+}
+
 export function exportProjectFile(p, db) {
   const required = references(project.parse(p)),
-    blobs = {}
+    blobs = {}, protectedKeys=protectedMaskKeys(p)
   let total = 0
   for (const [key, length] of required) {
     const row = db.prepare('SELECT data FROM blobs WHERE id=?').get(key)
     check(row, 'Missing project blob')
     const data = inflateRawSync(row.data, { maxOutputLength: length || 4000000 })
     check((!length || data.length === length) && digest(data) === key, 'Invalid project blob')
+    if(protectedKeys.has(key))validateProtectedMask(data)
     total += data.length
     check(total <= 12000000, 'Project file exceeds 12 MB of uncompressed content')
     blobs[key] = data.toString('base64')
@@ -217,7 +236,7 @@ register(
     }
     check(archive?.format === 'spriteforge-project' && archive.version === 1, 'Unsupported project file')
     const p = project.parse(archive.project),
-      required = references(p)
+      required = references(p), protectedKeys=protectedMaskKeys(p)
     check(archive.blobs && typeof archive.blobs === 'object', 'Missing project blobs')
     let total = 0
     for (const [key, length] of required) {
@@ -237,6 +256,7 @@ register(
           digest(data) === key,
         'Invalid project blob',
       )
+      if(protectedKeys.has(key))validateProtectedMask(data)
       c.store.put({ data })
     }
     p.id = uid()
