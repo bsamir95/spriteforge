@@ -106,3 +106,72 @@ test('tolerance handles minor edge variation, but mixed borders and a missing su
   assert.match(run(solid,12).error.message,/leaves no subject/)
   assert.deepEqual(engine.store.row('woodland'),old)
 })
+
+test('palette layers flatten identically, and recoloring one leaves the other pixels untouched', t => {
+  const e = new Engine(':memory:')
+  t.after(() => e.store.db.close())
+  const call = (tool, args) => {
+    const result = e.call(tool, args)
+    assert.ok(result.ok, tool + ': ' + result.error?.message)
+    return result
+  }
+  const base = { data:flatPotionReference().toString('base64'), background:'flat-edge' }
+  const flat=call('reference.prepare_preview',base)
+  const options={...base,layerMode:'by-color'}
+  const proof=call('reference.prepare_preview',options)
+  assert.equal(flat.result.data,proof.result.data)
+  assert.notEqual(flat.result.fingerprint,proof.result.fingerprint)
+  assert.equal(e.call('reference.prepare_asset',{...options,expectedVersion:proof.version,fingerprint:flat.result.fingerprint}).error.code,'CONFLICT')
+  assert.equal(e.store.row('woodland').version,proof.version)
+  const { asset, assetId } = call('reference.prepare_asset',{
+    ...options,expectedVersion:proof.version,fingerprint:proof.result.fingerprint,
+  }).result
+  assert.ok(asset.layers.length > 2)
+  assert.equal(asset.layers.length,proof.result.metrics.layerCount)
+  assert.equal(call('render.preview',{assetId}).result.data,proof.result.data)
+  assert.equal(call('export.asset',{assetId,format:'png'}).result.data,proof.result.data)
+  const read = () => e.store.load('woodland').p.assets[assetId]
+  const original=read()
+  const layer=original.layers.find(l=>l.name==='Source '+proof.result.metrics.layerColors[2])
+  const from=layer.name.slice(-7)
+  const palette=call('style.get').result.style.palette
+  const to=palette.find(ink=>!proof.result.metrics.layerColors.includes(ink))
+  assert.ok(to)
+  const before=decode(Buffer.from(proof.result.data,'base64'))
+  const mask=e.store.pixels(original,layer.pixels)
+  const layerData=original.layers.map(l=>e.store.pixels(original,l.pixels).data)
+  const visible=Array.from({length:before.w*before.h},(_,i)=>layerData.filter(data=>data[4*i+3]).length)
+  assert.ok(visible.every(v=>v<=1))
+  call('palette.map_layers',{assetId,layerIds:[layer.id],mapping:[{from,to}]})
+  const after=decode(Buffer.from(call('render.preview',{assetId}).result.data,'base64'))
+  const expected=Buffer.from(to.slice(1),'hex')
+  let edited=0
+  for(let i=0;i<before.data.length;i+=4) {
+    if (mask.data[i+3]) {
+      assert.deepEqual(after.data.subarray(i,i+3),expected)
+      assert.equal(after.data[i+3],before.data[i+3])
+      edited++
+    } else assert.deepEqual(after.data.subarray(i,i+4),before.data.subarray(i,i+4))
+  }
+  assert.ok(edited>0)
+  assert.deepEqual(decode(Buffer.from(call('export.asset',{assetId,format:'png'}).result.data,'base64')),after)
+  const native=call('project.export_file').result.data
+  const reopened=call('project.import_file',{data:native}).result.id
+  assert.equal(call('render.preview',{assetId,projectId:reopened}).result.data,call('render.preview',{assetId}).result.data)
+  call('history.undo')
+  assert.equal(call('render.preview',{assetId}).result.data,proof.result.data)
+})
+
+test('large palette split reports the layer limit without saving', t => {
+  const e=new Engine(':memory:')
+  t.after(()=>e.store.db.close())
+  const image=bitmap(16,16)
+  const palette=Array.from({length:25},(_,i)=>'#'+i.toString(16).padStart(2,'0')+'354c')
+  assert.ok(e.call('style.update',{patch:{palette}}).ok)
+  palette.forEach((ink,i)=>set(image,2+i%5,2+Math.floor(i/5),[i,53,76,255]))
+  const args={data:png(image).toString('base64'),width:16,height:16}
+  const head=e.store.row('woodland')
+  assert.equal(e.call('reference.prepare_preview',args).result.metrics.paletteUsed.length,25)
+  assert.match(e.call('reference.prepare_preview',{...args,layerMode:'by-color'}).error.message,/more than 24 colors/)
+  assert.deepEqual(e.store.row('woodland'),head)
+})

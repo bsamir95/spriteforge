@@ -585,7 +585,8 @@ function referenceImportDialog() {
     field('name', 'Asset name', 'Prepared reference', 'text', 'required maxlength="96"') +
     split(num('width', 'Width · px', 32, 8, 128), num('height', 'Height · px', 32, 8, 128)) +
     split(num('padding', 'Padding · px', 2, 0, 16), num('alphaThreshold', 'Alpha cutoff', 128, 1, 255)) +
-    opts('background', 'Background', [['transparent','Keep existing transparency'], ['flat-edge','Remove solid edge color']], 'transparent') +
+    split(opts('background', 'Background', [['transparent','Keep existing transparency'], ['flat-edge','Remove solid edge color']], 'transparent'),
+      opts('layerMode', 'Layer layout', [['single','One raster layer'], ['by-color','Separate by palette color']], 'single')) +
     '<div data-edge-tolerance hidden>' + num('edgeTolerance', 'Edge tolerance', 12, 0, 40) +
     info('Only the edge-connected color is removed. Check the preview if the subject shares that color.') + '</div>' +
     '<button type="button" class="outline" data-reference-preview>' + esc(t('Preview')) + '</button>' +
@@ -627,6 +628,7 @@ function referenceImportDialog() {
   })
   form.elements.reference.addEventListener('change', invalidate)
   form.elements.background.addEventListener('change', invalidate)
+  form.elements.layerMode.addEventListener('change', invalidate)
   button.onclick = async () => {
     if (!form.reportValidity() || s.projectId !== projectId) return
     invalidate()
@@ -634,6 +636,7 @@ function referenceImportDialog() {
     const args = Object.fromEntries(['width', 'height', 'padding', 'alphaThreshold']
       .map(key => [key, form.elements[key].valueAsNumber]))
     args.background = form.elements.background.value
+    args.layerMode = form.elements.layerMode.value
     if (args.background === 'flat-edge') args.edgeTolerance = form.elements.edgeTolerance.valueAsNumber
     running = true
     sync()
@@ -668,6 +671,12 @@ function referenceImportDialog() {
         ...result.metrics.output, colors: result.metrics.paletteUsed.length,
       })
       output.append(columns, metrics)
+      if (result.metrics.layerMode === 'by-color') {
+        const layers = document.createElement('p')
+        layers.textContent = t('{count} editable color layers', { count: result.metrics.layerCount }) + ': ' +
+          result.metrics.layerColors.join(' · ')
+        output.append(layers)
+      }
       if (result.metrics.backgroundRemovedPixels) {
         const removed = document.createElement('p')
         removed.textContent = t('Removed {count} background pixels · {color}', {
@@ -1737,6 +1746,8 @@ export async function panelAction(key, v, el) {
           : a?.layers.some(x=>x.vector?.paths?.length) ? [['adoptStyleFamily', 'shapes', 'Link styles from this drawing'], null] : []),
         ['newLayer', 'plus', 'New layer'],
         ['renameLayer', 'pencil', 'Rename layer'],
+        ...(l && !l.vector && !l.locked && !a.approved && !a.styleFamily && !a.grid && !a.tileset
+          ? [['mapSingleLayerColor', 'palette', 'Replace a color in this layer']] : []),
         ...(l && a.layers.length > 1 ? [['attachLayer', 'link', 'Attach layer']] : []),
         ...(l?.attachment ? [['detachLayer', 'unlink', 'Detach layer']] : []),
         ...(a && !a.styleFamily && a.frames.length===1 && a.width<=512 && a.height<=512
@@ -1754,6 +1765,19 @@ export async function panelAction(key, v, el) {
         null,
         ['quality', 'scan-line', 'Quality Lab'],
       ])
+    case 'mapSingleLayerColor': {
+      const layerId = l.id
+      const originalColor = /^Source (#[0-9a-f]{6})$/i.exec(l.name)?.[1] ?? s.fg
+      const inks = p.style.palette
+      return dialog('Replace a color in this layer', 'palette',
+        info('Only matching pixels on the selected layer change; all other layers stay the same.') +
+        split(field('from', 'Current color', originalColor, 'text', 'required pattern="#[0-9a-fA-F]{6}" maxlength="7"'),
+          opts('to', 'New color', inks, inks.find(ink => ink !== originalColor))),
+        'Apply', ({ from, to }) => {
+          if (from.toLowerCase() === to.toLowerCase()) throw Error(t('Choose a different replacement color.'))
+          return apply('palette.map_layers', { layerIds: [layerId], mapping: [{ from, to }] })
+        })
+    }
     case 'rotate':
       return dialog(
         'Rotate layer',

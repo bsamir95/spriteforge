@@ -1,5 +1,16 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Current color": ["Cari rəng", "Текущий цвет"],
+  "New color": ["Yeni rəng", "Новый цвет"],
+  "Layer layout": ["Qatların quruluşu", "Структура слоёв"],
+  "One raster layer": ["Bir rastr qatı", "Один растровый слой"],
+  "Separate by palette color": ["Palitra rənglərinə görə ayır", "Разделить по цветам палитры"],
+  "{count} editable color layers": ["{count} redaktə olunan rəng qatı", "{count} редактируемых цветовых слоёв"],
+  "This sprite uses more than 24 colors; use a single layer or a smaller project palette": ["Bu sprite-da 24-dən çox rəng var. Bir qat seç və ya palitranı kiçilt.", "В спрайте больше 24 цветов. Используйте один слой или меньшую палитру."],
+  "Replace a color in this layer": ["Bu qatda rəngi dəyiş", "Заменить цвет в этом слое"],
+  "Only matching pixels on the selected layer change; all other layers stay the same.": ["Yalnız seçilmiş qatdakı uyğun piksellər dəyişir. Digər qatlar olduğu kimi qalır.", "Меняются только пиксели выбранного слоя. Другие слои остаются без изменений."],
+  "Choose a different replacement color.": ["Əvəz etmək üçün fərqli rəng seç.", "Выберите другой цвет для замены."],
+
   "Start with a transparent PNG, or remove a single solid color connected to the image border. The tool does not redraw the subject.": ["Şəffaf PNG seç və ya şəklin kənarına bağlı tək rəngli fonu sil. Alət obyekti yenidən çəkmir.", "Выберите прозрачный PNG или удалите однородный цвет, связанный с краем. Инструмент не перерисовывает объект."],
   "Reference PNG file": ["Referans PNG faylı", "Файл PNG-референса"],
   "Keep existing transparency": ["Mövcud şəffaflığı saxla", "Сохранить текущую прозрачность"],

@@ -18,6 +18,8 @@ Bring the ZIP into another project with **Asset Library → Import → Import re
 
 For several assets, use the **Export reusable asset pack ZIP** button in the Asset Library to choose up to 12. In the destination, use **Import reusable asset pack ZIP**. The entire pack is validated before any asset is saved; one undo removes the whole import.
 
+Bring your own reference with **New asset → Prepare reference PNG**. Preview crop, palette fitting and optional solid-background removal. Save one raster layer or one editable layer per palette color. [Reference PNG guide](docs/REFERENCE-PNG-PILOT.md).
+
 [Single-item workflow and Godot proof](docs/PROCEDURAL-VERTICAL-SLICE.az.md) · [Generator source catalog and limits](docs/PROCEDURAL-CATALOG.md) · [72-item consistency check](docs/PROCEDURAL-ITEM-PACK.md) · [Shared Item Kit 3/4 camera](docs/ITEM-KIT-CAMERA.az.md)
 
 ## Character & Animation Studio

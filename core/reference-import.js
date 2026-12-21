@@ -8,6 +8,7 @@ const shape = {
   padding: int(0, 16).default(2), alphaThreshold: int(1, 255).default(128),
   background: z.enum(['transparent', 'flat-edge']).default('transparent'),
   edgeTolerance: int(0, 40).default(12),
+  layerMode: z.enum(['single', 'by-color']).default('single'),
 }
 const example = { width: 32, height: 32, padding: 2, alphaThreshold: 128 }
 const signature = Buffer.from('89504e470d0a1a0a', 'hex')
@@ -60,7 +61,7 @@ function removeFlatEdge(image, tolerance) {
   return { marked, removed: end, color: hex(rgb) }
 }
 
-function prepare(style, { data, width, height, padding, alphaThreshold, background, edgeTolerance }) {
+function prepare(style, { data, width, height, padding, alphaThreshold, background, edgeTolerance, layerMode }) {
   check(width > padding * 2 && height > padding * 2, 'Padding must leave room for the sprite')
   check(style.palette?.length, 'Add at least one color to the project palette')
   const bytes = Buffer.from(data, 'base64')
@@ -94,14 +95,33 @@ function prepare(style, { data, width, height, padding, alphaThreshold, backgrou
   const image = blit(bitmap(width, height), art, Math.floor((width - w) / 2), Math.floor((height - h) / 2))
   const extent = bounds(image)
   check(extent, 'The subject vanished at this size; try a larger canvas or a lower alpha threshold')
+  const inks = [...used].sort()
+  check(layerMode !== 'by-color' || inks.length <= 24,
+    'This sprite uses more than 24 colors; use a single layer or a smaller project palette')
   const pngBytes = png(image)
-  const fingerprint = createHash('sha256').update(pngBytes).digest('hex')
+  // Existing single-layer fingerprints stay valid. A reviewed single-layer
+  // image must not authorize saving an unreviewed layer split or vice versa.
+  const hash = createHash('sha256')
+  if (layerMode === 'by-color') hash.update('reference:by-color:v1\0')
+  const fingerprint = hash.update(pngBytes).digest('hex')
   return {
     image, pngBytes, fingerprint,
     metrics: { input: { width: original.w, height: original.h }, output: { width, height },
       bounds: extent, paletteUsed: [...used], thresholdedPixels, recoloredPixels: recolored,
-      backgroundRemovedPixels: edge?.removed ?? 0, backgroundColor: edge?.color ?? null },
+      backgroundRemovedPixels: edge?.removed ?? 0, backgroundColor: edge?.color ?? null,
+      layerMode, layerCount: layerMode === 'by-color' ? inks.length : 1,
+      layerColors: layerMode === 'by-color' ? inks : [] },
   }
+}
+
+function layeredParts(image, inks) {
+  const parts = new Map(inks.map(ink => [parseInt(ink.slice(1), 16), { name: 'Source ' + ink, image: bitmap(image.w, image.h) }]))
+  for (let i = 0; i < image.data.length; i += 4) {
+    if (!image.data[i + 3]) continue
+    const part = parts.get(image.data.readUIntBE(i, 3))
+    image.data.copy(part.image.data, i, i, i + 4)
+  }
+  return [...parts.values()]
 }
 
 register('reference.prepare_preview',
@@ -118,7 +138,8 @@ register('reference.prepare_asset',
     check(args.expectedVersion !== undefined, 'Preview the reference before saving')
     const { image, fingerprint, metrics } = prepare(p.style, args)
     check(args.fingerprint === fingerprint, 'Preview no longer matches the prepared sprite; preview again', 'CONFLICT')
-    const a = store.add(p, args.name, 'Imported', [{ name: 'Reference raster', image }], {
+    const parts = args.layerMode === 'by-color' ? layeredParts(image, metrics.layerColors) : [{ name: 'Reference raster', image }]
+    const a = store.add(p, args.name, 'Imported', parts, {
       source: 'Prepared reference PNG', description: args.background === 'flat-edge'
         ? 'Local solid-edge removal, alpha cleanup, fit and project-palette mapping'
         : 'Local alpha cleanup, fit and project-palette mapping',
