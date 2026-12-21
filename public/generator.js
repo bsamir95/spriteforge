@@ -325,7 +325,10 @@ export async function openGenerator(download, remix = false) {
         valid = true
         $('#createArt').disabled = $('#savePng').disabled = $('#saveZip').disabled = false
       } catch (e) {
-        if (current === revision && form.isConnected) error(e)
+        if (current === revision && form.isConnected) {
+          if (profileGeometry) $('#art').removeAttribute('src')
+          error(e)
+        }
       }
     }, 85)
   }
