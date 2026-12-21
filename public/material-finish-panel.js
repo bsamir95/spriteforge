@@ -34,7 +34,7 @@ export function openMaterialFinish({ asset, layer, api, change, sameProject, t=t
   const pick=select([['wood','Wood'],['glass','Glass'],['metal','Metal']])
   const light=select([['top-left','Top left'],['top-right','Top right']])
   const strength=el('input')
-  Object.assign(strength,{type:'number',min:10,max:100,step:5,value:65,required:true})
+  Object.assign(strength,{type:'number',min:10,max:100,step:1,value:65,required:true})
   const button=(title,callback)=>{
     const node=el('button',title)
     node.type='button'
