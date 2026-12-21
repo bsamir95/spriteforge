@@ -10,7 +10,7 @@ export function openSelectionColors({asset,layer,api,change,sameProject,t=transl
   const modal=el('dialog'),work=el('div'),grid=el('div'), status=el('p'),picture=el('div'),actions=el('div')
   modal.setAttribute('aria-label',t('Keep selected colors'))
   modal.style.cssText='width:min(580px,92vw);max-height:86vh;overflow:auto;padding:16px;box-sizing:border-box'
-  grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,112px),1fr));gap:5px'
+  grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,112px),1fr));gap:5px;max-height:207px;overflow:auto;padding:2px'
   grid.setAttribute('role','group');grid.setAttribute('aria-label',t('Colors inside the selection'))
   actions.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin:10px 0'
   status.setAttribute('role','status')
@@ -39,7 +39,7 @@ export function openSelectionColors({asset,layer,api,change,sameProject,t=transl
     if(reviewVersion!==version)throw Error('The canvas changed. Reopen this panel to refresh the colors.')
     const mask=el('img')
     mask.alt=t('Filtered selection mask')
-    mask.style.cssText='display:block;width:min(100%,240px);image-rendering:pixelated;background:#42484c'
+    mask.style.cssText='display:block;width:min(100%,176px);image-rendering:pixelated;background:#42484c'
     mask.src='data:image/png;base64,'+result.data
     picture.replaceChildren(mask)
     status.textContent=t('{matched} pixels kept in the selection; {removed} excluded.',result)
