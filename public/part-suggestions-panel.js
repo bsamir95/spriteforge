@@ -1,5 +1,6 @@
 import {t as translate} from './i18n.js'
 import {describeMaterial} from './material-regions-panel.js'
+import {createPreviewCorrections} from './part-preview-corrections.js'
 import {supportsDetailContrast} from './detail-contrast-panel.js'
 
 export const supportsPartSuggestions=(asset,layer)=>supportsDetailContrast(asset,layer)&&!asset.approved
@@ -13,6 +14,8 @@ const reasons={
   'excluded-reachable':'The part is still connected to the excluded pixel. Extend the boundary or use the lasso.',
   'invalid-boundary':'The boundary is not usable. Keep it away from both marked pixels, then try again.',
   'invalid-exclude':'Mark a different visible pixel on the neighboring part.',
+  'empty-refinement':'The draft removes every selected pixel. Undo the last draft or add pixels before confirming.',
+  'invalid-correction':'This correction could not be applied. Undo the latest draft and trace a simpler area.',
   'outside-selection':'Pick a pixel inside your current canvas selection.',
 }
 
@@ -150,9 +153,12 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
     exclude=undefined;boundary=[];clear();drawGuidance()
   })
   guideInputs.append(place,undoPoint,clearGuide)
+  function forgetReview(){
+    reviewed=null;apply.disabled=true;refineButton.disabled=true;status.textContent=''
+  }
   function clear(){
-    reviewed=null;apply.disabled=true;refineButton.disabled=true;overlay.figure.hidden=true
-    overlay.img.removeAttribute('src');status.textContent=''
+    forgetReview()
+    overlay.figure.hidden=true;overlay.img.removeAttribute('src');corrections.clear()
   }
   async function run(fn){
     if(busy||!modal.open||!sameTarget())return
@@ -162,7 +168,7 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
     finally{busy=false;work.inert=false;modal.removeAttribute('aria-busy')}
   }
   const scan=button('Preview suggested part',()=>run(async()=>{
-    clear()
+    forgetReview()
     const wanted=currentCoords()
     if(!wanted){status.textContent=t(tips.target);return}
     if(eq(wanted,exclude)||boundary.some(p=>eq(p,wanted)||eq(p,exclude))){
@@ -171,11 +177,21 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
     if(boundary.length===1||boundary.length&&!exclude){
       status.textContent=t('Mark the unwanted neighbor and add at least two boundary points to preview a line.');return
     }
+    const operations=corrections.operations
     const args={assetId:asset.id,layerId:layer.id,x:wanted[0],y:wanted[1],useExamples:examples.checked,
-      withinSelection:bound.checked,...(exclude?{exclude}:{}),...(boundary.length?{boundary:[...boundary]}:{})}
+      withinSelection:bound.checked,...(exclude?{exclude}:{}),...(boundary.length?{boundary:[...boundary]}:{}),
+      ...(operations.length?{corrections:operations}:{})}
     const {result,version}=await api('reference_part.preview',args)
     if(!modal.open||!sameTarget())return
     if(result.status!=='candidate'||!result.candidate){
+      if(operations.length&&result.data){
+        overlay.img.src='data:image/png;base64,'+result.data
+        await overlay.img.decode()
+        if(!modal.open||!sameTarget())return
+        overlay.figure.hidden=false
+      }else{
+        corrections.enable(false);overlay.figure.hidden=true
+      }
       status.textContent=t(reasons[result.reason]??'No reliable part found. Try the lasso or choose another layer.')
       return
     }
@@ -183,13 +199,16 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
     await overlay.img.decode()
     if(!modal.open||!sameTarget())return
     overlay.figure.hidden=false
+    corrections.enable()
     reviewed={...args,expectedVersion:version,fingerprint:result.fingerprint}
     status.textContent=t('{count} pixels suggested. Inspect the highlighted boundary before confirming.',{count:result.candidate.pixels})
     status.append(' '+describeMaterial(result.candidate,t))
+    if(result.refinement)status.append(' '+t('Draft: {addedPixels} added · {removedPixels} removed · {blockedPixels} blocked.',result.refinement))
     apply.disabled=false;refineButton.disabled=false
   }))
   const confirm=correct=>run(async()=>{
     if(!reviewed)return
+    if(corrections.started){status.textContent=t('Finish or clear the unfinished correction before confirming.');return}
     try{
       await change('reference_part.select',reviewed)
       modal.close()
@@ -220,8 +239,10 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
     input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();place.click()}})
   }
   for(const input of [examples,bound])input.addEventListener('input',clear)
+  const corrections=createPreviewCorrections({asset,image:overlay.img,t,preview:()=>scan.click(),
+    status:message=>status.textContent=message,allowInput:()=>!busy&&modal.open&&sameTarget()})
   actions.append(scan,apply,refineButton)
-  work.append(pictures,guideLabel,guidance,coordinates,guideInputs,summary,exampleLabel,boundLabel,actions)
+  work.append(pictures,corrections.controls,guideLabel,guidance,coordinates,guideInputs,summary,exampleLabel,boundLabel,actions)
   clear();drawGuidance()
   modal.append(el('h2',title),el('p',layer.name),
     el('p','Pick a pixel on the part, or enter its coordinates. Suggestions follow visible pixel boundaries, not object names.'),

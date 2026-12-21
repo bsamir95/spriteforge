@@ -44,6 +44,7 @@ const files = {
   '/reference-component-panel.js': ['public/reference-component-panel.js', 'text/javascript'],
   '/component-reshape-panel.js': ['public/component-reshape-panel.js', 'text/javascript'],
   '/detail-contrast-panel.js': ['public/detail-contrast-panel.js', 'text/javascript'],
+  '/part-preview-corrections.js': ['public/part-preview-corrections.js', 'text/javascript'],
   '/part-suggestions-panel.js': ['public/part-suggestions-panel.js', 'text/javascript'],
   '/reference-studio-panel.js': ['public/reference-studio-panel.js', 'text/javascript'],
   '/material-ramp-panel.js': ['public/material-ramp-panel.js', 'text/javascript'],
