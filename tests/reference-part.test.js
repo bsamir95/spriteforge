@@ -118,6 +118,7 @@ test('compact/lean MCP carries native overlay and mask independently, and one re
   t.after(()=>rmSync(temp,{recursive:true,force:true}))
   const {call,args}=fixture(t,{database})
   const touching=touchingFixture(t,{database})
+  const refined=refinementFixture(t,{database})
   const client=new Client({name:'anchor-proposal-test',version:'1'})
   try{
     await client.connect(new StdioClientTransport({command:process.execPath,args:['mcp.js','--compact','--lean'],
@@ -145,6 +146,18 @@ test('compact/lean MCP carries native overlay and mask independently, and one re
     const saved=await invoke(selectTool,{...guide,fingerprint:known.result.fingerprint},known.version)
     assert.equal(saved.isError??false,false,JSON.stringify(saved.structuredContent?.error))
     assert.equal(selectionBytes(call,touching.assetId),known.result.mask)
+    const refinementArgs={...refined.args,corrections:[poly('add',7,5,2,2),poly('subtract',6,8,1,1)]}
+    const expectedRefinement=call(reviewTool,refinementArgs)
+    const refinedPreview=await invoke(reviewTool,refinementArgs)
+    assert.equal(refinedPreview.isError??false,false,JSON.stringify(refinedPreview.structuredContent?.error))
+    assert.deepEqual(refinedPreview.structuredContent.result.refinement,expectedRefinement.result.refinement)
+    assert.deepEqual(refinedPreview.content.filter(x=>x.type==='image').map(x=>x.data),
+      [expectedRefinement.result.data,expectedRefinement.result.mask])
+    const appliedRefinement=await invoke(selectTool,{...refinementArgs,fingerprint:expectedRefinement.result.fingerprint},
+      expectedRefinement.version)
+    assert.equal(appliedRefinement.isError??false,false,JSON.stringify(appliedRefinement.structuredContent?.error))
+    assert.equal(selectionBytes(call,refined.assetId),expectedRefinement.result.mask)
+
   }finally{await client.close()}
 })
 
@@ -251,4 +264,96 @@ test('invalid and ineffective cuts fail closed; a valid cut cannot include a nam
   call('protected_regions.save',{assetId,name:'Right original ink'})
   assert.equal(call(reviewTool,right).result.reason,'protected-boundary')
   assert.equal(call(reviewTool,{...args,exclude:[20,8]}).result.reason,'protected-boundary')
+})
+
+const poly=(mode,x,y,width,height)=>({mode,points:[[x,y],[x+width,y],[x+width,y+height],[x,y+height]]})
+function refinementFixture(t,{bypass=false,database=':memory:'}={}){
+  const {e,call}=fixture(t,{database})
+  const art=bitmap(24,24)
+  rect(art,4,4,12,10,ink[1])
+  rect(art,17,4,6,6,cool)
+  rect(art,7,5,2,2,cool)
+  if(bypass)rect(art,6,3,9,1,cool)
+  const {assetId,asset}=call('image.import',{name:'Preview refinement fixture',png:png(art).toString('base64')}).result
+  const layerId=asset.layers[0].id
+  call('layer.update',{assetId,layerId,patch:{name:'Metal'}})
+  return {e,call,assetId,art,args:{assetId,layerId,x:6,y:8,exclude:[14,8],boundary:bypass?[[10,4],[10,15]]:[[10,2],[10,15]]}}
+}
+test('ordered polygons refine a candidate locally; one confirm and one Undo preserve source/protection and avoid preview writes',t=>{
+  const {e,call,args,assetId}=refinementFixture(t)
+  for(const name of ['Blank 1','Blank 2','Blank 3'])call('layer.create',{assetId,name})
+  call('selection.create_mask',{assetId,mode:'rectangle',x:7,y:5,width:1,height:1})
+  call('protected_regions.save',{assetId,name:'Preserve small patch'})
+  call('selection.create_mask',{assetId,mode:'rectangle',x:1,y:1,width:1,height:1})
+  const previous=selectionBytes(call,assetId), source=call('render.preview',{assetId}).result.data
+  const original=call(reviewTool,args)
+  assert.equal(original.result.candidate.material,'metal')
+  const before=e.store.row('woodland'), cache=e.store.renderCacheStats()
+  const numBlobs=()=>e.store.db.prepare('SELECT count(*) AS n FROM blobs').get().n
+  const numAudit=()=>e.store.db.prepare('SELECT count(*) AS n FROM audit').get().n
+  const blobs=numBlobs(), audit=numAudit()
+  const opts={...args,corrections:[poly('add',7,5,2,2),poly('add',10,7,3,2),poly('subtract',6,8,1,1)]}
+  const preview=call(reviewTool,opts)
+  assert.equal(preview.result.status,'candidate')
+  assert.deepEqual(preview.result.refinement,{operations:3,addedPixels:3,removedPixels:1,blockedPixels:7})
+  assert.equal(preview.result.candidate.material,'unknown')
+  const mask=asImage(preview.result.mask)
+  for(let y=0;y<24;y++)for(let x=0;x<24;x++){
+    const inside=x>=4&&x<10&&y>=4&&y<14&&!(x===7&&y===5)&&!(x===6&&y===8)
+    assert.deepEqual(get(mask,x,y),inside?[255,255,255,255]:[0,0,0,0])
+  }
+  assert.equal(preview.version,before.version)
+  assert.equal(e.store.row('woodland').head,before.head)
+  assert.equal(numBlobs(),blobs)
+  assert.equal(numAudit(),audit)
+  assert.equal(e.store.renderCacheStats().entries,cache.entries)
+  assert.equal(e.store.renderCacheStats().bytes,cache.bytes)
+  assert.equal(selectionBytes(call,assetId),previous)
+  assert.deepEqual(call(reviewTool,opts).result,preview.result)
+  const pin={expectedVersion:preview.version,fingerprint:preview.result.fingerprint}
+  assert.equal(e.call(selectTool,{...opts,corrections:opts.corrections.slice().reverse(),...pin}).error.code,'CONFLICT')
+  assert.equal(e.call(selectTool,{...args,...pin}).error.code,'CONFLICT')
+  const approved=call(selectTool,{...opts,...pin})
+  assert.equal(approved.version,before.version+1)
+  assert.deepEqual(approved.result.refinement,preview.result.refinement)
+  assert.equal(selectionBytes(call,assetId),preview.result.mask)
+  assert.equal(call('render.preview',{assetId}).result.data,source)
+  assert.equal(call('protected_regions.list',{assetId}).result.regions.length,1)
+  call('history.undo')
+  assert.equal(selectionBytes(call,assetId),previous)
+  assert.equal(call('render.preview',{assetId}).result.data,source)
+})
+test('empty and invalid polygon corrections refuse commit; later Add can restore a deliberate earlier Subtract',t=>{
+  const {e,call,args,assetId}=refinementFixture(t)
+  const base=call(reviewTool,args), region=poly('subtract',0,0,24,24)
+  const empty=call(reviewTool,{...args,corrections:[region]})
+  assert.equal(empty.result.reason,'empty-refinement')
+  assert.deepEqual(empty.result.refinement,{operations:1,addedPixels:0,removedPixels:base.result.candidate.pixels,blockedPixels:0})
+  assert.match(e.call(selectTool,{...args,corrections:[region],expectedVersion:empty.version,
+    fingerprint:empty.result.fingerprint}).error.message,/no safe part/i)
+  assert.equal(call('asset.inspect',{assetId}).result.asset.hasSelection,false)
+  const dot=poly('add',6,8,1,1)
+  const first=call(reviewTool,{...args,corrections:[region,dot]})
+  const last=call(reviewTool,{...args,corrections:[dot,region]})
+  assert.equal(first.result.candidate.pixels,1)
+  assert.equal(last.result.reason,'empty-refinement')
+  assert.equal(call(reviewTool,{...args,corrections:[poly('subtract',-1,0,5,5)]}).result.reason,'invalid-correction')
+  assert.equal(call(reviewTool,{...args,corrections:[{mode:'add',points:[[2,2],[2,3],[2,4]]}]}).result.reason,'invalid-correction')
+  assert.equal(e.call(reviewTool,{...args,corrections:Array(9).fill(dot)}).ok,false)
+  assert.equal(call('workspace.inspect').version,base.version)
+})
+test('different-color bypass does not make the negative side eligible; Add cannot escape a chosen lasso limit',t=>{
+  const one=refinementFixture(t,{bypass:true})
+  const mixed=one.call(reviewTool,{...one.args,corrections:[poly('add',7,5,2,2),poly('add',13,5,2,2)]})
+  assert.equal(mixed.result.status,'candidate')
+  assert.equal(mixed.result.refinement.addedPixels,0)
+  assert.equal(mixed.result.refinement.blockedPixels,8)
+  assert.equal(mixed.result.mask,one.call(reviewTool,one.args).result.mask)
+  const two=refinementFixture(t)
+  const {boundary,exclude,...args}=two.args
+  two.call('selection.create_mask',{assetId:two.assetId,mode:'rectangle',x:4,y:4,width:4,height:10})
+  const bounded=two.call(reviewTool,{...args,withinSelection:true,corrections:[poly('add',7,5,2,2)]})
+  assert.equal(bounded.result.status,'candidate')
+  assert.deepEqual(bounded.result.refinement,{operations:1,addedPixels:2,removedPixels:0,blockedPixels:2})
+  assert.deepEqual(get(asImage(bounded.result.mask),8,5),[0,0,0,0])
 })

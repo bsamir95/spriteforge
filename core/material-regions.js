@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { asset, coord, id, point, register, rgb, update, z } from './registry.js'
-import { bitmap, blit, check, decode, hex, line, png, resize, set } from './raster.js'
+import { bitmap, blit, bounds as pixelBounds, check, decode, hex, inPolygon, line, png, resize, set } from './raster.js'
 import { editable } from './store.js'
 import { nativeLayerMaterial } from './native-material.js'
 import { protectedRasterMask } from './protected-regions.js'
@@ -33,7 +33,7 @@ function family([r,g,b]) {
 function rasterKeys({ p,store },o) {
   const {a,layer}=materialRasterTarget(p,o)
   if(o.strictAnchor)check(layer.opacity===1&&layer.blend==='normal','Choose a normal-blend layer at 100% opacity for an anchored part')
-  const raster=store.pixels(a,layer.pixels), composite=store.render(a)
+  const raster=store.pixels(a,layer.pixels), composite=store.render(a,0,undefined,o.strictAnchor?new Map():undefined)
   const {w,h,data}=raster
   const producerKind=nativeLayerMaterial(a,layer)
   const material=producerKind ? (['unassigned','mixed'].includes(producerKind)?'unknown':producerKind) :
@@ -179,7 +179,8 @@ function narrowJoin(queue, membership, w, h) {
 }
 
 const anchor={...asset,layerId:id,x:coord,y:coord,useExamples:z.boolean().default(false),
-  withinSelection:z.boolean().default(false),exclude:point.optional(),boundary:z.array(point).min(2).max(32).optional()}
+  withinSelection:z.boolean().default(false),exclude:point.optional(),boundary:z.array(point).min(2).max(32).optional(),
+  corrections:z.array(z.strictObject({mode:z.enum(['add','subtract']),points:z.array(point).min(3).max(64)})).max(8).optional()}
 const anchorExample={assetId:'drawing',layerId:'ink',x:13,y:7}
 function guidedRegion(keys,w,h,start,negative,boundary) {
   const seen=new Uint8Array(keys.length)
@@ -205,7 +206,59 @@ function guidedRegion(keys,w,h,start,negative,boundary) {
   const masked=Int8Array.from(keys,(value,i)=>marks[i]?-1:value)
   const afterSeen=new Uint8Array(keys.length), after=growRegion(masked,afterSeen,w,h,start)
   if(afterSeen[negative])return {reason:'excluded-reachable'}
-  return {...after,seen:afterSeen}
+  return {...after,seen:afterSeen,barrier:marks}
+}
+
+function refinementScope(keys,w,h,start,negative,barrier,protection,without) {
+  // Check the guide against all eligible colors, not only the initial seed's
+  // family: a different-color bypass must not allow Add onto the rejected side.
+  const open=Int8Array.from(keys,(key,i)=>key>=0&&!barrier?.[i]?0:-1)
+  if(negative!==undefined&&open[negative]>=0){
+    const reached=new Uint8Array(keys.length)
+    growRegion(open,reached,w,h,start)
+    if(reached[negative])return new Uint8Array(keys.length)
+  }
+  for(let i=0;i<open.length;i++){
+    if(i===negative||protection?.data[i*4+3]||without.data[i*4+3])open[i]=-1
+  }
+  const allowed=new Uint8Array(keys.length)
+  if(open[start]>=0)growRegion(open,allowed,w,h,start)
+  return allowed
+}
+
+function refinePart(initial,operations,scope) {
+  const {w,h}=initial
+  const mask={w,h,data:Buffer.from(initial.data)},blocked=new Set()
+  for(const {mode,points} of operations){
+    if(new Set(points.map(v=>v.join(','))).size<3||points.some(([x,y])=>x<0||y<0||x>w||y>h))
+      return {reason:'invalid-correction'}
+    const x0=Math.min(...points.map(p=>p[0])),x1=Math.max(...points.map(p=>p[0]))
+    const y0=Math.min(...points.map(p=>p[1])),y1=Math.max(...points.map(p=>p[1]))
+    let covered=0
+    for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){
+      if(!inPolygon(points,x+.5,y+.5))continue
+      covered++
+      const i=y*w+x, at=i*4
+      if(mode==='subtract')mask.data.writeUInt32BE(0,at)
+      else if(!mask.data[at+3]){
+        if(scope[i])mask.data.writeUInt32BE(0xffffffff,at)
+        else blocked.add(i)
+      }
+    }
+    if(!covered)return {reason:'invalid-correction'}
+  }
+  let addedPixels=0,removedPixels=0
+  const queue=[]
+  for(let i=0;i<w*h;i++){
+    const at=i*4
+    if(mask.data[at+3]){
+      queue.push(i)
+      if(!initial.data[at+3])addedPixels++
+    }else if(initial.data[at+3])removedPixels++
+  }
+  const refinement={operations:operations.length,addedPixels,removedPixels,blockedPixels:blocked.size}
+  if(!queue.length)return {reason:'empty-refinement',refinement}
+  return {mask,queue,refinement,bounds:pixelBounds(mask)}
 }
 
 function anchoredPart(c,o){
@@ -220,7 +273,7 @@ function anchoredPart(c,o){
   if(limit)for(let i=0;i<keys.length;i++)if(limit.data[i*4+3]<128){
     keys[i]=-1;unsafe[i]=-1
   }
-  let candidate,mask,region,reason
+  let candidate,mask,region,reason,refinement
   if(o.x<0||o.x>=w||o.y<0||o.y>=h)reason='outside-canvas'
   else{
     const start=o.y*w+o.x,key=keys[start]
@@ -229,7 +282,7 @@ function anchoredPart(c,o){
     else if(o.withinSelection&&(!limit||limit.data[start*4+3]<128))reason='outside-selection'
     else if(key<0)reason=unsafe[start]>=0?'ambiguous-neighbor':'background'
     else{
-      const {queue,bounds,seen,reason:guideReason}=guidedRegion(keys,w,h,start,negative,o.boundary)
+      const {queue,bounds,seen,barrier,reason:guideReason}=guidedRegion(keys,w,h,start,negative,o.boundary)
       if(guideReason)reason=guideReason
       else if(protection&&queue.some(i=>protection.data[i*4+3]))reason='protected-boundary'
       else if(queue.length<3)reason='too-small'
@@ -246,26 +299,46 @@ function anchoredPart(c,o){
         const found=examples.length ? matchMaterial(materialFeatures(raster,queue,bounds),examples,surroundingColors(raster,queue)):null
         candidate={id:'anchor-'+start,pixels:queue.length,bounds,material,evidence,
           colorFamily:colorFamily(key),sampleColor:hex(data.subarray(start*4,start*4+3)),...found}
-        region={...candidate,queue}
+        if(o.corrections?.length){
+          const scope=o.corrections.some(op=>op.mode==='add')
+            ?refinementScope(keys,w,h,start,negative,barrier,protection,without):null
+          const revised=refinePart(mask,o.corrections,scope)
+          refinement=revised.refinement
+          if(revised.reason){
+            reason=revised.reason
+            candidate=undefined
+            mask=undefined
+          }else{
+            mask=revised.mask
+            candidate={...candidate,pixels:revised.queue.length,bounds:revised.bounds}
+            if(refinement.addedPixels){
+              candidate.material='unknown'
+              candidate.evidence='none'
+              delete candidate.samples
+            }
+            region={...candidate,queue:revised.queue}
+          }
+        }else region={...candidate,queue}
       }
     }
   }
   const fingerprint=createHash('sha256')
     .update(JSON.stringify([a.id,layer.id,a.selection,o.x,o.y,o.useExamples,reason,candidate,
       ...(o.withinSelection?['within-selection']:[]),
-      ...(o.exclude||o.boundary?[{exclude:o.exclude,boundary:o.boundary}]:[])]))
+      ...(o.exclude||o.boundary?[{exclude:o.exclude,boundary:o.boundary}]:[]),
+      ...(o.corrections?.length?[{corrections:o.corrections,refinement}]:[])]))
     .update(raster.data).update(composite.data).update(without.data)
     .update(protection?.data??Buffer.alloc(0)).update(mask?.data??Buffer.alloc(0)).digest('hex')
-  return {a,composite,candidate,region,mask,fingerprint,reason}
+  return {a,composite,candidate,region,mask,fingerprint,reason,refinement}
 }
 
 register('reference_part.preview',
-  'Preview one user-anchored, four-connected color family on a static raster layer. Set withinSelection to use the current canvas mask. Optional exclude [x,y] vetoes a connected neighbor; with exclude, boundary is a nonpainting 2–32-point separator. Abstains on blank, protected, broad or ambiguous boundaries. Material is unknown without evidence. No writes or external calls.',
+  'Preview one user-anchored, four-connected color family on a static raster layer. Set withinSelection to use the current canvas mask. Optional exclude [x,y] vetoes a connected neighbor; with exclude, boundary is a nonpainting 2–32-point separator. Abstains on blank, protected, broad or ambiguous boundaries. Optional corrections apply ordered add/subtract polygons in preview only. Material is unknown without evidence. No writes or external calls.',
   anchor,anchorExample,(c,o)=>{
-    const {composite,candidate,region,mask,fingerprint,reason}=anchoredPart(c,o)
+    const {composite,candidate,region,mask,fingerprint,reason,refinement}=anchoredPart(c,o)
     const data=candidate?renderOverlay(composite,[region],region.id):png(composite).toString('base64')
     return {mimeType:'image/png',data,status:candidate?'candidate':'abstain',fingerprint,
-      ...(candidate?{candidate,mask:png(mask).toString('base64')}:{reason})}
+      ...(candidate?{candidate,mask:png(mask).toString('base64')}:{reason}),...(refinement?{refinement}:{})}
   },'read')
 
 register('reference_part.select',
@@ -273,12 +346,12 @@ register('reference_part.select',
   {...anchor,fingerprint:z.string().regex(/^[a-f0-9]{64}$/),reviewedMaterial:z.enum(supportedVisionMaterials).optional()},
   {...anchorExample,reviewedMaterial:'unknown'},(c,o)=>{
     check(o.expectedVersion!==undefined,'Preview the proposed part before selecting it')
-    const {a,mask,candidate,fingerprint}=anchoredPart(c,o)
+    const {a,mask,candidate,fingerprint,refinement}=anchoredPart(c,o)
     check(o.fingerprint===fingerprint,'The anchored part changed; preview again','CONFLICT')
     check(candidate,'No safe part candidate at this anchor')
     editable(a)
     a.selection=c.store.put(mask)
-    return {...update(a,[]),layerId:o.layerId,candidate,
+    return {...update(a,[]),layerId:o.layerId,candidate,...(refinement?{refinement}:{}),
       ...(o.reviewedMaterial?{reviewedMaterial:o.reviewedMaterial}:{})}
   })
 
