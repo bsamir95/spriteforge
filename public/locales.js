@@ -1,5 +1,11 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Compare frame pixels": ["Kadr piksellərini müqayisə et", "Сравнить пиксели кадра"],
+  "Both sides use the current pose. Only the selected layer’s painted pixels differ.": ["Hər iki tərəfdə cari poza göstərilir. Yalnız seçilmiş qatın əl ilə çəkilmiş pikselləri fərqlənir.", "Обе стороны показывают текущую позу. Различаются только нарисованные пиксели выбранного слоя."],
+  "Painted frame": ["Əl ilə düzəldilmiş kadr", "Отредактированный кадр"],
+  "Base pixels": ["Baza pikselləri", "Исходные пиксели"],
+  "Loading preview…": ["Önizləmə yüklənir…", "Загрузка предпросмотра…"],
+  "Painted frame on the left, base pixels on the right": ["Solda əl ilə düzəldilmiş kadr, sağda baza pikselləri", "Слева отредактированный кадр, справа исходные пиксели"],
   "9-Slice": ["9 hissəli ölçüləndirmə", "Масштабирование 9-slice"],
   "9-Slice panel": ["9 hissəli ölçüləndirmə paneli", "Панель 9-slice"],
   "Set the fixed edges. The center stretches while the corners keep their size.": ["Sabit kənarları seçin. Mərkəz uzanır, künclər isə ölçüsünü saxlayır.", "Задайте фиксированные края. Центр растягивается, а углы сохраняют размер."],

@@ -48,7 +48,7 @@ These are actual Spriteforge animation frames. GIFs loop for inspection; one-sho
 | --- | --- |
 | Poses and foot contact | **Timeline tools**: edit bone poses and IK targets, save and reuse poses, constrain rotations, or lock a planted foot at the intended game speed. |
 | Timing and transitions | Edit selected frames together, change preview speed without retiming the export, or preview a transition. **Bone curve editor** previews one FK channel over elapsed time and bakes in-between values; it does not edit the IK solution. |
-| Artwork and equipment | Paint on key poses, link cel pixels while keeping motion keys independent, or restore only the original pixels. Swap compatible hair, clothing or props, or recolor just the hair. |
+| Artwork and equipment | Paint on a frame in Animation mode, then use **Timeline tools → Compare frame pixels** to see that cel against the base art in the same pose. A bone-curve re-bake keeps the cel. **Restore base pixels** removes the cel without removing the pose. Swap compatible hair, clothing or props, or recolor just the hair. |
 | Soft joins | **Layer mesh** bends one bound raster layer between two bones using nine weights. Compare it with the rigid result before saving. See [mesh setup and limits](docs/LAYER-MESH.md). |
 | Game timing and checks | Use **Hitboxes and sockets** and frame events for game hooks. **Animation quality audit** checks technical issues, including a planted-foot test at the speed you specify. Its optional pixel-shift suggestions are for visual review, not an art score. |
 
@@ -59,7 +59,7 @@ These are actual Spriteforge animation frames. GIFs loop for inspection; one-sho
 - **MCP** works on the same projects as the editor. Start with `character.preview_direction_set`, create with `character.create_direction_set` using the returned version, and deliver with `character.export_direction_set`. Use `system.search` / `system.invoke` in compact mode. Preview before making changes.
 - **Project → Backup & recovery** saves a full workspace backup; recover a project as a separate copy without overwriting work. See [backup and recovery](docs/WORKSPACE-RECOVERY.md).
 
-[Detailed recipes for rigs, tool actions and layered exports](docs/CHARACTER-ANIMATION-RECIPES.md) · [Game metadata](docs/GAME-METADATA.az.md) · [Visual acceptance checklist](docs/CHARACTER-CREATOR-STANDARD.az.md)
+[Hybrid farmer pilot](docs/HYBRID-ANIMATION-PILOT.md) · [Detailed recipes for rigs, tool actions and layered exports](docs/CHARACTER-ANIMATION-RECIPES.md) · [Game metadata](docs/GAME-METADATA.az.md) · [Visual acceptance checklist](docs/CHARACTER-CREATOR-STANDARD.az.md)
 
 ## Tileset Creator & Scene Editor
 

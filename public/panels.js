@@ -491,6 +491,28 @@ async function loadCurrent() {
   await load()
 }
 
+async function compareCelDialog(a, l, index) {
+  dialog('Compare frame pixels', 'columns-2',
+    info('Both sides use the current pose. Only the selected layer’s painted pixels differ.') +
+    '<div class="split"><strong>' + esc(t('Painted frame')) + '</strong><strong>' +
+    esc(t('Base pixels')) + '</strong></div>' +
+    '<div data-cel-comparison role="status">' + esc(t('Loading preview…')) + '</div>', null)
+  const panel = $('dialog form')
+  const result = panel.querySelector('[data-cel-comparison]')
+  try {
+    const { result: comparison } = await api('timeline.preview_cel', { assetId: a.id, layerId: l.id, index })
+    if (!panel.isConnected || !$('dialog').open) return
+    const img = document.createElement('img')
+    img.className = 'preview'
+    img.alt = t('Painted frame on the left, base pixels on the right')
+    img.style.cssText = 'width:100%;height:auto;image-rendering:pixelated'
+    img.src = 'data:image/png;base64,' + comparison.data
+    result.replaceChildren(img)
+  } catch (error) {
+    if (panel.isConnected && $('dialog').open) result.textContent = errorText(error)
+  }
+}
+
 function boneCurveDialog(a, apply) {
   const chosen = [...s.frameSelection].sort((x, y) => x - y)
   const version = s.version
@@ -1838,6 +1860,7 @@ export async function panelAction(key, v, el) {
         ['insertFrame', 'plus', 'Insert base frame'],
         ['copyCel', 'copy', 'Copy previous cel'],
         ['clearCel', 'eraser', 'Blank cel'],
+        ...(l && a.frames[s.frame].overrides[l.id]?.cel ? [['compareCel', 'columns-2', 'Compare frame pixels']] : []),
         ['resetCel', 'refresh-ccw', 'Restore base pixels'],
         ['resetAllCel', 'rotate-ccw', 'Restore base pixels and keys'],
         ...(s.frame ? [['linkCel', 'link', 'Link cel pixels to a frame']] : []),
@@ -2326,6 +2349,8 @@ export async function panelAction(key, v, el) {
         num('from', 'Source frame', s.frame, 1, a.frames.length) +
         info('Linked frames share pixels but keep their own motion keys.'), 'Link pixels',
         ({ from }) => apply('timeline.cel', { layerId: s.layer, index: s.frame, op: 'link', from: from - 1 }))
+    case 'compareCel':
+      return compareCelDialog(a, l, s.frame)
     case 'copyCel':
     case 'clearCel':
     case 'resetAllCel':
