@@ -78,7 +78,13 @@ try{
       assert.ok(alphaDifferences>0)
       await page.waitForFunction(()=>document.querySelector('#artInfo')?.textContent.includes('Front view · 2× pixel scale'))
       assert.ok(await panel.evaluate(n=>n.scrollWidth<=n.clientWidth+1))
-      if(dir)await panel.screenshot({path:dir+'/profile-camera-'+width+'.png'})
+      if(dir){
+        await panel.screenshot({path:dir+'/profile-camera-'+width+'.png'})
+        if(width<600){
+          await panel.locator('.forgeMain').evaluate(n=>{n.scrollTop=0})
+          await panel.screenshot({path:dir+'/profile-camera-'+width+'-preview.png'})
+        }
+      }
       await b(panel,'Code').click()
       const code=await panel.locator('#recipeBox pre').textContent()
       assert.match(code,/"camera"/);assert.doesNotMatch(code,/"geometrySource"/)
