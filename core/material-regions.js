@@ -180,7 +180,7 @@ function narrowJoin(queue, membership, w, h) {
 
 const anchor={...asset,layerId:id,x:coord,y:coord,useExamples:z.boolean().default(false),
   withinSelection:z.boolean().default(false),exclude:point.optional(),boundary:z.array(point).min(2).max(32).optional(),
-  additionalAnchors:z.array(point).max(5).optional(),brushCorrections:z.array(z.strictObject({mode:z.enum(['add','subtract']),points:z.array(point).min(1).max(64)})).max(8).optional(),corrections:z.array(z.strictObject({mode:z.enum(['add','subtract']),points:z.array(point).min(3).max(64)})).max(8).optional()}
+  additionalAnchors:z.array(point).max(5).optional(),addColors:z.array(rgb).max(8).optional(),brushCorrections:z.array(z.strictObject({mode:z.enum(['add','subtract']),points:z.array(point).min(1).max(64)})).max(8).optional(),corrections:z.array(z.strictObject({mode:z.enum(['add','subtract']),points:z.array(point).min(3).max(64)})).max(8).optional()}
 const anchorExample={assetId:'drawing',layerId:'ink',x:13,y:7}
 function guidedRegion(keys,w,h,start,negative,boundary) {
   const seen=new Uint8Array(keys.length)
@@ -226,9 +226,14 @@ function refinementScope(keys,w,h,start,negative,barrier,protection,without) {
   return allowed
 }
 
-function refinePart(initial,operations,scope,brush=false) {
+function refinePart(initial,operations,scope,brush=false,colorDraft=null) {
   const {w,h}=initial
   const mask={w,h,data:Buffer.from(initial.data)},blocked=new Set()
+  if(colorDraft)for(const [i,allowed] of colorDraft){
+    if(mask.data[i*4+3])continue
+    if(allowed)mask.data.writeUInt32BE(0xffffffff,i*4)
+    else blocked.add(i)
+  }
   for(const {mode,points} of operations){
     let covered=0
     const apply=(x,y)=>{
@@ -262,7 +267,7 @@ function refinePart(initial,operations,scope,brush=false) {
       if(!initial.data[at+3])addedPixels++
     }else if(initial.data[at+3])removedPixels++
   }
-  const refinement={operations:operations.length,addedPixels,removedPixels,blockedPixels:blocked.size}
+  const refinement={operations:operations.length+(colorDraft?1:0),addedPixels,removedPixels,blockedPixels:blocked.size}
   if(!queue.length)return {reason:'empty-refinement',refinement}
   return {mask,queue,refinement,bounds:pixelBounds(mask)}
 }
@@ -343,7 +348,8 @@ function singleAnchor(c,o,prepared,needScope=false){
 
 function anchoredPart(c,o){
   const brush=o.brushCorrections?.length?o.brushCorrections:null
-  if(!o.additionalAnchors?.length&&!brush)return singleAnchor(c,o)
+  const swatches=o.addColors?.length?o.addColors.map(value=>value.toLowerCase()):null
+  if(!o.additionalAnchors?.length&&!brush&&!swatches)return singleAnchor(c,o)
   const prepared=rasterKeys(c,{...o,mode:'color-family',strictAnchor:true})
   const {a,composite,visiblePixels}=prepared
   const points=[[o.x,o.y],...(o.additionalAnchors??[])],validated=[],anchors=[]
@@ -352,11 +358,11 @@ function anchoredPart(c,o){
   const finish=(extra)=>({
     a,composite,...extra,
     fingerprint:createHash('sha256').update(JSON.stringify([o.layerId,points,o.exclude,o.boundary,o.withinSelection,
-      o.useExamples,o.corrections,validated.map(r=>r.fingerprint),extra.reason,extra.failedAnchor,...(brush?[brush,extra.refinement]:[])]))
+      o.useExamples,o.corrections,validated.map(r=>r.fingerprint),extra.reason,extra.failedAnchor,...(brush?[brush,extra.refinement]:[]),...(swatches?[swatches,extra.refinement]:[])]))
       .update(composite.data).update(extra.mask?.data??mask.data).digest('hex'),
   })
   if(o.boundary)return finish({reason:'incompatible-boundary'})
-  if(o.corrections?.length||!o.additionalAnchors?.length)return finish({reason:'incompatible-refinement'})
+  if(o.corrections?.length||!o.additionalAnchors?.length||(swatches&&(!o.withinSelection||!a.selection)))return finish({reason:'incompatible-refinement'})
   for(const [index,[x,y]] of points.entries()){
     const part=singleAnchor(c,{...o,x,y,useExamples:false},prepared,!!scope)
     validated.push(part)
@@ -371,8 +377,31 @@ function anchoredPart(c,o){
   const candidate={...validated[0].candidate,pixels:queue.length,bounds:pixelBounds(mask),
     material:'unknown',evidence:'none',colorFamily:null}
   delete candidate.samples
-  if(!brush)return finish({candidate,region:{...candidate,queue},mask,anchors})
-  const revised=refinePart(mask,brush,scope,true)
+  if(!brush&&!swatches)return finish({candidate,region:{...candidate,queue},mask,anchors})
+  let colorDraft=null
+  if(swatches){
+    const colors=new Set(swatches)
+    if(colors.size!==swatches.length)return finish({reason:'invalid-correction'})
+    const limit=c.store.pixels(a,a.selection),protection=protectedRasterMask(c.store,a)
+    const negative=o.exclude?o.exclude[1]*a.width+o.exclude[0]:-1
+    // Exact swatches extend a checked island only inside an explicitly set mask.
+    // If the rejected seed is still inside the mask, do not add colors.
+    const rejectSide=negative>=0&&limit.data[negative*4+3]>=128
+    const eligible=new Int8Array(prepared.keys.length).fill(-1),matched=[]
+    for(let i=0;i<prepared.keys.length;i++){
+      const at=i*4
+      if(limit.data[at+3]<128||!colors.has(hex(prepared.raster.data.subarray(at,at+3))))continue
+      matched.push(i)
+      if(!rejectSide&&prepared.keys[i]>=0&&!prepared.without.data[at+3]&&!protection?.data[at+3])eligible[i]=0
+    }
+    const reached=new Uint8Array(eligible.length)
+    if(!rejectSide){
+      for(const i of queue)eligible[i]=0
+      for(const i of queue)if(!reached[i])growRegion(eligible,reached,a.width,a.height,i)
+    }
+    colorDraft=matched.map(i=>[i,Boolean(reached[i])])
+  }
+  const revised=refinePart(mask,brush??[],scope,true,colorDraft)
   if(revised.reason)return finish({reason:revised.reason,refinement:revised.refinement})
   if(revised.queue.length===visiblePixels||revised.queue.length>Math.max(64,visiblePixels*.6))
     return finish({reason:'broad-region',refinement:revised.refinement})
@@ -381,7 +410,7 @@ function anchoredPart(c,o){
 }
 
 register('reference_part.preview',
-  'Preview one user-anchored, four-connected color family on a static raster layer. Set withinSelection to use the current canvas mask. Optional exclude [x,y] vetoes a connected neighbor; with exclude, boundary is a nonpainting 2–32-point separator. Abstains on blank, protected, broad or ambiguous boundaries. Optional additionalAnchors unions up to five independently safe, distinct islands with one review; cannot combine with a traced boundary or polygon corrections; optional brushCorrections refine only this multi-anchor preview. Optional corrections apply ordered add/subtract polygons in preview only. Material is unknown without evidence. No writes or external calls.',
+  'Preview one user-anchored, four-connected color family on a static raster layer. Set withinSelection to use the current canvas mask. Optional exclude [x,y] vetoes a connected neighbor; with exclude, boundary is a nonpainting 2–32-point separator. Abstains on blank, protected, broad or ambiguous boundaries. Optional additionalAnchors unions up to five independently safe, distinct islands with one review; cannot combine with a traced boundary or polygon corrections; optional brushCorrections refine only this multi-anchor preview. addColors adds exact opaque swatches connected to a reviewed island inside the existing withinSelection mask. An excluded seed inside that mask blocks color additions. Optional corrections apply ordered add/subtract polygons in preview only. Material is unknown without evidence. No writes or external calls.',
   anchor,anchorExample,(c,o)=>{
     const {composite,candidate,region,mask,fingerprint,reason,refinement,anchors,failedAnchor}=anchoredPart(c,o)
     const data=candidate?renderOverlay(composite,[region],region.id):png(composite).toString('base64')

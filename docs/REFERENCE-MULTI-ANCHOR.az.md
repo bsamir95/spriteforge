@@ -33,3 +33,11 @@ Təkrar: `node scripts/check-reference-multi-anchor.js output/v06-multi-holdout`
 Məqsəd avtomatik kontur çıxarmaq deyil: istifadəçi yalnız çəkdiyi pikselləri yoxlayıb bir dəfə təsdiqləyir. Yeni sınaq nümunəsində taxta ilə metal eyni kontur mürəkkəbini paylaşır. Mənfi taxta nişanı saxlananda iki nöqtənin seçdiyi 26/30 metal piksel dörd dəqiq fırça gedişindən sonra 28/30 oldu, kənardan piksel seçilmədi. Mənfi nişansız ayrıca nəzarət variantında 30/30 alındı; bu, digər şəkillərdə mənfi nişanı silmək tövsiyəsi deyil. Qorunan, şəffaf və mənfi nişanın bağlı sahəsinə düşən piksellər sınaqda əlavə edilmədi.
 
 `node scripts/check-reference-draft-brush-parity.js` eyni maska və önizləməni SDK, CLI, REST və yığcam MCP-də yoxlayır. Önizləmə layihəni dəyişmir. Köhnə və ya dəyişdirilmiş təsdiq məlumatı rədd edilir; bir təsdiq bir versiya yaradır və bir Undo əvvəlki maskanı dəqiq bərpa edir. `node scripts/check-reference-part-suggestions-ui.js` Chromium-da klaviatura, masaüstü sürükləmə və mobil toxunuşu yoxlayır. Bunlar proqram sınaqlarıdır, real ilk-istifadə ölçməsi deyil.
+
+## Əskik tonu önizləməyə əlavə etmək
+
+Əvvəl kətanda işləmək istədiyiniz sahəni lasso və ya düzbucaqlı ilə seçin. Çoxnöqtəli təklifdə **cari seçimlə məhdudlaşdırmanı** seçin, sonra görünən rənglərdən çatışmayan tonu göstərin. Rəng adı və ya material etiketi deyil, seçdiyiniz dəqiq rəng qiyməti istifadə olunur. Dəyişikliyə önizləmədə baxın; uyğun deyilsə tonu silin və ya seçimi fırça ilə dəqiqləşdirin.
+
+Yalnız əvvəlki təklifə yan tərəfdən bağlanan, seçdiyiniz rənglərdən ibarət sahə əlavə olunur. Əlavə maska sizin ayırdığınız sahədən asılıdır. Qorunan və şəffaf piksellər, başqa görünən qatın üstündə olan rənglər, seçimin xarici və mənfi nişanın işarələdiyi sahə əlavə olunmur. Həddən geniş və ya boş nəticə saxlanmır. Ortaq mürəkkəbi proqram material adı ilə ayırmır: buna görə əvvəl sərhədi məhdudlaşdırmaq və son maskanı gözdən keçirmək vacibdir.
+
+API-də `addColors` bir dəfəyə ən çox 8 dəqiq `#rrggbb` rəng qəbul edir. Bu yalnız mövcud seçim, `withinSelection:true` və ikinci istənilən nişanla işləyir. Xüsusi fırça düzəlişləri rənglə əlavə etmədən sonra tətbiq olunur; bir təsdiq və bir Undo qaydası dəyişmir.

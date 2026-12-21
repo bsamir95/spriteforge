@@ -21,4 +21,4 @@ Metal ayrıca qata ayrıldı. Ayrılma kompoziti dəyişmədi. Layihə rampı il
 
 Təkrar: `node scripts/check-reference-mixed-material-pilot.js /tmp/reference-mixed-material`. Bu sınaq SDK üzərindədir, yeni istifadəçi sınağı deyil. Ayrı Chromium sınağı əvvəlki idxal, seçim, palitra və ixrac funksiyalarını yoxlayır.
 
-**Növbəti qəbul meyarı:** əvvəlki kimi qonşu materiala daşmadan, qaçan tonları seçimin içində istifadəçinin rəng təsdiqi ilə tamamlama addımlarını azaltmaq. Piksellər yalnız rəng oxşarlığına görə avtomatik daxil edilməməlidir.
+**Məhdud seçimdə dəqiq rənglə əlavə:** eyni iki nişan və eyni sərhəd ilə ilkin 28/46 nəticəsi istifadəçi dörd metal rəngini açıq seçəndən sonra 46/46 oldu. Qorunan dörd piksel və eyni rəngli, nişanlara bağlanmayan hissə maskaya düşmədi. Mənfi nişan sahənin içində qalanda heç bir əlavə olmadı. Seçim bir təsdiqlə yazıldı; bir Undo əvvəlki maskanı qaytardı. Bu nəticə avtomatik tanıma deyil və yalnız bu nəzarətli sınağı təsvir edir.

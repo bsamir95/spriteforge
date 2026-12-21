@@ -125,6 +125,35 @@ try{
   assert.equal((await call('render.preview',{assetId:flat.id})).result.data,prior)
   console.log('Exact 148-pixel multi-anchor mask across SDK, CLI, REST and lean MCP; one select and one Undo preserve artwork.')
 
+  await call('selection.create_mask',{assetId:flat.id,mode:'rectangle',x:0,y:0,width:40,height:40})
+  await call('selection.create_mask',{assetId:flat.id,mode:'rectangle',x:18,y:17,width:1,height:1,combine:'subtract'})
+  const previousScope=(await call('render.preview',{assetId:flat.id,selection:true})).result.data
+  const swatches={...multiple,withinSelection:true,addColors:['#342633']}
+  const swatchSDK=await call(tool,swatches)
+  assert.equal(swatchSDK.result.status,'candidate')
+  assert.ok(swatchSDK.result.refinement.addedPixels>0)
+  const swatchCli=JSON.parse(execFileSync(process.execPath,['cli.js',tool,'-'],
+    {input:JSON.stringify({projectId,...swatches}),env,encoding:'utf8'}))
+  const swatchRest=await(await fetch(server.url+'/api/call',{method:'POST',headers:{'content-type':'application/json'},
+    body:JSON.stringify({tool,args:{projectId,...swatches}})})).json()
+  const swatchMcp=await client.callTool({name:'system.invoke',arguments:{projectId,tool,args:swatches}})
+  assert.ok(swatchCli.ok&&swatchRest.ok&&!swatchMcp.isError)
+  for(const remote of [swatchCli,swatchRest])assert.deepEqual(remote.result,swatchSDK.result)
+  assert.deepEqual(swatchMcp.content.filter(x=>x.type==='image').map(x=>x.data),[swatchSDK.result.data,swatchSDK.result.mask])
+  assert.deepEqual(swatchMcp.structuredContent.result.refinement,swatchSDK.result.refinement)
+  assert.equal(swatchMcp.structuredContent.result.fingerprint,swatchSDK.result.fingerprint)
+  assert.equal((await call('workspace.inspect')).version,swatchSDK.version)
+  const confirmedSwatch=await client.callTool({name:'system.invoke',arguments:{projectId,tool:'reference_part.select',
+    args:{...swatches,fingerprint:swatchSDK.result.fingerprint},expectedVersion:swatchSDK.version}})
+  assert.ok(!confirmedSwatch.isError,JSON.stringify(confirmedSwatch.structuredContent?.error))
+  assert.equal(confirmedSwatch.structuredContent.version,swatchSDK.version+1)
+  assert.equal((await call('render.preview',{assetId:flat.id,selection:true})).result.data,swatchSDK.result.mask)
+  await call('history.undo')
+  assert.equal((await call('render.preview',{assetId:flat.id,selection:true})).result.data,previousScope)
+  assert.equal((await call('render.preview',{assetId:flat.id})).result.data,prior)
+  console.log('Exact bounded addColors SDK/CLI/REST/lean MCP preview, receipt and Undo. Bounded heuristic is not material recognition.')
+
+
 }finally{
   await client.close();sdk.close();await server.stop();await rm(dir,{force:true,recursive:true})
 }

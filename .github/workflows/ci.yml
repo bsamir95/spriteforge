@@ -64,8 +64,10 @@ jobs:
         run: node scripts/check-reference-studio-flow.js
       - name: Verify the Reference Studio part-selection draft
         run: node scripts/check-reference-part-suggestions-ui.js output/playwright/reference-part
-      - name: Verify the Reference Studio draft brush across entry points
-        run: node scripts/check-reference-draft-brush-parity.js
+      - name: Verify Reference Studio part corrections across entry points
+        run: |
+          node scripts/check-reference-draft-brush-parity.js
+          node scripts/check-reference-part-parity.js
       - name: Verify three- and four-tone project material mapping in the editor
         run: node scripts/check-project-material-browser.js output/playwright/project-material
       - name: Verify tone preservation on an independently authored reference prop

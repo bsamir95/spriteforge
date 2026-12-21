@@ -101,6 +101,7 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
       if(option.value==='additional')option.disabled=!!boundary.length
     }
     guidance.textContent=t(tips[mode.value])
+    syncSwatches()
     if(additional.length||boundary.length)guidance.append(' '+t(reasons['incompatible-boundary']))
     undoPoint.disabled=!boundary.length
     clearGuide.disabled=!exclude&&!boundary.length
@@ -178,6 +179,55 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
   const removeAnchor=button('Remove last wanted mark',()=>{additional.pop();clear();drawGuidance()})
   const clearAnchors=button('Clear extra wanted marks',()=>{additional=[];clear();drawGuidance()})
   guideInputs.append(place,undoPoint,clearGuide,removeAnchor,clearAnchors)
+  const swatchBox=el('details'),swatchItems=el('div'),swatchStatus=el('p')
+  const selectedColors=new Set()
+  swatchItems.className='row'
+  swatchItems.style.cssText='flex-wrap:wrap;gap:6px'
+  swatchStatus.setAttribute('role','status')
+  swatchBox.append(el('summary','Add exact colors in canvas selection'),
+    el('p','Adds matching pixels only inside your manual selection. Protection still applies. Review before confirming.'),
+    swatchItems,swatchStatus)
+  function syncSwatches(){
+    const active=Boolean(additional.length&&asset.hasSelection&&bound.checked)
+    swatchBox.hidden=!active
+    if(!active){swatchBox.open=false;selectedColors.clear();swatchItems.replaceChildren();swatchStatus.textContent=''}
+  }
+  const loadColors=async()=>{
+    const {result}=await api('material_ramp.source_swatches',{assetId:asset.id,layerId:layer.id})
+    if(!modal.open||!sameTarget())return
+    swatchItems.replaceChildren()
+    for(const {color,pixels} of result.swatches){
+      if(!/^#[0-9a-f]{6}$/i.test(color))continue
+      const swatch=button('',()=>{
+        if(selectedColors.has(color))selectedColors.delete(color)
+        else{
+          if(selectedColors.size>=8)return
+          selectedColors.add(color)
+        }
+        swatch.setAttribute('aria-pressed',String(selectedColors.has(color)))
+        swatch.classList.toggle('primary',selectedColors.has(color))
+        for(const item of swatchItems.children)item.disabled=selectedColors.size>=8&&item.getAttribute('aria-pressed')==='false'
+        forgetReview()
+        corrections.enable(false)
+        overlay.figure.hidden=true
+        swatchStatus.textContent=t('{count} of 8 colors selected. Preview before confirming.',{count:selectedColors.size})
+      })
+      swatch.setAttribute('aria-pressed',String(selectedColors.has(color)))
+      swatch.classList.toggle('primary',selectedColors.has(color))
+      swatch.disabled=selectedColors.size>=8&&!selectedColors.has(color)
+      swatch.setAttribute('aria-label',t('Use color {color}, {pixels} available pixels',{color,pixels}))
+      const sample=el('span')
+      sample.style.cssText='display:inline-block;width:1em;height:1em;border:1px solid currentColor;background:'+color
+      sample.setAttribute('aria-hidden','true')
+      swatch.style.cssText='min-height:34px;margin:0'
+      swatch.append(sample,' '+color+' · '+pixels)
+      swatchItems.append(swatch)
+    }
+    swatchStatus.textContent=swatchItems.children.length?t('{count} of 8 colors selected. Preview before confirming.',{count:selectedColors.size}):
+      t('No selectable colors in this area.')
+    if(result.omittedColors)swatchStatus.append(' '+t('Only the 24 most common selectable colors are shown.'))
+  }
+  swatchBox.addEventListener('toggle',()=>{if(swatchBox.open&&!swatchBox.hidden)void run(loadColors)})
   function forgetReview(){
     reviewed=null;apply.disabled=true;refineButton.disabled=true;status.textContent=''
   }
@@ -207,7 +257,7 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
     }
     const operations=corrections.operations
     const args={assetId:asset.id,layerId:layer.id,x:wanted[0],y:wanted[1],useExamples:!additional.length&&examples.checked,
-      withinSelection:bound.checked,...(additional.length?{additionalAnchors:[...additional]}:{}),...(exclude?{exclude}:{}),...(boundary.length?{boundary:[...boundary]}:{}),
+      withinSelection:bound.checked,...(selectedColors.size?{addColors:[...selectedColors]}:{}),...(additional.length?{additionalAnchors:[...additional]}:{}),...(exclude?{exclude}:{}),...(boundary.length?{boundary:[...boundary]}:{}),
       ...(operations.length?{[additional.length?'brushCorrections':'corrections']:operations}:{})}
     const {result,version}=await api('reference_part.preview',args)
     if(!modal.open||!sameTarget())return
@@ -269,11 +319,11 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
     input.addEventListener('input',()=>{clear();if(mode.value==='target')drawGuidance()})
     input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();place.click()}})
   }
-  for(const input of [examples,bound])input.addEventListener('input',clear)
+  for(const input of [examples,bound])input.addEventListener('input',()=>{clear();syncSwatches()})
   const corrections=createPreviewCorrections({asset,image:overlay.img,t,preview:()=>scan.click(),
     status:message=>status.textContent=message,isBrush:()=>additional.length>0,allowInput:()=>!busy&&modal.open&&sameTarget()})
   actions.append(scan,apply,refineButton)
-  work.append(pictures,corrections.controls,guideLabel,guidance,coordinates,guideInputs,summary,extraSummary,exampleLabel,boundLabel,actions)
+  work.append(pictures,corrections.controls,guideLabel,guidance,coordinates,guideInputs,summary,extraSummary,exampleLabel,boundLabel,swatchBox,actions)
   clear();drawGuidance()
   modal.append(el('h2',title),el('p',layer.name),
     el('p','Pick a pixel on the part, or enter its coordinates. Suggestions follow visible pixel boundaries, not object names.'),

@@ -54,6 +54,34 @@ try {
   const assisted=(await run('reference_part.preview',seed)).result
   const guided=match(assisted.mask?image(assisted.mask):null)
   assert.equal((await run('workspace.inspect')).version,before)
+  const unsupported=(await run('reference_part.preview',{...seed,withinSelection:true,addColors:tones})).result
+  assert.equal(unsupported.reason,'incompatible-refinement','never add without a user mask')
+  await box(8,4,16,18)
+  const guarded=(await run('reference_part.preview',{...seed,withinSelection:true,addColors:tones})).result
+  assert.equal(guarded.status,'candidate')
+  assert.equal(guarded.refinement.addedPixels,0,'negative seed inside user mask must veto added colors')
+  assert.ok(guarded.refinement.blockedPixels>0)
+  // Exclude the wood field from the drawn bounds while retaining both positive marks and protected hardware.
+  await box(14,18,1,1,'subtract')
+  const boundedPixels=(await run('render.preview',{assetId:flat.id,selection:true})).result.data
+  const boundedVersion=(await run('workspace.inspect')).version
+  const bounded={...seed,withinSelection:true}
+  const boundedBase=(await run('reference_part.preview',bounded)).result
+  const recipe={...bounded,addColors:tones}
+  const colorPass=await run('reference_part.preview',recipe)
+  assert.equal(colorPass.result.status,'candidate')
+  assert.equal((await run('workspace.inspect')).version,boundedVersion)
+  const boundedBaseline=match(image(boundedBase.mask))
+  const boundedWithColors=match(image(colorPass.result.mask))
+  assert.deepEqual([boundedBaseline.hit,boundedBaseline.spill],[28,0])
+  assert.deepEqual([boundedWithColors.hit,boundedWithColors.spill,boundedWithColors.protectedSpill],[46,0,0])
+  await assert.rejects(run('reference_part.select',{...bounded,fingerprint:colorPass.result.fingerprint,expectedVersion:colorPass.version}),e=>e.code==='CONFLICT')
+  const confirmed=await run('reference_part.select',{...recipe,fingerprint:colorPass.result.fingerprint,expectedVersion:colorPass.version})
+  assert.equal(confirmed.version,colorPass.version+1)
+  assert.equal((await run('render.preview',{assetId:flat.id,selection:true})).result.data,colorPass.result.mask)
+  await run('history.undo')
+  assert.equal((await run('render.preview',{assetId:flat.id,selection:true})).result.data,boundedPixels)
+  assert.equal((await run('render.preview',{assetId:flat.id})).result.data,original)
   // Buyer-visible fallback: choose both plate swatches, then exclude the known same-ink hardware.
   await box(8,4,16,18)
   await run('selection.keep_colors',{...ref,colors:tones})
@@ -132,11 +160,32 @@ try {
       if(get(truth,x,y)[3])assert.equal(get(hidden,x,y)[3],0)
       else assert.deepEqual(get(hidden,x,y),get(post,x,y))
     }
-    const reports={headlessSDK:true,assisted:{status:assisted.status,reason:assisted.reason,guided},reviewed,changed:p.result.metrics.changedPixels,protectedPixels,bodyOther,transparent,mergedEdges:p.result.mergedEdges??null,woodChanged:woodTarget,woodMergedEdges:woodPreview.result.mergedEdges??null,copyLayers:saved.result.asset.layers.length,workflowCopies:3,exactReopenedExport:true,exactEditableZipRestore:true,restoredMetalHideLeavesOtherPixels:true}
+    // Separate ambiguity check: introduce the exact approved ink outside both picked islands,
+    // once inside the user box and once outside. Neither is protected.
+    const probeProject=(await fresh.call('project.create',{name:'Disconnected approved ink holdout'})).result.id
+    const stage=(tool,args)=>fresh.call(tool,{projectId:probeProject,...args})
+    const paintVariant=image(original)
+    set(paintVariant,10,20,color(m2));set(paintVariant,27,10,color(m2))
+    const probeAsset=(await stage('image.import',{name:'Disconnected alias',png:png(paintVariant).toString('base64')})).result.asset
+    const probeId=probeAsset.id
+    for(const [x,y] of corners){
+      await stage('selection.create_mask',{assetId:probeId,mode:'rectangle',x,y,width:2,height:1})
+      await stage('protected_regions.save',{assetId:probeId,name:'Preserve hardware '+x})
+    }
+    await stage('selection.create_mask',{assetId:probeId,mode:'rectangle',x:8,y:4,width:16,height:18})
+    await stage('selection.create_mask',{assetId:probeId,mode:'rectangle',x:14,y:18,width:1,height:1,combine:'subtract'})
+    const probeArgs={...recipe,assetId:probeId,layerId:probeAsset.layers[0].id}
+    const ambiguity=(await stage('reference_part.preview',probeArgs)).result
+    assert.equal(ambiguity.status,'candidate')
+    const ambiguityMask=image(ambiguity.mask)
+    const disconnected={insideScope:get(ambiguityMask,10,20)[3]>0,outsideScope:get(ambiguityMask,27,10)[3]>0}
+    assert.deepEqual(disconnected,{insideScope:false,outsideScope:false})
+    assert.deepEqual(match(ambiguityMask),boundedWithColors)
+    const reports={headlessSDK:true,disconnected,boundedBaseline,boundedWithColors,explicitColorRefinement:colorPass.result.refinement,negativeGuard:guarded.refinement,exactConfirmedSelectionAndUndo:true,assisted:{status:assisted.status,reason:assisted.reason,guided},reviewed,changed:p.result.metrics.changedPixels,protectedPixels,bodyOther,transparent,mergedEdges:p.result.mergedEdges??null,woodChanged:woodTarget,woodMergedEdges:woodPreview.result.mergedEdges??null,copyLayers:saved.result.asset.layers.length,workflowCopies:3,exactReopenedExport:true,exactEditableZipRestore:true,restoredMetalHideLeavesOtherPixels:true}
     console.log(JSON.stringify(reports))
     if(out){
       mkdirSync(out,{recursive:true})
-      for(const [name,data] of [['source.png',original],['edit.png',pngOut],['Rail-Switch.spriteforge',archive.data],['Rail-Switch.sfasset.zip',editable.data]])writeFileSync(join(out,name),Buffer.from(data,'base64'))
+      for(const [name,data] of [['source.png',original],['bounded-anchors-mask.png',boundedBase.mask],['bounded-explicit-colors-mask.png',colorPass.result.mask],['edit.png',pngOut],['Rail-Switch.spriteforge',archive.data],['Rail-Switch.sfasset.zip',editable.data]])writeFileSync(join(out,name),Buffer.from(data,'base64'))
       const board=bitmap(72*6,36*6),bg=color('#ded6c5')
       for(let y=0;y<board.h;y++)for(let x=0;x<board.w;x++){
         const tx=Math.floor(x/6),ty=Math.floor(y/6),pix=get(tx<36?pre:post,(tx%36)-2,ty-2)

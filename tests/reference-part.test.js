@@ -456,3 +456,47 @@ test('multi brush previews exact additions and removals, rejects unsafe pixels a
   assert.equal(e.call(reviewTool,{...opts,brushCorrections:Array(9).fill(brushCorrections[0])}).ok,false)
   assert.equal(call(reviewTool,{...opts,exclude:[8,3],brushCorrections}).result.refinement.addedPixels,0)
 })
+
+test('explicit exact swatches refine only the saved canvas limit and cannot override protection or an inside rejected seed',t=>{
+  const {e,call,args}=fixture(t)
+  const {assetId}=args
+  const select=(x,y,width,height,combine)=>call('selection.create_mask',{assetId,mode:'rectangle',x,y,width,height,combine})
+  select(8,3,1,1,'replace')
+  call('protected_regions.save',{assetId,name:'Keep exact swatch'})
+  select(2,2,8,5,'replace')
+  const bound=select(17,2,4,5,'add')
+  const old=selectionBytes(call,assetId)
+  const art=call('render.preview',{assetId}).result.data
+  const opts={...args,additionalAnchors:[[18,3]],addColors:[cool],withinSelection:true,exclude:[10,3]}
+  const p=call(reviewTool,opts)
+  assert.equal(p.version,bound.version)
+  assert.deepEqual(p.result.refinement,{operations:1,addedPixels:9,removedPixels:0,blockedPixels:1})
+  const mask=asImage(p.result.mask)
+  assert.equal(get(mask,8,3)[3],0)
+  assert.equal(get(mask,9,3)[3],255)
+  assert.equal(get(mask,10,3)[3],0)
+  assert.equal(selectionBytes(call,assetId),old)
+  assert.deepEqual(call(reviewTool,{...opts,exclude:[9,3]}).result.refinement,
+    {operations:1,addedPixels:0,removedPixels:0,blockedPixels:10})
+  assert.equal(call(reviewTool,{...opts,withinSelection:false}).result.reason,'incompatible-refinement')
+  const pin={expectedVersion:p.version,fingerprint:p.result.fingerprint}
+  assert.equal(e.call(selectTool,{...opts,...pin,addColors:[cool,ink[0]]}).error.code,'CONFLICT')
+  call(selectTool,{...opts,...pin})
+  assert.equal(selectionBytes(call,assetId),p.result.mask)
+  assert.equal(call('render.preview',{assetId}).result.data,art)
+  call('history.undo')
+  assert.equal(selectionBytes(call,assetId),old)
+})
+
+test('exact same-ink swatches in isolated lasso pockets are not silently added',t=>{
+  const {call,args}=fixture(t)
+  const {assetId,layerId}=args
+  call('draw.stroke',{assetId,layerId,kind:'rectangle',filled:true,color:cool,points:[[12,12],[13,12]]})
+  call('selection.create_mask',{assetId,mode:'rectangle',x:2,y:2,width:8,height:5})
+  for(const [x,y,width,height] of [[17,2,4,5],[12,12,2,1]])call('selection.create_mask',{assetId,mode:'rectangle',x,y,width,height,combine:'add'})
+  const r=call(reviewTool,{...args,additionalAnchors:[[18,3]],withinSelection:true,addColors:[cool]})
+  assert.equal(r.result.status,'candidate')
+  assert.equal(get(asImage(r.result.mask),12,12)[3],0)
+  assert.equal(r.result.refinement.blockedPixels,2)
+  assert.equal(r.result.refinement.addedPixels,10)
+})
