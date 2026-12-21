@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
-import { asset, coord, id, register, rgb, update, z } from './registry.js'
-import { bitmap, blit, check, decode, hex, png, resize, set } from './raster.js'
+import { asset, coord, id, point, register, rgb, update, z } from './registry.js'
+import { bitmap, blit, check, decode, hex, line, png, resize, set } from './raster.js'
 import { editable } from './store.js'
 import { nativeLayerMaterial } from './native-material.js'
 import { protectedRasterMask } from './protected-regions.js'
@@ -179,13 +179,43 @@ function narrowJoin(queue, membership, w, h) {
 }
 
 const anchor={...asset,layerId:id,x:coord,y:coord,useExamples:z.boolean().default(false),
-  withinSelection:z.boolean().default(false)}
+  withinSelection:z.boolean().default(false),exclude:point.optional(),boundary:z.array(point).min(2).max(32).optional()}
 const anchorExample={assetId:'drawing',layerId:'ink',x:13,y:7}
+function guidedRegion(keys,w,h,start,negative,boundary) {
+  const seen=new Uint8Array(keys.length)
+  const before=growRegion(keys,seen,w,h,start)
+  if(!boundary) return seen[negative]?{reason:'excluded-reachable'}:{...before,seen}
+  // A separator must do work the negative seed and optional existing mask did
+  // not already do. Never accept a trace drawn on either seed or off-canvas.
+  if(negative===undefined||!seen[negative])return {reason:'invalid-boundary'}
+  const marks=new Uint8Array(keys.length), vertices=new Set()
+  for(const [i,[x,y]] of boundary.entries()){
+    const vertex=y*w+x
+    const closes=i===boundary.length-1&&i>=3&&x===boundary[0][0]&&y===boundary[0][1]
+    if(x<0||y<0||x>=w||y>=h||(vertices.has(vertex)&&!closes))return {reason:'invalid-boundary'}
+    vertices.add(vertex)
+  }
+  for(let i=1;i<boundary.length;i++){
+    let [a,b]=[boundary[i-1],boundary[i]]
+    // Canonical endpoint order removes direction-dependent Bresenham tie breaks.
+    if(a[0]>b[0]||(a[0]===b[0]&&a[1]>b[1]))[a,b]=[b,a]
+    line(...a,...b,(x,y)=>{marks[y*w+x]=1})
+  }
+  if(marks[start]||marks[negative]||!before.queue.some(i=>marks[i]))return {reason:'invalid-boundary'}
+  const masked=Int8Array.from(keys,(value,i)=>marks[i]?-1:value)
+  const afterSeen=new Uint8Array(keys.length), after=growRegion(masked,afterSeen,w,h,start)
+  if(afterSeen[negative])return {reason:'excluded-reachable'}
+  return {...after,seen:afterSeen}
+}
+
 function anchoredPart(c,o){
   const {p,store}=c
   const {a,layer,raster,composite,without,keys,unsafe,material,evidence,visiblePixels}=rasterKeys(c,{...o,mode:'color-family',strictAnchor:true})
   const {w,h,data}=raster
   const protection=protectedRasterMask(store,a)
+  const [nx,ny]=o.exclude??[]
+  const negative=o.exclude&&nx>=0&&nx<w&&ny>=0&&ny<h?ny*w+nx:undefined
+  const invalidExclude=o.exclude&&(negative===undefined||keys[negative]<0||(nx===o.x&&ny===o.y))
   const limit=o.withinSelection&&a.selection?store.pixels(a,a.selection):null
   if(limit)for(let i=0;i<keys.length;i++)if(limit.data[i*4+3]<128){
     keys[i]=-1;unsafe[i]=-1
@@ -194,11 +224,14 @@ function anchoredPart(c,o){
   if(o.x<0||o.x>=w||o.y<0||o.y>=h)reason='outside-canvas'
   else{
     const start=o.y*w+o.x,key=keys[start]
-    if(o.withinSelection&&(!limit||limit.data[start*4+3]<128))reason='outside-selection'
+    if(invalidExclude)reason='invalid-exclude'
+    else if(o.boundary&&!o.exclude)reason='invalid-boundary'
+    else if(o.withinSelection&&(!limit||limit.data[start*4+3]<128))reason='outside-selection'
     else if(key<0)reason=unsafe[start]>=0?'ambiguous-neighbor':'background'
     else{
-      const seen=new Uint8Array(keys.length),{queue,bounds}=growRegion(keys,seen,w,h,start)
-      if(protection&&queue.some(i=>protection.data[i*4+3]))reason='protected-boundary'
+      const {queue,bounds,seen,reason:guideReason}=guidedRegion(keys,w,h,start,negative,o.boundary)
+      if(guideReason)reason=guideReason
+      else if(protection&&queue.some(i=>protection.data[i*4+3]))reason='protected-boundary'
       else if(queue.length<3)reason='too-small'
       else if(queue.length===visiblePixels||queue.length>Math.max(64,visiblePixels*.6))reason='broad-region'
       else if(queue.some(i=>{
@@ -219,14 +252,15 @@ function anchoredPart(c,o){
   }
   const fingerprint=createHash('sha256')
     .update(JSON.stringify([a.id,layer.id,a.selection,o.x,o.y,o.useExamples,reason,candidate,
-      ...(o.withinSelection?['within-selection']:[])]))
+      ...(o.withinSelection?['within-selection']:[]),
+      ...(o.exclude||o.boundary?[{exclude:o.exclude,boundary:o.boundary}]:[])]))
     .update(raster.data).update(composite.data).update(without.data)
     .update(protection?.data??Buffer.alloc(0)).update(mask?.data??Buffer.alloc(0)).digest('hex')
   return {a,composite,candidate,region,mask,fingerprint,reason}
 }
 
 register('reference_part.preview',
-  'Preview one user-anchored, four-connected color family on a static raster layer. Set withinSelection to bound it by the existing canvas mask. Abstains on blank, protected, broad or ambiguous boundaries. Material is unknown without evidence. No writes or external calls.',
+  'Preview one user-anchored, four-connected color family on a static raster layer. Set withinSelection to use the current canvas mask. Optional exclude [x,y] vetoes a connected neighbor; with exclude, boundary is a nonpainting 2–32-point separator. Abstains on blank, protected, broad or ambiguous boundaries. Material is unknown without evidence. No writes or external calls.',
   anchor,anchorExample,(c,o)=>{
     const {composite,candidate,region,mask,fingerprint,reason}=anchoredPart(c,o)
     const data=candidate?renderOverlay(composite,[region],region.id):png(composite).toString('base64')

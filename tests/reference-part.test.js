@@ -117,6 +117,7 @@ test('compact/lean MCP carries native overlay and mask independently, and one re
   const temp=mkdtempSync(join(tmpdir(),'spriteforge-reference-part-')),database=join(temp,'fixture.sqlite')
   t.after(()=>rmSync(temp,{recursive:true,force:true}))
   const {call,args}=fixture(t,{database})
+  const touching=touchingFixture(t,{database})
   const client=new Client({name:'anchor-proposal-test',version:'1'})
   try{
     await client.connect(new StdioClientTransport({command:process.execPath,args:['mcp.js','--compact','--lean'],
@@ -134,5 +135,120 @@ test('compact/lean MCP carries native overlay and mask independently, and one re
     const applied=await invoke(selectTool,{...args,fingerprint:expected.result.fingerprint},expected.version)
     assert.equal(applied.isError??false,false,JSON.stringify(applied.structuredContent?.error))
     assert.equal(call('render.preview',{assetId:args.assetId,selection:true}).result.data,expected.result.mask)
+    const guide={...touching.args,boundary:[[10,2],[10,15]]}
+    const guided=await invoke(reviewTool,guide)
+    assert.equal(guided.structuredContent.result.status,'candidate')
+    const known=call(reviewTool,guide)
+    assert.deepEqual(guided.content.filter(x=>x.type==='image').map(x=>x.data),[known.result.data,known.result.mask])
+    const blocked=await invoke(reviewTool,{...guide,boundary:[[10,4],[10,12]]})
+    assert.equal(blocked.structuredContent.result.reason,'excluded-reachable')
+    const saved=await invoke(selectTool,{...guide,fingerprint:known.result.fingerprint},known.version)
+    assert.equal(saved.isError??false,false,JSON.stringify(saved.structuredContent?.error))
+    assert.equal(selectionBytes(call,touching.assetId),known.result.mask)
   }finally{await client.close()}
+})
+
+function touchingFixture(t,{partial=false,database=':memory:'}={}){
+  const {e,call}=fixture(t,{database})
+  const art=bitmap(24,24)
+  rect(art,4,4,12,10,ink[1])
+  rect(art,17,4,6,6,cool)
+  if(partial)set(art,5,4,[200,117,55,128])
+  const {assetId,asset}=call('image.import',{name:'Two touching same-ink parts',png:png(art).toString('base64')}).result
+  return {e,call,assetId,art,args:{assetId,layerId:asset.layers[0].id,x:6,y:8,exclude:[14,8]}}
+}
+
+test('negative anchor refuses connected same ink and a short cut that still leaks around either endpoint',t=>{
+  const {e,call,args}=touchingFixture(t)
+  for(const boundary of [undefined,[[10,5],[10,13]],[[10,4],[10,12]],[[10,6],[10,11]]]){
+    const input={...args,...(boundary?{boundary}:{})}
+    const review=call(reviewTool,input)
+    assert.equal(review.result.status,'abstain')
+    assert.equal(review.result.reason,'excluded-reachable')
+    assert.ok(!review.result.mask)
+    assert.match(e.call(selectTool,{...input,expectedVersion:review.version,
+      fingerprint:review.result.fingerprint}).error.message,/no safe part/i)
+    assert.equal(call('workspace.inspect').version,review.version)
+  }
+})
+
+test('complete straight or diagonal cuts separate chosen sides without painting pixels, and each trace is review-pinned',t=>{
+  const {e,call,assetId,args}=touchingFixture(t)
+  call('selection.create_mask',{assetId,mode:'rectangle',x:0,y:0,width:1,height:1})
+  const old=selectionBytes(call,assetId)
+  const original=call('render.preview',{assetId}).result.data
+  const variants=[
+    {x:6,y:8,exclude:[14,8],boundary:[[10,2],[10,15]],inside:(x,y)=>x<10},
+    {x:14,y:8,exclude:[6,8],boundary:[[10,15],[10,2]],inside:(x,y)=>x>10},
+    {x:7,y:6,exclude:[7,12],boundary:[[2,8],[16,8]],inside:(x,y)=>y<8},
+    {x:7,y:12,exclude:[7,6],boundary:[[16,8],[2,8]],inside:(x,y)=>y>8},
+    {x:14,y:5,exclude:[5,12],boundary:[[3,3],[15,15]],inside:(x,y)=>x>y},
+    {x:5,y:12,exclude:[14,5],boundary:[[15,15],[3,3]],inside:(x,y)=>x<y},
+  ]
+  for(const {inside,...guide} of variants){
+    const input={...args,...guide}, review=call(reviewTool,input)
+    assert.equal(review.result.status,'candidate',JSON.stringify(review.result.reason))
+    const actual=asImage(review.result.mask)
+    assert.equal(review.result.candidate.material,'unknown')
+    assert.ok(review.result.candidate.pixels>0)
+    for(let y=0;y<24;y++)for(let x=0;x<24;x++){
+      const hit=x>=4&&x<16&&y>=4&&y<14&&inside(x,y)
+      assert.deepEqual(get(actual,x,y),hit?[255,255,255,255]:[0,0,0,0])
+    }
+    const reversed=call(reviewTool,{...input,boundary:[...input.boundary].reverse()})
+    assert.equal(reversed.result.mask,review.result.mask)
+    const pin={fingerprint:review.result.fingerprint,expectedVersion:review.version}
+    assert.equal(e.call(selectTool,{...input,boundary:[...input.boundary].reverse(),...pin}).error.code,'CONFLICT')
+    assert.equal(selectionBytes(call,assetId),old)
+    const applied=call(selectTool,{...input,...pin})
+    assert.equal(applied.version,review.version+1)
+    assert.equal(selectionBytes(call,assetId),review.result.mask)
+    assert.equal(call('render.preview',{assetId}).result.data,original)
+    assert.equal(e.call(selectTool,{...input,...pin}).error.code,'CONFLICT')
+    call('history.undo')
+    assert.equal(selectionBytes(call,assetId),old)
+  }
+})
+function selectionBytes(call,assetId){return call('render.preview',{assetId,selection:true}).result.data}
+
+test('explicit closed loop keeps only its interior and refuses internal duplicates',t=>{
+  const {call,args}=touchingFixture(t)
+  const corners=[[5,5],[9,5],[9,11],[5,11]]
+  const open=call(reviewTool,{...args,boundary:corners})
+  assert.equal(open.result.reason,'excluded-reachable')
+  const boundary=[...corners,corners[0]]
+  const review=call(reviewTool,{...args,boundary})
+  assert.equal(review.result.status,'candidate')
+  assert.equal(review.result.candidate.pixels,15)
+  const mask=asImage(review.result.mask)
+  for(let y=0;y<24;y++)for(let x=0;x<24;x++)
+    assert.deepEqual(get(mask,x,y),x>5&&x<9&&y>5&&y<11?[255,255,255,255]:[0,0,0,0])
+  assert.equal(call(reviewTool,{...args,boundary:[corners[0],corners[1],corners[1],...corners.slice(2),corners[0]]}).result.reason,
+    'invalid-boundary')
+})
+
+test('invalid and ineffective cuts fail closed; a valid cut cannot include a named protection or mixed edge',t=>{
+  const {call,assetId,args}=touchingFixture(t,{partial:true})
+  const clean={...args,boundary:[[10,2],[10,15]]}
+  const checks=[
+    [{...clean,exclude:undefined},'invalid-boundary'],
+    [{...clean,exclude:[-1,8]},'invalid-exclude'],
+    [{...clean,exclude:[6,8]},'invalid-exclude'],
+    [{...clean,exclude:[0,0]},'invalid-exclude'],
+    [{...clean,exclude:[5,4]},'invalid-exclude'],
+    [{...clean,boundary:[[10,5],[10,5]]},'invalid-boundary'],
+    [{...clean,boundary:[[10,-1],[10,15]]},'invalid-boundary'],
+    [{...clean,boundary:[[6,2],[6,15]]},'invalid-boundary'],
+    [{...clean,boundary:[[14,2],[14,15]]},'invalid-boundary'],
+    [{...clean,boundary:[[0,3],[0,15]]},'invalid-boundary'],
+    [{...clean,exclude:[20,8]},'invalid-boundary'],
+    [clean,'ambiguous-neighbor'],
+  ]
+  for(const [input,reason] of checks)assert.equal(call(reviewTool,input).result.reason,reason,JSON.stringify(input))
+  const right={...clean,x:14,y:8,exclude:[6,8]}
+  assert.equal(call(reviewTool,right).result.status,'candidate')
+  call('selection.create_mask',{assetId,mode:'rectangle',x:14,y:6,width:1,height:1})
+  call('protected_regions.save',{assetId,name:'Right original ink'})
+  assert.equal(call(reviewTool,right).result.reason,'protected-boundary')
+  assert.equal(call(reviewTool,{...args,exclude:[20,8]}).result.reason,'protected-boundary')
 })
