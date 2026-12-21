@@ -1211,7 +1211,7 @@ ws.onpointermove = (e) => {
   }
   let pts = drag.points
   if (pts.at(-1)[0] === x && pts.at(-1)[1] === y) return
-  if (['pencil', 'eraser'].includes(drag.tool)) pts.push([x, y])
+  if (['pencil', 'eraser'].includes(drag.tool) || (drag.tool==='select' && selectionBrush())) pts.push([x, y])
   else pts[1] = [x, y]
   ghost()
 }
@@ -1219,6 +1219,7 @@ const mirrorAxes = a => a.skeleton ? {} : {
   ...(['x','both'].includes(s.mirror) && s.mirrorX !== undefined ? { mirrorX: s.mirrorX } : {}),
   ...(['y','both'].includes(s.mirror) && s.mirrorY !== undefined ? { mirrorY: s.mirrorY } : {}),
 }
+const selectionBrush=()=>['mask-add','mask-remove'].includes(s.selectMode)
 function ghost() {
   let { points, tool, color } = drag
   if (tool === 'hand') return
@@ -1230,6 +1231,12 @@ function ghost() {
   ctx.globalAlpha = tool === 'select' ? 0.35 : s.opacity / 100
   ctx.strokeStyle = ctx.fillStyle = tool === 'eraser' ? '#777777' : tool === 'select' ? '#bb9aff' : color
   const a = asset(), l = layer()
+  if(tool==='select' && selectionBrush()) {
+    ctx.globalAlpha=.65
+    ctx.fillStyle=s.selectMode==='mask-add' ? '#75e0aa' : '#ff898c'
+    pencilPoints(points,false,(x,y)=>ctx.fillRect(x,y,1,1))
+    return
+  }
   if (tool === 'pencil' && !s.paintTiles && l && !l.hasMask && !a.hasSelection && !a.skeleton && !l.attachment &&
       !a.rigs?.some(rig => rig.layers.includes(l.id)) && s.size === 1 && (s.brush.spacing ?? 1) === 1 &&
       (s.brush.pattern ?? 'solid') === 'solid' && s.radial === 1 && (s.pixelPerfect || s.mirror !== 'none')) {
@@ -1289,7 +1296,9 @@ ws.onpointerup = () => {
             .filter(([x, y], i, cells) => !i || x !== cells[i - 1][0] || y !== cells[i - 1][1]),
         })
       : tool === 'select'
-        ? change('selection.create_mask', {
+        ? selectionBrush()
+          ? change('selection.paint_mask', {assetId:s.id,mode:s.selectMode==='mask-add'?'add':'subtract',points})
+          : change('selection.create_mask', {
             assetId: s.id,
             mode: s.selectMode,
             x: s.selectMode === 'wand' ? x : Math.min(x, u),

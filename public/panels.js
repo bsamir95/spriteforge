@@ -35,6 +35,7 @@ import { openGameMetadataPanel } from './game-metadata-panel.js'
 import { openWorkspaceRecovery } from './workspace-recovery-panel.js'
 import { openMeshPanel } from './mesh-panel.js'
 import { openKitEdit } from './kit-edit-panel.js'
+import { openMaterialRegions } from './material-regions-panel.js'
 import { openMaterialFinish, supportsMaterialFinish } from './material-finish-panel.js'
 import { openPixelEffects, supportsPixelEffects } from './pixel-effects-panel.js'
 import { openNineSlice, supportsNineSlice } from './nine-slice-panel.js'
@@ -1650,6 +1651,8 @@ export async function panelAction(key, v, el) {
         ...(a.hasSelection
           ? [
               null,
+              ['selectMode:mask-add', 'plus', 'Selection brush: add pixels'],
+              ['selectMode:mask-remove', 'eraser', 'Selection brush: remove pixels'],
               ['refine', 'scan', 'Grow, shrink or feather'],
               ['invert', 'flip-vertical', 'Invert'],
               ['clearPixels', 'eraser', 'Clear pixels'],
@@ -1659,7 +1662,8 @@ export async function panelAction(key, v, el) {
       ])
     case 'selectMode':
       s.selectMode = v
-      toast(t('{type} selection', { type: optionLabel(v) }))
+      toast(t(v==='mask-add'?'Selection brush: add pixels':v==='mask-remove'?'Selection brush: remove pixels':
+        '{type} selection', { type: optionLabel(v) }))
       return
     case 'filterSelection':
       return apply('selection.color', { color: s.fg, frame: s.frame })
@@ -1754,7 +1758,10 @@ export async function panelAction(key, v, el) {
         ...(a && !a.styleFamily && a.frames.length===1 && a.width<=512 && a.height<=512
           ? [['vectorSketch','pen-tool','Draw vector shape']] : []),
         ['vector', 'pen-tool', 'Vector paths'],
-        ...(supportsMaterialFinish(a, l) ? [['materialFinish', 'palette', 'Material finish']] : []),
+        ...(supportsMaterialFinish(a, l) ? [
+          ...(!a.approved ? [['materialRegions', 'scan', 'Suggest material areas']] : []),
+          ['materialFinish', 'palette', 'Material finish'],
+        ] : []),
         ...(supportsPixelEffects(a, l)
           ? [['pixelEffects', 'wand-sparkles', 'Pixel effects']] : []),
         ...(supportsNineSlice(a) ? [['nineSlice','scan','9-Slice panel']] : []),
@@ -2660,6 +2667,11 @@ export async function panelAction(key, v, el) {
       ])
     case 'kitEdit':
       return openKitEdit({ dialog, esc, api, change, action, download, project: p, s })
+    case 'materialRegions': {
+      if (!supportsMaterialFinish(a,l) || a.approved) return
+      const projectId = s.projectId
+      return openMaterialRegions({asset:a,layer:l,api,change,t,sameProject:()=>s.projectId===projectId})
+    }
     case 'materialFinish': {
       if (!supportsMaterialFinish(a,l)) return
       if (!a.hasSelection) return toast('Select the material area on the canvas first')

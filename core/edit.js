@@ -29,6 +29,7 @@ import {
   get,
   set,
   map,
+  line,
   stroke,
   adjust,
   inside,
@@ -402,6 +403,22 @@ edit(
         if (hit) return [255, 255, 255, 255]
       })
     a.selection = store.put(b)
+  },
+)
+edit(
+  'selection.paint_mask',
+  'Add or remove a connected one-pixel brush stroke from the canvas selection. Does not paint the sprite.',
+  { mode: z.enum(['add','subtract']), points: z.array(point).min(1).max(8192) },
+  { mode:'subtract', points:[[4,8],[7,8]] },
+  ({ store },o,a)=>{
+    check(a.selection,'Create a selection first')
+    check(o.points.every(([x,y])=>x>=0&&x<a.width&&y>=0&&y<a.height),'Selection brush points must stay inside the canvas')
+    const b=store.pixels(a,a.selection)
+    const mark=o.mode==='add'?[255,255,255,255]:[0,0,0,0]
+    const dot=(x,y)=>set(b,x,y,mark)
+    dot(...o.points[0])
+    for(let i=1;i<o.points.length;i++) line(...o.points[i-1],...o.points[i],dot)
+    a.selection=store.put(b)
   },
 )
 export function paint({ store, p }, o, a, l) {
