@@ -108,8 +108,9 @@ test('concrete recipe saves/replays immutable geometry, preserves old camera met
 
 test('project Item Kit preview and create agree through CLI, SDK and compact MCP',async t=>{
   const dir=mkdtempSync(join(tmpdir(),'spriteforge-item-kit-geo-')), database=join(dir,'studio.sqlite')
-  t.after(()=>rmSync(dir,{recursive:true,force:true}))
   const {call}=fixture(t,database)
+  // after hooks run in registration order: close every fixture DB before deleting its files.
+  t.after(()=>rmSync(dir,{recursive:true,force:true,maxRetries:5,retryDelay:50}))
   call('style.update',{patch:{perspective:'Front',pixelScale:2}})
   const env={...process.env,SPRITEFORGE_DB:database}
   const sdk=studio({database}),client=new Client({name:'item-geometry-test',version:'1'})

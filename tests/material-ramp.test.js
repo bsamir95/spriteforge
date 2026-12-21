@@ -231,8 +231,9 @@ test('project ramp rejects no explicit preset, competing manual input, bad shade
 
 test('named project ramp: CLI, SDK, REST and compact/lean MCP agree on native pixels and project provenance',async t=>{
   const temp=mkdtempSync(join(tmpdir(),'spriteforge-project-ramp-')),database=join(temp,'studio.sqlite')
-  t.after(()=>rmSync(temp,{recursive:true,force:true}))
   const {call,importAsset,select}=fixture(t,database)
+  // after hooks run in registration order: close every fixture DB before deleting its files.
+  t.after(()=>rmSync(temp,{recursive:true,force:true,maxRetries:5,retryDelay:50}))
   const opts=chooseProject(importAsset('Wheel',sources))
   select(opts)
   setProfileRamp(call,profileRamp)

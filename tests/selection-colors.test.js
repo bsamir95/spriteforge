@@ -93,8 +93,9 @@ test('requires present selection, guards stale version and transparency, and lea
 
 test('actual REST and SDK agree on swatches, exact mask PNG and applied result',async t=>{
   const temp=mkdtempSync(join(tmpdir(),'spriteforge-selection-colors-')),database=join(temp,'selection.sqlite')
-  t.after(()=>rmSync(temp,{recursive:true,force:true}))
   const {input,assetId,select}=fixture(t,database)
+  // after hooks run in registration order: close every fixture DB before deleting its files.
+  t.after(()=>rmSync(temp,{recursive:true,force:true,maxRetries:5,retryDelay:50}))
   select()
   const sdk=studio({database})
   const server=spawn(process.execPath,['server.js'],{env:{...process.env,SPRITEFORGE_DB:database,PORT:'0'}})

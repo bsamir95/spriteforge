@@ -137,8 +137,9 @@ test('reference finish protects saved pixels without moving the directional grad
 
 test('compact MCP returns the same protected-light measurements and native PNGs',async t=>{
   const dir=mkdtempSync(join(tmpdir(),'spriteforge-finish-')), database=join(dir,'fixture.sqlite')
-  t.after(()=>rmSync(dir,{recursive:true,force:true}))
   const {call,target,select,asset}=fixture(t,database)
+  // after hooks run in registration order: close every fixture DB before deleting its files.
+  t.after(()=>rmSync(dir,{recursive:true,force:true,maxRetries:5,retryDelay:50}))
   call('selection.create_mask',{assetId:asset.id,mode:'rectangle',x:4,y:4,width:2,height:3})
   call('protected_regions.save',{assetId:asset.id,name:'Leave edge intact'})
   select()

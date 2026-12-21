@@ -105,8 +105,9 @@ test('refuses protected moved and destination pixels and cannot save stale revie
 })
 test('MCP compact/lean, CLI and SDK return identical previews from shared core',async t=>{
   const temp=mkdtempSync(join(tmpdir(),'spriteforge-reshape-')), database=join(temp,'reshape.sqlite')
-  t.after(()=>rmSync(temp,{recursive:true,force:true}))
   const {call,input,select}=fixture(t,[],database)
+  // after hooks run in registration order: close every fixture DB before deleting its files.
+  t.after(()=>rmSync(temp,{recursive:true,force:true,maxRetries:5,retryDelay:50}))
   select()
   const env={...process.env,SPRITEFORGE_DB:database}
   const sdk=studio({database})

@@ -87,8 +87,9 @@ test('refuses empty or protected-only, full-layer and ambiguous overlap; refuses
 
 test('CLI, SDK and native compact/lean MCP expose identical PNGs without duplicated response payloads',async t=>{
   const temp=mkdtempSync(join(tmpdir(),'spriteforge-component-')), database=join(temp,'component.sqlite')
-  t.after(()=>rmSync(temp,{recursive:true,force:true}))
   const {call,input,select}=fixture(t,database)
+  // after hooks run in registration order: close every fixture DB before deleting its files.
+  t.after(()=>rmSync(temp,{recursive:true,force:true,maxRetries:5,retryDelay:50}))
   select()
   const env={...process.env,SPRITEFORGE_DB:database}
   const sdk=studio({database})
@@ -163,8 +164,9 @@ test('combined workflow rejects rest overlap, clear-but-protected destination, o
 
 test('combined CLI, SDK, REST and compact/lean MCP share all four exact PNGs and REST apply matches preview',async t=>{
   const temp=mkdtempSync(join(tmpdir(),'spriteforge-combined-component-')),database=join(temp,'component.sqlite')
-  t.after(()=>rmSync(temp,{recursive:true,force:true}))
   const {call,input,select}=fixture(t,database)
+  // after hooks run in registration order: close every fixture DB before deleting its files.
+  t.after(()=>rmSync(temp,{recursive:true,force:true,maxRetries:5,retryDelay:50}))
   select()
   const env={...process.env,SPRITEFORGE_DB:database,PORT:'0'}
   const sdk=studio({database})

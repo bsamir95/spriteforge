@@ -39,8 +39,9 @@ const asImage=bytes=>decode(Buffer.from(bytes,'base64'))
 
 test('editable kit preserves order and native pixel layers, saved or reopened; one Undo removes every new draft',async t=>{
   const path=mkdtempSync(join(tmpdir(),'spriteforge-editable-kit-')),database=join(path,'spriteforge.sqlite')
-  t.after(()=>rmSync(path,{recursive:true,force:true}))
   const {engine,call,assetIds}=fixture(t,database)
+  // after hooks run in registration order: close every fixture DB before deleting its files.
+  t.after(()=>rmSync(path,{recursive:true,force:true,maxRetries:5,retryDelay:50}))
   const ordered=[assetIds[1],assetIds[0],assetIds[2]]
   const originals=ordered.map(assetId=>call('render.preview',{assetId}).result.data)
   const v=call('workspace.inspect').version
@@ -129,8 +130,9 @@ test('last-member corruption, oversized decompression and stale reviews fail wit
 
 test('compact lean MCP emits one native archive resource and one native preview PNG without duplicated binary fields',async t=>{
   const temp=mkdtempSync(join(tmpdir(),'spriteforge-editable-kit-mcp-')),database=join(temp,'studio.sqlite')
-  t.after(()=>rmSync(temp,{recursive:true,force:true}))
   const {call,assetIds}=fixture(t,database)
+  // after hooks run in registration order: close every fixture DB before deleting its files.
+  t.after(()=>rmSync(temp,{recursive:true,force:true,maxRetries:5,retryDelay:50}))
   const client=new Client({name:'editable-kit-test',version:'1'})
   try{
     await client.connect(new StdioClientTransport({command:process.execPath,args:['mcp.js','--compact','--lean'],

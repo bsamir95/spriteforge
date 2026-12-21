@@ -115,10 +115,11 @@ test('partially transparent anchor pixels and adjoining mixed edges never produc
 
 test('compact/lean MCP carries native overlay and mask independently, and one reviewed select restores the same mask',async t=>{
   const temp=mkdtempSync(join(tmpdir(),'spriteforge-reference-part-')),database=join(temp,'fixture.sqlite')
-  t.after(()=>rmSync(temp,{recursive:true,force:true}))
   const {call,args}=fixture(t,{database})
   const touching=touchingFixture(t,{database})
   const refined=refinementFixture(t,{database})
+  // after hooks run in registration order: close every fixture DB before deleting its files.
+  t.after(()=>rmSync(temp,{recursive:true,force:true,maxRetries:5,retryDelay:50}))
   const client=new Client({name:'anchor-proposal-test',version:'1'})
   try{
     await client.connect(new StdioClientTransport({command:process.execPath,args:['mcp.js','--compact','--lean'],
