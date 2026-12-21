@@ -3,6 +3,7 @@ import { asset, id, register, result, rgb, tools, z } from './registry.js'
 import { bitmap, bounds, check, color, png, region } from './raster.js'
 import { findAsset, findLayer } from './store.js'
 import { materialRasterTarget } from './material-samples.js'
+import { protectedRasterMask } from './protected-regions.js'
 
 const shape={...asset,layerId:id,from:rgb,to:rgb,threshold:z.int().min(4).max(96).default(24)}
 const example={assetId:'cottage',layerId:'glass',from:'#3f3e50',to:'#698497',threshold:24}
@@ -23,17 +24,19 @@ function analyze(context,opts){
   const replacement={...raw,data:Buffer.from(raw.data)}, mask=bitmap(w,h)
   const fromRGB=color(from), toRGB=color(to), wanted=Buffer.from(fromRGB).readUInt32BE(0)
   const matches=i=>raw.data.readUInt32BE(4*i)===wanted
-  const changed=[]
+  const changed=[], protectedMask=protectedRasterMask(store,a)
+  let protectedPixels=0
   for(let i=0;i<w*h;i++){
     const at=4*i
     // Only pixels actually seen as this exact fully opaque swatch can be edited.
     if(selection.data[at+3]<128||!matches(i)||before.data.readUInt32BE(at)!==wanted||
       without.data.readUInt32BE(at)===wanted)continue
+    if(protectedMask?.data[at+3]){protectedPixels++;continue}
     replacement.data.set(toRGB,at)
     mask.data[at+3]=255
     changed.push(i)
   }
-  check(changed.length>0,'No visible pixels of that color in the selected detail')
+  check(changed.length>0,protectedPixels?'All matching pixels are in protected regions':'No visible pixels of that color in the selected detail')
   const after=store.render(a,0,undefined,new Map([[layer.id,replacement]]))
   let improved=0,worsened=0,weakBefore=0,weakAfter=0,visiblePixels=0
   const gapsBefore=[],gapsAfter=[]
@@ -59,11 +62,11 @@ function analyze(context,opts){
   }
   gapsBefore.sort((a,b)=>a-b);gapsAfter.sort((a,b)=>a-b)
   const metrics={visiblePixels,edges:gapsBefore.length,weakBefore,weakAfter,improved,worsened,
-    medianBefore:q(gapsBefore,.5),medianAfter:q(gapsAfter,.5)}
+    medianBefore:q(gapsBefore,.5),medianAfter:q(gapsAfter,.5),...(protectedPixels?{protectedPixels}:{})}
   const box=bounds(mask),pad=5
   const x=Math.max(0,box.x-pad),y=Math.max(0,box.y-pad)
   const crop={x,y,w:Math.min(w,box.x+box.w+pad)-x,h:Math.min(h,box.y+box.h+pad)-y}
-  const fingerprint=createHash('sha256').update(JSON.stringify([a.id,a.selection,layer.id,from,to,opts.threshold,metrics,crop]))
+  const fingerprint=createHash('sha256').update(JSON.stringify([a.id,a.selection,layer.id,from,to,opts.threshold,metrics,crop,a.protectedRegions]))
     .update(raw.data).update(before.data).update(after.data).digest('hex')
   return {a,layer,before,after,replacement,metrics,crop,fingerprint}
 }

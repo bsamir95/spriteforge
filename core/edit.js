@@ -579,6 +579,7 @@ edit(
   { width: size, height: size },
   { width: 96, height: 72 },
   ({ store }, o, a) => {
+    check(!a.protectedRegions?.length||(o.width===a.width&&o.height===a.height), 'Remove protected regions before resizing the canvas')
     check(
       (!a.rigs?.length && !a.skeleton) || o.width * a.height === o.height * a.width,
       'Jointed assets require proportional resizing',
