@@ -178,18 +178,24 @@ function narrowJoin(queue, membership, w, h) {
   return suspect(cols,xEdges)||suspect(rows,yEdges)
 }
 
-const anchor={...asset,layerId:id,x:coord,y:coord,useExamples:z.boolean().default(false)}
+const anchor={...asset,layerId:id,x:coord,y:coord,useExamples:z.boolean().default(false),
+  withinSelection:z.boolean().default(false)}
 const anchorExample={assetId:'drawing',layerId:'ink',x:13,y:7}
 function anchoredPart(c,o){
   const {p,store}=c
   const {a,layer,raster,composite,without,keys,unsafe,material,evidence,visiblePixels}=rasterKeys(c,{...o,mode:'color-family',strictAnchor:true})
   const {w,h,data}=raster
   const protection=protectedRasterMask(store,a)
+  const limit=o.withinSelection&&a.selection?store.pixels(a,a.selection):null
+  if(limit)for(let i=0;i<keys.length;i++)if(limit.data[i*4+3]<128){
+    keys[i]=-1;unsafe[i]=-1
+  }
   let candidate,mask,region,reason
   if(o.x<0||o.x>=w||o.y<0||o.y>=h)reason='outside-canvas'
   else{
     const start=o.y*w+o.x,key=keys[start]
-    if(key<0)reason=unsafe[start]>=0?'ambiguous-neighbor':'background'
+    if(o.withinSelection&&(!limit||limit.data[start*4+3]<128))reason='outside-selection'
+    else if(key<0)reason=unsafe[start]>=0?'ambiguous-neighbor':'background'
     else{
       const seen=new Uint8Array(keys.length),{queue,bounds}=growRegion(keys,seen,w,h,start)
       if(protection&&queue.some(i=>protection.data[i*4+3]))reason='protected-boundary'
@@ -212,14 +218,15 @@ function anchoredPart(c,o){
     }
   }
   const fingerprint=createHash('sha256')
-    .update(JSON.stringify([a.id,layer.id,a.selection,o.x,o.y,o.useExamples,reason,candidate]))
+    .update(JSON.stringify([a.id,layer.id,a.selection,o.x,o.y,o.useExamples,reason,candidate,
+      ...(o.withinSelection?['within-selection']:[])]))
     .update(raster.data).update(composite.data).update(without.data)
     .update(protection?.data??Buffer.alloc(0)).update(mask?.data??Buffer.alloc(0)).digest('hex')
   return {a,composite,candidate,region,mask,fingerprint,reason}
 }
 
 register('reference_part.preview',
-  'Preview one user-anchored, four-connected color family on a static raster layer. Abstains on blank, protected, broad or ambiguous boundaries. Material is unknown without explicit layer evidence or enough confirmed local examples. No writes or external calls.',
+  'Preview one user-anchored, four-connected color family on a static raster layer. Set withinSelection to bound it by the existing canvas mask. Abstains on blank, protected, broad or ambiguous boundaries. Material is unknown without evidence. No writes or external calls.',
   anchor,anchorExample,(c,o)=>{
     const {composite,candidate,region,mask,fingerprint,reason}=anchoredPart(c,o)
     const data=candidate?renderOverlay(composite,[region],region.id):png(composite).toString('base64')

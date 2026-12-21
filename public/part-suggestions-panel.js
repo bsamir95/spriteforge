@@ -10,6 +10,7 @@ const reasons={
   'broad-region':'The area is too broad to suggest a part. Try the lasso.',
   'ambiguous-neighbor':'Nearby pixels make the boundary unclear. Try the lasso.',
   'outside-canvas':'Pick a pixel inside the canvas.',
+  'outside-selection':'Pick a pixel inside your current canvas selection.',
 }
 
 export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translate,sameTarget,refine,lasso}) {
@@ -52,6 +53,9 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
   const x=number('Seed X · px',asset.width-1),y=number('Seed Y · px',asset.height-1)
   const examples=el('input'),exampleLabel=el('label','Compare with reviewed examples')
   examples.type='checkbox';exampleLabel.className='toggle';exampleLabel.prepend(examples)
+  const bound=el('input'),boundLabel=el('label','Limit to current canvas selection')
+  bound.type='checkbox';bound.disabled=!asset.hasSelection
+  boundLabel.className='toggle';boundLabel.hidden=!asset.hasSelection;boundLabel.prepend(bound)
   function button(label,fn){
     const n=el('button',label);n.type='button';n.addEventListener('click',fn);return n
   }
@@ -70,7 +74,8 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
   const scan=button('Preview suggested part',()=>run(async()=>{
     clear()
     if(!x.reportValidity()||!y.reportValidity())return
-    const args={assetId:asset.id,layerId:layer.id,x:x.valueAsNumber,y:y.valueAsNumber,useExamples:examples.checked}
+    const args={assetId:asset.id,layerId:layer.id,x:x.valueAsNumber,y:y.valueAsNumber,useExamples:examples.checked,
+      withinSelection:bound.checked}
     const {result,version}=await api('reference_part.preview',args)
     if(!modal.open||!sameTarget())return
     if(result.status!=='candidate'||!result.candidate){
@@ -111,12 +116,13 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
     clear()
     scan.click()
   })
-  for(const input of [x,y,examples])input.addEventListener('input',clear)
+  for(const input of [x,y,examples,bound])input.addEventListener('input',clear)
   actions.append(scan,apply,refineButton)
-  work.append(pictures,coordinates,exampleLabel,actions)
+  work.append(pictures,coordinates,exampleLabel,boundLabel,actions)
   clear()
   modal.append(el('h2',title),el('p',layer.name),
     el('p','Pick a pixel on the part, or enter its coordinates. Suggestions follow visible pixel boundaries, not object names.'),
+    el('p','Touching parts of similar colors can be grouped. Check the boundary or switch to lasso.'),
     el('p','Confirming replaces the canvas selection only. Artwork and protection stay unchanged.'),
     work,status,fallback,close)
   modal.addEventListener('close',()=>modal.remove(),{once:true})
