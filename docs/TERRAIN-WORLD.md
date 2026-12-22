@@ -1,0 +1,31 @@
+# Terrain World, v1 (opt-in mixed raster)
+
+One canonical recipe is rendered by the shared application core. The elevation
+height grid determines the width and height (4–24 cells, 32 px per cell);
+rivers/lakes/bridges and trails are expressed in world pixels. The projected
+image uses the elevation renderer's originY padding and raised surface
+projection. Routing PNG is in unprojected coordinates: white = water or bridge
+rail, black = dry ground or deck. Cliff connectivity remains in cardinal
+elevation links; links crossing blocked mask pixels are removed. Do not use the
+mask alone for elevation movement.
+
+`terrain.world.example` returns a complete example recipe. Preview validates
+the whole recipe and composes the ground/water, projected elevation and dry
+trail while preserving bridge pixels. Water and bridge footprints are
+disallowed within 5 pixels of raised/changed projected terrain. Trails that
+overlap those surfaces, wet water or bridge rails are rejected. These are
+conservative v1 constraints: water and paths are restricted to lower ground;
+the renderer does not support elevated waterfalls or grade-following paths.
+
+`terrain.world.stroke` atomically previews the existing elevation brush kinds
+(height/erase/ramp/remove-ramp), validating the complete result. `save` takes
+the reviewed fingerprint and expected project version, creates one editable
+raster draft and stores the recipe. `open` recomputes the source recipe, not
+external pixel edits. Undo removes the saved draft as one revision.
+`terrain.world.export` creates world.png, world.json (recipe, metadata, hashes),
+and routing-mask.png; there is no native tile-map claim in this export.
+
+Current map construction is an original pilot guided by the readable
+grass–shore–cliff hierarchy in Stardew Valley official media, SLYNYRD's
+top-down tile tutorial, and terrain metadata principles in Tiled and Godot.
+No third-party artwork is included. Visual quality requires further review.

@@ -1,0 +1,94 @@
+import { z, int, label, id, register, result } from './registry.js'
+import { bitmap, check, get, set, png } from './raster.js'
+import { elevationSchema, elevationRecipe, elevationStrokeSchema, editElevationStroke, renderElevation, organicElevationField } from './elevation-pilot.js'
+import { waterway } from './waterway-art.js'
+import { renderCurvedTrail } from './curved-trail.js'
+import { digest, findAsset } from './store.js'
+import { zip, jsonFile } from './pack.js'
+
+const point=z.tuple([int(-128,896),int(-128,896)])
+const riverPoint=z.tuple([int(-128,896),int(-128,896),int(16,180)])
+const pathNode=z.strictObject({x:int(0,767),y:int(0,767),width:int(6,64)})
+export const worldSchema=z.strictObject({version:z.literal(1),elevation:elevationSchema,
+  water:z.strictObject({rivers:z.array(z.array(riverPoint).min(2).max(16)).max(4),lakes:z.array(z.array(point).min(3).max(16)).max(3),bridges:z.array(z.strictObject({from:point,to:point,width:int(12,32)})).max(4).optional()}).optional(),
+  paths:z.array(z.array(pathNode).min(2).max(32)).max(16).default([])})
+export const worldExample={version:1,elevation:{version:1,heights:[
+  '00000000000000000000','00111111000000000000','00111111000000000000',
+  '00111111000000000000','00111111000000000000','00000000000000000000',
+  '00000000000000000000','00000000000000000000','00000000000000000000',
+  '00000000000000000000','00000000000000000000','00000000000000000000',
+  '00000000000000000000','00000000000000000000'],rise:24,seed:81,ramps:[[5,4]],rock:'granite',relief:'organic'},
+ water:{rivers:[[[380,0,46],[390,90,50],[430,195,45],[480,260,65],[525,340,57],[640,400,50]]],
+ lakes:[[[50,240],[106,218],[151,258],[142,320],[79,340],[42,296]]],
+ bridges:[{from:[370,195],to:[490,195],width:24}]},
+ paths:[[{x:176,y:176,width:18},{x:221,y:219,width:23},{x:258,y:240,width:22},{x:359,y:195,width:14}],
+ [{x:499,y:195,width:14},{x:557,y:207,width:22},{x:620,y:251,width:26}]]}
+
+export function renderWorld(input){
+ const r=worldSchema.parse(input), elevation=elevationRecipe(r.elevation), w=elevation.heights[0].length*32,h=elevation.heights.length*32
+ check(w>=128&&w<=768&&h>=128&&h<=768,'World requires 4–24 cells per axis')
+ const base=renderElevation(elevation), pad=base.metadata.originY
+ const flat=renderElevation({...elevation,heights:elevation.heights.map(row=>'0'.repeat(row.length)),ramps:[]})
+ const water=r.water?waterway({...r.water,width:w,height:h,seed:elevation.seed}):null
+ const trail=r.paths.length?renderCurvedTrail({width:w,height:h,seed:elevation.seed,paths:r.paths,rendererRevision:2}):null
+ const levels=elevation.relief==='organic'?organicElevationField(elevation).levels:Uint8Array.from({length:w*h},(_,i)=>+elevation.heights[Math.floor(i/w/32)][Math.floor(i%w/32)])
+ const altered=new Uint8Array(w*h)
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const b=((y+pad)*w+x)*4,n=y*w+x
+  altered[n]=levels[n]>0||elevation.heights[y>>5][x>>5]!=='0'||base.image.data.readUInt32LE(b)!==flat.image.data.readUInt32LE(b)?1:0
+ }
+ const output=bitmap(w,h+pad);base.image.data.copy(output.data)
+ const routing=bitmap(w,h)
+ const waterBlocked=water?(water.routing??water.mask):null
+ const clear=(x,y)=>x>=0&&x<w&&y>=0&&y<h
+ function affected(x,y){
+  for(let dy=-5;dy<=5;dy++)for(let dx=-5;dx<=5;dx++)if(clear(x+dx,y+dy)&&altered[(y+dy)*w+x+dx])return true
+  return false
+ }
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const n=y*w+x,b=n*4,visual=((y+pad)*w+x)*4
+  const wet=!!water?.mask.data[b],deck=!!water?.deckMask?.data[b],blocked=!!waterBlocked?.data[b]
+  if((wet||deck)&&affected(x,y))check(false,'Water or bridge is too close to elevated or projected terrain')
+  set(routing,x,y,blocked?[255,255,255,255]:[0,0,0,255])
+  if(water&&!altered[n])water.image.data.copy(output.data,visual,b,b+4)
+  if(trail?.trail.data[b+3]){
+   check(!altered[n],'Trail overlaps elevated or projected terrain')
+   check(!blocked,'Trail intersects blocked water or a bridge railing')
+   if(!deck)trail.trail.data.copy(output.data,visual,b,b+4)
+  }
+ }
+ const freeCell=({x,y})=>!waterBlocked||!waterBlocked.data[( (y*32+16)*w+x*32+16)*4]
+ const links=base.metadata.links.filter(([a,b])=>{
+   if(!freeCell({x:a[0],y:a[1]})||!freeCell({x:b[0],y:b[1]}))return false
+   for(let i=0;i<=32;i++){const x=a[0]*32+16+(b[0]-a[0])*i,y=a[1]*32+16+(b[1]-a[1])*i;if(!clear(x,y)||routing.data[(y*w+x)*4])return false}
+   return true
+ })
+ const meta={...base.metadata,width:w,height:h+pad,worldWidth:w,worldHeight:h,originY:pad,links,blockedCells:base.metadata.anchors.filter(a=>!freeCell(a)).map(a=>[a.x,a.y]),crossings:water?.crossings??[],routingMask:{file:'routing-mask.png',white:'water or railing',black:'dry or deck',coordinates:'world pixels; elevation links separately enforce cliffs'},composition:'waterway ground / elevation silhouette / dry trail; bridge preserved'}
+ return {recipe:{...r,elevation},image:output,routing,metadata:meta}
+}
+function preview(recipe){
+ const p=renderWorld(recipe),bytes=png(p.image)
+ return {recipe:p.recipe,metadata:p.metadata,data:bytes.toString('base64'),mimeType:'image/png',fileName:'world.png',fingerprint:digest(bytes)}
+}
+register('terrain.world.example','Example mixed terrain recipe. Separate dry and raised regions.',{}, {},()=>({recipe:worldExample}),'read')
+register('terrain.world.preview','Preview composed mixed terrain, bounded raster recipe.',{recipe:worldSchema},{recipe:worldExample},(_,{recipe})=>preview(recipe),'preview')
+register('terrain.world.stroke','Preview an atomic elevation stroke and validate all water/trail constraints.',{recipe:worldSchema,stroke:elevationStrokeSchema},{recipe:worldExample,stroke:{kind:'height',height:1,points:[[2,2]]}},(_,{recipe,stroke})=>{
+ const e=editElevationStroke(recipe.elevation,stroke)
+ return {...preview({...recipe,elevation:e.recipe}),selectedCells:e.selectedCells,changedCells:e.changedCells}
+},'preview')
+register('terrain.world.save','Save a reviewed mixed terrain raster with replayable recipe.',{recipe:worldSchema,fingerprint:z.string().regex(/^[a-f0-9]{64}$/),name:label.default('Mixed terrain')},{recipe:worldExample,name:'Mixed terrain'},({p,store},args)=>{
+ check(args.expectedVersion!==undefined,'Preview the world before saving')
+ const w=renderWorld(args.recipe),hash=digest(png(w.image))
+ check(hash===args.fingerprint,'World pixels changed; preview again','CONFLICT')
+ const a=store.add(p,args.name,'Terrain',[{name:'Mixed terrain',image:w.image}],{source:'Terrain world',worldSource:{recipe:w.recipe,fingerprint:hash}})
+ return {...result(a),metadata:w.metadata}
+})
+register('terrain.world.open','Open the saved source recipe; raster edits remain separate.',{assetId:id},{assetId:'mixed-terrain'},({p},args)=>{
+ const a=findAsset(p,args.assetId)
+ check(a.worldSource?.recipe,'Asset has no world recipe')
+ return preview(a.worldSource.recipe)
+},'read')
+register('terrain.world.export','Export mixed raster, canonical recipe and world-pixel routing mask (not a native tile map).',{recipe:worldSchema},{recipe:worldExample},(_,{recipe})=>{
+ const p=renderWorld(recipe),rendered=png(p.image),routing=png(p.routing)
+ return {data:Buffer.from(zip({'world.png':rendered,'routing-mask.png':routing,'world.json':jsonFile({recipe:p.recipe,metadata:p.metadata,sha256:{png:digest(rendered),routing:digest(routing)}})})).toString('base64'),mimeType:'application/zip',fileName:'terrain-world.zip',metadata:p.metadata}
+},'read')
