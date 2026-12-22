@@ -12,3 +12,13 @@
 - Materiallar: təkrarsız, bir-biri ilə birləşən piksel qrupları; materialın özünə uyğun kontur və tonlar.
 - Növbəti mərhələlər: çay/göl və körpü, animasiyalı su və şəlalə, çoxmateriallı fırça və undo, Tiled/Godot/Phaser, UI/CLI/SDK/MCP uyğunluğu. Hər biri yalnız yoxlanmış faktlar əsasında tamamlanmış sayılır.
 - Hər stabil commit ayrıca, yoxlanmış Git arxivi kimi ehtiyat nüsxəyə köçürülür. Main və yayımlanan versiya ayrıca razılıq olmadan dəyişdirilmir.
+
+## İlk bərpa mərhələsi
+
+- Rev8: qumlu sahil, dayaz və dərin su üçün ayrı rəng zolaqları, Blob47 variantları.
+- Rev9: ot/torpaq üçün beş-beş alternativ, köhnə reseptlər eyni qalır.
+- `terrain.trail.preview/save`: sərbəst qıvrımlı yollar, ayrıca raster qatlar; ikinci art reviziyası daha sakit torpaq görünüşü verir.
+- `terrain.elevation.preview/stroke/save`: 0–3 səviyyəli relyef, üzvi kontur, cənub rampası və atomik hündürlük fırçası. Qrafik keçid məlumatı var; real oyun hərəkəti hələ inteqrasiya olunmayıb.
+- `terrain.waterway.preview/export`: sərbəst çay/göl, müxtəlif enli qollar və su maskası, ayrıca PNG/JSON ixracı.
+
+Bu hissələrin yeni pilotları əvvəlki itkin mənbə kodunun tam əvəzi deyil. Fırçanın ekran üzərində interaktiv istifadəsi, bütün bu elementlərin tək xəritədə redaktəsi, su animasiyası, şəlalə, çoxmateriallı terrain, canlı oyun mühərriki keçidləri və Phaser sınağı hələ tamamlanmayıb. Dinamik brauzer yoxlaması cari mühitdə Chromium icra faylı olmadığından işə salınmadı.
