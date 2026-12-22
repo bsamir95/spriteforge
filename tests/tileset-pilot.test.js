@@ -368,13 +368,11 @@ test(
       projectId,
       patch: { locked: true, palette },
     });
-    const params = {
-      system: "blob47",
-      seed,
-      edgeStyle: "rounded",
-      preset: "project",
-      grid,
-    };
+    const paramsList = [
+      { system: "blob47", seed, edgeStyle: "rounded", preset: "project", grid },
+      { system: "blob47", seed, edgeStyle: "rounded", preset: "shore", surface: "sandy", grid },
+      { system: "blob47", seed, edgeStyle: "rounded", preset: "shore", materialPair: "grass-soil-organic", grid },
+    ];
     const before = await app.call("workspace.inspect", { projectId });
     server = await testServer(database);
     await mcp.connect(
@@ -384,7 +382,7 @@ test(
         env,
       }),
     );
-    for (const tool of ["tileset.preview", "tileset.export"]) {
+    for (const params of paramsList) for (const tool of ["tileset.preview", "tileset.export"]) {
       const sdk = (await app.call(tool, { ...params, projectId })).result;
       const cli = spawnSync(process.execPath, ["cli.js", tool, "-"], {
         env,
