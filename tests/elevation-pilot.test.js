@@ -143,3 +143,15 @@ test('SDK brush preview leaves project version untouched and save advances exact
     assert.deepEqual(save.result.asset.elevationSource.recipe,stroke.result.recipe)
   }finally{client.close()}
 })
+
+test('organic art revision 2 preserves graph, projection and legacy opacity exactly',()=>{
+  const old=renderElevation({...elevationExample,relief:'organic'})
+  const explicit=renderElevation({...elevationExample,relief:'organic',artRevision:1})
+  const next=renderElevation({...elevationExample,relief:'organic',artRevision:2})
+  assert.deepEqual(old.image.data,explicit.image.data)
+  assert.notDeepEqual(old.image.data,next.image.data)
+  assert.deepEqual(next.metadata,old.metadata)
+  assert.deepEqual(next.image.data,renderElevation({...elevationExample,relief:'organic',artRevision:2}).image.data)
+  for(let i=3;i<old.image.data.length;i+=4)assert.equal(next.image.data[i],old.image.data[i])
+  assert.throws(()=>renderElevation({...elevationExample,artRevision:2}))
+})

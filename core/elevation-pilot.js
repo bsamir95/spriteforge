@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { z, int, label, register, result } from './registry.js'
 import { bitmap, check, color, get, line, png, set } from './raster.js'
+import { naturalGrass } from './waterway-natural-art.js'
 import { naturalMaterialTile } from './natural-shore-art.js'
 
 const S = 32
@@ -13,11 +14,13 @@ export const elevationSchema = z.strictObject({
   ramps: z.array(xy).max(64).default([]),
   rock: z.enum(['granite','sandstone']).default('granite'),
   relief: z.literal('organic').optional(),
+  artRevision: z.union([z.literal(1),z.literal(2)]).optional(),
 })
 const at = (r,x,y) => r.heights[y]?.[x] === undefined ? undefined : +r.heights[y][x]
 const key = (x,y) => x + ',' + y
 export function elevationRecipe(input) {
   const r = elevationSchema.parse(input)
+  check(r.artRevision!==2||r.relief==='organic','Art revision 2 requires organic relief')
   check(r.heights.every(row => row.length === r.heights[0].length), 'Elevation rows must share a width')
   const seen = new Set()
   for (const [x,y] of r.ramps) {
@@ -54,6 +57,24 @@ function stonePixel(x,d,total,r) {
   const tone=d<2?1:d>=total-2?0:crease?1:edge===0&&n%3===0?1:edge===1&&n%3===0?4:2+n%3
   return ramp[tone]
 }
+// Faceted pixel clusters follow the exposed face, with a darker basal
+// contact and coherent sediment joints. No change to projection or geometry.
+function facetedStone(x,d,total,r) {
+  const ramp=r.rock==='sandstone'?sandstone:granite
+  if(d<2)return ramp[1]
+  if(d>=total-2)return ramp[0]
+  const stratum=d+Math.round(1.6*Math.sin(x/15)+1.5*Math.sin(x/8))
+  const band=Math.floor(stratum/8), offset=hash(band*149+r.seed)%17
+  const shift=x+offset+Math.floor(d/4)
+  const block=Math.floor(shift/17),fract=((shift%17)+17)%17,n=hash(block*917+band*183+r.seed)
+  const depth=((stratum%8)+8)%8
+  if(depth===7)return ramp[1]
+  if(fract===0&&n%5!==0)return ramp[1]
+  if(fract<=2&&n%5!==0)return ramp[4]
+  if(depth===0&&n%3===0)return ramp[4]
+  if(depth>=5&&n%2===0)return ramp[2]
+  return ramp[2+n%3]
+}
 // Sample nested bilinear level sets in world space; every tile center remains
 // on its declared level. Protected connectors retain exact cell boundaries.
 export function organicElevationField(input) {
@@ -83,6 +104,7 @@ export function organicElevationField(input) {
 }
 function renderOrganic(r) {
   const {width:w,height:h,levels}=organicElevationField(r),pad=r.rise*3
+  const refined=r.artRevision===2
   const image=bitmap(w,h+pad), ramps=new Set(r.ramps.map(p=>key(...p)))
   const grass=Array.from({length:8},(_,v)=>naturalMaterialTile('grass',S,r.seed,v))
   const lvl=(x,y)=>x<0||y<0||x>=w||y>=h?undefined:levels[y*w+x]
@@ -92,21 +114,24 @@ function renderOrganic(r) {
     const level=lvl(x,y), cx=x>>5,cy=y>>5,px=x%S,py=y%S, slope=ramps.has(key(cx,cy))
     const sy=pad+y-grade(x,y), nextGrade=grade(x,y+1)
     const g=grass[hash(cx*17+cy*791+r.seed)%grass.length]
-    let c=tint(get(g,px,py),level*13)
+    let c=tint(refined?naturalGrass(x,y,r.seed):get(g,px,py),level*(refined?8:13))
     const west=lvl(x-1,y)??level,east=lvl(x+1,y)??level,north=lvl(x,y-1)??level,south=lvl(x,y+1)??0
     if(west<level||north<level) c=tint(c,10)
     if(east<level||south<level) c=tint(c,-30)
+    if(refined&&(lvl(x,y+2)??level)<level&&!slope)c=tint(c,-10)
+    if(refined&&(lvl(x,y-5)??level)>level&&!slope)c=tint(c,-8)
     if(!slope && (lvl(x,y-3)??level)>level) c=tint(c,-18)
     if(slope) {
       const mid=16+Math.round(2*Math.sin(py/10)), half=10+Math.floor(py/18),d=Math.abs(px-mid)
       if(d<half)c=soil[1+(py<21?1:0)+(hash(Math.floor(x/7)+Math.floor(y/6)*179+r.seed)%9===0?1:0)]
+      if(refined&&d<half&&hash(Math.floor(x/3)+Math.floor(y/2)*571+r.seed)%23===0)c=soil[0]
       else if(d===half)c=tint(c,-19)
       else if(d===half+1)c=tint(c,9)
     }
     set(image,x,sy,c)
     const drop=Math.max(0,grade(x,y)-nextGrade)
     for(let d=0;d<drop;d++) {
-      let face=slope?c:stonePixel(x,d,drop,r)
+      let face=slope?c:refined?facetedStone(x,d,drop,r):stonePixel(x,d,drop,r)
       if(!slope&&d===0&&hash(Math.floor(x/4)+r.seed+y*113)%3===0) face=tint(get(g,px,py),-26)
       set(image,x,sy+1+d,face)
     }
