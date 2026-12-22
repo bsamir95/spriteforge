@@ -41,7 +41,7 @@ Referanslar (yalnız bədii və texniki prinsiplər):
 
 Heç bir xarici oyun asseti köçürülmür. Bütün yeni render Moto/SDK vasitəsilə SpriteForge-un özündə yaranır.
 
-## Qəbul nəticələri (01:05 Bakı, son ümumi sınaq gözlənilir)
+## Qəbul nəticələri (01:09 Bakı, yekun təsdiq)
 
 | № | Vəziyyət | Doğrulanan nəticə / məhdudiyyət |
 |---:|---|---|
@@ -64,8 +64,14 @@ Heç bir xarici oyun asseti köçürülmür. Bütün yeni render Moto/SDK vasit�
 | 17 | Bloklandı | Phaser paketi və real keyboard ssenarisi var, Chromium socket məhdudiyyəti və cloud browser localhost xətası səbəbindən canlı icra mümkün deyil. |
 | 18 | Hazır, məhdud | Native Tiled 1.11.0 raster crop exact, əlavə şəffaf alt padding, 404 route obyekti round-trip: exact. Vahid səhnə raster+obyektlərdir; əvvəlki Blob47 native atelier ayrıca saxlanılır. |
 | 19 | Qismən | SDK/CLI/REST/compact MCP byte parity, real HTTP, UI dinamik yoxlama çatışmır. |
-| 20 | Yoxlama | Kiçik və 24×24 map, material/dekor/motion/3 export proof, native vizual baxış, ehtiyat nüsxələr. Son regresiya gedir. |
+| 20 | Hazır, məhdud | Kiçik və 24×24 map, material/dekor/motion/3 export proof, native vizual baxış, ehtiyat nüsxələr. 352/352 regresiya keçdi; brauzer/Phaser runtime bloklandı. |
 
 Əlavə paralel personaj: uyğun skeletlərdə müxtəlif kadr sayı və müddətinə görə normalizə olunmuş zamanla pose transfer; Godot 4 kadr/timing/events. Müstəqil custom Orc: 4 istiqamət, 572 kadr, 2288 IK kontaktı, 156 nümunədə avadanlıq/ayaq kəsilməsi yoxdur. Görünüşə əsaslandırılmış yeni qüsur tapılmadığı üçün işlək render alqoritmi boş yerə dəyişdirilmədi.
 
 Vizual qiymət: əvvəlkindən daha təbii ot, birləşən yol/körpü/rampa, oxunaqlı su və materiallar; hələ böyük kommersiya oyun paketinin vizual səviyyəsi deyil. Xüsusilə bütün istiqamətli relyef, daha mürəkkəb material keçidləri, canlı UI istifadəsi və sərbəst oyun fizikasında əlavə iş lazımdır. Native Tiled sübutu üçün `scripts/check-world-tiled-native.js`, bütün qarışıq qatlar üçün `scripts/check-terrain-pro-integration.js`, canlı Godot dövrü üçün `scripts/check-world-motion-godot.js <world.json>`.
+
+### Son yoxlama
+
+- Kod snapshot: `ea0d7c0`. Təmiz Git bundle clone, `SPRITEFORGE_TILESET_ROUTE_CHECK=1 node --test --test-concurrency=3 tests/*.test.js`: 352/352, 0 uğursuz, 0 buraxılmış.
+- Qarışıq material/dekor xəritəsinin native Godot 4.8 animasiyalı sınağı və Tiled 1.11.0 raster/route round-trip sınağı ayrıca keçdi.
+- Agentlər və müstəqil QA vizual olaraq nəticəni yoxladı. Eyni anda çox geniş ot sahəsi və dekorasiyanın azlığı, qısa cənub üzlü qayalıqlar hələ referans səviyyəsində deyil. Bu mərhələ bağlanır; yeni sınaq olmadan növbəti keyfiyyət iddiası verilmir.
