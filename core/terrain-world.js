@@ -5,13 +5,14 @@ import { waterway } from './waterway-art.js'
 import { renderCurvedTrail } from './curved-trail.js'
 import { digest, findAsset } from './store.js'
 import { zip, jsonFile } from './pack.js'
+import { materialMapSchema,materialStrokeSchema,materialRows,materialEligibility,validateMaterials,editMaterialStroke,drawWorldMaterial } from './world-material.js'
 
 const point=z.tuple([int(-128,896),int(-128,896)])
 const riverPoint=z.tuple([int(-128,896),int(-128,896),int(16,180)])
 const pathNode=z.strictObject({x:int(0,767),y:int(0,767),width:int(6,64)})
 export const worldSchema=z.strictObject({version:z.literal(1),elevation:elevationSchema,
   water:z.strictObject({artRevision:z.union([z.literal(1),z.literal(2)]).optional(),rivers:z.array(z.array(riverPoint).min(2).max(16)).max(4),lakes:z.array(z.array(point).min(3).max(16)).max(3),bridges:z.array(z.strictObject({from:point,to:point,width:int(12,32)})).max(4).optional()}).optional(),
-  paths:z.array(z.array(pathNode).min(2).max(32)).max(16).default([])})
+  paths:z.array(z.array(pathNode).min(2).max(32)).max(16).default([]),materials:materialMapSchema.optional()})
 export const worldExample={version:1,elevation:{version:1,heights:[
   '00000000000000000000','00111111000000000000','00111111000000000000',
   '00111111000000000000','00111111000000000000','00000000000000000000',
@@ -57,6 +58,8 @@ export function renderWorld(input){
   const b=((y+pad)*w+x)*4,n=y*w+x
   altered[n]=levels[n]>0||elevation.heights[y>>5][x>>5]!=='0'||base.image.data.readUInt32LE(b)!==flat.image.data.readUInt32LE(b)?1:0
  }
+ const matRows=materialRows(r),materialEligible=materialEligibility(w,h,altered,water)
+ validateMaterials(matRows,materialEligible)
  const output=bitmap(w,h+pad);base.image.data.copy(output.data)
  const routing=bitmap(w,h)
  const waterBlocked=water?(water.routing??water.mask):null
@@ -71,6 +74,7 @@ export function renderWorld(input){
   if((wet||deck)&&affected(x,y))check(false,'Water or bridge is too close to elevated or projected terrain')
   set(routing,x,y,blocked?[255,255,255,255]:[0,0,0,255])
   if(water&&!altered[n])water.image.data.copy(output.data,visual,b,b+4)
+  if(r.materials)drawWorldMaterial(output,x,y,pad,matRows,elevation.seed)
   if(trail?.trail.data[b+3]){
    check(!altered[n]||dryApron[n],'Trail overlaps elevated or projected terrain')
    check(!blocked,'Trail intersects blocked water or a bridge railing')
@@ -84,7 +88,7 @@ export function renderWorld(input){
    return true
  })
  const meta={...base.metadata,width:w,height:h+pad,worldWidth:w,worldHeight:h,originY:pad,links,blockedCells:base.metadata.anchors.filter(a=>!freeCell(a)).map(a=>[a.x,a.y]),crossings:water?.crossings??[],routingMask:{file:'routing-mask.png',white:'water or railing',black:'dry or deck',coordinates:'world pixels; elevation links separately enforce cliffs'},composition:'waterway ground / elevation silhouette / dry trail; bridge preserved'}
- return {recipe:{...r,elevation},image:output,routing,metadata:meta}
+ return {recipe:{...r,elevation},image:output,routing,metadata:meta,materialEligible}
 }
 function preview(recipe){
  const p=renderWorld(recipe),bytes=png(p.image)
@@ -95,6 +99,10 @@ register('terrain.world.preview','Preview composed mixed terrain, bounded raster
 register('terrain.world.stroke','Preview an atomic elevation stroke and validate all water/trail constraints.',{recipe:worldSchema,stroke:elevationStrokeSchema},{recipe:worldExample,stroke:{kind:'height',height:1,points:[[2,2]]}},(_,{recipe,stroke})=>{
  const e=editElevationStroke(recipe.elevation,stroke)
  return {...preview({...recipe,elevation:e.recipe}),selectedCells:e.selectedCells,changedCells:e.changedCells}
+},'preview')
+register('terrain.world.material_stroke','Preview a dry level-zero material stroke or connected fill, with atomic overlap rejection.',{recipe:worldSchema,stroke:materialStrokeSchema},{recipe:worldExample,stroke:{kind:'soil',points:[[0,0]]}},(_,{recipe,stroke})=>{
+ const initial=renderWorld(recipe),e=editMaterialStroke(initial.recipe,stroke,initial.materialEligible)
+ return {...preview(e.recipe),selectedCells:e.selectedCells,changedCells:e.changedCells}
 },'preview')
 register('terrain.world.save','Save a reviewed mixed terrain raster with replayable recipe.',{recipe:worldSchema,fingerprint:z.string().regex(/^[a-f0-9]{64}$/),name:label.default('Mixed terrain')},{recipe:worldExample,name:'Mixed terrain'},({p,store},args)=>{
  check(args.expectedVersion!==undefined,'Preview the world before saving')

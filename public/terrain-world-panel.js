@@ -14,7 +14,7 @@ export function openTerrainWorld({dialog,esc,api,change,download,s,selectedAsset
     '<label class="control">'+q('World name')+'<input name="worldName" value="River world" maxlength="120"></label>'+btn('save','Save world copy')+btn('export','Export world ZIP')+'</div>'+
     '<div class="world-layout"><section><h3>'+q('Logical map')+'</h3>'+
     '<div class="world-brushes"><label class="control">'+q('Tool')+'<select name="worldTool">'+
-    [['height','Height'],['erase','Erase height'],['ramp','Ramp'],['remove-ramp','Remove ramp'],['path','Trail points'],['river','River points'],['lake','Lake outline'],['bridge','Bridge endpoints']].map(([v,l])=>'<option value="'+v+'">'+q(l)+'</option>').join('')+'</select></label>'+
+    [['height','Height'],['erase','Erase height'],['ramp','Ramp'],['remove-ramp','Remove ramp'],['soil','Soil brush'],['gravel','Gravel brush'],['flagstone','Flagstone brush'],['grass','Grass erase'],['path','Trail points'],['river','River points'],['lake','Lake outline'],['bridge','Bridge endpoints']].map(([v,l])=>'<option value="'+v+'">'+q(l)+'</option>').join('')+'</select></label>'+
     '<label class="control">'+q('Height')+'<input name="worldHeight" type="number" value="1" min="0" max="3"></label>'+
     '<label class="control">'+q('Radius')+'<input name="worldRadius" type="number" value="0" min="0" max="2"></label>'+
     '<label class="toggle"><input type="checkbox" name="worldFill">'+q('Connected fill')+'</label>'+
@@ -34,6 +34,7 @@ export function openTerrainWorld({dialog,esc,api,change,download,s,selectedAsset
   const status=message=>{if(active())$('#world-status').textContent=message}
   const clone=x=>JSON.parse(JSON.stringify(x))
   const tool=()=>e.worldTool.value
+  const materialTool=()=>['soil','gravel','flagstone','grass'].includes(tool())
   const isFeature=()=>['path','river','lake','bridge'].includes(tool())
   function controls(){
     for(const b of form.querySelectorAll('[data-world]')){
@@ -44,8 +45,8 @@ export function openTerrainWorld({dialog,esc,api,change,download,s,selectedAsset
     e.worldTool.disabled=working||!accepted
     e.worldRock.disabled=working||!accepted
     e.worldHeight.disabled=working||tool()!=='height'
-    e.worldRadius.disabled=working||!['height','erase'].includes(tool())||e.worldFill.checked
-    e.worldFill.disabled=working||!['height','erase'].includes(tool())
+    e.worldRadius.disabled=working||!['height','erase'].includes(tool())&&!materialTool()||e.worldFill.checked
+    e.worldFill.disabled=working||!['height','erase'].includes(tool())&&!materialTool()
     e.worldWidth.disabled=working||!['path','river','bridge'].includes(tool())
     const range=tool()==='path'?[6,64]:tool()==='bridge'?[12,32]:[16,180]
     e.worldWidth.min=range[0];e.worldWidth.max=range[1]
@@ -66,8 +67,9 @@ export function openTerrainWorld({dialog,esc,api,change,download,s,selectedAsset
     const blocked=new Set((result.metadata.blockedCells||[]).map(p=>p.join(',')))
     heights.forEach((row,y)=>[...row].forEach((h,x)=>{
       const cell=document.createElement('button');cell.type='button';cell.dataset.x=x;cell.dataset.y=y;cell.dataset.height=h;cell.classList.toggle('blocked',blocked.has([x,y].join(',')))
-      cell.textContent=ramps.some(p=>p[0]===x&&p[1]===y)?'↘':h
-      cell.setAttribute('aria-label',q('Cell')+' '+x+','+y+' '+q('Height')+' '+h);grid.append(cell)
+      const material=result.recipe.materials?.[y]?.[x]??'g';cell.dataset.material=material
+      cell.textContent=ramps.some(p=>p[0]===x&&p[1]===y)?'↘':material==='g'?h:material.toUpperCase()
+      cell.setAttribute('aria-label',q('Cell')+' '+x+','+y+' '+q('Height')+' '+h+' '+q(({g:'Grass',s:'Soil',v:'Gravel',f:'Flagstone'})[material]));grid.append(cell)
     }))
     img.src='data:image/png;base64,'+result.data
     const m=result.metadata
@@ -112,7 +114,7 @@ export function openTerrainWorld({dialog,esc,api,change,download,s,selectedAsset
     const kind=tool(),isRamp=kind==='ramp'||kind==='remove-ramp',fill=!isRamp&&e.worldFill.checked
     const st={kind,points:fill?[cells[0]]:cells,radius:isRamp||fill?0:Number(e.worldRadius.value),selection:fill?'fill':'stroke'}
     if(kind==='height')st.height=Number(e.worldHeight.value)
-    await request('terrain.world.stroke',{recipe:accepted.recipe,stroke:st})
+    await request(materialTool()?'terrain.world.material_stroke':'terrain.world.stroke',{recipe:accepted.recipe,stroke:st})
   }
   grid.addEventListener('pointerdown',ev=>{
     if(working||!accepted||ev.button!==0)return

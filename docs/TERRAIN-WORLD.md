@@ -29,3 +29,6 @@ Current map construction is an original pilot guided by the readable
 grass–shore–cliff hierarchy in Stardew Valley official media, SLYNYRD's
 top-down tile tutorial, and terrain metadata principles in Tiled and Godot.
 No third-party artwork is included. Visual quality requires further review.
+
+### Dry ground materials
+An optional `materials` map matches the elevation grid, with character codes `g` (grass), `s` (soil), `v` (gravel), `f` (flagstone). Old recipes lacking the field retain their exact raster. The browser Material brush uses the same core operation `terrain.world.material_stroke` with `stroke:{kind:'soil'|'gravel'|'flagstone'|'grass',points:[[x,y]],radius:0,selection:'stroke'|'fill'}`. Four-neighbour fill is bounded by eligible dry flat cells and the existing material. A stroke touching blocked cells is rejected atomically; grass erases material. All rendered material pixels remain within painted tiles, and trails render above material. The renderer protects an 8 px buffer around water, bridges and altered elevation. This intentionally conservative first pass supports only level-zero ground; it is not a native autotile atlas or multi-height painter. Saved recipe replay preserves material and does not change routing. Visually inspect a preview before saving.
