@@ -15,7 +15,7 @@ trail while preserving bridge pixels. Water and bridge footprints are
 disallowed within 5 pixels of raised/changed projected terrain. Trails that
 overlap those surfaces, wet water or bridge rails are rejected. These are
 conservative v1 constraints: water and paths are restricted to lower ground;
-the renderer does not support elevated waterfalls or grade-following paths.
+the renderer does not support elevated waterfalls or grade-following paths. A trail may meet the dry lower apron of an organic south-facing ramp only where the projected renderer proves the final pixel belongs to level-zero ground, not an occluding cliff or ramp face.
 
 `terrain.world.stroke` atomically previews the existing elevation brush kinds
 (height/erase/ramp/remove-ramp), validating the complete result. `save` takes

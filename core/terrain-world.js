@@ -17,11 +17,11 @@ export const worldExample={version:1,elevation:{version:1,heights:[
   '00111111000000000000','00111111000000000000','00000000000000000000',
   '00000000000000000000','00000000000000000000','00000000000000000000',
   '00000000000000000000','00000000000000000000','00000000000000000000',
-  '00000000000000000000','00000000000000000000'],rise:24,seed:81,ramps:[[5,4]],rock:'granite',relief:'organic'},
- water:{rivers:[[[380,0,46],[390,90,50],[430,195,45],[480,260,65],[525,340,57],[640,400,50]]],
+  '00000000000000000000','00000000000000000000'],rise:24,seed:81,ramps:[[5,4]],rock:'granite',relief:'organic',artRevision:2},
+ water:{artRevision:2,rivers:[[[380,0,46],[390,90,50],[430,195,45],[480,260,65],[525,340,57],[640,400,50]]],
  lakes:[[[50,240],[106,218],[151,258],[142,320],[79,340],[42,296]]],
  bridges:[{from:[370,195],to:[490,195],width:24}]},
- paths:[[{x:176,y:172,width:12},{x:221,y:219,width:23},{x:258,y:240,width:22},{x:345,y:195,width:14},{x:370,y:195,width:12}],
+ paths:[[{x:176,y:164,width:8},{x:221,y:219,width:23},{x:258,y:240,width:22},{x:345,y:195,width:14},{x:370,y:195,width:12}],
  [{x:490,y:195,width:12},{x:520,y:195,width:14},{x:557,y:207,width:22},{x:620,y:251,width:26}]]}
 
 export function renderWorld(input){
@@ -32,6 +32,26 @@ export function renderWorld(input){
  const water=r.water?waterway({...r.water,width:w,height:h,seed:elevation.seed}):null
  const trail=r.paths.length?renderCurvedTrail({width:w,height:h,seed:elevation.seed,paths:r.paths,rendererRevision:2}):null
  const levels=elevation.relief==='organic'?organicElevationField(elevation).levels:Uint8Array.from({length:w*h},(_,i)=>+elevation.heights[Math.floor(i/w/32)][Math.floor(i%w/32)])
+ // Explicitly track the final projected source of each pixel for organic ramps.
+ // Match organic renderer's grade, row order and face writes exactly. Only
+ // the rendered dry lower apron immediately south of an actual ramp can
+ // accept a trail over altered *shaded grass*, never a projected cliff face.
+ const dryApron=new Uint8Array(w*h)
+ if(elevation.relief==='organic'&&elevation.ramps.length){
+  const rampKeys=new Set(elevation.ramps.map(([x,y])=>x+','+y))
+  const owners=new Uint8Array(w*(h+pad))
+  const grade=(x,y)=>y>=h?0:rampKeys.has((x>>5)+','+(y>>5))?Math.round((levels[y*w+x]-(y%32)/32)*elevation.rise):levels[y*w+x]*elevation.rise
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   const g=grade(x,y),sy=pad+y-g,drop=Math.max(0,g-grade(x,y+1))
+   owners[sy*w+x]=levels[y*w+x]===0&&g===0?1:0
+   for(let d=0;d<drop;d++)if(sy+1+d<h+pad)owners[(sy+1+d)*w+x]=0
+  }
+  for(const [rx,ry] of elevation.ramps){
+   if(elevation.heights[ry+1]?.[rx]!=='0')continue
+   for(let y=(ry+1)*32;y<Math.min(h,(ry+1)*32+8);y++)for(let x=rx*32+8;x<rx*32+24;x++)
+    if(owners[(y+pad)*w+x]&&levels[y*w+x]===0)dryApron[y*w+x]=1
+  }
+ }
  const altered=new Uint8Array(w*h)
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
   const b=((y+pad)*w+x)*4,n=y*w+x
@@ -52,7 +72,7 @@ export function renderWorld(input){
   set(routing,x,y,blocked?[255,255,255,255]:[0,0,0,255])
   if(water&&!altered[n])water.image.data.copy(output.data,visual,b,b+4)
   if(trail?.trail.data[b+3]){
-   check(!altered[n],'Trail overlaps elevated or projected terrain')
+   check(!altered[n]||dryApron[n],'Trail overlaps elevated or projected terrain')
    check(!blocked,'Trail intersects blocked water or a bridge railing')
    if(!deck)trail.trail.data.copy(output.data,visual,b,b+4)
   }

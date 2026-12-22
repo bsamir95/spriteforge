@@ -49,3 +49,21 @@ test('optional flat dry world maintains exact elevation pixels',()=>{
  assert.equal(a.image.w,128);assert.equal(a.routing.h,128)
  assert.equal(a.metadata.blockedCells.length,0)
 })
+test('world art v2 preserves v1 routing and graph with distinct artwork',()=>{
+ const old=structuredClone(worldExample)
+ old.elevation.artRevision=1;old.water.artRevision=1
+ const a=renderWorld(old),b=renderWorld(worldExample)
+ assert.deepEqual(a.routing,b.routing)
+ assert.deepEqual(a.metadata.links,b.metadata.links)
+ assert.notDeepEqual(a.image.data,b.image.data)
+})
+test('ramp approach overlays only the rendered dry lower apron, not the ramp face',()=>{
+ const withPaths=renderWorld(worldExample),empty=renderWorld({...worldExample,paths:[]})
+ const pad=withPaths.metadata.originY
+ // Ramp ends at lower-world y160, its visible raised slope must remain intact.
+ for(let y=104;y<160;y++)for(let x=164;x<188;x++)
+  assert.deepEqual(get(withPaths.image,x,pad+y),get(empty.image,x,pad+y))
+ assert.notDeepEqual(get(withPaths.image,176,pad+160),get(empty.image,176,pad+160))
+ const bad=structuredClone(worldExample);bad.paths[0][0]={x:176,y:154,width:16}
+ assert.throws(()=>renderWorld(bad),/Trail overlaps elevated/)
+})
