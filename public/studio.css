@@ -1691,3 +1691,5 @@ body.focus #first-use { display: none; }
 .world-grid button[data-material="s"]{background:#896e4d;color:#fff}
 .world-grid button[data-material="v"]{background:#89856d;color:#171a19}
 .world-grid button[data-material="f"]{background:#a19d86;color:#171a19}
+.world-preview-layer canvas{width:100%;height:auto;display:block;image-rendering:pixelated}
+.world-preview-layer [hidden]{display:none!important}

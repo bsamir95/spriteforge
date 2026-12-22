@@ -1,5 +1,16 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Engine target": ["Mühərrik hədəfi", "Целевая среда"],
+  "Export engine ZIP": ["Mühərrik ZIP ixracı", "Экспорт ZIP движка"],
+  "Export water motion ZIP": ["Su animasiyası ZIP ixracı", "Экспорт ZIP анимации воды"],
+  "Godot and Phaser exports are graph-step demos; Tiled exports a raster map with route objects, not a native editable tileset.": ["Godot və Phaser ixracları qraf addımlı demolardır; Tiled marşrut obyektli raster xəritə ixrac edir, yerli redaktə olunan tileset deyil.", "Экспорт Godot и Phaser — демонстрации движения по графу; Tiled экспортирует растровую карту с объектами маршрутов, а не нативный редактируемый набор тайлов."],
+  "Meadow decoration": ["Çəmən dekorasiyası", "Декор луга"],
+  "Play water motion": ["Su animasiyasını oynat", "Воспроизвести анимацию воды"],
+  "Stop motion": ["Animasiyanı dayandır", "Остановить анимацию"],
+  "Animated terrain preview": ["Animasiyalı ərazi önizləməsi", "Предпросмотр анимации рельефа"],
+  "Rendering water motion…": ["Su animasiyası hazırlanır…", "Рендеринг анимации воды…"],
+  "Water motion preview playing.": ["Su animasiyası oynayır.", "Анимация воды воспроизводится."],
+  "Water motion stopped.": ["Su animasiyası dayandırıldı.", "Анимация воды остановлена."],
   "Terrain World": ["Terrain dünyası", "Мир рельефа"],
   "Build a world with elevation, flowing water and trails. Edit logical cells on the left and inspect the projected world on the right. Raised waterways and trails are not supported in this pilot.": ["Relyef, su və yollarla dünya qur. Solda xəritə hüceyrələrini dəyiş, sağda layihələndirilmiş dünyaya bax. Bu pilot yüksək sahədə su və cığırları dəstəkləmir.", "Создайте мир с рельефом, водой и тропами. Слева изменяйте логическую сетку, справа проверяйте проекцию. В этом пилоте поднятые водоёмы и тропы не поддерживаются."],
   "New example": ["Yeni nümunə", "Новый пример"],
