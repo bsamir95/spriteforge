@@ -32,3 +32,7 @@ For MCP, use `timeline.preview_clip_motion` with `assetId`, `sourceAssetId`, and
 Run `node scripts/check-clip-motion.js` for the Farmer-to-Orc browser, compact MCP preview and Godot playback proof.
 
 Run `node scripts/check-time-sampled-motion.js` for the native PNG, portable project, and Godot playback proof of an eight-frame donor applied to a four-frame destination. Browser interaction is not covered by that script.
+
+## Independent numeric-body acceptance
+
+Run `node scripts/check-custom-body-acceptance.js` to create a numeric 0.88 × 0.91 Orc copy in four authored directions. The source, pivot, clip order, timing and events are unchanged. The audit checks every IK contact in all 143 frames per direction and renders three sampled poses from each of 13 actions. It tests rigid equipment and boots with the renderer's inverse sampling outside the 32 px canvas (within a 16 px surround), so harmless edge contact is not misreported as clipping. The native contact sheet and JSON report go to `output/custom-body-acceptance`. This is a focused acceptance proof, not artwork ranking or arbitrary-rig support; unsampled visual details, native browser interaction and runtime for this particular body are not certified.
