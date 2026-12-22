@@ -170,7 +170,7 @@ function source(ctx, o) {
         ['edge16','blob47'].includes(info.system)), 'Existing map must use a supported 32px terrain pair')
     const recipe = recipeSchema.parse({ version: 1, rendererRevision: info.rendererRevision ?? 1, tileSize,
       foreground: info.foreground, background: info.background, preset: info.preset ?? 'project', system: info.system,
-      seed: info.seed, extend: Boolean(info.extend), edgeStyle: info.edgeStyle, profile: profile(info.renderProfile ?? ctx.p.style, isStone) })
+      seed: info.seed, extend: Boolean(info.extend), edgeStyle: info.edgeStyle, profile: profile(info.renderProfile ?? ctx.p.style, isStone, info.rendererRevision === 9) })
     const grid = gridSchema.parse(o.grid ?? map.grid)
     const storedAtlas = ctx.store.render(asset)
     if (recipe.rendererRevision === 4) {
@@ -352,7 +352,7 @@ function inspect(input) {
     ...(authored.variants.length ? { variants: authored.variants } : {}),
     sha256: { png: digest(sourceBytes), rgba: rgba(authored.source) } } : null
   if (authoredMeta) info.authored = authoredMeta
-  const tileset = { schemaVersion: 1, tileSize, system: recipe.system, columns, rows, ...(recipe.rendererRevision >= 3 && recipe.rendererRevision <= 7 ? { backgroundTileId } : { waterTileId: backgroundTileId }),
+  const tileset = { schemaVersion: 1, tileSize, system: recipe.system, columns, rows, ...(recipe.background === 'grass' ? { backgroundTileId } : { waterTileId: backgroundTileId }),
     image: 'atlas.png', lookup, directions, tiles: entries, ...(variants ? { variants: variantIds } : {}), ...(transitionIds.size ? { transitionVariants: Object.fromEntries(transitionIds) } : {}), ...(authoredMeta ? { authored: authoredMeta } : {}), recipe, palette: colors.colors, sha256 }
   const map = { schemaVersion: 1, width, height, tileSize, tileset: 'tileset.json', grid, cells,
     atlasSha256: sha256.png, sha256: { png: digest(mapBytes), rgba: rgba(preview) } }
