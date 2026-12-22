@@ -99,13 +99,18 @@ test('world acceptance: SDK, CLI, REST and compact MCP preview/export byte parit
     const sdk=(await app.call(tool,args)).result
     const cli=spawnSync(process.execPath,['cli.js',tool,'-'],{env,input:JSON.stringify(args),encoding:'utf8',timeout:30000,maxBuffer:16*1024*1024})
     assert.equal(cli.status,0,cli.stderr+cli.stdout)
-    const rest=await fetch(server.url+'/api/call',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({tool,args})})
-    assert.ok(rest.ok,await rest.clone().text())
+    // spawnSync and heavy rendering pause the event loop between transports.
+    // Use a fresh HTTP socket per request, consume its complete body before
+    // the next expensive subprocess, and report the exact failed route.
+    const rest=await fetch(server.url+'/api/call',{method:'POST',headers:{'content-type':'application/json','connection':'close'},body:JSON.stringify({tool,args}),signal:AbortSignal.timeout(60000)})
+    const restBody=await rest.text()
+    assert.ok(rest.ok,tool+' REST '+rest.status+' '+restBody)
+    const restResult=JSON.parse(restBody).result
     const mcp=await client.callTool({name:'system.invoke',arguments:{projectId,tool,args:{recipe}}})
     assert.ok(!mcp.isError&&mcp.structuredContent?.ok,JSON.stringify(mcp.structuredContent?.error))
     const fromMcp={...mcp.structuredContent.result}
     if(tool.endsWith('preview'))fromMcp.data=fromMcp.data??mcp.content.find(v=>v.type==='image')?.data
-    for(const received of [JSON.parse(cli.stdout).result,(await rest.json()).result,fromMcp]){
+    for(const received of [JSON.parse(cli.stdout).result,restResult,fromMcp]){
        if(tool.endsWith('preview')){
           assert.equal(received.data,sdk.data);assert.equal(received.fingerprint,sdk.fingerprint);assert.deepEqual(received.metadata,sdk.metadata)
        }else assert.deepEqual(unzipSync(Buffer.from(received.data,'base64')),unzipSync(Buffer.from(sdk.data,'base64')))
