@@ -6,7 +6,7 @@ import { waterway } from './waterway-art.js'
 const anchor=z.tuple([int(-128,896),int(-128,896)])
 const riverAnchor=z.tuple([int(-128,896),int(-128,896),int(16,180)])
 const schema=z.strictObject({
-  width:int(128,768),height:int(128,768),seed:int(0,2147483647),
+  width:int(128,768),height:int(128,768),seed:int(0,2147483647),artRevision:z.union([z.literal(1),z.literal(2)]).optional(),
   rivers:z.array(z.array(riverAnchor).min(2).max(16)).max(4),
   lakes:z.array(z.array(anchor).min(3).max(16)).max(3),
   bridges:z.array(z.strictObject({from:anchor,to:anchor,width:int(12,32)})).max(4).optional(),
@@ -19,7 +19,7 @@ const fields={ recipe:schema.default(example) }
 function produce(recipe) {
   const {image,mask,stats,palette,deckMask,routing,crossings}=waterway(recipe)
   const visual=png(image), blocked=png(mask)
-  const metadata={schemaVersion:1,renderer:'waterway-world-v1',width:recipe.width,height:recipe.height,
+  const metadata={schemaVersion:1,renderer:recipe.artRevision===2?'waterway-world-v2':'waterway-world-v1',width:recipe.width,height:recipe.height,
     pixelGrid:1,recipe,stats,palette,waterMask:{file:'water-mask.png',white:'water',black:'land or bank'},
     sha256:{png:digest(visual),waterMask:digest(blocked)}}
   let deck,routes

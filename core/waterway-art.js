@@ -1,6 +1,7 @@
 import { bitmap, check, color, get, set } from './raster.js'
 import { naturalMaterialTile } from './natural-shore-art.js'
 import { buildWaterwayBridges } from './waterway-bridge.js'
+import { naturalGrass,naturalBank,naturalWater,naturalWaterwayPalette } from './waterway-natural-art.js'
 import { terrainSurfaceChoice } from './terrain.js'
 const tones = {
   grass: ['#48633a','#587a44','#62874b','#739453'],
@@ -94,6 +95,7 @@ function field(x,y,{rivers,lakes}) {
 }
 export function waterway(recipe) {
   const geometry=prepare(recipe), {width:w,height:h,seed}=recipe
+  const refined=recipe.artRevision===2
   const image=bitmap(w,h), mask=bitmap(w,h)
   const landMask=recipe.bridges?.length?new Uint8Array(w*h):null
   const grass=Array.from({length:6},(_,i)=>naturalMaterialTile('grass',32,seed,i,profile))
@@ -113,14 +115,16 @@ export function waterway(recipe) {
         if(patch>1.08)ink=c('#5e8047')
         else if(patch< -1.1)ink=c('#526f3d')
       }
+      if(refined)ink=naturalGrass(x,y,seed)
       stats.land++;if(landMask)landMask[y*w+x]=1
     }
     else if(d<0){stats.bank++;ink=d<-2.5?c('#48633a'):d<-1? (grain<4?c('#af9c6b'):c('#95845a')):c('#718d80')}
     else if(d<7.5){stats.shallow++;wet=true;ink=d<3.2?shallow:(d<4.5&&grain<6?shallow:shelf)}
     else {stats.deep++;wet=true;ink=get(water[k],xx,yy);if(d<9&&grain<8) ink=shelf}
+    if(refined&&d>=-3.5)ink=d<0?naturalBank(x,y,d,seed):naturalWater(x,y,d,seed)
     set(image,x,y,ink);set(mask,x,y,wet?[255,255,255,255]:[0,0,0,255])
   }
   check(stats.deep+stats.shallow>0 && stats.land>0,'Waterway must contain land and water inside the canvas')
   const bridges=landMask ? buildWaterwayBridges(image,mask,landMask,recipe.bridges,seed):null
-  return {image,mask,stats,palette:bridges?[...palette,...bridges.palette]:palette,...(bridges?{deckMask:bridges.deckMask,routing:bridges.routing,crossings:bridges.crossings}:{})}
+  return {image,mask,stats,palette:bridges?[...(refined?naturalWaterwayPalette:palette),...bridges.palette]:refined?naturalWaterwayPalette:palette,...(bridges?{deckMask:bridges.deckMask,routing:bridges.routing,crossings:bridges.crossings}:{})}
 }
