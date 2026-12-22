@@ -6,6 +6,8 @@ export const WATER_FRAME_MS=120
 const baseTone=color('#2c586b')
 const rippleTone=color('#326474')
 const brightTone=color('#487b85')
+const refinedBase=['#305f70','#326474','#346879'].map(color)
+const refinedRipple=color('#487b85'),refinedBright=color('#5e9295')
 const hash=(x,y,seed)=>{
   let n=Math.imul(x+1,374761393)^Math.imul(y+1,668265263)^seed
   n=Math.imul(n^(n>>>13),1274126177)
@@ -17,11 +19,11 @@ const same=(data,i,c)=>data[i]===c[0]&&data[i+1]===c[1]&&data[i+2]===c[2]&&data[
 // Never alter static shallow bands, original ripples, land, bridge or cast shadow.
 export function prepareWaterMotion(recipe) {
   const world=waterway(recipe),{image,mask,deckMask}=world,{w,h}=image
-  const eligible=new Uint8Array(w*h)
+  const eligible=new Uint8Array(w*h),refined=recipe.artRevision===2
   const safe=(x,y)=>{
     if(x<3||x>=w-3||y<3||y>=h-3)return false
     const i=(y*w+x)*4
-    if(!same(image.data,i,baseTone)||mask.data[i]!==255)return false
+    if(!(refined?refinedBase.some(c=>same(image.data,i,c)):same(image.data,i,baseTone))||mask.data[i]!==255)return false
     for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){
       const n=((y+dy)*w+x+dx)*4
       if(mask.data[n]!==255||deckMask?.data[n]===255)return false
@@ -39,7 +41,7 @@ export function prepareWaterMotion(recipe) {
     if((k>>>20)%5===0)continue
     ripples.push({x,y,offset:(k>>>13)%WATER_FRAMES,bright:((k>>>28)&3)===0})
   }
-  return {...world,ripples,eligible}
+  return {...world,ripples,eligible,refined}
 }
 export function waterMotionFrame(prepared,phase){
   check(Number.isSafeInteger(phase),'Water motion phase must be integer')
@@ -50,7 +52,7 @@ export function waterMotionFrame(prepared,phase){
     const p=((phase+r.offset)%WATER_FRAMES+WATER_FRAMES)%WATER_FRAMES
     for(let n=0;n<length[p];n++){
       const i=(r.y*frame.w+r.x+position[p]+n)*4
-      frame.data.set(r.bright&&p===2&&n===1?brightTone:rippleTone,i)
+      frame.data.set(prepared.refined?(r.bright&&p===2&&n===1?refinedBright:refinedRipple):(r.bright&&p===2&&n===1?brightTone:rippleTone),i)
     }
   }
   return frame
