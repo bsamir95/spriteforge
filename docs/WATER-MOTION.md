@@ -12,3 +12,8 @@ Currently standalone raster animation. No flow-direction field, waterfall geomet
 
 ## Canonical mixed-world water motion
 `terrain.world.motion_preview` / `terrain.world.motion_export` compose using the canonical `renderWorld` contract and its original seed, dimensions and optional water art revision. Deep-water changes are copied at the projected origin only if the static composed RGBA still equals the original water source. Six 120ms frames use the unchanged route graph, native routing mask and an explicit projected motion-candidate mask. Both water art revisions 1 and 2 preserve static art; each uses existing palette tones. Export remains a native raster atlas/JSON, not a live animated engine scene. World waterfall is still a separate bounded proof.
+
+For browser playback, `terrain.world.motion_atlas_preview({recipe})` returns one PNG sheet with the same exact coordinates, timing and hashes as the exported ZIP; clients should clip/draw the frame regions locally, not issue six preview calls.
+
+### Opt-in Godot loop
+`terrain.world.motion_godot_export` reuses the canonical route project including original static world PNG, runtime graph and routing mask byte-for-byte. Its background is an AnimatedSprite2D loaded from the native atlas with 6 frames at 120ms and nearest-neighbor filtering; existing static export is unchanged. Run `node scripts/check-world-motion-godot.js` (or set GODOT_BIN) to compare actual decoded RGBA frame hashes and playback timing, then execute the existing graph/ramp/bridge traversal verification. This is a standalone raster route demo, not a native animated TileMap.
