@@ -1670,3 +1670,21 @@ body.focus #first-use { display: none; }
 .clip-cleanup .actions { flex-wrap: wrap; }
 #linked-recolor { margin: 10px 0; }
 #sync-preview img { display: block; max-width: 100%; max-height: 250px; image-rendering: pixelated; }
+
+/* Terrain World: logical controls are separate from projected raster preview. */
+.world-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.world-toolbar{flex-wrap:wrap;align-items:end}
+.world-brushes{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.world-brushes input[type=number]{width:70px}
+.world-map-scroll,.world-preview-scroll{overflow:auto;max-height:460px;background:#151a20;border:1px solid #49515b;border-radius:6px}
+.world-grid{display:grid;gap:0;touch-action:none;min-width:min-content}
+.world-grid button{display:block;aspect-ratio:1;padding:0!important;min-height:20px;border-radius:0;border:1px solid #18271b;color:#fff;font-size:10px;background:#394b34}
+.world-grid button[data-height="1"]{background:#53744d}.world-grid button[data-height="2"]{background:#69894f}.world-grid button[data-height="3"]{background:#879b60}
+.world-grid button.picked{outline:2px solid #e5b448;outline-offset:-2px;background:#745534}
+.world-grid button:focus-visible{outline:2px solid #fff;outline-offset:-2px;z-index:1}
+.world-preview-layer{position:relative;min-width:0;line-height:0}
+.world-preview-layer img{width:100%;height:auto;display:block;image-rendering:pixelated}
+.world-anchors{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:#ffd453;stroke:#28211e;stroke-width:1}
+#world-diagnostic{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:780px){.world-layout{grid-template-columns:1fr}}
+.world-grid.show-blocked button.blocked{box-shadow:inset 0 0 0 2px #ed7775;background:#334d63}

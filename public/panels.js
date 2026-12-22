@@ -51,6 +51,7 @@ import { openPixelEffects, supportsPixelEffects } from './pixel-effects-panel.js
 import { openNineSlice, supportsNineSlice } from './nine-slice-panel.js'
 import { openFrameSfx } from './frame-sfx-panel.js'
 import { openClipCleanup } from './clip-cleanup-panel.js'
+import { openTerrainWorld } from './terrain-world-panel.js'
 import { openTilesetCreator } from './tileset-creator-panel.js'
 import { openSceneEditor } from './scene-editor-panel.js'
 import { openVectorSketch } from './vector-sketch.js'
@@ -1055,6 +1056,7 @@ const actionItems = [
   ['style', 'palette', 'Style Lab'],
   ['environment', 'map', 'Environment Lab'],
   ['tilesetCreator', 'grid-2x2', 'Tileset Creator'],
+  ['terrainWorld', 'map', 'Terrain World'],
   ['sceneEditor', 'map', 'Scene Editor'],
   ['loop', 'clapperboard', 'Create animation loop'],
   ['brushSettings', 'brush', 'Brush studio'],
@@ -1348,6 +1350,8 @@ export async function panelAction(key, v, el) {
           await action('paintTiles')
         },
       )
+    case 'terrainWorld':
+      return openTerrainWorld({ dialog, esc, api, change, download, s, selectedAsset: a })
     case 'tilesetCreator':
       return openTilesetCreator({ dialog, esc, api, change, download, s, selectedAsset: a,
         openScene: mapId => panelAction('sceneEditor', mapId) })
@@ -1363,6 +1367,7 @@ export async function panelAction(key, v, el) {
           'Compose a layered environment using nature sprites from this project. Drag library assets onto the resulting scene to place more objects.',
         ) +
           B('tilesetCreator', 'grid-2x2', 'Tileset Creator', 'outline', 'Tileset Creator') +
+          B('terrainWorld', 'map', 'Terrain World', 'outline', 'Terrain World') +
           B('sceneEditor', 'map', 'Scene Editor', 'outline', 'Scene Editor') +
           field('name', 'Scene name', 'River valley') +
           split(
