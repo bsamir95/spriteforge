@@ -41,6 +41,7 @@ test('mixed world exports exact raster and validated graph, with bridge passable
    const map=JSON.parse(Buffer.from(files['world.tmj']))
    assert.equal(map.tilesets.length,0)
    assert.equal(map.layers[0].type,'imagelayer')
+   assert.equal(map.layers[1].visible,false)
    assert.equal(map.layers[1].objects.length,data.edges.length+data.crossings.length)
   }
  }

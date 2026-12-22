@@ -291,7 +291,7 @@ function tiledFile(data){
  let id=1
  const lines=data.edges.map(([a,b])=>{let x=data.nodes[a].pixel,y=data.nodes[b].pixel;return {id:id++,name:'cardinal route',x:x[0],y:x[1],polyline:[{x:0,y:0},{x:y[0]-x[0],y:y[1]-x[1]}]}})
  for(let c of data.crossings){const points=c.connection?.points??c.points,a=points[0];lines.push({id:id++,name:c.connection?'connected bridge route':'bridge centerline (not connected)',x:a[0],y:a[1]+data.originY,polyline:points.map(p=>({x:p[0]-a[0],y:p[1]-a[1]}))})}
- return {type:'map',version:'1.10',tiledversion:'1.11.0',orientation:'orthogonal',renderorder:'right-down',tilewidth:32,tileheight:32,width:Math.ceil(data.width/32),height:Math.ceil(data.height/32),infinite:false,nextlayerid:3,nextobjectid:id,tilesets:[],layers:[{id:1,type:'imagelayer',name:'Projected raster (not editable tiles)',image:'world.png',opacity:1,visible:true,x:0,y:0},{id:2,type:'objectgroup',name:'Route metadata',objects:lines,opacity:1,visible:true,x:0,y:0}]}
+ return {type:'map',version:'1.10',tiledversion:'1.11.0',orientation:'orthogonal',renderorder:'right-down',tilewidth:32,tileheight:32,width:Math.ceil(data.width/32),height:Math.ceil(data.height/32),infinite:false,nextlayerid:3,nextobjectid:id,tilesets:[],layers:[{id:1,type:'imagelayer',name:'Projected raster (not editable tiles)',image:'world.png',opacity:1,visible:true,x:0,y:0},{id:2,type:'objectgroup',name:'Route metadata',objects:lines,opacity:1,visible:false,x:0,y:0}]}
 }
 export function worldEngineFiles(world,target='godot'){
  const data=worldEngineData(world)
