@@ -28,7 +28,8 @@ export function smoothTrail(nodes) {
   return points
 }
 export function renderCurvedTrail(recipe, style={}) {
-  const {width,height,seed=37,paths}=recipe
+  const {width,height,seed=37,paths,rendererRevision=1}=recipe
+  check(rendererRevision===1||rendererRevision===2,'Unsupported curved trail renderer revision')
   check(Number.isInteger(width)&&Number.isInteger(height)&&width>=32&&height>=32&&width<=1024&&height<=1024,'Trail canvas must be 32–1024 pixels on each side')
   check(Number.isInteger(seed)&&seed>=0&&seed<=2147483647,'Invalid trail seed')
   check(Array.isArray(paths)&&paths.length>=1&&paths.length<=16,'Use 1–16 paths')
@@ -67,6 +68,34 @@ export function renderCurvedTrail(recipe, style={}) {
       }
     }
   }
+  const refined=rendererRevision===2
+  const mix=(a,b,t)=>snap(blend(a,b,t).map(Math.round))
+  const turf=[mix(grass[1],grass[0],.24),grass[1],mix(grass[1],grass[2],.28)]
+  const dirt=[mix(soil[1],soil[0],.25),soil[1],mix(soil[1],soil[2],.38),mix(soil[1],soil[2],.72)]
+  const dust=mix(soil[2],soil[3],.3)
+  const dirtEdge=mix(soil[1],soil[0],.56)
+  const grassShadow=mix(grass[1],grass[0],.65)
+  const grassLight=mix(grass[2],grass[3],.25)
+  if(refined) {
+    // Quiet world-space clusters; continuous long-wave color variation breaks
+    // the inherited 32px tile-grid rhythm. No tiny uncorrelated noise.
+    for(let y=0;y<height;y++) for(let x=0;x<width;x++) {
+      const t=field(x,y,39,seed+91)*.8+field(x,y,13,seed+51)*.2
+      set(meadow,x,y,turf[t<.37?0:t>.64?2:1])
+    }
+    const tufts=[[[0,0],[-1,0],[-1,-1],[0,-1],[1,-2]],[[0,0],[1,0],[0,-1],[0,-2],[2,-1]],[[0,0],[-1,0],[0,-1],[1,-1],[2,-2]]]
+    for(let gy=0;gy<Math.ceil(height/11);gy++) for(let gx=0;gx<Math.ceil(width/12);gx++) {
+      const x=gx*12+2+Math.floor(hash(gx,gy,seed+11)*8),y=gy*11+2+Math.floor(hash(gx,gy,seed+12)*7)
+      if(x>=width||y>=height) continue
+      const edge=distance[y*width+x]
+      const near=edge>-8&&edge<0
+      if(edge>=0||hash(gx,gy,seed+15)>(near?.93:.65)) continue
+      const shape=tufts[Math.floor(hash(gx,gy,seed+33)*tufts.length)]
+      for(const [i,[dx,dy]] of shape.entries()) {
+        set(meadow,x+dx,y+dy,i<2?grassShadow:i===4?grassLight:grass[2])
+      }
+    }
+  }
   let painted=0
   for(let y=0;y<height;y++) for(let x=0;x<width;x++) {
     let d=distance[y*width+x]
@@ -75,7 +104,22 @@ export function renderCurvedTrail(recipe, style={}) {
     d+=(field(x,y,12,seed+13)-.5)*4+(field(x,y,4,seed+29)-.5)*1.3
     if(d<0) continue
     let pixel
-    if(d<1.3) {
+    if(refined) {
+      if(d<1.25) pixel=field(x,y,5,seed+3)>.52?grassShadow:dirtEdge
+      else if(d<3.2) pixel=field(x,y,8,seed+19)>.61?dirt[1]:dirt[0]
+      else {
+        // A low-contrast wear field and staggered pebble strokes; never
+        // blanket the entire road in a high contrast random blotch.
+        const tone=field(x,y,21,seed+7)*.65+field(x,y,6,seed+31)*.35
+        pixel=dirt[tone>.72?3:tone>.48?2:1]
+        const cx=Math.floor(x/8),cy=Math.floor(y/7)
+        const px=cx*8+2+Math.floor(hash(cx,cy,seed+18)*4)
+        const py=cy*7+1+Math.floor(hash(cx,cy,seed+21)*4)
+        const chip=hash(cx,cy,seed+17)
+        if(chip>.65&&y===py&&x>=px&&x<=px+(chip>.86?2:1)) pixel=dust
+        else if(chip>.78&&y===py+1&&x===px) pixel=dirt[0]
+      }
+    } else if(d<1.3) {
       pixel=field(x,y,6,seed+3)>.57?grass[0]:soil[0]
     } else if(d<3.2) {
       pixel=field(x,y,8,seed+19)>.53?soil[2]:soil[1]
@@ -93,5 +137,5 @@ export function renderCurvedTrail(recipe, style={}) {
     set(trail,x,y,pixel); painted++
   }
   check(painted>0,'Path has no visible pixels')
-  return { meadow, trail, image:blit(blit(bitmap(width,height),meadow),trail),validation:{paintedPixels:painted,controlPoints:count,paths:paths.length,rendererRevision:1} }
+  return { meadow, trail, image:blit(blit(bitmap(width,height),meadow),trail),validation:{paintedPixels:painted,controlPoints:count,paths:paths.length,rendererRevision} }
 }

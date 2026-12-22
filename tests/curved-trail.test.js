@@ -52,3 +52,17 @@ test('real stdio MCP preview equals SDK bytes',async t=>{
   const a=await app.call('terrain.trail.preview',{recipe})
   assert.ok((payload.result.data??out.content.find(v=>v.type==="image")?.data)===a.result.data)
 })
+
+test('revision 2 preserves alpha coverage, changes art and matches SDK preview while revision 1 replays',async t=>{
+  const a=renderCurvedTrail(recipe),b=renderCurvedTrail({...recipe,rendererRevision:2})
+  assert.deepEqual(a.image.data,renderCurvedTrail({...recipe,rendererRevision:1}).image.data)
+  assert.notEqual(a.image.data.compare(b.image.data),0)
+  assert.equal(a.validation.paintedPixels,b.validation.paintedPixels)
+  for(let i=3;i<a.trail.data.length;i+=4) assert.equal(a.trail.data[i],b.trail.data[i])
+  assert.deepEqual(b.image.data,renderCurvedTrail({...recipe,rendererRevision:2}).image.data)
+  const app=studio({database:':memory:'}); t.after(()=>app.close())
+  const preview=await app.call('terrain.trail.preview',{recipe:{...recipe,rendererRevision:2}})
+  assert.equal(preview.result.data,png(b.image).toString('base64'))
+  const saved=await app.call('terrain.trail.save',{recipe:{...recipe,rendererRevision:2}})
+  assert.equal((await app.call('render.preview',{assetId:saved.result.assetId})).result.data,preview.result.data)
+})
