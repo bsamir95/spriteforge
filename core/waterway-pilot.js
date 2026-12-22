@@ -40,3 +40,6 @@ register('terrain.waterway.export','Export waterway PNG, recipe JSON and pixel w
  const {visual,blocked,metadata,deck,routes}=produce(o.recipe)
  return {data:Buffer.from(zip({'waterway.png':visual,'water-mask.png':blocked,'waterway.json':jsonFile(metadata),...(deck?{'bridge-mask.png':deck,'routing-mask.png':routes}:{})})).toString('base64'),mimeType:'application/zip',fileName:'waterway.zip',metadata}
 },'read')
+
+// Additive shared validation for optional waterway motion tools.
+export { schema as waterwaySchema, example as waterwayExample }
