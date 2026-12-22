@@ -274,6 +274,7 @@ const scene={preload(){this.load.image('world','world.png')},create(){this.add.i
 const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.code];if(!d)return;if(bridge>=0){bridgeStep(step+(d[0]||d[1])*direction);return}
 const a=data.nodes[idx],j=data.nodes.findIndex(b=>b.x===a.x+d[0]&&b.y===a.y+d[1]);if(j>=0)graphStep(j)});window.worldReady=true}}
 new Phaser.Game({type:Phaser.CANVAS,width:data.width,height:data.height,pixelArt:true,scene})
+window.worldState=()=>({idx,bridge,step,direction,position:[actor.x,actor.y]})
 window.verifyWorld=()=>{let graphSteps=0,blockedEdges=0,rampLinks=0,bridgeSteps=0,blockedPixels=0;const must=(v)=>{if(!v)throw Error('World route verification failed')};for(const [a,b] of data.edges){idx=a;must(graphStep(b));must(graphStep(a));graphSteps+=2;if(data.nodes[a].level!==data.nodes[b].level)rampLinks++}
 for(let i=0;i<data.nodes.length;i++)for(let j=i+1;j<data.nodes.length;j++){let a=data.nodes[i],b=data.nodes[j];if(Math.abs(a.x-b.x)+Math.abs(a.y-b.y)===1&&!legal(i,j)){idx=i;must(!graphStep(j));blockedEdges++}}
 let connectedBridges=0,bridgeGraphSteps=0
