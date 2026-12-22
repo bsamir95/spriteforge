@@ -4,6 +4,7 @@ import { naturalMaterialTile, naturalCoastPixel } from './natural-shore-art.js'
 import { mossyStoneTile, mossyPathPixel } from './mossy-path-art.js'
 import { sandyShorePixel } from './sandy-shore-art.js'
 import { trailMaterialTile } from './trail-material-art.js'
+import { organicTrailTile } from './organic-trail-art.js'
 
 const naturalSurface = (material, size, seed, variant, style) => material === 'stone'
   ? mossyStoneTile(size, seed, variant, style)
@@ -88,9 +89,10 @@ function transitionPixel(distance, foreground, background, water) {
   return distance >= -2 ? [149, 224, 210, 255] : tint(background, 22)
 }
 const straightMasks = [55, 110, 155, 205]
-const pathRevision = revision => [3, 5, 6, 7].includes(revision)
-const variedTrailRevision = revision => revision === 6 || revision === 7
+const pathRevision = revision => [3, 5, 6, 7, 9].includes(revision)
+const variedTrailRevision = revision => revision === 6 || revision === 7 || revision === 9
 function surfaceFor(info, material, seed, variant, style) {
+  if (info.rendererRevision === 9) return organicTrailTile(material, info.tileSize, seed, variant, style)
   return variedTrailRevision(info.rendererRevision)
     ? trailMaterialTile(material, info.tileSize, seed, variant, style)
     : naturalSurface(material, info.tileSize, seed, variant, style)
@@ -215,7 +217,7 @@ export function terrainBackgroundTile(info, style) {
 }
 
 export function terrainVariants(info, style) {
-  if (![2, 3, 5, 6, 7, 8].includes(info.rendererRevision)) return null
+  if (![2, 3, 5, 6, 7, 8, 9].includes(info.rendererRevision)) return null
   const { tileSize, seed, foreground, background } = info
   const varied = variedTrailRevision(info.rendererRevision)
   const profile = info.renderProfile ?? style

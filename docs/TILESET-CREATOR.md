@@ -123,3 +123,13 @@ MCP/SDK: call `tileset.preview_recolor_linked` with the atlas asset ID, `from`, 
 
 ### Sandy shoreline (opt-in renderer 8)
 Choose Grass and water, Blob 47, Rounded edges and **Sandy shoreline**. For SDK, CLI, REST or MCP, pass `{"surface":"sandy","system":"blob47"}` to the usual tileset preview/save/export. It uses a separate grass lip, sand strip, wet bank, shallow water and deeper shelf with seeded internal contour variation. The preset keeps the six dry and six water variations and two alternatives for each straight shore. Shared borders never vary. Existing natural and original recipes are unchanged. The layout is still a binary tile grid, not freeform waterways or animation; long angular terrain remains bounded by the authored grid. Project palettes may collapse similar depth bands.
+
+### Organic soil surface (experimental alternative)
+
+Choose **Organic soil path** or pass `materialPair: 'grass-soil-organic'`.
+Renderer revision 9 adds five alternative grass surfaces and five soil
+surfaces, each with common seam pixels and distinct clustered interior marks.
+It preserves the legacy worn soil recipe (revision 7) and flagstone recipe
+(revision 6). It is still a two-material, 32px Blob47 set; it does not author
+curved world-space trails or arbitrary multi-material terrain. Large field
+repetition remains possible due to the fixed finite tile vocabulary.

@@ -23,7 +23,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     '<label class="control">' + label('Terrain materials') + '<select name="terrainPair" aria-label="' + label('Terrain materials') + '">' +
     '<option value="grass-water">' + label('Grass and water') + '</option><option value="grass-stone">' + label('Mossy stone path') + '</option>' +
     '<option value="grass-flagstone">' + label('Weathered flagstone path') + '</option>' +
-    '<option value="grass-soil">' + label('Worn soil path') + '</option></select></label>' +
+    '<option value="grass-soil">' + label('Worn soil path') + '</option><option value="grass-soil-organic">' + label('Organic soil path') + '</option></select></label>' +
     '<p class="muted">' + label('Changing terrain materials resets the practice map.') + '</p>' +
     '<div class="split"><label class="control">' + label('Terrain system') + '<select name="terrainSystem"><option value="blob47">Blob 47</option><option value="edge16">Edge 16</option></select></label>' +
     '<label class="control">' + label('Terrain edges') + '<select name="terrainEdge"><option value="rounded">' + label('Rounded') +
@@ -96,9 +96,9 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
   }
   const path = () => !authoredData && terrainPair.value !== 'grass-water'
   const presetLabels = { 'grass-water': 'Grass and water', 'grass-stone': 'Mossy stone path',
-    'grass-flagstone': 'Weathered flagstone path', 'grass-soil': 'Worn soil path' }
+    'grass-flagstone': 'Weathered flagstone path', 'grass-soil': 'Worn soil path', 'grass-soil-organic': 'Organic soil path' }
   const material = bit => authoredData ? t(bit === '1' ? 'Foreground' : 'Background')
-    : path() ? (bit === '1' ? terrainPair.value === 'grass-soil' ? 'Soil' : 'Stone' : 'Grass') : (bit === '1' ? 'Grass' : 'Water')
+    : path() ? (bit === '1' ? ['grass-soil','grass-soil-organic'].includes(terrainPair.value) ? 'Soil' : 'Stone' : 'Grass') : (bit === '1' ? 'Grass' : 'Water')
   const status = (key, params) => { if (form.isConnected) $('#terrain-status').textContent = t(key, params) }
   const error = e => { if (form.isConnected) $('#err').textContent = errorText(e) }
   function canContinue() {
@@ -269,12 +269,12 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     if (recipe?.rendererRevision) {
       const renderer = document.createElement('p')
       renderer.textContent = t('Surface: {surface} · Renderer revision: {revision}', {
-        surface: t(result.tileset.authored ? 'Authored atlas' : recipe.rendererRevision === 6 ? 'Weathered flagstone path' : recipe.rendererRevision === 7 ? 'Worn soil path' : recipe.foreground === 'stone' ? 'Mossy stone path' : recipe.rendererRevision === 8 ? 'Sandy shoreline' : recipe.rendererRevision === 2 ? 'Natural shoreline' : 'Original'),
+        surface: t(result.tileset.authored ? 'Authored atlas' : recipe.rendererRevision === 6 ? 'Weathered flagstone path' : recipe.rendererRevision === 9 ? 'Organic soil path' : recipe.rendererRevision === 7 ? 'Worn soil path' : recipe.foreground === 'stone' ? 'Mossy stone path' : recipe.rendererRevision === 8 ? 'Sandy shoreline' : recipe.rendererRevision === 2 ? 'Natural shoreline' : 'Original'),
         revision: recipe.rendererRevision,
       })
       panel.append(renderer)
       if (source) {
-        terrainPair.value = recipe.rendererRevision === 6 ? 'grass-flagstone' : recipe.rendererRevision === 7 ? 'grass-soil'
+        terrainPair.value = recipe.rendererRevision === 6 ? 'grass-flagstone' : recipe.rendererRevision === 9 ? 'grass-soil-organic' : recipe.rendererRevision === 7 ? 'grass-soil'
           : recipe.foreground === 'stone' && recipe.background === 'grass' ? 'grass-stone' : 'grass-water'
         terrainSurface.value = recipe.rendererRevision === 8 ? 'sandy' : recipe.rendererRevision >= 2 ? 'natural' : 'original'
         form.elements.terrainEdge.value = recipe.edgeStyle
