@@ -1,5 +1,6 @@
 import { bitmap, check, color, get, set } from './raster.js'
 import { naturalMaterialTile } from './natural-shore-art.js'
+import { buildWaterwayBridges } from './waterway-bridge.js'
 import { terrainSurfaceChoice } from './terrain.js'
 const tones = {
   grass: ['#48633a','#587a44','#62874b','#739453'],
@@ -94,6 +95,7 @@ function field(x,y,{rivers,lakes}) {
 export function waterway(recipe) {
   const geometry=prepare(recipe), {width:w,height:h,seed}=recipe
   const image=bitmap(w,h), mask=bitmap(w,h)
+  const landMask=recipe.bridges?.length?new Uint8Array(w*h):null
   const grass=Array.from({length:6},(_,i)=>naturalMaterialTile('grass',32,seed,i,profile))
   const water=Array.from({length:6},(_,i)=>naturalMaterialTile('water',32,seed+1,i,profile))
   const shelf=c('#397480'), shallow=c('#4c8b87')
@@ -111,7 +113,7 @@ export function waterway(recipe) {
         if(patch>1.08)ink=c('#5e8047')
         else if(patch< -1.1)ink=c('#526f3d')
       }
-      stats.land++
+      stats.land++;if(landMask)landMask[y*w+x]=1
     }
     else if(d<0){stats.bank++;ink=d<-2.5?c('#48633a'):d<-1? (grain<4?c('#af9c6b'):c('#95845a')):c('#718d80')}
     else if(d<7.5){stats.shallow++;wet=true;ink=d<3.2?shallow:(d<4.5&&grain<6?shallow:shelf)}
@@ -119,5 +121,6 @@ export function waterway(recipe) {
     set(image,x,y,ink);set(mask,x,y,wet?[255,255,255,255]:[0,0,0,255])
   }
   check(stats.deep+stats.shallow>0 && stats.land>0,'Waterway must contain land and water inside the canvas')
-  return {image,mask,stats,palette}
+  const bridges=landMask ? buildWaterwayBridges(image,mask,landMask,recipe.bridges,seed):null
+  return {image,mask,stats,palette:bridges?[...palette,...bridges.palette]:palette,...(bridges?{deckMask:bridges.deckMask,routing:bridges.routing,crossings:bridges.crossings}:{})}
 }
