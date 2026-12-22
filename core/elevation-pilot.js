@@ -1,4 +1,5 @@
-import { z, int, register } from './registry.js'
+import { createHash } from 'node:crypto'
+import { z, int, label, register, result } from './registry.js'
 import { bitmap, check, color, get, png, set } from './raster.js'
 import { naturalMaterialTile } from './natural-shore-art.js'
 
@@ -11,6 +12,7 @@ export const elevationSchema = z.strictObject({
   seed: int(0,2147483647),
   ramps: z.array(xy).max(64).default([]),
   rock: z.enum(['granite','sandstone']).default('granite'),
+  relief: z.literal('organic').optional(),
 })
 const at = (r,x,y) => r.heights[y]?.[x] === undefined ? undefined : +r.heights[y][x]
 const key = (x,y) => x + ',' + y
@@ -52,8 +54,73 @@ function stonePixel(x,d,total,r) {
   const tone=d<2?1:d>=total-2?0:crease?1:edge===0&&n%3===0?1:edge===1&&n%3===0?4:2+n%3
   return ramp[tone]
 }
+// Sample nested bilinear level sets in world space; every tile center remains
+// on its declared level. Protected connectors retain exact cell boundaries.
+export function organicElevationField(input) {
+  const r=elevationRecipe(input), w=r.heights[0].length*S,h=r.heights.length*S
+  const protectedCells=new Set(r.ramps.flatMap(([x,y])=>[key(x,y),key(x,y+1)]))
+  const levels=new Uint8Array(w*h)
+  const sample=(x,y)=>at(r,Math.max(0,Math.min(w/S-1,x)),Math.max(0,Math.min(h/S-1,y)))
+  for(let y=0;y<h;y++) for(let x=0;x<w;x++) {
+    const cx=x>>5,cy=y>>5, original=at(r,cx,cy)
+    if(protectedCells.has(key(cx,cy)) || (Math.abs((x%S)-16)<5 && Math.abs((y%S)-16)<5)) {
+      levels[y*w+x]=original;continue
+    }
+    // Smooth bounded shifts change natural edges without creating per-pixel noise.
+    const phase=r.seed%251
+    const u=(x+0.5+2.7*Math.sin(y/17+phase)+1.3*Math.sin((x+y)/11+phase))/S-.5
+    const v=(y+0.5+2.7*Math.sin(x/19+phase)+1.3*Math.sin((x-y)/13+phase))/S-.5
+    const i=Math.floor(u),j=Math.floor(v), a=u-i,b=v-j
+    let level=0
+    for(let k=1;k<=3;k++) {
+      const weight=(sample(i,j)>=k?(1-a)*(1-b):0)+(sample(i+1,j)>=k?a*(1-b):0)
+        +(sample(i,j+1)>=k?(1-a)*b:0)+(sample(i+1,j+1)>=k?a*b:0)
+      if(weight>=.5) level=k
+    }
+    levels[y*w+x]=level
+  }
+  return {width:w,height:h,levels}
+}
+function renderOrganic(r) {
+  const {width:w,height:h,levels}=organicElevationField(r),pad=r.rise*3
+  const image=bitmap(w,h+pad), ramps=new Set(r.ramps.map(p=>key(...p)))
+  const grass=Array.from({length:8},(_,v)=>naturalMaterialTile('grass',S,r.seed,v))
+  const lvl=(x,y)=>x<0||y<0||x>=w||y>=h?undefined:levels[y*w+x]
+  const grade=(x,y)=>y>=h?0:ramps.has(key(x>>5,y>>5))?Math.round((lvl(x,y)-(y%S)/S)*r.rise):lvl(x,y)*r.rise
+  const anchors=[]
+  for(let y=0;y<h;y++) for(let x=0;x<w;x++) {
+    const level=lvl(x,y), cx=x>>5,cy=y>>5,px=x%S,py=y%S, slope=ramps.has(key(cx,cy))
+    const sy=pad+y-grade(x,y), nextGrade=grade(x,y+1)
+    const g=grass[hash(cx*17+cy*791+r.seed)%grass.length]
+    let c=tint(get(g,px,py),level*13)
+    const west=lvl(x-1,y)??level,east=lvl(x+1,y)??level,north=lvl(x,y-1)??level,south=lvl(x,y+1)??0
+    if(west<level||north<level) c=tint(c,10)
+    if(east<level||south<level) c=tint(c,-30)
+    if(!slope && (lvl(x,y-3)??level)>level) c=tint(c,-18)
+    if(slope) {
+      const mid=16+Math.round(2*Math.sin(py/10)), half=10+Math.floor(py/18),d=Math.abs(px-mid)
+      if(d<half)c=soil[1+(py<21?1:0)+(hash(Math.floor(x/7)+Math.floor(y/6)*179+r.seed)%9===0?1:0)]
+      else if(d===half)c=tint(c,-19)
+      else if(d===half+1)c=tint(c,9)
+    }
+    set(image,x,sy,c)
+    const drop=Math.max(0,grade(x,y)-nextGrade)
+    for(let d=0;d<drop;d++) {
+      let face=slope?c:stonePixel(x,d,drop,r)
+      if(!slope&&d===0&&hash(Math.floor(x/4)+r.seed+y*113)%3===0) face=tint(get(g,px,py),-26)
+      set(image,x,sy+1+d,face)
+    }
+  }
+  for(let y=0;y<h/S;y++)for(let x=0;x<w/S;x++) {
+    const px=x*S+16,py=y*S+16
+    anchors.push({x,y,level:at(r,x,y),pixel:[px,pad+py-grade(px,py)]})
+  }
+  return {recipe:r,image,metadata:{tileSize:S,originY:pad,...elevationGraph(r),anchors,rendering:'organic-south-face-projected-raster'}}
+}
 export function renderElevation(input) {
-  const r=elevationRecipe(input), w=r.heights[0].length,h=r.heights.length,pad=r.rise*3
+  const r=elevationRecipe(input)
+  if(r.relief==='organic') return renderOrganic(r)
+  const w=r.heights[0].length,h=r.heights.length,pad=r.rise*3
   const image=bitmap(w*S,h*S+pad)
   const ramps = new Set(r.ramps.map(p=>key(...p)))
   const grass = Array.from({length:8},(_,v)=>naturalMaterialTile('grass',S,r.seed,v))
@@ -109,5 +176,19 @@ export const elevationExample = Object.freeze({
 register('terrain.elevation.example','An editable elevation example recipe. South-facing slopes only.',{}, {},()=>({recipe:elevationExample}),'read')
 register('terrain.elevation.preview','Render an elevation recipe as a pixel-art PNG and return cardinal travel graph; does not modify the project.',{recipe:elevationSchema},{recipe:elevationExample},(_,{recipe})=>{
   const r=renderElevation(recipe)
-  return {recipe:r.recipe,metadata:r.metadata,mimeType:'image/png',fileName:'elevation-preview.png',data:png(r.image).toString('base64')}
+  const bytes=png(r.image)
+  return {recipe:r.recipe,metadata:r.metadata,mimeType:'image/png',fileName:'elevation-preview.png',data:bytes.toString('base64'),fingerprint:createHash('sha256').update(bytes).digest('hex')}
 },'preview')
+
+register('terrain.elevation.save','Save a reviewed elevation PNG as an independently editable raster draft. The recipe is retained as provenance, not a live scene graph.',
+  {recipe:elevationSchema,name:label.default('Elevation raster'),fingerprint:z.string().regex(/^[a-f0-9]{64}$/)},
+  {recipe:elevationExample,name:'Elevation raster'},({p,store},args)=>{
+    check(args.expectedVersion!==undefined,'Preview the elevation before saving')
+    const r=renderElevation(args.recipe), fingerprint=createHash('sha256').update(png(r.image)).digest('hex')
+    check(args.fingerprint===fingerprint,'Elevation pixels changed; preview again','CONFLICT')
+    const a=store.add(p,args.name,'Terrain',[{name:'Elevation raster',image:r.image}],{
+      source:'Elevation raster', description:'Editable flattened raster; elevation recipe is provenance only.',
+      elevationSource:{recipe:r.recipe,fingerprint},
+    })
+    return {...result(a),metadata:r.metadata}
+  })
