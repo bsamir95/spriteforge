@@ -14,6 +14,24 @@ test('mixed world exports exact raster and validated graph, with bridge passable
  assert.ok(data.crossings[0].points.every(([x,y])=>get(world.routing,x,y)[0]===0))
  assert.ok(data.crossings[0].blocked)
  assert.equal(get(world.routing,...data.crossings[0].blocked)[0],255)
+ const route=data.crossings[0].connection
+ assert.ok(route,'Example bridge must connect two live graph anchors')
+ assert.notEqual(route.nodes[0],route.nodes[1])
+ assert.ok(route.points.length>data.crossings[0].points.length)
+ for(const [k,id] of route.nodes.entries()){
+  const a=data.nodes[id],p=route.points[k===0?0:route.points.length-1]
+  assert.equal(a.level,0)
+  assert.deepEqual(a.pixel,[p[0],p[1]+data.originY])
+  assert.ok(data.edges.some(e=>e.includes(id)))
+ }
+ for(let i=0;i<route.points.length;i++){
+  const [x,y]=route.points[i];assert.equal(get(world.routing,x,y)[0],0)
+  if(i){const [u,v]=route.points[i-1];assert.equal(Math.abs(x-u)+Math.abs(y-v),1)}
+ }
+ // The true bridge remains geometric but cannot silently teleport onto the graph
+ // if no edges exist or if its approaches are obstructed.
+ const disconnected={...world,metadata:{...world.metadata,links:[]}}
+ assert.equal(worldEngineData(disconnected).crossings[0].connection,null)
  for(const target of ['godot','phaser','tiled']){
   const files=worldEngineFiles(world,target)
   assert.deepEqual(files['world.png'],png(world.image))
