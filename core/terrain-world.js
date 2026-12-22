@@ -10,7 +10,7 @@ const point=z.tuple([int(-128,896),int(-128,896)])
 const riverPoint=z.tuple([int(-128,896),int(-128,896),int(16,180)])
 const pathNode=z.strictObject({x:int(0,767),y:int(0,767),width:int(6,64)})
 export const worldSchema=z.strictObject({version:z.literal(1),elevation:elevationSchema,
-  water:z.strictObject({rivers:z.array(z.array(riverPoint).min(2).max(16)).max(4),lakes:z.array(z.array(point).min(3).max(16)).max(3),bridges:z.array(z.strictObject({from:point,to:point,width:int(12,32)})).max(4).optional()}).optional(),
+  water:z.strictObject({artRevision:z.union([z.literal(1),z.literal(2)]).optional(),rivers:z.array(z.array(riverPoint).min(2).max(16)).max(4),lakes:z.array(z.array(point).min(3).max(16)).max(3),bridges:z.array(z.strictObject({from:point,to:point,width:int(12,32)})).max(4).optional()}).optional(),
   paths:z.array(z.array(pathNode).min(2).max(32)).max(16).default([])})
 export const worldExample={version:1,elevation:{version:1,heights:[
   '00000000000000000000','00111111000000000000','00111111000000000000',
@@ -21,8 +21,8 @@ export const worldExample={version:1,elevation:{version:1,heights:[
  water:{rivers:[[[380,0,46],[390,90,50],[430,195,45],[480,260,65],[525,340,57],[640,400,50]]],
  lakes:[[[50,240],[106,218],[151,258],[142,320],[79,340],[42,296]]],
  bridges:[{from:[370,195],to:[490,195],width:24}]},
- paths:[[{x:176,y:176,width:18},{x:221,y:219,width:23},{x:258,y:240,width:22},{x:359,y:195,width:14}],
- [{x:499,y:195,width:14},{x:557,y:207,width:22},{x:620,y:251,width:26}]]}
+ paths:[[{x:176,y:172,width:12},{x:221,y:219,width:23},{x:258,y:240,width:22},{x:345,y:195,width:14},{x:370,y:195,width:12}],
+ [{x:490,y:195,width:12},{x:520,y:195,width:14},{x:557,y:207,width:22},{x:620,y:251,width:26}]]}
 
 export function renderWorld(input){
  const r=worldSchema.parse(input), elevation=elevationRecipe(r.elevation), w=elevation.heights[0].length*32,h=elevation.heights.length*32
