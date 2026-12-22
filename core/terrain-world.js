@@ -4,13 +4,14 @@ import { elevationSchema, elevationRecipe, elevationStrokeSchema, editElevationS
 import { waterway } from './waterway-art.js'
 import { renderCurvedTrail } from './curved-trail.js'
 import { digest, findAsset } from './store.js'
+import { decorateDryGround } from './world-ground-decor.js'
 import { zip, jsonFile } from './pack.js'
 import { materialMapSchema,materialStrokeSchema,materialRows,materialEligibility,validateMaterials,editMaterialStroke,drawWorldMaterial } from './world-material.js'
 
 const point=z.tuple([int(-128,896),int(-128,896)])
 const riverPoint=z.tuple([int(-128,896),int(-128,896),int(16,180)])
 const pathNode=z.strictObject({x:int(0,767),y:int(0,767),width:int(6,64)})
-export const worldSchema=z.strictObject({version:z.literal(1),elevation:elevationSchema,
+export const worldSchema=z.strictObject({version:z.literal(1),elevation:elevationSchema,decoration:z.literal('meadow').optional(),
   water:z.strictObject({artRevision:z.union([z.literal(1),z.literal(2)]).optional(),rivers:z.array(z.array(riverPoint).min(2).max(16)).max(4),lakes:z.array(z.array(point).min(3).max(16)).max(3),bridges:z.array(z.strictObject({from:point,to:point,width:int(12,32)})).max(4).optional()}).optional(),
   paths:z.array(z.array(pathNode).min(2).max(32)).max(16).default([]),materials:materialMapSchema.optional()})
 export const worldExample={version:1,elevation:{version:1,heights:[
@@ -87,8 +88,14 @@ export function renderWorld(input){
    for(let i=0;i<=32;i++){const x=a[0]*32+16+(b[0]-a[0])*i,y=a[1]*32+16+(b[1]-a[1])*i;if(!clear(x,y)||routing.data[(y*w+x)*4])return false}
    return true
  })
- const meta={...base.metadata,width:w,height:h+pad,worldWidth:w,worldHeight:h,originY:pad,links,blockedCells:base.metadata.anchors.filter(a=>!freeCell(a)).map(a=>[a.x,a.y]),crossings:water?.crossings??[],routingMask:{file:'routing-mask.png',white:'water or railing',black:'dry or deck',coordinates:'world pixels; elevation links separately enforce cliffs'},composition:'waterway ground / elevation silhouette / dry trail; bridge preserved'}
- return {recipe:{...r,elevation},image:output,routing,metadata:meta,materialEligible}
+ let decoration
+ if(r.decoration==='meadow'){
+  const eligible=new Uint8Array(w*h),wet=new Uint8Array(w*h)
+  for(let n=0;n<w*h;n++){const b=n*4;wet[n]=water?.mask.data[b]?1:0;eligible[n]=matRows[Math.floor(n/w/32)][(n%w)>>5]==='g'&&!altered[n]&&!wet[n]&&!water?.deckMask?.data[b]&&!trail?.trail.data[b+3]?1:0}
+  decoration=decorateDryGround(output,{w,h,pad,seed:elevation.seed,eligible,wet})
+ }
+ const meta={...base.metadata,width:w,height:h+pad,worldWidth:w,worldHeight:h,originY:pad,links,blockedCells:base.metadata.anchors.filter(a=>!freeCell(a)).map(a=>[a.x,a.y]),crossings:water?.crossings??[],routingMask:{file:'routing-mask.png',white:'water or railing',black:'dry or deck',coordinates:'world pixels; elevation links separately enforce cliffs'},composition:'waterway ground / elevation silhouette / dry trail; bridge preserved',...(decoration?{decoration:{profile:r.decoration,stats:decoration.stats,maskSha256:digest(png(decoration.mask))}}:{})}
+ return {recipe:{...r,elevation},image:output,routing,metadata:meta,materialEligible,...(decoration?{decorationMask:decoration.mask}:{})}
 }
 function preview(recipe){
  const p=renderWorld(recipe),bytes=png(p.image)
@@ -118,5 +125,5 @@ register('terrain.world.open','Open the saved source recipe; raster edits remain
 },'read')
 register('terrain.world.export','Export mixed raster, canonical recipe and world-pixel routing mask (not a native tile map).',{recipe:worldSchema},{recipe:worldExample},(_,{recipe})=>{
  const p=renderWorld(recipe),rendered=png(p.image),routing=png(p.routing)
- return {data:Buffer.from(zip({'world.png':rendered,'routing-mask.png':routing,'world.json':jsonFile({recipe:p.recipe,metadata:p.metadata,sha256:{png:digest(rendered),routing:digest(routing)}})})).toString('base64'),mimeType:'application/zip',fileName:'terrain-world.zip',metadata:p.metadata}
+ return {data:Buffer.from(zip({'world.png':rendered,'routing-mask.png':routing,...(p.decorationMask?{'decoration-mask.png':png(p.decorationMask)}:{}),'world.json':jsonFile({recipe:p.recipe,metadata:p.metadata,sha256:{png:digest(rendered),routing:digest(routing)}})})).toString('base64'),mimeType:'application/zip',fileName:'terrain-world.zip',metadata:p.metadata}
 },'read')

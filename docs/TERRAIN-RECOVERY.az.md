@@ -22,3 +22,5 @@
 - `terrain.waterway.preview/export`: sərbəst çay/göl, müxtəlif enli qollar və su maskası, ayrıca PNG/JSON ixracı; quru sahillər arasında yoxlanmış taxta körpü və keçid maskası.
 
 Bu hissələrin yeni pilotları əvvəlki itkin mənbə kodunun tam əvəzi deyil. Fırçanın ekran üzərində interaktiv istifadəsi, bütün bu elementlərin tək xəritədə redaktəsi, su animasiyası, şəlalə, çoxmateriallı terrain, canlı oyun mühərriki keçidləri və Phaser sınağı hələ tamamlanmayıb. Dinamik brauzer yoxlaması cari mühitdə Chromium icra faylı olmadığından işə salınmadı.
+
+`terrain.world` reseptində seçimli `decoration:'meadow'` quru düzənliklərə toxumla təkrarlanan xırda qamış, daş, ot və gül qrupları yerləşdirir. Vizual qatdır; su, körpü, cığır, yüksəklik və onların keçid maskasına toxunmur. İxrac `decoration-mask.png` faylını və statistikanı saxlayır. Şəffaf maskanın kənarında bütün ilkin piksellər dəyişməz qalır. Bu mərhələ sadə 2D orijinal prosedur detaldır; kommersiya nümunələrinin kopyası deyil.
