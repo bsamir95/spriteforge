@@ -12,7 +12,7 @@ test('legacy waterway default bytes stay exact',async t=>{
  assert.deepEqual(r.metadata.sha256,{png:'e6f173fe04290c7841129cefa6cb33e33d51339b15a28734e8d732e91f2a3f22',waterMask:'8a6b6684ba301aa043256351712b6defc99f2eab07f4e572b1dbe0c0fa41e1c7'})
  assert.equal(r.metadata.crossings,undefined)
 })
-test('validated timber bridge has exact dry-to-dry route, unchanged water and external pixels',async t=>{
+test('validated timber bridge has exact dry-to-dry route, unchanged water mask and bank pixels',async t=>{
  const app=studio({database:':memory:'});t.after(()=>app.close())
  const call=async(name,recipe)=>(await app.call(name,{recipe})).result
  const base=await call('terrain.waterway.preview',river)
@@ -30,18 +30,24 @@ test('validated timber bridge has exact dry-to-dry route, unchanged water and ex
    assert.equal(digest(Buffer.from(f[name])),preview.metadata.sha256[key])
  const [art,water,deck,routing]=['waterway.png','water-mask.png','bridge-mask.png','routing-mask.png'].map(key=>decode(Buffer.from(f[key])))
  const prior=decode(Buffer.from(base.data,'base64'))
- let wetUnder=0,inkCount=0
+ let wetUnder=0,inkCount=0,shadowPixels=0
  for(let i=0;i<art.data.length;i+=4){
    const visible=deck.data[i]===255
    if(visible && water.data[i]===255) wetUnder++
    if(visible)inkCount++
    else {
-     assert.deepEqual(art.data.subarray(i,i+4),prior.data.subarray(i,i+4))
+     if(!art.data.subarray(i,i+4).equals(prior.data.subarray(i,i+4))){
+       assert.equal(water.data[i],255)
+       const x=(i/4)%art.w,y=Math.floor(i/4/art.w)
+       assert.ok(x>=140&&x<=142&&y>=64&&y<=158)
+       shadowPixels++
+     }
      assert.equal(routing.data[i],water.data[i])
    }
    assert.ok(preview.metadata.palette.includes(hex(art.data.subarray(i,i+4))))
  }
  assert.equal(wetUnder,a.wetPixelsUnderDeck)
+ assert.equal(shadowPixels,a.shadowPixels);assert.ok(shadowPixels>0)
  assert.equal(inkCount,a.bounds.width*a.bounds.height)
  for(let y=64;y<=158;y++){
    assert.equal(get(routing,128,y)[0],0)

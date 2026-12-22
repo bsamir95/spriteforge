@@ -1,7 +1,8 @@
-import { bitmap, color, set, check } from './raster.js'
+import { bitmap, color, get, set, check } from './raster.js'
 
 const wood=['#3b2c25','#59402d','#775234','#926844','#ab7d4e','#c19660','#d0ab73','#594f3e']
 const inks=wood.map(color)
+const waterShadow=color('#254c61')
 const rail=2, landing=6
 const white=[255,255,255,255], black=[0,0,0,255]
 
@@ -54,12 +55,24 @@ export function buildWaterwayBridges(image,waterMask,landMask,bridges,seed) {
   const crossings=[]
   geometry.forEach((g,index)=>{
     const {begin,end,lo,hi,center,horizontal,xy,totalWet,commonStart,commonEnd}=g
-    let passable=0
+    let passable=0,shadowPixels=0
+    // Cast a short right/bottom shadow only over actual water; don't dirty the banks.
+    for(let u=begin;u<=end;u++)for(let d=1;d<=3;d++){
+      const [x,y]=xy(u,hi+d)
+      if(x<0||x>=image.w||y<0||y>=image.h)continue
+      const i=y*image.w+x
+      if(occupied[i]||waterMask.data[i*4]!==255)continue
+      if(d===3 && u%5===4)continue
+      const before=get(image,x,y)
+      if(before[0]!==waterShadow[0]||before[1]!==waterShadow[1]||before[2]!==waterShadow[2]) {
+        set(image,x,y,waterShadow);shadowPixels++
+      }
+    }
     for(let v=lo;v<=hi;v++)for(let u=begin;u<=end;u++){
       const [x,y]=xy(u,v), p=u-begin, q=v-lo, width=hi-lo+1, length=end-begin+1
       const outside=q===0||q===width-1
       const railing=q<rail||q>=width-rail
-      const post=rail&&railing&&(p===0||p===length-1||p%13<2)
+      const post=railing&&(p===0||p===length-1||p%13<2||Math.abs(u-commonStart)<=1||Math.abs(u-commonEnd)<=1)
       const rim=p===0||p===length-1
       const plank=p%5
       const hash=(Math.imul((p/5)|0,73856093)^seed^Math.imul(q>>2,19349663))>>>0
@@ -71,6 +84,8 @@ export function buildWaterwayBridges(image,waterMask,landMask,bridges,seed) {
       else if(plank===4) shade=1
       else if(plank===0) shade=5
       else if(q===2 || q===width-3) shade=2
+      else if(plank===2 && hash%11===0 && q>4&&q<width-4) shade=3
+      else if((u===commonStart||u===commonEnd) && plank!==0)shade=3
       else shade=hash%9===0?2:hash%5===0?3:4
       set(image,x,y,inks[shade])
       set(deckMask,x,y,white)
@@ -83,7 +98,7 @@ export function buildWaterwayBridges(image,waterMask,landMask,bridges,seed) {
       bounds:{x:corners[0][0],y:corners[0][1],width:corners[1][0]-corners[0][0]+1,height:corners[1][1]-corners[0][1]+1},
       landings:[xy(begin,center),xy(end,center)],deckWidth:hi-lo+1,
       clearWidth:hi-lo+1-2*rail,wetPixelsUnderDeck:totalWet,
-      commonWaterSpan:[xy(commonStart,center),xy(commonEnd,center)],passablePixels:passable
+      commonWaterSpan:[xy(commonStart,center),xy(commonEnd,center)],passablePixels:passable,shadowPixels
     })
   })
   return {deckMask,routing,crossings,palette:wood}
