@@ -475,6 +475,11 @@ export const translations = {
 
   "Copy skeletal motion": ["Skelet hərəkətini köçür", "Копировать движение скелета"],
   "Transfer only bone and IK keys. The destination keeps its artwork, frame timing and events.": ["Yalnız sümük və IK açarları köçürülür. Hədəf personajın qrafikası, kadr vaxtları və hadisələri dəyişmir.", "Переносятся только ключи костей и IK. Графика, время кадров и события цели не меняются."],
+  "Motion sampling": ["Hərəkət nümunələmə üsulu", "Способ выборки движения"],
+  "Matching frame count": ["Eyni kadr sayı", "Одинаковое число кадров"],
+  "Match playback time (held poses)": ["Oynatma vaxtına uyğun saxlanılan pozalar", "По времени воспроизведения (удержание поз)"],
+  "Choose matching clips with at least two frames and a unique destination playback order": ["Azı iki fərqli kadrı və təkrarsız hədəf sırası olan kliplər seç.", "Выберите клипы с двумя разными кадрами и уникальным порядком цели."],
+  "Frame-index transfer requires equal frame counts and unique playback frames; select normalized-time to sample source timing": ["Kadr üzrə köçürmə eyni sayda təkrarsız kadr tələb edir; fərqli vaxt üçün oynatma vaxtı üsulunu seç.", "Для покадрового переноса нужны одинаковое число уникальных кадров; выберите перенос по времени."],
   "Motion source": ["Hərəkət mənbəyi", "Источник движения"],
   "Destination clip: {tag}": ["Hədəf klip: {tag}", "Целевой клип: {tag}"],
   "Apply motion": ["Hərəkəti tətbiq et", "Применить движение"],
