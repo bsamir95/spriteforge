@@ -50,13 +50,13 @@ const profileSchema = z.strictObject({
   materials: z.strictObject({ grass: tuple.optional(), water: tuple.optional(), stone: tuple.optional(), soil: tuple.optional() }),
 })
 const recipeSchema = z.strictObject({
-  version: z.literal(1), rendererRevision: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5), z.literal(6), z.literal(7)]), tileSize: z.literal(tileSize),
+  version: z.literal(1), rendererRevision: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5), z.literal(6), z.literal(7), z.literal(8)]), tileSize: z.literal(tileSize),
   foreground: z.enum(['grass','stone','soil']), background: z.enum(['water','grass']),
   system: systemSchema, edgeStyle: styleSchema, seed: int(0, 2147483647), extend: z.boolean(),
   preset: z.enum(['shore', 'project']), profile: profileSchema,
 }).refine(r => r.rendererRevision < 2 || r.edgeStyle === 'rounded', 'Natural surface requires rounded edges')
-  .refine(r => r.rendererRevision >= 3 ? r.system === 'blob47' && r.foreground === (r.rendererRevision === 7 ? 'soil' : 'stone') && r.background === 'grass'
-    : r.foreground === 'grass' && r.background === 'water', 'Trail presets require rounded Blob47 and a compatible foreground over grass')
+  .refine(r => r.rendererRevision >= 3 && r.rendererRevision <= 7 ? r.system === 'blob47' && r.foreground === (r.rendererRevision === 7 ? 'soil' : 'stone') && r.background === 'grass'
+    : r.foreground === 'grass' && r.background === 'water' && (r.rendererRevision !== 8 || r.system === 'blob47'), 'Trail presets require rounded Blob47 and a compatible foreground over grass')
 const shore = {
   locked: true,
   palette: ['#35582e','#477438','#639440','#79a94a','#98bf56','#b6d27c',
@@ -72,6 +72,10 @@ const naturalShore = {
     grass: ['#48633a', '#587a44', '#62874b', '#739453'],
     water: ['#254c61', '#2c586b', '#326474', '#487b85'],
   },
+}
+const sandyShore = {
+  ...naturalShore,
+  palette: [...naturalShore.palette, '#716447', '#95845a', '#af9c6b', '#718d80', '#4c8b87', '#397480', '#465d36'],
 }
 const mossyShore = {
   locked: true,
@@ -112,7 +116,7 @@ const fields = {
   system: systemSchema.optional(), edgeStyle: styleSchema.optional(),
   seed: int(0, 2147483647).optional(), preset: z.enum(['shore', 'project']).optional(),
   assetId: id.optional(), grid: gridSchema.optional(), recipe: recipeSchema.optional(),
-  surface: z.enum(['original', 'natural']).optional(),
+  surface: z.enum(['original', 'natural', 'sandy']).optional(),
   materialPair: z.enum(['grass-water', 'grass-stone', 'grass-flagstone', 'grass-soil']).optional(),
   authored: authoredSchema.optional(), baseTiles: baseTilesSchema.optional(),
 }
@@ -179,13 +183,13 @@ function source(ctx, o) {
   const isPath = ['grass-stone', 'grass-flagstone', 'grass-soil'].includes(o.materialPair)
   const isSoil = o.materialPair === 'grass-soil'
   const preset = o.preset ?? 'shore'
-  const revision = isSoil ? 7 : o.materialPair === 'grass-flagstone' ? 6 : isPath ? 5 : o.surface === 'natural' ? 2 : 1
-  check(!isPath || o.surface !== 'original', 'Trail presets require Natural surface')
+  const revision = isSoil ? 7 : o.materialPair === 'grass-flagstone' ? 6 : isPath ? 5 : o.surface === 'sandy' ? 8 : o.surface === 'natural' ? 2 : 1
+  check(!isPath || (o.surface !== 'original' && o.surface !== 'sandy'), 'Trail presets require Natural surface')
   const recipe = o.recipe ?? recipeSchema.parse({
     version: 1, rendererRevision: revision, tileSize, foreground: isPath ? (isSoil ? 'soil' : 'stone') : 'grass',
     background: isPath ? 'grass' : 'water',
     system: o.system ?? 'blob47', seed: o.seed ?? 37, edgeStyle: o.edgeStyle ?? 'rounded',
-    extend: false, preset, profile: profile(preset === 'shore' ? (isSoil ? earthenTrail : isPath ? mossyShore : revision === 2 ? naturalShore : shore) : ctx.p.style, isPath),
+    extend: false, preset, profile: profile(preset === 'shore' ? (isSoil ? earthenTrail : isPath ? mossyShore : revision === 8 ? sandyShore : revision === 2 ? naturalShore : shore) : ctx.p.style, isPath),
   })
   check(recipe.rendererRevision !== 4, 'An authored recipe requires its source PNG and tile assignments')
   return { image: tiles(recipe, recipe.profile).image, grid: o.grid ?? (recipe.background === 'grass' ? stonePilotGrid : pilotGrid), recipe }
@@ -208,7 +212,7 @@ function paletteOf(image, allowed) {
 }
 function appendRows(recipe, columns) {
   // Original adds one base water tile. Natural adds six water and five interior grass alternatives.
-  return Math.ceil((recipe.rendererRevision >= 6 ? 17 : recipe.rendererRevision === 5 ? 19 : [2, 3].includes(recipe.rendererRevision) ? 11 : 1) / columns)
+  return Math.ceil((recipe.rendererRevision === 8 ? 19 : recipe.rendererRevision >= 6 ? 17 : recipe.rendererRevision === 5 ? 19 : [2, 3].includes(recipe.rendererRevision) ? 11 : 1) / columns)
 }
 function edgePixels(tile, side) {
   const { w, h, data } = tile
@@ -346,7 +350,7 @@ function inspect(input) {
     ...(authored.variants.length ? { variants: authored.variants } : {}),
     sha256: { png: digest(sourceBytes), rgba: rgba(authored.source) } } : null
   if (authoredMeta) info.authored = authoredMeta
-  const tileset = { schemaVersion: 1, tileSize, system: recipe.system, columns, rows, ...(recipe.rendererRevision >= 3 ? { backgroundTileId } : { waterTileId: backgroundTileId }),
+  const tileset = { schemaVersion: 1, tileSize, system: recipe.system, columns, rows, ...(recipe.rendererRevision >= 3 && recipe.rendererRevision <= 7 ? { backgroundTileId } : { waterTileId: backgroundTileId }),
     image: 'atlas.png', lookup, directions, tiles: entries, ...(variants ? { variants: variantIds } : {}), ...(transitionIds.size ? { transitionVariants: Object.fromEntries(transitionIds) } : {}), ...(authoredMeta ? { authored: authoredMeta } : {}), recipe, palette: colors.colors, sha256 }
   const map = { schemaVersion: 1, width, height, tileSize, tileset: 'tileset.json', grid, cells,
     atlasSha256: sha256.png, sha256: { png: digest(mapBytes), rgba: rgba(preview) } }

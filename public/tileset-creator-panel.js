@@ -29,7 +29,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     '<label class="control">' + label('Terrain edges') + '<select name="terrainEdge"><option value="rounded">' + label('Rounded') +
     '</option><option value="classic">' + label('Classic') + '</option></select></label>' +
     '<label class="control">' + label('Surface detail') + '<select name="terrainSurface" aria-label="' + label('Surface detail') + '"><option value="natural">' +
-    label('Natural shoreline') + '</option><option value="original">' + label('Original') + '</option></select></label>' +
+    label('Natural shoreline') + '</option><option value="sandy">' + label('Sandy shoreline') + '</option><option value="original">' + label('Original') + '</option></select></label>' +
     '<label class="control">' + label('Terrain palette') + '<select name="terrainPreset"><option value="shore">' + label('Grass and water') + '</option><option value="project">' + label('Project palette') + '</option></select></label>' +
     '<label class="control">' + label('Seed') + '<input name="terrainSeed" type="number" min="0" max="2147483647" required value="37"></label></div>' +
     '<p class="muted" id="terrain-surface-hint">' + label('Natural shoreline detail is available with rounded edges. Switch surfaces to compare without changing your map.') + '</p>' +
@@ -118,6 +118,9 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     map.dataset.pair = terrainPair.value
     terrainPreset.querySelector('[value=shore]').textContent = t(presetLabels[terrainPair.value])
     natural.disabled = form.elements.terrainEdge.value !== 'rounded' && !source
+    const sandy = terrainSurface.querySelector('[value=sandy]')
+    sandy.disabled = !source && (natural.disabled || terrainSystem.value !== 'blob47' || path())
+    if (sandy.disabled && sandy.selected) terrainSurface.value = natural.disabled ? 'original' : 'natural'
     if (natural.disabled && natural.selected) form.elements.terrainSurface.value = 'original'
     for (const el of form.querySelectorAll('[data-terrain], input, select, textarea, [data-terrain-cell], [data-authored-cell]')) {
       const linkedSetting = !!(source || authoredData) && /^(terrainPair|terrainSystem|terrainSeed|terrainEdge|terrainPreset|terrainSurface)$/.test(el.name)
@@ -266,14 +269,14 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     if (recipe?.rendererRevision) {
       const renderer = document.createElement('p')
       renderer.textContent = t('Surface: {surface} · Renderer revision: {revision}', {
-        surface: t(result.tileset.authored ? 'Authored atlas' : recipe.rendererRevision === 6 ? 'Weathered flagstone path' : recipe.rendererRevision === 7 ? 'Worn soil path' : recipe.foreground === 'stone' ? 'Mossy stone path' : recipe.rendererRevision === 2 ? 'Natural shoreline' : 'Original'),
+        surface: t(result.tileset.authored ? 'Authored atlas' : recipe.rendererRevision === 6 ? 'Weathered flagstone path' : recipe.rendererRevision === 7 ? 'Worn soil path' : recipe.foreground === 'stone' ? 'Mossy stone path' : recipe.rendererRevision === 8 ? 'Sandy shoreline' : recipe.rendererRevision === 2 ? 'Natural shoreline' : 'Original'),
         revision: recipe.rendererRevision,
       })
       panel.append(renderer)
       if (source) {
         terrainPair.value = recipe.rendererRevision === 6 ? 'grass-flagstone' : recipe.rendererRevision === 7 ? 'grass-soil'
           : recipe.foreground === 'stone' && recipe.background === 'grass' ? 'grass-stone' : 'grass-water'
-        terrainSurface.value = recipe.rendererRevision >= 2 ? 'natural' : 'original'
+        terrainSurface.value = recipe.rendererRevision === 8 ? 'sandy' : recipe.rendererRevision >= 2 ? 'natural' : 'original'
         form.elements.terrainEdge.value = recipe.edgeStyle
         form.elements.terrainSystem.value = recipe.system
         form.elements.terrainPreset.value = recipe.preset

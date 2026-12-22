@@ -151,7 +151,7 @@ export interface KitEditResult {
 export type TerrainLayout = 'blob47' | 'edge16'
 export interface TilesetRecipe {
   version: 1
-  rendererRevision: 1 | 2 | 3 | 4 | 5 | 6 | 7
+  rendererRevision: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
   tileSize: 32
   foreground: 'grass' | 'stone' | 'soil'
   background: 'water' | 'grass'
@@ -171,7 +171,7 @@ export type TilesetRequest = { grid?: string[]; expectedVersion?: number } & (
   | { authored: { png: string; assignments?: { mask: number; tileId: number }[]; backgroundTileId?: number; variants?: { mask: number; tileId: number }[] } }
   | { baseTiles: ({ foregroundPng: string; backgroundPng: string } | { foregroundAssetId: string; backgroundAssetId: string }) & { repairEdges?: boolean; variants?: boolean } }
   | { recipe: TilesetRecipe }
-  | { system?: TerrainLayout; edgeStyle?: 'rounded' | 'classic'; seed?: number; preset?: 'shore' | 'project'; surface?: 'natural' | 'original'; materialPair?: 'grass-water' | 'grass-stone' | 'grass-flagstone' | 'grass-soil' }
+  | { system?: TerrainLayout; edgeStyle?: 'rounded' | 'classic'; seed?: number; preset?: 'shore' | 'project'; surface?: 'natural' | 'original' | 'sandy'; materialPair?: 'grass-water' | 'grass-stone' | 'grass-flagstone' | 'grass-soil' }
 )
 export interface TilesetResult {
   tileset: {

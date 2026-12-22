@@ -898,6 +898,7 @@ export const translations = {
   "Variants: {grass} grass, {water} water · Variant pairs checked: {pairs} · Seams: {seams}": ["Variantlar: {grass} ot, {water} su · Yoxlanmış variant cütləri: {pairs} · Uyğunsuz keçidlər: {seams}", "Варианты: трава {grass}, вода {water} · Проверено пар вариантов: {pairs} · Несовпадающие стыки: {seams}"],
   "Surface detail": ["Səth detalları", "Детализация поверхности"],
   "Natural shoreline": ["Təbii sahil", "Естественный берег"],
+  "Sandy shoreline": ["Qumlu sahil", "Песчаный берег"],
   "Natural shoreline detail is available with rounded edges. Switch surfaces to compare without changing your map.": ["Təbii sahil detalları yumru kənarlarla işləyir. Xəritəni dəyişmədən səthləri müqayisə edin.", "Естественный берег доступен со скруглёнными краями. Меняйте поверхность для сравнения, не меняя карту."],
   "Surface: {surface} · Renderer revision: {revision}": ["Səth: {surface} · Render versiyası: {revision}", "Поверхность: {surface} · Версия рендера: {revision}"],
   "Tileset Creator": ["Tayl dəsti yaradıcısı", "Конструктор тайлсетов"],
