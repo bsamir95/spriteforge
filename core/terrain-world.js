@@ -10,7 +10,7 @@ import { materialMapSchema,materialStrokeSchema,materialRows,materialEligibility
 
 const point=z.tuple([int(-128,896),int(-128,896)])
 const riverPoint=z.tuple([int(-128,896),int(-128,896),int(16,180)])
-const pathNode=z.strictObject({x:int(0,767),y:int(0,767),width:int(6,64)})
+const pathNode=z.strictObject({x:int(0,767),y:int(0,767),width:int(6,64),rampApproach:z.tuple([int(0,23),int(0,23)]).optional()})
 export const worldSchema=z.strictObject({version:z.literal(1),elevation:elevationSchema,decoration:z.literal('meadow').optional(),
   water:z.strictObject({artRevision:z.union([z.literal(1),z.literal(2)]).optional(),rivers:z.array(z.array(riverPoint).min(2).max(16)).max(4),lakes:z.array(z.array(point).min(3).max(16)).max(3),bridges:z.array(z.strictObject({from:point,to:point,width:int(12,32)})).max(4).optional()}).optional(),
   paths:z.array(z.array(pathNode).min(2).max(32)).max(16).default([]),materials:materialMapSchema.optional()})
@@ -23,7 +23,7 @@ export const worldExample={version:1,elevation:{version:1,heights:[
  water:{artRevision:2,rivers:[[[380,0,46],[390,90,50],[430,195,45],[480,260,65],[525,340,57],[640,400,50]]],
  lakes:[[[50,240],[106,218],[151,258],[142,320],[79,340],[42,296]]],
  bridges:[{from:[370,195],to:[490,195],width:24}]},
- paths:[[{x:176,y:164,width:8},{x:221,y:219,width:23},{x:258,y:240,width:22},{x:345,y:195,width:14},{x:370,y:195,width:12}],
+ paths:[[{x:176,y:168,width:8,rampApproach:[5,4]},{x:221,y:219,width:23},{x:258,y:240,width:22},{x:345,y:195,width:14},{x:370,y:195,width:12}],
  [{x:490,y:195,width:12},{x:520,y:195,width:14},{x:557,y:207,width:22},{x:620,y:251,width:26}]]}
 
 export function renderWorld(input){
@@ -54,6 +54,27 @@ export function renderWorld(input){
     if(owners[(y+pad)*w+x]&&levels[y*w+x]===0)dryApron[y*w+x]=1
   }
  }
+ // A declared ramp approach extends a deliberately noise-safe endpoint to
+ // the exact lower landing. The extra six-pixel-wide strip is validated before
+ // any composition; no painted pixel may belong to a ramp/face/upper surface.
+ // This keeps stochastic path edge noise away from the upper row.
+ for(const path of r.paths)for(const [index,node] of path.entries()){
+  if(!node.rampApproach)continue
+  check(index===0||index===path.length-1,'Ramp approach is allowed only on a path endpoint')
+  const [rx,ry]=node.rampApproach
+  const x=rx*32+16,y=(ry+1)*32
+  check(elevation.relief==='organic'&&elevation.ramps.some(([a,b])=>a===rx&&b===ry)&&elevation.heights[ry+1]?.[rx]==='0','Ramp approach requires an organic level-one south ramp to level zero')
+  check(node?.x===x&&node.y===y+8&&node.width===8,'Ramp approach endpoint must be centered eight pixels south of its ramp and eight pixels wide')
+  const ink=get(trail.trail,x,y+8)
+  check(ink[3]===255,'Ramp approach source path endpoint is not opaque')
+  for(let py=y;py<y+8;py++) for(let px=x-3;px<x+3;px++){
+   check(dryApron[py*w+px],'Ramp approach must be on proven dry lower apron')
+   if(!get(trail.trail,px,py)[3]){
+    const edge=px===x-3||px===x+2
+    set(trail.trail,px,py,edge?ink.map((v,i)=>i<3?Math.max(0,v-9):v):ink)
+   }
+  }
+ }
  const altered=new Uint8Array(w*h)
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
   const b=((y+pad)*w+x)*4,n=y*w+x
@@ -77,7 +98,7 @@ export function renderWorld(input){
   if(water&&!altered[n])water.image.data.copy(output.data,visual,b,b+4)
   if(r.materials)drawWorldMaterial(output,x,y,pad,matRows,elevation.seed)
   if(trail?.trail.data[b+3]){
-   check(!altered[n]||dryApron[n],'Trail overlaps elevated or projected terrain')
+   check(!altered[n]||dryApron[n],`Trail overlaps elevated or projected terrain at world pixel (${x}, ${y})`)
    check(!blocked,'Trail intersects blocked water or a bridge railing')
    if(!deck)trail.trail.data.copy(output.data,visual,b,b+4)
   }

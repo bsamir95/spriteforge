@@ -67,3 +67,20 @@ test('ramp approach overlays only the rendered dry lower apron, not the ramp fac
  const bad=structuredClone(worldExample);bad.paths[0][0]={x:176,y:154,width:16}
  assert.throws(()=>renderWorld(bad),/Trail overlaps elevated/)
 })
+test('mixed world ramp landing is seed-safe for seeds 76–90 without painting upper pixels',()=>{
+ for(let seed=76;seed<=90;seed++){
+  const recipe=structuredClone(worldExample);recipe.elevation.seed=seed
+  const a=renderWorld(recipe)
+  assert.ok(a.metadata.links.some(([[x,y],[xx,yy]])=>x===5&&xx===5&&y===4&&yy===5),String(seed))
+  assert.equal(get(a.image,176,a.metadata.originY+160)[3],255)
+ }
+})
+test('misplaced or unmarked ramp approaches cannot bypass elevation guards',()=>{
+ const bad=structuredClone(worldExample)
+ bad.paths[0][0].rampApproach=[4,4]
+ assert.throws(()=>renderWorld(bad),/Ramp approach requires/)
+ bad.paths[0][0].rampApproach=[5,4];bad.paths[0][0].x=175
+ assert.throws(()=>renderWorld(bad),/Ramp approach endpoint/)
+ delete bad.paths[0][0].rampApproach;bad.paths[0][0]={x:176,y:156,width:12}
+ assert.throws(()=>renderWorld(bad),/Trail overlaps elevated/)
+})

@@ -15,7 +15,14 @@ trail while preserving bridge pixels. Water and bridge footprints are
 disallowed within 5 pixels of raised/changed projected terrain. Trails that
 overlap those surfaces, wet water or bridge rails are rejected. These are
 conservative v1 constraints: water and paths are restricted to lower ground;
-the renderer does not support elevated waterfalls or grade-following paths. A trail may meet the dry lower apron of an organic south-facing ramp only where the projected renderer proves the final pixel belongs to level-zero ground, not an occluding cliff or ramp face.
+the renderer does not support elevated waterfalls or grade-following paths. A trail may meet the dry lower apron of an organic south-facing ramp only where the projected renderer proves the final pixel belongs to level-zero ground, not an occluding cliff or ramp face. To make this join reproducible despite
+stochastic trail edge noise, the optional endpoint property `rampApproach:[rx,ry]`
+marks a south-facing ramp cell. Its path endpoint must be centered eight pixels
+south of that cell, width eight. The renderer validates each pixel in the
+six-pixel-wide connector strip against final projected level-zero ownership;
+misplaced markers and unsafe ordinary paths are rejected. Deleting the path
+also deletes its marker; an edited endpoint must keep the exact coordinates or
+remove the marker.
 
 `terrain.world.stroke` atomically previews the existing elevation brush kinds
 (height/erase/ramp/remove-ramp), validating the complete result. `save` takes
