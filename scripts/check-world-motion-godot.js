@@ -1,14 +1,14 @@
 import {studio} from '../sdk.js'
 import {worldExample} from '../core/terrain-world.js'
 import {unzipSync} from 'fflate'
-import {mkdirSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs'
+import {mkdirSync,writeFileSync,mkdtempSync,rmSync,readFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
 import {spawnSync} from 'node:child_process'
 import assert from 'node:assert/strict'
 const app=studio({database:':memory:'}),dir=mkdtempSync(join(tmpdir(),'sf-motion-godot-'))
 try{
- const recipe={...worldExample,water:{...worldExample.water,artRevision:2}}
+ const recipe=process.argv[2]?JSON.parse(readFileSync(process.argv[2],'utf8')).recipe:{...worldExample,water:{...worldExample.water,artRevision:2}}
  const o=(await app.call('terrain.world.motion_godot_export',{recipe})).result
  const staticFiles=unzipSync(Buffer.from((await app.call('terrain.world.engine_export',{recipe,target:'godot'})).result.data,'base64'))
  const files=unzipSync(Buffer.from(o.data,'base64'))

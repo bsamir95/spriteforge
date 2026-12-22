@@ -40,3 +40,32 @@ Referanslar (yalnız bədii və texniki prinsiplər):
 - https://docs.godotengine.org/en/stable/tutorials/2d/using_tilesets.html — real atlas və collision məlumatı. Raster ixracı native TileMapLayer kimi təqdim edilməməlidir.
 
 Heç bir xarici oyun asseti köçürülmür. Bütün yeni render Moto/SDK vasitəsilə SpriteForge-un özündə yaranır.
+
+## Qəbul nəticələri (01:05 Bakı, son ümumi sınaq gözlənilir)
+
+| № | Vəziyyət | Doğrulanan nəticə / məhdudiyyət |
+|---:|---|---|
+| 1 | Hazır | Vahid versiyalı source resepti, 32px grid və dünya/proyeksiya koordinatları. |
+| 2 | Hazır, məhdud | Eyni xəritədə çay, göl, körpü, yol, relyef; su/yol quru aşağı səviyyədədir. |
+| 3 | Hazır, məhdud | Qat prioriteti, qorunan körpü və sübut olunmuş rampa enişi; cənub üzlü relyef. |
+| 4 | Hazır | Resept saxlama, açma, fingerprint, atomik Undo, UI draft Undo/Redo; dinamik browser yoxlanmayıb. |
+| 5 | Hazır, vizual pilot | Üzvi ot/torpaq, sakit tonlar, deterministik dekorasiya. |
+| 6 | Qismən | Üzvi relyef, qaya bantları və kölgə; bütün istiqamətli uçurum və yüksəklikli su inteqrasiyası yoxdur. |
+| 7 | Hazır | Çay/göl, sahil və su dərinliyi; köhnə resept qorunur. |
+| 8 | Hazır | Taxta körpü, dirək/kölgə və quru qalxış-enmə nöqtələri. |
+| 9 | Qismən | Vahid xəritədə altı su kadrı, native Godot dövr; şəlalə ayrıca grid pilotudur. |
+| 10 | Hazır, runtime yoxlanmayıb | Hündürlük fırçası, doldurma, atomik rədd; real HTTP/SDK keçdi. |
+| 11 | Hazır, məhdud | Torpaq/çınqıl/daş/ot fırçası, üzvi/klassik variant, yalnız təhlükəsiz quru aşağı səth. |
+| 12 | Hazır, runtime yoxlanmayıb | Yol/çay/göl nöqtələri və dəqiq JSON redaktəsi. |
+| 13 | Hazır, məhdud | Körpü və cənub rampası, təhlükəsiz bağlantı; digər istiqamətlər bu MVP-də yoxdur. |
+| 14 | Qismən | Zoom, grid, projection anchor və blocked-cell diaqnostikası; canlı browser təsdiqi yoxdur. |
+| 15 | Hazır, məhdud | Su/relief/körpü route qrafı və piksel maskası; sərbəst fizika iddia edilmir. |
+| 16 | Hazır | Godot 4.8 real: 806 graph addımı, 123 bloklu kənar, 308 körpü piksel addımı, 4 graph körpü bağlantısı, 1 rampa, 1 bloklanmış su/rail sınağı. Qarışıq map animasiyası altı frame, faktiki loop 722ms. |
+| 17 | Bloklandı | Phaser paketi və real keyboard ssenarisi var, Chromium socket məhdudiyyəti və cloud browser localhost xətası səbəbindən canlı icra mümkün deyil. |
+| 18 | Hazır, məhdud | Native Tiled 1.11.0 raster crop exact, əlavə şəffaf alt padding, 404 route obyekti round-trip: exact. Vahid səhnə raster+obyektlərdir; əvvəlki Blob47 native atelier ayrıca saxlanılır. |
+| 19 | Qismən | SDK/CLI/REST/compact MCP byte parity, real HTTP, UI dinamik yoxlama çatışmır. |
+| 20 | Yoxlama | Kiçik və 24×24 map, material/dekor/motion/3 export proof, native vizual baxış, ehtiyat nüsxələr. Son regresiya gedir. |
+
+Əlavə paralel personaj: uyğun skeletlərdə müxtəlif kadr sayı və müddətinə görə normalizə olunmuş zamanla pose transfer; Godot 4 kadr/timing/events. Müstəqil custom Orc: 4 istiqamət, 572 kadr, 2288 IK kontaktı, 156 nümunədə avadanlıq/ayaq kəsilməsi yoxdur. Görünüşə əsaslandırılmış yeni qüsur tapılmadığı üçün işlək render alqoritmi boş yerə dəyişdirilmədi.
+
+Vizual qiymət: əvvəlkindən daha təbii ot, birləşən yol/körpü/rampa, oxunaqlı su və materiallar; hələ böyük kommersiya oyun paketinin vizual səviyyəsi deyil. Xüsusilə bütün istiqamətli relyef, daha mürəkkəb material keçidləri, canlı UI istifadəsi və sərbəst oyun fizikasında əlavə iş lazımdır. Native Tiled sübutu üçün `scripts/check-world-tiled-native.js`, bütün qarışıq qatlar üçün `scripts/check-terrain-pro-integration.js`, canlı Godot dövrü üçün `scripts/check-world-motion-godot.js <world.json>`.
