@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { z, int, label, register, result } from './registry.js'
-import { bitmap, check, color, get, png, set } from './raster.js'
+import { bitmap, check, color, get, line, png, set } from './raster.js'
 import { naturalMaterialTile } from './natural-shore-art.js'
 
 const S = 32
@@ -173,11 +173,66 @@ export const elevationExample = Object.freeze({
   heights:['00000000000000','00011111110000','00111111111000','00112222111100','00112222211100','01112222211110','01111222111110','01111111111100','00111111111000','00011111000000','00000000000000','00000000000000'],
   ramps:[[6,6],[6,9]],
 })
-register('terrain.elevation.example','An editable elevation example recipe. South-facing slopes only.',{}, {},()=>({recipe:elevationExample}),'read')
-register('terrain.elevation.preview','Render an elevation recipe as a pixel-art PNG and return cardinal travel graph; does not modify the project.',{recipe:elevationSchema},{recipe:elevationExample},(_,{recipe})=>{
-  const r=renderElevation(recipe)
-  const bytes=png(r.image)
+export const elevationStrokeSchema = z.strictObject({
+  kind:z.enum(['height','erase','ramp','remove-ramp']),
+  points:z.array(xy).min(1).max(400),
+  radius:int(0,2).default(0),
+  selection:z.enum(['stroke','fill']).default('stroke'),
+  height:int(0,3).optional(),
+})
+// One stroke is an in-memory recipe transaction, with validation only after
+// every selected cell has been changed. No project write and no partial result.
+export function editElevationStroke(input,strokeInput) {
+  const r=elevationRecipe(input),s=elevationStrokeSchema.parse(strokeInput)
+  const w=r.heights[0].length,h=r.heights.length
+  const inside=(x,y)=>x>=0&&y>=0&&x<w&&y<h
+  check(s.points.every(p=>inside(...p)),'Stroke point outside elevation map')
+  check(s.kind==='height' ? s.height!==undefined : s.height===undefined,'Only the height brush accepts a height')
+  const rampEdit=s.kind==='ramp'||s.kind==='remove-ramp'
+  check(!rampEdit||(s.radius===0&&s.selection==='stroke'),'Ramp editing needs stroke selection and radius zero')
+  check(s.selection!=='fill'||(s.points.length===1&&s.radius===0),'Fill needs one point and radius zero')
+  const selected=new Set()
+  const add=(x,y)=>{if(inside(x,y))selected.add(y*w+x)}
+  if(s.selection==='fill') {
+    const [x,y]=s.points[0],base=at(r,x,y),queue=[y*w+x]
+    add(x,y)
+    for(let i=0;i<queue.length;i++){
+      const n=queue[i],cx=n%w,cy=Math.floor(n/w)
+      for(const [dx,dy] of [[0,-1],[1,0],[0,1],[-1,0]]){
+        const nx=cx+dx,ny=cy+dy,k=ny*w+nx
+        if(inside(nx,ny)&&!selected.has(k)&&at(r,nx,ny)===base){add(nx,ny);queue.push(k)}
+      }
+    }
+  } else {
+    const stamp=(x,y)=>{
+      for(let dy=-s.radius;dy<=s.radius;dy++)for(let dx=-s.radius;dx<=s.radius;dx++)if(dx*dx+dy*dy<=s.radius*s.radius)add(x+dx,y+dy)
+    }
+    stamp(...s.points[0])
+    for(let i=1;i<s.points.length;i++) line(...s.points[i-1],...s.points[i],stamp)
+  }
+  const rows=r.heights.map(row=>[...row]),ramps=new Map(r.ramps.map(p=>[key(...p),p]))
+  let changed=0
+  for(const n of [...selected].sort((a,b)=>a-b)){
+    const x=n%w,y=Math.floor(n/w),k=key(x,y)
+    if(s.kind==='ramp'){if(!ramps.has(k)){ramps.set(k,[x,y]);changed++}}
+    else if(s.kind==='remove-ramp'){if(ramps.delete(k))changed++}
+    else {
+      const level=String(s.kind==='erase'?0:s.height)
+      if(rows[y][x]!==level){rows[y][x]=level;changed++}
+    }
+  }
+  const recipe=elevationRecipe({...r,heights:rows.map(row=>row.join('')),ramps:[...ramps.values()]})
+  return {recipe,selectedCells:selected.size,changedCells:changed}
+}
+function previewElevation(recipe) {
+  const r=renderElevation(recipe),bytes=png(r.image)
   return {recipe:r.recipe,metadata:r.metadata,mimeType:'image/png',fileName:'elevation-preview.png',data:bytes.toString('base64'),fingerprint:createHash('sha256').update(bytes).digest('hex')}
+}
+register('terrain.elevation.example','An editable elevation example recipe. South-facing slopes only.',{}, {},()=>({recipe:elevationExample}),'read')
+register('terrain.elevation.preview','Render an elevation recipe as a pixel-art PNG and return cardinal travel graph; does not modify the project.',{recipe:elevationSchema},{recipe:elevationExample},(_,{recipe})=>previewElevation(recipe),'preview')
+register('terrain.elevation.stroke','Preview an atomic height, erase, ramp or remove-ramp brush stroke; connected 4-neighbor fill for height and erase. Invalid ramp edits reject the entire stroke.',{recipe:elevationSchema,stroke:elevationStrokeSchema},{recipe:elevationExample,stroke:{kind:'height',height:1,points:[[2,2],[3,2]]}},(_,{recipe,stroke})=>{
+  const edited=editElevationStroke(recipe,stroke)
+  return {...previewElevation(edited.recipe),selectedCells:edited.selectedCells,changedCells:edited.changedCells}
 },'preview')
 
 register('terrain.elevation.save','Save a reviewed elevation PNG as an independently editable raster draft. The recipe is retained as provenance, not a live scene graph.',

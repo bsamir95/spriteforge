@@ -96,3 +96,50 @@ test('organic preview can be saved as separate editable raster with source metad
     assert.deepEqual(inspected.result.asset.elevationSource.recipe,recipe)
   } finally{client.close()}
 })
+
+import { editElevationStroke } from '../core/elevation-pilot.js'
+test('brush interpolates and deduplicates cells, radius clips at map edges, erase and fill respect connectivity',()=>{
+  const r={version:1,rise:18,seed:4,heights:['00000','00000','00000','00000','00000'],ramps:[]}
+  const line=editElevationStroke(r,{kind:'height',height:1,points:[[0,0],[4,0],[0,0]]})
+  assert.deepEqual(line.recipe.heights,['11111','00000','00000','00000','00000'])
+  assert.equal(line.selectedCells,5)
+  assert.equal(line.changedCells,5)
+  const disk=editElevationStroke(r,{kind:'height',height:2,points:[[0,0]],radius:2})
+  assert.deepEqual(disk.recipe.heights,['22200','22000','20000','00000','00000'])
+  assert.equal(disk.selectedCells,6)
+  const split={...r,heights:['11011','11011','00000','11011','11011']}
+  const fill=editElevationStroke(split,{kind:'height',height:3,points:[[0,0]],selection:'fill'})
+  assert.deepEqual(fill.recipe.heights,['33011','33011','00000','11011','11011'])
+  const erase=editElevationStroke(fill.recipe,{kind:'erase',points:[[0,0]],selection:'fill'})
+  assert.deepEqual(erase.recipe.heights,['00011','00011','00000','11011','11011'])
+  assert.deepEqual(r.heights,['00000','00000','00000','00000','00000'])
+})
+test('brush invalidating a ramp rejects atomically, explicit removal allows repaint',()=>{
+  const r={version:1,rise:18,seed:4,heights:['110','000','000'],ramps:[[0,0]]}
+  const original=JSON.stringify(r)
+  assert.throws(()=>editElevationStroke(r,{kind:'height',height:2,points:[[0,0],[1,0]]}),/exactly one level/)
+  assert.equal(JSON.stringify(r),original)
+  assert.throws(()=>editElevationStroke(r,{kind:'ramp',points:[[1,0],[2,0]]}),/exactly one level/)
+  assert.throws(()=>editElevationStroke(r,{kind:'erase',points:[[3,0]]}),/outside/)
+  assert.throws(()=>editElevationStroke(r,{kind:'erase',points:[[0,0],[1,0]],selection:'fill'}),/one point/)
+  const removed=editElevationStroke(r,{kind:'remove-ramp',points:[[0,0]]})
+  assert.equal(removed.recipe.ramps.length,0)
+  const added=editElevationStroke(removed.recipe,{kind:'ramp',points:[[1,0]]})
+  assert.deepEqual(added.recipe.ramps,[[1,0]])
+})
+test('SDK brush preview leaves project version untouched and save advances exactly one revision',async()=>{
+  const client=studio({database:':memory:'})
+  const recipe={...elevationExample,relief:'organic'}
+  try{
+    const original=await client.call('terrain.elevation.preview',{recipe})
+    await assert.rejects(client.call('terrain.elevation.stroke',{recipe,stroke:{kind:'height',height:3,points:[[6,6],[7,6]]}}))
+    const stroke=await client.call('terrain.elevation.stroke',{recipe,stroke:{kind:'height',height:1,points:[[0,2],[0,4]],radius:1}})
+    assert.equal(stroke.version,original.version)
+    assert.ok(stroke.result.changedCells>0)
+    const replay=await client.call('terrain.elevation.preview',{recipe:stroke.result.recipe})
+    assert.equal(replay.result.data,stroke.result.data)
+    const save=await client.call('terrain.elevation.save',{recipe:stroke.result.recipe,fingerprint:stroke.result.fingerprint,expectedVersion:stroke.version})
+    assert.equal(save.version,stroke.version+1)
+    assert.deepEqual(save.result.asset.elevationSource.recipe,stroke.result.recipe)
+  }finally{client.close()}
+})
