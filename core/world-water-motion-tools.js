@@ -14,9 +14,17 @@ register('terrain.world.motion_preview','Preview one animation frame of canonica
  const p=prepareWorldWaterMotion(recipe),data=png(worldWaterMotionFrame(p,frame))
  return {data:data.toString('base64'),mimeType:'image/png',fileName:'world-motion.png',metadata:{...metadata(p),frame,sha256:digest(data)}}
 },'preview')
-register('terrain.world.motion_export','Export mixed-world six-frame PNG atlas, frame timing, same routing mask and projected motion mask; no native engine project.',{recipe:worldSchema},{recipe:worldExample},(_,{recipe})=>{
+function atlasPreview(recipe){
  const p=prepareWorldWaterMotion(recipe),{atlas,frames}=worldWaterMotionAtlas(p),sheet=png(atlas)
  const meta={...metadata(p),columns:3,rows:2,atlasSha256:digest(sheet),frames:frames.map((f,i)=>({index:i,x:i%3*f.w,y:Math.floor(i/3)*f.h,width:f.w,height:f.h,durationMs:WATER_FRAME_MS,sha256:digest(png(f))}))}
+ return {p,sheet,meta}
+}
+register('terrain.world.motion_atlas_preview','Preview all six mixed-world animation frames in one PNG atlas for local playback. No project write.',{recipe:worldSchema},{recipe:worldExample},(_,{recipe})=>{
+ const {sheet,meta}=atlasPreview(recipe)
+ return {data:sheet.toString('base64'),mimeType:'image/png',fileName:'world-motion.png',metadata:meta}
+},'preview')
+register('terrain.world.motion_export','Export mixed-world six-frame PNG atlas, frame timing, same routing mask and projected motion mask; no native engine project.',{recipe:worldSchema},{recipe:worldExample},(_,{recipe})=>{
+ const {p,sheet,meta}=atlasPreview(recipe)
  const files={'world-motion.png':sheet,'world-motion.json':jsonFile(meta),'routing-mask.png':png(p.world.routing),'motion-mask.png':png(p.mask)}
  return {data:Buffer.from(zip(files)).toString('base64'),mimeType:'application/zip',fileName:'world-motion.zip',metadata:meta}
 },'read')
