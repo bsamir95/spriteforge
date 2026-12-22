@@ -73,9 +73,13 @@ function texture(m,x,y,seed){
  return p[n<.33?1:n<.76?2:3]
 }
 // Continuous world-pixel textures; irregular grass fringe retreats within selected cells only.
-export function drawWorldMaterial(output,x,y,pad,rows,seed){
+export function drawWorldMaterial(output,x,y,pad,rows,seed,art){
  const cx=x>>5,cy=y>>5,m=rows[cy]?.[cx]
  if(!m||m==='g')return
+ if(art==='organic'&&m!=='f'){
+  if(organicBoundary(rows,cx,cy,x,y,m,seed))set(output,x,y+pad,organicMaterial(m,x,y,seed))
+  return
+ }
  const ix=x&31,iy=y&31
  const edge=(u,v,d)=>rows[v]?.[u]!==m?d:32
  const d=Math.min(edge(cx-1,cy,ix),edge(cx+1,cy,31-ix),edge(cx,cy-1,iy),edge(cx,cy+1,31-iy))
@@ -88,4 +92,55 @@ export function drawWorldMaterial(output,x,y,pad,rows,seed){
   if(u<6&&v<6&&Math.hypot(6-u,6-v)>5+hash(x,y,seed))return
  }
  set(output,x,y+pad,d===fringe?palettes[m][0]:texture(m,x,y,seed))
+}
+
+// Coherent lattice value noise, not a repeated tile pattern.
+function field(x,y,seed,scale){
+ const gx=Math.floor(x/scale),gy=Math.floor(y/scale),fx=x/scale-gx,fy=y/scale-gy
+ const u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy),a=hash(gx,gy,seed),b=hash(gx+1,gy,seed),c=hash(gx,gy+1,seed),d=hash(gx+1,gy+1,seed)
+ return (a+(b-a)*u)*(1-v)+(c+(d-c)*u)*v
+}
+const organicTones={
+ s:['#88704f','#8d7452','#907754','#947a56','#806849','#a58b62'].map(color),
+ v:['#817d64','#8a866d','#908c75','#77745e','#a6a18a'].map(color)
+}
+function organicMaterial(m,x,y,seed){
+ const p=organicTones[m],macro=field(x,y,seed+11,31),micro=field(x,y,seed+23,9),tone=.42*macro+.58*micro
+ // Original, world-space jittered clusters. No alignment to 32px cell boundaries.
+ const size=m==='s'?12:7,bx=Math.floor(x/size),by=Math.floor(y/size)
+ let best
+ for(let cy=by-1;cy<=by+1;cy++)for(let cx=bx-1;cx<=bx+1;cx++){
+  const n=hash(cx,cy,seed+51);if(n<(m==='s'?.48:.34))continue
+  const px=cx*size+1+Math.floor(hash(cx,cy,seed+61)*(size-2)),py=cy*size+1+Math.floor(hash(cx,cy,seed+71)*(size-2))
+  const dx=x-px,dy=y-py,d=Math.abs(dx)+(m==='s'?2:1)*Math.abs(dy)
+  if(!best||d<best.d)best={dx,dy,d,n}
+ }
+ if(best&&best.d<=(m==='s'?2+(best.n>.83):1+(best.n>.85))){
+  if(m==='s')return p[best.dy>0?4:5]
+  return p[best.dy>0||best.dx>0?3:4]
+ }
+ if(m==='s')return p[tone<.29?0:tone<.62?1:tone<.81?2:3]
+ return p[tone<.3?0:tone<.7?1:2]
+}
+function organicBoundary(rows,cx,cy,x,y,m,seed){
+ const same=(x,y)=>rows[y]?.[x]===m,ix=x&31,iy=y&31
+ const noise=field(x,y,seed+101,12)*.6+field(x,y,seed+111,4)*.4
+ const retreat=2.3+noise*5.8
+ let distance=32
+ // Distance to each nearby exterior cell rectangle; no external pixels can be painted.
+ for(let ny=cy-1;ny<=cy+1;ny++)for(let nx=cx-1;nx<=cx+1;nx++){
+  if(same(nx,ny))continue
+  const dx=Math.max(0,nx*32-x,x-(nx*32+31)),dy=Math.max(0,ny*32-y,y-(ny*32+31))
+  distance=Math.min(distance,Math.hypot(dx,dy))
+ }
+ if(distance<=retreat)return false
+ // Round convex corners. This supplements the distance field (which otherwise leaves a square corner).
+ for(const [sx,sy] of [[-1,-1],[-1,1],[1,-1],[1,1]]){
+  if(same(cx+sx,cy)||same(cx,cy+sy))continue
+  const radius=13+noise*5,u=sx<0?ix:31-ix,v=sy<0?iy:31-iy
+  if(u<radius&&v<radius&&Math.hypot(radius-u,radius-v)>radius-retreat)return false
+ }
+ // Keep some grass intrusions near the edge, coherent in world space.
+ if(distance<retreat+3&&field(x,y,seed+121,5)>.73)return false
+ return true
 }

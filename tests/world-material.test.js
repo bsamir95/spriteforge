@@ -34,3 +34,16 @@ test('painted material cannot be moved beneath new terrain or water',()=>{
  const rows=worldExample.elevation.heights.map(r=>'g'.repeat(r.length));rows[2]='ggsggggggggggggggggg'
  assert.throws(()=>renderWorld({...worldExample,materials:rows}),/overlaps/)
 })
+test('organic material is opt-in, deterministic, protects unpainted, avoids internal cell seams and preserves flagstone',()=>{
+ const recipe={...safe,materials:['ssgg','ssvg','ffvg','ggvg']}
+ const a=renderWorld(recipe),b=renderWorld({...recipe,materialArt:'classic'}),c=renderWorld({...recipe,materialArt:'organic'}),d=renderWorld({...recipe,materialArt:'organic'})
+ const untouched=renderWorld(safe)
+ assert.deepEqual(a.image,b.image);assert.deepEqual(c.image,d.image);assert.notDeepEqual(a.image,c.image);assert.deepEqual(a.routing,c.routing)
+ const pad=a.metadata.originY
+ for(let y=0;y<128;y++)for(let x=0;x<128;x++){
+  if(recipe.materials[y>>5][x>>5]==='g')assert.deepEqual(get(c.image,x,y+pad),get(untouched.image,x,y+pad))
+  if(recipe.materials[y>>5][x>>5]==='f')assert.deepEqual(get(c.image,x,y+pad),get(a.image,x,y+pad))
+ }
+ // Two cells of soil share a boundary with no grass seam in the interior.
+ for(let y=12;y<52;y++)for(const x of [31,32])assert.notDeepEqual(get(c.image,x,y+pad),get(untouched.image,x,y+pad))
+})

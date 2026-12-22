@@ -13,7 +13,7 @@ const riverPoint=z.tuple([int(-128,896),int(-128,896),int(16,180)])
 const pathNode=z.strictObject({x:int(0,767),y:int(0,767),width:int(6,64),rampApproach:z.tuple([int(0,23),int(0,23)]).optional()})
 export const worldSchema=z.strictObject({version:z.literal(1),elevation:elevationSchema,decoration:z.literal('meadow').optional(),
   water:z.strictObject({artRevision:z.union([z.literal(1),z.literal(2)]).optional(),rivers:z.array(z.array(riverPoint).min(2).max(16)).max(4),lakes:z.array(z.array(point).min(3).max(16)).max(3),bridges:z.array(z.strictObject({from:point,to:point,width:int(12,32)})).max(4).optional()}).optional(),
-  paths:z.array(z.array(pathNode).min(2).max(32)).max(16).default([]),materials:materialMapSchema.optional()})
+  paths:z.array(z.array(pathNode).min(2).max(32)).max(16).default([]),materials:materialMapSchema.optional(),materialArt:z.enum(['classic','organic']).optional()})
 export const worldExample={version:1,elevation:{version:1,heights:[
   '00000000000000000000','00111111000000000000','00111111000000000000',
   '00111111000000000000','00111111000000000000','00000000000000000000',
@@ -96,7 +96,7 @@ export function renderWorld(input){
   if((wet||deck)&&affected(x,y))check(false,'Water or bridge is too close to elevated or projected terrain')
   set(routing,x,y,blocked?[255,255,255,255]:[0,0,0,255])
   if(water&&!altered[n])water.image.data.copy(output.data,visual,b,b+4)
-  if(r.materials)drawWorldMaterial(output,x,y,pad,matRows,elevation.seed)
+  if(r.materials)drawWorldMaterial(output,x,y,pad,matRows,elevation.seed,r.materialArt)
   if(trail?.trail.data[b+3]){
    check(!altered[n]||dryApron[n],`Trail overlaps elevated or projected terrain at world pixel (${x}, ${y})`)
    check(!blocked,'Trail intersects blocked water or a bridge railing')
