@@ -1,0 +1,288 @@
+{
+  "requireExtended": true,
+  "sceneImage": "scene-native.png",
+  "buildings": [
+    {
+      "label": "Hawthorn farmstead · warm",
+      "propIndex": 0,
+      "collisionRects": [
+        {
+          "x": 20,
+          "y": 58,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 84,
+          "y": 58,
+          "width": 8,
+          "height": 12
+        },
+        {
+          "x": 14,
+          "y": 70,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 78,
+          "y": 70,
+          "width": 56,
+          "height": 12
+        },
+        {
+          "x": 8,
+          "y": 82,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 72,
+          "y": 82,
+          "width": 56,
+          "height": 12
+        }
+      ],
+      "entry": [
+        41,
+        94
+      ],
+      "colliderIndex": 4,
+      "approach": [
+        102,
+        201
+      ],
+      "stop": [
+        102,
+        181
+      ]
+    },
+    {
+      "label": "Alder market house",
+      "propIndex": 1,
+      "collisionRects": [
+        {
+          "x": 14,
+          "y": 51,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 78,
+          "y": 51,
+          "width": 32,
+          "height": 12
+        },
+        {
+          "x": 8,
+          "y": 63,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 72,
+          "y": 63,
+          "width": 32,
+          "height": 12
+        }
+      ],
+      "entry": [
+        41,
+        75
+      ],
+      "colliderIndex": 2,
+      "approach": [
+        302,
+        193
+      ],
+      "stop": [
+        302,
+        173
+      ]
+    },
+    {
+      "label": "Meadow storehouse",
+      "propIndex": 2,
+      "collisionRects": [
+        {
+          "x": 14,
+          "y": 52,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 78,
+          "y": 52,
+          "width": 32,
+          "height": 12
+        },
+        {
+          "x": 8,
+          "y": 64,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 72,
+          "y": 64,
+          "width": 56,
+          "height": 12
+        },
+        {
+          "x": 98,
+          "y": 76,
+          "width": 24,
+          "height": 12
+        }
+      ],
+      "entry": [
+        41,
+        76
+      ],
+      "colliderIndex": 2,
+      "approach": [
+        103,
+        443
+      ],
+      "stop": [
+        103,
+        423
+      ]
+    },
+    {
+      "label": "Willow Lane cottage",
+      "propIndex": 3,
+      "collisionRects": [
+        {
+          "x": 14,
+          "y": 40,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 78,
+          "y": 40,
+          "width": 8,
+          "height": 12
+        },
+        {
+          "x": 8,
+          "y": 52,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 72,
+          "y": 52,
+          "width": 8,
+          "height": 12
+        },
+        {
+          "x": 50,
+          "y": 64,
+          "width": 48,
+          "height": 12
+        }
+      ],
+      "entry": [
+        17,
+        64
+      ],
+      "colliderIndex": 2,
+      "approach": [
+        612,
+        201
+      ],
+      "stop": [
+        612,
+        181
+      ]
+    },
+    {
+      "label": "Shingle workshop · warm",
+      "propIndex": 4,
+      "collisionRects": [
+        {
+          "x": 14,
+          "y": 39,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 78,
+          "y": 39,
+          "width": 8,
+          "height": 12
+        },
+        {
+          "x": 8,
+          "y": 51,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 72,
+          "y": 51,
+          "width": 8,
+          "height": 12
+        }
+      ],
+      "entry": [
+        41,
+        63
+      ],
+      "colliderIndex": 2,
+      "approach": [
+        634,
+        443
+      ],
+      "stop": [
+        634,
+        423
+      ]
+    }
+  ],
+  "objectStops": [
+    {
+      "label": "Market handcart",
+      "propIndex": 6,
+      "colliderIndex": 0,
+      "approach": [
+        326,
+        346
+      ],
+      "stop": [
+        326,
+        330
+      ]
+    }
+  ],
+  "bridgeRoute": {
+    "start": [
+      416,
+      272
+    ],
+    "end": [
+      544,
+      272
+    ]
+  },
+  "waterBlockProbe": {
+    "start": [
+      416,
+      304
+    ],
+    "direction": "right",
+    "stop": [
+      443,
+      304
+    ]
+  },
+  "bridgeRouteReverse": true,
+  "alphaRoundingAllowance": {
+    "propIndex": 28,
+    "alpha": 107,
+    "maxChannelDelta": 1,
+    "maxPixels": 87
+  }
+}

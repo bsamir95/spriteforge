@@ -32,6 +32,29 @@ assert.ok(player,'Actual library actor required')
 const actor=decode(Buffer.from(g[(player.views?.down??player.clips).idle[0].image])),visible=bounds(actor)
 assert.ok(actor.w===32&&actor.h===32&&visible,'Expected native 32px library actor')
 assert.equal(scene.w,manifest.width);assert.equal(scene.h,manifest.height)
+// Browser Canvas premultiplied alpha rounding is allowed ONLY for a
+// separately reviewed translucent native prop in this fixture. Every opaque
+// and unrelated pixel must remain exact; legacy scenes keep strict equality.
+const allowance=spec.alphaRoundingAllowance
+let allowedArt,allowedProp
+if(allowance){
+ allowedProp=manifest.props[allowance.propIndex];assert.ok(allowedProp&&allowance.alpha>0&&allowance.alpha<255&&allowance.maxChannelDelta===1&&allowance.maxPixels<=128)
+ allowedArt=decode(Buffer.from(g[allowedProp.image]))
+}
+const allowedDelta=(x,y,actual,expected,i)=>{
+ if(!allowance)return false
+ const u=x-(allowedProp.x-allowedProp.anchor[0]),v=y-(allowedProp.y-allowedProp.anchor[1])
+ if(u<0||v<0||u>=allowedArt.w||v>=allowedArt.h||allowedArt.data[(v*allowedArt.w+u)*4+3]!==allowance.alpha)return false
+ return actual[i+3]===expected[i+3]&&[0,1,2].every(k=>Math.abs(actual[i+k]-expected[i+k])<=allowance.maxChannelDelta)
+}
+function compareActualFrame(actual,expected){
+ if(!allowance){assert.deepEqual(actual,expected,'Whole-prop Y-sort framebuffer mismatch');return 0}
+ let compared=0
+ for(let i=0;i<actual.length;i+=4)if(!actual.subarray(i,i+4).equals(expected.subarray(i,i+4))){
+  assert.ok(allowedDelta((i/4)%manifest.width,Math.floor(i/4/manifest.width),actual,expected,i),'Unexplained whole-framebuffer difference');compared++
+ }
+ assert.ok(compared<=allowance.maxPixels,'Excess translucent blend differences');return compared
+}
 const world=bitmap(ground.w,ground.h);world.data.set(ground.data)
 for(const p of [...manifest.props].map((p,i)=>({...p,i})).sort((a,b)=>a.y-b.y||a.i-b.i)){
  const art=decode(Buffer.from(g[p.image]));const anchor=p.anchor??[art.w/2,art.h]
@@ -73,7 +96,17 @@ for(const b of spec.objectStops??[]){
  assert.ok(Math.abs(b.stop[dir[0]?0:1]-edge)<=1,b.label+' object stop does not match actual collider face')
  routes.push({...b,dir,dist,probeKind:'object'})
 }
+if(spec.waterBlockProbe){
+ const b=spec.waterBlockProbe,d=b.stop.map((n,i)=>n-b.start[i]),dist=Math.abs(d[0])+Math.abs(d[1]),dir=d.map(Math.sign)
+ assert.ok(dist>=12&&(d[0]===0||d[1]===0),'Cardinal water stop required')
+ const cell=b.stop.map((n,i)=>Math.floor((n+dir[i]*5.01)/32))
+ const blockedIndex=(manifest.blocked??[]).findIndex(([x,y])=>x===cell[0]&&y===cell[1])
+ assert.ok(blockedIndex>=0,'Water probe must target actual blocked river cell')
+ const box={x:cell[0]*32,y:cell[1]*32}
+ routes.push({label:'Closed river bank',approach:b.start,stop:b.stop,dir,dist,probeKind:'water',blockedIndex,box})
+}
 const freeRoutes=routes.flatMap(b=>(b.passage?[{...b.passage,label:b.label+' passage'}]:[]).concat(b.porch?[{...b.porch,label:b.label+' porch'}]:[]))
+if(spec.bridgeRoute){freeRoutes.push({...spec.bridgeRoute,label:'Bridge crossing west to east'});if(spec.bridgeRouteReverse)freeRoutes.push({start:spec.bridgeRoute.end,end:spec.bridgeRoute.start,label:'Bridge crossing east to west'})}
 for(const r of freeRoutes){const dx=r.end[0]-r.start[0],dy=r.end[1]-r.start[1];assert.ok((dx===0||dy===0)&&(Math.abs(dx)+Math.abs(dy)>=12),r.label+' cardinal clear route required')}
 
 const expectedBoxes=(manifest.blocked??[]).map(([x,y],i)=>({label:'blocked tile',key:'tile-'+i,x:x*32,y:y*32,w:32,h:32}))
@@ -117,11 +150,11 @@ try{
         printerr("Entry stop mismatch ${i}: ", root.player.position); quit(1); return
     var hit_${i} := false
     for item in root.blockers:
-        if item.label == "prop ${b.propIndex}:${b.colliderIndex}" and root.collisions.has(item.body):
+        if ${b.probeKind==='water'?'item.label == "blocked tile" and item.rect.position == Vector2('+b.box.x+','+b.box.y+')':'item.label == "prop '+b.propIndex+':'+b.colliderIndex+'"'} and root.collisions.has(item.body):
             hit_${i} = true
     if not hit_${i}:
         printerr("Entry collider missing ${i}"); quit(1); return
-    print("PASS ${b.probeKind==='object'?'Object':'Entry'} ${i}: actual collider stopped library actor at ", root.player.position)
+    print("PASS ${b.probeKind==='object'?'Object':b.probeKind==='water'?'Water':'Entry'} ${i}: actual collider stopped library actor at ", root.player.position)
  `).join('')
  const freeScript=freeRoutes.map((r,i)=>{
    const delta=r.end.map((v,k)=>v-r.start[k]),dist=Math.abs(delta[0])+Math.abs(delta[1]),dir=delta.map(Math.sign)
@@ -150,6 +183,7 @@ func check_routes() -> void:
  const godotRoutes=run(['--script','res://verify-constructor-routes.gd'])
  assert.equal(godotRoutes.match(/PASS Entry /g)?.length??0,routes.filter(r=>r.probeKind==='entry').length)
  assert.equal(godotRoutes.match(/PASS Object /g)?.length??0,routes.filter(r=>r.probeKind==='object').length)
+ assert.equal(godotRoutes.match(/PASS Water /g)?.length??0,routes.filter(r=>r.probeKind==='water').length)
  assert.equal(godotRoutes.match(/PASS Clear route /g)?.length??0,freeRoutes.length)
  await writeFile(join(folder,"constructor-godot.log"),imported+"\n"+structural+"\n"+physics+"\n"+godotRoutes)
 
@@ -171,15 +205,15 @@ func check_routes() -> void:
  for(let y=0;y<scene.h;y++)for(let x=0;x<scene.w;x++){
    const i=(y*scene.w+x)*4
    if(!near(x,y,[16,16])){
-      if(runtime.subarray(i,i+4).equals(world.data.subarray(i,i+4)))worldExact++;else worldDifferent++
+      if(runtime.subarray(i,i+4).equals(world.data.subarray(i,i+4)))worldExact++;else{assert.ok(allowedDelta(x,y,runtime,world.data,i),'Unexplained native composition difference');worldDifferent++}
    }
    if(!near(x,y,[16,16])&&!near(x,y,spawnPoint)){
-      if(runtime.subarray(i,i+4).equals(scene.data.subarray(i,i+4)))rendererExact++;else rendererDifferent++
+      if(runtime.subarray(i,i+4).equals(scene.data.subarray(i,i+4)))rendererExact++;else{assert.ok(allowedDelta(x,y,runtime,scene.data,i),'Unexplained original renderer difference');rendererDifferent++}
    }
  }
  assert.ok(worldExact>scene.w*scene.h*.75)
- assert.equal(worldDifferent,0,'Actual Phaser native world differs from exported native composition outside actor region')
- assert.equal(rendererDifferent,0,'Actual native runtime differs from original scene renderer outside actor regions')
+ assert.ok(worldDifferent<=(allowance?.maxPixels??0),'Excess native world framebuffer differences')
+ assert.ok(rendererDifferent<=(allowance?.maxPixels??0),'Excess original renderer framebuffer differences')
  for(const prop of manifest.props){const art=decode(Buffer.from(g[prop.image]));let n=0;for(let y=0;y<art.h&&n<3;y++)for(let x=0;x<art.w&&n<3;x++){
   const u=prop.x-prop.anchor[0]+x,v=prop.y-prop.anchor[1]+y,i=(y*art.w+x)*4,j=(v*manifest.width+u)*4
   if(u<0||v<0||u>=manifest.width||v>=manifest.height||(u<70&&v<70)||art.data[i+3]!==255||!scene.data.subarray(j,j+4).equals(art.data.subarray(i,i+4)))continue
@@ -193,10 +227,10 @@ func check_routes() -> void:
    await page.evaluate(([x,y])=>window.spriteforgeProof.place(x,y,false),r.approach)
    await page.locator('canvas').focus();const key=keyFor(r.dir)
    await page.keyboard.down(key);await page.waitForTimeout(Math.ceil((r.dist+30)/110*1000)+120);await page.keyboard.up(key);await page.waitForTimeout(70)
-   const stop=await state(),expectedKey='prop-'+r.propIndex+':'+r.colliderIndex
+   const stop=await state(),expectedKey=r.probeKind==='water'?'tile-'+r.blockedIndex:'prop-'+r.propIndex+':'+r.colliderIndex
    assert.ok(Math.hypot(stop.x-r.stop[0],stop.y-r.stop[1])<2,r.label+' entry stop '+JSON.stringify(stop))
    assert.ok(stop.contacts.includes(expectedKey),r.label+' wrong collider contacted');assert.equal(stop.depth,stop.y)
-   stops.push({label:r.label,x:stop.x,y:stop.y,collider:expectedKey,...(r.probeKind==='object'?{probeKind:'object'}:{})})
+   stops.push({label:r.label,x:stop.x,y:stop.y,collider:expectedKey,...(r.probeKind!=='entry'?{probeKind:r.probeKind}:{})})
  }
  const clearPasses=[]
  for(const r of freeRoutes){
@@ -250,15 +284,15 @@ func check_routes() -> void:
    const actual=await page.evaluate(()=>{const state=window.spriteforgeProof.sample(),c=document.querySelector('canvas'),v=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let b='';for(let i=0;i<v.length;i+=32768)b+=String.fromCharCode(...v.subarray(i,i+32768));return {state,data:btoa(b)}})
    // Frame and framebuffer sampled inside one browser task.
    const live=decode(Buffer.from(g[actual.state.player.image])),framebuffer=Buffer.from(actual.data,'base64')
-   assert.deepEqual(framebuffer,compositionAt(live,...point),'Whole-prop Y-sort framebuffer mismatch')
+   const tolerated=compareActualFrame(framebuffer,compositionAt(live,...point))
    const overlap=sampleOverlap(framebuffer,live,...point,front);assert.ok(overlap>=1,'No actual visible overlap')
-   sortProbes.push({side:front?'front':'behind',...(probe.probeKind==='object'?{label:probe.label}:{}),point,opaqueOverlapPixels:overlap,wholeFramebufferExact:true})
+   sortProbes.push({side:front?'front':'behind',...(probe.probeKind==='object'?{label:probe.label}:{}),point,opaqueOverlapPixels:overlap,wholeFramebufferExact:tolerated===0,...(tolerated?{toleratedTranslucentShadowPixels:tolerated}:{})})
  }
  }
  await page.evaluate(([x,y])=>window.spriteforgeProof.place(x,y,true),spawnPoint)
  await page.waitForTimeout(80)
  assert.deepEqual(errors,[]);await page.screenshot({path:join(folder,'constructor-phaser-runtime.png')});await writeFile(join(folder,'constructor-native-runtime.png'),png({w:manifest.width,h:manifest.height,data:await canvas()}))
  await writeFile(join(folder,'constructor-godot.log'),imported+'\n'+structural+'\n'+physics+'\n'+godotRoutes)
- const report={nativeTiles:map.cells.length,props:manifest.props.length,footprints:boxes,godotNative:true,godotPhysics:physics.split('\n').filter(l=>l.startsWith('PASS:')),animatedActor:true,phaserFramebufferPixels:ground.w*ground.h,phaserVisiblePropSamples:sampled,actorCanvas:[actor.w,actor.h],actorVisibleSize:[visible.w,visible.h],nativeFootprintUnionExact:true,actualEngineRectanglesAndAnchorsExact:true,extendedCanonicalFootprints:extended,rendererExactPixels:rendererExact,worldExactPixels:worldExact,godotEntryAndClearRoutes:godotRoutes.split('\n').filter(l=>l.startsWith('PASS ')),phaserEntryStops:stops,phaserClearRoutes:clearPasses,phaserWholePropSortProbes:sortProbes,limitations:'Closed exterior thresholds only; collision rectangles are projected approximations of the logical footprint. No indoor doors, separate porch-column collision unless explicitly authored, per-layer occlusion or Godot graphical framebuffer asserted.'}
+ const report={nativeTiles:map.cells.length,props:manifest.props.length,footprints:boxes,godotNative:true,godotPhysics:physics.split('\n').filter(l=>l.startsWith('PASS:')),animatedActor:true,phaserFramebufferPixels:ground.w*ground.h,phaserVisiblePropSamples:sampled,actorCanvas:[actor.w,actor.h],actorVisibleSize:[visible.w,visible.h],nativeFootprintUnionExact:true,actualEngineRectanglesAndAnchorsExact:true,extendedCanonicalFootprints:extended,rendererExactPixels:rendererExact,worldExactPixels:worldExact,...(allowance?{phaserCompositeAlphaRounding:{propIndex:allowance.propIndex,alpha:allowance.alpha,maxChannelDelta:allowance.maxChannelDelta,worldDifferent,rendererDifferent,allOpaqueAndOtherPixelsExact:true}}:{}),godotEntryAndClearRoutes:godotRoutes.split('\n').filter(l=>l.startsWith('PASS ')),phaserEntryStops:stops,phaserClearRoutes:clearPasses,phaserWholePropSortProbes:sortProbes,limitations:'Closed exterior thresholds only; collision rectangles are projected approximations of the logical footprint. No indoor doors, separate porch-column collision unless explicitly authored, per-layer occlusion or Godot graphical framebuffer asserted.'}
  await writeFile(join(folder,'constructor-runtime-proof.json'),JSON.stringify(report,null,2)+'\n');console.log(report)
 }finally{await cleanupSceneProof({browser,stopServer,work:temp})}

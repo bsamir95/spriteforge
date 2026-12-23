@@ -1,0 +1,152 @@
+{
+  "nativeTiles": 432,
+  "props": 32,
+  "footprints": 77,
+  "godotNative": true,
+  "godotPhysics": [
+    "PASS: scene uses native editable Terrain TileMapLayer (432 cells), with no flattened backdrop.",
+    "PASS: library player idle animates using authored milliseconds, sampled 4 walk frame indices while moving, and returns idle while input pushes into a solid.",
+    "PASS: active CharacterBody2D walks from spawn and stops against 43 prop anchors, 34 blocked terrain tiles, 4 world edges (81 total).",
+    "PASS: 32 props plus player share Godot Y-sort and bottom/foot anchors.",
+    "PASS: CharacterBody2D walked 47+ px through the visible canopy region behind an anchored prop without collision."
+  ],
+  "animatedActor": true,
+  "phaserFramebufferPixels": 442368,
+  "phaserVisiblePropSamples": 96,
+  "actorCanvas": [
+    32,
+    32
+  ],
+  "actorVisibleSize": [
+    23,
+    27
+  ],
+  "nativeFootprintUnionExact": true,
+  "actualEngineRectanglesAndAnchorsExact": true,
+  "extendedCanonicalFootprints": true,
+  "rendererExactPixels": 435655,
+  "worldExactPixels": 439880,
+  "phaserCompositeAlphaRounding": {
+    "propIndex": 28,
+    "alpha": 107,
+    "maxChannelDelta": 1,
+    "worldDifferent": 87,
+    "rendererDifferent": 87,
+    "allOpaqueAndOtherPixelsExact": true
+  },
+  "godotEntryAndClearRoutes": [
+    "PASS Runtime rectangles and native sprite anchors match exported metadata",
+    "PASS Entry 0: actual collider stopped library actor at (102.0, 181.0013)",
+    "PASS Entry 1: actual collider stopped library actor at (302.0, 173.0013)",
+    "PASS Entry 2: actual collider stopped library actor at (103.0, 423.0013)",
+    "PASS Entry 3: actual collider stopped library actor at (612.0, 181.0013)",
+    "PASS Entry 4: actual collider stopped library actor at (634.0, 423.0013)",
+    "PASS Object 5: actual collider stopped library actor at (326.0, 330.0013)",
+    "PASS Water 6: actual collider stopped library actor at (442.9987, 304.0)",
+    "PASS Clear route 0: actual library actor travelled (127.7991, 0.0)",
+    "PASS Clear route 1: actual library actor travelled (-127.7991, 0.0)"
+  ],
+  "phaserEntryStops": [
+    {
+      "label": "Hawthorn farmstead · warm",
+      "x": 102,
+      "y": 181,
+      "collider": "prop-0:4"
+    },
+    {
+      "label": "Alder market house",
+      "x": 302,
+      "y": 173,
+      "collider": "prop-1:2"
+    },
+    {
+      "label": "Meadow storehouse",
+      "x": 103,
+      "y": 423,
+      "collider": "prop-2:2"
+    },
+    {
+      "label": "Willow Lane cottage",
+      "x": 612,
+      "y": 181,
+      "collider": "prop-3:2"
+    },
+    {
+      "label": "Shingle workshop · warm",
+      "x": 634,
+      "y": 423,
+      "collider": "prop-4:2"
+    },
+    {
+      "label": "Market handcart",
+      "x": 326,
+      "y": 330,
+      "collider": "prop-6:0",
+      "probeKind": "object"
+    },
+    {
+      "label": "Closed river bank",
+      "x": 443,
+      "y": 304,
+      "collider": "tile-16",
+      "probeKind": "water"
+    }
+  ],
+  "phaserClearRoutes": [
+    {
+      "label": "Bridge crossing west to east",
+      "x": 544.3333333333327,
+      "y": 272
+    },
+    {
+      "label": "Bridge crossing east to west",
+      "x": 415.66666666666737,
+      "y": 272
+    }
+  ],
+  "phaserWholePropSortProbes": [
+    {
+      "side": "behind",
+      "point": [
+        132,
+        182
+      ],
+      "opaqueOverlapPixels": 368,
+      "wholeFramebufferExact": false,
+      "toleratedTranslucentShadowPixels": 87
+    },
+    {
+      "side": "front",
+      "point": [
+        132,
+        194
+      ],
+      "opaqueOverlapPixels": 142,
+      "wholeFramebufferExact": false,
+      "toleratedTranslucentShadowPixels": 87
+    },
+    {
+      "side": "behind",
+      "label": "Market handcart",
+      "point": [
+        326,
+        322
+      ],
+      "opaqueOverlapPixels": 443,
+      "wholeFramebufferExact": false,
+      "toleratedTranslucentShadowPixels": 87
+    },
+    {
+      "side": "front",
+      "label": "Market handcart",
+      "point": [
+        326,
+        334
+      ],
+      "opaqueOverlapPixels": 437,
+      "wholeFramebufferExact": false,
+      "toleratedTranslucentShadowPixels": 87
+    }
+  ],
+  "limitations": "Closed exterior thresholds only; collision rectangles are projected approximations of the logical footprint. No indoor doors, separate porch-column collision unless explicitly authored, per-layer occlusion or Godot graphical framebuffer asserted."
+}
