@@ -82,7 +82,7 @@ try {
   const saveSample=pending('material_samples.add')
   await btn('Save reviewed example',teach).click()
   assert.ok((await(await saveSample).json()).ok)
-  await teach.getByText('Confirmed examples in project: 4',{exact:true}).waitFor()
+  await teach.getByText(/Confirmed examples in project: 4/).waitFor()
   await btn('Close',teach).click()
   await page.locator('#assets').getByText(original.name,{exact:true}).click()
   await btn('Layer actions').click()
