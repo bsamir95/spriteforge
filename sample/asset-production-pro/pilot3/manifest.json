@@ -1,0 +1,609 @@
+{
+  "purpose": "Native props at real game scale; simple backdrop, not terrain quality benchmark",
+  "palette": [
+    "#342A32",
+    "#503C42",
+    "#694936",
+    "#896047",
+    "#B47B52",
+    "#D9A36A",
+    "#EAC58A",
+    "#51505B",
+    "#6B6870",
+    "#8A8580",
+    "#ADA49A",
+    "#D1C5B0",
+    "#28483D",
+    "#3E6548",
+    "#58804D",
+    "#79A15A",
+    "#A9BC72",
+    "#633E49",
+    "#94534D",
+    "#BD7459",
+    "#DE9B70",
+    "#31535A",
+    "#47777C",
+    "#70A2A0",
+    "#A4C7B8",
+    "#B18B52",
+    "#E0B969",
+    "#F1D79A"
+  ],
+  "scene": {
+    "mapId": "a3641d3e-3b8",
+    "spawn": [
+      1,
+      5
+    ],
+    "blocked": [],
+    "props": [
+      {
+        "assetId": "2622f57d-284",
+        "x": 75,
+        "y": 125,
+        "anchor": [
+          42,
+          84
+        ],
+        "collision": {
+          "width": 64,
+          "height": 32
+        }
+      },
+      {
+        "assetId": "ac8d14c4-220",
+        "x": 159,
+        "y": 92,
+        "anchor": [
+          32,
+          70
+        ],
+        "collision": {
+          "width": 10,
+          "height": 12
+        }
+      },
+      {
+        "assetId": "a430a412-0fe",
+        "x": 244,
+        "y": 126,
+        "anchor": [
+          32,
+          70
+        ],
+        "collision": {
+          "width": 12,
+          "height": 11
+        }
+      },
+      {
+        "assetId": "a430a412-0fe",
+        "x": 398,
+        "y": 129,
+        "anchor": [
+          32,
+          70
+        ],
+        "collision": {
+          "width": 12,
+          "height": 11
+        }
+      },
+      {
+        "assetId": "c0173268-e93",
+        "x": 330,
+        "y": 100,
+        "anchor": [
+          20,
+          33
+        ],
+        "collision": {
+          "width": 17,
+          "height": 7
+        }
+      },
+      {
+        "assetId": "c0173268-e93",
+        "x": 140,
+        "y": 237,
+        "anchor": [
+          20,
+          33
+        ],
+        "collision": {
+          "width": 17,
+          "height": 7
+        }
+      },
+      {
+        "assetId": "6c01ce88-207",
+        "x": 354,
+        "y": 223,
+        "anchor": [
+          28,
+          44
+        ],
+        "collision": {
+          "width": 39,
+          "height": 10
+        }
+      },
+      {
+        "assetId": "6c01ce88-207",
+        "x": 415,
+        "y": 287,
+        "anchor": [
+          28,
+          44
+        ],
+        "collision": {
+          "width": 39,
+          "height": 10
+        }
+      },
+      {
+        "assetId": "70125d48-690",
+        "x": 264,
+        "y": 253,
+        "anchor": [
+          31,
+          38
+        ],
+        "collision": {
+          "width": 50,
+          "height": 11
+        }
+      },
+      {
+        "assetId": "70125d48-690",
+        "x": 81,
+        "y": 297,
+        "anchor": [
+          31,
+          38
+        ],
+        "collision": {
+          "width": 50,
+          "height": 11
+        }
+      },
+      {
+        "assetId": "301f273c-91c",
+        "x": 188,
+        "y": 303,
+        "anchor": [
+          20,
+          25
+        ],
+        "collision": {
+          "width": 29,
+          "height": 12
+        }
+      },
+      {
+        "assetId": "ac8d14c4-220",
+        "x": 43,
+        "y": 229,
+        "anchor": [
+          32,
+          70
+        ],
+        "collision": {
+          "width": 10,
+          "height": 12
+        }
+      },
+      {
+        "assetId": "c0173268-e93",
+        "x": 362,
+        "y": 326,
+        "anchor": [
+          20,
+          33
+        ],
+        "collision": {
+          "width": 17,
+          "height": 7
+        }
+      }
+    ]
+  },
+  "records": [
+    {
+      "role": "house",
+      "assetId": "2622f57d-284",
+      "name": "Hearthstone workshop",
+      "width": 96,
+      "height": 96,
+      "anchor": [
+        42,
+        84
+      ],
+      "layerCount": 6,
+      "archiveSha256": "6747a40be0b77fcb7149379575d99d1b69e2afc51bd661347a4a6dc9173fa679"
+    },
+    {
+      "role": "tree",
+      "assetId": "ac8d14c4-220",
+      "name": "Meadow broadleaf",
+      "width": 64,
+      "height": 80,
+      "anchor": [
+        32,
+        70
+      ],
+      "layerCount": 5,
+      "archiveSha256": "d357981b1163f08578a94df2f97e8f2bf3d26f13dc86488df7207196ae14975f"
+    },
+    {
+      "role": "rock",
+      "assetId": "301f273c-91c",
+      "name": "Meadow granite",
+      "width": 40,
+      "height": 32,
+      "anchor": [
+        20,
+        25
+      ],
+      "layerCount": 4,
+      "archiveSha256": "11d7f71e01caaa735a58610d1cf3d06f44177e65e671a368ee3e9a2eb3be110d"
+    },
+    {
+      "role": "alder",
+      "assetId": "a430a412-0fe",
+      "name": "Wind-bent alder",
+      "width": 64,
+      "height": 80,
+      "anchor": [
+        32,
+        70
+      ],
+      "layerCount": 5,
+      "archiveSha256": "a40e9e2abe4847a5292995ecd65e4d863b0fe92447bc59d41e5e89bc671588d7"
+    },
+    {
+      "role": "juniper",
+      "assetId": "c0173268-e93",
+      "name": "Dwarf juniper",
+      "width": 40,
+      "height": 40,
+      "anchor": [
+        20,
+        33
+      ],
+      "layerCount": 4,
+      "archiveSha256": "ea1af678cd3f54c12967a5c51b06f566ad82ec4b82e5786e944d50bddba0b1fb"
+    },
+    {
+      "role": "slate",
+      "assetId": "6c01ce88-207",
+      "name": "Split Slate Strata Cluster",
+      "width": 56,
+      "height": 52,
+      "anchor": [
+        28,
+        44
+      ],
+      "layerCount": 5,
+      "archiveSha256": "39b6e41b870c19d7a4a8cffd625635d140ea3c68b23009eb78566866afbe46a5"
+    },
+    {
+      "role": "sandstone",
+      "assetId": "70125d48-690",
+      "name": "Weathered Sandstone Shelf",
+      "width": 64,
+      "height": 44,
+      "anchor": [
+        31,
+        38
+      ],
+      "layerCount": 5,
+      "archiveSha256": "75b9d839edaa63929a91303ac4fd5931c6ae353a18b169aac31dd1944140444c"
+    }
+  ],
+  "kitReview": {
+    "count": 7,
+    "expected": {
+      "pixelScale": 1,
+      "tileSize": 32,
+      "worldScale": 32,
+      "perspective": "Three-quarter"
+    },
+    "items": [
+      {
+        "assetId": "2622f57d-284",
+        "name": "Hearthstone workshop",
+        "canvas": [
+          96,
+          96
+        ],
+        "opaqueBounds": {
+          "x": 8,
+          "y": 4,
+          "width": 81,
+          "height": 82
+        },
+        "visibleTiles": {
+          "width": 2.531,
+          "height": 2.563
+        },
+        "metadata": {
+          "pixelScale": 1,
+          "tileSize": 32,
+          "worldScale": 32,
+          "perspective": "Three-quarter"
+        },
+        "pivotPixels": [
+          42,
+          84
+        ],
+        "collision": {
+          "x": 15,
+          "y": 66,
+          "width": 66,
+          "height": 18
+        },
+        "opaquePixels": 4956,
+        "partialAlphaPixels": 352,
+        "usedColors": 26,
+        "outsidePaletteColors": 0,
+        "outsidePalettePixels": 0,
+        "outsideExamples": [],
+        "issues": []
+      },
+      {
+        "assetId": "ac8d14c4-220",
+        "name": "Meadow broadleaf",
+        "canvas": [
+          64,
+          80
+        ],
+        "opaqueBounds": {
+          "x": 3,
+          "y": 4,
+          "width": 59,
+          "height": 71
+        },
+        "visibleTiles": {
+          "width": 1.844,
+          "height": 2.219
+        },
+        "metadata": {
+          "pixelScale": 1,
+          "tileSize": 32,
+          "worldScale": 32,
+          "perspective": "Three-quarter"
+        },
+        "pivotPixels": [
+          32,
+          70
+        ],
+        "collision": {
+          "x": 27,
+          "y": 61,
+          "width": 11,
+          "height": 10
+        },
+        "opaquePixels": 2461,
+        "partialAlphaPixels": 0,
+        "usedColors": 11,
+        "outsidePaletteColors": 0,
+        "outsidePalettePixels": 0,
+        "outsideExamples": [],
+        "issues": []
+      },
+      {
+        "assetId": "301f273c-91c",
+        "name": "Meadow granite",
+        "canvas": [
+          40,
+          32
+        ],
+        "opaqueBounds": {
+          "x": 4,
+          "y": 3,
+          "width": 34,
+          "height": 27
+        },
+        "visibleTiles": {
+          "width": 1.063,
+          "height": 0.844
+        },
+        "metadata": {
+          "pixelScale": 1,
+          "tileSize": 32,
+          "worldScale": 32,
+          "perspective": "Three-quarter"
+        },
+        "pivotPixels": [
+          20,
+          25
+        ],
+        "collision": {
+          "x": 6,
+          "y": 14,
+          "width": 29,
+          "height": 12
+        },
+        "opaquePixels": 709,
+        "partialAlphaPixels": 0,
+        "usedColors": 10,
+        "outsidePaletteColors": 0,
+        "outsidePalettePixels": 0,
+        "outsideExamples": [],
+        "issues": []
+      },
+      {
+        "assetId": "a430a412-0fe",
+        "name": "Wind-bent alder",
+        "canvas": [
+          64,
+          80
+        ],
+        "opaqueBounds": {
+          "x": 3,
+          "y": 3,
+          "width": 59,
+          "height": 72
+        },
+        "visibleTiles": {
+          "width": 1.844,
+          "height": 2.25
+        },
+        "metadata": {
+          "pixelScale": 1,
+          "tileSize": 32,
+          "worldScale": 32,
+          "perspective": "Three-quarter"
+        },
+        "pivotPixels": [
+          32,
+          70
+        ],
+        "collision": {
+          "x": 26,
+          "y": 61,
+          "width": 12,
+          "height": 11
+        },
+        "opaquePixels": 2233,
+        "partialAlphaPixels": 0,
+        "usedColors": 11,
+        "outsidePaletteColors": 0,
+        "outsidePalettePixels": 0,
+        "outsideExamples": [],
+        "issues": []
+      },
+      {
+        "assetId": "c0173268-e93",
+        "name": "Dwarf juniper",
+        "canvas": [
+          40,
+          40
+        ],
+        "opaqueBounds": {
+          "x": 3,
+          "y": 3,
+          "width": 35,
+          "height": 34
+        },
+        "visibleTiles": {
+          "width": 1.094,
+          "height": 1.063
+        },
+        "metadata": {
+          "pixelScale": 1,
+          "tileSize": 32,
+          "worldScale": 32,
+          "perspective": "Three-quarter"
+        },
+        "pivotPixels": [
+          20,
+          33
+        ],
+        "collision": {
+          "x": 12,
+          "y": 28,
+          "width": 17,
+          "height": 7
+        },
+        "opaquePixels": 726,
+        "partialAlphaPixels": 0,
+        "usedColors": 9,
+        "outsidePaletteColors": 0,
+        "outsidePalettePixels": 0,
+        "outsideExamples": [],
+        "issues": []
+      },
+      {
+        "assetId": "6c01ce88-207",
+        "name": "Split Slate Strata Cluster",
+        "canvas": [
+          56,
+          52
+        ],
+        "opaqueBounds": {
+          "x": 4,
+          "y": 4,
+          "width": 49,
+          "height": 44
+        },
+        "visibleTiles": {
+          "width": 1.531,
+          "height": 1.375
+        },
+        "metadata": {
+          "pixelScale": 1,
+          "tileSize": 32,
+          "worldScale": 32,
+          "perspective": "Three-quarter"
+        },
+        "pivotPixels": [
+          28,
+          44
+        ],
+        "collision": {
+          "x": 9,
+          "y": 35,
+          "width": 39,
+          "height": 10
+        },
+        "opaquePixels": 1536,
+        "partialAlphaPixels": 104,
+        "usedColors": 11,
+        "outsidePaletteColors": 0,
+        "outsidePalettePixels": 0,
+        "outsideExamples": [],
+        "issues": []
+      },
+      {
+        "assetId": "70125d48-690",
+        "name": "Weathered Sandstone Shelf",
+        "canvas": [
+          64,
+          44
+        ],
+        "opaqueBounds": {
+          "x": 5,
+          "y": 7,
+          "width": 56,
+          "height": 34
+        },
+        "visibleTiles": {
+          "width": 1.75,
+          "height": 1.063
+        },
+        "metadata": {
+          "pixelScale": 1,
+          "tileSize": 32,
+          "worldScale": 32,
+          "perspective": "Three-quarter"
+        },
+        "pivotPixels": [
+          31,
+          38
+        ],
+        "collision": {
+          "x": 8,
+          "y": 28,
+          "width": 50,
+          "height": 11
+        },
+        "opaquePixels": 1458,
+        "partialAlphaPixels": 110,
+        "usedColors": 13,
+        "outsidePaletteColors": 0,
+        "outsidePalettePixels": 0,
+        "outsideExamples": [],
+        "issues": []
+      }
+    ],
+    "validation": {
+      "status": "Passed",
+      "visual": "Human Review Required",
+      "errors": [],
+      "warnings": []
+    }
+  }
+}

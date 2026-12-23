@@ -1,0 +1,212 @@
+{
+  "slug": "alder-trail",
+  "name": "Alder Trail",
+  "spawn": [
+    1,
+    5
+  ],
+  "grid": [
+    "00000000000000",
+    "00000000000000",
+    "00000000000000",
+    "00000000011100",
+    "00011111111110",
+    "11111111111111",
+    "00000111110000",
+    "00000011000000",
+    "00000011000000",
+    "00000011000000",
+    "00000011000000"
+  ],
+  "placements": [
+    {
+      "role": "house",
+      "x": 75,
+      "y": 125,
+      "collision": {
+        "width": 64,
+        "height": 32
+      }
+    },
+    {
+      "role": "tree",
+      "x": 159,
+      "y": 92,
+      "collision": {
+        "width": 10,
+        "height": 12
+      }
+    },
+    {
+      "role": "alder",
+      "x": 244,
+      "y": 126,
+      "collision": {
+        "width": 12,
+        "height": 11
+      }
+    },
+    {
+      "role": "alder",
+      "x": 398,
+      "y": 129,
+      "collision": {
+        "width": 12,
+        "height": 11
+      }
+    },
+    {
+      "role": "juniper",
+      "x": 330,
+      "y": 100,
+      "collision": {
+        "width": 17,
+        "height": 7
+      }
+    },
+    {
+      "role": "juniper",
+      "x": 140,
+      "y": 237,
+      "collision": {
+        "width": 17,
+        "height": 7
+      }
+    },
+    {
+      "role": "slate",
+      "x": 354,
+      "y": 223,
+      "collision": {
+        "width": 39,
+        "height": 10
+      }
+    },
+    {
+      "role": "slate",
+      "x": 415,
+      "y": 287,
+      "collision": {
+        "width": 39,
+        "height": 10
+      }
+    },
+    {
+      "role": "sandstone",
+      "x": 264,
+      "y": 253,
+      "collision": {
+        "width": 50,
+        "height": 11
+      }
+    },
+    {
+      "role": "sandstone",
+      "x": 81,
+      "y": 297,
+      "collision": {
+        "width": 50,
+        "height": 11
+      }
+    },
+    {
+      "role": "rock",
+      "x": 188,
+      "y": 303,
+      "collision": {
+        "width": 29,
+        "height": 12
+      }
+    },
+    {
+      "role": "tree",
+      "x": 43,
+      "y": 229,
+      "collision": {
+        "width": 10,
+        "height": 12
+      }
+    },
+    {
+      "role": "juniper",
+      "x": 362,
+      "y": 326,
+      "collision": {
+        "width": 17,
+        "height": 7
+      }
+    }
+  ],
+  "review": {
+    "house": {
+      "widthTiles": [
+        2.2,
+        3.2
+      ],
+      "heightTiles": [
+        2.3,
+        3.1
+      ]
+    },
+    "tree": {
+      "widthTiles": [
+        1.4,
+        2.5
+      ],
+      "heightTiles": [
+        1.8,
+        3.1
+      ]
+    },
+    "rock": {
+      "widthTiles": [
+        0.7,
+        1.4
+      ],
+      "heightTiles": [
+        0.4,
+        1.2
+      ]
+    },
+    "alder": {
+      "widthTiles": [
+        1.4,
+        2.5
+      ],
+      "heightTiles": [
+        1.8,
+        3.1
+      ]
+    },
+    "juniper": {
+      "widthTiles": [
+        0.7,
+        1.3
+      ],
+      "heightTiles": [
+        0.7,
+        1.3
+      ]
+    },
+    "slate": {
+      "widthTiles": [
+        1.2,
+        2.0
+      ],
+      "heightTiles": [
+        1.0,
+        1.6
+      ]
+    },
+    "sandstone": {
+      "widthTiles": [
+        1.5,
+        2.2
+      ],
+      "heightTiles": [
+        0.7,
+        1.3
+      ]
+    }
+  }
+}
