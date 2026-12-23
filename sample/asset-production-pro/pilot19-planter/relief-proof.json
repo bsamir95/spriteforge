@@ -1,0 +1,134 @@
+{
+  "depth": 2,
+  "metrics": {
+    "matchingPixels": 218,
+    "geometryPixels": 317,
+    "guideOpaquePixels": 359,
+    "protectedPixels": 0,
+    "coveredPixels": 0,
+    "missingGuidePixels": 0,
+    "boundaryPixels": 27,
+    "flatPixels": 103,
+    "deadzonePixels": 38,
+    "clampedPixels": 0,
+    "changedPixels": 77,
+    "lightenedPixels": 47,
+    "darkenedPixels": 30,
+    "changedBounds": {
+      "x": 12,
+      "y": 18,
+      "w": 15,
+      "h": 10
+    }
+  },
+  "maskRefinement": {
+    "maskId": "e8c42ede-597",
+    "before": 221,
+    "after": 218,
+    "removed": 3
+  },
+  "previewExact": true,
+  "alphaExact": true,
+  "guideExact": true,
+  "undoRedoExact": true,
+  "portableReopenExact": true,
+  "allChangeWithinUpdatedMask": true,
+  "comparisons": [
+    {
+      "depth": 1,
+      "metrics": {
+        "matchingPixels": 218,
+        "geometryPixels": 317,
+        "guideOpaquePixels": 359,
+        "protectedPixels": 0,
+        "coveredPixels": 0,
+        "missingGuidePixels": 0,
+        "boundaryPixels": 27,
+        "flatPixels": 103,
+        "deadzonePixels": 75,
+        "clampedPixels": 0,
+        "changedPixels": 40,
+        "lightenedPixels": 35,
+        "darkenedPixels": 5,
+        "changedBounds": {
+          "x": 13,
+          "y": 18,
+          "w": 12,
+          "h": 9
+        }
+      }
+    },
+    {
+      "depth": 2,
+      "metrics": {
+        "matchingPixels": 218,
+        "geometryPixels": 317,
+        "guideOpaquePixels": 359,
+        "protectedPixels": 0,
+        "coveredPixels": 0,
+        "missingGuidePixels": 0,
+        "boundaryPixels": 27,
+        "flatPixels": 103,
+        "deadzonePixels": 38,
+        "clampedPixels": 0,
+        "changedPixels": 77,
+        "lightenedPixels": 47,
+        "darkenedPixels": 30,
+        "changedBounds": {
+          "x": 12,
+          "y": 18,
+          "w": 15,
+          "h": 10
+        }
+      }
+    },
+    {
+      "depth": 4,
+      "metrics": {
+        "matchingPixels": 218,
+        "geometryPixels": 317,
+        "guideOpaquePixels": 359,
+        "protectedPixels": 0,
+        "coveredPixels": 0,
+        "missingGuidePixels": 0,
+        "boundaryPixels": 27,
+        "flatPixels": 103,
+        "deadzonePixels": 13,
+        "clampedPixels": 0,
+        "changedPixels": 102,
+        "lightenedPixels": 47,
+        "darkenedPixels": 55,
+        "changedBounds": {
+          "x": 12,
+          "y": 18,
+          "w": 16,
+          "h": 11
+        }
+      }
+    },
+    {
+      "depth": 8,
+      "metrics": {
+        "matchingPixels": 218,
+        "geometryPixels": 317,
+        "guideOpaquePixels": 359,
+        "protectedPixels": 0,
+        "coveredPixels": 0,
+        "missingGuidePixels": 0,
+        "boundaryPixels": 27,
+        "flatPixels": 103,
+        "deadzonePixels": 2,
+        "clampedPixels": 0,
+        "changedPixels": 113,
+        "lightenedPixels": 46,
+        "darkenedPixels": 67,
+        "changedBounds": {
+          "x": 12,
+          "y": 18,
+          "w": 16,
+          "h": 11
+        }
+      }
+    }
+  ]
+}
