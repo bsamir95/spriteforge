@@ -5,13 +5,17 @@ export function eligibleMaterialChoices(summary,previous){
   const available=(summary?.materials??[]).filter(v=>supported.has(v.material)&&v.eligible===true).map(v=>v.material)
   return (previous?available.filter(v=>previous.includes(v)):available).slice(0,6)
 }
-export function materialPreviewArgs({assetId,layerId,eligibility,selected,optIn}){
+export function materialMethodEligibility(summary,method){
+  return method==='local-prototypes'?summary?.prototypeEligibility??null:method==='appearance-v2'?summary??null:null
+}
+export function materialPreviewArgs({assetId,layerId,eligibility,selected,optIn,method='appearance-v2'}){
+  if(!['appearance-v2','local-prototypes'].includes(method)||eligibility?.method&&eligibility.method!==method)throw Error('Refresh the material examples first.')
   if(!optIn)throw Error('Opt in to reviewed example matching first.')
   const choices=eligibleMaterialChoices(eligibility,selected)
   if(choices.length<2||choices.length>6||new Set(selected).size!==selected.length||choices.length!==selected.length)
     throw Error('Choose two to six eligible materials.')
   if(!Number.isInteger(eligibility.reviewedVersion))throw Error('Refresh the material examples first.')
-  return {assetId,layerId,materials:choices,expectedVersion:eligibility.reviewedVersion}
+  return {assetId,layerId,method,materials:choices,expectedVersion:eligibility.reviewedVersion}
 }
 export function openReferenceMaterial({asset,layer,api,change,sameTarget,teach,manual,t=translate}){
   const el=(tag,key)=>{const n=document.createElement(tag);if(key!==undefined)n.textContent=t(key);return n}
@@ -26,7 +30,12 @@ export function openReferenceMaterial({asset,layer,api,change,sameTarget,teach,m
   const more=el('details'),needs=el('ul');more.append(el('summary','Materials needing independent examples'),needs)
   const opt=el('input'),optLabel=el('label','Use reviewed independent material examples.')
   opt.type='checkbox';optLabel.className='toggle';optLabel.prepend(opt)
-  let eligibility=null,selected=[],review=null,busy=false,sequence=0
+  const method=el('select'),methodLabel=el('label','Material suggestion method'),methodWarning=el('p')
+  methodLabel.className='control';methodLabel.append(method);method.style.minHeight='44px'
+  method.append(new Option(t('Reviewed appearance v2'),'appearance-v2'),new Option(t('Experimental local prototypes'),'local-prototypes'))
+  methodWarning.textContent=t('Local prototypes are experimental and unproven on independent references. They can incorrectly label similar-looking materials; review every pixel.')
+  methodWarning.hidden=true
+  let allSupport=null,eligibility=null,selected=[],review=null,busy=false,sequence=0
   const current=()=>modal.open&&sameTarget()
   const reviewBox=el('section'),groups=el('ul'),metrics=el('p'),remainder=el('p')
   const sheetDetails=el('details'),sheetScroll=el('div'),sheet=el('img'),cellScroll=el('div'),canvas=el('canvas')
@@ -99,22 +108,30 @@ export function openReferenceMaterial({asset,layer,api,change,sameTarget,teach,m
   }
   const refresh=button('Refresh example eligibility',()=>run(load))
   async function load(){
-    invalidate();eligibility=null;selected=[];opt.checked=false;choices.replaceChildren();needs.replaceChildren();more.hidden=true;syncChoices()
+    invalidate();allSupport=null;eligibility=null;selected=[];opt.checked=false;choices.replaceChildren();needs.replaceChildren();more.hidden=true;syncChoices()
     const token=sequence,{result,version}=await api('reference_material.eligibility',{assetId:asset.id,layerId:layer.id})
     if(!current()||token!==sequence)return
-    eligibility={...result,reviewedVersion:result.reviewedVersion??version}
-    selected=eligibleMaterialChoices(eligibility);opt.checked=false
+    allSupport={...result,reviewedVersion:result.reviewedVersion??version}
+    selectMethod()
+  }
+  function selectMethod(){
+    invalidate();opt.checked=false;selected=[];methodWarning.hidden=method.value!=='local-prototypes'
+    eligibility=materialMethodEligibility(allSupport,method.value)
+    if(!eligibility){choices.replaceChildren();needs.replaceChildren();more.hidden=true;eligibilityLabel.textContent='';syncChoices();return}
+    selected=eligibleMaterialChoices(eligibility)
     renderChoices()
     const count=eligibility.eligibleMaterials?.length??0
     eligibilityLabel.textContent=t('{count} eligible materials · {examples} eligible examples · {negative} counterexamples.',{
       count,examples:eligibility.eligibleExamples,negative:eligibility.negativeExamples??0})
+    if(method.value==='local-prototypes')eligibilityLabel.append(' '+t('{count} eligible local prototypes.',{count:eligibility.eligiblePrototypes??0}))
     if(count<2)status.textContent=t('At least two different materials need two independent reviewed examples each. Review examples from different source sprites, or use manual part selection.')
     else status.textContent=t('Eligibility is not proof of material identity. Opt in and preview before saving.')
   }
+  method.addEventListener('change',selectMethod)
   opt.addEventListener('change',()=>{invalidate();syncChoices()})
   const preview=button('Preview suggested material layers',()=>run(async()=>{
     invalidate()
-    const token=sequence,args=materialPreviewArgs({assetId:asset.id,layerId:layer.id,eligibility,selected,optIn:opt.checked})
+    const token=sequence,args=materialPreviewArgs({assetId:asset.id,layerId:layer.id,eligibility,selected,optIn:opt.checked,method:method.value})
     const {result,version}=await api('reference_material.preview',args)
     if(!current()||token!==sequence)return
     if(result.eligibility){eligibility={...result.eligibility,reviewedVersion:result.reviewedVersion??version}}
@@ -162,7 +179,7 @@ export function openReferenceMaterial({asset,layer,api,change,sameTarget,teach,m
   const manualButton=button('Use manual captured selections instead',()=>{if(!busy&&current()){modal.close();manual()}})
   reviewBox.append(el('h3','Review proposed layers'),row(cellLabel,zoomLabel),cellScroll,sheetDetails,groups,remainder,metrics,approveLabel,apply)
   reviewBox.hidden=true
-  work.append(eligibilityLabel,refresh,optLabel,choices,more,preview,status,reviewBox)
+  work.append(methodLabel,methodWarning,eligibilityLabel,refresh,optLabel,choices,more,preview,status,reviewBox)
   modal.append(el('h2',title),el('p',asset.name),
     el('p','This local tool compares visible pixel appearance with examples you previously reviewed. It does not recognize materials or objects with semantic certainty. The original artwork never changes.'),
     work,row(teachButton,manualButton,button('Close',()=>modal.close())))
