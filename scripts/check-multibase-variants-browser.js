@@ -1,6 +1,6 @@
 // Real browser acceptance for explicit authored alternates. With --native
 // manifest.json the same checks use the supplied authored 32px artwork.
-// Manifest: {foreground,background,foregroundVariants:[...],backgroundVariants:[...]}
+// Manifest: {foreground,background,foregroundVariants:[2–3],backgroundVariants:[2–3]}
 import assert from 'node:assert/strict'
 import { readFile,writeFile,mkdir } from 'node:fs/promises'
 import { resolve,join,dirname } from 'node:path'
@@ -25,7 +25,7 @@ if(nativeAt>=0){
  const path=resolve(args[nativeAt+1]),m=JSON.parse(await readFile(path,'utf8')),read=p=>readFile(resolve(dirname(path),p))
  front=await read(m.foreground);back=await read(m.background)
  fv=await Promise.all(m.foregroundVariants.map(read));bv=await Promise.all(m.backgroundVariants.map(read))
- assert.equal(fv.length,2);assert.equal(bv.length,2)
+ assert.ok(fv.length>=2&&fv.length<=3);assert.ok(bv.length>=2&&bv.length<=3)
 }
 const upload=(name,buffer)=>({name,mimeType:'image/png',buffer})
 const version=async page=>(await(await page.request.get(server.url+'/api/version')).json()).version
@@ -47,8 +47,8 @@ try{
  }
  const checkMetadata=(value)=>{
   assert.equal(value.tileset.authored.distribution,'neighbor')
-  assert.equal(value.tileset.authored.variants.filter(v=>v.mask===null).length,2)
-  assert.equal(value.tileset.authored.variants.filter(v=>v.mask===255).length,2)
+  assert.equal(value.tileset.authored.variants.filter(v=>v.mask===null).length,bv.length)
+  assert.equal(value.tileset.authored.variants.filter(v=>v.mask===255).length,fv.length)
   assert.equal(value.tileset.authored.assignments.length,47)
   assert.equal(value.validation.seams,0)
   assert.equal(value.validation.status,'Passed')
@@ -66,7 +66,7 @@ try{
    const allIds=new Set(value.map.cells)
    const canonicalIds=new Set([value.tileset.lookup[255],value.tileset.backgroundTileId]);
    const normalized=value.tileset.tiles.filter(t=>!canonicalIds.has(t.id)&&(t.mask===255||t.mask===null));
-   assert.equal(normalized.length,4);
+   assert.equal(normalized.length,fv.length+bv.length);
    for(const v of normalized)assert.ok(allIds.has(v.id),'Every normalized alternate used on fixture map')
   }
  }
@@ -110,7 +110,7 @@ try{
  let generated=request('tileset.preview',a=>Boolean(a.baseTiles))
  await gen.click()
  const event=await generated,args=event.request().postDataJSON().args
- assert.equal(args.baseTiles.foregroundVariantPngs.length,2);assert.equal(args.baseTiles.backgroundVariantPngs.length,2)
+ assert.equal(args.baseTiles.foregroundVariantPngs.length,fv.length);assert.equal(args.baseTiles.backgroundVariantPngs.length,bv.length)
  const first=await read(event);await ready();assert.equal(await version(page),baseVersion)
  checkMetadata(first.result)
  const bgslot=first.result.tileset.authored.variants.find(v=>v.mask===null).tileId
