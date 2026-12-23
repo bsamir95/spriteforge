@@ -10,14 +10,16 @@ import {decode} from '../../../core/raster.js'
 import {scenePhaserProjectFiles} from '../../../core/scene-phaser-project.js'
 import {cleanupSceneProof,watchProofServer} from '../../scene-proof-cleanup.js'
 const folder=resolve(process.argv[2]??'output/asset-production')
-const entries=unzipSync(await readFile(join(folder,'willow-court-phaser.zip')))
+const slug=process.argv[3]??'willow-court'
+assert.match(slug,/^[a-z0-9][a-z0-9-]{0,63}$/)
+const entries=unzipSync(await readFile(join(folder,slug+'-phaser.zip')))
 const file=Object.fromEntries(Object.entries(entries).filter(([k])=>k.startsWith('assets/')).map(([k,v])=>[k.slice(7),v]))
 const readJson=n=>JSON.parse(Buffer.from(file[n]).toString('utf8'))
 const manifest=readJson('scene.json'),map=readJson('map.json'),tileset=readJson('tileset.json')
 const expected=scenePhaserProjectFiles({manifest,map,tileset,atlas:file['atlas.png'],props:file,playerFrames:file,playerAudio:file})
 assert.deepEqual(Object.keys(entries).sort(),Object.keys(expected).sort())
 for(const [k,v] of Object.entries(expected))assert.deepEqual(Buffer.from(entries[k]),Buffer.from(v),k)
-const reference=decode(await readFile(join(folder,'willow-court-native.png')))
+const reference=decode(await readFile(join(folder,slug+'-native.png')))
 const work=await mkdtemp(join(tmpdir(),'sf-art-pilot-phaser-'))
 let browser,stopServer
 try {
@@ -37,7 +39,7 @@ try {
  const initial=await state()
  assert.ok(initial.tilemap&&initial.physics)
  assert.deepEqual(initial.props,manifest.props.map(p=>({x:p.x,y:p.y,depth:p.y,origin:[p.anchor[0]/p.width,p.anchor[1]/p.height]})))
- assert.equal(initial.blocks.length,manifest.props.length)
+ assert.equal(initial.blocks.length,manifest.props.filter(p=>p.collision).length+(manifest.blocked?.length??0))
  // Choose only native opaque sprite pixels visible in the SDK scene preview,
  // sample distinct positions across all 11 placements, no character overlap.
  await page.evaluate(()=>window.spriteforgeProof.place(24,24,true));await page.waitForTimeout(100)
@@ -61,6 +63,6 @@ try {
  await page.locator('canvas').focus();await page.keyboard.down('ArrowRight');await page.waitForTimeout(450);await page.keyboard.up('ArrowRight')
  const moved=await state();assert.ok(moved.x>sx);assert.equal(moved.depth,moved.y)
  assert.deepEqual(errors,[])
- await page.screenshot({path:join(folder,'willow-court-phaser-runtime.png')})
- console.log('PASS: Phaser actual 11 prop origins/depth/collision, '+samples.length+' byte-exact visible pixels, keyboard movement; no page errors')
+ await page.screenshot({path:join(folder,slug+'-phaser-runtime.png')})
+ console.log('PASS: Phaser actual '+manifest.props.length+' prop origins/depth/collision, '+samples.length+' byte-exact visible pixels, keyboard movement; no page errors')
 }finally{await cleanupSceneProof({browser,stopServer,work})}
