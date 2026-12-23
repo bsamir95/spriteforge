@@ -1702,3 +1702,24 @@ body.focus #first-use { display: none; }
 #terrain-native-preview { min-width: 0; max-width:100%; }
 #terrain-native-preview div { max-width:100%; overflow:auto; }
 #terrain-native-preview img { display:block; max-width:none; image-rendering:pixelated; }
+/* Native modular construction: preserve natural image dimensions in a scrollable viewport. */
+.modular-dialog{width:min(660px,94vw);max-height:88vh;padding:16px;overflow:auto;box-sizing:border-box}
+.modular-dialog [hidden]{display:none!important}
+.modular-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.modular-header h2{margin:0;min-width:0;overflow-wrap:anywhere}
+.modular-dialog p{overflow-wrap:anywhere}
+.modular-work,.modular-part,.modular-layers{display:grid;gap:10px;min-width:0}
+.modular-work>div,.modular-work input,.modular-work select,.modular-work textarea{min-width:0;max-width:100%;box-sizing:border-box}
+.modular-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.modular-part{padding:10px;border:1px solid var(--line);border-radius:8px;min-width:0;margin:0 0 8px;overflow-wrap:anywhere}
+.modular-part-actions{display:flex;flex-wrap:wrap;gap:6px}
+.modular-part-actions button{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+.modular-source-info{margin:0;font-size:12px}
+.modular-layers{gap:5px;max-height:180px;overflow:auto}
+.modular-layers .toggle{overflow-wrap:anywhere}
+.modular-pictures{overflow:auto;max-width:100%;background:var(--field);border-radius:8px;padding:8px}
+.modular-pictures:empty{display:none}
+.modular-pictures figure{margin:0;display:grid;justify-items:start;gap:8px}
+.modular-pictures img{image-rendering:pixelated;max-width:none;background:repeating-conic-gradient(#8b8b8b 0% 25%,#b0b0b0 0% 50%) 50% / 12px 12px}
+.modular-recipe textarea{width:100%;margin:8px 0;font-family:monospace}
+.modular-status{margin:0;min-height:1em}

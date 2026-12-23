@@ -51,7 +51,7 @@ import { openReferenceStyle } from './reference-style-panel.js'
 import { openSelectionColors } from './selection-colors-panel.js'
 import { openEditableAssetImport, openEditableKitExport, supportsEditableAssetExport } from './editable-asset-panel.js'
 import { openMaterialFinish, supportsMaterialFinish } from './material-finish-panel.js'
-import { openComponentAssembly, supportsComponentAssembly } from './component-assembly-panel.js'
+import { openComponentAssembly, supportsComponentAssembly,openModularAssembly,supportsModularAssembly } from './component-assembly-panel.js'
 import { openPixelEffects, supportsPixelEffects } from './pixel-effects-panel.js'
 import { openNineSlice, supportsNineSlice } from './nine-slice-panel.js'
 import { openFrameSfx } from './frame-sfx-panel.js'
@@ -1849,6 +1849,7 @@ export async function panelAction(key, v, el) {
         ...(supportsPixelEffects(a, l)
           ? [['pixelEffects', 'wand-sparkles', 'Pixel effects']] : []),
         ...(supportsComponentAssembly(a)?[['componentAssembly','layers','Component assembly']]:[]),
+        ...(supportsModularAssembly(a)?[['modularAssembly','layers','Modular construction']]:[]),
         ...(supportsNineSlice(a) ? [['nineSlice','scan','9-Slice panel']] : []),
         ['flip', 'flip-horizontal', 'Flip horizontal'],
         ['rotate', 'rotate-cw', 'Rotate layer'],
@@ -2841,6 +2842,9 @@ export async function panelAction(key, v, el) {
       const projectId = s.projectId
       return openMaterialFinish({asset:a,layer:l,style:p.style,api,change,t,sameProject:()=>s.projectId===projectId})
     }
+    case 'modularAssembly':
+      if(supportsModularAssembly(a)){const projectId=s.projectId;return openModularAssembly({asset:a,assets:p.assets,api,change,t,projectId,getVersion:()=>s.version,sameProject:()=>s.projectId===projectId})}
+      return
     case 'componentAssembly':
       if(supportsComponentAssembly(a)){const projectId=s.projectId;return openComponentAssembly({asset:a,assets:p.assets,api,change,t,getVersion:()=>s.version,sameProject:()=>s.projectId===projectId})}
       return
