@@ -63,21 +63,54 @@ function composite(mask, foreground, background, variant = 0) {
   return result
 }
 
-export function baseTileAtlas(foreground, background, { variants = false } = {}) {
+export function baseTileAtlas(foreground, background, { variants = false, foregroundVariants = [], backgroundVariants = [] } = {}) {
   const palette = new Set()
   validate(foreground, 'Foreground tile', palette)
   validate(background, 'Background tile', palette)
   check(!foreground.data.equals(background.data), 'Foreground and background tiles must differ')
+  check(foregroundVariants.length <= 3 && backgroundVariants.length <= 3, 'Use at most three additional base tiles per material')
+  const manual = foregroundVariants.length + backgroundVariants.length > 0
+  for (const [label, base, choices] of [['Foreground', foreground, foregroundVariants], ['Background', background, backgroundVariants]]) {
+    const seen = [base]
+    for (const [index, choice] of choices.entries()) {
+      validate(choice, label + ' alternative ' + (index + 1), palette)
+      for (let i=0;i<size;i++) for (const [x,y] of [[i,0],[i,last],[0,i],[last,i]]) {
+        check(choice.data.readUInt32BE(offset(x,y)) === base.data.readUInt32BE(offset(x,y)),
+          label + ' alternative ' + (index + 1) + ' must match all canonical borders (pixel ' + x + ',' + y + ')')
+      }
+      check(!seen.some(tile => tile.data.equals(choice.data)), label + ' alternative ' + (index + 1) + ' duplicates an existing base tile')
+      seen.push(choice)
+    }
+  }
   const atlas = bitmap(blob.columns * size, 7 * size)
   const add = (id, tile) => blit(atlas, tile, id % blob.columns * size, Math.floor(id / blob.columns) * size)
   const alternatives = []
+  if (manual) for (const [mask, choices] of [[255, foregroundVariants], [null, backgroundVariants]]) {
+    for (const tile of choices) {
+      const tileId = 49 + alternatives.length
+      add(tileId,tile)
+      alternatives.push({mask,tileId})
+    }
+  }
   for (const [id, mask] of blob.masks.entries()) {
     const tile = composite(mask, foreground, background)
     add(id,tile)
-    if (variants && (mask === 255 || straightMasks.includes(mask))) {
+    if (variants && ((!manual && mask === 255) || straightMasks.includes(mask))) {
       const seen = [tile]
-      for (let variant = 1; variant <= (mask === 255 ? 2 : 1); variant++) {
-        const alt = composite(mask,foreground,background,variant)
+      for (let variant = 1; variant <= (mask === 255 ? 2 : 1) && alternatives.length < 7; variant++) {
+        // Explicit artwork has priority. Spare straight-mask slots use a real
+        // material alternative under the canonical mask, not a tiny warp.
+        let alt
+        if(manual){
+          const front=[...foregroundVariants,foreground],back=[...backgroundVariants,background]
+          const start=straightMasks.indexOf(mask)
+          for(let shift=0;shift<front.length*back.length;shift++){
+            const index=(start+shift)%(front.length*back.length)
+            const candidate=composite(mask,front[index%front.length],back[Math.floor(index/front.length)])
+            if(!seen.some(other=>candidate.data.equals(other.data))){alt=candidate;break}
+          }
+          if(!alt)continue
+        }else alt = composite(mask,foreground,background,variant)
         if (seen.some(other => alt.data.equals(other.data))) continue
         seen.push(alt)
         const tileId = 49 + alternatives.length
@@ -87,5 +120,5 @@ export function baseTileAtlas(foreground, background, { variants = false } = {})
     }
   }
   add(48,background)
-  return { atlas, alternatives }
+  return { atlas, alternatives, ...(manual ? { distribution:'neighbor' } : {}) }
 }

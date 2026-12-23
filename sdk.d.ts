@@ -168,8 +168,8 @@ export interface TilesetRecipe {
 }
 export type TilesetRequest = { grid?: string[]; expectedVersion?: number } & (
   | { assetId: string }
-  | { authored: { png: string; assignments?: { mask: number; tileId: number }[]; backgroundTileId?: number; variants?: { mask: number; tileId: number }[] } }
-  | { baseTiles: ({ foregroundPng: string; backgroundPng: string } | { foregroundAssetId: string; backgroundAssetId: string }) & { repairEdges?: boolean; variants?: boolean } }
+  | { authored: { png: string; assignments?: { mask: number; tileId: number }[]; backgroundTileId?: number; variants?: { mask: number | null; tileId: number }[]; distribution?: 'neighbor' } }
+  | { baseTiles: ({ foregroundPng: string; backgroundPng: string; foregroundVariantPngs?: string[]; backgroundVariantPngs?: string[] } | { foregroundAssetId: string; backgroundAssetId: string; foregroundVariantAssetIds?: string[]; backgroundVariantAssetIds?: string[] }) & { repairEdges?: boolean; variants?: boolean } }
   | { recipe: TilesetRecipe }
   | { system?: TerrainLayout; edgeStyle?: 'rounded' | 'classic'; seed?: number; preset?: 'shore' | 'project'; surface?: 'natural' | 'original'; materialPair?: 'grass-water' | 'grass-stone' | 'grass-flagstone' | 'grass-soil' }
 )
@@ -193,7 +193,8 @@ export interface TilesetResult {
       image: 'source-atlas.png'
       assignments: { mask: number; tileId: number }[]
       backgroundTileId: number
-      variants?: { mask: number; tileId: number }[]
+      variants?: { mask: number | null; tileId: number }[]
+      distribution?: 'neighbor'
       sha256: { png: string; rgba: string }
     }
     recipe: TilesetRecipe

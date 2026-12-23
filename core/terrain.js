@@ -238,6 +238,35 @@ export function terrainSurfaceChoice(x, y, seed, count) {
   return ((n ^ n >>> 16) >>> 0) % count
 }
 
+// Seeded, local 2×2 blocks. No dependence on the map or earlier cells:
+// painting elsewhere cannot move variants. Most two-choice blocks alternate;
+// occasional stripe blocks and a random phase prevent a global checkerboard.
+// Three choices repeat one value on a block diagonal, never a shared edge.
+export function terrainSurfaceNeighborChoice(x,y,seed,count) {
+  if(count<=1)return 0
+  const bx=Math.floor(x/2),by=Math.floor(y/2),pos=(y%2)*2+x%2
+  if(count===2){
+    const pattern=terrainSurfaceChoice(bx,by,seed^0x54a031cb,8)
+    const phase=terrainSurfaceChoice(bx,by,seed^0x765c2ac3,2)
+    return phase^(pattern<6?((x^y)&1):pattern===6?x&1:y&1)
+  }
+  const deck=Array.from({length:count},(_,i)=>i)
+  for(let i=count-1;i>0;i--){
+    const j=terrainSurfaceChoice(bx,by,seed^Math.imul(i+1,0x7feb352d),i+1)
+    ;[deck[i],deck[j]]=[deck[j],deck[i]]
+  }
+  if(count===3){
+    const pattern=terrainSurfaceChoice(bx,by,seed^0x385bc85d,2)
+    return deck[(pattern?[1,0,0,2]:[0,1,2,0])[pos]]
+  }
+  return deck[pos]
+}
+export function authoredTerrainChoice(info,role,x,y,count) {
+  return info.authored?.distribution==='neighbor'
+    ? terrainSurfaceNeighborChoice(x,y,info.seed^Math.imul(role+1,0x27d4eb2d),count)
+    : terrainSurfaceChoice(x,y,info.seed,count)
+}
+
 export function renderMap(grid, atlas, info, style, target, cells, variants = terrainVariants(info, style)) {
   const { tileSize: s, columns, lookup } = info
   check(
@@ -251,7 +280,7 @@ export function renderMap(grid, atlas, info, style, target, cells, variants = te
   const authoredStart = Math.ceil(info.masks.length / columns) * columns
   const authoredChoices = new Map()
   for (const [index,{ mask }] of (info.authored?.variants ?? []).entries()) {
-    const baseId = lookup[mask]
+    const baseId = mask === null ? authoredStart : lookup[mask]
     if (!authoredChoices.has(baseId)) authoredChoices.set(baseId,[baseId])
     authoredChoices.get(baseId).push(authoredStart + 1 + index)
   }
@@ -260,10 +289,10 @@ export function renderMap(grid, atlas, info, style, target, cells, variants = te
     : variants?.water[0] ?? terrainBackgroundTile(info, info.renderProfile ?? style)
   function paint(x, y) {
     const grass = grid[y][x] === '1'
-    let i = lookup[maskAt(grid, x, y, info.extend)]
-    const choice = grass && authoredChoices.get(i)
-    if (choice) i = choice[terrainSurfaceChoice(x, y, info.seed, choice.length)]
-    let src = grass ? atlas : blank
+    let i = grass ? lookup[maskAt(grid, x, y, info.extend)] : authoredStart
+    const choice = authoredChoices.get(i)
+    if (choice) i = choice[authoredTerrainChoice(info,i,x,y,choice.length)]
+    let src = grass || (info.rendererRevision===4 && choice) ? atlas : blank
     if (variants) {
       if (!grass) src = variants.water[terrainSurfaceChoice(x, y, info.seed, variants.water.length)]
       else if (i === lookup[255]) {
