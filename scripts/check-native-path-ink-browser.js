@@ -61,28 +61,30 @@ try{
   assert.equal((await api('render.preview',{assetId})).result.data,curveExpected.data)
   await change('history.undo');assert.equal((await api('render.preview',{assetId})).result.data,expected.data)
   let ink=false
-  if(!az){
+  {
+    if(az&&!await page.locator('[data-do=properties]').isVisible())await click('toggleright')
     await page.locator('[data-do="selectLayer:'+layerId+'"]').click();await click('tool:pencil')
-    const setColor=async value=>{const c=page.getByLabel('Color hex');await c.fill(value);await c.press('Tab')}
-    await setColor('#a05e43');await click('inkMenu');await click('inkMode:alpha-lock')
+    const setColor=async value=>{const c=page.getByLabel(az?'Rəngin HEX kodu':'Color hex');await c.fill(value);await c.press('Tab')}
+    await setColor('#a05e43');if(az)await click('toggleright');await click('inkMenu');await click('inkMode:alpha-lock')
     const canvas=page.locator('#canvas')
     async function stroke(points,right=false){const b=await canvas.boundingBox(),xy=([x,y])=>[b.x+(x+.5)*b.width/24,b.y+(y+.5)*b.height/24];const req=pending('draw.stroke');await page.mouse.move(...xy(points[0]));await page.mouse.down({button:right?'right':'left'});for(const p of points.slice(1))await page.mouse.move(...xy(p));await page.mouse.up({button:right?'right':'left'});const event=await req;const payload=event.request().postDataJSON().args;await completed(event);return payload}
     await page.waitForFunction(()=>{const c=document.querySelector('#canvas');return c?.dataset.ready===c?.dataset.url})
     const sent=await stroke([[0,0],[4,4]]);assert.equal(sent.inkMode,'alpha-lock')
     const alpha=decode(Buffer.from((await api('render.preview',{assetId})).result.data,'base64'));assert.deepEqual(get(alpha,4,4),[160,94,67,255]);assert.deepEqual(get(alpha,0,0),[0,0,0,0])
     await click('inkMenu');await click('shadeRampSettings')
-    const shades=page.getByRole('dialog',{name:'Shade-ramp ink',exact:true});await shades.getByLabel('Ramp colors (darkest to lightest)').fill('#633c2c, #a05e43, #d9a87a')
-    await shades.getByRole('button',{name:'Use shade ramp',exact:true}).click();await shades.waitFor({state:'hidden'})
+    const shades=page.getByRole('dialog',{name:az?'Ton pilləli fırça':'Shade-ramp ink',exact:true});await shades.getByLabel(az?'Ton rəngləri (tünddən açığa)':'Ramp colors (darkest to lightest)').fill('#633c2c, #a05e43, #d9a87a')
+    await shades.getByRole('button',{name:az?'Ton sırasını istifadə et':'Use shade ramp',exact:true}).click();await shades.waitFor({state:'hidden'})
     const light=await stroke([[4,4]]);assert.equal(light.inkMode,'shade-ramp');assert.equal(light.shadeStep,1)
     let shaded=decode(Buffer.from((await api('render.preview',{assetId})).result.data,'base64'));assert.deepEqual(get(shaded,4,4),[217,168,122,255])
     await page.waitForFunction(()=>{const c=document.querySelector('#canvas');return c?.dataset.ready===c?.dataset.url})
-    const dark=await stroke([[4,4]],true);assert.equal(dark.shadeStep,-1);shaded=decode(Buffer.from((await api('render.preview',{assetId})).result.data,'base64'));assert.deepEqual(get(shaded,4,4),[160,94,67,255])
+    if(az)await click('shadeStep');const dark=await stroke([[4,4]],!az);assert.equal(dark.shadeStep,-1);shaded=decode(Buffer.from((await api('render.preview',{assetId})).result.data,'base64'));assert.deepEqual(get(shaded,4,4),[160,94,67,255])
+    await page.screenshot({path:join(out,'ink-mode-'+viewportWidth+'.png')})
     await click('inkMenu');await click('inkMode:normal')
     ink=true
   }
   assert.deepEqual(errors,[]);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
-  report.surfaces.push({viewportWidth,locale:az?'az':'en',blankCanvas:true,compoundHoleNative:true,exactReadOnlyPreview:true,oneUndo:true,openQuadraticTaper:true,alphaLockAndShadeRamp:ink,noHorizontalOverflow:true})
+  report.surfaces.push({viewportWidth,locale:az?'az':'en',blankCanvas:true,compoundHoleNative:true,exactReadOnlyPreview:true,oneUndo:true,openQuadraticTaper:true,alphaLockAndShadeRamp:ink,mobileShadeDirection:az?ink:undefined,noHorizontalOverflow:true})
   await page.close()
  }
- await writeFile(join(out,'report.json'),JSON.stringify(report,null,2)+'\n');console.log('PASS: native path UI compound polygon with hole, open quadratic taper, exact read-only native preview, one Undo; EN+AZ390; alpha-lock/shade ink desktop.')
+ await writeFile(join(out,'report.json'),JSON.stringify(report,null,2)+'\n');console.log('PASS: native path UI compound polygon with hole, open quadratic taper, exact read-only native preview, one Undo; EN+AZ390; alpha-lock/shade ink both desktop and mobile.')
 }finally{await browser?.close();await server.stop()}
