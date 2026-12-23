@@ -1,0 +1,266 @@
+{
+  "purpose": "Native props at real game scale; simple backdrop, not terrain quality benchmark",
+  "palette": [
+    "#342A32",
+    "#503C42",
+    "#694936",
+    "#896047",
+    "#B47B52",
+    "#D9A36A",
+    "#EAC58A",
+    "#51505B",
+    "#6B6870",
+    "#8A8580",
+    "#ADA49A",
+    "#D1C5B0",
+    "#28483D",
+    "#3E6548",
+    "#58804D",
+    "#79A15A",
+    "#A9BC72",
+    "#633E49",
+    "#94534D",
+    "#BD7459",
+    "#DE9B70",
+    "#31535A",
+    "#47777C",
+    "#70A2A0",
+    "#A4C7B8",
+    "#B18B52",
+    "#E0B969",
+    "#F1D79A"
+  ],
+  "scene": {
+    "mapId": "2aec6009-b5e",
+    "spawn": [
+      1,
+      5
+    ],
+    "blocked": [],
+    "props": [
+      {
+        "assetId": "35aa6ff0-3d3",
+        "x": 135,
+        "y": 136,
+        "collision": {
+          "width": 64,
+          "height": 32
+        },
+        "anchor": [
+          42,
+          84
+        ]
+      },
+      {
+        "assetId": "2bc1f165-dac",
+        "x": 53,
+        "y": 108,
+        "collision": {
+          "width": 10,
+          "height": 12
+        },
+        "anchor": [
+          32,
+          70
+        ]
+      },
+      {
+        "assetId": "ac8b7b63-61f",
+        "x": 340,
+        "y": 62,
+        "collision": {
+          "width": 28,
+          "height": 17
+        },
+        "anchor": [
+          20,
+          25
+        ]
+      },
+      {
+        "assetId": "e263f3ec-79b",
+        "x": 254,
+        "y": 129,
+        "collision": {
+          "width": 30,
+          "height": 24
+        },
+        "anchor": [
+          26,
+          50
+        ]
+      },
+      {
+        "assetId": "ac5ab6e0-fb7",
+        "x": 232,
+        "y": 203,
+        "collision": {
+          "width": 44,
+          "height": 24
+        },
+        "anchor": [
+          35,
+          43
+        ]
+      },
+      {
+        "assetId": "0102d39a-ec6",
+        "x": 90,
+        "y": 230,
+        "collision": {
+          "width": 32,
+          "height": 6
+        },
+        "anchor": [
+          16,
+          28
+        ]
+      },
+      {
+        "assetId": "2bc1f165-dac",
+        "x": 332,
+        "y": 145,
+        "collision": {
+          "width": 10,
+          "height": 12
+        },
+        "anchor": [
+          32,
+          70
+        ]
+      },
+      {
+        "assetId": "ac8b7b63-61f",
+        "x": 42,
+        "y": 212,
+        "collision": {
+          "width": 28,
+          "height": 17
+        },
+        "anchor": [
+          20,
+          25
+        ]
+      },
+      {
+        "assetId": "0102d39a-ec6",
+        "x": 122,
+        "y": 230,
+        "collision": {
+          "width": 32,
+          "height": 6
+        },
+        "anchor": [
+          16,
+          28
+        ]
+      },
+      {
+        "assetId": "0102d39a-ec6",
+        "x": 154,
+        "y": 230,
+        "collision": {
+          "width": 32,
+          "height": 6
+        },
+        "anchor": [
+          16,
+          28
+        ]
+      },
+      {
+        "assetId": "0102d39a-ec6",
+        "x": 186,
+        "y": 230,
+        "collision": {
+          "width": 32,
+          "height": 6
+        },
+        "anchor": [
+          16,
+          28
+        ]
+      }
+    ]
+  },
+  "records": [
+    {
+      "role": "house",
+      "assetId": "35aa6ff0-3d3",
+      "name": "Hearthstone workshop",
+      "width": 96,
+      "height": 96,
+      "anchor": [
+        42,
+        84
+      ],
+      "layerCount": 6,
+      "archiveSha256": "6747a40be0b77fcb7149379575d99d1b69e2afc51bd661347a4a6dc9173fa679"
+    },
+    {
+      "role": "tree",
+      "assetId": "2bc1f165-dac",
+      "name": "Meadow broadleaf",
+      "width": 64,
+      "height": 80,
+      "anchor": [
+        32,
+        70
+      ],
+      "layerCount": 5,
+      "archiveSha256": "d357981b1163f08578a94df2f97e8f2bf3d26f13dc86488df7207196ae14975f"
+    },
+    {
+      "role": "rock",
+      "assetId": "ac8b7b63-61f",
+      "name": "Meadow granite",
+      "width": 40,
+      "height": 32,
+      "anchor": [
+        20,
+        25
+      ],
+      "layerCount": 4,
+      "archiveSha256": "11d7f71e01caaa735a58610d1cf3d06f44177e65e671a368ee3e9a2eb3be110d"
+    },
+    {
+      "role": "well",
+      "assetId": "e263f3ec-79b",
+      "name": "Brookside draw well",
+      "width": 52,
+      "height": 56,
+      "anchor": [
+        26,
+        50
+      ],
+      "layerCount": 7,
+      "archiveSha256": "7b8edb98a4ddc3ea180823950d3ccd7dc79db969eb56a325c2e570cecf06fce1"
+    },
+    {
+      "role": "cart",
+      "assetId": "ac5ab6e0-fb7",
+      "name": "Oak handcart",
+      "width": 72,
+      "height": 48,
+      "anchor": [
+        35,
+        43
+      ],
+      "layerCount": 6,
+      "archiveSha256": "ac59e1ef5d37fac222b97613330f995ff91d20c0f77d736a52810eeae379f682"
+    },
+    {
+      "role": "fence",
+      "assetId": "0102d39a-ec6",
+      "name": "Oak fence straight module",
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        28
+      ],
+      "layerCount": 4,
+      "archiveSha256": "78746e95dd9a772aa07c3f56fb8745f5237a2942bf7d57a2aae193c1b05a157f"
+    }
+  ]
+}

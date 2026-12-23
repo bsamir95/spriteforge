@@ -10,9 +10,41 @@ const sdk=studio({database:':memory:'})
 const P={ink:'#342A32',shadow:'#503C42',dark:'#694936',mid:'#896047',wood:'#B47B52',light:'#D9A36A',shine:'#EAC58A',iron:'#51505B',iron2:'#6B6870',iron3:'#8A8580',metal:'#ADA49A',metalLight:'#D1C5B0',
  green1:'#28483D',green2:'#3E6548',green3:'#58804D',green4:'#79A15A',green5:'#A9BC72',roof1:'#633E49',roof2:'#94534D',roof3:'#BD7459',roof4:'#DE9B70',teal1:'#31535A',teal2:'#47777C',teal3:'#70A2A0',teal4:'#A4C7B8',gold1:'#B18B52',gold2:'#E0B969',gold3:'#F1D79A'}
 const commands=[];let projectId
+const compact=process.argv.includes('--runs'),pending=[],used=new Set()
+let submittedOps=0,compactedGroups=0,submittedBytes=0
+async function submit(tool,args={}){
+ submittedOps++;submittedBytes+=Buffer.byteLength(JSON.stringify({tool,args}))
+ return (await sdk.call(tool,{...(projectId?{projectId}:{}),...args})).result
+}
+async function flush(){
+ if(!pending.length)return
+ const batch=pending.splice(0);used.clear()
+ if(batch.length===1)await submit('draw.stroke',batch[0].original)
+ else{const {assetId,layerId}=batch[0].original
+  await submit('draw.pixel_runs',{assetId,layerId,runs:batch.map(b=>b.run)});compactedGroups++
+ }
+}
+function sparse(tool,args){
+ if(tool!=='draw.stroke'||args.size!==1||args.opacity!==1||args.pattern!=='solid'||args.filled||typeof args.color!=='string')return null
+ const p=args.points
+ if(args.kind==='pencil'&&p?.length===1)return {x:p[0][0],y:p[0][1],length:1,color:args.color}
+ if(args.kind==='line'&&p?.length===2&&p[0][1]===p[1][1])return {x:Math.min(p[0][0],p[1][0]),y:p[0][1],length:Math.abs(p[0][0]-p[1][0])+1,color:args.color}
+ return null
+}
 async function call(tool,args={},record=true){
  if(record)commands.push({tool,args:structuredClone(args)})
- return (await sdk.call(tool,{...(projectId?{projectId}:{}),...args})).result
+ if(compact&&record){
+  const run=sparse(tool,args)
+  if(run){
+   const ids=Array.from({length:run.length},(_,i)=>run.y+':'+(run.x+i))
+   const first=pending[0]?.original
+   if((first&&(first.assetId!==args.assetId||first.layerId!==args.layerId))||ids.some(i=>used.has(i)))await flush()
+   pending.push({run,original:args});ids.forEach(i=>used.add(i))
+   return null // Native draw callers only sequence operations; no result is used.
+  }
+ }
+ await flush()
+ return submit(tool,args)
 }
 async function asset(name,id,width,height,pivot,collision){
  const a=(await call('asset.create',{name,id,width,height,category:'Environment/Props'})).asset
@@ -168,6 +200,6 @@ try{
  const project=await call('project.export_file',{},false)
  writeFileSync(out+'/cart-fence.spriteforge',Buffer.from(project.data,'base64'))
  writeFileSync(out+'/commands.json',JSON.stringify(commands,null,2))
- writeFileSync(out+'/manifest.json',JSON.stringify({count:commands.length,assets:manifest},null,2))
- console.log(JSON.stringify({commands:commands.length,manifest},null,2))
+ writeFileSync(out+'/manifest.json',JSON.stringify({count:commands.length,submittedOps,submittedBytes,compactedGroups,compact,assets:manifest},null,2))
+ console.log(JSON.stringify({commands:commands.length,submittedOps,submittedBytes,compactedGroups,compact,manifest},null,2))
 }finally{sdk.close()}
