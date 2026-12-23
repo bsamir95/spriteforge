@@ -19,7 +19,7 @@ SpriteForge yalnız ev, ağac və ya hazır mövzu generatoru deyil. İstifadə�
 
 - Manual studiyada **Native polygon and path**: kətanda nöqtəyə klik, koordinat və kontrol nöqtələri, düz/kvadratik/kubik seqmentlər, qapalı-açıq konturlar, iç boşluğu, rəngli doldurma və kontur, açıq xəttdə tədricən dəyişən qalınlıq.
 - `draw.native_path_preview` tam real kompozit PNG və fingerprint qaytarır; layihəni dəyişmir. 1×/2×/4× piksel önizləməsi eyni təsvirin yaxınlaşdırılmasıdır. `draw.native_path` təsdiqlənmiş fingerprint və revision ilə bir Undo yaradır.
-- Konturlar even-odd qaydası ilə hesablanır; iç kontur deşik yarada bilər. Kənara çıxan kontrol nöqtəsi və görünən fırça, uyğun gəlməyən palitra/qoruma və köhnə fingerprint aydın yoxlanılır.
+- Konturlar even-odd qaydası ilə hesablanır; iç kontur deşik yarada bilər. Kənara çıxan kontrol nöqtəsi və fırça, qorunan sahəyə toxunma və köhnə fingerprint rədd edilir. Kilidli palitrada seçilmiş doldurma/kontur rəngi mövcud palitranın ən yaxın rənginə uyğunlaşdırılır; nəticə önizləmədə görünür.
 - Əyri yolun pikselə çevrilməsi dəqiq raster əməliyyatıdır (antialias yoxdur). UI bələdçi formasını SVG ilə göstərir, amma tətbiq edilən görüntü PNG-dir, vektor deyil.
 - Məhdudiyyət: yalnız eyni ölçülü, 1 kadr, düz yerləşdirilmiş, transform/maska/rig olmayan görünən rastr qatında ən çox 256×256; bağlı konturda eyni qalınlıq, açıq konturda müxtəlif başlanğıc/son qalınlığı. UI 8 kontur, API 16, cəmi 128 mənbə seqmenti; kontrollar tətbiqdən sonra ayrıca vektor kimi saxlanmır. Qatın piksellərini sərbəst redaktə etmək və editable arxivə çıxarmaq olur. Bu, avtomatik kontur tanıma deyil.
 - Mövcud `draw.bezier` tək kubik xətt üçün işləməyə davam edir.
