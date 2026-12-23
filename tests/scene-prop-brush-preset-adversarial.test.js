@@ -88,6 +88,15 @@ test('selection-only and name edits do not stale, pixel or native metadata edits
  run('draw.stroke',{assetId:a.assetId,layerId:a.layerId,kind:'pencil',points:[[9,9]],color:'#342a32'})
  assert.equal(presets()[0].status,'stale')
  let v=version();assert.equal(e.call(prefix+'preview',req).ok,false);assert.equal(version(),v)
+ // Portable project imports keep the original stale fingerprint; explicitly
+ // refreshing the imported project does not refresh the original project.
+ const staleFile=run('project.export_file').result.data,staleProject=run('project.import_file',{data:staleFile}).result.id
+ assert.equal(run(prefix+'list',{projectId:staleProject}).result.presets[0].status,'stale')
+ assert.equal(e.call(prefix+'preview',{...req,projectId:staleProject}).ok,false)
+ const importedVersion=run('workspace.inspect',{projectId:staleProject}).version
+ run(prefix+'save',{projectId:staleProject,presetId:p.id,name:p.name,members,settings,expectedVersion:importedVersion})
+ assert.equal(run(prefix+'list',{projectId:staleProject}).result.presets[0].status,'ready')
+ assert.equal(presets()[0].status,'stale')
  save({presetId:p.id});assert.equal(presets()[0].status,'ready')
  assert.notEqual(run(prefix+'preview',req).result.data,baseline.data)
  run('history.undo');assert.equal(presets()[0].status,'stale')
@@ -187,4 +196,23 @@ test('SDK CLI REST and compact MCP preserve exact replay image, no duplicate inl
   assert.deepEqual(list.structuredContent.result,run(prefix+'list').result)
   assert.equal(version(),v)
  }finally{await client.close();await server.stop();sdk.close()}
+})
+
+test('maximum 32 presets with shared eight 256px native images are bounded and read-only',t=>{
+ const e=new Engine(':memory:');t.after(()=>e.store.db.close())
+ const run=(tool,args={})=>{const r=e.call(tool,args);assert.ok(r.ok,r.error?.message);return r}
+ const members=[]
+ // A deliberately expensive maximum-size raster rather than an empty
+ // screenshot. Each of 32 named presets shares all eight native assets.
+ for(let i=0;i<8;i++){
+  const a=run('asset.create',{name:'Large native member '+i,width:256,height:256}).result.asset
+  run('draw.stroke',{assetId:a.id,layerId:a.layers[0].id,kind:'rectangle',filled:true,color:'#58804d',points:[[2,2],[253,253]]})
+  members.push({assetId:a.id,anchor:[128,254]})
+ }
+ for(let i=0;i<32;i++)run(prefix+'save',{name:'Shared '+i,members,settings,expectedVersion:run('workspace.inspect').version})
+ const version=run('workspace.inspect').version,start=performance.now(),all=run(prefix+'list'),elapsed=performance.now()-start
+ assert.equal(all.version,version);assert.equal(all.result.total,32);assert.ok(all.result.presets.every(p=>p.status==='ready'&&p.members.length===8))
+ assert.ok(elapsed<20000,'maximum list work is bounded: '+elapsed)
+ assert.equal(run('workspace.inspect').version,version)
+ console.log('maximum preset list ms',Math.round(elapsed),'members',32*8)
 })
