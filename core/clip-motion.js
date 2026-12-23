@@ -1,10 +1,10 @@
-import { asset, edit, id, label, register } from './registry.js'
+import { asset, edit, id, label, register, z } from './registry.js'
 import { bitmap, blit, bounds, check, png } from './raster.js'
 import { clipOrder, clipSettings } from './clips.js'
 import { skeletonContacts } from './skeleton.js'
 import { findAsset } from './store.js'
 
-const shape = { sourceAssetId: id, tag: label }
+const shape = { sourceAssetId: id, tag: label, sampling: z.enum(['frame-index','normalized-time']).default('frame-index') }
 const sample = { assetId: 'orc', sourceAssetId: 'farmer', tag: 'walk' }
 
 // A deliberately conservative compatibility check: this is pose transfer on
@@ -16,7 +16,7 @@ const rigSignature = a => JSON.stringify([
   a.skeleton.chains.map(chain => [chain.id, chain.upperId, chain.lowerId, chain.endId, chain.bend])
     .sort(([a], [b]) => a.localeCompare(b)),
 ])
-function prepare(p, target, { sourceAssetId, tag }) {
+function prepare(p, target, { sourceAssetId, tag, sampling }) {
   const source = findAsset(p, sourceAssetId)
   check(source.id !== target.id, 'Choose a different source character')
   check(source.skeleton && target.skeleton && rigSignature(source) === rigSignature(target),
@@ -25,17 +25,31 @@ function prepare(p, target, { sourceAssetId, tag }) {
   check(direction(source) === direction(target), 'Motion transfer requires the same clip direction')
   const order = a => clipOrder(a, tag)
   const from = order(source), to = order(target)
-  check(from.length >= 2 && from.length === to.length &&
-    [[source, from], [target, to]].every(([a, indices]) => new Set(indices).size === indices.length &&
-      indices.every(index => a.frames[index]?.tag === tag)),
-  'Choose matching clips with at least two unique frames and equal frame counts')
+  check(new Set(from).size >= 2 && to.length >= 2 && new Set(to).size === to.length &&
+    [[source, from], [target, to]].every(([a, indices]) => indices.every(index => a.frames[index]?.tag === tag)),
+    'Choose matching clips with at least two frames and a unique destination playback order')
+  check(sampling !== 'frame-index' || (from.length === to.length && new Set(from).size === from.length),
+    'Frame-index transfer requires equal frame counts and unique playback frames; select normalized-time to sample source timing')
+  // Use the destination frame's start in normalized playback time, then
+  // sample the donor's active held pose. No invented FK/IK interpolation.
+  const duration = (a, indices) => indices.reduce((sum, i) => sum + a.frames[i].duration, 0)
+  let elapsed = 0, donorPosition = 0, donorEnd = source.frames[from[0]].duration
+  const sourceDuration = duration(source, from), targetDuration = duration(target, to)
+  const sampled = sampling === 'normalized-time' ? to.map(index => {
+    while (donorPosition < from.length - 1 && elapsed * sourceDuration >= donorEnd * targetDuration) {
+      donorPosition++
+      donorEnd += source.frames[from[donorPosition]].duration
+    }
+    elapsed += target.frames[index].duration
+    return from[donorPosition]
+  }) : from
   check(from.some(i => Object.keys(source.frames[i].bonePose ?? {}).length || Object.keys(source.frames[i].ikTargets ?? {}).length),
     'The source clip has no skeletal motion')
   const frames = target.frames.slice()
   to.forEach((index, i) => {
     const frame = { ...frames[index] }
     for (const channel of ['bonePose', 'ikTargets']) {
-      const value = source.frames[from[i]][channel]
+      const value = source.frames[sampled[i]][channel]
       if (value === undefined) delete frame[channel]
       else frame[channel] = structuredClone(value)
     }
@@ -43,7 +57,7 @@ function prepare(p, target, { sourceAssetId, tag }) {
   })
   const contacts = to.flatMap(index => skeletonContacts(target.skeleton, frames[index]))
   const maxContactError = Math.max(0, ...contacts.map(({ error }) => error))
-  return { frames, to, from, maxContactError }
+  return { frames, to, from, sampled, maxContactError }
 }
 
 register('timeline.preview_clip_motion',
@@ -51,7 +65,7 @@ register('timeline.preview_clip_motion',
   { ...asset, ...shape }, sample,
   ({ p, store, row }, o) => {
     const target = findAsset(p, o.assetId)
-    const { frames, to, from, maxContactError } = prepare(p, target, o)
+    const { frames, to, from, sampled, maxContactError } = prepare(p, target, o)
     const clone = { ...target, frames }
     const count = Math.min(5, to.length)
     const shown = Array.from({ length: count }, (_, i) => Math.round(i * (to.length - 1) / (count - 1)))
@@ -66,7 +80,7 @@ register('timeline.preview_clip_motion',
       blit(strip, original, target.width * slot, 0)
       blit(strip, proposed, target.width * slot, target.height)
     })
-    return { sourceIndices: from, destinationIndices: to, shown: shown.map(i => to[i]), edgeFrames, maxContactError,
+    return { sourceIndices: from, sampledSourceIndices: sampled, sampling: o.sampling, destinationIndices: to, shown: shown.map(i => to[i]), edgeFrames, maxContactError,
       reviewedVersion: row.version, mimeType: 'image/png', fileName: 'clip-motion.png', data: png(strip).toString('base64') }
   }, 'read')
 
@@ -75,8 +89,8 @@ edit('timeline.apply_clip_motion',
   shape, { sourceAssetId: 'farmer', tag: 'walk' },
   ({ p }, o, target) => {
     check(o.expectedVersion !== undefined, 'Preview the motion before applying it and include the reviewed project version')
-    const { frames, to, maxContactError } = prepare(p, target, o)
+    const { frames, to, sampled, maxContactError } = prepare(p, target, o)
     check(maxContactError <= .01, 'The source motion contains an unreachable IK contact')
     target.frames = frames
-    return { destinationIndices: to, maxContactError }
+    return { destinationIndices: to, sampledSourceIndices: sampled, sampling:o.sampling, maxContactError }
   })

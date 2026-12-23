@@ -3,7 +3,9 @@ import { bitmap, blit, get, set, check, resize, nearest, region } from './raster
 import { texture, random } from './content.js'
 import { naturalMaterialTile, naturalCoastPixel } from './natural-shore-art.js'
 import { mossyStoneTile, mossyPathPixel } from './mossy-path-art.js'
+import { sandyShorePixel } from './sandy-shore-art.js'
 import { trailMaterialTile } from './trail-material-art.js'
+import { organicTrailTile } from './organic-trail-art.js'
 
 const naturalSurface = (material, size, seed, variant, style) => material === 'stone'
   ? mossyStoneTile(size, seed, variant, style)
@@ -53,12 +55,12 @@ export function maskAt(grid, x, y, extend = false) {
 // Signed distance to the foreground. A missing diagonal cuts an inner arc
 // only when both connecting sides are present. The arc meets the straight
 // edge at the same inset, including where it continues on the next tile.
-export function roundedDistance(mask, edge, size, system, natural = false) {
+export function roundedDistance(mask, edge, size, system, natural = false, sandy = false) {
   // Four-bit masks have no diagonal information. Keep joined edges solid
   // so that a block of full tiles never develops holes at its vertices.
   const simple = system === 'edge16'
   if (simple && edge.some((v, k) => !v && mask & (1 << k))) return size
-  const inset = simple ? (natural ? 4 : 1) : Math.max(1.5, size * 0.22)
+  const inset = simple ? (natural ? 4 : 1) : Math.max(1.5, size * (sandy ? 0.31 : 0.22))
   const radius = size * 0.21
   let distance = size
   for (let k = 0; k < 4; k++) {
@@ -88,9 +90,10 @@ function transitionPixel(distance, foreground, background, water) {
   return distance >= -2 ? [149, 224, 210, 255] : tint(background, 22)
 }
 const straightMasks = [55, 110, 155, 205]
-const pathRevision = revision => [3, 5, 6, 7].includes(revision)
-const variedTrailRevision = revision => revision === 6 || revision === 7
+const pathRevision = revision => [3, 5, 6, 7, 9].includes(revision)
+const variedTrailRevision = revision => revision === 6 || revision === 7 || revision === 9
 function surfaceFor(info, material, seed, variant, style) {
+  if (info.rendererRevision === 9) return organicTrailTile(material, info.tileSize, seed, variant, style)
   return variedTrailRevision(info.rendererRevision)
     ? trailMaterialTile(material, info.tileSize, seed, variant, style)
     : naturalSurface(material, info.tileSize, seed, variant, style)
@@ -112,17 +115,19 @@ export function tiles(config, style, transitionVariant = 0) {
         const edge = [y, s - x - 1, s - y - 1, x],
           thick = Math.max(1, Math.round(s * 0.18))
         if (config.edgeStyle === 'rounded') {
-          let distance = roundedDistance(m, edge, s, system, natural)
+          let distance = roundedDistance(m, edge, s, system, natural, config.rendererRevision === 8)
           // Move the contour a pixel or two inside a tile only. Taper exactly
           // to zero on the joins so it never changes a neighboring tile.
-          if (natural && distance > -5 && distance < 3) {
+          if (natural && distance > (config.rendererRevision === 8 ? -10 : -5) && distance < 3) {
             const taper = Math.min(1, Math.min(...edge) / 4)
             const phase = (seed % 521) * 0.27 + transitionVariant * 2.21
-            distance += taper * (1.4 * Math.sin(x * 0.43 + y * 0.31 + phase)
-              + 0.55 * Math.sin(x * 0.92 - y * 0.74 + (m & 15) * 0.39))
+            distance += config.rendererRevision === 8
+              ? taper * (1.9 * Math.sin(x * .19 + y * .17 + phase) + .65 * Math.sin(x * .46 - y * .37 + phase))
+              : taper * (1.4 * Math.sin(x * 0.43 + y * 0.31 + phase)
+                + 0.55 * Math.sin(x * 0.92 - y * 0.74 + (m & 15) * 0.39))
           }
           const foregroundPixel = get(fg, x, y), backgroundPixel = get(bg, x, y)
-          const naturalEdge = pathRevision(config.rendererRevision) ? mossyPathPixel : naturalCoastPixel
+          const naturalEdge = config.rendererRevision === 8 ? sandyShorePixel : pathRevision(config.rendererRevision) ? mossyPathPixel : naturalCoastPixel
           const pixel = natural ? naturalEdge(distance, foregroundPixel, backgroundPixel, x, y, s, style)
             : transitionPixel(distance, foregroundPixel, backgroundPixel, background === 'water')
           set(image, (i % columns) * s + x, Math.floor(i / columns) * s + y, snap(pixel))
@@ -213,14 +218,14 @@ export function terrainBackgroundTile(info, style) {
 }
 
 export function terrainVariants(info, style) {
-  if (![2, 3, 5, 6, 7].includes(info.rendererRevision)) return null
+  if (![2, 3, 5, 6, 7, 8, 9].includes(info.rendererRevision)) return null
   const { tileSize, seed, foreground, background } = info
   const varied = variedTrailRevision(info.rendererRevision)
   const profile = info.renderProfile ?? style
   const grass = Array.from({ length: varied ? 4 : 5 }, (_, i) => surfaceFor(info, foreground, seed, i + 1, profile))
   const water = Array.from({ length: varied ? 5 : 6 }, (_, i) => surfaceFor(info, background, seed + 1, i, profile))
   const transitions = new Map()
-  if (info.rendererRevision === 5 || varied) {
+  if (info.rendererRevision === 5 || info.rendererRevision === 8 || varied) {
     const { columns, masks } = layout(info.system)
     const alternates = [1, 2].map(variant => tiles(info, profile, variant).image)
     straightMasks.forEach(mask => {

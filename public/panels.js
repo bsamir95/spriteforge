@@ -61,6 +61,7 @@ import { openNineSlice, supportsNineSlice } from './nine-slice-panel.js'
 import { openFrameSfx } from './frame-sfx-panel.js'
 import { openClipCleanup } from './clip-cleanup-panel.js'
 import { openCurvePath } from './curve-path-panel.js'
+import { openTerrainWorld } from './terrain-world-panel.js'
 import { openTilesetCreator } from './tileset-creator-panel.js'
 import { openSceneEditor } from './scene-editor-panel.js'
 import { openVectorSketch } from './vector-sketch.js'
@@ -554,11 +555,12 @@ function clipMotionDialog(a, candidates, tag, apply) {
   dialog('Copy skeletal motion', 'copy',
     info('Transfer only bone and IK keys. The destination keeps its artwork, frame timing and events.') +
     opts('sourceAssetId', 'Motion source', candidates.map(asset => [asset.id, asset.name])) +
+    opts('sampling', 'Motion sampling', [['frame-index', 'Matching frame count'], ['normalized-time', 'Match playback time (held poses)']]) +
     info(t('Destination clip: {tag}', { tag })) +
     '<button data-motion-preview class="outline" type="button">' + esc(t('Preview')) + '</button>' +
-    '<div data-motion-output role="status"></div>', 'Apply motion', async ({ sourceAssetId }) => {
-      if (!reviewed || reviewed.sourceAssetId !== sourceAssetId || asset()?.id !== a.id) return false
-      await apply('timeline.apply_clip_motion', { sourceAssetId, tag, expectedVersion: reviewed.version })
+    '<div data-motion-output role="status"></div>', 'Apply motion', async ({ sourceAssetId, sampling }) => {
+      if (!reviewed || reviewed.sourceAssetId !== sourceAssetId || reviewed.sampling !== sampling || asset()?.id !== a.id) return false
+      await apply('timeline.apply_clip_motion', { sourceAssetId, tag, sampling, expectedVersion: reviewed.version })
     }, true)
   const form = $('dialog form')
   const submit = form.querySelector('.primary'), previewButton = form.querySelector('[data-motion-preview]')
@@ -573,12 +575,13 @@ function clipMotionDialog(a, candidates, tag, apply) {
   }
   reset()
   form.elements.sourceAssetId.onchange = reset
+  form.elements.sampling.onchange = reset
   previewButton.onclick = async () => {
     reset()
-    const serial = generation, sourceAssetId = form.elements.sourceAssetId.value
+    const serial = generation, sourceAssetId = form.elements.sourceAssetId.value, sampling = form.elements.sampling.value
     previewButton.disabled = true
     try {
-      const { result } = await api('timeline.preview_clip_motion', { assetId: a.id, sourceAssetId, tag })
+      const { result } = await api('timeline.preview_clip_motion', { assetId: a.id, sourceAssetId, tag, sampling })
       if (!form.isConnected || generation !== serial) return
       const note = document.createElement('p')
       note.textContent = t('Top: current motion. Bottom: proposed motion.')
@@ -597,7 +600,7 @@ function clipMotionDialog(a, candidates, tag, apply) {
         err.textContent = t('The source motion contains an unreachable IK contact')
         return
       }
-      reviewed = { sourceAssetId, version: result.reviewedVersion }
+      reviewed = { sourceAssetId, sampling, version: result.reviewedVersion }
       submit.disabled = false
     } catch (error) {
       if (form.isConnected && generation === serial) err.textContent = errorText(error)
@@ -609,7 +612,7 @@ function clipMotionDialog(a, candidates, tag, apply) {
 
 const motionSources = (assets, a, tag) => assets.filter(other => other.id !== a.id &&
   other.skeleton && other.width === a.width && other.height === a.height &&
-  !!other.skeleton.mirrorX === !!a.skeleton.mirrorX && clipOrder(other, tag).length === clipOrder(a, tag).length)
+  !!other.skeleton.mirrorX === !!a.skeleton.mirrorX && clipOrder(other, tag).length >= 2 && clipOrder(a, tag).length >= 2)
 
 function referenceImportDialog() {
   const projectId = s.projectId
@@ -1067,6 +1070,7 @@ const actionItems = [
   ['environment', 'map', 'Environment Lab'],
   ['tilesetCreator', 'grid-2x2', 'Tileset Creator'],
   ['curvePath', 'map', 'Curve Path Studio'],
+  ['terrainWorld', 'map', 'Terrain World'],
   ['sceneEditor', 'map', 'Scene Editor'],
   ['loop', 'clapperboard', 'Create animation loop'],
   ['brushSettings', 'brush', 'Brush studio'],
@@ -1370,6 +1374,8 @@ export async function panelAction(key, v, el) {
       )
     case 'curvePath':
       return openCurvePath({dialog,esc,api,change,download,s,selectedAsset:a,preview})
+    case 'terrainWorld':
+      return openTerrainWorld({ dialog, esc, api, change, download, s, selectedAsset: a })
     case 'tilesetCreator':
       return openTilesetCreator({ dialog, esc, api, change, download, s, selectedAsset: a,
         openScene: mapId => panelAction('sceneEditor', mapId) })
@@ -1385,6 +1391,7 @@ export async function panelAction(key, v, el) {
           'Compose a layered environment using nature sprites from this project. Drag library assets onto the resulting scene to place more objects.',
         ) +
           B('tilesetCreator', 'grid-2x2', 'Tileset Creator', 'outline', 'Tileset Creator') +
+          B('terrainWorld', 'map', 'Terrain World', 'outline', 'Terrain World') +
           B('sceneEditor', 'map', 'Scene Editor', 'outline', 'Scene Editor') +
           B('curvePath', 'map', 'Curve Path Studio', 'outline', 'Curve Path Studio') +
           field('name', 'Scene name', 'River valley') +

@@ -71,6 +71,7 @@ const files = {
   '/panels.js': ['public/panels.js', 'text/javascript'],
   '/game-metadata-panel.js': ['public/game-metadata-panel.js', 'text/javascript'],
   '/curve-path-panel.js': ['public/curve-path-panel.js', 'text/javascript'],
+  '/terrain-world-panel.js': ['public/terrain-world-panel.js', 'text/javascript'],
   '/tileset-creator-panel.js': ['public/tileset-creator-panel.js', 'text/javascript'],
   '/scene-editor-panel.js': ['public/scene-editor-panel.js', 'text/javascript'],
   '/scene-player-clips.js': ['public/scene-player-clips.js', 'text/javascript'],

@@ -151,7 +151,7 @@ export interface KitEditResult {
 export type TerrainLayout = 'blob47' | 'edge16'
 export interface TilesetRecipe {
   version: 1
-  rendererRevision: 1 | 2 | 3 | 4 | 5 | 6 | 7
+  rendererRevision: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
   tileSize: 32
   foreground: 'grass' | 'stone' | 'soil'
   background: 'water' | 'grass'
@@ -188,7 +188,7 @@ export type TilesetRequest = { grid?: string[]; variantOverrides?:TileVariantOve
   | { authored: { png: string; assignments?: { mask: number; tileId: number }[]; backgroundTileId?: number; variants?: { mask: number | null; tileId: number }[]; distribution?: AuthoredVariantDistribution; variantWeights?:AuthoredVariantWeights; boundary?: OrganicBoundary } }
   | { baseTiles: ({ foregroundPng: string; backgroundPng: string; foregroundVariantPngs?: string[]; backgroundVariantPngs?: string[] } | { foregroundAssetId: string; backgroundAssetId: string; foregroundVariantAssetIds?: string[]; backgroundVariantAssetIds?: string[] }) & { repairEdges?: boolean; variants?: boolean; distribution?:AuthoredVariantDistribution; variantWeights?:AuthoredVariantWeights; boundary?: OrganicBoundary } }
   | { recipe: TilesetRecipe }
-  | { system?: TerrainLayout; edgeStyle?: 'rounded' | 'classic'; seed?: number; preset?: 'shore' | 'project'; surface?: 'natural' | 'original'; materialPair?: 'grass-water' | 'grass-stone' | 'grass-flagstone' | 'grass-soil' }
+  | { system?: TerrainLayout; edgeStyle?: 'rounded' | 'classic'; seed?: number; preset?: 'shore' | 'project'; surface?: 'natural' | 'original' | 'sandy'; materialPair?: 'grass-water' | 'grass-stone' | 'grass-flagstone' | 'grass-soil' | 'grass-soil-organic' }
 )
 export interface TilesetResult {
   tileset: {

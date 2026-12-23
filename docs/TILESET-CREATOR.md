@@ -180,3 +180,23 @@ In **Tileset Creator → Recolor a linked atlas**, choose a saved authored Blob 
 Click **Apply to linked scenes** to update the source, dependent map composites, and scene previews in one undoable save. Tile IDs, layout, props, collisions, and the spawn remain the same. An open Scene Editor refreshes on the next version check without replacing its unsaved draft. Approved assets and custom-painted map composites are not overwritten. The first version supports authored 32 px Blob 47 only; existing downloads are snapshots, so re-export your Godot/Tiled/Phaser package after editing.
 
 MCP/SDK: call `tileset.preview_recolor_linked` with the atlas asset ID, `from`, `to`, and optional `sourceTile`. Pass its response version as `expectedVersion` and its review token as `review` to `tileset.recolor_linked` with the same inputs.
+
+### Sandy shoreline (opt-in renderer 8)
+Choose Grass and water, Blob 47, Rounded edges and **Sandy shoreline**. For SDK, CLI, REST or MCP, pass `{"surface":"sandy","system":"blob47"}` to the usual tileset preview/save/export. It uses a separate grass lip, sand strip, wet bank, shallow water and deeper shelf with seeded internal contour variation. The preset keeps the six dry and six water variations and two alternatives for each straight shore. Shared borders never vary. Existing natural and original recipes are unchanged. The layout is still a binary tile grid, not freeform waterways or animation; long angular terrain remains bounded by the authored grid. Project palettes may collapse similar depth bands.
+
+### Organic soil surface (experimental alternative)
+
+Choose **Organic soil path** or pass `materialPair: 'grass-soil-organic'`.
+Renderer revision 9 adds five alternative grass surfaces and five soil
+surfaces, each with common seam pixels and distinct clustered interior marks.
+It preserves the legacy worn soil recipe (revision 7) and flagstone recipe
+(revision 6). It is still a two-material, 32px Blob47 set; it does not author
+curved world-space trails or arbitrary multi-material terrain. Large field
+repetition remains possible due to the fixed finite tile vocabulary.
+### Freeform waterway pilot (standalone raster)
+The opt-in `terrain.waterway.preview` / `terrain.waterway.export` tools use the same deterministic core through SDK, CLI, REST and MCP. The recipe accepts `width` and `height` (128–768 pixels), a seed, up to four `rivers` of 2–16 anchors `[x,y,width]` (width 16–180 pixels), and up to three `lakes` of 3–16 anchors `[x,y]`. River branches and lake shapes merge by their signed water fields, then receive world-coordinate organic banks and two water-depth bands. Call without a recipe for the confluence example. Export provides `waterway.png`, `waterway.json` with editable control points, and an opaque black/white `water-mask.png` (white water, black dry). This is currently a standalone raster workflow, not a native TileMapLayer or an engine collision/navigation or animated water authoring system. Browser authoring is not yet supported here.
+
+Optional timber crossing: add `bridges: [{ "from":[238,137], "to":[238,237], "width":24 }]` to the default freeform recipe (or supply your own valid endpoints). Bridges are axis-aligned, 12–32 px wide, and 24–221 px long. Both landings must have six pixels of dry grass across the entire deck; every lane must cross one continuous water run of at least 12 pixels. Overlaps, diagonal endpoints, dry-only spans and islands inside crossings are rejected before drawing. Bridge footprints and short contact shadows over actual water are the only changed artwork; dry banks outside the deck and the original water mask remain exact. The ZIP adds `bridge-mask.png` for the deck footprint and `routing-mask.png` (white blocked water or rails, black clear deck or dry terrain). JSON records each crossing's bounds, clear width and landings. Routing is a pixel mask, not a verified native game-engine collision scene.
+
+#### Optional waterway art revision 2
+Set `recipe.artRevision:2` on the freeform waterway. Its grass, bank and water use deterministic world-space clusters instead of repeated base patches, with a quiet ground value range and restrained short ripples. Geometry and crossing masks are unchanged; revision 1 remains the default. Original art was informed by the [Stardew Valley media screenshot](https://www.stardewvalley.net/media/), [SLYNYRD texture balance and wall/shore design principles](https://www.slynyrd.com/blog/2023/3/26/pixelblog-43-top-down-tiles-part-2), and [Kenmi's cohesive top-down material sets](https://kenmi-art.itch.io/cute-fantasy-rpg); no art was copied. This remains a procedural pilot, not a matched commercial tileset.

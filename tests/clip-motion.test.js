@@ -67,3 +67,52 @@ test('motion preview and reviewed commit move only skeletal channels from Farmer
   assert.equal(raw('timeline.apply_clip_motion',{...args,expectedVersion:changed}).ok,false)
   assert.equal(version(),changed)
 })
+
+test('opt-in time sampling transfers held donor poses to a shorter uneven target clip without changing destination art or timing', t => {
+  const engine = new Engine(':memory:')
+  t.after(() => engine.store.db.close())
+  const run = (tool,args={}) => { const r=engine.call(tool,args); assert.ok(r.ok,tool+': '+r.error?.message); return r.result }
+  const make = archetype => run('generator.create_character',{archetype,motion:'modular-study',facing:'right'}).assetId
+  const sourceAssetId=make('farmer'), assetId=make('orc'), tag='walk'
+  const a=id=>engine.store.load('woodland').p.assets[id]
+  const order=id=>a(id).frames.flatMap((f,i)=>f.tag===tag?[i]:[])
+  const donor=order(sourceAssetId)
+  run('timeline.selection',{assetId,operation:'delete',indices:order(assetId).slice(4)})
+  const dest=order(assetId)
+  assert.equal(dest.length,4)
+  run('timeline.selection',{assetId,operation:'update',indices:dest.slice(0,1),duration:300})
+  run('skeleton.pose',{assetId:sourceAssetId,index:donor[0],boneId:'torso',degrees:13})
+  run('timeline.selection',{assetId:sourceAssetId,operation:'update',indices:donor.slice(0,2),duration:210})
+  const source=a(sourceAssetId), before=a(assetId), head=engine.store.row('woodland').version
+  const args={assetId,sourceAssetId,tag}
+  assert.equal(engine.call('timeline.preview_clip_motion',args).ok,false)
+  const opt={...args,sampling:'normalized-time'}
+  const preview=run('timeline.preview_clip_motion',opt)
+  assert.equal(engine.store.row('woodland').version,head)
+  const duration=(frames,seq)=>seq.reduce((sum,i)=>sum+frames[i].duration,0)
+  let elapsed=0
+  const expected=dest.map(index=>{
+    const sample=elapsed*duration(source.frames,donor)/duration(before.frames,dest)
+    elapsed+=before.frames[index].duration
+    let end=0
+    return donor.find(i=>{end+=source.frames[i].duration;return sample<end})
+  })
+  assert.deepEqual(preview.sampledSourceIndices,expected)
+  assert.deepEqual(preview.destinationIndices,dest)
+  assert.equal(engine.call('timeline.apply_clip_motion',opt).ok,false)
+  run('timeline.apply_clip_motion',{...opt,expectedVersion:head})
+  const after=a(assetId), strip=decode(Buffer.from(preview.data,'base64'))
+  assert.deepEqual(a(sourceAssetId),source)
+  assert.deepEqual(before.clips,after.clips)
+  const withoutPose=({bonePose,ikTargets,...frame})=>frame
+  for(const [slot,index] of dest.entries()){
+    assert.deepEqual(withoutPose(after.frames[index]),withoutPose(before.frames[index]))
+    assert.deepEqual(after.frames[index].bonePose,source.frames[expected[slot]].bonePose)
+    assert.deepEqual(after.frames[index].ikTargets,source.frames[expected[slot]].ikTargets)
+    assert.deepEqual(region(strip,slot*32,0,32,32),engine.store.render(before,index))
+    assert.deepEqual(region(strip,slot*32,32,32,32),engine.store.render(after,index))
+  }
+  assert.notDeepEqual(engine.store.render(before,dest[0]),engine.store.render(after,dest[0]))
+  run('history.undo')
+  assert.deepEqual(a(assetId),before)
+})
