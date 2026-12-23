@@ -1,0 +1,1859 @@
+{
+  "schemaVersion": 1,
+  "scope": "Advisory artist-declared native registration points; not automatic semantic/socket matching",
+  "descriptors": [
+    {
+      "slug": "ground-shadow",
+      "assetId": "7ee31f50-d21",
+      "nativeSize": [
+        128,
+        112
+      ],
+      "role": "shade",
+      "registrationPoint": {
+        "name": "groundFoot",
+        "position": [
+          64,
+          100
+        ]
+      },
+      "pixelScale": 1,
+      "worldScale": 1,
+      "tileSize": 32,
+      "perspective": "3/4 top-down"
+    },
+    {
+      "slug": "wall-plaster",
+      "assetId": "114260f7-d97",
+      "nativeSize": [
+        128,
+        112
+      ],
+      "role": "wall",
+      "registrationPoint": {
+        "name": "frontEave",
+        "position": [
+          58,
+          52
+        ]
+      },
+      "pixelScale": 1,
+      "worldScale": 1,
+      "tileSize": 32,
+      "perspective": "3/4 top-down"
+    },
+    {
+      "slug": "wall-timber",
+      "assetId": "b03c0b3c-c97",
+      "nativeSize": [
+        128,
+        112
+      ],
+      "role": "wall",
+      "registrationPoint": {
+        "name": "frontEave",
+        "position": [
+          58,
+          52
+        ]
+      },
+      "pixelScale": 1,
+      "worldScale": 1,
+      "tileSize": 32,
+      "perspective": "3/4 top-down"
+    },
+    {
+      "slug": "roof-gable",
+      "assetId": "471cf6e7-cac",
+      "nativeSize": [
+        128,
+        112
+      ],
+      "role": "roof",
+      "registrationPoint": {
+        "name": "frontEave",
+        "position": [
+          58,
+          52
+        ]
+      },
+      "pixelScale": 1,
+      "worldScale": 1,
+      "tileSize": 32,
+      "perspective": "3/4 top-down"
+    },
+    {
+      "slug": "roof-hipped",
+      "assetId": "7588180b-491",
+      "nativeSize": [
+        128,
+        112
+      ],
+      "role": "roof",
+      "registrationPoint": {
+        "name": "frontEave",
+        "position": [
+          58,
+          52
+        ]
+      },
+      "pixelScale": 1,
+      "worldScale": 1,
+      "tileSize": 32,
+      "perspective": "3/4 top-down"
+    },
+    {
+      "slug": "roof-barn",
+      "assetId": "af6269f7-04f",
+      "nativeSize": [
+        128,
+        112
+      ],
+      "role": "roof",
+      "registrationPoint": {
+        "name": "frontEave",
+        "position": [
+          58,
+          52
+        ]
+      },
+      "pixelScale": 1,
+      "worldScale": 1,
+      "tileSize": 32,
+      "perspective": "3/4 top-down"
+    },
+    {
+      "slug": "door-cottage",
+      "assetId": "099de0ac-487",
+      "nativeSize": [
+        128,
+        112
+      ],
+      "role": "door",
+      "registrationPoint": {
+        "name": "doorThreshold",
+        "position": [
+          58,
+          94
+        ]
+      },
+      "pixelScale": 1,
+      "worldScale": 1,
+      "tileSize": 32,
+      "perspective": "3/4 top-down"
+    },
+    {
+      "slug": "door-barn",
+      "assetId": "2e4b0da6-f89",
+      "nativeSize": [
+        128,
+        112
+      ],
+      "role": "door",
+      "registrationPoint": {
+        "name": "doorThreshold",
+        "position": [
+          58,
+          94
+        ]
+      },
+      "pixelScale": 1,
+      "worldScale": 1,
+      "tileSize": 32,
+      "perspective": "3/4 top-down"
+    },
+    {
+      "slug": "door-shop",
+      "assetId": "f90f577c-ef4",
+      "nativeSize": [
+        128,
+        112
+      ],
+      "role": "door",
+      "registrationPoint": {
+        "name": "doorThreshold",
+        "position": [
+          66,
+          94
+        ]
+      },
+      "pixelScale": 1,
+      "worldScale": 1,
+      "tileSize": 32,
+      "perspective": "3/4 top-down"
+    },
+    {
+      "slug": "windows-paired",
+      "assetId": "b2768402-da2",
+      "nativeSize": [
+        128,
+        112
+      ],
+      "role": "window",
+      "registrationPoint": {
+        "name": "leftSill",
+        "position": [
+          33,
+          82
+        ]
+      },
+      "pixelScale": 1,
+      "worldScale": 1,
+      "tileSize": 32,
+      "perspective": "3/4 top-down"
+    },
+    {
+      "slug": "windows-shop",
+      "assetId": "b43cd287-c74",
+      "nativeSize": [
+        128,
+        112
+      ],
+      "role": "window",
+      "registrationPoint": {
+        "name": "displaySill",
+        "position": [
+          38,
+          87
+        ]
+      },
+      "pixelScale": 1,
+      "worldScale": 1,
+      "tileSize": 32,
+      "perspective": "3/4 top-down"
+    },
+    {
+      "slug": "awning-shop",
+      "assetId": "5110d618-a44",
+      "nativeSize": [
+        128,
+        112
+      ],
+      "role": "awning",
+      "registrationPoint": {
+        "name": "awningCenter",
+        "position": [
+          36,
+          67
+        ]
+      },
+      "pixelScale": 1,
+      "worldScale": 1,
+      "tileSize": 32,
+      "perspective": "3/4 top-down"
+    },
+    {
+      "slug": "chimney-detail",
+      "assetId": "8cc26bf2-69e",
+      "nativeSize": [
+        128,
+        112
+      ],
+      "role": "detail",
+      "registrationPoint": {
+        "name": "chimneyBase",
+        "position": [
+          95,
+          26
+        ]
+      },
+      "pixelScale": 1,
+      "worldScale": 1,
+      "tileSize": 32,
+      "perspective": "3/4 top-down"
+    },
+    {
+      "slug": "annex-shadow",
+      "assetId": "d035ddbc-26c",
+      "nativeSize": [
+        64,
+        84
+      ],
+      "role": "shade",
+      "registrationPoint": {
+        "name": "groundFoot",
+        "position": [
+          32,
+          78
+        ]
+      },
+      "pixelScale": 1,
+      "worldScale": 1,
+      "tileSize": 32,
+      "perspective": "3/4 top-down"
+    },
+    {
+      "slug": "annex-wall",
+      "assetId": "9ddb55ec-67b",
+      "nativeSize": [
+        64,
+        84
+      ],
+      "role": "wall",
+      "registrationPoint": {
+        "name": "annexEave",
+        "position": [
+          29,
+          36
+        ]
+      },
+      "pixelScale": 1,
+      "worldScale": 1,
+      "tileSize": 32,
+      "perspective": "3/4 top-down"
+    },
+    {
+      "slug": "annex-window",
+      "assetId": "dc034d1f-11b",
+      "nativeSize": [
+        25,
+        34
+      ],
+      "role": "window",
+      "registrationPoint": {
+        "name": "sill",
+        "position": [
+          12,
+          28
+        ]
+      },
+      "pixelScale": 1,
+      "worldScale": 1,
+      "tileSize": 32,
+      "perspective": "3/4 top-down"
+    },
+    {
+      "slug": "annex-roof",
+      "assetId": "086492a3-3b3",
+      "nativeSize": [
+        64,
+        84
+      ],
+      "role": "roof",
+      "registrationPoint": {
+        "name": "annexEave",
+        "position": [
+          29,
+          36
+        ]
+      },
+      "pixelScale": 1,
+      "worldScale": 1,
+      "tileSize": 32,
+      "perspective": "3/4 top-down"
+    },
+    {
+      "slug": "stable-shadow",
+      "assetId": "577547f9-e97",
+      "nativeSize": [
+        160,
+        112
+      ],
+      "role": "shade",
+      "registrationPoint": {
+        "name": "groundFoot",
+        "position": [
+          80,
+          100
+        ]
+      },
+      "pixelScale": 1,
+      "worldScale": 1,
+      "tileSize": 32,
+      "perspective": "3/4 top-down"
+    },
+    {
+      "slug": "stable-frame",
+      "assetId": "117fa929-d71",
+      "nativeSize": [
+        160,
+        112
+      ],
+      "role": "wall",
+      "registrationPoint": {
+        "name": "stableEave",
+        "position": [
+          75,
+          51
+        ]
+      },
+      "pixelScale": 1,
+      "worldScale": 1,
+      "tileSize": 32,
+      "perspective": "3/4 top-down"
+    },
+    {
+      "slug": "stall-open",
+      "assetId": "815d04c3-08f",
+      "nativeSize": [
+        40,
+        44
+      ],
+      "role": "bay",
+      "registrationPoint": {
+        "name": "stallThreshold",
+        "position": [
+          20,
+          42
+        ]
+      },
+      "pixelScale": 1,
+      "worldScale": 1,
+      "tileSize": 32,
+      "perspective": "3/4 top-down"
+    },
+    {
+      "slug": "stall-hay",
+      "assetId": "869880ad-d10",
+      "nativeSize": [
+        40,
+        44
+      ],
+      "role": "bay",
+      "registrationPoint": {
+        "name": "stallThreshold",
+        "position": [
+          20,
+          42
+        ]
+      },
+      "pixelScale": 1,
+      "worldScale": 1,
+      "tileSize": 32,
+      "perspective": "3/4 top-down"
+    },
+    {
+      "slug": "stable-post",
+      "assetId": "a107b7f4-2f4",
+      "nativeSize": [
+        12,
+        50
+      ],
+      "role": "post",
+      "registrationPoint": {
+        "name": "postFoot",
+        "position": [
+          6,
+          46
+        ]
+      },
+      "pixelScale": 1,
+      "worldScale": 1,
+      "tileSize": 32,
+      "perspective": "3/4 top-down"
+    },
+    {
+      "slug": "stable-roof",
+      "assetId": "5bb2ca62-a3b",
+      "nativeSize": [
+        160,
+        112
+      ],
+      "role": "roof",
+      "registrationPoint": {
+        "name": "stableEave",
+        "position": [
+          75,
+          51
+        ]
+      },
+      "pixelScale": 1,
+      "worldScale": 1,
+      "tileSize": 32,
+      "perspective": "3/4 top-down"
+    },
+    {
+      "slug": "mill-shaft",
+      "assetId": "fea0401d-fd5",
+      "nativeSize": [
+        62,
+        72
+      ],
+      "role": "detail",
+      "registrationPoint": {
+        "name": "braceRoot",
+        "position": [
+          2,
+          28
+        ]
+      },
+      "pixelScale": 1,
+      "worldScale": 1,
+      "tileSize": 32,
+      "perspective": "3/4 top-down"
+    },
+    {
+      "slug": "mill-wheel",
+      "assetId": "b29ae406-8de",
+      "nativeSize": [
+        68,
+        72
+      ],
+      "role": "wheel",
+      "registrationPoint": {
+        "name": "wheelHub",
+        "position": [
+          31,
+          35
+        ]
+      },
+      "pixelScale": 1,
+      "worldScale": 1,
+      "tileSize": 32,
+      "perspective": "3/4 top-down"
+    }
+  ],
+  "builds": [
+    {
+      "name": "Hawthorn cottage",
+      "sourceProject": "building-modules.spriteforge",
+      "recipe": {
+        "name": "Hawthorn cottage",
+        "width": 128,
+        "height": 112,
+        "category": "Village buildings",
+        "pivot": [
+          64,
+          100
+        ],
+        "collision": {
+          "x": 20,
+          "y": 66,
+          "width": 92,
+          "height": 28
+        },
+        "parts": [
+          {
+            "sourceAssetId": "7ee31f50-d21",
+            "layerIds": [
+              "f824e909-71d"
+            ],
+            "x": 64,
+            "y": 100,
+            "sourceAnchor": [
+              64,
+              100
+            ]
+          },
+          {
+            "sourceAssetId": "114260f7-d97",
+            "layerIds": [
+              "8155c7e2-96e"
+            ],
+            "x": 58,
+            "y": 52,
+            "sourceAnchor": [
+              58,
+              52
+            ]
+          },
+          {
+            "sourceAssetId": "099de0ac-487",
+            "layerIds": [
+              "1fe84312-b20"
+            ],
+            "x": 58,
+            "y": 94,
+            "sourceAnchor": [
+              58,
+              94
+            ]
+          },
+          {
+            "sourceAssetId": "b2768402-da2",
+            "layerIds": [
+              "d8dfda05-b5b"
+            ],
+            "x": 33,
+            "y": 82,
+            "sourceAnchor": [
+              33,
+              82
+            ]
+          },
+          {
+            "sourceAssetId": "471cf6e7-cac",
+            "layerIds": [
+              "29074f06-1e3"
+            ],
+            "x": 58,
+            "y": 52,
+            "sourceAnchor": [
+              58,
+              52
+            ]
+          },
+          {
+            "sourceAssetId": "8cc26bf2-69e",
+            "layerIds": [
+              "c42ec17a-6c4"
+            ],
+            "x": 95,
+            "y": 26,
+            "sourceAnchor": [
+              95,
+              26
+            ]
+          }
+        ]
+      },
+      "registration": [
+        {
+          "slug": "ground-shadow",
+          "role": "shade",
+          "point": "groundFoot",
+          "sourceAnchor": [
+            64,
+            100
+          ],
+          "target": [
+            64,
+            100
+          ]
+        },
+        {
+          "slug": "wall-plaster",
+          "role": "wall",
+          "point": "frontEave",
+          "sourceAnchor": [
+            58,
+            52
+          ],
+          "target": [
+            58,
+            52
+          ]
+        },
+        {
+          "slug": "door-cottage",
+          "role": "door",
+          "point": "doorThreshold",
+          "sourceAnchor": [
+            58,
+            94
+          ],
+          "target": [
+            58,
+            94
+          ]
+        },
+        {
+          "slug": "windows-paired",
+          "role": "window",
+          "point": "leftSill",
+          "sourceAnchor": [
+            33,
+            82
+          ],
+          "target": [
+            33,
+            82
+          ]
+        },
+        {
+          "slug": "roof-gable",
+          "role": "roof",
+          "point": "frontEave",
+          "sourceAnchor": [
+            58,
+            52
+          ],
+          "target": [
+            58,
+            52
+          ]
+        },
+        {
+          "slug": "chimney-detail",
+          "role": "detail",
+          "point": "chimneyBase",
+          "sourceAnchor": [
+            95,
+            26
+          ],
+          "target": [
+            95,
+            26
+          ]
+        }
+      ],
+      "entry": [
+        58,
+        94
+      ],
+      "footprints": [
+        {
+          "dx": -12,
+          "dy": -20,
+          "width": 64,
+          "height": 28
+        },
+        {
+          "dx": 34,
+          "dy": -20,
+          "width": 28,
+          "height": 28
+        }
+      ],
+      "anchorReplayMatchesNativePNG": true
+    },
+    {
+      "name": "Hawthorn barn",
+      "sourceProject": "building-modules.spriteforge",
+      "recipe": {
+        "name": "Hawthorn barn",
+        "width": 128,
+        "height": 112,
+        "category": "Village buildings",
+        "pivot": [
+          64,
+          100
+        ],
+        "collision": {
+          "x": 20,
+          "y": 66,
+          "width": 92,
+          "height": 28
+        },
+        "parts": [
+          {
+            "sourceAssetId": "7ee31f50-d21",
+            "layerIds": [
+              "f824e909-71d"
+            ],
+            "x": 64,
+            "y": 100,
+            "sourceAnchor": [
+              64,
+              100
+            ]
+          },
+          {
+            "sourceAssetId": "b03c0b3c-c97",
+            "layerIds": [
+              "362a5a79-d25"
+            ],
+            "x": 58,
+            "y": 52,
+            "sourceAnchor": [
+              58,
+              52
+            ]
+          },
+          {
+            "sourceAssetId": "2e4b0da6-f89",
+            "layerIds": [
+              "79a695e0-078"
+            ],
+            "x": 58,
+            "y": 94,
+            "sourceAnchor": [
+              58,
+              94
+            ]
+          },
+          {
+            "sourceAssetId": "af6269f7-04f",
+            "layerIds": [
+              "07558758-c73"
+            ],
+            "x": 58,
+            "y": 52,
+            "sourceAnchor": [
+              58,
+              52
+            ]
+          }
+        ]
+      },
+      "registration": [
+        {
+          "slug": "ground-shadow",
+          "role": "shade",
+          "point": "groundFoot",
+          "sourceAnchor": [
+            64,
+            100
+          ],
+          "target": [
+            64,
+            100
+          ]
+        },
+        {
+          "slug": "wall-timber",
+          "role": "wall",
+          "point": "frontEave",
+          "sourceAnchor": [
+            58,
+            52
+          ],
+          "target": [
+            58,
+            52
+          ]
+        },
+        {
+          "slug": "door-barn",
+          "role": "door",
+          "point": "doorThreshold",
+          "sourceAnchor": [
+            58,
+            94
+          ],
+          "target": [
+            58,
+            94
+          ]
+        },
+        {
+          "slug": "roof-barn",
+          "role": "roof",
+          "point": "frontEave",
+          "sourceAnchor": [
+            58,
+            52
+          ],
+          "target": [
+            58,
+            52
+          ]
+        }
+      ],
+      "entry": [
+        58,
+        94
+      ],
+      "footprints": [
+        {
+          "dx": -12,
+          "dy": -20,
+          "width": 64,
+          "height": 28
+        },
+        {
+          "dx": 34,
+          "dy": -20,
+          "width": 28,
+          "height": 28
+        }
+      ],
+      "anchorReplayMatchesNativePNG": true
+    },
+    {
+      "name": "Hawthorn shop",
+      "sourceProject": "building-modules.spriteforge",
+      "recipe": {
+        "name": "Hawthorn shop",
+        "width": 128,
+        "height": 112,
+        "category": "Village buildings",
+        "pivot": [
+          64,
+          100
+        ],
+        "collision": {
+          "x": 20,
+          "y": 66,
+          "width": 92,
+          "height": 28
+        },
+        "parts": [
+          {
+            "sourceAssetId": "7ee31f50-d21",
+            "layerIds": [
+              "f824e909-71d"
+            ],
+            "x": 64,
+            "y": 100,
+            "sourceAnchor": [
+              64,
+              100
+            ]
+          },
+          {
+            "sourceAssetId": "114260f7-d97",
+            "layerIds": [
+              "8155c7e2-96e"
+            ],
+            "x": 58,
+            "y": 52,
+            "sourceAnchor": [
+              58,
+              52
+            ]
+          },
+          {
+            "sourceAssetId": "f90f577c-ef4",
+            "layerIds": [
+              "f040a76d-bc1"
+            ],
+            "x": 66,
+            "y": 94,
+            "sourceAnchor": [
+              66,
+              94
+            ]
+          },
+          {
+            "sourceAssetId": "b43cd287-c74",
+            "layerIds": [
+              "b0c37d1f-ceb"
+            ],
+            "x": 38,
+            "y": 87,
+            "sourceAnchor": [
+              38,
+              87
+            ]
+          },
+          {
+            "sourceAssetId": "7588180b-491",
+            "layerIds": [
+              "c6b3eafd-f83"
+            ],
+            "x": 58,
+            "y": 52,
+            "sourceAnchor": [
+              58,
+              52
+            ]
+          },
+          {
+            "sourceAssetId": "5110d618-a44",
+            "layerIds": [
+              "482d6d15-6dd"
+            ],
+            "x": 36,
+            "y": 67,
+            "sourceAnchor": [
+              36,
+              67
+            ]
+          }
+        ]
+      },
+      "registration": [
+        {
+          "slug": "ground-shadow",
+          "role": "shade",
+          "point": "groundFoot",
+          "sourceAnchor": [
+            64,
+            100
+          ],
+          "target": [
+            64,
+            100
+          ]
+        },
+        {
+          "slug": "wall-plaster",
+          "role": "wall",
+          "point": "frontEave",
+          "sourceAnchor": [
+            58,
+            52
+          ],
+          "target": [
+            58,
+            52
+          ]
+        },
+        {
+          "slug": "door-shop",
+          "role": "door",
+          "point": "doorThreshold",
+          "sourceAnchor": [
+            66,
+            94
+          ],
+          "target": [
+            66,
+            94
+          ]
+        },
+        {
+          "slug": "windows-shop",
+          "role": "window",
+          "point": "displaySill",
+          "sourceAnchor": [
+            38,
+            87
+          ],
+          "target": [
+            38,
+            87
+          ]
+        },
+        {
+          "slug": "roof-hipped",
+          "role": "roof",
+          "point": "frontEave",
+          "sourceAnchor": [
+            58,
+            52
+          ],
+          "target": [
+            58,
+            52
+          ]
+        },
+        {
+          "slug": "awning-shop",
+          "role": "awning",
+          "point": "awningCenter",
+          "sourceAnchor": [
+            36,
+            67
+          ],
+          "target": [
+            36,
+            67
+          ]
+        }
+      ],
+      "entry": [
+        66,
+        94
+      ],
+      "footprints": [
+        {
+          "dx": -12,
+          "dy": -20,
+          "width": 64,
+          "height": 28
+        },
+        {
+          "dx": 34,
+          "dy": -20,
+          "width": 28,
+          "height": 28
+        }
+      ],
+      "anchorReplayMatchesNativePNG": true
+    },
+    {
+      "name": "Hawthorn farmhouse",
+      "sourceProject": "extended-modules.spriteforge",
+      "recipe": {
+        "name": "Hawthorn farmhouse",
+        "width": 168,
+        "height": 120,
+        "category": "Village buildings",
+        "pivot": [
+          80,
+          104
+        ],
+        "collision": {
+          "x": 20,
+          "y": 68,
+          "width": 136,
+          "height": 28
+        },
+        "parts": [
+          {
+            "sourceAssetId": "d035ddbc-26c",
+            "layerIds": [
+              "bafafabc-1dc"
+            ],
+            "x": 128,
+            "y": 100,
+            "sourceAnchor": [
+              32,
+              78
+            ]
+          },
+          {
+            "sourceAssetId": "7ee31f50-d21",
+            "layerIds": [
+              "f824e909-71d"
+            ],
+            "x": 64,
+            "y": 104,
+            "sourceAnchor": [
+              64,
+              100
+            ]
+          },
+          {
+            "sourceAssetId": "9ddb55ec-67b",
+            "layerIds": [
+              "6923d4cd-61c"
+            ],
+            "x": 125,
+            "y": 58,
+            "sourceAnchor": [
+              29,
+              36
+            ]
+          },
+          {
+            "sourceAssetId": "dc034d1f-11b",
+            "layerIds": [
+              "6ada055f-727"
+            ],
+            "x": 136,
+            "y": 94,
+            "sourceAnchor": [
+              12,
+              28
+            ]
+          },
+          {
+            "sourceAssetId": "086492a3-3b3",
+            "layerIds": [
+              "3691225f-cab"
+            ],
+            "x": 125,
+            "y": 58,
+            "sourceAnchor": [
+              29,
+              36
+            ]
+          },
+          {
+            "sourceAssetId": "114260f7-d97",
+            "layerIds": [
+              "8155c7e2-96e"
+            ],
+            "x": 58,
+            "y": 56,
+            "sourceAnchor": [
+              58,
+              52
+            ]
+          },
+          {
+            "sourceAssetId": "099de0ac-487",
+            "layerIds": [
+              "1fe84312-b20"
+            ],
+            "x": 58,
+            "y": 98,
+            "sourceAnchor": [
+              58,
+              94
+            ]
+          },
+          {
+            "sourceAssetId": "b2768402-da2",
+            "layerIds": [
+              "d8dfda05-b5b"
+            ],
+            "x": 33,
+            "y": 86,
+            "sourceAnchor": [
+              33,
+              82
+            ]
+          },
+          {
+            "sourceAssetId": "471cf6e7-cac",
+            "layerIds": [
+              "29074f06-1e3"
+            ],
+            "x": 58,
+            "y": 56,
+            "sourceAnchor": [
+              58,
+              52
+            ]
+          },
+          {
+            "sourceAssetId": "8cc26bf2-69e",
+            "layerIds": [
+              "c42ec17a-6c4"
+            ],
+            "x": 95,
+            "y": 30,
+            "sourceAnchor": [
+              95,
+              26
+            ]
+          }
+        ]
+      },
+      "registration": [
+        {
+          "slug": "annex-shadow",
+          "role": "shade",
+          "point": "groundFoot",
+          "sourceAnchor": [
+            32,
+            78
+          ],
+          "target": [
+            128,
+            100
+          ]
+        },
+        {
+          "slug": "ground-shadow",
+          "role": "shade",
+          "point": "groundFoot",
+          "sourceAnchor": [
+            64,
+            100
+          ],
+          "target": [
+            64,
+            104
+          ]
+        },
+        {
+          "slug": "annex-wall",
+          "role": "wall",
+          "point": "annexEave",
+          "sourceAnchor": [
+            29,
+            36
+          ],
+          "target": [
+            125,
+            58
+          ]
+        },
+        {
+          "slug": "annex-window",
+          "role": "window",
+          "point": "sill",
+          "sourceAnchor": [
+            12,
+            28
+          ],
+          "target": [
+            136,
+            94
+          ]
+        },
+        {
+          "slug": "annex-roof",
+          "role": "roof",
+          "point": "annexEave",
+          "sourceAnchor": [
+            29,
+            36
+          ],
+          "target": [
+            125,
+            58
+          ]
+        },
+        {
+          "slug": "wall-plaster",
+          "role": "wall",
+          "point": "frontEave",
+          "sourceAnchor": [
+            58,
+            52
+          ],
+          "target": [
+            58,
+            56
+          ]
+        },
+        {
+          "slug": "door-cottage",
+          "role": "door",
+          "point": "doorThreshold",
+          "sourceAnchor": [
+            58,
+            94
+          ],
+          "target": [
+            58,
+            98
+          ]
+        },
+        {
+          "slug": "windows-paired",
+          "role": "window",
+          "point": "leftSill",
+          "sourceAnchor": [
+            33,
+            82
+          ],
+          "target": [
+            33,
+            86
+          ]
+        },
+        {
+          "slug": "roof-gable",
+          "role": "roof",
+          "point": "frontEave",
+          "sourceAnchor": [
+            58,
+            52
+          ],
+          "target": [
+            58,
+            56
+          ]
+        },
+        {
+          "slug": "chimney-detail",
+          "role": "detail",
+          "point": "chimneyBase",
+          "sourceAnchor": [
+            95,
+            26
+          ],
+          "target": [
+            95,
+            30
+          ]
+        }
+      ],
+      "entry": [
+        58,
+        98
+      ],
+      "footprints": [
+        {
+          "dx": -28,
+          "dy": -22,
+          "width": 64,
+          "height": 28
+        },
+        {
+          "dx": 36,
+          "dy": -22,
+          "width": 64,
+          "height": 28
+        },
+        {
+          "dx": 72,
+          "dy": -22,
+          "width": 8,
+          "height": 28
+        }
+      ],
+      "anchorReplayMatchesNativePNG": true
+    },
+    {
+      "name": "Hawthorn stable",
+      "sourceProject": "extended-modules.spriteforge",
+      "recipe": {
+        "name": "Hawthorn stable",
+        "width": 160,
+        "height": 112,
+        "category": "Village buildings",
+        "pivot": [
+          80,
+          100
+        ],
+        "collision": {
+          "x": 14,
+          "y": 48,
+          "width": 130,
+          "height": 30
+        },
+        "parts": [
+          {
+            "sourceAssetId": "577547f9-e97",
+            "layerIds": [
+              "468c1d2f-364"
+            ],
+            "x": 80,
+            "y": 100,
+            "sourceAnchor": [
+              80,
+              100
+            ]
+          },
+          {
+            "sourceAssetId": "117fa929-d71",
+            "layerIds": [
+              "3265ad7d-33d"
+            ],
+            "x": 75,
+            "y": 51,
+            "sourceAnchor": [
+              75,
+              51
+            ]
+          },
+          {
+            "sourceAssetId": "815d04c3-08f",
+            "layerIds": [
+              "aef03456-7e4"
+            ],
+            "x": 34,
+            "y": 93,
+            "sourceAnchor": [
+              20,
+              42
+            ]
+          },
+          {
+            "sourceAssetId": "869880ad-d10",
+            "layerIds": [
+              "3c70572b-908"
+            ],
+            "x": 74,
+            "y": 93,
+            "sourceAnchor": [
+              20,
+              42
+            ]
+          },
+          {
+            "sourceAssetId": "815d04c3-08f",
+            "layerIds": [
+              "aef03456-7e4"
+            ],
+            "x": 114,
+            "y": 93,
+            "sourceAnchor": [
+              20,
+              42
+            ]
+          },
+          {
+            "sourceAssetId": "a107b7f4-2f4",
+            "layerIds": [
+              "7d57d7d8-4f0"
+            ],
+            "x": 19,
+            "y": 94,
+            "sourceAnchor": [
+              6,
+              46
+            ]
+          },
+          {
+            "sourceAssetId": "a107b7f4-2f4",
+            "layerIds": [
+              "7d57d7d8-4f0"
+            ],
+            "x": 58,
+            "y": 94,
+            "sourceAnchor": [
+              6,
+              46
+            ]
+          },
+          {
+            "sourceAssetId": "a107b7f4-2f4",
+            "layerIds": [
+              "7d57d7d8-4f0"
+            ],
+            "x": 98,
+            "y": 94,
+            "sourceAnchor": [
+              6,
+              46
+            ]
+          },
+          {
+            "sourceAssetId": "a107b7f4-2f4",
+            "layerIds": [
+              "7d57d7d8-4f0"
+            ],
+            "x": 132,
+            "y": 94,
+            "sourceAnchor": [
+              6,
+              46
+            ]
+          },
+          {
+            "sourceAssetId": "5bb2ca62-a3b",
+            "layerIds": [
+              "14e11f85-a1e"
+            ],
+            "x": 75,
+            "y": 51,
+            "sourceAnchor": [
+              75,
+              51
+            ]
+          }
+        ]
+      },
+      "registration": [
+        {
+          "slug": "stable-shadow",
+          "role": "shade",
+          "point": "groundFoot",
+          "sourceAnchor": [
+            80,
+            100
+          ],
+          "target": [
+            80,
+            100
+          ]
+        },
+        {
+          "slug": "stable-frame",
+          "role": "wall",
+          "point": "stableEave",
+          "sourceAnchor": [
+            75,
+            51
+          ],
+          "target": [
+            75,
+            51
+          ]
+        },
+        {
+          "slug": "stall-open",
+          "role": "bay",
+          "point": "stallThreshold",
+          "sourceAnchor": [
+            20,
+            42
+          ],
+          "target": [
+            34,
+            93
+          ]
+        },
+        {
+          "slug": "stall-hay",
+          "role": "bay",
+          "point": "stallThreshold",
+          "sourceAnchor": [
+            20,
+            42
+          ],
+          "target": [
+            74,
+            93
+          ]
+        },
+        {
+          "slug": "stall-open",
+          "role": "bay",
+          "point": "stallThreshold",
+          "sourceAnchor": [
+            20,
+            42
+          ],
+          "target": [
+            114,
+            93
+          ]
+        },
+        {
+          "slug": "stable-post",
+          "role": "post",
+          "point": "postFoot",
+          "sourceAnchor": [
+            6,
+            46
+          ],
+          "target": [
+            19,
+            94
+          ]
+        },
+        {
+          "slug": "stable-post",
+          "role": "post",
+          "point": "postFoot",
+          "sourceAnchor": [
+            6,
+            46
+          ],
+          "target": [
+            58,
+            94
+          ]
+        },
+        {
+          "slug": "stable-post",
+          "role": "post",
+          "point": "postFoot",
+          "sourceAnchor": [
+            6,
+            46
+          ],
+          "target": [
+            98,
+            94
+          ]
+        },
+        {
+          "slug": "stable-post",
+          "role": "post",
+          "point": "postFoot",
+          "sourceAnchor": [
+            6,
+            46
+          ],
+          "target": [
+            132,
+            94
+          ]
+        },
+        {
+          "slug": "stable-roof",
+          "role": "roof",
+          "point": "stableEave",
+          "sourceAnchor": [
+            75,
+            51
+          ],
+          "target": [
+            75,
+            51
+          ]
+        }
+      ],
+      "entry": [
+        75,
+        94
+      ],
+      "footprints": [
+        {
+          "dx": -34,
+          "dy": -37,
+          "width": 64,
+          "height": 30
+        },
+        {
+          "dx": 30,
+          "dy": -37,
+          "width": 64,
+          "height": 30
+        },
+        {
+          "dx": 63,
+          "dy": -37,
+          "width": 2,
+          "height": 30
+        }
+      ],
+      "anchorReplayMatchesNativePNG": true
+    },
+    {
+      "name": "Hawthorn watermill",
+      "sourceProject": "extended-modules.spriteforge",
+      "recipe": {
+        "name": "Hawthorn watermill",
+        "width": 168,
+        "height": 112,
+        "category": "Village buildings",
+        "pivot": [
+          80,
+          100
+        ],
+        "collision": {
+          "x": 20,
+          "y": 66,
+          "width": 136,
+          "height": 28
+        },
+        "parts": [
+          {
+            "sourceAssetId": "7ee31f50-d21",
+            "layerIds": [
+              "f824e909-71d"
+            ],
+            "x": 64,
+            "y": 100,
+            "sourceAnchor": [
+              64,
+              100
+            ]
+          },
+          {
+            "sourceAssetId": "114260f7-d97",
+            "layerIds": [
+              "8155c7e2-96e"
+            ],
+            "x": 58,
+            "y": 52,
+            "sourceAnchor": [
+              58,
+              52
+            ]
+          },
+          {
+            "sourceAssetId": "099de0ac-487",
+            "layerIds": [
+              "1fe84312-b20"
+            ],
+            "x": 58,
+            "y": 94,
+            "sourceAnchor": [
+              58,
+              94
+            ]
+          },
+          {
+            "sourceAssetId": "b2768402-da2",
+            "layerIds": [
+              "d8dfda05-b5b"
+            ],
+            "x": 33,
+            "y": 82,
+            "sourceAnchor": [
+              33,
+              82
+            ]
+          },
+          {
+            "sourceAssetId": "7588180b-491",
+            "layerIds": [
+              "c6b3eafd-f83"
+            ],
+            "x": 58,
+            "y": 52,
+            "sourceAnchor": [
+              58,
+              52
+            ]
+          },
+          {
+            "sourceAssetId": "fea0401d-fd5",
+            "layerIds": [
+              "b77295ee-e94"
+            ],
+            "x": 99,
+            "y": 60,
+            "sourceAnchor": [
+              2,
+              28
+            ]
+          },
+          {
+            "sourceAssetId": "b29ae406-8de",
+            "layerIds": [
+              "3ef0332b-dc7"
+            ],
+            "x": 134,
+            "y": 67,
+            "sourceAnchor": [
+              31,
+              35
+            ]
+          }
+        ]
+      },
+      "registration": [
+        {
+          "slug": "ground-shadow",
+          "role": "shade",
+          "point": "groundFoot",
+          "sourceAnchor": [
+            64,
+            100
+          ],
+          "target": [
+            64,
+            100
+          ]
+        },
+        {
+          "slug": "wall-plaster",
+          "role": "wall",
+          "point": "frontEave",
+          "sourceAnchor": [
+            58,
+            52
+          ],
+          "target": [
+            58,
+            52
+          ]
+        },
+        {
+          "slug": "door-cottage",
+          "role": "door",
+          "point": "doorThreshold",
+          "sourceAnchor": [
+            58,
+            94
+          ],
+          "target": [
+            58,
+            94
+          ]
+        },
+        {
+          "slug": "windows-paired",
+          "role": "window",
+          "point": "leftSill",
+          "sourceAnchor": [
+            33,
+            82
+          ],
+          "target": [
+            33,
+            82
+          ]
+        },
+        {
+          "slug": "roof-hipped",
+          "role": "roof",
+          "point": "frontEave",
+          "sourceAnchor": [
+            58,
+            52
+          ],
+          "target": [
+            58,
+            52
+          ]
+        },
+        {
+          "slug": "mill-shaft",
+          "role": "detail",
+          "point": "braceRoot",
+          "sourceAnchor": [
+            2,
+            28
+          ],
+          "target": [
+            99,
+            60
+          ]
+        },
+        {
+          "slug": "mill-wheel",
+          "role": "wheel",
+          "point": "wheelHub",
+          "sourceAnchor": [
+            31,
+            35
+          ],
+          "target": [
+            134,
+            67
+          ]
+        }
+      ],
+      "entry": [
+        58,
+        94
+      ],
+      "footprints": [
+        {
+          "dx": -28,
+          "dy": -20,
+          "width": 64,
+          "height": 28
+        },
+        {
+          "dx": 36,
+          "dy": -20,
+          "width": 64,
+          "height": 28
+        },
+        {
+          "dx": 72,
+          "dy": -20,
+          "width": 8,
+          "height": 28
+        }
+      ],
+      "anchorReplayMatchesNativePNG": true
+    }
+  ]
+}
