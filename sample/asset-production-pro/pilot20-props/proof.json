@@ -1,0 +1,67 @@
+{
+  "results": {
+    "cart": {
+      "assetId": "0eb1711f-2d0",
+      "sourceId": "8a88fec0-254",
+      "width": 76,
+      "height": 60,
+      "anchor": [
+        0.47368421052631576,
+        0.8333333333333334
+      ],
+      "pivot": [
+        0.47368421052631576,
+        0.8333333333333334
+      ],
+      "collision": {
+        "x": 9,
+        "y": 33,
+        "width": 56,
+        "height": 14
+      },
+      "metrics": {
+        "exterior": 199,
+        "interior": 374,
+        "materials": 2118
+      },
+      "changedPixels": 2691,
+      "strokes": 771,
+      "sourceLayersExact": true,
+      "alphaExact": true,
+      "archiveExact": true
+    },
+    "crates": {
+      "assetId": "be1991be-2cd",
+      "sourceId": "38211a6b-dda",
+      "width": 36,
+      "height": 32,
+      "anchor": [
+        0.5,
+        0.84375
+      ],
+      "pivot": [
+        0.5,
+        0.84375
+      ],
+      "collision": {
+        "x": 5,
+        "y": 19,
+        "width": 27,
+        "height": 10
+      },
+      "metrics": {
+        "exterior": 55,
+        "interior": 96,
+        "materials": 506
+      },
+      "changedPixels": 657,
+      "strokes": 260,
+      "sourceLayersExact": true,
+      "alphaExact": true,
+      "archiveExact": true
+    }
+  },
+  "sourceFileUnchanged": true,
+  "originalSceneExact": true,
+  "notes": "Editable separate art-direction raster layer, not global nearest palette; original contour recipe remains independently editable (overlay must be reconsidered after geometry changes)."
+}
