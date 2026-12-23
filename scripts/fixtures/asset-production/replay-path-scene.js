@@ -30,6 +30,15 @@ try{
  recipe.paths.push([{x:260,y:205,width:23},{x:289,y:174,width:21},{x:310,y:151,width:19},{x:321,y:129,width:16}])
  const grid=Array.from({length:14},()=> '0'.repeat(20))
  const native=(await go('tileset.save',{baseTiles:{...baseTiles,variants:true},grid,name:'Alder glade · native grass'})).assetId
+ const autoMap=(await go('tileset.preview',{assetId:native})).map
+ const autoTile=autoMap.cells[0]
+ const alternatives=(await go('tileset.preview',{assetId:native})).tileset.tiles.filter(t=>t.mask===null&&t.id!==autoTile)
+ assert.ok(alternatives.length)
+ const manualTile=alternatives[0].id
+ await go('tilemap.set_variant',{assetId:native,x:0,y:0,tileId:manualTile})
+ const manualMap=(await go('tileset.preview',{assetId:native})).map
+ assert.equal(manualMap.cells[0],manualTile)
+ assert.deepEqual(manualMap.variantOverrides,[{x:0,y:0,tileId:manualTile}])
  const pathId=(await go('terrain.path.save',{recipe,baseTiles,name:'Alder glade · continuous trail'})).assetId
  const pathAsset=(await go('workspace.inspect')).assets.find(a=>a.id===pathId)
  const layer=pathAsset.layers?.find(l=>l.name==='Continuous path')??(await go('asset.inspect',{assetId:pathId})).asset.layers.find(l=>l.name==='Continuous path')
@@ -79,6 +88,7 @@ try{
  const portable=await go('project.export_file');await writeFile(join(out,'alder-glade.spriteforge'),bytes(portable.data))
  const re=(await app.call('project.import_file',{data:portable.data})).result.id
  assert.equal((await app.call('scene.stage.preview',{projectId:re,assetId:sceneId})).result.data,pre.result.data)
- const report={sceneId,mapId:native,pathId,pathOverlay,changed,overlap,props:props.length,collisionRectangles:props.length,sourcePreserved:true,portableExact:true,renderHash:sha(bytes(pre.result.data))}
+ assert.equal((await app.call('tileset.preview',{projectId:re,assetId:native})).result.map.cells[0],manualTile)
+ const report={sceneId,mapId:native,pathId,pathOverlay,manualTile,changed,overlap,props:props.length,collisionRectangles:props.length,sourcePreserved:true,portableExact:true,renderHash:sha(bytes(pre.result.data))}
  await writeFile(join(out,'scene-proof.json'),JSON.stringify(report,null,2)+'\n');console.log(report)
 }finally{app.close()}
