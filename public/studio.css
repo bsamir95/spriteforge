@@ -1695,3 +1695,6 @@ body.focus #first-use { display: none; }
   .curve-point-row strong { grid-column: 1 / -1; }
   .curve-point-row button { grid-column: 1 / -1; text-align: left; }
 }
+
+#stage-path-overlay { margin: 8px 0; }
+#stage-path-mini:not([hidden]) { display: block; width: min(320px,100%); height: auto; image-rendering: pixelated; margin: 6px 0 10px; }

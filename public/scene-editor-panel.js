@@ -24,6 +24,14 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     '<div class="split"><label class="control">' + label('Scene map') + '<select name="stageMap" aria-label="' + label('Scene map') +
     '">' + choices(maps) + '</select></label><label class="control">' + label('Scene name') +
     '<input name="stageName" required maxlength="96" value="New scene"></label></div>' +
+    '<details id="stage-path-overlay"><summary>' + label('Continuous path overlay') + '</summary>' +
+    '<p class="muted">' + label('Use a saved path raster at the exact map size. It is placed above terrain and below props and players. It does not change the tilemap or collision.') + '</p>' +
+    '<div class="split"><label class="control">' + label('Saved path raster') +
+    '<select name="stagePathAsset" aria-label="' + label('Saved path raster') + '"></select></label>' +
+    '<label class="control">' + label('Path raster layer') +
+    '<select name="stagePathLayer" aria-label="' + label('Path raster layer') + '"></select></label></div>' +
+    '<p id="stage-path-info" class="muted" role="status"></p>' +
+    '<img id="stage-path-mini" hidden alt="' + label('Scene preview') + '"></details>' +
     '<div class="split"><label class="control">' + label('Scene tool') + '<select name="stageMode" aria-label="' + label('Scene tool') + '">' +
     [['spawn','Set player spawn'],['place','Place prop'],['move','Move selected prop'],['remove','Remove prop'],['blocked','Toggle blocked cell'],['brush','Prop brush stroke']]
       .map(([k, v]) => '<option value="' + k + '">' + label(v) + '</option>').join('') + '</select></label>' +
@@ -228,10 +236,56 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
   const tile = 32
   const coord = (x, y) => x + ',' + y
   const cellOf = p => [Math.floor(p.x / tile), Math.max(0, Math.ceil(p.y / tile) - 1)]
+  // Continuous overlays use the actual saved layer, not the recipe preview.
+  // Only a native one-to-one map-sized source is eligible. Stale/missing
+  // selected IDs are retained for explicit correction, never silently replaced.
+  function pathSources(){
+    const map=maps.find(a=>a.id===scene?.mapId)
+    return map?(s.p?.assets??project.assets).filter(a=>a.terrainPath&&a.width===map.grid[0].length*tile&&a.height===map.grid.length*tile&&a.frames?.length===1&&pathLayers(a).length):[]
+  }
+  const pathLayers=asset=>asset?.layers?.filter(l=>!l.vector&&!l.attachment&&l.blend==='normal'&&l.name!=='Ground field')??[]
+  function setChoices(select,items,value){
+    const key=JSON.stringify([items,value])
+    if(select.dataset.choices===key)return
+    select.replaceChildren(...items.map(({id,name})=>new Option(name,id,false,id===value)))
+    select.value=value
+    select.dataset.choices=key
+  }
+  function syncPathOverlay(){
+    const sources=pathSources(),overlay=scene?.pathOverlay,asset=sources.find(a=>a.id===overlay?.assetId)
+    const layers=pathLayers(asset),layer=layers.find(l=>l.id===overlay?.layerId)
+    const all=[{id:'',name:t('No path overlay')},...sources]
+    if(overlay&&!asset)all.push({id:overlay.assetId,name:t('Unavailable path source')})
+    setChoices(f.stagePathAsset,all,overlay?.assetId??'')
+    const layerOptions=layers.map(l=>({id:l.id,name:l.name+(l.visible===false||l.opacity===0?' · '+t('Hidden raster layer'):'')}))
+    if(overlay&&!layer)layerOptions.push({id:overlay.layerId,name:t('Unavailable path layer')})
+    setChoices(f.stagePathLayer,layerOptions,overlay?.layerId??'')
+    f.stagePathAsset.disabled=busy||!scene||(!sources.length&&!overlay)
+    f.stagePathLayer.disabled=busy||!asset||!layers.length
+    const map=maps.find(a=>a.id===scene?.mapId)
+    const size=map?map.grid[0].length*tile+' × '+map.grid.length*tile+' px':''
+    $('#stage-path-info').textContent=overlay
+      ? (!asset||!layer?t('Path source or layer is no longer available. Remove or replace it before saving.')
+        : layer.visible===false||layer.opacity===0?t('Selected path layer is hidden in its source asset. No path pixels will appear.')
+        : t('Native size: {size}. The selected layer follows source edits.',{size}))
+      : sources.length?t('Choose one path layer or leave the overlay empty.'):t('Save a continuous path at the exact scene size: {size}.',{size})
+  }
+  function changePathAsset(id){
+    if(!id)delete scene.pathOverlay
+    else {
+      const asset=pathSources().find(a=>a.id===id)
+      const layers=pathLayers(asset)
+      const layer=layers.find(l=>l.name==='Continuous path')??layers.findLast(l=>l.name!=='Ground field')
+      if(!layer){syncPathOverlay();return error(Error(t('Choose a saved path asset with a path raster layer.')))}
+      scene.pathOverlay={assetId:id,layerId:layer.id}
+    }
+    schedule()
+  }
   function controls() {
     for (const el of form.querySelectorAll('input,select,[data-stage],[data-stage-cell]')) el.disabled = busy
     f.stageMap.disabled = busy || !maps.length
     f.stageActor.disabled = busy || !scene
+    syncPathOverlay()
     const library = s.p?.assets ?? project.assets
     const byId = id => library.find(a => a.id === id)
     const actor = byId(f.stageActor.value)
@@ -407,10 +461,13 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     img.alt = t('Scene preview')
     board.querySelector('img')?.remove()
     board.prepend(img)
+    const mini=$('#stage-path-mini');mini.hidden=!scene?.pathOverlay
+    if(scene?.pathOverlay)mini.src=img.src
   }
   function schedule(focusStyle = false) {
     clearTimeout(timer)
     accepted = undefined
+    $('#stage-path-mini').hidden=true
     const ticket = ++revision
     $('#stage-style-comparison').hidden = true
     syncVariants()
@@ -495,6 +552,11 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     if(event.target===f.stageMode){controls()}
     if(event.target===f.brushLibraryAsset||event.target===f.brushPreset)controls()
     if (event.target === f.stageMap) chooseMap(f.stageMap.value)
+    if(event.target===f.stagePathAsset&&scene)changePathAsset(f.stagePathAsset.value)
+    if(event.target===f.stagePathLayer&&scene?.pathOverlay){
+      const asset=pathSources().find(a=>a.id===scene.pathOverlay.assetId)
+      if(pathLayers(asset).some(l=>l.id===f.stagePathLayer.value)){scene.pathOverlay.layerId=f.stagePathLayer.value;schedule()}
+    }
     if (event.target === f.placedProp) { syncFootprint(); paint(); controls() }
     if (event.target === f.sceneStyle && scene) applySceneStyle(f.sceneStyle.value, false)
     if (event.target === f.propStyle && scene && linked(scene.props[f.placedProp.value])) {
@@ -708,6 +770,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
         const { result } = await api('scene.stage.preview', { assetId: savedScene.id, expectedVersion: s.version })
         if (!current()) return
         scene = result.scene
+        if(scene.pathOverlay)$('#stage-path-overlay').open=true
         brushPoints=[]
         editingId = savedScene.id
         f.stageName.value = savedScene.name
@@ -793,7 +856,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     if (!current()) return clearInterval(freshness)
     if (polling || busy || !scene || document.hidden || !load || mustReopen) return
     const source = s.p.assets.find(a=>a.id===scene.mapId)
-    if (!s.p.assets.some(a=>a.id===source?.atlasId && a.tileset?.rendererRevision===4)) return
+    if (!scene.pathOverlay && !s.p.assets.some(a=>a.id===source?.atlasId && a.tileset?.rendererRevision===4)) return
     polling = true
     try {
       const versionBefore = s.version
