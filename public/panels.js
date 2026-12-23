@@ -1,4 +1,4 @@
-import { openNativePath } from './native-path-panel.js'
+import { openNativePath,supportsNativePath } from './native-path-panel.js'
 import { openBuildingConstructor } from './building-constructor-panel.js'
 import { openModularSpan, supportsModularSpan } from './modular-span-panel.js'
 import {
@@ -1672,7 +1672,7 @@ export async function panelAction(key, v, el) {
         (f) => apply('palette.adjust', { ...f, contrast: f.contrast / 100, saturation: f.saturation / 100 }),
       )
     case 'nativePath': {
-      if(!a||!l)return
+      if(!supportsNativePath(a,l))return toast('Native path requires an aligned visible static normal-blend raster layer without transforms, masks or overrides (max 256px)')
       const projectId=s.projectId
       return openNativePath({asset:a,layer:l,api,change,getVersion:()=>s.version,sameProject:()=>s.projectId===projectId,foreground:s.fg,t})
     }

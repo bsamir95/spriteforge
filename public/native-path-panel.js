@@ -2,6 +2,9 @@ import {t as translate} from './i18n.js'
 
 // Actual paths are rasterized exclusively by draw.native_path_preview/apply.
 // The SVG overlay is only a coordinate guide for clicking/editing vertices.
+export function supportsNativePath(a,l){
+ return Boolean(a&&l&&a.width<=256&&a.height<=256&&a.frames?.length===1&&!a.approved&&!a.skeleton&&!a.rigs?.length&&!a.directionSet&&!a.styleFamily&&!a.tileset&&!a.grid&&!a.sceneStage&&!l.vector&&!l.hasMask&&!l.attachment&&!l.locked&&l.visible&&l.opacity===1&&l.blend==='normal'&&!Object.keys(a.frames[0].overrides?.[l.id]??{}).length&&!l.x&&!l.y)
+}
 export function openNativePath({asset,layer,api,change,getVersion,sameProject,foreground,t=translate}){
  const el=(tag,label)=>{const n=document.createElement(tag);if(label!==undefined)n.textContent=t(label);return n}
  const button=(label,fn)=>{const n=el('button',label);n.type='button';n.onclick=fn;return n}
@@ -80,6 +83,8 @@ export function openNativePath({asset,layer,api,change,getVersion,sameProject,fo
    if(![...vertices.querySelectorAll('input')].every(n=>n.reportValidity()))return null
    if(!fillEnabled.checked&&!strokeEnabled.checked)throw Error(t('Choose fill or stroke.'))
    if(strokeEnabled.checked&&![startWidth,endWidth].every(n=>n.reportValidity()))return null
+   if(contours.reduce((n,c)=>n+Math.max(0,c.points.length-1),0)>128)throw Error(t('Native path has more than 128 source segments'))
+   if(strokeEnabled.checked&&contours.some(c=>c.closed)&&startWidth.valueAsNumber!==endWidth.valueAsNumber)throw Error(t('Closed contours require equal stroke widths.'))
    const input=contours.map(c=>{
       if(c.points.length<(c.closed?3:2))throw Error(t('Closed contours need at least 3 vertices; open paths need at least 2.'))
       if(!c.closed&&!strokeEnabled.checked)throw Error(t('Open paths need a stroke.'))

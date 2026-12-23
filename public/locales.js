@@ -1,5 +1,15 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Native path has more than 128 source segments": ["Piksel-dəqiq cığır 128-dən çox ilkin seqmentə malikdir.", "Нативный путь содержит более 128 исходных сегментов."],
+  "Closed contours require equal stroke widths.": ["Qapalı konturda xəttin başlanğıc və son enləri eyni olmalıdır.", "Замкнутые контуры требуют равной начальной и конечной ширины."],
+  "Native path requires an aligned visible static normal-blend raster layer without transforms, masks or overrides (max 256px)": ["Piksel-dəqiq cığır üçün görünən, statik, normal tipli rastr qatı lazımdır: transformasiya, maska və kadr fərqi olmamalıdır (ən çox 256 px).", "Нативный путь требует видимый выровненный статический растровый слой без трансформаций, масок или переопределений, обычный режим смешивания (до 256 пк)."],
+  "Native stroke extends outside canvas": ["Piksel-dəqiq xətt kətanın sərhədindən çıxır.", "Нативный мазок выходит за пределы холста."],
+  "Native path changed; preview again": ["Cığır dəyişib; yenidən önizləyin.", "Путь изменился; обновите предпросмотр."],
+  "Native path refuses partial-alpha selection pixels": ["Piksel-dəqiq cığır yarı-şəffaf seçim piksellərini qəbul etmir.", "Нативный путь не поддерживает частично прозрачные пиксели выделения."],
+  "Native path intersects a saved protected region": ["Cığır qorunan sahə ilə kəsişir.", "Путь пересекает сохранённую защищённую область."],
+  "No selected pixels would change": ["Seçilmiş piksellər dəyişməyəcək.", "Выбранные пиксели не изменятся."],
+  "Shade mode always works at full opacity.": ["Ton rejimi həmişə 100% qeyri-şəffaf işləyir.", "Тоновый режим всегда использует полную непрозрачность."],
+
   "Native polygon and path": ["Piksel-dəqiq çoxbucaqlı və cığır", "Нативный многоугольник и путь"],
   "Native path preview": ["Piksel-dəqiq cığır önizləməsi", "Нативный предпросмотр пути"],
   "Project changed; reopen native path.": ["Layihə dəyişib; piksel-dəqiq cığırı yenidən açın.", "Проект изменился; снова откройте нативный путь."],

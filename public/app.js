@@ -294,6 +294,7 @@ function options() {
   <div class="control"><span>${esc(t('Opacity'))}</span><input type="range" min="1" max="100" id="opacity" aria-label="${esc(t('Brush opacity'))}" value="${s.opacity}"><span id="pct">${s.opacity}%</span></div>
   ${s.tool === 'select' ? B('selectionOptions', 'scan', 'Selection controls', 'active') : B('brushSettings', 'brush', 'Brush settings', s.brush.name || s.radial > 1 ? 'active' : '')}
   ${['pencil','fill','line','rectangle','ellipse','gradient'].includes(s.tool)&&!s.paintTiles?B('inkMenu','droplet',inkLabels[s.inkMode],s.inkMode==='normal'?'':'active',inkLabels[s.inkMode]):''}
+  ${s.inkMode==='shade-ramp'&&['pencil','fill','line','rectangle','ellipse'].includes(s.tool)&&!s.paintTiles?B('shadeStep','arrow-up-down',s.shadeStep===1?'Lighten':'Darken','active',s.shadeStep===1?'Lighten':'Darken'):''}
   ${asset().grid ? B('paintTiles', 'map', 'Paint terrain · right click for background', s.paintTiles ? 'active' : '') : asset().tileset ? B('makeMap', 'map', 'Build tilemap', 'soft', 'Tilemap') : ''}
   ${shape ? B('filled', 'paint-bucket', 'Fill shape', s.filled ? 'active' : '') : ''}${grow}
   <div class="group">${s.tool === 'pencil' ? B('pixelPerfect', 'crosshair', 'Pixel Perfect', s.pixelPerfect ? 'active' : '') : ''}${B('mirror', 'flip-horizontal-2', 'Mirror drawing', s.mirror !== 'none' ? 'active' : '')}${axes || ''}${B('grid', 'grid-3x3', 'Pixel grid', s.grid ? 'active' : '')}${B('snap', 'magnet', 'Snap to tile grid', s.snap ? 'active' : '')}${line}${B('focus', 'maximize', 'Focus mode (F)')}</div>`
@@ -307,6 +308,9 @@ function options() {
       .join('') +
     B('nativePath','pentagon','Native polygon and path')+
     `<div class="sep"></div><button class="swatch" data-do="color" title="Foreground · X to swap" aria-label="${esc(t('Foreground color'))}" style="--fg:${s.fg};--bg:${s.bg}"></button>`
+  if(s.inkMode==='shade-ramp'&&['pencil','fill','line','rectangle','ellipse'].includes(s.tool)&&!s.paintTiles){
+    const opacity=$('#opacity');opacity.disabled=true;opacity.value=100;opacity.title=t('Shade mode always works at full opacity.');$('#pct').textContent='100%'
+  }
   $('#size').onchange = (e) => {
     s.size = Math.max(1, Math.min(64, Math.round(+e.target.value || 1)))
     options()
@@ -876,6 +880,11 @@ export async function action(cmd, el, event) {
         ['inkMode:alpha-lock','lock','Alpha-lock ink'],
         ['shadeRampSettings','palette','Shade-ramp ink'],
       ])
+    case 'shadeStep':
+      s.shadeStep=-s.shadeStep
+      options()
+      icons()
+      break
     case 'inkMode':
       s.inkMode=v==='alpha-lock'?'alpha-lock':'normal'
       options()
@@ -1270,7 +1279,7 @@ function ghost() {
     [u, v] = points.at(-1)
   ctx.clearRect(0, 0, cv.width, cv.height)
   const specialInk=s.inkMode!=='normal'&&['pencil','fill','line','rectangle','ellipse','gradient'].includes(tool)&&!s.paintTiles
-  ctx.globalAlpha = tool === 'select' ? 0.35 : specialInk?.35:s.opacity / 100
+  ctx.globalAlpha = tool === 'select' ? 0.35 : specialInk ? .35 : s.opacity / 100
   ctx.strokeStyle = ctx.fillStyle = tool === 'eraser' ? '#777777' : tool === 'select' ? '#bb9aff' : specialInk?'#bb9aff':color
   const a = asset(), l = layer()
   if(tool==='select' && selectionLasso(selectMode)) {
