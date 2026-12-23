@@ -1,3 +1,4 @@
+import { openNativePath } from './native-path-panel.js'
 import { openBuildingConstructor } from './building-constructor-panel.js'
 import { openModularSpan, supportsModularSpan } from './modular-span-panel.js'
 import {
@@ -1068,6 +1069,7 @@ const actionItems = [
   ['sceneEditor', 'map', 'Scene Editor'],
   ['loop', 'clapperboard', 'Create animation loop'],
   ['brushSettings', 'brush', 'Brush studio'],
+  ['nativePath', 'pentagon', 'Native polygon and path'],
   ['vector', 'pen-tool', 'Vector paths'],
   ['slice', 'grid-2x2', 'Slice sprite sheet'],
   ['restoreSheet', 'file-json', 'Restore sprite sheet JSON'],
@@ -1669,6 +1671,34 @@ export async function panelAction(key, v, el) {
         'Apply to asset',
         (f) => apply('palette.adjust', { ...f, contrast: f.contrast / 100, saturation: f.saturation / 100 }),
       )
+    case 'nativePath': {
+      if(!a||!l)return
+      const projectId=s.projectId
+      return openNativePath({asset:a,layer:l,api,change,getVersion:()=>s.version,sameProject:()=>s.projectId===projectId,foreground:s.fg,t})
+    }
+    case 'shadeRampSettings': {
+      const materialRamps=Object.entries(p.style.materials??{}).filter(([,colors])=>Array.isArray(colors)&&colors.length>=2&&colors.length<=16)
+      dialog('Shade-ramp ink','palette',
+        info('Choose an ordered ramp from darkest to lightest. Each stroke changes an existing ramp pixel exactly one step and preserves its alpha. Right-click reverses direction. Shade mode uses a hard solid full-opacity brush without changing your normal brush settings.')+
+        opts('direction','Shade direction',[['1','Lighten'],['-1','Darken']],String(s.shadeStep))+
+        (materialRamps.length?opts('material','Project material ramp',[['','Choose material ramp'],...materialRamps.map(([name])=>[name,name])],''):'')+
+        area('colors','Ramp colors (darkest to lightest)',(s.shadeRamp.length?s.shadeRamp:p.style.palette.slice(0,4)).join(', '),3)+
+        '<div class="ink-ramp-swatches" aria-hidden="true"></div>',
+        'Use shade ramp',f=>{
+          const colors=f.colors.split(/[\s,;]+/).filter(Boolean).map(v=>v.toLowerCase())
+          if(colors.length<2||colors.length>16||new Set(colors).size!==colors.length||colors.some(v=>!/^#[0-9a-f]{6}$/.test(v)))throw Error(t('Choose 2–16 unique six-digit hex colors for the shade ramp.'))
+          if(p.style.locked&&colors.some(c=>!p.style.palette.some(x=>x.toLowerCase()===c)))throw Error(t('Shade-ramp colors must belong to the locked project palette.'))
+          s.shadeRamp=colors;s.shadeStep=Number(f.direction);s.inkMode='shade-ramp';if(s.tool==='gradient'||s.tool==='eraser')s.tool='pencil';drawUI()
+          toast('Ink path is a guide; the native result is drawn when released.')
+        })
+      const colors=$('[name=colors]'),material=$('[name=material]')
+      const swatches=()=>{
+        const node=$('.ink-ramp-swatches');node.replaceChildren(...colors.value.split(/[\s,;]+/).filter(v=>/^#[0-9a-f]{6}$/i.test(v)).map(c=>{const n=document.createElement('span');n.style.backgroundColor=c;n.title=c;return n}))
+      }
+      colors.oninput=swatches
+      if(material)material.onchange=()=>{const ramp=materialRamps.find(([k])=>k===material.value)?.[1];if(ramp){colors.value=ramp.join(', ');swatches()}}
+      swatches();return
+    }
     case 'brushSettings': {
       const {
         result: { presets },

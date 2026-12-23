@@ -1748,3 +1748,11 @@ body.focus #first-use { display: none; }
 .building-dialog .modular-pictures figure{flex:1 1 100%;overflow:auto;max-width:100%}
 .building-dialog .modular-pictures img{max-width:none;max-height:none}
 .building-dialog .modular-pictures label{flex:0 1 auto;min-width:120px}
+.native-path-dialog .native-path-viewport{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:6px;padding:6px}
+.native-path-source{position:relative;cursor:crosshair;background:repeating-conic-gradient(#8b8b8b 0% 25%,#b0b0b0 0% 50%) 50% / 12px 12px;touch-action:manipulation}
+.native-path-source img,.native-path-source svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;image-rendering:pixelated;pointer-events:none}
+.native-path-vertex{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,1fr) auto;gap:6px;align-items:center;margin:4px 0}
+.native-path-vertex button{white-space:normal;max-width:110px}
+.ink-ramp-swatches{display:flex;gap:4px;flex-wrap:wrap;padding:6px 0}
+.ink-ramp-swatches span{width:28px;height:28px;border:1px solid var(--line);border-radius:3px}
+.native-path-segment{margin:0 0 6px 30px;border:1px solid var(--line);padding:6px;border-radius:4px}

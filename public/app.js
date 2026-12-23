@@ -60,6 +60,9 @@ export const s = {
   onionOptions: onionPreferences(savedOnion),
   mode: 'studio',
   ins: 'layers',
+  inkMode: 'normal',
+  shadeRamp: [],
+  shadeStep: 1,
   tool: 'pencil',
   size: 1,
   opacity: 100,
@@ -271,6 +274,7 @@ function renderAssets() {
       )
       .join('') || `<small style="grid-column:1/-1;text-align:center">${esc(t('No assets found'))}</small>`
 }
+const inkLabels={normal:'Normal ink', 'alpha-lock':'Alpha-lock ink', 'shade-ramp':'Shade-ramp ink'}
 function options() {
   let [, ic, title] = tools.find((t) => t?.[0] === s.tool)
   if(s.tool==='select'){
@@ -289,6 +293,7 @@ function options() {
   <div class="control"><span>${esc(t('Size'))}</span><div class="row step">${B('smaller', 'minus', 'Smaller')}<input id="size" type="number" min="1" max="64" value="${s.size}" aria-label="${esc(t('Brush size'))}"><span>px</span>${B('larger', 'plus', 'Larger')}</div></div>
   <div class="control"><span>${esc(t('Opacity'))}</span><input type="range" min="1" max="100" id="opacity" aria-label="${esc(t('Brush opacity'))}" value="${s.opacity}"><span id="pct">${s.opacity}%</span></div>
   ${s.tool === 'select' ? B('selectionOptions', 'scan', 'Selection controls', 'active') : B('brushSettings', 'brush', 'Brush settings', s.brush.name || s.radial > 1 ? 'active' : '')}
+  ${['pencil','fill','line','rectangle','ellipse','gradient'].includes(s.tool)&&!s.paintTiles?B('inkMenu','droplet',inkLabels[s.inkMode],s.inkMode==='normal'?'':'active',inkLabels[s.inkMode]):''}
   ${asset().grid ? B('paintTiles', 'map', 'Paint terrain · right click for background', s.paintTiles ? 'active' : '') : asset().tileset ? B('makeMap', 'map', 'Build tilemap', 'soft', 'Tilemap') : ''}
   ${shape ? B('filled', 'paint-bucket', 'Fill shape', s.filled ? 'active' : '') : ''}${grow}
   <div class="group">${s.tool === 'pencil' ? B('pixelPerfect', 'crosshair', 'Pixel Perfect', s.pixelPerfect ? 'active' : '') : ''}${B('mirror', 'flip-horizontal-2', 'Mirror drawing', s.mirror !== 'none' ? 'active' : '')}${axes || ''}${B('grid', 'grid-3x3', 'Pixel grid', s.grid ? 'active' : '')}${B('snap', 'magnet', 'Snap to tile grid', s.snap ? 'active' : '')}${line}${B('focus', 'maximize', 'Focus mode (F)')}</div>`
@@ -300,6 +305,7 @@ function options() {
           : '<div class="sep"></div>',
       )
       .join('') +
+    B('nativePath','pentagon','Native polygon and path')+
     `<div class="sep"></div><button class="swatch" data-do="color" title="Foreground · X to swap" aria-label="${esc(t('Foreground color'))}" style="--fg:${s.fg};--bg:${s.bg}"></button>`
   $('#size').onchange = (e) => {
     s.size = Math.max(1, Math.min(64, Math.round(+e.target.value || 1)))
@@ -860,8 +866,21 @@ export async function action(cmd, el, event) {
     case 'tool':
       s.paintTiles = false
       s.tool = v
+      if(v==='eraser'||(v==='gradient'&&s.inkMode==='shade-ramp'))s.inkMode='normal'
       options()
       icons()
+      break
+    case 'inkMenu':
+      return menu(el,[
+        ['inkMode:normal','circle','Normal ink'],
+        ['inkMode:alpha-lock','lock','Alpha-lock ink'],
+        ['shadeRampSettings','palette','Shade-ramp ink'],
+      ])
+    case 'inkMode':
+      s.inkMode=v==='alpha-lock'?'alpha-lock':'normal'
+      options()
+      icons()
+      if(s.inkMode!=='normal')toast('Ink path is a guide; the native result is drawn when released.')
       break
     case 'toolsMenu':
       menu(
@@ -1250,8 +1269,9 @@ function ghost() {
     [x, y] = points[0],
     [u, v] = points.at(-1)
   ctx.clearRect(0, 0, cv.width, cv.height)
-  ctx.globalAlpha = tool === 'select' ? 0.35 : s.opacity / 100
-  ctx.strokeStyle = ctx.fillStyle = tool === 'eraser' ? '#777777' : tool === 'select' ? '#bb9aff' : color
+  const specialInk=s.inkMode!=='normal'&&['pencil','fill','line','rectangle','ellipse','gradient'].includes(tool)&&!s.paintTiles
+  ctx.globalAlpha = tool === 'select' ? 0.35 : specialInk?.35:s.opacity / 100
+  ctx.strokeStyle = ctx.fillStyle = tool === 'eraser' ? '#777777' : tool === 'select' ? '#bb9aff' : specialInk?'#bb9aff':color
   const a = asset(), l = layer()
   if(tool==='select' && selectionLasso(selectMode)) {
     ctx.save()
@@ -1271,7 +1291,7 @@ function ghost() {
     pencilPoints(points,false,(x,y)=>ctx.fillRect(x,y,1,1))
     return
   }
-  if (tool === 'pencil' && !s.paintTiles && l && !l.hasMask && !a.hasSelection && !a.skeleton && !l.attachment &&
+  if (tool === 'pencil' && !specialInk && !s.paintTiles && l && !l.hasMask && !a.hasSelection && !a.skeleton && !l.attachment &&
       !a.rigs?.some(rig => rig.layers.includes(l.id)) && s.size === 1 && (s.brush.spacing ?? 1) === 1 &&
       (s.brush.pattern ?? 'solid') === 'solid' && s.radial === 1 && (s.pixelPerfect || s.mirror !== 'none')) {
     const [lx, ly] = layerOrigin(a, l)
@@ -1305,7 +1325,7 @@ function ghost() {
   } else if (points.length === 1)
     ctx.fillRect(x - Math.floor(s.size / 2), y - Math.floor(s.size / 2), s.size, s.size)
   else for (let [a, b] of points) ctx.lineTo(a + 0.5, b + 0.5)
-  if (tool === 'select' || (s.filled && ['rectangle', 'ellipse'].includes(tool))) ctx.fill()
+  if (tool === 'select' || (!specialInk&&s.filled && ['rectangle', 'ellipse'].includes(tool))) ctx.fill()
   else ctx.stroke()
 }
 function cancelCanvasDrag() {
@@ -1409,6 +1429,8 @@ ws.onpointerup = e => {
               radial: s.radial,
               mirror: s.mirror,
               pixelPerfect: s.pixelPerfect,
+              ...(!['eraser'].includes(tool)&&s.inkMode==='alpha-lock'?{inkMode:'alpha-lock'}:{}),
+              ...(!['eraser','gradient'].includes(tool)&&s.inkMode==='shade-ramp'?{inkMode:'shade-ramp',shadeRamp:s.shadeRamp,shadeStep:right?-s.shadeStep:s.shadeStep,hardness:1,pattern:'solid',opacity:1}:{}),
               ...mirrorAxes(a),
               filled: !!s.filled,
               frame: s.mode === 'animation' ? s.frame : undefined,

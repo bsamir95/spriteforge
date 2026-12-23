@@ -32,6 +32,7 @@ const files = {
   '/studio.css': ['public/studio.css', 'text/css'],
   '/app.js': ['public/app.js', 'text/javascript'],
   '/draw-geometry.js': ['public/draw-geometry.js', 'text/javascript'],
+  '/native-path-panel.js': ['public/native-path-panel.js', 'text/javascript'],
   '/mirror-guides.js': ['public/mirror-guides.js', 'text/javascript'],
   '/onion-skin.js': ['public/onion-skin.js', 'text/javascript'],
   '/clip-cleanup-panel.js': ['public/clip-cleanup-panel.js', 'text/javascript'],
