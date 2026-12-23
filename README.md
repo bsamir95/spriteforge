@@ -40,6 +40,14 @@ Bring your own PNG or JPEG into [Reference Studio](#reference-studio).
 
 Each reviewed change creates a separate editable draft and one Undo. Existing assets are not overwritten. These tools are deterministic pixel processing, not a generative pixel-art model or automatic reconstruction of arbitrary AI images. [Refinement workflow, limits and verification (AZ)](docs/PIXEL-ART-REFINEMENT.az.md).
 
+### Reference-to-game asset study
+
+**Separate marked material parts** uses 2–6 explicitly named native point groups with optional exact-color limits and barriers. Unknown or unsafe pixels remain in an editable residual layer; the source composite stays exact. **Adapt full material tones** reviews one to six isolated layers against named project ramps, preserves explicit pins and warns about collapsed or reversed contrasts. **Inspect project style fit** measures actual palette membership, native bounds, possible integer grid factors and scale against another asset or a selected animation frame. Perspective and lighting are explicit observations, never inferred from copied metadata.
+
+![Original and adapted external sapling and stone shown in the same authored Willow Market scene](sample/reference-to-game-holdouts/reviewed/scene-ab-native.png)
+
+The scene is a limited, attributed [external-reference QA study](sample/reference-to-game-holdouts/README.az.md), not newly generated third-party artwork. Only the two visually accepted palette adjustments enter the scene; a flat icon and detail-losing conversions are excluded. [Workflow, real engine checks and limitations (AZ)](docs/REFERENCE-TO-GAME-ASSET.az.md).
+
 **Use manual selection as the default.** **Suggest a sprite part** is experimental: it may refuse a suggestion when adjoining materials share ink. It doesn't recognize arbitrary objects, recreate source layers, or automatically repaint proportions or camera angles. Style profiles are opt-in; not every tool uses every profile field.
 
 **Optional Vision AI (experimental).** The configured Vision service can propose parts from a local evidence packet after an explicit send confirmation. SpriteForge checks the returned JSON, native masks, current project version and protected pixels locally; a separate approval is required to save an editable copy. One optional, explicitly confirmed second-pass request uses the exact previous review evidence. The manual PNG/JSON workflow works without credentials. The provider adapters and review workflow are exercised with loopback/fixture tests; live model accounts and semantic recognition quality require separate verification. [Vision provider configuration](docs/VISION-PROVIDER.az.md).

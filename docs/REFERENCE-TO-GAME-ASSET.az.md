@@ -37,3 +37,22 @@ Reference Studio → Inspect project style fit. `reference_style.fit` read-only:
 Actual Willow Market profile + native 32px farmer (23×27 visible) müqayisəsi: tree 32×27 visible = 1.39× en və 1× actor height (kiçik sapling, böyük ağac deyil), rock 16×16 = .70× en/.59× hündürlük. Əvvəlki palette membership 0%, reviewed tree/rock son 100%; lighting unknown qalır. Twemoji 69×72 visible (3× en/2.67× height), 419 partial alpha, 0% palette, explicit flat-icon / projected game mismatch. Actual UI EN1440/AZ390 native1× source + actor frame1, unknown/mismatch labels, project evidence and no writes. `fit-metrics.json` real measured evidence; 100% palette membership bədii uyğunluq sübutu deyil.
 
 Crawl locked palette targeted24 adaptive alternative actual output only4 distinct colors; bark yersiz yaşıl, foliage flatten. 446/661 pixels changed, P95 OKLab×100 7.9533, 0 outside palette olsa belə vizual rədd. Frame/ink source intact; no final scene. This is a concrete example why a technical color match alone is not professional asset acceptance.
+
+## 5. Actual scene and engine proof
+
+Willow Market original editable project read-only source; 384×320 native 12×10 tiles (32px), existing 12 props + 2 accepted external props, same 32×32 native actor, eyni terrain bytes, A/B native 1× və nearest 2×. Əvvəlki neon root/orange stone → muted tree and grey stone, project palette 100%, native size/alpha exact. Sadə xarici siluet və detail density fərqi görünür: bu, limited palette fit, premium redraw deyil. Kitab rəfi, Twemoji və Crawl variantı final scene-dən kənar. Pixel-boy/Sparklin CC0 mənbə və crop `scene-manifest.json`-da.
+
+Godot 4.8 actual headless: 120 native editable TileMapLayer cells; 14 props+player Y-sort/bottom anchors, actor authored idle/walk (4 sampled indices), 15 actual prop footprints +4 scene edges, collision stop and behind-canopy traversal. No blocked water cells here. Phaser4 actual 122880 terrain pixels native, full keyboard/freewalk/world bounds and prop-foot collision. Focused external runtime checks: all 633 sapling and 220 rock opaque pixels same native export in actual canvas framebuffer; actor stops y209 və x102 against actual external prop-12:0/13:0 collision. Source archive, map, palette profile, two scene copies, native pivot/footprints and editable project reopen verified. PNG itself carries no collision/pivot, deliberately reviewed metadata added in native scene.
+
+Repro:
+```sh
+node scripts/check-reference-to-game-scene.js . sample/reference-to-game-holdouts/scene-manifest.json output/reference-to-game
+GODOT=/path/to/godot node scripts/check-scene-godot.js output/reference-to-game/godot.zip
+CHROMIUM=/path/to/chromium node scripts/check-phaser-scene-browser.js output/reference-to-game/phaser.zip output/reference-to-game/runtime output/reference-to-game/godot.zip
+CHROMIUM=/path/to/chromium node scripts/check-reference-external-phaser.js . output/reference-to-game
+```
+Actual replay and focused Phaser separately rerun by lead using these tracked scripts. No graphical Godot screenshot claim; Phaser actual screenshot verified.
+
+![Native A/B — original external art versus reviewed palette adaptation](../sample/reference-to-game-holdouts/reviewed/scene-ab-native.png)
+
+Yekun geniş reference/style/refinement regression: `CHROMIUM=/tmp/chromium node --test --test-concurrency=3 tests/reference*.test.js tests/material-regions.test.js tests/style-profile*.test.js tests/adaptive-palette.test.js tests/pixel-grid-refinement.test.js tests/pixel-grid-tools.test.js tests/pixel-grid-approx.test.js tests/pixel-grid-approx-tools.test.js tests/pixel-refinement-diagnostics.test.js tests/pixel-diagnostic-tools.test.js tests/pixel-refinement-workflow.test.js tests/browser-module-routes.test.js` **169/169 passed**, 0 fail/skip (124 s). Independent actual external style-fit transport əlavə 1/1; old 35-focus earlier 34/35 with HTTP socket close, test-only connection fix and full reference-material-proposal 5/5 then successful broad suite. Bu yeni branch-in bütün repository 658+ suite-i yenidən işlədilməyib, yalnız təsirli geniş regression və actual engine/browser. Current version provisional, no push/merge/release.

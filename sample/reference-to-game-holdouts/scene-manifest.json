@@ -1,0 +1,124 @@
+{
+  "accepted": [
+    {
+      "name": "External low ornamental sapling",
+      "sourceUrl": "https://github.com/sparklinlabs/superpowers-asset-packs/blob/e8674a03ab4456802f71f848c4df79eccca23f7a/ninja-adventure/background-elements/tileset.png",
+      "license": "CC0-1.0",
+      "compatible": true,
+      "requireExactPalette": true,
+      "position": [
+        101,
+        218
+      ],
+      "original": {
+        "file": "tree.png",
+        "anchor": [
+          16,
+          29
+        ],
+        "collision": {
+          "x": 12,
+          "y": 25,
+          "width": 8,
+          "height": 4
+        }
+      },
+      "adapted": {
+        "file": "reviewed/tree-final-style.sfasset.zip",
+        "anchor": [
+          16,
+          29
+        ],
+        "collision": {
+          "x": 12,
+          "y": 25,
+          "width": 8,
+          "height": 4
+        }
+      },
+      "originalCredit": "Pixel-boy / Sparklin Labs",
+      "sourceCommit": "e8674a03ab4456802f71f848c4df79eccca23f7a",
+      "licenseUrl": "https://github.com/sparklinlabs/superpowers-asset-packs/blob/e8674a03ab4456802f71f848c4df79eccca23f7a/LICENSE.txt",
+      "sourceCrop": [
+        176,
+        128,
+        208,
+        160
+      ]
+    },
+    {
+      "name": "External small layered rock",
+      "sourceUrl": "https://github.com/sparklinlabs/superpowers-asset-packs/blob/e8674a03ab4456802f71f848c4df79eccca23f7a/ninja-adventure/background-elements/tileset.png",
+      "license": "CC0-1.0",
+      "compatible": true,
+      "requireExactPalette": true,
+      "position": [
+        92,
+        243
+      ],
+      "original": {
+        "file": "rock.png",
+        "anchor": [
+          8,
+          15
+        ],
+        "collision": {
+          "x": 3,
+          "y": 9,
+          "width": 10,
+          "height": 6
+        }
+      },
+      "adapted": {
+        "file": "reviewed/rock-final-style.sfasset.zip",
+        "anchor": [
+          8,
+          15
+        ],
+        "collision": {
+          "x": 3,
+          "y": 9,
+          "width": 10,
+          "height": 6
+        }
+      },
+      "originalCredit": "Pixel-boy / Sparklin Labs",
+      "sourceCommit": "e8674a03ab4456802f71f848c4df79eccca23f7a",
+      "licenseUrl": "https://github.com/sparklinlabs/superpowers-asset-packs/blob/e8674a03ab4456802f71f848c4df79eccca23f7a/LICENSE.txt",
+      "sourceCrop": [
+        272,
+        144,
+        288,
+        160
+      ]
+    }
+  ],
+  "keepPropIndices": [
+    4,
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "excluded": [
+    {
+      "id": "furniture",
+      "reason": "Flat shelf front and unresolved component separation/geometry; not suitable for exterior scene without more work"
+    },
+    {
+      "id": "complex-fountain",
+      "reason": "Anti-aliased flat icon, incompatible native projection and scale; no automatic redraw"
+    },
+    {
+      "id": "crawl-tree",
+      "reason": "Four-tone and locked project palette trials flattened foliage and made trunk green, not a visual match"
+    }
+  ]
+}
