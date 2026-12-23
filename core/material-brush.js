@@ -27,7 +27,7 @@ const hash=(seed,x,y)=>{
 
 // The reusable source is an explicitly authored native raster crop. Approved
 // or locked source artwork can be read; it is never changed to make a brush.
-function sourceCrop({p,store},o) {
+export function sourceCrop({p,store},o) {
   const a=findAsset(p,o.sourceAssetId),l=findLayer(a,o.sourceLayerId)
   check(a.frames.length===1&&a.width<=256&&a.height<=256&&!a.skeleton&&!a.rigs?.length&&
     !a.styleFamily&&!a.directionSet&&!a.sceneStage&&!a.grid&&!a.tileset&&
