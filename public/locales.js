@@ -1,5 +1,6 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Cell size (px)": ["Xana ölçüsü (px)", "Размер ячейки (пк)"],
   "Edit building plan": ["Bina planını redaktə et", "Редактировать план здания"],
   "The saved building plan opens as a new draft. Changes to the original artwork are not replaced or copied.": ["Saxlanmış bina planı yeni qaralama kimi açılır. Orijinal rəsmdəki düzəlişlər əvəz olunmur və köçürülmür.", "Сохранённый план открывается как новый черновик. Правки исходного рисунка не заменяются и не копируются."],
   "Building constructor v1 requires native 1px Three-quarter pixel art; change the project style or use a separate project": ["Bina konstruktoru v1 dəqiq 1 px üçdəbir bucaqlı piksel üslubu tələb edir; layihə üslubunu dəyişin və ya ayrıca layihə açın.", "Конструктор v1 требует нативный пиксель-арт 1px в перспективе три четверти; измените стиль проекта или откройте отдельный проект."],
