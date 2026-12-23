@@ -9,7 +9,7 @@ register(
   {
     query: z.string().max(120).default(''),
     namespace: label.optional(),
-    effect: z.enum(['write', 'control', 'external', 'read', 'preview', 'dispatch']).optional(),
+    effect: z.enum(['write', 'control', 'external', 'external-read', 'read', 'preview', 'dispatch']).optional(),
     limit: int(1, 120).default(20),
     offset: int(0, 10000).default(0),
   },

@@ -72,8 +72,8 @@ export function register(name, description, shape, example, run, effect = 'write
     outputSchema,
     annotations: {
       readOnlyHint: ['read', 'preview'].includes(effect),
-      destructiveHint: !['read', 'preview'].includes(effect),
-      openWorldHint: ['external', 'dispatch'].includes(effect),
+      destructiveHint: !['read', 'preview', 'external-read'].includes(effect),
+      openWorldHint: ['external', 'external-read', 'dispatch'].includes(effect),
     },
   }
   tools.set(name, { info, run, effect, schema })
@@ -131,6 +131,10 @@ export class Engine {
         }
       return this.execute(tool, { ...inner, projectId, expectedVersion }, actor)
     }
+    if (tools.get(name)?.effect === 'external-read') {
+      const {executeVisionProvider} = await import('./vision-provider-workflow.js')
+      return executeVisionProvider(this, name, args, actor)
+    }
     if (tools.get(name)?.effect !== 'external') return this.call(name, args, actor)
     try {
       const { prepare } = await import('./providers.js')
@@ -157,6 +161,7 @@ export class Engine {
     try {
       const tool = tools.get(name)
       check(tool, 'Unknown tool: ' + name, 'NOT_FOUND')
+      check(tool.effect !== 'external-read', 'Requires the asynchronous execute entry point', 'INVALID_ARGUMENT')
       const o = tool.schema.parse(args)
       db.exec(tool.effect === 'read' ? 'BEGIN' : 'BEGIN IMMEDIATE')
       active = true
