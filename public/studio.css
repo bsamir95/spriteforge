@@ -1818,3 +1818,14 @@ body.focus #first-use { display: none; }
 .adaptive-palette-swatches span[data-pinned=true]{outline:2px solid var(--accent);outline-offset:1px}
 .adaptive-palette-mapping{display:grid;gap:4px;max-height:220px;overflow:auto}
 .adaptive-palette-mapping div{display:grid;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr) minmax(0,1fr);align-items:center;gap:5px;font-size:12px}
+
+.diagnostic-native{position:relative;max-width:none;max-height:none}
+.diagnostic-native img{width:100%;height:100%;max-width:none;max-height:none;image-rendering:pixelated}
+.diagnostic-selection-marks{position:absolute;inset:0;pointer-events:none}
+.diagnostic-selection-marks span{position:absolute;outline:1px solid #fff;box-shadow:0 0 0 1px #222;box-sizing:border-box}
+.pixel-diagnostics-dialog .refinement-pictures figure:nth-child(2) img{cursor:crosshair}
+.diagnostic-legend{display:flex;flex-wrap:wrap;gap:6px;font-size:11px}
+.diagnostic-legend span{display:flex;align-items:center;gap:4px}
+.diagnostic-legend span::before{content:'';width:12px;height:12px;background:var(--marker);border:1px solid var(--line);border-radius:2px}
+.diagnostic-counts{display:grid;gap:2px}
+.diagnostic-counts p{margin:0;font-size:12px;color:var(--muted)}
