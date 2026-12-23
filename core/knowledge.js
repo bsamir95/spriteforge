@@ -1,6 +1,15 @@
 import { register, label } from './registry.js'
 const entries = [
   [
+    'Original blank-canvas drawing',
+    ['all'],
+    'Create previously unseen subjects on transparent raster layers rather than selecting an asset preset.',
+    'Plan scale, silhouette and lighting. Draw large material planes first, then add small controlled clusters. Use compound contour paths for intentional holes; use alpha-lock and ordered shade ramps on existing pixels. Batch compatible strokes rather than issuing each pixel separately.',
+    'draw.native_path_preview',
+    'asset.create → layer.create → draw.stroke / draw.native_path_preview → draw.native_path → render.preview',
+    'Check native 1× readability, zoomed edges, material contrast, locked palette, alpha, pivot and editable restore. A valid PNG is not a visual quality guarantee.',
+  ],
+  [
     'Pixel clusters',
     ['Nature', 'Props'],
     'Keep a clear silhouette at 1×. Work in connected clusters.',

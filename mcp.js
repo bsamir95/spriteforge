@@ -45,10 +45,15 @@ const server = new Server(
   {
     capabilities: { tools: {}, resources: {}, prompts: {} },
     instructions:
-      'Start with workspace.brief, style.get and generator.catalog. Inspect generator.preview without saving. Commit with generator.create. For multi-step work use workflow.preview before workflow.batch with expectedVersion. Read PNGs, inspect technical QA separately, and never approve or transmit to a provider without human consent. Discover more tools using system.search and system.describe, then use system.invoke.',
+      'Start with workspace.brief and style.get. For original pixel artwork use asset.create, layer.create and native draw tools via system.search/system.describe; use generator.catalog and generator.preview only for supported procedural subjects. Inspect the native PNG at actual size. For multi-step work use workflow.preview before workflow.batch with expectedVersion. Read PNGs, inspect technical QA separately, and never approve or transmit to a provider without human consent. Discover more tools using system.search and system.describe, then use system.invoke.',
   },
 )
 const prompts = [
+  {
+    name: 'draw-original',
+    description: 'Author an arbitrary original pixel asset on transparent editable layers, instead of selecting a subject generator.',
+    arguments: [{ name: 'subject', required: true }, { name: 'style' }, { name: 'projectId' }],
+  },
   {
     name: 'make-sprite',
     description: 'Design, preview, verify and save an editable sprite.',
@@ -74,6 +79,7 @@ server.setRequestHandler(GetPromptRequestSchema, (req) => {
     o = req.params.arguments || {}
   if (!prompt || !o[prompt.arguments[0].name]?.trim()) invalid('Missing prompt or required input')
   const body = {
+    'draw-original': `Subject: ${o.subject}. Style: ${o.style || 'project default'}. Read knowledge.list, style.get and system.describe for asset.create, layer.create, draw.stroke and draw.native_path_preview. Start a transparent correctly sized canvas, draw a readable original silhouette, separate materials as editable layers, then add broad light/shadow clusters before small details. Use palette-ramp strokes and alpha-lock on the selected layer; use reviewed compound native paths for curves and holes. Batch compatible strokes with workflow.preview/workflow.batch. Review native PNG at 1x and nearest-neighbor zoom, check silhouette, material, palette, pivot and alpha; export editable_asset.export and export.asset only after review. Do not substitute a preset or imported/AI-generated bitmap for an original drawing.`,
     'make-sprite': `Subject: ${o.subject}. Style: ${o.style || 'project default'}. Compare suitable variations via generator.preview. Choose by silhouette, material detail and consistency. Save a draft with generator.create and show the PNG.`,
     'review-sprite': `For asset ${o.assetId}, inspect asset.inspect, render.preview and quality.validate_asset. Distinguish visible defects from technical errors. Use workflow.preview for a suggested repair on an asset.duplicate. Show the comparison before committing.`,
     'build-pack': `Subjects: ${o.subjects}. Style: ${o.style || 'project default'}. Check generator.catalog. Use generator.pack with a shared seed and review the contact sheet and each QA result. Preserve IDs, pivots and file names in exported metadata.`,
