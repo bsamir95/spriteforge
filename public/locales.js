@@ -1,5 +1,20 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Native contour": ["Piksel-dəqiq kontur", "Нативный контур"],
+  "Paint current raster layer": ["Cari rastr qatını rənglə", "Рисовать на текущем растровом слое"],
+  "Create editable contour layer": ["Redaktə olunan kontur qatı yarat", "Создать редактируемый слой контура"],
+  "Edit saved contour layer": ["Saxlanmış kontur qatını redaktə et", "Редактировать сохранённый слой контура"],
+  "Update editable contour": ["Redaktə olunan konturu yenilə", "Обновить редактируемый контур"],
+  "Add vertices": ["Təpələr əlavə et", "Добавлять вершины"],
+  "Move vertices and control points": ["Təpələri və idarə nöqtələrini köçür", "Перемещать вершины и контрольные точки"],
+  "Contour layer name": ["Kontur qatının adı", "Имя слоя контура"],
+  "Re-render the saved native contour layer from its editable control points. Other layers are unchanged.": ["Saxlanmış piksel-dəqiq kontur qatını redaktə olunan idarə nöqtələrindən yenidən yarat. Digər qatlar dəyişmir.", "Перерисуйте сохранённый нативный слой контура из редактируемых контрольных точек. Другие слои не меняются."],
+  "Create a separate native contour layer whose vertices and curves can be reopened later. Existing raster artwork is unchanged.": ["Təpələri və əyriləri sonradan açıla bilən ayrıca piksel-dəqiq kontur qatı yarat. Mövcud rastr rəsm dəyişmir.", "Создайте отдельный нативный слой контура, вершины и кривые которого можно открыть повторно. Исходный растр не меняется."],
+  "Choose a yellow vertex or blue control point.": ["Sarı təpə və ya mavi idarə nöqtəsi seçin.", "Выберите жёлтую вершину или синюю контрольную точку."],
+  "Native contour mode": ["Piksel-dəqiq kontur rejimi", "Режим нативного контура"],
+  "Point editing mode": ["Nöqtə redaktə rejimi", "Режим изменения точек"],
+  "Saved contour cannot be replaced. Create a new layer instead.": ["Saxlanmış kontur əvəz edilə bilməz. Ayrı yeni qat yaradın.", "Сохранённый контур нельзя заменить. Создайте новый слой."],
+
   "Material brush studio": ["Material fırçası studiyası", "Студия материальной кисти"],
   "Project changed; reopen Material brush studio.": ["Layihə dəyişib; Material fırçası studiyasını yenidən açın.", "Проект изменился; снова откройте студию материальной кисти."],
   "Material area": ["Material sahəsi", "Область материала"],

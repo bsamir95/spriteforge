@@ -1,5 +1,5 @@
 import {openMaterialBrushStudio,supportsMaterialBrushStudio} from './material-brush-studio.js'
-import { openNativePath,supportsNativePath } from './native-path-panel.js'
+import { openNativePath,supportsNativePath,supportsEditableNativeContour } from './native-path-panel.js'
 import { openBuildingConstructor } from './building-constructor-panel.js'
 import { openModularSpan, supportsModularSpan } from './modular-span-panel.js'
 import {
@@ -1674,7 +1674,7 @@ export async function panelAction(key, v, el) {
         (f) => apply('palette.adjust', { ...f, contrast: f.contrast / 100, saturation: f.saturation / 100 }),
       )
     case 'nativePath': {
-      if(!supportsNativePath(a,l))return toast('Native path requires an aligned visible static normal-blend raster layer without transforms, masks or overrides (max 256px)')
+      if(!supportsNativePath(a,l)&&!supportsEditableNativeContour(a))return toast('Native path requires an aligned visible static normal-blend raster layer without transforms, masks or overrides (max 256px)')
       const projectId=s.projectId
       return openNativePath({asset:a,layer:l,api,change,getVersion:()=>s.version,sameProject:()=>s.projectId===projectId,foreground:s.fg,t})
     }
@@ -2850,6 +2850,7 @@ export async function panelAction(key, v, el) {
       const projectId=s.projectId
       return openComponentReshape({asset:a,layer:l,api,change,t,separate:key==='referenceReshape',sameProject:()=>s.projectId===projectId,refine:()=>run(action('referenceSelectRemove'))})
     }
+    case 'materialBrushToolbar':
     case 'materialBrushStudio': {
       if(!supportsMaterialBrushStudio(a,l))return toast('Material brush needs a visible static aligned raster layer.')
       const projectId=s.projectId,assetId=a.id,layerId=l.id

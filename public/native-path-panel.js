@@ -5,6 +5,9 @@ import {t as translate} from './i18n.js'
 export function supportsNativePath(a,l){
  return Boolean(a&&l&&a.width<=256&&a.height<=256&&a.frames?.length===1&&!a.approved&&!a.skeleton&&!a.rigs?.length&&!a.directionSet&&!a.styleFamily&&!a.tileset&&!a.grid&&!a.sceneStage&&!l.vector&&!l.hasMask&&!l.attachment&&!l.locked&&l.visible&&l.opacity===1&&l.blend==='normal'&&!Object.keys(a.frames[0].overrides?.[l.id]??{}).length&&!l.x&&!l.y)
 }
+export function supportsEditableNativeContour(a){
+ return Boolean(a&&a.width<=256&&a.height<=256&&a.frames?.length===1&&!a.approved&&!a.skeleton&&!a.rigs?.length&&!a.directionSet&&!a.styleFamily&&!a.tileset&&!a.grid&&!a.sceneStage)
+}
 export function openNativePath({asset,layer,api,change,getVersion,sameProject,foreground,t=translate}){
  const el=(tag,label)=>{const n=document.createElement(tag);if(label!==undefined)n.textContent=t(label);return n}
  const button=(label,fn)=>{const n=el('button',label);n.type='button';n.onclick=fn;return n}
@@ -22,7 +25,25 @@ export function openNativePath({asset,layer,api,change,getVersion,sameProject,fo
  const zoom=el('select');zoom.append(...[1,2,4,8].map(n=>new Option(n+'×',String(n))));zoom.value=String(asset.width<=64&&asset.height<=64?4:asset.width<=128&&asset.height<=128?2:1)
  const fillEnabled=check(true),strokeEnabled=check(false),fill=Object.assign(el('input'),{type:'color',value:foreground}),stroke=Object.assign(el('input'),{type:'color',value:foreground}),startWidth=num(1,1,32),endWidth=num(1,1,32)
  const contourList=el('select'),closed=check(true),vertexX=num(0,0,asset.width-1),vertexY=num(0,0,asset.height-1)
- const contours=[{points:[],segments:[],closed:true}];let active=0,approved=null,busy=false;const initialVersion=getVersion()
+ const mode=el('select'),pointMode=el('select'),contourName=Object.assign(el('input'),{type:'text',value:layer?.hasNativeContour?layer.name:t('Native contour'),maxLength:96})
+ mode.append(...(supportsNativePath(asset,layer)?[new Option(t('Paint current raster layer'),'paint')]:[]),new Option(t('Create editable contour layer'),'create'))
+ pointMode.append(new Option(t('Add vertices'),'add'),new Option(t('Move vertices and control points'),'move'))
+ mode.value=supportsNativePath(asset,layer)?'paint':'create'
+ const modeInfo=el('p');modeInfo.className='muted';const nameField=field('Contour layer name',contourName)
+ const contours=[{points:[],segments:[],closed:true}];let active=0,approved=null,busy=false,dragPoint=null;const initialVersion=getVersion()
+ function updateMode(){
+   nameField.hidden=mode.value==='paint'
+   apply.textContent=t(mode.value==='paint'?'Apply native path':mode.value==='edit'?'Update editable contour':'Create editable contour layer')
+   modeInfo.textContent=t(mode.value==='paint'?'Applying paints the existing raster layer in one Undo. Guide vertices and handles are not saved as editable vector paths.':mode.value==='edit'?'Re-render the saved native contour layer from its editable control points. Other layers are unchanged.':'Create a separate native contour layer whose vertices and curves can be reopened later. Existing raster artwork is unchanged.')
+   clear()
+ }
+ function loadRecipe(recipe){
+   if(!recipe)return
+   contours.splice(0,contours.length,...recipe.contours.map(c=>({points:[structuredClone(c.start),...c.segments.map(s=>structuredClone(s.to))],segments:[{kind:'line'},...c.segments.map(s=>{const {to,...q}=structuredClone(s);return q})],closed:c.closed})))
+   fillEnabled.checked=Boolean(recipe.fill);if(recipe.fill)fill.value=recipe.fill
+   strokeEnabled.checked=Boolean(recipe.stroke);if(recipe.stroke){stroke.value=recipe.stroke.color;startWidth.value=recipe.stroke.startWidth;endWidth.value=recipe.stroke.endWidth}
+   active=0;sync();clear()
+ }
  const clear=()=>{approved=null;apply.disabled=true;pictures.replaceChildren();status.textContent=''}
  const verify=()=>{if(!sameProject()||getVersion()!==initialVersion)throw Error(t('Project changed; reopen native path.'))}
  const safe=async fn=>{if(busy)return;busy=true;work.inert=true;try{await fn()}catch(e){clear();status.textContent=t(e.message??String(e))}finally{busy=false;work.inert=false}}
@@ -72,8 +93,35 @@ export function openNativePath({asset,layer,api,change,getVersion,sameProject,fo
    const c=contours[active];vertexCount.textContent=t('Vertices: {count}.',{count:c.points.length});undoVertex.disabled=!c.points.length
    refreshGuides()
  }
+ function pointAt(e){
+   const b=sourceView.getBoundingClientRect();return [Math.max(0,Math.min(asset.width-1,Math.floor((e.clientX-b.left)*asset.width/b.width))),Math.max(0,Math.min(asset.height-1,Math.floor((e.clientY-b.top)*asset.height/b.height)))]
+ }
+ function nearestHandle(e){
+   const b=sourceView.getBoundingClientRect(),k=Number(zoom.value),px=(e.clientX-b.left)*asset.width/b.width-.5,py=(e.clientY-b.top)*asset.height/b.height-.5
+   const c=contours[active],candidates=[]
+   c.points.forEach((p,i)=>candidates.push({p,set:v=>c.points[i]=v}))
+   for(const q of c.segments.slice(1))for(const key of ['control','control1','control2'])if(q?.[key])candidates.push({p:q[key],set:v=>q[key]=v})
+   const dist=h=>Math.hypot(h.p[0]-px,h.p[1]-py)
+   candidates.sort((a,b)=>dist(a)-dist(b));const nearest=candidates[0];return nearest&&dist(nearest)<=Math.max(1,12/k)?nearest:null
+ }
+ sourceView.onpointerdown=e=>{
+   if(pointMode.value!=='move'||busy||e.button!==0)return
+   const found=nearestHandle(e);if(!found){status.textContent=t('Choose a yellow vertex or blue control point.');return}
+   e.preventDefault();sourceView.setPointerCapture(e.pointerId);dragPoint={...found,original:found.p.slice(),pointerId:e.pointerId}
+ }
+ sourceView.onpointermove=e=>{
+   if(!dragPoint||dragPoint.pointerId!==e.pointerId)return
+   const p=pointAt(e);dragPoint.set(p);clear();refreshGuides()
+ }
+ function finishDrag(e,cancel=false){
+   if(!dragPoint||dragPoint.pointerId!==e.pointerId)return
+   if(cancel)dragPoint.set(dragPoint.original)
+   dragPoint=null;if(sourceView.hasPointerCapture(e.pointerId))sourceView.releasePointerCapture(e.pointerId);sync()
+ }
+ sourceView.onpointerup=e=>finishDrag(e);sourceView.onpointercancel=e=>finishDrag(e,true)
+ pointMode.onchange=()=>{sourceView.style.touchAction=pointMode.value==='move'?'none':'manipulation';sourceView.style.cursor=pointMode.value==='move'?'move':'crosshair'}
  const addPoint=(x,y)=>{const p=contours[active].points;if(p.length>=128){status.textContent=t('At most 128 vertices per contour.');return}if(p.at(-1)?.[0]===x&&p.at(-1)?.[1]===y)return;p.push([x,y]);contours[active].segments.push({kind:'line'});clear();sync()}
- sourceView.onclick=e=>{if(busy)return;const box=sourceView.getBoundingClientRect(),x=Math.floor((e.clientX-box.left)*asset.width/box.width),y=Math.floor((e.clientY-box.top)*asset.height/box.height);if(x>=0&&x<asset.width&&y>=0&&y<asset.height)addPoint(x,y)}
+ sourceView.onclick=e=>{if(busy||pointMode.value==='move')return;const box=sourceView.getBoundingClientRect(),x=Math.floor((e.clientX-box.left)*asset.width/box.width),y=Math.floor((e.clientY-box.top)*asset.height/box.height);if(x>=0&&x<asset.width&&y>=0&&y<asset.height)addPoint(x,y)}
  zoom.onchange=refreshGuides;contourList.onchange=()=>{active=Number(contourList.value);sync()};closed.onchange=()=>{contours[active].closed=closed.checked;clear();refreshGuides()}
  const addContour=button('Add contour',()=>{if(contours.length>=8)return;contours.push({points:[],segments:[],closed:true});active=contours.length-1;clear();sync()})
  const removeContour=button('Remove contour',()=>{if(contours.length===1)return;contours.splice(active,1);active=Math.max(0,active-1);clear();sync()})
@@ -90,32 +138,40 @@ export function openNativePath({asset,layer,api,change,getVersion,sameProject,fo
       if(!c.closed&&!strokeEnabled.checked)throw Error(t('Open paths need a stroke.'))
       return {start:c.points[0],segments:c.points.slice(1).map((to,i)=>({...c.segments[i+1],to})),closed:c.closed}
    })
-   return {assetId:asset.id,layerId:layer.id,contours:input,...(fillEnabled.checked?{fill:fill.value}:{}),...(strokeEnabled.checked?{stroke:{color:stroke.value,startWidth:startWidth.valueAsNumber,endWidth:endWidth.valueAsNumber}}:{})}
+   return {assetId:asset.id,...(mode.value==='paint'||mode.value==='edit'?{layerId:layer.id}:{}),...(mode.value!=='paint'?{name:contourName.value.trim()||t('Native contour')}:{ }),contours:input,...(fillEnabled.checked?{fill:fill.value}:{}),...(strokeEnabled.checked?{stroke:{color:stroke.value,startWidth:startWidth.valueAsNumber,endWidth:endWidth.valueAsNumber}}:{})}
  }
  const preview=button('Preview native path',()=>safe(async()=>{
    clear();verify();const args=collect();if(!args)return
-   const {result,version}=await api('draw.native_path_preview',{...args,expectedVersion:initialVersion})
+   const {result,version}=await api(mode.value==='paint'?'draw.native_path_preview':'native_contour.preview',{...args,expectedVersion:initialVersion})
    if(!dialog.open)return;verify();if(version!==initialVersion)throw Error(t('Project changed; reopen native path.'))
    const image=el('img');image.src='data:image/png;base64,'+result.data;image.alt=t('Native path preview');image.style.width=asset.width+'px';image.style.height=asset.height+'px'
    const figure=el('figure'),caption=el('figcaption',t('Native composite: {width} × {height} px (1×).',asset));figure.append(image,caption);pictures.append(figure)
    const outputZoom=el('select');outputZoom.append(...[1,2,4].map(n=>new Option(n+'×',String(n))))
    outputZoom.onchange=()=>{const scale=Number(outputZoom.value);image.style.width=asset.width*scale+'px';image.style.height=asset.height*scale+'px';caption.textContent=scale===1?t('Native composite: {width} × {height} px (1×).',asset):t('Native dimensions {width} × {height} px · {scale}× zoom.',{width:asset.width,height:asset.height,scale})}
    pictures.append(field('Native path output zoom',outputZoom))
-   approved={...args,expectedVersion:initialVersion,fingerprint:result.fingerprint};apply.disabled=false
-   status.textContent=t('Changed pixels: {changed}. Painted pixels: {painted}.',{changed:result.changedPixels,painted:result.paintPixels})
+   approved={args:{...args,expectedVersion:initialVersion,fingerprint:result.fingerprint},mode:mode.value};apply.disabled=false
+   status.textContent=t('Changed pixels: {changed}. Painted pixels: {painted}.',{changed:result.metrics?.changedPixels??result.changedPixels,painted:result.metrics?.paintPixels??result.paintPixels})
  }))
- const apply=button('Apply native path',()=>safe(async()=>{if(!approved)return;verify();const args=approved;clear();await change('draw.native_path',args);dialog.close()}));apply.className='primary';apply.disabled=true
+ const apply=button('Apply native path',()=>safe(async()=>{if(!approved)return;verify();const reviewed=approved;clear();await change(reviewed.mode==='paint'?'draw.native_path':'native_contour.apply',reviewed.args);dialog.close()}));apply.className='primary';apply.disabled=true
  const controls=el('div');controls.className='modular-part-actions';controls.append(preview,apply)
- for(const node of [fillEnabled,strokeEnabled,fill,stroke,startWidth,endWidth])node.addEventListener('input',clear)
+ for(const node of [fillEnabled,strokeEnabled,fill,stroke,startWidth,endWidth,contourName])node.addEventListener('input',clear)
+ mode.onchange=updateMode
  const addCoordinate=button('Add vertex',()=>{if(vertexX.reportValidity()&&vertexY.reportValidity())addPoint(vertexX.valueAsNumber,vertexY.valueAsNumber)})
  const contourActions=el('div');contourActions.className='modular-part-actions';contourActions.append(addContour,removeContour,undoVertex)
  const numericActions=el('div');numericActions.className='modular-part-actions';numericActions.append(addCoordinate)
  const header=el('header');header.className='modular-header';header.append(el('h2','Native polygon and path'),button('Close',()=>dialog.close()))
- work.append(el('p','Click exact pixels to add vertices, or enter X/Y. The guide is not the rendered image. Preview the native result before applying one editable stroke.'),field('Source preview zoom',zoom),source,
+ work.append(field('Native contour mode',mode),nameField,modeInfo,el('p','Click exact pixels to add vertices, or enter X/Y. The guide is not the rendered image. Preview the native result before applying one editable stroke.'),field('Source preview zoom',zoom),field('Point editing mode',pointMode),source,
    field('Selected contour',contourList),toggle('Closed contour',closed),contourActions,vertexCount,vertices,group(field('Vertex X (px)',vertexX),field('Vertex Y (px)',vertexY)),numericActions,
    el('p','Multiple closed contours use even-odd fill, so an inner contour can make a hole. Open paths require a stroke.'),toggle('Fill contour',fillEnabled),field('Fill color',fill),toggle('Stroke contour',strokeEnabled),
    group(field('Stroke color',stroke),field('Start width (px)',startWidth),field('End width (px)',endWidth)),controls,pictures,status)
- dialog.append(header,el('p',layer.name),el('p','Applying paints the existing raster layer in one Undo. Guide vertices and handles are not saved as editable vector paths.'),work)
- dialog.addEventListener('close',()=>dialog.remove(),{once:true});document.body.append(dialog);dialog.showModal();sync()
- safe(async()=>{verify();const {result}=await api('render.preview',{assetId:asset.id});if(dialog.open){verify();sourceImage.src='data:image/png;base64,'+result.data}})
+ dialog.append(header,el('p',layer?.name??''),work)
+ dialog.addEventListener('close',()=>dialog.remove(),{once:true});document.body.append(dialog);dialog.showModal();sync();updateMode()
+ safe(async()=>{verify();const {result}=await api('render.preview',{assetId:asset.id});if(!dialog.open)return;verify();sourceImage.src='data:image/png;base64,'+result.data
+   if(layer?.hasNativeContour){const r=await api('native_contour.inspect',{assetId:asset.id,layerId:layer.id});verify();if(!dialog.open)return
+     loadRecipe(r.result.recipe)
+     if(r.result.editable){mode.append(new Option(t('Edit saved contour layer'),'edit'));mode.value='edit';pointMode.value='move';pointMode.onchange()}
+     else{mode.value='create'}
+     updateMode();if(!r.result.editable)status.textContent=t('Saved contour cannot be replaced. Create a new layer instead.')+' '+t(r.result.reason??'')
+   }
+ })
 }

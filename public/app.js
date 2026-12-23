@@ -295,6 +295,7 @@ function options() {
   <div class="control"><span>${esc(t('Opacity'))}</span><input type="range" min="1" max="100" id="opacity" aria-label="${esc(t('Brush opacity'))}" value="${s.opacity}"><span id="pct">${s.opacity}%</span></div>
   ${s.tool === 'select' ? B('selectionOptions', 'scan', 'Selection controls', 'active') : B('brushSettings', 'brush', 'Brush settings', s.brush.name || s.radial > 1 ? 'active' : '')}
   ${['pencil','fill','line','rectangle','ellipse','gradient'].includes(s.tool)&&!s.paintTiles?B('inkMenu','droplet',inkLabels[s.inkMode],s.inkMode==='normal'?'':'active',inkLabels[s.inkMode]):''}
+  ${supportsMaterialBrushStudio(asset(),layer())?B('materialBrushToolbar','brush','Material brush studio','','Material brush studio'):''}
   ${s.inkMode==='shade-ramp'&&['pencil','fill','line','rectangle','ellipse'].includes(s.tool)&&!s.paintTiles?B('shadeStep','arrow-up-down',s.shadeStep===1?'Lighten':'Darken','active',s.shadeStep===1?'Lighten':'Darken'):''}
   ${asset().grid ? B('paintTiles', 'map', 'Paint terrain · right click for background', s.paintTiles ? 'active' : '') : asset().tileset ? B('makeMap', 'map', 'Build tilemap', 'soft', 'Tilemap') : ''}
   ${shape ? B('filled', 'paint-bucket', 'Fill shape', s.filled ? 'active' : '') : ''}${grow}
