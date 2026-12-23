@@ -1,0 +1,168 @@
+[
+  {
+    "id": "79788450-824",
+    "name": "Meadow broadleaf",
+    "size": [
+      64,
+      80
+    ],
+    "source": "Drawing",
+    "references": [],
+    "pivot": [
+      0.5,
+      0.875
+    ],
+    "collision": {
+      "x": 27,
+      "y": 61,
+      "width": 11,
+      "height": 10
+    },
+    "assetKeys": [
+      "id",
+      "name",
+      "projectId",
+      "width",
+      "height",
+      "layers",
+      "frames",
+      "references",
+      "category",
+      "description",
+      "tags",
+      "favorite",
+      "styleId",
+      "styleVersion",
+      "pixelScale",
+      "tileSize",
+      "worldScale",
+      "perspective",
+      "created",
+      "modified",
+      "version",
+      "source",
+      "license",
+      "provenance",
+      "anchor",
+      "pivot",
+      "status",
+      "approved",
+      "collision"
+    ],
+    "layers": [
+      {
+        "id": "0f31a101-08a",
+        "name": "Ground contact shadow",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "id": "491c5cc6-ac5",
+        "name": "Trunk · branches and roots",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "id": "10874b4d-593",
+        "name": "Canopy · silhouette and shade",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "id": "c070816d-389",
+        "name": "Canopy · crown planes",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "id": "56edd79b-3d4",
+        "name": "Canopy · leaf clusters",
+        "opacity": 1,
+        "visible": true
+      }
+    ],
+    "semiAlpha": 0,
+    "sha256": "bc1d546023aaeef0f4cea4f154aaaafb37d461edb3ca1bc5fb3ea28fdda17c43",
+    "withoutShadowSemiAlpha": 0
+  },
+  {
+    "id": "f9e448dd-65e",
+    "name": "Meadow granite",
+    "size": [
+      40,
+      32
+    ],
+    "source": "Drawing",
+    "references": [],
+    "pivot": [
+      0.5,
+      0.78125
+    ],
+    "collision": {
+      "x": 6,
+      "y": 14,
+      "width": 29,
+      "height": 12
+    },
+    "assetKeys": [
+      "id",
+      "name",
+      "projectId",
+      "width",
+      "height",
+      "layers",
+      "frames",
+      "references",
+      "category",
+      "description",
+      "tags",
+      "favorite",
+      "styleId",
+      "styleVersion",
+      "pixelScale",
+      "tileSize",
+      "worldScale",
+      "perspective",
+      "created",
+      "modified",
+      "version",
+      "source",
+      "license",
+      "provenance",
+      "anchor",
+      "pivot",
+      "status",
+      "approved",
+      "collision"
+    ],
+    "layers": [
+      {
+        "id": "4817dca9-b38",
+        "name": "Ground shadow",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "id": "eb1da419-816",
+        "name": "Rock · silhouette",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "id": "729f4944-df0",
+        "name": "Rock · faceted planes",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "id": "ef173481-1ed",
+        "name": "Rock · cracks and moss",
+        "opacity": 1,
+        "visible": true
+      }
+    ],
+    "semiAlpha": 0,
+    "sha256": "2eb3ba9adf42482f7b3f097d2773c374a63442830e4524ac5cdd0327c7b43609",
+    "withoutShadowSemiAlpha": 0
+  }
+]

@@ -1,0 +1,192 @@
+[
+  {
+    "id": "69763785-907",
+    "name": "Hearthstone workshop",
+    "size": [
+      96,
+      96
+    ],
+    "source": "Drawing",
+    "references": [],
+    "pivot": [
+      0.4375,
+      0.875
+    ],
+    "collision": {
+      "x": 15,
+      "y": 66,
+      "width": 66,
+      "height": 18
+    },
+    "assetKeys": [
+      "id",
+      "name",
+      "projectId",
+      "width",
+      "height",
+      "layers",
+      "frames",
+      "references",
+      "category",
+      "description",
+      "tags",
+      "favorite",
+      "styleId",
+      "styleVersion",
+      "pixelScale",
+      "tileSize",
+      "worldScale",
+      "perspective",
+      "created",
+      "modified",
+      "version",
+      "source",
+      "license",
+      "provenance",
+      "anchor",
+      "pivot",
+      "status",
+      "approved",
+      "collision"
+    ],
+    "layers": [
+      {
+        "id": "344b3d13-19d",
+        "name": "Ground shadow",
+        "opacity": 0.42,
+        "visible": true
+      },
+      {
+        "id": "0f086f96-89b",
+        "name": "Stone and plaster walls",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "id": "393c305b-84c",
+        "name": "Timber beams and eaves",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "id": "71d009d0-7c8",
+        "name": "Warm shingled roof",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "id": "9a91eb40-d6e",
+        "name": "Door and glazing",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "id": "61b44f6f-8e8",
+        "name": "Chimney and workshop details",
+        "opacity": 1,
+        "visible": true
+      }
+    ],
+    "semiAlpha": 352,
+    "sha256": "6815835cc806eb0e1f7cf54aef4dc1e4b7851973086ec4b70a56749549916a24",
+    "withoutShadowSemiAlpha": 0
+  },
+  {
+    "id": "43b41fcd-561",
+    "name": "Brookside draw well",
+    "size": [
+      52,
+      56
+    ],
+    "source": "Drawing",
+    "references": [],
+    "pivot": [
+      0.5,
+      0.8928571428571429
+    ],
+    "collision": {
+      "x": 9,
+      "y": 32,
+      "width": 34,
+      "height": 17
+    },
+    "assetKeys": [
+      "id",
+      "name",
+      "projectId",
+      "width",
+      "height",
+      "layers",
+      "frames",
+      "references",
+      "category",
+      "description",
+      "tags",
+      "favorite",
+      "styleId",
+      "styleVersion",
+      "pixelScale",
+      "tileSize",
+      "worldScale",
+      "perspective",
+      "created",
+      "modified",
+      "version",
+      "source",
+      "license",
+      "provenance",
+      "anchor",
+      "pivot",
+      "status",
+      "approved",
+      "collision"
+    ],
+    "layers": [
+      {
+        "id": "876f42c9-5e9",
+        "name": "Ground shadow",
+        "opacity": 0.42,
+        "visible": true
+      },
+      {
+        "id": "9c439304-588",
+        "name": "Curved stone foundation",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "id": "500e9453-c70",
+        "name": "Recessed circular rim and water",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "id": "e0d409da-70c",
+        "name": "Timber posts and crank",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "id": "5c49fbfd-0c2",
+        "name": "Shingled canopy",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "id": "d928c5ae-5dd",
+        "name": "Rope and bucket",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "id": "e816e6a2-628",
+        "name": "Moss and wear",
+        "opacity": 1,
+        "visible": true
+      }
+    ],
+    "semiAlpha": 164,
+    "sha256": "175b430836e5967de5437c57b4da81f9a247e9c3ad69d9d84517a9e938102172",
+    "withoutShadowSemiAlpha": 0
+  }
+]

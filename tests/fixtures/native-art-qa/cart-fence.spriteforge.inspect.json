@@ -1,0 +1,174 @@
+[
+  {
+    "id": "native-oak-cart",
+    "name": "Oak handcart",
+    "size": [
+      72,
+      48
+    ],
+    "source": "Drawing",
+    "references": [],
+    "pivot": [
+      0.4861111111111111,
+      0.8958333333333334
+    ],
+    "collision": {
+      "x": 15,
+      "y": 30,
+      "width": 39,
+      "height": 13
+    },
+    "assetKeys": [
+      "id",
+      "name",
+      "projectId",
+      "width",
+      "height",
+      "layers",
+      "frames",
+      "references",
+      "category",
+      "description",
+      "tags",
+      "favorite",
+      "styleId",
+      "styleVersion",
+      "pixelScale",
+      "tileSize",
+      "worldScale",
+      "perspective",
+      "created",
+      "modified",
+      "version",
+      "source",
+      "license",
+      "provenance",
+      "anchor",
+      "pivot",
+      "status",
+      "approved",
+      "collision"
+    ],
+    "layers": [
+      {
+        "id": "5929c5c1-9bb",
+        "name": "Ground shadow",
+        "opacity": 0.35,
+        "visible": true
+      },
+      {
+        "id": "72470e46-cd5",
+        "name": "Far wheel and axle",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "id": "c80a655e-0fe",
+        "name": "Axle frame and hand shafts",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "id": "a6a11ab6-efe",
+        "name": "Open planked load bed",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "id": "8b34c91b-f72",
+        "name": "Brackets and fasteners",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "id": "5905bc22-d70",
+        "name": "Near wheel and hub",
+        "opacity": 1,
+        "visible": true
+      }
+    ],
+    "semiAlpha": 166,
+    "sha256": "7e8f92145710f921fc7def928a7706aa3e10abc0f501658a915b69fdea3185fa",
+    "withoutShadowSemiAlpha": 0
+  },
+  {
+    "id": "native-oak-fence",
+    "name": "Oak fence straight module",
+    "size": [
+      32,
+      32
+    ],
+    "source": "Drawing",
+    "references": [],
+    "pivot": [
+      0.5,
+      0.875
+    ],
+    "collision": {
+      "x": 0,
+      "y": 23,
+      "width": 32,
+      "height": 5
+    },
+    "assetKeys": [
+      "id",
+      "name",
+      "projectId",
+      "width",
+      "height",
+      "layers",
+      "frames",
+      "references",
+      "category",
+      "description",
+      "tags",
+      "favorite",
+      "styleId",
+      "styleVersion",
+      "pixelScale",
+      "tileSize",
+      "worldScale",
+      "perspective",
+      "created",
+      "modified",
+      "version",
+      "source",
+      "license",
+      "provenance",
+      "anchor",
+      "pivot",
+      "status",
+      "approved",
+      "collision"
+    ],
+    "layers": [
+      {
+        "id": "bc766466-78b",
+        "name": "Ground shadow",
+        "opacity": 0.35,
+        "visible": true
+      },
+      {
+        "id": "08c798c7-339",
+        "name": "Two continuous rails",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "id": "c08b686d-247",
+        "name": "Centre post and matched edge half-posts",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "id": "c51e42e2-1c3",
+        "name": "Joinery and nail heads",
+        "opacity": 1,
+        "visible": true
+      }
+    ],
+    "semiAlpha": 40,
+    "sha256": "e1f69b7ac33e7cec1031f4752e5f44c1d03d37d47dd66da6f072ba4e7bd8f336",
+    "withoutShadowSemiAlpha": 0
+  }
+]

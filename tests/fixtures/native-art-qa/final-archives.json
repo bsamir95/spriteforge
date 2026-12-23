@@ -1,0 +1,96 @@
+{
+  "results": {
+    "house": {
+      "layers": 6,
+      "pivot": [
+        0.4375,
+        0.875
+      ],
+      "collision": {
+        "x": 15,
+        "y": 66,
+        "width": 66,
+        "height": 18
+      },
+      "exactPNG": true,
+      "sha256": "6815835cc806eb0e1f7cf54aef4dc1e4b7851973086ec4b70a56749549916a24"
+    },
+    "well": {
+      "layers": 7,
+      "pivot": [
+        0.5,
+        0.8928571428571429
+      ],
+      "collision": {
+        "x": 9,
+        "y": 32,
+        "width": 34,
+        "height": 17
+      },
+      "exactPNG": true,
+      "sha256": "175b430836e5967de5437c57b4da81f9a247e9c3ad69d9d84517a9e938102172"
+    },
+    "tree": {
+      "layers": 5,
+      "pivot": [
+        0.5,
+        0.875
+      ],
+      "collision": {
+        "x": 27,
+        "y": 61,
+        "width": 11,
+        "height": 10
+      },
+      "exactPNG": true,
+      "sha256": "bc1d546023aaeef0f4cea4f154aaaafb37d461edb3ca1bc5fb3ea28fdda17c43"
+    },
+    "rock": {
+      "layers": 4,
+      "pivot": [
+        0.5,
+        0.78125
+      ],
+      "collision": {
+        "x": 6,
+        "y": 14,
+        "width": 29,
+        "height": 12
+      },
+      "exactPNG": true,
+      "sha256": "2eb3ba9adf42482f7b3f097d2773c374a63442830e4524ac5cdd0327c7b43609"
+    },
+    "cart": {
+      "layers": 6,
+      "pivot": [
+        0.4861111111111111,
+        0.8958333333333334
+      ],
+      "collision": {
+        "x": 15,
+        "y": 30,
+        "width": 39,
+        "height": 13
+      },
+      "exactPNG": true,
+      "sha256": "7e8f92145710f921fc7def928a7706aa3e10abc0f501658a915b69fdea3185fa"
+    },
+    "fence": {
+      "layers": 4,
+      "pivot": [
+        0.5,
+        0.875
+      ],
+      "collision": {
+        "x": 0,
+        "y": 23,
+        "width": 32,
+        "height": 5
+      },
+      "exactPNG": true,
+      "sha256": "e1f69b7ac33e7cec1031f4752e5f44c1d03d37d47dd66da6f072ba4e7bd8f336"
+    }
+  },
+  "reopened": true,
+  "allSix": true
+}
