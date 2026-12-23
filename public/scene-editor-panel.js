@@ -71,7 +71,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     '<label class="control">'+label('Library prop')+'<select name="brushLibraryAsset">'+choices(props.filter(a=>!a.styleFamily))+'</select></label>'+
     btn('brushAddMember','Add family member')+'<div id="stage-brush-library-members"></div>'+
     '<label class="control">'+label('Saved brush preset')+'<select name="brushPreset"><option value="">'+label('Choose preset')+'</option></select></label>'+
-    '<div class="row">'+btn('brushLoadPreset','Load brush preset')+'</div>'+
+    '<div class="row">'+btn('brushLoadPreset','Load brush preset')+btn('brushDeletePreset','Delete selected brush preset')+btn('brushResetFamily','Start new family')+'</div>'+
     '<label class="control">'+label('Preset name')+'<input name="brushPresetName" maxlength="96"></label><div class="row">'+btn('brushNewPreset','Save new brush preset')+btn('brushUpdatePreset','Update selected preset')+'</div>'+
     '<p id="stage-brush-preset-status" role="status"></p></div><div class="split"><label class="control">'+label('Seed')+
     '<input name="brushSeed" type="number" min="0" max="2147483647" step="1" value="42"></label><label class="control">'+label('Brush radius (px)')+
@@ -107,7 +107,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     if(saved.some(a=>a.id===selectedId))f.stageSaved.value=selectedId
   }
   let reviewedVariants=null, variantMembers=[], reviewedBrush=null, brushPoints=[], brushPointer=null
-  let libraryMembers=[],brushPresets=[],loadedPresetId=null,activePresetId=null
+  let libraryMembers=[],brushPresets=[],loadedPresetId=null,activePresetId=null,loadedPresetStatus=null
   function clearVariants(){
     reviewedVariants=null
     $('#stage-variant-images').replaceChildren()
@@ -156,7 +156,8 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
   const chosenBrush=()=>f.brushSource.value==='library'?libraryMembers:variantMembers.filter(m=>[...$('#stage-brush-members').querySelectorAll('input:checked')].some(v=>v.value===m.assetId))
   const presetStatus=(key,params)=>{if(current())$('#stage-brush-preset-status').textContent=t(key,params)}
   function invalidatePreset(){
-    if(activePresetId){activePresetId=null;presetStatus('Preset settings changed. Save again to reuse these edits.')}
+    if(activePresetId&&loadedPresetStatus==='ready'){activePresetId=null;presetStatus('Preset settings changed. Save again to reuse these edits.')}
+    else if(loadedPresetStatus==='stale'||loadedPresetStatus==='missing')presetStatus('Preset needs review: {status}.',{status:t(loadedPresetStatus)})
     clearBrush()
   }
   async function refreshPresets(){
@@ -185,10 +186,21 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
       const a=availableLibrary().find(a=>a.id===member.assetId),row=document.createElement('fieldset')
       const legend=document.createElement('legend');legend.textContent=(a?.name??member.assetId)+' · '+(a?a.width+' × '+a.height:t('Missing asset'));row.append(legend)
       const metadata=document.createElement('p');metadata.className='muted'
-      metadata.textContent=a?t('Asset anchor: {x}, {y} (normalized).',{x:a.anchor?.[0]??0.5,y:a.anchor?.[1]??1})+(a.collision?' · '+t('Asset collision (canvas): {x}, {y}, {width} × {height}',a.collision):' · '+t('No collision')):t('Missing asset')
+      metadata.textContent=a?t('Asset anchor: {x}, {y} (normalized).',{x:a.anchor?.[0]??0.5,y:a.anchor?.[1]??1})+' · '+t('Asset pivot: {x}, {y} (normalized).',{x:a.pivot?.[0]??0.5,y:a.pivot?.[1]??0.5})+(a.collision?' · '+t('Asset collision (canvas): {x}, {y}, {width} × {height}',a.collision):' · '+t('No collision')):t('Missing asset')
       row.append(metadata)
+      if(a?.collision){
+        const {x,y,width,height}=a.collision,dx=x+width/2-member.anchor[0],dy=y+height/2-member.anchor[1]
+        const note=document.createElement('p');note.className='muted'
+        if(![width,height].every(v=>Number.isInteger(v)&&v>=1&&v<=64)||Math.abs(dx)>256||Math.abs(dy)>256)
+          note.textContent=t('Asset collision exceeds native brush limits. Choose the local collision manually.')
+        else if(!Number.isInteger(dx)||!Number.isInteger(dy))note.textContent=t('Asset collision center is fractional. Review the nearest integer offsets before saving.')
+        if(note.textContent)row.append(note)
+      }
       if(a){const scale=document.createElement('p');scale.className='muted';scale.textContent=t('Pixel scale: {pixel}. World scale: {world}. Perspective: {perspective}.',{pixel:a.pixelScale??'?',world:a.worldScale??'?',perspective:a.perspective??'?'})+' · '+t('Review palette and style consistency.');row.append(scale)}
       row.append(libraryField('Native anchor X (px)',member.anchor[0],0,a?.width??256,v=>member.anchor[0]=v),libraryField('Native anchor Y (px)',member.anchor[1],0,a?.height??256,v=>member.anchor[1]=v))
+      if(a?.pivot){row.append(libraryButton('Use asset pivot as native anchor',()=>{
+        member.anchor=[Math.round(a.pivot[0]*a.width),Math.round(a.pivot[1]*a.height)]
+      }));const note=document.createElement('p');note.className='muted';note.textContent=t('Changing the native anchor does not move local collision offsets automatically.');row.append(note)}
       const mode=document.createElement('select');mode.setAttribute('aria-label',t('Member collision'))
       for(const [value,key] of [['none','No collision'],['center','Centered collision'],['local','Local collision footprints']])mode.append(new Option(t(key),value))
       mode.value=member.collision?'center':member.collisionFootprints?'local':'none'
@@ -263,9 +275,10 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     $('#stage-brush-members').hidden=libraryMode
     $('[data-stage=brushAddMember]').disabled=busy||libraryMembers.length>=8||!f.brushLibraryAsset.value||libraryMembers.some(m=>m.assetId===f.brushLibraryAsset.value)
     $('[data-stage=brushLoadPreset]').disabled=busy||!f.brushPreset.value
+    $('[data-stage=brushDeletePreset]').disabled=busy||!f.brushPreset.value
     $('[data-stage=brushNewPreset]').disabled=busy||!libraryMembers.length||!f.brushPresetName.value.trim()
     $('[data-stage=brushUpdatePreset]').disabled=busy||!loadedPresetId||!libraryMembers.length||!f.brushPresetName.value.trim()
-    $('[data-stage=brushPreview]').disabled=busy||!state()||chosenBrush().length<1||chosenBrush().length>8||!brushPoints.length||scene?.props.length>=32
+    $('[data-stage=brushPreview]').disabled=busy||!state()||(libraryMode&&['stale','missing'].includes(loadedPresetStatus))||chosenBrush().length<1||chosenBrush().length>8||!brushPoints.length||scene?.props.length>=32
     $('[data-stage=brushSave]').disabled=busy||!state()||!reviewedBrush||reviewedBrush.version!==s.version||reviewedBrush.revision!==revision||!!editing?.approved
     $('[data-stage=brushStart]').disabled=busy||!state()
     $('[data-stage=brushStop]').disabled=busy||f.stageMode.value!=='brush'
@@ -518,10 +531,26 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
       const normalized=a.anchor??[0.5,1],anchor=[Math.round(normalized[0]*a.width),Math.round(normalized[1]*a.height)]
       const m={assetId:a.id,anchor}
       if(a.collision){
-        const {x,y,width,height}=a.collision
-        m.collisionFootprints=[{dx:x+width/2-anchor[0],dy:y+height/2-anchor[1],width,height}]
+        const {x,y,width,height}=a.collision,dx=Math.round(x+width/2-anchor[0]),dy=Math.round(y+height/2-anchor[1])
+        if([width,height].every(v=>Number.isInteger(v)&&v>=1&&v<=64)&&Math.abs(dx)<=256&&Math.abs(dy)<=256)m.collisionFootprints=[{dx,dy,width,height}]
       }
       libraryMembers.push(m);invalidatePreset();renderLibraryMembers();controls();return
+    }
+    if(key==='brushDeletePreset'){
+      const id=f.brushPreset.value
+      if(!id)return
+      busy=true;controls()
+      try{
+        await change('scene.prop_brush_preset.delete',{presetId:id})
+        if(!current())return
+        if(loadedPresetId===id){loadedPresetId=null;activePresetId=null;loadedPresetStatus=null;f.brushPresetName.value=''}
+        f.brushPreset.value='';clearBrush();presetStatus('Brush preset removed. Source assets and scenes are unchanged.');schedule();await refreshPresets()
+      }catch(e){error(e)}finally{busy=false;if(current())controls()}
+      return
+    }
+    if(key==='brushResetFamily'){
+      libraryMembers=[];loadedPresetId=null;activePresetId=null;loadedPresetStatus=null
+      f.brushPreset.value='';f.brushPresetName.value='';clearBrush();renderLibraryMembers();presetStatus('New unsaved brush family.');controls();return
     }
     if(['brushLoadPreset','brushNewPreset','brushUpdatePreset'].includes(key)){
       if(key!=='brushLoadPreset'&&(!validLibrary()||![f.brushSeed,f.brushRadius,f.brushSpacing,f.brushCount,f.brushDistance].every(i=>i.reportValidity())))return
@@ -542,7 +571,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
         f.brushPresetName.value=preset.name;f.brushSource.value='library';loadBrushSettings(preset.settings);clearBrush();renderLibraryMembers();paintBrush()
         await refreshPresets()
         const stateOf=brushPresets.find(p=>p.id===preset.id)?.status??preset.status
-        activePresetId=preset.id
+        activePresetId=preset.id;loadedPresetStatus=stateOf
         presetStatus(stateOf==='ready'?'Brush preset ready.':'Preset needs review: {status}.',{status:t(stateOf??'stale')})
         if(stateOf!=='ready'&&preset.issues?.length)$('#stage-brush-preset-status').textContent+=' '+preset.issues.map(issue=>assetName(issue.assetId)+': '+t(issue.reason)).join(' · ')
       }catch(e){error(e)}finally{busy=false;if(current())controls()}
@@ -582,7 +611,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     }
     if(key==='brushPreview'||key==='brushSave'){
       if(!state())return
-      if(key==='brushPreview'&&f.brushSource.value==='library'&&!validLibrary())return
+      if(key==='brushPreview'&&f.brushSource.value==='library'&&(['stale','missing'].includes(loadedPresetStatus)||!validLibrary()))return
       if(key==='brushPreview'&&![f.brushSeed,f.brushRadius,f.brushSpacing,f.brushCount,f.brushDistance].every(i=>i.reportValidity()))return
       if(key==='brushSave'&&(!reviewedBrush||reviewedBrush.version!==s.version||reviewedBrush.revision!==revision||!f.stageName.reportValidity()))return
       const version=s.version,ticket=revision
@@ -616,7 +645,14 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
           brushPoints=[];f.stageMode.value='spawn'
           refreshSaved();syncProps();schedule()
         }
-      }catch(e){clearBrush();error(e)}
+      }catch(e){
+        if(activePresetId&&key==='brushPreview'&&e.code==='CONFLICT'){
+          try{const {result}=await api('scene.prop_brush_preset.get',{presetId:activePresetId});loadedPresetStatus=result.preset.status
+            if(loadedPresetStatus!=='ready')presetStatus('Preset needs review: {status}.',{status:t(loadedPresetStatus)})}
+          catch{}
+        }
+        clearBrush();error(e)
+      }
       finally{busy=false;if(current())controls()}
       return
     }

@@ -1,5 +1,14 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Asset pivot: {x}, {y} (normalized).": ["Obyektin pivot nöqtəsi: {x}, {y} (normallaşdırılmış).","Pivot объекта: {x}, {y} (нормализованный)."],
+  "Use asset pivot as native anchor": ["Obyektin pivot nöqtəsini daxili dayaq kimi seç","Использовать pivot объекта как исходную опору"],
+  "Changing the native anchor does not move local collision offsets automatically.": ["Daxili dayaq dəyişdikdə yerli toqquşmanın sürüşməsi avtomatik dəyişmir.","Изменение исходной опоры не смещает локальные коллизии автоматически."],
+  "Delete selected brush preset": ["Seçilmiş fırça ayarını sil","Удалить выбранный пресет кисти"],
+  "Brush preset removed. Source assets and scenes are unchanged.": ["Fırça ayarı silindi. Mənbə obyektlər və səhnələr dəyişmədi.","Пресет кисти удалён. Исходные объекты и сцены не изменены."],
+  "Asset collision center is fractional. Review the nearest integer offsets before saving.": ["Obyektin toqquşma mərkəzi kəsrlidir. Saxlamazdan əvvəl ən yaxın tam piksel sürüşmələrini yoxlayın.", "Центр коллизии дробный. Проверьте ближайшие целочисленные смещения перед сохранением."],
+  "Asset collision exceeds native brush limits. Choose the local collision manually.": ["Obyektin toqquşması fırçanın daxili hədlərini aşır. Yerli toqquşmanı əl ilə seçin.", "Коллизия объекта превышает ограничения кисти. Выберите локальную коллизию вручную."],
+  "New unsaved brush family.": ["Yeni saxlanmamış fırça ailəsi.", "Новое несохранённое семейство кисти."],
+  "Start new family": ["Yeni ailə başlat", "Создать новое семейство"],
   "Review palette and style consistency.": ["Palitra və üslub uyğunluğunu yoxlayın.", "Проверьте согласованность палитры и стиля."],
   "Pixel scale: {pixel}. World scale: {world}. Perspective: {perspective}.": ["Piksel miqyası: {pixel}. Dünya miqyası: {world}. Perspektiv: {perspective}.", "Масштаб пикселя: {pixel}. Масштаб мира: {world}. Перспектива: {perspective}."],
   "Choose library assets without placing them. Review native anchor, collision, scale and style before saving. Assets are never resized. Terrain classes 0/1 depend on each map.": ["Obyektləri yerləşdirmədən kitabxanadan seçin. Saxlamazdan əvvəl daxili dayaq, toqquşma, miqyas və üslubu yoxlayın. Obyektlərin ölçüsü dəyişdirilmir. 0/1 zəmin sinifləri hər xəritədən asılıdır.", "Выберите объекты из библиотеки без размещения. Перед сохранением проверьте опору, коллизии, масштаб и стиль. Размер объектов не меняется. Классы terrain 0/1 зависят от карты."],

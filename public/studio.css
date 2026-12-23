@@ -1670,3 +1670,7 @@ body.focus #first-use { display: none; }
 .clip-cleanup .actions { flex-wrap: wrap; }
 #linked-recolor { margin: 10px 0; }
 #sync-preview img { display: block; max-width: 100%; max-height: 250px; image-rendering: pixelated; }
+
+#stage-brush .row { display:flex; flex-wrap:wrap; gap:8px; }
+#stage-brush .row button { min-height:36px; white-space:normal; }
+@media(max-width:600px){#stage-brush .row button { min-height:44px; flex:1 1 120px; }}
