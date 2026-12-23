@@ -28,5 +28,5 @@ test('every statically imported browser module is served by the production HTTP 
    queue.push(dependency.pathname)
   }
  }
- for(const path of ['/reference-multipart-panel.js','/reference-guided-panel.js','/reference-vision-panel.js','/reference-style-panel.js','/reference-vision-refinement.js'])assert.ok(seen.has(path),path)
+ for(const path of ['/reference-multipart-panel.js','/reference-guided-panel.js','/reference-vision-panel.js','/reference-style-panel.js','/reference-vision-refinement.js','/reference-material-panel.js'])assert.ok(seen.has(path),path)
 })
