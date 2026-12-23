@@ -132,3 +132,51 @@ test('SDK, CLI, REST and compact/lean MCP return same one PNG and reviewed modul
   assert.equal(run('render.preview',{assetId:out.structuredContent.result.assetId}).result.data,want.data)
  }finally{await client.close();await server.stop();sdk.close()}
 })
+test('custom registered component sockets align exact native points, require mutual kind compatibility and survive project and editable asset transfer',t=>{
+ const {e,run,wall,roof,door,recipe}=fixture(t)
+ const define=(m,kind,sockets)=>run('modular_component.register',{assetId:m.id,definition:{kind,sockets},expectedVersion:run('workspace.inspect').version})
+ const original=run('render.preview',{assetId:wall.id}).result.data
+ define(wall,'custom-masonry',[{name:'top',point:[6,0],accepts:['custom-roof']},{name:'entrance',point:[6,4],accepts:['custom-door']}])
+ define(roof,'custom-roof',[{name:'base',point:[4,6],accepts:['custom-masonry']}])
+ define(door,'custom-door',[{name:'head',point:[2,0],accepts:['custom-masonry']}])
+ assert.equal(run('render.preview',{assetId:wall.id}).result.data,original)
+ const attachRecipe={...recipe,parts:[
+  recipe.parts[0],
+  {sourceAssetId:roof.id,layerIds:roof.layerIds,attachment:{parentPart:0,parentSocket:'top',socket:'base'}},
+  {sourceAssetId:door.id,layerIds:door.layerIds,attachment:{parentPart:0,parentSocket:'entrance',socket:'head'}},
+ ]}
+ const ver=()=>run('workspace.inspect').version
+ const preview=run('modular_assembly.preview',{recipe:attachRecipe,expectedVersion:ver()}).result
+ assert.deepEqual(preview.partPlacements.map(p=>p.origin),[[10,14],[12,8],[14,18]])
+ assert.deepEqual(preview.partPlacements[1].target,[16,14])
+ assert.equal(preview.data,run('modular_assembly.preview',{recipe,expectedVersion:ver()}).result.data)
+ const saved=run('modular_assembly.apply',{recipe:preview.recipe,expectedVersion:ver(),fingerprint:preview.fingerprint}).result
+ assert.equal(run('render.preview',{assetId:saved.assetId}).result.data,preview.data)
+ const exported=run('editable_asset.export',{assetId:wall.id}).result
+ const packagePreview=run('editable_asset.preview',{data:exported.data})
+ assert.deepEqual(packagePreview.result.metadata.modularComponent,run('asset.inspect',{assetId:wall.id}).result.asset.modularComponent)
+ const restored=run('editable_asset.restore',{data:exported.data,fingerprint:packagePreview.result.fingerprint,expectedVersion:packagePreview.version}).result.asset
+ assert.deepEqual(restored.modularComponent,packagePreview.result.metadata.modularComponent)
+ const portable=run('project.export_file').result
+ const imported=run('project.import_file',{data:portable.data}).result.id
+ const reopened=run('modular_assembly.preview',{projectId:imported,recipe:attachRecipe,expectedVersion:run('workspace.inspect',{projectId:imported}).version}).result
+ assert.equal(reopened.data,preview.data)
+ const badReg=(def,pattern)=>{
+  const v=ver(),res=e.call('modular_component.register',{assetId:roof.id,definition:def,expectedVersion:v})
+  assert.equal(res.ok,false);assert.match(res.error.message,pattern);assert.equal(ver(),v)
+ }
+ badReg({kind:'custom-roof',sockets:[{name:'base',point:[9,6],accepts:['custom-masonry']}]},/outside the native source/)
+ badReg({kind:'custom-roof',sockets:[{name:'base',point:[4,6],accepts:['custom-masonry','custom-masonry']}]},/Duplicate accepted/)
+ const badPlan=(part,pattern)=>{
+  const v=ver(),res=e.call('modular_assembly.preview',{recipe:{...attachRecipe,parts:[attachRecipe.parts[0],part]},expectedVersion:v})
+  assert.equal(res.ok,false);assert.match(res.error.message,pattern);assert.equal(ver(),v)
+ }
+ badPlan({...attachRecipe.parts[1],attachment:{parentPart:1,parentSocket:'top',socket:'base'}},/earlier part/)
+ badPlan({...attachRecipe.parts[1],attachment:{parentPart:0,parentSocket:'not-real',socket:'base'}},/does not exist/)
+ badPlan({...attachRecipe.parts[1],attachment:{parentPart:0,parentSocket:'entrance',socket:'base'}},/compatibility/)
+ define(roof,'custom-roof',[{name:'base',point:[4,6],accepts:['unrelated']}])
+ badPlan(attachRecipe.parts[1],/compatibility/)
+ run('modular_component.register',{assetId:roof.id,definition:null})
+ badPlan(attachRecipe.parts[1],/registered custom/)
+ assert.equal(run('modular_assembly.preview',{recipe,expectedVersion:ver()}).result.data,preview.data,'Unregistered manual source still works')
+})

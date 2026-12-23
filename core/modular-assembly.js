@@ -1,16 +1,17 @@
 import { createHash } from 'node:crypto'
-import { id, int, label, register, result, z } from './registry.js'
+import { edit, id, int, label, register, result, z } from './registry.js'
 import { bitmap, blit, bounds, check, png } from './raster.js'
 import { digest, findAsset } from './store.js'
 import { orderedLayers } from './layer-placement.js'
+import { modularComponentSchema, normalizeModularComponent } from './modular-component-schema.js'
 
 const maxSide=256,maxLayers=24
 const nativePoint=z.tuple([int(0,maxSide),int(0,maxSide)])
-const partSchema=z.strictObject({
-  sourceAssetId:id, layerIds:z.array(id).min(1).max(8),
-  x:int(-maxSide,maxSide), y:int(-maxSide,maxSide),
-  sourceAnchor:nativePoint.optional(), name:label.optional(),
-})
+const partFields={sourceAssetId:id,layerIds:z.array(id).min(1).max(8),name:label.optional()}
+const partSchema=z.union([
+  z.strictObject({...partFields,x:int(-maxSide,maxSide),y:int(-maxSide,maxSide),sourceAnchor:nativePoint.optional()}),
+  z.strictObject({...partFields,attachment:z.strictObject({parentPart:int(0,11),parentSocket:id,socket:id})})
+])
 const recipeSchema=z.strictObject({
   name:label,width:int(1,maxSide),height:int(1,maxSide),category:label.default('Props'),
   pivot:nativePoint.optional(),
@@ -31,6 +32,16 @@ function staticAsset(a){
     a.layers.every(l=>!l.mask&&!l.vector&&!l.attachment&&l.blend==='normal'&&Number.isInteger(l.x)&&Number.isInteger(l.y)),
     'Modular assembly requires a standalone static native raster source (max 256px), without masks, vectors, rigs, attachments or frame transforms')
 }
+edit('modular_component.register',
+  'Register or clear a custom native component descriptor on an existing editable static asset. Arbitrary kinds and named pixel sockets declare exact compatible kinds; no pixels, game sockets or collision data change.',
+  {definition:modularComponentSchema.nullable()},{definition:{kind:'roof',sockets:[{name:'base',point:[12,20],accepts:['wall']}]}},(c,o,a)=>{
+    if(o.definition===null)delete a.modularComponent
+    else {
+      staticAsset(a)
+      a.modularComponent=normalizeModularComponent(o.definition,a.width,a.height)
+    }
+    return {definition:a.modularComponent??null}
+  })
 function checkPalette(image,locked){
   if(!locked)return
   for(let i=0;i<image.data.length;i+=4)if(image.data[i+3])
@@ -58,7 +69,7 @@ function plan(c,o){
   const requested=o.recipe.parts.reduce((n,m)=>n+m.layerIds.length,0)
   check(requested<=maxLayers,'Assembled drafts can have at most 24 layers')
   const locked=p.style.locked?new Set(p.style.palette.map(v=>parseInt(v.slice(1),16))):null
-  const combined=bitmap(w,h),layers=[],placements=[],parts=[],usedNames=new Set(),metadata={},sourceStamps=[]
+  const combined=bitmap(w,h),layers=[],placements=[],parts=[],partPlacements=[],usedNames=new Set(),metadata={},sourceStamps=[]
   for(const [partIndex,part] of o.recipe.parts.entries()){
     const a=findAsset(p,part.sourceAssetId);staticAsset(a)
     for(const key of scaleFields){
@@ -66,15 +77,31 @@ function plan(c,o){
       check(metadata[key]===undefined||value===undefined||metadata[key]===value,'Sources must share native pixel/world scale and perspective')
       if(value!==undefined)metadata[key]=value
     }
-    const anchor=part.sourceAnchor??[0,0]
+    const definition=a.modularComponent?normalizeModularComponent(a.modularComponent,a.width,a.height):null
+    let anchor=part.sourceAnchor??[0,0],target=[part.x,part.y],attachment
+    if(part.attachment){
+      attachment=part.attachment
+      check(attachment.parentPart<partIndex,'Attach to an earlier part in bottom-to-top order')
+      const parentPlacement=partPlacements[attachment.parentPart]
+      const parent=parentPlacement?.definition
+      check(definition&&parent,'Attached modules need registered custom component definitions')
+      const parentSocket=parent.sockets.find(s=>s.name===attachment.parentSocket)
+      const socket=definition.sockets.find(s=>s.name===attachment.socket)
+      check(parentSocket&&socket,'Named modular attachment socket does not exist')
+      check(parentSocket.accepts.includes(definition.kind)&&socket.accepts.includes(parent.kind),'Module kind compatibility rejected by attachment sockets')
+      anchor=socket.point
+      target=[parentPlacement.origin[0]+parentSocket.point[0],parentPlacement.origin[1]+parentSocket.point[1]]
+    }
     check(anchor[0]<=a.width&&anchor[1]<=a.height,'Source anchor is outside its canvas')
-    const ox=part.x-anchor[0],oy=part.y-anchor[1]
+    const ox=target[0]-anchor[0],oy=target[1]-anchor[1]
+    partPlacements.push({partIndex,sourceAssetId:a.id,definition,origin:[ox,oy],sourceAnchor:anchor,target,
+      ...(attachment?{attachment}: {})})
     const picked=new Set(part.layerIds)
     check(picked.size===part.layerIds.length,'Choose each source layer only once per part')
     const chosen=orderedLayers(a.layers,a.frames[0].layerOrder).filter(l=>picked.has(l.id))
     check(chosen.length===picked.size,'A requested source layer does not exist')
     const partName=part.name??a.name
-    parts.push({sourceAssetId:a.id,layerIds:chosen.map(l=>l.id),x:part.x,y:part.y,sourceAnchor:anchor,name:partName})
+    parts.push({sourceAssetId:a.id,layerIds:chosen.map(l=>l.id),...(attachment?{attachment}:{x:part.x,y:part.y,sourceAnchor:anchor}),name:partName})
     for(const l of chosen){
       check(l.visible&&l.opacity>0,'Choose visible source layers with positive opacity')
       const raw=store.pixels(a,l.pixels),b=bounds(raw)
@@ -104,15 +131,15 @@ function plan(c,o){
     pixelSha256:digest(combined.data),metadataReviewRequired:!collision}
   const recipe={name:o.recipe.name,width:w,height:h,category:o.recipe.category,pivot,...(collision?{collision}:{}),parts}
   const fingerprint=createHash('sha256').update(JSON.stringify(['modular-assembly-v1',p.id,row.version,recipe,metadata,
-    p.style.locked,p.style.palette,sourceStamps,placements,metrics])).update(combined.data).digest('hex')
-  return {recipe,layers,placements,combined,metrics,metadata,fingerprint}
+    p.style.locked,p.style.palette,sourceStamps,partPlacements,placements,metrics])).update(combined.data).digest('hex')
+  return {recipe,layers,placements,partPlacements:partPlacements.map(({definition,...placement})=>placement),combined,metrics,metadata,fingerprint}
 }
 register('modular_assembly.preview',
-  'Inspect a reusable multi-source native raster assembly recipe. Parts are explicitly placed and ordered bottom to top; independent source layer order, alpha and native pixel scale are preserved. No scaling, clipping, source edits or guessing collision. Returns one deterministic PNG and reviewed fingerprint.',
+  'Inspect a reusable multi-source native raster assembly recipe. Parts are placed explicitly or by compatible named sockets on earlier parts and ordered bottom to top; independent source layer order, alpha and native pixel scale are preserved. No scaling, clipping, source edits or guessing collision. Returns one deterministic PNG and reviewed fingerprint.',
   shape,example,(c,o)=>{
     const r=plan(c,o)
     return {data:png(r.combined).toString('base64'),mimeType:'image/png',fingerprint:r.fingerprint,
-      recipe:r.recipe,metrics:r.metrics,placements:r.placements,reviewedVersion:c.row.version}
+      recipe:r.recipe,metrics:r.metrics,placements:r.placements,partPlacements:r.partPlacements,reviewedVersion:c.row.version}
   },'read')
 register('modular_assembly.apply',
   'Save an exact reviewed modular recipe as one independent layered draft in one Undo. Native source references are provenance; edits to the sources never silently change the saved result. Repeat a recipe to make a new variant; no automatic collision or live links.',
@@ -127,5 +154,5 @@ register('modular_assembly.apply',
     for(const [i,l] of a.layers.entries())l.opacity=r.layers[i].opacity
     check(c.store.render(a).data.equals(r.combined.data),'Saved modular assembly differs from the reviewed native preview')
     return {...result(a),recipe:r.recipe,metrics:r.metrics,placements:r.placements.map((p,i)=>({...p,layerId:a.layers[i].id})),
-      reviewedFingerprint:r.fingerprint}
+      partPlacements:r.partPlacements,reviewedFingerprint:r.fingerprint}
   })

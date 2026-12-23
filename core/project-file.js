@@ -18,6 +18,7 @@ import {variantOverridesSchema,normalizeVariantOverrides} from './tile-variant-o
 import { savedTerrainPathSchema } from './continuous-path-schema.js'
 import { validateSavedTerrainPath } from './continuous-path-materials.js'
 import { validateScenePathOverlay } from './scene-path-overlay.js'
+import { modularComponentSchema,normalizeModularComponent } from './modular-component-schema.js'
 
 const hash = z.string().regex(/^[a-f0-9]{64}$/)
 const offset = z.tuple([z.number(), z.number()])
@@ -71,6 +72,7 @@ const asset = z
     selection: hash.optional(),
     protectedRegions: protectedRegionsSchema.optional(),
     terrainPath: savedTerrainPathSchema.optional(),
+    modularComponent: modularComponentSchema.optional(),
     variantOverrides:variantOverridesSchema.optional(),
     references: z.array(id),
     category: label,
@@ -118,6 +120,7 @@ function references(p) {
     validateGameMetadata(a)
     validateFamilyState(a)
     if(a.terrainPath)validateSavedTerrainPath(a.terrainPath)
+    if(a.modularComponent)normalizeModularComponent(a.modularComponent,a.width,a.height)
     if(a.sceneStage?.pathOverlay){
       const map=p.assets[a.sceneStage.mapId]
       check(map?.atlasId && map.width===a.width && map.height===a.height,'Path overlay scene map dimensions do not match')

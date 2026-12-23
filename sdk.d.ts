@@ -349,14 +349,20 @@ export interface ContinuousPathResult {
 }
 
 /** Native pixel module placement. Parts are ordered bottom to top. */
-export interface ModularAssemblyPart {
-  sourceAssetId: string
-  layerIds: string[]
-  x: number
-  y: number
-  sourceAnchor?: [number, number]
-  name?: string
+export interface ModularComponentDefinition {
+  kind: string
+  sockets: { name: string; point: [number,number]; accepts: string[] }[]
 }
+export interface ModularComponentRegistrationRequest {
+  assetId: string
+  definition: ModularComponentDefinition | null
+  expectedVersion?: number
+  projectId?: string
+}
+export type ModularAssemblyPart = { sourceAssetId: string; layerIds: string[]; name?: string } & (
+  | { x: number; y: number; sourceAnchor?: [number,number] }
+  | { attachment: { parentPart: number; parentSocket: string; socket: string } }
+)
 export interface ModularAssemblyRecipe {
   name: string
   width: number
