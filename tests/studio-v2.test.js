@@ -122,7 +122,12 @@ test(
       )
       const call = (name, args = {}) => client.callTool({ name, arguments: args })
       assert.ok((await client.listTools()).tools.length < 20)
-      assert.equal((await client.listPrompts()).prompts.length, 3)
+      assert.deepEqual((await client.listPrompts()).prompts.map(p=>p.name).sort(), ['build-pack','draw-original','make-sprite','review-sprite'])
+      const original=(await client.getPrompt({name:'draw-original',arguments:{subject:'lantern with open handle'}})).messages[0].content.text
+      assert.match(original,/lantern with open handle/)
+      assert.match(original,/asset.create/)
+      assert.match(original,/draw.native_path/)
+      assert.match(original,/editable_asset.export/)
       assert.ok(
         (
           await client.getPrompt({ name: 'make-sprite', arguments: { subject: 'lantern' } })
