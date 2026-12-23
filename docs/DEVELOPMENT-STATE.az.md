@@ -65,3 +65,14 @@ Rəsmi texniki meyarlar: https://www.pixellab.ai/docs/tools/unzoom-pixelart ; ht
 - Test komandası, həqiqi nəticə, yoxlanmayan hissələr.
 - Qəbul edilməyən namizəd və səbəb.
 - Sonrakı konkret iş və ehtiyat/remote vəziyyəti.
+
+
+## 2026-12-23 — inteqrasiya mərhələsi
+
+- Aktiv inteqrasiya branch-i: work/integration-20261223. 33a1544 (son asset production / Reference Studio) ilə 3ae4251 (köhnə Terrain World) birləşdirildi: 7957620. Altı konflikt hər iki funksiyanın saxlanması ilə həll edildi; qıvrımlı su və yeni Scene Editor ayrı workflow-lar kimi qalır, avtomatik eyni xəritə sisteminə çevrilmə iddiası yoxdur.
+- 21 tarixi branch GitHub-da yoxlanılıb. Qıvrımlı çay, göl, körpü, altı kadr su animasiyası, relyef və yüksəklik funksiyaları inteqrasiyada saxlanılıb. Köhnə rampaların bədii keyfiyyəti hələ qəbul edilməyib.
+- Müstəqil cloud inteqrasiya bazasında **621/621** tam regresiya, sıfır skip/fail. 10 köhnə SDK PNG/ZIP nümunəsi byte-identical; real Pilot21 layihəsinin native PNG-si, Godot 56/56 və Phaser 55/55 arxiv faylları eyni.
+- Windows transport fixture cleanup xətaları həll olundu (SDK/MCP/SQLite əlaqələrini müvəqqəti qovluğu silməzdən əvvəl bağlama). 16/16 fokus test və əlavə 190/256 layihə palitrası sınağı keçdi. Layihə palitrasında 256 rəngə qədər icazə, atlasın 64 görünən rəng limiti dəyişmədi.
+- Windows tam ikinci sınağında 622 test, 620 keçdi; iki uğursuzluq yalnız EPERM test müvəqqəti fayl təmizləmə mərhələsində idi. Son düzəlişlərdən sonra həmin assertion-ları saxlayan 14/14 fokus test keçdi. Bu, son ağacda təkrar tam suite deyil; bütün dəyişmiş davranışlar ayrıca sınaqdan keçdi.
+- Terrain World actual Godot 4.8: 806 graph steps, 308 körpü addımı, 123 bloklanan keçid, 1 rampa; animasiya 6 kadr. Actual Phaser-də klaviatura hadisəsinin təkrar işlənməsi düzəldildi; orijinal checker bütün körpü/rampa/bloklama yoxlamalarından keçdi. Toolbar düymələrinin üst-üstə düşməsi aradan qaldırıldı; Terrain World pointer sınağı desktop və 390px, yeni Continuous Path AZ390 touch sınağı keçdi.
+- Ayrı yeni istiqamət: Pixel Art Refinement Studio. İlk scope: dəqiq integer grid bərpası; hər namizəd açıq seçimlə, preview mənbəni dəyişmir. Bir neçə mümkün divisor və qeyri-müəyyən/noisy input üçün ehtiyatlı abstain. Adaptiv palette, shared frame palette və lossy mixel/AA refinement sonrakı mərhələlərdir. Ev generatoru qorunur, onun bədii nəticəsi qəbul edilməyib.
