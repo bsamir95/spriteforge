@@ -126,6 +126,8 @@ Draw on the grid with the 1 px Pixel Perfect pencil and mirror axes, review adja
 
 **Editable native contours and portable texture brushes:** Draw a native contour into its own raster layer and revise saved curve handles without replacing unrelated artwork; manually edited contour layers are protected from regeneration. Keep your native material stamp settings pinned to the exact authored crop, and carry the brush to another project as a bounded `.sfbrush.json` file. [Pilot18 real drawing and recipe workflow (AZ)](docs/ASSET-PRODUCTION-PILOT18.az.md).
 
+**Native material relief and palette adaptation:** author a grayscale height guide and review directionally quantized material shading; refine saved material masks with native selection edits; adapt a portable custom brush to an explicitly mapped locked palette. [Pilot19 art direction, validated gameplay scale and honest constraints (AZ)](docs/ASSET-PRODUCTION-PILOT19.az.md).
+
 Turn a static sprite into a resizable dialog or menu frame with [9-Slice](docs/NINE-SLICE.md). Preview fixed corners at different sizes, then export a Godot scene, Phaser WebGL module, or CSS sample using the original PNG.
 
 ## Compare styles before committing an asset
