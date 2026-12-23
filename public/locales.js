@@ -1,5 +1,10 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Materials needing independent examples": ["Müstəqil nümunə tələb edən materiallar", "Материалы, требующие независимых примеров"],
+  "Teach more independent reviewed examples.": ["Daha çox müstəqil yoxlanılmış nümunə əlavə edin.", "Добавьте больше независимых проверенных примеров."],
+  "Fewer than two supported material layers were suggested.": ["İkidən az dəstəklənən material qatı təklif edildi.", "Предложено менее двух поддерживаемых слоёв материалов."],
+  "No unknown source pixels would remain; review manually.": ["Naməlum mənbə pikseli qalmayacaq; əl ilə yoxlayın.", "Не останется неизвестных исходных пикселей; проверьте вручную."],
+  "The editable copy would exceed the layer limit.": ["Redaktə olunan nüsxə qat həddini keçəcək.", "Редактируемая копия превысит лимит слоёв."],
   "Suggest material layers": ["Material qatları təklif et", "Предложить слои материалов"],
   "Use reviewed independent material examples.": ["Yoxlanılmış müstəqil material nümunələrindən istifadə et.", "Использовать проверенные независимые примеры материалов."],
   "Full material contact sheet": ["Bütün materialların müqayisə lövhəsi", "Общий лист материалов"],
