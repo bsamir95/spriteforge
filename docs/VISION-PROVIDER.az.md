@@ -48,7 +48,7 @@ dəstəkləməsi ayrıca tələbdir.
 
 Provayderə yalnız həmin iş üçün hazırlanan piksel sübutu və zəruri
 koordinat/etiket məlumatı ötürülür; layihə qeydləri, lokal fayl yolları,
-API açarı və başqa assetlər göndərilmir. Məlumatın saxlanma şərtləri
+başqa assetlər göndərilmir. Açar yalnız provayderin HTTP autentifikasiya başlığında istifadə edilir; sübutun bir hissəsi deyil. Məlumatın saxlanma şərtləri
 provayderdən asılıdır. OpenAI Responses üçün `store:false` göndərilir,
 amma bu, bütün loqların heç vaxt saxlanılmayacağına zəmanət deyil.
 
