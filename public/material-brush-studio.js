@@ -145,7 +145,7 @@ export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersio
    return t('Brush preset: {name}. {state}.',{name:p.name,state})+(p.paletteCompatible===false?' '+t('The current locked palette is not compatible.'):'')+(p.issues?.length?' '+p.issues.map(x=>t(x)).join(' · '):'')
  }
  function refreshPresetControls(){
-   const p=selectedPreset();loadPreset.disabled=!p;updatePreset.disabled=!p;deletePreset.disabled=!p;exportPreset.disabled=!p||p.status!=='ready'
+   const p=selectedPreset();loadPreset.disabled=!p;updatePreset.disabled=!p||Boolean(activePreset?.id===p.id&&p.status==='missing');deletePreset.disabled=!p;exportPreset.disabled=!p||p.status!=='ready'
    presetStatus.textContent=activePreset?presetMessage(activePreset):presetMessage(null)
    if(p&&(!activePreset||p.id!==activePreset.id))presetStatus.textContent+=' '+presetMessage(p)
  }
@@ -215,6 +215,7 @@ export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersio
  const clearPath=button('Clear stamp path',()=>{points=[];targetView.mark(points);pathInfo.textContent=t('Path points: {count}.',{count:0});dirtyBrush()})
  const previewBrush=button('Preview material stamp',()=>safe(async()=>{
    dirtyBrush();verify();if(!activeSelection)throw Error(t('Activate a material selection first.'))
+   if(activePreset?.status&&activePreset.status!=='ready')throw Error(t(activePreset.status==='stale'?'Material brush preset source is stale; explicitly review and save again':'Material brush preset source is missing; explicitly review and save again'))
    if(!points.length)throw Error(t('Click the target image to place stamp path points.'))
    if(![sx,sy,sw,sh,spacing,seed,margin].every(n=>n.reportValidity()))return
    const baseColors=parseColors(brushColors.value);if(!baseColors.length||baseColors.length>16||baseColors.some(c=>!rgb(c)))throw Error(t('Choose up to 16 exact base colors.'))
