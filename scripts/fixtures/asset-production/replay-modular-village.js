@@ -18,7 +18,13 @@ try{
  const byRole=new Map(),sourcePixels=new Map()
  async function addArchive(role,data){
    const pre=await run('editable_asset.preview',{data}),restored=await go('editable_asset.restore',{data,fingerprint:pre.result.fingerprint,expectedVersion:pre.version})
-   const a=(await go('asset.inspect',{assetId:restored.assetId})).asset
+   let a=(await go('asset.inspect',{assetId:restored.assetId})).asset
+   // The isolated demonstration copies use the declared established 32px
+   // world grid; this normalizes synonymous native metadata, not pixels.
+   if(a.pixelScale===1&&a.tileSize===32&&(a.worldScale===1||a.perspective==='3/4 top-down')){
+     await go('asset.update',{assetId:a.id,patch:{worldScale:32,perspective:'Three-quarter'}})
+     a=(await go('asset.inspect',{assetId:a.id})).asset
+   }
    assert.equal((await go('render.preview',{assetId:a.id})).data,pre.result.data)
    byRole.set(role,a);sourcePixels.set(a.id,pre.result.data);return a.id
  }
