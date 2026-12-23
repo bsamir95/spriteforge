@@ -44,3 +44,14 @@ tələb edir. Orijinal PNG və kompozit piksel səviyyəsində qorunmalıdır.
 API-lər yalnız istifadəçinin seçdiyi hissələrlə işləyir və heç bir xarici
 model çağırmır. Bu mərhələ perspektiv çevirməsi, semantik tanıma və tam
 Reference Studio Pro deyil.
+
+Əl ilə nəzərdən keçirilmiş 13 düzbucaqlı əməliyyatı (5 qazan, 5 boru,
+2 şüşə, 1 birləşdirici) eyni dondurulmuş distillə aparatında 425/425
+pikseli dəqiq ayırdı. 350 qalıq piksel, o cümlədən 23 qorunan piksel
+toxunulmaz qaldı. Hər qatın RGBA baytları, görünən kompozit, ayrıca
+SQLite açılışı və bir Undo yoxlanıldı. Bu 13 əl əməliyyatıdır, avtomatik
+seqmentasiya və ya insan sürəti ölçməsi deyil.
+
+Təkrar: `node --test tests/reference-holdout-manual.test.js`.
+İki dondurulmuş mənbə və maskalar tests/fixtures/reference-holdout-*
+qovluqlarında saxlanır.
