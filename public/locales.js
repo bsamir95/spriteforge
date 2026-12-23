@@ -1,5 +1,10 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Material suggestion method": ["Material təklifi üsulu", "Метод предложения материалов"],
+  "Reviewed appearance v2": ["Yoxlanılmış görünüş v2", "Проверенный внешний вид v2"],
+  "Experimental local prototypes": ["Eksperimental yerli prototiplər", "Экспериментальные локальные прототипы"],
+  "Local prototypes are experimental and unproven on independent references. They can incorrectly label similar-looking materials; review every pixel.": ["Yerli prototiplər eksperimentaldır və müstəqil referanslarda təsdiqlənməyib. Oxşar görünüşlü materialları səhv etiketləyə bilər; hər pikseli yoxlayın.", "Локальные прототипы экспериментальны и не подтверждены на независимых примерах. Они могут ошибочно помечать похожие материалы; проверяйте каждый пиксель."],
+  "{count} eligible local prototypes.": ["{count} uyğun yerli prototip.", "{count} подходящих локальных прототипов."],
   " · {count} local prototypes": [" · {count} yerli prototip", " · {count} локальных прототипов"],
   "Local prototype examples: {count}. Reconfirm earlier v2 samples if they lack local prototypes.": ["Yerli prototip nümunələri: {count}. Yerli prototipi olmayan əvvəlki v2 nümunələrini yenidən təsdiqləyin.", "Примеры локальных прототипов: {count}. Повторно подтвердите старые v2, если у них нет локальных прототипов."],
   "Materials needing independent examples": ["Müstəqil nümunə tələb edən materiallar", "Материалы, требующие независимых примеров"],
