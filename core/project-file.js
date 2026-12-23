@@ -11,6 +11,7 @@ import { gameFrameSchema, gameSocketsSchema, validateGameMetadata } from './game
 import { frameSfxSchema } from './frame-sfx.js'
 import { validateFamilyState, familyPalettes, familyFinishes, familyRecipeNames } from './style-family-schema.js'
 
+import { brushPresetsSchema, validateBrushPresets } from './prop-brush-preset-schema.js'
 import { protectedRegionsSchema } from './protected-regions.js'
 
 const hash = z.string().regex(/^[a-f0-9]{64}$/)
@@ -88,10 +89,12 @@ const project = z
     styleFamilyPalettes: familyPalettes.optional(),
     styleFamilyFinishes: familyFinishes.optional(),
     styleFamilyRecipeNames: familyRecipeNames.optional(),
+    propBrushPresets:brushPresetsSchema.optional(),
   })
   .passthrough()
 
 function references(p) {
+  validateBrushPresets(p.propBrushPresets)
   const found = new Map()
   function add(key, length) {
     if (!key) return

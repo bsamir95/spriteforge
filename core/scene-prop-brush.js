@@ -5,11 +5,14 @@ import {prepareSceneProp,prepareSceneStage,sceneSchema} from './scene-stage.js'
 import {scenePropVariantMember} from './scene-prop-variants.js'
 
 const pixel=int(0,1024),cell=int(0,31),cellPair=z.tuple([cell,cell])
-const fields={scene:sceneSchema.optional(),assetId:id.optional(),members:z.array(scenePropVariantMember).min(1).max(8),
-  points:z.array(z.tuple([pixel,pixel])).min(1).max(128),radius:int(1,256),requestedCount:int(1,32),
+export const propBrushMembers=z.array(scenePropVariantMember).min(1).max(8)
+export const propBrushPoints=z.array(z.tuple([pixel,pixel])).min(1).max(128)
+export const propBrushAllowedCells=z.array(cellPair).min(1).max(1024).optional()
+export const propBrushSettings={radius:int(1,256),requestedCount:int(1,32),
   minSpacing:int(1,256),seed:int(0,2147483647).default(42),maxNeighborDistance:int(1,1024).default(96),
-  allowedCells:z.array(cellPair).min(1).max(1024).optional(),
   allowedTerrain:z.array(z.enum(['0','1'])).min(1).max(2).optional()}
+const fields={scene:sceneSchema.optional(),assetId:id.optional(),members:propBrushMembers,
+  points:propBrushPoints,allowedCells:propBrushAllowedCells,...propBrushSettings}
 const cap=32,budget=8192
 const d2=(x,y,a,b)=>(x-a)**2+(y-b)**2
 const pairKey=([x,y])=>x+','+y

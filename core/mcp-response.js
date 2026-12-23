@@ -43,6 +43,11 @@ export function leanMcpResponse(response) {
     'fileName', 'mimeType', 'committed', 'ephemeralIds', 'reviewToken', 'reviewScope', 'unreviewedOutputs',
     'total', 'next', 'directionSet'])
   if (Array.isArray(result.assets)) summary.assetCount = result.assets.length
+  if (response.tool==='scene.prop_brush_preset.list'&&Array.isArray(result.presets)) {
+    summary.presets=result.presets.map(row=>({...pick(row,['id','name','status']),memberCount:row.members?.length??0}))
+  }
+  if (response.tool==='scene.prop_brush_preset.get'&&isObject(result.preset))
+    summary.preset={...pick(result.preset,['id','name','status']),memberCount:result.preset.members?.length??0}
   if (Array.isArray(result.outputs)) summary.reviewedOutputCount = result.outputs.length
   if (isObject(result.validation)) {
     summary.validation = pick(result.validation, ['status', 'visual'])
