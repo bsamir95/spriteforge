@@ -35,7 +35,8 @@ function compare(r){
 }
 
 test('natural art preserves both path masks and world routing; only path pixels change',()=>{
- compare(villageWorld)
+ const oldVillage=structuredClone(villageWorld);delete oldVillage.pathArt
+ compare(oldVillage)
  const p=compare(independentRecipe)
  assert.deepEqual(renderWorld(p.recipe).image.data,p.image.data)
  const reversed=renderWorld({...p.recipe,elevatedPaths:[...p.recipe.elevatedPaths].reverse()})
