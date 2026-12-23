@@ -122,7 +122,13 @@ export function openBuildingConstructor({api,change,getVersion,sameProject,proje
    const figure=el('figure'),img=el('img');img.src='data:image/png;base64,'+result.data;img.alt=t('Native building preview')
    const w=result.width??result.metrics?.width,h=result.height??result.metrics?.height
    if(w&&h){img.style.width=w+'px';img.style.height=h+'px'}
-   figure.append(img,el('figcaption',w&&h?t('Native composite: {width} × {height} px (1×).',{width:w,height:h}):t('Native building preview')));pictures.append(figure)
+   const caption=el('figcaption',w&&h?t('Native composite: {width} × {height} px (1×).',{width:w,height:h}):t('Native building preview'))
+   figure.append(img,caption);pictures.append(figure)
+   if(w&&h){
+     const zoom=select([['1','1×'],['2','2×'],['4','4×']],'1');zoom.dataset.buildingPreviewZoom='true'
+     const zoomField=field('Building preview zoom',zoom);pictures.append(zoomField)
+     zoom.onchange=()=>{const scale=Number(zoom.value);img.style.width=w*scale+'px';img.style.height=h*scale+'px';caption.textContent=scale===1?t('Native composite: {width} × {height} px (1×).',{width:w,height:h}):t('Native dimensions {width} × {height} px · {scale}× zoom.',{width:w,height:h,scale})}
+   }
    if(result.metrics){const summary=el('p',t('Rooms: {rooms}. Footprint cells: {cells}. Editable layers: {layers}. Solid collision rectangles: {collision}.',{rooms:result.metrics.roomCount,cells:result.metrics.cellCount,layers:result.metrics.layerCount,collision:result.collisionRects?.length??0}));summary.className='building-preview-summary';pictures.append(summary)}
    recipeText.value=JSON.stringify({format:'spriteforge.building-constructor.recipe.v1',projectId,recipe:result.recipe},null,2)
    approved={...args,fingerprint:result.fingerprint,recipeText:recipeText.value};commit.disabled=false;saveRecipe.disabled=false
@@ -138,7 +144,7 @@ export function openBuildingConstructor({api,change,getVersion,sameProject,proje
  const roomPanel=el('section');roomPanel.className='modular-work';roomPanel.append(el('h3','Room rectangles'),roomList)
  const layout=el('div');layout.className='building-layout';layout.append(plan,roomPanel)
  width.addEventListener('input',()=>{corner=null;renderGrid()});height.addEventListener('input',()=>{corner=null;renderGrid()})
- work.addEventListener('input',e=>{if(e.target!==recipeText&&e.target!==file)clear()});work.addEventListener('change',e=>{if(e.target!==recipeText&&e.target!==file)clear()})
+ work.addEventListener('input',e=>{if(e.target!==recipeText&&e.target!==file&&!e.target.dataset.buildingPreviewZoom)clear()});work.addEventListener('change',e=>{if(e.target!==recipeText&&e.target!==file&&!e.target.dataset.buildingPreviewZoom)clear()})
  const controls=el('div');controls.className='modular-part-actions';controls.append(preview,commit)
  work.append(field('Name',name),layout,el('h3','Native rendering settings'),group(field('Seed',seed),field('Cell size (px)',cellSize),field('Roof pitch (px)',roofPitch),field('Facade material',facade)),customPaletteHint,resetPalette,el('p','The current project style guides the native renderer. The preview shows the actual output pixels, not a stretched mockup.'),controls,pictures,details,status)
  const header=el('header');header.className='modular-header';header.append(el('h2','Building Constructor'),button('Close',()=>dialog.close()))

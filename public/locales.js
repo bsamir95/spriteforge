@@ -1,5 +1,11 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Building preview zoom": ["Bina önizləməsinin miqyası", "Масштаб предпросмотра здания"],
+  "Native dimensions {width} × {height} px · {scale}× zoom.": ["Orijinal ölçü {width} × {height} px · {scale}× böyütmə.", "Нативный размер {width} × {height} пк · {scale}× масштаб."],
+  "Building pixels, size or pivot changed; regenerate from the construction plan before using its original collision geometry": ["Binanın pikselləri, ölçüsü və ya dayaq nöqtəsi dəyişib; orijinal toqquşmanı istifadə etmək üçün planı yenidən yaradın.", "Пиксели, размер или опора здания изменились; перед использованием исходных коллизий создайте здание снова по плану."],
+  "Building footprint exceeds 32 canonical rectangles": ["Bina toqquşması 32 kanonik düzbucaqlı limitini keçir.", "Область здания превышает лимит 32 канонических прямоугольников."],
+  "Extended building footprints must exactly match the saved construction anchor and canonical rectangles": ["Genişləndirilmiş bina toqquşması saxlanmış dayaq nöqtəsi və kanonik düzbucaqlılarla dəqiq uyğun olmalıdır.", "Расширенные коллизии здания должны точно совпадать с сохранённой опорой и каноническими прямоугольниками."],
+
   "The saved building uses its reviewed native footprint; edited artwork requires manual collision.": ["Saxlanmış bina yoxlanmış orijinal toqquşma planını istifadə edir; redaktə edilmiş rəsm üçün toqquşmanı əl ilə təyin edin.", "Сохранённое здание использует проверенную нативную область; после редактирования рисунка коллизии задаются вручную."],
   "The building uses its native anchor. Enable collision to place the reviewed room footprint.": ["Bina piksel-dəqiq dayaq nöqtəsini istifadə edir. Yoxlanmış otaq planının toqquşmasını yerləşdirmək üçün toqquşmanı aktiv edin.", "Здание использует нативную опору. Включите коллизии для размещения проверенного плана комнат."],
   "Generated room footprints are kept together. Remove all prop collision before authoring manual shapes.": ["Yaradılmış otaq toqquşmaları birlikdə qorunur. Əllə yeni formalar təyin etmək üçün obyektin bütün toqquşmasını silin.", "Созданные области комнат сохраняются вместе. Перед ручным созданием форм удалите все коллизии объекта."],

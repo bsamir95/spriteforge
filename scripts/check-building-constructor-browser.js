@@ -16,11 +16,11 @@ try{
   await page.goto(server.url);await page.waitForSelector('#canvas[data-ready]')
   const api=(tool,args={})=>page.evaluate(async ([tool,args])=>(await import('/app.js')).api(tool,args),[tool,args])
   const change=(tool,args={},open=false)=>page.evaluate(async ([tool,args,open])=>(await import('/app.js')).change(tool,args,open),[tool,args,open])
-  const click=key=>page.locator('[data-do="'+key+'"]').click()
+  const click=key=>page.locator('[data-do="'+key+'"]:visible').first().click()
   const sdk=studio({database:':memory:'})
   try{
    const baseline=await api('workspace.inspect'),title=az?'Bina konstruktoru':'Building Constructor'
-   const open=async()=>{if(az&&!await page.locator('[data-do=new]').isVisible())await click('toggleleft');await click('new');await click('buildingConstructor')}
+   const open=async()=>{if(az&&!await page.locator('[data-do=new]:visible').first().isVisible())await click('toggleleft');await click('new');await click('buildingConstructor')}
    await open()
    const d=page.getByRole('dialog',{name:title,exact:true}),f=(en,a)=>d.getByLabel(az?a:en,{exact:true})
    await f('Name','Ad').fill('Unseen corner house '+viewportWidth)
