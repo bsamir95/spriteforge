@@ -2,6 +2,7 @@ import {t as translate} from './i18n.js'
 import {describeMaterial} from './material-regions-panel.js'
 import {createPreviewCorrections} from './part-preview-corrections.js'
 import {supportsDetailContrast} from './detail-contrast-panel.js'
+import {openGuidedReference} from './reference-guided-panel.js'
 
 export const supportsPartSuggestions=(asset,layer)=>supportsDetailContrast(asset,layer)&&!asset.approved
 const reasons={
@@ -304,6 +305,11 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
     modal.close()
     lasso()
   })
+  const guided=button('Guided color selection',()=>{
+    if(busy||!sameTarget())return
+    modal.close()
+    openGuidedReference({asset,layer,sourceUrl,api,change,t,sameTarget,refine,lasso})
+  })
   apply.className='primary'
   source.img.addEventListener('click',e=>{
     const box=source.img.getBoundingClientRect()
@@ -329,7 +335,7 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
     el('p','Pick a pixel on the part, or enter its coordinates. Suggestions follow visible pixel boundaries, not object names.'),
     el('p','Touching parts of similar colors can be grouped. Check the boundary or switch to lasso.'),
     el('p','Confirming replaces the canvas selection only. Artwork and protection stay unchanged.'),
-    work,status,fallback,close)
+    work,status,guided,fallback,close)
   modal.addEventListener('close',()=>modal.remove(),{once:true})
   document.body.append(modal);modal.showModal()
 }
