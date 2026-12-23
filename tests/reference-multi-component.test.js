@@ -119,5 +119,93 @@ test('SDK and compact/lean stdio MCP return the exact one PNG contact sheet with
   assert.deepEqual(r.content.filter(c=>c.type==='image').map(c=>c.data),[expected.data])
   assert.deepEqual(r.structuredContent.result.parts,expected.parts)
   assert.ok(!('data' in r.structuredContent.result))
+  call('selection.create_mask',{assetId:opts.assetId,mode:'rectangle',x:0,y:0,width:64,height:23})
+  const current=call('workspace.inspect').version
+  const captureArgs={assetId:opts.assetId,layerId:opts.layerId}
+  const cap=call('reference_component.capture_selection',{...captureArgs,expectedVersion:current}).result
+  const remoteCap=await client.callTool({name:'system.invoke',arguments:{tool:'reference_component.capture_selection',args:captureArgs,expectedVersion:current}})
+  assert.equal(remoteCap.isError??false,false,JSON.stringify(remoteCap.structuredContent))
+  assert.deepEqual(remoteCap.content.filter(c=>c.type==='image').map(c=>c.data),[cap.data])
+  assert.equal(remoteCap.structuredContent.result.sourceFingerprint,cap.sourceFingerprint)
+  const mixArgs={...args,parts:[{name:'Upper assembly',mask:cap.data,sourceFingerprint:cap.sourceFingerprint},chosen[2]]}
+  const mixed=call('reference_component.multi_preview',{...mixArgs,expectedVersion:current}).result
+  const remoteMixed=await client.callTool({name:'system.invoke',arguments:{tool:'reference_component.multi_preview',args:mixArgs,expectedVersion:current}})
+  assert.equal(remoteMixed.isError??false,false,JSON.stringify(remoteMixed.structuredContent))
+  assert.deepEqual(remoteMixed.content.filter(c=>c.type==='image').map(c=>c.data),[mixed.data])
+  assert.deepEqual(remoteMixed.structuredContent.result.parts,mixed.parts)
  }finally{await client.close();sdk.close()}
+})
+
+test('capture two lasso/rectangle selections without intermediate copies, exact mask extraction fills gaps across color families',t=>{
+ const {e,call,a,art,input,select}=start(t)
+ select(0,0,64,23)
+ let version=call('workspace.inspect').version
+ const first=call('reference_component.capture_selection',{assetId:a.id,layerId:input.layerId,expectedVersion:version})
+ assert.equal(first.version,version)
+ assert.ok(first.result.omittedTransparentPixels>0)
+ assert.ok(first.result.pixels>602,'Manual capture includes canopy colors the top region packet omitted')
+ call('selection.polygon',{assetId:a.id,points:[[9,42],[25,42],[25,47],[40,47],[40,42],[56,42],[56,58],[9,58]]})
+ version=call('workspace.inspect').version
+ const second=call('reference_component.capture_selection',{assetId:a.id,layerId:input.layerId,expectedVersion:version})
+ assert.equal(second.result.sourceFingerprint,first.result.sourceFingerprint)
+ assert.notEqual(second.result.maskFingerprint,first.result.maskFingerprint)
+ const opts={assetId:a.id,layerId:input.layerId,expectedVersion:version,
+  parts:[{name:'Upper assembly',mask:first.result.data,sourceFingerprint:first.result.sourceFingerprint},
+    {name:'Lower assembly',mask:second.result.data,sourceFingerprint:second.result.sourceFingerprint}]}
+ const preview=call('reference_component.multi_preview',opts)
+ assert.equal(preview.version,version)
+ assert.deepEqual(preview.result.parts.map(p=>p.maskSha256),[first.result.maskFingerprint,second.result.maskFingerprint])
+ assert.deepEqual(preview.result.parts.map(p=>p.pixels),[first.result.pixels,second.result.pixels])
+ assert.ok(preview.result.parts.every(p=>p.source==='mask'&&!('mask' in p)))
+ const copy=call('reference_component.multi_apply',{...opts,fingerprint:preview.result.fingerprint})
+ assert.equal(copy.version,version+1)
+ assert.equal(call('render.preview',{assetId:copy.result.assetId}).result.data,png(art).toString('base64'))
+ for(const [i,p] of copy.result.parts.entries()){
+  const partImage=decode64(call('render.preview',{assetId:copy.result.assetId,layerId:p.layerId}).result.data)
+  const mask=decode64(opts.parts[i].mask)
+  for(let at=0;at<partImage.data.length;at+=4){
+   assert.equal(partImage.data.readUInt32BE(at),mask.data[at+3]?art.data.readUInt32BE(at):0)
+  }
+ }
+ call('history.undo')
+ assert.equal(e.call('asset.inspect',{assetId:copy.result.assetId}).ok,false)
+ assert.equal(call('render.preview',{assetId:a.id}).result.data,png(art).toString('base64'))
+})
+
+test('mixed region and mask groups work; unsafe explicit masks and stale captured artwork are rejected',t=>{
+ const {e,call,a,input,packet,select}=start(t)
+ select(0,0,64,23)
+ const version=call('workspace.inspect').version
+ const cap=call('reference_component.capture_selection',{assetId:a.id,layerId:input.layerId,expectedVersion:version}).result
+ const opts={...packet([{name:'Upper assembly',mask:cap.data,sourceFingerprint:cap.sourceFingerprint},chosen[2]])}
+ const p=call('reference_component.multi_preview',opts)
+ assert.deepEqual(p.result.parts.map(x=>x.name),['Upper assembly','Wheel rims'])
+ const direct=call('reference_component.multi_preview',{...opts,parts:[{name:opts.parts[0].name,mask:cap.data},chosen[2]]})
+ assert.deepEqual(direct.result.parts,p.result.parts)
+ assert.equal(direct.result.data,p.result.data)
+ const reject=(parts,pattern,extra={})=>assert.match(e.call('reference_component.multi_preview',{...opts,parts,...extra}).error.message,pattern)
+ reject([opts.parts[0],chosen[0]],/overlap/)
+ reject([opts.parts[0],{...opts.parts[0],name:'Other'}],/overlap/)
+ reject([{name:'Both',mask:cap.data,regionIds:chosen[0].regionIds},chosen[2]],/invalid|unrecognized/i)
+ reject([{name:'Empty',mask:png(bitmap(64,64)).toString('base64')},chosen[2]],/at least one/)
+ reject([{name:'Wrong size',mask:png(bitmap(63,64)).toString('base64')},chosen[2]],/dimensions/)
+ const mask=bitmap(64,64)
+ const part={name:'Manual',mask:''}
+ mask.data[3]=255;part.mask=png(mask).toString('base64')
+ reject([part,chosen[2]],/transparent/)
+ mask.data[3]=128;part.mask=png(mask).toString('base64')
+ reject([part,chosen[2]],/binary alpha/)
+ const badHeader=Buffer.from(cap.data,'base64');badHeader.writeUInt32BE(100000,16)
+ reject([{name:'Oversized',mask:badHeader.toString('base64')},chosen[2]],/dimensions/)
+ assert.equal(call('workspace.inspect').version,p.version)
+ // Protection is checked by capture as well as direct masks.
+ select(12,10);const prot=call('protected_regions.save',{assetId:a.id,name:'Canopy seam'}).result.regionId
+ const protectedVersion=call('workspace.inspect').version
+ assert.match(e.call('reference_component.capture_selection',{assetId:a.id,layerId:input.layerId,expectedVersion:protectedVersion}).error.message,/protection/)
+ call('protected_regions.remove',{assetId:a.id,regionId:prot})
+ call('draw.stroke',{assetId:a.id,layerId:input.layerId,kind:'rectangle',filled:true,color:'#007722',points:[[12,10],[12,10]]})
+ // Re-scan the packet under current project version, but the older captured source is invalid.
+ const changed=packet([opts.parts[0],chosen[2]])
+ assert.match(e.call('reference_component.multi_preview',changed).error.message,/source artwork changed/)
+ assert.equal(e.call('reference_component.capture_selection',{assetId:a.id,layerId:input.layerId,expectedVersion:version}).error.code,'CONFLICT')
 })
