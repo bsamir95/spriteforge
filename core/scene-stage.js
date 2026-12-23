@@ -11,6 +11,7 @@ import { clipOrder } from './clips.js'
 import { scenePlayerClips, scenePlayerViews } from '../public/scene-player-clips.js'
 import { familyStyles, styleId } from './style-family-schema.js'
 import { styleFamilyRaster } from './style-family.js'
+import {scenePathOverlaySchema,prepareScenePathOverlay} from './scene-path-overlay.js'
 
 const tileSize = 32
 const stageSize = 32
@@ -21,6 +22,7 @@ const collisionSpec = z.strictObject({ width: int(1,64), height: int(1,64) })
 const footprintSpec = z.strictObject({ dx: int(-256,256), dy: int(-256,256), width:int(1,64), height:int(1,64) })
 export const sceneSchema = z.strictObject({
   mapId: id,
+  pathOverlay: scenePathOverlaySchema.optional(),
   spawn: cell,
   style: styleId.optional(),
   player: z.strictObject({ assetId: id }).optional(),
@@ -145,6 +147,7 @@ export function prepareSceneStage(ctx, o) {
   check(blocked.size===scene.blocked.length, 'Duplicate blocked cell')
   check(!blocked.has(scene.spawn.join(',')), 'Player start is blocked')
   const terrain=store.render(map)
+  const pathOverlay=prepareScenePathOverlay(ctx,scene,width,height)
   const playerX = scene.spawn[0]*tileSize+16, playerY = scene.spawn[1]*tileSize+16
   const propRasters=new Map()
   const props=scene.props.map((entry,i)=>prepareSceneProp(ctx,scene,width,height,entry,i,propRasters))
@@ -152,10 +155,11 @@ export function prepareSceneStage(ctx, o) {
   const drawn=props.map(({x,y,raster,anchor})=>({x,y,raster,anchor:anchor??[raster.w/2,raster.h]}))
   if (player) drawn.push({x:playerX,y:playerY,raster:player.still,anchor:player.anchor})
   const preview=blit(bitmap(width,height),terrain)
+  if(pathOverlay)blit(preview,pathOverlay.raster)
   for (const {x,y,raster,anchor} of drawn.sort((a,b)=>a.y-b.y)) {
     blit(preview,raster,Math.floor(x-anchor[0]),y-anchor[1])
   }
-  return {scene,map,width,height,terrain,props,preview,player}
+  return {scene,map,width,height,terrain,pathOverlay,props,preview,player}
 }
 
 export function refreshLinkedScenePreview(ctx, target) {
@@ -198,6 +202,7 @@ register('scene.stage.compare_styles',
     const items=familyStyles.map(style=>{
       const images=new Map()
       const view=blit(bitmap(w,h),p.terrain,-x,-y)
+      if(p.pathOverlay)blit(view,p.pathOverlay.raster,-x,-y)
       for(const prop of drawn) {
         // An explicit placement override stays fixed, just as it does when applying the scene default.
         if(prop.asset?.styleFamily&&!prop.style&&!images.has(prop.assetId))images.set(prop.assetId,styleFamilyRaster(ctx.p,prop.asset,style.id))
@@ -213,7 +218,7 @@ register('scene.stage.save','Save a new scene, or explicitly update a saved scen
     check(!o.replaceAssetId || (o.scene && !o.assetId),'Pass a scene draft to update a saved scene')
     const p=prepareSceneStage(ctx,o)
     const actors = p.player?.views ? Object.values(p.player.views).map(({asset})=>asset.id) : p.scene.player ? [p.scene.player.assetId] : []
-    const references=[...new Set([p.scene.mapId,...p.scene.props.map(prop=>prop.assetId),...actors])]
+    const references=[...new Set([p.scene.mapId,...p.scene.props.map(prop=>prop.assetId),...(p.scene.pathOverlay?[p.scene.pathOverlay.assetId]:[]),...actors])]
     const meta={sceneStage:p.scene,references,tileSize}
     if(o.replaceAssetId){
       const target=findAsset(ctx.p,o.replaceAssetId)
@@ -250,14 +255,17 @@ register('scene.stage.export','Export a playable Godot 4 project or an offline P
       files[info.image]=bytes
       return {...info,width:raster.w,height:raster.h,sha256:digest(bytes)}
     })
+    const overlayBytes=p.pathOverlay?png(p.pathOverlay.raster):null
+    const overlayInfo=p.pathOverlay?{image:p.pathOverlay.image,width:p.width,height:p.height,sha256:digest(overlayBytes)}:null
     const { actor, playerFrames, playerAudio }=exportPlayer(ctx,p.player)
     const manifest={schemaVersion:1,width:p.width,height:p.height,tileSize,terrainMode,
-      spawn:p.scene.spawn,blocked:p.scene.blocked,props,terrainSha256:digest(terrain),...(p.scene.style ? {style:p.scene.style} : {}),...(actor ? {player:actor} : {})}
+      spawn:p.scene.spawn,blocked:p.scene.blocked,props,terrainSha256:digest(terrain),...(overlayInfo?{pathOverlay:overlayInfo}:{}),...(p.scene.style ? {style:p.scene.style} : {}),...(actor ? {player:actor} : {})}
     let entries
     if (o.target === 'phaser') {
-      entries=scenePhaserProjectFiles({manifest,...editable,props:files,playerFrames,playerAudio})
+      entries=scenePhaserProjectFiles({manifest,...editable,props:files,playerFrames,playerAudio,pathOverlay:overlayBytes})
     } else {
       entries={'terrain.png':terrain,'preview.png':png(p.preview)}
+      if(overlayInfo)entries[overlayInfo.image]=overlayBytes
       if (editable) {
         entries['atlas.png']=editable.atlas
         entries['tileset.json']=jsonFile(editable.tileset)
@@ -267,7 +275,7 @@ register('scene.stage.export','Export a playable Godot 4 project or an offline P
       }
       Object.assign(entries,files,playerFrames,playerAudio)
       entries['scene.json']=jsonFile(manifest)
-      for (const [name,contents] of Object.entries(sceneGodotProjectFiles({ nativeTerrain: !!editable, animatedPlayer: !!actor, explicitPropAnchors: props.some(prop=>prop.anchor), multiPropFootprints:props.some(prop=>prop.collisionFootprints) }))) entries[name]=Buffer.from(contents,'utf8')
+      for (const [name,contents] of Object.entries(sceneGodotProjectFiles({ nativeTerrain: !!editable, pathOverlay:!!overlayInfo, animatedPlayer: !!actor, explicitPropAnchors: props.some(prop=>prop.anchor), multiPropFootprints:props.some(prop=>prop.collisionFootprints) }))) entries[name]=Buffer.from(contents,'utf8')
     }
     const archive=zip(entries,{mtime:new Date(2000,0,1)})
     return {...publicResult(p),target:o.target,terrainMode,data:archive.toString('base64'),mimeType:'application/zip',

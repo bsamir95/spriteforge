@@ -24,7 +24,7 @@ function pngBytes(bytes, label) {
   return Buffer.from(bytes)
 }
 
-export function scenePhaserProjectFiles({ manifest, tileset, map, atlas, props = {}, playerFrames = {}, playerAudio = {} }) {
+export function scenePhaserProjectFiles({ manifest, tileset, map, atlas, props = {}, playerFrames = {}, playerAudio = {}, pathOverlay }) {
   if (!Array.isArray(manifest?.props) || !tileset || !map) throw new Error('Phaser export requires a native tilemap scene.')
   const output = {
     ...Object.fromEntries(Object.entries(projectBoilerplate()).map(([name, bytes]) => [name, Buffer.from(bytes)])),
@@ -32,6 +32,17 @@ export function scenePhaserProjectFiles({ manifest, tileset, map, atlas, props =
     'assets/tileset.json': jsonFile(tileset),
     'assets/map.json': jsonFile(map),
     'assets/atlas.png': pngBytes(atlas,'atlas.png'),
+  }
+  if (manifest.pathOverlay) {
+    if (manifest.pathOverlay.image !== 'path-overlay.png') throw new Error('Invalid path overlay image')
+    output['assets/path-overlay.png']=pngBytes(pathOverlay,'path-overlay.png')
+    output['game.js']=Buffer.from(output['game.js'].toString('utf8')
+      .replace("this.load.image('atlas', path('atlas.png'))", `this.load.image('atlas', path('atlas.png'))
+        requireFit(scene.pathOverlay.image==='path-overlay.png' && scene.pathOverlay.width===scene.width && scene.pathOverlay.height===scene.height,'Invalid path overlay metadata.')
+        this.load.image('path-overlay',path('path-overlay.png'))`)
+      .replace('        const blockers = []', `        const pathOverlay=this.add.image(0,0,'path-overlay').setOrigin(0).setDepth(-9999)
+        requireFit(pathOverlay.width===scene.width && pathOverlay.height===scene.height,'Path overlay dimensions do not match world.')
+        const blockers = []`))
   }
   if (manifest.props.some(prop => prop.anchor)) {
     const legacy = "return this.add.image(prop.x, prop.y, 'prop-' + index).setOrigin(.5, 1).setDepth(prop.y)"

@@ -698,10 +698,22 @@ function withPropFootprints(base) {
                     return fail("Local prop footprint outside the terrain.")
                 solid(center, extent, "prop " + str(props.size() - 1) + ":" + str(i))`)
 }
-export function sceneGodotProjectFiles({ nativeTerrain = false, animatedPlayer = false, explicitPropAnchors = false, multiPropFootprints = false } = {}) {
+export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = false, animatedPlayer = false, explicitPropAnchors = false, multiPropFootprints = false } = {}) {
   const legacy = nativeTerrain ? nativeScript : script
   const anchored = explicitPropAnchors ? withPropAnchors(legacy) : legacy
-  const base = multiPropFootprints ? withPropFootprints(anchored) : anchored
+  const collisionBase = multiPropFootprints ? withPropFootprints(anchored) : anchored
+  const base = pathOverlay ? collisionBase.replace('    world.y_sort_enabled = true', `    var overlay_meta: Variant = data.get("pathOverlay")
+    if not overlay_meta is Dictionary or overlay_meta.get("image") != "path-overlay.png" or overlay_meta.get("width") != width or overlay_meta.get("height") != height:
+        return fail("Invalid continuous path overlay metadata.")
+    var overlay_image := load_png("res://path-overlay.png")
+    if overlay_image == null or overlay_image.get_size() != Vector2i(bounds):
+        return fail("Continuous path overlay does not match world dimensions.")
+    var overlay_sprite := Sprite2D.new()
+    overlay_sprite.name = "ContinuousPathOverlay"
+    overlay_sprite.centered = false
+    overlay_sprite.texture = ImageTexture.create_from_image(overlay_image)
+    add_child(overlay_sprite)
+    world.y_sort_enabled = true`) : collisionBase
   return {
     'project.godot': project,
     'scene-main.tscn': nativeTerrain ? nativeScene : scene,

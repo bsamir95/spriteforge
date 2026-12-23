@@ -15,6 +15,7 @@ import { brushPresetsSchema, validateBrushPresets } from './prop-brush-preset-sc
 import { protectedRegionsSchema } from './protected-regions.js'
 import { savedTerrainPathSchema } from './continuous-path-schema.js'
 import { validateSavedTerrainPath } from './continuous-path-materials.js'
+import { validateScenePathOverlay } from './scene-path-overlay.js'
 
 const hash = z.string().regex(/^[a-f0-9]{64}$/)
 const offset = z.tuple([z.number(), z.number()])
@@ -114,6 +115,12 @@ function references(p) {
     validateGameMetadata(a)
     validateFamilyState(a)
     if(a.terrainPath)validateSavedTerrainPath(a.terrainPath)
+    if(a.sceneStage?.pathOverlay){
+      const map=p.assets[a.sceneStage.mapId]
+      check(map?.atlasId && map.width===a.width && map.height===a.height,'Path overlay scene map dimensions do not match')
+      validateScenePathOverlay(p,a.sceneStage,a.width,a.height)
+      check(a.references.includes(a.sceneStage.pathOverlay.assetId),'Missing scene path overlay reference')
+    }
     check(
       a.references.every((ref) => Object.hasOwn(p.assets, ref)),
       'Missing asset reference',

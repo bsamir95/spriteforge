@@ -242,6 +242,8 @@ export type ScenePropPlacement = {
 
 export interface SceneStage {
   mapId: string
+  /** Live native-size transparent raster layer, above ground and below props. Visual only. */
+  pathOverlay?: { assetId: string; layerId: string }
   spawn: [number, number]
   style?: 'flat' | 'cartoon' | 'wash' | 'ink' | 'neon'
   player?: { assetId: string }

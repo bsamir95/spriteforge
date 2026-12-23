@@ -343,7 +343,9 @@ edit('layer.duplicate', 'Copy a layer and its animation track.', layerKey, {}, (
   }
   return { layerId: dup.id, changedLayers: [dup.id] }
 })
-edit('layer.delete', 'Remove one unlocked layer and its track.', layerKey, {}, (_, o, a, l) => {
+edit('layer.delete', 'Remove one unlocked layer and its track.', layerKey, {}, ({p}, o, a, l) => {
+  check(!Object.values(p.assets).some(x=>x.sceneStage?.pathOverlay?.assetId===a.id && x.sceneStage.pathOverlay.layerId===l.id),
+    'Layer still linked as a scene path overlay; remove the overlay from saved scenes first')
   check(a.layers.length > 1, 'Keep at least one layer')
   a.layers.splice(a.layers.indexOf(l), 1)
   if (a.skeleton) a.skeleton.bindings = a.skeleton.bindings.filter((part) => part.layerId !== l.id)
