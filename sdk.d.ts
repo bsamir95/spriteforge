@@ -180,11 +180,13 @@ export interface OrganicBoundary {
     background?:{color:string;facing:'light'|'shadow'|'both'};
   }
 }
+export type AuthoredVariantDistribution = 'neighbor' | 'quiet'
+export interface AuthoredVariantWeights { foreground:number[]; background:number[] }
 export interface TileVariantOverride { x:number; y:number; tileId:number }
 export type TilesetRequest = { grid?: string[]; variantOverrides?:TileVariantOverride[]; expectedVersion?: number } & (
   | { assetId: string }
-  | { authored: { png: string; assignments?: { mask: number; tileId: number }[]; backgroundTileId?: number; variants?: { mask: number | null; tileId: number }[]; distribution?: 'neighbor'; boundary?: OrganicBoundary } }
-  | { baseTiles: ({ foregroundPng: string; backgroundPng: string; foregroundVariantPngs?: string[]; backgroundVariantPngs?: string[] } | { foregroundAssetId: string; backgroundAssetId: string; foregroundVariantAssetIds?: string[]; backgroundVariantAssetIds?: string[] }) & { repairEdges?: boolean; variants?: boolean; boundary?: OrganicBoundary } }
+  | { authored: { png: string; assignments?: { mask: number; tileId: number }[]; backgroundTileId?: number; variants?: { mask: number | null; tileId: number }[]; distribution?: AuthoredVariantDistribution; variantWeights?:AuthoredVariantWeights; boundary?: OrganicBoundary } }
+  | { baseTiles: ({ foregroundPng: string; backgroundPng: string; foregroundVariantPngs?: string[]; backgroundVariantPngs?: string[] } | { foregroundAssetId: string; backgroundAssetId: string; foregroundVariantAssetIds?: string[]; backgroundVariantAssetIds?: string[] }) & { repairEdges?: boolean; variants?: boolean; distribution?:AuthoredVariantDistribution; variantWeights?:AuthoredVariantWeights; boundary?: OrganicBoundary } }
   | { recipe: TilesetRecipe }
   | { system?: TerrainLayout; edgeStyle?: 'rounded' | 'classic'; seed?: number; preset?: 'shore' | 'project'; surface?: 'natural' | 'original'; materialPair?: 'grass-water' | 'grass-stone' | 'grass-flagstone' | 'grass-soil' }
 )
@@ -209,7 +211,8 @@ export interface TilesetResult {
       assignments: { mask: number; tileId: number }[]
       backgroundTileId: number
       variants?: { mask: number | null; tileId: number }[]
-      distribution?: 'neighbor'
+      distribution?: AuthoredVariantDistribution
+      variantWeights?:AuthoredVariantWeights
       boundary?: OrganicBoundary
       sha256: { png: string; rgba: string }
     }

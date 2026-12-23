@@ -1,3 +1,4 @@
+import {normalizeVariantDistribution} from './quiet-variant-distribution.js'
 import { bitmap, blit, check, decode, region } from './raster.js'
 import { layout, validateTiles } from './terrain.js'
 import { normalizeOrganicBoundary } from './organic-boundary.js'
@@ -53,9 +54,9 @@ function mismatch(a, sideIndex, b) {
   return -1
 }
 
-export function readAuthoredAtlas(data, assignments = [], backgroundTileId = 48, variants = [], distribution, boundaryInput) {
+export function readAuthoredAtlas(data, assignments = [], backgroundTileId = 48, variants = [], distribution, boundaryInput, weightsInput) {
   const boundary=boundaryInput&&normalizeOrganicBoundary(boundaryInput)
-  check(distribution === undefined || distribution === 'neighbor', 'Unknown authored distribution')
+  check(distribution === undefined || distribution === 'neighbor' || distribution === 'quiet', 'Unknown authored distribution')
   sourceIndex(backgroundTileId)
   check(Array.isArray(assignments) && assignments.length <= blob.masks.length, 'Too many authored assignments')
   const changed = new Map()
@@ -71,12 +72,13 @@ export function readAuthoredAtlas(data, assignments = [], backgroundTileId = 48,
   check(used.size === blob.masks.length + 1, 'Duplicate authored source tile or background conflicts with an assignment')
   check(Array.isArray(variants) && variants.length <= 7, 'Too many authored variation slots')
   const variantList = variants.map(entry => {
-    check(entry && Object.keys(entry).length === 2 && (maskSet.has(entry.mask) || (entry.mask === null && distribution === 'neighbor')), 'Invalid authored variation mask')
+    check(entry && Object.keys(entry).length === 2 && (maskSet.has(entry.mask) || (entry.mask === null && !!distribution)), 'Invalid authored variation mask')
     const tileId = sourceIndex(entry.tileId)
     check(!used.has(tileId), 'Variation source tile conflicts with a role or another variation')
     used.add(tileId)
     return { mask: entry.mask, tileId }
   }).sort((a, b) => (a.mask ?? -1) - (b.mask ?? -1) || a.tileId - b.tileId)
+  const variantWeights=normalizeVariantDistribution(distribution,weightsInput,1+variantList.filter(v=>v.mask===255).length,1+variantList.filter(v=>v.mask===null).length)
   const { source, sourceBytes } = decodeAuthoredPng(data)
   const tiles = new Map()
   const palette = new Set()
@@ -138,5 +140,5 @@ export function readAuthoredAtlas(data, assignments = [], backgroundTileId = 48,
     repeatExamples: repeat,
     palette: [...palette].sort((a, b) => a - b).map((rgb) => '#' + rgb.toString(16).padStart(6, '0')),
   }
-  return { image, background, source, sourceBytes, assignments: resolved, backgroundTileId, variants: variantList, alternativeTiles, validation, ...(distribution ? {distribution} : {}), ...(boundary ? {boundary} : {}) }
+  return { image, background, source, sourceBytes, assignments: resolved, backgroundTileId, variants: variantList, alternativeTiles, validation, ...(distribution ? {distribution} : {}), ...(variantWeights ? {variantWeights} : {}), ...(boundary ? {boundary} : {}) }
 }

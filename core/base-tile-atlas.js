@@ -1,4 +1,5 @@
 import { bitmap, blit, check } from './raster.js'
+import {normalizeVariantDistribution} from './quiet-variant-distribution.js'
 import { layout, roundedDistance } from './terrain.js'
 import { normalizeOrganicBoundary, organicBoundaryMask, validateOrganicPalette } from './organic-boundary.js'
 
@@ -89,9 +90,11 @@ export function validateBaseTextureFamilies(foreground,background,{foregroundVar
   return palette
 }
 
-export function baseTileAtlas(foreground, background, { variants = false, foregroundVariants = [], backgroundVariants = [], boundary:boundaryInput } = {}) {
+export function baseTileAtlas(foreground, background, { variants = false, foregroundVariants = [], backgroundVariants = [], boundary:boundaryInput, distribution:distributionInput,variantWeights:weightsInput } = {}) {
   validateBaseTextureFamilies(foreground,background,{foregroundVariants,backgroundVariants})
   const manual = foregroundVariants.length + backgroundVariants.length > 0
+  const distribution=manual?(distributionInput??'neighbor'):distributionInput
+  const variantWeights=normalizeVariantDistribution(distribution,weightsInput,foregroundVariants.length+1,backgroundVariants.length+1)
   const boundary=boundaryInput&&normalizeOrganicBoundary(boundaryInput)
   if(boundary)validateOrganicPalette(boundary,[foreground,...foregroundVariants],[background,...backgroundVariants])
   const atlas = bitmap(blob.columns * size, 7 * size)
@@ -132,5 +135,5 @@ export function baseTileAtlas(foreground, background, { variants = false, foregr
     }
   }
   add(48,background)
-  return { atlas, alternatives, ...(manual ? { distribution:'neighbor' } : {}), ...(boundary ? { boundary } : {}) }
+  return { atlas, alternatives, ...(manual ? { distribution } : {}), ...(variantWeights ? {variantWeights} : {}), ...(boundary ? { boundary } : {}) }
 }

@@ -1,3 +1,4 @@
+import {quietVariantChoice} from './quiet-variant-distribution.js'
 import { bitmap, blit, get, set, check, resize, nearest, region } from './raster.js'
 import { texture, random } from './content.js'
 import { naturalMaterialTile, naturalCoastPixel } from './natural-shore-art.js'
@@ -262,7 +263,14 @@ export function terrainSurfaceNeighborChoice(x,y,seed,count) {
   return deck[pos]
 }
 export function authoredTerrainChoice(info,role,x,y,count) {
-  return info.authored?.distribution==='neighbor'
+  const distribution=info.authored?.distribution
+  const roleSeed=info.seed^Math.imul(role+1,0x27d4eb2d)
+  if(distribution==='quiet'){
+    const material=role===info.lookup[255]?'foreground':role===Math.ceil(info.masks.length/info.columns)*info.columns?'background':undefined
+    if(material)return quietVariantChoice(x,y,roleSeed,info.authored.variantWeights[material])
+    // Transitional slots still use exact established local variant selection.
+  }
+  return distribution==='neighbor'||distribution==='quiet'
     ? terrainSurfaceNeighborChoice(x,y,info.seed^Math.imul(role+1,0x27d4eb2d),count)
     : terrainSurfaceChoice(x,y,info.seed,count)
 }

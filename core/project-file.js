@@ -1,3 +1,4 @@
+import {normalizeVariantDistribution} from './quiet-variant-distribution.js'
 import { inflateRawSync } from 'node:zlib'
 import { register, z, id, label, size, clipFields, attachmentFields, ikTarget } from './registry.js'
 import { uid, digest } from './store.js'
@@ -127,6 +128,13 @@ function references(p) {
       a.references.every((ref) => Object.hasOwn(p.assets, ref)),
       'Missing asset reference',
     )
+    const authored=a.tileset?.authored
+    if(authored?.distribution==='quiet'||authored?.variantWeights!==undefined){
+      check(a.tileset.rendererRevision===4&&a.tileset.system==='blob47'&&Array.isArray(authored.variants),'Invalid quiet authored atlas')
+      const normalized=normalizeVariantDistribution(authored.distribution,authored.variantWeights,
+        1+authored.variants.filter(v=>v.mask===255).length,1+authored.variants.filter(v=>v.mask===null).length)
+      check(JSON.stringify(normalized)===JSON.stringify(authored.variantWeights),'Saved quiet variant weights are not canonical')
+    }
     if (a.atlasId) check(Object.hasOwn(p.assets, a.atlasId), 'Missing tile atlas')
     if(a.variantOverrides!==undefined){
       check(a.variantOverrides.length>0&&a.tileSize===32&&a.width===a.grid?.[0]?.length*32&&a.height===a.grid?.length*32,'Invalid saved manual variant map')
