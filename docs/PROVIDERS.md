@@ -11,3 +11,7 @@ The local generator and drawing engine work without credentials. External image 
 Restart the process with the updated environment. Open **AI Center → Image providers** or call `provider.list`. Image generation sends the prompt and any selected reference to the configured provider and can incur fees. `image.generate` saves the result as a draft. Source images can be inspected and adjusted before approval.
 
 The current suite covers the adapter interface with local fixtures. Live provider accounts and individual ComfyUI graphs need separate verification.
+
+## Vision analysis (separate from image generation)
+
+[Optional Vision provider setup](VISION-PROVIDER.az.md) describes the separately configured Responses and compatible Chat Completions adapters. Every external analysis request requires explicit image transmission confirmation; it never writes project state or automatically applies the model result. The local reference workflow needs no credentials. Live services were not tested with a real credential.

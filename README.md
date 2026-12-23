@@ -32,6 +32,8 @@ Bring your own PNG or JPEG into [Reference Studio](#reference-studio).
 
 **Use manual selection as the default.** **Suggest a sprite part** is experimental: it may refuse a suggestion when adjoining materials share ink. It doesn't recognize arbitrary objects, recreate source layers, or automatically repaint proportions or camera angles. Style profiles are opt-in; not every tool uses every profile field.
 
+**Optional Vision AI (experimental).** The configured Vision service can propose parts from a local evidence packet after an explicit send confirmation. SpriteForge checks the returned JSON, native masks, current project version and protected pixels locally; a separate approval is required to save an editable copy. One optional, explicitly confirmed second-pass request uses the exact previous review evidence. The manual PNG/JSON workflow works without credentials. The provider adapters and review workflow are exercised with loopback/fixture tests; live model accounts and semantic recognition quality require separate verification. [Vision provider configuration](docs/VISION-PROVIDER.az.md).
+
 The lantern test changed **189 metal-tone pixels** and left all **805 wood and glass pixels** unchanged after palette preparation. The exported PNG matched the Chromium preview byte for byte. Godot 4.8 checked the dimensions and pivot in headless mode. [Reference import guide](docs/REFERENCE-PNG-PILOT.md) · [Style profile limits](docs/STYLE-PROFILE-ACCEPTANCE.md)
 
 ## Character & Animation Studio

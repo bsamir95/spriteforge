@@ -48,6 +48,8 @@ Mənbə kodundan başladıqda layihələr `data/studio.sqlite` faylında saxlan�
 
 **Resurs kitabxanası → Reference Studio** bölməsində PNG/JPEG-i aç, ölçünü və layihənin palitrasını seç. İstədiyin hissəni kətanda əl ilə seç, lazım gələrsə rəngə görə daralt və **Material tonları** ilə üç tonu dəyiş. Nəticəni önizlə, redaktə olunan surəti saxla və PNG + JSON ixrac et. Orijinal yerində qalır.
 
+**Seçimli Vision AI (eksperimental):** qurulmuş xidmətə yalnız açıq təsdiqlə görünən sprite sübutu göndərilə bilər. Cavab yerli maska və qoruma qaydaları ilə yoxlanılır; bir nüsxə saxlamaq ayrıca təsdiq tələb edir. Canlı hesabla sınaq yox, lokal mock sınağı aparılır. [Quraşdırma və məhdudiyyətlər](VISION-PROVIDER.az.md).
+
 Avtomatik hissə təklifi sınaq mərhələsindədir. Fənərdə metalın konturu taxta və şüşə ilə eyni rəngi paylaşdığı üçün avtomatik seçim nəticə vermədi. Əl ilə seçim və rəng filtri palitra hazırlığından sonra **189 metal pikselini** dəyişdi, taxta ilə şüşənin **805 pikseli** isə olduğu kimi qaldı.
 
 Bu mənbə **0.5.0 inkişaf versiyasıdır**; son yayımlanmış mənbə versiyası **0.4.0** olaraq qalır. Son sınaqda **287 test keçdi**, 1 opsional test buraxıldı. Müstəqil ilk istifadəçi sınağı aparılmayıb.
