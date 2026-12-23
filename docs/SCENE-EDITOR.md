@@ -11,6 +11,10 @@ Tools: `scene.stage.preview`, `scene.stage.save`, `scene.stage.export`. Export d
 
 This slice supports linked 32px tilemaps up to 32×32 cells and up to 32 static props. The editor does not create arbitrary collision polygons, navigation meshes, animated props, or gameplay scripts. It does not automatically interpret water or other material as blocked; use the blocking tool for that. Older maps from the low-level autotile tools without a Tileset Creator render profile still export with an image backdrop for compatibility. If no player is selected, the default player is a test character.
 
+## Reuse a prop family
+
+Save a named library prop family with native anchors, collision footprints and brush settings. Reuse it on another map in the same project, review the placement preview and save the scene. A saved family becomes stale when its rendered source or placement-relevant metadata changes, and missing assets must be reviewed before replay. See [Reusable prop brush presets (AZ)](SCENE-PROP-PRESETS.az.md).
+
 ## Use your own player
 
 Choose **Scene player** in Scene Editor. The picker shows project sprites (no larger than 256×256) with one unambiguous **Idle** clip and one **Walk** clip. Clip names are case-insensitive. Idle needs 1–32 frames; Walk needs 2–32. Set both tags with Timeline before choosing a custom sprite. If you pick a member of a complete linked set, both engines play its four cardinal views and keep the last direction when idle. Single-view and incomplete sets still use the selected view. The scene does not generate missing views or play diagonal art.

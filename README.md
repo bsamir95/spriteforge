@@ -81,7 +81,7 @@ These are actual Spriteforge animation frames. GIFs loop for inspection; one-sho
 
 Build a 32×32 map from painted or imported tiles. For connected terrain, generate or assign the transitions, check compatible seams, then paint on the map. In **Scene Editor**, place props, edit collision footprints, and choose a library character or a test avatar.
 
-The market above exports a native Godot TileMapLayer and an offline Phaser project. The quay, pier, water boundaries and props remain separate from the player. A linked character plays four cardinal views; with a non-looping Dig clip in each view, **E** plays the action and emits its authored events. [Tileset Creator](docs/TILESET-CREATOR.md) · [Scene Editor](docs/SCENE-EDITOR.md)
+The market above exports a native Godot TileMapLayer and an offline Phaser project. The quay, pier, water boundaries and props remain separate from the player. A linked character plays four cardinal views; with a non-looping Dig clip in each view, **E** plays the action and emits its authored events. [Tileset Creator](docs/TILESET-CREATOR.md) · [Scene Editor](docs/SCENE-EDITOR.md) · [Reusable prop brush presets (AZ)](docs/SCENE-PROP-PRESETS.az.md)
 
 ## Quick start
 
