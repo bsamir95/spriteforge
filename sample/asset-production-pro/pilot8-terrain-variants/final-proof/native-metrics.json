@@ -1,0 +1,551 @@
+{
+  "courtyard": {
+    "width": 18,
+    "height": 14,
+    "edgePixelJoinsBoth": 30208,
+    "before": {
+      "0": {
+        "interiorCells": 76,
+        "uniquePatterns": 1,
+        "countsDescending": [
+          76
+        ],
+        "distinctPatternMeanChangedPct": 0,
+        "distinctPatternMinChangedPct": 0,
+        "cardinal": {
+          "pairs": 108,
+          "exactPct": 100.0,
+          "near3Pct": 100.0,
+          "meanChangedPct": 0.0
+        },
+        "diagonal": {
+          "pairs": 80,
+          "exactPct": 100.0,
+          "near3Pct": 100.0,
+          "meanChangedPct": 0.0
+        },
+        "lag": {
+          "2": {
+            "pairs": 104,
+            "exactPct": 100.0,
+            "near3Pct": 100.0,
+            "meanChangedPct": 0.0
+          },
+          "3": {
+            "pairs": 65,
+            "exactPct": 100.0,
+            "near3Pct": 100.0,
+            "meanChangedPct": 0.0
+          },
+          "4": {
+            "pairs": 42,
+            "exactPct": 100.0,
+            "near3Pct": 100.0,
+            "meanChangedPct": 0.0
+          }
+        }
+      },
+      "1": {
+        "interiorCells": 21,
+        "uniquePatterns": 3,
+        "countsDescending": [
+          9,
+          6,
+          6
+        ],
+        "distinctPatternMeanChangedPct": 0.74,
+        "distinctPatternMinChangedPct": 0.44,
+        "cardinal": {
+          "pairs": 23,
+          "exactPct": 34.78,
+          "near3Pct": 100.0,
+          "meanChangedPct": 0.41
+        },
+        "diagonal": {
+          "pairs": 19,
+          "exactPct": 36.84,
+          "near3Pct": 100.0,
+          "meanChangedPct": 0.48
+        },
+        "lag": {
+          "2": {
+            "pairs": 23,
+            "exactPct": 30.43,
+            "near3Pct": 100.0,
+            "meanChangedPct": 0.47
+          },
+          "3": {
+            "pairs": 11,
+            "exactPct": 9.09,
+            "near3Pct": 100.0,
+            "meanChangedPct": 0.55
+          },
+          "4": {
+            "pairs": 7,
+            "exactPct": 14.29,
+            "near3Pct": 100.0,
+            "meanChangedPct": 0.6
+          }
+        }
+      }
+    },
+    "after": {
+      "0": {
+        "interiorCells": 76,
+        "uniquePatterns": 4,
+        "countsDescending": [
+          22,
+          21,
+          20,
+          13
+        ],
+        "distinctPatternMeanChangedPct": 6.33,
+        "distinctPatternMinChangedPct": 4.22,
+        "cardinal": {
+          "pairs": 108,
+          "exactPct": 22.22,
+          "near3Pct": 22.22,
+          "meanChangedPct": 5.06
+        },
+        "diagonal": {
+          "pairs": 80,
+          "exactPct": 18.75,
+          "near3Pct": 18.75,
+          "meanChangedPct": 5.42
+        },
+        "lag": {
+          "2": {
+            "pairs": 104,
+            "exactPct": 18.27,
+            "near3Pct": 18.27,
+            "meanChangedPct": 5.14
+          },
+          "3": {
+            "pairs": 65,
+            "exactPct": 24.62,
+            "near3Pct": 24.62,
+            "meanChangedPct": 5.04
+          },
+          "4": {
+            "pairs": 42,
+            "exactPct": 23.81,
+            "near3Pct": 23.81,
+            "meanChangedPct": 4.98
+          }
+        }
+      },
+      "1": {
+        "interiorCells": 21,
+        "uniquePatterns": 3,
+        "countsDescending": [
+          8,
+          7,
+          6
+        ],
+        "distinctPatternMeanChangedPct": 35.26,
+        "distinctPatternMinChangedPct": 33.22,
+        "cardinal": {
+          "pairs": 23,
+          "exactPct": 4.35,
+          "near3Pct": 4.35,
+          "meanChangedPct": 33.59
+        },
+        "diagonal": {
+          "pairs": 19,
+          "exactPct": 68.42,
+          "near3Pct": 68.42,
+          "meanChangedPct": 11.23
+        },
+        "lag": {
+          "2": {
+            "pairs": 23,
+            "exactPct": 47.83,
+            "near3Pct": 47.83,
+            "meanChangedPct": 18.1
+          },
+          "3": {
+            "pairs": 11,
+            "exactPct": 18.18,
+            "near3Pct": 18.18,
+            "meanChangedPct": 28.29
+          },
+          "4": {
+            "pairs": 7,
+            "exactPct": 57.14,
+            "near3Pct": 57.14,
+            "meanChangedPct": 15.73
+          }
+        }
+      }
+    }
+  },
+  "sand": {
+    "width": 32,
+    "height": 32,
+    "edgePixelJoinsBoth": 126976,
+    "before": {
+      "0": {
+        "interiorCells": 900,
+        "uniquePatterns": 1,
+        "countsDescending": [
+          900
+        ],
+        "distinctPatternMeanChangedPct": 0,
+        "distinctPatternMinChangedPct": 0,
+        "cardinal": {
+          "pairs": 1740,
+          "exactPct": 100.0,
+          "near3Pct": 100.0,
+          "meanChangedPct": 0.0
+        },
+        "diagonal": {
+          "pairs": 1682,
+          "exactPct": 100.0,
+          "near3Pct": 100.0,
+          "meanChangedPct": 0.0
+        },
+        "lag": {
+          "2": {
+            "pairs": 3248,
+            "exactPct": 100.0,
+            "near3Pct": 100.0,
+            "meanChangedPct": 0.0
+          },
+          "3": {
+            "pairs": 3078,
+            "exactPct": 100.0,
+            "near3Pct": 100.0,
+            "meanChangedPct": 0.0
+          },
+          "4": {
+            "pairs": 2912,
+            "exactPct": 100.0,
+            "near3Pct": 100.0,
+            "meanChangedPct": 0.0
+          }
+        }
+      }
+    },
+    "after": {
+      "0": {
+        "interiorCells": 900,
+        "uniquePatterns": 4,
+        "countsDescending": [
+          227,
+          227,
+          225,
+          221
+        ],
+        "distinctPatternMeanChangedPct": 6.33,
+        "distinctPatternMinChangedPct": 4.22,
+        "cardinal": {
+          "pairs": 1740,
+          "exactPct": 14.02,
+          "near3Pct": 14.02,
+          "meanChangedPct": 5.45
+        },
+        "diagonal": {
+          "pairs": 1682,
+          "exactPct": 17.95,
+          "near3Pct": 17.95,
+          "meanChangedPct": 5.21
+        },
+        "lag": {
+          "2": {
+            "pairs": 3248,
+            "exactPct": 26.08,
+            "near3Pct": 26.08,
+            "meanChangedPct": 4.68
+          },
+          "3": {
+            "pairs": 3078,
+            "exactPct": 23.78,
+            "near3Pct": 23.78,
+            "meanChangedPct": 4.84
+          },
+          "4": {
+            "pairs": 2912,
+            "exactPct": 26.13,
+            "near3Pct": 26.13,
+            "meanChangedPct": 4.68
+          }
+        }
+      }
+    }
+  },
+  "stone": {
+    "width": 32,
+    "height": 32,
+    "edgePixelJoinsBoth": 126976,
+    "before": {
+      "1": {
+        "interiorCells": 900,
+        "uniquePatterns": 3,
+        "countsDescending": [
+          330,
+          292,
+          278
+        ],
+        "distinctPatternMeanChangedPct": 0.74,
+        "distinctPatternMinChangedPct": 0.44,
+        "cardinal": {
+          "pairs": 1740,
+          "exactPct": 33.56,
+          "near3Pct": 100.0,
+          "meanChangedPct": 0.49
+        },
+        "diagonal": {
+          "pairs": 1682,
+          "exactPct": 34.24,
+          "near3Pct": 100.0,
+          "meanChangedPct": 0.5
+        },
+        "lag": {
+          "2": {
+            "pairs": 3248,
+            "exactPct": 34.02,
+            "near3Pct": 100.0,
+            "meanChangedPct": 0.49
+          },
+          "3": {
+            "pairs": 3078,
+            "exactPct": 32.65,
+            "near3Pct": 100.0,
+            "meanChangedPct": 0.5
+          },
+          "4": {
+            "pairs": 2912,
+            "exactPct": 34.0,
+            "near3Pct": 100.0,
+            "meanChangedPct": 0.48
+          }
+        }
+      }
+    },
+    "after": {
+      "1": {
+        "interiorCells": 900,
+        "uniquePatterns": 3,
+        "countsDescending": [
+          305,
+          298,
+          297
+        ],
+        "distinctPatternMeanChangedPct": 35.26,
+        "distinctPatternMinChangedPct": 33.22,
+        "cardinal": {
+          "pairs": 1740,
+          "exactPct": 17.64,
+          "near3Pct": 17.64,
+          "meanChangedPct": 29.0
+        },
+        "diagonal": {
+          "pairs": 1682,
+          "exactPct": 37.75,
+          "near3Pct": 37.75,
+          "meanChangedPct": 21.97
+        },
+        "lag": {
+          "2": {
+            "pairs": 3248,
+            "exactPct": 34.21,
+            "near3Pct": 34.21,
+            "meanChangedPct": 23.22
+          },
+          "3": {
+            "pairs": 3078,
+            "exactPct": 32.68,
+            "near3Pct": 32.68,
+            "meanChangedPct": 23.72
+          },
+          "4": {
+            "pairs": 2912,
+            "exactPct": 33.62,
+            "near3Pct": 33.62,
+            "meanChangedPct": 23.37
+          }
+        }
+      }
+    }
+  },
+  "mixed": {
+    "width": 32,
+    "height": 32,
+    "edgePixelJoinsBoth": 126976,
+    "before": {
+      "0": {
+        "interiorCells": 309,
+        "uniquePatterns": 1,
+        "countsDescending": [
+          309
+        ],
+        "distinctPatternMeanChangedPct": 0,
+        "distinctPatternMinChangedPct": 0,
+        "cardinal": {
+          "pairs": 510,
+          "exactPct": 100.0,
+          "near3Pct": 100.0,
+          "meanChangedPct": 0.0
+        },
+        "diagonal": {
+          "pairs": 450,
+          "exactPct": 100.0,
+          "near3Pct": 100.0,
+          "meanChangedPct": 0.0
+        },
+        "lag": {
+          "2": {
+            "pairs": 726,
+            "exactPct": 100.0,
+            "near3Pct": 100.0,
+            "meanChangedPct": 0.0
+          },
+          "3": {
+            "pairs": 557,
+            "exactPct": 100.0,
+            "near3Pct": 100.0,
+            "meanChangedPct": 0.0
+          },
+          "4": {
+            "pairs": 418,
+            "exactPct": 100.0,
+            "near3Pct": 100.0,
+            "meanChangedPct": 0.0
+          }
+        }
+      },
+      "1": {
+        "interiorCells": 260,
+        "uniquePatterns": 3,
+        "countsDescending": [
+          103,
+          86,
+          71
+        ],
+        "distinctPatternMeanChangedPct": 0.74,
+        "distinctPatternMinChangedPct": 0.44,
+        "cardinal": {
+          "pairs": 427,
+          "exactPct": 32.08,
+          "near3Pct": 100.0,
+          "meanChangedPct": 0.49
+        },
+        "diagonal": {
+          "pairs": 386,
+          "exactPct": 36.79,
+          "near3Pct": 100.0,
+          "meanChangedPct": 0.47
+        },
+        "lag": {
+          "2": {
+            "pairs": 660,
+            "exactPct": 32.88,
+            "near3Pct": 100.0,
+            "meanChangedPct": 0.49
+          },
+          "3": {
+            "pairs": 524,
+            "exactPct": 30.53,
+            "near3Pct": 100.0,
+            "meanChangedPct": 0.5
+          },
+          "4": {
+            "pairs": 426,
+            "exactPct": 34.27,
+            "near3Pct": 100.0,
+            "meanChangedPct": 0.47
+          }
+        }
+      }
+    },
+    "after": {
+      "0": {
+        "interiorCells": 309,
+        "uniquePatterns": 4,
+        "countsDescending": [
+          82,
+          82,
+          75,
+          70
+        ],
+        "distinctPatternMeanChangedPct": 6.33,
+        "distinctPatternMinChangedPct": 4.22,
+        "cardinal": {
+          "pairs": 510,
+          "exactPct": 16.86,
+          "near3Pct": 16.86,
+          "meanChangedPct": 5.27
+        },
+        "diagonal": {
+          "pairs": 450,
+          "exactPct": 17.11,
+          "near3Pct": 17.11,
+          "meanChangedPct": 5.21
+        },
+        "lag": {
+          "2": {
+            "pairs": 726,
+            "exactPct": 25.48,
+            "near3Pct": 25.48,
+            "meanChangedPct": 4.68
+          },
+          "3": {
+            "pairs": 557,
+            "exactPct": 23.52,
+            "near3Pct": 23.52,
+            "meanChangedPct": 4.84
+          },
+          "4": {
+            "pairs": 418,
+            "exactPct": 28.71,
+            "near3Pct": 28.71,
+            "meanChangedPct": 4.57
+          }
+        }
+      },
+      "1": {
+        "interiorCells": 260,
+        "uniquePatterns": 3,
+        "countsDescending": [
+          93,
+          87,
+          80
+        ],
+        "distinctPatternMeanChangedPct": 35.26,
+        "distinctPatternMinChangedPct": 33.22,
+        "cardinal": {
+          "pairs": 427,
+          "exactPct": 16.16,
+          "near3Pct": 16.16,
+          "meanChangedPct": 29.57
+        },
+        "diagonal": {
+          "pairs": 386,
+          "exactPct": 39.38,
+          "near3Pct": 39.38,
+          "meanChangedPct": 21.47
+        },
+        "lag": {
+          "2": {
+            "pairs": 660,
+            "exactPct": 37.12,
+            "near3Pct": 37.12,
+            "meanChangedPct": 22.37
+          },
+          "3": {
+            "pairs": 524,
+            "exactPct": 32.44,
+            "near3Pct": 32.44,
+            "meanChangedPct": 23.74
+          },
+          "4": {
+            "pairs": 426,
+            "exactPct": 33.57,
+            "near3Pct": 33.57,
+            "meanChangedPct": 23.45
+          }
+        }
+      }
+    }
+  }
+}

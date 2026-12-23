@@ -1,0 +1,33 @@
+{
+  "nativeFixture": true,
+  "distribution": "neighbor",
+  "variants": [
+    {
+      "mask": null,
+      "tileId": 51
+    },
+    {
+      "mask": null,
+      "tileId": 52
+    },
+    {
+      "mask": null,
+      "tileId": 53
+    },
+    {
+      "mask": 255,
+      "tileId": 49
+    },
+    {
+      "mask": 255,
+      "tileId": 50
+    }
+  ],
+  "invalidCount": 4,
+  "readOnlyPreview": true,
+  "paintPreservedContract": true,
+  "zipImportExact": true,
+  "desktop": 1440,
+  "mobileControls": 390,
+  "assetVersion": 3
+}
