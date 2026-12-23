@@ -1,0 +1,134 @@
+{
+  "palette": [
+    "#382A32",
+    "#5C3E3D",
+    "#845748",
+    "#A87558",
+    "#D09B6B",
+    "#ECD0A0",
+    "#F9E5BD",
+    "#864940",
+    "#AE6250",
+    "#D38966",
+    "#E6AA78",
+    "#6B5B52",
+    "#9B826A",
+    "#C3A17B",
+    "#E0C293",
+    "#28494B",
+    "#3D6664",
+    "#658A79",
+    "#9DB49A",
+    "#4E6146",
+    "#747C49",
+    "#A3A05E",
+    "#C4BA7D",
+    "#695B68",
+    "#9D8A8A",
+    "#CDB99C"
+  ],
+  "savedMapId": "25a0e693-009",
+  "assets": [
+    {
+      "assetId": "ee5e7182-495",
+      "slug": "desert-sand",
+      "sha256": "fc2720a4bfc3179e8c10ce7c299e8e4e3379fd111743ef3dd126723f3db69865",
+      "layers": [
+        {
+          "name": "Warm sand ground",
+          "id": "4cce4d46-74a",
+          "runs": 32,
+          "pixels": 1024
+        },
+        {
+          "name": "Wind-carved ripple planes",
+          "id": "0a51aa48-38b",
+          "runs": 8,
+          "pixels": 22
+        },
+        {
+          "name": "Sparse grit clusters",
+          "id": "d01b0323-06f",
+          "runs": 2,
+          "pixels": 3
+        }
+      ]
+    },
+    {
+      "assetId": "9752a5d9-fe3",
+      "slug": "desert-flagstone",
+      "sha256": "8fe4713fe77f9f7b1d1f7ad2db77b035c233466f74307738e48964d32332c14e",
+      "layers": [
+        {
+          "name": "Warm recessed mortar",
+          "id": "d86b3a4c-a35",
+          "runs": 40,
+          "pixels": 1024
+        },
+        {
+          "name": "Irregular slab faces",
+          "id": "04f6ddf9-18b",
+          "runs": 97,
+          "pixels": 893
+        },
+        {
+          "name": "Directional bevels",
+          "id": "c4b95904-0c1",
+          "runs": 112,
+          "pixels": 176
+        },
+        {
+          "name": "Wear and chips",
+          "id": "43cf8a3d-5bc",
+          "runs": 9,
+          "pixels": 10
+        }
+      ]
+    }
+  ],
+  "grid": [
+    "00000000000000000000",
+    "00000001000000000000",
+    "00000011110000000000",
+    "00000111111000000000",
+    "00001111111100000000",
+    "00011111111110000000",
+    "00111111111111000000",
+    "11111111111111111111",
+    "11111111111111111111",
+    "00111111111111000000",
+    "00011111111110000000",
+    "00001111111100000000",
+    "00000111111000000000",
+    "00000011110000000000",
+    "00000001100000000000"
+  ],
+  "validation": {
+    "status": "Passed",
+    "combinations": 256,
+    "unique": 47,
+    "empty": [],
+    "pairsChecked": 416,
+    "seams": 0,
+    "examples": [],
+    "errors": [],
+    "foregroundSeams": 0,
+    "backgroundSeams": 0,
+    "repeatSeams": 0,
+    "backgroundExamples": [],
+    "repeatExamples": [],
+    "palette": [
+      "#c3a17b",
+      "#e0c293",
+      "#ecd0a0"
+    ]
+  },
+  "canonicalRoles": 47,
+  "variants": 6,
+  "distinctMapIds": 18,
+  "mapSha256": "150861abb10f879930b99768d67c009d1e493df7edcb37e6bfe349380adcaafc",
+  "exactPreview": true,
+  "exactArchive": true,
+  "exactZip": true,
+  "exactProject": true
+}
