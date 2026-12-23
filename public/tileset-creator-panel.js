@@ -4,7 +4,11 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
   const label = key => esc(t(key))
   const projectId = s.projectId
   const baseInputNames = ['baseForeground', 'baseBackground']
+  const variantInputNames = ['foregroundVariantPngs', 'backgroundVariantPngs']
   const baseInputs = new Map()
+  const variantField = (name, title) => '<div class="base-tile-input"><label class="control">' + label(title) +
+    '<input name="' + name + '" type="file" accept=".png,image/png" multiple aria-describedby="' + name + '-feedback"></label>' +
+    '<p id="' + name + '-feedback" class="base-tile-feedback" role="status">' + label('No PNG selected.') + '</p></div>'
   const baseField = (name, title, hint) => '<div class="base-tile-input"><label class="control">' + label(title) +
     '<input name="' + name + '" type="file" accept=".png,image/png" aria-describedby="' + name + '-hint ' + name + '-feedback"></label>' +
     '<p id="' + name + '-hint" class="muted">' + label(hint) + '</p><p id="' + name + '-feedback" class="base-tile-feedback" role="status">' +
@@ -54,6 +58,11 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     '<p class="muted">' + label('Choose two opaque 32 × 32 PNGs. In each tile, left and right edges must match exactly, and top and bottom edges must match exactly. Spriteforge creates 47 Blob transitions; you can then edit their roles.') + '</p>' +
     baseField('baseForeground', 'Foreground tile PNG', 'This tile fills the areas you paint (for example, a path).') +
     baseField('baseBackground', 'Background tile PNG', 'This tile fills everything around the painted areas (for example, grass).') +
+    '<details id="base-variants-panel"><summary>' + label('Reduce repeated textures') + '</summary>' +
+    '<p class="muted">' + label('Add up to three distinct 32 × 32 PNGs per material. Every alternate must match its primary tile on all four outer edges. Only the interior artwork should differ.') + '</p>' +
+    variantField('foregroundVariantPngs', 'Foreground alternate PNGs') +
+    variantField('backgroundVariantPngs', 'Background alternate PNGs') +
+    '<p class="muted">' + label('The atlas has seven alternate slots. Your own textures take priority over automatic alternatives. The preview distributes matching tiles to reduce adjacent repeats.') + '</p></details>' +
     '<label class="toggle"><input type="checkbox" name="repairBaseEdges">' + label('Repair mismatched outer edges') + '</label>' +
     '<p class="muted">' + label('Optional and off by default. Only the outermost pixels change. Review both versions before saving or downloading.') + '</p>' +
     '<label class="toggle"><input type="checkbox" name="generateVariants">' + label('Add alternate tile artwork') + '</label>' +
@@ -123,7 +132,13 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       const linkedSetting = !!(source || authoredData) && /^(terrainPair|terrainSystem|terrainSeed|terrainEdge|terrainPreset|terrainSurface)$/.test(el.name)
       const pathSetting = path() && /^(terrainSystem|terrainEdge|terrainSurface)$/.test(el.name)
       const locked = linkedSetting || pathSetting
-      const noBaseTiles = el.dataset.terrain === 'baseTiles' && !baseInputNames.every(name => baseInputs.get(name)?.png && baseInputs.get(name).file === form.elements[name].files[0])
+      const noBaseTiles = el.dataset.terrain === 'baseTiles' && (!baseInputNames.every(name => baseInputs.get(name)?.png && baseInputs.get(name).file === form.elements[name].files[0]) ||
+        variantInputNames.some(name => {
+          const files = [...form.elements[name].files]
+          const checked = baseInputs.get(name)
+          return files.length > 0 && (!checked?.pngs || checked.files.length !== files.length ||
+            !files.every((file, i) => file === checked.files[i]))
+        }))
       const noAuthoredSelection = el.dataset.terrain === 'authoredRole' &&
         (selectedSlot === undefined || !authoredData?.assignments?.length || isAlternate(selectedSlot))
       el.disabled = busy || el.dataset.terrain === 'scene' && !canOpenScene || locked || noAuthoredSelection || noBaseTiles || (['save', 'export'].includes(el.dataset.terrain) && !fresh) || (el.dataset.terrain === 'undo' && !undo.length) || (el.dataset.terrain === 'blank' && !draft?.length)
@@ -349,7 +364,10 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     return t('Mask {mask}: {neighbors}', { mask, neighbors })
   }
   const isAlternate = slot => !!authoredData?.variants?.some(variant => variant.tileId === slot)
-  const alternateSource = contract => contract.variants?.length ? { variants: contract.variants } : {}
+  const alternateSource = contract => ({
+    ...(contract.variants?.length ? { variants: contract.variants } : {}),
+    ...(contract.distribution ? { distribution: contract.distribution } : {})
+  })
   function authoritativeAuthored(result) {
     const contract = result.tileset?.authored
     if (!contract) return
@@ -366,7 +384,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     const bySlot = new Map((authoredData.assignments ?? []).map(({ mask, tileId }) => [tileId, maskLabel(mask)]))
     if (authoredData.backgroundTileId !== undefined) bySlot.set(authoredData.backgroundTileId, t('Background'))
     for (const { mask, tileId } of authoredData.variants ?? [])
-      bySlot.set(tileId, t('Alternate for {role}', { role: maskLabel(mask) }))
+      bySlot.set(tileId, t('Alternate for {role}', { role: mask === null ? t('Background') : maskLabel(mask) }))
     sheet.innerHTML = Array.from({ length: 56 }, (_, slot) => {
       const description = t('Slot {slot}: {role}', { slot, role: bySlot.get(slot) ?? t('Unused') })
       return '<button type="button" data-authored-cell="' + slot + '" aria-pressed="' + (slot === selectedSlot) +
@@ -534,13 +552,48 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       feedback.textContent = e.message
     } finally { if (form.isConnected && baseInputs.get(name) === check) controls() }
   })
+  for (const name of variantInputNames) form.elements[name].addEventListener('change', async event => {
+    const input = event.target
+    const files = [...input.files]
+    const check = { files }
+    baseInputs.set(name, check)
+    const feedback = $('#' + name + '-feedback')
+    $('#base-tile-remedy').textContent = ''
+    input.removeAttribute('aria-invalid')
+    feedback.dataset.state = ''
+    feedback.textContent = files.length ? t('Checking alternate PNGs…') : t('No PNG selected.')
+    controls()
+    if (!files.length) return
+    try {
+      if (files.length > 3) throw Error(t('Choose at most three alternate PNGs per material.'))
+      const pngs = await Promise.all(files.map(readBaseTile))
+      if (!form.isConnected || baseInputs.get(name) !== check) return
+      check.pngs = pngs
+      feedback.dataset.state = 'ready'
+      feedback.textContent = t('{count} alternate PNGs ready', { count: pngs.length }) + ': ' + files.map(f => f.name).join(', ')
+    } catch (e) {
+      if (!form.isConnected || baseInputs.get(name) !== check) return
+      input.setAttribute('aria-invalid', 'true')
+      feedback.dataset.state = 'error'
+      feedback.textContent = e.message
+    } finally { if (form.isConnected && baseInputs.get(name) === check) controls() }
+  })
   async function generateBaseTiles() {
     const [foregroundPng, backgroundPng] = baseInputNames.map(name => baseInputs.get(name)?.png)
     if (!foregroundPng || !backgroundPng || !projectCurrent()) return
     $('#base-tile-remedy').textContent = ''
     const repairEdges = form.elements.repairBaseEdges.checked
     const variants = form.elements.generateVariants.checked
-    await preview({ foregroundPng, backgroundPng, ...(repairEdges ? { repairEdges: true } : {}), ...(variants ? { variants: true } : {}) })
+    const additional = {}
+    for (const name of variantInputNames) {
+      const files = [...form.elements[name].files]
+      const checked = baseInputs.get(name)
+      if (files.length) {
+        if (!checked?.pngs || checked.files.length !== files.length || !files.every((file, i) => file === checked.files[i])) return
+        additional[name] = checked.pngs
+      }
+    }
+    await preview({ foregroundPng, backgroundPng, ...additional, ...(repairEdges ? { repairEdges: true } : {}), ...(variants ? { variants: true } : {}) })
   }
   form.addEventListener('submit', event => event.preventDefault())
   form.elements.authoredPng.addEventListener('change', async event => {

@@ -1,5 +1,13 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Reduce repeated textures": ["Tekstura təkrarını azalt", "Снизить повторяемость текстур"],
+  "Add up to three distinct 32 × 32 PNGs per material. Every alternate must match its primary tile on all four outer edges. Only the interior artwork should differ.": ["Hər material üçün üçə qədər fərqli 32 × 32 PNG əlavə edin. Hər variantın dörd xarici kənarı əsas taylla tam uyğun olmalıdır. Yalnız daxili təsvir fərqlənməlidir.", "Добавьте до трёх разных PNG 32 × 32 на материал. Все четыре внешних края должны совпадать с основным тайлом. Отличается только внутренний рисунок."],
+  "Foreground alternate PNGs": ["Ön zəminin alternativ PNG-ləri", "Альтернативные PNG переднего плана"],
+  "Background alternate PNGs": ["Arxa zəminin alternativ PNG-ləri", "Альтернативные PNG фона"],
+  "The atlas has seven alternate slots. Your own textures take priority over automatic alternatives. The preview distributes matching tiles to reduce adjacent repeats.": ["Atlasda yeddi alternativ yuva var. Öz teksturalarınız avtomatik variantlardan üstün tutulur. Önizləmə qonşu tayllarda təkrarları azaltmaq üçün uyğun variantları paylayır.", "В атласе семь слотов вариантов. Ваши текстуры приоритетнее автоматических. Предпросмотр распределяет подходящие тайлы, уменьшая соседние повторения."],
+  "Checking alternate PNGs…": ["Alternativ PNG-lər yoxlanılır…", "Проверяются альтернативные PNG…"],
+  "Choose at most three alternate PNGs per material.": ["Hər material üçün ən çox üç alternativ PNG seçin.", "Выберите не более трёх альтернативных PNG на материал."],
+  "{count} alternate PNGs ready": ["{count} alternativ PNG hazırdır", "{count} альтернативных PNG готовы"],
   "Asset pivot: {x}, {y} (normalized).": ["Obyektin pivot nöqtəsi: {x}, {y} (normallaşdırılmış).","Pivot объекта: {x}, {y} (нормализованный)."],
   "Use asset pivot as native anchor": ["Obyektin pivot nöqtəsini daxili dayaq kimi seç","Использовать pivot объекта как исходную опору"],
   "Changing the native anchor does not move local collision offsets automatically.": ["Daxili dayaq dəyişdikdə yerli toqquşmanın sürüşməsi avtomatik dəyişmir.","Изменение исходной опоры не смещает локальные коллизии автоматически."],
