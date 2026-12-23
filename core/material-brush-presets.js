@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { asset,id,label,int,rgb,register,tools,z } from './registry.js'
 import { uid } from './store.js'
-import {check} from './raster.js'
+import {check,png} from './raster.js'
 import {sourceCrop} from './material-brush.js'
 import {materialBrushSettingsSchema,materialBrushPresetRecordSchema,materialBrushPresetSourceFields,
  validateMaterialBrushSettings,validateMaterialBrushPresets,portableMaterialBrushSchema} from './material-brush-preset-schema.js'
@@ -141,4 +141,64 @@ register('material_brush_preset.import',
     const row=materialBrushPresetRecordSchema.parse({id:uid(),name,sourceAssetId:a.id,sourceLayerId:a.layers[0].id,
       sourceRect:{x:0,y:0,width:im.w,height:im.h},settings:s,sourceFingerprint:doc.source.fingerprint})
     return {...save(c,row),assetId:a.id,layerId:a.layers[0].id}
+  })
+
+// Explicit palette adaptation is an independent file-import operation. It
+// never silently quantizes an existing source or changes a saved preset.
+function paletteRows({doc,colors}){
+  const base=new Set(doc.settings.baseColors.map(rgbKey))
+  const all=[...new Set([...colors,...base])].sort((a,b)=>a-b)
+  check(all.length<=272,'Portable brush uses too many colors for explicit palette mapping')
+  return all.map(n=>({color:'#'+n.toString(16).padStart(6,'0'),usedInSource:colors.has(n),usedInBase:base.has(n)}))
+}
+const remapFields={data:z.string().max(portableLimit),name:label.optional(),mapping:z.array(z.strictObject({from:rgb,to:rgb})).min(1).max(272)}
+const remapExample={data:'<base64 .sfbrush.json>',mapping:[{from:'#8d6849',to:'#996c52'}]}
+register('material_brush_preset.inspect_file','Inspect a validated portable brush file and list all exact source and base material colors before explicit palette adaptation; no project changes.',
+  {data:z.string().max(portableLimit)},{data:'<base64 .sfbrush.json>'},(c,o)=>{
+    const parsed=portableData(o)
+    return {name:parsed.doc.name,width:parsed.im.w,height:parsed.im.h,sourceColors:paletteRows(parsed),settings:parsed.doc.settings,locked:c.p.style.locked}
+  },'read')
+function remapPlan(c,o){
+  const parsed=portableData(o),sourceColors=paletteRows(parsed),needed=new Set(sourceColors.map(v=>v.color)),mapping=new Map()
+  for(const row of o.mapping){
+    const from=row.from.toLowerCase(),to=row.to.toLowerCase()
+    check(needed.has(from),'Palette mapping contains an unused source color')
+    check(!mapping.has(from),'Palette mapping contains duplicate source colors')
+    mapping.set(from,to)
+  }
+  check(mapping.size===needed.size,'Explicitly map every source and base material color (including unchanged colors)')
+  const out={w:parsed.im.w,h:parsed.im.h,data:Buffer.from(parsed.im.data)}
+  let changedPixels=0
+  for(let at=0;at<out.data.length;at+=4){
+    if(!out.data[at+3])continue
+    const before=out.data.readUIntBE(at,3),after=rgbKey(mapping.get('#'+before.toString(16).padStart(6,'0')))
+    if(before!==after){out.data.writeUIntBE(after,at,3);changedPixels++}
+  }
+  const baseColors=[...new Set(parsed.doc.settings.baseColors.map(v=>mapping.get(v.toLowerCase())))]
+  const s=validateMaterialBrushSettings({...parsed.doc.settings,baseColors})
+  const colors=new Set()
+  for(let at=0;at<out.data.length;at+=4)if(out.data[at+3])colors.add(out.data.readUIntBE(at,3))
+  requirePalette(c.p,s,colors)
+  const name=o.name??parsed.doc.name
+  const doc=portableMaterialBrushSchema.parse({...parsed.doc,name,settings:s,source:{...parsed.doc.source,
+    rgba:out.data.toString('base64'),fingerprint:sourceFingerprint(out)}})
+  const metrics={changedPixels,baseColorsBefore:parsed.doc.settings.baseColors.length,baseColorsAfter:baseColors.length,sourceColorsBefore:parsed.colors.size,sourceColorsAfter:colors.size}
+  const mappedColors=sourceColors.map(v=>({...v,to:mapping.get(v.color)}))
+  const fingerprint=createHash('sha256').update(JSON.stringify(['portable-brush-remap-v1',c.p.id,c.row.version,c.p.style.locked,c.p.style.palette,doc,mappedColors,metrics])).update(Buffer.from(o.data,'base64')).digest('hex')
+  return {doc,before:parsed.im,after:out,sourceColors,mappedColors,metrics,fingerprint}
+}
+register('material_brush_preset.remap_preview','Review an explicit complete source-to-project RGB map for a portable native texture brush. Preserves native crop size and alpha; shows exact before/after, settings and fingerprint. Does not change source or project.',
+  remapFields,remapExample,(c,o)=>{
+    const r=remapPlan(c,o)
+    return {mimeType:'image/png',before:png(r.before).toString('base64'),after:png(r.after).toString('base64'),sourceColors:r.sourceColors,mappedColors:r.mappedColors,metrics:r.metrics,settings:r.doc.settings,fingerprint:r.fingerprint}
+  },'read')
+register('material_brush_preset.remap_import','Import a separate editable brush source and preset with exactly the reviewed explicit palette map. Requires project version and fingerprint. Original portable file and all existing assets unchanged; one Undo.',
+  {...remapFields,fingerprint:fingerprintSchema},{...remapExample,fingerprint:'0'.repeat(64)},(c,o)=>{
+    check(o.expectedVersion!==undefined,'Pin the reviewed palette adaptation version')
+    const r=remapPlan(c,o)
+    check(r.fingerprint===o.fingerprint,'Brush palette adaptation changed; preview again','CONFLICT')
+    const entry=tools.get('material_brush_preset.import')
+    const data=Buffer.from(JSON.stringify(r.doc)).toString('base64')
+    const imported=entry.run(c,entry.schema.parse({projectId:c.p.id,data,name:r.doc.name,expectedVersion:o.expectedVersion}))
+    return {...imported,metrics:r.metrics,mappedColors:r.mappedColors}
   })
