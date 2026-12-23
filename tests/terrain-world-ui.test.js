@@ -8,3 +8,17 @@ test('logical terrain hit testing is independent of zoom and rejects outside',()
   assert.equal(worldCellAt({clientX:410,clientY:220},rect,20,10),null)
   assert.deepEqual(worldCellAt({clientX:205,clientY:125},{left:5,top:5,width:800,height:400},20,10),[5,3])
 })
+
+import { raisedTrailFromPoints } from '../public/terrain-world-panel.js'
+import { elevatedPathsSchema } from '../core/world-elevated-paths.js'
+import { renderWorld, worldExample } from '../core/terrain-world.js'
+test('raised trail control values obey the core recipe contract and shared validation',()=>{
+  const p=raisedTrailFromPoints([[112,80],[176,80]],1,12)
+  assert.deepEqual(elevatedPathsSchema.parse([p]),[p])
+  assert.equal(p.points[0].x,112)
+  assert.ok(renderWorld({...worldExample,elevatedPaths:[p]}).metadata.elevatedPath.paintedPixels>0)
+  assert.throws(()=>renderWorld({...worldExample,elevatedPaths:[{...p,level:3}]}))
+  assert.throws(()=>raisedTrailFromPoints([[112,80],[176,80]],0,12))
+  assert.throws(()=>raisedTrailFromPoints([[112,80],[176,80]],1,65))
+  assert.throws(()=>raisedTrailFromPoints([[112,80]],1,12))
+})
