@@ -280,7 +280,11 @@ export function openReferenceVision({asset,layer,api,change,sameTarget,manual,t=
       configuredProvider=result.providers?.find(p=>p.enabled===true)??null
       if(configuredProvider)providerStatus.textContent=t('Configured vision service: {provider} · Model: {model} · Destination: {destination}',{
         provider:configuredProvider.provider,model:configuredProvider.model,destination:configuredProvider.destinationHost})
-      else providerStatus.textContent=t('No enabled vision service. Continue with the local manual packet.')
+      else{
+        providerStatus.textContent=t('No enabled vision service. Continue with the local manual packet.')
+        const disabled=result.providers?.[0]
+        if(disabled?.model&&disabled?.destinationHost)providerStatus.append(' '+t('Disabled configuration: {model} · {destination}',{model:disabled.model,destination:disabled.destinationHost}))
+      }
     }catch{
       if(current())providerStatus.textContent=t('Vision service configuration unavailable. Continue with the local manual packet.')
     }
@@ -311,7 +315,10 @@ export function openReferenceVision({asset,layer,api,change,sameTarget,manual,t=
     if(!current()||token!==sequence)return
     providerResultMessage(result,revision)
     if(result.status!=='ready'||result.validated!==true){
-      if(result.proposal){providerJson.value=JSON.stringify(result.proposal,null,2);providerDraft.hidden=false}
+      if(result.proposal){
+        (revision?revisionProviderOutcome:providerOutcome).after(providerDraft)
+        providerJson.value=JSON.stringify(result.proposal,null,2);providerDraft.hidden=false
+      }
       notice(t('Provider proposal was not validated. Existing draft remains unchanged.')+' '+t(result.diagnostic?.message??'Review the manual packet and try again.'),true)
       return
     }
@@ -341,7 +348,7 @@ export function openReferenceVision({asset,layer,api,change,sameTarget,manual,t=
     el('p','If you choose to use a vision model, share only the downloaded PNG and JSON with that model yourself. Paste its JSON here. Manual review remains available without a provider.'))
   proposalDetails.append(el('p','Editing the original JSON resets visual corrections.'),inputLabel)
   packetBox.append(el('h3','1. Review or download the packet'),packetDetails,providerBox,proposalDetails,omitLabel,autoLabel,preview,editor.controls)
-  providerBox.append(el('h3','Optional configured vision service'),el('p','Only after your explicit confirmation, the selected sprite PNG and minimized review evidence are sent to the displayed service. Token charges and service retention may apply. A successful suggestion replaces the local draft only; saving always requires separate approval.'),suggestLabel,suggestButton,providerOutcome,providerDraft)
+  providerBox.append(el('h3','Optional configured vision service'),el('p','Only after your explicit confirmation, the current sprite’s visible composite PNG and minimized review evidence are sent to the displayed service. Token charges and service retention may apply. A successful suggestion replaces the local draft only; saving always requires separate approval.'),suggestLabel,suggestButton,providerOutcome,providerDraft)
   correctionDetails.append(el('summary','Optional second-pass correction'),el('p','Share these files with a vision model only if you choose. A revised proposal is a draft, not an automatic edit.'),row(downloadCorrectionPng,downloadCorrectionJson),correctionImage.scroller,correctionNotesLabel,correctionInputLabel,loadCorrection)
   reviewBox.append(el('h3','2. Inspect and approve the separation'),row(reviewZoom),reviewImage.scroller,details,partWarnings,el('p','Optional provider revision sends the reviewed sprite evidence to the same displayed service. Charges and retention may apply. A successful revision replaces the draft only.'),revisionProviderStatus,reviseLabel,reviseButton,revisionProviderOutcome,createCorrection,correctionDetails,approvalLabel,apply)
   packetBox.hidden=reviewBox.hidden=true
