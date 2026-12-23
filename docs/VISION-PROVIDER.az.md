@@ -67,7 +67,7 @@ amma bu, bütün loqların heç vaxt saxlanılmayacağına zəmanət deyil.
 
 `system.describe` hər alətin dəqiq JSON kontraktını verir.
 Compact MCP rejimində `system.invoke` istifadə edə bilərsiniz.
-Şəbəkəli alətlər `workflow.batch/preview` içində dövrə kimi işləməməlidir.
+Şəbəkəli alətlər `workflow.batch/preview` daxilində işləmir. API-də `confirm:true` çağıranın açıq razılıq bəyanıdır, serverin birdəfəlik istifadəçi autentifikasiya nişanı və ya ümumi xərc limiti deyil. Hər etibarlı API çağırışı maksimum bir sorğu göndərir; onu qəsdən təkrar çağırmaq yeni sorğu və yeni xərc yarada bilər. Brauzer hər göndərmədən sonra razılıq xanasını sıfırlayır.
 
 ## Mənbələr
 
