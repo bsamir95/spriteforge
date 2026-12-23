@@ -275,6 +275,8 @@ export interface PropBrushPresetSettings {
   seed: number
   maxNeighborDistance: number
   allowedTerrain?: ('0' | '1')[]
+  /** Optional visual path exclusion for brush anchors and physical footprints. */
+  avoidPathOverlay?: boolean
 }
 export interface PropBrushPreset {
   id: string

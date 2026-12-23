@@ -89,6 +89,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     '<input name="brushCount" type="number" min="1" max="32" step="1" value="4"></label></div><div class="split"><label class="control">'+label('Neighbor distance (px)')+
     '<input name="brushDistance" type="number" min="1" max="1024" step="1" value="96"></label><label class="control">'+label('Allowed terrain class')+
     '<select name="brushTerrain"><option value="">'+label('Any grid class')+'</option><option value="0">0</option><option value="1">1</option></select></label></div>'+
+    '<label class="control"><span><input name="brushAvoidPath" type="checkbox"> '+label('Keep visible continuous path clear')+'</span></label>'+
     '<div class="row">'+btn('brushStart','Start brush stroke')+btn('brushStop','Stop drawing stroke')+btn('brushClear','Clear brush stroke')+'</div>'+
     '<p id="stage-brush-hint" class="muted"></p><div class="row">'+btn('brushPreview','Preview prop brush')+btn('brushSave','Save reviewed brush')+'</div>'+
     '<p id="stage-brush-status" role="status"></p><div id="stage-brush-images" style="display:flex;flex-wrap:wrap;gap:8px"></div></details>'+
@@ -225,9 +226,10 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
       return row
     }))
   }
-  const brushSettings=()=>({seed:f.brushSeed.valueAsNumber,radius:f.brushRadius.valueAsNumber,minSpacing:f.brushSpacing.valueAsNumber,requestedCount:f.brushCount.valueAsNumber,maxNeighborDistance:f.brushDistance.valueAsNumber,...(f.brushTerrain.value?{allowedTerrain:[f.brushTerrain.value]}:{})})
+  const brushSettings=()=>({seed:f.brushSeed.valueAsNumber,radius:f.brushRadius.valueAsNumber,minSpacing:f.brushSpacing.valueAsNumber,requestedCount:f.brushCount.valueAsNumber,maxNeighborDistance:f.brushDistance.valueAsNumber,...(f.brushTerrain.value?{allowedTerrain:[f.brushTerrain.value]}:{}),...(f.brushAvoidPath.checked?{avoidPathOverlay:true}:{})})
   function loadBrushSettings(settings){
     for(const [key,value] of Object.entries({brushSeed:settings.seed,brushRadius:settings.radius,brushSpacing:settings.minSpacing,brushCount:settings.requestedCount,brushDistance:settings.maxNeighborDistance,brushTerrain:settings.allowedTerrain?.length===1?settings.allowedTerrain[0]:''}))f[key].value=value
+    f.brushAvoidPath.checked=settings.avoidPathOverlay===true
   }
   function validLibrary(){
     return libraryMembers.length>0&&libraryMembers.length<=8&&[...$('#stage-brush-library-members').querySelectorAll('input')].every(n=>n.reportValidity())
@@ -545,7 +547,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
   form.addEventListener('submit', event => event.preventDefault())
   form.addEventListener('input',event=>{
     if(['variantMember','variantSeed','variantDistance','stageName'].includes(event.target.name)){clearVariants();controls()}
-    if(['brushSeed','brushRadius','brushSpacing','brushCount','brushDistance','brushTerrain','brushSource'].includes(event.target.name))invalidatePreset()
+    if(['brushSeed','brushRadius','brushSpacing','brushCount','brushDistance','brushTerrain','brushSource','brushAvoidPath'].includes(event.target.name))invalidatePreset()
     if(event.target.name?.startsWith('brush')||event.target.name==='stageName'){clearBrush();paintBrush();controls()}
   })
   form.addEventListener('change', event => {
@@ -694,7 +696,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
           const added=result.scene.props.length-accepted.scene.props.length
           $('#stage-brush-status').textContent=t('Requested props: {requested}. Added: {added}. Unplaced: {unplaced}.',{requested:request.requestedCount,added,unplaced:request.requestedCount-added})
           const constraints=document.createElement('p');constraints.className='muted';constraints.style.cssText='flex-basis:100%;overflow-wrap:anywhere'
-          const reasonLabels={outsideStroke:'Outside stroke',blockedCell:'Blocked cell',spawnCell:'Player spawn',terrainCell:'Terrain restriction',spacing:'Minimum spacing',worldBounds:'Map boundaries',colliderOverlap:'Collision overlap',spawnClearance:'Spawn clearance'}
+          const reasonLabels={pathOverlay:'Visible path excluded',outsideStroke:'Outside stroke',blockedCell:'Blocked cell',spawnCell:'Player spawn',terrainCell:'Terrain restriction',spacing:'Minimum spacing',worldBounds:'Map boundaries',colliderOverlap:'Collision overlap',spawnClearance:'Spawn clearance'}
           const reasons=Object.entries(result.rejected??{}).filter(([,count])=>count).map(([reason,count])=>t(reasonLabels[reason]??reason)+': '+count)
           constraints.textContent=t('Candidate checks: {attempts}.',{attempts:result.attempts})+(reasons.length?' · '+reasons.join(' · '):'')+(result.capacityLimited?' · '+t('Scene prop limit reached.'):'')
           images.append(constraints)

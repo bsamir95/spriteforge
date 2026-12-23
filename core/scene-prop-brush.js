@@ -10,7 +10,7 @@ export const propBrushPoints=z.array(z.tuple([pixel,pixel])).min(1).max(128)
 export const propBrushAllowedCells=z.array(cellPair).min(1).max(1024).optional()
 export const propBrushSettings={radius:int(1,256),requestedCount:int(1,32),
   minSpacing:int(1,256),seed:int(0,2147483647).default(42),maxNeighborDistance:int(1,1024).default(96),
-  allowedTerrain:z.array(z.enum(['0','1'])).min(1).max(2).optional()}
+  allowedTerrain:z.array(z.enum(['0','1'])).min(1).max(2).optional(),avoidPathOverlay:z.boolean().optional()}
 const fields={scene:sceneSchema.optional(),assetId:id.optional(),members:propBrushMembers,
   points:propBrushPoints,allowedCells:propBrushAllowedCells,...propBrushSettings}
 const cap=32,budget=8192
@@ -41,13 +41,31 @@ function covered(b){
 }
 function candidate(m,x,y){return {assetId:m.assetId,x,y,anchor:m.anchor,...(m.collision?{collision:m.collision}:{}),
   ...(m.collisionFootprints?{collisionFootprints:m.collisionFootprints}:{})}}
-const reasons=()=>({outsideStroke:0,blockedCell:0,spawnCell:0,terrainCell:0,spacing:0,worldBounds:0,colliderOverlap:0,spawnClearance:0})
+const reasons=avoid=>({...(avoid?{pathOverlay:0}:{}),outsideStroke:0,blockedCell:0,spawnCell:0,terrainCell:0,spacing:0,worldBounds:0,colliderOverlap:0,spawnClearance:0})
+// One bounded summed-area table over the visible raster path, not a guessed
+// collision map. Anchors and footprint rectangles are protected; tall canopy
+// artwork is still allowed to overhang the path naturally.
+function pathContact(raster){
+  const {w,h,data}=raster,stride=w+1,sum=new Uint32Array((w+1)*(h+1))
+  for(let y=0;y<h;y++){
+    let row=0
+    for(let x=0;x<w;x++){
+      if(data[(y*w+x)*4+3])row++
+      sum[(y+1)*stride+x+1]=sum[y*stride+x+1]+row
+    }
+  }
+  return (left,top,right,bottom)=>{
+    const x0=Math.max(0,Math.floor(left)),y0=Math.max(0,Math.floor(top)),x1=Math.min(w,Math.ceil(right)),y1=Math.min(h,Math.ceil(bottom))
+    return x0<x1&&y0<y1&&sum[y1*stride+x1]-sum[y0*stride+x1]-sum[y1*stride+x0]+sum[y0*stride+x0]>0
+  }
+}
 register('scene.prop_brush.preview',
-  'Read-only deterministic brush for an explicitly authored static prop family. Native-pixel point or polyline corridor, minimum anchor spacing, collision/blocked/spawn/world checks, optional exact binary map cells/classes. No scaling, rotation, moving old props or auto-save. Returns an ordinary scene draft and PNG plus partial placement metrics.',
+  'Read-only deterministic brush for an explicitly authored static prop family. Native-pixel point or polyline corridor, minimum anchor spacing, collision/blocked/spawn/world checks, optional exact binary map cells/classes and visible continuous path exclusion. No scaling, rotation, moving old props or auto-save. Returns an ordinary scene draft and PNG plus partial placement metrics.',
   fields,{assetId:'scene',members:[{assetId:'tree',anchor:[16,31],collision:{width:12,height:8}}],
     points:[[100,100],[140,110]],radius:24,requestedCount:4,minSpacing:24,allowedTerrain:['0']},
   (ctx,o)=>{
     const initial=prepareSceneStage(ctx,o),{scene,width,height,map}=initial
+    const avoid=o.avoidPathOverlay===true, pathHit=avoid&&initial.pathOverlay?pathContact(initial.pathOverlay.raster):null
     const draft=structuredClone(scene),cache=new Map(),memberIds=new Set(),rasterBounds=new Map()
     for(const m of o.members){
       check(!memberIds.has(m.assetId),'Duplicate brush member');memberIds.add(m.assetId)
@@ -70,7 +88,7 @@ register('scene.prop_brush.preview',
       if((permitted&&!permitted.has(k))||(terrain&&!terrain.has(map.grid[cy][cx])))return 'terrainCell'
       return null
     }
-    const random=rng(o.seed),rejected=reasons(),memberRejected=reasons(),added=[],counts=new Map(o.members.map(m=>[m.assetId,0]))
+    const random=rng(o.seed),rejected=reasons(avoid),memberRejected=reasons(avoid),added=[],counts=new Map(o.members.map(m=>[m.assetId,0]))
     let attempts=0,eligibleCount=0
     const left=Math.max(0,Math.min(...o.points.map(p=>p[0]))-o.radius),
       right=Math.min(width-1,Math.max(...o.points.map(p=>p[0]))+o.radius),
@@ -87,6 +105,7 @@ register('scene.prop_brush.preview',
       if(!withinStroke(x,y,o.points,o.radius**2)){rejected.outsideStroke++;continue}
       const reason=cellReason(Math.floor(x/32),Math.floor(y/32))
       if(reason){rejected[reason]++;continue}
+      if(pathHit?.(x,y,x+1,y+1)){rejected.pathOverlay++;continue}
       if(draft.props.some(p=>d2(x,y,p.x,p.y)<o.minSpacing**2)){rejected.spacing++;continue}
       const options=[]
       for(const m of o.members){
@@ -97,6 +116,7 @@ register('scene.prop_brush.preview',
           if(collider.left<0||collider.top<0||collider.right>width||collider.bottom>height){fail='worldBounds';break}
           for(const [cx,cy] of covered(collider)){fail=cellReason(cx,cy);if(fail)break}
           if(fail)break
+          if(pathHit?.(collider.left,collider.top,collider.right,collider.bottom)){fail='pathOverlay';break}
           if(existingBoxes.some(other=>intersects(collider,other))){fail='colliderOverlap';break}
         }
         if(!fail){

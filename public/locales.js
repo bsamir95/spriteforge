@@ -82,6 +82,8 @@ export const translations = {
   "Clear brush stroke": ["Fırça izini təmizlə", "Очистить мазок кисти"],
   "Stop drawing stroke": ["İz çəkməyi dayandır", "Прекратить рисование мазка"],
   "Start brush stroke": ["Fırça izini başlat", "Начать мазок кисти"],
+  "Visible path excluded": ["Görünən cığır qorundu", "Видимая тропа исключена"],
+  "Keep visible continuous path clear": ["Görünən əyri cığırı açıq saxla", "Не загромождать видимую извилистую тропу"],
   "Any grid class": ["İstənilən xana sinfi", "Любой класс клетки"],
   "Allowed terrain class": ["İcazəli zəmin sinfi", "Допустимый класс terrain"],
   "Requested props": ["İstənilən obyekt sayı", "Запрошено объектов"],
