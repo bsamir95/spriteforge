@@ -59,8 +59,13 @@ export function openNativePath({asset,layer,api,change,getVersion,sameProject,fo
        if(c.closed&&c.points.length>=3)d+=' Z'
        guides.append(svg('path',{d,fill:'none',stroke:i===active?'#f1cd63':'#b99eff','stroke-width':.5,'stroke-dasharray':i===active?'':'1 1'}))
      }
-     for(const [x,y] of c.points)guides.append(svg('rect',{x,y,width:1,height:1,fill:i===active?'#f1cd63':'#b99eff',stroke:'#25222d','stroke-width':.2}))
-     if(i===active)for(const q of c.segments.slice(1))for(const p of [q?.control,q?.control1,q?.control2].filter(Boolean))guides.append(svg('circle',{cx:p[0]+.5,cy:p[1]+.5,r:.45,fill:'#bbdfff'}))
+     if(i===active&&pointMode.value==='move')for(let j=1;j<c.segments.length;j++){
+       const q=c.segments[j],handles=[q?.control,q?.control1,q?.control2].filter(Boolean);if(!handles.length)continue
+       guides.append(svg('polyline',{points:[c.points[j-1],...handles,c.points[j]].map(coord).join(' '),fill:'none',stroke:'#92ccff','stroke-width':.35,'stroke-dasharray':'1 1'}))
+     }
+     const size=i===active&&pointMode.value==='move'?Math.max(1.4,5/k):1
+     for(const [x,y] of c.points)guides.append(svg('rect',{x:x+.5-size/2,y:y+.5-size/2,width:size,height:size,fill:i===active?'#f1cd63':'#b99eff',stroke:'#25222d','stroke-width':.2}))
+     if(i===active)for(const q of c.segments.slice(1))for(const p of [q?.control,q?.control1,q?.control2].filter(Boolean))guides.append(svg('circle',{cx:p[0]+.5,cy:p[1]+.5,r:pointMode.value==='move'?Math.max(.85,3/k):.45,fill:'#bbdfff',stroke:'#25222d','stroke-width':.15}))
    })
  }
  function sync(){
@@ -119,7 +124,7 @@ export function openNativePath({asset,layer,api,change,getVersion,sameProject,fo
    dragPoint=null;if(sourceView.hasPointerCapture(e.pointerId))sourceView.releasePointerCapture(e.pointerId);sync()
  }
  sourceView.onpointerup=e=>finishDrag(e);sourceView.onpointercancel=e=>finishDrag(e,true)
- pointMode.onchange=()=>{sourceView.style.touchAction=pointMode.value==='move'?'none':'manipulation';sourceView.style.cursor=pointMode.value==='move'?'move':'crosshair'}
+ pointMode.onchange=()=>{sourceView.style.touchAction=pointMode.value==='move'?'none':'manipulation';sourceView.style.cursor=pointMode.value==='move'?'move':'crosshair';refreshGuides()}
  const addPoint=(x,y)=>{const p=contours[active].points;if(p.length>=128){status.textContent=t('At most 128 vertices per contour.');return}if(p.at(-1)?.[0]===x&&p.at(-1)?.[1]===y)return;p.push([x,y]);contours[active].segments.push({kind:'line'});clear();sync()}
  sourceView.onclick=e=>{if(busy||pointMode.value==='move')return;const box=sourceView.getBoundingClientRect(),x=Math.floor((e.clientX-box.left)*asset.width/box.width),y=Math.floor((e.clientY-box.top)*asset.height/box.height);if(x>=0&&x<asset.width&&y>=0&&y<asset.height)addPoint(x,y)}
  zoom.onchange=refreshGuides;contourList.onchange=()=>{active=Number(contourList.value);sync()};closed.onchange=()=>{contours[active].closed=closed.checked;clear();refreshGuides()}
