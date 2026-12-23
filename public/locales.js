@@ -13,7 +13,6 @@ export const translations = {
   "Pivot X (px)": ["Dayaq nöqtəsi X (px)", "Опорная точка X (пк)"],
   "Pivot Y (px)": ["Dayaq nöqtəsi Y (px)", "Опорная точка Y (пк)"],
   "Reusable recipe (JSON)": ["Təkrar istifadə olunan resept (JSON)", "Повторно используемый рецепт (JSON)"],
-  "Recipe JSON": ["Resept JSON-u", "JSON рецепта"],
   "This recipe references the original project and its source layers. Preview again after loading.": ["Resept ilkin layihəyə və onun mənbə qatlarına istinad edir. Yüklədikdən sonra yenidən önizləməyə baxın.", "Рецепт ссылается на исходный проект и его слои. После загрузки проверьте предпросмотр."],
   "Part {index}": ["Hissə {index}", "Деталь {index}"],
   "Source canvas: {width} × {height} px.": ["Mənbə kətanı: {width} × {height} px.", "Исходный холст: {width} × {height} пк."],
