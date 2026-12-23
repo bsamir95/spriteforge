@@ -1,0 +1,48 @@
+{
+  "parts": [
+    {
+      "name": "Stone foundation",
+      "materialHint": "stone",
+      "regionIds": [
+        "region-2029"
+      ]
+    },
+    {
+      "name": "Hand pump body and handle",
+      "materialHint": "metal",
+      "regionIds": [
+        "region-802",
+        "region-414",
+        "region-982",
+        "region-1865",
+        "region-884"
+      ]
+    },
+    {
+      "name": "Basin and rim",
+      "materialHint": "ceramic",
+      "regionIds": [
+        "region-1991",
+        "region-1824",
+        "region-1949"
+      ]
+    },
+    {
+      "name": "Water in basin",
+      "materialHint": "water",
+      "regionIds": [
+        "region-1882"
+      ]
+    },
+    {
+      "name": "Blue sight window",
+      "materialHint": "unknown",
+      "regionIds": [
+        "region-1026",
+        "region-1083",
+        "region-1139"
+      ]
+    }
+  ],
+  "omitProtected": true
+}
