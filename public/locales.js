@@ -1,5 +1,12 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Material example method": ["Material nümunəsi üsulu", "Способ примера материала"],
+  "Appearance v2 (recommended)": ["Görünüş v2 (tövsiyə olunur)", "Внешний вид v2 (рекомендуется)"],
+  "Legacy examples (wood, glass, metal)": ["Köhnə nümunələr (taxta, şüşə, metal)", "Прежние примеры (дерево, стекло, металл)"],
+  "Legacy example": ["Köhnə nümunə", "Прежний пример"],
+  "Appearance v2: {newCount}; legacy only: {oldCount}": ["Görünüş v2: {newCount}; yalnız köhnə: {oldCount}", "Внешний вид v2: {newCount}; только старые: {oldCount}"],
+  "Teach v2 examples from separate source assets; old-only examples are not used by the new material suggestion.": ["V2 nümunələrini ayrı mənbə resurslarından öyrədin; yeni material təklifi yalnız köhnə nümunələrdən istifadə etmir.", "Обучайте v2 на отдельных исходниках; новый подбор не использует только старые примеры."],
+  "Use clean, visible material pixels only. Confirm examples from at least two independent source assets per material.": ["Yalnız təmiz və görünən material piksellərini seçin. Hər material üçün ən azı iki müstəqil mənbə nümunəsini təsdiqləyin.", "Выбирайте только чистые видимые пиксели. Подтвердите минимум два независимых исходника на материал."],
   "The correction must contain packetFingerprint, reviewFingerprint and parts.": ["Düzəlişdə paket, baxış identifikatoru və hissələr olmalıdır.", "Исправление должно содержать идентификаторы пакета, проверки и части."],
   "This correction belongs to a different reviewed separation.": ["Bu düzəliş başqa yoxlanılmış hissə bölgüsünə aiddir.", "Это исправление относится к другой проверенной разбивке."],
   "Second-pass review evidence": ["İkinci yoxlama üçün sübut", "Данные для повторной проверки"],
