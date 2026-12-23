@@ -41,6 +41,7 @@ const files = {
   '/modular-span-panel.js': ['public/modular-span-panel.js', 'text/javascript'],
   '/building-constructor-panel.js': ['public/building-constructor-panel.js', 'text/javascript'],
   '/material-courses-panel.js': ['public/material-courses-panel.js', 'text/javascript'],
+  '/material-brush-studio.js': ['public/material-brush-studio.js', 'text/javascript'],
   '/style-profile-panel.js': ['public/style-profile-panel.js', 'text/javascript'],
   '/material-examples-panel.js': ['public/material-examples-panel.js', 'text/javascript'],
   '/material-regions-panel.js': ['public/material-regions-panel.js', 'text/javascript'],

@@ -1,3 +1,4 @@
+import {supportsMaterialBrushStudio} from './material-brush-studio.js'
 import { supportsModularSpan } from './modular-span-panel.js'
 import { openReferenceWindow } from './reference-window.js'
 import { mirrorPoints, pencilPoints } from './draw-geometry.js'
@@ -365,6 +366,7 @@ function inspector() {
       ${aiDemo ? `<small>${esc(t('This bundled illustration is not a local generator result.'))}</small>` : ''}
       ${B('metadata', 'pencil', 'Edit properties', 'outline', 'Edit properties')}${B('resize', 'scaling', 'Resize canvas', 'outline', 'Resize canvas')}
       ${B('adjust', 'sun', 'Color adjustments', 'outline', 'Color adjustments')}${B('quality', 'scan-line', 'Quality lab', 'outline', 'Quality lab')}
+      ${supportsMaterialBrushStudio(a,l)?B('materialBrushStudio','brush','Material brush studio','outline','Material brush studio'):''}
       ${supportsPixelEffects(a, l)
         ? B('pixelEffects', 'wand-sparkles', 'Pixel effects', 'outline', 'Pixel effects') : ''}
       ${supportsComponentAssembly(a)?B('componentAssembly','layers','Component assembly','outline','Component assembly'):''}

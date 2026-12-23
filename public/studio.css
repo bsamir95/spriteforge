@@ -1756,3 +1756,12 @@ body.focus #first-use { display: none; }
 .ink-ramp-swatches{display:flex;gap:4px;flex-wrap:wrap;padding:6px 0}
 .ink-ramp-swatches span{width:28px;height:28px;border:1px solid var(--line);border-radius:3px}
 .native-path-segment{margin:0 0 6px 30px;border:1px solid var(--line);padding:6px;border-radius:4px}
+.material-brush-dialog{width:min(730px,94vw)}
+.material-brush-dialog h3{margin:0;font-size:14px}
+.material-native-viewport{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:6px;padding:6px}
+.material-native-image{position:relative;cursor:crosshair;background:repeating-conic-gradient(#8b8b8b 0% 25%,#b0b0b0 0% 50%) 50% / 12px 12px;touch-action:manipulation}
+.material-native-image img,.material-native-guides{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;image-rendering:pixelated;pointer-events:none}
+.material-point{position:absolute;transform:translate(-50%,-50%);min-width:13px;height:13px;border-radius:50%;background:#eac35f;color:#211c25;font-size:9px;text-align:center;line-height:13px;font-weight:bold}
+.material-crop{position:absolute;outline:2px solid #eac35f;outline-offset:-1px}
+.material-brush-dialog .modular-pictures figure{overflow:auto;max-width:100%}
+.material-brush-dialog .modular-pictures img{max-width:none;max-height:none}

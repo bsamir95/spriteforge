@@ -1,3 +1,4 @@
+import {openMaterialBrushStudio,supportsMaterialBrushStudio} from './material-brush-studio.js'
 import { openNativePath,supportsNativePath } from './native-path-panel.js'
 import { openBuildingConstructor } from './building-constructor-panel.js'
 import { openModularSpan, supportsModularSpan } from './modular-span-panel.js'
@@ -1073,6 +1074,7 @@ const actionItems = [
   ['vector', 'pen-tool', 'Vector paths'],
   ['slice', 'grid-2x2', 'Slice sprite sheet'],
   ['restoreSheet', 'file-json', 'Restore sprite sheet JSON'],
+  ['materialBrushStudio','brush','Material brush studio'],
   ['quality', 'scan-line', 'Quality Lab'],
   ['center', 'sparkles', 'AI Control Center'],
   ['tools', 'terminal', 'Tool registry'],
@@ -1880,6 +1882,7 @@ export async function panelAction(key, v, el) {
         ['vector', 'pen-tool', 'Vector paths'],
         ...(supportsComponentReshape(a,l) ? [['componentReshape', 'scan', 'Reshape component']] : []),
         ...(supportsReferenceComponent(a,l) ? [['referenceComponent', 'scissors', 'Separate component']] : []),
+        ...(supportsMaterialBrushStudio(a,l)?[['materialBrushStudio','brush','Material brush studio']]:[]),
         ...(supportsDetailContrast(a,l) ? [['detailContrast', 'scan-line', 'Detail contrast'], ['materialRamp', 'palette', 'Material tones'], ...(!a.approved ? [['protectedRegions', 'lock', 'Protected areas']] : [])] : []),
         ...(supportsMaterialFinish(a, l) ? [
           ...(!a.approved ? [['materialRegions', 'scan', 'Suggest material areas'], ['materialExamples', 'book-open', 'Material examples']] : []),
@@ -1897,7 +1900,8 @@ export async function panelAction(key, v, el) {
         ['unmask', 'square', 'Remove mask'],
         ['deselect', 'square-dashed', 'Clear selection'],
         null,
-        ['quality', 'scan-line', 'Quality Lab'],
+        ['materialBrushStudio','brush','Material brush studio'],
+  ['quality', 'scan-line', 'Quality Lab'],
       ])
     case 'mapSingleLayerColor': {
       const layerId = l.id
@@ -2845,6 +2849,11 @@ export async function panelAction(key, v, el) {
       if(!a.hasSelection)return toast(t('Select the component on the canvas first.'))
       const projectId=s.projectId
       return openComponentReshape({asset:a,layer:l,api,change,t,separate:key==='referenceReshape',sameProject:()=>s.projectId===projectId,refine:()=>run(action('referenceSelectRemove'))})
+    }
+    case 'materialBrushStudio': {
+      if(!supportsMaterialBrushStudio(a,l))return toast('Material brush needs a visible static aligned raster layer.')
+      const projectId=s.projectId,assetId=a.id,layerId=l.id
+      return openMaterialBrushStudio({asset:a,layer:l,assets:p.assets,api,change,getVersion:()=>s.version,sameTarget:()=>s.projectId===projectId&&s.id===assetId&&s.layer===layerId,style:p.style,t})
     }
     case 'materialRamp': {
       if(!supportsDetailContrast(a,l))return
