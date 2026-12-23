@@ -1,0 +1,221 @@
+{
+  "sprite-a": {
+    "accepted": true,
+    "scores": [
+      {
+        "name": "Roof tiles",
+        "labels": [
+          "roof"
+        ],
+        "wanted": 540,
+        "chosen": 346,
+        "hit": 346,
+        "fp": 0,
+        "guardSpill": 0,
+        "precision": 1,
+        "coverage": 0.6407407407407407,
+        "corrections": 194,
+        "spillOwners": {}
+      },
+      {
+        "name": "Wooden walls and door",
+        "labels": [
+          "wall",
+          "door"
+        ],
+        "wanted": 447,
+        "chosen": 322,
+        "hit": 290,
+        "fp": 32,
+        "guardSpill": 0,
+        "precision": 0.9006211180124224,
+        "coverage": 0.6487695749440716,
+        "corrections": 189,
+        "spillOwners": {
+          "frame": 32
+        }
+      },
+      {
+        "name": "Window glazing",
+        "labels": [
+          "glass"
+        ],
+        "wanted": 31,
+        "chosen": 45,
+        "hit": 12,
+        "fp": 33,
+        "guardSpill": 0,
+        "precision": 0.26666666666666666,
+        "coverage": 0.3870967741935484,
+        "corrections": 52,
+        "spillOwners": {
+          "frame": 33
+        }
+      },
+      {
+        "name": "Stone foundation",
+        "labels": [
+          "stone"
+        ],
+        "wanted": 111,
+        "chosen": 111,
+        "hit": 111,
+        "fp": 0,
+        "guardSpill": 0,
+        "precision": 1,
+        "coverage": 1,
+        "corrections": 0,
+        "spillOwners": {}
+      }
+    ],
+    "selected": 824,
+    "residual": 450,
+    "blankClipped": 0,
+    "protectedClipped": 3,
+    "pixelExactComposite": true
+  },
+  "sprite-b": {
+    "accepted": true,
+    "scores": [
+      {
+        "name": "Wooden clock case",
+        "labels": [
+          "case"
+        ],
+        "wanted": 664,
+        "chosen": 443,
+        "hit": 443,
+        "fp": 0,
+        "guardSpill": 0,
+        "precision": 1,
+        "coverage": 0.6671686746987951,
+        "corrections": 221,
+        "spillOwners": {}
+      },
+      {
+        "name": "Clock dial and hands",
+        "labels": [
+          "dial",
+          "dialrim",
+          "hands"
+        ],
+        "wanted": 325,
+        "chosen": 324,
+        "hit": 324,
+        "fp": 0,
+        "guardSpill": 0,
+        "precision": 1,
+        "coverage": 0.9969230769230769,
+        "corrections": 1,
+        "spillOwners": {}
+      },
+      {
+        "name": "Winding key",
+        "labels": [
+          "lever"
+        ],
+        "wanted": 52,
+        "chosen": 20,
+        "hit": 20,
+        "fp": 0,
+        "guardSpill": 0,
+        "precision": 1,
+        "coverage": 0.38461538461538464,
+        "corrections": 32,
+        "spillOwners": {}
+      },
+      {
+        "name": "Lower window glazing",
+        "labels": [
+          "glass"
+        ],
+        "wanted": 65,
+        "chosen": 35,
+        "hit": 35,
+        "fp": 0,
+        "guardSpill": 0,
+        "precision": 1,
+        "coverage": 0.5384615384615384,
+        "corrections": 30,
+        "spillOwners": {}
+      },
+      {
+        "name": "Pendulum",
+        "labels": [
+          "pendulum"
+        ],
+        "wanted": 9,
+        "chosen": 9,
+        "hit": 9,
+        "fp": 0,
+        "guardSpill": 0,
+        "precision": 1,
+        "coverage": 1,
+        "corrections": 0,
+        "spillOwners": {}
+      }
+    ],
+    "selected": 831,
+    "residual": 289,
+    "blankClipped": 0,
+    "protectedClipped": 2,
+    "pixelExactComposite": true
+  },
+  "sprite-c": {
+    "accepted": true,
+    "scores": [
+      {
+        "name": "Leaf canopy",
+        "labels": [
+          "foliage"
+        ],
+        "wanted": 619,
+        "chosen": 318,
+        "hit": 318,
+        "fp": 0,
+        "guardSpill": 0,
+        "precision": 1,
+        "coverage": 0.5137318255250404,
+        "corrections": 301,
+        "spillOwners": {}
+      },
+      {
+        "name": "Trunk and roots",
+        "labels": [
+          "trunk"
+        ],
+        "wanted": 125,
+        "chosen": 72,
+        "hit": 66,
+        "fp": 6,
+        "guardSpill": 0,
+        "precision": 0.9166666666666666,
+        "coverage": 0.528,
+        "corrections": 65,
+        "spillOwners": {
+          "foliage": 6
+        }
+      },
+      {
+        "name": "Visible red fruit",
+        "labels": [
+          "fruit"
+        ],
+        "wanted": 16,
+        "chosen": 16,
+        "hit": 16,
+        "fp": 0,
+        "guardSpill": 0,
+        "precision": 1,
+        "coverage": 1,
+        "corrections": 0,
+        "spillOwners": {}
+      }
+    ],
+    "selected": 406,
+    "residual": 366,
+    "blankClipped": 0,
+    "protectedClipped": 12,
+    "pixelExactComposite": true
+  }
+}

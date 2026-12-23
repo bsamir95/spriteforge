@@ -1,0 +1,234 @@
+{
+  "sprite-a": {
+    "accepted": false,
+    "error": "A selected region intersects saved protection; choose a different region",
+    "versionUnchanged": true,
+    "diagnosticOnly": true,
+    "scores": [
+      {
+        "name": "Roof tiles",
+        "labels": [
+          "roof"
+        ],
+        "wanted": 540,
+        "chosen": 346,
+        "hit": 346,
+        "fp": 0,
+        "guardSpill": 0,
+        "precision": 1,
+        "coverage": 0.6407407407407407,
+        "corrections": 194,
+        "spillOwners": {},
+        "blankClipped": 0
+      },
+      {
+        "name": "Wooden walls and door",
+        "labels": [
+          "wall",
+          "door"
+        ],
+        "wanted": 447,
+        "chosen": 325,
+        "hit": 290,
+        "fp": 35,
+        "guardSpill": 3,
+        "precision": 0.8923076923076924,
+        "coverage": 0.6487695749440716,
+        "corrections": 192,
+        "spillOwners": {
+          "frame": 32,
+          "guard": 3
+        },
+        "blankClipped": 0
+      },
+      {
+        "name": "Window glazing",
+        "labels": [
+          "glass"
+        ],
+        "wanted": 31,
+        "chosen": 45,
+        "hit": 12,
+        "fp": 33,
+        "guardSpill": 0,
+        "precision": 0.26666666666666666,
+        "coverage": 0.3870967741935484,
+        "corrections": 52,
+        "spillOwners": {
+          "frame": 33
+        },
+        "blankClipped": 0
+      },
+      {
+        "name": "Stone foundation",
+        "labels": [
+          "stone"
+        ],
+        "wanted": 111,
+        "chosen": 111,
+        "hit": 111,
+        "fp": 0,
+        "guardSpill": 0,
+        "precision": 1,
+        "coverage": 1,
+        "corrections": 0,
+        "spillOwners": {},
+        "blankClipped": 0
+      }
+    ],
+    "overlap": 0
+  },
+  "sprite-b": {
+    "accepted": false,
+    "error": "A selected region intersects saved protection; choose a different region",
+    "versionUnchanged": true,
+    "diagnosticOnly": true,
+    "scores": [
+      {
+        "name": "Wooden clock case",
+        "labels": [
+          "case"
+        ],
+        "wanted": 664,
+        "chosen": 443,
+        "hit": 443,
+        "fp": 0,
+        "guardSpill": 0,
+        "precision": 1,
+        "coverage": 0.6671686746987951,
+        "corrections": 221,
+        "spillOwners": {},
+        "blankClipped": 0
+      },
+      {
+        "name": "Clock dial and hands",
+        "labels": [
+          "dial",
+          "dialrim",
+          "hands"
+        ],
+        "wanted": 325,
+        "chosen": 326,
+        "hit": 324,
+        "fp": 2,
+        "guardSpill": 2,
+        "precision": 0.9938650306748467,
+        "coverage": 0.9969230769230769,
+        "corrections": 3,
+        "spillOwners": {
+          "guard": 2
+        },
+        "blankClipped": 0
+      },
+      {
+        "name": "Winding key",
+        "labels": [
+          "lever"
+        ],
+        "wanted": 52,
+        "chosen": 20,
+        "hit": 20,
+        "fp": 0,
+        "guardSpill": 0,
+        "precision": 1,
+        "coverage": 0.38461538461538464,
+        "corrections": 32,
+        "spillOwners": {},
+        "blankClipped": 0
+      },
+      {
+        "name": "Lower window glazing",
+        "labels": [
+          "glass"
+        ],
+        "wanted": 65,
+        "chosen": 35,
+        "hit": 35,
+        "fp": 0,
+        "guardSpill": 0,
+        "precision": 1,
+        "coverage": 0.5384615384615384,
+        "corrections": 30,
+        "spillOwners": {},
+        "blankClipped": 0
+      },
+      {
+        "name": "Pendulum",
+        "labels": [
+          "pendulum"
+        ],
+        "wanted": 9,
+        "chosen": 9,
+        "hit": 9,
+        "fp": 0,
+        "guardSpill": 0,
+        "precision": 1,
+        "coverage": 1,
+        "corrections": 0,
+        "spillOwners": {},
+        "blankClipped": 0
+      }
+    ],
+    "overlap": 0
+  },
+  "sprite-c": {
+    "accepted": false,
+    "error": "A selected region intersects saved protection; choose a different region",
+    "versionUnchanged": true,
+    "diagnosticOnly": true,
+    "scores": [
+      {
+        "name": "Leaf canopy",
+        "labels": [
+          "foliage"
+        ],
+        "wanted": 619,
+        "chosen": 318,
+        "hit": 318,
+        "fp": 0,
+        "guardSpill": 0,
+        "precision": 1,
+        "coverage": 0.5137318255250404,
+        "corrections": 301,
+        "spillOwners": {},
+        "blankClipped": 0
+      },
+      {
+        "name": "Trunk and roots",
+        "labels": [
+          "trunk"
+        ],
+        "wanted": 125,
+        "chosen": 84,
+        "hit": 66,
+        "fp": 18,
+        "guardSpill": 12,
+        "precision": 0.7857142857142857,
+        "coverage": 0.528,
+        "corrections": 77,
+        "spillOwners": {
+          "foliage": 6,
+          "guard": 12
+        },
+        "blankClipped": 0
+      },
+      {
+        "name": "Visible red fruit",
+        "labels": [
+          "fruit"
+        ],
+        "wanted": 16,
+        "chosen": 16,
+        "hit": 16,
+        "fp": 0,
+        "guardSpill": 0,
+        "precision": 1,
+        "coverage": 1,
+        "corrections": 0,
+        "spillOwners": {},
+        "blankClipped": 0
+      }
+    ],
+    "overlap": 0
+  }
+}

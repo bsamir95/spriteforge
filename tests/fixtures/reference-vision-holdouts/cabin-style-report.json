@@ -1,0 +1,297 @@
+{
+  "sourceSha256": "c0caebb2f9ec9cc4bfedb556f5841e9c966a5709fa8777d46cb7349407c23085",
+  "styleSpecs": [
+    {
+      "name": "Ceramic roof",
+      "labels": [
+        "roof"
+      ],
+      "projectMaterial": "ceramic",
+      "sourceColors": [
+        "#603e50",
+        "#925563",
+        "#cb7b75",
+        "#e39c86"
+      ],
+      "tones": [
+        "#344552",
+        "#536e7c",
+        "#79949e",
+        "#aec1bf"
+      ]
+    },
+    {
+      "name": "Warm wood siding and door",
+      "labels": [
+        "wall",
+        "door"
+      ],
+      "projectMaterial": "wood",
+      "sourceColors": [
+        "#543b35",
+        "#825747",
+        "#b17b54",
+        "#d4a06a"
+      ],
+      "tones": [
+        "#523b2a",
+        "#8b623e",
+        "#c09258",
+        "#e9c27f"
+      ]
+    },
+    {
+      "name": "Blue-green glazing",
+      "labels": [
+        "glass"
+      ],
+      "projectMaterial": "glass",
+      "sourceColors": [
+        "#375d62",
+        "#51867e",
+        "#8cbfb0"
+      ],
+      "tones": [
+        "#29495c",
+        "#437482",
+        "#619ba6",
+        "#b3d9d4"
+      ]
+    }
+  ],
+  "selectedSwatches": [
+    [
+      {
+        "color": "#603e50",
+        "pixels": 114,
+        "protectedPixels": 0
+      },
+      {
+        "color": "#925563",
+        "pixels": 147,
+        "protectedPixels": 0
+      },
+      {
+        "color": "#cb7b75",
+        "pixels": 76,
+        "protectedPixels": 0
+      },
+      {
+        "color": "#e39c86",
+        "pixels": 13,
+        "protectedPixels": 0
+      }
+    ],
+    [
+      {
+        "color": "#543b35",
+        "pixels": 105,
+        "protectedPixels": 0
+      },
+      {
+        "color": "#825747",
+        "pixels": 121,
+        "protectedPixels": 0
+      },
+      {
+        "color": "#b17b54",
+        "pixels": 60,
+        "protectedPixels": 0
+      },
+      {
+        "color": "#d4a06a",
+        "pixels": 4,
+        "protectedPixels": 0
+      }
+    ],
+    [
+      {
+        "color": "#375d62",
+        "pixels": 12,
+        "protectedPixels": 0
+      },
+      {
+        "color": "#51867e",
+        "pixels": 12,
+        "protectedPixels": 0
+      },
+      {
+        "color": "#8cbfb0",
+        "pixels": 7,
+        "protectedPixels": 0
+      }
+    ]
+  ],
+  "parts": [
+    {
+      "layerId": "967fd04b-528",
+      "layerName": "Ceramic roof",
+      "projectRamp": {
+        "material": "ceramic",
+        "slots": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "tones": [
+          "#344552",
+          "#536e7c",
+          "#79949e",
+          "#aec1bf"
+        ],
+        "styleVersion": 2
+      },
+      "metrics": {
+        "changedPixels": 350,
+        "protectedPixels": 0,
+        "tones": [
+          {
+            "from": "#603e50",
+            "to": "#344552",
+            "changed": 114,
+            "protected": 0
+          },
+          {
+            "from": "#925563",
+            "to": "#536e7c",
+            "changed": 147,
+            "protected": 0
+          },
+          {
+            "from": "#cb7b75",
+            "to": "#79949e",
+            "changed": 76,
+            "protected": 0
+          },
+          {
+            "from": "#e39c86",
+            "to": "#aec1bf",
+            "changed": 13,
+            "protected": 0
+          }
+        ],
+        "nonEditableMatching": 0,
+        "unchangedUnmapped": 0,
+        "partialAlphaMatching": 0,
+        "protectedMatchingRaw": 0
+      }
+    },
+    {
+      "layerId": "da5f1d4d-861",
+      "layerName": "Warm wood siding and door",
+      "projectRamp": {
+        "material": "wood",
+        "slots": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "tones": [
+          "#523b2a",
+          "#8b623e",
+          "#c09258",
+          "#e9c27f"
+        ],
+        "styleVersion": 2
+      },
+      "metrics": {
+        "changedPixels": 290,
+        "protectedPixels": 0,
+        "tones": [
+          {
+            "from": "#543b35",
+            "to": "#523b2a",
+            "changed": 105,
+            "protected": 0
+          },
+          {
+            "from": "#825747",
+            "to": "#8b623e",
+            "changed": 121,
+            "protected": 0
+          },
+          {
+            "from": "#b17b54",
+            "to": "#c09258",
+            "changed": 60,
+            "protected": 0
+          },
+          {
+            "from": "#d4a06a",
+            "to": "#e9c27f",
+            "changed": 4,
+            "protected": 0
+          }
+        ],
+        "nonEditableMatching": 0,
+        "unchangedUnmapped": 0,
+        "partialAlphaMatching": 0,
+        "protectedMatchingRaw": 0
+      }
+    },
+    {
+      "layerId": "7e31dd0d-453",
+      "layerName": "Blue-green glazing",
+      "projectRamp": {
+        "material": "glass",
+        "slots": [
+          1,
+          3,
+          4
+        ],
+        "tones": [
+          "#29495c",
+          "#437482",
+          "#619ba6",
+          "#b3d9d4"
+        ],
+        "styleVersion": 2
+      },
+      "metrics": {
+        "changedPixels": 31,
+        "protectedPixels": 0,
+        "tones": [
+          {
+            "from": "#375d62",
+            "to": "#29495c",
+            "changed": 12,
+            "protected": 0
+          },
+          {
+            "from": "#51867e",
+            "to": "#619ba6",
+            "changed": 12,
+            "protected": 0
+          },
+          {
+            "from": "#8cbfb0",
+            "to": "#b3d9d4",
+            "changed": 7,
+            "protected": 0
+          }
+        ],
+        "nonEditableMatching": 0,
+        "unchangedUnmapped": 0,
+        "partialAlphaMatching": 0,
+        "protectedMatchingRaw": 0
+      }
+    }
+  ],
+  "mergedEdges": null,
+  "changed": 671,
+  "offPart": 0,
+  "guardChanges": 0,
+  "alphaChanges": 0,
+  "mismatch": 0,
+  "splitPreservedPixels": true,
+  "sourcePreservedPixels": true,
+  "atomicVersions": [
+    6,
+    7,
+    8
+  ],
+  "notes": "Author masks explicitly supplied, not automatic segmentation; outline, stone, frame and chimney stay residual and unchanged.",
+  "undoPreservedSplit": true
+}

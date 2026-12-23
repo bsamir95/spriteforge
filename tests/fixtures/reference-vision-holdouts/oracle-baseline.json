@@ -1,0 +1,359 @@
+{
+  "sprite-a": {
+    "totalVisible": 1274,
+    "pure": {
+      "roof": 346,
+      "wall": 210,
+      "stone": 111,
+      "door": 40,
+      "frame": 65,
+      "chimney": 22,
+      "glass": 12
+    },
+    "truth": {
+      "chimney": 51,
+      "roof": 540,
+      "wall": 325,
+      "frame": 90,
+      "door": 122,
+      "glass": 31,
+      "guard": 4,
+      "stone": 111
+    },
+    "omitted": 30,
+    "regions": [
+      {
+        "id": "region-220",
+        "pixels": 395,
+        "counts": {
+          "chimney": 28,
+          "roof": 190,
+          "wall": 110,
+          "frame": 25,
+          "door": 42
+        }
+      },
+      {
+        "id": "region-447",
+        "pixels": 180,
+        "counts": {
+          "roof": 180
+        }
+      },
+      {
+        "id": "region-1161",
+        "pixels": 130,
+        "counts": {
+          "wall": 130
+        }
+      },
+      {
+        "id": "region-559",
+        "pixels": 113,
+        "counts": {
+          "roof": 113
+        }
+      },
+      {
+        "id": "region-1865",
+        "pixels": 111,
+        "counts": {
+          "stone": 111
+        }
+      },
+      {
+        "id": "region-1191",
+        "pixels": 65,
+        "counts": {
+          "wall": 65
+        }
+      },
+      {
+        "id": "region-891",
+        "pixels": 53,
+        "counts": {
+          "roof": 53
+        }
+      },
+      {
+        "id": "region-1416",
+        "pixels": 43,
+        "counts": {
+          "door": 40,
+          "guard": 3
+        }
+      },
+      {
+        "id": "region-1367",
+        "pixels": 40,
+        "counts": {
+          "door": 40
+        }
+      },
+      {
+        "id": "region-1259",
+        "pixels": 32,
+        "counts": {
+          "frame": 32
+        }
+      },
+      {
+        "id": "region-1308",
+        "pixels": 24,
+        "counts": {
+          "frame": 24
+        }
+      },
+      {
+        "id": "region-1471",
+        "pixels": 15,
+        "counts": {
+          "wall": 15
+        }
+      },
+      {
+        "id": "region-368",
+        "pixels": 14,
+        "counts": {
+          "chimney": 14
+        }
+      },
+      {
+        "id": "region-1332",
+        "pixels": 12,
+        "counts": {
+          "glass": 12
+        }
+      },
+      {
+        "id": "region-1359",
+        "pixels": 9,
+        "counts": {
+          "frame": 9
+        }
+      },
+      {
+        "id": "region-221",
+        "pixels": 8,
+        "counts": {
+          "chimney": 8
+        }
+      }
+    ]
+  },
+  "sprite-b": {
+    "totalVisible": 1120,
+    "pure": {
+      "case": 443,
+      "dialrim": 213,
+      "dial": 105,
+      "glass": 35,
+      "lever": 20,
+      "pendulum": 9,
+      "hands": 3
+    },
+    "truth": {
+      "case": 664,
+      "dialrim": 213,
+      "dial": 105,
+      "guard": 5,
+      "hands": 7,
+      "lever": 52,
+      "glass": 65,
+      "pendulum": 9
+    },
+    "omitted": 6,
+    "regions": [
+      {
+        "id": "region-254",
+        "pixels": 281,
+        "counts": {
+          "case": 220,
+          "lever": 32,
+          "glass": 29
+        }
+      },
+      {
+        "id": "region-446",
+        "pixels": 231,
+        "counts": {
+          "case": 231
+        }
+      },
+      {
+        "id": "region-351",
+        "pixels": 139,
+        "counts": {
+          "case": 139
+        }
+      },
+      {
+        "id": "region-691",
+        "pixels": 139,
+        "counts": {
+          "dialrim": 139
+        }
+      },
+      {
+        "id": "region-836",
+        "pixels": 105,
+        "counts": {
+          "dial": 105
+        }
+      },
+      {
+        "id": "region-642",
+        "pixels": 74,
+        "counts": {
+          "dialrim": 74
+        }
+      },
+      {
+        "id": "region-492",
+        "pixels": 73,
+        "counts": {
+          "case": 73
+        }
+      },
+      {
+        "id": "region-1652",
+        "pixels": 20,
+        "counts": {
+          "glass": 20
+        }
+      },
+      {
+        "id": "region-1098",
+        "pixels": 12,
+        "counts": {
+          "lever": 12
+        }
+      },
+      {
+        "id": "region-1657",
+        "pixels": 12,
+        "counts": {
+          "glass": 12
+        }
+      },
+      {
+        "id": "region-1656",
+        "pixels": 9,
+        "counts": {
+          "pendulum": 9
+        }
+      },
+      {
+        "id": "region-1189",
+        "pixels": 8,
+        "counts": {
+          "lever": 8
+        }
+      },
+      {
+        "id": "region-887",
+        "pixels": 5,
+        "counts": {
+          "guard": 2,
+          "hands": 3
+        }
+      },
+      {
+        "id": "region-1128",
+        "pixels": 3,
+        "counts": {
+          "hands": 3
+        }
+      },
+      {
+        "id": "region-1701",
+        "pixels": 3,
+        "counts": {
+          "glass": 3
+        }
+      }
+    ]
+  },
+  "sprite-c": {
+    "totalVisible": 772,
+    "pure": {
+      "foliage": 318,
+      "trunk": 18,
+      "fruit": 16
+    },
+    "truth": {
+      "foliage": 619,
+      "trunk": 125,
+      "fruit": 16,
+      "guard": 12
+    },
+    "omitted": 4,
+    "regions": [
+      {
+        "id": "region-259",
+        "pixels": 416,
+        "counts": {
+          "foliage": 301,
+          "trunk": 103,
+          "guard": 12
+        }
+      },
+      {
+        "id": "region-453",
+        "pixels": 265,
+        "counts": {
+          "foliage": 265
+        }
+      },
+      {
+        "id": "region-549",
+        "pixels": 53,
+        "counts": {
+          "foliage": 53
+        }
+      },
+      {
+        "id": "region-1751",
+        "pixels": 14,
+        "counts": {
+          "trunk": 14
+        }
+      },
+      {
+        "id": "region-851",
+        "pixels": 4,
+        "counts": {
+          "fruit": 4
+        }
+      },
+      {
+        "id": "region-972",
+        "pixels": 4,
+        "counts": {
+          "fruit": 4
+        }
+      },
+      {
+        "id": "region-1093",
+        "pixels": 4,
+        "counts": {
+          "fruit": 4
+        }
+      },
+      {
+        "id": "region-1173",
+        "pixels": 4,
+        "counts": {
+          "fruit": 4
+        }
+      },
+      {
+        "id": "region-1465",
+        "pixels": 4,
+        "counts": {
+          "trunk": 4
+        }
+      }
+    ]
+  }
+}
