@@ -1,0 +1,136 @@
+[
+  {
+    "name": "Hawthorn farmstead",
+    "plan": {
+      "width": 5,
+      "height": 4,
+      "rooms": [
+        {
+          "id": "main",
+          "x": 0,
+          "y": 0,
+          "width": 3,
+          "height": 3,
+          "roof": "gable-y",
+          "wallHeight": 38
+        },
+        {
+          "id": "wing",
+          "x": 3,
+          "y": 1,
+          "width": 2,
+          "height": 2,
+          "roof": "gable-x",
+          "wallHeight": 33
+        },
+        {
+          "id": "porch",
+          "x": 1,
+          "y": 3,
+          "width": 1,
+          "height": 1,
+          "roof": "shed",
+          "kind": "porch",
+          "wallHeight": 26
+        }
+      ]
+    },
+    "appearance": {
+      "seed": 5,
+      "roofPitch": 10,
+      "facade": "plaster",
+      "cellSize": 24
+    }
+  },
+  {
+    "name": "Shingle workshop",
+    "plan": {
+      "width": 3,
+      "height": 3,
+      "rooms": [
+        {
+          "id": "main",
+          "x": 0,
+          "y": 0,
+          "width": 3,
+          "height": 2,
+          "roof": "hip",
+          "wallHeight": 30
+        },
+        {
+          "id": "terrace",
+          "x": 1,
+          "y": 2,
+          "width": 1,
+          "height": 1,
+          "roof": "flat",
+          "kind": "terrace",
+          "wallHeight": 12
+        }
+      ]
+    },
+    "appearance": {
+      "seed": 24,
+      "cellSize": 24,
+      "roofPitch": 10,
+      "facade": "stone"
+    }
+  },
+  {
+    "name": "Timber T-house",
+    "plan": {
+      "width": 5,
+      "height": 4,
+      "rooms": [
+        {
+          "id": "main",
+          "x": 0,
+          "y": 0,
+          "width": 5,
+          "height": 2,
+          "roof": "gable-x",
+          "wallHeight": 33
+        },
+        {
+          "id": "wing",
+          "x": 2,
+          "y": 2,
+          "width": 1,
+          "height": 2,
+          "roof": "gable-y",
+          "wallHeight": 29
+        }
+      ]
+    },
+    "appearance": {
+      "seed": 39,
+      "cellSize": 24,
+      "roofPitch": 11,
+      "facade": "timber"
+    }
+  },
+  {
+    "name": "Broad quiet barn",
+    "plan": {
+      "width": 5,
+      "height": 3,
+      "rooms": [
+        {
+          "id": "main",
+          "x": 0,
+          "y": 0,
+          "width": 5,
+          "height": 3,
+          "roof": "gable-y",
+          "wallHeight": 37
+        }
+      ]
+    },
+    "appearance": {
+      "seed": 42,
+      "cellSize": 24,
+      "roofPitch": 8,
+      "facade": "timber"
+    }
+  }
+]
