@@ -93,6 +93,38 @@ test('seed, density and light change native masks without changing alpha; guard 
  const v=call('workspace.inspect').version,r=e.call('draw.foliage_clusters',{...inputs[0],...recipe,shadow:recipe.highlight,highlight:recipe.shadow})
  assert.equal(r.ok,false);assert.match(r.error.message,/dark to light/);assert.equal(call('workspace.inspect').version,v)
 })
+test('optional per-connected volume has directional shading, legacy zero parity and stable guard',t=>{
+ const {call,create,render}=fixture(t)
+ const legacy=create('local default'),zero=create('explicit zero'),volume=create('volume'),replay=create('repeat')
+ call('draw.foliage_clusters',{...legacy,...recipe})
+ call('draw.foliage_clusters',{...zero,...recipe,volume:0})
+ assert.deepEqual(render(legacy).data,render(zero).data)
+ for(const i of [volume,replay]){
+  call('selection.create_mask',{assetId:i.assetId,mode:'rectangle',x:24,y:35,width:3,height:5})
+  call('protected_regions.save',{assetId:i.assetId,name:'Guard'})
+  call('selection.create_mask',{assetId:i.assetId,mode:'rectangle',x:7,y:9,width:49,height:48})
+ }
+ const before=render(volume)
+ call('draw.foliage_clusters',{...volume,...recipe,volume:70})
+ call('draw.foliage_clusters',{...replay,...recipe,volume:70})
+ const after=render(volume)
+ assert.deepEqual(after.data,render(replay).data)
+ assert.notDeepEqual(after.data,render(legacy).data)
+ let topLight=0,bottomLight=0,topDark=0,bottomDark=0
+ for(let y=0;y<64;y++)for(let x=0;x<64;x++){
+  const at=(y*64+x)*4
+  assert.equal(before.data[at+3],after.data[at+3])
+  if(x>=24&&x<=26&&y>=35&&y<=39)assert.equal(before.data.readUInt32BE(at),after.data.readUInt32BE(at))
+  if(before.data.readUInt32BE(at)===after.data.readUInt32BE(at))continue
+  assert.equal(before.data.subarray(at,at+3).toString('hex'),palette[1].slice(1))
+  const ink='#'+after.data.subarray(at,at+3).toString('hex')
+  if(ink===palette[4]){if(y<32)topLight++;else bottomLight++}
+  if(ink===palette[2]){if(y<32)topDark++;else bottomDark++}
+ }
+ assert.ok(topLight>bottomLight*2&&bottomDark>topDark*2,{topLight,bottomLight,topDark,bottomDark})
+ call('history.undo');assert.deepEqual(render(replay).data,before.data)
+ console.log('volume tonal direction',JSON.stringify({topLight,bottomLight,topDark,bottomDark}))
+})
 test('actual SDK CLI REST compact MCP native drawing identical PNG',async t=>{
  const dir=mkdtempSync(join(tmpdir(),'sf-foliage-')),database=join(dir,'pixels.sqlite')
  const {call,create,render}=fixture(t,database);t.after(()=>rmSync(dir,{recursive:true,force:true,maxRetries:5}))
@@ -101,10 +133,10 @@ test('actual SDK CLI REST compact MCP native drawing identical PNG',async t=>{
  try{
   await client.connect(new StdioClientTransport({command:process.execPath,args:['mcp.js','--compact','--lean'],env}))
   const requests=[
-   ()=>sdk.call('draw.foliage_clusters',{...assets[0],...recipe}),
-   ()=>{const r=spawnSync(process.execPath,['cli.js','draw.foliage_clusters',JSON.stringify({...assets[1],...recipe})],{encoding:'utf8',env,maxBuffer:16_000_000});assert.equal(r.status,0,r.stderr||r.stdout);return JSON.parse(r.stdout)},
-   async()=>{const r=await fetch(server.url+'/api/call',{method:'POST',headers:{'content-type':'application/json','x-studio':'editor'},body:JSON.stringify({tool:'draw.foliage_clusters',args:{...assets[2],...recipe}})});assert.equal(r.status,200);return r.json()},
-   async()=>{const r=await client.callTool({name:'system.invoke',arguments:{tool:'draw.foliage_clusters',args:{...assets[3],...recipe}}});assert.ok(!r.isError,JSON.stringify(r.structuredContent));return r.structuredContent}
+   ()=>sdk.call('draw.foliage_clusters',{...assets[0],...recipe,volume:70}),
+   ()=>{const r=spawnSync(process.execPath,['cli.js','draw.foliage_clusters',JSON.stringify({...assets[1],...recipe,volume:70})],{encoding:'utf8',env,maxBuffer:16_000_000});assert.equal(r.status,0,r.stderr||r.stdout);return JSON.parse(r.stdout)},
+   async()=>{const r=await fetch(server.url+'/api/call',{method:'POST',headers:{'content-type':'application/json','x-studio':'editor'},body:JSON.stringify({tool:'draw.foliage_clusters',args:{...assets[2],...recipe,volume:70}})});assert.equal(r.status,200);return r.json()},
+   async()=>{const r=await client.callTool({name:'system.invoke',arguments:{tool:'draw.foliage_clusters',args:{...assets[3],...recipe,volume:70}}});assert.ok(!r.isError,JSON.stringify(r.structuredContent));return r.structuredContent}
   ]
   let expected
   for(const execute of requests){
