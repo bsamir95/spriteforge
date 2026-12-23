@@ -1,5 +1,9 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "The saved building uses its reviewed native footprint; edited artwork requires manual collision.": ["Saxlanmış bina yoxlanmış orijinal toqquşma planını istifadə edir; redaktə edilmiş rəsm üçün toqquşmanı əl ilə təyin edin.", "Сохранённое здание использует проверенную нативную область; после редактирования рисунка коллизии задаются вручную."],
+  "The building uses its native anchor. Enable collision to place the reviewed room footprint.": ["Bina piksel-dəqiq dayaq nöqtəsini istifadə edir. Yoxlanmış otaq planının toqquşmasını yerləşdirmək üçün toqquşmanı aktiv edin.", "Здание использует нативную опору. Включите коллизии для размещения проверенного плана комнат."],
+  "Generated room footprints are kept together. Remove all prop collision before authoring manual shapes.": ["Yaradılmış otaq toqquşmaları birlikdə qorunur. Əllə yeni formalar təyin etmək üçün obyektin bütün toqquşmasını silin.", "Созданные области комнат сохраняются вместе. Перед ручным созданием форм удалите все коллизии объекта."],
+
   "Rooms: {rooms}. Footprint cells: {cells}. Editable layers: {layers}. Solid collision rectangles: {collision}.": ["Otaqlar: {rooms}. Plan xanaları: {cells}. Redaktə olunan qatlar: {layers}. Toqquşma düzbucaqlıları: {collision}.", "Комнат: {rooms}. Ячеек плана: {cells}. Редактируемых слоёв: {layers}. Прямоугольников коллизии: {collision}."],
 
   "Cell size (px)": ["Xana ölçüsü (px)", "Размер ячейки (пк)"],

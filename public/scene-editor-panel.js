@@ -42,6 +42,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     '" aria-describedby="stage-actor-hint"><option value="">' + label('Test avatar') + '</option>' + choices(actors) + '</select></label>' +
     '<p id="stage-actor-hint" class="muted">' + label('Choose a library sprite with Idle and Walk clips.') + '</p>' +
     '<label class="toggle"><input type="checkbox" name="stageCollision">' + label('Add collision to new props') + '</label>' +
+    '<p id="stage-building-collision-hint" class="muted" hidden></p>' +
     '<label class="control">' + label('Placed prop') + '<select name="placedProp" aria-label="' + label('Placed prop') + '"></select></label>' +
     '<div class="split"><label class="control">' + label('Scene style') +
     '<select name="sceneStyle" aria-label="' + label('Scene style') + '">' + styleOptions('Use library styles') + '</select></label>' +
@@ -302,6 +303,9 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     }
     if (f.stageMode.selectedOptions[0]?.disabled) f.stageMode.value = 'spawn'
     f.stageCollision.disabled = busy || !props.length
+    const construction=props.find(a=>a.id===f.stageProp.value)?.buildingConstruction
+    $('#stage-building-collision-hint').hidden=!construction
+    if(construction)$('#stage-building-collision-hint').textContent=t(f.stageCollision.checked?'The saved building uses its reviewed native footprint; edited artwork requires manual collision.':'The building uses its native anchor. Enable collision to place the reviewed room footprint.')
     f.placedProp.disabled = busy || !scene?.props.length
     f.sceneStyle.disabled = busy || !scene?.props.some(linked)
     f.propStyle.disabled = busy || !linked(scene?.props[f.placedProp.value])
@@ -447,9 +451,11 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
       text.textContent=(i+1)+': ('+box.dx+', '+box.dy+') · '+box.width+'×'+box.height+' '
       const remove=document.createElement('button')
       remove.type='button';remove.dataset.stageRemoveFootprint=String(i);remove.textContent='×';remove.setAttribute('aria-label',t('Remove local collision footprint')+' '+(i+1))
+      if((prop?.collisionFootprints?.length??0)>4)remove.hidden=true
       row.append(text,remove)
       return row
     }))
+    if((prop?.collisionFootprints?.length??0)>4){const note=document.createElement('p');note.className='muted';note.textContent=t('Generated room footprints are kept together. Remove all prop collision before authoring manual shapes.');list.append(note)}
   }
   function syncProps(index = f.placedProp.value) {
     f.placedProp.replaceChildren(...(scene?.props ?? []).map((p, i) =>
@@ -521,7 +527,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     syncProps()
     schedule()
   }
-  function edit(x, y, mode) {
+  async function edit(x, y, mode) {
     const here = scene.props.map((p, i) => ({ p, i })).filter(({ p }) => coord(...cellOf(p)) === coord(x,y)).at(-1)
     const point = { x: x * tile + tile / 2, y: (y + 1) * tile - 6 }
     let nextSelected
@@ -532,8 +538,22 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
       else scene.blocked.splice(index,1)
     } else if (mode === 'place' && f.stageProp.value) {
       if (scene.props.length >= 32) return error(Error(t('A scene can contain up to 32 props.')))
-      const prop = { assetId: f.stageProp.value, ...point }
-      if (f.stageCollision.checked) prop.collision = { width: 16, height: 12 }
+      const a=props.find(a=>a.id===f.stageProp.value)
+      let prop = { assetId: f.stageProp.value, ...point }
+      if(a?.buildingConstruction){
+        if(f.stageCollision.checked){
+          const version=s.version,ticket=revision,sceneRef=scene
+          busy=true;controls();$('#err').textContent=''
+          try{
+            const {result}=await api('building_constructor.placement',{assetId:a.id,...point,expectedVersion:version})
+            if(!current()||version!==s.version||ticket!==revision||scene!==sceneRef)return
+            prop=result.prop
+          }catch(e){error(e);return}finally{busy=false;if(current())controls()}
+        }else{
+          const anchor=a.anchor??a.pivot??[.5,1]
+          prop.anchor=[Math.round(anchor[0]*a.width),Math.round(anchor[1]*a.height)]
+        }
+      }else if (f.stageCollision.checked) prop.collision = { width: 16, height: 12 }
       nextSelected = scene.props.push(prop) - 1
     } else if (mode === 'move' && f.placedProp.value !== '') {
       nextSelected = Number(f.placedProp.value)
@@ -551,7 +571,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     if(event.target.name?.startsWith('brush')||event.target.name==='stageName'){clearBrush();paintBrush();controls()}
   })
   form.addEventListener('change', event => {
-    if(event.target===f.stageMode){controls()}
+    if(event.target===f.stageMode||event.target===f.stageProp||event.target===f.stageCollision){controls()}
     if(event.target===f.brushLibraryAsset||event.target===f.brushPreset)controls()
     if (event.target === f.stageMap) chooseMap(f.stageMap.value)
     if(event.target===f.stagePathAsset&&scene)changePathAsset(f.stagePathAsset.value)
@@ -647,7 +667,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     if (key === 'makeMap') return openTileset?.()
     if (button?.dataset.stageRemoveFootprint!==undefined) {
       const prop=scene?.props[f.placedProp.value]
-      if (!prop?.collisionFootprints) return
+      if (!prop?.collisionFootprints||(prop.collisionFootprints.length??0)>4) return
       prop.collisionFootprints.splice(Number(button.dataset.stageRemoveFootprint),1)
       if (!prop.collisionFootprints.length)delete prop.collisionFootprints
       syncFootprint();schedule();return
