@@ -27,13 +27,13 @@ try{
   const a=(await call('asset.inspect',{assetId})).result.asset
   sources.set(assetId,await read(assetId))
   // Choose an integer-centered rectangle contained inside the authored native
-  // collision box; odd dimensions are reduced by at most 1px rather than
+  // collision box; odd dimensions are reduced by one pixel, and dimensions exceeding the scene's 64px bound use a centered inset, rather than
   // extending the body beyond the source foot geometry.
   const anchor=a.pivot.map((n,i)=>Math.round(n*(i?a.height:a.width)))
   const c=a.collision
   let collisionFootprints
   if(c){
-   const width=c.width-(c.width%2&&c.width>1?1:0),height=c.height-(c.height%2&&c.height>1?1:0)
+   const width=Math.min(64,c.width-(c.width%2&&c.width>1?1:0)),height=Math.min(64,c.height-(c.height%2&&c.height>1?1:0))
    const dx=Math.floor(c.x+c.width/2)-anchor[0],dy=Math.floor(c.y+c.height/2)-anchor[1]
    collisionFootprints=[{dx,dy,width,height}]
    assert.ok(width>=1&&width<=64&&height>=1&&height<=64)
