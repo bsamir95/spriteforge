@@ -9,7 +9,7 @@
 - Native 32px Blob47 xəritəsinin üstünə, prop və player rendering-in altına `scene.pathOverlay:{assetId,layerId}`. Yalnız eyni ölçülü, bir rastr kadrı olan saxlanmış continuous path asset seçilir; şəffaf fon və normal qat tələb olunur. İstifadəçi qatın faktiki redaktə edilmiş piksellərini görür, resept məcburi yenidən işlədilmir. Qatın görünmə/opacity parametri saxlanır.
 - UI-də ölçüyə uyğun mənbə seçimi, canlı mini önizləmə, save/reopen, silmə/Undo; Azərbaycan, ingilis və rus dilləri. İstinad edilən qat/asset silinmədən qorunur. Saxlanmış layihə və real PNG/ZIP sınağı.
 - Godot və Phaser mövcud native atlas/tilemap və collision məlumatından əlavə **ayrıca** `path-overlay.png` yükləyir. Yanlış ölçü və metadata etibarlı səhnə kimi açılmır; Phaser aydın xəta göstərir. Cığır yalnız vizual qatdır, avtomatik collision və native tile keçidi yaratmır. Bu seçim əvvəlki səhnə formatını dəyişdirmir.
-- Actual 640×448 Alder Glade: 21 orijinal native obyekt, 21 ayrıca collision düzbucağı, 43 102 dəyişən cığır pikseli, 303 şəffaf olmayan prop pikseli cığır üstündə qorunur; native mapa bir əl ilə seçilmiş tile da saxlanıldı. Source/blocked/spawn və portable yenidən açılma yoxlanıldı. SDK, CLI, compact/lean MCP eyni preview və Phaser ZIP qaytardı.
+- Actual 640×448 Alder Glade: 21 orijinal native obyekt, 21 ayrıca collision düzbucağı, 43 102 dəyişən cığır pikseli, 303 şəffaf olmayan prop pikseli cığır üstündə qorunur; native mapa bir əl ilə seçilmiş tile da saxlanıldı. Source/blocked/spawn və portable yenidən açılma yoxlanıldı. SDK, CLI, compact/lean MCP eyni preview və Phaser ZIP qaytardı. Ayrı real runtime fixture: Godot 4.8-də 280 native TileMapLayer xanası, 42 398 görünən yol pikseli və bütün alpha, mövcud collision və canopy traversal keçdi; Phaser 4 browser Canvas 286 720 framebuffer pikseli, 2 417 yol üstü prop pikseli tam dəqiq. Yanlış ölçü/metadata hər iki mühərrikdə rədd edildi. Tiled üçün yol overlay runtime iddiası yoxdur.
 - Müstəqil art qiymətləndirməsi: ilk kompozisiya 7.8/10 → evin girişinə birləşən feeder, qaya və ağac qruplarından sonra **8.1/10**. Yalnız səhnənin bu nümunəsidir, Stardew səviyyəsi iddiası deyil. Hələ iri miqyasda 32px tekstura ritmi hiss olunur.
 
 ## 2. Sakit native material ailələri
@@ -38,4 +38,5 @@ node scripts/check-path-scene-mcp.js output/pilot11-scene
 node scripts/fixtures/asset-production/quiet-material-extensions.js output/quiet-extension
 CHROMIUM=/path/to/chromium node scripts/check-scene-path-overlay-browser.js output/overlay-browser
 CHROMIUM=/path/to/chromium node scripts/check-tile-variant-overrides-browser.js output/variant-browser
+CHROMIUM=/path/to/chromium node scripts/fixtures/asset-production/check-scene-path-overlay.js output/native-engine-proof
 ```
