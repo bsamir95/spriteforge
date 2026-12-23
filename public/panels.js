@@ -44,6 +44,7 @@ import { openMaterialRamp } from './material-ramp-panel.js'
 import { openReferenceStudio } from './reference-studio-panel.js'
 import { openComponentReshape,supportsComponentReshape } from './component-reshape-panel.js'
 import { openReferenceComponent,supportsReferenceComponent } from './reference-component-panel.js'
+import { openManualMultipart } from './reference-multipart-panel.js'
 import { openSelectionColors } from './selection-colors-panel.js'
 import { openEditableAssetImport, openEditableKitExport, supportsEditableAssetExport } from './editable-asset-panel.js'
 import { openMaterialFinish, supportsMaterialFinish } from './material-finish-panel.js'
@@ -2753,6 +2754,13 @@ export async function panelAction(key, v, el) {
       if(!a?.hasSelection||!supportsReferenceComponent(a,l))return
       const projectId=s.projectId
       return openSelectionColors({asset:a,layer:l,api,change,t,sameProject:()=>s.projectId===projectId})
+    }
+    case 'referenceMultiCapture': {
+      if(!supportsReferenceComponent(a,l)||a.approved)return
+      const projectId=s.projectId
+      return openManualMultipart({projectId,asset:a,layer:l,api,change,t,
+        sameTarget:()=>s.projectId===projectId&&s.id===a.id&&s.layer===l.id,
+        selectNext:()=>run(action('referenceLasso'))})
     }
     case 'referenceComponent': {
       if(!supportsReferenceComponent(a,l))return
