@@ -1,0 +1,201 @@
+{
+  "alder": {
+    "size": [
+      64,
+      80
+    ],
+    "source": "Drawing",
+    "references": [],
+    "pivot": [
+      0.5,
+      0.875
+    ],
+    "collision": {
+      "x": 26,
+      "y": 61,
+      "width": 12,
+      "height": 11
+    },
+    "layers": [
+      {
+        "name": "Ground shadow",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "name": "Forked bark",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "name": "Canopy base",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "name": "Canopy light planes",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "name": "Leaf detail",
+        "opacity": 1,
+        "visible": true
+      }
+    ],
+    "semiAlpha": 0,
+    "withoutShadowBinary": true,
+    "exactNativePNG": true,
+    "archiveRestore": true,
+    "portableReopen": true,
+    "sha256": "96947c9e131751c9092905d434a2a23bf6c79bdc72516e7656a932b5899f30ec"
+  },
+  "juniper": {
+    "size": [
+      40,
+      40
+    ],
+    "source": "Drawing",
+    "references": [],
+    "pivot": [
+      0.5,
+      0.825
+    ],
+    "collision": {
+      "x": 12,
+      "y": 28,
+      "width": 17,
+      "height": 7
+    },
+    "layers": [
+      {
+        "name": "Ground shadow",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "name": "Woody stem",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "name": "Foliage base",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "name": "Needles and planes",
+        "opacity": 1,
+        "visible": true
+      }
+    ],
+    "semiAlpha": 0,
+    "withoutShadowBinary": true,
+    "exactNativePNG": true,
+    "archiveRestore": true,
+    "portableReopen": true,
+    "sha256": "f8b870e8a7467b817a710ecc92b2ba163b6246931475bf94dd9b919f43846b8c"
+  },
+  "slate": {
+    "size": [
+      56,
+      52
+    ],
+    "source": "Drawing",
+    "references": [],
+    "pivot": [
+      0.5,
+      0.8461538461538461
+    ],
+    "collision": {
+      "x": 9,
+      "y": 35,
+      "width": 39,
+      "height": 10
+    },
+    "layers": [
+      {
+        "name": "Ground shadow",
+        "opacity": 0.42,
+        "visible": true
+      },
+      {
+        "name": "Rear central slate blade",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "name": "Front leaning left slate",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "name": "Right broken slate ribs",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "name": "Base chips and sparse lichen",
+        "opacity": 1,
+        "visible": true
+      }
+    ],
+    "semiAlpha": 104,
+    "withoutShadowBinary": true,
+    "exactNativePNG": true,
+    "archiveRestore": true,
+    "portableReopen": true,
+    "sha256": "54fc1b5997c0a92b03bd8e56d6c3b8ed4f44836ffc755fe53ff00c5a7d93f236"
+  },
+  "sandstone": {
+    "size": [
+      64,
+      44
+    ],
+    "source": "Drawing",
+    "references": [],
+    "pivot": [
+      0.484375,
+      0.8636363636363636
+    ],
+    "collision": {
+      "x": 8,
+      "y": 28,
+      "width": 50,
+      "height": 11
+    },
+    "layers": [
+      {
+        "name": "Ground shadow",
+        "opacity": 0.42,
+        "visible": true
+      },
+      {
+        "name": "Low eroded foundation",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "name": "Broad main sandstone outcrop",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "name": "Detached low ledges and fragments",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "name": "Restrained moss and grit",
+        "opacity": 1,
+        "visible": true
+      }
+    ],
+    "semiAlpha": 110,
+    "withoutShadowBinary": true,
+    "exactNativePNG": true,
+    "archiveRestore": true,
+    "portableReopen": true,
+    "sha256": "3d9790d816af1cb8ab95bf6a05a98a14bf6b9c5c19c7cc986fef7832a23479ca"
+  }
+}

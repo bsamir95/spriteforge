@@ -1,0 +1,80 @@
+{
+  "title": "SpriteForge · üçüncü pilot",
+  "palette": [
+    "342A32",
+    "503C42",
+    "694936",
+    "896047",
+    "B47B52",
+    "D9A36A",
+    "EAC58A",
+    "51505B",
+    "6B6870",
+    "8A8580",
+    "ADA49A",
+    "D1C5B0",
+    "28483D",
+    "3E6548",
+    "58804D",
+    "79A15A",
+    "A9BC72",
+    "633E49",
+    "94534D",
+    "BD7459",
+    "DE9B70",
+    "31535A",
+    "47777C",
+    "70A2A0",
+    "A4C7B8",
+    "B18B52",
+    "E0B969",
+    "F1D79A"
+  ],
+  "variants": [
+    "plain",
+    "tool",
+    "volume70",
+    "manual-v1",
+    "final"
+  ],
+  "assets": [
+    {
+      "id": "alder",
+      "label": "Qızılağac",
+      "note": "6.0 / 6.6 / 6.9 / 7.5",
+      "plain": "plain/alder.png",
+      "tool": "tool/alder.png",
+      "manual-v1": "manual-v1/alder.png",
+      "final": "final/alder.png",
+      "volume70": "volume70/alder.png"
+    },
+    {
+      "id": "juniper",
+      "label": "Ardıc kolu",
+      "note": "5.7 / 6.3 / 6.3 / 7.2",
+      "plain": "plain/juniper.png",
+      "tool": "tool/juniper.png",
+      "manual-v1": "manual-v1/juniper.png",
+      "final": "final/juniper.png",
+      "volume70": "volume70/juniper.png"
+    },
+    {
+      "id": "slate",
+      "label": "Layli qaya",
+      "note": "6.6 / 7.2 / 7.5 → 7.8",
+      "manual-v1": "manual-v1/slate.png",
+      "final": "final/slate.png",
+      "plain": "plain/slate.png",
+      "tool": "tool/slate.png"
+    },
+    {
+      "id": "sandstone",
+      "label": "Alçaq qumdaşı",
+      "note": "6.0 / 6.6 / 6.6 → 7.2",
+      "manual-v1": "manual-v1/sandstone.png",
+      "final": "final/sandstone.png",
+      "plain": "plain/sandstone.png",
+      "tool": "tool/sandstone.png"
+    }
+  ]
+}
