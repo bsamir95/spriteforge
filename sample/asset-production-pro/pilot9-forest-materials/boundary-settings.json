@@ -1,0 +1,31 @@
+{
+  "desert": {
+    "mode": "organic",
+    "strength": 2,
+    "seed": 23,
+    "foregroundGuideColors": [
+      "#ecd0a0"
+    ],
+    "backgroundGuideColors": [
+      "#e0c293"
+    ]
+  },
+  "forest": {
+    "mode": "organic",
+    "strength": 2,
+    "seed": 23,
+    "foregroundGuideColors": [
+      "#9a9180",
+      "#7d7c6b",
+      "#b1a18b"
+    ],
+    "backgroundGuideColors": [
+      "#506f4f",
+      "#7c9765"
+    ],
+    "contact": {
+      "side": "foreground",
+      "color": "#94775c"
+    }
+  }
+}
