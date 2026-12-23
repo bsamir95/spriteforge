@@ -1765,3 +1765,7 @@ body.focus #first-use { display: none; }
 .material-crop{position:absolute;outline:2px solid #eac35f;outline-offset:-1px}
 .material-brush-dialog .modular-pictures figure{overflow:auto;max-width:100%}
 .material-brush-dialog .modular-pictures img{max-width:none;max-height:none}
+.material-remap-list{max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:6px;padding:6px;display:grid;gap:6px}
+.material-remap-row{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:center}
+.material-remap-row small{display:block;color:var(--muted);font-size:10px}
+.material-remap-swatch{height:24px;width:24px;border:1px solid var(--line);border-radius:4px}

@@ -1,5 +1,20 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Inspect portable brush palette": ["Daşına bilən fırçanın palitrasını yoxla", "Проверить палитру переносимой кисти"],
+  "Too many portable brush colors for this mapping editor.": ["Bu uyğunlaşdırma redaktorunda daşına bilən fırçanın rəng sayı həddindən çoxdur.", "Слишком много цветов переносимой кисти для редактора сопоставления."],
+  "Stamp and base color": ["Möhür və baza rəngi", "Цвет штампа и базы"],
+  "Stamp color": ["Möhür rəngi", "Цвет штампа"],
+  "Base color": ["Baza rəngi", "Базовый цвет"],
+  "Map color {color}": ["{color} rəngini uyğunlaşdır", "Сопоставить цвет {color}"],
+  "Map every source and base color before previewing. Import never replaces the original file.": ["Önizləmədən əvvəl hər mənbə və baza rəngini uyğunlaşdırın. İdxal orijinal faylı əvəz etmir.", "Сопоставьте каждый исходный и базовый цвет перед предпросмотром. Импорт не заменяет исходный файл."],
+  "Preview palette adaptation": ["Palitra uyğunlaşdırmasını önizlə", "Предпросмотр адаптации палитры"],
+  "Choose a target color for every mapping row.": ["Hər uyğunlaşdırma sətri üçün hədəf rəngi seçin.", "Выберите целевой цвет в каждой строке сопоставления."],
+  "Original portable brush": ["Orijinal daşına bilən fırça", "Исходная переносимая кисть"],
+  "Palette-adapted brush": ["Palitraya uyğunlaşdırılmış fırça", "Кисть с адаптированной палитрой"],
+  "Review the actual palette-adapted native pixels. The import creates a separate editable source.": ["Palitraya uyğunlaşdırılmış faktiki pikselləri yoxlayın. İdxal ayrıca redaktə olunan mənbə yaradır.", "Проверьте реальные нативные пиксели адаптированной палитры. Импорт создаёт отдельный редактируемый источник."],
+  "Import reviewed palette adaptation": ["Yoxlanmış palitra uyğunlaşdırmasını idxal et", "Импортировать проверенную адаптацию палитры"],
+  "Explicit brush palette adaptation": ["Fırça palitrasının açıq uyğunlaşdırılması", "Явная адаптация палитры кисти"],
+
   "Choose grayscale height guide": ["Boztonlu hündürlük bələdçisi seçin", "Выберите карту высот в оттенках серого"],
   "Native grayscale height guide": ["Piksel-dəqiq boztonlu hündürlük bələdçisi", "Нативная карта высот в оттенках серого"],
   "Height guide preview zoom": ["Hündürlük bələdçisi önizləməsinin miqyası", "Масштаб предпросмотра карты высот"],

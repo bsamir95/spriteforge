@@ -253,10 +253,53 @@ export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersio
    if(file.size>49000)throw Error(t('Invalid or oversized material brush file'))
    const bytes=new Uint8Array(await file.arrayBuffer());verify();let raw='';for(const b of bytes)raw+=String.fromCharCode(b)
    const result=await change('material_brush_preset.import',{data:btoa(raw),...(importName.value.trim()?{name:importName.value.trim()}:{})})
-   version=getVersion();restoreTarget();verify();refreshSourceAssets();await refreshPresets(result.preset.id);await fillPreset(result.preset);portableFile.value='';status.textContent=t('Portable brush imported as a separate editable source.')
+   version=getVersion();restoreTarget();verify();refreshSourceAssets();await refreshPresets(result.preset.id);await fillPreset(result.preset);portableFile.value='';clearRemap();status.textContent=t('Portable brush imported as a separate editable source.')
  }))
- presetActions.append(loadPreset,saveNewPreset,updatePreset,deletePreset,exportPreset);presetWriteActions.append(importPreset)
- presetDetails.append(el('summary','Reusable material brush presets'),el('p','A preset pins the exact source crop and brush settings. Editing the crop requires explicit re-save. Only base colors may be overridden when replaying a loaded preset.'),field('Saved material brush preset',presetSelect),field('Brush preset name',presetName),presetActions,presetStatus,field('Portable brush file',portableFile),field('Portable import name (optional)',importName),presetWriteActions)
+ const remapSection=el('section'),mappingList=el('div'),remapPictures=el('div'),remapStatus=el('p')
+ remapSection.className='modular-work';remapSection.hidden=true;mappingList.className='material-remap-list';remapPictures.className='modular-pictures';remapStatus.setAttribute('role','status');remapStatus.className='muted'
+ let remapInput=null,remapRows=[],remapReview=null
+ const clearRemapReview=()=>{remapReview=null;remapApply.disabled=true;remapPictures.replaceChildren();remapStatus.textContent=''}
+ function clearRemap(){remapInput=null;remapRows=[];mappingList.replaceChildren();remapSection.hidden=true;clearRemapReview()}
+ const prepareRemap=button('Inspect portable brush palette',()=>safe(async()=>{
+   verify();clearRemap();const file=portableFile.files?.[0];if(!file)throw Error(t('Choose a portable brush JSON file.'))
+   if(file.size>49000)throw Error(t('Invalid or oversized material brush file'))
+   const bytes=new Uint8Array(await file.arrayBuffer());verify();let raw='';for(const b of bytes)raw+=String.fromCharCode(b)
+   const data=btoa(raw),{result}=await api('material_brush_preset.inspect_file',{data});verify();if(!dialog.open)return
+   const w=result.source?.width??result.sourceWidth??result.width,h=result.source?.height??result.sourceHeight??result.height
+   const colors=result.sourceColors??[]
+   if(!colors.length||colors.length>272||!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1||w>32||h>32)throw Error(t('Too many portable brush colors for this mapping editor.'))
+   remapInput={data,w,h};remapSection.hidden=false
+   for(const item of colors){
+     const from=item.color
+     const row=el('div');row.className='material-remap-row';const mark=el('span');mark.className='material-remap-swatch';mark.style.backgroundColor=from
+     const role=el('small',item.usedInSource&&item.usedInBase?'Stamp and base color':item.usedInSource?'Stamp color':'Base color')
+     const caption=el('div');caption.append(el('strong',from),role)
+     const input=style.locked?select([['','Choose a palette color'],...style.palette.map(c=>[c.toLowerCase(),c])],style.palette.some(c=>c.toLowerCase()===from)?from:''):Object.assign(el('input'),{type:'color',value:from})
+     input.setAttribute('aria-label',t('Map color {color}',{color:from}));input.oninput=input.onchange=clearRemapReview
+     row.append(mark,caption,input);mappingList.append(row);remapRows.push({from,input})
+   }
+   remapStatus.textContent=t('Map every source and base color before previewing. Import never replaces the original file.')
+ },remapStatus))
+ const remapPreview=button('Preview palette adaptation',()=>safe(async()=>{
+   clearRemapReview();verify();if(!remapInput)return
+   const mapping=remapRows.map(({from,input})=>({from,to:input.value.toLowerCase()}));if(mapping.some(m=>!rgb(m.to)))throw Error(t('Choose a target color for every mapping row.'))
+   const args={data:remapInput.data,...(importName.value.trim()?{name:importName.value.trim()}:{}),mapping}
+   const r=await api('material_brush_preset.remap_preview',{...args,expectedVersion:version});verify();if(!dialog.open)return
+   const scale=Math.max(1,Math.min(4,Math.floor(128/Math.max(remapInput.w,remapInput.h))))
+   showPicture(remapPictures,r.result.before,'Original portable brush',remapInput.w,remapInput.h,scale);showPicture(remapPictures,r.result.after,'Palette-adapted brush',remapInput.w,remapInput.h,scale)
+   remapReview={...args,fingerprint:r.result.fingerprint,expectedVersion:r.version};remapApply.disabled=false
+   remapStatus.textContent=t('Review the actual palette-adapted native pixels. The import creates a separate editable source.')
+ },remapStatus))
+ const remapApply=button('Import reviewed palette adaptation',()=>safe(async()=>{
+   if(!remapReview)return;verify();const request=remapReview;clearRemapReview()
+   const result=await change('material_brush_preset.remap_import',request);version=getVersion();restoreTarget();verify();refreshSourceAssets();await refreshPresets(result.preset.id);await fillPreset(result.preset);portableFile.value='';clearRemap()
+   status.textContent=t('Portable brush imported as a separate editable source.')
+ },remapStatus));remapApply.className='primary';remapApply.disabled=true
+ portableFile.onchange=clearRemap;importName.addEventListener('input',clearRemapReview)
+ const remapActions=el('div');remapActions.className='modular-part-actions';remapActions.append(remapPreview,remapApply)
+ remapSection.append(el('h3','Explicit brush palette adaptation'),mappingList,remapActions,remapPictures,remapStatus)
+ presetActions.append(loadPreset,saveNewPreset,updatePreset,deletePreset,exportPreset);presetWriteActions.append(importPreset,prepareRemap)
+ presetDetails.append(el('summary','Reusable material brush presets'),el('p','A preset pins the exact source crop and brush settings. Editing the crop requires explicit re-save. Only base colors may be overridden when replaying a loaded preset.'),field('Saved material brush preset',presetSelect),field('Brush preset name',presetName),presetActions,presetStatus,field('Portable brush file',portableFile),field('Portable import name (optional)',importName),presetWriteActions,remapSection)
 
  const undoPoint=button('Remove last path point',()=>{points.pop();targetView.mark(points);pathInfo.textContent=t('Path points: {count}.',{count:points.length});dirtyBrush()})
  const clearPath=button('Clear stamp path',()=>{points=[];targetView.mark(points);pathInfo.textContent=t('Path points: {count}.',{count:0});dirtyBrush()})
