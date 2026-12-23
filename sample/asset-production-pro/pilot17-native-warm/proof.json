@@ -1,0 +1,116 @@
+{
+  "projectId": "4532729c-aa4",
+  "exactReopen": true,
+  "assets": {
+    "marker": {
+      "assetId": "a9e45a8a-a06",
+      "layers": [
+        {
+          "name": "Ground shadow",
+          "id": "4efa8b04-b2f"
+        },
+        {
+          "name": "Stone silhouette and planes",
+          "id": "fc195445-d35"
+        },
+        {
+          "name": "Engraved direction mark",
+          "id": "3944af02-086"
+        },
+        {
+          "name": "Moss at base",
+          "id": "f53cd721-629"
+        }
+      ],
+      "width": 48,
+      "height": 56,
+      "pivot": [
+        0.5,
+        0.8571428571428571
+      ],
+      "collision": {
+        "x": 10,
+        "y": 42,
+        "width": 30,
+        "height": 9
+      },
+      "source": "Drawing",
+      "strokes": 23
+    },
+    "shelter": {
+      "assetId": "9b5d669d-ed3",
+      "layers": [
+        {
+          "name": "Ground shadow",
+          "id": "4ee8de19-424"
+        },
+        {
+          "name": "Timber stakes",
+          "id": "518ed9fc-32a"
+        },
+        {
+          "name": "Rear cloth side and entry",
+          "id": "9e66543f-7bd"
+        },
+        {
+          "name": "Canvas front planes",
+          "id": "96eb0f20-080"
+        },
+        {
+          "name": "Ropes and hems",
+          "id": "6e3e4a8f-da0"
+        }
+      ],
+      "width": 64,
+      "height": 56,
+      "pivot": [
+        0.5,
+        0.8571428571428571
+      ],
+      "collision": {
+        "x": 6,
+        "y": 35,
+        "width": 52,
+        "height": 15
+      },
+      "source": "Drawing",
+      "strokes": 40
+    },
+    "stone-stamp": {
+      "assetId": "27d64eed-558",
+      "layers": [
+        {
+          "name": "Stone cluster",
+          "id": "d29e0bda-346"
+        }
+      ],
+      "width": 13,
+      "height": 11,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "collision": null,
+      "source": "Drawing",
+      "strokes": 6
+    },
+    "cloth-stamp": {
+      "assetId": "e94819ae-f84",
+      "layers": [
+        {
+          "name": "Woven cluster",
+          "id": "9671e188-073"
+        }
+      ],
+      "width": 13,
+      "height": 11,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "collision": null,
+      "source": "Drawing",
+      "strokes": 6
+    }
+  }
+}

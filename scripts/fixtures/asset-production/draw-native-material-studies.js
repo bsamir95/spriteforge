@@ -2,6 +2,7 @@ import {studio} from '../../../sdk.js'
 import {writeFileSync,mkdirSync} from 'node:fs'
 import {resolve,join} from 'node:path'
 import assert from 'node:assert/strict'
+const warmSide=process.argv.includes('--warm-side')
 const out=resolve(process.argv[2]||'sample/asset-production-pro/pilot17-native');mkdirSync(out,{recursive:true})
 const app=studio({database:':memory:'}),projectId=(await app.call('project.create',{name:'Native material brush studies'})).result.id
 const go=(tool,args={})=>app.call(tool,{projectId,...args}).then(r=>r.result)
@@ -73,8 +74,14 @@ await flush(1)
 // Broad shaded rear slope, black entry recessed; cloth and wood independent.
 p('outline',[[7,35],[28,12],[32,8],[44,12],[58,32],[61,39],[57,45],[46,46],[39,48],[9,47],[4,43]])
 p('wood0',[[8,35],[29,13],[32,9],[43,13],[57,32],[60,39],[56,44],[46,45],[39,47],[9,46],[5,43]])
-p('stone1',[[32,10],[43,14],[56,32],[59,38],[55,43],[46,44],[39,45],[39,33]])
-p('stone2',[[33,11],[43,15],[54,32],[57,39],[54,42],[46,43],[41,43],[40,32]])
+p(warmSide?'wood0':'stone1',[[32,10],[43,14],[56,32],[59,38],[55,43],[46,44],[39,45],[39,33]])
+p(warmSide?'wood1':'stone2',[[33,11],[43,15],[54,32],[57,39],[54,42],[46,43],[41,43],[40,32]])
+if(warmSide){
+ // Broad tension plane from ridge to right hem, tapered across the cloth.
+ p('wood2',[[35,13],[39,15],[45,25],[51,35],[53,39],[49,41],[44,32],[40,23]])
+ p('wood1',[[40,16],[43,16],[47,23],[52,31],[56,39],[54,40],[49,32],[44,24]])
+ l('wood3',[36,15],[38,19],[40,22]);l('wood0',[48,28],[52,35],[54,40])
+}
 // entrance opens in front gable, dark inner floor and a far support.
 p('outline',[[18,43],[29,19],[31,16],[33,21],[42,43],[39,47],[20,46]])
 p('shadow',[[20,42],[29,21],[31,18],[33,22],[40,42],[38,45],[21,45]])
