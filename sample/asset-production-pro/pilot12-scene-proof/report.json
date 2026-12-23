@@ -1,0 +1,46 @@
+{
+  "desktop": true,
+  "az390": true,
+  "legacyPreserved": true,
+  "quietWeights": {
+    "foreground": [
+      1,
+      3,
+      3
+    ],
+    "background": [
+      3,
+      3,
+      1
+    ]
+  },
+  "contactProfile": {
+    "light": "nw",
+    "density": "balanced",
+    "foreground": {
+      "color": "#94775c",
+      "facing": "shadow"
+    },
+    "background": {
+      "color": "#7c9765",
+      "facing": "light"
+    }
+  },
+  "native1x": {
+    "natural": [
+      384,
+      320
+    ],
+    "rendered": [
+      384,
+      320
+    ]
+  },
+  "manualOverride": true,
+  "saveReopen": true,
+  "zipRoundtrip": true,
+  "previewReadonly": true,
+  "rejectedInvalidControls": true,
+  "seams": 0,
+  "errors": []
+}

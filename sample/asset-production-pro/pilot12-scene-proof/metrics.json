@@ -1,0 +1,260 @@
+{
+  "neighbor": {
+    "meadow": {
+      "counts": {
+        "48": 304,
+        "49": 301,
+        "50": 295
+      },
+      "expectedIndependentIdentityPct": 33.34,
+      "highContrastPct": 0.43,
+      "quietPct": 99.57,
+      "lags": {
+        "1": {
+          "identicalPct": 17.7,
+          "near3Pct": 17.7,
+          "excessIdentityPct": -15.64,
+          "pairs": 1740
+        },
+        "2": {
+          "identicalPct": 33.04,
+          "near3Pct": 33.04,
+          "excessIdentityPct": -0.3,
+          "pairs": 1680
+        },
+        "4": {
+          "identicalPct": 33.97,
+          "near3Pct": 33.97,
+          "excessIdentityPct": 0.64,
+          "pairs": 1560
+        },
+        "8": {
+          "identicalPct": 32.8,
+          "near3Pct": 32.8,
+          "excessIdentityPct": -0.54,
+          "pairs": 1320
+        },
+        "16": {
+          "identicalPct": 37.26,
+          "near3Pct": 37.26,
+          "excessIdentityPct": 3.92,
+          "pairs": 840
+        }
+      }
+    },
+    "track": {
+      "counts": {
+        "46": 297,
+        "54": 298,
+        "55": 305
+      },
+      "expectedIndependentIdentityPct": 33.34,
+      "highContrastPct": 2.26,
+      "quietPct": 94.07,
+      "lags": {
+        "1": {
+          "identicalPct": 17.64,
+          "near3Pct": 17.64,
+          "excessIdentityPct": -15.69,
+          "pairs": 1740
+        },
+        "2": {
+          "identicalPct": 32.92,
+          "near3Pct": 32.92,
+          "excessIdentityPct": -0.42,
+          "pairs": 1680
+        },
+        "4": {
+          "identicalPct": 33.14,
+          "near3Pct": 33.14,
+          "excessIdentityPct": -0.2,
+          "pairs": 1560
+        },
+        "8": {
+          "identicalPct": 33.48,
+          "near3Pct": 33.48,
+          "excessIdentityPct": 0.15,
+          "pairs": 1320
+        },
+        "16": {
+          "identicalPct": 33.69,
+          "near3Pct": 33.69,
+          "excessIdentityPct": 0.35,
+          "pairs": 840
+        }
+      }
+    }
+  },
+  "balanced": {
+    "meadow": {
+      "counts": {
+        "48": 295,
+        "49": 298,
+        "50": 307
+      },
+      "expectedIndependentIdentityPct": 33.34,
+      "highContrastPct": 0.42,
+      "quietPct": 99.58,
+      "lags": {
+        "1": {
+          "identicalPct": 16.61,
+          "near3Pct": 16.61,
+          "excessIdentityPct": -16.73,
+          "pairs": 1740
+        },
+        "2": {
+          "identicalPct": 25.71,
+          "near3Pct": 25.71,
+          "excessIdentityPct": -7.63,
+          "pairs": 1680
+        },
+        "4": {
+          "identicalPct": 34.94,
+          "near3Pct": 34.94,
+          "excessIdentityPct": 1.59,
+          "pairs": 1560
+        },
+        "8": {
+          "identicalPct": 33.79,
+          "near3Pct": 33.79,
+          "excessIdentityPct": 0.44,
+          "pairs": 1320
+        },
+        "16": {
+          "identicalPct": 32.86,
+          "near3Pct": 32.86,
+          "excessIdentityPct": -0.49,
+          "pairs": 840
+        }
+      }
+    },
+    "track": {
+      "counts": {
+        "46": 297,
+        "54": 306,
+        "55": 297
+      },
+      "expectedIndependentIdentityPct": 33.34,
+      "highContrastPct": 2.28,
+      "quietPct": 94.05,
+      "lags": {
+        "1": {
+          "identicalPct": 16.55,
+          "near3Pct": 16.55,
+          "excessIdentityPct": -16.79,
+          "pairs": 1740
+        },
+        "2": {
+          "identicalPct": 25.24,
+          "near3Pct": 25.24,
+          "excessIdentityPct": -8.1,
+          "pairs": 1680
+        },
+        "4": {
+          "identicalPct": 33.97,
+          "near3Pct": 33.97,
+          "excessIdentityPct": 0.63,
+          "pairs": 1560
+        },
+        "8": {
+          "identicalPct": 35.3,
+          "near3Pct": 35.3,
+          "excessIdentityPct": 1.96,
+          "pairs": 1320
+        },
+        "16": {
+          "identicalPct": 32.5,
+          "near3Pct": 32.5,
+          "excessIdentityPct": -0.84,
+          "pairs": 840
+        }
+      }
+    }
+  },
+  "weighted": {
+    "meadow": {
+      "counts": {
+        "48": 66,
+        "49": 411,
+        "50": 423
+      },
+      "expectedIndependentIdentityPct": 43.48,
+      "highContrastPct": 0.32,
+      "quietPct": 99.68,
+      "lags": {
+        "1": {
+          "identicalPct": 31.03,
+          "near3Pct": 31.03,
+          "excessIdentityPct": -12.45,
+          "pairs": 1740
+        },
+        "2": {
+          "identicalPct": 37.98,
+          "near3Pct": 37.98,
+          "excessIdentityPct": -5.51,
+          "pairs": 1680
+        },
+        "4": {
+          "identicalPct": 42.37,
+          "near3Pct": 42.37,
+          "excessIdentityPct": -1.11,
+          "pairs": 1560
+        },
+        "8": {
+          "identicalPct": 42.73,
+          "near3Pct": 42.73,
+          "excessIdentityPct": -0.75,
+          "pairs": 1320
+        },
+        "16": {
+          "identicalPct": 42.5,
+          "near3Pct": 42.5,
+          "excessIdentityPct": -0.98,
+          "pairs": 840
+        }
+      }
+    },
+    "track": {
+      "counts": {
+        "46": 78,
+        "54": 416,
+        "55": 406
+      },
+      "expectedIndependentIdentityPct": 42.47,
+      "highContrastPct": 1.76,
+      "quietPct": 95.58,
+      "lags": {
+        "1": {
+          "identicalPct": 29.08,
+          "near3Pct": 29.08,
+          "excessIdentityPct": -13.39,
+          "pairs": 1740
+        },
+        "2": {
+          "identicalPct": 36.79,
+          "near3Pct": 36.79,
+          "excessIdentityPct": -5.68,
+          "pairs": 1680
+        },
+        "4": {
+          "identicalPct": 39.23,
+          "near3Pct": 39.23,
+          "excessIdentityPct": -3.24,
+          "pairs": 1560
+        },
+        "8": {
+          "identicalPct": 41.29,
+          "near3Pct": 41.29,
+          "excessIdentityPct": -1.18,
+          "pairs": 1320
+        },
+        "16": {
+          "identicalPct": 43.93,
+          "near3Pct": 43.93,
+          "excessIdentityPct": 1.46,
+          "pairs": 840
+        }
+      }
+    }
+  }
+}
