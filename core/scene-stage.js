@@ -11,6 +11,7 @@ import { clipOrder } from './clips.js'
 import { scenePlayerClips, scenePlayerViews } from '../public/scene-player-clips.js'
 import { familyStyles, styleId } from './style-family-schema.js'
 import { styleFamilyRaster } from './style-family.js'
+import {maxBuildingFootprints,maxSceneFootprints,extendedFootprints,validateExtendedBuildingProp} from './building-scene-placement.js'
 import {scenePathOverlaySchema,prepareScenePathOverlay} from './scene-path-overlay.js'
 
 const tileSize = 32
@@ -19,14 +20,15 @@ const tileCoordinate = int(0, stageSize - 1)
 const cell = z.tuple([tileCoordinate,tileCoordinate])
 const point = int(0, stageSize * tileSize)
 const collisionSpec = z.strictObject({ width: int(1,64), height: int(1,64) })
-const footprintSpec = z.strictObject({ dx: int(-256,256), dy: int(-256,256), width:int(1,64), height:int(1,64) })
+const localOffset=z.number().min(-256).max(256).multipleOf(0.5)
+const footprintSpec = z.strictObject({ dx:localOffset, dy:localOffset, width:int(1,256), height:int(1,256) })
 export const sceneSchema = z.strictObject({
   mapId: id,
   pathOverlay: scenePathOverlaySchema.optional(),
   spawn: cell,
   style: styleId.optional(),
   player: z.strictObject({ assetId: id }).optional(),
-  props: z.array(z.strictObject({ assetId: id, x: point, y: point, style: styleId.optional(), collision: collisionSpec.optional(), collisionFootprints:z.array(footprintSpec).min(1).max(4).optional(), anchor: z.tuple([int(0,256),int(0,256)]).optional() })).max(32),
+  props: z.array(z.strictObject({ assetId: id, x: point, y: point, style: styleId.optional(), collision: collisionSpec.optional(), collisionFootprints:z.array(footprintSpec).min(1).max(maxBuildingFootprints).optional(), anchor: z.tuple([int(0,256),int(0,256)]).optional() })).max(32),
   blocked: z.array(cell).max(stageSize ** 2),
 })
 const fields = { scene: sceneSchema.optional(), assetId: id.optional() }
@@ -103,6 +105,7 @@ export function prepareSceneProp(ctx,scene,width,height,entry,i,propRasters=new 
     check(entry.x>=0 && entry.x<width && entry.y>0 && entry.y<height, 'Prop foot anchor is outside the map')
     check(!(entry.collision && entry.collisionFootprints), 'Choose either a legacy collision or native collision footprints')
     const footprints=entry.collisionFootprints??(entry.collision?[{...entry.collision,dx:0,dy:0}]:[])
+    if(extendedFootprints(footprints)) check(asset.buildingConstruction,'Ordinary props support at most 4 collision footprints with integer offsets and 64px dimensions')
     for(const footprint of footprints) {
       const rx=footprint.width/2, ry=footprint.height/2
       const x=entry.x+footprint.dx,y=entry.y+footprint.dy
@@ -120,6 +123,7 @@ export function prepareSceneProp(ctx,scene,width,height,entry,i,propRasters=new 
       propRasters.set(key,raster)
     }
     const raster=propRasters.get(key)
+    validateExtendedBuildingProp(ctx,asset,entry,raster)
     if(entry.anchor) check(entry.anchor[0]<=raster.w && entry.anchor[1]<=raster.h, 'Native prop anchor is outside the sprite')
   return {...entry,raster,image:'prop-'+i+'.png'}
 }
@@ -150,6 +154,7 @@ export function prepareSceneStage(ctx, o) {
   const pathOverlay=prepareScenePathOverlay(ctx,scene,width,height)
   const playerX = scene.spawn[0]*tileSize+16, playerY = scene.spawn[1]*tileSize+16
   const propRasters=new Map()
+  check(scene.props.reduce((n,p)=>n+(p.collisionFootprints?.length??(p.collision?1:0)),0)<=maxSceneFootprints,'Scene collision budget exceeds 128 footprints')
   const props=scene.props.map((entry,i)=>prepareSceneProp(ctx,scene,width,height,entry,i,propRasters))
   const player=preparePlayer(ctx,scene.player)
   const drawn=props.map(({x,y,raster,anchor})=>({x,y,raster,anchor:anchor??[raster.w/2,raster.h]}))
@@ -275,7 +280,7 @@ register('scene.stage.export','Export a playable Godot 4 project or an offline P
       }
       Object.assign(entries,files,playerFrames,playerAudio)
       entries['scene.json']=jsonFile(manifest)
-      for (const [name,contents] of Object.entries(sceneGodotProjectFiles({ nativeTerrain: !!editable, pathOverlay:!!overlayInfo, animatedPlayer: !!actor, explicitPropAnchors: props.some(prop=>prop.anchor), multiPropFootprints:props.some(prop=>prop.collisionFootprints) }))) entries[name]=Buffer.from(contents,'utf8')
+      for (const [name,contents] of Object.entries(sceneGodotProjectFiles({ nativeTerrain: !!editable, pathOverlay:!!overlayInfo, animatedPlayer: !!actor, explicitPropAnchors: props.some(prop=>prop.anchor), multiPropFootprints:props.some(prop=>prop.collisionFootprints), extendedPropFootprints:props.some(prop=>extendedFootprints(prop.collisionFootprints)) }))) entries[name]=Buffer.from(contents,'utf8')
     }
     const archive=zip(entries,{mtime:new Date(2000,0,1)})
     return {...publicResult(p),target:o.target,terrainMode,data:archive.toString('base64'),mimeType:'application/zip',

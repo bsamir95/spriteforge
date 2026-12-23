@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
+import { extendedFootprints } from './building-scene-placement.js'
 import { jsonFile } from './pack.js'
 
 const require = createRequire(import.meta.url)
@@ -70,12 +71,13 @@ export function scenePhaserProjectFiles({ manifest, tileset, map, atlas, props =
   }
   if (manifest.props.some(prop => prop.collisionFootprints)) {
     const legacy = "if (prop.collision) addBlocker(prop.x, prop.y, prop.collision.width, prop.collision.height, 'prop-' + index)"
+    const extended=manifest.props.some(prop=>extendedFootprints(prop.collisionFootprints))
     const local = `${legacy}
           if (prop.collisionFootprints !== undefined) {
-            requireFit(!prop.collision && Array.isArray(prop.collisionFootprints) && prop.collisionFootprints.length >= 1 && prop.collisionFootprints.length <= 4, 'Invalid local prop footprints.')
+            requireFit(!prop.collision && Array.isArray(prop.collisionFootprints) && prop.collisionFootprints.length >= 1 && prop.collisionFootprints.length <= ${extended?32:4}, 'Invalid local prop footprints.')
             prop.collisionFootprints.forEach((box,i) => {
-              requireFit(box && [box.dx,box.dy,box.width,box.height].every(Number.isInteger) &&
-                Math.abs(box.dx)<=256 && Math.abs(box.dy)<=256 && box.width>=1 && box.width<=64 && box.height>=1 && box.height<=64, 'Invalid local prop footprint.')
+              requireFit(box && ${extended?'[box.dx,box.dy].every(n=>Number.isFinite(n)&&Number.isInteger(2*n)) && [box.width,box.height].every(Number.isInteger)':'[box.dx,box.dy,box.width,box.height].every(Number.isInteger)'} &&
+                Math.abs(box.dx)<=256 && Math.abs(box.dy)<=256 && box.width>=1 && box.width<=${extended?256:64} && box.height>=1 && box.height<=${extended?256:64}, 'Invalid local prop footprint.')
               const x=prop.x+box.dx,y=prop.y+box.dy
               requireFit(x-box.width/2>=0 && y-box.height/2>=0 && x+box.width/2<=scene.width && y+box.height/2<=scene.height, 'Local prop footprint outside map.')
               addBlocker(x,y,box.width,box.height,'prop-'+index+':'+i)

@@ -682,15 +682,15 @@ function withPropAnchors(base) {
     .replace('not is_equal_approx(sprite.offset.y + sprite.texture.get_height(), 0)', 'not sprite.offset.is_equal_approx(-Vector2(sprite.get_meta("native_anchor")))')
     .replace('A prop is not bottom-anchored in the world Y-sort.', 'A prop does not use its native anchor in the world Y-sort.')
 }
-function withPropFootprints(base) {
+function withPropFootprints(base, extended=false) {
   return base.replace('            solid(feet, Vector2(hit.width, hit.height), "prop " + str(props.size() - 1))',`            solid(feet, Vector2(hit.width, hit.height), "prop " + str(props.size() - 1))
         var local_boxes: Variant = obj.get("collisionFootprints")
         if local_boxes != null:
-            if hit != null or not local_boxes is Array or local_boxes.size() < 1 or local_boxes.size() > 4:
+            if hit != null or not local_boxes is Array or local_boxes.size() < 1 or local_boxes.size() > ${extended?32:4}:
                 return fail("Invalid local prop footprints.")
             for i in range(local_boxes.size()):
                 var box: Variant = local_boxes[i]
-                if not box is Dictionary or not integer(box.get("dx")) or not integer(box.get("dy")) or abs(box.dx) > 256 or abs(box.dy) > 256 or not integer(box.get("width")) or not integer(box.get("height")) or box.width < 1 or box.width > 64 or box.height < 1 or box.height > 64:
+                if not box is Dictionary or ${extended?'not (box.get("dx") is float or box.get("dx") is int) or not (box.get("dy") is float or box.get("dy") is int) or not is_equal_approx(float(box.dx) * 2, round(float(box.dx) * 2)) or not is_equal_approx(float(box.dy) * 2, round(float(box.dy) * 2))':'not integer(box.get("dx")) or not integer(box.get("dy"))'} or abs(box.dx) > 256 or abs(box.dy) > 256 or not integer(box.get("width")) or not integer(box.get("height")) or box.width < 1 or box.width > ${extended?256:64} or box.height < 1 or box.height > ${extended?256:64}:
                     return fail("Invalid local prop footprint.")
                 var center := feet + Vector2(box.dx, box.dy)
                 var extent := Vector2(box.width, box.height)
@@ -698,10 +698,10 @@ function withPropFootprints(base) {
                     return fail("Local prop footprint outside the terrain.")
                 solid(center, extent, "prop " + str(props.size() - 1) + ":" + str(i))`)
 }
-export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = false, animatedPlayer = false, explicitPropAnchors = false, multiPropFootprints = false } = {}) {
+export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = false, animatedPlayer = false, explicitPropAnchors = false, multiPropFootprints = false, extendedPropFootprints = false } = {}) {
   const legacy = nativeTerrain ? nativeScript : script
   const anchored = explicitPropAnchors ? withPropAnchors(legacy) : legacy
-  const collisionBase = multiPropFootprints ? withPropFootprints(anchored) : anchored
+  const collisionBase = multiPropFootprints ? withPropFootprints(anchored,extendedPropFootprints) : anchored
   const base = pathOverlay ? collisionBase.replace('    world.y_sort_enabled = true', `    var overlay_meta: Variant = data.get("pathOverlay")
     if not overlay_meta is Dictionary or overlay_meta.get("image") != "path-overlay.png" or overlay_meta.get("width") != width or overlay_meta.get("height") != height:
         return fail("Invalid continuous path overlay metadata.")
