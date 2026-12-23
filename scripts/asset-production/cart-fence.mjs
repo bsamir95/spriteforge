@@ -63,17 +63,22 @@ async function cart(){
  // Side boards run longitudinally: 2 planks, lipped upper rim, grain clusters.
  await d.poly('wood',[19,22],[53,24],[51,32],[19,30])
  await d.poly('mid',[19,26],[52,28],[51,32],[19,30])
- await d.line('dark',[19,26],[51,28]);await d.line('light',[20,23],[51,25])
- await d.line('dark',[20,30],[49,32]);await d.line('ink',[19,31],[52,33])
- await d.line('mid',[23,24],[29,24]);await d.line('mid',[36,25],[42,25]);await d.line('mid',[45,26],[48,26])
- await d.line('dark',[23,29],[29,29]);await d.line('dark',[40,30],[46,30]);await d.point('light',33,25)
+ await d.line('dark',[19,26],[51,28]);await d.line('light',[23,23],[31,24]);await d.line('light',[43,25],[48,25])
+ await d.line('ink',[19,31],[52,33])
+ // Broad timber plane with deliberate sparse grain and one shorter board end.
+ await d.line('mid',[24,24],[29,24]);await d.line('mid',[39,26],[43,26]);await d.line('dark',[40,30],[45,30]);await d.point('light',33,25)
  // Top rim/back rail and front return: segmented highlights, not yellow edging.
  await d.poly('ink',[8,11],[44,13],[54,23],[52,25],[19,23],[8,14])
  await d.poly('wood',[9,12],[44,14],[52,22],[50,23],[19,22],[9,13])
  // Reopen visible load cavity, keeping rails framing the recessed floor.
- await d.poly('dark',[12,14],[43,16],[48,21],[20,20])
- await d.poly('mid',[14,15],[41,17],[46,20],[20,19])
- await d.line('dark',[20,15],[25,19]);await d.line('dark',[28,16],[32,19]);await d.line('dark',[36,17],[40,20]);await d.line('wood',[16,15],[19,15]);await d.line('wood',[30,17],[33,17])
+ await d.poly('shadow',[12,14],[43,16],[49,21],[19,21])
+ // A continuous recessed far wall casts a shadow onto the lower bed; the
+ // floor is a distinct lighter plane, with uneven short board joints.
+ await d.poly('dark',[13,15],[43,17],[48,21],[20,20])
+ await d.poly('mid',[18,17],[42,18],[46,20],[21,20])
+ await d.line('wood',[21,18],[27,18]);await d.line('wood',[34,19],[41,19])
+ await d.line('dark',[25,17],[28,20]);await d.line('dark',[37,18],[39,20])
+ await d.point('shadow',15,16);await d.point('mid',44,19)
  await d.line('light',[10,12],[42,14]);await d.line('light',[20,22],[49,24])
  await d.line('mid',[44,14],[51,21]);await d.point('shine',10,12)
  // End stake and dark iron peg heads reinforce actual construction.
@@ -81,7 +86,7 @@ async function cart(){
  for(const [x,y,down] of [[20,22,8],[45,24,8]]){
   await d.poly('ink',[x,y],[x+3,y],[x+3,y+down],[x,y+down-1])
   await d.poly('mid',[x+1,y+1],[x+2,y+1],[x+2,y+down-1],[x+1,y+down-1])
-  await d.point('metal',x+1,y+2);await d.point('iron',x+1,y+down-2)
+  await d.point('iron3',x+1,y+2);await d.point('dark',x+1,y+down-2)
  }
  // Near wheel visibly bears the load. Rim and hard shadow wrap the round form.
  l=await layer(a,'Near wheel and hub');d=pen(a,l)
@@ -118,14 +123,14 @@ async function fence(){
  l=await layer(a,'Centre post and matched edge half-posts');d=pen(a,l)
  await d.poly('ink',[12,7],[15,5],[19,6],[20,8],[20,27],[17,28],[12,27])
  await d.rect('wood',13,9,17,26);await d.rect('mid',18,9,19,26)
- await d.poly('light',[13,7],[15,6],[18,7],[17,8],[13,8])
+ await d.poly('light',[13,7],[15,6],[18,7],[17,8],[13,8]);await d.line('shine',[14,7],[16,7]);await d.point('wood',17,8)
  await d.line('light',[13,10],[13,17]);await d.line('mid',[15,11],[15,15]);await d.line('dark',[16,23],[16,26])
  // Left half is the right face of a post; right half is the left face.
  await d.poly('ink',[0,5],[3,6],[4,8],[4,27],[0,28])
  await d.poly('ink',[31,5],[28,6],[27,8],[27,27],[31,28])
  await d.rect('wood',0,9,1,27);await d.rect('mid',2,9,3,26)
  await d.rect('wood',28,9,31,26);await d.rect('wood',31,9,31,27)
- await d.line('light',[0,6],[2,7]);await d.line('light',[29,7],[31,6])
+ await d.line('light',[0,6],[2,7]);await d.line('light',[29,7],[31,6]);await d.point('shine',0,6);await d.point('shine',31,6);await d.point('light',30,7)
  await d.line('light',[28,10],[28,16]);await d.line('dark',[2,22],[2,26]);await d.line('mid',[30,18],[30,22])
  // One restrained nail per rail/post, seam columns remain identical.
  l=await layer(a,'Joinery and nail heads');d=pen(a,l)
