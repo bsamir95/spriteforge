@@ -113,6 +113,30 @@ Pass the object to `tileset.preview`, `tileset.save` or `tileset.export`. The ba
 - **Generate visual variants** adds one alternate for each of the four straight edges and up to two distinct interior alternatives. It keeps every canonical tile ID and RGB color. Adjacent cells still have identical joining pixels, and position picks a repeatable variant. Featureless interior art may yield no distinct alternatives. Corners do not get variants. The result retains the sparse source-variant assignments through save, reopen, painting and ZIP import/export.
 
 Pass `repairEdges: true` and/or `variants: true` inside `baseTiles` in MCP. Review the returned `baseTileRepair` before saving with the same options. To keep generated variations while assigning roles, pass `tileset.authored.variants` in the `authored` request along with the source and role assignments; do not reuse an alternate slot as a canonical slot.
+### Use your own texture families to reduce repetition
+
+Open **Build atlas from two PNG tiles → Reduce repeated textures**. Select up to three additional opaque 32px PNGs for each material. Each alternate must be different from the primary and every other alternate of that material; its four outer edges must match its primary exactly. The source dimensions, binary opacity, shared 64-color limit and complete Blob47 seam validation are enforced. The original sources remain editable and unchanged. Edge repair is still explicit: it repairs the two primary tiles; it does not silently rewrite an incompatible alternate.
+
+For API use, add `foregroundVariantAssetIds` and/or `backgroundVariantAssetIds` to the existing asset-ID pair, or `foregroundVariantPngs` and/or `backgroundVariantPngs` to the PNG pair. Each optional array has at most three entries. Example:
+
+```json
+{
+  "baseTiles": {
+    "foregroundAssetId": "flagstone",
+    "backgroundAssetId": "sand",
+    "foregroundVariantAssetIds": ["flagstone-b", "flagstone-c"],
+    "backgroundVariantAssetIds": ["sand-b", "sand-c"],
+    "variants": true
+  }
+}
+```
+
+There are seven alternate source slots in the existing 8×7 atlas. User artwork gets priority. With `variants: true`, spare slots receive straight-transition artwork composited from the compatible variants. No new corner topology is implied. The base 47 mask assignments and primary background remain unchanged. The generated authored contract sets `distribution: "neighbor"`; preserve it with the role list when replaying `authored` requests. Background alternates have `mask: null`, foreground-interior alternates have `mask: 255`, and a straight transition has its canonical mask. Preview, save, painting, recolor, undo, exported map cells and reopened project use the same coordinate-stable selection. Omitting the additional arrays preserves the earlier renderer and its exact output.
+
+The deterministic local shuffle reduces immediate repeated textures without forcing a globally periodic checkerboard. Repetition is still possible: a finite set of variants and the shared border constrain diversity. External Godot and Tiled editors display the exported placement; painting there does not replicate SpriteForge's specific local distribution. For Godot, background cells remain directly placeable atlas tiles; Terrain Connect supports the foreground masks. Visual quality must be checked at native scale, not inferred from seam counts.
+
+Native artwork and reproducible example: `sample/asset-production-pro/pilot8-terrain-variants/`. Run `node scripts/fixtures/asset-production/replay-terrain-variations.js sample/asset-production-pro/pilot8-terrain-variants output/pilot8-proof` for three 32×32 stress maps and the existing playable courtyard, including ZIP and editable project roundtrips.
+
 ## Update a linked atlas without rebuilding the map
 
 In **Tileset Creator → Recolor a linked atlas**, choose a saved authored Blob 47 atlas. Enter the source and replacement HEX colors. For one tile, enter its original source slot (0–55): its outer pixel border is not touched. Leave the slot empty to replace the color across all assigned artwork, including shared edges. Preview first; the editor lists the linked maps and scenes that would change. The same checks for compatible seams, role mapping, and palette still apply.
