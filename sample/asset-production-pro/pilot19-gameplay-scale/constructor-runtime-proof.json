@@ -1,0 +1,111 @@
+{
+  "nativeTiles": 280,
+  "props": 32,
+  "footprints": 26,
+  "godotNative": true,
+  "godotPhysics": [
+    "PASS: scene uses native editable Terrain TileMapLayer (280 cells), with no flattened backdrop.",
+    "PASS: library player idle animates using authored milliseconds, sampled 4 walk frame indices while moving, and returns idle while input pushes into a solid.",
+    "PASS: active CharacterBody2D walks from spawn and stops against 26 prop anchors, 0 blocked terrain tiles, 4 world edges (30 total).",
+    "PASS: 32 props plus player share Godot Y-sort and bottom/foot anchors.",
+    "PASS: CharacterBody2D walked 47+ px through the visible canopy region behind an anchored prop without collision."
+  ],
+  "animatedActor": true,
+  "phaserFramebufferPixels": 286720,
+  "phaserVisiblePropSamples": 96,
+  "actorCanvas": [
+    32,
+    32
+  ],
+  "actorVisibleSize": [
+    23,
+    27
+  ],
+  "nativeFootprintUnionExact": true,
+  "actualEngineRectanglesAndAnchorsExact": true,
+  "extendedCanonicalFootprints": true,
+  "rendererExactPixels": 280094,
+  "worldExactPixels": 284319,
+  "godotEntryAndClearRoutes": [
+    "PASS Runtime rectangles and native sprite anchors match exported metadata",
+    "PASS Entry 0: actual collider stopped library actor at (243.0, 197.0013)",
+    "PASS Entry 1: actual collider stopped library actor at (475.0, 230.0013)",
+    "PASS Object 2: actual collider stopped library actor at (310.0, 340.0013)",
+    "PASS Clear route 0: actual library actor travelled (0.0, -14.40002)",
+    "PASS Clear route 1: actual library actor travelled (0.0, -14.40002)"
+  ],
+  "phaserEntryStops": [
+    {
+      "label": "Hawthorn farmstead",
+      "x": 243,
+      "y": 197,
+      "collider": "prop-0:4"
+    },
+    {
+      "label": "Shingle workshop",
+      "x": 475,
+      "y": 230,
+      "collider": "prop-1:2"
+    },
+    {
+      "label": "Canopied handcart",
+      "x": 310,
+      "y": 340,
+      "collider": "prop-29:0",
+      "probeKind": "object"
+    }
+  ],
+  "phaserClearRoutes": [
+    {
+      "label": "Hawthorn farmstead porch",
+      "x": 243,
+      "y": 200.49999999999991
+    },
+    {
+      "label": "Shingle workshop porch",
+      "x": 475,
+      "y": 231.66666666666657
+    }
+  ],
+  "phaserWholePropSortProbes": [
+    {
+      "side": "behind",
+      "point": [
+        273,
+        198
+      ],
+      "opaqueOverlapPixels": 365,
+      "wholeFramebufferExact": true
+    },
+    {
+      "side": "front",
+      "point": [
+        273,
+        210
+      ],
+      "opaqueOverlapPixels": 142,
+      "wholeFramebufferExact": true
+    },
+    {
+      "side": "behind",
+      "label": "Canopied handcart",
+      "point": [
+        310,
+        332
+      ],
+      "opaqueOverlapPixels": 443,
+      "wholeFramebufferExact": true
+    },
+    {
+      "side": "front",
+      "label": "Canopied handcart",
+      "point": [
+        310,
+        344
+      ],
+      "opaqueOverlapPixels": 431,
+      "wholeFramebufferExact": true
+    }
+  ],
+  "limitations": "Closed exterior thresholds only; collision rectangles are projected approximations of the logical footprint. No indoor doors, separate porch-column collision unless explicitly authored, per-layer occlusion or Godot graphical framebuffer asserted."
+}

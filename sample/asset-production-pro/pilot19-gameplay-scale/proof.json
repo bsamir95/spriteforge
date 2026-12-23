@@ -1,0 +1,164 @@
+{
+  "nativeSceneSha256": "3ec9caa2f5fddebc1fd1639def85975dfe11a2ad96a1d654840e483c53687fd2",
+  "recoveredSceneSha256": "a243ba2096d34268d6bc46c272782dd7b5e1e86f865fdc0d11b34f84a24a1562",
+  "sourceFileUnchanged": true,
+  "originalSavedSceneUnchanged": true,
+  "unchangedTerrainActorFiles": [
+    "terrain.png",
+    "path-overlay.png",
+    "atlas.png",
+    "tileset.json",
+    "map.json",
+    "player-0.png",
+    "player-1.png",
+    "player-2.png",
+    "player-3.png",
+    "player-4.png",
+    "player-5.png",
+    "player-6.png",
+    "player-7.png",
+    "player-8.png",
+    "player-9.png",
+    "player-10.png",
+    "player-11.png"
+  ],
+  "portableExact": true,
+  "sceneSize": [
+    640,
+    448
+  ],
+  "tileSize": 32,
+  "actorVisibleSize": [
+    23,
+    27
+  ],
+  "props": 32,
+  "physicalFootprints": 26,
+  "removedNonSolidDecor": [
+    {
+      "index": 27,
+      "name": "Woodland fern",
+      "x": 169,
+      "y": 181
+    },
+    {
+      "index": 28,
+      "name": "Meadow tuft",
+      "x": 381,
+      "y": 269
+    },
+    {
+      "index": 29,
+      "name": "Woodland yellow wildflowers",
+      "x": 540,
+      "y": 318
+    }
+  ],
+  "newProps": [
+    {
+      "assetId": "8a88fec0-254",
+      "x": 310,
+      "y": 338,
+      "anchor": [
+        36,
+        50
+      ],
+      "collisionFootprints": [
+        {
+          "dx": 1,
+          "dy": -10,
+          "width": 56,
+          "height": 14
+        }
+      ],
+      "role": "cart"
+    },
+    {
+      "assetId": "38211a6b-dda",
+      "x": 265,
+      "y": 353,
+      "anchor": [
+        18,
+        27
+      ],
+      "collisionFootprints": [
+        {
+          "dx": 0,
+          "dy": -3,
+          "width": 26,
+          "height": 10
+        }
+      ],
+      "role": "crates"
+    },
+    {
+      "assetId": "be14ba76-64f",
+      "x": 300,
+      "y": 204,
+      "anchor": [
+        13,
+        43
+      ],
+      "role": "mounted lantern"
+    }
+  ],
+  "nativeMountCanvas": [
+    16,
+    45
+  ],
+  "mountWorld": [
+    300,
+    165
+  ],
+  "lanternSourceUnscaled": true,
+  "colorCompatibility": "Unlocked project; matching visual family, not identical palette. No automatic remapping was applied.",
+  "imported": {
+    "cart": {
+      "native": [
+        76,
+        60
+      ],
+      "layers": 8,
+      "opaqueBounds": {
+        "x": 3,
+        "y": 6,
+        "w": 72,
+        "h": 51
+      },
+      "colorCount": 20,
+      "exactSceneColorMatches": 0
+    },
+    "lantern": {
+      "native": [
+        16,
+        22
+      ],
+      "layers": 3,
+      "opaqueBounds": {
+        "x": 2,
+        "y": 2,
+        "w": 13,
+        "h": 19
+      },
+      "colorCount": 8,
+      "exactSceneColorMatches": 5
+    },
+    "crates": {
+      "native": [
+        36,
+        32
+      ],
+      "layers": 4,
+      "opaqueBounds": {
+        "x": 2,
+        "y": 5,
+        "w": 33,
+        "h": 25
+      },
+      "colorCount": 15,
+      "exactSceneColorMatches": 12
+    }
+  },
+  "crateCollisionNote": "Contained 26/27px width; ordinary props require integer centers, no silent claim of exact original odd rect.",
+  "noOriginalPathCollisionOverlap": true
+}
