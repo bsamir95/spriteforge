@@ -1,0 +1,296 @@
+{
+  "projectId": "412dbe41-0c5",
+  "foliageRamp": {
+    "28483d": "355343",
+    "3e6548": "456748",
+    "58804d": "60824f",
+    "79a15a": "7d9b5a",
+    "a9bc72": "a5b56f"
+  },
+  "barkRamp": {
+    "694936": "725740",
+    "896047": "947252",
+    "342a32": "514035",
+    "503c42": "624b3f",
+    "b47b52": "b18a63",
+    "d9a36a": "d2a578",
+    "eac58a": "e7c59a"
+  },
+  "assets": [
+    {
+      "name": "Meadow broadleaf",
+      "sourceId": "dc3e09f4-c37",
+      "replacementId": "ddea4288-1dc",
+      "key": "meadow-broadleaf",
+      "width": 64,
+      "height": 80,
+      "pivot": [
+        0.5,
+        0.875
+      ],
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "collision": {
+        "x": 27,
+        "y": 61,
+        "width": 11,
+        "height": 10
+      },
+      "visibleDiff": 2406,
+      "changed": [
+        {
+          "layer": "Trunk · branches and roots",
+          "role": "bark",
+          "runs": 262,
+          "pixels": 571
+        },
+        {
+          "layer": "Canopy · silhouette and shade",
+          "role": "foliage",
+          "runs": 280,
+          "pixels": 2120
+        },
+        {
+          "layer": "Canopy · crown planes",
+          "role": "foliage",
+          "runs": 303,
+          "pixels": 1538
+        },
+        {
+          "layer": "Canopy · leaf clusters",
+          "role": "foliage",
+          "runs": 193,
+          "pixels": 646
+        }
+      ],
+      "alphaExact": true,
+      "sourceExact": true
+    },
+    {
+      "name": "Wind-bent alder",
+      "sourceId": "300c6ca2-97b",
+      "replacementId": "bfb23d94-435",
+      "key": "wind-bent-alder",
+      "width": 64,
+      "height": 80,
+      "pivot": [
+        0.5,
+        0.875
+      ],
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "collision": {
+        "x": 26,
+        "y": 61,
+        "width": 12,
+        "height": 11
+      },
+      "visibleDiff": 2158,
+      "changed": [
+        {
+          "layer": "Forked bark",
+          "role": "bark",
+          "runs": 376,
+          "pixels": 760
+        },
+        {
+          "layer": "Canopy base",
+          "role": "foliage",
+          "runs": 387,
+          "pixels": 1712
+        },
+        {
+          "layer": "Canopy light planes",
+          "role": "foliage",
+          "runs": 128,
+          "pixels": 760
+        },
+        {
+          "layer": "Leaf detail",
+          "role": "foliage",
+          "runs": 72,
+          "pixels": 153
+        }
+      ],
+      "alphaExact": true,
+      "sourceExact": true
+    },
+    {
+      "name": "Twin-stem alder",
+      "sourceId": "13192cc8-045",
+      "replacementId": "5950db3b-e7f",
+      "key": "twin-stem-alder",
+      "width": 64,
+      "height": 80,
+      "pivot": [
+        0.5,
+        0.875
+      ],
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "collision": {
+        "x": 24,
+        "y": 62,
+        "width": 16,
+        "height": 10
+      },
+      "visibleDiff": 2248,
+      "changed": [
+        {
+          "layer": "Two stems",
+          "role": "bark",
+          "runs": 476,
+          "pixels": 803
+        },
+        {
+          "layer": "Twin canopy base",
+          "role": "foliage",
+          "runs": 424,
+          "pixels": 1754
+        },
+        {
+          "layer": "Canopy planes",
+          "role": "foliage",
+          "runs": 153,
+          "pixels": 888
+        },
+        {
+          "layer": "Leaf clusters",
+          "role": "foliage",
+          "runs": 44,
+          "pixels": 97
+        }
+      ],
+      "alphaExact": true,
+      "sourceExact": true
+    },
+    {
+      "name": "Wind-swept alder",
+      "sourceId": "e198b16c-aae",
+      "replacementId": "3ea61b3f-2c6",
+      "key": "wind-swept-alder",
+      "width": 64,
+      "height": 80,
+      "pivot": [
+        0.5,
+        0.875
+      ],
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "collision": {
+        "x": 26,
+        "y": 62,
+        "width": 12,
+        "height": 10
+      },
+      "visibleDiff": 1913,
+      "changed": [
+        {
+          "layer": "Bent trunk",
+          "role": "bark",
+          "runs": 299,
+          "pixels": 583
+        },
+        {
+          "layer": "Windward canopy base",
+          "role": "foliage",
+          "runs": 357,
+          "pixels": 1499
+        },
+        {
+          "layer": "Canopy planes",
+          "role": "foliage",
+          "runs": 123,
+          "pixels": 781
+        },
+        {
+          "layer": "Leaf clusters",
+          "role": "foliage",
+          "runs": 39,
+          "pixels": 85
+        }
+      ],
+      "alphaExact": true,
+      "sourceExact": true
+    },
+    {
+      "name": "Dwarf juniper",
+      "sourceId": "13bf78da-2cc",
+      "replacementId": "523af9a1-8c5",
+      "key": "dwarf-juniper",
+      "width": 40,
+      "height": 40,
+      "pivot": [
+        0.5,
+        0.825
+      ],
+      "anchor": [
+        0.5,
+        0.825
+      ],
+      "collision": {
+        "x": 12,
+        "y": 28,
+        "width": 17,
+        "height": 7
+      },
+      "visibleDiff": 638,
+      "changed": [
+        {
+          "layer": "Woody stem",
+          "role": "bark",
+          "runs": 49,
+          "pixels": 95
+        },
+        {
+          "layer": "Foliage base",
+          "role": "foliage",
+          "runs": 187,
+          "pixels": 614
+        },
+        {
+          "layer": "Needles and planes",
+          "role": "foliage",
+          "runs": 90,
+          "pixels": 331
+        }
+      ],
+      "alphaExact": true,
+      "sourceExact": true
+    },
+    {
+      "name": "Low woodland bush",
+      "sourceId": "c01fe691-c12",
+      "replacementId": "f3c044d5-eee",
+      "key": "low-woodland-bush",
+      "width": 30,
+      "height": 24,
+      "pivot": [
+        0.5,
+        0.8333333333333334
+      ],
+      "anchor": [
+        0.5,
+        0.8333333333333334
+      ],
+      "collision": {
+        "x": 9,
+        "y": 17,
+        "width": 12,
+        "height": 6
+      },
+      "visibleDiff": 0,
+      "changed": [],
+      "alphaExact": true,
+      "sourceExact": true
+    }
+  ]
+}
