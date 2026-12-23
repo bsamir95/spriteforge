@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { extract as extractMaterialRegions } from './material-regions.js'
 import { target as extractionTarget, validatePixel } from './reference-multi-component.js'
+import { refineReferenceContours } from './reference-contour-refine.js'
 import { bitmap, blit, check, decode, inPolygon, png, resize, set } from './raster.js'
 import { asset, id, int, label, register, tools, z } from './registry.js'
 
@@ -16,7 +17,7 @@ const geometry=z.discriminatedUnion('shape',[
 ])
 const part=z.strictObject({name:label,materialHint:z.enum(allowedMaterials).default('unknown'),
  regionIds:z.array(id).min(1).max(16).optional(),geometry:z.array(geometry).min(1).max(16).optional()})
-const reviewShape={...packetShape,packetFingerprint:stamp,omitProtected:z.boolean().default(false),parts:z.array(part).min(2).max(6)}
+const reviewShape={...packetShape,packetFingerprint:stamp,omitProtected:z.boolean().default(false),refineContours:z.boolean().default(false),parts:z.array(part).min(2).max(6)}
 const example={assetId:'reference',layerId:'artwork',mode:'color-family'}
 const reviewExample={...example,packetFingerprint:'0'.repeat(64),parts:[
  {name:'Canopy',materialHint:'fabric',geometry:[{op:'add',shape:'rect',x:0,y:0,width:30,height:12}]},
@@ -111,7 +112,7 @@ function review(c,o){
  check(o.packetFingerprint===packetFingerprint,'The vision packet changed; generate a new packet','CONFLICT')
  const {w,h,raw,others,protection,before,sourceFingerprint}=source
  let work=0,omittedTransparentPixels=0,omittedProtectedPixels=0
- const protectedOmissions=new Set(),masks=[],notes=[]
+ const protectedOmissions=new Set(),masks=[],notes=[],excluded=new Uint8Array(w*h)
  for(const proposal of o.parts){
   const selected=new Uint8Array(w*h)
   check(proposal.regionIds?.length||proposal.geometry?.some(g=>g.op==='add'),'Each part requires a region or an add geometry operation')
@@ -132,7 +133,13 @@ function review(c,o){
    check(work<=25_000_000,'Proposal geometry exceeds local work limit; simplify it')
    const value=g.op==='add'?1:0
    for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++)
-    if(g.shape==='rect'||inPolygon(g.points,x+.5,y+.5))selected[y*w+x]=value
+    if(g.shape==='rect'||inPolygon(g.points,x+.5,y+.5)){
+     const index=y*w+x
+     selected[index]=value
+     // Explicit later additions may restore a manually subtracted pixel, but
+     // the optional automatic expansion must never restore it on its own.
+     if(!value)excluded[index]=1
+    }
   }
   const mask=bitmap(w,h)
   let clipped=0,protectedClipped=0
@@ -153,19 +160,21 @@ function review(c,o){
    mask.data.writeUInt32BE(0xffffffff,at)
   }
   omittedTransparentPixels+=clipped;omittedProtectedPixels+=protectedClipped
-  masks.push({name:proposal.name,mask:encode(mask),sourceFingerprint})
+  masks.push({name:proposal.name,image:mask})
   notes.push({materialHint:proposal.materialHint,omittedTransparentPixels:clipped,omittedProtectedPixels:protectedClipped})
  }
- const args={assetId:o.assetId,layerId:o.layerId,mode:o.mode,useExamples:false,expectedVersion:o.expectedVersion,parts:masks}
+ const refinement=o.refineContours?refineReferenceContours(source,masks,excluded):null
+ const args={assetId:o.assetId,layerId:o.layerId,mode:o.mode,useExamples:false,expectedVersion:o.expectedVersion,
+  parts:masks.map(({name,image})=>({name,mask:encode(image),sourceFingerprint}))}
  const inner=tools.get('reference_component.multi_preview').run(c,args)
- const fingerprint=digest(JSON.stringify(['reference-vision-review-v1',packetFingerprint,o.parts,o.omitProtected,inner.fingerprint,notes]))
- return {args,inner,notes,omittedTransparentPixels,omittedProtectedPixels,uniqueOmittedProtectedPixels:protectedOmissions.size,sourceFingerprint,packetFingerprint,fingerprint}
+ const fingerprint=digest(JSON.stringify(['reference-vision-review-v1',packetFingerprint,o.parts,o.omitProtected,inner.fingerprint,notes,...(refinement?[refinement]:[])]))
+ return {args,inner,notes,omittedTransparentPixels,omittedProtectedPixels,uniqueOmittedProtectedPixels:protectedOmissions.size,refinement,sourceFingerprint,packetFingerprint,fingerprint}
 }
 register('reference_vision.review',
- 'Locally validate 2–6 client-proposed named parts against the reviewed packet. Use region IDs and/or ordered native rect/polygon add/subtract operations (including holes). True empty padding is clipped and counted. An explicit omitProtected:true subtracts known saved protection only, with exact counts and unchanged remainder; other unsafe artwork or overlap still rejects the proposal. Material hints are unverified and never stored. Read-only contact sheet; no external provider.',
+ 'Locally validate 2–6 client-proposed named parts against the reviewed packet. Use region IDs and/or ordered native rect/polygon add/subtract operations (including holes). True empty padding is clipped and counted. An explicit omitProtected:true subtracts known saved protection only, with exact counts and unchanged remainder; other unsafe artwork or overlap still rejects the proposal. Optional refineContours:true adds only locally supported, uncontested native boundary pixels from the original mask; explicit subtractions and unsafe pixels are barriers. Material hints are unverified and never stored. Read-only contact sheet; no external provider.',
  reviewShape,reviewExample,(c,o)=>{
-  const {inner,notes,omittedTransparentPixels,omittedProtectedPixels,uniqueOmittedProtectedPixels,sourceFingerprint,packetFingerprint,fingerprint}=review(c,o)
-  return {...inner,parts:inner.parts.map((p,i)=>({...p,...notes[i]})),omittedTransparentPixels,omittedProtectedPixels,uniqueOmittedProtectedPixels,omitProtected:o.omitProtected,sourceFingerprint,packetFingerprint,fingerprint}
+  const {inner,notes,omittedTransparentPixels,omittedProtectedPixels,uniqueOmittedProtectedPixels,refinement,sourceFingerprint,packetFingerprint,fingerprint}=review(c,o)
+  return {...inner,parts:inner.parts.map((p,i)=>({...p,...notes[i],...(refinement?{contourAddedPixels:refinement.parts[i].addedPixels}:{})})),...(refinement?{refinement}:{}),omittedTransparentPixels,omittedProtectedPixels,uniqueOmittedProtectedPixels,omitProtected:o.omitProtected,sourceFingerprint,packetFingerprint,fingerprint}
  },'read')
 register('reference_vision.apply',
  'Only after explicit user approval, save the exact validated vision review as one editable duplicate with one Undo. Requires current packet/review fingerprint, version and approved:true. No material hint is written to the project.',
@@ -173,6 +182,6 @@ register('reference_vision.apply',
   const r=review(c,o)
   check(r.fingerprint===o.fingerprint,'The proposed vision review changed; review again','CONFLICT')
   const saved=tools.get('reference_component.multi_apply').run(c,{...r.args,fingerprint:r.inner.fingerprint})
-  return {...saved,parts:saved.parts.map((p,i)=>({...p,omittedProtectedPixels:r.notes[i].omittedProtectedPixels,omittedTransparentPixels:r.notes[i].omittedTransparentPixels})),
+  return {...saved,parts:saved.parts.map((p,i)=>({...p,omittedProtectedPixels:r.notes[i].omittedProtectedPixels,omittedTransparentPixels:r.notes[i].omittedTransparentPixels,...(r.refinement?{contourAddedPixels:r.refinement.parts[i].addedPixels}:{})})),...(r.refinement?{refinement:r.refinement}:{}),
     omitProtected:o.omitProtected,omittedProtectedPixels:r.omittedProtectedPixels,uniqueOmittedProtectedPixels:r.uniqueOmittedProtectedPixels,omittedTransparentPixels:r.omittedTransparentPixels}
  })
