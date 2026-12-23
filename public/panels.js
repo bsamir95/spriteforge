@@ -2836,7 +2836,7 @@ export async function panelAction(key, v, el) {
     }
     case 'pixelEffects':
       if (!supportsPixelEffects(a, l)) return toast('Pixel effects require standalone static, unrigged artwork')
-      return openPixelEffects({ asset: a, layer: l, api, change, t, palette: p.style.locked ? p.style.palette : [] })
+      { const projectId=s.projectId; return openPixelEffects({ asset:a,layer:l,api,change,t,palette:p.style.locked?p.style.palette:[],projectPalette:p.style.palette,sameProject:()=>s.projectId===projectId }) }
     case 'nineSlice':
       if (supportsNineSlice(a)) return openNineSlice({ asset:a, api, change, dialog, t, download, getVersion:()=>s.version })
       return

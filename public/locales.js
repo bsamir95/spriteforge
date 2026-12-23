@@ -1,5 +1,21 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Original appearance": ["İlkin görünüş","Исходный вид"],
+  "Material courses": ["Material tikişləri","Швы материала"],
+  "Horizontal courses": ["Üfüqi sıralar","Горизонтальные ряды"],
+  "Vertical courses": ["Şaquli sıralar","Вертикальные ряды"],
+  "No highlight": ["İşıq yoxdur","Без блика"],
+  "Choose one or more exact base colors.": ["Bir və ya bir neçə dəqiq əsas rəng seçin.","Выберите один или несколько точных базовых цветов."],
+  "Workflow QA did not approve this edit.": ["Yoxlama bu düzəlişi təsdiqləmədi.","Проверка не одобрила правку."],
+  "Apply material courses": ["Material tikişlərini tətbiq et","Применить швы материала"],
+  "Joint color": ["Tikiş rəngi","Цвет шва"],
+  "Optional highlight color": ["İstəyə görə işıq rəngi","Дополнительный цвет блика"],
+  "Course direction": ["Sıra istiqaməti","Направление рядов"],
+  "Course spacing (px)": ["Sıra aralığı (px)","Шаг рядов (px)"],
+  "Joint spacing (px)": ["Tikiş aralığı (px)","Шаг швов (px)"],
+  "No opaque selected base colors.": ["Seçimdə qeyri-şəffaf əsas rəng yoxdur.","Нет непрозрачных выбранных цветов."],
+  "Add short stone or wood joints only inside the selected base colors. Review before applying; one Undo.": ["Yalnız seçilmiş əsas rənglərə qısa daş və ya taxta tikişləri əlavə et. Tətbiqdən əvvəl baxın. Bir dəfə Geri al əməliyyatı ilə bərpa olunur.","Добавьте короткие швы камня или дерева только внутри выбранных цветов. Проверьте перед применением; одна отмена."],
+
   "Previous validated separation": ["Əvvəlki yoxlanılmış hissə bölgüsü", "Предыдущее проверенное разделение"],
   "Inspect previous validated separation": ["Əvvəlki yoxlanılmış bölgüyə bax", "Проверить предыдущее разделение"],
   "Revision changes: {addedPixels} assigned · {removedPixels} unassigned · {reassignedPixels} reassigned · {unchangedSelectedPixels} unchanged.": ["Düzəliş: {addedPixels} əlavə · {removedPixels} çıxarılıb · {reassignedPixels} yenidən təyin edilib · {unchangedSelectedPixels} dəyişməz.", "Изменения: {addedPixels} назначено · {removedPixels} снято · {reassignedPixels} переназначено · {unchangedSelectedPixels} без изменений."],

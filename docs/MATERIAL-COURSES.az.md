@@ -8,7 +8,7 @@
 - `jointJitter`: 0–2 piksel sıra ofseti; `seed`: deterministik qısa işıqlar/ofset.
 - `phaseX/Y`: dünya/kətan koordinatında müstəqil faza. `light`: upper-left və upper-right.
 - Qismən şəffaf seçim/rəng pikselləri, 4-qonşulu kənar və deşiklər, qorunan sahələr redaktə edilmir. Kontur və rəngləri avtomatik tanımır.
-- Tək əməliyyat, tək Undo; SDK, CLI, REST və MCP-də eyni nüvə. Hazırda xüsusi GUI düyməsi yoxdur.
+- Tək əməliyyat, tək Undo; SDK, CLI, REST və MCP-də eyni nüvə. GUI-də əvvəl sahəni seçin, sonra Xüsusiyyətlər → Piksel effektləri → Material tikişləri. Dəqiq əsas rəngi seçin, layihə palitrasından tikiş və işıq rəngi müəyyənləşdirin, önizləməni yoxlayın. Önizləmə layihəyə yazmır; versiya və yoxlama tokeni dəyişsə, tətbiq yenidən önizləmə tələb edir.
 - Statik, görünən, kətanla hizalanan maskasız 256×256-a qədər rastr qatları nəzərdə tutulub. Animasiya, izometrik perspektiv və əyri material tikişləri daxil deyil.
 
 Məsələn:
