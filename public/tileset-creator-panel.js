@@ -63,6 +63,15 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     variantField('foregroundVariantPngs', 'Foreground alternate PNGs') +
     variantField('backgroundVariantPngs', 'Background alternate PNGs') +
     '<p class="muted">' + label('The atlas has seven alternate slots. Your own textures take priority over automatic alternatives. The preview distributes matching tiles to reduce adjacent repeats.') + '</p></details>' +
+    '<details id="base-boundary-panel"><summary>' + label('Natural material boundary') + '</summary>' +
+    '<p class="muted">' + label('Shape the material edge inside each tile without moving shared borders. Compare the preview before saving. This is still a 32 px tile grid, not a freeform path.') + '</p>' +
+    '<div class="split"><label class="control">' + label('Boundary strength') +
+    '<select name="baseBoundaryStrength"><option value="0">' + label('Original boundary') + '</option><option value="1">' + label('Subtle') + '</option><option value="2">' + label('Natural') + '</option><option value="3">' + label('Strong') + '</option></select></label>' +
+    '<label class="control">' + label('Boundary seed') + '<input name="baseBoundarySeed" type="number" min="0" max="2147483647" step="1" value="0"></label></div>' +
+    '<details><summary>' + label('Guide the material details (optional)') + '</summary><p class="muted">' +
+    label('Enter up to eight existing hex colors per material, separated by commas. The boundary follows clusters of those colors; no new colors are created.') + '</p>' +
+    '<label class="control">' + label('Foreground guide colors') + '<input name="baseForegroundGuides" placeholder="#A68A6B, #B69A78" maxlength="95" autocomplete="off"></label>' +
+    '<label class="control">' + label('Background guide colors') + '<input name="baseBackgroundGuides" placeholder="#68845A, #7C9765" maxlength="95" autocomplete="off"></label></details></details>' +
     '<label class="toggle"><input type="checkbox" name="repairBaseEdges">' + label('Repair mismatched outer edges') + '</label>' +
     '<p class="muted">' + label('Optional and off by default. Only the outermost pixels change. Review both versions before saving or downloading.') + '</p>' +
     '<label class="toggle"><input type="checkbox" name="generateVariants">' + label('Add alternate tile artwork') + '</label>' +
@@ -307,6 +316,12 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       })
       panel.append(details)
     }
+    if (result.tileset?.authored?.boundary) {
+      const summary = document.createElement('p')
+      const { strength, seed } = result.tileset.authored.boundary
+      summary.textContent = t('Natural material boundary · Strength {strength} · Seed {seed}', { strength, seed: seed ?? 0 })
+      panel.append(summary)
+    }
     if (result.tileset?.authored?.distribution === 'neighbor') {
       const alternatives = result.tileset.authored.variants ?? []
       const summary = document.createElement('p')
@@ -376,7 +391,8 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
   const isAlternate = slot => !!authoredData?.variants?.some(variant => variant.tileId === slot)
   const alternateSource = contract => ({
     ...(contract.variants?.length ? { variants: contract.variants } : {}),
-    ...(contract.distribution ? { distribution: contract.distribution } : {})
+    ...(contract.distribution ? { distribution: contract.distribution } : {}),
+    ...(contract.boundary ? { boundary: contract.boundary } : {})
   })
   function authoritativeAuthored(result) {
     const contract = result.tileset?.authored
@@ -602,6 +618,28 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
         if (!checked?.pngs || checked.files.length !== files.length || !files.every((file, i) => file === checked.files[i])) return
         additional[name] = checked.pngs
       }
+    }
+    const strength = Number(form.elements.baseBoundaryStrength.value)
+    if (strength) {
+      const seed = Number(form.elements.baseBoundarySeed.value)
+      if (!form.elements.baseBoundarySeed.value.trim() || !Number.isInteger(seed) || seed < 0 || seed > 2147483647) {
+        $('#base-tile-remedy').textContent = t('Enter a whole boundary seed between 0 and 2147483647.')
+        return
+      }
+      const guides = name => {
+        const raw = form.elements[name].value.trim()
+        if (!raw) return []
+        const colors = raw.split(',').map(s => s.trim().toLowerCase())
+        if (colors.length > 8 || colors.some(c => !/^#[0-9a-f]{6}$/.test(c)) || new Set(colors).size !== colors.length)
+          throw Error(t('Enter at most eight distinct six-digit hex guide colors separated by commas.'))
+        return colors
+      }
+      try {
+        const foregroundGuideColors = guides('baseForegroundGuides'), backgroundGuideColors = guides('baseBackgroundGuides')
+        additional.boundary = { mode: 'organic', strength, seed,
+          ...(foregroundGuideColors.length ? { foregroundGuideColors } : {}),
+          ...(backgroundGuideColors.length ? { backgroundGuideColors } : {}) }
+      } catch (e) { $('#base-tile-remedy').textContent = e.message; return }
     }
     await preview({ foregroundPng, backgroundPng, ...additional, ...(repairEdges ? { repairEdges: true } : {}), ...(variants ? { variants: true } : {}) })
   }
