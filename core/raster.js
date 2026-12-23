@@ -35,7 +35,7 @@ export function get(b, x, y) {
 export function set(b, x, y, c) {
   if (inside(b, x, y)) b.data.set(c, (y * b.w + x) * 4)
 }
-function over(d, i, s, j, opacity, mode) {
+export function over(d, i, s, j, opacity, mode) {
   let a = (s[j + 3] / 255) * opacity,
     b = d[i + 3] / 255,
     t = a + b * (1 - a)
