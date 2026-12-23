@@ -9,13 +9,15 @@ import { protectedRegionsSchema } from './protected-regions.js'
 import { buildingConstructionSchema,validateBuildingConstruction } from './building-constructor-schema.js'
 import { modularComponentSchema,normalizeModularComponent } from './modular-component-schema.js'
 
+import {nativeContourSchema} from './native-contour.js'
+
 const format='spriteforge-editable-asset', version=1
 const maxLayers=24, maxSide=256, maxBlobs=maxLayers*2+8+8+1, maxRaw=maxSide*maxSide*4*maxBlobs
 export const editableArchiveHash=z.string().regex(/^[a-f0-9]{64}$/)
 const hash=editableArchiveHash
 const supportedLayer=z.strictObject({
   id,name:label,pixels:hash,mask:hash.optional(),x:coord,y:coord,visible:z.boolean(),locked:z.boolean(),
-  opacity:unit,blend:z.enum(['normal','multiply','screen','add']),
+  nativeContour:nativeContourSchema.optional(),opacity:unit,blend:z.enum(['normal','multiply','screen','add']),
 })
 const origin=z.strictObject({
   assetId:id,projectId:id,source:z.string().max(256),provenance:z.string().max(4096),
@@ -82,7 +84,7 @@ export function serializeEditableAsset(a,store){
     !a.clips?.length&&!a.rigs?.length&&!a.skeleton&&!a.poseLibrary?.length&&!a.gameSockets?.length&&!a.styleFamily&&
     !a.directionSet&&!a.direction&&!a.sceneStage&&!a.tileset&&!a.grid&&!a.atlasId&&
     !Object.keys(f.overrides??{}).length&&noKeys(f,['duration','tag','overrides','layerOrder'])&&
-    a.layers.every(l=>noKeys(l,['id','name','pixels','mask','x','y','visible','locked','opacity','blend'])),
+    a.layers.every(l=>noKeys(l,['id','name','pixels','mask','x','y','visible','locked','opacity','blend','nativeContour'])),
     'Editable archive requires a standalone static raster asset up to 256 px per side and 24 layers; animation, cels, rigs, vector and linked assets are unsupported')
   const meta={
     format,version,name:a.name,width:a.width,height:a.height,layers:a.layers,

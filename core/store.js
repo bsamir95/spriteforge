@@ -53,7 +53,7 @@ export function describe(a) {
     hasSelection: !!selection,
     ...(protectedRegions?.length ? { protectedRegionCount:protectedRegions.length } : {}),
     ...(materialMasks?.length ? { materialMaskCount:materialMasks.length } : {}),
-    layers: a.layers.map(({ pixels, mask, ...l }) => ({ ...l, hasMask: !!mask })),
+    layers: a.layers.map(({ pixels, mask, nativeContour, ...l }) => ({ ...l, hasMask: !!mask, ...(nativeContour?{hasNativeContour:true,nativeContourPixelsMatch:nativeContour.width===a.width&&nativeContour.height===a.height&&nativeContour.originalPixelSha256===pixels}:{}) })),
   }
 }
 export function applyLayerMask(image, mask) {

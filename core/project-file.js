@@ -22,6 +22,8 @@ import { validateScenePathOverlay } from './scene-path-overlay.js'
 import { buildingConstructionSchema,validateBuildingConstruction } from './building-constructor-schema.js'
 import { modularComponentSchema,normalizeModularComponent } from './modular-component-schema.js'
 
+import {nativeContourSchema} from './native-contour.js'
+
 const hash = z.string().regex(/^[a-f0-9]{64}$/)
 const offset = z.tuple([z.number(), z.number()])
 const skeleton = z.object({
@@ -36,6 +38,7 @@ const layer = z
     name: label,
     pixels: hash,
     mask: hash.optional(),
+    nativeContour:nativeContourSchema.optional(),
     x: z.number().int(),
     y: z.number().int(),
     visible: z.boolean(),

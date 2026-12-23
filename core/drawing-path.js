@@ -14,8 +14,9 @@ const seg=z.discriminatedUnion('kind',[
  z.strictObject({kind:z.literal('cubic'),control1:p,control2:p,to:p})
 ])
 const contour=z.strictObject({start:p,segments:z.array(seg).min(1).max(128),closed:z.boolean()})
-const shape={layerId:id,contours:z.array(contour).min(1).max(16),fill:rgb.optional(),
+export const nativePathRecipeShape={contours:z.array(contour).min(1).max(16),fill:rgb.optional(),
  stroke:z.strictObject({color:rgb,startWidth:int(1,32),endWidth:int(1,32)}).optional()}
+const shape={layerId:id,...nativePathRecipeShape}
 const example={layerId:'layer',contours:[{start:[6,6],segments:[{kind:'quadratic',control:[22,2],to:[24,18]},{kind:'line',to:[8,21]}],closed:true}],fill:'#98755a',stroke:{color:'#533a2c',startWidth:1,endWidth:1}}
 const fingerprintSchema=z.string().regex(/^[a-f0-9]{64}$/)
 const same=(a,b)=>a[0]===b[0]&&a[1]===b[1]
@@ -60,7 +61,7 @@ function flattenContours(o,w,h){
   return {closed:c.closed,points:out}
  })
 }
-function rasterize(o,w,h){
+export function rasterizeNativePath(o,w,h){
  check(o.fill||o.stroke,'Choose a fill or stroke')
  check(o.contours.every(c=>c.closed||o.stroke),'Open contours require a stroke')
  check(!o.fill||o.contours.some(c=>c.closed),'Fill requires a closed contour')
@@ -119,7 +120,7 @@ function calculate(c,o,a,l){
   'Native path requires an aligned visible static normal-blend raster layer without transforms, masks or overrides (max 256px)')
  const {store,p}=c,raw=store.pixels(a,l.pixels),{w,h}=raw
  check(w===a.width&&h===a.height,'Native path requires a canvas-size raster')
- const mask=rasterize(o,w,h),sel=a.selection?store.pixels(a,a.selection):null,guard=protectedRasterMask(store,a),snap=p.style.locked?nearest(p.style.palette):null
+ const mask=rasterizeNativePath(o,w,h),sel=a.selection?store.pixels(a,a.selection):null,guard=protectedRasterMask(store,a),snap=p.style.locked?nearest(p.style.palette):null
  const inks=[null,o.fill?color(o.fill):null,o.stroke?color(o.stroke.color):null].map(v=>v&&snap?snap(v):v)
  const touched=bitmap(w,h)
  let paintPixels=0,clippedPixels=0,changedPixels=0
