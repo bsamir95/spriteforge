@@ -77,3 +77,14 @@ Both remain bounded two-cell grid-waterfall pilots rather than continuous
 elevated river networks.
 
 The optional `t` material code (`kind:'tilled'` in the material-stroke operation) renders deliberately aligned furrows for cultivated ground. Natural soil remains `s`. Rows share world coordinates across selected cells, end inside a compact soil rim, and follow the existing dry-ground safety policy. This is an authored ground texture, not a crop-state simulation.
+
+### Reconstructed cliff appearance
+
+For organic elevation, `elevation.artRevision:3` exposes a reconstructed
+sculpted stone appearance (Terrain World → Cliff appearance → Sculpted rock).
+It uses broad irregular facets, directional shading and a broken grass lip
+rather than the previous small masonry-like courses. Granite and sandstone
+remain selectable. Existing recipes keep revisions 1 and 2 unchanged;
+the new art does not change elevation geometry, route links or collision.
+The village proof uses revision 3. This is a new reconstruction inspired
+by the saved December 22 output, not a pixel-exact recovery of lost source.
