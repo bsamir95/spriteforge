@@ -33,6 +33,15 @@ export function scenePhaserProjectFiles({ manifest, tileset, map, atlas, props =
     'assets/map.json': jsonFile(map),
     'assets/atlas.png': pngBytes(atlas,'atlas.png'),
   }
+  if (manifest.props.some(prop => prop.anchor)) {
+    const legacy = "return this.add.image(prop.x, prop.y, 'prop-' + index).setOrigin(.5, 1).setDepth(prop.y)"
+    const authored = `const sprite = this.add.image(prop.x, prop.y, 'prop-' + index)
+          const anchor = prop.anchor ?? [sprite.width / 2, sprite.height]
+          requireFit(Array.isArray(anchor) && anchor.length === 2 && anchor.every(Number.isFinite) &&
+            anchor[0] >= 0 && anchor[0] <= sprite.width && anchor[1] >= 0 && anchor[1] <= sprite.height, 'Invalid native prop anchor.')
+          return sprite.setOrigin(anchor[0] / sprite.width, anchor[1] / sprite.height).setDepth(prop.y)`
+    output['game.js'] = Buffer.from(output['game.js'].toString('utf8').replace(legacy, authored))
+  }
   for (const { image } of manifest.props) {
     if (typeof image !== 'string' || !/^prop-[a-z0-9-]+[.]png$/i.test(image)) throw new Error('Invalid Phaser scene prop filename')
     const bytes = props instanceof Map ? props.get(image) : props[image]

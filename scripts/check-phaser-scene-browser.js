@@ -69,7 +69,7 @@ try {
   assert.ok(initial.tilemap && initial.physics)
   assert.deepEqual(initial.cells,tilemap.cells.map(id=>atlasSlots.get(id)))
   assert.deepEqual(initial.world,[manifest.width,manifest.height])
-  assert.deepEqual(initial.props,manifest.props.map(p=>({x:p.x,y:p.y,depth:p.y,origin:[.5,1]})))
+  assert.deepEqual(initial.props,manifest.props.map(p=>({x:p.x,y:p.y,depth:p.y,origin:p.anchor?[p.anchor[0]/p.width,p.anchor[1]/p.height]:[.5,1]})))
   assert.deepEqual(initial.blocks,[
     ...manifest.blocked.map(([x,y],i)=>({key:'tile-'+i,x:x*32,y:y*32,w:32,h:32})),
     ...manifest.props.flatMap((p,i)=>p.collision ? [{key:'prop-'+i,x:p.x-p.collision.width/2,y:p.y-p.collision.height/2,w:p.collision.width,h:p.collision.height}] : []),
@@ -224,7 +224,7 @@ try {
   }
   const colors = ['behind','front']
   for (const [i,point] of [opaque(1,art.height-15),opaque(art.height-8,art.height)].entries()) {
-    const [x,y] = [prop.x-art.width/2+point[0],prop.y-art.height+point[1]]
+    const [x,y] = [prop.x-(prop.anchor?.[0]??art.width/2)+point[0],prop.y-(prop.anchor?.[1]??art.height)+point[1]]
     await place(x,y+11,true)
     await page.waitForTimeout(100)
     const rendered = await page.evaluate(([x,y])=>window.spriteforgeProof.pixel(x,y),[x,y])

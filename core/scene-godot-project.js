@@ -669,8 +669,22 @@ var player_sound_events := 0`)
     + playerFunctions
 }
 
-export function sceneGodotProjectFiles({ nativeTerrain = false, animatedPlayer = false } = {}) {
-  const base = nativeTerrain ? nativeScript : script
+// Keep legacy generated runtime byte-for-byte unchanged when no anchors are authored.
+function withPropAnchors(base) {
+  return base.replace('        sprite.offset = Vector2(-art.get_width() / 2.0, -art.get_height())',`        var native_anchor: Variant = obj.get("anchor")
+        var anchor := Vector2(art.get_width() / 2.0, art.get_height())
+        if native_anchor != null:
+            if not point(native_anchor) or not integer(native_anchor[0]) or not integer(native_anchor[1]) or native_anchor[0] < 0 or native_anchor[1] < 0 or native_anchor[0] > art.get_width() or native_anchor[1] > art.get_height():
+                return fail("Invalid native sprite anchor.")
+            anchor = Vector2(native_anchor[0], native_anchor[1])
+        sprite.offset = -anchor
+        sprite.set_meta("native_anchor", anchor)`)
+    .replace('not is_equal_approx(sprite.offset.y + sprite.texture.get_height(), 0)', 'not sprite.offset.is_equal_approx(-Vector2(sprite.get_meta("native_anchor")))')
+    .replace('A prop is not bottom-anchored in the world Y-sort.', 'A prop does not use its native anchor in the world Y-sort.')
+}
+export function sceneGodotProjectFiles({ nativeTerrain = false, animatedPlayer = false, explicitPropAnchors = false } = {}) {
+  const legacy = nativeTerrain ? nativeScript : script
+  const base = explicitPropAnchors ? withPropAnchors(legacy) : legacy
   return {
     'project.godot': project,
     'scene-main.tscn': nativeTerrain ? nativeScene : scene,

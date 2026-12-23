@@ -23,7 +23,7 @@ const sceneSchema = z.strictObject({
   spawn: cell,
   style: styleId.optional(),
   player: z.strictObject({ assetId: id }).optional(),
-  props: z.array(z.strictObject({ assetId: id, x: point, y: point, style: styleId.optional(), collision: collisionSpec.optional() })).max(32),
+  props: z.array(z.strictObject({ assetId: id, x: point, y: point, style: styleId.optional(), collision: collisionSpec.optional(), anchor: z.tuple([int(0,256),int(0,256)]).optional() })).max(32),
   blocked: z.array(cell).max(stageSize ** 2),
 })
 const fields = { scene: sceneSchema.optional(), assetId: id.optional() }
@@ -136,10 +136,12 @@ function prepare(ctx, o) {
       check(bounds(raster), 'Prop has no visible pixels')
       propRasters.set(key,raster)
     }
-    return {...entry, raster:propRasters.get(key), image:'prop-'+i+'.png'}
+    const raster=propRasters.get(key)
+    if(entry.anchor) check(entry.anchor[0]<=raster.w && entry.anchor[1]<=raster.h, 'Native prop anchor is outside the sprite')
+    return {...entry, raster, image:'prop-'+i+'.png'}
   })
   const player=preparePlayer(ctx,scene.player)
-  const drawn=props.map(({x,y,raster})=>({x,y,raster,anchor:[raster.w/2,raster.h]}))
+  const drawn=props.map(({x,y,raster,anchor})=>({x,y,raster,anchor:anchor??[raster.w/2,raster.h]}))
   if (player) drawn.push({x:playerX,y:playerY,raster:player.still,anchor:player.anchor})
   const preview=blit(bitmap(width,height),terrain)
   for (const {x,y,raster,anchor} of drawn.sort((a,b)=>a.y-b.y)) {
@@ -176,9 +178,9 @@ register('scene.stage.compare_styles',
     const focus=o.focusPropIndex===undefined?null:p.props[o.focusPropIndex]
     check(o.focusPropIndex===undefined||focus,'Choose a placed prop to focus')
     const x=Math.max(0,Math.min(p.width-w,Math.floor((focus?.x??p.width/2)-w/2)))
-    const y=Math.max(0,Math.min(p.height-h,Math.floor((focus?focus.y-focus.raster.h/2:p.height/2)-h/2)))
-    const visible=p.props.map(prop=>({...prop,asset:findAsset(ctx.p,prop.assetId),left:Math.floor(prop.x-prop.raster.w/2),top:prop.y-prop.raster.h}))
-      .filter(prop=>prop.left<x+w&&prop.top<y+h&&prop.left+prop.raster.w>x&&prop.y>y)
+    const y=Math.max(0,Math.min(p.height-h,Math.floor((focus?focus.y-(focus.anchor?.[1]??focus.raster.h)+focus.raster.h/2:p.height/2)-h/2)))
+    const visible=p.props.map(prop=>({...prop,asset:findAsset(ctx.p,prop.assetId),left:Math.floor(prop.x-(prop.anchor?.[0]??prop.raster.w/2)),top:prop.y-(prop.anchor?.[1]??prop.raster.h)}))
+      .filter(prop=>prop.left<x+w&&prop.top<y+h&&prop.left+prop.raster.w>x&&prop.top+prop.raster.h>y)
     const linked=visible.filter(prop=>prop.asset.styleFamily)
     check(linked.length,'Place a linked-style prop in the comparison area.')
     const drawn=[...visible]
@@ -257,7 +259,7 @@ register('scene.stage.export','Export a playable Godot 4 project or an offline P
       }
       Object.assign(entries,files,playerFrames,playerAudio)
       entries['scene.json']=jsonFile(manifest)
-      for (const [name,contents] of Object.entries(sceneGodotProjectFiles({ nativeTerrain: !!editable, animatedPlayer: !!actor }))) entries[name]=Buffer.from(contents,'utf8')
+      for (const [name,contents] of Object.entries(sceneGodotProjectFiles({ nativeTerrain: !!editable, animatedPlayer: !!actor, explicitPropAnchors: props.some(prop=>prop.anchor) }))) entries[name]=Buffer.from(contents,'utf8')
     }
     const archive=zip(entries,{mtime:new Date(2000,0,1)})
     return {...publicResult(p),target:o.target,terrainMode,data:archive.toString('base64'),mimeType:'application/zip',
