@@ -5,8 +5,10 @@ import { chromium } from 'playwright'
 import { unzipSync } from 'fflate'
 import { testServer } from './test-server.js'
 
-const output=resolve(process.argv[2]??'output/terrain-brush-browser')
-const manifest=resolve(process.argv[3]??'sample/asset-production-pro/pilot8-terrain-variants/browser-manifest.json')
+const positional=process.argv.slice(2).filter(v=>v!=='--organic')
+const organic=process.argv.includes('--organic')
+const output=resolve(positional[0]??'output/terrain-brush-browser')
+const manifest=resolve(positional[1]??'sample/asset-production-pro/pilot8-terrain-variants/browser-manifest.json')
 const material=JSON.parse(await readFile(manifest,'utf8'))
 await mkdir(output,{recursive:true})
 const grid=['0000000','0000000','0000000','0000000','0000000','0000000','0000000']
@@ -33,6 +35,11 @@ try {
  await d.getByText('Reduce repeated textures',{exact:true}).click()
  for(const [field,value] of Object.entries({baseForeground:material.foreground,baseBackground:material.background,foregroundVariantPngs:material.foregroundVariants,backgroundVariantPngs:material.backgroundVariants})){
   await d.locator('[name='+field+']').setInputFiles([value].flat().map(p=>resolve(dirname(manifest),p)))
+ }
+ if (organic) {
+  await d.getByText('Natural material boundary',{exact:true}).click()
+  await d.locator('[name=baseBoundaryStrength]').selectOption({value:'2'})
+  await d.locator('[name=baseBoundarySeed]').fill('418')
  }
  const generate=button('Generate 47-tile atlas')
  await page.waitForFunction(()=>!document.querySelector('[data-terrain=baseTiles]').disabled)
@@ -67,6 +74,7 @@ try {
  const [download]=await Promise.all([page.waitForEvent('download'),button('Download tileset ZIP').click()])
  const files=unzipSync(await readFile(await download.path())),map=JSON.parse(Buffer.from(files['map.json'])),meta=JSON.parse(Buffer.from(files['tileset.json']))
  assert.deepEqual(map.grid,path);assert.equal(meta.authored.distribution,'neighbor')
+ if (organic) {assert.equal(meta.authored.boundary?.mode,'organic');assert.equal(meta.authored.boundary?.strength,2);assert.equal(meta.authored.boundary?.seed,418)}
  assert.equal((await call('workspace.inspect')).version,originalVersion,'Preview, paint, inspect and ZIP are nonmutating')
  const saveResponse=page.waitForResponse(r=>r.url()===server.url+'/api/call'&&r.request().postDataJSON()?.tool==='tileset.save')
  await button('Save editable tileset').click()
@@ -75,12 +83,13 @@ try {
  const id=saved.result.assetId
  const stored=await call('tileset.preview',{assetId:id});assert.deepEqual(stored.result.map.grid,path)
  assert.deepEqual(stored.result.map.cells,map.cells)
+ assert.deepEqual(stored.result.tileset.authored?.boundary,meta.authored.boundary)
  assert.equal(stored.result.map.sha256.rgba,map.sha256.rgba)
  // Same published tool can reproduce the UI's edits from blank using shared brush geometry.
  const other=await call('tileset.save',{assetId:id,grid})
  await call('tilemap.paint',{assetId:other.result.assetId,points:[[0,0],[2,0]],terrain:1,radius:1,continuous:true})
  const sdk=await call('tileset.preview',{assetId:other.result.assetId})
- assert.deepEqual(sdk.result.map.cells,map.cells);assert.equal(sdk.result.map.sha256.rgba,map.sha256.rgba)
+ assert.deepEqual(sdk.result.tileset.authored?.boundary,meta.authored.boundary);assert.deepEqual(sdk.result.map.cells,map.cells);assert.equal(sdk.result.map.sha256.rgba,map.sha256.rgba)
  assert.deepEqual(errors,[])
  const az=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true})
  const mobileErrors=[];az.on('pageerror',e=>mobileErrors.push(e.message))
@@ -99,6 +108,6 @@ try {
  await az.screenshot({path:join(output,'az-mobile-touch.png')})
  assert.ok(await az.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
  assert.deepEqual(mobileErrors,[])
- await writeFile(join(output,'report.json'),JSON.stringify({desktop:true,mobileTouch:true,sharedCoreParity:true,previewReadonly:true,saveReopen:true,autoTileInspection:noteText,manualVariantOverride:false,sourceManifest:manifest,errors},null,2))
+ await writeFile(join(output,'report.json'),JSON.stringify({desktop:true,mobileTouch:true,sharedCoreParity:true,previewReadonly:true,saveReopen:true,autoTileInspection:noteText,manualVariantOverride:false,organic,sourceManifest:manifest,errors},null,2))
  console.log('Terrain brush: native authored preview, drag, fill, undo, inspect, saved/ZIP parity, AZ390 touch passed')
 } finally {await browser?.close();await server.stop()}
