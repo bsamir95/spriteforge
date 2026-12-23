@@ -57,6 +57,7 @@ try{
    const nextExpected=(await sdk.call('building_constructor.preview',{recipe:expanded,expectedVersion:(await sdk.call('workspace.inspect')).version})).result
    assert.equal(next.result.data,nextExpected.data)
    await d.locator('.modular-pictures').scrollIntoViewIfNeeded();await page.screenshot({path:join(out,'preview-'+viewportWidth+'.png')});await writeFile(join(out,'native-'+viewportWidth+'.png'),Buffer.from(next.result.data,'base64'))
+   const zoom=f('Building preview zoom','Bina önizləməsinin miqyası');await zoom.selectOption('2');assert.ok(await apply.isEnabled());assert.equal(await d.locator('.modular-pictures img').evaluate(i=>i.style.width),String(next.result.width*2)+'px');await zoom.selectOption('1')
    assert.ok(await d.evaluate(e=>e.scrollWidth<=e.clientWidth+1))
    await d.locator('details summary').click();const [download]=await Promise.all([page.waitForEvent('download'),d.getByRole('button',{name:az?'Yoxlanmış resepti endir':'Download reviewed recipe'}).click()]);const file=join(out,'building-'+viewportWidth+'.recipe.json');await download.saveAs(file);assert.deepEqual(JSON.parse(await readFile(file,'utf8')).recipe,expanded)
    await f('Seed','Toxum').fill('95');assert.ok(await apply.isDisabled());await f('Open recipe JSON','Resept JSON-unu aç').setInputFiles(file)
