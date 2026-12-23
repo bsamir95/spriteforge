@@ -28,8 +28,7 @@ dəstəkləməsi ayrıca tələbdir.
 
 ## İş axını
 
-1. Reference Studio → Vision proposal review. Lokal paket seçilmiş
-   PNG və native koordinatları ehtiva edir. Provayder/model və təyinat
+1. Reference Studio → Vision proposal review. Lokal paket seçilmiş assetin görünən kompozitini (digər görünən qatlar daxil ola bilər) və native koordinatları ehtiva edir. Qorunan sahələr redaktədən qorunur, lakin sübut şəklində görünə bilər. Provayder/model və təyinat
    hostu göstərilir. Proqram açılan zaman heç bir xarici sorğu göndərmir.
 2. İstifadəçi şəkli seçilmiş provayderə göndərməyə razılıq verir və
    açıq düyməni basır. Hər belə əməliyyat maksimum bir model sorğusudur.
