@@ -1,0 +1,1373 @@
+{
+  "sceneId": "1efbc987-0a3",
+  "results": [
+    {
+      "recipe": {
+        "name": "Hawthorn farmstead",
+        "plan": {
+          "width": 5,
+          "height": 4,
+          "rooms": [
+            {
+              "id": "main",
+              "x": 0,
+              "y": 0,
+              "width": 3,
+              "height": 3,
+              "roof": "gable-y",
+              "kind": "room",
+              "wallHeight": 38
+            },
+            {
+              "id": "wing",
+              "x": 3,
+              "y": 1,
+              "width": 2,
+              "height": 2,
+              "roof": "gable-x",
+              "kind": "room",
+              "wallHeight": 33
+            },
+            {
+              "id": "porch",
+              "x": 1,
+              "y": 3,
+              "width": 1,
+              "height": 1,
+              "roof": "shed",
+              "kind": "porch",
+              "wallHeight": 26
+            }
+          ]
+        },
+        "appearance": {
+          "seed": 5,
+          "cellSize": 24,
+          "roofPitch": 10,
+          "facade": "plaster"
+        }
+      },
+      "assetId": "7f44da95-99c",
+      "metrics": {
+        "pixelSha256": "61f879c58cd0db54f1339daa4cb342c64ec083cd4db84528b8ac0d6460461eb1",
+        "layerCount": 5,
+        "bounds": {
+          "x": 2,
+          "y": 4,
+          "w": 138,
+          "h": 103
+        },
+        "visiblePixels": 9780,
+        "roomCount": 3,
+        "cellCount": 14,
+        "exposedEdgeCount": 18,
+        "joinCount": 3
+      },
+      "metadata": {
+        "projection": {
+          "cellSize": 24,
+          "depthStep": 12,
+          "depthSkew": 6,
+          "offset": [
+            23,
+            58
+          ]
+        },
+        "openings": [
+          {
+            "kind": "window",
+            "roomId": "wing",
+            "side": "e",
+            "cell": [
+              4,
+              1
+            ],
+            "foot": [
+              134,
+              76
+            ],
+            "nativeWidth": 12,
+            "nativeHeight": 13
+          },
+          {
+            "kind": "window",
+            "roomId": "main",
+            "side": "s",
+            "cell": [
+              0,
+              2
+            ],
+            "foot": [
+              17,
+              94
+            ],
+            "nativeWidth": 12,
+            "nativeHeight": 13
+          },
+          {
+            "kind": "window",
+            "roomId": "main",
+            "side": "s",
+            "cell": [
+              2,
+              2
+            ],
+            "foot": [
+              65,
+              94
+            ],
+            "nativeWidth": 12,
+            "nativeHeight": 13
+          },
+          {
+            "kind": "window",
+            "roomId": "wing",
+            "side": "s",
+            "cell": [
+              4,
+              2
+            ],
+            "foot": [
+              113,
+              94
+            ],
+            "nativeWidth": 12,
+            "nativeHeight": 13
+          },
+          {
+            "kind": "door",
+            "roomId": "main",
+            "side": "s",
+            "cell": [
+              1,
+              2
+            ],
+            "foot": [
+              41,
+              94
+            ],
+            "nativeWidth": 16,
+            "nativeHeight": 29
+          }
+        ],
+        "doorFoot": [
+          41,
+          94
+        ],
+        "footprintPolygons": [
+          [
+            [
+              23,
+              58
+            ],
+            [
+              95,
+              58
+            ],
+            [
+              89,
+              70
+            ],
+            [
+              17,
+              70
+            ]
+          ],
+          [
+            [
+              17,
+              70
+            ],
+            [
+              137,
+              70
+            ],
+            [
+              125,
+              94
+            ],
+            [
+              5,
+              94
+            ]
+          ],
+          [
+            [
+              29,
+              94
+            ],
+            [
+              53,
+              94
+            ],
+            [
+              47,
+              106
+            ],
+            [
+              23,
+              106
+            ]
+          ]
+        ],
+        "collisionPolygons": [
+          [
+            [
+              23,
+              58
+            ],
+            [
+              95,
+              58
+            ],
+            [
+              89,
+              70
+            ],
+            [
+              17,
+              70
+            ]
+          ],
+          [
+            [
+              17,
+              70
+            ],
+            [
+              137,
+              70
+            ],
+            [
+              125,
+              94
+            ],
+            [
+              5,
+              94
+            ]
+          ]
+        ],
+        "logicalCollisionRects": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 1
+          },
+          {
+            "x": 0,
+            "y": 1,
+            "width": 5,
+            "height": 2
+          }
+        ],
+        "collisionMode": "projected-row-strips",
+        "roofGroups": [
+          {
+            "id": 0,
+            "roof": "gable-y",
+            "kind": "room",
+            "wallHeight": 38,
+            "cells": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "roomIds": [
+              "main"
+            ]
+          },
+          {
+            "id": 1,
+            "roof": "gable-x",
+            "kind": "room",
+            "wallHeight": 33,
+            "cells": [
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                1
+              ]
+            ],
+            "roomIds": [
+              "wing"
+            ]
+          },
+          {
+            "id": 2,
+            "roof": "shed",
+            "kind": "porch",
+            "wallHeight": 26,
+            "cells": [
+              [
+                1,
+                3
+              ]
+            ],
+            "roomIds": [
+              "porch"
+            ]
+          }
+        ],
+        "roomCount": 3,
+        "chimneys": [
+          {
+            "x": 32,
+            "y": 32,
+            "height": 60
+          }
+        ],
+        "joinMode": "continuous same-profile roof field; material-bearing raised walls with narrow flashing between differing profiles",
+        "enclosedWallFaces": 16
+      },
+      "width": 143,
+      "height": 112,
+      "pivot": [
+        71,
+        106
+      ],
+      "collisionRects": [
+        {
+          "x": 20,
+          "y": 58,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 84,
+          "y": 58,
+          "width": 8,
+          "height": 12
+        },
+        {
+          "x": 14,
+          "y": 70,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 78,
+          "y": 70,
+          "width": 56,
+          "height": 12
+        },
+        {
+          "x": 8,
+          "y": 82,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 72,
+          "y": 82,
+          "width": 56,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "Shingle workshop",
+        "plan": {
+          "width": 3,
+          "height": 3,
+          "rooms": [
+            {
+              "id": "main",
+              "x": 0,
+              "y": 0,
+              "width": 3,
+              "height": 2,
+              "roof": "hip",
+              "kind": "room",
+              "wallHeight": 34
+            },
+            {
+              "id": "terrace",
+              "x": 1,
+              "y": 2,
+              "width": 1,
+              "height": 1,
+              "roof": "flat",
+              "kind": "terrace",
+              "wallHeight": 12
+            }
+          ]
+        },
+        "appearance": {
+          "seed": 24,
+          "cellSize": 24,
+          "roofPitch": 10,
+          "facade": "stone"
+        }
+      },
+      "assetId": "75599a3e-9e5",
+      "metrics": {
+        "pixelSha256": "e6b3141b2fecfc9de017b0c1f1ae16d8fd60c66421a0ecf38b68731e1a97bf4c",
+        "layerCount": 5,
+        "bounds": {
+          "x": 2,
+          "y": 4,
+          "w": 90,
+          "h": 72
+        },
+        "visiblePixels": 5136,
+        "roomCount": 2,
+        "cellCount": 7,
+        "exposedEdgeCount": 12,
+        "joinCount": 1
+      },
+      "metadata": {
+        "projection": {
+          "cellSize": 24,
+          "depthStep": 12,
+          "depthSkew": 6,
+          "offset": [
+            17,
+            39
+          ]
+        },
+        "openings": [
+          {
+            "kind": "window",
+            "roomId": "main",
+            "side": "s",
+            "cell": [
+              0,
+              1
+            ],
+            "foot": [
+              17,
+              63
+            ],
+            "nativeWidth": 12,
+            "nativeHeight": 13
+          },
+          {
+            "kind": "window",
+            "roomId": "main",
+            "side": "e",
+            "cell": [
+              2,
+              1
+            ],
+            "foot": [
+              80,
+              57
+            ],
+            "nativeWidth": 12,
+            "nativeHeight": 13
+          },
+          {
+            "kind": "window",
+            "roomId": "main",
+            "side": "s",
+            "cell": [
+              2,
+              1
+            ],
+            "foot": [
+              65,
+              63
+            ],
+            "nativeWidth": 12,
+            "nativeHeight": 13
+          },
+          {
+            "kind": "door",
+            "roomId": "main",
+            "side": "s",
+            "cell": [
+              1,
+              1
+            ],
+            "foot": [
+              41,
+              63
+            ],
+            "nativeWidth": 16,
+            "nativeHeight": 29
+          }
+        ],
+        "doorFoot": [
+          41,
+          63
+        ],
+        "footprintPolygons": [
+          [
+            [
+              17,
+              39
+            ],
+            [
+              89,
+              39
+            ],
+            [
+              77,
+              63
+            ],
+            [
+              5,
+              63
+            ]
+          ],
+          [
+            [
+              29,
+              63
+            ],
+            [
+              53,
+              63
+            ],
+            [
+              47,
+              75
+            ],
+            [
+              23,
+              75
+            ]
+          ]
+        ],
+        "collisionPolygons": [
+          [
+            [
+              17,
+              39
+            ],
+            [
+              89,
+              39
+            ],
+            [
+              77,
+              63
+            ],
+            [
+              5,
+              63
+            ]
+          ]
+        ],
+        "logicalCollisionRects": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        ],
+        "collisionMode": "projected-row-strips",
+        "roofGroups": [
+          {
+            "id": 0,
+            "roof": "hip",
+            "kind": "room",
+            "wallHeight": 34,
+            "cells": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "roomIds": [
+              "main"
+            ]
+          }
+        ],
+        "roomCount": 2,
+        "chimneys": [],
+        "joinMode": "continuous same-profile roof field; material-bearing raised walls with narrow flashing between differing profiles",
+        "enclosedWallFaces": 10
+      },
+      "width": 95,
+      "height": 81,
+      "pivot": [
+        47,
+        75
+      ],
+      "collisionRects": [
+        {
+          "x": 14,
+          "y": 39,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 78,
+          "y": 39,
+          "width": 8,
+          "height": 12
+        },
+        {
+          "x": 8,
+          "y": 51,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 72,
+          "y": 51,
+          "width": 8,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "Timber T-house",
+        "plan": {
+          "width": 5,
+          "height": 4,
+          "rooms": [
+            {
+              "id": "main",
+              "x": 0,
+              "y": 0,
+              "width": 5,
+              "height": 2,
+              "roof": "gable-x",
+              "kind": "room",
+              "wallHeight": 33
+            },
+            {
+              "id": "wing",
+              "x": 2,
+              "y": 2,
+              "width": 1,
+              "height": 2,
+              "roof": "gable-y",
+              "kind": "room",
+              "wallHeight": 29
+            }
+          ]
+        },
+        "appearance": {
+          "seed": 39,
+          "cellSize": 24,
+          "roofPitch": 11,
+          "facade": "timber"
+        }
+      },
+      "assetId": "a3ff951e-27d",
+      "metrics": {
+        "pixelSha256": "590f85e6e8be478f98cebecfb9c95f2376b32579ed6643871d15b757847a9d6c",
+        "layerCount": 5,
+        "bounds": {
+          "x": 2,
+          "y": 5,
+          "w": 138,
+          "h": 95
+        },
+        "visiblePixels": 8473,
+        "roomCount": 2,
+        "cellCount": 12,
+        "exposedEdgeCount": 18,
+        "joinCount": 1
+      },
+      "metadata": {
+        "projection": {
+          "cellSize": 24,
+          "depthStep": 12,
+          "depthSkew": 6,
+          "offset": [
+            17,
+            51
+          ]
+        },
+        "openings": [
+          {
+            "kind": "window",
+            "roomId": "main",
+            "side": "s",
+            "cell": [
+              0,
+              1
+            ],
+            "foot": [
+              17,
+              75
+            ],
+            "nativeWidth": 12,
+            "nativeHeight": 13
+          },
+          {
+            "kind": "door",
+            "roomId": "main",
+            "side": "s",
+            "cell": [
+              1,
+              1
+            ],
+            "foot": [
+              41,
+              75
+            ],
+            "nativeWidth": 16,
+            "nativeHeight": 28
+          },
+          {
+            "kind": "window",
+            "roomId": "main",
+            "side": "e",
+            "cell": [
+              4,
+              1
+            ],
+            "foot": [
+              128,
+              69
+            ],
+            "nativeWidth": 12,
+            "nativeHeight": 13
+          },
+          {
+            "kind": "window",
+            "roomId": "main",
+            "side": "s",
+            "cell": [
+              4,
+              1
+            ],
+            "foot": [
+              113,
+              75
+            ],
+            "nativeWidth": 12,
+            "nativeHeight": 13
+          },
+          {
+            "kind": "window",
+            "roomId": "wing",
+            "side": "e",
+            "cell": [
+              2,
+              3
+            ],
+            "foot": [
+              68,
+              93
+            ],
+            "nativeWidth": 12,
+            "nativeHeight": 13
+          },
+          {
+            "kind": "window",
+            "roomId": "wing",
+            "side": "s",
+            "cell": [
+              2,
+              3
+            ],
+            "foot": [
+              53,
+              99
+            ],
+            "nativeWidth": 12,
+            "nativeHeight": 13
+          }
+        ],
+        "doorFoot": [
+          41,
+          75
+        ],
+        "footprintPolygons": [
+          [
+            [
+              17,
+              51
+            ],
+            [
+              137,
+              51
+            ],
+            [
+              125,
+              75
+            ],
+            [
+              5,
+              75
+            ]
+          ],
+          [
+            [
+              53,
+              75
+            ],
+            [
+              77,
+              75
+            ],
+            [
+              65,
+              99
+            ],
+            [
+              41,
+              99
+            ]
+          ]
+        ],
+        "collisionPolygons": [
+          [
+            [
+              17,
+              51
+            ],
+            [
+              137,
+              51
+            ],
+            [
+              125,
+              75
+            ],
+            [
+              5,
+              75
+            ]
+          ],
+          [
+            [
+              53,
+              75
+            ],
+            [
+              77,
+              75
+            ],
+            [
+              65,
+              99
+            ],
+            [
+              41,
+              99
+            ]
+          ]
+        ],
+        "logicalCollisionRects": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 5,
+            "height": 2
+          },
+          {
+            "x": 2,
+            "y": 2,
+            "width": 1,
+            "height": 2
+          }
+        ],
+        "collisionMode": "projected-row-strips",
+        "roofGroups": [
+          {
+            "id": 0,
+            "roof": "gable-x",
+            "kind": "room",
+            "wallHeight": 33,
+            "cells": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "roomIds": [
+              "main"
+            ]
+          },
+          {
+            "id": 1,
+            "roof": "gable-y",
+            "kind": "room",
+            "wallHeight": 29,
+            "cells": [
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "roomIds": [
+              "wing"
+            ]
+          }
+        ],
+        "roomCount": 2,
+        "chimneys": [
+          {
+            "x": 80,
+            "y": 8,
+            "height": 49
+          }
+        ],
+        "joinMode": "continuous same-profile roof field; material-bearing raised walls with narrow flashing between differing profiles",
+        "enclosedWallFaces": 18
+      },
+      "width": 143,
+      "height": 105,
+      "pivot": [
+        71,
+        99
+      ],
+      "collisionRects": [
+        {
+          "x": 14,
+          "y": 51,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 78,
+          "y": 51,
+          "width": 56,
+          "height": 12
+        },
+        {
+          "x": 8,
+          "y": 63,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 72,
+          "y": 63,
+          "width": 56,
+          "height": 12
+        },
+        {
+          "x": 50,
+          "y": 75,
+          "width": 24,
+          "height": 12
+        },
+        {
+          "x": 44,
+          "y": 87,
+          "width": 24,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "recipe": {
+        "name": "Broad quiet barn",
+        "plan": {
+          "width": 5,
+          "height": 3,
+          "rooms": [
+            {
+              "id": "main",
+              "x": 0,
+              "y": 0,
+              "width": 5,
+              "height": 3,
+              "roof": "gable-y",
+              "kind": "room",
+              "wallHeight": 37
+            }
+          ]
+        },
+        "appearance": {
+          "seed": 42,
+          "cellSize": 24,
+          "roofPitch": 8,
+          "facade": "timber"
+        }
+      },
+      "assetId": "d5108417-8d9",
+      "metrics": {
+        "pixelSha256": "36da0838ce18998e1baff22371a5450db54e89ccbef034f2e6cec7097791c715",
+        "layerCount": 5,
+        "bounds": {
+          "x": 2,
+          "y": 4,
+          "w": 144,
+          "h": 95
+        },
+        "visiblePixels": 10961,
+        "roomCount": 1,
+        "cellCount": 15,
+        "exposedEdgeCount": 16,
+        "joinCount": 0
+      },
+      "metadata": {
+        "projection": {
+          "cellSize": 24,
+          "depthStep": 12,
+          "depthSkew": 6,
+          "offset": [
+            23,
+            62
+          ]
+        },
+        "openings": [
+          {
+            "kind": "window",
+            "roomId": "main",
+            "side": "e",
+            "cell": [
+              4,
+              1
+            ],
+            "foot": [
+              134,
+              80
+            ],
+            "nativeWidth": 12,
+            "nativeHeight": 13
+          },
+          {
+            "kind": "window",
+            "roomId": "main",
+            "side": "s",
+            "cell": [
+              0,
+              2
+            ],
+            "foot": [
+              17,
+              98
+            ],
+            "nativeWidth": 12,
+            "nativeHeight": 13
+          },
+          {
+            "kind": "door",
+            "roomId": "main",
+            "side": "s",
+            "cell": [
+              2,
+              2
+            ],
+            "foot": [
+              65,
+              98
+            ],
+            "nativeWidth": 16,
+            "nativeHeight": 29
+          },
+          {
+            "kind": "window",
+            "roomId": "main",
+            "side": "s",
+            "cell": [
+              4,
+              2
+            ],
+            "foot": [
+              113,
+              98
+            ],
+            "nativeWidth": 12,
+            "nativeHeight": 13
+          }
+        ],
+        "doorFoot": [
+          65,
+          98
+        ],
+        "footprintPolygons": [
+          [
+            [
+              23,
+              62
+            ],
+            [
+              143,
+              62
+            ],
+            [
+              125,
+              98
+            ],
+            [
+              5,
+              98
+            ]
+          ]
+        ],
+        "collisionPolygons": [
+          [
+            [
+              23,
+              62
+            ],
+            [
+              143,
+              62
+            ],
+            [
+              125,
+              98
+            ],
+            [
+              5,
+              98
+            ]
+          ]
+        ],
+        "logicalCollisionRects": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 5,
+            "height": 3
+          }
+        ],
+        "collisionMode": "projected-row-strips",
+        "roofGroups": [
+          {
+            "id": 0,
+            "roof": "gable-y",
+            "kind": "room",
+            "wallHeight": 37,
+            "cells": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "roomIds": [
+              "main"
+            ]
+          }
+        ],
+        "roomCount": 1,
+        "chimneys": [
+          {
+            "x": 32,
+            "y": 32,
+            "height": 58
+          }
+        ],
+        "joinMode": "continuous same-profile roof field; material-bearing raised walls with narrow flashing between differing profiles",
+        "enclosedWallFaces": 16
+      },
+      "width": 149,
+      "height": 104,
+      "pivot": [
+        74,
+        98
+      ],
+      "collisionRects": [
+        {
+          "x": 20,
+          "y": 62,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 84,
+          "y": 62,
+          "width": 56,
+          "height": 12
+        },
+        {
+          "x": 14,
+          "y": 74,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 78,
+          "y": 74,
+          "width": 56,
+          "height": 12
+        },
+        {
+          "x": 8,
+          "y": 86,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 72,
+          "y": 86,
+          "width": 56,
+          "height": 12
+        }
+      ]
+    }
+  ],
+  "changedContactPixels": 647,
+  "contactPixelsOutsideNeighbourhood": 0,
+  "authoredContactPixels": [
+    629,
+    361
+  ],
+  "sourceSceneUnchanged": true,
+  "nativeMap": [
+    20,
+    14
+  ],
+  "sceneProps": 32,
+  "collisionFootprints": 24,
+  "seams": 0,
+  "nativeSha256": "a243ba2096d34268d6bc46c272782dd7b5e1e86f865fdc0d11b34f84a24a1562",
+  "portableExact": true
+}
