@@ -1,5 +1,6 @@
 import { bitmap, blit, check, decode, region } from './raster.js'
 import { layout, validateTiles } from './terrain.js'
+import { normalizeOrganicBoundary } from './organic-boundary.js'
 
 const tileSize = 32
 const side = tileSize - 1
@@ -52,7 +53,8 @@ function mismatch(a, sideIndex, b) {
   return -1
 }
 
-export function readAuthoredAtlas(data, assignments = [], backgroundTileId = 48, variants = [], distribution) {
+export function readAuthoredAtlas(data, assignments = [], backgroundTileId = 48, variants = [], distribution, boundaryInput) {
+  const boundary=boundaryInput&&normalizeOrganicBoundary(boundaryInput)
   check(distribution === undefined || distribution === 'neighbor', 'Unknown authored distribution')
   sourceIndex(backgroundTileId)
   check(Array.isArray(assignments) && assignments.length <= blob.masks.length, 'Too many authored assignments')
@@ -136,5 +138,5 @@ export function readAuthoredAtlas(data, assignments = [], backgroundTileId = 48,
     repeatExamples: repeat,
     palette: [...palette].sort((a, b) => a - b).map((rgb) => '#' + rgb.toString(16).padStart(6, '0')),
   }
-  return { image, background, source, sourceBytes, assignments: resolved, backgroundTileId, variants: variantList, alternativeTiles, validation, ...(distribution ? {distribution} : {}) }
+  return { image, background, source, sourceBytes, assignments: resolved, backgroundTileId, variants: variantList, alternativeTiles, validation, ...(distribution ? {distribution} : {}), ...(boundary ? {boundary} : {}) }
 }

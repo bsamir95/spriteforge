@@ -8,6 +8,7 @@ import { godotEditableFilenames, tilesetGodotProjectFiles } from './tileset-godo
 import { tilesetTiledFiles } from './tileset-tiled.js'
 import { decodeAuthoredPng, readAuthoredAtlas } from './authored-tileset.js'
 import { baseTileAtlas, repairBaseTile } from './base-tile-atlas.js'
+import { organicBoundarySchema } from './organic-boundary.js'
 
 export const pilotGrid = Object.freeze([
   '11111111000000000000',
@@ -102,9 +103,10 @@ const authoredSchema = z.strictObject({
   backgroundTileId: int(0,55).optional(),
   variants: z.array(z.strictObject({ mask: z.union([int(0,255),z.null()]), tileId: int(0,55) })).max(7).optional(),
   distribution: z.literal('neighbor').optional(),
+  boundary: organicBoundarySchema.optional(),
 })
 const basePng = z.string().min(4).max(87_384)
-const baseOptions = { repairEdges: z.boolean().optional(), variants: z.boolean().optional() }
+const baseOptions = { repairEdges: z.boolean().optional(), variants: z.boolean().optional(), boundary:organicBoundarySchema.optional() }
 const baseTilesSchema = z.union([
   z.strictObject({ foregroundPng: basePng, backgroundPng: basePng, foregroundVariantPngs:z.array(basePng).max(3).optional(), backgroundVariantPngs:z.array(basePng).max(3).optional(), ...baseOptions }),
   z.strictObject({ foregroundAssetId: id, backgroundAssetId: id, foregroundVariantAssetIds:z.array(id).max(3).optional(), backgroundVariantAssetIds:z.array(id).max(3).optional(), ...baseOptions }),
@@ -123,7 +125,7 @@ function source(ctx, o) {
   check([explicit, !!o.assetId, !!o.recipe, !!o.authored, !!o.baseTiles].filter(Boolean).length <= 1,
     'Choose a pair of base tiles, PNG atlas, stored map, standalone recipe, or generator settings')
   if (o.authored || o.baseTiles) {
-    let { png: data, assignments, backgroundTileId, variants, distribution } = o.authored ?? {}
+    let { png: data, assignments, backgroundTileId, variants, distribution, boundary } = o.authored ?? {}
     let baseTileRepair
     if (o.baseTiles) {
       const input = o.baseTiles
@@ -157,8 +159,9 @@ function source(ctx, o) {
       data = png(generated.atlas)
       variants = generated.alternatives
       distribution=generated.distribution
+      boundary=generated.boundary
     }
-    const authored = readAuthoredAtlas(data, assignments, backgroundTileId, variants, distribution)
+    const authored = readAuthoredAtlas(data, assignments, backgroundTileId, variants, distribution, boundary)
     if (o.baseTiles) check(authored.validation.status === 'Passed', 'Generated Blob47 seams failed validation')
     return { image: authored.image, authored, baseTileRepair, grid: o.grid ?? stonePilotGrid,
       recipe: recipeSchema.parse({ version: 1, rendererRevision: 4, tileSize, foreground: 'stone', background: 'grass',
@@ -182,7 +185,7 @@ function source(ctx, o) {
       const layer = asset.layers.find(l => l.id === info.authoredSourceLayer)
       check(layer && info.authored, 'Stored source atlas is missing')
       const authored = readAuthoredAtlas(png(ctx.store.pixels(asset, layer.pixels)),
-        info.authored.assignments, info.authored.backgroundTileId, info.authored.variants, info.authored.distribution)
+        info.authored.assignments, info.authored.backgroundTileId, info.authored.variants, info.authored.distribution, info.authored.boundary)
       return { image: authored.image, authored, grid, recipe, storedMap: map, originalInfo: info, storedAtlas }
     }
     return { image: storedAtlas, grid, recipe, storedMap: map, originalInfo: info }
@@ -360,6 +363,7 @@ function inspect(input) {
     backgroundTileId: authored.backgroundTileId,
     ...(authored.variants.length ? { variants: authored.variants } : {}),
     ...(authored.distribution ? { distribution: authored.distribution } : {}),
+    ...(authored.boundary ? { boundary: authored.boundary } : {}),
     sha256: { png: digest(sourceBytes), rgba: rgba(authored.source) } } : null
   if (authoredMeta) info.authored = authoredMeta
   const tileset = { schemaVersion: 1, tileSize, system: recipe.system, columns, rows, ...(recipe.rendererRevision >= 3 ? { backgroundTileId } : { waterTileId: backgroundTileId }),
@@ -429,7 +433,7 @@ export function prepareLinkedRecolor(ctx, atlasId, { from, to, sourceTile }) {
     }
   }
   check(changedPixels > 0, 'No matching color in the selected tile artwork')
-  const authored = readAuthoredAtlas(png(artwork), first.authored.assignments, first.authored.backgroundTileId, first.authored.variants, first.authored.distribution)
+  const authored = readAuthoredAtlas(png(artwork), first.authored.assignments, first.authored.backgroundTileId, first.authored.variants, first.authored.distribution, first.authored.boundary)
   const updates = inputs.map(input => {
     const { storedMap } = input
     const before = inspect(input)
@@ -465,7 +469,7 @@ function save(ctx, pilot, name) {
   return { assetId: map.id, atlasId: a.id, ...publicResult(pilot) }
 }
 
-register('tileset.preview', 'Preview 32px terrain without changing the project. Use grass-flagstone or grass-soil for five grass and five path variations. For a new Blob47 atlas from two seamless opaque 32px tiles, pass baseTiles with foregroundAssetId/backgroundAssetId or foregroundPng/backgroundPng. Opt into repairEdges or variants to preview safe edge repair or additional visuals. Add up to three native matching-border alternatives per material via foregroundVariantPngs/backgroundVariantPngs or foregroundVariantAssetIds/backgroundVariantAssetIds. Manual alternatives use bounded neighborhood distribution and take priority in the seven variation slots.',
+register('tileset.preview', 'Preview 32px terrain without changing the project. Use grass-flagstone or grass-soil for five grass and five path variations. For a new Blob47 atlas from two seamless opaque 32px tiles, pass baseTiles with foregroundAssetId/backgroundAssetId or foregroundPng/backgroundPng. Opt into repairEdges or variants to preview safe edge repair or additional visuals. Add up to three native matching-border alternatives per material via foregroundVariantPngs/backgroundVariantPngs or foregroundVariantAssetIds/backgroundVariantAssetIds. Manual alternatives use bounded neighborhood distribution and take priority in the seven variation slots. Optional boundary:{mode:organic,strength:1–3,seed,foregroundGuideColors,backgroundGuideColors,contact} shapes interior contours while preserving canonical joins and component topology.',
   fields, example, (ctx,o) => {
     const p = inspect(source(ctx,o))
     assertMatchingMap(ctx,p,o)
@@ -520,7 +524,7 @@ register('tileset.import', 'Import a SpriteForge terrain package after verifying
       'Terrain package does not include its authored atlas and role assignments')
     const input = { recipe, grid, image: region(full,0,0,full.w,h) }
     if (isAuthored) {
-      input.authored = readAuthoredAtlas(files['source-atlas.png'], tilesetMeta.authored.assignments, tilesetMeta.authored.backgroundTileId, tilesetMeta.authored.variants, tilesetMeta.authored.distribution)
+      input.authored = readAuthoredAtlas(files['source-atlas.png'], tilesetMeta.authored.assignments, tilesetMeta.authored.backgroundTileId, tilesetMeta.authored.variants, tilesetMeta.authored.distribution, tilesetMeta.authored.boundary)
       input.image = input.authored.image
     }
     const p = inspect(input)

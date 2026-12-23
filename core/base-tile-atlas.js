@@ -1,5 +1,6 @@
 import { bitmap, blit, check } from './raster.js'
 import { layout, roundedDistance } from './terrain.js'
+import { normalizeOrganicBoundary, organicBoundaryMask, validateOrganicPalette } from './organic-boundary.js'
 
 const size = 32
 const last = size - 1
@@ -41,14 +42,16 @@ function validate(tile, label, palette) {
   }
 }
 
-function composite(mask, foreground, background, variant = 0) {
+function composite(mask, foreground, background, variant = 0, boundary) {
   const result = bitmap(size,size)
+  const organic=boundary&&organicBoundaryMask(mask,foreground,background,boundary,variant)
+  const contact=boundary?.contact?parseInt(boundary.contact.color.slice(1),16):null
   for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
     const edge = [y, last - x, last - y, x]
     const taper = Math.min(1, Math.min(...edge) / 5)
     let distance = roundedDistance(mask, edge, size, 'blob47')
-    if (variant && mask !== 255) distance += taper * (1.8 * Math.sin(x * .53 + y * .47 + mask * .3))
-    const tile = distance >= 0 ? foreground : background
+    if (!organic && variant && mask !== 255) distance += taper * (1.8 * Math.sin(x * .53 + y * .47 + mask * .3))
+    const tile = (organic ? organic.bits[y*size+x] : distance >= 0) ? foreground : background
     const dst = offset(x,y)
     let src = dst
     if (variant && mask === 255 && taper === 1) {
@@ -58,12 +61,13 @@ function composite(mask, foreground, background, variant = 0) {
       const dx = x - cx, dy = y - cy
       if (dx * dx + dy * dy < 47 && (x * 13 + y * 17) % 7 < 3) src = offset(x + (variant === 1 ? 1 : -1), y)
     }
-    tile.data.copy(result.data,dst,src,src+4)
+    if(organic?.accents[y*size+x])result.data.writeUInt32BE(contact*256+255,dst)
+    else tile.data.copy(result.data,dst,src,src+4)
   }
   return result
 }
 
-export function baseTileAtlas(foreground, background, { variants = false, foregroundVariants = [], backgroundVariants = [] } = {}) {
+export function baseTileAtlas(foreground, background, { variants = false, foregroundVariants = [], backgroundVariants = [], boundary:boundaryInput } = {}) {
   const palette = new Set()
   validate(foreground, 'Foreground tile', palette)
   validate(background, 'Background tile', palette)
@@ -82,6 +86,8 @@ export function baseTileAtlas(foreground, background, { variants = false, foregr
       seen.push(choice)
     }
   }
+  const boundary=boundaryInput&&normalizeOrganicBoundary(boundaryInput)
+  if(boundary)validateOrganicPalette(boundary,[foreground,...foregroundVariants],[background,...backgroundVariants])
   const atlas = bitmap(blob.columns * size, 7 * size)
   const add = (id, tile) => blit(atlas, tile, id % blob.columns * size, Math.floor(id / blob.columns) * size)
   const alternatives = []
@@ -93,7 +99,7 @@ export function baseTileAtlas(foreground, background, { variants = false, foregr
     }
   }
   for (const [id, mask] of blob.masks.entries()) {
-    const tile = composite(mask, foreground, background)
+    const tile = composite(mask, foreground, background, 0, boundary)
     add(id,tile)
     if (variants && ((!manual && mask === 255) || straightMasks.includes(mask))) {
       const seen = [tile]
@@ -106,11 +112,11 @@ export function baseTileAtlas(foreground, background, { variants = false, foregr
           const start=straightMasks.indexOf(mask)
           for(let shift=0;shift<front.length*back.length;shift++){
             const index=(start+shift)%(front.length*back.length)
-            const candidate=composite(mask,front[index%front.length],back[Math.floor(index/front.length)])
+            const candidate=composite(mask,front[index%front.length],back[Math.floor(index/front.length)],boundary?variant:0,boundary)
             if(!seen.some(other=>candidate.data.equals(other.data))){alt=candidate;break}
           }
           if(!alt)continue
-        }else alt = composite(mask,foreground,background,variant)
+        }else alt = composite(mask,foreground,background,variant,boundary)
         if (seen.some(other => alt.data.equals(other.data))) continue
         seen.push(alt)
         const tileId = 49 + alternatives.length
@@ -120,5 +126,5 @@ export function baseTileAtlas(foreground, background, { variants = false, foregr
     }
   }
   add(48,background)
-  return { atlas, alternatives, ...(manual ? { distribution:'neighbor' } : {}) }
+  return { atlas, alternatives, ...(manual ? { distribution:'neighbor' } : {}), ...(boundary ? { boundary } : {}) }
 }

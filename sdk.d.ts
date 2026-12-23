@@ -166,10 +166,18 @@ export interface TilesetRecipe {
     materials: { grass?: [string, string, string, string]; water?: [string, string, string, string]; stone?: [string, string, string, string]; soil?: [string, string, string, string] }
   }
 }
+export interface OrganicBoundary {
+  mode:'organic'
+  strength:1 | 2 | 3
+  seed?:number
+  foregroundGuideColors?:string[]
+  backgroundGuideColors?:string[]
+  contact?:{ side:'foreground' | 'background'; color:string }
+}
 export type TilesetRequest = { grid?: string[]; expectedVersion?: number } & (
   | { assetId: string }
-  | { authored: { png: string; assignments?: { mask: number; tileId: number }[]; backgroundTileId?: number; variants?: { mask: number | null; tileId: number }[]; distribution?: 'neighbor' } }
-  | { baseTiles: ({ foregroundPng: string; backgroundPng: string; foregroundVariantPngs?: string[]; backgroundVariantPngs?: string[] } | { foregroundAssetId: string; backgroundAssetId: string; foregroundVariantAssetIds?: string[]; backgroundVariantAssetIds?: string[] }) & { repairEdges?: boolean; variants?: boolean } }
+  | { authored: { png: string; assignments?: { mask: number; tileId: number }[]; backgroundTileId?: number; variants?: { mask: number | null; tileId: number }[]; distribution?: 'neighbor'; boundary?: OrganicBoundary } }
+  | { baseTiles: ({ foregroundPng: string; backgroundPng: string; foregroundVariantPngs?: string[]; backgroundVariantPngs?: string[] } | { foregroundAssetId: string; backgroundAssetId: string; foregroundVariantAssetIds?: string[]; backgroundVariantAssetIds?: string[] }) & { repairEdges?: boolean; variants?: boolean; boundary?: OrganicBoundary } }
   | { recipe: TilesetRecipe }
   | { system?: TerrainLayout; edgeStyle?: 'rounded' | 'classic'; seed?: number; preset?: 'shore' | 'project'; surface?: 'natural' | 'original'; materialPair?: 'grass-water' | 'grass-stone' | 'grass-flagstone' | 'grass-soil' }
 )
@@ -195,6 +203,7 @@ export interface TilesetResult {
       backgroundTileId: number
       variants?: { mask: number | null; tileId: number }[]
       distribution?: 'neighbor'
+      boundary?: OrganicBoundary
       sha256: { png: string; rgba: string }
     }
     recipe: TilesetRecipe
