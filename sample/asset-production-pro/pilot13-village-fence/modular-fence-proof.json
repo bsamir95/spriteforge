@@ -1,0 +1,410 @@
+{
+  "sourceKit": [
+    "fence-post",
+    "fence-rail-east",
+    "fence-rail-north",
+    "fence-gate",
+    "market-sign"
+  ],
+  "output": [
+    {
+      "slug": "modular-gate-closed",
+      "assetId": "eee1b15e-dfa",
+      "recipe": {
+        "name": "Modular three-span closed gate",
+        "width": 116,
+        "height": 42,
+        "category": "Village fence compositions",
+        "pivot": [
+          58,
+          35
+        ],
+        "collision": {
+          "x": 10,
+          "y": 33,
+          "width": 96,
+          "height": 4
+        },
+        "parts": [
+          {
+            "sourceAssetId": "0248985e-1ce",
+            "layerIds": [
+              "78201dc5-fcc",
+              "a76e27c1-c3e",
+              "1b63ab59-95e"
+            ],
+            "x": 10,
+            "y": 35,
+            "sourceAnchor": [
+              0,
+              22
+            ],
+            "name": "Left rail"
+          },
+          {
+            "sourceAssetId": "9055bb24-55d",
+            "layerIds": [
+              "d488fd7a-912",
+              "6bf517f1-26e",
+              "df538489-472"
+            ],
+            "x": 42,
+            "y": 35,
+            "sourceAnchor": [
+              0,
+              22
+            ],
+            "name": "Gate"
+          },
+          {
+            "sourceAssetId": "0248985e-1ce",
+            "layerIds": [
+              "78201dc5-fcc",
+              "a76e27c1-c3e",
+              "1b63ab59-95e"
+            ],
+            "x": 74,
+            "y": 35,
+            "sourceAnchor": [
+              0,
+              22
+            ],
+            "name": "Right rail"
+          },
+          {
+            "sourceAssetId": "74db74f8-c3d",
+            "layerIds": [
+              "787bb65c-d2a",
+              "6f6eb90c-d12",
+              "57e6af86-59d"
+            ],
+            "x": 10,
+            "y": 35,
+            "sourceAnchor": [
+              6,
+              22
+            ],
+            "name": "Post 1"
+          },
+          {
+            "sourceAssetId": "74db74f8-c3d",
+            "layerIds": [
+              "787bb65c-d2a",
+              "6f6eb90c-d12",
+              "57e6af86-59d"
+            ],
+            "x": 42,
+            "y": 35,
+            "sourceAnchor": [
+              6,
+              22
+            ],
+            "name": "Post 2"
+          },
+          {
+            "sourceAssetId": "74db74f8-c3d",
+            "layerIds": [
+              "787bb65c-d2a",
+              "6f6eb90c-d12",
+              "57e6af86-59d"
+            ],
+            "x": 74,
+            "y": 35,
+            "sourceAnchor": [
+              6,
+              22
+            ],
+            "name": "Post 3"
+          },
+          {
+            "sourceAssetId": "74db74f8-c3d",
+            "layerIds": [
+              "787bb65c-d2a",
+              "6f6eb90c-d12",
+              "57e6af86-59d"
+            ],
+            "x": 106,
+            "y": 35,
+            "sourceAnchor": [
+              6,
+              22
+            ],
+            "name": "Post 4"
+          }
+        ]
+      },
+      "metrics": {
+        "partCount": 7,
+        "layerCount": 21,
+        "visiblePixels": 1632,
+        "bounds": {
+          "x": 5,
+          "y": 14,
+          "w": 106,
+          "h": 24
+        },
+        "pixelSha256": "e59f341a2215c7412dbcc08b3588b2a690bc018e7aa38ba338e953ef10130ee6",
+        "metadataReviewRequired": false
+      },
+      "layerCount": 21
+    },
+    {
+      "slug": "modular-gate-open-gap",
+      "assetId": "aa99f844-998",
+      "recipe": {
+        "name": "Modular three-span gate opening",
+        "width": 116,
+        "height": 42,
+        "category": "Village fence compositions",
+        "pivot": [
+          58,
+          35
+        ],
+        "parts": [
+          {
+            "sourceAssetId": "0248985e-1ce",
+            "layerIds": [
+              "78201dc5-fcc",
+              "a76e27c1-c3e",
+              "1b63ab59-95e"
+            ],
+            "x": 10,
+            "y": 35,
+            "sourceAnchor": [
+              0,
+              22
+            ],
+            "name": "Left rail"
+          },
+          {
+            "sourceAssetId": "0248985e-1ce",
+            "layerIds": [
+              "78201dc5-fcc",
+              "a76e27c1-c3e",
+              "1b63ab59-95e"
+            ],
+            "x": 74,
+            "y": 35,
+            "sourceAnchor": [
+              0,
+              22
+            ],
+            "name": "Right rail"
+          },
+          {
+            "sourceAssetId": "74db74f8-c3d",
+            "layerIds": [
+              "787bb65c-d2a",
+              "6f6eb90c-d12",
+              "57e6af86-59d"
+            ],
+            "x": 10,
+            "y": 35,
+            "sourceAnchor": [
+              6,
+              22
+            ],
+            "name": "Post 1"
+          },
+          {
+            "sourceAssetId": "74db74f8-c3d",
+            "layerIds": [
+              "787bb65c-d2a",
+              "6f6eb90c-d12",
+              "57e6af86-59d"
+            ],
+            "x": 42,
+            "y": 35,
+            "sourceAnchor": [
+              6,
+              22
+            ],
+            "name": "Post 2"
+          },
+          {
+            "sourceAssetId": "74db74f8-c3d",
+            "layerIds": [
+              "787bb65c-d2a",
+              "6f6eb90c-d12",
+              "57e6af86-59d"
+            ],
+            "x": 74,
+            "y": 35,
+            "sourceAnchor": [
+              6,
+              22
+            ],
+            "name": "Post 3"
+          },
+          {
+            "sourceAssetId": "74db74f8-c3d",
+            "layerIds": [
+              "787bb65c-d2a",
+              "6f6eb90c-d12",
+              "57e6af86-59d"
+            ],
+            "x": 106,
+            "y": 35,
+            "sourceAnchor": [
+              6,
+              22
+            ],
+            "name": "Post 4"
+          }
+        ]
+      },
+      "metrics": {
+        "partCount": 6,
+        "layerCount": 18,
+        "visiblePixels": 1288,
+        "bounds": {
+          "x": 5,
+          "y": 14,
+          "w": 106,
+          "h": 24
+        },
+        "pixelSha256": "1b479e94f62c16610de6600eab7e77fadc13092b01e333464cf56f448d8f4e94",
+        "metadataReviewRequired": true
+      },
+      "layerCount": 18
+    },
+    {
+      "slug": "modular-fence-corner",
+      "assetId": "d7447fca-073",
+      "recipe": {
+        "name": "Modular corner fence",
+        "width": 84,
+        "height": 68,
+        "category": "Village fence compositions",
+        "pivot": [
+          74,
+          60
+        ],
+        "parts": [
+          {
+            "sourceAssetId": "0248985e-1ce",
+            "layerIds": [
+              "78201dc5-fcc",
+              "a76e27c1-c3e",
+              "1b63ab59-95e"
+            ],
+            "x": 10,
+            "y": 28,
+            "sourceAnchor": [
+              0,
+              22
+            ],
+            "name": "West span"
+          },
+          {
+            "sourceAssetId": "0248985e-1ce",
+            "layerIds": [
+              "78201dc5-fcc",
+              "a76e27c1-c3e",
+              "1b63ab59-95e"
+            ],
+            "x": 42,
+            "y": 28,
+            "sourceAnchor": [
+              0,
+              22
+            ],
+            "name": "East span"
+          },
+          {
+            "sourceAssetId": "74db74f8-c3d",
+            "layerIds": [
+              "787bb65c-d2a",
+              "6f6eb90c-d12",
+              "57e6af86-59d"
+            ],
+            "x": 10,
+            "y": 28,
+            "sourceAnchor": [
+              6,
+              22
+            ],
+            "name": "West post"
+          },
+          {
+            "sourceAssetId": "74db74f8-c3d",
+            "layerIds": [
+              "787bb65c-d2a",
+              "6f6eb90c-d12",
+              "57e6af86-59d"
+            ],
+            "x": 42,
+            "y": 28,
+            "sourceAnchor": [
+              6,
+              22
+            ],
+            "name": "Mid post"
+          },
+          {
+            "sourceAssetId": "74db74f8-c3d",
+            "layerIds": [
+              "787bb65c-d2a",
+              "6f6eb90c-d12",
+              "57e6af86-59d"
+            ],
+            "x": 74,
+            "y": 28,
+            "sourceAnchor": [
+              6,
+              22
+            ],
+            "name": "Corner post"
+          },
+          {
+            "sourceAssetId": "cae06fe9-d69",
+            "layerIds": [
+              "18549633-f20",
+              "55014422-fef",
+              "e4f94a17-3db"
+            ],
+            "x": 74,
+            "y": 60,
+            "sourceAnchor": [
+              6,
+              54
+            ],
+            "name": "Side span"
+          },
+          {
+            "sourceAssetId": "74db74f8-c3d",
+            "layerIds": [
+              "787bb65c-d2a",
+              "6f6eb90c-d12",
+              "57e6af86-59d"
+            ],
+            "x": 74,
+            "y": 60,
+            "sourceAnchor": [
+              6,
+              22
+            ],
+            "name": "Front post"
+          }
+        ]
+      },
+      "metrics": {
+        "partCount": 7,
+        "layerCount": 21,
+        "visiblePixels": 1337,
+        "bounds": {
+          "x": 5,
+          "y": 7,
+          "w": 74,
+          "h": 56
+        },
+        "pixelSha256": "cc8661eb4836be64739356819bc5a28f0a6cacd816398fd3a2189a74b8fe9a9e",
+        "metadataReviewRequired": true
+      },
+      "layerCount": 21
+    }
+  ],
+  "sourcePixelsUnchanged": true,
+  "portableReplay": true,
+  "openedGapDoesNotInventCollision": true
+}

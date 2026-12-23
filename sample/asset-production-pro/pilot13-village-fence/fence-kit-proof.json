@@ -1,0 +1,2737 @@
+{
+  "source": "sample/asset-production-pro/pilot10-quiet-materials/quiet-materials.spriteforge",
+  "palette": [
+    "#506F4F",
+    "#49372F",
+    "#624933",
+    "#795A43",
+    "#9A7150",
+    "#B88C63",
+    "#D0AC80",
+    "#856148",
+    "#5D5B55",
+    "#9A9A86",
+    "#AD875E",
+    "#D9BD91",
+    "#6C513B",
+    "#68845A",
+    "#647F57",
+    "#6E895D",
+    "#7C9765",
+    "#A68A6B",
+    "#94775C",
+    "#9D8163",
+    "#AF9272",
+    "#B69A78",
+    "#7D7C6B",
+    "#9A9180",
+    "#B1A18B"
+  ],
+  "items": [
+    {
+      "slug": "fence-post",
+      "name": "Village post · peg cap",
+      "width": 12,
+      "height": 26,
+      "anchor": [
+        6,
+        22
+      ],
+      "pivot": [
+        0.5,
+        0.8461538461538461
+      ],
+      "collision": {
+        "x": 4,
+        "y": 20,
+        "width": 4,
+        "height": 4
+      },
+      "assetId": "74db74f8-c3d",
+      "operations": [
+        {
+          "name": "Contact shade",
+          "layerId": "787bb65c-d2a",
+          "strokes": [
+            {
+              "kind": "polygon",
+              "filled": true,
+              "color": "#506F4F",
+              "points": [
+                [
+                  3,
+                  21
+                ],
+                [
+                  7,
+                  20
+                ],
+                [
+                  10,
+                  22
+                ],
+                [
+                  9,
+                  24
+                ],
+                [
+                  4,
+                  24
+                ],
+                [
+                  1,
+                  23
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Timber post",
+          "layerId": "6f6eb90c-d12",
+          "strokes": [
+            {
+              "kind": "polygon",
+              "filled": true,
+              "color": "#49372F",
+              "points": [
+                [
+                  3,
+                  4
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  8,
+                  3
+                ],
+                [
+                  9,
+                  5
+                ],
+                [
+                  9,
+                  20
+                ],
+                [
+                  7,
+                  23
+                ],
+                [
+                  4,
+                  22
+                ],
+                [
+                  3,
+                  20
+                ]
+              ]
+            },
+            {
+              "kind": "polygon",
+              "filled": true,
+              "color": "#9A7150",
+              "points": [
+                [
+                  4,
+                  6
+                ],
+                [
+                  7,
+                  5
+                ],
+                [
+                  7,
+                  21
+                ],
+                [
+                  5,
+                  22
+                ],
+                [
+                  4,
+                  20
+                ]
+              ]
+            },
+            {
+              "kind": "polygon",
+              "filled": true,
+              "color": "#795A43",
+              "points": [
+                [
+                  7,
+                  5
+                ],
+                [
+                  8,
+                  5
+                ],
+                [
+                  8,
+                  20
+                ],
+                [
+                  7,
+                  22
+                ],
+                [
+                  6,
+                  21
+                ],
+                [
+                  7,
+                  15
+                ]
+              ]
+            },
+            {
+              "kind": "pencil",
+              "color": "#B88C63",
+              "points": [
+                [
+                  4,
+                  7
+                ],
+                [
+                  4,
+                  18
+                ]
+              ]
+            },
+            {
+              "kind": "pencil",
+              "color": "#856148",
+              "points": [
+                [
+                  6,
+                  7
+                ],
+                [
+                  6,
+                  12
+                ]
+              ]
+            },
+            {
+              "kind": "pencil",
+              "color": "#B88C63",
+              "points": [
+                [
+                  5,
+                  17
+                ],
+                [
+                  5,
+                  20
+                ]
+              ]
+            },
+            {
+              "kind": "polygon",
+              "filled": true,
+              "color": "#49372F",
+              "points": [
+                [
+                  2,
+                  4
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  8,
+                  1
+                ],
+                [
+                  10,
+                  4
+                ],
+                [
+                  9,
+                  6
+                ],
+                [
+                  3,
+                  6
+                ]
+              ]
+            },
+            {
+              "kind": "polygon",
+              "filled": true,
+              "color": "#B88C63",
+              "points": [
+                [
+                  3,
+                  4
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  8,
+                  2
+                ],
+                [
+                  9,
+                  4
+                ],
+                [
+                  7,
+                  5
+                ],
+                [
+                  4,
+                  5
+                ]
+              ]
+            },
+            {
+              "kind": "pencil",
+              "color": "#D0AC80",
+              "points": [
+                [
+                  4,
+                  3
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  8,
+                  3
+                ]
+              ]
+            },
+            {
+              "kind": "pencil",
+              "color": "#795A43",
+              "points": [
+                [
+                  5,
+                  5
+                ],
+                [
+                  8,
+                  5
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Peg heads",
+          "layerId": "57e6af86-59d",
+          "strokes": [
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#624933",
+              "points": [
+                [
+                  5,
+                  8
+                ],
+                [
+                  6,
+                  8
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#624933",
+              "points": [
+                [
+                  5,
+                  15
+                ],
+                [
+                  6,
+                  15
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#B88C63",
+              "points": [
+                [
+                  5,
+                  14
+                ],
+                [
+                  5,
+                  14
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "hash": "d86b47a3c7c9ea07908af26c448d4ba7a21c03eb72a63231d8feb7e97eded535",
+      "opaquePixels": 173,
+      "bounds": [
+        1,
+        1,
+        10,
+        24
+      ],
+      "archiveRestoresExactly": true
+    },
+    {
+      "slug": "fence-rail-east",
+      "name": "Village rail · east 32 px",
+      "width": 32,
+      "height": 26,
+      "anchor": [
+        0,
+        22
+      ],
+      "pivot": [
+        0,
+        0.8461538461538461
+      ],
+      "collision": {
+        "x": 0,
+        "y": 20,
+        "width": 32,
+        "height": 4
+      },
+      "assetId": "0248985e-1ce",
+      "operations": [
+        {
+          "name": "Contact shade",
+          "layerId": "78201dc5-fcc",
+          "strokes": [
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#506F4F",
+              "points": [
+                [
+                  0,
+                  23
+                ],
+                [
+                  31,
+                  24
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Upper and lower rails",
+          "layerId": "a76e27c1-c3e",
+          "strokes": [
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#49372F",
+              "points": [
+                [
+                  0,
+                  8
+                ],
+                [
+                  31,
+                  12
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#9A7150",
+              "points": [
+                [
+                  0,
+                  9
+                ],
+                [
+                  31,
+                  11
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#B88C63",
+              "points": [
+                [
+                  0,
+                  9
+                ],
+                [
+                  31,
+                  9
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#795A43",
+              "points": [
+                [
+                  0,
+                  11
+                ],
+                [
+                  31,
+                  11
+                ]
+              ]
+            },
+            {
+              "kind": "pencil",
+              "color": "#D0AC80",
+              "points": [
+                [
+                  4,
+                  9
+                ],
+                [
+                  10,
+                  9
+                ]
+              ]
+            },
+            {
+              "kind": "pencil",
+              "color": "#D0AC80",
+              "points": [
+                [
+                  21,
+                  9
+                ],
+                [
+                  26,
+                  9
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#49372F",
+              "points": [
+                [
+                  0,
+                  15
+                ],
+                [
+                  31,
+                  19
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#9A7150",
+              "points": [
+                [
+                  0,
+                  16
+                ],
+                [
+                  31,
+                  18
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#B88C63",
+              "points": [
+                [
+                  0,
+                  16
+                ],
+                [
+                  31,
+                  16
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#795A43",
+              "points": [
+                [
+                  0,
+                  18
+                ],
+                [
+                  31,
+                  18
+                ]
+              ]
+            },
+            {
+              "kind": "pencil",
+              "color": "#D0AC80",
+              "points": [
+                [
+                  4,
+                  16
+                ],
+                [
+                  10,
+                  16
+                ]
+              ]
+            },
+            {
+              "kind": "pencil",
+              "color": "#D0AC80",
+              "points": [
+                [
+                  21,
+                  16
+                ],
+                [
+                  26,
+                  16
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Woodgrain",
+          "layerId": "1b63ab59-95e",
+          "strokes": [
+            {
+              "kind": "pencil",
+              "color": "#856148",
+              "points": [
+                [
+                  10,
+                  10
+                ],
+                [
+                  15,
+                  10
+                ]
+              ]
+            },
+            {
+              "kind": "pencil",
+              "color": "#856148",
+              "points": [
+                [
+                  20,
+                  10
+                ],
+                [
+                  23,
+                  10
+                ]
+              ]
+            },
+            {
+              "kind": "pencil",
+              "color": "#856148",
+              "points": [
+                [
+                  11,
+                  17
+                ],
+                [
+                  13,
+                  17
+                ]
+              ]
+            },
+            {
+              "kind": "pencil",
+              "color": "#856148",
+              "points": [
+                [
+                  25,
+                  17
+                ],
+                [
+                  28,
+                  17
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "hash": "a98b2447124a837bb134ebd6d97a2b6a56faab2df85856a26fbef3a51ad358d0",
+      "opaquePixels": 384,
+      "bounds": [
+        0,
+        8,
+        31,
+        24
+      ],
+      "archiveRestoresExactly": true
+    },
+    {
+      "slug": "fence-rail-north",
+      "name": "Village rail · north 32 px",
+      "width": 14,
+      "height": 58,
+      "anchor": [
+        6,
+        54
+      ],
+      "pivot": [
+        0.42857142857142855,
+        0.9310344827586207
+      ],
+      "collision": {
+        "x": 4,
+        "y": 20,
+        "width": 4,
+        "height": 36
+      },
+      "assetId": "cae06fe9-d69",
+      "operations": [
+        {
+          "name": "Contact shade",
+          "layerId": "18549633-f20",
+          "strokes": [
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#506F4F",
+              "points": [
+                [
+                  7,
+                  22
+                ],
+                [
+                  9,
+                  54
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Receding rails",
+          "layerId": "55014422-fef",
+          "strokes": [
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#49372F",
+              "points": [
+                [
+                  4,
+                  8
+                ],
+                [
+                  8,
+                  47
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#795A43",
+              "points": [
+                [
+                  5,
+                  9
+                ],
+                [
+                  7,
+                  46
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#B88C63",
+              "points": [
+                [
+                  5,
+                  9
+                ],
+                [
+                  5,
+                  46
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#624933",
+              "points": [
+                [
+                  7,
+                  9
+                ],
+                [
+                  7,
+                  46
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#9A7150",
+              "points": [
+                [
+                  6,
+                  12
+                ],
+                [
+                  6,
+                  44
+                ]
+              ]
+            },
+            {
+              "kind": "pencil",
+              "color": "#D0AC80",
+              "points": [
+                [
+                  5,
+                  12
+                ],
+                [
+                  5,
+                  18
+                ]
+              ]
+            },
+            {
+              "kind": "pencil",
+              "color": "#D0AC80",
+              "points": [
+                [
+                  5,
+                  30
+                ],
+                [
+                  5,
+                  36
+                ]
+              ]
+            },
+            {
+              "kind": "pencil",
+              "color": "#856148",
+              "points": [
+                [
+                  6,
+                  21
+                ],
+                [
+                  6,
+                  24
+                ]
+              ]
+            },
+            {
+              "kind": "pencil",
+              "color": "#856148",
+              "points": [
+                [
+                  6,
+                  37
+                ],
+                [
+                  6,
+                  40
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Rail end cap",
+          "layerId": "e4f94a17-3db",
+          "strokes": [
+            {
+              "kind": "polygon",
+              "filled": true,
+              "color": "#795A43",
+              "points": [
+                [
+                  4,
+                  40
+                ],
+                [
+                  7,
+                  40
+                ],
+                [
+                  8,
+                  43
+                ],
+                [
+                  7,
+                  47
+                ],
+                [
+                  5,
+                  47
+                ],
+                [
+                  4,
+                  44
+                ]
+              ]
+            },
+            {
+              "kind": "pencil",
+              "color": "#B88C63",
+              "points": [
+                [
+                  5,
+                  41
+                ],
+                [
+                  5,
+                  45
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#624933",
+              "points": [
+                [
+                  6,
+                  46
+                ],
+                [
+                  7,
+                  46
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "hash": "a673a8a82f7a8f93a90727b84581ee7ddf96b192d8d49a9fc4997a5161f47adb",
+      "opaquePixels": 247,
+      "bounds": [
+        4,
+        8,
+        9,
+        54
+      ],
+      "archiveRestoresExactly": true
+    },
+    {
+      "slug": "fence-gate",
+      "name": "Village gate · closed",
+      "width": 32,
+      "height": 26,
+      "anchor": [
+        0,
+        22
+      ],
+      "pivot": [
+        0,
+        0.8461538461538461
+      ],
+      "collision": {
+        "x": 0,
+        "y": 20,
+        "width": 32,
+        "height": 4
+      },
+      "assetId": "9055bb24-55d",
+      "operations": [
+        {
+          "name": "Contact shade",
+          "layerId": "d488fd7a-912",
+          "strokes": [
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#506F4F",
+              "points": [
+                [
+                  0,
+                  23
+                ],
+                [
+                  31,
+                  24
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Gate frame",
+          "layerId": "6bf517f1-26e",
+          "strokes": [
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#49372F",
+              "points": [
+                [
+                  2,
+                  8
+                ],
+                [
+                  29,
+                  12
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#9A7150",
+              "points": [
+                [
+                  3,
+                  9
+                ],
+                [
+                  28,
+                  11
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#B88C63",
+              "points": [
+                [
+                  3,
+                  9
+                ],
+                [
+                  28,
+                  9
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#795A43",
+              "points": [
+                [
+                  3,
+                  11
+                ],
+                [
+                  28,
+                  11
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#49372F",
+              "points": [
+                [
+                  2,
+                  15
+                ],
+                [
+                  29,
+                  19
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#9A7150",
+              "points": [
+                [
+                  3,
+                  16
+                ],
+                [
+                  28,
+                  18
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#B88C63",
+              "points": [
+                [
+                  3,
+                  16
+                ],
+                [
+                  28,
+                  16
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#795A43",
+              "points": [
+                [
+                  3,
+                  18
+                ],
+                [
+                  28,
+                  18
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#49372F",
+              "points": [
+                [
+                  2,
+                  6
+                ],
+                [
+                  4,
+                  20
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#9A7150",
+              "points": [
+                [
+                  3,
+                  7
+                ],
+                [
+                  3,
+                  19
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#49372F",
+              "points": [
+                [
+                  27,
+                  6
+                ],
+                [
+                  29,
+                  20
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#9A7150",
+              "points": [
+                [
+                  28,
+                  7
+                ],
+                [
+                  28,
+                  19
+                ]
+              ]
+            },
+            {
+              "kind": "polygon",
+              "filled": true,
+              "color": "#49372F",
+              "points": [
+                [
+                  5,
+                  9
+                ],
+                [
+                  8,
+                  8
+                ],
+                [
+                  26,
+                  17
+                ],
+                [
+                  26,
+                  20
+                ],
+                [
+                  23,
+                  20
+                ],
+                [
+                  5,
+                  12
+                ]
+              ]
+            },
+            {
+              "kind": "polygon",
+              "filled": true,
+              "color": "#9A7150",
+              "points": [
+                [
+                  6,
+                  10
+                ],
+                [
+                  8,
+                  9
+                ],
+                [
+                  25,
+                  18
+                ],
+                [
+                  24,
+                  19
+                ],
+                [
+                  6,
+                  11
+                ]
+              ]
+            },
+            {
+              "kind": "pencil",
+              "color": "#B88C63",
+              "points": [
+                [
+                  8,
+                  10
+                ],
+                [
+                  13,
+                  12
+                ],
+                [
+                  18,
+                  15
+                ],
+                [
+                  22,
+                  17
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Iron hinge and latch",
+          "layerId": "df538489-472",
+          "strokes": [
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#5D5B55",
+              "points": [
+                [
+                  2,
+                  9
+                ],
+                [
+                  6,
+                  10
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#5D5B55",
+              "points": [
+                [
+                  2,
+                  16
+                ],
+                [
+                  5,
+                  17
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#9A9A86",
+              "points": [
+                [
+                  4,
+                  9
+                ],
+                [
+                  4,
+                  9
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#9A9A86",
+              "points": [
+                [
+                  4,
+                  16
+                ],
+                [
+                  4,
+                  16
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#624933",
+              "points": [
+                [
+                  25,
+                  12
+                ],
+                [
+                  29,
+                  13
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#5D5B55",
+              "points": [
+                [
+                  26,
+                  12
+                ],
+                [
+                  29,
+                  12
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#9A9A86",
+              "points": [
+                [
+                  27,
+                  12
+                ],
+                [
+                  27,
+                  12
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "hash": "ec6a9faa4d1493c604fb6a0afa7ddcc744cb8fe2246fe7991f6b3d9e883311c8",
+      "opaquePixels": 405,
+      "bounds": [
+        0,
+        6,
+        31,
+        24
+      ],
+      "archiveRestoresExactly": true
+    },
+    {
+      "slug": "market-sign",
+      "name": "Village hanging shop sign",
+      "width": 24,
+      "height": 30,
+      "anchor": [
+        11,
+        26
+      ],
+      "pivot": [
+        0.4583333333333333,
+        0.8666666666666667
+      ],
+      "collision": {
+        "x": 9,
+        "y": 24,
+        "width": 4,
+        "height": 4
+      },
+      "assetId": "8e937b0a-652",
+      "operations": [
+        {
+          "name": "Contact shade",
+          "layerId": "fa4085cf-d38",
+          "strokes": [
+            {
+              "kind": "polygon",
+              "filled": true,
+              "color": "#506F4F",
+              "points": [
+                [
+                  7,
+                  25
+                ],
+                [
+                  12,
+                  24
+                ],
+                [
+                  17,
+                  26
+                ],
+                [
+                  15,
+                  28
+                ],
+                [
+                  8,
+                  28
+                ],
+                [
+                  5,
+                  27
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Signpost and arm",
+          "layerId": "8a890a60-bf4",
+          "strokes": [
+            {
+              "kind": "polygon",
+              "filled": true,
+              "color": "#49372F",
+              "points": [
+                [
+                  9,
+                  5
+                ],
+                [
+                  11,
+                  3
+                ],
+                [
+                  13,
+                  5
+                ],
+                [
+                  13,
+                  25
+                ],
+                [
+                  11,
+                  27
+                ],
+                [
+                  9,
+                  26
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#9A7150",
+              "points": [
+                [
+                  10,
+                  6
+                ],
+                [
+                  11,
+                  25
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#795A43",
+              "points": [
+                [
+                  12,
+                  6
+                ],
+                [
+                  12,
+                  25
+                ]
+              ]
+            },
+            {
+              "kind": "pencil",
+              "color": "#B88C63",
+              "points": [
+                [
+                  10,
+                  7
+                ],
+                [
+                  10,
+                  20
+                ]
+              ]
+            },
+            {
+              "kind": "polygon",
+              "filled": true,
+              "color": "#49372F",
+              "points": [
+                [
+                  3,
+                  5
+                ],
+                [
+                  5,
+                  3
+                ],
+                [
+                  22,
+                  3
+                ],
+                [
+                  22,
+                  6
+                ],
+                [
+                  20,
+                  7
+                ],
+                [
+                  4,
+                  7
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#9A7150",
+              "points": [
+                [
+                  4,
+                  4
+                ],
+                [
+                  21,
+                  5
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#B88C63",
+              "points": [
+                [
+                  5,
+                  4
+                ],
+                [
+                  20,
+                  4
+                ]
+              ]
+            },
+            {
+              "kind": "pencil",
+              "color": "#795A43",
+              "points": [
+                [
+                  12,
+                  7
+                ],
+                [
+                  16,
+                  11
+                ]
+              ]
+            },
+            {
+              "kind": "pencil",
+              "color": "#5D5B55",
+              "points": [
+                [
+                  15,
+                  6
+                ],
+                [
+                  15,
+                  10
+                ]
+              ]
+            },
+            {
+              "kind": "pencil",
+              "color": "#5D5B55",
+              "points": [
+                [
+                  20,
+                  6
+                ],
+                [
+                  20,
+                  10
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Wooden plaque",
+          "layerId": "4bdfd633-bb8",
+          "strokes": [
+            {
+              "kind": "polygon",
+              "filled": true,
+              "color": "#49372F",
+              "points": [
+                [
+                  13,
+                  10
+                ],
+                [
+                  15,
+                  9
+                ],
+                [
+                  21,
+                  10
+                ],
+                [
+                  22,
+                  12
+                ],
+                [
+                  22,
+                  19
+                ],
+                [
+                  20,
+                  21
+                ],
+                [
+                  14,
+                  20
+                ],
+                [
+                  13,
+                  18
+                ]
+              ]
+            },
+            {
+              "kind": "polygon",
+              "filled": true,
+              "color": "#D9BD91",
+              "points": [
+                [
+                  14,
+                  11
+                ],
+                [
+                  20,
+                  11
+                ],
+                [
+                  21,
+                  12
+                ],
+                [
+                  21,
+                  18
+                ],
+                [
+                  19,
+                  20
+                ],
+                [
+                  14,
+                  19
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#AD875E",
+              "points": [
+                [
+                  14,
+                  12
+                ],
+                [
+                  20,
+                  18
+                ]
+              ]
+            },
+            {
+              "kind": "pencil",
+              "color": "#D0AC80",
+              "points": [
+                [
+                  14,
+                  11
+                ],
+                [
+                  20,
+                  11
+                ]
+              ]
+            },
+            {
+              "kind": "pencil",
+              "color": "#6C513B",
+              "points": [
+                [
+                  16,
+                  14
+                ],
+                [
+                  16,
+                  13
+                ],
+                [
+                  18,
+                  13
+                ],
+                [
+                  19,
+                  14
+                ]
+              ]
+            },
+            {
+              "kind": "polygon",
+              "filled": true,
+              "color": "#6C513B",
+              "points": [
+                [
+                  15,
+                  15
+                ],
+                [
+                  20,
+                  15
+                ],
+                [
+                  19,
+                  18
+                ],
+                [
+                  16,
+                  18
+                ]
+              ]
+            },
+            {
+              "kind": "rectangle",
+              "filled": true,
+              "color": "#B88C63",
+              "points": [
+                [
+                  17,
+                  16
+                ],
+                [
+                  18,
+                  16
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "hash": "812030c880f8c108bd3fb0e1ce3f8546abcfa9cbb7eade03ce025f52968e4220",
+      "opaquePixels": 329,
+      "bounds": [
+        3,
+        3,
+        22,
+        28
+      ],
+      "archiveRestoresExactly": true
+    }
+  ],
+  "placements": [
+    {
+      "slug": "fence-rail-east",
+      "x": 96,
+      "y": 64,
+      "anchor": [
+        0,
+        22
+      ],
+      "collision": {
+        "dx": 16,
+        "dy": 0,
+        "width": 32,
+        "height": 4
+      }
+    },
+    {
+      "slug": "fence-rail-east",
+      "x": 128,
+      "y": 64,
+      "anchor": [
+        0,
+        22
+      ],
+      "collision": {
+        "dx": 16,
+        "dy": 0,
+        "width": 32,
+        "height": 4
+      }
+    },
+    {
+      "slug": "fence-rail-east",
+      "x": 160,
+      "y": 64,
+      "anchor": [
+        0,
+        22
+      ],
+      "collision": {
+        "dx": 16,
+        "dy": 0,
+        "width": 32,
+        "height": 4
+      }
+    },
+    {
+      "slug": "fence-rail-east",
+      "x": 192,
+      "y": 64,
+      "anchor": [
+        0,
+        22
+      ],
+      "collision": {
+        "dx": 16,
+        "dy": 0,
+        "width": 32,
+        "height": 4
+      }
+    },
+    {
+      "slug": "fence-rail-east",
+      "x": 96,
+      "y": 160,
+      "anchor": [
+        0,
+        22
+      ],
+      "collision": {
+        "dx": 16,
+        "dy": 0,
+        "width": 32,
+        "height": 4
+      }
+    },
+    {
+      "slug": "fence-rail-east",
+      "x": 128,
+      "y": 160,
+      "anchor": [
+        0,
+        22
+      ],
+      "collision": {
+        "dx": 16,
+        "dy": 0,
+        "width": 32,
+        "height": 4
+      }
+    },
+    {
+      "slug": "fence-rail-east",
+      "x": 192,
+      "y": 160,
+      "anchor": [
+        0,
+        22
+      ],
+      "collision": {
+        "dx": 16,
+        "dy": 0,
+        "width": 32,
+        "height": 4
+      }
+    },
+    {
+      "slug": "fence-gate",
+      "x": 160,
+      "y": 160,
+      "anchor": [
+        0,
+        22
+      ],
+      "collision": {
+        "dx": 16,
+        "dy": 0,
+        "width": 32,
+        "height": 4
+      }
+    },
+    {
+      "slug": "fence-rail-north",
+      "x": 96,
+      "y": 96,
+      "anchor": [
+        6,
+        54
+      ],
+      "collision": {
+        "dx": 0,
+        "dy": -16,
+        "width": 4,
+        "height": 36
+      }
+    },
+    {
+      "slug": "fence-rail-north",
+      "x": 224,
+      "y": 96,
+      "anchor": [
+        6,
+        54
+      ],
+      "collision": {
+        "dx": 0,
+        "dy": -16,
+        "width": 4,
+        "height": 36
+      }
+    },
+    {
+      "slug": "fence-rail-north",
+      "x": 96,
+      "y": 128,
+      "anchor": [
+        6,
+        54
+      ],
+      "collision": {
+        "dx": 0,
+        "dy": -16,
+        "width": 4,
+        "height": 36
+      }
+    },
+    {
+      "slug": "fence-rail-north",
+      "x": 224,
+      "y": 128,
+      "anchor": [
+        6,
+        54
+      ],
+      "collision": {
+        "dx": 0,
+        "dy": -16,
+        "width": 4,
+        "height": 36
+      }
+    },
+    {
+      "slug": "fence-rail-north",
+      "x": 96,
+      "y": 160,
+      "anchor": [
+        6,
+        54
+      ],
+      "collision": {
+        "dx": 0,
+        "dy": -16,
+        "width": 4,
+        "height": 36
+      }
+    },
+    {
+      "slug": "fence-rail-north",
+      "x": 224,
+      "y": 160,
+      "anchor": [
+        6,
+        54
+      ],
+      "collision": {
+        "dx": 0,
+        "dy": -16,
+        "width": 4,
+        "height": 36
+      }
+    },
+    {
+      "slug": "fence-post",
+      "x": 96,
+      "y": 64,
+      "anchor": [
+        6,
+        22
+      ],
+      "collision": {
+        "dx": 0,
+        "dy": 0,
+        "width": 4,
+        "height": 4
+      }
+    },
+    {
+      "slug": "fence-post",
+      "x": 96,
+      "y": 160,
+      "anchor": [
+        6,
+        22
+      ],
+      "collision": {
+        "dx": 0,
+        "dy": 0,
+        "width": 4,
+        "height": 4
+      }
+    },
+    {
+      "slug": "fence-post",
+      "x": 128,
+      "y": 64,
+      "anchor": [
+        6,
+        22
+      ],
+      "collision": {
+        "dx": 0,
+        "dy": 0,
+        "width": 4,
+        "height": 4
+      }
+    },
+    {
+      "slug": "fence-post",
+      "x": 128,
+      "y": 160,
+      "anchor": [
+        6,
+        22
+      ],
+      "collision": {
+        "dx": 0,
+        "dy": 0,
+        "width": 4,
+        "height": 4
+      }
+    },
+    {
+      "slug": "fence-post",
+      "x": 160,
+      "y": 64,
+      "anchor": [
+        6,
+        22
+      ],
+      "collision": {
+        "dx": 0,
+        "dy": 0,
+        "width": 4,
+        "height": 4
+      }
+    },
+    {
+      "slug": "fence-post",
+      "x": 160,
+      "y": 160,
+      "anchor": [
+        6,
+        22
+      ],
+      "collision": {
+        "dx": 0,
+        "dy": 0,
+        "width": 4,
+        "height": 4
+      }
+    },
+    {
+      "slug": "fence-post",
+      "x": 192,
+      "y": 64,
+      "anchor": [
+        6,
+        22
+      ],
+      "collision": {
+        "dx": 0,
+        "dy": 0,
+        "width": 4,
+        "height": 4
+      }
+    },
+    {
+      "slug": "fence-post",
+      "x": 192,
+      "y": 160,
+      "anchor": [
+        6,
+        22
+      ],
+      "collision": {
+        "dx": 0,
+        "dy": 0,
+        "width": 4,
+        "height": 4
+      }
+    },
+    {
+      "slug": "fence-post",
+      "x": 224,
+      "y": 64,
+      "anchor": [
+        6,
+        22
+      ],
+      "collision": {
+        "dx": 0,
+        "dy": 0,
+        "width": 4,
+        "height": 4
+      }
+    },
+    {
+      "slug": "fence-post",
+      "x": 224,
+      "y": 160,
+      "anchor": [
+        6,
+        22
+      ],
+      "collision": {
+        "dx": 0,
+        "dy": 0,
+        "width": 4,
+        "height": 4
+      }
+    },
+    {
+      "slug": "fence-post",
+      "x": 96,
+      "y": 96,
+      "anchor": [
+        6,
+        22
+      ],
+      "collision": {
+        "dx": 0,
+        "dy": 0,
+        "width": 4,
+        "height": 4
+      }
+    },
+    {
+      "slug": "fence-post",
+      "x": 224,
+      "y": 96,
+      "anchor": [
+        6,
+        22
+      ],
+      "collision": {
+        "dx": 0,
+        "dy": 0,
+        "width": 4,
+        "height": 4
+      }
+    },
+    {
+      "slug": "fence-post",
+      "x": 96,
+      "y": 128,
+      "anchor": [
+        6,
+        22
+      ],
+      "collision": {
+        "dx": 0,
+        "dy": 0,
+        "width": 4,
+        "height": 4
+      }
+    },
+    {
+      "slug": "fence-post",
+      "x": 224,
+      "y": 128,
+      "anchor": [
+        6,
+        22
+      ],
+      "collision": {
+        "dx": 0,
+        "dy": 0,
+        "width": 4,
+        "height": 4
+      }
+    },
+    {
+      "slug": "market-sign",
+      "x": 245,
+      "y": 176,
+      "anchor": [
+        11,
+        26
+      ],
+      "collision": {
+        "dx": 0,
+        "dy": 0,
+        "width": 4,
+        "height": 4
+      }
+    }
+  ],
+  "scene": {
+    "mapId": "4b9e0986-19e",
+    "spawn": [
+      1,
+      6
+    ],
+    "blocked": [],
+    "props": [
+      {
+        "assetId": "0248985e-1ce",
+        "x": 96,
+        "y": 64,
+        "anchor": [
+          0,
+          22
+        ],
+        "collisionFootprints": [
+          {
+            "dx": 16,
+            "dy": 0,
+            "width": 32,
+            "height": 4
+          }
+        ]
+      },
+      {
+        "assetId": "0248985e-1ce",
+        "x": 128,
+        "y": 64,
+        "anchor": [
+          0,
+          22
+        ],
+        "collisionFootprints": [
+          {
+            "dx": 16,
+            "dy": 0,
+            "width": 32,
+            "height": 4
+          }
+        ]
+      },
+      {
+        "assetId": "0248985e-1ce",
+        "x": 160,
+        "y": 64,
+        "anchor": [
+          0,
+          22
+        ],
+        "collisionFootprints": [
+          {
+            "dx": 16,
+            "dy": 0,
+            "width": 32,
+            "height": 4
+          }
+        ]
+      },
+      {
+        "assetId": "0248985e-1ce",
+        "x": 192,
+        "y": 64,
+        "anchor": [
+          0,
+          22
+        ],
+        "collisionFootprints": [
+          {
+            "dx": 16,
+            "dy": 0,
+            "width": 32,
+            "height": 4
+          }
+        ]
+      },
+      {
+        "assetId": "0248985e-1ce",
+        "x": 96,
+        "y": 160,
+        "anchor": [
+          0,
+          22
+        ],
+        "collisionFootprints": [
+          {
+            "dx": 16,
+            "dy": 0,
+            "width": 32,
+            "height": 4
+          }
+        ]
+      },
+      {
+        "assetId": "0248985e-1ce",
+        "x": 128,
+        "y": 160,
+        "anchor": [
+          0,
+          22
+        ],
+        "collisionFootprints": [
+          {
+            "dx": 16,
+            "dy": 0,
+            "width": 32,
+            "height": 4
+          }
+        ]
+      },
+      {
+        "assetId": "0248985e-1ce",
+        "x": 192,
+        "y": 160,
+        "anchor": [
+          0,
+          22
+        ],
+        "collisionFootprints": [
+          {
+            "dx": 16,
+            "dy": 0,
+            "width": 32,
+            "height": 4
+          }
+        ]
+      },
+      {
+        "assetId": "9055bb24-55d",
+        "x": 160,
+        "y": 160,
+        "anchor": [
+          0,
+          22
+        ],
+        "collisionFootprints": [
+          {
+            "dx": 16,
+            "dy": 0,
+            "width": 32,
+            "height": 4
+          }
+        ]
+      },
+      {
+        "assetId": "cae06fe9-d69",
+        "x": 96,
+        "y": 96,
+        "anchor": [
+          6,
+          54
+        ],
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -16,
+            "width": 4,
+            "height": 36
+          }
+        ]
+      },
+      {
+        "assetId": "cae06fe9-d69",
+        "x": 224,
+        "y": 96,
+        "anchor": [
+          6,
+          54
+        ],
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -16,
+            "width": 4,
+            "height": 36
+          }
+        ]
+      },
+      {
+        "assetId": "cae06fe9-d69",
+        "x": 96,
+        "y": 128,
+        "anchor": [
+          6,
+          54
+        ],
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -16,
+            "width": 4,
+            "height": 36
+          }
+        ]
+      },
+      {
+        "assetId": "cae06fe9-d69",
+        "x": 224,
+        "y": 128,
+        "anchor": [
+          6,
+          54
+        ],
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -16,
+            "width": 4,
+            "height": 36
+          }
+        ]
+      },
+      {
+        "assetId": "cae06fe9-d69",
+        "x": 96,
+        "y": 160,
+        "anchor": [
+          6,
+          54
+        ],
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -16,
+            "width": 4,
+            "height": 36
+          }
+        ]
+      },
+      {
+        "assetId": "cae06fe9-d69",
+        "x": 224,
+        "y": 160,
+        "anchor": [
+          6,
+          54
+        ],
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -16,
+            "width": 4,
+            "height": 36
+          }
+        ]
+      },
+      {
+        "assetId": "74db74f8-c3d",
+        "x": 96,
+        "y": 64,
+        "anchor": [
+          6,
+          22
+        ],
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": 0,
+            "width": 4,
+            "height": 4
+          }
+        ]
+      },
+      {
+        "assetId": "74db74f8-c3d",
+        "x": 96,
+        "y": 160,
+        "anchor": [
+          6,
+          22
+        ],
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": 0,
+            "width": 4,
+            "height": 4
+          }
+        ]
+      },
+      {
+        "assetId": "74db74f8-c3d",
+        "x": 128,
+        "y": 64,
+        "anchor": [
+          6,
+          22
+        ],
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": 0,
+            "width": 4,
+            "height": 4
+          }
+        ]
+      },
+      {
+        "assetId": "74db74f8-c3d",
+        "x": 128,
+        "y": 160,
+        "anchor": [
+          6,
+          22
+        ],
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": 0,
+            "width": 4,
+            "height": 4
+          }
+        ]
+      },
+      {
+        "assetId": "74db74f8-c3d",
+        "x": 160,
+        "y": 64,
+        "anchor": [
+          6,
+          22
+        ],
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": 0,
+            "width": 4,
+            "height": 4
+          }
+        ]
+      },
+      {
+        "assetId": "74db74f8-c3d",
+        "x": 160,
+        "y": 160,
+        "anchor": [
+          6,
+          22
+        ],
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": 0,
+            "width": 4,
+            "height": 4
+          }
+        ]
+      },
+      {
+        "assetId": "74db74f8-c3d",
+        "x": 192,
+        "y": 64,
+        "anchor": [
+          6,
+          22
+        ],
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": 0,
+            "width": 4,
+            "height": 4
+          }
+        ]
+      },
+      {
+        "assetId": "74db74f8-c3d",
+        "x": 192,
+        "y": 160,
+        "anchor": [
+          6,
+          22
+        ],
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": 0,
+            "width": 4,
+            "height": 4
+          }
+        ]
+      },
+      {
+        "assetId": "74db74f8-c3d",
+        "x": 224,
+        "y": 64,
+        "anchor": [
+          6,
+          22
+        ],
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": 0,
+            "width": 4,
+            "height": 4
+          }
+        ]
+      },
+      {
+        "assetId": "74db74f8-c3d",
+        "x": 224,
+        "y": 160,
+        "anchor": [
+          6,
+          22
+        ],
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": 0,
+            "width": 4,
+            "height": 4
+          }
+        ]
+      },
+      {
+        "assetId": "74db74f8-c3d",
+        "x": 96,
+        "y": 96,
+        "anchor": [
+          6,
+          22
+        ],
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": 0,
+            "width": 4,
+            "height": 4
+          }
+        ]
+      },
+      {
+        "assetId": "74db74f8-c3d",
+        "x": 224,
+        "y": 96,
+        "anchor": [
+          6,
+          22
+        ],
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": 0,
+            "width": 4,
+            "height": 4
+          }
+        ]
+      },
+      {
+        "assetId": "74db74f8-c3d",
+        "x": 96,
+        "y": 128,
+        "anchor": [
+          6,
+          22
+        ],
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": 0,
+            "width": 4,
+            "height": 4
+          }
+        ]
+      },
+      {
+        "assetId": "74db74f8-c3d",
+        "x": 224,
+        "y": 128,
+        "anchor": [
+          6,
+          22
+        ],
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": 0,
+            "width": 4,
+            "height": 4
+          }
+        ]
+      },
+      {
+        "assetId": "8e937b0a-652",
+        "x": 245,
+        "y": 176,
+        "anchor": [
+          11,
+          26
+        ],
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": 0,
+            "width": 4,
+            "height": 4
+          }
+        ]
+      }
+    ]
+  },
+  "savedId": "ad817f21-cb7",
+  "portableRestoreExact": true,
+  "scale": 1,
+  "closedGate": true,
+  "openGateByRemoval": true
+}
