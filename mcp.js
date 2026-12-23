@@ -119,11 +119,11 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
     content.push({type:'image',mimeType:'image/png',data:out.layerData})
     delete out.layerData
   }
-  if (['reference_part.preview','reference_guided.preview','material_masks.preview'].includes(r.tool) && typeof out?.mask === 'string') {
+  if (['reference_part.preview','reference_guided.preview','material_masks.preview','material_masks.update_preview'].includes(r.tool) && typeof out?.mask === 'string') {
     content.push({type:'image',mimeType:'image/png',data:out.mask})
     delete out.mask
   }
-  if (['material_brush.preview','material_brush_preset.preview'].includes(r.tool) && out) {
+  if (['material_brush.preview','material_brush_preset.preview','material_relief.preview','material_brush_preset.remap_preview'].includes(r.tool) && out) {
     for (const key of ['before','after','changedMask']) if (typeof out[key] === 'string') {
       content.push({type:'image',mimeType:'image/png',data:out[key]})
       delete out[key]
