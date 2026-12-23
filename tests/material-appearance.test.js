@@ -1,6 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Engine} from '../core/index.js'
+import {mkdtempSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {Client} from '@modelcontextprotocol/sdk/client/index.js'
+import {StdioClientTransport} from '@modelcontextprotocol/sdk/client/stdio.js'
+import {studio} from '../sdk.js'
 import {bitmap,color,png,set} from '../core/raster.js'
 import {materialAppearanceFeatures,matchMaterialAppearance,sampleCandidates,materialAppearanceEvidence} from '../core/material-samples.js'
 
@@ -20,8 +26,8 @@ function painted(material,seed,width=12,height=12,offset=3){
  }
  return art
 }
-function setup(t){
- const e=new Engine(':memory:');t.after(()=>e.store.db.close())
+function setup(t,database=':memory:'){
+ const e=new Engine(database);t.after(()=>e.store.db.close())
  const call=(tool,args={})=>{const r=e.call(tool,args);assert.ok(r.ok,r.error?.message);return r}
  const imp=(name,image)=>call('image.import',{name,png:png(image).toString('base64')}).result.asset
  const args=a=>({assetId:a.id,layerId:a.layers[0].id})
@@ -110,4 +116,24 @@ test('v2 rejects guarded, translucent and overlapping samples without writes, su
  assert.equal(e.call('material_samples.add',{...args(b),material:'stone',confirmed:true,expectedVersion:version}).ok,false)
  const result=teach(b,'stone').result.example;assert.equal(result.material,'stone')
  assert.equal(call('material_samples.list',{assetId:b.id}).result.appearanceExamples,1)
+})
+test('SDK and compact lean MCP classification/list match local review with no feature vectors or writes',async t=>{
+ const temp=mkdtempSync(join(tmpdir(),'spriteforge-appearance-')),database=join(temp,'fixture.sqlite')
+ const {call,imp,args,select,teach,classify}=setup(t,database)
+ t.after(()=>rmSync(temp,{recursive:true,force:true,maxRetries:5,retryDelay:50}))
+ for(const m of ['wood','glass'])for(let seed=1;seed<=2;seed++)teach(imp(m+' source '+seed,painted(m,seed,10+seed,10+seed)),m)
+ const q=imp('query',painted('glass',5,14,12));select(q)
+ const opts={...args(q),descriptor:'appearance-v2'},expected=classify(q)
+ const client=new Client({name:'material-appearance-parity',version:'1'}),sdk=studio({database})
+ try{
+  assert.deepEqual((await sdk.call('material_samples.classify',opts)).result,expected.result)
+  await client.connect(new StdioClientTransport({command:process.execPath,args:['mcp.js','--compact','--lean'],env:{...process.env,SPRITEFORGE_DB:database}}))
+  const p=await client.callTool({name:'system.invoke',arguments:{tool:'material_samples.classify',args:opts}})
+  assert.equal(p.isError??false,false,JSON.stringify(p.structuredContent?.error))
+  assert.deepEqual(p.structuredContent.result,expected.result)
+  assert.equal(call('workspace.inspect').version,expected.version)
+  const list=await client.callTool({name:'system.invoke',arguments:{tool:'material_samples.list',args:{assetId:q.id}}})
+  assert.equal(list.structuredContent.result.appearanceExamples,4)
+  assert.ok(!JSON.stringify(list.structuredContent).includes('contentHash'))
+ }finally{await client.close();sdk.close()}
 })
