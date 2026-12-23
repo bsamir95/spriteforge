@@ -6,11 +6,15 @@ import { unzipSync } from 'fflate'
 import { testServer } from './test-server.js'
 
 const output=resolve(process.argv[2]??'output/curve-path-browser')
-const input=resolve(process.argv[3]??'sample/asset-production-pro/pilot9-forest-materials/forest-materials.spriteforge')
+const input=resolve(process.argv[3]??'sample/asset-production-pro/pilot10-quiet-materials/quiet-materials.spriteforge')
 const bytes=await readFile(input),source=JSON.parse(bytes).project
-const assets=Object.values(source.assets),fg=assets.find(a=>/broad gravel/.test(a.name)),bg=assets.find(a=>/glade/.test(a.name))
-const fgAlternate=assets.find(a=>/scattered stones/.test(a.name)),bgAlternate=assets.find(a=>/scattered tufts/.test(a.name))
-assert.ok(fg&&bg&&fgAlternate&&bgAlternate)
+const assets=Object.values(source.assets),quiet=assets.some(a=>a.name.startsWith('Quiet track'))
+const fg=assets.find(a=>quiet?/Quiet track · scattered small shale/.test(a.name):/broad gravel/.test(a.name))
+const bg=assets.find(a=>quiet?/Quiet meadow · sparse tufts/.test(a.name):/glade/.test(a.name))
+const fgAlternates=assets.filter(a=>quiet?a.name.startsWith('Quiet track')&&a.id!==fg?.id:/scattered stones/.test(a.name))
+const bgAlternates=assets.filter(a=>quiet?a.name.startsWith('Quiet meadow')&&a.id!==bg?.id:/scattered tufts/.test(a.name))
+assert.ok(fg&&bg&&fgAlternates.length&&bgAlternates.length)
+const materialSources=[fg,bg,...fgAlternates,...bgAlternates]
 await mkdir(output,{recursive:true})
 const server=await testServer()
 let browser
@@ -32,13 +36,13 @@ try {
  await d.waitFor({state:'hidden'});await page.waitForFunction(async id=>(await import('/app.js')).s.projectId===id,pid)
  const call=async(tool,args={})=>{const r=await(await page.request.post(server.url+'/api/call',{data:{tool,args:{projectId:pid,...args}}})).json();assert.ok(r.ok,r.error?.message);return r}
  const before=await call('workspace.inspect')
- const sourceBefore=await Promise.all([fg,bg,fgAlternate,bgAlternate].map(a=>call('render.preview',{assetId:a.id})))
+ const sourceBefore=await Promise.all(materialSources.map(a=>call('render.preview',{assetId:a.id})))
  await open()
  const stage=d.locator('#path-handles'),img=d.locator('#path-render')
  await d.locator('[name=pathForeground]').selectOption(fg.id);await d.locator('[name=pathBackground]').selectOption(bg.id)
  await d.getByText('Optional material alternatives',{exact:true}).click()
- await d.locator('[name=pathForegroundAlternates]').selectOption(fgAlternate.id)
- await d.locator('[name=pathBackgroundAlternates]').selectOption(bgAlternate.id)
+ await d.locator('[name=pathForegroundAlternates]').selectOption(fgAlternates.map(a=>a.id))
+ await d.locator('[name=pathBackgroundAlternates]').selectOption(bgAlternates.map(a=>a.id))
  async function preview(){
   const p=pending('terrain.path.preview');await button('Preview curved path').click()
   const r=await response(p);await d.getByText('Path preview ready.',{exact:true}).waitFor();return r.result
@@ -86,7 +90,7 @@ try {
  assert.equal(desc.layers.length,2);assert.ok(desc.terrainPath)
  assert.deepEqual(desc.terrainPath.recipe,final.recipe)
  assert.equal((await call('render.preview',{assetId:id})).result.data,final.data)
- const afterSource=await Promise.all([fg,bg,fgAlternate,bgAlternate].map(a=>call('render.preview',{assetId:a.id})))
+ const afterSource=await Promise.all(materialSources.map(a=>call('render.preview',{assetId:a.id})))
  assert.deepEqual(afterSource.map(r=>r.result.data),sourceBefore.map(r=>r.result.data))
  await button('Close').click()
  // Saved selected asset opens with pinned source recipe and renders same PNG.
