@@ -20,11 +20,11 @@ export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersio
  dialog.className='modular-dialog material-brush-dialog';dialog.setAttribute('aria-label',t('Material brush studio'))
  work.className='modular-work';status.setAttribute('role','status');status.className='modular-status'
  maskStep.className=brushStep.className='modular-work'
- let version=getVersion(),busy=false,maskReview=null,brushReview=null,activeSelection=Boolean(asset.hasSelection),masks=[],seeds=[],points=[],presets=[],activePreset=null
+ let version=getVersion(),busy=false,maskReview=null,brushReview=null,activeSelection=Boolean(asset.hasSelection),masks=[],seeds=[],points=[],presets=[],activePreset=null,maskUpdateReview=null
  const verify=()=>{if(!sameTarget()||getVersion()!==version)throw Error(t('Project changed; reopen Material brush studio.'))}
- const safe=async fn=>{if(busy)return;busy=true;work.inert=true;try{await fn()}catch(e){status.textContent=t(e.message??String(e))}finally{busy=false;work.inert=false}}
+ const safe=async (fn,feedback=status)=>{if(busy)return;busy=true;work.inert=true;try{await fn()}catch(e){feedback.textContent=t(e.message??String(e))}finally{busy=false;work.inert=false}}
  const dirtyBrush=()=>{brushReview=null;applyBrush.disabled=true;brushPictures.replaceChildren();status.textContent=''}
- const dirtyMask=()=>{maskReview=null;saveMask.disabled=true;maskPictures.replaceChildren();status.textContent='';dirtyBrush()}
+ const dirtyMask=()=>{maskReview=null;saveMask.disabled=true;maskPictures.replaceChildren();status.textContent='';invalidateRefinement();dirtyBrush()}
  function nativeView(onClick,alt){
    const outer=el('div'),inner=el('div'),img=el('img'),guides=el('div')
    outer.className='material-native-viewport';inner.className='material-native-image';guides.className='material-native-guides'
@@ -81,7 +81,7 @@ export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersio
    const r=await api('material_masks.list',{assetId:asset.id});verify();masks=r.result.masks??[]
    savedSelect.replaceChildren(new Option(t('Choose saved material mask'),''),...masks.map(m=>new Option(m.name+' · '+m.pixels+' px',m.id)))
    if(selectedId&&masks.some(m=>m.id===selectedId))savedSelect.value=selectedId
-   activateMask.disabled=!savedSelect.value;removeMask.disabled=!savedSelect.value
+   activateMask.disabled=!savedSelect.value;removeMask.disabled=!savedSelect.value;syncRefinementControls()
  }
  const saveMask=button('Save reviewed mask',()=>safe(async()=>{
    if(!maskReview)return;verify();if(!maskName.value.trim())throw Error(t('Enter a material mask name.'))
@@ -90,17 +90,64 @@ export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersio
  }));saveMask.className='primary';saveMask.disabled=true
  const activateMask=button('Activate mask selection',()=>safe(async()=>{
    verify();if(!savedSelect.value)return
-   await change('material_masks.activate',{assetId:asset.id,maskId:savedSelect.value,expectedVersion:version});version=getVersion();activeSelection=true;dirtyMask();updateSelectionInfo();status.textContent=t('Material mask is active as the editable canvas selection.')
+   await change('material_masks.activate',{assetId:asset.id,maskId:savedSelect.value,expectedVersion:version});version=getVersion();activeSelection=true;dirtyMask();updateSelectionInfo();syncRefinementControls();if(refineDetails.open)await readRefinement(false);status.textContent=t('Material mask is active as the editable canvas selection.')
  }));activateMask.disabled=true
  const removeMask=button('Remove saved mask',()=>safe(async()=>{
    verify();if(!savedSelect.value)return
    await change('material_masks.remove',{assetId:asset.id,maskId:savedSelect.value,expectedVersion:version});version=getVersion();dirtyMask();await refreshMasks();status.textContent=t('Saved material mask removed.')
  }));removeMask.disabled=true
- savedSelect.onchange=()=>{activateMask.disabled=removeMask.disabled=!savedSelect.value}
+ savedSelect.onchange=()=>{activateMask.disabled=removeMask.disabled=!savedSelect.value;invalidateRefinement();syncRefinementControls();if(refineDetails.open&&activeSelection&&savedSelect.value)safe(()=>readRefinement(false),refineStatus)}
  const clearSeeds=button('Clear seed pixels',()=>{seeds=[];maskView.mark([]);seedInfo.textContent=t('Seed pixels: {count}.',{count:0});dirtyMask()})
  for(const node of [chooseMaskColors,seedToggle,combine,maskLayerList]){node.addEventListener('input',dirtyMask);node.addEventListener('change',dirtyMask)}
  chooseMaskColors.addEventListener('change',()=>{brushColors.value=chooseMaskColors.value;dirtyBrush()})
  seedToggle.addEventListener('change',()=>{maskView.mark(seedToggle.checked?seeds:[]);seedInfo.textContent=t('Seed pixels: {count}.',{count:seedToggle.checked?seeds.length:0})})
+ const refineDetails=el('details'),refineStatus=el('p'),refineLegend=el('p')
+ refineStatus.setAttribute('role','status');refineStatus.className='muted'
+ refineLegend.className='muted';refineLegend.textContent=t('Teal added · Orange removed · Muted retained · Violet protected and unchanged.')
+ const refineMode=select([['add','Add selection pixels'],['subtract','Subtract selection pixels']],'subtract')
+ const refineView=nativeView(null,'Named material mask delta overlay'),refineZoom=chooseZoom('Mask refinement zoom',refineView,asset.width,asset.height)
+ refineView.inner.style.touchAction='none'
+ let refineDrag=null
+ function invalidateRefinement(){maskUpdateReview=null;refineApply.disabled=true;refineStatus.textContent=''}
+ function syncRefinementControls(){
+   const enabled=activeSelection&&Boolean(savedSelect.value)
+   refinePreview.disabled=!enabled;refineMode.disabled=!enabled;refineView.inner.style.cursor=enabled?'crosshair':'default'
+   if(!enabled){maskUpdateReview=null;refineApply.disabled=true;refineStatus.textContent=t('Choose a saved mask and activate or create a canvas selection first.')}
+ }
+ async function readRefinement(review){
+   invalidateRefinement();verify();if(!savedSelect.value||!activeSelection){syncRefinementControls();return}
+   const request={assetId:asset.id,maskId:savedSelect.value,expectedVersion:version}
+   const {result,version:reviewedVersion}=await api('material_masks.update_preview',request);verify();if(!dialog.open)return
+   refineView.set(result.data,asset.width,asset.height,Number(refineZoom.z.value));refineView.mark([])
+   refineStatus.textContent=t('Added: {added}. Removed: {removed}. Retained: {retained}. Protected differences: {blocked}.',{added:result.addedPixels,removed:result.removedPixels,retained:result.retainedPixels,blocked:result.blockedPixels})
+   if(review&&result.addedPixels+result.removedPixels>0){maskUpdateReview={...request,expectedVersion:reviewedVersion,fingerprint:result.fingerprint};refineApply.disabled=false}
+ }
+ const refinePreview=button('Preview saved mask update',()=>safe(()=>readRefinement(true),refineStatus))
+ const refineApply=button('Apply saved mask update',()=>safe(async()=>{
+   if(!maskUpdateReview)return;verify();const args=maskUpdateReview;const id=args.maskId;invalidateRefinement()
+   await change('material_masks.update_apply',args);version=getVersion();dirtyMask();await refreshMasks(id);await readRefinement(false)
+   refineStatus.textContent=t('Saved mask updated. Active selection and artwork remain unchanged.')
+ },refineStatus));refineApply.className='primary';refineApply.disabled=true
+ function refinePoint(e){const b=refineView.inner.getBoundingClientRect();return [Math.max(0,Math.min(asset.width-1,Math.floor((e.clientX-b.left)*asset.width/b.width))),Math.max(0,Math.min(asset.height-1,Math.floor((e.clientY-b.top)*asset.height/b.height)))]}
+ refineView.inner.onpointerdown=e=>{
+   if(busy||!activeSelection||!savedSelect.value||e.button!==0)return
+   e.preventDefault();refineView.inner.setPointerCapture(e.pointerId);refineDrag={pointerId:e.pointerId,points:[refinePoint(e)],mode:refineMode.value};refineView.mark(refineDrag.points)
+ }
+ refineView.inner.onpointermove=e=>{
+   if(!refineDrag||refineDrag.pointerId!==e.pointerId)return
+   const point=refinePoint(e),last=refineDrag.points.at(-1);if(last[0]===point[0]&&last[1]===point[1])return
+   if(refineDrag.points.length<8192){refineDrag.points.push(point);refineView.mark(refineDrag.points.slice(-64))}
+ }
+ function endRefine(e,cancel=false){
+   if(!refineDrag||refineDrag.pointerId!==e.pointerId)return
+   const stroke=refineDrag;refineDrag=null;if(refineView.inner.hasPointerCapture(e.pointerId))refineView.inner.releasePointerCapture(e.pointerId);refineView.mark([])
+   if(cancel)return
+   safe(async()=>{verify();await change('selection.paint_mask',{assetId:asset.id,mode:stroke.mode,points:stroke.points,expectedVersion:version});version=getVersion();dirtyMask();await readRefinement(false)},refineStatus)
+ }
+ refineView.inner.onpointerup=e=>endRefine(e);refineView.inner.onpointercancel=e=>endRefine(e,true)
+ const refineActions=el('div');refineActions.className='modular-part-actions';refineActions.append(refinePreview,refineApply)
+ refineDetails.append(el('summary','Refine or update saved mask'),el('p','Activate the named mask, then paint add/subtract strokes on the current editable selection. Each stroke has one Undo. Preview and apply to update only the saved mask; the artwork is never painted.'),field('Mask refinement mode',refineMode),refineZoom.field,refineView.outer,refineLegend,refineActions,refineStatus)
+ refineDetails.ontoggle=()=>{if(refineDetails.open){syncRefinementControls();if(activeSelection&&savedSelect.value)safe(()=>readRefinement(false),refineStatus)}}
  let sourceOptions=assets.filter(a=>a.layers.some(l=>sourceLayer(a,l)))
  const stampAsset=select(sourceOptions.map(a=>[a.id,a.name]),sourceOptions.find(a=>a.id!==asset.id)?.id??asset.id),stampLayer=select([])
  const sx=num(0,0,255),sy=num(0,0,255),sw=num(8,1,32),sh=num(8,1,32)
@@ -237,14 +284,14 @@ export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersio
  const tabBar=el('div');tabBar.className='modular-part-actions';tabBar.append(tabMask,tabBrush)
  const maskActions=el('div');maskActions.className='modular-part-actions';maskActions.append(previewMask,saveMask)
  const useActions=el('div');useActions.className='modular-part-actions';useActions.append(activateMask,removeMask)
- maskStep.append(el('h3','Define a material area'),el('p','Click exact opaque source pixels to collect RGB colors and optional connected seeds. This is a deterministic mask, not object recognition.'),maskZoom.field,maskView.outer,el('strong','Material layers'),maskLayerList,field('Exact material colors',chooseMaskColors),toggle('Use connected seed pixels',seedToggle),seedInfo,clearSeeds,field('Selection update',combine),field('Material mask name',maskName),maskActions,maskPictures,field('Saved material masks',savedSelect),useActions)
+ maskStep.append(el('h3','Define a material area'),el('p','Click exact opaque source pixels to collect RGB colors and optional connected seeds. This is a deterministic mask, not object recognition.'),maskZoom.field,maskView.outer,el('strong','Material layers'),maskLayerList,field('Exact material colors',chooseMaskColors),toggle('Use connected seed pixels',seedToggle),seedInfo,clearSeeds,field('Selection update',combine),field('Material mask name',maskName),maskActions,maskPictures,field('Saved material masks',savedSelect),useActions,refineDetails)
  brushStep.append(el('h3','Stamp native material details'),selectionInfo,presetDetails,el('p','Choose an editable raster stamp from your asset library. Transparent pixels in the native crop leave the target untouched. Create stamps using the normal canvas tools.'),field('Stamp source asset',stampAsset),field('Stamp source layer',stampLayer),stampZoom.field,sourceStamp.outer,group(field('Crop X (px)',sx),field('Crop Y (px)',sy),field('Crop width (px)',sw),field('Crop height (px)',sh)),field('Exact material colors',brushColors),targetZoom.field,targetView.outer,el('p','Click target pixels to define a path. Native dabs repeat at the chosen spacing; the preview shows actual output.'),pathInfo,undoPoint,clearPath,group(field('Stamp spacing (px)',spacing),field('Stamp rotation',rotation),field('Stamp variation',variation),field('Seed',seed),field('Contour margin (px)',margin)),previewBrush,applyBrush,brushPictures)
  const header=el('header');header.className='modular-header';header.append(el('h2','Material brush studio'),button('Close',()=>dialog.close()))
  work.append(tabBar,maskStep,brushStep,status);dialog.append(header,el('p',layer.name),work)
  dialog.addEventListener('close',()=>dialog.remove(),{once:true});document.body.append(dialog);dialog.showModal()
  seedInfo.textContent=t('Seed pixels: {count}.',{count:0});pathInfo.textContent=t('Path points: {count}.',{count:0});showStep(activeSelection?'brush':'mask');chooseStampAsset()
  safe(async()=>{verify();const {result}=await api('render.preview',{assetId:asset.id});verify();if(!dialog.open)return
-   maskView.set(result.data,asset.width,asset.height,Number(maskZoom.z.value));targetView.set(result.data,asset.width,asset.height,Number(targetZoom.z.value))
+   maskView.set(result.data,asset.width,asset.height,Number(maskZoom.z.value));refineView.set(result.data,asset.width,asset.height,Number(refineZoom.z.value));targetView.set(result.data,asset.width,asset.height,Number(targetZoom.z.value))
    await maskView.img.decode();if(!dialog.open)return;sampleCanvas.getContext('2d').drawImage(maskView.img,0,0);await loadStamp();await refreshMasks();await refreshPresets();updateSelectionInfo()
  })
 }

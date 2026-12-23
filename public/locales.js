@@ -1,5 +1,23 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Teal added · Orange removed · Muted retained · Violet protected and unchanged.": ["Firuzəyi: əlavə · Narıncı: silinmiş · Solğun: saxlanmış · Bənövşəyi: qorunan və dəyişməyən.", "Бирюзовый: добавлено · Оранжевый: удалено · Приглушённый: сохранено · Фиолетовый: защищено и не меняется."],
+  "Add selection pixels": ["Seçimə piksellər əlavə et", "Добавить пиксели выделения"],
+  "Subtract selection pixels": ["Seçimdən piksellər çıxar", "Вычесть пиксели выделения"],
+  "Named material mask delta overlay": ["Material maskasının dəyişiklik görüntüsü", "Наложение изменений именованной маски материала"],
+  "Mask refinement zoom": ["Maska redaktəsinin miqyası", "Масштаб уточнения маски"],
+  "Choose a saved mask and activate or create a canvas selection first.": ["Əvvəlcə saxlanmış maska seçin və kətan seçimini aktiv edin və ya yaradın.", "Сначала выберите сохранённую маску и активируйте или создайте выделение холста."],
+  "Added: {added}. Removed: {removed}. Retained: {retained}. Protected differences: {blocked}.": ["Əlavə: {added}. Silinmiş: {removed}. Saxlanmış: {retained}. Qorunan fərqlər: {blocked}.", "Добавлено: {added}. Удалено: {removed}. Сохранено: {retained}. Защищённых различий: {blocked}."],
+  "Preview saved mask update": ["Saxlanmış maska yeniləməsini önizlə", "Предпросмотр обновления сохранённой маски"],
+  "Apply saved mask update": ["Saxlanmış maska yeniləməsini tətbiq et", "Применить обновление сохранённой маски"],
+  "Saved mask updated. Active selection and artwork remain unchanged.": ["Saxlanmış maska yeniləndi. Aktiv seçim və rəsm dəyişmədi.", "Сохранённая маска обновлена. Активное выделение и рисунок не изменились."],
+  "Refine or update saved mask": ["Saxlanmış maskanı dəqiqləşdir və ya yenilə", "Уточнить или обновить сохранённую маску"],
+  "Activate the named mask, then paint add/subtract strokes on the current editable selection. Each stroke has one Undo. Preview and apply to update only the saved mask; the artwork is never painted.": ["Adlandırılmış maskanı aktiv edin, cari redaktə olunan seçimə əlavə/çıxarma vuruşları çəkin. Hər vuruş bir Undo-dur. Yalnız saxlanmış maskanı yeniləmək üçün önizləyin və tətbiq edin; rəsm heç vaxt rənglənmir.", "Активируйте именованную маску, затем добавляйте или вычитайте мазки текущего редактируемого выделения. Каждый мазок имеет одну отмену. Предпросмотр и применение обновляют только сохранённую маску; рисунок не меняется."],
+  "Mask refinement mode": ["Maska redaktə rejimi", "Режим уточнения маски"],
+  "Material mask update needs a binary selection (opaque white or transparent black)": ["Maska yeniləməsi ikili seçim (tam qeyri-şəffaf ağ və ya şəffaf qara) tələb edir.", "Обновлению маски нужно бинарное выделение (непрозрачный белый или прозрачный чёрный)."],
+  "Cannot replace a named material mask with an empty mask": ["Adlandırılmış material maskası boş maska ilə əvəz edilə bilməz.", "Именованную маску материала нельзя заменить пустой маской."],
+  "Material mask update changed; preview again": ["Maska yeniləməsi dəyişib; yenidən önizləyin.", "Обновление маски изменилось; обновите предпросмотр."],
+  "No unprotected material mask pixels would change": ["Qorunmayan maska pikselləri dəyişməyəcək.", "Ни один незащищённый пиксель маски не изменится."],
+
   "Choose material brush preset": ["Material fırçası reseptini seçin", "Выберите пресет материальной кисти"],
   "No saved brush loaded. The fields below define a custom brush.": ["Saxlanmış fırça yüklənməyib. Aşağıdakı sahələr fərdi fırçanı təyin edir.", "Сохранённая кисть не загружена. Поля ниже задают пользовательскую кисть."],
   "Ready source crop": ["Mənbə kəsimi hazırdır", "Исходная область готова"],
