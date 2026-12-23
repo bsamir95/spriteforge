@@ -1,0 +1,73 @@
+{
+  "projectId": "aeeae8e1-81e",
+  "assets": {
+    "street-lantern": {
+      "assetId": "05d4565f-cd0",
+      "width": 24,
+      "height": 32,
+      "layers": [
+        {
+          "name": "Mount plate and hook",
+          "id": "e68b008b-f94"
+        },
+        {
+          "name": "Warm glass",
+          "id": "abe1b6c7-969"
+        },
+        {
+          "name": "Metal cap and frame",
+          "id": "20d95484-aee"
+        },
+        {
+          "name": "Base finial",
+          "id": "0cf92a44-1d0"
+        }
+      ],
+      "pivot": [
+        0.8333333333333334,
+        0.15625
+      ],
+      "collision": null,
+      "source": "Drawing",
+      "strokes": 21,
+      "paths": 3
+    },
+    "produce-crates": {
+      "assetId": "93a83667-e25",
+      "width": 36,
+      "height": 32,
+      "layers": [
+        {
+          "name": "Ground shadow",
+          "id": "5f6b1fed-c85"
+        },
+        {
+          "name": "Lower crate",
+          "id": "178ce506-812"
+        },
+        {
+          "name": "Upper crate and produce",
+          "id": "d4a8bbf8-6e1"
+        },
+        {
+          "name": "Hanging linen",
+          "id": "da9d57b2-366"
+        }
+      ],
+      "pivot": [
+        0.5,
+        0.84375
+      ],
+      "collision": {
+        "x": 5,
+        "y": 19,
+        "width": 27,
+        "height": 10
+      },
+      "source": "Drawing",
+      "strokes": 42,
+      "paths": 0
+    }
+  },
+  "exactReopen": true
+}
