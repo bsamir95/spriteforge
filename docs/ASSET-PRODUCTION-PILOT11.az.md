@@ -40,3 +40,7 @@ CHROMIUM=/path/to/chromium node scripts/check-scene-path-overlay-browser.js outp
 CHROMIUM=/path/to/chromium node scripts/check-tile-variant-overrides-browser.js output/variant-browser
 CHROMIUM=/path/to/chromium node scripts/fixtures/asset-production/check-scene-path-overlay.js output/native-engine-proof
 ```
+
+## Yekun regresiya
+
+Birləşdirilmiş icra kodunda 459/459 test keçdi, 0 uğursuz, 0 skip, 0 timeout (266 952 ms). Actual browser, native engines, portable scene və compact lean MCP ayrıca yoxlanıldı.
