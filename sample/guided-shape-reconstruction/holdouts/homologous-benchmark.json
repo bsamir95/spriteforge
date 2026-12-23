@@ -1,0 +1,281 @@
+{
+  "paired-windows": {
+    "sourceCommit": "ab33a61",
+    "sourcePath": "sample/asset-production-pro/pilot13-buildings/windows-paired.png",
+    "sourceSha256": "0145c8c9e02d3e0cbe23dfa6ac57a109a9dc06f12136603887b32b87a7c55a61",
+    "sourceRGBA": "e5418d1a5ecf28c96d3e4ca7c08510bfed00fea681aab8158193dd349cc97faa",
+    "donorRect": [
+      24,
+      62,
+      18,
+      23
+    ],
+    "targetRect": [
+      77,
+      62,
+      18,
+      23
+    ],
+    "holeRect": [
+      82,
+      67,
+      9,
+      10
+    ],
+    "status": "ready",
+    "damage": {
+      "targetPixels": 90,
+      "exactRepairPixels": 0,
+      "missingAlphaRecovered": 0,
+      "falsePositiveOutsideMask": 0,
+      "alphaOutsideExact": true,
+      "newRGBAs": [],
+      "sourceOutsideRepairExact": true,
+      "changedPixels": 0,
+      "rgbaSha256": "8c489a57c873be89365ec5adcaa0f15b653db145e462d21690bfa9544c74698c"
+    },
+    "proposal": {
+      "targetPixels": 90,
+      "exactRepairPixels": 90,
+      "missingAlphaRecovered": 90,
+      "falsePositiveOutsideMask": 0,
+      "alphaOutsideExact": true,
+      "newRGBAs": [],
+      "sourceOutsideRepairExact": true,
+      "changedPixels": 90,
+      "rgbaSha256": "e5418d1a5ecf28c96d3e4ca7c08510bfed00fea681aab8158193dd349cc97faa"
+    },
+    "opaqueControlStatus": "target-not-empty",
+    "opaqueControlUnchanged": true,
+    "candidates": [
+      {
+        "transform": "translate",
+        "contextCompared": 324,
+        "contextExact": 324,
+        "opaqueContextPairs": 324,
+        "exactVisibleContextColors": 6,
+        "donorFullyOpaque": true,
+        "eligible": true,
+        "patchSha256": "5292d81c520986b0ffc9477523fe68985a05926fd837a196478d0f9c67e133b9",
+        "forcedMetrics": {
+          "targetPixels": 90,
+          "exactRepairPixels": 90,
+          "missingAlphaRecovered": 90,
+          "falsePositiveOutsideMask": 0,
+          "alphaOutsideExact": true,
+          "newRGBAs": [],
+          "sourceOutsideRepairExact": true,
+          "changedPixels": 90,
+          "rgbaSha256": "e5418d1a5ecf28c96d3e4ca7c08510bfed00fea681aab8158193dd349cc97faa"
+        }
+      },
+      {
+        "transform": "reflect-x",
+        "contextCompared": 324,
+        "contextExact": 312,
+        "opaqueContextPairs": 324,
+        "exactVisibleContextColors": 6,
+        "donorFullyOpaque": true,
+        "eligible": false,
+        "patchSha256": "a2ded664bd79e9ca134a6515d43df1d3a9ec3ae24d90491939add69f7b7b6ddf",
+        "forcedMetrics": {
+          "targetPixels": 90,
+          "exactRepairPixels": 60,
+          "missingAlphaRecovered": 90,
+          "falsePositiveOutsideMask": 0,
+          "alphaOutsideExact": true,
+          "newRGBAs": [],
+          "sourceOutsideRepairExact": true,
+          "changedPixels": 90,
+          "rgbaSha256": "4c6e61163fe983e481239768d0f2ed6269905f3f5cc991dacdf683de4eacb3e6"
+        }
+      }
+    ]
+  },
+  "paired-gate-posts": {
+    "sourceCommit": "ab33a61",
+    "sourcePath": "sample/asset-production-pro/pilot13-village-fence/modular-gate-closed.png",
+    "sourceSha256": "0dd1dde0c0ad3a8bbc04f2f14787463d8ed3ffc0612de51c6e5d2c506e33409b",
+    "sourceRGBA": "e59f341a2215c7412dbcc08b3588b2a690bc018e7aa38ba338e953ef10130ee6",
+    "donorRect": [
+      7,
+      15,
+      7,
+      20
+    ],
+    "targetRect": [
+      103,
+      15,
+      7,
+      20
+    ],
+    "holeRect": [
+      104,
+      21,
+      5,
+      9
+    ],
+    "status": "ready",
+    "damage": {
+      "targetPixels": 45,
+      "exactRepairPixels": 0,
+      "missingAlphaRecovered": 0,
+      "falsePositiveOutsideMask": 0,
+      "alphaOutsideExact": true,
+      "newRGBAs": [],
+      "sourceOutsideRepairExact": true,
+      "changedPixels": 0,
+      "rgbaSha256": "eb1ea65092a118f9035c5468ba10f9507d9bd4bd07d8b7f9335247b3168f9406"
+    },
+    "proposal": {
+      "targetPixels": 45,
+      "exactRepairPixels": 45,
+      "missingAlphaRecovered": 45,
+      "falsePositiveOutsideMask": 0,
+      "alphaOutsideExact": true,
+      "newRGBAs": [],
+      "sourceOutsideRepairExact": true,
+      "changedPixels": 45,
+      "rgbaSha256": "e59f341a2215c7412dbcc08b3588b2a690bc018e7aa38ba338e953ef10130ee6"
+    },
+    "opaqueControlStatus": "target-not-empty",
+    "opaqueControlUnchanged": true,
+    "candidates": [
+      {
+        "transform": "translate",
+        "contextCompared": 95,
+        "contextExact": 95,
+        "opaqueContextPairs": 95,
+        "exactVisibleContextColors": 7,
+        "donorFullyOpaque": true,
+        "eligible": true,
+        "patchSha256": "785ae33e0b05673ee6a8d325769c4f1af8a51caab761e1b97ec6f94290127f61",
+        "forcedMetrics": {
+          "targetPixels": 45,
+          "exactRepairPixels": 45,
+          "missingAlphaRecovered": 45,
+          "falsePositiveOutsideMask": 0,
+          "alphaOutsideExact": true,
+          "newRGBAs": [],
+          "sourceOutsideRepairExact": true,
+          "changedPixels": 45,
+          "rgbaSha256": "e59f341a2215c7412dbcc08b3588b2a690bc018e7aa38ba338e953ef10130ee6"
+        }
+      },
+      {
+        "transform": "reflect-x",
+        "contextCompared": 95,
+        "contextExact": 59,
+        "opaqueContextPairs": 95,
+        "exactVisibleContextColors": 6,
+        "donorFullyOpaque": true,
+        "eligible": false,
+        "patchSha256": "405690f694fe1a1ff45b2aea680c2a8125493c944069752f911b3026ff143cb8",
+        "forcedMetrics": {
+          "targetPixels": 45,
+          "exactRepairPixels": 9,
+          "missingAlphaRecovered": 45,
+          "falsePositiveOutsideMask": 0,
+          "alphaOutsideExact": true,
+          "newRGBAs": [],
+          "sourceOutsideRepairExact": true,
+          "changedPixels": 45,
+          "rgbaSha256": "b06d57fdd589e720dfcd74dbe8cd11411c0d20c2c818ad5fa627d953c084063c"
+        }
+      }
+    ]
+  },
+  "asymmetric-sign": {
+    "sourceCommit": "ab33a61",
+    "sourcePath": "sample/asset-production-pro/pilot13-village-fence/market-sign.png",
+    "sourceSha256": "812030c880f8c108bd3fb0e1ce3f8546abcfa9cbb7eade03ce025f52968e4220",
+    "sourceRGBA": "c63556a0b19dab5dfc01d2b758b94607156aeb1e57d3552a9f3e84812de8060d",
+    "donorRect": [
+      7,
+      3,
+      8,
+      4
+    ],
+    "targetRect": [
+      15,
+      12,
+      8,
+      4
+    ],
+    "holeRect": [
+      17,
+      13,
+      3,
+      2
+    ],
+    "status": "no-exact-homologous-context",
+    "damage": {
+      "targetPixels": 6,
+      "exactRepairPixels": 0,
+      "missingAlphaRecovered": 0,
+      "falsePositiveOutsideMask": 0,
+      "alphaOutsideExact": true,
+      "newRGBAs": [],
+      "sourceOutsideRepairExact": true,
+      "changedPixels": 0,
+      "rgbaSha256": "cca660958c09d38efd7e6f357a92bf287a1afc83cc5eedd3adf08ab5b0166ba8"
+    },
+    "proposal": {
+      "targetPixels": 6,
+      "exactRepairPixels": 0,
+      "missingAlphaRecovered": 0,
+      "falsePositiveOutsideMask": 0,
+      "alphaOutsideExact": true,
+      "newRGBAs": [],
+      "sourceOutsideRepairExact": true,
+      "changedPixels": 0,
+      "rgbaSha256": "cca660958c09d38efd7e6f357a92bf287a1afc83cc5eedd3adf08ab5b0166ba8"
+    },
+    "opaqueControlStatus": "target-not-empty",
+    "opaqueControlUnchanged": true,
+    "candidates": [
+      {
+        "transform": "translate",
+        "contextCompared": 26,
+        "contextExact": 2,
+        "opaqueContextPairs": 26,
+        "exactVisibleContextColors": 1,
+        "donorFullyOpaque": true,
+        "eligible": false,
+        "patchSha256": "fd749385d58918b57e360f621c136f6e83f5e4ea048860256af255f7badf4101",
+        "forcedMetrics": {
+          "targetPixels": 6,
+          "exactRepairPixels": 0,
+          "missingAlphaRecovered": 6,
+          "falsePositiveOutsideMask": 0,
+          "alphaOutsideExact": true,
+          "newRGBAs": [],
+          "sourceOutsideRepairExact": true,
+          "changedPixels": 6,
+          "rgbaSha256": "6b0e6a7b709c4030c8d033c755e546bd6a599f70189145942f75896eaa78bbc4"
+        }
+      },
+      {
+        "transform": "reflect-x",
+        "contextCompared": 26,
+        "contextExact": 2,
+        "opaqueContextPairs": 26,
+        "exactVisibleContextColors": 1,
+        "donorFullyOpaque": true,
+        "eligible": false,
+        "patchSha256": "fd749385d58918b57e360f621c136f6e83f5e4ea048860256af255f7badf4101",
+        "forcedMetrics": {
+          "targetPixels": 6,
+          "exactRepairPixels": 0,
+          "missingAlphaRecovered": 6,
+          "falsePositiveOutsideMask": 0,
+          "alphaOutsideExact": true,
+          "newRGBAs": [],
+          "sourceOutsideRepairExact": true,
+          "changedPixels": 6,
+          "rgbaSha256": "6b0e6a7b709c4030c8d033c755e546bd6a599f70189145942f75896eaa78bbc4"
+        }
+      }
+    ]
+  }
+}

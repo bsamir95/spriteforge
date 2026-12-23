@@ -1,0 +1,56 @@
+{
+  "source": "Dungeon Crawl Stone Soup contributing artists, CC0 release",
+  "license": "CC0-1.0",
+  "sourceCommit": "a6ea1655db5c044829d9eea19a232fa6fcac87b0",
+  "sourcePath": "releases/Nov-2015/dngn/gateways/stone_arch.png",
+  "sourceURL": "https://github.com/crawl/tiles/blob/a6ea1655db5c044829d9eea19a232fa6fcac87b0/releases/Nov-2015/dngn/gateways/stone_arch.png",
+  "licenseURL": "https://github.com/crawl/tiles/blob/a6ea1655db5c044829d9eea19a232fa6fcac87b0/README.md",
+  "unknownLicenseList": "https://github.com/crawl/tiles/blob/a6ea1655db5c044829d9eea19a232fa6fcac87b0/TILES_UNDER_UNKNOWN_LICENSE.md",
+  "sourceOriginalSHA256": "e28bc8f93107133c51b96c67261214900adad24bf8a462836f9f3af2fde46ceb",
+  "canonicalIntactSHA256": "8b10c994794963c36e7739d58977777259a69ba092bc8d2e94022b69afa58833",
+  "damagedSHA256": "cfc9806a244c0e3ec9fe2f40178cbc11a1b3c3739adc54f339a379173a137fd3",
+  "targetMaskSHA256": "45a918db85f453eab76346d6fa5f06b0fe0ef00a1f31e87ad16d9c2d76059942",
+  "donorMaskSHA256": "56b16a48768c6633242bd008f2317b2ecf3cb623b9285071178d3dbecbc179d0",
+  "protectedComplementSHA256": "307f026418aa4737f9673172646142b4bfe0e50e9bf704b1729e8201e7ac5ad5",
+  "dimensions": [
+    32,
+    32
+  ],
+  "visiblePixels": 710,
+  "partialAlpha": 0,
+  "colors": 11,
+  "damageRectsXYXYExclusive": [
+    [
+      27,
+      21,
+      32,
+      32
+    ],
+    [
+      24,
+      27,
+      27,
+      32
+    ]
+  ],
+  "damageVisiblePixels": 70,
+  "donorTransform": {
+    "translateX": 23,
+    "translateY": 0,
+    "mirror": false
+  },
+  "excluded": {
+    "asymmetricLintelRows": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "transparentDoorOpening": "x9..22,y9..27 and x10..21,y28..31 (except intact edge)",
+    "note": "all pixels outside explicit target mask protected. Donor and transform manually chosen from repetitive left/right masonry motif, not inferred."
+  }
+}
