@@ -16,7 +16,7 @@ const geometry=z.discriminatedUnion('shape',[
 ])
 const part=z.strictObject({name:label,materialHint:z.enum(allowedMaterials).default('unknown'),
  regionIds:z.array(id).min(1).max(16).optional(),geometry:z.array(geometry).min(1).max(16).optional()})
-const reviewShape={...packetShape,packetFingerprint:stamp,parts:z.array(part).min(2).max(6)}
+const reviewShape={...packetShape,packetFingerprint:stamp,omitProtected:z.boolean().default(false),parts:z.array(part).min(2).max(6)}
 const example={assetId:'reference',layerId:'artwork',mode:'color-family'}
 const reviewExample={...example,packetFingerprint:'0'.repeat(64),parts:[
  {name:'Canopy',materialHint:'fabric',geometry:[{op:'add',shape:'rect',x:0,y:0,width:30,height:12}]},
@@ -76,7 +76,7 @@ register('reference_vision.packet',
   const e=evidence(c,o),{source,extracted,packetFingerprint}=e,{sheet,layout,unsafePixels}=gridSheet(c,o,e)
   return {mimeType:'image/png',fileName:'reference-vision-packet.png',data:encode(sheet),packetFingerprint,
    sourceFingerprint:source.sourceFingerprint,reviewedVersion:c.row.version,width:source.w,height:source.h,
-   regions:extracted.top.map(({id,pixels,bounds},i)=>({number:i+1,id,pixels,bounds})),allowedMaterials,layout,unsafePixels,
+   regions:extracted.top.map(({id,pixels,bounds,queue},i)=>({number:i+1,id,pixels,bounds,protectedPixels:queue.reduce((n,index)=>n+(source.protection?.data[index*4+3]?1:0),0)})),allowedMaterials,layout,unsafePixels,
    regionOmittedPixels:extracted.omittedPixels,guardMeaning:'Magenta marks protected, overlapping, partial-alpha or obscured source pixels. Never include these.',
    coordinateMeaning:'Native pixel edges, top-left origin; rectangle width/height are half-open, polygon fill tests pixel centers.'}
  },'read')
@@ -110,8 +110,8 @@ function review(c,o){
  const e=evidence(c,o),{source,extracted,packetFingerprint}=e
  check(o.packetFingerprint===packetFingerprint,'The vision packet changed; generate a new packet','CONFLICT')
  const {w,h,raw,others,protection,before,sourceFingerprint}=source
- let work=0,omittedTransparentPixels=0
- const masks=[],notes=[]
+ let work=0,omittedTransparentPixels=0,omittedProtectedPixels=0
+ const protectedOmissions=new Set(),masks=[],notes=[]
  for(const proposal of o.parts){
   const selected=new Uint8Array(w*h)
   check(proposal.regionIds?.length||proposal.geometry?.some(g=>g.op==='add'),'Each part requires a region or an add geometry operation')
@@ -135,34 +135,44 @@ function review(c,o){
     if(g.shape==='rect'||inPolygon(g.points,x+.5,y+.5))selected[y*w+x]=value
   }
   const mask=bitmap(w,h)
-  let clipped=0
+  let clipped=0,protectedClipped=0
   for(let i=0;i<selected.length;i++)if(selected[i]){
    const at=i*4
+   // Explicit opt-in subtracts saved protection only. Never use protection
+   // as a way to excuse hidden, overlapping, or partial-alpha artwork.
+   if(o.omitProtected&&protection?.data[at+3]){
+    check(!others.data[at+3],'A selected region overlaps another visible layer')
+    check(raw.data[at+3]===0||(raw.data[at+3]===255&&before.data.readUInt32BE(at)===raw.data.readUInt32BE(at)&&before.data.readUInt32BE(at)!==others.data.readUInt32BE(at)),
+      'A selected protected region contains translucent, obscured or non-contributing pixels')
+    protectedClipped++;protectedOmissions.add(i);continue
+   }
    // Only genuine empty canvas padding may be dropped, never hidden or
    // guarded artwork. The exact number is exposed before apply.
    if(!raw.data[at+3]&&!others.data[at+3]&&!before.data[at+3]&&!protection?.data[at+3]){clipped++;continue}
    validatePixel(source,at)
    mask.data.writeUInt32BE(0xffffffff,at)
   }
-  omittedTransparentPixels+=clipped
+  omittedTransparentPixels+=clipped;omittedProtectedPixels+=protectedClipped
   masks.push({name:proposal.name,mask:encode(mask),sourceFingerprint})
-  notes.push({materialHint:proposal.materialHint,omittedTransparentPixels:clipped})
+  notes.push({materialHint:proposal.materialHint,omittedTransparentPixels:clipped,omittedProtectedPixels:protectedClipped})
  }
  const args={assetId:o.assetId,layerId:o.layerId,mode:o.mode,useExamples:false,expectedVersion:o.expectedVersion,parts:masks}
  const inner=tools.get('reference_component.multi_preview').run(c,args)
- const fingerprint=digest(JSON.stringify(['reference-vision-review-v1',packetFingerprint,o.parts,inner.fingerprint,notes]))
- return {args,inner,notes,omittedTransparentPixels,sourceFingerprint,packetFingerprint,fingerprint}
+ const fingerprint=digest(JSON.stringify(['reference-vision-review-v1',packetFingerprint,o.parts,o.omitProtected,inner.fingerprint,notes]))
+ return {args,inner,notes,omittedTransparentPixels,omittedProtectedPixels,uniqueOmittedProtectedPixels:protectedOmissions.size,sourceFingerprint,packetFingerprint,fingerprint}
 }
 register('reference_vision.review',
- 'Locally validate 2–6 client-proposed named parts against the reviewed packet. Use region IDs and/or ordered native rect/polygon add/subtract operations (including holes). True empty padding is clipped and counted; unsafe artwork or overlap rejects the proposal. Material hints are unverified and never stored. Read-only contact sheet; no external provider.',
+ 'Locally validate 2–6 client-proposed named parts against the reviewed packet. Use region IDs and/or ordered native rect/polygon add/subtract operations (including holes). True empty padding is clipped and counted. An explicit omitProtected:true subtracts known saved protection only, with exact counts and unchanged remainder; other unsafe artwork or overlap still rejects the proposal. Material hints are unverified and never stored. Read-only contact sheet; no external provider.',
  reviewShape,reviewExample,(c,o)=>{
-  const {inner,notes,omittedTransparentPixels,sourceFingerprint,packetFingerprint,fingerprint}=review(c,o)
-  return {...inner,parts:inner.parts.map((p,i)=>({...p,...notes[i]})),omittedTransparentPixels,sourceFingerprint,packetFingerprint,fingerprint}
+  const {inner,notes,omittedTransparentPixels,omittedProtectedPixels,uniqueOmittedProtectedPixels,sourceFingerprint,packetFingerprint,fingerprint}=review(c,o)
+  return {...inner,parts:inner.parts.map((p,i)=>({...p,...notes[i]})),omittedTransparentPixels,omittedProtectedPixels,uniqueOmittedProtectedPixels,omitProtected:o.omitProtected,sourceFingerprint,packetFingerprint,fingerprint}
  },'read')
 register('reference_vision.apply',
  'Only after explicit user approval, save the exact validated vision review as one editable duplicate with one Undo. Requires current packet/review fingerprint, version and approved:true. No material hint is written to the project.',
  {...reviewShape,fingerprint:stamp,approved:z.literal(true)}, {...reviewExample,approved:true},(c,o)=>{
   const r=review(c,o)
   check(r.fingerprint===o.fingerprint,'The proposed vision review changed; review again','CONFLICT')
-  return tools.get('reference_component.multi_apply').run(c,{...r.args,fingerprint:r.inner.fingerprint})
+  const saved=tools.get('reference_component.multi_apply').run(c,{...r.args,fingerprint:r.inner.fingerprint})
+  return {...saved,parts:saved.parts.map((p,i)=>({...p,omittedProtectedPixels:r.notes[i].omittedProtectedPixels,omittedTransparentPixels:r.notes[i].omittedTransparentPixels})),
+    omitProtected:o.omitProtected,omittedProtectedPixels:r.omittedProtectedPixels,uniqueOmittedProtectedPixels:r.uniqueOmittedProtectedPixels,omittedTransparentPixels:r.omittedTransparentPixels}
  })

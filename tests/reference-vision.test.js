@@ -123,3 +123,39 @@ test('SDK and compact/lean native MCP packet and JSON review return one image, n
   }
  }finally{await client.close();sdk.close()}
 })
+
+test('explicit omitProtected subtracts only reviewed guards and binds opt-in to fingerprint',t=>{
+ const {e,call,a,art,packet,request}=start(t)
+ const p0=packet(),opts0=request(p0)
+ const strict0=call('reference_vision.review',opts0).result
+ const opt0=call('reference_vision.review',{...opts0,omitProtected:true}).result
+ assert.equal(opt0.omittedProtectedPixels,0)
+ assert.equal(opt0.data,strict0.data)
+ assert.notEqual(opt0.fingerprint,strict0.fingerprint)
+ assert.equal(e.call('reference_vision.apply',{...opts0,approved:true,omitProtected:true,fingerprint:strict0.fingerprint}).error.code,'CONFLICT')
+ call('selection.create_mask',{assetId:a.id,mode:'rectangle',x:12,y:10,width:1,height:1})
+ const guard=call('protected_regions.save',{assetId:a.id,name:'Fixed edge'}).result.regionId
+ const p=packet(),opts=request(p)
+ assert.ok(p.regions.some(r=>r.protectedPixels>0))
+ assert.match(e.call('reference_vision.review',opts).error.message,/protection/)
+ const v=call('reference_vision.review',{...opts,omitProtected:true})
+ assert.equal(v.version,p.reviewedVersion)
+ assert.equal(v.result.omittedProtectedPixels,1)
+ assert.equal(v.result.uniqueOmittedProtectedPixels,1)
+ assert.deepEqual(v.result.parts.map(p=>p.omittedProtectedPixels),[1,0])
+ assert.equal(v.result.omitProtected,true)
+ const sheet=decode64(v.result.data),rem=v.result.layout.cells[1],canopy=v.result.layout.cells[2]
+ assert.deepEqual(get(sheet,rem.x+12,rem.y+10),get(art,12,10))
+ assert.equal(get(sheet,canopy.x+12,canopy.y+10)[3],0)
+ const saved=call('reference_vision.apply',{...opts,omitProtected:true,approved:true,fingerprint:v.result.fingerprint})
+ const id=saved.result.assetId
+ assert.equal(call('render.preview',{assetId:id}).result.data,png(art).toString('base64'))
+ assert.deepEqual(call('protected_regions.list',{assetId:id}).result.regions.map(p=>p.id),[guard])
+ assert.deepEqual(get(decode64(call('render.preview',{assetId:id,layerId:saved.result.residualLayerId}).result.data),12,10),get(art,12,10))
+ call('history.undo')
+ assert.equal(e.call('asset.inspect',{assetId:id}).ok,false)
+ // A guard cannot hide overlap or partial-alpha errors in the same pixels.
+ const overlay=call('layer.create',{assetId:a.id,name:'Overlap guard'}).result.layerId
+ call('draw.stroke',{assetId:a.id,layerId:overlay,kind:'rectangle',filled:true,color:'#ffffff80',points:[[12,10],[12,10]]})
+ assert.match(e.call('reference_vision.review',{...request(),omitProtected:true}).error.message,/overlaps another visible layer/)
+})
