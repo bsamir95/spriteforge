@@ -1,0 +1,2331 @@
+{
+  "sourceSha256": "6c528ac3f67ad0b9774808e8acf0f13a10d2b23c8e4a4774b977a226aba927ed",
+  "sceneName": "Pilot19 gameplay-scale market stop",
+  "sceneSize": [
+    640,
+    448
+  ],
+  "placedProps": 32,
+  "uniqueProps": 18,
+  "style": {
+    "palette": [
+      "#221e32",
+      "#44344e",
+      "#65546b",
+      "#897786",
+      "#ab98a0",
+      "#ccbcb8",
+      "#e7ddd0",
+      "#fff8e8",
+      "#602734",
+      "#993e39",
+      "#c64a35",
+      "#e96b36",
+      "#f99b45",
+      "#f7c453",
+      "#fbe283",
+      "#fff3b0",
+      "#102f34",
+      "#1d5040",
+      "#317148",
+      "#519142",
+      "#79ae45",
+      "#a3c94e",
+      "#cde35d",
+      "#edf68a",
+      "#202b50",
+      "#344579",
+      "#4466ab",
+      "#518ed1",
+      "#64bdeb",
+      "#74d7d4",
+      "#a1ebdc",
+      "#d6faf0",
+      "#392444",
+      "#624272",
+      "#90549f",
+      "#c081c9",
+      "#e99bc4",
+      "#f2798a",
+      "#c35463",
+      "#823848"
+    ],
+    "locked": false,
+    "references": [],
+    "masters": [],
+    "id": "main",
+    "name": "Quiet farmstead",
+    "version": 2,
+    "primary": "Detailed pixel art",
+    "secondary": "Rustic",
+    "atmosphere": "Mature rustic village",
+    "perspective": "Three-quarter",
+    "tileSize": 32,
+    "pixelScale": 1,
+    "worldScale": 32,
+    "lighting": "Upper left",
+    "shadow": "Lower right",
+    "outline": 1,
+    "outlineColor": "#221e32",
+    "shading": "Clustered",
+    "constraints": [],
+    "forbidden": [],
+    "materials": {},
+    "notes": ""
+  },
+  "items": [
+    {
+      "assetId": "7f44da95-99c",
+      "name": "Hawthorn farmstead",
+      "group": "building",
+      "canvas": [
+        143,
+        112
+      ],
+      "opaqueBounds": {
+        "x": 2,
+        "y": 4,
+        "w": 138,
+        "h": 103
+      },
+      "metadata": {
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter"
+      },
+      "opaque": 9780,
+      "partial": 0,
+      "transparent": 6236,
+      "opaqueColors": 19,
+      "hueFamilies": {
+        "red-brown": 61.61,
+        "yellow-ochre": 29.84,
+        "neutral": 5.13,
+        "cyan-green": 1.78,
+        "green": 1.65
+      },
+      "lightness": {
+        "p10": 39.17,
+        "median": 49.45,
+        "p90": 76.25
+      },
+      "chroma": {
+        "median": 18.87,
+        "p90": 26.31
+      },
+      "boundary": {
+        "pixels": 415,
+        "medianL": 44.23,
+        "interiorMedianL": 49.45,
+        "darkPct": 0,
+        "interiorDarkPct": 0,
+        "topColors": [
+          {
+            "color": "#53664c",
+            "pct": 36.14
+          },
+          {
+            "color": "#b18a63",
+            "pct": 18.31
+          },
+          {
+            "color": "#8c5d51",
+            "pct": 9.16
+          },
+          {
+            "color": "#a58b70",
+            "pct": 7.71
+          },
+          {
+            "color": "#947252",
+            "pct": 6.75
+          },
+          {
+            "color": "#725740",
+            "pct": 6.27
+          },
+          {
+            "color": "#9d6957",
+            "pct": 5.78
+          },
+          {
+            "color": "#79534b",
+            "pct": 4.34
+          }
+        ]
+      },
+      "detail": {
+        "neighborPairs": 19312,
+        "distinctPct": 26.23,
+        "highDeltaE15Pct": 11.2,
+        "veryHighDeltaE25Pct": 4.57,
+        "averageDeltaE": 4.09
+      },
+      "palette": [
+        {
+          "color": "#cfb99a",
+          "pct": 21.97
+        },
+        {
+          "color": "#9d6957",
+          "pct": 20.19
+        },
+        {
+          "color": "#79534b",
+          "pct": 13.96
+        },
+        {
+          "color": "#8c5d51",
+          "pct": 8.63
+        },
+        {
+          "color": "#918c7b",
+          "pct": 5.81
+        },
+        {
+          "color": "#725740",
+          "pct": 5.32
+        },
+        {
+          "color": "#b18a63",
+          "pct": 4.55
+        },
+        {
+          "color": "#a58b70",
+          "pct": 3.4
+        }
+      ],
+      "rgbaSha256": "61f879c58cd0db54f1339daa4cb342c64ec083cd4db84528b8ac0d6460461eb1",
+      "heightVsPlayer": 3.81
+    },
+    {
+      "assetId": "75599a3e-9e5",
+      "name": "Shingle workshop",
+      "group": "building",
+      "canvas": [
+        95,
+        81
+      ],
+      "opaqueBounds": {
+        "x": 2,
+        "y": 4,
+        "w": 90,
+        "h": 72
+      },
+      "metadata": {
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter"
+      },
+      "opaque": 5136,
+      "partial": 0,
+      "transparent": 2559,
+      "opaqueColors": 17,
+      "hueFamilies": {
+        "red-brown": 61.45,
+        "yellow-ochre": 20.07,
+        "neutral": 13.94,
+        "cyan-green": 2.36,
+        "green": 2.18
+      },
+      "lightness": {
+        "p10": 39.17,
+        "median": 49.45,
+        "p90": 60.27
+      },
+      "chroma": {
+        "median": 19.3,
+        "p90": 27.62
+      },
+      "boundary": {
+        "pixels": 287,
+        "medianL": 48.06,
+        "interiorMedianL": 49.45,
+        "darkPct": 0,
+        "interiorDarkPct": 0,
+        "topColors": [
+          {
+            "color": "#53664c",
+            "pct": 36.24
+          },
+          {
+            "color": "#b18a63",
+            "pct": 31.36
+          },
+          {
+            "color": "#727368",
+            "pct": 10.45
+          },
+          {
+            "color": "#947252",
+            "pct": 9.76
+          },
+          {
+            "color": "#725740",
+            "pct": 5.92
+          },
+          {
+            "color": "#9d6957",
+            "pct": 2.09
+          },
+          {
+            "color": "#8c5d51",
+            "pct": 1.74
+          },
+          {
+            "color": "#51483e",
+            "pct": 0.7
+          }
+        ]
+      },
+      "detail": {
+        "neighborPairs": 10106,
+        "distinctPct": 34.78,
+        "highDeltaE15Pct": 12.84,
+        "veryHighDeltaE25Pct": 4.49,
+        "averageDeltaE": 5.04
+      },
+      "palette": [
+        {
+          "color": "#9d6957",
+          "pct": 18.3
+        },
+        {
+          "color": "#918c7b",
+          "pct": 18.28
+        },
+        {
+          "color": "#727368",
+          "pct": 10.73
+        },
+        {
+          "color": "#b18a63",
+          "pct": 9.11
+        },
+        {
+          "color": "#725740",
+          "pct": 7.92
+        },
+        {
+          "color": "#947252",
+          "pct": 7.65
+        },
+        {
+          "color": "#79534b",
+          "pct": 7.44
+        },
+        {
+          "color": "#8c5d51",
+          "pct": 6.7
+        }
+      ],
+      "rgbaSha256": "e6b3141b2fecfc9de017b0c1f1ae16d8fd60c66421a0ecf38b68731e1a97bf4c",
+      "heightVsPlayer": 2.67
+    },
+    {
+      "assetId": "dc3e09f4-c37",
+      "name": "Meadow broadleaf",
+      "group": "tree",
+      "canvas": [
+        64,
+        80
+      ],
+      "opaqueBounds": {
+        "x": 3,
+        "y": 4,
+        "w": 59,
+        "h": 71
+      },
+      "metadata": {
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter"
+      },
+      "opaque": 2461,
+      "partial": 0,
+      "transparent": 2659,
+      "opaqueColors": 11,
+      "hueFamilies": {
+        "green": 80.25,
+        "neutral": 11.95,
+        "red-brown": 6.7,
+        "red-purple": 1.1
+      },
+      "lightness": {
+        "p10": 18.44,
+        "median": 39.24,
+        "p90": 61.91
+      },
+      "chroma": {
+        "median": 24.04,
+        "p90": 42.07
+      },
+      "boundary": {
+        "pixels": 220,
+        "medianL": 18.44,
+        "interiorMedianL": 39.24,
+        "darkPct": 96.36,
+        "interiorDarkPct": 30.21,
+        "topColors": [
+          {
+            "color": "#342a32",
+            "pct": 84.09
+          },
+          {
+            "color": "#28483d",
+            "pct": 12.27
+          },
+          {
+            "color": "#694936",
+            "pct": 1.36
+          },
+          {
+            "color": "#58804d",
+            "pct": 0.91
+          },
+          {
+            "color": "#b47b52",
+            "pct": 0.91
+          },
+          {
+            "color": "#896047",
+            "pct": 0.45
+          }
+        ]
+      },
+      "detail": {
+        "neighborPairs": 4765,
+        "distinctPct": 30.51,
+        "highDeltaE15Pct": 27.97,
+        "veryHighDeltaE25Pct": 8.23,
+        "averageDeltaE": 6.69
+      },
+      "palette": [
+        {
+          "color": "#58804d",
+          "pct": 27.39
+        },
+        {
+          "color": "#28483d",
+          "pct": 23.08
+        },
+        {
+          "color": "#3e6548",
+          "pct": 17.68
+        },
+        {
+          "color": "#342a32",
+          "pct": 11.95
+        },
+        {
+          "color": "#79a15a",
+          "pct": 11.21
+        },
+        {
+          "color": "#694936",
+          "pct": 3.21
+        },
+        {
+          "color": "#896047",
+          "pct": 1.79
+        },
+        {
+          "color": "#b47b52",
+          "pct": 1.46
+        }
+      ],
+      "rgbaSha256": "29c153a50cfd7f9b57e33a8dac2682cb324f7c72712a6f5a7e2ff8d80d68f2a6",
+      "heightVsPlayer": 2.63
+    },
+    {
+      "assetId": "13192cc8-045",
+      "name": "Twin-stem alder",
+      "group": "tree",
+      "canvas": [
+        64,
+        80
+      ],
+      "opaqueBounds": {
+        "x": 3,
+        "y": 2,
+        "w": 57,
+        "h": 74
+      },
+      "metadata": {
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter"
+      },
+      "opaque": 2320,
+      "partial": 0,
+      "transparent": 2800,
+      "opaqueColors": 11,
+      "hueFamilies": {
+        "green": 67.24,
+        "neutral": 15.69,
+        "red-brown": 15.65,
+        "red-purple": 1.42
+      },
+      "lightness": {
+        "p10": 18.44,
+        "median": 39.24,
+        "p90": 61.91
+      },
+      "chroma": {
+        "median": 24.04,
+        "p90": 42.07
+      },
+      "boundary": {
+        "pixels": 286,
+        "medianL": 18.44,
+        "interiorMedianL": 39.24,
+        "darkPct": 99.65,
+        "interiorDarkPct": 23.11,
+        "topColors": [
+          {
+            "color": "#342a32",
+            "pct": 89.16
+          },
+          {
+            "color": "#28483d",
+            "pct": 10.49
+          },
+          {
+            "color": "#694936",
+            "pct": 0.35
+          }
+        ]
+      },
+      "detail": {
+        "neighborPairs": 4444,
+        "distinctPct": 35.87,
+        "highDeltaE15Pct": 30.47,
+        "veryHighDeltaE25Pct": 11.18,
+        "averageDeltaE": 7.99
+      },
+      "palette": [
+        {
+          "color": "#79a15a",
+          "pct": 18.15
+        },
+        {
+          "color": "#3e6548",
+          "pct": 16.29
+        },
+        {
+          "color": "#342a32",
+          "pct": 15.69
+        },
+        {
+          "color": "#28483d",
+          "pct": 15.43
+        },
+        {
+          "color": "#58804d",
+          "pct": 11.81
+        },
+        {
+          "color": "#694936",
+          "pct": 8.75
+        },
+        {
+          "color": "#896047",
+          "pct": 5.56
+        },
+        {
+          "color": "#a9bc72",
+          "pct": 5.56
+        }
+      ],
+      "rgbaSha256": "b19a2ef4a7bd8e441b83f704fe1e6541e886ee512ea09103a98a750e925f2a3e",
+      "heightVsPlayer": 2.74
+    },
+    {
+      "assetId": "300c6ca2-97b",
+      "name": "Wind-bent alder",
+      "group": "tree",
+      "canvas": [
+        64,
+        80
+      ],
+      "opaqueBounds": {
+        "x": 3,
+        "y": 3,
+        "w": 59,
+        "h": 72
+      },
+      "metadata": {
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter"
+      },
+      "opaque": 2233,
+      "partial": 0,
+      "transparent": 2887,
+      "opaqueColors": 11,
+      "hueFamilies": {
+        "green": 68.92,
+        "neutral": 16.79,
+        "red-brown": 13.03,
+        "red-purple": 1.25
+      },
+      "lightness": {
+        "p10": 18.44,
+        "median": 39.24,
+        "p90": 61.91
+      },
+      "chroma": {
+        "median": 24.04,
+        "p90": 42.07
+      },
+      "boundary": {
+        "pixels": 276,
+        "medianL": 18.44,
+        "interiorMedianL": 39.24,
+        "darkPct": 99.64,
+        "interiorDarkPct": 28.31,
+        "topColors": [
+          {
+            "color": "#342a32",
+            "pct": 82.97
+          },
+          {
+            "color": "#28483d",
+            "pct": 16.67
+          },
+          {
+            "color": "#58804d",
+            "pct": 0.36
+          }
+        ]
+      },
+      "detail": {
+        "neighborPairs": 4270,
+        "distinctPct": 35.95,
+        "highDeltaE15Pct": 29.93,
+        "veryHighDeltaE25Pct": 10.3,
+        "averageDeltaE": 7.8
+      },
+      "palette": [
+        {
+          "color": "#28483d",
+          "pct": 19.08
+        },
+        {
+          "color": "#342a32",
+          "pct": 16.79
+        },
+        {
+          "color": "#79a15a",
+          "pct": 15.58
+        },
+        {
+          "color": "#58804d",
+          "pct": 14.82
+        },
+        {
+          "color": "#3e6548",
+          "pct": 13.84
+        },
+        {
+          "color": "#694936",
+          "pct": 7.03
+        },
+        {
+          "color": "#a9bc72",
+          "pct": 5.6
+        },
+        {
+          "color": "#896047",
+          "pct": 4.88
+        }
+      ],
+      "rgbaSha256": "85b1a66bc5e8d00b3da00113141952509bada0dd9e422bdc5c7294f75751ec3f",
+      "heightVsPlayer": 2.67
+    },
+    {
+      "assetId": "e198b16c-aae",
+      "name": "Wind-swept alder",
+      "group": "tree",
+      "canvas": [
+        64,
+        80
+      ],
+      "opaqueBounds": {
+        "x": 3,
+        "y": 4,
+        "w": 53,
+        "h": 72
+      },
+      "metadata": {
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter"
+      },
+      "opaque": 2000,
+      "partial": 0,
+      "transparent": 3120,
+      "opaqueColors": 11,
+      "hueFamilies": {
+        "green": 66.75,
+        "neutral": 16.85,
+        "red-brown": 15.05,
+        "red-purple": 1.35
+      },
+      "lightness": {
+        "p10": 18.44,
+        "median": 39.24,
+        "p90": 61.91
+      },
+      "chroma": {
+        "median": 24.04,
+        "p90": 42.07
+      },
+      "boundary": {
+        "pixels": 258,
+        "medianL": 18.44,
+        "interiorMedianL": 39.24,
+        "darkPct": 94.57,
+        "interiorDarkPct": 26.58,
+        "topColors": [
+          {
+            "color": "#342a32",
+            "pct": 81.4
+          },
+          {
+            "color": "#28483d",
+            "pct": 13.18
+          },
+          {
+            "color": "#b47b52",
+            "pct": 5.43
+          }
+        ]
+      },
+      "detail": {
+        "neighborPairs": 3817,
+        "distinctPct": 37.96,
+        "highDeltaE15Pct": 32.88,
+        "veryHighDeltaE25Pct": 12.58,
+        "averageDeltaE": 8.81
+      },
+      "palette": [
+        {
+          "color": "#79a15a",
+          "pct": 20.2
+        },
+        {
+          "color": "#28483d",
+          "pct": 17.15
+        },
+        {
+          "color": "#342a32",
+          "pct": 16.85
+        },
+        {
+          "color": "#3e6548",
+          "pct": 12.9
+        },
+        {
+          "color": "#58804d",
+          "pct": 10.15
+        },
+        {
+          "color": "#694936",
+          "pct": 9.25
+        },
+        {
+          "color": "#a9bc72",
+          "pct": 6.35
+        },
+        {
+          "color": "#b47b52",
+          "pct": 3.55
+        }
+      ],
+      "rgbaSha256": "b513be9467f14757dd5fd1157377938637c06119c49a569ab5b5e89feb2cafd1",
+      "heightVsPlayer": 2.67
+    },
+    {
+      "assetId": "f89b9839-428",
+      "name": "Meadow granite",
+      "group": "rock",
+      "canvas": [
+        40,
+        32
+      ],
+      "opaqueBounds": {
+        "x": 4,
+        "y": 3,
+        "w": 34,
+        "h": 27
+      },
+      "metadata": {
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter"
+      },
+      "opaque": 709,
+      "partial": 0,
+      "transparent": 571,
+      "opaqueColors": 10,
+      "hueFamilies": {
+        "neutral": 78,
+        "green": 14.39,
+        "red-purple": 4.51,
+        "yellow-ochre": 3.1
+      },
+      "lightness": {
+        "p10": 18.44,
+        "median": 44.51,
+        "p90": 67.85
+      },
+      "chroma": {
+        "median": 6.9,
+        "p90": 15.12
+      },
+      "boundary": {
+        "pixels": 94,
+        "medianL": 18.44,
+        "interiorMedianL": 44.51,
+        "darkPct": 96.81,
+        "interiorDarkPct": 16.59,
+        "topColors": [
+          {
+            "color": "#342a32",
+            "pct": 59.57
+          },
+          {
+            "color": "#28483d",
+            "pct": 34.04
+          },
+          {
+            "color": "#503c42",
+            "pct": 3.19
+          },
+          {
+            "color": "#51505b",
+            "pct": 3.19
+          }
+        ]
+      },
+      "detail": {
+        "neighborPairs": 1353,
+        "distinctPct": 40.28,
+        "highDeltaE15Pct": 20.4,
+        "veryHighDeltaE25Pct": 5.76,
+        "averageDeltaE": 7.18
+      },
+      "palette": [
+        {
+          "color": "#6b6870",
+          "pct": 19.18
+        },
+        {
+          "color": "#51505b",
+          "pct": 17.49
+        },
+        {
+          "color": "#ada49a",
+          "pct": 14.95
+        },
+        {
+          "color": "#8a8580",
+          "pct": 14.39
+        },
+        {
+          "color": "#342a32",
+          "pct": 11.99
+        },
+        {
+          "color": "#28483d",
+          "pct": 10.72
+        },
+        {
+          "color": "#503c42",
+          "pct": 4.51
+        },
+        {
+          "color": "#3e6548",
+          "pct": 3.39
+        }
+      ],
+      "rgbaSha256": "937797c95c3902932d2424a7d039f17baaa8e40e972e631de52669c6db172536",
+      "heightVsPlayer": 1
+    },
+    {
+      "assetId": "13bf78da-2cc",
+      "name": "Dwarf juniper",
+      "group": "small-vegetation",
+      "canvas": [
+        40,
+        40
+      ],
+      "opaqueBounds": {
+        "x": 3,
+        "y": 3,
+        "w": 35,
+        "h": 34
+      },
+      "metadata": {
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter"
+      },
+      "opaque": 726,
+      "partial": 0,
+      "transparent": 874,
+      "opaqueColors": 9,
+      "hueFamilies": {
+        "green": 76.31,
+        "neutral": 17.77,
+        "red-purple": 4.82,
+        "red-brown": 1.1
+      },
+      "lightness": {
+        "p10": 18.44,
+        "median": 39.24,
+        "p90": 61.91
+      },
+      "chroma": {
+        "median": 24.04,
+        "p90": 42.07
+      },
+      "boundary": {
+        "pixels": 107,
+        "medianL": 18.44,
+        "interiorMedianL": 39.24,
+        "darkPct": 100,
+        "interiorDarkPct": 37.64,
+        "topColors": [
+          {
+            "color": "#342a32",
+            "pct": 67.29
+          },
+          {
+            "color": "#28483d",
+            "pct": 32.71
+          }
+        ]
+      },
+      "detail": {
+        "neighborPairs": 1372,
+        "distinctPct": 42.57,
+        "highDeltaE15Pct": 37.97,
+        "veryHighDeltaE25Pct": 14.43,
+        "averageDeltaE": 10.57
+      },
+      "palette": [
+        {
+          "color": "#28483d",
+          "pct": 24.24
+        },
+        {
+          "color": "#79a15a",
+          "pct": 21.07
+        },
+        {
+          "color": "#3e6548",
+          "pct": 19.42
+        },
+        {
+          "color": "#342a32",
+          "pct": 17.77
+        },
+        {
+          "color": "#58804d",
+          "pct": 7.3
+        },
+        {
+          "color": "#503c42",
+          "pct": 4.82
+        },
+        {
+          "color": "#a9bc72",
+          "pct": 4.27
+        },
+        {
+          "color": "#896047",
+          "pct": 0.96
+        }
+      ],
+      "rgbaSha256": "2a643e8c44f121916061cd2479e88166bc46f58d1e3604b129be98e9debf20c0",
+      "heightVsPlayer": 1.26
+    },
+    {
+      "assetId": "a4aec1b2-369",
+      "name": "Woodland fern",
+      "group": "small-vegetation",
+      "canvas": [
+        24,
+        22
+      ],
+      "opaqueBounds": {
+        "x": 2,
+        "y": 2,
+        "w": 21,
+        "h": 19
+      },
+      "metadata": {
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter"
+      },
+      "opaque": 253,
+      "partial": 0,
+      "transparent": 275,
+      "opaqueColors": 7,
+      "hueFamilies": {
+        "green": 98.02,
+        "yellow-ochre": 1.98
+      },
+      "lightness": {
+        "p10": 35.34,
+        "median": 41.02,
+        "p90": 59.3
+      },
+      "chroma": {
+        "median": 23.61,
+        "p90": 30
+      },
+      "boundary": {
+        "pixels": 81,
+        "medianL": 41.02,
+        "interiorMedianL": 41.02,
+        "darkPct": 0,
+        "interiorDarkPct": 0,
+        "topColors": [
+          {
+            "color": "#45694b",
+            "pct": 48.15
+          },
+          {
+            "color": "#365b43",
+            "pct": 29.63
+          },
+          {
+            "color": "#506f4f",
+            "pct": 14.81
+          },
+          {
+            "color": "#7c9765",
+            "pct": 7.41
+          }
+        ]
+      },
+      "detail": {
+        "neighborPairs": 444,
+        "distinctPct": 43.69,
+        "highDeltaE15Pct": 27.48,
+        "veryHighDeltaE25Pct": 2.93,
+        "averageDeltaE": 6.97
+      },
+      "palette": [
+        {
+          "color": "#45694b",
+          "pct": 46.25
+        },
+        {
+          "color": "#7c9765",
+          "pct": 19.37
+        },
+        {
+          "color": "#365b43",
+          "pct": 13.83
+        },
+        {
+          "color": "#506f4f",
+          "pct": 9.09
+        },
+        {
+          "color": "#5b7d50",
+          "pct": 5.93
+        },
+        {
+          "color": "#9bb278",
+          "pct": 3.56
+        },
+        {
+          "color": "#7d7c58",
+          "pct": 1.98
+        }
+      ],
+      "rgbaSha256": "b25864e64ca4cfe891f61107822bf16c1cf0036b71b76c819484c482de928b8f",
+      "heightVsPlayer": 0.7
+    },
+    {
+      "assetId": "c01fe691-c12",
+      "name": "Low woodland bush",
+      "group": "small-vegetation",
+      "canvas": [
+        30,
+        24
+      ],
+      "opaqueBounds": {
+        "x": 3,
+        "y": 4,
+        "w": 26,
+        "h": 19
+      },
+      "metadata": {
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter"
+      },
+      "opaque": 404,
+      "partial": 0,
+      "transparent": 316,
+      "opaqueColors": 7,
+      "hueFamilies": {
+        "green": 99.26,
+        "yellow-ochre": 0.74
+      },
+      "lightness": {
+        "p10": 35.34,
+        "median": 43.71,
+        "p90": 59.3
+      },
+      "chroma": {
+        "median": 23.61,
+        "p90": 30
+      },
+      "boundary": {
+        "pixels": 69,
+        "medianL": 35.34,
+        "interiorMedianL": 48.85,
+        "darkPct": 0,
+        "interiorDarkPct": 0,
+        "topColors": [
+          {
+            "color": "#365b43",
+            "pct": 60.87
+          },
+          {
+            "color": "#506f4f",
+            "pct": 36.23
+          },
+          {
+            "color": "#45694b",
+            "pct": 2.9
+          }
+        ]
+      },
+      "detail": {
+        "neighborPairs": 759,
+        "distinctPct": 39.53,
+        "highDeltaE15Pct": 4.35,
+        "veryHighDeltaE25Pct": 0,
+        "averageDeltaE": 4.36
+      },
+      "palette": [
+        {
+          "color": "#45694b",
+          "pct": 26.24
+        },
+        {
+          "color": "#5b7d50",
+          "pct": 24.26
+        },
+        {
+          "color": "#365b43",
+          "pct": 20.3
+        },
+        {
+          "color": "#7c9765",
+          "pct": 15.84
+        },
+        {
+          "color": "#506f4f",
+          "pct": 11.14
+        },
+        {
+          "color": "#9bb278",
+          "pct": 1.49
+        },
+        {
+          "color": "#796c53",
+          "pct": 0.74
+        }
+      ],
+      "rgbaSha256": "085dbcfc24d79cd836f0a2c57e525c7788b959c7eab1781b0cbdae9bfa8ab897",
+      "heightVsPlayer": 0.7
+    },
+    {
+      "assetId": "3cee127a-2c2",
+      "name": "Woodland yellow wildflowers",
+      "group": "small-vegetation",
+      "canvas": [
+        20,
+        22
+      ],
+      "opaqueBounds": {
+        "x": 4,
+        "y": 2,
+        "w": 15,
+        "h": 19
+      },
+      "metadata": {
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter"
+      },
+      "opaque": 178,
+      "partial": 0,
+      "transparent": 262,
+      "opaqueColors": 7,
+      "hueFamilies": {
+        "green": 60.11,
+        "yellow-ochre": 39.89
+      },
+      "lightness": {
+        "p10": 41.02,
+        "median": 59.3,
+        "p90": 75.51
+      },
+      "chroma": {
+        "median": 30,
+        "p90": 41.32
+      },
+      "boundary": {
+        "pixels": 85,
+        "medianL": 43.71,
+        "interiorMedianL": 59.3,
+        "darkPct": 0,
+        "interiorDarkPct": 0,
+        "topColors": [
+          {
+            "color": "#b49b57",
+            "pct": 36.47
+          },
+          {
+            "color": "#45694b",
+            "pct": 30.59
+          },
+          {
+            "color": "#506f4f",
+            "pct": 21.18
+          },
+          {
+            "color": "#7c9765",
+            "pct": 7.06
+          },
+          {
+            "color": "#5b7d50",
+            "pct": 3.53
+          },
+          {
+            "color": "#d2b86d",
+            "pct": 1.18
+          }
+        ]
+      },
+      "detail": {
+        "neighborPairs": 289,
+        "distinctPct": 43.94,
+        "highDeltaE15Pct": 19.03,
+        "veryHighDeltaE25Pct": 1.38,
+        "averageDeltaE": 6.44
+      },
+      "palette": [
+        {
+          "color": "#45694b",
+          "pct": 23.03
+        },
+        {
+          "color": "#b49b57",
+          "pct": 23.03
+        },
+        {
+          "color": "#506f4f",
+          "pct": 22.47
+        },
+        {
+          "color": "#d2b86d",
+          "pct": 13.48
+        },
+        {
+          "color": "#7c9765",
+          "pct": 11.8
+        },
+        {
+          "color": "#e7cd89",
+          "pct": 3.37
+        },
+        {
+          "color": "#5b7d50",
+          "pct": 2.81
+        }
+      ],
+      "rgbaSha256": "1a5c40618b63ab64cc9a431ae474f4b4f96ac074b9514853df75c36ce6190edb",
+      "heightVsPlayer": 0.7
+    },
+    {
+      "assetId": "d4f10171-7d0",
+      "name": "Meadow tuft",
+      "group": "small-vegetation",
+      "canvas": [
+        20,
+        18
+      ],
+      "opaqueBounds": {
+        "x": 2,
+        "y": 2,
+        "w": 17,
+        "h": 15
+      },
+      "metadata": {
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter"
+      },
+      "opaque": 136,
+      "partial": 0,
+      "transparent": 224,
+      "opaqueColors": 6,
+      "hueFamilies": {
+        "green": 100
+      },
+      "lightness": {
+        "p10": 35.34,
+        "median": 43.71,
+        "p90": 59.3
+      },
+      "chroma": {
+        "median": 23.61,
+        "p90": 30
+      },
+      "boundary": {
+        "pixels": 60,
+        "medianL": 41.02,
+        "interiorMedianL": 48.85,
+        "darkPct": 0,
+        "interiorDarkPct": 0,
+        "topColors": [
+          {
+            "color": "#365b43",
+            "pct": 48.33
+          },
+          {
+            "color": "#506f4f",
+            "pct": 20
+          },
+          {
+            "color": "#45694b",
+            "pct": 15
+          },
+          {
+            "color": "#7c9765",
+            "pct": 11.67
+          },
+          {
+            "color": "#5b7d50",
+            "pct": 5
+          }
+        ]
+      },
+      "detail": {
+        "neighborPairs": 224,
+        "distinctPct": 44.2,
+        "highDeltaE15Pct": 23.21,
+        "veryHighDeltaE25Pct": 7.14,
+        "averageDeltaE": 7.17
+      },
+      "palette": [
+        {
+          "color": "#365b43",
+          "pct": 29.41
+        },
+        {
+          "color": "#5b7d50",
+          "pct": 21.32
+        },
+        {
+          "color": "#45694b",
+          "pct": 18.38
+        },
+        {
+          "color": "#7c9765",
+          "pct": 16.91
+        },
+        {
+          "color": "#506f4f",
+          "pct": 11.76
+        },
+        {
+          "color": "#9bb278",
+          "pct": 2.21
+        }
+      ],
+      "rgbaSha256": "2fa6390746b260941f13c3fca9bae6490e0f779d8c2e892b1c83caeaf893ee35",
+      "heightVsPlayer": 0.56
+    },
+    {
+      "assetId": "eb8f2d40-afc",
+      "name": "yard-woodpile",
+      "group": "woodpile",
+      "canvas": [
+        35,
+        22
+      ],
+      "opaqueBounds": {
+        "x": 2,
+        "y": 2,
+        "w": 32,
+        "h": 19
+      },
+      "metadata": {
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter"
+      },
+      "opaque": 496,
+      "partial": 0,
+      "transparent": 274,
+      "opaqueColors": 6,
+      "hueFamilies": {
+        "red-brown": 60.89,
+        "yellow-ochre": 22.78,
+        "green": 16.33
+      },
+      "lightness": {
+        "p10": 35.24,
+        "median": 40.66,
+        "p90": 60.29
+      },
+      "chroma": {
+        "median": 19.39,
+        "p90": 27.79
+      },
+      "boundary": {
+        "pixels": 84,
+        "medianL": 35.24,
+        "interiorMedianL": 40.66,
+        "darkPct": 0,
+        "interiorDarkPct": 0,
+        "topColors": [
+          {
+            "color": "#5d5143",
+            "pct": 50
+          },
+          {
+            "color": "#506f4f",
+            "pct": 38.1
+          },
+          {
+            "color": "#b18a64",
+            "pct": 9.52
+          },
+          {
+            "color": "#775a44",
+            "pct": 2.38
+          }
+        ]
+      },
+      "detail": {
+        "neighborPairs": 937,
+        "distinctPct": 39.06,
+        "highDeltaE15Pct": 17.93,
+        "veryHighDeltaE25Pct": 5.44,
+        "averageDeltaE": 6.64
+      },
+      "palette": [
+        {
+          "color": "#775a44",
+          "pct": 33.06
+        },
+        {
+          "color": "#5d5143",
+          "pct": 21.17
+        },
+        {
+          "color": "#506f4f",
+          "pct": 16.33
+        },
+        {
+          "color": "#947153",
+          "pct": 13.91
+        },
+        {
+          "color": "#b18a64",
+          "pct": 13.91
+        },
+        {
+          "color": "#c8a478",
+          "pct": 1.61
+        }
+      ],
+      "rgbaSha256": "b9532dda69f8b13d6f5f79603a08344c60e32f6e692e890befbdd2b7ff5b2168",
+      "heightVsPlayer": 0.7
+    },
+    {
+      "assetId": "6cb1b5b4-e07",
+      "name": "Modular three-span gate opening",
+      "group": "fence",
+      "canvas": [
+        116,
+        42
+      ],
+      "opaqueBounds": {
+        "x": 5,
+        "y": 14,
+        "w": 106,
+        "h": 24
+      },
+      "metadata": {
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter"
+      },
+      "opaque": 1288,
+      "partial": 0,
+      "transparent": 3584,
+      "opaqueColors": 8,
+      "hueFamilies": {
+        "red-brown": 81.06,
+        "green": 13.35,
+        "yellow-ochre": 5.59
+      },
+      "lightness": {
+        "p10": 24.81,
+        "median": 40.87,
+        "p90": 61.52
+      },
+      "chroma": {
+        "median": 20.56,
+        "p90": 30.56
+      },
+      "boundary": {
+        "pixels": 478,
+        "medianL": 24.81,
+        "interiorMedianL": 44.24,
+        "darkPct": 69.46,
+        "interiorDarkPct": 10.86,
+        "topColors": [
+          {
+            "color": "#49372f",
+            "pct": 69.46
+          },
+          {
+            "color": "#506f4f",
+            "pct": 29.71
+          },
+          {
+            "color": "#b88c63",
+            "pct": 0.84
+          }
+        ]
+      },
+      "detail": {
+        "neighborPairs": 2312,
+        "distinctPct": 43.69,
+        "highDeltaE15Pct": 28.29,
+        "veryHighDeltaE25Pct": 14.27,
+        "averageDeltaE": 10.2
+      },
+      "palette": [
+        {
+          "color": "#49372f",
+          "pct": 32.61
+        },
+        {
+          "color": "#795a43",
+          "pct": 19.25
+        },
+        {
+          "color": "#506f4f",
+          "pct": 13.35
+        },
+        {
+          "color": "#b88c63",
+          "pct": 13.04
+        },
+        {
+          "color": "#9a7150",
+          "pct": 10.71
+        },
+        {
+          "color": "#d0ac80",
+          "pct": 5.59
+        },
+        {
+          "color": "#856148",
+          "pct": 4.19
+        },
+        {
+          "color": "#624933",
+          "pct": 1.24
+        }
+      ],
+      "rgbaSha256": "1b479e94f62c16610de6600eab7e77fadc13092b01e333464cf56f448d8f4e94",
+      "heightVsPlayer": 0.89
+    },
+    {
+      "assetId": "3e66b98b-f12",
+      "name": "Young leafy garden row",
+      "group": "garden",
+      "canvas": [
+        32,
+        18
+      ],
+      "opaqueBounds": {
+        "x": 2,
+        "y": 5,
+        "w": 25,
+        "h": 11
+      },
+      "metadata": {
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter"
+      },
+      "opaque": 102,
+      "partial": 0,
+      "transparent": 474,
+      "opaqueColors": 6,
+      "hueFamilies": {
+        "green": 76.47,
+        "red-brown": 23.53
+      },
+      "lightness": {
+        "p10": 41.02,
+        "median": 48.85,
+        "p90": 59.3
+      },
+      "chroma": {
+        "median": 29.72,
+        "p90": 30
+      },
+      "boundary": {
+        "pixels": 65,
+        "medianL": 52.13,
+        "interiorMedianL": 48.85,
+        "darkPct": 0,
+        "interiorDarkPct": 0,
+        "topColors": [
+          {
+            "color": "#94775c",
+            "pct": 35.38
+          },
+          {
+            "color": "#5b7d50",
+            "pct": 27.69
+          },
+          {
+            "color": "#7c9765",
+            "pct": 15.38
+          },
+          {
+            "color": "#596b46",
+            "pct": 9.23
+          },
+          {
+            "color": "#45694b",
+            "pct": 6.15
+          },
+          {
+            "color": "#9bb278",
+            "pct": 6.15
+          }
+        ]
+      },
+      "detail": {
+        "neighborPairs": 147,
+        "distinctPct": 36.05,
+        "highDeltaE15Pct": 7.48,
+        "veryHighDeltaE25Pct": 0,
+        "averageDeltaE": 4.75
+      },
+      "palette": [
+        {
+          "color": "#5b7d50",
+          "pct": 35.29
+        },
+        {
+          "color": "#94775c",
+          "pct": 23.53
+        },
+        {
+          "color": "#7c9765",
+          "pct": 17.65
+        },
+        {
+          "color": "#45694b",
+          "pct": 13.73
+        },
+        {
+          "color": "#596b46",
+          "pct": 5.88
+        },
+        {
+          "color": "#9bb278",
+          "pct": 3.92
+        }
+      ],
+      "rgbaSha256": "ed09435c6c39e6582b8a4c34a4fbdc2dc344ff3f0474e6d2edbeeda0d24b6a92",
+      "heightVsPlayer": 0.41
+    },
+    {
+      "assetId": "8a88fec0-254",
+      "name": "Canopied village handcart",
+      "group": "cart",
+      "canvas": [
+        76,
+        60
+      ],
+      "opaqueBounds": {
+        "x": 3,
+        "y": 6,
+        "w": 72,
+        "h": 51
+      },
+      "metadata": {
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter"
+      },
+      "opaque": 2691,
+      "partial": 0,
+      "transparent": 1869,
+      "opaqueColors": 20,
+      "hueFamilies": {
+        "red-brown": 52.14,
+        "neutral": 27.2,
+        "green": 15.42,
+        "yellow-ochre": 5.24
+      },
+      "lightness": {
+        "p10": 23.67,
+        "median": 36.21,
+        "p90": 65.1
+      },
+      "chroma": {
+        "median": 16.01,
+        "p90": 36.57
+      },
+      "boundary": {
+        "pixels": 237,
+        "medianL": 23.67,
+        "interiorMedianL": 36.34,
+        "darkPct": 63.29,
+        "interiorDarkPct": 17.24,
+        "topColors": [
+          {
+            "color": "#3d3737",
+            "pct": 54.85
+          },
+          {
+            "color": "#4d5942",
+            "pct": 31.65
+          },
+          {
+            "color": "#302e32",
+            "pct": 8.44
+          },
+          {
+            "color": "#b58c5e",
+            "pct": 4.22
+          },
+          {
+            "color": "#b3946d",
+            "pct": 0.42
+          },
+          {
+            "color": "#e2b77f",
+            "pct": 0.42
+          }
+        ]
+      },
+      "detail": {
+        "neighborPairs": 5225,
+        "distinctPct": 33.22,
+        "highDeltaE15Pct": 27.46,
+        "veryHighDeltaE25Pct": 10.78,
+        "averageDeltaE": 8.13
+      },
+      "palette": [
+        {
+          "color": "#4d5942",
+          "pct": 14.6
+        },
+        {
+          "color": "#3d3737",
+          "pct": 14.05
+        },
+        {
+          "color": "#624a39",
+          "pct": 11.41
+        },
+        {
+          "color": "#8d6849",
+          "pct": 10.44
+        },
+        {
+          "color": "#cb9264",
+          "pct": 9.14
+        },
+        {
+          "color": "#302e32",
+          "pct": 7.25
+        },
+        {
+          "color": "#ac7053",
+          "pct": 6.73
+        },
+        {
+          "color": "#b58c5e",
+          "pct": 6.09
+        }
+      ],
+      "rgbaSha256": "492f9ee2cbf85d31cd36f7639cf2a50a94c334075c7c9b989f1a1bcb87cb5266",
+      "heightVsPlayer": 1.89
+    },
+    {
+      "assetId": "38211a6b-dda",
+      "name": "Stacked produce crates with linen",
+      "group": "crate",
+      "canvas": [
+        36,
+        32
+      ],
+      "opaqueBounds": {
+        "x": 2,
+        "y": 5,
+        "w": 33,
+        "h": 25
+      },
+      "metadata": {
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter"
+      },
+      "opaque": 657,
+      "partial": 0,
+      "transparent": 495,
+      "opaqueColors": 15,
+      "hueFamilies": {
+        "red-brown": 58.9,
+        "neutral": 27.09,
+        "green": 10.81,
+        "yellow-ochre": 3.2
+      },
+      "lightness": {
+        "p10": 18.44,
+        "median": 44.43,
+        "p90": 70.86
+      },
+      "chroma": {
+        "median": 20.11,
+        "p90": 39.52
+      },
+      "boundary": {
+        "pixels": 90,
+        "medianL": 18.44,
+        "interiorMedianL": 55.82,
+        "darkPct": 96.67,
+        "interiorDarkPct": 18.87,
+        "topColors": [
+          {
+            "color": "#342a32",
+            "pct": 61.11
+          },
+          {
+            "color": "#28483d",
+            "pct": 35.56
+          },
+          {
+            "color": "#58804d",
+            "pct": 1.11
+          },
+          {
+            "color": "#94534d",
+            "pct": 1.11
+          },
+          {
+            "color": "#d9a36a",
+            "pct": 1.11
+          }
+        ]
+      },
+      "detail": {
+        "neighborPairs": 1254,
+        "distinctPct": 48.09,
+        "highDeltaE15Pct": 44.58,
+        "veryHighDeltaE25Pct": 34.69,
+        "averageDeltaE": 15.96
+      },
+      "palette": [
+        {
+          "color": "#342a32",
+          "pct": 22.98
+        },
+        {
+          "color": "#b47b52",
+          "pct": 22.22
+        },
+        {
+          "color": "#694936",
+          "pct": 14.92
+        },
+        {
+          "color": "#d9a36a",
+          "pct": 12.48
+        },
+        {
+          "color": "#28483d",
+          "pct": 6.54
+        },
+        {
+          "color": "#896047",
+          "pct": 6.39
+        },
+        {
+          "color": "#8a8580",
+          "pct": 3.35
+        },
+        {
+          "color": "#3e6548",
+          "pct": 3.04
+        }
+      ],
+      "rgbaSha256": "bb20be8b307eb4faa1a6a3d09548e68107aca582b71a0d4539a895f05f264000",
+      "heightVsPlayer": 0.93
+    },
+    {
+      "assetId": "be14ba76-64f",
+      "name": "Farmhouse lantern mount (native padded)",
+      "group": "lantern",
+      "canvas": [
+        16,
+        45
+      ],
+      "opaqueBounds": {
+        "x": 2,
+        "y": 2,
+        "w": 13,
+        "h": 19
+      },
+      "metadata": {
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter"
+      },
+      "opaque": 155,
+      "partial": 0,
+      "transparent": 565,
+      "opaqueColors": 8,
+      "hueFamilies": {
+        "neutral": 80.65,
+        "yellow-ochre": 13.55,
+        "red-brown": 5.81
+      },
+      "lightness": {
+        "p10": 18.44,
+        "median": 18.44,
+        "p90": 70.86
+      },
+      "chroma": {
+        "median": 7.22,
+        "p90": 39.52
+      },
+      "boundary": {
+        "pixels": 57,
+        "medianL": 18.44,
+        "interiorMedianL": 44.51,
+        "darkPct": 92.98,
+        "interiorDarkPct": 31.63,
+        "topColors": [
+          {
+            "color": "#342a32",
+            "pct": 92.98
+          },
+          {
+            "color": "#8a8580",
+            "pct": 5.26
+          },
+          {
+            "color": "#6b6870",
+            "pct": 1.75
+          }
+        ]
+      },
+      "detail": {
+        "neighborPairs": 266,
+        "distinctPct": 47.74,
+        "highDeltaE15Pct": 39.47,
+        "veryHighDeltaE25Pct": 28.95,
+        "averageDeltaE": 16.66
+      },
+      "palette": [
+        {
+          "color": "#342a32",
+          "pct": 54.19
+        },
+        {
+          "color": "#6b6870",
+          "pct": 10.32
+        },
+        {
+          "color": "#51505b",
+          "pct": 9.68
+        },
+        {
+          "color": "#e0b969",
+          "pct": 8.39
+        },
+        {
+          "color": "#8a8580",
+          "pct": 6.45
+        },
+        {
+          "color": "#d9a36a",
+          "pct": 5.81
+        },
+        {
+          "color": "#b18b52",
+          "pct": 3.87
+        },
+        {
+          "color": "#f1d79a",
+          "pct": 1.29
+        }
+      ],
+      "rgbaSha256": "9d9faa799b5d3522d5c9baf12c8ff8c56350956d6d427301f0d184a63cf903af",
+      "heightVsPlayer": 0.7
+    },
+    {
+      "assetId": "f50d6385-224",
+      "name": "Pilot15 village ground",
+      "group": "ground",
+      "canvas": [
+        640,
+        448
+      ],
+      "opaqueBounds": {
+        "x": 0,
+        "y": 0,
+        "w": 640,
+        "h": 448
+      },
+      "metadata": {
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter"
+      },
+      "opaque": 286720,
+      "partial": 0,
+      "transparent": 0,
+      "opaqueColors": 11,
+      "hueFamilies": {
+        "green": 95.95,
+        "red-brown": 4.03,
+        "yellow-ochre": 0.02,
+        "neutral": 0.01
+      },
+      "lightness": {
+        "p10": 52.04,
+        "median": 52.04,
+        "p90": 52.04
+      },
+      "chroma": {
+        "median": 26.78,
+        "p90": 26.78
+      },
+      "boundary": {
+        "pixels": 2172,
+        "medianL": 52.04,
+        "interiorMedianL": 52.04,
+        "darkPct": 0,
+        "interiorDarkPct": 0,
+        "topColors": [
+          {
+            "color": "#68845a",
+            "pct": 100
+          }
+        ]
+      },
+      "detail": {
+        "neighborPairs": 572352,
+        "distinctPct": 4.17,
+        "highDeltaE15Pct": 0.09,
+        "veryHighDeltaE25Pct": 0.08,
+        "averageDeltaE": 0.16
+      },
+      "palette": [
+        {
+          "color": "#68845a",
+          "pct": 91.98
+        },
+        {
+          "color": "#a68a6b",
+          "pct": 3.82
+        },
+        {
+          "color": "#6e895d",
+          "pct": 1.93
+        },
+        {
+          "color": "#647f57",
+          "pct": 1.62
+        },
+        {
+          "color": "#7c9765",
+          "pct": 0.24
+        },
+        {
+          "color": "#5c7652",
+          "pct": 0.18
+        },
+        {
+          "color": "#9d8163",
+          "pct": 0.11
+        },
+        {
+          "color": "#af9272",
+          "pct": 0.1
+        }
+      ],
+      "rgbaSha256": "2abf42c05f1a02a53da3050eb40981203266ad149959e9b60912eb0a49151311",
+      "heightVsPlayer": 16.59
+    },
+    {
+      "assetId": "9ff8c7bd-6d8",
+      "name": "Yard path · footprint contact",
+      "group": "path",
+      "canvas": [
+        640,
+        448
+      ],
+      "opaqueBounds": {
+        "x": 0,
+        "y": 162,
+        "w": 526,
+        "h": 181
+      },
+      "metadata": {
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 1,
+        "perspective": "Three-quarter"
+      },
+      "opaque": 15792,
+      "partial": 0,
+      "transparent": 270928,
+      "opaqueColors": 8,
+      "hueFamilies": {
+        "red-brown": 93.33,
+        "green": 6.27,
+        "yellow-ochre": 0.3,
+        "neutral": 0.1
+      },
+      "lightness": {
+        "p10": 59.29,
+        "median": 59.29,
+        "p90": 59.29
+      },
+      "chroma": {
+        "median": 21.45,
+        "p90": 21.45
+      },
+      "boundary": {
+        "pixels": 2048,
+        "medianL": 59.29,
+        "interiorMedianL": 59.29,
+        "darkPct": 0,
+        "interiorDarkPct": 0,
+        "topColors": [
+          {
+            "color": "#a68a6b",
+            "pct": 64.89
+          },
+          {
+            "color": "#607953",
+            "pct": 20.75
+          },
+          {
+            "color": "#596d4d",
+            "pct": 11.18
+          },
+          {
+            "color": "#9d8163",
+            "pct": 1.56
+          },
+          {
+            "color": "#af9272",
+            "pct": 1.32
+          },
+          {
+            "color": "#8b8879",
+            "pct": 0.2
+          },
+          {
+            "color": "#b69a78",
+            "pct": 0.05
+          },
+          {
+            "color": "#b6a083",
+            "pct": 0.05
+          }
+        ]
+      },
+      "detail": {
+        "neighborPairs": 30241,
+        "distinctPct": 4.3,
+        "highDeltaE15Pct": 0.05,
+        "veryHighDeltaE25Pct": 0.01,
+        "averageDeltaE": 0.2
+      },
+      "palette": [
+        {
+          "color": "#a68a6b",
+          "pct": 89.4
+        },
+        {
+          "color": "#607953",
+          "pct": 3.93
+        },
+        {
+          "color": "#af9272",
+          "pct": 2.4
+        },
+        {
+          "color": "#596d4d",
+          "pct": 2.34
+        },
+        {
+          "color": "#9d8163",
+          "pct": 1.53
+        },
+        {
+          "color": "#b69a78",
+          "pct": 0.2
+        },
+        {
+          "color": "#8b8879",
+          "pct": 0.1
+        },
+        {
+          "color": "#b6a083",
+          "pct": 0.1
+        }
+      ],
+      "rgbaSha256": "5ebd1d93d9dd72055b924fe36ba776f17d019d6699d2d30ae131c67784043e8f",
+      "heightVsPlayer": 6.7
+    },
+    {
+      "assetId": "7564a3cd-608",
+      "name": "Farmstead scale actor",
+      "group": "player",
+      "canvas": [
+        32,
+        32
+      ],
+      "opaqueBounds": {
+        "x": 5,
+        "y": 2,
+        "w": 23,
+        "h": 27
+      },
+      "metadata": {
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter"
+      },
+      "opaque": 437,
+      "partial": 0,
+      "transparent": 587,
+      "opaqueColors": 20,
+      "hueFamilies": {
+        "purple": 36.84,
+        "yellow-ochre": 22.88,
+        "green": 19.45,
+        "red-brown": 16.7,
+        "red-purple": 4.12
+      },
+      "lightness": {
+        "p10": 12.19,
+        "median": 27.59,
+        "p90": 63.56
+      },
+      "chroma": {
+        "median": 16.33,
+        "p90": 28.05
+      },
+      "boundary": {
+        "pixels": 80,
+        "medianL": 12.19,
+        "interiorMedianL": 38.41,
+        "darkPct": 100,
+        "interiorDarkPct": 40.34,
+        "topColors": [
+          {
+            "color": "#241c32",
+            "pct": 100
+          }
+        ]
+      },
+      "detail": {
+        "neighborPairs": 814,
+        "distinctPct": 52.95,
+        "highDeltaE15Pct": 47.05,
+        "veryHighDeltaE25Pct": 36.49,
+        "averageDeltaE": 20.04
+      },
+      "palette": [
+        {
+          "color": "#241c32",
+          "pct": 36.84
+        },
+        {
+          "color": "#6c6755",
+          "pct": 8.24
+        },
+        {
+          "color": "#526743",
+          "pct": 7.32
+        },
+        {
+          "color": "#324723",
+          "pct": 6.64
+        },
+        {
+          "color": "#4c4735",
+          "pct": 6.18
+        },
+        {
+          "color": "#54303a",
+          "pct": 4.12
+        },
+        {
+          "color": "#401e09",
+          "pct": 3.66
+        },
+        {
+          "color": "#895039",
+          "pct": 3.66
+        }
+      ],
+      "rgbaSha256": "fec4cf531db5fcecda4472f1162059f5832d4d13e3f9ad7f10a3746a847f70bf",
+      "heightVsPlayer": 1
+    }
+  ]
+}
