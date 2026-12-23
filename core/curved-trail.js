@@ -115,6 +115,15 @@ export function renderCurvedTrail(recipe, style={}) {
       const wear=field(x,y,22,seed+107)*.58+field(x,y,6,seed+131)*.42
       pixel=dry[wear>.69?3:wear>.43?2:1]
       const border=field(x,y,7,seed+103)*.7+field(x,y,3,seed+117)*.3
+      // Existing signed-distance gradient is a local inward normal, so
+      // upper-left lighting gives irregular shade only on the lower/right
+      // shoulder. This is a color treatment, never a coverage change.
+      const dx=distance[y*width+Math.min(width-1,x+1)]-distance[y*width+Math.max(0,x-1)]
+      const dy=distance[Math.min(height-1,y+1)*width+x]-distance[Math.max(0,y-1)*width+x]
+      const shadowSide=dx+dy<-.55
+      if(d<2.4&&shadowSide&&border>.28)pixel=mix(pixel,soil[0],.32)
+      else if(d<1.6&&!shadowSide&&border>.67)pixel=mix(pixel,soil[3],.28)
+
       // Short grass incursions hug only the edge. No continuous dark rim.
       if(d<.85&&border>.48) pixel=border>.61?green:verge
       else if(d<1.7&&border>.60)pixel=loam
