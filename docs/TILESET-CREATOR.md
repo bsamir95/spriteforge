@@ -137,6 +137,42 @@ The deterministic local shuffle reduces immediate repeated textures without forc
 
 Native artwork and reproducible example: `sample/asset-production-pro/pilot8-terrain-variants/`. Run `node scripts/fixtures/asset-production/replay-terrain-variations.js sample/asset-production-pro/pilot8-terrain-variants output/pilot8-proof` for three 32×32 stress maps and the existing playable courtyard, including ZIP and editable project roundtrips.
 
+### Natural material boundaries (opt-in)
+
+In **Build atlas from two PNG tiles → Natural material boundary**, select a strength of 1 (subtle), 2 (natural), or 3 (strong), and a deterministic seed. **Original boundary** is the default and reproduces the previous atlas. Optional guide colors bias the contour around clusters in the corresponding material. Enter only distinct six-digit HEX colors already present in that material (up to eight). A contact accent is an optional, sparse, one-pixel detail using an existing color from its chosen material.
+
+The same contract is available via SDK, CLI, REST and MCP:
+
+```json
+{
+  "baseTiles": {
+    "foregroundAssetId": "rocky-path-a",
+    "backgroundAssetId": "forest-grass-a",
+    "foregroundVariantAssetIds": ["rocky-path-b", "rocky-path-c"],
+    "backgroundVariantAssetIds": ["forest-grass-b", "forest-grass-c"],
+    "variants": true,
+    "boundary": {
+      "mode": "organic",
+      "strength": 2,
+      "seed": 97,
+      "foregroundGuideColors": ["#9a9180", "#7d7c6b"],
+      "backgroundGuideColors": ["#506f4f", "#7c9765"],
+      "contact": { "side": "foreground", "color": "#94775c" }
+    }
+  }
+}
+```
+
+Omit `boundary` to keep the previous exact output. All 47 masks keep identical outermost join pixels and material connectivity. Full material artwork is not changed. The generated atlas includes normalized `authored.boundary` provenance; include it when replaying the baked source PNG and its assignments. This is metadata for a baked atlas, not a recovery or authentication of the original guide textures. Linked recolor can change baked artwork without regenerating the original recipe.
+
+This is **local contour shaping inside 32px tiles**. It is not a continuous world-space spline renderer, and it does not remove the larger tile-grid steps. Prefer the lowest strength that improves the material; higher strength is not always visually better. The original tile sources remain editable. Inspect actual scale and the seams before accepting.
+
+### Radius brush and connected fill
+
+Use the map brush to draw/erase with a 1-, 3-, or 5-cell diamond footprint, or fill/erase a four-connected area; diagonal-only cells are not connected. A continuous stroke is one Undo. Inspect the actual resolved tile ID and mask after preview, including automatically selected material variations. This is read-only inspection, not a per-cell manual variant override.
+
+For a saved native tilemap, call `tilemap.paint` with `assetId`, `points`, `terrain: 0|1`, optional `radius: 0|1|2`, and `continuous: true` for a drag. For filling, pass exactly one seed point and `mode: "fill"`; radius is not used. UI and shared core use identical footprint/fill geometry. Existing point-only calls retain their behavior. Save and export the reviewed grid through the usual workflow.
+
 ## Update a linked atlas without rebuilding the map
 
 In **Tileset Creator → Recolor a linked atlas**, choose a saved authored Blob 47 atlas. Enter the source and replacement HEX colors. For one tile, enter its original source slot (0–55): its outer pixel border is not touched. Leave the slot empty to replace the color across all assigned artwork, including shared edges. Preview first; the editor lists the linked maps and scenes that would change. The same checks for compatible seams, role mapping, and palette still apply.
