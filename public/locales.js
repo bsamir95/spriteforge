@@ -1,5 +1,8 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Native path output zoom": ["Piksel-dəqiq cığır nəticəsinin miqyası", "Масштаб результата нативного пути"],
+  "Applying paints the existing raster layer in one Undo. Guide vertices and handles are not saved as editable vector paths.": ["Tətbiq etmə mövcud rastr qatını bir Undo ilə rəngləyir. Bələdçi təpələri və idarə nöqtələri redaktə olunan vektor cığırları kimi saxlanmır.", "Применение рисует на существующем растровом слое с одной операцией отмены. Направляющие вершины и ручки не сохраняются как редактируемые векторные пути."],
+
   "Native path has more than 128 source segments": ["Piksel-dəqiq cığır 128-dən çox ilkin seqmentə malikdir.", "Нативный путь содержит более 128 исходных сегментов."],
   "Closed contours require equal stroke widths.": ["Qapalı konturda xəttin başlanğıc və son enləri eyni olmalıdır.", "Замкнутые контуры требуют равной начальной и конечной ширины."],
   "Native path requires an aligned visible static normal-blend raster layer without transforms, masks or overrides (max 256px)": ["Piksel-dəqiq cığır üçün görünən, statik, normal tipli rastr qatı lazımdır: transformasiya, maska və kadr fərqi olmamalıdır (ən çox 256 px).", "Нативный путь требует видимый выровненный статический растровый слой без трансформаций, масок или переопределений, обычный режим смешивания (до 256 пк)."],

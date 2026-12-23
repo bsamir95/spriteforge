@@ -97,7 +97,10 @@ export function openNativePath({asset,layer,api,change,getVersion,sameProject,fo
    const {result,version}=await api('draw.native_path_preview',{...args,expectedVersion:initialVersion})
    if(!dialog.open)return;verify();if(version!==initialVersion)throw Error(t('Project changed; reopen native path.'))
    const image=el('img');image.src='data:image/png;base64,'+result.data;image.alt=t('Native path preview');image.style.width=asset.width+'px';image.style.height=asset.height+'px'
-   const figure=el('figure');figure.append(image,el('figcaption',t('Native composite: {width} × {height} px (1×).',asset)));pictures.append(figure)
+   const figure=el('figure'),caption=el('figcaption',t('Native composite: {width} × {height} px (1×).',asset));figure.append(image,caption);pictures.append(figure)
+   const outputZoom=el('select');outputZoom.append(...[1,2,4].map(n=>new Option(n+'×',String(n))))
+   outputZoom.onchange=()=>{const scale=Number(outputZoom.value);image.style.width=asset.width*scale+'px';image.style.height=asset.height*scale+'px';caption.textContent=scale===1?t('Native composite: {width} × {height} px (1×).',asset):t('Native dimensions {width} × {height} px · {scale}× zoom.',{width:asset.width,height:asset.height,scale})}
+   pictures.append(field('Native path output zoom',outputZoom))
    approved={...args,expectedVersion:initialVersion,fingerprint:result.fingerprint};apply.disabled=false
    status.textContent=t('Changed pixels: {changed}. Painted pixels: {painted}.',{changed:result.changedPixels,painted:result.paintPixels})
  }))
@@ -112,7 +115,7 @@ export function openNativePath({asset,layer,api,change,getVersion,sameProject,fo
    field('Selected contour',contourList),toggle('Closed contour',closed),contourActions,vertexCount,vertices,group(field('Vertex X (px)',vertexX),field('Vertex Y (px)',vertexY)),numericActions,
    el('p','Multiple closed contours use even-odd fill, so an inner contour can make a hole. Open paths require a stroke.'),toggle('Fill contour',fillEnabled),field('Fill color',fill),toggle('Stroke contour',strokeEnabled),
    group(field('Stroke color',stroke),field('Start width (px)',startWidth),field('End width (px)',endWidth)),controls,pictures,status)
- dialog.append(header,el('p',layer.name),work)
+ dialog.append(header,el('p',layer.name),el('p','Applying paints the existing raster layer in one Undo. Guide vertices and handles are not saved as editable vector paths.'),work)
  dialog.addEventListener('close',()=>dialog.remove(),{once:true});document.body.append(dialog);dialog.showModal();sync()
  safe(async()=>{verify();const {result}=await api('render.preview',{assetId:asset.id});if(dialog.open){verify();sourceImage.src='data:image/png;base64,'+result.data}})
 }
