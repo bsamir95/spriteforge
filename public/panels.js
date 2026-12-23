@@ -1,3 +1,4 @@
+import { openModularSpan, supportsModularSpan } from './modular-span-panel.js'
 import {
   $,
   B,
@@ -1849,7 +1850,7 @@ export async function panelAction(key, v, el) {
         ...(supportsPixelEffects(a, l)
           ? [['pixelEffects', 'wand-sparkles', 'Pixel effects']] : []),
         ...(supportsComponentAssembly(a)?[['componentAssembly','layers','Component assembly']]:[]),
-        ...(supportsModularAssembly(a)?[['modularAssembly','layers','Modular construction'],...(!a.approved?[['modularComponent','link','Component sockets']]:[])]:[]),
+        ...(supportsModularAssembly(a)?[['modularAssembly','layers','Modular construction'],...(supportsModularSpan(p.assets)?[['modularSpan','layers','Repeat modular span']]:[]),...(!a.approved?[['modularComponent','link','Component sockets']]:[])]:[]),
         ...(supportsNineSlice(a) ? [['nineSlice','scan','9-Slice panel']] : []),
         ['flip', 'flip-horizontal', 'Flip horizontal'],
         ['rotate', 'rotate-cw', 'Rotate layer'],
@@ -2844,6 +2845,9 @@ export async function panelAction(key, v, el) {
     }
     case 'modularComponent':
       if(supportsModularAssembly(a)&&!a.approved){const projectId=s.projectId;return openModularComponent({asset:a,api,change,t,getVersion:()=>s.version,sameProject:()=>s.projectId===projectId})}
+      return
+    case 'modularSpan':
+      if(supportsModularSpan(p.assets)){const projectId=s.projectId;return openModularSpan({asset:a,assets:p.assets,api,change,t,projectId,getVersion:()=>s.version,sameProject:()=>s.projectId===projectId})}
       return
     case 'modularAssembly':
       if(supportsModularAssembly(a)){const projectId=s.projectId;return openModularAssembly({asset:a,assets:p.assets,api,change,t,projectId,getVersion:()=>s.version,sameProject:()=>s.projectId===projectId})}

@@ -1,3 +1,4 @@
+import { supportsModularSpan } from './modular-span-panel.js'
 import { openReferenceWindow } from './reference-window.js'
 import { mirrorPoints, pencilPoints } from './draw-geometry.js'
 import { renderFirstUse } from './guidance.js'
@@ -356,7 +357,7 @@ function inspector() {
       ${supportsPixelEffects(a, l)
         ? B('pixelEffects', 'wand-sparkles', 'Pixel effects', 'outline', 'Pixel effects') : ''}
       ${supportsComponentAssembly(a)?B('componentAssembly','layers','Component assembly','outline','Component assembly'):''}
-      ${supportsModularAssembly(a)?B('modularAssembly','layers','Modular construction','outline','Modular construction')+(!a.approved?B('modularComponent','link','Component sockets','outline','Component sockets'):''):''}
+      ${supportsModularAssembly(a)?B('modularAssembly','layers','Modular construction','outline','Modular construction')+(supportsModularSpan(s.p.assets)?B('modularSpan','layers','Repeat modular span','outline','Repeat modular span'):'')+(!a.approved?B('modularComponent','link','Component sockets','outline','Component sockets'):''):''}
       ${supportsNineSlice(a) ? B('nineSlice','scan','9-Slice panel','outline','9-Slice panel') : ''}
       ${a.styleFamily
         ? B('styleFamily', 'shapes', 'Style Family', 'soft', 'Style Family')

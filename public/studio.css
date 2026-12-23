@@ -1729,3 +1729,5 @@ body.focus #first-use { display: none; }
 .modular-socket-mark{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;background:#251b32;border:1px solid #d5bbff;border-radius:50%;font-size:9px;line-height:1;color:white;width:13px;height:13px}
 .modular-socket-mark[data-active=true]{background:#8649bc;color:white;border-color:#fff}
 .modular-resolved{padding-left:20px;margin:8px 0;font-size:12px}
+.span-segment{min-width:0;border:1px solid var(--line);border-radius:6px;padding:8px;display:grid;gap:8px;margin:0}
+.span-step{margin:0;padding:6px 8px;border-radius:5px;background:var(--panel2,var(--line));font-variant-numeric:tabular-nums}
