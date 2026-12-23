@@ -56,7 +56,7 @@ dəstəkləməsi ayrıca tələbdir.
    əvvəlcədən aşkarlayır. Təklif avtomatik tətbiq edilmir.
 4. İstifadəçi ikinci baxış paketini hazırlayıb yenidən ayrıca razılıq
    verərək bir düzəliş sorğusu göndərə bilər. Cari baxışın fingerprint
-   dəyişərsə cavab etibarsız olur. Qeyri-müəyyən və qalan piksellər
+   dəyişərsə cavab etibarsız olur. Düzəliş hissələrin dəqiq adını və sırasını saxlamalıdır. Yeni və əvvəlki maskalar müqayisə edilir: əlavə edilən, çıxarılan, yenidən təyin edilən, dəyişməyən piksellər ayrıca göstərilir. Bu saylar semantik keyfiyyət balı deyil; əvvəlki yoxlanmış qaralamanı əlavə model sorğusu olmadan yerli olaraq bərpa etmək mümkündür. Qeyri-müəyyən və qalan piksellər
    ayrıca qalmalıdır.
 5. Yoxlanmış təklifə baxın, lazım olsa əl ilə düzəldin, yenidən
    yoxlayın və bir redaktə edilə bilən nüsxəni açıq şəkildə təsdiqləyin.
@@ -95,3 +95,33 @@ Compact MCP rejimində `system.invoke` istifadə edə bilərsiniz.
 Canlı provayder açarı və real hesabı bu mərhələnin lokal sınağında
 istifadə olunmur. Lokal mock ilə transport və proqram axınının keçməsi,
 real modelin həmin keyfiyyəti göstərəcəyinə zəmanət deyil.
+
+## Üç yeni orijinal referans — dondurulmuş müstəqil təkliflərin lokal HTTP replay sınağı
+
+56×56 tikiş maşını, həyət fəvvarəsi və kitab presi SpriteForge SDK ilə
+çəkilib. Müəllif hissə və material maskaları əvvəlcədən dondurulub.
+Müstəqil görüntü analitiki yalnız mənbəni, faktiki nömrələnmiş paketi,
+sonra faktiki yoxlanmış korreksiya paketini görüb; həqiqi maskaları
+görməyib. Analitikin JSON cavabları lokal mock HTTP serverdə yenidən
+verilib; bunlar xarici Vision modelinin canlı nəticələri deyil.
+
+| Referans | İlk düzgün material pikseli | İkinci düzgün | İlk yanlış | İkinci yanlış |
+|---|---:|---:|---:|---:|
+| Tikiş maşını | 997 | 1006 | 18 | 18 |
+| Fəvvarə | 1390 | 1463 | 38 | 75 |
+| Kitab presi | 644 | 651 | 98 | 98 |
+| Cəmi | 3031 | 3120 | 154 | 191 |
+
+4608 hədəf material pikseli. İlk baxış: 65,78% əhatə, 95,16% dəqiqlik.
+İkinci baxış: 67,71% əhatə, 94,23% dəqiqlik. Cəmi üç həndəsi əlavə
+və bir region təyinatı, sıfır istifadəçi əl müdaxiləsi. Fəvvarədə 37
+pirinç boru pikseli səhvən daş materialına daxil olub. Buna görə ikinci
+baxış avtomatik yaxşılaşdırma deyil; istifadəçi əvvəlki və sonrakı
+maskaları müqayisə etməlidir.
+
+Üçünün də ilkin və ikinci təklifi texniki qəbul olunub; qorunan piksellər
+və kompozit eyni, bir lokal təsdiq və tək Undo. Hər təklif və düzəliş
+bir sorğu olmaqla 6 mock HTTP sorğusu. Mənfi sınaqlar: yanlış material
+etiketi, kəsişmə, səhv fingerprint, köhnə baxış, yanlış host və
+sorğu zamanı real lokal dəyişiklik. Canlı provayder, real modelin
+keyfiyyəti, qiyməti, gecikməsi ayrıca sınaq tələb edir.
