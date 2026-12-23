@@ -67,13 +67,13 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     '<details id="base-boundary-panel"><summary>' + label('Natural material boundary') + '</summary>' +
     '<p class="muted">' + label('Shape the material edge inside each tile without moving shared borders. Compare the preview before saving. This is still a 32 px tile grid, not a freeform path.') + '</p>' +
     '<div class="split"><label class="control">' + label('Boundary strength') +
-    '<select name="baseBoundaryStrength"><option value="0">' + label('Original boundary') + '</option><option value="1">' + label('Subtle') + '</option><option value="2">' + label('Natural') + '</option><option value="3">' + label('Strong') + '</option></select></label>' +
+    '<select name="baseBoundaryStrength" aria-label="' + label('Boundary strength') + '"><option value="0">' + label('Original boundary') + '</option><option value="1">' + label('Subtle') + '</option><option value="2">' + label('Natural') + '</option><option value="3">' + label('Strong') + '</option></select></label>' +
     '<label class="control">' + label('Boundary seed') + '<input name="baseBoundarySeed" type="number" min="0" max="2147483647" step="1" value="0"></label></div>' +
     '<details><summary>' + label('Guide the material details (optional)') + '</summary><p class="muted">' +
     label('Enter up to eight existing hex colors per material, separated by commas. The boundary follows clusters of those colors; no new colors are created.') + '</p>' +
     '<label class="control">' + label('Foreground guide colors') + '<input name="baseForegroundGuides" placeholder="#A68A6B, #B69A78" maxlength="95" autocomplete="off"></label>' +
     '<label class="control">' + label('Background guide colors') + '<input name="baseBackgroundGuides" placeholder="#68845A, #7C9765" maxlength="95" autocomplete="off"></label>' +
-    '<div class="split"><label class="control">' + label('Contact accent (optional)') + '<select name="baseContactSide"><option value="">' + label('None') + '</option><option value="foreground">' + label('Foreground') + '</option><option value="background">' + label('Background') + '</option></select></label>' +
+    '<div class="split"><label class="control">' + label('Contact accent (optional)') + '<select name="baseContactSide" aria-label="' + label('Contact accent (optional)') + '"><option value="">' + label('None') + '</option><option value="foreground">' + label('Foreground') + '</option><option value="background">' + label('Background') + '</option></select></label>' +
     '<label class="control">' + label('Existing accent color') + '<input name="baseContactColor" placeholder="#845748" maxlength="7" autocomplete="off"></label></div>' +
     '<p class="muted">' + label('A restrained one-pixel edge accent uses a color already present in the selected material.') + '</p></details></details>' +
     '<label class="toggle"><input type="checkbox" name="repairBaseEdges">' + label('Repair mismatched outer edges') + '</label>' +
