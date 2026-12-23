@@ -141,9 +141,13 @@ export function renderBuilding(plan,appearance={},lockedPalette=undefined){
   // Every exterior wall is derived from exposed occupancy edges. No wall at
   // an enclosed-enclosed interior join. Gable end fills reach roof surface.
   const extWalls=plan.edges.filter(e=>e.kind==='room')
+  const facadeColor=e=>{
+    const east=e.side==='e'||e.side==='n'
+    return facade==='timber'?(east?P.woodD:P.wood):facade==='stone'?(east?P.stoneD:P.stone):east?P.plasterSide:P.plaster
+  }
   function drawWall(e){
     const g=groupByCell.get(KEY(e.x,e.y)),east=e.side==='e'||e.side==='n',H=g.wallHeight
-    const base=facade==='timber'?(east?P.woodD:P.wood):facade==='stone'?(east?P.stoneD:P.stone):east?P.plasterSide:P.plaster
+    const base=facadeColor(e)
     for(let t=0;t<cell;t++){
       const a=edgeAt(e,t),b=edgeAt(e,t+1),za=top(g,...a),zb=top(g,...b)
       face(1,e,t,t+1,0,za,0,zb,base)
@@ -174,7 +178,7 @@ export function renderBuilding(plan,appearance={},lockedPalette=undefined){
   const entryPool=porchSouth.length?porchSouth:south.length?south:[...extWalls,...openJoins].filter(e=>e.side==='e')
   const entry=entryPool[Math.floor(entryPool.length/2)],openings=[]
   function architecture(e,isDoor){
-    const H=e.wallHeight,doorW=Math.min(16,cell-2),w=isDoor?doorW:Math.min(12,cell-6),start=Math.floor((cell-w)/2),end=start+w,y0=isDoor?1:Math.max(9,Math.floor(H*.32)),h=isDoor?Math.min(26,H-5):Math.min(13,H-y0-5),y1=y0+h
+    const H=e.wallHeight,doorW=Math.min(16,cell-2),w=isDoor?doorW:Math.min(12,cell-6),start=Math.floor((cell-w)/2),end=start+w,y0=isDoor?1:Math.max(9,Math.floor(H*.32)),h=isDoor?Math.min(29,H-5):Math.min(13,H-y0-5),y1=y0+h
     if(h<5)return
     const paint=(a,b,z0,z1,col,bias=.003)=>face(3,e,a,b,z0,z1,z0,z1,col,bias)
     paint(start,end,y0,y1,P.woodD);paint(start+1,end-1,y0+1,y1-1,P.outline,.004)
@@ -271,10 +275,21 @@ export function renderBuilding(plan,appearance={},lockedPalette=undefined){
           quad(2,[...u,oa-1],[...v,ob-1],[...v,ob],[...u,oa],P.woodL,.015)
         }
         else {
-          // Join wall only for positive roof-height gap, no unnecessary
-          // seam on identical surfaces. Visible flashing closes raised face.
-          const na=top(n,...a),nb=top(n,...b)
-          face(2,e,t,t+1,Math.min(za,na),za,Math.min(zb,nb),zb,P.roofD,.011)
+          // Close only positive height gaps. The raised vertical plane is a
+          // wall/gable, not roofing: preserve the exposed room wall already
+          // drawn against an open porch, and use the facade material for a
+          // raised enclosed-enclosed junction. Roof-colored flashing is
+          // restricted to the actual one-pixel lower join.
+          const na=top(n,...a),nb=top(n,...b),la=Math.min(za,na),lb=Math.min(zb,nb)
+          if(g.kind==='room'&&n.kind==='room'){
+            face(1,e,t,t+1,la,za,lb,zb,facadeColor(e),.011)
+            face(1,e,t,t+1,Math.max(la,za-2),za,Math.max(lb,zb-2),zb,P.woodD,.012)
+          }else if(g.kind!=='room'){
+            // The exposed upper roof edge on an open structure is timber
+            // fascia, not a giant sheet of roof tile across the opening.
+            face(4,e,t,t+1,Math.max(la,za-2),za,Math.max(lb,zb-2),zb,P.woodD,.012)
+          }
+          face(2,e,t,t+1,la,Math.min(za,la+1),lb,Math.min(zb,lb+1),P.roofD,.013)
         }
       }
     }
@@ -296,6 +311,6 @@ export function renderBuilding(plan,appearance={},lockedPalette=undefined){
   const metadata={projection:{cellSize:cell,depthStep:cell/2,depthSkew:cell/4,offset:[offX,offY]},openings,doorFoot:openings.find(o=>o.kind==='door')?.foot??null,
     footprintPolygons:(plan.footprintRects??[]).map(polygon),collisionPolygons:(plan.collisionRects??[]).map(polygon),logicalCollisionRects:plan.collisionRects??[],
     collisionMode:'projected-row-strips',roofGroups:groups.map(g=>({id:g.id,roof:g.roof,kind:g.kind,wallHeight:g.wallHeight,cells:g.cells.map(c=>[c.x,c.y]),roomIds:[...new Set(g.cells.map(c=>c.roomId))]})),roomCount:plan.rooms.length,
-    chimneys:stacks.map(st=>({x:st.x,y:st.y,height:st.z})),joinMode:'continuous same-profile roof field; stepped flashing between differing profiles',enclosedWallFaces:extWalls.length+openJoins.length}
+    chimneys:stacks.map(st=>({x:st.x,y:st.y,height:st.z})),joinMode:'continuous same-profile roof field; material-bearing raised walls with narrow flashing between differing profiles',enclosedWallFaces:extWalls.length+openJoins.length}
   return {width,height,pivot,layers,collisionRects,metadata}
 }

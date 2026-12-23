@@ -2,7 +2,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {normalizeBuildingPlan} from '../core/building-footprint.js'
 import {renderBuilding,BUILDING_PALETTE} from '../core/building-render.js'
-import {bitmap,blit,bounds,png} from '../core/raster.js'
+import {bitmap,blit,bounds,png,get,color} from '../core/raster.js'
 import {createHash} from 'node:crypto'
 const room=(id,x,y,width,height,roof='gable-x',wallHeight=34,kind='room')=>({id,x,y,width,height,roof,wallHeight,kind})
 const render=(rooms,appearance={},lock=undefined)=>renderBuilding(normalizeBuildingPlan({width:8,height:8,rooms}),appearance,lock)
@@ -56,7 +56,7 @@ test('mixed roof wing, porch and terrace are real layers/metadata; enclosed coll
  assert.equal(v.metadata.roomCount,4);assert.equal(v.metadata.roofGroups.length,3)
  assert.ok(bounds(v.layers[4].image));assert.ok(bounds(v.layers[3].image))
  assert.equal(v.metadata.logicalCollisionRects.reduce((sum,q)=>sum+q.width*q.height,0),10)
- const door=v.metadata.openings.find(o=>o.kind==='door');assert.equal(door.side,'s');assert.equal(door.roomId,'main');assert.equal(door.nativeHeight,26);assert.ok(door.nativeWidth<=16)
+ const door=v.metadata.openings.find(o=>o.kind==='door');assert.equal(door.side,'s');assert.equal(door.roomId,'main');assert.equal(door.nativeHeight,29);assert.ok(door.nativeWidth<=16)
  assert.deepEqual(v.metadata.doorFoot,door.foot)
  assert.ok(v.collisionRects.length>0);assert.ok(v.collisionRects.every(r=>r.width<=64&&r.width%2===0&&r.height===8&&r.x>=0&&r.y>=0))
  assert.equal(v.metadata.collisionMode,'projected-row-strips')
@@ -69,4 +69,23 @@ test('appearance keeps pixel scale, no clipping, changed seed/style and rejects 
  assert.throws(()=>render(rooms,{roofPitch:16}),/appearance/)
  assert.throws(()=>render(rooms,{palette:{roof:'red'}}),/color/)
  assert.throws(()=>render(rooms,{},[]),/palette/)
+})
+
+test('raised enclosed roof join preserves facade above adjacent lower porch or room',()=>{
+ const main=room('high',0,0,2,1,'flat',44)
+ for(const kind of ['room','porch']){
+  const low=room('low',0,1,1,1,'flat',14,kind),v=render([main,low]),im=inspect(v)
+  // Independent projected sample at the exposed shared wall above the low
+  // roof and above the door lintel: x=8, y=24, z=35 world pixels.
+  const [ox,oy]=v.metadata.projection.offset,px=8-24/4+ox,py=24/2-35+oy
+  assert.deepEqual(get(v.layers[1].image,px,py),color(BUILDING_PALETTE.plaster))
+  assert.deepEqual(get(im,px,py),color(BUILDING_PALETTE.plaster))
+  assert.equal(get(v.layers[2].image,px,py)[3],0)
+  assert.equal(v.metadata.openings.find(o=>o.kind==='door').nativeHeight,29)
+  // Open porches are intentionally porous; enclosed-enclosed joins
+  // must have no silhouette holes.
+  if(kind==='room')assert.equal(enclosedAlphaHoles(im),0)
+ }
+ const lowRoom=render([room('small',0,0,2,2,'flat',24)])
+ assert.equal(lowRoom.metadata.openings.find(o=>o.kind==='door').nativeHeight,19)
 })
