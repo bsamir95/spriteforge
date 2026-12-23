@@ -243,7 +243,7 @@ func check_routes() -> void:
  }
  await page.evaluate(([x,y])=>window.spriteforgeProof.place(x,y,true),spawnPoint)
  await page.waitForTimeout(80)
- assert.deepEqual(errors,[]);await page.screenshot({path:join(folder,'constructor-phaser-runtime.png')});await page.locator('canvas').screenshot({path:join(folder,'constructor-native-runtime.png')})
+ assert.deepEqual(errors,[]);await page.screenshot({path:join(folder,'constructor-phaser-runtime.png')});await writeFile(join(folder,'constructor-native-runtime.png'),png({w:manifest.width,h:manifest.height,data:await canvas()}))
  await writeFile(join(folder,'constructor-godot.log'),imported+'\n'+structural+'\n'+physics+'\n'+godotRoutes)
  const report={nativeTiles:map.cells.length,props:manifest.props.length,footprints:boxes,godotNative:true,godotPhysics:physics.split('\n').filter(l=>l.startsWith('PASS:')),animatedActor:true,phaserFramebufferPixels:ground.w*ground.h,phaserVisiblePropSamples:sampled,actorCanvas:[actor.w,actor.h],actorVisibleSize:[visible.w,visible.h],nativeFootprintUnionExact:true,actualEngineRectanglesAndAnchorsExact:true,extendedCanonicalFootprints:extended,rendererExactPixels:rendererExact,worldExactPixels:worldExact,godotEntryAndClearRoutes:godotRoutes.split('\n').filter(l=>l.startsWith('PASS ')),phaserEntryStops:stops,phaserClearRoutes:clearPasses,phaserWholePropSortProbes:sortProbes,limitations:'Closed exterior thresholds only; collision rectangles are projected approximations of the logical footprint. No indoor doors, separate porch-column collision unless explicitly authored, per-layer occlusion or Godot graphical framebuffer asserted.'}
  await writeFile(join(folder,'constructor-runtime-proof.json'),JSON.stringify(report,null,2)+'\n');console.log(report)
