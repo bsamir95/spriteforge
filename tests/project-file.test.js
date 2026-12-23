@@ -90,3 +90,49 @@ test('character options change hair and equipment throughout animations', () => 
     e.store.db.close()
   }
 })
+
+
+test('maximum 1024px native map project reopens and rejects noncanonical blob padding or wrong digest atomically',()=>{
+  const source=new Engine(':memory:'),destination=new Engine(':memory:')
+  try {
+    const projectId=call(source,'project.create',{name:'Large native map'}).id
+    const grid=Array.from({length:32},(_,y)=>y>=8&&y<24?'00000011111111111111111111000000':'0'.repeat(32))
+    const saved=call(source,'tileset.save',{projectId,materialPair:'grass-soil',grid})
+    const original=call(source,'tileset.preview',{projectId,assetId:saved.assetId})
+    assert.equal(original.map.width,32);assert.equal(original.map.height,32)
+    const data=call(source,'project.export_file',{projectId}).data
+    const imported=call(destination,'project.import_file',{data})
+    const restored=call(destination,'tileset.preview',{projectId:imported.id,assetId:saved.assetId})
+    assert.deepEqual(restored,original)
+    const archive=JSON.parse(Buffer.from(data,'base64'))
+    const key=archive.project.assets[saved.assetId].layers[0].pixels
+    const encoded=archive.blobs[key],raw=Buffer.from(encoded,'base64')
+    assert.equal(raw.length,1024*1024*4)
+    assert.ok(encoded.endsWith('=='))
+    const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
+    // Alter only unused padding bits: Node decodes this spelling to the same
+    // bytes and digest, but the archive convention requires canonical Base64.
+    const tail=chars.indexOf(encoded.at(-3))
+    assert.equal(tail%16,0)
+    const noncanonical=encoded.slice(0,-3)+chars[tail+1]+'=='
+    assert.deepEqual(Buffer.from(noncanonical,'base64'),raw)
+    const changed=Buffer.from(raw);changed[17]^=1
+    const variants=[
+      [noncanonical,/encoding/],
+      [encoded.slice(0,-1)+'A',/encoding|Invalid project blob/],
+      ['!'+encoded.slice(1),/encoding/],
+      [changed.toString('base64'),/Invalid project blob/],
+    ]
+    const projectCount=destination.store.db.prepare('SELECT count(*) AS n FROM projects').get().n
+    const blobCount=destination.store.db.prepare('SELECT count(*) AS n FROM blobs').get().n
+    for(const [corrupt,pattern] of variants){
+      archive.blobs[key]=corrupt
+      const out=destination.call('project.import_file',{data:Buffer.from(JSON.stringify(archive)).toString('base64')})
+      assert.equal(out.ok,false)
+      assert.match(out.error.message,pattern)
+      assert.equal(destination.store.db.prepare('SELECT count(*) AS n FROM projects').get().n,projectCount)
+      assert.equal(destination.store.db.prepare('SELECT count(*) AS n FROM blobs').get().n,blobCount)
+    }
+    assert.deepEqual(call(destination,'tileset.preview',{projectId:imported.id,assetId:saved.assetId}),original)
+  }finally{source.store.db.close();destination.store.db.close()}
+})

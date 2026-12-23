@@ -247,10 +247,14 @@ register(
       check(
         typeof encoded === 'string' &&
           encoded.length <= 16000000 &&
-          /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(encoded),
+          encoded.length % 4 === 0,
         'Invalid project blob encoding',
       )
       const data = Buffer.from(encoded, 'base64')
+      // The old repeated-group regex overflows V8's regexp stack on a valid
+      // 1024×1024 RGBA map. Bounded decode + canonical roundtrip validates
+      // alphabet, padding and unused pad bits without recursive backtracking.
+      check(data.toString('base64') === encoded, 'Invalid project blob encoding')
       total += data.length
       check(
         total <= 12000000 &&
