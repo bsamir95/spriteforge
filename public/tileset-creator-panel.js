@@ -307,6 +307,16 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       })
       panel.append(details)
     }
+    if (result.tileset?.authored?.distribution === 'neighbor') {
+      const alternatives = result.tileset.authored.variants ?? []
+      const summary = document.createElement('p')
+      summary.textContent = t('Alternate tiles: {foreground} foreground, {background} background, {transitions} transition · Reduced neighbor repeats', {
+        foreground: alternatives.filter(v => v.mask === 255).length,
+        background: alternatives.filter(v => v.mask === null).length,
+        transitions: alternatives.filter(v => v.mask !== 255 && v.mask !== null).length,
+      })
+      panel.append(summary)
+    }
     if (result.tileset?.authored && qa.backgroundSeams !== undefined) {
       const background = document.createElement('p')
       background.textContent = t('Foreground-to-background seams: {background} · Background repeat seams: {repeat}', {

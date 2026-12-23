@@ -1,5 +1,6 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Alternate tiles: {foreground} foreground, {background} background, {transitions} transition · Reduced neighbor repeats": ["Alternativ tayllar: {foreground} ön zəmin, {background} arxa zəmin, {transitions} keçid · Qonşu təkrarları azaldılıb", "Варианты тайлов: {foreground} передний план, {background} фон, {transitions} переходы · Повторы соседей уменьшены"],
   "Reduce repeated textures": ["Tekstura təkrarını azalt", "Снизить повторяемость текстур"],
   "Add up to three distinct 32 × 32 PNGs per material. Every alternate must match its primary tile on all four outer edges. Only the interior artwork should differ.": ["Hər material üçün üçə qədər fərqli 32 × 32 PNG əlavə edin. Hər variantın dörd xarici kənarı əsas taylla tam uyğun olmalıdır. Yalnız daxili təsvir fərqlənməlidir.", "Добавьте до трёх разных PNG 32 × 32 на материал. Все четыре внешних края должны совпадать с основным тайлом. Отличается только внутренний рисунок."],
   "Foreground alternate PNGs": ["Ön zəminin alternativ PNG-ləri", "Альтернативные PNG переднего плана"],
