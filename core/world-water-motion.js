@@ -1,4 +1,5 @@
 import {bitmap,blit,check,png,set} from './raster.js'
+import {waterfallFrame} from './elevation-waterfall.js'
 import {renderWorld} from './terrain-world.js'
 import {prepareWaterMotion,waterMotionFrame,WATER_FRAMES,WATER_FRAME_MS} from './waterway-motion.js'
 export {WATER_FRAMES,WATER_FRAME_MS}
@@ -6,9 +7,9 @@ const white=[255,255,255,255],black=[0,0,0,255]
 
 export function prepareWorldWaterMotion(recipe) {
  const world=renderWorld(recipe)
- check(world.recipe.water,'Mixed terrain needs water before animation')
+ check(world.recipe.water||world.waterfall,'Mixed terrain needs water or waterfall before animation')
  const {originY,worldWidth:w,worldHeight:h}=world.metadata
- const water=prepareWaterMotion({...world.recipe.water,width:w,height:h,seed:world.recipe.elevation.seed})
+ const water=world.recipe.water?prepareWaterMotion({...world.recipe.water,width:w,height:h,seed:world.recipe.elevation.seed}):{ripples:[]}
  // Only animate candidate pixels whose composed static RGBA exactly matches source water.
  // Keeps all projected terrain, paths, bridge rails/contact and other authored overlays intact.
  const eligible=new Uint8Array(w*h),mask=bitmap(world.image.w,world.image.h)
@@ -17,17 +18,18 @@ export function prepareWorldWaterMotion(recipe) {
  for(const r of water.ripples) for(let i=0;i<7;i++) candidates.add(r.y*w+r.x+i)
  for(const n of candidates){
    const x=n%w,y=Math.floor(n/w),src=n*4,dst=((y+originY)*w+x)*4
-   if(water.eligible[n]&&world.image.data.readUInt32BE(dst)===water.image.data.readUInt32BE(src)){
+   if(!world.waterfall?.reserved[n]&&world.waterfall?.prepared.mask.data[dst]!==255&&water.eligible[n]&&world.image.data.readUInt32BE(dst)===water.image.data.readUInt32BE(src)){
      eligible[n]=1;set(mask,x,y+originY,white)
    }
  }
- const eligibleCount=eligible.reduce((a,b)=>a+b,0)
+ let eligibleCount=eligible.reduce((a,b)=>a+b,0)
+ if(world.waterfall){const f=world.waterfall.prepared;for(let i=0;i<mask.data.length;i+=4)if(f.mask.data[i]===255){mask.data.set(white,i);eligibleCount++}}
  check(eligibleCount>0,'Mixed terrain has no eligible visible deep-water ripple pixels')
  return {world,water,eligible,mask,eligibleCount}
 }
 export function worldWaterMotionFrame(p,phase){
  const {world,water,eligible}=p,{originY,worldWidth:w}=world.metadata
- const motion=waterMotionFrame(water,phase),out=bitmap(world.image.w,world.image.h)
+ const motion=world.recipe.water?waterMotionFrame(water,phase):null,out=bitmap(world.image.w,world.image.h)
  world.image.data.copy(out.data)
  for(let n=0;n<eligible.length;n++){
    if(!eligible[n])continue
@@ -37,6 +39,7 @@ export function worldWaterMotionFrame(p,phase){
      motion.data.copy(out.data,dst,src,src+4)
    }
  }
+ if(world.waterfall){const f=world.waterfall.prepared,frame=waterfallFrame(f,phase);for(let i=0;i<out.data.length;i+=4)if(f.mask.data[i]===255)frame.data.copy(out.data,i,i,i+4)}
  return out
 }
 export function worldWaterMotionAtlas(p){

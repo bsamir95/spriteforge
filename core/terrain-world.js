@@ -5,6 +5,7 @@ import { waterway } from './waterway-art.js'
 import { renderCurvedTrail } from './curved-trail.js'
 import { digest, findAsset } from './store.js'
 import { elevatedPathsSchema,drawElevatedPaths } from './world-elevated-paths.js'
+import {prepareWorldWaterfall,compositeWorldWaterfall} from './world-waterfall.js'
 import { decorateDryGround } from './world-ground-decor.js'
 import { zip, jsonFile } from './pack.js'
 import { materialMapSchema,materialStrokeSchema,materialRows,materialEligibility,validateMaterials,editMaterialStroke,drawWorldMaterial } from './world-material.js'
@@ -14,6 +15,7 @@ const riverPoint=z.tuple([int(-128,896),int(-128,896),int(16,180)])
 const pathNode=z.strictObject({x:int(0,767),y:int(0,767),width:int(6,64),rampApproach:z.tuple([int(0,23),int(0,23)]).optional()})
 export const worldSchema=z.strictObject({version:z.literal(1),elevation:elevationSchema,decoration:z.literal('meadow').optional(),
   water:z.strictObject({artRevision:z.union([z.literal(1),z.literal(2)]).optional(),rivers:z.array(z.array(riverPoint).min(2).max(16)).max(4),lakes:z.array(z.array(point).min(3).max(16)).max(3),bridges:z.array(z.strictObject({from:point,to:point,width:int(12,32)})).max(4).optional()}).optional(),
+  waterfall:z.strictObject({upperCell:z.tuple([int(0,23),int(0,23)]),rivers:z.array(z.array(riverPoint).min(2).max(16)).max(4),lakes:z.array(z.array(point).min(3).max(16)).max(3)}).optional(),
   paths:z.array(z.array(pathNode).min(2).max(32)).max(16).default([]),elevatedPaths:elevatedPathsSchema.optional(),materials:materialMapSchema.optional(),materialArt:z.enum(['classic','organic','landscape']).optional()})
 export const worldExample={version:1,elevation:{version:1,heights:[
   '00000000000000000000','00111111000000000000','00111111000000000000',
@@ -31,6 +33,7 @@ export function renderWorld(input){
  const r=worldSchema.parse(input), elevation=elevationRecipe(r.elevation), w=elevation.heights[0].length*32,h=elevation.heights.length*32
  check(w>=128&&w<=768&&h>=128&&h<=768,'World requires 4–24 cells per axis')
  const base=renderElevation(elevation), pad=base.metadata.originY
+ const waterfall=prepareWorldWaterfall(r,elevation,w,h)
  const flat=renderElevation({...elevation,heights:elevation.heights.map(row=>'0'.repeat(row.length)),ramps:[],...(elevation.lateralRamps?{lateralRamps:[]}:{})})
  const water=r.water?waterway({...r.water,width:w,height:h,seed:elevation.seed}):null
  const trail=r.paths.length?renderCurvedTrail({width:w,height:h,seed:elevation.seed,paths:r.paths,rendererRevision:2}):null
@@ -81,6 +84,7 @@ export function renderWorld(input){
   altered[n]=levels[n]>0||elevation.heights[y>>5][x>>5]!=='0'||base.image.data.readUInt32LE(b)!==flat.image.data.readUInt32LE(b)?1:0
  }
  const matRows=materialRows(r),materialEligible=materialEligibility(w,h,altered,water)
+ if(waterfall){const [cx,cy]=r.waterfall.upperCell;for(let yy=cy;yy<=cy+1;yy++)materialEligible[yy*(w/32)+cx]=0}
  validateMaterials(matRows,materialEligible)
  const output=bitmap(w,h+pad);base.image.data.copy(output.data)
  const routing=bitmap(w,h)
@@ -93,9 +97,11 @@ export function renderWorld(input){
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
   const n=y*w+x,b=n*4,visual=((y+pad)*w+x)*4
   const wet=!!water?.mask.data[b],deck=!!water?.deckMask?.data[b],blocked=!!waterBlocked?.data[b]
+  const reserved=!!waterfall?.reserved[n],fallProjected=waterfall?.prepared.mask.data[visual]===255
+  if(reserved||fallProjected)check(!wet&&!deck&&!trail?.trail.data[b+3]&&matRows[y>>5][x>>5]==='g','Waterfall conflicts with regular water, bridge, path or material')
   if((wet||deck)&&affected(x,y))check(false,'Water or bridge is too close to elevated or projected terrain')
-  set(routing,x,y,blocked?[255,255,255,255]:[0,0,0,255])
-  if(water&&!altered[n])water.image.data.copy(output.data,visual,b,b+4)
+  set(routing,x,y,(blocked||reserved)?[255,255,255,255]:[0,0,0,255])
+  if(water&&!altered[n]&&!reserved&&!fallProjected)water.image.data.copy(output.data,visual,b,b+4)
   if(r.materials)drawWorldMaterial(output,x,y,pad,matRows,elevation.seed,r.materialArt)
   if(trail?.trail.data[b+3]){
    check(!altered[n]||dryApron[n],`Trail overlaps elevated or projected terrain at world pixel (${x}, ${y})`)
@@ -105,20 +111,28 @@ export function renderWorld(input){
  }
  const upperGrade=organicGrade(elevation,{width:w,height:h,levels})
  const elevatedPath=drawElevatedPaths(output,{recipe:r,elevation,levels,w,h,pad,grade:upperGrade,water})
- const freeCell=({x,y})=>!waterBlocked||!waterBlocked.data[( (y*32+16)*w+x*32+16)*4]
+ const anchorFor=(x,y)=>base.metadata.anchors[y*(w/32)+x]
+ const fallAt=(x,y)=>waterfall?.prepared.mask.data[(y*w+x)*4]===255
+ const freeCell=({x,y})=>!routing.data[( (y*32+16)*w+x*32+16)*4]&&(!waterfall||!fallAt(...anchorFor(x,y).pixel))
  const links=base.metadata.links.filter(([a,b])=>{
    if(!freeCell({x:a[0],y:a[1]})||!freeCell({x:b[0],y:b[1]}))return false
+   if(waterfall){
+    const [ax,ay]=anchorFor(...a).pixel,[bx,by]=anchorFor(...b).pixel
+    const steps=Math.max(Math.abs(bx-ax),Math.abs(by-ay),1)
+    for(let i=0;i<=steps;i++)if(fallAt(Math.round(ax+(bx-ax)*i/steps),Math.round(ay+(by-ay)*i/steps)))return false
+   }
    for(let i=0;i<=32;i++){const x=a[0]*32+16+(b[0]-a[0])*i,y=a[1]*32+16+(b[1]-a[1])*i;if(!clear(x,y)||routing.data[(y*w+x)*4])return false}
    return true
  })
  let decoration
  if(r.decoration==='meadow'){
   const eligible=new Uint8Array(w*h),wet=new Uint8Array(w*h)
-  for(let n=0;n<w*h;n++){const b=n*4;wet[n]=water?.mask.data[b]?1:0;eligible[n]=matRows[Math.floor(n/w/32)][(n%w)>>5]==='g'&&!altered[n]&&!wet[n]&&!water?.deckMask?.data[b]&&!trail?.trail.data[b+3]?1:0}
+  for(let n=0;n<w*h;n++){const b=n*4;wet[n]=water?.mask.data[b]?1:0;eligible[n]=!waterfall?.reserved[n]&&waterfall?.prepared.mask.data[((Math.floor(n/w)+pad)*w+n%w)*4]!==255&&matRows[Math.floor(n/w/32)][(n%w)>>5]==='g'&&!altered[n]&&!wet[n]&&!water?.deckMask?.data[b]&&!trail?.trail.data[b+3]?1:0}
   decoration=decorateDryGround(output,{w,h,pad,seed:elevation.seed,eligible,wet})
  }
- const meta={...base.metadata,width:w,height:h+pad,worldWidth:w,worldHeight:h,originY:pad,links,blockedCells:base.metadata.anchors.filter(a=>!freeCell(a)).map(a=>[a.x,a.y]),crossings:water?.crossings??[],routingMask:{file:'routing-mask.png',white:'water or railing',black:'dry or deck',coordinates:'world pixels; elevation links separately enforce cliffs'},composition:'waterway ground / elevation silhouette / dry trail; bridge preserved',...(elevatedPath?{elevatedPath:{paintedPixels:elevatedPath.paintedPixels,maskSha256:digest(png(elevatedPath.mask))}}:{}),...(decoration?{decoration:{profile:r.decoration,stats:decoration.stats,maskSha256:digest(png(decoration.mask))}}:{})}
- return {recipe:{...r,elevation},image:output,routing,metadata:meta,materialEligible,...(elevatedPath?{elevatedPathMask:elevatedPath.mask}:{}),...(decoration?{decorationMask:decoration.mask}:{})}
+ compositeWorldWaterfall(output,waterfall)
+ const meta={...base.metadata,width:w,height:h+pad,worldWidth:w,worldHeight:h,originY:pad,links,blockedCells:base.metadata.anchors.filter(a=>!freeCell(a)).map(a=>[a.x,a.y]),crossings:water?.crossings??[],routingMask:{file:'routing-mask.png',white:waterfall?'water, railing, or reserved waterfall cell':'water or railing',black:'dry or deck',coordinates:'world pixels; elevation links separately enforce cliffs'},composition:'waterway ground / elevation silhouette / dry trail; bridge preserved',...(waterfall?{waterfall:{upperCell:r.waterfall.upperCell,dropLevels:waterfall.prepared.drop,dropPixels:waterfall.prepared.faceBottom-waterfall.prepared.faceTop,sourceWetPixels:waterfall.prepared.top,basinWetPixels:waterfall.prepared.bottom,routing:'both cells blocked'}}:{}),...(elevatedPath?{elevatedPath:{paintedPixels:elevatedPath.paintedPixels,maskSha256:digest(png(elevatedPath.mask))}}:{}),...(decoration?{decoration:{profile:r.decoration,stats:decoration.stats,maskSha256:digest(png(decoration.mask))}}:{})}
+ return {recipe:{...r,elevation},image:output,routing,metadata:meta,materialEligible,...(waterfall?{waterfall}:{}),...(elevatedPath?{elevatedPathMask:elevatedPath.mask}:{}),...(decoration?{decorationMask:decoration.mask}:{})}
 }
 function preview(recipe){
  const p=renderWorld(recipe),bytes=png(p.image)
@@ -148,5 +162,5 @@ register('terrain.world.open','Open the saved source recipe; raster edits remain
 },'read')
 register('terrain.world.export','Export mixed raster, canonical recipe and world-pixel routing mask (not a native tile map).',{recipe:worldSchema},{recipe:worldExample},(_,{recipe})=>{
  const p=renderWorld(recipe),rendered=png(p.image),routing=png(p.routing)
- return {data:Buffer.from(zip({'world.png':rendered,'routing-mask.png':routing,...(p.elevatedPathMask?{'elevated-path-mask.png':png(p.elevatedPathMask)}:{}),...(p.decorationMask?{'decoration-mask.png':png(p.decorationMask)}:{}),'world.json':jsonFile({recipe:p.recipe,metadata:p.metadata,sha256:{png:digest(rendered),routing:digest(routing)}})})).toString('base64'),mimeType:'application/zip',fileName:'terrain-world.zip',metadata:p.metadata}
+ return {data:Buffer.from(zip({'world.png':rendered,'routing-mask.png':routing,...(p.elevatedPathMask?{'elevated-path-mask.png':png(p.elevatedPathMask)}:{}),...(p.waterfall?{'waterfall-mask.png':png(p.waterfall.prepared.mask),'fall-face-mask.png':png(p.waterfall.prepared.fallMask)}:{}),...(p.decorationMask?{'decoration-mask.png':png(p.decorationMask)}:{}),'world.json':jsonFile({recipe:p.recipe,metadata:p.metadata,sha256:{png:digest(rendered),routing:digest(routing)}})})).toString('base64'),mimeType:'application/zip',fileName:'terrain-world.zip',metadata:p.metadata}
 },'read')

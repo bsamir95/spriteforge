@@ -48,3 +48,22 @@ Optional organic-only `elevation.lateralRamps:[{x:7,y:2,direction:'east'},{x:2,y
 ### Raised organic paths
 
 Optional `elevatedPaths:[{level:1,points:[{x:95,y:64,width:12},{x:176,y:72,width:15},{x:176,y:120,width:8,rampTop:[5,4]}]}]` works on the default example. Each path is rendered in world space and projected only onto the final visible owner of a same-level organic top surface. A path crossing a different coarse or organic level, a ramp cell, an occluded pixel, a face, water or bridge is rejected in its entirety. The explicit `rampTop` marker requires the endpoint eight pixels north of a real south ramp and a matching-level north cell; a strictly validated six-pixel strip reaches the upper ramp mouth without painting the ramp itself. The lower approach is still authored with `rampApproach` in the existing low-level paths array. This does not add new movement links or arbitrary slope painting. The projected `elevated-path-mask.png` is exported with its hash in metadata for audit. Recipe replay and SDK save/open work; the exact JSON recipe editor can edit these optional fields.
+### Grid waterfall integration (bounded, opt-in)
+
+The canonical world recipe accepts an optional separate
+`waterfall:{upperCell:[x,y],rivers:[...],lakes:[...]}` feature. It uses the
+same standalone waterfall geometry and six-frame renderer, and requires a
+grid south-facing drop of one or two levels with an aligned wet lip, connected
+wet source and receiving basin. Organic relief and lateral ramps are not yet
+supported: their different projection needs a dedicated ownership model.
+The two source/basin cells are conservatively blocked in the world routing
+mask and graph (not a swimming or free-physics system). Regular water/bridge,
+path and painted materials cannot overlap the reserved cells or the projected
+waterfall pixels. Decoration is excluded as well. Invalid recipes fail before
+save. The ordinary waterway may be authored separately away from the fall.
+Source and face masks are exported as `waterfall-mask.png` and
+`fall-face-mask.png`. The existing world motion and animated Godot exports
+also accept waterfall-only recipes and retain six-frame timing and identical
+routing geometry. A native example recipe is
+`scripts/fixtures/world-waterfall-recipe.json`. Enter it via the editor's
+exact JSON control or API; there is no dedicated waterfall drawing brush yet.

@@ -42,8 +42,8 @@ export function openTerrainWorld({dialog,esc,api,change,download,s,selectedAsset
       const k=b.dataset.world
       b.disabled=working||(!accepted&&!['example','open'].includes(k))||(k==='undo'&&!undo.length)||(k==='redo'&&!redo.length)||(k==='open'&&!selectedAsset)||(k==='points'&&(!isFeature()||points.length<2))||(k==='clearPoints'&&!points.length)
       if(['save','export','engine','motionExport','motionGodot','motionPlay'].includes(k)&&accepted?.version!==s.version)b.disabled=true
-      if(k==='motionPlay'&&(motionPlaying||!accepted?.recipe.water))b.disabled=true
-      if(['motionExport','motionGodot'].includes(k)&&!accepted?.recipe.water)b.disabled=true
+      if(k==='motionPlay'&&(motionPlaying||!accepted?.recipe.water&&!accepted?.recipe.waterfall))b.disabled=true
+      if(['motionExport','motionGodot'].includes(k)&&!accepted?.recipe.water&&!accepted?.recipe.waterfall)b.disabled=true
       if(k==='motionStop'&&!motionPlaying)b.disabled=true
     }
     e.worldTool.disabled=working||!accepted
@@ -108,7 +108,7 @@ export function openTerrainWorld({dialog,esc,api,change,download,s,selectedAsset
     motionPlaying=false;canvas.hidden=true;img.hidden=false
   }
   async function playMotion(){
-    if(!accepted||working||!accepted.recipe.water)return
+    if(!accepted||working||(!accepted.recipe.water&&!accepted.recipe.waterfall))return
     const review=accepted
     working=true;controls();status(q('Rendering water motion…'))
     try{
