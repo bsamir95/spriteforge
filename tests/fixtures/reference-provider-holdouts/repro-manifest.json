@@ -1,0 +1,287 @@
+{
+  "source": "Three original 56x56 native SpriteForge SDK drawings frozen before proposals",
+  "transport": "loopback mock, recorded analyst parts; no live model or real key",
+  "recordedCore": {
+    "workflow": "a4a02ce",
+    "adapter": "dc05f50"
+  },
+  "integratedVerification": "d4f0813, 4/4 pass",
+  "materialTruthPixels": 4608,
+  "initial": {
+    "tp": 3031,
+    "fp": 154,
+    "unknown": 1423
+  },
+  "revised": {
+    "tp": 3120,
+    "fp": 191,
+    "unknown": 1297
+  },
+  "semanticAcceptance": false,
+  "files": {
+    "README.md": {
+      "sha256": "c86a7e886770a40628b5886aceb12fe5a2fc214cbf34c62e13c1ebe3b24958d9",
+      "bytes": 3448
+    },
+    "component-mapping.json": {
+      "sha256": "440436bdad7e1e22cdba1f6bd42c332db7ae7f848e6ece1b250671bce8c370f2",
+      "bytes": 658
+    },
+    "freeze.mjs": {
+      "sha256": "0a2f97b338d6c39b8ebc7805d750406eaf7f58f487acfefc7a4aff7f7b8eb502",
+      "bytes": 12052
+    },
+    "grade.mjs": {
+      "sha256": "5f9ce76c5ca35972deba161c79a420230527d259389e38b05804dbccf161a96c",
+      "bytes": 3819
+    },
+    "material-owners.json": {
+      "sha256": "4e016eb6bb528c88964ebdfd08a0fc57c256bd29b472b2644857b2984e6a564f",
+      "bytes": 510
+    },
+    "negative.mjs": {
+      "sha256": "18ffe353720120410ec5d7e01d95f1008c7f51bac9d9c5a056871d892f41ed17",
+      "bytes": 6452
+    },
+    "packets.mjs": {
+      "sha256": "a8effc13a4c00af9bc85dd376784a6513655a3e6bcf9d4376b067b31f4ca8505",
+      "bytes": 1319
+    },
+    "provider-i-correction-bound.json": {
+      "sha256": "aa130a36f69628827543893ecaaf680729bdee8f6303999a11c88f32b32e7874",
+      "bytes": 1344
+    },
+    "provider-i-fabric.png": {
+      "sha256": "88a7b6f6bede6b90fdcb0286e69b31a8d16ff9f6b94513ba51e4d55a56fdd696",
+      "bytes": 146
+    },
+    "provider-i-glass-bottle.png": {
+      "sha256": "a15b8ae6e8b1ceb24609aaad580b417d76a39fde09cae8686b0126414bdf190f",
+      "bytes": 131
+    },
+    "provider-i-guard.png": {
+      "sha256": "3b65930d4a2410c21bab6028ee580e1bb6978a123d19b72192a46169fca534de",
+      "bytes": 100
+    },
+    "provider-i-iron-body.png": {
+      "sha256": "b87ba351d2017695e014446a4be7d1618400a657b41b7fd22a443759d0d5c3e6",
+      "bytes": 208
+    },
+    "provider-i-mechanism.png": {
+      "sha256": "ecbe963543ba32621e618d018e7527f5241c8b8367ae2282faef3436e1407f89",
+      "bytes": 163
+    },
+    "provider-i-ornament.png": {
+      "sha256": "20efe7419749f697d8e7f8f13ffd5ceab7a4d31501353b38878833493ceef1f6",
+      "bytes": 101
+    },
+    "provider-i-proposal.json": {
+      "sha256": "f34597d71827b5dd7d96c64dabb29a7021e09ba0d3755cce52df449087175d38",
+      "bytes": 892
+    },
+    "provider-i-spool-cap.png": {
+      "sha256": "e6f2f88c87d3707dc9fcf10183bf311ddcbdbccc3887e6c0cc407c4505bac459",
+      "bytes": 99
+    },
+    "provider-i-spool.png": {
+      "sha256": "dcf4657b6ee85ef5c9336ba72f152a6e30d8a62728c3a5c3d58a237626d11582",
+      "bytes": 102
+    },
+    "provider-i-wheel.png": {
+      "sha256": "9532f7c1594eb80418caaf406bc82d8a77c806edffc25e9cf7108629268efb5a",
+      "bytes": 154
+    },
+    "provider-i-wood-base.png": {
+      "sha256": "0cad45856a8e4b5d85e1f43c2ec366aab1b8a571bd2599e115b30b068a59983c",
+      "bytes": 192
+    },
+    "provider-i.json": {
+      "sha256": "e05e25ecb5983c39caa18179dba07b3de6140ffcb16fb1220b20a593233759ce",
+      "bytes": 35997
+    },
+    "provider-i.png": {
+      "sha256": "d6ec7c92299a698f388a71ceb254cf3c05804aaa85fd9a8ac98f42f36892606b",
+      "bytes": 3089
+    },
+    "provider-j-correction-bound.json": {
+      "sha256": "76b3bc4a781b9f560094c2f390364fcf7c6b1f9b6483930bc5b64673a4926a95",
+      "bytes": 958
+    },
+    "provider-j-guard.png": {
+      "sha256": "e81bed6373290d97d8bef01054340d00504e159c837776756ec3329da21220bb",
+      "bytes": 101
+    },
+    "provider-j-moss.png": {
+      "sha256": "84bd495967fd51623d49beb306585637c336c1660ef88fab048538b8fbf00d97",
+      "bytes": 125
+    },
+    "provider-j-proposal.json": {
+      "sha256": "ece352a6b2c52724d4e5f74a5015163761cfc759620e027fd1c067481c3b9f11",
+      "bytes": 845
+    },
+    "provider-j-spout.png": {
+      "sha256": "e97d6e08fbfa348e156606603e09e0b2d409232922259133cfab3943d0895072",
+      "bytes": 132
+    },
+    "provider-j-stone-basin.png": {
+      "sha256": "9073f712b2e198ac56cdd12eb817b5a2f7fdd9848073272f98c0f3088083d6fb",
+      "bytes": 236
+    },
+    "provider-j-stone-pedestal.png": {
+      "sha256": "8814f2fa3ef37a8d3f082d9e35d3967c062b21813283b5d87c473fd3064c4dec",
+      "bytes": 217
+    },
+    "provider-j-water-jet.png": {
+      "sha256": "b9fd96cd384f091ea13c24499a14f24d050708ad9ef82b76e667b77d4a7d0b14",
+      "bytes": 130
+    },
+    "provider-j-water-pool.png": {
+      "sha256": "6643f44535ce3e65e524a0a061e415b1534663d4a5bb7630c9144cf14ccfeb18",
+      "bytes": 143
+    },
+    "provider-j.json": {
+      "sha256": "1e7722f2fa6399824e52dd17e10aab2401abf58575029bb1beb0fbc67a64948d",
+      "bytes": 42827
+    },
+    "provider-j.png": {
+      "sha256": "449e4a646500a2233074022ba37de4c97d1f49963214f49ad548375a094daa93",
+      "bytes": 3540
+    },
+    "provider-k-cloth-book.png": {
+      "sha256": "657fdcf1e65b35da83e5e938512e1b10e4b2e4c1cfcbd2afbde2d62fe63e54e7",
+      "bytes": 169
+    },
+    "provider-k-correction-bound.json": {
+      "sha256": "fbeb473fe2aeaccfa09c296d2fc93929ae308babdb66ad1cf4a5ce08c3c6cb8c",
+      "bytes": 1266
+    },
+    "provider-k-guard.png": {
+      "sha256": "ddb911f3ab926ee7c1048de71f910971e9d4ad8672822956132f5aae8be8ae13",
+      "bytes": 101
+    },
+    "provider-k-hinges.png": {
+      "sha256": "054d2c1fdf612585d48fd82e2492cd1a8475b2b371895803b42b2ccde7916229",
+      "bytes": 117
+    },
+    "provider-k-pages.png": {
+      "sha256": "6695679f8825ba37b4a2cb7ce4805f07424ee6a0420516b3ed53a4c003a4d1bf",
+      "bytes": 126
+    },
+    "provider-k-plate.png": {
+      "sha256": "7f0811ee1be848d73647d34d6c137ce506ab4962be05a3ab1cc345ff3096297c",
+      "bytes": 128
+    },
+    "provider-k-proposal.json": {
+      "sha256": "5e7aa1bf54db52d9e8b675e5aacaecb6522de5902c08c109a0304c1b6b74ad88",
+      "bytes": 994
+    },
+    "provider-k-spindle.png": {
+      "sha256": "07d4dba44c908c912c22182ca4725445582433bf35667a91892a2aef95c5ca94",
+      "bytes": 175
+    },
+    "provider-k-wood-frame.png": {
+      "sha256": "5c5111dd8dc45daf41b8b811552655b2b3d356e295b1cfa181925a77df034f6d",
+      "bytes": 338
+    },
+    "provider-k.json": {
+      "sha256": "88bd5dca93f166e58e4de9a9c71c09ffca610e4081a517ace96b9446da824d66",
+      "bytes": 40478
+    },
+    "provider-k.png": {
+      "sha256": "9f494461c89c3a9c64b7d9b5bfdd48606f883c48e2351694a62e4b52a769221a",
+      "bytes": 4091
+    },
+    "recorded-evidence/blind-material-component-scores.json": {
+      "sha256": "20be908dbb9679e0c1c6a6da24fcb0af6b82e4aacb76718127b618f081d8a90d",
+      "bytes": 17654
+    },
+    "recorded-evidence/initial-transport-report.json": {
+      "sha256": "8525359968d90ed841ce9f429717c9adc7a15ddc9f4ef7d953a9303d7fcf7a5b",
+      "bytes": 371
+    },
+    "recorded-evidence/negative-transport-report.json": {
+      "sha256": "d7ec14f3f8861c812e626f22910414710c41e6ef5306eff04da395576fb9ac71",
+      "bytes": 876
+    },
+    "recorded-evidence/provider-i-correction.json": {
+      "sha256": "da3ca13a8675198e9f0dff8e0e19ee7dadd12036bbd868604cf1b324a4a815ae",
+      "bytes": 9226
+    },
+    "recorded-evidence/provider-i-correction.png": {
+      "sha256": "9e5828e5b8c609ee23da935de105a30ab2a74d52f837990cc141780252e11793",
+      "bytes": 68928
+    },
+    "recorded-evidence/provider-i-packet.json": {
+      "sha256": "dd79a2a1daba831d77525f2d90150d8f9a21a0d084c17ff479b1be1f0ef83e04",
+      "bytes": 4457
+    },
+    "recorded-evidence/provider-i-packet.png": {
+      "sha256": "d173de65afdfd44f1578286d15fec4c025e29f482d21cd9cb72e2651148b9e18",
+      "bytes": 559036
+    },
+    "recorded-evidence/provider-i-revise-review.png": {
+      "sha256": "fbb0653d8da170ad5dd0000d4f0e744564ae168ae3eb9c096679d0da50b75728",
+      "bytes": 6501
+    },
+    "recorded-evidence/provider-i-suggest-review.png": {
+      "sha256": "4357e7f8ff40c4edf3bebde842eb3e89a9b83acd370fc06a375dce65cedd467d",
+      "bytes": 6512
+    },
+    "recorded-evidence/provider-j-correction.json": {
+      "sha256": "7e3f6435359c194a0d22cfb43d6defa74f9055759dcf534aa3d1e440be50982e",
+      "bytes": 8871
+    },
+    "recorded-evidence/provider-j-correction.png": {
+      "sha256": "1317f28dcb7d62e2071e1bda6ce4d573c5e7990b74efbb02ab96baf565cf6aa3",
+      "bytes": 76246
+    },
+    "recorded-evidence/provider-j-packet.json": {
+      "sha256": "be30671312c7835b59c7aaa845d242d3d3f1e1f254b80c8a20daa5ef427ff8b1",
+      "bytes": 4056
+    },
+    "recorded-evidence/provider-j-packet.png": {
+      "sha256": "548118a00ca26c5bf575e07493b61da32e9e415a662e621d9846bdf8330d111a",
+      "bytes": 537100
+    },
+    "recorded-evidence/provider-j-revise-review.png": {
+      "sha256": "ee713475f8b2992ce5b8308094e779e7164b489784f230b2e704a8778bed40b3",
+      "bytes": 7352
+    },
+    "recorded-evidence/provider-j-suggest-review.png": {
+      "sha256": "3daaf2ceebff72a6f6b004a2b028b2b3497739ab3d92b0c702982c8d3f9135a5",
+      "bytes": 7465
+    },
+    "recorded-evidence/provider-k-correction.json": {
+      "sha256": "0aacbb2748920c5d880e156184693bdc3e122b59936bc9c762be2bb081223e28",
+      "bytes": 9912
+    },
+    "recorded-evidence/provider-k-correction.png": {
+      "sha256": "f2651f296c1bf32caa0bb849e3d203bcc35af12713d4d515bb9f347bf3219d35",
+      "bytes": 86560
+    },
+    "recorded-evidence/provider-k-packet.json": {
+      "sha256": "3e2226e4ae18b4087b266dc8ff6e75615a7d89b7b81b9db5594bf9063c6d251c",
+      "bytes": 4453
+    },
+    "recorded-evidence/provider-k-packet.png": {
+      "sha256": "6952a2b1cf41e81dbc8ecaa4fe98f813894e4a57c5ca731acd14f9d002d15074",
+      "bytes": 626058
+    },
+    "recorded-evidence/provider-k-revise-review.png": {
+      "sha256": "edb4a11e073758ca0f0d0b9033b8e01c44c446760a8cc306ade5a4bfd374f34c",
+      "bytes": 8985
+    },
+    "recorded-evidence/provider-k-suggest-review.png": {
+      "sha256": "d9c0f2a3b22d2aa913e4cec2368f8c47cf3eb96d2e090f43736327420259979d",
+      "bytes": 8987
+    },
+    "recorded-evidence/revise-transport-report.json": {
+      "sha256": "db4870e484c55d0cae798cd1aa891120f0d5a734ea223487cd91ad2ad12daccc",
+      "bytes": 873
+    },
+    "replay.mjs": {
+      "sha256": "51dc5063c9e7fd802a96b6b7f113fa9cdea1ff4310043f0f2a62ae3b962d4783",
+      "bytes": 10819
+    }
+  }
+}
