@@ -1,5 +1,6 @@
 import './reference-import.js'
 import './pixel-grid-tools.js'
+import './pixel-grid-approx-tools.js'
 import './adaptive-palette-tools.js'
 import './pixel-diagnostic-tools.js'
 import './automation.js'

@@ -47,6 +47,7 @@ import { openProtectedRegions } from './protected-regions-panel.js'
 import { openMaterialRamp } from './material-ramp-panel.js'
 import { openReferenceStudio } from './reference-studio-panel.js'
 import { openPixelRefinement } from './pixel-refinement-panel.js'
+import { openApproxGrid } from './approx-grid-panel.js'
 import { openAdaptivePalette } from './adaptive-palette-panel.js'
 import { openPixelDiagnostics } from './pixel-diagnostics-panel.js'
 import { openComponentReshape,supportsComponentReshape } from './component-reshape-panel.js'
@@ -1144,6 +1145,10 @@ export async function panelAction(key, v, el) {
     case 'adaptivePalette': {
       const projectId=s.projectId,assetId=a?.id
       return openAdaptivePalette({asset:a,style:p.style,api,change,getVersion:()=>s.version,sameTarget:()=>s.projectId===projectId&&s.id===assetId,t})
+    }
+    case 'approxGrid': {
+      const projectId=s.projectId
+      return openApproxGrid({api,change,sameProject:()=>s.projectId===projectId,getVersion:()=>s.version,t})
     }
     case 'pixelRefinement': {
       const projectId=s.projectId

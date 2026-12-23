@@ -91,3 +91,7 @@ Mərhələ 2 fokus nəticəsi: node --test tests/adaptive-palette.test.js tests/
 ## Pixel Art Refinement — piksel diaqnostikası
 
 Mərhələ 3: pixel_refinement.diagnostic_inspect/preview/create_copy. 9/9 normal core/SDK/CLI/compact lean MCP fokus sınağı; istifadəçi seçdiyi pikseli düzəldir, qeyri-müəyyən blend/mixel yalnız marker. Protected bağlı komponent, raw RGBA, portable reopen. Desktop/AZ390 browser pointer/tap, copy/Undo; herbalist orijinal 171 qorunan piksel, 2 kontrollu qüsur, ground truth RGBA tam bərpa. Real bədii qüsuru statistikadan avtomatik fərqləndirmək iddiası yoxdur. Növbəti lossy grid review.
+
+## Pixel Art Refinement — nəzarətli təxmini şəbəkə
+
+Mərhələ 4: pixel_refinement.approx_grid_inspect/preview/create_copy; ayrıca explicit lossy review, ölçülmüş RGBA/alpha/visibility fərqi; exact Unzoom davranışı dəyişmir. 15/15 dəqiq+təxmini fokus test, SDK/CLI/compact lean MCP, EN1440/AZ390 actual browser. Real authored herbalist 4× və 5 kontrollu qüsur: 58×57 native crop, orijinal RGBA/PNG ilə tam eyni. Təxmini analiz zəif və yüksək zədədə imtina edir. Növbəti yekun vertical workflow, cari native asset source rahatlığı və regression.
