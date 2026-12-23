@@ -25,7 +25,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     '">' + choices(maps) + '</select></label><label class="control">' + label('Scene name') +
     '<input name="stageName" required maxlength="96" value="New scene"></label></div>' +
     '<div class="split"><label class="control">' + label('Scene tool') + '<select name="stageMode" aria-label="' + label('Scene tool') + '">' +
-    [['spawn','Set player spawn'],['place','Place prop'],['move','Move selected prop'],['remove','Remove prop'],['blocked','Toggle blocked cell']]
+    [['spawn','Set player spawn'],['place','Place prop'],['move','Move selected prop'],['remove','Remove prop'],['blocked','Toggle blocked cell'],['brush','Prop brush stroke']]
       .map(([k, v]) => '<option value="' + k + '">' + label(v) + '</option>').join('') + '</select></label>' +
     '<label class="control">' + label('Library prop') + '<select name="stageProp" aria-label="' + label('Library prop') +
     '">' + choices(props) + '</select></label></div>' +
@@ -64,6 +64,19 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     '<input name="variantDistance" type="number" min="1" max="1024" step="1" value="96"></label></div><div class="row">'+
     btn('variantPreview','Preview prop variety')+btn('variantSave','Save reviewed variety')+'</div>'+
     '<p id="stage-variant-status" role="status"></p><div id="stage-variant-images" style="display:flex;flex-wrap:wrap;gap:8px"></div></details>' +
+    '<details id="stage-brush"><summary>'+label('Prop brush')+'</summary><p class="muted">'+
+    label('Choose 1–8 placed exemplar assets. Start a brush stroke, then drag or tap the map. The preview adds props without moving existing ones.')+'</p>'+
+    '<div id="stage-brush-members"></div><div class="split"><label class="control">'+label('Seed')+
+    '<input name="brushSeed" type="number" min="0" max="2147483647" step="1" value="42"></label><label class="control">'+label('Brush radius (px)')+
+    '<input name="brushRadius" type="number" min="1" max="256" step="1" value="48"></label></div>'+
+    '<div class="split"><label class="control">'+label('Minimum prop spacing (px)')+
+    '<input name="brushSpacing" type="number" min="1" max="256" step="1" value="32"></label><label class="control">'+label('Requested props')+
+    '<input name="brushCount" type="number" min="1" max="32" step="1" value="4"></label></div><div class="split"><label class="control">'+label('Neighbor distance (px)')+
+    '<input name="brushDistance" type="number" min="1" max="1024" step="1" value="96"></label><label class="control">'+label('Allowed terrain class')+
+    '<select name="brushTerrain"><option value="">'+label('Any grid class')+'</option><option value="0">0</option><option value="1">1</option></select></label></div>'+
+    '<div class="row">'+btn('brushStart','Start brush stroke')+btn('brushStop','Stop drawing stroke')+btn('brushClear','Clear brush stroke')+'</div>'+
+    '<p id="stage-brush-hint" class="muted"></p><div class="row">'+btn('brushPreview','Preview prop brush')+btn('brushSave','Save reviewed brush')+'</div>'+
+    '<p id="stage-brush-status" role="status"></p><div id="stage-brush-images" style="display:flex;flex-wrap:wrap;gap:8px"></div></details>'+
     '<p class="muted" id="stage-phaser-help">' + label('Phaser runs in a browser. Extract the ZIP, run node serve.mjs in the extracted folder, then open the local address it prints.') + '</p>' +
     '<p id="stage-status" role="status"></p><p class="stage-legend muted"><span>● ' + label('Player spawn') +
     '</span><span>× ' + label('Blocked cell') + '</span><span class="stage-legend-foot">' + label('Prop collision footprint') +
@@ -86,15 +99,21 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     f.stageSaved.replaceChildren(...saved.map(a=>new Option(a.name,a.id)))
     if(saved.some(a=>a.id===selectedId))f.stageSaved.value=selectedId
   }
-  let reviewedVariants=null, variantMembers=[]
+  let reviewedVariants=null, variantMembers=[], reviewedBrush=null, brushPoints=[], brushPointer=null
   function clearVariants(){
     reviewedVariants=null
     $('#stage-variant-images').replaceChildren()
     $('#stage-variant-status').textContent=''
     $('[data-stage=variantSave]').disabled=true
   }
+  function clearBrush(){
+    reviewedBrush=null
+    $('#stage-brush-images').replaceChildren()
+    $('#stage-brush-status').textContent=''
+    $('[data-stage=brushSave]').disabled=true
+  }
   function syncVariants(){
-    clearVariants()
+    clearVariants();clearBrush()
     const previous=new Set([...$('#stage-variant-members').querySelectorAll('input:checked')].map(v=>v.value))
     const byAsset=new Map()
     const library=s.p?.assets??project.assets
@@ -110,18 +129,23 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
       else if(byAsset.get(p.assetId).key!==key)byAsset.get(p.assetId).conflict=true
     }
     variantMembers=[...byAsset.values()].filter(v=>!v.conflict).map(v=>v.member)
-    const wrap=$('#stage-variant-members')
-    wrap.replaceChildren(...variantMembers.map(m=>{
+    const wrap=$('#stage-variant-members'),brushWrap=$('#stage-brush-members')
+    const oldBrush=new Set([...brushWrap.querySelectorAll('input:checked')].map(v=>v.value))
+    const makeMember=(m,isBrush)=>{
       const row=document.createElement('label');row.className='control'
-      const input=document.createElement('input');input.type='checkbox';input.name='variantMember';input.value=m.assetId
-      input.setAttribute('aria-label',assetName(m.assetId));input.checked=previous.has(m.assetId)
+      const input=document.createElement('input');input.type='checkbox';input.name=isBrush?'brushMember':'variantMember';input.value=m.assetId
+      input.setAttribute('aria-label',assetName(m.assetId));input.checked=(isBrush?oldBrush:previous).has(m.assetId)
       const details=document.createElement('small');details.className='muted';details.style.overflowWrap='anywhere'
       details.textContent=t('Native anchor: {x}, {y}',{x:m.anchor[0],y:m.anchor[1]})+' · '+(m.collision? t('Collision size: {width} × {height}',m.collision):m.collisionFootprints?t('Local footprints: {count}',{count:m.collisionFootprints.length})+' — '+m.collisionFootprints.map(p=>'('+p.dx+', '+p.dy+'): '+p.width+' × '+p.height).join('; '):t('No collision'))
       row.append(input,document.createTextNode(assetName(m.assetId)),details);return row
-    }))
+    }
+    wrap.replaceChildren(...variantMembers.map(m=>makeMember(m,false)))
+    brushWrap.replaceChildren(...variantMembers.map(m=>makeMember(m,true)))
+    if(!variantMembers.length)brushWrap.append(document.createTextNode(t('Place an eligible prop exemplar first.')))
     if(variantMembers.length<2)wrap.append(document.createTextNode(t('Place at least two eligible variant assets with consistent anchors and collision.')))
   }
   const chosenVariants=()=>variantMembers.filter(m=>[...$('#stage-variant-members').querySelectorAll('input:checked')].some(v=>v.value===m.assetId))
+  const chosenBrush=()=>variantMembers.filter(m=>[...$('#stage-brush-members').querySelectorAll('input:checked')].some(v=>v.value===m.assetId))
   const tile = 32
   const coord = (x, y) => x + ',' + y
   const cellOf = p => [Math.floor(p.x / tile), Math.max(0, Math.ceil(p.y / tile) - 1)]
@@ -167,6 +191,13 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     $('[data-stage=compare]').disabled ||= !scene?.props.some(p=>linked(p)&&!p.style)
     $('[data-stage=variantPreview]').disabled=busy||!state()||chosenVariants().length<2||chosenVariants().length>8
     $('[data-stage=variantSave]').disabled=busy||!state()||!reviewedVariants||reviewedVariants.version!==s.version||reviewedVariants.revision!==revision||!!editing?.approved
+    $('[data-stage=brushPreview]').disabled=busy||!state()||chosenBrush().length<1||chosenBrush().length>8||!brushPoints.length||scene?.props.length>=32
+    $('[data-stage=brushSave]').disabled=busy||!state()||!reviewedBrush||reviewedBrush.version!==s.version||reviewedBrush.revision!==revision||!!editing?.approved
+    $('[data-stage=brushStart]').disabled=busy||!state()
+    $('[data-stage=brushStop]').disabled=busy||f.stageMode.value!=='brush'
+    $('[data-stage=brushClear]').disabled=busy||!brushPoints.length
+    board.style.touchAction=f.stageMode.value==='brush'?'none':'auto'
+    $('#stage-brush-hint').textContent=t('Stroke points: {count}.', {count:brushPoints.length})
   }
   function paint() {
     if (!scene) return
@@ -214,7 +245,49 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
       cells.append(outline)
     }
     board.append(cells)
+    paintBrush()
   }
+  function paintBrush(){
+    board.querySelector('[data-brush-overlay]')?.remove()
+    if(!brushPoints.length||!scene)return
+    const map=maps.find(a=>a.id===scene.mapId)
+    if(!map)return
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),ns=svg.namespaceURI
+    svg.dataset.brushOverlay='';svg.setAttribute('viewBox','0 0 '+map.grid[0].length*tile+' '+map.grid.length*tile)
+    svg.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3'
+    svg.setAttribute('aria-hidden','true')
+    const radius=Math.max(1,Math.min(256,Number(f.brushRadius.value)||1))
+    const line=document.createElementNS(ns,'polyline')
+    line.setAttribute('points',brushPoints.map(p=>p.join(',')).join(' '))
+    line.setAttribute('stroke','#e6c873');line.setAttribute('stroke-opacity','0.35');line.setAttribute('stroke-width',String(radius*2))
+    line.setAttribute('stroke-linecap','round');line.setAttribute('stroke-linejoin','round');line.setAttribute('fill','none')
+    svg.append(line)
+    for(const [x,y] of brushPoints){const dot=document.createElementNS(ns,'circle');dot.setAttribute('cx',x);dot.setAttribute('cy',y);dot.setAttribute('r','2');dot.setAttribute('fill','#ffffbf');svg.append(dot)}
+    if(brushPoints.length===1){const dot=document.createElementNS(ns,'circle');dot.setAttribute('cx',brushPoints[0][0]);dot.setAttribute('cy',brushPoints[0][1]);dot.setAttribute('r',radius);dot.setAttribute('fill','#e6c873');dot.setAttribute('fill-opacity','0.35');svg.prepend(dot)}
+    board.append(svg)
+  }
+  function clearStroke(){brushPoints=[];clearBrush();paintBrush();controls()}
+  function appendStroke(x,y){
+    const map=maps.find(a=>a.id===scene?.mapId)
+    if(!map)return
+    const point=[Math.max(0,Math.min(map.grid[0].length*tile-1,Math.round(x))),Math.max(0,Math.min(map.grid.length*tile-1,Math.round(y)))]
+    const last=brushPoints.at(-1)
+    if(last&&Math.hypot(last[0]-point[0],last[1]-point[1])<4)return
+    if(brushPoints.length>=128)return
+    brushPoints.push(point);clearBrush();paintBrush();controls()
+  }
+  function pointerPoint(e){
+    const map=maps.find(a=>a.id===scene?.mapId),box=board.getBoundingClientRect()
+    return [(e.clientX-box.left)/box.width*map.grid[0].length*tile,(e.clientY-box.top)/box.height*map.grid.length*tile]
+  }
+  board.addEventListener('pointerdown',e=>{
+    if(busy||!current()||f.stageMode.value!=='brush'||e.button!==0||!scene)return
+    e.preventDefault();brushPointer=e.pointerId;board.setPointerCapture(e.pointerId)
+    clearStroke();appendStroke(...pointerPoint(e))
+  })
+  board.addEventListener('pointermove',e=>{if(e.pointerId===brushPointer&&f.stageMode.value==='brush'){e.preventDefault();appendStroke(...pointerPoint(e))}})
+  const endStroke=e=>{if(e.pointerId===brushPointer){brushPointer=null;if(board.hasPointerCapture(e.pointerId))board.releasePointerCapture(e.pointerId)}}
+  board.addEventListener('pointerup',endStroke);board.addEventListener('pointercancel',endStroke)
   function syncFootprint() {
     const prop=scene?.props[f.placedProp.value]
     f.propStyle.value=prop?.style??''
@@ -292,6 +365,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     const map = maps.find(a => a.id === id)
     if (!map) return
     f.stageMap.value = id
+    brushPoints=[]
     editingId = undefined
     f.stageName.value = t('New scene')
     const player = scene?.player
@@ -327,8 +401,10 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
   form.addEventListener('submit', event => event.preventDefault())
   form.addEventListener('input',event=>{
     if(['variantMember','variantSeed','variantDistance','stageName'].includes(event.target.name)){clearVariants();controls()}
+    if(event.target.name?.startsWith('brush')||event.target.name==='stageName'){clearBrush();paintBrush();controls()}
   })
   form.addEventListener('change', event => {
+    if(event.target===f.stageMode){controls()}
     if (event.target === f.stageMap) chooseMap(f.stageMap.value)
     if (event.target === f.placedProp) { syncFootprint(); paint(); controls() }
     if (event.target === f.sceneStyle && scene) applySceneStyle(f.sceneStyle.value, false)
@@ -353,9 +429,16 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
   form.addEventListener('click', async event => {
     if (busy || !current()) return
     const button = event.target.closest('button')
-    if (button?.dataset.stageCell && scene) return edit(...button.dataset.stageCell.split(',').map(Number), f.stageMode.value)
+    if (button?.dataset.stageCell && scene) {
+      const [x,y]=button.dataset.stageCell.split(',').map(Number)
+      if(f.stageMode.value==='brush'){if(event.detail===0){clearStroke();appendStroke(x*tile+tile/2,y*tile+tile/2)}return}
+      return edit(x,y,f.stageMode.value)
+    }
     if (button?.dataset.applySceneStyle && state()) return applySceneStyle(button.dataset.applySceneStyle)
     const key = button?.dataset.stage
+    if(key==='brushStart'){f.stageMode.value='brush';controls();board.scrollIntoView({block:'nearest'});return}
+    if(key==='brushStop'){f.stageMode.value='spawn';controls();return}
+    if(key==='brushClear'){clearStroke();return}
     if (key === 'makeMap') return openTileset?.()
     if (button?.dataset.stageRemoveFootprint!==undefined) {
       const prop=scene?.props[f.placedProp.value]
@@ -383,6 +466,44 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
       }
       syncFootprint()
       schedule()
+      return
+    }
+    if(key==='brushPreview'||key==='brushSave'){
+      if(!state())return
+      if(key==='brushPreview'&&![f.brushSeed,f.brushRadius,f.brushSpacing,f.brushCount,f.brushDistance].every(i=>i.reportValidity()))return
+      if(key==='brushSave'&&(!reviewedBrush||reviewedBrush.version!==s.version||reviewedBrush.revision!==revision||!f.stageName.reportValidity()))return
+      const version=s.version,ticket=revision
+      busy=true;controls();$('#err').textContent=''
+      try{
+        if(key==='brushPreview'){
+          clearBrush()
+          const request={scene:accepted.scene,members:chosenBrush(),points:structuredClone(brushPoints),seed:f.brushSeed.valueAsNumber,radius:f.brushRadius.valueAsNumber,minSpacing:f.brushSpacing.valueAsNumber,requestedCount:f.brushCount.valueAsNumber,maxNeighborDistance:f.brushDistance.valueAsNumber,...(f.brushTerrain.value?{allowedTerrain:[f.brushTerrain.value]}:{}),expectedVersion:version}
+          const {result}=await api('scene.prop_brush.preview',request)
+          if(!current()||version!==s.version||ticket!==revision)return
+          const images=$('#stage-brush-images')
+          for(const [data,title] of [[board.querySelector('img')?.src,'Original appearance'],['data:image/png;base64,'+result.data,'Effect preview']]){
+            const figure=document.createElement('figure');figure.style.cssText='margin:0;max-width:100%;flex:1 1 260px'
+            const image=document.createElement('img');image.src=data;image.alt=t(title);image.style.cssText='width:100%;image-rendering:pixelated'
+            const caption=document.createElement('figcaption');caption.textContent=t(title);figure.append(caption,image);images.append(figure)
+          }
+          const added=result.scene.props.length-accepted.scene.props.length
+          $('#stage-brush-status').textContent=t('Requested props: {requested}. Added: {added}. Unplaced: {unplaced}.',{requested:request.requestedCount,added,unplaced:request.requestedCount-added})
+          const constraints=document.createElement('p');constraints.className='muted';constraints.style.cssText='flex-basis:100%;overflow-wrap:anywhere'
+          const reasonLabels={outsideStroke:'Outside stroke',blockedCell:'Blocked cell',spawnCell:'Player spawn',terrainCell:'Terrain restriction',spacing:'Minimum spacing',worldBounds:'Map boundaries',colliderOverlap:'Collision overlap',spawnClearance:'Spawn clearance'}
+          const reasons=Object.entries(result.rejected??{}).filter(([,count])=>count).map(([reason,count])=>t(reasonLabels[reason]??reason)+': '+count)
+          constraints.textContent=t('Candidate checks: {attempts}.',{attempts:result.attempts})+(reasons.length?' · '+reasons.join(' · '):'')+(result.capacityLimited?' · '+t('Scene prop limit reached.'):'')
+          images.append(constraints)
+          if(added)reviewedBrush={scene:result.scene,version,revision:ticket}
+        }else{
+          const reviewed=reviewedBrush
+          const result=await change('scene.stage.save',{scene:reviewed.scene,expectedVersion:reviewed.version,name:f.stageName.value,...(editingId?{replaceAssetId:editingId}:{})},true)
+          if(!current())return
+          scene=structuredClone(reviewed.scene);editingId=result.assetId
+          brushPoints=[];f.stageMode.value='spawn'
+          refreshSaved();syncProps();schedule()
+        }
+      }catch(e){clearBrush();error(e)}
+      finally{busy=false;if(current())controls()}
       return
     }
     if(key==='variantPreview'||key==='variantSave'){
@@ -437,6 +558,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
         const { result } = await api('scene.stage.preview', { assetId: savedScene.id, expectedVersion: s.version })
         if (!current()) return
         scene = result.scene
+        brushPoints=[]
         editingId = savedScene.id
         f.stageName.value = savedScene.name
         f.stageMap.value = scene.mapId
