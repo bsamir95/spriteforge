@@ -31,18 +31,48 @@ export function parseVisionProposal(text,packetFingerprint){
   if(value.parts.length<2||value.parts.length>6)throw Error('Propose between two and six parts.')
   return value.parts
 }
+export function overlapDiagnostic(message){
+  const prefix='Selected part regions overlap: '
+  if(typeof message!=='string'||!message.startsWith(prefix))return null
+  try{
+    const data=JSON.parse(message.slice(prefix.length))
+    if(!Number.isInteger(data.uniquePixels)||!Array.isArray(data.pairs)||!data.pairs.length)return null
+    const pairs=data.pairs.filter(p=>Array.isArray(p.parts)&&p.parts.length===2&&p.parts.every(v=>typeof v==='string')&&
+      Array.isArray(p.first)&&p.first.length===2&&p.first.every(Number.isInteger)&&Number.isInteger(p.count))
+    if(!pairs.length)return null
+    return {uniquePixels:data.uniquePixels,pairs}
+  }catch{return null}
+}
 export function openReferenceVision({asset,layer,api,change,sameTarget,manual,t=translate}){
   const el=(tag,key)=>{const n=document.createElement(tag);if(key!==undefined)n.textContent=t(key);return n}
   const button=(key,fn)=>{const n=el('button',key);n.type='button';n.style.minHeight='44px';n.addEventListener('click',fn);return n}
-  const title='Vision proposal review',modal=el('dialog'),work=el('section'),status=el('p')
+  const title='Vision proposal review',modal=el('dialog'),work=el('section'),status=el('div')
   modal.setAttribute('aria-label',t(title))
   modal.style.cssText='width:min(710px,94vw);max-height:88vh;overflow:auto;padding:14px;box-sizing:border-box'
   status.setAttribute('role','status')
+  status.style.cssText='position:sticky;top:0;z-index:2;background:var(--surface,#24242b);border:1px solid var(--border,#54515b);padding:8px;border-radius:6px;margin:8px 0;overflow-wrap:anywhere'
+  status.hidden=true
+  const notice=(message,show=false)=>{status.textContent=message;status.hidden=!message;if(message&&show)status.scrollIntoView({block:'nearest'})}
+  function reportError(message){
+    const overlap=overlapDiagnostic(message)
+    if(!overlap){notice(t(message),true);return}
+    const first=overlap.pairs[0]
+    notice(t('Parts overlap at {count} pixels. First: {a} / {b} ({x}, {y}).',{count:overlap.uniquePixels,a:first.parts[0],b:first.parts[1],x:first.first[0],y:first.first[1]}))
+    const detail=el('details'),raw=el('pre')
+    detail.append(el('summary','Full overlap diagnostics'))
+    raw.style.cssText='max-height:170px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px'
+    raw.textContent=message;detail.append(raw);status.append(detail)
+    status.scrollIntoView({block:'nearest'})
+  }
   const mode=el('select'),modeLabel=el('label','Region method')
   modeLabel.className='control';modeLabel.append(mode)
   for(const [key,label] of [['color-family','Color family'],['connected','Connected regions'],['auto','Automatic region method']])mode.append(new Option(t(label),key))
   mode.style.minHeight='44px'
-  const packetBox=el('section'),reviewBox=el('section')
+  const packetBox=el('section'),reviewBox=el('section'),packetDetails=el('details'),proposalDetails=el('details')
+  packetDetails.append(el('summary','Packet image and model instructions'))
+  proposalDetails.append(el('summary','Original model proposal JSON'))
+  for(const section of [packetDetails,proposalDetails])section.style.cssText='margin:8px 0;min-width:0'
+  packetDetails.open=proposalDetails.open=true
   const image=(alt)=>{
     const scroller=el('div'),img=el('img')
     scroller.style.cssText='max-width:100%;max-height:350px;overflow:auto;background:#45414c'
@@ -80,10 +110,10 @@ export function openReferenceVision({asset,layer,api,change,sameTarget,manual,t=
   }
   function invalidateReview(){
     sequence++;review=null;reviewBox.hidden=true;approval.checked=false;apply.disabled=true
-    editor?.invalidateHighlight();reviewImage.img.removeAttribute('src');details.replaceChildren();partWarnings.textContent='';status.textContent=''
+    editor?.invalidateHighlight();reviewImage.img.removeAttribute('src');details.replaceChildren();partWarnings.textContent='';notice('')
   }
   function invalidatePacket(){
-    invalidateReview();packet=null;packetBox.hidden=true;packetImage.img.removeAttribute('src');notes.value='';input.value='';omitGuarded.checked=autoRefine.checked=false;editor?.clear();preview.disabled=true
+    invalidateReview();packet=null;packetBox.hidden=true;packetDetails.open=proposalDetails.open=true;packetImage.img.removeAttribute('src');notes.value='';input.value='';omitGuarded.checked=autoRefine.checked=false;editor?.clear();preview.disabled=true
   }
   mode.addEventListener('change',invalidatePacket)
   input.addEventListener('input',()=>{invalidateReview();editor?.clear();preview.disabled=!packet||!input.value.trim()})
@@ -93,7 +123,7 @@ export function openReferenceVision({asset,layer,api,change,sameTarget,manual,t=
   async function run(fn){
     if(busy||!current())return
     busy=true;work.inert=true;modal.setAttribute('aria-busy','true')
-    try{await fn()}catch(error){if(modal.open){invalidateReview();status.textContent=t(error?.message??String(error))}}
+    try{await fn()}catch(error){if(modal.open){invalidateReview();reportError(error?.message??String(error))}}
     finally{busy=false;work.inert=false;modal.removeAttribute('aria-busy')}
   }
   const create=button('Create vision packet',()=>run(async()=>{
@@ -110,7 +140,7 @@ export function openReferenceVision({asset,layer,api,change,sameTarget,manual,t=
     const {data:_pixels,mimeType:_mime,...metadata}=packet
     notes.value=JSON.stringify({instructions:packetPrompt(packet),...metadata},null,2)
     packetBox.hidden=false
-    status.textContent=t('Packet prepared locally. Nothing has been sent to an external service.')
+    notice(t('Packet prepared locally. Nothing has been sent to an external service.'))
   }))
   const downloadPng=button('Download packet PNG',()=>{
     if(!packet||busy||!current())return
@@ -122,10 +152,15 @@ export function openReferenceVision({asset,layer,api,change,sameTarget,manual,t=
   })
   const preview=button('Validate proposal and preview',()=>run(async()=>{
     if(!packet)return
-    if(editor.started){status.textContent=t('Finish or clear the current correction before previewing.');return}
+    if(editor.started){notice(t('Finish or clear the current correction before previewing.'),true);return}
     invalidateReview()
-    const token=sequence,parts=editor.parts??parseVisionProposal(input.value,packet.packetFingerprint)
+    const token=sequence
+    let parts
+    try{parts=editor.parts??parseVisionProposal(input.value,packet.packetFingerprint)}
+    catch(e){packetDetails.open=false;proposalDetails.open=true;throw e}
     if(!editor.parts)editor.load(parts,packet,packetImage.img)
+    // Keep text available, but place the visual work first after any parse.
+    packetDetails.open=proposalDetails.open=false
     const args={assetId:asset.id,layerId:layer.id,mode:packet.mode,packetFingerprint:packet.packetFingerprint,
       expectedVersion:packet.reviewedVersion,parts,...(omitGuarded.checked?{omitProtected:true}:{}),...(autoRefine.checked?{refineContours:true}:{})}
     const {result,version}=await api('reference_vision.review',args)
@@ -150,25 +185,27 @@ export function openReferenceVision({asset,layer,api,change,sameTarget,manual,t=
     if(result.refinement)partWarnings.append(' '+t('Automatic contour additions: {addedPixels} · abstained: {abstainedPixels} · contested: {contestedPixels} · unsafe: {unsafePixels} · excluded: {excludedPixels}.',result.refinement))
     review={...args,expectedVersion:result.reviewedVersion??version,fingerprint:result.fingerprint,approved:true}
     reviewBox.hidden=false;approval.checked=false;apply.disabled=true
-    status.textContent=t('Validated geometry, not semantic recognition. Compare the original, residual and proposed parts before approving.')
+    notice(t('Validated geometry, not semantic recognition. Compare the original, residual and proposed parts before approving.'))
   }))
   const apply=button('Save reviewed editable copy',()=>run(async()=>{
     if(!review||!approval.checked)return
-    if(editor.started){status.textContent=t('Finish or clear the current correction before saving.');return}
+    if(editor.started){notice(t('Finish or clear the current correction before saving.'),true);return}
     await change('reference_vision.apply',review,true);modal.close()
   }))
   apply.className='primary';apply.disabled=preview.disabled=true
-  editor=createVisionRefinement({t,changed:()=>{invalidateReview();status.textContent=t('Visual draft changed. Validate and preview again before saving.')},report:message=>status.textContent=message,allowInput:()=>!busy&&current(),preview:()=>preview.click()})
+  editor=createVisionRefinement({t,changed:()=>{invalidateReview();notice(t('Visual draft changed. Validate and preview again before saving.'))},report:message=>notice(message,true),allowInput:()=>!busy&&current(),preview:()=>preview.click()})
   const row=(...items)=>{const n=el('div');n.className='row';n.style.cssText='gap:8px;flex-wrap:wrap;margin:8px 0';n.append(...items);return n}
-  packetBox.append(el('h3','1. Review or download the packet'),row(packetZoom,downloadPng,downloadJson),packetImage.scroller,notesLabel,
-    el('p','If you choose to use a vision model, share only the downloaded PNG and JSON with that model yourself. Paste its JSON here. No provider is connected by this panel.'),inputLabel,omitLabel,autoLabel,preview,editor.controls)
+  packetDetails.append(row(packetZoom,downloadPng,downloadJson),packetImage.scroller,notesLabel,
+    el('p','If you choose to use a vision model, share only the downloaded PNG and JSON with that model yourself. Paste its JSON here. No provider is connected by this panel.'))
+  proposalDetails.append(el('p','Editing the original JSON resets visual corrections.'),inputLabel)
+  packetBox.append(el('h3','1. Review or download the packet'),packetDetails,proposalDetails,omitLabel,autoLabel,preview,editor.controls)
   reviewBox.append(el('h3','2. Inspect and approve the separation'),row(reviewZoom),reviewImage.scroller,details,partWarnings,approvalLabel,apply)
   packetBox.hidden=reviewBox.hidden=true
   const fallback=button('Use manual captured selections instead',()=>{if(!busy&&current()){modal.close();manual()}})
   work.append(modeLabel,create,packetBox,reviewBox)
   modal.append(el('h2',title),el('p',layer.name),
     el('p','Make a local review packet from this layer. External model suggestions are optional and never trusted until the core validates them and you approve the actual pixels. No artwork changes during review.'),
-    work,status,row(fallback,button('Close',()=>modal.close())))
+    status,work,row(fallback,button('Close',()=>modal.close())))
   modal.addEventListener('close',()=>{sequence++;modal.remove()},{once:true})
   document.body.append(modal);modal.showModal()
 }

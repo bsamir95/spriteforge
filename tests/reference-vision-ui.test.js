@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {parseVisionProposal,packetPrompt} from '../public/reference-vision-panel.js'
+import {parseVisionProposal,packetPrompt,overlapDiagnostic} from '../public/reference-vision-panel.js'
 
 const fingerprint='3'.repeat(64)
 const parts=[{name:'Wheel',regionIds:['r-a'],materialHint:'unknown'},
@@ -23,4 +23,11 @@ test('prompt requires exact fingerprint, native coordinates, abstention and user
  assert.match(prompt,/integer native pixel-edge coordinates/)
  assert.match(prompt,/user will inspect/)
  assert.match(prompt,/Never return executable code/)
+})
+
+test('overlap diagnostics summarize native pair coordinates without losing the raw message',()=>{
+ const message='Selected part regions overlap: '+JSON.stringify({uniquePixels:3,pairs:[{parts:['Lens','Frame'],count:3,first:[7,8],runs:[{y:8,x:7,width:3}]}]})
+ assert.deepEqual(overlapDiagnostic(message),{uniquePixels:3,pairs:[{parts:['Lens','Frame'],count:3,first:[7,8],runs:[{y:8,x:7,width:3}]}]})
+ assert.equal(overlapDiagnostic('Selected part regions overlap'),null)
+ assert.equal(overlapDiagnostic('Selected part regions overlap: x'),null)
 })

@@ -147,8 +147,8 @@ export function createVisionRefinement({t,changed,report,allowInput,preview}){
   canvas.addEventListener('pointerup',e=>{if(drag?.id===e.pointerId){points=[drag.start,point(e)];drag=null;redraw()}})
   for(const name of ['pointercancel','lostpointercapture'])canvas.addEventListener(name,e=>{if(drag?.id===e.pointerId){resetPoints();redraw()}})
   controls.append(el('h3','Correct part boundaries'),el('p','Choose a part. Drag a rectangle or click polygon vertices on the native grid, then add the correction to the draft. Use the keyboard coordinates for exact pixel edges. Preview again before saving.'),
-    row(label('Part to correct',part),label('Correction operation',op),label('Correction shape',shape),label('Correction zoom',zoom),gridLabel),scroll,
-    row(label('Correction X · px',x),label('Correction Y · px',y),place,clear,commit),row(undo,reset,button('Preview corrected proposal',preview)),summary)
+    row(label('Part to correct',part),label('Correction operation',op),label('Correction shape',shape),label('Correction zoom',zoom),gridLabel),summary,scroll,
+    row(label('Correction X · px',x),label('Correction Y · px',y),place,clear,commit),row(undo,reset,button('Preview corrected proposal',preview)))
   return {
     controls,
     get parts(){return draft?.parts},
