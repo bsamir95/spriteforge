@@ -60,7 +60,7 @@ export function openPixelRefinement({api,change,sameProject,getVersion,t=transla
     original.src=dataUrl;imageSize(original,r.width,r.height,Number(zoom.value));pictures.hidden=false;nativeFigure.hidden=true
     dimensions.textContent=t('Input: {width} × {height} px',{width:r.width,height:r.height})
     status.textContent=t(r.status==='candidate'?'An exact grid candidate was found. Select and inspect it.':r.status==='ambiguous'?'Several exact grids are possible. Choose one manually.':'No reliable exact grid was found. No image will be changed.')
-    hint.textContent=r.reason?t(r.reason):''
+    hint.textContent=t(({'empty-image':'Image is entirely transparent.','insufficient-two-axis-evidence':'Not enough color transitions on both axes.','no-exact-grid':'Pixel blocks do not share one exact grid.','one-exact-grid':'All visible blocks match one exact scale.','multiple-exact-grid-scales':'Several scales reconstruct the same source exactly.'})[r.reason]??'')
     evidence.textContent=t('Visible pixels: {visible}. Partial alpha: {partial}. Distinct colors: {colors}.',{visible:r.evidence?.visiblePixels??0,partial:r.evidence?.partialAlphaPixels??0,colors:r.evidence?.visibleColors??0})
     if(!r.candidates?.length||r.status==='abstain')return
     choices.hidden=false;choices.append(el('legend','Select an explicit pixel grid'))

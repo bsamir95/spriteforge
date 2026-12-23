@@ -1,5 +1,10 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Image is entirely transparent.": ["Təsvir tam şəffafdır.", "Изображение полностью прозрачное."],
+  "Not enough color transitions on both axes.": ["Hər iki oxda kifayət qədər rəng keçidi yoxdur.", "Недостаточно цветовых переходов по обеим осям."],
+  "Pixel blocks do not share one exact grid.": ["Piksel blokları vahid dəqiq tora uyğun gəlmir.", "Пиксельные блоки не соответствуют единой точной сетке."],
+  "All visible blocks match one exact scale.": ["Bütün görünən bloklar bir dəqiq miqyasa uyğundur.", "Все видимые блоки соответствуют одному точному масштабу."],
+  "Several scales reconstruct the same source exactly.": ["Bir neçə miqyas eyni mənbəni dəqiq bərpa edir.", "Несколько масштабов точно восстанавливают один источник."],
   "Recover native pixel grid": ["Orijinal piksel torunu bərpa et", "Восстановить исходную пиксельную сетку"],
   "Recovered pixel sprite": ["Bərpa olunmuş piksel obyekti", "Восстановленный пиксельный спрайт"],
   "Inspect pixel grid": ["Piksel torunu yoxla", "Проверить пиксельную сетку"],
