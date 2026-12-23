@@ -28,7 +28,7 @@ export function openTerrainWorld({dialog,esc,api,change,download,s,selectedAsset
     '<label class="control">'+q('Elevated trail level')+'<select name="worldTrailLevel"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>'+
     '<label class="control">'+q('Radius')+'<input name="worldRadius" type="number" value="0" min="0" max="2"></label>'+
     '<label class="toggle"><input type="checkbox" name="worldFill">'+q('Connected fill')+'</label>'+
-    '<label class="control">'+q('Width in pixels')+'<input name="worldWidth" type="number" value="24" min="6" max="180"></label><label class="control">'+q('Cliff material')+'<select name="worldRock"><option value="granite">'+q('Granite')+'</option><option value="sandstone">'+q('Sandstone')+'</option></select></label><label class="control">'+q('Ground material style')+'<select name="worldMaterialArt"><option value="classic">'+q('Classic')+'</option><option value="landscape">'+q('Landscape')+'</option><option value="organic">'+q('Organic')+'</option></select></label><label class="toggle"><input type="checkbox" name="worldMeadow">'+q('Meadow decoration')+'</label></div>'+
+    '<label class="control">'+q('Width in pixels')+'<input name="worldWidth" type="number" value="24" min="6" max="180"></label><label class="control">'+q('Cliff material')+'<select name="worldRock"><option value="granite">'+q('Granite')+'</option><option value="sandstone">'+q('Sandstone')+'</option></select></label><label class="control">'+q('Cliff appearance')+'<select name="worldCliffArt"><option value="1">'+q('Classic rock')+'</option><option value="2">'+q('Layered rock')+'</option><option value="3">'+q('Sculpted rock')+'</option></select></label><label class="control">'+q('Ground material style')+'<select name="worldMaterialArt"><option value="classic">'+q('Classic')+'</option><option value="landscape">'+q('Landscape')+'</option><option value="organic">'+q('Organic')+'</option></select></label><label class="toggle"><input type="checkbox" name="worldMeadow">'+q('Meadow decoration')+'</label></div>'+
     '<div class="world-map-scroll"><div class="world-grid" aria-label="'+q('Logical terrain grid')+'"></div></div>'+
     '<p class="muted">'+q('Drag height strokes, or click cells to collect control points. Points use cell centers; bridges need two aligned endpoints. Apply points to see validation.')+'</p>'+
     '<div class="row">'+btn('points','Apply points')+btn('clearPoints','Clear points')+btn('removeLast','Remove last feature')+'</div>'+
@@ -57,6 +57,7 @@ export function openTerrainWorld({dialog,esc,api,change,download,s,selectedAsset
     }
     e.worldTool.disabled=working||!accepted
     e.worldRock.disabled=working||!accepted
+    e.worldCliffArt.disabled=working||!accepted||accepted.recipe.elevation.relief!=='organic'
     e.worldMaterialArt.disabled=working||!accepted
     e.worldMeadow.disabled=working||!accepted
     e.worldEngine.disabled=working||!accepted
@@ -80,6 +81,7 @@ export function openTerrainWorld({dialog,esc,api,change,download,s,selectedAsset
     accepted={recipe:clone(result.recipe),fingerprint:result.fingerprint,version,metadata:result.metadata}
     e.worldRecipe.value=JSON.stringify(result.recipe,null,2)
     e.worldRock.value=result.recipe.elevation.rock
+    e.worldCliffArt.value=String(result.recipe.elevation.artRevision??1)
     e.worldMaterialArt.value=result.recipe.materialArt??'classic'
     e.worldMeadow.checked=result.recipe.decoration==='meadow'
     const heights=result.recipe.elevation.heights,ramps=result.recipe.elevation.ramps||[],lateral=result.recipe.elevation.lateralRamps||[]
@@ -190,7 +192,7 @@ export function openTerrainWorld({dialog,esc,api,change,download,s,selectedAsset
   grid.addEventListener('pointerup',()=>{if(stroke){const cells=stroke;stroke=null;applyStroke(cells)}})
   grid.addEventListener('pointercancel',()=>{stroke=null})
   grid.addEventListener('click',ev=>{if(ev.detail!==0||working)return;const c=ev.target.closest('[data-x]');if(!c)return;const cell=[+c.dataset.x,+c.dataset.y];if(isFeature()){const p=cell.map(v=>v*32+16);if(points.length<32&&!points.some(a=>a.join()===p.join()))points.push(p);updatePoints()}else applyStroke([cell])})
-  form.addEventListener('change',async ev=>{if(ev.target.name==='worldTool'){points=[];updatePoints()}else if(['worldZoom','worldAnchors','worldBlocked'].includes(ev.target.name))zoom();else if(ev.target.name==='worldMaterialArt'&&accepted&&!working){const recipe=clone(accepted.recipe);recipe.materialArt=e.worldMaterialArt.value;if(!await request('terrain.world.preview',{recipe}))e.worldMaterialArt.value=accepted.recipe.materialArt??'classic'}else if(ev.target.name==='worldMeadow'&&accepted&&!working){const recipe=clone(accepted.recipe);if(e.worldMeadow.checked)recipe.decoration='meadow';else delete recipe.decoration;if(!await request('terrain.world.preview',{recipe}))e.worldMeadow.checked=accepted.recipe.decoration==='meadow'}else if(ev.target.name==='worldRock'&&accepted&&!working){const recipe=clone(accepted.recipe);recipe.elevation.rock=e.worldRock.value;if(!await request('terrain.world.preview',{recipe}))e.worldRock.value=accepted.recipe.elevation.rock}controls()})
+  form.addEventListener('change',async ev=>{if(ev.target.name==='worldTool'){points=[];updatePoints()}else if(['worldZoom','worldAnchors','worldBlocked'].includes(ev.target.name))zoom();else if(ev.target.name==='worldMaterialArt'&&accepted&&!working){const recipe=clone(accepted.recipe);recipe.materialArt=e.worldMaterialArt.value;if(!await request('terrain.world.preview',{recipe}))e.worldMaterialArt.value=accepted.recipe.materialArt??'classic'}else if(ev.target.name==='worldMeadow'&&accepted&&!working){const recipe=clone(accepted.recipe);if(e.worldMeadow.checked)recipe.decoration='meadow';else delete recipe.decoration;if(!await request('terrain.world.preview',{recipe}))e.worldMeadow.checked=accepted.recipe.decoration==='meadow'}else if(ev.target.name==='worldCliffArt'&&accepted&&!working){const recipe=clone(accepted.recipe);recipe.elevation.artRevision=Number(e.worldCliffArt.value);if(!await request('terrain.world.preview',{recipe}))e.worldCliffArt.value=String(accepted.recipe.elevation.artRevision??1)}else if(ev.target.name==='worldRock'&&accepted&&!working){const recipe=clone(accepted.recipe);recipe.elevation.rock=e.worldRock.value;if(!await request('terrain.world.preview',{recipe}))e.worldRock.value=accepted.recipe.elevation.rock}controls()})
   form.addEventListener('click',async ev=>{
     const k=ev.target.closest('[data-world]')?.dataset.world;if(!k||working)return
     try{
