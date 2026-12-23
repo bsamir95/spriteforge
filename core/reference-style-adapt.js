@@ -9,10 +9,11 @@ import {materialRasterTarget} from './material-samples.js'
 import {protectedRasterMask} from './protected-regions.js'
 import {mergedRampEdges} from './material-ramp.js'
 import {oklab,rgbNumber,rgbHex} from './adaptive-palette.js'
+import {optimizeMaterialDetail} from './material-detail-mapping.js'
 
 const part=z.strictObject({layerId:id,projectMaterial:z.enum(Object.keys(materials)),
  pinnedColors:z.array(rgb).max(32).default([]),outlineColors:z.array(rgb).max(16).default([]),
- mode:z.enum(['auto','absolute-lightness','relative-lightness']).default('auto')})
+ mode:z.enum(['auto','absolute-lightness','relative-lightness']).default('auto'),detailPalette:z.array(rgb).min(5).max(12).optional()})
 const fields={...asset,parts:z.array(part).min(1).max(6).refine(parts=>new Set(parts.map(p=>p.layerId)).size===parts.length,'Choose each isolated part once')}
 const stamp=z.string().regex(/^[a-f0-9]{64}$/)
 const example={assetId:'reference',parts:[{layerId:'wood',projectMaterial:'wood',outlineColors:['#29242b']},
@@ -82,6 +83,13 @@ function buildPart(c,a,p,before,protection){
  check([...pins].every(n=>seen.has(n)),'Pinned and outline swatches must occur in the named source layer')
  check(metrics.editablePixels||metrics.pinnedPixels||metrics.protectedPixels,'No safe visible isolated material pixels; choose another part')
  const m=planToneMapping([...counts.keys()],ramp.map(rgbNumber),p.mode)
+ let detailPalette,detailContrast
+ if(p.detailPalette){
+  detailPalette=p.detailPalette.map(c=>c.toLowerCase())
+  check(detailPalette.every(c=>allowed.has(rgbNumber(c))),'Every detail palette color must already belong to the project palette')
+  const refined=optimizeMaterialDetail(raw,eligible,ramp.map(rgbNumber),detailPalette.map(rgbNumber),m.mapping,m.mode)
+  m.mapping=refined.mapping;detailContrast=refined.contrast
+ }
  const replacement={...raw,data:Buffer.from(raw.data)},changed=bitmap(w,h)
  const rows=[]
  for(const [n,to] of m.mapping)rows.push({from:rgbHex(n),to:rgbHex(to),pixels:counts.get(n)})
@@ -106,7 +114,8 @@ function buildPart(c,a,p,before,protection){
    projectRamp:ramp,sourceColors:seen.size,mappedColors:counts.size,usedRampColors:[...new Set(m.mapping.values())].map(rgbHex).sort(),
    pinnedColors:p.pinnedColors.map(c=>c.toLowerCase()),outlineColors:p.outlineColors.map(c=>c.toLowerCase()),
    requestedMode:p.mode,mappingMode:m.mode,sourceLightnessSpan:m.sourceLightnessSpan,mappingSummary:ordered.slice(0,24),
-   mappingOmitted:Math.max(0,rows.length-24),metrics}}
+   mappingOmitted:Math.max(0,rows.length-24),metrics,
+   ...(detailPalette?{detailPalette,detailContrast,detailOptimization:'monotonic-edge-aware'}:{})}}
 }
 function reverseEdges(before,after,changed){
  const {w,h}=before,cache=new Map()
@@ -150,7 +159,7 @@ function plan(c,o){
  const reversedEdges=reverseEdges(before,after,changed)
  const collapsedEdges=mergedRampEdges(before,after,changed)??{count:0,samples:[],omitted:0}
  const collapseFraction=rounded(collapsedEdges.count/(reversedEdges.distinctEdges||1))
- const warnings=[...(collapseFraction>=.25?['high-adjacent-contrast-collapse']:[]),
+ const warnings=[...(parts.some(p=>p.meta.detailContrast&&p.meta.detailContrast.proposed.collapsedStrongEdges>=p.meta.detailContrast.baseline.collapsedStrongEdges&&p.meta.detailContrast.baseline.strongEdges>0)?['detail-palette-no-strong-edge-improvement']:[]),...(collapseFraction>=.25?['high-adjacent-contrast-collapse']:[]),
    ...(reversedEdges.count?['adjacent-lightness-reversal']:[]),
    ...(c.p.style.locked&&outsideProjectPalettePixels?['retained-colors-outside-locked-palette']:[])]
  const metadata={parts:parts.map(p=>p.meta),changedPixels:total,canApply:total>0,
@@ -162,7 +171,7 @@ function plan(c,o){
  return {a,before,after,changed,replacements,metadata,fingerprint:fingerprint.digest('hex')}
 }
 register('reference_style.adapt_preview',
- 'Review complete eligible tone mappings for 1–6 explicitly assigned isolated static material layers. Uses the named four-tone project ramps in perceptual lightness order, with exact pinned and outline swatches, protected/partial/non-isolated pixels untouched. Reports collapsed or reversed neighboring contrasts. No material or lighting inference, no project write.',
+ 'Review complete eligible tone mappings for 1–6 explicitly assigned isolated static material layers. Uses the named four-tone project ramps in perceptual lightness order, with exact pinned and outline swatches, protected/partial/non-isolated pixels untouched. Optional approved 5–12 project palette tones preserve detail using monotonic edge-aware optimization and report a same-mask four-tone comparison. Reports collapsed or reversed neighboring contrasts. No material or lighting inference, no project write.',
  fields,example,(c,o)=>{
   const r=plan(c,o)
   return {mimeType:'image/png',before:encode(r.before),after:encode(r.after),changedMask:encode(r.changed),

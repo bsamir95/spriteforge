@@ -14,6 +14,12 @@ export function openReferenceStyleAdapt({asset,style,api,change,sameTarget,getVe
  const eligible=(asset.layers??[]).filter(l=>supportsDetailContrast(asset,l)&&l.visible!==false&&l.opacity===1&&l.blend==='normal'&&!l.hasNativeContour)
  const allowed=new Set((style.palette??[]).map(c=>String(c).toLowerCase()))
  const hex=/^#[a-f0-9]{6}$/i
+ // OKLab L only for draft ordering, matching core/adaptive-palette.js.
+ const labL=c=>{const linear=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4},[r,g,b]=[1,3,5].map(i=>linear(Number.parseInt(c.slice(i,i+2),16)))
+  const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b)
+  return .2104542553*l+.793617785*m-.0040720468*s
+ }
+ const orderTones=colors=>colors.every(c=>hex.test(c))?[...colors].sort((a,b)=>labL(a)-labL(b)||a.localeCompare(b)):colors
  // Server validates actual perceptual lightness order; do not duplicate the
  // mapping algorithm in UI. Show only exactly four valid allowed swatches.
  const ramps=Object.entries(style.materials??{}).filter(([,v])=>Array.isArray(v)&&v.length===4&&v.every(c=>hex.test(c)&&(!style.locked||allowed.has(c.toLowerCase()))))
@@ -41,7 +47,7 @@ export function openReferenceStyleAdapt({asset,style,api,change,sameTarget,getVe
   try{await fn()}catch(e){if(modal.open){invalidate();status.textContent=errorText(e)}}
   finally{busy=false;work.inert=false;modal.removeAttribute('aria-busy');sync()}
  }
- const newPart=()=>({layerId:'',projectMaterial:'',mode:'auto',swatches:[],uniqueColors:0,pinned:'',outline:''})
+ const newPart=()=>({layerId:'',projectMaterial:'',mode:'auto',swatches:[],uniqueColors:0,pinned:'',outline:'',useDetail:false,detailPalette:''})
  const colorList=value=>value.split(/[\s,;]+/).map(s=>s.trim().toLowerCase()).filter(Boolean)
  function updateColor(part,key,c,checked){
   const values=new Set(colorList(part[key]));if(checked)values.add(c);else values.delete(c)
@@ -62,10 +68,24 @@ export function openReferenceStyleAdapt({asset,style,api,change,sameTarget,getVe
      part.swatches=(result.swatches??[]).filter(s=>hex.test(s.color));part.uniqueColors=result.uniqueColors??part.swatches.length;draw()
     })
    })
-   const role=select([['',t('Choose a project material')],...ramps.map(([k,v])=>[k,t(k[0].toUpperCase()+k.slice(1))+' · '+v.join(' ')])],part.projectMaterial,v=>{part.projectMaterial=v;invalidate();draw()})
+   const role=select([['',t('Choose a project material')],...ramps.map(([k,v])=>[k,t(k[0].toUpperCase()+k.slice(1))+' · '+v.join(' ')])],part.projectMaterial,v=>{part.projectMaterial=v;part.useDetail=false;part.detailPalette='';invalidate();draw()})
    const mode=select([['auto',t('Automatic tone range')],['absolute-lightness',t('Preserve absolute lightness')],['relative-lightness',t('Use full material contrast')]],part.mode,v=>{part.mode=v;invalidate()})
    row.append(field('Layer',layerSelect),field('Profile material',role),field('Tone mapping mode',mode))
    if(part.projectMaterial){const ramp=el('div');ramp.style.cssText='display:flex;flex-wrap:wrap;gap:4px;margin:8px 0';for(const c of ramps.find(([k])=>k===part.projectMaterial)?.[1]??[])ramp.append(chip(c));row.append(ramp)}
+   if(part.projectMaterial&&allowed.size>4){
+    const anchors=(ramps.find(([k])=>k===part.projectMaterial)?.[1]??[]).map(c=>c.toLowerCase())
+    const useDetail=el('input');useDetail.type='checkbox';useDetail.checked=part.useDetail
+    useDetail.onchange=()=>{part.useDetail=useDetail.checked;if(part.useDetail&&!part.detailPalette)part.detailPalette=anchors.join(', ');invalidate();draw()}
+    const detailField=field('Use extra material shades',useDetail);detailField.style.cssText='display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:8px;min-height:44px;max-width:100%';useDetail.style.cssText='width:20px;height:20px;flex:0 0 20px';detailField.prepend(useDetail);row.append(detailField)
+    if(part.useDetail){
+     row.append(el('p','Choose 5–12 project palette colors, including all four material anchors, in dark-to-light order. The project palette and material ramp stay unchanged.'))
+     const order=el('textarea');order.rows=2;order.value=part.detailPalette;order.style.cssText='width:100%;box-sizing:border-box;min-height:44px';order.oninput=()=>{part.detailPalette=order.value;invalidate()}
+     const picker=select([['',t('Choose a project palette color')],...[...allowed].filter(c=>hex.test(c)).map(c=>[c,c])],'',()=>{})
+     const append=button('Add chosen shade',()=>{const c=picker.value;if(c&&!colorList(part.detailPalette).includes(c)){part.detailPalette=orderTones([...colorList(part.detailPalette),c]).join(', ');order.value=part.detailPalette;invalidate()}})
+     const sort=button('Sort selected tones dark to light',()=>{part.detailPalette=orderTones(colorList(part.detailPalette)).join(', ');order.value=part.detailPalette;invalidate()})
+     row.append(field('Choose a project palette color',picker),append,field('Ordered detail palette HEX colors',order),sort)
+    }
+   }
    const details=el('details');details.open=!!(part.pinned||part.outline);details.append(el('summary','Preserve source and outline colors'))
    details.append(el('p','Choose exact colors to preserve. These are explicit swatches, not inferred outlines.'))
    if(part.layerId)details.append(el('p','{count} editable source colors; first 24 shown.',{count:part.uniqueColors}))
@@ -119,7 +139,13 @@ export function openReferenceStyleAdapt({asset,style,api,change,sameTarget,getVe
   const input=parts.map(p=>{
    const pinnedColors=colorList(p.pinned),outlineColors=colorList(p.outline),all=[...pinnedColors,...outlineColors]
    if(all.some(c=>!hex.test(c))||new Set(all).size!==all.length||pinnedColors.length>32||outlineColors.length>16)throw Error(t('Use distinct #RRGGBB pinned and outline colors.'))
-   return {layerId:p.layerId,projectMaterial:p.projectMaterial,mode:p.mode,pinnedColors,outlineColors}
+   const result={layerId:p.layerId,projectMaterial:p.projectMaterial,mode:p.mode,pinnedColors,outlineColors}
+   if(p.useDetail){
+    const detailPalette=colorList(p.detailPalette),anchors=(ramps.find(([k])=>k===p.projectMaterial)?.[1]??[]).map(c=>c.toLowerCase())
+    if(detailPalette.length<5||detailPalette.length>12||detailPalette.some(c=>!hex.test(c)||!allowed.has(c))||new Set(detailPalette).size!==detailPalette.length||!anchors.every(c=>detailPalette.includes(c)))throw Error(t('Choose 5–12 distinct project palette colors including all four material anchors.'))
+    result.detailPalette=detailPalette
+   }
+   return result
   })
   const args={assetId:asset.id,parts:input,expectedVersion:initialVersion}
   const {result:r,version}=await api('reference_style.adapt_preview',args)
@@ -131,7 +157,8 @@ export function openReferenceStyleAdapt({asset,style,api,change,sameTarget,getVe
    el('p','Visible colors outside project palette: {count}',{count:r.outsideProjectPalettePixels??0}))
   const warnings={'high-adjacent-contrast-collapse':'Many neighboring colors merge. Review texture and outline readability.',
    'adjacent-lightness-reversal':'Some neighboring shading contrasts reverse. Review the result carefully.',
-   'retained-colors-outside-locked-palette':'Existing colors outside the locked palette are retained; this is not a fully palette-conforming result.'}
+   'retained-colors-outside-locked-palette':'Existing colors outside the locked palette are retained; this is not a fully palette-conforming result.',
+   'detail-palette-no-strong-edge-improvement':'Additional shades did not reduce collapsed strong edges. Review before saving.'}
   for(const w of r.warnings??[]){const p=el('p',warnings[w]??w);p.setAttribute('role','alert');p.style.cssText='border-left:3px solid #e9b96d;padding-left:7px';metrics.append(p)}
   for(const part of r.parts??[]){
    const p=el('section'),m=part.metrics??{};p.style.cssText='border:1px solid #57525f;padding:7px;margin:5px 0;overflow-wrap:anywhere'
@@ -139,6 +166,15 @@ export function openReferenceStyleAdapt({asset,style,api,change,sameTarget,getVe
    p.append(partName,el('p','{source} source colors · {mapped} mapped colors · {changes} pixels changed',{source:part.sourceColors,mapped:part.mappedColors,changes:m.changedPixels}),
     el('p','Pinned: {pin} · protected: {protect} · partial alpha: {alpha} · overlapping: {overlap}',{pin:m.pinnedPixels,protect:m.protectedPixels,alpha:m.partialAlphaPixels,overlap:m.nonIsolatedPixels}),
     el('p','Lightness change P95: {value}',{value:m.lightnessP95Delta??0}))
+   if(part.detailContrast){
+    const {baseline:b,proposed:a}=part.detailContrast
+    const shades=el('div');shades.style.cssText='display:flex;flex-wrap:wrap;gap:4px';for(const c of part.detailPalette??[])shades.append(chip(c))
+    p.append(el('strong','Four tones versus detail palette'),shades,
+     el('p','Collapsed strong edges: {before} → {after} (of {total})',{before:b.collapsedStrongEdges,after:a.collapsedStrongEdges,total:b.strongEdges}),
+     el('p','All collapsed contrast edges: {before} → {after} (of {total})',{before:b.collapsedEdges,after:a.collapsedEdges,total:b.distinctEdges}),
+     el('p','Reversed strong edges: {before} → {after}',{before:b.reversedStrongEdges,after:a.reversedStrongEdges}),
+     el('p','These are measured neighboring contrasts, not a visual quality score.'))
+   }
    const detail=el('details');detail.append(el('summary','Reviewed tone mappings'))
    const tones=el('ul');for(const item of part.mappingSummary??[]){const l=el('li');l.append(chip(item.from),document.createTextNode(' → '),chip(item.to),document.createTextNode(' · '+t('{count} pixels',{count:item.pixels})));tones.append(l)}
    detail.append(tones);if(part.mappingOmitted)detail.append(el('p','{count} additional mappings omitted from the summary.',{count:part.mappingOmitted}));p.append(detail);metrics.append(p)
