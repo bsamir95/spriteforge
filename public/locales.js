@@ -1,5 +1,17 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Placement #{index}: {from} → {to}": ["Yerləşdirmə #{index}: {from} → {to}","Размещение #{index}: {from} → {to}"],
+  "Repeated nearby pairs: {before} → {after}. Replaced props: {count}. Rejected candidate placements: {rejected}.": ["Yaxın təkrar cütlər: {before} → {after}. Əvəzlənən obyektlər: {count}. Uyğun olmayan variant yerləşmələri: {rejected}.", "Повторяющиеся соседние пары: {before} → {after}. Заменённые объекты: {count}. Отклонённые варианты размещения: {rejected}."],
+  "Place at least two eligible variant assets with consistent anchors and collision.": ["Eyni obyekt üzrə uyğun dayaq və toqquşma məlumatı olan ən azı iki fərqli variasiya yerləşdirin.", "Разместите хотя бы два допустимых варианта с согласованными опорами и коллизиями."],
+  "No collision": ["Toqquşma yoxdur", "Без коллизии"],
+  "Local footprints: {count}": ["Yerli toqquşma sahələri: {count}", "Локальные области коллизий: {count}"],
+  "Collision size: {width} × {height}": ["Toqquşma ölçüsü: {width} × {height}", "Размер коллизии: {width} × {height}"],
+  "Native anchor: {x}, {y}": ["Daxili dayaq nöqtəsi: {x}, {y}", "Исходная опора: {x}, {y}"],
+  "Save reviewed variety": ["Yoxlanmış variasiyanı saxla", "Сохранить проверенные варианты"],
+  "Preview prop variety": ["Obyekt variasiyalarına bax", "Предпросмотр вариантов объектов"],
+  "Neighbor distance (px)": ["Qonşuluq məsafəsi (px)", "Расстояние между соседями (px)"],
+  "Place one example of each compatible prop first. Choose 2–8 assets using their placed anchors and collisions; no source assets are edited.": ["Əvvəl hər uyğun obyektdən bir nümunə yerləşdirin. Mövqedəki dayaq nöqtəsi və toqquşma məlumatı ilə 2–8 obyekt seçin; mənbə obyektləri dəyişmir.", "Сначала разместите по одному примеру каждого совместимого объекта. Выберите 2–8 объектов с их опорами и коллизиями; исходные активы не изменяются."],
+  "Prop variety": ["Obyekt variasiyaları", "Варианты объектов"],
   "Volumetric light and shade (%)": ["Həcmli işıq-kölgə (%)","Объёмный свет и тень (%)"],
   "Choose distinct palette tones from dark to light.": ["Tünddən açığa doğru fərqli palitra tonları seçin.","Выберите разные тона палитры от тёмного к светлому."],
   "Add stone facets only inside the selected base colors. Review before applying; one Undo.": ["Yalnız seçilmiş əsas rənglərin daxilinə daş səthləri əlavə edin. Tətbiqdən əvvəl baxın. Bir dəfə Geri al əməliyyatı ilə bərpa olunur.", "Добавьте грани камня только внутри выбранных базовых цветов. Проверьте перед применением; одна отмена."],

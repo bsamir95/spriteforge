@@ -57,6 +57,13 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     btn('copy','Save scene as copy','stage-save-mode') +
     btn('export','Download Godot scene ZIP') + btn('phaser','Download Phaser scene ZIP','stage-phaser-help') +
     btn('compare','Compare linked styles on map') + '</div>' +
+    '<details id="stage-variants"><summary>'+label('Prop variety')+'</summary><p class="muted">'+
+    label('Place one example of each compatible prop first. Choose 2–8 assets using their placed anchors and collisions; no source assets are edited.')+'</p>'+
+    '<div id="stage-variant-members"></div><div class="split"><label class="control">'+label('Seed')+
+    '<input name="variantSeed" type="number" min="0" max="2147483647" step="1" value="42"></label><label class="control">'+label('Neighbor distance (px)')+
+    '<input name="variantDistance" type="number" min="1" max="1024" step="1" value="96"></label></div><div class="row">'+
+    btn('variantPreview','Preview prop variety')+btn('variantSave','Save reviewed variety')+'</div>'+
+    '<p id="stage-variant-status" role="status"></p><div id="stage-variant-images" style="display:flex;flex-wrap:wrap;gap:8px"></div></details>' +
     '<p class="muted" id="stage-phaser-help">' + label('Phaser runs in a browser. Extract the ZIP, run node serve.mjs in the extracted folder, then open the local address it prints.') + '</p>' +
     '<p id="stage-status" role="status"></p><p class="stage-legend muted"><span>● ' + label('Player spawn') +
     '</span><span>× ' + label('Blocked cell') + '</span><span class="stage-legend-foot">' + label('Prop collision footprint') +
@@ -79,6 +86,42 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     f.stageSaved.replaceChildren(...saved.map(a=>new Option(a.name,a.id)))
     if(saved.some(a=>a.id===selectedId))f.stageSaved.value=selectedId
   }
+  let reviewedVariants=null, variantMembers=[]
+  function clearVariants(){
+    reviewedVariants=null
+    $('#stage-variant-images').replaceChildren()
+    $('#stage-variant-status').textContent=''
+    $('[data-stage=variantSave]').disabled=true
+  }
+  function syncVariants(){
+    clearVariants()
+    const previous=new Set([...$('#stage-variant-members').querySelectorAll('input:checked')].map(v=>v.value))
+    const byAsset=new Map()
+    const library=s.p?.assets??project.assets
+    for(const p of scene?.props??[]){
+      const asset=library.find(a=>a.id===p.assetId)
+      if(!asset||asset.styleFamily)continue
+      if(p.style){byAsset.set(p.assetId,{conflict:true});continue}
+      const anchor=p.anchor??[asset.width/2,asset.height]
+      if(!anchor.every(Number.isInteger))continue
+      const member={assetId:p.assetId,anchor,...(p.collision?{collision:p.collision}:{}),...(p.collisionFootprints?{collisionFootprints:p.collisionFootprints}:{})}
+      const key=JSON.stringify(member)
+      if(!byAsset.has(p.assetId))byAsset.set(p.assetId,{member,key,conflict:false})
+      else if(byAsset.get(p.assetId).key!==key)byAsset.get(p.assetId).conflict=true
+    }
+    variantMembers=[...byAsset.values()].filter(v=>!v.conflict).map(v=>v.member)
+    const wrap=$('#stage-variant-members')
+    wrap.replaceChildren(...variantMembers.map(m=>{
+      const row=document.createElement('label');row.className='control'
+      const input=document.createElement('input');input.type='checkbox';input.name='variantMember';input.value=m.assetId
+      input.setAttribute('aria-label',assetName(m.assetId));input.checked=previous.has(m.assetId)
+      const details=document.createElement('small');details.className='muted';details.style.overflowWrap='anywhere'
+      details.textContent=t('Native anchor: {x}, {y}',{x:m.anchor[0],y:m.anchor[1]})+' · '+(m.collision? t('Collision size: {width} × {height}',m.collision):m.collisionFootprints?t('Local footprints: {count}',{count:m.collisionFootprints.length})+' — '+m.collisionFootprints.map(p=>'('+p.dx+', '+p.dy+'): '+p.width+' × '+p.height).join('; '):t('No collision'))
+      row.append(input,document.createTextNode(assetName(m.assetId)),details);return row
+    }))
+    if(variantMembers.length<2)wrap.append(document.createTextNode(t('Place at least two eligible variant assets with consistent anchors and collision.')))
+  }
+  const chosenVariants=()=>variantMembers.filter(m=>[...$('#stage-variant-members').querySelectorAll('input:checked')].some(v=>v.value===m.assetId))
   const tile = 32
   const coord = (x, y) => x + ',' + y
   const cellOf = p => [Math.floor(p.x / tile), Math.max(0, Math.ceil(p.y / tile) - 1)]
@@ -122,6 +165,8 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     for (const key of ['save','copy','export','phaser','compare']) $('[data-stage=' + key + ']').disabled = busy || !state()
     $('[data-stage=save]').disabled ||= !!editing?.approved
     $('[data-stage=compare]').disabled ||= !scene?.props.some(p=>linked(p)&&!p.style)
+    $('[data-stage=variantPreview]').disabled=busy||!state()||chosenVariants().length<2||chosenVariants().length>8
+    $('[data-stage=variantSave]').disabled=busy||!state()||!reviewedVariants||reviewedVariants.version!==s.version||reviewedVariants.revision!==revision||!!editing?.approved
   }
   function paint() {
     if (!scene) return
@@ -208,6 +253,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     accepted = undefined
     const ticket = ++revision
     $('#stage-style-comparison').hidden = true
+    syncVariants()
     paint()
     controls()
     if (!scene) return
@@ -279,6 +325,9 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     board.querySelector('[data-stage-cell="' + coord(x,y) + '"]')?.focus({ preventScroll: true })
   }
   form.addEventListener('submit', event => event.preventDefault())
+  form.addEventListener('input',event=>{
+    if(['variantMember','variantSeed','variantDistance','stageName'].includes(event.target.name)){clearVariants();controls()}
+  })
   form.addEventListener('change', event => {
     if (event.target === f.stageMap) chooseMap(f.stageMap.value)
     if (event.target === f.placedProp) { syncFootprint(); paint(); controls() }
@@ -336,6 +385,43 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
       schedule()
       return
     }
+    if(key==='variantPreview'||key==='variantSave'){
+      if(!state())return
+      if(key==='variantPreview'&&(!f.variantSeed.reportValidity()||!f.variantDistance.reportValidity()))return
+      if(key==='variantSave'&&(!reviewedVariants||reviewedVariants.version!==s.version||reviewedVariants.revision!==revision||!f.stageName.reportValidity()))return
+      const version=s.version,ticket=revision
+      busy=true;controls();$('#err').textContent=''
+      try{
+        if(key==='variantPreview'){
+          clearVariants()
+          const request={scene:accepted.scene,families:[{id:'selected-variants',members:chosenVariants()}],seed:f.variantSeed.valueAsNumber,maxNeighborDistance:f.variantDistance.valueAsNumber,expectedVersion:version}
+          const {result}=await api('scene.prop_variants.preview',request)
+          if(!current()||version!==s.version||ticket!==revision)return
+          const images=$('#stage-variant-images')
+          for(const [data,title] of [[board.querySelector('img')?.src,'Original appearance'],['data:image/png;base64,'+result.data,'Effect preview']]){
+            const figure=document.createElement('figure');figure.style.cssText='margin:0;max-width:100%;flex:1 1 260px'
+            const image=document.createElement('img');image.src=data;image.alt=t(title);image.style.cssText='width:100%;image-rendering:pixelated'
+            const caption=document.createElement('figcaption');caption.textContent=t(title);figure.append(caption,image);images.append(figure)
+          }
+          $('#stage-variant-status').textContent=t('Repeated nearby pairs: {before} → {after}. Replaced props: {count}. Rejected candidate placements: {rejected}.',{before:result.beforeSameNeighborPairs,after:result.afterSameNeighborPairs,count:result.changes.length,rejected:result.ineligiblePlacements})
+          if(result.changes.length){
+            reviewedVariants={scene:result.scene,version,revision:ticket}
+            const list=document.createElement('p');list.className='muted'
+            list.style.cssText='overflow-wrap:anywhere;flex-basis:100%'
+            list.textContent=result.changes.map(c=>t('Placement #{index}: {from} → {to}',{index:c.index+1,from:assetName(c.from),to:assetName(c.to)})).join(' · ')
+            images.append(list)
+          }
+        }else{
+          const reviewed=reviewedVariants
+          const result=await change('scene.stage.save',{scene:reviewed.scene,expectedVersion:reviewed.version,name:f.stageName.value,...(editingId?{replaceAssetId:editingId}:{})},true)
+          if(!current())return
+          scene=structuredClone(reviewed.scene);editingId=result.assetId
+          refreshSaved();syncProps();schedule()
+        }
+      }catch(e){clearVariants();error(e)}
+      finally{busy=false;if(current())controls()}
+      return
+    }
     if (!['open','save','copy','export','phaser','compare'].includes(key) || (key !== 'open' && !state())) return
     if ((key === 'save' || key === 'copy') && !f.stageName.reportValidity()) return
     clearTimeout(timer)
@@ -356,6 +442,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
         f.stageMap.value = scene.mapId
         syncActor()
         syncProps()
+        syncVariants()
         paint()
         receive(result)
         accepted = { scene: structuredClone(scene), version: s.version, revision: ++revision }
