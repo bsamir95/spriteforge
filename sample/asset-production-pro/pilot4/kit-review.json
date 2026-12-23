@@ -1,0 +1,360 @@
+{
+  "count": 7,
+  "expected": {
+    "pixelScale": 1,
+    "tileSize": 32,
+    "worldScale": 32,
+    "perspective": "Three-quarter"
+  },
+  "items": [
+    {
+      "assetId": "2622f57d-284",
+      "name": "Hearthstone workshop",
+      "canvas": [
+        96,
+        96
+      ],
+      "opaqueBounds": {
+        "x": 8,
+        "y": 4,
+        "width": 81,
+        "height": 82
+      },
+      "visibleTiles": {
+        "width": 2.531,
+        "height": 2.563
+      },
+      "metadata": {
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter"
+      },
+      "pivotPixels": [
+        42,
+        84
+      ],
+      "collision": {
+        "x": 15,
+        "y": 66,
+        "width": 66,
+        "height": 18
+      },
+      "opaquePixels": 4956,
+      "partialAlphaPixels": 352,
+      "usedColors": 26,
+      "outsidePaletteColors": 0,
+      "outsidePalettePixels": 0,
+      "outsideExamples": [],
+      "issues": []
+    },
+    {
+      "assetId": "a430a412-0fe",
+      "name": "Wind-bent alder",
+      "canvas": [
+        64,
+        80
+      ],
+      "opaqueBounds": {
+        "x": 3,
+        "y": 3,
+        "width": 59,
+        "height": 72
+      },
+      "visibleTiles": {
+        "width": 1.844,
+        "height": 2.25
+      },
+      "metadata": {
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter"
+      },
+      "pivotPixels": [
+        32,
+        70
+      ],
+      "collision": {
+        "x": 26,
+        "y": 61,
+        "width": 12,
+        "height": 11
+      },
+      "opaquePixels": 2233,
+      "partialAlphaPixels": 0,
+      "usedColors": 11,
+      "outsidePaletteColors": 0,
+      "outsidePalettePixels": 0,
+      "outsideExamples": [],
+      "issues": []
+    },
+    {
+      "assetId": "7fe46e01-97c",
+      "name": "Wind-swept alder",
+      "canvas": [
+        64,
+        80
+      ],
+      "opaqueBounds": {
+        "x": 3,
+        "y": 4,
+        "width": 53,
+        "height": 72
+      },
+      "visibleTiles": {
+        "width": 1.656,
+        "height": 2.25
+      },
+      "metadata": {
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter"
+      },
+      "pivotPixels": [
+        32,
+        70
+      ],
+      "collision": {
+        "x": 26,
+        "y": 62,
+        "width": 12,
+        "height": 10
+      },
+      "opaquePixels": 2000,
+      "partialAlphaPixels": 0,
+      "usedColors": 11,
+      "outsidePaletteColors": 0,
+      "outsidePalettePixels": 0,
+      "outsideExamples": [],
+      "issues": [],
+      "shapeComparison": {
+        "referenceAssetId": "a430a412-0fe",
+        "alignment": "rounded-native-pivot",
+        "native": {
+          "iou": 0.737,
+          "changedPositions": 641,
+          "exact": false
+        },
+        "reflected": {
+          "iou": 0.54,
+          "changedPositions": 1265,
+          "exact": false
+        }
+      }
+    },
+    {
+      "assetId": "0a67cd0e-455",
+      "name": "Twin-stem alder",
+      "canvas": [
+        64,
+        80
+      ],
+      "opaqueBounds": {
+        "x": 3,
+        "y": 2,
+        "width": 57,
+        "height": 74
+      },
+      "visibleTiles": {
+        "width": 1.781,
+        "height": 2.313
+      },
+      "metadata": {
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter"
+      },
+      "pivotPixels": [
+        32,
+        70
+      ],
+      "collision": {
+        "x": 24,
+        "y": 62,
+        "width": 16,
+        "height": 10
+      },
+      "opaquePixels": 2320,
+      "partialAlphaPixels": 0,
+      "usedColors": 11,
+      "outsidePaletteColors": 0,
+      "outsidePalettePixels": 0,
+      "outsideExamples": [],
+      "issues": [],
+      "shapeComparison": {
+        "referenceAssetId": "a430a412-0fe",
+        "alignment": "rounded-native-pivot",
+        "native": {
+          "iou": 0.754,
+          "changedPositions": 639,
+          "exact": false
+        },
+        "reflected": {
+          "iou": 0.541,
+          "changedPositions": 1357,
+          "exact": false
+        }
+      }
+    },
+    {
+      "assetId": "6c01ce88-207",
+      "name": "Split Slate Strata Cluster",
+      "canvas": [
+        56,
+        52
+      ],
+      "opaqueBounds": {
+        "x": 4,
+        "y": 4,
+        "width": 49,
+        "height": 44
+      },
+      "visibleTiles": {
+        "width": 1.531,
+        "height": 1.375
+      },
+      "metadata": {
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter"
+      },
+      "pivotPixels": [
+        28,
+        44
+      ],
+      "collision": {
+        "x": 9,
+        "y": 35,
+        "width": 39,
+        "height": 10
+      },
+      "opaquePixels": 1536,
+      "partialAlphaPixels": 104,
+      "usedColors": 11,
+      "outsidePaletteColors": 0,
+      "outsidePalettePixels": 0,
+      "outsideExamples": [],
+      "issues": []
+    },
+    {
+      "assetId": "0aa6a508-230",
+      "name": "Shattered Slate Shards",
+      "canvas": [
+        40,
+        32
+      ],
+      "opaqueBounds": {
+        "x": 3,
+        "y": 10,
+        "width": 33,
+        "height": 20
+      },
+      "visibleTiles": {
+        "width": 1.031,
+        "height": 0.625
+      },
+      "metadata": {
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter"
+      },
+      "pivotPixels": [
+        19,
+        25
+      ],
+      "collision": {
+        "x": 6,
+        "y": 19,
+        "width": 27,
+        "height": 7
+      },
+      "opaquePixels": 461,
+      "partialAlphaPixels": 45,
+      "usedColors": 10,
+      "outsidePaletteColors": 0,
+      "outsidePalettePixels": 0,
+      "outsideExamples": [],
+      "issues": [],
+      "shapeComparison": {
+        "referenceAssetId": "6c01ce88-207",
+        "alignment": "rounded-native-pivot",
+        "native": {
+          "iou": 0.283,
+          "changedPositions": 1115,
+          "exact": false
+        },
+        "reflected": {
+          "iou": 0.281,
+          "changedPositions": 1121,
+          "exact": false
+        }
+      }
+    },
+    {
+      "assetId": "6fa149d3-5c7",
+      "name": "Leaning Slate Fault Ridge",
+      "canvas": [
+        52,
+        48
+      ],
+      "opaqueBounds": {
+        "x": 5,
+        "y": 3,
+        "width": 44,
+        "height": 42
+      },
+      "visibleTiles": {
+        "width": 1.375,
+        "height": 1.313
+      },
+      "metadata": {
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter"
+      },
+      "pivotPixels": [
+        27,
+        40
+      ],
+      "collision": {
+        "x": 9,
+        "y": 31,
+        "width": 36,
+        "height": 10
+      },
+      "opaquePixels": 1187,
+      "partialAlphaPixels": 82,
+      "usedColors": 11,
+      "outsidePaletteColors": 0,
+      "outsidePalettePixels": 0,
+      "outsideExamples": [],
+      "issues": [],
+      "shapeComparison": {
+        "referenceAssetId": "6c01ce88-207",
+        "alignment": "rounded-native-pivot",
+        "native": {
+          "iou": 0.666,
+          "changedPositions": 545,
+          "exact": false
+        },
+        "reflected": {
+          "iou": 0.653,
+          "changedPositions": 571,
+          "exact": false
+        }
+      }
+    }
+  ],
+  "validation": {
+    "status": "Passed",
+    "visual": "Human Review Required",
+    "errors": [],
+    "warnings": []
+  }
+}

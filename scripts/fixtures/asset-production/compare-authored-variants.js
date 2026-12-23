@@ -74,6 +74,7 @@ try{
  const saved=await call('scene.stage.save',{scene:proposal.result.scene,name:'Variant proof · authored families',expectedVersion:proposal.version})
  assert.equal(saved.version,proposal.version+1)
  await call('history.undo')
+ await assert.rejects(call('scene.stage.preview',{assetId:saved.result.assetId}))
  // Original scene remains identical and the change can be redone atomically.
  assert.equal((await call('scene.stage.preview',{assetId:original.result.assetId})).result.data,baseline.result.data)
  await call('history.redo')
@@ -84,7 +85,7 @@ try{
  const board=bitmap(before.w*2+8,before.h)
  blit(board,before,0,0);blit(board,after,before.w+8,0)
  await writeFile(join(out,'variant-before.png'),Buffer.from(baseline.result.data,'base64'))
- await writeFile(join(out,'variant-after.png'),Buffer.from(final.result.data,'base64'))
+ await writeFile(join(out,'variant-after-native.png'),Buffer.from(final.result.data,'base64'))
  await writeFile(join(out,'variant-comparison.png'),png(board))
  await writeFile(join(out,'variant-after-2x.png'),png(resize(after,after.w*2,after.h*2)))
  for(const type of ['godot','phaser']){
