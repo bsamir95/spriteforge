@@ -1,0 +1,53 @@
+{
+  "assetId": "ee6f7439-ab8",
+  "name": "Town timber bridge, horizontal 96px",
+  "width": 100,
+  "height": 42,
+  "anchor": [
+    0.5,
+    0.9047619047619048
+  ],
+  "pivotPx": [
+    50,
+    38
+  ],
+  "deckSpan": {
+    "left": 2,
+    "rightExclusive": 98,
+    "centerY": 21
+  },
+  "placement": {
+    "x": 480,
+    "y": 289
+  },
+  "collision": null,
+  "layers": [
+    {
+      "name": "Water contact shadow",
+      "id": "877d71f7-985"
+    },
+    {
+      "name": "Support beams and piers",
+      "id": "62a7b740-df5"
+    },
+    {
+      "name": "Far railing",
+      "id": "3f19a53a-19c"
+    },
+    {
+      "name": "Walkable timber deck",
+      "id": "62c1f6fe-b2e"
+    },
+    {
+      "name": "Plank seams and wear",
+      "id": "3ccfc46d-01d"
+    },
+    {
+      "name": "Near railing",
+      "id": "edee4a64-af4"
+    }
+  ],
+  "source": "Drawing",
+  "strokes": 120,
+  "exactReopen": true
+}
