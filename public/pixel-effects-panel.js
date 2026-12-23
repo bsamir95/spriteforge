@@ -1,5 +1,5 @@
 import { t as translate } from './i18n.js'
-import {supportsMaterialCourses,openMaterialCourses} from './material-courses-panel.js'
+import {supportsMaterialCourses,openMaterialBrush} from './material-courses-panel.js'
 
 export function supportsPixelEffects(asset, layer) {
   if (!layer || !asset || asset.frames.length !== 1 || asset.skeleton || asset.rigs?.length ||
@@ -127,7 +127,9 @@ export function openPixelEffects({ asset, layer, api, change, t = translate, pal
   work.addEventListener('change', clear)
   dialog.append(el('h2', title), el('p', layer.name),
     el('p', t('Preview changes to the selected layer only. Create a separate editable copy; the original stays unchanged.')),
-    work, status, ...(supportsMaterialCourses(asset,layer) && projectPalette.length>=2 ? [asset.hasSelection?button('Material courses',()=>{dialog.close();openMaterialCourses({asset,layer,api,change,palette:projectPalette,t,sameProject})}):el('p',t('Select the material area on the canvas first')+' · '+t('Material courses'))] : []), button('Close', () => dialog.close()))
+    work, status, ...(supportsMaterialCourses(asset,layer) && projectPalette.length>=2 ? [
+      ...(asset.hasSelection? [['courses','Material courses'],...(projectPalette.length>=3?[['foliage','Foliage clusters'],...(projectPalette.length>=4?[['stone','Stone facets']]:[])]:[])].map(([brush,title])=>button(title,()=>{dialog.close();openMaterialBrush({asset,layer,api,change,palette:projectPalette,t,sameProject,brush})})): [el('p',t('Select the material area on the canvas first')+' · '+t('Material courses')+' · '+t('Foliage clusters')+' · '+t('Stone facets'))])
+    ] : []), button('Close', () => dialog.close()))
   dialog.addEventListener('close', () => dialog.remove(), { once: true })
   document.body.append(dialog)
   clear()
