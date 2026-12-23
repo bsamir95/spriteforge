@@ -13,7 +13,8 @@ import {optimizeMaterialDetail} from './material-detail-mapping.js'
 
 const part=z.strictObject({layerId:id,projectMaterial:z.enum(Object.keys(materials)),
  pinnedColors:z.array(rgb).max(32).default([]),outlineColors:z.array(rgb).max(16).default([]),
- mode:z.enum(['auto','absolute-lightness','relative-lightness']).default('auto'),detailPalette:z.array(rgb).min(5).max(12).optional()})
+ mode:z.enum(['auto','absolute-lightness','relative-lightness','restore-ordered-contrast']).default('auto'),detailPalette:z.array(rgb).min(5).max(12).optional(),
+ contrastPalette:z.array(rgb).min(3).max(12).optional()})
 const fields={...asset,parts:z.array(part).min(1).max(6).refine(parts=>new Set(parts.map(p=>p.layerId)).size===parts.length,'Choose each isolated part once')}
 const stamp=z.string().regex(/^[a-f0-9]{64}$/)
 const example={assetId:'reference',parts:[{layerId:'wood',projectMaterial:'wood',outlineColors:['#29242b']},
@@ -49,6 +50,28 @@ export function planToneMapping(colors,ramp,requestedMode='auto'){
  const mapping=new Map(rows.map(({n,l})=>[n,ramp[nearest(mode==='relative-lightness'?(l-rows[0].l)/range:l,targetPositions)]]))
  return {mapping,mode,sourceLightnessSpan:rounded(range)}
 }
+// A narrow ordered source still contains spatial tone identities. Restore
+// only explicitly chosen target ranks; flat/noisy/ambiguous data abstains.
+function orderedContrast(raw,eligible,counts,colors){
+ const rows=[...counts].map(([n,pixels])=>({n,pixels,l:L(n)})).sort((a,b)=>a.l-b.l||a.n-b.n)
+ const target=colors.map(rgbNumber),ls=target.map(L)
+ check(rows.length===target.length,'Ordered contrast requires the exact same number of editable source and target tones')
+ check(ls.every((v,i)=>!i||v>ls[i-1]+1e-7),'Contrast palette must be strictly ordered darkest to lightest')
+ const span=rows.at(-1).l-rows[0].l,targetSpan=ls.at(-1)-ls[0]
+ check(span>=.008&&span<.08,'Ordered contrast needs a narrow but distinct source lightness span (0.008 to below 0.08)')
+ const minGap=Math.min(...rows.slice(1).map((v,i)=>v.l-rows[i].l))
+ check(minGap>=.002,'Source tones are too close or ambiguous for ordered contrast restoration')
+ check(targetSpan>=.08&&targetSpan>span,'Contrast palette must expand the source lightness range')
+ const adjoining=new Set()
+ for(let i=0;i<eligible.length;i++)if(eligible[i]){
+  const n=raw.data.readUIntBE(i*4,3),x=i%raw.w,y=Math.floor(i/raw.w)
+  for(const j of [x+1<raw.w?i+1:-1,y+1<raw.h?i+raw.w:-1])if(j>=0&&eligible[j]&&raw.data.readUIntBE(j*4,3)===n)adjoining.add(n)
+ }
+ check(rows.every(r=>r.pixels>=3&&adjoining.has(r.n)),'Every source tone needs at least three eligible pixels and a same-tone neighboring pair')
+ return {mapping:new Map(rows.map((r,i)=>[r.n,target[i]])),mode:'restore-ordered-contrast',sourceLightnessSpan:rounded(span),
+  restoration:{sourceLightnessSpan:rounded(span),targetLightnessSpan:rounded(targetSpan),sourceToneCount:rows.length,
+   targetToneCount:target.length,minSourceLightnessGap:rounded(minGap),collapsedEligibleTones:0}}
+}
 function materialRamp(style,name){
  const raw=style.materials&&Object.hasOwn(style.materials,name)?style.materials[name]:undefined
  check(Array.isArray(raw)&&raw.length===4&&raw.every(v=>rgb.safeParse(v).success),'Save a four-tone project '+name+' ramp first')
@@ -82,7 +105,15 @@ function buildPart(c,a,p,before,protection){
  }
  check([...pins].every(n=>seen.has(n)),'Pinned and outline swatches must occur in the named source layer')
  check(metrics.editablePixels||metrics.pinnedPixels||metrics.protectedPixels,'No safe visible isolated material pixels; choose another part')
- const m=planToneMapping([...counts.keys()],ramp.map(rgbNumber),p.mode)
+ const restoring=p.mode==='restore-ordered-contrast'
+ check(restoring===!!p.contrastPalette,'Choose ordered contrast restoration together with an explicit contrast palette')
+ check(!restoring||!p.detailPalette,'Ordered contrast restoration cannot be combined with a detail palette')
+ let contrastPalette
+ if(restoring){
+  contrastPalette=p.contrastPalette.map(c=>c.toLowerCase())
+  check(contrastPalette.every(c=>allowed.has(rgbNumber(c))),'Every contrast palette color must already belong to the project palette')
+ }
+ const m=restoring?orderedContrast(raw,eligible,counts,contrastPalette):planToneMapping([...counts.keys()],ramp.map(rgbNumber),p.mode)
  let detailPalette,detailContrast
  if(p.detailPalette){
   detailPalette=p.detailPalette.map(c=>c.toLowerCase())
@@ -115,7 +146,8 @@ function buildPart(c,a,p,before,protection){
    pinnedColors:p.pinnedColors.map(c=>c.toLowerCase()),outlineColors:p.outlineColors.map(c=>c.toLowerCase()),
    requestedMode:p.mode,mappingMode:m.mode,sourceLightnessSpan:m.sourceLightnessSpan,mappingSummary:ordered.slice(0,24),
    mappingOmitted:Math.max(0,rows.length-24),metrics,
-   ...(detailPalette?{detailPalette,detailContrast,detailOptimization:'monotonic-edge-aware'}:{})}}
+   ...(detailPalette?{detailPalette,detailContrast,detailOptimization:'monotonic-edge-aware'}:{}),
+   ...(contrastPalette?{contrastPalette,contrastRestoration:m.restoration}:{})}}
 }
 function reverseEdges(before,after,changed){
  const {w,h}=before,cache=new Map()
@@ -171,7 +203,7 @@ function plan(c,o){
  return {a,before,after,changed,replacements,metadata,fingerprint:fingerprint.digest('hex')}
 }
 register('reference_style.adapt_preview',
- 'Review complete eligible tone mappings for 1–6 explicitly assigned isolated static material layers. Uses the named four-tone project ramps in perceptual lightness order, with exact pinned and outline swatches, protected/partial/non-isolated pixels untouched. Optional approved 5–12 project palette tones preserve detail using monotonic edge-aware optimization and report a same-mask four-tone comparison. Reports collapsed or reversed neighboring contrasts. No material or lighting inference, no project write.',
+ 'Review complete eligible tone mappings for 1–6 explicitly assigned isolated static material layers. Uses the named four-tone project ramps in perceptual lightness order, with exact pinned and outline swatches, protected/partial/non-isolated pixels untouched. Optional approved 5–12 project palette tones preserve detail using monotonic edge-aware optimization and report a same-mask four-tone comparison. Explicit ordered contrast mode can expand a narrow but distinct, spatially supported source tone set to the same number of reviewed project colors; ambiguous or flat data is rejected. Reports collapsed or reversed neighboring contrasts. No material or lighting inference, no project write.',
  fields,example,(c,o)=>{
   const r=plan(c,o)
   return {mimeType:'image/png',before:encode(r.before),after:encode(r.after),changedMask:encode(r.changed),
