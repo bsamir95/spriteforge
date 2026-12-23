@@ -1674,3 +1674,24 @@ body.focus #first-use { display: none; }
 #stage-brush .row { display:flex; flex-wrap:wrap; gap:8px; }
 #stage-brush .row button { min-height:36px; white-space:normal; }
 @media(max-width:600px){#stage-brush .row button { min-height:44px; flex:1 1 120px; }}
+
+
+/* World-pixel path authoring: control geometry is an overlay, never painted into PNG. */
+.curve-path-stage { position: relative; width: 100%; background: #38463c; border: 1px solid var(--line, #777); overflow: hidden; margin: 10px auto; }
+.curve-path-stage img, .curve-path-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.curve-path-stage svg { touch-action: none; cursor: crosshair; }
+.curve-path-stage polyline { fill: none; stroke: #fff; stroke-width: 1.5; stroke-dasharray: 5 3; vector-effect: non-scaling-stroke; opacity: .9; pointer-events: none; }
+.curve-path-stage .path-other { opacity: .5; }
+.curve-path-stage circle { fill: #634dc0; stroke: white; stroke-width: 1.5; vector-effect: non-scaling-stroke; cursor: grab; }
+.curve-path-stage circle:active { cursor: grabbing; }
+.curve-point-row { display: grid; grid-template-columns: minmax(48px,.7fr) repeat(3,minmax(48px,1fr)) minmax(50px,auto); align-items: end; gap: 6px; padding: 6px 0; border-bottom: 1px solid #ffffff12; }
+.curve-point-row input { width: 100%; min-width: 0; }
+.curve-point-row strong { align-self: center; font-size: 12px; }
+.path-actions { flex-wrap: wrap; margin: 8px 0; }
+.path-source-preview { display: flex; gap: 12px; justify-content: flex-start; margin: 6px 0; }
+.path-source-preview img { image-rendering: pixelated; width: 48px; height: 48px; }
+@media(max-width:480px) {
+  .curve-point-row { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .curve-point-row strong { grid-column: 1 / -1; }
+  .curve-point-row button { grid-column: 1 / -1; text-align: left; }
+}

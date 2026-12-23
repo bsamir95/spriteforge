@@ -56,6 +56,7 @@ import { openPixelEffects, supportsPixelEffects } from './pixel-effects-panel.js
 import { openNineSlice, supportsNineSlice } from './nine-slice-panel.js'
 import { openFrameSfx } from './frame-sfx-panel.js'
 import { openClipCleanup } from './clip-cleanup-panel.js'
+import { openCurvePath } from './curve-path-panel.js'
 import { openTilesetCreator } from './tileset-creator-panel.js'
 import { openSceneEditor } from './scene-editor-panel.js'
 import { openVectorSketch } from './vector-sketch.js'
@@ -1060,6 +1061,7 @@ const actionItems = [
   ['style', 'palette', 'Style Lab'],
   ['environment', 'map', 'Environment Lab'],
   ['tilesetCreator', 'grid-2x2', 'Tileset Creator'],
+  ['curvePath', 'map', 'Curve Path Studio'],
   ['sceneEditor', 'map', 'Scene Editor'],
   ['loop', 'clapperboard', 'Create animation loop'],
   ['brushSettings', 'brush', 'Brush studio'],
@@ -1353,6 +1355,8 @@ export async function panelAction(key, v, el) {
           await action('paintTiles')
         },
       )
+    case 'curvePath':
+      return openCurvePath({dialog,esc,api,change,download,s,selectedAsset:a,preview})
     case 'tilesetCreator':
       return openTilesetCreator({ dialog, esc, api, change, download, s, selectedAsset: a,
         openScene: mapId => panelAction('sceneEditor', mapId) })
@@ -1369,6 +1373,7 @@ export async function panelAction(key, v, el) {
         ) +
           B('tilesetCreator', 'grid-2x2', 'Tileset Creator', 'outline', 'Tileset Creator') +
           B('sceneEditor', 'map', 'Scene Editor', 'outline', 'Scene Editor') +
+          B('curvePath', 'map', 'Curve Path Studio', 'outline', 'Curve Path Studio') +
           field('name', 'Scene name', 'River valley') +
           split(
             num('cols', 'Columns', 24, 4, 64),
