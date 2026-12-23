@@ -633,7 +633,7 @@ function competitivePart(c,o){
  return complete({candidate,region:{...candidate,queue},metrics})
 }
 register('reference_guided.preview',
- 'Read-only guided color competition on a static raster. Provide positive and negative pixel seeds, optional excluded swatches or existing selection bounds. Uncertain colors do not bridge regions; conflicting seeds or broad/uncertain candidates abstain. Returns a proposed mask, not material recognition.',guidedShape,guidedExample,(c,o)=>{
+ 'Experimental read-only guided color competition on a static raster; independent reference tests found low recall. Provide positive and negative pixel seeds, optional excluded swatches or existing selection bounds. Uncertain colors do not bridge regions; conflicting seeds or broad/uncertain candidates abstain. Returns a proposed mask, not material recognition.',guidedShape,guidedExample,(c,o)=>{
  const {composite,mask,candidate,region,fingerprint,reason,metrics}=competitivePart(c,o)
  return {mimeType:'image/png',data:candidate?renderOverlay(composite,[region],region.id):png(composite).toString('base64'),
   status:candidate?'candidate':'abstain',fingerprint,...(candidate?{candidate,mask:png(mask).toString('base64')}:{reason}),...(metrics?{metrics}:{})}
