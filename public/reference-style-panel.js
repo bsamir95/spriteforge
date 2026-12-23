@@ -9,7 +9,8 @@ export function openReferenceStyle({asset,style,api,change,sameTarget,openRamps,
  images.style.cssText='display:flex;flex-wrap:wrap;gap:12px'
  status.setAttribute('role','status')
  const eligible=(asset.layers??[]).filter(l=>supportsDetailContrast(asset,l)&&l.visible!==false)
- const ramps=Object.entries(style.materials??{}).filter(([,v])=>Array.isArray(v)&&v.length===4&&v.every(c=>/^#[a-f0-9]{6}$/i.test(c)))
+ const allowed=new Set((style.palette??[]).map(c=>String(c).toLowerCase()))
+ const ramps=Object.entries(style.materials??{}).filter(([,v])=>Array.isArray(v)&&v.length===4&&v.every((c,i)=>/^#[a-f0-9]{6}$/i.test(c)&&(!style.locked||allowed.has(c.toLowerCase()))&&(i===0||luma(c)>luma(v[i-1]))))
  let parts=[],review,busy=false
  const button=(key,fn)=>{const n=el('button',key);n.type='button';n.style.minHeight='44px';n.addEventListener('click',fn);return n}
  const run=async fn=>{
@@ -78,7 +79,8 @@ export function openReferenceStyle({asset,style,api,change,sameTarget,openRamps,
   }
   const rows=result.parts??result.metrics?.parts??[]
   for(const row of rows){const li=el('li'),label=eligible.find(l=>l.id===row.layerId)?.name??row.layerId
-   li.textContent=label+' · '+t('{count} pixels',{count:row.changedPixels??row.metrics?.changedPixels??0});metrics.append(li)}
+   li.textContent=label+' · '+t('{count} pixels',{count:row.changedPixels??row.metrics?.changedPixels??0});
+   if(row.metrics)li.append(' · '+t('Unmapped: {count}',{count:row.metrics.unchangedUnmapped??0})+' · '+t('Protected skipped: {count}',{count:row.metrics.protectedMatchingRaw??row.metrics.protectedPixels??0}));metrics.append(li)}
   const merged=result.mergedEdges?.count??result.metrics?.mergedEdges?.count??0
   status.textContent=merged?t('{count} neighboring pixel edges become the same color. Review the before and after images before saving.',{count:merged}):t('Review the complete preview. Source artwork is unchanged.')
   review={...args,fingerprint:result.fingerprint,expectedVersion:version};save.disabled=false
@@ -88,7 +90,7 @@ export function openReferenceStyle({asset,style,api,change,sameTarget,openRamps,
  parts=[newPart(),newPart()]
  work.append(list,actions,status,images,metrics)
  modal.append(el('h2','Match several parts to project style'),el('p','Choose existing isolated layers and explicitly map three or four visible colors from darkest to lightest. This adapts material tones, not camera angle, geometry or pixel density.'))
- if(!ramps.length){modal.append(el('p','No project ramps are saved. Open Palette options → Project material ramps to create one.'),button('Project material ramps',()=>{modal.close();openRamps()}))}
+ if(!ramps.length){modal.append(el('p','No valid project ramps for this palette. Open Project material ramps to review them.'),button('Project material ramps',()=>{modal.close();openRamps()}))}
  else if(eligible.length<2)modal.append(el('p','First separate at least two editable parts.'))
  else modal.append(work)
  modal.append(button('Close',()=>modal.close()))
