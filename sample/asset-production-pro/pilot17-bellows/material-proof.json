@@ -1,0 +1,94 @@
+{
+  "masks": [
+    {
+      "name": "Upper oak grain area",
+      "maskId": "be0dd645-032",
+      "pixels": 279
+    },
+    {
+      "name": "Leather folded chamber",
+      "maskId": "1268fd04-877",
+      "pixels": 180
+    }
+  ],
+  "brush": {
+    "changedWoodPixels": 16,
+    "changedLeatherPixels": 9,
+    "alphaUnchanged": true,
+    "sourceUnchanged": true,
+    "previewExact": true,
+    "allChangedWithinMask": true,
+    "recipe": {
+      "assetId": "4857238b-7ff",
+      "layerId": "17e28a17-a89",
+      "baseColors": [
+        "#a27a50",
+        "#bc9464"
+      ],
+      "sourceAssetId": "997758da-586",
+      "sourceLayerId": "651d8897-25f",
+      "sourceRect": {
+        "x": 0,
+        "y": 0,
+        "width": 11,
+        "height": 5
+      },
+      "points": [
+        [
+          19,
+          16
+        ],
+        [
+          27,
+          15
+        ],
+        [
+          36,
+          14
+        ]
+      ],
+      "spacing": 9,
+      "rotation": 0,
+      "variation": "mirror-x",
+      "seed": 17,
+      "margin": 1
+    },
+    "leatherRecipe": {
+      "assetId": "4857238b-7ff",
+      "layerId": "8a5a90b1-c91",
+      "baseColors": [
+        "#80584a",
+        "#a3785c"
+      ],
+      "sourceAssetId": "21dee0e6-c83",
+      "sourceLayerId": "8b3ac3fe-746",
+      "sourceRect": {
+        "x": 0,
+        "y": 0,
+        "width": 7,
+        "height": 3
+      },
+      "points": [
+        [
+          18,
+          24
+        ],
+        [
+          28,
+          26
+        ],
+        [
+          39,
+          27
+        ]
+      ],
+      "spacing": 10,
+      "rotation": 0,
+      "variation": "fixed",
+      "seed": 17,
+      "margin": 0
+    }
+  },
+  "archiveExact": true,
+  "restoredMasks": true
+}
