@@ -13,6 +13,37 @@ function colorDistance(data,i,j){
  return Math.max(...[0,1,2].map(c=>Math.abs(data[i*4+c]-data[j*4+c])))
 }
 
+// Deterministic authored-mask diagnostics: all pair counts, bounded native
+// row runs, and first pixel in row-major order. Never modify either mask.
+export function assertDistinctReferenceMasks(parts,w,h){
+ const pairs=[],covered=new Uint8Array(w*h)
+ for(let a=0;a<parts.length;a++)for(let b=a+1;b<parts.length;b++){
+  const A=parts[a],B=parts[b],runs=[]
+  let count=0,first=null,x0=w,y0=h,x1=-1,y1=-1,runCount=0
+  for(let y=0;y<h;y++){
+   let start=-1
+   for(let x=0;x<=w;x++){
+    const i=y*w+x,overlap=x<w&&A.image.data[i*4+3]&&B.image.data[i*4+3]
+    if(overlap){
+     covered[i]=1;count++
+     if(!first)first=[x,y]
+     x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)
+     if(start<0)start=x
+    }else if(start>=0){
+     runCount++
+     if(runs.length<6)runs.push({y,x:start,width:x-start})
+     start=-1
+    }
+   }
+  }
+  if(count)pairs.push({parts:[A.name,B.name],count,first,bounds:{x:x0,y:y0,width:x1-x0+1,height:y1-y0+1},runs,omittedRuns:runCount-runs.length})
+ }
+ if(pairs.length){
+  const uniquePixels=covered.reduce((sum,v)=>sum+v,0)
+  check(false,'Selected part regions overlap: '+JSON.stringify({uniquePixels,pairs})+'. Resolve by explicitly subtracting from one part, then review again.')
+ }
+}
+
 // Conservative native-grid boundary assistance, not learned segmentation.
 // Each addition must be justified by the ORIGINAL reviewed masks, never a
 // previous addition. Competing adjacent owners, protected pixels and explicit

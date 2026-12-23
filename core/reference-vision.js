@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { extract as extractMaterialRegions } from './material-regions.js'
 import { target as extractionTarget, validatePixel } from './reference-multi-component.js'
-import { refineReferenceContours } from './reference-contour-refine.js'
+import { assertDistinctReferenceMasks, refineReferenceContours } from './reference-contour-refine.js'
 import { bitmap, blit, check, decode, inPolygon, png, resize, set } from './raster.js'
 import { asset, id, int, label, register, tools, z } from './registry.js'
 
@@ -163,6 +163,7 @@ function review(c,o){
   masks.push({name:proposal.name,image:mask})
   notes.push({materialHint:proposal.materialHint,omittedTransparentPixels:clipped,omittedProtectedPixels:protectedClipped})
  }
+ assertDistinctReferenceMasks(masks,w,h)
  const refinement=o.refineContours?refineReferenceContours(source,masks,excluded):null
  const args={assetId:o.assetId,layerId:o.layerId,mode:o.mode,useExamples:false,expectedVersion:o.expectedVersion,
   parts:masks.map(({name,image})=>({name,mask:encode(image),sourceFingerprint}))}

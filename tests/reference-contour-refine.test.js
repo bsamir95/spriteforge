@@ -120,3 +120,31 @@ test('explicit subtract locks automatic refinement; a later explicit add still r
  const plain=call('reference_vision.review',narrow).result,refined=call('reference_vision.review',{...narrow,refineContours:true}).result
  assert.equal(refined.refinement.addedPixels,0);assert.equal(refined.data,plain.data);assert.notEqual(refined.fingerprint,plain.fingerprint)
 })
+
+test('authored overlap diagnostics identify all pairs and native coordinates before any refinement, without writes',t=>{
+ const {e,call,input,request}=setup(t)
+ const q=request()
+ q.parts=[
+  {name:'Left',geometry:[{shape:'rect',op:'add',x:5,y:5,width:5,height:5}]},
+  {name:'Middle',geometry:[{shape:'rect',op:'add',x:8,y:7,width:5,height:5}]},
+  {name:'Right',geometry:[{shape:'rect',op:'add',x:9,y:8,width:5,height:5}]},
+ ]
+ const before=call('asset.inspect',{assetId:input.assetId}).result,version=call('workspace.inspect').version
+ const errors=[]
+ for(const refineContours of [false,true]){
+  const r=e.call('reference_vision.review',{...q,refineContours})
+  assert.equal(r.ok,false);assert.match(r.error.message,/Selected part regions overlap/)
+  const data=JSON.parse(r.error.message.split('Selected part regions overlap: ')[1].split('. Resolve by')[0])
+  assert.equal(data.pairs.length,3)
+  assert.deepEqual(data.pairs[0],{parts:['Left','Middle'],count:6,first:[8,7],bounds:{x:8,y:7,width:2,height:3},
+   runs:[{y:7,x:8,width:2},{y:8,x:8,width:2},{y:9,x:8,width:2}],omittedRuns:0})
+  assert.deepEqual(data.pairs[1].first,[9,8]);assert.deepEqual(data.pairs[2].first,[9,8])
+  assert.equal(data.uniquePixels,20)
+  errors.push(r.error.message)
+  const applied=e.call('reference_vision.apply',{...q,refineContours,fingerprint:'0'.repeat(64),approved:true})
+  assert.equal(applied.error.message,r.error.message)
+ }
+ assert.equal(errors[0],errors[1])
+ assert.equal(call('workspace.inspect').version,version)
+ assert.deepEqual(call('asset.inspect',{assetId:input.assetId}).result,before)
+})
