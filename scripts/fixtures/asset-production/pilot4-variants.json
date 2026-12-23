@@ -1,0 +1,208 @@
+{
+  "originalManifest": "sample/asset-production-pro/pilot3/manifest.json",
+  "originalProject": "sample/asset-production-pro/pilot3/alder-trail.spriteforge",
+  "variants": {
+    "wind": {
+      "archive": "sample/alder-family-pro/wind.sfasset.zip",
+      "png": "sample/alder-family-pro/wind.png"
+    },
+    "twin": {
+      "archive": "sample/alder-family-pro/twin.sfasset.zip",
+      "png": "sample/alder-family-pro/twin.png"
+    },
+    "shards": {
+      "archive": "sample/asset-production-pro/pilot4/shards.sfasset.zip",
+      "png": "sample/asset-production-pro/pilot4/shards.png"
+    },
+    "ridge": {
+      "archive": "sample/asset-production-pro/pilot4/ridge.sfasset.zip",
+      "png": "sample/asset-production-pro/pilot4/ridge.png"
+    }
+  },
+  "grid": [
+    "0000000000000000",
+    "0000000000000000",
+    "0000000000000000",
+    "0000000000000000",
+    "0001111111110000",
+    "1111111111111111",
+    "0000011111100000",
+    "0000001100000000",
+    "0000001100000000",
+    "0000001100000000",
+    "0000001100000000",
+    "0000001100000000"
+  ],
+  "spawn": [
+    1,
+    5
+  ],
+  "seed": 137,
+  "maxNeighborDistance": 135,
+  "families": [
+    {
+      "id": "alder-family",
+      "roles": [
+        "alder",
+        "wind",
+        "twin"
+      ]
+    },
+    {
+      "id": "slate-family",
+      "roles": [
+        "slate",
+        "shards",
+        "ridge"
+      ]
+    }
+  ],
+  "placements": [
+    {
+      "role": "house",
+      "x": 263,
+      "y": 114
+    },
+    {
+      "role": "alder",
+      "x": 50,
+      "y": 104
+    },
+    {
+      "role": "alder",
+      "x": 134,
+      "y": 126
+    },
+    {
+      "role": "alder",
+      "x": 194,
+      "y": 94
+    },
+    {
+      "role": "alder",
+      "x": 355,
+      "y": 112
+    },
+    {
+      "role": "alder",
+      "x": 440,
+      "y": 100
+    },
+    {
+      "role": "alder",
+      "x": 53,
+      "y": 269
+    },
+    {
+      "role": "alder",
+      "x": 145,
+      "y": 331
+    },
+    {
+      "role": "slate",
+      "x": 354,
+      "y": 222
+    },
+    {
+      "role": "slate",
+      "x": 426,
+      "y": 250
+    },
+    {
+      "role": "slate",
+      "x": 472,
+      "y": 326
+    },
+    {
+      "role": "slate",
+      "x": 264,
+      "y": 295
+    },
+    {
+      "role": "slate",
+      "x": 94,
+      "y": 355
+    },
+    {
+      "role": "slate",
+      "x": 325,
+      "y": 348
+    }
+  ],
+  "review": {
+    "house": {
+      "widthTiles": [
+        2.2,
+        3.2
+      ],
+      "heightTiles": [
+        2.3,
+        3.1
+      ]
+    },
+    "alder": {
+      "widthTiles": [
+        1.4,
+        2.5
+      ],
+      "heightTiles": [
+        1.8,
+        3.1
+      ]
+    },
+    "wind": {
+      "shapeReference": "alder",
+      "widthTiles": [
+        1.4,
+        2.5
+      ],
+      "heightTiles": [
+        1.8,
+        3.1
+      ]
+    },
+    "twin": {
+      "shapeReference": "alder",
+      "widthTiles": [
+        1.4,
+        2.5
+      ],
+      "heightTiles": [
+        1.8,
+        3.1
+      ]
+    },
+    "slate": {
+      "widthTiles": [
+        1.2,
+        2.0
+      ],
+      "heightTiles": [
+        1.0,
+        1.6
+      ]
+    },
+    "shards": {
+      "shapeReference": "slate",
+      "widthTiles": [
+        0.8,
+        1.5
+      ],
+      "heightTiles": [
+        0.5,
+        1.0
+      ]
+    },
+    "ridge": {
+      "shapeReference": "slate",
+      "widthTiles": [
+        1.1,
+        1.9
+      ],
+      "heightTiles": [
+        0.9,
+        1.6
+      ]
+    }
+  }
+}
