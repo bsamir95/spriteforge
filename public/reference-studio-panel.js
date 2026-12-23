@@ -1,5 +1,6 @@
 import { t as translate } from './i18n.js'
 import {supportsAdaptivePalette} from './adaptive-palette-panel.js'
+import {supportsReferenceSegmentation} from './reference-segmentation-panel.js'
 import { supportsDetailContrast } from './detail-contrast-panel.js'
 import { supportsComponentReshape } from './component-reshape-panel.js'
 import { supportsReferenceComponent } from './reference-component-panel.js'
@@ -40,6 +41,7 @@ export function openReferenceStudio({asset,layer,go,t=translate}) {
     ['Suggest material areas','materialRegions',editable],
     ['Suggest material layers','referenceMaterial',editable&&supportsReferenceComponent(asset,layer)],
     ['Separate several reviewed parts','materialRegions',editable&&supportsReferenceComponent(asset,layer)],
+    ['Separate marked material parts','referenceSegmentation',supportsReferenceSegmentation(asset,layer)],
     ['Separate captured selections','referenceMultiCapture',editable&&supportsReferenceComponent(asset,layer)],
     ['Vision proposal review','referenceVision',editable&&supportsReferenceComponent(asset,layer)],
     ['Separate component','referenceComponent',selected&&supportsReferenceComponent(asset,layer)],

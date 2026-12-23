@@ -56,6 +56,7 @@ const files = {
   '/adaptive-palette-panel.js': ['public/adaptive-palette-panel.js', 'text/javascript'],
   '/pixel-refinement-panel.js': ['public/pixel-refinement-panel.js', 'text/javascript'],
   '/approx-grid-panel.js': ['public/approx-grid-panel.js', 'text/javascript'],
+  '/reference-segmentation-panel.js': ['public/reference-segmentation-panel.js', 'text/javascript'],
   '/reference-studio-panel.js': ['public/reference-studio-panel.js', 'text/javascript'],
   '/reference-guided-panel.js': ['public/reference-guided-panel.js', 'text/javascript'],
   '/reference-multipart-panel.js': ['public/reference-multipart-panel.js', 'text/javascript'],

@@ -1,0 +1,101 @@
+import {createHash} from 'node:crypto'
+import {target,validatePixel} from './reference-multi-component.js'
+import {seededSegmentation} from './seeded-segmentation.js'
+import {bitmap,blit,bounds,check,png} from './raster.js'
+import {asset,id,int,label,register,tools,z,rgb} from './registry.js'
+
+const point=z.strictObject({x:int(0,255),y:int(0,255)})
+const shape={...asset,layerId:id,parts:z.array(z.strictObject({name:label,seeds:z.array(point).min(1).max(6),allowedColors:z.array(rgb).min(1).max(32).optional()})).min(2).max(6),
+ excluded:z.array(point).max(256).default([]),includeContactSheet:z.boolean().default(false)}
+const example={assetId:'reference',layerId:'artwork',expectedVersion:1,parts:[{name:'Handle',seeds:[{x:4,y:7}]},{name:'Panel',seeds:[{x:12,y:7}]}]}
+const colors=['#f15b64','#30d4c4','#e9c34a','#727ffc','#d382f5','#7ad66e']
+const encode=im=>png(im).toString('base64')
+const hash=v=>createHash('sha256').update(v).digest('hex')
+function sheet(source,groups,rest){
+ const {before,w,h}=source,items=[{kind:'source',name:'Source',image:before},{kind:'residual',name:'Unassigned remainder',image:rest},
+ ...groups.map(g=>({kind:'part',name:g.meta.name,image:g.image}))]
+ const columns=Math.min(3,items.length),rows=Math.ceil(items.length/columns),gap=4
+ const image=bitmap(columns*w+(columns-1)*gap,rows*h+(rows-1)*gap)
+ const cells=items.map(({kind,name,image:im},i)=>{
+  const x=(i%columns)*(w+gap),y=Math.floor(i/columns)*(h+gap);blit(image,im,x,y)
+  return {kind,name,x,y,width:w,height:h}
+ })
+ return {contactSheet:encode(image),layout:{columns,rows,gap,width:image.w,height:image.h,cells}}
+}
+function plan(c,o){
+ check(o.expectedVersion!==undefined,'Review seeded segmentation at its current project version')
+ const source=target(c,o),{a,layer,raw,before,others,protection,w,h,sourceFingerprint}=source
+ check(w<=256&&h<=256,'Seeded segmentation supports native canvases up to 256×256')
+ const index=({x,y})=>{check(x<w&&y<h,'Seed and exclusion coordinates must be inside the source canvas');return y*w+x}
+ const names=new Set(a.layers.map(l=>l.name.normalize('NFC').toLowerCase()))
+ for(const {name} of o.parts){const key=name.normalize('NFC').toLowerCase()
+  check(!names.has(key),'Part names must be unique and different from existing layer names');names.add(key)}
+ const excluded=new Set(o.excluded.map(index))
+ check(excluded.size===o.excluded.length,'Duplicate exclusion points')
+ const allowedColors=o.parts.map(({allowedColors:list})=>{
+  if(!list)return null
+  const set=new Set(list.map(s=>Number.parseInt(s.slice(1),16)))
+  check(set.size===list.length,'Part allowed colors must be distinct')
+  return set
+ })
+ const claimed=new Set(),seeds=o.parts.map(({seeds},k)=>seeds.map(p=>{
+  const i=index(p);check(!claimed.has(i),'Seed points must be unique across all parts')
+  check(!excluded.has(i),'A seed cannot be an excluded point');validatePixel(source,i*4);check(!allowedColors[k]||allowedColors[k].has(raw.data.readUInt32BE(i*4)>>>8),'Seed RGB is outside its part color restriction');claimed.add(i);return i
+ }))
+ const eligible=new Uint8Array(w*h)
+ const counts={sourcePixels:0,safePixels:0,assignedPixels:0,residualPixels:0,protectedPixels:0,overlapPixels:0,
+  partialAlphaPixels:0,nonContributingPixels:0,excludedPixels:0,colorRestrictedPixels:0,unseededPixels:0,ambiguousPixels:0}
+ for(let i=0;i<w*h;i++){
+  const at=i*4,alpha=raw.data[at+3]
+  if(!alpha)continue
+  counts.sourcePixels++
+  if(protection?.data[at+3]){counts.protectedPixels++;continue}
+  if(others.data[at+3]){counts.overlapPixels++;continue}
+  if(alpha!==255){counts.partialAlphaPixels++;continue}
+  if(before.data.readUInt32BE(at)!==raw.data.readUInt32BE(at)||before.data.readUInt32BE(at)===others.data.readUInt32BE(at)){
+   counts.nonContributingPixels++;continue
+  }
+  counts.safePixels++
+  if(excluded.has(i)){counts.excludedPixels++;continue}
+  eligible[i]=1
+ }
+ const owner=seededSegmentation({w,h,data:raw.data,eligible,seeds,allowedColors}),remainder={...raw,data:Buffer.from(raw.data)}
+ const overlay={...before,data:Buffer.from(before.data)}
+ const groups=o.parts.map((p,k)=>({mask:bitmap(w,h),image:bitmap(w,h),meta:{...p,pixels:0},
+  tint:Buffer.from(colors[k].slice(1),'hex')}))
+ for(let i=0;i<owner.length;i++){
+  const k=owner[i],at=i*4
+  if(k===-4){counts.colorRestrictedPixels++;continue}if(k===-1){counts.unseededPixels++;continue}if(k===-2){counts.ambiguousPixels++;continue}if(k<0)continue
+  const group=groups[k];group.mask.data.writeUInt32BE(0xffffffff,at)
+  raw.data.copy(group.image.data,at,at,at+4);remainder.data.fill(0,at,at+4);group.meta.pixels++
+  counts.assignedPixels++
+  for(let ch=0;ch<3;ch++)overlay.data[at+ch]=Math.round((before.data[at+ch]+group.tint[ch]*2)/3)
+ }
+ for(const g of groups)g.meta.bounds=bounds(g.mask)
+ counts.residualPixels=counts.sourcePixels-counts.assignedPixels
+ check(counts.safePixels===counts.assignedPixels+counts.excludedPixels+counts.colorRestrictedPixels+counts.unseededPixels+counts.ambiguousPixels,'Seeded segmentation pixel accounting mismatch')
+ // Do not offer saving only explicit seeds in a wholly ambiguous flat field.
+ const weakParts=groups.filter(g=>g.meta.pixels<=g.meta.seeds.length).map(g=>g.meta.name)
+ const reason=counts.assignedPixels===claimed.size&&counts.ambiguousPixels>0?'insufficient-boundary-evidence':
+  weakParts.length?'insufficient-part-evidence':counts.residualPixels===0?'no-unassigned-remainder':a.layers.length+groups.length>24?'layer-limit':null
+ const args={assetId:o.assetId,layerId:o.layerId,expectedVersion:o.expectedVersion,
+  parts:groups.map(g=>({name:g.meta.name,mask:encode(g.mask),sourceFingerprint}))}
+ const inner=reason?null:tools.get('reference_component.multi_preview').run(c,args)
+ const metadata={status:reason?'abstain':'ready',canApply:!reason,...(reason?{reason}:{}),...(weakParts.length?{weakParts}:{}),parts:groups.map(g=>g.meta),
+  counts,overlayColors:colors.slice(0,groups.length),sourceFingerprint,reviewedVersion:c.row.version}
+ const fingerprint=hash(JSON.stringify(['seeded-segmentation-v1',o.parts,o.excluded,metadata,groups.map(g=>hash(g.mask.data)),inner?.fingerprint]))
+ return {metadata,fingerprint,args,inner,overlay,groups,remainder,source}
+}
+register('reference_segmentation.preview','Conservative local segmentation using explicitly named positive seeds and optional excluded pixels and exact per-part RGB swatches. Competing 4-neighbor appearance/spatial distance; shared flat colors, unreliable boundaries, protected/nonopaque/overlapping pixels and disconnected unseeded artwork remain residual. No semantic recognition or writes.',shape,example,(c,o)=>{
+ const p=plan(c,o)
+ const contact=o.includeContactSheet?(p.inner?{contactSheet:p.inner.data,layout:p.inner.layout}:
+ sheet(p.source,p.groups,c.store.render(p.source.a,0,undefined,new Map([[p.source.layer.id,p.remainder]])))):{}
+ return {mimeType:'image/png',fileName:'reference-segmentation.png',data:encode(p.overlay),...contact,...p.metadata,fingerprint:p.fingerprint}
+},'read')
+register('reference_segmentation.apply','After explicit review, save the exact accepted seeded masks as separate editable layers on a duplicate, preserving original composite and residual. One Undo. Requires current version, matching fingerprint and approved:true. No external provider.',{...shape,fingerprint:z.string().regex(/^[a-f0-9]{64}$/),approved:z.literal(true)},{...example,approved:true},(c,o)=>{
+ const p=plan(c,o)
+ check(p.metadata.canApply,'No safe seeded segmentation to apply')
+ check(p.fingerprint===o.fingerprint,'Seeded segmentation changed; preview again','CONFLICT')
+ const saved=tools.get('reference_component.multi_apply').run(c,{...p.args,fingerprint:p.inner.fingerprint})
+ return {...saved,...p.metadata,parts:p.metadata.parts.map((g,i)=>({...g,layerId:saved.parts[i].layerId}))}
+})

@@ -46,6 +46,7 @@ import { openDetailContrast,supportsDetailContrast } from './detail-contrast-pan
 import { openProtectedRegions } from './protected-regions-panel.js'
 import { openMaterialRamp } from './material-ramp-panel.js'
 import { openReferenceStudio } from './reference-studio-panel.js'
+import {openReferenceSegmentation,supportsReferenceSegmentation} from './reference-segmentation-panel.js'
 import { openPixelRefinement } from './pixel-refinement-panel.js'
 import { openApproxGrid } from './approx-grid-panel.js'
 import { openAdaptivePalette } from './adaptive-palette-panel.js'
@@ -2857,6 +2858,11 @@ export async function panelAction(key, v, el) {
       return openReferenceStyle({asset:a,style:p.style,api,change,t,
         sameTarget:()=>s.projectId===projectId&&s.id===a.id,
         openRamps:()=>run(action('projectMaterials'))})
+    }
+    case 'referenceSegmentation': {
+      if(!supportsReferenceSegmentation(a,l))return
+      const projectId=s.projectId,assetId=a.id,layerId=l.id
+      return openReferenceSegmentation({asset:a,layer:l,api,change,t,getVersion:()=>s.version,sameTarget:()=>s.projectId===projectId&&s.id===assetId&&s.layer===layerId})
     }
     case 'referenceMultiCapture': {
       if(!supportsReferenceComponent(a,l)||a.approved)return
