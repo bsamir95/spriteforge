@@ -64,3 +64,11 @@ Normal affected regression: **152/152 pass, 0 fail, 0 skip**. Buraya core/SDK s�
 ## Sərhədlər
 
 Əlavə tonlar detalları saxlamaq üçündür, materialın nə olduğunu və hansı obyektin necə çəkilməli olduğunu avtomatik anlamır. Yeni baxış bucağı, siluet və qaçırılmış detalları generasiya etmək, arbitrary reference semantic reconstruction və premium art səviyyəsi hələ təsdiqlənməyib. Layihənin artıq işlək generator, terrain, character, engine export və Reference Studio alətləri saxlanır. Main/push/release yox.
+
+### Actual engine sınağı
+
+Willow Market-in ayrıca surəti, 384×320 (12×10), 32px actor, 13 prop və 120 native terrain cell. Yeni fontan x240,y219, anchor [16,32], 24×8 əl ilə təyin olunmuş ayaq collision sahəsi, 11 project palette rəngi; heç bir rescale yoxdur. Əsas project style/terrain, original source və editable archive dəyişmədi. Portable reopen və Godot/Phaser scene asset PNG exact. Godot 4.8 headless 120 native TileMapLayer cell, actor idle/walk, Y-sort, 14 prop footprint və 4 world edge; Phaser 4 actual canvas 122880 terrain pixel, fontanın 663/663 görünən pikseli exact və konkret prop-12:0 collision stop y204 gözlənən y204. Bu, kiçik ornamentin mühərrikdə istifadəsinin sübutudur; daha mürəkkəb bədii keyfiyyət iddiası deyil.
+
+![Eyni real səhnənin native A/B görünüşü](../sample/reconstruction-holdouts/reviewed/scene/scene-ab-native.png)
+
+Reproduction: `node scripts/reconstruction-review/run-fountain-scene.mjs . sample/reconstruction-holdouts/reviewed /tmp/reconstruction-scene`. Native A/B byte-identical replay təsdiqləndi. Godot/Phaser actual runtime log və xüsusi fountain Phaser proof həmin scene qovluğundadır.
