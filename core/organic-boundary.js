@@ -4,6 +4,13 @@ import {roundedDistance} from './terrain.js'
 
 const size=32,last=size-1,count=size*size
 const color=z.string().regex(/^#[\da-fA-F]{6}$/)
+const contactAccent=z.strictObject({color,facing:z.enum(['light','shadow','both'])})
+const contactProfile=z.strictObject({
+  light:z.enum(['nw','ne','sw','se']),
+  density:z.enum(['sparse','balanced']),
+  foreground:contactAccent.optional(),
+  background:contactAccent.optional(),
+}).refine(p=>p.foreground||p.background,'Choose at least one material contact accent')
 export const organicBoundarySchema=z.strictObject({
   mode:z.literal('organic'),
   strength:z.int().min(1).max(3),
@@ -11,7 +18,8 @@ export const organicBoundarySchema=z.strictObject({
   foregroundGuideColors:z.array(color).max(8).optional(),
   backgroundGuideColors:z.array(color).max(8).optional(),
   contact:z.strictObject({side:z.enum(['foreground','background']),color}).optional(),
-})
+  contactProfile:contactProfile.optional(),
+}).refine(o=>!(o.contact&&o.contactProfile),'Choose a single contact color or a material contact profile, not both')
 
 // Persist compact normalized provenance with the baked source atlas. On
 // importing that atlas we do not claim to recover original texture layers.
@@ -24,6 +32,12 @@ export function normalizeOrganicBoundary(input){
     if(colors.length)result[key]=colors
   }
   if(o.contact)result.contact={side:o.contact.side,color:o.contact.color.toLowerCase()}
+  if(o.contactProfile){
+    const p=o.contactProfile
+    result.contactProfile={light:p.light,density:p.density}
+    for(const side of ['foreground','background'])if(p[side])
+      result.contactProfile[side]={color:p[side].color.toLowerCase(),facing:p[side].facing}
+  }
   return result
 }
 const rgbNumber=c=>parseInt(c.slice(1),16)
@@ -39,6 +53,8 @@ export function validateOrganicPalette(boundary,foreground,background){
       check(colors.has(rgbNumber(ink)),role+' guide color '+ink+' is not in the authored material')
     }
     if(boundary.contact?.side===role)check(colors.has(rgbNumber(boundary.contact.color)),role+' contact color is not in the authored material')
+    const accent=boundary.contactProfile?.[role]
+    if(accent)check(colors.has(rgbNumber(accent.color)),role+' contact profile color is not in the authored material')
   }
 }
 const smoothstep=t=>t*t*(3-2*t)
@@ -167,6 +183,31 @@ export function organicBoundaryMask(mask,foreground,background,boundary,variant=
       const ink=side===1?fgInk:bgInk,material=side===1?foreground:background
       if(ink.size&&ink.has(material.data.readUIntBE(i*4,3)))continue
       if(contactField(x+7,y-3,boundary.seed,variant+23)>.28)accents[i]=1
+    }
+  }
+  if(boundary.contactProfile&&mask!==255){
+    const profile=boundary.contactProfile
+    const lx=profile.light[1]==='w'?-1:1,ly=profile.light[0]==='n'?-1:1
+    const threshold=profile.density==='sparse'?.5:.22
+    // Contiguous, sparse contact accents: use the actual signed material
+    // direction, and a low-frequency clustered field shared by both sides.
+    // Never affect mask geometry or the exact canonical seam pixels.
+    for(let y=2;y<last-1;y++)for(let x=2;x<last-1;x++){
+      const i=y*size+x,side=bits[i]
+      const accent=side?profile.foreground:profile.background
+      if(!accent||[i-1,i+1,i-size,i+size].every(j=>bits[j]===side))continue
+      let nx=0,ny=0
+      for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+        if(bits[i+dy*size+dx]!==side){nx+=dx;ny+=dy}
+      }
+      const dot=nx*lx+ny*ly
+      if((accent.facing==='light'&&dot<=0)||(accent.facing==='shadow'&&dot>=0))continue
+      const ink=side?fgInk:bgInk,material=side?foreground:background
+      const source=material.data.readUIntBE(i*4,3)
+      if(ink.has(source)||source===rgbNumber(accent.color))continue
+      const p=phase(boundary.seed,variant*3+107),q=phase(boundary.seed,variant*3+108)
+      const cluster=.78*Math.sin(x*.34+y*.29+p)+.22*Math.sin(x*.19-y*.41+q)
+      if(cluster>threshold)accents[i]=side?2:3
     }
   }
   return {bits,accents}

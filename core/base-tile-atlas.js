@@ -46,6 +46,7 @@ function composite(mask, foreground, background, variant = 0, boundary) {
   const result = bitmap(size,size)
   const organic=boundary&&organicBoundaryMask(mask,foreground,background,boundary,variant)
   const contact=boundary?.contact?parseInt(boundary.contact.color.slice(1),16):null
+  const accents=[null,contact,...['foreground','background'].map(role=>boundary?.contactProfile?.[role]?parseInt(boundary.contactProfile[role].color.slice(1),16):null)]
   for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
     const edge = [y, last - x, last - y, x]
     const taper = Math.min(1, Math.min(...edge) / 5)
@@ -61,7 +62,7 @@ function composite(mask, foreground, background, variant = 0, boundary) {
       const dx = x - cx, dy = y - cy
       if (dx * dx + dy * dy < 47 && (x * 13 + y * 17) % 7 < 3) src = offset(x + (variant === 1 ? 1 : -1), y)
     }
-    if(organic?.accents[y*size+x])result.data.writeUInt32BE(contact*256+255,dst)
+    if(organic?.accents[y*size+x])result.data.writeUInt32BE(accents[organic.accents[y*size+x]]*256+255,dst)
     else tile.data.copy(result.data,dst,src,src+4)
   }
   return result

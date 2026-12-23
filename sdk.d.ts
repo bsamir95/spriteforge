@@ -173,6 +173,12 @@ export interface OrganicBoundary {
   foregroundGuideColors?:string[]
   backgroundGuideColors?:string[]
   contact?:{ side:'foreground' | 'background'; color:string }
+  /** Optional mutually exclusive contact profile: palette colors on their own material, native 1px clustered contact highlights/shadows. */
+  contactProfile?:{
+    light:'nw'|'ne'|'sw'|'se'; density:'sparse'|'balanced';
+    foreground?:{color:string;facing:'light'|'shadow'|'both'};
+    background?:{color:string;facing:'light'|'shadow'|'both'};
+  }
 }
 export interface TileVariantOverride { x:number; y:number; tileId:number }
 export type TilesetRequest = { grid?: string[]; variantOverrides?:TileVariantOverride[]; expectedVersion?: number } & (
