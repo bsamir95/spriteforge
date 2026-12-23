@@ -82,7 +82,7 @@ function frond({p,l},points,width,n,lit=1,variation=0){
    p(base,[root,shoulder,tip,forward])
    const q=[a.x+normal[0]*wing*.56+a.dx*.4,a.y+normal[1]*wing*.56+a.dy*.4]
    p(mid,[[a.x-a.dx*.8,a.y-a.dy*.8],q,tip,[a.x+a.dx*.85,a.y+a.dy*.85]])
-   
+
   }
  }
  // Continuous interior surface keeps the frond a single form at native 1x.
