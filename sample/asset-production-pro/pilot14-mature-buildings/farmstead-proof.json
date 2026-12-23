@@ -1,0 +1,7325 @@
+{
+  "palette": [
+    "#4E453B",
+    "#5D5143",
+    "#775A44",
+    "#947153",
+    "#B18A64",
+    "#C8A478",
+    "#B6A083",
+    "#CFB897",
+    "#E1CCA8",
+    "#6F7166",
+    "#8B8879",
+    "#A6A18D",
+    "#674C45",
+    "#80564C",
+    "#9D6957",
+    "#B57D64",
+    "#CCA184",
+    "#3E5455",
+    "#627F7A",
+    "#A0B7A3",
+    "#68845A",
+    "#53664C",
+    "#647F57",
+    "#777F59",
+    "#C9A875",
+    "#B9AF94",
+    "#7B6659",
+    "#EFE0B6",
+    "#66776E",
+    "#56665F",
+    "#879789",
+    "#936453",
+    "#A5725D",
+    "#AA7962",
+    "#C7B095",
+    "#D5C0A1",
+    "#A48C72",
+    "#927962"
+  ],
+  "modules": [
+    {
+      "slug": "shadow-left",
+      "name": "Tapered left contact shade",
+      "assetId": "d594afd4-80c",
+      "layerId": "69154665-870",
+      "w": 32,
+      "h": 128,
+      "kind": "shade",
+      "hash": "6dac6ff8f4d29fcba6e68fbdd31d958e1b309200375278d6233e1b4975bcc496",
+      "strokes": [
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#53664C",
+          "points": [
+            [
+              6,
+              115
+            ],
+            [
+              30,
+              115
+            ],
+            [
+              31,
+              115
+            ],
+            [
+              31,
+              119
+            ],
+            [
+              9,
+              119
+            ],
+            [
+              6,
+              118
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#647F57",
+          "points": [
+            [
+              7,
+              118
+            ],
+            [
+              9,
+              119
+            ]
+          ]
+        }
+      ],
+      "opaque": 128
+    },
+    {
+      "slug": "shadow-span",
+      "name": "Native shade continuation",
+      "assetId": "2f11b59b-72f",
+      "layerId": "0be2c7d1-7e9",
+      "w": 32,
+      "h": 128,
+      "kind": "shade",
+      "hash": "0e99e740e5c2d38248559ac22cba8d27abfd97c6d0f0f79ee0aa53e283d2d6e0",
+      "strokes": [
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#53664C",
+          "points": [
+            [
+              0,
+              115
+            ],
+            [
+              31,
+              115
+            ],
+            [
+              31,
+              119
+            ],
+            [
+              0,
+              119
+            ]
+          ]
+        }
+      ],
+      "opaque": 160
+    },
+    {
+      "slug": "shadow-right",
+      "name": "Right side ground contact shade",
+      "assetId": "fa92d004-c62",
+      "layerId": "e2957e01-c09",
+      "w": 48,
+      "h": 128,
+      "kind": "shade",
+      "hash": "d9b0759df767b0c89e1956a92cf74978b8cbbd2ea8b62111de1945b315a55f53",
+      "strokes": [
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#53664C",
+          "points": [
+            [
+              0,
+              115
+            ],
+            [
+              23,
+              113
+            ],
+            [
+              43,
+              100
+            ],
+            [
+              46,
+              103
+            ],
+            [
+              44,
+              109
+            ],
+            [
+              25,
+              119
+            ],
+            [
+              0,
+              119
+            ]
+          ]
+        }
+      ],
+      "opaque": 348
+    },
+    {
+      "slug": "wall-left",
+      "name": "Left limestone-plaster end cap",
+      "assetId": "d3f7fae1-73a",
+      "layerId": "257df3df-887",
+      "w": 32,
+      "h": 128,
+      "kind": "wall",
+      "hash": "51a1b1e01349e148ed9d4d01543155fd573311c2aa764bf28995e2fb7fcb59bf",
+      "strokes": [
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#5D5143",
+          "points": [
+            [
+              8,
+              55
+            ],
+            [
+              31,
+              55
+            ],
+            [
+              31,
+              115
+            ],
+            [
+              8,
+              115
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#CFB897",
+          "points": [
+            [
+              8,
+              55
+            ],
+            [
+              31,
+              55
+            ],
+            [
+              31,
+              107
+            ],
+            [
+              8,
+              107
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#A48C72",
+          "points": [
+            [
+              8,
+              56
+            ],
+            [
+              31,
+              56
+            ],
+            [
+              31,
+              60
+            ],
+            [
+              8,
+              60
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#B6A083",
+          "points": [
+            [
+              8,
+              61
+            ],
+            [
+              31,
+              61
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#C7B095",
+          "points": [
+            [
+              8,
+              62
+            ],
+            [
+              31,
+              62
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#CFB897",
+          "points": [
+            [
+              8,
+              63
+            ],
+            [
+              31,
+              63
+            ],
+            [
+              31,
+              105
+            ],
+            [
+              8,
+              105
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#B6A083",
+          "points": [
+            [
+              8,
+              70
+            ],
+            [
+              31,
+              70
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#D5C0A1",
+          "points": [
+            [
+              8,
+              71
+            ],
+            [
+              31,
+              71
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#C7B095",
+          "points": [
+            [
+              8,
+              105
+            ],
+            [
+              31,
+              105
+            ],
+            [
+              31,
+              107
+            ],
+            [
+              8,
+              107
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#6F7166",
+          "points": [
+            [
+              8,
+              108
+            ],
+            [
+              31,
+              108
+            ],
+            [
+              31,
+              116
+            ],
+            [
+              8,
+              116
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#8B8879",
+          "points": [
+            [
+              8,
+              109
+            ],
+            [
+              31,
+              109
+            ],
+            [
+              31,
+              115
+            ],
+            [
+              8,
+              115
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A6A18D",
+          "points": [
+            [
+              8,
+              109
+            ],
+            [
+              31,
+              109
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#6F7166",
+          "points": [
+            [
+              11,
+              110
+            ],
+            [
+              11,
+              110
+            ],
+            [
+              11,
+              114
+            ],
+            [
+              11,
+              114
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A6A18D",
+          "points": [
+            [
+              12,
+              111
+            ],
+            [
+              16,
+              111
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#6F7166",
+          "points": [
+            [
+              15,
+              115
+            ],
+            [
+              18,
+              115
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#6F7166",
+          "points": [
+            [
+              21,
+              110
+            ],
+            [
+              21,
+              110
+            ],
+            [
+              21,
+              114
+            ],
+            [
+              21,
+              114
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A6A18D",
+          "points": [
+            [
+              22,
+              111
+            ],
+            [
+              26,
+              111
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#6F7166",
+          "points": [
+            [
+              25,
+              115
+            ],
+            [
+              28,
+              115
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#C7B095",
+          "points": [
+            [
+              11,
+              72
+            ],
+            [
+              12,
+              70
+            ],
+            [
+              16,
+              70
+            ],
+            [
+              14,
+              72
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#D5C0A1",
+          "points": [
+            [
+              12,
+              69
+            ],
+            [
+              15,
+              69
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#C7B095",
+          "points": [
+            [
+              17,
+              98
+            ],
+            [
+              18,
+              96
+            ],
+            [
+              22,
+              96
+            ],
+            [
+              20,
+              98
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#D5C0A1",
+          "points": [
+            [
+              18,
+              95
+            ],
+            [
+              21,
+              95
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#D5C0A1",
+          "points": [
+            [
+              12,
+              78
+            ],
+            [
+              16,
+              77
+            ],
+            [
+              19,
+              79
+            ],
+            [
+              26,
+              79
+            ],
+            [
+              26,
+              81
+            ],
+            [
+              12,
+              80
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#C7B095",
+          "points": [
+            [
+              16,
+              82
+            ],
+            [
+              23,
+              82
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#C7B095",
+          "points": [
+            [
+              22,
+              101
+            ],
+            [
+              26,
+              99
+            ],
+            [
+              28,
+              100
+            ],
+            [
+              28,
+              103
+            ],
+            [
+              23,
+              103
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#775A44",
+          "points": [
+            [
+              8,
+              56
+            ],
+            [
+              10,
+              56
+            ],
+            [
+              10,
+              107
+            ],
+            [
+              8,
+              107
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#B18A64",
+          "points": [
+            [
+              9,
+              65
+            ],
+            [
+              9,
+              104
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#5D5143",
+          "points": [
+            [
+              8,
+              107
+            ],
+            [
+              30,
+              107
+            ],
+            [
+              30,
+              107
+            ],
+            [
+              8,
+              107
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#6F7166",
+          "points": [
+            [
+              7,
+              108
+            ],
+            [
+              8,
+              108
+            ],
+            [
+              8,
+              116
+            ],
+            [
+              7,
+              116
+            ]
+          ]
+        }
+      ],
+      "opaque": 1497
+    },
+    {
+      "slug": "wall-span",
+      "name": "Plaster and limestone foundation 32px span",
+      "assetId": "320a5e27-398",
+      "layerId": "4e40650c-d39",
+      "w": 32,
+      "h": 128,
+      "kind": "wall",
+      "hash": "f5abcb0ae14b4f0737a43f3b5ef5878078606a615100d2a8fea4a4d0bbd5bf68",
+      "strokes": [
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#5D5143",
+          "points": [
+            [
+              0,
+              55
+            ],
+            [
+              31,
+              55
+            ],
+            [
+              31,
+              115
+            ],
+            [
+              0,
+              115
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#CFB897",
+          "points": [
+            [
+              0,
+              55
+            ],
+            [
+              31,
+              55
+            ],
+            [
+              31,
+              107
+            ],
+            [
+              0,
+              107
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#A48C72",
+          "points": [
+            [
+              0,
+              56
+            ],
+            [
+              31,
+              56
+            ],
+            [
+              31,
+              60
+            ],
+            [
+              0,
+              60
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#B6A083",
+          "points": [
+            [
+              0,
+              61
+            ],
+            [
+              31,
+              61
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#C7B095",
+          "points": [
+            [
+              0,
+              62
+            ],
+            [
+              31,
+              62
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#CFB897",
+          "points": [
+            [
+              0,
+              63
+            ],
+            [
+              31,
+              63
+            ],
+            [
+              31,
+              105
+            ],
+            [
+              0,
+              105
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#B6A083",
+          "points": [
+            [
+              0,
+              70
+            ],
+            [
+              31,
+              70
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#D5C0A1",
+          "points": [
+            [
+              0,
+              71
+            ],
+            [
+              31,
+              71
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#C7B095",
+          "points": [
+            [
+              0,
+              105
+            ],
+            [
+              31,
+              105
+            ],
+            [
+              31,
+              107
+            ],
+            [
+              0,
+              107
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#6F7166",
+          "points": [
+            [
+              0,
+              108
+            ],
+            [
+              31,
+              108
+            ],
+            [
+              31,
+              116
+            ],
+            [
+              0,
+              116
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#8B8879",
+          "points": [
+            [
+              0,
+              109
+            ],
+            [
+              31,
+              109
+            ],
+            [
+              31,
+              115
+            ],
+            [
+              0,
+              115
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A6A18D",
+          "points": [
+            [
+              0,
+              109
+            ],
+            [
+              31,
+              109
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#6F7166",
+          "points": [
+            [
+              3,
+              110
+            ],
+            [
+              3,
+              110
+            ],
+            [
+              3,
+              114
+            ],
+            [
+              3,
+              114
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A6A18D",
+          "points": [
+            [
+              4,
+              111
+            ],
+            [
+              8,
+              111
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#6F7166",
+          "points": [
+            [
+              7,
+              115
+            ],
+            [
+              10,
+              115
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#6F7166",
+          "points": [
+            [
+              13,
+              110
+            ],
+            [
+              13,
+              110
+            ],
+            [
+              13,
+              114
+            ],
+            [
+              13,
+              114
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A6A18D",
+          "points": [
+            [
+              14,
+              111
+            ],
+            [
+              18,
+              111
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#6F7166",
+          "points": [
+            [
+              17,
+              115
+            ],
+            [
+              20,
+              115
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#6F7166",
+          "points": [
+            [
+              23,
+              110
+            ],
+            [
+              23,
+              110
+            ],
+            [
+              23,
+              114
+            ],
+            [
+              23,
+              114
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A6A18D",
+          "points": [
+            [
+              24,
+              111
+            ],
+            [
+              28,
+              111
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#6F7166",
+          "points": [
+            [
+              27,
+              115
+            ],
+            [
+              30,
+              115
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#C7B095",
+          "points": [
+            [
+              3,
+              72
+            ],
+            [
+              4,
+              70
+            ],
+            [
+              8,
+              70
+            ],
+            [
+              6,
+              72
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#D5C0A1",
+          "points": [
+            [
+              4,
+              69
+            ],
+            [
+              7,
+              69
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#C7B095",
+          "points": [
+            [
+              16,
+              84
+            ],
+            [
+              17,
+              82
+            ],
+            [
+              22,
+              82
+            ],
+            [
+              20,
+              84
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#D5C0A1",
+          "points": [
+            [
+              17,
+              81
+            ],
+            [
+              21,
+              81
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#C7B095",
+          "points": [
+            [
+              9,
+              98
+            ],
+            [
+              10,
+              96
+            ],
+            [
+              14,
+              96
+            ],
+            [
+              12,
+              98
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#D5C0A1",
+          "points": [
+            [
+              10,
+              95
+            ],
+            [
+              13,
+              95
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#C7B095",
+          "points": [
+            [
+              24,
+              70
+            ],
+            [
+              25,
+              68
+            ],
+            [
+              27,
+              68
+            ],
+            [
+              25,
+              70
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#D5C0A1",
+          "points": [
+            [
+              25,
+              67
+            ],
+            [
+              26,
+              67
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#D5C0A1",
+          "points": [
+            [
+              4,
+              78
+            ],
+            [
+              8,
+              77
+            ],
+            [
+              11,
+              79
+            ],
+            [
+              18,
+              79
+            ],
+            [
+              18,
+              81
+            ],
+            [
+              4,
+              80
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#C7B095",
+          "points": [
+            [
+              8,
+              82
+            ],
+            [
+              15,
+              82
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#C7B095",
+          "points": [
+            [
+              22,
+              101
+            ],
+            [
+              26,
+              99
+            ],
+            [
+              28,
+              100
+            ],
+            [
+              28,
+              103
+            ],
+            [
+              23,
+              103
+            ]
+          ]
+        }
+      ],
+      "opaque": 1984
+    },
+    {
+      "slug": "wall-right",
+      "name": "Right end cap with visible side façade",
+      "assetId": "7c9d6e92-6a6",
+      "layerId": "06ced8be-513",
+      "w": 48,
+      "h": 128,
+      "kind": "wall",
+      "hash": "51d4e91f3181e5908075fd012ad1b6d4bd284b80ca4809c9275cd41475b74c42",
+      "strokes": [
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#5D5143",
+          "points": [
+            [
+              0,
+              55
+            ],
+            [
+              23,
+              55
+            ],
+            [
+              23,
+              115
+            ],
+            [
+              0,
+              115
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#CFB897",
+          "points": [
+            [
+              0,
+              55
+            ],
+            [
+              23,
+              55
+            ],
+            [
+              23,
+              107
+            ],
+            [
+              0,
+              107
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#A48C72",
+          "points": [
+            [
+              0,
+              56
+            ],
+            [
+              23,
+              56
+            ],
+            [
+              23,
+              60
+            ],
+            [
+              0,
+              60
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#B6A083",
+          "points": [
+            [
+              0,
+              61
+            ],
+            [
+              23,
+              61
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#C7B095",
+          "points": [
+            [
+              0,
+              62
+            ],
+            [
+              23,
+              62
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#CFB897",
+          "points": [
+            [
+              0,
+              63
+            ],
+            [
+              23,
+              63
+            ],
+            [
+              23,
+              105
+            ],
+            [
+              0,
+              105
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#B6A083",
+          "points": [
+            [
+              0,
+              70
+            ],
+            [
+              23,
+              70
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#D5C0A1",
+          "points": [
+            [
+              0,
+              71
+            ],
+            [
+              23,
+              71
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#C7B095",
+          "points": [
+            [
+              0,
+              105
+            ],
+            [
+              23,
+              105
+            ],
+            [
+              23,
+              107
+            ],
+            [
+              0,
+              107
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#6F7166",
+          "points": [
+            [
+              0,
+              108
+            ],
+            [
+              23,
+              108
+            ],
+            [
+              23,
+              116
+            ],
+            [
+              0,
+              116
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#8B8879",
+          "points": [
+            [
+              0,
+              109
+            ],
+            [
+              23,
+              109
+            ],
+            [
+              23,
+              115
+            ],
+            [
+              0,
+              115
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A6A18D",
+          "points": [
+            [
+              0,
+              109
+            ],
+            [
+              23,
+              109
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#6F7166",
+          "points": [
+            [
+              3,
+              110
+            ],
+            [
+              3,
+              110
+            ],
+            [
+              3,
+              114
+            ],
+            [
+              3,
+              114
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A6A18D",
+          "points": [
+            [
+              4,
+              111
+            ],
+            [
+              8,
+              111
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#6F7166",
+          "points": [
+            [
+              7,
+              115
+            ],
+            [
+              10,
+              115
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#6F7166",
+          "points": [
+            [
+              13,
+              110
+            ],
+            [
+              13,
+              110
+            ],
+            [
+              13,
+              114
+            ],
+            [
+              13,
+              114
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A6A18D",
+          "points": [
+            [
+              14,
+              111
+            ],
+            [
+              18,
+              111
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#6F7166",
+          "points": [
+            [
+              17,
+              115
+            ],
+            [
+              20,
+              115
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#C7B095",
+          "points": [
+            [
+              3,
+              72
+            ],
+            [
+              4,
+              70
+            ],
+            [
+              8,
+              70
+            ],
+            [
+              6,
+              72
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#D5C0A1",
+          "points": [
+            [
+              4,
+              69
+            ],
+            [
+              7,
+              69
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#C7B095",
+          "points": [
+            [
+              9,
+              98
+            ],
+            [
+              10,
+              96
+            ],
+            [
+              14,
+              96
+            ],
+            [
+              12,
+              98
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#D5C0A1",
+          "points": [
+            [
+              10,
+              95
+            ],
+            [
+              13,
+              95
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#D5C0A1",
+          "points": [
+            [
+              4,
+              78
+            ],
+            [
+              8,
+              77
+            ],
+            [
+              11,
+              79
+            ],
+            [
+              18,
+              79
+            ],
+            [
+              18,
+              81
+            ],
+            [
+              4,
+              80
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#C7B095",
+          "points": [
+            [
+              8,
+              82
+            ],
+            [
+              15,
+              82
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#C7B095",
+          "points": [
+            [
+              14,
+              101
+            ],
+            [
+              18,
+              99
+            ],
+            [
+              20,
+              100
+            ],
+            [
+              20,
+              103
+            ],
+            [
+              15,
+              103
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#5D5143",
+          "points": [
+            [
+              23,
+              55
+            ],
+            [
+              44,
+              42
+            ],
+            [
+              44,
+              102
+            ],
+            [
+              23,
+              117
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#A48C72",
+          "points": [
+            [
+              24,
+              56
+            ],
+            [
+              43,
+              43
+            ],
+            [
+              43,
+              101
+            ],
+            [
+              24,
+              114
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#927962",
+          "points": [
+            [
+              24,
+              57
+            ],
+            [
+              43,
+              44
+            ],
+            [
+              43,
+              49
+            ],
+            [
+              24,
+              62
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#775A44",
+          "points": [
+            [
+              23,
+              55
+            ],
+            [
+              44,
+              42
+            ],
+            [
+              44,
+              47
+            ],
+            [
+              23,
+              60
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#B18A64",
+          "points": [
+            [
+              24,
+              60
+            ],
+            [
+              24,
+              107
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#775A44",
+          "points": [
+            [
+              43,
+              48
+            ],
+            [
+              43,
+              101
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#6F7166",
+          "points": [
+            [
+              24,
+              108
+            ],
+            [
+              43,
+              95
+            ],
+            [
+              43,
+              102
+            ],
+            [
+              24,
+              116
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A6A18D",
+          "points": [
+            [
+              24,
+              109
+            ],
+            [
+              42,
+              96
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#8B8879",
+          "points": [
+            [
+              30,
+              109
+            ],
+            [
+              41,
+              101
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#775A44",
+          "points": [
+            [
+              28,
+              82
+            ],
+            [
+              40,
+              74
+            ],
+            [
+              40,
+              91
+            ],
+            [
+              28,
+              99
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#3E5455",
+          "points": [
+            [
+              29,
+              83
+            ],
+            [
+              39,
+              76
+            ],
+            [
+              39,
+              90
+            ],
+            [
+              29,
+              96
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#627F7A",
+          "points": [
+            [
+              30,
+              84
+            ],
+            [
+              38,
+              79
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A0B7A3",
+          "points": [
+            [
+              29,
+              83
+            ],
+            [
+              35,
+              79
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#B18A64",
+          "points": [
+            [
+              28,
+              98
+            ],
+            [
+              40,
+              90
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#B6A083",
+          "points": [
+            [
+              26,
+              105
+            ],
+            [
+              33,
+              100
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#B6A083",
+          "points": [
+            [
+              32,
+              65
+            ],
+            [
+              35,
+              62
+            ],
+            [
+              39,
+              60
+            ],
+            [
+              39,
+              62
+            ],
+            [
+              34,
+              66
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#927962",
+          "points": [
+            [
+              31,
+              67
+            ],
+            [
+              36,
+              64
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#B6A083",
+          "points": [
+            [
+              36,
+              98
+            ],
+            [
+              40,
+              96
+            ]
+          ]
+        }
+      ],
+      "opaque": 2790
+    },
+    {
+      "slug": "roof-left",
+      "name": "Shallow hipped red roof left cap",
+      "assetId": "8e0dc7d1-a0b",
+      "layerId": "06b6cfce-59e",
+      "w": 32,
+      "h": 128,
+      "kind": "roof",
+      "hash": "3f337f505fbe7f4b2c6d6b33698322aa6e0fd65755b9ec376e11ffce2d99bca0",
+      "strokes": [
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#674C45",
+          "points": [
+            [
+              5,
+              54
+            ],
+            [
+              24,
+              13
+            ],
+            [
+              31,
+              13
+            ],
+            [
+              31,
+              56
+            ],
+            [
+              5,
+              56
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#80564C",
+          "points": [
+            [
+              6,
+              52
+            ],
+            [
+              25,
+              14
+            ],
+            [
+              31,
+              14
+            ],
+            [
+              31,
+              53
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A5725D",
+          "points": [
+            [
+              25,
+              14
+            ],
+            [
+              31,
+              14
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A5725D",
+          "points": [
+            [
+              25,
+              15
+            ],
+            [
+              31,
+              15
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A5725D",
+          "points": [
+            [
+              25,
+              16
+            ],
+            [
+              31,
+              16
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A5725D",
+          "points": [
+            [
+              24,
+              17
+            ],
+            [
+              31,
+              17
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A5725D",
+          "points": [
+            [
+              24,
+              18
+            ],
+            [
+              31,
+              18
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A5725D",
+          "points": [
+            [
+              23,
+              19
+            ],
+            [
+              31,
+              19
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A5725D",
+          "points": [
+            [
+              23,
+              20
+            ],
+            [
+              31,
+              20
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              22,
+              21
+            ],
+            [
+              31,
+              21
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              22,
+              22
+            ],
+            [
+              31,
+              22
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              21,
+              23
+            ],
+            [
+              31,
+              23
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              21,
+              24
+            ],
+            [
+              31,
+              24
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              20,
+              25
+            ],
+            [
+              31,
+              25
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              20,
+              26
+            ],
+            [
+              31,
+              26
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              19,
+              27
+            ],
+            [
+              31,
+              27
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              19,
+              28
+            ],
+            [
+              31,
+              28
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              18,
+              29
+            ],
+            [
+              31,
+              29
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              18,
+              30
+            ],
+            [
+              31,
+              30
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              18,
+              31
+            ],
+            [
+              31,
+              31
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              17,
+              32
+            ],
+            [
+              31,
+              32
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              17,
+              33
+            ],
+            [
+              31,
+              33
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              16,
+              34
+            ],
+            [
+              31,
+              34
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              16,
+              35
+            ],
+            [
+              31,
+              35
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              15,
+              36
+            ],
+            [
+              31,
+              36
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              15,
+              37
+            ],
+            [
+              31,
+              37
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              14,
+              38
+            ],
+            [
+              31,
+              38
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              14,
+              39
+            ],
+            [
+              31,
+              39
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              13,
+              40
+            ],
+            [
+              31,
+              40
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              13,
+              41
+            ],
+            [
+              31,
+              41
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              12,
+              42
+            ],
+            [
+              31,
+              42
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              12,
+              43
+            ],
+            [
+              31,
+              43
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              11,
+              44
+            ],
+            [
+              31,
+              44
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              11,
+              45
+            ],
+            [
+              31,
+              45
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              10,
+              46
+            ],
+            [
+              31,
+              46
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              10,
+              47
+            ],
+            [
+              31,
+              47
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              10,
+              48
+            ],
+            [
+              31,
+              48
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              9,
+              49
+            ],
+            [
+              31,
+              49
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              9,
+              50
+            ],
+            [
+              31,
+              50
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              8,
+              51
+            ],
+            [
+              31,
+              51
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              8,
+              52
+            ],
+            [
+              31,
+              52
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              7,
+              53
+            ],
+            [
+              31,
+              53
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              23,
+              19
+            ],
+            [
+              31,
+              19
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              27,
+              18
+            ],
+            [
+              29,
+              18
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A5725D",
+          "points": [
+            [
+              28,
+              17
+            ],
+            [
+              29,
+              17
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              20,
+              25
+            ],
+            [
+              31,
+              25
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              26,
+              24
+            ],
+            [
+              29,
+              24
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              18,
+              31
+            ],
+            [
+              31,
+              31
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              21,
+              30
+            ],
+            [
+              29,
+              30
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              15,
+              37
+            ],
+            [
+              31,
+              37
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              20,
+              36
+            ],
+            [
+              26,
+              36
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A5725D",
+          "points": [
+            [
+              21,
+              35
+            ],
+            [
+              26,
+              35
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              28,
+              34
+            ],
+            [
+              28,
+              36
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              12,
+              43
+            ],
+            [
+              31,
+              43
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              15,
+              42
+            ],
+            [
+              22,
+              42
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              24,
+              40
+            ],
+            [
+              24,
+              42
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              25,
+              42
+            ],
+            [
+              29,
+              42
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              9,
+              49
+            ],
+            [
+              31,
+              49
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              14,
+              48
+            ],
+            [
+              18,
+              48
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              20,
+              46
+            ],
+            [
+              20,
+              48
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              21,
+              48
+            ],
+            [
+              29,
+              48
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A5725D",
+          "points": [
+            [
+              22,
+              47
+            ],
+            [
+              29,
+              47
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#80564C",
+          "points": [
+            [
+              7,
+              53
+            ],
+            [
+              31,
+              53
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              7,
+              52
+            ],
+            [
+              31,
+              52
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#80564C",
+          "points": [
+            [
+              25,
+              14
+            ],
+            [
+              29,
+              14
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#CCA184",
+          "points": [
+            [
+              24,
+              15
+            ],
+            [
+              6,
+              51
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#80564C",
+          "points": [
+            [
+              25,
+              14
+            ],
+            [
+              31,
+              14
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#CCA184",
+          "points": [
+            [
+              25,
+              15
+            ],
+            [
+              31,
+              15
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#775A44",
+          "points": [
+            [
+              5,
+              54
+            ],
+            [
+              31,
+              54
+            ],
+            [
+              31,
+              56
+            ],
+            [
+              5,
+              56
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#B18A64",
+          "points": [
+            [
+              6,
+              54
+            ],
+            [
+              31,
+              54
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#5D5143",
+          "points": [
+            [
+              6,
+              57
+            ],
+            [
+              31,
+              57
+            ]
+          ]
+        }
+      ],
+      "opaque": 820
+    },
+    {
+      "slug": "roof-span",
+      "name": "Native rust shake roofing 32px span",
+      "assetId": "750f1577-1fc",
+      "layerId": "befd9661-321",
+      "w": 32,
+      "h": 128,
+      "kind": "roof",
+      "hash": "8960561ce60de30e685741b38d88c12c677e3ba539aa42ab1fa04e5d86c9f077",
+      "strokes": [
+        {
+          "kind": "pencil",
+          "color": "#A5725D",
+          "points": [
+            [
+              0,
+              14
+            ],
+            [
+              31,
+              14
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A5725D",
+          "points": [
+            [
+              0,
+              15
+            ],
+            [
+              31,
+              15
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A5725D",
+          "points": [
+            [
+              0,
+              16
+            ],
+            [
+              31,
+              16
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A5725D",
+          "points": [
+            [
+              0,
+              17
+            ],
+            [
+              31,
+              17
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A5725D",
+          "points": [
+            [
+              0,
+              18
+            ],
+            [
+              31,
+              18
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A5725D",
+          "points": [
+            [
+              0,
+              19
+            ],
+            [
+              31,
+              19
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A5725D",
+          "points": [
+            [
+              0,
+              20
+            ],
+            [
+              31,
+              20
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              21
+            ],
+            [
+              31,
+              21
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              22
+            ],
+            [
+              31,
+              22
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              23
+            ],
+            [
+              31,
+              23
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              24
+            ],
+            [
+              31,
+              24
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              25
+            ],
+            [
+              31,
+              25
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              26
+            ],
+            [
+              31,
+              26
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              27
+            ],
+            [
+              31,
+              27
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              28
+            ],
+            [
+              31,
+              28
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              29
+            ],
+            [
+              31,
+              29
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              30
+            ],
+            [
+              31,
+              30
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              31
+            ],
+            [
+              31,
+              31
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              32
+            ],
+            [
+              31,
+              32
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              33
+            ],
+            [
+              31,
+              33
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              34
+            ],
+            [
+              31,
+              34
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              35
+            ],
+            [
+              31,
+              35
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              36
+            ],
+            [
+              31,
+              36
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              37
+            ],
+            [
+              31,
+              37
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              38
+            ],
+            [
+              31,
+              38
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              39
+            ],
+            [
+              31,
+              39
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              40
+            ],
+            [
+              31,
+              40
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              41
+            ],
+            [
+              31,
+              41
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              42
+            ],
+            [
+              31,
+              42
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              43
+            ],
+            [
+              31,
+              43
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              44
+            ],
+            [
+              31,
+              44
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              45
+            ],
+            [
+              31,
+              45
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              46
+            ],
+            [
+              31,
+              46
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              47
+            ],
+            [
+              31,
+              47
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              48
+            ],
+            [
+              31,
+              48
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              0,
+              49
+            ],
+            [
+              31,
+              49
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              0,
+              50
+            ],
+            [
+              31,
+              50
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              0,
+              51
+            ],
+            [
+              31,
+              51
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              0,
+              52
+            ],
+            [
+              31,
+              52
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              0,
+              53
+            ],
+            [
+              31,
+              53
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              0,
+              19
+            ],
+            [
+              31,
+              19
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              2,
+              18
+            ],
+            [
+              9,
+              18
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A5725D",
+          "points": [
+            [
+              3,
+              17
+            ],
+            [
+              9,
+              17
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              11,
+              16
+            ],
+            [
+              11,
+              18
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              12,
+              18
+            ],
+            [
+              16,
+              18
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              18,
+              16
+            ],
+            [
+              18,
+              18
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              19,
+              18
+            ],
+            [
+              28,
+              18
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              0,
+              25
+            ],
+            [
+              31,
+              25
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              4,
+              24
+            ],
+            [
+              8,
+              24
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              10,
+              22
+            ],
+            [
+              10,
+              24
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              11,
+              24
+            ],
+            [
+              20,
+              24
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              22,
+              22
+            ],
+            [
+              22,
+              24
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              23,
+              24
+            ],
+            [
+              29,
+              24
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A5725D",
+          "points": [
+            [
+              24,
+              23
+            ],
+            [
+              29,
+              23
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              0,
+              31
+            ],
+            [
+              31,
+              31
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              2,
+              30
+            ],
+            [
+              11,
+              30
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              13,
+              28
+            ],
+            [
+              13,
+              30
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              14,
+              30
+            ],
+            [
+              20,
+              30
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A5725D",
+          "points": [
+            [
+              15,
+              29
+            ],
+            [
+              20,
+              29
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              22,
+              28
+            ],
+            [
+              22,
+              30
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              23,
+              30
+            ],
+            [
+              29,
+              30
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              0,
+              37
+            ],
+            [
+              31,
+              37
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              4,
+              36
+            ],
+            [
+              10,
+              36
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A5725D",
+          "points": [
+            [
+              5,
+              35
+            ],
+            [
+              10,
+              35
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              12,
+              34
+            ],
+            [
+              12,
+              36
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              13,
+              36
+            ],
+            [
+              20,
+              36
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              22,
+              34
+            ],
+            [
+              22,
+              36
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              23,
+              36
+            ],
+            [
+              27,
+              36
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              29,
+              34
+            ],
+            [
+              29,
+              36
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              0,
+              43
+            ],
+            [
+              31,
+              43
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              2,
+              42
+            ],
+            [
+              9,
+              42
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              11,
+              40
+            ],
+            [
+              11,
+              42
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              12,
+              42
+            ],
+            [
+              16,
+              42
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              18,
+              40
+            ],
+            [
+              18,
+              42
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              19,
+              42
+            ],
+            [
+              28,
+              42
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A5725D",
+          "points": [
+            [
+              20,
+              41
+            ],
+            [
+              28,
+              41
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              0,
+              49
+            ],
+            [
+              31,
+              49
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              4,
+              48
+            ],
+            [
+              8,
+              48
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              10,
+              46
+            ],
+            [
+              10,
+              48
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              11,
+              48
+            ],
+            [
+              20,
+              48
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A5725D",
+          "points": [
+            [
+              12,
+              47
+            ],
+            [
+              20,
+              47
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              22,
+              46
+            ],
+            [
+              22,
+              48
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              23,
+              48
+            ],
+            [
+              29,
+              48
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#80564C",
+          "points": [
+            [
+              0,
+              53
+            ],
+            [
+              31,
+              53
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              0,
+              52
+            ],
+            [
+              31,
+              52
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#674C45",
+          "points": [
+            [
+              0,
+              13
+            ],
+            [
+              31,
+              13
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#775A44",
+          "points": [
+            [
+              0,
+              54
+            ],
+            [
+              31,
+              54
+            ],
+            [
+              31,
+              56
+            ],
+            [
+              0,
+              56
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#B18A64",
+          "points": [
+            [
+              0,
+              54
+            ],
+            [
+              31,
+              54
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#5D5143",
+          "points": [
+            [
+              0,
+              57
+            ],
+            [
+              31,
+              57
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#80564C",
+          "points": [
+            [
+              0,
+              14
+            ],
+            [
+              31,
+              14
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#CCA184",
+          "points": [
+            [
+              0,
+              15
+            ],
+            [
+              31,
+              15
+            ]
+          ]
+        }
+      ],
+      "opaque": 1440
+    },
+    {
+      "slug": "roof-right",
+      "name": "Shallow hipped roof right depth cap",
+      "assetId": "b73dfc31-aa3",
+      "layerId": "ef5ae298-c69",
+      "w": 48,
+      "h": 128,
+      "kind": "roof",
+      "hash": "eb7f972563d9b08ccec39dd592986f0b4004f5473252a184ac9f8da191ae1ff6",
+      "strokes": [
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#674C45",
+          "points": [
+            [
+              0,
+              13
+            ],
+            [
+              15,
+              13
+            ],
+            [
+              46,
+              40
+            ],
+            [
+              25,
+              55
+            ],
+            [
+              0,
+              55
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#80564C",
+          "points": [
+            [
+              15,
+              14
+            ],
+            [
+              46,
+              40
+            ],
+            [
+              24,
+              53
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#9D6957",
+          "points": [
+            [
+              17,
+              16
+            ],
+            [
+              44,
+              40
+            ],
+            [
+              24,
+              51
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              20,
+              22
+            ],
+            [
+              23,
+              25
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              21,
+              24
+            ],
+            [
+              25,
+              27
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              25,
+              30
+            ],
+            [
+              32,
+              35
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              26,
+              31
+            ],
+            [
+              31,
+              35
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              28,
+              40
+            ],
+            [
+              38,
+              42
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              29,
+              41
+            ],
+            [
+              36,
+              43
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A5725D",
+          "points": [
+            [
+              0,
+              14
+            ],
+            [
+              15,
+              14
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A5725D",
+          "points": [
+            [
+              0,
+              15
+            ],
+            [
+              15,
+              15
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A5725D",
+          "points": [
+            [
+              0,
+              16
+            ],
+            [
+              15,
+              16
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A5725D",
+          "points": [
+            [
+              0,
+              17
+            ],
+            [
+              15,
+              17
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A5725D",
+          "points": [
+            [
+              0,
+              18
+            ],
+            [
+              15,
+              18
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A5725D",
+          "points": [
+            [
+              0,
+              19
+            ],
+            [
+              16,
+              19
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A5725D",
+          "points": [
+            [
+              0,
+              20
+            ],
+            [
+              16,
+              20
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              21
+            ],
+            [
+              16,
+              21
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              22
+            ],
+            [
+              16,
+              22
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              23
+            ],
+            [
+              17,
+              23
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              24
+            ],
+            [
+              17,
+              24
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              25
+            ],
+            [
+              17,
+              25
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              26
+            ],
+            [
+              17,
+              26
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              27
+            ],
+            [
+              17,
+              27
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              28
+            ],
+            [
+              18,
+              28
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              29
+            ],
+            [
+              18,
+              29
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              30
+            ],
+            [
+              18,
+              30
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              31
+            ],
+            [
+              18,
+              31
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              32
+            ],
+            [
+              19,
+              32
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              33
+            ],
+            [
+              19,
+              33
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              34
+            ],
+            [
+              19,
+              34
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              35
+            ],
+            [
+              19,
+              35
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              36
+            ],
+            [
+              20,
+              36
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              37
+            ],
+            [
+              20,
+              37
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              38
+            ],
+            [
+              20,
+              38
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              39
+            ],
+            [
+              20,
+              39
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              40
+            ],
+            [
+              20,
+              40
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              41
+            ],
+            [
+              21,
+              41
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              42
+            ],
+            [
+              21,
+              42
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              43
+            ],
+            [
+              21,
+              43
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              44
+            ],
+            [
+              21,
+              44
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              45
+            ],
+            [
+              22,
+              45
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              46
+            ],
+            [
+              22,
+              46
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              47
+            ],
+            [
+              22,
+              47
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#9D6957",
+          "points": [
+            [
+              0,
+              48
+            ],
+            [
+              22,
+              48
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              0,
+              49
+            ],
+            [
+              23,
+              49
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              0,
+              50
+            ],
+            [
+              23,
+              50
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              0,
+              51
+            ],
+            [
+              23,
+              51
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              0,
+              52
+            ],
+            [
+              23,
+              52
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              0,
+              53
+            ],
+            [
+              23,
+              53
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              0,
+              19
+            ],
+            [
+              16,
+              19
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              2,
+              18
+            ],
+            [
+              9,
+              18
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A5725D",
+          "points": [
+            [
+              3,
+              17
+            ],
+            [
+              9,
+              17
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              11,
+              16
+            ],
+            [
+              11,
+              18
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              12,
+              18
+            ],
+            [
+              13,
+              18
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              0,
+              25
+            ],
+            [
+              17,
+              25
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              4,
+              24
+            ],
+            [
+              8,
+              24
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              10,
+              22
+            ],
+            [
+              10,
+              24
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              11,
+              24
+            ],
+            [
+              14,
+              24
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              0,
+              31
+            ],
+            [
+              18,
+              31
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              2,
+              30
+            ],
+            [
+              11,
+              30
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              13,
+              28
+            ],
+            [
+              13,
+              30
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              14,
+              30
+            ],
+            [
+              16,
+              30
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A5725D",
+          "points": [
+            [
+              15,
+              29
+            ],
+            [
+              16,
+              29
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              0,
+              37
+            ],
+            [
+              20,
+              37
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              4,
+              36
+            ],
+            [
+              10,
+              36
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A5725D",
+          "points": [
+            [
+              5,
+              35
+            ],
+            [
+              10,
+              35
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              12,
+              34
+            ],
+            [
+              12,
+              36
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              13,
+              36
+            ],
+            [
+              17,
+              36
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              0,
+              43
+            ],
+            [
+              21,
+              43
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              2,
+              42
+            ],
+            [
+              9,
+              42
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              11,
+              40
+            ],
+            [
+              11,
+              42
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              12,
+              42
+            ],
+            [
+              16,
+              42
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              18,
+              40
+            ],
+            [
+              18,
+              42
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              0,
+              49
+            ],
+            [
+              23,
+              49
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              4,
+              48
+            ],
+            [
+              8,
+              48
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#936453",
+          "points": [
+            [
+              10,
+              46
+            ],
+            [
+              10,
+              48
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              11,
+              48
+            ],
+            [
+              20,
+              48
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A5725D",
+          "points": [
+            [
+              12,
+              47
+            ],
+            [
+              20,
+              47
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#80564C",
+          "points": [
+            [
+              0,
+              53
+            ],
+            [
+              23,
+              53
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#AA7962",
+          "points": [
+            [
+              0,
+              52
+            ],
+            [
+              23,
+              52
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#CCA184",
+          "points": [
+            [
+              0,
+              15
+            ],
+            [
+              15,
+              15
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#80564C",
+          "points": [
+            [
+              15,
+              14
+            ],
+            [
+              24,
+              52
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#B57D64",
+          "points": [
+            [
+              16,
+              16
+            ],
+            [
+              25,
+              51
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#775A44",
+          "points": [
+            [
+              0,
+              54
+            ],
+            [
+              25,
+              54
+            ],
+            [
+              46,
+              40
+            ],
+            [
+              46,
+              43
+            ],
+            [
+              26,
+              58
+            ],
+            [
+              0,
+              57
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#B18A64",
+          "points": [
+            [
+              0,
+              54
+            ],
+            [
+              25,
+              54
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#775A44",
+          "points": [
+            [
+              26,
+              54
+            ],
+            [
+              45,
+              43
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#5D5143",
+          "points": [
+            [
+              0,
+              57
+            ],
+            [
+              25,
+              57
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#80564C",
+          "points": [
+            [
+              0,
+              14
+            ],
+            [
+              15,
+              14
+            ]
+          ]
+        }
+      ],
+      "opaque": 1561
+    },
+    {
+      "slug": "door-oak",
+      "name": "Human-scale oak farmhouse door",
+      "assetId": "af2d8b3b-f1d",
+      "layerId": "997454f4-bcb",
+      "w": 22,
+      "h": 33,
+      "kind": "detail",
+      "hash": "aca79d1f7e78efe36e6c325bf7945f31764717b38d11dd415c29b763695afaff",
+      "strokes": [
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#775A44",
+          "points": [
+            [
+              1,
+              1
+            ],
+            [
+              20,
+              1
+            ],
+            [
+              20,
+              29
+            ],
+            [
+              1,
+              29
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#4E453B",
+          "points": [
+            [
+              3,
+              3
+            ],
+            [
+              18,
+              3
+            ],
+            [
+              18,
+              28
+            ],
+            [
+              3,
+              28
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#947153",
+          "points": [
+            [
+              4,
+              4
+            ],
+            [
+              17,
+              4
+            ],
+            [
+              17,
+              28
+            ],
+            [
+              4,
+              28
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#B18A64",
+          "points": [
+            [
+              5,
+              5
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              7,
+              25
+            ],
+            [
+              5,
+              25
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#775A44",
+          "points": [
+            [
+              11,
+              5
+            ],
+            [
+              11,
+              5
+            ],
+            [
+              11,
+              27
+            ],
+            [
+              11,
+              27
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#5D5143",
+          "points": [
+            [
+              17,
+              5
+            ],
+            [
+              17,
+              5
+            ],
+            [
+              17,
+              27
+            ],
+            [
+              17,
+              27
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#C8A478",
+          "points": [
+            [
+              2,
+              2
+            ],
+            [
+              20,
+              2
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#B18A64",
+          "points": [
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              27
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#775A44",
+          "points": [
+            [
+              8,
+              6
+            ],
+            [
+              8,
+              27
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#B18A64",
+          "points": [
+            [
+              9,
+              9
+            ],
+            [
+              9,
+              15
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#775A44",
+          "points": [
+            [
+              5,
+              22
+            ],
+            [
+              16,
+              22
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#C9A875",
+          "points": [
+            [
+              15,
+              17
+            ],
+            [
+              16,
+              17
+            ],
+            [
+              16,
+              18
+            ],
+            [
+              15,
+              18
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#6F7166",
+          "points": [
+            [
+              1,
+              29
+            ],
+            [
+              20,
+              29
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#8B8879",
+          "points": [
+            [
+              0,
+              30
+            ],
+            [
+              21,
+              30
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              0,
+              31
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A6A18D",
+          "points": [
+            [
+              2,
+              30
+            ],
+            [
+              19,
+              30
+            ]
+          ]
+        }
+      ],
+      "opaque": 624
+    },
+    {
+      "slug": "window-recess",
+      "name": "Recessed dark timber window",
+      "assetId": "67c04868-907",
+      "layerId": "eb2463b5-235",
+      "w": 21,
+      "h": 22,
+      "kind": "detail",
+      "hash": "5730fdb76d63f5986d610d558e842e79917e0819d53cb49e69f397b350029060",
+      "strokes": [
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#775A44",
+          "points": [
+            [
+              1,
+              1
+            ],
+            [
+              19,
+              1
+            ],
+            [
+              19,
+              17
+            ],
+            [
+              1,
+              17
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#4E453B",
+          "points": [
+            [
+              3,
+              3
+            ],
+            [
+              17,
+              3
+            ],
+            [
+              17,
+              15
+            ],
+            [
+              3,
+              15
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#3E5455",
+          "points": [
+            [
+              4,
+              4
+            ],
+            [
+              16,
+              4
+            ],
+            [
+              16,
+              14
+            ],
+            [
+              4,
+              14
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#627F7A",
+          "points": [
+            [
+              5,
+              5
+            ],
+            [
+              15,
+              5
+            ],
+            [
+              15,
+              13
+            ],
+            [
+              5,
+              13
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#A0B7A3",
+          "points": [
+            [
+              5,
+              5
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              5,
+              9
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#775A44",
+          "points": [
+            [
+              10,
+              4
+            ],
+            [
+              10,
+              14
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#775A44",
+          "points": [
+            [
+              4,
+              9
+            ],
+            [
+              17,
+              9
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#B18A64",
+          "points": [
+            [
+              2,
+              2
+            ],
+            [
+              18,
+              2
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#B18A64",
+          "points": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              15
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#6F7166",
+          "points": [
+            [
+              0,
+              17
+            ],
+            [
+              20,
+              17
+            ],
+            [
+              20,
+              19
+            ],
+            [
+              0,
+              19
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A6A18D",
+          "points": [
+            [
+              1,
+              17
+            ],
+            [
+              19,
+              17
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#8B8879",
+          "points": [
+            [
+              3,
+              18
+            ],
+            [
+              16,
+              18
+            ]
+          ]
+        }
+      ],
+      "opaque": 367
+    },
+    {
+      "slug": "entrance-shelter",
+      "name": "Shallow entrance lintel and stone stoop",
+      "assetId": "5ed59423-028",
+      "layerId": "8e10d08b-792",
+      "w": 32,
+      "h": 44,
+      "kind": "detail",
+      "hash": "6d34f6e756f0913ecbe0b6cbd70f4307ed9039e870c7adecab9c7795d547a021",
+      "strokes": [
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#775A44",
+          "points": [
+            [
+              4,
+              3
+            ],
+            [
+              27,
+              3
+            ],
+            [
+              30,
+              7
+            ],
+            [
+              2,
+              7
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#B18A64",
+          "points": [
+            [
+              5,
+              3
+            ],
+            [
+              26,
+              3
+            ],
+            [
+              28,
+              6
+            ],
+            [
+              3,
+              6
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#C8A478",
+          "points": [
+            [
+              6,
+              3
+            ],
+            [
+              24,
+              3
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#5D5143",
+          "points": [
+            [
+              2,
+              7
+            ],
+            [
+              29,
+              7
+            ],
+            [
+              29,
+              8
+            ],
+            [
+              2,
+              8
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#B18A64",
+          "points": [
+            [
+              4,
+              7
+            ],
+            [
+              27,
+              7
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#775A44",
+          "points": [
+            [
+              4,
+              9
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              5,
+              12
+            ],
+            [
+              4,
+              12
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#775A44",
+          "points": [
+            [
+              26,
+              9
+            ],
+            [
+              27,
+              9
+            ],
+            [
+              27,
+              12
+            ],
+            [
+              26,
+              12
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#6F7166",
+          "points": [
+            [
+              3,
+              38
+            ],
+            [
+              29,
+              38
+            ],
+            [
+              31,
+              42
+            ],
+            [
+              1,
+              42
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#8B8879",
+          "points": [
+            [
+              4,
+              38
+            ],
+            [
+              28,
+              38
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              2,
+              40
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A6A18D",
+          "points": [
+            [
+              4,
+              38
+            ],
+            [
+              27,
+              38
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#6F7166",
+          "points": [
+            [
+              9,
+              39
+            ],
+            [
+              9,
+              40
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#6F7166",
+          "points": [
+            [
+              21,
+              39
+            ],
+            [
+              21,
+              40
+            ]
+          ]
+        }
+      ],
+      "opaque": 321
+    },
+    {
+      "slug": "chimney-stone",
+      "name": "Small weathered chimney stack",
+      "assetId": "17dbec63-6fd",
+      "layerId": "52d527cb-b74",
+      "w": 20,
+      "h": 29,
+      "kind": "detail",
+      "hash": "730f4c5d1d693708b5126c2103152eb552c29a3f52885576a46b5ccb203e0681",
+      "strokes": [
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#4E453B",
+          "points": [
+            [
+              2,
+              7
+            ],
+            [
+              11,
+              2
+            ],
+            [
+              18,
+              5
+            ],
+            [
+              18,
+              22
+            ],
+            [
+              13,
+              27
+            ],
+            [
+              2,
+              24
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#8B8879",
+          "points": [
+            [
+              3,
+              8
+            ],
+            [
+              12,
+              10
+            ],
+            [
+              12,
+              26
+            ],
+            [
+              3,
+              23
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#7B6659",
+          "points": [
+            [
+              12,
+              10
+            ],
+            [
+              17,
+              6
+            ],
+            [
+              17,
+              21
+            ],
+            [
+              12,
+              26
+            ]
+          ]
+        },
+        {
+          "kind": "polygon",
+          "filled": true,
+          "color": "#A6A18D",
+          "points": [
+            [
+              2,
+              6
+            ],
+            [
+              10,
+              2
+            ],
+            [
+              18,
+              5
+            ],
+            [
+              12,
+              9
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#5D5143",
+          "points": [
+            [
+              7,
+              5
+            ],
+            [
+              12,
+              4
+            ],
+            [
+              15,
+              5
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#6F7166",
+          "points": [
+            [
+              3,
+              12
+            ],
+            [
+              11,
+              13
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A6A18D",
+          "points": [
+            [
+              4,
+              13
+            ],
+            [
+              8,
+              13
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#5D5143",
+          "points": [
+            [
+              7,
+              9
+            ],
+            [
+              7,
+              12
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#5D5143",
+          "points": [
+            [
+              13,
+              12
+            ],
+            [
+              17,
+              9
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#6F7166",
+          "points": [
+            [
+              3,
+              17
+            ],
+            [
+              11,
+              18
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A6A18D",
+          "points": [
+            [
+              4,
+              18
+            ],
+            [
+              8,
+              18
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#5D5143",
+          "points": [
+            [
+              9,
+              14
+            ],
+            [
+              9,
+              17
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#5D5143",
+          "points": [
+            [
+              13,
+              17
+            ],
+            [
+              17,
+              14
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#6F7166",
+          "points": [
+            [
+              3,
+              22
+            ],
+            [
+              11,
+              23
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#A6A18D",
+          "points": [
+            [
+              4,
+              23
+            ],
+            [
+              8,
+              23
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#5D5143",
+          "points": [
+            [
+              6,
+              19
+            ],
+            [
+              6,
+              22
+            ]
+          ]
+        },
+        {
+          "kind": "pencil",
+          "color": "#5D5143",
+          "points": [
+            [
+              13,
+              22
+            ],
+            [
+              17,
+              19
+            ]
+          ]
+        }
+      ],
+      "opaque": 381
+    }
+  ],
+  "variants": [
+    {
+      "name": "Ashcroft farmstead",
+      "count": 2,
+      "doorX": 57,
+      "windowXs": [
+        22,
+        91
+      ],
+      "assetId": "3d210794-f22",
+      "recipe": {
+        "name": "Ashcroft farmstead",
+        "width": 144,
+        "height": 128,
+        "category": "Mature village buildings",
+        "pivot": [
+          72,
+          118
+        ],
+        "collision": {
+          "x": 8,
+          "y": 78,
+          "width": 130,
+          "height": 36
+        },
+        "count": 2,
+        "tracks": [
+          {
+            "origin": [
+              0,
+              0
+            ],
+            "step": [
+              32,
+              0
+            ],
+            "start": {
+              "sourceAssetId": "d594afd4-80c",
+              "layerIds": [
+                "69154665-870"
+              ],
+              "outSocket": "right"
+            },
+            "repeat": {
+              "sourceAssetId": "2f11b59b-72f",
+              "layerIds": [
+                "0be2c7d1-7e9"
+              ],
+              "outSocket": "right",
+              "inSocket": "left"
+            },
+            "end": {
+              "sourceAssetId": "fa92d004-c62",
+              "layerIds": [
+                "e2957e01-c09"
+              ],
+              "inSocket": "left"
+            }
+          },
+          {
+            "origin": [
+              0,
+              0
+            ],
+            "step": [
+              32,
+              0
+            ],
+            "start": {
+              "sourceAssetId": "d3f7fae1-73a",
+              "layerIds": [
+                "257df3df-887"
+              ],
+              "outSocket": "right"
+            },
+            "repeat": {
+              "sourceAssetId": "320a5e27-398",
+              "layerIds": [
+                "4e40650c-d39"
+              ],
+              "outSocket": "right",
+              "inSocket": "left"
+            },
+            "end": {
+              "sourceAssetId": "7c9d6e92-6a6",
+              "layerIds": [
+                "06ced8be-513"
+              ],
+              "inSocket": "left"
+            }
+          },
+          {
+            "origin": [
+              0,
+              0
+            ],
+            "step": [
+              32,
+              0
+            ],
+            "start": {
+              "sourceAssetId": "8e0dc7d1-a0b",
+              "layerIds": [
+                "06b6cfce-59e"
+              ],
+              "outSocket": "right"
+            },
+            "repeat": {
+              "sourceAssetId": "750f1577-1fc",
+              "layerIds": [
+                "befd9661-321"
+              ],
+              "outSocket": "right",
+              "inSocket": "left"
+            },
+            "end": {
+              "sourceAssetId": "b73dfc31-aa3",
+              "layerIds": [
+                "ef5ae298-c69"
+              ],
+              "inSocket": "left"
+            }
+          }
+        ],
+        "overlays": [
+          {
+            "sourceAssetId": "af2d8b3b-f1d",
+            "layerIds": [
+              "997454f4-bcb"
+            ],
+            "x": 57,
+            "y": 84
+          },
+          {
+            "sourceAssetId": "67c04868-907",
+            "layerIds": [
+              "eb2463b5-235"
+            ],
+            "x": 22,
+            "y": 74
+          },
+          {
+            "sourceAssetId": "67c04868-907",
+            "layerIds": [
+              "eb2463b5-235"
+            ],
+            "x": 91,
+            "y": 74
+          },
+          {
+            "sourceAssetId": "5ed59423-028",
+            "layerIds": [
+              "8e10d08b-792"
+            ],
+            "x": 52,
+            "y": 77
+          },
+          {
+            "sourceAssetId": "17dbec63-6fd",
+            "layerIds": [
+              "52d527cb-b74"
+            ],
+            "x": 51,
+            "y": 5
+          }
+        ]
+      },
+      "metrics": {
+        "partCount": 17,
+        "layerCount": 17,
+        "visiblePixels": 13599,
+        "bounds": {
+          "x": 5,
+          "y": 7,
+          "w": 138,
+          "h": 113
+        },
+        "pixelSha256": "945445b6999221575fa2255530d4ebb27b2d52a64e9ef8fdeda03362f30cee4c",
+        "metadataReviewRequired": false
+      },
+      "hash": "e4c5d293d9b05a55fb4ffbe8701011cfce7f2f3fd50b0498de904fff0181768c",
+      "threshold": [
+        68,
+        115
+      ],
+      "footprints": [
+        {
+          "dx": -32,
+          "dy": -22,
+          "width": 64,
+          "height": 36
+        },
+        {
+          "dx": 32,
+          "dy": -22,
+          "width": 64,
+          "height": 36
+        },
+        {
+          "dx": 65,
+          "dy": -22,
+          "width": 2,
+          "height": 36
+        }
+      ]
+    },
+    {
+      "name": "Ashcroft long farmhouse",
+      "count": 3,
+      "doorX": 70,
+      "windowXs": [
+        22,
+        105,
+        130
+      ],
+      "assetId": "2ed6d05f-bf0",
+      "recipe": {
+        "name": "Ashcroft long farmhouse",
+        "width": 176,
+        "height": 128,
+        "category": "Mature village buildings",
+        "pivot": [
+          88,
+          118
+        ],
+        "collision": {
+          "x": 8,
+          "y": 78,
+          "width": 162,
+          "height": 36
+        },
+        "count": 3,
+        "tracks": [
+          {
+            "origin": [
+              0,
+              0
+            ],
+            "step": [
+              32,
+              0
+            ],
+            "start": {
+              "sourceAssetId": "d594afd4-80c",
+              "layerIds": [
+                "69154665-870"
+              ],
+              "outSocket": "right"
+            },
+            "repeat": {
+              "sourceAssetId": "2f11b59b-72f",
+              "layerIds": [
+                "0be2c7d1-7e9"
+              ],
+              "outSocket": "right",
+              "inSocket": "left"
+            },
+            "end": {
+              "sourceAssetId": "fa92d004-c62",
+              "layerIds": [
+                "e2957e01-c09"
+              ],
+              "inSocket": "left"
+            }
+          },
+          {
+            "origin": [
+              0,
+              0
+            ],
+            "step": [
+              32,
+              0
+            ],
+            "start": {
+              "sourceAssetId": "d3f7fae1-73a",
+              "layerIds": [
+                "257df3df-887"
+              ],
+              "outSocket": "right"
+            },
+            "repeat": {
+              "sourceAssetId": "320a5e27-398",
+              "layerIds": [
+                "4e40650c-d39"
+              ],
+              "outSocket": "right",
+              "inSocket": "left"
+            },
+            "end": {
+              "sourceAssetId": "7c9d6e92-6a6",
+              "layerIds": [
+                "06ced8be-513"
+              ],
+              "inSocket": "left"
+            }
+          },
+          {
+            "origin": [
+              0,
+              0
+            ],
+            "step": [
+              32,
+              0
+            ],
+            "start": {
+              "sourceAssetId": "8e0dc7d1-a0b",
+              "layerIds": [
+                "06b6cfce-59e"
+              ],
+              "outSocket": "right"
+            },
+            "repeat": {
+              "sourceAssetId": "750f1577-1fc",
+              "layerIds": [
+                "befd9661-321"
+              ],
+              "outSocket": "right",
+              "inSocket": "left"
+            },
+            "end": {
+              "sourceAssetId": "b73dfc31-aa3",
+              "layerIds": [
+                "ef5ae298-c69"
+              ],
+              "inSocket": "left"
+            }
+          }
+        ],
+        "overlays": [
+          {
+            "sourceAssetId": "af2d8b3b-f1d",
+            "layerIds": [
+              "997454f4-bcb"
+            ],
+            "x": 70,
+            "y": 84
+          },
+          {
+            "sourceAssetId": "67c04868-907",
+            "layerIds": [
+              "eb2463b5-235"
+            ],
+            "x": 22,
+            "y": 74
+          },
+          {
+            "sourceAssetId": "67c04868-907",
+            "layerIds": [
+              "eb2463b5-235"
+            ],
+            "x": 105,
+            "y": 74
+          },
+          {
+            "sourceAssetId": "67c04868-907",
+            "layerIds": [
+              "eb2463b5-235"
+            ],
+            "x": 130,
+            "y": 74
+          },
+          {
+            "sourceAssetId": "5ed59423-028",
+            "layerIds": [
+              "8e10d08b-792"
+            ],
+            "x": 65,
+            "y": 77
+          },
+          {
+            "sourceAssetId": "17dbec63-6fd",
+            "layerIds": [
+              "52d527cb-b74"
+            ],
+            "x": 51,
+            "y": 5
+          }
+        ]
+      },
+      "metrics": {
+        "partCount": 21,
+        "layerCount": 21,
+        "visiblePixels": 17023,
+        "bounds": {
+          "x": 5,
+          "y": 7,
+          "w": 170,
+          "h": 113
+        },
+        "pixelSha256": "5738b063429c6114fade8d54dfd739dc25da1a4b5888de07e5e7ee39c90c393f",
+        "metadataReviewRequired": false
+      },
+      "hash": "cef56a6584eda35da117300410cdaa8f43da6df05a84448959cd6fac24a3b011",
+      "threshold": [
+        81,
+        115
+      ],
+      "footprints": [
+        {
+          "dx": -48,
+          "dy": -22,
+          "width": 64,
+          "height": 36
+        },
+        {
+          "dx": 16,
+          "dy": -22,
+          "width": 64,
+          "height": 36
+        },
+        {
+          "dx": 65,
+          "dy": -22,
+          "width": 34,
+          "height": 36
+        }
+      ]
+    }
+  ],
+  "seams": [
+    {
+      "kind": "shadow",
+      "edgePixelComparisons": 384,
+      "mismatches": 0
+    },
+    {
+      "kind": "wall",
+      "edgePixelComparisons": 384,
+      "mismatches": 0
+    },
+    {
+      "kind": "roof",
+      "edgePixelComparisons": 384,
+      "mismatches": 0
+    }
+  ],
+  "actualSpan": true
+}
