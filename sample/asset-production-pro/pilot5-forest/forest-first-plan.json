@@ -1,0 +1,2201 @@
+{
+  "sourceFile": "sample/asset-production-pro/pilot4/variant-families.spriteforge",
+  "grid": [
+    "000000000000000000",
+    "000000000000000000",
+    "000000000000000000",
+    "000000000000000000",
+    "000000000000000000",
+    "000000001111100000",
+    "000011111111111110",
+    "111111111000111111",
+    "111110000000000011",
+    "000000000000000000",
+    "000000000000000000",
+    "000000000000000000",
+    "000000000000000000",
+    "000000000000000000"
+  ],
+  "initial": {
+    "mapId": "0d94df79-c77",
+    "spawn": [
+      1,
+      8
+    ],
+    "blocked": [],
+    "props": [
+      {
+        "assetId": "ac8d14c4-220",
+        "anchor": [
+          32,
+          70
+        ],
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -4,
+            "width": 10,
+            "height": 10
+          }
+        ],
+        "x": 66,
+        "y": 118
+      }
+    ]
+  },
+  "records": [
+    {
+      "name": "Upstream tree bank",
+      "args": {
+        "members": [
+          {
+            "assetId": "a430a412-0fe",
+            "anchor": [
+              32,
+              70
+            ],
+            "collisionFootprints": [
+              {
+                "dx": 0,
+                "dy": -4,
+                "width": 12,
+                "height": 10
+              }
+            ]
+          },
+          {
+            "assetId": "7fe46e01-97c",
+            "anchor": [
+              32,
+              70
+            ],
+            "collisionFootprints": [
+              {
+                "dx": 0,
+                "dy": -3,
+                "width": 12,
+                "height": 10
+              }
+            ]
+          },
+          {
+            "assetId": "0a67cd0e-455",
+            "anchor": [
+              32,
+              70
+            ],
+            "collisionFootprints": [
+              {
+                "dx": 0,
+                "dy": -3,
+                "width": 16,
+                "height": 10
+              }
+            ]
+          }
+        ],
+        "points": [
+          [
+            70,
+            126
+          ],
+          [
+            149,
+            107
+          ],
+          [
+            238,
+            98
+          ],
+          [
+            335,
+            109
+          ],
+          [
+            438,
+            127
+          ],
+          [
+            535,
+            140
+          ]
+        ],
+        "radius": 40,
+        "requestedCount": 9,
+        "minSpacing": 58,
+        "seed": 126,
+        "maxNeighborDistance": 130,
+        "allowedTerrain": [
+          "0"
+        ]
+      },
+      "metrics": {
+        "scene": {
+          "mapId": "0d94df79-c77",
+          "spawn": [
+            1,
+            8
+          ],
+          "props": [
+            {
+              "assetId": "ac8d14c4-220",
+              "x": 66,
+              "y": 118,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -4,
+                  "width": 10,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "a430a412-0fe",
+              "x": 283,
+              "y": 98,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -4,
+                  "width": 12,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "0a67cd0e-455",
+              "x": 215,
+              "y": 135,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -3,
+                  "width": 16,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "7fe46e01-97c",
+              "x": 503,
+              "y": 138,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -3,
+                  "width": 12,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "7fe46e01-97c",
+              "x": 332,
+              "y": 148,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -3,
+                  "width": 12,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "a430a412-0fe",
+              "x": 126,
+              "y": 149,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -4,
+                  "width": 12,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "7fe46e01-97c",
+              "x": 190,
+              "y": 79,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -3,
+                  "width": 12,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "0a67cd0e-455",
+              "x": 391,
+              "y": 127,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -3,
+                  "width": 16,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "a430a412-0fe",
+              "x": 341,
+              "y": 79,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -4,
+                  "width": 12,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "0a67cd0e-455",
+              "x": 122,
+              "y": 88,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -3,
+                  "width": 16,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            }
+          ],
+          "blocked": []
+        },
+        "width": 576,
+        "height": 448,
+        "tileSize": 32,
+        "requested": 9,
+        "placed": 9,
+        "unplaced": 0,
+        "capacityLimited": 0,
+        "attempts": 194,
+        "attemptLimit": 8192,
+        "eligibleCount": 9,
+        "rejected": {
+          "outsideStroke": 70,
+          "blockedCell": 0,
+          "spawnCell": 0,
+          "terrainCell": 0,
+          "spacing": 114,
+          "worldBounds": 0,
+          "colliderOverlap": 0,
+          "spawnClearance": 0
+        },
+        "memberRejected": {
+          "outsideStroke": 0,
+          "blockedCell": 0,
+          "spawnCell": 0,
+          "terrainCell": 0,
+          "spacing": 0,
+          "worldBounds": 3,
+          "colliderOverlap": 0,
+          "spawnClearance": 0
+        },
+        "added": [
+          {
+            "index": 1,
+            "assetId": "a430a412-0fe",
+            "x": 283,
+            "y": 98,
+            "anchor": [
+              32,
+              70
+            ],
+            "collisionFootprints": [
+              {
+                "dx": 0,
+                "dy": -4,
+                "width": 12,
+                "height": 10
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "assetId": "0a67cd0e-455",
+            "x": 215,
+            "y": 135,
+            "anchor": [
+              32,
+              70
+            ],
+            "collisionFootprints": [
+              {
+                "dx": 0,
+                "dy": -3,
+                "width": 16,
+                "height": 10
+              }
+            ]
+          },
+          {
+            "index": 3,
+            "assetId": "7fe46e01-97c",
+            "x": 503,
+            "y": 138,
+            "anchor": [
+              32,
+              70
+            ],
+            "collisionFootprints": [
+              {
+                "dx": 0,
+                "dy": -3,
+                "width": 12,
+                "height": 10
+              }
+            ]
+          },
+          {
+            "index": 4,
+            "assetId": "7fe46e01-97c",
+            "x": 332,
+            "y": 148,
+            "anchor": [
+              32,
+              70
+            ],
+            "collisionFootprints": [
+              {
+                "dx": 0,
+                "dy": -3,
+                "width": 12,
+                "height": 10
+              }
+            ]
+          },
+          {
+            "index": 5,
+            "assetId": "a430a412-0fe",
+            "x": 126,
+            "y": 149,
+            "anchor": [
+              32,
+              70
+            ],
+            "collisionFootprints": [
+              {
+                "dx": 0,
+                "dy": -4,
+                "width": 12,
+                "height": 10
+              }
+            ]
+          },
+          {
+            "index": 6,
+            "assetId": "7fe46e01-97c",
+            "x": 190,
+            "y": 79,
+            "anchor": [
+              32,
+              70
+            ],
+            "collisionFootprints": [
+              {
+                "dx": 0,
+                "dy": -3,
+                "width": 12,
+                "height": 10
+              }
+            ]
+          },
+          {
+            "index": 7,
+            "assetId": "0a67cd0e-455",
+            "x": 391,
+            "y": 127,
+            "anchor": [
+              32,
+              70
+            ],
+            "collisionFootprints": [
+              {
+                "dx": 0,
+                "dy": -3,
+                "width": 16,
+                "height": 10
+              }
+            ]
+          },
+          {
+            "index": 8,
+            "assetId": "a430a412-0fe",
+            "x": 341,
+            "y": 79,
+            "anchor": [
+              32,
+              70
+            ],
+            "collisionFootprints": [
+              {
+                "dx": 0,
+                "dy": -4,
+                "width": 12,
+                "height": 10
+              }
+            ]
+          },
+          {
+            "index": 9,
+            "assetId": "0a67cd0e-455",
+            "x": 122,
+            "y": 88,
+            "anchor": [
+              32,
+              70
+            ],
+            "collisionFootprints": [
+              {
+                "dx": 0,
+                "dy": -3,
+                "width": 16,
+                "height": 10
+              }
+            ]
+          }
+        ],
+        "usage": [
+          {
+            "assetId": "a430a412-0fe",
+            "count": 3
+          },
+          {
+            "assetId": "7fe46e01-97c",
+            "count": 3
+          },
+          {
+            "assetId": "0a67cd0e-455",
+            "count": 3
+          }
+        ],
+        "mimeType": "image/png",
+        "fileName": "scene-prop-brush.png"
+      }
+    },
+    {
+      "name": "Lower grove trees",
+      "args": {
+        "members": [
+          {
+            "assetId": "a430a412-0fe",
+            "anchor": [
+              32,
+              70
+            ],
+            "collisionFootprints": [
+              {
+                "dx": 0,
+                "dy": -4,
+                "width": 12,
+                "height": 10
+              }
+            ]
+          },
+          {
+            "assetId": "7fe46e01-97c",
+            "anchor": [
+              32,
+              70
+            ],
+            "collisionFootprints": [
+              {
+                "dx": 0,
+                "dy": -3,
+                "width": 12,
+                "height": 10
+              }
+            ]
+          },
+          {
+            "assetId": "0a67cd0e-455",
+            "anchor": [
+              32,
+              70
+            ],
+            "collisionFootprints": [
+              {
+                "dx": 0,
+                "dy": -3,
+                "width": 16,
+                "height": 10
+              }
+            ]
+          }
+        ],
+        "points": [
+          [
+            65,
+            383
+          ],
+          [
+            155,
+            365
+          ],
+          [
+            249,
+            350
+          ],
+          [
+            349,
+            349
+          ],
+          [
+            447,
+            365
+          ],
+          [
+            535,
+            387
+          ]
+        ],
+        "radius": 40,
+        "requestedCount": 7,
+        "minSpacing": 62,
+        "seed": 623,
+        "maxNeighborDistance": 130,
+        "allowedTerrain": [
+          "0"
+        ]
+      },
+      "metrics": {
+        "scene": {
+          "mapId": "0d94df79-c77",
+          "spawn": [
+            1,
+            8
+          ],
+          "props": [
+            {
+              "assetId": "ac8d14c4-220",
+              "x": 66,
+              "y": 118,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -4,
+                  "width": 10,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "a430a412-0fe",
+              "x": 283,
+              "y": 98,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -4,
+                  "width": 12,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "0a67cd0e-455",
+              "x": 215,
+              "y": 135,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -3,
+                  "width": 16,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "7fe46e01-97c",
+              "x": 503,
+              "y": 138,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -3,
+                  "width": 12,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "7fe46e01-97c",
+              "x": 332,
+              "y": 148,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -3,
+                  "width": 12,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "a430a412-0fe",
+              "x": 126,
+              "y": 149,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -4,
+                  "width": 12,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "7fe46e01-97c",
+              "x": 190,
+              "y": 79,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -3,
+                  "width": 12,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "0a67cd0e-455",
+              "x": 391,
+              "y": 127,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -3,
+                  "width": 16,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "a430a412-0fe",
+              "x": 341,
+              "y": 79,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -4,
+                  "width": 12,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "0a67cd0e-455",
+              "x": 122,
+              "y": 88,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -3,
+                  "width": 16,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "a430a412-0fe",
+              "x": 226,
+              "y": 334,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -4,
+                  "width": 12,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "7fe46e01-97c",
+              "x": 433,
+              "y": 354,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -3,
+                  "width": 12,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "0a67cd0e-455",
+              "x": 39,
+              "y": 370,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -3,
+                  "width": 16,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "a430a412-0fe",
+              "x": 375,
+              "y": 325,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -4,
+                  "width": 12,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "0a67cd0e-455",
+              "x": 548,
+              "y": 385,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -3,
+                  "width": 16,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "0a67cd0e-455",
+              "x": 310,
+              "y": 325,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -3,
+                  "width": 16,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "7fe46e01-97c",
+              "x": 145,
+              "y": 334,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -3,
+                  "width": 12,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            }
+          ],
+          "blocked": []
+        },
+        "width": 576,
+        "height": 448,
+        "tileSize": 32,
+        "requested": 7,
+        "placed": 7,
+        "unplaced": 0,
+        "capacityLimited": 0,
+        "attempts": 48,
+        "attemptLimit": 8192,
+        "eligibleCount": 7,
+        "rejected": {
+          "outsideStroke": 19,
+          "blockedCell": 0,
+          "spawnCell": 0,
+          "terrainCell": 0,
+          "spacing": 22,
+          "worldBounds": 0,
+          "colliderOverlap": 0,
+          "spawnClearance": 0
+        },
+        "memberRejected": {
+          "outsideStroke": 0,
+          "blockedCell": 0,
+          "spawnCell": 0,
+          "terrainCell": 0,
+          "spacing": 0,
+          "worldBounds": 1,
+          "colliderOverlap": 0,
+          "spawnClearance": 0
+        },
+        "added": [
+          {
+            "index": 10,
+            "assetId": "a430a412-0fe",
+            "x": 226,
+            "y": 334,
+            "anchor": [
+              32,
+              70
+            ],
+            "collisionFootprints": [
+              {
+                "dx": 0,
+                "dy": -4,
+                "width": 12,
+                "height": 10
+              }
+            ]
+          },
+          {
+            "index": 11,
+            "assetId": "7fe46e01-97c",
+            "x": 433,
+            "y": 354,
+            "anchor": [
+              32,
+              70
+            ],
+            "collisionFootprints": [
+              {
+                "dx": 0,
+                "dy": -3,
+                "width": 12,
+                "height": 10
+              }
+            ]
+          },
+          {
+            "index": 12,
+            "assetId": "0a67cd0e-455",
+            "x": 39,
+            "y": 370,
+            "anchor": [
+              32,
+              70
+            ],
+            "collisionFootprints": [
+              {
+                "dx": 0,
+                "dy": -3,
+                "width": 16,
+                "height": 10
+              }
+            ]
+          },
+          {
+            "index": 13,
+            "assetId": "a430a412-0fe",
+            "x": 375,
+            "y": 325,
+            "anchor": [
+              32,
+              70
+            ],
+            "collisionFootprints": [
+              {
+                "dx": 0,
+                "dy": -4,
+                "width": 12,
+                "height": 10
+              }
+            ]
+          },
+          {
+            "index": 14,
+            "assetId": "0a67cd0e-455",
+            "x": 548,
+            "y": 385,
+            "anchor": [
+              32,
+              70
+            ],
+            "collisionFootprints": [
+              {
+                "dx": 0,
+                "dy": -3,
+                "width": 16,
+                "height": 10
+              }
+            ]
+          },
+          {
+            "index": 15,
+            "assetId": "0a67cd0e-455",
+            "x": 310,
+            "y": 325,
+            "anchor": [
+              32,
+              70
+            ],
+            "collisionFootprints": [
+              {
+                "dx": 0,
+                "dy": -3,
+                "width": 16,
+                "height": 10
+              }
+            ]
+          },
+          {
+            "index": 16,
+            "assetId": "7fe46e01-97c",
+            "x": 145,
+            "y": 334,
+            "anchor": [
+              32,
+              70
+            ],
+            "collisionFootprints": [
+              {
+                "dx": 0,
+                "dy": -3,
+                "width": 12,
+                "height": 10
+              }
+            ]
+          }
+        ],
+        "usage": [
+          {
+            "assetId": "a430a412-0fe",
+            "count": 2
+          },
+          {
+            "assetId": "7fe46e01-97c",
+            "count": 2
+          },
+          {
+            "assetId": "0a67cd0e-455",
+            "count": 3
+          }
+        ],
+        "mimeType": "image/png",
+        "fileName": "scene-prop-brush.png"
+      }
+    },
+    {
+      "name": "Low verge shrubs",
+      "args": {
+        "members": [
+          {
+            "assetId": "c0173268-e93",
+            "anchor": [
+              20,
+              33
+            ],
+            "collisionFootprints": [
+              {
+                "dx": 0,
+                "dy": -2,
+                "width": 16,
+                "height": 6
+              }
+            ]
+          }
+        ],
+        "points": [
+          [
+            55,
+            323
+          ],
+          [
+            136,
+            307
+          ],
+          [
+            225,
+            284
+          ],
+          [
+            324,
+            284
+          ],
+          [
+            425,
+            312
+          ],
+          [
+            525,
+            327
+          ]
+        ],
+        "radius": 24,
+        "requestedCount": 8,
+        "minSpacing": 31,
+        "seed": 902,
+        "maxNeighborDistance": 75,
+        "allowedTerrain": [
+          "0"
+        ]
+      },
+      "metrics": {
+        "scene": {
+          "mapId": "0d94df79-c77",
+          "spawn": [
+            1,
+            8
+          ],
+          "props": [
+            {
+              "assetId": "ac8d14c4-220",
+              "x": 66,
+              "y": 118,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -4,
+                  "width": 10,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "a430a412-0fe",
+              "x": 283,
+              "y": 98,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -4,
+                  "width": 12,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "0a67cd0e-455",
+              "x": 215,
+              "y": 135,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -3,
+                  "width": 16,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "7fe46e01-97c",
+              "x": 503,
+              "y": 138,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -3,
+                  "width": 12,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "7fe46e01-97c",
+              "x": 332,
+              "y": 148,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -3,
+                  "width": 12,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "a430a412-0fe",
+              "x": 126,
+              "y": 149,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -4,
+                  "width": 12,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "7fe46e01-97c",
+              "x": 190,
+              "y": 79,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -3,
+                  "width": 12,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "0a67cd0e-455",
+              "x": 391,
+              "y": 127,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -3,
+                  "width": 16,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "a430a412-0fe",
+              "x": 341,
+              "y": 79,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -4,
+                  "width": 12,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "0a67cd0e-455",
+              "x": 122,
+              "y": 88,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -3,
+                  "width": 16,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "a430a412-0fe",
+              "x": 226,
+              "y": 334,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -4,
+                  "width": 12,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "7fe46e01-97c",
+              "x": 433,
+              "y": 354,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -3,
+                  "width": 12,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "0a67cd0e-455",
+              "x": 39,
+              "y": 370,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -3,
+                  "width": 16,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "a430a412-0fe",
+              "x": 375,
+              "y": 325,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -4,
+                  "width": 12,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "0a67cd0e-455",
+              "x": 548,
+              "y": 385,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -3,
+                  "width": 16,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "0a67cd0e-455",
+              "x": 310,
+              "y": 325,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -3,
+                  "width": 16,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "7fe46e01-97c",
+              "x": 145,
+              "y": 334,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -3,
+                  "width": 12,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                32,
+                70
+              ]
+            },
+            {
+              "assetId": "c0173268-e93",
+              "x": 428,
+              "y": 310,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -2,
+                  "width": 16,
+                  "height": 6
+                }
+              ],
+              "anchor": [
+                20,
+                33
+              ]
+            },
+            {
+              "assetId": "c0173268-e93",
+              "x": 62,
+              "y": 320,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -2,
+                  "width": 16,
+                  "height": 6
+                }
+              ],
+              "anchor": [
+                20,
+                33
+              ]
+            },
+            {
+              "assetId": "c0173268-e93",
+              "x": 467,
+              "y": 331,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -2,
+                  "width": 16,
+                  "height": 6
+                }
+              ],
+              "anchor": [
+                20,
+                33
+              ]
+            },
+            {
+              "assetId": "c0173268-e93",
+              "x": 188,
+              "y": 300,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -2,
+                  "width": 16,
+                  "height": 6
+                }
+              ],
+              "anchor": [
+                20,
+                33
+              ]
+            },
+            {
+              "assetId": "c0173268-e93",
+              "x": 245,
+              "y": 297,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -2,
+                  "width": 16,
+                  "height": 6
+                }
+              ],
+              "anchor": [
+                20,
+                33
+              ]
+            },
+            {
+              "assetId": "c0173268-e93",
+              "x": 102,
+              "y": 326,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -2,
+                  "width": 16,
+                  "height": 6
+                }
+              ],
+              "anchor": [
+                20,
+                33
+              ]
+            },
+            {
+              "assetId": "c0173268-e93",
+              "x": 278,
+              "y": 286,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -2,
+                  "width": 16,
+                  "height": 6
+                }
+              ],
+              "anchor": [
+                20,
+                33
+              ]
+            },
+            {
+              "assetId": "c0173268-e93",
+              "x": 531,
+              "y": 326,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -2,
+                  "width": 16,
+                  "height": 6
+                }
+              ],
+              "anchor": [
+                20,
+                33
+              ]
+            }
+          ],
+          "blocked": []
+        },
+        "width": 576,
+        "height": 448,
+        "tileSize": 32,
+        "requested": 8,
+        "placed": 8,
+        "unplaced": 0,
+        "capacityLimited": 0,
+        "attempts": 32,
+        "attemptLimit": 8192,
+        "eligibleCount": 8,
+        "rejected": {
+          "outsideStroke": 18,
+          "blockedCell": 0,
+          "spawnCell": 0,
+          "terrainCell": 0,
+          "spacing": 5,
+          "worldBounds": 0,
+          "colliderOverlap": 0,
+          "spawnClearance": 0
+        },
+        "memberRejected": {
+          "outsideStroke": 0,
+          "blockedCell": 0,
+          "spawnCell": 0,
+          "terrainCell": 1,
+          "spacing": 0,
+          "worldBounds": 0,
+          "colliderOverlap": 0,
+          "spawnClearance": 0
+        },
+        "added": [
+          {
+            "index": 17,
+            "assetId": "c0173268-e93",
+            "x": 428,
+            "y": 310,
+            "anchor": [
+              20,
+              33
+            ],
+            "collisionFootprints": [
+              {
+                "dx": 0,
+                "dy": -2,
+                "width": 16,
+                "height": 6
+              }
+            ]
+          },
+          {
+            "index": 18,
+            "assetId": "c0173268-e93",
+            "x": 62,
+            "y": 320,
+            "anchor": [
+              20,
+              33
+            ],
+            "collisionFootprints": [
+              {
+                "dx": 0,
+                "dy": -2,
+                "width": 16,
+                "height": 6
+              }
+            ]
+          },
+          {
+            "index": 19,
+            "assetId": "c0173268-e93",
+            "x": 467,
+            "y": 331,
+            "anchor": [
+              20,
+              33
+            ],
+            "collisionFootprints": [
+              {
+                "dx": 0,
+                "dy": -2,
+                "width": 16,
+                "height": 6
+              }
+            ]
+          },
+          {
+            "index": 20,
+            "assetId": "c0173268-e93",
+            "x": 188,
+            "y": 300,
+            "anchor": [
+              20,
+              33
+            ],
+            "collisionFootprints": [
+              {
+                "dx": 0,
+                "dy": -2,
+                "width": 16,
+                "height": 6
+              }
+            ]
+          },
+          {
+            "index": 21,
+            "assetId": "c0173268-e93",
+            "x": 245,
+            "y": 297,
+            "anchor": [
+              20,
+              33
+            ],
+            "collisionFootprints": [
+              {
+                "dx": 0,
+                "dy": -2,
+                "width": 16,
+                "height": 6
+              }
+            ]
+          },
+          {
+            "index": 22,
+            "assetId": "c0173268-e93",
+            "x": 102,
+            "y": 326,
+            "anchor": [
+              20,
+              33
+            ],
+            "collisionFootprints": [
+              {
+                "dx": 0,
+                "dy": -2,
+                "width": 16,
+                "height": 6
+              }
+            ]
+          },
+          {
+            "index": 23,
+            "assetId": "c0173268-e93",
+            "x": 278,
+            "y": 286,
+            "anchor": [
+              20,
+              33
+            ],
+            "collisionFootprints": [
+              {
+                "dx": 0,
+                "dy": -2,
+                "width": 16,
+                "height": 6
+              }
+            ]
+          },
+          {
+            "index": 24,
+            "assetId": "c0173268-e93",
+            "x": 531,
+            "y": 326,
+            "anchor": [
+              20,
+              33
+            ],
+            "collisionFootprints": [
+              {
+                "dx": 0,
+                "dy": -2,
+                "width": 16,
+                "height": 6
+              }
+            ]
+          }
+        ],
+        "usage": [
+          {
+            "assetId": "c0173268-e93",
+            "count": 8
+          }
+        ],
+        "mimeType": "image/png",
+        "fileName": "scene-prop-brush.png"
+      }
+    }
+  ],
+  "final": {
+    "mapId": "0d94df79-c77",
+    "spawn": [
+      1,
+      8
+    ],
+    "props": [
+      {
+        "assetId": "ac8d14c4-220",
+        "x": 66,
+        "y": 118,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -4,
+            "width": 10,
+            "height": 10
+          }
+        ],
+        "anchor": [
+          32,
+          70
+        ]
+      },
+      {
+        "assetId": "a430a412-0fe",
+        "x": 283,
+        "y": 98,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -4,
+            "width": 12,
+            "height": 10
+          }
+        ],
+        "anchor": [
+          32,
+          70
+        ]
+      },
+      {
+        "assetId": "0a67cd0e-455",
+        "x": 215,
+        "y": 135,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -3,
+            "width": 16,
+            "height": 10
+          }
+        ],
+        "anchor": [
+          32,
+          70
+        ]
+      },
+      {
+        "assetId": "7fe46e01-97c",
+        "x": 503,
+        "y": 138,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -3,
+            "width": 12,
+            "height": 10
+          }
+        ],
+        "anchor": [
+          32,
+          70
+        ]
+      },
+      {
+        "assetId": "7fe46e01-97c",
+        "x": 332,
+        "y": 148,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -3,
+            "width": 12,
+            "height": 10
+          }
+        ],
+        "anchor": [
+          32,
+          70
+        ]
+      },
+      {
+        "assetId": "a430a412-0fe",
+        "x": 126,
+        "y": 149,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -4,
+            "width": 12,
+            "height": 10
+          }
+        ],
+        "anchor": [
+          32,
+          70
+        ]
+      },
+      {
+        "assetId": "7fe46e01-97c",
+        "x": 190,
+        "y": 79,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -3,
+            "width": 12,
+            "height": 10
+          }
+        ],
+        "anchor": [
+          32,
+          70
+        ]
+      },
+      {
+        "assetId": "0a67cd0e-455",
+        "x": 391,
+        "y": 127,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -3,
+            "width": 16,
+            "height": 10
+          }
+        ],
+        "anchor": [
+          32,
+          70
+        ]
+      },
+      {
+        "assetId": "a430a412-0fe",
+        "x": 341,
+        "y": 79,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -4,
+            "width": 12,
+            "height": 10
+          }
+        ],
+        "anchor": [
+          32,
+          70
+        ]
+      },
+      {
+        "assetId": "0a67cd0e-455",
+        "x": 122,
+        "y": 88,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -3,
+            "width": 16,
+            "height": 10
+          }
+        ],
+        "anchor": [
+          32,
+          70
+        ]
+      },
+      {
+        "assetId": "a430a412-0fe",
+        "x": 226,
+        "y": 334,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -4,
+            "width": 12,
+            "height": 10
+          }
+        ],
+        "anchor": [
+          32,
+          70
+        ]
+      },
+      {
+        "assetId": "7fe46e01-97c",
+        "x": 433,
+        "y": 354,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -3,
+            "width": 12,
+            "height": 10
+          }
+        ],
+        "anchor": [
+          32,
+          70
+        ]
+      },
+      {
+        "assetId": "0a67cd0e-455",
+        "x": 39,
+        "y": 370,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -3,
+            "width": 16,
+            "height": 10
+          }
+        ],
+        "anchor": [
+          32,
+          70
+        ]
+      },
+      {
+        "assetId": "a430a412-0fe",
+        "x": 375,
+        "y": 325,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -4,
+            "width": 12,
+            "height": 10
+          }
+        ],
+        "anchor": [
+          32,
+          70
+        ]
+      },
+      {
+        "assetId": "0a67cd0e-455",
+        "x": 548,
+        "y": 385,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -3,
+            "width": 16,
+            "height": 10
+          }
+        ],
+        "anchor": [
+          32,
+          70
+        ]
+      },
+      {
+        "assetId": "0a67cd0e-455",
+        "x": 310,
+        "y": 325,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -3,
+            "width": 16,
+            "height": 10
+          }
+        ],
+        "anchor": [
+          32,
+          70
+        ]
+      },
+      {
+        "assetId": "7fe46e01-97c",
+        "x": 145,
+        "y": 334,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -3,
+            "width": 12,
+            "height": 10
+          }
+        ],
+        "anchor": [
+          32,
+          70
+        ]
+      },
+      {
+        "assetId": "c0173268-e93",
+        "x": 428,
+        "y": 310,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -2,
+            "width": 16,
+            "height": 6
+          }
+        ],
+        "anchor": [
+          20,
+          33
+        ]
+      },
+      {
+        "assetId": "c0173268-e93",
+        "x": 62,
+        "y": 320,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -2,
+            "width": 16,
+            "height": 6
+          }
+        ],
+        "anchor": [
+          20,
+          33
+        ]
+      },
+      {
+        "assetId": "c0173268-e93",
+        "x": 467,
+        "y": 331,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -2,
+            "width": 16,
+            "height": 6
+          }
+        ],
+        "anchor": [
+          20,
+          33
+        ]
+      },
+      {
+        "assetId": "c0173268-e93",
+        "x": 188,
+        "y": 300,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -2,
+            "width": 16,
+            "height": 6
+          }
+        ],
+        "anchor": [
+          20,
+          33
+        ]
+      },
+      {
+        "assetId": "c0173268-e93",
+        "x": 245,
+        "y": 297,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -2,
+            "width": 16,
+            "height": 6
+          }
+        ],
+        "anchor": [
+          20,
+          33
+        ]
+      },
+      {
+        "assetId": "c0173268-e93",
+        "x": 102,
+        "y": 326,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -2,
+            "width": 16,
+            "height": 6
+          }
+        ],
+        "anchor": [
+          20,
+          33
+        ]
+      },
+      {
+        "assetId": "c0173268-e93",
+        "x": 278,
+        "y": 286,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -2,
+            "width": 16,
+            "height": 6
+          }
+        ],
+        "anchor": [
+          20,
+          33
+        ]
+      },
+      {
+        "assetId": "c0173268-e93",
+        "x": 531,
+        "y": 326,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -2,
+            "width": 16,
+            "height": 6
+          }
+        ],
+        "anchor": [
+          20,
+          33
+        ]
+      }
+    ],
+    "blocked": []
+  },
+  "originalAssetId": "47b5743a-84d",
+  "savedAssetId": "84ad47b4-9d9"
+}
