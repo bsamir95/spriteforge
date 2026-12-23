@@ -176,7 +176,9 @@ test('SDK, CLI, REST and compact/lean MCP eligibility and both material preview 
    const out=spawnSync(process.execPath,['cli.js',tool,JSON.stringify(args)],{env,encoding:'utf8',maxBuffer:16_000_000})
    assert.equal(out.status,0,out.stderr||out.stdout)
    assert.deepEqual(JSON.parse(out.stdout).result,expected)
-   const response=await fetch(server.url+'/api/call',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({tool,args})})
+   // The independent request follows a blocking CLI subprocess; don't reuse
+   // an HTTP socket whose keep-alive close event may still be queued.
+   const response=await fetch(server.url+'/api/call',{method:'POST',headers:{'content-type':'application/json',connection:'close'},body:JSON.stringify({tool,args})})
    assert.equal(response.status,200)
    assert.deepEqual((await response.json()).result,expected)
    const {expectedVersion,...rest}=args

@@ -47,6 +47,7 @@ import { openProtectedRegions } from './protected-regions-panel.js'
 import { openMaterialRamp } from './material-ramp-panel.js'
 import { openReferenceStudio } from './reference-studio-panel.js'
 import {openReferenceSegmentation,supportsReferenceSegmentation} from './reference-segmentation-panel.js'
+import {openReferenceStyleAdapt,supportsReferenceStyleAdapt} from './reference-style-adapt-panel.js'
 import { openPixelRefinement } from './pixel-refinement-panel.js'
 import { openApproxGrid } from './approx-grid-panel.js'
 import { openAdaptivePalette } from './adaptive-palette-panel.js'
@@ -2851,6 +2852,11 @@ export async function panelAction(key, v, el) {
       return openReferenceVision({asset:a,layer:l,api,change,t,
         sameTarget:()=>s.projectId===projectId&&s.id===a.id&&s.layer===l.id,
         manual:()=>run(action('referenceMultiCapture'))})
+    }
+    case 'referenceStyleAdapt': {
+      if(!supportsReferenceStyleAdapt(a))return
+      const projectId=s.projectId,assetId=a.id
+      return openReferenceStyleAdapt({asset:a,style:p.style,api,change,t,getVersion:()=>s.version,sameTarget:()=>s.projectId===projectId&&s.id===assetId,openRamps:()=>run(action('projectMaterials'))})
     }
     case 'referenceStyleParts': {
       if(!supportsReferenceComponent(a,l))return

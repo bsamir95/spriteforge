@@ -1,0 +1,366 @@
+[
+  {
+    "id": "tree",
+    "mimeType": "image/png",
+    "parts": [
+      {
+        "layerId": "f77024fc-fd3",
+        "layerName": "Foliage reviewed swatches",
+        "projectMaterial": "leaves",
+        "projectRamp": [
+          "#28483d",
+          "#3e6548",
+          "#58804d",
+          "#79a15a"
+        ],
+        "sourceColors": 3,
+        "mappedColors": 3,
+        "usedRampColors": [
+          "#28483d",
+          "#58804d",
+          "#79a15a"
+        ],
+        "pinnedColors": [],
+        "outlineColors": [],
+        "requestedMode": "auto",
+        "mappingMode": "relative-lightness",
+        "sourceLightnessSpan": 0.3117,
+        "mappingSummary": [
+          {
+            "from": "#4a952d",
+            "to": "#79a15a",
+            "pixels": 216
+          },
+          {
+            "from": "#2b6e4e",
+            "to": "#58804d",
+            "pixels": 168
+          },
+          {
+            "from": "#153128",
+            "to": "#28483d",
+            "pixels": 15
+          }
+        ],
+        "mappingOmitted": 0,
+        "metrics": {
+          "visibleRawPixels": 399,
+          "editablePixels": 399,
+          "changedPixels": 399,
+          "pinnedPixels": 0,
+          "protectedPixels": 0,
+          "partialAlphaPixels": 0,
+          "nonIsolatedPixels": 0,
+          "unmappedPixels": 0,
+          "retainedOutsidePalettePixels": 0,
+          "lightnessP95Delta": 0.0708,
+          "lightnessMeanDelta": 0.0669
+        }
+      },
+      {
+        "layerId": "689c94dd-3cb",
+        "layerName": "Bark reviewed swatches",
+        "projectMaterial": "bark",
+        "projectRamp": [
+          "#342a32",
+          "#503c42",
+          "#694936",
+          "#896047"
+        ],
+        "sourceColors": 4,
+        "mappedColors": 4,
+        "usedRampColors": [
+          "#342a32",
+          "#503c42",
+          "#694936"
+        ],
+        "pinnedColors": [],
+        "outlineColors": [],
+        "requestedMode": "absolute-lightness",
+        "mappingMode": "absolute-lightness",
+        "sourceLightnessSpan": 0.2401,
+        "mappingSummary": [
+          {
+            "from": "#7f1938",
+            "to": "#503c42",
+            "pixels": 64
+          },
+          {
+            "from": "#600a57",
+            "to": "#503c42",
+            "pixels": 37
+          },
+          {
+            "from": "#9e2919",
+            "to": "#694936",
+            "pixels": 26
+          },
+          {
+            "from": "#31062d",
+            "to": "#342a32",
+            "pixels": 4
+          }
+        ],
+        "mappingOmitted": 0,
+        "metrics": {
+          "visibleRawPixels": 131,
+          "editablePixels": 131,
+          "changedPixels": 131,
+          "pinnedPixels": 0,
+          "protectedPixels": 0,
+          "partialAlphaPixels": 0,
+          "nonIsolatedPixels": 0,
+          "unmappedPixels": 0,
+          "retainedOutsidePalettePixels": 0,
+          "lightnessP95Delta": 0.0373,
+          "lightnessMeanDelta": 0.0272
+        }
+      }
+    ],
+    "changedPixels": 530,
+    "canApply": true,
+    "paletteLocked": true,
+    "paletteConforming": false,
+    "outsideProjectPalettePixels": 103,
+    "styleVersion": 2,
+    "collapsedEdges": {
+      "count": 36,
+      "samples": [
+        {
+          "a": [
+            13,
+            20
+          ],
+          "b": [
+            14,
+            20
+          ]
+        },
+        {
+          "a": [
+            14,
+            20
+          ],
+          "b": [
+            14,
+            21
+          ]
+        },
+        {
+          "a": [
+            15,
+            20
+          ],
+          "b": [
+            16,
+            20
+          ]
+        },
+        {
+          "a": [
+            12,
+            21
+          ],
+          "b": [
+            12,
+            22
+          ]
+        },
+        {
+          "a": [
+            13,
+            21
+          ],
+          "b": [
+            13,
+            22
+          ]
+        },
+        {
+          "a": [
+            14,
+            21
+          ],
+          "b": [
+            15,
+            21
+          ]
+        },
+        {
+          "a": [
+            14,
+            21
+          ],
+          "b": [
+            14,
+            22
+          ]
+        },
+        {
+          "a": [
+            15,
+            21
+          ],
+          "b": [
+            16,
+            21
+          ]
+        },
+        {
+          "a": [
+            8,
+            22
+          ],
+          "b": [
+            8,
+            23
+          ]
+        },
+        {
+          "a": [
+            12,
+            22
+          ],
+          "b": [
+            12,
+            23
+          ]
+        },
+        {
+          "a": [
+            13,
+            22
+          ],
+          "b": [
+            13,
+            23
+          ]
+        },
+        {
+          "a": [
+            15,
+            22
+          ],
+          "b": [
+            16,
+            22
+          ]
+        }
+      ],
+      "omitted": 24
+    },
+    "reversedEdges": {
+      "count": 0,
+      "samples": [],
+      "omitted": 0,
+      "distinctEdges": 409
+    },
+    "collapseFraction": 0.088,
+    "warnings": [
+      "retained-colors-outside-locked-palette"
+    ],
+    "fingerprint": "c2aa249b7edd5198495925d170a65f69870ccd710064836edc871d63a6798d47",
+    "reviewedVersion": 3,
+    "outputSha256": "e6a8b6fc44cf38acf611e1ba94b01fa1e0d708287a2dc4e836bc4c0c53e12e56",
+    "inkChanged": 103,
+    "visible": 633,
+    "paletteOutside": 0,
+    "alphaExact": true,
+    "sourceExact": true,
+    "archiveExact": true,
+    "undoTwoSteps": true
+  },
+  {
+    "id": "rock",
+    "mimeType": "image/png",
+    "parts": [
+      {
+        "layerId": "6c4ce969-f29",
+        "layerName": "rock source",
+        "projectMaterial": "stone",
+        "projectRamp": [
+          "#51505b",
+          "#6b6870",
+          "#8a8580",
+          "#ada49a"
+        ],
+        "sourceColors": 4,
+        "mappedColors": 3,
+        "usedRampColors": [
+          "#51505b",
+          "#8a8580",
+          "#ada49a"
+        ],
+        "pinnedColors": [],
+        "outlineColors": [
+          "#020202"
+        ],
+        "requestedMode": "auto",
+        "mappingMode": "relative-lightness",
+        "sourceLightnessSpan": 0.3422,
+        "mappingSummary": [
+          {
+            "from": "#7d3e24",
+            "to": "#51505b",
+            "pixels": 82
+          },
+          {
+            "from": "#bd7959",
+            "to": "#8a8580",
+            "pixels": 81
+          },
+          {
+            "from": "#d2b37d",
+            "to": "#ada49a",
+            "pixels": 21
+          }
+        ],
+        "mappingOmitted": 0,
+        "metrics": {
+          "visibleRawPixels": 220,
+          "editablePixels": 184,
+          "changedPixels": 184,
+          "pinnedPixels": 36,
+          "protectedPixels": 0,
+          "partialAlphaPixels": 0,
+          "nonIsolatedPixels": 0,
+          "unmappedPixels": 36,
+          "retainedOutsidePalettePixels": 36,
+          "lightnessP95Delta": 0.0579,
+          "lightnessMeanDelta": 0.0171
+        }
+      }
+    ],
+    "changedPixels": 184,
+    "canApply": true,
+    "paletteLocked": true,
+    "paletteConforming": false,
+    "outsideProjectPalettePixels": 36,
+    "styleVersion": 2,
+    "collapsedEdges": {
+      "count": 0,
+      "samples": [],
+      "omitted": 0
+    },
+    "reversedEdges": {
+      "count": 0,
+      "samples": [],
+      "omitted": 0,
+      "distinctEdges": 111
+    },
+    "collapseFraction": 0,
+    "warnings": [
+      "retained-colors-outside-locked-palette"
+    ],
+    "fingerprint": "a7ec4142fb22121b1300fe52bd85d408f19dadb82b0f3590534d1d7150801062",
+    "reviewedVersion": 8,
+    "outputSha256": "8777cf342e4b732d7aec612ab69676360e95c24df209cab61fa1db8a03a1f19d",
+    "inkChanged": 36,
+    "visible": 220,
+    "paletteOutside": 0,
+    "alphaExact": true,
+    "sourceExact": true,
+    "archiveExact": true,
+    "undoTwoSteps": true
+  }
+]
