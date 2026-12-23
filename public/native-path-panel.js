@@ -6,7 +6,7 @@ export function supportsNativePath(a,l){
  return Boolean(a&&l&&a.width<=256&&a.height<=256&&a.frames?.length===1&&!a.approved&&!a.skeleton&&!a.rigs?.length&&!a.directionSet&&!a.styleFamily&&!a.tileset&&!a.grid&&!a.sceneStage&&!l.vector&&!l.hasMask&&!l.attachment&&!l.locked&&l.visible&&l.opacity===1&&l.blend==='normal'&&!Object.keys(a.frames[0].overrides?.[l.id]??{}).length&&!l.x&&!l.y)
 }
 export function supportsEditableNativeContour(a){
- return Boolean(a&&a.width<=256&&a.height<=256&&a.frames?.length===1&&!a.approved&&!a.skeleton&&!a.rigs?.length&&!a.directionSet&&!a.styleFamily&&!a.tileset&&!a.grid&&!a.sceneStage)
+ return Boolean(a&&a.width<=256&&a.height<=256&&a.frames?.length===1&&!a.approved&&!a.skeleton&&!a.rigs?.length&&!a.directionSet&&!a.styleFamily&&!a.tileset&&!a.grid&&!a.sceneStage&&!a.atlasId&&!a.layers.some(l=>l.vector||l.attachment))
 }
 export function openNativePath({asset,layer,api,change,getVersion,sameProject,foreground,t=translate}){
  const el=(tag,label)=>{const n=document.createElement(tag);if(label!==undefined)n.textContent=t(label);return n}

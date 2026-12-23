@@ -1,5 +1,14 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Edit saved native contour": ["Saxlanmış piksel-dəqiq konturu redaktə et", "Редактировать сохранённый нативный контур"],
+  "Native contour pixels or canvas size changed; create a separate contour layer to preserve manual edits": ["Konturun pikselləri və ya kətan ölçüsü dəyişib; əl ilə edilən düzəlişləri qorumaq üçün ayrıca kontur qatı yaradın.", "Пиксели контура или размер холста изменились; создайте отдельный слой для сохранения ручных правок."],
+  "Native contour layer must be unlocked, visible, aligned, unmasked and normal blend; restore layout or create a separate layer": ["Kontur qatı açıq, görünən, hizalanmış, maskasız və normal qarışdırma rejimində olmalıdır; düzülüşü bərpa edin və ya ayrıca qat yaradın.", "Слой контура должен быть разблокированным, видимым, выровненным, без маски и с обычным смешиванием; восстановите его или создайте отдельный слой."],
+  "Native contour requires complete selection coverage of changed pixels": ["Kontur üçün dəyişən bütün piksellər seçilmiş olmalıdır.", "Контур требует полного покрытия выделением всех изменяемых пикселей."],
+  "Native contour changes a protected pixel, including old pixels removed by the new shape": ["Kontur qorunan pikseli dəyişir, o cümlədən yeni formanın sildiyi köhnə pikselləri.", "Контур изменяет защищённый пиксель, включая старые пиксели, удаляемые новой формой."],
+  "Native contour would not change any raster pixels": ["Kontur heç bir rastr pikselini dəyişdirməz.", "Контур не изменит ни одного растрового пикселя."],
+  "Native contour changed; preview again": ["Kontur dəyişib; yenidən önizləyin.", "Контур изменился; обновите предпросмотр."],
+  "Native contours require a standalone static raster asset at most 256 pixels per side": ["Piksel-dəqiq kontur ən çox 256 piksel ölçülü müstəqil statik rastr obyekt tələb edir.", "Нативному контуру нужен самостоятельный статический растровый объект до 256 пикселей на сторону."],
+
   "Native contour": ["Piksel-dəqiq kontur", "Нативный контур"],
   "Paint current raster layer": ["Cari rastr qatını rənglə", "Рисовать на текущем растровом слое"],
   "Create editable contour layer": ["Redaktə olunan kontur qatı yarat", "Создать редактируемый слой контура"],

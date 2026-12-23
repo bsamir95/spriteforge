@@ -368,6 +368,7 @@ function inspector() {
       ${B('metadata', 'pencil', 'Edit properties', 'outline', 'Edit properties')}${B('resize', 'scaling', 'Resize canvas', 'outline', 'Resize canvas')}
       ${B('adjust', 'sun', 'Color adjustments', 'outline', 'Color adjustments')}${B('quality', 'scan-line', 'Quality lab', 'outline', 'Quality lab')}
       ${supportsMaterialBrushStudio(a,l)?B('materialBrushStudio','brush','Material brush studio','outline','Material brush studio'):''}
+      ${l?.hasNativeContour?B('editNativeContour','pentagon','Edit saved native contour','outline','Edit saved native contour'):''}
       ${supportsPixelEffects(a, l)
         ? B('pixelEffects', 'wand-sparkles', 'Pixel effects', 'outline', 'Pixel effects') : ''}
       ${supportsComponentAssembly(a)?B('componentAssembly','layers','Component assembly','outline','Component assembly'):''}

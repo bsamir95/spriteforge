@@ -1673,6 +1673,7 @@ export async function panelAction(key, v, el) {
         'Apply to asset',
         (f) => apply('palette.adjust', { ...f, contrast: f.contrast / 100, saturation: f.saturation / 100 }),
       )
+    case 'editNativeContour':
     case 'nativePath': {
       if(!supportsNativePath(a,l)&&!supportsEditableNativeContour(a))return toast('Native path requires an aligned visible static normal-blend raster layer without transforms, masks or overrides (max 256px)')
       const projectId=s.projectId
