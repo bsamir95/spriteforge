@@ -356,7 +356,7 @@ function inspector() {
       ${supportsPixelEffects(a, l)
         ? B('pixelEffects', 'wand-sparkles', 'Pixel effects', 'outline', 'Pixel effects') : ''}
       ${supportsComponentAssembly(a)?B('componentAssembly','layers','Component assembly','outline','Component assembly'):''}
-      ${supportsModularAssembly(a)?B('modularAssembly','layers','Modular construction','outline','Modular construction'):''}
+      ${supportsModularAssembly(a)?B('modularAssembly','layers','Modular construction','outline','Modular construction')+(!a.approved?B('modularComponent','link','Component sockets','outline','Component sockets'):''):''}
       ${supportsNineSlice(a) ? B('nineSlice','scan','9-Slice panel','outline','9-Slice panel') : ''}
       ${a.styleFamily
         ? B('styleFamily', 'shapes', 'Style Family', 'soft', 'Style Family')

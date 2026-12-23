@@ -1723,3 +1723,9 @@ body.focus #first-use { display: none; }
 .modular-pictures img{image-rendering:pixelated;max-width:none;background:repeating-conic-gradient(#8b8b8b 0% 25%,#b0b0b0 0% 50%) 50% / 12px 12px}
 .modular-recipe textarea{width:100%;margin:8px 0;font-family:monospace}
 .modular-status{margin:0;min-height:1em}
+.modular-header{position:sticky;top:0;z-index:3;background:var(--panel);padding-bottom:5px}
+.modular-source-canvas{position:relative;cursor:crosshair;flex-shrink:0;overflow:visible;margin:8px;line-height:0}
+.modular-socket-marks{pointer-events:none;position:absolute;inset:0}
+.modular-socket-mark{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;background:#251b32;border:1px solid #d5bbff;border-radius:50%;font-size:9px;line-height:1;color:white;width:13px;height:13px}
+.modular-socket-mark[data-active=true]{background:#8649bc;color:white;border-color:#fff}
+.modular-resolved{padding-left:20px;margin:8px 0;font-size:12px}
