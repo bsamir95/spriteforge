@@ -27,7 +27,7 @@ try{
   baseTiles[role+'AssetId']=ids[0];baseTiles[role+'VariantAssetIds']=ids.slice(1)
  }
  const recipe=JSON.parse(await readFile(join(quiet,'route.json'),'utf8'))
- recipe.paths.push([{x:283,y:188,width:19},{x:302,y:160,width:19},{x:321,y:131,width:15}])
+ recipe.paths.push([{x:260,y:205,width:23},{x:289,y:174,width:21},{x:310,y:151,width:19},{x:321,y:129,width:16}])
  const grid=Array.from({length:14},()=> '0'.repeat(20))
  const native=(await go('tileset.save',{baseTiles:{...baseTiles,variants:true},grid,name:'Alder glade · native grass'})).assetId
  const pathId=(await go('terrain.path.save',{recipe,baseTiles,name:'Alder glade · continuous trail'})).assetId
@@ -38,12 +38,12 @@ try{
  const pack=unzipSync(bytes((await go('terrain.path.export',{assetId:pathId})).data))
  const path=decode(Buffer.from(pack['path.png']))
  const placement=[
- ['Meadow broadleaf',50,102,12,10],['Wind-bent alder',103,124,12,10],['Twin-stem alder',155,90,15,10],['Wind-swept alder',190,149,12,10],
- ['Dwarf juniper',73,163,16,6],['Meadow granite',136,179,21,12],['Hearthstone workshop',321,121,62,32],['Dwarf juniper',375,113,16,6],
+ ['Meadow broadleaf',50,102,12,10],['Wind-bent alder',103,124,12,10],['Twin-stem alder',155,90,15,10],['Wind-swept alder',181,196,12,10],
+ ['Dwarf juniper',265,122,16,6],['Meadow granite',353,151,17,9],['Hearthstone workshop',321,121,62,32],['Dwarf juniper',375,113,16,6],
  ['Twin-stem alder',448,78,15,10],['Wind-bent alder',402,78,12,10],
  ['Meadow broadleaf',54,431,12,10],['Wind-swept alder',119,403,12,10],['Dwarf juniper',164,417,16,6],['Shattered Slate Shards',192,367,22,9],
  ['Twin-stem alder',286,383,15,10],['Wind-bent alder',339,428,12,10],['Meadow granite',405,410,21,12],
- ['Wind-swept alder',530,243,12,10],['Meadow broadleaf',583,270,12,10],['Dwarf juniper',594,311,16,6],['Leaning Slate Fault Ridge',490,230,25,13]
+ ['Wind-swept alder',466,233,12,10],['Meadow broadleaf',583,270,12,10],['Dwarf juniper',594,311,16,6],['Leaning Slate Fault Ridge',421,234,25,13]
  ]
  const props=[]
  for(const [name,x,y,w,h] of placement){
