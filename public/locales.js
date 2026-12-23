@@ -1,5 +1,18 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "The correction must contain packetFingerprint, reviewFingerprint and parts.": ["Düzəlişdə paket, baxış identifikatoru və hissələr olmalıdır.", "Исправление должно содержать идентификаторы пакета, проверки и части."],
+  "This correction belongs to a different reviewed separation.": ["Bu düzəliş başqa yoxlanılmış hissə bölgüsünə aiddir.", "Это исправление относится к другой проверенной разбивке."],
+  "Second-pass review evidence": ["İkinci yoxlama üçün sübut", "Данные для повторной проверки"],
+  "Paste revised proposal JSON": ["Düzəldilmiş JSON təklifini yapışdır", "Вставить исправленное JSON-предложение"],
+  "Second-pass instructions and metadata": ["İkinci yoxlama təlimatları və metadata", "Инструкции и метаданные повторной проверки"],
+  "Prepare second-pass evidence": ["İkinci yoxlama paketini hazırla", "Подготовить повторную проверку"],
+  "Second-pass evidence prepared locally. Nothing has been sent.": ["İkinci yoxlama paketi yerli hazırlandı. Heç nə göndərilməyib.", "Данные повторной проверки подготовлены локально. Ничего не отправлено."],
+  "Download second-pass PNG": ["İkinci yoxlamanın PNG-sini endir", "Скачать PNG повторной проверки"],
+  "Download second-pass JSON": ["İkinci yoxlamanın JSON-unu endir", "Скачать JSON повторной проверки"],
+  "Load revised visual draft": ["Düzəldilmiş vizual qaralamanı yüklə", "Загрузить исправленный визуальный черновик"],
+  "Revised draft loaded. Validate and preview again before saving.": ["Düzəlişli qaralama yükləndi. Saxlamadan əvvəl yenidən yoxlayın və önizləyin.", "Исправленный черновик загружен. Проверьте и просмотрите его перед сохранением."],
+  "Optional second-pass correction": ["İstəyə görə ikinci düzəliş", "Необязательная повторная коррекция"],
+  "Share these files with a vision model only if you choose. A revised proposal is a draft, not an automatic edit.": ["İstəsəniz faylları görüntü modelinə özünüz verin. Düzəldilmiş təklif yalnız qaralamadır, avtomatik redaktə deyil.", "При желании передайте файлы модели зрения самостоятельно. Исправленное предложение является черновиком, а не автоматической правкой."],
   "Packet image and model instructions": ["Paket şəkli və model təlimatları", "Изображение пакета и инструкции модели"],
   "Original model proposal JSON": ["Modelin ilkin JSON təklifi", "Исходное предложение модели JSON"],
   "Editing the original JSON resets visual corrections.": ["İlkin JSON-u dəyişmək vizual düzəlişləri sıfırlayır.", "Изменение исходного JSON сбрасывает визуальные коррекции."],
