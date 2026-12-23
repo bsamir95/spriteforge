@@ -1,5 +1,6 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  'Native preview zoom': ['Bərpa olunmuş piksel önizləməsinin miqyası', 'Масштаб нативного предпросмотра'],
   "Image is entirely transparent.": ["Təsvir tam şəffafdır.", "Изображение полностью прозрачное."],
   "Not enough color transitions on both axes.": ["Hər iki oxda kifayət qədər rəng keçidi yoxdur.", "Недостаточно цветовых переходов по обеим осям."],
   "Pixel blocks do not share one exact grid.": ["Piksel blokları vahid dəqiq tora uyğun gəlmir.", "Пиксельные блоки не соответствуют единой точной сетке."],

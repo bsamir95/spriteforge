@@ -13,6 +13,7 @@ export function openPixelRefinement({api,change,sameProject,getVersion,t=transla
   name.value=t('Recovered pixel sprite')
   const choices=el('fieldset');choices.className='refinement-candidates';choices.hidden=true
   const zoom=el('select');for(const z of [1,2,4,8])zoom.append(new Option(z+'×',String(z)));zoom.value='1'
+  const nativeZoom=el('select');for(const z of [1,2,4,8])nativeZoom.append(new Option(z+'×',String(z)));nativeZoom.value='1'
   const original=el('img'),native=el('img')
   original.alt=t('Original pixel image');native.alt=t('Recovered native pixel sprite')
   const makeFigure=(img,label)=>{const f=el('figure'),viewport=el('div');viewport.className='refinement-image-scroll';viewport.append(img);f.append(el('figcaption',label),viewport);return f}
@@ -46,7 +47,8 @@ export function openPixelRefinement({api,change,sameProject,getVersion,t=transla
   }
   const alive=()=>dialog.open&&sameProject()
   function imageSize(img,w,h,z=1){img.style.width=(w*z)+'px';img.style.height=(h*z)+'px'}
-  zoom.onchange=()=>{if(inspection)imageSize(original,inspection.width,inspection.height,Number(zoom.value));if(review)imageSize(native,review.width,review.height,Number(zoom.value))}
+  zoom.onchange=()=>{if(inspection)imageSize(original,inspection.width,inspection.height,Number(zoom.value));if(review){nativeZoom.value=zoom.value;imageSize(native,review.width,review.height,Number(nativeZoom.value))}}
+  nativeZoom.onchange=()=>{if(review)imageSize(native,review.width,review.height,Number(nativeZoom.value))}
   input.onchange=reset;name.oninput=sync
   async function inspect(){
     reset()
@@ -82,7 +84,7 @@ export function openPixelRefinement({api,change,sameProject,getVersion,t=transla
     if(!alive())return
     if(version!==inspection.version||getVersion()!==version)throw Error(t('Project changed; inspect the grid again.'))
     if(!r.canonicalReconstructionExact)throw Error(t('The grid was not recovered exactly.'))
-    native.src='data:image/png;base64,'+r.data;imageSize(native,r.width,r.height,Number(zoom.value));nativeFigure.hidden=false
+    native.src='data:image/png;base64,'+r.data;imageSize(native,r.width,r.height,Number(nativeZoom.value));nativeFigure.hidden=false
     metrics.textContent=t('Recovered: {width} × {height} px. Exact block recovery; no palette snapping.',{width:r.width,height:r.height})
     if(r.paletteLocked&&r.outsideProjectPalettePixels)metrics.textContent+=' '+t('Locked palette: {count} pixels outside palette will be preserved.',{count:r.outsideProjectPalettePixels})
     review={...req,width:r.width,height:r.height,fingerprint:r.fingerprint,expectedVersion:version}
@@ -96,7 +98,7 @@ export function openPixelRefinement({api,change,sameProject,getVersion,t=transla
     if(dialog.open)dialog.close()
   }
   
-  body.append(field('Reference PNG or JPEG file',input),field('Asset name',name),scan,status,dimensions,hint,evidence,choices,field('Pixel comparison zoom',zoom),pictures,metrics,preview,apply)
+  body.append(field('Reference PNG or JPEG file',input),field('Asset name',name),scan,status,dimensions,hint,evidence,choices,field('Pixel comparison zoom',zoom),field('Native preview zoom',nativeZoom),pictures,metrics,preview,apply)
   const header=el('div');header.className='modular-header';header.append(el('h2','Recover native pixel grid'),close)
   dialog.append(header,el('p','Recover only exact repeated pixel grids. This does not generate new art, smooth edges or recolor the source. A preview never changes the project.'),body)
   dialog.addEventListener('close',()=>dialog.remove(),{once:true});document.body.append(dialog);dialog.showModal();sync()
