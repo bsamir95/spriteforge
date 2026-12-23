@@ -161,7 +161,35 @@ export function stroke(b, o, mask) {
     end = color(o.endColor || '#ffffff'),
     visited = new Uint8Array(b.w * b.h)
   const allowed = (x, y) => !mask || mask.data[(y * b.w + x) * 4 + 3]
-  const { radial = 1, spacing = 1, pattern = 'solid', hardness = 1 } = o
+  const { radial = 1, spacing = 1, pattern = 'solid', hardness = 1, inkMode = 'normal' } = o
+  check(['normal','alpha-lock','shade-ramp'].includes(inkMode), 'Unknown stroke ink mode')
+  check(inkMode === 'normal' || kind !== 'eraser', 'Eraser requires normal ink')
+  check(inkMode === 'shade-ramp' || (o.shadeRamp === undefined && o.shadeStep === undefined),
+    'Shade ramp parameters require shade-ramp ink')
+  // Shade ink is a discrete palette index step, not an alpha blend. Every
+  // addressed pixel is visited once, including retracing and mirror overlap.
+  let shades, shadeIndex
+  const shadeStep = o.shadeStep ?? 1
+  if (inkMode === 'shade-ramp') {
+    check(kind !== 'gradient' && pattern === 'solid' && hardness === 1 && opacity === 1,
+      'Shade ramp ink requires solid, full-opacity, hard non-gradient drawing')
+    check(Array.isArray(o.shadeRamp) && o.shadeRamp.length >= 2 && o.shadeRamp.length <= 16 &&
+      o.shadeRamp.every(v => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v)) &&
+      new Set(o.shadeRamp.map(v => v.toLowerCase())).size === o.shadeRamp.length,
+      'Shade ramp needs 2–16 distinct RGB colors in darkest-to-lightest order')
+    check(shadeStep === -1 || shadeStep === 1, 'Shade step must be -1 or 1')
+    shades = o.shadeRamp.map(color)
+    shadeIndex = new Map(shades.map((rgba, i) => [rgba[0]*65536 + rgba[1]*256 + rgba[2], i]))
+  }
+  function inkPixel(at, source, strength) {
+    if (inkMode === 'alpha-lock') {
+      // Recolor the RGB channels only. Source alpha, opacity, softness and
+      // selection all control coverage; destination alpha never changes.
+      if (!b.data[at + 3]) return
+      const t = strength * source[3] / 255
+      for (let k = 0; k < 3; k++) b.data[at+k] = Math.round(b.data[at+k] + (source[k]-b.data[at+k])*t)
+    } else over(b.data, at, source, 0, strength)
+  }
   const dot = (x, y, force = 1) => {
     if (!inside(b, x, y) || !allowed(x, y)) return
     let n = y * b.w + x
@@ -170,25 +198,32 @@ export function stroke(b, o, mask) {
     if (pattern === 'hatch' && (x + y) % 4 > 0) return
     visited[n] = 1
     const strength = opacity * force * (mask ? mask.data[4 * n + 3] / 255 : 1)
-    if (kind === 'eraser') b.data[n * 4 + 3] = Math.round(b.data[n * 4 + 3] * (1 - strength))
+    if (inkMode === 'shade-ramp') {
+      const at = n * 4
+      // A fractional selection mask is thresholded rather than blending two
+      // ramp indices (which would introduce a new color).
+      if (!b.data[at+3] || strength < .5) return
+      const i = shadeIndex.get(b.data.readUIntBE(at,3))
+      if (i === undefined) return
+      const next = shades[clamp(i + shadeStep, 0, shades.length - 1)]
+      b.data[at]=next[0]; b.data[at+1]=next[1]; b.data[at+2]=next[2]
+    } else if (kind === 'eraser') b.data[n * 4 + 3] = Math.round(b.data[n * 4 + 3] * (1 - strength))
     else if (kind === 'gradient') {
       let t = clamp(
         ((x - x0) * (x1 - x0) + (y - y0) * (y1 - y0)) / ((x1 - x0) ** 2 + (y1 - y0) ** 2 || 1),
         0,
         1,
       )
-      over(
-        b.data,
+      inkPixel(
         n * 4,
         pattern === 'dither'
           ? ((x & 1) + 2 * (y & 1) + 0.5) / 4 < t
             ? end
             : c
           : c.map((v, k) => v + (end[k] - v) * t),
-        0,
         strength,
       )
-    } else over(b.data, n * 4, pattern === 'dither' && (x + y) % 2 ? end : c, 0, strength)
+    } else inkPixel(n * 4, pattern === 'dither' && (x + y) % 2 ? end : c, strength)
   }
   const cx = (b.w - 1) / 2,
     cy = (b.h - 1) / 2

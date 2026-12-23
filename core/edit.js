@@ -471,9 +471,17 @@ export function paint({ store, p }, o, a, l) {
     })
     : region(selection, x, y, b.w, b.h))
   let style = p.style
+  if (o.inkMode === 'shade-ramp' && style.locked) {
+    check(o.shadeRamp?.every(value => style.palette.some(c => c.toLowerCase() === value.toLowerCase())),
+      'Every shade-ramp color must belong to the locked project palette')
+  }
   if (style.locked && o.kind !== 'eraser') {
     const match = nearest(style.palette)
-    o.color = hex(match(color(o.color)) || [0, 0, 0])
+    const source = color(o.color)
+    o.color = hex(match(source) || [0, 0, 0])
+    // Existing locked normal strokes retain legacy palette behavior.
+    // Alpha-lock, however, explicitly uses source alpha as ink coverage.
+    if (o.inkMode === 'alpha-lock' && source[3] !== 255) o.color += source[3].toString(16).padStart(2,'0')
   }
   const points = o.points.map(([u, v]) => {
     if (warp) {
@@ -517,11 +525,14 @@ const brush = {
   mirrorX: z.number().min(-4096).max(4096).multipleOf(0.5).optional(),
   mirrorY: z.number().min(-4096).max(4096).multipleOf(0.5).optional(),
   pixelPerfect: z.boolean().default(false),
+  inkMode: z.enum(['normal', 'alpha-lock', 'shade-ramp']).default('normal'),
+  shadeRamp: z.array(rgb).min(2).max(16).optional(),
+  shadeStep: z.union([z.literal(-1), z.literal(1)]).optional(),
 }
 const dots = z.array(point).min(1).max(8192)
 edit(
   'draw.stroke',
-  'Draw a path or primitive on a shared layer or a single frame. Coordinates use canvas pixels.',
+  'Draw a path or primitive on a shared layer or a single frame. Coordinates use canvas pixels. Optional alpha-lock recolors existing pixels without changing alpha; shade-ramp shifts existing exact RGB colors one index per stroke in an ordered 2–16-color ramp, with hard solid full-opacity ink.',
   {
     ...brush,
     points: dots,
