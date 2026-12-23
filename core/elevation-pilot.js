@@ -15,13 +15,13 @@ export const elevationSchema = z.strictObject({
   lateralRamps: z.array(z.strictObject({x:int(0,31),y:int(0,31),direction:z.enum(['east','west'])})).max(64).optional(),
   rock: z.enum(['granite','sandstone']).default('granite'),
   relief: z.literal('organic').optional(),
-  artRevision: z.union([z.literal(1),z.literal(2)]).optional(),
+  artRevision: z.union([z.literal(1),z.literal(2),z.literal(3)]).optional(),
 })
 const at = (r,x,y) => r.heights[y]?.[x] === undefined ? undefined : +r.heights[y][x]
 const key = (x,y) => x + ',' + y
 export function elevationRecipe(input) {
   const r = elevationSchema.parse(input)
-  check(r.artRevision!==2||r.relief==='organic','Art revision 2 requires organic relief')
+  check(!(r.artRevision>=2)||r.relief==='organic','Art revision 2 or 3 requires organic relief')
   check(r.heights.every(row => row.length === r.heights[0].length), 'Elevation rows must share a width')
   const seen = new Set()
   for (const [x,y] of r.ramps) {
@@ -97,6 +97,50 @@ function facetedStone(x,d,total,r) {
   if(depth>=5&&n%2===0)return ramp[2]
   return ramp[2+n%3]
 }
+// Reconstructed cool, massive rock faces: large slanted planes rather than
+// masonry courses. A coherent world-space fracture field spans adjacent cells;
+// no repeating 8px bricks or per-pixel random speckles.
+const rockPlanes={
+  granite:['#354348','#465660','#536777','#607685','#708796','#8499a4','#9badb4'].map(color),
+  sandstone:['#584233','#70513b','#896445','#9e7650','#b48b61','#c69c72','#d4ae83'].map(color)
+}
+function sculptedFace(x,y,d,total,r,grassTop,retaining){
+  const p=rockPlanes[r.rock]
+  const t=total>1?d/(total-1):1
+  // A broken grassy lip over the stone, always confined to the face.
+  const fringe=hash(Math.floor(x/5)*153+Math.floor(y/9)*977+r.seed)%7
+  if(d===0&&total>=3)return tint(grassTop,fringe<2?-8:fringe<5?35:12)
+  if(d===1&&total>=8&&fringe<2)return tint(grassTop,-12)
+  if(d>=total-1)return p[0]
+  if(d>=total-3&&total>=8)return p[1]
+  // Irregular vertical fracture planes with coherent slant across the face.
+  const u=x+Math.floor(d*(0.38+0.24*Math.sin(x/49+r.seed)))+Math.floor(2.3*Math.sin(y/32+x/53))
+  const base=Math.floor(u/23)
+  let closest=Infinity,site=0,siteIndex=0
+  for(let i=base-1;i<=base+1;i++){
+    const h=hash(i*1193+r.seed),center=i*23+5+h%15
+    if(Math.abs(u-center)<closest){closest=Math.abs(u-center);site=center;siteIndex=i}
+  }
+  const h=hash(siteIndex*113+r.seed),k=u-site
+  let tone=3+(h%3)-1
+  // Broad facet contrast and a few narrow fissures, lit from upper left.
+  if(k<-3)tone++
+  else if(k>7)tone--
+  if(closest>11 && (h%5!==0))tone=k<0?5:1
+  // A single irregular sediment/fracture shelf changes direction along each
+  // plane. Adjacent columns share the same shelf, but it fades on some planes.
+  const shelf=0.48+0.14*Math.sin(x/27+r.seed)+0.10*Math.sin(x/14+y/51)
+  if(total>=9&&h%5!==0){
+    const dist=(t-shelf)*total
+    if(dist>=-1&&dist<0.6)tone=Math.max(tone,5)
+    else if(dist>=0.6&&dist<2.1)tone=Math.min(tone,2)
+    else if(t>shelf)tone--
+  }
+  if(d<3)tone=Math.min(tone+1,6)
+  if(t>.77)tone--
+  if(retaining)tone=Math.max(1,Math.min(4,tone-1))
+  return p[Math.max(1,Math.min(6,tone))]
+}
 // Sample nested bilinear level sets in world space; every tile center remains
 // on its declared level. Protected connectors retain exact cell boundaries.
 export function organicElevationField(input) {
@@ -137,7 +181,7 @@ export function organicGrade(r,field){
 }
 function renderOrganic(r) {
   const field=organicElevationField(r),{width:w,height:h,levels}=field,pad=r.rise*3
-  const refined=r.artRevision===2
+  const refined=r.artRevision===2||r.artRevision===3
   const image=bitmap(w,h+pad), ramps=new Map(elevationConnectors(r).map(c=>[key(c.x,c.y),c.direction]))
   const grass=Array.from({length:8},(_,v)=>naturalMaterialTile('grass',S,r.seed,v))
   const lvl=(x,y)=>x<0||y<0||x>=w||y>=h?undefined:levels[y*w+x]
@@ -192,9 +236,10 @@ function renderOrganic(r) {
     }
     set(image,x,sy,c)
     const drop=Math.max(0,grade(x,y)-nextGrade)
+    const nextRamp=ramps.get(key(cx,(y+1)>>5)),retaining=(y%S===S-1)&&(nextRamp==='east'||nextRamp==='west')
     for(let d=0;d<drop;d++) {
-      let face=slope==='south'?c:refined?facetedStone(x,d,drop,r):stonePixel(x,d,drop,r)
-      if(slope!=='south'&&d===0&&hash(Math.floor(x/4)+r.seed+y*113)%3===0) face=tint(get(g,px,py),-26)
+      let face=slope==='south'?c:r.artRevision===3?sculptedFace(x,y,d,drop,r,c,retaining):refined?facetedStone(x,d,drop,r):stonePixel(x,d,drop,r)
+      if(r.artRevision!==3&&slope!=='south'&&d===0&&hash(Math.floor(x/4)+r.seed+y*113)%3===0) face=tint(get(g,px,py),-26)
       set(image,x,sy+1+d,face)
     }
   }
