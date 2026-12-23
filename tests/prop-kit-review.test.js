@@ -92,3 +92,27 @@ test('actual Alder Trail 7-prop editable scene preserves shared scale, palette, 
   assert.deepEqual(p.metadata,{pixelScale:1,tileSize:32,worldScale:32,perspective:'Three-quarter'})
  }
 })
+
+test('optional native shape comparison distinguishes recolor, reflection and genuinely different silhouettes',t=>{
+ const e=new Engine(':memory:');t.after(()=>e.store.db.close())
+ const call=(tool,args={})=>{const r=e.call(tool,args);assert.ok(r.ok,r.error?.message);return r}
+ const p=call('project.create',{name:'Native shape proof'}).result.id
+ const invoke=(tool,args={})=>call(tool,{projectId:p,...args})
+ const add=(name,points,color)=>{
+  const a=invoke('asset.create',{name,width:32,height:32}).result.asset
+  invoke('draw.stroke',{assetId:a.id,layerId:a.layers[0].id,kind:'polygon',filled:true,color,points})
+  return a.id
+ }
+ const shape=[[3,4],[13,4],[13,20],[3,20]]
+ const a=add('original',shape,'#58804d')
+ const b=add('recolor',shape,'#638143')
+ const c=add('reflected',shape.map(([x,y])=>[31-x,y]),'#58804d')
+ const d=add('new shape',[[3,4],[16,6],[19,12],[13,20],[3,20]],'#58804d')
+ const r=invoke('quality.review_prop_kit',{items:[{assetId:a},...[b,c,d].map(assetId=>({assetId,shapeReference:a}))]}).result
+ assert.equal(r.items[1].shapeComparison.native.exact,true)
+ assert.equal(r.items[2].shapeComparison.native.exact,false)
+ assert.equal(r.items[2].shapeComparison.reflected.exact,true)
+ assert.equal(r.items[3].shapeComparison.native.exact,false)
+ assert.equal(r.items[3].shapeComparison.reflected.exact,false)
+ assert.ok(r.items[3].shapeComparison.native.changedPositions>0)
+})

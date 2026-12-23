@@ -10,3 +10,6 @@ Məsələn, 32px dünya tile-ı olan layihədə:
 Bunlar yalnız bu konkret art istiqamətinin istifadəçi tərəfindən seçilən ölçü diapazonlarıdır — bütün oyunlara universal metr standartı deyil. Hündürlük və en real oyunda 1× ölçüdə baxışla qiymətləndirilməlidir. Obyektlər arasında eyni piksel şəbəkəsi saxlanır; böyük obyektə daha çox piksel verilir, eyni ölçüyə məcburi sıxılmır.
 
 Bütün obyektlərdə eyni palitra istifadə olunması hər rəngin eyni nisbətdə işlənməsi demək deyil. İşığın həqiqi istiqaməti, kamera uyğunluğu və materialın bədii oxunaqlılığı manual baxış tələb edir. "Passed" yalnız qeyd olunan texniki meyarların uyğunluğunu bildirir.
+
+## Forma variasiyasını ölçmək
+Elementə `shapeReference` (eyni sorğuda ayrıca daxil edilmiş başqa obyektin ID-si) vermək olar. Alət iki obyektin tam qeyri-şəffaf siluetlərini yuvarlaq native pivot mövqeyinə görə müqayisə edir, ölçünü dəyişmir. `native.exact` eyni örtülü piksel sahəsini, `reflected.exact` isə pivot üzərindən üfüqi güzgü bərabərliyini bildirir. `iou` siluet kəsişməsinin birləşməyə nisbətidir; `changedPositions` fərqli örtülü native piksel mövqelərinin sayıdır. Oxunaqlılıq və kreativ forma fərqi manual baxış tələb edir — yeni rəng və ya daxili material detalı da faydalı ola bilər, lakin eyni siluetə yeni struktur kimi qiymət verilmir.
