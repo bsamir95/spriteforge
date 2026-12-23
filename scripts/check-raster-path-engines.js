@@ -67,13 +67,14 @@ func verify():
     rendered.blend_rect(path, Rect2i(Vector2i.ZERO,path.get_size()),Vector2i.ZERO)
     if rendered.get_data() != expected.get_data():
         return fail("Godot Image blend differs")
-    if backdrop.texture.get_size() != expected.get_size() or road.texture.get_size() != expected.get_size() or road.z_index <= backdrop.z_index:
+    if Vector2i(backdrop.texture.get_size()) != expected.get_size() or Vector2i(road.texture.get_size()) != expected.get_size() or road.z_index <= backdrop.z_index:
         return fail("Texture or order mismatch")
     print("PASS Godot raster path: two native Sprite2D textures, nearest filter, exact RGBA layer composite ",expected.get_size())
     quit()
 `)
- const godot=spawnSync(process.env.GODOT||'godot',['--headless','--path',dir,'--script','proof.gd'],{encoding:'utf8',timeout:60000,env:{...process.env,GODOT_SILENCE_ROOT_WARNING:'1'}})
+ const godot=spawnSync(process.env.GODOT||'godot',['--headless','--path',dir,'--script','proof.gd','--quit-after','10'],{encoding:'utf8',timeout:60000,env:{...process.env,GODOT_SILENCE_ROOT_WARNING:'1',XDG_DATA_HOME:dir,XDG_CONFIG_HOME:dir,XDG_CACHE_HOME:dir}})
  assert.equal(godot.status,0,(godot.stdout??'')+(godot.stderr??''))
+ assert.match(godot.stdout,/PASS Godot raster path/,(godot.stdout??'')+(godot.stderr??''))
  await writeFile(join(output,'godot.log'),godot.stdout+godot.stderr)
  // Real Phaser Canvas framebuffer, with two image layers at native scale.
  const html=Buffer.from(`<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;overflow:hidden;background:#000}canvas{image-rendering:pixelated;display:block}</style></head><body><script src="/phaser.js"></script><script>
