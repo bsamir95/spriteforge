@@ -1,0 +1,131 @@
+import { createHash } from 'node:crypto'
+import { id, int, label, register, result, z } from './registry.js'
+import { bitmap, blit, bounds, check, png } from './raster.js'
+import { digest, findAsset } from './store.js'
+import { orderedLayers } from './layer-placement.js'
+
+const maxSide=256,maxLayers=24
+const nativePoint=z.tuple([int(0,maxSide),int(0,maxSide)])
+const partSchema=z.strictObject({
+  sourceAssetId:id, layerIds:z.array(id).min(1).max(8),
+  x:int(-maxSide,maxSide), y:int(-maxSide,maxSide),
+  sourceAnchor:nativePoint.optional(), name:label.optional(),
+})
+const recipeSchema=z.strictObject({
+  name:label,width:int(1,maxSide),height:int(1,maxSide),category:label.default('Props'),
+  pivot:nativePoint.optional(),
+  collision:z.strictObject({x:int(0,maxSide),y:int(0,maxSide),width:int(1,maxSide),height:int(1,maxSide)}).optional(),
+  parts:z.array(partSchema).min(1).max(12),
+})
+const shape={recipe:recipeSchema}
+const example={recipe:{name:'Cottage',width:128,height:112,pivot:[64,100],
+  parts:[{sourceAssetId:'walls',layerIds:['wall'],x:0,y:0},{sourceAssetId:'roof',layerIds:['roof'],x:0,y:0}]}}
+const stamp=z.string().regex(/^[a-f0-9]{64}$/)
+const scaleFields=['pixelScale','worldScale','tileSize','perspective']
+function staticAsset(a){
+  check(a.width<=maxSide&&a.height<=maxSide&&a.frames.length===1&&!a.clips?.length&&!a.skeleton&&!a.rigs?.length&&
+    !a.styleFamily&&!a.directionSet&&!a.direction&&!a.sceneStage&&!a.grid&&!a.tileset&&!a.atlasId&&!a.terrainPath&&
+    !a.poseLibrary?.length&&!a.gameSockets?.length&&
+    !Object.keys(a.frames[0].overrides??{}).length&&
+    Object.keys(a.frames[0]).every(k=>['duration','tag','overrides','layerOrder'].includes(k))&&
+    a.layers.every(l=>!l.mask&&!l.vector&&!l.attachment&&l.blend==='normal'&&Number.isInteger(l.x)&&Number.isInteger(l.y)),
+    'Modular assembly requires a standalone static native raster source (max 256px), without masks, vectors, rigs, attachments or frame transforms')
+}
+function checkPalette(image,locked){
+  if(!locked)return
+  for(let i=0;i<image.data.length;i+=4)if(image.data[i+3])
+    check(locked.has(image.data.readUIntBE(i,3)),'All visible source and composited pixels must match the locked project palette')
+}
+// Translate raw native pixels onto an output-sized editable layer, preserving
+// source alpha and every in-bounds RGBA sample. Clipping visible pixels fails
+// before this function. Zero-alpha pixels outside the canvas may be omitted.
+function placedRaster(src,w,h,x,y){
+  const image=bitmap(w,h)
+  const left=Math.max(0,-x),right=Math.min(src.w,w-x)
+  for(let v=Math.max(0,-y);v<Math.min(src.h,h-y);v++){
+    const from=(v*src.w+left)*4,to=((v+y)*w+left+x)*4
+    src.data.copy(image.data,to,from,from+(right-left)*4)
+  }
+  return image
+}
+function fits(b,x,y,w,h){return b.x+x>=0&&b.y+y>=0&&b.x+x+b.w<=w&&b.y+y+b.h<=h}
+function plan(c,o){
+  check(o.expectedVersion!==undefined,'Pin the current project version before constructing modules')
+  const {p,store,row}=c,{width:w,height:h,collision}=o.recipe
+  const pivot=o.recipe.pivot??[Math.floor(w/2),h]
+  check(pivot[0]<=w&&pivot[1]<=h,'Native pivot is outside the output canvas')
+  if(collision)check(collision.x+collision.width<=w&&collision.y+collision.height<=h,'Collision rectangle is outside the output canvas')
+  const requested=o.recipe.parts.reduce((n,m)=>n+m.layerIds.length,0)
+  check(requested<=maxLayers,'Assembled drafts can have at most 24 layers')
+  const locked=p.style.locked?new Set(p.style.palette.map(v=>parseInt(v.slice(1),16))):null
+  const combined=bitmap(w,h),layers=[],placements=[],parts=[],usedNames=new Set(),metadata={},sourceStamps=[]
+  for(const [partIndex,part] of o.recipe.parts.entries()){
+    const a=findAsset(p,part.sourceAssetId);staticAsset(a)
+    for(const key of scaleFields){
+      const value=a[key]??p.style[key]
+      check(metadata[key]===undefined||value===undefined||metadata[key]===value,'Sources must share native pixel/world scale and perspective')
+      if(value!==undefined)metadata[key]=value
+    }
+    const anchor=part.sourceAnchor??[0,0]
+    check(anchor[0]<=a.width&&anchor[1]<=a.height,'Source anchor is outside its canvas')
+    const ox=part.x-anchor[0],oy=part.y-anchor[1]
+    const picked=new Set(part.layerIds)
+    check(picked.size===part.layerIds.length,'Choose each source layer only once per part')
+    const chosen=orderedLayers(a.layers,a.frames[0].layerOrder).filter(l=>picked.has(l.id))
+    check(chosen.length===picked.size,'A requested source layer does not exist')
+    const partName=part.name??a.name
+    parts.push({sourceAssetId:a.id,layerIds:chosen.map(l=>l.id),x:part.x,y:part.y,sourceAnchor:anchor,name:partName})
+    for(const l of chosen){
+      check(l.visible&&l.opacity>0,'Choose visible source layers with positive opacity')
+      const raw=store.pixels(a,l.pixels),b=bounds(raw)
+      check(b&&raw.w===a.width&&raw.h===a.height,'Choose a nonempty canvas-size native raster layer')
+      check(fits(b,l.x,l.y,a.width,a.height),'The source layer is already clipped')
+      const x=l.x+ox,y=l.y+oy
+      check(fits(b,x,y,w,h),'A translated module would leave the output canvas')
+      checkPalette(raw,locked)
+      const stem=(partName+' · '+l.name).slice(0,86)
+      let name=stem,n=2
+      while(usedNames.has(name.toLowerCase()))name=stem+' '+n++
+      usedNames.add(name.toLowerCase())
+      const image=placedRaster(raw,w,h,x,y)
+      layers.push({name,image,opacity:l.opacity})
+      placements.push({partIndex,sourceAssetId:a.id,sourceLayerId:l.id,name,index:layers.length-1,x,y,
+        sourceBounds:b,destinationBounds:{x:b.x+x,y:b.y+y,w:b.w,h:b.h},opacity:l.opacity})
+      sourceStamps.push([a.id,a.version,a.width,a.height,l])
+      blit(combined,image,0,0,l.opacity)
+    }
+  }
+  const box=bounds(combined)
+  check(box,'Modular assembly has no visible result')
+  checkPalette(combined,locked)
+  let visiblePixels=0
+  for(let i=3;i<combined.data.length;i+=4)if(combined.data[i])visiblePixels++
+  const metrics={partCount:parts.length,layerCount:layers.length,visiblePixels,bounds:box,
+    pixelSha256:digest(combined.data),metadataReviewRequired:!collision}
+  const recipe={name:o.recipe.name,width:w,height:h,category:o.recipe.category,pivot,...(collision?{collision}:{}),parts}
+  const fingerprint=createHash('sha256').update(JSON.stringify(['modular-assembly-v1',p.id,row.version,recipe,metadata,
+    p.style.locked,p.style.palette,sourceStamps,placements,metrics])).update(combined.data).digest('hex')
+  return {recipe,layers,placements,combined,metrics,metadata,fingerprint}
+}
+register('modular_assembly.preview',
+  'Inspect a reusable multi-source native raster assembly recipe. Parts are explicitly placed and ordered bottom to top; independent source layer order, alpha and native pixel scale are preserved. No scaling, clipping, source edits or guessing collision. Returns one deterministic PNG and reviewed fingerprint.',
+  shape,example,(c,o)=>{
+    const r=plan(c,o)
+    return {data:png(r.combined).toString('base64'),mimeType:'image/png',fingerprint:r.fingerprint,
+      recipe:r.recipe,metrics:r.metrics,placements:r.placements,reviewedVersion:c.row.version}
+  },'read')
+register('modular_assembly.apply',
+  'Save an exact reviewed modular recipe as one independent layered draft in one Undo. Native source references are provenance; edits to the sources never silently change the saved result. Repeat a recipe to make a new variant; no automatic collision or live links.',
+  {...shape,fingerprint:stamp},{...example,fingerprint:'0'.repeat(64)},(c,o)=>{
+    const r=plan(c,o)
+    check(r.fingerprint===o.fingerprint,'Modular assembly changed; preview it again','CONFLICT')
+    const pivot=[r.recipe.pivot[0]/r.recipe.width,r.recipe.pivot[1]/r.recipe.height]
+    const a=c.store.add(c.p,r.recipe.name,r.recipe.category,r.layers,{...r.metadata,
+      pivot,anchor:pivot,source:'Modular assembly',provenance:'Reviewed native modular assembly '+r.fingerprint,
+      references:[...new Set(r.recipe.parts.map(p=>p.sourceAssetId))],
+      ...(r.recipe.collision?{collision:r.recipe.collision}:{})})
+    for(const [i,l] of a.layers.entries())l.opacity=r.layers[i].opacity
+    check(c.store.render(a).data.equals(r.combined.data),'Saved modular assembly differs from the reviewed native preview')
+    return {...result(a),recipe:r.recipe,metrics:r.metrics,placements:r.placements.map((p,i)=>({...p,layerId:a.layers[i].id})),
+      reviewedFingerprint:r.fingerprint}
+  })

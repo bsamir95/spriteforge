@@ -347,3 +347,25 @@ export interface ContinuousPathResult {
   fileName?:string
   assetId?:string
 }
+
+/** Native pixel module placement. Parts are ordered bottom to top. */
+export interface ModularAssemblyPart {
+  sourceAssetId: string
+  layerIds: string[]
+  x: number
+  y: number
+  sourceAnchor?: [number, number]
+  name?: string
+}
+export interface ModularAssemblyRecipe {
+  name: string
+  width: number
+  height: number
+  category?: string
+  /** Destination canvas pixel coordinate (not a normalized fractional pivot). */
+  pivot?: [number, number]
+  collision?: { x: number; y: number; width: number; height: number }
+  parts: ModularAssemblyPart[]
+}
+export interface ModularAssemblyPreviewRequest { recipe: ModularAssemblyRecipe; expectedVersion: number; projectId?: string }
+export interface ModularAssemblyApplyRequest extends ModularAssemblyPreviewRequest { fingerprint: string }
