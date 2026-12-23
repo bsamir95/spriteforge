@@ -1,0 +1,80 @@
+{
+  "source": "Twin-stem alder",
+  "target": "Wind-swept alder",
+  "canvas": [
+    64,
+    80
+  ],
+  "copiedLayers": 3,
+  "changedPixels": 538,
+  "layerCount": 8,
+  "insertIndex": 2,
+  "dx": 2,
+  "dy": 2,
+  "metadataReviewRequired": true,
+  "placements": [
+    {
+      "sourceLayerId": "c377a7f0-b35",
+      "name": "Twin canopy base copy",
+      "index": 2,
+      "x": 2,
+      "y": 2,
+      "sourceBounds": {
+        "x": 3,
+        "y": 2,
+        "w": 57,
+        "h": 51
+      },
+      "destinationBounds": {
+        "x": 5,
+        "y": 4,
+        "w": 57,
+        "h": 51
+      },
+      "opacity": 1
+    },
+    {
+      "sourceLayerId": "4ff688de-83c",
+      "name": "Canopy planes copy",
+      "index": 3,
+      "x": 2,
+      "y": 2,
+      "sourceBounds": {
+        "x": 5,
+        "y": 6,
+        "w": 52,
+        "h": 44
+      },
+      "destinationBounds": {
+        "x": 7,
+        "y": 8,
+        "w": 52,
+        "h": 44
+      },
+      "opacity": 1
+    },
+    {
+      "sourceLayerId": "1add9d3c-c16",
+      "name": "Leaf clusters copy",
+      "index": 4,
+      "x": 2,
+      "y": 2,
+      "sourceBounds": {
+        "x": 8,
+        "y": 4,
+        "w": 47,
+        "h": 43
+      },
+      "destinationBounds": {
+        "x": 10,
+        "y": 6,
+        "w": 47,
+        "h": 43
+      },
+      "opacity": 1
+    }
+  ],
+  "sourceAndTargetUnchanged": true,
+  "exactEditableArchive": true,
+  "undo": true
+}
