@@ -162,8 +162,9 @@ test('strict identities, malformed portable data, project schema and stale revie
 })
 
 test('SDK, CLI, compact-lean MCP share exact preset replay with explicit base color override',async t=>{
- const dir=await mkdtemp(join(tmpdir(),'sf-brush-preset-'));t.after(()=>rm(dir,{recursive:true,force:true}))
+ const dir=await mkdtemp(join(tmpdir(),'sf-brush-preset-'))
  const database=join(dir,'studio.sqlite'),f=await fixture(t,database),{app,call,source,targetArgs,save,read}=f
+ let client; t.after(async()=>{try{await client?.close()}finally{await rm(dir,{recursive:true,force:true,maxRetries:5,retryDelay:100})}})
  const row=(await save()).preset,presetId=row.id
  await call('draw.stroke',{assetId:targetArgs.assetId,layerId:targetArgs.layerId,kind:'rectangle',filled:true,points:[[1,1],[22,14]],color:alt})
  const args={presetId,...targetArgs,baseColors:[alt]}
@@ -175,8 +176,8 @@ test('SDK, CLI, compact-lean MCP share exact preset replay with explicit base co
  const cli=(tool,args)=>{const r=JSON.parse(execFileSync(process.execPath,['cli.js',tool,JSON.stringify(args)],{encoding:'utf8',env:{...process.env,SPRITEFORGE_DB:database}}));assert.ok(r.ok,r.error?.message);return r}
  const qc=cli(prefix+'preview',args)
  assert.equal(qc.version,q.version);assert.equal(qc.result.after,q.result.after);assert.equal(qc.result.fingerprint,q.result.fingerprint)
- const client=new Client({name:'material-brush-preset-transport-test',version:'1'})
- await client.connect(new StdioClientTransport({command:process.execPath,args:['mcp.js','--compact','--lean'],env:{PATH:process.env.PATH,SPRITEFORGE_DB:database}}));t.after(()=>client.close())
+ client=new Client({name:'material-brush-preset-transport-test',version:'1'})
+ await client.connect(new StdioClientTransport({command:process.execPath,args:['mcp.js','--compact','--lean'],env:{PATH:process.env.PATH,SPRITEFORGE_DB:database}}))
  const invoke=async(tool,params)=>{const {expectedVersion,...args}=params;const r=await client.callTool({name:'system.invoke',arguments:{tool,args,...(expectedVersion===undefined?{}:{expectedVersion})}});assert.ok(r.structuredContent?.ok,r.structuredContent?.error?.message);return r}
  const mp=await invoke(prefix+'preview',args),payload=mp.structuredContent.result,imgs=mp.content.filter(c=>c.type==='image')
  assert.equal(payload.fingerprint,q.result.fingerprint)

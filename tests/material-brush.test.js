@@ -145,8 +145,9 @@ test('strict source alpha/palette, validation, stale review and no-op commits ar
 })
 
 test('actual SDK, CLI and compact-lean MCP share exact native preview and reviewed commit',async t=>{
- const dir=await mkdtemp(join(tmpdir(),'sf-material-brush-'));t.after(()=>rm(dir,{recursive:true,force:true}))
+ const dir=await mkdtemp(join(tmpdir(),'sf-material-brush-'))
  const database=join(dir,'studio.sqlite'),app=studio({database})
+ let appClosed=false,client; t.after(async()=>{try{await client?.close()}finally{if(!appClosed)app.close();await rm(dir,{recursive:true,force:true,maxRetries:5,retryDelay:100})}})
  const call=async(tool,args={})=>(await app.call(tool,args)).result
  await call('style.update',{patch:{locked:true,palette}})
  const dst=await call('asset.create',{name:'Cross-transport stone material',width:12,height:10})
@@ -159,12 +160,12 @@ test('actual SDK, CLI and compact-lean MCP share exact native preview and review
  await call('draw.set_pixel',{assetId:recipe.sourceAssetId,x:2,y:2,color:joint})
  await call('selection.create_mask',{assetId:recipe.assetId,mode:'rectangle',x:1,y:1,width:10,height:8})
  const q=await app.call('material_brush.preview',recipe),sourceBefore=(await call('render.preview',{assetId:recipe.sourceAssetId})).data
- app.close()
+ app.close();appClosed=true
  const cli=(tool,args)=>{const r=JSON.parse(execFileSync(process.execPath,['cli.js',tool,JSON.stringify(args)],{env:{...process.env,SPRITEFORGE_DB:database},encoding:'utf8'}));assert.ok(r.ok,r.error?.message);return r}
  const qcli=cli('material_brush.preview',recipe)
  assert.equal(qcli.version,q.version);assert.equal(qcli.result.after,q.result.after);assert.equal(qcli.result.changedMask,q.result.changedMask);assert.equal(qcli.result.fingerprint,q.result.fingerprint)
- const client=new Client({name:'material-brush-transport-test',version:'1'})
- await client.connect(new StdioClientTransport({command:process.execPath,args:['mcp.js','--compact','--lean'],env:{PATH:process.env.PATH,SPRITEFORGE_DB:database}}));t.after(()=>client.close())
+ client=new Client({name:'material-brush-transport-test',version:'1'})
+ await client.connect(new StdioClientTransport({command:process.execPath,args:['mcp.js','--compact','--lean'],env:{PATH:process.env.PATH,SPRITEFORGE_DB:database}}))
  const invoke=async(tool,params)=>{const {expectedVersion,...args}=params;const r=await client.callTool({name:'system.invoke',arguments:{tool,args,...(expectedVersion===undefined?{}:{expectedVersion})}});assert.ok(r.structuredContent?.ok,r.structuredContent?.error?.message);return r}
  const mp=await invoke('material_brush.preview',recipe)
  const payload=mp.structuredContent.result,imgs=mp.content.filter(c=>c.type==='image')

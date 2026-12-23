@@ -47,7 +47,8 @@ const systemSchema = z.enum(['edge16', 'blob47'])
 const styleSchema = z.enum(['rounded', 'classic'])
 const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/)
 const tuple = z.tuple([hex, hex, hex, hex])
-const paletteSchema = z.array(hex).min(1).max(64)
+// Project palettes may have 256 colors; the generated atlas remains capped at 64 used colors.
+const paletteSchema = z.array(hex).min(1).max(256)
 const profileSchema = z.strictObject({
   palette: paletteSchema, locked: z.boolean(),
   materials: z.strictObject({ grass: tuple.optional(), water: tuple.optional(), stone: tuple.optional(), soil: tuple.optional() }),

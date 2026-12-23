@@ -162,14 +162,15 @@ test('same-asset authored hidden guide stays editable and unchanged, visible gui
  assert.deepEqual((await read()).data,decode64(q.result.after).data)
 })
 test('SDK, CLI and compact-lean MCP share exact native relief preview and reviewed commit',async t=>{
- const dir=await mkdtemp(join(tmpdir(),'sf-relief-'));t.after(()=>rm(dir,{recursive:true,force:true}))
+ const dir=await mkdtemp(join(tmpdir(),'sf-relief-'))
  const database=join(dir,'studio.sqlite'),f=await fixture(t,database),{app,recipe,preview,read,guideAssetId}=f
+ let client; t.after(async()=>{try{await client?.close()}finally{await rm(dir,{recursive:true,force:true,maxRetries:5,retryDelay:100})}})
  const q=await preview(),guideBefore=await read(guideAssetId)
  const cli=(tool,args)=>{const r=JSON.parse(execFileSync(process.execPath,['cli.js',tool,JSON.stringify(args)],{encoding:'utf8',env:{...process.env,SPRITEFORGE_DB:database}}));assert.ok(r.ok,r.error?.message);return r}
  const cp=cli('material_relief.preview',recipe)
  assert.equal(cp.version,q.version);assert.equal(cp.result.after,q.result.after);assert.equal(cp.result.fingerprint,q.result.fingerprint)
- const client=new Client({name:'material-relief-transport-test',version:'1'})
- await client.connect(new StdioClientTransport({command:process.execPath,args:['mcp.js','--compact','--lean'],env:{PATH:process.env.PATH,SPRITEFORGE_DB:database}}));t.after(()=>client.close())
+ client=new Client({name:'material-relief-transport-test',version:'1'})
+ await client.connect(new StdioClientTransport({command:process.execPath,args:['mcp.js','--compact','--lean'],env:{PATH:process.env.PATH,SPRITEFORGE_DB:database}}))
  const invoke=async(tool,params)=>{const {expectedVersion,...args}=params;const r=await client.callTool({name:'system.invoke',arguments:{tool,args,...(expectedVersion===undefined?{}:{expectedVersion})}});assert.ok(r.structuredContent?.ok,r.structuredContent?.error?.message);return r}
  const mp=await invoke('material_relief.preview',recipe),p=mp.structuredContent.result,images=mp.content.filter(c=>c.type==='image')
  assert.equal(p.fingerprint,q.result.fingerprint)
