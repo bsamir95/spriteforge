@@ -79,6 +79,7 @@ test('correction packet binds actual reviewed masks and native evidence, reports
 test('SDK CLI REST and compact lean MCP expose the same correction packet, exactly one image',async t=>{
  const dir=mkdtempSync(join(tmpdir(),'sf-vision-correction-')),database=join(dir,'vision.sqlite')
  const {call,args}=start(t,database),local=call('reference_vision.correction_packet',args).result
+ t.after(()=>rmSync(dir,{recursive:true,force:true,maxRetries:5,retryDelay:100}))
  const env={...process.env,SPRITEFORGE_DB:database},sdk=studio({database}),client=new Client({name:'vision-correction-qa',version:'1'})
  let server
  try{
@@ -95,5 +96,5 @@ test('SDK CLI REST and compact lean MCP expose the same correction packet, exact
   const images=mcp.content.filter(c=>c.type==='image')
   assert.deepEqual(images.map(p=>p.data),[local.data]);assert.ok(!('data' in mcp.structuredContent.result))
   assert.deepEqual({...mcp.structuredContent.result,data:images[0].data},local)
- }finally{await client.close();await server?.stop();sdk.close();rmSync(dir,{recursive:true,force:true,maxRetries:5,retryDelay:50})}
+ }finally{await client.close();await server?.stop();sdk.close()}
 })
