@@ -40,13 +40,13 @@ export function openModularSpan({asset,assets,api,change,getVersion,sameProject,
   }
   function makeSegment(role,data,onEdit){
     const isRepeat=role==='repeat',section=el('fieldset'),source=el('select'),layers=el('div'),inSocket=el('select'),outSocket=el('select'),hint=el('p')
-    section.className='span-segment';layers.className='modular-layers';hint.className='muted modular-source-info'
+    const partName=Object.assign(el('input'),{type:'text',value:data?.name??'',maxLength:96});section.className='span-segment';layers.className='modular-layers';hint.className='muted modular-source-info'
     const available=isRepeat?sources.filter(a=>a.modularComponent.sockets.length>=2):sources
     section.append(el('legend',role==='start'?'Start cap (optional)':role==='end'?'End cap (optional)':'Repeating module'))
     source.append(...(!isRepeat?[new Option(t('No cap'),'')]:[]),...available.map(a=>new Option(a.name+' ('+a.width+' × '+a.height+')',a.id)))
     source.value=data?.sourceAssetId??(isRepeat?(available.some(a=>a.id===asset?.id)?asset.id:available[0].id):'')
     const inner=el('div');inner.className='modular-work'
-    inner.append(hint,layers,...(role!=='start'?[field('Input socket',inSocket)]:[]),...(role!=='end'?[field('Output socket',outSocket)]:[]))
+    inner.append(hint,field('Optional part name',partName),layers,...(role!=='start'?[field('Input socket',inSocket)]:[]),...(role!=='end'?[field('Output socket',outSocket)]:[]))
     section.append(field('Source asset',source),inner)
     function refresh(picks,ins,outs){
       const a=sourceById(source.value);inner.hidden=!a;layers.replaceChildren(el('strong','Visible source layers'))
@@ -66,7 +66,7 @@ export function openModularSpan({asset,assets,api,change,getVersion,sameProject,
       const layerIds=[...layers.querySelectorAll('input:checked')].map(n=>n.value)
       if(!layerIds.length||layerIds.length>8)throw Error(t('Choose 1–8 layers per part, up to 24 layers in total.'))
       if(role!=='start'&&!inSocket.value||role!=='end'&&!outSocket.value)throw Error(t('Choose input and output sockets.'))
-      return {sourceAssetId:source.value,layerIds,...(role!=='start'?{inSocket:inSocket.value}:{}),...(role!=='end'?{outSocket:outSocket.value}:{})}
+      return {sourceAssetId:source.value,layerIds,...(partName.value.trim()?{name:partName.value.trim()}:{}),...(role!=='start'?{inSocket:inSocket.value}:{}),...(role!=='end'?{outSocket:outSocket.value}:{})}
     }}
   }
   function updateRows(){trackRows.forEach((r,i)=>{r.legend.textContent=t('Track {index}',{index:i+1});r.remove.disabled=trackRows.length===1;list.append(r.box)});add.disabled=trackRows.length>=8}
