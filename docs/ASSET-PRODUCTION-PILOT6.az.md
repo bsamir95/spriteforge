@@ -37,3 +37,12 @@ node --test tests/prop-brush-presets.test.js tests/scene-prop-brush-preset-adver
 ```
 
 Real native müqayisə şəkilləri, runtime kadrları, planlar və redaktə olunan layihə: `sample/asset-production-pro/pilot6-presets/`. [Alət və istifadə qaydası](SCENE-PROP-PRESETS.az.md).
+
+## İnterfeys və MCP sürəti
+
+- Desktop 1440 və Azərbaycan dili mobil 390: kitabxanadan props seçimi, faktiki native ölçü, anchor və pivot göstəriciləri, toqquşma metadata-sı, açıq baxış, başqa səhnəyə keçid, əvvəlcədən yerləşdirilməmiş üzvlər, mouse drag və touch, tam eyni SDK PNG/scene nəticəsi, saxla və bir Undo. Təkcə preset silinməsi də geri alına bilir. Forma parametrlərinin dəyişməsi stale üzvü bypass etmir.
+- Tək ölçülü collision sahəsinin mərkəzi yarım pikselə düşürsə, UI ən yaxın tam piksel offset-i təklif edir və baxış tələb etdiyini göstərir; bu, əvvəlki collision sahəsinin avtomatik dəqiq ekvivalenti deyil. Asset-in orijinal pivot/collision məlumatı dəyişdirilmir.
+- SDK/CLI/REST/compact lean MCP-də eyni preset replay və PNG. Mənbə şəkillər dəyişəndə, üzv itəndə və ya arxiv metadata-sı yararsız olduqda düzgün rədd davranışına dair müstəqil testlər mövcuddur.
+- Konkret stress sınağı: 32 preset × eyni 8 256×256 asset. Yalnız cari siyahı sorğusu daxilində eyni member fingerprint hesablaması təkrar istifadə olundu. Beş ölçmədə median 907,6 ms → 23,1 ms. Bu ortaq üzvlü konkret yük üçündür; bütün MCP sorğuları üçün 39× sürət zəmanəti deyil. Ayrı sorğuda cache saxlanmır, köhnəlmiş məlumat aşkarlanır.
+- UI sınağını yenidən icra etmək: `node scripts/check-scene-brush-presets-browser.js`. Mövcud exemplar fırçası sınağı da qorunur: `node scripts/check-scene-prop-brush-browser.js`.
+- Müstəqil həndəsi plan yoxlaması: `tests/fixtures/native-prop-presets-qa/` və əvvəlki `tests/fixtures/native-prop-brush-qa/check-plan.py`.
