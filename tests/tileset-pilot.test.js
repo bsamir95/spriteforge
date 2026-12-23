@@ -392,9 +392,12 @@ test(
         maxBuffer: 4 * 1024 * 1024,
       });
       assert.equal(cli.status, 0, cli.stderr + cli.stdout);
+      // Each REST parity check is independent. The synchronous CLI subprocess
+      // can block this test's event loop beyond the HTTP server's keep-alive
+      // timeout, so do not reuse a socket whose close event may still be queued.
       const res = await fetch(server.url + "/api/call", {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: { "content-type": "application/json", connection: "close" },
         body: JSON.stringify({ tool, args: { ...params, projectId } }),
       });
       assert.ok(res.ok, await res.clone().text());

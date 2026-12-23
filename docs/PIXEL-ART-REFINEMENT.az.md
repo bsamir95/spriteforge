@@ -62,3 +62,7 @@ godot --headless --path scripts/refinement-godot-project --script verify.gd -- /
 ```
 
 Vision/generative provider: mövcud `provider.list`, `image.generate` (OpenAI/Images API/ComfyUI), reference_vision provider və review alətləri qorunur; yeni daxilolma üçün API açarı lazım deyil. İşləyən provider adapterləri yenidən yazılmayıb. Canlı model hesabı/API açarı ilə sınaq bu mərhələdə aparılmayıb. Pixel grid/palitra/selektiv təmizləmə arbitrary AI olunmuş şəkilləri peşəkar pixel-art kimi yenidən çəkmir. Güclü semantik/shape/perspective reconstruction və model fine-tuning ayrıca araşdırmadır.
+
+Əlavə dəyişdirilməmiş native holdout diaqnostikası: ağac 4, herbalist 2, farmstead 5 mümkün opaque-blend mark, daş cığır 0; bütün 4 grid statusu abstain, mixel/izolə 8 sıfır. Herbalist-in 165 yarı şəffaf pikseli orijinal kölgədir. Heç bir mark avtomatik bədii qüsur kimi qəbul edilməyib; marker sadəcə insana yoxlama sahəsi göstərir.
+
+Yekun regresiya: 38/38 final focused. Tam Linux 658 testdə 657 pass və bir köhnə HTTP socket close test infrastrukturu xətası; isolated əvvəlki transport testi 1/1 keçdi. Test harness keep-alive reuse qarşısı alınandan sonra normal tileset file 4/4 keçdi. Tam suite final test-only düzəlişdən sonra təkrar edilməyib. Bu, yalnız sınaqlar üzrə texniki qəbul, bədii “premium” balı və ya live AI provider təsdiqi deyil.
