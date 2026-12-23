@@ -1,5 +1,7 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  " · {count} local prototypes": [" · {count} yerli prototip", " · {count} локальных прототипов"],
+  "Local prototype examples: {count}. Reconfirm earlier v2 samples if they lack local prototypes.": ["Yerli prototip nümunələri: {count}. Yerli prototipi olmayan əvvəlki v2 nümunələrini yenidən təsdiqləyin.", "Примеры локальных прототипов: {count}. Повторно подтвердите старые v2, если у них нет локальных прототипов."],
   "Materials needing independent examples": ["Müstəqil nümunə tələb edən materiallar", "Материалы, требующие независимых примеров"],
   "Teach more independent reviewed examples.": ["Daha çox müstəqil yoxlanılmış nümunə əlavə edin.", "Добавьте больше независимых проверенных примеров."],
   "Fewer than two supported material layers were suggested.": ["İkidən az dəstəklənən material qatı təklif edildi.", "Предложено менее двух поддерживаемых слоёв материалов."],

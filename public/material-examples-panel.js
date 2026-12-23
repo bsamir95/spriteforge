@@ -44,6 +44,7 @@ export function openMaterialExamples({ asset,layer,api,change,sameProject,t=tran
     for(const sample of r.result.examples){
       const item=el('li')
       item.textContent=t('{material} example, {count} px',{material:t(labels[sample.material]??sample.material),count:sample.pixels})+' · '+t(sample.appearanceVersion===2?'Appearance v2 (experimental)':'Legacy example')+' '
+      if(sample.appearanceVersion===2)item.append(t(' · {count} local prototypes',{count:sample.adjacencyPrototypeCount??0})+' ')
       item.append(button('Forget example',()=>run(async()=>{
         await change('material_samples.remove',{assetId:asset.id,exampleId:sample.id,expectedVersion:version})
         await load()
@@ -51,6 +52,7 @@ export function openMaterialExamples({ asset,layer,api,change,sameProject,t=tran
       list.append(item)
     }
     status.textContent=t('Confirmed examples in project: {count}',{count:r.result.total})+' · '+t('Appearance v2: {newCount}; legacy only: {oldCount}',{newCount:r.result.appearanceExamples??0,oldCount:r.result.legacyOnlyExamples??r.result.total})
+    if(r.result.appearanceExamples>0)status.append(' '+t('Local prototype examples: {count}. Reconfirm earlier v2 samples if they lack local prototypes.',{count:r.result.adjacencyAppearanceExamples??0}))
     if(!r.result.appearanceExamples)status.append(' '+t('Teach v2 examples from separate source assets; old-only examples are not used by the new material suggestion.'))
   }
   const save=button('Save reviewed example',()=>run(async()=>{
