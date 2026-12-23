@@ -1,0 +1,98 @@
+{
+  "sourceExact": true,
+  "hiddenRGBNormalized": 280,
+  "roleMaskExact": true,
+  "alphaExact": true,
+  "changedOutside": 0,
+  "archiveExact": true,
+  "changed": 93,
+  "meta": {
+    "mimeType": "image/png",
+    "parts": [
+      {
+        "layerId": "ab8bcfba-b9a",
+        "layerName": "Reviewed right wing stone",
+        "projectMaterial": "stone",
+        "projectRamp": [
+          "#51505b",
+          "#8a8580",
+          "#ada49a",
+          "#d1c5b0"
+        ],
+        "sourceColors": 4,
+        "mappedColors": 4,
+        "usedRampColors": [
+          "#51505b",
+          "#8a8580",
+          "#ada49a",
+          "#d1c5b0"
+        ],
+        "pinnedColors": [],
+        "outlineColors": [],
+        "requestedMode": "auto",
+        "mappingMode": "relative-lightness",
+        "sourceLightnessSpan": 0.5666,
+        "mappingSummary": [
+          {
+            "from": "#969696",
+            "to": "#8a8580",
+            "pixels": 31
+          },
+          {
+            "from": "#504f5c",
+            "to": "#51505b",
+            "pixels": 24
+          },
+          {
+            "from": "#cbcba6",
+            "to": "#ada49a",
+            "pixels": 21
+          },
+          {
+            "from": "#ffffff",
+            "to": "#d1c5b0",
+            "pixels": 17
+          }
+        ],
+        "mappingOmitted": 0,
+        "metrics": {
+          "visibleRawPixels": 93,
+          "editablePixels": 93,
+          "changedPixels": 93,
+          "pinnedPixels": 0,
+          "protectedPixels": 0,
+          "partialAlphaPixels": 0,
+          "nonIsolatedPixels": 0,
+          "unmappedPixels": 0,
+          "retainedOutsidePalettePixels": 0,
+          "lightnessP95Delta": 0.1724,
+          "lightnessMeanDelta": 0.0748
+        }
+      }
+    ],
+    "changedPixels": 93,
+    "canApply": true,
+    "paletteLocked": true,
+    "paletteConforming": false,
+    "outsideProjectPalettePixels": 651,
+    "styleVersion": 2,
+    "collapsedEdges": {
+      "count": 0,
+      "samples": [],
+      "omitted": 0
+    },
+    "reversedEdges": {
+      "count": 0,
+      "samples": [],
+      "omitted": 0,
+      "distinctEdges": 178
+    },
+    "collapseFraction": 0,
+    "warnings": [
+      "retained-colors-outside-locked-palette"
+    ],
+    "fingerprint": "ba943ad69e5fd8d7d113c4ed64decc4021ecc7baf8dc65f2491d51a194981e61",
+    "reviewedVersion": 27,
+    "outputSha256": "5af3faab793e0fdd29d48a00ed31ca5f45b7482397e77dbeeaf59e384254570c"
+  }
+}

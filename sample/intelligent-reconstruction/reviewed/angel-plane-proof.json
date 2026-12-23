@@ -1,0 +1,40 @@
+{
+  "controlled": false,
+  "source": "external CC0 original unchanged",
+  "style": "isolated explicit source palette/upper-left",
+  "results": [
+    {
+      "top": 2,
+      "ops": 23,
+      "metrics": {
+        "changed": 93,
+        "outside": 0,
+        "detailEdges": 85,
+        "collapsed": 0,
+        "reversed": 0,
+        "boundaryDistinct": 93,
+        "boundaryCollapsed": 19,
+        "boundaryReversed": 0
+      },
+      "assetId": "4c852ebd-447",
+      "manualIdentical": true
+    },
+    {
+      "top": 6,
+      "ops": 19,
+      "metrics": {
+        "changed": 77,
+        "outside": 0,
+        "detailEdges": 70,
+        "collapsed": 0,
+        "reversed": 0,
+        "boundaryDistinct": 77,
+        "boundaryCollapsed": 19,
+        "boundaryReversed": 0
+      },
+      "assetId": "245b1cb4-d38",
+      "manualIdentical": true
+    }
+  ],
+  "conclusion": "same exact reviewed pixels via existing palette map and shade-ramp, no duplicate feature justified; visual QA pending"
+}

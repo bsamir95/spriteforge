@@ -1,0 +1,205 @@
+{
+  "frozen": {
+    "sourceSHA": "54fc1b5997c0a92b03bd8e56d6c3b8ed4f44836ffc755fe53ff00c5a7d93f236",
+    "sourcePath": "sample/asset-production-pro/pilot3/slate.png",
+    "role": "Explicit five known approved authored stone RGBs, excludes all ink, moss, shadow and alpha",
+    "targetPalette": [
+      "#51505b",
+      "#6b6870",
+      "#8a8580",
+      "#ada49a",
+      "#d1c5b0"
+    ],
+    "selectedColorCounts": {
+      "#51505b": 281,
+      "#6b6870": 255,
+      "#8a8580": 321,
+      "#ada49a": 241,
+      "#d1c5b0": 15
+    }
+  },
+  "results": {
+    "correct": {
+      "input": {
+        "rolePixels": 1113,
+        "roleDistinctRGBs": 5,
+        "changedVsInput": 0,
+        "exactGroundTruthPixels": 1113,
+        "meanAbsoluteLightnessError": 0.0,
+        "sourceStrongEdges": 572,
+        "sameDirectionStrongEdgesRecovered": 572,
+        "reversedStrongEdgeIdentities": 0,
+        "newStrongEdges": 0,
+        "alphaExact": true,
+        "outsideChanged": 0,
+        "rgbaSha256": "de1873c323da0a69d297f7238f00faf501d8cf921bb8738ad063a8f1ea262ad8"
+      },
+      "prototype": {
+        "sourceColors": 5,
+        "sourceSpan": 0.3913591938285319,
+        "sourceMinGap": 0.08646565991029631,
+        "status": "abstain",
+        "reason": "already-broad-lightness"
+      },
+      "output": {
+        "rolePixels": 1113,
+        "roleDistinctRGBs": 5,
+        "changedVsInput": 0,
+        "exactGroundTruthPixels": 1113,
+        "meanAbsoluteLightnessError": 0.0,
+        "sourceStrongEdges": 572,
+        "sameDirectionStrongEdgesRecovered": 572,
+        "reversedStrongEdgeIdentities": 0,
+        "newStrongEdges": 0,
+        "alphaExact": true,
+        "outsideChanged": 0,
+        "rgbaSha256": "de1873c323da0a69d297f7238f00faf501d8cf921bb8738ad063a8f1ea262ad8"
+      }
+    },
+    "compressed": {
+      "input": {
+        "rolePixels": 1113,
+        "roleDistinctRGBs": 5,
+        "changedVsInput": 1113,
+        "exactGroundTruthPixels": 0,
+        "meanAbsoluteLightnessError": 0.0936814054451246,
+        "sourceStrongEdges": 572,
+        "sameDirectionStrongEdgesRecovered": 0,
+        "reversedStrongEdgeIdentities": 0,
+        "newStrongEdges": 0,
+        "alphaExact": true,
+        "outsideChanged": 0,
+        "rgbaSha256": "6f5dfcba7225a740f7a65e07d9883db5caa4f424ccfa38fb51e5939ea3bf3e52"
+      },
+      "prototype": {
+        "sourceColors": 5,
+        "sourceSpan": 0.027971072852866485,
+        "sourceMinGap": 0.006958018776802688,
+        "status": "ready",
+        "mapping": {
+          "#67646c": "#51505b",
+          "#69666e": "#6b6870",
+          "#6b6870": "#8a8580",
+          "#6d6a72": "#ada49a",
+          "#6f6c74": "#d1c5b0"
+        }
+      },
+      "output": {
+        "rolePixels": 1113,
+        "roleDistinctRGBs": 5,
+        "changedVsInput": 1113,
+        "exactGroundTruthPixels": 1113,
+        "meanAbsoluteLightnessError": 0.0,
+        "sourceStrongEdges": 572,
+        "sameDirectionStrongEdgesRecovered": 572,
+        "reversedStrongEdgeIdentities": 0,
+        "newStrongEdges": 0,
+        "alphaExact": true,
+        "outsideChanged": 0,
+        "rgbaSha256": "de1873c323da0a69d297f7238f00faf501d8cf921bb8738ad063a8f1ea262ad8"
+      }
+    },
+    "flat": {
+      "input": {
+        "rolePixels": 1113,
+        "roleDistinctRGBs": 1,
+        "changedVsInput": 858,
+        "exactGroundTruthPixels": 255,
+        "meanAbsoluteLightnessError": 0.09731882431257952,
+        "sourceStrongEdges": 572,
+        "sameDirectionStrongEdgesRecovered": 0,
+        "reversedStrongEdgeIdentities": 0,
+        "newStrongEdges": 0,
+        "alphaExact": true,
+        "outsideChanged": 0,
+        "rgbaSha256": "3172c20b8a1811513092960ba508a7e9f95d39dc452aac61add3ae59a682ea36"
+      },
+      "prototype": {
+        "sourceColors": 1,
+        "sourceSpan": 0.0,
+        "sourceMinGap": 0,
+        "status": "abstain",
+        "reason": "single-tone-source"
+      },
+      "output": {
+        "rolePixels": 1113,
+        "roleDistinctRGBs": 1,
+        "changedVsInput": 0,
+        "exactGroundTruthPixels": 255,
+        "meanAbsoluteLightnessError": 0.09731882431257952,
+        "sourceStrongEdges": 572,
+        "sameDirectionStrongEdgesRecovered": 0,
+        "reversedStrongEdgeIdentities": 0,
+        "newStrongEdges": 0,
+        "alphaExact": true,
+        "outsideChanged": 0,
+        "rgbaSha256": "3172c20b8a1811513092960ba508a7e9f95d39dc452aac61add3ae59a682ea36"
+      }
+    },
+    "noisy": {
+      "input": {
+        "rolePixels": 1113,
+        "roleDistinctRGBs": 15,
+        "changedVsInput": 1113,
+        "exactGroundTruthPixels": 0,
+        "meanAbsoluteLightnessError": 0.0936809922268176,
+        "sourceStrongEdges": 572,
+        "sameDirectionStrongEdgesRecovered": 5,
+        "reversedStrongEdgeIdentities": 0,
+        "newStrongEdges": 0,
+        "alphaExact": true,
+        "outsideChanged": 0,
+        "rgbaSha256": "d62f8315cc8030cd6f387a825d6d4350e967e6d1ba5ad176efba5b802e56d759"
+      },
+      "prototype": {
+        "sourceColors": 15,
+        "sourceSpan": 0.033002564279061675,
+        "sourceMinGap": 0.001673260847560365,
+        "status": "abstain",
+        "reason": "too-many-unresolved-tones"
+      },
+      "output": {
+        "rolePixels": 1113,
+        "roleDistinctRGBs": 15,
+        "changedVsInput": 0,
+        "exactGroundTruthPixels": 0,
+        "meanAbsoluteLightnessError": 0.0936809922268176,
+        "sourceStrongEdges": 572,
+        "sameDirectionStrongEdgesRecovered": 5,
+        "reversedStrongEdgeIdentities": 0,
+        "newStrongEdges": 0,
+        "alphaExact": true,
+        "outsideChanged": 0,
+        "rgbaSha256": "d62f8315cc8030cd6f387a825d6d4350e967e6d1ba5ad176efba5b802e56d759"
+      }
+    },
+    "slate-old-four-tone": {
+      "rolePixels": 1113,
+      "roleDistinctRGBs": 1,
+      "changedVsInput": 792,
+      "exactGroundTruthPixels": 255,
+      "meanAbsoluteLightnessError": 0.09731882431257952,
+      "sourceStrongEdges": 572,
+      "sameDirectionStrongEdgesRecovered": 0,
+      "reversedStrongEdgeIdentities": 0,
+      "newStrongEdges": 0,
+      "alphaExact": true,
+      "outsideChanged": 0,
+      "rgbaSha256": "3172c20b8a1811513092960ba508a7e9f95d39dc452aac61add3ae59a682ea36"
+    },
+    "slate-old-detail-tone": {
+      "rolePixels": 1113,
+      "roleDistinctRGBs": 1,
+      "changedVsInput": 792,
+      "exactGroundTruthPixels": 255,
+      "meanAbsoluteLightnessError": 0.09731882431257952,
+      "sourceStrongEdges": 572,
+      "sameDirectionStrongEdgesRecovered": 0,
+      "reversedStrongEdgeIdentities": 0,
+      "newStrongEdges": 0,
+      "alphaExact": true,
+      "outsideChanged": 0,
+      "rgbaSha256": "3172c20b8a1811513092960ba508a7e9f95d39dc452aac61add3ae59a682ea36"
+    }
+  }
+}

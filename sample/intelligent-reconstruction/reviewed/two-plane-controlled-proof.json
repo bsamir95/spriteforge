@@ -1,0 +1,101 @@
+{
+  "controlled": true,
+  "masks": [
+    {
+      "x": 13,
+      "y": 9,
+      "width": 3,
+      "height": 12,
+      "name": "Reviewed left shaft",
+      "colors": [
+        "#cbcba6",
+        "#ffffff"
+      ]
+    },
+    {
+      "x": 17,
+      "y": 9,
+      "width": 2,
+      "height": 12,
+      "name": "Reviewed right shaft",
+      "colors": [
+        "#2b2932",
+        "#504f5c"
+      ]
+    }
+  ],
+  "baseline": {
+    "planes": [
+      {
+        "mean": 0.49332427242532656,
+        "pixels": 36,
+        "edges": 21,
+        "collapsed": 0,
+        "reverse": 0
+      },
+      {
+        "mean": 0.553256919162201,
+        "pixels": 24,
+        "edges": 12,
+        "collapsed": 0,
+        "reverse": 0
+      }
+    ],
+    "contrast": -0.05993264673687443,
+    "outside": 0
+  },
+  "outputs": [
+    {
+      "direction": "upper-left",
+      "metrics": {
+        "planes": [
+          {
+            "mean": 0.7129751889936196,
+            "pixels": 36,
+            "edges": 21,
+            "collapsed": 0,
+            "reverse": 0
+          },
+          {
+            "mean": 0.36009277321328964,
+            "pixels": 24,
+            "edges": 12,
+            "collapsed": 0,
+            "reverse": 0
+          }
+        ],
+        "contrast": 0.3528824157803299,
+        "outside": 0
+      },
+      "steps": 4
+    },
+    {
+      "direction": "upper-right",
+      "metrics": {
+        "planes": [
+          {
+            "mean": 0.32344334697570826,
+            "pixels": 36,
+            "edges": 21,
+            "collapsed": 0,
+            "reverse": 0
+          },
+          {
+            "mean": 0.75282816535129,
+            "pixels": 24,
+            "edges": 12,
+            "collapsed": 0,
+            "reverse": 0
+          }
+        ],
+        "contrast": -0.4293848183755818,
+        "outside": 0
+      },
+      "steps": 4
+    }
+  ],
+  "existingToolManualChoices": 2,
+  "oneReviewedBatchEach": true,
+  "oneUndoEach": true,
+  "sourceUnchanged": true
+}

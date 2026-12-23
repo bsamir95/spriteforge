@@ -1,0 +1,89 @@
+{
+  "compressed": {
+    "prototype": {
+      "status": "ready",
+      "sourceSpanL": 0.013985071224317469,
+      "targetSpanL": 0.18327603219004596,
+      "sourceColors": 3,
+      "targetAnchors": [
+        "#51505b",
+        "#6b6870",
+        "#8a8580"
+      ],
+      "mapping": {
+        "#69666e": "#51505b",
+        "#6b6870": "#6b6870",
+        "#6d6a72": "#8a8580"
+      }
+    },
+    "measurement": {
+      "changedVsStageInput": 185,
+      "exactGroundTruthPixels": 239,
+      "rolePixels": 239,
+      "exactRoleFraction": 1.0,
+      "roleLightnessMAE": 0.0,
+      "leftMeanL": 0.58812,
+      "rightMeanL": 0.43626,
+      "leftMinusRightL": 0.15187,
+      "sourceStrongEdges": 92,
+      "candidateStrongEdges": 92,
+      "recoveredStrongEdgeIdentitiesSameDirection": 92,
+      "reversedSourceStrongEdgeIdentities": 0,
+      "newStrongEdgeIdentities": 0,
+      "outsideChanged": 0,
+      "alphaExact": true,
+      "roleDistinctRGBs": 3,
+      "rgbaSha256": "a6b48c1db47f521653d0e054555d391778aa30925c4af948531dba3767050771"
+    }
+  },
+  "flattened": {
+    "prototype": {
+      "status": "abstain",
+      "reason": "single-tone-source"
+    },
+    "measurement": {
+      "changedVsStageInput": 0,
+      "exactGroundTruthPixels": 54,
+      "rolePixels": 239,
+      "exactRoleFraction": 0.2259,
+      "roleLightnessMAE": 0.06862,
+      "leftMeanL": 0.52272,
+      "rightMeanL": 0.52272,
+      "leftMinusRightL": 0.0,
+      "sourceStrongEdges": 92,
+      "candidateStrongEdges": 0,
+      "recoveredStrongEdgeIdentitiesSameDirection": 0,
+      "reversedSourceStrongEdgeIdentities": 0,
+      "newStrongEdgeIdentities": 0,
+      "outsideChanged": 0,
+      "alphaExact": true,
+      "roleDistinctRGBs": 1,
+      "rgbaSha256": "4f616ca6cb5105d08b9d174962073b8cd4e87c758b0b11ef8cabc2367e92399f"
+    }
+  },
+  "original": {
+    "prototype": {
+      "status": "abstain",
+      "reason": "not-low-contrast"
+    },
+    "measurement": {
+      "changedVsStageInput": 0,
+      "exactGroundTruthPixels": 239,
+      "rolePixels": 239,
+      "exactRoleFraction": 1.0,
+      "roleLightnessMAE": 0.0,
+      "leftMeanL": 0.58812,
+      "rightMeanL": 0.43626,
+      "leftMinusRightL": 0.15187,
+      "sourceStrongEdges": 92,
+      "candidateStrongEdges": 92,
+      "recoveredStrongEdgeIdentitiesSameDirection": 92,
+      "reversedSourceStrongEdgeIdentities": 0,
+      "newStrongEdgeIdentities": 0,
+      "outsideChanged": 0,
+      "alphaExact": true,
+      "roleDistinctRGBs": 3,
+      "rgbaSha256": "a6b48c1db47f521653d0e054555d391778aa30925c4af948531dba3767050771"
+    }
+  }
+}
