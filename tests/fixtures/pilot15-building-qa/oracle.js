@@ -10,7 +10,7 @@ export function expectedPlan(plan){
   for(let dy=0;dy<room.height;dy++)for(let dx=0;dx<room.width;dx++){
    const x=room.x+dx,y=room.y+dy,k=key(x,y)
    assert.ok(!occupied.has(k),`fixture itself overlaps at ${k}`)
-   occupied.set(k,{x,y,roomId:room.id,kind:room.kind??'room',wallHeight:room.wallHeight??24,roof:room.roof})
+   occupied.set(k,{x,y,roomId:room.id,kind:room.kind??'room',wallHeight:room.wallHeight??34,roof:room.roof})
   }
  }
  const exterior=new Set(),joins=new Set(),enclosed=new Set()

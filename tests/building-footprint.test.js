@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {normalizeBuildingPlan} from '../core/building-footprint.js'
-const room=(id,x,y,width,height,roof='gable-x',kind='room',wallHeight=24)=>({id,x,y,width,height,roof,kind,wallHeight})
+const room=(id,x,y,width,height,roof='gable-x',kind='room',wallHeight=34)=>({id,x,y,width,height,roof,kind,wallHeight})
 const key=(x,y)=>x+','+y
 // Independent set-based oracle: exact ownership, every cell edge and
 // every rectangle coverage, neither renderer nor helper geometry reused.
@@ -9,7 +9,7 @@ function verify(input,result){
  const cells=new Map()
  for(const r of input.rooms)for(let y=r.y;y<r.y+r.height;y++)for(let x=r.x;x<r.x+r.width;x++){
   assert.ok(!cells.has(key(x,y)))
-  cells.set(key(x,y),{x,y,roomId:r.id,roof:r.roof,kind:r.kind??'room',wallHeight:r.wallHeight??24})
+  cells.set(key(x,y),{x,y,roomId:r.id,roof:r.roof,kind:r.kind??'room',wallHeight:r.wallHeight??34})
  }
  assert.deepEqual(result.cells,[...cells.values()].sort((a,b)=>a.y-b.y||a.x-b.x))
  const dirs=[['n',0,-1],['e',1,0],['s',0,1],['w',-1,0]]

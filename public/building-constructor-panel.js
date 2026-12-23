@@ -17,7 +17,7 @@ export function openBuildingConstructor({api,change,getVersion,sameProject,proje
  roomList.className='building-room-list'
  const name=txt(t('Custom building')),width=num(5,1,8),height=num(5,1,8),seed=num(0,0,2147483647),cellSize=select([['16','16 px'],['24','24 px']],'24'),roofPitch=num(8,4,12),facade=select([['timber','Timber facade'],['plaster','Plaster facade'],['stone','Stone facade']],'plaster')
  const kinds=[['room','Room'],['porch','Porch'],['terrace','Terrace']],roofs=[['gable-x','Gable X'],['gable-y','Gable Y'],['hip','Hip roof'],['shed','Shed roof'],['flat','Flat roof']]
- const newKind=select(kinds,'room'),newRoof=select(roofs,'gable-x'),newWall=num(24,12,48)
+ const newKind=select(kinds,'room'),newRoof=select(roofs,'gable-x'),newWall=num(34,12,48)
  const customPaletteHint=el('p');customPaletteHint.hidden=true;let importedPalette=null
  const rooms=[];let selected=null,corner=null,next=1,approved=null,busy=false,drawMode=false
  const initialVersion=getVersion()

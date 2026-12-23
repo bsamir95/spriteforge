@@ -39,7 +39,7 @@ try{
    await f('Roof pitch (px)','Damın mailliyi (px)').fill('9')
    await f('Facade material','Fasad materialı').selectOption('stone')
    const recipe={name:'Unseen corner house '+viewportWidth,plan:{width:5,height:5,rooms:[
-      {id:'room-1',x:0,y:0,width:3,height:2,roof:'gable-x',kind:'room',wallHeight:24},
+      {id:'room-1',x:0,y:0,width:3,height:2,roof:'gable-x',kind:'room',wallHeight:34},
       {id:'room-2',x:0,y:2,width:1,height:2,roof:'gable-y',kind:'room',wallHeight:30}]},
     appearance:{seed:73,cellSize:16,roofPitch:9,facade:'stone'}}
    const preview=d.getByRole('button',{name:az?'Binaya önizlə':'Preview building',exact:true}),apply=d.getByRole('button',{name:az?'Bina qaralaması yarat':'Create building draft',exact:true})

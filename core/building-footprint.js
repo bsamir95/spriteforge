@@ -9,7 +9,7 @@ export const buildingRoomSchema=z.strictObject({
   width:integer(1,sideMax),height:integer(1,sideMax),
   roof:z.enum(['gable-x','gable-y','hip','shed','flat']),
   kind:z.enum(['room','porch','terrace']).default('room'),
-  wallHeight:integer(12,48).default(24)
+  wallHeight:integer(12,48).default(34)
 })
 export const buildingPlanSchema=z.strictObject({
   width:integer(1,sideMax),height:integer(1,sideMax),

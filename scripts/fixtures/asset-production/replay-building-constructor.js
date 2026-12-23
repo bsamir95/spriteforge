@@ -75,6 +75,12 @@ try{
  // Old woodpile now overlaps wing edge: reposition to functional workshop side.
  const woodpile=beforeScene.props.find(p=>assets.find(a=>a.id===p.assetId)?.name==='yard-woodpile')
  woodpile.x=537;woodpile.y=225
+ // Deliberate small, nonblocking clusters near foundation edges. Reuse
+ // existing authored native props, not noisy texture stamps.
+ for(const [name,x,y,anchor] of [['Woodland fern',208,197,[12,18]],['Woodland yellow wildflowers',522,234,[10,18]]]){
+   const item=assets.find(a=>a.name===name);assert.ok(item,name)
+   beforeScene.props.push({assetId:item.id,x,y,anchor})
+ }
  const without=await go('scene.stage.preview',{scene:beforeScene})
  await writeFile(join(out,'scene-before-contact.png'),bytes(without.data))
  const footprintWorld=prop=>prop.collisionFootprints.map(f=>({x:prop.x+f.dx-f.width/2,y:prop.y+f.dy-f.height/2,width:f.width,height:f.height}))
