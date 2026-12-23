@@ -1,6 +1,7 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
   "Use up to 12 parts and 24 layers. Review pivot and collision before use in a scene.": ["12 hissə və 24 qata qədər istifadə edin. Səhnədə istifadə etməzdən əvvəl dayaq nöqtəsini və toqquşmanı yoxlayın.", "Используйте до 12 деталей и 24 слоёв. Перед использованием в сцене проверьте опору и коллизии."],
+  "Source preview zoom": ["Mənbə önizləməsinin miqyası", "Масштаб предпросмотра источника"],
   "Component sockets": ["Modul birləşmə nöqtələri", "Разъёмы компонентов"],
   "Choose socket or part": ["Nöqtə və ya hissə seçin", "Выберите разъём или деталь"],
   "Registered kind: {kind}.": ["Qeydiyyatlı növ: {kind}.", "Зарегистрированный тип: {kind}."],

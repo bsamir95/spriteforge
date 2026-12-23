@@ -50,7 +50,7 @@ try{
    const add=d.getByRole('button',{name:az?'Hissə əlavə et':'Add part',exact:true});await add.click();await add.click()
    const rows=d.locator('.modular-part')
    for(let i=0;i<recipe.parts.length;i++){
-    const row=rows.nth(i),part=recipe.parts[i];await row.locator('select').selectOption(part.sourceAssetId)
+    const row=rows.nth(i),part=recipe.parts[i];await row.locator('select').first().selectOption(part.sourceAssetId)
     await row.locator('input[type=text]').fill(part.name)
     for(const [j,value] of [...part.sourceAnchor,part.x,part.y].entries())await row.locator('input[type=number]').nth(j).fill(String(value))
    }

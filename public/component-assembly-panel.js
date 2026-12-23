@@ -271,15 +271,16 @@ export function openModularComponent({asset,api,change,getVersion,sameProject,t=
   const dialog=el('dialog'),work=el('section'),status=el('p'),list=el('div'),picture=el('div'),canvas=el('div'),image=el('img'),marks=el('div')
   dialog.className='modular-dialog';dialog.setAttribute('aria-label',t('Component sockets'));work.className='modular-work';status.setAttribute('role','status')
   picture.className='modular-pictures';canvas.className='modular-source-canvas';marks.className='modular-socket-marks';image.alt=t('Native source preview');image.style.width=asset.width+'px';image.style.height=asset.height+'px';canvas.style.width=asset.width+'px';canvas.style.height=asset.height+'px';canvas.append(image,marks);picture.append(canvas)
-  const definition=asset.modularComponent,kind=input(definition?.kind??'')
+  const definition=asset.modularComponent,kind=input(definition?.kind??''),zoom=el('select');zoom.append(...[1,2,4,8].map(v=>new Option(v+'×',String(v))));zoom.value=String(Math.max(asset.width,asset.height)<=64?4:Math.max(asset.width,asset.height)<=128?2:1)
   let selected=null,busy=false;const rows=[],initialVersion=getVersion()
   const verify=()=>{if(!sameProject()||getVersion()!==initialVersion)throw Error(t('Project changed; reopen Component sockets.'))}
   const sync=()=>{
+    const scale=Number(zoom.value);canvas.style.width=image.style.width=asset.width*scale+'px';canvas.style.height=image.style.height=asset.height*scale+'px';
     add.disabled=rows.length===16;marks.replaceChildren()
     for(const [i,r] of rows.entries()){
       r.legend.textContent=t('Socket {index}',{index:i+1});r.select.textContent=t(r===selected?'Selected socket':'Select socket');r.select.disabled=r===selected
       const x=r.x.valueAsNumber,y=r.y.valueAsNumber;if(!Number.isFinite(x)||!Number.isFinite(y))continue
-      const mark=el('span',String(i+1));mark.className='modular-socket-mark';mark.style.left=x+'px';mark.style.top=y+'px';mark.dataset.active=String(r===selected);marks.append(mark)
+      const mark=el('span',String(i+1));mark.className='modular-socket-mark';mark.style.left=x*scale+'px';mark.style.top=y*scale+'px';mark.dataset.active=String(r===selected);marks.append(mark)
     }
   }
   function addRow(s){
@@ -290,8 +291,8 @@ export function openModularComponent({asset,api,change,getVersion,sameProject,t=
     box.append(legend,field('Socket name',name),pair,field('Accepts component kinds (comma separated)',accepts),actions)
     rows.push(r);list.append(box);selected=r;box.addEventListener('focusin',()=>{selected=r;sync()});box.addEventListener('input',sync);sync()
   }
-  canvas.addEventListener('click',event=>{if(!selected)return;const b=canvas.getBoundingClientRect();selected.x.value=Math.round(Math.max(0,Math.min(asset.width,event.clientX-b.left)));selected.y.value=Math.round(Math.max(0,Math.min(asset.height,event.clientY-b.top)));sync()})
-  const add=button('Add socket',()=>addRow())
+  canvas.addEventListener('click',event=>{if(!selected)return;const b=canvas.getBoundingClientRect();selected.x.value=Math.max(0,Math.min(asset.width-1,Math.floor((event.clientX-b.left)/Number(zoom.value))));selected.y.value=Math.max(0,Math.min(asset.height-1,Math.floor((event.clientY-b.top)/Number(zoom.value))));sync()})
+  const add=button('Add socket',()=>addRow());zoom.onchange=sync
   const save=async(value)=>{
     if(busy)return;busy=true;work.inert=true
     try{verify();await change('modular_component.register',{assetId:asset.id,definition:value,expectedVersion:initialVersion});dialog.close()}catch(e){status.textContent=t(e.message??String(e))}finally{busy=false;work.inert=false}
@@ -304,7 +305,7 @@ export function openModularComponent({asset,api,change,getVersion,sameProject,t=
   });commit.className='primary'
   const removeDefinition=button('Clear component definition',()=>save(null));removeDefinition.disabled=!definition
   const actions=el('div');actions.className='modular-part-actions';actions.append(commit,removeDefinition)
-  work.append(field('Component kind',kind),el('p','Select a socket, then click its exact native pixel on the source or enter X/Y. Both parts must accept each other’s kinds.'),picture,list,add,actions,status)
+  work.append(field('Component kind',kind),el('p','Select a socket, then click its exact native pixel on the source or enter X/Y. Both parts must accept each other’s kinds.'),field('Source preview zoom',zoom),picture,list,add,actions,status)
   const header=el('header');header.className='modular-header';header.append(el('h2','Component sockets'),button('Close',()=>dialog.close()));dialog.append(header,el('p','Define reusable connection points without changing source pixels.'),work)
   dialog.addEventListener('close',()=>dialog.remove(),{once:true});document.body.append(dialog);dialog.showModal()
   for(const s of definition?.sockets??[])addRow(s);sync()
