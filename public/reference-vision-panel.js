@@ -139,7 +139,7 @@ export function openReferenceVision({asset,layer,api,change,sameTarget,manual,t=
   }
   function invalidateReview(){
     sequence++;review=null;correction=null;reviewBox.hidden=true;approval.checked=false;apply.disabled=true
-    suggestConsent.checked=reviseConsent.checked=false;syncProvider()
+    suggestConsent.checked=reviseConsent.checked=false;providerDraft.hidden=true;providerJson.value='';syncProvider()
     correctionDetails.hidden=true;correctionDetails.open=false;correctionImage.img.removeAttribute('src');correctionInput.value='';correctionNotes.value=''
     editor?.invalidateHighlight();reviewImage.img.removeAttribute('src');details.replaceChildren();partWarnings.textContent='';notice('')
   }
@@ -226,6 +226,7 @@ export function openReferenceVision({asset,layer,api,change,sameTarget,manual,t=
   correctionDetails.style.cssText='margin:8px 0;min-width:0'
   for(const area of [correctionInput,correctionNotes]){area.rows=5;area.style.cssText='display:block;width:100%;box-sizing:border-box;resize:vertical;white-space:pre-wrap'}
   correctionInput.maxLength=100000;correctionInput.spellcheck=false;correctionNotes.readOnly=true
+  correctionInput.addEventListener('input',()=>{reviseConsent.checked=false;syncProvider()})
   const correctionInputLabel=el('label','Paste revised proposal JSON'),correctionNotesLabel=el('label','Second-pass instructions and metadata')
   correctionInputLabel.className=correctionNotesLabel.className='control'
   correctionInputLabel.append(correctionInput);correctionNotesLabel.append(correctionNotes)
@@ -348,9 +349,9 @@ export function openReferenceVision({asset,layer,api,change,sameTarget,manual,t=
     el('p','If you choose to use a vision model, share only the downloaded PNG and JSON with that model yourself. Paste its JSON here. Manual review remains available without a provider.'))
   proposalDetails.append(el('p','Editing the original JSON resets visual corrections.'),inputLabel)
   packetBox.append(el('h3','1. Review or download the packet'),packetDetails,providerBox,proposalDetails,omitLabel,autoLabel,preview,editor.controls)
-  providerBox.append(el('h3','Optional configured vision service'),el('p','Only after your explicit confirmation, the current sprite’s visible composite PNG and minimized review evidence are sent to the displayed service. Token charges and service retention may apply. A successful suggestion replaces the local draft only; saving always requires separate approval.'),el('p','Protected pixels may still be visible in the sent image; protection prevents edits, not data sharing.'),suggestLabel,suggestButton,providerOutcome,providerDraft)
+  providerBox.append(el('h3','Optional configured vision service'),el('p','Only after your explicit confirmation, the current sprite’s visible composite PNG and region/coordinate evidence are sent to the displayed service in one request. Token charges and service retention may apply. A successful suggestion replaces the local draft only; saving always requires separate approval.'),el('p','Protected pixels may still be visible in the sent image; protection prevents edits, not data sharing.'),suggestLabel,suggestButton,providerOutcome,providerDraft)
   correctionDetails.append(el('summary','Optional second-pass correction'),el('p','Share these files with a vision model only if you choose. A revised proposal is a draft, not an automatic edit.'),row(downloadCorrectionPng,downloadCorrectionJson),correctionImage.scroller,correctionNotesLabel,correctionInputLabel,loadCorrection)
-  reviewBox.append(el('h3','2. Inspect and approve the separation'),row(reviewZoom),reviewImage.scroller,details,partWarnings,el('p','Optional provider revision sends the reviewed sprite evidence to the same displayed service. Charges and retention may apply. A successful revision replaces the draft only.'),revisionProviderStatus,el('p','Protected pixels may still be visible in the sent image; protection prevents edits, not data sharing.'),reviseLabel,reviseButton,revisionProviderOutcome,createCorrection,correctionDetails,approvalLabel,apply)
+  reviewBox.append(el('h3','2. Inspect and approve the separation'),row(reviewZoom),reviewImage.scroller,details,partWarnings,el('p','Optional provider revision sends the reviewed sprite image, previous proposal, coordinates and diagnostics to the same displayed service in one request. Charges and retention may apply. A successful revision replaces the draft only.'),revisionProviderStatus,el('p','Protected pixels may still be visible in the sent image; protection prevents edits, not data sharing.'),reviseLabel,reviseButton,revisionProviderOutcome,createCorrection,correctionDetails,approvalLabel,apply)
   packetBox.hidden=reviewBox.hidden=true
   const fallback=button('Use manual captured selections instead',()=>{if(!busy&&current()){modal.close();manual()}})
   work.append(providerStatus,modeLabel,create,packetBox,reviewBox)
