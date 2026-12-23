@@ -15,13 +15,13 @@ export const elevationSchema = z.strictObject({
   lateralRamps: z.array(z.strictObject({x:int(0,31),y:int(0,31),direction:z.enum(['east','west'])})).max(64).optional(),
   rock: z.enum(['granite','sandstone']).default('granite'),
   relief: z.literal('organic').optional(),
-  artRevision: z.union([z.literal(1),z.literal(2),z.literal(3)]).optional(),
+  artRevision: z.union([z.literal(1),z.literal(2),z.literal(3),z.literal(4)]).optional(),
 })
 const at = (r,x,y) => r.heights[y]?.[x] === undefined ? undefined : +r.heights[y][x]
 const key = (x,y) => x + ',' + y
 export function elevationRecipe(input) {
   const r = elevationSchema.parse(input)
-  check(!(r.artRevision>=2)||r.relief==='organic','Art revision 2 or 3 requires organic relief')
+  check(!(r.artRevision>=2)||r.relief==='organic','Art revision 2, 3 or 4 requires organic relief')
   check(r.heights.every(row => row.length === r.heights[0].length), 'Elevation rows must share a width')
   const seen = new Set()
   for (const [x,y] of r.ramps) {
@@ -148,6 +148,68 @@ function sculptedFace(x,y,d,total,r,grassTop,retaining){
   if(retaining)tone=Math.max(1,Math.min(4,tone-1))
   return p[Math.max(0,Math.min(6,tone))]
 }
+// Revision four: quieter stratified cliff faces and coherent compacted earth.
+// Shapes remain unchanged: shading is confined to existing face/slope/apron
+// pixels, so map projection and permitted movement do not become decorative
+// guesses. The lighting is consistently from upper left.
+const trackColors=['#68523d','#785e45','#8f7451','#9a805b','#a58860'].map(color)
+const blend=(a,b,t)=>[...a.slice(0,3).map((v,i)=>Math.round(v*(1-t)+b[i]*t)),255]
+function gradeTread(x,y,along,across,seed,grassTop,dir){
+ const center=16+Math.round(1.5*Math.sin(along/8+seed%7)*Math.sin(along*Math.PI/31))
+ const width=5.8+2.4*Math.sin(along*Math.PI/31)+.95*Math.sin(along/6+seed%9)*Math.sin(along*Math.PI/31)
+ const d=Math.abs(across-center),grain=hash(Math.floor(x/3)*719+Math.floor(y/3)*313+seed)
+ const broad=hash(Math.floor(x/9)*31+Math.floor(y/7)*97+seed)
+ const rim=width+.8*(broad%3-1)
+ if(d>rim+1)return grassTop
+ if(d>rim-.5)return blend(grassTop,trackColors[1],.37)
+ if(d>rim-2)return blend(grassTop,trackColors[across<center?2:0],.8)
+ const lit=dir==='west'?along>12:along<21
+ let tone=lit?3:2
+ if(grain%9===0)tone++
+ if(grain%13===0)tone--
+ if(broad%7===0)tone=Math.max(1,tone-1)
+ return trackColors[Math.max(1,Math.min(4,tone))]
+}
+function gradeFace(x,y,d,total,r,grassTop,retaining){
+ const p=rockPlanes[r.rock],t=total>1?d/(total-1):1
+ const lip=hash(Math.floor(x/6)*313+Math.floor(y/17)*31+r.seed)%10
+ const moss=hash(Math.floor(x/3)*211+Math.floor(y/9)*911+r.seed)%11
+ if(total>=3&&d===0&&lip!==0)return tint(grassTop,lip>4?32:15)
+ if(total>=7&&d===1&&lip>2)return tint(grassTop,moss>5?18:-5)
+ if(total>=10&&d===2&&lip>5)return tint(grassTop,-9)
+ if(retaining&&total>=12&&d<4+(lip%2)&&lip>4)return tint(grassTop,-15)
+ // Fractures vary across a large coherent band; some lean, some are nearly
+ // vertical, and only some have a short bright cleavage edge.
+ const phase=r.seed%71,lean=.35+.59*Math.sin(x/53+y/71+phase)
+ const u=x+d*lean+3*Math.sin(x/21+y/31+phase)
+ const base=Math.floor(u/34)
+ let closest=Infinity,second=Infinity,site=0,siteIndex=0
+ for(let i=base-1;i<=base+1;i++){
+  const n=hash(i*1019+Math.floor(y/48)*37+r.seed)
+  const center=i*34+5+n%24+d*((n%7)-3)*.055
+  const dist=Math.abs(u-center)
+  if(dist<closest){second=closest;closest=dist;site=center;siteIndex=i}
+  else if(dist<second)second=dist
+ }
+ const n=hash(siteIndex*113+r.seed),k=u-site
+ let tone=3+(n%3)-1
+ if(k<-5+n%5)tone++
+ else if(k>8+n%9)tone--
+ if(second-closest<2&&n%4!==1)tone=k<0?tone+1:tone-1
+ const cut=total*(.4+(n%7)*.035)+.28*k+2*Math.sin(x/13+phase)
+ if(total>=9&&n%3!==1&&Math.abs(k)<8+(n%8)){
+  const gap=d-cut
+  if(gap>=-1.0&&gap<.1)tone++
+  if(gap>=.1&&gap<1.6)tone--
+  if(gap>1.6&&n%3===0)tone--
+ }
+ if(d<3+(lip%2))tone++
+ if(t>.72)tone--
+ if(d>=total-(2+moss%3))tone--
+ if(d===total-1)tone=Math.min(tone,moss<4?0:1)
+ if(retaining)tone=Math.max(1,Math.min(3,tone-1))
+ return p[Math.max(0,Math.min(6,tone))]
+}
 // Sample nested bilinear level sets in world space; every tile center remains
 // on its declared level. Protected connectors retain exact cell boundaries.
 export function organicElevationField(input) {
@@ -188,7 +250,7 @@ export function organicGrade(r,field){
 }
 function renderOrganic(r) {
   const field=organicElevationField(r),{width:w,height:h,levels}=field,pad=r.rise*3
-  const refined=r.artRevision===2||r.artRevision===3
+  const refined=r.artRevision>=2
   const image=bitmap(w,h+pad), ramps=new Map(elevationConnectors(r).map(c=>[key(c.x,c.y),c.direction]))
   const grass=Array.from({length:8},(_,v)=>naturalMaterialTile('grass',S,r.seed,v))
   const lvl=(x,y)=>x<0||y<0||x>=w||y>=h?undefined:levels[y*w+x]
@@ -216,7 +278,10 @@ function renderOrganic(r) {
     if(refined&&(lvl(x,y+2)??level)<level&&!slope)c=tint(c,-10)
     if(refined&&(lvl(x,y-5)??level)>level&&!slope)c=tint(c,-8)
     if(!slope && (lvl(x,y-3)??level)>level) c=tint(c,-18)
-    if(slope) {
+    if(slope&&r.artRevision===4){
+      const along=slope==='south'?py:slope==='east'?px:S-1-px,across=slope==='south'?px:py
+      c=gradeTread(x,y,along,across,r.seed,c,slope)
+    }else if(slope) {
       const along=slope==='south'?py:slope==='east'?px:S-1-px,across=slope==='south'?px:py
       const mid=16+Math.round((slope==='south'?2:1)*Math.sin(along/10)), half=slope==='south'?10+Math.floor(along/18):12+Math.floor(along/22),d=Math.abs(across-mid)
       if(d<half)c=soil[1+(along<21?1:0)+(hash(Math.floor(x/7)+Math.floor(y/6)*179+r.seed)%9===0?1:0)]
@@ -238,15 +303,18 @@ function renderOrganic(r) {
       const rim=12+hash(Math.floor(y/4)*177+r.seed)%3
       if(near<rim&&d<half){
         const colorIndex=apron.high?2:0
-        c=soil[d>=half-2?0:hash(Math.floor(x/3)+Math.floor(y/3)*917+r.seed)%11===0?3:colorIndex]
+        if(r.artRevision===4){
+          const density=Math.max(.22,Math.min(.92,(half-d)*.22+(rim-near)*.035))
+          c=blend(c,trackColors[colorIndex===2?3:2],density)
+        }else c=soil[d>=half-2?0:hash(Math.floor(x/3)+Math.floor(y/3)*917+r.seed)%11===0?3:colorIndex]
       }else if(near<rim&&d===half)c=tint(c,-16)
     }
     set(image,x,sy,c)
     const drop=Math.max(0,grade(x,y)-nextGrade)
     const nextRamp=ramps.get(key(cx,(y+1)>>5)),retaining=(y%S===S-1)&&(nextRamp==='east'||nextRamp==='west')
     for(let d=0;d<drop;d++) {
-      let face=slope==='south'?c:r.artRevision===3?sculptedFace(x,y,d,drop,r,c,retaining):refined?facetedStone(x,d,drop,r):stonePixel(x,d,drop,r)
-      if(r.artRevision!==3&&slope!=='south'&&d===0&&hash(Math.floor(x/4)+r.seed+y*113)%3===0) face=tint(get(g,px,py),-26)
+      let face=slope==='south'?c:r.artRevision===4?gradeFace(x,y,d,drop,r,c,retaining):r.artRevision===3?sculptedFace(x,y,d,drop,r,c,retaining):refined?facetedStone(x,d,drop,r):stonePixel(x,d,drop,r)
+      if((r.artRevision??1)<3&&slope!=='south'&&d===0&&hash(Math.floor(x/4)+r.seed+y*113)%3===0) face=tint(get(g,px,py),-26)
       set(image,x,sy+1+d,face)
     }
   }
