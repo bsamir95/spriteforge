@@ -1,5 +1,12 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Edit building plan": ["Bina planını redaktə et", "Редактировать план здания"],
+  "The saved building plan opens as a new draft. Changes to the original artwork are not replaced or copied.": ["Saxlanmış bina planı yeni qaralama kimi açılır. Orijinal rəsmdəki düzəlişlər əvəz olunmur və köçürülmür.", "Сохранённый план открывается как новый черновик. Правки исходного рисунка не заменяются и не копируются."],
+  "Building constructor v1 requires native 1px Three-quarter pixel art; change the project style or use a separate project": ["Bina konstruktoru v1 dəqiq 1 px üçdəbir bucaqlı piksel üslubu tələb edir; layihə üslubunu dəyişin və ya ayrıca layihə açın.", "Конструктор v1 требует нативный пиксель-арт 1px в перспективе три четверти; измените стиль проекта или откройте отдельный проект."],
+  "Building constructor v1 requires Upper left light and Lower right shadow": ["Bina konstruktoru v1 sol-yuxarı işıq və sağ-aşağı kölgə tələb edir.", "Конструктор v1 требует свет сверху слева и тень снизу справа."],
+  "Building must fit a 256px native canvas": ["Bina 256 px piksel-dəqiq kətana sığmalıdır.", "Здание должно помещаться в нативный холст 256 пк."],
+  "Building construction changed; preview again": ["Bina konstruksiyası dəyişib; yenidən önizləyin.", "Конструкция изменилась; обновите предпросмотр."],
+
   "Use project palette": ["Layihənin palitrasını istifadə et", "Использовать палитру проекта"],
   "Duplicate building room ID": ["Bina otağının ID-si təkrarlanır.", "Повторяющийся ID комнаты."],
   "Building room extends outside the footprint canvas": ["Otaq bina planının sərhədlərindən kənara çıxır.", "Комната выходит за границы плана здания."],

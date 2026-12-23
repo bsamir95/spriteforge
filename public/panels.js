@@ -1128,9 +1128,10 @@ export async function panelAction(key, v, el) {
       return toast(t(key==='referenceLassoAdd'?'Trace an area to add to the selection. Escape cancels.':key==='referenceLassoRemove'?'Trace an area to subtract from the selection. No pixels are erased. Escape cancels.':key==='referenceLasso'?'Trace around the part, then release to close the selection. Escape cancels.':key==='referenceSelectAdd'?'Drag over the area to include it in the selection.':key==='referenceSelectRemove'?'Drag across the unwanted area to remove it from the selection, not the image.':'Drag over the area to select it. Reopen Reference Studio afterward.'))
     case 'referenceImport':
       return referenceImportDialog()
+    case 'editBuildingPlan':
     case 'buildingConstructor': {
       const projectId=s.projectId
-      return openBuildingConstructor({api,change,getVersion:()=>s.version,sameProject:()=>s.projectId===projectId,projectId,style:p.style,t})
+      return openBuildingConstructor({api,change,getVersion:()=>s.version,sameProject:()=>s.projectId===projectId,projectId,style:p.style,initialRecipe:key==='editBuildingPlan'?a?.buildingConstruction?.recipe:undefined,t})
     }
     case 'customCharacter':
       return customCharacterDialog(p)

@@ -2,7 +2,7 @@ import {t as translate} from './i18n.js'
 
 // Plan editing only: the native renderer, geometry validation, style decisions,
 // and editable layer generation are all performed by the versioned core tools.
-export function openBuildingConstructor({api,change,getVersion,sameProject,projectId,style,t=translate}){
+export function openBuildingConstructor({api,change,getVersion,sameProject,projectId,style,initialRecipe,t=translate}){
  const el=(tag,label)=>{const n=document.createElement(tag);if(label!==undefined)n.textContent=t(label);return n}
  const field=(label,node)=>{const row=el('label',label);row.className='control';node.setAttribute('aria-label',t(label));row.append(node);return row}
  const button=(label,fn)=>{const n=el('button',label);n.type='button';n.onclick=fn;return n}
@@ -102,14 +102,17 @@ export function openBuildingConstructor({api,change,getVersion,sameProject,proje
  const details=el('details');details.className='modular-recipe';details.append(el('summary','Reusable recipe (JSON)'))
  const recipeText=el('textarea');recipeText.setAttribute('aria-label',t('Recipe JSON'));recipeText.spellcheck=false;recipeText.rows=5
  const file=Object.assign(el('input'),{type:'file',accept:'.json,application/json'});file.setAttribute('aria-label',t('Open recipe JSON'))
+ function fillRecipe(r){
+   name.value=r.name;width.value=r.plan.width;height.value=r.plan.height
+   seed.value=r.appearance.seed;cellSize.value=r.appearance.cellSize;roofPitch.value=r.appearance.roofPitch;facade.value=r.appearance.facade;importedPalette=r.appearance.palette??null;customPaletteHint.hidden=!importedPalette;resetPalette.hidden=!importedPalette;customPaletteHint.textContent=t('This imported recipe preserves its named color palette.')
+   roomList.replaceChildren();rooms.length=0;next=1;selected=null;corner=null;drawMode=false;for(const room of r.plan.rooms)addRoom(room);syncControls();clear()
+ }
  const loadRecipe=()=>safe(async()=>{
    clear();verify();let envelope
    try{envelope=JSON.parse(recipeText.value)}catch{throw Error(t('Invalid building recipe.'))}
    if(envelope?.format!=='spriteforge.building-constructor.recipe.v1'||envelope.projectId!==projectId)throw Error(t('This recipe belongs to a different project.'))
    const {result,version}=await api('building_constructor.preview',{recipe:envelope.recipe,expectedVersion:initialVersion});verify();if(version!==initialVersion||!dialog.open)return
-   const r=result.recipe;name.value=r.name;width.value=r.plan.width;height.value=r.plan.height
-   seed.value=r.appearance.seed;cellSize.value=r.appearance.cellSize;roofPitch.value=r.appearance.roofPitch;facade.value=r.appearance.facade;importedPalette=r.appearance.palette??null;customPaletteHint.hidden=!importedPalette;resetPalette.hidden=!importedPalette;customPaletteHint.textContent=t('This imported recipe preserves its named color palette.')
-   roomList.replaceChildren();rooms.length=0;next=1;selected=null;corner=null;drawMode=false;for(const room of r.plan.rooms)addRoom(room);syncControls();clear();status.textContent=t('Recipe loaded. Preview before creating a draft.')
+   fillRecipe(result.recipe);status.textContent=t('Recipe loaded. Preview before creating a draft.')
  })
  file.onchange=async()=>{const f=file.files?.[0];if(!f)return;try{if(f.size>65536)throw Error();recipeText.value=await f.text();if(dialog.open)await loadRecipe()}catch{if(dialog.open){clear();status.textContent=t('Invalid building recipe.')}}finally{file.value=''}}
  const preview=button('Preview building',()=>safe(async()=>{
@@ -138,6 +141,6 @@ export function openBuildingConstructor({api,change,getVersion,sameProject,proje
  const controls=el('div');controls.className='modular-part-actions';controls.append(preview,commit)
  work.append(field('Name',name),layout,el('h3','Native rendering settings'),group(field('Seed',seed),field('Cell size (px)',cellSize),field('Roof pitch (px)',roofPitch),field('Facade material',facade)),customPaletteHint,resetPalette,el('p','The current project style guides the native renderer. The preview shows the actual output pixels, not a stretched mockup.'),controls,pictures,details,status)
  const header=el('header');header.className='modular-header';header.append(el('h2','Building Constructor'),button('Close',()=>dialog.close()))
- dialog.append(header,el('p','Design connected rooms and extensions on a footprint grid. Choose each roof and wall height; review the native pixel result before creating editable layers.'),work)
- dialog.addEventListener('close',()=>dialog.remove(),{once:true});document.body.append(dialog);dialog.showModal();syncControls()
+ dialog.append(header,...(initialRecipe?[el('p','The saved building plan opens as a new draft. Changes to the original artwork are not replaced or copied.')]:[]),el('p','Design connected rooms and extensions on a footprint grid. Choose each roof and wall height; review the native pixel result before creating editable layers.'),work)
+ dialog.addEventListener('close',()=>dialog.remove(),{once:true});document.body.append(dialog);dialog.showModal();if(initialRecipe)fillRecipe(initialRecipe);else syncControls()
 }

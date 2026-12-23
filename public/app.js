@@ -348,6 +348,7 @@ function inspector() {
     node.innerHTML = `<div class="props">
       <h3>${esc(a.name)}</h3>
       ${a.tileset ? B('makeMap', 'map', 'Build tilemap', 'outline', 'Build tilemap') : ''}
+      ${a.buildingConstruction?B('editBuildingPlan','blocks','Edit building plan','outline','Edit building plan'):''}
       <div class="row muted">${a.width} × ${a.height} px ${grow}v${a.version}</div>
       <div class="row">${esc(t(a.category))} ${grow}<span class="accent">${esc(t(a.status))}</span></div>
       <small data-asset-origin>${esc(t(origin))} · ${esc(a.perspective)}</small>
