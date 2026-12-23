@@ -93,6 +93,23 @@ test('rejects stale fingerprint, clipping, source anchor, duplicate layers, inva
  run('asset.update',{assetId:roof.id,patch:{perspective:'Isometric'}})
  reject(recipe,/native pixel\/world scale and perspective/)
  assert.equal(e.call('modular_assembly.apply',{recipe,expectedVersion:preview.reviewedVersion,fingerprint:preview.fingerprint}).error.code,'CONFLICT')
+ run('asset.update',{assetId:roof.id,patch:{perspective:run('asset.inspect',{assetId:wall.id}).result.asset.perspective}})
+ run('layer.update',{assetId:wall.id,layerId:wall.layerIds[0],patch:{visible:false}})
+ reject(recipe,/visible source layers/)
+ run('layer.update',{assetId:wall.id,layerId:wall.layerIds[0],patch:{visible:true}})
+ const empty=run('layer.create',{assetId:wall.id,name:'Empty module layer'}).result.layerId
+ reject({...recipe,parts:[{...part,layerIds:[empty]}]},/nonempty/)
+ run('layer.update',{assetId:wall.id,layerId:wall.layerIds[0],patch:{x:1}})
+ reject({...recipe,parts:[part]},/already clipped/)
+ run('layer.update',{assetId:wall.id,layerId:wall.layerIds[0],patch:{x:0}})
+ run('style.update',{patch:{palette:[colors[0]],locked:true}})
+ reject(recipe,/locked project palette/)
+ run('style.update',{patch:{palette:colors,locked:true}})
+ // Exact raw palette membership isn't enough if fractional opacity blends
+ // two palette colors; locked composite must also stay in that palette.
+ run('layer.update',{assetId:door.id,layerId:door.layerIds[1],patch:{opacity:0.5}})
+ reject(recipe,/locked project palette/)
+ reject({...recipe,parts:Array.from({length:12},()=>({...recipe.parts[2],layerIds:[door.layerIds[0],door.layerIds[1],wall.layerIds[0]]}))},/24 layers/)
 })
 test('SDK, CLI, REST and compact/lean MCP return same one PNG and reviewed modular recipe',async t=>{
  const dir=mkdtempSync(join(tmpdir(),'sf-module-')),database=join(dir,'pixels.sqlite')
