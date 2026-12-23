@@ -18,12 +18,13 @@ const tileCoordinate = int(0, stageSize - 1)
 const cell = z.tuple([tileCoordinate,tileCoordinate])
 const point = int(0, stageSize * tileSize)
 const collisionSpec = z.strictObject({ width: int(1,64), height: int(1,64) })
+const footprintSpec = z.strictObject({ dx: int(-256,256), dy: int(-256,256), width:int(1,64), height:int(1,64) })
 const sceneSchema = z.strictObject({
   mapId: id,
   spawn: cell,
   style: styleId.optional(),
   player: z.strictObject({ assetId: id }).optional(),
-  props: z.array(z.strictObject({ assetId: id, x: point, y: point, style: styleId.optional(), collision: collisionSpec.optional(), anchor: z.tuple([int(0,256),int(0,256)]).optional() })).max(32),
+  props: z.array(z.strictObject({ assetId: id, x: point, y: point, style: styleId.optional(), collision: collisionSpec.optional(), collisionFootprints:z.array(footprintSpec).min(1).max(4).optional(), anchor: z.tuple([int(0,256),int(0,256)]).optional() })).max(32),
   blocked: z.array(cell).max(stageSize ** 2),
 })
 const fields = { scene: sceneSchema.optional(), assetId: id.optional() }
@@ -121,11 +122,14 @@ function prepare(ctx, o) {
     check(!asset.atlasId && !asset.tileset && !asset.sceneStage &&
       asset.width<=256 && asset.height<=256 && asset.frames.length===1, 'Choose a static prop sprite up to 256×256')
     check(entry.x>=0 && entry.x<width && entry.y>0 && entry.y<height, 'Prop foot anchor is outside the map')
-    if (entry.collision) {
-      const rx=entry.collision.width/2, ry=entry.collision.height/2
-      check(entry.x-rx>=0 && entry.x+rx<=width && entry.y-ry>=0 && entry.y+ry<=height,
+    check(!(entry.collision && entry.collisionFootprints), 'Choose either a legacy collision or native collision footprints')
+    const footprints=entry.collisionFootprints??(entry.collision?[{...entry.collision,dx:0,dy:0}]:[])
+    for(const footprint of footprints) {
+      const rx=footprint.width/2, ry=footprint.height/2
+      const x=entry.x+footprint.dx,y=entry.y+footprint.dy
+      check(x-rx>=0 && x+rx<=width && y-ry>=0 && y+ry<=height,
         'Prop collision footprint extends outside the map')
-      const dx=Math.max(0,Math.abs(playerX-entry.x)-rx),dy=Math.max(0,Math.abs(playerY-entry.y)-ry)
+      const dx=Math.max(0,Math.abs(playerX-x)-rx),dy=Math.max(0,Math.abs(playerY-y)-ry)
       check(dx*dx+dy*dy>25, 'Player start overlaps a prop collision footprint')
     }
     check(!entry.style || asset.styleFamily, 'A prop style requires linked artwork')
@@ -259,7 +263,7 @@ register('scene.stage.export','Export a playable Godot 4 project or an offline P
       }
       Object.assign(entries,files,playerFrames,playerAudio)
       entries['scene.json']=jsonFile(manifest)
-      for (const [name,contents] of Object.entries(sceneGodotProjectFiles({ nativeTerrain: !!editable, animatedPlayer: !!actor, explicitPropAnchors: props.some(prop=>prop.anchor) }))) entries[name]=Buffer.from(contents,'utf8')
+      for (const [name,contents] of Object.entries(sceneGodotProjectFiles({ nativeTerrain: !!editable, animatedPlayer: !!actor, explicitPropAnchors: props.some(prop=>prop.anchor), multiPropFootprints:props.some(prop=>prop.collisionFootprints) }))) entries[name]=Buffer.from(contents,'utf8')
     }
     const archive=zip(entries,{mtime:new Date(2000,0,1)})
     return {...publicResult(p),target:o.target,terrainMode,data:archive.toString('base64'),mimeType:'application/zip',

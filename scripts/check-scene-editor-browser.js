@@ -94,6 +94,31 @@ try {
   assert.equal(scene.props.length, 1)
   assert.deepEqual(scene.props[0].collision, { width: 38, height: 12 })
   assert.deepEqual([scene.props[0].x, scene.props[0].y], [144,154])
+  // Edit existing scene via the GUI: replace one centered box with two local boxes.
+  await d.getByText('Selected prop collision', { exact: true }).click()
+  await btn('Remove prop collision').click()
+  await ready()
+  assert.equal(await d.locator('.stage-footprint-outline').count(),0)
+  for (const box of [{dx:-16,dy:-1,width:16,height:8},{dx:18,dy:-1,width:18,height:8}]) {
+    await d.getByLabel('Collision width (px)', { exact: true }).fill(String(box.width))
+    await d.getByLabel('Collision height (px)', { exact: true }).fill(String(box.height))
+    await d.getByLabel('Local footprint X offset (px)', { exact: true }).fill(String(box.dx))
+    await d.getByLabel('Local footprint Y offset (px)', { exact: true }).fill(String(box.dy))
+    await btn('Add local collision footprint').click()
+    await ready()
+  }
+  assert.equal(await d.locator('.stage-footprint-outline').count(),2)
+  assert.ok(await btn('Apply collision size').isDisabled())
+  await btn('Save scene').click()
+  await d.getByText('Saved changes to this scene.', { exact: true }).waitFor()
+  const [multiFile] = await Promise.all([page.waitForEvent('download'),btn('Download Phaser scene ZIP').click()])
+  const multi=JSON.parse(Buffer.from(unzipSync(await readFile(await multiFile.path()))['assets/scene.json']))
+  assert.deepEqual(multi.props[0].collisionFootprints,[{dx:-16,dy:-1,width:16,height:8},{dx:18,dy:-1,width:18,height:8}])
+  assert.ok(!Object.hasOwn(multi.props[0],'collision'))
+  await btn('Remove local collision footprint 1').click()
+  await ready()
+  assert.equal(await d.locator('.stage-footprint-outline').count(),1)
+
   assert.deepEqual(errors, [])
   console.log('Scene Editor Chromium: stage preview, prop placement/move/removal, blocked spawn rejection, save/reopen and Godot ZIP passed.')
 } finally {

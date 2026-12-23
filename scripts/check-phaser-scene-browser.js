@@ -72,7 +72,7 @@ try {
   assert.deepEqual(initial.props,manifest.props.map(p=>({x:p.x,y:p.y,depth:p.y,origin:p.anchor?[p.anchor[0]/p.width,p.anchor[1]/p.height]:[.5,1]})))
   assert.deepEqual(initial.blocks,[
     ...manifest.blocked.map(([x,y],i)=>({key:'tile-'+i,x:x*32,y:y*32,w:32,h:32})),
-    ...manifest.props.flatMap((p,i)=>p.collision ? [{key:'prop-'+i,x:p.x-p.collision.width/2,y:p.y-p.collision.height/2,w:p.collision.width,h:p.collision.height}] : []),
+    ...manifest.props.flatMap((p,i)=>p.collision ? [{key:'prop-'+i,x:p.x-p.collision.width/2,y:p.y-p.collision.height/2,w:p.collision.width,h:p.collision.height}] : (p.collisionFootprints??[]).map((box,j)=>({key:'prop-'+i+':'+j,x:p.x+box.dx-box.width/2,y:p.y+box.dy-box.height/2,w:box.width,h:box.height}))),
   ])
   await page.locator('canvas').focus()
   await page.evaluate(() => window.spriteforgeProof.terrainOnly(true))

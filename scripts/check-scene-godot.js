@@ -27,7 +27,7 @@ try {
   if (!manifest) throw new Error('Scene bundle missing scene.json')
   const { props, terrainMode, player } = JSON.parse(Buffer.from(manifest))
   const nativeTerrain = terrainMode === 'tilemap'
-  const templates = Object.entries(sceneGodotProjectFiles({ nativeTerrain, animatedPlayer: !!player, explicitPropAnchors: props?.some(prop=>prop.anchor) }))
+  const templates = Object.entries(sceneGodotProjectFiles({ nativeTerrain, animatedPlayer: !!player, explicitPropAnchors: props?.some(prop=>prop.anchor), multiPropFootprints:props?.some(prop=>prop.collisionFootprints) }))
   if (nativeTerrain) {
     const tileset = JSON.parse(Buffer.from(get('tileset.json')))
     const map = JSON.parse(Buffer.from(get('map.json')))

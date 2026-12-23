@@ -44,7 +44,12 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     '<input type="number" name="stageBoxW" min="1" max="64" step="1"></label>' +
     '<label class="control">' + label('Collision height (px)') +
     '<input type="number" name="stageBoxH" min="1" max="64" step="1"></label></div>' +
-    '<div class="row">' + btn('box','Apply collision size') + btn('clearBox','Remove prop collision') + '</div></details>' +
+    '<div class="row">' + btn('box','Apply collision size') + btn('clearBox','Remove prop collision') + '</div>' +
+    '<div class="split"><label class="control">' + label('Local footprint X offset (px)') +
+    '<input type="number" name="stageOffsetX" min="-256" max="256" step="1" value="0"></label>' +
+    '<label class="control">' + label('Local footprint Y offset (px)') +
+    '<input type="number" name="stageOffsetY" min="-256" max="256" step="1" value="0"></label></div>' +
+    '<div class="row">' + btn('addFootprint','Add local collision footprint') + '</div><div id="stage-local-footprints" class="muted"></div></details>' +
     '<label class="control" id="stage-saved-row">' + label('Saved scene') + '<select name="stageSaved" aria-label="' + label('Saved scene') +
       '">' + choices(saved) + '</select></label>' +
     '<p id="stage-save-mode" class="muted"></p>' +
@@ -101,7 +106,11 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     $('#stage-prop-style').hidden = !linked(scene?.props[f.placedProp.value])
     $('#stage-footprint').hidden = !scene?.props.length
     f.stageBoxW.disabled = f.stageBoxH.disabled = busy || !scene?.props.length
-    for (const key of ['box','clearBox']) $('[data-stage=' + key + ']').disabled = busy || !scene?.props.length
+    const selected=scene?.props[f.placedProp.value]
+    f.stageOffsetX.disabled=f.stageOffsetY.disabled=busy||!selected||!!selected.collision
+    $('[data-stage=box]').disabled=busy||!selected||!!selected.collisionFootprints
+    $('[data-stage=clearBox]').disabled=busy||!selected
+    $('[data-stage=addFootprint]').disabled=busy||!selected||!!selected.collision||(selected.collisionFootprints?.length??0)>=4
     $('[data-stage=open]').hidden = !saved.length
     $('#stage-saved-row').hidden=!saved.length
     const editing=saved.find(a=>a.id===editingId)
@@ -150,13 +159,12 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
       c.textContent = spawn ? '●' : hit ? '×' : list.length ? '·' : ''
       cells.append(c)
     }
-    for (const p of scene.props) {
-      if (!p.collision) continue
+    for (const p of scene.props) for(const box of p.collisionFootprints??(p.collision?[{...p.collision,dx:0,dy:0}]:[])) {
       const outline = document.createElement('span')
       outline.className = 'stage-footprint-outline'
       outline.setAttribute('aria-hidden','true')
-      const {width:w,height:h}=p.collision
-      outline.style.cssText = 'left:' + ((p.x-w/2)/(cols*tile)*100) + '%;top:' + ((p.y-h/2)/(height*tile)*100) +
+      const {width:w,height:h,dx,dy}=box
+      outline.style.cssText = 'left:' + ((p.x+dx-w/2)/(cols*tile)*100) + '%;top:' + ((p.y+dy-h/2)/(height*tile)*100) +
         '%;width:' + (w/(cols*tile)*100) + '%;height:' + (h/(height*tile)*100) + '%'
       cells.append(outline)
     }
@@ -169,6 +177,18 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     const collision = prop?.collision
     f.stageBoxW.value = collision?.width ?? 16
     f.stageBoxH.value = collision?.height ?? 12
+    f.stageOffsetX.value=0
+    f.stageOffsetY.value=0
+    const list=$('#stage-local-footprints')
+    list.replaceChildren(...(prop?.collisionFootprints??[]).map((box,i)=>{
+      const row=document.createElement('div')
+      const text=document.createElement('span')
+      text.textContent=(i+1)+': ('+box.dx+', '+box.dy+') · '+box.width+'×'+box.height+' '
+      const remove=document.createElement('button')
+      remove.type='button';remove.dataset.stageRemoveFootprint=String(i);remove.textContent='×';remove.setAttribute('aria-label',t('Remove local collision footprint')+' '+(i+1))
+      row.append(text,remove)
+      return row
+    }))
   }
   function syncProps(index = f.placedProp.value) {
     f.placedProp.replaceChildren(...(scene?.props ?? []).map((p, i) =>
@@ -288,11 +308,27 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     if (button?.dataset.applySceneStyle && state()) return applySceneStyle(button.dataset.applySceneStyle)
     const key = button?.dataset.stage
     if (key === 'makeMap') return openTileset?.()
+    if (button?.dataset.stageRemoveFootprint!==undefined) {
+      const prop=scene?.props[f.placedProp.value]
+      if (!prop?.collisionFootprints) return
+      prop.collisionFootprints.splice(Number(button.dataset.stageRemoveFootprint),1)
+      if (!prop.collisionFootprints.length)delete prop.collisionFootprints
+      syncFootprint();schedule();return
+    }
+    if(key==='addFootprint'){
+      const prop=scene?.props[f.placedProp.value]
+      if(!prop||prop.collision||(prop.collisionFootprints?.length??0)>=4)return
+      if(![f.stageBoxW,f.stageBoxH,f.stageOffsetX,f.stageOffsetY].every(input=>input.value!==''&&input.reportValidity()))return
+      const box={dx:Number(f.stageOffsetX.value),dy:Number(f.stageOffsetY.value),width:Number(f.stageBoxW.value),height:Number(f.stageBoxH.value)}
+      ;(prop.collisionFootprints??=[]).push(box)
+      syncFootprint();schedule();return
+    }
     if (key === 'box' || key === 'clearBox') {
       const prop = scene?.props[f.placedProp.value]
       if (!prop) return
-      if (key === 'clearBox') delete prop.collision
+      if (key === 'clearBox') {delete prop.collision;delete prop.collisionFootprints}
       else {
+        if (prop.collisionFootprints) return
         if (!f.stageBoxW.value || !f.stageBoxH.value || !f.stageBoxW.reportValidity() || !f.stageBoxH.reportValidity()) return
         prop.collision={width:Number(f.stageBoxW.value),height:Number(f.stageBoxH.value)}
       }

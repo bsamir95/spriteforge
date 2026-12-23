@@ -42,6 +42,21 @@ export function scenePhaserProjectFiles({ manifest, tileset, map, atlas, props =
           return sprite.setOrigin(anchor[0] / sprite.width, anchor[1] / sprite.height).setDepth(prop.y)`
     output['game.js'] = Buffer.from(output['game.js'].toString('utf8').replace(legacy, authored))
   }
+  if (manifest.props.some(prop => prop.collisionFootprints)) {
+    const legacy = "if (prop.collision) addBlocker(prop.x, prop.y, prop.collision.width, prop.collision.height, 'prop-' + index)"
+    const local = `${legacy}
+          if (prop.collisionFootprints !== undefined) {
+            requireFit(!prop.collision && Array.isArray(prop.collisionFootprints) && prop.collisionFootprints.length >= 1 && prop.collisionFootprints.length <= 4, 'Invalid local prop footprints.')
+            prop.collisionFootprints.forEach((box,i) => {
+              requireFit(box && [box.dx,box.dy,box.width,box.height].every(Number.isInteger) &&
+                Math.abs(box.dx)<=256 && Math.abs(box.dy)<=256 && box.width>=1 && box.width<=64 && box.height>=1 && box.height<=64, 'Invalid local prop footprint.')
+              const x=prop.x+box.dx,y=prop.y+box.dy
+              requireFit(x-box.width/2>=0 && y-box.height/2>=0 && x+box.width/2<=scene.width && y+box.height/2<=scene.height, 'Local prop footprint outside map.')
+              addBlocker(x,y,box.width,box.height,'prop-'+index+':'+i)
+            })
+          }`
+    output['game.js']=Buffer.from(output['game.js'].toString('utf8').replace(legacy,local))
+  }
   for (const { image } of manifest.props) {
     if (typeof image !== 'string' || !/^prop-[a-z0-9-]+[.]png$/i.test(image)) throw new Error('Invalid Phaser scene prop filename')
     const bytes = props instanceof Map ? props.get(image) : props[image]

@@ -682,9 +682,26 @@ function withPropAnchors(base) {
     .replace('not is_equal_approx(sprite.offset.y + sprite.texture.get_height(), 0)', 'not sprite.offset.is_equal_approx(-Vector2(sprite.get_meta("native_anchor")))')
     .replace('A prop is not bottom-anchored in the world Y-sort.', 'A prop does not use its native anchor in the world Y-sort.')
 }
-export function sceneGodotProjectFiles({ nativeTerrain = false, animatedPlayer = false, explicitPropAnchors = false } = {}) {
+function withPropFootprints(base) {
+  return base.replace('            solid(feet, Vector2(hit.width, hit.height), "prop " + str(props.size() - 1))',`            solid(feet, Vector2(hit.width, hit.height), "prop " + str(props.size() - 1))
+        var local_boxes: Variant = obj.get("collisionFootprints")
+        if local_boxes != null:
+            if hit != null or not local_boxes is Array or local_boxes.size() < 1 or local_boxes.size() > 4:
+                return fail("Invalid local prop footprints.")
+            for i in range(local_boxes.size()):
+                var box: Variant = local_boxes[i]
+                if not box is Dictionary or not integer(box.get("dx")) or not integer(box.get("dy")) or abs(box.dx) > 256 or abs(box.dy) > 256 or not integer(box.get("width")) or not integer(box.get("height")) or box.width < 1 or box.width > 64 or box.height < 1 or box.height > 64:
+                    return fail("Invalid local prop footprint.")
+                var center := feet + Vector2(box.dx, box.dy)
+                var extent := Vector2(box.width, box.height)
+                if not Rect2(Vector2.ZERO, bounds).encloses(Rect2(center - extent / 2, extent)):
+                    return fail("Local prop footprint outside the terrain.")
+                solid(center, extent, "prop " + str(props.size() - 1) + ":" + str(i))`)
+}
+export function sceneGodotProjectFiles({ nativeTerrain = false, animatedPlayer = false, explicitPropAnchors = false, multiPropFootprints = false } = {}) {
   const legacy = nativeTerrain ? nativeScript : script
-  const base = explicitPropAnchors ? withPropAnchors(legacy) : legacy
+  const anchored = explicitPropAnchors ? withPropAnchors(legacy) : legacy
+  const base = multiPropFootprints ? withPropFootprints(anchored) : anchored
   return {
     'project.godot': project,
     'scene-main.tscn': nativeTerrain ? nativeScene : scene,
