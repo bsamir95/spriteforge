@@ -22,7 +22,7 @@ export function openTerrainWorld({dialog,esc,api,change,download,s,selectedAsset
     '<div class="row world-toolbar"><label class="control">'+q('Engine target')+'<select name="worldEngine"><option value="godot">Godot</option><option value="phaser">Phaser</option><option value="tiled">Tiled</option></select></label>'+btn('engine','Export engine ZIP')+btn('motionExport','Export water motion ZIP')+btn('motionGodot','Export animated Godot ZIP')+'</div><p class="muted">'+q('Godot and Phaser exports are graph-step demos; Tiled exports a raster map with route objects, not a native editable tileset.')+'</p>'+
     '<div class="world-layout"><section><h3>'+q('Logical map')+'</h3>'+
     '<div class="world-brushes"><label class="control">'+q('Tool')+'<select name="worldTool">'+
-    [['height','Height'],['erase','Erase height'],['ramp','Ramp'],['remove-ramp','Remove ramp'],['soil','Soil brush'],['gravel','Gravel brush'],['flagstone','Flagstone brush'],['grass','Grass erase'],['path','Trail points'],['elevated-path','Elevated trail points'],['river','River points'],['lake','Lake outline'],['bridge','Bridge endpoints']].map(([v,l])=>'<option value="'+v+'">'+q(l)+'</option>').join('')+'</select></label>'+
+    [['height','Height'],['erase','Erase height'],['ramp','Ramp'],['remove-ramp','Remove ramp'],['soil','Soil brush'],['tilled','Tilled soil brush'],['gravel','Gravel brush'],['flagstone','Flagstone brush'],['grass','Grass erase'],['path','Trail points'],['elevated-path','Elevated trail points'],['river','River points'],['lake','Lake outline'],['bridge','Bridge endpoints']].map(([v,l])=>'<option value="'+v+'">'+q(l)+'</option>').join('')+'</select></label>'+
     '<label class="control">'+q('Ramp direction')+'<select name="worldRampDirection"><option value="south">'+q('South')+'</option><option value="east">'+q('East')+'</option><option value="west">'+q('West')+'</option></select></label>'+
     '<label class="control">'+q('Height')+'<input name="worldHeight" type="number" value="1" min="0" max="3"></label>'+
     '<label class="control">'+q('Elevated trail level')+'<select name="worldTrailLevel"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>'+
@@ -44,7 +44,7 @@ export function openTerrainWorld({dialog,esc,api,change,download,s,selectedAsset
   const status=message=>{if(active())$('#world-status').textContent=message}
   const clone=x=>JSON.parse(JSON.stringify(x))
   const tool=()=>e.worldTool.value
-  const materialTool=()=>['soil','gravel','flagstone','grass'].includes(tool())
+  const materialTool=()=>['soil','tilled','gravel','flagstone','grass'].includes(tool())
   const isFeature=()=>['path','elevated-path','river','lake','bridge'].includes(tool())
   function controls(){
     for(const b of form.querySelectorAll('[data-world]')){

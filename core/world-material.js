@@ -1,8 +1,8 @@
 import { z,int } from './registry.js'
 import { check,color,set } from './raster.js'
-export const materialMapSchema=z.array(z.string().regex(/^[gsvf]{4,24}$/)).min(4).max(24)
-export const materialStrokeSchema=z.strictObject({kind:z.enum(['grass','soil','gravel','flagstone']),points:z.array(z.tuple([int(0,23),int(0,23)])).min(1).max(400),radius:int(0,2).default(0),selection:z.enum(['stroke','fill']).default('stroke')})
-const codes={grass:'g',soil:'s',gravel:'v',flagstone:'f'}
+export const materialMapSchema=z.array(z.string().regex(/^[gsvft]{4,24}$/)).min(4).max(24)
+export const materialStrokeSchema=z.strictObject({kind:z.enum(['grass','soil','gravel','flagstone','tilled']),points:z.array(z.tuple([int(0,23),int(0,23)])).min(1).max(400),radius:int(0,2).default(0),selection:z.enum(['stroke','fill']).default('stroke')})
+const codes={grass:'g',soil:'s',gravel:'v',flagstone:'f',tilled:'t'}
 export function materialRows(recipe){
  const h=recipe.elevation.heights,w=h[0].length
  const rows=recipe.materials??h.map(()=> 'g'.repeat(w))
@@ -76,6 +76,7 @@ function texture(m,x,y,seed){
 export function drawWorldMaterial(output,x,y,pad,rows,seed,art){
  const cx=x>>5,cy=y>>5,m=rows[cy]?.[cx]
  if(!m||m==='g')return
+ if(m==='t'){const ink=tilledMaterial(rows,cx,cy,x,y,seed);if(ink)set(output,x,y+pad,ink);return}
  if(art==='landscape'){
   const ink=landscapeMaterial(rows,cx,cy,x,y,m,seed)
   if(ink)set(output,x,y+pad,ink)
@@ -206,4 +207,38 @@ function landscapeMaterial(rows,cx,cy,x,y,m,seed){
  const nearOther=[[-1,0,ix],[1,0,31-ix],[0,-1,iy],[0,1,31-iy]].some(([dx,dy,d])=>d<3&&at(cx+dx,cy+dy)!=='g'&&at(cx+dx,cy+dy)!==m)
  if(nearOther&&fine>.76)return p[4]
  return p[tone<.23?1:tone<.65?2:3]
+}
+
+// Optional tilled field: deliberate rectangular cultivation, not natural trail
+// erosion. Furrow bands live in world coordinates, so internal tile borders
+// are invisible. A compact soil rim stops rows cleanly at authored boundaries.
+const tilledTones=['#503a2b','#654833','#75553a','#86613f','#976e46','#a88053','#b99262'].map(color)
+function tilledMaterial(rows,cx,cy,x,y,seed){
+ const same=(u,v)=>rows[v]?.[u]==='t',ix=x&31,iy=y&31
+ let d=48
+ for(let ny=cy-1;ny<=cy+1;ny++)for(let nx=cx-1;nx<=cx+1;nx++){
+  if(same(nx,ny))continue
+  const dx=Math.max(0,nx*32-x,x-(nx*32+31)),dy=Math.max(0,ny*32-y,y-(ny*32+31))
+  d=Math.min(d,Math.hypot(dx,dy))
+ }
+ // The rim and clipped corners are intentional; no terrain outside the
+ // selected cells is changed, including adjacent paths, water and cliffs.
+ if(d<2)return null
+ for(const [sx,sy] of [[-1,-1],[-1,1],[1,-1],[1,1]]){
+  if(same(cx+sx,cy)||same(cx,cy+sy))continue
+  const u=sx<0?ix:31-ix,v=sy<0?iy:31-iy
+  if(u+v<7)return null
+ }
+ const broad=field(x,y,seed+302,37),fine=field(x,y,seed+303,8)
+ if(d<5)return tilledTones[d<3?1:broad>.7?4:3]
+ const row=Math.floor(y/8),band=y-row*8
+ // A dark groove, warm upper-left ridge face, and lower falloff.
+ // Small flecks share the ridge alignment; they cannot break its silhouette.
+ const bases=[1,2,4,5,4,3,2,1]
+ let tone=bases[band]
+ if((band===2||band===3)&&fine>.77)tone=Math.min(6,tone+1)
+ if(band===4&&fine<.28)tone--
+ if((band===1||band===6)&&hash(x>>2,row,seed+310)>.9)tone--
+ if(broad<.18&&band>=2&&band<=5)tone--
+ return tilledTones[tone]
 }

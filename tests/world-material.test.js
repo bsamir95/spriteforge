@@ -68,3 +68,24 @@ test('landscape material recipe round-trips through SDK and keeps the selected m
  const opened=await app.call('terrain.world.open',{assetId:saved.result.assetId})
  assert.equal(opened.result.data,p.result.data);assert.equal(opened.result.recipe.materialArt,'landscape')
 })
+
+test('tilled soil is a distinct field brush with world-space furrows and bounded native pixels',async t=>{
+ const materials=['gggggg','gttttg','gttttg','gttttg','gggggg','gggggg']
+ const recipe={...safe,elevation:{...safe.elevation,heights:Array(6).fill('000000')},materials,materialArt:'landscape'}
+ const a=renderWorld(recipe),base=renderWorld({...recipe,materials:undefined}),other=renderWorld({...recipe,elevation:{...recipe.elevation,seed:recipe.elevation.seed+1}})
+ assert.deepEqual(a.image,renderWorld(recipe).image);assert.notDeepEqual(a.image,other.image);assert.deepEqual(a.routing,base.routing)
+ const pad=a.metadata.originY
+ for(let y=0;y<192;y++)for(let x=0;x<192;x++)if(materials[y>>5][x>>5]!=='t')assert.deepEqual(get(a.image,x,y+pad),get(base.image,x,y+pad))
+ // Horizontal furrow periodicity crosses 32px cell boundaries without grass seams.
+ for(let x=40;x<150;x++)for(const y of [63,64,95,96])assert.notDeepEqual(get(a.image,x,y+pad),get(base.image,x,y+pad))
+ for(const x of [49,63,64,96,127,128,145]){
+  const ridge=get(a.image,x,67+pad),groove=get(a.image,x,64+pad)
+  assert.ok(ridge[0]>groove[0]+20)
+ }
+ const app=studio({database:':memory:'});t.after(()=>app.close())
+ const {result:edit}=await app.call('terrain.world.material_stroke',{recipe:safe,stroke:{kind:'tilled',points:[[1,1],[2,1]]}})
+ assert.deepEqual(edit.recipe.materials,['gggg','gttg','gggg','gggg'])
+ const saved=await app.call('terrain.world.save',{recipe:edit.recipe,fingerprint:edit.fingerprint,expectedVersion:(await app.call('workspace.inspect')).version})
+ const opened=await app.call('terrain.world.open',{assetId:saved.result.assetId});assert.equal(opened.result.data,edit.data)
+ await assert.rejects(app.call('terrain.world.material_stroke',{recipe:worldExample,stroke:{kind:'tilled',points:[[3,2],[12,6]]}}),/overlaps/)
+})

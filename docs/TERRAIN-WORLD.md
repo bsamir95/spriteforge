@@ -75,3 +75,5 @@ or the maximum 24px lip. Compare the one-level baseline fixture with
 `scripts/fixtures/world-waterfall-refined.json` (two levels, 48px drop).
 Both remain bounded two-cell grid-waterfall pilots rather than continuous
 elevated river networks.
+
+The optional `t` material code (`kind:'tilled'` in the material-stroke operation) renders deliberately aligned furrows for cultivated ground. Natural soil remains `s`. Rows share world coordinates across selected cells, end inside a compact soil rim, and follow the existing dry-ground safety policy. This is an authored ground texture, not a crop-state simulation.

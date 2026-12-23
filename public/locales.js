@@ -4,6 +4,7 @@ export const translations = {
   "Ramp direction": ["Rampa istiqaməti", "Направление пандуса"],
   "South": ["Cənub", "Юг"], "East": ["Şərq", "Восток"], "West": ["Qərb", "Запад"],
   "Export animated Godot ZIP": ["Animasiyalı Godot ZIP ixracı", "Экспорт анимированного Godot ZIP"],
+  "Tilled soil brush": ["Şumlanmış torpaq fırçası", "Кисть вспаханной почвы"],
   "Landscape": ["Təbii landşaft", "Ландшафт"],
   "Export engine ZIP": ["Mühərrik ZIP ixracı", "Экспорт ZIP движка"],
   "Export water motion ZIP": ["Su animasiyası ZIP ixracı", "Экспорт ZIP анимации воды"],
