@@ -48,6 +48,6 @@ try{
  const imported=(await s.call('project.import_file',{data:project.toString('base64')})).result.id
  for(const v of verified){
   assert.equal((await s.call('render.preview',{projectId:imported,assetId:v.assetId})).result.data,v.art)
-  console.log(v.key,'native authored project round-trip PASS',v.strokes,'strokes',v.layers,'layers',v.visible,'opaque pixels')
+  console.log(v.key,'native authored project round-trip PASS',v.strokes,'strokes',v.layers,'layers',v.visible,'nontransparent pixels')
  }
 }finally{await s.close()}
