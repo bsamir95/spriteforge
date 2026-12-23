@@ -39,3 +39,35 @@ test('prop kit diagnostic measures opaque visible tile scale, flags metadata/pal
  assert.equal(bad.ok,false)
  assert.equal(invoke('project.export_file').version,before)
 })
+
+test('prop kit diagnostic agrees across SDK CLI REST compact MCP',async t=>{
+ const {mkdtempSync,rmSync}=await import('node:fs')
+ const {tmpdir}=await import('node:os')
+ const {join}=await import('node:path')
+ const {spawnSync}=await import('node:child_process')
+ const {studio}=await import('../sdk.js')
+ const {testServer}=await import('../scripts/test-server.js')
+ const {Client}=await import('@modelcontextprotocol/sdk/client/index.js')
+ const {StdioClientTransport}=await import('@modelcontextprotocol/sdk/client/stdio.js')
+ const dir=mkdtempSync(join(tmpdir(),'sf-prop-kit-review-')),database=join(dir,'pixels.sqlite')
+ t.after(()=>rmSync(dir,{recursive:true,force:true,maxRetries:5}))
+ const sdk=studio({database})
+ const projectId=(await sdk.call('project.create',{name:'Scale review transports'})).result.id
+ const call=(tool,args={})=>sdk.call(tool,{projectId,...args})
+ await call('style.update',{patch:{palette:['#58804D'],locked:true,pixelScale:1,tileSize:32,worldScale:32,perspective:'Three-quarter'}})
+ const a=(await call('asset.create',{name:'Small plant',width:32,height:32})).result.asset
+ await call('draw.stroke',{assetId:a.id,layerId:a.layers[0].id,kind:'rectangle',filled:true,color:'#58804d',points:[[5,6],[22,29]]})
+ const args={projectId,items:[{assetId:a.id,heightTiles:[0.5,1]}]}
+ const tool='quality.review_prop_kit',expected=(await sdk.call(tool,args)).result
+ const server=await testServer(database),client=new Client({name:'kit-review-proof',version:'1'})
+ const env={...process.env,SPRITEFORGE_DB:database}
+ try{
+  const cli=spawnSync(process.execPath,['cli.js',tool,JSON.stringify(args)],{env,encoding:'utf8',maxBuffer:1_000_000})
+  assert.equal(cli.status,0,cli.stderr||cli.stdout);assert.deepEqual(JSON.parse(cli.stdout).result,expected)
+  const rest=await fetch(server.url+'/api/call',{method:'POST',headers:{'content-type':'application/json','x-studio':'editor'},body:JSON.stringify({tool,args})})
+  assert.equal(rest.status,200);assert.deepEqual((await rest.json()).result,expected)
+  await client.connect(new StdioClientTransport({command:process.execPath,args:['mcp.js','--compact','--lean'],env}))
+  const mcp=await client.callTool({name:'system.invoke',arguments:{projectId,tool,args:{items:args.items}}})
+  assert.ok(!mcp.isError,JSON.stringify(mcp));assert.deepEqual(mcp.structuredContent.result,expected)
+ }finally{await client.close();await server.stop();sdk.close()}
+})
