@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {parseVisionProposal,packetPrompt,overlapDiagnostic} from '../public/reference-vision-panel.js'
+import {parseVisionProposal,packetPrompt,overlapDiagnostic,visionProviderConsent,visionProviderUsage} from '../public/reference-vision-panel.js'
 
 const fingerprint='3'.repeat(64)
 const parts=[{name:'Wheel',regionIds:['r-a'],materialHint:'unknown'},
@@ -30,4 +30,13 @@ test('overlap diagnostics summarize native pair coordinates without losing the r
  assert.deepEqual(overlapDiagnostic(message),{uniquePixels:3,pairs:[{parts:['Lens','Frame'],count:3,first:[7,8],runs:[{y:8,x:7,width:3}]}]})
  assert.equal(overlapDiagnostic('Selected part regions overlap'),null)
  assert.equal(overlapDiagnostic('Selected part regions overlap: x'),null)
+})
+
+test('provider consent is explicit and bound to displayed startup destination/model',()=>{
+ const provider={enabled:true,provider:'openai-compatible',model:'configured-model',destinationHost:'localhost:8080',key:'never forward'}
+ assert.deepEqual(visionProviderConsent(provider,true),{provider:'openai-compatible',model:'configured-model',destinationHost:'localhost:8080',confirm:true})
+ assert.throws(()=>visionProviderConsent(provider,false))
+ assert.throws(()=>visionProviderConsent({...provider,enabled:false},true))
+ assert.throws(()=>visionProviderConsent({...provider,destinationHost:''},true))
+ assert.equal(visionProviderUsage({input_tokens:10,output_tokens:3,total_tokens:13,hidden:'secret',random:5}),'input_tokens: 10 · output_tokens: 3 · total_tokens: 13')
 })
