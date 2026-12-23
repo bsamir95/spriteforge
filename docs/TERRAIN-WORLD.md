@@ -94,3 +94,12 @@ by the saved December 22 output, not a pixel-exact recovery of lost source.
 Set `pathArt:"natural"` on a Terrain World recipe to select curved-trail renderer revision 3 for both ground and elevated cığırlar. This mode uses the existing variable-width curve raster and preserves its exact alpha coverage, bridge and ramp validation, and projected ownership. Warm earth, short discontinuous edge incursions, quiet compact soil tones and small seed-based clusters replace the continuous darker rim. Same-level elevated trail branches share a union render, so one branch cannot impose an artificial interior outline on another. Existing recipes without `pathArt` still replay revision 2. The standalone `terrain.trail.preview/save` also accepts `rendererRevision:3`.
 
 Reference principles: [SLYNYRD top-down tiles](https://www.slynyrd.com/blog/2019/8/27/pixelblog-20-top-down-tiles), [part 2](https://www.slynyrd.com/blog/2023/3/26/pixelblog-43-top-down-tiles-part-2) (restrained contrast, balanced reusable clusters). No third-party artwork was copied. This is an art-only revision; paved-junction geometry and round end caps are unchanged and remain a separate authoring concern.
+
+For new work, `elevation.artRevision:4` is an optional natural rock and
+earthen ramp finish, and `pathArt:"natural"` selects refined dirt paths
+(in both cases through the Terrain World controls or the shared recipe).
+The same-level path network is rendered together to avoid crossing outlines.
+Dirt routes terminate at the actual painted flagstone/tilled material
+boundary rather than drawing rounded ends over them. Graph, elevation,
+path geometry, collision, water and bridge rules are unchanged. Reopening
+older recipes does not silently opt them in.
