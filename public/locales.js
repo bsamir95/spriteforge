@@ -37,7 +37,7 @@ export const translations = {
   "Choose two to six eligible materials.": ["İkidən altıya qədər uyğun material seçin.", "Выберите от двух до шести подходящих материалов."],
   "Refresh the material examples first.": ["Əvvəl material nümunələrini yeniləyin.", "Сначала обновите примеры материалов."],
   "Material example method": ["Material nümunəsi üsulu", "Способ примера материала"],
-  "Appearance v2 (recommended)": ["Görünüş v2 (tövsiyə olunur)", "Внешний вид v2 (рекомендуется)"],
+  "Appearance v2 (experimental)": ["Görünüş v2 (eksperimental)", "Внешний вид v2 (экспериментальный)"],
   "Legacy examples (wood, glass, metal)": ["Köhnə nümunələr (taxta, şüşə, metal)", "Прежние примеры (дерево, стекло, металл)"],
   "Legacy example": ["Köhnə nümunə", "Прежний пример"],
   "Appearance v2: {newCount}; legacy only: {oldCount}": ["Görünüş v2: {newCount}; yalnız köhnə: {oldCount}", "Внешний вид v2: {newCount}; только старые: {oldCount}"],

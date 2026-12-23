@@ -16,7 +16,7 @@ export function openMaterialExamples({ asset,layer,api,change,sameProject,t=tran
   instructions.className='control'
   const descriptor=el('select'),descriptorLabel=el('label','Material example method')
   descriptorLabel.className='control';descriptorLabel.append(descriptor)
-  descriptor.append(new Option(t('Appearance v2 (recommended)'),'appearance-v2'),new Option(t('Legacy examples (wood, glass, metal)'),'legacy'))
+  descriptor.append(new Option(t('Appearance v2 (experimental)'),'appearance-v2'),new Option(t('Legacy examples (wood, glass, metal)'),'legacy'))
   const refill=()=>{choices.replaceChildren(new Option(t('Choose material'),''))
     for(const [value,name] of Object.entries(labels))if(descriptor.value==='appearance-v2'||oldLabels.includes(value))choices.append(new Option(t(name),value))
   }
@@ -43,7 +43,7 @@ export function openMaterialExamples({ asset,layer,api,change,sameProject,t=tran
     list.replaceChildren()
     for(const sample of r.result.examples){
       const item=el('li')
-      item.textContent=t('{material} example, {count} px',{material:t(labels[sample.material]??sample.material),count:sample.pixels})+' · '+t(sample.appearanceVersion===2?'Appearance v2 (recommended)':'Legacy example')+' '
+      item.textContent=t('{material} example, {count} px',{material:t(labels[sample.material]??sample.material),count:sample.pixels})+' · '+t(sample.appearanceVersion===2?'Appearance v2 (experimental)':'Legacy example')+' '
       item.append(button('Forget example',()=>run(async()=>{
         await change('material_samples.remove',{assetId:asset.id,exampleId:sample.id,expectedVersion:version})
         await load()
