@@ -1,0 +1,60 @@
+[
+  {
+    "width": 1440,
+    "locale": "en",
+    "fixture": "Controlled compressed native slate, explicit mask",
+    "r": {
+      "sourceLightnessSpan": 0.028,
+      "targetLightnessSpan": 0.3914,
+      "sourceToneCount": 5,
+      "targetToneCount": 5,
+      "minSourceLightnessGap": 0.007,
+      "collapsedEligibleTones": 0
+    },
+    "restoredPixels": 1113,
+    "groundTruthRGBAExact": true,
+    "profileAndSourceUnchanged": true,
+    "consentInvalidated": true,
+    "oneUndo": true,
+    "refused": [
+      {
+        "kind": "flat",
+        "reason": "Ordered contrast requires the exact same number of editable source and target tones"
+      },
+      {
+        "kind": "noisy",
+        "reason": "Ordered contrast requires the exact same number of editable source and target tones"
+      }
+    ],
+    "noOverflow": true
+  },
+  {
+    "width": 390,
+    "locale": "az",
+    "fixture": "Controlled compressed native slate, explicit mask",
+    "r": {
+      "sourceLightnessSpan": 0.028,
+      "targetLightnessSpan": 0.3914,
+      "sourceToneCount": 5,
+      "targetToneCount": 5,
+      "minSourceLightnessGap": 0.007,
+      "collapsedEligibleTones": 0
+    },
+    "restoredPixels": 1113,
+    "groundTruthRGBAExact": true,
+    "profileAndSourceUnchanged": true,
+    "consentInvalidated": true,
+    "oneUndo": true,
+    "refused": [
+      {
+        "kind": "flat",
+        "reason": "Ordered contrast requires the exact same number of editable source and target tones"
+      },
+      {
+        "kind": "noisy",
+        "reason": "Ordered contrast requires the exact same number of editable source and target tones"
+      }
+    ],
+    "noOverflow": true
+  }
+]

@@ -47,7 +47,7 @@ export function openReferenceStyleAdapt({asset,style,api,change,sameTarget,getVe
   try{await fn()}catch(e){if(modal.open){invalidate();status.textContent=errorText(e)}}
   finally{busy=false;work.inert=false;modal.removeAttribute('aria-busy');sync()}
  }
- const newPart=()=>({layerId:'',projectMaterial:'',mode:'auto',swatches:[],uniqueColors:0,pinned:'',outline:'',useDetail:false,detailPalette:''})
+ const newPart=()=>({layerId:'',projectMaterial:'',mode:'auto',swatches:[],uniqueColors:0,pinned:'',outline:'',useDetail:false,detailPalette:'',contrastPalette:''})
  const colorList=value=>value.split(/[\s,;]+/).map(s=>s.trim().toLowerCase()).filter(Boolean)
  function updateColor(part,key,c,checked){
   const values=new Set(colorList(part[key]));if(checked)values.add(c);else values.delete(c)
@@ -68,22 +68,25 @@ export function openReferenceStyleAdapt({asset,style,api,change,sameTarget,getVe
      part.swatches=(result.swatches??[]).filter(s=>hex.test(s.color));part.uniqueColors=result.uniqueColors??part.swatches.length;draw()
     })
    })
-   const role=select([['',t('Choose a project material')],...ramps.map(([k,v])=>[k,t(k[0].toUpperCase()+k.slice(1))+' · '+v.join(' ')])],part.projectMaterial,v=>{part.projectMaterial=v;part.useDetail=false;part.detailPalette='';invalidate();draw()})
-   const mode=select([['auto',t('Automatic tone range')],['absolute-lightness',t('Preserve absolute lightness')],['relative-lightness',t('Use full material contrast')]],part.mode,v=>{part.mode=v;invalidate()})
+   const role=select([['',t('Choose a project material')],...ramps.map(([k,v])=>[k,t(k[0].toUpperCase()+k.slice(1))+' · '+v.join(' ')])],part.projectMaterial,v=>{part.projectMaterial=v;part.useDetail=false;part.detailPalette='';part.contrastPalette='';invalidate();draw()})
+   const mode=select([['auto',t('Automatic tone range')],['absolute-lightness',t('Preserve absolute lightness')],['relative-lightness',t('Use full material contrast')],['restore-ordered-contrast',t('Restore compressed ordered tones')]],part.mode,v=>{part.mode=v;invalidate();draw()})
    row.append(field('Layer',layerSelect),field('Profile material',role),field('Tone mapping mode',mode))
    if(part.projectMaterial){const ramp=el('div');ramp.style.cssText='display:flex;flex-wrap:wrap;gap:4px;margin:8px 0';for(const c of ramps.find(([k])=>k===part.projectMaterial)?.[1]??[])ramp.append(chip(c));row.append(ramp)}
-   if(part.projectMaterial&&allowed.size>4){
-    const anchors=(ramps.find(([k])=>k===part.projectMaterial)?.[1]??[]).map(c=>c.toLowerCase())
-    const useDetail=el('input');useDetail.type='checkbox';useDetail.checked=part.useDetail
-    useDetail.onchange=()=>{part.useDetail=useDetail.checked;if(part.useDetail&&!part.detailPalette)part.detailPalette=anchors.join(', ');invalidate();draw()}
-    const detailField=field('Use extra material shades',useDetail);detailField.style.cssText='display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:8px;min-height:44px;max-width:100%';useDetail.style.cssText='width:20px;height:20px;flex:0 0 20px';detailField.prepend(useDetail);row.append(detailField)
-    if(part.useDetail){
-     row.append(el('p','Choose 5–12 project palette colors, including all four material anchors, in dark-to-light order. The project palette and material ramp stay unchanged.'))
-     const order=el('textarea');order.rows=2;order.value=part.detailPalette;order.style.cssText='width:100%;box-sizing:border-box;min-height:44px';order.oninput=()=>{part.detailPalette=order.value;invalidate()}
+   if(part.projectMaterial){
+    const restore=part.mode==='restore-ordered-contrast',anchors=(ramps.find(([k])=>k===part.projectMaterial)?.[1]??[]).map(c=>c.toLowerCase())
+    if(!restore&&allowed.size>4){
+     const useDetail=el('input');useDetail.type='checkbox';useDetail.checked=part.useDetail
+     useDetail.onchange=()=>{part.useDetail=useDetail.checked;if(part.useDetail&&!part.detailPalette)part.detailPalette=anchors.join(', ');invalidate();draw()}
+     const detailField=field('Use extra material shades',useDetail);detailField.style.cssText='display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:8px;min-height:44px;max-width:100%';useDetail.style.cssText='width:20px;height:20px;flex:0 0 20px';detailField.prepend(useDetail);row.append(detailField)
+    }
+    if(restore||part.useDetail&&allowed.size>4){
+     const key=restore?'contrastPalette':'detailPalette'
+     row.append(el('p',restore?'Choose 3–12 approved project colors, one for each remaining eligible source tone, in dark-to-light order. This expands existing compressed tones, not missing geometry or erased details. Flat or noisy sources may be refused.':'Choose 5–12 project palette colors, including all four material anchors, in dark-to-light order. The project palette and material ramp stay unchanged.'))
+     const order=el('textarea');order.rows=2;order.value=part[key];order.style.cssText='width:100%;box-sizing:border-box;min-height:44px';order.oninput=()=>{part[key]=order.value;invalidate()}
      const picker=select([['',t('Choose a project palette color')],...[...allowed].filter(c=>hex.test(c)).map(c=>[c,c])],'',()=>{})
-     const append=button('Add chosen shade',()=>{const c=picker.value;if(c&&!colorList(part.detailPalette).includes(c)){part.detailPalette=orderTones([...colorList(part.detailPalette),c]).join(', ');order.value=part.detailPalette;invalidate()}})
-     const sort=button('Sort selected tones dark to light',()=>{part.detailPalette=orderTones(colorList(part.detailPalette)).join(', ');order.value=part.detailPalette;invalidate()})
-     row.append(field('Choose a project palette color',picker),append,field('Ordered detail palette HEX colors',order),sort)
+     const append=button('Add chosen shade',()=>{const c=picker.value;if(c&&!colorList(part[key]).includes(c)){part[key]=orderTones([...colorList(part[key]),c]).join(', ');order.value=part[key];invalidate()}})
+     const sort=button('Sort selected tones dark to light',()=>{part[key]=orderTones(colorList(part[key])).join(', ');order.value=part[key];invalidate()})
+     row.append(field('Choose a project palette color',picker),append,field(restore?'Ordered contrast palette HEX colors':'Ordered detail palette HEX colors',order),sort)
     }
    }
    const details=el('details');details.open=!!(part.pinned||part.outline);details.append(el('summary','Preserve source and outline colors'))
@@ -140,7 +143,11 @@ export function openReferenceStyleAdapt({asset,style,api,change,sameTarget,getVe
    const pinnedColors=colorList(p.pinned),outlineColors=colorList(p.outline),all=[...pinnedColors,...outlineColors]
    if(all.some(c=>!hex.test(c))||new Set(all).size!==all.length||pinnedColors.length>32||outlineColors.length>16)throw Error(t('Use distinct #RRGGBB pinned and outline colors.'))
    const result={layerId:p.layerId,projectMaterial:p.projectMaterial,mode:p.mode,pinnedColors,outlineColors}
-   if(p.useDetail){
+   if(p.mode==='restore-ordered-contrast'){
+    const contrastPalette=colorList(p.contrastPalette)
+    if(contrastPalette.length<3||contrastPalette.length>12||contrastPalette.some(c=>!hex.test(c)||!allowed.has(c))||new Set(contrastPalette).size!==contrastPalette.length)throw Error(t('Choose 3–12 distinct approved project palette colors.'))
+    result.contrastPalette=contrastPalette
+   }else if(p.useDetail){
     const detailPalette=colorList(p.detailPalette),anchors=(ramps.find(([k])=>k===p.projectMaterial)?.[1]??[]).map(c=>c.toLowerCase())
     if(detailPalette.length<5||detailPalette.length>12||detailPalette.some(c=>!hex.test(c)||!allowed.has(c))||new Set(detailPalette).size!==detailPalette.length||!anchors.every(c=>detailPalette.includes(c)))throw Error(t('Choose 5–12 distinct project palette colors including all four material anchors.'))
     result.detailPalette=detailPalette
@@ -174,6 +181,10 @@ export function openReferenceStyleAdapt({asset,style,api,change,sameTarget,getVe
      el('p','All collapsed contrast edges: {before} → {after} (of {total})',{before:b.collapsedEdges,after:a.collapsedEdges,total:b.distinctEdges}),
      el('p','Reversed strong edges: {before} → {after}',{before:b.reversedStrongEdges,after:a.reversedStrongEdges}),
      el('p','These are measured neighboring contrasts, not a visual quality score.'))
+   }
+   if(part.contrastRestoration){
+    const r=part.contrastRestoration,shades=el('div');shades.style.cssText='display:flex;flex-wrap:wrap;gap:4px';for(const c of part.contrastPalette??[])shades.append(chip(c))
+    p.append(el('strong','Restored ordered contrast'),shades,el('p','Lightness span: {before} → {after}',{before:r.sourceLightnessSpan,after:r.targetLightnessSpan}),el('p','Eligible tones: {before} → {after}; collapsed: {count}',{before:r.sourceToneCount,after:r.targetToneCount,count:r.collapsedEligibleTones}),el('p','Only existing color structure is expanded; lost geometry is not restored.'))
    }
    const detail=el('details');detail.append(el('summary','Reviewed tone mappings'))
    const tones=el('ul');for(const item of part.mappingSummary??[]){const l=el('li');l.append(chip(item.from),document.createTextNode(' → '),chip(item.to),document.createTextNode(' · '+t('{count} pixels',{count:item.pixels})));tones.append(l)}

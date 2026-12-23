@@ -1,0 +1,7 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS: scene uses native editable Terrain TileMapLayer (120 cells), with no flattened backdrop.
+PASS: library player idle animates using authored milliseconds, sampled 4 walk frame indices while moving, and returns idle while input pushes into a solid.
+PASS: active CharacterBody2D walks from spawn and stops against 14 prop anchors, 0 blocked terrain tiles, 4 world edges (18 total).
+PASS: 13 props plus player share Godot Y-sort and bottom/foot anchors.
+PASS: CharacterBody2D walked 47+ px through the visible canopy region behind an anchored prop without collision.
