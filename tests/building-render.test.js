@@ -19,11 +19,19 @@ function inspect(v,allowed=Object.values(BUILDING_PALETTE)){
  assert.ok(v.pivot[0]>=0&&v.pivot[0]<v.width&&v.pivot[1]>=0&&v.pivot[1]<v.height)
  return im
 }
+function enclosedAlphaHoles(im){
+ const visited=new Uint8Array(im.w*im.h),q=[0];visited[0]=1
+ for(let i=0;i<q.length;i++){
+  const n=q[i],x=n%im.w,y=Math.floor(n/im.w)
+  for(const [u,v] of [[x-1,y],[x+1,y],[x,y-1],[x,y+1]])if(u>=0&&u<im.w&&v>=0&&v<im.h){const k=v*im.w+u;if(!visited[k]&&!im.data[k*4+3]){visited[k]=1;q.push(k)}}
+ }
+ let holes=0;for(let n=0;n<visited.length;n++)if(!visited[n]&&!im.data[n*4+3])holes++;return holes
+}
 test('native five roof modes give distinct deterministic geometry and locked palette',()=>{
  const roofs=['gable-x','gable-y','hip','shed','flat'],hashes=[]
  for(const roof of roofs){
   const rooms=[room('main',0,0,4,3,roof)],v=render(rooms,{seed:2}),w=render(rooms,{seed:2})
-  assert.equal(hash(v),hash(w));inspect(v);assert.ok(bounds(v.layers[2].image))
+  assert.equal(hash(v),hash(w));assert.equal(enclosedAlphaHoles(inspect(v)),0);assert.ok(bounds(v.layers[2].image))
   assert.equal(v.metadata.roofGroups.length,1);assert.equal(v.metadata.roofGroups[0].roof,roof)
   hashes.push(hash(v))
  }

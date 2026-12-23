@@ -248,6 +248,16 @@ export function renderBuilding(plan,appearance={},lockedPalette=undefined){
         quad(2,[x,y,a],[x+1,y,b],[x+1,y+1,z],[x,y+1,d],roofColor(g,x+.5,y+.5,a),.01)
       }
     }
+    // Close native cantilever corner patches wherever both orthogonal
+    // edges are exposed. Without this, the two independently extended edge
+    // strips can enclose a 1px transparent hole at a convex roof corner.
+    for(const c of g.cells)for(const [dx,dy] of [[-1,-1],[1,-1],[1,1],[-1,1]]){
+      if(groupByCell.has(KEY(c.x+dx,c.y))||groupByCell.has(KEY(c.x,c.y+dy)))continue
+      const x=(c.x+(dx>0?1:0))*cell,y=(c.y+(dy>0?1:0))*cell,z=top(g,x,y)-.5
+      quad(2,[x,y,z],[x+dx*2,y,z],[x+dx*2,y+dy*2,z],[x,y+dy*2,z],P.roofShade,.016)
+      quad(2,[x+dx*2,y,z-2],[x+dx*2,y+dy*2,z-2],[x+dx*2,y+dy*2,z],[x+dx*2,y,z],P.woodD,.016)
+      quad(2,[x,y+dy*2,z-2],[x+dx*2,y+dy*2,z-2],[x+dx*2,y+dy*2,z],[x,y+dy*2,z],P.woodD,.016)
+    }
     for(const e of g.edges){
       const n=e.neighbor&&groupByCell.get(KEY(e.neighbor.x,e.neighbor.y))
       for(let t=0;t<cell;t++){
