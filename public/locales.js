@@ -1,5 +1,10 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "One-off overlay": ["Birdəfəlik üst hissə", "Одиночная накладка"],
+  "Add overlay": ["Üst hissə əlavə et", "Добавить накладку"],
+  "Remove overlay": ["Üst hissəni sil", "Удалить накладку"],
+  "Optional one-off overlays are placed above the repeating rows without changing their native pixels.": ["İstəyə bağlı birdəfəlik üst hissələr orijinal piksellərini dəyişmədən təkrarlanan sıralardan yuxarı yerləşdirilir.", "Необязательные одиночные накладки помещаются над повторяемыми рядами без изменения исходных пикселей."],
+
   "Repeat modular span": ["Modul sırasını təkrarla", "Повторить модульный ряд"],
   "Repeated span": ["Təkrarlanan sıra", "Повторяемый ряд"],
   "Project changed; reopen Repeat modular span.": ["Layihə dəyişib; Modul sırasını təkrarla alətini yenidən açın.", "Проект изменился; снова откройте модульный ряд."],

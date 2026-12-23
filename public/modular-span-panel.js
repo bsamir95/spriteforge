@@ -25,7 +25,7 @@ export function openModularSpan({asset,assets,api,change,getVersion,sameProject,
   const pivotFields=group(field('Pivot X (px)',pivotX),field('Pivot Y (px)',pivotY));pivotFields.hidden=true
   const collX=num(0,0,255),collY=num(0,0,255),collW=num(1,1,256),collH=num(1,1,256)
   const collFields=group(field('Collision X (px)',collX),field('Collision Y (px)',collY),field('Collision width (px)',collW),field('Collision height (px)',collH));collFields.hidden=true
-  const trackRows=[];let approved=null,busy=false
+  const trackRows=[],overlayRows=[],overlayList=el('div');let approved=null,busy=false
   const initialVersion=getVersion()
   const verify=()=>{if(!sameProject()||getVersion()!==initialVersion)throw Error(t('Project changed; reopen Repeat modular span.'))}
   const clear=()=>{approved=null;commit.disabled=true;saveRecipe.disabled=true;pictures.replaceChildren();status.textContent=''}
@@ -89,17 +89,39 @@ export function openModularSpan({asset,assets,api,change,getVersion,sameProject,
     box.append(group(field('Track origin X (px)',originX),field('Track origin Y (px)',originY)),toggle('Set individual repeat count',ownCount),countField,r.repeat.section,stepHint,r.start.section,r.end.section,r.remove)
     trackRows.push(r);syncStep();updateRows()
   }
+  const overlaySources=assets.filter(supportsModularAssembly)
+  function addOverlay(data){
+    const box=el('fieldset'),source=el('select'),layers=el('div'),x=num(data?.x??0,-256,256),y=num(data?.y??0,-256,256),sx=num(data?.sourceAnchor?.[0]??0,0,256),sy=num(data?.sourceAnchor?.[1]??0,0,256),partName=Object.assign(el('input'),{type:'text',value:data?.name??'',maxLength:96})
+    box.className='modular-part';layers.className='modular-layers'
+    source.append(...overlaySources.map(a=>new Option(a.name+' ('+a.width+' × '+a.height+')',a.id)));source.value=data?.sourceAssetId??overlaySources[0].id
+    const r={box,source,layers,x,y,sx,sy,partName}
+    function refresh(picks){
+      const a=overlaySources.find(a=>a.id===source.value);sx.max=a.width;sy.max=a.height;layers.replaceChildren(el('strong','Visible source layers'))
+      for(const [i,l] of a.layers.filter(l=>l.visible&&l.opacity>0).entries()){
+        const cb=Object.assign(el('input'),{type:'checkbox',value:l.id,checked:picks?picks.includes(l.id):i<8});cb.setAttribute('aria-label',l.name);const row=el('label');row.className='toggle';row.append(cb,document.createTextNode(l.name));layers.append(row)
+      }
+    }
+    source.onchange=()=>{sx.value=sy.value=0;refresh();clear()}
+    const remove=button('Remove overlay',()=>{overlayRows.splice(overlayRows.indexOf(r),1);box.remove();addOverlayButton.disabled=false;clear()})
+    box.append(el('legend','One-off overlay'),field('Source asset',source),field('Optional part name',partName),layers,group(field('Source anchor X (px)',sx),field('Source anchor Y (px)',sy),field('Target X (px)',x),field('Target Y (px)',y)),remove)
+    overlayRows.push(r);refresh(data?.layerIds);overlayList.append(box);addOverlayButton.disabled=overlayRows.length>=24;clear()
+  }
   function collect(){
     syncCanvas()
-    const needed=[name,category,width,height,count,...(custom.checked?[pivotX,pivotY]:[]),...(collisionSwitch.checked?[collX,collY,collW,collH]:[]),...trackRows.flatMap(r=>[r.originX,r.originY,...(r.ownCount.checked?[r.trackCount]:[])])]
+    const needed=[name,category,width,height,count,...(custom.checked?[pivotX,pivotY]:[]),...(collisionSwitch.checked?[collX,collY,collW,collH]:[]),...trackRows.flatMap(r=>[r.originX,r.originY,...(r.ownCount.checked?[r.trackCount]:[])]),...overlayRows.flatMap(r=>[r.x,r.y,r.sx,r.sy])]
     if(!needed.every(n=>n.reportValidity()))return null
     const tracks=trackRows.map(r=>{
       const start=r.start.collect(),repeat=r.repeat.collect(),end=r.end.collect()
       if(!r.step||!r.step.some(Boolean))throw Error(t('Input and output sockets must define a nonzero step.'))
       return {origin:[r.originX.valueAsNumber,r.originY.valueAsNumber],step:r.step,...(r.ownCount.checked?{count:r.trackCount.valueAsNumber}:{}),...(start?{start}:{}),repeat,...(end?{end}:{})}
     })
-    const result={name:name.value.trim(),category:category.value.trim(),width:width.valueAsNumber,height:height.valueAsNumber,count:count.valueAsNumber,pivot:[pivotX.valueAsNumber,pivotY.valueAsNumber],tracks}
-    const total=tracks.reduce((acc,track)=>acc+(track.count??result.count)*track.repeat.layerIds.length+(track.start?.layerIds.length??0)+(track.end?.layerIds.length??0),0)
+    const overlays=overlayRows.map(r=>{
+      const layerIds=[...r.layers.querySelectorAll('input:checked')].map(n=>n.value)
+      if(!layerIds.length||layerIds.length>8)throw Error(t('Choose 1–8 layers per part, up to 24 layers in total.'))
+      return {sourceAssetId:r.source.value,layerIds,x:r.x.valueAsNumber,y:r.y.valueAsNumber,sourceAnchor:[r.sx.valueAsNumber,r.sy.valueAsNumber],...(r.partName.value.trim()?{name:r.partName.value.trim()}:{})}
+    })
+    const result={name:name.value.trim(),category:category.value.trim(),width:width.valueAsNumber,height:height.valueAsNumber,count:count.valueAsNumber,pivot:[pivotX.valueAsNumber,pivotY.valueAsNumber],tracks,...(overlays.length?{overlays}:{})}
+    const total=tracks.reduce((acc,track)=>acc+(track.count??result.count)*track.repeat.layerIds.length+(track.start?.layerIds.length??0)+(track.end?.layerIds.length??0),overlays.reduce((n,p)=>n+p.layerIds.length,0))
     if(total>24)throw Error(t('The expanded span allows at most 24 editable layers.'))
     if(collisionSwitch.checked){const [x,y,w,h]=[collX,collY,collW,collH].map(n=>n.valueAsNumber);if(x+w>result.width||y+h>result.height)throw Error(t('Collision must fit inside the output canvas.'));result.collision={x,y,width:w,height:h}}
     return result
@@ -117,7 +139,7 @@ export function openModularSpan({asset,assets,api,change,getVersion,sameProject,
     custom.checked=Boolean(r.pivot);pivotFields.hidden=!custom.checked;syncCanvas();if(r.pivot){pivotX.value=r.pivot[0];pivotY.value=r.pivot[1]}
     collisionSwitch.checked=Boolean(r.collision);collFields.hidden=!collisionSwitch.checked
     if(r.collision){const c=r.collision;[collX.value,collY.value,collW.value,collH.value]=[c.x,c.y,c.width,c.height]}
-    trackRows.length=0;list.replaceChildren();for(const track of r.tracks)addTrack(track);clear();status.textContent=t('Recipe loaded. Preview before creating a draft.')
+    trackRows.length=0;list.replaceChildren();for(const track of r.tracks)addTrack(track);overlayRows.length=0;overlayList.replaceChildren();addOverlayButton.disabled=false;for(const overlay of r.overlays??[])addOverlay(overlay);clear();status.textContent=t('Recipe loaded. Preview before creating a draft.')
   })
   const preview=button('Preview repeated span',()=>safe(async()=>{
     clear();verify();const recipe=collect();if(!recipe)return
@@ -133,11 +155,11 @@ export function openModularSpan({asset,assets,api,change,getVersion,sameProject,
   const saveRecipe=button('Download reviewed recipe',()=>{if(!approved)return;try{verify();const a=el('a'),url=URL.createObjectURL(new Blob([approved.recipeText],{type:'application/json'}));a.href=url;a.download='modular-span.recipe.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}catch(e){clear();status.textContent=e.message}});saveRecipe.disabled=true
   const file=Object.assign(el('input'),{type:'file',accept:'.json,application/json'});file.setAttribute('aria-label',t('Open recipe JSON'));file.onchange=async()=>{const f=file.files?.[0];if(!f)return;try{if(f.size>65536)throw Error();recipeText.value=await f.text();if(dialog.open)await loadRecipe()}catch{if(dialog.open){clear();status.textContent=t('Invalid recipe or source layers are missing in this project.')}}finally{file.value=''}}
   details.append(el('p','This recipe references the original project and its source layers. Preview again after loading.'),recipeText,saveRecipe,button('Load recipe',loadRecipe),field('Open recipe JSON',file))
-  const add=button('Add track',()=>addTrack())
+  const add=button('Add track',()=>addTrack()),addOverlayButton=button('Add overlay',()=>addOverlay())
   work.addEventListener('input',e=>{if(e.target!==recipeText&&e.target!==file)clear()});work.addEventListener('change',e=>{if(e.target!==recipeText&&e.target!==file)clear()})
   const controls=el('div');controls.className='modular-part-actions';controls.append(preview,commit)
   work.append(field('Name',name),field('Category',category),group(field('Canvas width (px)',width),field('Canvas height (px)',height),field('Repeat count',count)),
-    toggle('Custom output pivot',custom),pivotFields,toggle('Set collision rectangle',collisionSwitch),collFields,el('p','Tracks are independent rows from back to front. Native sockets determine each repeat step; use optional caps to finish the ends.'),list,add,controls,pictures,details,status)
+    toggle('Custom output pivot',custom),pivotFields,toggle('Set collision rectangle',collisionSwitch),collFields,el('p','Tracks are independent rows from back to front. Native sockets determine each repeat step; use optional caps to finish the ends.'),list,add,el('p','Optional one-off overlays are placed above the repeating rows without changing their native pixels.'),overlayList,addOverlayButton,controls,pictures,details,status)
   const header=el('header');header.className='modular-header';header.append(el('h2','Repeat modular span'),button('Close',()=>dialog.close()))
   dialog.append(header,el('p','Change the length by repeating registered modules without stretching pixels. Set the output canvas to fit the desired length, then preview.'),work)
   dialog.addEventListener('close',()=>dialog.remove(),{once:true});document.body.append(dialog);dialog.showModal();addTrack()
