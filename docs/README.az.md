@@ -48,6 +48,9 @@ Mənbə kodundan başladıqda layihələr `data/studio.sqlite` faylında saxlan�
 
 **Resurs kitabxanası → Reference Studio** bölməsində PNG/JPEG-i aç, ölçünü və layihənin palitrasını seç. İstədiyin hissəni kətanda əl ilə seç, lazım gələrsə rəngə görə daralt və **Material tonları** ilə üç tonu dəyiş. Nəticəni önizlə, redaktə olunan surəti saxla və PNG + JSON ixrac et. Orijinal yerində qalır.
 
+**Piksel təsvirini təkmilləşdir:** dəqiq/təxmini grid bərpası, seçilən piksel qüsurlarının diaqnostikası və təmizlənməsi, bütün kadrlar üçün vahid adaptiv palitra (2–64 rəng). Əvvəl/sonra görüntüsü və RGBA/rəng fərqlərini yoxla, yalnız təsdiqlənmiş ayrıca redaktə olunan nüsxəni saxla. Orijinal dəyişmir, API açarı tələb olunmur. Bu alətlər semantik AI rəssamı deyil; qeyri-müəyyən grid-də imtina edilir. [İş axını və sınaqlar](PIXEL-ART-REFINEMENT.az.md).
+
+
 **Seçimli Vision AI (eksperimental):** qurulmuş xidmətə yalnız açıq təsdiqlə görünən sprite sübutu göndərilə bilər. Cavab yerli maska və qoruma qaydaları ilə yoxlanılır; bir nüsxə saxlamaq ayrıca təsdiq tələb edir. Canlı hesabla sınaq yox, lokal mock sınağı aparılır. [Quraşdırma və məhdudiyyətlər](VISION-PROVIDER.az.md).
 
 Avtomatik hissə təklifi sınaq mərhələsindədir. Fənərdə metalın konturu taxta və şüşə ilə eyni rəngi paylaşdığı üçün avtomatik seçim nəticə vermədi. Əl ilə seçim və rəng filtri palitra hazırlığından sonra **189 metal pikselini** dəyişdi, taxta ilə şüşənin **805 pikseli** isə olduğu kimi qaldı.

@@ -30,6 +30,16 @@ Bring your own PNG or JPEG into [Reference Studio](#reference-studio).
 2. Select the area with the freehand lasso or rectangle. Refine it with add/subtract, **Keep selected colors**, or **Trim transparent from selection**. Save protected areas to skip them in supported adjustments.
 3. Open **Material tones** to map shadow, midtone, and highlight. Pick explicit colors or use a named project material ramp. The project ramp can map all four authored source shades when you opt in. Preview, save an editable copy, then export PNG + JSON or the editable project. The source stays intact.
 
+### Pixel Art Refinement (local, no API key)
+
+- **Recover native pixel grid** restores exact integer nearest-neighbor enlargement without changing visible RGBA. **Review approximate pixel grid** is a separate, explicitly lossy option for a strongly supported grid with sparse errors; it reports pixel and alpha changes and refuses weak evidence.
+- **Inspect pixel defects** marks partial alpha, disconnected small components and possible mixed-grid/blended edges. Choose exact pixels to clean; it never removes all suspicious marks automatically. Load a PNG/JPEG or use an eligible current static raster asset.
+- **Adaptive shared palette** selects 2–64 colors across unique native animation drawings, keeps explicitly pinned colors, respects a locked project palette, and preserves alpha. Layered or animated copies require an explicit raster-bake acknowledgment. Compare color-loss metrics before saving.
+
+![Original Herbalist, two controlled test defects, protected regions, and repaired native sprite, rendered at 4×](docs/images/native/refinement-diagnostic-proof.png)
+
+Each reviewed change creates a separate editable draft and one Undo. Existing assets are not overwritten. These tools are deterministic pixel processing, not a generative pixel-art model or automatic reconstruction of arbitrary AI images. [Refinement workflow, limits and verification (AZ)](docs/PIXEL-ART-REFINEMENT.az.md).
+
 **Use manual selection as the default.** **Suggest a sprite part** is experimental: it may refuse a suggestion when adjoining materials share ink. It doesn't recognize arbitrary objects, recreate source layers, or automatically repaint proportions or camera angles. Style profiles are opt-in; not every tool uses every profile field.
 
 **Optional Vision AI (experimental).** The configured Vision service can propose parts from a local evidence packet after an explicit send confirmation. SpriteForge checks the returned JSON, native masks, current project version and protected pixels locally; a separate approval is required to save an editable copy. One optional, explicitly confirmed second-pass request uses the exact previous review evidence. The manual PNG/JSON workflow works without credentials. The provider adapters and review workflow are exercised with loopback/fixture tests; live model accounts and semantic recognition quality require separate verification. [Vision provider configuration](docs/VISION-PROVIDER.az.md).

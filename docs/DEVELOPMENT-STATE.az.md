@@ -95,3 +95,7 @@ Mərhələ 3: pixel_refinement.diagnostic_inspect/preview/create_copy. 9/9 norma
 ## Pixel Art Refinement — nəzarətli təxmini şəbəkə
 
 Mərhələ 4: pixel_refinement.approx_grid_inspect/preview/create_copy; ayrıca explicit lossy review, ölçülmüş RGBA/alpha/visibility fərqi; exact Unzoom davranışı dəyişmir. 15/15 dəqiq+təxmini fokus test, SDK/CLI/compact lean MCP, EN1440/AZ390 actual browser. Real authored herbalist 4× və 5 kontrollu qüsur: 58×57 native crop, orijinal RGBA/PNG ilə tam eyni. Təxmini analiz zəif və yüksək zədədə imtina edir. Növbəti yekun vertical workflow, cari native asset source rahatlığı və regression.
+
+## Pixel Art Refinement — vertikal iş axını
+
+Mərhələ 5: current static source seçimi, sourceAssetId/version bağlanmış reviewed fingerprint və static metadata-preserving copy. Normal 10/10 diagnostic plus 2/2 SDK iş axını/benchmark; EN1440/AZ390 current asset, fayla switch, pivot/anchor/collision, source və Undo sınağı. Actual Godot 4.8 native PNG/RGBA, 1:1 texture, pivot/collider translation və physics hit/clear; raw PNG metadata avtomatik bərpa edilmir, explicit crop translation. README, AZ README və roadmap mövcud alətləri təkrar etməmək üçün update, real fixture şəkilləri. Provider adapterləri əvvəlcədən mövcuddur; canlı açar/model yoxlanılmayıb. Yeni scope lokal deterministic Pixel Art Refinement, semantik generasiya və material/perspektiv reconstruction deyil. Main-ə merge/push/release yoxdur.

@@ -1139,8 +1139,8 @@ export async function panelAction(key, v, el) {
       document.body.classList.remove('mobile-left','mobile-right')
       return toast(t(key==='referenceLassoAdd'?'Trace an area to add to the selection. Escape cancels.':key==='referenceLassoRemove'?'Trace an area to subtract from the selection. No pixels are erased. Escape cancels.':key==='referenceLasso'?'Trace around the part, then release to close the selection. Escape cancels.':key==='referenceSelectAdd'?'Drag over the area to include it in the selection.':key==='referenceSelectRemove'?'Drag across the unwanted area to remove it from the selection, not the image.':'Drag over the area to select it. Reopen Reference Studio afterward.'))
     case 'pixelDiagnostics': {
-      const projectId=s.projectId
-      return openPixelDiagnostics({api,change,getVersion:()=>s.version,sameProject:()=>s.projectId===projectId,t})
+      const projectId=s.projectId,assetId=a?.id
+      return openPixelDiagnostics({asset:a,api,change,getVersion:()=>s.version,sameProject:()=>s.projectId===projectId,sameTarget:()=>s.projectId===projectId&&s.id===assetId,t})
     }
     case 'adaptivePalette': {
       const projectId=s.projectId,assetId=a?.id

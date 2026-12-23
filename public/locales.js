@@ -1,5 +1,12 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Use current native asset": ["Cari orijinal ölçülü obyektdən istifadə et", "Использовать текущий нативный объект"],
+  "Selected file: {name}": ["Seçilmiş fayl: {name}", "Выбранный файл: {name}"],
+  "Current native asset: {name}": ["Cari orijinal ölçülü obyekt: {name}", "Текущий нативный объект: {name}"],
+  "Current asset changed; load its native pixels again.": ["Cari obyekt dəyişdi; orijinal piksellərini yenidən yükləyin.", "Текущий объект изменился; загрузите нативные пиксели снова."],
+  "Choose a standalone static single-layer raster asset.": ["Müstəqil statik birqatlı raster obyekt seçin.", "Выберите автономный статический однослойный растровый объект."],
+  "Current asset input supports standalone static single-layer raster artwork without saved masks or links. A reviewed copy preserves its static canvas, anchor, pivot and collision metadata.": ["Cari obyekt girişi saxlanılmış maskaları və əlaqələri olmayan müstəqil statik birqatlı raster üçün mümkündür. Yoxlanmış nüsxə statik kətan, anchor, pivot və collision metadata-sını qoruyur.", "Текущий объект поддерживает автономный статический однослойный растр без сохранённых масок или связей. Проверенная копия сохраняет холст, привязку, центр и коллизию."],
+
   "Review approximate pixel grid": ["Təxmini piksel şəbəkəsini yoxla", "Проверить приблизительную пиксельную сетку"],
   "Approximate native pixels": ["Təxmini yerli piksellər", "Приблизительные нативные пиксели"],
   "Recovered grid at matching scale": ["Eyni miqyasda bərpa edilmiş şəbəkə", "Восстановленная сетка в том же масштабе"],

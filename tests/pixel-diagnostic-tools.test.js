@@ -98,3 +98,49 @@ test('actual SDK CLI compact lean MCP diagnostic/preview/copy have identical PNG
    assert.ok(inspect.every(x=>x===inspect[0]));assert.ok(preview.every(x=>x===preview[0]))
  }finally{await client.close();sdk.close()}
 })
+
+test('current native source preserves static metadata and rejects stale, unrelated or animated source',t=>{
+ const e=new Engine(':memory:');t.after(()=>e.store.db.close())
+ const call=(name,args={})=>{const r=e.call(name,args);assert.ok(r.ok,r.error?.message);return r}
+ const b=bitmap(16,16);set(b,5,5,[30,40,50,64]);set(b,8,8,[60,70,80,255])
+ const data=png(b).toString('base64')
+ const sourceAssetId=call('image.import',{name:'Native panel',category:'UI',png:data,provenance:'original artist source',license:'CC0'}).result.assetId
+ const patch={pivot:[.25,.75],anchor:[.5,.875],collision:{x:1,y:2,width:8,height:7},nineSlice:[2,3,2,3],
+   pixelScale:2,tileSize:16,worldScale:32,perspective:'Top down',tags:['panel']}
+ call('asset.update',{assetId:sourceAssetId,patch})
+ call('timeline.selection',{assetId:sourceAssetId,indices:[0],operation:'update',duration:225,tag:'Static'})
+ call('sfx.assign_frame',{assetId:sourceAssetId,index:0,event:'click',preset:'stone-impact'})
+ call('game.frame_boxes',{assetId:sourceAssetId,index:0,hitboxes:[{name:'hit',x:1,y:2,width:3,height:4}],hurtboxes:[]})
+ call('game.socket',{assetId:sourceAssetId,name:'held',point:[5,6]})
+ const source=e.store.load('woodland').p.assets[sourceAssetId]
+ const d=call('pixel_refinement.diagnostic_inspect',{data,sourceAssetId})
+ assert.equal(d.result.sourceAssetId,sourceAssetId);assert.equal(d.result.sourceMetadataPreserved,true)
+ const args={data,sourceAssetId,action:'make-opaque',indices:[85],expectedVersion:d.version}
+ const p=call('pixel_refinement.diagnostic_preview',args)
+ assert.equal(p.result.sourceAssetVersion,source.version)
+ assert.equal(p.result.sourceProvenanceSha256,digest('original artist source'))
+ const other=bitmap(16,16);set(other,5,5,[30,45,50,64]);set(other,8,8,[60,70,80,255])
+ const mismatch=e.call('pixel_refinement.diagnostic_inspect',{data:png(other).toString('base64'),sourceAssetId})
+ assert.equal(mismatch.error.code,'CONFLICT')
+ assert.equal(e.call('pixel_refinement.diagnostic_create_copy',{...args,sourceAssetId:undefined,fingerprint:p.result.fingerprint}).ok,false)
+ const created=call('pixel_refinement.diagnostic_create_copy',{...args,fingerprint:p.result.fingerprint})
+ const copied=e.store.load('woodland').p.assets[created.result.assetId]
+ for(const [k,v] of Object.entries(patch))assert.deepEqual(copied[k],v,k)
+ for(const k of ['category','styleId','styleVersion','license'])assert.deepEqual(copied[k],source[k],k)
+ for(const k of ['duration','tag','event','sfx'])assert.deepEqual(copied.frames[0][k],source.frames[0][k],k)
+ assert.deepEqual(copied.frames[0].gameplay,{hitboxes:[{name:'hit',x:1,y:2,width:3,height:4}],hurtboxes:[],
+   resolvedSockets:[{name:'held',x:5,y:6,angle:0}]})
+ assert.deepEqual(copied.references,[sourceAssetId])
+ assert.deepEqual(e.store.load('woodland').p.assets[sourceAssetId],source)
+ assert.equal(call('render.preview',{assetId:copied.id}).result.data,p.result.data)
+ // A metadata-only revision invalidates the old review, even with identical pixels.
+ call('asset.update',{assetId:sourceAssetId,patch:{pivot:[.5,.5]}})
+ assert.equal(e.call('pixel_refinement.diagnostic_create_copy',{...args,fingerprint:p.result.fingerprint}).error.code,'CONFLICT')
+ call('selection.create_mask',{assetId:sourceAssetId,mode:'rectangle',x:5,y:5,width:1,height:1})
+ call('protected_regions.save',{assetId:sourceAssetId,name:'Intentional detail'})
+ call('selection.create_mask',{assetId:sourceAssetId,mode:'clear'})
+ assert.match(e.call('pixel_refinement.diagnostic_inspect',{data,sourceAssetId}).error.message,/standalone static/)
+ call('history.undo');call('history.undo');call('history.undo')
+ call('timeline.selection',{assetId:sourceAssetId,indices:[0],operation:'duplicate'})
+ assert.match(e.call('pixel_refinement.diagnostic_inspect',{data,sourceAssetId}).error.message,/standalone static/)
+})

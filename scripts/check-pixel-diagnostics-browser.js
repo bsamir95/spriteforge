@@ -60,8 +60,37 @@ try{
    const sv=pending('pixel_refinement.diagnostic_create_copy');await (await btn('Save reviewed pixel cleanup copy')).click();const saved=await done(sv);await d.waitFor({state:'hidden'})
    assert.equal(saved.version,before.version+1);assert.equal((await api('render.preview',{assetId:saved.result.assetId})).result.data,reviewed.result.data)
    await change('history.undo');assert.equal((await api('workspace.inspect')).result.assets.length,before.result.assets.length)
+   // Real current native asset workflow (no download/re-upload to diagnose).
+   const imp=pending('image.import');await page.locator('#import').setInputFiles({name:'Current native QA cart.png',mimeType:'image/png',buffer:input})
+   const imported=await done(imp),currentId=imported.result.assetId
+   await page.waitForFunction(id=>import('/app.js').then(a=>a.s.id===id&&a.s.p.assets.some(a=>a.id===id)),currentId)
+   await change('asset.update',{assetId:currentId,patch:{pivot:[.25,.75],anchor:[.5,.8],collision:{x:4,y:34,width:50,height:12},pixelScale:1}})
+   const sourceMeta=(await api('asset.inspect',{assetId:currentId})).result.asset
+   const currentBefore=await api('workspace.inspect'),current=await open()
+   const cur=pending('pixel_refinement.diagnostic_inspect');await current.getByRole('button',{name:await t('Use current native asset'),exact:true}).click();const fromAsset=await done(cur)
+   assert.equal(fromAsset.version,currentBefore.version);assert.ok(fromAsset.result.candidateIndices.partialAlpha.includes(remove))
+   const sourcePreview=await api('render.preview',{assetId:currentId})
+   assert.equal(await current.getByAltText(await t('Original inspected image'),{exact:true}).getAttribute('src'),'data:image/png;base64,'+sourcePreview.result.data)
+   await current.getByLabel(await t('Native X coordinate'),{exact:true}).fill('1');await current.getByLabel(await t('Native Y coordinate'),{exact:true}).fill('1')
+   await current.getByRole('button',{name:await t('Toggle selected candidate'),exact:true}).click()
+   const cp=pending('pixel_refinement.diagnostic_preview');await current.getByRole('button',{name:await t('Preview selected cleanup'),exact:true}).click();const sourceReviewed=await done(cp)
+   assert.equal(sourceReviewed.result.changedPixels,1);assert.equal(sourceReviewed.version,currentBefore.version)
+   const cs=pending('pixel_refinement.diagnostic_create_copy');await current.getByRole('button',{name:await t('Save reviewed pixel cleanup copy'),exact:true}).click();const sourceSaved=await done(cs);await current.waitFor({state:'hidden'})
+   const copied=(await api('asset.inspect',{assetId:sourceSaved.result.assetId})).result.asset
+   for(const key of ['pivot','anchor','collision','pixelScale','width','height'])assert.deepEqual(copied[key],sourceMeta[key],key)
+   assert.equal((await api('render.preview',{assetId:sourceSaved.result.assetId})).result.data,sourceReviewed.result.data)
+   await change('history.undo')
+   await page.evaluate(async id=>{const a=await import('/app.js');a.select(id);await a.load()},currentId)
+   const currentAgain=await open(),beforeSwitch=await api('workspace.inspect')
+   const ca=pending('pixel_refinement.diagnostic_inspect');await currentAgain.getByRole('button',{name:await t('Use current native asset'),exact:true}).click();await done(ca)
+   const cartFile=await readFile('sample/asset-production-pro/pilot18-cart/cart-final.png')
+   await currentAgain.getByLabel(await t('Reference PNG or JPEG file'),{exact:true}).setInputFiles({name:'Original uninstrumented cart.png',mimeType:'image/png',buffer:cartFile})
+   const fp=pending('pixel_refinement.diagnostic_inspect');await currentAgain.getByRole('button',{name:await t('Inspect diagnostic marks'),exact:true}).click();const fromFile=await done(fp)
+   assert.notEqual(fromAsset.result.sourceSha256,fromFile.result.sourceSha256);assert.equal(fromFile.result.counts.partialAlpha.total,0)
+   assert.equal((await api('workspace.inspect')).version,beforeSwitch.version)
+   assert.equal((await api('render.preview',{assetId:currentId})).result.data,sourcePreview.result.data)
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[])
-   report.push({width,locale:az?'az':'en',actualInstrumentedCart:true,protectedShadow:shadow,selectedSpeck:remove,preservedIsolatedSpeck:isolated,exactUnselectedRGBA:true,explicitPointer:true,reviewReadOnly:true,reviewInvalidated:true,oneUndo:true,noOverflow:true})
+   report.push({width,locale:az?'az':'en',actualInstrumentedCart:true,protectedShadow:shadow,selectedSpeck:remove,preservedIsolatedSpeck:isolated,exactUnselectedRGBA:true,currentAssetSource:true,currentMetadataPreserved:true,explicitSourceSwitch:true,explicitPointer:true,reviewReadOnly:true,reviewInvalidated:true,oneUndo:true,noOverflow:true})
   }finally{await page.close();await server.stop()}
  }
  await writeFile(join(out,'report.json'),JSON.stringify(report,null,2)+'\n');console.log('PASS: native diagnostic marks, manual selected cleanup, preserved shadow and Undo EN1440 + AZ390.')
