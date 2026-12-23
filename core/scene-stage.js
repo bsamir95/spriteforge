@@ -19,7 +19,7 @@ const cell = z.tuple([tileCoordinate,tileCoordinate])
 const point = int(0, stageSize * tileSize)
 const collisionSpec = z.strictObject({ width: int(1,64), height: int(1,64) })
 const footprintSpec = z.strictObject({ dx: int(-256,256), dy: int(-256,256), width:int(1,64), height:int(1,64) })
-const sceneSchema = z.strictObject({
+export const sceneSchema = z.strictObject({
   mapId: id,
   spawn: cell,
   style: styleId.optional(),
@@ -92,32 +92,9 @@ function exportPlayer(ctx, player) {
   return { actor: { width: asset.width, height: asset.height, anchor, clips }, playerFrames }
 }
 
-function prepare(ctx, o) {
-  check(Boolean(o.scene) !== Boolean(o.assetId), 'Choose a scene draft or saved scene')
-  const {p,store} = ctx
-  const saved = o.assetId ? findAsset(p,o.assetId) : null
-  check(!saved || saved.sceneStage, 'Choose a saved scene stage')
-  const scene = sceneSchema.parse(saved ? saved.sceneStage : o.scene)
-  const map = findAsset(p,scene.mapId)
-  check(map.atlasId && map.tileSize === tileSize && Array.isArray(map.grid) && map.grid.length,
-    'Choose a linked 32px tilemap from Tileset Creator')
-  const atlas = findAsset(p,map.atlasId)
-  check(atlas.tileset?.tileSize === tileSize, 'Scene tilemap has no compatible atlas')
-  const columns=map.grid[0].length, rows=map.grid.length
-  const width=columns*tileSize, height=rows*tileSize
-  check(columns>0 && columns<=stageSize && rows<=stageSize &&
-    map.grid.every(row => typeof row === 'string' && row.length === columns && /^[01]+$/.test(row)) &&
-    width===map.width && height===map.height, 'Scene tilemap dimensions must match a 1–32 cell grid')
-  const inGrid = ([x,y]) => x<columns && y<rows
-  check(inGrid(scene.spawn), 'Player start is outside the map')
-  check(scene.blocked.every(inGrid), 'Blocked cell is outside the map')
-  const blocked = new Set(scene.blocked.map(p => p.join(',')))
-  check(blocked.size===scene.blocked.length, 'Duplicate blocked cell')
-  check(!blocked.has(scene.spawn.join(',')), 'Player start is blocked')
-  const terrain=store.render(map)
-  const playerX = scene.spawn[0]*tileSize+16, playerY = scene.spawn[1]*tileSize+16
-  const propRasters=new Map()
-  const props=scene.props.map((entry,i) => {
+export function prepareSceneProp(ctx,scene,width,height,entry,i,propRasters=new Map()) {
+  const {p,store}=ctx
+  const playerX=scene.spawn[0]*tileSize+16,playerY=scene.spawn[1]*tileSize+16
     const asset=findAsset(p,entry.assetId)
     check(!asset.atlasId && !asset.tileset && !asset.sceneStage &&
       asset.width<=256 && asset.height<=256 && asset.frames.length===1, 'Choose a static prop sprite up to 256×256')
@@ -142,8 +119,35 @@ function prepare(ctx, o) {
     }
     const raster=propRasters.get(key)
     if(entry.anchor) check(entry.anchor[0]<=raster.w && entry.anchor[1]<=raster.h, 'Native prop anchor is outside the sprite')
-    return {...entry, raster, image:'prop-'+i+'.png'}
-  })
+  return {...entry,raster,image:'prop-'+i+'.png'}
+}
+
+export function prepareSceneStage(ctx, o) {
+  check(Boolean(o.scene) !== Boolean(o.assetId), 'Choose a scene draft or saved scene')
+  const {p,store} = ctx
+  const saved = o.assetId ? findAsset(p,o.assetId) : null
+  check(!saved || saved.sceneStage, 'Choose a saved scene stage')
+  const scene = sceneSchema.parse(saved ? saved.sceneStage : o.scene)
+  const map = findAsset(p,scene.mapId)
+  check(map.atlasId && map.tileSize === tileSize && Array.isArray(map.grid) && map.grid.length,
+    'Choose a linked 32px tilemap from Tileset Creator')
+  const atlas = findAsset(p,map.atlasId)
+  check(atlas.tileset?.tileSize === tileSize, 'Scene tilemap has no compatible atlas')
+  const columns=map.grid[0].length, rows=map.grid.length
+  const width=columns*tileSize, height=rows*tileSize
+  check(columns>0 && columns<=stageSize && rows<=stageSize &&
+    map.grid.every(row => typeof row === 'string' && row.length === columns && /^[01]+$/.test(row)) &&
+    width===map.width && height===map.height, 'Scene tilemap dimensions must match a 1–32 cell grid')
+  const inGrid = ([x,y]) => x<columns && y<rows
+  check(inGrid(scene.spawn), 'Player start is outside the map')
+  check(scene.blocked.every(inGrid), 'Blocked cell is outside the map')
+  const blocked = new Set(scene.blocked.map(p => p.join(',')))
+  check(blocked.size===scene.blocked.length, 'Duplicate blocked cell')
+  check(!blocked.has(scene.spawn.join(',')), 'Player start is blocked')
+  const terrain=store.render(map)
+  const playerX = scene.spawn[0]*tileSize+16, playerY = scene.spawn[1]*tileSize+16
+  const propRasters=new Map()
+  const props=scene.props.map((entry,i)=>prepareSceneProp(ctx,scene,width,height,entry,i,propRasters))
   const player=preparePlayer(ctx,scene.player)
   const drawn=props.map(({x,y,raster,anchor})=>({x,y,raster,anchor:anchor??[raster.w/2,raster.h]}))
   if (player) drawn.push({x:playerX,y:playerY,raster:player.still,anchor:player.anchor})
@@ -161,7 +165,7 @@ export function refreshLinkedScenePreview(ctx, target) {
     !layer.x && !layer.y && layer.opacity === 1 && layer.visible && layer.blend === 'normal' &&
     target.frames.length === 1 && !Object.keys(target.frames[0].overrides).length,
   'Linked scene preview has custom edits. Restore its original preview before syncing terrain.')
-  const { preview } = prepare(ctx, { assetId:target.id })
+  const { preview } = prepareSceneStage(ctx, { assetId:target.id })
   check(preview.w === target.width && preview.h === target.height, 'Linked scene preview dimensions have changed')
   layer.pixels = ctx.store.put(preview)
   update(target, [layer.id])
@@ -170,14 +174,14 @@ const publicResult = p => ({ scene:p.scene,width:p.width,height:p.height,tileSiz
 const example = {scene:{mapId:'existing-tileset-map',spawn:[1,1],blocked:[],props:[]}}
 register('scene.stage.preview','Preview a linked tilemap, static props, blocked cells, player start and optional library player without writing.',
   fields,example,(ctx,o) => {
-    const p=prepare(ctx,o)
+    const p=prepareSceneStage(ctx,o)
     return {...publicResult(p),data:png(p.preview).toString('base64'),mimeType:'image/png',fileName:'scene-preview.png'}
   },'read')
 
 register('scene.stage.compare_styles',
   'Compare the same scene viewport at 1× across five linked styles. Only linked props change; terrain, player and placement stay fixed.',
   {...fields,focusPropIndex:int(0,31).optional()},example,(ctx,o)=>{
-    const p=prepare(ctx,o)
+    const p=prepareSceneStage(ctx,o)
     const w=Math.min(480,p.width), h=Math.min(320,p.height)
     const focus=o.focusPropIndex===undefined?null:p.props[o.focusPropIndex]
     check(o.focusPropIndex===undefined||focus,'Choose a placed prop to focus')
@@ -207,7 +211,7 @@ register('scene.stage.compare_styles',
 register('scene.stage.save','Save a new scene, or explicitly update a saved scene by passing scene and replaceAssetId. Neither changes the source map or props.',
   {...fields,name:label.optional(),replaceAssetId:id.optional()},example,(ctx,o) => {
     check(!o.replaceAssetId || (o.scene && !o.assetId),'Pass a scene draft to update a saved scene')
-    const p=prepare(ctx,o)
+    const p=prepareSceneStage(ctx,o)
     const actors = p.player?.views ? Object.values(p.player.views).map(({asset})=>asset.id) : p.scene.player ? [p.scene.player.assetId] : []
     const references=[...new Set([p.scene.mapId,...p.scene.props.map(prop=>prop.assetId),...actors])]
     const meta={sceneStage:p.scene,references,tileSize}
@@ -234,7 +238,7 @@ register('scene.stage.save','Save a new scene, or explicitly update a saved scen
 
 register('scene.stage.export','Export a playable Godot 4 project or an offline Phaser 4 project, with Idle and Walk and an optional linked four-direction player and Dig action. Phaser needs a linked 32px Tileset Creator map.',
   {...fields,target:z.enum(['godot','phaser']).default('godot')},example,(ctx,o) => {
-    const p=prepare(ctx,o)
+    const p=prepareSceneStage(ctx,o)
     const terrain=png(p.terrain)
     const editable=linkedTerrainExport(ctx,p.map,p.terrain)
     const terrainMode=editable ? 'tilemap' : 'image'
