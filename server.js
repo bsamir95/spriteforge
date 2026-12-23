@@ -50,6 +50,7 @@ const files = {
   '/reference-guided-panel.js': ['public/reference-guided-panel.js', 'text/javascript'],
   '/reference-multipart-panel.js': ['public/reference-multipart-panel.js', 'text/javascript'],
   '/reference-vision-panel.js': ['public/reference-vision-panel.js', 'text/javascript'],
+  '/reference-material-panel.js': ['public/reference-material-panel.js', 'text/javascript'],
   '/reference-style-panel.js': ['public/reference-style-panel.js', 'text/javascript'],
   '/reference-vision-refinement.js': ['public/reference-vision-refinement.js', 'text/javascript'],
   '/material-ramp-panel.js': ['public/material-ramp-panel.js', 'text/javascript'],

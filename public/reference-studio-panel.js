@@ -37,6 +37,7 @@ export function openReferenceStudio({asset,layer,go,t=translate}) {
     ['Keep selected colors','referenceKeepColors',selected&&supportsReferenceComponent(asset,layer)],
     ['Suggest a sprite part','referencePartSuggestions',supportsPartSuggestions(asset,layer)],
     ['Suggest material areas','materialRegions',editable],
+    ['Suggest material layers','referenceMaterial',editable&&supportsReferenceComponent(asset,layer)],
     ['Separate several reviewed parts','materialRegions',editable&&supportsReferenceComponent(asset,layer)],
     ['Separate captured selections','referenceMultiCapture',editable&&supportsReferenceComponent(asset,layer)],
     ['Vision proposal review','referenceVision',editable&&supportsReferenceComponent(asset,layer)],

@@ -46,6 +46,7 @@ import { openComponentReshape,supportsComponentReshape } from './component-resha
 import { openReferenceComponent,supportsReferenceComponent } from './reference-component-panel.js'
 import { openManualMultipart } from './reference-multipart-panel.js'
 import { openReferenceVision } from './reference-vision-panel.js'
+import { openReferenceMaterial } from './reference-material-panel.js'
 import { openReferenceStyle } from './reference-style-panel.js'
 import { openSelectionColors } from './selection-colors-panel.js'
 import { openEditableAssetImport, openEditableKitExport, supportsEditableAssetExport } from './editable-asset-panel.js'
@@ -2756,6 +2757,13 @@ export async function panelAction(key, v, el) {
       if(!a?.hasSelection||!supportsReferenceComponent(a,l))return
       const projectId=s.projectId
       return openSelectionColors({asset:a,layer:l,api,change,t,sameProject:()=>s.projectId===projectId})
+    }
+    case 'referenceMaterial': {
+      if(!supportsReferenceComponent(a,l)||a.approved)return
+      const projectId=s.projectId
+      return openReferenceMaterial({asset:a,layer:l,api,change,t,
+        sameTarget:()=>s.projectId===projectId&&s.id===a.id&&s.layer===l.id,
+        teach:()=>run(action('materialExamples')),manual:()=>run(action('referenceMultiCapture'))})
     }
     case 'referenceVision': {
       if(!supportsReferenceComponent(a,l)||a.approved)return
