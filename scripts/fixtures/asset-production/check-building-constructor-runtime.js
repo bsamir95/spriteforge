@@ -60,9 +60,19 @@ for(const b of spec.buildings){
  assert.ok(Math.abs(b.stop[0]-entryWorld[0])<=8&&Math.abs(b.stop[1]-entryWorld[1])<=8,b.label+' stop must be near authored threshold')
  const edge=dir[0]? (dir[0]>0?box.x-5:box.x+box.width+5):(dir[1]>0?box.y-5:box.y+box.height+5)
  assert.ok(Math.abs(b.stop[dir[0]?0:1]-edge)<=1,b.label+' stop does not match actual collider face')
- routes.push({...b,dir,dist,entryWorld})
+ routes.push({...b,dir,dist,entryWorld,probeKind:'entry'})
 }
 assert.ok(routes.length>0,'At least one authored entry route must be tested')
+for(const b of spec.objectStops??[]){
+ const prop=manifest.props[b.propIndex],f=prop?.collisionFootprints?.[b.colliderIndex]
+ assert.ok(f&&b.approach?.length===2&&b.stop?.length===2,b.label+' object collider route incomplete')
+ const d=b.stop.map((n,i)=>n-b.approach[i]),dist=Math.abs(d[0])+Math.abs(d[1]),dir=d.map(Math.sign)
+ assert.ok(dist>=12&&(d[0]===0||d[1]===0),b.label+' cardinal approach required')
+ const box={x:prop.x+f.dx-f.width/2,y:prop.y+f.dy-f.height/2,width:f.width,height:f.height}
+ const edge=dir[0]?(dir[0]>0?box.x-5:box.x+box.width+5):(dir[1]>0?box.y-5:box.y+box.height+5)
+ assert.ok(Math.abs(b.stop[dir[0]?0:1]-edge)<=1,b.label+' object stop does not match actual collider face')
+ routes.push({...b,dir,dist,probeKind:'object'})
+}
 const freeRoutes=routes.flatMap(b=>(b.passage?[{...b.passage,label:b.label+' passage'}]:[]).concat(b.porch?[{...b.porch,label:b.label+' porch'}]:[]))
 for(const r of freeRoutes){const dx=r.end[0]-r.start[0],dy=r.end[1]-r.start[1];assert.ok((dx===0||dy===0)&&(Math.abs(dx)+Math.abs(dy)>=12),r.label+' cardinal clear route required')}
 
@@ -111,7 +121,7 @@ try{
             hit_${i} = true
     if not hit_${i}:
         printerr("Entry collider missing ${i}"); quit(1); return
-    print("PASS Entry ${i}: actual collider stopped library actor at ", root.player.position)
+    print("PASS ${b.probeKind==='object'?'Object':'Entry'} ${i}: actual collider stopped library actor at ", root.player.position)
  `).join('')
  const freeScript=freeRoutes.map((r,i)=>{
    const delta=r.end.map((v,k)=>v-r.start[k]),dist=Math.abs(delta[0])+Math.abs(delta[1]),dir=delta.map(Math.sign)
@@ -138,7 +148,8 @@ func check_routes() -> void:
     quit(0)
 `)
  const godotRoutes=run(['--script','res://verify-constructor-routes.gd'])
- assert.equal(godotRoutes.match(/PASS Entry /g)?.length??0,routes.length)
+ assert.equal(godotRoutes.match(/PASS Entry /g)?.length??0,routes.filter(r=>r.probeKind==='entry').length)
+ assert.equal(godotRoutes.match(/PASS Object /g)?.length??0,routes.filter(r=>r.probeKind==='object').length)
  assert.equal(godotRoutes.match(/PASS Clear route /g)?.length??0,freeRoutes.length)
  await writeFile(join(folder,"constructor-godot.log"),imported+"\n"+structural+"\n"+physics+"\n"+godotRoutes)
 
@@ -185,7 +196,7 @@ func check_routes() -> void:
    const stop=await state(),expectedKey='prop-'+r.propIndex+':'+r.colliderIndex
    assert.ok(Math.hypot(stop.x-r.stop[0],stop.y-r.stop[1])<2,r.label+' entry stop '+JSON.stringify(stop))
    assert.ok(stop.contacts.includes(expectedKey),r.label+' wrong collider contacted');assert.equal(stop.depth,stop.y)
-   stops.push({label:r.label,x:stop.x,y:stop.y,collider:expectedKey})
+   stops.push({label:r.label,x:stop.x,y:stop.y,collider:expectedKey,...(r.probeKind==='object'?{probeKind:'object'}:{})})
  }
  const clearPasses=[]
  for(const r of freeRoutes){
@@ -203,7 +214,7 @@ func check_routes() -> void:
  // Deliberate stationary render-only probes (not physical walk-through).
  // Compare the entire real framebuffer to the expected native Y-sorted
  // composition and require at least one actual opaque overlap pixel.
- const target=manifest.props[routes[0].propIndex],targetArt=decode(Buffer.from(g[target.image])),targetLeft=target.x-target.anchor[0],targetTop=target.y-target.anchor[1]
+ let target,targetArt,targetLeft,targetTop
  const actorAnchor=player.anchor,sortProbes=[]
  const sampleOverlap=(picture,art,x,y,front)=>{
    const actorLeft=x-actorAnchor[0],actorTop=y-actorAnchor[1];let n=0
@@ -222,6 +233,8 @@ func check_routes() -> void:
    for(const v of items.sort((a,b)=>a.y-b.y||a.i-b.i))blit(image,v.art,v.x-v.anchor[0],v.y-v.anchor[1])
    return image.data
  }
+ for(const probe of [routes[0],...routes.filter(r=>r.probeKind==='object')]){
+ target=manifest.props[probe.propIndex];targetArt=decode(Buffer.from(g[target.image]));targetLeft=target.x-target.anchor[0];targetTop=target.y-target.anchor[1]
  for(const front of [false,true]){
    let point
    for(const offset of [6,10,14,20]) {
@@ -232,14 +245,15 @@ func check_routes() -> void:
      }
      if(point)break
    }
-   if(!point){sortProbes.push({side:front?'front':'behind',status:'no suitable opaque overlap'});continue}
+   if(!point){sortProbes.push({side:front?'front':'behind',...(probe.probeKind==='object'?{label:probe.label}:{}),status:'no suitable opaque overlap'});continue}
    await page.evaluate(([x,y])=>window.spriteforgeProof.place(x,y,true),point);await page.waitForTimeout(100)
    const actual=await page.evaluate(()=>{const state=window.spriteforgeProof.sample(),c=document.querySelector('canvas'),v=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let b='';for(let i=0;i<v.length;i+=32768)b+=String.fromCharCode(...v.subarray(i,i+32768));return {state,data:btoa(b)}})
    // Frame and framebuffer sampled inside one browser task.
    const live=decode(Buffer.from(g[actual.state.player.image])),framebuffer=Buffer.from(actual.data,'base64')
    assert.deepEqual(framebuffer,compositionAt(live,...point),'Whole-prop Y-sort framebuffer mismatch')
    const overlap=sampleOverlap(framebuffer,live,...point,front);assert.ok(overlap>=1,'No actual visible overlap')
-   sortProbes.push({side:front?'front':'behind',point,opaqueOverlapPixels:overlap,wholeFramebufferExact:true})
+   sortProbes.push({side:front?'front':'behind',...(probe.probeKind==='object'?{label:probe.label}:{}),point,opaqueOverlapPixels:overlap,wholeFramebufferExact:true})
+ }
  }
  await page.evaluate(([x,y])=>window.spriteforgeProof.place(x,y,true),spawnPoint)
  await page.waitForTimeout(80)
