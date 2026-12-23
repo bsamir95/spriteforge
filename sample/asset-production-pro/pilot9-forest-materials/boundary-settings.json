@@ -2,18 +2,22 @@
   "desert": {
     "mode": "organic",
     "strength": 2,
-    "seed": 23,
+    "seed": 97,
     "foregroundGuideColors": [
       "#ecd0a0"
     ],
     "backgroundGuideColors": [
       "#e0c293"
-    ]
+    ],
+    "contact": {
+      "side": "foreground",
+      "color": "#e0c293"
+    }
   },
   "forest": {
     "mode": "organic",
     "strength": 2,
-    "seed": 23,
+    "seed": 97,
     "foregroundGuideColors": [
       "#9a9180",
       "#7d7c6b",
