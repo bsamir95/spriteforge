@@ -253,8 +253,11 @@ export function openMaterialRegions({asset,layer,api,change,sameProject,assets=[
   const multi=el('details'),multiRows=el('div'),multiInfo=el('p'),multiImage=el('img'),multiLegend=el('ol')
   multiInfo.setAttribute('role','status')
   embed(multiImage,'Proposed separate layers')
-  multiImage.style.width='100%'
-  let multiParts=[],multiReview
+  const multiScroll=el('div');multiScroll.style.cssText='max-width:100%;max-height:360px;overflow:auto';multiScroll.append(multiImage)
+  const multiZoom=select('Preview zoom',[['1','1×'],['2','2×']]);multiZoom.node.value='1'
+  let multiParts=[],multiReview,multiWidth=0
+  multiZoom.node.addEventListener('change',()=>{if(multiWidth)multiImage.style.width=multiWidth*Number(multiZoom.node.value)+'px'})
+  multiImage.style.maxWidth='none'
   const invalidateMulti=()=>{
     multiReview=null;saveMulti.disabled=true;hide(multiImage,true);multiImage.removeAttribute('src');multiLegend.replaceChildren();multiInfo.textContent=''
   }
@@ -295,7 +298,7 @@ export function openMaterialRegions({asset,layer,api,change,sameProject,assets=[
     const args={...base(),packetFingerprint:overview.result.fingerprint,parts,expectedVersion:overview.version}
     const {result,version}=await api('reference_component.multi_preview',args)
     if(!modal.open||!sameProject())return
-    multiImage.src='data:image/png;base64,'+result.data;hide(multiImage,false)
+    multiImage.src='data:image/png;base64,'+result.data;multiWidth=result.layout.width;multiImage.style.width=multiWidth*Number(multiZoom.node.value)+'px';hide(multiImage,false)
     multiInfo.textContent=t('{count} parts ready. Unassigned pixels remain in the original layer of the copy.',{count:parts.length})
     multiLegend.append(el('li',t('Original at 1×')),el('li',t('Remaining source pixels: {count}',{count:result.residualPixels})))
     for(const p of result.parts)multiLegend.append(el('li',p.name+' · '+t('{count} pixels',{count:p.pixels})))
@@ -311,7 +314,7 @@ export function openMaterialRegions({asset,layer,api,change,sameProject,assets=[
   function resetMulti(){multiParts=[createPart(),createPart()];invalidateMulti();drawParts()}
   multi.append(el('summary',t('Separate several reviewed parts')),
     el('p',t('Choose an area above, then add it to a named part. Review each part and save once. Unassigned pixels stay in the remaining layer.')),
-    multiRows,addPart,previewMulti,saveMulti,multiInfo,multiImage,multiLegend)
+    multiRows,addPart,previewMulti,saveMulti,multiInfo,multiZoom.wrap,multiScroll,multiLegend)
   resetMulti()
   actions.append(scan,accept,button('Close',()=>modal.close()))
   work.append(grouping.wrap,priorLabel,choices.wrap,...(asset.hasSelection?[combine.wrap]:[]),actions,picture,info,status,multi,vision,...(asset.hasSelection?[expand]:[]))
