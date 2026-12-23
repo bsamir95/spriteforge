@@ -1,0 +1,26 @@
+=== Godot alder meadow ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS: native Terrain Connect extended old road endpoint (4, 6) into [(5, 6), (6, 6), (7, 6)], confirmed reciprocal peering, saved terrain-editable.tscn and recovered the exact tile IDs from the original main scene.
+PASS: scene.json is byte-identical after native terrain edit and scene reload.
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS: scene uses native editable Terrain TileMapLayer (192 cells), with no flattened backdrop.
+PASS: active CharacterBody2D walks from spawn and stops against 13 prop anchors, 0 blocked terrain tiles, 4 world edges (17 total).
+PASS: 13 props plus player share Godot Y-sort and bottom/foot anchors.
+PASS: CharacterBody2D walked 47+ px through the visible canopy region behind an anchored prop without collision.
+=== Godot slate crossing ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS: native Terrain Connect extended old road endpoint (7, 1) into [(6, 1), (5, 1), (4, 1)], confirmed reciprocal peering, saved terrain-editable.tscn and recovered the exact tile IDs from the original main scene.
+PASS: scene.json is byte-identical after native terrain edit and scene reload.
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS: scene uses native editable Terrain TileMapLayer (300 cells), with no flattened backdrop.
+PASS: active CharacterBody2D walks from spawn and stops against 13 prop anchors, 0 blocked terrain tiles, 4 world edges (17 total).
+PASS: 13 props plus player share Godot Y-sort and bottom/foot anchors.
+PASS: CharacterBody2D walked 47+ px through the visible canopy region behind an anchored prop without collision.
+=== Phaser alder meadow ===
+PASS: Phaser actual 13 prop origins/depth/collision, 52 byte-exact visible pixels, keyboard movement; no page errors
+=== Phaser slate crossing ===
+PASS: Phaser actual 13 prop origins/depth/collision, 52 byte-exact visible pixels, keyboard movement; no page errors
