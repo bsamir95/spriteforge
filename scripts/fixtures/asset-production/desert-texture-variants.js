@@ -112,13 +112,14 @@ try{
   [[[10,15],[13,15],[15,14]],'d'],
   [[[4,24],[7,23],[10,23],[13,24],[15,24]],'h']
  ],[[[[23,20],[24,20],[25,21]],'h'],[[[19,27],[20,27]],'h']]))
- // Sand C: separate swept open curves and low contrast grains, no vertical/horizontal seams.
+ // Sand C: short broken ripple fragments and localized grit instead of another long crest.
  await author('sand','desert-sand-ripple-c','Sun-baked sand · broken dune arcs',sandLayers([
-  [[[1,8],[3,8],[6,7],[8,5],[11,5]],'h'],
-  [[[29,8],[25,8],[22,9]],'h'],
-  [[[5,20],[8,19],[12,19],[17,21],[21,21],[25,19]],'h'],
-  [[[14,23],[17,24],[20,24]],'d']
- ],[[[[18,7],[19,7]],'h'],[[[26,27],[27,26]],'h'],[[[9,13]],'h']]))
+  [[[1,8],[3,8],[5,7],[6,6]],'h'],
+  [[[29,8],[27,8],[25,9]],'h'],
+  [[[11,17],[14,17],[16,18]],'h'],
+  [[[23,23],[25,24],[27,23]],'h'],
+  [[[13,19],[15,19]],'d']
+ ],[[[[17,5],[19,5],[20,6]],'h'],[[[7,13],[9,12]],'h'],[[[22,15],[23,15],[23,16]],'h'],[[[5,26],[7,25]],'h'],[[[17,27],[18,27]],'h'],[[[7,14],[8,14]],'d']]))
  // Flagstone B: formerly four primary slabs, now six distinct pieces;
  // maintain boundary color cues by respecting the perimeter stone forms.
  await author('flagstone','desert-flagstone-b','Worn flagstone · staggered six pieces',stoneLayers([

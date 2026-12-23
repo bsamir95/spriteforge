@@ -9,11 +9,11 @@ resampling, rotation, tint remapping, or base renderer modification.
 | material | authoring | changed pixels vs canonical |
 | --- | --- | ---: |
 | sand B | long interrupted wind crease, separate grit clusters | 61 |
-| sand C | broken arcs and different interior ripple geometry | 56 |
+| sand C | short fragmented ripples with clustered grit | 47 |
 | flagstone B | staggered irregular slab topology | 315 |
 | flagstone C | broken slab and compact stepping-stone topology | 299 |
 
-B-v-C changed pixels: sand 73, flagstone 338. All three existing material
+B-v-C changed pixels: sand 76, flagstone 338. All three existing material
 tones are retained: `#E0C293`, `#C3A17B`, `#ECD0A0`.
 All four images are completely opaque and identical to canonical source
 throughout the two-pixel perimeter, not only opposite-edge pairs.

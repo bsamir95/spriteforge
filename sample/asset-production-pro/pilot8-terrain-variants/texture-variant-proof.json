@@ -34,7 +34,7 @@
       "material": "sand",
       "slug": "desert-sand-ripple-b",
       "name": "Sun-baked sand · long wind crease",
-      "assetId": "512685b2-4d8",
+      "assetId": "2ded14ae-4c4",
       "sha256": "5d896e05f30b2955158534f748130dfcd3424d01302b6c9244a697e761ee7c75",
       "changed": 61,
       "edgeBandDifferences": 0,
@@ -343,9 +343,9 @@
       "material": "sand",
       "slug": "desert-sand-ripple-c",
       "name": "Sun-baked sand · broken dune arcs",
-      "assetId": "a2599c6d-96b",
-      "sha256": "de76105d8e7b91b4801719a1a970512c8f2ec0b1996744a476a3444f366ff38e",
-      "changed": 56,
+      "assetId": "9e2a7932-ea1",
+      "sha256": "62d819d0be95532f1c05ada1faf6d8f73e94c6c76e3efd1c92e36bc5e4eeefe3",
+      "changed": 47,
       "edgeBandDifferences": 0,
       "exactArchiveRestoration": true,
       "operations": [
@@ -526,13 +526,7 @@
           "layer": "Irregular wind-carved ripples",
           "runs": [
             {
-              "x": 8,
-              "y": 5,
-              "length": 4,
-              "color": "#ECD0A0"
-            },
-            {
-              "x": 7,
+              "x": 6,
               "y": 6,
               "length": 1,
               "color": "#ECD0A0"
@@ -540,7 +534,7 @@
             {
               "x": 5,
               "y": 7,
-              "length": 2,
+              "length": 1,
               "color": "#ECD0A0"
             },
             {
@@ -550,64 +544,52 @@
               "color": "#ECD0A0"
             },
             {
-              "x": 24,
+              "x": 27,
               "y": 8,
-              "length": 6,
+              "length": 3,
               "color": "#ECD0A0"
             },
             {
-              "x": 22,
+              "x": 25,
               "y": 9,
               "length": 2,
               "color": "#ECD0A0"
             },
             {
-              "x": 7,
-              "y": 19,
-              "length": 7,
+              "x": 11,
+              "y": 17,
+              "length": 4,
               "color": "#ECD0A0"
             },
             {
-              "x": 25,
+              "x": 15,
+              "y": 18,
+              "length": 2,
+              "color": "#ECD0A0"
+            },
+            {
+              "x": 13,
               "y": 19,
+              "length": 3,
+              "color": "#C3A17B"
+            },
+            {
+              "x": 23,
+              "y": 23,
               "length": 1,
               "color": "#ECD0A0"
             },
             {
-              "x": 5,
-              "y": 20,
-              "length": 2,
-              "color": "#ECD0A0"
-            },
-            {
-              "x": 14,
-              "y": 20,
-              "length": 2,
-              "color": "#ECD0A0"
-            },
-            {
-              "x": 23,
-              "y": 20,
-              "length": 2,
-              "color": "#ECD0A0"
-            },
-            {
-              "x": 16,
-              "y": 21,
-              "length": 7,
-              "color": "#ECD0A0"
-            },
-            {
-              "x": 14,
+              "x": 27,
               "y": 23,
-              "length": 2,
-              "color": "#C3A17B"
+              "length": 1,
+              "color": "#ECD0A0"
             },
             {
-              "x": 16,
+              "x": 24,
               "y": 24,
-              "length": 5,
-              "color": "#C3A17B"
+              "length": 3,
+              "color": "#ECD0A0"
             }
           ]
         },
@@ -615,21 +597,63 @@
           "layer": "Scattered wear clusters",
           "runs": [
             {
-              "x": 18,
-              "y": 7,
+              "x": 17,
+              "y": 5,
+              "length": 3,
+              "color": "#ECD0A0"
+            },
+            {
+              "x": 20,
+              "y": 6,
+              "length": 1,
+              "color": "#ECD0A0"
+            },
+            {
+              "x": 9,
+              "y": 12,
+              "length": 1,
+              "color": "#ECD0A0"
+            },
+            {
+              "x": 7,
+              "y": 13,
               "length": 2,
               "color": "#ECD0A0"
             },
             {
-              "x": 27,
-              "y": 26,
+              "x": 7,
+              "y": 14,
+              "length": 2,
+              "color": "#C3A17B"
+            },
+            {
+              "x": 22,
+              "y": 15,
+              "length": 2,
+              "color": "#ECD0A0"
+            },
+            {
+              "x": 23,
+              "y": 16,
               "length": 1,
               "color": "#ECD0A0"
             },
             {
-              "x": 26,
-              "y": 27,
+              "x": 7,
+              "y": 25,
               "length": 1,
+              "color": "#ECD0A0"
+            },
+            {
+              "x": 5,
+              "y": 26,
+              "length": 2,
+              "color": "#ECD0A0"
+            },
+            {
+              "x": 17,
+              "y": 27,
+              "length": 2,
               "color": "#ECD0A0"
             }
           ]
@@ -640,7 +664,7 @@
       "material": "flagstone",
       "slug": "desert-flagstone-b",
       "name": "Worn flagstone · staggered six pieces",
-      "assetId": "584fbb68-530",
+      "assetId": "0458bf62-183",
       "sha256": "9ba0354e1117ca40eef8a17c5a93074e636af415afb707b87038704c91ee0e68",
       "changed": 315,
       "edgeBandDifferences": 0,
@@ -1872,7 +1896,7 @@
       "material": "flagstone",
       "slug": "desert-flagstone-c",
       "name": "Worn flagstone · broken large slabs",
-      "assetId": "a132cbbb-cf7",
+      "assetId": "7a86ce82-988",
       "sha256": "040e353aae03e25653940f6fa2d2b89ce50daa26116ebbc2f6c2af9264562d3b",
       "changed": 299,
       "edgeBandDifferences": 0,
@@ -3188,8 +3212,8 @@
   "comparisonChangedPixels": {
     "sand": [
       61,
-      56,
-      73
+      47,
+      76
     ],
     "flagstone": [
       315,
