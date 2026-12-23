@@ -1,5 +1,6 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Show pixel grid": ["Piksel torunu göstər", "Показать пиксельную сетку"],
   "The correction canvas is not visible.": ["Düzəliş sahəsi görünmür.", "Холст коррекции не виден."],
   "Choose a valid correction tool.": ["Etibarlı düzəliş aləti seçin.", "Выберите допустимый инструмент коррекции."],
   "Correction points must be inside the native canvas.": ["Düzəliş nöqtələri ilkin piksel sahəsində olmalıdır.", "Точки коррекции должны находиться в исходном холсте."],
