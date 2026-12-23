@@ -57,7 +57,8 @@ export function openGuidedReference({asset,layer,sourceUrl,api,change,t=translat
   const place=button('Place guidance point',()=>{if(x.n.reportValidity()&&y.n.reportValidity())add([x.n.valueAsNumber,y.n.valueAsNumber])})
   const undo=button('Remove last color mark',()=>{(mode==='foreground'?foreground:background).pop();clear();sync()})
   const reset=button('Clear color marks',()=>{foreground=[];background=[];x.n.value=y.n.value='';clear();sync()})
-  switching.append(place,undo,reset)
+  const pointActions=el('div');pointActions.className='row';pointActions.style.flexWrap='wrap'
+  pointActions.append(place,undo,reset)
   const bound=el('input'),boundLabel=el('label','Limit to current canvas selection')
   bound.type='checkbox';bound.disabled=!asset.hasSelection;boundLabel.hidden=!asset.hasSelection
   boundLabel.className='toggle';boundLabel.prepend(bound)
@@ -149,7 +150,7 @@ export function openGuidedReference({asset,layer,sourceUrl,api,change,t=translat
   accept.className='primary'
   const actions=el('div');actions.className='row';actions.style.cssText='flex-wrap:wrap;gap:8px;margin:12px 0'
   actions.append(scan,accept,refineButton)
-  work.append(figures,el('p','Mark colors to keep and colors to leave out. Use the image or enter pixel coordinates.'),switching,coordinates,summary,boundLabel,options,actions)
+  work.append(figures,el('p','Mark colors to keep and colors to leave out. Use the image or enter pixel coordinates.'),switching,coordinates,pointActions,summary,boundLabel,options,actions)
   const fallback=button('Switch to lasso',()=>{if(!busy&&sameTarget()){modal.close();lasso()}})
   const close=button('Close',()=>modal.close())
   modal.append(el('h2',title),el('p',layer.name),
