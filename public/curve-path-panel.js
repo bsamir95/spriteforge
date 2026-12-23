@@ -24,11 +24,12 @@ export function openCurvePath({ dialog, esc, api, change, download, s, selectedA
     '<label class="control">'+q('Terrain edges')+'<select name="pathEdge"><option value="0">'+q('Classic')+'</option><option value="1">'+q('Natural')+'</option><option value="2">'+q('Strong')+'</option></select></label></div>'+
     '<label class="control">'+q('Existing path accent color (optional)')+'<input name="pathContact" maxlength="7" pattern="#[0-9A-Fa-f]{6}" placeholder="#94775c"></label>'+
     '<div class="split"><label class="control">'+q('Path branch')+'<select name="pathBranch"></select></label>'+numeric('pathPointWidth','New point width · px',24,6,64)+'</div>'+
-    '<div class="row path-actions">'+btn('branch','Add path branch')+btn('removeBranch','Remove path branch')+btn('addPoint','Add control point')+btn('undo','Undo path edit')+'</div>'+
+    '<div class="row path-actions">'+btn('branch','Add path branch')+btn('removeBranch','Remove path branch')+btn('addPoint','Add control point')+btn('undo','Undo path edit')+btn('preview','Preview curved path')+'</div>'+
+    '<label class="toggle"><input type="checkbox" name="pathShowHandles" checked>'+q('Show path controls')+'</label>'+
     '<p class="muted">'+q('Click or tap the image to append a point to the selected branch. Drag its handles or edit coordinates and width below. The line shows controls, not the rendered path.')+'</p>'+
     '<p id="path-stale" class="muted" role="status"></p><div id="path-stage" class="curve-path-stage"><img id="path-render" hidden alt="'+q('Rendered path')+'"><svg id="path-handles" aria-label="'+q('Path control points')+'"></svg></div>'+
     '<div id="path-point-list" aria-label="'+q('Path control points')+'"></div>'+
-    '<div class="row path-actions">'+btn('preview','Preview curved path')+
+    '<div class="row path-actions">'+
     '<label class="control">'+q('Asset name')+'<input name="pathName" maxlength="96" value="'+esc(original?original.name.slice(0,90)+' copy':'Curved nature path')+'"></label>'+btn('save','Save path copy')+btn('export','Download path ZIP')+'</div>'+
     '<p id="path-qa" class="muted"></p><p id="path-status" role="status" aria-live="polite"></p>',undefined,undefined,true)
   const form=document.querySelector('#dialog-title').closest('form'),$=sel=>form.querySelector(sel),e=form.elements
@@ -175,6 +176,7 @@ export function openCurvePath({ dialog, esc, api, change, download, s, selectedA
     if(working)return
     const el=event.target
     if(selectSources.includes(el)){accepted=undefined;sourceThumbs();status(t('Path changed. Preview again.'));$('#path-qa').textContent='';controls();return}
+    if(el===e.pathShowHandles){overlay.hidden=!el.checked;overlay.style.display=el.checked?'block':'none';return}
     if(el===e.pathBranch){index=Number(el.value);showPoints();return}
     if(el.dataset.point!==undefined){
       if(!el.reportValidity())return
