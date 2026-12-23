@@ -123,3 +123,63 @@ register('material_masks.remove','Remove named material mask only; current selec
   if(!a.materialMasks.length)delete a.materialMasks
   return {...update(a,[]),masks:listMasks(store,a)}
 })
+
+// A manually refined selection is a separate draft, not a semantic/material
+// classifier. Replace only the reviewed saved mask; protected coordinates keep
+// their old membership so activating a mask after adding protection cannot
+// silently delete its original geometry.
+const updateShape={...asset,maskId:id}
+const updateExample={assetId:'drawing',maskId:'saved-mask'}
+function planUpdate(c,o){
+  check(o.expectedVersion!==undefined,'Pin the project version before reviewing a material mask update')
+  const {p,store}=c,a=target(p,o.assetId)
+  editable(a)
+  const entry=a.materialMasks?.find(m=>m.id===o.maskId)
+  check(entry,'Named material mask not found','NOT_FOUND')
+  check(a.selection,'Activate or create a selection before reviewing a material mask update')
+  const old=store.pixels(a,entry.mask),selection=store.pixels(a,a.selection),protect=protectedRasterMask(store,a)
+  validateMaterialMask(old.data)
+  const mask=bitmap(a.width,a.height),composite=store.render(a)
+  const overlay={...composite,data:Buffer.from(composite.data)}
+  let selectedPixels=0,addedPixels=0,removedPixels=0,retainedPixels=0,blockedPixels=0,protectedRetainedPixels=0
+  for(let i=0;i<old.data.length;i+=4){
+    const was=old.data.readUInt32BE(i)===0xffffffff,chosen=selection.data.readUInt32BE(i)
+    check(chosen===0||chosen===0xffffffff,'Material mask update needs a binary selection (opaque white or transparent black)')
+    const want=chosen===0xffffffff,guarded=!!protect?.data[i+3]
+    const next=guarded?was:want
+    let tint
+    if(next){mask.data.writeUInt32BE(0xffffffff,i);selectedPixels++}
+    if(!was&&next){addedPixels++;tint=[61,225,192]}
+    else if(was&&!next){removedPixels++;tint=[255,165,82]}
+    else if(was&&next){retainedPixels++;tint=[122,150,146]}
+    if(guarded){
+      if(was)protectedRetainedPixels++
+      if(was!==want){blockedPixels++;tint=[181,139,248]}
+    }
+    if(tint){
+      const visible=overlay.data[i+3]>0
+      for(let k=0;k<3;k++)overlay.data[i+k]=visible?Math.round(overlay.data[i+k]*.35+tint[k]*.65):tint[k]
+      if(!visible)overlay.data[i+3]=170
+    }
+  }
+  check(selectedPixels>0,'Cannot replace a named material mask with an empty mask')
+  const metrics={maskId:entry.id,selectedPixels,addedPixels,removedPixels,retainedPixels,blockedPixels,protectedRetainedPixels}
+  const fingerprint=createHash('sha256').update(JSON.stringify(['material-mask-edit-v1',a.id,a.width,a.height,c.row.version,entry.id,entry.name,entry.mask,metrics]))
+    .update(old.data).update(selection.data).update(protect?.data??Buffer.alloc(0)).update(composite.data).update(mask.data).digest('hex')
+  return {a,entry,mask,overlay,metrics,fingerprint}
+}
+register('material_masks.update_preview',
+  'Review changing one stored material mask from the current binary canvas selection. Teal added, orange removed, muted retained, violet protected differences ignored. Existing protected membership stays fixed; activation still excludes protected pixels. No artwork, selection or saved mask changes.',
+  updateShape,updateExample,(c,o)=>{
+    const r=planUpdate(c,o)
+    return {mimeType:'image/png',data:png(r.overlay).toString('base64'),mask:png(r.mask).toString('base64'),...r.metrics,fingerprint:r.fingerprint}
+  },'read')
+register('material_masks.update_apply',
+  'Apply the exact reviewed manual selection to the same named material mask ID, preserving its name, other masks, active selection and artwork. Protected membership stays fixed; one Undo. Preview/version/fingerprint required.',
+  {...updateShape,fingerprint:hash},{...updateExample,fingerprint:'0'.repeat(64)},(c,o)=>{
+    const r=planUpdate(c,o)
+    check(o.fingerprint===r.fingerprint,'Material mask update changed; preview again','CONFLICT')
+    check(r.metrics.addedPixels+r.metrics.removedPixels>0,'No unprotected material mask pixels would change')
+    r.entry.mask=c.store.put(r.mask)
+    return {...update(r.a,[]),masks:listMasks(c.store,r.a),...r.metrics,fingerprint:r.fingerprint}
+  })
