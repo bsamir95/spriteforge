@@ -17,10 +17,12 @@ const [g,p]=await Promise.all(['godot','phaser'].map(async target=>unzipSync(awa
 const json=b=>JSON.parse(Buffer.from(b)),manifest=json(g['scene.json']),map=json(g['map.json']),tiles=json(g['tileset.json'])
 assert.deepEqual(json(p['assets/scene.json']),manifest)
 assert.equal(manifest.terrainMode,'tilemap')
+const extended=manifest.props.some(p=>p.collisionFootprints?.length>4||p.collisionFootprints?.some(f=>!Number.isInteger(f.dx)||!Number.isInteger(f.dy)||f.width>64||f.height>64))
+if(spec.requireExtended)assert.ok(extended,'Expected actual extended canonical building placement')
 const pfiles=Object.fromEntries(Object.entries(p).filter(([k])=>k.startsWith('assets/')).map(([k,v])=>[k.slice(7),v]))
 const expected=scenePhaserProjectFiles({manifest,map,tileset:tiles,atlas:pfiles['atlas.png'],props:pfiles,playerFrames:pfiles,playerAudio:pfiles,pathOverlay:pfiles['path-overlay.png']})
 for(const [k,v] of Object.entries(expected))assert.deepEqual(Buffer.from(p[k]),Buffer.from(v),k)
-for(const [k,v] of Object.entries(sceneGodotProjectFiles({nativeTerrain:true,pathOverlay:Boolean(manifest.pathOverlay),animatedPlayer:Boolean(manifest.player),explicitPropAnchors:true,multiPropFootprints:true})))assert.deepEqual(Buffer.from(g[k]),Buffer.from(v),k)
+for(const [k,v] of Object.entries(sceneGodotProjectFiles({nativeTerrain:true,pathOverlay:Boolean(manifest.pathOverlay),animatedPlayer:Boolean(manifest.player),explicitPropAnchors:true,multiPropFootprints:true,...(extended?{extendedPropFootprints:true}:{})})))assert.deepEqual(Buffer.from(g[k]),Buffer.from(v),k)
 const nativeResources=tilesetGodotProjectFiles(tiles,map);for(const k of godotEditableFilenames)assert.deepEqual(Buffer.from(g[k]),Buffer.from(nativeResources[k]),k)
 const ground=decode(Buffer.from(g['terrain.png']))
 if(manifest.pathOverlay)blit(ground,decode(Buffer.from(g['path-overlay.png'])),0,0)
@@ -46,7 +48,7 @@ const rectPixels=(rects,w,h)=>{
 const routes=[]
 for(const b of spec.buildings){
  const prop=manifest.props[b.propIndex],anchor=prop?.anchor
- assert.ok(prop&&anchor&&Array.isArray(prop.collisionFootprints)&&prop.collisionFootprints.length<=4,b.label)
+ assert.ok(prop&&anchor&&Array.isArray(prop.collisionFootprints)&&prop.collisionFootprints.length<=(extended?32:4),b.label)
  const actual=prop.collisionFootprints.map(({dx,dy,width,height})=>({x:anchor[0]+dx-width/2,y:anchor[1]+dy-height/2,width,height}))
  assert.deepEqual(rectPixels(actual,prop.width,prop.height),rectPixels(b.collisionRects,prop.width,prop.height),b.label+' native rect union differs')
  assert.ok(b.entry?.length===2&&b.approach?.length===2&&b.stop?.length===2,b.label+' entry route incomplete')
@@ -60,6 +62,7 @@ for(const b of spec.buildings){
  assert.ok(Math.abs(b.stop[dir[0]?0:1]-edge)<=1,b.label+' stop does not match actual collider face')
  routes.push({...b,dir,dist,entryWorld})
 }
+assert.ok(routes.length>0,'At least one authored entry route must be tested')
 const freeRoutes=routes.flatMap(b=>(b.passage?[{...b.passage,label:b.label+' passage'}]:[]).concat(b.porch?[{...b.porch,label:b.label+' porch'}]:[]))
 for(const r of freeRoutes){const dx=r.end[0]-r.start[0],dy=r.end[1]-r.start[1];assert.ok((dx===0||dy===0)&&(Math.abs(dx)+Math.abs(dy)>=12),r.label+' cardinal clear route required')}
 
@@ -197,10 +200,51 @@ func check_routes() -> void:
    assert.deepEqual(at.contacts,[],r.label+' path collided');assert.ok(Math.hypot(at.x-r.end[0],at.y-r.end[1])<=7,r.label+' clear route overshot')
    clearPasses.push({label:r.label,x:at.x,y:at.y})
  }
+ // Deliberate stationary render-only probes (not physical walk-through).
+ // Compare the entire real framebuffer to the expected native Y-sorted
+ // composition and require at least one actual opaque overlap pixel.
+ const target=manifest.props[routes[0].propIndex],targetArt=decode(Buffer.from(g[target.image])),targetLeft=target.x-target.anchor[0],targetTop=target.y-target.anchor[1]
+ const actorAnchor=player.anchor,sortProbes=[]
+ const sampleOverlap=(picture,art,x,y,front)=>{
+   const actorLeft=x-actorAnchor[0],actorTop=y-actorAnchor[1];let n=0
+   for(let v=0;v<art.h;v++)for(let u=0;u<art.w;u++){
+     const X=actorLeft+u,Y=actorTop+v,a=(v*art.w+u)*4,b=((Y-targetTop)*targetArt.w+X-targetLeft)*4,j=(Y*manifest.width+X)*4
+     if(X<targetLeft||Y<targetTop||X>=targetLeft+targetArt.w||Y>=targetTop+targetArt.h||X<0||Y<0||X>=manifest.width||Y>=manifest.height||art.data[a+3]!==255||targetArt.data[b+3]!==255)continue
+     const aPixel=art.data.subarray(a,a+4),bPixel=targetArt.data.subarray(b,b+4)
+     if(aPixel.equals(bPixel))continue
+     if(picture.subarray(j,j+4).equals(front?aPixel:bPixel))n++
+   }
+   return n
+ }
+ const compositionAt=(art,x,y)=>{
+   const image=bitmap(ground.w,ground.h);image.data.set(ground.data)
+   const items=[...manifest.props.map((p,i)=>({x:p.x,y:p.y,i,art:decode(Buffer.from(g[p.image])),anchor:p.anchor??[p.width/2,p.height]})),{x,y,i:manifest.props.length,art,anchor:actorAnchor}]
+   for(const v of items.sort((a,b)=>a.y-b.y||a.i-b.i))blit(image,v.art,v.x-v.anchor[0],v.y-v.anchor[1])
+   return image.data
+ }
+ for(const front of [false,true]){
+   let point
+   for(const offset of [6,10,14,20]) {
+     const y=target.y+(front?offset:-offset)
+     for(const x of [target.x,target.x-12,target.x+12,target.x-24,target.x+24]){
+       if(x<actor.w||y<actor.h||x>=manifest.width-actor.w||y>=manifest.height-actor.h)continue
+       if(sampleOverlap(compositionAt(actor,x,y),actor,x,y,front)>=5){point=[x,y];break}
+     }
+     if(point)break
+   }
+   if(!point){sortProbes.push({side:front?'front':'behind',status:'no suitable opaque overlap'});continue}
+   await page.evaluate(([x,y])=>window.spriteforgeProof.place(x,y,true),point);await page.waitForTimeout(100)
+   const actual=await page.evaluate(()=>{const state=window.spriteforgeProof.sample(),c=document.querySelector('canvas'),v=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let b='';for(let i=0;i<v.length;i+=32768)b+=String.fromCharCode(...v.subarray(i,i+32768));return {state,data:btoa(b)}})
+   // Frame and framebuffer sampled inside one browser task.
+   const live=decode(Buffer.from(g[actual.state.player.image])),framebuffer=Buffer.from(actual.data,'base64')
+   assert.deepEqual(framebuffer,compositionAt(live,...point),'Whole-prop Y-sort framebuffer mismatch')
+   const overlap=sampleOverlap(framebuffer,live,...point,front);assert.ok(overlap>=1,'No actual visible overlap')
+   sortProbes.push({side:front?'front':'behind',point,opaqueOverlapPixels:overlap,wholeFramebufferExact:true})
+ }
  await page.evaluate(([x,y])=>window.spriteforgeProof.place(x,y,true),spawnPoint)
  await page.waitForTimeout(80)
  assert.deepEqual(errors,[]);await page.screenshot({path:join(folder,'constructor-phaser-runtime.png')});await page.locator('canvas').screenshot({path:join(folder,'constructor-native-runtime.png')})
  await writeFile(join(folder,'constructor-godot.log'),imported+'\n'+structural+'\n'+physics+'\n'+godotRoutes)
- const report={nativeTiles:map.cells.length,props:manifest.props.length,footprints:boxes,godotNative:true,godotPhysics:physics.split('\n').filter(l=>l.startsWith('PASS:')),animatedActor:true,phaserFramebufferPixels:ground.w*ground.h,phaserVisiblePropSamples:sampled,actorCanvas:[actor.w,actor.h],actorVisibleSize:[visible.w,visible.h],nativeFootprintUnionExact:true,actualEngineRectanglesAndAnchorsExact:true,rendererExactPixels:rendererExact,worldExactPixels:worldExact,godotEntryAndClearRoutes:godotRoutes.split('\n').filter(l=>l.startsWith('PASS ')),phaserEntryStops:stops,phaserClearRoutes:clearPasses,limitations:'Closed exterior thresholds only; collision rectangles are projected approximations of the logical footprint. No indoor doors, separate porch-column collision unless explicitly authored, per-layer occlusion or Godot graphical framebuffer asserted.'}
+ const report={nativeTiles:map.cells.length,props:manifest.props.length,footprints:boxes,godotNative:true,godotPhysics:physics.split('\n').filter(l=>l.startsWith('PASS:')),animatedActor:true,phaserFramebufferPixels:ground.w*ground.h,phaserVisiblePropSamples:sampled,actorCanvas:[actor.w,actor.h],actorVisibleSize:[visible.w,visible.h],nativeFootprintUnionExact:true,actualEngineRectanglesAndAnchorsExact:true,extendedCanonicalFootprints:extended,rendererExactPixels:rendererExact,worldExactPixels:worldExact,godotEntryAndClearRoutes:godotRoutes.split('\n').filter(l=>l.startsWith('PASS ')),phaserEntryStops:stops,phaserClearRoutes:clearPasses,phaserWholePropSortProbes:sortProbes,limitations:'Closed exterior thresholds only; collision rectangles are projected approximations of the logical footprint. No indoor doors, separate porch-column collision unless explicitly authored, per-layer occlusion or Godot graphical framebuffer asserted.'}
  await writeFile(join(folder,'constructor-runtime-proof.json'),JSON.stringify(report,null,2)+'\n');console.log(report)
 }finally{await cleanupSceneProof({browser,stopServer,work:temp})}
