@@ -1,0 +1,139 @@
+{
+  "requireExtended": true,
+  "sceneImage": "scene-native.png",
+  "buildings": [
+    {
+      "propIndex": 0,
+      "label": "Hawthorn farmstead",
+      "collisionRects": [
+        {
+          "x": 20,
+          "y": 58,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 84,
+          "y": 58,
+          "width": 8,
+          "height": 12
+        },
+        {
+          "x": 14,
+          "y": 70,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 78,
+          "y": 70,
+          "width": 56,
+          "height": 12
+        },
+        {
+          "x": 8,
+          "y": 82,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 72,
+          "y": 82,
+          "width": 56,
+          "height": 12
+        }
+      ],
+      "entry": [
+        41,
+        94
+      ],
+      "colliderIndex": 4,
+      "approach": [
+        243,
+        215
+      ],
+      "stop": [
+        243,
+        197
+      ],
+      "porch": {
+        "start": [
+          243,
+          217
+        ],
+        "end": [
+          243,
+          202
+        ]
+      }
+    },
+    {
+      "propIndex": 1,
+      "label": "Shingle workshop",
+      "collisionRects": [
+        {
+          "x": 14,
+          "y": 39,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 78,
+          "y": 39,
+          "width": 8,
+          "height": 12
+        },
+        {
+          "x": 8,
+          "y": 51,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 72,
+          "y": 51,
+          "width": 8,
+          "height": 12
+        }
+      ],
+      "entry": [
+        41,
+        63
+      ],
+      "colliderIndex": 2,
+      "approach": [
+        475,
+        248
+      ],
+      "stop": [
+        475,
+        230
+      ],
+      "porch": {
+        "start": [
+          475,
+          250
+        ],
+        "end": [
+          475,
+          235
+        ]
+      }
+    }
+  ],
+  "objectStops": [
+    {
+      "label": "Canopied handcart",
+      "propIndex": 29,
+      "colliderIndex": 0,
+      "approach": [
+        310,
+        356
+      ],
+      "stop": [
+        310,
+        340
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "replacements": [
+    {
+      "oldName": "Hawthorn farmstead",
+      "archive": "../pilot20-building-palette/hawthorn-farmstead.sfasset.zip",
+      "expectedPng": "../pilot20-building-palette/hawthorn-farmstead.png"
+    },
+    {
+      "oldName": "Shingle workshop",
+      "archive": "../pilot20-building-palette/shingle-workshop.sfasset.zip",
+      "expectedPng": "../pilot20-building-palette/shingle-workshop.png"
+    },
+    {
+      "oldName": "Meadow broadleaf",
+      "archive": "../pilot20-nature/meadow-broadleaf.sfasset.zip",
+      "expectedPng": "../pilot20-nature/meadow-broadleaf-after.png"
+    },
+    {
+      "oldName": "Wind-bent alder",
+      "archive": "../pilot20-nature/wind-bent-alder.sfasset.zip",
+      "expectedPng": "../pilot20-nature/wind-bent-alder-after.png"
+    },
+    {
+      "oldName": "Twin-stem alder",
+      "archive": "../pilot20-nature/twin-stem-alder.sfasset.zip",
+      "expectedPng": "../pilot20-nature/twin-stem-alder-after.png"
+    },
+    {
+      "oldName": "Wind-swept alder",
+      "archive": "../pilot20-nature/wind-swept-alder.sfasset.zip",
+      "expectedPng": "../pilot20-nature/wind-swept-alder-after.png"
+    },
+    {
+      "oldName": "Dwarf juniper",
+      "archive": "../pilot20-nature/dwarf-juniper.sfasset.zip",
+      "expectedPng": "../pilot20-nature/dwarf-juniper-after.png"
+    },
+    {
+      "oldName": "Canopied village handcart",
+      "archive": "../pilot20-props/cart-selective.sfasset.zip",
+      "expectedPng": "../pilot20-props/cart-after.png"
+    },
+    {
+      "oldName": "Stacked produce crates with linen",
+      "archive": "../pilot20-props/crates-selective.sfasset.zip",
+      "expectedPng": "../pilot20-props/crates-after.png"
+    }
+  ],
+  "groundRuns": "../pilot20-ground/ground-runs-1.json",
+  "styleProfile": "../pilot20-style-audit/quiet-farmstead.style-profile.json"
+}
