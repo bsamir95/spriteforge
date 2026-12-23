@@ -1,0 +1,107 @@
+{
+  "grid": [
+    "000000111110000000000000",
+    "000000111111100000000000",
+    "000000111111100000000000",
+    "000000011111110000000000",
+    "000000001111111000000000",
+    "000000001111111000000000",
+    "000000001111111000000000",
+    "000000001111111000000000",
+    "000000001111111000000000",
+    "000000001111100000000000",
+    "000000011111110000000000",
+    "000000000111111100000000",
+    "000000001111111111111000",
+    "000000001111111111111000",
+    "000000011111111111111000",
+    "000000111111100000000000",
+    "000000111111100000000000",
+    "000001111111000000000000",
+    "000000111110000000000000",
+    "000001111111000000000000"
+  ],
+  "result": [
+    {
+      "strength": 1,
+      "seed": 0,
+      "changedMasks": 46,
+      "changedPixels": 933,
+      "maxChanged": 40,
+      "meanAbsCoverageDelta": 11.72,
+      "all47Topology": true
+    },
+    {
+      "strength": 1,
+      "seed": 1,
+      "changedMasks": 46,
+      "changedPixels": 880,
+      "maxChanged": 39,
+      "meanAbsCoverageDelta": 11.74,
+      "all47Topology": true
+    },
+    {
+      "strength": 1,
+      "seed": 2147483647,
+      "changedMasks": 45,
+      "changedPixels": 799,
+      "maxChanged": 33,
+      "meanAbsCoverageDelta": 10.15,
+      "all47Topology": true
+    },
+    {
+      "strength": 2,
+      "seed": 0,
+      "changedMasks": 46,
+      "changedPixels": 1253,
+      "maxChanged": 50,
+      "meanAbsCoverageDelta": 14.66,
+      "all47Topology": true
+    },
+    {
+      "strength": 2,
+      "seed": 1,
+      "changedMasks": 46,
+      "changedPixels": 1444,
+      "maxChanged": 57,
+      "meanAbsCoverageDelta": 16.34,
+      "all47Topology": true
+    },
+    {
+      "strength": 2,
+      "seed": 2147483647,
+      "changedMasks": 46,
+      "changedPixels": 1348,
+      "maxChanged": 55,
+      "meanAbsCoverageDelta": 16,
+      "all47Topology": true
+    },
+    {
+      "strength": 3,
+      "seed": 0,
+      "changedMasks": 46,
+      "changedPixels": 1827,
+      "maxChanged": 78,
+      "meanAbsCoverageDelta": 23.21,
+      "all47Topology": true
+    },
+    {
+      "strength": 3,
+      "seed": 1,
+      "changedMasks": 46,
+      "changedPixels": 2023,
+      "maxChanged": 83,
+      "meanAbsCoverageDelta": 23.51,
+      "all47Topology": true
+    },
+    {
+      "strength": 3,
+      "seed": 2147483647,
+      "changedMasks": 46,
+      "changedPixels": 2101,
+      "maxChanged": 85,
+      "meanAbsCoverageDelta": 26.28,
+      "all47Topology": true
+    }
+  ]
+}

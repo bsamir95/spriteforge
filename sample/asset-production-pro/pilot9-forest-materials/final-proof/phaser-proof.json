@@ -1,0 +1,31 @@
+{
+  "freeWalk": true,
+  "blockedCell": false,
+  "propFootCollision": true,
+  "nativeRectanglesTested": [
+    "prop-0:0",
+    "prop-0:1",
+    "prop-0:2"
+  ],
+  "nativeRectanglesDeclared": 3,
+  "behindCanopyTraversal": true,
+  "frontTraversal": true,
+  "nativePropSamples": 60,
+  "worldBounds": true,
+  "framebufferYSort": true,
+  "phaser": "4.0.0",
+  "renderer": "Canvas",
+  "physicsFps": 60,
+  "nativePixels": 258048,
+  "grid": [
+    18,
+    14
+  ],
+  "spawn": [
+    48,
+    272
+  ],
+  "blockedCells": 0,
+  "props": 15,
+  "allRequestsLocal": true
+}

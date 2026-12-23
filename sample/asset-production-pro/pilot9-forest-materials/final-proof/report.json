@@ -1,0 +1,58 @@
+{
+  "desktop": 1440,
+  "mobileControls": 390,
+  "changed": true,
+  "readOnlyPreview": true,
+  "paintPreservedContract": true,
+  "zipImportExact": true,
+  "actualSource": "original forest native PNG",
+  "validation": {
+    "status": "Passed",
+    "combinations": 256,
+    "unique": 47,
+    "empty": [],
+    "pairsChecked": 420,
+    "seams": 0,
+    "examples": [],
+    "errors": [],
+    "foregroundSeams": 0,
+    "backgroundSeams": 0,
+    "repeatSeams": 0,
+    "backgroundExamples": [],
+    "repeatExamples": [],
+    "palette": [
+      "#506f4f",
+      "#647f57",
+      "#68845a",
+      "#6e895d",
+      "#7c9765",
+      "#7d7c6b",
+      "#826b54",
+      "#94775c",
+      "#9a9180",
+      "#9d8163",
+      "#a68a6b",
+      "#af9272",
+      "#b1a18b",
+      "#b69a78"
+    ]
+  },
+  "contract": {
+    "mode": "organic",
+    "strength": 2,
+    "seed": 97,
+    "foregroundGuideColors": [
+      "#7d7c6b",
+      "#9a9180",
+      "#b1a18b"
+    ],
+    "backgroundGuideColors": [
+      "#506f4f",
+      "#7c9765"
+    ],
+    "contact": {
+      "side": "foreground",
+      "color": "#94775c"
+    }
+  }
+}
