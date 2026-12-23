@@ -2,6 +2,7 @@ import { asset, frameIndex, register } from './registry.js'
 import { bounds, check, png } from './raster.js'
 import { digest, findAsset } from './store.js'
 import { zip, jsonFile } from './pack.js'
+import { validateBuildingConstruction } from './building-constructor-schema.js'
 import { itemKitCamera } from './item-kit.js'
 
 export function snapshotRenderProfile(style) {
@@ -83,6 +84,10 @@ export function describeAssetContract(a, image, bytes, style, frame) {
     palette: { colors: paletteColors, truncated: tooManyColors, locked: style.locked, outsidePalettePixels },
     sha256: { png: digest(bytes), rgba: pixelHash },
     ...(a.kitEdit ? { kitEdit: a.kitEdit } : {}),
+    ...(a.buildingConstruction ? { buildingConstruction: validateBuildingConstruction(a.buildingConstruction),
+      buildingConstructionPixelsMatch: a.buildingConstruction.originalPixelSha256===pixelHash &&
+        a.buildingConstruction.originalWidth===width && a.buildingConstruction.originalHeight===height &&
+        a.buildingConstruction.originalPivot.every((n,i)=>Math.abs(n-normalized[i]*[width,height][i])<1e-9) } : {}),
     ...(a.importedContract ? { originalProvenance: a.importedContract.originalProvenance ?? { source: a.importedContract.source, sha256: a.importedContract.sha256 } } : {}),
   }
 }

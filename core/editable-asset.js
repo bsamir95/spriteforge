@@ -5,6 +5,7 @@ import { bitmap, blit, check, png } from './raster.js'
 import { zip } from './pack.js'
 import { decodeReusableZip, metadataLimit, readPackage, reusableData, zipLimit } from './reusable-asset-import.js'
 import { protectedRegionsSchema } from './protected-regions.js'
+import { buildingConstructionSchema,validateBuildingConstruction } from './building-constructor-schema.js'
 import { modularComponentSchema,normalizeModularComponent } from './modular-component-schema.js'
 
 const format='spriteforge-editable-asset', version=1
@@ -27,7 +28,7 @@ const manifestSchema=z.strictObject({
   pivot:z.tuple([unit,unit]),anchor:z.tuple([unit,unit]),description:z.string().max(8192),
   tags:z.array(label).max(96),license:z.string().max(256),origin,
   collision:z.strictObject(rect).nullable().optional(),nineSlice:z.tuple([coord,coord,coord,coord]).optional(),
-  selection:hash.optional(),protectedRegions:protectedRegionsSchema.optional(),modularComponent:modularComponentSchema.optional(),
+  selection:hash.optional(),protectedRegions:protectedRegionsSchema.optional(),modularComponent:modularComponentSchema.optional(),buildingConstruction:buildingConstructionSchema.optional(),
   blobs:z.array(hash).min(1).max(maxBlobs),compositeSha256:hash,
 })
 const entriesAllowed=new Map([['asset.json',metadataLimit],['pixels.rgba',maxRaw]])
@@ -41,7 +42,8 @@ export function summarizeEditableAsset(meta){
   const {format,version,name,width,height,pivot,anchor,origin,compositeSha256}=meta
   return {format,version,name,width,height,pivot,anchor,origin,compositeSha256,layerCount:meta.layers.length,
     protectedRegionCount:meta.protectedRegions?.length??0,hasSelection:!!meta.selection,
-    ...(meta.modularComponent?{modularComponent:meta.modularComponent}:{})}
+    ...(meta.modularComponent?{modularComponent:meta.modularComponent}:{}),
+    ...(meta.buildingConstruction?{buildingConstruction:meta.buildingConstruction}:{})}
 }
 function needed(meta){
   return new Set([...meta.layers.flatMap(l=>[l.pixels,l.mask]),meta.selection,
@@ -52,6 +54,7 @@ function validateManifest(raw){
   check(parsed.success,'Invalid or unsupported editable asset manifest')
   const meta=parsed.data
   if(meta.modularComponent)meta.modularComponent=normalizeModularComponent(meta.modularComponent,meta.width,meta.height)
+  if(meta.buildingConstruction)meta.buildingConstruction=validateBuildingConstruction(meta.buildingConstruction)
   const ids=new Set(meta.layers.map(l=>l.id)),order=meta.frame.layerOrder??[]
   check(ids.size===meta.layers.length&&new Set(order).size===order.length&&order.every(id=>ids.has(id)),
     'Invalid layer ID or frame order')
@@ -85,7 +88,7 @@ export function serializeEditableAsset(a,store){
     description:a.description??'',tags:a.tags??[],license:a.license??'Unspecified',
     origin:a.editableAssetOrigin??{assetId:a.id,projectId:a.projectId,source:a.source??'Drawing',
       provenance:a.provenance??'',references:a.references??[]},
-    collision:a.collision,nineSlice:a.nineSlice,selection:a.selection,protectedRegions:a.protectedRegions,modularComponent:a.modularComponent,
+    collision:a.collision,nineSlice:a.nineSlice,selection:a.selection,protectedRegions:a.protectedRegions,modularComponent:a.modularComponent,buildingConstruction:a.buildingConstruction,
     compositeSha256:digest(store.render(a).data),
   }
   const validated=validateManifest({...meta,blobs:[...needed(meta)].sort()})
@@ -125,6 +128,7 @@ export function restoreEditableAsset(p,store,{meta,pixels,image}){
     ...(meta.selection?{selection:meta.selection}:{}),
     ...(meta.protectedRegions?.length?{protectedRegions:meta.protectedRegions}:{}),
     ...(meta.modularComponent?{modularComponent:meta.modularComponent}:{}),
+    ...(meta.buildingConstruction?{buildingConstruction:meta.buildingConstruction}:{}),
     ...(meta.collision?{collision:meta.collision}:{}),...(meta.nineSlice?{nineSlice:meta.nineSlice}:{}),
   })
   check(store.render(a).data.equals(image.data),'Restored native composite does not match the archive')

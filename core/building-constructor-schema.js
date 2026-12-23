@@ -1,14 +1,9 @@
-import { id, int, label, rgb, z } from './registry.js'
+import { int, label, rgb, z } from './registry.js'
 import { check } from './raster.js'
 import { normalizeBuildingPlan } from './building-footprint.js'
 
-const roof = z.enum(['gable-x','gable-y','hip','shed','flat'])
-const room = z.strictObject({
-  id,x:int(0,7),y:int(0,7),width:int(1,8),height:int(1,8),roof,
-  kind:z.enum(['room','porch','terrace']).default('room'),
-  wallHeight:int(12,48).default(24),
-})
-export const buildingPlanSchema=z.strictObject({width:int(1,8),height:int(1,8),rooms:z.array(room).min(1).max(64)})
+import { buildingPlanSchema } from './building-footprint.js'
+export { buildingPlanSchema }
 const names=['outline','woodD','wood','woodL','plasterD','plaster','plasterL','stoneD','stone','stoneL','roofD','roof','roofL','glassD','glass','glassL','shade']
 const palette=z.strictObject(Object.fromEntries(names.map(k=>[k,rgb.transform(s=>s.toLowerCase()).optional()])))
 export const buildingAppearanceSchema=z.strictObject({

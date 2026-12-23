@@ -1,3 +1,4 @@
+import { buildingConstructionSchema,validateBuildingConstruction } from './building-constructor-schema.js'
 import { crc32, inflateRawSync } from 'node:zlib'
 import { register, result, z } from './registry.js'
 import { bounds, check, decode } from './raster.js'
@@ -87,6 +88,7 @@ const contract = z.strictObject({
   recipe: z.record(text, z.unknown()).nullable(), renderProfile: z.record(text, z.unknown()).nullable(),
   camera: z.record(text, z.unknown()).optional(), originalProvenance: origin.optional(), kitEdit: kitEdit.optional(),
   generatorPixelsChanged: z.boolean().nullable(),
+  buildingConstruction: buildingConstructionSchema.optional(),buildingConstructionPixelsMatch:z.boolean().optional(),
   bounds: z.strictObject({ x: pixels, y: pixels, w: axis, h: axis }),
   margin: z.strictObject({ left: pixels, top: pixels, right: pixels, bottom: pixels }),
   alpha: z.strictObject({ transparent: pixels, partial: pixels, opaque: pixels }),
@@ -163,6 +165,13 @@ export function parseReusableMetadata(json) {
     const meta = parsed.data
     check(!meta.kitEdit || digest(JSON.stringify(meta.kitEdit.recipe)) === meta.kitEdit.recipeSha256,
       'Kit Edit recipe hash mismatch')
+    check(Boolean(meta.buildingConstruction)=== (meta.buildingConstructionPixelsMatch!==undefined),'Incomplete building provenance')
+    if(meta.buildingConstruction){
+      const b=validateBuildingConstruction(meta.buildingConstruction)
+      const match=b.originalPixelSha256===meta.sha256.rgba&&b.originalWidth===meta.width&&b.originalHeight===meta.height&&
+        b.originalPivot.every((n,i)=>Math.abs(n-meta.pivot[i])<1e-9)
+      check(match===meta.buildingConstructionPixelsMatch,'Building provenance match indicator is invalid')
+    }
     return meta
 }
 export const verifyReusablePixels = verify
@@ -173,6 +182,7 @@ export function addReusableAsset(p, store, meta, image) {
       provenance: 'Spriteforge reusable asset ZIP',
       importedContract: meta,
       ...(meta.kitEdit ? { kitEdit: meta.kitEdit } : {}),
+      ...(meta.buildingConstruction ? {buildingConstruction:meta.buildingConstruction} : {}),
       ...(meta.kitEdit && meta.pixelGrid?.aligned && meta.pixelGrid?.origin.every(n => n === 0)
         ? { kitPixelGrid: meta.pixelGrid.step } : {}),
       pivot: [meta.pivot[0] / meta.width, meta.pivot[1] / meta.height],

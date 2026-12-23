@@ -396,3 +396,12 @@ export interface ModularSpanRecipe {
 }
 export interface ModularSpanPreviewRequest { recipe: ModularSpanRecipe; expectedVersion:number; projectId?:string }
 export interface ModularSpanApplyRequest extends ModularSpanPreviewRequest { fingerprint:string }
+
+/** Native footprint constructor v1; review before saving a new editable draft. */
+export type BuildingRoof = 'gable-x'|'gable-y'|'hip'|'shed'|'flat'
+export interface BuildingRoom {id:string;x:number;y:number;width:number;height:number;roof:BuildingRoof;kind?:'room'|'porch'|'terrace';wallHeight?:number}
+export interface BuildingPlan {width:number;height:number;rooms:BuildingRoom[]}
+export interface BuildingAppearance {seed?:number;cellSize?:16|24;roofPitch?:number;facade?:'timber'|'plaster'|'stone';palette?:Partial<Record<'outline'|'woodD'|'wood'|'woodL'|'plasterD'|'plaster'|'plasterL'|'stoneD'|'stone'|'stoneL'|'roofD'|'roof'|'roofL'|'glassD'|'glass'|'glassL'|'shade',string>>}
+export interface BuildingRecipe {name:string;plan:BuildingPlan;appearance?:BuildingAppearance}
+export interface BuildingConstructorPreviewRequest {recipe:BuildingRecipe;expectedVersion:number;projectId?:string}
+export interface BuildingConstructorApplyRequest extends BuildingConstructorPreviewRequest {fingerprint:string}
