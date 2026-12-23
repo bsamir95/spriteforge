@@ -52,6 +52,7 @@ const files = {
   '/detail-contrast-panel.js': ['public/detail-contrast-panel.js', 'text/javascript'],
   '/part-preview-corrections.js': ['public/part-preview-corrections.js', 'text/javascript'],
   '/part-suggestions-panel.js': ['public/part-suggestions-panel.js', 'text/javascript'],
+  '/adaptive-palette-panel.js': ['public/adaptive-palette-panel.js', 'text/javascript'],
   '/pixel-refinement-panel.js': ['public/pixel-refinement-panel.js', 'text/javascript'],
   '/reference-studio-panel.js': ['public/reference-studio-panel.js', 'text/javascript'],
   '/reference-guided-panel.js': ['public/reference-guided-panel.js', 'text/javascript'],

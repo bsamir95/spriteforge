@@ -1,4 +1,5 @@
 import { t as translate } from './i18n.js'
+import {supportsAdaptivePalette} from './adaptive-palette-panel.js'
 import { supportsDetailContrast } from './detail-contrast-panel.js'
 import { supportsComponentReshape } from './component-reshape-panel.js'
 import { supportsReferenceComponent } from './reference-component-panel.js'
@@ -30,7 +31,7 @@ export function openReferenceStudio({asset,layer,go,t=translate}) {
     }
     list.append(row)
   }
-  step('Prepare a reference','Preview a PNG or JPEG and save an editable sprite.',[['Prepare reference image','referenceImport'],['Recover native pixel grid','pixelRefinement']])
+  step('Prepare a reference','Preview a PNG or JPEG and save an editable sprite.',[['Prepare reference image','referenceImport'],['Recover native pixel grid','pixelRefinement'],['Adaptive shared palette','adaptivePalette',supportsAdaptivePalette(asset)]])
   step('Choose pixels on the canvas',selected?'A selection is ready. Add a missed area or remove pixels that belong to a different part.':'Return to the canvas and drag over the area. Reopen Reference Studio when you are ready.',[
     ['Select on canvas','referenceSelect',raster], ['Freehand lasso','referenceLasso',raster],
     ...(selected?[['Add with lasso','referenceLassoAdd'],['Subtract with lasso','referenceLassoRemove'],['Trim transparent from selection','referenceTrimTransparent'],['Add rectangle to selection','referenceSelectAdd'],['Remove rectangle from selection','referenceSelectRemove']]:[]),

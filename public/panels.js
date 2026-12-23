@@ -47,6 +47,7 @@ import { openProtectedRegions } from './protected-regions-panel.js'
 import { openMaterialRamp } from './material-ramp-panel.js'
 import { openReferenceStudio } from './reference-studio-panel.js'
 import { openPixelRefinement } from './pixel-refinement-panel.js'
+import { openAdaptivePalette } from './adaptive-palette-panel.js'
 import { openComponentReshape,supportsComponentReshape } from './component-reshape-panel.js'
 import { openReferenceComponent,supportsReferenceComponent } from './reference-component-panel.js'
 import { openManualMultipart } from './reference-multipart-panel.js'
@@ -1135,6 +1136,10 @@ export async function panelAction(key, v, el) {
       await action('tool:select')
       document.body.classList.remove('mobile-left','mobile-right')
       return toast(t(key==='referenceLassoAdd'?'Trace an area to add to the selection. Escape cancels.':key==='referenceLassoRemove'?'Trace an area to subtract from the selection. No pixels are erased. Escape cancels.':key==='referenceLasso'?'Trace around the part, then release to close the selection. Escape cancels.':key==='referenceSelectAdd'?'Drag over the area to include it in the selection.':key==='referenceSelectRemove'?'Drag across the unwanted area to remove it from the selection, not the image.':'Drag over the area to select it. Reopen Reference Studio afterward.'))
+    case 'adaptivePalette': {
+      const projectId=s.projectId,assetId=a?.id
+      return openAdaptivePalette({asset:a,style:p.style,api,change,getVersion:()=>s.version,sameTarget:()=>s.projectId===projectId&&s.id===assetId,t})
+    }
     case 'pixelRefinement': {
       const projectId=s.projectId
       return openPixelRefinement({api,change,sameProject:()=>s.projectId===projectId,getVersion:()=>s.version,t})

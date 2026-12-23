@@ -26,3 +26,11 @@ Dəqiq vahid rəngli RGBA blokları geri bərpa edilir. Yalnız şəffaf padding
 6. Optional generative provider ayrıca mərhələ; istifadəçi API açarı olmadan lokal deterministic alətləri işlədə bilməlidir. Mövcud ev generatorunu qorumaq, daha çox şablon ev çəkməmək.
 
 Referans: https://www.pixellab.ai/docs/tools/unzoom-pixelart ; https://www.pixellab.ai/docs/options/color
+
+## Mərhələ 2 — adaptiv vahid palitra
+
+Reference Studio → Adaptive shared palette. Aktiv standalone raster asset və seçilən bütün kadrların kompozit RGBA-sı üzərində deterministik OKLab medoid seçimi. 2–64 rəng, eyni RGB bütün kadrlar üçün eyni nəticə; təkrar kadrlar histogramı ağırlaşdırmır. Açıq seçilən pin rənglər və qorunan regionun görünən rəngləri dəyişmir. Kilidli layihə palitrası yalnız icazəli rənglərə xəritələnir. 256×256 aktiv canvas, 4 MP frame işi, 8192 müxtəlif görünən RGB sərhədi; həddi keçərsə açıq imtina. Alpha kanalı, ölçü və geometriya qorunur; tam şəffaf RGB canonical edilir. Dithering yoxdur. Yeni rəng rampı, avtomatik material tanıma və üslub generasiyası iddiası yoxdur.
+
+Preview dəyişmiş rəng və piksel sayı, mean/P95/max OKLab×100, rəng xəritəsinin ən çox dəyişən 16 sətrini və eyni zoom-da A/B göstərir. Preview layihəyə yazmır. Reviewed fingerprint+revision, bir Undo ilə ayrıca editable raster copy; animation/layer/rig bake açıq qəbul tələb edir, orijinal rig toxunulmur. Kadr duration, tag/event/SFX, clip order, anchor/pivot, collision, nine-slice və resolved gameplay boxes/sockets qorunur. Linked tileset/scene/directional set/parametric construction bu alətdə düzəldilmir.
+
+Vizual QA: 4 əvvəlcədən seçilmiş native nümunə × 2 variant (pinli/pinsiz). Herbalist 27→20, farmstead 30→22, ağac 16→12, daş cığır 9→7; bütün alpha və canvas ölçüləri eyni. Daş cığırda pinsiz 2 sərhəd pikseli dəyişdi, altı sərhəd rəngi pinləndikdə 0; bu, single tile yoxlamasıdır, autotile atlas uyğunluğu iddiası deyil. Həddən aşağı palitra bədii keyfiyyəti pisləşdirə bilər: araba 20→8 sınağında metal təkərdə soyuq ton itdi; bu variant vizual qəbul edilməyib. Əldə edilən alət gücləndirilmiş istifadəçi nəzarətidir, sırf rəng azaltma bədii keyfiyyət balı deyil. Real desktop 1440 / AZ390 brauzer: araba A/B və 6 kadr campfire vahid palitra, source və layihə palitrası toxunulmaz, copy/undo və native kadr render təsdiqlənib.

@@ -81,3 +81,9 @@ Rəsmi texniki meyarlar: https://www.pixellab.ai/docs/tools/unzoom-pixelart ; ht
 ## Pixel Art Refinement — ilk işlək mərhələ
 
 Main ae2dcf0 inteqrasiya və yoxlamaların təsdiqlənmiş commit-idir. Yeni work/pixel-art-refinement-grid branch-i main üzərindədir, ayrı sınaq xətti. Mərhələ 1 exact integer Unzoom: 34cabba/db8242f core və e156abf/0a42bfd/043e126 UI işi birləşdirilib. Son branch-də 9/9 fokus test, real EN1440/AZ390 browser və native araba 4×→72×51 RGBA exact sınağı keçdi. Rəng optimallaşdırması və approximate/mixel diaqnostikası növbəti işdir; generativ rəssamlıq iddiası yoxdur. Bax: docs/PIXEL-ART-REFINEMENT.az.md.
+
+## Pixel Art Refinement — adaptiv palitra mərhələsi
+
+Aktiv branch work/pixel-art-refinement-pro, baza 8bfe80e. Mərhələ 2: pixel_refinement.palette_preview/create_copy, perceptual medoid seçimi, pin və qorunan region, kilidli palitra, eyni kadrlar üzrə RGB xəritəsi, alpha/dimensions, gameplay metadata, explicit raster bake, preview fingerprint, bir Undo. Core və real desktop/AZ390 UI, SDK/CLI/MCP sınaqları. 4 real native held-out nümunə (herbalist, ağac, farmstead, daş cığır) üzrə pinli/pinsiz A/B; cığırın sərhəd rəngləri pinləndikdə 0 dəyişən edge pixel. Araba üçün sərt 8 rəng namizədi metal rəngini itirdiyinə görə bədii qəbul edilməyib. Əvvəlki grid recovery saxlanır. Növbəti: yalnız seçilmiş piksellər üçün diaqnostika və təmizləmə; məcburi avtomatik silmə yoxdur.
+
+Mərhələ 2 fokus nəticəsi: node --test tests/adaptive-palette.test.js tests/refinement-palette-adversarial.test.js tests/pixel-grid-refinement.test.js tests/pixel-grid-tools.test.js — 17/17, sıfır fail/skip. Browser proof ayrıca EN1440/AZ390. Full regression yeni bütün mərhələlər bitdikdən sonra.

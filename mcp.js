@@ -115,6 +115,10 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
     }})
     delete out.data
   }
+  if (r.tool === 'pixel_refinement.palette_preview' && typeof out?.before === 'string') {
+    content.push({type:'image',mimeType:'image/png',data:out.before})
+    delete out.before
+  }
   if (r.tool === 'native_contour.preview' && typeof out?.layerData === 'string') {
     content.push({type:'image',mimeType:'image/png',data:out.layerData})
     delete out.layerData
