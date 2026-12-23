@@ -1,5 +1,7 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Rooms: {rooms}. Footprint cells: {cells}. Editable layers: {layers}. Solid collision rectangles: {collision}.": ["Otaqlar: {rooms}. Plan xanaları: {cells}. Redaktə olunan qatlar: {layers}. Toqquşma düzbucaqlıları: {collision}.", "Комнат: {rooms}. Ячеек плана: {cells}. Редактируемых слоёв: {layers}. Прямоугольников коллизии: {collision}."],
+
   "Cell size (px)": ["Xana ölçüsü (px)", "Размер ячейки (пк)"],
   "Edit building plan": ["Bina planını redaktə et", "Редактировать план здания"],
   "The saved building plan opens as a new draft. Changes to the original artwork are not replaced or copied.": ["Saxlanmış bina planı yeni qaralama kimi açılır. Orijinal rəsmdəki düzəlişlər əvəz olunmur və köçürülmür.", "Сохранённый план открывается как новый черновик. Правки исходного рисунка не заменяются и не копируются."],

@@ -123,6 +123,7 @@ export function openBuildingConstructor({api,change,getVersion,sameProject,proje
    const w=result.width??result.metrics?.width,h=result.height??result.metrics?.height
    if(w&&h){img.style.width=w+'px';img.style.height=h+'px'}
    figure.append(img,el('figcaption',w&&h?t('Native composite: {width} × {height} px (1×).',{width:w,height:h}):t('Native building preview')));pictures.append(figure)
+   if(result.metrics){const summary=el('p',t('Rooms: {rooms}. Footprint cells: {cells}. Editable layers: {layers}. Solid collision rectangles: {collision}.',{rooms:result.metrics.roomCount,cells:result.metrics.cellCount,layers:result.metrics.layerCount,collision:result.collisionRects?.length??0}));summary.className='building-preview-summary';pictures.append(summary)}
    recipeText.value=JSON.stringify({format:'spriteforge.building-constructor.recipe.v1',projectId,recipe:result.recipe},null,2)
    approved={...args,fingerprint:result.fingerprint,recipeText:recipeText.value};commit.disabled=false;saveRecipe.disabled=false
    status.textContent=t('Building preview ready. Original project assets are unchanged.')
