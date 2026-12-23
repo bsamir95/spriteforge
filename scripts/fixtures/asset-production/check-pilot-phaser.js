@@ -39,7 +39,7 @@ try {
  const initial=await state()
  assert.ok(initial.tilemap&&initial.physics)
  assert.deepEqual(initial.props,manifest.props.map(p=>({x:p.x,y:p.y,depth:p.y,origin:[p.anchor[0]/p.width,p.anchor[1]/p.height]})))
- assert.equal(initial.blocks.length,manifest.props.filter(p=>p.collision).length+(manifest.blocked?.length??0))
+ assert.equal(initial.blocks.length,manifest.props.reduce((total,p)=>total+(p.collisionFootprints?.length??(p.collision?1:0)),0)+(manifest.blocked?.length??0))
  // Choose only native opaque sprite pixels visible in the SDK scene preview,
  // sample distinct positions across all 11 placements, no character overlap.
  await page.evaluate(()=>window.spriteforgeProof.place(24,24,true));await page.waitForTimeout(100)
@@ -62,6 +62,22 @@ try {
  await page.evaluate(([x,y])=>window.spriteforgeProof.place(x,y,false),[sx,sy])
  await page.locator('canvas').focus();await page.keyboard.down('ArrowRight');await page.waitForTimeout(450);await page.keyboard.up('ArrowRight')
  const moved=await state();assert.ok(moved.x>sx);assert.equal(moved.depth,moved.y)
+ // On a real authored arch scene, exercise the two separate pillar feet.
+ const arch=manifest.props.find(p=>p.collisionFootprints?.length===2)
+ if(arch){
+  const walkDown=async(x,y)=>{
+   await page.evaluate(([u,v])=>window.spriteforgeProof.place(u,v),[x,y])
+   await page.keyboard.down('ArrowDown');await page.waitForTimeout(850);await page.keyboard.up('ArrowDown');await page.waitForTimeout(50)
+   return state()
+  }
+  const middle=await walkDown(arch.x,arch.y-40)
+  assert.ok(middle.y>arch.y+25,JSON.stringify(middle))
+  for(const footprint of arch.collisionFootprints){
+   const side=await walkDown(arch.x+footprint.dx,arch.y-40)
+   assert.ok(Math.abs(side.y-(arch.y+footprint.dy-footprint.height/2-5))<1.5,JSON.stringify(side))
+  }
+  console.log('PASS: real authored arch center is traversable, both pillar feet stop actor')
+ }
  assert.deepEqual(errors,[])
  await page.screenshot({path:join(folder,slug+'-phaser-runtime.png')})
  console.log('PASS: Phaser actual '+manifest.props.length+' prop origins/depth/collision, '+samples.length+' byte-exact visible pixels, keyboard movement; no page errors')

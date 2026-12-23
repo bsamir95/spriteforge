@@ -86,9 +86,9 @@ async function main(){
  // repeated scenery. The six unique assets remain exactly the artist exports.
  if(config){
   const byRole=Object.fromEntries(records.map(r=>[r.role,r]))
-  for(const {role,x,y,collision} of config.placements){
+  for(const {role,x,y,collision,collisionFootprints} of config.placements){
    const {assetId,anchor}=byRole[role]
-   props.push({assetId,x,y,anchor,...(collision?{collision}:{})})
+   props.push({assetId,x,y,anchor,...(collision?{collision}:{}),...(collisionFootprints?{collisionFootprints}:{})})
   }
  }else{
   const byRole=Object.fromEntries(records.map((r,i)=>[r.role,props[i]]))
