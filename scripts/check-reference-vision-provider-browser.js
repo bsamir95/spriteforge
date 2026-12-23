@@ -113,10 +113,8 @@ try{
    const previous=panel.getByAltText('Previous validated separation')
    await previous.waitFor()
    assert.equal(await previous.getAttribute('src'),'data:image/png;base64,'+valid.result.data)
-   if(revised.result.revisionDelta){
-    assert.equal(revised.result.revisionDelta.removedPixels,8)
-    await panel.getByText(/Revision changes: 0 assigned · 8 unassigned/).waitFor()
-   }
+   assert.equal(revised.result.revisionDelta.removedPixels,8)
+   await panel.getByText(/Revision changes: 0 assigned · 8 unassigned/).waitFor()
    if(out)await panel.screenshot({path:out+'/revision-'+width+'.png'})
    assert.ok(await panel.evaluate(n=>n.scrollWidth<=n.clientWidth+1))
    const restoring=wait('reference_vision.review');await b(panel,'Restore previous reviewed draft').click()
