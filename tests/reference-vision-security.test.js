@@ -57,7 +57,9 @@ test('external-read success requires explicit host/model/version/packet consent;
  assert.ok(!JSON.stringify(initial).includes(secret))
  const described=call('system.describe',{tool:suggestTool}).result
  assert.equal(described.annotations.openWorldHint,true)
- assert.equal(described.annotations.readOnlyHint,true)
+ // External disclosure or metered usage is not a harmless MCP read.
+ assert.equal(described.annotations.readOnlyHint,false)
+ assert.equal(described.annotations.destructiveHint,false)
  for(const bad of [
   {...request,confirm:false},{...request,confirm:undefined},
   {...request,destinationHost:'evil.example.invalid'},
