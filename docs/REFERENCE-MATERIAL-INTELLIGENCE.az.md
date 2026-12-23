@@ -37,7 +37,7 @@ edilməyib. H əlavə olaraq eyni rəngli taxta/metal sərhədini yoxlayır.
 
 | Üsul | F düzgün/yanlış | G düzgün/yanlış | H düzgün/yanlış | Dəqiqlik | Əhatə |
 |---|---:|---:|---:|---:|---:|
-| Əvvəlki material regionları |  |  |175/0|84,3%|22,2%|
+| Əvvəlki material regionları | 233/102 | 221/15 |175/0|84,3%|22,2%|
 | Bütöv görünüş-v2, avtomatik |0/0|0/0|0/0|hesablanmır|0%|
 | Yerli prototip, avtomatik |104/0|115/48|145/43|80,0%|12,9%|
 
