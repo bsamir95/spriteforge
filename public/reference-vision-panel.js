@@ -131,14 +131,17 @@ export function openReferenceVision({asset,layer,api,change,sameTarget,manual,t=
   const suggestLabel=el('label','I consent to send this sprite packet to the displayed vision service.'),reviseLabel=el('label','I consent to send this reviewed separation to the displayed vision service.')
   for(const [label,input] of [[suggestLabel,suggestConsent],[reviseLabel,reviseConsent]]){input.type='checkbox';label.className='toggle';label.prepend(input)}
   let configuredProvider=null
-  let packet=null,review=null,correction=null,busy=false,sequence=0,editor
+  const revisionCompare=el('section'),revisionSummary=el('p'),revisionParts=el('ul'),previousDetails=el('details'),previousImage=image('Previous validated separation')
+  revisionCompare.hidden=true;previousDetails.append(el('summary','Inspect previous validated separation'),previousImage.scroller)
+  let packet=null,review=null,reviewResult=null,previousReview=null,correction=null,busy=false,sequence=0,editor
   const current=()=>modal.open&&sameTarget()
   const download=(name,data,mime)=>{
     const blob=new Blob([data],{type:mime}),url=URL.createObjectURL(blob),a=el('a')
     a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
   }
   function invalidateReview(){
-    sequence++;review=null;correction=null;reviewBox.hidden=true;approval.checked=false;apply.disabled=true
+    sequence++;review=null;reviewResult=null;previousReview=null;correction=null;reviewBox.hidden=true;approval.checked=false;apply.disabled=true
+    revisionCompare.hidden=true;previousDetails.open=false;previousImage.img.removeAttribute('src');revisionSummary.textContent='';revisionParts.replaceChildren()
     suggestConsent.checked=reviseConsent.checked=false;providerDraft.hidden=true;providerJson.value='';syncProvider()
     correctionDetails.hidden=true;correctionDetails.open=false;correctionImage.img.removeAttribute('src');correctionInput.value='';correctionNotes.value=''
     editor?.invalidateHighlight();reviewImage.img.removeAttribute('src');details.replaceChildren();partWarnings.textContent='';notice('')
@@ -218,6 +221,7 @@ export function openReferenceVision({asset,layer,api,change,sameTarget,manual,t=
     if(result.omittedProtectedPixels)partWarnings.append(' '+t('Protected pixels omitted: {count}',{count:result.omittedProtectedPixels}))
     if(result.refinement)partWarnings.append(' '+t('Automatic contour additions: {addedPixels} · abstained: {abstainedPixels} · contested: {contestedPixels} · unsafe: {unsafePixels} · excluded: {excludedPixels}.',result.refinement))
     review={...args,expectedVersion:result.reviewedVersion??version,fingerprint:result.fingerprint,approved:true}
+    reviewResult=result
     reviewBox.hidden=false;approval.checked=false;apply.disabled=true;syncProvider()
     notice(t('Validated geometry, not semantic recognition. Compare the original, residual and proposed parts before approving.'))
   }
@@ -306,7 +310,7 @@ export function openReferenceVision({asset,layer,api,change,sameTarget,manual,t=
     // Approval is one-time per external request even if it fails.
     suggestConsent.checked=reviseConsent.checked=false;approval.checked=false;apply.disabled=true;syncProvider()
     providerDraft.hidden=true;providerJson.value='';providerOutcome.textContent=revisionProviderOutcome.textContent=''
-    const token=sequence,requestedReview=review
+    const token=sequence,requestedReview=review,requestedResult=reviewResult
     const base={assetId:asset.id,layerId:layer.id,mode:packet.mode,packetFingerprint:packet.packetFingerprint,
       expectedVersion:revision?requestedReview.expectedVersion:packet.reviewedVersion,
       ...(revision?{parts:requestedReview.parts,reviewFingerprint:requestedReview.fingerprint}:{})}
@@ -334,9 +338,34 @@ export function openReferenceVision({asset,layer,api,change,sameTarget,manual,t=
     editor.load(parts,packet,packetImage.img);preview.disabled=false
     packetDetails.open=proposalDetails.open=false
     await displayReview(result,version,reviewArgs,sequence)
+    if(revision&&current()&&review&&requestedReview&&requestedResult){
+      previousReview={review:requestedReview,result:requestedResult}
+      const d=result.revisionDelta
+      revisionSummary.textContent=d?t('Revision changes: {addedPixels} assigned · {removedPixels} unassigned · {reassignedPixels} reassigned · {unchangedSelectedPixels} unchanged.',d):t('Compare the revised preview with the previous validated separation.')
+      if(d?.materialHintChanges)revisionSummary.append(' '+t('Unverified material hint changes: {count}',{count:d.materialHintChanges}))
+      for(const p of d?.parts??[]){const item=el('li');item.textContent=t('{name}: +{addedPixels} / −{removedPixels} pixels',p);revisionParts.append(item)}
+      previousImage.img.src='data:image/png;base64,'+requestedResult.data
+      revisionCompare.hidden=false
+    }
   },{keepReview:true})
   const suggestButton=button('Send packet for vision suggestion',()=>providerRequest(false))
   const reviseButton=button('Send reviewed separation for revision',()=>providerRequest(true))
+  const restorePrevious=button('Restore previous reviewed draft',()=>run(async()=>{
+    if(!previousReview||!review||!packet||editor.started)return
+    approval.checked=false;apply.disabled=true;reviseConsent.checked=false;syncProvider()
+    const token=sequence,snapshot=previousReview,{approved:_,fingerprint,...args}=snapshot.review
+    // Revalidate the old exact proposal at its original project version. The
+    // previous image is only a visual comparison, never an authority to save.
+    const {result,version}=await api('reference_vision.review',args)
+    if(!current()||token!==sequence)return
+    if(result.fingerprint!==fingerprint)throw Error('The prior reviewed separation changed; create a new packet.')
+    invalidateReview();editor.clear()
+    omitGuarded.checked=!!args.omitProtected;autoRefine.checked=!!args.refineContours
+    input.value=JSON.stringify({packetFingerprint:packet.packetFingerprint,parts:args.parts},null,2)
+    editor.load(args.parts,packet,packetImage.img);preview.disabled=false
+    await displayReview(result,version,args,sequence)
+    notice(t('Previous reviewed draft restored locally. Review and approve again before saving.'))
+  },{keepReview:true}))
   const apply=button('Save reviewed editable copy',()=>run(async()=>{
     if(!review||!approval.checked)return
     if(editor.started){notice(t('Finish or clear the current correction before saving.'),true);return}
@@ -351,7 +380,8 @@ export function openReferenceVision({asset,layer,api,change,sameTarget,manual,t=
   packetBox.append(el('h3','1. Review or download the packet'),packetDetails,providerBox,proposalDetails,omitLabel,autoLabel,preview,editor.controls)
   providerBox.append(el('h3','Optional configured vision service'),el('p','Only after your explicit confirmation, the current sprite’s visible composite PNG and region/coordinate evidence are sent to the displayed service in one request. Token charges and service retention may apply. A successful suggestion replaces the local draft only; saving always requires separate approval.'),suggestProviderStatus,el('p','Protected pixels may still be visible in the sent image; protection prevents edits, not data sharing.'),suggestLabel,suggestButton,providerOutcome,providerDraft)
   correctionDetails.append(el('summary','Optional second-pass correction'),el('p','Share these files with a vision model only if you choose. A revised proposal is a draft, not an automatic edit.'),row(downloadCorrectionPng,downloadCorrectionJson),correctionImage.scroller,correctionNotesLabel,correctionInputLabel,loadCorrection)
-  reviewBox.append(el('h3','2. Inspect and approve the separation'),row(reviewZoom),reviewImage.scroller,details,partWarnings,el('p','Optional provider revision sends the reviewed sprite image, previous proposal, coordinates and diagnostics to the same displayed service in one request. Charges and retention may apply. A successful revision replaces the draft only.'),revisionProviderStatus,el('p','Protected pixels may still be visible in the sent image; protection prevents edits, not data sharing.'),reviseLabel,reviseButton,revisionProviderOutcome,createCorrection,correctionDetails,approvalLabel,apply)
+  revisionCompare.append(el('h3','Compare provider revision'),revisionSummary,el('p','Pixel changes describe geometry, not improvement. Inspect the previous and revised previews before accepting.'),revisionParts,previousDetails,restorePrevious)
+  reviewBox.append(el('h3','2. Inspect and approve the separation'),row(reviewZoom),reviewImage.scroller,details,partWarnings,revisionCompare,el('p','Optional provider revision sends the reviewed sprite image, previous proposal, coordinates and diagnostics to the same displayed service in one request. Charges and retention may apply. A successful revision replaces the draft only.'),revisionProviderStatus,el('p','Protected pixels may still be visible in the sent image; protection prevents edits, not data sharing.'),reviseLabel,reviseButton,revisionProviderOutcome,createCorrection,correctionDetails,approvalLabel,apply)
   packetBox.hidden=reviewBox.hidden=true
   const fallback=button('Use manual captured selections instead',()=>{if(!busy&&current()){modal.close();manual()}})
   work.append(providerStatus,modeLabel,create,packetBox,reviewBox)
