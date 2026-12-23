@@ -1,0 +1,157 @@
+import {t as translate} from './i18n.js'
+
+const schemaDescription={
+  packetFingerprint:'<copy the exact fingerprint from the packet>',
+  parts:[
+    {name:'part name',materialHint:'unknown',regionIds:['<region id from packet>'],
+      geometry:[{op:'add',shape:'rect',x:0,y:0,width:1,height:1},
+        {op:'subtract',shape:'polygon',points:[[0,0],[1,0],[0,1]]}]},
+  ],
+}
+function packetPrompt(packet){
+  return [
+    'Review the accompanying SpriteForge PNG and metadata. Return ONLY a JSON object, no prose or Markdown.',
+    'Propose 2–6 visually distinct, non-overlapping visible parts. Uncertain pixels must remain unassigned; do not invent hidden pixels or guess materials.',
+    'Use the actual region IDs listed in the metadata, not the labels shown in the image. Optional geometry is applied in order using integer native pixel-edge coordinates (origin upper-left); never use the enlarged preview coordinates.',
+    'Each part needs actual region IDs or an add geometry operation. Add/subtract rect or polygon edits only; respect protected pixels and transparent background. A materialHint is optional and must be one of the provided values, otherwise use unknown.',
+    'Copy packetFingerprint exactly. Never return executable code, drawing commands, a new image, or extra fields. The user will inspect the actual layer separation before approving.',
+    'Example shape (illustrative placeholders only; replace these coordinates and IDs with real evidence):',
+    JSON.stringify({...schemaDescription,packetFingerprint:packet.packetFingerprint},null,2),
+  ].join('\n')
+}
+export function parseVisionProposal(text,packetFingerprint){
+  if(typeof text!=='string'||text.length>100_000)throw Error('The proposal is too large. Use at most 100,000 characters of JSON.')
+  let value
+  try{value=JSON.parse(text)}catch{throw Error('Paste a valid JSON object, without Markdown or extra text.')}
+  if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).some(k=>!['packetFingerprint','parts'].includes(k))||!Array.isArray(value.parts))
+    throw Error('The proposal must contain only packetFingerprint and parts.')
+  if(value.packetFingerprint!==packetFingerprint)throw Error('This proposal belongs to a different packet. Create a new packet and review its JSON.')
+  if(value.parts.length<2||value.parts.length>6)throw Error('Propose between two and six parts.')
+  return value.parts
+}
+export function openReferenceVision({asset,layer,api,change,sameTarget,manual,t=translate}){
+  const el=(tag,key)=>{const n=document.createElement(tag);if(key!==undefined)n.textContent=t(key);return n}
+  const button=(key,fn)=>{const n=el('button',key);n.type='button';n.style.minHeight='44px';n.addEventListener('click',fn);return n}
+  const title='Vision proposal review',modal=el('dialog'),work=el('section'),status=el('p')
+  modal.setAttribute('aria-label',t(title))
+  modal.style.cssText='width:min(710px,94vw);max-height:88vh;overflow:auto;padding:14px;box-sizing:border-box'
+  status.setAttribute('role','status')
+  const mode=el('select'),modeLabel=el('label','Region method')
+  modeLabel.className='control';modeLabel.append(mode)
+  for(const [key,label] of [['color-family','Color family'],['connected','Connected regions'],['auto','Automatic region method']])mode.append(new Option(t(label),key))
+  mode.style.minHeight='44px'
+  const packetBox=el('section'),reviewBox=el('section')
+  const image=(alt)=>{
+    const scroller=el('div'),img=el('img')
+    scroller.style.cssText='max-width:100%;max-height:350px;overflow:auto;background:#45414c'
+    img.alt=t(alt);img.style.cssText='display:block;max-width:none;height:auto;image-rendering:pixelated'
+    scroller.append(img);return {scroller,img}
+  }
+  const packetImage=image('Vision packet source and regions'),reviewImage=image('Validated layer separation')
+  const packetZoom=el('select'),reviewZoom=el('select')
+  for(const zoom of [packetZoom,reviewZoom]){
+    for(const factor of [1,2])zoom.append(new Option(factor+'×',factor))
+    zoom.style.minHeight='44px'
+  }
+  packetZoom.setAttribute('aria-label',t('Packet zoom'));reviewZoom.setAttribute('aria-label',t('Review zoom'))
+  function zoom(img,node){if(img.naturalWidth)img.style.width=(img.naturalWidth*Number(node.value))+'px'}
+  packetZoom.addEventListener('change',()=>zoom(packetImage.img,packetZoom));reviewZoom.addEventListener('change',()=>zoom(reviewImage.img,reviewZoom))
+  const notes=el('textarea'),notesLabel=el('label','Vision instructions and packet metadata')
+  notesLabel.className='control';notesLabel.append(notes)
+  notes.readOnly=true;notes.rows=7;notes.style.cssText='display:block;width:100%;min-width:0;box-sizing:border-box;resize:vertical;white-space:pre-wrap'
+  const input=el('textarea'),inputLabel=el('label','Paste model proposal JSON')
+  inputLabel.className='control';inputLabel.append(input)
+  input.rows=8;input.maxLength=100000;input.spellcheck=false;input.style.cssText='width:100%;min-width:0;box-sizing:border-box;resize:vertical;white-space:pre-wrap'
+  input.placeholder='{"packetFingerprint":"…","parts":[…]}'
+  const approval=el('input'),approvalLabel=el('label','I reviewed the actual layer preview and want to save one editable copy.')
+  approval.type='checkbox';approvalLabel.className='toggle';approvalLabel.prepend(approval)
+  const details=el('ul'),partWarnings=el('p')
+  let packet=null,review=null,busy=false,sequence=0
+  const current=()=>modal.open&&sameTarget()
+  const download=(name,data,mime)=>{
+    const blob=new Blob([data],{type:mime}),url=URL.createObjectURL(blob),a=el('a')
+    a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+  }
+  function invalidateReview(){
+    sequence++;review=null;reviewBox.hidden=true;approval.checked=false;apply.disabled=true
+    reviewImage.img.removeAttribute('src');details.replaceChildren();partWarnings.textContent='';status.textContent=''
+  }
+  function invalidatePacket(){
+    invalidateReview();packet=null;packetBox.hidden=true;packetImage.img.removeAttribute('src');notes.value='';input.value='';preview.disabled=true
+  }
+  mode.addEventListener('change',invalidatePacket)
+  input.addEventListener('input',()=>{invalidateReview();preview.disabled=!packet||!input.value.trim()})
+  approval.addEventListener('change',()=>{apply.disabled=!review||!approval.checked})
+  async function run(fn){
+    if(busy||!current())return
+    busy=true;work.inert=true;modal.setAttribute('aria-busy','true')
+    try{await fn()}catch(error){if(modal.open){invalidateReview();status.textContent=t(error?.message??String(error))}}
+    finally{busy=false;work.inert=false;modal.removeAttribute('aria-busy')}
+  }
+  const create=button('Create vision packet',()=>run(async()=>{
+    invalidatePacket()
+    const token=sequence
+    const {result,version}=await api('reference_vision.packet',{assetId:asset.id,layerId:layer.id,mode:mode.value})
+    if(!current()||token!==sequence)return
+    const {data,mimeType,...meta}=result
+    packet={...meta,data,mimeType,reviewedVersion:result.reviewedVersion??version,mode:mode.value}
+    packetImage.img.src='data:image/png;base64,'+data
+    await packetImage.img.decode()
+    if(!current()||token!==sequence)return
+    zoom(packetImage.img,packetZoom)
+    const {data:_pixels,mimeType:_mime,...metadata}=packet
+    notes.value=JSON.stringify({instructions:packetPrompt(packet),...metadata},null,2)
+    packetBox.hidden=false
+    status.textContent=t('Packet prepared locally. Nothing has been sent to an external service.')
+  }))
+  const downloadPng=button('Download packet PNG',()=>{
+    if(!packet||busy||!current())return
+    const bytes=Uint8Array.from(atob(packet.data),c=>c.charCodeAt(0))
+    download(packet.fileName??'reference-vision-packet.png',bytes,'image/png')
+  })
+  const downloadJson=button('Download packet JSON',()=>{
+    if(packet&&!busy&&current())download('reference-vision-packet.json',notes.value,'application/json')
+  })
+  const preview=button('Validate proposal and preview',()=>run(async()=>{
+    if(!packet)return
+    invalidateReview()
+    const token=sequence,parts=parseVisionProposal(input.value,packet.packetFingerprint)
+    const args={assetId:asset.id,layerId:layer.id,mode:packet.mode,packetFingerprint:packet.packetFingerprint,
+      expectedVersion:packet.reviewedVersion,parts}
+    const {result,version}=await api('reference_vision.review',args)
+    if(!current()||token!==sequence)return
+    reviewImage.img.src='data:image/png;base64,'+result.data
+    await reviewImage.img.decode()
+    if(!current()||token!==sequence)return
+    zoom(reviewImage.img,reviewZoom)
+    details.replaceChildren()
+    for(const part of result.parts){
+      const row=el('li')
+      row.textContent=t('{name} · {count} pixels · Model hint: {material}',{name:part.name,count:part.pixels,material:t(part.materialHint??'unknown')})
+      if(part.omittedTransparentPixels)row.append(' '+t('Transparent pixels omitted: {count}',{count:part.omittedTransparentPixels}))
+      details.append(row)
+    }
+    partWarnings.textContent=t('Unassigned pixels: {count}. They stay in the original layer of the copy.',{count:result.residualPixels})
+    if(result.omittedTransparentPixels)partWarnings.append(' '+t('Transparent pixels omitted: {count}',{count:result.omittedTransparentPixels}))
+    review={...args,expectedVersion:result.reviewedVersion??version,fingerprint:result.fingerprint,approved:true}
+    reviewBox.hidden=false;approval.checked=false;apply.disabled=true
+    status.textContent=t('Validated geometry, not semantic recognition. Compare the original, residual and proposed parts before approving.')
+  }))
+  const apply=button('Save reviewed editable copy',()=>run(async()=>{
+    if(!review||!approval.checked)return
+    await change('reference_vision.apply',review,true);modal.close()
+  }))
+  apply.className='primary';apply.disabled=preview.disabled=true
+  const row=(...items)=>{const n=el('div');n.className='row';n.style.cssText='gap:8px;flex-wrap:wrap;margin:8px 0';n.append(...items);return n}
+  packetBox.append(el('h3','1. Review or download the packet'),row(packetZoom,downloadPng,downloadJson),packetImage.scroller,notesLabel,
+    el('p','If you choose to use a vision model, share only the downloaded PNG and JSON with that model yourself. Paste its JSON here. No provider is connected by this panel.'),inputLabel,preview)
+  reviewBox.append(el('h3','2. Inspect and approve the separation'),row(reviewZoom),reviewImage.scroller,details,partWarnings,approvalLabel,apply)
+  packetBox.hidden=reviewBox.hidden=true
+  const fallback=button('Use manual captured selections instead',()=>{if(!busy&&current()){modal.close();manual()}})
+  work.append(modeLabel,create,packetBox,reviewBox)
+  modal.append(el('h2',title),el('p',layer.name),
+    el('p','Make a local review packet from this layer. External model suggestions are optional and never trusted until the core validates them and you approve the actual pixels. No artwork changes during review.'),
+    work,status,row(fallback,button('Close',()=>modal.close())))
+  modal.addEventListener('close',()=>{sequence++;modal.remove()},{once:true})
+  document.body.append(modal);modal.showModal()
+}
