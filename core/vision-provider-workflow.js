@@ -1,6 +1,6 @@
 import {asset,id,register,tools,z} from './registry.js'
 import {uid} from './store.js'
-import {check} from './raster.js'
+import {check,decode} from './raster.js'
 import {visionCapabilities,invokeVision} from './vision-provider-adapters.js'
 
 // Reuse the exact existing local review contract for model proposals. Provider
@@ -58,6 +58,41 @@ const providerMessage={
  PROVIDER_ERROR:'Vision provider request failed',PROVIDER_TIMEOUT:'Vision provider request timed out',
  PROVIDER_INCOMPLETE:'Vision provider did not complete the response',PROVIDER_REFUSAL:'Vision provider refused the request',
  PROVIDER_INVALID_JSON:'Vision provider returned invalid proposal JSON'}
+// Compare exact native part coverage, not inferred semantic correctness.
+// The previous correction packet exposes binary mask cells; the new local
+// review exposes isolated opaque part cells of the same canvas size.
+export function visionRevisionDelta(previous,next,priorParts,nextParts){
+ const {width:w,height:h}=previous
+ const owner=(packet,kind)=>{
+  const image=decode(Buffer.from(packet.data,'base64'),2048),labels=new Int16Array(w*h).fill(-1)
+  const cells=packet.layout.cells.filter(cell=>cell.kind===kind)
+  check(cells.length===priorParts.length,'Revision evidence part count changed')
+  for(const [index,cell] of cells.entries()){
+   check(cell.name===priorParts[index].name&&cell.width===w&&cell.height===h&&cell.x>=0&&cell.y>=0&&
+    cell.x+w<=image.w&&cell.y+h<=image.h,'Revision evidence cell is not a matching native part')
+   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const a=image.data[((cell.y+y)*image.w+cell.x+x)*4+3]
+    check(a===0||a===255,'Revision evidence mask is not binary')
+    if(a){const i=y*w+x;check(labels[i]<0,'Revision evidence overlaps');labels[i]=index}
+   }
+  }
+  return labels
+ }
+ const before=owner(previous,'mask'),after=owner(next,'part')
+ const delta={addedPixels:0,removedPixels:0,reassignedPixels:0,unchangedSelectedPixels:0,
+  materialHintChanges:priorParts.filter((p,i)=>(p.materialHint??'unknown')!==(nextParts[i].materialHint??'unknown')).length,
+  parts:priorParts.map(p=>({name:p.name,addedPixels:0,removedPixels:0}))}
+ for(let i=0;i<before.length;i++){
+  const a=before[i],b=after[i]
+  if(a===b){if(a>=0)delta.unchangedSelectedPixels++;continue}
+  if(a>=0)delta.parts[a].removedPixels++
+  if(b>=0)delta.parts[b].addedPixels++
+  if(a<0)delta.addedPixels++
+  else if(b<0)delta.removedPixels++
+  else delta.reassignedPixels++
+ }
+ return delta
+}
 export async function executeVisionProvider(engine,name,args,actor='cli'){
  let response={ok:false,operationId:uid(),projectId:typeof args?.projectId==='string'?args.projectId:'woodland',tool:name}
  let stage='local'
@@ -93,13 +128,19 @@ export async function executeVisionProvider(engine,name,args,actor='cli'){
    'Vision proposal does not match the reviewed evidence','PROVIDER_INVALID_JSON')
   const resultBase={provider:o.provider,model:o.model,destinationHost:o.destinationHost,proposal:proposal.data,
    ...(remote.usage?{usage:remote.usage}:{})}
+  if(revise&&(proposal.data.parts.length!==o.parts.length||o.parts.some((p,i)=>p.name!==proposal.data.parts[i].name))){
+   return {...response,ok:true,version:o.expectedVersion,result:{...resultBase,status:'invalid',validated:false,
+    diagnostic:{code:'INVALID_ARGUMENT',message:'Revision must preserve the exact named part list and order; no rename, addition or deletion.'},
+    reviewedVersion:o.expectedVersion,packetFingerprint:o.packetFingerprint}}
+  }
   const checked=engine.call('reference_vision.review',reviewArgs(o,proposal.data.parts),actor)
   if(!checked.ok){
    if(checked.error?.code==='CONFLICT')throw localError(checked)
    return {...response,ok:true,version:o.expectedVersion,result:{...resultBase,status:'invalid',validated:false,
     diagnostic:safeDiagnostic(localError(checked)),reviewedVersion:o.expectedVersion,packetFingerprint:o.packetFingerprint}}
   }
-  return {...response,ok:true,version:checked.version,result:{...resultBase,status:'ready',validated:true,...checked.result}}
+  const revisionDelta=revise?visionRevisionDelta(packet,checked.result,o.parts,proposal.data.parts):null
+  return {...response,ok:true,version:checked.version,result:{...resultBase,status:'ready',validated:true,...checked.result,...(revisionDelta?{revisionDelta}:{})}}
  }catch(error){
   const code=stage==='provider'?(allowedProviderErrors.has(error?.code)?error.code:'PROVIDER_ERROR'):error?.code||'INVALID_ARGUMENT'
   const message=stage==='provider'?providerMessage[code]:safeDiagnostic(error).message

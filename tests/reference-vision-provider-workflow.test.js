@@ -27,6 +27,12 @@ test('configured loopback provider is explicit, read-only, one request, locally 
    if(beforeResponse){const fn=beforeResponse;beforeResponse=null;fn()}
    let parts=structuredClone(BASE_PARTS)
    if(metadata.reviewFingerprint)parts[0].geometry.push({shape:'rect',op:'subtract',x:12,y:10,width:1,height:1})
+   if(responseMode==='rename')parts[0].name='Different name'
+   if(responseMode==='delta'){
+    parts[0].geometry.push({shape:'rect',op:'subtract',x:13,y:10,width:1,height:1})
+    parts[1].geometry.push({shape:'rect',op:'add',x:12,y:10,width:1,height:1},{shape:'rect',op:'add',x:25,y:30,width:1,height:1})
+    parts[1].materialHint='metal'
+   }
    if(responseMode==='overlap')parts[1].geometry=[{shape:'rect',op:'add',x:0,y:0,width:64,height:23}]
    const proposal={packetFingerprint:responseMode==='wrong-pin'?'0'.repeat(64):metadata.packetFingerprint,
     ...(metadata.reviewFingerprint?{reviewFingerprint:metadata.reviewFingerprint}:{}),parts}
@@ -90,6 +96,8 @@ test('configured loopback provider is explicit, read-only, one request, locally 
  assert.ok(revised.ok,JSON.stringify(revised.error));assert.equal(revised.result.status,'ready');assert.equal(seen.length,2)
  assert.equal(revised.result.proposal.reviewFingerprint,validated.fingerprint)
  assert.notEqual(revised.result.fingerprint,validated.fingerprint)
+ assert.deepEqual(revised.result.revisionDelta,{addedPixels:0,removedPixels:1,reassignedPixels:0,unchangedSelectedPixels:validated.selectedPixels-1,materialHintChanges:0,
+  parts:[{name:'Canopy',addedPixels:0,removedPixels:1},{name:'Lower assembly',addedPixels:0,removedPixels:0}]})
  assert.equal(seen[1].body.messages[0].content[1].image_url.url,'data:image/png;base64,'+correction.data)
  assert.equal(audit(),priorAudit)
  // Shape-valid provider reply with overlapping geometry must remain an error
@@ -125,6 +133,22 @@ test('configured loopback provider is explicit, read-only, one request, locally 
  assert.equal(audit(),oldAudit+1)
  assert.equal(e.call('asset.inspect',{assetId:applied.result.assetId}).ok,false)
  assert.equal(call('render.preview',{assetId:a.id}).result.data,art)
+ // Reject structural changes in a correction, while keeping source/version.
+ const fresh=call('reference_vision.packet',input).result
+ const prior=call('reference_vision.review',{...input,packetFingerprint:fresh.packetFingerprint,expectedVersion:fresh.reviewedVersion,parts:BASE_PARTS}).result
+ const renameAudit=audit()
+ responseMode='rename'
+ const ren=await execute('reference_vision.revise',{...req,packetFingerprint:fresh.packetFingerprint,expectedVersion:fresh.reviewedVersion,parts:BASE_PARTS,reviewFingerprint:prior.fingerprint})
+ assert.ok(ren.ok);assert.equal(ren.result.status,'invalid');assert.match(ren.result.diagnostic.message,/exact named part list/)
+ assert.ok(!('data' in ren.result));assert.equal(audit(),renameAudit)
+ responseMode='delta'
+ const n=seen.length
+ const moved=await execute('reference_vision.revise',{...req,packetFingerprint:fresh.packetFingerprint,expectedVersion:fresh.reviewedVersion,parts:BASE_PARTS,reviewFingerprint:prior.fingerprint})
+ assert.ok(moved.ok,JSON.stringify(moved.error));assert.equal(moved.result.status,'ready')
+ assert.deepEqual(moved.result.revisionDelta,{addedPixels:1,removedPixels:1,reassignedPixels:1,unchangedSelectedPixels:prior.selectedPixels-2,materialHintChanges:1,
+  parts:[{name:'Canopy',addedPixels:0,removedPixels:2},{name:'Lower assembly',addedPixels:2,removedPixels:0}]})
+ assert.equal(seen.length,n+1);assert.equal(audit(),renameAudit)
+ responseMode='valid'
  // Every explicit user action uses the same trusted startup transport via
  // SDK, CLI, REST and compact MCP. Async CLI avoids blocking this loopback.
  const dir=mkdtempSync(join(tmpdir(),'sf-vision-provider-parity-')),database=join(dir,'provider.sqlite')
