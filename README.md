@@ -124,6 +124,8 @@ Draw on the grid with the 1 px Pixel Perfect pencil and mirror axes, review adja
 
 **Material brush studio:** Build and save reusable named pixel masks from explicit visible native layers and RGB colors, then stamp your own sparse native texture crops within the activated selection, with deterministic spacing, orientation and contour protection. Edit the original component pixels, not a generated showcase. [Material brush and named masks, real native studies and limits (AZ)](docs/ASSET-PRODUCTION-PILOT17.az.md).
 
+**Editable native contours and portable texture brushes:** Draw a native contour into its own raster layer and revise saved curve handles without replacing unrelated artwork; manually edited contour layers are protected from regeneration. Keep your native material stamp settings pinned to the exact authored crop, and carry the brush to another project as a bounded `.sfbrush.json` file. [Pilot18 real drawing and recipe workflow (AZ)](docs/ASSET-PRODUCTION-PILOT18.az.md).
+
 Turn a static sprite into a resizable dialog or menu frame with [9-Slice](docs/NINE-SLICE.md). Preview fixed corners at different sizes, then export a Godot scene, Phaser WebGL module, or CSS sample using the original PNG.
 
 ## Compare styles before committing an asset
