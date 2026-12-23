@@ -23,6 +23,7 @@ export function openReferenceMaterial({asset,layer,api,change,sameTarget,teach,m
   status.setAttribute('role','status');status.style.overflowWrap='anywhere'
   eligibilityLabel.setAttribute('aria-live','polite')
   choices.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:6px'
+  const more=el('details'),needs=el('ul');more.append(el('summary','Materials needing independent examples'),needs)
   const opt=el('input'),optLabel=el('label','Use reviewed independent material examples.')
   opt.type='checkbox';optLabel.className='toggle';optLabel.prepend(opt)
   let eligibility=null,selected=[],review=null,busy=false,sequence=0
@@ -70,8 +71,11 @@ export function openReferenceMaterial({asset,layer,api,change,sameTarget,teach,m
     preview.disabled=!(opt.checked&&selected.length>=2&&selected.length<=6&&enough)
   }
   function renderChoices(){
-    choices.replaceChildren()
+    choices.replaceChildren();needs.replaceChildren()
     for(const info of eligibility.materials){
+      if(!info.eligible){
+        const item=el('li');item.textContent=t('{material} · {count} independent sources',{material:t(info.material),count:info.independentOrigins});needs.append(item);continue
+      }
       const input=el('input'),label=el('label')
       label.className='toggle';label.style.cssText='min-height:44px;display:flex;align-items:center;gap:8px;overflow-wrap:anywhere'
       input.type='checkbox';input.checked=selected.includes(info.material);input.dataset.eligible=String(info.eligible)
@@ -85,7 +89,7 @@ export function openReferenceMaterial({asset,layer,api,change,sameTarget,teach,m
         invalidate();syncChoices()
       })
     }
-    syncChoices()
+    more.hidden=!needs.children.length;syncChoices()
   }
   async function run(fn){
     if(busy||!current())return
@@ -95,7 +99,7 @@ export function openReferenceMaterial({asset,layer,api,change,sameTarget,teach,m
   }
   const refresh=button('Refresh example eligibility',()=>run(load))
   async function load(){
-    invalidate()
+    invalidate();eligibility=null;selected=[];opt.checked=false;choices.replaceChildren();needs.replaceChildren();more.hidden=true;syncChoices()
     const token=sequence,{result,version}=await api('reference_material.eligibility',{assetId:asset.id,layerId:layer.id})
     if(!current()||token!==sequence)return
     eligibility={...result,reviewedVersion:result.reviewedVersion??version}
@@ -144,7 +148,8 @@ export function openReferenceMaterial({asset,layer,api,change,sameTarget,teach,m
       status.textContent=t('Review each suggested layer. These are appearance matches, not confirmed material identities.')
     }else{
       approve.disabled=true
-      status.textContent=t('No safe multi-material separation can be saved from this proposal.')+' '+t(result.reason??'Choose more independent examples or use manual part selection.')
+      const reasons={'insufficient-examples':'Teach more independent reviewed examples.', 'fewer-than-two-materials':'Fewer than two supported material layers were suggested.', 'no-unassigned-remainder':'No unknown source pixels would remain; review manually.', 'layer-limit':'The editable copy would exceed the layer limit.'}
+      status.textContent=t('No safe multi-material separation can be saved from this proposal.')+' '+t(reasons[result.reason]??'Choose more independent examples or use manual part selection.')
     }
   }))
   approve.addEventListener('change',()=>{apply.disabled=!review||!approve.checked})
@@ -157,7 +162,7 @@ export function openReferenceMaterial({asset,layer,api,change,sameTarget,teach,m
   const manualButton=button('Use manual captured selections instead',()=>{if(!busy&&current()){modal.close();manual()}})
   reviewBox.append(el('h3','Review proposed layers'),row(cellLabel,zoomLabel),cellScroll,sheetDetails,groups,remainder,metrics,approveLabel,apply)
   reviewBox.hidden=true
-  work.append(eligibilityLabel,refresh,optLabel,choices,preview,status,reviewBox)
+  work.append(eligibilityLabel,refresh,optLabel,choices,more,preview,status,reviewBox)
   modal.append(el('h2',title),el('p',asset.name),
     el('p','This local tool compares visible pixel appearance with examples you previously reviewed. It does not recognize materials or objects with semantic certainty. The original artwork never changes.'),
     work,row(teachButton,manualButton,button('Close',()=>modal.close())))
