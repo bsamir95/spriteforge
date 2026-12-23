@@ -13,6 +13,8 @@ import { validateFamilyState, familyPalettes, familyFinishes, familyRecipeNames 
 
 import { brushPresetsSchema, validateBrushPresets } from './prop-brush-preset-schema.js'
 import { protectedRegionsSchema } from './protected-regions.js'
+import { savedTerrainPathSchema } from './continuous-path-schema.js'
+import { validateSavedTerrainPath } from './continuous-path-materials.js'
 
 const hash = z.string().regex(/^[a-f0-9]{64}$/)
 const offset = z.tuple([z.number(), z.number()])
@@ -65,6 +67,7 @@ const asset = z
     gameSockets: gameSocketsSchema.optional(),
     selection: hash.optional(),
     protectedRegions: protectedRegionsSchema.optional(),
+    terrainPath: savedTerrainPathSchema.optional(),
     references: z.array(id),
     category: label,
   })
@@ -110,6 +113,7 @@ function references(p) {
     validateSkeleton(a, ids)
     validateGameMetadata(a)
     validateFamilyState(a)
+    if(a.terrainPath)validateSavedTerrainPath(a.terrainPath)
     check(
       a.references.every((ref) => Object.hasOwn(p.assets, ref)),
       'Missing asset reference',

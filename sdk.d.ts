@@ -302,3 +302,33 @@ export interface PropBrushPresetListResult {
 export interface PropBrushPresetResult {
   preset: PropBrushPreset
 }
+
+/** Continuous native raster path; not a TileMap or collision graph. */
+export interface ContinuousPathRecipe {
+  width:number
+  height:number
+  seed?:number
+  edgeStrength?:0|1|2
+  paths:{x:number;y:number;width:number}[][]
+  contact?:{color:string}
+}
+export type ContinuousPathBaseTiles =
+  | {foregroundPng:string;backgroundPng:string;foregroundVariantPngs?:string[];backgroundVariantPngs?:string[]}
+  | {foregroundAssetId:string;backgroundAssetId:string;foregroundVariantAssetIds?:string[];backgroundVariantAssetIds?:string[]}
+export type ContinuousPathRequest =
+  | {recipe:ContinuousPathRecipe;baseTiles:ContinuousPathBaseTiles;expectedVersion?:number}
+  | {assetId:string;recipe?:ContinuousPathRecipe;expectedVersion?:number}
+export interface ContinuousPathMetadata {
+  schemaVersion:1
+  sourceHashes:{foreground:string[];background:string[]}
+  layerHashes:{ground:string;path:string;composite:string}
+}
+export interface ContinuousPathResult {
+  recipe:ContinuousPathRecipe
+  metadata:ContinuousPathMetadata
+  validation:{rendererRevision:1;tileSize:32;pixelScale:1;paths:number;controlPoints:number;paintedPixels:number;contactPixels:number;components:number;edgeStrengthApplied:number;edgeAdjustedPixels:number;topologyFilteredPixels:number;projectedSamples:number;projectionBudget:number;topologyPreserved:true;nativeTileMap:false;collisionGenerated:false;colors:string[]}
+  data?:string
+  mimeType?:'image/png'|'application/zip'
+  fileName?:string
+  assetId?:string
+}

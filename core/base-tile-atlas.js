@@ -67,13 +67,12 @@ function composite(mask, foreground, background, variant = 0, boundary) {
   return result
 }
 
-export function baseTileAtlas(foreground, background, { variants = false, foregroundVariants = [], backgroundVariants = [], boundary:boundaryInput } = {}) {
+export function validateBaseTextureFamilies(foreground,background,{foregroundVariants=[],backgroundVariants=[]}={}){
   const palette = new Set()
   validate(foreground, 'Foreground tile', palette)
   validate(background, 'Background tile', palette)
   check(!foreground.data.equals(background.data), 'Foreground and background tiles must differ')
   check(foregroundVariants.length <= 3 && backgroundVariants.length <= 3, 'Use at most three additional base tiles per material')
-  const manual = foregroundVariants.length + backgroundVariants.length > 0
   for (const [label, base, choices] of [['Foreground', foreground, foregroundVariants], ['Background', background, backgroundVariants]]) {
     const seen = [base]
     for (const [index, choice] of choices.entries()) {
@@ -86,6 +85,12 @@ export function baseTileAtlas(foreground, background, { variants = false, foregr
       seen.push(choice)
     }
   }
+  return palette
+}
+
+export function baseTileAtlas(foreground, background, { variants = false, foregroundVariants = [], backgroundVariants = [], boundary:boundaryInput } = {}) {
+  validateBaseTextureFamilies(foreground,background,{foregroundVariants,backgroundVariants})
+  const manual = foregroundVariants.length + backgroundVariants.length > 0
   const boundary=boundaryInput&&normalizeOrganicBoundary(boundaryInput)
   if(boundary)validateOrganicPalette(boundary,[foreground,...foregroundVariants],[background,...backgroundVariants])
   const atlas = bitmap(blob.columns * size, 7 * size)
