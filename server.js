@@ -57,6 +57,7 @@ const files = {
   '/pixel-refinement-panel.js': ['public/pixel-refinement-panel.js', 'text/javascript'],
   '/approx-grid-panel.js': ['public/approx-grid-panel.js', 'text/javascript'],
   '/reference-style-adapt-panel.js': ['public/reference-style-adapt-panel.js', 'text/javascript'],
+  '/reference-style-fit-panel.js': ['public/reference-style-fit-panel.js', 'text/javascript'],
   '/reference-segmentation-panel.js': ['public/reference-segmentation-panel.js', 'text/javascript'],
   '/reference-studio-panel.js': ['public/reference-studio-panel.js', 'text/javascript'],
   '/reference-guided-panel.js': ['public/reference-guided-panel.js', 'text/javascript'],

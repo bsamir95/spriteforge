@@ -1,0 +1,773 @@
+[
+  {
+    "name": "tree",
+    "status": "human-visual-review-required",
+    "assetId": "f289522e-a7e",
+    "native": {
+      "width": 32,
+      "height": 32,
+      "bounds": {
+        "x": 0,
+        "y": 3,
+        "w": 32,
+        "h": 27
+      },
+      "visiblePixels": 633,
+      "partialAlphaPixels": 0,
+      "visibleColors": 8,
+      "transparentPixels": 391
+    },
+    "palette": {
+      "locked": false,
+      "paletteColors": 28,
+      "insidePixels": 0,
+      "outsidePixels": 633,
+      "insideColors": 0,
+      "outsideColors": 8,
+      "membershipRatio": 0,
+      "distance": {
+        "status": "measured",
+        "method": "OKLab×100",
+        "weight": "visible-pixels",
+        "mean": 9.1556,
+        "p95": 21.5572,
+        "max": 21.5572
+      }
+    },
+    "project": {
+      "tileSize": 32,
+      "pixelScale": 1,
+      "worldScale": 32,
+      "perspective": "Three-quarter",
+      "lighting": "Upper left"
+    },
+    "recorded": {
+      "pixelScale": 1,
+      "tileSize": 32,
+      "worldScale": 32,
+      "perspective": "Three-quarter",
+      "evidence": "metadata-only",
+      "pixelScaleStatus": "match",
+      "tileSizeStatus": "match",
+      "worldScaleStatus": "match"
+    },
+    "declarations": {
+      "perspective": {
+        "source": "Three-quarter",
+        "target": "Three-quarter",
+        "status": "match",
+        "evidence": "user-declared"
+      },
+      "lighting": {
+        "source": null,
+        "target": "Upper left",
+        "status": "unknown",
+        "evidence": "not-observed"
+      }
+    },
+    "scale": {
+      "boundsInTileCells": {
+        "width": 1,
+        "height": 0.8438
+      },
+      "reference": {
+        "assetId": "2d06b695-98d",
+        "name": "Scene native scale actor",
+        "frame": 0,
+        "bounds": {
+          "x": 5,
+          "y": 2,
+          "w": 23,
+          "h": 27
+        },
+        "ratio": {
+          "width": 1.3913,
+          "height": 1
+        },
+        "evidence": "visible-bounds-only"
+      }
+    },
+    "grid": {
+      "width": 32,
+      "height": 32,
+      "evidence": {
+        "visiblePixels": 633,
+        "partialAlphaPixels": 0,
+        "transparentRgbCanonicalized": 0,
+        "visibleColors": 8,
+        "visibleColorsTruncated": false,
+        "xTransitionCoordinates": 30,
+        "yTransitionCoordinates": 28
+      },
+      "candidates": [],
+      "status": "abstain",
+      "reason": "no-exact-grid"
+    },
+    "warnings": [
+      "colors-outside-project-palette",
+      "lighting-unknown"
+    ],
+    "reviewedVersion": 4
+  },
+  {
+    "name": "rock",
+    "status": "human-visual-review-required",
+    "assetId": "b8201c05-afa",
+    "native": {
+      "width": 16,
+      "height": 16,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      },
+      "visiblePixels": 220,
+      "partialAlphaPixels": 0,
+      "visibleColors": 4,
+      "transparentPixels": 36
+    },
+    "palette": {
+      "locked": false,
+      "paletteColors": 28,
+      "insidePixels": 0,
+      "outsidePixels": 220,
+      "insideColors": 0,
+      "outsideColors": 4,
+      "membershipRatio": 0,
+      "distance": {
+        "status": "measured",
+        "method": "OKLab×100",
+        "weight": "visible-pixels",
+        "mean": 6.0005,
+        "p95": 21.5572,
+        "max": 21.5572
+      }
+    },
+    "project": {
+      "tileSize": 32,
+      "pixelScale": 1,
+      "worldScale": 32,
+      "perspective": "Three-quarter",
+      "lighting": "Upper left"
+    },
+    "recorded": {
+      "pixelScale": 1,
+      "tileSize": 32,
+      "worldScale": 32,
+      "perspective": "Three-quarter",
+      "evidence": "metadata-only",
+      "pixelScaleStatus": "match",
+      "tileSizeStatus": "match",
+      "worldScaleStatus": "match"
+    },
+    "declarations": {
+      "perspective": {
+        "source": "Three-quarter",
+        "target": "Three-quarter",
+        "status": "match",
+        "evidence": "user-declared"
+      },
+      "lighting": {
+        "source": null,
+        "target": "Upper left",
+        "status": "unknown",
+        "evidence": "not-observed"
+      }
+    },
+    "scale": {
+      "boundsInTileCells": {
+        "width": 0.5,
+        "height": 0.5
+      },
+      "reference": {
+        "assetId": "2d06b695-98d",
+        "name": "Scene native scale actor",
+        "frame": 0,
+        "bounds": {
+          "x": 5,
+          "y": 2,
+          "w": 23,
+          "h": 27
+        },
+        "ratio": {
+          "width": 0.6957,
+          "height": 0.5926
+        },
+        "evidence": "visible-bounds-only"
+      }
+    },
+    "grid": {
+      "width": 16,
+      "height": 16,
+      "evidence": {
+        "visiblePixels": 220,
+        "partialAlphaPixels": 0,
+        "transparentRgbCanonicalized": 0,
+        "visibleColors": 4,
+        "visibleColorsTruncated": false,
+        "xTransitionCoordinates": 15,
+        "yTransitionCoordinates": 15
+      },
+      "candidates": [],
+      "status": "abstain",
+      "reason": "no-exact-grid"
+    },
+    "warnings": [
+      "colors-outside-project-palette",
+      "lighting-unknown"
+    ],
+    "reviewedVersion": 5
+  },
+  {
+    "name": "furniture",
+    "status": "human-visual-review-required",
+    "assetId": "32fc0c39-b2c",
+    "native": {
+      "width": 32,
+      "height": 32,
+      "bounds": {
+        "x": 0,
+        "y": 2,
+        "w": 32,
+        "h": 30
+      },
+      "visiblePixels": 937,
+      "partialAlphaPixels": 0,
+      "visibleColors": 10,
+      "transparentPixels": 87
+    },
+    "palette": {
+      "locked": false,
+      "paletteColors": 28,
+      "insidePixels": 0,
+      "outsidePixels": 937,
+      "insideColors": 0,
+      "outsideColors": 10,
+      "membershipRatio": 0,
+      "distance": {
+        "status": "measured",
+        "method": "OKLab×100",
+        "weight": "visible-pixels",
+        "mean": 10.3165,
+        "p95": 21.5572,
+        "max": 21.5572
+      }
+    },
+    "project": {
+      "tileSize": 32,
+      "pixelScale": 1,
+      "worldScale": 32,
+      "perspective": "Three-quarter",
+      "lighting": "Upper left"
+    },
+    "recorded": {
+      "pixelScale": 1,
+      "tileSize": 32,
+      "worldScale": 32,
+      "perspective": "Three-quarter",
+      "evidence": "metadata-only",
+      "pixelScaleStatus": "match",
+      "tileSizeStatus": "match",
+      "worldScaleStatus": "match"
+    },
+    "declarations": {
+      "perspective": {
+        "source": null,
+        "target": "Three-quarter",
+        "status": "unknown",
+        "evidence": "not-observed"
+      },
+      "lighting": {
+        "source": null,
+        "target": "Upper left",
+        "status": "unknown",
+        "evidence": "not-observed"
+      }
+    },
+    "scale": {
+      "boundsInTileCells": {
+        "width": 1,
+        "height": 0.9375
+      },
+      "reference": {
+        "assetId": "2d06b695-98d",
+        "name": "Scene native scale actor",
+        "frame": 0,
+        "bounds": {
+          "x": 5,
+          "y": 2,
+          "w": 23,
+          "h": 27
+        },
+        "ratio": {
+          "width": 1.3913,
+          "height": 1.1111
+        },
+        "evidence": "visible-bounds-only"
+      }
+    },
+    "grid": {
+      "width": 32,
+      "height": 32,
+      "evidence": {
+        "visiblePixels": 937,
+        "partialAlphaPixels": 0,
+        "transparentRgbCanonicalized": 0,
+        "visibleColors": 10,
+        "visibleColorsTruncated": false,
+        "xTransitionCoordinates": 30,
+        "yTransitionCoordinates": 28
+      },
+      "candidates": [],
+      "status": "abstain",
+      "reason": "no-exact-grid"
+    },
+    "warnings": [
+      "colors-outside-project-palette",
+      "perspective-unknown",
+      "lighting-unknown"
+    ],
+    "reviewedVersion": 6
+  },
+  {
+    "name": "complex-fountain",
+    "status": "human-visual-review-required",
+    "assetId": "d0f6978c-613",
+    "native": {
+      "width": 72,
+      "height": 72,
+      "bounds": {
+        "x": 2,
+        "y": 0,
+        "w": 69,
+        "h": 72
+      },
+      "visiblePixels": 3243,
+      "partialAlphaPixels": 419,
+      "visibleColors": 33,
+      "transparentPixels": 1941
+    },
+    "palette": {
+      "locked": false,
+      "paletteColors": 28,
+      "insidePixels": 0,
+      "outsidePixels": 3243,
+      "insideColors": 0,
+      "outsideColors": 33,
+      "membershipRatio": 0,
+      "distance": {
+        "status": "measured",
+        "method": "OKLab×100",
+        "weight": "visible-pixels",
+        "mean": 7.9708,
+        "p95": 11.3974,
+        "max": 13.0996
+      }
+    },
+    "project": {
+      "tileSize": 32,
+      "pixelScale": 1,
+      "worldScale": 32,
+      "perspective": "Three-quarter",
+      "lighting": "Upper left"
+    },
+    "recorded": {
+      "pixelScale": 1,
+      "tileSize": 32,
+      "worldScale": 32,
+      "perspective": "Three-quarter",
+      "evidence": "metadata-only",
+      "pixelScaleStatus": "match",
+      "tileSizeStatus": "match",
+      "worldScaleStatus": "match"
+    },
+    "declarations": {
+      "perspective": {
+        "source": "Flat icon",
+        "target": "Three-quarter",
+        "status": "mismatch",
+        "evidence": "user-declared"
+      },
+      "lighting": {
+        "source": null,
+        "target": "Upper left",
+        "status": "unknown",
+        "evidence": "not-observed"
+      }
+    },
+    "scale": {
+      "boundsInTileCells": {
+        "width": 2.1563,
+        "height": 2.25
+      },
+      "reference": {
+        "assetId": "2d06b695-98d",
+        "name": "Scene native scale actor",
+        "frame": 0,
+        "bounds": {
+          "x": 5,
+          "y": 2,
+          "w": 23,
+          "h": 27
+        },
+        "ratio": {
+          "width": 3,
+          "height": 2.6667
+        },
+        "evidence": "visible-bounds-only"
+      }
+    },
+    "grid": {
+      "width": 72,
+      "height": 72,
+      "evidence": {
+        "visiblePixels": 3243,
+        "partialAlphaPixels": 419,
+        "transparentRgbCanonicalized": 0,
+        "visibleColors": 63,
+        "visibleColorsTruncated": false,
+        "xTransitionCoordinates": 70,
+        "yTransitionCoordinates": 71
+      },
+      "candidates": [],
+      "status": "abstain",
+      "reason": "no-exact-grid"
+    },
+    "warnings": [
+      "partial-alpha-present",
+      "colors-outside-project-palette",
+      "perspective-mismatch",
+      "lighting-unknown"
+    ],
+    "reviewedVersion": 7
+  },
+  {
+    "name": "crawl-tree",
+    "status": "human-visual-review-required",
+    "assetId": "40157560-f8e",
+    "native": {
+      "width": 32,
+      "height": 32,
+      "bounds": {
+        "x": 1,
+        "y": 0,
+        "w": 30,
+        "h": 32
+      },
+      "visiblePixels": 661,
+      "partialAlphaPixels": 0,
+      "visibleColors": 116,
+      "transparentPixels": 363
+    },
+    "palette": {
+      "locked": false,
+      "paletteColors": 28,
+      "insidePixels": 0,
+      "outsidePixels": 661,
+      "insideColors": 0,
+      "outsideColors": 116,
+      "membershipRatio": 0,
+      "distance": {
+        "status": "measured",
+        "method": "OKLab×100",
+        "weight": "visible-pixels",
+        "mean": 13.4279,
+        "p95": 29.9979,
+        "max": 29.9979
+      }
+    },
+    "project": {
+      "tileSize": 32,
+      "pixelScale": 1,
+      "worldScale": 32,
+      "perspective": "Three-quarter",
+      "lighting": "Upper left"
+    },
+    "recorded": {
+      "pixelScale": 1,
+      "tileSize": 32,
+      "worldScale": 32,
+      "perspective": "Three-quarter",
+      "evidence": "metadata-only",
+      "pixelScaleStatus": "match",
+      "tileSizeStatus": "match",
+      "worldScaleStatus": "match"
+    },
+    "declarations": {
+      "perspective": {
+        "source": "Three-quarter",
+        "target": "Three-quarter",
+        "status": "match",
+        "evidence": "user-declared"
+      },
+      "lighting": {
+        "source": null,
+        "target": "Upper left",
+        "status": "unknown",
+        "evidence": "not-observed"
+      }
+    },
+    "scale": {
+      "boundsInTileCells": {
+        "width": 0.9375,
+        "height": 1
+      },
+      "reference": {
+        "assetId": "2d06b695-98d",
+        "name": "Scene native scale actor",
+        "frame": 0,
+        "bounds": {
+          "x": 5,
+          "y": 2,
+          "w": 23,
+          "h": 27
+        },
+        "ratio": {
+          "width": 1.3043,
+          "height": 1.1852
+        },
+        "evidence": "visible-bounds-only"
+      }
+    },
+    "grid": {
+      "width": 32,
+      "height": 32,
+      "evidence": {
+        "visiblePixels": 661,
+        "partialAlphaPixels": 0,
+        "transparentRgbCanonicalized": 0,
+        "visibleColors": 116,
+        "visibleColorsTruncated": false,
+        "xTransitionCoordinates": 31,
+        "yTransitionCoordinates": 31
+      },
+      "candidates": [],
+      "status": "abstain",
+      "reason": "no-exact-grid"
+    },
+    "warnings": [
+      "colors-outside-project-palette",
+      "lighting-unknown"
+    ],
+    "reviewedVersion": 8
+  },
+  {
+    "name": "reviewed/tree-final-style",
+    "status": "human-visual-review-required",
+    "assetId": "8d380add-811",
+    "native": {
+      "width": 32,
+      "height": 32,
+      "bounds": {
+        "x": 0,
+        "y": 3,
+        "w": 32,
+        "h": 27
+      },
+      "visiblePixels": 633,
+      "partialAlphaPixels": 0,
+      "visibleColors": 6,
+      "transparentPixels": 391
+    },
+    "palette": {
+      "locked": false,
+      "paletteColors": 28,
+      "insidePixels": 633,
+      "outsidePixels": 0,
+      "insideColors": 6,
+      "outsideColors": 0,
+      "membershipRatio": 1,
+      "distance": {
+        "status": "measured",
+        "method": "OKLab×100",
+        "weight": "visible-pixels",
+        "mean": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    "project": {
+      "tileSize": 32,
+      "pixelScale": 1,
+      "worldScale": 32,
+      "perspective": "Three-quarter",
+      "lighting": "Upper left"
+    },
+    "recorded": {
+      "pixelScale": 1,
+      "tileSize": 32,
+      "worldScale": 32,
+      "perspective": "Three-quarter",
+      "evidence": "metadata-only",
+      "pixelScaleStatus": "match",
+      "tileSizeStatus": "match",
+      "worldScaleStatus": "match"
+    },
+    "declarations": {
+      "perspective": {
+        "source": "Three-quarter",
+        "target": "Three-quarter",
+        "status": "match",
+        "evidence": "user-declared"
+      },
+      "lighting": {
+        "source": null,
+        "target": "Upper left",
+        "status": "unknown",
+        "evidence": "not-observed"
+      }
+    },
+    "scale": {
+      "boundsInTileCells": {
+        "width": 1,
+        "height": 0.8438
+      },
+      "reference": {
+        "assetId": "2d06b695-98d",
+        "name": "Scene native scale actor",
+        "frame": 0,
+        "bounds": {
+          "x": 5,
+          "y": 2,
+          "w": 23,
+          "h": 27
+        },
+        "ratio": {
+          "width": 1.3913,
+          "height": 1
+        },
+        "evidence": "visible-bounds-only"
+      }
+    },
+    "grid": {
+      "width": 32,
+      "height": 32,
+      "evidence": {
+        "visiblePixels": 633,
+        "partialAlphaPixels": 0,
+        "transparentRgbCanonicalized": 0,
+        "visibleColors": 6,
+        "visibleColorsTruncated": false,
+        "xTransitionCoordinates": 30,
+        "yTransitionCoordinates": 28
+      },
+      "candidates": [],
+      "status": "abstain",
+      "reason": "no-exact-grid"
+    },
+    "warnings": [
+      "lighting-unknown"
+    ],
+    "reviewedVersion": 9
+  },
+  {
+    "name": "reviewed/rock-final-style",
+    "status": "human-visual-review-required",
+    "assetId": "84430d98-722",
+    "native": {
+      "width": 16,
+      "height": 16,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      },
+      "visiblePixels": 220,
+      "partialAlphaPixels": 0,
+      "visibleColors": 4,
+      "transparentPixels": 36
+    },
+    "palette": {
+      "locked": false,
+      "paletteColors": 28,
+      "insidePixels": 220,
+      "outsidePixels": 0,
+      "insideColors": 4,
+      "outsideColors": 0,
+      "membershipRatio": 1,
+      "distance": {
+        "status": "measured",
+        "method": "OKLab×100",
+        "weight": "visible-pixels",
+        "mean": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    "project": {
+      "tileSize": 32,
+      "pixelScale": 1,
+      "worldScale": 32,
+      "perspective": "Three-quarter",
+      "lighting": "Upper left"
+    },
+    "recorded": {
+      "pixelScale": 1,
+      "tileSize": 32,
+      "worldScale": 32,
+      "perspective": "Three-quarter",
+      "evidence": "metadata-only",
+      "pixelScaleStatus": "match",
+      "tileSizeStatus": "match",
+      "worldScaleStatus": "match"
+    },
+    "declarations": {
+      "perspective": {
+        "source": "Three-quarter",
+        "target": "Three-quarter",
+        "status": "match",
+        "evidence": "user-declared"
+      },
+      "lighting": {
+        "source": null,
+        "target": "Upper left",
+        "status": "unknown",
+        "evidence": "not-observed"
+      }
+    },
+    "scale": {
+      "boundsInTileCells": {
+        "width": 0.5,
+        "height": 0.5
+      },
+      "reference": {
+        "assetId": "2d06b695-98d",
+        "name": "Scene native scale actor",
+        "frame": 0,
+        "bounds": {
+          "x": 5,
+          "y": 2,
+          "w": 23,
+          "h": 27
+        },
+        "ratio": {
+          "width": 0.6957,
+          "height": 0.5926
+        },
+        "evidence": "visible-bounds-only"
+      }
+    },
+    "grid": {
+      "width": 16,
+      "height": 16,
+      "evidence": {
+        "visiblePixels": 220,
+        "partialAlphaPixels": 0,
+        "transparentRgbCanonicalized": 0,
+        "visibleColors": 4,
+        "visibleColorsTruncated": false,
+        "xTransitionCoordinates": 15,
+        "yTransitionCoordinates": 15
+      },
+      "candidates": [],
+      "status": "abstain",
+      "reason": "no-exact-grid"
+    },
+    "warnings": [
+      "lighting-unknown"
+    ],
+    "reviewedVersion": 10
+  }
+]
