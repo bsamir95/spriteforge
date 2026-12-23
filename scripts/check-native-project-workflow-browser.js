@@ -185,7 +185,8 @@ try{
   for(const cell of candidates.slice(0,24)){
     const point=[cell[0]*32+16,cell[1]*32+16]
     const r=await sdk.call('scene.prop_brush_preset.preview',{projectId,presetId:preset.id,scene,points:[point]})
-    if(r.ok&&r.result.placed>0){chosen=cell;probe=r;break}
+    if(r.ok&&r.result.placed>(probe?.result.placed??0)){chosen=cell;probe=r}
+    if(probe?.result.placed===preset.settings.requestedCount)break
   }
   assert.ok(chosen,'No feasible stroke candidate in actual map')
   await d.locator('[data-stage=brushStart]').click()
