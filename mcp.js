@@ -109,7 +109,7 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
     }})
     delete out.data
   }
-  if (r.tool === 'reference_part.preview' && typeof out?.mask === 'string') {
+  if (['reference_part.preview','reference_guided.preview'].includes(r.tool) && typeof out?.mask === 'string') {
     content.push({type:'image',mimeType:'image/png',data:out.mask})
     delete out.mask
   }

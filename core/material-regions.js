@@ -567,3 +567,84 @@ register('material_regions.expand_select',
     a.selection=c.store.put(mask)
     return {...update(a,[]),...metrics}
   })
+
+// Guided color competition is deliberately separate from anchor-family tools.
+// It proposes only sampled, visible, four-connected pixels; it infers no
+// material names or semantic parts. Uncertain colors cannot bridge regions.
+const guidedShape={...asset,layerId:id,foreground:z.array(point).min(1).max(8),
+  background:z.array(point).min(1).max(12),excludeColors:z.array(rgb).max(16).default([]),
+  withinSelection:z.boolean().default(false),maxPixels:z.int().min(3).max(8192).default(1024),
+  colorRadius:z.int().min(8).max(64).default(48),margin:z.int().min(8).max(32).default(16)}
+const guidedExample={assetId:'drawing',layerId:'ink',foreground:[[10,10],[13,10]],background:[[7,10]]}
+function competitivePart(c,o){
+ const {a,layer,raster,composite,without,keys,visiblePixels}=rasterKeys(c,{...o,mode:'connected',strictAnchor:true})
+ const {w,h,data}=raster,protect=protectedRasterMask(c.store,a)
+ const limit=o.withinSelection&&a.selection?c.store.pixels(a,a.selection):null
+ const eligible=i=>keys[i]>=0&&!without.data[i*4+3]&&!protect?.data[i*4+3]&&(!o.withinSelection||limit?.data[i*4+3]>=128)
+ const at=([x,y])=>x>=0&&x<w&&y>=0&&y<h?y*w+x:-1
+ const excluded=new Set(o.excludeColors.map(x=>x.toLowerCase()))
+ const mask=bitmap(w,h)
+ const complete=(extra)=>({...extra,a,composite,mask,
+   fingerprint:createHash('sha256').update(JSON.stringify([a.id,layer.id,a.selection,o.foreground,o.background,[...excluded].sort(),
+     o.withinSelection,o.maxPixels,o.colorRadius,o.margin,extra.reason,extra.candidate,extra.metrics]))
+     .update(raster.data).update(composite.data).update(without.data).update(protect?.data??Buffer.alloc(0)).update(mask.data).digest('hex')})
+ const fg=o.foreground.map(at),bg=o.background.map(at)
+ // Negative seeds may sit outside the working selection to teach a confusable color.
+ // They still must be opaque, genuinely visible source pixels.
+ if(fg.some(i=>i<0||!eligible(i)||excluded.has(hex(data.subarray(i*4,i*4+3))))||
+    bg.some(i=>i<0||keys[i]<0||without.data[i*4+3]||protect?.data[i*4+3])||
+    new Set([...fg,...bg]).size!==fg.length+bg.length)return complete({reason:'invalid-seeds'})
+ const dist=(i,j)=>{const a=i*4,b=j*4;return Math.hypot(data[a]-data[b],data[a+1]-data[b+1],data[a+2]-data[b+2])}
+ // If a selected tone is also demonstrated as a negative (or too close), ask
+ // for better anchors rather than drawing an arbitrary cut through shared ink.
+ if(fg.some(i=>bg.some(j=>dist(i,j)<o.margin)))return complete({reason:'conflicting-seed-colors'})
+ const allowed=new Int8Array(w*h).fill(-1),uncertain=new Uint8Array(w*h)
+ let excludedPixels=0,ambiguousPixels=0
+ for(let i=0;i<allowed.length;i++){
+  if(!eligible(i))continue
+  if(excluded.has(hex(data.subarray(i*4,i*4+3)))){excludedPixels++;continue}
+  let f=Infinity,b=Infinity
+  for(const j of fg)f=Math.min(f,dist(i,j))
+  for(const j of bg)b=Math.min(b,dist(i,j))
+  if(f<=o.colorRadius&&b-f>=o.margin)allowed[i]=0
+  else if(f<=o.colorRadius&&Math.abs(b-f)<o.margin){uncertain[i]=1;ambiguousPixels++}
+ }
+ const seen=new Uint8Array(w*h),queue=[]
+ for(const start of fg){
+  if(allowed[start]!==0)return complete({reason:'uncertain-seed'})
+  if(!seen[start])queue.push(...growRegion(allowed,seen,w,h,start).queue)
+ }
+ const metrics={proposedPixels:queue.length,ambiguousPixels,excludedPixels,maxPixels:o.maxPixels}
+ if(queue.length<3)return complete({reason:'too-small',metrics})
+ if(queue.length>o.maxPixels||queue.length===visiblePixels||queue.length>Math.max(64,visiblePixels*.6))
+  return complete({reason:'broad-region',metrics})
+ if(narrowJoin(queue,seen,w,h))return complete({reason:'ambiguous-neighbor',metrics})
+ let uncertainBorder=0
+ for(let i=0;i<uncertain.length;i++)if(uncertain[i]){
+  const x=i%w,y=(i-x)/w
+  if((x>0&&seen[i-1])||(x+1<w&&seen[i+1])||(y>0&&seen[i-w])||(y+1<h&&seen[i+w]))uncertainBorder++
+ }
+ metrics.uncertainBorder=uncertainBorder
+ // A wide unresolved touching boundary is not an actionable part. A few
+ // omitted pixels can be reviewed and deliberately added using the old tools.
+ if(uncertainBorder>Math.max(8,Math.ceil(queue.length*.18)))return complete({reason:'uncertain-boundary',metrics})
+ for(const i of queue)mask.data.writeUInt32BE(0xffffffff,i*4)
+ const candidate={id:'guided-part',pixels:queue.length,bounds:pixelBounds(mask),material:'unknown',evidence:'user-guided-colors'}
+ return complete({candidate,region:{...candidate,queue},metrics})
+}
+register('reference_guided.preview',
+ 'Read-only guided color competition on a static raster. Provide positive and negative pixel seeds, optional excluded swatches or existing selection bounds. Uncertain colors do not bridge regions; conflicting seeds or broad/uncertain candidates abstain. Returns a proposed mask, not material recognition.',guidedShape,guidedExample,(c,o)=>{
+ const {composite,mask,candidate,region,fingerprint,reason,metrics}=competitivePart(c,o)
+ return {mimeType:'image/png',data:candidate?renderOverlay(composite,[region],region.id):png(composite).toString('base64'),
+  status:candidate?'candidate':'abstain',fingerprint,...(candidate?{candidate,mask:png(mask).toString('base64')}:{reason}),...(metrics?{metrics}:{})}
+},'read')
+register('reference_guided.select',
+ 'Replace selection with the reviewed guided candidate. Requires matching preview fingerprint and project version. Never paints any pixels, edits a layer, or labels a material.',
+ {...guidedShape,fingerprint:z.string().regex(/^[a-f0-9]{64}$/)},guidedExample,(c,o)=>{
+ check(o.expectedVersion!==undefined,'Preview guided selection first')
+ const {a,candidate,mask,fingerprint,metrics}=competitivePart(c,o)
+ check(o.fingerprint===fingerprint,'The guided candidate changed; preview again','CONFLICT')
+ check(candidate,'No safe guided candidate')
+ editable(a);a.selection=c.store.put(mask)
+ return {...update(a,[]),layerId:o.layerId,candidate,metrics}
+})
