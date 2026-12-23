@@ -1,0 +1,895 @@
+{
+  "moduleCount": 25,
+  "registeredCategories": 25,
+  "typedModules": 6,
+  "typedCottage": {
+    "name": "Hawthorn cottage",
+    "width": 128,
+    "height": 112,
+    "category": "Village buildings",
+    "pivot": [
+      64,
+      100
+    ],
+    "collision": {
+      "x": 20,
+      "y": 66,
+      "width": 92,
+      "height": 28
+    },
+    "parts": [
+      {
+        "sourceAssetId": "7ee31f50-d21",
+        "layerIds": [
+          "f824e909-71d"
+        ],
+        "name": "Native contact shade",
+        "x": 64,
+        "y": 100,
+        "sourceAnchor": [
+          64,
+          100
+        ]
+      },
+      {
+        "sourceAssetId": "114260f7-d97",
+        "layerIds": [
+          "8155c7e2-96e"
+        ],
+        "name": "Warm plaster wall shell",
+        "x": 58,
+        "y": 52,
+        "sourceAnchor": [
+          58,
+          52
+        ]
+      },
+      {
+        "sourceAssetId": "099de0ac-487",
+        "layerIds": [
+          "1fe84312-b20"
+        ],
+        "name": "Arched cottage door",
+        "attachment": {
+          "parentPart": 1,
+          "parentSocket": "entry",
+          "socket": "base"
+        }
+      },
+      {
+        "sourceAssetId": "b2768402-da2",
+        "layerIds": [
+          "d8dfda05-b5b"
+        ],
+        "name": "Paired shutter windows",
+        "attachment": {
+          "parentPart": 1,
+          "parentSocket": "windows",
+          "socket": "mount"
+        }
+      },
+      {
+        "sourceAssetId": "471cf6e7-cac",
+        "layerIds": [
+          "29074f06-1e3"
+        ],
+        "name": "Rust-tiled steep gable",
+        "attachment": {
+          "parentPart": 1,
+          "parentSocket": "eaves",
+          "socket": "base"
+        }
+      },
+      {
+        "sourceAssetId": "8cc26bf2-69e",
+        "layerIds": [
+          "c42ec17a-6c4"
+        ],
+        "name": "Masonry chimney",
+        "attachment": {
+          "parentPart": 4,
+          "parentSocket": "chimney",
+          "socket": "base"
+        }
+      }
+    ]
+  },
+  "allSix": [
+    {
+      "name": "Hawthorn cottage",
+      "slug": "hawthorn-cottage",
+      "assetId": "1ac6bf07-daa",
+      "recipe": {
+        "name": "Hawthorn cottage",
+        "width": 128,
+        "height": 112,
+        "category": "Village buildings",
+        "pivot": [
+          64,
+          100
+        ],
+        "collision": {
+          "x": 20,
+          "y": 66,
+          "width": 92,
+          "height": 28
+        },
+        "parts": [
+          {
+            "sourceAssetId": "7ee31f50-d21",
+            "layerIds": [
+              "f824e909-71d"
+            ],
+            "x": 64,
+            "y": 100,
+            "sourceAnchor": [
+              64,
+              100
+            ],
+            "name": "Native contact shade"
+          },
+          {
+            "sourceAssetId": "114260f7-d97",
+            "layerIds": [
+              "8155c7e2-96e"
+            ],
+            "x": 58,
+            "y": 52,
+            "sourceAnchor": [
+              58,
+              52
+            ],
+            "name": "Warm plaster wall shell"
+          },
+          {
+            "sourceAssetId": "099de0ac-487",
+            "layerIds": [
+              "1fe84312-b20"
+            ],
+            "x": 58,
+            "y": 94,
+            "sourceAnchor": [
+              58,
+              94
+            ],
+            "name": "Arched cottage door"
+          },
+          {
+            "sourceAssetId": "b2768402-da2",
+            "layerIds": [
+              "d8dfda05-b5b"
+            ],
+            "x": 33,
+            "y": 82,
+            "sourceAnchor": [
+              33,
+              82
+            ],
+            "name": "Paired shutter windows"
+          },
+          {
+            "sourceAssetId": "471cf6e7-cac",
+            "layerIds": [
+              "29074f06-1e3"
+            ],
+            "x": 58,
+            "y": 52,
+            "sourceAnchor": [
+              58,
+              52
+            ],
+            "name": "Rust-tiled steep gable"
+          },
+          {
+            "sourceAssetId": "8cc26bf2-69e",
+            "layerIds": [
+              "c42ec17a-6c4"
+            ],
+            "x": 95,
+            "y": 26,
+            "sourceAnchor": [
+              95,
+              26
+            ],
+            "name": "Masonry chimney"
+          }
+        ]
+      },
+      "dimensions": [
+        128,
+        112
+      ],
+      "layerCount": 6,
+      "sha256": "ad8aae65b77b464f23c3c413ea4cf370e6cb933c63dd20b275e2dcdf855e21cf",
+      "pivot": [
+        0.5,
+        0.8928571428571429
+      ],
+      "collision": {
+        "x": 20,
+        "y": 66,
+        "width": 92,
+        "height": 28
+      }
+    },
+    {
+      "name": "Hawthorn barn",
+      "slug": "hawthorn-barn",
+      "assetId": "bc80254a-b91",
+      "recipe": {
+        "name": "Hawthorn barn",
+        "width": 128,
+        "height": 112,
+        "category": "Village buildings",
+        "pivot": [
+          64,
+          100
+        ],
+        "collision": {
+          "x": 20,
+          "y": 66,
+          "width": 92,
+          "height": 28
+        },
+        "parts": [
+          {
+            "sourceAssetId": "7ee31f50-d21",
+            "layerIds": [
+              "f824e909-71d"
+            ],
+            "x": 64,
+            "y": 100,
+            "sourceAnchor": [
+              64,
+              100
+            ],
+            "name": "Native contact shade"
+          },
+          {
+            "sourceAssetId": "b03c0b3c-c97",
+            "layerIds": [
+              "362a5a79-d25"
+            ],
+            "x": 58,
+            "y": 52,
+            "sourceAnchor": [
+              58,
+              52
+            ],
+            "name": "Aged timber wall shell"
+          },
+          {
+            "sourceAssetId": "2e4b0da6-f89",
+            "layerIds": [
+              "79a695e0-078"
+            ],
+            "x": 58,
+            "y": 94,
+            "sourceAnchor": [
+              58,
+              94
+            ],
+            "name": "Broad barn double gate"
+          },
+          {
+            "sourceAssetId": "af6269f7-04f",
+            "layerIds": [
+              "07558758-c73"
+            ],
+            "x": 58,
+            "y": 52,
+            "sourceAnchor": [
+              58,
+              52
+            ],
+            "name": "Amber gambrel barn roof"
+          }
+        ]
+      },
+      "dimensions": [
+        128,
+        112
+      ],
+      "layerCount": 4,
+      "sha256": "26e45b9a334945a93d097468d8ed90a7853a4cfe1186ae73eaa3811f38eb1544",
+      "pivot": [
+        0.5,
+        0.8928571428571429
+      ],
+      "collision": {
+        "x": 20,
+        "y": 66,
+        "width": 92,
+        "height": 28
+      }
+    },
+    {
+      "name": "Hawthorn shop",
+      "slug": "hawthorn-shop",
+      "assetId": "2b9d27e0-d9f",
+      "recipe": {
+        "name": "Hawthorn shop",
+        "width": 128,
+        "height": 112,
+        "category": "Village buildings",
+        "pivot": [
+          64,
+          100
+        ],
+        "collision": {
+          "x": 20,
+          "y": 66,
+          "width": 92,
+          "height": 28
+        },
+        "parts": [
+          {
+            "sourceAssetId": "7ee31f50-d21",
+            "layerIds": [
+              "f824e909-71d"
+            ],
+            "x": 64,
+            "y": 100,
+            "sourceAnchor": [
+              64,
+              100
+            ],
+            "name": "Native contact shade"
+          },
+          {
+            "sourceAssetId": "114260f7-d97",
+            "layerIds": [
+              "8155c7e2-96e"
+            ],
+            "x": 58,
+            "y": 52,
+            "sourceAnchor": [
+              58,
+              52
+            ],
+            "name": "Warm plaster wall shell"
+          },
+          {
+            "sourceAssetId": "f90f577c-ef4",
+            "layerIds": [
+              "f040a76d-bc1"
+            ],
+            "x": 66,
+            "y": 94,
+            "sourceAnchor": [
+              66,
+              94
+            ],
+            "name": "Narrow shop side door"
+          },
+          {
+            "sourceAssetId": "b43cd287-c74",
+            "layerIds": [
+              "b0c37d1f-ceb"
+            ],
+            "x": 38,
+            "y": 87,
+            "sourceAnchor": [
+              38,
+              87
+            ],
+            "name": "Shop display bay"
+          },
+          {
+            "sourceAssetId": "7588180b-491",
+            "layerIds": [
+              "c6b3eafd-f83"
+            ],
+            "x": 58,
+            "y": 52,
+            "sourceAnchor": [
+              58,
+              52
+            ],
+            "name": "Weathered teal hipped roof"
+          },
+          {
+            "sourceAssetId": "5110d618-a44",
+            "layerIds": [
+              "482d6d15-6dd"
+            ],
+            "x": 36,
+            "y": 67,
+            "sourceAnchor": [
+              36,
+              67
+            ],
+            "name": "Canvas shop awning and sign"
+          }
+        ]
+      },
+      "dimensions": [
+        128,
+        112
+      ],
+      "layerCount": 6,
+      "sha256": "197acc93ea40316559387c4847e7b94513cb404a53b18c727d82a16265c5c6b4",
+      "pivot": [
+        0.5,
+        0.8928571428571429
+      ],
+      "collision": {
+        "x": 20,
+        "y": 66,
+        "width": 92,
+        "height": 28
+      }
+    },
+    {
+      "name": "Hawthorn farmhouse",
+      "slug": "hawthorn-farmhouse",
+      "assetId": "7a53cecf-fab",
+      "recipe": {
+        "name": "Hawthorn farmhouse",
+        "width": 168,
+        "height": 120,
+        "category": "Village buildings",
+        "pivot": [
+          80,
+          104
+        ],
+        "collision": {
+          "x": 20,
+          "y": 68,
+          "width": 136,
+          "height": 28
+        },
+        "parts": [
+          {
+            "sourceAssetId": "d035ddbc-26c",
+            "layerIds": [
+              "bafafabc-1dc"
+            ],
+            "x": 128,
+            "y": 100,
+            "sourceAnchor": [
+              32,
+              78
+            ],
+            "name": "Annex compact ground shade"
+          },
+          {
+            "sourceAssetId": "7ee31f50-d21",
+            "layerIds": [
+              "f824e909-71d"
+            ],
+            "x": 64,
+            "y": 104,
+            "sourceAnchor": [
+              64,
+              100
+            ],
+            "name": "Native contact shade"
+          },
+          {
+            "sourceAssetId": "9ddb55ec-67b",
+            "layerIds": [
+              "6923d4cd-61c"
+            ],
+            "x": 125,
+            "y": 58,
+            "sourceAnchor": [
+              29,
+              36
+            ],
+            "name": "Farmhouse annex wall and sill"
+          },
+          {
+            "sourceAssetId": "dc034d1f-11b",
+            "layerIds": [
+              "6ada055f-727"
+            ],
+            "x": 136,
+            "y": 94,
+            "sourceAnchor": [
+              12,
+              28
+            ],
+            "name": "Annex side shutter window"
+          },
+          {
+            "sourceAssetId": "086492a3-3b3",
+            "layerIds": [
+              "3691225f-cab"
+            ],
+            "x": 125,
+            "y": 58,
+            "sourceAnchor": [
+              29,
+              36
+            ],
+            "name": "Farmhouse lower tile roof"
+          },
+          {
+            "sourceAssetId": "114260f7-d97",
+            "layerIds": [
+              "8155c7e2-96e"
+            ],
+            "x": 58,
+            "y": 56,
+            "sourceAnchor": [
+              58,
+              52
+            ],
+            "name": "Warm plaster wall shell"
+          },
+          {
+            "sourceAssetId": "099de0ac-487",
+            "layerIds": [
+              "1fe84312-b20"
+            ],
+            "x": 58,
+            "y": 98,
+            "sourceAnchor": [
+              58,
+              94
+            ],
+            "name": "Arched cottage door"
+          },
+          {
+            "sourceAssetId": "b2768402-da2",
+            "layerIds": [
+              "d8dfda05-b5b"
+            ],
+            "x": 33,
+            "y": 86,
+            "sourceAnchor": [
+              33,
+              82
+            ],
+            "name": "Paired shutter windows"
+          },
+          {
+            "sourceAssetId": "471cf6e7-cac",
+            "layerIds": [
+              "29074f06-1e3"
+            ],
+            "x": 58,
+            "y": 56,
+            "sourceAnchor": [
+              58,
+              52
+            ],
+            "name": "Rust-tiled steep gable"
+          },
+          {
+            "sourceAssetId": "8cc26bf2-69e",
+            "layerIds": [
+              "c42ec17a-6c4"
+            ],
+            "x": 95,
+            "y": 30,
+            "sourceAnchor": [
+              95,
+              26
+            ],
+            "name": "Masonry chimney"
+          }
+        ]
+      },
+      "dimensions": [
+        168,
+        120
+      ],
+      "layerCount": 10,
+      "sha256": "acbcc594833890e659deee6c457469a135c44149ff78fa8d8d13cae71cd60beb",
+      "pivot": [
+        0.47619047619047616,
+        0.8666666666666667
+      ],
+      "collision": {
+        "x": 20,
+        "y": 68,
+        "width": 136,
+        "height": 28
+      }
+    },
+    {
+      "name": "Hawthorn stable",
+      "slug": "hawthorn-stable",
+      "assetId": "a7215b24-e3d",
+      "recipe": {
+        "name": "Hawthorn stable",
+        "width": 160,
+        "height": 112,
+        "category": "Village buildings",
+        "pivot": [
+          80,
+          100
+        ],
+        "collision": {
+          "x": 14,
+          "y": 48,
+          "width": 130,
+          "height": 30
+        },
+        "parts": [
+          {
+            "sourceAssetId": "577547f9-e97",
+            "layerIds": [
+              "468c1d2f-364"
+            ],
+            "x": 80,
+            "y": 100,
+            "sourceAnchor": [
+              80,
+              100
+            ],
+            "name": "Stable broad contact shade"
+          },
+          {
+            "sourceAssetId": "117fa929-d71",
+            "layerIds": [
+              "3265ad7d-33d"
+            ],
+            "x": 75,
+            "y": 51,
+            "sourceAnchor": [
+              75,
+              51
+            ],
+            "name": "Stable rear timber shell and floor"
+          },
+          {
+            "sourceAssetId": "815d04c3-08f",
+            "layerIds": [
+              "aef03456-7e4"
+            ],
+            "x": 34,
+            "y": 93,
+            "sourceAnchor": [
+              20,
+              42
+            ],
+            "name": "Open shaded stall aperture"
+          },
+          {
+            "sourceAssetId": "869880ad-d10",
+            "layerIds": [
+              "3c70572b-908"
+            ],
+            "x": 74,
+            "y": 93,
+            "sourceAnchor": [
+              20,
+              42
+            ],
+            "name": "Hay-stored stall aperture"
+          },
+          {
+            "sourceAssetId": "815d04c3-08f",
+            "layerIds": [
+              "aef03456-7e4"
+            ],
+            "x": 114,
+            "y": 93,
+            "sourceAnchor": [
+              20,
+              42
+            ],
+            "name": "Open shaded stall aperture"
+          },
+          {
+            "sourceAssetId": "a107b7f4-2f4",
+            "layerIds": [
+              "7d57d7d8-4f0"
+            ],
+            "x": 19,
+            "y": 94,
+            "sourceAnchor": [
+              6,
+              46
+            ],
+            "name": "Reusable stall timber post"
+          },
+          {
+            "sourceAssetId": "a107b7f4-2f4",
+            "layerIds": [
+              "7d57d7d8-4f0"
+            ],
+            "x": 58,
+            "y": 94,
+            "sourceAnchor": [
+              6,
+              46
+            ],
+            "name": "Reusable stall timber post"
+          },
+          {
+            "sourceAssetId": "a107b7f4-2f4",
+            "layerIds": [
+              "7d57d7d8-4f0"
+            ],
+            "x": 98,
+            "y": 94,
+            "sourceAnchor": [
+              6,
+              46
+            ],
+            "name": "Reusable stall timber post"
+          },
+          {
+            "sourceAssetId": "a107b7f4-2f4",
+            "layerIds": [
+              "7d57d7d8-4f0"
+            ],
+            "x": 132,
+            "y": 94,
+            "sourceAnchor": [
+              6,
+              46
+            ],
+            "name": "Reusable stall timber post"
+          },
+          {
+            "sourceAssetId": "5bb2ca62-a3b",
+            "layerIds": [
+              "14e11f85-a1e"
+            ],
+            "x": 75,
+            "y": 51,
+            "sourceAnchor": [
+              75,
+              51
+            ],
+            "name": "Low wide stable shelter roof"
+          }
+        ]
+      },
+      "dimensions": [
+        160,
+        112
+      ],
+      "layerCount": 10,
+      "sha256": "205a810ab5023a2029f02d64d6722be80f9ddfda705014c12d705d2d42da4bd0",
+      "pivot": [
+        0.5,
+        0.8928571428571429
+      ],
+      "collision": {
+        "x": 14,
+        "y": 48,
+        "width": 130,
+        "height": 30
+      }
+    },
+    {
+      "name": "Hawthorn watermill",
+      "slug": "hawthorn-watermill",
+      "assetId": "7796b8a8-005",
+      "recipe": {
+        "name": "Hawthorn watermill",
+        "width": 168,
+        "height": 112,
+        "category": "Village buildings",
+        "pivot": [
+          80,
+          100
+        ],
+        "collision": {
+          "x": 20,
+          "y": 66,
+          "width": 136,
+          "height": 28
+        },
+        "parts": [
+          {
+            "sourceAssetId": "7ee31f50-d21",
+            "layerIds": [
+              "f824e909-71d"
+            ],
+            "x": 64,
+            "y": 100,
+            "sourceAnchor": [
+              64,
+              100
+            ],
+            "name": "Native contact shade"
+          },
+          {
+            "sourceAssetId": "114260f7-d97",
+            "layerIds": [
+              "8155c7e2-96e"
+            ],
+            "x": 58,
+            "y": 52,
+            "sourceAnchor": [
+              58,
+              52
+            ],
+            "name": "Warm plaster wall shell"
+          },
+          {
+            "sourceAssetId": "099de0ac-487",
+            "layerIds": [
+              "1fe84312-b20"
+            ],
+            "x": 58,
+            "y": 94,
+            "sourceAnchor": [
+              58,
+              94
+            ],
+            "name": "Arched cottage door"
+          },
+          {
+            "sourceAssetId": "b2768402-da2",
+            "layerIds": [
+              "d8dfda05-b5b"
+            ],
+            "x": 33,
+            "y": 82,
+            "sourceAnchor": [
+              33,
+              82
+            ],
+            "name": "Paired shutter windows"
+          },
+          {
+            "sourceAssetId": "7588180b-491",
+            "layerIds": [
+              "c6b3eafd-f83"
+            ],
+            "x": 58,
+            "y": 52,
+            "sourceAnchor": [
+              58,
+              52
+            ],
+            "name": "Weathered teal hipped roof"
+          },
+          {
+            "sourceAssetId": "fea0401d-fd5",
+            "layerIds": [
+              "b77295ee-e94"
+            ],
+            "x": 99,
+            "y": 60,
+            "sourceAnchor": [
+              2,
+              28
+            ],
+            "name": "Watermill shaft and timber brace"
+          },
+          {
+            "sourceAssetId": "b29ae406-8de",
+            "layerIds": [
+              "3ef0332b-dc7"
+            ],
+            "x": 134,
+            "y": 67,
+            "sourceAnchor": [
+              31,
+              35
+            ],
+            "name": "Static native paddle waterwheel"
+          }
+        ]
+      },
+      "dimensions": [
+        168,
+        112
+      ],
+      "layerCount": 7,
+      "sha256": "82403ea14840f9c307fe8c82b8e81321c58481fc1ec98482543a5571eb038334",
+      "pivot": [
+        0.47619047619047616,
+        0.8928571428571429
+      ],
+      "collision": {
+        "x": 20,
+        "y": 66,
+        "width": 136,
+        "height": 28
+      }
+    }
+  ],
+  "sourcePixelsUnchanged": true,
+  "styleMetadataNormalized": true,
+  "portableRecipeReplay": true
+}
