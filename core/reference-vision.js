@@ -236,12 +236,14 @@ function correctionPacket(c,o){
  const items=[{kind:'source',name:'Native source',image:before},{kind:'residual',name:'Unassigned remainder',image:residual},
   {kind:'grid',name:'Native coordinate diagnostics',image:grid,scale,step},
   ...masks.map((image,i)=>({kind:'mask',name:args.parts[i].name,image}))]
- const columns=3,cellW=Math.max(w,grid.w),cellH=Math.max(h,grid.h),rows=Math.ceil(items.length/columns)
- const sheet=bitmap(columns*cellW+(columns-1)*gap,rows*cellH+(rows-1)*gap)
- const cells=items.map(({kind,name,image,scale=1,step},i)=>{
-  const x=(i%columns)*(cellW+gap),y=Math.floor(i/columns)*(cellH+gap)
+ const columns=3,rows=Math.ceil((items.length-1)/columns),nativeWidth=columns*w+(columns-1)*gap
+ const sheet=bitmap(nativeWidth+gap+grid.w,Math.max(rows*h+(rows-1)*gap,grid.h))
+ let nativeIndex=0
+ const cells=items.map(({kind,name,image,scale=1,step})=>{
+  const isGrid=kind==='grid',idx=isGrid?-1:nativeIndex++
+  const x=isGrid?nativeWidth+gap:(idx%columns)*(w+gap),y=isGrid?0:Math.floor(idx/columns)*(h+gap)
   blit(sheet,image,x,y)
-  return {kind,name,x,y,width:image.w,height:image.h,originX:x+(kind==='grid'?margin:0),originY:y+(kind==='grid'?margin:0),scale,...(step?{step}:{})}
+  return {kind,name,x,y,width:image.w,height:image.h,originX:x+(isGrid?margin:0),originY:y+(isGrid?margin:0),scale,...(step?{step}:{})}
  })
  return {mimeType:'image/png',fileName:'reference-vision-correction-packet.png',data:encode(sheet),
   width:w,height:h,layout:{width:sheet.w,height:sheet.h,columns,rows,gap,cells},
