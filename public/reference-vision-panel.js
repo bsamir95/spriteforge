@@ -230,7 +230,7 @@ export function openReferenceVision({asset,layer,api,change,sameTarget,manual,t=
   correctionDetails.style.cssText='margin:8px 0;min-width:0'
   for(const area of [correctionInput,correctionNotes]){area.rows=5;area.style.cssText='display:block;width:100%;box-sizing:border-box;resize:vertical;white-space:pre-wrap'}
   correctionInput.maxLength=100000;correctionInput.spellcheck=false;correctionNotes.readOnly=true
-  correctionInput.addEventListener('input',()=>{reviseConsent.checked=false;syncProvider()})
+  correctionInput.addEventListener('input',()=>{reviseConsent.checked=false;previousReview=null;revisionCompare.hidden=true;previousImage.img.removeAttribute('src');syncProvider()})
   const correctionInputLabel=el('label','Paste revised proposal JSON'),correctionNotesLabel=el('label','Second-pass instructions and metadata')
   correctionInputLabel.className=correctionNotesLabel.className='control'
   correctionInputLabel.append(correctionInput);correctionNotesLabel.append(correctionNotes)
