@@ -77,7 +77,7 @@ function growRegion(keys,seen,w,h,start) {
 }
 const colorFamily=key=>key>=12?'muted-'+hues[key-12]:hues[key]??['dark-neutral','mid-neutral','light-neutral'][key-8]
 
-function extract({p,store},o) {
+export function extract({p,store},o) {
   const {a,layer,raster,composite,keys,material,evidence,activeMode,producerKind,visiblePixels,nonContributingPixels}=
     rasterKeys({p,store},o)
   const {w,h,data}=raster
