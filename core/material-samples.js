@@ -1,21 +1,29 @@
 import { createHash } from 'node:crypto'
 import { asset, id, register, update, z } from './registry.js'
-import { check } from './raster.js'
+import { bitmap, check } from './raster.js'
 import { editable, findAsset, findLayer, uid } from './store.js'
 import { materialNames } from './material-finish.js'
+import { materials } from './content.js'
+import { protectedRasterMask } from './protected-regions.js'
 
 const exampleMaterials=[...materialNames,'other']
+export const materialAppearanceNames=Object.keys(materials)
+const reviewedMaterials=[...new Set([...materialAppearanceNames,...exampleMaterials])]
+const descriptorMode=z.enum(['legacy','appearance-v2']).default('legacy')
+const digest=z.string().regex(/^[a-f0-9]{64}$/)
+const appearanceShape=z.strictObject({version:z.literal(2),vector:z.array(z.number().min(0).max(1)).length(39),contentHash:digest,context:z.array(z.number().min(0).max(1)).length(4).optional()})
 const exampleSchema=z.object({
-  id, layerId:id, material:z.enum(exampleMaterials),
+  id, layerId:id, material:z.enum(reviewedMaterials),
   sourcePixels:z.string().regex(/^[a-f0-9]{64}$/), signature:z.string().regex(/^[a-f0-9]{64}$/),
   pixels:z.int().min(8).max(65536),
   bounds:z.object({x:z.int().min(0),y:z.int().min(0),w:z.int().min(1),h:z.int().min(1)}),
   feature:z.array(z.number().min(0).max(1)).length(9),
   context:z.array(z.number().min(0).max(1)).length(4).optional(),
+  appearance:appearanceShape.optional(),reviewedSource:z.literal('user-confirmed').optional(),
 })
 const exampleData=z.array(exampleSchema).max(8)
 const safeSamples=a=>exampleData.safeParse(a.materialExamples??[]).data??[]
-const redact=({feature,context,signature,sourcePixels,...visible})=>visible
+const redact=({feature,context,signature,sourcePixels,appearance,...visible})=>({...visible,...(appearance?{appearanceVersion:appearance.version}:{})})
 const total = p => Object.values(p.assets).reduce((n,a)=>n+safeSamples(a).length,0)
 
 export function materialRasterTarget(p,{assetId,layerId}) {
@@ -134,13 +142,15 @@ const refs={...asset,layerId:id}
 const example={assetId:'drawing',layerId:'ink',material:'wood',confirmed:true}
 register('material_samples.list',
   'List confirmed material examples on this asset and count all examples in this project. Read-only.',
-  asset,{assetId:'drawing'},({p},o)=>({examples:safeSamples(findAsset(p,o.assetId)).map(redact),total:total(p)}),'read')
+  asset,{assetId:'drawing'},({p},o)=>{const all=Object.values(p.assets).flatMap(safeSamples);return {examples:safeSamples(findAsset(p,o.assetId)).map(redact),total:total(p),
+    appearanceExamples:appearanceRows(all).length,legacyOnlyExamples:all.length-appearanceRows(all).length}},'read')
 register('material_samples.add',
-  'Record a user-reviewed selection as a local appearance example. Set confirmed only for material labels a user actually reviewed. Does not edit pixels.',
-  {...refs,material:z.enum(exampleMaterials),confirmed:z.literal(true)},example,({p,store},o)=>{
+  'Record a user-reviewed selection as a local appearance example. Set confirmed only for material labels a user actually reviewed. Opt into appearance-v2 for richer descriptors and strict isolated opaque pixels; legacy remains compatible. Does not edit pixels.',
+  {...refs,material:z.enum(reviewedMaterials),confirmed:z.literal(true),descriptor:descriptorMode},example,({p,store},o)=>{
     const {a,layer}=materialRasterTarget(p,o)
     editable(a)
     check(o.expectedVersion!==undefined,'Review the current selection before saving an example')
+    check(o.descriptor==='appearance-v2'||exampleMaterials.includes(o.material),'This material requires a reviewed appearance-v2 example')
     check(a.selection,'Select the material area on the canvas first')
     const raster=store.pixels(a,layer.pixels),mask=store.pixels(a,a.selection)
     const {w,h,data}=raster,indices=[]
@@ -151,12 +161,14 @@ register('material_samples.add',
     }
     check(indices.length>=8,'Select at least eight visible pixels for a material example')
     const box={x:x0,y:y0,w:x1-x0+1,h:y1-y0+1}
+    const strict=o.descriptor==='appearance-v2'?strictSelection({p,store},o):null
     const signature=createHash('sha256').update(layer.pixels).update(JSON.stringify(indices)).digest('hex')
     const samples=safeSamples(a),existing=samples.find(e=>e.signature===signature)
     check(existing||samples.length<8,'This asset already has eight material examples')
     check(existing||total(p)<128,'This project already has 128 material examples')
     const record={id:existing?.id??uid(),layerId:layer.id,material:o.material,sourcePixels:layer.pixels,
-      signature, pixels:indices.length,bounds:box,feature:materialFeatures(raster,indices,box),context:surroundingColors(raster,indices)}
+      signature, pixels:indices.length,bounds:box,feature:materialFeatures(raster,indices,box),context:surroundingColors(raster,indices),
+      ...(strict?{appearance:materialAppearanceFeatures(strict.raster,strict.indices,strict.box,strict.composite),reviewedSource:'user-confirmed'}:{})}
     a.materialExamples=[...samples.filter(e=>e.id!==record.id),record]
     return {...update(a,[]),example:redact(record)}
   })
@@ -170,3 +182,136 @@ register('material_samples.remove',
     a.materialExamples=rows.filter(e=>e.id!==o.exampleId)
     return update(a,[])
   })
+
+// Versioned local appearance, not a learned material detector. Histogram bins
+// softly interpolate adjacent tones to reduce arbitrary color-bin boundaries.
+// Geometry contributes only two legacy features; no named shape/prop templates.
+export function materialAppearanceFeatures(raster,indices,box,contextRaster=raster){
+ const {w,h,data}=raster
+ check(indices.length>=8&&indices.length<=w*h&&box.w>0&&box.h>0,'Need at least eight pixels for appearance evidence')
+ const membership=new Uint8Array(w*h),normalized=Buffer.alloc(box.w*box.h*4)
+ const hues=new Float64Array(9),tones=new Float64Array(8),values=[],counts=new Map()
+ const addLinear=(bins,pos,weight=1)=>{
+   const left=Math.floor(pos),right=Math.min(bins.length-1,left+1),f=pos-left
+   bins[left]+=weight*(1-f);bins[right]+=weight*f
+ }
+ for(const i of indices){
+   check(Number.isInteger(i)&&i>=0&&i<w*h&&!membership[i]&&data[i*4+3]===255,'Appearance evidence needs unique opaque source pixels')
+   const x=i%w,y=Math.floor(i/w)
+   check(x>=box.x&&x<box.x+box.w&&y>=box.y&&y<box.y+box.h,'Appearance evidence is outside its bounds')
+   membership[i]=1
+   const at=i*4, r=data[at]/255,g=data[at+1]/255,b=data[at+2]/255
+   const key=data.readUInt32BE(at);counts.set(key,(counts.get(key)??0)+1)
+   data.copy(normalized,((y-box.y)*box.w+x-box.x)*4,at,at+4)
+   const high=Math.max(r,g,b),low=Math.min(r,g,b),chroma=high-low,v=luma(r,g,b)
+   values.push(v);addLinear(tones,v*7)
+   // Gradually move low-chroma pixels to a neutral bin. Circular soft
+   // chroma-weighted hue avoids an arbitrary jump across red's wrap point.
+   const chromatic=Math.min(1,chroma/.20)
+   hues[8]+=1-chromatic
+   if(chromatic){
+     const hue=((high===r?(g-b)/chroma:high===g?2+(b-r)/chroma:4+(r-g)/chroma)+6)%6*8/6
+     const a=Math.floor(hue)%8,f=hue-Math.floor(hue)
+     hues[a]+=chromatic*(1-f);hues[(a+1)%8]+=chromatic*f
+   }
+ }
+ const edges=[{sum:0,strong:0,same:0,color:0,n:0},{sum:0,strong:0,same:0,color:0,n:0}]
+ for(const i of indices){
+  const at=i*4
+  for(const [axis,j] of [[0,i+1],[1,i+w]]){
+   if(j>=w*h||(axis===0&&i%w===w-1)||!membership[j])continue
+   const off=j*4,edge=edges[axis],a=luma(data[at]/255,data[at+1]/255,data[at+2]/255),b=luma(data[off]/255,data[off+1]/255,data[off+2]/255)
+   const d=Math.abs(a-b)
+   edge.n++;edge.sum+=d;edge.strong+=d>.12?1:0;edge.same+=data.readUInt32BE(at)===data.readUInt32BE(off)?1:0
+   edge.color+=(Math.abs(data[at]-data[off])+Math.abs(data[at+1]-data[off+1])+Math.abs(data[at+2]-data[off+2]))/(3*255)
+  }
+ }
+ values.sort((a,b)=>a-b)
+ const n=indices.length,quantiles=[.1,.5,.9].map(q=>values[Math.floor((n-1)*q)])
+ const texture=['sum','strong','same','color'].flatMap(key=>edges.map(e=>e[key]/(e.n||1)))
+ const vector=[...materialFeatures(raster,indices,box),...Array.from(hues,v=>v/n),...Array.from(tones,v=>v/n),
+  ...quantiles,...texture,Math.min(counts.size/16,1),Math.max(...counts.values())/n].map(v=>Math.round(v*100000)/100000)
+ const context=surroundingColors(contextRaster,indices)
+ return {version:2,vector,contentHash:createHash('sha256').update(JSON.stringify([box.w,box.h])).update(normalized).digest('hex'),
+  ...(context?{context}:{})}
+}
+function appearanceDistance(a,b){
+ const l1=(start,end)=>a.vector.slice(start,end).reduce((sum,v,i)=>sum+Math.abs(v-b.vector[start+i]),0)
+ // Fixed descriptor weights; separate distribution groups from the scalar
+ // feature groups to avoid overweighting any group simply for having more bins.
+ const d=.16*l1(0,9)/9+.27*l1(9,18)/2+.20*l1(18,26)/2+
+   .12*l1(26,29)/3+.18*l1(29,37)/8+.07*l1(37,39)/2
+ if(!a.context||!b.context)return d
+ const context=a.context.reduce((sum,v,i)=>sum+Math.abs(v-b.context[i]),0)/4
+ return .9*d+.1*context
+}
+function appearanceRows(rows){
+ return rows.filter(row=>row.reviewedSource==='user-confirmed'&&appearanceShape.safeParse(row.appearance).success)
+}
+export function materialAppearanceEvidence(rows){
+ const v2=appearanceRows(rows)
+ return {eligibleAppearanceExamples:v2.length,legacyOnlyExamples:rows.length-v2.length,
+   appearanceOrigins:new Set(v2.map(r=>r.origin)).size}
+}
+export function matchMaterialAppearance(descriptor,rows){
+ const parsed=appearanceShape.safeParse(descriptor)
+ if(!parsed.success)return null
+ const reviewed=appearanceRows(rows),ranked=[]
+ const d=e=>appearanceDistance(descriptor,e.appearance)
+ for(const material of materialAppearanceNames){
+  const chosen=[],origins=new Set(),pixels=new Set(),contents=new Set()
+  const sorted=reviewed.filter(e=>e.material===material&&e.appearance.contentHash!==descriptor.contentHash)
+   .map(e=>({...e,d:d(e)})).sort((a,b)=>a.d-b.d||a.id.localeCompare(b.id))
+  for(const e of sorted){
+   if(origins.has(e.origin)||pixels.has(e.sourcePixels)||contents.has(e.appearance.contentHash))continue
+   chosen.push(e);origins.add(e.origin);pixels.add(e.sourcePixels);contents.add(e.appearance.contentHash)
+   if(chosen.length===2)break
+  }
+  if(chosen.length)ranked.push({material,nearest:chosen,score:chosen.reduce((s,e)=>s+e.d,0)/chosen.length})
+ }
+ ranked.sort((a,b)=>a.score-b.score||a.material.localeCompare(b.material))
+ const best=ranked[0],rivals=ranked.slice(1)
+ // At least two independently originated reviewed examples and a real rival
+ // class are needed. Near rivals (even one example) veto a confident label.
+ if(!best||best.nearest.length<2||!rivals.some(r=>r.nearest.length===2)||
+    best.nearest[1].d>.16||rivals.some(r=>r.nearest[0].d-best.score<.045))return null
+ // Identical or nearby explicit counterexamples never become positive labels.
+ if(reviewed.some(e=>e.material==='other'&&d(e)<=Math.min(.14,best.score+.015)))return null
+ // Any positive class with exactly the same reviewed cropped evidence as the
+ // query makes generalization untestable, including conflicting labels.
+ if(reviewed.some(e=>e.material!=='other'&&e.appearance.contentHash===descriptor.contentHash))return null
+ return {material:best.material,evidence:'confirmed-appearance-examples',
+   samples:best.nearest.map(e=>({assetId:e.assetId,exampleId:e.id}))}
+}
+function strictSelection({p,store},o){
+ const {a,layer}=materialRasterTarget(p,o)
+ check(layer.opacity===1&&layer.blend==='normal','Appearance examples require a normal-blend layer at 100% opacity')
+ check(a.selection,'Select a material area on the canvas first')
+ const raster=store.pixels(a,layer.pixels),mask=store.pixels(a,a.selection),composite=store.render(a)
+ const {w,h,data}=raster,others=store.render(a,0,undefined,new Map([[layer.id,bitmap(w,h)]])),protection=protectedRasterMask(store,a)
+ let x0=w,y0=h,x1=0,y1=0
+ const indices=[]
+ for(let i=0;i<w*h;i++)if(mask.data[i*4+3]>=128){
+  const at=i*4
+  // Only genuinely empty unprotected padding can be omitted.
+  if(!data[at+3]&&!others.data[at+3]&&!composite.data[at+3]&&!protection?.data[at+3])continue
+  check(!protection?.data[at+3],'Appearance evidence intersects saved protection')
+  check(!others.data[at+3]&&data[at+3]===255&&data.readUInt32BE(at)===composite.data.readUInt32BE(at)&&
+    composite.data.readUInt32BE(at)!==others.data.readUInt32BE(at),'Appearance evidence contains overlapping, translucent or obscured pixels')
+  const x=i%w,y=(i-x)/w
+  indices.push(i);x0=Math.min(x,x0);x1=Math.max(x,x1);y0=Math.min(y,y0);y1=Math.max(y,y1)
+ }
+ check(indices.length>=8,'Select at least eight visible opaque pixels for appearance evidence')
+ return {a,layer,raster,composite,indices,box:{x:x0,y:y0,w:x1-x0+1,h:y1-y0+1}}
+}
+register('material_samples.classify',
+ 'Read-only comparison of an explicitly selected visible isolated material area against independent user-reviewed local examples. Opt into appearance-v2 for richer descriptors; legacy records do not provide v2 evidence. Unknown is returned when insufficient, ambiguous, outside known appearance, or counterexamples disagree. No semantic inference or artwork changes.',
+ {...refs,descriptor:descriptorMode},{...example,descriptor:'appearance-v2'},(c,o)=>{
+  const {a,layer,raster,composite,indices,box}=strictSelection(c,o)
+  const rows=sampleCandidates(c.p,a,layer)
+  const appearance=o.descriptor==='appearance-v2'
+  const found=appearance?matchMaterialAppearance(materialAppearanceFeatures(raster,indices,box,composite),rows):
+    matchMaterial(materialFeatures(raster,indices,box),rows,surroundingColors(raster,indices))
+  return {descriptor:o.descriptor,material:found?.material??'unknown',evidence:found?.evidence??'none',samples:found?.samples??[],
+    pixels:indices.length,bounds:box,eligibleExamples:rows.length,...materialAppearanceEvidence(rows)}
+ },'read')
