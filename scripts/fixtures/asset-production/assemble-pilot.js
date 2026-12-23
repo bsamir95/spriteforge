@@ -72,6 +72,17 @@ async function main(){
   await writeFile(join(out,role+'.png'),Buffer.from(rendered.data,'base64'))
   await writeFile(join(out,role+'.sfasset.zip'),b)
  }
+ let kitReview=null
+ if(config?.review){
+  const byRole=Object.fromEntries(records.map(r=>[r.role,r.assetId]))
+  const items=Object.entries(config.review).map(([role,ranges])=>{
+   assert.ok(byRole[role],'Unknown review role: '+role)
+   return {assetId:byRole[role],...ranges}
+  })
+  assert.equal(items.length,records.length,'All imported roles need review ranges')
+  kitReview=await call('quality.review_prop_kit',{items})
+  await writeFile(join(out,'kit-review.json'),JSON.stringify(kitReview,null,2))
+ }
  const grass=await baseTile(call,'Study ground (not a new terrain preset)','#58804D',groundMarks,'#3E6548')
  const path=await baseTile(call,'Study earthy path','#B47B52',soilMarks,'#D9A36A')
  const grid=config?.grid??[
@@ -123,7 +134,7 @@ async function main(){
  const after=await app.call('scene.stage.preview',{projectId:imported,assetId:saved.assetId})
  assert.equal(after.result.data,reopened.data,'Full scene project reopen exact native pixels')
  await writeFile(join(out,config?slug+'.spriteforge':'Willow-Court.spriteforge'),Buffer.from(project.data,'base64'))
- await writeFile(join(out,'manifest.json'),JSON.stringify({purpose:'Native props at real game scale; simple backdrop, not terrain quality benchmark',palette,scene,records},null,2))
+ await writeFile(join(out,'manifest.json'),JSON.stringify({purpose:'Native props at real game scale; simple backdrop, not terrain quality benchmark',palette,scene,records,...(kitReview?{kitReview}: {})},null,2))
  console.log(JSON.stringify({scene:scene.props.length,assets:records,preview:[im.w,im.h]},null,2))
  }finally{app.close()}
 }
