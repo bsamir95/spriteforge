@@ -1,0 +1,66 @@
+{
+  "sourceName": "Weathered Sandstone Shelf",
+  "width": 64,
+  "height": 44,
+  "pivot": [
+    0.484375,
+    0.8636363636363636
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "collision": {
+    "x": 8,
+    "y": 28,
+    "width": 50,
+    "height": 11
+  },
+  "stone": {
+    "342a32": "514e45",
+    "503c42": "625a50",
+    "51505b": "605e55",
+    "6b6870": "77746a",
+    "8a8580": "8d897a",
+    "ada49a": "aaa18c",
+    "d1c5b0": "c2b59d",
+    "e0b969": "bca476",
+    "b18b52": "a38e68",
+    "f1d79a": "d7c49d",
+    "d9a36a": "bc9d75",
+    "eac58a": "d3bb92"
+  },
+  "moss": {
+    "28483d": "355343",
+    "3e6548": "456748",
+    "58804d": "60824f",
+    "79a15a": "7d9b5a",
+    "a9bc72": "a5b56f"
+  },
+  "moves": [
+    {
+      "layer": "Low eroded foundation",
+      "count": 810,
+      "runs": 113
+    },
+    {
+      "layer": "Broad main sandstone outcrop",
+      "count": 1108,
+      "runs": 235
+    },
+    {
+      "layer": "Detached low ledges and fragments",
+      "count": 446,
+      "runs": 125
+    },
+    {
+      "layer": "Restrained moss and grit",
+      "count": 44,
+      "runs": 17
+    }
+  ],
+  "changed": 1444,
+  "alphaExact": true,
+  "sourceExact": true,
+  "archiveExact": true
+}
