@@ -64,6 +64,8 @@ export function openReferenceVision({asset,layer,api,change,sameTarget,manual,t=
   inputLabel.className='control';inputLabel.append(input)
   input.rows=8;input.maxLength=100000;input.spellcheck=false;input.style.cssText='width:100%;min-width:0;box-sizing:border-box;resize:vertical;white-space:pre-wrap'
   input.placeholder='{"packetFingerprint":"…","parts":[…]}'
+  const omitGuarded=el('input'),omitLabel=el('label','Exclude saved protected pixels locally (keep them unchanged).')
+  omitGuarded.type='checkbox';omitLabel.className='toggle';omitLabel.prepend(omitGuarded)
   const approval=el('input'),approvalLabel=el('label','I reviewed the actual layer preview and want to save one editable copy.')
   approval.type='checkbox';approvalLabel.className='toggle';approvalLabel.prepend(approval)
   const details=el('ul'),partWarnings=el('p')
@@ -78,11 +80,12 @@ export function openReferenceVision({asset,layer,api,change,sameTarget,manual,t=
     reviewImage.img.removeAttribute('src');details.replaceChildren();partWarnings.textContent='';status.textContent=''
   }
   function invalidatePacket(){
-    invalidateReview();packet=null;packetBox.hidden=true;packetImage.img.removeAttribute('src');notes.value='';input.value='';preview.disabled=true
+    invalidateReview();packet=null;packetBox.hidden=true;packetImage.img.removeAttribute('src');notes.value='';input.value='';omitGuarded.checked=false;preview.disabled=true
   }
   mode.addEventListener('change',invalidatePacket)
   input.addEventListener('input',()=>{invalidateReview();preview.disabled=!packet||!input.value.trim()})
   approval.addEventListener('change',()=>{apply.disabled=!review||!approval.checked})
+  omitGuarded.addEventListener('change',invalidateReview)
   async function run(fn){
     if(busy||!current())return
     busy=true;work.inert=true;modal.setAttribute('aria-busy','true')
@@ -118,7 +121,7 @@ export function openReferenceVision({asset,layer,api,change,sameTarget,manual,t=
     invalidateReview()
     const token=sequence,parts=parseVisionProposal(input.value,packet.packetFingerprint)
     const args={assetId:asset.id,layerId:layer.id,mode:packet.mode,packetFingerprint:packet.packetFingerprint,
-      expectedVersion:packet.reviewedVersion,parts}
+      expectedVersion:packet.reviewedVersion,parts,...(omitGuarded.checked?{omitProtected:true}:{})}
     const {result,version}=await api('reference_vision.review',args)
     if(!current()||token!==sequence)return
     reviewImage.img.src='data:image/png;base64,'+result.data
@@ -130,10 +133,12 @@ export function openReferenceVision({asset,layer,api,change,sameTarget,manual,t=
       const row=el('li')
       row.textContent=t('{name} · {count} pixels · Model hint: {material}',{name:part.name,count:part.pixels,material:t(part.materialHint??'unknown')})
       if(part.omittedTransparentPixels)row.append(' '+t('Transparent pixels omitted: {count}',{count:part.omittedTransparentPixels}))
+      if(part.omittedProtectedPixels)row.append(' '+t('Protected pixels omitted: {count}',{count:part.omittedProtectedPixels}))
       details.append(row)
     }
     partWarnings.textContent=t('Unassigned pixels: {count}. They stay in the original layer of the copy.',{count:result.residualPixels})
     if(result.omittedTransparentPixels)partWarnings.append(' '+t('Transparent pixels omitted: {count}',{count:result.omittedTransparentPixels}))
+    if(result.omittedProtectedPixels)partWarnings.append(' '+t('Protected pixels omitted: {count}',{count:result.omittedProtectedPixels}))
     review={...args,expectedVersion:result.reviewedVersion??version,fingerprint:result.fingerprint,approved:true}
     reviewBox.hidden=false;approval.checked=false;apply.disabled=true
     status.textContent=t('Validated geometry, not semantic recognition. Compare the original, residual and proposed parts before approving.')
@@ -145,7 +150,7 @@ export function openReferenceVision({asset,layer,api,change,sameTarget,manual,t=
   apply.className='primary';apply.disabled=preview.disabled=true
   const row=(...items)=>{const n=el('div');n.className='row';n.style.cssText='gap:8px;flex-wrap:wrap;margin:8px 0';n.append(...items);return n}
   packetBox.append(el('h3','1. Review or download the packet'),row(packetZoom,downloadPng,downloadJson),packetImage.scroller,notesLabel,
-    el('p','If you choose to use a vision model, share only the downloaded PNG and JSON with that model yourself. Paste its JSON here. No provider is connected by this panel.'),inputLabel,preview)
+    el('p','If you choose to use a vision model, share only the downloaded PNG and JSON with that model yourself. Paste its JSON here. No provider is connected by this panel.'),inputLabel,omitLabel,preview)
   reviewBox.append(el('h3','2. Inspect and approve the separation'),row(reviewZoom),reviewImage.scroller,details,partWarnings,approvalLabel,apply)
   packetBox.hidden=reviewBox.hidden=true
   const fallback=button('Use manual captured selections instead',()=>{if(!busy&&current()){modal.close();manual()}})

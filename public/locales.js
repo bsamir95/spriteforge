@@ -1,5 +1,7 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Exclude saved protected pixels locally (keep them unchanged).": ["Qorunan pikselləri yerli olaraq seçimdən çıxar (dəyişmədən saxla).", "Исключить защищённые пиксели локально (оставить без изменений)."],
+  "Protected pixels omitted: {count}": ["Qorunaraq seçimdən çıxarılan piksel: {count}", "Исключено защищённых пикселей: {count}"],
   "Unmapped: {count}": ["Uyğunlaşdırılmayan: {count}", "Несопоставлено: {count}"],
   "Protected skipped: {count}": ["Qorunaraq buraxılan: {count}", "Защищённых пропущено: {count}"],
   "No valid project ramps for this palette. Open Project material ramps to review them.": ["Bu palitra üçün etibarlı material tonu yoxdur. Layihənin material tonları bölməsini yoxla.", "Нет подходящих материальных тонов для этой палитры. Проверьте палитры материалов проекта."],
