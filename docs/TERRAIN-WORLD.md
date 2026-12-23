@@ -67,3 +67,11 @@ also accept waterfall-only recipes and retain six-frame timing and identical
 routing geometry. A native example recipe is
 `scripts/fixtures/world-waterfall-recipe.json`. Enter it via the editor's
 exact JSON control or API; there is no dedicated waterfall drawing brush yet.
+
+Optional `waterfall.artRevision:2` selects longer gravity-aligned ribbons,
+subtle impact rings, and restrained highlights; omitted/1 retains the
+original exact artwork. It does not change projection, occupancy, collision,
+or the maximum 24px lip. Compare the one-level baseline fixture with
+`scripts/fixtures/world-waterfall-refined.json` (two levels, 48px drop).
+Both remain bounded two-cell grid-waterfall pilots rather than continuous
+elevated river networks.

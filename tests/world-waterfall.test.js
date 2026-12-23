@@ -47,3 +47,24 @@ test('SDK world preview motion/export share static bytes and exact projected mas
  assert.equal(png(region(atlas,f.x,f.y,f.width,f.height)).toString('base64'),frame.data)
  assert.equal((await app.call('workspace.inspect')).version,v)
 })
+test('optional waterfall art revision changes only projected water, retaining exact geometry and motion',()=>{
+ const r=JSON.parse(readFileSync(new URL('../scripts/fixtures/world-waterfall-refined.json',import.meta.url))).recipe
+ const old=renderWorld({...r,waterfall:{...r.waterfall,artRevision:1}}),p=prepareWorldWaterMotion(r),a=p.world
+ assert.equal(a.metadata.waterfall.dropPixels,48)
+ assert.ok(a.waterfall.prepared.connected.length>=20)
+ assert.deepEqual(a.waterfall.prepared.mask.data,old.waterfall.prepared.mask.data)
+ assert.deepEqual(a.routing.data,old.routing.data)
+ assert.deepEqual(a.metadata.links,old.metadata.links)
+ const {frames}=worldWaterMotionAtlas(p)
+ assert.equal(new Set(frames.map(f=>digest(f.data))).size,6)
+ assert.deepEqual(worldWaterMotionFrame(p,6).data,frames[0].data)
+ let n=0
+ for(let i=0;i<a.image.data.length;i+=4){
+  if(a.waterfall.prepared.mask.data[i]===0)assert.equal(a.image.data.readUInt32BE(i),old.image.data.readUInt32BE(i))
+  else if(a.image.data.readUInt32BE(i)!==old.image.data.readUInt32BE(i))n++
+  for(const f of frames)if(!p.mask.data[i])assert.equal(f.data.readUInt32BE(i),a.image.data.readUInt32BE(i))
+ }
+ assert.ok(n>300)
+ const implicit=renderWorld({...r,waterfall:{...r.waterfall,artRevision:undefined}})
+ assert.deepEqual(implicit.image.data,old.image.data)
+})
