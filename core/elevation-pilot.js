@@ -12,6 +12,7 @@ export const elevationSchema = z.strictObject({
   rise: z.union([z.literal(12),z.literal(18),z.literal(24)]),
   seed: int(0,2147483647),
   ramps: z.array(xy).max(64).default([]),
+  lateralRamps: z.array(z.strictObject({x:int(0,31),y:int(0,31),direction:z.enum(['east','west'])})).max(64).optional(),
   rock: z.enum(['granite','sandstone']).default('granite'),
   relief: z.literal('organic').optional(),
   artRevision: z.union([z.literal(1),z.literal(2)]).optional(),
@@ -28,15 +29,36 @@ export function elevationRecipe(input) {
     check(at(r,x,y) !== undefined && at(r,x,y+1) === at(r,x,y)-1, 'Ramp must connect a higher cell to a south neighbor exactly one level lower')
     seen.add(key(x,y))
   }
+  for(const {x,y,direction} of r.lateralRamps??[]){
+    const dx=direction==='east'?1:-1, h=at(r,x,y)
+    check(r.relief==='organic','Lateral ramps require organic relief')
+    check(!seen.has(key(x,y)),'Duplicate ramp')
+    check(h!==undefined&&at(r,x+dx,y)===h-1&&at(r,x-dx,y)===h,'Lateral ramp needs one-level lower landing and level high approach')
+    check((at(r,x,y+1)??0)<=h-1,'Lateral ramp needs an exposed south edge to prevent hidden travel')
+    seen.add(key(x,y))
+  }
+  for(const {x,y,direction} of r.lateralRamps??[]){
+    const dx=direction==='east'?1:-1
+    check(!seen.has(key(x+dx,y))&&!seen.has(key(x-dx,y)),'Lateral ramp approaches must be ordinary flat cells')
+  }
   return r
+}
+export function elevationConnectors(r){
+ return [...r.ramps.map(([x,y])=>({x,y,direction:'south',lowX:x,lowY:y+1})),...(r.lateralRamps??[]).map(({x,y,direction})=>({x,y,direction,lowX:x+(direction==='east'?1:-1),lowY:y}))]
 }
 export function elevationGraph(input) {
   const r = elevationRecipe(input), links = [], ramps = new Set(r.ramps.map(p => key(...p)))
+  const lateral=new Map(elevationConnectors(r).filter(c=>c.direction!=='south').map(c=>[key(c.x,c.y),c]))
   for (let y=0;y<r.heights.length;y++) for (let x=0;x<r.heights[0].length;x++) {
     for (const [dx,dy] of [[1,0],[0,1]]) {
       const h=at(r,x,y), h2=at(r,x+dx,y+dy)
       if (h2 === undefined) continue
-      if (h===h2 || (dy===1 && h===h2+1 && ramps.has(key(x,y)))) links.push([[x,y],[x+dx,y+dy]])
+      const c=lateral.get(key(x,y)), c2=lateral.get(key(x+dx,y+dy))
+      if(c||c2){
+       if(dy)continue
+       const lateralLink=(a,b)=>a&&(a.lowX===b||2*a.x-a.lowX===b)
+       if(lateralLink(c,x+dx)||lateralLink(c2,x))links.push([[x,y],[x+dx,y+dy]])
+      }else if (h===h2 || (dy===1 && h===h2+1 && ramps.has(key(x,y)))) links.push([[x,y],[x+dx,y+dy]])
     }
   }
   return { connectivity:'cardinal', width:r.heights[0].length,height:r.heights.length,links }
@@ -79,7 +101,7 @@ function facetedStone(x,d,total,r) {
 // on its declared level. Protected connectors retain exact cell boundaries.
 export function organicElevationField(input) {
   const r=elevationRecipe(input), w=r.heights[0].length*S,h=r.heights.length*S
-  const protectedCells=new Set(r.ramps.flatMap(([x,y])=>[key(x,y),key(x,y+1)]))
+  const protectedCells=new Set(elevationConnectors(r).flatMap(c=>[key(c.x,c.y),key(c.lowX,c.lowY),...(c.direction==='south'?[]:[key(2*c.x-c.lowX,c.y)])]))
   const levels=new Uint8Array(w*h)
   const sample=(x,y)=>at(r,Math.max(0,Math.min(w/S-1,x)),Math.max(0,Math.min(h/S-1,y)))
   for(let y=0;y<h;y++) for(let x=0;x<w;x++) {
@@ -102,16 +124,27 @@ export function organicElevationField(input) {
   }
   return {width:w,height:h,levels}
 }
+// Canonical projected grade: old south formula remains pixel-identical.
+export function organicGrade(r,field){
+ const {width:w,height:h,levels}=field
+ const connectors=new Map(elevationConnectors(r).map(c=>[key(c.x,c.y),c.direction]))
+ return (x,y)=>{
+  if(y>=h)return 0
+  const level=levels[y*w+x],dir=connectors.get(key(x>>5,y>>5))
+  const progress=dir==='south'?(y%S)/S:dir==='east'?(x%S)/S:dir==='west'?(S-1-x%S)/S:0
+  return dir?Math.round((level-progress)*r.rise):level*r.rise
+ }
+}
 function renderOrganic(r) {
-  const {width:w,height:h,levels}=organicElevationField(r),pad=r.rise*3
+  const field=organicElevationField(r),{width:w,height:h,levels}=field,pad=r.rise*3
   const refined=r.artRevision===2
-  const image=bitmap(w,h+pad), ramps=new Set(r.ramps.map(p=>key(...p)))
+  const image=bitmap(w,h+pad), ramps=new Map(elevationConnectors(r).map(c=>[key(c.x,c.y),c.direction]))
   const grass=Array.from({length:8},(_,v)=>naturalMaterialTile('grass',S,r.seed,v))
   const lvl=(x,y)=>x<0||y<0||x>=w||y>=h?undefined:levels[y*w+x]
-  const grade=(x,y)=>y>=h?0:ramps.has(key(x>>5,y>>5))?Math.round((lvl(x,y)-(y%S)/S)*r.rise):lvl(x,y)*r.rise
+  const grade=organicGrade(r,field)
   const anchors=[]
   for(let y=0;y<h;y++) for(let x=0;x<w;x++) {
-    const level=lvl(x,y), cx=x>>5,cy=y>>5,px=x%S,py=y%S, slope=ramps.has(key(cx,cy))
+    const level=lvl(x,y), cx=x>>5,cy=y>>5,px=x%S,py=y%S, slope=ramps.get(key(cx,cy))
     const sy=pad+y-grade(x,y), nextGrade=grade(x,y+1)
     const g=grass[hash(cx*17+cy*791+r.seed)%grass.length]
     let c=tint(refined?naturalGrass(x,y,r.seed):get(g,px,py),level*(refined?8:13))
@@ -122,8 +155,9 @@ function renderOrganic(r) {
     if(refined&&(lvl(x,y-5)??level)>level&&!slope)c=tint(c,-8)
     if(!slope && (lvl(x,y-3)??level)>level) c=tint(c,-18)
     if(slope) {
-      const mid=16+Math.round(2*Math.sin(py/10)), half=10+Math.floor(py/18),d=Math.abs(px-mid)
-      if(d<half)c=soil[1+(py<21?1:0)+(hash(Math.floor(x/7)+Math.floor(y/6)*179+r.seed)%9===0?1:0)]
+      const along=slope==='south'?py:slope==='east'?px:S-1-px,across=slope==='south'?px:py
+      const mid=16+Math.round(2*Math.sin(along/10)), half=10+Math.floor(along/18),d=Math.abs(across-mid)
+      if(d<half)c=soil[1+(along<21?1:0)+(hash(Math.floor(x/7)+Math.floor(y/6)*179+r.seed)%9===0?1:0)]
       if(refined&&d<half&&hash(Math.floor(x/3)+Math.floor(y/2)*571+r.seed)%23===0)c=soil[0]
       else if(d===half)c=tint(c,-19)
       else if(d===half+1)c=tint(c,9)
@@ -131,8 +165,8 @@ function renderOrganic(r) {
     set(image,x,sy,c)
     const drop=Math.max(0,grade(x,y)-nextGrade)
     for(let d=0;d<drop;d++) {
-      let face=slope?c:refined?facetedStone(x,d,drop,r):stonePixel(x,d,drop,r)
-      if(!slope&&d===0&&hash(Math.floor(x/4)+r.seed+y*113)%3===0) face=tint(get(g,px,py),-26)
+      let face=slope==='south'?c:refined?facetedStone(x,d,drop,r):stonePixel(x,d,drop,r)
+      if(slope!=='south'&&d===0&&hash(Math.floor(x/4)+r.seed+y*113)%3===0) face=tint(get(g,px,py),-26)
       set(image,x,sy+1+d,face)
     }
   }
@@ -140,7 +174,7 @@ function renderOrganic(r) {
     const px=x*S+16,py=y*S+16
     anchors.push({x,y,level:at(r,x,y),pixel:[px,pad+py-grade(px,py)]})
   }
-  return {recipe:r,image,metadata:{tileSize:S,originY:pad,...elevationGraph(r),anchors,rendering:'organic-south-face-projected-raster'}}
+  return {recipe:r,image,metadata:{tileSize:S,originY:pad,...elevationGraph(r),anchors,rendering:r.lateralRamps?.length?'organic-cardinal-east-west-south-projected-raster':'organic-south-face-projected-raster'}}
 }
 export function renderElevation(input) {
   const r=elevationRecipe(input)
@@ -204,6 +238,7 @@ export const elevationStrokeSchema = z.strictObject({
   radius:int(0,2).default(0),
   selection:z.enum(['stroke','fill']).default('stroke'),
   height:int(0,3).optional(),
+  direction:z.enum(['south','east','west']).optional(),
 })
 // One stroke is an in-memory recipe transaction, with validation only after
 // every selected cell has been changed. No project write and no partial result.
@@ -214,6 +249,7 @@ export function editElevationStroke(input,strokeInput) {
   check(s.points.every(p=>inside(...p)),'Stroke point outside elevation map')
   check(s.kind==='height' ? s.height!==undefined : s.height===undefined,'Only the height brush accepts a height')
   const rampEdit=s.kind==='ramp'||s.kind==='remove-ramp'
+  check(!s.direction||s.kind==='ramp','Only ramp brush accepts direction')
   check(!rampEdit||(s.radius===0&&s.selection==='stroke'),'Ramp editing needs stroke selection and radius zero')
   check(s.selection!=='fill'||(s.points.length===1&&s.radius===0),'Fill needs one point and radius zero')
   const selected=new Set()
@@ -235,18 +271,18 @@ export function editElevationStroke(input,strokeInput) {
     stamp(...s.points[0])
     for(let i=1;i<s.points.length;i++) line(...s.points[i-1],...s.points[i],stamp)
   }
-  const rows=r.heights.map(row=>[...row]),ramps=new Map(r.ramps.map(p=>[key(...p),p]))
+  const rows=r.heights.map(row=>[...row]),ramps=new Map(r.ramps.map(p=>[key(...p),p])),lateral=new Map((r.lateralRamps??[]).map(p=>[key(p.x,p.y),p]))
   let changed=0
   for(const n of [...selected].sort((a,b)=>a-b)){
     const x=n%w,y=Math.floor(n/w),k=key(x,y)
-    if(s.kind==='ramp'){if(!ramps.has(k)){ramps.set(k,[x,y]);changed++}}
-    else if(s.kind==='remove-ramp'){if(ramps.delete(k))changed++}
+    if(s.kind==='ramp'){if(!ramps.has(k)&&!lateral.has(k)){if(s.direction&&s.direction!=='south')lateral.set(k,{x,y,direction:s.direction});else ramps.set(k,[x,y]);changed++}}
+    else if(s.kind==='remove-ramp'){if(ramps.delete(k)||lateral.delete(k))changed++}
     else {
       const level=String(s.kind==='erase'?0:s.height)
       if(rows[y][x]!==level){rows[y][x]=level;changed++}
     }
   }
-  const recipe=elevationRecipe({...r,heights:rows.map(row=>row.join('')),ramps:[...ramps.values()]})
+  const recipe=elevationRecipe({...r,heights:rows.map(row=>row.join('')),ramps:[...ramps.values()],...(r.lateralRamps||lateral.size?{lateralRamps:[...lateral.values()]}:{})})
   return {recipe,selectedCells:selected.size,changedCells:changed}
 }
 function previewElevation(recipe) {

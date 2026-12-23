@@ -1,6 +1,6 @@
 import { z, int, label, id, register, result } from './registry.js'
 import { bitmap, check, get, set, png } from './raster.js'
-import { elevationSchema, elevationRecipe, elevationStrokeSchema, editElevationStroke, renderElevation, organicElevationField } from './elevation-pilot.js'
+import { elevationSchema, elevationRecipe, elevationStrokeSchema, editElevationStroke, renderElevation, organicElevationField, organicGrade } from './elevation-pilot.js'
 import { waterway } from './waterway-art.js'
 import { renderCurvedTrail } from './curved-trail.js'
 import { digest, findAsset } from './store.js'
@@ -30,7 +30,7 @@ export function renderWorld(input){
  const r=worldSchema.parse(input), elevation=elevationRecipe(r.elevation), w=elevation.heights[0].length*32,h=elevation.heights.length*32
  check(w>=128&&w<=768&&h>=128&&h<=768,'World requires 4–24 cells per axis')
  const base=renderElevation(elevation), pad=base.metadata.originY
- const flat=renderElevation({...elevation,heights:elevation.heights.map(row=>'0'.repeat(row.length)),ramps:[]})
+ const flat=renderElevation({...elevation,heights:elevation.heights.map(row=>'0'.repeat(row.length)),ramps:[],...(elevation.lateralRamps?{lateralRamps:[]}:{})})
  const water=r.water?waterway({...r.water,width:w,height:h,seed:elevation.seed}):null
  const trail=r.paths.length?renderCurvedTrail({width:w,height:h,seed:elevation.seed,paths:r.paths,rendererRevision:2}):null
  const levels=elevation.relief==='organic'?organicElevationField(elevation).levels:Uint8Array.from({length:w*h},(_,i)=>+elevation.heights[Math.floor(i/w/32)][Math.floor(i%w/32)])
@@ -40,9 +40,8 @@ export function renderWorld(input){
  // accept a trail over altered *shaded grass*, never a projected cliff face.
  const dryApron=new Uint8Array(w*h)
  if(elevation.relief==='organic'&&elevation.ramps.length){
-  const rampKeys=new Set(elevation.ramps.map(([x,y])=>x+','+y))
-  const owners=new Uint8Array(w*(h+pad))
-  const grade=(x,y)=>y>=h?0:rampKeys.has((x>>5)+','+(y>>5))?Math.round((levels[y*w+x]-(y%32)/32)*elevation.rise):levels[y*w+x]*elevation.rise
+   const owners=new Uint8Array(w*(h+pad))
+  const grade=organicGrade(elevation,{width:w,height:h,levels})
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
    const g=grade(x,y),sy=pad+y-g,drop=Math.max(0,g-grade(x,y+1))
    owners[sy*w+x]=levels[y*w+x]===0&&g===0?1:0
