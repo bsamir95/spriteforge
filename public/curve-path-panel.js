@@ -22,6 +22,7 @@ export function openCurvePath({ dialog, esc, api, change, download, s, selectedA
     '<p id="path-source-note" class="muted"></p>'+
     '<div class="split">'+numeric('pathWidth','Width · px',recipe.width,32,1024)+numeric('pathHeight','Height · px',recipe.height,32,1024)+numeric('pathSeed','Seed',recipe.seed??97,0,2147483647)+
     '<label class="control">'+q('Terrain edges')+'<select name="pathEdge"><option value="0">'+q('Classic')+'</option><option value="1">'+q('Natural')+'</option><option value="2">'+q('Strong')+'</option></select></label></div>'+
+    '<label class="control">'+q('Existing path accent color (optional)')+'<input name="pathContact" maxlength="7" pattern="#[0-9A-Fa-f]{6}" placeholder="#94775c"></label>'+
     '<div class="split"><label class="control">'+q('Path branch')+'<select name="pathBranch"></select></label>'+numeric('pathPointWidth','New point width · px',24,6,64)+'</div>'+
     '<div class="row path-actions">'+btn('branch','Add path branch')+btn('removeBranch','Remove path branch')+btn('addPoint','Add control point')+btn('undo','Undo path edit')+'</div>'+
     '<p class="muted">'+q('Click or tap the image to append a point to the selected branch. Drag its handles or edit coordinates and width below. The line shows controls, not the rendered path.')+'</p>'+
@@ -66,7 +67,7 @@ export function openCurvePath({ dialog, esc, api, change, download, s, selectedA
   }
   const nodeCount=()=>recipe.paths.reduce((n,path)=>n+path.length,0)
   function settings(){
-    e.pathWidth.value=recipe.width;e.pathHeight.value=recipe.height;e.pathSeed.value=recipe.seed??97;e.pathEdge.value=String(recipe.edgeStrength??1)
+    e.pathWidth.value=recipe.width;e.pathHeight.value=recipe.height;e.pathSeed.value=recipe.seed??97;e.pathEdge.value=String(recipe.edgeStrength??1);e.pathContact.value=recipe.contact?.color??''
   }
   function svg(tag,attrs){
     const node=document.createElementNS('http://www.w3.org/2000/svg',tag)
@@ -154,7 +155,7 @@ export function openCurvePath({ dialog, esc, api, change, download, s, selectedA
         settings();showPoints()
         render.src='data:image/png;base64,'+result.data;render.hidden=false
         accepted={args:requestArgs,version}
-        $('#path-qa').textContent=recipe.width+' × '+recipe.height+' px · '+nodeCount()+' '+t('Path control points')
+        $('#path-qa').textContent=recipe.width+' × '+recipe.height+' px · '+nodeCount()+' '+t('Path control points')+' · '+t('Painted pixels: {count} · Connected regions: {regions}',{count:result.validation.paintedPixels,regions:result.validation.components})
         status(t('Path preview ready.'))
       }else if(key==='save'){
         const result=await change('terrain.path.save',{...requestArgs,name:e.pathName.value.trim(),expectedVersion:version},true)
@@ -179,6 +180,13 @@ export function openCurvePath({ dialog, esc, api, change, download, s, selectedA
       if(!el.reportValidity())return
       const old=snapshot();recipe.paths[index][Number(el.dataset.point)][el.dataset.coordinate]=Number(el.value)
       changed(old);drawHandles();return
+    }
+    if(el===e.pathContact){
+      if(!el.reportValidity())return
+      const old=snapshot()
+      if(el.value.trim())recipe.contact={color:el.value.toLowerCase()}
+      else delete recipe.contact
+      changed(old);return
     }
     const key={pathWidth:'width',pathHeight:'height',pathSeed:'seed',pathEdge:'edgeStrength'}[el.name]
     if(!key||!el.reportValidity())return

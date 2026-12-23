@@ -1312,6 +1312,8 @@ export const translations = {
   "Choose up to three seam-compatible alternate textures for each material.": ["Hər material üçün kənarları uyğun olan üçədək alternativ tekstura seç.", "Выберите до трёх бесшовно совместимых вариантов каждой текстуры."],
   "Path alternate textures": ["Cığırın alternativ teksturaları", "Альтернативные текстуры тропы"],
   "Ground alternate textures": ["Zəminin alternativ teksturaları", "Альтернативные текстуры земли"],
+  "Existing path accent color (optional)": ["Cığır palitrasında mövcud vurğu rəngi (istəyə bağlı)", "Существующий акцентный цвет тропы (необязательно)"],
+  "Painted pixels: {count} · Connected regions: {regions}": ["Çəkilmiş piksellər: {count} · Bitişik sahələr: {regions}", "Окрашенные пиксели: {count} · Связные области: {regions}"],
   "Path branch": ["Cığır qolu", "Ветвь тропы"],
   "New point width · px": ["Yeni nöqtənin eni · px", "Ширина новой точки · px"],
   "Add path branch": ["Cığır qolu əlavə et", "Добавить ветвь тропы"],
