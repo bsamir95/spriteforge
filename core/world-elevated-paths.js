@@ -57,10 +57,14 @@ export function drawElevatedPaths(output,{recipe,elevation,levels,w,h,pad,grade,
  for(const r of elevation.lateralRamps??[])ramps.add(r.x+','+r.y)
  const owners=organicSurfaceOwners(w,h,pad,grade), mask=bitmap(w,h+pad)
  let paintedPixels=0
- for(const path of paths){
-  const {level,points}=path
-  const trail=renderCurvedTrail({width:w,height:h,seed:elevation.seed,paths:[points],rendererRevision:2}).trail
-  for(const [index,p] of points.entries()){
+ // Natural art shades the same-level union once at junctions, preventing
+ // an internal edge from one branch crossing another branch's center.
+ const natural=recipe.pathArt==='natural'
+ const groups=natural?[...new Set(paths.map(p=>p.level))].map(level=>paths.filter(p=>p.level===level)):paths.map(p=>[p])
+ for(const group of groups){
+  const {level}=group[0]
+  const trail=renderCurvedTrail({width:w,height:h,seed:elevation.seed,paths:group.map(p=>p.points),rendererRevision:natural?3:2}).trail
+  for(const {points} of group)for(const [index,p] of points.entries()){
    if(!p.rampTop)continue
    check(index===0||index===points.length-1,'Ramp top approach is allowed only at a path endpoint')
    const [rx,ry]=p.rampTop

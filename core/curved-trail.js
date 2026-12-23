@@ -29,7 +29,7 @@ export function smoothTrail(nodes) {
 }
 export function renderCurvedTrail(recipe, style={}) {
   const {width,height,seed=37,paths,rendererRevision=1}=recipe
-  check(rendererRevision===1||rendererRevision===2,'Unsupported curved trail renderer revision')
+  check(rendererRevision===1||rendererRevision===2||rendererRevision===3,'Unsupported curved trail renderer revision')
   check(Number.isInteger(width)&&Number.isInteger(height)&&width>=32&&height>=32&&width<=1024&&height<=1024,'Trail canvas must be 32–1024 pixels on each side')
   check(Number.isInteger(seed)&&seed>=0&&seed<=2147483647,'Invalid trail seed')
   check(Array.isArray(paths)&&paths.length>=1&&paths.length<=16,'Use 1–16 paths')
@@ -68,7 +68,8 @@ export function renderCurvedTrail(recipe, style={}) {
       }
     }
   }
-  const refined=rendererRevision===2
+  const natural=rendererRevision===3
+  const refined=rendererRevision>=2
   const mix=(a,b,t)=>snap(blend(a,b,t).map(Math.round))
   const turf=[mix(grass[1],grass[0],.24),grass[1],mix(grass[1],grass[2],.28)]
   const dirt=[mix(soil[1],soil[0],.25),soil[1],mix(soil[1],soil[2],.38),mix(soil[1],soil[2],.72)]
@@ -96,6 +97,12 @@ export function renderCurvedTrail(recipe, style={}) {
       }
     }
   }
+  // Natural dry earth is a compacted material, not an outlined tube. The
+  // same signed-distance coverage remains unchanged; internal color clusters
+  // break the visual edge and avoid visibly repeated round end caps.
+  const dry=[mix(soil[1],soil[2],.22),mix(soil[1],soil[2],.81),mix(soil[2],soil[3],.08),mix(soil[2],soil[3],.40)]
+  const worn=mix(soil[3],dry[2],.46), loam=mix(dry[0],grass[2],.44)
+  const verge=mix(grass[2],dry[0],.19),green=mix(grass[1],grass[2],.72)
   let painted=0
   for(let y=0;y<height;y++) for(let x=0;x<width;x++) {
     let d=distance[y*width+x]
@@ -104,7 +111,22 @@ export function renderCurvedTrail(recipe, style={}) {
     d+=(field(x,y,12,seed+13)-.5)*4+(field(x,y,4,seed+29)-.5)*1.3
     if(d<0) continue
     let pixel
-    if(refined) {
+    if(natural) {
+      const wear=field(x,y,22,seed+107)*.58+field(x,y,6,seed+131)*.42
+      pixel=dry[wear>.69?3:wear>.43?2:1]
+      const border=field(x,y,7,seed+103)*.7+field(x,y,3,seed+117)*.3
+      // Short grass incursions hug only the edge. No continuous dark rim.
+      if(d<.85&&border>.48) pixel=border>.61?green:verge
+      else if(d<1.7&&border>.60)pixel=loam
+      else if(d<1.1&&border<.38)pixel=dry[0]
+      // Rare 2–4px chips in loose groups; the compact central tread stays quiet.
+      const cx=Math.floor(x/7),cy=Math.floor(y/6)
+      const px=cx*7+1+Math.floor(hash(cx,cy,seed+118)*5)
+      const py=cy*6+1+Math.floor(hash(cx,cy,seed+121)*4)
+      const chip=hash(cx,cy,seed+117)
+      if(d>1.5&&chip>.42&&y===py&&x>=px&&x<=px+(chip>.86?2:1))pixel=worn
+      else if(d>1.5&&chip>.57&&y===py+1&&x===px)pixel=dry[0]
+    } else if(refined) {
       if(d<1.25) pixel=field(x,y,5,seed+3)>.52?grassShadow:dirtEdge
       else if(d<3.2) pixel=field(x,y,8,seed+19)>.61?dirt[1]:dirt[0]
       else {

@@ -88,3 +88,9 @@ remain selectable. Existing recipes keep revisions 1 and 2 unchanged;
 the new art does not change elevation geometry, route links or collision.
 The village proof uses revision 3. This is a new reconstruction inspired
 by the saved December 22 output, not a pixel-exact recovery of lost source.
+
+### Opt-in natural dry trail art
+
+Set `pathArt:"natural"` on a Terrain World recipe to select curved-trail renderer revision 3 for both ground and elevated cığırlar. This mode uses the existing variable-width curve raster and preserves its exact alpha coverage, bridge and ramp validation, and projected ownership. Warm earth, short discontinuous edge incursions, quiet compact soil tones and small seed-based clusters replace the continuous darker rim. Same-level elevated trail branches share a union render, so one branch cannot impose an artificial interior outline on another. Existing recipes without `pathArt` still replay revision 2. The standalone `terrain.trail.preview/save` also accepts `rendererRevision:3`.
+
+Reference principles: [SLYNYRD top-down tiles](https://www.slynyrd.com/blog/2019/8/27/pixelblog-20-top-down-tiles), [part 2](https://www.slynyrd.com/blog/2023/3/26/pixelblog-43-top-down-tiles-part-2) (restrained contrast, balanced reusable clusters). No third-party artwork was copied. This is an art-only revision; paved-junction geometry and round end caps are unchanged and remain a separate authoring concern.

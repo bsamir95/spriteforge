@@ -16,7 +16,7 @@ const pathNode=z.strictObject({x:int(0,767),y:int(0,767),width:int(6,64),rampApp
 export const worldSchema=z.strictObject({version:z.literal(1),elevation:elevationSchema,decoration:z.literal('meadow').optional(),
   water:z.strictObject({artRevision:z.union([z.literal(1),z.literal(2)]).optional(),rivers:z.array(z.array(riverPoint).min(2).max(16)).max(4),lakes:z.array(z.array(point).min(3).max(16)).max(3),bridges:z.array(z.strictObject({from:point,to:point,width:int(12,32)})).max(4).optional()}).optional(),
   waterfall:z.strictObject({artRevision:z.union([z.literal(1),z.literal(2)]).optional(),upperCell:z.tuple([int(0,23),int(0,23)]),rivers:z.array(z.array(riverPoint).min(2).max(16)).max(4),lakes:z.array(z.array(point).min(3).max(16)).max(3)}).optional(),
-  paths:z.array(z.array(pathNode).min(2).max(32)).max(16).default([]),elevatedPaths:elevatedPathsSchema.optional(),materials:materialMapSchema.optional(),materialArt:z.enum(['classic','organic','landscape']).optional()})
+  pathArt:z.literal('natural').optional(),paths:z.array(z.array(pathNode).min(2).max(32)).max(16).default([]),elevatedPaths:elevatedPathsSchema.optional(),materials:materialMapSchema.optional(),materialArt:z.enum(['classic','organic','landscape']).optional()})
 export const worldExample={version:1,elevation:{version:1,heights:[
   '00000000000000000000','00111111000000000000','00111111000000000000',
   '00111111000000000000','00111111000000000000','00000000000000000000',
@@ -36,7 +36,7 @@ export function renderWorld(input){
  const waterfall=prepareWorldWaterfall(r,elevation,w,h)
  const flat=renderElevation({...elevation,heights:elevation.heights.map(row=>'0'.repeat(row.length)),ramps:[],...(elevation.lateralRamps?{lateralRamps:[]}:{})})
  const water=r.water?waterway({...r.water,width:w,height:h,seed:elevation.seed}):null
- const trail=r.paths.length?renderCurvedTrail({width:w,height:h,seed:elevation.seed,paths:r.paths,rendererRevision:2}):null
+ const trail=r.paths.length?renderCurvedTrail({width:w,height:h,seed:elevation.seed,paths:r.paths,rendererRevision:r.pathArt==='natural'?3:2}):null
  const levels=elevation.relief==='organic'?organicElevationField(elevation).levels:Uint8Array.from({length:w*h},(_,i)=>+elevation.heights[Math.floor(i/w/32)][Math.floor(i%w/32)])
  // Explicitly track the final projected source of each pixel for organic ramps.
  // Match organic renderer's grade, row order and face writes exactly. Only
