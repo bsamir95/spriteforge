@@ -6,7 +6,7 @@ import {spawnSync} from 'node:child_process'
 import {resolve} from 'node:path'
 import assert from 'node:assert/strict'
 const dir=resolve(process.argv[2]??'output/lateral-ramps')
-const elevation={version:1,heights:['0000000000','0011111100','0011111100','0000000000','0000000000','0000000000'],seed:81,rise:24,relief:'organic',artRevision:2,ramps:[],lateralRamps:[{x:2,y:2,direction:'west'},{x:7,y:2,direction:'east'}]}
+const elevation={version:1,heights:['0000000000','0001111000','0011111100','0000000000','0000000000','0000000000'],seed:81,rise:24,relief:'organic',artRevision:2,ramps:[],lateralRamps:[{x:2,y:2,direction:'west'},{x:7,y:2,direction:'east'}]}
 const world=renderWorld({version:1,elevation})
 mkdirSync(dir,{recursive:true})
 for(const [name,bytes] of Object.entries(worldEngineFiles(world,'godot')))writeFileSync(dir+'/'+name,bytes)

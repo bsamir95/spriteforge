@@ -1,6 +1,8 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
   "Engine target": ["Mühərrik hədəfi", "Целевая среда"],
+  "Ramp direction": ["Rampa istiqaməti", "Направление пандуса"],
+  "South": ["Cənub", "Юг"], "East": ["Şərq", "Восток"], "West": ["Qərb", "Запад"],
   "Export animated Godot ZIP": ["Animasiyalı Godot ZIP ixracı", "Экспорт анимированного Godot ZIP"],
   "Landscape": ["Təbii landşaft", "Ландшафт"],
   "Export engine ZIP": ["Mühərrik ZIP ixracı", "Экспорт ZIP движка"],

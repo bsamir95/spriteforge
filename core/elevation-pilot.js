@@ -143,6 +143,17 @@ function renderOrganic(r) {
   const lvl=(x,y)=>x<0||y<0||x>=w||y>=h?undefined:levels[y*w+x]
   const grade=organicGrade(r,field)
   const anchors=[]
+  // Extend the grade's visible tread onto a short portion of both landings.
+  // The apron is purely surface art; height and graph remain unchanged.
+  const aprons=new Map()
+  for(const c of elevationConnectors(r).filter(c=>c.direction!=='south')){
+    const dx=c.direction==='east'?1:-1
+    for(const [ax,high] of [[c.x-dx,true],[c.lowX,false]]){
+      const k=key(ax,c.y)
+      if(!aprons.has(k))aprons.set(k,[])
+      aprons.get(k).push({dx,high})
+    }
+  }
   for(let y=0;y<h;y++) for(let x=0;x<w;x++) {
     const level=lvl(x,y), cx=x>>5,cy=y>>5,px=x%S,py=y%S, slope=ramps.get(key(cx,cy))
     const sy=pad+y-grade(x,y), nextGrade=grade(x,y+1)
@@ -156,11 +167,28 @@ function renderOrganic(r) {
     if(!slope && (lvl(x,y-3)??level)>level) c=tint(c,-18)
     if(slope) {
       const along=slope==='south'?py:slope==='east'?px:S-1-px,across=slope==='south'?px:py
-      const mid=16+Math.round(2*Math.sin(along/10)), half=10+Math.floor(along/18),d=Math.abs(across-mid)
+      const mid=16+Math.round((slope==='south'?2:1)*Math.sin(along/10)), half=slope==='south'?10+Math.floor(along/18):12+Math.floor(along/22),d=Math.abs(across-mid)
       if(d<half)c=soil[1+(along<21?1:0)+(hash(Math.floor(x/7)+Math.floor(y/6)*179+r.seed)%9===0?1:0)]
+      if(slope!=='south'&&d<half){
+        // Gentle stepped earth tones across the grade, darker shoulder and
+        // occasional little embedded stones without a repeating ladder.
+        const patch=hash(Math.floor(along/5)*119+Math.floor(across/5)*571+r.seed)
+        c=soil[along<10?2:along<23?1:0]
+        if(d>=half-2)c=soil[0]
+        else if(patch%11===0)c=soil[3]
+      }
       if(refined&&d<half&&hash(Math.floor(x/3)+Math.floor(y/2)*571+r.seed)%23===0)c=soil[0]
       else if(d===half)c=tint(c,-19)
       else if(d===half+1)c=tint(c,9)
+    }
+    if(!slope)for(const apron of aprons.get(key(cx,cy))??[]){
+      const near=apron.dx===1?(apron.high?S-1-px:px):(apron.high?px:S-1-px)
+      const d=Math.abs(py-16), half=Math.max(0,12-Math.floor(near*0.55))
+      const rim=12+hash(Math.floor(y/4)*177+r.seed)%3
+      if(near<rim&&d<half){
+        const colorIndex=apron.high?2:0
+        c=soil[d>=half-2?0:hash(Math.floor(x/3)+Math.floor(y/3)*917+r.seed)%11===0?3:colorIndex]
+      }else if(near<rim&&d===half)c=tint(c,-16)
     }
     set(image,x,sy,c)
     const drop=Math.max(0,grade(x,y)-nextGrade)

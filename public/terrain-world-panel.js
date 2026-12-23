@@ -16,6 +16,7 @@ export function openTerrainWorld({dialog,esc,api,change,download,s,selectedAsset
     '<div class="world-layout"><section><h3>'+q('Logical map')+'</h3>'+
     '<div class="world-brushes"><label class="control">'+q('Tool')+'<select name="worldTool">'+
     [['height','Height'],['erase','Erase height'],['ramp','Ramp'],['remove-ramp','Remove ramp'],['soil','Soil brush'],['gravel','Gravel brush'],['flagstone','Flagstone brush'],['grass','Grass erase'],['path','Trail points'],['river','River points'],['lake','Lake outline'],['bridge','Bridge endpoints']].map(([v,l])=>'<option value="'+v+'">'+q(l)+'</option>').join('')+'</select></label>'+
+    '<label class="control">'+q('Ramp direction')+'<select name="worldRampDirection"><option value="south">'+q('South')+'</option><option value="east">'+q('East')+'</option><option value="west">'+q('West')+'</option></select></label>'+
     '<label class="control">'+q('Height')+'<input name="worldHeight" type="number" value="1" min="0" max="3"></label>'+
     '<label class="control">'+q('Radius')+'<input name="worldRadius" type="number" value="0" min="0" max="2"></label>'+
     '<label class="toggle"><input type="checkbox" name="worldFill">'+q('Connected fill')+'</label>'+
@@ -52,6 +53,7 @@ export function openTerrainWorld({dialog,esc,api,change,download,s,selectedAsset
     e.worldMeadow.disabled=working||!accepted
     e.worldEngine.disabled=working||!accepted
     e.worldHeight.disabled=working||tool()!=='height'
+    e.worldRampDirection.disabled=working||tool()!=='ramp'
     e.worldRadius.disabled=working||!['height','erase'].includes(tool())&&!materialTool()||e.worldFill.checked
     e.worldFill.disabled=working||!['height','erase'].includes(tool())&&!materialTool()
     e.worldWidth.disabled=working||!['path','river','bridge'].includes(tool())
@@ -70,14 +72,15 @@ export function openTerrainWorld({dialog,esc,api,change,download,s,selectedAsset
     e.worldRock.value=result.recipe.elevation.rock
     e.worldMaterialArt.value=result.recipe.materialArt??'classic'
     e.worldMeadow.checked=result.recipe.decoration==='meadow'
-    const heights=result.recipe.elevation.heights,ramps=result.recipe.elevation.ramps||[]
+    const heights=result.recipe.elevation.heights,ramps=result.recipe.elevation.ramps||[],lateral=result.recipe.elevation.lateralRamps||[]
     grid.style.gridTemplateColumns='repeat('+heights[0].length+',minmax(20px,1fr))'
     grid.replaceChildren()
     const blocked=new Set((result.metadata.blockedCells||[]).map(p=>p.join(',')))
     heights.forEach((row,y)=>[...row].forEach((h,x)=>{
       const cell=document.createElement('button');cell.type='button';cell.dataset.x=x;cell.dataset.y=y;cell.dataset.height=h;cell.classList.toggle('blocked',blocked.has([x,y].join(',')))
       const material=result.recipe.materials?.[y]?.[x]??'g';cell.dataset.material=material
-      cell.textContent=ramps.some(p=>p[0]===x&&p[1]===y)?'↘':material==='g'?h:material.toUpperCase()
+      const side=lateral.find(p=>p.x===x&&p.y===y)
+      cell.textContent=side?(side.direction==='east'?'↘':'↙'):ramps.some(p=>p[0]===x&&p[1]===y)?'↘':material==='g'?h:material.toUpperCase()
       cell.setAttribute('aria-label',q('Cell')+' '+x+','+y+' '+q('Height')+' '+h+' '+q(({g:'Grass',s:'Soil',v:'Gravel',f:'Flagstone'})[material]));grid.append(cell)
     }))
     img.src='data:image/png;base64,'+result.data
@@ -155,6 +158,7 @@ export function openTerrainWorld({dialog,esc,api,change,download,s,selectedAsset
     const kind=tool(),isRamp=kind==='ramp'||kind==='remove-ramp',fill=!isRamp&&e.worldFill.checked
     const st={kind,points:fill?[cells[0]]:cells,radius:isRamp||fill?0:Number(e.worldRadius.value),selection:fill?'fill':'stroke'}
     if(kind==='height')st.height=Number(e.worldHeight.value)
+    if(kind==='ramp'&&e.worldRampDirection.value!=='south')st.direction=e.worldRampDirection.value
     await request(materialTool()?'terrain.world.material_stroke':'terrain.world.stroke',{recipe:accepted.recipe,stroke:st})
   }
   grid.addEventListener('pointerdown',ev=>{
