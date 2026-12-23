@@ -1,0 +1,379 @@
+{
+  "sourceFileUnchanged": true,
+  "priorSceneSha": "6157ac938ce623f302a29af215a402d8a0f8b6d5011040a852f4f91aa89277a6",
+  "nativeSha": "abc51c7c4dcaca635f1c66fe020170a72394ea352dcb9d14ad02beac16d0bf4e",
+  "buildings": [
+    {
+      "name": "Hawthorn farmstead · warm",
+      "role": "farmhouse",
+      "assetId": "4c116ef7-a80",
+      "door": [
+        41,
+        94
+      ],
+      "world": [
+        102,
+        176
+      ],
+      "pivot": [
+        71,
+        106
+      ],
+      "native": [
+        143,
+        112
+      ],
+      "roofGroups": [
+        "gable-y",
+        "gable-x",
+        "shed"
+      ],
+      "collisionRects": [
+        {
+          "x": 20,
+          "y": 58,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 84,
+          "y": 58,
+          "width": 8,
+          "height": 12
+        },
+        {
+          "x": 14,
+          "y": 70,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 78,
+          "y": 70,
+          "width": 56,
+          "height": 12
+        },
+        {
+          "x": 8,
+          "y": 82,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 72,
+          "y": 82,
+          "width": 56,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "name": "Alder market house",
+      "role": "market",
+      "assetId": "36c272f1-ef8",
+      "door": [
+        41,
+        75
+      ],
+      "world": [
+        302,
+        168
+      ],
+      "pivot": [
+        59,
+        87
+      ],
+      "native": [
+        119,
+        93
+      ],
+      "roofGroups": [
+        "hip",
+        "shed"
+      ],
+      "collisionRects": [
+        {
+          "x": 14,
+          "y": 51,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 78,
+          "y": 51,
+          "width": 32,
+          "height": 12
+        },
+        {
+          "x": 8,
+          "y": 63,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 72,
+          "y": 63,
+          "width": 32,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "name": "Meadow storehouse",
+      "role": "storehouse",
+      "assetId": "cff4c260-1ed",
+      "door": [
+        41,
+        76
+      ],
+      "world": [
+        103,
+        418
+      ],
+      "pivot": [
+        68,
+        88
+      ],
+      "native": [
+        137,
+        94
+      ],
+      "roofGroups": [
+        "gable-x",
+        "shed"
+      ],
+      "collisionRects": [
+        {
+          "x": 14,
+          "y": 52,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 78,
+          "y": 52,
+          "width": 32,
+          "height": 12
+        },
+        {
+          "x": 8,
+          "y": 64,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 72,
+          "y": 64,
+          "width": 56,
+          "height": 12
+        },
+        {
+          "x": 98,
+          "y": 76,
+          "width": 24,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "name": "Willow Lane cottage",
+      "role": "dwelling",
+      "assetId": "018177fb-1a8",
+      "door": [
+        17,
+        64
+      ],
+      "world": [
+        612,
+        176
+      ],
+      "pivot": [
+        53,
+        76
+      ],
+      "native": [
+        107,
+        82
+      ],
+      "roofGroups": [
+        "hip",
+        "gable-y"
+      ],
+      "collisionRects": [
+        {
+          "x": 14,
+          "y": 40,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 78,
+          "y": 40,
+          "width": 8,
+          "height": 12
+        },
+        {
+          "x": 8,
+          "y": 52,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 72,
+          "y": 52,
+          "width": 8,
+          "height": 12
+        },
+        {
+          "x": 50,
+          "y": 64,
+          "width": 48,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "name": "Shingle workshop · warm",
+      "role": "workshop",
+      "assetId": "d362db4c-04b",
+      "door": [
+        41,
+        63
+      ],
+      "world": [
+        634,
+        418
+      ],
+      "pivot": [
+        47,
+        75
+      ],
+      "native": [
+        95,
+        81
+      ],
+      "roofGroups": [
+        "hip"
+      ],
+      "collisionRects": [
+        {
+          "x": 14,
+          "y": 39,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 78,
+          "y": 39,
+          "width": 8,
+          "height": 12
+        },
+        {
+          "x": 8,
+          "y": 51,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 72,
+          "y": 51,
+          "width": 8,
+          "height": 12
+        }
+      ]
+    }
+  ],
+  "props": 32,
+  "dimensions": [
+    768,
+    576
+  ],
+  "blocked": 34,
+  "validation": {
+    "status": "Passed",
+    "combinations": 256,
+    "unique": 47,
+    "empty": [],
+    "pairsChecked": 338,
+    "seams": 0,
+    "examples": [],
+    "errors": [],
+    "variants": {
+      "pairsChecked": 480,
+      "seams": 0,
+      "distinctGrass": 6,
+      "distinctWater": 6
+    }
+  },
+  "warnings": [],
+  "prunedCount": 31,
+  "decorativeGroundPixels": 977,
+  "riverDecorPixels": 0,
+  "previewOnly": false,
+  "derivedStyle": {
+    "unlocked": true,
+    "originalPalette": 151,
+    "newPalette": 190,
+    "actualSceneColors": 185,
+    "newSceneColorsOutsideOld": 39,
+    "waterRamp": [
+      "#294f61",
+      "#346873",
+      "#4b8590",
+      "#78aaa3"
+    ],
+    "originalExternalProfilePreserved": true
+  },
+  "portableExact": true,
+  "removedRedundantGround": false,
+  "actorFilesExact": [
+    "player-0.png",
+    "player-1.png",
+    "player-2.png",
+    "player-3.png",
+    "player-4.png",
+    "player-5.png",
+    "player-6.png",
+    "player-7.png",
+    "player-8.png",
+    "player-9.png",
+    "player-10.png",
+    "player-11.png"
+  ],
+  "physicalFootprints": 43,
+  "pruned": [
+    "Ashcroft long farmhouse with timber porch",
+    "Meadow broadleaf",
+    "Wind-bent alder",
+    "Twin-stem alder",
+    "Wind-swept alder",
+    "Dwarf juniper",
+    "Woodland fern",
+    "Meadow tuft",
+    "Quiet track · scattered small shale",
+    "Quiet track · embedded grit",
+    "Quiet track · open loam",
+    "Quiet meadow · sparse tufts",
+    "Quiet meadow · open clearing",
+    "Quiet meadow · soft shade pockets",
+    "Old quiet · authored terrain atlas",
+    "packed-earth-a",
+    "packed-earth-b",
+    "packed-earth-c",
+    "fine-meadow-a",
+    "fine-meadow-b",
+    "fine-meadow-c",
+    "Fine mature · authored terrain atlas",
+    "Shingle workshop",
+    "Timber T-house",
+    "Broad quiet barn",
+    "Pilot15 village ground",
+    "Yard path · footprint contact",
+    "Canopied village handcart",
+    "Stacked produce crates with linen",
+    "Pilot15 village ground atlas",
+    "Pilot15 paths to actual entrances"
+  ],
+  "retainedUnreferenced": [],
+  "sourceStyleMetadataUnchangedBeforeDerivation": true
+}
