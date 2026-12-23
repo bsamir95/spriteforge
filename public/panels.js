@@ -51,6 +51,7 @@ import { openReferenceStyle } from './reference-style-panel.js'
 import { openSelectionColors } from './selection-colors-panel.js'
 import { openEditableAssetImport, openEditableKitExport, supportsEditableAssetExport } from './editable-asset-panel.js'
 import { openMaterialFinish, supportsMaterialFinish } from './material-finish-panel.js'
+import { openComponentAssembly, supportsComponentAssembly } from './component-assembly-panel.js'
 import { openPixelEffects, supportsPixelEffects } from './pixel-effects-panel.js'
 import { openNineSlice, supportsNineSlice } from './nine-slice-panel.js'
 import { openFrameSfx } from './frame-sfx-panel.js'
@@ -1842,6 +1843,7 @@ export async function panelAction(key, v, el) {
         ] : []),
         ...(supportsPixelEffects(a, l)
           ? [['pixelEffects', 'wand-sparkles', 'Pixel effects']] : []),
+        ...(supportsComponentAssembly(a)?[['componentAssembly','layers','Component assembly']]:[]),
         ...(supportsNineSlice(a) ? [['nineSlice','scan','9-Slice panel']] : []),
         ['flip', 'flip-horizontal', 'Flip horizontal'],
         ['rotate', 'rotate-cw', 'Rotate layer'],
@@ -2834,6 +2836,9 @@ export async function panelAction(key, v, el) {
       const projectId = s.projectId
       return openMaterialFinish({asset:a,layer:l,style:p.style,api,change,t,sameProject:()=>s.projectId===projectId})
     }
+    case 'componentAssembly':
+      if(supportsComponentAssembly(a)){const projectId=s.projectId;return openComponentAssembly({asset:a,assets:p.assets,api,change,t,getVersion:()=>s.version,sameProject:()=>s.projectId===projectId})}
+      return
     case 'pixelEffects':
       if (!supportsPixelEffects(a, l)) return toast('Pixel effects require standalone static, unrigged artwork')
       { const projectId=s.projectId; return openPixelEffects({ asset:a,layer:l,api,change,t,palette:p.style.locked?p.style.palette:[],projectPalette:p.style.palette,sameProject:()=>s.projectId===projectId }) }

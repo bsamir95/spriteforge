@@ -1,5 +1,16 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Review pivot, native anchor and collision after assembly; they are not adjusted automatically.": ["Birləşdirmədən sonra dönmə nöqtəsini, daxili dayaq nöqtəsini və toqquşma ölçülərini yoxlayın; avtomatik dəyişmir.", "Проверьте pivot, исходную опору и коллизии после сборки; они не корректируются автоматически."],
+  "Copy selected editable layers into a new draft without scaling. Both original assets stay unchanged.": ["Seçilmiş redaktə olunan qatları miqyaslamadan yeni qaralamaya köçürün. Hər iki orijinal obyekt dəyişməz qalır.", "Копируйте выбранные редактируемые слои в новый черновик без масштабирования. Оба оригинала остаются неизменными."],
+  "Layer insertion index (bottom = 0)": ["Qat yerləşdirmə indeksi (alt = 0)", "Индекс вставки слоя (низ = 0)"],
+  "Source asset": ["Mənbə obyekti", "Исходный объект"],
+  "Visible source layers": ["Görünən mənbə qatları", "Видимые исходные слои"],
+  "Copied layers: {copiedLayers}. Changed pixels: {changedPixels}. Total layers: {layerCount}.": ["Köçürülən qatlar: {copiedLayers}. Dəyişən piksellər: {changedPixels}. Ümumi qatlar: {layerCount}.", "Скопировано слоёв: {copiedLayers}. Изменено пикселей: {changedPixels}. Всего слоёв: {layerCount}."],
+  "Choose 1–8 layers, up to 24 total layers.": ["1–8 qat seçin; ümumi say 24-dən çox olmamalıdır.", "Выберите 1–8 слоёв; всего не более 24."],
+  "Project changed; reopen Component assembly.": ["Layihə dəyişib; Hissələrin birləşdirilməsini yenidən açın.", "Проект изменился; откройте сборку компонентов снова."],
+  "Create assembled draft": ["Birləşdirilmiş qaralama yarat", "Создать собранный черновик"],
+  "Preview assembly": ["Birləşməyə bax", "Предпросмотр сборки"],
+  "Component assembly": ["Hissələrin birləşdirilməsi", "Сборка компонентов"],
   "Placement #{index}: {from} → {to}": ["Yerləşdirmə #{index}: {from} → {to}","Размещение #{index}: {from} → {to}"],
   "Repeated nearby pairs: {before} → {after}. Replaced props: {count}. Rejected candidate placements: {rejected}.": ["Yaxın təkrar cütlər: {before} → {after}. Əvəzlənən obyektlər: {count}. Uyğun olmayan variant yerləşmələri: {rejected}.", "Повторяющиеся соседние пары: {before} → {after}. Заменённые объекты: {count}. Отклонённые варианты размещения: {rejected}."],
   "Place at least two eligible variant assets with consistent anchors and collision.": ["Eyni obyekt üzrə uyğun dayaq və toqquşma məlumatı olan ən azı iki fərqli variasiya yerləşdirin.", "Разместите хотя бы два допустимых варианта с согласованными опорами и коллизиями."],

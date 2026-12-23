@@ -2,6 +2,7 @@ import { openReferenceWindow } from './reference-window.js'
 import { mirrorPoints, pencilPoints } from './draw-geometry.js'
 import { renderFirstUse } from './guidance.js'
 import { panelAction } from './panels.js'
+import { supportsComponentAssembly } from './component-assembly-panel.js'
 import { supportsPixelEffects } from './pixel-effects-panel.js'
 import { supportsNineSlice } from './nine-slice-panel.js'
 import { bindMirrorGuides } from './mirror-guides.js'
@@ -354,6 +355,7 @@ function inspector() {
       ${B('adjust', 'sun', 'Color adjustments', 'outline', 'Color adjustments')}${B('quality', 'scan-line', 'Quality lab', 'outline', 'Quality lab')}
       ${supportsPixelEffects(a, l)
         ? B('pixelEffects', 'wand-sparkles', 'Pixel effects', 'outline', 'Pixel effects') : ''}
+      ${supportsComponentAssembly(a)?B('componentAssembly','layers','Component assembly','outline','Component assembly'):''}
       ${supportsNineSlice(a) ? B('nineSlice','scan','9-Slice panel','outline','9-Slice panel') : ''}
       ${a.styleFamily
         ? B('styleFamily', 'shapes', 'Style Family', 'soft', 'Style Family')
