@@ -89,9 +89,9 @@ try{
  // enclosed island. Geometry is still authored in integer tile cells.
  const grid=Array.from({length:22},(_,y)=>Array.from({length:30},(_,x)=>{
    const center=14+5*Math.sin(y*.27)
-   const width=2.1+1.1*Math.sin(y*.46)
+   const width=2.8+.55*Math.sin(y*.46)
    const main=Math.abs(x-center)<width
-   const branch=x<13&&Math.abs(y-(8+x*.16))<1.9
+   const branch=x<center+1&&Math.abs(y-(8+x*.16))<2.1
    const clearing=(x-23)**2+(y-15)**2<12 && (x-23)**2+(y-15)**2>1.2
    return main||branch||clearing?'1':'0'
  }).join(''))
