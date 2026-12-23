@@ -128,6 +128,8 @@ Draw on the grid with the 1 px Pixel Perfect pencil and mirror axes, review adja
 
 **Native material relief and palette adaptation:** author a grayscale height guide and review directionally quantized material shading; refine saved material masks with native selection edits; adapt a portable custom brush to an explicitly mapped locked palette. [Pilot19 art direction, validated gameplay scale and honest constraints (AZ)](docs/ASSET-PRODUCTION-PILOT19.az.md).
 
+**Coherent native world art study:** Compare the same playable village before and after role-aware material/color changes, exact-size native props and quiet world-ground accents. The portable scene style profile records 151 actual scene colors and eight material ramps; unlocked by design. [Pilot20 style and actual engine proof (AZ)](docs/ASSET-PRODUCTION-PILOT20.az.md).
+
 Turn a static sprite into a resizable dialog or menu frame with [9-Slice](docs/NINE-SLICE.md). Preview fixed corners at different sizes, then export a Godot scene, Phaser WebGL module, or CSS sample using the original PNG.
 
 ## Compare styles before committing an asset
