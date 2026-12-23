@@ -22,6 +22,7 @@ import { findAsset, describe, uid, editable, now } from './store.js'
 import { framePlacements, mapAttachmentPoints } from './layer-placement.js'
 import { layerMeshCoordinates } from './layer-mesh.js'
 import { scaleGameMetadata } from './game-metadata.js'
+import { protectedRasterMask } from './protected-regions.js'
 import { skeletonPixel, skeletonToLocal, skeletonToWorld } from './skeleton.js'
 import {
   bitmap,
@@ -463,6 +464,17 @@ export function paint({ store, p }, o, a, l) {
   const { over: off, x, y, bone } = part
   let b = store.pixels(a, off.pixels || l.pixels)
   const warp = part.mesh && layerMeshCoordinates(store.layerPixels(a, l, off), part)
+  const guardedInk = o.inkMode === 'alpha-lock' || o.inkMode === 'shade-ramp'
+  let guard
+  if (guardedInk && a.protectedRegions?.length) {
+    // Saved protection is defined in static canvas coordinates. Do not guess
+    // how to project it onto a posed, attached or animated raster.
+    check(a.frames.length === 1 && !a.skeleton && !a.rigs?.length && !a.directionSet &&
+      !part.rig && !bone && !warp && !l.attachment && !l.vector &&
+      Number.isInteger(x) && Number.isInteger(y),
+      'Protected ink strokes require a static unposed raster with integer offsets')
+    guard = protectedRasterMask(store,a)
+  }
   const selection = a.selection && store.pixels(a, a.selection)
   const mask = selection && (bone
     ? map(bitmap(b.w, b.h), (_, u, v) => {
@@ -495,14 +507,25 @@ export function paint({ store, p }, o, a, l) {
   })
   const customAxis = o.mirrorX !== undefined || o.mirrorY !== undefined
   check(!customAxis || !bone, 'Custom mirror axes require an unposed layer')
+  const original = (guard || (style.locked && o.kind !== 'eraser')) && store.pixels(a, off.pixels || l.pixels)
   stroke(b, { ...o, points, ...(o.mirrorX === undefined ? {} : { mirrorX: o.mirrorX - x }),
     ...(o.mirrorY === undefined ? {} : { mirrorY: o.mirrorY - y }), pixelPerfect: o.pixelPerfect && !bone && !l.mask }, mask)
   if (style.locked && o.kind !== 'eraser') {
     const match = nearest(style.palette)
-    const original = store.pixels(a, off.pixels || l.pixels)
     for (let j = 0; j < b.data.length; j += 4)
       if (b.data[j + 3] && b.data.readUInt32BE(j) !== original.data.readUInt32BE(j))
         b.data.set(match(b.data.subarray(j, j + 4)), j)
+  }
+  if (guard) {
+    // Compare the final snapped RGBA bytes, not the requested brush area.
+    // Crossing a protected transparent/non-ramp/endpoint pixel is harmless
+    // if its bytes are unchanged. Reject the entire transaction on any real
+    // protected write, including mirror/radial and offset canvas pixels.
+    for (let j=0;j<b.data.length;j+=4) {
+      if (b.data.readUInt32BE(j) === original.data.readUInt32BE(j)) continue
+      const pos = j/4, u = pos%b.w+x, v = Math.floor(pos/b.w)+y
+      check(!get(guard,u,v)[3], 'Ink stroke would change a saved protected region')
+    }
   }
   let pixels = store.put(b)
   if (f) setCelPixels(a, f, l.id, pixels)
@@ -532,7 +555,7 @@ const brush = {
 const dots = z.array(point).min(1).max(8192)
 edit(
   'draw.stroke',
-  'Draw a path or primitive on a shared layer or a single frame. Coordinates use canvas pixels. Optional alpha-lock recolors existing pixels without changing alpha; shade-ramp shifts existing exact RGB colors one index per stroke in an ordered 2–16-color ramp, with hard solid full-opacity ink.',
+  'Draw a path or primitive on a shared layer or a single frame. Coordinates use canvas pixels. Optional alpha-lock recolors existing pixels without changing alpha; shade-ramp shifts existing exact RGB colors one index per stroke in an ordered 2–16-color ramp, with hard solid full-opacity ink. Both new inks reject changes to saved protected canvas regions.',
   {
     ...brush,
     points: dots,

@@ -149,3 +149,64 @@ test('compact lean MCP dispatch + CLI path produce the same exact shaded RGBA on
  assert.deepEqual(get(read(actual),3,3),color(ramp[3]))
  assert.equal(get(read(actual),3,4)[3],0)
 })
+
+test('saved protection rejects actual changed new-ink pixels atomically in offset canvas coordinates',async t=>{
+ const {draw,image,call,ref,version}=await fixture(t)
+ await draw({kind:'rectangle',filled:true,points:[[1,1],[4,4]],color:base})
+ await call('layer.update',{...ref,patch:{x:3,y:2}})
+ // Local [2,2] appears at canvas [5,4]. Local [2,3] appears at [5,5].
+ await call('selection.create_mask',{assetId:ref.assetId,mode:'rectangle',x:5,y:4,width:1,height:2})
+ await call('protected_regions.save',{assetId:ref.assetId,name:'Guarded paint'})
+ await call('selection.create_mask',{assetId:ref.assetId,mode:'clear'})
+ const before=await image(),v=await version()
+ for(const args of [
+  {...ink,points:[[4,4],[7,4]]},
+  {inkMode:'alpha-lock',color:ramp[3],points:[[4,5],[7,5]]},
+  {...ink,points:[[7,4]],mirror:'x',mirrorX:6},
+ ]){
+  await assert.rejects(()=>draw(args),/saved protected region/)
+  assert.equal(await version(),v)
+  assert.deepEqual((await image()).data,before.data)
+ }
+ const badBatch={steps:[
+  {tool:'draw.stroke',args:{...ref,points:[[4,4]],...ink}},
+  {tool:'draw.stroke',args:{...ref,points:[[5,4]],...ink}},
+ ]}
+ await assert.rejects(()=>call('workflow.batch',badBatch),/saved protected region/)
+ assert.equal(await version(),v)
+ assert.deepEqual((await image()).data,before.data)
+ // Selected clipping is respected; crossing a saved region outside the
+ // selection cannot change that protected pixel.
+ await call('selection.create_mask',{assetId:ref.assetId,mode:'rectangle',x:4,y:4,width:1,height:1})
+ await draw({points:[[4,4],[7,4]],...ink})
+ assert.deepEqual(get(await image(),4,4),color(mid))
+ assert.deepEqual(get(await image(),5,4),color(base))
+ await call('selection.create_mask',{assetId:ref.assetId,mode:'clear'})
+ // Legacy normal brush remains intentionally unchanged. Turning the
+ // protected pixel into a ramp endpoint lets a new-ink no-op cross it.
+ await draw({points:[[5,4]],color:ramp[3]})
+ const endpoint=await image()
+ await draw({points:[[5,4]],...ink})
+ assert.deepEqual((await image()).data,endpoint.data)
+ await draw({points:[[5,4]],color:ramp[3],inkMode:'alpha-lock'})
+ assert.deepEqual((await image()).data,endpoint.data)
+ // A dynamic/posed saved-region mapping is rejected rather than guessed.
+ await call('timeline.frame',{assetId:ref.assetId,index:0,action:'duplicate'})
+ const animated=await image(1),av=await version()
+ await assert.rejects(()=>draw({points:[[4,4]],frame:1,...ink}),/static unposed raster/)
+ assert.equal(await version(),av)
+ assert.deepEqual((await image(1)).data,animated.data)
+})
+
+test('locked no-op inks do not normalize pre-existing off-palette RGB',async t=>{
+ const {draw,image,call}=await fixture(t)
+ const unrelated='#439047'
+ await draw({points:[[3,3]],color:unrelated})
+ await draw({points:[[4,3]],color:ramp[3]})
+ const before=await image()
+ await call('style.update',{patch:{palette:ramp,locked:true}})
+ await draw({points:[[3,3],[4,3]],...ink})
+ assert.deepEqual((await image()).data,before.data,'non-ramp and clamped endpoint unchanged')
+ await draw({points:[[3,3],[4,3]],color:'#dfb7a000',inkMode:'alpha-lock'})
+ assert.deepEqual((await image()).data,before.data,'zero source alpha cannot silently normalize unrelated old RGB')
+})
