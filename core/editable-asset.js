@@ -4,12 +4,13 @@ import { orderedLayers } from './layer-placement.js'
 import { bitmap, blit, check, png } from './raster.js'
 import { zip } from './pack.js'
 import { decodeReusableZip, metadataLimit, readPackage, reusableData, zipLimit } from './reusable-asset-import.js'
+import { materialMasksSchema,validateMaterialMask } from './material-masks.js'
 import { protectedRegionsSchema } from './protected-regions.js'
 import { buildingConstructionSchema,validateBuildingConstruction } from './building-constructor-schema.js'
 import { modularComponentSchema,normalizeModularComponent } from './modular-component-schema.js'
 
 const format='spriteforge-editable-asset', version=1
-const maxLayers=24, maxSide=256, maxBlobs=maxLayers*2+8+1, maxRaw=maxSide*maxSide*4*maxBlobs
+const maxLayers=24, maxSide=256, maxBlobs=maxLayers*2+8+8+1, maxRaw=maxSide*maxSide*4*maxBlobs
 export const editableArchiveHash=z.string().regex(/^[a-f0-9]{64}$/)
 const hash=editableArchiveHash
 const supportedLayer=z.strictObject({
@@ -28,7 +29,7 @@ const manifestSchema=z.strictObject({
   pivot:z.tuple([unit,unit]),anchor:z.tuple([unit,unit]),description:z.string().max(8192),
   tags:z.array(label).max(96),license:z.string().max(256),origin,
   collision:z.strictObject(rect).nullable().optional(),nineSlice:z.tuple([coord,coord,coord,coord]).optional(),
-  selection:hash.optional(),protectedRegions:protectedRegionsSchema.optional(),modularComponent:modularComponentSchema.optional(),buildingConstruction:buildingConstructionSchema.optional(),
+  selection:hash.optional(),protectedRegions:protectedRegionsSchema.optional(),materialMasks:materialMasksSchema.optional(),modularComponent:modularComponentSchema.optional(),buildingConstruction:buildingConstructionSchema.optional(),
   blobs:z.array(hash).min(1).max(maxBlobs),compositeSha256:hash,
 })
 const entriesAllowed=new Map([['asset.json',metadataLimit],['pixels.rgba',maxRaw]])
@@ -41,13 +42,13 @@ const restoredFrame=(meta)=>({...meta.frame,overrides:{}})
 export function summarizeEditableAsset(meta){
   const {format,version,name,width,height,pivot,anchor,origin,compositeSha256}=meta
   return {format,version,name,width,height,pivot,anchor,origin,compositeSha256,layerCount:meta.layers.length,
-    protectedRegionCount:meta.protectedRegions?.length??0,hasSelection:!!meta.selection,
+    protectedRegionCount:meta.protectedRegions?.length??0,...(meta.materialMasks?.length?{materialMaskCount:meta.materialMasks.length}:{}),hasSelection:!!meta.selection,
     ...(meta.modularComponent?{modularComponent:meta.modularComponent}:{}),
     ...(meta.buildingConstruction?{buildingConstruction:meta.buildingConstruction}:{})}
 }
 function needed(meta){
   return new Set([...meta.layers.flatMap(l=>[l.pixels,l.mask]),meta.selection,
-    ...(meta.protectedRegions??[]).map(r=>r.mask)].filter(Boolean))
+    ...(meta.protectedRegions??[]).map(r=>r.mask),...(meta.materialMasks??[]).map(r=>r.mask)].filter(Boolean))
 }
 function validateManifest(raw){
   const parsed=manifestSchema.safeParse(raw)
@@ -64,6 +65,7 @@ function validateManifest(raw){
   return meta
 }
 function compose(meta,lookup){
+  for(const m of meta.materialMasks??[])validateMaterialMask(lookup.get(m.mask))
   const image=bitmap(meta.width,meta.height), get=key=>({w:meta.width,h:meta.height,data:lookup.get(key)})
   for(const l of orderedLayers(meta.layers,meta.frame.layerOrder)){
     if(!l.visible||l.opacity===0)continue
@@ -88,7 +90,7 @@ export function serializeEditableAsset(a,store){
     description:a.description??'',tags:a.tags??[],license:a.license??'Unspecified',
     origin:a.editableAssetOrigin??{assetId:a.id,projectId:a.projectId,source:a.source??'Drawing',
       provenance:a.provenance??'',references:a.references??[]},
-    collision:a.collision,nineSlice:a.nineSlice,selection:a.selection,protectedRegions:a.protectedRegions,modularComponent:a.modularComponent,buildingConstruction:a.buildingConstruction,
+    collision:a.collision,nineSlice:a.nineSlice,selection:a.selection,protectedRegions:a.protectedRegions,materialMasks:a.materialMasks,modularComponent:a.modularComponent,buildingConstruction:a.buildingConstruction,
     compositeSha256:digest(store.render(a).data),
   }
   const validated=validateManifest({...meta,blobs:[...needed(meta)].sort()})
@@ -127,6 +129,7 @@ export function restoreEditableAsset(p,store,{meta,pixels,image}){
     editableAssetOrigin:meta.origin,pivot:meta.pivot,anchor:meta.anchor,layers:meta.layers,frames:[restoredFrame(meta)],
     ...(meta.selection?{selection:meta.selection}:{}),
     ...(meta.protectedRegions?.length?{protectedRegions:meta.protectedRegions}:{}),
+    ...(meta.materialMasks?.length?{materialMasks:meta.materialMasks}:{}),
     ...(meta.modularComponent?{modularComponent:meta.modularComponent}:{}),
     ...(meta.buildingConstruction?{buildingConstruction:meta.buildingConstruction}:{}),
     ...(meta.collision?{collision:meta.collision}:{}),...(meta.nineSlice?{nineSlice:meta.nineSlice}:{}),

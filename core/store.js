@@ -38,7 +38,7 @@ export function visualKey(a) {
   return digest(JSON.stringify([a.width, a.height, a.layers, a.frames, a.selection, a.rigs, a.skeleton])).slice(0, 24)
 }
 export function describe(a) {
-  const { selection, styleFamily, protectedRegions, ...meta } = a
+  const { selection, styleFamily, protectedRegions, materialMasks, ...meta } = a
   const frames = a.frames.map((f) => ({
     ...f,
     overrides: Object.fromEntries(
@@ -52,6 +52,7 @@ export function describe(a) {
     previewKey: visualKey(a),
     hasSelection: !!selection,
     ...(protectedRegions?.length ? { protectedRegionCount:protectedRegions.length } : {}),
+    ...(materialMasks?.length ? { materialMaskCount:materialMasks.length } : {}),
     layers: a.layers.map(({ pixels, mask, ...l }) => ({ ...l, hasMask: !!mask })),
   }
 }

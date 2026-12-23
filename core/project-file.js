@@ -13,6 +13,7 @@ import { frameSfxSchema } from './frame-sfx.js'
 import { validateFamilyState, familyPalettes, familyFinishes, familyRecipeNames } from './style-family-schema.js'
 
 import { brushPresetsSchema, validateBrushPresets } from './prop-brush-preset-schema.js'
+import { materialMasksSchema,validateMaterialMask } from './material-masks.js'
 import { protectedRegionsSchema } from './protected-regions.js'
 import {variantOverridesSchema,normalizeVariantOverrides} from './tile-variant-overrides.js'
 import { savedTerrainPathSchema } from './continuous-path-schema.js'
@@ -72,6 +73,7 @@ const asset = z
     gameSockets: gameSocketsSchema.optional(),
     selection: hash.optional(),
     protectedRegions: protectedRegionsSchema.optional(),
+    materialMasks: materialMasksSchema.optional(),
     terrainPath: savedTerrainPathSchema.optional(),
     modularComponent: modularComponentSchema.optional(),
     buildingConstruction: buildingConstructionSchema.optional(),
@@ -151,6 +153,8 @@ function references(p) {
     add(a.selection, length)
     check(!a.protectedRegions?.length || (a.width<=256&&a.height<=256), 'Protected regions exceed canvas limits')
     for (const r of a.protectedRegions??[]) add(r.mask, length)
+    check(!a.materialMasks?.length || (a.width<=256&&a.height<=256), 'Named material masks exceed canvas limits')
+    for (const r of a.materialMasks??[]) add(r.mask, length)
     for (const l of a.layers) {
       add(l.pixels, length)
       add(l.mask, length)
@@ -219,6 +223,9 @@ function validateSkeleton(asset, layerIds) {
 function protectedMaskKeys(p) {
   return new Set(Object.values(p.assets).flatMap(a=>(a.protectedRegions??[]).map(r=>r.mask)))
 }
+function materialMaskKeys(p) {
+  return new Set(Object.values(p.assets).flatMap(a=>(a.materialMasks??[]).map(r=>r.mask)))
+}
 function validateProtectedMask(data) {
   let nonempty=false
   for(let i=0;i<data.length;i+=4){
@@ -231,7 +238,7 @@ function validateProtectedMask(data) {
 
 export function exportProjectFile(p, db) {
   const required = references(project.parse(p)),
-    blobs = {}, protectedKeys=protectedMaskKeys(p)
+    blobs = {}, protectedKeys=protectedMaskKeys(p), materialKeys=materialMaskKeys(p)
   let total = 0
   for (const [key, length] of required) {
     const row = db.prepare('SELECT data FROM blobs WHERE id=?').get(key)
@@ -239,6 +246,7 @@ export function exportProjectFile(p, db) {
     const data = inflateRawSync(row.data, { maxOutputLength: length || 4000000 })
     check((!length || data.length === length) && digest(data) === key, 'Invalid project blob')
     if(protectedKeys.has(key))validateProtectedMask(data)
+    if(materialKeys.has(key))validateMaterialMask(data)
     total += data.length
     check(total <= 12000000, 'Project file exceeds 12 MB of uncompressed content')
     blobs[key] = data.toString('base64')
@@ -271,7 +279,7 @@ register(
     }
     check(archive?.format === 'spriteforge-project' && archive.version === 1, 'Unsupported project file')
     const p = project.parse(archive.project),
-      required = references(p), protectedKeys=protectedMaskKeys(p)
+      required = references(p), protectedKeys=protectedMaskKeys(p), materialKeys=materialMaskKeys(p)
     check(archive.blobs && typeof archive.blobs === 'object', 'Missing project blobs')
     let total = 0
     for (const [key, length] of required) {
@@ -296,6 +304,7 @@ register(
         'Invalid project blob',
       )
       if(protectedKeys.has(key))validateProtectedMask(data)
+    if(materialKeys.has(key))validateMaterialMask(data)
       c.store.put({ data })
     }
     p.id = uid()
