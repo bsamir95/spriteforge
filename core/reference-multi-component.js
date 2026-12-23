@@ -63,7 +63,10 @@ register('reference_component.capture_selection',
     for(let i=0;i<w*h;i++){
       const at=i*4
       if(selection.data[at+3]<128)continue
-      if(!raw.data[at+3]){omittedTransparentPixels++;continue}
+      // Only genuinely empty, unprotected canvas padding may be omitted.
+      // A raw-transparent pixel can still be occupied by a sibling layer or
+      // covered by a saved guard; silently skipping it obscures bad captures.
+      if(!raw.data[at+3]&&!source.others.data[at+3]&&!source.before.data[at+3]&&!source.protection?.data[at+3]){omittedTransparentPixels++;continue}
       validatePixel(source,at)
       mask.data.writeUInt32BE(0xffffffff,at);pixels++
     }

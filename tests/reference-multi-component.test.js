@@ -209,3 +209,36 @@ test('mixed region and mask groups work; unsafe explicit masks and stale capture
  assert.match(e.call('reference_component.multi_preview',changed).error.message,/source artwork changed/)
  assert.equal(e.call('reference_component.capture_selection',{assetId:a.id,layerId:input.layerId,expectedVersion:version}).error.code,'CONFLICT')
 })
+
+test('manual capture omits only truly empty unguarded padding, rejects blank source over siblings or protection',t=>{
+ const e=new Engine(':memory:');t.after(()=>e.store.db.close())
+ const call=(tool,args={})=>{const r=e.call(tool,args);assert.ok(r.ok,r.error?.message);return r}
+ const {asset}=call('asset.create',{name:'Capture padding safety',width:12,height:10}).result
+ const assetId=asset.id,bottom=asset.layers[0].id
+ const layerId=call('layer.create',{assetId,name:'Reviewed layer'}).result.layerId
+ const top=call('layer.create',{assetId,name:'Upper sibling'}).result.layerId
+ const rect=(lid,ink,x,y,w,h)=>call('draw.stroke',{assetId,layerId:lid,kind:'rectangle',filled:true,color:ink,points:[[x,y],[x+w-1,y+h-1]]})
+ rect(layerId,'#a0683f',2,2,2,2)
+ rect(bottom,'#445566',4,2,1,2)
+ rect(top,'#2255aa80',6,2,1,2)
+ const select=(x,y,width,height)=>call('selection.create_mask',{assetId,mode:'rectangle',x,y,width,height})
+ select(8,2,1,1)
+ call('protected_regions.save',{assetId,name:'Blank guard'})
+ const before=call('render.preview',{assetId}).result.data
+ // Includes the four isolated visible pixels and two genuine empty pixels.
+ const accepted=select(1,2,3,2)
+ const good=call('reference_component.capture_selection',{assetId,layerId,expectedVersion:accepted.version})
+ assert.equal(good.version,accepted.version)
+ assert.equal(good.result.pixels,4);assert.equal(good.result.omittedTransparentPixels,2)
+ for(const [x,y,w,h,message] of [
+   [2,2,3,2,/overlaps another visible layer/],
+   [6,2,1,2,/overlaps another visible layer/],
+   [8,2,1,1,/intersects saved protection/],
+ ]){
+  const v=select(x,y,w,h).version
+  const rejected=e.call('reference_component.capture_selection',{assetId,layerId,expectedVersion:v})
+  assert.equal(rejected.ok,false);assert.match(rejected.error.message,message)
+  assert.equal(call('workspace.inspect').version,v)
+  assert.equal(call('render.preview',{assetId}).result.data,before)
+ }
+})
