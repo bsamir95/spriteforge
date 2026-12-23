@@ -1,0 +1,105 @@
+{
+  "base": "763cde5",
+  "visualScores": {
+    "market": [
+      8.1,
+      8.1
+    ],
+    "ruin": [
+      7.2,
+      7.8
+    ],
+    "rack": [
+      7.8,
+      8.1
+    ]
+  },
+  "acceptance": "subjective internal art QA, no >=8.5 or external commercial claim",
+  "tests": "3/3 pass",
+  "files": {
+    "README.az.md": {
+      "sha256": "ac5dced577130b5d052b372f72b7dd37ee0a92fcc58e64f72a5c7d4f225964a4",
+      "bytes": 2438
+    },
+    "ab-1x.png": {
+      "sha256": "f0ca4d5e82181f23a08908cc612dceeadc9dd9fa02ca3c1a47123a83bd564741",
+      "bytes": 29620
+    },
+    "ab-3x.png": {
+      "sha256": "6d6b4b1eb59443f1e1c5c401c0a5de88ba2d20eba86256b12bbc6cbbc0911ae1",
+      "bytes": 36456
+    },
+    "ab-technical.json": {
+      "sha256": "0d204dddf32f1402fed65debfa83dde087a4ff4732024f9a2ae9da48fcf9dd6d",
+      "bytes": 2548
+    },
+    "final/market-editable.zip": {
+      "sha256": "402b46845a1066922fab15919422e1ec1906fb911c4f5f734cf09cf78b92cc52",
+      "bytes": 4792
+    },
+    "final/market.png": {
+      "sha256": "a2d34f4a49e31045bb784aaa8f3ba01cfa63eca1d0cfe6ce638a79daa0992241",
+      "bytes": 10249
+    },
+    "final/native-herbalist-workbench.sfasset.zip": {
+      "sha256": "749188fdfec57a6982a583e5ecd4a19542c94140c9107dcaee61da7e0ec14692",
+      "bytes": 4035
+    },
+    "final/rack.png": {
+      "sha256": "d2b95eca965501ba1d8f52fe5b3cc9fbe4403a7902924d585f143798b57f75bc",
+      "bytes": 6295
+    },
+    "final/ruin.png": {
+      "sha256": "b0e86ec1a9e576a785041f16add6596fb2e28338c5470514f3016ee4fe48ef81",
+      "bytes": 4801
+    },
+    "final/ruin.sfasset.zip": {
+      "sha256": "613778c80bf3a704dd26ba7b9ed44b1838cbc04ede9b42a9f337636bff2c376f",
+      "bytes": 4295
+    },
+    "final-inspected.json": {
+      "sha256": "eec035957b7c7650fadbf31896d821c80ed432db580a368b9fb930e3431baea2",
+      "bytes": 3792
+    },
+    "protocol.az.md": {
+      "sha256": "210eb8ba1c1baf7fb7795456dce80aa5b112b618f2e7da8d0ca7a54558cc6141",
+      "bytes": 1941
+    },
+    "v1/market.png": {
+      "sha256": "d74b1a56e1c5a4f27aef413eadc467ebb90a5590dd6ca3b3727eefeb69fd5fc1",
+      "bytes": 10352
+    },
+    "v1/rack.png": {
+      "sha256": "1562b76fe61fb1fc64bd465849cdf181a1fe5d1166ab547728b8325b70dd6397",
+      "bytes": 6326
+    },
+    "v1/ruin.png": {
+      "sha256": "0050371a1f77a2881da68eae0e936d0752f80672e7cc67f5ce491d22433fa57e",
+      "bytes": 4635
+    },
+    "variant/market-original.png": {
+      "sha256": "a2d34f4a49e31045bb784aaa8f3ba01cfa63eca1d0cfe6ce638a79daa0992241",
+      "bytes": 10249
+    },
+    "variant/market-terracotta.png": {
+      "sha256": "ee46f92b7c702638a177cec0241ba3a5fa08cea3e04a04ac703386df73835222",
+      "bytes": 10283
+    },
+    "variant/market-terracotta.sfasset.zip": {
+      "sha256": "b5e6ee959e6f82677b2f0ad58fa230b300443402860f6fa90a2a808b8f4aa543",
+      "bytes": 4817
+    },
+    "variant/variant-report.json": {
+      "sha256": "68f079beaa1aa6457ad07471ab31f1597f796cf36394a83bd1e89ed4be79bbd1",
+      "bytes": 635
+    },
+    "variant-1x.png": {
+      "sha256": "fd648feb81617f6f8ae6669b05bc6625fba7edc81cdcbdfc7b0084619fb19aef",
+      "bytes": 17276
+    },
+    "variant-3x.png": {
+      "sha256": "32833be69430773fe9036ee49312aba8afa76f41aff78371419f345485e8c024",
+      "bytes": 20731
+    }
+  }
+}

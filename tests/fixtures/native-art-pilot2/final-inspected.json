@@ -1,0 +1,185 @@
+{
+  "market": {
+    "size": [
+      88,
+      80
+    ],
+    "source": "Drawing",
+    "references": [],
+    "pivot": [
+      0.4431818181818182,
+      0.875
+    ],
+    "collision": {
+      "x": 12,
+      "y": 56,
+      "width": 61,
+      "height": 15
+    },
+    "layers": [
+      {
+        "name": "Ground shadow",
+        "opacity": 0.42,
+        "visible": true
+      },
+      {
+        "name": "Open timber posts and shelf",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "name": "Wooden counter and side panel",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "name": "Produce trays and fruit",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "name": "Ceramic jars and utensils",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "name": "Striped cloth canopy",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "name": "Hanging price sign and market sack",
+        "opacity": 1,
+        "visible": true
+      }
+    ],
+    "semiAlpha": 234,
+    "withoutShadowBinary": true,
+    "exactNativePNG": true,
+    "archiveRestore": true,
+    "portableReopen": true,
+    "sha256": "a2d34f4a49e31045bb784aaa8f3ba01cfa63eca1d0cfe6ce638a79daa0992241"
+  },
+  "ruin": {
+    "size": [
+      64,
+      64
+    ],
+    "source": "Drawing",
+    "references": [],
+    "pivot": [
+      0.5,
+      0.859375
+    ],
+    "collision": null,
+    "layers": [
+      {
+        "name": "Ground shadow",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "name": "Rear stone depth",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "name": "Front stone silhouette",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "name": "Carved masonry courses",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "name": "Weathered chips and fissures",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "name": "Moss and small growth",
+        "opacity": 1,
+        "visible": true
+      }
+    ],
+    "semiAlpha": 0,
+    "withoutShadowBinary": true,
+    "exactNativePNG": true,
+    "archiveRestore": true,
+    "portableReopen": true,
+    "sha256": "b0e86ec1a9e576a785041f16add6596fb2e28338c5470514f3016ee4fe48ef81"
+  },
+  "rack": {
+    "size": [
+      72,
+      64
+    ],
+    "source": "Drawing",
+    "references": [],
+    "pivot": [
+      0.4861111111111111,
+      0.921875
+    ],
+    "collision": {
+      "x": 13,
+      "y": 46,
+      "width": 43,
+      "height": 13
+    },
+    "layers": [
+      {
+        "name": "Ground contact shadow",
+        "opacity": 0.35,
+        "visible": true
+      },
+      {
+        "name": "Frame and upright rack",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "name": "Crossbeam and raised shelves",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "name": "Hanging rosemary and dried herbs",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "name": "Upper shelf apothecary glass",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "name": "Lower shelf clay and glass vessels",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "name": "Shelf contacts",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "name": "Workbench counter and drawer front",
+        "opacity": 1,
+        "visible": true
+      },
+      {
+        "name": "Mortar, loose leaves and pestle",
+        "opacity": 1,
+        "visible": true
+      }
+    ],
+    "semiAlpha": 165,
+    "withoutShadowBinary": true,
+    "exactNativePNG": true,
+    "archiveRestore": true,
+    "portableReopen": true,
+    "sha256": "d2b95eca965501ba1d8f52fe5b3cc9fbe4403a7902924d585f143798b57f75bc"
+  }
+}
