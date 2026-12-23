@@ -50,3 +50,7 @@ node scripts/fixtures/asset-production/check-modular-material-reuse.js sample/as
 CHROMIUM=/path/to/chromium node scripts/check-modular-span-browser.js output/span-ui
 CHROMIUM=/path/to/chromium node scripts/fixtures/asset-production/check-mature-farmstead-runtime.js output/farmstead
 ```
+
+## Yekun regresiya
+
+Bütün inteqrasiya olunmuş production kodunda 475/475 test keçdi, 0 fail/skip/timeout (549 569 ms). Exact production kodlu təmiz bundle klonunda fokuslu 8/8. Əlavə actual native span UI, C və D engine, material ramp, portable A/B/C/D proof keçdi.
