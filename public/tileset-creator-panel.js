@@ -14,7 +14,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     '<input name="' + name + '" type="file" accept=".png,image/png" aria-describedby="' + name + '-hint ' + name + '-feedback"></label>' +
     '<p id="' + name + '-hint" class="muted">' + label(hint) + '</p><p id="' + name + '-feedback" class="base-tile-feedback" role="status">' +
     label('No PNG selected.') + '</p></div>'
-  let draft, source, accepted, waterOptions, stroke, authored, authoredData, selectedSlot, savedMap, tileDiagnostic, busy = false
+  let draft, source, accepted, waterOptions, stroke, authored, authoredData, selectedSlot, savedMap, tileDiagnostic, variantOverrides, variantCell, busy = false
   const undo = []
   const linkedAtlases = () => s.p.assets.filter(a => a.tileset?.rendererRevision === 4 &&
     s.p.assets.some(map => map.grid && map.atlasId === a.id))
@@ -99,6 +99,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     '<label class="control">' + label('Brush width (cells)') + '<select name="terrainRadius"><option value="0">1</option><option value="1">3</option><option value="2">5</option></select></label>' +
     button('undo', 'Undo map stroke') + button('blank', 'Blank map') + '</div>' +
     '<p id="terrain-legend" class="muted"></p><p id="terrain-inspection" class="muted" role="status"></p>' +
+    '<label id="terrain-variant-control" hidden class="control">' + label('Visual tile choice') + '<select name="terrainVariant" aria-label="' + label('Visual tile choice') + '"></select><span class="muted">' + label('Only tiles with the same edge role are offered. Nearby terrain edits restore automatic selection.') + '</span></label><div id="terrain-variant-swatches" class="row" hidden></div>' +
     '<div id="terrain-map" aria-label="' + label('Map layout') + '"></div>' +
     '<details><summary>' + label('Edit map rows (0 or 1)') + '</summary><label class="control">' + label('Map rows') +
     '<textarea name="terrainRows" rows="7" spellcheck="false"></textarea></label></details></section>' +
@@ -145,7 +146,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     terrainPreset.querySelector('[value=shore]').textContent = t(presetLabels[terrainPair.value])
     natural.disabled = form.elements.terrainEdge.value !== 'rounded' && !source
     if (natural.disabled && natural.selected) form.elements.terrainSurface.value = 'original'
-    for (const el of form.querySelectorAll('[data-terrain], input, select, textarea, [data-terrain-cell], [data-authored-cell]')) {
+    for (const el of form.querySelectorAll('[data-terrain], input, select, textarea, [data-terrain-cell], [data-authored-cell], [data-variant-choice]')) {
       const linkedSetting = !!(source || authoredData) && /^(terrainPair|terrainSystem|terrainSeed|terrainEdge|terrainPreset|terrainSurface)$/.test(el.name)
       const pathSetting = path() && /^(terrainSystem|terrainEdge|terrainSurface)$/.test(el.name)
       const locked = linkedSetting || pathSetting
@@ -169,6 +170,9 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     accepted = undefined
     tileDiagnostic = undefined
     $('#terrain-inspection').textContent = ''
+    $('#terrain-variant-control').hidden = true
+    $('#terrain-variant-swatches').hidden = true
+    variantCell = undefined
     $('#terrain-preview').replaceChildren()
     $('#terrain-qa').replaceChildren()
     $('#terrain-atlas').hidden = true
@@ -180,6 +184,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
   function cellLabel(x, y, bit) {
     return t('{surface}, column {column}, row {row}', { surface: t(material(bit)), column: x + 1, row: y + 1 })
   }
+  function snapshot() { return { grid:[...draft], variants:structuredClone(variantOverrides??[]) } }
   function remember(before) {
     if (!before) return
     undo.push(before)
@@ -193,6 +198,10 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     const bit = color ?? (row[x] === '1' ? '0' : '1')
     if (bit === row[x]) return false
     draft[y] = row.slice(0, x) + bit + row.slice(x + 1)
+    if(variantOverrides?.length)variantOverrides=variantOverrides.filter(v=>Math.abs(v.x-x)>1||Math.abs(v.y-y)>1)
+    $('#terrain-variant-control').hidden=true
+    $('#terrain-variant-swatches').hidden=true
+    variantCell=undefined
     rows.value = draft.join('\n')
     cell.dataset.bit = bit
     cell.setAttribute('aria-label', cellLabel(x, y, bit))
@@ -439,6 +448,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
   }
   function clearAuthored() {
     authored = authoredData = selectedSlot = undefined
+    variantOverrides=variantCell=undefined
     showBaseTileRepair()
     form.elements.authoredPng.value = ''
     drawAuthored()
@@ -458,6 +468,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     if (target) target.tileId = selectedSlot
     authored = { png: authoredData.png, assignments, backgroundTileId, ...alternateSource(authoredData) }
     authoredData = { ...authoredData, ...authored }
+    variantOverrides=[]
     source = undefined
     drawAuthored()
     void preview()
@@ -498,6 +509,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       ...(baseTiles ? { baseTiles } : source ? { assetId: source } : authored ? { authored } : { system: terrainSystem.value, seed: Number(terrainSeed.value),
         edgeStyle: terrainEdge.value, preset: terrainPreset.value, surface: terrainSurface.value, materialPair: terrainPair.value }),
       ...(rows.value.trim() ? { grid } : {}),
+      ...(!baseTiles&&variantOverrides!==undefined?{variantOverrides}:{}),
     }
   }
   async function preview(baseTiles) {
@@ -515,21 +527,23 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
         const { authored: contract } = result.tileset
         if (!contract || !result.sourceAtlasData) throw Error(t('Generated atlas is missing editable source data.'))
         source = undefined
+        variantOverrides=[]
         selectedSlot = undefined
         authored = { png: result.sourceAtlasData, assignments: contract.assignments, backgroundTileId: contract.backgroundTileId, ...alternateSource(contract) }
         showBaseTileRepair(result.baseTileRepair)
-        args = { authored, grid: result.map.grid }
+        args = { authored, grid: result.map.grid, ...(result.map.variantOverrides?{variantOverrides:result.map.variantOverrides}:{}) }
         $('#base-tiles-panel').open = false
       }
       draft = result.map.grid
+      variantOverrides = result.map.variantOverrides??[]
       rows.value = draft.join('\n')
       authoritativeAuthored(result)
       render(result)
-      tileDiagnostic = { map: result.map, tiles: new Map(result.tileset.tiles.map(tile => [tile.id,tile])) }
+      tileDiagnostic = { map: result.map, authored:!!result.tileset.authored, atlas:result.atlasData, columns:result.tileset.columns, rows:result.tileset.rows, tiles: new Map(result.tileset.tiles.map(tile => [tile.id,tile])) }
       paintGrid()
       if (!result.validation.errors?.length && result.validation.seams === 0 && version === s.version) {
         const { atlasSha256, sha256, grid } = result.map
-        accepted = { args, version, mapKey: JSON.stringify([atlasSha256, sha256.rgba, grid]) }
+        accepted = { args, version, mapKey: JSON.stringify([atlasSha256, sha256.rgba, grid, result.map.variantOverrides??[]]) }
       }
       status(accepted ? 'Preview ready.' : 'Check the terrain before downloading.')
       if (baseTiles && result.baseTileRepair) $('#base-tile-repair').scrollIntoView({ block: 'nearest' })
@@ -745,14 +759,32 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     const {map: result, tiles} = tileDiagnostic
     const id = result.cells[y * result.width + x], tile = tiles.get(id)
     if (!tile) return
-    note.textContent = t('Automatic tile {id} · column {column}, row {row} · {role}', {
+    const manual=(variantOverrides??[]).find(v=>v.x===x&&v.y===y)
+    note.textContent = t(manual?'Manual tile {id} · column {column}, row {row} · {role}':'Automatic tile {id} · column {column}, row {row} · {role}', {
       id, column: x + 1, row: y + 1, role: tile.mask === null ? t('Background') : maskLabel(tile.mask)
     })
+    const choices=[...tiles.values()].filter(v=>v.mask===tile.mask&&v.material===tile.material)
+    const control=$('#terrain-variant-control'), select=form.elements.terrainVariant
+    control.hidden=!tileDiagnostic.authored||choices.length<2
+    variantCell=control.hidden?undefined:{x,y}
+    select.replaceChildren(new Option(t('Automatic selection'),'auto',false,!manual),...choices.map(v=>new Option(t('Tile {id}',{id:v.id}),String(v.id),false,manual?.tileId===v.id)))
+    const swatches=$('#terrain-variant-swatches')
+    swatches.hidden=control.hidden
+    swatches.replaceChildren()
+    if(!control.hidden)for(const choice of choices){
+      const b=document.createElement('button')
+      b.type='button';b.dataset.variantChoice=choice.id;b.title=t('Tile {id}',{id:choice.id})
+      b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',String(manual?.tileId===choice.id))
+      const img=document.createElement('span');img.setAttribute('aria-hidden','true')
+      Object.assign(img.style,{display:'block',width:'32px',height:'32px',imageRendering:'pixelated',backgroundImage:'url("data:image/png;base64,'+tileDiagnostic.atlas+'")',backgroundSize:tileDiagnostic.columns*32+'px '+tileDiagnostic.rows*32+'px',backgroundPosition:-choice.col*32+'px '+-choice.row*32+'px'})
+      b.append(img,document.createTextNode(String(choice.id)));swatches.append(b)
+    }
+
   }
   map.addEventListener('pointerdown', event => {
     const cell = event.target.closest('[data-terrain-cell]')
     if (!cell || !draft || busy || stroke || event.button !== 0 || !dragBrush()) return
-    stroke = { before: [...draft], id: event.pointerId, changed: false, last: cell.dataset.terrainCell }
+    stroke = { before: snapshot(), id: event.pointerId, changed: false, last: cell.dataset.terrainCell }
     map.setPointerCapture(event.pointerId)
     paintAt(...stroke.last.split(',').map(Number))
   })
@@ -775,12 +807,15 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
   form.addEventListener('input', event => {
     if (['baseForeground', 'baseBackground', 'repairBaseEdges', 'generateVariants'].includes(event.target.name)) { controls(); return }
     if (['terrainImport', 'authoredPng', 'authoredRole'].includes(event.target.name) || event.target === brush || event.target === radius) { controls(); return }
+    if(event.target.name==='terrainVariant')return
     if (event.target === rows) {
+      variantOverrides=[]
       undo.length = 0
       draft = undefined
       paintGrid()
     }
     if (event.target === terrainPair) {
+      variantOverrides=[]
       if (path()) {
         waterOptions ??= [terrainSystem.value, terrainEdge.value, terrainSurface.value]
         terrainSystem.value = 'blob47'
@@ -802,11 +837,27 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     if (event.target.name === 'terrainSurface') { void preview(); return }
     invalidate()
   })
+  form.elements.terrainVariant.addEventListener('change',async event=>{
+    if(busy||!variantCell||!accepted)return
+    const {x,y}=variantCell, choice=event.target.value
+    const entries=(variantOverrides??[]).filter(v=>v.x!==x||v.y!==y)
+    if(choice!=='auto')entries.push({x,y,tileId:Number(choice)})
+    if(JSON.stringify(entries)===JSON.stringify(variantOverrides??[]))return
+    remember(snapshot());variantOverrides=entries
+    await preview()
+    if(accepted)inspectCell(x+','+y)
+  })
   form.addEventListener('click', async event => {
     if (busy || !projectCurrent()) return
     const clicked = event.target.closest('button')
     const key = clicked?.dataset.terrain
     const position = clicked?.dataset.terrainCell
+    if(clicked?.dataset.variantChoice!==undefined){
+      const select=form.elements.terrainVariant
+      select.value=clicked.dataset.variantChoice
+      select.dispatchEvent(new Event('change'))
+      return
+    }
     if (clicked?.dataset.authoredCell !== undefined || key === 'authoredSeam') {
       selectedSlot = Number(clicked.dataset.authoredCell ?? clicked.dataset.slot)
       $('#authored-atlas-panel').open = true
@@ -839,10 +890,10 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       if (dragBrush() && event.detail !== 0) return
       if (!draft) return
       if (brush.value === 'toggle') {
-        const before = [...draft]
+        const before = snapshot()
         if (paintCell(clicked)) { remember(before); controls() }
       } else {
-        stroke = { before: [...draft], changed: false }
+        stroke = { before: snapshot(), changed: false }
         paintAt(...position.split(',').map(Number))
         const {before,changed} = stroke
         stroke = undefined
@@ -851,7 +902,8 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       return
     }
     if (key === 'blank' && draft?.some(row => row.includes('1'))) {
-      remember([...draft])
+      remember(snapshot())
+      variantOverrides=[]
       draft = draft.map(row => '0'.repeat(row.length))
       rows.value = draft.join('\n')
       paintGrid()
@@ -859,13 +911,14 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       return
     }
     if (key === 'undo' && undo.length) {
-      draft = undo.pop()
+      { const previous=undo.pop(); draft=previous.grid; variantOverrides=previous.variants }
       rows.value = draft.join('\n')
       paintGrid()
       await preview()
       return
     }
     if (key === 'reset' || key === 'existing') {
+      variantOverrides=undefined
       if (key === 'existing') { clearAuthored(); source = selectedAsset.id }
       rows.value = ''
       undo.length = 0

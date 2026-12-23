@@ -1,6 +1,6 @@
-import { z, id, int, register } from './registry.js'
+import { z, id, int, register, edit } from './registry.js'
 import { bitmap, blit, check, png, decode, region } from './raster.js'
-import { findAsset, digest } from './store.js'
+import { findAsset, digest, editable } from './store.js'
 import { authoredTerrainChoice, layout, maskAt, renderMap, terrainBackgroundTile, terrainSurfaceChoice, terrainVariants, tiles, validateTiles } from './terrain.js'
 import { jsonFile, zip } from './pack.js'
 import { readPackage, decodeReusableZip, reusableData } from './reusable-asset-import.js'
@@ -9,6 +9,7 @@ import { tilesetTiledFiles } from './tileset-tiled.js'
 import { decodeAuthoredPng, readAuthoredAtlas } from './authored-tileset.js'
 import { baseTileAtlas, repairBaseTile } from './base-tile-atlas.js'
 import { organicBoundarySchema } from './organic-boundary.js'
+import {normalizeVariantOverrides,variantOverridesSchema,pruneVariantOverrides,writeVariantOverrides} from './tile-variant-overrides.js'
 
 export const pilotGrid = Object.freeze([
   '11111111000000000000',
@@ -117,10 +118,11 @@ const fields = {
   assetId: id.optional(), grid: gridSchema.optional(), recipe: recipeSchema.optional(),
   surface: z.enum(['original', 'natural']).optional(),
   materialPair: z.enum(['grass-water', 'grass-stone', 'grass-flagstone', 'grass-soil']).optional(),
-  authored: authoredSchema.optional(), baseTiles: baseTilesSchema.optional(),
+  authored: authoredSchema.optional(), baseTiles: baseTilesSchema.optional(), variantOverrides:variantOverridesSchema.optional(),
 }
 const example = { system: 'blob47', seed: 37 }
 function source(ctx, o) {
+  if(o.variantOverrides?.length)check(o.authored||o.baseTiles||o.assetId,'Manual variants require an authored 32px Blob47 map')
   const explicit = o.system !== undefined || o.edgeStyle !== undefined || o.seed !== undefined || o.preset !== undefined || o.surface !== undefined || o.materialPair !== undefined
   check([explicit, !!o.assetId, !!o.recipe, !!o.authored, !!o.baseTiles].filter(Boolean).length <= 1,
     'Choose a pair of base tiles, PNG atlas, stored map, standalone recipe, or generator settings')
@@ -163,7 +165,7 @@ function source(ctx, o) {
     }
     const authored = readAuthoredAtlas(data, assignments, backgroundTileId, variants, distribution, boundary)
     if (o.baseTiles) check(authored.validation.status === 'Passed', 'Generated Blob47 seams failed validation')
-    return { image: authored.image, authored, baseTileRepair, grid: o.grid ?? stonePilotGrid,
+    return { image: authored.image, authored, baseTileRepair, grid: o.grid ?? stonePilotGrid, variantOverrides:o.variantOverrides,
       recipe: recipeSchema.parse({ version: 1, rendererRevision: 4, tileSize, foreground: 'stone', background: 'grass',
         system: 'blob47', edgeStyle: 'rounded', seed: 0, extend: o.authored?.extendEdges??false, preset: 'project', profile: profile(ctx.p.style, true) }) }
   }
@@ -186,9 +188,9 @@ function source(ctx, o) {
       check(layer && info.authored, 'Stored source atlas is missing')
       const authored = readAuthoredAtlas(png(ctx.store.pixels(asset, layer.pixels)),
         info.authored.assignments, info.authored.backgroundTileId, info.authored.variants, info.authored.distribution, info.authored.boundary)
-      return { image: authored.image, authored, grid, recipe, storedMap: map, originalInfo: info, storedAtlas }
+      return { image: authored.image, authored, grid, recipe, storedMap: map, originalInfo: info, storedAtlas, variantOverrides:o.variantOverrides??pruneVariantOverrides(map.variantOverrides,map.grid,grid) }
     }
-    return { image: storedAtlas, grid, recipe, storedMap: map, originalInfo: info }
+    return { image: storedAtlas, grid, recipe, storedMap: map, originalInfo: info, variantOverrides:o.variantOverrides }
   }
   const isPath = ['grass-stone', 'grass-flagstone', 'grass-soil'].includes(o.materialPair)
   const isSoil = o.materialPair === 'grass-soil'
@@ -343,6 +345,14 @@ function inspect(input) {
   }
   cells.forEach((id,i) => blit(recomposed, byId.get(id), (i%width)*tileSize, Math.floor(i/width)*tileSize))
   check(recomposed.data.equals(preview.data), 'Tile IDs do not reproduce the editor preview')
+  const variantOverrides=normalizeVariantOverrides(input.variantOverrides,grid,info)
+  if(variantOverrides.length){
+    check(validation.seams===0&&!validation.errors.length,'Manual variants need a seam-validated atlas')
+    for(const {x,y,tileId} of variantOverrides){
+      cells[y*width+x]=tileId
+      blit(preview,byId.get(tileId),x*tileSize,y*tileSize)
+    }
+  }
   const colors = paletteOf(atlas, recipe.profile)
   const occupied = new Set(entries.map(e => e.id))
   let wrongAlpha = Boolean(colors.partial || colors.opaque !== entries.length * tileSize * tileSize)
@@ -368,7 +378,7 @@ function inspect(input) {
   if (authoredMeta) info.authored = authoredMeta
   const tileset = { schemaVersion: 1, tileSize, system: recipe.system, columns, rows, ...(recipe.rendererRevision >= 3 ? { backgroundTileId } : { waterTileId: backgroundTileId }),
     image: 'atlas.png', lookup, directions, tiles: entries, ...(variants || authored?.distribution ? { variants: variantIds } : {}), ...(transitionIds.size ? { transitionVariants: Object.fromEntries(transitionIds) } : {}), ...(authoredMeta ? { authored: authoredMeta } : {}), recipe, palette: colors.colors, sha256 }
-  const map = { schemaVersion: 1, width, height, tileSize, tileset: 'tileset.json', grid, cells,
+  const map = { schemaVersion: 1, width, height, tileSize, tileset: 'tileset.json', grid, cells, ...(variantOverrides.length?{variantOverrides}:{}),
     atlasSha256: sha256.png, sha256: { png: digest(mapBytes), rgba: rgba(preview) } }
   return { ...input, info, validation, tileset, map, preview, atlas, atlasBytes, mapBytes, sourceBytes }
 }
@@ -379,7 +389,7 @@ function permitted(pilot) {
 function publicResult({ tileset, map, validation }) { return { tileset, map, validation } }
 
 function assertMatchingMap(ctx, pilot, o) {
-  if (!pilot.storedMap || o.grid) return
+  if (!pilot.storedMap || o.grid || o.variantOverrides!==undefined) return
   const { storedMap, preview } = pilot
   const layer = storedMap.layers[0]
   check(storedMap.width === preview.w && storedMap.height === preview.h &&
@@ -465,6 +475,7 @@ function save(ctx, pilot, name) {
   }
   const map = store.add(p, nameBase, 'Environments', [{ name: 'Terrain', image: pilot.preview }], {
     grid: [...pilot.grid], tileSize, atlasId: a.id, references: [a.id],
+    ...(pilot.map.variantOverrides?.length?{variantOverrides:pilot.map.variantOverrides}:{}),
   })
   return { assetId: map.id, atlasId: a.id, ...publicResult(pilot) }
 }
@@ -496,6 +507,21 @@ register('tileset.save', 'Save validated atlas and linked map as two new editabl
     assertMatchingMap(ctx,p,o)
     return save(ctx,p,o.name)
   })
+edit('tilemap.set_variant', 'Set a visual tile choice for one cell in a saved authored Blob47 map. Use null for automatic selection. The grid and other cells are unchanged.',
+  {x:int(0,31),y:int(0,31),tileId:z.union([int(0,55),z.null()])},{x:1,y:1,tileId:49},(ctx,o,a)=>{
+    const before=inspect(source(ctx,{assetId:a.id}))
+    permitted(before);assertMatchingMap(ctx,before,{})
+    check(before.authored,'Manual variants require a saved authored Blob47 map')
+    editable(a,a.layers[0])
+    check(a.grid[o.y]?.[o.x]!==undefined,'Manual variant cell is outside the map')
+    const entries=(a.variantOverrides??[]).filter(v=>v.x!==o.x||v.y!==o.y)
+    if(o.tileId!==null)entries.push({x:o.x,y:o.y,tileId:o.tileId})
+    const after=inspect({...source(ctx,{assetId:a.id}),variantOverrides:entries})
+    permitted(after)
+    writeVariantOverrides(a,after.map.variantOverrides??[])
+    a.layers[0].pixels=ctx.store.put(after.preview)
+    return {changedLayers:[a.layers[0].id],map:after.map}
+  })
 register('tileset.import', 'Import a SpriteForge terrain package after verifying pixels, mapping and metadata; never execute bundled project scripts.',
   { data: reusableData, name }, { data: '<ZIP base64>' }, (ctx,o) => {
     const allowed = new Map([
@@ -522,7 +548,7 @@ register('tileset.import', 'Import a SpriteForge terrain package after verifying
     const isAuthored = recipe.rendererRevision === 4
     check(isAuthored === Boolean(files['source-atlas.png']) && isAuthored === Boolean(tilesetMeta.authored),
       'Terrain package does not include its authored atlas and role assignments')
-    const input = { recipe, grid, image: region(full,0,0,full.w,h) }
+    const input = { recipe, grid, image: region(full,0,0,full.w,h), variantOverrides:mapMeta.variantOverrides }
     if (isAuthored) {
       input.authored = readAuthoredAtlas(files['source-atlas.png'], tilesetMeta.authored.assignments, tilesetMeta.authored.backgroundTileId, tilesetMeta.authored.variants, tilesetMeta.authored.distribution, tilesetMeta.authored.boundary)
       input.image = input.authored.image

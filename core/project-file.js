@@ -13,6 +13,7 @@ import { validateFamilyState, familyPalettes, familyFinishes, familyRecipeNames 
 
 import { brushPresetsSchema, validateBrushPresets } from './prop-brush-preset-schema.js'
 import { protectedRegionsSchema } from './protected-regions.js'
+import {variantOverridesSchema,normalizeVariantOverrides} from './tile-variant-overrides.js'
 import { savedTerrainPathSchema } from './continuous-path-schema.js'
 import { validateSavedTerrainPath } from './continuous-path-materials.js'
 import { validateScenePathOverlay } from './scene-path-overlay.js'
@@ -69,6 +70,7 @@ const asset = z
     selection: hash.optional(),
     protectedRegions: protectedRegionsSchema.optional(),
     terrainPath: savedTerrainPathSchema.optional(),
+    variantOverrides:variantOverridesSchema.optional(),
     references: z.array(id),
     category: label,
   })
@@ -126,6 +128,11 @@ function references(p) {
       'Missing asset reference',
     )
     if (a.atlasId) check(Object.hasOwn(p.assets, a.atlasId), 'Missing tile atlas')
+    if(a.variantOverrides!==undefined){
+      check(a.variantOverrides.length>0&&a.tileSize===32&&a.width===a.grid?.[0]?.length*32&&a.height===a.grid?.length*32,'Invalid saved manual variant map')
+      const normalized=normalizeVariantOverrides(a.variantOverrides,a.grid,p.assets[a.atlasId]?.tileset)
+      check(JSON.stringify(normalized)===JSON.stringify(a.variantOverrides),'Saved manual variant ordering is not canonical')
+    }
     const length = a.width * a.height * 4
     add(a.selection, length)
     check(!a.protectedRegions?.length || (a.width<=256&&a.height<=256), 'Protected regions exceed canvas limits')

@@ -174,7 +174,8 @@ export interface OrganicBoundary {
   backgroundGuideColors?:string[]
   contact?:{ side:'foreground' | 'background'; color:string }
 }
-export type TilesetRequest = { grid?: string[]; expectedVersion?: number } & (
+export interface TileVariantOverride { x:number; y:number; tileId:number }
+export type TilesetRequest = { grid?: string[]; variantOverrides?:TileVariantOverride[]; expectedVersion?: number } & (
   | { assetId: string }
   | { authored: { png: string; assignments?: { mask: number; tileId: number }[]; backgroundTileId?: number; variants?: { mask: number | null; tileId: number }[]; distribution?: 'neighbor'; boundary?: OrganicBoundary } }
   | { baseTiles: ({ foregroundPng: string; backgroundPng: string; foregroundVariantPngs?: string[]; backgroundVariantPngs?: string[] } | { foregroundAssetId: string; backgroundAssetId: string; foregroundVariantAssetIds?: string[]; backgroundVariantAssetIds?: string[] }) & { repairEdges?: boolean; variants?: boolean; boundary?: OrganicBoundary } }
@@ -217,6 +218,7 @@ export interface TilesetResult {
     tileset: 'tileset.json'
     grid: string[]
     cells: number[]
+    variantOverrides?:TileVariantOverride[]
     atlasSha256: string
     sha256: { png: string; rgba: string }
   }

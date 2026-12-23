@@ -22,6 +22,7 @@ import { sample, adapt, materials, texture, library, random } from './content.js
 import { tiles, validateTiles, renderMap, environment, layout } from './terrain.js'
 import { updateClipOrders, validateClip, validateClips } from './clip-edit.js'
 import { terrainStamp, terrainFill } from '../public/draw-geometry.js'
+import {writeVariantOverrides} from './tile-variant-overrides.js'
 import { gameBoxSchema, resolvedSocketSchema, validateGameMetadata } from './game-metadata.js'
 
 const seed = int(0, 2147483647).default(42),
@@ -407,6 +408,7 @@ edit(
         p.style,
       ))
     }
+    if(a.variantOverrides?.length)writeVariantOverrides(a,a.variantOverrides.filter(({x,y})=>!affected.has(y*a.grid[0].length+x)))
     const base = renderMap(a.grid, image, info, p.style, store.pixels(a, layer.pixels), affected)
     layer.pixels = store.put(base)
     return { changedLayers: [layer.id], cells: affected.size }
