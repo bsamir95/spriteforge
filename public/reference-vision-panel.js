@@ -50,7 +50,7 @@ export function openReferenceVision({asset,layer,api,change,sameTarget,manual,t=
   modal.setAttribute('aria-label',t(title))
   modal.style.cssText='width:min(710px,94vw);max-height:88vh;overflow:auto;padding:14px;box-sizing:border-box'
   status.setAttribute('role','status')
-  status.style.cssText='position:sticky;top:0;z-index:2;background:var(--surface,#24242b);border:1px solid var(--border,#54515b);padding:8px;border-radius:6px;margin:8px 0;overflow-wrap:anywhere'
+  status.style.cssText='background:var(--surface,#24242b);border:1px solid var(--border,#54515b);padding:8px;border-radius:6px;margin:8px 0;overflow-wrap:anywhere'
   status.hidden=true
   const notice=(message,show=false)=>{status.textContent=message;status.hidden=!message;if(message&&show)status.scrollIntoView({block:'nearest'})}
   function reportError(message){
