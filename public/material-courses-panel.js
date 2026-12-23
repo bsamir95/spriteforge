@@ -26,7 +26,7 @@ export async function openMaterialBrush({asset,layer,api,change,palette,t=transl
   const ordered=[...palette].sort((a,b)=>lum(a)-lum(b))
   const shadow=select(colors),mid=select(colors),bright=select(colors)
   shadow.value=ordered[0];mid.value=ordered[Math.floor((ordered.length-1)/2)];bright.value=ordered.at(-1)
-  const size=num(11,5,20),density=num(65,25,100),seed=num(0,0,2147483647),scale=num(16,8,40),fractures=num(1,0,2)
+  const size=num(11,5,20),density=num(65,25,100),volume=num(0,0,100),seed=num(0,0,2147483647),scale=num(16,8,40),fractures=num(1,0,2)
   const stoneRamp=Array.from({length:5},(_,i)=>select(i===4?[['','No highlight'],...colors]:colors))
   for(let i=0;i<4;i++)stoneRamp[i].value=ordered[Math.round(i*(ordered.length-1)/3)]
   const light=select([['upper-left','Top left'],['upper-right','Top right']])
@@ -36,12 +36,12 @@ export async function openMaterialBrush({asset,layer,api,change,palette,t=transl
   const safe=async fn=>{if(work.inert)return;work.inert=true;try{await fn()}catch(error){status.textContent=t(error.message??String(error))}finally{work.inert=false}}
   const preview=button('Preview effect',()=>safe(async()=>{
     clear(); if(!sameProject())throw Error(t('Project changed'))
-    if(!(stone?[scale,seed,fractures]:foliage?[size,density,seed]:[course,length]).every(v=>v.reportValidity()))return
+    if(!(stone?[scale,seed,fractures]:foliage?[size,density,volume,seed]:[course,length]).every(v=>v.reportValidity()))return
     const baseColors=[...base.querySelectorAll('input:checked')].map(v=>v.value)
     if(!baseColors.length)throw Error(t('Choose one or more exact base colors.'))
     const args={assetId:asset.id,layerId:layer.id,baseColors,joint:joint.value,...(highlight.value?{highlight:highlight.value}:{}),
       axis:axis.value,course:course.valueAsNumber,length:length.valueAsNumber,light:light.value}
-    const brushArgs={assetId:asset.id,layerId:layer.id,baseColors,shadow:shadow.value,mid:mid.value,highlight:bright.value,size:size.valueAsNumber,density:density.valueAsNumber,seed:seed.valueAsNumber,light:light.value}
+    const brushArgs={assetId:asset.id,layerId:layer.id,baseColors,shadow:shadow.value,mid:mid.value,highlight:bright.value,size:size.valueAsNumber,density:density.valueAsNumber,volume:volume.valueAsNumber,seed:seed.valueAsNumber,light:light.value}
     const stoneArgs={assetId:asset.id,layerId:layer.id,baseColors,ramp:stoneRamp.map(v=>v.value).filter(Boolean),scale:scale.valueAsNumber,seed:seed.valueAsNumber,fractures:fractures.valueAsNumber,light:light.value}
     const steps=[{tool:foliage?'draw.foliage_clusters':stone?'draw.stone_facets':'draw.material_courses',args:stone?stoneArgs:foliage?brushArgs:args}]
     const original=await api('render.preview',{assetId:asset.id})
@@ -60,7 +60,7 @@ export async function openMaterialBrush({asset,layer,api,change,palette,t=transl
     const reviewed=approved;clear()
     await change('workflow.batch',reviewed);dialog.close()
   }));commit.className='primary';commit.disabled=true
-  work.append(el('p','Choose one or more exact base colors.'),base,...(stone||foliage?[el('p','Choose distinct palette tones from dark to light.')]:[]),...(stone?[...stoneRamp.map((v,i)=>field(['Darkest tone','Shadow tone','Main tone','Light tone','Optional highlight color'][i],v)),field('Facet size (px)',scale),field('Fractures',fractures),field('Seed',seed)]:foliage?[field('Shadow color',shadow),field('Midtone color',mid),field('Highlight color',bright),field('Cluster size (px)',size),field('Density (%)',density),field('Seed',seed)]:[field('Joint color',joint),field('Optional highlight color',highlight),field('Course direction',axis),field('Course spacing (px)',course),field('Joint spacing (px)',length)]),field('Light direction',light),preview,commit,pictures)
+  work.append(el('p','Choose one or more exact base colors.'),base,...(stone||foliage?[el('p','Choose distinct palette tones from dark to light.')]:[]),...(stone?[...stoneRamp.map((v,i)=>field(['Darkest tone','Shadow tone','Main tone','Light tone','Optional highlight color'][i],v)),field('Facet size (px)',scale),field('Fractures',fractures),field('Seed',seed)]:foliage?[field('Shadow color',shadow),field('Midtone color',mid),field('Highlight color',bright),field('Cluster size (px)',size),field('Density (%)',density),field('Volumetric light and shade (%)',volume),field('Seed',seed)]:[field('Joint color',joint),field('Optional highlight color',highlight),field('Course direction',axis),field('Course spacing (px)',course),field('Joint spacing (px)',length)]),field('Light direction',light),preview,commit,pictures)
   work.addEventListener('input',clear);work.addEventListener('change',clear)
   dialog.append(el('h2',title),el('p',foliage?'Add lit foliage clusters only inside the selected base colors. Review before applying; one Undo.':stone?'Add stone facets only inside the selected base colors. Review before applying; one Undo.':'Add short stone or wood joints only inside the selected base colors. Review before applying; one Undo.'),work,status,button('Close',()=>dialog.close()))
   dialog.addEventListener('close',()=>dialog.remove(),{once:true})

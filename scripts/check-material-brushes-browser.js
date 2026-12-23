@@ -5,9 +5,10 @@ import { studio } from '../sdk.js'
 
 const server=await testServer();let browser
 const palette=['#21331f','#395337','#64834d','#91ab64','#c4d88b']
+const foliage={tool:'draw.foliage_clusters',name:['Foliage clusters','Yarpaq topaları'],apply:['Apply foliage clusters','Yarpaq topalarını tətbiq et'],
+  args:{shadow:palette[0],mid:palette[2],highlight:palette[4],size:11,density:65,seed:0,light:'upper-left'},seed:true}
 const spec=[
-  {tool:'draw.foliage_clusters',name:['Foliage clusters','Yarpaq topaları'],apply:['Apply foliage clusters','Yarpaq topalarını tətbiq et'],
-    args:{shadow:palette[0],mid:palette[2],highlight:palette[4],size:11,density:65,seed:0,light:'upper-left'},seed:true},
+  foliage,{...foliage,args:{...foliage.args,volume:70}},
   {tool:'draw.stone_facets',name:['Stone facets','Daş səthləri'],apply:['Apply stone facets','Daş səthlərini tətbiq et'],
     args:{ramp:[palette[0],palette[1],palette[3],palette[4]],scale:16,fractures:1,seed:0,light:'upper-left'},seed:true},
 ]
@@ -51,12 +52,24 @@ try{
         await page.waitForFunction(()=>!document.querySelector('dialog[open] button.primary').disabled)
         assert.equal((await read()).version,before.version)
         assert.equal((await read()).result.data,before.result.data)
+        if(brush.tool==='draw.foliage_clusters'){
+          const volume=dialog.getByLabel(az?'Həcmli işıq-kölgə (%)':'Volumetric light and shade (%)',{exact:true})
+          assert.equal(await volume.inputValue(),'0')
+          if(brush.args.volume){
+            const images=dialog.locator('figure img')
+            const initial=await images.last().getAttribute('src')
+            await volume.fill(String(brush.args.volume));assert.ok(await apply.isDisabled())
+            await preview.click();await page.waitForFunction(()=>!document.querySelector('dialog[open] button.primary').disabled)
+            assert.notEqual(await images.last().getAttribute('src'),initial)
+            assert.equal((await read()).version,before.version)
+          }
+        }
         const seed=dialog.locator('input[type=number]').last()
         // Fractures appears before seed, as do size and density.
         await seed.fill('1');assert.ok(await apply.isDisabled());await seed.fill('0')
         await preview.click();await page.waitForFunction(()=>!document.querySelector('dialog[open] button.primary').disabled)
         assert.equal(await dialog.evaluate(e=>e.scrollWidth<=e.clientWidth+1),true)
-        if(process.argv[2])await page.screenshot({path:process.argv[2]+'-'+brush.tool.split('.')[1]+'-'+width+'.png'})
+        if(process.argv[2])await page.screenshot({path:process.argv[2]+'-'+brush.tool.split('.')[1]+(brush.args.volume?'_volume'+brush.args.volume:'')+'-'+width+'.png'})
         await apply.click();await dialog.waitFor({state:'hidden'})
         const after=await read();assert.equal(after.version,before.version+1);assert.equal(after.result.data,native);assert.notEqual(after.result.data,before.result.data)
         await change('history.undo');assert.equal((await read()).result.data,before.result.data)

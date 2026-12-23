@@ -1,5 +1,6 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Volumetric light and shade (%)": ["Həcmli işıq-kölgə (%)","Объёмный свет и тень (%)"],
   "Choose distinct palette tones from dark to light.": ["Tünddən açığa doğru fərqli palitra tonları seçin.","Выберите разные тона палитры от тёмного к светлому."],
   "Add stone facets only inside the selected base colors. Review before applying; one Undo.": ["Yalnız seçilmiş əsas rənglərin daxilinə daş səthləri əlavə edin. Tətbiqdən əvvəl baxın. Bir dəfə Geri al əməliyyatı ilə bərpa olunur.", "Добавьте грани камня только внутри выбранных базовых цветов. Проверьте перед применением; одна отмена."],
   "Add lit foliage clusters only inside the selected base colors. Review before applying; one Undo.": ["Yalnız seçilmiş əsas rənglərin daxilinə işıqlı yarpaq topaları əlavə edin. Tətbiqdən əvvəl baxın. Bir dəfə Geri al əməliyyatı ilə bərpa olunur.", "Добавьте освещённые группы листвы только внутри выбранных базовых цветов. Проверьте перед применением; одна отмена."],
