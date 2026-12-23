@@ -6,9 +6,10 @@ const schemaDescription={
     {name:'part name',materialHint:'unknown',regionIds:['<region id from packet>'],
       geometry:[{op:'add',shape:'rect',x:0,y:0,width:1,height:1},
         {op:'subtract',shape:'polygon',points:[[0,0],[1,0],[0,1]]}]},
+    {name:'other distinct part',materialHint:'unknown',regionIds:['<different region id>']},
   ],
 }
-function packetPrompt(packet){
+export function packetPrompt(packet){
   return [
     'Review the accompanying SpriteForge PNG and metadata. Return ONLY a JSON object, no prose or Markdown.',
     'Propose 2–6 visually distinct, non-overlapping visible parts. Uncertain pixels must remain unassigned; do not invent hidden pixels or guess materials.',
