@@ -1,0 +1,70 @@
+[
+  {
+    "id": "fountain",
+    "sourceType": "external",
+    "author": "Dungeon Crawl Stone Soup contributing artists",
+    "license": "CC0-1.0",
+    "commit": "a6ea1655db5c044829d9eea19a232fa6fcac87b0",
+    "sourcePath": "releases/Nov-2015/dngn/blue_fountain.png",
+    "width": 32,
+    "height": 32,
+    "visibleBBox": [
+      1,
+      0,
+      32,
+      32
+    ],
+    "visibleRGB": 24,
+    "visiblePixels": 663,
+    "opaquePixels": 663,
+    "partialAlphaPixels": 0,
+    "sha256": "5b6f687418bf99cde123b26d194a13c74db5e2c63732ea548e8d3116a0124846",
+    "sourceURL": "https://github.com/crawl/tiles/blob/a6ea1655db5c044829d9eea19a232fa6fcac87b0/releases/Nov-2015/dngn/blue_fountain.png",
+    "licenseURL": "https://github.com/crawl/tiles/blob/a6ea1655db5c044829d9eea19a232fa6fcac87b0/README.md",
+    "unknownLicenseList": "https://github.com/crawl/tiles/blob/a6ea1655db5c044829d9eea19a232fa6fcac87b0/TILES_UNDER_UNKNOWN_LICENSE.md",
+    "sourceOriginalSHA256": "3e442838530de83fa466b0c7d4028fd9bb9590438fbc4783ee681ccfecff54f0",
+    "modifications": "PNG re-encoded losslessly from original RGBA to remove trailing unrecognized stream content; original bytes kept original/blue_fountain.png; no resampling or pixel changes"
+  },
+  {
+    "id": "slate-holdout",
+    "sourceType": "internal",
+    "author": "SpriteForge original commissioned native art",
+    "license": "project original",
+    "commit": "c480cab",
+    "sourcePath": "sample/asset-production-pro/pilot3/slate.png",
+    "width": 56,
+    "height": 52,
+    "visibleBBox": [
+      4,
+      4,
+      54,
+      50
+    ],
+    "visibleRGB": 12,
+    "visiblePixels": 1640,
+    "opaquePixels": 1536,
+    "partialAlphaPixels": 104,
+    "sha256": "54fc1b5997c0a92b03bd8e56d6c3b8ed4f44836ffc755fe53ff00c5a7d93f236"
+  },
+  {
+    "id": "stump-holdout",
+    "sourceType": "internal",
+    "author": "SpriteForge original commissioned native art",
+    "license": "project original",
+    "commit": "c480cab",
+    "sourcePath": "sample/asset-production-pro/pilot16-stump/stump.png",
+    "width": 56,
+    "height": 48,
+    "visibleBBox": [
+      2,
+      4,
+      54,
+      45
+    ],
+    "visibleRGB": 15,
+    "visiblePixels": 1385,
+    "opaquePixels": 1385,
+    "partialAlphaPixels": 0,
+    "sha256": "6e9f0f9a280bdc63b4af1f503d2b703dcf2a332ba99e19f600e38f7997c5e7d5"
+  }
+]

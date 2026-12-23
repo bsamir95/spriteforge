@@ -1,0 +1,5 @@
+# Reconstruction Pro — native holdout
+
+External 32×32 fountain: Dungeon Crawl Stone Soup contributing artists, CC0 [rəsmi release](https://github.com/crawl/tiles/blob/a6ea1655db5c044829d9eea19a232fa6fcac87b0/releases/Nov-2015/dngn/blue_fountain.png) və [license README](https://github.com/crawl/tiles/blob/a6ea1655db5c044829d9eea19a232fa6fcac87b0/README.md). Native RGBA eyni saxlanılıb; PNG-də yanlış trailing bytes olduğundan lossless re-encode; SHA256 manifestdə. Mənbə SpriteForge çəkimi deyil. Test üçün yalnız explicit masonry mask; cyan su və tünd kontur qorunur. 318 selected stone / 345 other opaque. Narrow finish mask 34 px: y27–28, rim y26 və ink xaric. Bunlar insanın seçdiyi role masks, avtomatik material tanıma deyil.
+
+Slate və stump holdouts əvvəlki native müəllif işləridir; dəqiq repo yolu və SHA256 sources.json-da, burada təkrar şəkil nüsxələri yaradılmayıb. Crawl 116-tone əvvəlki [reference holdout](../reference-to-game-holdouts/README.az.md) precise source. Qəbul yalnız actual native1× görünüşdə, source/alpha/protection exact və ölçülmüş fayda. Bütün test materiallarını original müəllif və dəyişiklik qeydləri ilə saxla.
