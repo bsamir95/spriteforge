@@ -1,0 +1,192 @@
+[
+  {
+    "slug": "alder-market-house",
+    "name": "Alder Market House",
+    "plan": {
+      "width": 4,
+      "height": 3,
+      "rooms": [
+        {
+          "id": "shop",
+          "x": 0,
+          "y": 0,
+          "width": 4,
+          "height": 2,
+          "roof": "hip",
+          "wallHeight": 35,
+          "kind": "room"
+        },
+        {
+          "id": "porch",
+          "x": 1,
+          "y": 2,
+          "width": 1,
+          "height": 1,
+          "roof": "shed",
+          "wallHeight": 26,
+          "kind": "porch"
+        }
+      ]
+    },
+    "appearance": {
+      "seed": 17,
+      "cellSize": 24,
+      "roofPitch": 9,
+      "facade": "timber",
+      "palette": {
+        "outline": "#4a3c35",
+        "woodD": "#5b4435",
+        "wood": "#8d6849",
+        "woodL": "#b58c5e",
+        "woodH": "#d4a979",
+        "plasterD": "#b29472",
+        "plaster": "#ceb18c",
+        "plasterL": "#e0c49c",
+        "plasterSide": "#a3876a",
+        "stoneD": "#706b5d",
+        "stone": "#988c75",
+        "stoneL": "#b7a58a",
+        "roofD": "#6c4a42",
+        "roofShade": "#895b49",
+        "roof": "#a26e53",
+        "roofMid": "#b48261",
+        "roofL": "#c28e66",
+        "glassD": "#3c4d4d",
+        "glass": "#63827b",
+        "glassL": "#a3b6a0",
+        "shade": "#4d5942",
+        "brass": "#c7a06a"
+      }
+    }
+  },
+  {
+    "slug": "meadow-storehouse",
+    "name": "Meadow Storehouse",
+    "plan": {
+      "width": 5,
+      "height": 3,
+      "rooms": [
+        {
+          "id": "main",
+          "x": 0,
+          "y": 0,
+          "width": 4,
+          "height": 2,
+          "roof": "gable-x",
+          "wallHeight": 35,
+          "kind": "room"
+        },
+        {
+          "id": "annex",
+          "x": 4,
+          "y": 1,
+          "width": 1,
+          "height": 2,
+          "roof": "shed",
+          "wallHeight": 27,
+          "kind": "room"
+        },
+        {
+          "id": "deck",
+          "x": 1,
+          "y": 2,
+          "width": 2,
+          "height": 1,
+          "roof": "flat",
+          "wallHeight": 12,
+          "kind": "terrace"
+        }
+      ]
+    },
+    "appearance": {
+      "seed": 23,
+      "cellSize": 24,
+      "roofPitch": 10,
+      "facade": "stone",
+      "palette": {
+        "outline": "#4a3c35",
+        "woodD": "#5b4435",
+        "wood": "#8d6849",
+        "woodL": "#b58c5e",
+        "woodH": "#d4a979",
+        "plasterD": "#b29472",
+        "plaster": "#ceb18c",
+        "plasterL": "#e0c49c",
+        "plasterSide": "#a3876a",
+        "stoneD": "#706b5d",
+        "stone": "#988c75",
+        "stoneL": "#b7a58a",
+        "roofD": "#6c4a42",
+        "roofShade": "#895b49",
+        "roof": "#a26e53",
+        "roofMid": "#b48261",
+        "roofL": "#c28e66",
+        "glassD": "#3c4d4d",
+        "glass": "#63827b",
+        "glassL": "#a3b6a0",
+        "shade": "#4d5942",
+        "brass": "#c7a06a"
+      }
+    }
+  },
+  {
+    "slug": "willow-lane-cottage",
+    "name": "Willow Lane Cottage",
+    "plan": {
+      "width": 4,
+      "height": 3,
+      "rooms": [
+        {
+          "id": "main",
+          "x": 0,
+          "y": 0,
+          "width": 3,
+          "height": 2,
+          "roof": "hip",
+          "wallHeight": 35,
+          "kind": "room"
+        },
+        {
+          "id": "wing",
+          "x": 2,
+          "y": 2,
+          "width": 2,
+          "height": 1,
+          "roof": "gable-y",
+          "wallHeight": 30,
+          "kind": "room"
+        }
+      ]
+    },
+    "appearance": {
+      "seed": 40,
+      "cellSize": 24,
+      "roofPitch": 10,
+      "facade": "plaster",
+      "palette": {
+        "outline": "#4a3c35",
+        "woodD": "#5b4435",
+        "wood": "#8d6849",
+        "woodL": "#b58c5e",
+        "woodH": "#d4a979",
+        "plasterD": "#b29472",
+        "plaster": "#ceb18c",
+        "plasterL": "#e0c49c",
+        "plasterSide": "#a3876a",
+        "stoneD": "#706b5d",
+        "stone": "#988c75",
+        "stoneL": "#b7a58a",
+        "roofD": "#6c4a42",
+        "roofShade": "#895b49",
+        "roof": "#a26e53",
+        "roofMid": "#b48261",
+        "roofL": "#c28e66",
+        "glassD": "#3c4d4d",
+        "glass": "#63827b",
+        "glassL": "#a3b6a0",
+        "shade": "#4d5942",
+        "brass": "#c7a06a"
+      }
+    }
+  }
+]
