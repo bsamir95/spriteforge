@@ -375,3 +375,24 @@ export interface ModularAssemblyRecipe {
 }
 export interface ModularAssemblyPreviewRequest { recipe: ModularAssemblyRecipe; expectedVersion: number; projectId?: string }
 export interface ModularAssemblyApplyRequest extends ModularAssemblyPreviewRequest { fingerprint: string }
+
+/** Native repeatable module track; count alters the number of unscaled sections. */
+export interface ModularSpanModule { sourceAssetId: string; layerIds: string[]; name?: string }
+export interface ModularSpanTrack {
+  origin: [number,number]
+  step: [number,number]
+  count?: number
+  start?: ModularSpanModule & { outSocket: string }
+  repeat: ModularSpanModule & { inSocket: string; outSocket: string }
+  end?: ModularSpanModule & { inSocket: string }
+}
+export interface ModularSpanRecipe {
+  name: string; width: number; height: number; category?: string
+  pivot?: [number,number]
+  collision?: { x:number; y:number; width:number; height:number }
+  count: number
+  tracks: ModularSpanTrack[]
+  overlays?: (ModularSpanModule & {x:number;y:number;sourceAnchor?:[number,number]})[]
+}
+export interface ModularSpanPreviewRequest { recipe: ModularSpanRecipe; expectedVersion:number; projectId?:string }
+export interface ModularSpanApplyRequest extends ModularSpanPreviewRequest { fingerprint:string }

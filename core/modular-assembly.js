@@ -10,13 +10,13 @@ const nativePoint=z.tuple([int(0,maxSide),int(0,maxSide)])
 const partFields={sourceAssetId:id,layerIds:z.array(id).min(1).max(8),name:label.optional()}
 const partSchema=z.union([
   z.strictObject({...partFields,x:int(-maxSide,maxSide),y:int(-maxSide,maxSide),sourceAnchor:nativePoint.optional()}),
-  z.strictObject({...partFields,attachment:z.strictObject({parentPart:int(0,11),parentSocket:id,socket:id})})
+  z.strictObject({...partFields,attachment:z.strictObject({parentPart:int(0,23),parentSocket:id,socket:id})})
 ])
 const recipeSchema=z.strictObject({
   name:label,width:int(1,maxSide),height:int(1,maxSide),category:label.default('Props'),
   pivot:nativePoint.optional(),
   collision:z.strictObject({x:int(0,maxSide),y:int(0,maxSide),width:int(1,maxSide),height:int(1,maxSide)}).optional(),
-  parts:z.array(partSchema).min(1).max(12),
+  parts:z.array(partSchema).min(1).max(24),
 })
 const shape={recipe:recipeSchema}
 const example={recipe:{name:'Cottage',width:128,height:112,pivot:[64,100],
