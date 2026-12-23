@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Engine} from '../core/index.js'
-import {bitmap,color,decode,png,set} from '../core/raster.js'
+import {bitmap,color,decode,get,png,set} from '../core/raster.js'
 import {digest} from '../core/store.js'
 
 function fixture(t){
@@ -36,6 +36,14 @@ test('named material mask review, stale conflict, native painting selection and 
  assert.equal(raw('material_masks.save',{...opts,name:'Stale',expectedVersion:review.version,fingerprint:review.result.fingerprint}).ok,false)
  assert.equal(raw('transform.resize',{assetId,width:32,height:24}).ok,false)
  assert.equal(run('material_masks.activate',{assetId,maskId}).result.selectedPixels,12)
+ run('draw.stroke',{assetId,layerId:opts.layerIds[0],kind:'rectangle',filled:true,color:'#935d34',points:[[0,0],[15,11]]})
+ const painted=decode(Buffer.from(run('render.preview',{assetId}).result.data,'base64'))
+ assert.deepEqual(get(painted,3,3),color('#935d34'))
+ assert.deepEqual(get(painted,2,3),color('#664432'))
+ assert.deepEqual(get(painted,8,7),color('#664432'))
+ assert.deepEqual(get(painted,0,0),[0,0,0,0])
+ run('history.undo')
+ assert.equal(run('render.preview',{assetId}).result.data,before)
  run('history.undo')
  assert.equal(run('render.preview',{assetId,selection:true}).result.data,original)
  const port=run('project.export_file').result.data
