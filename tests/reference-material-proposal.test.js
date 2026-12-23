@@ -1,12 +1,20 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Engine} from '../core/index.js'
+import {studio} from '../sdk.js'
+import {testServer} from '../scripts/test-server.js'
+import {mkdtempSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {spawnSync} from 'node:child_process'
+import {Client} from '@modelcontextprotocol/sdk/client/index.js'
+import {StdioClientTransport} from '@modelcontextprotocol/sdk/client/stdio.js'
 import {bitmap,decode,get,png,region,set} from '../core/raster.js'
 import {materialCandidateGroups} from '../core/reference-material-proposal.js'
 
 const decode64=s=>decode(Buffer.from(s,'base64'))
-function fixture(t){
- const e=new Engine(':memory:');t.after(()=>e.store.db.close())
+function fixture(t,database=':memory:'){
+ const e=new Engine(database);t.after(()=>e.store.db.close())
  const call=(tool,args={})=>{const r=e.call(tool,args);assert.ok(r.ok,r.error?.message);return r}
  const seed=(name,art)=>{const a=call('image.import',{name,png:png(art).toString('base64')}).result.asset;return {assetId:a.id,layerId:a.layers[0].id}}
  const select=(input,x,y,width,height)=>call('selection.create_mask',{assetId:input.assetId,mode:'rectangle',x,y,width,height})
@@ -89,6 +97,11 @@ test('confirmed v2 samples can produce material-only masks, no top16 cap, exact 
  assert.ok(p.result.counts.groupsConsidered>16)
  assert.ok(p.result.counts.classifiedPixels>0)
  assert.ok(p.result.groups.length>=2)
+ const local=call('reference_material.preview',{...req,method:'local-prototypes'})
+ assert.equal(local.result.method,'local-prototypes')
+ assert.ok(local.result.eligibility.eligiblePrototypes>=6)
+ assert.notEqual(local.result.fingerprint,p.result.fingerprint)
+ assert.ok(local.result.canApply,JSON.stringify(local.result.counts))
  console.log(JSON.stringify({syntheticCounts:p.result.counts,syntheticGroups:p.result.groups.map(g=>({material:g.material,pixels:g.pixels,regions:g.regions}))}))
  assert.ok(p.result.counts.residualPixels>=2)
  const sheet=decode64(p.result.data)
@@ -144,4 +157,41 @@ test('v2 eligibility excludes relocated exact crops and same-origin evidence; di
  assert.deepEqual(get(sheet,rem.x+11,rem.y+3),get(original,11,3))
  select(target,0,0,1,1)
  assert.equal(e.call('reference_material.apply',{...req,approved:true,fingerprint:p.result.fingerprint}).error.code,'CONFLICT')
+})
+
+test('SDK, CLI, REST and compact/lean MCP eligibility and both material preview methods are byte-identical',async t=>{
+ const dir=mkdtempSync(join(tmpdir(),'sf-material-proposal-')),database=join(dir,'parity.sqlite')
+ const {call,seed,select}=fixture(t,database);t.after(()=>rmSync(dir,{recursive:true,force:true,maxRetries:5,retryDelay:50}))
+ train({call,seed,select})
+ const input=seed('Independent parity candidate',sourceArt())
+ const support=call('reference_material.eligibility',input)
+ const version=support.version,opts={...input,materials:['wood','glass','metal'],expectedVersion:version}
+ const env={...process.env,SPRITEFORGE_DB:database},sdk=studio({database}),client=new Client({name:'material-proposal-parity',version:'1'})
+ const server=await testServer(database)
+ try{
+  await client.connect(new StdioClientTransport({command:process.execPath,args:['mcp.js','--compact','--lean'],env}))
+  for(const [tool,args] of [['reference_material.eligibility',input],['reference_material.preview',opts],['reference_material.preview',{...opts,method:'local-prototypes'}]]){
+   const expected=call(tool,args).result
+   assert.deepEqual((await sdk.call(tool,args)).result,expected)
+   const out=spawnSync(process.execPath,['cli.js',tool,JSON.stringify(args)],{env,encoding:'utf8',maxBuffer:16_000_000})
+   assert.equal(out.status,0,out.stderr||out.stdout)
+   assert.deepEqual(JSON.parse(out.stdout).result,expected)
+   const response=await fetch(server.url+'/api/call',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({tool,args})})
+   assert.equal(response.status,200)
+   assert.deepEqual((await response.json()).result,expected)
+   const {expectedVersion,...rest}=args
+   const remote=await client.callTool({name:'system.invoke',arguments:{tool,args:rest,...(expectedVersion===undefined?{}:{expectedVersion})}})
+   assert.ok(!remote.isError,JSON.stringify(remote.structuredContent?.error))
+   const images=remote.content.filter(c=>c.type==='image')
+   if(expected.data){
+    assert.deepEqual(images.map(i=>i.data),[expected.data])
+    assert.ok(!('data' in remote.structuredContent.result))
+    assert.deepEqual({...remote.structuredContent.result,data:images[0].data},expected)
+   }else{
+    assert.equal(images.length,0)
+    assert.deepEqual(remote.structuredContent.result,expected)
+   }
+  }
+  assert.equal(call('workspace.inspect').version,version)
+ }finally{await client.close();await server.stop();sdk.close()}
 })

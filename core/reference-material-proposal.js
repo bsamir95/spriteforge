@@ -9,7 +9,8 @@ import {asset,id,register,tools,z} from './registry.js'
 // segmentation. Labels come only from reviewed v2 sample records.
 const supportedMaterials=materialAppearanceNames
 const stamp=z.string().regex(/^[a-f0-9]{64}$/)
-const shape={...asset,layerId:id,materials:z.array(z.enum(supportedMaterials)).min(2).max(6)}
+const method=z.enum(['appearance-v2','local-prototypes']).default('appearance-v2')
+const shape={...asset,layerId:id,method,materials:z.array(z.enum(supportedMaterials)).min(2).max(6)}
 const sampleShape={...asset,layerId:id}
 const example={assetId:'reference',layerId:'artwork',materials:['wood','glass']}
 const encode=image=>png(image).toString('base64')
@@ -36,18 +37,31 @@ function independentCount(rows){
   a.appearance.contentHash!==b.appearance.contentHash))
  return Math.max(origins.size,pair?2:0)
 }
-function eligibility(rows,version){
+function prototypeRows(rows){
+ return rows.flatMap(r=>(r.appearanceAdjacencyPrototypes??[]).map(appearance=>({...r,appearance})))
+  .filter(r=>r.appearance?.version===2&&r.appearance.contentHash)
+}
+function eligibility(rows,version,mode='appearance-v2'){
+ const evidence=mode==='local-prototypes'?prototypeRows(rows):rows
+ const uniqueRecords=rs=>new Set(rs.map(r=>r.assetId+'/'+r.id)).size
  const materials=supportedMaterials.map(material=>{
-  const r=rows.filter(x=>x.material===material),independentOrigins=independentCount(r)
-  return {material,examples:r.length,independentOrigins,distinctOrigins:new Set(r.map(x=>x.origin)).size,distinctContentHashes:new Set(r.map(x=>x.appearance.contentHash)).size,eligible:independentOrigins>=2}
+  const r=evidence.filter(x=>x.material===material),independentOrigins=independentCount(r)
+  return {material,examples:uniqueRecords(r),independentOrigins,distinctOrigins:new Set(r.map(x=>x.origin)).size,
+   distinctContentHashes:new Set(r.map(x=>x.appearance.contentHash)).size,eligible:independentOrigins>=2,
+   ...(mode==='local-prototypes'?{prototypes:r.length}:{})}
  })
- return {supportedMaterials,materials,eligibleExamples:rows.length,negativeExamples:rows.filter(r=>r.material==='other').length,
-  eligibleMaterials:materials.filter(m=>m.eligible).map(m=>m.material),reviewedVersion:version}
+ return {method:mode,supportedMaterials,materials,eligibleExamples:uniqueRecords(evidence),negativeExamples:uniqueRecords(evidence.filter(r=>r.material==='other')),
+  eligibleMaterials:materials.filter(m=>m.eligible).map(m=>m.material),reviewedVersion:version,
+  ...(mode==='local-prototypes'?{eligiblePrototypes:evidence.length}:{})}
+}
+function allEligibility(rows,version,mode='appearance-v2'){
+ const support=eligibility(rows,version,mode)
+ return {...support,prototypeEligibility:eligibility(rows,version,'local-prototypes')}
 }
 
 register('reference_material.eligibility',
  'Read-only counts of eligible v2 appearance examples from independent other origins and unique pixel sources. No semantic detection or legacy fallback.',
- sampleShape,{assetId:example.assetId,layerId:example.layerId},(c,o)=>eligibility(sampleRows(c,extractionTarget(c,o)),c.row.version),'read')
+ sampleShape,{assetId:example.assetId,layerId:example.layerId},(c,o)=>allEligibility(sampleRows(c,extractionTarget(c,o)),c.row.version),'read')
 
 function safeSource(source){
  const {w,h,raw,before,others,protection}=source
@@ -99,11 +113,12 @@ function plan(c,o){
  check(o.expectedVersion!==undefined,'Review material appearance at its current project version')
  check(new Set(o.materials).size===o.materials.length,'Choose distinct reviewed material labels')
  const source=extractionTarget(c,o),{a,layer,w,h,raw,sourceFingerprint}=source
- const rows=sampleRows(c,source),support=eligibility(rows,c.row.version)
+ const rows=sampleRows(c,source),support=allEligibility(rows,c.row.version,o.method)
  const {groups:candidates,owner,counts:base}=materialCandidateGroups(source)
  const counts={...base,classifiedPixels:0,residualPixels:base.sourcePixels,abstainedSmallPixels:0,
   abstainedUncertainPixels:0,abstainedSharedPixels:0,omittedBudgetPixels:0,excludedMaterialsPixels:0,
-  groupsConsidered:0,groupsTotal:candidates.length,eligibleExamples:support.eligibleExamples}
+  groupsConsidered:0,groupsTotal:candidates.length,eligibleExamples:support.eligibleExamples,
+  ...(o.method==='local-prototypes'?{eligiblePrototypes:support.eligiblePrototypes}:{})}
  const offers=new Map()
  const ranked=[...candidates].sort((a,b)=>b.queue.length-a.queue.length||a.start-b.start)
  let eligibleCount=0
@@ -114,7 +129,7 @@ function plan(c,o){
   eligibleCount++;counts.groupsConsidered++
   if(support.eligibleMaterials.length<2){counts.abstainedUncertainPixels+=n;continue}
   const descriptor=materialAppearanceFeatures(raw,candidate.queue,candidate.bounds,source.before)
-  const offer=matchMaterialAppearance(descriptor,rows)
+  const offer=matchMaterialAppearance(descriptor,rows,o.method==='local-prototypes'?{local:true,grouping:'adjacency'}:undefined)
   if(!offer||!supportedMaterials.includes(offer.material)){counts.abstainedUncertainPixels+=n;continue}
   offers.set(candidate.index,offer)
  }
@@ -157,7 +172,7 @@ function plan(c,o){
  check(accounted===counts.safePixels,'Material grouping pixel accounting mismatch')
  const reason=support.eligibleMaterials.length<2?'insufficient-examples':groups.length<2?'fewer-than-two-materials':
   counts.residualPixels===0?'no-unassigned-remainder':a.layers.length+groups.length>24?'layer-limit':null
- const metadata={status:reason?'abstain':'ready',canApply:!reason,...(reason?{reason}:{}),groups:groups.map(g=>g.meta),
+ const metadata={method:o.method,status:reason?'abstain':'ready',canApply:!reason,...(reason?{reason}:{}),groups:groups.map(g=>g.meta),
   counts,eligibility:support,reviewedVersion:c.row.version,sourceFingerprint}
  const args={assetId:o.assetId,layerId:o.layerId,mode:'color-family',useExamples:false,expectedVersion:o.expectedVersion,
   parts:groups.map(g=>({name:g.meta.name,mask:encode(g.mask),sourceFingerprint}))}
@@ -174,7 +189,7 @@ function plan(c,o){
 }
 
 register('reference_material.preview',
- 'Experimental local material appearance proposal from confirmed v2 examples only. Groups safe source pixels by bounded local continuity, classifies with reviewed examples and abstains on uncertain or shared boundary ink. Shows exact source, unknown remainder and selected material groups. No semantic part claim, no external call or write.',
+ 'Experimental local material appearance proposal from confirmed v2 examples only. Optional local-prototypes method uses independently reviewed adjacency-scale prototypes, never whole-record fallback. Groups safe source pixels by bounded local continuity, classifies with reviewed examples and abstains on uncertain or shared boundary ink. Shows exact source, unknown remainder and selected material groups. No semantic part claim, no external call or write.',
  shape,example,(c,o)=>{
   const p=plan(c,o)
   return {mimeType:'image/png',fileName:'reference-material-proposal.png',...p.sheet,...p.metadata,fingerprint:p.fingerprint}
