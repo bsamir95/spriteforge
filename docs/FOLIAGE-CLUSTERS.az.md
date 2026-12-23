@@ -6,6 +6,7 @@
 - `shadow`, `mid`, `highlight` – ayrı, tünddən açığa üç rəngli rampa.
 - `size` – topaların 5–20 piksel ölçüsü; `density` – 25–100 sıxlıq; `seed` – deterministik variasiya.
 - `light` – upper-left və ya upper-right.
+- Seçimli `volume` (0–100, standart 0): hər ayrı, 4-qonşulu seçilmiş əsas rəng kütləsində geniş işıq/kölgə bölgüsü. 0 əvvəlki yerli yarpaq topaları üsulunu tam saxlayır; 70 alder və juniper sınağında daha sakit kölgə bölgüsü verdi, lakin əl ilə çəkilmiş budaq və iynəyarpaq qatlarını əvəz etmir.
 - Yarı-şəffaf piksellər, seçim kənarı/deşiklər (4-qonşulu), qorunan piksellər və digər rənglər dəyişdirilmir. Palitra kilidinə dəqiq əməl olunur.
 - Statik, normal qarışdırılan, 100% opacity-li, hizalanmış rastr qatları (maksimum 256×256) üçündür. Animasiya və əyri səhnə proyeksiyası daxil deyil.
 - Eyni əməliyyat SDK, CLI, REST və MCP-də; `workflow.preview` ilə yoxlayıb `workflow.batch` ilə bir əməliyyat kimi tətbiq etmək olar. Bir Undo əvvəlki vəziyyəti bərpa edir.
