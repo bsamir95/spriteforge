@@ -3,10 +3,10 @@ import {check,png} from './raster.js'
 import {findAsset} from './store.js'
 import {prepareSceneProp,prepareSceneStage,sceneSchema} from './scene-stage.js'
 
-const member=z.strictObject({assetId:id,anchor:z.tuple([int(0,256),int(0,256)]),
+export const scenePropVariantMember=z.strictObject({assetId:id,anchor:z.tuple([int(0,256),int(0,256)]),
   collision:z.strictObject({width:int(1,64),height:int(1,64)}).optional(),
   collisionFootprints:z.array(z.strictObject({dx:int(-256,256),dy:int(-256,256),width:int(1,64),height:int(1,64)})).min(1).max(4).optional()})
-const family=z.strictObject({id, members:z.array(member).min(2).max(8)})
+const family=z.strictObject({id, members:z.array(scenePropVariantMember).min(2).max(8)})
 const fields={scene:sceneSchema.optional(),assetId:id.optional(),families:z.array(family).min(1).max(8),
   seed:int(0,2147483647).default(42),maxNeighborDistance:int(1,1024).default(96)}
 const same=(a,b)=>JSON.stringify(a??null)===JSON.stringify(b??null)
