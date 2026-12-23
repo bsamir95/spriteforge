@@ -71,3 +71,24 @@ test('prop kit diagnostic agrees across SDK CLI REST compact MCP',async t=>{
   assert.ok(!mcp.isError,JSON.stringify(mcp));assert.deepEqual(mcp.structuredContent.result,expected)
  }finally{await client.close();await server.stop();sdk.close()}
 })
+
+test('actual Alder Trail 7-prop editable scene preserves shared scale, palette, and authored proportion ranges',async t=>{
+ const {readFileSync}=await import('node:fs')
+ const engine=new Engine(':memory:');t.after(()=>engine.store.db.close())
+ const dir='sample/asset-production-pro/pilot3/'
+ const load=engine.call('project.import_file',{data:readFileSync(dir+'alder-trail.spriteforge').toString('base64')})
+ assert.ok(load.ok,load.error?.message)
+ const projectId=load.result.id,manifest=JSON.parse(readFileSync(dir+'manifest.json'))
+ const layout=JSON.parse(readFileSync('scripts/fixtures/asset-production/pilot3-layout.json'))
+ const roles=new Map(manifest.records.map(r=>[r.role,r.assetId]))
+ const items=Object.entries(layout.review).map(([role,range])=>({assetId:roles.get(role),...range}))
+ const r=engine.call('quality.review_prop_kit',{projectId,items})
+ assert.ok(r.ok,r.error?.message)
+ assert.equal(r.result.count,7);assert.equal(r.result.validation.status,'Passed')
+ assert.equal(r.result.validation.visual,'Human Review Required')
+ assert.deepEqual(r.result,JSON.parse(readFileSync(dir+'kit-review.json')))
+ for(const p of r.result.items){
+  assert.equal(p.outsidePalettePixels,0)
+  assert.deepEqual(p.metadata,{pixelScale:1,tileSize:32,worldScale:32,perspective:'Three-quarter'})
+ }
+})
