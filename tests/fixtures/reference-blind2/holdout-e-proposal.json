@@ -1,0 +1,47 @@
+{
+  "parts": [
+    {
+      "name": "Glass dome and reflected light",
+      "materialHint": "glass",
+      "regionIds": [
+        "region-1158",
+        "region-1194",
+        "region-933",
+        "region-1024"
+      ]
+    },
+    {
+      "name": "Top cap and side trim",
+      "materialHint": "unknown",
+      "regionIds": [
+        "region-527",
+        "region-798"
+      ]
+    },
+    {
+      "name": "Wooden pedestal base",
+      "materialHint": "wood",
+      "regionIds": [
+        "region-2306",
+        "region-2284"
+      ]
+    },
+    {
+      "name": "Soil bed",
+      "materialHint": "unknown",
+      "regionIds": [
+        "region-1821",
+        "region-1810",
+        "region-1942"
+      ]
+    },
+    {
+      "name": "Plant leaves",
+      "materialHint": "foliage",
+      "regionIds": [
+        "region-971",
+        "region-985"
+      ]
+    }
+  ]
+}

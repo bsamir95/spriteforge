@@ -1,0 +1,39 @@
+{
+  "parts": [
+    {
+      "name": "Telescope barrel and rear end cap",
+      "materialHint": "metal",
+      "regionIds": [
+        "region-427",
+        "region-1295",
+        "region-536",
+        "region-699"
+      ]
+    },
+    {
+      "name": "Front lens",
+      "materialHint": "glass",
+      "regionIds": [
+        "region-431"
+      ]
+    },
+    {
+      "name": "Tripod legs",
+      "materialHint": "wood",
+      "regionIds": [
+        "region-1937",
+        "region-2040",
+        "region-2149",
+        "region-1986"
+      ]
+    },
+    {
+      "name": "Tripod mount and adjustment knob",
+      "materialHint": "unknown",
+      "regionIds": [
+        "region-1489",
+        "region-1661"
+      ]
+    }
+  ]
+}
