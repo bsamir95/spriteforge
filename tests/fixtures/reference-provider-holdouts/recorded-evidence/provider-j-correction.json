@@ -1,0 +1,382 @@
+{
+  "mimeType": "image/png",
+  "fileName": "reference-vision-correction-packet.png",
+  "width": 56,
+  "height": 56,
+  "layout": {
+    "width": 428,
+    "height": 242,
+    "columns": 3,
+    "rows": 2,
+    "gap": 6,
+    "cells": [
+      {
+        "kind": "source",
+        "name": "Native source",
+        "x": 0,
+        "y": 0,
+        "width": 56,
+        "height": 56,
+        "originX": 0,
+        "originY": 0,
+        "scale": 1
+      },
+      {
+        "kind": "residual",
+        "name": "Unassigned remainder",
+        "x": 62,
+        "y": 0,
+        "width": 56,
+        "height": 56,
+        "originX": 62,
+        "originY": 0,
+        "scale": 1
+      },
+      {
+        "kind": "grid",
+        "name": "Native coordinate diagnostics",
+        "x": 186,
+        "y": 0,
+        "width": 242,
+        "height": 242,
+        "originX": 204,
+        "originY": 18,
+        "scale": 4,
+        "step": 8
+      },
+      {
+        "kind": "mask",
+        "name": "Stone fountain and bowl",
+        "x": 124,
+        "y": 0,
+        "width": 56,
+        "height": 56,
+        "originX": 124,
+        "originY": 0,
+        "scale": 1
+      },
+      {
+        "kind": "mask",
+        "name": "Brass water spout",
+        "x": 0,
+        "y": 62,
+        "width": 56,
+        "height": 56,
+        "originX": 0,
+        "originY": 62,
+        "scale": 1
+      },
+      {
+        "kind": "mask",
+        "name": "Flowing and pooled water",
+        "x": 62,
+        "y": 62,
+        "width": 56,
+        "height": 56,
+        "originX": 62,
+        "originY": 62,
+        "scale": 1
+      },
+      {
+        "kind": "mask",
+        "name": "Moss patches",
+        "x": 124,
+        "y": 62,
+        "width": 56,
+        "height": 56,
+        "originX": 124,
+        "originY": 62,
+        "scale": 1
+      }
+    ]
+  },
+  "reviewFingerprint": "a098f0f69c93567454815bed2bbb49b8acde32c7f8dca8fb4d0efee8fb89cd30",
+  "fingerprint": "a098f0f69c93567454815bed2bbb49b8acde32c7f8dca8fb4d0efee8fb89cd30",
+  "packetFingerprint": "dc6866c675300096efc0c4f875e1ab542be81289544105297df3045f69dde19d",
+  "sourceFingerprint": "0f5cbf0258134575e2e745d849f46638982ec38442147295890578082312ce79",
+  "reviewedVersion": 7,
+  "parts": [
+    {
+      "name": "Stone fountain and bowl",
+      "source": "mask",
+      "maskSha256": "e7a60ab26f3dbbcd849ab4efd4342d79a14beba298df8d9b9daa806e8af3267c",
+      "pixels": 1036,
+      "bounds": {
+        "x": 3,
+        "y": 4,
+        "w": 48,
+        "h": 49
+      },
+      "materialHint": "stone",
+      "omittedTransparentPixels": 0,
+      "omittedProtectedPixels": 0
+    },
+    {
+      "name": "Brass water spout",
+      "source": "mask",
+      "maskSha256": "fca70989d0cd2e2e41117eb2c5850c4cf10b4d1af904299e9581843b6c762dc8",
+      "pixels": 65,
+      "bounds": {
+        "x": 23,
+        "y": 19,
+        "w": 15,
+        "h": 7
+      },
+      "materialHint": "metal",
+      "omittedTransparentPixels": 0,
+      "omittedProtectedPixels": 2
+    },
+    {
+      "name": "Flowing and pooled water",
+      "source": "mask",
+      "maskSha256": "0c88a22ed2b99082409f26a844b3794bf8f3d7a1a06f19253d48ce433bb10712",
+      "pixels": 318,
+      "bounds": {
+        "x": 8,
+        "y": 25,
+        "w": 37,
+        "h": 21
+      },
+      "materialHint": "water",
+      "omittedTransparentPixels": 0,
+      "omittedProtectedPixels": 3
+    },
+    {
+      "name": "Moss patches",
+      "source": "mask",
+      "maskSha256": "4d57af5e9e968d6d3da870be2b04972fd64de0bb529479fa94a23a24abcf9ca5",
+      "pixels": 9,
+      "bounds": {
+        "x": 9,
+        "y": 44,
+        "w": 34,
+        "h": 3
+      },
+      "materialHint": "foliage",
+      "omittedTransparentPixels": 0,
+      "omittedProtectedPixels": 0
+    }
+  ],
+  "proposal": [
+    {
+      "name": "Stone fountain and bowl",
+      "materialHint": "stone",
+      "regionIds": [
+        "region-1752",
+        "region-247",
+        "region-359",
+        "region-806",
+        "region-1415"
+      ]
+    },
+    {
+      "name": "Brass water spout",
+      "materialHint": "metal",
+      "regionIds": [
+        "region-1088",
+        "region-1155"
+      ]
+    },
+    {
+      "name": "Flowing and pooled water",
+      "materialHint": "water",
+      "regionIds": [
+        "region-1715",
+        "region-2089",
+        "region-1435",
+        "region-1547"
+      ]
+    },
+    {
+      "name": "Moss patches",
+      "materialHint": "foliage",
+      "regionIds": [
+        "region-2560",
+        "region-2473"
+      ]
+    }
+  ],
+  "regions": [
+    {
+      "id": "region-1752",
+      "pixels": 349,
+      "bounds": {
+        "x": 5,
+        "y": 31,
+        "w": 44,
+        "h": 20
+      }
+    },
+    {
+      "id": "region-247",
+      "pixels": 340,
+      "bounds": {
+        "x": 3,
+        "y": 4,
+        "w": 48,
+        "h": 49
+      }
+    },
+    {
+      "id": "region-359",
+      "pixels": 279,
+      "bounds": {
+        "x": 12,
+        "y": 6,
+        "w": 27,
+        "h": 25
+      }
+    },
+    {
+      "id": "region-1715",
+      "pixels": 244,
+      "bounds": {
+        "x": 8,
+        "y": 30,
+        "w": 37,
+        "h": 16
+      }
+    },
+    {
+      "id": "region-697",
+      "pixels": 110,
+      "bounds": {
+        "x": 18,
+        "y": 12,
+        "w": 17,
+        "h": 16
+      }
+    },
+    {
+      "id": "region-806",
+      "pixels": 62,
+      "bounds": {
+        "x": 20,
+        "y": 14,
+        "w": 12,
+        "h": 12
+      }
+    },
+    {
+      "id": "region-1088",
+      "pixels": 56,
+      "bounds": {
+        "x": 23,
+        "y": 19,
+        "w": 13,
+        "h": 7
+      }
+    },
+    {
+      "id": "region-2089",
+      "pixels": 47,
+      "bounds": {
+        "x": 14,
+        "y": 37,
+        "w": 24,
+        "h": 3
+      }
+    },
+    {
+      "id": "region-1435",
+      "pixels": 16,
+      "bounds": {
+        "x": 34,
+        "y": 25,
+        "w": 5,
+        "h": 9
+      }
+    },
+    {
+      "id": "region-1547",
+      "pixels": 14,
+      "bounds": {
+        "x": 35,
+        "y": 27,
+        "w": 3,
+        "h": 9
+      }
+    },
+    {
+      "id": "region-1155",
+      "pixels": 11,
+      "bounds": {
+        "x": 35,
+        "y": 20,
+        "w": 3,
+        "h": 6
+      }
+    },
+    {
+      "id": "region-1415",
+      "pixels": 6,
+      "bounds": {
+        "x": 15,
+        "y": 25,
+        "w": 3,
+        "h": 2
+      }
+    },
+    {
+      "id": "region-2560",
+      "pixels": 5,
+      "bounds": {
+        "x": 40,
+        "y": 45,
+        "w": 3,
+        "h": 2
+      }
+    },
+    {
+      "id": "region-2473",
+      "pixels": 4,
+      "bounds": {
+        "x": 9,
+        "y": 44,
+        "w": 3,
+        "h": 2
+      }
+    }
+  ],
+  "omitProtected": true,
+  "refineContours": false,
+  "diagnosis": {
+    "guardedPixels": 5,
+    "otherLayerPixels": 0,
+    "overlappingLayerPixels": 0,
+    "uncertainPixels": 0,
+    "unsafePixels": 5,
+    "unassignedSafePixels": 116,
+    "unassignedUnsafeSourcePixels": 5,
+    "visibleResidualPixels": 121,
+    "overlapBetweenPartsPixels": 0,
+    "selectedPixels": 1428,
+    "residualPixels": 121,
+    "omittedProtectedPixels": 5,
+    "omittedTransparentPixels": 0
+  },
+  "legend": {
+    "guarded": "#f255a6",
+    "overlappingLayer": "#ffae47",
+    "uncertain": "#a98bff",
+    "unassignedSafe": "#5de4d3",
+    "selectedMask": "#ffffff"
+  },
+  "allowedMaterials": [
+    "wood",
+    "stone",
+    "metal",
+    "glass",
+    "water",
+    "fabric",
+    "foliage",
+    "leather",
+    "ceramic",
+    "roof-tile",
+    "paper",
+    "liquid",
+    "unknown"
+  ],
+  "coordinateMeaning": "Native pixel edges, top-left origin. Source, residual and masks are 1:1; the grid is nearest-neighbor with labeled coordinates. Diagnostic classes may overlap; colors prioritize guard, overlap, uncertainty, then safe unassigned source. A safe residual pixel is not a semantic assignment.",
+  "prompt": "Perform ONE bounded second-pass geometry correction of the reviewed parts. Use the native source, unassigned remainder, coordinate grid, and per-part masks. Do not invent missing pixels or infer material certainty. Magenta is saved protection; amber is another visible layer; violet is partial-alpha or otherwise non-contributing source; never add these pixels. Cyan marks safe unassigned source pixels, not an automatic instruction to select them. Keep uncertain or unrelated pixels unassigned. Preserve the complete 2–6 named part list and use only existing region IDs or ordered native rect/polygon add/subtract geometry. Rectangle edges are half-open and polygons test pixel centers. Keep each part distinct, in bounds and nonempty; leave residual source pixels. Return exactly one JSON object { \"packetFingerprint\": \"<same packetFingerprint>\", \"reviewFingerprint\": \"<same reviewFingerprint>\", \"parts\": [<complete revised proposal>] } without prose or markdown. Do not apply or approve anything; the caller must locally review the revised parts again."
+}

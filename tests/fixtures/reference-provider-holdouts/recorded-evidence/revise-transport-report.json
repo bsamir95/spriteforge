@@ -1,0 +1,39 @@
+{
+  "mock": true,
+  "calls": 3,
+  "report": {
+    "provider-i": {
+      "status": "revised-ready",
+      "selected": 1024,
+      "residual": 270,
+      "sourceUnchanged": true,
+      "guardPreserved": true,
+      "compositeExact": true,
+      "undo": true,
+      "localReviewOnly": false,
+      "mockReplay": true
+    },
+    "provider-j": {
+      "status": "revised-ready",
+      "selected": 1538,
+      "residual": 11,
+      "sourceUnchanged": true,
+      "guardPreserved": true,
+      "compositeExact": true,
+      "undo": true,
+      "localReviewOnly": false,
+      "mockReplay": true
+    },
+    "provider-k": {
+      "status": "revised-ready",
+      "selected": 951,
+      "residual": 828,
+      "sourceUnchanged": true,
+      "guardPreserved": true,
+      "compositeExact": true,
+      "undo": true,
+      "localReviewOnly": false,
+      "mockReplay": true
+    }
+  }
+}

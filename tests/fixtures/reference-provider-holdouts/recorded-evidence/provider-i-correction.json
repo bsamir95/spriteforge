@@ -1,0 +1,404 @@
+{
+  "mimeType": "image/png",
+  "fileName": "reference-vision-correction-packet.png",
+  "width": 56,
+  "height": 56,
+  "layout": {
+    "width": 428,
+    "height": 242,
+    "columns": 3,
+    "rows": 2,
+    "gap": 6,
+    "cells": [
+      {
+        "kind": "source",
+        "name": "Native source",
+        "x": 0,
+        "y": 0,
+        "width": 56,
+        "height": 56,
+        "originX": 0,
+        "originY": 0,
+        "scale": 1
+      },
+      {
+        "kind": "residual",
+        "name": "Unassigned remainder",
+        "x": 62,
+        "y": 0,
+        "width": 56,
+        "height": 56,
+        "originX": 62,
+        "originY": 0,
+        "scale": 1
+      },
+      {
+        "kind": "grid",
+        "name": "Native coordinate diagnostics",
+        "x": 186,
+        "y": 0,
+        "width": 242,
+        "height": 242,
+        "originX": 204,
+        "originY": 18,
+        "scale": 4,
+        "step": 8
+      },
+      {
+        "kind": "mask",
+        "name": "Sewing machine housing and wheel",
+        "x": 124,
+        "y": 0,
+        "width": 56,
+        "height": 56,
+        "originX": 124,
+        "originY": 0,
+        "scale": 1
+      },
+      {
+        "kind": "mask",
+        "name": "Wooden platform and legs",
+        "x": 0,
+        "y": 62,
+        "width": 56,
+        "height": 56,
+        "originX": 0,
+        "originY": 62,
+        "scale": 1
+      },
+      {
+        "kind": "mask",
+        "name": "Draped cloth",
+        "x": 62,
+        "y": 62,
+        "width": 56,
+        "height": 56,
+        "originX": 62,
+        "originY": 62,
+        "scale": 1
+      },
+      {
+        "kind": "mask",
+        "name": "Teal bottle",
+        "x": 124,
+        "y": 62,
+        "width": 56,
+        "height": 56,
+        "originX": 124,
+        "originY": 62,
+        "scale": 1
+      }
+    ]
+  },
+  "reviewFingerprint": "f49accc7a73b770fc55acef980ec147ac3e4b24cf52295d29764b515064b227a",
+  "fingerprint": "f49accc7a73b770fc55acef980ec147ac3e4b24cf52295d29764b515064b227a",
+  "packetFingerprint": "aa892118e5d0bab2f279b180d143f609a16455b20c2793fe7fc45893f6d0a112",
+  "sourceFingerprint": "d5d62d8ae389801366976c52269e37056b994d4f1bf9dccd59bc6dec23afb971",
+  "reviewedVersion": 7,
+  "parts": [
+    {
+      "name": "Sewing machine housing and wheel",
+      "source": "mask",
+      "maskSha256": "8448f639730a9a6de1f22e8ea846fc0aeb7ea73fe4e39abca2534a08feb458af",
+      "pixels": 713,
+      "bounds": {
+        "x": 12,
+        "y": 7,
+        "w": 39,
+        "h": 34
+      },
+      "materialHint": "metal",
+      "omittedTransparentPixels": 0,
+      "omittedProtectedPixels": 0
+    },
+    {
+      "name": "Wooden platform and legs",
+      "source": "mask",
+      "maskSha256": "81f100e37a5b9db93b797009c6e3769b97c32e7297a8704ed6665d75b6d6220d",
+      "pixels": 194,
+      "bounds": {
+        "x": 7,
+        "y": 38,
+        "w": 43,
+        "h": 13
+      },
+      "materialHint": "wood",
+      "omittedTransparentPixels": 0,
+      "omittedProtectedPixels": 0
+    },
+    {
+      "name": "Draped cloth",
+      "source": "mask",
+      "maskSha256": "28451e214453858363f43802675ad2932da112e5f0cf2cb0e2ecde748acac276",
+      "pixels": 71,
+      "bounds": {
+        "x": 17,
+        "y": 37,
+        "w": 12,
+        "h": 9
+      },
+      "materialHint": "fabric",
+      "omittedTransparentPixels": 0,
+      "omittedProtectedPixels": 2
+    },
+    {
+      "name": "Teal bottle",
+      "source": "mask",
+      "maskSha256": "bd2423e493dfbab0995a982e64698d3f32ae6d248c675029e7c9c1084491c258",
+      "pixels": 37,
+      "bounds": {
+        "x": 5,
+        "y": 29,
+        "w": 7,
+        "h": 7
+      },
+      "materialHint": "glass",
+      "omittedTransparentPixels": 0,
+      "omittedProtectedPixels": 0
+    }
+  ],
+  "proposal": [
+    {
+      "name": "Sewing machine housing and wheel",
+      "materialHint": "metal",
+      "regionIds": [
+        "region-411",
+        "region-580",
+        "region-881",
+        "region-1829",
+        "region-1136",
+        "region-1051"
+      ]
+    },
+    {
+      "name": "Wooden platform and legs",
+      "materialHint": "wood",
+      "regionIds": [
+        "region-2169",
+        "region-2228",
+        "region-2230",
+        "region-2360",
+        "region-2136",
+        "region-2556"
+      ]
+    },
+    {
+      "name": "Draped cloth",
+      "materialHint": "fabric",
+      "regionIds": [
+        "region-2089",
+        "region-2324"
+      ]
+    },
+    {
+      "name": "Teal bottle",
+      "materialHint": "glass",
+      "regionIds": [
+        "region-1630"
+      ]
+    }
+  ],
+  "regions": [
+    {
+      "id": "region-411",
+      "pixels": 478,
+      "bounds": {
+        "x": 12,
+        "y": 7,
+        "w": 39,
+        "h": 34
+      }
+    },
+    {
+      "id": "region-1740",
+      "pixels": 147,
+      "bounds": {
+        "x": 4,
+        "y": 31,
+        "w": 32,
+        "h": 20
+      }
+    },
+    {
+      "id": "region-580",
+      "pixels": 124,
+      "bounds": {
+        "x": 16,
+        "y": 10,
+        "w": 23,
+        "h": 8
+      }
+    },
+    {
+      "id": "region-881",
+      "pixels": 53,
+      "bounds": {
+        "x": 40,
+        "y": 15,
+        "w": 8,
+        "h": 13
+      }
+    },
+    {
+      "id": "region-2089",
+      "pixels": 53,
+      "bounds": {
+        "x": 17,
+        "y": 37,
+        "w": 12,
+        "h": 7
+      }
+    },
+    {
+      "id": "region-2169",
+      "pixels": 48,
+      "bounds": {
+        "x": 30,
+        "y": 38,
+        "w": 15,
+        "h": 5
+      }
+    },
+    {
+      "id": "region-2228",
+      "pixels": 39,
+      "bounds": {
+        "x": 30,
+        "y": 39,
+        "w": 17,
+        "h": 6
+      }
+    },
+    {
+      "id": "region-2230",
+      "pixels": 38,
+      "bounds": {
+        "x": 36,
+        "y": 39,
+        "w": 14,
+        "h": 12
+      }
+    },
+    {
+      "id": "region-1630",
+      "pixels": 37,
+      "bounds": {
+        "x": 5,
+        "y": 29,
+        "w": 7,
+        "h": 7
+      }
+    },
+    {
+      "id": "region-2360",
+      "pixels": 32,
+      "bounds": {
+        "x": 8,
+        "y": 42,
+        "w": 9,
+        "h": 8
+      }
+    },
+    {
+      "id": "region-1829",
+      "pixels": 27,
+      "bounds": {
+        "x": 29,
+        "y": 32,
+        "w": 10,
+        "h": 4
+      }
+    },
+    {
+      "id": "region-2136",
+      "pixels": 22,
+      "bounds": {
+        "x": 7,
+        "y": 38,
+        "w": 9,
+        "h": 5
+      }
+    },
+    {
+      "id": "region-2324",
+      "pixels": 20,
+      "bounds": {
+        "x": 19,
+        "y": 41,
+        "w": 10,
+        "h": 5
+      }
+    },
+    {
+      "id": "region-1136",
+      "pixels": 18,
+      "bounds": {
+        "x": 15,
+        "y": 20,
+        "w": 3,
+        "h": 8
+      }
+    },
+    {
+      "id": "region-2556",
+      "pixels": 15,
+      "bounds": {
+        "x": 36,
+        "y": 45,
+        "w": 3,
+        "h": 5
+      }
+    },
+    {
+      "id": "region-1051",
+      "pixels": 13,
+      "bounds": {
+        "x": 42,
+        "y": 18,
+        "w": 3,
+        "h": 8
+      }
+    }
+  ],
+  "omitProtected": true,
+  "refineContours": false,
+  "diagnosis": {
+    "guardedPixels": 3,
+    "otherLayerPixels": 0,
+    "overlappingLayerPixels": 0,
+    "uncertainPixels": 0,
+    "unsafePixels": 3,
+    "unassignedSafePixels": 276,
+    "unassignedUnsafeSourcePixels": 3,
+    "visibleResidualPixels": 279,
+    "overlapBetweenPartsPixels": 0,
+    "selectedPixels": 1015,
+    "residualPixels": 279,
+    "omittedProtectedPixels": 2,
+    "omittedTransparentPixels": 0
+  },
+  "legend": {
+    "guarded": "#f255a6",
+    "overlappingLayer": "#ffae47",
+    "uncertain": "#a98bff",
+    "unassignedSafe": "#5de4d3",
+    "selectedMask": "#ffffff"
+  },
+  "allowedMaterials": [
+    "wood",
+    "stone",
+    "metal",
+    "glass",
+    "water",
+    "fabric",
+    "foliage",
+    "leather",
+    "ceramic",
+    "roof-tile",
+    "paper",
+    "liquid",
+    "unknown"
+  ],
+  "coordinateMeaning": "Native pixel edges, top-left origin. Source, residual and masks are 1:1; the grid is nearest-neighbor with labeled coordinates. Diagnostic classes may overlap; colors prioritize guard, overlap, uncertainty, then safe unassigned source. A safe residual pixel is not a semantic assignment.",
+  "prompt": "Perform ONE bounded second-pass geometry correction of the reviewed parts. Use the native source, unassigned remainder, coordinate grid, and per-part masks. Do not invent missing pixels or infer material certainty. Magenta is saved protection; amber is another visible layer; violet is partial-alpha or otherwise non-contributing source; never add these pixels. Cyan marks safe unassigned source pixels, not an automatic instruction to select them. Keep uncertain or unrelated pixels unassigned. Preserve the complete 2–6 named part list and use only existing region IDs or ordered native rect/polygon add/subtract geometry. Rectangle edges are half-open and polygons test pixel centers. Keep each part distinct, in bounds and nonempty; leave residual source pixels. Return exactly one JSON object { \"packetFingerprint\": \"<same packetFingerprint>\", \"reviewFingerprint\": \"<same reviewFingerprint>\", \"parts\": [<complete revised proposal>] } without prose or markdown. Do not apply or approve anything; the caller must locally review the revised parts again."
+}

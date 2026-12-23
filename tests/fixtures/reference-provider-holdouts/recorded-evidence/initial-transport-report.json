@@ -1,0 +1,21 @@
+{
+  "mock": true,
+  "calls": 3,
+  "report": {
+    "provider-i": {
+      "status": "ready",
+      "validated": true,
+      "sourceUnchanged": true
+    },
+    "provider-j": {
+      "status": "ready",
+      "validated": true,
+      "sourceUnchanged": true
+    },
+    "provider-k": {
+      "status": "ready",
+      "validated": true,
+      "sourceUnchanged": true
+    }
+  }
+}

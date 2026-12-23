@@ -1,0 +1,799 @@
+{
+  "provider-i": {
+    "suggest": {
+      "accepted": true,
+      "scores": [
+        {
+          "name": "Sewing machine housing and wheel",
+          "hint": "metal",
+          "selected": 713,
+          "materialCorrect": 695,
+          "materialWrong": 18,
+          "owners": {
+            "iron-body": 442,
+            "wheel": 203,
+            "mechanism": 50,
+            "fabric": 12,
+            "wood-base": 6
+          }
+        },
+        {
+          "name": "Wooden platform and legs",
+          "hint": "wood",
+          "selected": 194,
+          "materialCorrect": 194,
+          "materialWrong": 0,
+          "owners": {
+            "wood-base": 194
+          }
+        },
+        {
+          "name": "Draped cloth",
+          "hint": "fabric",
+          "selected": 71,
+          "materialCorrect": 71,
+          "materialWrong": 0,
+          "owners": {
+            "fabric": 71
+          }
+        },
+        {
+          "name": "Teal bottle",
+          "hint": "glass",
+          "selected": 37,
+          "materialCorrect": 37,
+          "materialWrong": 0,
+          "owners": {
+            "glass-bottle": 37
+          }
+        }
+      ],
+      "componentGroups": [
+        {
+          "name": "Sewing machine housing and wheel",
+          "labels": [
+            "iron-body",
+            "wheel",
+            "ornament",
+            "mechanism"
+          ],
+          "tp": 695,
+          "fp": 18,
+          "fn": 78
+        },
+        {
+          "name": "Wooden platform and legs",
+          "labels": [
+            "wood-base"
+          ],
+          "tp": 194,
+          "fp": 0,
+          "fn": 66
+        },
+        {
+          "name": "Draped cloth",
+          "labels": [
+            "fabric"
+          ],
+          "tp": 71,
+          "fp": 0,
+          "fn": 77
+        },
+        {
+          "name": "Teal bottle",
+          "labels": [
+            "glass-bottle"
+          ],
+          "tp": 37,
+          "fp": 0,
+          "fn": 38
+        }
+      ],
+      "component": {
+        "tp": 997,
+        "fp": 18,
+        "fn": 259,
+        "precision": 0.9822660098522168,
+        "recall": 0.7937898089171974,
+        "f1": 0.8780273007485689
+      },
+      "material": {
+        "tp": 997,
+        "fp": 18,
+        "unknown": 276,
+        "truth": 1291,
+        "precision": 0.9822660098522168,
+        "recall": 0.772269558481797,
+        "f1": 0.8647007805724197,
+        "guardSpill": 0,
+        "confusion": {
+          "metal": {
+            "unknown": 92,
+            "metal": 695
+          },
+          "fabric": {
+            "unknown": 86,
+            "metal": 12,
+            "fabric": 71
+          },
+          "glass": {
+            "unknown": 38,
+            "glass": 37
+          },
+          "wood": {
+            "metal": 6,
+            "unknown": 60,
+            "wood": 194
+          }
+        }
+      },
+      "selected": 1015,
+      "residual": 279,
+      "protectedClipped": 2,
+      "unknownHints": 0
+    },
+    "revise": {
+      "accepted": true,
+      "scores": [
+        {
+          "name": "Sewing machine housing and wheel",
+          "hint": "metal",
+          "selected": 717,
+          "materialCorrect": 699,
+          "materialWrong": 18,
+          "owners": {
+            "iron-body": 442,
+            "wheel": 203,
+            "mechanism": 54,
+            "fabric": 12,
+            "wood-base": 6
+          }
+        },
+        {
+          "name": "Wooden platform and legs",
+          "hint": "wood",
+          "selected": 194,
+          "materialCorrect": 194,
+          "materialWrong": 0,
+          "owners": {
+            "wood-base": 194
+          }
+        },
+        {
+          "name": "Draped cloth",
+          "hint": "fabric",
+          "selected": 71,
+          "materialCorrect": 71,
+          "materialWrong": 0,
+          "owners": {
+            "fabric": 71
+          }
+        },
+        {
+          "name": "Teal bottle",
+          "hint": "glass",
+          "selected": 42,
+          "materialCorrect": 42,
+          "materialWrong": 0,
+          "owners": {
+            "glass-bottle": 42
+          }
+        }
+      ],
+      "componentGroups": [
+        {
+          "name": "Sewing machine housing and wheel",
+          "labels": [
+            "iron-body",
+            "wheel",
+            "ornament",
+            "mechanism"
+          ],
+          "tp": 699,
+          "fp": 18,
+          "fn": 74
+        },
+        {
+          "name": "Wooden platform and legs",
+          "labels": [
+            "wood-base"
+          ],
+          "tp": 194,
+          "fp": 0,
+          "fn": 66
+        },
+        {
+          "name": "Draped cloth",
+          "labels": [
+            "fabric"
+          ],
+          "tp": 71,
+          "fp": 0,
+          "fn": 77
+        },
+        {
+          "name": "Teal bottle",
+          "labels": [
+            "glass-bottle"
+          ],
+          "tp": 42,
+          "fp": 0,
+          "fn": 33
+        }
+      ],
+      "component": {
+        "tp": 1006,
+        "fp": 18,
+        "fn": 250,
+        "precision": 0.982421875,
+        "recall": 0.8009554140127388,
+        "f1": 0.8824561403508772
+      },
+      "material": {
+        "tp": 1006,
+        "fp": 18,
+        "unknown": 267,
+        "truth": 1291,
+        "precision": 0.982421875,
+        "recall": 0.7792408985282726,
+        "f1": 0.8691144708423326,
+        "guardSpill": 0,
+        "confusion": {
+          "metal": {
+            "unknown": 88,
+            "metal": 699
+          },
+          "fabric": {
+            "unknown": 86,
+            "metal": 12,
+            "fabric": 71
+          },
+          "glass": {
+            "unknown": 33,
+            "glass": 42
+          },
+          "wood": {
+            "metal": 6,
+            "unknown": 60,
+            "wood": 194
+          }
+        }
+      },
+      "selected": 1024,
+      "residual": 270,
+      "protectedClipped": 3,
+      "unknownHints": 0
+    }
+  },
+  "provider-j": {
+    "suggest": {
+      "accepted": true,
+      "scores": [
+        {
+          "name": "Stone fountain and bowl",
+          "hint": "stone",
+          "selected": 1036,
+          "materialCorrect": 998,
+          "materialWrong": 38,
+          "owners": {
+            "stone-pedestal": 482,
+            "stone-basin": 516,
+            "moss": 38
+          }
+        },
+        {
+          "name": "Brass water spout",
+          "hint": "metal",
+          "selected": 65,
+          "materialCorrect": 65,
+          "materialWrong": 0,
+          "owners": {
+            "spout": 65
+          }
+        },
+        {
+          "name": "Flowing and pooled water",
+          "hint": "water",
+          "selected": 318,
+          "materialCorrect": 318,
+          "materialWrong": 0,
+          "owners": {
+            "water-jet": 46,
+            "water-pool": 272
+          }
+        },
+        {
+          "name": "Moss patches",
+          "hint": "foliage",
+          "selected": 9,
+          "materialCorrect": 9,
+          "materialWrong": 0,
+          "owners": {
+            "moss": 9
+          }
+        }
+      ],
+      "componentGroups": [
+        {
+          "name": "Stone fountain and bowl",
+          "labels": [
+            "stone-pedestal",
+            "stone-basin"
+          ],
+          "tp": 998,
+          "fp": 38,
+          "fn": 74
+        },
+        {
+          "name": "Brass water spout",
+          "labels": [
+            "spout"
+          ],
+          "tp": 65,
+          "fp": 0,
+          "fn": 37
+        },
+        {
+          "name": "Flowing and pooled water",
+          "labels": [
+            "water-jet",
+            "water-pool"
+          ],
+          "tp": 318,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "name": "Moss patches",
+          "labels": [
+            "moss"
+          ],
+          "tp": 9,
+          "fp": 0,
+          "fn": 43
+        }
+      ],
+      "component": {
+        "tp": 1390,
+        "fp": 38,
+        "fn": 154,
+        "precision": 0.9733893557422969,
+        "recall": 0.9002590673575129,
+        "f1": 0.9353970390309556
+      },
+      "material": {
+        "tp": 1390,
+        "fp": 38,
+        "unknown": 116,
+        "truth": 1544,
+        "precision": 0.9733893557422969,
+        "recall": 0.9002590673575129,
+        "f1": 0.9353970390309556,
+        "guardSpill": 0,
+        "confusion": {
+          "stone": {
+            "stone": 998,
+            "unknown": 74
+          },
+          "metal": {
+            "unknown": 37,
+            "metal": 65
+          },
+          "water": {
+            "water": 318
+          },
+          "foliage": {
+            "stone": 38,
+            "unknown": 5,
+            "foliage": 9
+          }
+        }
+      },
+      "selected": 1428,
+      "residual": 121,
+      "protectedClipped": 5,
+      "unknownHints": 0
+    },
+    "revise": {
+      "accepted": true,
+      "scores": [
+        {
+          "name": "Stone fountain and bowl",
+          "hint": "stone",
+          "selected": 1146,
+          "materialCorrect": 1071,
+          "materialWrong": 75,
+          "owners": {
+            "stone-pedestal": 555,
+            "spout": 37,
+            "stone-basin": 516,
+            "moss": 38
+          }
+        },
+        {
+          "name": "Brass water spout",
+          "hint": "metal",
+          "selected": 65,
+          "materialCorrect": 65,
+          "materialWrong": 0,
+          "owners": {
+            "spout": 65
+          }
+        },
+        {
+          "name": "Flowing and pooled water",
+          "hint": "water",
+          "selected": 318,
+          "materialCorrect": 318,
+          "materialWrong": 0,
+          "owners": {
+            "water-jet": 46,
+            "water-pool": 272
+          }
+        },
+        {
+          "name": "Moss patches",
+          "hint": "foliage",
+          "selected": 9,
+          "materialCorrect": 9,
+          "materialWrong": 0,
+          "owners": {
+            "moss": 9
+          }
+        }
+      ],
+      "componentGroups": [
+        {
+          "name": "Stone fountain and bowl",
+          "labels": [
+            "stone-pedestal",
+            "stone-basin"
+          ],
+          "tp": 1071,
+          "fp": 75,
+          "fn": 1
+        },
+        {
+          "name": "Brass water spout",
+          "labels": [
+            "spout"
+          ],
+          "tp": 65,
+          "fp": 0,
+          "fn": 37
+        },
+        {
+          "name": "Flowing and pooled water",
+          "labels": [
+            "water-jet",
+            "water-pool"
+          ],
+          "tp": 318,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "name": "Moss patches",
+          "labels": [
+            "moss"
+          ],
+          "tp": 9,
+          "fp": 0,
+          "fn": 43
+        }
+      ],
+      "component": {
+        "tp": 1463,
+        "fp": 75,
+        "fn": 81,
+        "precision": 0.9512353706111834,
+        "recall": 0.947538860103627,
+        "f1": 0.9493835171966256
+      },
+      "material": {
+        "tp": 1463,
+        "fp": 75,
+        "unknown": 6,
+        "truth": 1544,
+        "precision": 0.9512353706111834,
+        "recall": 0.947538860103627,
+        "f1": 0.9493835171966256,
+        "guardSpill": 0,
+        "confusion": {
+          "stone": {
+            "stone": 1071,
+            "unknown": 1
+          },
+          "metal": {
+            "stone": 37,
+            "metal": 65
+          },
+          "water": {
+            "water": 318
+          },
+          "foliage": {
+            "stone": 38,
+            "unknown": 5,
+            "foliage": 9
+          }
+        }
+      },
+      "selected": 1538,
+      "residual": 11,
+      "protectedClipped": 5,
+      "unknownHints": 0
+    }
+  },
+  "provider-k": {
+    "suggest": {
+      "accepted": true,
+      "scores": [
+        {
+          "name": "Wooden press frame and plate",
+          "hint": "wood",
+          "selected": 553,
+          "materialCorrect": 455,
+          "materialWrong": 98,
+          "owners": {
+            "wood-frame": 455,
+            "plate": 98
+          }
+        },
+        {
+          "name": "Threaded press screw",
+          "hint": "metal",
+          "selected": 112,
+          "materialCorrect": 112,
+          "materialWrong": 0,
+          "owners": {
+            "spindle": 112
+          }
+        },
+        {
+          "name": "Green book cover",
+          "hint": "unknown",
+          "selected": 95,
+          "materialCorrect": null,
+          "materialWrong": null,
+          "owners": {
+            "cloth-book": 95
+          }
+        },
+        {
+          "name": "Book pages",
+          "hint": "paper",
+          "selected": 77,
+          "materialCorrect": 77,
+          "materialWrong": 0,
+          "owners": {
+            "pages": 77
+          }
+        },
+        {
+          "name": "Upper press handle",
+          "hint": "unknown",
+          "selected": 107,
+          "materialCorrect": null,
+          "materialWrong": null,
+          "owners": {
+            "spindle": 107
+          }
+        }
+      ],
+      "componentGroups": [
+        {
+          "name": "Wooden press frame and plate",
+          "labels": [
+            "wood-frame",
+            "plate"
+          ],
+          "tp": 553,
+          "fp": 0,
+          "fn": 475
+        },
+        {
+          "name": "Screw + handle (union)",
+          "labels": [
+            "spindle"
+          ],
+          "tp": 219,
+          "fp": 0,
+          "fn": 147
+        },
+        {
+          "name": "Green book cover",
+          "labels": [
+            "cloth-book"
+          ],
+          "tp": 95,
+          "fp": 0,
+          "fn": 118
+        },
+        {
+          "name": "Book pages",
+          "labels": [
+            "pages"
+          ],
+          "tp": 77,
+          "fp": 0,
+          "fn": 49
+        }
+      ],
+      "component": {
+        "tp": 944,
+        "fp": 0,
+        "fn": 789,
+        "precision": 1,
+        "recall": 0.5447201384881708,
+        "f1": 0.7052670900261486
+      },
+      "material": {
+        "tp": 644,
+        "fp": 98,
+        "unknown": 1031,
+        "truth": 1773,
+        "precision": 0.8679245283018868,
+        "recall": 0.3632261703327693,
+        "f1": 0.512127236580517,
+        "guardSpill": 0,
+        "confusion": {
+          "metal": {
+            "unknown": 371,
+            "metal": 112,
+            "wood": 98
+          },
+          "wood": {
+            "unknown": 398,
+            "wood": 455
+          },
+          "fabric": {
+            "unknown": 213
+          },
+          "paper": {
+            "unknown": 49,
+            "paper": 77
+          }
+        }
+      },
+      "selected": 944,
+      "residual": 835,
+      "protectedClipped": 6,
+      "unknownHints": 2
+    },
+    "revise": {
+      "accepted": true,
+      "scores": [
+        {
+          "name": "Wooden press frame and plate",
+          "hint": "wood",
+          "selected": 560,
+          "materialCorrect": 462,
+          "materialWrong": 98,
+          "owners": {
+            "wood-frame": 462,
+            "plate": 98
+          }
+        },
+        {
+          "name": "Threaded press screw",
+          "hint": "metal",
+          "selected": 112,
+          "materialCorrect": 112,
+          "materialWrong": 0,
+          "owners": {
+            "spindle": 112
+          }
+        },
+        {
+          "name": "Green book cover",
+          "hint": "unknown",
+          "selected": 95,
+          "materialCorrect": null,
+          "materialWrong": null,
+          "owners": {
+            "cloth-book": 95
+          }
+        },
+        {
+          "name": "Book pages",
+          "hint": "paper",
+          "selected": 77,
+          "materialCorrect": 77,
+          "materialWrong": 0,
+          "owners": {
+            "pages": 77
+          }
+        },
+        {
+          "name": "Upper press handle",
+          "hint": "unknown",
+          "selected": 107,
+          "materialCorrect": null,
+          "materialWrong": null,
+          "owners": {
+            "spindle": 107
+          }
+        }
+      ],
+      "componentGroups": [
+        {
+          "name": "Wooden press frame and plate",
+          "labels": [
+            "wood-frame",
+            "plate"
+          ],
+          "tp": 560,
+          "fp": 0,
+          "fn": 468
+        },
+        {
+          "name": "Screw + handle (union)",
+          "labels": [
+            "spindle"
+          ],
+          "tp": 219,
+          "fp": 0,
+          "fn": 147
+        },
+        {
+          "name": "Green book cover",
+          "labels": [
+            "cloth-book"
+          ],
+          "tp": 95,
+          "fp": 0,
+          "fn": 118
+        },
+        {
+          "name": "Book pages",
+          "labels": [
+            "pages"
+          ],
+          "tp": 77,
+          "fp": 0,
+          "fn": 49
+        }
+      ],
+      "component": {
+        "tp": 951,
+        "fp": 0,
+        "fn": 782,
+        "precision": 1,
+        "recall": 0.5487593768032314,
+        "f1": 0.7086438152011922
+      },
+      "material": {
+        "tp": 651,
+        "fp": 98,
+        "unknown": 1024,
+        "truth": 1773,
+        "precision": 0.8691588785046729,
+        "recall": 0.36717428087986465,
+        "f1": 0.5162569389373514,
+        "guardSpill": 0,
+        "confusion": {
+          "metal": {
+            "unknown": 371,
+            "metal": 112,
+            "wood": 98
+          },
+          "wood": {
+            "unknown": 391,
+            "wood": 462
+          },
+          "fabric": {
+            "unknown": 213
+          },
+          "paper": {
+            "unknown": 49,
+            "paper": 77
+          }
+        }
+      },
+      "selected": 951,
+      "residual": 828,
+      "protectedClipped": 6,
+      "unknownHints": 2
+    }
+  }
+}

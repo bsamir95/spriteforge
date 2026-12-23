@@ -1,0 +1,61 @@
+{
+  "packetFingerprint": "7b2f33026fbc96f220c357dafaae8304d98f8f7ed0a47d1cf8cf0ffee7cfcf1c",
+  "reviewFingerprint": "05896059aa4a3e6e6177906b902813320dcfeed4de3cd1a23aa1f259fba8cbce",
+  "parts": [
+    {
+      "name": "Wooden press frame and plate",
+      "materialHint": "wood",
+      "regionIds": [
+        "region-2499",
+        "region-1473",
+        "region-520",
+        "region-537",
+        "region-1383",
+        "region-2677",
+        "region-995",
+        "region-965",
+        "region-1299"
+      ],
+      "geometry": [
+        {
+          "op": "add",
+          "shape": "rect",
+          "x": 8,
+          "y": 48,
+          "width": 39,
+          "height": 2
+        }
+      ]
+    },
+    {
+      "name": "Threaded press screw",
+      "materialHint": "metal",
+      "regionIds": [
+        "region-529"
+      ]
+    },
+    {
+      "name": "Green book cover",
+      "materialHint": "unknown",
+      "regionIds": [
+        "region-1875"
+      ]
+    },
+    {
+      "name": "Book pages",
+      "materialHint": "paper",
+      "regionIds": [
+        "region-2158",
+        "region-2163"
+      ]
+    },
+    {
+      "name": "Upper press handle",
+      "materialHint": "unknown",
+      "regionIds": [
+        "region-265",
+        "region-235"
+      ]
+    }
+  ]
+}

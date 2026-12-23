@@ -1,0 +1,249 @@
+{
+  "mimeType": "image/png",
+  "fileName": "reference-vision-packet.png",
+  "packetFingerprint": "76f4cebc7859ae24b57270ccadfc263712ebbbdf6ae6a0a70878ab1f3022f20a",
+  "sourceFingerprint": "33f4bcf7c38d046dfa479638182c2c495e3de5db3bc9a5a05e5df2731acbff3f",
+  "reviewedVersion": 7,
+  "width": 56,
+  "height": 56,
+  "regions": [
+    {
+      "number": 1,
+      "id": "region-411",
+      "pixels": 478,
+      "bounds": {
+        "x": 12,
+        "y": 7,
+        "w": 39,
+        "h": 34
+      },
+      "protectedPixels": 0
+    },
+    {
+      "number": 2,
+      "id": "region-1740",
+      "pixels": 147,
+      "bounds": {
+        "x": 4,
+        "y": 31,
+        "w": 32,
+        "h": 20
+      },
+      "protectedPixels": 0
+    },
+    {
+      "number": 3,
+      "id": "region-580",
+      "pixels": 124,
+      "bounds": {
+        "x": 16,
+        "y": 10,
+        "w": 23,
+        "h": 8
+      },
+      "protectedPixels": 0
+    },
+    {
+      "number": 4,
+      "id": "region-881",
+      "pixels": 53,
+      "bounds": {
+        "x": 40,
+        "y": 15,
+        "w": 8,
+        "h": 13
+      },
+      "protectedPixels": 0
+    },
+    {
+      "number": 5,
+      "id": "region-2089",
+      "pixels": 53,
+      "bounds": {
+        "x": 17,
+        "y": 37,
+        "w": 12,
+        "h": 7
+      },
+      "protectedPixels": 2
+    },
+    {
+      "number": 6,
+      "id": "region-2169",
+      "pixels": 48,
+      "bounds": {
+        "x": 30,
+        "y": 38,
+        "w": 15,
+        "h": 5
+      },
+      "protectedPixels": 0
+    },
+    {
+      "number": 7,
+      "id": "region-2228",
+      "pixels": 39,
+      "bounds": {
+        "x": 30,
+        "y": 39,
+        "w": 17,
+        "h": 6
+      },
+      "protectedPixels": 0
+    },
+    {
+      "number": 8,
+      "id": "region-2230",
+      "pixels": 38,
+      "bounds": {
+        "x": 36,
+        "y": 39,
+        "w": 14,
+        "h": 12
+      },
+      "protectedPixels": 0
+    },
+    {
+      "number": 9,
+      "id": "region-1630",
+      "pixels": 37,
+      "bounds": {
+        "x": 5,
+        "y": 29,
+        "w": 7,
+        "h": 7
+      },
+      "protectedPixels": 0
+    },
+    {
+      "number": 10,
+      "id": "region-2360",
+      "pixels": 32,
+      "bounds": {
+        "x": 8,
+        "y": 42,
+        "w": 9,
+        "h": 8
+      },
+      "protectedPixels": 0
+    },
+    {
+      "number": 11,
+      "id": "region-1829",
+      "pixels": 27,
+      "bounds": {
+        "x": 29,
+        "y": 32,
+        "w": 10,
+        "h": 4
+      },
+      "protectedPixels": 0
+    },
+    {
+      "number": 12,
+      "id": "region-2136",
+      "pixels": 22,
+      "bounds": {
+        "x": 7,
+        "y": 38,
+        "w": 9,
+        "h": 5
+      },
+      "protectedPixels": 0
+    },
+    {
+      "number": 13,
+      "id": "region-2324",
+      "pixels": 20,
+      "bounds": {
+        "x": 19,
+        "y": 41,
+        "w": 10,
+        "h": 5
+      },
+      "protectedPixels": 0
+    },
+    {
+      "number": 14,
+      "id": "region-1136",
+      "pixels": 18,
+      "bounds": {
+        "x": 15,
+        "y": 20,
+        "w": 3,
+        "h": 8
+      },
+      "protectedPixels": 0
+    },
+    {
+      "number": 15,
+      "id": "region-2556",
+      "pixels": 15,
+      "bounds": {
+        "x": 36,
+        "y": 45,
+        "w": 3,
+        "h": 5
+      },
+      "protectedPixels": 0
+    },
+    {
+      "number": 16,
+      "id": "region-1051",
+      "pixels": 13,
+      "bounds": {
+        "x": 42,
+        "y": 18,
+        "w": 3,
+        "h": 8
+      },
+      "protectedPixels": 0
+    }
+  ],
+  "allowedMaterials": [
+    "wood",
+    "stone",
+    "metal",
+    "glass",
+    "water",
+    "fabric",
+    "foliage",
+    "leather",
+    "ceramic",
+    "roof-tile",
+    "paper",
+    "liquid",
+    "unknown"
+  ],
+  "layout": {
+    "width": 496,
+    "height": 958,
+    "source": {
+      "x": 0,
+      "y": 0,
+      "width": 224,
+      "height": 224,
+      "scale": 4
+    },
+    "grid": {
+      "x": 230,
+      "y": 0,
+      "width": 242,
+      "height": 242,
+      "originX": 248,
+      "originY": 18,
+      "scale": 4,
+      "step": 8
+    },
+    "regions": {
+      "x": 0,
+      "y": 248,
+      "width": 496,
+      "height": 710
+    }
+  },
+  "unsafePixels": 3,
+  "regionOmittedPixels": 130,
+  "guardMeaning": "Magenta marks protected, overlapping, partial-alpha or obscured source pixels. Never include these.",
+  "coordinateMeaning": "Native pixel edges, top-left origin; rectangle width/height are half-open, polygon fill tests pixel centers."
+}

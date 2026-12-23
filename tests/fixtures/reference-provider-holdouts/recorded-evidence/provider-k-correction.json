@@ -1,0 +1,436 @@
+{
+  "mimeType": "image/png",
+  "fileName": "reference-vision-correction-packet.png",
+  "width": 56,
+  "height": 56,
+  "layout": {
+    "width": 428,
+    "height": 242,
+    "columns": 3,
+    "rows": 3,
+    "gap": 6,
+    "cells": [
+      {
+        "kind": "source",
+        "name": "Native source",
+        "x": 0,
+        "y": 0,
+        "width": 56,
+        "height": 56,
+        "originX": 0,
+        "originY": 0,
+        "scale": 1
+      },
+      {
+        "kind": "residual",
+        "name": "Unassigned remainder",
+        "x": 62,
+        "y": 0,
+        "width": 56,
+        "height": 56,
+        "originX": 62,
+        "originY": 0,
+        "scale": 1
+      },
+      {
+        "kind": "grid",
+        "name": "Native coordinate diagnostics",
+        "x": 186,
+        "y": 0,
+        "width": 242,
+        "height": 242,
+        "originX": 204,
+        "originY": 18,
+        "scale": 4,
+        "step": 8
+      },
+      {
+        "kind": "mask",
+        "name": "Wooden press frame and plate",
+        "x": 124,
+        "y": 0,
+        "width": 56,
+        "height": 56,
+        "originX": 124,
+        "originY": 0,
+        "scale": 1
+      },
+      {
+        "kind": "mask",
+        "name": "Threaded press screw",
+        "x": 0,
+        "y": 62,
+        "width": 56,
+        "height": 56,
+        "originX": 0,
+        "originY": 62,
+        "scale": 1
+      },
+      {
+        "kind": "mask",
+        "name": "Green book cover",
+        "x": 62,
+        "y": 62,
+        "width": 56,
+        "height": 56,
+        "originX": 62,
+        "originY": 62,
+        "scale": 1
+      },
+      {
+        "kind": "mask",
+        "name": "Book pages",
+        "x": 124,
+        "y": 62,
+        "width": 56,
+        "height": 56,
+        "originX": 124,
+        "originY": 62,
+        "scale": 1
+      },
+      {
+        "kind": "mask",
+        "name": "Upper press handle",
+        "x": 0,
+        "y": 124,
+        "width": 56,
+        "height": 56,
+        "originX": 0,
+        "originY": 124,
+        "scale": 1
+      }
+    ]
+  },
+  "reviewFingerprint": "05896059aa4a3e6e6177906b902813320dcfeed4de3cd1a23aa1f259fba8cbce",
+  "fingerprint": "05896059aa4a3e6e6177906b902813320dcfeed4de3cd1a23aa1f259fba8cbce",
+  "packetFingerprint": "7b2f33026fbc96f220c357dafaae8304d98f8f7ed0a47d1cf8cf0ffee7cfcf1c",
+  "sourceFingerprint": "0533c31b93ad754946f43fa1dc7b0c6becd3b95dc98fa0862d73703cf2354878",
+  "reviewedVersion": 7,
+  "parts": [
+    {
+      "name": "Wooden press frame and plate",
+      "source": "mask",
+      "maskSha256": "79c50a034d11dc396f4ceac1f6393a6c24974f876111e58cc4771c1da4278fd9",
+      "pixels": 553,
+      "bounds": {
+        "x": 8,
+        "y": 9,
+        "w": 38,
+        "h": 41
+      },
+      "materialHint": "wood",
+      "omittedTransparentPixels": 0,
+      "omittedProtectedPixels": 4
+    },
+    {
+      "name": "Threaded press screw",
+      "source": "mask",
+      "maskSha256": "00e81f2749862afdf8f260422084fc109c395f181b1d31f098a443ddeee4507e",
+      "pixels": 112,
+      "bounds": {
+        "x": 25,
+        "y": 9,
+        "w": 7,
+        "h": 16
+      },
+      "materialHint": "metal",
+      "omittedTransparentPixels": 0,
+      "omittedProtectedPixels": 0
+    },
+    {
+      "name": "Green book cover",
+      "source": "mask",
+      "maskSha256": "0840eedb5de4dcd7b0ce0ec5b8f89a7537202452b22428f24fd49ed36446bd03",
+      "pixels": 95,
+      "bounds": {
+        "x": 13,
+        "y": 33,
+        "w": 24,
+        "h": 8
+      },
+      "materialHint": "unknown",
+      "omittedTransparentPixels": 0,
+      "omittedProtectedPixels": 0
+    },
+    {
+      "name": "Book pages",
+      "source": "mask",
+      "maskSha256": "611b2f6e05a9ba87e5b75deef322c5d8a4b210b9a7a7356bb608de13de7217a3",
+      "pixels": 77,
+      "bounds": {
+        "x": 16,
+        "y": 38,
+        "w": 21,
+        "h": 6
+      },
+      "materialHint": "paper",
+      "omittedTransparentPixels": 0,
+      "omittedProtectedPixels": 2
+    },
+    {
+      "name": "Upper press handle",
+      "source": "mask",
+      "maskSha256": "eb29317840212d89914cf5d42a209a7e54f7832a895016e8c7895422a6a99b62",
+      "pixels": 107,
+      "bounds": {
+        "x": 10,
+        "y": 4,
+        "w": 36,
+        "h": 4
+      },
+      "materialHint": "unknown",
+      "omittedTransparentPixels": 0,
+      "omittedProtectedPixels": 0
+    }
+  ],
+  "proposal": [
+    {
+      "name": "Wooden press frame and plate",
+      "materialHint": "wood",
+      "regionIds": [
+        "region-2499",
+        "region-1473",
+        "region-520",
+        "region-537",
+        "region-1383",
+        "region-2677",
+        "region-995",
+        "region-965",
+        "region-1299"
+      ]
+    },
+    {
+      "name": "Threaded press screw",
+      "materialHint": "metal",
+      "regionIds": [
+        "region-529"
+      ]
+    },
+    {
+      "name": "Green book cover",
+      "materialHint": "unknown",
+      "regionIds": [
+        "region-1875"
+      ]
+    },
+    {
+      "name": "Book pages",
+      "materialHint": "paper",
+      "regionIds": [
+        "region-2158",
+        "region-2163"
+      ]
+    },
+    {
+      "name": "Upper press handle",
+      "materialHint": "unknown",
+      "regionIds": [
+        "region-265",
+        "region-235"
+      ]
+    }
+  ],
+  "regions": [
+    {
+      "id": "region-136",
+      "pixels": 706,
+      "bounds": {
+        "x": 6,
+        "y": 2,
+        "w": 42,
+        "h": 50
+      }
+    },
+    {
+      "id": "region-529",
+      "pixels": 112,
+      "bounds": {
+        "x": 25,
+        "y": 9,
+        "w": 7,
+        "h": 16
+      }
+    },
+    {
+      "id": "region-2499",
+      "pixels": 112,
+      "bounds": {
+        "x": 8,
+        "y": 44,
+        "w": 37,
+        "h": 5
+      }
+    },
+    {
+      "id": "region-1473",
+      "pixels": 102,
+      "bounds": {
+        "x": 16,
+        "y": 26,
+        "w": 22,
+        "h": 5
+      }
+    },
+    {
+      "id": "region-1875",
+      "pixels": 95,
+      "bounds": {
+        "x": 13,
+        "y": 33,
+        "w": 24,
+        "h": 8
+      }
+    },
+    {
+      "id": "region-265",
+      "pixels": 86,
+      "bounds": {
+        "x": 17,
+        "y": 4,
+        "w": 29,
+        "h": 4
+      }
+    },
+    {
+      "id": "region-520",
+      "pixels": 79,
+      "bounds": {
+        "x": 9,
+        "y": 9,
+        "w": 15,
+        "h": 6
+      }
+    },
+    {
+      "id": "region-537",
+      "pixels": 63,
+      "bounds": {
+        "x": 33,
+        "y": 9,
+        "w": 12,
+        "h": 6
+      }
+    },
+    {
+      "id": "region-1383",
+      "pixels": 59,
+      "bounds": {
+        "x": 39,
+        "y": 24,
+        "w": 4,
+        "h": 20
+      }
+    },
+    {
+      "id": "region-2158",
+      "pixels": 48,
+      "bounds": {
+        "x": 16,
+        "y": 38,
+        "w": 19,
+        "h": 5
+      }
+    },
+    {
+      "id": "region-2677",
+      "pixels": 38,
+      "bounds": {
+        "x": 10,
+        "y": 47,
+        "w": 36,
+        "h": 3
+      }
+    },
+    {
+      "id": "region-995",
+      "pixels": 37,
+      "bounds": {
+        "x": 41,
+        "y": 17,
+        "w": 4,
+        "h": 27
+      }
+    },
+    {
+      "id": "region-965",
+      "pixels": 36,
+      "bounds": {
+        "x": 13,
+        "y": 17,
+        "w": 3,
+        "h": 17
+      }
+    },
+    {
+      "id": "region-1299",
+      "pixels": 31,
+      "bounds": {
+        "x": 11,
+        "y": 23,
+        "w": 2,
+        "h": 18
+      }
+    },
+    {
+      "id": "region-2163",
+      "pixels": 31,
+      "bounds": {
+        "x": 17,
+        "y": 38,
+        "w": 20,
+        "h": 6
+      }
+    },
+    {
+      "id": "region-235",
+      "pixels": 21,
+      "bounds": {
+        "x": 10,
+        "y": 4,
+        "w": 6,
+        "h": 4
+      }
+    }
+  ],
+  "omitProtected": true,
+  "refineContours": false,
+  "diagnosis": {
+    "guardedPixels": 6,
+    "otherLayerPixels": 0,
+    "overlappingLayerPixels": 0,
+    "uncertainPixels": 0,
+    "unsafePixels": 6,
+    "unassignedSafePixels": 829,
+    "unassignedUnsafeSourcePixels": 6,
+    "visibleResidualPixels": 835,
+    "overlapBetweenPartsPixels": 0,
+    "selectedPixels": 944,
+    "residualPixels": 835,
+    "omittedProtectedPixels": 6,
+    "omittedTransparentPixels": 0
+  },
+  "legend": {
+    "guarded": "#f255a6",
+    "overlappingLayer": "#ffae47",
+    "uncertain": "#a98bff",
+    "unassignedSafe": "#5de4d3",
+    "selectedMask": "#ffffff"
+  },
+  "allowedMaterials": [
+    "wood",
+    "stone",
+    "metal",
+    "glass",
+    "water",
+    "fabric",
+    "foliage",
+    "leather",
+    "ceramic",
+    "roof-tile",
+    "paper",
+    "liquid",
+    "unknown"
+  ],
+  "coordinateMeaning": "Native pixel edges, top-left origin. Source, residual and masks are 1:1; the grid is nearest-neighbor with labeled coordinates. Diagnostic classes may overlap; colors prioritize guard, overlap, uncertainty, then safe unassigned source. A safe residual pixel is not a semantic assignment.",
+  "prompt": "Perform ONE bounded second-pass geometry correction of the reviewed parts. Use the native source, unassigned remainder, coordinate grid, and per-part masks. Do not invent missing pixels or infer material certainty. Magenta is saved protection; amber is another visible layer; violet is partial-alpha or otherwise non-contributing source; never add these pixels. Cyan marks safe unassigned source pixels, not an automatic instruction to select them. Keep uncertain or unrelated pixels unassigned. Preserve the complete 2–6 named part list and use only existing region IDs or ordered native rect/polygon add/subtract geometry. Rectangle edges are half-open and polygons test pixel centers. Keep each part distinct, in bounds and nonempty; leave residual source pixels. Return exactly one JSON object { \"packetFingerprint\": \"<same packetFingerprint>\", \"reviewFingerprint\": \"<same reviewFingerprint>\", \"parts\": [<complete revised proposal>] } without prose or markdown. Do not apply or approve anything; the caller must locally review the revised parts again."
+}
