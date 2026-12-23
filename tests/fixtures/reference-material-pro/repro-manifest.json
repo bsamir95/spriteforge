@@ -1,0 +1,279 @@
+{
+  "baseline": "8c3bfb9",
+  "appearance": "85c883c",
+  "prototype": "14b2d89/44a5085",
+  "proposal": "ff266c1",
+  "trainingOrigins": 6,
+  "trainingExamples": 18,
+  "supportedHeldoutPixels": 2832,
+  "automaticMetrics": {
+    "legacy": {
+      "correct": 629,
+      "wrong": 117
+    },
+    "wholeV2": {
+      "correct": 0,
+      "wrong": 0
+    },
+    "localPrototypes": {
+      "correct": 364,
+      "wrong": 91
+    }
+  },
+  "correction": {
+    "F": {
+      "clientEdits": 1,
+      "humanEdits": 0,
+      "correct": 942,
+      "wrong": 2
+    },
+    "G": "unchanged"
+  },
+  "semanticAcceptance": false,
+  "files": {
+    "README.md": {
+      "sha256": "77c1cce4660c434a3896e504a503a5de36281f45582a9444c9b717474b31018e",
+      "bytes": 3073
+    },
+    "correction-packets.mjs": {
+      "sha256": "97a41476d15fbdf053ef75478c3a874680959d52f1300f164b6debb79b379c54",
+      "bytes": 2000
+    },
+    "evaluate.mjs": {
+      "sha256": "87beaa71911c81167a6e0a67d76ad751c25f39928da140221965a412004294b0",
+      "bytes": 9469
+    },
+    "evidence/classify-legacy-scores.json": {
+      "sha256": "763a1a8db2ae3e9ee0877b45995bb647aa9039fc0a88a312b57c98eb48f500f0",
+      "bytes": 7036
+    },
+    "evidence/classify-v2-local-scores.json": {
+      "sha256": "e2eccf191cf19e4a30dbf06baf52cd8a12a1fea01e335ff130502835e55e4816",
+      "bytes": 10472
+    },
+    "evidence/classify-v2-scores.json": {
+      "sha256": "943f899b633e38daf5329a6924a557037c06ab615a7c70c671cc623125108b22",
+      "bytes": 6576
+    },
+    "evidence/h-classify-v2-scores.json": {
+      "sha256": "8d36e9d51c16cacd70431827d9883cd9a5b180a4ae3c9ab985b21ffb2d315521",
+      "bytes": 3293
+    },
+    "evidence/h-legacy-scores.json": {
+      "sha256": "b2e4321684f416489c09b222445b83ff6aabe426691fd36a2b3b3b20f75161aa",
+      "bytes": 3320
+    },
+    "evidence/h-proposal-v2-scores.json": {
+      "sha256": "0952b8122c5b54ce67ca4ea447b26919b0b83e5368953c14afec84adb5994578",
+      "bytes": 6937
+    },
+    "evidence/legacy-scores.json": {
+      "sha256": "dafecb84bae7287eaa106d7aadc0512ec5e554c71e9b0f5859dfc1972c2985c8",
+      "bytes": 6814
+    },
+    "evidence/material-f-corrected-review.png": {
+      "sha256": "7d2bdba073dfcb7bdfc0d659ad932f481a0d020d36eb84814b4d8a840c31295f",
+      "bytes": 7183
+    },
+    "evidence/material-f-corrected-scores.json": {
+      "sha256": "26108b228994d523a98774e1560fbf46453674b568c293e262f5ed02df9d6bf3",
+      "bytes": 892
+    },
+    "evidence/material-f-correction.png": {
+      "sha256": "6a794ea95328441237e322c16b0e59b9b3181a43efda813ffe6d6320b7da87fa",
+      "bytes": 73475
+    },
+    "evidence/material-f-proposal-local-preview.png": {
+      "sha256": "8a0dee65b881086e20ba9d3d7e2c35dfa2b569a693bbc18eb24e234d3de7230b",
+      "bytes": 6889
+    },
+    "evidence/material-g-proposal-local-preview.png": {
+      "sha256": "64f6b9b5bed0e7244d12b8437072f429480345f14aa8f31e1a922a62cc870b72",
+      "bytes": 6632
+    },
+    "evidence/material-h-proposal-local-preview.png": {
+      "sha256": "02d04ccfba682f1fa3aeec07264b2e027f22eb115729c2b505d80e49f87c8867",
+      "bytes": 6254
+    },
+    "evidence/proposal-local-scores.json": {
+      "sha256": "9a632e7b618072726453dea42de9227fa2862864e6209be9a269929e77bb99c4",
+      "bytes": 43607
+    },
+    "evidence/proposal-v2-scores.json": {
+      "sha256": "be2f8a4169192eaada4ea6688b78032a958643342e24c6dbdcdadf39fefb4634",
+      "bytes": 13868
+    },
+    "evidence/vision-scores.json": {
+      "sha256": "a492a06a6b4f732d3c16cc4f04e1a64538a69184e98179a8dad778f29f9b7428",
+      "bytes": 2232
+    },
+    "freeze-h.mjs": {
+      "sha256": "91cd620048316101f898f00984ff577f9f1287ebed946aeda4440a74735b5ad3",
+      "bytes": 5174
+    },
+    "freeze.mjs": {
+      "sha256": "c1a8e61d7808e3e3e2a312c3ed55375b8761e9f5bb742fafc6efe5cec4aaabc9",
+      "bytes": 8003
+    },
+    "grade-blind-vision.mjs": {
+      "sha256": "8aa88c531f1cf04ff05d024a3ea89c846ecf0f53bd3363ba828989a21337a2cc",
+      "bytes": 3136
+    },
+    "grade-correction.mjs": {
+      "sha256": "20518a6a1376a18d6fb26f7c39377b74fc737a0c54233cb9dfdb6ae5f08fdaa5",
+      "bytes": 4447
+    },
+    "material-f-correction-bound.json": {
+      "sha256": "9d67f2208fdfc8e4f0bc2e1e990996202efb1d496d3b080fe1172676d74f19e5",
+      "bytes": 1119
+    },
+    "material-f-correction-evidence.json": {
+      "sha256": "4750b82514c8183486aae42b81b199c77c0481c29da93228fef8bddb1fc40341",
+      "bytes": 9184
+    },
+    "material-f-glass.png": {
+      "sha256": "bbbddb79219b8bd250f65f5a9b7208fd5ed5cbbd744e66e8e168ffbee53f150b",
+      "bytes": 144
+    },
+    "material-f-guard.png": {
+      "sha256": "1440ee042d2bd17eb26938da818d151ed8e7008ff7702729b0cfd4306860b748",
+      "bytes": 100
+    },
+    "material-f-ignored.png": {
+      "sha256": "c22022639a597bb2c107bd6b8001238b1cc9bad2f1fdae2b528778d702e04099",
+      "bytes": 98
+    },
+    "material-f-metal.png": {
+      "sha256": "74fb6d4ff10de8165de1f847a668c0c79d798569b896dbd1ebc5620774cc74ac",
+      "bytes": 176
+    },
+    "material-f-proposal-v2.json": {
+      "sha256": "f8f2039b6c9e819a6236b4a9854fd4810ce3453a77fea2f81757599ed0163929",
+      "bytes": 962
+    },
+    "material-f-proposal.json": {
+      "sha256": "351315f56e988367246226a523c5cacac26ad6ef7cffb2493da2c817c6b3776b",
+      "bytes": 782
+    },
+    "material-f-stone.png": {
+      "sha256": "141006f829d3626bdcf32ad830a9a92de11920565eb64b3363c309414463af00",
+      "bytes": 222
+    },
+    "material-f-wood.png": {
+      "sha256": "146eda3a9bcb0a2b595cb401cbdec527dcbf0f1d4517784f0795ef4f457281ad",
+      "bytes": 216
+    },
+    "material-f.json": {
+      "sha256": "2ad40c52a8c75c116c348a9962f0ca035b5064243eb5f207ae5ecc8d4fa1abb0",
+      "bytes": 32161
+    },
+    "material-f.png": {
+      "sha256": "9d6ad1e2037b1a79d13407d99d6e462329386ca940e384422dd0646977b12457",
+      "bytes": 3348
+    },
+    "material-g-glass.png": {
+      "sha256": "098c8ffbed030134046744b64a427fd9c291827cef16dca447fbcc9ecdcb2708",
+      "bytes": 114
+    },
+    "material-g-guard.png": {
+      "sha256": "a5c48cd133ee5f803a3c03b4386cb1710f4315d3d7347ee81fb0c80383f0041e",
+      "bytes": 103
+    },
+    "material-g-ignored.png": {
+      "sha256": "3889921ebb929870f79c5958d265b04cb01e1993bcf0d0630ee74195e3b311de",
+      "bytes": 102
+    },
+    "material-g-metal.png": {
+      "sha256": "8c3777a2b56bb19bcebab387cc99992fb9a3162c990b2f89b2b3cc0d42292601",
+      "bytes": 256
+    },
+    "material-g-proposal.json": {
+      "sha256": "6f3603452bc323d5d4be62692a5e71e2bc60a3be0d66f8f541c766ffc3f7a4db",
+      "bytes": 879
+    },
+    "material-g-stone.png": {
+      "sha256": "d1eeeac02b35c6352c9e5069fbbd5b7af9c232ffdb4aa00db1e467daea186551",
+      "bytes": 154
+    },
+    "material-g-wood.png": {
+      "sha256": "cad650af76eb78ba8d825beb4f1b97755fe016b520b6be3c499845cf8d9cee52",
+      "bytes": 175
+    },
+    "material-g.json": {
+      "sha256": "851c1b346ba798039f9e8a9f1835052c510a93e986b6c3ad42f70ffe40c58e9e",
+      "bytes": 32044
+    },
+    "material-g.png": {
+      "sha256": "becd71319885bd6ea60a78633462d01cd70bd2c26f1ab30d844f5a5e2e38aadc",
+      "bytes": 3205
+    },
+    "material-h-glass.png": {
+      "sha256": "0587bbcd4a794c37da52e23c38420b0736ed8fa6a42ef3512d384222a99d6a80",
+      "bytes": 154
+    },
+    "material-h-guard.png": {
+      "sha256": "aa2ea427fab2cd9f2fea38285c3fc4a5527f5320a89d7f8a86915986ad97283f",
+      "bytes": 103
+    },
+    "material-h-ignored.png": {
+      "sha256": "13be1f3b0d0c526f56ed0229da5db921a38ef6fe1c070ee193f1ea76e4d731d6",
+      "bytes": 96
+    },
+    "material-h-metal.png": {
+      "sha256": "6bc847d0b750412a060e24ab33af6bed529448f54e4992f0b64ff3413d3c779c",
+      "bytes": 233
+    },
+    "material-h-stone.png": {
+      "sha256": "9ddb3b4cc345bb9905a09ac8c79f6025bf0a5346bdfde5bbdad3e6663d82c029",
+      "bytes": 147
+    },
+    "material-h-wood.png": {
+      "sha256": "7269c98a8873f80044c484e3579d034b765d509ab4bbbfcf44d843c84c5d4942",
+      "bytes": 242
+    },
+    "material-h.json": {
+      "sha256": "56ddda544290f90c9271dd6729192e27bfc802975333a65dca0ab60d7dd2e0f8",
+      "bytes": 31332
+    },
+    "material-h.png": {
+      "sha256": "aa47f6b4cb7e287d2e76519d6833e9d8e281540ea6db0a3469d0adeead90108d",
+      "bytes": 2961
+    },
+    "packets.mjs": {
+      "sha256": "6796481e35d16b4535883f1d0ee3450a0852ec7a10ae5a0f6dbb6bae88f40ca7",
+      "bytes": 1306
+    },
+    "training/brazier.png": {
+      "sha256": "7f933d591b8db2ef785274c16f23d0b4bc2691c0d120ba8cbf6097537332e3eb",
+      "bytes": 1354
+    },
+    "training/cabin.png": {
+      "sha256": "c0caebb2f9ec9cc4bfedb556f5841e9c966a5709fa8777d46cb7349407c23085",
+      "bytes": 3015
+    },
+    "training/clock.png": {
+      "sha256": "9bc0ca065bf0d9b234ccf6b827eda29013802d20e756303d315cdac5e2a7cd80",
+      "bytes": 2532
+    },
+    "training/freeze-training.py": {
+      "sha256": "7612092494262bcbf8d8361cb8ea55d85d3c4b304cb19504e4f6b35d497878d9",
+      "bytes": 2248
+    },
+    "training/reviewed-training.json": {
+      "sha256": "5ac3dcf957815477fc42482c1f48217696bb6462205e4178ff60ecdbbfd1a14f",
+      "bytes": 38480
+    },
+    "training/telescope.png": {
+      "sha256": "9e27738b0bfd572a5c6898cfb66532fc3ccc6b356564001bf90cd6581a9276f8",
+      "bytes": 2434
+    },
+    "training/terrarium.png": {
+      "sha256": "a754f0299be15b9f41a2797863ce31f26f9fcccb96f9d35ae5c6d384f648ecf2",
+      "bytes": 3267
+    },
+    "training/tree.png": {
+      "sha256": "aabeaa8c896c67966d1f175e100f60ee19d16617be6ece856aa6317336450525",
+      "bytes": 1783
+    }
+  }
+}

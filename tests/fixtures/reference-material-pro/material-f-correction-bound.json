@@ -1,0 +1,53 @@
+{
+  "packetFingerprint": "1550a2c23630b5ac010d98dfd0afc4f5856242876baf26b1e0e34259062b3c98",
+  "reviewFingerprint": "56349a4c97addc02f53f652b24ffa73e23dc2f0cc1b797782f20aae264283c81",
+  "parts": [
+    {
+      "name": "Stone grinding wheel",
+      "materialHint": "stone",
+      "regionIds": [
+        "region-411",
+        "region-528"
+      ]
+    },
+    {
+      "name": "Crank axle and shaft",
+      "materialHint": "metal",
+      "regionIds": [
+        "region-978",
+        "region-1088",
+        "region-1273"
+      ]
+    },
+    {
+      "name": "Wooden support and legs",
+      "materialHint": "wood",
+      "regionIds": [
+        "region-2493",
+        "region-1892",
+        "region-1913",
+        "region-2253",
+        "region-2221",
+        "region-1831",
+        "region-1806"
+      ]
+    },
+    {
+      "name": "Side bottle glazing",
+      "materialHint": "glass",
+      "regionIds": [
+        "region-1239"
+      ],
+      "geometry": [
+        {
+          "op": "add",
+          "shape": "rect",
+          "x": 7,
+          "y": 25,
+          "width": 2,
+          "height": 4
+        }
+      ]
+    }
+  ]
+}

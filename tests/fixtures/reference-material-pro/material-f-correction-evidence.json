@@ -1,0 +1,402 @@
+{
+  "mimeType": "image/png",
+  "fileName": "reference-vision-correction-packet.png",
+  "width": 56,
+  "height": 56,
+  "layout": {
+    "width": 428,
+    "height": 242,
+    "columns": 3,
+    "rows": 2,
+    "gap": 6,
+    "cells": [
+      {
+        "kind": "source",
+        "name": "Native source",
+        "x": 0,
+        "y": 0,
+        "width": 56,
+        "height": 56,
+        "originX": 0,
+        "originY": 0,
+        "scale": 1
+      },
+      {
+        "kind": "residual",
+        "name": "Unassigned remainder",
+        "x": 62,
+        "y": 0,
+        "width": 56,
+        "height": 56,
+        "originX": 62,
+        "originY": 0,
+        "scale": 1
+      },
+      {
+        "kind": "grid",
+        "name": "Native coordinate diagnostics",
+        "x": 186,
+        "y": 0,
+        "width": 242,
+        "height": 242,
+        "originX": 204,
+        "originY": 18,
+        "scale": 4,
+        "step": 8
+      },
+      {
+        "kind": "mask",
+        "name": "Stone grinding wheel",
+        "x": 124,
+        "y": 0,
+        "width": 56,
+        "height": 56,
+        "originX": 124,
+        "originY": 0,
+        "scale": 1
+      },
+      {
+        "kind": "mask",
+        "name": "Crank axle and shaft",
+        "x": 0,
+        "y": 62,
+        "width": 56,
+        "height": 56,
+        "originX": 0,
+        "originY": 62,
+        "scale": 1
+      },
+      {
+        "kind": "mask",
+        "name": "Wooden support and legs",
+        "x": 62,
+        "y": 62,
+        "width": 56,
+        "height": 56,
+        "originX": 62,
+        "originY": 62,
+        "scale": 1
+      },
+      {
+        "kind": "mask",
+        "name": "Side bottle glazing",
+        "x": 124,
+        "y": 62,
+        "width": 56,
+        "height": 56,
+        "originX": 124,
+        "originY": 62,
+        "scale": 1
+      }
+    ]
+  },
+  "reviewFingerprint": "56349a4c97addc02f53f652b24ffa73e23dc2f0cc1b797782f20aae264283c81",
+  "fingerprint": "56349a4c97addc02f53f652b24ffa73e23dc2f0cc1b797782f20aae264283c81",
+  "packetFingerprint": "1550a2c23630b5ac010d98dfd0afc4f5856242876baf26b1e0e34259062b3c98",
+  "sourceFingerprint": "48e2a9a88dd16a477f45ed2cb382673adc22c5129965d87da10f1488e587c95c",
+  "reviewedVersion": 5,
+  "parts": [
+    {
+      "name": "Stone grinding wheel",
+      "source": "mask",
+      "maskSha256": "820ed2a4f5abfa7cc4d8fc0714abe7ba47d8899c1150b37760f7a7bfd141e7d4",
+      "pixels": 484,
+      "bounds": {
+        "x": 13,
+        "y": 7,
+        "w": 29,
+        "h": 29
+      },
+      "materialHint": "stone",
+      "omittedTransparentPixels": 0,
+      "omittedProtectedPixels": 0
+    },
+    {
+      "name": "Crank axle and shaft",
+      "source": "mask",
+      "maskSha256": "346699dfaa0bad91a03786b21dd13b64e7453996a39c3d668581634c32feede0",
+      "pixels": 178,
+      "bounds": {
+        "x": 20,
+        "y": 17,
+        "w": 26,
+        "h": 13
+      },
+      "materialHint": "metal",
+      "omittedTransparentPixels": 0,
+      "omittedProtectedPixels": 1
+    },
+    {
+      "name": "Wooden support and legs",
+      "source": "mask",
+      "maskSha256": "e48be46195ae966b3ac09f8d4fbc1b3cc8c25c3408e3ea13a7ab30904fbf9e3a",
+      "pixels": 210,
+      "bounds": {
+        "x": 9,
+        "y": 32,
+        "w": 37,
+        "h": 18
+      },
+      "materialHint": "wood",
+      "omittedTransparentPixels": 0,
+      "omittedProtectedPixels": 0
+    },
+    {
+      "name": "Side bottle glazing",
+      "source": "mask",
+      "maskSha256": "545c653b5beb5e75a968aec033f55868be4bdacc0cc301398a558d3f4ab67dc8",
+      "pixels": 64,
+      "bounds": {
+        "x": 6,
+        "y": 22,
+        "w": 8,
+        "h": 10
+      },
+      "materialHint": "glass",
+      "omittedTransparentPixels": 0,
+      "omittedProtectedPixels": 0
+    }
+  ],
+  "proposal": [
+    {
+      "name": "Stone grinding wheel",
+      "materialHint": "stone",
+      "regionIds": [
+        "region-411",
+        "region-528"
+      ]
+    },
+    {
+      "name": "Crank axle and shaft",
+      "materialHint": "metal",
+      "regionIds": [
+        "region-978",
+        "region-1088",
+        "region-1273"
+      ]
+    },
+    {
+      "name": "Wooden support and legs",
+      "materialHint": "wood",
+      "regionIds": [
+        "region-2493",
+        "region-1892",
+        "region-1913",
+        "region-2253",
+        "region-2221",
+        "region-1831",
+        "region-1806"
+      ]
+    },
+    {
+      "name": "Side bottle glazing",
+      "materialHint": "glass",
+      "regionIds": [
+        "region-1239"
+      ]
+    }
+  ],
+  "regions": [
+    {
+      "id": "region-299",
+      "pixels": 462,
+      "bounds": {
+        "x": 4,
+        "y": 5,
+        "w": 47,
+        "h": 47
+      }
+    },
+    {
+      "id": "region-411",
+      "pixels": 458,
+      "bounds": {
+        "x": 13,
+        "y": 7,
+        "w": 29,
+        "h": 29
+      }
+    },
+    {
+      "id": "region-978",
+      "pixels": 73,
+      "bounds": {
+        "x": 20,
+        "y": 17,
+        "w": 21,
+        "h": 13
+      }
+    },
+    {
+      "id": "region-1239",
+      "pixels": 64,
+      "bounds": {
+        "x": 6,
+        "y": 22,
+        "w": 8,
+        "h": 10
+      }
+    },
+    {
+      "id": "region-1088",
+      "pixels": 59,
+      "bounds": {
+        "x": 22,
+        "y": 19,
+        "w": 10,
+        "h": 9
+      }
+    },
+    {
+      "id": "region-2493",
+      "pixels": 51,
+      "bounds": {
+        "x": 18,
+        "y": 44,
+        "w": 21,
+        "h": 4
+      }
+    },
+    {
+      "id": "region-1273",
+      "pixels": 47,
+      "bounds": {
+        "x": 32,
+        "y": 22,
+        "w": 14,
+        "h": 6
+      }
+    },
+    {
+      "id": "region-1892",
+      "pixels": 36,
+      "bounds": {
+        "x": 26,
+        "y": 33,
+        "w": 20,
+        "h": 5
+      }
+    },
+    {
+      "id": "region-1913",
+      "pixels": 35,
+      "bounds": {
+        "x": 9,
+        "y": 34,
+        "w": 13,
+        "h": 4
+      }
+    },
+    {
+      "id": "region-2253",
+      "pixels": 29,
+      "bounds": {
+        "x": 13,
+        "y": 40,
+        "w": 3,
+        "h": 10
+      }
+    },
+    {
+      "id": "region-528",
+      "pixels": 26,
+      "bounds": {
+        "x": 18,
+        "y": 9,
+        "w": 11,
+        "h": 7
+      }
+    },
+    {
+      "id": "region-2221",
+      "pixels": 26,
+      "bounds": {
+        "x": 37,
+        "y": 39,
+        "w": 7,
+        "h": 9
+      }
+    },
+    {
+      "id": "region-1831",
+      "pixels": 24,
+      "bounds": {
+        "x": 36,
+        "y": 32,
+        "w": 8,
+        "h": 4
+      }
+    },
+    {
+      "id": "region-1669",
+      "pixels": 10,
+      "bounds": {
+        "x": 45,
+        "y": 29,
+        "w": 5,
+        "h": 2
+      }
+    },
+    {
+      "id": "region-1806",
+      "pixels": 9,
+      "bounds": {
+        "x": 12,
+        "y": 32,
+        "w": 5,
+        "h": 3
+      }
+    },
+    {
+      "id": "region-1072",
+      "pixels": 8,
+      "bounds": {
+        "x": 8,
+        "y": 19,
+        "w": 4,
+        "h": 2
+      }
+    }
+  ],
+  "omitProtected": true,
+  "refineContours": false,
+  "diagnosis": {
+    "guardedPixels": 6,
+    "otherLayerPixels": 0,
+    "overlappingLayerPixels": 0,
+    "uncertainPixels": 0,
+    "unsafePixels": 6,
+    "unassignedSafePixels": 498,
+    "unassignedUnsafeSourcePixels": 6,
+    "visibleResidualPixels": 504,
+    "overlapBetweenPartsPixels": 0,
+    "selectedPixels": 936,
+    "residualPixels": 504,
+    "omittedProtectedPixels": 1,
+    "omittedTransparentPixels": 0
+  },
+  "legend": {
+    "guarded": "#f255a6",
+    "overlappingLayer": "#ffae47",
+    "uncertain": "#a98bff",
+    "unassignedSafe": "#5de4d3",
+    "selectedMask": "#ffffff"
+  },
+  "allowedMaterials": [
+    "wood",
+    "stone",
+    "metal",
+    "glass",
+    "water",
+    "fabric",
+    "foliage",
+    "leather",
+    "ceramic",
+    "roof-tile",
+    "paper",
+    "liquid",
+    "unknown"
+  ],
+  "coordinateMeaning": "Native pixel edges, top-left origin. Source, residual and masks are 1:1; the grid is nearest-neighbor with labeled coordinates. Diagnostic classes may overlap; colors prioritize guard, overlap, uncertainty, then safe unassigned source. A safe residual pixel is not a semantic assignment.",
+  "prompt": "Perform ONE bounded second-pass geometry correction of the reviewed parts. Use the native source, unassigned remainder, coordinate grid, and per-part masks. Do not invent missing pixels or infer material certainty. Magenta is saved protection; amber is another visible layer; violet is partial-alpha or otherwise non-contributing source; never add these pixels. Cyan marks safe unassigned source pixels, not an automatic instruction to select them. Keep uncertain or unrelated pixels unassigned. Preserve the complete 2–6 named part list and use only existing region IDs or ordered native rect/polygon add/subtract geometry. Rectangle edges are half-open and polygons test pixel centers. Keep each part distinct, in bounds and nonempty; leave residual source pixels. Return exactly one JSON object { \"packetFingerprint\": \"<same packetFingerprint>\", \"reviewFingerprint\": \"<same reviewFingerprint>\", \"parts\": [<complete revised proposal>] } without prose or markdown. Do not apply or approve anything; the caller must locally review the revised parts again."
+}

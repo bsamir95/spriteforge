@@ -1,0 +1,328 @@
+{
+  "material-f": {
+    "examples": 18,
+    "method": "classify-legacy",
+    "metrics": {
+      "tp": 233,
+      "fp": 102,
+      "fn": 564,
+      "unknownSupported": 462,
+      "unknownOther": 643,
+      "wrongSupported": 102,
+      "wrongOther": 0,
+      "guardSpill": 0,
+      "ignoredSpill": 0,
+      "stoneSpill": 0,
+      "precision": 0.6955223880597015,
+      "recall": 0.29234629861982436,
+      "f1": 0.411660777385159,
+      "coverage": 0.2326388888888889,
+      "byMaterial": {
+        "wood": {
+          "truth": 443,
+          "tp": 122,
+          "fp": 73,
+          "fn": 321
+        },
+        "glass": {
+          "truth": 130,
+          "tp": 64,
+          "fp": 0,
+          "fn": 66
+        },
+        "metal": {
+          "truth": 224,
+          "tp": 47,
+          "fp": 29,
+          "fn": 177
+        }
+      },
+      "confusion": {
+        "stone": {
+          "unknown": 635
+        },
+        "metal": {
+          "wood": 73,
+          "unknown": 104,
+          "metal": 47
+        },
+        "glass": {
+          "unknown": 66,
+          "glass": 64
+        },
+        "guard": {
+          "unknown": 6
+        },
+        "ignored": {
+          "unknown": 2
+        },
+        "wood": {
+          "unknown": 292,
+          "wood": 122,
+          "metal": 29
+        }
+      }
+    },
+    "details": [
+      {
+        "id": "region-299",
+        "pixels": 462,
+        "material": "unknown",
+        "evidence": "none"
+      },
+      {
+        "id": "region-411",
+        "pixels": 458,
+        "material": "unknown",
+        "evidence": "none"
+      },
+      {
+        "id": "region-978",
+        "pixels": 73,
+        "material": "wood",
+        "evidence": "confirmed-examples"
+      },
+      {
+        "id": "region-1239",
+        "pixels": 64,
+        "material": "glass",
+        "evidence": "confirmed-examples"
+      },
+      {
+        "id": "region-1088",
+        "pixels": 59,
+        "material": "unknown",
+        "reason": "Appearance evidence intersects saved protection"
+      },
+      {
+        "id": "region-2493",
+        "pixels": 51,
+        "material": "wood",
+        "evidence": "confirmed-examples"
+      },
+      {
+        "id": "region-1273",
+        "pixels": 47,
+        "material": "metal",
+        "evidence": "confirmed-examples"
+      },
+      {
+        "id": "region-1892",
+        "pixels": 36,
+        "material": "wood",
+        "evidence": "confirmed-examples"
+      },
+      {
+        "id": "region-1913",
+        "pixels": 35,
+        "material": "wood",
+        "evidence": "confirmed-examples"
+      },
+      {
+        "id": "region-2253",
+        "pixels": 29,
+        "material": "metal",
+        "evidence": "confirmed-examples"
+      },
+      {
+        "id": "region-528",
+        "pixels": 26,
+        "material": "unknown",
+        "evidence": "none"
+      },
+      {
+        "id": "region-2221",
+        "pixels": 26,
+        "material": "unknown",
+        "evidence": "none"
+      },
+      {
+        "id": "region-1831",
+        "pixels": 24,
+        "material": "unknown",
+        "evidence": "none"
+      },
+      {
+        "id": "region-1669",
+        "pixels": 10,
+        "material": "unknown",
+        "evidence": "none"
+      },
+      {
+        "id": "region-1806",
+        "pixels": 9,
+        "material": "unknown",
+        "evidence": "none"
+      },
+      {
+        "id": "region-1072",
+        "pixels": 8,
+        "material": "unknown",
+        "evidence": "none"
+      }
+    ],
+    "sourceUnchanged": true
+  },
+  "material-g": {
+    "examples": 18,
+    "method": "classify-legacy",
+    "metrics": {
+      "tp": 221,
+      "fp": 15,
+      "fn": 803,
+      "unknownSupported": 788,
+      "unknownOther": 354,
+      "wrongSupported": 15,
+      "wrongOther": 0,
+      "guardSpill": 0,
+      "ignoredSpill": 0,
+      "stoneSpill": 0,
+      "precision": 0.9364406779661016,
+      "recall": 0.2158203125,
+      "f1": 0.35079365079365077,
+      "coverage": 0.17126269956458637,
+      "byMaterial": {
+        "wood": {
+          "truth": 336,
+          "tp": 0,
+          "fp": 0,
+          "fn": 336
+        },
+        "glass": {
+          "truth": 22,
+          "tp": 20,
+          "fp": 0,
+          "fn": 2
+        },
+        "metal": {
+          "truth": 666,
+          "tp": 201,
+          "fp": 15,
+          "fn": 465
+        }
+      },
+      "confusion": {
+        "metal": {
+          "unknown": 465,
+          "metal": 201
+        },
+        "wood": {
+          "unknown": 321,
+          "metal": 15
+        },
+        "glass": {
+          "glass": 20,
+          "unknown": 2
+        },
+        "guard": {
+          "unknown": 4
+        },
+        "ignored": {
+          "unknown": 20
+        },
+        "stone": {
+          "unknown": 330
+        }
+      }
+    },
+    "details": [
+      {
+        "id": "region-302",
+        "pixels": 533,
+        "material": "unknown",
+        "evidence": "none"
+      },
+      {
+        "id": "region-2029",
+        "pixels": 225,
+        "material": "unknown",
+        "evidence": "none"
+      },
+      {
+        "id": "region-802",
+        "pixels": 149,
+        "material": "metal",
+        "evidence": "confirmed-examples"
+      },
+      {
+        "id": "region-1991",
+        "pixels": 107,
+        "material": "unknown",
+        "evidence": "none"
+      },
+      {
+        "id": "region-414",
+        "pixels": 92,
+        "material": "unknown",
+        "evidence": "none"
+      },
+      {
+        "id": "region-982",
+        "pixels": 52,
+        "material": "metal",
+        "evidence": "confirmed-examples"
+      },
+      {
+        "id": "region-1865",
+        "pixels": 48,
+        "material": "unknown",
+        "evidence": "none"
+      },
+      {
+        "id": "region-1824",
+        "pixels": 28,
+        "material": "unknown",
+        "evidence": "none"
+      },
+      {
+        "id": "region-1026",
+        "pixels": 26,
+        "material": "unknown",
+        "evidence": "none"
+      },
+      {
+        "id": "region-1949",
+        "pixels": 25,
+        "material": "unknown",
+        "evidence": "none"
+      },
+      {
+        "id": "region-1083",
+        "pixels": 20,
+        "material": "glass",
+        "evidence": "confirmed-examples"
+      },
+      {
+        "id": "region-1882",
+        "pixels": 20,
+        "material": "unknown",
+        "evidence": "none"
+      },
+      {
+        "id": "region-884",
+        "pixels": 15,
+        "material": "metal",
+        "evidence": "confirmed-examples"
+      },
+      {
+        "id": "region-1139",
+        "pixels": 4,
+        "material": "unknown",
+        "reason": "Appearance evidence intersects saved protection"
+      },
+      {
+        "id": "region-2445",
+        "pixels": 4,
+        "material": "unknown",
+        "reason": "Select at least eight visible opaque pixels for appearance evidence"
+      },
+      {
+        "id": "region-2506",
+        "pixels": 4,
+        "material": "unknown",
+        "reason": "Select at least eight visible opaque pixels for appearance evidence"
+      }
+    ],
+    "sourceUnchanged": true
+  }
+}

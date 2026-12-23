@@ -74,7 +74,7 @@ try {
     details.push({id:item.id,pixels:item.pixels,material:item.material,evidence:item.evidence})
    }
    assert.equal((await run('render.preview',{assetId:asset.id})).result.data,initial)
-  }else if(method==='classify-legacy'||method==='classify-v2'){
+  }else if(method==='classify-legacy'||method==='classify-v2'||method==='classify-v2-local'){
    const args={...ref,mode:'color-family',useExamples:false}
    const review=await run('material_regions.preview',args)
    for(const item of review.result.regions){
@@ -82,15 +82,15 @@ try {
     await run('material_regions.select',{...args,regionId:item.id,fingerprint:r.result.fingerprint,expectedVersion:r.version})
     const selected=decode(Buffer.from((await run('render.preview',{assetId:asset.id,selection:true})).result.data,'base64'))
     let classified
-    try{classified=(await run('material_samples.classify',{...ref,descriptor:method==='classify-v2'?'appearance-v2':'legacy'})).result}
+    try{classified=(await run('material_samples.classify',{...ref,descriptor:method==='classify-v2'?'appearance-v2':method==='classify-v2-local'?'appearance-v2-local':'legacy'})).result}
     catch(e){details.push({id:item.id,pixels:item.pixels,material:'unknown',reason:String(e.message)});continue}
     if(materials.includes(classified.material))for(let i=0;i<predicted.length;i++)if(selected.data[4*i+3]){assert.equal(predicted[i],null);predicted[i]=classified.material}
     details.push({id:item.id,pixels:item.pixels,material:classified.material,evidence:classified.evidence})
    }
    assert.equal((await run('render.preview',{assetId:asset.id})).result.data,initial)
-  }else if(method==='proposal-v2'){
+  }else if(method==='proposal-v2'||method==='proposal-local'){
    const eligible=await run('reference_material.eligibility',ref)
-   const req={...ref,materials,expectedVersion:eligible.version}
+   const req={...ref,materials,expectedVersion:eligible.version,...(method==='proposal-local'?{method:'local-prototypes'}:{})}
    const review=await run('reference_material.preview',req)
    assert.equal(review.version,eligible.version)
    const data=Buffer.from(review.result.data,'base64');writeFileSync(join(output,id+'-'+method+'-preview.png'),data)

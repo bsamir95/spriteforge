@@ -1,0 +1,51 @@
+{
+  "originalResponseFingerprintsVerified": true,
+  "replayedWithFreshPacket": true,
+  "modelGeometryOperations": 1,
+  "humanOperations": 0,
+  "scores": [
+    {
+      "hint": "stone",
+      "selected": 484,
+      "correct": 484,
+      "wrong": 0,
+      "owners": {
+        "stone": 484
+      }
+    },
+    {
+      "hint": "metal",
+      "selected": 178,
+      "correct": 178,
+      "wrong": 0,
+      "owners": {
+        "metal": 178
+      }
+    },
+    {
+      "hint": "wood",
+      "selected": 210,
+      "correct": 210,
+      "wrong": 0,
+      "owners": {
+        "wood": 210
+      }
+    },
+    {
+      "hint": "glass",
+      "selected": 72,
+      "correct": 70,
+      "wrong": 2,
+      "owners": {
+        "glass": 70,
+        "ignored": 2
+      }
+    }
+  ],
+  "selected": 944,
+  "residual": 496,
+  "protectedClipped": 1,
+  "sourceUnchanged": true,
+  "compositeExact": true,
+  "undo": true
+}

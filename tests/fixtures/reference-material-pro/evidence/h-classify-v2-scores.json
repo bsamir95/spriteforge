@@ -1,0 +1,161 @@
+{
+  "material-h": {
+    "examples": 18,
+    "method": "classify-v2",
+    "metrics": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 1011,
+      "unknownSupported": 1011,
+      "unknownOther": 273,
+      "wrongSupported": 0,
+      "wrongOther": 0,
+      "guardSpill": 0,
+      "ignoredSpill": 0,
+      "stoneSpill": 0,
+      "precision": null,
+      "recall": 0,
+      "f1": 0,
+      "coverage": 0,
+      "byMaterial": {
+        "wood": {
+          "truth": 546,
+          "tp": 0,
+          "fp": 0,
+          "fn": 546
+        },
+        "glass": {
+          "truth": 112,
+          "tp": 0,
+          "fp": 0,
+          "fn": 112
+        },
+        "metal": {
+          "truth": 353,
+          "tp": 0,
+          "fp": 0,
+          "fn": 353
+        }
+      },
+      "confusion": {
+        "wood": {
+          "unknown": 546
+        },
+        "metal": {
+          "unknown": 353
+        },
+        "guard": {
+          "unknown": 4
+        },
+        "ignored": {
+          "unknown": 4
+        },
+        "glass": {
+          "unknown": 112
+        },
+        "stone": {
+          "unknown": 265
+        }
+      }
+    },
+    "details": [
+      {
+        "id": "region-413",
+        "pixels": 495,
+        "material": "unknown",
+        "evidence": "none"
+      },
+      {
+        "id": "region-2425",
+        "pixels": 171,
+        "material": "unknown",
+        "evidence": "none"
+      },
+      {
+        "id": "region-692",
+        "pixels": 97,
+        "material": "unknown",
+        "evidence": "none"
+      },
+      {
+        "id": "region-1356",
+        "pixels": 77,
+        "material": "unknown",
+        "evidence": "none"
+      },
+      {
+        "id": "region-1319",
+        "pixels": 73,
+        "material": "unknown",
+        "evidence": "none"
+      },
+      {
+        "id": "region-1086",
+        "pixels": 72,
+        "material": "unknown",
+        "evidence": "none"
+      },
+      {
+        "id": "region-1709",
+        "pixels": 70,
+        "material": "unknown",
+        "evidence": "none"
+      },
+      {
+        "id": "region-1774",
+        "pixels": 53,
+        "material": "unknown",
+        "evidence": "none"
+      },
+      {
+        "id": "region-1766",
+        "pixels": 49,
+        "material": "unknown",
+        "evidence": "none"
+      },
+      {
+        "id": "region-1089",
+        "pixels": 48,
+        "material": "unknown",
+        "evidence": "none"
+      },
+      {
+        "id": "region-1701",
+        "pixels": 13,
+        "material": "unknown",
+        "evidence": "none"
+      },
+      {
+        "id": "region-1036",
+        "pixels": 12,
+        "material": "unknown",
+        "evidence": "none"
+      },
+      {
+        "id": "region-2440",
+        "pixels": 10,
+        "material": "unknown",
+        "evidence": "none"
+      },
+      {
+        "id": "region-2496",
+        "pixels": 10,
+        "material": "unknown",
+        "evidence": "none"
+      },
+      {
+        "id": "region-1879",
+        "pixels": 8,
+        "material": "unknown",
+        "reason": "Appearance evidence intersects saved protection"
+      },
+      {
+        "id": "region-1575",
+        "pixels": 4,
+        "material": "unknown",
+        "reason": "Select at least eight visible opaque pixels for appearance evidence"
+      }
+    ],
+    "sourceUnchanged": true
+  }
+}

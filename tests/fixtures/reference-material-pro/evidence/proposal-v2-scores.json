@@ -1,0 +1,528 @@
+{
+  "material-f": {
+    "examples": 18,
+    "method": "proposal-v2",
+    "metrics": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 797,
+      "unknownSupported": 797,
+      "unknownOther": 643,
+      "wrongSupported": 0,
+      "wrongOther": 0,
+      "guardSpill": 0,
+      "ignoredSpill": 0,
+      "stoneSpill": 0,
+      "precision": null,
+      "recall": 0,
+      "f1": 0,
+      "coverage": 0,
+      "byMaterial": {
+        "wood": {
+          "truth": 443,
+          "tp": 0,
+          "fp": 0,
+          "fn": 443
+        },
+        "glass": {
+          "truth": 130,
+          "tp": 0,
+          "fp": 0,
+          "fn": 130
+        },
+        "metal": {
+          "truth": 224,
+          "tp": 0,
+          "fp": 0,
+          "fn": 224
+        }
+      },
+      "confusion": {
+        "stone": {
+          "unknown": 635
+        },
+        "metal": {
+          "unknown": 224
+        },
+        "glass": {
+          "unknown": 130
+        },
+        "guard": {
+          "unknown": 6
+        },
+        "ignored": {
+          "unknown": 2
+        },
+        "wood": {
+          "unknown": 443
+        }
+      }
+    },
+    "details": [
+      {
+        "status": "abstain",
+        "reason": "fewer-than-two-materials",
+        "groups": [],
+        "counts": {
+          "sourcePixels": 1440,
+          "safePixels": 1434,
+          "protectedPixels": 6,
+          "unsafePixels": 0,
+          "classifiedPixels": 0,
+          "residualPixels": 1440,
+          "abstainedSmallPixels": 41,
+          "abstainedUncertainPixels": 1393,
+          "abstainedSharedPixels": 0,
+          "omittedBudgetPixels": 0,
+          "excludedMaterialsPixels": 0,
+          "groupsConsidered": 17,
+          "groupsTotal": 29,
+          "eligibleExamples": 18
+        },
+        "eligibility": {
+          "supportedMaterials": [
+            "grass",
+            "soil",
+            "water",
+            "stone",
+            "wood",
+            "sand",
+            "snow",
+            "ice",
+            "metal",
+            "glass",
+            "fabric",
+            "leather",
+            "ceramic",
+            "leaves",
+            "bark",
+            "mud",
+            "marble",
+            "brick"
+          ],
+          "materials": [
+            {
+              "material": "grass",
+              "examples": 0,
+              "independentOrigins": 0,
+              "distinctOrigins": 0,
+              "distinctContentHashes": 0,
+              "eligible": false
+            },
+            {
+              "material": "soil",
+              "examples": 0,
+              "independentOrigins": 0,
+              "distinctOrigins": 0,
+              "distinctContentHashes": 0,
+              "eligible": false
+            },
+            {
+              "material": "water",
+              "examples": 0,
+              "independentOrigins": 0,
+              "distinctOrigins": 0,
+              "distinctContentHashes": 0,
+              "eligible": false
+            },
+            {
+              "material": "stone",
+              "examples": 0,
+              "independentOrigins": 0,
+              "distinctOrigins": 0,
+              "distinctContentHashes": 0,
+              "eligible": false
+            },
+            {
+              "material": "wood",
+              "examples": 6,
+              "independentOrigins": 6,
+              "distinctOrigins": 6,
+              "distinctContentHashes": 6,
+              "eligible": true
+            },
+            {
+              "material": "sand",
+              "examples": 0,
+              "independentOrigins": 0,
+              "distinctOrigins": 0,
+              "distinctContentHashes": 0,
+              "eligible": false
+            },
+            {
+              "material": "snow",
+              "examples": 0,
+              "independentOrigins": 0,
+              "distinctOrigins": 0,
+              "distinctContentHashes": 0,
+              "eligible": false
+            },
+            {
+              "material": "ice",
+              "examples": 0,
+              "independentOrigins": 0,
+              "distinctOrigins": 0,
+              "distinctContentHashes": 0,
+              "eligible": false
+            },
+            {
+              "material": "metal",
+              "examples": 4,
+              "independentOrigins": 4,
+              "distinctOrigins": 4,
+              "distinctContentHashes": 4,
+              "eligible": true
+            },
+            {
+              "material": "glass",
+              "examples": 4,
+              "independentOrigins": 4,
+              "distinctOrigins": 4,
+              "distinctContentHashes": 4,
+              "eligible": true
+            },
+            {
+              "material": "fabric",
+              "examples": 0,
+              "independentOrigins": 0,
+              "distinctOrigins": 0,
+              "distinctContentHashes": 0,
+              "eligible": false
+            },
+            {
+              "material": "leather",
+              "examples": 0,
+              "independentOrigins": 0,
+              "distinctOrigins": 0,
+              "distinctContentHashes": 0,
+              "eligible": false
+            },
+            {
+              "material": "ceramic",
+              "examples": 0,
+              "independentOrigins": 0,
+              "distinctOrigins": 0,
+              "distinctContentHashes": 0,
+              "eligible": false
+            },
+            {
+              "material": "leaves",
+              "examples": 0,
+              "independentOrigins": 0,
+              "distinctOrigins": 0,
+              "distinctContentHashes": 0,
+              "eligible": false
+            },
+            {
+              "material": "bark",
+              "examples": 0,
+              "independentOrigins": 0,
+              "distinctOrigins": 0,
+              "distinctContentHashes": 0,
+              "eligible": false
+            },
+            {
+              "material": "mud",
+              "examples": 0,
+              "independentOrigins": 0,
+              "distinctOrigins": 0,
+              "distinctContentHashes": 0,
+              "eligible": false
+            },
+            {
+              "material": "marble",
+              "examples": 0,
+              "independentOrigins": 0,
+              "distinctOrigins": 0,
+              "distinctContentHashes": 0,
+              "eligible": false
+            },
+            {
+              "material": "brick",
+              "examples": 0,
+              "independentOrigins": 0,
+              "distinctOrigins": 0,
+              "distinctContentHashes": 0,
+              "eligible": false
+            }
+          ],
+          "eligibleExamples": 18,
+          "negativeExamples": 4,
+          "eligibleMaterials": [
+            "wood",
+            "metal",
+            "glass"
+          ],
+          "reviewedVersion": 437
+        },
+        "applied": false,
+        "guardPreserved": true,
+        "undo": false
+      }
+    ],
+    "sourceUnchanged": true
+  },
+  "material-g": {
+    "examples": 18,
+    "method": "proposal-v2",
+    "metrics": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 1024,
+      "unknownSupported": 1024,
+      "unknownOther": 354,
+      "wrongSupported": 0,
+      "wrongOther": 0,
+      "guardSpill": 0,
+      "ignoredSpill": 0,
+      "stoneSpill": 0,
+      "precision": null,
+      "recall": 0,
+      "f1": 0,
+      "coverage": 0,
+      "byMaterial": {
+        "wood": {
+          "truth": 336,
+          "tp": 0,
+          "fp": 0,
+          "fn": 336
+        },
+        "glass": {
+          "truth": 22,
+          "tp": 0,
+          "fp": 0,
+          "fn": 22
+        },
+        "metal": {
+          "truth": 666,
+          "tp": 0,
+          "fp": 0,
+          "fn": 666
+        }
+      },
+      "confusion": {
+        "metal": {
+          "unknown": 666
+        },
+        "wood": {
+          "unknown": 336
+        },
+        "glass": {
+          "unknown": 22
+        },
+        "guard": {
+          "unknown": 4
+        },
+        "ignored": {
+          "unknown": 20
+        },
+        "stone": {
+          "unknown": 330
+        }
+      }
+    },
+    "details": [
+      {
+        "status": "abstain",
+        "reason": "fewer-than-two-materials",
+        "groups": [],
+        "counts": {
+          "sourcePixels": 1378,
+          "safePixels": 1374,
+          "protectedPixels": 4,
+          "unsafePixels": 0,
+          "classifiedPixels": 0,
+          "residualPixels": 1378,
+          "abstainedSmallPixels": 66,
+          "abstainedUncertainPixels": 1308,
+          "abstainedSharedPixels": 0,
+          "omittedBudgetPixels": 0,
+          "excludedMaterialsPixels": 0,
+          "groupsConsidered": 19,
+          "groupsTotal": 45,
+          "eligibleExamples": 18
+        },
+        "eligibility": {
+          "supportedMaterials": [
+            "grass",
+            "soil",
+            "water",
+            "stone",
+            "wood",
+            "sand",
+            "snow",
+            "ice",
+            "metal",
+            "glass",
+            "fabric",
+            "leather",
+            "ceramic",
+            "leaves",
+            "bark",
+            "mud",
+            "marble",
+            "brick"
+          ],
+          "materials": [
+            {
+              "material": "grass",
+              "examples": 0,
+              "independentOrigins": 0,
+              "distinctOrigins": 0,
+              "distinctContentHashes": 0,
+              "eligible": false
+            },
+            {
+              "material": "soil",
+              "examples": 0,
+              "independentOrigins": 0,
+              "distinctOrigins": 0,
+              "distinctContentHashes": 0,
+              "eligible": false
+            },
+            {
+              "material": "water",
+              "examples": 0,
+              "independentOrigins": 0,
+              "distinctOrigins": 0,
+              "distinctContentHashes": 0,
+              "eligible": false
+            },
+            {
+              "material": "stone",
+              "examples": 0,
+              "independentOrigins": 0,
+              "distinctOrigins": 0,
+              "distinctContentHashes": 0,
+              "eligible": false
+            },
+            {
+              "material": "wood",
+              "examples": 6,
+              "independentOrigins": 6,
+              "distinctOrigins": 6,
+              "distinctContentHashes": 6,
+              "eligible": true
+            },
+            {
+              "material": "sand",
+              "examples": 0,
+              "independentOrigins": 0,
+              "distinctOrigins": 0,
+              "distinctContentHashes": 0,
+              "eligible": false
+            },
+            {
+              "material": "snow",
+              "examples": 0,
+              "independentOrigins": 0,
+              "distinctOrigins": 0,
+              "distinctContentHashes": 0,
+              "eligible": false
+            },
+            {
+              "material": "ice",
+              "examples": 0,
+              "independentOrigins": 0,
+              "distinctOrigins": 0,
+              "distinctContentHashes": 0,
+              "eligible": false
+            },
+            {
+              "material": "metal",
+              "examples": 4,
+              "independentOrigins": 4,
+              "distinctOrigins": 4,
+              "distinctContentHashes": 4,
+              "eligible": true
+            },
+            {
+              "material": "glass",
+              "examples": 4,
+              "independentOrigins": 4,
+              "distinctOrigins": 4,
+              "distinctContentHashes": 4,
+              "eligible": true
+            },
+            {
+              "material": "fabric",
+              "examples": 0,
+              "independentOrigins": 0,
+              "distinctOrigins": 0,
+              "distinctContentHashes": 0,
+              "eligible": false
+            },
+            {
+              "material": "leather",
+              "examples": 0,
+              "independentOrigins": 0,
+              "distinctOrigins": 0,
+              "distinctContentHashes": 0,
+              "eligible": false
+            },
+            {
+              "material": "ceramic",
+              "examples": 0,
+              "independentOrigins": 0,
+              "distinctOrigins": 0,
+              "distinctContentHashes": 0,
+              "eligible": false
+            },
+            {
+              "material": "leaves",
+              "examples": 0,
+              "independentOrigins": 0,
+              "distinctOrigins": 0,
+              "distinctContentHashes": 0,
+              "eligible": false
+            },
+            {
+              "material": "bark",
+              "examples": 0,
+              "independentOrigins": 0,
+              "distinctOrigins": 0,
+              "distinctContentHashes": 0,
+              "eligible": false
+            },
+            {
+              "material": "mud",
+              "examples": 0,
+              "independentOrigins": 0,
+              "distinctOrigins": 0,
+              "distinctContentHashes": 0,
+              "eligible": false
+            },
+            {
+              "material": "marble",
+              "examples": 0,
+              "independentOrigins": 0,
+              "distinctOrigins": 0,
+              "distinctContentHashes": 0,
+              "eligible": false
+            },
+            {
+              "material": "brick",
+              "examples": 0,
+              "independentOrigins": 0,
+              "distinctOrigins": 0,
+              "distinctContentHashes": 0,
+              "eligible": false
+            }
+          ],
+          "eligibleExamples": 18,
+          "negativeExamples": 4,
+          "eligibleMaterials": [
+            "wood",
+            "metal",
+            "glass"
+          ],
+          "reviewedVersion": 443
+        },
+        "applied": false,
+        "guardPreserved": true,
+        "undo": false
+      }
+    ],
+    "sourceUnchanged": true
+  }
+}

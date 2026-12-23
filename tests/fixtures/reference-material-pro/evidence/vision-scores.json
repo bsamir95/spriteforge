@@ -1,0 +1,114 @@
+{
+  "material-f": {
+    "accepted": true,
+    "scores": [
+      {
+        "name": "Stone grinding wheel",
+        "hint": "stone",
+        "selected": 484,
+        "correct": 484,
+        "wrong": 0,
+        "owners": {
+          "stone": 484
+        }
+      },
+      {
+        "name": "Crank axle and shaft",
+        "hint": "metal",
+        "selected": 178,
+        "correct": 178,
+        "wrong": 0,
+        "owners": {
+          "metal": 178
+        }
+      },
+      {
+        "name": "Wooden support and legs",
+        "hint": "wood",
+        "selected": 210,
+        "correct": 210,
+        "wrong": 0,
+        "owners": {
+          "wood": 210
+        }
+      },
+      {
+        "name": "Side bottle glazing",
+        "hint": "glass",
+        "selected": 64,
+        "correct": 64,
+        "wrong": 0,
+        "owners": {
+          "glass": 64
+        }
+      }
+    ],
+    "selected": 936,
+    "residual": 504,
+    "protectedClipped": 1,
+    "exactComposite": true,
+    "undo": true
+  },
+  "material-g": {
+    "accepted": true,
+    "scores": [
+      {
+        "name": "Stone foundation",
+        "hint": "stone",
+        "selected": 225,
+        "correct": 225,
+        "wrong": 0,
+        "owners": {
+          "stone": 225
+        }
+      },
+      {
+        "name": "Hand pump body and handle",
+        "hint": "metal",
+        "selected": 356,
+        "correct": 341,
+        "wrong": 15,
+        "owners": {
+          "metal": 341,
+          "wood": 15
+        }
+      },
+      {
+        "name": "Basin and rim",
+        "hint": "ceramic",
+        "selected": 160,
+        "correct": 0,
+        "wrong": 160,
+        "owners": {
+          "wood": 160
+        }
+      },
+      {
+        "name": "Water in basin",
+        "hint": "water",
+        "selected": 20,
+        "correct": 0,
+        "wrong": 20,
+        "owners": {
+          "ignored": 20
+        }
+      },
+      {
+        "name": "Blue sight window",
+        "hint": "unknown",
+        "selected": 48,
+        "correct": null,
+        "wrong": null,
+        "owners": {
+          "metal": 26,
+          "glass": 22
+        }
+      }
+    ],
+    "selected": 809,
+    "residual": 569,
+    "protectedClipped": 2,
+    "exactComposite": true,
+    "undo": true
+  }
+}
