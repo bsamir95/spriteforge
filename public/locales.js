@@ -1,5 +1,16 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Span modules need registered custom component definitions": ["Sıra modulları əvvəlcədən qeydiyyatdan keçmiş modul tərifi tələb edir.", "Модулям ряда необходимы зарегистрированные определения компонентов."],
+  "Named span attachment socket does not exist": ["Seçilmiş birləşmə nöqtəsi mövcud deyil.", "Выбранный разъём не существует."],
+  "Module kind compatibility rejected by span attachment sockets": ["Birləşmə nöqtələri bu modul növlərinə qarşılıqlı uyğun gəlmir.", "Разъёмы не поддерживают взаимную совместимость типов модулей."],
+  "An expanded span can have at most 24 parts": ["Genişləndirilmiş sırada ən çox 24 hissə ola bilər.", "Развёрнутый ряд может содержать не более 24 деталей."],
+  "An expanded span can have at most 24 layers": ["Genişləndirilmiş sırada ən çox 24 qat ola bilər.", "Развёрнутый ряд может содержать не более 24 слоёв."],
+  "Native span step must not be zero": ["Sıranın dəqiq addımı sıfır ola bilməz.", "Нативный шаг ряда не должен быть нулевым."],
+  "Native span step must equal the repeat module socket delta": ["Sıranın addımı təkrarlanan modulun giriş və çıxış nöqtələri arasındakı fərqə bərabər olmalıdır.", "Шаг должен равняться разности координат входного и выходного разъёмов модуля."],
+  "Pin the current project version before expanding modules": ["Modulları genişləndirməzdən əvvəl cari layihə versiyasını sabitləyin.", "Перед развёртыванием зафиксируйте текущую версию проекта."],
+  "Expanded repeat origin differs from the native step": ["Hesablanmış təkrar mövqeyi dəqiq addımdan fərqlənir.", "Вычисленное положение повтора отличается от нативного шага."],
+  "Modular span changed; preview it again": ["Modul sırası dəyişib; yenidən önizləyin.", "Модульный ряд изменился; обновите предпросмотр."],
+
   "One-off overlay": ["Birdəfəlik üst hissə", "Одиночная накладка"],
   "Add overlay": ["Üst hissə əlavə et", "Добавить накладку"],
   "Remove overlay": ["Üst hissəni sil", "Удалить накладку"],
