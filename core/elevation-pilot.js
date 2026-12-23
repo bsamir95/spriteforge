@@ -107,39 +107,46 @@ const rockPlanes={
 function sculptedFace(x,y,d,total,r,grassTop,retaining){
   const p=rockPlanes[r.rock]
   const t=total>1?d/(total-1):1
-  // A broken grassy lip over the stone, always confined to the face.
-  const fringe=hash(Math.floor(x/5)*153+Math.floor(y/9)*977+r.seed)%7
-  if(d===0&&total>=3)return tint(grassTop,fringe<2?-8:fringe<5?35:12)
-  if(d===1&&total>=8&&fringe<2)return tint(grassTop,-12)
-  if(d>=total-1)return p[0]
-  if(d>=total-3&&total>=8)return p[1]
-  // Irregular vertical fracture planes with coherent slant across the face.
-  const u=x+Math.floor(d*(0.38+0.24*Math.sin(x/49+r.seed)))+Math.floor(2.3*Math.sin(y/32+x/53))
-  const base=Math.floor(u/23)
-  let closest=Infinity,site=0,siteIndex=0
+  // Broken clumps overhang the face; thin irregular gaps reveal the stone.
+  const lip=hash(Math.floor(x/7)*153+Math.floor(y/13)*977+r.seed)%11
+  const moss=hash(Math.floor(x/3)*311+Math.floor(y/9)*81+r.seed)%9
+  if(total>=3&&d===0&&(lip>1||moss>3))return tint(grassTop,lip<4?7:lip<8?35:17)
+  if(total>=9&&d===1&&lip>7)return tint(grassTop,moss<4?-8:9)
+  if(total>=15&&d===2&&lip===10&&moss>4)return tint(grassTop,-18)
+  // Large skewed slabs, staggered irregularly in continuous world coordinates.
+  // Each plate has an asymmetric oblique face rather than rectangular masonry.
+  const u=x+Math.floor(d*(.79+.23*Math.sin(x/68+r.seed)))+Math.floor(3*Math.sin(y/31+x/62))
+  const base=Math.floor(u/38)
+  let closest=Infinity,second=Infinity,site=0,siteIndex=0
   for(let i=base-1;i<=base+1;i++){
-    const h=hash(i*1193+r.seed),center=i*23+5+h%15
-    if(Math.abs(u-center)<closest){closest=Math.abs(u-center);site=center;siteIndex=i}
+    const h=hash(i*1193+r.seed),center=i*38+7+h%25+Math.floor(d*((h%7)-3)*.06)
+    const dist=Math.abs(u-center)
+    if(dist<closest){second=closest;closest=dist;site=center;siteIndex=i}
+    else if(dist<second)second=dist
   }
   const h=hash(siteIndex*113+r.seed),k=u-site
   let tone=3+(h%3)-1
-  // Broad facet contrast and a few narrow fissures, lit from upper left.
-  if(k<-3)tone++
-  else if(k>7)tone--
-  if(closest>11 && (h%5!==0))tone=k<0?5:1
-  // A single irregular sediment/fracture shelf changes direction along each
-  // plane. Adjacent columns share the same shelf, but it fades on some planes.
-  const shelf=0.48+0.14*Math.sin(x/27+r.seed)+0.10*Math.sin(x/14+y/51)
-  if(total>=9&&h%5!==0){
-    const dist=(t-shelf)*total
-    if(dist>=-1&&dist<0.6)tone=Math.max(tone,5)
-    else if(dist>=0.6&&dist<2.1)tone=Math.min(tone,2)
-    else if(t>shelf)tone--
+  const shoulder=-5+h%9
+  if(k<shoulder)tone++
+  else if(k>11+(h%8))tone--
+  // Sparse major fissures follow the slanted boundary, not a row/column grid.
+  if(second-closest<2.4&&h%4!==0)tone=k<0?5:1
+  // Short diagonal breaks occur only inside some plates; no continuous shelf.
+  const cut=total*(.37+(h%7)*.04)+(h%2===0?k:-k)*.55
+  if(total>=9&&h%3!==0&&Math.abs(k)<10+(h%7)){
+    const dist=d-cut
+    if(dist>=-1.2&&dist<.1)tone=Math.max(tone,5)
+    else if(dist>=.1&&dist<1.6)tone=Math.min(tone,2)
+    else if(dist>1.6)tone--
   }
   if(d<3)tone=Math.min(tone+1,6)
-  if(t>.77)tone--
+  // Locally interrupted basal shade, with exposed brighter chipped planes.
+  const basal=2+hash(Math.floor(x/6)*199+Math.floor(y/13)*121+r.seed)%4
+  if(t>.78)tone--
+  if(total>=8&&d>=total-basal)tone-=h%4===0?0:1
+  if(d===total-1)tone=Math.min(tone,moss<4?0:2)
   if(retaining)tone=Math.max(1,Math.min(4,tone-1))
-  return p[Math.max(1,Math.min(6,tone))]
+  return p[Math.max(0,Math.min(6,tone))]
 }
 // Sample nested bilinear level sets in world space; every tile center remains
 // on its declared level. Protected connectors retain exact cell boundaries.
