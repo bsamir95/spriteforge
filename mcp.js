@@ -113,7 +113,7 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
     content.push({type:'image',mimeType:'image/png',data:out.mask})
     delete out.mask
   }
-  if (['pixel_effect.preview','material_finish.preview','detail_contrast.preview','material_ramp.preview','reference_style.preview','component_reshape.preview'].includes(r.tool) && out) {
+  if (['pixel_effect.preview','material_finish.preview','detail_contrast.preview','material_ramp.preview','reference_style.preview','component_reshape.preview','component_assembly.preview'].includes(r.tool) && out) {
     for (const key of ['before', 'after']) if (typeof out[key] === 'string') {
       content.push({ type: 'image', mimeType: 'image/png', data: out[key] })
       delete out[key]

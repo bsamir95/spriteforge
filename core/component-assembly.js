@@ -20,8 +20,8 @@ function plan(c,o){
  const {store,p,row}=c,a=findAsset(p,o.assetId),source=findAsset(p,o.sourceAssetId)
  staticAsset(a);staticAsset(source)
  check(a.width===source.width&&a.height===source.height,'Source and destination must share exact native canvas dimensions; no scaling')
- for(const field of ['pixelScale','worldScale','tileSize'])check(a[field]===undefined||source[field]===undefined||a[field]===source[field],
-  'Source and destination must share native pixel and world scale')
+ for(const field of ['pixelScale','worldScale','tileSize','perspective'])check(a[field]===undefined||source[field]===undefined||a[field]===source[field],
+  'Source and destination must share native pixel/world scale and perspective')
  const targetOrder=orderedLayers(a.layers,a.frames[0].layerOrder)
  const sourceOrder=orderedLayers(source.layers,source.frames[0].layerOrder)
  const chosenSet=new Set(o.layerIds)
