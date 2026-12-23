@@ -1,5 +1,9 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Contact accent (optional)": ["Təmas vurğusu (istəyə bağlı)", "Акцент стыка (необязательно)"],
+  "Existing accent color": ["Mövcud vurğu rəngi", "Существующий цвет акцента"],
+  "A restrained one-pixel edge accent uses a color already present in the selected material.": ["Bir piksellik seyrək kənar vurğusu seçilmiş materialda olan rəngdən istifadə edir.", "Сдержанный однопиксельный акцент использует цвет выбранного материала."],
+  "Enter a valid six-digit hex accent color.": ["Düzgün altırəqəmli HEX vurğu rəngi daxil edin.", "Введите корректный шестизначный HEX-цвет акцента."],
   "Natural material boundary": ["Təbii material sərhədi", "Естественная граница материала"],
   "Shape the material edge inside each tile without moving shared borders. Compare the preview before saving. This is still a 32 px tile grid, not a freeform path.": ["Ortaq tayl kənarlarını pozmadan material sərhədinin daxili formasını dəyişin. Saxlamazdan əvvəl önizləməyə baxın. Bu hələ 32 px tayl şəbəkəsidir, sərbəst cığır deyil.", "Измените границу материала внутри тайла, не сдвигая общие края. Сравните предпросмотр перед сохранением. Это сетка тайлов 32 px, а не свободная траектория."],
   "Boundary strength": ["Sərhədin gücü", "Выраженность границы"],

@@ -71,7 +71,10 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     '<details><summary>' + label('Guide the material details (optional)') + '</summary><p class="muted">' +
     label('Enter up to eight existing hex colors per material, separated by commas. The boundary follows clusters of those colors; no new colors are created.') + '</p>' +
     '<label class="control">' + label('Foreground guide colors') + '<input name="baseForegroundGuides" placeholder="#A68A6B, #B69A78" maxlength="95" autocomplete="off"></label>' +
-    '<label class="control">' + label('Background guide colors') + '<input name="baseBackgroundGuides" placeholder="#68845A, #7C9765" maxlength="95" autocomplete="off"></label></details></details>' +
+    '<label class="control">' + label('Background guide colors') + '<input name="baseBackgroundGuides" placeholder="#68845A, #7C9765" maxlength="95" autocomplete="off"></label>' +
+    '<div class="split"><label class="control">' + label('Contact accent (optional)') + '<select name="baseContactSide"><option value="">' + label('None') + '</option><option value="foreground">' + label('Foreground') + '</option><option value="background">' + label('Background') + '</option></select></label>' +
+    '<label class="control">' + label('Existing accent color') + '<input name="baseContactColor" placeholder="#845748" maxlength="7" autocomplete="off"></label></div>' +
+    '<p class="muted">' + label('A restrained one-pixel edge accent uses a color already present in the selected material.') + '</p></details></details>' +
     '<label class="toggle"><input type="checkbox" name="repairBaseEdges">' + label('Repair mismatched outer edges') + '</label>' +
     '<p class="muted">' + label('Optional and off by default. Only the outermost pixels change. Review both versions before saving or downloading.') + '</p>' +
     '<label class="toggle"><input type="checkbox" name="generateVariants">' + label('Add alternate tile artwork') + '</label>' +
@@ -636,9 +639,12 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       }
       try {
         const foregroundGuideColors = guides('baseForegroundGuides'), backgroundGuideColors = guides('baseBackgroundGuides')
+        const side = form.elements.baseContactSide.value, color = form.elements.baseContactColor.value.trim().toLowerCase()
+        if (side && !/^#[0-9a-f]{6}$/.test(color)) throw Error(t('Enter a valid six-digit hex accent color.'))
         additional.boundary = { mode: 'organic', strength, seed,
           ...(foregroundGuideColors.length ? { foregroundGuideColors } : {}),
-          ...(backgroundGuideColors.length ? { backgroundGuideColors } : {}) }
+          ...(backgroundGuideColors.length ? { backgroundGuideColors } : {}),
+          ...(side ? { contact: { side, color } } : {}) }
       } catch (e) { $('#base-tile-remedy').textContent = e.message; return }
     }
     await preview({ foregroundPng, backgroundPng, ...additional, ...(repairEdges ? { repairEdges: true } : {}), ...(variants ? { variants: true } : {}) })
