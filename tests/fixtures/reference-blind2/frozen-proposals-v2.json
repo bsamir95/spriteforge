@@ -1,0 +1,650 @@
+{
+  "holdout-d": [
+    {
+      "name": "Telescope barrel and rear end cap",
+      "materialHint": "metal",
+      "regionIds": [
+        "region-427",
+        "region-1295",
+        "region-536",
+        "region-699"
+      ],
+      "geometry": [
+        {
+          "op": "add",
+          "shape": "polygon",
+          "points": [
+            [
+              4,
+              25
+            ],
+            [
+              7,
+              22
+            ],
+            [
+              10,
+              21
+            ],
+            [
+              13,
+              24
+            ],
+            [
+              17,
+              29
+            ],
+            [
+              17,
+              33
+            ],
+            [
+              14,
+              35
+            ],
+            [
+              9,
+              35
+            ],
+            [
+              4,
+              31
+            ]
+          ]
+        },
+        {
+          "op": "add",
+          "shape": "polygon",
+          "points": [
+            [
+              10,
+              22
+            ],
+            [
+              22,
+              14
+            ],
+            [
+              34,
+              7
+            ],
+            [
+              35,
+              8
+            ],
+            [
+              23,
+              17
+            ],
+            [
+              14,
+              24
+            ]
+          ]
+        },
+        {
+          "op": "add",
+          "shape": "polygon",
+          "points": [
+            [
+              13,
+              32
+            ],
+            [
+              18,
+              33
+            ],
+            [
+              24,
+              29
+            ],
+            [
+              25,
+              30
+            ],
+            [
+              20,
+              35
+            ],
+            [
+              15,
+              36
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Front lens",
+      "materialHint": "glass",
+      "regionIds": [
+        "region-431"
+      ],
+      "geometry": [
+        {
+          "op": "add",
+          "shape": "polygon",
+          "points": [
+            [
+              38,
+              4
+            ],
+            [
+              45,
+              4
+            ],
+            [
+              48,
+              6
+            ],
+            [
+              50,
+              10
+            ],
+            [
+              52,
+              16
+            ],
+            [
+              51,
+              20
+            ],
+            [
+              46,
+              23
+            ],
+            [
+              41,
+              22
+            ],
+            [
+              42,
+              19
+            ],
+            [
+              48,
+              19
+            ],
+            [
+              49,
+              15
+            ],
+            [
+              47,
+              10
+            ],
+            [
+              44,
+              7
+            ],
+            [
+              38,
+              7
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tripod legs",
+      "materialHint": "wood",
+      "regionIds": [
+        "region-1937",
+        "region-2040",
+        "region-2149",
+        "region-1986"
+      ],
+      "geometry": [
+        {
+          "op": "add",
+          "shape": "polygon",
+          "points": [
+            [
+              23,
+              34
+            ],
+            [
+              27,
+              35
+            ],
+            [
+              25,
+              40
+            ],
+            [
+              22,
+              48
+            ],
+            [
+              20,
+              52
+            ],
+            [
+              14,
+              52
+            ],
+            [
+              16,
+              48
+            ],
+            [
+              20,
+              43
+            ]
+          ]
+        },
+        {
+          "op": "add",
+          "shape": "polygon",
+          "points": [
+            [
+              25,
+              38
+            ],
+            [
+              30,
+              37
+            ],
+            [
+              29,
+              43
+            ],
+            [
+              27,
+              47
+            ],
+            [
+              24,
+              48
+            ],
+            [
+              24,
+              44
+            ]
+          ]
+        },
+        {
+          "op": "add",
+          "shape": "polygon",
+          "points": [
+            [
+              32,
+              35
+            ],
+            [
+              36,
+              35
+            ],
+            [
+              37,
+              42
+            ],
+            [
+              40,
+              49
+            ],
+            [
+              43,
+              51
+            ],
+            [
+              37,
+              52
+            ],
+            [
+              34,
+              46
+            ],
+            [
+              32,
+              41
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tripod mount and adjustment knob",
+      "materialHint": "unknown",
+      "regionIds": [
+        "region-1489",
+        "region-1661"
+      ],
+      "geometry": [
+        {
+          "op": "add",
+          "shape": "rect",
+          "x": 37,
+          "y": 28,
+          "width": 4,
+          "height": 5
+        }
+      ]
+    }
+  ],
+  "holdout-e": [
+    {
+      "name": "Glass dome and reflected light",
+      "materialHint": "glass",
+      "regionIds": [
+        "region-1158",
+        "region-1194",
+        "region-933",
+        "region-1024"
+      ],
+      "geometry": [
+        {
+          "op": "add",
+          "shape": "polygon",
+          "points": [
+            [
+              17,
+              13
+            ],
+            [
+              24,
+              14
+            ],
+            [
+              27,
+              17
+            ],
+            [
+              26,
+              18
+            ],
+            [
+              23,
+              16
+            ],
+            [
+              18,
+              16
+            ]
+          ]
+        },
+        {
+          "op": "add",
+          "shape": "polygon",
+          "points": [
+            [
+              31,
+              14
+            ],
+            [
+              36,
+              13
+            ],
+            [
+              39,
+              14
+            ],
+            [
+              40,
+              16
+            ],
+            [
+              36,
+              16
+            ],
+            [
+              34,
+              15
+            ],
+            [
+              31,
+              15
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Top cap and side trim",
+      "materialHint": "unknown",
+      "regionIds": [
+        "region-527",
+        "region-798"
+      ],
+      "geometry": [
+        {
+          "op": "add",
+          "shape": "rect",
+          "x": 42,
+          "y": 29,
+          "width": 2,
+          "height": 10
+        },
+        {
+          "op": "add",
+          "shape": "rect",
+          "x": 40,
+          "y": 14,
+          "width": 3,
+          "height": 3
+        }
+      ]
+    },
+    {
+      "name": "Wooden pedestal base",
+      "materialHint": "wood",
+      "regionIds": [
+        "region-2306",
+        "region-2284"
+      ],
+      "geometry": [
+        {
+          "op": "add",
+          "shape": "rect",
+          "x": 15,
+          "y": 48,
+          "width": 4,
+          "height": 3
+        },
+        {
+          "op": "add",
+          "shape": "rect",
+          "x": 35,
+          "y": 48,
+          "width": 4,
+          "height": 3
+        },
+        {
+          "op": "add",
+          "shape": "polygon",
+          "points": [
+            [
+              10,
+              45
+            ],
+            [
+              13,
+              45
+            ],
+            [
+              16,
+              47
+            ],
+            [
+              33,
+              47
+            ],
+            [
+              36,
+              46
+            ],
+            [
+              43,
+              44
+            ],
+            [
+              44,
+              46
+            ],
+            [
+              39,
+              48
+            ],
+            [
+              14,
+              48
+            ],
+            [
+              10,
+              47
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Soil bed",
+      "materialHint": "unknown",
+      "regionIds": [
+        "region-1821",
+        "region-1810",
+        "region-1942"
+      ],
+      "geometry": [
+        {
+          "op": "add",
+          "shape": "polygon",
+          "points": [
+            [
+              16,
+              34
+            ],
+            [
+              20,
+              33
+            ],
+            [
+              25,
+              33
+            ],
+            [
+              26,
+              35
+            ],
+            [
+              26,
+              37
+            ],
+            [
+              16,
+              37
+            ]
+          ]
+        },
+        {
+          "op": "add",
+          "shape": "polygon",
+          "points": [
+            [
+              29,
+              32
+            ],
+            [
+              34,
+              32
+            ],
+            [
+              39,
+              35
+            ],
+            [
+              40,
+              37
+            ],
+            [
+              30,
+              37
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Plant leaves",
+      "materialHint": "foliage",
+      "regionIds": [
+        "region-971",
+        "region-985"
+      ],
+      "geometry": [
+        {
+          "op": "add",
+          "shape": "polygon",
+          "points": [
+            [
+              17,
+              17
+            ],
+            [
+              20,
+              17
+            ],
+            [
+              24,
+              21
+            ],
+            [
+              26,
+              22
+            ],
+            [
+              26,
+              23
+            ],
+            [
+              23,
+              22
+            ],
+            [
+              19,
+              20
+            ]
+          ]
+        },
+        {
+          "op": "add",
+          "shape": "polygon",
+          "points": [
+            [
+              30,
+              20
+            ],
+            [
+              34,
+              17
+            ],
+            [
+              36,
+              17
+            ],
+            [
+              35,
+              20
+            ],
+            [
+              33,
+              22
+            ],
+            [
+              30,
+              22
+            ]
+          ]
+        },
+        {
+          "op": "add",
+          "shape": "rect",
+          "x": 27,
+          "y": 24,
+          "width": 2,
+          "height": 12
+        }
+      ]
+    }
+  ]
+}

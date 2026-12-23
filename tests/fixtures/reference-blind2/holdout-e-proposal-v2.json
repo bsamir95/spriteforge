@@ -1,0 +1,327 @@
+{
+  "parts": [
+    {
+      "name": "Glass dome and reflected light",
+      "materialHint": "glass",
+      "regionIds": [
+        "region-1158",
+        "region-1194",
+        "region-933",
+        "region-1024"
+      ],
+      "geometry": [
+        {
+          "op": "add",
+          "shape": "polygon",
+          "points": [
+            [
+              17,
+              13
+            ],
+            [
+              24,
+              14
+            ],
+            [
+              27,
+              17
+            ],
+            [
+              26,
+              18
+            ],
+            [
+              23,
+              16
+            ],
+            [
+              18,
+              16
+            ]
+          ]
+        },
+        {
+          "op": "add",
+          "shape": "polygon",
+          "points": [
+            [
+              31,
+              14
+            ],
+            [
+              36,
+              13
+            ],
+            [
+              39,
+              14
+            ],
+            [
+              40,
+              16
+            ],
+            [
+              36,
+              16
+            ],
+            [
+              34,
+              15
+            ],
+            [
+              31,
+              15
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Top cap and side trim",
+      "materialHint": "unknown",
+      "regionIds": [
+        "region-527",
+        "region-798"
+      ],
+      "geometry": [
+        {
+          "op": "add",
+          "shape": "rect",
+          "x": 42,
+          "y": 29,
+          "width": 2,
+          "height": 10
+        },
+        {
+          "op": "add",
+          "shape": "rect",
+          "x": 40,
+          "y": 14,
+          "width": 3,
+          "height": 3
+        }
+      ]
+    },
+    {
+      "name": "Wooden pedestal base",
+      "materialHint": "wood",
+      "regionIds": [
+        "region-2306",
+        "region-2284"
+      ],
+      "geometry": [
+        {
+          "op": "add",
+          "shape": "rect",
+          "x": 15,
+          "y": 48,
+          "width": 4,
+          "height": 3
+        },
+        {
+          "op": "add",
+          "shape": "rect",
+          "x": 35,
+          "y": 48,
+          "width": 4,
+          "height": 3
+        },
+        {
+          "op": "add",
+          "shape": "polygon",
+          "points": [
+            [
+              10,
+              45
+            ],
+            [
+              13,
+              45
+            ],
+            [
+              16,
+              47
+            ],
+            [
+              33,
+              47
+            ],
+            [
+              36,
+              46
+            ],
+            [
+              43,
+              44
+            ],
+            [
+              44,
+              46
+            ],
+            [
+              39,
+              48
+            ],
+            [
+              14,
+              48
+            ],
+            [
+              10,
+              47
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Soil bed",
+      "materialHint": "unknown",
+      "regionIds": [
+        "region-1821",
+        "region-1810",
+        "region-1942"
+      ],
+      "geometry": [
+        {
+          "op": "add",
+          "shape": "polygon",
+          "points": [
+            [
+              16,
+              34
+            ],
+            [
+              20,
+              33
+            ],
+            [
+              25,
+              33
+            ],
+            [
+              26,
+              35
+            ],
+            [
+              26,
+              37
+            ],
+            [
+              16,
+              37
+            ]
+          ]
+        },
+        {
+          "op": "add",
+          "shape": "polygon",
+          "points": [
+            [
+              29,
+              32
+            ],
+            [
+              34,
+              32
+            ],
+            [
+              39,
+              35
+            ],
+            [
+              40,
+              37
+            ],
+            [
+              30,
+              37
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Plant leaves",
+      "materialHint": "foliage",
+      "regionIds": [
+        "region-971",
+        "region-985"
+      ],
+      "geometry": [
+        {
+          "op": "add",
+          "shape": "polygon",
+          "points": [
+            [
+              17,
+              17
+            ],
+            [
+              20,
+              17
+            ],
+            [
+              24,
+              21
+            ],
+            [
+              26,
+              22
+            ],
+            [
+              26,
+              23
+            ],
+            [
+              23,
+              22
+            ],
+            [
+              19,
+              20
+            ]
+          ]
+        },
+        {
+          "op": "add",
+          "shape": "polygon",
+          "points": [
+            [
+              30,
+              20
+            ],
+            [
+              34,
+              17
+            ],
+            [
+              36,
+              17
+            ],
+            [
+              35,
+              20
+            ],
+            [
+              33,
+              22
+            ],
+            [
+              30,
+              22
+            ]
+          ]
+        },
+        {
+          "op": "add",
+          "shape": "rect",
+          "x": 27,
+          "y": 24,
+          "width": 2,
+          "height": 12
+        }
+      ]
+    }
+  ]
+}
