@@ -51,3 +51,7 @@ CHROMIUM=/path/to/chromium GODOT=godot node scripts/fixtures/asset-production/ch
 ```
 
 İstinad: [Stardew Valley media](https://www.stardewvalley.net/media/), [Fields of Mistria press](https://www.fieldsofmistria.com/presskit), [Kenmi](https://kenmi-art.itch.io/cute-fantasy-rpg), [Tiled Terrain](https://docs.mapeditor.org/en/latest/manual/terrain/), [Godot TileMaps](https://docs.godotengine.org/en/stable/tutorials/2d/using_tilemaps.html). Növbəti 7–10: tikili ailələri, su/elevation keyfiyyəti (park edilmiş rampaları zorla birləşdirməmək), occlusion/collision and engine, ikinci fərqli səhnə və bütöv vizual QA. Əsas qalan iş: geniş təbii tekstura və planlı sərhədlər; yalnız yeni tool sayını artırmamaq.
+
+## Yekun regresiya
+
+Birləşdirilmiş icra kodu 465/465 test keçdi, 0 failure/skip/timeout (237 901 ms). Sonradan əlavə edilən müstəqil test ayrıca 1/1 keçdi: ümumilikdə 466 sınaq, 0 uğursuz. Bütün icra kodu bu tam sınaqda idi.
