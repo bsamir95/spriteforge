@@ -1,0 +1,2656 @@
+{
+  "palette": [
+    "#68845A",
+    "#647F57",
+    "#6E895D",
+    "#506F4F",
+    "#7C9765",
+    "#A68A6B",
+    "#94775C",
+    "#9D8163",
+    "#AF9272",
+    "#B69A78",
+    "#7D7C6B",
+    "#9A9180",
+    "#B1A18B"
+  ],
+  "distances": {
+    "meadow": [
+      270,
+      233,
+      265
+    ],
+    "track": [
+      321,
+      213,
+      297
+    ]
+  },
+  "assets": [
+    {
+      "slug": "quiet-meadow-a",
+      "name": "Quiet meadow · sparse tufts",
+      "material": "meadow",
+      "assetId": "2a23028e-897",
+      "sha256": "9424b2c9da74cc5393c0f13db806490329c4da1cb79af820d67530cc19eddf19",
+      "nonBasePixels": 132,
+      "edgeBandDifferences": 0,
+      "operations": [
+        {
+          "layerName": "Quiet moss bed",
+          "runs": [
+            {
+              "x": 0,
+              "y": 0,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 1,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 2,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 3,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 4,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 5,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 6,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 7,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 8,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 9,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 10,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 11,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 12,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 13,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 14,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 15,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 16,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 17,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 18,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 19,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 20,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 21,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 22,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 23,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 24,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 25,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 26,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 27,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 28,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 29,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 30,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 31,
+              "length": 32,
+              "color": "#68845A"
+            }
+          ]
+        },
+        {
+          "layerName": "Broad subtle shade clusters",
+          "runs": [
+            {
+              "x": 5,
+              "y": 2,
+              "length": 4,
+              "color": "#6E895D"
+            },
+            {
+              "x": 3,
+              "y": 3,
+              "length": 9,
+              "color": "#6E895D"
+            },
+            {
+              "x": 3,
+              "y": 4,
+              "length": 11,
+              "color": "#6E895D"
+            },
+            {
+              "x": 3,
+              "y": 5,
+              "length": 11,
+              "color": "#6E895D"
+            },
+            {
+              "x": 3,
+              "y": 6,
+              "length": 11,
+              "color": "#6E895D"
+            },
+            {
+              "x": 4,
+              "y": 7,
+              "length": 9,
+              "color": "#6E895D"
+            },
+            {
+              "x": 5,
+              "y": 8,
+              "length": 7,
+              "color": "#6E895D"
+            },
+            {
+              "x": 7,
+              "y": 9,
+              "length": 4,
+              "color": "#6E895D"
+            },
+            {
+              "x": 22,
+              "y": 20,
+              "length": 3,
+              "color": "#647F57"
+            },
+            {
+              "x": 19,
+              "y": 21,
+              "length": 7,
+              "color": "#647F57"
+            },
+            {
+              "x": 19,
+              "y": 22,
+              "length": 8,
+              "color": "#647F57"
+            },
+            {
+              "x": 18,
+              "y": 23,
+              "length": 10,
+              "color": "#647F57"
+            },
+            {
+              "x": 18,
+              "y": 24,
+              "length": 9,
+              "color": "#647F57"
+            },
+            {
+              "x": 18,
+              "y": 25,
+              "length": 8,
+              "color": "#647F57"
+            },
+            {
+              "x": 19,
+              "y": 26,
+              "length": 6,
+              "color": "#647F57"
+            },
+            {
+              "x": 20,
+              "y": 27,
+              "length": 3,
+              "color": "#647F57"
+            }
+          ]
+        },
+        {
+          "layerName": "Isolated low contrast blades",
+          "runs": [
+            {
+              "x": 6,
+              "y": 8,
+              "length": 1,
+              "color": "#7C9765"
+            },
+            {
+              "x": 7,
+              "y": 8,
+              "length": 1,
+              "color": "#647F57"
+            },
+            {
+              "x": 9,
+              "y": 8,
+              "length": 1,
+              "color": "#6E895D"
+            },
+            {
+              "x": 6,
+              "y": 9,
+              "length": 1,
+              "color": "#647F57"
+            },
+            {
+              "x": 7,
+              "y": 9,
+              "length": 1,
+              "color": "#7C9765"
+            },
+            {
+              "x": 8,
+              "y": 9,
+              "length": 2,
+              "color": "#6E895D"
+            },
+            {
+              "x": 6,
+              "y": 10,
+              "length": 1,
+              "color": "#6E895D"
+            },
+            {
+              "x": 7,
+              "y": 10,
+              "length": 1,
+              "color": "#7C9765"
+            },
+            {
+              "x": 8,
+              "y": 10,
+              "length": 1,
+              "color": "#506F4F"
+            },
+            {
+              "x": 9,
+              "y": 10,
+              "length": 1,
+              "color": "#6E895D"
+            },
+            {
+              "x": 7,
+              "y": 11,
+              "length": 1,
+              "color": "#647F57"
+            },
+            {
+              "x": 19,
+              "y": 16,
+              "length": 2,
+              "color": "#6E895D"
+            },
+            {
+              "x": 24,
+              "y": 23,
+              "length": 1,
+              "color": "#7C9765"
+            },
+            {
+              "x": 25,
+              "y": 23,
+              "length": 1,
+              "color": "#647F57"
+            },
+            {
+              "x": 27,
+              "y": 23,
+              "length": 1,
+              "color": "#6E895D"
+            },
+            {
+              "x": 24,
+              "y": 24,
+              "length": 1,
+              "color": "#647F57"
+            },
+            {
+              "x": 25,
+              "y": 24,
+              "length": 1,
+              "color": "#7C9765"
+            },
+            {
+              "x": 26,
+              "y": 24,
+              "length": 1,
+              "color": "#647F57"
+            },
+            {
+              "x": 27,
+              "y": 24,
+              "length": 1,
+              "color": "#6E895D"
+            },
+            {
+              "x": 24,
+              "y": 25,
+              "length": 2,
+              "color": "#647F57"
+            },
+            {
+              "x": 26,
+              "y": 25,
+              "length": 1,
+              "color": "#506F4F"
+            },
+            {
+              "x": 27,
+              "y": 25,
+              "length": 1,
+              "color": "#6E895D"
+            },
+            {
+              "x": 25,
+              "y": 26,
+              "length": 1,
+              "color": "#647F57"
+            }
+          ]
+        }
+      ],
+      "exactArchive": true
+    },
+    {
+      "slug": "quiet-meadow-b",
+      "name": "Quiet meadow · open clearing",
+      "material": "meadow",
+      "assetId": "4bf013c1-269",
+      "sha256": "4cfaef6d7e65e348ae9236b48d9b48d511c4a2bac1f29865b4572c7b7bea6bf9",
+      "nonBasePixels": 138,
+      "edgeBandDifferences": 0,
+      "operations": [
+        {
+          "layerName": "Quiet moss bed",
+          "runs": [
+            {
+              "x": 0,
+              "y": 0,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 1,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 2,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 3,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 4,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 5,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 6,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 7,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 8,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 9,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 10,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 11,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 12,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 13,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 14,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 15,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 16,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 17,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 18,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 19,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 20,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 21,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 22,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 23,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 24,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 25,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 26,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 27,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 28,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 29,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 30,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 31,
+              "length": 32,
+              "color": "#68845A"
+            }
+          ]
+        },
+        {
+          "layerName": "Broad subtle shade clusters",
+          "runs": [
+            {
+              "x": 19,
+              "y": 3,
+              "length": 4,
+              "color": "#647F57"
+            },
+            {
+              "x": 16,
+              "y": 4,
+              "length": 8,
+              "color": "#647F57"
+            },
+            {
+              "x": 15,
+              "y": 5,
+              "length": 11,
+              "color": "#647F57"
+            },
+            {
+              "x": 15,
+              "y": 6,
+              "length": 12,
+              "color": "#647F57"
+            },
+            {
+              "x": 16,
+              "y": 7,
+              "length": 11,
+              "color": "#647F57"
+            },
+            {
+              "x": 17,
+              "y": 8,
+              "length": 10,
+              "color": "#647F57"
+            },
+            {
+              "x": 18,
+              "y": 9,
+              "length": 8,
+              "color": "#647F57"
+            },
+            {
+              "x": 21,
+              "y": 10,
+              "length": 3,
+              "color": "#647F57"
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "length": 2,
+              "color": "#6E895D"
+            },
+            {
+              "x": 5,
+              "y": 18,
+              "length": 7,
+              "color": "#6E895D"
+            },
+            {
+              "x": 4,
+              "y": 19,
+              "length": 9,
+              "color": "#6E895D"
+            },
+            {
+              "x": 4,
+              "y": 20,
+              "length": 10,
+              "color": "#6E895D"
+            },
+            {
+              "x": 4,
+              "y": 21,
+              "length": 10,
+              "color": "#6E895D"
+            },
+            {
+              "x": 5,
+              "y": 22,
+              "length": 10,
+              "color": "#6E895D"
+            },
+            {
+              "x": 5,
+              "y": 23,
+              "length": 9,
+              "color": "#6E895D"
+            },
+            {
+              "x": 6,
+              "y": 24,
+              "length": 7,
+              "color": "#6E895D"
+            },
+            {
+              "x": 9,
+              "y": 25,
+              "length": 3,
+              "color": "#6E895D"
+            }
+          ]
+        },
+        {
+          "layerName": "Isolated low contrast blades",
+          "runs": [
+            {
+              "x": 20,
+              "y": 7,
+              "length": 1,
+              "color": "#647F57"
+            },
+            {
+              "x": 22,
+              "y": 7,
+              "length": 1,
+              "color": "#6E895D"
+            },
+            {
+              "x": 19,
+              "y": 8,
+              "length": 1,
+              "color": "#7C9765"
+            },
+            {
+              "x": 20,
+              "y": 8,
+              "length": 2,
+              "color": "#647F57"
+            },
+            {
+              "x": 22,
+              "y": 8,
+              "length": 1,
+              "color": "#6E895D"
+            },
+            {
+              "x": 19,
+              "y": 9,
+              "length": 1,
+              "color": "#647F57"
+            },
+            {
+              "x": 20,
+              "y": 9,
+              "length": 1,
+              "color": "#7C9765"
+            },
+            {
+              "x": 21,
+              "y": 9,
+              "length": 2,
+              "color": "#6E895D"
+            },
+            {
+              "x": 19,
+              "y": 10,
+              "length": 2,
+              "color": "#6E895D"
+            },
+            {
+              "x": 21,
+              "y": 10,
+              "length": 1,
+              "color": "#7C9765"
+            },
+            {
+              "x": 22,
+              "y": 10,
+              "length": 1,
+              "color": "#506F4F"
+            },
+            {
+              "x": 23,
+              "y": 10,
+              "length": 1,
+              "color": "#6E895D"
+            },
+            {
+              "x": 26,
+              "y": 20,
+              "length": 2,
+              "color": "#6E895D"
+            }
+          ]
+        }
+      ],
+      "exactArchive": true
+    },
+    {
+      "slug": "quiet-meadow-c",
+      "name": "Quiet meadow · soft shade pockets",
+      "material": "meadow",
+      "assetId": "5e7e98b6-297",
+      "sha256": "0875e7de4b5bc5a7e0858d865e1894f32ca126d831f3b0377056343263cac292",
+      "nonBasePixels": 150,
+      "edgeBandDifferences": 0,
+      "operations": [
+        {
+          "layerName": "Quiet moss bed",
+          "runs": [
+            {
+              "x": 0,
+              "y": 0,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 1,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 2,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 3,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 4,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 5,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 6,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 7,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 8,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 9,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 10,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 11,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 12,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 13,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 14,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 15,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 16,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 17,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 18,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 19,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 20,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 21,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 22,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 23,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 24,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 25,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 26,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 27,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 28,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 29,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 30,
+              "length": 32,
+              "color": "#68845A"
+            },
+            {
+              "x": 0,
+              "y": 31,
+              "length": 32,
+              "color": "#68845A"
+            }
+          ]
+        },
+        {
+          "layerName": "Broad subtle shade clusters",
+          "runs": [
+            {
+              "x": 11,
+              "y": 6,
+              "length": 3,
+              "color": "#647F57"
+            },
+            {
+              "x": 8,
+              "y": 7,
+              "length": 8,
+              "color": "#647F57"
+            },
+            {
+              "x": 6,
+              "y": 8,
+              "length": 13,
+              "color": "#647F57"
+            },
+            {
+              "x": 6,
+              "y": 9,
+              "length": 14,
+              "color": "#647F57"
+            },
+            {
+              "x": 5,
+              "y": 10,
+              "length": 15,
+              "color": "#647F57"
+            },
+            {
+              "x": 5,
+              "y": 11,
+              "length": 16,
+              "color": "#647F57"
+            },
+            {
+              "x": 6,
+              "y": 12,
+              "length": 15,
+              "color": "#647F57"
+            },
+            {
+              "x": 7,
+              "y": 13,
+              "length": 13,
+              "color": "#647F57"
+            },
+            {
+              "x": 9,
+              "y": 14,
+              "length": 9,
+              "color": "#647F57"
+            },
+            {
+              "x": 13,
+              "y": 15,
+              "length": 4,
+              "color": "#647F57"
+            },
+            {
+              "x": 26,
+              "y": 23,
+              "length": 1,
+              "color": "#6E895D"
+            },
+            {
+              "x": 23,
+              "y": 24,
+              "length": 5,
+              "color": "#6E895D"
+            },
+            {
+              "x": 22,
+              "y": 25,
+              "length": 7,
+              "color": "#6E895D"
+            },
+            {
+              "x": 22,
+              "y": 26,
+              "length": 6,
+              "color": "#6E895D"
+            },
+            {
+              "x": 23,
+              "y": 27,
+              "length": 4,
+              "color": "#6E895D"
+            },
+            {
+              "x": 23,
+              "y": 28,
+              "length": 3,
+              "color": "#6E895D"
+            }
+          ]
+        },
+        {
+          "layerName": "Isolated low contrast blades",
+          "runs": [
+            {
+              "x": 5,
+              "y": 4,
+              "length": 2,
+              "color": "#6E895D"
+            },
+            {
+              "x": 7,
+              "y": 22,
+              "length": 1,
+              "color": "#7C9765"
+            },
+            {
+              "x": 8,
+              "y": 22,
+              "length": 1,
+              "color": "#647F57"
+            },
+            {
+              "x": 10,
+              "y": 22,
+              "length": 1,
+              "color": "#6E895D"
+            },
+            {
+              "x": 7,
+              "y": 23,
+              "length": 1,
+              "color": "#647F57"
+            },
+            {
+              "x": 8,
+              "y": 23,
+              "length": 1,
+              "color": "#7C9765"
+            },
+            {
+              "x": 9,
+              "y": 23,
+              "length": 1,
+              "color": "#647F57"
+            },
+            {
+              "x": 10,
+              "y": 23,
+              "length": 1,
+              "color": "#6E895D"
+            },
+            {
+              "x": 7,
+              "y": 24,
+              "length": 2,
+              "color": "#647F57"
+            },
+            {
+              "x": 9,
+              "y": 24,
+              "length": 1,
+              "color": "#506F4F"
+            },
+            {
+              "x": 10,
+              "y": 24,
+              "length": 1,
+              "color": "#6E895D"
+            },
+            {
+              "x": 8,
+              "y": 25,
+              "length": 1,
+              "color": "#647F57"
+            }
+          ]
+        }
+      ],
+      "exactArchive": true
+    },
+    {
+      "slug": "quiet-track-a",
+      "name": "Quiet track · scattered small shale",
+      "material": "track",
+      "assetId": "7e262054-586",
+      "sha256": "ec42a64161d36ba17b95c8551bda69a4d18686ce84255b29204f0fbf4b582544",
+      "nonBasePixels": 149,
+      "edgeBandDifferences": 0,
+      "operations": [
+        {
+          "layerName": "Quiet compact loam",
+          "runs": [
+            {
+              "x": 0,
+              "y": 0,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 1,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 2,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 3,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 4,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 5,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 6,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 7,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 8,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 9,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 10,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 11,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 12,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 13,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 14,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 15,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 16,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 17,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 18,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 19,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 20,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 21,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 22,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 23,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 24,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 25,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 26,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 27,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 28,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 29,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 30,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 31,
+              "length": 32,
+              "color": "#A68A6B"
+            }
+          ]
+        },
+        {
+          "layerName": "Open subtle worn planes",
+          "runs": [
+            {
+              "x": 7,
+              "y": 3,
+              "length": 5,
+              "color": "#AF9272"
+            },
+            {
+              "x": 4,
+              "y": 4,
+              "length": 10,
+              "color": "#AF9272"
+            },
+            {
+              "x": 4,
+              "y": 5,
+              "length": 11,
+              "color": "#AF9272"
+            },
+            {
+              "x": 4,
+              "y": 6,
+              "length": 10,
+              "color": "#AF9272"
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "length": 9,
+              "color": "#AF9272"
+            },
+            {
+              "x": 5,
+              "y": 8,
+              "length": 8,
+              "color": "#AF9272"
+            },
+            {
+              "x": 7,
+              "y": 9,
+              "length": 3,
+              "color": "#AF9272"
+            },
+            {
+              "x": 22,
+              "y": 17,
+              "length": 3,
+              "color": "#9D8163"
+            },
+            {
+              "x": 19,
+              "y": 18,
+              "length": 9,
+              "color": "#9D8163"
+            },
+            {
+              "x": 18,
+              "y": 19,
+              "length": 11,
+              "color": "#9D8163"
+            },
+            {
+              "x": 18,
+              "y": 20,
+              "length": 11,
+              "color": "#9D8163"
+            },
+            {
+              "x": 18,
+              "y": 21,
+              "length": 11,
+              "color": "#9D8163"
+            },
+            {
+              "x": 19,
+              "y": 22,
+              "length": 10,
+              "color": "#9D8163"
+            },
+            {
+              "x": 19,
+              "y": 23,
+              "length": 9,
+              "color": "#9D8163"
+            },
+            {
+              "x": 20,
+              "y": 24,
+              "length": 6,
+              "color": "#9D8163"
+            },
+            {
+              "x": 23,
+              "y": 25,
+              "length": 2,
+              "color": "#9D8163"
+            }
+          ]
+        },
+        {
+          "layerName": "One or two embedded stones",
+          "runs": [
+            {
+              "x": 7,
+              "y": 7,
+              "length": 3,
+              "color": "#9A9180"
+            },
+            {
+              "x": 6,
+              "y": 8,
+              "length": 5,
+              "color": "#9A9180"
+            },
+            {
+              "x": 5,
+              "y": 9,
+              "length": 7,
+              "color": "#9A9180"
+            },
+            {
+              "x": 5,
+              "y": 10,
+              "length": 6,
+              "color": "#9A9180"
+            },
+            {
+              "x": 6,
+              "y": 11,
+              "length": 3,
+              "color": "#9A9180"
+            },
+            {
+              "x": 23,
+              "y": 23,
+              "length": 1,
+              "color": "#7D7C6B"
+            },
+            {
+              "x": 22,
+              "y": 24,
+              "length": 3,
+              "color": "#7D7C6B"
+            },
+            {
+              "x": 22,
+              "y": 25,
+              "length": 3,
+              "color": "#7D7C6B"
+            },
+            {
+              "x": 23,
+              "y": 26,
+              "length": 1,
+              "color": "#7D7C6B"
+            }
+          ]
+        },
+        {
+          "layerName": "Small glints and shadows",
+          "runs": [
+            {
+              "x": 25,
+              "y": 5,
+              "length": 1,
+              "color": "#B69A78"
+            },
+            {
+              "x": 8,
+              "y": 8,
+              "length": 2,
+              "color": "#B1A18B"
+            },
+            {
+              "x": 6,
+              "y": 9,
+              "length": 2,
+              "color": "#B1A18B"
+            },
+            {
+              "x": 10,
+              "y": 10,
+              "length": 1,
+              "color": "#94775C"
+            },
+            {
+              "x": 8,
+              "y": 11,
+              "length": 2,
+              "color": "#94775C"
+            },
+            {
+              "x": 13,
+              "y": 24,
+              "length": 3,
+              "color": "#B69A78"
+            },
+            {
+              "x": 24,
+              "y": 24,
+              "length": 1,
+              "color": "#B1A18B"
+            },
+            {
+              "x": 22,
+              "y": 25,
+              "length": 2,
+              "color": "#B1A18B"
+            },
+            {
+              "x": 24,
+              "y": 26,
+              "length": 1,
+              "color": "#94775C"
+            }
+          ]
+        }
+      ],
+      "exactArchive": true
+    },
+    {
+      "slug": "quiet-track-b",
+      "name": "Quiet track · embedded grit",
+      "material": "track",
+      "assetId": "afe11ed0-b51",
+      "sha256": "96a87e30de3b6b1509b125b586ba7250428cf8ecd42d43b489061e562fc7c4c3",
+      "nonBasePixels": 179,
+      "edgeBandDifferences": 0,
+      "operations": [
+        {
+          "layerName": "Quiet compact loam",
+          "runs": [
+            {
+              "x": 0,
+              "y": 0,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 1,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 2,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 3,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 4,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 5,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 6,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 7,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 8,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 9,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 10,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 11,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 12,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 13,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 14,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 15,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 16,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 17,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 18,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 19,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 20,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 21,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 22,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 23,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 24,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 25,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 26,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 27,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 28,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 29,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 30,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 31,
+              "length": 32,
+              "color": "#A68A6B"
+            }
+          ]
+        },
+        {
+          "layerName": "Open subtle worn planes",
+          "runs": [
+            {
+              "x": 18,
+              "y": 3,
+              "length": 4,
+              "color": "#9D8163"
+            },
+            {
+              "x": 15,
+              "y": 4,
+              "length": 10,
+              "color": "#9D8163"
+            },
+            {
+              "x": 16,
+              "y": 5,
+              "length": 10,
+              "color": "#9D8163"
+            },
+            {
+              "x": 16,
+              "y": 6,
+              "length": 11,
+              "color": "#9D8163"
+            },
+            {
+              "x": 17,
+              "y": 7,
+              "length": 11,
+              "color": "#9D8163"
+            },
+            {
+              "x": 18,
+              "y": 8,
+              "length": 9,
+              "color": "#9D8163"
+            },
+            {
+              "x": 18,
+              "y": 9,
+              "length": 8,
+              "color": "#9D8163"
+            },
+            {
+              "x": 19,
+              "y": 10,
+              "length": 6,
+              "color": "#9D8163"
+            },
+            {
+              "x": 6,
+              "y": 19,
+              "length": 6,
+              "color": "#AF9272"
+            },
+            {
+              "x": 5,
+              "y": 20,
+              "length": 8,
+              "color": "#AF9272"
+            },
+            {
+              "x": 4,
+              "y": 21,
+              "length": 10,
+              "color": "#AF9272"
+            },
+            {
+              "x": 3,
+              "y": 22,
+              "length": 12,
+              "color": "#AF9272"
+            },
+            {
+              "x": 3,
+              "y": 23,
+              "length": 13,
+              "color": "#AF9272"
+            },
+            {
+              "x": 3,
+              "y": 24,
+              "length": 13,
+              "color": "#AF9272"
+            },
+            {
+              "x": 4,
+              "y": 25,
+              "length": 11,
+              "color": "#AF9272"
+            },
+            {
+              "x": 4,
+              "y": 26,
+              "length": 11,
+              "color": "#AF9272"
+            },
+            {
+              "x": 5,
+              "y": 27,
+              "length": 8,
+              "color": "#AF9272"
+            },
+            {
+              "x": 7,
+              "y": 28,
+              "length": 3,
+              "color": "#AF9272"
+            }
+          ]
+        },
+        {
+          "layerName": "One or two embedded stones",
+          "runs": [
+            {
+              "x": 19,
+              "y": 6,
+              "length": 2,
+              "color": "#9A9180"
+            },
+            {
+              "x": 17,
+              "y": 7,
+              "length": 5,
+              "color": "#9A9180"
+            },
+            {
+              "x": 16,
+              "y": 8,
+              "length": 7,
+              "color": "#9A9180"
+            },
+            {
+              "x": 15,
+              "y": 9,
+              "length": 7,
+              "color": "#9A9180"
+            },
+            {
+              "x": 16,
+              "y": 10,
+              "length": 6,
+              "color": "#9A9180"
+            },
+            {
+              "x": 17,
+              "y": 11,
+              "length": 3,
+              "color": "#9A9180"
+            },
+            {
+              "x": 7,
+              "y": 21,
+              "length": 2,
+              "color": "#7D7C6B"
+            },
+            {
+              "x": 6,
+              "y": 22,
+              "length": 4,
+              "color": "#7D7C6B"
+            },
+            {
+              "x": 6,
+              "y": 23,
+              "length": 3,
+              "color": "#7D7C6B"
+            }
+          ]
+        },
+        {
+          "layerName": "Small glints and shadows",
+          "runs": [
+            {
+              "x": 8,
+              "y": 7,
+              "length": 1,
+              "color": "#B69A78"
+            },
+            {
+              "x": 19,
+              "y": 7,
+              "length": 3,
+              "color": "#B1A18B"
+            },
+            {
+              "x": 17,
+              "y": 8,
+              "length": 2,
+              "color": "#B1A18B"
+            },
+            {
+              "x": 21,
+              "y": 10,
+              "length": 1,
+              "color": "#94775C"
+            },
+            {
+              "x": 19,
+              "y": 11,
+              "length": 2,
+              "color": "#94775C"
+            },
+            {
+              "x": 27,
+              "y": 21,
+              "length": 2,
+              "color": "#B69A78"
+            },
+            {
+              "x": 7,
+              "y": 22,
+              "length": 1,
+              "color": "#B1A18B"
+            },
+            {
+              "x": 8,
+              "y": 23,
+              "length": 1,
+              "color": "#94775C"
+            }
+          ]
+        }
+      ],
+      "exactArchive": true
+    },
+    {
+      "slug": "quiet-track-c",
+      "name": "Quiet track · open loam",
+      "material": "track",
+      "assetId": "1086df14-9bc",
+      "sha256": "3cf879187b0bea3185bbf83240fb6b2d2086c182627c5bd248a600a6e5e022e4",
+      "nonBasePixels": 130,
+      "edgeBandDifferences": 0,
+      "operations": [
+        {
+          "layerName": "Quiet compact loam",
+          "runs": [
+            {
+              "x": 0,
+              "y": 0,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 1,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 2,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 3,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 4,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 5,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 6,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 7,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 8,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 9,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 10,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 11,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 12,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 13,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 14,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 15,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 16,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 17,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 18,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 19,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 20,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 21,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 22,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 23,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 24,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 25,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 26,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 27,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 28,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 29,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 30,
+              "length": 32,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 0,
+              "y": 31,
+              "length": 32,
+              "color": "#A68A6B"
+            }
+          ]
+        },
+        {
+          "layerName": "Open subtle worn planes",
+          "runs": [
+            {
+              "x": 11,
+              "y": 6,
+              "length": 3,
+              "color": "#AF9272"
+            },
+            {
+              "x": 9,
+              "y": 7,
+              "length": 8,
+              "color": "#AF9272"
+            },
+            {
+              "x": 7,
+              "y": 8,
+              "length": 11,
+              "color": "#AF9272"
+            },
+            {
+              "x": 6,
+              "y": 9,
+              "length": 12,
+              "color": "#AF9272"
+            },
+            {
+              "x": 5,
+              "y": 10,
+              "length": 13,
+              "color": "#AF9272"
+            },
+            {
+              "x": 5,
+              "y": 11,
+              "length": 14,
+              "color": "#AF9272"
+            },
+            {
+              "x": 6,
+              "y": 12,
+              "length": 12,
+              "color": "#AF9272"
+            },
+            {
+              "x": 7,
+              "y": 13,
+              "length": 10,
+              "color": "#AF9272"
+            },
+            {
+              "x": 8,
+              "y": 14,
+              "length": 8,
+              "color": "#AF9272"
+            },
+            {
+              "x": 25,
+              "y": 22,
+              "length": 2,
+              "color": "#9D8163"
+            },
+            {
+              "x": 22,
+              "y": 23,
+              "length": 6,
+              "color": "#9D8163"
+            },
+            {
+              "x": 21,
+              "y": 24,
+              "length": 8,
+              "color": "#9D8163"
+            },
+            {
+              "x": 22,
+              "y": 25,
+              "length": 7,
+              "color": "#9D8163"
+            },
+            {
+              "x": 22,
+              "y": 26,
+              "length": 6,
+              "color": "#9D8163"
+            },
+            {
+              "x": 22,
+              "y": 27,
+              "length": 6,
+              "color": "#9D8163"
+            },
+            {
+              "x": 23,
+              "y": 28,
+              "length": 2,
+              "color": "#9D8163"
+            }
+          ]
+        },
+        {
+          "layerName": "One or two embedded stones",
+          "runs": [
+            {
+              "x": 12,
+              "y": 9,
+              "length": 3,
+              "color": "#9A9180"
+            },
+            {
+              "x": 10,
+              "y": 10,
+              "length": 7,
+              "color": "#9A9180"
+            },
+            {
+              "x": 9,
+              "y": 11,
+              "length": 8,
+              "color": "#9A9180"
+            },
+            {
+              "x": 9,
+              "y": 12,
+              "length": 7,
+              "color": "#9A9180"
+            },
+            {
+              "x": 12,
+              "y": 13,
+              "length": 3,
+              "color": "#9A9180"
+            }
+          ]
+        },
+        {
+          "layerName": "Small glints and shadows",
+          "runs": [
+            {
+              "x": 20,
+              "y": 5,
+              "length": 1,
+              "color": "#B69A78"
+            },
+            {
+              "x": 12,
+              "y": 10,
+              "length": 3,
+              "color": "#B1A18B"
+            },
+            {
+              "x": 11,
+              "y": 11,
+              "length": 1,
+              "color": "#B1A18B"
+            },
+            {
+              "x": 10,
+              "y": 12,
+              "length": 1,
+              "color": "#B1A18B"
+            },
+            {
+              "x": 15,
+              "y": 12,
+              "length": 1,
+              "color": "#94775C"
+            },
+            {
+              "x": 16,
+              "y": 12,
+              "length": 1,
+              "color": "#7D7C6B"
+            },
+            {
+              "x": 13,
+              "y": 13,
+              "length": 2,
+              "color": "#94775C"
+            },
+            {
+              "x": 24,
+              "y": 25,
+              "length": 2,
+              "color": "#B69A78"
+            },
+            {
+              "x": 6,
+              "y": 26,
+              "length": 1,
+              "color": "#B69A78"
+            }
+          ]
+        }
+      ],
+      "exactArchive": true
+    }
+  ],
+  "exactPortable": true,
+  "actualMap": {
+    "grid": [
+      "00000000111000000000",
+      "00000000011100000000",
+      "00000000001110000000",
+      "00000000000111000000",
+      "00000000000011100000",
+      "00000000000011100000",
+      "00000000000011100000",
+      "00000000000011111100",
+      "00000000000111111100",
+      "00000000000111111100",
+      "00000000001110000000",
+      "00000000011100000000",
+      "00000000111000000000",
+      "00000001110000000000"
+    ],
+    "width": 640,
+    "height": 448,
+    "settings": {
+      "mode": "organic",
+      "strength": 2,
+      "seed": 97,
+      "foregroundGuideColors": [
+        "#9a9180",
+        "#7d7c6b",
+        "#b1a18b"
+      ],
+      "backgroundGuideColors": [
+        "#506f4f",
+        "#7c9765"
+      ],
+      "contact": {
+        "side": "foreground",
+        "color": "#94775c"
+      }
+    },
+    "beforeValidation": {
+      "status": "Failed",
+      "combinations": 256,
+      "unique": 47,
+      "empty": [],
+      "pairsChecked": 420,
+      "seams": 0,
+      "examples": [],
+      "errors": [
+        "Atlas exceeds the pilot palette"
+      ],
+      "foregroundSeams": 0,
+      "backgroundSeams": 0,
+      "repeatSeams": 0,
+      "backgroundExamples": [],
+      "repeatExamples": [],
+      "palette": [
+        "#506f4f",
+        "#647f57",
+        "#68845a",
+        "#6e895d",
+        "#7c9765",
+        "#7d7c6b",
+        "#826b54",
+        "#94775c",
+        "#9a9180",
+        "#9d8163",
+        "#a68a6b",
+        "#af9272",
+        "#b1a18b",
+        "#b69a78"
+      ]
+    },
+    "afterValidation": {
+      "status": "Passed",
+      "combinations": 256,
+      "unique": 47,
+      "empty": [],
+      "pairsChecked": 420,
+      "seams": 0,
+      "examples": [],
+      "errors": [],
+      "foregroundSeams": 0,
+      "backgroundSeams": 0,
+      "repeatSeams": 0,
+      "backgroundExamples": [],
+      "repeatExamples": [],
+      "palette": [
+        "#506f4f",
+        "#647f57",
+        "#68845a",
+        "#6e895d",
+        "#7c9765",
+        "#7d7c6b",
+        "#94775c",
+        "#9a9180",
+        "#9d8163",
+        "#a68a6b",
+        "#af9272",
+        "#b1a18b",
+        "#b69a78"
+      ]
+    },
+    "before": {
+      "grassPixels": 246680,
+      "grassAccentPixels": 72964,
+      "grassAccentPercent": 29.57840116750446,
+      "trackPixels": 40040,
+      "trackAccentPixels": 14835,
+      "trackAccentPercent": 37.05044955044955
+    },
+    "after": {
+      "grassPixels": 246772,
+      "grassAccentPixels": 33453,
+      "grassAccentPercent": 13.556238146953463,
+      "trackPixels": 39948,
+      "trackAccentPixels": 6798,
+      "trackAccentPercent": 17.017122258936617
+    },
+    "beforeSha": "90d79f75d95d28821cbcb1e25674198756f0071c97a118ad1b231004be36993e",
+    "afterSha": "82f022821235d23653354c04cea0c12748aec424a79a8a8a053e8a3539f856f2"
+  }
+}
