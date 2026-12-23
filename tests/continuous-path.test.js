@@ -92,6 +92,7 @@ test('saved continuous path uses pinned snapshots; manual raster edit and source
  assert.equal(asset.atlasId,undefined);assert.equal(asset.grid,undefined)
  assert.equal((await call('render.preview',{assetId})).data,p.data)
  assert.deepEqual(await call('terrain.path.preview',{assetId}),p)
+ assert.equal((await call('terrain.path.export',{assetId})).data,(await call('terrain.path.export',{recipe,baseTiles:sources})).data)
  await call('history.undo',{})
  await assert.rejects(app.call('asset.inspect',{assetId}))
  await call('history.redo',{})

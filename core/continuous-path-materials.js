@@ -2,7 +2,7 @@ import {check,png} from './raster.js'
 import {digest,findAsset} from './store.js'
 import {decodeAuthoredPng} from './authored-tileset.js'
 import {validateBaseTextureFamilies} from './base-tile-atlas.js'
-import {normalizePathRecipe,savedTerrainPathSchema} from './continuous-path-schema.js'
+import {normalizePathRecipe,pathSnapshotSchema,savedTerrainPathSchema} from './continuous-path-schema.js'
 import {preparePathSegments} from './continuous-path-geometry.js'
 
 export function snapshotPathMaterials(input,ctx){
@@ -30,7 +30,9 @@ export function snapshotPathMaterials(input,ctx){
     foregroundVariants:families.foreground.slice(1),backgroundVariants:families.background.slice(1),
   })
   const colors=[...palette].sort((a,b)=>a-b).map(i=>'#'+i.toString(16).padStart(6,'0'))
-  return {families,baseTiles,sourceHashes,colors}
+  // Use the same schema property order for freshly constructed and reopened
+  // snapshots so the exported recipe manifest is byte-identical.
+  return {families,baseTiles:pathSnapshotSchema.parse(baseTiles),sourceHashes,colors}
 }
 export function validatePathContact(recipe,materials){
   if(!recipe.contact)return
