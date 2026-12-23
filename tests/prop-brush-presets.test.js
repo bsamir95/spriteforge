@@ -93,6 +93,21 @@ test('stale, invalid and missing sources fail closed; rename/selection do not st
  await app.call('history.undo',{projectId:'woodland'})
  assert.equal((await app.call(prefix+'get',{projectId:'woodland',presetId})).result.preset.status,'missing')
 })
+test('list-local memo handles different contracts for same asset and never crosses revisions',async t=>{
+ const {call,members,layers}=await fixture(t)
+ const first=(await call(prefix+'save',{name:'Original contract',members,settings})).preset
+ const alternate=members.map((m,i)=>i?m:{...m,anchor:[15,26],collision:{width:8,height:6}})
+ const second=(await call(prefix+'save',{name:'Other contract',members:alternate,settings})).preset
+ const list=async()=>{const {presets}=await call(prefix+'list')
+  for(const p of presets)assert.deepEqual(p,(await call(prefix+'get',{presetId:p.id})).preset)
+  return presets}
+ assert.deepEqual(await list(),[first,second])
+ await call('draw.stroke',{assetId:members[0].assetId,layerId:layers[0],kind:'pencil',points:[[15,14]],color:'#ffffff'})
+ assert.ok((await list()).every(p=>p.status==='stale'))
+ await call('history.undo');assert.deepEqual(await list(),[first,second])
+ await call('asset.delete',{assetId:members[0].assetId});assert.ok((await list()).every(p=>p.status==='missing'))
+ await call('history.undo');assert.deepEqual(await list(),[first,second])
+})
 test('SDK CLI REST compact lean MCP preset list and preview exact; text-first listing useful',async t=>{
  const dir=mkdtempSync(join(tmpdir(),'sf-preset-parity-')),database=join(dir,'db.sqlite')
  const {app,call,scene,members}=await fixture(t,database);t.after(()=>rmSync(dir,{recursive:true,force:true,maxRetries:5}))

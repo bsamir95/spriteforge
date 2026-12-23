@@ -18,12 +18,20 @@ function fingerprint(ctx,m){
   return digest(Buffer.concat([Buffer.from(JSON.stringify([r.w,r.h,a.pivot??null,a.anchor??null,a.collision??null,
     a.pixelScale??null,a.worldScale??null,a.tileSize??null,a.perspective??null,m])),r.data]))
 }
-function publicPreset(ctx,row){
+function publicPreset(ctx,row,memo=new Map()){
   const issues=[]
   for(const [i,m] of row.members.entries()){
     if(!Object.hasOwn(ctx.p.assets,m.assetId)){issues.push({assetId:m.assetId,reason:'missing'});continue}
-    try{if(fingerprint(ctx,m)!==row.pins[i].fingerprint)issues.push({assetId:m.assetId,reason:'changed'})}
-    catch{issues.push({assetId:m.assetId,reason:'invalid'})}
+    // Scope memoization to one synchronous read. Same asset with different
+    // declared anchors/colliders must still be fingerprinted independently.
+    const key=JSON.stringify(m)
+    if(!memo.has(key)){
+      try{memo.set(key,fingerprint(ctx,m))}
+      catch{memo.set(key,null)}
+    }
+    const current=memo.get(key)
+    if(current===null)issues.push({assetId:m.assetId,reason:'invalid'})
+    else if(current!==row.pins[i].fingerprint)issues.push({assetId:m.assetId,reason:'changed'})
   }
   return {id:row.id,name:row.name,members:row.members,settings:row.settings,
     status:issues.some(i=>i.reason==='missing')?'missing':issues.length?'stale':'ready',issues}
@@ -47,7 +55,7 @@ register('scene.prop_brush_preset.save',
    return {preset:publicPreset(ctx,row)}
  })
 register('scene.prop_brush_preset.list','List named project brush presets, member contracts and ready/stale/missing states without copying pixels.',
- {},{},ctx=>({total:(ctx.p.propBrushPresets??[]).length,presets:(ctx.p.propBrushPresets??[]).map(row=>publicPreset(ctx,row))}),'read')
+ {},{},ctx=>{const rows=ctx.p.propBrushPresets??[],memo=new Map();return {total:rows.length,presets:rows.map(row=>publicPreset(ctx,row,memo))}},'read')
 register('scene.prop_brush_preset.get','Read one preset including current member readiness.',{presetId:id},{presetId:'forest'},
  (ctx,o)=>({preset:publicPreset(ctx,find(ctx,o.presetId))}),'read')
 register('scene.prop_brush_preset.delete','Remove a project brush preset only; assets and scenes are untouched. One Undo.',{presetId:id},{presetId:'forest'},
