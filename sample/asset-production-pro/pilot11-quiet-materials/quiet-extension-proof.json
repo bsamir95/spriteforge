@@ -1,0 +1,2995 @@
+{
+  "palette": [
+    "#8D9485",
+    "#858D7F",
+    "#9AA18E",
+    "#777E70",
+    "#A3A997",
+    "#A49882",
+    "#9B907B",
+    "#AEA189",
+    "#8D816F",
+    "#B7AA92",
+    "#C7AD88",
+    "#BFA581",
+    "#CDB593",
+    "#B69A78",
+    "#94775C",
+    "#8D7057",
+    "#9D8163",
+    "#826B54",
+    "#A68A6B"
+  ],
+  "variantDifferences": {
+    "stone": {
+      "differentPixels": 239,
+      "edgeBandDifferences": 0
+    },
+    "gravel": {
+      "differentPixels": 112,
+      "edgeBandDifferences": 0
+    },
+    "sand": {
+      "differentPixels": 94,
+      "edgeBandDifferences": 0
+    },
+    "soil": {
+      "differentPixels": 166,
+      "edgeBandDifferences": 0
+    }
+  },
+  "assets": [
+    {
+      "slug": "quiet-stone-a",
+      "name": "Quiet stone · primary form",
+      "material": "stone",
+      "assetId": "f933e2f4-a2e",
+      "sha256": "a40dc0f40f035c90b6c04ee117e41d248ff77fa9182fa35cd169cf69d6b2664c",
+      "nonBasePixels": 133,
+      "edgeBandDifferences": 0,
+      "quietPercent": 92.7734375,
+      "highDetailPercent": 2.1484375,
+      "highContrastNeighborPercent": 2.5705645161290325,
+      "operations": [
+        {
+          "layerName": "Quiet weathered stone field",
+          "runs": [
+            {
+              "x": 0,
+              "y": 0,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 1,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 2,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 3,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 4,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 5,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 6,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 7,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 8,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 9,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 10,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 11,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 12,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 13,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 14,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 15,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 16,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 17,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 18,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 19,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 20,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 21,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 22,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 23,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 24,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 25,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 26,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 27,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 28,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 29,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 30,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 31,
+              "length": 32,
+              "color": "#8D9485"
+            }
+          ]
+        },
+        {
+          "layerName": "Broad low-contrast rock planes",
+          "runs": [
+            {
+              "x": 7,
+              "y": 13,
+              "length": 3,
+              "color": "#9AA18E"
+            },
+            {
+              "x": 4,
+              "y": 14,
+              "length": 8,
+              "color": "#9AA18E"
+            },
+            {
+              "x": 3,
+              "y": 15,
+              "length": 10,
+              "color": "#9AA18E"
+            },
+            {
+              "x": 3,
+              "y": 16,
+              "length": 11,
+              "color": "#9AA18E"
+            },
+            {
+              "x": 22,
+              "y": 16,
+              "length": 2,
+              "color": "#858D7F"
+            },
+            {
+              "x": 4,
+              "y": 17,
+              "length": 11,
+              "color": "#9AA18E"
+            },
+            {
+              "x": 20,
+              "y": 17,
+              "length": 5,
+              "color": "#858D7F"
+            },
+            {
+              "x": 6,
+              "y": 18,
+              "length": 10,
+              "color": "#9AA18E"
+            },
+            {
+              "x": 19,
+              "y": 18,
+              "length": 8,
+              "color": "#858D7F"
+            },
+            {
+              "x": 10,
+              "y": 19,
+              "length": 6,
+              "color": "#9AA18E"
+            },
+            {
+              "x": 19,
+              "y": 19,
+              "length": 9,
+              "color": "#858D7F"
+            },
+            {
+              "x": 13,
+              "y": 20,
+              "length": 4,
+              "color": "#9AA18E"
+            },
+            {
+              "x": 20,
+              "y": 20,
+              "length": 8,
+              "color": "#858D7F"
+            },
+            {
+              "x": 14,
+              "y": 21,
+              "length": 4,
+              "color": "#9AA18E"
+            },
+            {
+              "x": 21,
+              "y": 21,
+              "length": 8,
+              "color": "#858D7F"
+            },
+            {
+              "x": 15,
+              "y": 22,
+              "length": 2,
+              "color": "#9AA18E"
+            },
+            {
+              "x": 22,
+              "y": 22,
+              "length": 7,
+              "color": "#858D7F"
+            },
+            {
+              "x": 24,
+              "y": 23,
+              "length": 4,
+              "color": "#858D7F"
+            },
+            {
+              "x": 26,
+              "y": 24,
+              "length": 1,
+              "color": "#858D7F"
+            }
+          ]
+        },
+        {
+          "layerName": "Sparse broken fractures and upper-left lips",
+          "runs": [
+            {
+              "x": 23,
+              "y": 7,
+              "length": 2,
+              "color": "#858D7F"
+            },
+            {
+              "x": 21,
+              "y": 8,
+              "length": 2,
+              "color": "#858D7F"
+            },
+            {
+              "x": 25,
+              "y": 8,
+              "length": 2,
+              "color": "#858D7F"
+            },
+            {
+              "x": 27,
+              "y": 9,
+              "length": 1,
+              "color": "#858D7F"
+            },
+            {
+              "x": 6,
+              "y": 14,
+              "length": 3,
+              "color": "#A3A997"
+            },
+            {
+              "x": 9,
+              "y": 15,
+              "length": 2,
+              "color": "#A3A997"
+            },
+            {
+              "x": 7,
+              "y": 16,
+              "length": 2,
+              "color": "#9AA18E"
+            },
+            {
+              "x": 5,
+              "y": 17,
+              "length": 2,
+              "color": "#9AA18E"
+            },
+            {
+              "x": 7,
+              "y": 17,
+              "length": 2,
+              "color": "#777E70"
+            },
+            {
+              "x": 9,
+              "y": 17,
+              "length": 2,
+              "color": "#9AA18E"
+            },
+            {
+              "x": 4,
+              "y": 18,
+              "length": 3,
+              "color": "#777E70"
+            },
+            {
+              "x": 9,
+              "y": 18,
+              "length": 2,
+              "color": "#777E70"
+            },
+            {
+              "x": 11,
+              "y": 18,
+              "length": 4,
+              "color": "#9AA18E"
+            },
+            {
+              "x": 11,
+              "y": 19,
+              "length": 4,
+              "color": "#777E70"
+            },
+            {
+              "x": 15,
+              "y": 20,
+              "length": 1,
+              "color": "#777E70"
+            },
+            {
+              "x": 16,
+              "y": 21,
+              "length": 1,
+              "color": "#777E70"
+            },
+            {
+              "x": 16,
+              "y": 22,
+              "length": 1,
+              "color": "#777E70"
+            },
+            {
+              "x": 17,
+              "y": 23,
+              "length": 1,
+              "color": "#777E70"
+            },
+            {
+              "x": 18,
+              "y": 24,
+              "length": 1,
+              "color": "#777E70"
+            },
+            {
+              "x": 18,
+              "y": 25,
+              "length": 1,
+              "color": "#777E70"
+            }
+          ]
+        }
+      ],
+      "exactArchiveRestore": true
+    },
+    {
+      "slug": "quiet-stone-b",
+      "name": "Quiet stone · irregular secondary form",
+      "material": "stone",
+      "assetId": "5b6b4754-6a9",
+      "sha256": "4351284e2b6727cfd86c2413aa7d4260bd64eb1732817c8eac14ac59611a4a26",
+      "nonBasePixels": 149,
+      "edgeBandDifferences": 0,
+      "quietPercent": 94.04296875,
+      "highDetailPercent": 2.1484375,
+      "highContrastNeighborPercent": 2.368951612903226,
+      "operations": [
+        {
+          "layerName": "Quiet weathered stone field",
+          "runs": [
+            {
+              "x": 0,
+              "y": 0,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 1,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 2,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 3,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 4,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 5,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 6,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 7,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 8,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 9,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 10,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 11,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 12,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 13,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 14,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 15,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 16,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 17,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 18,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 19,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 20,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 21,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 22,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 23,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 24,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 25,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 26,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 27,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 28,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 29,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 30,
+              "length": 32,
+              "color": "#8D9485"
+            },
+            {
+              "x": 0,
+              "y": 31,
+              "length": 32,
+              "color": "#8D9485"
+            }
+          ]
+        },
+        {
+          "layerName": "Broad low-contrast rock planes",
+          "runs": [
+            {
+              "x": 15,
+              "y": 5,
+              "length": 1,
+              "color": "#858D7F"
+            },
+            {
+              "x": 15,
+              "y": 6,
+              "length": 3,
+              "color": "#858D7F"
+            },
+            {
+              "x": 14,
+              "y": 7,
+              "length": 4,
+              "color": "#858D7F"
+            },
+            {
+              "x": 14,
+              "y": 8,
+              "length": 4,
+              "color": "#858D7F"
+            },
+            {
+              "x": 14,
+              "y": 9,
+              "length": 3,
+              "color": "#858D7F"
+            },
+            {
+              "x": 13,
+              "y": 10,
+              "length": 4,
+              "color": "#858D7F"
+            },
+            {
+              "x": 13,
+              "y": 11,
+              "length": 4,
+              "color": "#858D7F"
+            },
+            {
+              "x": 13,
+              "y": 12,
+              "length": 4,
+              "color": "#858D7F"
+            },
+            {
+              "x": 13,
+              "y": 13,
+              "length": 5,
+              "color": "#858D7F"
+            },
+            {
+              "x": 14,
+              "y": 14,
+              "length": 4,
+              "color": "#858D7F"
+            },
+            {
+              "x": 14,
+              "y": 15,
+              "length": 5,
+              "color": "#858D7F"
+            },
+            {
+              "x": 14,
+              "y": 16,
+              "length": 5,
+              "color": "#858D7F"
+            },
+            {
+              "x": 6,
+              "y": 17,
+              "length": 4,
+              "color": "#9AA18E"
+            },
+            {
+              "x": 15,
+              "y": 17,
+              "length": 5,
+              "color": "#858D7F"
+            },
+            {
+              "x": 5,
+              "y": 18,
+              "length": 8,
+              "color": "#9AA18E"
+            },
+            {
+              "x": 15,
+              "y": 18,
+              "length": 5,
+              "color": "#858D7F"
+            },
+            {
+              "x": 4,
+              "y": 19,
+              "length": 10,
+              "color": "#9AA18E"
+            },
+            {
+              "x": 16,
+              "y": 19,
+              "length": 5,
+              "color": "#858D7F"
+            },
+            {
+              "x": 3,
+              "y": 20,
+              "length": 9,
+              "color": "#9AA18E"
+            },
+            {
+              "x": 17,
+              "y": 20,
+              "length": 5,
+              "color": "#858D7F"
+            },
+            {
+              "x": 3,
+              "y": 21,
+              "length": 4,
+              "color": "#9AA18E"
+            },
+            {
+              "x": 18,
+              "y": 21,
+              "length": 5,
+              "color": "#858D7F"
+            },
+            {
+              "x": 4,
+              "y": 22,
+              "length": 2,
+              "color": "#9AA18E"
+            },
+            {
+              "x": 18,
+              "y": 22,
+              "length": 5,
+              "color": "#858D7F"
+            },
+            {
+              "x": 4,
+              "y": 23,
+              "length": 1,
+              "color": "#9AA18E"
+            },
+            {
+              "x": 19,
+              "y": 23,
+              "length": 5,
+              "color": "#858D7F"
+            },
+            {
+              "x": 20,
+              "y": 24,
+              "length": 5,
+              "color": "#858D7F"
+            },
+            {
+              "x": 22,
+              "y": 25,
+              "length": 4,
+              "color": "#858D7F"
+            },
+            {
+              "x": 24,
+              "y": 26,
+              "length": 1,
+              "color": "#858D7F"
+            }
+          ]
+        },
+        {
+          "layerName": "Sparse broken fractures and upper-left lips",
+          "runs": [
+            {
+              "x": 7,
+              "y": 8,
+              "length": 4,
+              "color": "#858D7F"
+            },
+            {
+              "x": 11,
+              "y": 9,
+              "length": 1,
+              "color": "#858D7F"
+            },
+            {
+              "x": 12,
+              "y": 10,
+              "length": 1,
+              "color": "#858D7F"
+            },
+            {
+              "x": 19,
+              "y": 16,
+              "length": 2,
+              "color": "#9AA18E"
+            },
+            {
+              "x": 18,
+              "y": 17,
+              "length": 2,
+              "color": "#777E70"
+            },
+            {
+              "x": 21,
+              "y": 17,
+              "length": 2,
+              "color": "#9AA18E"
+            },
+            {
+              "x": 7,
+              "y": 18,
+              "length": 4,
+              "color": "#A3A997"
+            },
+            {
+              "x": 20,
+              "y": 18,
+              "length": 2,
+              "color": "#777E70"
+            },
+            {
+              "x": 22,
+              "y": 18,
+              "length": 1,
+              "color": "#9AA18E"
+            },
+            {
+              "x": 5,
+              "y": 19,
+              "length": 2,
+              "color": "#A3A997"
+            },
+            {
+              "x": 21,
+              "y": 19,
+              "length": 1,
+              "color": "#777E70"
+            },
+            {
+              "x": 22,
+              "y": 19,
+              "length": 1,
+              "color": "#9AA18E"
+            },
+            {
+              "x": 4,
+              "y": 20,
+              "length": 1,
+              "color": "#A3A997"
+            },
+            {
+              "x": 21,
+              "y": 20,
+              "length": 1,
+              "color": "#777E70"
+            },
+            {
+              "x": 22,
+              "y": 20,
+              "length": 1,
+              "color": "#9AA18E"
+            },
+            {
+              "x": 21,
+              "y": 21,
+              "length": 1,
+              "color": "#777E70"
+            },
+            {
+              "x": 22,
+              "y": 21,
+              "length": 1,
+              "color": "#9AA18E"
+            },
+            {
+              "x": 21,
+              "y": 22,
+              "length": 1,
+              "color": "#777E70"
+            },
+            {
+              "x": 22,
+              "y": 23,
+              "length": 2,
+              "color": "#777E70"
+            },
+            {
+              "x": 24,
+              "y": 24,
+              "length": 2,
+              "color": "#777E70"
+            },
+            {
+              "x": 26,
+              "y": 25,
+              "length": 1,
+              "color": "#777E70"
+            },
+            {
+              "x": 27,
+              "y": 26,
+              "length": 1,
+              "color": "#777E70"
+            },
+            {
+              "x": 28,
+              "y": 27,
+              "length": 1,
+              "color": "#777E70"
+            }
+          ]
+        }
+      ],
+      "exactArchiveRestore": true
+    },
+    {
+      "slug": "quiet-gravel-a",
+      "name": "Quiet gravel · primary form",
+      "material": "gravel",
+      "assetId": "5acf5bcf-0b2",
+      "sha256": "6b86e6194349f767a047edea3092d05350ddeac312f831deaba46179c5befdb6",
+      "nonBasePixels": 74,
+      "edgeBandDifferences": 0,
+      "quietPercent": 95.5078125,
+      "highDetailPercent": 1.07421875,
+      "highContrastNeighborPercent": 1.2600806451612903,
+      "operations": [
+        {
+          "layerName": "Muted compact gravel bed",
+          "runs": [
+            {
+              "x": 0,
+              "y": 0,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 1,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 2,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 3,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 4,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 5,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 6,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 7,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 8,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 9,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 10,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 11,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 12,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 13,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 14,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 15,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 16,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 17,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 18,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 19,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 20,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 21,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 22,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 23,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 24,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 25,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 26,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 27,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 28,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 29,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 30,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 31,
+              "length": 32,
+              "color": "#A49882"
+            }
+          ]
+        },
+        {
+          "layerName": "Uneven fine aggregate planes",
+          "runs": [
+            {
+              "x": 8,
+              "y": 6,
+              "length": 4,
+              "color": "#AEA189"
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "length": 10,
+              "color": "#AEA189"
+            },
+            {
+              "x": 4,
+              "y": 8,
+              "length": 10,
+              "color": "#AEA189"
+            },
+            {
+              "x": 4,
+              "y": 9,
+              "length": 8,
+              "color": "#AEA189"
+            },
+            {
+              "x": 4,
+              "y": 10,
+              "length": 3,
+              "color": "#AEA189"
+            },
+            {
+              "x": 19,
+              "y": 22,
+              "length": 5,
+              "color": "#9B907B"
+            },
+            {
+              "x": 17,
+              "y": 23,
+              "length": 11,
+              "color": "#9B907B"
+            },
+            {
+              "x": 18,
+              "y": 24,
+              "length": 9,
+              "color": "#9B907B"
+            },
+            {
+              "x": 20,
+              "y": 25,
+              "length": 4,
+              "color": "#9B907B"
+            }
+          ]
+        },
+        {
+          "layerName": "Tiny embedded aggregate clusters",
+          "runs": [
+            {
+              "x": 6,
+              "y": 8,
+              "length": 1,
+              "color": "#B7AA92"
+            },
+            {
+              "x": 5,
+              "y": 9,
+              "length": 1,
+              "color": "#B7AA92"
+            },
+            {
+              "x": 6,
+              "y": 9,
+              "length": 1,
+              "color": "#8D816F"
+            },
+            {
+              "x": 7,
+              "y": 10,
+              "length": 2,
+              "color": "#8D816F"
+            },
+            {
+              "x": 10,
+              "y": 12,
+              "length": 3,
+              "color": "#9B907B"
+            },
+            {
+              "x": 20,
+              "y": 20,
+              "length": 2,
+              "color": "#B7AA92"
+            },
+            {
+              "x": 20,
+              "y": 21,
+              "length": 3,
+              "color": "#8D816F"
+            },
+            {
+              "x": 23,
+              "y": 22,
+              "length": 1,
+              "color": "#8D816F"
+            },
+            {
+              "x": 24,
+              "y": 24,
+              "length": 3,
+              "color": "#AEA189"
+            }
+          ]
+        }
+      ],
+      "exactArchiveRestore": true
+    },
+    {
+      "slug": "quiet-gravel-b",
+      "name": "Quiet gravel · irregular secondary form",
+      "material": "gravel",
+      "assetId": "18f82dd0-776",
+      "sha256": "7e0fd82cfe6270ddc46b5100988df12a22f5adc8be857e6fdd82a7cf81089395",
+      "nonBasePixels": 38,
+      "edgeBandDifferences": 0,
+      "quietPercent": 96.484375,
+      "highDetailPercent": 0.5859375,
+      "highContrastNeighborPercent": 0.6048387096774194,
+      "operations": [
+        {
+          "layerName": "Muted compact gravel bed",
+          "runs": [
+            {
+              "x": 0,
+              "y": 0,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 1,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 2,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 3,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 4,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 5,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 6,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 7,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 8,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 9,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 10,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 11,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 12,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 13,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 14,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 15,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 16,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 17,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 18,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 19,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 20,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 21,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 22,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 23,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 24,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 25,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 26,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 27,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 28,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 29,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 30,
+              "length": 32,
+              "color": "#A49882"
+            },
+            {
+              "x": 0,
+              "y": 31,
+              "length": 32,
+              "color": "#A49882"
+            }
+          ]
+        },
+        {
+          "layerName": "Uneven fine aggregate planes",
+          "runs": [
+            {
+              "x": 9,
+              "y": 18,
+              "length": 3,
+              "color": "#AEA189"
+            },
+            {
+              "x": 7,
+              "y": 19,
+              "length": 8,
+              "color": "#AEA189"
+            },
+            {
+              "x": 6,
+              "y": 20,
+              "length": 10,
+              "color": "#AEA189"
+            },
+            {
+              "x": 6,
+              "y": 21,
+              "length": 9,
+              "color": "#AEA189"
+            },
+            {
+              "x": 7,
+              "y": 22,
+              "length": 3,
+              "color": "#AEA189"
+            }
+          ]
+        },
+        {
+          "layerName": "Tiny embedded aggregate clusters",
+          "runs": [
+            {
+              "x": 23,
+              "y": 9,
+              "length": 1,
+              "color": "#9B907B"
+            },
+            {
+              "x": 24,
+              "y": 10,
+              "length": 1,
+              "color": "#9B907B"
+            },
+            {
+              "x": 8,
+              "y": 21,
+              "length": 2,
+              "color": "#B7AA92"
+            },
+            {
+              "x": 8,
+              "y": 22,
+              "length": 1,
+              "color": "#8D816F"
+            },
+            {
+              "x": 9,
+              "y": 23,
+              "length": 3,
+              "color": "#8D816F"
+            }
+          ]
+        }
+      ],
+      "exactArchiveRestore": true
+    },
+    {
+      "slug": "quiet-sand-a",
+      "name": "Quiet sand · primary form",
+      "material": "sand",
+      "assetId": "20a118f8-c38",
+      "sha256": "b17cc2b42cb87c43d43a200bdb87a9c258413390eb394785c33b006ab2e95f8a",
+      "nonBasePixels": 51,
+      "edgeBandDifferences": 0,
+      "quietPercent": 99.70703125,
+      "highDetailPercent": 0.29296875,
+      "highContrastNeighborPercent": 0.4032258064516129,
+      "operations": [
+        {
+          "layerName": "Quiet pale sand bed",
+          "runs": [
+            {
+              "x": 0,
+              "y": 0,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 1,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 2,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 3,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 4,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 5,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 6,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 7,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 8,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 9,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 10,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 11,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 12,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 13,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 14,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 15,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 16,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 17,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 18,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 19,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 20,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 21,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 22,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 23,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 24,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 25,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 26,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 27,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 28,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 29,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 30,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 31,
+              "length": 32,
+              "color": "#C7AD88"
+            }
+          ]
+        },
+        {
+          "layerName": "Near-base open dune planes",
+          "runs": [
+            {
+              "x": 13,
+              "y": 5,
+              "length": 6,
+              "color": "#CDB593"
+            },
+            {
+              "x": 11,
+              "y": 6,
+              "length": 7,
+              "color": "#CDB593"
+            },
+            {
+              "x": 4,
+              "y": 7,
+              "length": 12,
+              "color": "#CDB593"
+            },
+            {
+              "x": 4,
+              "y": 8,
+              "length": 10,
+              "color": "#CDB593"
+            },
+            {
+              "x": 5,
+              "y": 9,
+              "length": 6,
+              "color": "#CDB593"
+            }
+          ]
+        },
+        {
+          "layerName": "Short interrupted wind creases",
+          "runs": [
+            {
+              "x": 12,
+              "y": 7,
+              "length": 5,
+              "color": "#CDB593"
+            },
+            {
+              "x": 6,
+              "y": 8,
+              "length": 6,
+              "color": "#CDB593"
+            },
+            {
+              "x": 10,
+              "y": 11,
+              "length": 3,
+              "color": "#B69A78"
+            },
+            {
+              "x": 23,
+              "y": 22,
+              "length": 4,
+              "color": "#BFA581"
+            },
+            {
+              "x": 21,
+              "y": 23,
+              "length": 2,
+              "color": "#BFA581"
+            }
+          ]
+        }
+      ],
+      "exactArchiveRestore": true
+    },
+    {
+      "slug": "quiet-sand-b",
+      "name": "Quiet sand · irregular secondary form",
+      "material": "sand",
+      "assetId": "23dbc483-17b",
+      "sha256": "1242444fd370c7ebe99f7a8ed7dffe2ccc2890fbad4ee8e5b1cf12abbc4d9947",
+      "nonBasePixels": 43,
+      "edgeBandDifferences": 0,
+      "quietPercent": 99.8046875,
+      "highDetailPercent": 0.1953125,
+      "highContrastNeighborPercent": 0.3024193548387097,
+      "operations": [
+        {
+          "layerName": "Quiet pale sand bed",
+          "runs": [
+            {
+              "x": 0,
+              "y": 0,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 1,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 2,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 3,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 4,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 5,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 6,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 7,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 8,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 9,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 10,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 11,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 12,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 13,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 14,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 15,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 16,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 17,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 18,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 19,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 20,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 21,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 22,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 23,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 24,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 25,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 26,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 27,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 28,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 29,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 30,
+              "length": 32,
+              "color": "#C7AD88"
+            },
+            {
+              "x": 0,
+              "y": 31,
+              "length": 32,
+              "color": "#C7AD88"
+            }
+          ]
+        },
+        {
+          "layerName": "Near-base open dune planes",
+          "runs": [
+            {
+              "x": 9,
+              "y": 17,
+              "length": 5,
+              "color": "#CDB593"
+            },
+            {
+              "x": 7,
+              "y": 18,
+              "length": 11,
+              "color": "#CDB593"
+            },
+            {
+              "x": 7,
+              "y": 19,
+              "length": 12,
+              "color": "#CDB593"
+            },
+            {
+              "x": 8,
+              "y": 20,
+              "length": 2,
+              "color": "#CDB593"
+            },
+            {
+              "x": 14,
+              "y": 20,
+              "length": 4,
+              "color": "#CDB593"
+            }
+          ]
+        },
+        {
+          "layerName": "Short interrupted wind creases",
+          "runs": [
+            {
+              "x": 24,
+              "y": 6,
+              "length": 3,
+              "color": "#BFA581"
+            },
+            {
+              "x": 11,
+              "y": 19,
+              "length": 3,
+              "color": "#CDB593"
+            },
+            {
+              "x": 9,
+              "y": 20,
+              "length": 2,
+              "color": "#CDB593"
+            },
+            {
+              "x": 14,
+              "y": 20,
+              "length": 2,
+              "color": "#CDB593"
+            },
+            {
+              "x": 13,
+              "y": 22,
+              "length": 2,
+              "color": "#B69A78"
+            },
+            {
+              "x": 19,
+              "y": 27,
+              "length": 3,
+              "color": "#BFA581"
+            }
+          ]
+        }
+      ],
+      "exactArchiveRestore": true
+    },
+    {
+      "slug": "quiet-soil-a",
+      "name": "Quiet soil · primary form",
+      "material": "soil",
+      "assetId": "094b0c20-85e",
+      "sha256": "82027ef9783398917e01484e6a28c89c950823a086cb6e9582d863fe52f0c849",
+      "nonBasePixels": 78,
+      "edgeBandDifferences": 0,
+      "quietPercent": 96.09375,
+      "highDetailPercent": 0.29296875,
+      "highContrastNeighborPercent": 0.8064516129032258,
+      "operations": [
+        {
+          "layerName": "Warm compact soil",
+          "runs": [
+            {
+              "x": 0,
+              "y": 0,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 1,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 2,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 3,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 4,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 5,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 6,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 7,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 8,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 9,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 10,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 11,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 12,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 13,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 14,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 15,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 16,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 17,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 18,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 19,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 20,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 21,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 22,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 23,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 24,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 25,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 26,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 27,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 28,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 29,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 30,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 31,
+              "length": 32,
+              "color": "#94775C"
+            }
+          ]
+        },
+        {
+          "layerName": "Broad subdued loam pools",
+          "runs": [
+            {
+              "x": 8,
+              "y": 6,
+              "length": 5,
+              "color": "#8D7057"
+            },
+            {
+              "x": 5,
+              "y": 7,
+              "length": 11,
+              "color": "#8D7057"
+            },
+            {
+              "x": 4,
+              "y": 8,
+              "length": 12,
+              "color": "#8D7057"
+            },
+            {
+              "x": 4,
+              "y": 9,
+              "length": 10,
+              "color": "#8D7057"
+            },
+            {
+              "x": 5,
+              "y": 10,
+              "length": 4,
+              "color": "#8D7057"
+            },
+            {
+              "x": 22,
+              "y": 18,
+              "length": 2,
+              "color": "#9D8163"
+            },
+            {
+              "x": 21,
+              "y": 19,
+              "length": 6,
+              "color": "#9D8163"
+            },
+            {
+              "x": 19,
+              "y": 20,
+              "length": 9,
+              "color": "#9D8163"
+            },
+            {
+              "x": 18,
+              "y": 21,
+              "length": 9,
+              "color": "#9D8163"
+            },
+            {
+              "x": 17,
+              "y": 22,
+              "length": 7,
+              "color": "#9D8163"
+            },
+            {
+              "x": 18,
+              "y": 23,
+              "length": 2,
+              "color": "#9D8163"
+            }
+          ]
+        },
+        {
+          "layerName": "Rare clod cracks and lip",
+          "runs": [
+            {
+              "x": 6,
+              "y": 8,
+              "length": 3,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 5,
+              "y": 9,
+              "length": 1,
+              "color": "#826B54"
+            },
+            {
+              "x": 6,
+              "y": 10,
+              "length": 4,
+              "color": "#826B54"
+            },
+            {
+              "x": 23,
+              "y": 21,
+              "length": 1,
+              "color": "#8D7057"
+            },
+            {
+              "x": 21,
+              "y": 22,
+              "length": 2,
+              "color": "#8D7057"
+            }
+          ]
+        }
+      ],
+      "exactArchiveRestore": true
+    },
+    {
+      "slug": "quiet-soil-b",
+      "name": "Quiet soil · irregular secondary form",
+      "material": "soil",
+      "assetId": "c6cda3a0-1fc",
+      "sha256": "1e99184d2bb66946e6c3cb10bf4bce69f478d1db6af85cf8a47701a85782c81d",
+      "nonBasePixels": 88,
+      "edgeBandDifferences": 0,
+      "quietPercent": 95.8984375,
+      "highDetailPercent": 0.29296875,
+      "highContrastNeighborPercent": 0.6048387096774194,
+      "operations": [
+        {
+          "layerName": "Warm compact soil",
+          "runs": [
+            {
+              "x": 0,
+              "y": 0,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 1,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 2,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 3,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 4,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 5,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 6,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 7,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 8,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 9,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 10,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 11,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 12,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 13,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 14,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 15,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 16,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 17,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 18,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 19,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 20,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 21,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 22,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 23,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 24,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 25,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 26,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 27,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 28,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 29,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 30,
+              "length": 32,
+              "color": "#94775C"
+            },
+            {
+              "x": 0,
+              "y": 31,
+              "length": 32,
+              "color": "#94775C"
+            }
+          ]
+        },
+        {
+          "layerName": "Broad subdued loam pools",
+          "runs": [
+            {
+              "x": 21,
+              "y": 3,
+              "length": 2,
+              "color": "#9D8163"
+            },
+            {
+              "x": 18,
+              "y": 4,
+              "length": 6,
+              "color": "#9D8163"
+            },
+            {
+              "x": 17,
+              "y": 5,
+              "length": 9,
+              "color": "#9D8163"
+            },
+            {
+              "x": 18,
+              "y": 6,
+              "length": 9,
+              "color": "#9D8163"
+            },
+            {
+              "x": 19,
+              "y": 7,
+              "length": 8,
+              "color": "#9D8163"
+            },
+            {
+              "x": 21,
+              "y": 8,
+              "length": 4,
+              "color": "#9D8163"
+            },
+            {
+              "x": 8,
+              "y": 17,
+              "length": 2,
+              "color": "#8D7057"
+            },
+            {
+              "x": 7,
+              "y": 18,
+              "length": 6,
+              "color": "#8D7057"
+            },
+            {
+              "x": 6,
+              "y": 19,
+              "length": 8,
+              "color": "#8D7057"
+            },
+            {
+              "x": 5,
+              "y": 20,
+              "length": 9,
+              "color": "#8D7057"
+            },
+            {
+              "x": 5,
+              "y": 21,
+              "length": 10,
+              "color": "#8D7057"
+            },
+            {
+              "x": 4,
+              "y": 22,
+              "length": 9,
+              "color": "#8D7057"
+            },
+            {
+              "x": 6,
+              "y": 23,
+              "length": 4,
+              "color": "#8D7057"
+            }
+          ]
+        },
+        {
+          "layerName": "Rare clod cracks and lip",
+          "runs": [
+            {
+              "x": 22,
+              "y": 8,
+              "length": 3,
+              "color": "#8D7057"
+            },
+            {
+              "x": 7,
+              "y": 20,
+              "length": 3,
+              "color": "#A68A6B"
+            },
+            {
+              "x": 8,
+              "y": 21,
+              "length": 1,
+              "color": "#826B54"
+            },
+            {
+              "x": 9,
+              "y": 22,
+              "length": 1,
+              "color": "#826B54"
+            },
+            {
+              "x": 10,
+              "y": 23,
+              "length": 2,
+              "color": "#826B54"
+            }
+          ]
+        }
+      ],
+      "exactArchiveRestore": true
+    }
+  ],
+  "maps": [
+    {
+      "pair": "stone-gravel",
+      "gridSize": [
+        32,
+        32
+      ],
+      "routeSize": [
+        640,
+        448
+      ],
+      "before": {
+        "0": {
+          "pairs": 1085,
+          "near": 1085,
+          "exact": 1085
+        },
+        "1": {
+          "pairs": 92,
+          "near": 90,
+          "exact": 90
+        }
+      },
+      "after": {
+        "0": {
+          "pairs": 1085,
+          "near": 298,
+          "exact": 298
+        },
+        "1": {
+          "pairs": 92,
+          "near": 27,
+          "exact": 27
+        }
+      },
+      "largeValidation": {
+        "status": "Passed",
+        "combinations": 256,
+        "unique": 47,
+        "empty": [],
+        "pairsChecked": 400,
+        "seams": 0,
+        "examples": [],
+        "errors": [],
+        "foregroundSeams": 0,
+        "backgroundSeams": 0,
+        "repeatSeams": 0,
+        "backgroundExamples": [],
+        "repeatExamples": [],
+        "palette": [
+          "#777e70",
+          "#858d7f",
+          "#8d816f",
+          "#8d9485",
+          "#9aa18e",
+          "#9b907b",
+          "#a3a997",
+          "#a49882",
+          "#aea189",
+          "#b7aa92"
+        ]
+      },
+      "exactSamePathAlpha": true,
+      "routeSHA": "38d24f0cfc6fa8be1c7e847ef8daf61cf52900e615228f608698546e8b6025b3",
+      "largeSHA": "aa6e237956c8b2a9bb1e838aefc58b79d88ae7ab8ae7f45c3b21223d937c5c79"
+    },
+    {
+      "pair": "soil-sand",
+      "gridSize": [
+        32,
+        32
+      ],
+      "routeSize": [
+        640,
+        448
+      ],
+      "before": {
+        "0": {
+          "pairs": 1085,
+          "near": 1085,
+          "exact": 1085
+        },
+        "1": {
+          "pairs": 92,
+          "near": 90,
+          "exact": 90
+        }
+      },
+      "after": {
+        "0": {
+          "pairs": 1085,
+          "near": 298,
+          "exact": 298
+        },
+        "1": {
+          "pairs": 92,
+          "near": 27,
+          "exact": 27
+        }
+      },
+      "largeValidation": {
+        "status": "Passed",
+        "combinations": 256,
+        "unique": 47,
+        "empty": [],
+        "pairsChecked": 400,
+        "seams": 0,
+        "examples": [],
+        "errors": [],
+        "foregroundSeams": 0,
+        "backgroundSeams": 0,
+        "repeatSeams": 0,
+        "backgroundExamples": [],
+        "repeatExamples": [],
+        "palette": [
+          "#826b54",
+          "#8d7057",
+          "#94775c",
+          "#9d8163",
+          "#a68a6b",
+          "#b69a78",
+          "#bfa581",
+          "#c7ad88",
+          "#cdb593"
+        ]
+      },
+      "exactSamePathAlpha": true,
+      "routeSHA": "0ffb118cad9afbe213ab0621a877016b3ce56bd5ea78e607fdc3743ec8311c53",
+      "largeSHA": "c07014a9dc875d796b8e957b34c442c95fd8ee6382044c3097d75ea0268e852d"
+    }
+  ],
+  "exactPortable": true
+}
