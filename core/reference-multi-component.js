@@ -18,7 +18,7 @@ const example={assetId:'reference',layerId:'artwork',mode:'color-family',packetF
 
 const maskDigest=image=>createHash('sha256').update(image.data).digest('hex')
 const pngSignature=Buffer.from('89504e470d0a1a0a','hex')
-function target(c,o){
+export function target(c,o){
   const {a,layer}=materialRasterTarget(c.p,o),store=c.store
   check(layer.opacity===1&&layer.blend==='normal','Multi-part extraction requires a normal-blend layer at 100% opacity')
   const raw=store.pixels(a,layer.pixels),{w,h}=raw,before=store.render(a)
@@ -29,7 +29,7 @@ function target(c,o){
   if(protection)hash.update(protection.data)
   return {a,layer,raw,w,h,before,others,protection,sourceFingerprint:hash.digest('hex')}
 }
-function validatePixel({raw,before,others,protection},at){
+export function validatePixel({raw,before,others,protection},at){
   check(!protection?.data[at+3],'A selected region intersects saved protection; choose a different region')
   check(!others.data[at+3],'A selected region overlaps another visible layer')
   check(raw.data[at+3]===255&&before.data.readUInt32BE(at)===raw.data.readUInt32BE(at)&&
