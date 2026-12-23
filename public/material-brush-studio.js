@@ -100,6 +100,7 @@ export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersio
  const clearSeeds=button('Clear seed pixels',()=>{seeds=[];maskView.mark([]);seedInfo.textContent=t('Seed pixels: {count}.',{count:0});dirtyMask()})
  for(const node of [chooseMaskColors,seedToggle,combine,maskLayerList]){node.addEventListener('input',dirtyMask);node.addEventListener('change',dirtyMask)}
  chooseMaskColors.addEventListener('change',()=>{brushColors.value=chooseMaskColors.value;dirtyBrush()})
+ seedToggle.addEventListener('change',()=>{maskView.mark(seedToggle.checked?seeds:[]);seedInfo.textContent=t('Seed pixels: {count}.',{count:seedToggle.checked?seeds.length:0})})
  const sourceOptions=assets.filter(a=>a.layers.some(l=>sourceLayer(a,l)))
  const stampAsset=select(sourceOptions.map(a=>[a.id,a.name]),sourceOptions.find(a=>a.id!==asset.id)?.id??asset.id),stampLayer=select([])
  const sx=num(0,0,255),sy=num(0,0,255),sw=num(8,1,32),sh=num(8,1,32)
@@ -143,7 +144,7 @@ export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersio
    const before=showPicture(brushPictures,r.result.before,'Original appearance',asset.width,asset.height),after=showPicture(brushPictures,r.result.after,'Effect preview',asset.width,asset.height)
    const zoom=select([['1','1×'],['2','2×'],['4','4×']],'1');zoom.onchange=()=>{for(const img of [before,after]){img.style.width=asset.width*Number(zoom.value)+'px';img.style.height=asset.height*Number(zoom.value)+'px'}};brushPictures.append(field('Material stamp preview zoom',zoom))
    brushReview=r.result.changed?{...args,fingerprint:r.result.fingerprint,expectedVersion:r.version}:null;applyBrush.disabled=!brushReview
-   status.textContent=t('Material stamp preview ready. Review before applying one Undo.')+' '+t('Pixels changed: {count}',{count:r.result.metrics?.changedPixels??'—'})
+   status.textContent=t(r.result.changed?'Material stamp preview ready. Review before applying one Undo.':'No selected interior material pixels would change')+' '+t('Pixels changed: {count}',{count:r.result.metrics?.changedPixels??'—'})
  }))
  const applyBrush=button('Apply material stamp',()=>safe(async()=>{
    if(!brushReview)return;verify();const args=brushReview;brushReview=null;applyBrush.disabled=true
