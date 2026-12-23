@@ -1,0 +1,68 @@
+{
+  "paired-windows": {
+    "missing": {
+      "targetExact": 90,
+      "expectedTarget": 90,
+      "changedOutside": 0,
+      "changed": 90,
+      "newColor": 0,
+      "sourceUnchanged": true,
+      "sourceVersionIncrement": 1,
+      "copyIsDirectWithoutEvidence": true
+    },
+    "wrong-opaque": {
+      "targetExact": 90,
+      "expectedTarget": 90,
+      "changedOutside": 0,
+      "changed": 90,
+      "newColor": 0,
+      "sourceUnchanged": true,
+      "sourceVersionIncrement": 1,
+      "copyIsDirectWithoutEvidence": true
+    }
+  },
+  "paired-gate-posts": {
+    "missing": {
+      "targetExact": 45,
+      "expectedTarget": 45,
+      "changedOutside": 0,
+      "changed": 45,
+      "newColor": 0,
+      "sourceUnchanged": true,
+      "sourceVersionIncrement": 1,
+      "copyIsDirectWithoutEvidence": true
+    },
+    "wrong-opaque": {
+      "targetExact": 45,
+      "expectedTarget": 45,
+      "changedOutside": 0,
+      "changed": 45,
+      "newColor": 0,
+      "sourceUnchanged": true,
+      "sourceVersionIncrement": 1,
+      "copyIsDirectWithoutEvidence": true
+    }
+  },
+  "asymmetric-sign": {
+    "missing": {
+      "targetExact": 0,
+      "expectedTarget": 6,
+      "changedOutside": 0,
+      "changed": 6,
+      "newColor": 0,
+      "sourceUnchanged": true,
+      "sourceVersionIncrement": 1,
+      "copyIsDirectWithoutEvidence": true
+    },
+    "wrong-opaque": {
+      "targetExact": 0,
+      "expectedTarget": 6,
+      "changedOutside": 0,
+      "changed": 6,
+      "newColor": 0,
+      "sourceUnchanged": true,
+      "sourceVersionIncrement": 1,
+      "copyIsDirectWithoutEvidence": true
+    }
+  }
+}
