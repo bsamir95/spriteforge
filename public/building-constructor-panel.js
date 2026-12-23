@@ -74,7 +74,7 @@ export function openBuildingConstructor({api,change,getVersion,sameProject,proje
  }
  function addRoom(part){
    const id=part.id??'room-'+next++;const match=id.match(/^room-(\d+)$/);if(match)next=Math.max(next,Number(match[1])+1)
-   const r={...part,id},box=el('fieldset'),legend=el('legend'),roomId=txt(id),x=num(r.x+1,1,8),y=num(r.y+1,1,8),w=num(r.width,1,8),h=num(r.height,1,8),
+   const r={...part,id},box=el('fieldset'),legend=el('legend'),roomId=Object.assign(txt(id),{maxLength:64,pattern:'[A-Za-z0-9_-]{1,64}'}),x=num(r.x+1,1,8),y=num(r.y+1,1,8),w=num(r.width,1,8),h=num(r.height,1,8),
       kind=select(kinds,r.kind),roof=select(roofs,r.roof),wall=num(r.wallHeight,12,48)
    box.className='modular-part building-room';box.dataset.id=id
    const update=()=>{
@@ -108,7 +108,7 @@ export function openBuildingConstructor({api,change,getVersion,sameProject,proje
    if(envelope?.format!=='spriteforge.building-constructor.recipe.v1'||envelope.projectId!==projectId)throw Error(t('This recipe belongs to a different project.'))
    const {result,version}=await api('building_constructor.preview',{recipe:envelope.recipe,expectedVersion:initialVersion});verify();if(version!==initialVersion||!dialog.open)return
    const r=result.recipe;name.value=r.name;width.value=r.plan.width;height.value=r.plan.height
-   seed.value=r.appearance.seed;cellSize.value=r.appearance.cellSize;roofPitch.value=r.appearance.roofPitch;facade.value=r.appearance.facade;importedPalette=r.appearance.palette??null;customPaletteHint.hidden=!importedPalette;customPaletteHint.textContent=t('This imported recipe preserves its named color palette.')
+   seed.value=r.appearance.seed;cellSize.value=r.appearance.cellSize;roofPitch.value=r.appearance.roofPitch;facade.value=r.appearance.facade;importedPalette=r.appearance.palette??null;customPaletteHint.hidden=!importedPalette;resetPalette.hidden=!importedPalette;customPaletteHint.textContent=t('This imported recipe preserves its named color palette.')
    roomList.replaceChildren();rooms.length=0;next=1;selected=null;corner=null;drawMode=false;for(const room of r.plan.rooms)addRoom(room);syncControls();clear();status.textContent=t('Recipe loaded. Preview before creating a draft.')
  })
  file.onchange=async()=>{const f=file.files?.[0];if(!f)return;try{if(f.size>65536)throw Error();recipeText.value=await f.text();if(dialog.open)await loadRecipe()}catch{if(dialog.open){clear();status.textContent=t('Invalid building recipe.')}}finally{file.value=''}}
@@ -127,6 +127,7 @@ export function openBuildingConstructor({api,change,getVersion,sameProject,proje
  const commit=button('Create building draft',()=>safe(async()=>{if(!approved)return;verify();const {recipeText:_,...args}=approved;clear();await change('building_constructor.apply',args,true);dialog.close()}));commit.className='primary';commit.disabled=true
  const saveRecipe=button('Download reviewed recipe',()=>{if(!approved)return;try{verify();const a=el('a'),url=URL.createObjectURL(new Blob([approved.recipeText],{type:'application/json'}));a.href=url;a.download='building-constructor.recipe.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}catch(e){clear();status.textContent=e.message}});saveRecipe.disabled=true
  details.append(el('p','This recipe preserves the plan and appearance in the original project. Preview again after loading.'),recipeText,saveRecipe,button('Load recipe',loadRecipe),field('Open recipe JSON',file))
+ const resetPalette=button('Use project palette',()=>{importedPalette=null;customPaletteHint.hidden=true;resetPalette.hidden=true;clear()});resetPalette.hidden=true
  const draw=button('Draw rectangle',startRectangle),cancel=button('Cancel rectangle',cancelRectangle),add=button('Add single cell',addDefault)
  const actions=el('div');actions.className='modular-part-actions';actions.append(draw,cancel,add)
  const plan=el('section');plan.className='building-grid-section';plan.append(el('h3','Footprint plan'),group(field('Footprint width (cells)',width),field('Footprint depth (cells)',height)),group(field('New room kind',newKind),field('New roof form',newRoof),field('New wall height (px)',newWall)),actions,planGrid,planHint)
@@ -135,7 +136,7 @@ export function openBuildingConstructor({api,change,getVersion,sameProject,proje
  width.addEventListener('input',()=>{corner=null;renderGrid()});height.addEventListener('input',()=>{corner=null;renderGrid()})
  work.addEventListener('input',e=>{if(e.target!==recipeText&&e.target!==file)clear()});work.addEventListener('change',e=>{if(e.target!==recipeText&&e.target!==file)clear()})
  const controls=el('div');controls.className='modular-part-actions';controls.append(preview,commit)
- work.append(field('Name',name),layout,el('h3','Native rendering settings'),group(field('Seed',seed),field('Cell size (px)',cellSize),field('Roof pitch (px)',roofPitch),field('Facade material',facade)),customPaletteHint,el('p','The current project style guides the native renderer. The preview shows the actual output pixels, not a stretched mockup.'),controls,pictures,details,status)
+ work.append(field('Name',name),layout,el('h3','Native rendering settings'),group(field('Seed',seed),field('Cell size (px)',cellSize),field('Roof pitch (px)',roofPitch),field('Facade material',facade)),customPaletteHint,resetPalette,el('p','The current project style guides the native renderer. The preview shows the actual output pixels, not a stretched mockup.'),controls,pictures,details,status)
  const header=el('header');header.className='modular-header';header.append(el('h2','Building Constructor'),button('Close',()=>dialog.close()))
  dialog.append(header,el('p','Design connected rooms and extensions on a footprint grid. Choose each roof and wall height; review the native pixel result before creating editable layers.'),work)
  dialog.addEventListener('close',()=>dialog.remove(),{once:true});document.body.append(dialog);dialog.showModal();syncControls()

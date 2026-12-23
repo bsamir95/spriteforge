@@ -1,5 +1,12 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Use project palette": ["Layihənin palitrasını istifadə et", "Использовать палитру проекта"],
+  "Duplicate building room ID": ["Bina otağının ID-si təkrarlanır.", "Повторяющийся ID комнаты."],
+  "Building room extends outside the footprint canvas": ["Otaq bina planının sərhədlərindən kənara çıxır.", "Комната выходит за границы плана здания."],
+  "Building rooms overlap; use adjoining rectangles with unambiguous roof ownership": ["Otaqlar üst-üstə düşür; hər damı ayrıca olan yanaşı düzbucaqlılar istifadə edin.", "Комнаты перекрываются; используйте смежные прямоугольники с однозначной принадлежностью крыш."],
+  "Building footprint must be one four-connected union; corner-only contact is not enough": ["Otaqlar tərəfləri boyunca bir bütöv plan yaratmalıdır; yalnız küncdən toxunma kifayət deyil.", "План должен иметь единое четырёхсвязное объединение; касания углами недостаточно."],
+  "Building footprint contains an enclosed hole; courtyards are not supported by this pilot": ["Bina planında qapalı boşluq var; daxili həyətlər bu mərhələdə dəstəklənmir.", "План содержит замкнутое отверстие; внутренние дворы пока не поддерживаются."],
+
   "Building Constructor": ["Bina konstruktoru", "Конструктор зданий"],
   "Custom building": ["Fərdi bina", "Пользовательское здание"],
   "Footprint grid": ["Bünövrə şəbəkəsi", "Сетка плана"],
