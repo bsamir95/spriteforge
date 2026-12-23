@@ -13,6 +13,7 @@ import { frameSfxSchema } from './frame-sfx.js'
 import { validateFamilyState, familyPalettes, familyFinishes, familyRecipeNames } from './style-family-schema.js'
 
 import { brushPresetsSchema, validateBrushPresets } from './prop-brush-preset-schema.js'
+import { materialBrushPresetsSchema, validateMaterialBrushPresets } from './material-brush-preset-schema.js'
 import { materialMasksSchema,validateMaterialMask } from './material-masks.js'
 import { protectedRegionsSchema } from './protected-regions.js'
 import {variantOverridesSchema,normalizeVariantOverrides} from './tile-variant-overrides.js'
@@ -106,11 +107,13 @@ const project = z
     styleFamilyFinishes: familyFinishes.optional(),
     styleFamilyRecipeNames: familyRecipeNames.optional(),
     propBrushPresets:brushPresetsSchema.optional(),
+    materialBrushPresets:materialBrushPresetsSchema.optional(),
   })
   .passthrough()
 
 function references(p) {
   validateBrushPresets(p.propBrushPresets)
+  validateMaterialBrushPresets(p.materialBrushPresets)
   const found = new Map()
   function add(key, length) {
     if (!key) return
