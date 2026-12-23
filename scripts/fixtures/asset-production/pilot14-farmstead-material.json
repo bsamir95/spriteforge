@@ -1,0 +1,11 @@
+{
+  "manifest": "farmstead-proof.json",
+  "buildIndex": 0,
+  "slug": "door-oak",
+  "sourceColors": ["#775a44", "#947153", "#b18a64"],
+  "targetColors": ["#56665f", "#66776e", "#879789"],
+  "expectedBefore": "farmstead-0.png",
+  "worldScale": 1,
+  "sourceProject": "farmstead-modules.spriteforge",
+  "descriptor": {"kind":"farmstead-door","sockets":[{"name":"base","point":[11,33],"accepts":["wall"]}]}
+}
