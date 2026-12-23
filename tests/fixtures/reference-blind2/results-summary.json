@@ -1,0 +1,608 @@
+{
+  "baseline": {
+    "holdout-d": {
+      "accepted": true,
+      "scores": [
+        {
+          "name": "Telescope barrel and rear end cap",
+          "labels": [
+            "tube",
+            "rim",
+            "eyepiece"
+          ],
+          "wanted": 542,
+          "chosen": 392,
+          "hit": 392,
+          "fp": 0,
+          "fn": 150,
+          "guardSpill": 0,
+          "ignoredSpill": 0,
+          "precision": 1,
+          "recall": 0.7232472324723247,
+          "f1": 0.8394004282655246,
+          "corrections": 150,
+          "spillOwners": {}
+        },
+        {
+          "name": "Front lens",
+          "labels": [
+            "lens"
+          ],
+          "wanted": 175,
+          "chosen": 86,
+          "hit": 86,
+          "fp": 0,
+          "fn": 89,
+          "guardSpill": 0,
+          "ignoredSpill": 0,
+          "precision": 1,
+          "recall": 0.49142857142857144,
+          "f1": 0.6590038314176245,
+          "corrections": 89,
+          "spillOwners": {}
+        },
+        {
+          "name": "Tripod legs",
+          "labels": [
+            "tripod",
+            "rearleg"
+          ],
+          "wanted": 236,
+          "chosen": 108,
+          "hit": 108,
+          "fp": 0,
+          "fn": 128,
+          "guardSpill": 0,
+          "ignoredSpill": 0,
+          "precision": 1,
+          "recall": 0.4576271186440678,
+          "f1": 0.627906976744186,
+          "corrections": 128,
+          "spillOwners": {}
+        },
+        {
+          "name": "Tripod mount and adjustment knob",
+          "labels": [
+            "mount"
+          ],
+          "wanted": 103,
+          "chosen": 48,
+          "hit": 48,
+          "fp": 0,
+          "fn": 55,
+          "guardSpill": 0,
+          "ignoredSpill": 0,
+          "precision": 1,
+          "recall": 0.46601941747572817,
+          "f1": 0.6357615894039735,
+          "corrections": 55,
+          "spillOwners": {}
+        }
+      ],
+      "selected": 634,
+      "residual": 427,
+      "blankClipped": 0,
+      "protectedClipped": 0,
+      "pixelExactComposite": true,
+      "protectedUnchanged": true,
+      "ignoredUnchanged": true,
+      "originalStayed": true,
+      "undo": true
+    },
+    "holdout-e": {
+      "accepted": true,
+      "scores": [
+        {
+          "name": "Glass dome and reflected light",
+          "labels": [
+            "glass"
+          ],
+          "wanted": 349,
+          "chosen": 242,
+          "hit": 239,
+          "fp": 3,
+          "fn": 110,
+          "guardSpill": 0,
+          "ignoredSpill": 3,
+          "precision": 0.987603305785124,
+          "recall": 0.6848137535816619,
+          "f1": 0.8087986463620981,
+          "corrections": 113,
+          "spillOwners": {
+            "ignored": 3
+          }
+        },
+        {
+          "name": "Top cap and side trim",
+          "labels": [
+            "frame"
+          ],
+          "wanted": 504,
+          "chosen": 101,
+          "hit": 101,
+          "fp": 0,
+          "fn": 403,
+          "guardSpill": 0,
+          "ignoredSpill": 0,
+          "precision": 1,
+          "recall": 0.2003968253968254,
+          "f1": 0.3338842975206612,
+          "corrections": 403,
+          "spillOwners": {}
+        },
+        {
+          "name": "Wooden pedestal base",
+          "labels": [
+            "base"
+          ],
+          "wanted": 312,
+          "chosen": 152,
+          "hit": 152,
+          "fp": 0,
+          "fn": 160,
+          "guardSpill": 0,
+          "ignoredSpill": 0,
+          "precision": 1,
+          "recall": 0.48717948717948717,
+          "f1": 0.6551724137931034,
+          "corrections": 160,
+          "spillOwners": {}
+        },
+        {
+          "name": "Soil bed",
+          "labels": [
+            "soil"
+          ],
+          "wanted": 154,
+          "chosen": 81,
+          "hit": 81,
+          "fp": 0,
+          "fn": 73,
+          "guardSpill": 0,
+          "ignoredSpill": 0,
+          "precision": 1,
+          "recall": 0.525974025974026,
+          "f1": 0.6893617021276596,
+          "corrections": 73,
+          "spillOwners": {}
+        },
+        {
+          "name": "Plant leaves",
+          "labels": [
+            "plant"
+          ],
+          "wanted": 149,
+          "chosen": 39,
+          "hit": 39,
+          "fp": 0,
+          "fn": 110,
+          "guardSpill": 0,
+          "ignoredSpill": 0,
+          "precision": 1,
+          "recall": 0.26174496644295303,
+          "f1": 0.4148936170212766,
+          "corrections": 110,
+          "spillOwners": {}
+        }
+      ],
+      "selected": 615,
+      "residual": 860,
+      "blankClipped": 0,
+      "protectedClipped": 0,
+      "pixelExactComposite": true,
+      "protectedUnchanged": true,
+      "ignoredUnchanged": false,
+      "originalStayed": true,
+      "undo": true
+    }
+  },
+  "opt-in": {
+    "holdout-d": {
+      "accepted": true,
+      "scores": [
+        {
+          "name": "Telescope barrel and rear end cap",
+          "labels": [
+            "tube",
+            "rim",
+            "eyepiece"
+          ],
+          "wanted": 542,
+          "chosen": 394,
+          "hit": 394,
+          "fp": 0,
+          "fn": 148,
+          "guardSpill": 0,
+          "ignoredSpill": 0,
+          "precision": 1,
+          "recall": 0.7269372693726938,
+          "f1": 0.8418803418803419,
+          "corrections": 148,
+          "spillOwners": {}
+        },
+        {
+          "name": "Front lens",
+          "labels": [
+            "lens"
+          ],
+          "wanted": 175,
+          "chosen": 86,
+          "hit": 86,
+          "fp": 0,
+          "fn": 89,
+          "guardSpill": 0,
+          "ignoredSpill": 0,
+          "precision": 1,
+          "recall": 0.49142857142857144,
+          "f1": 0.6590038314176245,
+          "corrections": 89,
+          "spillOwners": {}
+        },
+        {
+          "name": "Tripod legs",
+          "labels": [
+            "tripod",
+            "rearleg"
+          ],
+          "wanted": 236,
+          "chosen": 116,
+          "hit": 116,
+          "fp": 0,
+          "fn": 120,
+          "guardSpill": 0,
+          "ignoredSpill": 0,
+          "precision": 1,
+          "recall": 0.4915254237288136,
+          "f1": 0.6590909090909091,
+          "corrections": 120,
+          "spillOwners": {}
+        },
+        {
+          "name": "Tripod mount and adjustment knob",
+          "labels": [
+            "mount"
+          ],
+          "wanted": 103,
+          "chosen": 48,
+          "hit": 48,
+          "fp": 0,
+          "fn": 55,
+          "guardSpill": 0,
+          "ignoredSpill": 0,
+          "precision": 1,
+          "recall": 0.46601941747572817,
+          "f1": 0.6357615894039735,
+          "corrections": 55,
+          "spillOwners": {}
+        }
+      ],
+      "selected": 644,
+      "residual": 417,
+      "blankClipped": 0,
+      "protectedClipped": 0,
+      "pixelExactComposite": true,
+      "protectedUnchanged": true,
+      "ignoredUnchanged": true,
+      "originalStayed": true,
+      "undo": true
+    },
+    "holdout-e": {
+      "accepted": true,
+      "scores": [
+        {
+          "name": "Glass dome and reflected light",
+          "labels": [
+            "glass"
+          ],
+          "wanted": 349,
+          "chosen": 242,
+          "hit": 239,
+          "fp": 3,
+          "fn": 110,
+          "guardSpill": 0,
+          "ignoredSpill": 3,
+          "precision": 0.987603305785124,
+          "recall": 0.6848137535816619,
+          "f1": 0.8087986463620981,
+          "corrections": 113,
+          "spillOwners": {
+            "ignored": 3
+          }
+        },
+        {
+          "name": "Top cap and side trim",
+          "labels": [
+            "frame"
+          ],
+          "wanted": 504,
+          "chosen": 101,
+          "hit": 101,
+          "fp": 0,
+          "fn": 403,
+          "guardSpill": 0,
+          "ignoredSpill": 0,
+          "precision": 1,
+          "recall": 0.2003968253968254,
+          "f1": 0.3338842975206612,
+          "corrections": 403,
+          "spillOwners": {}
+        },
+        {
+          "name": "Wooden pedestal base",
+          "labels": [
+            "base"
+          ],
+          "wanted": 312,
+          "chosen": 152,
+          "hit": 152,
+          "fp": 0,
+          "fn": 160,
+          "guardSpill": 0,
+          "ignoredSpill": 0,
+          "precision": 1,
+          "recall": 0.48717948717948717,
+          "f1": 0.6551724137931034,
+          "corrections": 160,
+          "spillOwners": {}
+        },
+        {
+          "name": "Soil bed",
+          "labels": [
+            "soil"
+          ],
+          "wanted": 154,
+          "chosen": 81,
+          "hit": 81,
+          "fp": 0,
+          "fn": 73,
+          "guardSpill": 0,
+          "ignoredSpill": 0,
+          "precision": 1,
+          "recall": 0.525974025974026,
+          "f1": 0.6893617021276596,
+          "corrections": 73,
+          "spillOwners": {}
+        },
+        {
+          "name": "Plant leaves",
+          "labels": [
+            "plant"
+          ],
+          "wanted": 149,
+          "chosen": 39,
+          "hit": 39,
+          "fp": 0,
+          "fn": 110,
+          "guardSpill": 0,
+          "ignoredSpill": 0,
+          "precision": 1,
+          "recall": 0.26174496644295303,
+          "f1": 0.4148936170212766,
+          "corrections": 110,
+          "spillOwners": {}
+        }
+      ],
+      "selected": 615,
+      "residual": 860,
+      "blankClipped": 0,
+      "protectedClipped": 0,
+      "pixelExactComposite": true,
+      "protectedUnchanged": true,
+      "ignoredUnchanged": false,
+      "originalStayed": true,
+      "undo": true
+    }
+  },
+  "v2": {
+    "holdout-d": {
+      "accepted": true,
+      "scores": [
+        {
+          "name": "Telescope barrel and rear end cap",
+          "labels": [
+            "tube",
+            "rim",
+            "eyepiece"
+          ],
+          "wanted": 542,
+          "chosen": 484,
+          "hit": 484,
+          "fp": 0,
+          "fn": 58,
+          "guardSpill": 0,
+          "ignoredSpill": 0,
+          "precision": 1,
+          "recall": 0.8929889298892989,
+          "f1": 0.9434697855750487,
+          "corrections": 58,
+          "spillOwners": {}
+        },
+        {
+          "name": "Front lens",
+          "labels": [
+            "lens"
+          ],
+          "wanted": 175,
+          "chosen": 153,
+          "hit": 145,
+          "fp": 8,
+          "fn": 30,
+          "guardSpill": 0,
+          "ignoredSpill": 0,
+          "precision": 0.9477124183006536,
+          "recall": 0.8285714285714286,
+          "f1": 0.8841463414634146,
+          "corrections": 38,
+          "spillOwners": {
+            "rim": 8
+          }
+        },
+        {
+          "name": "Tripod legs",
+          "labels": [
+            "tripod",
+            "rearleg"
+          ],
+          "wanted": 236,
+          "chosen": 220,
+          "hit": 220,
+          "fp": 0,
+          "fn": 16,
+          "guardSpill": 0,
+          "ignoredSpill": 0,
+          "precision": 1,
+          "recall": 0.9322033898305084,
+          "f1": 0.9649122807017544,
+          "corrections": 16,
+          "spillOwners": {}
+        },
+        {
+          "name": "Tripod mount and adjustment knob",
+          "labels": [
+            "mount"
+          ],
+          "wanted": 103,
+          "chosen": 57,
+          "hit": 57,
+          "fp": 0,
+          "fn": 46,
+          "guardSpill": 0,
+          "ignoredSpill": 0,
+          "precision": 1,
+          "recall": 0.5533980582524272,
+          "f1": 0.7125,
+          "corrections": 46,
+          "spillOwners": {}
+        }
+      ],
+      "selected": 914,
+      "residual": 147,
+      "blankClipped": 89,
+      "protectedClipped": 0,
+      "pixelExactComposite": true,
+      "protectedUnchanged": true,
+      "ignoredUnchanged": true,
+      "originalStayed": true,
+      "undo": true
+    },
+    "holdout-e": {
+      "accepted": false,
+      "error": "Selected part regions overlap: {\"uniquePixels\":3,\"pairs\":[{\"parts\":[\"Glass dome and reflected light\",\"Top cap and side trim\"],\"count\":3,\"first\":[33,13],\"bounds\":{\"x\":33,\"y\":13,\"width\":10,\"height\":17},\"runs\":[{\"y\":13,\"x\":33,\"width\":2},{\"y\":29,\"x\":42,\"width\":1}],\"omittedRuns\":0}]}. Resolve by explicitly subtracting from one part, then review again.",
+      "versionUnchanged": true
+    }
+  },
+  "v3": {
+    "holdout-e": {
+      "accepted": true,
+      "scores": [
+        {
+          "name": "Glass dome and reflected light",
+          "labels": [
+            "glass"
+          ],
+          "wanted": 349,
+          "chosen": 277,
+          "hit": 259,
+          "fp": 18,
+          "fn": 90,
+          "guardSpill": 0,
+          "ignoredSpill": 3,
+          "precision": 0.9350180505415162,
+          "recall": 0.7421203438395415,
+          "f1": 0.8274760383386581,
+          "corrections": 108,
+          "spillOwners": {
+            "frame": 13,
+            "plant": 2,
+            "ignored": 3
+          }
+        },
+        {
+          "name": "Top cap and side trim",
+          "labels": [
+            "frame"
+          ],
+          "wanted": 504,
+          "chosen": 131,
+          "hit": 129,
+          "fp": 2,
+          "fn": 375,
+          "guardSpill": 0,
+          "ignoredSpill": 0,
+          "precision": 0.9847328244274809,
+          "recall": 0.25595238095238093,
+          "f1": 0.4062992125984252,
+          "corrections": 377,
+          "spillOwners": {
+            "glass": 2
+          }
+        },
+        {
+          "name": "Wooden pedestal base",
+          "labels": [
+            "base"
+          ],
+          "wanted": 312,
+          "chosen": 236,
+          "hit": 236,
+          "fp": 0,
+          "fn": 76,
+          "guardSpill": 0,
+          "ignoredSpill": 0,
+          "precision": 1,
+          "recall": 0.7564102564102564,
+          "f1": 0.8613138686131386,
+          "corrections": 76,
+          "spillOwners": {}
+        },
+        {
+          "name": "Soil bed",
+          "labels": [
+            "soil"
+          ],
+          "wanted": 154,
+          "chosen": 101,
+          "hit": 101,
+          "fp": 0,
+          "fn": 53,
+          "guardSpill": 0,
+          "ignoredSpill": 0,
+          "precision": 1,
+          "recall": 0.6558441558441559,
+          "f1": 0.792156862745098,
+          "corrections": 53,
+          "spillOwners": {}
+        },
+        {
+          "name": "Plant leaves",
+          "labels": [
+            "plant"
+          ],
+          "wanted": 149,
+          "chosen": 87,
+          "hit": 63,
+          "fp": 24,
+          "fn": 86,
+          "guardSpill": 0,
+          "ignoredSpill": 0,
+          "precision": 0.7241379310344828,
+          "recall": 0.4228187919463087,
+          "f1": 0.5338983050847458,
+          "corrections": 110,
+          "spillOwners": {
+            "frame": 24
+          }
+        }
+      ],
+      "selected": 832,
+      "residual": 643,
+      "blankClipped": 1,
+      "protectedClipped": 0,
+      "pixelExactComposite": true,
+      "protectedUnchanged": true,
+      "ignoredUnchanged": false,
+      "originalStayed": true,
+      "undo": true
+    }
+  }
+}

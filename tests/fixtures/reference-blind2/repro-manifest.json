@@ -1,0 +1,179 @@
+{
+  "origin": "Native SDK authored fixtures; frozen before blind proposals; no third-party art",
+  "base": "af0f217",
+  "candidate": "884421e",
+  "diagnostic": "e545986",
+  "proposalRounds": {
+    "d": {
+      "humanOperations": 0,
+      "v2GeometryAdditions": 8,
+      "v2Outcome": "accepted; 8 wrong owner pixels remain"
+    },
+    "e": {
+      "humanOperations": 0,
+      "v2GeometryAdditions": 12,
+      "v2Outcome": "3 pixel named overlap rejected",
+      "v3SubtractRectangles": 2,
+      "v3Outcome": "accepted; 44 wrong owner pixels remain"
+    }
+  },
+  "semanticAcceptance": false,
+  "files": {
+    "baseline-holdout-d-baseline-review.png": {
+      "sha256": "b47f49d436b4a72bb910c378e00a0bde4e6aeb945b5ddcf0f1f1a7cbc6e7d479",
+      "bytes": 5350
+    },
+    "baseline-holdout-e-baseline-review.png": {
+      "sha256": "959bb134fd824cb3dc1d4e4841a22effd3517e1cbd889e3b3c680885438dbb73",
+      "bytes": 7228
+    },
+    "freeze.mjs": {
+      "sha256": "efecff1180fbc985d1c401d611acde932d936d49805ad3d5224ef0b8191d29b5",
+      "bytes": 7902
+    },
+    "frozen-proposals-v2.json": {
+      "sha256": "c736800c1c51fb9a9d4cf3e3d4c4327518932a7cc34699e9557e46c5502e372c",
+      "bytes": 10895
+    },
+    "frozen-proposals-v3.json": {
+      "sha256": "063e4d0c6b60e2f710fb32ba859d323b4aa4c51a3e801055c021b505991bc4bd",
+      "bytes": 5843
+    },
+    "frozen-proposals.json": {
+      "sha256": "ee28452b36c5d8ffd71f5c51f9ccd0b109e9e8921c3b7bef21ec30d2473a5d12",
+      "bytes": 1580
+    },
+    "grade.mjs": {
+      "sha256": "d8b31b79acdce0c669892016613034a0bfa8eabbf9e7ae834d887ed5979ed721",
+      "bytes": 5093
+    },
+    "holdout-d-eyepiece.png": {
+      "sha256": "a329f610909fd73d5ac4d86dda4b0259ba4d13cacb05cd7d3301536bdd69f2bf",
+      "bytes": 140
+    },
+    "holdout-d-guard.png": {
+      "sha256": "304ca65fdf0a7d5038f9f2f52d88b0fdebe0fc430351fcc288fa254478920e8d",
+      "bytes": 104
+    },
+    "holdout-d-lens.png": {
+      "sha256": "d65aefc62139a1c7ea7a4319dc0a822fa1a5e2e7718de327f5914ba4b39d7a7b",
+      "bytes": 150
+    },
+    "holdout-d-mount.png": {
+      "sha256": "553edb4fbc096ba7eba4186abc6f067c02ddf77c8b2228da4d4c45dae8896e5b",
+      "bytes": 138
+    },
+    "holdout-d-proposal-v2.json": {
+      "sha256": "d7a20578514736ead50d77409bf4ab018f181f9c841092d6606ec0978243cd22",
+      "bytes": 5367
+    },
+    "holdout-d-proposal.json": {
+      "sha256": "c16135ab99f7bb53b9455b1b0f5cb2a533b06f4755520fc645784e9172f8bc30",
+      "bytes": 716
+    },
+    "holdout-d-rearleg.png": {
+      "sha256": "bd697d6fc9dcdd29283d3bb06620c477c05d49d65f2b538f17be0cd05719357b",
+      "bytes": 136
+    },
+    "holdout-d-rim.png": {
+      "sha256": "ae6b283c9e592ede96ee87fe65b94dd63f6e0582059c4a236783ec92bdfefa28",
+      "bytes": 143
+    },
+    "holdout-d-tripod.png": {
+      "sha256": "802f22bcdace45fbcae66216b38bf99cffbb3834f7867380b92e761d41de18ff",
+      "bytes": 208
+    },
+    "holdout-d-tube.png": {
+      "sha256": "673abb693ded932445f5184c5a935bd29a4ff56cd93b88438d9c34919eb91bda",
+      "bytes": 181
+    },
+    "holdout-d.json": {
+      "sha256": "d89e28c3e6cd8a455730ad7893ceca7babe232e65d15fbc19fbd96bf5d5f60c2",
+      "bytes": 30764
+    },
+    "holdout-d.png": {
+      "sha256": "9e27738b0bfd572a5c6898cfb66532fc3ccc6b356564001bf90cd6581a9276f8",
+      "bytes": 2434
+    },
+    "holdout-e-base.png": {
+      "sha256": "7c3bf021001de71eacad23139e4275a6992880a713b98e57a2dfb41f5a185c78",
+      "bytes": 150
+    },
+    "holdout-e-frame.png": {
+      "sha256": "82169fe923fe4efc82414149bd08921e517df052a6ff413b22692a46a5f97a09",
+      "bytes": 315
+    },
+    "holdout-e-glass.png": {
+      "sha256": "6e8b573b5ba399d543c8cc015903279a878531e2b8eee310b116c1ab5d4cefab",
+      "bytes": 324
+    },
+    "holdout-e-guard.png": {
+      "sha256": "ff6a0d8675dfaca29d732f3aaade15d542a1f9efd0490860f50034400efd1e55",
+      "bytes": 97
+    },
+    "holdout-e-ignored.png": {
+      "sha256": "d366113f631175478704b9e0b62d23b38a1c908fa90afd800583da8baac6f566",
+      "bytes": 102
+    },
+    "holdout-e-plant.png": {
+      "sha256": "45827f40136cff00d93a58c09b24246ea72813a97d23367c39f8c8828ccf57fe",
+      "bytes": 188
+    },
+    "holdout-e-proposal-v2.json": {
+      "sha256": "0fa0c9e17f9f7840f48dcc132ac55e603f1466a18e02679ab5177e348c346bcd",
+      "bytes": 5524
+    },
+    "holdout-e-proposal-v3.json": {
+      "sha256": "534eb741e568af23a5175d3f1e6ce25a3e9fb11e6109956bf23dd79e4a7483af",
+      "bytes": 5840
+    },
+    "holdout-e-proposal.json": {
+      "sha256": "c6d19f6cadae147bc8aea6afb8172a3de98417a8a51ebcc019fb75d3103a912d",
+      "bytes": 860
+    },
+    "holdout-e-soil.png": {
+      "sha256": "f6e88b7df1b50da356d33d685c8159763f01faefcb116d1d505e161094d8572e",
+      "bytes": 143
+    },
+    "holdout-e.json": {
+      "sha256": "8439ff48dadafba6cd42e2947c7ec2bf9bdac27dbf3768717ee94ac8492de2f8",
+      "bytes": 32332
+    },
+    "holdout-e.png": {
+      "sha256": "a754f0299be15b9f41a2797863ce31f26f9fcccb96f9d35ae5c6d384f648ecf2",
+      "bytes": 3267
+    },
+    "mapping.json": {
+      "sha256": "5f9cd2828c19e478b9ef789ec2cc343f5f54455efff148c048d7f8f24bfca529",
+      "bytes": 545
+    },
+    "opt-in-holdout-d-refined-review.png": {
+      "sha256": "d77ce1010e3d3acd3b391941b10463e9956d51920d03028aa137bfc44dfe941c",
+      "bytes": 5335
+    },
+    "opt-in-holdout-e-refined-review.png": {
+      "sha256": "959bb134fd824cb3dc1d4e4841a22effd3517e1cbd889e3b3c680885438dbb73",
+      "bytes": 7228
+    },
+    "overlap-v2.mjs": {
+      "sha256": "0d8a365d837bbde4f63d9b4e8076421d2078e05502392a0d2ff9a13bb99f551f",
+      "bytes": 1948
+    },
+    "packets.mjs": {
+      "sha256": "870cab3419c98d9895c5f00336caa60a266fdf7a2e0567566177a1bbfe9133d7",
+      "bytes": 1304
+    },
+    "results-summary.json": {
+      "sha256": "64cee88572f420a035f83f7b62af82aea3152d3bc82683a7fa74c4533f1e3cd1",
+      "bytes": 15046
+    },
+    "v2-holdout-d-refined-review.png": {
+      "sha256": "412476ad34e2b19692208c46ceaabd06b34a35ef979590992a35b9e40b8f6f6a",
+      "bytes": 5122
+    },
+    "v3-holdout-e-refined-review.png": {
+      "sha256": "04ea75245ba68d79d92e56b864d66d836be164387c7b096909c138ea9aebf40c",
+      "bytes": 7368
+    }
+  }
+}
