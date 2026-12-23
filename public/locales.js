@@ -30,7 +30,7 @@ export const translations = {
   "Remove ramp": ["Rampanı sil", "Удалить пандус"],
   "Elevated trail points": ["Yüksək cığır nöqtələri", "Точки поднятой тропы"],
   "Elevated trail level": ["Cığırın hündürlük səviyyəsi", "Высота поднятой тропы"],
-  "Select same-level cell centers on organic relief. Keep the full trail width away from cliff edges. For a south ramp approach, edit the endpoint rampTop marker and coordinates in JSON.": ["Üzvi relyefdə eyni səviyyəli hüceyrə mərkəzlərini seç. Cığırın bütün enini uçurum kənarından uzaq saxla. Cənub rampasına yaxınlaşmaq üçün JSON-da son nöqtənin rampTop işarəsini və koordinatlarını dəyiş.", "Выберите центры ячеек одного уровня на органическом рельефе. Держите всю ширину тропы вдали от края обрыва. Для подхода к южному пандусу измените метку rampTop и координаты конца в JSON."],
+  "Select same-level cell centers on organic relief. Keep the full trail width away from cliff edges. For a ramp approach, edit the endpoint rampTop marker and coordinates in JSON.": ["Üzvi relyefdə eyni səviyyəli hüceyrə mərkəzlərini seç. Cığırın bütün enini uçurum kənarından uzaq saxla. Rampaya yaxınlaşmaq üçün JSON-da son nöqtənin rampTop işarəsini və koordinatlarını dəyiş.", "Выберите центры ячеек одного уровня на органическом рельефе. Держите всю ширину тропы вдали от края обрыва. Для подхода к пандусу измените метку rampTop и координаты конца в JSON."],
   "Trail points": ["Cığır nöqtələri", "Точки тропы"],
   "River points": ["Çay nöqtələri", "Точки реки"],
   "Lake outline": ["Göl konturu", "Контур озера"],

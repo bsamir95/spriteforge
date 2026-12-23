@@ -1,10 +1,10 @@
 import { z, int, label, id, register, result } from './registry.js'
 import { bitmap, check, get, set, png } from './raster.js'
-import { elevationSchema, elevationRecipe, elevationStrokeSchema, editElevationStroke, renderElevation, organicElevationField, organicGrade } from './elevation-pilot.js'
+import { elevationSchema, elevationRecipe, elevationStrokeSchema, editElevationStroke, renderElevation, organicElevationField, organicGrade, elevationConnectors } from './elevation-pilot.js'
 import { waterway } from './waterway-art.js'
 import { renderCurvedTrail } from './curved-trail.js'
 import { digest, findAsset } from './store.js'
-import { elevatedPathsSchema,drawElevatedPaths } from './world-elevated-paths.js'
+import { elevatedPathsSchema,drawElevatedPaths,rampLanding,landingStrip,fillLandingStrip } from './world-elevated-paths.js'
 import {prepareWorldWaterfall,compositeWorldWaterfall} from './world-waterfall.js'
 import { decorateDryGround } from './world-ground-decor.js'
 import { zip, jsonFile } from './pack.js'
@@ -40,10 +40,10 @@ export function renderWorld(input){
  const levels=elevation.relief==='organic'?organicElevationField(elevation).levels:Uint8Array.from({length:w*h},(_,i)=>+elevation.heights[Math.floor(i/w/32)][Math.floor(i%w/32)])
  // Explicitly track the final projected source of each pixel for organic ramps.
  // Match organic renderer's grade, row order and face writes exactly. Only
- // the rendered dry lower apron immediately south of an actual ramp can
+ // the rendered dry lower apron beside an actual ramp can
  // accept a trail over altered *shaded grass*, never a projected cliff face.
  const dryApron=new Uint8Array(w*h)
- if(elevation.relief==='organic'&&elevation.ramps.length){
+ if(elevation.relief==='organic'&&elevationConnectors(elevation).length){
    const owners=new Uint8Array(w*(h+pad))
   const grade=organicGrade(elevation,{width:w,height:h,levels})
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
@@ -51,10 +51,12 @@ export function renderWorld(input){
    owners[sy*w+x]=levels[y*w+x]===0&&g===0?1:0
    for(let d=0;d<drop;d++)if(sy+1+d<h+pad)owners[(sy+1+d)*w+x]=0
   }
-  for(const [rx,ry] of elevation.ramps){
-   if(elevation.heights[ry+1]?.[rx]!=='0')continue
-   for(let y=(ry+1)*32;y<Math.min(h,(ry+1)*32+8);y++)for(let x=rx*32+8;x<rx*32+24;x++)
-    if(owners[(y+pad)*w+x]&&levels[y*w+x]===0)dryApron[y*w+x]=1
+  for(const c of elevationConnectors(elevation)){
+   if(c.direction!=='south'&&!r.paths.some(path=>path.some(p=>p.rampApproach?.[0]===c.x&&p.rampApproach?.[1]===c.y)))continue
+   if(elevation.heights[c.lowY]?.[c.lowX]!=='0')continue
+   const landing=rampLanding(c,false)
+   for(const [x,y] of landingStrip(landing,c.direction==='south'?8:16,8))
+    if(x>=0&&x<w&&y>=0&&y<h&&x>>5===c.lowX&&y>>5===c.lowY&&owners[(y+pad)*w+x]&&levels[y*w+x]===0)dryApron[y*w+x]=1
   }
  }
  // A declared ramp approach extends a deliberately noise-safe endpoint to
@@ -64,19 +66,11 @@ export function renderWorld(input){
  for(const path of r.paths)for(const [index,node] of path.entries()){
   if(!node.rampApproach)continue
   check(index===0||index===path.length-1,'Ramp approach is allowed only on a path endpoint')
-  const [rx,ry]=node.rampApproach
-  const x=rx*32+16,y=(ry+1)*32
-  check(elevation.relief==='organic'&&elevation.ramps.some(([a,b])=>a===rx&&b===ry)&&elevation.heights[ry+1]?.[rx]==='0','Ramp approach requires an organic level-one south ramp to level zero')
-  check(node?.x===x&&node.y===y+8&&node.width===8,'Ramp approach endpoint must be centered eight pixels south of its ramp and eight pixels wide')
-  const ink=get(trail.trail,x,y+8)
-  check(ink[3]===255,'Ramp approach source path endpoint is not opaque')
-  for(let py=y;py<y+8;py++) for(let px=x-3;px<x+3;px++){
-   check(dryApron[py*w+px],'Ramp approach must be on proven dry lower apron')
-   if(!get(trail.trail,px,py)[3]){
-    const edge=px===x-3||px===x+2
-    set(trail.trail,px,py,edge?ink.map((v,i)=>i<3?Math.max(0,v-9):v):ink)
-   }
-  }
+  const [rx,ry]=node.rampApproach,c=elevationConnectors(elevation).find(c=>c.x===rx&&c.y===ry)
+  check(elevation.relief==='organic'&&c&&elevation.heights[c.lowY]?.[c.lowX]==='0','Ramp approach requires an organic level-one ramp to level zero')
+  const landing=rampLanding(c,false)
+  check(node.x===landing.endpoint[0]&&node.y===landing.endpoint[1]&&node.width===8,'Ramp approach endpoint must be centered eight pixels from its ramp edge and eight pixels wide')
+  fillLandingStrip(trail.trail,landing,(px,py)=>check(dryApron[py*w+px],'Ramp approach must be on proven dry lower apron'))
  }
  const altered=new Uint8Array(w*h)
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
