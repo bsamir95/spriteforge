@@ -47,7 +47,7 @@ export function openReferenceStudio({asset,layer,go,t=translate}) {
   ])
   step('Review the edit at 1×','Preview the result first and save an editable copy if you like it.',[
     ['Separate and reshape','referenceReshape',selected&&supportsReferenceComponent(asset,layer)],
-    ['Reshape component','componentReshape',selected&&supportsComponentReshape(asset,layer)],['Material tones','materialRamp',selected],['Detail contrast','detailContrast',selected],['Material finish','materialFinish',selected],
+    ['Reshape component','componentReshape',selected&&supportsComponentReshape(asset,layer)],['Material tones','materialRamp',selected],['Match several parts to project style','referenceStyleParts',raster&&asset.layers?.length>=2],['Detail contrast','detailContrast',selected],['Material finish','materialFinish',selected],
   ])
   step('Save or export','Keep the editable project or export the current sprite as PNG.',[['Export asset','export',!!asset],['Download editable project','saveProjectFile',!!asset]])
   if(asset&&!raster)dialog.append(title,current,text('p',t('Choose an unlocked static raster layer to use material tools.')))
