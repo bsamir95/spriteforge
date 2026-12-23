@@ -84,6 +84,7 @@ try {
     PNG.bitblt(atlasPng,terrain,source%tileset.columns*32,Math.floor(source/tileset.columns)*32,32,32,
       i%tilemap.width*32,Math.floor(i/tilemap.width)*32)
   }
+  let referenceScene
   if (reference) {
     const godot = unzipSync(await readFile(reference))
     for (const [name, bytes] of Object.entries(file)) {
@@ -91,6 +92,7 @@ try {
     }
     const captured = PNG.sync.read(Buffer.from(godot['terrain.png']))
     assert.ok(captured.data.equals(terrain.data), 'Godot reference pixels differ')
+    if (godot['preview.png']) referenceScene = PNG.sync.read(Buffer.from(godot['preview.png']))
   }
   const framebuffer = () => page.locator('canvas').evaluate(canvas => canvas.toDataURL('image/png').split(',')[1]).then(png => Buffer.from(png,'base64'))
   const display = PNG.sync.read(await framebuffer())
@@ -182,26 +184,122 @@ try {
     }
     assert.ok(Math.abs(moved.x - (wall[0]*32 - 5)) < 1.1)
   }
-  permissions.blockedCell = true
+  permissions.blockedCell = manifest.blocked.length > 0
 
-  const prop = manifest.props[0]
-  assert.ok(prop.collision)
-  await place(prop.x-30,prop.y)
-  moved = await move('d',650)
-  assert.ok(moved.contacts.includes('prop-0'))
-  assert.ok(Math.abs(moved.x - (prop.x - prop.collision.width/2 - 5)) < 1.1)
-  permissions.propFootCollision = true
-  const underY = prop.y - prop.collision.height/2 - 13
-  await place(prop.x-28,underY)
-  moved = await move('ArrowRight',490)
-  assert.ok(moved.x > prop.x+12 && !moved.contacts.includes('prop-0'))
-  assert.ok(moved.depth < prop.y)
-  permissions.behindCanopyTraversal = true
-  await place(prop.x-28,prop.y+20)
-  moved = await move('ArrowRight',490)
-  assert.ok(moved.x > prop.x+12 && !moved.contacts.includes('prop-0'))
-  assert.ok(moved.depth > prop.y)
-  permissions.frontTraversal = true
+  // The original Harbor Court legacy fixture still exercises its exact fixed
+  // collision, traversal and framebuffer assertions. Native projects may
+  // declare multiple anchor-relative rectangles, not a centered legacy box.
+  let prop = manifest.props[0]
+  if (prop?.collision) {
+    assert.ok(prop.collision)
+    await place(prop.x-30,prop.y)
+    moved = await move('d',650)
+    assert.ok(moved.contacts.includes('prop-0'))
+    assert.ok(Math.abs(moved.x - (prop.x - prop.collision.width/2 - 5)) < 1.1)
+    permissions.propFootCollision = true
+    const underY = prop.y - prop.collision.height/2 - 13
+    await place(prop.x-28,underY)
+    moved = await move('ArrowRight',490)
+    assert.ok(moved.x > prop.x+12 && !moved.contacts.includes('prop-0'))
+    assert.ok(moved.depth < prop.y)
+    permissions.behindCanopyTraversal = true
+    await place(prop.x-28,prop.y+20)
+    moved = await move('ArrowRight',490)
+    assert.ok(moved.x > prop.x+12 && !moved.contacts.includes('prop-0'))
+    assert.ok(moved.depth > prop.y)
+    permissions.frontTraversal = true
+  } else {
+    const r=5, clearance=r+1 // exact tangency may register an Arcade contact
+    const boxes=initial.blocks
+    const inWorld=([x,y])=>x>=r&&y>=r&&x<=manifest.width-r&&y<=manifest.height-r
+    // Every approach and traversal is chosen from the actual exported
+    // collision geometry, not a convenient arbitrary hard-coded coordinate.
+    const clear=(a,b,except)=>inWorld(a)&&inWorld(b)&&!boxes.some(box=>
+      box.key!==except&&
+      Math.min(a[0],b[0])<box.x+box.w+clearance&&Math.max(a[0],b[0])>box.x-clearance&&
+      Math.min(a[1],b[1])<box.y+box.h+clearance&&Math.max(a[1],b[1])>box.y-clearance)
+    const nativeIndex=manifest.props.findIndex(p=>p.collisionFootprints?.length)
+    assert.ok(nativeIndex>=0,'Expected a native prop with at least one footprint')
+    prop=manifest.props[nativeIndex]
+    const native=boxes.filter(b=>b.key.startsWith('prop-'+nativeIndex+':'))
+    assert.equal(native.length,prop.collisionFootprints.length)
+    const hit=[]
+    for(const box of native){
+      const cx=box.x+box.w/2,cy=box.y+box.h/2
+      const routes=[
+        {start:[cx,box.y-r-26],stop:[cx,box.y-r],key:'ArrowDown',axis:'y'},
+        {start:[cx,box.y+box.h+r+26],stop:[cx,box.y+box.h+r],key:'ArrowUp',axis:'y'},
+        {start:[box.x-r-26,cy],stop:[box.x-r,cy],key:'ArrowRight',axis:'x'},
+        {start:[box.x+box.w+r+26,cy],stop:[box.x+box.w+r,cy],key:'ArrowLeft',axis:'x'}
+      ]
+      const route=routes.find(t=>clear(t.start,t.stop,box.key))
+      if(!route)continue // contiguous/interior footprint may lack a clear external approach
+      await place(...route.start)
+      const moved=await move(route.key,650)
+      assert.ok(moved.contacts.includes(box.key),'Missing physical contact: '+box.key)
+      const stop=route.stop[route.axis==='x'?0:1]
+      assert.ok(Math.abs(moved[route.axis]-stop)<1.1,'Incorrect native collision stop: '+box.key+' '+JSON.stringify(moved))
+      hit.push(box.key)
+    }
+    assert.ok(hit.length>0,'No actual rectangle had a clear physical approach')
+    permissions.propFootCollision=true
+    permissions.nativeRectanglesTested=hit
+    permissions.nativeRectanglesDeclared=native.length
+    const art=PNG.sync.read(Buffer.from(file[prop.image]))
+    const anchor=prop.anchor??[art.width/2,art.height]
+    const base=[prop.x-anchor[0],prop.y-anchor[1]]
+    const opaqueAt=(x,y)=>x>=base[0]&&x<base[0]+art.width&&y>=base[1]&&y<base[1]+art.height&&
+      art.data[((y-base[1])*art.width+x-base[0])*4+3]===255
+    const traversal=behind=>{
+      for(let offset=16;offset<=48;offset++){
+        const y=prop.y+(behind?-offset:offset),start=[prop.x-28,y],end=[prop.x+35,y]
+        if(!clear(start,end))continue
+        // For the behind case prove that the actor's trajectory actually
+        // passes across opaque artwork, rather than beside the sprite.
+        if(behind&&!Array.from({length:41},(_,i)=>start[0]+i).some(x=>opaqueAt(x,y-7)))continue
+        return {start,end}
+      }
+    }
+    for(const behind of [true,false]){
+      const route=traversal(behind)
+      assert.ok(route,'No clear '+(behind?'behind':'front')+' traversal near native prop')
+      await place(...route.start)
+      await page.keyboard.down('ArrowRight')
+      try{
+        await page.waitForFunction(x=>window.spriteforgeProof.sample().x>x,prop.x+12,{timeout:3000})
+      }catch(error){throw Error('Actual native traversal failed: '+JSON.stringify({behind,route,state:((({x,y,depth,contacts})=>({x,y,depth,contacts}))(await state()))}),{cause:error})}
+      finally{await page.keyboard.up('ArrowRight')}
+      await page.waitForTimeout(50)
+      const moved=await state()
+      assert.ok(moved.x>prop.x+12,'Actual native traversal failed')
+      assert.ok(!moved.contacts.some(key=>key.startsWith('prop-'+nativeIndex+':')))
+      assert.ok(behind?moved.depth<prop.y:moved.depth>prop.y)
+      permissions[behind?'behindCanopyTraversal':'frontTraversal']=true
+    }
+    if(referenceScene){
+      // All actual props' native origin/depth were compared above; add four
+      // visible opaque framebuffer samples per prop, using the exact engine
+      // export's matching Godot preview as the independent pixel reference.
+      await place(6,6,true);await page.waitForTimeout(100)
+      const samples=[]
+      for(const p of manifest.props){
+        const a=PNG.sync.read(Buffer.from(file[p.image])),origin=p.anchor??[a.width/2,a.height]
+        let count=0
+        for(let y=0;y<a.height&&count<4;y++)for(let x=0;x<a.width&&count<4;x++){
+          const off=(y*a.width+x)*4,X=p.x-origin[0]+x,Y=p.y-origin[1]+y
+          if(!Number.isInteger(X)||!Number.isInteger(Y)||X<16&&Y<16||X<0||Y<0||X>=referenceScene.width||Y>=referenceScene.height||
+            a.data[off+3]!==255||(x+y)%11!==0)continue
+          const i=(Y*referenceScene.width+X)*4,color=a.data.subarray(off,off+4)
+          if(!color.equals(referenceScene.data.subarray(i,i+4)))continue
+          samples.push({x:X,y:Y,rgba:[...color]});count++
+        }
+        assert.ok(count>0,'No visible prop sample '+p.image)
+      }
+      const observed=await page.evaluate(points=>points.map(({x,y})=>window.spriteforgeProof.pixel(x,y)),samples)
+      assert.deepEqual(observed,samples.map(p=>p.rgba),'Actual visible prop framebuffer mismatch')
+      permissions.nativePropSamples=samples.length
+    }
+  }
 
   for (const [x,y,key,coord,target] of [
     [18,16,'ArrowLeft','x',5], [32,16,'ArrowUp','y',5],
@@ -223,7 +321,11 @@ try {
     throw Error('Could not find overlap pixel')
   }
   const colors = ['behind','front']
-  for (const [i,point] of [opaque(1,art.height-15),opaque(art.height-8,art.height)].entries()) {
+  const pivotY=prop.anchor?.[1]??art.height
+  const points=prop.collision
+    ? [opaque(1,art.height-15),opaque(art.height-8,art.height)]
+    : [opaque(1,Math.max(2,pivotY-12)),opaque(Math.max(1,pivotY-10),art.height)]
+  for (const [i,point] of points.entries()) {
     const [x,y] = [prop.x-(prop.anchor?.[0]??art.width/2)+point[0],prop.y-(prop.anchor?.[1]??art.height)+point[1]]
     await place(x,y+11,true)
     await page.waitForTimeout(100)
