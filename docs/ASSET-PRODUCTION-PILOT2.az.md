@@ -16,7 +16,7 @@
 
 ## Ümumi istifadə edilə bilən alətlər
 
-- `draw.material_courses`: seçilmiş rastr sahəsində verilən əsas rənglərə üfüqi/şaquli daş və taxta tikişi, qısa istiqamətli işıq. Palitra kilidi, kontur, şəffaflıq, seçilməmiş rənglər və qorunan piksellər saxlanır. SDK/CLI/REST/compact MCP eyni PNG verir. Real köşk və tağda A/B aparıldı; düz səthə başlanğıc detal verməkdə faydalıdır, əl ilə işlənmiş səthdən üstün deyil.
+- `draw.material_courses`: seçilmiş rastr sahəsində verilən əsas rənglərə üfüqi/şaquli daş və taxta tikişi, qısa istiqamətli işıq. Palitra kilidi, kontur, şəffaflıq, seçilməmiş rənglər və qorunan piksellər saxlanır. SDK/CLI/REST/compact MCP eyni PNG verir. Properties → Pixel effects → Material tikişləri: seçilmiş rənglər, tikiş/işıq rəngi, interval, istiqamət, read-only önizləmə, review token ilə təsdiq və bir Undo. 1440px desktop və 390px Azərbaycan dili browser sınaqları keçdi. Real köşk və tağda A/B aparıldı; düz səthə başlanğıc detal verməkdə faydalıdır, əl ilə işlənmiş səthdən üstün deyil.
 - Scene Editor üçün bir obyektdə 1–4 müstəqil anchor-nisbi toqquşma düzbucaqlısı. Köhnə tək düzbucaqlı dəyişməyib. Tağın iki sütunu bloklayır, ortadakı 16px keçid radiusu 5px test personajını buraxır. Godot və Phaser faktiki hərəkət sınağı keçdi.
 - İstənilən 1–12 native arxiv və 1–32 yerləşdirməni manifestdən redaktə olunan səhnəyə yığan təkrar istifadə edilən sınaq skripti; əvvəlki səhnənin native PNG-si bayt səviyyəsində dəyişməyib.
 
