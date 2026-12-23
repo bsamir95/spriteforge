@@ -13,6 +13,7 @@ try {
   const page=await browser.newPage({viewport:{width,height:900},hasTouch:width===390})
   page.setDefaultTimeout(15000)
   const errors=[];page.on('pageerror',e=>errors.push(e.message))
+  page.on('response',r=>{if(r.status()>=400&&new URL(r.url()).pathname.endsWith('.js'))errors.push('Static module '+r.status()+' '+r.url())})
   const b=(target,name)=>target.getByRole('button',{name,exact:true})
   const wait=tool=>page.waitForResponse(r=>r.request().method()==='POST'&&r.request().postDataJSON()?.tool===tool)
   try{
