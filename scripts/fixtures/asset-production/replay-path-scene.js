@@ -32,7 +32,7 @@ try{
  const native=(await go('tileset.save',{baseTiles:{...baseTiles,variants:true},grid,name:'Alder glade · native grass'})).assetId
  const pathId=(await go('terrain.path.save',{recipe,baseTiles,name:'Alder glade · continuous trail'})).assetId
  const pathAsset=(await go('workspace.inspect')).assets.find(a=>a.id===pathId)
- const layer=pathAsset.layers?.find(l=>l.name==='Continuous path')??(await go('asset.inspect',{assetId:pathId})).layers.find(l=>l.name==='Continuous path')
+ const layer=pathAsset.layers?.find(l=>l.name==='Continuous path')??(await go('asset.inspect',{assetId:pathId})).asset.layers.find(l=>l.name==='Continuous path')
  assert.ok(layer)
  const pathOverlay={assetId:pathId,layerId:layer.id}
  const pack=unzipSync(bytes((await go('terrain.path.export',{assetId:pathId})).data))

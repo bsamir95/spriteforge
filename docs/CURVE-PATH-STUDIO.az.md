@@ -38,7 +38,16 @@ ZIP faylları:
 
 32–1024px canvas, 1–16 qol, hər qol 2–32 nöqtə; ümumi maksimum 128 nöqtə. Proyeksiya işi əvvəlcədən limitlə yoxlanılır. Hər materialın kənarı, ölçüsü, alpha, fərqli variantlar, birgə palitra və aktiv locked palette qaydaları qorunur.
 
+## Scene Editor ilə istifadə
+
+1. Ölçüsü native xəritəyə tam bərabər olan yolu saxlayın (məsələn, 20×14 × 32px = 640×448).
+2. Scene Editor-da xəritəni və **Cığır qatı** bölməsində həmin assetin şəffaf `Continuous path` qatını seçin. Opaq `Ground field` yerinə yol qatını seçin.
+3. Önizləmə native terrain, yol və y-sıralı obyektləri eyni 1:1 ölçüdə birləşdirir. Mənbə rastr redaktələri və görünmə dəyişiklikləri önizləmədə/ixracda əks olunur. Bir Undo mənbə və ya səhnə düzəlişini bərpa edir.
+4. Səhnəni saxlayın və Godot/Phaser paketini ixrac edin. `path-overlay.png` ayrıca qat kimi qorunur, native atlas və tilemap dəyişmir.
+
+Ortaq API: `scene.stage.preview/save/export` üçün `scene.pathOverlay: {assetId, layerId}`. Yolu ayırmaq üçün bu sahəni çıxarın. Ölçünün uyğunsuzluğu, yanlış qat və opaq fon qəbul edilmir. Səhnənin mövcud collision, spawn və prop metadata-sı olduğu kimi qalır, avtomatik collision yaratmır.
+
 ## Məhdudiyyət
-Bu yol **native TileMapLayer və ya collision map deyil**. Godot və Phaser-də iki raster qat (nearest-neighbor, 1:1) kimi istifadə oluna bilər. Collision və terrain-nin oyun mühərrikində paint/re-edit imkanları ayrıca işdir. 16px incə şəbəkə müqayisəsi araşdırma nəticəsidir, istehsal tileset formatı deyil.
+Bu yol **native TileMapLayer və ya collision map deyil**. Godot və Phaser-də ayrıca raster qat kimi native terrain üzərində göstərilə bilər (nearest-neighbor, 1:1). Cığırın özünü native tile paint və ya collision generasiyasına çevirmir. 16px incə şəbəkə müqayisəsi araşdırma nəticəsidir, istehsal tileset formatı deyil.
 
 Ətraflı müqayisə: [Pilot10 müstəqil QA](../tests/fixtures/terrain-macro-qa/README.az.md).
