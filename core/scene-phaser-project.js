@@ -37,11 +37,26 @@ export function scenePhaserProjectFiles({ manifest, tileset, map, atlas, props =
     if (manifest.pathOverlay.image !== 'path-overlay.png') throw new Error('Invalid path overlay image')
     output['assets/path-overlay.png']=pngBytes(pathOverlay,'path-overlay.png')
     output['game.js']=Buffer.from(output['game.js'].toString('utf8')
+      .replace('    const playerArt = scene.player', `    requireFit(scene.pathOverlay && scene.pathOverlay.image==='path-overlay.png' &&
+      scene.pathOverlay.width===scene.width && scene.pathOverlay.height===scene.height,'Invalid path overlay metadata.')
+    const pathOverlayError = (message) => {
+      status.dataset.state = 'error'
+      status.textContent = message
+    }
+    const playerArt = scene.player`)
       .replace("this.load.image('atlas', path('atlas.png'))", `this.load.image('atlas', path('atlas.png'))
-        requireFit(scene.pathOverlay.image==='path-overlay.png' && scene.pathOverlay.width===scene.width && scene.pathOverlay.height===scene.height,'Invalid path overlay metadata.')
         this.load.image('path-overlay',path('path-overlay.png'))`)
-      .replace('        const blockers = []', `        const pathOverlay=this.add.image(0,0,'path-overlay').setOrigin(0).setDepth(-9999)
-        requireFit(pathOverlay.width===scene.width && pathOverlay.height===scene.height,'Path overlay dimensions do not match world.')
+      .replace("this.load.on('loaderror', ({ key }) => { throw new Error('Cannot load texture ' + key) })", `this.load.on('loaderror', ({ key }) => {
+          if (key === 'path-overlay') return pathOverlayError('Cannot load path overlay PNG.')
+          throw new Error('Cannot load texture ' + key)
+        })`)
+      .replace('      create() {', `      create() {
+        if (status.dataset.state === 'error') return
+        if (!this.textures.exists('path-overlay')) return pathOverlayError('Cannot load path overlay PNG.')
+        const overlaySource = this.textures.get('path-overlay').getSourceImage()
+        if (!overlaySource || overlaySource.width!==scene.width || overlaySource.height!==scene.height)
+          return pathOverlayError('Path overlay dimensions do not match world.')`)
+      .replace('        const blockers = []', `        this.add.image(0,0,'path-overlay').setOrigin(0).setDepth(-9999)
         const blockers = []`))
   }
   if (manifest.props.some(prop => prop.anchor)) {
