@@ -1,0 +1,11 @@
+=== Godot 4.8 native headless runtime ===
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+PASS: native Terrain Connect extended old road endpoint (13, 7) into [(14, 7), (15, 7), (16, 7)], confirmed reciprocal peering, saved terrain-editable.tscn and recovered the exact tile IDs from the original main scene.
+PASS: scene.json is byte-identical after native terrain edit and scene reload.
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+PASS: scene uses native editable Terrain TileMapLayer (252 cells), with no flattened backdrop.
+PASS: active CharacterBody2D walks from spawn and stops against 17 prop anchors, 0 blocked terrain tiles, 4 world edges (21 total).
+PASS: 15 props plus player share Godot Y-sort and bottom/foot anchors.
+PASS: CharacterBody2D walked 47+ px through the visible canopy region behind an anchored prop without collision.
+=== Phaser real Chromium ===
+PASS: Phaser actual 15 prop origins/depth/collision, 60 byte-exact visible pixels, keyboard movement; no page errors

@@ -1,0 +1,1323 @@
+{
+  "style": {
+    "palette": [
+      "#382A32",
+      "#5C3E3D",
+      "#845748",
+      "#A87558",
+      "#D09B6B",
+      "#ECD0A0",
+      "#F9E5BD",
+      "#864940",
+      "#AE6250",
+      "#D38966",
+      "#E6AA78",
+      "#6B5B52",
+      "#9B826A",
+      "#C3A17B",
+      "#E0C293",
+      "#28494B",
+      "#3D6664",
+      "#658A79",
+      "#9DB49A",
+      "#4E6146",
+      "#747C49",
+      "#A3A05E",
+      "#C4BA7D",
+      "#695B68",
+      "#9D8A8A",
+      "#CDB99C"
+    ],
+    "pixelScale": 1,
+    "tileSize": 32,
+    "perspective": "Three-quarter",
+    "locked": true
+  },
+  "records": {
+    "building": {
+      "assetId": "6a0e9a5e-4d2",
+      "name": "Saffron Gate caravan lodge",
+      "width": 112,
+      "height": 104,
+      "anchor": [
+        51,
+        90
+      ],
+      "collision": {
+        "x": 15,
+        "y": 72,
+        "width": 74,
+        "height": 18
+      },
+      "collisionFootprints": [
+        {
+          "dx": -24,
+          "dy": -9,
+          "width": 24,
+          "height": 18
+        },
+        {
+          "dx": 0,
+          "dy": -9,
+          "width": 24,
+          "height": 18
+        },
+        {
+          "dx": 25,
+          "dy": -9,
+          "width": 26,
+          "height": 18
+        }
+      ],
+      "layerCount": 6,
+      "nativeSha256": "f834f9a95407bb15d4125532bcd0eafb61e5215f4c9cceaee50689af1c5ae4ec",
+      "archiveSha256": "3cedddd6d27df59b9b715bdcde2d555a81c90b659ae74e36026b08e4ced1e069"
+    },
+    "merchant": {
+      "assetId": "d55a4aa6-ac8",
+      "name": "Silk Road · ceramic merchant",
+      "width": 84,
+      "height": 74,
+      "anchor": [
+        39,
+        65
+      ],
+      "collision": {
+        "x": 12,
+        "y": 53,
+        "width": 64,
+        "height": 14
+      },
+      "collisionFootprints": [
+        {
+          "dx": 5,
+          "dy": -5,
+          "width": 64,
+          "height": 14
+        }
+      ],
+      "layerCount": 6,
+      "nativeSha256": "eadabd9af4509dffa558862aa6a3df31f3ecd4d8dfcb3a0e3ab8ca26c6f3e2a6",
+      "archiveSha256": "b090745237563460199e6269f313405d378275a94f16d5fd3798d5d49554eeb5"
+    },
+    "amphorae": {
+      "assetId": "18d1f3a0-3d4",
+      "name": "Silk Road · grouped amphorae",
+      "width": 48,
+      "height": 42,
+      "anchor": [
+        24,
+        35
+      ],
+      "collision": {
+        "x": 7,
+        "y": 26,
+        "width": 34,
+        "height": 10
+      },
+      "collisionFootprints": [
+        {
+          "dx": 0,
+          "dy": -4,
+          "width": 34,
+          "height": 10
+        }
+      ],
+      "layerCount": 4,
+      "nativeSha256": "3f6413c05a718a82125694856f76e401bf395cc7bb0e6eb1d36ed202c4b9446b",
+      "archiveSha256": "9d3790bafce1196a055d4adbb226ad3175d9be193dfe001b64cc243ca6e6d153"
+    },
+    "palm-a": {
+      "assetId": "23b96157-cf8",
+      "name": "Windward date palm",
+      "width": 56,
+      "height": 88,
+      "anchor": [
+        30,
+        79
+      ],
+      "collision": {
+        "x": 25,
+        "y": 73,
+        "width": 11,
+        "height": 8
+      },
+      "collisionFootprints": [
+        {
+          "dx": 0,
+          "dy": -2,
+          "width": 10,
+          "height": 8
+        }
+      ],
+      "layerCount": 6,
+      "nativeSha256": "50f237645609b0f2632cfbdd0ffcfea76692f65021a096aa1ad40ddbbef68d14",
+      "archiveSha256": "0f9fbaad414b1bcce1444ffd9ad31a2f589b892b7da2fc561978fe39f7f52595"
+    },
+    "palm-b": {
+      "assetId": "6b5459d0-858",
+      "name": "Twin oasis date palms",
+      "width": 68,
+      "height": 72,
+      "anchor": [
+        35,
+        64
+      ],
+      "collision": {
+        "x": 22,
+        "y": 58,
+        "width": 25,
+        "height": 8
+      },
+      "collisionFootprints": [
+        {
+          "dx": -1,
+          "dy": -2,
+          "width": 24,
+          "height": 8
+        }
+      ],
+      "layerCount": 5,
+      "nativeSha256": "afd45eaff1ffa75486446b10b8ce6fef6749b0778318c2723f732c730b3ca618",
+      "archiveSha256": "a3b13b8b44b92f0fa38fdb15eea7b08d7517120b3347adee3235c67d7449dcce"
+    },
+    "agave": {
+      "assetId": "17ca9095-3ad",
+      "name": "Desert agave",
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        25
+      ],
+      "collision": {
+        "x": 10,
+        "y": 21,
+        "width": 12,
+        "height": 5
+      },
+      "collisionFootprints": [
+        {
+          "dx": 0,
+          "dy": -2,
+          "width": 12,
+          "height": 4
+        }
+      ],
+      "layerCount": 2,
+      "nativeSha256": "7e8e2c226289aaa0947ac586f35892c2681e90cfe4f2f1459a0eec46c365158e",
+      "archiveSha256": "5ac739bd2de50b20953742631490ef5403aaed652fcf91bd88281c743fe284e5"
+    },
+    "sand": {
+      "assetId": "0ba632ab-f07",
+      "name": "Sun-baked sand",
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        16
+      ],
+      "collision": null,
+      "layerCount": 3,
+      "nativeSha256": "fc2720a4bfc3179e8c10ce7c299e8e4e3379fd111743ef3dd126723f3db69865",
+      "archiveSha256": "21e576e7ebd451c3636a777d51cb005fe4cb5ca376bf3715f6032cb0543d3ff2"
+    },
+    "flagstone": {
+      "assetId": "7b07f5d6-59d",
+      "name": "Worn sandstone flagstones",
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        16
+      ],
+      "collision": null,
+      "layerCount": 4,
+      "nativeSha256": "8fe4713fe77f9f7b1d1f7ad2db77b035c233466f74307738e48964d32332c14e",
+      "archiveSha256": "2b8a78be662d771e5ab8fc4a71f0e65e414d363567d16a30debe128bd7db4541"
+    }
+  },
+  "scene": {
+    "mapId": "094ea2fc-7a7",
+    "spawn": [
+      1,
+      8
+    ],
+    "props": [
+      {
+        "assetId": "6a0e9a5e-4d2",
+        "x": 334,
+        "y": 150,
+        "collisionFootprints": [
+          {
+            "dx": -24,
+            "dy": -9,
+            "width": 24,
+            "height": 18
+          },
+          {
+            "dx": 0,
+            "dy": -9,
+            "width": 24,
+            "height": 18
+          },
+          {
+            "dx": 25,
+            "dy": -9,
+            "width": 26,
+            "height": 18
+          }
+        ],
+        "anchor": [
+          51,
+          90
+        ]
+      },
+      {
+        "assetId": "d55a4aa6-ac8",
+        "x": 155,
+        "y": 206,
+        "collisionFootprints": [
+          {
+            "dx": 5,
+            "dy": -5,
+            "width": 64,
+            "height": 14
+          }
+        ],
+        "anchor": [
+          39,
+          65
+        ]
+      },
+      {
+        "assetId": "18d1f3a0-3d4",
+        "x": 210,
+        "y": 214,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -4,
+            "width": 34,
+            "height": 10
+          }
+        ],
+        "anchor": [
+          24,
+          35
+        ]
+      },
+      {
+        "assetId": "18d1f3a0-3d4",
+        "x": 287,
+        "y": 163,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -4,
+            "width": 34,
+            "height": 10
+          }
+        ],
+        "anchor": [
+          24,
+          35
+        ]
+      },
+      {
+        "assetId": "d55a4aa6-ac8",
+        "x": 454,
+        "y": 305,
+        "collisionFootprints": [
+          {
+            "dx": 5,
+            "dy": -5,
+            "width": 64,
+            "height": 14
+          }
+        ],
+        "anchor": [
+          39,
+          65
+        ]
+      },
+      {
+        "assetId": "18d1f3a0-3d4",
+        "x": 403,
+        "y": 310,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -4,
+            "width": 34,
+            "height": 10
+          }
+        ],
+        "anchor": [
+          24,
+          35
+        ]
+      },
+      {
+        "assetId": "17ca9095-3ad",
+        "x": 64,
+        "y": 170,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -2,
+            "width": 12,
+            "height": 4
+          }
+        ],
+        "anchor": [
+          16,
+          25
+        ]
+      },
+      {
+        "assetId": "17ca9095-3ad",
+        "x": 111,
+        "y": 187,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -2,
+            "width": 12,
+            "height": 4
+          }
+        ],
+        "anchor": [
+          16,
+          25
+        ]
+      },
+      {
+        "assetId": "17ca9095-3ad",
+        "x": 505,
+        "y": 123,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -2,
+            "width": 12,
+            "height": 4
+          }
+        ],
+        "anchor": [
+          16,
+          25
+        ]
+      },
+      {
+        "assetId": "17ca9095-3ad",
+        "x": 493,
+        "y": 367,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -2,
+            "width": 12,
+            "height": 4
+          }
+        ],
+        "anchor": [
+          16,
+          25
+        ]
+      },
+      {
+        "assetId": "17ca9095-3ad",
+        "x": 139,
+        "y": 355,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -2,
+            "width": 12,
+            "height": 4
+          }
+        ],
+        "anchor": [
+          16,
+          25
+        ]
+      },
+      {
+        "assetId": "6b5459d0-858",
+        "x": 161,
+        "y": 129,
+        "collisionFootprints": [
+          {
+            "dx": -1,
+            "dy": -2,
+            "width": 24,
+            "height": 8
+          }
+        ],
+        "anchor": [
+          35,
+          64
+        ]
+      },
+      {
+        "assetId": "23b96157-cf8",
+        "x": 64,
+        "y": 94,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -2,
+            "width": 10,
+            "height": 8
+          }
+        ],
+        "anchor": [
+          30,
+          79
+        ]
+      },
+      {
+        "assetId": "6b5459d0-858",
+        "x": 431,
+        "y": 132,
+        "collisionFootprints": [
+          {
+            "dx": -1,
+            "dy": -2,
+            "width": 24,
+            "height": 8
+          }
+        ],
+        "anchor": [
+          35,
+          64
+        ]
+      },
+      {
+        "assetId": "23b96157-cf8",
+        "x": 526,
+        "y": 186,
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -2,
+            "width": 10,
+            "height": 8
+          }
+        ],
+        "anchor": [
+          30,
+          79
+        ]
+      }
+    ],
+    "blocked": []
+  },
+  "grid": [
+    "000000000000000000",
+    "000000000000000000",
+    "000000000000000000",
+    "000000000011000000",
+    "000000000111100000",
+    "000000011111110000",
+    "000011111111111000",
+    "111111111111110000",
+    "111111111111000000",
+    "001110111111100000",
+    "000000000111100000",
+    "000000000011110000",
+    "000000000001110000",
+    "000000000001110000"
+  ],
+  "preset": {
+    "id": "0780bae6-cbd",
+    "name": "Date palms · dry courtyard",
+    "members": [
+      {
+        "assetId": "23b96157-cf8",
+        "anchor": [
+          30,
+          79
+        ],
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -2,
+            "width": 10,
+            "height": 8
+          }
+        ]
+      },
+      {
+        "assetId": "6b5459d0-858",
+        "anchor": [
+          35,
+          64
+        ],
+        "collisionFootprints": [
+          {
+            "dx": -1,
+            "dy": -2,
+            "width": 24,
+            "height": 8
+          }
+        ]
+      }
+    ],
+    "settings": {
+      "radius": 42,
+      "requestedCount": 2,
+      "minSpacing": 65,
+      "seed": 57,
+      "maxNeighborDistance": 105,
+      "allowedTerrain": [
+        "0"
+      ]
+    },
+    "status": "ready",
+    "issues": []
+  },
+  "plans": [
+    {
+      "points": [
+        [
+          78,
+          101
+        ],
+        [
+          157,
+          112
+        ]
+      ],
+      "metrics": {
+        "scene": {
+          "mapId": "094ea2fc-7a7",
+          "spawn": [
+            1,
+            8
+          ],
+          "props": [
+            {
+              "assetId": "6a0e9a5e-4d2",
+              "x": 334,
+              "y": 150,
+              "collisionFootprints": [
+                {
+                  "dx": -24,
+                  "dy": -9,
+                  "width": 24,
+                  "height": 18
+                },
+                {
+                  "dx": 0,
+                  "dy": -9,
+                  "width": 24,
+                  "height": 18
+                },
+                {
+                  "dx": 25,
+                  "dy": -9,
+                  "width": 26,
+                  "height": 18
+                }
+              ],
+              "anchor": [
+                51,
+                90
+              ]
+            },
+            {
+              "assetId": "d55a4aa6-ac8",
+              "x": 155,
+              "y": 206,
+              "collisionFootprints": [
+                {
+                  "dx": 5,
+                  "dy": -5,
+                  "width": 64,
+                  "height": 14
+                }
+              ],
+              "anchor": [
+                39,
+                65
+              ]
+            },
+            {
+              "assetId": "18d1f3a0-3d4",
+              "x": 210,
+              "y": 214,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -4,
+                  "width": 34,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                24,
+                35
+              ]
+            },
+            {
+              "assetId": "18d1f3a0-3d4",
+              "x": 287,
+              "y": 163,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -4,
+                  "width": 34,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                24,
+                35
+              ]
+            },
+            {
+              "assetId": "d55a4aa6-ac8",
+              "x": 454,
+              "y": 305,
+              "collisionFootprints": [
+                {
+                  "dx": 5,
+                  "dy": -5,
+                  "width": 64,
+                  "height": 14
+                }
+              ],
+              "anchor": [
+                39,
+                65
+              ]
+            },
+            {
+              "assetId": "18d1f3a0-3d4",
+              "x": 403,
+              "y": 310,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -4,
+                  "width": 34,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                24,
+                35
+              ]
+            },
+            {
+              "assetId": "17ca9095-3ad",
+              "x": 64,
+              "y": 170,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -2,
+                  "width": 12,
+                  "height": 4
+                }
+              ],
+              "anchor": [
+                16,
+                25
+              ]
+            },
+            {
+              "assetId": "17ca9095-3ad",
+              "x": 111,
+              "y": 187,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -2,
+                  "width": 12,
+                  "height": 4
+                }
+              ],
+              "anchor": [
+                16,
+                25
+              ]
+            },
+            {
+              "assetId": "17ca9095-3ad",
+              "x": 505,
+              "y": 123,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -2,
+                  "width": 12,
+                  "height": 4
+                }
+              ],
+              "anchor": [
+                16,
+                25
+              ]
+            },
+            {
+              "assetId": "17ca9095-3ad",
+              "x": 493,
+              "y": 367,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -2,
+                  "width": 12,
+                  "height": 4
+                }
+              ],
+              "anchor": [
+                16,
+                25
+              ]
+            },
+            {
+              "assetId": "17ca9095-3ad",
+              "x": 139,
+              "y": 355,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -2,
+                  "width": 12,
+                  "height": 4
+                }
+              ],
+              "anchor": [
+                16,
+                25
+              ]
+            },
+            {
+              "assetId": "6b5459d0-858",
+              "x": 161,
+              "y": 129,
+              "collisionFootprints": [
+                {
+                  "dx": -1,
+                  "dy": -2,
+                  "width": 24,
+                  "height": 8
+                }
+              ],
+              "anchor": [
+                35,
+                64
+              ]
+            },
+            {
+              "assetId": "23b96157-cf8",
+              "x": 64,
+              "y": 94,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -2,
+                  "width": 10,
+                  "height": 8
+                }
+              ],
+              "anchor": [
+                30,
+                79
+              ]
+            }
+          ],
+          "blocked": []
+        },
+        "width": 576,
+        "height": 448,
+        "tileSize": 32,
+        "requested": 2,
+        "placed": 2,
+        "unplaced": 0,
+        "capacityLimited": 0,
+        "attempts": 11,
+        "attemptLimit": 8192,
+        "eligibleCount": 2,
+        "rejected": {
+          "outsideStroke": 1,
+          "blockedCell": 0,
+          "spawnCell": 0,
+          "terrainCell": 0,
+          "spacing": 8,
+          "worldBounds": 0,
+          "colliderOverlap": 0,
+          "spawnClearance": 0
+        },
+        "memberRejected": {
+          "outsideStroke": 0,
+          "blockedCell": 0,
+          "spawnCell": 0,
+          "terrainCell": 0,
+          "spacing": 0,
+          "worldBounds": 0,
+          "colliderOverlap": 0,
+          "spawnClearance": 0
+        },
+        "added": [
+          {
+            "index": 11,
+            "assetId": "6b5459d0-858",
+            "x": 161,
+            "y": 129,
+            "anchor": [
+              35,
+              64
+            ],
+            "collisionFootprints": [
+              {
+                "dx": -1,
+                "dy": -2,
+                "width": 24,
+                "height": 8
+              }
+            ]
+          },
+          {
+            "index": 12,
+            "assetId": "23b96157-cf8",
+            "x": 64,
+            "y": 94,
+            "anchor": [
+              30,
+              79
+            ],
+            "collisionFootprints": [
+              {
+                "dx": 0,
+                "dy": -2,
+                "width": 10,
+                "height": 8
+              }
+            ]
+          }
+        ],
+        "usage": [
+          {
+            "assetId": "23b96157-cf8",
+            "count": 1
+          },
+          {
+            "assetId": "6b5459d0-858",
+            "count": 1
+          }
+        ],
+        "mimeType": "image/png",
+        "fileName": "scene-prop-brush.png"
+      }
+    },
+    {
+      "points": [
+        [
+          430,
+          158
+        ],
+        [
+          514,
+          190
+        ]
+      ],
+      "metrics": {
+        "scene": {
+          "mapId": "094ea2fc-7a7",
+          "spawn": [
+            1,
+            8
+          ],
+          "props": [
+            {
+              "assetId": "6a0e9a5e-4d2",
+              "x": 334,
+              "y": 150,
+              "collisionFootprints": [
+                {
+                  "dx": -24,
+                  "dy": -9,
+                  "width": 24,
+                  "height": 18
+                },
+                {
+                  "dx": 0,
+                  "dy": -9,
+                  "width": 24,
+                  "height": 18
+                },
+                {
+                  "dx": 25,
+                  "dy": -9,
+                  "width": 26,
+                  "height": 18
+                }
+              ],
+              "anchor": [
+                51,
+                90
+              ]
+            },
+            {
+              "assetId": "d55a4aa6-ac8",
+              "x": 155,
+              "y": 206,
+              "collisionFootprints": [
+                {
+                  "dx": 5,
+                  "dy": -5,
+                  "width": 64,
+                  "height": 14
+                }
+              ],
+              "anchor": [
+                39,
+                65
+              ]
+            },
+            {
+              "assetId": "18d1f3a0-3d4",
+              "x": 210,
+              "y": 214,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -4,
+                  "width": 34,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                24,
+                35
+              ]
+            },
+            {
+              "assetId": "18d1f3a0-3d4",
+              "x": 287,
+              "y": 163,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -4,
+                  "width": 34,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                24,
+                35
+              ]
+            },
+            {
+              "assetId": "d55a4aa6-ac8",
+              "x": 454,
+              "y": 305,
+              "collisionFootprints": [
+                {
+                  "dx": 5,
+                  "dy": -5,
+                  "width": 64,
+                  "height": 14
+                }
+              ],
+              "anchor": [
+                39,
+                65
+              ]
+            },
+            {
+              "assetId": "18d1f3a0-3d4",
+              "x": 403,
+              "y": 310,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -4,
+                  "width": 34,
+                  "height": 10
+                }
+              ],
+              "anchor": [
+                24,
+                35
+              ]
+            },
+            {
+              "assetId": "17ca9095-3ad",
+              "x": 64,
+              "y": 170,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -2,
+                  "width": 12,
+                  "height": 4
+                }
+              ],
+              "anchor": [
+                16,
+                25
+              ]
+            },
+            {
+              "assetId": "17ca9095-3ad",
+              "x": 111,
+              "y": 187,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -2,
+                  "width": 12,
+                  "height": 4
+                }
+              ],
+              "anchor": [
+                16,
+                25
+              ]
+            },
+            {
+              "assetId": "17ca9095-3ad",
+              "x": 505,
+              "y": 123,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -2,
+                  "width": 12,
+                  "height": 4
+                }
+              ],
+              "anchor": [
+                16,
+                25
+              ]
+            },
+            {
+              "assetId": "17ca9095-3ad",
+              "x": 493,
+              "y": 367,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -2,
+                  "width": 12,
+                  "height": 4
+                }
+              ],
+              "anchor": [
+                16,
+                25
+              ]
+            },
+            {
+              "assetId": "17ca9095-3ad",
+              "x": 139,
+              "y": 355,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -2,
+                  "width": 12,
+                  "height": 4
+                }
+              ],
+              "anchor": [
+                16,
+                25
+              ]
+            },
+            {
+              "assetId": "6b5459d0-858",
+              "x": 161,
+              "y": 129,
+              "collisionFootprints": [
+                {
+                  "dx": -1,
+                  "dy": -2,
+                  "width": 24,
+                  "height": 8
+                }
+              ],
+              "anchor": [
+                35,
+                64
+              ]
+            },
+            {
+              "assetId": "23b96157-cf8",
+              "x": 64,
+              "y": 94,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -2,
+                  "width": 10,
+                  "height": 8
+                }
+              ],
+              "anchor": [
+                30,
+                79
+              ]
+            },
+            {
+              "assetId": "6b5459d0-858",
+              "x": 431,
+              "y": 132,
+              "collisionFootprints": [
+                {
+                  "dx": -1,
+                  "dy": -2,
+                  "width": 24,
+                  "height": 8
+                }
+              ],
+              "anchor": [
+                35,
+                64
+              ]
+            },
+            {
+              "assetId": "23b96157-cf8",
+              "x": 526,
+              "y": 186,
+              "collisionFootprints": [
+                {
+                  "dx": 0,
+                  "dy": -2,
+                  "width": 10,
+                  "height": 8
+                }
+              ],
+              "anchor": [
+                30,
+                79
+              ]
+            }
+          ],
+          "blocked": []
+        },
+        "width": 576,
+        "height": 448,
+        "tileSize": 32,
+        "requested": 2,
+        "placed": 2,
+        "unplaced": 0,
+        "capacityLimited": 0,
+        "attempts": 4,
+        "attemptLimit": 8192,
+        "eligibleCount": 2,
+        "rejected": {
+          "outsideStroke": 1,
+          "blockedCell": 0,
+          "spawnCell": 0,
+          "terrainCell": 1,
+          "spacing": 0,
+          "worldBounds": 0,
+          "colliderOverlap": 0,
+          "spawnClearance": 0
+        },
+        "memberRejected": {
+          "outsideStroke": 0,
+          "blockedCell": 0,
+          "spawnCell": 0,
+          "terrainCell": 0,
+          "spacing": 0,
+          "worldBounds": 0,
+          "colliderOverlap": 0,
+          "spawnClearance": 0
+        },
+        "added": [
+          {
+            "index": 13,
+            "assetId": "6b5459d0-858",
+            "x": 431,
+            "y": 132,
+            "anchor": [
+              35,
+              64
+            ],
+            "collisionFootprints": [
+              {
+                "dx": -1,
+                "dy": -2,
+                "width": 24,
+                "height": 8
+              }
+            ]
+          },
+          {
+            "index": 14,
+            "assetId": "23b96157-cf8",
+            "x": 526,
+            "y": 186,
+            "anchor": [
+              30,
+              79
+            ],
+            "collisionFootprints": [
+              {
+                "dx": 0,
+                "dy": -2,
+                "width": 10,
+                "height": 8
+              }
+            ]
+          }
+        ],
+        "usage": [
+          {
+            "assetId": "23b96157-cf8",
+            "count": 1
+          },
+          {
+            "assetId": "6b5459d0-858",
+            "count": 1
+          }
+        ],
+        "mimeType": "image/png",
+        "fileName": "scene-prop-brush.png"
+      }
+    }
+  ],
+  "savedId": "089c6e3a-da0",
+  "emptyId": "91eebd21-a1a",
+  "kitReview": {
+    "status": "Passed",
+    "visual": "Human Review Required",
+    "errors": [],
+    "warnings": []
+  },
+  "terrain": {
+    "status": "Passed",
+    "combinations": 256,
+    "unique": 47,
+    "empty": [],
+    "pairsChecked": 416,
+    "seams": 0,
+    "examples": [],
+    "errors": [],
+    "foregroundSeams": 0,
+    "backgroundSeams": 0,
+    "repeatSeams": 0,
+    "backgroundExamples": [],
+    "repeatExamples": [],
+    "palette": [
+      "#c3a17b",
+      "#e0c293",
+      "#ecd0a0"
+    ]
+  },
+  "sha256": "3b0cb6fb2c72e1c9175f427bc1d5e0734a7a6f8dc9bf0403560d4f3723eb6c2d",
+  "exactProjectReopen": true,
+  "zeroInterPropCollisionOverlap": true,
+  "frameCount": 1
+}

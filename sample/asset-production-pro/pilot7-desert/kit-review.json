@@ -1,0 +1,277 @@
+{
+  "count": 6,
+  "expected": {
+    "pixelScale": 1,
+    "tileSize": 32,
+    "worldScale": 32,
+    "perspective": "Three-quarter"
+  },
+  "items": [
+    {
+      "assetId": "6a0e9a5e-4d2",
+      "name": "Saffron Gate caravan lodge",
+      "canvas": [
+        112,
+        104
+      ],
+      "opaqueBounds": {
+        "x": 9,
+        "y": 2,
+        "width": 94,
+        "height": 92
+      },
+      "visibleTiles": {
+        "width": 2.938,
+        "height": 2.875
+      },
+      "metadata": {
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter"
+      },
+      "pivotPixels": [
+        51,
+        90
+      ],
+      "collision": {
+        "x": 15,
+        "y": 72,
+        "width": 74,
+        "height": 18
+      },
+      "opaquePixels": 7515,
+      "partialAlphaPixels": 648,
+      "usedColors": 16,
+      "outsidePaletteColors": 0,
+      "outsidePalettePixels": 0,
+      "outsideExamples": [],
+      "issues": []
+    },
+    {
+      "assetId": "d55a4aa6-ac8",
+      "name": "Silk Road · ceramic merchant",
+      "canvas": [
+        84,
+        74
+      ],
+      "opaqueBounds": {
+        "x": 6,
+        "y": 6,
+        "width": 74,
+        "height": 60
+      },
+      "visibleTiles": {
+        "width": 2.313,
+        "height": 1.875
+      },
+      "metadata": {
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter"
+      },
+      "pivotPixels": [
+        39,
+        65
+      ],
+      "collision": {
+        "x": 12,
+        "y": 53,
+        "width": 64,
+        "height": 14
+      },
+      "opaquePixels": 3895,
+      "partialAlphaPixels": 403,
+      "usedColors": 17,
+      "outsidePaletteColors": 0,
+      "outsidePalettePixels": 0,
+      "outsideExamples": [],
+      "issues": []
+    },
+    {
+      "assetId": "18d1f3a0-3d4",
+      "name": "Silk Road · grouped amphorae",
+      "canvas": [
+        48,
+        42
+      ],
+      "opaqueBounds": {
+        "x": 7,
+        "y": 3,
+        "width": 36,
+        "height": 34
+      },
+      "visibleTiles": {
+        "width": 1.125,
+        "height": 1.063
+      },
+      "metadata": {
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter"
+      },
+      "pivotPixels": [
+        24,
+        35
+      ],
+      "collision": {
+        "x": 7,
+        "y": 26,
+        "width": 34,
+        "height": 10
+      },
+      "opaquePixels": 797,
+      "partialAlphaPixels": 150,
+      "usedColors": 15,
+      "outsidePaletteColors": 0,
+      "outsidePalettePixels": 0,
+      "outsideExamples": [],
+      "issues": []
+    },
+    {
+      "assetId": "23b96157-cf8",
+      "name": "Windward date palm",
+      "canvas": [
+        56,
+        88
+      ],
+      "opaqueBounds": {
+        "x": 1,
+        "y": 3,
+        "width": 52,
+        "height": 82
+      },
+      "visibleTiles": {
+        "width": 1.625,
+        "height": 2.563
+      },
+      "metadata": {
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter"
+      },
+      "pivotPixels": [
+        30,
+        79
+      ],
+      "collision": {
+        "x": 25,
+        "y": 73,
+        "width": 11,
+        "height": 8
+      },
+      "opaquePixels": 1921,
+      "partialAlphaPixels": 0,
+      "usedColors": 13,
+      "outsidePaletteColors": 0,
+      "outsidePalettePixels": 0,
+      "outsideExamples": [],
+      "issues": []
+    },
+    {
+      "assetId": "6b5459d0-858",
+      "name": "Twin oasis date palms",
+      "canvas": [
+        68,
+        72
+      ],
+      "opaqueBounds": {
+        "x": 2,
+        "y": 4,
+        "width": 64,
+        "height": 66
+      },
+      "visibleTiles": {
+        "width": 2,
+        "height": 2.063
+      },
+      "metadata": {
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter"
+      },
+      "pivotPixels": [
+        35,
+        64
+      ],
+      "collision": {
+        "x": 22,
+        "y": 58,
+        "width": 25,
+        "height": 8
+      },
+      "opaquePixels": 2069,
+      "partialAlphaPixels": 0,
+      "usedColors": 14,
+      "outsidePaletteColors": 0,
+      "outsidePalettePixels": 0,
+      "outsideExamples": [],
+      "issues": [],
+      "shapeComparison": {
+        "referenceAssetId": "23b96157-cf8",
+        "alignment": "rounded-native-pivot",
+        "native": {
+          "iou": 0.286,
+          "changedPositions": 2214,
+          "exact": false
+        },
+        "reflected": {
+          "iou": 0.279,
+          "changedPositions": 2248,
+          "exact": false
+        }
+      }
+    },
+    {
+      "assetId": "17ca9095-3ad",
+      "name": "Desert agave",
+      "canvas": [
+        32,
+        32
+      ],
+      "opaqueBounds": {
+        "x": 2,
+        "y": 2,
+        "width": 28,
+        "height": 28
+      },
+      "visibleTiles": {
+        "width": 0.875,
+        "height": 0.875
+      },
+      "metadata": {
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter"
+      },
+      "pivotPixels": [
+        16,
+        25
+      ],
+      "collision": {
+        "x": 10,
+        "y": 21,
+        "width": 12,
+        "height": 5
+      },
+      "opaquePixels": 394,
+      "partialAlphaPixels": 0,
+      "usedColors": 8,
+      "outsidePaletteColors": 0,
+      "outsidePalettePixels": 0,
+      "outsideExamples": [],
+      "issues": []
+    }
+  ],
+  "validation": {
+    "status": "Passed",
+    "visual": "Human Review Required",
+    "errors": [],
+    "warnings": []
+  }
+}

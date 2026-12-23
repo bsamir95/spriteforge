@@ -1,0 +1,68 @@
+{
+  "schema": "spriteforge.style-profile.v1",
+  "style": {
+    "name": "Saffron Courtyard",
+    "primary": "Detailed pixel art",
+    "secondary": "Rustic",
+    "renderer": "pixel",
+    "atmosphere": "Sun-baked caravan courtyard",
+    "perspective": "Three-quarter",
+    "lighting": "Upper left",
+    "shadow": "Lower right",
+    "shading": "Clustered",
+    "palette": [
+      "#382a32",
+      "#5c3e3d",
+      "#845748",
+      "#a87558",
+      "#d09b6b",
+      "#ecd0a0",
+      "#f9e5bd",
+      "#864940",
+      "#ae6250",
+      "#d38966",
+      "#e6aa78",
+      "#6b5b52",
+      "#9b826a",
+      "#c3a17b",
+      "#e0c293",
+      "#28494b",
+      "#3d6664",
+      "#658a79",
+      "#9db49a",
+      "#4e6146",
+      "#747c49",
+      "#a3a05e",
+      "#c4ba7d",
+      "#695b68",
+      "#9d8a8a",
+      "#cdb99c"
+    ],
+    "locked": true,
+    "tileSize": 32,
+    "pixelScale": 1,
+    "worldScale": 32,
+    "outline": 1,
+    "outlineColor": "#382a32",
+    "materials": {
+      "grass": [
+        "#4e6146",
+        "#747c49",
+        "#a3a05e",
+        "#c4ba7d"
+      ],
+      "soil": [
+        "#845748",
+        "#a87558",
+        "#d09b6b",
+        "#ecd0a0"
+      ],
+      "stone": [
+        "#6b5b52",
+        "#9b826a",
+        "#c3a17b",
+        "#e0c293"
+      ]
+    }
+  }
+}
