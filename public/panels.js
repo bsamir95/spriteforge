@@ -2855,7 +2855,7 @@ export async function panelAction(key, v, el) {
     case 'materialBrushStudio': {
       if(!supportsMaterialBrushStudio(a,l))return toast('Material brush needs a visible static aligned raster layer.')
       const projectId=s.projectId,assetId=a.id,layerId=l.id
-      return openMaterialBrushStudio({asset:a,layer:l,assets:p.assets,api,change,getVersion:()=>s.version,sameTarget:()=>s.projectId===projectId&&s.id===assetId&&s.layer===layerId,style:p.style,t})
+      return openMaterialBrushStudio({asset:a,layer:l,assets:p.assets,api,change,getVersion:()=>s.version,sameTarget:()=>s.projectId===projectId&&s.id===assetId&&s.layer===layerId,getAssets:()=>s.p.assets,restoreTarget:()=>{if(s.projectId===projectId&&s.id===assetId){s.layer=layerId;drawUI()}},style:p.style,t})
     }
     case 'materialRamp': {
       if(!supportsDetailContrast(a,l))return

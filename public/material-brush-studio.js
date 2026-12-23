@@ -6,7 +6,7 @@ const rgb=v=>/^#[0-9a-f]{6}$/i.test(v)
 const parseColors=value=>[...new Set(value.split(/[\s,;]+/).filter(Boolean).map(c=>c.toLowerCase()))]
 const sourceLayer=(a,l)=>Boolean(a&&l&&a.width<=256&&a.height<=256&&a.frames?.length===1&&!a.skeleton&&!a.rigs?.length&&!a.directionSet&&!a.styleFamily&&!a.grid&&!a.tileset&&!a.sceneStage&&!l.vector&&!l.hasMask&&!l.attachment&&l.visible&&l.opacity===1&&l.blend==='normal'&&!l.x&&!l.y&&!Object.keys(a.frames[0].overrides?.[l.id]??{}).length)
 
-export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersion,sameTarget,style,t=translate}){
+export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersion,sameTarget,getAssets=()=>assets,restoreTarget=()=>{},style,t=translate}){
  if(!supportsMaterialBrushStudio(asset,layer))return
  const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=t(text);return n}
  const button=(label,fn)=>{const n=el('button',label);n.type='button';n.onclick=fn;return n}
@@ -20,7 +20,7 @@ export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersio
  dialog.className='modular-dialog material-brush-dialog';dialog.setAttribute('aria-label',t('Material brush studio'))
  work.className='modular-work';status.setAttribute('role','status');status.className='modular-status'
  maskStep.className=brushStep.className='modular-work'
- let version=getVersion(),busy=false,maskReview=null,brushReview=null,activeSelection=Boolean(asset.hasSelection),masks=[],seeds=[],points=[]
+ let version=getVersion(),busy=false,maskReview=null,brushReview=null,activeSelection=Boolean(asset.hasSelection),masks=[],seeds=[],points=[],presets=[],activePreset=null
  const verify=()=>{if(!sameTarget()||getVersion()!==version)throw Error(t('Project changed; reopen Material brush studio.'))}
  const safe=async fn=>{if(busy)return;busy=true;work.inert=true;try{await fn()}catch(e){status.textContent=t(e.message??String(e))}finally{busy=false;work.inert=false}}
  const dirtyBrush=()=>{brushReview=null;applyBrush.disabled=true;brushPictures.replaceChildren();status.textContent=''}
@@ -101,11 +101,11 @@ export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersio
  for(const node of [chooseMaskColors,seedToggle,combine,maskLayerList]){node.addEventListener('input',dirtyMask);node.addEventListener('change',dirtyMask)}
  chooseMaskColors.addEventListener('change',()=>{brushColors.value=chooseMaskColors.value;dirtyBrush()})
  seedToggle.addEventListener('change',()=>{maskView.mark(seedToggle.checked?seeds:[]);seedInfo.textContent=t('Seed pixels: {count}.',{count:seedToggle.checked?seeds.length:0})})
- const sourceOptions=assets.filter(a=>a.layers.some(l=>sourceLayer(a,l)))
+ let sourceOptions=assets.filter(a=>a.layers.some(l=>sourceLayer(a,l)))
  const stampAsset=select(sourceOptions.map(a=>[a.id,a.name]),sourceOptions.find(a=>a.id!==asset.id)?.id??asset.id),stampLayer=select([])
  const sx=num(0,0,255),sy=num(0,0,255),sw=num(8,1,32),sh=num(8,1,32)
  const spacing=num(6,1,64),rotation=select([['0','0°'],['90','90°'],['180','180°'],['270','270°']],'0'),variation=select([['fixed','Fixed orientation'],['mirror-x','Horizontal mirror variation'],['mirror-xy','Both-axis mirror variation']],'fixed'),seed=num(0,0,2147483647),margin=num(1,0,3),brushColors=txt('')
- const sourceStamp=nativeView((x,y)=>{sx.value=x;sy.value=y;syncRect();dirtyBrush()},'Native stamp source')
+ const sourceStamp=nativeView((x,y)=>{detachPreset();sx.value=x;sy.value=y;syncRect();dirtyBrush()},'Native stamp source')
  const stampZoom=chooseZoom('Stamp source zoom',sourceStamp,32,32)
  const targetView=nativeView((x,y)=>{if(points.length>=256){status.textContent=t('The stamp path has too many points.');return}const prev=points.at(-1);if(prev?.[0]===x&&prev?.[1]===y)return;points.push([x,y]);targetView.mark(points);pathInfo.textContent=t('Path points: {count}.',{count:points.length});dirtyBrush()},'Material brush target')
  const targetZoom=chooseZoom('Target preview zoom',targetView,asset.width,asset.height)
@@ -129,9 +129,88 @@ export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersio
    stampLayer.replaceChildren(...a.layers.filter(l=>sourceLayer(a,l)).map(l=>new Option(l.name,l.id)))
    sx.value=sy.value='0';sw.value=Math.min(8,a.width);sh.value=Math.min(8,a.height)
  }
- stampAsset.onchange=()=>safe(async()=>{dirtyBrush();chooseStampAsset();await loadStamp()});stampLayer.onchange=()=>safe(async()=>{dirtyBrush();await loadStamp()})
- for(const node of [sx,sy,sw,sh])node.addEventListener('input',()=>{syncRect();dirtyBrush()})
- for(const node of [spacing,rotation,variation,seed,margin,brushColors]){node.addEventListener('input',dirtyBrush);node.addEventListener('change',dirtyBrush)}
+ stampAsset.onchange=()=>safe(async()=>{detachPreset();dirtyBrush();chooseStampAsset();await loadStamp()});stampLayer.onchange=()=>safe(async()=>{detachPreset();dirtyBrush();await loadStamp()})
+ for(const node of [sx,sy,sw,sh])node.addEventListener('input',()=>{detachPreset();syncRect();dirtyBrush()})
+ for(const node of [spacing,rotation,variation,seed,margin]){node.addEventListener('input',()=>{detachPreset();dirtyBrush()});node.addEventListener('change',()=>{detachPreset();dirtyBrush()})}
+ for(const node of [brushColors]){node.addEventListener('input',dirtyBrush);node.addEventListener('change',dirtyBrush)}
+ const presetDetails=el('details'),presetSelect=select([['','Choose material brush preset']],''),
+    presetName=txt(''),importName=txt(''),presetStatus=el('p'),portableFile=Object.assign(el('input'),{type:'file',accept:'.json,application/json'})
+ presetName.maxLength=96;importName.maxLength=96;presetStatus.setAttribute('role','status');presetStatus.className='muted'
+ const presetActions=el('div');presetActions.className='modular-part-actions'
+ const presetWriteActions=el('div');presetWriteActions.className='modular-part-actions'
+ const selectedPreset=()=>presets.find(p=>p.id===presetSelect.value)
+ function presetMessage(p){
+   if(!p)return t('No saved brush loaded. The fields below define a custom brush.')
+   const state=t(p.status==='ready'?'Ready source crop':p.status==='missing'?'Missing source asset or layer':'Stale source crop')
+   return t('Brush preset: {name}. {state}.',{name:p.name,state})+(p.paletteCompatible===false?' '+t('The current locked palette is not compatible.'):'')+(p.issues?.length?' '+p.issues.map(x=>t(x)).join(' · '):'')
+ }
+ function refreshPresetControls(){
+   const p=selectedPreset();loadPreset.disabled=!p;updatePreset.disabled=!p;deletePreset.disabled=!p;exportPreset.disabled=!p||p.status!=='ready'
+   presetStatus.textContent=activePreset?presetMessage(activePreset):presetMessage(null)
+   if(p&&(!activePreset||p.id!==activePreset.id))presetStatus.textContent+=' '+presetMessage(p)
+ }
+ function detachPreset(){
+   if(!activePreset)return
+   activePreset=null;refreshPresetControls();presetStatus.textContent=t('Brush parameters changed. This is a custom brush now; save or explicitly update the preset to reuse it.')
+ }
+ async function refreshPresets(id){
+   const r=await api('material_brush_preset.list',{});verify();presets=r.result.presets??[]
+   presetSelect.replaceChildren(new Option(t('Choose material brush preset'),''),...presets.map(p=>new Option(p.name+' · '+t(p.status==='ready'?'Ready source crop':p.status==='missing'?'Missing source asset or layer':'Stale source crop'),p.id)))
+   if(id&&presets.some(p=>p.id===id))presetSelect.value=id
+   refreshPresetControls()
+ }
+ function refreshSourceAssets(){
+   const id=stampAsset.value;sourceOptions=getAssets().filter(a=>a.layers.some(l=>sourceLayer(a,l)))
+   stampAsset.replaceChildren(...sourceOptions.map(a=>new Option(a.name,a.id)));if(sourceOptions.some(a=>a.id===id))stampAsset.value=id
+ }
+ async function fillPreset(p){
+   activePreset=p;presetName.value=p.name
+   const a=sourceOptions.find(a=>a.id===p.sourceAssetId)
+   if(a&&a.layers.some(l=>l.id===p.sourceLayerId&&sourceLayer(a,l))){
+     stampAsset.value=p.sourceAssetId;chooseStampAsset();stampLayer.value=p.sourceLayerId
+     sx.value=p.sourceRect.x;sy.value=p.sourceRect.y;sw.value=p.sourceRect.width;sh.value=p.sourceRect.height;await loadStamp()
+   }
+   brushColors.value=p.settings.baseColors.join(', ');spacing.value=p.settings.spacing;rotation.value=String(p.settings.rotation);variation.value=p.settings.variation;seed.value=p.settings.seed;margin.value=p.settings.margin
+   dirtyBrush();refreshPresetControls()
+ }
+ presetSelect.onchange=()=>{refreshPresetControls()}
+ const loadPreset=button('Load brush preset',()=>safe(async()=>{
+   verify();if(!presetSelect.value)return
+   const r=await api('material_brush_preset.get',{presetId:presetSelect.value});verify();if(!dialog.open)return
+   await fillPreset(r.result.preset)
+ }))
+ function presetArgs(id){
+   if(!presetName.value.trim())throw Error(t('Enter a brush preset name.'))
+   if(![sx,sy,sw,sh,spacing,seed,margin].every(n=>n.reportValidity()))return null
+   const baseColors=parseColors(brushColors.value)
+   if(!baseColors.length||baseColors.length>16||baseColors.some(c=>!rgb(c)))throw Error(t('Choose up to 16 exact base colors.'))
+   return {name:presetName.value.trim(),...(id?{presetId:id}:{}),sourceAssetId:stampAsset.value,sourceLayerId:stampLayer.value,sourceRect:rect(),settings:{baseColors,spacing:spacing.valueAsNumber,rotation:Number(rotation.value),variation:variation.value,seed:seed.valueAsNumber,margin:margin.valueAsNumber}}
+ }
+ async function savePreset(id){
+   verify();const args=presetArgs(id);if(!args)return
+   const result=await change('material_brush_preset.save',args);version=getVersion();dirtyBrush();await refreshPresets(result.preset.id);activePreset=result.preset;refreshPresetControls();status.textContent=t('Brush preset saved and source crop pinned.')
+ }
+ const saveNewPreset=button('Save new brush preset',()=>safe(()=>savePreset()))
+ const updatePreset=button('Update selected brush preset',()=>safe(()=>selectedPreset()?savePreset(presetSelect.value):undefined))
+ const deletePreset=button('Remove brush preset',()=>safe(async()=>{
+   verify();if(!presetSelect.value)return
+   const id=presetSelect.value;await change('material_brush_preset.delete',{presetId:id});version=getVersion();if(activePreset?.id===id)activePreset=null;dirtyBrush();await refreshPresets();status.textContent=t('Brush preset removed; source artwork is unchanged.')
+ }))
+ const exportPreset=button('Export portable brush JSON',()=>safe(async()=>{
+   verify();if(!presetSelect.value)return
+   const {result}=await api('material_brush_preset.export',{presetId:presetSelect.value});verify();if(!dialog.open)return
+   const a=el('a'),bytes=Uint8Array.from(atob(result.data),c=>c.charCodeAt(0)),url=URL.createObjectURL(new Blob([bytes],{type:result.mimeType}));a.href=url;a.download=result.fileName;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)
+ }))
+ const importPreset=button('Import portable brush',()=>safe(async()=>{
+   verify();const file=portableFile.files?.[0];if(!file)throw Error(t('Choose a portable brush JSON file.'))
+   if(file.size>49000)throw Error(t('Invalid or oversized material brush file'))
+   const bytes=new Uint8Array(await file.arrayBuffer());verify();let raw='';for(const b of bytes)raw+=String.fromCharCode(b)
+   const result=await change('material_brush_preset.import',{data:btoa(raw),...(importName.value.trim()?{name:importName.value.trim()}:{})})
+   version=getVersion();restoreTarget();verify();refreshSourceAssets();await refreshPresets(result.preset.id);await fillPreset(result.preset);portableFile.value='';status.textContent=t('Portable brush imported as a separate editable source.')
+ }))
+ presetActions.append(loadPreset,saveNewPreset,updatePreset,deletePreset,exportPreset);presetWriteActions.append(importPreset)
+ presetDetails.append(el('summary','Reusable material brush presets'),el('p','A preset pins the exact source crop and brush settings. Editing the crop requires explicit re-save. Only base colors may be overridden when replaying a loaded preset.'),field('Saved material brush preset',presetSelect),field('Brush preset name',presetName),presetActions,presetStatus,field('Portable brush file',portableFile),field('Portable import name (optional)',importName),presetWriteActions)
+
  const undoPoint=button('Remove last path point',()=>{points.pop();targetView.mark(points);pathInfo.textContent=t('Path points: {count}.',{count:points.length});dirtyBrush()})
  const clearPath=button('Clear stamp path',()=>{points=[];targetView.mark(points);pathInfo.textContent=t('Path points: {count}.',{count:0});dirtyBrush()})
  const previewBrush=button('Preview material stamp',()=>safe(async()=>{
@@ -140,15 +219,17 @@ export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersio
    if(![sx,sy,sw,sh,spacing,seed,margin].every(n=>n.reportValidity()))return
    const baseColors=parseColors(brushColors.value);if(!baseColors.length||baseColors.length>16||baseColors.some(c=>!rgb(c)))throw Error(t('Choose up to 16 exact base colors.'))
    const args={assetId:asset.id,layerId:layer.id,baseColors,sourceAssetId:stampAsset.value,sourceLayerId:stampLayer.value,sourceRect:rect(),points:structuredClone(points),spacing:spacing.valueAsNumber,rotation:Number(rotation.value),variation:variation.value,seed:seed.valueAsNumber,margin:margin.valueAsNumber}
-   const r=await api('material_brush.preview',{...args,expectedVersion:version});verify();if(!dialog.open)return
+   const tool=activePreset?'material_brush_preset.preview':'material_brush.preview'
+   const request=activePreset?{presetId:activePreset.id,assetId:asset.id,layerId:layer.id,points:structuredClone(points),baseColors}:{...args}
+   const r=await api(tool,{...request,expectedVersion:version});verify();if(!dialog.open)return
    const before=showPicture(brushPictures,r.result.before,'Original appearance',asset.width,asset.height),after=showPicture(brushPictures,r.result.after,'Effect preview',asset.width,asset.height)
    const zoom=select([['1','1×'],['2','2×'],['4','4×']],'1');zoom.onchange=()=>{for(const img of [before,after]){img.style.width=asset.width*Number(zoom.value)+'px';img.style.height=asset.height*Number(zoom.value)+'px'}};brushPictures.append(field('Material stamp preview zoom',zoom))
-   brushReview=r.result.changed?{...args,fingerprint:r.result.fingerprint,expectedVersion:r.version}:null;applyBrush.disabled=!brushReview
+   brushReview=r.result.changed?{args:{...request,fingerprint:r.result.fingerprint,expectedVersion:r.version},tool:activePreset?'material_brush_preset.apply':'material_brush.apply'}:null;applyBrush.disabled=!brushReview
    status.textContent=t(r.result.changed?'Material stamp preview ready. Review before applying one Undo.':'No selected interior material pixels would change')+' '+t('Pixels changed: {count}',{count:r.result.metrics?.changedPixels??'—'})
  }))
  const applyBrush=button('Apply material stamp',()=>safe(async()=>{
-   if(!brushReview)return;verify();const args=brushReview;brushReview=null;applyBrush.disabled=true
-   await change('material_brush.apply',args);version=getVersion();dialog.close()
+   if(!brushReview)return;verify();const reviewed=brushReview;brushReview=null;applyBrush.disabled=true
+   await change(reviewed.tool,reviewed.args);version=getVersion();dialog.close()
  }));applyBrush.className='primary';applyBrush.disabled=true
  const tabMask=button('1. Material mask',()=>showStep('mask')),tabBrush=button('2. Material stamp',()=>showStep('brush'))
  function showStep(step){maskStep.hidden=step!=='mask';brushStep.hidden=step!=='brush';tabMask.classList.toggle('primary',step==='mask');tabBrush.classList.toggle('primary',step==='brush');status.textContent='';if(step==='brush')updateSelectionInfo()}
@@ -156,13 +237,13 @@ export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersio
  const maskActions=el('div');maskActions.className='modular-part-actions';maskActions.append(previewMask,saveMask)
  const useActions=el('div');useActions.className='modular-part-actions';useActions.append(activateMask,removeMask)
  maskStep.append(el('h3','Define a material area'),el('p','Click exact opaque source pixels to collect RGB colors and optional connected seeds. This is a deterministic mask, not object recognition.'),maskZoom.field,maskView.outer,el('strong','Material layers'),maskLayerList,field('Exact material colors',chooseMaskColors),toggle('Use connected seed pixels',seedToggle),seedInfo,clearSeeds,field('Selection update',combine),field('Material mask name',maskName),maskActions,maskPictures,field('Saved material masks',savedSelect),useActions)
- brushStep.append(el('h3','Stamp native material details'),selectionInfo,el('p','Choose an editable raster stamp from your asset library. Transparent pixels in the native crop leave the target untouched. Create stamps using the normal canvas tools.'),field('Stamp source asset',stampAsset),field('Stamp source layer',stampLayer),stampZoom.field,sourceStamp.outer,group(field('Crop X (px)',sx),field('Crop Y (px)',sy),field('Crop width (px)',sw),field('Crop height (px)',sh)),field('Exact material colors',brushColors),targetZoom.field,targetView.outer,el('p','Click target pixels to define a path. Native dabs repeat at the chosen spacing; the preview shows actual output.'),pathInfo,undoPoint,clearPath,group(field('Stamp spacing (px)',spacing),field('Stamp rotation',rotation),field('Stamp variation',variation),field('Seed',seed),field('Contour margin (px)',margin)),previewBrush,applyBrush,brushPictures)
+ brushStep.append(el('h3','Stamp native material details'),selectionInfo,presetDetails,el('p','Choose an editable raster stamp from your asset library. Transparent pixels in the native crop leave the target untouched. Create stamps using the normal canvas tools.'),field('Stamp source asset',stampAsset),field('Stamp source layer',stampLayer),stampZoom.field,sourceStamp.outer,group(field('Crop X (px)',sx),field('Crop Y (px)',sy),field('Crop width (px)',sw),field('Crop height (px)',sh)),field('Exact material colors',brushColors),targetZoom.field,targetView.outer,el('p','Click target pixels to define a path. Native dabs repeat at the chosen spacing; the preview shows actual output.'),pathInfo,undoPoint,clearPath,group(field('Stamp spacing (px)',spacing),field('Stamp rotation',rotation),field('Stamp variation',variation),field('Seed',seed),field('Contour margin (px)',margin)),previewBrush,applyBrush,brushPictures)
  const header=el('header');header.className='modular-header';header.append(el('h2','Material brush studio'),button('Close',()=>dialog.close()))
  work.append(tabBar,maskStep,brushStep,status);dialog.append(header,el('p',layer.name),work)
  dialog.addEventListener('close',()=>dialog.remove(),{once:true});document.body.append(dialog);dialog.showModal()
  seedInfo.textContent=t('Seed pixels: {count}.',{count:0});pathInfo.textContent=t('Path points: {count}.',{count:0});showStep(activeSelection?'brush':'mask');chooseStampAsset()
  safe(async()=>{verify();const {result}=await api('render.preview',{assetId:asset.id});verify();if(!dialog.open)return
    maskView.set(result.data,asset.width,asset.height,Number(maskZoom.z.value));targetView.set(result.data,asset.width,asset.height,Number(targetZoom.z.value))
-   await maskView.img.decode();if(!dialog.open)return;sampleCanvas.getContext('2d').drawImage(maskView.img,0,0);await loadStamp();await refreshMasks();updateSelectionInfo()
+   await maskView.img.decode();if(!dialog.open)return;sampleCanvas.getContext('2d').drawImage(maskView.img,0,0);await loadStamp();await refreshMasks();await refreshPresets();updateSelectionInfo()
  })
 }
