@@ -5,11 +5,14 @@ import { editable, findAsset, findLayer, uid } from './store.js'
 import { materialNames } from './material-finish.js'
 import { materials } from './content.js'
 import { protectedRasterMask } from './protected-regions.js'
+import { family,growRegion } from './material-color-family.js'
+import { groupMaterialPixels } from './material-local-groups.js'
 
 const exampleMaterials=[...materialNames,'other']
 export const materialAppearanceNames=Object.keys(materials)
 const reviewedMaterials=[...new Set([...materialAppearanceNames,...exampleMaterials])]
 const descriptorMode=z.enum(['legacy','appearance-v2']).default('legacy')
+const classifyMode=z.enum(['legacy','appearance-v2','appearance-v2-local','appearance-v2-adjacency']).default('legacy')
 const digest=z.string().regex(/^[a-f0-9]{64}$/)
 const appearanceShape=z.strictObject({version:z.literal(2),vector:z.array(z.number().min(0).max(1)).length(39),contentHash:digest,context:z.array(z.number().min(0).max(1)).length(4).optional()})
 const exampleSchema=z.object({
@@ -19,11 +22,11 @@ const exampleSchema=z.object({
   bounds:z.object({x:z.int().min(0),y:z.int().min(0),w:z.int().min(1),h:z.int().min(1)}),
   feature:z.array(z.number().min(0).max(1)).length(9),
   context:z.array(z.number().min(0).max(1)).length(4).optional(),
-  appearance:appearanceShape.optional(),reviewedSource:z.literal('user-confirmed').optional(),
+  appearance:appearanceShape.optional(),appearancePrototypes:z.array(appearanceShape).max(8).optional(),appearanceAdjacencyPrototypes:z.array(appearanceShape).max(8).optional(),reviewedSource:z.literal('user-confirmed').optional(),
 })
 const exampleData=z.array(exampleSchema).max(8)
 const safeSamples=a=>exampleData.safeParse(a.materialExamples??[]).data??[]
-const redact=({feature,context,signature,sourcePixels,appearance,...visible})=>({...visible,...(appearance?{appearanceVersion:appearance.version}:{})})
+const redact=({feature,context,signature,sourcePixels,appearance,appearancePrototypes,appearanceAdjacencyPrototypes,...visible})=>({...visible,...(appearance?{appearanceVersion:appearance.version,localPrototypeCount:appearancePrototypes?.length??0,adjacencyPrototypeCount:appearanceAdjacencyPrototypes?.length??0}:{})})
 const total = p => Object.values(p.assets).reduce((n,a)=>n+safeSamples(a).length,0)
 
 export function materialRasterTarget(p,{assetId,layerId}) {
@@ -143,7 +146,7 @@ const example={assetId:'drawing',layerId:'ink',material:'wood',confirmed:true}
 register('material_samples.list',
   'List confirmed material examples on this asset and count all examples in this project. Read-only.',
   asset,{assetId:'drawing'},({p},o)=>{const all=Object.values(p.assets).flatMap(safeSamples);return {examples:safeSamples(findAsset(p,o.assetId)).map(redact),total:total(p),
-    appearanceExamples:appearanceRows(all).length,legacyOnlyExamples:all.length-appearanceRows(all).length}},'read')
+    appearanceExamples:appearanceRows(all).length,legacyOnlyExamples:all.length-appearanceRows(all).length,localAppearanceExamples:appearanceRows(all).filter(r=>r.appearancePrototypes?.length).length,adjacencyAppearanceExamples:appearanceRows(all).filter(r=>r.appearanceAdjacencyPrototypes?.length).length}},'read')
 register('material_samples.add',
   'Record a user-reviewed selection as a local appearance example. Set confirmed only for material labels a user actually reviewed. Opt into appearance-v2 for richer descriptors and strict isolated opaque pixels; legacy remains compatible. Does not edit pixels.',
   {...refs,material:z.enum(reviewedMaterials),confirmed:z.literal(true),descriptor:descriptorMode},example,({p,store},o)=>{
@@ -168,7 +171,7 @@ register('material_samples.add',
     check(existing||total(p)<128,'This project already has 128 material examples')
     const record={id:existing?.id??uid(),layerId:layer.id,material:o.material,sourcePixels:layer.pixels,
       signature, pixels:indices.length,bounds:box,feature:materialFeatures(raster,indices,box),context:surroundingColors(raster,indices),
-      ...(strict?{appearance:materialAppearanceFeatures(strict.raster,strict.indices,strict.box,strict.composite),reviewedSource:'user-confirmed'}:{})}
+      ...(strict?{appearance:materialAppearanceFeatures(strict.raster,strict.indices,strict.box,strict.composite),appearancePrototypes:materialAppearancePrototypes(strict.raster,strict.indices,strict.composite),appearanceAdjacencyPrototypes:materialAppearancePrototypes(strict.raster,strict.indices,strict.composite,'adjacency'),reviewedSource:'user-confirmed'}:{})}
     a.materialExamples=[...samples.filter(e=>e.id!==record.id),record]
     return {...update(a,[]),example:redact(record)}
   })
@@ -235,6 +238,25 @@ export function materialAppearanceFeatures(raster,indices,box,contextRaster=rast
  return {version:2,vector,contentHash:createHash('sha256').update(JSON.stringify([box.w,box.h])).update(normalized).digest('hex'),
   ...(context?{context}:{})}
 }
+// Match inference granularity without pseudo-labeling: every prototype is a
+// subregion of the explicitly reviewed source mask. The exact existing family
+// bins and orthogonal connectivity are reused. No prototypes cross mask edges.
+export function materialAppearancePrototypes(raster,indices,contextRaster=raster,grouping='family'){
+ const {w,h,data}=raster,keys=new Int8Array(w*h).fill(-1),seen=new Uint8Array(w*h),regions=[]
+ if(grouping==='adjacency'){
+  const safe=new Uint8Array(w*h);for(const i of indices)safe[i]=1
+  regions.push(...groupMaterialPixels(raster,safe).groups.filter(g=>g.queue.length>=8))
+ }else{
+ for(const i of indices)keys[i]=family(data.subarray(i*4,i*4+3))
+ for(const i of indices){
+  if(seen[i])continue
+  const r=growRegion(keys,seen,w,h,i)
+  if(r.queue.length>=8)regions.push(r)
+ }
+ }
+ regions.sort((a,b)=>b.queue.length-a.queue.length||a.queue[0]-b.queue[0])
+ return regions.slice(0,8).map(r=>materialAppearanceFeatures(raster,r.queue,r.bounds,contextRaster))
+}
 function appearanceDistance(a,b){
  const l1=(start,end)=>a.vector.slice(start,end).reduce((sum,v,i)=>sum+Math.abs(v-b.vector[start+i]),0)
  // Fixed descriptor weights; separate distribution groups from the scalar
@@ -251,12 +273,13 @@ function appearanceRows(rows){
 export function materialAppearanceEvidence(rows){
  const v2=appearanceRows(rows)
  return {eligibleAppearanceExamples:v2.length,legacyOnlyExamples:rows.length-v2.length,
-   appearanceOrigins:new Set(v2.map(r=>r.origin)).size}
+   appearanceOrigins:new Set(v2.map(r=>r.origin)).size,eligibleLocalExamples:v2.filter(r=>r.appearancePrototypes?.length).length,eligibleAdjacencyExamples:v2.filter(r=>r.appearanceAdjacencyPrototypes?.length).length,
+   v2WithoutLocalExamples:v2.filter(r=>!r.appearancePrototypes?.length).length}
 }
-export function matchMaterialAppearance(descriptor,rows){
+export function matchMaterialAppearance(descriptor,rows,{local=false,grouping='family'}={}){
  const parsed=appearanceShape.safeParse(descriptor)
  if(!parsed.success)return null
- const reviewed=appearanceRows(rows),ranked=[]
+ const reviewed=appearanceRows(rows).flatMap(row=>local?((grouping==='adjacency'?row.appearanceAdjacencyPrototypes:row.appearancePrototypes)??[]).map(appearance=>({...row,appearance})):row),ranked=[]
  const d=e=>appearanceDistance(descriptor,e.appearance)
  for(const material of materialAppearanceNames){
   const chosen=[],origins=new Set(),pixels=new Set(),contents=new Set()
@@ -306,11 +329,11 @@ function strictSelection({p,store},o){
 }
 register('material_samples.classify',
  'Read-only comparison of an explicitly selected visible isolated material area against independent user-reviewed local examples. Opt into appearance-v2 for richer descriptors; legacy records do not provide v2 evidence. Unknown is returned when insufficient, ambiguous, outside known appearance, or counterexamples disagree. No semantic inference or artwork changes.',
- {...refs,descriptor:descriptorMode},{...example,descriptor:'appearance-v2'},(c,o)=>{
+ {...refs,descriptor:classifyMode},{...example,descriptor:'appearance-v2'},(c,o)=>{
   const {a,layer,raster,composite,indices,box}=strictSelection(c,o)
   const rows=sampleCandidates(c.p,a,layer)
-  const appearance=o.descriptor==='appearance-v2'
-  const found=appearance?matchMaterialAppearance(materialAppearanceFeatures(raster,indices,box,composite),rows):
+  const appearance=o.descriptor!=='legacy'
+  const found=appearance?matchMaterialAppearance(materialAppearanceFeatures(raster,indices,box,composite),rows,{local:o.descriptor==='appearance-v2-local'||o.descriptor==='appearance-v2-adjacency',grouping:o.descriptor==='appearance-v2-adjacency'?'adjacency':'family'}):
     matchMaterial(materialFeatures(raster,indices,box),rows,surroundingColors(raster,indices))
   return {descriptor:o.descriptor,material:found?.material??'unknown',evidence:found?.evidence??'none',samples:found?.samples??[],
     pixels:indices.length,bounds:box,eligibleExamples:rows.length,...materialAppearanceEvidence(rows)}

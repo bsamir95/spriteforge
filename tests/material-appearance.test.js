@@ -7,8 +7,9 @@ import {join} from 'node:path'
 import {Client} from '@modelcontextprotocol/sdk/client/index.js'
 import {StdioClientTransport} from '@modelcontextprotocol/sdk/client/stdio.js'
 import {studio} from '../sdk.js'
+import {groupMaterialPixels} from '../core/material-local-groups.js'
 import {bitmap,color,png,set} from '../core/raster.js'
-import {materialAppearanceFeatures,matchMaterialAppearance,sampleCandidates,materialAppearanceEvidence} from '../core/material-samples.js'
+import {materialAppearanceFeatures,matchMaterialAppearance,sampleCandidates,materialAppearanceEvidence,materialAppearancePrototypes} from '../core/material-samples.js'
 
 const colors={
  wood:['#68442e','#795134','#975f3b','#b48552'],
@@ -136,4 +137,22 @@ test('SDK and compact lean MCP classification/list match local review with no fe
   assert.equal(list.structuredContent.result.appearanceExamples,4)
   assert.ok(!JSON.stringify(list.structuredContent).includes('contentHash'))
  }finally{await client.close();sdk.close()}
+})
+test('local prototypes reuse real inference groups, never leave reviewed selection, and old v2 recordings explicitly lack them',t=>{
+ const {e,call,imp,teach,select,classify}=setup(t)
+ const art=painted('wood',1,12,12),idx=Array.from({length:24*24},(_,i)=>i).filter(i=>art.data[i*4+3]===255&&i%24<9)
+ const safe=new Uint8Array(24*24);for(const i of idx)safe[i]=1
+ const groups=groupMaterialPixels(art,safe).groups.filter(g=>g.queue.length>=8).sort((a,b)=>b.queue.length-a.queue.length||a.start-b.start).slice(0,8)
+ const actual=materialAppearancePrototypes(art,idx,art,'adjacency')
+ assert.deepEqual(actual,groups.map(g=>materialAppearanceFeatures(art,g.queue,g.bounds,art)))
+ assert.ok(groups.every(g=>g.queue.every(i=>safe[i])))
+ const a=imp('reviewed source',art),record=teach(a,'wood').result.example
+ assert.ok(record.adjacencyPrototypeCount>=1);assert.ok(record.localPrototypeCount>=1)
+ const q=imp('query',painted('wood',3,13,12));select(q)
+ const rows=sampleCandidates(e.store.load('woodland').p,q,q.layers[0])
+ const old=rows.map(({appearancePrototypes,appearanceAdjacencyPrototypes,...r})=>r)
+ assert.equal(materialAppearanceEvidence(old).eligibleLocalExamples,0);assert.equal(materialAppearanceEvidence(old).v2WithoutLocalExamples,1)
+ assert.equal(matchMaterialAppearance(materialAppearanceFeatures(art,idx,{x:3,y:3,w:6,h:12}),old,{local:true,grouping:'adjacency'}),null)
+ assert.equal(classify(q,'appearance-v2-local').result.eligibleLocalExamples,1)
+ assert.equal(classify(q,'appearance-v2-adjacency').result.eligibleAdjacencyExamples,1)
 })
