@@ -31,6 +31,17 @@ export function parseVisionProposal(text,packetFingerprint){
   if(value.parts.length<2||value.parts.length>6)throw Error('Propose between two and six parts.')
   return value.parts
 }
+// A second-pass proposal is bound to the exact reviewed mask, not just
+// the original source packet. It is still only a local draft.
+export function parseVisionCorrection(text,packetFingerprint,reviewFingerprint){
+  if(typeof text!=='string'||text.length>100_000)throw Error('The proposal is too large. Use at most 100,000 characters of JSON.')
+  let value
+  try{value=JSON.parse(text)}catch{throw Error('Paste a valid JSON object, without Markdown or extra text.')}
+  if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).sort().join(',')!=='packetFingerprint,parts,reviewFingerprint')
+    throw Error('The correction must contain packetFingerprint, reviewFingerprint and parts.')
+  if(value.reviewFingerprint!==reviewFingerprint)throw Error('This correction belongs to a different reviewed separation.')
+  return parseVisionProposal(JSON.stringify({packetFingerprint:value.packetFingerprint,parts:value.parts}),packetFingerprint)
+}
 export function overlapDiagnostic(message){
   const prefix='Selected part regions overlap: '
   if(typeof message!=='string'||!message.startsWith(prefix))return null
@@ -79,7 +90,7 @@ export function openReferenceVision({asset,layer,api,change,sameTarget,manual,t=
     img.alt=t(alt);img.style.cssText='display:block;max-width:none;height:auto;image-rendering:pixelated'
     scroller.append(img);return {scroller,img}
   }
-  const packetImage=image('Vision packet source and regions'),reviewImage=image('Validated layer separation')
+  const packetImage=image('Vision packet source and regions'),reviewImage=image('Validated layer separation'),correctionImage=image('Second-pass review evidence')
   const packetZoom=el('select'),reviewZoom=el('select')
   for(const zoom of [packetZoom,reviewZoom]){
     for(const factor of [1,2])zoom.append(new Option(factor+'×',factor))
@@ -102,14 +113,15 @@ export function openReferenceVision({asset,layer,api,change,sameTarget,manual,t=
   const approval=el('input'),approvalLabel=el('label','I reviewed the actual layer preview and want to save one editable copy.')
   approval.type='checkbox';approvalLabel.className='toggle';approvalLabel.prepend(approval)
   const details=el('ul'),partWarnings=el('p')
-  let packet=null,review=null,busy=false,sequence=0,editor
+  let packet=null,review=null,correction=null,busy=false,sequence=0,editor
   const current=()=>modal.open&&sameTarget()
   const download=(name,data,mime)=>{
     const blob=new Blob([data],{type:mime}),url=URL.createObjectURL(blob),a=el('a')
     a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
   }
   function invalidateReview(){
-    sequence++;review=null;reviewBox.hidden=true;approval.checked=false;apply.disabled=true
+    sequence++;review=null;correction=null;reviewBox.hidden=true;approval.checked=false;apply.disabled=true
+    correctionDetails.hidden=true;correctionDetails.open=false;correctionImage.img.removeAttribute('src');correctionInput.value='';correctionNotes.value=''
     editor?.invalidateHighlight();reviewImage.img.removeAttribute('src');details.replaceChildren();partWarnings.textContent='';notice('')
   }
   function invalidatePacket(){
@@ -187,6 +199,49 @@ export function openReferenceVision({asset,layer,api,change,sameTarget,manual,t=
     reviewBox.hidden=false;approval.checked=false;apply.disabled=true
     notice(t('Validated geometry, not semantic recognition. Compare the original, residual and proposed parts before approving.'))
   }))
+  const correctionDetails=el('details'),correctionInput=el('textarea'),correctionNotes=el('textarea')
+  correctionDetails.hidden=true
+  correctionDetails.style.cssText='margin:8px 0;min-width:0'
+  for(const area of [correctionInput,correctionNotes]){area.rows=5;area.style.cssText='display:block;width:100%;box-sizing:border-box;resize:vertical;white-space:pre-wrap'}
+  correctionInput.maxLength=100000;correctionInput.spellcheck=false;correctionNotes.readOnly=true
+  const correctionInputLabel=el('label','Paste revised proposal JSON'),correctionNotesLabel=el('label','Second-pass instructions and metadata')
+  correctionInputLabel.className=correctionNotesLabel.className='control'
+  correctionInputLabel.append(correctionInput);correctionNotesLabel.append(correctionNotes)
+  const createCorrection=button('Prepare second-pass evidence',()=>run(async()=>{
+    if(!review||editor.started)return
+    const token=sequence,{approved:_,...request}=review
+    const {result}=await api('reference_vision.correction_packet',request)
+    if(!current()||token!==sequence)return
+    if(result.fingerprint!==review.fingerprint||result.packetFingerprint!==packet.packetFingerprint)throw Error('This correction belongs to a different reviewed separation.')
+    const {data,mimeType,...metadata}=result
+    correction={...metadata,data,mimeType}
+    correctionImage.img.src='data:image/png;base64,'+data
+    await correctionImage.img.decode()
+    if(!current()||token!==sequence)return
+    correctionNotes.value=JSON.stringify(metadata,null,2)
+    correctionDetails.hidden=false;correctionDetails.open=true;correctionInput.value=''
+    notice(t('Second-pass evidence prepared locally. Nothing has been sent.'))
+  }))
+  const downloadCorrectionPng=button('Download second-pass PNG',()=>{
+    if(correction&&!busy&&current()){
+      download(correction.fileName??'reference-correction-packet.png',Uint8Array.from(atob(correction.data),c=>c.charCodeAt(0)),'image/png')
+    }
+  })
+  const downloadCorrectionJson=button('Download second-pass JSON',()=>{
+    if(correction&&!busy&&current())download('reference-correction-packet.json',correctionNotes.value,'application/json')
+  })
+  const loadCorrection=button('Load revised visual draft',()=>{
+    if(!review||!correction||busy||!current()||editor.started)return
+    try{
+      const parts=parseVisionCorrection(correctionInput.value,packet.packetFingerprint,review.fingerprint)
+      // Keep the replacement proposal available in the original JSON field.
+      // It does not change the project; fresh validation and approval required.
+      input.value=JSON.stringify({packetFingerprint:packet.packetFingerprint,parts},null,2)
+      invalidateReview();editor.clear();editor.load(parts,packet,packetImage.img)
+      preview.disabled=false
+      notice(t('Revised draft loaded. Validate and preview again before saving.'),true)
+    }catch(e){reportError(e?.message??String(e))}
+  })
   const apply=button('Save reviewed editable copy',()=>run(async()=>{
     if(!review||!approval.checked)return
     if(editor.started){notice(t('Finish or clear the current correction before saving.'),true);return}
@@ -199,7 +254,8 @@ export function openReferenceVision({asset,layer,api,change,sameTarget,manual,t=
     el('p','If you choose to use a vision model, share only the downloaded PNG and JSON with that model yourself. Paste its JSON here. No provider is connected by this panel.'))
   proposalDetails.append(el('p','Editing the original JSON resets visual corrections.'),inputLabel)
   packetBox.append(el('h3','1. Review or download the packet'),packetDetails,proposalDetails,omitLabel,autoLabel,preview,editor.controls)
-  reviewBox.append(el('h3','2. Inspect and approve the separation'),row(reviewZoom),reviewImage.scroller,details,partWarnings,approvalLabel,apply)
+  correctionDetails.append(el('summary','Optional second-pass correction'),el('p','Share these files with a vision model only if you choose. A revised proposal is a draft, not an automatic edit.'),row(downloadCorrectionPng,downloadCorrectionJson),correctionImage.scroller,correctionNotesLabel,correctionInputLabel,loadCorrection)
+  reviewBox.append(el('h3','2. Inspect and approve the separation'),row(reviewZoom),reviewImage.scroller,details,partWarnings,createCorrection,correctionDetails,approvalLabel,apply)
   packetBox.hidden=reviewBox.hidden=true
   const fallback=button('Use manual captured selections instead',()=>{if(!busy&&current()){modal.close();manual()}})
   work.append(modeLabel,create,packetBox,reviewBox)
