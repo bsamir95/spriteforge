@@ -96,11 +96,15 @@ export function renderWorld(input){
   if((wet||deck)&&affected(x,y))check(false,'Water or bridge is too close to elevated or projected terrain')
   set(routing,x,y,(blocked||reserved)?[255,255,255,255]:[0,0,0,255])
   if(water&&!altered[n]&&!reserved&&!fallProjected)water.image.data.copy(output.data,visual,b,b+4)
-  if(r.materials)drawWorldMaterial(output,x,y,pad,matRows,elevation.seed,r.materialArt)
+  const paintedMaterial=r.materials&&drawWorldMaterial(output,x,y,pad,matRows,elevation.seed,r.materialArt)
   if(trail?.trail.data[b+3]){
    check(!altered[n]||dryApron[n],`Trail overlaps elevated or projected terrain at world pixel (${x}, ${y})`)
    check(!blocked,'Trail intersects blocked water or a bridge railing')
-   if(!deck)trail.trail.data.copy(output.data,visual,b,b+4)
+   // Natural routes join the actual painted surface instead of drawing a rounded
+   // dirt cap over authored paving or cultivated furrows. Keep the geometry and
+   // validation intact; legacy recipes retain their original painter order.
+   const joinsSurface=r.pathArt==='natural'&&paintedMaterial&&['f','t'].includes(matRows[y>>5][x>>5])
+   if(!deck&&!joinsSurface)trail.trail.data.copy(output.data,visual,b,b+4)
   }
  }
  const upperGrade=organicGrade(elevation,{width:w,height:h,levels})

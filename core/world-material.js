@@ -76,15 +76,16 @@ function texture(m,x,y,seed){
 export function drawWorldMaterial(output,x,y,pad,rows,seed,art){
  const cx=x>>5,cy=y>>5,m=rows[cy]?.[cx]
  if(!m||m==='g')return
- if(m==='t'){const ink=tilledMaterial(rows,cx,cy,x,y,seed);if(ink)set(output,x,y+pad,ink);return}
+ if(m==='t'){const ink=tilledMaterial(rows,cx,cy,x,y,seed);if(ink)set(output,x,y+pad,ink);return !!ink}
  if(art==='landscape'){
   const ink=landscapeMaterial(rows,cx,cy,x,y,m,seed)
   if(ink)set(output,x,y+pad,ink)
-  return
+  return !!ink
  }
  if(art==='organic'&&m!=='f'){
-  if(organicBoundary(rows,cx,cy,x,y,m,seed))set(output,x,y+pad,organicMaterial(m,x,y,seed))
-  return
+  const painted=organicBoundary(rows,cx,cy,x,y,m,seed)
+  if(painted)set(output,x,y+pad,organicMaterial(m,x,y,seed))
+  return painted
  }
  const ix=x&31,iy=y&31
  const edge=(u,v,d)=>rows[v]?.[u]!==m?d:32
@@ -98,6 +99,7 @@ export function drawWorldMaterial(output,x,y,pad,rows,seed,art){
   if(u<6&&v<6&&Math.hypot(6-u,6-v)>5+hash(x,y,seed))return
  }
  set(output,x,y+pad,d===fringe?palettes[m][0]:texture(m,x,y,seed))
+ return true
 }
 
 // Coherent lattice value noise, not a repeated tile pattern.
