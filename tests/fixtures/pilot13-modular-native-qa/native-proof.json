@@ -1,0 +1,174 @@
+{
+  "builders": [
+    {
+      "name": "Hawthorn cottage",
+      "dimensions": [
+        128,
+        112
+      ],
+      "pivot": [
+        64,
+        100
+      ],
+      "collision": {
+        "x": 20,
+        "y": 66,
+        "width": 92,
+        "height": 28
+      },
+      "layerCount": 6,
+      "rgbaSha256": "c46aafca199f6cbbe8a276e1d0c7ec7221b85178f07203b1e13286145b86b7db"
+    },
+    {
+      "name": "Hawthorn barn",
+      "dimensions": [
+        128,
+        112
+      ],
+      "pivot": [
+        64,
+        100
+      ],
+      "collision": {
+        "x": 20,
+        "y": 66,
+        "width": 92,
+        "height": 28
+      },
+      "layerCount": 4,
+      "rgbaSha256": "0a9ff160ea12caf1f7172e6efa7b4c98ddf6cd1b65c4f47220b51b7a1a77e5e5"
+    },
+    {
+      "name": "Hawthorn shop",
+      "dimensions": [
+        128,
+        112
+      ],
+      "pivot": [
+        64,
+        100
+      ],
+      "collision": {
+        "x": 20,
+        "y": 66,
+        "width": 92,
+        "height": 28
+      },
+      "layerCount": 6,
+      "rgbaSha256": "2d0409d4a9845ea5ce5a91180395cd09ef05e50d890fdcb68a06046c0b58e020"
+    }
+  ],
+  "sources": 13,
+  "sourcePreserved": true,
+  "renderOracle": true,
+  "transportParity": true,
+  "portableReplay": true,
+  "scenePixels": 286720,
+  "sceneHash": "a608b2f7a32ef2aa91ba7a02e7e1b8aae73aed53b8277ed0f5227631a37a5769",
+  "sceneProps": [
+    {
+      "anchor": [
+        64,
+        100
+      ],
+      "collisionFootprints": [
+        {
+          "dx": -12,
+          "dy": -20,
+          "width": 64,
+          "height": 28
+        },
+        {
+          "dx": 34,
+          "dy": -20,
+          "width": 28,
+          "height": 28
+        }
+      ],
+      "x": 150,
+      "y": 184
+    },
+    {
+      "anchor": [
+        64,
+        100
+      ],
+      "collisionFootprints": [
+        {
+          "dx": -12,
+          "dy": -20,
+          "width": 64,
+          "height": 28
+        },
+        {
+          "dx": 34,
+          "dy": -20,
+          "width": 28,
+          "height": 28
+        }
+      ],
+      "x": 330,
+      "y": 224
+    },
+    {
+      "anchor": [
+        64,
+        100
+      ],
+      "collisionFootprints": [
+        {
+          "dx": -12,
+          "dy": -20,
+          "width": 64,
+          "height": 28
+        },
+        {
+          "dx": 34,
+          "dy": -20,
+          "width": 28,
+          "height": 28
+        }
+      ],
+      "x": 512,
+      "y": 248
+    }
+  ],
+  "runtime": {
+    "godot": {
+      "log": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nPASS: scene uses native editable Terrain TileMapLayer (280 cells), with no flattened backdrop.\nPASS: active CharacterBody2D walks from spawn and stops against 6 prop anchors, 2 blocked terrain tiles, 4 world edges (12 total).\nPASS: 3 props plus player share Godot Y-sort and bottom/foot anchors.\nNOTE: no traversable opaque canopy probe found in this scene.",
+      "headless": true,
+      "geometryYSort": true,
+      "visualSortNotTested": true
+    },
+    "phaser": {
+      "freeWalk": true,
+      "blockedCell": true,
+      "propFootCollision": true,
+      "nativeRectanglesTested": [
+        "prop-0:0",
+        "prop-0:1"
+      ],
+      "nativeRectanglesDeclared": 2,
+      "behindCanopyTraversal": true,
+      "frontTraversal": true,
+      "nativePropSamples": 12,
+      "worldBounds": true,
+      "framebufferYSort": true,
+      "phaser": "4.0.0",
+      "renderer": "Canvas",
+      "physicsFps": 60,
+      "nativePixels": 286720,
+      "grid": [
+        20,
+        14
+      ],
+      "spawn": [
+        48,
+        400
+      ],
+      "blockedCells": 2,
+      "props": 3,
+      "allRequestsLocal": true
+    }
+  }
+}
