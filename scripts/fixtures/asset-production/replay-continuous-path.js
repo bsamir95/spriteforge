@@ -78,7 +78,26 @@ try{
  await writeFile(join(out,'quiet-woodland-path.zip'),zip)
  await writeFile(join(out,'quiet-woodland.spriteforge'),bytes(portable.data))
  await writeFile(join(out,'changed-route.png'),bytes(changed.data))
- const report={recipe,pathId,copyId,sourceCount:Object.keys(original).length,visiblePathPixels:painted,rgbaPixels:c.w*c.h,renderHash:hash(bytes(preview.result.data)),validation:preview.result.validation,portableReopenExact:true,sourceArtworkUnchanged:true,geometryCopyExact:true,zipCompositeExact:true,oneUndo:true}
+ // Previously authored desert material family: identical geometry and alpha,
+ // genuinely different original material pixels. No forest-specific rule.
+ const desertId=(await app.call('project.create',{name:'Secondary sandstone curve proof'})).result.id
+ const samples=resolve('sample/asset-production-pro'),load=async p=>(await readFile(join(samples,p))).toString('base64')
+ const desertTiles={foregroundPng:await load('pilot7-terrain/desert-flagstone.png'),
+  backgroundPng:await load('pilot7-terrain/desert-sand.png'),
+  foregroundVariantPngs:await Promise.all(['b','c'].map(k=>load('pilot8-terrain-variants/desert-flagstone-'+k+'.png'))),
+  backgroundVariantPngs:await Promise.all(['ripple-b','ripple-c','quiet-d'].map(k=>load('pilot8-terrain-variants/desert-sand-'+k+'.png')))}
+ const otherArgs={projectId:desertId,recipe,baseTiles:desertTiles}
+ const other=(await app.call('terrain.path.preview',otherArgs)).result
+ const otherPack=(await app.call('terrain.path.export',otherArgs)).result
+ const otherFiles=unzipSync(bytes(otherPack.data))
+ assert.notEqual(other.data,preview.result.data)
+ assert.deepEqual(Buffer.from(otherFiles['composite.png']),bytes(other.data))
+ const otherPath=decode(Buffer.from(otherFiles['path.png']))
+ for(let i=3;i<p.data.length;i+=4)assert.equal(otherPath.data[i],p.data[i],'Material selection must not change path coverage')
+ await writeFile(join(out,'desert-path.png'),bytes(other.data))
+ await writeFile(join(out,'desert-path.zip'),bytes(otherPack.data))
+ const report={recipe,pathId,copyId,sourceCount:Object.keys(original).length,visiblePathPixels:painted,rgbaPixels:c.w*c.h,renderHash:hash(bytes(preview.result.data)),validation:preview.result.validation,portableReopenExact:true,sourceArtworkUnchanged:true,geometryCopyExact:true,zipCompositeExact:true,oneUndo:true,
+  secondaryDesert:{renderHash:hash(bytes(other.data)),validation:other.validation,identicalPathAlpha:true}}
  await writeFile(join(out,'proof.json'),JSON.stringify(report,null,2)+'\n')
  console.log(JSON.stringify(report))
 }finally{app.close()}
