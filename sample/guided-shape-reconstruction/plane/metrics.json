@@ -1,0 +1,84 @@
+{
+  "anchors": [
+    [
+      5,
+      7
+    ],
+    [
+      29,
+      7
+    ],
+    [
+      5,
+      25
+    ]
+  ],
+  "target": [
+    [
+      6,
+      11
+    ],
+    [
+      28,
+      6
+    ],
+    [
+      6,
+      29
+    ]
+  ],
+  "plane": {
+    "sourcePlaneTexels": 432,
+    "projectedArea": 396,
+    "inside": 396,
+    "written": 396,
+    "transparentHoles": 0,
+    "distinctSourceTexelsSampled": 396,
+    "droppedSourceTexels": 36,
+    "ratio": 0.9166666666666666,
+    "fourth": [
+      28,
+      24
+    ]
+  },
+  "source": {
+    "visible": 432,
+    "colors": 8
+  },
+  "rigidRotate": {
+    "visible": 434,
+    "colors": 8
+  },
+  "axisResize": {
+    "visible": 396,
+    "colors": 8
+  },
+  "projected": {
+    "visible": 396,
+    "colors": 8
+  },
+  "rejectedNonplanar": true,
+  "sourceUnchanged": true,
+  "colorCounts": {
+    "source": {
+      "#342a32": 107,
+      "#896047": 97,
+      "#eac58a": 2,
+      "#d9a36a": 52,
+      "#b47b52": 133,
+      "#694936": 8,
+      "#58804d": 28,
+      "#a9bc72": 5
+    },
+    "projected": {
+      "#342a32": 103,
+      "#896047": 89,
+      "#d9a36a": 45,
+      "#b47b52": 118,
+      "#eac58a": 2,
+      "#58804d": 28,
+      "#694936": 6,
+      "#a9bc72": 5
+    }
+  }
+}
