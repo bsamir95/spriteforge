@@ -1,0 +1,515 @@
+{
+  "archives": {
+    "cottage": "sample/asset-production-pro/pilot13-buildings/composition-0.sfasset.zip",
+    "barn": "sample/asset-production-pro/pilot13-buildings/composition-1.sfasset.zip",
+    "shop": "sample/asset-production-pro/pilot13-buildings/composition-2.sfasset.zip",
+    "fence-post": "sample/asset-production-pro/pilot13-village-fence/fence-post.sfasset.zip",
+    "fence-rail-north": "sample/asset-production-pro/pilot13-village-fence/fence-rail-north.sfasset.zip",
+    "market-sign": "sample/asset-production-pro/pilot13-village-fence/market-sign.sfasset.zip",
+    "modular-gate-closed": "sample/asset-production-pro/pilot13-village-fence/modular-gate-closed.sfasset.zip",
+    "modular-gate-open-gap": "sample/asset-production-pro/pilot13-village-fence/modular-gate-open-gap.sfasset.zip"
+  },
+  "buildings": [
+    "Hawthorn cottage",
+    "Hawthorn barn",
+    "Hawthorn shop"
+  ],
+  "paths": [
+    [
+      {
+        "x": 0,
+        "y": 251,
+        "width": 40
+      },
+      {
+        "x": 110,
+        "y": 236,
+        "width": 39
+      },
+      {
+        "x": 230,
+        "y": 230,
+        "width": 42
+      },
+      {
+        "x": 340,
+        "y": 247,
+        "width": 40
+      },
+      {
+        "x": 475,
+        "y": 268,
+        "width": 37
+      },
+      {
+        "x": 600,
+        "y": 260,
+        "width": 41
+      },
+      {
+        "x": 703,
+        "y": 248,
+        "width": 38
+      }
+    ],
+    [
+      {
+        "x": 132,
+        "y": 237,
+        "width": 24
+      },
+      {
+        "x": 125,
+        "y": 206,
+        "width": 21
+      },
+      {
+        "x": 119,
+        "y": 171,
+        "width": 12
+      }
+    ],
+    [
+      {
+        "x": 355,
+        "y": 248,
+        "width": 24
+      },
+      {
+        "x": 351,
+        "y": 186,
+        "width": 21
+      },
+      {
+        "x": 346,
+        "y": 143,
+        "width": 12
+      }
+    ],
+    [
+      {
+        "x": 596,
+        "y": 260,
+        "width": 24
+      },
+      {
+        "x": 584,
+        "y": 224,
+        "width": 21
+      },
+      {
+        "x": 581,
+        "y": 191,
+        "width": 12
+      }
+    ],
+    [
+      {
+        "x": 288,
+        "y": 240,
+        "width": 19
+      },
+      {
+        "x": 292,
+        "y": 276,
+        "width": 16
+      },
+      {
+        "x": 290,
+        "y": 323,
+        "width": 10
+      }
+    ]
+  ],
+  "placements": [
+    {
+      "role": "cottage",
+      "x": 125,
+      "y": 170,
+      "anchor": [
+        64,
+        100
+      ],
+      "footprints": [
+        {
+          "dx": -21,
+          "dy": -20,
+          "width": 46,
+          "height": 28
+        },
+        {
+          "dx": 25,
+          "dy": -20,
+          "width": 46,
+          "height": 28
+        }
+      ]
+    },
+    {
+      "role": "barn",
+      "x": 352,
+      "y": 142,
+      "anchor": [
+        64,
+        100
+      ],
+      "footprints": [
+        {
+          "dx": -21,
+          "dy": -20,
+          "width": 46,
+          "height": 28
+        },
+        {
+          "dx": 25,
+          "dy": -20,
+          "width": 46,
+          "height": 28
+        }
+      ]
+    },
+    {
+      "role": "shop",
+      "x": 579,
+      "y": 190,
+      "anchor": [
+        64,
+        100
+      ],
+      "footprints": [
+        {
+          "dx": -21,
+          "dy": -20,
+          "width": 46,
+          "height": 28
+        },
+        {
+          "dx": 25,
+          "dy": -20,
+          "width": 46,
+          "height": 28
+        }
+      ]
+    },
+    {
+      "role": "market-sign",
+      "x": 640,
+      "y": 205,
+      "footprints": [
+        {
+          "dx": 0,
+          "dy": 0,
+          "width": 4,
+          "height": 4
+        }
+      ]
+    },
+    {
+      "role": "Meadow broadleaf",
+      "x": 46,
+      "y": 114,
+      "footprints": [
+        {
+          "dx": 0,
+          "dy": -4,
+          "width": 12,
+          "height": 10
+        }
+      ]
+    },
+    {
+      "role": "Twin-stem alder",
+      "x": 220,
+      "y": 120,
+      "footprints": [
+        {
+          "dx": 0,
+          "dy": -4,
+          "width": 12,
+          "height": 10
+        }
+      ]
+    },
+    {
+      "role": "Wind-bent alder",
+      "x": 465,
+      "y": 128,
+      "footprints": [
+        {
+          "dx": 0,
+          "dy": -4,
+          "width": 12,
+          "height": 10
+        }
+      ]
+    },
+    {
+      "role": "Wind-swept alder",
+      "x": 668,
+      "y": 120,
+      "footprints": [
+        {
+          "dx": 0,
+          "dy": -4,
+          "width": 12,
+          "height": 10
+        }
+      ]
+    },
+    {
+      "role": "Meadow broadleaf",
+      "x": 55,
+      "y": 412,
+      "footprints": [
+        {
+          "dx": 0,
+          "dy": -4,
+          "width": 12,
+          "height": 10
+        }
+      ]
+    },
+    {
+      "role": "Wind-swept alder",
+      "x": 108,
+      "y": 377,
+      "footprints": [
+        {
+          "dx": 0,
+          "dy": -4,
+          "width": 12,
+          "height": 10
+        }
+      ]
+    },
+    {
+      "role": "Twin-stem alder",
+      "x": 600,
+      "y": 414,
+      "footprints": [
+        {
+          "dx": 0,
+          "dy": -4,
+          "width": 12,
+          "height": 10
+        }
+      ]
+    },
+    {
+      "role": "Wind-bent alder",
+      "x": 658,
+      "y": 387,
+      "footprints": [
+        {
+          "dx": 0,
+          "dy": -4,
+          "width": 12,
+          "height": 10
+        }
+      ]
+    },
+    {
+      "role": "Meadow granite",
+      "x": 169,
+      "y": 320,
+      "footprints": [
+        {
+          "dx": 0,
+          "dy": -2,
+          "width": 20,
+          "height": 10
+        }
+      ]
+    },
+    {
+      "role": "Dwarf juniper",
+      "x": 619,
+      "y": 352,
+      "footprints": [
+        {
+          "dx": 0,
+          "dy": -2,
+          "width": 16,
+          "height": 6
+        }
+      ]
+    },
+    {
+      "role": "woodland-fern",
+      "x": 78,
+      "y": 151
+    },
+    {
+      "role": "woodland-wildflower",
+      "x": 178,
+      "y": 189
+    },
+    {
+      "role": "meadow-tuft",
+      "x": 230,
+      "y": 286
+    },
+    {
+      "role": "woodland-fern",
+      "x": 98,
+      "y": 405
+    },
+    {
+      "role": "woodland-wildflower",
+      "x": 555,
+      "y": 376
+    },
+    {
+      "role": "woodland-bush",
+      "x": 580,
+      "y": 396,
+      "footprints": [
+        {
+          "dx": 0,
+          "dy": 0,
+          "width": 12,
+          "height": 6
+        }
+      ]
+    },
+    {
+      "role": "modular-gate-open-gap",
+      "x": 290,
+      "y": 307,
+      "footprints": [
+        {
+          "dx": -32,
+          "dy": 0,
+          "width": 32,
+          "height": 4
+        },
+        {
+          "dx": 32,
+          "dy": 0,
+          "width": 32,
+          "height": 4
+        }
+      ],
+      "anchor": [
+        58,
+        35
+      ]
+    },
+    {
+      "role": "modular-gate-closed",
+      "x": 290,
+      "y": 371,
+      "footprints": [
+        {
+          "dx": -24,
+          "dy": 0,
+          "width": 48,
+          "height": 4
+        },
+        {
+          "dx": 24,
+          "dy": 0,
+          "width": 48,
+          "height": 4
+        }
+      ],
+      "anchor": [
+        58,
+        35
+      ]
+    },
+    {
+      "role": "fence-rail-north",
+      "x": 242,
+      "y": 339,
+      "footprints": [
+        {
+          "dx": 0,
+          "dy": -16,
+          "width": 4,
+          "height": 36
+        }
+      ]
+    },
+    {
+      "role": "fence-rail-north",
+      "x": 242,
+      "y": 371,
+      "footprints": [
+        {
+          "dx": 0,
+          "dy": -16,
+          "width": 4,
+          "height": 36
+        }
+      ]
+    },
+    {
+      "role": "fence-post",
+      "x": 242,
+      "y": 339,
+      "footprints": [
+        {
+          "dx": 0,
+          "dy": 0,
+          "width": 4,
+          "height": 4
+        }
+      ]
+    },
+    {
+      "role": "fence-rail-north",
+      "x": 338,
+      "y": 339,
+      "footprints": [
+        {
+          "dx": 0,
+          "dy": -16,
+          "width": 4,
+          "height": 36
+        }
+      ]
+    },
+    {
+      "role": "fence-rail-north",
+      "x": 338,
+      "y": 371,
+      "footprints": [
+        {
+          "dx": 0,
+          "dy": -16,
+          "width": 4,
+          "height": 36
+        }
+      ]
+    },
+    {
+      "role": "fence-post",
+      "x": 338,
+      "y": 339,
+      "footprints": [
+        {
+          "dx": 0,
+          "dy": 0,
+          "width": 4,
+          "height": 4
+        }
+      ]
+    },
+    {
+      "role": "woodland-wildflower",
+      "x": 257,
+      "y": 339
+    },
+    {
+      "role": "meadow-tuft",
+      "x": 319,
+      "y": 350
+    },
+    {
+      "role": "woodland-fern",
+      "x": 312,
+      "y": 330
+    }
+  ]
+}
