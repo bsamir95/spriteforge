@@ -38,6 +38,7 @@ const files = {
   '/pixel-effects-panel.js': ['public/pixel-effects-panel.js', 'text/javascript'],
   '/component-assembly-panel.js': ['public/component-assembly-panel.js', 'text/javascript'],
   '/modular-span-panel.js': ['public/modular-span-panel.js', 'text/javascript'],
+  '/building-constructor-panel.js': ['public/building-constructor-panel.js', 'text/javascript'],
   '/material-courses-panel.js': ['public/material-courses-panel.js', 'text/javascript'],
   '/style-profile-panel.js': ['public/style-profile-panel.js', 'text/javascript'],
   '/material-examples-panel.js': ['public/material-examples-panel.js', 'text/javascript'],

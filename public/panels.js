@@ -1,3 +1,4 @@
+import { openBuildingConstructor } from './building-constructor-panel.js'
 import { openModularSpan, supportsModularSpan } from './modular-span-panel.js'
 import {
   $,
@@ -1054,6 +1055,7 @@ function customCharacterDialog(project) {
 
 const actionItems = [
   ['customCharacter', 'user-round-plus', 'Build your character'],
+  ['buildingConstructor', 'blocks', 'Building Constructor'],
   ['create', 'file-plus', 'New canvas'],
   ['metadata', 'pencil', 'Edit asset properties'],
   ['generate', 'sparkles', 'Generator Lab'],
@@ -1100,6 +1102,7 @@ export async function panelAction(key, v, el) {
       return menu(el, [
         ['create', 'file-plus', 'New canvas'],
         ['customCharacter', 'user-round-plus', 'Build your character'],
+        ['buildingConstructor', 'blocks', 'Building Constructor'],
         ['generate', 'sparkles', 'Generate asset'],
         ['import', 'import', 'Import PNG'],
         ['importEditableAsset', 'package-open', 'Import editable asset ZIP'],
@@ -1125,6 +1128,10 @@ export async function panelAction(key, v, el) {
       return toast(t(key==='referenceLassoAdd'?'Trace an area to add to the selection. Escape cancels.':key==='referenceLassoRemove'?'Trace an area to subtract from the selection. No pixels are erased. Escape cancels.':key==='referenceLasso'?'Trace around the part, then release to close the selection. Escape cancels.':key==='referenceSelectAdd'?'Drag over the area to include it in the selection.':key==='referenceSelectRemove'?'Drag across the unwanted area to remove it from the selection, not the image.':'Drag over the area to select it. Reopen Reference Studio afterward.'))
     case 'referenceImport':
       return referenceImportDialog()
+    case 'buildingConstructor': {
+      const projectId=s.projectId
+      return openBuildingConstructor({api,change,getVersion:()=>s.version,sameProject:()=>s.projectId===projectId,projectId,style:p.style,t})
+    }
     case 'customCharacter':
       return customCharacterDialog(p)
     case 'quickCharacterTemplate':
