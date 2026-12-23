@@ -221,11 +221,21 @@ export interface TilesetResult {
   mimeType?: string
 }
 
+export interface ScenePropFootprint { dx: number; dy: number; width: number; height: number }
+export type ScenePropCollision =
+  | { collision?: { width: number; height: number }; collisionFootprints?: never }
+  | { collision?: never; collisionFootprints: ScenePropFootprint[] }
+export type ScenePropMember = { assetId: string; anchor: [number, number] } & ScenePropCollision
+export type ScenePropPlacement = {
+  assetId: string; x: number; y: number; anchor?: [number, number]; style?: 'flat' | 'cartoon' | 'wash' | 'ink' | 'neon'
+} & ScenePropCollision
+
 export interface SceneStage {
   mapId: string
   spawn: [number, number]
+  style?: 'flat' | 'cartoon' | 'wash' | 'ink' | 'neon'
   player?: { assetId: string }
-  props: { assetId: string; x: number; y: number; collision?: { width: number; height: number } }[]
+  props: ScenePropPlacement[]
   blocked: [number, number][]
 }
 export type SceneStageRequest = ({ scene: SceneStage } | { assetId: string }) & { expectedVersion?: number }
@@ -241,4 +251,44 @@ export interface SceneStageResult {
   data?: string
   mimeType?: 'image/png' | 'application/zip'
   fileName?: string
+}
+
+/** Project-scoped native prop brush preset. No automatic artwork resizing. */
+export interface PropBrushPresetSettings {
+  radius: number
+  requestedCount: number
+  minSpacing: number
+  seed: number
+  maxNeighborDistance: number
+  allowedTerrain?: ('0' | '1')[]
+}
+export interface PropBrushPreset {
+  id: string
+  name: string
+  members: ScenePropMember[]
+  settings: PropBrushPresetSettings
+  status: 'ready' | 'stale' | 'missing'
+  issues: { assetId: string; reason: 'missing' | 'changed' | 'invalid' }[]
+}
+export interface PropBrushPresetSaveRequest {
+  name: string
+  presetId?: string
+  members: ScenePropMember[]
+  settings: Omit<PropBrushPresetSettings, 'seed' | 'maxNeighborDistance'> & {
+    seed?: number
+    maxNeighborDistance?: number
+  }
+  expectedVersion?: number
+}
+export type PropBrushPresetPreviewRequest = SceneStageRequest & {
+  presetId: string
+  points: [number, number][]
+  allowedCells?: [number, number][]
+}
+export interface PropBrushPresetListResult {
+  total: number
+  presets: PropBrushPreset[]
+}
+export interface PropBrushPresetResult {
+  preset: PropBrushPreset
 }
