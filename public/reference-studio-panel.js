@@ -37,6 +37,7 @@ export function openReferenceStudio({asset,layer,go,t=translate}) {
     ['Keep selected colors','referenceKeepColors',selected&&supportsReferenceComponent(asset,layer)],
     ['Suggest a sprite part','referencePartSuggestions',supportsPartSuggestions(asset,layer)],
     ['Suggest material areas','materialRegions',editable],
+    ['Separate several reviewed parts','materialRegions',editable&&supportsReferenceComponent(asset,layer)],
     ['Separate component','referenceComponent',selected&&supportsReferenceComponent(asset,layer)],
   ])
   step('Keep parts unchanged',asset?.protectedRegionCount?'Saved protection stays with the sprite.':'Select the part to protect and save it by name. Then select the part you want to edit.',[

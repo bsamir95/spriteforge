@@ -55,7 +55,7 @@ export function openMaterialRegions({asset,layer,api,change,sameProject,assets=[
     chosen=null; accept.disabled=true; info.textContent=''
   }
   const reset=()=>{
-    overview=null; selectNone(); resetVision(); status.textContent=''; picture.style.display='none'
+    overview=null; selectNone(); resetVision(); resetMulti(); status.textContent=''; picture.style.display='none'
     choices.node.replaceChildren(new Option(t('Choose an area'),''))
     choices.node.disabled=true
   }
@@ -248,8 +248,73 @@ export function openMaterialRegions({asset,layer,api,change,sameProject,assets=[
     el('p',t('Use checked colors to add touching visible pixels. Teal is selected; gold is new. No artwork changes.')),
     labelInput('Reviewed colors',swatches),labelInput('Maximum pixels to add',limit),
     previewExpansion,applyExpansion,expandStatus,expanded)
+  // Review disjoint named groups without changing pixels or creating a copy
+  // until the complete layer proposal has been approved.
+  const multi=el('details'),multiRows=el('div'),multiInfo=el('p'),multiImage=el('img'),multiLegend=el('ol')
+  multiInfo.setAttribute('role','status')
+  embed(multiImage,'Proposed separate layers')
+  multiImage.style.width='100%'
+  let multiParts=[],multiReview
+  const invalidateMulti=()=>{
+    multiReview=null;saveMulti.disabled=true;hide(multiImage,true);multiImage.removeAttribute('src');multiLegend.replaceChildren();multiInfo.textContent=''
+  }
+  const createPart=()=>({name:'',regionIds:[]})
+  function drawParts(){
+    multiRows.replaceChildren()
+    multiParts.forEach((part,index)=>{
+      const row=el('section');row.style.cssText='border:1px solid #57525f;padding:8px;margin:8px 0;border-radius:6px'
+      const label=el('label',t('Part {number} name',{number:index+1}));label.className='control'
+      const name=el('input');name.type='text';name.maxLength=96;name.required=true;name.value=part.name
+      name.setAttribute('aria-label',label.textContent)
+      name.addEventListener('input',()=>{part.name=name.value;invalidateMulti()});label.append(name)
+      const list=el('div');list.className='row';list.style.cssText='flex-wrap:wrap;gap:5px;margin:6px 0'
+      for(const id of part.regionIds){
+        const i=overview?.result.regions.findIndex(r=>r.id===id)??-1
+        const chip=button('Area {number}',()=>{part.regionIds=part.regionIds.filter(r=>r!==id);invalidateMulti();drawParts()})
+        chip.textContent=t('Area {number}',{number:i+1})+' ×'
+        chip.setAttribute('aria-label',t('Remove area {number}',{number:i+1}));list.append(chip)
+      }
+      const add=button('Add reviewed area',()=>{
+        if(!overview||!chosen){multiInfo.textContent=t('Review an area above before adding it.');return}
+        const id=chosen.regionId
+        if(multiParts.some(p=>p.regionIds.includes(id))){multiInfo.textContent=t('This area already belongs to a part.');return}
+        part.regionIds.push(id);invalidateMulti();drawParts()
+      })
+      const remove=button('Remove part',()=>{multiParts.splice(index,1);invalidateMulti();drawParts()})
+      remove.disabled=multiParts.length<=2
+      row.append(label,list,add,remove);multiRows.append(row)
+    })
+    addPart.disabled=multiParts.length>=6
+  }
+  const addPart=button('Add another part',()=>{if(multiParts.length<6){multiParts.push(createPart());invalidateMulti();drawParts()}})
+  const previewMulti=button('Preview separated parts',()=>safe(async()=>{
+    invalidateMulti()
+    if(!overview){multiInfo.textContent=t('Find areas first.');return}
+    const parts=multiParts.map(p=>({name:p.name.trim(),regionIds:[...p.regionIds]}))
+    if(parts.some(p=>!p.name||!p.regionIds.length)){multiInfo.textContent=t('Name each part and add at least one reviewed area.');return}
+    const args={...base(),packetFingerprint:overview.result.fingerprint,parts,expectedVersion:overview.version}
+    const {result,version}=await api('reference_component.multi_preview',args)
+    if(!modal.open||!sameProject())return
+    multiImage.src='data:image/png;base64,'+result.data;hide(multiImage,false)
+    multiInfo.textContent=t('{count} parts ready. Unassigned pixels remain in the original layer of the copy.',{count:parts.length})
+    multiLegend.append(el('li',t('Original at 1×')),el('li',t('Remaining source pixels: {count}',{count:result.residualPixels})))
+    for(const p of result.parts)multiLegend.append(el('li',p.name+' · '+t('{count} pixels',{count:p.pixels})))
+    multiReview={...args,fingerprint:result.fingerprint,expectedVersion:version}
+    saveMulti.disabled=false
+  },multiInfo))
+  const saveMulti=button('Save multipart editable copy',()=>safe(async()=>{
+    if(!multiReview)return
+    try{await change('reference_component.multi_apply',multiReview,true);modal.close()}
+    catch(error){invalidateMulti();throw error}
+  },multiInfo))
+  saveMulti.className='primary'
+  function resetMulti(){multiParts=[createPart(),createPart()];invalidateMulti();drawParts()}
+  multi.append(el('summary',t('Separate several reviewed parts')),
+    el('p',t('Choose an area above, then add it to a named part. Review each part and save once. Unassigned pixels stay in the remaining layer.')),
+    multiRows,addPart,previewMulti,saveMulti,multiInfo,multiImage,multiLegend)
+  resetMulti()
   actions.append(scan,accept,button('Close',()=>modal.close()))
-  work.append(grouping.wrap,priorLabel,choices.wrap,...(asset.hasSelection?[combine.wrap]:[]),actions,picture,info,status,vision,...(asset.hasSelection?[expand]:[]))
+  work.append(grouping.wrap,priorLabel,choices.wrap,...(asset.hasSelection?[combine.wrap]:[]),actions,picture,info,status,multi,vision,...(asset.hasSelection?[expand]:[]))
   modal.append(el('h2',t('Suggest material areas')),
     el('p',t('Review the proposed pixels before selecting them. Names can come from layer labels or match reviewed examples. Check every suggestion. No artwork changes.')),work)
   modal.addEventListener('close',()=>modal.remove(),{once:true})
