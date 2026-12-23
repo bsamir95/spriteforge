@@ -1,0 +1,248 @@
+{
+  "tiles": {
+    "quiet-meadow-a.png": {
+      "base": [
+        104,
+        132,
+        90
+      ],
+      "pixels": 1024,
+      "quiet15": 99.32,
+      "high25": 0.68,
+      "edge25": 1.06
+    },
+    "quiet-meadow-b.png": {
+      "base": [
+        104,
+        132,
+        90
+      ],
+      "pixels": 1024,
+      "quiet15": 99.61,
+      "high25": 0.39,
+      "edge25": 0.55
+    },
+    "quiet-meadow-c.png": {
+      "base": [
+        104,
+        132,
+        90
+      ],
+      "pixels": 1024,
+      "quiet15": 99.8,
+      "high25": 0.2,
+      "edge25": 0.4
+    },
+    "quiet-track-a.png": {
+      "base": [
+        166,
+        138,
+        107
+      ],
+      "pixels": 1024,
+      "quiet15": 89.84,
+      "high25": 3.71,
+      "edge25": 3.78
+    },
+    "quiet-track-b.png": {
+      "base": [
+        166,
+        138,
+        107
+      ],
+      "pixels": 1024,
+      "quiet15": 94.73,
+      "high25": 2.44,
+      "edge25": 1.86
+    },
+    "quiet-track-c.png": {
+      "base": [
+        166,
+        138,
+        107
+      ],
+      "pixels": 1024,
+      "quiet15": 97.56,
+      "high25": 0.68,
+      "edge25": 0.86
+    }
+  },
+  "maps": {
+    "p10-qa-final0.png": {
+      "grass": {
+        "base": [
+          104,
+          132,
+          90
+        ],
+        "pixels": 232565,
+        "quiet15": 99.58,
+        "high25": 0.42,
+        "edge25": 0.65,
+        "highMarkJaccardLag": {
+          "8": 0.0,
+          "16": 0.64,
+          "32": 9.08,
+          "64": 21.08
+        }
+      },
+      "contour": {
+        "edges": 2880,
+        "runs": 1837,
+        "maxRun": 21,
+        "p95Run": 3.0,
+        "edgePctRuns24": 0.0
+      },
+      "path": {
+        "base": [
+          166,
+          138,
+          107
+        ],
+        "pixels": 36012,
+        "quiet15": 94.48,
+        "high25": 2.1,
+        "edge25": 1.95,
+        "highMarkJaccardLag": {
+          "8": 0.62,
+          "16": 0.0,
+          "32": 6.86,
+          "64": 25.49
+        }
+      },
+      "unknownPalettePixels": 0
+    },
+    "p10-qa-final1.png": {
+      "grass": {
+        "base": [
+          104,
+          132,
+          90
+        ],
+        "pixels": 232312,
+        "quiet15": 99.58,
+        "high25": 0.42,
+        "edge25": 0.65,
+        "highMarkJaccardLag": {
+          "8": 0.0,
+          "16": 0.64,
+          "32": 9.1,
+          "64": 21.12
+        }
+      },
+      "contour": {
+        "edges": 2883,
+        "runs": 1849,
+        "maxRun": 22,
+        "p95Run": 3.0,
+        "edgePctRuns24": 0.0
+      },
+      "path": {
+        "base": [
+          166,
+          138,
+          107
+        ],
+        "pixels": 36284,
+        "quiet15": 94.44,
+        "high25": 2.09,
+        "edge25": 1.94,
+        "highMarkJaccardLag": {
+          "8": 0.62,
+          "16": 0.0,
+          "32": 6.69,
+          "64": 25.48
+        }
+      },
+      "unknownPalettePixels": 0
+    },
+    "p10-qa-final2.png": {
+      "grass": {
+        "base": [
+          104,
+          132,
+          90
+        ],
+        "pixels": 232055,
+        "quiet15": 99.58,
+        "high25": 0.42,
+        "edge25": 0.65,
+        "highMarkJaccardLag": {
+          "8": 0.0,
+          "16": 0.64,
+          "32": 9.11,
+          "64": 21.08
+        }
+      },
+      "contour": {
+        "edges": 2883,
+        "runs": 1847,
+        "maxRun": 35,
+        "p95Run": 3.0,
+        "edgePctRuns24": 1.21
+      },
+      "path": {
+        "base": [
+          166,
+          138,
+          107
+        ],
+        "pixels": 36537,
+        "quiet15": 94.38,
+        "high25": 2.09,
+        "edge25": 1.94,
+        "highMarkJaccardLag": {
+          "8": 0.61,
+          "16": 0.0,
+          "32": 6.39,
+          "64": 25.41
+        }
+      },
+      "unknownPalettePixels": 0
+    },
+    "p10-qa-final-contact.png": {
+      "grass": {
+        "base": [
+          104,
+          132,
+          90
+        ],
+        "pixels": 232312,
+        "quiet15": 99.58,
+        "high25": 0.42,
+        "edge25": 0.65,
+        "highMarkJaccardLag": {
+          "8": 0.0,
+          "16": 0.64,
+          "32": 9.1,
+          "64": 21.12
+        }
+      },
+      "contour": {
+        "edges": 2883,
+        "runs": 1849,
+        "maxRun": 22,
+        "p95Run": 3.0,
+        "edgePctRuns24": 0.0
+      },
+      "path": {
+        "base": [
+          166,
+          138,
+          107
+        ],
+        "pixels": 36284,
+        "quiet15": 94.44,
+        "high25": 2.09,
+        "edge25": 1.94,
+        "highMarkJaccardLag": {
+          "8": 0.62,
+          "16": 0.0,
+          "32": 6.69,
+          "64": 25.48
+        }
+      },
+      "unknownPalettePixels": 0
+    }
+  }
+}
