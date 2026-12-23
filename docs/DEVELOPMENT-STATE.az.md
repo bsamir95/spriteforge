@@ -76,3 +76,8 @@ Rəsmi texniki meyarlar: https://www.pixellab.ai/docs/tools/unzoom-pixelart ; ht
 - Windows tam ikinci sınağında 622 test, 620 keçdi; iki uğursuzluq yalnız EPERM test müvəqqəti fayl təmizləmə mərhələsində idi. Son düzəlişlərdən sonra həmin assertion-ları saxlayan 14/14 fokus test keçdi. Bu, son ağacda təkrar tam suite deyil; bütün dəyişmiş davranışlar ayrıca sınaqdan keçdi.
 - Terrain World actual Godot 4.8: 806 graph steps, 308 körpü addımı, 123 bloklanan keçid, 1 rampa; animasiya 6 kadr. Actual Phaser-də klaviatura hadisəsinin təkrar işlənməsi düzəldildi; orijinal checker bütün körpü/rampa/bloklama yoxlamalarından keçdi. Toolbar düymələrinin üst-üstə düşməsi aradan qaldırıldı; Terrain World pointer sınağı desktop və 390px, yeni Continuous Path AZ390 touch sınağı keçdi.
 - Ayrı yeni istiqamət: Pixel Art Refinement Studio. İlk scope: dəqiq integer grid bərpası; hər namizəd açıq seçimlə, preview mənbəni dəyişmir. Bir neçə mümkün divisor və qeyri-müəyyən/noisy input üçün ehtiyatlı abstain. Adaptiv palette, shared frame palette və lossy mixel/AA refinement sonrakı mərhələlərdir. Ev generatoru qorunur, onun bədii nəticəsi qəbul edilməyib.
+
+
+## Pixel Art Refinement — ilk işlək mərhələ
+
+Main ae2dcf0 inteqrasiya və yoxlamaların təsdiqlənmiş commit-idir. Yeni work/pixel-art-refinement-grid branch-i main üzərindədir, ayrı sınaq xətti. Mərhələ 1 exact integer Unzoom: 34cabba/db8242f core və e156abf/0a42bfd/043e126 UI işi birləşdirilib. Son branch-də 9/9 fokus test, real EN1440/AZ390 browser və native araba 4×→72×51 RGBA exact sınağı keçdi. Rəng optimallaşdırması və approximate/mixel diaqnostikası növbəti işdir; generativ rəssamlıq iddiası yoxdur. Bax: docs/PIXEL-ART-REFINEMENT.az.md.
