@@ -1779,6 +1779,7 @@ body.focus #first-use { display: none; }
 /* Terrain World: logical controls are separate from projected raster preview. */
 .world-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 .world-toolbar{flex-wrap:wrap;align-items:end}
+.world-toolbar>button,.world-toolbar>.toggle{flex:0 0 auto}
 .world-brushes{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
 .world-brushes input[type=number]{width:70px}
 .world-map-scroll,.world-preview-scroll{overflow:auto;max-height:460px;background:#151a20;border:1px solid #49515b;border-radius:6px}

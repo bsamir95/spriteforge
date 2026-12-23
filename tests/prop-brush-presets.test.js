@@ -27,8 +27,8 @@ async function fixture(t,database=':memory:'){
 }
 test('named project preset replays exact direct brush across different scenes and survives portable archive; no duplicate pixels',async t=>{
  const dir=mkdtempSync(join(tmpdir(),'sf-presets-')),database=join(dir,'db.sqlite')
- const {app,call,scene,members}=await fixture(t,database);t.after(()=>rmSync(dir,{recursive:true,force:true,maxRetries:5}))
- const db=new DatabaseSync(database,{readOnly:true});t.after(()=>db.close())
+ const {app,call,scene,members}=await fixture(t,database)
+ const db=new DatabaseSync(database,{readOnly:true});t.after(()=>{db.close();rmSync(dir,{recursive:true,force:true,maxRetries:5,retryDelay:100})})
  const blobCount=()=>db.prepare('SELECT count(*) AS n FROM blobs').get().n
  const before=await app.call('workspace.inspect'),blobs=blobCount()
  const saved=await app.call(prefix+'save',{name:'Forest shrubs',members,settings,expectedVersion:before.version})
