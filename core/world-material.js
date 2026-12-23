@@ -212,7 +212,7 @@ function landscapeMaterial(rows,cx,cy,x,y,m,seed){
 // Optional tilled field: deliberate rectangular cultivation, not natural trail
 // erosion. Furrow bands live in world coordinates, so internal tile borders
 // are invisible. A compact soil rim stops rows cleanly at authored boundaries.
-const tilledTones=['#503a2b','#654833','#75553a','#86613f','#976e46','#a88053','#b99262'].map(color)
+const tilledTones=['#634932','#725236','#7d5b3c','#896444','#936c48','#9c754e','#aa8157'].map(color)
 function tilledMaterial(rows,cx,cy,x,y,seed){
  const same=(u,v)=>rows[v]?.[u]==='t',ix=x&31,iy=y&31
  let d=48
@@ -230,13 +230,14 @@ function tilledMaterial(rows,cx,cy,x,y,seed){
   if(u+v<7)return null
  }
  const broad=field(x,y,seed+302,37),fine=field(x,y,seed+303,8)
- if(d<5)return tilledTones[d<3?1:broad>.7?4:3]
+ if(d<5)return tilledTones[broad>.7?4:fine<.3?2:3]
  const row=Math.floor(y/8),band=y-row*8
  // A dark groove, warm upper-left ridge face, and lower falloff.
  // Small flecks share the ridge alignment; they cannot break its silhouette.
- const bases=[1,2,4,5,4,3,2,1]
+ const bases=[1,2,3,5,4,3,2,2]
  let tone=bases[band]
- if((band===2||band===3)&&fine>.77)tone=Math.min(6,tone+1)
+ if((band===2||band===3)&&fine>.68)tone=Math.min(6,tone+1)
+ if(band===3&&fine<.43)tone--
  if(band===4&&fine<.28)tone--
  if((band===1||band===6)&&hash(x>>2,row,seed+310)>.9)tone--
  if(broad<.18&&band>=2&&band<=5)tone--
