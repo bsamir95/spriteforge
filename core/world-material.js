@@ -76,6 +76,11 @@ function texture(m,x,y,seed){
 export function drawWorldMaterial(output,x,y,pad,rows,seed,art){
  const cx=x>>5,cy=y>>5,m=rows[cy]?.[cx]
  if(!m||m==='g')return
+ if(art==='landscape'){
+  const ink=landscapeMaterial(rows,cx,cy,x,y,m,seed)
+  if(ink)set(output,x,y+pad,ink)
+  return
+ }
  if(art==='organic'&&m!=='f'){
   if(organicBoundary(rows,cx,cy,x,y,m,seed))set(output,x,y+pad,organicMaterial(m,x,y,seed))
   return
@@ -143,4 +148,62 @@ function organicBoundary(rows,cx,cy,x,y,m,seed){
  // Keep some grass intrusions near the edge, coherent in world space.
  if(distance<retreat+3&&field(x,y,seed+121,5)>.73)return false
  return true
+}
+
+
+const landscapeTones={
+ s:['#70583e','#826747','#8d724d','#977e55','#a58a60','#b39a70'].map(color),
+ v:['#666653','#797962','#888871','#97967e','#acaa92','#bdb9a2'].map(color),
+ f:['#656454','#777765','#8b8974','#9e9b82','#b4b19a','#c1bea8'].map(color)
+}
+// Signed local distance to the outside of the authored non-grass region.
+// Different painted materials share solid edges, while the outer edge retreats
+// inward only; nothing can paint a pixel outside the already validated cells.
+function landscapeMaterial(rows,cx,cy,x,y,m,seed){
+ const at=(u,v)=>rows[v]?.[u]??'g',ix=x&31,iy=y&31
+ const broad=field(x,y,seed+201,22),fine=field(x,y,seed+203,7)
+ const retreat=m==='f'?1.5:1.7+8.2*broad+2.4*fine
+ let distance=48
+ for(let ny=cy-1;ny<=cy+1;ny++)for(let nx=cx-1;nx<=cx+1;nx++){
+  if(at(nx,ny)!=='g')continue
+  const dx=Math.max(0,nx*32-x,x-(nx*32+31)),dy=Math.max(0,ny*32-y,y-(ny*32+31))
+  distance=Math.min(distance,Math.hypot(dx,dy))
+ }
+ if(distance<retreat)return null
+ if(m!=='f')for(const [sx,sy] of [[-1,-1],[-1,1],[1,-1],[1,1]]){
+  if(at(cx+sx,cy)!=='g'||at(cx,cy+sy)!=='g')continue
+  const radius=10+9*broad,u=sx<0?ix:31-ix,v=sy<0?iy:31-iy
+  if(u<radius&&v<radius&&Math.hypot(radius-u,radius-v)>radius+.5)return null
+ }
+ const p=landscapeTones[m],edge=distance-retreat
+ if(edge<1.5) return p[1]
+ // Broad subtle tint variation plus sparse small clusters of compacted earth
+ // or loose stone. Jittered cluster origins produce no repeating 32px motif.
+ const tone=.62*field(x,y,seed+209,46)+.38*field(x,y,seed+211,13)
+ // The worn flagstones remain regular enough to read as intentional paving;
+ // each masonry row has a stagger and small deterministic edge chips.
+ if(m==='f'){
+  const row=Math.floor(y/11),yy=y-row*11,offset=row&1?7:0,xx=(x+offset)%15
+  const col=Math.floor((x+offset)/15),n=hash(col,row,seed+227)
+  if(yy===10||xx===14)return p[0]
+  if((yy===0||xx===0)&&!(n>.82&&xx>10))return p[4]
+  return p[n<.25?2:n<.78?3:4]
+ }
+ const size=m==='s'?12:7,bx=Math.floor(x/size),by=Math.floor(y/size)
+ let best=null
+ for(let cy=by-1;cy<=by+1;cy++)for(let cx=bx-1;cx<=bx+1;cx++){
+  const n=hash(cx,cy,seed+231)
+  if(n<(m==='s'?.56:.28))continue
+  const px=cx*size+1+Math.floor(hash(cx,cy,seed+233)*(size-2)),py=cy*size+1+Math.floor(hash(cx,cy,seed+239)*(size-2))
+  const dx=x-px,dy=y-py,rx=m==='s'?2+(n>.92):1+(n>.58),ry=m==='s'?1:1+(n>.85)
+  const d=Math.abs(dx)/rx+Math.abs(dy)/ry
+  if(!best||d<best.d)best={dx,dy,d,n}
+ }
+ if(best&&best.d<=1){
+  if(m==='s')return p[best.dy>0?1:best.n>.85?5:3]
+  return p[best.dy>0||best.dx>0?1:4]
+ }
+ const nearOther=[[-1,0,ix],[1,0,31-ix],[0,-1,iy],[0,1,31-iy]].some(([dx,dy,d])=>d<3&&at(cx+dx,cy+dy)!=='g'&&at(cx+dx,cy+dy)!==m)
+ if(nearOther&&fine>.76)return p[4]
+ return p[tone<.23?1:tone<.65?2:3]
 }

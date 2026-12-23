@@ -13,7 +13,7 @@ const riverPoint=z.tuple([int(-128,896),int(-128,896),int(16,180)])
 const pathNode=z.strictObject({x:int(0,767),y:int(0,767),width:int(6,64),rampApproach:z.tuple([int(0,23),int(0,23)]).optional()})
 export const worldSchema=z.strictObject({version:z.literal(1),elevation:elevationSchema,decoration:z.literal('meadow').optional(),
   water:z.strictObject({artRevision:z.union([z.literal(1),z.literal(2)]).optional(),rivers:z.array(z.array(riverPoint).min(2).max(16)).max(4),lakes:z.array(z.array(point).min(3).max(16)).max(3),bridges:z.array(z.strictObject({from:point,to:point,width:int(12,32)})).max(4).optional()}).optional(),
-  paths:z.array(z.array(pathNode).min(2).max(32)).max(16).default([]),materials:materialMapSchema.optional(),materialArt:z.enum(['classic','organic']).optional()})
+  paths:z.array(z.array(pathNode).min(2).max(32)).max(16).default([]),materials:materialMapSchema.optional(),materialArt:z.enum(['classic','organic','landscape']).optional()})
 export const worldExample={version:1,elevation:{version:1,heights:[
   '00000000000000000000','00111111000000000000','00111111000000000000',
   '00111111000000000000','00111111000000000000','00000000000000000000',

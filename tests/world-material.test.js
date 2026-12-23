@@ -47,3 +47,24 @@ test('organic material is opt-in, deterministic, protects unpainted, avoids inte
  // Two cells of soil share a boundary with no grass seam in the interior.
  for(let y=12;y<52;y++)for(const x of [31,32])assert.notDeepEqual(get(c.image,x,y+pad),get(untouched.image,x,y+pad))
 })
+
+test('landscape revision joins different materials without grass seams, keeps all rendering within painted cells',()=>{
+ const recipe={...safe,elevation:{...safe.elevation,heights:Array(6).fill('000000')},materials:['gggggg','gssvvg','gssvvg','gffvvg','gffggg','gggggg'],materialArt:'landscape'}
+ const a=renderWorld(recipe),b=renderWorld(recipe),base=renderWorld({...recipe,materials:undefined}),old=renderWorld({...recipe,materialArt:'organic'})
+ assert.deepEqual(a.image,b.image);assert.deepEqual(a.routing,base.routing)
+ assert.notDeepEqual(a.image,old.image)
+ assert.notDeepEqual(a.image,renderWorld({...recipe,elevation:{...recipe.elevation,seed:recipe.elevation.seed+1}}).image)
+ const pad=a.metadata.originY
+ for(let y=0;y<192;y++)for(let x=0;x<192;x++)if(recipe.materials[y>>5][x>>5]==='g')assert.deepEqual(get(a.image,x,y+pad),get(base.image,x,y+pad))
+ for(let y=48;y<80;y++) for(const x of [94,95,96,97])assert.notDeepEqual(get(a.image,x,y+pad),get(base.image,x,y+pad),'transition between soil and gravel should not show grass')
+ for(let x=48;x<80;x++)for(const y of [94,95,96,97])assert.notDeepEqual(get(a.image,x,y+pad),get(base.image,x,y+pad),'transition between soil and paving should not show grass')
+})
+
+test('landscape material recipe round-trips through SDK and keeps the selected mode',async t=>{
+ const app=studio({database:':memory:'});t.after(()=>app.close())
+ const recipe={...safe,materials:['ssvv','ssvv','ffgg','gggg'],materialArt:'landscape'}
+ const p=await app.call('terrain.world.preview',{recipe})
+ const saved=await app.call('terrain.world.save',{recipe,fingerprint:p.result.fingerprint,expectedVersion:p.version})
+ const opened=await app.call('terrain.world.open',{assetId:saved.result.assetId})
+ assert.equal(opened.result.data,p.result.data);assert.equal(opened.result.recipe.materialArt,'landscape')
+})
