@@ -1,0 +1,72 @@
+{
+  "args": {
+    "assetId": "8dba6e89-b79",
+    "layerId": "ca7dc78b-733",
+    "donorAssetId": "8dba6e89-b79",
+    "donorLayerId": "ca7dc78b-733",
+    "sourceRect": {
+      "x": 1,
+      "y": 16,
+      "width": 8,
+      "height": 16
+    },
+    "destination": {
+      "x": 24,
+      "y": 16
+    },
+    "transform": "translate",
+    "expectedVersion": 8
+  },
+  "counts": {
+    "selectedPixels": 70,
+    "contextPixels": 58,
+    "opaqueContextMatches": 58,
+    "transparentContextMatches": 0,
+    "contextMismatches": 0,
+    "contextColors": 8,
+    "unresolvedDonorPixels": 0,
+    "addedPixels": 70
+  },
+  "supportRatio": 0.4531,
+  "correct": {
+    "changed": 70,
+    "rawGroundTruthMismatch": 0,
+    "changedOutside": 0
+  },
+  "wrong": {
+    "reason": "context-mismatch",
+    "counts": {
+      "selectedPixels": 70,
+      "contextPixels": 58,
+      "opaqueContextMatches": 3,
+      "transparentContextMatches": 0,
+      "contextMismatches": 55,
+      "contextColors": 2,
+      "unresolvedDonorPixels": 0,
+      "addedPixels": 0
+    },
+    "noChanges": true
+  },
+  "flip": {
+    "reason": "context-mismatch",
+    "counts": {
+      "selectedPixels": 70,
+      "contextPixels": 58,
+      "opaqueContextMatches": 5,
+      "transparentContextMatches": 0,
+      "contextMismatches": 53,
+      "contextColors": 1,
+      "unresolvedDonorPixels": 0,
+      "addedPixels": 0
+    },
+    "noChanges": true
+  },
+  "sourceExact": true,
+  "previewReadOnly": true,
+  "approvalRequired": true,
+  "invalidFingerprintRejected": true,
+  "guardPixels": 954,
+  "archiveExact": true,
+  "projectExact": true,
+  "undoExact": true
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "width": 1440,
+    "locale": "en",
+    "fixture": "paired windows controlled missing rectangle",
+    "counts": {
+      "selectedPixels": 90,
+      "contextPixels": 324,
+      "opaqueContextMatches": 324,
+      "transparentContextMatches": 0,
+      "contextMismatches": 0,
+      "contextColors": 6,
+      "unresolvedDonorPixels": 0,
+      "addedPixels": 90
+    },
+    "supportRatio": 0.7826,
+    "rejectedMirror": "context-mismatch",
+    "groundTruthRGBAExact": true,
+    "sourceSelectionProfileUnchanged": true,
+    "consentInvalidated": true,
+    "oneUndo": true,
+    "noOverflow": true
+  },
+  {
+    "width": 390,
+    "locale": "az",
+    "fixture": "paired windows controlled missing rectangle",
+    "counts": {
+      "selectedPixels": 90,
+      "contextPixels": 324,
+      "opaqueContextMatches": 324,
+      "transparentContextMatches": 0,
+      "contextMismatches": 0,
+      "contextColors": 6,
+      "unresolvedDonorPixels": 0,
+      "addedPixels": 90
+    },
+    "supportRatio": 0.7826,
+    "rejectedMirror": "context-mismatch",
+    "groundTruthRGBAExact": true,
+    "sourceSelectionProfileUnchanged": true,
+    "consentInvalidated": true,
+    "oneUndo": true,
+    "noOverflow": true
+  }
+]

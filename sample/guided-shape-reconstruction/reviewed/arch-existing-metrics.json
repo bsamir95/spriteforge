@@ -1,0 +1,102 @@
+{
+  "correct": {
+    "changed": 70,
+    "changedOutside": 0,
+    "alphaMismatch": 0,
+    "visibleRGBAMismatch": 0,
+    "rawMismatch": 0,
+    "hiddenOnly": 0,
+    "restoredOpaque": 70
+  },
+  "wrongOffset": {
+    "offset": 22,
+    "changed": 69,
+    "changedOutside": 10,
+    "alphaMismatch": 11,
+    "visibleRGBAMismatch": 61,
+    "rawMismatch": 61,
+    "hiddenOnly": 0,
+    "restoredOpaque": 59,
+    "previewAllowed": true,
+    "committed": false,
+    "reviewTokenIssued": true
+  },
+  "sourceExact": true,
+  "previewReadOnly": true,
+  "undoExact": true,
+  "archiveExact": true,
+  "guardName": "Do not alter outside repair target",
+  "guardPixels": 954,
+  "workflowQA": {
+    "status": "Passed",
+    "visual": "Human Review Required",
+    "errors": [],
+    "warnings": [],
+    "dimensions": [
+      32,
+      32
+    ],
+    "colors": 11,
+    "outsidePalette": 11,
+    "transparent": true,
+    "orphans": 0,
+    "diagonalOnly": 0,
+    "connectivity": 4,
+    "frames": [
+      {
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "w": 32,
+          "h": 32
+        },
+        "duration": 125
+      }
+    ],
+    "rgbaBytes": 4096,
+    "visibleLayers": 1
+  },
+  "steps": [
+    {
+      "tool": "selection.create_mask",
+      "args": {
+        "assetId": "18364b86-be9",
+        "mode": "rectangle",
+        "combine": "replace",
+        "x": 4,
+        "y": 21,
+        "width": 5,
+        "height": 11
+      }
+    },
+    {
+      "tool": "selection.create_mask",
+      "args": {
+        "assetId": "18364b86-be9",
+        "mode": "rectangle",
+        "combine": "add",
+        "x": 1,
+        "y": 27,
+        "width": 3,
+        "height": 5
+      }
+    },
+    {
+      "tool": "selection.transform",
+      "args": {
+        "assetId": "18364b86-be9",
+        "layerId": "87fa04ec-47a",
+        "mode": "copy",
+        "x": 23,
+        "y": 0
+      }
+    },
+    {
+      "tool": "selection.create_mask",
+      "args": {
+        "assetId": "18364b86-be9",
+        "mode": "clear"
+      }
+    }
+  ]
+}
