@@ -1,0 +1,118 @@
+{
+  "boiler": {
+    "plain": {
+      "status": "candidate",
+      "hits": 112,
+      "spill": 0,
+      "guardSpill": 0,
+      "intended": 207,
+      "byType": {}
+    },
+    "bounded": {
+      "status": "candidate",
+      "hits": 112,
+      "spill": 0,
+      "guardSpill": 0,
+      "intended": 207,
+      "byType": {}
+    },
+    "negative": {
+      "status": "candidate",
+      "hits": 112,
+      "spill": 0,
+      "guardSpill": 0,
+      "intended": 207,
+      "byType": {}
+    }
+  },
+  "pipe": {
+    "plain": {
+      "status": "candidate",
+      "hits": 54,
+      "spill": 53,
+      "guardSpill": 0,
+      "intended": 100,
+      "byType": {
+        "wood": 43,
+        "collar": 10
+      }
+    },
+    "bounded": {
+      "status": "candidate",
+      "hits": 54,
+      "spill": 14,
+      "guardSpill": 0,
+      "intended": 100,
+      "byType": {
+        "wood": 6,
+        "collar": 8
+      }
+    },
+    "negative": {
+      "status": "candidate",
+      "hits": 54,
+      "spill": 14,
+      "guardSpill": 0,
+      "intended": 100,
+      "byType": {
+        "wood": 6,
+        "collar": 8
+      }
+    }
+  },
+  "glass": {
+    "plain": {
+      "status": "candidate",
+      "hits": 7,
+      "spill": 0,
+      "guardSpill": 0,
+      "intended": 97,
+      "byType": {}
+    },
+    "bounded": {
+      "status": "candidate",
+      "hits": 7,
+      "spill": 0,
+      "guardSpill": 0,
+      "intended": 97,
+      "byType": {}
+    },
+    "negative": {
+      "status": "candidate",
+      "hits": 7,
+      "spill": 0,
+      "guardSpill": 0,
+      "intended": 97,
+      "byType": {}
+    }
+  },
+  "collar": {
+    "plain": {
+      "status": "candidate",
+      "hits": 10,
+      "spill": 97,
+      "guardSpill": 0,
+      "intended": 21,
+      "byType": {
+        "wood": 43,
+        "pipe": 54
+      }
+    },
+    "bounded": {
+      "status": "candidate",
+      "hits": 10,
+      "spill": 0,
+      "guardSpill": 0,
+      "intended": 21,
+      "byType": {}
+    },
+    "negative": {
+      "status": "candidate",
+      "hits": 10,
+      "spill": 0,
+      "guardSpill": 0,
+      "intended": 21,
+      "byType": {}
+    }
+  }
+}

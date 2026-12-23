@@ -1,0 +1,83 @@
+{
+  "bowl": {
+    "plain": {
+      "status": "candidate",
+      "hits": 83,
+      "spill": 0,
+      "guardSpill": 0,
+      "intended": 274,
+      "byType": {}
+    },
+    "bounded": {
+      "status": "candidate",
+      "hits": 83,
+      "spill": 0,
+      "guardSpill": 0,
+      "intended": 274,
+      "byType": {}
+    },
+    "negative": {
+      "status": "candidate",
+      "hits": 83,
+      "spill": 0,
+      "guardSpill": 0,
+      "intended": 274,
+      "byType": {}
+    }
+  },
+  "coal": {
+    "plain": {
+      "status": "candidate",
+      "hits": 24,
+      "spill": 0,
+      "guardSpill": 0,
+      "intended": 88,
+      "byType": {}
+    },
+    "bounded": {
+      "status": "candidate",
+      "hits": 24,
+      "spill": 0,
+      "guardSpill": 0,
+      "intended": 88,
+      "byType": {}
+    },
+    "negative": {
+      "status": "candidate",
+      "hits": 24,
+      "spill": 0,
+      "guardSpill": 0,
+      "intended": 88,
+      "byType": {}
+    }
+  },
+  "handle": {
+    "plain": {
+      "status": "abstain",
+      "reason": "too-small",
+      "hits": 0,
+      "spill": 0,
+      "guardSpill": 0,
+      "intended": 64,
+      "byType": {}
+    },
+    "bounded": {
+      "status": "abstain",
+      "reason": "too-small",
+      "hits": 0,
+      "spill": 0,
+      "guardSpill": 0,
+      "intended": 64,
+      "byType": {}
+    },
+    "negative": {
+      "status": "abstain",
+      "reason": "too-small",
+      "hits": 0,
+      "spill": 0,
+      "guardSpill": 0,
+      "intended": 64,
+      "byType": {}
+    }
+  }
+}

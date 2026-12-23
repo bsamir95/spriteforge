@@ -1,0 +1,150 @@
+{
+  "regions": [
+    {
+      "id": "region-207",
+      "pixels": 276,
+      "counts": {
+        "wood": 118,
+        "pipe": 38,
+        "guard": 15,
+        "boiler": 63,
+        "collar": 11,
+        "glass": 31
+      }
+    },
+    {
+      "id": "region-536",
+      "pixels": 112,
+      "counts": {
+        "boiler": 112
+      }
+    },
+    {
+      "id": "region-248",
+      "pixels": 107,
+      "counts": {
+        "wood": 43,
+        "pipe": 54,
+        "collar": 10
+      }
+    },
+    {
+      "id": "region-869",
+      "pixels": 56,
+      "counts": {
+        "glass": 56
+      }
+    },
+    {
+      "id": "region-1252",
+      "pixels": 50,
+      "counts": {
+        "wood": 48,
+        "guard": 2
+      }
+    },
+    {
+      "id": "region-568",
+      "pixels": 32,
+      "counts": {
+        "wood": 32
+      }
+    },
+    {
+      "id": "region-1054",
+      "pixels": 32,
+      "counts": {
+        "boiler": 32
+      }
+    },
+    {
+      "id": "region-1372",
+      "pixels": 30,
+      "counts": {
+        "wood": 30
+      }
+    },
+    {
+      "id": "region-570",
+      "pixels": 19,
+      "counts": {
+        "wood": 19
+      }
+    },
+    {
+      "id": "region-1313",
+      "pixels": 14,
+      "counts": {
+        "wood": 14
+      }
+    },
+    {
+      "id": "region-1287",
+      "pixels": 10,
+      "counts": {
+        "wood": 10
+      }
+    },
+    {
+      "id": "region-1308",
+      "pixels": 10,
+      "counts": {
+        "wood": 10
+      }
+    },
+    {
+      "id": "region-408",
+      "pixels": 8,
+      "counts": {
+        "wood": 2,
+        "guard": 6
+      }
+    },
+    {
+      "id": "region-432",
+      "pixels": 8,
+      "counts": {
+        "pipe": 8
+      }
+    },
+    {
+      "id": "region-950",
+      "pixels": 7,
+      "counts": {
+        "glass": 7
+      }
+    },
+    {
+      "id": "region-949",
+      "pixels": 3,
+      "counts": {
+        "glass": 3
+      }
+    }
+  ],
+  "omittedPixels": 1,
+  "counts": {
+    "boiler": {
+      "hits": 144,
+      "spill": 0,
+      "intended": 207
+    },
+    "glass": {
+      "hits": 66,
+      "spill": 0,
+      "intended": 97
+    },
+    "wood": {
+      "hits": 115,
+      "spill": 0,
+      "intended": 327
+    },
+    "pipe": {
+      "hits": 8,
+      "spill": 0,
+      "intended": 100
+    }
+  },
+  "residual": 442,
+  "selected": 333
+}

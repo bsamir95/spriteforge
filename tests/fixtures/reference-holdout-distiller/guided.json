@@ -1,0 +1,112 @@
+{
+  "boiler": {
+    "plain": {
+      "status": "abstain",
+      "reason": "ambiguous-neighbor",
+      "hits": 0,
+      "spill": 0,
+      "guardSpill": 0,
+      "intended": 207,
+      "byType": {}
+    },
+    "bounded": {
+      "status": "abstain",
+      "reason": "ambiguous-neighbor",
+      "hits": 0,
+      "spill": 0,
+      "guardSpill": 0,
+      "intended": 207,
+      "byType": {}
+    },
+    "negative": {
+      "status": "abstain",
+      "reason": "ambiguous-neighbor",
+      "hits": 0,
+      "spill": 0,
+      "guardSpill": 0,
+      "intended": 207,
+      "byType": {}
+    }
+  },
+  "pipe": {
+    "plain": {
+      "status": "abstain",
+      "reason": "ambiguous-neighbor",
+      "hits": 0,
+      "spill": 0,
+      "guardSpill": 0,
+      "intended": 100,
+      "byType": {}
+    },
+    "bounded": {
+      "status": "abstain",
+      "reason": "ambiguous-neighbor",
+      "hits": 0,
+      "spill": 0,
+      "guardSpill": 0,
+      "intended": 100,
+      "byType": {}
+    },
+    "negative": {
+      "status": "abstain",
+      "reason": "ambiguous-neighbor",
+      "hits": 0,
+      "spill": 0,
+      "guardSpill": 0,
+      "intended": 100,
+      "byType": {}
+    }
+  },
+  "glass": {
+    "plain": {
+      "status": "candidate",
+      "hits": 7,
+      "spill": 0,
+      "guardSpill": 0,
+      "intended": 97,
+      "byType": {}
+    },
+    "bounded": {
+      "status": "candidate",
+      "hits": 7,
+      "spill": 0,
+      "guardSpill": 0,
+      "intended": 97,
+      "byType": {}
+    },
+    "negative": {
+      "status": "candidate",
+      "hits": 7,
+      "spill": 0,
+      "guardSpill": 0,
+      "intended": 97,
+      "byType": {}
+    }
+  },
+  "collar": {
+    "plain": {
+      "status": "candidate",
+      "hits": 6,
+      "spill": 0,
+      "guardSpill": 0,
+      "intended": 21,
+      "byType": {}
+    },
+    "bounded": {
+      "status": "candidate",
+      "hits": 6,
+      "spill": 0,
+      "guardSpill": 0,
+      "intended": 21,
+      "byType": {}
+    },
+    "negative": {
+      "status": "candidate",
+      "hits": 6,
+      "spill": 0,
+      "guardSpill": 0,
+      "intended": 21,
+      "byType": {}
+    }
+  }
+}
