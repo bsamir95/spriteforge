@@ -1,0 +1,67 @@
+# SpriteForge — inkişaf vəziyyəti və qərar jurnalı
+
+Son audit: 2026-12-23. Bu sənəd bütün aktiv iş branch-lərinin vəziyyətini göstərir. Branch-in mövcudluğu onun main-ə birləşdirildiyi və ya release edildiyi demək deyil. Yeni tapşırıqdan əvvəl jurnal, mövcud kod və testlər yoxlanmalıdır.
+
+## Məhsul məqsədi
+
+SpriteForge müxtəlif oyunlar üçün redaktə edilən 2D pixel-art assetləri, animasiyalar, tayllar və səhnələr yaratmaq üçündür; yalnız Green Valley üçün deyil. Eyni native core UI, MCP, CLI və SDK vasitəsilə istifadə edilməlidir. Texniki testlər vizual qəbulun əvəzi deyil. Stardew Valley, Fields of Mistria və peşəkar asset paketləri keyfiyyət meyarıdır, onların pikselləri kopyalanmamalıdır.
+
+## Branch xəritəsi (yoxlanmış commit-lər)
+
+| Branch | Commit | Vəziyyət |
+| --- | --- | --- |
+| work/reference-vision-provider | 38bed13 | Vision-provider təklifi, review/geri qaytarma; canlı açarla yoxlanmayıb |
+| work/terrain-pro-recovery | 31f3caa | Əvvəlki Terrain World: qıvrımlı yollar/çaylar, göl, körpü, altı kadr su animasiyası; 352 test əvvəlki hesabatda keçib |
+| work/terrain-art-quality | 3ae4251 | Terrain Pro-nun sonrakı branch-i; şərq/qərb rampası və bədii keyfiyyət qəbul edilməyib; ayrıca saxlanılır |
+| work/asset-production-pro | 41ff168 | Asset production əsasları |
+| work/terrain-macro-pilot | d421ee8 | Native raster əyri yol, dəyişən en, editable konturlar, Scene Editor-a qədər sonrakı inteqrasiya |
+| work/environment-production-pro | f559bde | Scene/path overlay, material variasiyaları və tile variant nəzarəti |
+| work/environment-production-pilot12 | d458a95 | Woodland/prop və scene mərhələsi |
+| work/environment-production-pilot13 | 0c8ec8c | Modular tikili və kənd pilotu |
+| work/environment-production-pilot14 | 5d538a8 | Miqyas, grounding və daha yetkin tikili |
+| work/environment-production-pilot15 | 88d114e | Footprint, dam və tikili konstruksiyası |
+| work/drawing-engine-pilot16 | 517de24 | Native path, alpha-lock, shade ramp; 502 test |
+| work/drawing-material-pilot17 | 57712d5 | Material mask/brush; 514 test |
+| work/drawing-pro-pilot18 | f3c1dc1 | Editable contour, portable brush preset; 526 test |
+| work/drawing-relief-pilot19 | 64b5b77 | Mask refinement, material relief, preset remap; 542 test |
+| work/coherent-style-pilot20 | 1c9a6cb | Native style scene; texniki mənbə Pilot19 ilə eyni, Godot/Phaser sınağı. Vizual keyfiyyət 7.8/10 |
+| work/pilot21-town-buildings | fdb7936 | 3 yeni fərqli editable tikili |
+| work/pilot21-native-bridge | 2c31eff | Native taxta körpü və daşın uyğunlaşdırılmış variantı |
+| work/pilot21-river | 93e823d | Statik Blob47 çay nümunəsi |
+| work/pilot21-scene | 7ffaba3 | Mini Town fixture və runtime yoxlaması |
+| work/mini-town-pilot21 | bc22397 | Birləşdirilmiş Pilot21; 5 tikili, 32 prop, 24×18 native xəritə. Godot/Phaser real keçid sınağı, 7.8/10 |
+| work/development-ledger | bu sənədin commit-i | Aktiv davam nöqtəsi; funksional dəyişiklik deyil |
+
+Əvvəlki Pilot19 tam 542/542 nəticəsinə istinad yalnız həmin istehsal kodu üçün doğrudur. Pilot20–21 dəyişiklikləri fixture və sənəddir; tam regresiya suite təkrar işləndirilməyib. Mini Town-da actual Godot və Phaser, portable reopen və deterministic PNG replay keçirilib. Phaser-də 87 yarı-şəffaf kölgə pikselində maksimum 1 kanal fərqi sənədləşdirilib.
+
+## Təkrar edilməməli səhvlər
+
+- **Çay:** 31f3caa/3ae4251-də ayrı qıvrımlı waterway mühərriki mövcuddur: core/waterway-*.js, core/terrain-world.js, public/terrain-world-panel.js və müvafiq testlər. Mini Town branch-i həmin mühərriki daxil etmir; sadə Blob47 çayı regresiyadır, yeni funksiyanı sıfırdan yazma. Köhnə branch-i müqayisə et, konfliktləri planla, əvvəl işləyən qıvrımlı sistemi uyğunlaşdır, müstəqil sınaq et. Köhnə rampaları kor-koranə köçürmə, bəyənilməyib.
+- **Tikililər:** modular Building Constructor və generator saxlanılır. Samir pilot evlərin bədii üslubunu qəbul etmir; daha çox ev variantı hazırlamaq prioritet deyil. Generator nəticələri premium asset kimi təqdim olunmamalıdır.
+- **Su:** kəskin pixel-art, əvvəlki dayaz/dərin sahil keçidləri qorunmalıdır. Süni parlaq diaqonal təkrarlar və boz bulanıq rampalar rədd edilib. Pilot21 su overlay namizədi buna görə seçilməyib.
+- **Üslub:** eyni oyun piksel sıxlığı, perspektiv, işıq istiqaməti, material rampaları, prop və personaj miqyası. Məcburi ümumi palitra remap bütün bədii problemləri həll etmir. Kiçik detalların təsadüfi səs-küyə çevrilməsinə və təkrarlanan teksturalara yol vermə.
+- **İnteqrasiya:** yeni işə başlamazdan əvvəl bütün müvafiq branch-ləri araşdır. Real fayl yoxdursa və ya branch farklıdırsa, əvvəlki funksiya yox sayılmamalıdır. Qorunan commit-lərin köhnə və yeni işlə əlaqəsi yoxlanmalıdır.
+- **Vizual QA:** actual native 1× screenshot və müqayisə, obyektin silueti, perspektiv, rəng/kontrast, material oxunaqlığı; test sayı bədii bal deyil. 8.5/10 həqiqətən əldə edilməyibsə iddia etmə. Uğursuz namizədləri yenidən işləyib nəticəni dürüst bildirmək.
+- **Git:** mərhələli commit, ayrı branch, push əvvəlində remote və local status yoxlanışı; force push, main merge və release yalnız ayrıca açıq icazə ilə. Mənbə və redaktə edilən səhnələr üçün yoxlanılmış şəxsi ehtiyat nüsxə; main və işləyən local layihəyə toxunma. Hər yeni mərhələdə bu jurnalı yenilə.
+
+## Növbəti prioritet: Pixel Art Refinement Studio
+
+PixelLab-in açıq sənədləri Pixelorama/Aseprite inteqrasiyasını, AI img generation, unzoom və rəng azaltma imkanlarını göstərir; onların xüsusi generativ modelinin daxili arxitekturasını bildiyimizi iddia etmirik. SpriteForge üçün API açarsız ilk vertikal axın:
+
+1. Native grid diaqnostikası və **Unzoom**: həqiqi integer upscale aşkarla və bərpa et; qeyri-müəyyən mixel/qeyri-bərabər şəbəkədə confidence və marker ver, məcburi bərpa etmə. 1× native şəkillərə toxunma.
+2. Adaptiv rəng azaltma: hədəf rəng sayı, seçilmiş layihə palitrası, material-aware remap və optional məhdud dithering. PNG alpha qorunsun; rəng itkiləri və preview müqayisəsi aydın olsun. Bütün seçilmiş animasiya kadrlarına ortaq palette; tile seam/pivot metadata qorunsun.
+3. Anti-alias/mixel/izolyasiya olunmuş piksel diaqnostikası və kontrollu düzəliş, delta maskası, before/after, Undo, source saxlanır.
+4. PNG/JPEG və xarici asset importundan eyni native editable nəticə; yeni və əvvəl görünməmiş prop/ev/bitki/character üzərində sınaq; şəffaf fon və material sərhədi.
+5. UI/SDK/MCP/CLI eyni core, deterministic hash; actual native 1× və kit vizual qəbul. Mövcud reference.import, style.normalize, palette.replace_color, image.cleanup, kit edit və native path alətlərini təkrar yazma.
+6. Sonra optional generative provider. Mövcud Vision provider yalnız analiz/təklifdir; bədii şəkil generasiya etmir. API açarı olmayan istifadəçi üçün lokal deterministic fallback qorunsun. Palitra/grid emalı generativ rəssamın əvəzi deyil.
+
+Rəsmi texniki meyarlar: https://www.pixellab.ai/docs/tools/unzoom-pixelart ; https://www.pixellab.ai/docs/options/color ; https://api.pixellab.ai/v2/docs ; https://www.pixellab.ai/docs/introduction-pixelorama
+
+## Mərhələ bağlananda yenilə
+
+- Tarix, məqsəd, branch və commit.
+- Əvvəlki hazır funksiya və onun reuse edilməsi.
+- Nə dəyişdi / dəyişmədi və vizual sübut.
+- Test komandası, həqiqi nəticə, yoxlanmayan hissələr.
+- Qəbul edilməyən namizəd və səbəb.
+- Sonrakı konkret iş və ehtiyat/remote vəziyyəti.
