@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {renderWorld} from '../core/terrain-world.js'
 import {digest} from '../core/store.js'
+import {prepareWorldWaterMotion,worldWaterMotionAtlas} from '../core/world-water-motion.js'
 import {png,get} from '../core/raster.js'
 const legacy=JSON.parse(readFileSync(new URL('./fixtures/legacy-terrain-landscape-31f3caa.json',import.meta.url),'utf8'))
 test('landscape additions preserve exact 31f3caa terrain, routing and legal graph edges',()=>{
@@ -24,4 +25,15 @@ test('independent level-two terrace keeps both lateral exits and top trails sepa
  for(const [a,b] of [[[2,2],[2,3]],[[2,3],[2,4]],[[7,2],[7,3]],[[7,3],[7,4]]])assert.ok(!q.metadata.links.some(([u,v])=>JSON.stringify([u,v])===JSON.stringify([a,b])))
  for(let i=0;i<q.image.data.length;i+=4)if(!q.elevatedPathMask.data[i+3])assert.equal(q.image.data.readUInt32LE(i),p.image.data.readUInt32LE(i))
  assert.throws(()=>renderWorld({...terrace,elevatedPaths:[{...path,points:[{x:48,y:64,width:10},...path.points]}]}))
+})
+
+test('independent double-level waterfall-only world blocks both cells and reserves all static pixels',()=>{
+ const {recipe}=JSON.parse(readFileSync(new URL('./fixtures/landscape-fall-only-2level.json',import.meta.url),'utf8'))
+ const w=renderWorld(recipe),p=prepareWorldWaterMotion(recipe),{frames}=worldWaterMotionAtlas(p)
+ assert.equal(w.metadata.waterfall.dropLevels,2);assert.equal(w.metadata.waterfall.dropPixels,36)
+ assert.equal(new Set(frames.map(f=>digest(f.data))).size,6)
+ assert.deepEqual(p.world.routing.data,w.routing.data)
+ assert.deepEqual(renderWorld(w.recipe).image.data,w.image.data)
+ for(const edge of w.metadata.links)for(const [x,y] of edge)assert.ok(!(x===2&&(y===1||y===2)))
+ for(let i=0;i<w.image.data.length;i+=4)if(!p.mask.data[i])for(const f of frames)assert.equal(f.data.readUInt32LE(i),w.image.data.readUInt32LE(i))
 })
