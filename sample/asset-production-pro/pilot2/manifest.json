@@ -1,0 +1,315 @@
+{
+  "purpose": "Native props at real game scale; simple backdrop, not terrain quality benchmark",
+  "palette": [
+    "#342A32",
+    "#503C42",
+    "#694936",
+    "#896047",
+    "#B47B52",
+    "#D9A36A",
+    "#EAC58A",
+    "#51505B",
+    "#6B6870",
+    "#8A8580",
+    "#ADA49A",
+    "#D1C5B0",
+    "#28483D",
+    "#3E6548",
+    "#58804D",
+    "#79A15A",
+    "#A9BC72",
+    "#633E49",
+    "#94534D",
+    "#BD7459",
+    "#DE9B70",
+    "#31535A",
+    "#47777C",
+    "#70A2A0",
+    "#A4C7B8",
+    "#B18B52",
+    "#E0B969",
+    "#F1D79A"
+  ],
+  "scene": {
+    "mapId": "32ff105b-e02",
+    "spawn": [
+      1,
+      5
+    ],
+    "blocked": [],
+    "props": [
+      {
+        "assetId": "b004bb3c-bbc",
+        "x": 83,
+        "y": 112,
+        "anchor": [
+          42,
+          84
+        ],
+        "collision": {
+          "width": 64,
+          "height": 32
+        }
+      },
+      {
+        "assetId": "6465a6a2-1ae",
+        "x": 190,
+        "y": 122,
+        "anchor": [
+          39,
+          70
+        ],
+        "collision": {
+          "width": 61,
+          "height": 15
+        }
+      },
+      {
+        "assetId": "6ee279aa-f30",
+        "x": 291,
+        "y": 127,
+        "anchor": [
+          35,
+          59
+        ],
+        "collision": {
+          "width": 43,
+          "height": 13
+        }
+      },
+      {
+        "assetId": "d90ae8e5-e98",
+        "x": 146,
+        "y": 210,
+        "anchor": [
+          26,
+          50
+        ],
+        "collision": {
+          "width": 30,
+          "height": 24
+        }
+      },
+      {
+        "assetId": "73efa1a1-22c",
+        "x": 46,
+        "y": 235,
+        "anchor": [
+          32,
+          70
+        ],
+        "collision": {
+          "width": 10,
+          "height": 12
+        }
+      },
+      {
+        "assetId": "73efa1a1-22c",
+        "x": 349,
+        "y": 83,
+        "anchor": [
+          32,
+          70
+        ],
+        "collision": {
+          "width": 10,
+          "height": 12
+        }
+      },
+      {
+        "assetId": "0ea42091-ebe",
+        "x": 352,
+        "y": 286,
+        "anchor": [
+          20,
+          25
+        ],
+        "collision": {
+          "width": 28,
+          "height": 17
+        }
+      },
+      {
+        "assetId": "1232b166-163",
+        "x": 81,
+        "y": 270,
+        "anchor": [
+          16,
+          28
+        ],
+        "collision": {
+          "width": 32,
+          "height": 6
+        }
+      },
+      {
+        "assetId": "1232b166-163",
+        "x": 113,
+        "y": 270,
+        "anchor": [
+          16,
+          28
+        ],
+        "collision": {
+          "width": 32,
+          "height": 6
+        }
+      },
+      {
+        "assetId": "1232b166-163",
+        "x": 145,
+        "y": 270,
+        "anchor": [
+          16,
+          28
+        ],
+        "collision": {
+          "width": 32,
+          "height": 6
+        }
+      },
+      {
+        "assetId": "b658961a-b51",
+        "x": 319,
+        "y": 237,
+        "anchor": [
+          32,
+          55
+        ],
+        "collisionFootprints": [
+          {
+            "dx": -18,
+            "dy": -1,
+            "width": 22,
+            "height": 8
+          },
+          {
+            "dx": 18,
+            "dy": -1,
+            "width": 18,
+            "height": 8
+          }
+        ]
+      },
+      {
+        "assetId": "0ea42091-ebe",
+        "x": 25,
+        "y": 69,
+        "anchor": [
+          20,
+          25
+        ],
+        "collision": {
+          "width": 28,
+          "height": 17
+        }
+      }
+    ]
+  },
+  "records": [
+    {
+      "role": "house",
+      "assetId": "b004bb3c-bbc",
+      "name": "Hearthstone workshop",
+      "width": 96,
+      "height": 96,
+      "anchor": [
+        42,
+        84
+      ],
+      "layerCount": 6,
+      "archiveSha256": "6747a40be0b77fcb7149379575d99d1b69e2afc51bd661347a4a6dc9173fa679"
+    },
+    {
+      "role": "well",
+      "assetId": "d90ae8e5-e98",
+      "name": "Brookside draw well",
+      "width": 52,
+      "height": 56,
+      "anchor": [
+        26,
+        50
+      ],
+      "layerCount": 7,
+      "archiveSha256": "7b8edb98a4ddc3ea180823950d3ccd7dc79db969eb56a325c2e570cecf06fce1"
+    },
+    {
+      "role": "tree",
+      "assetId": "73efa1a1-22c",
+      "name": "Meadow broadleaf",
+      "width": 64,
+      "height": 80,
+      "anchor": [
+        32,
+        70
+      ],
+      "layerCount": 5,
+      "archiveSha256": "d357981b1163f08578a94df2f97e8f2bf3d26f13dc86488df7207196ae14975f"
+    },
+    {
+      "role": "rock",
+      "assetId": "0ea42091-ebe",
+      "name": "Meadow granite",
+      "width": 40,
+      "height": 32,
+      "anchor": [
+        20,
+        25
+      ],
+      "layerCount": 4,
+      "archiveSha256": "11d7f71e01caaa735a58610d1cf3d06f44177e65e671a368ee3e9a2eb3be110d"
+    },
+    {
+      "role": "fence",
+      "assetId": "1232b166-163",
+      "name": "Oak fence straight module",
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        28
+      ],
+      "layerCount": 4,
+      "archiveSha256": "78746e95dd9a772aa07c3f56fb8745f5237a2942bf7d57a2aae193c1b05a157f"
+    },
+    {
+      "role": "market",
+      "assetId": "6465a6a2-1ae",
+      "name": "Morning Harvest Market Stall",
+      "width": 88,
+      "height": 80,
+      "anchor": [
+        39,
+        70
+      ],
+      "layerCount": 7,
+      "archiveSha256": "402b46845a1066922fab15919422e1ec1906fb911c4f5f734cf09cf78b92cc52"
+    },
+    {
+      "role": "herbalist",
+      "assetId": "6ee279aa-f30",
+      "name": "Herbalist outdoor workbench",
+      "width": 72,
+      "height": 64,
+      "anchor": [
+        35,
+        59
+      ],
+      "layerCount": 9,
+      "archiveSha256": "749188fdfec57a6982a583e5ecd4a19542c94140c9107dcaee61da7e0ec14692"
+    },
+    {
+      "role": "ruin",
+      "assetId": "b658961a-b51",
+      "name": "Mosswake ruined arch",
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        55
+      ],
+      "layerCount": 6,
+      "archiveSha256": "613778c80bf3a704dd26ba7b9ed44b1838cbc04ede9b42a9f337636bff2c376f"
+    }
+  ]
+}
