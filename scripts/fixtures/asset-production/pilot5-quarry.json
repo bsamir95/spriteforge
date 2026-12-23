@@ -1,0 +1,133 @@
+{
+  "project": "sample/asset-production-pro/pilot4/variant-families.spriteforge",
+  "review": "sample/asset-production-pro/pilot4/kit-review.json",
+  "priorManifest": "sample/asset-production-pro/pilot3/manifest.json",
+  "grid": [
+    "000000000000000000",
+    "000000000000000000",
+    "000000000000000000",
+    "000000000000000000",
+    "000000000000000000",
+    "000001111000000000",
+    "111110001111100000",
+    "000010001000111111",
+    "000000001000000000",
+    "000000001000000000",
+    "000000001000000000",
+    "000000001000000000",
+    "000000001000000000"
+  ],
+  "spawn": [
+    1,
+    6
+  ],
+  "blocked": [
+    [
+      15,
+      10
+    ]
+  ],
+  "fixed": [
+    {
+      "name": "Hearthstone workshop",
+      "x": 100,
+      "y": 120
+    },
+    {
+      "name": "Wind-bent alder",
+      "x": 195,
+      "y": 115
+    },
+    {
+      "name": "Meadow broadleaf",
+      "x": 505,
+      "y": 120
+    },
+    {
+      "name": "Dwarf juniper",
+      "x": 217,
+      "y": 333
+    },
+    {
+      "name": "Meadow granite",
+      "x": 296,
+      "y": 330
+    }
+  ],
+  "members": [
+    "Split Slate Strata Cluster",
+    "Shattered Slate Shards",
+    "Leaning Slate Fault Ridge"
+  ],
+  "brush": {
+    "points": [
+      [
+        330,
+        280
+      ],
+      [
+        390,
+        310
+      ],
+      [
+        465,
+        284
+      ],
+      [
+        500,
+        352
+      ]
+    ],
+    "radius": 65,
+    "requestedCount": 10,
+    "minSpacing": 44,
+    "seed": 43,
+    "maxNeighborDistance": 108,
+    "allowedTerrain": [
+      "0"
+    ]
+  },
+  "minAccepted": 8,
+  "regular": [
+    [
+      330,
+      265
+    ],
+    [
+      380,
+      265
+    ],
+    [
+      430,
+      265
+    ],
+    [
+      480,
+      265
+    ],
+    [
+      530,
+      265
+    ],
+    [
+      330,
+      350
+    ],
+    [
+      380,
+      350
+    ],
+    [
+      430,
+      350
+    ],
+    [
+      480,
+      350
+    ],
+    [
+      530,
+      350
+    ]
+  ]
+}
