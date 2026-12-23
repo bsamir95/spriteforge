@@ -1,0 +1,2081 @@
+{
+  "track-meadow": {
+    "mixed": {
+      "single": {
+        "metrics": {
+          "255": {
+            "counts": {
+              "46": 102
+            },
+            "pixels": 79968,
+            "meanLuma": 141.57653,
+            "stdLuma": 4.48165,
+            "meanInteriorEdgeContrast": 1.12006,
+            "highContrastEdgeShare": 0.03241,
+            "lags": {
+              "32": {
+                "pairs": 133,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "64": {
+                "pairs": 74,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "128": {
+                "pairs": 23,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "256": {
+                "pairs": 10,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              }
+            }
+          },
+          "background": {
+            "counts": {
+              "48": 735
+            },
+            "pixels": 576240,
+            "meanLuma": 123.20709,
+            "stdLuma": 2.66449,
+            "meanInteriorEdgeContrast": 0.64694,
+            "highContrastEdgeShare": 0.01653,
+            "lags": {
+              "32": {
+                "pairs": 1324,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "64": {
+                "pairs": 1180,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "128": {
+                "pairs": 946,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "256": {
+                "pairs": 658,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              }
+            }
+          }
+        },
+        "pngSha256": "cbaf73217408b5a839e4cea20cec0c019484728531fdadca439d30adddb606df",
+        "actualMapJoinsChecked": 1984
+      },
+      "neighbor": {
+        "metrics": {
+          "255": {
+            "counts": {
+              "46": 35,
+              "54": 35,
+              "55": 32
+            },
+            "pixels": 79968,
+            "meanLuma": 141.74042,
+            "stdLuma": 3.48145,
+            "meanInteriorEdgeContrast": 0.76963,
+            "highContrastEdgeShare": 0.0186,
+            "lags": {
+              "32": {
+                "pairs": 133,
+                "identicalTileShare": 0.17293,
+                "differentPixelShare": 0.18466,
+                "lumaCorrelation": 0.19404
+              },
+              "64": {
+                "pairs": 74,
+                "identicalTileShare": 0.35135,
+                "differentPixelShare": 0.13991,
+                "lumaCorrelation": 0.36838
+              },
+              "128": {
+                "pairs": 23,
+                "identicalTileShare": 0.43478,
+                "differentPixelShare": 0.12738,
+                "lumaCorrelation": 0.47122
+              },
+              "256": {
+                "pairs": 10,
+                "identicalTileShare": 0.2,
+                "differentPixelShare": 0.17372,
+                "lumaCorrelation": 0.28043
+              }
+            }
+          },
+          "background": {
+            "counts": {
+              "48": 244,
+              "49": 248,
+              "50": 243
+            },
+            "pixels": 576240,
+            "meanLuma": 123.16597,
+            "stdLuma": 2.29081,
+            "meanInteriorEdgeContrast": 0.50602,
+            "highContrastEdgeShare": 0.01059,
+            "lags": {
+              "32": {
+                "pairs": 1324,
+                "identicalTileShare": 0.16692,
+                "differentPixelShare": 0.21149,
+                "lumaCorrelation": 0.18863
+              },
+              "64": {
+                "pairs": 1180,
+                "identicalTileShare": 0.32373,
+                "differentPixelShare": 0.17339,
+                "lumaCorrelation": 0.34307
+              },
+              "128": {
+                "pairs": 946,
+                "identicalTileShare": 0.34355,
+                "differentPixelShare": 0.16564,
+                "lumaCorrelation": 0.36569
+              },
+              "256": {
+                "pairs": 658,
+                "identicalTileShare": 0.35714,
+                "differentPixelShare": 0.16517,
+                "lumaCorrelation": 0.36893
+              }
+            }
+          }
+        },
+        "pngSha256": "28858be8bfba2b8d627094a2b79f8067edfb708ec70118fae0ca5557cbb0eaa3",
+        "actualMapJoinsChecked": 1984
+      },
+      "quiet-balanced": {
+        "metrics": {
+          "255": {
+            "counts": {
+              "46": 30,
+              "54": 36,
+              "55": 36
+            },
+            "pixels": 79968,
+            "meanLuma": 141.75315,
+            "stdLuma": 3.38797,
+            "meanInteriorEdgeContrast": 0.74065,
+            "highContrastEdgeShare": 0.01747,
+            "lags": {
+              "32": {
+                "pairs": 133,
+                "identicalTileShare": 0.18797,
+                "differentPixelShare": 0.17797,
+                "lumaCorrelation": 0.18544
+              },
+              "64": {
+                "pairs": 74,
+                "identicalTileShare": 0.24324,
+                "differentPixelShare": 0.16028,
+                "lumaCorrelation": 0.27909
+              },
+              "128": {
+                "pairs": 23,
+                "identicalTileShare": 0.30435,
+                "differentPixelShare": 0.13665,
+                "lumaCorrelation": 0.38442
+              },
+              "256": {
+                "pairs": 10,
+                "identicalTileShare": 0.4,
+                "differentPixelShare": 0.11658,
+                "lumaCorrelation": 0.36802
+              }
+            }
+          },
+          "background": {
+            "counts": {
+              "48": 248,
+              "49": 235,
+              "50": 252
+            },
+            "pixels": 576240,
+            "meanLuma": 123.16444,
+            "stdLuma": 2.28349,
+            "meanInteriorEdgeContrast": 0.50388,
+            "highContrastEdgeShare": 0.01056,
+            "lags": {
+              "32": {
+                "pairs": 1324,
+                "identicalTileShare": 0.16918,
+                "differentPixelShare": 0.21173,
+                "lumaCorrelation": 0.18656
+              },
+              "64": {
+                "pairs": 1180,
+                "identicalTileShare": 0.25169,
+                "differentPixelShare": 0.1889,
+                "lumaCorrelation": 0.26979
+              },
+              "128": {
+                "pairs": 946,
+                "identicalTileShare": 0.33932,
+                "differentPixelShare": 0.16577,
+                "lumaCorrelation": 0.36325
+              },
+              "256": {
+                "pairs": 658,
+                "identicalTileShare": 0.31459,
+                "differentPixelShare": 0.17258,
+                "lumaCorrelation": 0.33518
+              }
+            }
+          }
+        },
+        "pngSha256": "e1b3a89a0d397ccb642ec61a098718220889b11fc0be66f57233437fc0f164c3",
+        "actualMapJoinsChecked": 1984
+      },
+      "quiet-weighted": {
+        "metrics": {
+          "255": {
+            "counts": {
+              "46": 8,
+              "54": 49,
+              "55": 45
+            },
+            "pixels": 79968,
+            "meanLuma": 141.80649,
+            "stdLuma": 2.98206,
+            "meanInteriorEdgeContrast": 0.62823,
+            "highContrastEdgeShare": 0.01303,
+            "lags": {
+              "32": {
+                "pairs": 133,
+                "identicalTileShare": 0.2782,
+                "differentPixelShare": 0.13315,
+                "lumaCorrelation": 0.28165
+              },
+              "64": {
+                "pairs": 74,
+                "identicalTileShare": 0.37838,
+                "differentPixelShare": 0.11573,
+                "lumaCorrelation": 0.38607
+              },
+              "128": {
+                "pairs": 23,
+                "identicalTileShare": 0.43478,
+                "differentPixelShare": 0.10271,
+                "lumaCorrelation": 0.42573
+              },
+              "256": {
+                "pairs": 10,
+                "identicalTileShare": 0.1,
+                "differentPixelShare": 0.16786,
+                "lumaCorrelation": 0.12767
+              }
+            }
+          },
+          "background": {
+            "counts": {
+              "48": 62,
+              "49": 332,
+              "50": 341
+            },
+            "pixels": 576240,
+            "meanLuma": 123.14938,
+            "stdLuma": 2.12732,
+            "meanInteriorEdgeContrast": 0.45141,
+            "highContrastEdgeShare": 0.00833,
+            "lags": {
+              "32": {
+                "pairs": 1324,
+                "identicalTileShare": 0.31042,
+                "differentPixelShare": 0.16789,
+                "lumaCorrelation": 0.30637
+              },
+              "64": {
+                "pairs": 1180,
+                "identicalTileShare": 0.35593,
+                "differentPixelShare": 0.15787,
+                "lumaCorrelation": 0.34858
+              },
+              "128": {
+                "pairs": 946,
+                "identicalTileShare": 0.41226,
+                "differentPixelShare": 0.14557,
+                "lumaCorrelation": 0.39868
+              },
+              "256": {
+                "pairs": 658,
+                "identicalTileShare": 0.43921,
+                "differentPixelShare": 0.13819,
+                "lumaCorrelation": 0.42918
+              }
+            }
+          }
+        },
+        "pngSha256": "2589c4bf30404aa1f3b86c5cf15019d082d37657ebb27e88ffba84d27eadf20a",
+        "actualMapJoinsChecked": 1984
+      }
+    },
+    "contacts": {
+      "changedActiveAtlasPixels": 450,
+      "oppositeDirectionPixels": 960,
+      "allLegalJoins": {
+        "legalRolePairs": 392,
+        "nativeVariantJoins": 642,
+        "edgePixels": 20544
+      }
+    },
+    "noContactSeams": {
+      "legalRolePairs": 392,
+      "nativeVariantJoins": 642,
+      "edgePixels": 20544
+    },
+    "full-background": {
+      "single": {
+        "metrics": {
+          "background": {
+            "counts": {
+              "48": 1024
+            },
+            "pixels": 802816,
+            "meanLuma": 123.20709,
+            "stdLuma": 2.66449,
+            "meanInteriorEdgeContrast": 0.64694,
+            "highContrastEdgeShare": 0.01653,
+            "lags": {
+              "32": {
+                "pairs": 1984,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "64": {
+                "pairs": 1920,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "128": {
+                "pairs": 1792,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "256": {
+                "pairs": 1536,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              }
+            }
+          }
+        },
+        "pngSha256": "838f19e104b9acebd36f820f9753a6de87078cf510b4d853831169a0d115d038",
+        "actualMapJoinsChecked": 1984
+      },
+      "neighbor": {
+        "metrics": {
+          "background": {
+            "counts": {
+              "48": 345,
+              "49": 337,
+              "50": 342
+            },
+            "pixels": 802816,
+            "meanLuma": 123.16554,
+            "stdLuma": 2.28967,
+            "meanInteriorEdgeContrast": 0.50578,
+            "highContrastEdgeShare": 0.0106,
+            "lags": {
+              "32": {
+                "pairs": 1984,
+                "identicalTileShare": 0.16633,
+                "differentPixelShare": 0.21174,
+                "lumaCorrelation": 0.18744
+              },
+              "64": {
+                "pairs": 1920,
+                "identicalTileShare": 0.32865,
+                "differentPixelShare": 0.1716,
+                "lumaCorrelation": 0.34792
+              },
+              "128": {
+                "pairs": 1792,
+                "identicalTileShare": 0.3365,
+                "differentPixelShare": 0.16864,
+                "lumaCorrelation": 0.35414
+              },
+              "256": {
+                "pairs": 1536,
+                "identicalTileShare": 0.32747,
+                "differentPixelShare": 0.17296,
+                "lumaCorrelation": 0.33708
+              }
+            }
+          }
+        },
+        "pngSha256": "22ba23e6131dd763bc3d91e2a8fd2ec6b97685abacbae0fc9fe9f1be5d09c8e5",
+        "actualMapJoinsChecked": 1984
+      },
+      "quiet-balanced": {
+        "metrics": {
+          "background": {
+            "counts": {
+              "48": 336,
+              "49": 340,
+              "50": 348
+            },
+            "pixels": 802816,
+            "meanLuma": 123.16482,
+            "stdLuma": 2.28327,
+            "meanInteriorEdgeContrast": 0.50359,
+            "highContrastEdgeShare": 0.01052,
+            "lags": {
+              "32": {
+                "pairs": 1984,
+                "identicalTileShare": 0.16381,
+                "differentPixelShare": 0.21311,
+                "lumaCorrelation": 0.18318
+              },
+              "64": {
+                "pairs": 1920,
+                "identicalTileShare": 0.25052,
+                "differentPixelShare": 0.18875,
+                "lumaCorrelation": 0.26995
+              },
+              "128": {
+                "pairs": 1792,
+                "identicalTileShare": 0.34821,
+                "differentPixelShare": 0.16539,
+                "lumaCorrelation": 0.36504
+              },
+              "256": {
+                "pairs": 1536,
+                "identicalTileShare": 0.34375,
+                "differentPixelShare": 0.16749,
+                "lumaCorrelation": 0.35763
+              }
+            }
+          }
+        },
+        "pngSha256": "731bb2f156104b4a674b69893cce277e95a9b6912f3d02f747e842a67c75e5fb",
+        "actualMapJoinsChecked": 1984
+      },
+      "quiet-weighted": {
+        "metrics": {
+          "background": {
+            "counts": {
+              "48": 81,
+              "49": 470,
+              "50": 473
+            },
+            "pixels": 802816,
+            "meanLuma": 123.14963,
+            "stdLuma": 2.12744,
+            "meanInteriorEdgeContrast": 0.45132,
+            "highContrastEdgeShare": 0.00831,
+            "lags": {
+              "32": {
+                "pairs": 1984,
+                "identicalTileShare": 0.30948,
+                "differentPixelShare": 0.16786,
+                "lumaCorrelation": 0.30881
+              },
+              "64": {
+                "pairs": 1920,
+                "identicalTileShare": 0.37083,
+                "differentPixelShare": 0.15376,
+                "lumaCorrelation": 0.36784
+              },
+              "128": {
+                "pairs": 1792,
+                "identicalTileShare": 0.42299,
+                "differentPixelShare": 0.14182,
+                "lumaCorrelation": 0.41663
+              },
+              "256": {
+                "pairs": 1536,
+                "identicalTileShare": 0.42578,
+                "differentPixelShare": 0.14082,
+                "lumaCorrelation": 0.41962
+              }
+            }
+          }
+        },
+        "pngSha256": "7334f49ebf55c8cfa9146f0bfa576d608885221a356fa5c96ef3aab1291077e4",
+        "actualMapJoinsChecked": 1984
+      }
+    },
+    "full-foreground": {
+      "single": {
+        "metrics": {
+          "255": {
+            "counts": {
+              "46": 900
+            },
+            "pixels": 705600,
+            "meanLuma": 141.57653,
+            "stdLuma": 4.48165,
+            "meanInteriorEdgeContrast": 1.12006,
+            "highContrastEdgeShare": 0.03241,
+            "lags": {
+              "32": {
+                "pairs": 1740,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "64": {
+                "pairs": 1680,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "128": {
+                "pairs": 1560,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "256": {
+                "pairs": 1320,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              }
+            }
+          }
+        },
+        "pngSha256": "31551d6c0cf1ecff569b870b881df66a94640000870f4ae4cab0709652fce506",
+        "actualMapJoinsChecked": 1984
+      },
+      "neighbor": {
+        "metrics": {
+          "255": {
+            "counts": {
+              "46": 297,
+              "54": 298,
+              "55": 305
+            },
+            "pixels": 705600,
+            "meanLuma": 141.74429,
+            "stdLuma": 3.45053,
+            "meanInteriorEdgeContrast": 0.75924,
+            "highContrastEdgeShare": 0.0182,
+            "lags": {
+              "32": {
+                "pairs": 1740,
+                "identicalTileShare": 0.17644,
+                "differentPixelShare": 0.17865,
+                "lumaCorrelation": 0.20439
+              },
+              "64": {
+                "pairs": 1680,
+                "identicalTileShare": 0.32917,
+                "differentPixelShare": 0.14524,
+                "lumaCorrelation": 0.35334
+              },
+              "128": {
+                "pairs": 1560,
+                "identicalTileShare": 0.33141,
+                "differentPixelShare": 0.14532,
+                "lumaCorrelation": 0.35316
+              },
+              "256": {
+                "pairs": 1320,
+                "identicalTileShare": 0.33485,
+                "differentPixelShare": 0.14543,
+                "lumaCorrelation": 0.35052
+              }
+            }
+          }
+        },
+        "pngSha256": "b68b07e8063de69a0434c45f64fd26a6da66a59ef291fe340e3524eaf78698ef",
+        "actualMapJoinsChecked": 1984
+      },
+      "quiet-balanced": {
+        "metrics": {
+          "255": {
+            "counts": {
+              "46": 297,
+              "54": 306,
+              "55": 297
+            },
+            "pixels": 705600,
+            "meanLuma": 141.74401,
+            "stdLuma": 3.45424,
+            "meanInteriorEdgeContrast": 0.76083,
+            "highContrastEdgeShare": 0.01826,
+            "lags": {
+              "32": {
+                "pairs": 1740,
+                "identicalTileShare": 0.16552,
+                "differentPixelShare": 0.18303,
+                "lumaCorrelation": 0.1803
+              },
+              "64": {
+                "pairs": 1680,
+                "identicalTileShare": 0.25238,
+                "differentPixelShare": 0.1625,
+                "lumaCorrelation": 0.27602
+              },
+              "128": {
+                "pairs": 1560,
+                "identicalTileShare": 0.33974,
+                "differentPixelShare": 0.1436,
+                "lumaCorrelation": 0.35993
+              },
+              "256": {
+                "pairs": 1320,
+                "identicalTileShare": 0.35303,
+                "differentPixelShare": 0.14088,
+                "lumaCorrelation": 0.37205
+              }
+            }
+          }
+        },
+        "pngSha256": "ec10ce5edd3be1c557c37e7af7836a39e5c98c9e9ba381d8681812cb3f6a88e8",
+        "actualMapJoinsChecked": 1984
+      },
+      "quiet-weighted": {
+        "metrics": {
+          "255": {
+            "counts": {
+              "46": 78,
+              "54": 416,
+              "55": 406
+            },
+            "pixels": 705600,
+            "meanLuma": 141.80488,
+            "stdLuma": 2.99217,
+            "meanInteriorEdgeContrast": 0.63014,
+            "highContrastEdgeShare": 0.01311,
+            "lags": {
+              "32": {
+                "pairs": 1740,
+                "identicalTileShare": 0.2908,
+                "differentPixelShare": 0.1335,
+                "lumaCorrelation": 0.27962
+              },
+              "64": {
+                "pairs": 1680,
+                "identicalTileShare": 0.36786,
+                "differentPixelShare": 0.11889,
+                "lumaCorrelation": 0.35827
+              },
+              "128": {
+                "pairs": 1560,
+                "identicalTileShare": 0.39231,
+                "differentPixelShare": 0.11499,
+                "lumaCorrelation": 0.37698
+              },
+              "256": {
+                "pairs": 1320,
+                "identicalTileShare": 0.41288,
+                "differentPixelShare": 0.11193,
+                "lumaCorrelation": 0.39115
+              }
+            }
+          }
+        },
+        "pngSha256": "621a055bb53f0fa1ce0fb95b4e1b6edcfc8bd1a7a4e95f481ff57d56a86abcd2",
+        "actualMapJoinsChecked": 1984
+      }
+    }
+  },
+  "stone-gravel": {
+    "mixed": {
+      "single": {
+        "metrics": {
+          "255": {
+            "counts": {
+              "46": 102
+            },
+            "pixels": 79968,
+            "meanLuma": 145.39297,
+            "stdLuma": 5.27161,
+            "meanInteriorEdgeContrast": 1.69048,
+            "highContrastEdgeShare": 0.06019,
+            "lags": {
+              "32": {
+                "pairs": 133,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "64": {
+                "pairs": 74,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "128": {
+                "pairs": 23,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "256": {
+                "pairs": 10,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              }
+            }
+          },
+          "background": {
+            "counts": {
+              "48": 735
+            },
+            "pixels": 576240,
+            "meanLuma": 152.96631,
+            "stdLuma": 3.50837,
+            "meanInteriorEdgeContrast": 0.86441,
+            "highContrastEdgeShare": 0.01984,
+            "lags": {
+              "32": {
+                "pairs": 1324,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "64": {
+                "pairs": 1180,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "128": {
+                "pairs": 946,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "256": {
+                "pairs": 658,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              }
+            }
+          }
+        },
+        "pngSha256": "108a851904884f1d560072e9bbec3865a4b4e5bf80b3f438a5ce60bd0871ec26",
+        "actualMapJoinsChecked": 1984
+      },
+      "neighbor": {
+        "metrics": {
+          "255": {
+            "counts": {
+              "46": 49,
+              "54": 53
+            },
+            "pixels": 79968,
+            "meanLuma": 145.2031,
+            "stdLuma": 5.22255,
+            "meanInteriorEdgeContrast": 1.57773,
+            "highContrastEdgeShare": 0.06122,
+            "lags": {
+              "32": {
+                "pairs": 133,
+                "identicalTileShare": 0.34586,
+                "differentPixelShare": 0.19941,
+                "lumaCorrelation": 0.30984
+              },
+              "64": {
+                "pairs": 74,
+                "identicalTileShare": 0.5,
+                "differentPixelShare": 0.15242,
+                "lumaCorrelation": 0.4721
+              },
+              "128": {
+                "pairs": 23,
+                "identicalTileShare": 0.52174,
+                "differentPixelShare": 0.1458,
+                "lumaCorrelation": 0.49493
+              },
+              "256": {
+                "pairs": 10,
+                "identicalTileShare": 0.5,
+                "differentPixelShare": 0.15242,
+                "lumaCorrelation": 0.47177
+              }
+            }
+          },
+          "background": {
+            "counts": {
+              "48": 364,
+              "49": 371
+            },
+            "pixels": 576240,
+            "meanLuma": 153.09398,
+            "stdLuma": 3.08235,
+            "meanInteriorEdgeContrast": 0.65571,
+            "highContrastEdgeShare": 0.01383,
+            "lags": {
+              "32": {
+                "pairs": 1324,
+                "identicalTileShare": 0.28927,
+                "differentPixelShare": 0.10153,
+                "lumaCorrelation": 0.28817
+              },
+              "64": {
+                "pairs": 1180,
+                "identicalTileShare": 0.47458,
+                "differentPixelShare": 0.07506,
+                "lumaCorrelation": 0.4726
+              },
+              "128": {
+                "pairs": 946,
+                "identicalTileShare": 0.46512,
+                "differentPixelShare": 0.07641,
+                "lumaCorrelation": 0.4635
+              },
+              "256": {
+                "pairs": 658,
+                "identicalTileShare": 0.49088,
+                "differentPixelShare": 0.07273,
+                "lumaCorrelation": 0.4893
+              }
+            }
+          }
+        },
+        "pngSha256": "4a63a206d98f6f88cfd844984c600c2409fbf69ca6251f5b6e7fefb90350b98d",
+        "actualMapJoinsChecked": 1984
+      },
+      "quiet-balanced": {
+        "metrics": {
+          "255": {
+            "counts": {
+              "46": 48,
+              "54": 54
+            },
+            "pixels": 79968,
+            "meanLuma": 145.19952,
+            "stdLuma": 5.22155,
+            "meanInteriorEdgeContrast": 1.57561,
+            "highContrastEdgeShare": 0.06124,
+            "lags": {
+              "32": {
+                "pairs": 133,
+                "identicalTileShare": 0.3609,
+                "differentPixelShare": 0.19483,
+                "lumaCorrelation": 0.32532
+              },
+              "64": {
+                "pairs": 74,
+                "identicalTileShare": 0.47297,
+                "differentPixelShare": 0.16066,
+                "lumaCorrelation": 0.44326
+              },
+              "128": {
+                "pairs": 23,
+                "identicalTileShare": 0.3913,
+                "differentPixelShare": 0.18556,
+                "lumaCorrelation": 0.35762
+              },
+              "256": {
+                "pairs": 10,
+                "identicalTileShare": 0.5,
+                "differentPixelShare": 0.15242,
+                "lumaCorrelation": 0.46966
+              }
+            }
+          },
+          "background": {
+            "counts": {
+              "48": 374,
+              "49": 361
+            },
+            "pixels": 576240,
+            "meanLuma": 153.09054,
+            "stdLuma": 3.09467,
+            "meanInteriorEdgeContrast": 0.66134,
+            "highContrastEdgeShare": 0.01399,
+            "lags": {
+              "32": {
+                "pairs": 1324,
+                "identicalTileShare": 0.36631,
+                "differentPixelShare": 0.09053,
+                "lumaCorrelation": 0.36813
+              },
+              "64": {
+                "pairs": 1180,
+                "identicalTileShare": 0.46102,
+                "differentPixelShare": 0.077,
+                "lumaCorrelation": 0.463
+              },
+              "128": {
+                "pairs": 946,
+                "identicalTileShare": 0.5074,
+                "differentPixelShare": 0.07037,
+                "lumaCorrelation": 0.50836
+              },
+              "256": {
+                "pairs": 658,
+                "identicalTileShare": 0.4848,
+                "differentPixelShare": 0.0736,
+                "lumaCorrelation": 0.48779
+              }
+            }
+          }
+        },
+        "pngSha256": "3224514d861dd434ac04f1c7cd4e6bc71d9177e6d0022e829c871559f41cf809",
+        "actualMapJoinsChecked": 1984
+      },
+      "quiet-weighted": {
+        "metrics": {
+          "255": {
+            "counts": {
+              "46": 12,
+              "54": 90
+            },
+            "pixels": 79968,
+            "meanLuma": 145.07056,
+            "stdLuma": 5.1839,
+            "meanInteriorEdgeContrast": 1.49902,
+            "highContrastEdgeShare": 0.06194,
+            "lags": {
+              "32": {
+                "pairs": 133,
+                "identicalTileShare": 0.77444,
+                "differentPixelShare": 0.06876,
+                "lumaCorrelation": 0.75837
+              },
+              "64": {
+                "pairs": 74,
+                "identicalTileShare": 0.83784,
+                "differentPixelShare": 0.04943,
+                "lumaCorrelation": 0.82604
+              },
+              "128": {
+                "pairs": 23,
+                "identicalTileShare": 0.73913,
+                "differentPixelShare": 0.07953,
+                "lumaCorrelation": 0.72077
+              },
+              "256": {
+                "pairs": 10,
+                "identicalTileShare": 0.8,
+                "differentPixelShare": 0.06097,
+                "lumaCorrelation": 0.78563
+              }
+            }
+          },
+          "background": {
+            "counts": {
+              "48": 72,
+              "49": 663
+            },
+            "pixels": 576240,
+            "meanLuma": 153.19447,
+            "stdLuma": 2.69593,
+            "meanInteriorEdgeContrast": 0.49145,
+            "highContrastEdgeShare": 0.0091,
+            "lags": {
+              "32": {
+                "pairs": 1324,
+                "identicalTileShare": 0.80438,
+                "differentPixelShare": 0.02795,
+                "lumaCorrelation": 0.74308
+              },
+              "64": {
+                "pairs": 1180,
+                "identicalTileShare": 0.82881,
+                "differentPixelShare": 0.02446,
+                "lumaCorrelation": 0.7757
+              },
+              "128": {
+                "pairs": 946,
+                "identicalTileShare": 0.80127,
+                "differentPixelShare": 0.02839,
+                "lumaCorrelation": 0.7406
+              },
+              "256": {
+                "pairs": 658,
+                "identicalTileShare": 0.81915,
+                "differentPixelShare": 0.02584,
+                "lumaCorrelation": 0.76252
+              }
+            }
+          }
+        },
+        "pngSha256": "0b178761711bbd39703bc8b94c80a3631329fc6faa113bc9b1ba81e5d64e090f",
+        "actualMapJoinsChecked": 1984
+      }
+    },
+    "contacts": {
+      "changedActiveAtlasPixels": 399,
+      "oppositeDirectionPixels": 866,
+      "allLegalJoins": {
+        "legalRolePairs": 392,
+        "nativeVariantJoins": 574,
+        "edgePixels": 18368
+      }
+    },
+    "noContactSeams": {
+      "legalRolePairs": 392,
+      "nativeVariantJoins": 574,
+      "edgePixels": 18368
+    },
+    "full-background": {
+      "single": {
+        "metrics": {
+          "background": {
+            "counts": {
+              "48": 1024
+            },
+            "pixels": 802816,
+            "meanLuma": 152.96631,
+            "stdLuma": 3.50837,
+            "meanInteriorEdgeContrast": 0.86441,
+            "highContrastEdgeShare": 0.01984,
+            "lags": {
+              "32": {
+                "pairs": 1984,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "64": {
+                "pairs": 1920,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "128": {
+                "pairs": 1792,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "256": {
+                "pairs": 1536,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              }
+            }
+          }
+        },
+        "pngSha256": "71d7675839348f35ff1d5bb6aa3b07fab7c53768ef95b7d4a5c22cf2c4546b31",
+        "actualMapJoinsChecked": 1984
+      },
+      "neighbor": {
+        "metrics": {
+          "background": {
+            "counts": {
+              "48": 512,
+              "49": 512
+            },
+            "pixels": 802816,
+            "meanLuma": 153.09278,
+            "stdLuma": 3.08667,
+            "meanInteriorEdgeContrast": 0.65768,
+            "highContrastEdgeShare": 0.01389,
+            "lags": {
+              "32": {
+                "pairs": 1984,
+                "identicalTileShare": 0.29637,
+                "differentPixelShare": 0.10052,
+                "lumaCorrelation": 0.29554
+              },
+              "64": {
+                "pairs": 1920,
+                "identicalTileShare": 0.48958,
+                "differentPixelShare": 0.07292,
+                "lumaCorrelation": 0.48868
+              },
+              "128": {
+                "pairs": 1792,
+                "identicalTileShare": 0.47433,
+                "differentPixelShare": 0.0751,
+                "lumaCorrelation": 0.4734
+              },
+              "256": {
+                "pairs": 1536,
+                "identicalTileShare": 0.50911,
+                "differentPixelShare": 0.07013,
+                "lumaCorrelation": 0.50824
+              }
+            }
+          }
+        },
+        "pngSha256": "52a124c637704705413955e6fe95a73a534a6cbf69fe5b94ae6055200e72e65b",
+        "actualMapJoinsChecked": 1984
+      },
+      "quiet-balanced": {
+        "metrics": {
+          "background": {
+            "counts": {
+              "48": 508,
+              "49": 516
+            },
+            "pixels": 802816,
+            "meanLuma": 153.09377,
+            "stdLuma": 3.08312,
+            "meanInteriorEdgeContrast": 0.65607,
+            "highContrastEdgeShare": 0.01384,
+            "lags": {
+              "32": {
+                "pairs": 1984,
+                "identicalTileShare": 0.3629,
+                "differentPixelShare": 0.09101,
+                "lumaCorrelation": 0.36007
+              },
+              "64": {
+                "pairs": 1920,
+                "identicalTileShare": 0.4599,
+                "differentPixelShare": 0.07716,
+                "lumaCorrelation": 0.4572
+              },
+              "128": {
+                "pairs": 1792,
+                "identicalTileShare": 0.51786,
+                "differentPixelShare": 0.06888,
+                "lumaCorrelation": 0.51462
+              },
+              "256": {
+                "pairs": 1536,
+                "identicalTileShare": 0.49935,
+                "differentPixelShare": 0.07152,
+                "lumaCorrelation": 0.49644
+              }
+            }
+          }
+        },
+        "pngSha256": "4844e544b173c9fbc6267299e9fe528c56a618c803bbb45d2f36a43a072302ea",
+        "actualMapJoinsChecked": 1984
+      },
+      "quiet-weighted": {
+        "metrics": {
+          "background": {
+            "counts": {
+              "48": 99,
+              "49": 925
+            },
+            "pixels": 802816,
+            "meanLuma": 153.1948,
+            "stdLuma": 2.69459,
+            "meanInteriorEdgeContrast": 0.49093,
+            "highContrastEdgeShare": 0.00909,
+            "lags": {
+              "32": {
+                "pairs": 1984,
+                "identicalTileShare": 0.80948,
+                "differentPixelShare": 0.02722,
+                "lumaCorrelation": 0.74928
+              },
+              "64": {
+                "pairs": 1920,
+                "identicalTileShare": 0.83438,
+                "differentPixelShare": 0.02366,
+                "lumaCorrelation": 0.78232
+              },
+              "128": {
+                "pairs": 1792,
+                "identicalTileShare": 0.82199,
+                "differentPixelShare": 0.02543,
+                "lumaCorrelation": 0.76603
+              },
+              "256": {
+                "pairs": 1536,
+                "identicalTileShare": 0.82552,
+                "differentPixelShare": 0.02493,
+                "lumaCorrelation": 0.77035
+              }
+            }
+          }
+        },
+        "pngSha256": "d7f12510f72c4ec63bac504bce57050de916df8a3bf91ce929a4ae3928c5a3e8",
+        "actualMapJoinsChecked": 1984
+      }
+    },
+    "full-foreground": {
+      "single": {
+        "metrics": {
+          "255": {
+            "counts": {
+              "46": 900
+            },
+            "pixels": 705600,
+            "meanLuma": 145.39297,
+            "stdLuma": 5.27161,
+            "meanInteriorEdgeContrast": 1.69048,
+            "highContrastEdgeShare": 0.06019,
+            "lags": {
+              "32": {
+                "pairs": 1740,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "64": {
+                "pairs": 1680,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "128": {
+                "pairs": 1560,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "256": {
+                "pairs": 1320,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              }
+            }
+          }
+        },
+        "pngSha256": "d332fa90a0237010e439e63319b19133afa60b9c4d47d3615ee3628475edc203",
+        "actualMapJoinsChecked": 1984
+      },
+      "neighbor": {
+        "metrics": {
+          "255": {
+            "counts": {
+              "46": 451,
+              "54": 449
+            },
+            "pixels": 705600,
+            "meanLuma": 145.21067,
+            "stdLuma": 5.22465,
+            "meanInteriorEdgeContrast": 1.58223,
+            "highContrastEdgeShare": 0.06118,
+            "lags": {
+              "32": {
+                "pairs": 1740,
+                "identicalTileShare": 0.32299,
+                "differentPixelShare": 0.20638,
+                "lumaCorrelation": 0.28616
+              },
+              "64": {
+                "pairs": 1680,
+                "identicalTileShare": 0.49881,
+                "differentPixelShare": 0.15279,
+                "lumaCorrelation": 0.47154
+              },
+              "128": {
+                "pairs": 1560,
+                "identicalTileShare": 0.49872,
+                "differentPixelShare": 0.15281,
+                "lumaCorrelation": 0.47142
+              },
+              "256": {
+                "pairs": 1320,
+                "identicalTileShare": 0.49545,
+                "differentPixelShare": 0.15381,
+                "lumaCorrelation": 0.468
+              }
+            }
+          }
+        },
+        "pngSha256": "32b0314ce3e9a5ce4dc5085730cd7bfef63db02c6646d04e668d4dd970eef2a5",
+        "actualMapJoinsChecked": 1984
+      },
+      "quiet-balanced": {
+        "metrics": {
+          "255": {
+            "counts": {
+              "46": 436,
+              "54": 464
+            },
+            "pixels": 705600,
+            "meanLuma": 145.20458,
+            "stdLuma": 5.22296,
+            "meanInteriorEdgeContrast": 1.57861,
+            "highContrastEdgeShare": 0.06121,
+            "lags": {
+              "32": {
+                "pairs": 1740,
+                "identicalTileShare": 0.35977,
+                "differentPixelShare": 0.19517,
+                "lumaCorrelation": 0.32452
+              },
+              "64": {
+                "pairs": 1680,
+                "identicalTileShare": 0.44821,
+                "differentPixelShare": 0.16821,
+                "lumaCorrelation": 0.41784
+              },
+              "128": {
+                "pairs": 1560,
+                "identicalTileShare": 0.49551,
+                "differentPixelShare": 0.15379,
+                "lumaCorrelation": 0.46776
+              },
+              "256": {
+                "pairs": 1320,
+                "identicalTileShare": 0.48636,
+                "differentPixelShare": 0.15658,
+                "lumaCorrelation": 0.45811
+              }
+            }
+          }
+        },
+        "pngSha256": "64ac560c4d54566a986964c6654258d2bcfb7ce7b690e3d6d879b1d60f989278",
+        "actualMapJoinsChecked": 1984
+      },
+      "quiet-weighted": {
+        "metrics": {
+          "255": {
+            "counts": {
+              "46": 100,
+              "54": 800
+            },
+            "pixels": 705600,
+            "meanLuma": 145.06817,
+            "stdLuma": 5.18317,
+            "meanInteriorEdgeContrast": 1.49761,
+            "highContrastEdgeShare": 0.06195,
+            "lags": {
+              "32": {
+                "pairs": 1740,
+                "identicalTileShare": 0.78046,
+                "differentPixelShare": 0.06693,
+                "lumaCorrelation": 0.76478
+              },
+              "64": {
+                "pairs": 1680,
+                "identicalTileShare": 0.81131,
+                "differentPixelShare": 0.05752,
+                "lumaCorrelation": 0.79784
+              },
+              "128": {
+                "pairs": 1560,
+                "identicalTileShare": 0.80769,
+                "differentPixelShare": 0.05862,
+                "lumaCorrelation": 0.79395
+              },
+              "256": {
+                "pairs": 1320,
+                "identicalTileShare": 0.81288,
+                "differentPixelShare": 0.05704,
+                "lumaCorrelation": 0.7995
+              }
+            }
+          }
+        },
+        "pngSha256": "aa0e7cee937a11c8ce06c31afea3cd4ef65a290251cc26e9ccf66d7a7ec02219",
+        "actualMapJoinsChecked": 1984
+      }
+    }
+  },
+  "soil-sand": {
+    "mixed": {
+      "single": {
+        "metrics": {
+          "255": {
+            "counts": {
+              "46": 102
+            },
+            "pixels": 79968,
+            "meanLuma": 123.26232,
+            "stdLuma": 2.89823,
+            "meanInteriorEdgeContrast": 0.64362,
+            "highContrastEdgeShare": 0.01389,
+            "lags": {
+              "32": {
+                "pairs": 133,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "64": {
+                "pairs": 74,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "128": {
+                "pairs": 23,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "256": {
+                "pairs": 10,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              }
+            }
+          },
+          "background": {
+            "counts": {
+              "48": 735
+            },
+            "pixels": 576240,
+            "meanLuma": 176.14268,
+            "stdLuma": 2.22276,
+            "meanInteriorEdgeContrast": 0.38715,
+            "highContrastEdgeShare": 0.00529,
+            "lags": {
+              "32": {
+                "pairs": 1324,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "64": {
+                "pairs": 1180,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "128": {
+                "pairs": 946,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "256": {
+                "pairs": 658,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              }
+            }
+          }
+        },
+        "pngSha256": "34419cb8dbad22a7ab623f8ceaff0ae3ee6657c2c247291387bbfe00fa662b29",
+        "actualMapJoinsChecked": 1984
+      },
+      "neighbor": {
+        "metrics": {
+          "255": {
+            "counts": {
+              "46": 49,
+              "54": 53
+            },
+            "pixels": 79968,
+            "meanLuma": 123.25361,
+            "stdLuma": 2.95296,
+            "meanInteriorEdgeContrast": 0.6173,
+            "highContrastEdgeShare": 0.01183,
+            "lags": {
+              "32": {
+                "pairs": 133,
+                "identicalTileShare": 0.34586,
+                "differentPixelShare": 0.1385,
+                "lumaCorrelation": 0.34645
+              },
+              "64": {
+                "pairs": 74,
+                "identicalTileShare": 0.5,
+                "differentPixelShare": 0.10587,
+                "lumaCorrelation": 0.50111
+              },
+              "128": {
+                "pairs": 23,
+                "identicalTileShare": 0.52174,
+                "differentPixelShare": 0.10126,
+                "lumaCorrelation": 0.52314
+              },
+              "256": {
+                "pairs": 10,
+                "identicalTileShare": 0.5,
+                "differentPixelShare": 0.10587,
+                "lumaCorrelation": 0.50168
+              }
+            }
+          },
+          "background": {
+            "counts": {
+              "48": 364,
+              "49": 371
+            },
+            "pixels": 576240,
+            "meanLuma": 176.11938,
+            "stdLuma": 2.11256,
+            "meanInteriorEdgeContrast": 0.35928,
+            "highContrastEdgeShare": 0.00462,
+            "lags": {
+              "32": {
+                "pairs": 1324,
+                "identicalTileShare": 0.28927,
+                "differentPixelShare": 0.08521,
+                "lumaCorrelation": 0.2783
+              },
+              "64": {
+                "pairs": 1180,
+                "identicalTileShare": 0.47458,
+                "differentPixelShare": 0.063,
+                "lumaCorrelation": 0.46603
+              },
+              "128": {
+                "pairs": 946,
+                "identicalTileShare": 0.46512,
+                "differentPixelShare": 0.06413,
+                "lumaCorrelation": 0.45657
+              },
+              "256": {
+                "pairs": 658,
+                "identicalTileShare": 0.49088,
+                "differentPixelShare": 0.06104,
+                "lumaCorrelation": 0.48272
+              }
+            }
+          }
+        },
+        "pngSha256": "87d3839ee457e0c5a6d4c63eb61193d735e4ad76f87d566cbec1e574403adb40",
+        "actualMapJoinsChecked": 1984
+      },
+      "quiet-balanced": {
+        "metrics": {
+          "255": {
+            "counts": {
+              "46": 48,
+              "54": 54
+            },
+            "pixels": 79968,
+            "meanLuma": 123.25344,
+            "stdLuma": 2.95399,
+            "meanInteriorEdgeContrast": 0.61681,
+            "highContrastEdgeShare": 0.01179,
+            "lags": {
+              "32": {
+                "pairs": 133,
+                "identicalTileShare": 0.3609,
+                "differentPixelShare": 0.13532,
+                "lumaCorrelation": 0.36215
+              },
+              "64": {
+                "pairs": 74,
+                "identicalTileShare": 0.47297,
+                "differentPixelShare": 0.11159,
+                "lumaCorrelation": 0.47464
+              },
+              "128": {
+                "pairs": 23,
+                "identicalTileShare": 0.3913,
+                "differentPixelShare": 0.12888,
+                "lumaCorrelation": 0.39214
+              },
+              "256": {
+                "pairs": 10,
+                "identicalTileShare": 0.5,
+                "differentPixelShare": 0.10587,
+                "lumaCorrelation": 0.50517
+              }
+            }
+          },
+          "background": {
+            "counts": {
+              "48": 374,
+              "49": 361
+            },
+            "pixels": 576240,
+            "meanLuma": 176.12001,
+            "stdLuma": 2.1156,
+            "meanInteriorEdgeContrast": 0.36003,
+            "highContrastEdgeShare": 0.00464,
+            "lags": {
+              "32": {
+                "pairs": 1324,
+                "identicalTileShare": 0.36631,
+                "differentPixelShare": 0.07598,
+                "lumaCorrelation": 0.35755
+              },
+              "64": {
+                "pairs": 1180,
+                "identicalTileShare": 0.46102,
+                "differentPixelShare": 0.06462,
+                "lumaCorrelation": 0.45373
+              },
+              "128": {
+                "pairs": 946,
+                "identicalTileShare": 0.5074,
+                "differentPixelShare": 0.05906,
+                "lumaCorrelation": 0.50042
+              },
+              "256": {
+                "pairs": 658,
+                "identicalTileShare": 0.4848,
+                "differentPixelShare": 0.06177,
+                "lumaCorrelation": 0.47823
+              }
+            }
+          }
+        },
+        "pngSha256": "c62a56c1196a6d2aeef3abb1cab43839de109e1baacdcaff3c48e04e466adb99",
+        "actualMapJoinsChecked": 1984
+      },
+      "quiet-weighted": {
+        "metrics": {
+          "255": {
+            "counts": {
+              "46": 12,
+              "54": 90
+            },
+            "pixels": 79968,
+            "meanLuma": 123.24752,
+            "stdLuma": 2.99057,
+            "meanInteriorEdgeContrast": 0.59894,
+            "highContrastEdgeShare": 0.01039,
+            "lags": {
+              "32": {
+                "pairs": 133,
+                "identicalTileShare": 0.77444,
+                "differentPixelShare": 0.04776,
+                "lumaCorrelation": 0.78042
+              },
+              "64": {
+                "pairs": 74,
+                "identicalTileShare": 0.83784,
+                "differentPixelShare": 0.03434,
+                "lumaCorrelation": 0.84248
+              },
+              "128": {
+                "pairs": 23,
+                "identicalTileShare": 0.73913,
+                "differentPixelShare": 0.05524,
+                "lumaCorrelation": 0.74574
+              },
+              "256": {
+                "pairs": 10,
+                "identicalTileShare": 0.8,
+                "differentPixelShare": 0.04235,
+                "lumaCorrelation": 0.80547
+              }
+            }
+          },
+          "background": {
+            "counts": {
+              "48": 72,
+              "49": 663
+            },
+            "pixels": 576240,
+            "meanLuma": 176.10105,
+            "stdLuma": 2.02141,
+            "meanInteriorEdgeContrast": 0.33735,
+            "highContrastEdgeShare": 0.0041,
+            "lags": {
+              "32": {
+                "pairs": 1324,
+                "identicalTileShare": 0.80438,
+                "differentPixelShare": 0.02345,
+                "lumaCorrelation": 0.7828
+              },
+              "64": {
+                "pairs": 1180,
+                "identicalTileShare": 0.82881,
+                "differentPixelShare": 0.02052,
+                "lumaCorrelation": 0.81006
+              },
+              "128": {
+                "pairs": 946,
+                "identicalTileShare": 0.80127,
+                "differentPixelShare": 0.02383,
+                "lumaCorrelation": 0.77975
+              },
+              "256": {
+                "pairs": 658,
+                "identicalTileShare": 0.81915,
+                "differentPixelShare": 0.02168,
+                "lumaCorrelation": 0.7992
+              }
+            }
+          }
+        },
+        "pngSha256": "ff69e589692d3ee1ada76667ebe6e333787d0413cd6268453bca2795da1ede7c",
+        "actualMapJoinsChecked": 1984
+      }
+    },
+    "contacts": {
+      "changedActiveAtlasPixels": 480,
+      "oppositeDirectionPixels": 879,
+      "allLegalJoins": {
+        "legalRolePairs": 392,
+        "nativeVariantJoins": 574,
+        "edgePixels": 18368
+      }
+    },
+    "noContactSeams": {
+      "legalRolePairs": 392,
+      "nativeVariantJoins": 574,
+      "edgePixels": 18368
+    },
+    "full-background": {
+      "single": {
+        "metrics": {
+          "background": {
+            "counts": {
+              "48": 1024
+            },
+            "pixels": 802816,
+            "meanLuma": 176.14268,
+            "stdLuma": 2.22276,
+            "meanInteriorEdgeContrast": 0.38715,
+            "highContrastEdgeShare": 0.00529,
+            "lags": {
+              "32": {
+                "pairs": 1984,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "64": {
+                "pairs": 1920,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "128": {
+                "pairs": 1792,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "256": {
+                "pairs": 1536,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              }
+            }
+          }
+        },
+        "pngSha256": "b3cf3b1ee3d837ef4a9e719f30c2f68f9574699ef7475e443e414d06dd0cb2d0",
+        "actualMapJoinsChecked": 1984
+      },
+      "neighbor": {
+        "metrics": {
+          "background": {
+            "counts": {
+              "48": 512,
+              "49": 512
+            },
+            "pixels": 802816,
+            "meanLuma": 176.1196,
+            "stdLuma": 2.11362,
+            "meanInteriorEdgeContrast": 0.35955,
+            "highContrastEdgeShare": 0.00463,
+            "lags": {
+              "32": {
+                "pairs": 1984,
+                "identicalTileShare": 0.29637,
+                "differentPixelShare": 0.08436,
+                "lumaCorrelation": 0.2856
+              },
+              "64": {
+                "pairs": 1920,
+                "identicalTileShare": 0.48958,
+                "differentPixelShare": 0.0612,
+                "lumaCorrelation": 0.48166
+              },
+              "128": {
+                "pairs": 1792,
+                "identicalTileShare": 0.47433,
+                "differentPixelShare": 0.06303,
+                "lumaCorrelation": 0.46617
+              },
+              "256": {
+                "pairs": 1536,
+                "identicalTileShare": 0.50911,
+                "differentPixelShare": 0.05886,
+                "lumaCorrelation": 0.50149
+              }
+            }
+          }
+        },
+        "pngSha256": "5057b3694b8aadfb50bd8db442f1d5fdb89be6b704d1ac32033cf059d01fbe89",
+        "actualMapJoinsChecked": 1984
+      },
+      "quiet-balanced": {
+        "metrics": {
+          "background": {
+            "counts": {
+              "48": 508,
+              "49": 516
+            },
+            "pixels": 802816,
+            "meanLuma": 176.11942,
+            "stdLuma": 2.11275,
+            "meanInteriorEdgeContrast": 0.35933,
+            "highContrastEdgeShare": 0.00462,
+            "lags": {
+              "32": {
+                "pairs": 1984,
+                "identicalTileShare": 0.3629,
+                "differentPixelShare": 0.07639,
+                "lumaCorrelation": 0.35239
+              },
+              "64": {
+                "pairs": 1920,
+                "identicalTileShare": 0.4599,
+                "differentPixelShare": 0.06476,
+                "lumaCorrelation": 0.45087
+              },
+              "128": {
+                "pairs": 1792,
+                "identicalTileShare": 0.51786,
+                "differentPixelShare": 0.05781,
+                "lumaCorrelation": 0.5095
+              },
+              "256": {
+                "pairs": 1536,
+                "identicalTileShare": 0.49935,
+                "differentPixelShare": 0.06003,
+                "lumaCorrelation": 0.49084
+              }
+            }
+          }
+        },
+        "pngSha256": "aa3c68fa6e1d91e34bc1cf35f3707c2399f965104eb2e6cc9cc17d50a118f478",
+        "actualMapJoinsChecked": 1984
+      },
+      "quiet-weighted": {
+        "metrics": {
+          "background": {
+            "counts": {
+              "48": 99,
+              "49": 925
+            },
+            "pixels": 802816,
+            "meanLuma": 176.10099,
+            "stdLuma": 2.02111,
+            "meanInteriorEdgeContrast": 0.33728,
+            "highContrastEdgeShare": 0.0041,
+            "lags": {
+              "32": {
+                "pairs": 1984,
+                "identicalTileShare": 0.80948,
+                "differentPixelShare": 0.02284,
+                "lumaCorrelation": 0.78833
+              },
+              "64": {
+                "pairs": 1920,
+                "identicalTileShare": 0.83438,
+                "differentPixelShare": 0.01986,
+                "lumaCorrelation": 0.81606
+              },
+              "128": {
+                "pairs": 1792,
+                "identicalTileShare": 0.82199,
+                "differentPixelShare": 0.02134,
+                "lumaCorrelation": 0.8023
+              },
+              "256": {
+                "pairs": 1536,
+                "identicalTileShare": 0.82552,
+                "differentPixelShare": 0.02092,
+                "lumaCorrelation": 0.80615
+              }
+            }
+          }
+        },
+        "pngSha256": "8296d972e28458464be3a013dd58115117b3bd9aa2664716e42d78e8ca1b6732",
+        "actualMapJoinsChecked": 1984
+      }
+    },
+    "full-foreground": {
+      "single": {
+        "metrics": {
+          "255": {
+            "counts": {
+              "46": 900
+            },
+            "pixels": 705600,
+            "meanLuma": 123.26232,
+            "stdLuma": 2.89823,
+            "meanInteriorEdgeContrast": 0.64362,
+            "highContrastEdgeShare": 0.01389,
+            "lags": {
+              "32": {
+                "pairs": 1740,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "64": {
+                "pairs": 1680,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "128": {
+                "pairs": 1560,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              },
+              "256": {
+                "pairs": 1320,
+                "identicalTileShare": 1,
+                "differentPixelShare": 0,
+                "lumaCorrelation": 1
+              }
+            }
+          }
+        },
+        "pngSha256": "cb9e2393e1f8b939b12eb60b76295309fa417459e97b4013d48f202a161b5994",
+        "actualMapJoinsChecked": 1984
+      },
+      "neighbor": {
+        "metrics": {
+          "255": {
+            "counts": {
+              "46": 451,
+              "54": 449
+            },
+            "pixels": 705600,
+            "meanLuma": 123.25395,
+            "stdLuma": 2.9508,
+            "meanInteriorEdgeContrast": 0.61835,
+            "highContrastEdgeShare": 0.01191,
+            "lags": {
+              "32": {
+                "pairs": 1740,
+                "identicalTileShare": 0.32299,
+                "differentPixelShare": 0.14335,
+                "lumaCorrelation": 0.32282
+              },
+              "64": {
+                "pairs": 1680,
+                "identicalTileShare": 0.49881,
+                "differentPixelShare": 0.10612,
+                "lumaCorrelation": 0.49868
+              },
+              "128": {
+                "pairs": 1560,
+                "identicalTileShare": 0.49872,
+                "differentPixelShare": 0.10614,
+                "lumaCorrelation": 0.49864
+              },
+              "256": {
+                "pairs": 1320,
+                "identicalTileShare": 0.49545,
+                "differentPixelShare": 0.10683,
+                "lumaCorrelation": 0.49534
+              }
+            }
+          }
+        },
+        "pngSha256": "7db4da0b2c7bf65c7b82a376da0126334f7772845a5e67e547758cc580ab20cb",
+        "actualMapJoinsChecked": 1984
+      },
+      "quiet-balanced": {
+        "metrics": {
+          "255": {
+            "counts": {
+              "46": 436,
+              "54": 464
+            },
+            "pixels": 705600,
+            "meanLuma": 123.25368,
+            "stdLuma": 2.95254,
+            "meanInteriorEdgeContrast": 0.61751,
+            "highContrastEdgeShare": 0.01184,
+            "lags": {
+              "32": {
+                "pairs": 1740,
+                "identicalTileShare": 0.35977,
+                "differentPixelShare": 0.13556,
+                "lumaCorrelation": 0.36034
+              },
+              "64": {
+                "pairs": 1680,
+                "identicalTileShare": 0.44821,
+                "differentPixelShare": 0.11683,
+                "lumaCorrelation": 0.44869
+              },
+              "128": {
+                "pairs": 1560,
+                "identicalTileShare": 0.49551,
+                "differentPixelShare": 0.10682,
+                "lumaCorrelation": 0.49592
+              },
+              "256": {
+                "pairs": 1320,
+                "identicalTileShare": 0.48636,
+                "differentPixelShare": 0.10875,
+                "lumaCorrelation": 0.48677
+              }
+            }
+          }
+        },
+        "pngSha256": "aeb2861012b2de1bed0a450bf56e87e1d2348911baeb3dcb9def536ee919a53f",
+        "actualMapJoinsChecked": 1984
+      },
+      "quiet-weighted": {
+        "metrics": {
+          "255": {
+            "counts": {
+              "46": 100,
+              "54": 800
+            },
+            "pixels": 705600,
+            "meanLuma": 123.24742,
+            "stdLuma": 2.99124,
+            "meanInteriorEdgeContrast": 0.5986,
+            "highContrastEdgeShare": 0.01036,
+            "lags": {
+              "32": {
+                "pairs": 1740,
+                "identicalTileShare": 0.78046,
+                "differentPixelShare": 0.04648,
+                "lumaCorrelation": 0.78632
+              },
+              "64": {
+                "pairs": 1680,
+                "identicalTileShare": 0.81131,
+                "differentPixelShare": 0.03995,
+                "lumaCorrelation": 0.81634
+              },
+              "128": {
+                "pairs": 1560,
+                "identicalTileShare": 0.80769,
+                "differentPixelShare": 0.04072,
+                "lumaCorrelation": 0.81284
+              },
+              "256": {
+                "pairs": 1320,
+                "identicalTileShare": 0.81288,
+                "differentPixelShare": 0.03962,
+                "lumaCorrelation": 0.8179
+              }
+            }
+          }
+        },
+        "pngSha256": "05350f335cf2e42fe7c7ecd0c0774b0b4e58f8646c85f07d6b4bdb6c551c6f2b",
+        "actualMapJoinsChecked": 1984
+      }
+    }
+  },
+  "integrated": {
+    "mapId": "59270538-018",
+    "override": {
+      "x": 3,
+      "y": 1,
+      "tileId": 48
+    },
+    "originalTileId": 49,
+    "nativeMapSha256": "ea0aaabf65a452bdcea74d2ef3abec8e4fc28e0a19b9113afd997ba0489cd460",
+    "atlasSha256": "922895996e3de7a16afc2e7b8edcf88727006b580dc97f8827b2762f6045269c",
+    "TiledJSONExact": true,
+    "portableProjectExact": true,
+    "tilesetZipExact": true,
+    "godot": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nPASS: native editable blob47 resource retains 1024 placed cells, all 47 Terrain Connect masks, 9 weighted compatible tile entries; Godot selected multiple graphics for 4 masks.",
+    "phaser": {
+      "nativeCells": 1024,
+      "rgbaFramebufferPixels": 1048576,
+      "sha256": "ccd36edb218a35f66d0bb9bc809d076df06c4c4cc831aa5ab31ab20df22c301d",
+      "blockers": 1
+    }
+  }
+}
