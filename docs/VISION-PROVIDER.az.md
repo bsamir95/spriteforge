@@ -20,6 +20,23 @@ README, Git və MCP çağırışında açar yazılmır.
 | OpenAI-compatible Chat Completions | `SPRITEFORGE_VISION_PROVIDER=openai-compatible`, `SPRITEFORGE_VISION_MODEL`, `SPRITEFORGE_VISION_API_KEY`, `SPRITEFORGE_VISION_ENDPOINT` (tam HTTPS chat completions ünvanı) |
 | Lokal test endpoint | Yalnız etibarlı proses quruluşunda loopback HTTP üçün `SPRITEFORGE_VISION_ALLOW_LOCAL_HTTP=1`; uzaq HTTP ünvanı icazəli deyil. |
 
+Windows PowerShell-də nümunə (real model adı öz hesabınızda
+dəstəklənən görüntü modelidir; açar terminalda gizli soruşulur):
+
+```powershell
+$env:SPRITEFORGE_VISION_PROVIDER = "openai"
+$env:SPRITEFORGE_VISION_MODEL = Read-Host "Vision model"
+$secure = Read-Host "Vision API key" -AsSecureString
+$env:SPRITEFORGE_VISION_API_KEY = [System.Net.NetworkCredential]::new("", $secure).Password
+Remove-Variable secure
+npm start
+```
+
+Proses bağlandıqda həmin mühit başqa proqramlara avtomatik yazılmır.
+Sonda cari PowerShell mühitindən açarı silmək üçün
+`Remove-Item Env:SPRITEFORGE_VISION_API_KEY` istifadə edin. API açarını
+söhbətdə göndərmək lazım deyil.
+
 Mühiti qurduqdan sonra SpriteForge-u yenidən başladın. Açarı terminal
 tarixçəsinə, ekran görüntüsünə və söhbətə yerləşdirməyin. Config
 olmayan, model dəstəklənməyən və ya etibarsız endpoint-də lokal axın
