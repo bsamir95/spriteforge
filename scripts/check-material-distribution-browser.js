@@ -1,0 +1,135 @@
+import assert from 'node:assert/strict'
+import {readFile,mkdir,writeFile} from 'node:fs/promises'
+import {resolve,join} from 'node:path'
+import {chromium} from 'playwright'
+import {unzipSync} from 'fflate'
+import {testServer} from './test-server.js'
+const output=resolve(process.argv[2]??'output/material-distribution-browser')
+await mkdir(output,{recursive:true})
+const grid=['000000000000','000000000000','001111111100','001111111100','001111111100','001111111100','001111111100','000000000000','000000000000','000000000000']
+const source=new URL('../sample/asset-production-pro/pilot10-quiet-materials/',import.meta.url)
+const upload=async name=>({name:name+'.png',mimeType:'image/png',buffer:await readFile(new URL(name+'.png',source))})
+const fixtures=Object.fromEntries(await Promise.all(Object.entries({baseForeground:['quiet-track-a'],baseBackground:['quiet-meadow-a'],foregroundVariantPngs:['quiet-track-b','quiet-track-c'],backgroundVariantPngs:['quiet-meadow-b','quiet-meadow-c']}).map(async ([name,files])=>[name,await Promise.all(files.map(upload))])))
+const server=await testServer()
+let browser
+try {
+ browser=await chromium.launch({executablePath:process.env.SPRITEFORGE_BROWSER_PATH||process.env.CHROMIUM||undefined})
+ const page=await browser.newPage({viewport:{width:1440,height:960}})
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(20000)
+ const d=page.getByRole('dialog'),button=name=>d.getByRole('button',{name,exact:true})
+ const ready=()=>d.getByText('Preview ready.',{exact:true}).waitFor()
+ const wait=(tool,predicate=()=>true,p=page)=>p.waitForResponse(r=>r.url()===server.url+'/api/call'&&r.request().method()==='POST'&&r.request().postDataJSON()?.tool===tool&&predicate(r.request().postDataJSON().args))
+ const read=async event=>{const r=await(await event).json();assert.ok(r.ok,r.error?.message);return r}
+ const version=async()=> (await(await page.request.get(server.url+'/api/version')).json()).version
+ async function open(p=page,az=false){await p.getByRole('button',{name:az?'Mühit':'Environment',exact:true}).click();await p.getByRole('dialog').getByRole('button',{name:az?'Tayl dəsti yaradıcısı':'Tileset Creator',exact:true}).click();await p.getByRole('dialog').getByText(az?'Önizləmə hazırdır.':'Preview ready.',{exact:true}).waitFor()}
+ async function fields(dialog,az=false){
+  const rows=dialog.locator('[name=terrainRows]')
+  await dialog.getByText(az?'Xəritə sətirlərini dəyiş (0 və ya 1)':'Edit map rows (0 or 1)',{exact:true}).click()
+  await rows.fill(grid.join('\n'))
+  await dialog.locator('#base-tiles-panel summary').first().click()
+  await dialog.locator('#base-variants-panel summary').first().click()
+  for(const [name,files] of Object.entries(fixtures)){await dialog.locator('[name='+name+']').setInputFiles(files);await dialog.locator('#'+name+'-feedback[data-state=ready]').waitFor()}
+  await dialog.locator('#base-boundary-panel summary').first().click()
+  await dialog.locator('#base-boundary-panel details summary').click()
+ }
+ const find=(name,dialog=d)=>dialog.locator('[name='+name+']')
+ await page.goto(server.url);await open();await fields(d)
+ const start=await version(),gen=button('Generate 47-tile atlas')
+ // Existing single accent/neighbor behavior stays explicit and unchanged.
+ await find('baseBoundaryStrength').selectOption({value:'2'});await find('baseContactSide').selectOption('foreground');await find('baseContactColor').fill('#94775c')
+ let generated=wait('tileset.preview',a=>!!a.baseTiles);await gen.click();const legacy=await read(generated);await ready()
+ assert.equal(legacy.result.tileset.authored.distribution,'neighbor');assert.equal(legacy.result.tileset.authored.variantWeights,undefined)
+ assert.deepEqual(legacy.result.tileset.authored.boundary.contact,{side:'foreground',color:'#94775c'})
+ assert.equal(legacy.result.tileset.authored.boundary.contactProfile,undefined)
+ await d.locator('#base-tiles-panel summary').first().click()
+ await find('baseDistribution').selectOption('quiet')
+ await find('baseForegroundWeights').fill('1,2')
+ await gen.click();await d.locator('#base-tile-remedy').filter({hasText:/exactly 3 whole weights/}).waitFor()
+ assert.equal(await version(),start)
+ await find('baseForegroundWeights').fill('1,3,3')
+ // Empty second side uses displayed default [3,3,1].
+ assert.equal(await find('baseBackgroundWeights').getAttribute('placeholder'),'3, 3, 1')
+ await find('baseContactSide').selectOption('profile')
+ await gen.click();await d.locator('#base-tile-remedy').filter({hasText:/at least one contact profile color/}).waitFor()
+ await find('baseProfileLight').selectOption('nw');await find('baseProfileDensity').selectOption('balanced')
+ await find('baseProfileForegroundColor').fill('#94775c');await find('baseProfileForegroundFacing').selectOption('shadow')
+ await find('baseProfileBackgroundColor').fill('#7c9765');await find('baseProfileBackgroundFacing').selectOption('light')
+ await d.locator('#base-contact-profile').evaluate(el=>el.scrollIntoView({block:'center'}))
+ await page.screenshot({path:join(output,'directional-contact-controls.png')})
+ await d.locator('#base-quiet-controls').evaluate(el=>el.scrollIntoView({block:'center'}))
+ await page.screenshot({path:join(output,'quiet-weight-controls.png')})
+ generated=wait('tileset.preview',a=>!!a.baseTiles);await gen.click()
+ const p=await generated,request=p.request().postDataJSON().args.baseTiles
+ assert.equal(request.distribution,'quiet');assert.deepEqual(request.variantWeights,{foreground:[1,3,3],background:[3,3,1]})
+ const profile={light:'nw',density:'balanced',foreground:{color:'#94775c',facing:'shadow'},background:{color:'#7c9765',facing:'light'}}
+ assert.deepEqual(request.boundary.contactProfile,profile);assert.equal(request.boundary.contact,undefined)
+ const actual=await read(Promise.resolve(p));await ready()
+ const contract=actual.result.tileset.authored
+ assert.equal(contract.distribution,'quiet');assert.deepEqual(contract.variantWeights,request.variantWeights)
+ assert.deepEqual(contract.boundary.contactProfile,profile);assert.equal(contract.boundary.contact,undefined)
+ assert.equal(actual.result.validation.seams,0);assert.notEqual(actual.result.data,legacy.result.data)
+ assert.equal(await version(),start)
+ // Actual rendered source, not screenshot resampling.
+ await d.getByText('Native-size preview (1×)',{exact:true}).click()
+ const native=d.locator('#terrain-native-preview img')
+ await native.evaluate(el=>el.decode())
+ const size=await native.evaluate(el=>({natural:[el.naturalWidth,el.naturalHeight],rendered:[el.getBoundingClientRect().width,el.getBoundingClientRect().height]}))
+ assert.deepEqual(size,{natural:[384,320],rendered:[384,320]})
+ assert.equal(await native.getAttribute('src'),'data:image/png;base64,'+actual.result.data)
+ await native.evaluate(el=>el.scrollIntoView({block:'center'}));await page.screenshot({path:join(output,'native-render-1x.png')})
+ await writeFile(join(output,'actual-native.png'),Buffer.from(actual.result.data,'base64'))
+ let pending=wait('tileset.preview',a=>!!a.authored)
+ await button('Preview terrain').click();const re=await read(pending);await ready()
+ assert.deepEqual(re.result,actual.result)
+ // Existing manual variant override works under quiet selection and survives replay.
+ const brush=find('terrainBrush'),variant=find('terrainVariant')
+ await brush.selectOption('inspect');await d.locator('[data-terrain-cell="5,4"]').click();await variant.waitFor()
+ const current=actual.result.map.cells[4*12+5]
+ const choice=actual.result.tileset.tiles.find(v=>v.mask===255&&v.id!==current).id
+ pending=wait('tileset.preview',a=>a.variantOverrides?.length===1)
+ await variant.selectOption(String(choice));const manual=await read(pending);await ready()
+ assert.equal(manual.result.map.cells[4*12+5],choice);assert.deepEqual(manual.result.tileset.authored,contract)
+ await d.locator('#terrain-variant-control').scrollIntoViewIfNeeded();await page.screenshot({path:join(output,'quiet-manual-variant.png')})
+ const download=page.waitForEvent('download');await button('Download tileset ZIP').click()
+ const zipped=await readFile(await(await download).path()),files=unzipSync(zipped)
+ assert.deepEqual(JSON.parse(Buffer.from(files['tileset.json'])).authored,contract)
+ assert.deepEqual(JSON.parse(Buffer.from(files['map.json'])),manual.result.map)
+ assert.equal(await version(),start)
+ await writeFile(join(output,'material-quiet-proof.zip'),zipped)
+ const saving=wait('tileset.save');await button('Save editable tileset').click();const saved=await read(saving)
+ await d.getByText('Editable tileset saved to Asset Library.',{exact:true}).waitFor();assert.equal(saved.version,start+1)
+ await button('Close').click();await open()
+ pending=wait('tileset.preview',a=>a.assetId===saved.result.assetId)
+ await button('Use selected tilemap layout').click();const reopened=await read(pending);await ready()
+ assert.deepEqual(reopened.result.map,manual.result.map);assert.deepEqual(reopened.result.tileset.authored,contract);assert.equal(reopened.result.data,manual.result.data)
+ await d.getByText('Import tileset ZIP',{exact:true}).click()
+ pending=wait('tileset.import')
+ await d.getByLabel('Open tileset ZIP',{exact:true}).setInputFiles({name:'material-quiet.zip',mimeType:'application/zip',buffer:zipped})
+ const imported=await read(pending);await d.getByText('Tileset imported as editable assets.',{exact:true}).waitFor()
+ const reread=await(await page.request.post(server.url+'/api/call',{data:{tool:'tileset.preview',args:{assetId:imported.result.assetId}}})).json();assert.ok(reread.ok,reread.error?.message)
+ assert.deepEqual(reread.result.map,manual.result.map);assert.deepEqual(reread.result.tileset.authored,contract);assert.equal(reread.result.data,manual.result.data)
+ assert.deepEqual(errors,[])
+ // A real AZ390 narrow viewport with real source upload and default quiet weights.
+ const az=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true})
+ const ae=[];az.on('pageerror',e=>ae.push(e.message))
+ await az.addInitScript(()=>localStorage.setItem('spriteforge.preferences',JSON.stringify({language:'az'})))
+ await az.goto(server.url);await open(az,true)
+ const ad=az.getByRole('dialog')
+ await fields(ad,true)
+ await find('baseDistribution',ad).selectOption('quiet');await find('baseBoundaryStrength',ad).selectOption({value:'2'})
+ await find('baseContactSide',ad).selectOption('profile');await find('baseProfileForegroundColor',ad).fill('#94775c')
+ await ad.locator('#base-quiet-controls').evaluate(el=>el.scrollIntoView({block:'center'}));await az.screenshot({path:join(output,'quiet-controls-az390.png')})
+ await ad.locator('#base-contact-profile').evaluate(el=>el.scrollIntoView({block:'center'}));await az.screenshot({path:join(output,'directional-controls-az390.png')})
+ const azGenerated=wait('tileset.preview',a=>!!a.baseTiles,az)
+ await ad.locator('[data-terrain=baseTiles]').click();const ar=await read(azGenerated)
+ assert.deepEqual(ar.result.tileset.authored.variantWeights,{foreground:[3,3,1],background:[3,3,1]})
+ assert.equal(ar.result.tileset.authored.boundary.contactProfile.foreground.color,'#94775c')
+ await ad.getByText('Önizləmə hazırdır.',{exact:true}).waitFor()
+ await ad.locator('#terrain-native-preview summary').click()
+ const ni=ad.locator('#terrain-native-preview img');await ni.evaluate(el=>el.decode())
+ assert.equal(await ni.evaluate(el=>el.getBoundingClientRect().width),384)
+ assert.ok(await az.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+ assert.deepEqual(ae,[])
+ await writeFile(join(output,'report.json'),JSON.stringify({desktop:true,az390:true,legacyPreserved:true,quietWeights:request.variantWeights,contactProfile:profile,native1x:size,manualOverride:true,saveReopen:true,zipRoundtrip:true,previewReadonly:true,rejectedInvalidControls:true,seams:actual.result.validation.seams,errors},null,2))
+ console.log('Material and quiet distribution browser: legacy, invalid inputs, dual profile, explicit and default weights, real 1x, manual override, ZIP/save/reopen and AZ390 passed')
+}finally{await browser?.close();await server.stop()}

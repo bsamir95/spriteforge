@@ -63,7 +63,13 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     '<p class="muted">' + label('Add up to three distinct 32 × 32 PNGs per material. Every alternate must match its primary tile on all four outer edges. Only the interior artwork should differ.') + '</p>' +
     variantField('foregroundVariantPngs', 'Foreground alternate PNGs') +
     variantField('backgroundVariantPngs', 'Background alternate PNGs') +
-    '<p class="muted">' + label('The atlas has seven alternate slots. Your own textures take priority over automatic alternatives. The preview distributes matching tiles to reduce adjacent repeats.') + '</p></details>' +
+    '<p class="muted">' + label('The atlas has seven alternate slots. Your own textures take priority over automatic alternatives. The preview distributes matching tiles to reduce adjacent repeats.') + '</p>' +
+    '<label class="control">' + label('Texture distribution') + '<select name="baseDistribution"><option value="neighbor">' + label('Reduce adjacent repeats') +
+    '</option><option value="quiet">' + label('Quiet texture distribution') + '</option></select></label>' +
+    '<section id="base-quiet-controls" hidden><p class="muted">' + label('Quiet distribution uses manual alternate textures. Lower weights make rare details less frequent; higher weights allow calm tiles to repeat naturally.') + '</p>' +
+    '<div class="split"><label class="control">' + label('Foreground relative weights') + '<input name="baseForegroundWeights" maxlength="15" autocomplete="off"></label>' +
+    '<label class="control">' + label('Background relative weights') + '<input name="baseBackgroundWeights" maxlength="15" autocomplete="off"></label></div>' +
+    '<p class="muted">' + label('Enter comma-separated whole numbers 1–8: primary texture first, then alternatives in upload order. Leave blank for the shown defaults. Weights are preferences, not exact percentages. Use at most half the highest weight for a sparse accent. The tool does not detect quiet artwork automatically.') + '</p></section></details>' +
     '<details id="base-boundary-panel"><summary>' + label('Natural material boundary') + '</summary>' +
     '<p class="muted">' + label('Shape the material edge inside each tile without moving shared borders. Compare the preview before saving. This is still a 32 px tile grid, not a freeform path.') + '</p>' +
     '<div class="split"><label class="control">' + label('Boundary strength') +
@@ -73,13 +79,20 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     label('Enter up to eight existing hex colors per material, separated by commas. The boundary follows clusters of those colors; no new colors are created.') + '</p>' +
     '<label class="control">' + label('Foreground guide colors') + '<input name="baseForegroundGuides" placeholder="#A68A6B, #B69A78" maxlength="95" autocomplete="off"></label>' +
     '<label class="control">' + label('Background guide colors') + '<input name="baseBackgroundGuides" placeholder="#68845A, #7C9765" maxlength="95" autocomplete="off"></label>' +
-    '<div class="split"><label class="control">' + label('Contact accent (optional)') + '<select name="baseContactSide" aria-label="' + label('Contact accent (optional)') + '"><option value="">' + label('None') + '</option><option value="foreground">' + label('Foreground') + '</option><option value="background">' + label('Background') + '</option></select></label>' +
-    '<label class="control">' + label('Existing accent color') + '<input name="baseContactColor" placeholder="#845748" maxlength="7" autocomplete="off"></label></div>' +
-    '<p class="muted">' + label('A restrained one-pixel edge accent uses a color already present in the selected material.') + '</p></details></details>' +
+    '<div class="split"><label class="control">' + label('Contact accent (optional)') + '<select name="baseContactSide" aria-label="' + label('Contact accent (optional)') + '"><option value="">' + label('None') + '</option><option value="foreground">' + label('Foreground') + '</option><option value="background">' + label('Background') + '</option><option value="profile">' + label('Directional material contact') + '</option></select></label>' +
+    '<label class="control" id="base-legacy-color">' + label('Existing accent color') + '<input name="baseContactColor" placeholder="#845748" maxlength="7" autocomplete="off"></label></div>' +
+    '<p class="muted" id="base-legacy-hint">' + label('A restrained one-pixel edge accent uses a color already present in the selected material.') + '</p>' +
+    '<section id="base-contact-profile" hidden><p class="muted">' + label('Choose a light direction and sparse or balanced accents. Enter an existing color for each material you want to accent. A blank color disables that side.') + '</p>' +
+    '<div class="split"><label class="control">' + label('Contact light direction') + '<select name="baseProfileLight"><option value="nw">' + label('Northwest') + '</option><option value="ne">' + label('Northeast') + '</option><option value="sw">' + label('Southwest') + '</option><option value="se">' + label('Southeast') + '</option></select></label>' +
+    '<label class="control">' + label('Contact density') + '<select name="baseProfileDensity"><option value="sparse">' + label('Sparse accents') + '</option><option value="balanced">' + label('Balanced accents') + '</option></select></label></div>' +
+    ['Foreground','Background'].map(role=>'<div class="split"><label class="control">' + label(role==='Foreground'?'Foreground contact color':'Background contact color') +
+      '<input name="baseProfile'+role+'Color" maxlength="7" autocomplete="off" placeholder="#94775c"></label><label class="control">' + label(role==='Foreground'?'Foreground contact facing':'Background contact facing') +
+      '<select name="baseProfile'+role+'Facing"><option value="light">' + label('Light-facing edge') + '</option><option value="shadow">' + label('Shadow-facing edge') + '</option><option value="both">' + label('Both edges') + '</option></select></label></div>').join('') +
+    '</section></details></details>' +
     '<label class="toggle"><input type="checkbox" name="repairBaseEdges">' + label('Repair mismatched outer edges') + '</label>' +
     '<p class="muted">' + label('Optional and off by default. Only the outermost pixels change. Review both versions before saving or downloading.') + '</p>' +
     '<label class="toggle"><input type="checkbox" name="generateVariants">' + label('Add alternate tile artwork') + '</label>' +
-    button('baseTiles', 'Generate 47-tile atlas') + '<p id="base-tile-remedy" class="base-tile-feedback" role="status"></p></details>' +
+    button('baseTiles', 'Generate 47-tile atlas') + '<p id="base-option-notice" class="muted"></p><p id="base-tile-remedy" class="base-tile-feedback" role="status"></p></details>' +
     '<details id="base-tile-repair" hidden><summary>' + label('Review edge repair') + '</summary><div></div></details>' +
     '<details id="authored-atlas-panel"><summary>' + label('Import own atlas PNG') + '</summary>' +
     '<p class="muted">' + label('Use a 256 × 224 PNG with 8 × 7 cells of 32 px. Slots 0–46 are Blob 47 masks; slot 48 is the default background.') + '</p>' +
@@ -104,6 +117,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     '<details><summary>' + label('Edit map rows (0 or 1)') + '</summary><label class="control">' + label('Map rows') +
     '<textarea name="terrainRows" rows="7" spellcheck="false"></textarea></label></details></section>' +
     '<section><h3>' + label('Terrain preview') + '</h3><div id="terrain-preview"></div>' +
+    '<details hidden id="terrain-native-preview"><summary>' + label('Native-size preview (1×)') + '</summary><div></div></details>' +
     '<details hidden id="terrain-atlas"><summary>' + label('Tileset atlas') + '</summary><div></div></details>' +
     '<h3>' + label('Technical checks') + '</h3><div id="terrain-qa"></div></section></div>' +
     '<p id="terrain-status" role="status" aria-live="polite"></p>',
@@ -163,9 +177,25 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     }
     $('[data-terrain=applySync]').disabled = busy || !reviewedSync || reviewedSync.version !== s.version
     form.elements.terrainRadius.disabled = busy || !['draw', 'erase'].includes(form.elements.terrainBrush.value)
+    const quiet=form.elements.baseDistribution.value==='quiet'
+    $('#base-quiet-controls').hidden=!quiet
+    for(const role of ['Foreground','Background']){
+      const count=form.elements[role.toLowerCase()+'VariantPngs'].files.length+1
+      const defaults=quietWeights(count)
+      const field=form.elements['base'+role+'Weights']
+      field.placeholder=defaults.join(', ')
+      field.disabled=busy||!quiet
+    }
+    const profile=form.elements.baseContactSide.value==='profile'
+    $('#base-contact-profile').hidden=!profile
+    $('#base-legacy-color').hidden=profile
+    $('#base-legacy-hint').hidden=profile
+    form.elements.baseContactColor.disabled=busy||profile
+    for(const input of $('#base-contact-profile').querySelectorAll('input,select'))input.disabled=busy||!profile
     const detach = $('[data-terrain=detach]')
     if (detach) detach.hidden = !source || !!authoredData
   }
+  function quietWeights(count){return count===1?[1]:[3,3,1,1].slice(0,count)}
   function invalidate() {
     accepted = undefined
     tileDiagnostic = undefined
@@ -174,6 +204,8 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     $('#terrain-variant-swatches').hidden = true
     variantCell = undefined
     $('#terrain-preview').replaceChildren()
+    $('#terrain-native-preview').hidden=true
+    $('#terrain-native-preview div').replaceChildren()
     $('#terrain-qa').replaceChildren()
     $('#terrain-atlas').hidden = true
     $('#terrain-atlas div').replaceChildren()
@@ -296,6 +328,10 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
   }
   function render(result) {
     $('#terrain-preview').replaceChildren(image(result.data, 'Terrain preview'))
+    $('#terrain-native-preview').hidden=false
+    const native=image(result.data,'Native-size preview (1×)')
+    native.width=result.map.width*result.map.tileSize;native.height=result.map.height*result.map.tileSize
+    $('#terrain-native-preview div').replaceChildren(native)
     $('#terrain-atlas').hidden = !result.atlasData
     if (result.atlasData) $('#terrain-atlas div').replaceChildren(image(result.atlasData, 'Tileset atlas'))
     const qa = result.validation
@@ -340,6 +376,19 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       const summary = document.createElement('p')
       const { strength, seed } = result.tileset.authored.boundary
       summary.textContent = t('Natural material boundary · Strength {strength} · Seed {seed}', { strength, seed: seed ?? 0 })
+      panel.append(summary)
+      const profile=result.tileset.authored.boundary.contactProfile
+      if(profile){
+        const detail=document.createElement('p')
+        detail.textContent=t('Directional contact · {light} · {density}',{light:t(({nw:'Northwest',ne:'Northeast',sw:'Southwest',se:'Southeast'})[profile.light]),density:t(profile.density==='sparse'?'Sparse accents':'Balanced accents')})+
+          ' · '+['foreground','background'].filter(role=>profile[role]).map(role=>t(role==='foreground'?'Foreground':'Background')+': '+profile[role].color+' / '+t(({light:'Light-facing edge',shadow:'Shadow-facing edge',both:'Both edges'})[profile[role].facing])).join(' · ')
+        panel.append(detail)
+      }
+    }
+    if (result.tileset?.authored?.distribution === 'quiet') {
+      const weights=result.tileset.authored.variantWeights
+      const summary=document.createElement('p')
+      summary.textContent=t('Quiet texture distribution · Foreground weights: {foreground} · Background weights: {background}',{foreground:weights.foreground.join(', '),background:weights.background.join(', ')})
       panel.append(summary)
     }
     if (result.tileset?.authored?.distribution === 'neighbor') {
@@ -412,6 +461,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
   const alternateSource = contract => ({
     ...(contract.variants?.length ? { variants: contract.variants } : {}),
     ...(contract.distribution ? { distribution: contract.distribution } : {}),
+    ...(contract.variantWeights ? { variantWeights:contract.variantWeights } : {}),
     ...(contract.boundary ? { boundary: contract.boundary } : {})
   })
   function authoritativeAuthored(result) {
@@ -532,6 +582,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
         authored = { png: result.sourceAtlasData, assignments: contract.assignments, backgroundTileId: contract.backgroundTileId, ...alternateSource(contract) }
         showBaseTileRepair(result.baseTileRepair)
         args = { authored, grid: result.map.grid, ...(result.map.variantOverrides?{variantOverrides:result.map.variantOverrides}:{}) }
+        $('#base-option-notice').textContent=''
         $('#base-tiles-panel').open = false
       }
       draft = result.map.grid
@@ -645,7 +696,29 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
         additional[name] = checked.pngs
       }
     }
+    if(form.elements.baseDistribution.value==='quiet'){
+      if(!variantInputNames.some(name=>additional[name]?.length)){
+        $('#base-tile-remedy').textContent=t('Quiet distribution requires at least one manual alternate PNG.');return
+      }
+      additional.distribution='quiet'
+      const weights={}
+      let custom=false
+      for(const role of ['foreground','background']){
+        const count=1+(additional[role+'VariantPngs']?.length??0)
+        const raw=form.elements['base'+role[0].toUpperCase()+role.slice(1)+'Weights'].value.trim()
+        const entries=raw?raw.split(',').map(v=>v.trim()):[]
+        if(raw&&(entries.length!==count||entries.some(v=>!(/^[1-8]$/.test(v))))){
+          $('#base-tile-remedy').textContent=t('Enter exactly {count} whole weights between 1 and 8 for {material}.',{count,material:t(role==='foreground'?'Foreground':'Background')});return
+        }
+        custom||=!!raw
+        weights[role]=raw?entries.map(Number):quietWeights(count)
+      }
+      if(custom)additional.variantWeights=weights
+    }
     const strength = Number(form.elements.baseBoundaryStrength.value)
+    if(!strength&&form.elements.baseContactSide.value==='profile'){
+      $('#base-tile-remedy').textContent=t('Select a natural boundary strength to use directional contact.');return
+    }
     if (strength) {
       const seed = Number(form.elements.baseBoundarySeed.value)
       if (!form.elements.baseBoundarySeed.value.trim() || !Number.isInteger(seed) || seed < 0 || seed > 2147483647) {
@@ -663,11 +736,21 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       try {
         const foregroundGuideColors = guides('baseForegroundGuides'), backgroundGuideColors = guides('baseBackgroundGuides')
         const side = form.elements.baseContactSide.value, color = form.elements.baseContactColor.value.trim().toLowerCase()
-        if (side && !/^#[0-9a-f]{6}$/.test(color)) throw Error(t('Enter a valid six-digit hex accent color.'))
+        let contactProfile
+        if(side==='profile'){
+          contactProfile={light:form.elements.baseProfileLight.value,density:form.elements.baseProfileDensity.value}
+          for(const role of ['Foreground','Background']){
+            const c=form.elements['baseProfile'+role+'Color'].value.trim().toLowerCase()
+            if(!c)continue
+            if(!/^#[0-9a-f]{6}$/.test(c))throw Error(t('Enter a valid six-digit hex accent color.'))
+            contactProfile[role.toLowerCase()]={color:c,facing:form.elements['baseProfile'+role+'Facing'].value}
+          }
+          if(!contactProfile.foreground&&!contactProfile.background)throw Error(t('Enter at least one contact profile color.'))
+        }else if (side && !/^#[0-9a-f]{6}$/.test(color)) throw Error(t('Enter a valid six-digit hex accent color.'))
         additional.boundary = { mode: 'organic', strength, seed,
           ...(foregroundGuideColors.length ? { foregroundGuideColors } : {}),
           ...(backgroundGuideColors.length ? { backgroundGuideColors } : {}),
-          ...(side ? { contact: { side, color } } : {}) }
+          ...(contactProfile?{contactProfile}:side?{contact:{side,color}}:{}) }
       } catch (e) { $('#base-tile-remedy').textContent = e.message; return }
     }
     await preview({ foregroundPng, backgroundPng, ...additional, ...(repairEdges ? { repairEdges: true } : {}), ...(variants ? { variants: true } : {}) })
@@ -805,6 +888,9 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
   map.addEventListener('pointercancel', finishStroke)
   map.addEventListener('lostpointercapture', finishStroke)
   form.addEventListener('input', event => {
+    if (/^(baseDistribution|baseForegroundWeights|baseBackgroundWeights|baseProfile|baseContactSide)/.test(event.target.name)) {
+      $('#base-option-notice').textContent=t('These settings apply only when you generate a new atlas.');controls();return
+    }
     if (['baseForeground', 'baseBackground', 'repairBaseEdges', 'generateVariants'].includes(event.target.name)) { controls(); return }
     if (['terrainImport', 'authoredPng', 'authoredRole'].includes(event.target.name) || event.target === brush || event.target === radius) { controls(); return }
     if(event.target.name==='terrainVariant')return
