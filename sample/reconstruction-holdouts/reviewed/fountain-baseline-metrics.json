@@ -1,0 +1,318 @@
+{
+  "swatches": [
+    "#909090",
+    "#707070",
+    "#a0a0a0",
+    "#303030",
+    "#404040",
+    "#808080",
+    "#505050",
+    "#606060",
+    "#b0b0b0",
+    "#c0c0c0"
+  ],
+  "selectedPixels": 318,
+  "protectedOpaque": 345,
+  "sourceExact": true,
+  "roleMaskExact": true,
+  "alphaExact": true,
+  "changedOutside": 0,
+  "originalTexture": {
+    "isolated4": 202,
+    "isolated8": 111,
+    "edges": 496,
+    "transitions": 432,
+    "transitionFraction": 0.8709677419354839,
+    "strictCheckerboards": 5
+  },
+  "fourToneTexture": {
+    "isolated4": 58,
+    "isolated8": 29,
+    "edges": 496,
+    "transitions": 288,
+    "transitionFraction": 0.5806451612903226,
+    "strictCheckerboards": 11
+  },
+  "meta": {
+    "mimeType": "image/png",
+    "parts": [
+      {
+        "layerId": "29882fc5-2a9",
+        "layerName": "Reviewed masonry",
+        "projectMaterial": "stone",
+        "projectRamp": [
+          "#51505b",
+          "#6b6870",
+          "#8a8580",
+          "#ada49a"
+        ],
+        "sourceColors": 10,
+        "mappedColors": 10,
+        "usedRampColors": [
+          "#51505b",
+          "#6b6870",
+          "#8a8580",
+          "#ada49a"
+        ],
+        "pinnedColors": [],
+        "outlineColors": [],
+        "requestedMode": "auto",
+        "mappingMode": "relative-lightness",
+        "sourceLightnessSpan": 0.4986,
+        "mappingSummary": [
+          {
+            "from": "#808080",
+            "to": "#8a8580",
+            "pixels": 49
+          },
+          {
+            "from": "#404040",
+            "to": "#51505b",
+            "pixels": 46
+          },
+          {
+            "from": "#a0a0a0",
+            "to": "#8a8580",
+            "pixels": 45
+          },
+          {
+            "from": "#505050",
+            "to": "#6b6870",
+            "pixels": 40
+          },
+          {
+            "from": "#606060",
+            "to": "#6b6870",
+            "pixels": 31
+          },
+          {
+            "from": "#707070",
+            "to": "#8a8580",
+            "pixels": 28
+          },
+          {
+            "from": "#303030",
+            "to": "#51505b",
+            "pixels": 27
+          },
+          {
+            "from": "#909090",
+            "to": "#8a8580",
+            "pixels": 25
+          },
+          {
+            "from": "#c0c0c0",
+            "to": "#ada49a",
+            "pixels": 15
+          },
+          {
+            "from": "#b0b0b0",
+            "to": "#ada49a",
+            "pixels": 12
+          }
+        ],
+        "mappingOmitted": 0,
+        "metrics": {
+          "visibleRawPixels": 318,
+          "editablePixels": 318,
+          "changedPixels": 318,
+          "pinnedPixels": 0,
+          "protectedPixels": 0,
+          "partialAlphaPixels": 0,
+          "nonIsolatedPixels": 0,
+          "unmappedPixels": 0,
+          "retainedOutsidePalettePixels": 0,
+          "lightnessP95Delta": 0.1271,
+          "lightnessMeanDelta": 0.0646
+        }
+      }
+    ],
+    "changedPixels": 318,
+    "canApply": true,
+    "paletteLocked": true,
+    "paletteConforming": false,
+    "outsideProjectPalettePixels": 345,
+    "styleVersion": 2,
+    "collapsedEdges": {
+      "count": 144,
+      "samples": [
+        {
+          "a": [
+            10,
+            2
+          ],
+          "b": [
+            11,
+            2
+          ]
+        },
+        {
+          "a": [
+            10,
+            2
+          ],
+          "b": [
+            10,
+            3
+          ]
+        },
+        {
+          "a": [
+            15,
+            2
+          ],
+          "b": [
+            15,
+            3
+          ]
+        },
+        {
+          "a": [
+            17,
+            2
+          ],
+          "b": [
+            17,
+            3
+          ]
+        },
+        {
+          "a": [
+            21,
+            2
+          ],
+          "b": [
+            22,
+            2
+          ]
+        },
+        {
+          "a": [
+            22,
+            2
+          ],
+          "b": [
+            22,
+            3
+          ]
+        },
+        {
+          "a": [
+            9,
+            3
+          ],
+          "b": [
+            10,
+            3
+          ]
+        },
+        {
+          "a": [
+            10,
+            3
+          ],
+          "b": [
+            10,
+            4
+          ]
+        },
+        {
+          "a": [
+            12,
+            3
+          ],
+          "b": [
+            12,
+            4
+          ]
+        },
+        {
+          "a": [
+            16,
+            3
+          ],
+          "b": [
+            16,
+            4
+          ]
+        },
+        {
+          "a": [
+            18,
+            3
+          ],
+          "b": [
+            19,
+            3
+          ]
+        },
+        {
+          "a": [
+            20,
+            3
+          ],
+          "b": [
+            20,
+            4
+          ]
+        }
+      ],
+      "omitted": 132
+    },
+    "reversedEdges": {
+      "count": 4,
+      "samples": [
+        {
+          "a": [
+            3,
+            21
+          ],
+          "b": [
+            4,
+            21
+          ]
+        },
+        {
+          "a": [
+            28,
+            21
+          ],
+          "b": [
+            29,
+            21
+          ]
+        },
+        {
+          "a": [
+            3,
+            22
+          ],
+          "b": [
+            4,
+            22
+          ]
+        },
+        {
+          "a": [
+            15,
+            26
+          ],
+          "b": [
+            15,
+            27
+          ]
+        }
+      ],
+      "omitted": 0,
+      "distinctEdges": 712
+    },
+    "collapseFraction": 0.2022,
+    "warnings": [
+      "adjacent-lightness-reversal",
+      "retained-colors-outside-locked-palette"
+    ],
+    "fingerprint": "96a55b8061dffad86a9a6f1655cdaca14f875bc988c5d54a831939fd16dde13f",
+    "reviewedVersion": 6,
+    "outputSha256": "036cb4045389fe7a837e68d3517ebf87b6c408dc3870abf8ef8616d01966c023"
+  }
+}

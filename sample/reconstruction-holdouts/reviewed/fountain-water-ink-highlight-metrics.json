@@ -1,0 +1,59 @@
+{
+  "changed": 345,
+  "waterChanged": 211,
+  "inkChanged": 134,
+  "outside": 0,
+  "water": {
+    "#006060": "#31535a",
+    "#008080": "#31535a",
+    "#00a0a0": "#47777c",
+    "#00c0c0": "#70a2a0",
+    "#00e0e0": "#70a2a0",
+    "#00ffff": "#a4c7b8",
+    "#70e0e0": "#a4c7b8",
+    "#80ffff": "#a4c7b8",
+    "#90c0c0": "#70a2a0",
+    "#c0ffff": "#a4c7b8",
+    "#ffffff": "#f1d79a"
+  },
+  "ink": {
+    "#000000": "#342a32",
+    "#101010": "#342a32",
+    "#202020": "#503c42"
+  },
+  "alphaExact": true,
+  "sourceExact": true,
+  "stoneExact": true,
+  "previewReadOnly": true,
+  "archiveExact": true,
+  "projectExact": true,
+  "workflowValidation": {
+    "status": "Passed",
+    "visual": "Human Review Required",
+    "errors": [],
+    "warnings": [],
+    "dimensions": [
+      32,
+      32
+    ],
+    "colors": 11,
+    "outsidePalette": 0,
+    "transparent": true,
+    "orphans": 0,
+    "diagonalOnly": 0,
+    "connectivity": 4,
+    "frames": [
+      {
+        "bounds": {
+          "x": 1,
+          "y": 0,
+          "w": 31,
+          "h": 32
+        },
+        "duration": 125
+      }
+    ],
+    "rgbaBytes": 4096,
+    "visibleLayers": 2
+  }
+}

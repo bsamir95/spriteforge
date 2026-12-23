@@ -50,7 +50,7 @@ Mənbə kodundan başladıqda layihələr `data/studio.sqlite` faylında saxlan�
 
 **Piksel təsvirini təkmilləşdir:** dəqiq/təxmini grid bərpası, seçilən piksel qüsurlarının diaqnostikası və təmizlənməsi, bütün kadrlar üçün vahid adaptiv palitra (2–64 rəng). Əvvəl/sonra görüntüsü və RGBA/rəng fərqlərini yoxla, yalnız təsdiqlənmiş ayrıca redaktə olunan nüsxəni saxla. Orijinal dəyişmir, API açarı tələb olunmur. Bu alətlər semantik AI rəssamı deyil; qeyri-müəyyən grid-də imtina edilir. [İş axını və sınaqlar](PIXEL-ART-REFINEMENT.az.md).
 
-**Reference-to-Game Asset:** açıq native işarələr və dəqiq rəng məhdudiyyətləri ilə bir neçə material hissəsini ayır, qeyri-müəyyən pikselləri residual qatda saxla, seçilmiş material qatlarını layihə rampaları ilə uyğunlaşdır və native ölçü/palitra/actor müqayisəsini yoxla. Perspektiv və işıq barədə avtomatik semantik iddia yoxdur. [Actual workflow və Godot/Phaser sınağı](REFERENCE-TO-GAME-ASSET.az.md).
+**Reference-to-Game Asset:** açıq native işarələr və dəqiq rəng məhdudiyyətləri ilə bir neçə material hissəsini ayır, qeyri-müəyyən pikselləri residual qatda saxla, seçilmiş material qatlarını layihə rampaları ilə uyğunlaşdır və native ölçü/palitra/actor müqayisəsini yoxla. Əlavə 5–12 təsdiqli layihə çaları seçib dörd tonlu bazaya nisbətən qonşu kontrastı müqayisə etmək mümkündür. [Material və forma sınağı](MATERIAL-SHAPE-RECONSTRUCTION.az.md). Perspektiv və işıq barədə avtomatik semantik iddia yoxdur. [Actual workflow və Godot/Phaser sınağı](REFERENCE-TO-GAME-ASSET.az.md).
 
 
 

@@ -1,0 +1,104 @@
+{
+  "fountain.png": {
+    "all-masonry": {
+      "pixels": 318,
+      "isolated4": 202,
+      "isolated8": 111,
+      "edges": 496,
+      "transitions": 432,
+      "strictCheckerboards": 5
+    },
+    "crown": {
+      "pixels": 63,
+      "isolated4": 39,
+      "isolated8": 28,
+      "edges": 101,
+      "transitions": 87,
+      "strictCheckerboards": 1
+    },
+    "front": {
+      "pixels": 60,
+      "isolated4": 43,
+      "isolated8": 28,
+      "edges": 97,
+      "transitions": 88,
+      "strictCheckerboards": 2
+    },
+    "finish": {
+      "pixels": 34,
+      "isolated4": 26,
+      "isolated8": 13,
+      "edges": 49,
+      "transitions": 45,
+      "strictCheckerboards": 2
+    }
+  },
+  "fountain-four-tone.png": {
+    "all-masonry": {
+      "pixels": 318,
+      "isolated4": 58,
+      "isolated8": 29,
+      "edges": 496,
+      "transitions": 288,
+      "strictCheckerboards": 11
+    },
+    "crown": {
+      "pixels": 63,
+      "isolated4": 14,
+      "isolated8": 7,
+      "edges": 101,
+      "transitions": 64,
+      "strictCheckerboards": 1
+    },
+    "front": {
+      "pixels": 60,
+      "isolated4": 12,
+      "isolated8": 6,
+      "edges": 97,
+      "transitions": 59,
+      "strictCheckerboards": 3
+    },
+    "finish": {
+      "pixels": 34,
+      "isolated4": 7,
+      "isolated8": 4,
+      "edges": 49,
+      "transitions": 28,
+      "strictCheckerboards": 1
+    }
+  },
+  "fountain-manual-candidate.png": {
+    "all-masonry": {
+      "pixels": 318,
+      "isolated4": 38,
+      "isolated8": 19,
+      "edges": 496,
+      "transitions": 248,
+      "strictCheckerboards": 5
+    },
+    "crown": {
+      "pixels": 63,
+      "isolated4": 9,
+      "isolated8": 7,
+      "edges": 101,
+      "transitions": 57,
+      "strictCheckerboards": 0
+    },
+    "front": {
+      "pixels": 60,
+      "isolated4": 1,
+      "isolated8": 0,
+      "edges": 97,
+      "transitions": 41,
+      "strictCheckerboards": 1
+    },
+    "finish": {
+      "pixels": 34,
+      "isolated4": 0,
+      "isolated8": 0,
+      "edges": 49,
+      "transitions": 18,
+      "strictCheckerboards": 0
+    }
+  }
+}

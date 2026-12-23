@@ -1,0 +1,103 @@
+{
+  "fountain": {
+    "sourceSha": "d8ff940a2ffd3839f979a6a1da2469674a216b577bca8be45cd3258c524a6d61",
+    "baselineSha": "036cb4045389fe7a837e68d3517ebf87b6c408dc3870abf8ef8616d01966c023",
+    "resultSha": "2c7ae8dfcc93037e02a2582e07f979c07a98f89b4ffa5a37a9d02a69f83450cf",
+    "selectedPixels": 318,
+    "changedPixels": 3,
+    "changedPositions": [
+      [
+        13,
+        10
+      ],
+      [
+        19,
+        11
+      ],
+      [
+        19,
+        15
+      ]
+    ],
+    "strictBefore": {
+      "checkerboards": 11,
+      "adjacentCheckerboards": 0,
+      "transitions": 288,
+      "strongEdges": 62,
+      "edgeTotal": 496,
+      "isolated4": 58
+    },
+    "strictAfter": {
+      "checkerboards": 8,
+      "adjacentCheckerboards": 0,
+      "transitions": 282,
+      "strongEdges": 62,
+      "edgeTotal": 496,
+      "isolated4": 58
+    },
+    "strongEdgeIdentitiesPreserved": 62,
+    "newStrongEdges": 0,
+    "alphaExact": true,
+    "outsideChanged": 0,
+    "proposalOnly": 3,
+    "sourcePronouncedRGBEdgesPreserved": 151
+  },
+  "slate-holdout": {
+    "sourceSha": "de1873c323da0a69d297f7238f00faf501d8cf921bb8738ad063a8f1ea262ad8",
+    "baselineSha": "de1873c323da0a69d297f7238f00faf501d8cf921bb8738ad063a8f1ea262ad8",
+    "resultSha": "de1873c323da0a69d297f7238f00faf501d8cf921bb8738ad063a8f1ea262ad8",
+    "selectedPixels": 1098,
+    "changedPixels": 0,
+    "changedPositions": [],
+    "strictBefore": {
+      "checkerboards": 21,
+      "adjacentCheckerboards": 3,
+      "transitions": 523,
+      "strongEdges": 238,
+      "edgeTotal": 1973,
+      "isolated4": 43
+    },
+    "strictAfter": {
+      "checkerboards": 21,
+      "adjacentCheckerboards": 3,
+      "transitions": 523,
+      "strongEdges": 238,
+      "edgeTotal": 1973,
+      "isolated4": 43
+    },
+    "strongEdgeIdentitiesPreserved": 238,
+    "newStrongEdges": 0,
+    "alphaExact": true,
+    "outsideChanged": 0,
+    "proposalOnly": 0
+  },
+  "stump-holdout": {
+    "sourceSha": "f4789dc8184111ea1b1caa8c7ffb6e5bcee7532121266768828db0cb9e1c0ffb",
+    "baselineSha": "f4789dc8184111ea1b1caa8c7ffb6e5bcee7532121266768828db0cb9e1c0ffb",
+    "resultSha": "f4789dc8184111ea1b1caa8c7ffb6e5bcee7532121266768828db0cb9e1c0ffb",
+    "selectedPixels": 690,
+    "changedPixels": 0,
+    "changedPositions": [],
+    "strictBefore": {
+      "checkerboards": 2,
+      "adjacentCheckerboards": 0,
+      "transitions": 323,
+      "strongEdges": 96,
+      "edgeTotal": 1118,
+      "isolated4": 22
+    },
+    "strictAfter": {
+      "checkerboards": 2,
+      "adjacentCheckerboards": 0,
+      "transitions": 323,
+      "strongEdges": 96,
+      "edgeTotal": 1118,
+      "isolated4": 22
+    },
+    "strongEdgeIdentitiesPreserved": 96,
+    "newStrongEdges": 0,
+    "alphaExact": true,
+    "outsideChanged": 0,
+    "proposalOnly": 0
+  }
+}

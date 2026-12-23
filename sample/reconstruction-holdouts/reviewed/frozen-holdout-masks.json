@@ -1,0 +1,28 @@
+[
+  {
+    "id": "slate-holdout",
+    "swatches": [
+      "51505b",
+      "6b6870",
+      "8a8580",
+      "ada49a",
+      "d1c5b0"
+    ],
+    "pixels": 1113,
+    "maskSHA": "7caf7233112de646e5cfa3dd5a34f5cd3199eebe9c80b3982c3830109a6803fb",
+    "description": "opaque known slate gray colors, exclude outline/moss/teal facets/legitimate alpha107 shadow"
+  },
+  {
+    "id": "stump-holdout",
+    "swatches": [
+      "694936",
+      "896047",
+      "b47b52",
+      "d9a36a",
+      "eac58a"
+    ],
+    "pixels": 660,
+    "maskSHA": "0bd5516ef9cb01eb3088d3040285454d2236ab70a328c0c6a56b275b9113378d",
+    "description": "warm wood colors; protect dark shared contour/shade, foliage, and all x>=40,y>=28 fungus/stem"
+  }
+]
