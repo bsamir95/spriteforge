@@ -37,3 +37,29 @@ export function pencilPoints(points, perfect, point) {
   for (let i=1; i<points.length; i++) rasterLine(...points[i-1], ...points[i], visit)
   if (b) point(...b)
 }
+
+// Shared terrain brush geometry. Stamp clips at the map edge; connected fill
+// collects the original four-connected region before any caller mutates it.
+export function terrainStamp(grid, x, y, radius, point) {
+  for (let dy = -radius; dy <= radius; dy++) {
+    const reach = radius - Math.abs(dy)
+    for (let dx = -reach; dx <= reach; dx++)
+      if (grid[y + dy]?.[x + dx] !== undefined) point(x + dx, y + dy)
+  }
+}
+export function terrainFill(grid, x, y, terrain, point) {
+  const bit = grid[y]?.[x]
+  if (bit === undefined || bit === String(terrain)) return
+  const width = grid[0].length, seen = new Set([y * width + x]), cells = [[x,y]]
+  for (let i=0; i<cells.length; i++) {
+    const [u,v] = cells[i]
+    for (const [a,b] of [[u-1,v],[u+1,v],[u,v-1],[u,v+1]]) {
+      const key = b * width + a
+      if (grid[b]?.[a] === bit && !seen.has(key)) {
+        seen.add(key)
+        cells.push([a,b])
+      }
+    }
+  }
+  for (const cell of cells) point(...cell)
+}

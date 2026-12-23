@@ -21,6 +21,7 @@ import { styles, subjects } from './illustration.js'
 import { sample, adapt, materials, texture, library, random } from './content.js'
 import { tiles, validateTiles, renderMap, environment, layout } from './terrain.js'
 import { updateClipOrders, validateClip, validateClips } from './clip-edit.js'
+import { terrainStamp, terrainFill } from '../public/draw-geometry.js'
 import { gameBoxSchema, resolvedSocketSchema, validateGameMetadata } from './game-metadata.js'
 
 const seed = int(0, 2147483647).default(42),
@@ -354,7 +355,7 @@ register(
 )
 edit(
   'tilemap.paint',
-  'Paint cells in a scene or linked tilemap and retile their immediate neighbors.',
+  'Paint cells in a scene or linked tilemap and retile their immediate neighbors. Optional diamond radius 0–2 or four-connected fill of one seed.',
   {
     points: z
       .array(z.tuple([int(0, 127), int(0, 127)]))
@@ -362,6 +363,8 @@ edit(
       .max(4096),
     terrain: int(0, 1),
     continuous: z.boolean().default(false),
+    radius: int(0, 2).default(0),
+    mode: z.enum(['stroke','fill']).default('stroke'),
   },
   { points: [[2, 1]], terrain: 1 },
   ({ p, store }, o, a) => {
@@ -379,10 +382,19 @@ edit(
       for (let v = y - 1; v <= y + 1; v++)
         for (let u = x - 1; u <= x + 1; u++) if (a.grid[v]?.[u]) affected.add(v * a.grid[0].length + u)
     }
-    o.points.forEach((point, i) => {
-      if (o.continuous && i) line(...o.points[i - 1], ...point, paint)
-      else paint(...point)
-    })
+    // Validate all supplied centers before any brush operation. Unlike the
+    // centers, the outer cells of a radius stamp can safely clip at map bounds.
+    o.points.forEach(([x,y]) => check(a.grid[y]?.[x] !== undefined, 'Tile coordinate outside map'))
+    if (o.mode === 'fill') {
+      check(o.points.length === 1 && !o.continuous && o.radius === 0, 'Fill requires one seed and no radius or continuous stroke')
+      terrainFill(a.grid,...o.points[0],o.terrain,paint)
+    } else {
+      const stamp = (x,y) => terrainStamp(a.grid,x,y,o.radius,paint)
+      o.points.forEach((point, i) => {
+        if (o.continuous && i) line(...o.points[i - 1], ...point, stamp)
+        else stamp(...point)
+      })
+    }
     let image, info
     if (a.atlasId) {
       const atlas = findAsset(p, a.atlasId)

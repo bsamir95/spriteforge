@@ -1,4 +1,5 @@
 import { t, errorText } from './i18n.js'
+import { rasterLine, terrainStamp, terrainFill } from './draw-geometry.js'
 
 export function openTilesetCreator({ dialog, esc, api, change, download, s, selectedAsset, openScene }) {
   const label = key => esc(t(key))
@@ -13,7 +14,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     '<input name="' + name + '" type="file" accept=".png,image/png" aria-describedby="' + name + '-hint ' + name + '-feedback"></label>' +
     '<p id="' + name + '-hint" class="muted">' + label(hint) + '</p><p id="' + name + '-feedback" class="base-tile-feedback" role="status">' +
     label('No PNG selected.') + '</p></div>'
-  let draft, source, accepted, waterOptions, stroke, authored, authoredData, selectedSlot, savedMap, busy = false
+  let draft, source, accepted, waterOptions, stroke, authored, authoredData, selectedSlot, savedMap, tileDiagnostic, busy = false
   const undo = []
   const linkedAtlases = () => s.p.assets.filter(a => a.tileset?.rendererRevision === 4 &&
     s.p.assets.some(map => map.grid && map.atlasId === a.id))
@@ -89,12 +90,16 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     '<select name="authoredRole" aria-label="' + label('Tile role') + '"></select></label>' +
     button('authoredRole', 'Assign selected cell') + button('authoredExit', 'Use generated atlas') + '</div></div></details>' +
     '<div class="terrain-workbench"><section><h3>' + label('Map layout') + '</h3>' +
-    '<p class="muted">' + label('Click a cell to switch materials. Preview terrain to update the result.') + '</p>' +
+    '<p class="muted">' + label('Draw or erase with a diamond brush. Fill affects one connected region. Inspect reports the automatically selected atlas tile.') + '</p>' +
     '<div class="row terrain-actions"><label class="control">' + label('Map brush') +
     '<select name="terrainBrush" aria-label="' + label('Map brush') + '"><option value="toggle">' + label('Toggle cells') +
-    '</option><option value="draw">' + label('Draw foreground') + '</option><option value="erase">' + label('Erase to background') + '</option></select></label>' +
+    '</option><option value="draw">' + label('Draw foreground') + '</option><option value="erase">' + label('Erase to background') +
+    '</option><option value="fill">' + label('Fill connected background') + '</option><option value="fillErase">' + label('Clear connected foreground') +
+    '</option><option value="inspect">' + label('Inspect automatic tile') + '</option></select></label>' +
+    '<label class="control">' + label('Brush width (cells)') + '<select name="terrainRadius"><option value="0">1</option><option value="1">3</option><option value="2">5</option></select></label>' +
     button('undo', 'Undo map stroke') + button('blank', 'Blank map') + '</div>' +
-    '<p id="terrain-legend" class="muted"></p><div id="terrain-map" aria-label="' + label('Map layout') + '"></div>' +
+    '<p id="terrain-legend" class="muted"></p><p id="terrain-inspection" class="muted" role="status"></p>' +
+    '<div id="terrain-map" aria-label="' + label('Map layout') + '"></div>' +
     '<details><summary>' + label('Edit map rows (0 or 1)') + '</summary><label class="control">' + label('Map rows') +
     '<textarea name="terrainRows" rows="7" spellcheck="false"></textarea></label></details></section>' +
     '<section><h3>' + label('Terrain preview') + '</h3><div id="terrain-preview"></div>' +
@@ -156,11 +161,14 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       el.disabled = busy || el.dataset.terrain === 'scene' && !canOpenScene || locked || noAuthoredSelection || noBaseTiles || (['save', 'export'].includes(el.dataset.terrain) && !fresh) || (el.dataset.terrain === 'undo' && !undo.length) || (el.dataset.terrain === 'blank' && !draft?.length)
     }
     $('[data-terrain=applySync]').disabled = busy || !reviewedSync || reviewedSync.version !== s.version
+    form.elements.terrainRadius.disabled = busy || !['draw', 'erase'].includes(form.elements.terrainBrush.value)
     const detach = $('[data-terrain=detach]')
     if (detach) detach.hidden = !source || !!authoredData
   }
   function invalidate() {
     accepted = undefined
+    tileDiagnostic = undefined
+    $('#terrain-inspection').textContent = ''
     $('#terrain-preview').replaceChildren()
     $('#terrain-qa').replaceChildren()
     $('#terrain-atlas').hidden = true
@@ -190,7 +198,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     cell.setAttribute('aria-label', cellLabel(x, y, bit))
     cell.title = cell.getAttribute('aria-label')
     // Do not collapse the preview during a drag: that moves the grid under the pointer.
-    if (stroke) accepted = undefined
+    if (stroke) { accepted = tileDiagnostic = undefined; $('#terrain-inspection').textContent = '' }
     else invalidate()
     return true
   }
@@ -517,6 +525,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       rows.value = draft.join('\n')
       authoritativeAuthored(result)
       render(result)
+      tileDiagnostic = { map: result.map, tiles: new Map(result.tileset.tiles.map(tile => [tile.id,tile])) }
       paintGrid()
       if (!result.validation.errors?.length && result.validation.seams === 0 && version === s.version) {
         const { atlasSha256, sha256, grid } = result.map
@@ -720,29 +729,38 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
   })
 
   const brush = form.elements.terrainBrush
-  const brushBit = () => brush.value === 'draw' ? '1' : '0'
+  const radius = form.elements.terrainRadius
+  const brushBit = () => ['draw', 'fill'].includes(brush.value) ? '1' : '0'
+  const dragBrush = () => ['draw', 'erase'].includes(brush.value)
+  function paintAt(x,y) {
+    const visit = (u,v) => {
+      if (paintCell(map.querySelector('[data-terrain-cell="' + u + ',' + v + '"]'), brushBit())) stroke.changed = true
+    }
+    if (['fill','fillErase'].includes(brush.value)) terrainFill(draft,x,y,brushBit(),visit)
+    else terrainStamp(draft,x,y,Number(radius.value),visit)
+  }
+  function inspectCell(position) {
+    const note = $('#terrain-inspection'), [x,y] = position.split(',').map(Number)
+    if (!accepted || !tileDiagnostic) { note.textContent = t('Preview required before inspecting tiles.'); return }
+    const {map: result, tiles} = tileDiagnostic
+    const id = result.cells[y * result.width + x], tile = tiles.get(id)
+    if (!tile) return
+    note.textContent = t('Automatic tile {id} · column {column}, row {row} · {role}', {
+      id, column: x + 1, row: y + 1, role: tile.mask === null ? t('Background') : maskLabel(tile.mask)
+    })
+  }
   map.addEventListener('pointerdown', event => {
     const cell = event.target.closest('[data-terrain-cell]')
-    if (!cell || !draft || busy || stroke || event.button !== 0 || brush.value === 'toggle') return
+    if (!cell || !draft || busy || stroke || event.button !== 0 || !dragBrush()) return
     stroke = { before: [...draft], id: event.pointerId, changed: false, last: cell.dataset.terrainCell }
     map.setPointerCapture(event.pointerId)
-    stroke.changed = paintCell(cell, brushBit())
+    paintAt(...stroke.last.split(',').map(Number))
   })
   map.addEventListener('pointermove', event => {
     if (stroke?.id !== event.pointerId) return
     const cell = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-terrain-cell]')
-    if (!cell || !map.contains(cell)) return
-    let [x, y] = stroke.last.split(',').map(Number)
-    const [endX, endY] = cell.dataset.terrainCell.split(',').map(Number)
-    const dx = Math.abs(endX - x), dy = -Math.abs(endY - y)
-    const stepX = x < endX ? 1 : -1, stepY = y < endY ? 1 : -1
-    let err = dx + dy
-    while (x !== endX || y !== endY) {
-      const step = 2 * err
-      if (step >= dy) { err += dy; x += stepX }
-      if (step <= dx) { err += dx; y += stepY }
-      stroke.changed = paintCell(map.querySelector('[data-terrain-cell="' + x + ',' + y + '"]'), brushBit()) || stroke.changed
-    }
+    if (!cell || !map.contains(cell) || cell.dataset.terrainCell === stroke.last) return
+    rasterLine(...stroke.last.split(',').map(Number), ...cell.dataset.terrainCell.split(',').map(Number), paintAt)
     stroke.last = cell.dataset.terrainCell
   })
   function finishStroke(event) {
@@ -756,7 +774,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
   map.addEventListener('lostpointercapture', finishStroke)
   form.addEventListener('input', event => {
     if (['baseForeground', 'baseBackground', 'repairBaseEdges', 'generateVariants'].includes(event.target.name)) { controls(); return }
-    if (['terrainImport', 'authoredPng', 'authoredRole'].includes(event.target.name) || event.target === brush) return
+    if (['terrainImport', 'authoredPng', 'authoredRole'].includes(event.target.name) || event.target === brush || event.target === radius) { controls(); return }
     if (event.target === rows) {
       undo.length = 0
       draft = undefined
@@ -817,12 +835,18 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       return preview()
     }
     if (position) {
-      if (brush.value !== 'toggle' && event.detail !== 0) return
-      const before = draft ? [...draft] : undefined
-      if (paintCell(clicked, brush.value === 'toggle' ? undefined : brushBit())) {
-        remember(before)
-        controls()
-        if (brush.value !== 'toggle') void preview()
+      if (brush.value === 'inspect') return inspectCell(position)
+      if (dragBrush() && event.detail !== 0) return
+      if (!draft) return
+      if (brush.value === 'toggle') {
+        const before = [...draft]
+        if (paintCell(clicked)) { remember(before); controls() }
+      } else {
+        stroke = { before: [...draft], changed: false }
+        paintAt(...position.split(',').map(Number))
+        const {before,changed} = stroke
+        stroke = undefined
+        if (changed) { remember(before); void preview() }
       }
       return
     }
