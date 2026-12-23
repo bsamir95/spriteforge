@@ -1,0 +1,133 @@
+{
+  "createMetrics": {
+    "paintPixels": 334,
+    "changedPixels": 334,
+    "bounds": {
+      "x": 8,
+      "y": 20,
+      "w": 35,
+      "h": 15
+    },
+    "changedBounds": {
+      "x": 8,
+      "y": 20,
+      "w": 35,
+      "h": 15
+    }
+  },
+  "editMetrics": {
+    "paintPixels": 385,
+    "changedPixels": 73,
+    "bounds": {
+      "x": 8,
+      "y": 17,
+      "w": 35,
+      "h": 18
+    },
+    "changedBounds": {
+      "x": 15,
+      "y": 17,
+      "w": 24,
+      "h": 12
+    }
+  },
+  "originalCompositeExact": true,
+  "allOtherVisibleLayersExact": true,
+  "sourceArchiveUnchanged": true,
+  "undoRedoExact": true,
+  "reopenExact": true,
+  "inspectEditable": true,
+  "layerId": "788d1737-268",
+  "recipe": {
+    "contours": [
+      {
+        "start": [
+          8,
+          30
+        ],
+        "segments": [
+          {
+            "kind": "quadratic",
+            "control": [
+              10,
+              27
+            ],
+            "to": [
+              15,
+              26
+            ]
+          },
+          {
+            "kind": "cubic",
+            "control1": [
+              17,
+              23
+            ],
+            "control2": [
+              18,
+              18
+            ],
+            "to": [
+              24,
+              17
+            ]
+          },
+          {
+            "kind": "quadratic",
+            "control": [
+              30,
+              17
+            ],
+            "to": [
+              33,
+              22
+            ]
+          },
+          {
+            "kind": "quadratic",
+            "control": [
+              35,
+              26
+            ],
+            "to": [
+              39,
+              28
+            ]
+          },
+          {
+            "kind": "line",
+            "to": [
+              42,
+              31
+            ]
+          },
+          {
+            "kind": "quadratic",
+            "control": [
+              27,
+              35
+            ],
+            "to": [
+              8,
+              33
+            ]
+          },
+          {
+            "kind": "line",
+            "to": [
+              8,
+              30
+            ]
+          }
+        ],
+        "closed": true
+      }
+    ],
+    "fill": "#51505B",
+    "stroke": {
+      "color": "#342A32",
+      "startWidth": 1,
+      "endWidth": 1
+    }
+  }
+}

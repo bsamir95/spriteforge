@@ -1,0 +1,138 @@
+{
+  "projectId": "f3ba77a6-7ed",
+  "assetId": "52be98fd-013",
+  "layers": [
+    {
+      "name": "Wall plate and swan neck",
+      "id": "a01a43d6-aff"
+    },
+    {
+      "name": "Lantern suspension ring",
+      "id": "ef19c127-5d7"
+    },
+    {
+      "name": "Warm glass facets",
+      "id": "0249b456-372"
+    },
+    {
+      "name": "Iron roof curve",
+      "id": "5ee7811c-60a"
+    },
+    {
+      "name": "Iron roof highlights",
+      "id": "b4b28a8f-590"
+    },
+    {
+      "name": "Open iron frame",
+      "id": "60b200c6-407"
+    },
+    {
+      "name": "Base and finial",
+      "id": "2bd278f0-3b5"
+    }
+  ],
+  "pivot": [
+    0.75,
+    0.15625
+  ],
+  "width": 56,
+  "height": 64,
+  "source": "Drawing",
+  "paths": 4,
+  "strokes": 43,
+  "roofRecipe": {
+    "layer": "Iron roof curve",
+    "contours": [
+      {
+        "start": [
+          8,
+          30
+        ],
+        "segments": [
+          {
+            "kind": "quadratic",
+            "control": [
+              10,
+              27
+            ],
+            "to": [
+              15,
+              26
+            ]
+          },
+          {
+            "kind": "cubic",
+            "control1": [
+              17,
+              24
+            ],
+            "control2": [
+              19,
+              21
+            ],
+            "to": [
+              24,
+              20
+            ]
+          },
+          {
+            "kind": "quadratic",
+            "control": [
+              29,
+              20
+            ],
+            "to": [
+              32,
+              23
+            ]
+          },
+          {
+            "kind": "quadratic",
+            "control": [
+              35,
+              26
+            ],
+            "to": [
+              39,
+              28
+            ]
+          },
+          {
+            "kind": "line",
+            "to": [
+              42,
+              31
+            ]
+          },
+          {
+            "kind": "quadratic",
+            "control": [
+              27,
+              35
+            ],
+            "to": [
+              8,
+              33
+            ]
+          },
+          {
+            "kind": "line",
+            "to": [
+              8,
+              30
+            ]
+          }
+        ],
+        "closed": true
+      }
+    ],
+    "fill": "stone0",
+    "stroke": [
+      "outline",
+      1,
+      1
+    ],
+    "changedPixels": 334
+  },
+  "exactReopen": true
+}
