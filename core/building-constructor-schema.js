@@ -1,10 +1,8 @@
 import { int, label, rgb, z } from './registry.js'
 import { check } from './raster.js'
-import { normalizeBuildingPlan } from './building-footprint.js'
-
-import { buildingPlanSchema } from './building-footprint.js'
+import { normalizeBuildingPlan,buildingPlanSchema } from './building-footprint.js'
 export { buildingPlanSchema }
-const names=['outline','woodD','wood','woodL','plasterD','plaster','plasterL','stoneD','stone','stoneL','roofD','roof','roofL','glassD','glass','glassL','shade']
+const names=['outline','woodD','wood','woodL','plasterD','plaster','plasterL','stoneD','stone','stoneL','roofD','roof','roofL','glassD','glass','glassL','shade','woodH','plasterSide','roofShade','roofMid','brass']
 const palette=z.strictObject(Object.fromEntries(names.map(k=>[k,rgb.transform(s=>s.toLowerCase()).optional()])))
 export const buildingAppearanceSchema=z.strictObject({
   seed:int(0,2147483647).default(0),cellSize:z.union([z.literal(16),z.literal(24)]).default(24),

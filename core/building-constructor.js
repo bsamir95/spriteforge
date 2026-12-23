@@ -23,6 +23,8 @@ function styleFor(p){
   for(const [material,key] of [['wood','wood'],['stone','stone'],['glass','glass'],['brick','roof']]){
     if(m[material]?.length===4){
       materialPalette[key+'D']=m[material][0];materialPalette[key]=m[material][1];materialPalette[key+'L']=m[material][2]
+      if(key==='wood')materialPalette.woodH=m[material][3]
+      if(key==='roof'){materialPalette.roofShade=m[material][0];materialPalette.roofMid=m[material][2]}
     }
   }
   if(s.outlineColor&&s.outlineColor.toLowerCase()!=='#221e32')materialPalette.outline=s.outlineColor
