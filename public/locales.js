@@ -1,5 +1,10 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Packet image and model instructions": ["Paket şəkli və model təlimatları", "Изображение пакета и инструкции модели"],
+  "Original model proposal JSON": ["Modelin ilkin JSON təklifi", "Исходное предложение модели JSON"],
+  "Editing the original JSON resets visual corrections.": ["İlkin JSON-u dəyişmək vizual düzəlişləri sıfırlayır.", "Изменение исходного JSON сбрасывает визуальные коррекции."],
+  "Parts overlap at {count} pixels. First: {a} / {b} ({x}, {y}).": ["Hissələr {count} pikseldə üst-üstə düşür. İlk: {a} / {b} ({x}, {y}).", "Части пересекаются в {count} пикселях. Первое: {a} / {b} ({x}, {y})."],
+  "Full overlap diagnostics": ["Tam kəsişmə diaqnostikası", "Полная диагностика пересечения"],
   "Show pixel grid": ["Piksel torunu göstər", "Показать пиксельную сетку"],
   "The correction canvas is not visible.": ["Düzəliş sahəsi görünmür.", "Холст коррекции не виден."],
   "Choose a valid correction tool.": ["Etibarlı düzəliş aləti seçin.", "Выберите допустимый инструмент коррекции."],
