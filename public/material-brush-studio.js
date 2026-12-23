@@ -25,9 +25,9 @@ export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersio
  const safe=async (fn,feedback=status)=>{if(busy)return;busy=true;work.inert=true;try{await fn()}catch(e){feedback.textContent=t(e.message??String(e))}finally{busy=false;work.inert=false}}
  const dirtyBrush=()=>{brushReview=null;applyBrush.disabled=true;brushPictures.replaceChildren();status.textContent=''}
  const dirtyMask=()=>{maskReview=null;saveMask.disabled=true;maskPictures.replaceChildren();status.textContent='';invalidateRefinement();dirtyBrush();invalidateRelief()}
- function nativeView(onClick,alt){
+ function nativeView(onClick,alt,viewClass='material-native-image'){
    const outer=el('div'),inner=el('div'),img=el('img'),guides=el('div')
-   outer.className='material-native-viewport';inner.className='material-native-image';guides.className='material-native-guides'
+   outer.className='material-native-viewport';inner.className=viewClass;guides.className='material-native-guides'
    img.alt=t(alt);inner.append(img,guides);outer.append(inner)
    let w=1,h=1,z=1
    const resize=()=>{inner.style.width=w*z+'px';inner.style.height=h*z+'px'}
@@ -105,7 +105,7 @@ export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersio
  refineStatus.setAttribute('role','status');refineStatus.className='muted'
  refineLegend.className='muted';refineLegend.textContent=t('Teal added · Orange removed · Muted retained · Violet protected and unchanged.')
  const refineMode=select([['add','Add selection pixels'],['subtract','Subtract selection pixels']],'subtract')
- const refineView=nativeView(null,'Named material mask delta overlay'),refineZoom=chooseZoom('Mask refinement zoom',refineView,asset.width,asset.height)
+ const refineView=nativeView(null,'Named material mask delta overlay','material-native-refine-image'),refineZoom=chooseZoom('Mask refinement zoom',refineView,asset.width,asset.height)
  refineView.inner.style.touchAction='none'
  let refineDrag=null
  function invalidateRefinement(){maskUpdateReview=null;refineApply.disabled=true;refineStatus.textContent=''}
@@ -256,7 +256,7 @@ export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersio
    version=getVersion();restoreTarget();verify();refreshSourceAssets();await refreshPresets(result.preset.id);await fillPreset(result.preset);portableFile.value='';clearRemap();status.textContent=t('Portable brush imported as a separate editable source.')
  }))
  const remapSection=el('section'),mappingList=el('div'),remapPictures=el('div'),remapStatus=el('p')
- remapSection.className='modular-work';remapSection.hidden=true;mappingList.className='material-remap-list';remapPictures.className='modular-pictures';remapStatus.setAttribute('role','status');remapStatus.className='muted'
+ remapSection.className='modular-work';remapSection.hidden=true;mappingList.className='material-remap-list';remapPictures.className='material-remap-pictures';remapStatus.setAttribute('role','status');remapStatus.className='muted'
  let remapInput=null,remapRows=[],remapReview=null
  const clearRemapReview=()=>{remapReview=null;remapApply.disabled=true;remapPictures.replaceChildren();remapStatus.textContent=''}
  function clearRemap(){remapInput=null;remapRows=[];mappingList.replaceChildren();remapSection.hidden=true;clearRemapReview()}
@@ -326,7 +326,7 @@ export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersio
    !l.vector&&!l.hasMask&&!l.x&&!l.y&&l.opacity===1&&l.blend==='normal'&&!Object.keys(a.frames[0].overrides?.[l.id]??{}).length&&(a.id!==asset.id||l.id!==layer.id&&!l.visible))
  const guideOptions=()=>getAssets().filter(a=>a.layers.some(l=>guideEligible(a,l)))
  const guideAsset=select([['','Choose grayscale height guide'],...guideOptions().map(a=>[a.id,a.name])],''),
-   guideLayer=select([]),guideView=nativeView(null,'Native grayscale height guide'),guideZoom=chooseZoom('Height guide preview zoom',guideView,asset.width,asset.height)
+   guideLayer=select([]),guideView=nativeView(null,'Native grayscale height guide','material-native-height-image'),guideZoom=chooseZoom('Height guide preview zoom',guideView,asset.width,asset.height)
  const reliefBase=txt(''),reliefRamp=txt(''),rampMode=select([['manual','Manual relief ramp'],['project','Project material ramp']],'manual')
  const authoredRamps=Object.entries(style?.materials??{}).filter(([,colors])=>Array.isArray(colors)&&colors.length===4&&colors.every(rgb))
  const reliefMaterial=select([['','Choose a project material'],...authoredRamps.map(([k])=>[k,k])],'')
