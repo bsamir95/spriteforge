@@ -24,9 +24,13 @@ Yeni altı 32×32 quiet fine meadow / packed-earth variantı native SDK: iri cir
 
 Müstəqil art lead eyni hədəflə native və 2× görüntüləri yenidən qiymətləndirdi: **A 6.8, B 7.5, C 7.8/10**. C seçildi: qapı/player nisbəti, yan divar və kölgə daha believable, 32px dot cadence azalır. Köhnə 8.4 bal başqa meyardan idi və istifadəçi qəbul etməmişdi. Son nəticə hələ premium deyil: plain rectangular architecture, rectangle crop plot, geniş sakit meadow, stilizə ağaclar, bəzi həndəsə. Nəticə süni clutter ilə maskalanmır.
 
+## 4.1. Son məhdud struktur təkmilləşdirməsi — D eyvan
+
+C-nin plain fasad hissəsi üçün 3 orijinal native komponent: shallow roof/eave, incə timber posts və stone threshold. Eyni 176×128 span recipe və eyni rəng palitrası; əvvəlki lintel yerinə ayrıca qat. Əvvəlki source+plain asset toxunulmaz. Pivot [88,122] olduğu üçün dünya Y+4, fiziki body collision offset −4; nəticədə C ilə eyni body, yol, prop, farmer mövqeyi. Dekorativ eyvan dirəklərinə ayrıca collision uydurulmayıb və qapı bağlanmayıb. Actual independent QA isolated house **7.9→8.1**, real D yard **7.8→8.0**. Funksional giriş dərinliyi daha yaxşıdır, hələ premium deyil. İki native ölçü və yeni eyvan ayrı layihə/arxiv kimi mövcuddur.
+
 ## 5. Faktiki mühərrik
 
-Final exact C: Godot 4.8 native TileMapLayer **280 xana**, ayrıca continuous path overlay, real animasiyalı cottage farmer idle/walk 4 fərqli yürüş frame, 29 prop foot-anchor Y-sort, 17 collision footprint + 4 dünya kənarı, canopy arxasından 47px+ traversing və fiziki stop. Phaser Chromium 286720 real terrain+path framebuffer pikselləri exact, 87 görünən prop sample, actual animated actor keyboard collision y189. Godot headless, graphical Godot screenshot iddiası yoxdur. Native Tiled tətbiqi bu mərhələdə işlədilməyib. Path avtomatik collision deyil.
+Final exact C: Godot 4.8 native TileMapLayer **280 xana**, ayrıca continuous path overlay, real animasiyalı cottage farmer idle/walk 4 fərqli yürüş frame, 29 prop foot-anchor Y-sort, 17 collision footprint + 4 dünya kənarı, canopy arxasından 47px+ traversing və fiziki stop. Phaser Chromium 286720 real terrain+path framebuffer pikselləri exact, 87 görünən prop sample, actual animated actor keyboard collision y189. D eyvanın eyni actual scene engine rerun-u da 280 xana, 29 prop, 17 fiziki footprint + 4 dünya kənarı, 286720 Phaser framebuffer və actor stop y189 ilə keçdi. Godot headless, graphical Godot screenshot iddiası yoxdur. Native Tiled tətbiqi bu mərhələdə işlədilməyib. Path avtomatik collision deyil.
 
 ## Referanslar və növbəti əməli iş
 
@@ -40,6 +44,7 @@ Növbəti hədəf: təbii daha fərqli footprint, porch/annex və yan görünü�
 node scripts/fixtures/asset-production/mature-farmstead.js output/mature-building
 node scripts/fixtures/asset-production/mature-yard-grounding.js output/yard-materials
 node scripts/fixtures/asset-production/replay-grounded-farmstead.js sample/asset-production-pro/pilot14-farmstead-layout.json output/farmstead
+node scripts/fixtures/asset-production/replay-grounded-farmstead.js sample/asset-production-pro/pilot14-farmstead-porch-layout.json output/farmstead-porch
 node scripts/fixtures/asset-production/check-native-modular-span.js output/span-proof
 node scripts/fixtures/asset-production/check-modular-material-reuse.js sample/asset-production-pro/pilot14-mature-buildings output/material-proof scripts/fixtures/asset-production/pilot14-farmstead-material.json
 CHROMIUM=/path/to/chromium node scripts/check-modular-span-browser.js output/span-ui

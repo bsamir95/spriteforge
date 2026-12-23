@@ -1,0 +1,17 @@
+{
+  "nativeTiles": 280,
+  "props": 29,
+  "footprints": 17,
+  "godotNative": true,
+  "godotPhysics": [
+    "PASS: scene uses native editable Terrain TileMapLayer (280 cells), with no flattened backdrop.",
+    "PASS: library player idle animates using authored milliseconds, sampled 4 walk frame indices while moving, and returns idle while input pushes into a solid.",
+    "PASS: active CharacterBody2D walks from spawn and stops against 17 prop anchors, 0 blocked terrain tiles, 4 world edges (21 total).",
+    "PASS: 29 props plus player share Godot Y-sort and bottom/foot anchors.",
+    "PASS: CharacterBody2D walked 47+ px through the visible canopy region behind an anchored prop without collision."
+  ],
+  "animatedActor": true,
+  "phaserFramebufferPixels": 286720,
+  "phaserVisiblePropSamples": 87,
+  "actualCollisionStop": 189
+}
