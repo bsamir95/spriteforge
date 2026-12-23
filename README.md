@@ -120,6 +120,8 @@ Open the project menu and choose **Save editable project** to download a `.sprit
 
 Draw on the grid with the 1 px Pixel Perfect pencil and mirror axes, review adjacent frames with colored onion skins, or preview a contour or directional shade on a static raster layer before saving a copy. The linked Mining/Dig scene pilot also supports a local, frame-bound stone impact cue. See [Drawing and frame sounds](docs/EDITOR-DRAWING.md) for controls, MCP calls, and export limits.
 
+**Original native drawing:** On a blank static raster layer, draw controlled polygon and compound curve shapes (including holes and tapered open strokes) with a reviewed pixel-exact preview. Alpha-lock and ordered shade-ramp ink support recoloring and shading existing pixels without changing transparency. Use the same tools through the browser, SDK, CLI, REST and MCP; the new `draw-original` MCP prompt guides original artwork instead of a fixed subject preset. [Pilot16 drawing workflow, native studies and limitations (AZ)](docs/ASSET-PRODUCTION-PILOT16.az.md).
+
 Turn a static sprite into a resizable dialog or menu frame with [9-Slice](docs/NINE-SLICE.md). Preview fixed corners at different sizes, then export a Godot scene, Phaser WebGL module, or CSS sample using the original PNG.
 
 ## Compare styles before committing an asset
