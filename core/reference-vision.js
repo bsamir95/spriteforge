@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { extract as extractMaterialRegions } from './material-regions.js'
 import { target as extractionTarget, validatePixel } from './reference-multi-component.js'
 import { assertDistinctReferenceMasks, refineReferenceContours } from './reference-contour-refine.js'
-import { bitmap, blit, check, decode, inPolygon, png, resize, set } from './raster.js'
+import { bitmap, blit, check, decode, inPolygon, png, region, resize, set } from './raster.js'
 import { asset, id, int, label, register, tools, z } from './registry.js'
 
 // These are client-supplied hints only, never learned material assignments.
@@ -169,7 +169,7 @@ function review(c,o){
   parts:masks.map(({name,image})=>({name,mask:encode(image),sourceFingerprint}))}
  const inner=tools.get('reference_component.multi_preview').run(c,args)
  const fingerprint=digest(JSON.stringify(['reference-vision-review-v1',packetFingerprint,o.parts,o.omitProtected,inner.fingerprint,notes,...(refinement?[refinement]:[])]))
- return {args,inner,notes,omittedTransparentPixels,omittedProtectedPixels,uniqueOmittedProtectedPixels:protectedOmissions.size,refinement,sourceFingerprint,packetFingerprint,fingerprint}
+ return {source,extracted,args,inner,notes,omittedTransparentPixels,omittedProtectedPixels,uniqueOmittedProtectedPixels:protectedOmissions.size,refinement,sourceFingerprint,packetFingerprint,fingerprint}
 }
 register('reference_vision.review',
  'Locally validate 2–6 client-proposed named parts against the reviewed packet. Use region IDs and/or ordered native rect/polygon add/subtract operations (including holes). True empty padding is clipped and counted. An explicit omitProtected:true subtracts known saved protection only, with exact counts and unchanged remainder; other unsafe artwork or overlap still rejects the proposal. Optional refineContours:true adds only locally supported, uncontested native boundary pixels from the original mask; explicit subtractions and unsafe pixels are barriers. Material hints are unverified and never stored. Read-only contact sheet; no external provider.',
@@ -177,6 +177,84 @@ register('reference_vision.review',
   const {inner,notes,omittedTransparentPixels,omittedProtectedPixels,uniqueOmittedProtectedPixels,refinement,sourceFingerprint,packetFingerprint,fingerprint}=review(c,o)
   return {...inner,parts:inner.parts.map((p,i)=>({...p,...notes[i],...(refinement?{contourAddedPixels:refinement.parts[i].addedPixels}:{})})),...(refinement?{refinement}:{}),omittedTransparentPixels,omittedProtectedPixels,uniqueOmittedProtectedPixels,omitProtected:o.omitProtected,sourceFingerprint,packetFingerprint,fingerprint}
  },'read')
+// A correction packet is an observation about the exact accepted review,
+// never a second independent proposal or semantic classification.
+const correctionLegend={
+ guarded:'#f255a6',overlappingLayer:'#ffae47',uncertain:'#a98bff',
+ unassignedSafe:'#5de4d3',selectedMask:'#ffffff'
+}
+const correctionPrompt='Perform ONE bounded second-pass geometry correction of the reviewed parts. Use the native source, unassigned remainder, coordinate grid, and per-part masks. Do not invent missing pixels or infer material certainty. Magenta is saved protection; amber is another visible layer; violet is partial-alpha or otherwise non-contributing source; never add these pixels. Cyan marks safe unassigned source pixels, not an automatic instruction to select them. Keep uncertain or unrelated pixels unassigned. Preserve the complete 2–6 named part list and use only existing region IDs or ordered native rect/polygon add/subtract geometry. Rectangle edges are half-open and polygons test pixel centers. Keep each part distinct, in bounds and nonempty; leave residual source pixels. Return exactly one JSON object { "packetFingerprint": "<same packetFingerprint>", "reviewFingerprint": "<same reviewFingerprint>", "parts": [<complete revised proposal>] } without prose or markdown. Do not apply or approve anything; the caller must locally review the revised parts again.'
+function correctionPacket(c,o){
+ const r=review(c,o)
+ check(r.fingerprint===o.fingerprint,'The proposed vision review changed; review again','CONFLICT')
+ const {source,inner,args,notes}=r,{w,h,raw,before,others,protection}=source
+ const reviewImage=decode(Buffer.from(inner.data,'base64'),2048)
+ const res=inner.layout.cells.find(cell=>cell.kind==='residual')
+ const residual=region(reviewImage,res.x,res.y,res.width,res.height)
+ const masks=args.parts.map(p=>decode(Buffer.from(p.mask,'base64'),256))
+ const taken=new Uint8Array(w*h),guarded=new Uint8Array(w*h)
+ const diagnosis={guardedPixels:0,otherLayerPixels:0,overlappingLayerPixels:0,uncertainPixels:0,unsafePixels:0,unassignedSafePixels:0,
+  unassignedUnsafeSourcePixels:0,visibleResidualPixels:0,overlapBetweenPartsPixels:0,selectedPixels:inner.selectedPixels,
+  residualPixels:inner.residualPixels,omittedProtectedPixels:r.omittedProtectedPixels,omittedTransparentPixels:r.omittedTransparentPixels}
+ for(const mask of masks)for(let j=0;j<taken.length;j++)if(mask.data[j*4+3]){
+  if(taken[j])diagnosis.overlapBetweenPartsPixels++
+  taken[j]=1
+ }
+ const max=Math.max(w,h),scale=Math.max(1,Math.min(4,Math.floor(384/max))),step=max<=64?8:max<=128?16:32
+ const sw=w*scale,sh=h*scale,margin=18,gap=6
+ const grid=bitmap(sw+margin,sh+margin)
+ for(let y=0;y<grid.h;y++)for(let x=0;x<grid.w;x++)if(x<margin||y<margin)set(grid,x,y,[35,39,49,255])
+ blit(grid,resize(before,sw,sh),margin,margin)
+ for(let x=0;x<w;x+=step){
+  digits(grid,x,margin+x*scale,5)
+  for(let y=0;y<sh;y++)set(grid,margin+x*scale,margin+y,[54,62,73,255])
+ }
+ for(let y=0;y<h;y+=step){
+  digits(grid,y,3,margin+y*scale)
+  for(let x=0;x<sw;x++)set(grid,margin+x,margin+y*scale,[54,62,73,255])
+ }
+ for(let i=0;i<w*h;i++){
+  const at=i*4,hasGuard=!!protection?.data[at+3],overlap=!!others.data[at+3],hasSource=!!raw.data[at+3]
+  const uncertain=hasSource&&(raw.data[at+3]!==255||before.data.readUInt32BE(at)!==raw.data.readUInt32BE(at)||before.data.readUInt32BE(at)===others.data.readUInt32BE(at))
+  if(hasGuard)diagnosis.guardedPixels++
+  if(overlap){diagnosis.otherLayerPixels++;if(hasSource)diagnosis.overlappingLayerPixels++}
+  if(uncertain)diagnosis.uncertainPixels++
+  if(residual.data[at+3])diagnosis.visibleResidualPixels++
+  const unsafe=hasGuard||overlap||uncertain
+  if(unsafe)diagnosis.unsafePixels++
+  if(!taken[i]&&hasSource&&unsafe)diagnosis.unassignedUnsafeSourcePixels++
+  const safeRemainder=!taken[i]&&hasSource&&!unsafe
+  if(safeRemainder)diagnosis.unassignedSafePixels++
+  guarded[i]=hasGuard?1:overlap?2:uncertain?3:safeRemainder?4:0
+  // Every native position is represented (1:1 at scale=1); larger grids
+  // mark each pixel centre to retain some original context.
+  const ink=[[0,0,0,0],[242,85,166,255],[255,174,71,255],[169,139,255,255],[93,228,211,255]][guarded[i]]
+  if(guarded[i])set(grid,margin+(i%w)*scale+Math.floor(scale/2),margin+Math.floor(i/w)*scale+Math.floor(scale/2),ink)
+ }
+ // Source, remainder, and all masks are native PNG subimages. The sole
+ // diagnostic grid has coordinate labels; the layout includes every origin.
+ const items=[{kind:'source',name:'Native source',image:before},{kind:'residual',name:'Unassigned remainder',image:residual},
+  {kind:'grid',name:'Native coordinate diagnostics',image:grid,scale,step},
+  ...masks.map((image,i)=>({kind:'mask',name:args.parts[i].name,image}))]
+ const columns=3,cellW=Math.max(w,grid.w),cellH=Math.max(h,grid.h),rows=Math.ceil(items.length/columns)
+ const sheet=bitmap(columns*cellW+(columns-1)*gap,rows*cellH+(rows-1)*gap)
+ const cells=items.map(({kind,name,image,scale=1,step},i)=>{
+  const x=(i%columns)*(cellW+gap),y=Math.floor(i/columns)*(cellH+gap)
+  blit(sheet,image,x,y)
+  return {kind,name,x,y,width:image.w,height:image.h,originX:x+(kind==='grid'?margin:0),originY:y+(kind==='grid'?margin:0),scale,...(step?{step}:{})}
+ })
+ return {mimeType:'image/png',fileName:'reference-vision-correction-packet.png',data:encode(sheet),
+  width:w,height:h,layout:{width:sheet.w,height:sheet.h,columns,rows,gap,cells},
+  reviewFingerprint:r.fingerprint,fingerprint:r.fingerprint,packetFingerprint:r.packetFingerprint,sourceFingerprint:r.sourceFingerprint,
+  reviewedVersion:c.row.version,parts:inner.parts.map((p,i)=>({...p,...notes[i],...(r.refinement?{contourAddedPixels:r.refinement.parts[i].addedPixels}:{})})),
+  proposal:o.parts,regions:r.extracted.top.map(({id,pixels,bounds})=>({id,pixels,bounds})),omitProtected:o.omitProtected,refineContours:o.refineContours,diagnosis,legend:correctionLegend,
+  ...(r.refinement?{refinement:r.refinement}:{}),allowedMaterials,
+  coordinateMeaning:'Native pixel edges, top-left origin. Source, residual and masks are 1:1; the grid is nearest-neighbor with labeled coordinates. Diagnostic classes may overlap; colors prioritize guard, overlap, uncertainty, then safe unassigned source. A safe residual pixel is not a semantic assignment.',
+  prompt:correctionPrompt}
+}
+register('reference_vision.correction_packet',
+ 'Read-only evidence for one bounded second-pass correction of an exact, current review. Supply the same review args and fingerprint. Returns native source and residual, per-part binary masks, coordinate diagnostic grid, guard/overlap/uncertain counts and a provider-neutral prompt. No external call, semantic decisions, approval or project writes.',
+ {...reviewShape,fingerprint:stamp},{...reviewExample,fingerprint:'0'.repeat(64)},correctionPacket,'read')
 register('reference_vision.apply',
  'Only after explicit user approval, save the exact validated vision review as one editable duplicate with one Undo. Requires current packet/review fingerprint, version and approved:true. No material hint is written to the project.',
  {...reviewShape,fingerprint:stamp,approved:z.literal(true)}, {...reviewExample,approved:true},(c,o)=>{
