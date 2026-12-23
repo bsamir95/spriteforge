@@ -16,15 +16,15 @@ export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersio
  const group=(...nodes)=>{const n=el('div');n.className='modular-fields';n.append(...nodes);return n}
  const toggle=(label,n)=>{const row=el('label');row.className='toggle';row.append(n,document.createTextNode(t(label)));return row}
  const txt=v=>Object.assign(el('input'),{type:'text',value:v,maxLength:256})
- const dialog=el('dialog'),work=el('section'),status=el('p'),maskStep=el('section'),brushStep=el('section')
+ const dialog=el('dialog'),work=el('section'),status=el('p'),maskStep=el('section'),brushStep=el('section'),reliefStep=el('section')
  dialog.className='modular-dialog material-brush-dialog';dialog.setAttribute('aria-label',t('Material brush studio'))
  work.className='modular-work';status.setAttribute('role','status');status.className='modular-status'
- maskStep.className=brushStep.className='modular-work'
- let version=getVersion(),busy=false,maskReview=null,brushReview=null,activeSelection=Boolean(asset.hasSelection),masks=[],seeds=[],points=[],presets=[],activePreset=null,maskUpdateReview=null
+ maskStep.className=brushStep.className=reliefStep.className='modular-work'
+ let version=getVersion(),busy=false,maskReview=null,brushReview=null,activeSelection=Boolean(asset.hasSelection),masks=[],seeds=[],points=[],presets=[],activePreset=null,maskUpdateReview=null,reliefReview=null
  const verify=()=>{if(!sameTarget()||getVersion()!==version)throw Error(t('Project changed; reopen Material brush studio.'))}
  const safe=async (fn,feedback=status)=>{if(busy)return;busy=true;work.inert=true;try{await fn()}catch(e){feedback.textContent=t(e.message??String(e))}finally{busy=false;work.inert=false}}
  const dirtyBrush=()=>{brushReview=null;applyBrush.disabled=true;brushPictures.replaceChildren();status.textContent=''}
- const dirtyMask=()=>{maskReview=null;saveMask.disabled=true;maskPictures.replaceChildren();status.textContent='';invalidateRefinement();dirtyBrush()}
+ const dirtyMask=()=>{maskReview=null;saveMask.disabled=true;maskPictures.replaceChildren();status.textContent='';invalidateRefinement();dirtyBrush();invalidateRelief()}
  function nativeView(onClick,alt){
    const outer=el('div'),inner=el('div'),img=el('img'),guides=el('div')
    outer.className='material-native-viewport';inner.className='material-native-image';guides.className='material-native-guides'
@@ -61,7 +61,7 @@ export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersio
  const maskPictures=el('div'),brushPictures=el('div');maskPictures.className=brushPictures.className='modular-pictures'
  const savedSelect=select([['','Choose saved material mask']],'')
  const selectionInfo=el('p');selectionInfo.className='muted'
- const updateSelectionInfo=()=>{selectionInfo.textContent=t(activeSelection?'Canvas selection is active. Review or apply a stamp below.':'No canvas selection is active. Preview, save and activate a material mask first.');previewBrush.disabled=!activeSelection}
+ const updateSelectionInfo=()=>{selectionInfo.textContent=t(activeSelection?'Canvas selection is active. Review or apply a stamp below.':'No canvas selection is active. Preview, save and activate a material mask first.');previewBrush.disabled=!activeSelection;updateReliefControls()}
  function showPicture(holder,data,label,w,h,scale=1){
    const fig=el('figure'),img=el('img');img.src='data:image/png;base64,'+data;img.alt=t(label);img.style.width=w*scale+'px';img.style.height=h*scale+'px';fig.append(img,el('figcaption',t(label)));holder.append(fig);return img
  }
@@ -279,17 +279,84 @@ export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersio
    if(!brushReview)return;verify();const reviewed=brushReview;brushReview=null;applyBrush.disabled=true
    await change(reviewed.tool,reviewed.args);version=getVersion();dialog.close()
  }));applyBrush.className='primary';applyBrush.disabled=true
- const tabMask=button('1. Material mask',()=>showStep('mask')),tabBrush=button('2. Material stamp',()=>showStep('brush'))
- function showStep(step){maskStep.hidden=step!=='mask';brushStep.hidden=step!=='brush';tabMask.classList.toggle('primary',step==='mask');tabBrush.classList.toggle('primary',step==='brush');status.textContent='';if(step==='brush')updateSelectionInfo()}
- const tabBar=el('div');tabBar.className='modular-part-actions';tabBar.append(tabMask,tabBrush)
+ const guideEligible=(a,l)=>Boolean(a&&l&&a.width===asset.width&&a.height===asset.height&&a.frames.length===1&&!a.skeleton&&!a.rigs?.length&&!a.styleFamily&&!a.directionSet&&!a.sceneStage&&!a.tileset&&!a.grid&&!a.layers.some(v=>v.attachment)&&
+   !l.vector&&!l.hasMask&&!l.x&&!l.y&&l.opacity===1&&l.blend==='normal'&&!Object.keys(a.frames[0].overrides?.[l.id]??{}).length&&(a.id!==asset.id||l.id!==layer.id&&!l.visible))
+ const guideOptions=()=>getAssets().filter(a=>a.layers.some(l=>guideEligible(a,l)))
+ const guideAsset=select([['','Choose grayscale height guide'],...guideOptions().map(a=>[a.id,a.name])],''),
+   guideLayer=select([]),guideView=nativeView(null,'Native grayscale height guide'),guideZoom=chooseZoom('Height guide preview zoom',guideView,asset.width,asset.height)
+ const reliefBase=txt(''),reliefRamp=txt(''),rampMode=select([['manual','Manual relief ramp'],['project','Project material ramp']],'manual')
+ const authoredRamps=Object.entries(style?.materials??{}).filter(([,colors])=>Array.isArray(colors)&&colors.length===4&&colors.every(rgb))
+ const reliefMaterial=select([['','Choose a project material'],...authoredRamps.map(([k])=>[k,k])],'')
+ const lightSource=select([['manual','Manual light direction'],['project','From project profile']],'manual'),
+  reliefLight=select([['top-left','Top left'],['top','Top'],['top-right','Top right'],['left','Left'],['right','Right'],['bottom-left','Bottom left'],['bottom','Bottom'],['bottom-right','Bottom right']],'top-left')
+ const depth=num(4,1,8),radius=num(1,1,3),maxSteps=num(1,1,3),threshold=num(8,0,50)
+ const reliefPictures=el('div');reliefPictures.className='modular-pictures'
+ const reliefInfo=el('p');reliefInfo.className='muted'
+ const rampField=field('Relief ramp colors (darkest to lightest)',reliefRamp),materialField=field('Project material',reliefMaterial),lightField=field('Light direction',reliefLight),rampSwatches=el('div');rampSwatches.className='ink-ramp-swatches'
+ function invalidateRelief(){reliefReview=null;reliefApply.disabled=true;reliefPictures.replaceChildren()}
+ function updateReliefControls(){
+   reliefPreview.disabled=!activeSelection||!guideAsset.value||!guideLayer.value
+   reliefInfo.textContent=t(!activeSelection?'Activate a material selection first.':!guideOptions().length?'Create a grayscale guide with exactly the target canvas dimensions. A separate hidden layer on the same asset can be used.':!guideAsset.value?'Choose an explicit grayscale height guide.':'Canvas selection is active. Review relief before applying.')
+ }
+ function updateRampFields(){
+   rampField.hidden=rampMode.value==='project';materialField.hidden=rampMode.value!=='project';lightField.hidden=lightSource.value==='project'
+   const colors=rampMode.value==='project'?authoredRamps.find(([key])=>key===reliefMaterial.value)?.[1]??[]:parseColors(reliefRamp.value)
+   rampSwatches.replaceChildren(...colors.filter(rgb).map(c=>{const sw=el('span');sw.style.backgroundColor=c;sw.title=c;return sw}));invalidateRelief()
+ }
+ function refreshGuideAssets(){
+   const id=guideAsset.value;guideAsset.replaceChildren(new Option(t('Choose grayscale height guide'),''),...guideOptions().map(a=>new Option(a.name,a.id)));if(guideOptions().some(a=>a.id===id))guideAsset.value=id
+ }
+ async function refreshGuideLayer(keep=false){
+   verify();const a=guideOptions().find(a=>a.id===guideAsset.value),l=guideLayer.value
+   guideLayer.replaceChildren(...(a?.layers.filter(v=>guideEligible(a,v))??[]).map(v=>new Option(v.name,v.id)))
+   if(keep&&a?.layers.some(v=>v.id===l&&guideEligible(a,v)))guideLayer.value=l
+   guideView.outer.hidden=!a||!guideLayer.value
+   if(a&&guideLayer.value){const r=await api('render.preview',{assetId:a.id,layerId:guideLayer.value});verify();if(dialog.open)guideView.set(r.result.data,a.width,a.height,Number(guideZoom.z.value))}
+   invalidateRelief();updateReliefControls()
+ }
+ guideAsset.onchange=()=>safe(()=>refreshGuideLayer());guideLayer.onchange=()=>safe(()=>refreshGuideLayer(true))
+ const reliefPreview=button('Preview material relief',()=>safe(async()=>{
+   invalidateRelief();verify();if(!activeSelection)throw Error(t('Activate a material selection first.'))
+   if(!guideAsset.value||!guideLayer.value)throw Error(t('Choose an explicit grayscale height guide.'))
+   if(![depth,radius,maxSteps,threshold].every(n=>n.reportValidity()))return
+   const baseColors=parseColors(reliefBase.value),ramp=parseColors(reliefRamp.value)
+   if(!baseColors.length||baseColors.length>8||baseColors.some(c=>!rgb(c)))throw Error(t('Choose 1–8 exact relief base colors.'))
+   if(rampMode.value==='manual'&&(ramp.length<3||ramp.length>8||ramp.some(c=>!rgb(c))))throw Error(t('Choose 3–8 ordered relief ramp colors.'))
+   if(rampMode.value==='project'&&!reliefMaterial.value)throw Error(t('Choose a project material'))
+   const args={assetId:asset.id,layerId:layer.id,guideAssetId:guideAsset.value,guideLayerId:guideLayer.value,baseColors,
+     ...(rampMode.value==='manual'?{ramp}:{projectMaterial:reliefMaterial.value}),lightSource:lightSource.value,...(lightSource.value==='manual'?{light:reliefLight.value}:{}),
+     depth:depth.valueAsNumber,radius:radius.valueAsNumber,maxSteps:maxSteps.valueAsNumber,threshold:threshold.valueAsNumber}
+   const r=await api('material_relief.preview',{...args,expectedVersion:version});verify();if(!dialog.open)return
+   const before=showPicture(reliefPictures,r.result.before,'Original appearance',asset.width,asset.height),after=showPicture(reliefPictures,r.result.after,'Effect preview',asset.width,asset.height)
+   const zoom=select([['1','1×'],['2','2×'],['4','4×']],'1');zoom.onchange=()=>{for(const img of [before,after]){img.style.width=asset.width*Number(zoom.value)+'px';img.style.height=asset.height*Number(zoom.value)+'px'}};reliefPictures.append(field('Material relief output zoom',zoom))
+   const changedDetails=el('details');changedDetails.append(el('summary','Changed relief pixels'));const changedImage=showPicture(changedDetails,r.result.changedMask,'Changed relief pixels',asset.width,asset.height);zoom.addEventListener('change',()=>{changedImage.style.width=asset.width*Number(zoom.value)+'px';changedImage.style.height=asset.height*Number(zoom.value)+'px'});reliefPictures.append(changedDetails)
+   const resolved=el('p');resolved.className='muted';resolved.textContent=t('Applied light: {light}. Ramp: {ramp}.',{light:t(({ 'top-left':'Top left',top:'Top','top-right':'Top right',left:'Left',right:'Right','bottom-left':'Bottom left',bottom:'Bottom','bottom-right':'Bottom right'})[r.result.effectiveLight]??r.result.effectiveLight),ramp:r.result.resolvedRamp.join(' → ')});reliefPictures.append(resolved)
+   reliefReview=r.result.changed?{...args,fingerprint:r.result.fingerprint,expectedVersion:r.version}:null;reliefApply.disabled=!reliefReview
+   const m=r.result.metrics;status.textContent=t('Lightened: {lightened}. Darkened: {darkened}. Flat: {flat}. Protected: {protected}.',{lightened:m.lightenedPixels,darkened:m.darkenedPixels,flat:m.flatPixels,protected:m.protectedPixels})
+   if(!r.result.changed)status.textContent+=' '+t('No selected interior material pixels would change')
+ }))
+ const reliefApply=button('Apply material relief',()=>safe(async()=>{
+   if(!reliefReview)return;verify();const args=reliefReview;reliefReview=null;reliefApply.disabled=true
+   await change('material_relief.apply',args);version=getVersion();dialog.close()
+ }));reliefApply.className='primary';reliefApply.disabled=true
+ for(const node of [reliefBase,depth,radius,maxSteps,threshold])node.addEventListener('input',invalidateRelief)
+ for(const node of [rampMode,reliefMaterial,lightSource,reliefLight])node.addEventListener('change',updateRampFields)
+ reliefRamp.addEventListener('input',updateRampFields)
+ const reliefActions=el('div');reliefActions.className='modular-part-actions';reliefActions.append(reliefPreview,reliefApply)
+ reliefStep.append(el('h3','Directional material relief'),reliefInfo,el('p','Paint a grayscale height guide at the exact same canvas size. Dark pixels are low, light pixels high; transparent guide pixels are excluded. Use a separate asset or hide a same-asset guide layer. No shape or texture is inferred.'),field('Height guide asset',guideAsset),field('Height guide layer',guideLayer),guideZoom.field,guideView.outer,
+   field('Exact relief base colors',reliefBase),field('Relief ramp source',rampMode),rampField,materialField,rampSwatches,field('Relief light source',lightSource),lightField,
+   group(field('Relief depth',depth),field('Height sampling radius (px)',radius),field('Maximum ramp steps',maxSteps),field('Slope threshold (%)',threshold)),reliefActions,reliefPictures)
+ const tabMask=button('1. Material mask',()=>showStep('mask')),tabBrush=button('2. Material stamp',()=>showStep('brush')),tabRelief=button('3. Material relief',()=>showStep('relief'))
+ function showStep(step){maskStep.hidden=step!=='mask';brushStep.hidden=step!=='brush';reliefStep.hidden=step!=='relief';tabMask.classList.toggle('primary',step==='mask');tabBrush.classList.toggle('primary',step==='brush');tabRelief.classList.toggle('primary',step==='relief');status.textContent='';if(step==='brush')updateSelectionInfo();if(step==='relief'){if(!reliefBase.value)reliefBase.value=chooseMaskColors.value||brushColors.value;refreshGuideAssets();updateRampFields();updateReliefControls()}}
+ const tabBar=el('div');tabBar.className='modular-part-actions';tabBar.append(tabMask,tabBrush,tabRelief)
  const maskActions=el('div');maskActions.className='modular-part-actions';maskActions.append(previewMask,saveMask)
  const useActions=el('div');useActions.className='modular-part-actions';useActions.append(activateMask,removeMask)
  maskStep.append(el('h3','Define a material area'),el('p','Click exact opaque source pixels to collect RGB colors and optional connected seeds. This is a deterministic mask, not object recognition.'),maskZoom.field,maskView.outer,el('strong','Material layers'),maskLayerList,field('Exact material colors',chooseMaskColors),toggle('Use connected seed pixels',seedToggle),seedInfo,clearSeeds,field('Selection update',combine),field('Material mask name',maskName),maskActions,maskPictures,field('Saved material masks',savedSelect),useActions,refineDetails)
  brushStep.append(el('h3','Stamp native material details'),selectionInfo,presetDetails,el('p','Choose an editable raster stamp from your asset library. Transparent pixels in the native crop leave the target untouched. Create stamps using the normal canvas tools.'),field('Stamp source asset',stampAsset),field('Stamp source layer',stampLayer),stampZoom.field,sourceStamp.outer,group(field('Crop X (px)',sx),field('Crop Y (px)',sy),field('Crop width (px)',sw),field('Crop height (px)',sh)),field('Exact material colors',brushColors),targetZoom.field,targetView.outer,el('p','Click target pixels to define a path. Native dabs repeat at the chosen spacing; the preview shows actual output.'),pathInfo,undoPoint,clearPath,group(field('Stamp spacing (px)',spacing),field('Stamp rotation',rotation),field('Stamp variation',variation),field('Seed',seed),field('Contour margin (px)',margin)),previewBrush,applyBrush,brushPictures)
  const header=el('header');header.className='modular-header';header.append(el('h2','Material brush studio'),button('Close',()=>dialog.close()))
- work.append(tabBar,maskStep,brushStep,status);dialog.append(header,el('p',layer.name),work)
+ work.append(tabBar,maskStep,brushStep,reliefStep,status);dialog.append(header,el('p',layer.name),work)
  dialog.addEventListener('close',()=>dialog.remove(),{once:true});document.body.append(dialog);dialog.showModal()
- seedInfo.textContent=t('Seed pixels: {count}.',{count:0});pathInfo.textContent=t('Path points: {count}.',{count:0});showStep(activeSelection?'brush':'mask');chooseStampAsset()
+ seedInfo.textContent=t('Seed pixels: {count}.',{count:0});pathInfo.textContent=t('Path points: {count}.',{count:0});showStep(activeSelection?'brush':'mask');chooseStampAsset();guideView.outer.hidden=true;updateRampFields();updateReliefControls()
  safe(async()=>{verify();const {result}=await api('render.preview',{assetId:asset.id});verify();if(!dialog.open)return
    maskView.set(result.data,asset.width,asset.height,Number(maskZoom.z.value));refineView.set(result.data,asset.width,asset.height,Number(refineZoom.z.value));targetView.set(result.data,asset.width,asset.height,Number(targetZoom.z.value))
    await maskView.img.decode();if(!dialog.open)return;sampleCanvas.getContext('2d').drawImage(maskView.img,0,0);await loadStamp();await refreshMasks();await refreshPresets();updateSelectionInfo()
