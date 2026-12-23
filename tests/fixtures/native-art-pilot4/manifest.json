@@ -1,0 +1,140 @@
+{
+  "palette": [
+    "342a32",
+    "503c42",
+    "694936",
+    "896047",
+    "b47b52",
+    "d9a36a",
+    "eac58a",
+    "51505b",
+    "6b6870",
+    "8a8580",
+    "ada49a",
+    "d1c5b0",
+    "28483d",
+    "3e6548",
+    "58804d",
+    "79a15a",
+    "a9bc72",
+    "633e49",
+    "94534d",
+    "bd7459",
+    "de9b70",
+    "31535a",
+    "47777c",
+    "70a2a0",
+    "a4c7b8",
+    "b18b52",
+    "e0b969",
+    "f1d79a"
+  ],
+  "groups": [
+    {
+      "name": "Qızılağac ailəsi",
+      "assets": [
+        {
+          "id": "alder",
+          "label": "Orijinal · 7.5",
+          "path": "alder.png",
+          "archive": "alder.sfasset.zip",
+          "pivot": [
+            0.5,
+            0.875
+          ],
+          "collision": {
+            "x": 26,
+            "y": 61,
+            "width": 12,
+            "height": 11
+          }
+        },
+        {
+          "id": "wind",
+          "label": "Əyri gövdə · 7.5",
+          "path": "wind.png",
+          "archive": "wind.sfasset.zip",
+          "pivot": [
+            0.5,
+            0.875
+          ],
+          "collision": {
+            "x": 26,
+            "y": 62,
+            "width": 12,
+            "height": 10
+          }
+        },
+        {
+          "id": "twin",
+          "label": "Qoşa gövdə · 7.5",
+          "path": "twin.png",
+          "archive": "twin.sfasset.zip",
+          "pivot": [
+            0.5,
+            0.875
+          ],
+          "collision": {
+            "x": 24,
+            "y": 62,
+            "width": 16,
+            "height": 10
+          }
+        }
+      ]
+    },
+    {
+      "name": "Laylı qaya ailəsi",
+      "assets": [
+        {
+          "id": "slate",
+          "label": "Orijinal · 7.8",
+          "path": "slate.png",
+          "archive": "slate-editable.zip",
+          "pivot": [
+            0.5,
+            0.8461538461538461
+          ],
+          "collision": {
+            "x": 9,
+            "y": 35,
+            "width": 39,
+            "height": 10
+          }
+        },
+        {
+          "id": "slate-shards",
+          "label": "Alçaq qırıntı · 7.5",
+          "path": "slate-shards.png",
+          "archive": "slate-shards-editable.zip",
+          "pivot": [
+            0.475,
+            0.78125
+          ],
+          "collision": {
+            "x": 6,
+            "y": 19,
+            "width": 27,
+            "height": 7
+          }
+        },
+        {
+          "id": "slate-ridge",
+          "label": "Parçalanmış · 7.5",
+          "path": "slate-ridge.png",
+          "archive": "slate-ridge-editable.zip",
+          "pivot": [
+            0.5192307692307693,
+            0.8333333333333334
+          ],
+          "collision": {
+            "x": 9,
+            "y": 31,
+            "width": 36,
+            "height": 10
+          }
+        }
+      ]
+    }
+  ]
+}
