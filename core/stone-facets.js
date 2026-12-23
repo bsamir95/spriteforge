@@ -39,12 +39,19 @@ function splitPlanes(eligible,w,h,o){
  // authored silhouette with oblique cuts, not a repeated Voronoi tile/noise.
  // Split direction contributes a physical light-facing/dark-facing plane.
  const emit=(q,root,signal)=>{
-  const box=boundsOf(q,w),cx=(box.x0+box.x1)/2,cy=(box.y0+box.y1)/2
-  const u=(cx-root.x0)/Math.max(1,root.w-1),v=(cy-root.y0)/Math.max(1,root.h-1)
-  const location=1-((lightX===-1?u:1-u)+v)
-  const shift=clamp(Math.round(1.35*location+signal*.8),-2,2),index=planes.length
-  for(const i of q)owners[i]=index
-  planes.push({shift,area:q.length,box})
+  // Concave authored silhouettes can cross one cut in disjoint pieces.
+  // Treat every connected piece as its own plane, never bridge a hole.
+  const remaining=new Set(q)
+  while(remaining.size){
+   const first=remaining.values().next().value,component=[first];remaining.delete(first)
+   for(let i=0;i<component.length;i++)neighbors(component[i],w,h,j=>{if(remaining.delete(j))component.push(j)})
+   const box=boundsOf(component,w),cx=(box.x0+box.x1)/2,cy=(box.y0+box.y1)/2
+   const u=(cx-root.x0)/Math.max(1,root.w-1),v=(cy-root.y0)/Math.max(1,root.h-1)
+   const location=1-((lightX===-1?u:1-u)+v)
+   const shift=clamp(Math.round(1.35*location+signal*.8),-2,2),index=planes.length
+   for(const i of component)owners[i]=index
+   planes.push({shift,area:component.length,box})
+  }
  }
  const divide=(q,root,depth,serial,signal)=>{
   const box=boundsOf(q,w)
