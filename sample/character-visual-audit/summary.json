@@ -1,0 +1,232 @@
+{
+  "baseCommit": "ab8f3d2",
+  "source": "sample/character-animation-original-pro/motion/worker-motion.spriteforge",
+  "analysis": "Visible layer ownership reconstructed by actual placed render stack, exact RGBA all 104 frames; 4/8-neighbor alpha components. Visual anatomical quality is a separate human judgement.",
+  "frames": 104,
+  "exactCompositeReconstruct": 104,
+  "bothBootsInvisibleFrames": 0,
+  "oneBootInvisibleFrames": [
+    {
+      "direction": "down",
+      "clip": "walk",
+      "playbackFrame1Based": 4,
+      "nearVisible": 0,
+      "farVisible": 15,
+      "nearIsolated": 17,
+      "farIsolated": 17
+    },
+    {
+      "direction": "up",
+      "clip": "walk",
+      "playbackFrame1Based": 1,
+      "nearVisible": 0,
+      "farVisible": 16,
+      "nearIsolated": 17,
+      "farIsolated": 17
+    },
+    {
+      "direction": "up",
+      "clip": "walk",
+      "playbackFrame1Based": 5,
+      "nearVisible": 17,
+      "farVisible": 0,
+      "nearIsolated": 17,
+      "farIsolated": 17
+    }
+  ],
+  "bothThighLayersInvisibleFrames": 82,
+  "eightConnectedMaxComponents": 1,
+  "fourConnectedExceptions": [
+    {
+      "direction": "left",
+      "clip": "water",
+      "position1Based": 3,
+      "fragments": [
+        {
+          "pixels": 2,
+          "owners": {
+            "Watering can": 2
+          },
+          "bounds": {
+            "x": 5,
+            "y": 22,
+            "w": 2,
+            "h": 1
+          }
+        },
+        {
+          "pixels": 1,
+          "owners": {
+            "Watering can": 1
+          },
+          "bounds": {
+            "x": 7,
+            "y": 23,
+            "w": 1,
+            "h": 1
+          }
+        }
+      ]
+    },
+    {
+      "direction": "left",
+      "clip": "water",
+      "position1Based": 4,
+      "fragments": [
+        {
+          "pixels": 2,
+          "owners": {
+            "Watering can": 2
+          },
+          "bounds": {
+            "x": 5,
+            "y": 22,
+            "w": 2,
+            "h": 1
+          }
+        },
+        {
+          "pixels": 1,
+          "owners": {
+            "Watering can": 1
+          },
+          "bounds": {
+            "x": 7,
+            "y": 23,
+            "w": 1,
+            "h": 1
+          }
+        }
+      ]
+    }
+  ],
+  "oneHandFullyOccludedFrames": 24,
+  "bothHandsInvisibleFrames": 0,
+  "backpackInvisibleFrames": [
+    {
+      "direction": "down",
+      "clip": "water",
+      "position1Based": 3,
+      "wateringCanPixels": 39
+    },
+    {
+      "direction": "down",
+      "clip": "water",
+      "position1Based": 4,
+      "wateringCanPixels": 39
+    },
+    {
+      "direction": "down",
+      "clip": "water",
+      "position1Based": 5,
+      "wateringCanPixels": 39
+    }
+  ],
+  "walkComparisonFrame2": [
+    {
+      "direction": "down",
+      "visibleBootPixels": 17,
+      "visibleShinPixels": 2,
+      "visibleBagPixels": 17
+    },
+    {
+      "direction": "up",
+      "visibleBootPixels": 17,
+      "visibleShinPixels": 2,
+      "visibleBagPixels": 30
+    },
+    {
+      "direction": "right",
+      "visibleBootPixels": 22,
+      "visibleShinPixels": 8,
+      "visibleBagPixels": 3
+    },
+    {
+      "direction": "left",
+      "visibleBootPixels": 21,
+      "visibleShinPixels": 4,
+      "visibleBagPixels": 3
+    }
+  ],
+  "headIsolatedCoverage": {
+    "down": {
+      "Hood": [
+        56,
+        56
+      ],
+      "Hair": [
+        36,
+        36
+      ],
+      "Face": [
+        58,
+        58
+      ]
+    },
+    "up": {
+      "Hood": [
+        56,
+        56
+      ],
+      "Hair": [
+        62,
+        62
+      ],
+      "Face": [
+        58,
+        58
+      ]
+    },
+    "right": {
+      "Hood": [
+        52,
+        54
+      ],
+      "Hair": [
+        30,
+        32
+      ],
+      "Face": [
+        71,
+        74
+      ]
+    },
+    "left": {
+      "Hood": [
+        52,
+        54
+      ],
+      "Hair": [
+        29,
+        32
+      ],
+      "Face": [
+        71,
+        74
+      ]
+    }
+  },
+  "staticSourceThighShinBootVisible": {
+    "down": [
+      0,
+      11,
+      30
+    ],
+    "up": [
+      0,
+      11,
+      30
+    ],
+    "right": [
+      0,
+      8,
+      17
+    ],
+    "left": [
+      0,
+      7,
+      15
+    ]
+  },
+  "caveat": "Transparent component connectivity or visible pixel minimum alone does not prove anatomically persuasive rendering. Intended occlusion differs from apparent limb loss."
+}
