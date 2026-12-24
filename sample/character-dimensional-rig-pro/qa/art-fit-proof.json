@@ -1,0 +1,2296 @@
+{
+  "sourceHash": "b9867783d04c8214b97627bb42f6d9ca216c11825260b1914ee94a23fa76e8ca",
+  "diagnosticOnly": true,
+  "notRebindApproval": true,
+  "sourceProtected": true,
+  "total": 128,
+  "over2pxToExistingLayer": 40,
+  "maxJointDeltaPx": 12.701712362195385,
+  "maxDistanceToLayerPx": 11.147398590230942,
+  "bestMappingOutliersOver2px": 20,
+  "note": "Neck remote head binding intentionally excluded from best mapping; diagnostic distances are not automatic art acceptance",
+  "records": {
+    "down": {
+      "yaw": 0,
+      "physicalNear": "left",
+      "checks": [
+        {
+          "role": "Far thigh",
+          "bone": "far-thigh",
+          "physicalBone": "right-thigh",
+          "oldJoint": [
+            13,
+            20
+          ],
+          "canonicalJoint": [
+            13,
+            20
+          ],
+          "oldToCanonicalPx": 0,
+          "distanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "swappedDistanceToNearestOpaqueTexelCenter": 3.5355339059327378,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far shin",
+          "bone": "far-shin",
+          "physicalBone": "right-shin",
+          "oldJoint": [
+            13,
+            24
+          ],
+          "canonicalJoint": [
+            12.55,
+            24.15
+          ],
+          "oldToCanonicalPx": 0.4743416490252558,
+          "distanceToNearestOpaqueTexelCenter": 0.3535533905932753,
+          "swappedDistanceToNearestOpaqueTexelCenter": 4.962358310319802,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far boot",
+          "bone": "far-foot",
+          "physicalBone": "right-foot",
+          "oldJoint": [
+            13,
+            27
+          ],
+          "canonicalJoint": [
+            12.55,
+            27.175
+          ],
+          "oldToCanonicalPx": 0.4828301978956987,
+          "distanceToNearestOpaqueTexelCenter": 0.32882366094914706,
+          "swappedDistanceToNearestOpaqueTexelCenter": 4.583462119402755,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near thigh",
+          "bone": "near-thigh",
+          "physicalBone": "left-thigh",
+          "oldJoint": [
+            19,
+            20
+          ],
+          "canonicalJoint": [
+            19,
+            20
+          ],
+          "oldToCanonicalPx": 0,
+          "distanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "swappedDistanceToNearestOpaqueTexelCenter": 4.527692569068709,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near shin",
+          "bone": "near-shin",
+          "physicalBone": "left-shin",
+          "oldJoint": [
+            20,
+            24
+          ],
+          "canonicalJoint": [
+            19.45,
+            24.15
+          ],
+          "oldToCanonicalPx": 0.5700877125495694,
+          "distanceToNearestOpaqueTexelCenter": 0.3535533905932753,
+          "swappedDistanceToNearestOpaqueTexelCenter": 5.96028522807424,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near boot",
+          "bone": "near-foot",
+          "physicalBone": "left-foot",
+          "oldJoint": [
+            20,
+            27
+          ],
+          "canonicalJoint": [
+            19.45,
+            27.175
+          ],
+          "oldToCanonicalPx": 0.5771698190307606,
+          "distanceToNearestOpaqueTexelCenter": 0.32882366094914706,
+          "swappedDistanceToNearestOpaqueTexelCenter": 5.468832142240242,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far upper arm",
+          "bone": "far-upper-arm",
+          "physicalBone": "right-upper-arm",
+          "oldJoint": [
+            10,
+            14
+          ],
+          "canonicalJoint": [
+            10.5,
+            14
+          ],
+          "oldToCanonicalPx": 0.5,
+          "distanceToNearestOpaqueTexelCenter": 0.5,
+          "swappedDistanceToNearestOpaqueTexelCenter": 8.0156097709407,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far forearm",
+          "bone": "far-forearm",
+          "physicalBone": "right-forearm",
+          "oldJoint": [
+            8,
+            17
+          ],
+          "canonicalJoint": [
+            9.4,
+            17.575
+          ],
+          "oldToCanonicalPx": 1.513481086766531,
+          "distanceToNearestOpaqueTexelCenter": 0.12499999999999929,
+          "swappedDistanceToNearestOpaqueTexelCenter": 13.100214692897215,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far hand",
+          "bone": "far-hand",
+          "physicalBone": "right-hand",
+          "oldJoint": [
+            8,
+            22
+          ],
+          "canonicalJoint": [
+            9.2,
+            22.25
+          ],
+          "oldToCanonicalPx": 1.2257650672131255,
+          "distanceToNearestOpaqueTexelCenter": 0.39051248379533327,
+          "swappedDistanceToNearestOpaqueTexelCenter": 13.302349416550449,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near upper arm",
+          "bone": "near-upper-arm",
+          "physicalBone": "left-upper-arm",
+          "oldJoint": [
+            22,
+            14
+          ],
+          "canonicalJoint": [
+            21.5,
+            14
+          ],
+          "oldToCanonicalPx": 0.5,
+          "distanceToNearestOpaqueTexelCenter": 1.118033988749895,
+          "swappedDistanceToNearestOpaqueTexelCenter": 11.10180165558726,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near forearm",
+          "bone": "near-forearm",
+          "physicalBone": "left-forearm",
+          "oldJoint": [
+            25,
+            17
+          ],
+          "canonicalJoint": [
+            22.6,
+            17.575
+          ],
+          "oldToCanonicalPx": 2.4679191639922067,
+          "distanceToNearestOpaqueTexelCenter": 1.9014796869806405,
+          "swappedDistanceToNearestOpaqueTexelCenter": 15.100186257129414,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near hand",
+          "bone": "near-hand",
+          "physicalBone": "left-hand",
+          "oldJoint": [
+            25,
+            22
+          ],
+          "canonicalJoint": [
+            22.8,
+            22.25
+          ],
+          "oldToCanonicalPx": 2.2141589825484522,
+          "distanceToNearestOpaqueTexelCenter": 1.7182840277439577,
+          "swappedDistanceToNearestOpaqueTexelCenter": 15.302042347346973,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Torso",
+          "bone": "torso",
+          "physicalBone": "torso",
+          "oldJoint": [
+            16,
+            13
+          ],
+          "canonicalJoint": [
+            16,
+            13
+          ],
+          "oldToCanonicalPx": 0,
+          "distanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "swappedDistanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Neck",
+          "bone": "head",
+          "physicalBone": "head",
+          "oldJoint": [
+            16,
+            7
+          ],
+          "canonicalJoint": [
+            16,
+            7
+          ],
+          "oldToCanonicalPx": 0,
+          "distanceToNearestOpaqueTexelCenter": 3.5355339059327378,
+          "swappedDistanceToNearestOpaqueTexelCenter": 3.5355339059327378,
+          "remotePivotIntentional": true
+        },
+        {
+          "role": "Head",
+          "bone": "head",
+          "physicalBone": "head",
+          "oldJoint": [
+            16,
+            7
+          ],
+          "canonicalJoint": [
+            16,
+            7
+          ],
+          "oldToCanonicalPx": 0,
+          "distanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "swappedDistanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Hair",
+          "bone": "head",
+          "physicalBone": "head",
+          "oldJoint": [
+            16,
+            7
+          ],
+          "canonicalJoint": [
+            16,
+            7
+          ],
+          "oldToCanonicalPx": 0,
+          "distanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "swappedDistanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "remotePivotIntentional": false
+        }
+      ],
+      "asIsDistanceSum": 10.65359819628741,
+      "swappedDistanceSum": 107.08168875905014,
+      "bestDiagnosticMap": "asIs",
+      "outliersOver2px": []
+    },
+    "down-right": {
+      "yaw": 45,
+      "physicalNear": "right",
+      "checks": [
+        {
+          "role": "Far thigh",
+          "bone": "far-thigh",
+          "physicalBone": "left-thigh",
+          "oldJoint": [
+            19,
+            20
+          ],
+          "canonicalJoint": [
+            18.121320343559642,
+            18.939339828220177
+          ],
+          "oldToCanonicalPx": 1.377344524308333,
+          "distanceToNearestOpaqueTexelCenter": 0.6765634563157902,
+          "swappedDistanceToNearestOpaqueTexelCenter": 3.6478734237003696,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far shin",
+          "bone": "far-shin",
+          "physicalBone": "left-shin",
+          "oldJoint": [
+            20,
+            23
+          ],
+          "canonicalJoint": [
+            18.651650429449553,
+            22.886306819631187
+          ],
+          "oldToCanonicalPx": 1.3531343997053469,
+          "distanceToNearestOpaqueTexelCenter": 0.6321528077794342,
+          "swappedDistanceToNearestOpaqueTexelCenter": 4.730593901352535,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far boot",
+          "bone": "far-foot",
+          "physicalBone": "left-foot",
+          "oldJoint": [
+            20,
+            26
+          ],
+          "canonicalJoint": [
+            18.687005768508882,
+            25.90398448916085
+          ],
+          "oldToCanonicalPx": 1.3165002203762264,
+          "distanceToNearestOpaqueTexelCenter": 0.4451680861631391,
+          "swappedDistanceToNearestOpaqueTexelCenter": 4.767247866865854,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near thigh",
+          "bone": "near-thigh",
+          "physicalBone": "right-thigh",
+          "oldJoint": [
+            13,
+            20
+          ],
+          "canonicalJoint": [
+            13.878679656440358,
+            21.060660171779823
+          ],
+          "oldToCanonicalPx": 1.377344524308333,
+          "distanceToNearestOpaqueTexelCenter": 0.5800153160583973,
+          "swappedDistanceToNearestOpaqueTexelCenter": 2.25040881357592,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near shin",
+          "bone": "near-shin",
+          "physicalBone": "right-shin",
+          "oldJoint": [
+            13,
+            24
+          ],
+          "canonicalJoint": [
+            13.772613639262374,
+            25.325825214724777
+          ],
+          "oldToCanonicalPx": 1.534517623090152,
+          "distanceToNearestOpaqueTexelCenter": 0.32350433094094144,
+          "swappedDistanceToNearestOpaqueTexelCenter": 3.540749371223324,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near boot",
+          "bone": "near-foot",
+          "physicalBone": "right-foot",
+          "oldJoint": [
+            13,
+            27
+          ],
+          "canonicalJoint": [
+            13.807968978321703,
+            28.34350288425444
+          ],
+          "oldToCanonicalPx": 1.5677416464233576,
+          "distanceToNearestOpaqueTexelCenter": 0.3454507762984369,
+          "swappedDistanceToNearestOpaqueTexelCenter": 2.7074452427205755,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far upper arm",
+          "bone": "far-upper-arm",
+          "physicalBone": "left-upper-arm",
+          "oldJoint": [
+            21,
+            14
+          ],
+          "canonicalJoint": [
+            19.88908729652601,
+            12.055456351736996
+          ],
+          "oldToCanonicalPx": 2.239503747427068,
+          "distanceToNearestOpaqueTexelCenter": 0.7555351656123487,
+          "swappedDistanceToNearestOpaqueTexelCenter": 8.512549090635018,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far forearm",
+          "bone": "far-forearm",
+          "physicalBone": "left-forearm",
+          "oldJoint": [
+            23,
+            17
+          ],
+          "canonicalJoint": [
+            20.772970773009195,
+            15.219580630673384
+          ],
+          "oldToCanonicalPx": 2.851236978671651,
+          "distanceToNearestOpaqueTexelCenter": 2.149907838077536,
+          "swappedDistanceToNearestOpaqueTexelCenter": 11.147398590230942,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far hand",
+          "bone": "far-hand",
+          "physicalBone": "left-hand",
+          "oldJoint": [
+            23,
+            20
+          ],
+          "canonicalJoint": [
+            21.161879502661797,
+            19.772613639262378
+          ],
+          "oldToCanonicalPx": 1.8521316151354745,
+          "distanceToNearestOpaqueTexelCenter": 1.523042147540166,
+          "swappedDistanceToNearestOpaqueTexelCenter": 11.690214481914818,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Torso",
+          "bone": "torso",
+          "physicalBone": "torso",
+          "oldJoint": [
+            16,
+            13
+          ],
+          "canonicalJoint": [
+            16,
+            13
+          ],
+          "oldToCanonicalPx": 0,
+          "distanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "swappedDistanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Neck",
+          "bone": "head",
+          "physicalBone": "head",
+          "oldJoint": [
+            16,
+            7
+          ],
+          "canonicalJoint": [
+            16,
+            7
+          ],
+          "oldToCanonicalPx": 0,
+          "distanceToNearestOpaqueTexelCenter": 3.5355339059327378,
+          "swappedDistanceToNearestOpaqueTexelCenter": 3.5355339059327378,
+          "remotePivotIntentional": true
+        },
+        {
+          "role": "Head",
+          "bone": "head",
+          "physicalBone": "head",
+          "oldJoint": [
+            16,
+            7
+          ],
+          "canonicalJoint": [
+            16,
+            7
+          ],
+          "oldToCanonicalPx": 0,
+          "distanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "swappedDistanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Hair",
+          "bone": "head",
+          "physicalBone": "head",
+          "oldJoint": [
+            16,
+            7
+          ],
+          "canonicalJoint": [
+            16,
+            7
+          ],
+          "oldToCanonicalPx": 0,
+          "distanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "swappedDistanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near upper arm",
+          "bone": "near-upper-arm",
+          "physicalBone": "right-upper-arm",
+          "oldJoint": [
+            11,
+            14
+          ],
+          "canonicalJoint": [
+            12.11091270347399,
+            15.944543648263005
+          ],
+          "oldToCanonicalPx": 2.239503747427069,
+          "distanceToNearestOpaqueTexelCenter": 0.5907689730587605,
+          "swappedDistanceToNearestOpaqueTexelCenter": 5.579334032061086,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near forearm",
+          "bone": "near-forearm",
+          "physicalBone": "right-forearm",
+          "oldJoint": [
+            9,
+            18
+          ],
+          "canonicalJoint": [
+            11.439161261346769,
+            19.886485386504596
+          ],
+          "oldToCanonicalPx": 3.083558783670283,
+          "distanceToNearestOpaqueTexelCenter": 1.0155761068457942,
+          "swappedDistanceToNearestOpaqueTexelCenter": 10.784019646762257,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near hand",
+          "bone": "near-hand",
+          "physicalBone": "right-hand",
+          "oldJoint": [
+            9,
+            22
+          ],
+          "canonicalJoint": [
+            11.54522727852475,
+            24.5809397513309
+          ],
+          "oldToCanonicalPx": 3.6248354306570265,
+          "distanceToNearestOpaqueTexelCenter": 2.313306155014736,
+          "swappedDistanceToNearestOpaqueTexelCenter": 10.800904506963395,
+          "remotePivotIntentional": false
+        }
+      ],
+      "asIsDistanceSum": 13.472311503265125,
+      "swappedDistanceSum": 82.28005931156572,
+      "bestDiagnosticMap": "asIs",
+      "outliersOver2px": [
+        "Far forearm",
+        "Near hand"
+      ]
+    },
+    "right": {
+      "yaw": 90,
+      "physicalNear": "right",
+      "checks": [
+        {
+          "role": "Far thigh",
+          "bone": "far-thigh",
+          "physicalBone": "left-thigh",
+          "oldJoint": [
+            17,
+            20
+          ],
+          "canonicalJoint": [
+            16,
+            18.5
+          ],
+          "oldToCanonicalPx": 1.8027756377319948,
+          "distanceToNearestOpaqueTexelCenter": 1.8027756377319948,
+          "swappedDistanceToNearestOpaqueTexelCenter": 0.5,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far shin",
+          "bone": "far-shin",
+          "physicalBone": "left-shin",
+          "oldJoint": [
+            18,
+            23
+          ],
+          "canonicalJoint": [
+            16.3,
+            22.275
+          ],
+          "oldToCanonicalPx": 1.848140957827622,
+          "distanceToNearestOpaqueTexelCenter": 1.7148250639642522,
+          "swappedDistanceToNearestOpaqueTexelCenter": 1.2209115447074774,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far boot",
+          "bone": "far-foot",
+          "physicalBone": "left-foot",
+          "oldJoint": [
+            19,
+            26
+          ],
+          "canonicalJoint": [
+            16.35,
+            25.275
+          ],
+          "oldToCanonicalPx": 2.7473851204372486,
+          "distanceToNearestOpaqueTexelCenter": 1.1718041645257955,
+          "swappedDistanceToNearestOpaqueTexelCenter": 1.6802157599546554,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near thigh",
+          "bone": "near-thigh",
+          "physicalBone": "right-thigh",
+          "oldJoint": [
+            14,
+            20
+          ],
+          "canonicalJoint": [
+            16,
+            21.5
+          ],
+          "oldToCanonicalPx": 2.5,
+          "distanceToNearestOpaqueTexelCenter": 0.5,
+          "swappedDistanceToNearestOpaqueTexelCenter": 2.0615528128088303,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near shin",
+          "bone": "near-shin",
+          "physicalBone": "right-shin",
+          "oldJoint": [
+            14,
+            24
+          ],
+          "canonicalJoint": [
+            16.3,
+            25.725
+          ],
+          "oldToCanonicalPx": 2.8750000000000013,
+          "distanceToNearestOpaqueTexelCenter": 0.30103986446980796,
+          "swappedDistanceToNearestOpaqueTexelCenter": 1.2412191587306423,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near boot",
+          "bone": "near-foot",
+          "physicalBone": "right-foot",
+          "oldJoint": [
+            14,
+            27
+          ],
+          "canonicalJoint": [
+            16.35,
+            28.725
+          ],
+          "oldToCanonicalPx": 2.915154369840474,
+          "distanceToNearestOpaqueTexelCenter": 0.2704163456597996,
+          "swappedDistanceToNearestOpaqueTexelCenter": 1.2341495047197495,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far upper arm",
+          "bone": "far-upper-arm",
+          "physicalBone": "left-upper-arm",
+          "oldJoint": [
+            21,
+            14
+          ],
+          "canonicalJoint": [
+            16,
+            11.25
+          ],
+          "oldToCanonicalPx": 5.706356105256663,
+          "distanceToNearestOpaqueTexelCenter": 4.670385423067351,
+          "swappedDistanceToNearestOpaqueTexelCenter": 5.031152949374527,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far forearm",
+          "bone": "far-forearm",
+          "physicalBone": "left-forearm",
+          "oldJoint": [
+            21,
+            17
+          ],
+          "canonicalJoint": [
+            16.150000000000002,
+            14.200000000000001
+          ],
+          "oldToCanonicalPx": 5.600223209837262,
+          "distanceToNearestOpaqueTexelCenter": 4.920619879649308,
+          "swappedDistanceToNearestOpaqueTexelCenter": 4.920619879649311,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far hand",
+          "bone": "far-hand",
+          "physicalBone": "left-hand",
+          "oldJoint": [
+            22,
+            20
+          ],
+          "canonicalJoint": [
+            16.5,
+            18.6
+          ],
+          "oldToCanonicalPx": 5.675385449465084,
+          "distanceToNearestOpaqueTexelCenter": 5.348831648126532,
+          "swappedDistanceToNearestOpaqueTexelCenter": 7.000714249274854,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Torso",
+          "bone": "torso",
+          "physicalBone": "torso",
+          "oldJoint": [
+            17,
+            13
+          ],
+          "canonicalJoint": [
+            16,
+            13
+          ],
+          "oldToCanonicalPx": 1,
+          "distanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "swappedDistanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Neck",
+          "bone": "head",
+          "physicalBone": "head",
+          "oldJoint": [
+            16,
+            7
+          ],
+          "canonicalJoint": [
+            16,
+            7
+          ],
+          "oldToCanonicalPx": 0,
+          "distanceToNearestOpaqueTexelCenter": 3.5355339059327378,
+          "swappedDistanceToNearestOpaqueTexelCenter": 3.5355339059327378,
+          "remotePivotIntentional": true
+        },
+        {
+          "role": "Head",
+          "bone": "head",
+          "physicalBone": "head",
+          "oldJoint": [
+            16,
+            7
+          ],
+          "canonicalJoint": [
+            16,
+            7
+          ],
+          "oldToCanonicalPx": 0,
+          "distanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "swappedDistanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Hair",
+          "bone": "head",
+          "physicalBone": "head",
+          "oldJoint": [
+            16,
+            7
+          ],
+          "canonicalJoint": [
+            16,
+            7
+          ],
+          "oldToCanonicalPx": 0,
+          "distanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "swappedDistanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near upper arm",
+          "bone": "near-upper-arm",
+          "physicalBone": "right-upper-arm",
+          "oldJoint": [
+            13,
+            14
+          ],
+          "canonicalJoint": [
+            16,
+            16.75
+          ],
+          "oldToCanonicalPx": 4.0697051490249265,
+          "distanceToNearestOpaqueTexelCenter": 0.5590169943749475,
+          "swappedDistanceToNearestOpaqueTexelCenter": 1.3462912017836262,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near forearm",
+          "bone": "near-forearm",
+          "physicalBone": "right-forearm",
+          "oldJoint": [
+            14,
+            18
+          ],
+          "canonicalJoint": [
+            16.15,
+            20.799999999999997
+          ],
+          "oldToCanonicalPx": 3.5302266216207676,
+          "distanceToNearestOpaqueTexelCenter": 0.7158910531638152,
+          "swappedDistanceToNearestOpaqueTexelCenter": 3.6895121628746534,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near hand",
+          "bone": "near-hand",
+          "physicalBone": "right-hand",
+          "oldJoint": [
+            15,
+            22
+          ],
+          "canonicalJoint": [
+            16.5,
+            25.4
+          ],
+          "oldToCanonicalPx": 3.7161808352124086,
+          "distanceToNearestOpaqueTexelCenter": 2.1470910553583877,
+          "swappedDistanceToNearestOpaqueTexelCenter": 2.1470910553583877,
+          "remotePivotIntentional": false
+        }
+      ],
+      "asIsDistanceSum": 26.244017473651628,
+      "swappedDistanceSum": 34.194750622796356,
+      "bestDiagnosticMap": "asIs",
+      "outliersOver2px": [
+        "Far upper arm",
+        "Far forearm",
+        "Far hand",
+        "Near hand"
+      ]
+    },
+    "up-right": {
+      "yaw": 135,
+      "physicalNear": "right",
+      "checks": [
+        {
+          "role": "Far thigh",
+          "bone": "far-thigh",
+          "physicalBone": "left-thigh",
+          "oldJoint": [
+            19,
+            20
+          ],
+          "canonicalJoint": [
+            13.878679656440358,
+            18.939339828220177
+          ],
+          "oldToCanonicalPx": 5.230002109116004,
+          "distanceToNearestOpaqueTexelCenter": 3.9433008004029757,
+          "swappedDistanceToNearestOpaqueTexelCenter": 0.5800153160583973,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far shin",
+          "bone": "far-shin",
+          "physicalBone": "left-shin",
+          "oldJoint": [
+            20,
+            23
+          ],
+          "canonicalJoint": [
+            13.772613639262374,
+            22.674174785275223
+          ],
+          "oldToCanonicalPx": 6.235904341509054,
+          "distanceToNearestOpaqueTexelCenter": 4.798975837505682,
+          "swappedDistanceToNearestOpaqueTexelCenter": 0.4150070019238188,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far boot",
+          "bone": "far-foot",
+          "physicalBone": "left-foot",
+          "oldJoint": [
+            20,
+            26
+          ],
+          "canonicalJoint": [
+            13.807968978321703,
+            25.65649711574556
+          ],
+          "oldToCanonicalPx": 6.201551612694801,
+          "distanceToNearestOpaqueTexelCenter": 4.767247866865854,
+          "swappedDistanceToNearestOpaqueTexelCenter": 0.6246644272058787,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near thigh",
+          "bone": "near-thigh",
+          "physicalBone": "right-thigh",
+          "oldJoint": [
+            13,
+            20
+          ],
+          "canonicalJoint": [
+            18.121320343559642,
+            21.060660171779823
+          ],
+          "oldToCanonicalPx": 5.230002109116004,
+          "distanceToNearestOpaqueTexelCenter": 1.6797913980911114,
+          "swappedDistanceToNearestOpaqueTexelCenter": 1.6059447232023938,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near shin",
+          "bone": "near-shin",
+          "physicalBone": "right-shin",
+          "oldJoint": [
+            13,
+            24
+          ],
+          "canonicalJoint": [
+            18.651650429449553,
+            25.113693180368813
+          ],
+          "oldToCanonicalPx": 5.7603355003590995,
+          "distanceToNearestOpaqueTexelCenter": 3.175237532586045,
+          "swappedDistanceToNearestOpaqueTexelCenter": 1.8460649801772018,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near boot",
+          "bone": "near-foot",
+          "physicalBone": "right-foot",
+          "oldJoint": [
+            13,
+            27
+          ],
+          "canonicalJoint": [
+            18.687005768508882,
+            28.09601551083915
+          ],
+          "oldToCanonicalPx": 5.791656465213843,
+          "distanceToNearestOpaqueTexelCenter": 1.2538684787312888,
+          "swappedDistanceToNearestOpaqueTexelCenter": 1.8690499661226174,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far upper arm",
+          "bone": "far-upper-arm",
+          "physicalBone": "left-upper-arm",
+          "oldJoint": [
+            21,
+            14
+          ],
+          "canonicalJoint": [
+            12.11091270347399,
+            12.055456351736993
+          ],
+          "oldToCanonicalPx": 9.099292443111175,
+          "distanceToNearestOpaqueTexelCenter": 8.400857380288342,
+          "swappedDistanceToNearestOpaqueTexelCenter": 1.568413428596839,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far forearm",
+          "bone": "far-forearm",
+          "physicalBone": "left-forearm",
+          "oldJoint": [
+            23,
+            17
+          ],
+          "canonicalJoint": [
+            11.439161261346769,
+            15.113514613495402
+          ],
+          "oldToCanonicalPx": 11.7137448945519,
+          "distanceToNearestOpaqueTexelCenter": 11.147398590230942,
+          "swappedDistanceToNearestOpaqueTexelCenter": 2.149907838077536,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far hand",
+          "bone": "far-hand",
+          "physicalBone": "left-hand",
+          "oldJoint": [
+            23,
+            20
+          ],
+          "canonicalJoint": [
+            11.545227278524752,
+            19.419060248669105
+          ],
+          "oldToCanonicalPx": 11.469494718396701,
+          "distanceToNearestOpaqueTexelCenter": 11.007973297804892,
+          "swappedDistanceToNearestOpaqueTexelCenter": 3.5924147618016873,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Torso",
+          "bone": "torso",
+          "physicalBone": "torso",
+          "oldJoint": [
+            16,
+            13
+          ],
+          "canonicalJoint": [
+            16,
+            13
+          ],
+          "oldToCanonicalPx": 0,
+          "distanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "swappedDistanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Neck",
+          "bone": "head",
+          "physicalBone": "head",
+          "oldJoint": [
+            16,
+            7
+          ],
+          "canonicalJoint": [
+            16,
+            7
+          ],
+          "oldToCanonicalPx": 0,
+          "distanceToNearestOpaqueTexelCenter": 3.5355339059327378,
+          "swappedDistanceToNearestOpaqueTexelCenter": 3.5355339059327378,
+          "remotePivotIntentional": true
+        },
+        {
+          "role": "Head",
+          "bone": "head",
+          "physicalBone": "head",
+          "oldJoint": [
+            16,
+            7
+          ],
+          "canonicalJoint": [
+            16,
+            7
+          ],
+          "oldToCanonicalPx": 0,
+          "distanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "swappedDistanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Hair",
+          "bone": "head",
+          "physicalBone": "head",
+          "oldJoint": [
+            16,
+            7
+          ],
+          "canonicalJoint": [
+            16,
+            7
+          ],
+          "oldToCanonicalPx": 0,
+          "distanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "swappedDistanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near upper arm",
+          "bone": "near-upper-arm",
+          "physicalBone": "right-upper-arm",
+          "oldJoint": [
+            11,
+            14
+          ],
+          "canonicalJoint": [
+            19.88908729652601,
+            15.944543648263005
+          ],
+          "oldToCanonicalPx": 9.099292443111173,
+          "distanceToNearestOpaqueTexelCenter": 5.407391325286992,
+          "swappedDistanceToNearestOpaqueTexelCenter": 0.5907689730587619,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near forearm",
+          "bone": "near-forearm",
+          "physicalBone": "right-forearm",
+          "oldJoint": [
+            9,
+            18
+          ],
+          "canonicalJoint": [
+            20.772970773009195,
+            19.780419369326616
+          ],
+          "oldToCanonicalPx": 11.906835597790124,
+          "distanceToNearestOpaqueTexelCenter": 10.276797337974253,
+          "swappedDistanceToNearestOpaqueTexelCenter": 3.075005511784977,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near hand",
+          "bone": "near-hand",
+          "physicalBone": "right-hand",
+          "oldJoint": [
+            9,
+            22
+          ],
+          "canonicalJoint": [
+            21.161879502661797,
+            24.227386360737626
+          ],
+          "oldToCanonicalPx": 12.364164469840457,
+          "distanceToNearestOpaqueTexelCenter": 10.800904506963395,
+          "swappedDistanceToNearestOpaqueTexelCenter": 2.313306155014736,
+          "remotePivotIntentional": false
+        }
+      ],
+      "asIsDistanceSum": 78.78106469629141,
+      "swappedDistanceSum": 22.351883426584486,
+      "bestDiagnosticMap": "swapNearFarArtAliases",
+      "outliersOver2px": [
+        "Far forearm",
+        "Far hand",
+        "Near forearm",
+        "Near hand"
+      ]
+    },
+    "up": {
+      "yaw": 180,
+      "physicalNear": "left",
+      "checks": [
+        {
+          "role": "Far thigh",
+          "bone": "far-thigh",
+          "physicalBone": "right-thigh",
+          "oldJoint": [
+            19,
+            20
+          ],
+          "canonicalJoint": [
+            19,
+            20
+          ],
+          "oldToCanonicalPx": 0,
+          "distanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "swappedDistanceToNearestOpaqueTexelCenter": 4.527692569068709,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far shin",
+          "bone": "far-shin",
+          "physicalBone": "right-shin",
+          "oldJoint": [
+            20,
+            24
+          ],
+          "canonicalJoint": [
+            19.45,
+            23.85
+          ],
+          "oldToCanonicalPx": 0.5700877125495694,
+          "distanceToNearestOpaqueTexelCenter": 0.3535533905932753,
+          "swappedDistanceToNearestOpaqueTexelCenter": 5.96028522807424,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far boot",
+          "bone": "far-foot",
+          "physicalBone": "right-foot",
+          "oldJoint": [
+            20,
+            27
+          ],
+          "canonicalJoint": [
+            19.45,
+            26.825
+          ],
+          "oldToCanonicalPx": 0.5771698190307606,
+          "distanceToNearestOpaqueTexelCenter": 0.32882366094914706,
+          "swappedDistanceToNearestOpaqueTexelCenter": 5.626555340525853,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near thigh",
+          "bone": "near-thigh",
+          "physicalBone": "left-thigh",
+          "oldJoint": [
+            13,
+            20
+          ],
+          "canonicalJoint": [
+            13,
+            20
+          ],
+          "oldToCanonicalPx": 0,
+          "distanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "swappedDistanceToNearestOpaqueTexelCenter": 3.5355339059327378,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near shin",
+          "bone": "near-shin",
+          "physicalBone": "left-shin",
+          "oldJoint": [
+            13,
+            24
+          ],
+          "canonicalJoint": [
+            12.55,
+            23.85
+          ],
+          "oldToCanonicalPx": 0.4743416490252558,
+          "distanceToNearestOpaqueTexelCenter": 0.3535533905932753,
+          "swappedDistanceToNearestOpaqueTexelCenter": 4.962358310319802,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near boot",
+          "bone": "near-foot",
+          "physicalBone": "left-foot",
+          "oldJoint": [
+            13,
+            27
+          ],
+          "canonicalJoint": [
+            12.55,
+            26.825
+          ],
+          "oldToCanonicalPx": 0.4828301978956987,
+          "distanceToNearestOpaqueTexelCenter": 0.32882366094914706,
+          "swappedDistanceToNearestOpaqueTexelCenter": 4.770547662480692,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far upper arm",
+          "bone": "far-upper-arm",
+          "physicalBone": "right-upper-arm",
+          "oldJoint": [
+            22,
+            14
+          ],
+          "canonicalJoint": [
+            21.5,
+            14
+          ],
+          "oldToCanonicalPx": 0.5,
+          "distanceToNearestOpaqueTexelCenter": 1.118033988749895,
+          "swappedDistanceToNearestOpaqueTexelCenter": 11.10180165558726,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far forearm",
+          "bone": "far-forearm",
+          "physicalBone": "right-forearm",
+          "oldJoint": [
+            25,
+            17
+          ],
+          "canonicalJoint": [
+            22.6,
+            17.425
+          ],
+          "oldToCanonicalPx": 2.437339738321269,
+          "distanceToNearestOpaqueTexelCenter": 1.9014796869806405,
+          "swappedDistanceToNearestOpaqueTexelCenter": 15.100186257129414,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far hand",
+          "bone": "far-hand",
+          "physicalBone": "right-hand",
+          "oldJoint": [
+            25,
+            22
+          ],
+          "canonicalJoint": [
+            22.8,
+            21.75
+          ],
+          "oldToCanonicalPx": 2.2141589825484522,
+          "distanceToNearestOpaqueTexelCenter": 1.7182840277439577,
+          "swappedDistanceToNearestOpaqueTexelCenter": 15.302042347346973,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near upper arm",
+          "bone": "near-upper-arm",
+          "physicalBone": "left-upper-arm",
+          "oldJoint": [
+            10,
+            14
+          ],
+          "canonicalJoint": [
+            10.5,
+            14
+          ],
+          "oldToCanonicalPx": 0.5,
+          "distanceToNearestOpaqueTexelCenter": 0.5,
+          "swappedDistanceToNearestOpaqueTexelCenter": 8.0156097709407,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near forearm",
+          "bone": "near-forearm",
+          "physicalBone": "left-forearm",
+          "oldJoint": [
+            8,
+            17
+          ],
+          "canonicalJoint": [
+            9.4,
+            17.424999999999997
+          ],
+          "oldToCanonicalPx": 1.4630874888399528,
+          "distanceToNearestOpaqueTexelCenter": 0.12500000000000142,
+          "swappedDistanceToNearestOpaqueTexelCenter": 13.100214692897215,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near hand",
+          "bone": "near-hand",
+          "physicalBone": "left-hand",
+          "oldJoint": [
+            8,
+            22
+          ],
+          "canonicalJoint": [
+            9.2,
+            21.75
+          ],
+          "oldToCanonicalPx": 1.2257650672131255,
+          "distanceToNearestOpaqueTexelCenter": 0.39051248379533327,
+          "swappedDistanceToNearestOpaqueTexelCenter": 13.302349416550449,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Torso",
+          "bone": "torso",
+          "physicalBone": "torso",
+          "oldJoint": [
+            16,
+            13
+          ],
+          "canonicalJoint": [
+            16,
+            13
+          ],
+          "oldToCanonicalPx": 0,
+          "distanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "swappedDistanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Neck",
+          "bone": "head",
+          "physicalBone": "head",
+          "oldJoint": [
+            16,
+            7
+          ],
+          "canonicalJoint": [
+            16,
+            7
+          ],
+          "oldToCanonicalPx": 0,
+          "distanceToNearestOpaqueTexelCenter": 3.5355339059327378,
+          "swappedDistanceToNearestOpaqueTexelCenter": 3.5355339059327378,
+          "remotePivotIntentional": true
+        },
+        {
+          "role": "Head",
+          "bone": "head",
+          "physicalBone": "head",
+          "oldJoint": [
+            16,
+            7
+          ],
+          "canonicalJoint": [
+            16,
+            7
+          ],
+          "oldToCanonicalPx": 0,
+          "distanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "swappedDistanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Hair",
+          "bone": "head",
+          "physicalBone": "head",
+          "oldJoint": [
+            16,
+            7
+          ],
+          "canonicalJoint": [
+            16,
+            7
+          ],
+          "oldToCanonicalPx": 0,
+          "distanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "swappedDistanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "remotePivotIntentional": false
+        }
+      ],
+      "asIsDistanceSum": 10.653598196287412,
+      "swappedDistanceSum": 107.42649750041369,
+      "bestDiagnosticMap": "asIs",
+      "outliersOver2px": []
+    },
+    "up-left": {
+      "yaw": 225,
+      "physicalNear": "left",
+      "checks": [
+        {
+          "role": "Far thigh",
+          "bone": "far-thigh",
+          "physicalBone": "right-thigh",
+          "oldJoint": [
+            12,
+            20
+          ],
+          "canonicalJoint": [
+            18.121320343559642,
+            18.939339828220177
+          ],
+          "oldToCanonicalPx": 6.212532716089078,
+          "distanceToNearestOpaqueTexelCenter": 3.9433008004029757,
+          "swappedDistanceToNearestOpaqueTexelCenter": 0.5800153160583973,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far shin",
+          "bone": "far-shin",
+          "physicalBone": "right-shin",
+          "oldJoint": [
+            11,
+            23
+          ],
+          "canonicalJoint": [
+            18.227386360737626,
+            22.674174785275223
+          ],
+          "oldToCanonicalPx": 7.234727063125928,
+          "distanceToNearestOpaqueTexelCenter": 4.798975837505682,
+          "swappedDistanceToNearestOpaqueTexelCenter": 0.4150070019238188,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far boot",
+          "bone": "far-foot",
+          "physicalBone": "right-foot",
+          "oldJoint": [
+            11,
+            26
+          ],
+          "canonicalJoint": [
+            18.192031021678297,
+            25.65649711574556
+          ],
+          "oldToCanonicalPx": 7.200229471917828,
+          "distanceToNearestOpaqueTexelCenter": 4.767247866865854,
+          "swappedDistanceToNearestOpaqueTexelCenter": 0.6246644272058782,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near thigh",
+          "bone": "near-thigh",
+          "physicalBone": "left-thigh",
+          "oldJoint": [
+            18,
+            20
+          ],
+          "canonicalJoint": [
+            13.878679656440358,
+            21.060660171779823
+          ],
+          "oldToCanonicalPx": 4.255617625473248,
+          "distanceToNearestOpaqueTexelCenter": 1.6797913980911114,
+          "swappedDistanceToNearestOpaqueTexelCenter": 1.6059447232023938,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near shin",
+          "bone": "near-shin",
+          "physicalBone": "left-shin",
+          "oldJoint": [
+            18,
+            24
+          ],
+          "canonicalJoint": [
+            13.348349570550447,
+            25.113693180368813
+          ],
+          "oldToCanonicalPx": 4.78311239861643,
+          "distanceToNearestOpaqueTexelCenter": 3.175237532586045,
+          "swappedDistanceToNearestOpaqueTexelCenter": 1.8460649801772018,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near boot",
+          "bone": "near-foot",
+          "physicalBone": "left-foot",
+          "oldJoint": [
+            18,
+            27
+          ],
+          "canonicalJoint": [
+            13.31299423149112,
+            28.09601551083915
+          ],
+          "oldToCanonicalPx": 4.813447109300728,
+          "distanceToNearestOpaqueTexelCenter": 1.2538684787312873,
+          "swappedDistanceToNearestOpaqueTexelCenter": 1.8690499661226174,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far upper arm",
+          "bone": "far-upper-arm",
+          "physicalBone": "right-upper-arm",
+          "oldJoint": [
+            10,
+            14
+          ],
+          "canonicalJoint": [
+            19.88908729652601,
+            12.055456351736996
+          ],
+          "oldToCanonicalPx": 10.078457102072326,
+          "distanceToNearestOpaqueTexelCenter": 8.400857380288342,
+          "swappedDistanceToNearestOpaqueTexelCenter": 1.5684134285968383,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far forearm",
+          "bone": "far-forearm",
+          "physicalBone": "right-forearm",
+          "oldJoint": [
+            8,
+            17
+          ],
+          "canonicalJoint": [
+            20.56083873865323,
+            15.113514613495402
+          ],
+          "oldToCanonicalPx": 12.701712362195385,
+          "distanceToNearestOpaqueTexelCenter": 11.147398590230942,
+          "swappedDistanceToNearestOpaqueTexelCenter": 2.149907838077536,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far hand",
+          "bone": "far-hand",
+          "physicalBone": "right-hand",
+          "oldJoint": [
+            8,
+            20
+          ],
+          "canonicalJoint": [
+            20.45477272147525,
+            19.419060248669105
+          ],
+          "oldToCanonicalPx": 12.46831402148183,
+          "distanceToNearestOpaqueTexelCenter": 11.007973297804895,
+          "swappedDistanceToNearestOpaqueTexelCenter": 3.5924147618016873,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Torso",
+          "bone": "torso",
+          "physicalBone": "torso",
+          "oldJoint": [
+            15,
+            13
+          ],
+          "canonicalJoint": [
+            16,
+            13
+          ],
+          "oldToCanonicalPx": 1,
+          "distanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "swappedDistanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Neck",
+          "bone": "head",
+          "physicalBone": "head",
+          "oldJoint": [
+            15,
+            7
+          ],
+          "canonicalJoint": [
+            16,
+            7
+          ],
+          "oldToCanonicalPx": 1,
+          "distanceToNearestOpaqueTexelCenter": 3.5355339059327378,
+          "swappedDistanceToNearestOpaqueTexelCenter": 3.5355339059327378,
+          "remotePivotIntentional": true
+        },
+        {
+          "role": "Head",
+          "bone": "head",
+          "physicalBone": "head",
+          "oldJoint": [
+            15,
+            7
+          ],
+          "canonicalJoint": [
+            16,
+            7
+          ],
+          "oldToCanonicalPx": 1,
+          "distanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "swappedDistanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Hair",
+          "bone": "head",
+          "physicalBone": "head",
+          "oldJoint": [
+            15,
+            7
+          ],
+          "canonicalJoint": [
+            16,
+            7
+          ],
+          "oldToCanonicalPx": 1,
+          "distanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "swappedDistanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near upper arm",
+          "bone": "near-upper-arm",
+          "physicalBone": "left-upper-arm",
+          "oldJoint": [
+            20,
+            14
+          ],
+          "canonicalJoint": [
+            12.110912703473987,
+            15.944543648263005
+          ],
+          "oldToCanonicalPx": 8.125204512638936,
+          "distanceToNearestOpaqueTexelCenter": 5.407391325286993,
+          "swappedDistanceToNearestOpaqueTexelCenter": 0.5907689730587592,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near forearm",
+          "bone": "near-forearm",
+          "physicalBone": "left-forearm",
+          "oldJoint": [
+            22,
+            18
+          ],
+          "canonicalJoint": [
+            11.227029226990805,
+            19.780419369326616
+          ],
+          "oldToCanonicalPx": 10.919102179519326,
+          "distanceToNearestOpaqueTexelCenter": 10.276797337974253,
+          "swappedDistanceToNearestOpaqueTexelCenter": 3.075005511784977,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near hand",
+          "bone": "near-hand",
+          "physicalBone": "left-hand",
+          "oldJoint": [
+            22,
+            22
+          ],
+          "canonicalJoint": [
+            10.838120497338203,
+            24.227386360737626
+          ],
+          "oldToCanonicalPx": 11.381950800804825,
+          "distanceToNearestOpaqueTexelCenter": 10.800904506963395,
+          "swappedDistanceToNearestOpaqueTexelCenter": 2.313306155014733,
+          "remotePivotIntentional": false
+        }
+      ],
+      "asIsDistanceSum": 78.78106469629141,
+      "swappedDistanceSum": 22.35188342658448,
+      "bestDiagnosticMap": "swapNearFarArtAliases",
+      "outliersOver2px": [
+        "Far forearm",
+        "Far hand",
+        "Near forearm",
+        "Near hand"
+      ]
+    },
+    "left": {
+      "yaw": 270,
+      "physicalNear": "left",
+      "checks": [
+        {
+          "role": "Far thigh",
+          "bone": "far-thigh",
+          "physicalBone": "right-thigh",
+          "oldJoint": [
+            14,
+            20
+          ],
+          "canonicalJoint": [
+            16,
+            18.5
+          ],
+          "oldToCanonicalPx": 2.5,
+          "distanceToNearestOpaqueTexelCenter": 1.8027756377319948,
+          "swappedDistanceToNearestOpaqueTexelCenter": 0.5,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far shin",
+          "bone": "far-shin",
+          "physicalBone": "right-shin",
+          "oldJoint": [
+            13,
+            23
+          ],
+          "canonicalJoint": [
+            15.700000000000001,
+            22.275
+          ],
+          "oldToCanonicalPx": 2.7956439329785914,
+          "distanceToNearestOpaqueTexelCenter": 1.7148250639642535,
+          "swappedDistanceToNearestOpaqueTexelCenter": 1.2209115447074774,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far boot",
+          "bone": "far-foot",
+          "physicalBone": "right-foot",
+          "oldJoint": [
+            12,
+            26
+          ],
+          "canonicalJoint": [
+            15.65,
+            25.275
+          ],
+          "oldToCanonicalPx": 3.721306894089764,
+          "distanceToNearestOpaqueTexelCenter": 1.1718041645257973,
+          "swappedDistanceToNearestOpaqueTexelCenter": 1.6802157599546554,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near thigh",
+          "bone": "near-thigh",
+          "physicalBone": "left-thigh",
+          "oldJoint": [
+            17,
+            20
+          ],
+          "canonicalJoint": [
+            16,
+            21.5
+          ],
+          "oldToCanonicalPx": 1.8027756377319948,
+          "distanceToNearestOpaqueTexelCenter": 0.5,
+          "swappedDistanceToNearestOpaqueTexelCenter": 2.0615528128088303,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near shin",
+          "bone": "near-shin",
+          "physicalBone": "left-shin",
+          "oldJoint": [
+            17,
+            24
+          ],
+          "canonicalJoint": [
+            15.7,
+            25.725
+          ],
+          "oldToCanonicalPx": 2.1600057870292866,
+          "distanceToNearestOpaqueTexelCenter": 0.30103986446980796,
+          "swappedDistanceToNearestOpaqueTexelCenter": 1.2412191587306427,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near boot",
+          "bone": "near-foot",
+          "physicalBone": "left-foot",
+          "oldJoint": [
+            17,
+            27
+          ],
+          "canonicalJoint": [
+            15.649999999999999,
+            28.725
+          ],
+          "oldToCanonicalPx": 2.190462279976537,
+          "distanceToNearestOpaqueTexelCenter": 0.2704163456597996,
+          "swappedDistanceToNearestOpaqueTexelCenter": 1.23414950471975,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far upper arm",
+          "bone": "far-upper-arm",
+          "physicalBone": "right-upper-arm",
+          "oldJoint": [
+            10,
+            14
+          ],
+          "canonicalJoint": [
+            16,
+            11.25
+          ],
+          "oldToCanonicalPx": 6.6001893912220435,
+          "distanceToNearestOpaqueTexelCenter": 4.670385423067351,
+          "swappedDistanceToNearestOpaqueTexelCenter": 5.031152949374525,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far forearm",
+          "bone": "far-forearm",
+          "physicalBone": "right-forearm",
+          "oldJoint": [
+            10,
+            17
+          ],
+          "canonicalJoint": [
+            15.850000000000001,
+            14.200000000000001
+          ],
+          "oldToCanonicalPx": 6.485560885536424,
+          "distanceToNearestOpaqueTexelCenter": 4.920619879649312,
+          "swappedDistanceToNearestOpaqueTexelCenter": 4.920619879649309,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far hand",
+          "bone": "far-hand",
+          "physicalBone": "right-hand",
+          "oldJoint": [
+            9,
+            20
+          ],
+          "canonicalJoint": [
+            15.500000000000002,
+            18.6
+          ],
+          "oldToCanonicalPx": 6.649060083951717,
+          "distanceToNearestOpaqueTexelCenter": 5.3488316481265334,
+          "swappedDistanceToNearestOpaqueTexelCenter": 7.000714249274853,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Torso",
+          "bone": "torso",
+          "physicalBone": "torso",
+          "oldJoint": [
+            14,
+            13
+          ],
+          "canonicalJoint": [
+            16,
+            13
+          ],
+          "oldToCanonicalPx": 2,
+          "distanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "swappedDistanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Neck",
+          "bone": "head",
+          "physicalBone": "head",
+          "oldJoint": [
+            15,
+            7
+          ],
+          "canonicalJoint": [
+            16,
+            7
+          ],
+          "oldToCanonicalPx": 1,
+          "distanceToNearestOpaqueTexelCenter": 3.5355339059327378,
+          "swappedDistanceToNearestOpaqueTexelCenter": 3.5355339059327378,
+          "remotePivotIntentional": true
+        },
+        {
+          "role": "Head",
+          "bone": "head",
+          "physicalBone": "head",
+          "oldJoint": [
+            15,
+            7
+          ],
+          "canonicalJoint": [
+            16,
+            7
+          ],
+          "oldToCanonicalPx": 1,
+          "distanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "swappedDistanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Hair",
+          "bone": "head",
+          "physicalBone": "head",
+          "oldJoint": [
+            15,
+            7
+          ],
+          "canonicalJoint": [
+            16,
+            7
+          ],
+          "oldToCanonicalPx": 1,
+          "distanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "swappedDistanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near upper arm",
+          "bone": "near-upper-arm",
+          "physicalBone": "left-upper-arm",
+          "oldJoint": [
+            18,
+            14
+          ],
+          "canonicalJoint": [
+            15.999999999999998,
+            16.75
+          ],
+          "oldToCanonicalPx": 3.400367627183862,
+          "distanceToNearestOpaqueTexelCenter": 0.5590169943749458,
+          "swappedDistanceToNearestOpaqueTexelCenter": 1.3462912017836262,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near forearm",
+          "bone": "near-forearm",
+          "physicalBone": "left-forearm",
+          "oldJoint": [
+            17,
+            18
+          ],
+          "canonicalJoint": [
+            15.85,
+            20.799999999999997
+          ],
+          "oldToCanonicalPx": 3.02696217353306,
+          "distanceToNearestOpaqueTexelCenter": 0.7158910531638168,
+          "swappedDistanceToNearestOpaqueTexelCenter": 3.6895121628746512,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near hand",
+          "bone": "near-hand",
+          "physicalBone": "left-hand",
+          "oldJoint": [
+            16,
+            22
+          ],
+          "canonicalJoint": [
+            15.499999999999998,
+            25.4
+          ],
+          "oldToCanonicalPx": 3.4365680554879154,
+          "distanceToNearestOpaqueTexelCenter": 2.1470910553583886,
+          "swappedDistanceToNearestOpaqueTexelCenter": 2.147091055358387,
+          "remotePivotIntentional": false
+        }
+      ],
+      "asIsDistanceSum": 26.24401747365164,
+      "swappedDistanceSum": 34.19475062279635,
+      "bestDiagnosticMap": "asIs",
+      "outliersOver2px": [
+        "Far upper arm",
+        "Far forearm",
+        "Far hand",
+        "Near hand"
+      ]
+    },
+    "down-left": {
+      "yaw": 315,
+      "physicalNear": "left",
+      "checks": [
+        {
+          "role": "Far thigh",
+          "bone": "far-thigh",
+          "physicalBone": "right-thigh",
+          "oldJoint": [
+            12,
+            20
+          ],
+          "canonicalJoint": [
+            13.878679656440358,
+            18.939339828220177
+          ],
+          "oldToCanonicalPx": 2.1574144830149966,
+          "distanceToNearestOpaqueTexelCenter": 0.6765634563157902,
+          "swappedDistanceToNearestOpaqueTexelCenter": 3.6478734237003696,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far shin",
+          "bone": "far-shin",
+          "physicalBone": "right-shin",
+          "oldJoint": [
+            11,
+            23
+          ],
+          "canonicalJoint": [
+            13.348349570550447,
+            22.886306819631187
+          ],
+          "oldToCanonicalPx": 2.3511001349935823,
+          "distanceToNearestOpaqueTexelCenter": 0.6321528077794342,
+          "swappedDistanceToNearestOpaqueTexelCenter": 4.730593901352535,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far boot",
+          "bone": "far-foot",
+          "physicalBone": "right-foot",
+          "oldJoint": [
+            11,
+            26
+          ],
+          "canonicalJoint": [
+            13.31299423149112,
+            25.90398448916085
+          ],
+          "oldToCanonicalPx": 2.3149862403981794,
+          "distanceToNearestOpaqueTexelCenter": 0.44516808616313835,
+          "swappedDistanceToNearestOpaqueTexelCenter": 4.767247866865854,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near thigh",
+          "bone": "near-thigh",
+          "physicalBone": "left-thigh",
+          "oldJoint": [
+            18,
+            20
+          ],
+          "canonicalJoint": [
+            18.121320343559642,
+            21.060660171779823
+          ],
+          "oldToCanonicalPx": 1.0675760515117565,
+          "distanceToNearestOpaqueTexelCenter": 0.5800153160583973,
+          "swappedDistanceToNearestOpaqueTexelCenter": 2.25040881357592,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near shin",
+          "bone": "near-shin",
+          "physicalBone": "left-shin",
+          "oldJoint": [
+            18,
+            24
+          ],
+          "canonicalJoint": [
+            18.227386360737626,
+            25.325825214724777
+          ],
+          "oldToCanonicalPx": 1.3451829083992637,
+          "distanceToNearestOpaqueTexelCenter": 0.32350433094094144,
+          "swappedDistanceToNearestOpaqueTexelCenter": 3.540749371223324,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near boot",
+          "bone": "near-foot",
+          "physicalBone": "left-foot",
+          "oldJoint": [
+            18,
+            27
+          ],
+          "canonicalJoint": [
+            18.192031021678297,
+            28.34350288425444
+          ],
+          "oldToCanonicalPx": 1.3571572912845484,
+          "distanceToNearestOpaqueTexelCenter": 0.3454507762984369,
+          "swappedDistanceToNearestOpaqueTexelCenter": 2.7074452427205737,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far upper arm",
+          "bone": "far-upper-arm",
+          "physicalBone": "right-upper-arm",
+          "oldJoint": [
+            10,
+            14
+          ],
+          "canonicalJoint": [
+            12.11091270347399,
+            12.055456351736993
+          ],
+          "oldToCanonicalPx": 2.870052689705865,
+          "distanceToNearestOpaqueTexelCenter": 0.7555351656123509,
+          "swappedDistanceToNearestOpaqueTexelCenter": 8.512549090635018,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far forearm",
+          "bone": "far-forearm",
+          "physicalBone": "right-forearm",
+          "oldJoint": [
+            8,
+            17
+          ],
+          "canonicalJoint": [
+            11.227029226990805,
+            15.219580630673384
+          ],
+          "oldToCanonicalPx": 3.6855950350691344,
+          "distanceToNearestOpaqueTexelCenter": 2.149907838077536,
+          "swappedDistanceToNearestOpaqueTexelCenter": 11.147398590230942,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Far hand",
+          "bone": "far-hand",
+          "physicalBone": "right-hand",
+          "oldJoint": [
+            8,
+            20
+          ],
+          "canonicalJoint": [
+            10.838120497338204,
+            19.772613639262374
+          ],
+          "oldToCanonicalPx": 2.847214869738629,
+          "distanceToNearestOpaqueTexelCenter": 1.5230421475401694,
+          "swappedDistanceToNearestOpaqueTexelCenter": 11.690214481914817,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Torso",
+          "bone": "torso",
+          "physicalBone": "torso",
+          "oldJoint": [
+            15,
+            13
+          ],
+          "canonicalJoint": [
+            16,
+            13
+          ],
+          "oldToCanonicalPx": 1,
+          "distanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "swappedDistanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Neck",
+          "bone": "head",
+          "physicalBone": "head",
+          "oldJoint": [
+            15,
+            7
+          ],
+          "canonicalJoint": [
+            16,
+            7
+          ],
+          "oldToCanonicalPx": 1,
+          "distanceToNearestOpaqueTexelCenter": 3.5355339059327378,
+          "swappedDistanceToNearestOpaqueTexelCenter": 3.5355339059327378,
+          "remotePivotIntentional": true
+        },
+        {
+          "role": "Head",
+          "bone": "head",
+          "physicalBone": "head",
+          "oldJoint": [
+            15,
+            7
+          ],
+          "canonicalJoint": [
+            16,
+            7
+          ],
+          "oldToCanonicalPx": 1,
+          "distanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "swappedDistanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Hair",
+          "bone": "head",
+          "physicalBone": "head",
+          "oldJoint": [
+            15,
+            7
+          ],
+          "canonicalJoint": [
+            16,
+            7
+          ],
+          "oldToCanonicalPx": 1,
+          "distanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "swappedDistanceToNearestOpaqueTexelCenter": 0.7071067811865476,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near upper arm",
+          "bone": "near-upper-arm",
+          "physicalBone": "left-upper-arm",
+          "oldJoint": [
+            20,
+            14
+          ],
+          "canonicalJoint": [
+            19.88908729652601,
+            15.944543648263005
+          ],
+          "oldToCanonicalPx": 1.9477041941198123,
+          "distanceToNearestOpaqueTexelCenter": 0.5907689730587605,
+          "swappedDistanceToNearestOpaqueTexelCenter": 5.579334032061087,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near forearm",
+          "bone": "near-forearm",
+          "physicalBone": "left-forearm",
+          "oldJoint": [
+            22,
+            18
+          ],
+          "canonicalJoint": [
+            20.56083873865323,
+            19.886485386504596
+          ],
+          "oldToCanonicalPx": 2.3727646848469015,
+          "distanceToNearestOpaqueTexelCenter": 1.0155761068457942,
+          "swappedDistanceToNearestOpaqueTexelCenter": 10.784019646762257,
+          "remotePivotIntentional": false
+        },
+        {
+          "role": "Near hand",
+          "bone": "near-hand",
+          "physicalBone": "left-hand",
+          "oldJoint": [
+            22,
+            22
+          ],
+          "canonicalJoint": [
+            20.454772721475248,
+            24.5809397513309
+          ],
+          "oldToCanonicalPx": 3.0081518150347755,
+          "distanceToNearestOpaqueTexelCenter": 2.3133061550147374,
+          "swappedDistanceToNearestOpaqueTexelCenter": 10.800904506963393,
+          "remotePivotIntentional": false
+        }
+      ],
+      "asIsDistanceSum": 13.47231150326513,
+      "swappedDistanceSum": 82.28005931156572,
+      "bestDiagnosticMap": "asIs",
+      "outliersOver2px": [
+        "Far forearm",
+        "Near hand"
+      ]
+    }
+  }
+}

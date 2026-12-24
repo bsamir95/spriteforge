@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "canvas": [
+    32,
+    32
+  ],
+  "anchor": [
+    16,
+    29
+  ],
+  "tileUnits": [
+    2,
+    2
+  ],
+  "nativeTileSize": 16,
+  "elevationDegrees": 30,
+  "pixelsPerUnit": 1,
+  "axes": {
+    "x": "anatomical-left",
+    "y": "forward",
+    "z": "up"
+  },
+  "directionYaw": {
+    "down": 0,
+    "down-right": 45,
+    "right": 90,
+    "up-right": 135,
+    "up": 180,
+    "up-left": 225,
+    "left": 270,
+    "down-left": 315
+  },
+  "joints": {
+    "root": {
+      "parentId": null,
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hips": {
+      "parentId": "root",
+      "position": [
+        0,
+        0,
+        10.392304845413262
+      ]
+    },
+    "torso": {
+      "parentId": "hips",
+      "position": [
+        0,
+        0,
+        18.475208614068023
+      ]
+    },
+    "head": {
+      "parentId": "torso",
+      "position": [
+        0,
+        0,
+        25.40341184434353
+      ]
+    },
+    "left-thigh": {
+      "parentId": "hips",
+      "position": [
+        3,
+        0,
+        10.392304845413262
+      ]
+    },
+    "left-shin": {
+      "parentId": "left-thigh",
+      "position": [
+        3.45,
+        0.3,
+        5.773502691896257
+      ]
+    },
+    "left-foot": {
+      "parentId": "left-shin",
+      "position": [
+        3.45,
+        0.35,
+        2.309401076758503
+      ]
+    },
+    "left-upper-arm": {
+      "parentId": "torso",
+      "position": [
+        5.5,
+        0,
+        17.32050807568877
+      ]
+    },
+    "left-forearm": {
+      "parentId": "left-upper-arm",
+      "position": [
+        6.6,
+        0.15,
+        13.279056191361391
+      ]
+    },
+    "left-hand": {
+      "parentId": "left-forearm",
+      "position": [
+        6.8,
+        0.5,
+        8.08290376865476
+      ]
+    },
+    "right-thigh": {
+      "parentId": "hips",
+      "position": [
+        -3,
+        0,
+        10.392304845413262
+      ]
+    },
+    "right-shin": {
+      "parentId": "right-thigh",
+      "position": [
+        -3.45,
+        0.3,
+        5.773502691896257
+      ]
+    },
+    "right-foot": {
+      "parentId": "right-shin",
+      "position": [
+        -3.45,
+        0.35,
+        2.309401076758503
+      ]
+    },
+    "right-upper-arm": {
+      "parentId": "torso",
+      "position": [
+        -5.5,
+        0,
+        17.32050807568877
+      ]
+    },
+    "right-forearm": {
+      "parentId": "right-upper-arm",
+      "position": [
+        -6.6,
+        0.15,
+        13.279056191361391
+      ]
+    },
+    "right-hand": {
+      "parentId": "right-forearm",
+      "position": [
+        -6.8,
+        0.5,
+        8.08290376865476
+      ]
+    }
+  },
+  "landmarks": {
+    "left-eye": {
+      "position": [
+        1.75,
+        3.1,
+        24.826061575153908
+      ],
+      "normal": [
+        0.55,
+        0.84,
+        0
+      ],
+      "kind": "eye"
+    },
+    "right-eye": {
+      "position": [
+        -1.75,
+        3.1,
+        24.826061575153908
+      ],
+      "normal": [
+        -0.55,
+        0.84,
+        0
+      ],
+      "kind": "eye"
+    },
+    "nose": {
+      "position": [
+        0,
+        3.8,
+        23.671361036774655
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "kind": "nose"
+    },
+    "left-sole": {
+      "position": [
+        3.45,
+        0.35,
+        0
+      ],
+      "kind": "sole"
+    },
+    "right-sole": {
+      "position": [
+        -3.45,
+        0.35,
+        0
+      ],
+      "kind": "sole"
+    }
+  },
+  "projection": "X=x*cos(yaw)+y*sin(yaw); D=y*cos(yaw)-x*sin(yaw); U=16+X; V=29+D*sin(elev)-z*cos(elev); cameraDepth=D*cos(elev)+z*sin(elev)",
+  "faceVisibility": "Eye visible when facing hemisphere incl tangency and outward normal depth > 0.05; nose front or profile tangent only. Geometric landmark hint, not art self-occlusion.",
+  "depthConvention": "Larger cameraDepth nearer; limb aliases derived at each yaw. Ties at down/up mean physical sides equal depth, use deterministic alias tie-break without claiming occlusion."
+}

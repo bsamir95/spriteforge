@@ -1,0 +1,375 @@
+{
+  "source": "B neutral; projected 2D lengths not expected constant when yaw varies",
+  "sourceSHA": "b9867783d04c8214b97627bb42f6d9ca216c11825260b1914ee94a23fa76e8ca",
+  "observedMirrorCenterDrift": 1,
+  "rows": [
+    {
+      "direction": "down",
+      "root": [
+        16,
+        29
+      ],
+      "head": [
+        16,
+        7
+      ],
+      "hips": [
+        16,
+        20
+      ],
+      "torso": [
+        16,
+        13
+      ],
+      "headOffsetX": 0,
+      "arms": [
+        "far-upper-arm",
+        "far-forearm",
+        "far-hand",
+        "near-upper-arm",
+        "near-forearm",
+        "near-hand"
+      ],
+      "legs": [
+        "far-thigh",
+        "far-shin",
+        "far-foot",
+        "near-thigh",
+        "near-shin",
+        "near-foot"
+      ],
+      "segments": {
+        "far-thigh→far-shin": 4,
+        "far-shin→far-foot": 3,
+        "far-upper-arm→far-forearm": 3.6055512754639896,
+        "far-forearm→far-hand": 5,
+        "near-thigh→near-shin": 4.123105625617661,
+        "near-shin→near-foot": 3,
+        "near-upper-arm→near-forearm": 4.242640687119286,
+        "near-forearm→near-hand": 5
+      }
+    },
+    {
+      "direction": "down-right",
+      "root": [
+        16,
+        29
+      ],
+      "head": [
+        16,
+        7
+      ],
+      "hips": [
+        16,
+        20
+      ],
+      "torso": [
+        16,
+        13
+      ],
+      "headOffsetX": 0,
+      "arms": [
+        "far-upper-arm",
+        "far-forearm",
+        "far-hand",
+        "near-upper-arm",
+        "near-forearm",
+        "near-hand"
+      ],
+      "legs": [
+        "far-thigh",
+        "far-shin",
+        "far-foot",
+        "near-thigh",
+        "near-shin",
+        "near-foot"
+      ],
+      "segments": {
+        "far-thigh→far-shin": 3.1622776601683795,
+        "far-shin→far-foot": 3,
+        "far-upper-arm→far-forearm": 3.6055512754639896,
+        "far-forearm→far-hand": 3,
+        "near-thigh→near-shin": 4,
+        "near-shin→near-foot": 3,
+        "near-upper-arm→near-forearm": 4.47213595499958,
+        "near-forearm→near-hand": 4
+      }
+    },
+    {
+      "direction": "right",
+      "root": [
+        16,
+        29
+      ],
+      "head": [
+        16,
+        7
+      ],
+      "hips": [
+        16,
+        20
+      ],
+      "torso": [
+        17,
+        13
+      ],
+      "headOffsetX": 0,
+      "arms": [
+        "far-upper-arm",
+        "far-forearm",
+        "far-hand",
+        "near-upper-arm",
+        "near-forearm",
+        "near-hand"
+      ],
+      "legs": [
+        "far-thigh",
+        "far-shin",
+        "far-foot",
+        "near-thigh",
+        "near-shin",
+        "near-foot"
+      ],
+      "segments": {
+        "far-thigh→far-shin": 3.1622776601683795,
+        "far-shin→far-foot": 3.1622776601683795,
+        "far-upper-arm→far-forearm": 3,
+        "far-forearm→far-hand": 3.1622776601683795,
+        "near-thigh→near-shin": 4,
+        "near-shin→near-foot": 3,
+        "near-upper-arm→near-forearm": 4.123105625617661,
+        "near-forearm→near-hand": 4.123105625617661
+      }
+    },
+    {
+      "direction": "up-right",
+      "root": [
+        16,
+        29
+      ],
+      "head": [
+        16,
+        7
+      ],
+      "hips": [
+        16,
+        20
+      ],
+      "torso": [
+        16,
+        13
+      ],
+      "headOffsetX": 0,
+      "arms": [
+        "far-upper-arm",
+        "far-forearm",
+        "far-hand",
+        "near-upper-arm",
+        "near-forearm",
+        "near-hand"
+      ],
+      "legs": [
+        "far-thigh",
+        "far-shin",
+        "far-foot",
+        "near-thigh",
+        "near-shin",
+        "near-foot"
+      ],
+      "segments": {
+        "far-thigh→far-shin": 3.1622776601683795,
+        "far-shin→far-foot": 3,
+        "far-upper-arm→far-forearm": 3.6055512754639896,
+        "far-forearm→far-hand": 3,
+        "near-thigh→near-shin": 4,
+        "near-shin→near-foot": 3,
+        "near-upper-arm→near-forearm": 4.47213595499958,
+        "near-forearm→near-hand": 4
+      }
+    },
+    {
+      "direction": "up",
+      "root": [
+        16,
+        29
+      ],
+      "head": [
+        16,
+        7
+      ],
+      "hips": [
+        16,
+        20
+      ],
+      "torso": [
+        16,
+        13
+      ],
+      "headOffsetX": 0,
+      "arms": [
+        "far-upper-arm",
+        "far-forearm",
+        "far-hand",
+        "near-upper-arm",
+        "near-forearm",
+        "near-hand"
+      ],
+      "legs": [
+        "far-thigh",
+        "far-shin",
+        "far-foot",
+        "near-thigh",
+        "near-shin",
+        "near-foot"
+      ],
+      "segments": {
+        "far-thigh→far-shin": 4.123105625617661,
+        "far-shin→far-foot": 3,
+        "far-upper-arm→far-forearm": 4.242640687119286,
+        "far-forearm→far-hand": 5,
+        "near-thigh→near-shin": 4,
+        "near-shin→near-foot": 3,
+        "near-upper-arm→near-forearm": 3.6055512754639896,
+        "near-forearm→near-hand": 5
+      }
+    },
+    {
+      "direction": "up-left",
+      "root": [
+        16,
+        29
+      ],
+      "head": [
+        15,
+        7
+      ],
+      "hips": [
+        15,
+        20
+      ],
+      "torso": [
+        15,
+        13
+      ],
+      "headOffsetX": -1,
+      "arms": [
+        "far-upper-arm",
+        "far-forearm",
+        "far-hand",
+        "near-upper-arm",
+        "near-forearm",
+        "near-hand"
+      ],
+      "legs": [
+        "far-thigh",
+        "far-shin",
+        "far-foot",
+        "near-thigh",
+        "near-shin",
+        "near-foot"
+      ],
+      "segments": {
+        "far-thigh→far-shin": 3.1622776601683795,
+        "far-shin→far-foot": 3,
+        "far-upper-arm→far-forearm": 3.6055512754639896,
+        "far-forearm→far-hand": 3,
+        "near-thigh→near-shin": 4,
+        "near-shin→near-foot": 3,
+        "near-upper-arm→near-forearm": 4.47213595499958,
+        "near-forearm→near-hand": 4
+      }
+    },
+    {
+      "direction": "left",
+      "root": [
+        16,
+        29
+      ],
+      "head": [
+        15,
+        7
+      ],
+      "hips": [
+        15,
+        20
+      ],
+      "torso": [
+        14,
+        13
+      ],
+      "headOffsetX": -1,
+      "arms": [
+        "far-upper-arm",
+        "far-forearm",
+        "far-hand",
+        "near-upper-arm",
+        "near-forearm",
+        "near-hand"
+      ],
+      "legs": [
+        "far-thigh",
+        "far-shin",
+        "far-foot",
+        "near-thigh",
+        "near-shin",
+        "near-foot"
+      ],
+      "segments": {
+        "far-thigh→far-shin": 3.1622776601683795,
+        "far-shin→far-foot": 3.1622776601683795,
+        "far-upper-arm→far-forearm": 3,
+        "far-forearm→far-hand": 3.1622776601683795,
+        "near-thigh→near-shin": 4,
+        "near-shin→near-foot": 3,
+        "near-upper-arm→near-forearm": 4.123105625617661,
+        "near-forearm→near-hand": 4.123105625617661
+      }
+    },
+    {
+      "direction": "down-left",
+      "root": [
+        16,
+        29
+      ],
+      "head": [
+        15,
+        7
+      ],
+      "hips": [
+        15,
+        20
+      ],
+      "torso": [
+        15,
+        13
+      ],
+      "headOffsetX": -1,
+      "arms": [
+        "far-upper-arm",
+        "far-forearm",
+        "far-hand",
+        "near-upper-arm",
+        "near-forearm",
+        "near-hand"
+      ],
+      "legs": [
+        "far-thigh",
+        "far-shin",
+        "far-foot",
+        "near-thigh",
+        "near-shin",
+        "near-foot"
+      ],
+      "segments": {
+        "far-thigh→far-shin": 3.1622776601683795,
+        "far-shin→far-foot": 3,
+        "far-upper-arm→far-forearm": 3.6055512754639896,
+        "far-forearm→far-hand": 3,
+        "near-thigh→near-shin": 4,
+        "near-shin→near-foot": 3,
+        "near-upper-arm→near-forearm": 4.47213595499958,
+        "near-forearm→near-hand": 4
+      }
+    }
+  ]
+}

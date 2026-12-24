@@ -1,0 +1,5797 @@
+{
+  "status": "technical canonical neutral rig pilot; source B art intentionally not aligned or changed",
+  "sourceHash": "394c0bd625429ebb53e36060f4584f4fece1e1c81c2b16f18fbd55adc300537c",
+  "sourceProtected": true,
+  "projection": "X=x*cos(yaw)+y*sin(yaw); D=y*cos(yaw)-x*sin(yaw); U=16+X; V=29+D*sin(elev)-z*cos(elev); cameraDepth=D*cos(elev)+z*sin(elev)",
+  "projectSha256": "640919247a47c3a07ab7ac203e201507b1819d81f7830378239e3cdcf5a094f5",
+  "portableReopenExact": true,
+  "views": {
+    "down": {
+      "yawDegrees": 0,
+      "physicalJoints": {
+        "root": {
+          "screen": [
+            16,
+            29
+          ],
+          "cameraDepth": 0,
+          "rotated": [
+            0,
+            0,
+            0
+          ]
+        },
+        "hips": {
+          "screen": [
+            16,
+            20
+          ],
+          "cameraDepth": 5.19615242270663,
+          "rotated": [
+            0,
+            0,
+            10.392304845413262
+          ]
+        },
+        "torso": {
+          "screen": [
+            16,
+            13
+          ],
+          "cameraDepth": 9.23760430703401,
+          "rotated": [
+            0,
+            0,
+            18.475208614068023
+          ]
+        },
+        "head": {
+          "screen": [
+            16,
+            7
+          ],
+          "cameraDepth": 12.701705922171763,
+          "rotated": [
+            0,
+            0,
+            25.40341184434353
+          ]
+        },
+        "left-thigh": {
+          "screen": [
+            19,
+            20
+          ],
+          "cameraDepth": 5.19615242270663,
+          "rotated": [
+            3,
+            0,
+            10.392304845413262
+          ]
+        },
+        "left-shin": {
+          "screen": [
+            19.45,
+            24.15
+          ],
+          "cameraDepth": 3.1465589670834597,
+          "rotated": [
+            3.45,
+            0.3,
+            5.773502691896257
+          ]
+        },
+        "left-foot": {
+          "screen": [
+            19.45,
+            27.175
+          ],
+          "cameraDepth": 1.4578094297038047,
+          "rotated": [
+            3.45,
+            0.35,
+            2.309401076758503
+          ]
+        },
+        "left-upper-arm": {
+          "screen": [
+            21.5,
+            14
+          ],
+          "cameraDepth": 8.660254037844384,
+          "rotated": [
+            5.5,
+            0,
+            17.32050807568877
+          ]
+        },
+        "left-forearm": {
+          "screen": [
+            22.6,
+            17.575
+          ],
+          "cameraDepth": 6.769431906248361,
+          "rotated": [
+            6.6,
+            0.15,
+            13.279056191361391
+          ]
+        },
+        "left-hand": {
+          "screen": [
+            22.8,
+            22.25
+          ],
+          "cameraDepth": 4.474464586219598,
+          "rotated": [
+            6.8,
+            0.5,
+            8.08290376865476
+          ]
+        },
+        "right-thigh": {
+          "screen": [
+            13,
+            20
+          ],
+          "cameraDepth": 5.19615242270663,
+          "rotated": [
+            -3,
+            0,
+            10.392304845413262
+          ]
+        },
+        "right-shin": {
+          "screen": [
+            12.55,
+            24.15
+          ],
+          "cameraDepth": 3.1465589670834597,
+          "rotated": [
+            -3.45,
+            0.3,
+            5.773502691896257
+          ]
+        },
+        "right-foot": {
+          "screen": [
+            12.55,
+            27.175
+          ],
+          "cameraDepth": 1.4578094297038047,
+          "rotated": [
+            -3.45,
+            0.35,
+            2.309401076758503
+          ]
+        },
+        "right-upper-arm": {
+          "screen": [
+            10.5,
+            14
+          ],
+          "cameraDepth": 8.660254037844384,
+          "rotated": [
+            -5.5,
+            0,
+            17.32050807568877
+          ]
+        },
+        "right-forearm": {
+          "screen": [
+            9.4,
+            17.575
+          ],
+          "cameraDepth": 6.769431906248361,
+          "rotated": [
+            -6.6,
+            0.15,
+            13.279056191361391
+          ]
+        },
+        "right-hand": {
+          "screen": [
+            9.2,
+            22.25
+          ],
+          "cameraDepth": 4.474464586219598,
+          "rotated": [
+            -6.8,
+            0.5,
+            8.08290376865476
+          ]
+        }
+      },
+      "aliases": {
+        "root": "root",
+        "hips": "hips",
+        "torso": "torso",
+        "head": "head",
+        "near-thigh": "left-thigh",
+        "near-shin": "left-shin",
+        "near-foot": "left-foot",
+        "near-upper-arm": "left-upper-arm",
+        "near-forearm": "left-forearm",
+        "near-hand": "left-hand",
+        "far-thigh": "right-thigh",
+        "far-shin": "right-shin",
+        "far-foot": "right-foot",
+        "far-upper-arm": "right-upper-arm",
+        "far-forearm": "right-forearm",
+        "far-hand": "right-hand"
+      },
+      "limbs": {
+        "far": "right",
+        "near": "left",
+        "tied": true,
+        "sort": [
+          "left",
+          "right"
+        ]
+      },
+      "landmarks": {
+        "left-eye": {
+          "screen": [
+            17.75,
+            9.05
+          ],
+          "cameraDepth": 15.097709539308712,
+          "rotated": [
+            1.75,
+            3.1,
+            24.826061575153908
+          ],
+          "visible": true,
+          "normalDot": 0.724532899068877
+        },
+        "right-eye": {
+          "screen": [
+            14.25,
+            9.05
+          ],
+          "cameraDepth": 15.097709539308712,
+          "rotated": [
+            -1.75,
+            3.1,
+            24.826061575153908
+          ],
+          "visible": true,
+          "normalDot": 0.724532899068877
+        },
+        "nose": {
+          "screen": [
+            16,
+            10.399999999999999
+          ],
+          "cameraDepth": 15.126577052768193,
+          "rotated": [
+            0,
+            3.8,
+            23.671361036774655
+          ],
+          "visible": true,
+          "normalDot": 0.8660254037844387
+        },
+        "left-sole": {
+          "screen": [
+            19.45,
+            29.175
+          ],
+          "cameraDepth": 0.30310889132455354,
+          "rotated": [
+            3.45,
+            0.35,
+            0
+          ],
+          "visible": true,
+          "normalDot": null
+        },
+        "right-sole": {
+          "screen": [
+            12.55,
+            29.175
+          ],
+          "cameraDepth": 0.30310889132455354,
+          "rotated": [
+            -3.45,
+            0.35,
+            0
+          ],
+          "visible": true,
+          "normalDot": null
+        }
+      },
+      "joints": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "near": {
+          "hip": [
+            19,
+            20
+          ],
+          "knee": [
+            19.45,
+            24.15
+          ],
+          "ankle": [
+            19.45,
+            27.175
+          ],
+          "shoulder": [
+            21.5,
+            14
+          ],
+          "elbow": [
+            22.6,
+            17.575
+          ],
+          "hand": [
+            22.8,
+            22.25
+          ]
+        },
+        "far": {
+          "hip": [
+            13,
+            20
+          ],
+          "knee": [
+            12.55,
+            24.15
+          ],
+          "ankle": [
+            12.55,
+            27.175
+          ],
+          "shoulder": [
+            10.5,
+            14
+          ],
+          "elbow": [
+            9.4,
+            17.575
+          ],
+          "hand": [
+            9.2,
+            22.25
+          ]
+        }
+      },
+      "depthOrder": [
+        "root",
+        "left-foot",
+        "right-foot",
+        "left-shin",
+        "right-shin",
+        "left-hand",
+        "right-hand",
+        "hips",
+        "left-thigh",
+        "right-thigh",
+        "left-forearm",
+        "right-forearm",
+        "left-upper-arm",
+        "right-upper-arm",
+        "torso",
+        "head"
+      ],
+      "rigAssetId": "20ee134b-634",
+      "rigHash": "6e6b4dfb5b028b97636bafa982ad1ebb92bea272b70c5f813bc3b167808d6eb6",
+      "nativeJoints": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "near": {
+          "hip": [
+            19,
+            20
+          ],
+          "knee": [
+            19,
+            24
+          ],
+          "ankle": [
+            19,
+            27
+          ],
+          "shoulder": [
+            22,
+            14
+          ],
+          "elbow": [
+            23,
+            18
+          ],
+          "hand": [
+            23,
+            22
+          ]
+        },
+        "far": {
+          "hip": [
+            13,
+            20
+          ],
+          "knee": [
+            13,
+            24
+          ],
+          "ankle": [
+            13,
+            27
+          ],
+          "shoulder": [
+            11,
+            14
+          ],
+          "elbow": [
+            9,
+            18
+          ],
+          "hand": [
+            9,
+            22
+          ]
+        }
+      },
+      "solvedJoints": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "far-thigh": [
+          13,
+          20
+        ],
+        "far-shin": [
+          13,
+          24
+        ],
+        "far-foot": [
+          13,
+          27
+        ],
+        "far-upper-arm": [
+          11,
+          14
+        ],
+        "far-forearm": [
+          9,
+          18
+        ],
+        "far-hand": [
+          9,
+          22
+        ],
+        "near-thigh": [
+          19,
+          20
+        ],
+        "near-shin": [
+          19,
+          24
+        ],
+        "near-foot": [
+          19,
+          27
+        ],
+        "near-upper-arm": [
+          22,
+          14
+        ],
+        "near-forearm": [
+          23,
+          18
+        ],
+        "near-hand": [
+          23,
+          22
+        ]
+      },
+      "quantizationErrorPixels": {
+        "root": 0,
+        "hips": 0,
+        "torso": 0,
+        "head": 0,
+        "near-thigh": 0,
+        "near-shin": 0.4743416490252558,
+        "near-foot": 0.4828301978956987,
+        "near-upper-arm": 0.5,
+        "near-forearm": 0.5836308764964371,
+        "near-hand": 0.320156211871642,
+        "far-thigh": 0,
+        "far-shin": 0.4743416490252558,
+        "far-foot": 0.4828301978956987,
+        "far-upper-arm": 0.5,
+        "far-forearm": 0.5836308764964383,
+        "far-hand": 0.320156211871642
+      },
+      "neutralRigPreservesPixels": true,
+      "sourceHash": "7a440ab03e8f8a96c7c32fdef62a24ef9cb566b5969a8a5d3a6763db6ec0f5c0"
+    },
+    "down-right": {
+      "yawDegrees": 45,
+      "physicalJoints": {
+        "root": {
+          "screen": [
+            16,
+            29
+          ],
+          "cameraDepth": 0,
+          "rotated": [
+            0,
+            0,
+            0
+          ]
+        },
+        "hips": {
+          "screen": [
+            16,
+            20
+          ],
+          "cameraDepth": 5.19615242270663,
+          "rotated": [
+            0,
+            0,
+            10.392304845413262
+          ]
+        },
+        "torso": {
+          "screen": [
+            16,
+            13
+          ],
+          "cameraDepth": 9.23760430703401,
+          "rotated": [
+            0,
+            0,
+            18.475208614068023
+          ]
+        },
+        "head": {
+          "screen": [
+            16,
+            7
+          ],
+          "cameraDepth": 12.701705922171763,
+          "rotated": [
+            0,
+            0,
+            25.40341184434353
+          ]
+        },
+        "left-thigh": {
+          "screen": [
+            18.121320343559642,
+            18.939339828220177
+          ],
+          "cameraDepth": 3.3590351156192466,
+          "rotated": [
+            2.121320343559643,
+            -2.1213203435596424,
+            10.392304845413262
+          ]
+        },
+        "left-shin": {
+          "screen": [
+            18.651650429449553,
+            22.886306819631187
+          ],
+          "cameraDepth": 0.9577781735063753,
+          "rotated": [
+            2.6516504294495533,
+            -2.2273863607376247,
+            5.773502691896257
+          ]
+        },
+        "left-foot": {
+          "screen": [
+            18.687005768508882,
+            25.90398448916085
+          ],
+          "cameraDepth": -0.743654012277712,
+          "rotated": [
+            2.6870057685088806,
+            -2.1920310216782974,
+            2.309401076758503
+          ]
+        },
+        "left-upper-arm": {
+          "screen": [
+            19.88908729652601,
+            12.055456351736996
+          ],
+          "cameraDepth": 5.292205641517514,
+          "rotated": [
+            3.8890872965260117,
+            -3.889087296526011,
+            17.32050807568877
+          ]
+        },
+        "left-forearm": {
+          "screen": [
+            20.772970773009195,
+            15.219580630673384
+          ],
+          "cameraDepth": 2.68972588544282,
+          "rotated": [
+            4.772970773009195,
+            -4.560838738653231,
+            13.279056191361391
+          ]
+        },
+        "left-hand": {
+          "screen": [
+            21.161879502661797,
+            19.772613639262378
+          ],
+          "cameraDepth": 0.18350553944387382,
+          "rotated": [
+            5.161879502661797,
+            -4.454772721475249,
+            8.08290376865476
+          ]
+        },
+        "right-thigh": {
+          "screen": [
+            13.878679656440358,
+            21.060660171779823
+          ],
+          "cameraDepth": 7.033269729794014,
+          "rotated": [
+            -2.121320343559643,
+            2.1213203435596424,
+            10.392304845413262
+          ]
+        },
+        "right-shin": {
+          "screen": [
+            13.772613639262374,
+            25.325825214724777
+          ],
+          "cameraDepth": 5.183147979807358,
+          "rotated": [
+            -2.2273863607376247,
+            2.6516504294495533,
+            5.773502691896257
+          ]
+        },
+        "right-foot": {
+          "screen": [
+            13.807968978321703,
+            28.34350288425444
+          ],
+          "cameraDepth": 3.4817157940232706,
+          "rotated": [
+            -2.1920310216782974,
+            2.6870057685088806,
+            2.309401076758503
+          ]
+        },
+        "right-upper-arm": {
+          "screen": [
+            12.11091270347399,
+            15.944543648263005
+          ],
+          "cameraDepth": 12.028302434171254,
+          "rotated": [
+            -3.8890872965260117,
+            3.889087296526011,
+            17.32050807568877
+          ]
+        },
+        "right-forearm": {
+          "screen": [
+            11.439161261346769,
+            19.886485386504596
+          ],
+          "cameraDepth": 10.773042036627308,
+          "rotated": [
+            -4.560838738653231,
+            4.772970773009195,
+            13.279056191361391
+          ]
+        },
+        "right-hand": {
+          "screen": [
+            11.54522727852475,
+            24.5809397513309
+          ],
+          "cameraDepth": 8.511770664906678,
+          "rotated": [
+            -4.4547727214752495,
+            5.1618795026617965,
+            8.08290376865476
+          ]
+        }
+      },
+      "aliases": {
+        "root": "root",
+        "hips": "hips",
+        "torso": "torso",
+        "head": "head",
+        "near-thigh": "right-thigh",
+        "near-shin": "right-shin",
+        "near-foot": "right-foot",
+        "near-upper-arm": "right-upper-arm",
+        "near-forearm": "right-forearm",
+        "near-hand": "right-hand",
+        "far-thigh": "left-thigh",
+        "far-shin": "left-shin",
+        "far-foot": "left-foot",
+        "far-upper-arm": "left-upper-arm",
+        "far-forearm": "left-forearm",
+        "far-hand": "left-hand"
+      },
+      "limbs": {
+        "far": "left",
+        "near": "right",
+        "tied": false,
+        "sort": [
+          "left",
+          "right"
+        ]
+      },
+      "landmarks": {
+        "left-eye": {
+          "screen": [
+            19.429467888754754,
+            7.977297077300921
+          ],
+          "cameraDepth": 13.239733575766275,
+          "rotated": [
+            3.429467888754755,
+            0.9545941546018395,
+            24.826061575153908
+          ],
+          "visible": true,
+          "normalDot": 0.17687311497150224
+        },
+        "right-eye": {
+          "screen": [
+            16.95459415460184,
+            9.214733944377379
+          ],
+          "cameraDepth": 15.383037100701555,
+          "rotated": [
+            0.9545941546018388,
+            3.4294678887547554,
+            24.826061575153908
+          ],
+          "visible": true,
+          "normalDot": 0.8477711372772004
+        },
+        "nose": {
+          "screen": [
+            18.68700576850888,
+            9.843502884254441
+          ],
+          "cameraDepth": 14.162695774031345,
+          "rotated": [
+            2.68700576850888,
+            2.6870057685088806,
+            23.671361036774655
+          ],
+          "visible": true,
+          "normalDot": 0.6123724356957946
+        },
+        "left-sole": {
+          "screen": [
+            18.687005768508882,
+            27.90398448916085
+          ],
+          "cameraDepth": -1.8983545506569632,
+          "rotated": [
+            2.6870057685088806,
+            -2.1920310216782974,
+            0
+          ],
+          "visible": true,
+          "normalDot": null
+        },
+        "right-sole": {
+          "screen": [
+            13.807968978321703,
+            30.34350288425444
+          ],
+          "cameraDepth": 2.3270152556440196,
+          "rotated": [
+            -2.1920310216782974,
+            2.6870057685088806,
+            0
+          ],
+          "visible": true,
+          "normalDot": null
+        }
+      },
+      "joints": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "near": {
+          "hip": [
+            13.878679656440358,
+            21.060660171779823
+          ],
+          "knee": [
+            13.772613639262374,
+            25.325825214724777
+          ],
+          "ankle": [
+            13.807968978321703,
+            28.34350288425444
+          ],
+          "shoulder": [
+            12.11091270347399,
+            15.944543648263005
+          ],
+          "elbow": [
+            11.439161261346769,
+            19.886485386504596
+          ],
+          "hand": [
+            11.54522727852475,
+            24.5809397513309
+          ]
+        },
+        "far": {
+          "hip": [
+            18.121320343559642,
+            18.939339828220177
+          ],
+          "knee": [
+            18.651650429449553,
+            22.886306819631187
+          ],
+          "ankle": [
+            18.687005768508882,
+            25.90398448916085
+          ],
+          "shoulder": [
+            19.88908729652601,
+            12.055456351736996
+          ],
+          "elbow": [
+            20.772970773009195,
+            15.219580630673384
+          ],
+          "hand": [
+            21.161879502661797,
+            19.772613639262378
+          ]
+        }
+      },
+      "depthOrder": [
+        "left-foot",
+        "root",
+        "left-hand",
+        "left-shin",
+        "left-forearm",
+        "left-thigh",
+        "right-foot",
+        "right-shin",
+        "hips",
+        "left-upper-arm",
+        "right-thigh",
+        "right-hand",
+        "torso",
+        "right-forearm",
+        "right-upper-arm",
+        "head"
+      ],
+      "rigAssetId": "1ea638f8-874",
+      "rigHash": "8c7167d965bc1d3803d958c295f3df4873004f68e001f1f8a24b838df8c19a6f",
+      "nativeJoints": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "near": {
+          "hip": [
+            14,
+            21
+          ],
+          "knee": [
+            14,
+            25
+          ],
+          "ankle": [
+            14,
+            28
+          ],
+          "shoulder": [
+            12,
+            16
+          ],
+          "elbow": [
+            11,
+            20
+          ],
+          "hand": [
+            12,
+            25
+          ]
+        },
+        "far": {
+          "hip": [
+            18,
+            19
+          ],
+          "knee": [
+            19,
+            23
+          ],
+          "ankle": [
+            19,
+            26
+          ],
+          "shoulder": [
+            20,
+            12
+          ],
+          "elbow": [
+            21,
+            15
+          ],
+          "hand": [
+            21,
+            20
+          ]
+        }
+      },
+      "solvedJoints": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "far-thigh": [
+          18,
+          19
+        ],
+        "far-shin": [
+          19,
+          23
+        ],
+        "far-foot": [
+          19,
+          26
+        ],
+        "far-upper-arm": [
+          20,
+          12
+        ],
+        "far-forearm": [
+          21,
+          15
+        ],
+        "far-hand": [
+          21,
+          20
+        ],
+        "near-thigh": [
+          14,
+          21
+        ],
+        "near-shin": [
+          14,
+          25
+        ],
+        "near-foot": [
+          14,
+          28
+        ],
+        "near-upper-arm": [
+          12,
+          16
+        ],
+        "near-forearm": [
+          11,
+          20
+        ],
+        "near-hand": [
+          12,
+          25
+        ]
+      },
+      "quantizationErrorPixels": {
+        "root": 0,
+        "hips": 0,
+        "torso": 0,
+        "head": 0,
+        "near-thigh": 0.1356402676264949,
+        "near-shin": 0.3973243355244534,
+        "near-foot": 0.3935354428484561,
+        "near-upper-arm": 0.12400417226805845,
+        "near-forearm": 0.4535947320513057,
+        "near-hand": 0.6184090233919731,
+        "far-thigh": 0.1356402676264949,
+        "far-shin": 0.36643357183131575,
+        "far-foot": 0.32739023697785785,
+        "far-upper-arm": 0.12400417226805924,
+        "far-forearm": 0.31584477718487536,
+        "far-hand": 0.27912278737417856
+      },
+      "neutralRigPreservesPixels": true,
+      "sourceHash": "a57e449f28a022c26e91a11a6c886bff477bb0ac5619b0babf5b756085d0b00f"
+    },
+    "right": {
+      "yawDegrees": 90,
+      "physicalJoints": {
+        "root": {
+          "screen": [
+            16,
+            29
+          ],
+          "cameraDepth": 0,
+          "rotated": [
+            0,
+            0,
+            0
+          ]
+        },
+        "hips": {
+          "screen": [
+            16,
+            20
+          ],
+          "cameraDepth": 5.19615242270663,
+          "rotated": [
+            0,
+            0,
+            10.392304845413262
+          ]
+        },
+        "torso": {
+          "screen": [
+            16,
+            13
+          ],
+          "cameraDepth": 9.23760430703401,
+          "rotated": [
+            0,
+            0,
+            18.475208614068023
+          ]
+        },
+        "head": {
+          "screen": [
+            16,
+            7
+          ],
+          "cameraDepth": 12.701705922171763,
+          "rotated": [
+            0,
+            0,
+            25.40341184434353
+          ]
+        },
+        "left-thigh": {
+          "screen": [
+            16,
+            18.5
+          ],
+          "cameraDepth": 2.5980762113533142,
+          "rotated": [
+            1.8369701987210297e-16,
+            -3,
+            10.392304845413262
+          ]
+        },
+        "left-shin": {
+          "screen": [
+            16.3,
+            22.275
+          ],
+          "cameraDepth": -0.10103629710818529,
+          "rotated": [
+            0.3000000000000002,
+            -3.45,
+            5.773502691896257
+          ]
+        },
+        "left-foot": {
+          "screen": [
+            16.35,
+            25.275
+          ],
+          "cameraDepth": -1.8330871046770623,
+          "rotated": [
+            0.3500000000000002,
+            -3.45,
+            2.309401076758503
+          ]
+        },
+        "left-upper-arm": {
+          "screen": [
+            16,
+            11.25
+          ],
+          "cameraDepth": 3.8971143170299705,
+          "rotated": [
+            3.3677786976552215e-16,
+            -5.5,
+            17.32050807568877
+          ]
+        },
+        "left-forearm": {
+          "screen": [
+            16.150000000000002,
+            14.200000000000001
+          ],
+          "cameraDepth": 0.9237604307033997,
+          "rotated": [
+            0.1500000000000004,
+            -6.6,
+            13.279056191361391
+          ]
+        },
+        "left-hand": {
+          "screen": [
+            16.5,
+            18.6
+          ],
+          "cameraDepth": -1.847520861406804,
+          "rotated": [
+            0.5000000000000004,
+            -6.8,
+            8.08290376865476
+          ]
+        },
+        "right-thigh": {
+          "screen": [
+            16,
+            21.5
+          ],
+          "cameraDepth": 7.794228634059946,
+          "rotated": [
+            -1.8369701987210297e-16,
+            3,
+            10.392304845413262
+          ]
+        },
+        "right-shin": {
+          "screen": [
+            16.3,
+            25.725
+          ],
+          "cameraDepth": 5.874538989004442,
+          "rotated": [
+            0.29999999999999977,
+            3.45,
+            5.773502691896257
+          ]
+        },
+        "right-foot": {
+          "screen": [
+            16.35,
+            28.725
+          ],
+          "cameraDepth": 4.1424881814355645,
+          "rotated": [
+            0.34999999999999976,
+            3.45,
+            2.309401076758503
+          ]
+        },
+        "right-upper-arm": {
+          "screen": [
+            16,
+            16.75
+          ],
+          "cameraDepth": 13.423393758658797,
+          "rotated": [
+            -3.3677786976552215e-16,
+            5.5,
+            17.32050807568877
+          ]
+        },
+        "right-forearm": {
+          "screen": [
+            16.15,
+            20.799999999999997
+          ],
+          "cameraDepth": 12.35529576065799,
+          "rotated": [
+            0.14999999999999958,
+            6.6,
+            13.279056191361391
+          ]
+        },
+        "right-hand": {
+          "screen": [
+            16.5,
+            25.4
+          ],
+          "cameraDepth": 9.930424630061562,
+          "rotated": [
+            0.49999999999999956,
+            6.8,
+            8.08290376865476
+          ]
+        }
+      },
+      "aliases": {
+        "root": "root",
+        "hips": "hips",
+        "torso": "torso",
+        "head": "head",
+        "near-thigh": "right-thigh",
+        "near-shin": "right-shin",
+        "near-foot": "right-foot",
+        "near-upper-arm": "right-upper-arm",
+        "near-forearm": "right-forearm",
+        "near-hand": "right-hand",
+        "far-thigh": "left-thigh",
+        "far-shin": "left-shin",
+        "far-foot": "left-foot",
+        "far-upper-arm": "left-upper-arm",
+        "far-forearm": "left-forearm",
+        "far-hand": "left-hand"
+      },
+      "limbs": {
+        "far": "left",
+        "near": "right",
+        "tied": false,
+        "sort": [
+          "left",
+          "right"
+        ]
+      },
+      "landmarks": {
+        "left-eye": {
+          "screen": [
+            19.1,
+            6.625
+          ],
+          "cameraDepth": 10.897486330954184,
+          "rotated": [
+            3.1,
+            -1.7499999999999998,
+            24.826061575153908
+          ],
+          "visible": false,
+          "normalDot": -0.4743965410570028
+        },
+        "right-eye": {
+          "screen": [
+            19.1,
+            8.375
+          ],
+          "cameraDepth": 13.92857524419972,
+          "rotated": [
+            3.1,
+            1.7500000000000002,
+            24.826061575153908
+          ],
+          "visible": true,
+          "normalDot": 0.4743965410570028
+        },
+        "nose": {
+          "screen": [
+            19.8,
+            8.5
+          ],
+          "cameraDepth": 11.835680518387326,
+          "rotated": [
+            3.8,
+            2.326828918379971e-16,
+            23.671361036774655
+          ],
+          "visible": true,
+          "normalDot": 5.3028761936245346e-17
+        },
+        "left-sole": {
+          "screen": [
+            16.35,
+            27.275
+          ],
+          "cameraDepth": -2.9877876430563135,
+          "rotated": [
+            0.3500000000000002,
+            -3.45,
+            0
+          ],
+          "visible": true,
+          "normalDot": null
+        },
+        "right-sole": {
+          "screen": [
+            16.35,
+            30.725
+          ],
+          "cameraDepth": 2.9877876430563135,
+          "rotated": [
+            0.34999999999999976,
+            3.45,
+            0
+          ],
+          "visible": true,
+          "normalDot": null
+        }
+      },
+      "joints": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "near": {
+          "hip": [
+            16,
+            21.5
+          ],
+          "knee": [
+            16.3,
+            25.725
+          ],
+          "ankle": [
+            16.35,
+            28.725
+          ],
+          "shoulder": [
+            16,
+            16.75
+          ],
+          "elbow": [
+            16.15,
+            20.799999999999997
+          ],
+          "hand": [
+            16.5,
+            25.4
+          ]
+        },
+        "far": {
+          "hip": [
+            16,
+            18.5
+          ],
+          "knee": [
+            16.3,
+            22.275
+          ],
+          "ankle": [
+            16.35,
+            25.275
+          ],
+          "shoulder": [
+            16,
+            11.25
+          ],
+          "elbow": [
+            16.150000000000002,
+            14.200000000000001
+          ],
+          "hand": [
+            16.5,
+            18.6
+          ]
+        }
+      },
+      "depthOrder": [
+        "left-hand",
+        "left-foot",
+        "left-shin",
+        "root",
+        "left-forearm",
+        "left-thigh",
+        "left-upper-arm",
+        "right-foot",
+        "hips",
+        "right-shin",
+        "right-thigh",
+        "torso",
+        "right-hand",
+        "right-forearm",
+        "head",
+        "right-upper-arm"
+      ],
+      "rigAssetId": "bc3d0580-2ec",
+      "rigHash": "1e00005c453c4da2a9d9d8c7e10605dda41d502aeb9bf7d97b2d9585d8dd2953",
+      "nativeJoints": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "near": {
+          "hip": [
+            16,
+            22
+          ],
+          "knee": [
+            16,
+            26
+          ],
+          "ankle": [
+            16,
+            29
+          ],
+          "shoulder": [
+            16,
+            17
+          ],
+          "elbow": [
+            16,
+            21
+          ],
+          "hand": [
+            17,
+            25
+          ]
+        },
+        "far": {
+          "hip": [
+            16,
+            19
+          ],
+          "knee": [
+            16,
+            22
+          ],
+          "ankle": [
+            16,
+            25
+          ],
+          "shoulder": [
+            16,
+            11
+          ],
+          "elbow": [
+            16,
+            14
+          ],
+          "hand": [
+            17,
+            19
+          ]
+        }
+      },
+      "solvedJoints": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "far-thigh": [
+          16,
+          19
+        ],
+        "far-shin": [
+          16,
+          22
+        ],
+        "far-foot": [
+          16,
+          25
+        ],
+        "far-upper-arm": [
+          16,
+          11
+        ],
+        "far-forearm": [
+          16,
+          14
+        ],
+        "far-hand": [
+          17,
+          19
+        ],
+        "near-thigh": [
+          16,
+          22
+        ],
+        "near-shin": [
+          16,
+          26
+        ],
+        "near-foot": [
+          16,
+          29
+        ],
+        "near-upper-arm": [
+          16,
+          17
+        ],
+        "near-forearm": [
+          16,
+          21
+        ],
+        "near-hand": [
+          17,
+          25
+        ]
+      },
+      "quantizationErrorPixels": {
+        "root": 0,
+        "hips": 0,
+        "torso": 0,
+        "head": 0,
+        "near-thigh": 0.5,
+        "near-shin": 0.4069705149024922,
+        "near-foot": 0.4451123453691216,
+        "near-upper-arm": 0.25,
+        "near-forearm": 0.25000000000000144,
+        "near-hand": 0.640312423743284,
+        "far-thigh": 0.5,
+        "far-shin": 0.4069705149024922,
+        "far-foot": 0.4451123453691216,
+        "far-upper-arm": 0.25,
+        "far-forearm": 0.2500000000000021,
+        "far-hand": 0.640312423743284
+      },
+      "neutralRigPreservesPixels": true,
+      "sourceHash": "b40b3b23aabe51c4cbeda790f5a0903e96c5fc4beb86157d18c876c41858ee62"
+    },
+    "up-right": {
+      "yawDegrees": 135,
+      "physicalJoints": {
+        "root": {
+          "screen": [
+            16,
+            29
+          ],
+          "cameraDepth": 0,
+          "rotated": [
+            0,
+            0,
+            0
+          ]
+        },
+        "hips": {
+          "screen": [
+            16,
+            20
+          ],
+          "cameraDepth": 5.19615242270663,
+          "rotated": [
+            0,
+            0,
+            10.392304845413262
+          ]
+        },
+        "torso": {
+          "screen": [
+            16,
+            13
+          ],
+          "cameraDepth": 9.23760430703401,
+          "rotated": [
+            0,
+            0,
+            18.475208614068023
+          ]
+        },
+        "head": {
+          "screen": [
+            16,
+            7
+          ],
+          "cameraDepth": 12.701705922171763,
+          "rotated": [
+            0,
+            0,
+            25.40341184434353
+          ]
+        },
+        "left-thigh": {
+          "screen": [
+            13.878679656440358,
+            18.939339828220177
+          ],
+          "cameraDepth": 3.359035115619246,
+          "rotated": [
+            -2.1213203435596424,
+            -2.121320343559643,
+            10.392304845413262
+          ]
+        },
+        "left-shin": {
+          "screen": [
+            13.772613639262374,
+            22.674174785275223
+          ],
+          "cameraDepth": 0.5903547120888986,
+          "rotated": [
+            -2.2273863607376247,
+            -2.6516504294495533,
+            5.773502691896257
+          ]
+        },
+        "left-foot": {
+          "screen": [
+            13.807968978321703,
+            25.65649711574556
+          ],
+          "cameraDepth": -1.1723147172647683,
+          "rotated": [
+            -2.1920310216782974,
+            -2.6870057685088806,
+            2.309401076758503
+          ]
+        },
+        "left-upper-arm": {
+          "screen": [
+            12.11091270347399,
+            12.055456351736993
+          ],
+          "cameraDepth": 5.292205641517514,
+          "rotated": [
+            -3.889087296526011,
+            -3.8890872965260117,
+            17.32050807568877
+          ]
+        },
+        "left-forearm": {
+          "screen": [
+            11.439161261346769,
+            15.113514613495402
+          ],
+          "cameraDepth": 2.506014154734082,
+          "rotated": [
+            -4.560838738653231,
+            -4.772970773009195,
+            13.279056191361391
+          ]
+        },
+        "left-hand": {
+          "screen": [
+            11.545227278524752,
+            19.419060248669105
+          ],
+          "cameraDepth": -0.42886689625192176,
+          "rotated": [
+            -4.454772721475249,
+            -5.161879502661797,
+            8.08290376865476
+          ]
+        },
+        "right-thigh": {
+          "screen": [
+            18.121320343559642,
+            21.060660171779823
+          ],
+          "cameraDepth": 7.033269729794014,
+          "rotated": [
+            2.1213203435596424,
+            2.121320343559643,
+            10.392304845413262
+          ]
+        },
+        "right-shin": {
+          "screen": [
+            18.651650429449553,
+            25.113693180368813
+          ],
+          "cameraDepth": 4.815724518389882,
+          "rotated": [
+            2.6516504294495533,
+            2.2273863607376247,
+            5.773502691896257
+          ]
+        },
+        "right-foot": {
+          "screen": [
+            18.687005768508882,
+            28.09601551083915
+          ],
+          "cameraDepth": 3.0530550890362145,
+          "rotated": [
+            2.6870057685088806,
+            2.1920310216782974,
+            2.309401076758503
+          ]
+        },
+        "right-upper-arm": {
+          "screen": [
+            19.88908729652601,
+            15.944543648263005
+          ],
+          "cameraDepth": 12.028302434171254,
+          "rotated": [
+            3.889087296526011,
+            3.8890872965260117,
+            17.32050807568877
+          ]
+        },
+        "right-forearm": {
+          "screen": [
+            20.772970773009195,
+            19.780419369326616
+          ],
+          "cameraDepth": 10.589330305918569,
+          "rotated": [
+            4.772970773009195,
+            4.560838738653231,
+            13.279056191361391
+          ]
+        },
+        "right-hand": {
+          "screen": [
+            21.161879502661797,
+            24.227386360737626
+          ],
+          "cameraDepth": 7.899398229210885,
+          "rotated": [
+            5.1618795026617965,
+            4.4547727214752495,
+            8.08290376865476
+          ]
+        }
+      },
+      "aliases": {
+        "root": "root",
+        "hips": "hips",
+        "torso": "torso",
+        "head": "head",
+        "near-thigh": "right-thigh",
+        "near-shin": "right-shin",
+        "near-foot": "right-foot",
+        "near-upper-arm": "right-upper-arm",
+        "near-forearm": "right-forearm",
+        "near-hand": "right-hand",
+        "far-thigh": "left-thigh",
+        "far-shin": "left-shin",
+        "far-foot": "left-foot",
+        "far-upper-arm": "left-upper-arm",
+        "far-forearm": "left-forearm",
+        "far-hand": "left-hand"
+      },
+      "limbs": {
+        "far": "left",
+        "near": "right",
+        "tied": false,
+        "sort": [
+          "left",
+          "right"
+        ]
+      },
+      "landmarks": {
+        "left-eye": {
+          "screen": [
+            16.95459415460184,
+            5.785266055622621
+          ],
+          "cameraDepth": 9.443024474452349,
+          "rotated": [
+            0.9545941546018395,
+            -3.429467888754755,
+            24.826061575153908
+          ],
+          "visible": false,
+          "normalDot": -0.8477711372772004
+        },
+        "right-eye": {
+          "screen": [
+            19.429467888754754,
+            7.022702922699082
+          ],
+          "cameraDepth": 11.58632799938763,
+          "rotated": [
+            3.4294678887547554,
+            -0.9545941546018388,
+            24.826061575153908
+          ],
+          "visible": false,
+          "normalDot": -0.17687311497150207
+        },
+        "nose": {
+          "screen": [
+            18.687005768508882,
+            7.156497115745559
+          ],
+          "cameraDepth": 9.508665262743307,
+          "rotated": [
+            2.6870057685088806,
+            -2.68700576850888,
+            23.671361036774655
+          ],
+          "visible": false,
+          "normalDot": -0.6123724356957945
+        },
+        "left-sole": {
+          "screen": [
+            13.807968978321703,
+            27.65649711574556
+          ],
+          "cameraDepth": -2.3270152556440196,
+          "rotated": [
+            -2.1920310216782974,
+            -2.6870057685088806,
+            0
+          ],
+          "visible": true,
+          "normalDot": null
+        },
+        "right-sole": {
+          "screen": [
+            18.687005768508882,
+            30.09601551083915
+          ],
+          "cameraDepth": 1.8983545506569632,
+          "rotated": [
+            2.6870057685088806,
+            2.1920310216782974,
+            0
+          ],
+          "visible": true,
+          "normalDot": null
+        }
+      },
+      "joints": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "near": {
+          "hip": [
+            18.121320343559642,
+            21.060660171779823
+          ],
+          "knee": [
+            18.651650429449553,
+            25.113693180368813
+          ],
+          "ankle": [
+            18.687005768508882,
+            28.09601551083915
+          ],
+          "shoulder": [
+            19.88908729652601,
+            15.944543648263005
+          ],
+          "elbow": [
+            20.772970773009195,
+            19.780419369326616
+          ],
+          "hand": [
+            21.161879502661797,
+            24.227386360737626
+          ]
+        },
+        "far": {
+          "hip": [
+            13.878679656440358,
+            18.939339828220177
+          ],
+          "knee": [
+            13.772613639262374,
+            22.674174785275223
+          ],
+          "ankle": [
+            13.807968978321703,
+            25.65649711574556
+          ],
+          "shoulder": [
+            12.11091270347399,
+            12.055456351736993
+          ],
+          "elbow": [
+            11.439161261346769,
+            15.113514613495402
+          ],
+          "hand": [
+            11.545227278524752,
+            19.419060248669105
+          ]
+        }
+      },
+      "depthOrder": [
+        "left-foot",
+        "left-hand",
+        "root",
+        "left-shin",
+        "left-forearm",
+        "right-foot",
+        "left-thigh",
+        "right-shin",
+        "hips",
+        "left-upper-arm",
+        "right-thigh",
+        "right-hand",
+        "torso",
+        "right-forearm",
+        "right-upper-arm",
+        "head"
+      ],
+      "rigAssetId": "7c19cb13-516",
+      "rigHash": "c8d8f8e7426d985b3c49399607ef9d043e4cd3bbf4195e16506f15c299496694",
+      "nativeJoints": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "near": {
+          "hip": [
+            18,
+            21
+          ],
+          "knee": [
+            19,
+            25
+          ],
+          "ankle": [
+            19,
+            28
+          ],
+          "shoulder": [
+            20,
+            16
+          ],
+          "elbow": [
+            21,
+            20
+          ],
+          "hand": [
+            21,
+            24
+          ]
+        },
+        "far": {
+          "hip": [
+            14,
+            19
+          ],
+          "knee": [
+            14,
+            23
+          ],
+          "ankle": [
+            14,
+            26
+          ],
+          "shoulder": [
+            12,
+            12
+          ],
+          "elbow": [
+            11,
+            15
+          ],
+          "hand": [
+            12,
+            19
+          ]
+        }
+      },
+      "solvedJoints": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "far-thigh": [
+          14,
+          19
+        ],
+        "far-shin": [
+          14,
+          23
+        ],
+        "far-foot": [
+          14,
+          26
+        ],
+        "far-upper-arm": [
+          12,
+          12
+        ],
+        "far-forearm": [
+          11,
+          15
+        ],
+        "far-hand": [
+          12,
+          19
+        ],
+        "near-thigh": [
+          18,
+          21
+        ],
+        "near-shin": [
+          19,
+          25
+        ],
+        "near-foot": [
+          19,
+          28
+        ],
+        "near-upper-arm": [
+          20,
+          16
+        ],
+        "near-forearm": [
+          21,
+          20
+        ],
+        "near-hand": [
+          21,
+          24
+        ]
+      },
+      "quantizationErrorPixels": {
+        "root": 0,
+        "hips": 0,
+        "torso": 0,
+        "head": 0,
+        "near-thigh": 0.1356402676264949,
+        "near-shin": 0.36643357183131575,
+        "near-foot": 0.32739023697785785,
+        "near-upper-arm": 0.12400417226805845,
+        "near-forearm": 0.31584477718487536,
+        "near-hand": 0.2791227873741814,
+        "far-thigh": 0.1356402676264949,
+        "far-shin": 0.3973243355244534,
+        "far-foot": 0.3935354428484561,
+        "far-upper-arm": 0.12400417226805767,
+        "far-forearm": 0.4535947320513052,
+        "far-hand": 0.6184090233919742
+      },
+      "neutralRigPreservesPixels": true,
+      "sourceHash": "ba40e98c6f25373c0c3507b169bc2eb0d1f67c510d281e26c59dec382a82d170"
+    },
+    "up": {
+      "yawDegrees": 180,
+      "physicalJoints": {
+        "root": {
+          "screen": [
+            16,
+            29
+          ],
+          "cameraDepth": 0,
+          "rotated": [
+            0,
+            0,
+            0
+          ]
+        },
+        "hips": {
+          "screen": [
+            16,
+            20
+          ],
+          "cameraDepth": 5.19615242270663,
+          "rotated": [
+            0,
+            0,
+            10.392304845413262
+          ]
+        },
+        "torso": {
+          "screen": [
+            16,
+            13
+          ],
+          "cameraDepth": 9.23760430703401,
+          "rotated": [
+            0,
+            0,
+            18.475208614068023
+          ]
+        },
+        "head": {
+          "screen": [
+            16,
+            7
+          ],
+          "cameraDepth": 12.701705922171763,
+          "rotated": [
+            0,
+            0,
+            25.40341184434353
+          ]
+        },
+        "left-thigh": {
+          "screen": [
+            13,
+            20
+          ],
+          "cameraDepth": 5.19615242270663,
+          "rotated": [
+            -3,
+            -3.6739403974420594e-16,
+            10.392304845413262
+          ]
+        },
+        "left-shin": {
+          "screen": [
+            12.55,
+            23.85
+          ],
+          "cameraDepth": 2.6269437248127963,
+          "rotated": [
+            -3.45,
+            -0.30000000000000043,
+            5.773502691896257
+          ]
+        },
+        "left-foot": {
+          "screen": [
+            12.55,
+            26.825
+          ],
+          "cameraDepth": 0.8515916470546974,
+          "rotated": [
+            -3.45,
+            -0.3500000000000004,
+            2.309401076758503
+          ]
+        },
+        "left-upper-arm": {
+          "screen": [
+            10.5,
+            14
+          ],
+          "cameraDepth": 8.660254037844384,
+          "rotated": [
+            -5.5,
+            -6.735557395310443e-16,
+            17.32050807568877
+          ]
+        },
+        "left-forearm": {
+          "screen": [
+            9.4,
+            17.424999999999997
+          ],
+          "cameraDepth": 6.509624285113028,
+          "rotated": [
+            -6.6,
+            -0.1500000000000008,
+            13.279056191361391
+          ]
+        },
+        "left-hand": {
+          "screen": [
+            9.2,
+            21.75
+          ],
+          "cameraDepth": 3.6084391824351587,
+          "rotated": [
+            -6.8,
+            -0.5000000000000009,
+            8.08290376865476
+          ]
+        },
+        "right-thigh": {
+          "screen": [
+            19,
+            20
+          ],
+          "cameraDepth": 5.19615242270663,
+          "rotated": [
+            3,
+            3.6739403974420594e-16,
+            10.392304845413262
+          ]
+        },
+        "right-shin": {
+          "screen": [
+            19.45,
+            23.85
+          ],
+          "cameraDepth": 2.626943724812797,
+          "rotated": [
+            3.45,
+            -0.29999999999999954,
+            5.773502691896257
+          ]
+        },
+        "right-foot": {
+          "screen": [
+            19.45,
+            26.825
+          ],
+          "cameraDepth": 0.851591647054698,
+          "rotated": [
+            3.45,
+            -0.34999999999999953,
+            2.309401076758503
+          ]
+        },
+        "right-upper-arm": {
+          "screen": [
+            21.5,
+            14
+          ],
+          "cameraDepth": 8.660254037844384,
+          "rotated": [
+            5.5,
+            6.735557395310443e-16,
+            17.32050807568877
+          ]
+        },
+        "right-forearm": {
+          "screen": [
+            22.6,
+            17.425
+          ],
+          "cameraDepth": 6.50962428511303,
+          "rotated": [
+            6.6,
+            -0.1499999999999992,
+            13.279056191361391
+          ]
+        },
+        "right-hand": {
+          "screen": [
+            22.8,
+            21.75
+          ],
+          "cameraDepth": 3.60843918243516,
+          "rotated": [
+            6.8,
+            -0.49999999999999917,
+            8.08290376865476
+          ]
+        }
+      },
+      "aliases": {
+        "root": "root",
+        "hips": "hips",
+        "torso": "torso",
+        "head": "head",
+        "near-thigh": "left-thigh",
+        "near-shin": "left-shin",
+        "near-foot": "left-foot",
+        "near-upper-arm": "left-upper-arm",
+        "near-forearm": "left-forearm",
+        "near-hand": "left-hand",
+        "far-thigh": "right-thigh",
+        "far-shin": "right-shin",
+        "far-foot": "right-foot",
+        "far-upper-arm": "right-upper-arm",
+        "far-forearm": "right-forearm",
+        "far-hand": "right-hand"
+      },
+      "limbs": {
+        "far": "right",
+        "near": "left",
+        "tied": true,
+        "sort": [
+          "left",
+          "right"
+        ]
+      },
+      "landmarks": {
+        "left-eye": {
+          "screen": [
+            14.25,
+            5.949999999999999
+          ],
+          "cameraDepth": 9.728352035845193,
+          "rotated": [
+            -1.7499999999999996,
+            -3.1,
+            24.826061575153908
+          ],
+          "visible": false,
+          "normalDot": -0.7245328990688771
+        },
+        "right-eye": {
+          "screen": [
+            17.75,
+            5.949999999999999
+          ],
+          "cameraDepth": 9.728352035845193,
+          "rotated": [
+            1.7500000000000004,
+            -3.1,
+            24.826061575153908
+          ],
+          "visible": false,
+          "normalDot": -0.7245328990688769
+        },
+        "nose": {
+          "screen": [
+            16,
+            6.600000000000001
+          ],
+          "cameraDepth": 8.54478398400646,
+          "rotated": [
+            4.653657836759942e-16,
+            -3.8,
+            23.671361036774655
+          ],
+          "visible": false,
+          "normalDot": -0.8660254037844387
+        },
+        "left-sole": {
+          "screen": [
+            12.55,
+            28.825
+          ],
+          "cameraDepth": -0.30310889132455393,
+          "rotated": [
+            -3.45,
+            -0.3500000000000004,
+            0
+          ],
+          "visible": true,
+          "normalDot": null
+        },
+        "right-sole": {
+          "screen": [
+            19.45,
+            28.825
+          ],
+          "cameraDepth": -0.30310889132455315,
+          "rotated": [
+            3.45,
+            -0.34999999999999953,
+            0
+          ],
+          "visible": true,
+          "normalDot": null
+        }
+      },
+      "joints": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "near": {
+          "hip": [
+            13,
+            20
+          ],
+          "knee": [
+            12.55,
+            23.85
+          ],
+          "ankle": [
+            12.55,
+            26.825
+          ],
+          "shoulder": [
+            10.5,
+            14
+          ],
+          "elbow": [
+            9.4,
+            17.424999999999997
+          ],
+          "hand": [
+            9.2,
+            21.75
+          ]
+        },
+        "far": {
+          "hip": [
+            19,
+            20
+          ],
+          "knee": [
+            19.45,
+            23.85
+          ],
+          "ankle": [
+            19.45,
+            26.825
+          ],
+          "shoulder": [
+            21.5,
+            14
+          ],
+          "elbow": [
+            22.6,
+            17.425
+          ],
+          "hand": [
+            22.8,
+            21.75
+          ]
+        }
+      },
+      "depthOrder": [
+        "root",
+        "left-foot",
+        "right-foot",
+        "left-shin",
+        "right-shin",
+        "left-hand",
+        "right-hand",
+        "hips",
+        "left-thigh",
+        "right-thigh",
+        "left-forearm",
+        "right-forearm",
+        "left-upper-arm",
+        "right-upper-arm",
+        "torso",
+        "head"
+      ],
+      "rigAssetId": "ada8ba63-e5d",
+      "rigHash": "ce9cc5ff9d014580c0e261186df88fbf69ef474a78a79cea2a79dd5be4836812",
+      "nativeJoints": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "near": {
+          "hip": [
+            13,
+            20
+          ],
+          "knee": [
+            13,
+            24
+          ],
+          "ankle": [
+            13,
+            27
+          ],
+          "shoulder": [
+            11,
+            14
+          ],
+          "elbow": [
+            9,
+            17
+          ],
+          "hand": [
+            9,
+            22
+          ]
+        },
+        "far": {
+          "hip": [
+            19,
+            20
+          ],
+          "knee": [
+            19,
+            24
+          ],
+          "ankle": [
+            19,
+            27
+          ],
+          "shoulder": [
+            22,
+            14
+          ],
+          "elbow": [
+            23,
+            17
+          ],
+          "hand": [
+            23,
+            22
+          ]
+        }
+      },
+      "solvedJoints": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "far-thigh": [
+          19,
+          20
+        ],
+        "far-shin": [
+          19,
+          24
+        ],
+        "far-foot": [
+          19,
+          27
+        ],
+        "far-upper-arm": [
+          22,
+          14
+        ],
+        "far-forearm": [
+          23,
+          17
+        ],
+        "far-hand": [
+          23,
+          22
+        ],
+        "near-thigh": [
+          13,
+          20
+        ],
+        "near-shin": [
+          13,
+          24
+        ],
+        "near-foot": [
+          13,
+          27
+        ],
+        "near-upper-arm": [
+          11,
+          14
+        ],
+        "near-forearm": [
+          9,
+          17
+        ],
+        "near-hand": [
+          9,
+          22
+        ]
+      },
+      "quantizationErrorPixels": {
+        "root": 0,
+        "hips": 0,
+        "torso": 0,
+        "head": 0,
+        "near-thigh": 0,
+        "near-shin": 0.4743416490252558,
+        "near-foot": 0.4828301978956987,
+        "near-upper-arm": 0.5,
+        "near-forearm": 0.5836308764964357,
+        "near-hand": 0.320156211871642,
+        "far-thigh": 0,
+        "far-shin": 0.4743416490252558,
+        "far-foot": 0.4828301978956987,
+        "far-upper-arm": 0.5,
+        "far-forearm": 0.5836308764964371,
+        "far-hand": 0.320156211871642
+      },
+      "neutralRigPreservesPixels": true,
+      "sourceHash": "f071809a3c1358d245b05a96bb9c08bd927c83b46be9bd07a7b64d79cecd3d0d"
+    },
+    "up-left": {
+      "yawDegrees": 225,
+      "physicalJoints": {
+        "root": {
+          "screen": [
+            16,
+            29
+          ],
+          "cameraDepth": 0,
+          "rotated": [
+            0,
+            0,
+            0
+          ]
+        },
+        "hips": {
+          "screen": [
+            16,
+            20
+          ],
+          "cameraDepth": 5.19615242270663,
+          "rotated": [
+            0,
+            0,
+            10.392304845413262
+          ]
+        },
+        "torso": {
+          "screen": [
+            16,
+            13
+          ],
+          "cameraDepth": 9.23760430703401,
+          "rotated": [
+            0,
+            0,
+            18.475208614068023
+          ]
+        },
+        "head": {
+          "screen": [
+            16,
+            7
+          ],
+          "cameraDepth": 12.701705922171763,
+          "rotated": [
+            0,
+            0,
+            25.40341184434353
+          ]
+        },
+        "left-thigh": {
+          "screen": [
+            13.878679656440358,
+            21.060660171779823
+          ],
+          "cameraDepth": 7.033269729794014,
+          "rotated": [
+            -2.121320343559643,
+            2.1213203435596424,
+            10.392304845413262
+          ]
+        },
+        "left-shin": {
+          "screen": [
+            13.348349570550447,
+            25.113693180368813
+          ],
+          "cameraDepth": 4.815724518389882,
+          "rotated": [
+            -2.6516504294495538,
+            2.2273863607376247,
+            5.773502691896257
+          ]
+        },
+        "left-foot": {
+          "screen": [
+            13.31299423149112,
+            28.09601551083915
+          ],
+          "cameraDepth": 3.0530550890362145,
+          "rotated": [
+            -2.687005768508881,
+            2.1920310216782974,
+            2.309401076758503
+          ]
+        },
+        "left-upper-arm": {
+          "screen": [
+            12.110912703473987,
+            15.944543648263005
+          ],
+          "cameraDepth": 12.028302434171254,
+          "rotated": [
+            -3.889087296526012,
+            3.889087296526011,
+            17.32050807568877
+          ]
+        },
+        "left-forearm": {
+          "screen": [
+            11.227029226990805,
+            19.780419369326616
+          ],
+          "cameraDepth": 10.589330305918569,
+          "rotated": [
+            -4.772970773009196,
+            4.560838738653231,
+            13.279056191361391
+          ]
+        },
+        "left-hand": {
+          "screen": [
+            10.838120497338203,
+            24.227386360737626
+          ],
+          "cameraDepth": 7.899398229210884,
+          "rotated": [
+            -5.161879502661798,
+            4.454772721475249,
+            8.08290376865476
+          ]
+        },
+        "right-thigh": {
+          "screen": [
+            18.121320343559642,
+            18.939339828220177
+          ],
+          "cameraDepth": 3.3590351156192466,
+          "rotated": [
+            2.121320343559643,
+            -2.1213203435596424,
+            10.392304845413262
+          ]
+        },
+        "right-shin": {
+          "screen": [
+            18.227386360737626,
+            22.674174785275223
+          ],
+          "cameraDepth": 0.5903547120888986,
+          "rotated": [
+            2.227386360737625,
+            -2.6516504294495533,
+            5.773502691896257
+          ]
+        },
+        "right-foot": {
+          "screen": [
+            18.192031021678297,
+            25.65649711574556
+          ],
+          "cameraDepth": -1.1723147172647683,
+          "rotated": [
+            2.192031021678298,
+            -2.6870057685088806,
+            2.309401076758503
+          ]
+        },
+        "right-upper-arm": {
+          "screen": [
+            19.88908729652601,
+            12.055456351736996
+          ],
+          "cameraDepth": 5.292205641517514,
+          "rotated": [
+            3.889087296526012,
+            -3.889087296526011,
+            17.32050807568877
+          ]
+        },
+        "right-forearm": {
+          "screen": [
+            20.56083873865323,
+            15.113514613495402
+          ],
+          "cameraDepth": 2.506014154734082,
+          "rotated": [
+            4.560838738653232,
+            -4.772970773009195,
+            13.279056191361391
+          ]
+        },
+        "right-hand": {
+          "screen": [
+            20.45477272147525,
+            19.419060248669105
+          ],
+          "cameraDepth": -0.42886689625192087,
+          "rotated": [
+            4.45477272147525,
+            -5.1618795026617965,
+            8.08290376865476
+          ]
+        }
+      },
+      "aliases": {
+        "root": "root",
+        "hips": "hips",
+        "torso": "torso",
+        "head": "head",
+        "near-thigh": "left-thigh",
+        "near-shin": "left-shin",
+        "near-foot": "left-foot",
+        "near-upper-arm": "left-upper-arm",
+        "near-forearm": "left-forearm",
+        "near-hand": "left-hand",
+        "far-thigh": "right-thigh",
+        "far-shin": "right-shin",
+        "far-foot": "right-foot",
+        "far-upper-arm": "right-upper-arm",
+        "far-forearm": "right-forearm",
+        "far-hand": "right-hand"
+      },
+      "limbs": {
+        "far": "right",
+        "near": "left",
+        "tied": false,
+        "sort": [
+          "right",
+          "left"
+        ]
+      },
+      "landmarks": {
+        "left-eye": {
+          "screen": [
+            12.570532111245244,
+            7.022702922699079
+          ],
+          "cameraDepth": 11.58632799938763,
+          "rotated": [
+            -3.4294678887547554,
+            -0.9545941546018399,
+            24.826061575153908
+          ],
+          "visible": false,
+          "normalDot": -0.17687311497150232
+        },
+        "right-eye": {
+          "screen": [
+            15.045405845398161,
+            5.785266055622621
+          ],
+          "cameraDepth": 9.443024474452349,
+          "rotated": [
+            -0.9545941546018386,
+            -3.429467888754756,
+            24.826061575153908
+          ],
+          "visible": false,
+          "normalDot": -0.8477711372772005
+        },
+        "nose": {
+          "screen": [
+            13.31299423149112,
+            7.156497115745559
+          ],
+          "cameraDepth": 9.508665262743307,
+          "rotated": [
+            -2.68700576850888,
+            -2.687005768508881,
+            23.671361036774655
+          ],
+          "visible": false,
+          "normalDot": -0.6123724356957947
+        },
+        "left-sole": {
+          "screen": [
+            13.31299423149112,
+            30.09601551083915
+          ],
+          "cameraDepth": 1.8983545506569632,
+          "rotated": [
+            -2.687005768508881,
+            2.1920310216782974,
+            0
+          ],
+          "visible": true,
+          "normalDot": null
+        },
+        "right-sole": {
+          "screen": [
+            18.192031021678297,
+            27.65649711574556
+          ],
+          "cameraDepth": -2.3270152556440196,
+          "rotated": [
+            2.192031021678298,
+            -2.6870057685088806,
+            0
+          ],
+          "visible": true,
+          "normalDot": null
+        }
+      },
+      "joints": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "near": {
+          "hip": [
+            13.878679656440358,
+            21.060660171779823
+          ],
+          "knee": [
+            13.348349570550447,
+            25.113693180368813
+          ],
+          "ankle": [
+            13.31299423149112,
+            28.09601551083915
+          ],
+          "shoulder": [
+            12.110912703473987,
+            15.944543648263005
+          ],
+          "elbow": [
+            11.227029226990805,
+            19.780419369326616
+          ],
+          "hand": [
+            10.838120497338203,
+            24.227386360737626
+          ]
+        },
+        "far": {
+          "hip": [
+            18.121320343559642,
+            18.939339828220177
+          ],
+          "knee": [
+            18.227386360737626,
+            22.674174785275223
+          ],
+          "ankle": [
+            18.192031021678297,
+            25.65649711574556
+          ],
+          "shoulder": [
+            19.88908729652601,
+            12.055456351736996
+          ],
+          "elbow": [
+            20.56083873865323,
+            15.113514613495402
+          ],
+          "hand": [
+            20.45477272147525,
+            19.419060248669105
+          ]
+        }
+      },
+      "depthOrder": [
+        "right-foot",
+        "right-hand",
+        "root",
+        "right-shin",
+        "right-forearm",
+        "left-foot",
+        "right-thigh",
+        "left-shin",
+        "hips",
+        "right-upper-arm",
+        "left-thigh",
+        "left-hand",
+        "torso",
+        "left-forearm",
+        "left-upper-arm",
+        "head"
+      ],
+      "rigAssetId": "5d75b028-154",
+      "rigHash": "0ea1a04f9118bfd18f31bbb41b925489ffad110b2c69b18295133c0fe3930446",
+      "nativeJoints": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "near": {
+          "hip": [
+            14,
+            21
+          ],
+          "knee": [
+            13,
+            25
+          ],
+          "ankle": [
+            13,
+            28
+          ],
+          "shoulder": [
+            12,
+            16
+          ],
+          "elbow": [
+            11,
+            20
+          ],
+          "hand": [
+            11,
+            24
+          ]
+        },
+        "far": {
+          "hip": [
+            18,
+            19
+          ],
+          "knee": [
+            18,
+            23
+          ],
+          "ankle": [
+            18,
+            26
+          ],
+          "shoulder": [
+            20,
+            12
+          ],
+          "elbow": [
+            21,
+            15
+          ],
+          "hand": [
+            20,
+            19
+          ]
+        }
+      },
+      "solvedJoints": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "far-thigh": [
+          18,
+          19
+        ],
+        "far-shin": [
+          18,
+          23
+        ],
+        "far-foot": [
+          18,
+          26
+        ],
+        "far-upper-arm": [
+          20,
+          12
+        ],
+        "far-forearm": [
+          21,
+          15
+        ],
+        "far-hand": [
+          20,
+          19
+        ],
+        "near-thigh": [
+          14,
+          21
+        ],
+        "near-shin": [
+          13,
+          25
+        ],
+        "near-foot": [
+          13,
+          28
+        ],
+        "near-upper-arm": [
+          12,
+          16
+        ],
+        "near-forearm": [
+          11,
+          20
+        ],
+        "near-hand": [
+          11,
+          24
+        ]
+      },
+      "quantizationErrorPixels": {
+        "root": 0,
+        "hips": 0,
+        "torso": 0,
+        "head": 0,
+        "near-thigh": 0.1356402676264949,
+        "near-shin": 0.36643357183131575,
+        "near-foot": 0.32739023697785957,
+        "near-upper-arm": 0.12400417226805686,
+        "near-forearm": 0.31584477718487536,
+        "near-hand": 0.2791227873741814,
+        "far-thigh": 0.1356402676264949,
+        "far-shin": 0.3973243355244534,
+        "far-foot": 0.3935354428484561,
+        "far-upper-arm": 0.12400417226805924,
+        "far-forearm": 0.4535947320513052,
+        "far-hand": 0.6184090233919768
+      },
+      "neutralRigPreservesPixels": true,
+      "sourceHash": "8c32d3a3a33a81c1acf865e87c6c34e3d593f4ad075a1f19fb09b51c06614174"
+    },
+    "left": {
+      "yawDegrees": 270,
+      "physicalJoints": {
+        "root": {
+          "screen": [
+            16,
+            29
+          ],
+          "cameraDepth": 0,
+          "rotated": [
+            0,
+            0,
+            0
+          ]
+        },
+        "hips": {
+          "screen": [
+            16,
+            20
+          ],
+          "cameraDepth": 5.19615242270663,
+          "rotated": [
+            0,
+            0,
+            10.392304845413262
+          ]
+        },
+        "torso": {
+          "screen": [
+            16,
+            13
+          ],
+          "cameraDepth": 9.23760430703401,
+          "rotated": [
+            0,
+            0,
+            18.475208614068023
+          ]
+        },
+        "head": {
+          "screen": [
+            16,
+            7
+          ],
+          "cameraDepth": 12.701705922171763,
+          "rotated": [
+            0,
+            0,
+            25.40341184434353
+          ]
+        },
+        "left-thigh": {
+          "screen": [
+            16,
+            21.5
+          ],
+          "cameraDepth": 7.794228634059946,
+          "rotated": [
+            -5.51091059616309e-16,
+            3,
+            10.392304845413262
+          ]
+        },
+        "left-shin": {
+          "screen": [
+            15.7,
+            25.725
+          ],
+          "cameraDepth": 5.874538989004442,
+          "rotated": [
+            -0.3000000000000006,
+            3.45,
+            5.773502691896257
+          ]
+        },
+        "left-foot": {
+          "screen": [
+            15.649999999999999,
+            28.725
+          ],
+          "cameraDepth": 4.1424881814355645,
+          "rotated": [
+            -0.3500000000000006,
+            3.45,
+            2.309401076758503
+          ]
+        },
+        "left-upper-arm": {
+          "screen": [
+            15.999999999999998,
+            16.75
+          ],
+          "cameraDepth": 13.423393758658797,
+          "rotated": [
+            -1.0103336092965664e-15,
+            5.5,
+            17.32050807568877
+          ]
+        },
+        "left-forearm": {
+          "screen": [
+            15.85,
+            20.799999999999997
+          ],
+          "cameraDepth": 12.35529576065799,
+          "rotated": [
+            -0.15000000000000122,
+            6.6,
+            13.279056191361391
+          ]
+        },
+        "left-hand": {
+          "screen": [
+            15.499999999999998,
+            25.4
+          ],
+          "cameraDepth": 9.930424630061562,
+          "rotated": [
+            -0.5000000000000012,
+            6.8,
+            8.08290376865476
+          ]
+        },
+        "right-thigh": {
+          "screen": [
+            16,
+            18.5
+          ],
+          "cameraDepth": 2.5980762113533142,
+          "rotated": [
+            5.51091059616309e-16,
+            -3,
+            10.392304845413262
+          ]
+        },
+        "right-shin": {
+          "screen": [
+            15.700000000000001,
+            22.275
+          ],
+          "cameraDepth": -0.10103629710818529,
+          "rotated": [
+            -0.2999999999999994,
+            -3.45,
+            5.773502691896257
+          ]
+        },
+        "right-foot": {
+          "screen": [
+            15.65,
+            25.275
+          ],
+          "cameraDepth": -1.8330871046770623,
+          "rotated": [
+            -0.34999999999999937,
+            -3.45,
+            2.309401076758503
+          ]
+        },
+        "right-upper-arm": {
+          "screen": [
+            16,
+            11.25
+          ],
+          "cameraDepth": 3.8971143170299705,
+          "rotated": [
+            1.0103336092965664e-15,
+            -5.5,
+            17.32050807568877
+          ]
+        },
+        "right-forearm": {
+          "screen": [
+            15.850000000000001,
+            14.200000000000001
+          ],
+          "cameraDepth": 0.9237604307033997,
+          "rotated": [
+            -0.14999999999999877,
+            -6.6,
+            13.279056191361391
+          ]
+        },
+        "right-hand": {
+          "screen": [
+            15.500000000000002,
+            18.6
+          ],
+          "cameraDepth": -1.847520861406804,
+          "rotated": [
+            -0.4999999999999987,
+            -6.8,
+            8.08290376865476
+          ]
+        }
+      },
+      "aliases": {
+        "root": "root",
+        "hips": "hips",
+        "torso": "torso",
+        "head": "head",
+        "near-thigh": "left-thigh",
+        "near-shin": "left-shin",
+        "near-foot": "left-foot",
+        "near-upper-arm": "left-upper-arm",
+        "near-forearm": "left-forearm",
+        "near-hand": "left-hand",
+        "far-thigh": "right-thigh",
+        "far-shin": "right-shin",
+        "far-foot": "right-foot",
+        "far-upper-arm": "right-upper-arm",
+        "far-forearm": "right-forearm",
+        "far-hand": "right-hand"
+      },
+      "limbs": {
+        "far": "right",
+        "near": "left",
+        "tied": false,
+        "sort": [
+          "right",
+          "left"
+        ]
+      },
+      "landmarks": {
+        "left-eye": {
+          "screen": [
+            12.899999999999999,
+            8.375
+          ],
+          "cameraDepth": 13.928575244199719,
+          "rotated": [
+            -3.1000000000000005,
+            1.7499999999999993,
+            24.826061575153908
+          ],
+          "visible": true,
+          "normalDot": 0.4743965410570027
+        },
+        "right-eye": {
+          "screen": [
+            12.9,
+            6.625
+          ],
+          "cameraDepth": 10.897486330954184,
+          "rotated": [
+            -3.0999999999999996,
+            -1.7500000000000007,
+            24.826061575153908
+          ],
+          "visible": false,
+          "normalDot": -0.4743965410570029
+        },
+        "nose": {
+          "screen": [
+            12.2,
+            8.5
+          ],
+          "cameraDepth": 11.835680518387326,
+          "rotated": [
+            -3.8,
+            -6.980486755139912e-16,
+            23.671361036774655
+          ],
+          "visible": true,
+          "normalDot": -1.5908628580873602e-16
+        },
+        "left-sole": {
+          "screen": [
+            15.649999999999999,
+            30.725
+          ],
+          "cameraDepth": 2.9877876430563135,
+          "rotated": [
+            -0.3500000000000006,
+            3.45,
+            0
+          ],
+          "visible": true,
+          "normalDot": null
+        },
+        "right-sole": {
+          "screen": [
+            15.65,
+            27.275
+          ],
+          "cameraDepth": -2.9877876430563135,
+          "rotated": [
+            -0.34999999999999937,
+            -3.45,
+            0
+          ],
+          "visible": true,
+          "normalDot": null
+        }
+      },
+      "joints": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "near": {
+          "hip": [
+            16,
+            21.5
+          ],
+          "knee": [
+            15.7,
+            25.725
+          ],
+          "ankle": [
+            15.649999999999999,
+            28.725
+          ],
+          "shoulder": [
+            15.999999999999998,
+            16.75
+          ],
+          "elbow": [
+            15.85,
+            20.799999999999997
+          ],
+          "hand": [
+            15.499999999999998,
+            25.4
+          ]
+        },
+        "far": {
+          "hip": [
+            16,
+            18.5
+          ],
+          "knee": [
+            15.700000000000001,
+            22.275
+          ],
+          "ankle": [
+            15.65,
+            25.275
+          ],
+          "shoulder": [
+            16,
+            11.25
+          ],
+          "elbow": [
+            15.850000000000001,
+            14.200000000000001
+          ],
+          "hand": [
+            15.500000000000002,
+            18.6
+          ]
+        }
+      },
+      "depthOrder": [
+        "right-hand",
+        "right-foot",
+        "right-shin",
+        "root",
+        "right-forearm",
+        "right-thigh",
+        "right-upper-arm",
+        "left-foot",
+        "hips",
+        "left-shin",
+        "left-thigh",
+        "torso",
+        "left-hand",
+        "left-forearm",
+        "head",
+        "left-upper-arm"
+      ],
+      "rigAssetId": "378c5b42-7d4",
+      "rigHash": "830767814d38f675dd0686afa2ddb392fa177d47dbbcd46c065c64df0da68c73",
+      "nativeJoints": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "near": {
+          "hip": [
+            16,
+            22
+          ],
+          "knee": [
+            16,
+            26
+          ],
+          "ankle": [
+            16,
+            29
+          ],
+          "shoulder": [
+            16,
+            17
+          ],
+          "elbow": [
+            16,
+            21
+          ],
+          "hand": [
+            15,
+            25
+          ]
+        },
+        "far": {
+          "hip": [
+            16,
+            19
+          ],
+          "knee": [
+            16,
+            22
+          ],
+          "ankle": [
+            16,
+            25
+          ],
+          "shoulder": [
+            16,
+            11
+          ],
+          "elbow": [
+            16,
+            14
+          ],
+          "hand": [
+            16,
+            19
+          ]
+        }
+      },
+      "solvedJoints": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "far-thigh": [
+          16,
+          19
+        ],
+        "far-shin": [
+          16,
+          22
+        ],
+        "far-foot": [
+          16,
+          25
+        ],
+        "far-upper-arm": [
+          16,
+          11
+        ],
+        "far-forearm": [
+          16,
+          14
+        ],
+        "far-hand": [
+          16,
+          19
+        ],
+        "near-thigh": [
+          16,
+          22
+        ],
+        "near-shin": [
+          16,
+          26
+        ],
+        "near-foot": [
+          16,
+          29
+        ],
+        "near-upper-arm": [
+          16,
+          17
+        ],
+        "near-forearm": [
+          16,
+          21
+        ],
+        "near-hand": [
+          15,
+          25
+        ]
+      },
+      "quantizationErrorPixels": {
+        "root": 0,
+        "hips": 0,
+        "torso": 0,
+        "head": 0,
+        "near-thigh": 0.5,
+        "near-shin": 0.4069705149024922,
+        "near-foot": 0.4451123453691216,
+        "near-upper-arm": 0.25,
+        "near-forearm": 0.2500000000000025,
+        "near-hand": 0.6403124237432827,
+        "far-thigh": 0.5,
+        "far-shin": 0.4069705149024909,
+        "far-foot": 0.44511234536912025,
+        "far-upper-arm": 0.25,
+        "far-forearm": 0.25,
+        "far-hand": 0.6403124237432827
+      },
+      "neutralRigPreservesPixels": true,
+      "sourceHash": "92e0e641e20abb4fa2b3adcc80af952444241831c52839091b977b0854aac9ce"
+    },
+    "down-left": {
+      "yawDegrees": 315,
+      "physicalJoints": {
+        "root": {
+          "screen": [
+            16,
+            29
+          ],
+          "cameraDepth": 0,
+          "rotated": [
+            0,
+            0,
+            0
+          ]
+        },
+        "hips": {
+          "screen": [
+            16,
+            20
+          ],
+          "cameraDepth": 5.19615242270663,
+          "rotated": [
+            0,
+            0,
+            10.392304845413262
+          ]
+        },
+        "torso": {
+          "screen": [
+            16,
+            13
+          ],
+          "cameraDepth": 9.23760430703401,
+          "rotated": [
+            0,
+            0,
+            18.475208614068023
+          ]
+        },
+        "head": {
+          "screen": [
+            16,
+            7
+          ],
+          "cameraDepth": 12.701705922171763,
+          "rotated": [
+            0,
+            0,
+            25.40341184434353
+          ]
+        },
+        "left-thigh": {
+          "screen": [
+            18.121320343559642,
+            21.060660171779823
+          ],
+          "cameraDepth": 7.033269729794014,
+          "rotated": [
+            2.121320343559642,
+            2.121320343559643,
+            10.392304845413262
+          ]
+        },
+        "left-shin": {
+          "screen": [
+            18.227386360737626,
+            25.325825214724777
+          ],
+          "cameraDepth": 5.183147979807359,
+          "rotated": [
+            2.2273863607376243,
+            2.6516504294495538,
+            5.773502691896257
+          ]
+        },
+        "left-foot": {
+          "screen": [
+            18.192031021678297,
+            28.34350288425444
+          ],
+          "cameraDepth": 3.4817157940232706,
+          "rotated": [
+            2.192031021678297,
+            2.687005768508881,
+            2.309401076758503
+          ]
+        },
+        "left-upper-arm": {
+          "screen": [
+            19.88908729652601,
+            15.944543648263005
+          ],
+          "cameraDepth": 12.028302434171255,
+          "rotated": [
+            3.8890872965260104,
+            3.889087296526012,
+            17.32050807568877
+          ]
+        },
+        "left-forearm": {
+          "screen": [
+            20.56083873865323,
+            19.886485386504596
+          ],
+          "cameraDepth": 10.77304203662731,
+          "rotated": [
+            4.5608387386532305,
+            4.772970773009196,
+            13.279056191361391
+          ]
+        },
+        "left-hand": {
+          "screen": [
+            20.454772721475248,
+            24.5809397513309
+          ],
+          "cameraDepth": 8.511770664906681,
+          "rotated": [
+            4.454772721475248,
+            5.161879502661798,
+            8.08290376865476
+          ]
+        },
+        "right-thigh": {
+          "screen": [
+            13.878679656440358,
+            18.939339828220177
+          ],
+          "cameraDepth": 3.359035115619246,
+          "rotated": [
+            -2.121320343559642,
+            -2.121320343559643,
+            10.392304845413262
+          ]
+        },
+        "right-shin": {
+          "screen": [
+            13.348349570550447,
+            22.886306819631187
+          ],
+          "cameraDepth": 0.9577781735063748,
+          "rotated": [
+            -2.651650429449553,
+            -2.227386360737625,
+            5.773502691896257
+          ]
+        },
+        "right-foot": {
+          "screen": [
+            13.31299423149112,
+            25.90398448916085
+          ],
+          "cameraDepth": -0.7436540122777124,
+          "rotated": [
+            -2.68700576850888,
+            -2.192031021678298,
+            2.309401076758503
+          ]
+        },
+        "right-upper-arm": {
+          "screen": [
+            12.11091270347399,
+            12.055456351736993
+          ],
+          "cameraDepth": 5.292205641517513,
+          "rotated": [
+            -3.8890872965260104,
+            -3.889087296526012,
+            17.32050807568877
+          ]
+        },
+        "right-forearm": {
+          "screen": [
+            11.227029226990805,
+            15.219580630673384
+          ],
+          "cameraDepth": 2.689725885442819,
+          "rotated": [
+            -4.772970773009194,
+            -4.560838738653232,
+            13.279056191361391
+          ]
+        },
+        "right-hand": {
+          "screen": [
+            10.838120497338204,
+            19.772613639262374
+          ],
+          "cameraDepth": 0.18350553944387205,
+          "rotated": [
+            -5.161879502661796,
+            -4.45477272147525,
+            8.08290376865476
+          ]
+        }
+      },
+      "aliases": {
+        "root": "root",
+        "hips": "hips",
+        "torso": "torso",
+        "head": "head",
+        "near-thigh": "left-thigh",
+        "near-shin": "left-shin",
+        "near-foot": "left-foot",
+        "near-upper-arm": "left-upper-arm",
+        "near-forearm": "left-forearm",
+        "near-hand": "left-hand",
+        "far-thigh": "right-thigh",
+        "far-shin": "right-shin",
+        "far-foot": "right-foot",
+        "far-upper-arm": "right-upper-arm",
+        "far-forearm": "right-forearm",
+        "far-hand": "right-hand"
+      },
+      "limbs": {
+        "far": "right",
+        "near": "left",
+        "tied": false,
+        "sort": [
+          "right",
+          "left"
+        ]
+      },
+      "landmarks": {
+        "left-eye": {
+          "screen": [
+            15.045405845398161,
+            9.214733944377379
+          ],
+          "cameraDepth": 15.383037100701555,
+          "rotated": [
+            -0.9545941546018399,
+            3.4294678887547554,
+            24.826061575153908
+          ],
+          "visible": true,
+          "normalDot": 0.8477711372772003
+        },
+        "right-eye": {
+          "screen": [
+            12.570532111245244,
+            7.977297077300918
+          ],
+          "cameraDepth": 13.239733575766275,
+          "rotated": [
+            -3.429467888754756,
+            0.9545941546018386,
+            24.826061575153908
+          ],
+          "visible": true,
+          "normalDot": 0.17687311497150193
+        },
+        "nose": {
+          "screen": [
+            13.31299423149112,
+            9.843502884254441
+          ],
+          "cameraDepth": 14.162695774031345,
+          "rotated": [
+            -2.687005768508881,
+            2.6870057685088797,
+            23.671361036774655
+          ],
+          "visible": true,
+          "normalDot": 0.6123724356957945
+        },
+        "left-sole": {
+          "screen": [
+            18.192031021678297,
+            30.34350288425444
+          ],
+          "cameraDepth": 2.3270152556440196,
+          "rotated": [
+            2.192031021678297,
+            2.687005768508881,
+            0
+          ],
+          "visible": true,
+          "normalDot": null
+        },
+        "right-sole": {
+          "screen": [
+            13.31299423149112,
+            27.90398448916085
+          ],
+          "cameraDepth": -1.8983545506569637,
+          "rotated": [
+            -2.68700576850888,
+            -2.192031021678298,
+            0
+          ],
+          "visible": true,
+          "normalDot": null
+        }
+      },
+      "joints": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "near": {
+          "hip": [
+            18.121320343559642,
+            21.060660171779823
+          ],
+          "knee": [
+            18.227386360737626,
+            25.325825214724777
+          ],
+          "ankle": [
+            18.192031021678297,
+            28.34350288425444
+          ],
+          "shoulder": [
+            19.88908729652601,
+            15.944543648263005
+          ],
+          "elbow": [
+            20.56083873865323,
+            19.886485386504596
+          ],
+          "hand": [
+            20.454772721475248,
+            24.5809397513309
+          ]
+        },
+        "far": {
+          "hip": [
+            13.878679656440358,
+            18.939339828220177
+          ],
+          "knee": [
+            13.348349570550447,
+            22.886306819631187
+          ],
+          "ankle": [
+            13.31299423149112,
+            25.90398448916085
+          ],
+          "shoulder": [
+            12.11091270347399,
+            12.055456351736993
+          ],
+          "elbow": [
+            11.227029226990805,
+            15.219580630673384
+          ],
+          "hand": [
+            10.838120497338204,
+            19.772613639262374
+          ]
+        }
+      },
+      "depthOrder": [
+        "right-foot",
+        "root",
+        "right-hand",
+        "right-shin",
+        "right-forearm",
+        "right-thigh",
+        "left-foot",
+        "left-shin",
+        "hips",
+        "right-upper-arm",
+        "left-thigh",
+        "left-hand",
+        "torso",
+        "left-forearm",
+        "left-upper-arm",
+        "head"
+      ],
+      "rigAssetId": "d6b5b346-031",
+      "rigHash": "405a1cf080f3a865e0dfd60d5920a13f9ecc566f71fa405954bc98c64ea7787a",
+      "nativeJoints": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "near": {
+          "hip": [
+            18,
+            21
+          ],
+          "knee": [
+            18,
+            25
+          ],
+          "ankle": [
+            18,
+            28
+          ],
+          "shoulder": [
+            20,
+            16
+          ],
+          "elbow": [
+            21,
+            20
+          ],
+          "hand": [
+            20,
+            25
+          ]
+        },
+        "far": {
+          "hip": [
+            14,
+            19
+          ],
+          "knee": [
+            13,
+            23
+          ],
+          "ankle": [
+            13,
+            26
+          ],
+          "shoulder": [
+            12,
+            12
+          ],
+          "elbow": [
+            11,
+            15
+          ],
+          "hand": [
+            11,
+            20
+          ]
+        }
+      },
+      "solvedJoints": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "far-thigh": [
+          14,
+          19
+        ],
+        "far-shin": [
+          13,
+          23
+        ],
+        "far-foot": [
+          13,
+          26
+        ],
+        "far-upper-arm": [
+          12,
+          12
+        ],
+        "far-forearm": [
+          11,
+          15
+        ],
+        "far-hand": [
+          11,
+          20
+        ],
+        "near-thigh": [
+          18,
+          21
+        ],
+        "near-shin": [
+          18,
+          25
+        ],
+        "near-foot": [
+          18,
+          28
+        ],
+        "near-upper-arm": [
+          20,
+          16
+        ],
+        "near-forearm": [
+          21,
+          20
+        ],
+        "near-hand": [
+          20,
+          25
+        ]
+      },
+      "quantizationErrorPixels": {
+        "root": 0,
+        "hips": 0,
+        "torso": 0,
+        "head": 0,
+        "near-thigh": 0.1356402676264949,
+        "near-shin": 0.3973243355244534,
+        "near-foot": 0.3935354428484561,
+        "near-upper-arm": 0.12400417226805845,
+        "near-forearm": 0.4535947320513057,
+        "near-hand": 0.6184090233919718,
+        "far-thigh": 0.1356402676264949,
+        "far-shin": 0.36643357183131575,
+        "far-foot": 0.32739023697785957,
+        "far-upper-arm": 0.12400417226805767,
+        "far-forearm": 0.31584477718487536,
+        "far-hand": 0.2791227873741804
+      },
+      "neutralRigPreservesPixels": true,
+      "sourceHash": "a2b6ac89922f9d4ef2132a1b407cb0749bb0926259743b291e2973b6124b31af"
+    }
+  },
+  "mismatch": {
+    "down": {
+      "expected": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "near-thigh": [
+          19,
+          20
+        ],
+        "near-shin": [
+          19.45,
+          24.15
+        ],
+        "near-foot": [
+          19.45,
+          27.175
+        ],
+        "near-upper-arm": [
+          21.5,
+          14
+        ],
+        "near-forearm": [
+          22.6,
+          17.575
+        ],
+        "near-hand": [
+          22.8,
+          22.25
+        ],
+        "far-thigh": [
+          13,
+          20
+        ],
+        "far-shin": [
+          12.55,
+          24.15
+        ],
+        "far-foot": [
+          12.55,
+          27.175
+        ],
+        "far-upper-arm": [
+          10.5,
+          14
+        ],
+        "far-forearm": [
+          9.4,
+          17.575
+        ],
+        "far-hand": [
+          9.2,
+          22.25
+        ]
+      },
+      "actual": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "far-thigh": [
+          13,
+          20
+        ],
+        "far-shin": [
+          13,
+          24
+        ],
+        "far-foot": [
+          13,
+          27
+        ],
+        "far-upper-arm": [
+          10,
+          14
+        ],
+        "far-forearm": [
+          8,
+          17
+        ],
+        "far-hand": [
+          8,
+          22
+        ],
+        "near-thigh": [
+          19,
+          20
+        ],
+        "near-shin": [
+          20,
+          24
+        ],
+        "near-foot": [
+          20,
+          27
+        ],
+        "near-upper-arm": [
+          22,
+          14
+        ],
+        "near-forearm": [
+          25,
+          17
+        ],
+        "near-hand": [
+          25,
+          22
+        ]
+      },
+      "errorPixels": {
+        "root": 0,
+        "hips": 0,
+        "torso": 0,
+        "head": 0,
+        "near-thigh": 0,
+        "near-shin": 0.5700877125495694,
+        "near-foot": 0.5771698190307606,
+        "near-upper-arm": 0.5,
+        "near-forearm": 2.4679191639922067,
+        "near-hand": 2.2141589825484522,
+        "far-thigh": 0,
+        "far-shin": 0.4743416490252558,
+        "far-foot": 0.4828301978956987,
+        "far-upper-arm": 0.5,
+        "far-forearm": 1.513481086766531,
+        "far-hand": 1.2257650672131255
+      },
+      "meanErrorPixels": 0.65785960493885,
+      "maxErrorPixels": 2.4679191639922067,
+      "bestPermutationMeanErrorPixels": 0.65785960493885
+    },
+    "down-right": {
+      "expected": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "near-thigh": [
+          13.878679656440358,
+          21.060660171779823
+        ],
+        "near-shin": [
+          13.772613639262374,
+          25.325825214724777
+        ],
+        "near-foot": [
+          13.807968978321703,
+          28.34350288425444
+        ],
+        "near-upper-arm": [
+          12.11091270347399,
+          15.944543648263005
+        ],
+        "near-forearm": [
+          11.439161261346769,
+          19.886485386504596
+        ],
+        "near-hand": [
+          11.54522727852475,
+          24.5809397513309
+        ],
+        "far-thigh": [
+          18.121320343559642,
+          18.939339828220177
+        ],
+        "far-shin": [
+          18.651650429449553,
+          22.886306819631187
+        ],
+        "far-foot": [
+          18.687005768508882,
+          25.90398448916085
+        ],
+        "far-upper-arm": [
+          19.88908729652601,
+          12.055456351736996
+        ],
+        "far-forearm": [
+          20.772970773009195,
+          15.219580630673384
+        ],
+        "far-hand": [
+          21.161879502661797,
+          19.772613639262378
+        ]
+      },
+      "actual": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "far-thigh": [
+          19,
+          20
+        ],
+        "far-shin": [
+          20,
+          23
+        ],
+        "far-foot": [
+          20,
+          26
+        ],
+        "far-upper-arm": [
+          21,
+          14
+        ],
+        "far-forearm": [
+          23,
+          17
+        ],
+        "far-hand": [
+          23,
+          20
+        ],
+        "near-thigh": [
+          13,
+          20
+        ],
+        "near-shin": [
+          13,
+          24
+        ],
+        "near-foot": [
+          13,
+          27
+        ],
+        "near-upper-arm": [
+          11,
+          14
+        ],
+        "near-forearm": [
+          9,
+          18
+        ],
+        "near-hand": [
+          9,
+          22
+        ]
+      },
+      "errorPixels": {
+        "root": 0,
+        "hips": 0,
+        "torso": 0,
+        "head": 0,
+        "near-thigh": 1.377344524308333,
+        "near-shin": 1.534517623090152,
+        "near-foot": 1.5677416464233576,
+        "near-upper-arm": 2.239503747427069,
+        "near-forearm": 3.083558783670283,
+        "near-hand": 3.6248354306570265,
+        "far-thigh": 1.377344524308333,
+        "far-shin": 1.3531343997053469,
+        "far-foot": 1.3165002203762264,
+        "far-upper-arm": 2.239503747427068,
+        "far-forearm": 2.851236978671651,
+        "far-hand": 1.8521316151354745
+      },
+      "meanErrorPixels": 1.5260845775750198,
+      "maxErrorPixels": 3.6248354306570265,
+      "bestPermutationMeanErrorPixels": 1.5260845775750198
+    },
+    "right": {
+      "expected": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "near-thigh": [
+          16,
+          21.5
+        ],
+        "near-shin": [
+          16.3,
+          25.725
+        ],
+        "near-foot": [
+          16.35,
+          28.725
+        ],
+        "near-upper-arm": [
+          16,
+          16.75
+        ],
+        "near-forearm": [
+          16.15,
+          20.799999999999997
+        ],
+        "near-hand": [
+          16.5,
+          25.4
+        ],
+        "far-thigh": [
+          16,
+          18.5
+        ],
+        "far-shin": [
+          16.3,
+          22.275
+        ],
+        "far-foot": [
+          16.35,
+          25.275
+        ],
+        "far-upper-arm": [
+          16,
+          11.25
+        ],
+        "far-forearm": [
+          16.150000000000002,
+          14.200000000000001
+        ],
+        "far-hand": [
+          16.5,
+          18.6
+        ]
+      },
+      "actual": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          17,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "far-thigh": [
+          17,
+          20
+        ],
+        "far-shin": [
+          18,
+          23
+        ],
+        "far-foot": [
+          19,
+          26
+        ],
+        "far-upper-arm": [
+          21,
+          14
+        ],
+        "far-forearm": [
+          21,
+          17
+        ],
+        "far-hand": [
+          22,
+          20
+        ],
+        "near-thigh": [
+          14,
+          20
+        ],
+        "near-shin": [
+          14,
+          24
+        ],
+        "near-foot": [
+          14,
+          27
+        ],
+        "near-upper-arm": [
+          13,
+          14
+        ],
+        "near-forearm": [
+          14,
+          18
+        ],
+        "near-hand": [
+          15,
+          22
+        ]
+      },
+      "errorPixels": {
+        "root": 0,
+        "hips": 0,
+        "torso": 1,
+        "head": 0,
+        "near-thigh": 2.5,
+        "near-shin": 2.8750000000000013,
+        "near-foot": 2.915154369840474,
+        "near-upper-arm": 4.0697051490249265,
+        "near-forearm": 3.5302266216207676,
+        "near-hand": 3.7161808352124086,
+        "far-thigh": 1.8027756377319948,
+        "far-shin": 1.848140957827622,
+        "far-foot": 2.7473851204372486,
+        "far-upper-arm": 5.706356105256663,
+        "far-forearm": 5.600223209837262,
+        "far-hand": 5.675385449465084
+      },
+      "meanErrorPixels": 2.7491583410159026,
+      "maxErrorPixels": 5.706356105256663,
+      "bestPermutationMeanErrorPixels": 2.7491583410159026
+    },
+    "up-right": {
+      "expected": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "near-thigh": [
+          18.121320343559642,
+          21.060660171779823
+        ],
+        "near-shin": [
+          18.651650429449553,
+          25.113693180368813
+        ],
+        "near-foot": [
+          18.687005768508882,
+          28.09601551083915
+        ],
+        "near-upper-arm": [
+          19.88908729652601,
+          15.944543648263005
+        ],
+        "near-forearm": [
+          20.772970773009195,
+          19.780419369326616
+        ],
+        "near-hand": [
+          21.161879502661797,
+          24.227386360737626
+        ],
+        "far-thigh": [
+          13.878679656440358,
+          18.939339828220177
+        ],
+        "far-shin": [
+          13.772613639262374,
+          22.674174785275223
+        ],
+        "far-foot": [
+          13.807968978321703,
+          25.65649711574556
+        ],
+        "far-upper-arm": [
+          12.11091270347399,
+          12.055456351736993
+        ],
+        "far-forearm": [
+          11.439161261346769,
+          15.113514613495402
+        ],
+        "far-hand": [
+          11.545227278524752,
+          19.419060248669105
+        ]
+      },
+      "actual": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "far-thigh": [
+          19,
+          20
+        ],
+        "far-shin": [
+          20,
+          23
+        ],
+        "far-foot": [
+          20,
+          26
+        ],
+        "far-upper-arm": [
+          21,
+          14
+        ],
+        "far-forearm": [
+          23,
+          17
+        ],
+        "far-hand": [
+          23,
+          20
+        ],
+        "near-thigh": [
+          13,
+          20
+        ],
+        "near-shin": [
+          13,
+          24
+        ],
+        "near-foot": [
+          13,
+          27
+        ],
+        "near-upper-arm": [
+          11,
+          14
+        ],
+        "near-forearm": [
+          9,
+          18
+        ],
+        "near-hand": [
+          9,
+          22
+        ]
+      },
+      "errorPixels": {
+        "root": 0,
+        "hips": 0,
+        "torso": 0,
+        "head": 0,
+        "near-thigh": 5.230002109116004,
+        "near-shin": 5.7603355003590995,
+        "near-foot": 5.791656465213843,
+        "near-upper-arm": 9.099292443111173,
+        "near-forearm": 11.906835597790124,
+        "near-hand": 12.364164469840457,
+        "far-thigh": 5.230002109116004,
+        "far-shin": 6.235904341509054,
+        "far-foot": 6.201551612694801,
+        "far-upper-arm": 9.099292443111175,
+        "far-forearm": 11.7137448945519,
+        "far-hand": 11.469494718396701
+      },
+      "meanErrorPixels": 6.256392294050645,
+      "maxErrorPixels": 12.364164469840457,
+      "bestPermutationMeanErrorPixels": 1.9307731027199482
+    },
+    "up": {
+      "expected": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "near-thigh": [
+          13,
+          20
+        ],
+        "near-shin": [
+          12.55,
+          23.85
+        ],
+        "near-foot": [
+          12.55,
+          26.825
+        ],
+        "near-upper-arm": [
+          10.5,
+          14
+        ],
+        "near-forearm": [
+          9.4,
+          17.424999999999997
+        ],
+        "near-hand": [
+          9.2,
+          21.75
+        ],
+        "far-thigh": [
+          19,
+          20
+        ],
+        "far-shin": [
+          19.45,
+          23.85
+        ],
+        "far-foot": [
+          19.45,
+          26.825
+        ],
+        "far-upper-arm": [
+          21.5,
+          14
+        ],
+        "far-forearm": [
+          22.6,
+          17.425
+        ],
+        "far-hand": [
+          22.8,
+          21.75
+        ]
+      },
+      "actual": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "far-thigh": [
+          19,
+          20
+        ],
+        "far-shin": [
+          20,
+          24
+        ],
+        "far-foot": [
+          20,
+          27
+        ],
+        "far-upper-arm": [
+          22,
+          14
+        ],
+        "far-forearm": [
+          25,
+          17
+        ],
+        "far-hand": [
+          25,
+          22
+        ],
+        "near-thigh": [
+          13,
+          20
+        ],
+        "near-shin": [
+          13,
+          24
+        ],
+        "near-foot": [
+          13,
+          27
+        ],
+        "near-upper-arm": [
+          10,
+          14
+        ],
+        "near-forearm": [
+          8,
+          17
+        ],
+        "near-hand": [
+          8,
+          22
+        ]
+      },
+      "errorPixels": {
+        "root": 0,
+        "hips": 0,
+        "torso": 0,
+        "head": 0,
+        "near-thigh": 0,
+        "near-shin": 0.4743416490252558,
+        "near-foot": 0.4828301978956987,
+        "near-upper-arm": 0.5,
+        "near-forearm": 1.4630874888399528,
+        "near-hand": 1.2257650672131255,
+        "far-thigh": 0,
+        "far-shin": 0.5700877125495694,
+        "far-foot": 0.5771698190307606,
+        "far-upper-arm": 0.5,
+        "far-forearm": 2.437339738321269,
+        "far-hand": 2.2141589825484522
+      },
+      "meanErrorPixels": 0.6527987909640053,
+      "maxErrorPixels": 2.437339738321269,
+      "bestPermutationMeanErrorPixels": 0.6527987909640053
+    },
+    "up-left": {
+      "expected": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "near-thigh": [
+          13.878679656440358,
+          21.060660171779823
+        ],
+        "near-shin": [
+          13.348349570550447,
+          25.113693180368813
+        ],
+        "near-foot": [
+          13.31299423149112,
+          28.09601551083915
+        ],
+        "near-upper-arm": [
+          12.110912703473987,
+          15.944543648263005
+        ],
+        "near-forearm": [
+          11.227029226990805,
+          19.780419369326616
+        ],
+        "near-hand": [
+          10.838120497338203,
+          24.227386360737626
+        ],
+        "far-thigh": [
+          18.121320343559642,
+          18.939339828220177
+        ],
+        "far-shin": [
+          18.227386360737626,
+          22.674174785275223
+        ],
+        "far-foot": [
+          18.192031021678297,
+          25.65649711574556
+        ],
+        "far-upper-arm": [
+          19.88908729652601,
+          12.055456351736996
+        ],
+        "far-forearm": [
+          20.56083873865323,
+          15.113514613495402
+        ],
+        "far-hand": [
+          20.45477272147525,
+          19.419060248669105
+        ]
+      },
+      "actual": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          15,
+          20
+        ],
+        "torso": [
+          15,
+          13
+        ],
+        "head": [
+          15,
+          7
+        ],
+        "far-thigh": [
+          12,
+          20
+        ],
+        "far-shin": [
+          11,
+          23
+        ],
+        "far-foot": [
+          11,
+          26
+        ],
+        "far-upper-arm": [
+          10,
+          14
+        ],
+        "far-forearm": [
+          8,
+          17
+        ],
+        "far-hand": [
+          8,
+          20
+        ],
+        "near-thigh": [
+          18,
+          20
+        ],
+        "near-shin": [
+          18,
+          24
+        ],
+        "near-foot": [
+          18,
+          27
+        ],
+        "near-upper-arm": [
+          20,
+          14
+        ],
+        "near-forearm": [
+          22,
+          18
+        ],
+        "near-hand": [
+          22,
+          22
+        ]
+      },
+      "errorPixels": {
+        "root": 0,
+        "hips": 1,
+        "torso": 1,
+        "head": 1,
+        "near-thigh": 4.255617625473248,
+        "near-shin": 4.78311239861643,
+        "near-foot": 4.813447109300728,
+        "near-upper-arm": 8.125204512638936,
+        "near-forearm": 10.919102179519326,
+        "near-hand": 11.381950800804825,
+        "far-thigh": 6.212532716089078,
+        "far-shin": 7.234727063125928,
+        "far-foot": 7.200229471917828,
+        "far-upper-arm": 10.078457102072326,
+        "far-forearm": 12.701712362195385,
+        "far-hand": 12.46831402148183
+      },
+      "meanErrorPixels": 6.448400460202241,
+      "maxErrorPixels": 12.701712362195385,
+      "bestPermutationMeanErrorPixels": 2.22568002799438
+    },
+    "left": {
+      "expected": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "near-thigh": [
+          16,
+          21.5
+        ],
+        "near-shin": [
+          15.7,
+          25.725
+        ],
+        "near-foot": [
+          15.649999999999999,
+          28.725
+        ],
+        "near-upper-arm": [
+          15.999999999999998,
+          16.75
+        ],
+        "near-forearm": [
+          15.85,
+          20.799999999999997
+        ],
+        "near-hand": [
+          15.499999999999998,
+          25.4
+        ],
+        "far-thigh": [
+          16,
+          18.5
+        ],
+        "far-shin": [
+          15.700000000000001,
+          22.275
+        ],
+        "far-foot": [
+          15.65,
+          25.275
+        ],
+        "far-upper-arm": [
+          16,
+          11.25
+        ],
+        "far-forearm": [
+          15.850000000000001,
+          14.200000000000001
+        ],
+        "far-hand": [
+          15.500000000000002,
+          18.6
+        ]
+      },
+      "actual": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          15,
+          20
+        ],
+        "torso": [
+          14,
+          13
+        ],
+        "head": [
+          15,
+          7
+        ],
+        "far-thigh": [
+          14,
+          20
+        ],
+        "far-shin": [
+          13,
+          23
+        ],
+        "far-foot": [
+          12,
+          26
+        ],
+        "far-upper-arm": [
+          10,
+          14
+        ],
+        "far-forearm": [
+          10,
+          17
+        ],
+        "far-hand": [
+          9,
+          20
+        ],
+        "near-thigh": [
+          17,
+          20
+        ],
+        "near-shin": [
+          17,
+          24
+        ],
+        "near-foot": [
+          17,
+          27
+        ],
+        "near-upper-arm": [
+          18,
+          14
+        ],
+        "near-forearm": [
+          17,
+          18
+        ],
+        "near-hand": [
+          16,
+          22
+        ]
+      },
+      "errorPixels": {
+        "root": 0,
+        "hips": 1,
+        "torso": 2,
+        "head": 1,
+        "near-thigh": 1.8027756377319948,
+        "near-shin": 2.1600057870292866,
+        "near-foot": 2.190462279976537,
+        "near-upper-arm": 3.400367627183862,
+        "near-forearm": 3.02696217353306,
+        "near-hand": 3.4365680554879154,
+        "far-thigh": 2.5,
+        "far-shin": 2.7956439329785914,
+        "far-foot": 3.721306894089764,
+        "far-upper-arm": 6.6001893912220435,
+        "far-forearm": 6.485560885536424,
+        "far-hand": 6.649060083951717
+      },
+      "meanErrorPixels": 3.0480564217950747,
+      "maxErrorPixels": 6.649060083951717,
+      "bestPermutationMeanErrorPixels": 3.0480564217950747
+    },
+    "down-left": {
+      "expected": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          16,
+          20
+        ],
+        "torso": [
+          16,
+          13
+        ],
+        "head": [
+          16,
+          7
+        ],
+        "near-thigh": [
+          18.121320343559642,
+          21.060660171779823
+        ],
+        "near-shin": [
+          18.227386360737626,
+          25.325825214724777
+        ],
+        "near-foot": [
+          18.192031021678297,
+          28.34350288425444
+        ],
+        "near-upper-arm": [
+          19.88908729652601,
+          15.944543648263005
+        ],
+        "near-forearm": [
+          20.56083873865323,
+          19.886485386504596
+        ],
+        "near-hand": [
+          20.454772721475248,
+          24.5809397513309
+        ],
+        "far-thigh": [
+          13.878679656440358,
+          18.939339828220177
+        ],
+        "far-shin": [
+          13.348349570550447,
+          22.886306819631187
+        ],
+        "far-foot": [
+          13.31299423149112,
+          25.90398448916085
+        ],
+        "far-upper-arm": [
+          12.11091270347399,
+          12.055456351736993
+        ],
+        "far-forearm": [
+          11.227029226990805,
+          15.219580630673384
+        ],
+        "far-hand": [
+          10.838120497338204,
+          19.772613639262374
+        ]
+      },
+      "actual": {
+        "root": [
+          16,
+          29
+        ],
+        "hips": [
+          15,
+          20
+        ],
+        "torso": [
+          15,
+          13
+        ],
+        "head": [
+          15,
+          7
+        ],
+        "far-thigh": [
+          12,
+          20
+        ],
+        "far-shin": [
+          11,
+          23
+        ],
+        "far-foot": [
+          11,
+          26
+        ],
+        "far-upper-arm": [
+          10,
+          14
+        ],
+        "far-forearm": [
+          8,
+          17
+        ],
+        "far-hand": [
+          8,
+          20
+        ],
+        "near-thigh": [
+          18,
+          20
+        ],
+        "near-shin": [
+          18,
+          24
+        ],
+        "near-foot": [
+          18,
+          27
+        ],
+        "near-upper-arm": [
+          20,
+          14
+        ],
+        "near-forearm": [
+          22,
+          18
+        ],
+        "near-hand": [
+          22,
+          22
+        ]
+      },
+      "errorPixels": {
+        "root": 0,
+        "hips": 1,
+        "torso": 1,
+        "head": 1,
+        "near-thigh": 1.0675760515117565,
+        "near-shin": 1.3451829083992637,
+        "near-foot": 1.3571572912845484,
+        "near-upper-arm": 1.9477041941198123,
+        "near-forearm": 2.3727646848469015,
+        "near-hand": 3.0081518150347755,
+        "far-thigh": 2.1574144830149966,
+        "far-shin": 2.3511001349935823,
+        "far-foot": 2.3149862403981794,
+        "far-upper-arm": 2.870052689705865,
+        "far-forearm": 3.6855950350691344,
+        "far-hand": 2.847214869738629
+      },
+      "meanErrorPixels": 1.8953062748823404,
+      "maxErrorPixels": 3.6855950350691344,
+      "bestPermutationMeanErrorPixels": 1.8953062748823404
+    }
+  },
+  "mirroredMismatch": [
+    {
+      "directions": [
+        "down-right",
+        "down-left"
+      ],
+      "mirrorAroundNativeAnchor": 16,
+      "headSumX": 31,
+      "rootSumX": 32,
+      "averageJointMirrorDeviation": 0.9375
+    },
+    {
+      "directions": [
+        "right",
+        "left"
+      ],
+      "mirrorAroundNativeAnchor": 16,
+      "headSumX": 31,
+      "rootSumX": 32,
+      "averageJointMirrorDeviation": 0.9375
+    },
+    {
+      "directions": [
+        "up-right",
+        "up-left"
+      ],
+      "mirrorAroundNativeAnchor": 16,
+      "headSumX": 31,
+      "rootSumX": 32,
+      "averageJointMirrorDeviation": 0.9375
+    }
+  ],
+  "oppositeTwins": [
+    {
+      "directions": [
+        "down-right",
+        "up-right"
+      ],
+      "equalViewAliasJoints": 16
+    },
+    {
+      "directions": [
+        "down-left",
+        "up-left"
+      ],
+      "equalViewAliasJoints": 16
+    }
+  ],
+  "poseProof": {
+    "physicalPose": "45 degree left elbow flex",
+    "views": {
+      "down": {
+        "physicalJoint": "left-hand",
+        "alias": "near-hand",
+        "elbowAlias": "near-forearm",
+        "desiredProjected": [
+          22.8,
+          22.503511156640965
+        ],
+        "desiredNative": [
+          23,
+          23
+        ],
+        "solvedNative": [
+          23,
+          23
+        ],
+        "otherJointsUnchanged": true,
+        "neutralRasterUnchanged": true
+      },
+      "down-right": {
+        "physicalJoint": "left-hand",
+        "alias": "far-hand",
+        "elbowAlias": "far-forearm",
+        "desiredProjected": [
+          23.68746834059982,
+          19.503058221077325
+        ],
+        "desiredNative": [
+          24,
+          20
+        ],
+        "solvedNative": [
+          24,
+          20
+        ],
+        "otherJointsUnchanged": true,
+        "neutralRasterUnchanged": true
+      },
+      "right": {
+        "physicalJoint": "left-hand",
+        "alias": "far-hand",
+        "elbowAlias": "far-forearm",
+        "desiredProjected": [
+          20.07172198759006,
+          17.067650162845936
+        ],
+        "desiredNative": [
+          20,
+          17
+        ],
+        "solvedNative": [
+          20,
+          17
+        ],
+        "otherJointsUnchanged": true,
+        "neutralRasterUnchanged": true
+      },
+      "up-right": {
+        "physicalJoint": "left-hand",
+        "alias": "far-hand",
+        "elbowAlias": "far-forearm",
+        "desiredProjected": [
+          14.070816116462776,
+          16.623915992546024
+        ],
+        "desiredNative": [
+          14,
+          17
+        ],
+        "solvedNative": [
+          14,
+          17
+        ],
+        "otherJointsUnchanged": true,
+        "neutralRasterUnchanged": true
+      },
+      "up": {
+        "physicalJoint": "left-hand",
+        "alias": "near-hand",
+        "elbowAlias": "near-forearm",
+        "desiredProjected": [
+          9.200000000000001,
+          18.43178916905091
+        ],
+        "desiredNative": [
+          9,
+          18
+        ],
+        "solvedNative": [
+          9,
+          18
+        ],
+        "otherJointsUnchanged": true,
+        "neutralRasterUnchanged": true
+      },
+      "up-left": {
+        "physicalJoint": "left-hand",
+        "alias": "near-hand",
+        "elbowAlias": "near-forearm",
+        "desiredProjected": [
+          8.312531659400179,
+          21.43224210461455
+        ],
+        "desiredNative": [
+          8,
+          21
+        ],
+        "solvedNative": [
+          8,
+          21
+        ],
+        "otherJointsUnchanged": true,
+        "neutralRasterUnchanged": true
+      },
+      "left": {
+        "physicalJoint": "left-hand",
+        "alias": "near-hand",
+        "elbowAlias": "near-forearm",
+        "desiredProjected": [
+          11.92827801240994,
+          23.867650162845933
+        ],
+        "desiredNative": [
+          12,
+          24
+        ],
+        "solvedNative": [
+          12,
+          24
+        ],
+        "otherJointsUnchanged": true,
+        "neutralRasterUnchanged": true
+      },
+      "down-left": {
+        "physicalJoint": "left-hand",
+        "alias": "near-hand",
+        "elbowAlias": "near-forearm",
+        "desiredProjected": [
+          17.929183883537224,
+          24.311384333145845
+        ],
+        "desiredNative": [
+          18,
+          24
+        ],
+        "solvedNative": [
+          18,
+          24
+        ],
+        "otherJointsUnchanged": true,
+        "neutralRasterUnchanged": true
+      }
+    },
+    "portableReopenExact": true,
+    "sha256": "10244f28df612c356c5efe28e1d02dbee6ae523530ec06f04f671e63d0f812fe"
+  },
+  "meanAliasJointErrorAcrossViews": 2.90425709567801,
+  "meanBestPermutationErrorAcrossViews": 1.83571464273569
+}
