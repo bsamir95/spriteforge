@@ -6,16 +6,16 @@ import {chromium} from 'playwright'
 import {studio} from '../sdk.js'
 import {decode} from '../core/raster.js'
 import {testServer} from './test-server.js'
-const profileName=process.env.SF_BALANCED_BODY_PROFILE
-const fixture=profileName?'sample/character-balanced-body-pro':process.env.SF_CHARACTER_ART_FIXTURE??'sample/character-animation-original-pro/art',out=resolve(process.argv[2]??'output/original-character-browser')
+const profileName=process.env.SF_BALANCED_BODY_PROFILE,artDirection=process.env.SF_ART_DIRECTION_PROFILE==='1'
+const fixture=artDirection?'sample/character-art-direction-pro':profileName?'sample/character-balanced-body-pro':process.env.SF_CHARACTER_ART_FIXTURE??'sample/character-animation-original-pro/art',out=resolve(process.argv[2]??'output/original-character-browser')
 await mkdir(out,{recursive:true})
-const source=await readFile(join(fixture,profileName?'balanced-body-pro.spriteforge':'worker-original.spriteforge'))
+const source=await readFile(join(fixture,artDirection?'herbalist.spriteforge':profileName?'balanced-body-pro.spriteforge':'worker-original.spriteforge'))
 const raw=JSON.parse(await readFile(join(fixture,'proof.json'),'utf8')),profile=profileName?raw.profiles.find(p=>p.id===profileName):null
 if(profileName)assert.ok(profile,'Unknown native body profile')
 const directions=['down','left','right','up']
-const proof=profile?{assets:Object.fromEntries(directions.map(d=>[d,profile.views[d].assets.dressed])),metrics:Object.fromEntries(directions.map(d=>[d,{layers:Object.keys(profile.views[d].layers.dressed)}]))}:raw
+const proof=artDirection?{assets:Object.fromEntries(directions.map(d=>[d,raw.records[d].assetId])),metrics:Object.fromEntries(directions.map(d=>[d,{layers:raw.records[d].layers}]))}:profile?{assets:Object.fromEntries(directions.map(d=>[d,profile.views[d].assets.dressed])),metrics:Object.fromEntries(directions.map(d=>[d,{layers:Object.keys(profile.views[d].layers.dressed)}]))}:raw
 const expected=Object.fromEntries(await Promise.all(directions.map(async d=>[d,decode(await readFile(join(fixture,profileName?profileName+'-dressed-'+d+'.png':d+'.png')))])))
-const [nativeW,nativeH]=profile?.canvas??[32,32],chosenColor=profileName?'#fbe283':'#eac58a',chosenLayer=profileName?'Torso':'Tunic'
+const [nativeW,nativeH]=profile?.canvas??[32,32],chosenColor=(artDirection||profileName)?'#fbe283':'#eac58a',chosenLayer=(artDirection||profileName)?'Torso':'Tunic'
 const temp=await mkdtemp(join(tmpdir(),'sf-character-browser-'))
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM||undefined,args:['--no-sandbox']})
 const report=[]
@@ -83,7 +83,7 @@ try{
    assert.ok(selected)
    const raster=await render(front,1,selected.id),full=await render(front,1)
    let target
-   for(let y=profileName?0:13;y<(profileName?nativeH:24)&&!target;y++)for(let x=profileName?0:9;x<(profileName?nativeW:24);x++){
+   for(let y=(artDirection||profileName)?0:13;y<((artDirection||profileName)?nativeH:24)&&!target;y++)for(let x=(artDirection||profileName)?0:9;x<((artDirection||profileName)?nativeW:24);x++){
     const i=(y*nativeW+x)*4
     if(raster.data[i+3]===255&&raster.data.subarray(i,i+4).equals(full.data.subarray(i,i+4))&&raster.data.subarray(i,i+3).toString('hex')!==chosenColor.slice(1).toLowerCase()){target=[x,y];break}
    }
@@ -123,7 +123,7 @@ try{
    assert.equal((await api('workspace.inspect')).version,stateBefore.version)
    for(const [dir,id] of Object.entries(proof.assets))assert.deepEqual((await render(id)).data,expected[dir].data)
    assert.deepEqual(errors,[])
-   report.push({nativeCanvas:[nativeW,nativeH],profile:profileName??'original-worker',width,locale:az?'az':'en',distinctViews:4,editableLayersPerView:proof.metrics.down.layers.length,source:'SDK-authored original art, UI constructor imported editable original project (not new UI drawing)',sourcePixelsExact:true,sdkPreviewExact:true,createRevision:1,reviewInvalidated:true,manualPixelChange:changed,manualFrame:stroke.args.frame,frameDurations:editedAsset.frames.map(f=>f.duration),previewBoardDuration:end,previewNoWrite:true,captionFrameExact:true,oneUndo:true,dialogOverflow,boardOverflow,uiDocumentOverflow:await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)})
+   report.push({nativeCanvas:[nativeW,nativeH],profile:artDirection?'herbalist-32x32':profileName??'original-worker',width,locale:az?'az':'en',distinctViews:4,editableLayersPerView:proof.metrics.down.layers.length,source:'SDK-authored original art, UI constructor imported editable original project (not new UI drawing)',sourcePixelsExact:true,sdkPreviewExact:true,createRevision:1,reviewInvalidated:true,manualPixelChange:changed,manualFrame:stroke.args.frame,frameDurations:editedAsset.frames.map(f=>f.duration),previewBoardDuration:end,previewNoWrite:true,captionFrameExact:true,oneUndo:true,dialogOverflow,boardOverflow,uiDocumentOverflow:await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)})
   }finally{await page.close();await sdk.close();await server.stop()}
  }
  await writeFile(join(out,'report.json'),JSON.stringify(report,null,2)+'\n')
