@@ -1,0 +1,97 @@
+{
+  "clipCount": 4,
+  "frameCount": 21,
+  "fullActualPlayback": true,
+  "textureRectsExact": true,
+  "frameDurationExact": true,
+  "missedClips": [],
+  "clips": [
+    {
+      "clip": "clip_12_6cf77d74-ddb_idle",
+      "tag": "idle",
+      "direction": "down-right",
+      "frames": 1,
+      "loop": true,
+      "order": [
+        0
+      ],
+      "missing": [],
+      "durationMs": 200,
+      "events": []
+    },
+    {
+      "clip": "clip_12_6cf77d74-ddb_floor-putdown",
+      "tag": "floor-putdown",
+      "direction": "down-right",
+      "frames": 5,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing": [],
+      "durationMs": 780,
+      "events": [
+        {
+          "position": 2,
+          "event": "crate_grounded"
+        },
+        {
+          "position": 3,
+          "event": "crate_release"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_6cf77d74-ddb_floor-pickup",
+      "tag": "floor-pickup",
+      "direction": "down-right",
+      "frames": 7,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "missing": [],
+      "durationMs": 1110,
+      "events": [
+        {
+          "position": 3,
+          "event": "crate_grasp"
+        },
+        {
+          "position": 4,
+          "event": "crate_lifted"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_6cf77d74-ddb_walk",
+      "tag": "walk",
+      "direction": "down-right",
+      "frames": 8,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 800,
+      "events": []
+    }
+  ]
+}
