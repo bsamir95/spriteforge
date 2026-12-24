@@ -8,7 +8,7 @@ import { supportsComponentAssembly, supportsModularAssembly } from './component-
 import { supportsPixelEffects } from './pixel-effects-panel.js'
 import { supportsNineSlice } from './nine-slice-panel.js'
 import { bindMirrorGuides } from './mirror-guides.js'
-import { t, setLocale, optionLabel, errorText } from './i18n.js'
+import { t, setLocale, animationLabel, errorText } from './i18n.js'
 import { readPreferences, applyTheme, browserValue, remember } from './preferences.js'
 import { clipOrder, clipSettings } from './clips.js'
 import { solveSkeleton } from './skeleton.js'
@@ -464,7 +464,7 @@ function dock() {
       picker.id = 'clip'
       picker.setAttribute('aria-label', t('Animation clip'))
       picker.add(new Option(t('All frames'), ''))
-      for (const tag of tags) if (tag) picker.add(new Option(optionLabel(tag), tag))
+      for (const tag of tags) if (tag) picker.add(new Option(animationLabel(tag), tag))
       picker.value = s.clip || ''
       picker.onchange = () => {
         stop()
@@ -485,7 +485,7 @@ function dock() {
             `<div class="trackRow ${l.id === s.layer ? 'selected' : ''}"><button data-do="selectLayer:${l.id}"><span class="cut">${esc(l.name)}</span></button>${a.frames
               .map((f, i) => {
                 const o = f.overrides[l.id]
-                return `<button data-do="cel:${l.id}:${i}" data-index="${i}" title="${esc(l.name)} · ${i + 1} · ${esc(f.tag)} (${f.duration}ms)" class="${s.frame === i ? 'now' : ''}">${o?.cel ? '■' : o ? '◆' : '·'}</button>`
+                return `<button data-do="cel:${l.id}:${i}" data-index="${i}" title="${esc(l.name)} · ${i + 1} · ${esc(animationLabel(f.tag))} (${f.duration}ms)" class="${s.frame === i ? 'now' : ''}">${o?.cel ? '■' : o ? '◆' : '·'}</button>`
               })
               .join('')}</div>`,
         )

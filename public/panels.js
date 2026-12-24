@@ -32,7 +32,7 @@ import {
   setFrame,
   applyOnionSettings,
 } from './app.js'
-import { t, optionLabel, formatDate, errorText } from './i18n.js'
+import { t, optionLabel, animationLabel, formatDate, errorText } from './i18n.js'
 import { openPreferences, openGuide } from './guidance.js'
 import { clipFrameIndices, clipSettings, clipOrder } from './clips.js'
 import { solveSkeleton } from './skeleton.js'
@@ -86,13 +86,14 @@ const field = (name, text, val = '', type = 'text', attrs = '') =>
   `<label class="control">${esc(t(text))}<input name="${name}" type="${type}" value="${esc(val)}" ${attrs}></label>`
 const num = (key, title, v, min = 1, max = 2048) =>
   field(key, title, v, 'number', `min="${min}" max="${max}" required`)
-const opts = (key, title, items, val) =>
+const opts = (key, title, items, val, display=optionLabel) =>
   `<label class="control">${esc(t(title))}<select name="${key}">${items
     .map((item) => {
       let [v, t] = Array.isArray(item) ? item : [item, item]
-      return `<option value="${esc(v)}" ${v === val ? 'selected' : ''}>${esc(optionLabel(t))}</option>`
+      return `<option value="${esc(v)}" ${v === val ? 'selected' : ''}>${esc(display(t, v))}</option>`
     })
     .join('')}</select></label>`
+const clipOpts = (key, title, items, val) => opts(key, title, items, val, (label, value) => value === '' ? t(label) : animationLabel(value))
 const area = (name, title, val, rows = 4) =>
   `<label class="control">${esc(t(title))}<textarea name="${name}" rows="${rows}" required>${esc(val)}</textarea></label>`
 const tick = (name, text, v) =>
@@ -282,7 +283,7 @@ async function exportDialog() {
       ]) +
       '<p id="export-format-scope" class="muted" aria-live="polite"></p>' +
       '<div id="exportClip" hidden>' +
-      opts('tag', 'Animation clip', [
+      clipOpts('tag', 'Animation clip', [
         ['', 'All frames'],
         ...[...new Set(a.frames.map((f) => f.tag).filter(Boolean))],
       ]) +
@@ -919,7 +920,7 @@ function animationBoard(a, project) {
   const rate = s.playbackRate
   dialog('Animation preview board', 'grid-2x2',
     info('Compare matching clips at the same elapsed time without changing any frame.') +
-    split(opts('tag', 'Clip', [['', 'All frames'], ...tags.map((tag) => [tag, tag])], tags.includes(s.clip) ? s.clip : ''),
+    split(clipOpts('tag', 'Clip', [['', 'All frames'], ...tags.map((tag) => [tag, tag])], tags.includes(s.clip) ? s.clip : ''),
       opts('rate', 'Preview speed', playbackRates.map((value) => [String(value), value + '×']), String(rate)),
       opts('zoom', 'Pixel scale', [['1','1×'], ['2','2×'], ['3','3×'], ['4','4×']], '2')) +
     '<div class="row board-controls"><button type="button" class="soft" data-board-play aria-pressed="false">' + esc(t('Play preview')) +
@@ -936,7 +937,12 @@ function animationBoard(a, project) {
   const output = form.querySelector('[data-board-time]')
   let time = 0, max = 1, tracks = [], last = 0, raf = 0
   function draw() {
-    const rulerTime = Math.min(max, Math.floor(time))
+    // For synchronized equal-duration loops, show the actual current phase
+    // on the ruler without changing any track's continuous elapsed time.
+    // A paused/manual seek at its exact end keeps its explicit value.
+    const active = tracks.filter(track => track.frames.length)
+    const syncedLoop = raf && active.length && active.every(track => track.repeat && track.duration === max)
+    const rulerTime = syncedLoop ? Math.floor(time % max) : Math.min(max, Math.floor(time))
     seek.value = rulerTime
     output.textContent = rulerTime + ' / ' + max + ' ms'
     tracks.forEach(({ frames, duration, repeat }, i) => {
@@ -2211,7 +2217,7 @@ export async function panelAction(key, v, el) {
       if (!tags.length) return
       const version = s.version
       dialog('Idle bounce', 'activity',
-        opts('tag', 'Clip', tags, a.frames[s.frame]?.tag) +
+        clipOpts('tag', 'Clip', tags, a.frames[s.frame]?.tag) +
         opts('pixels', 'Lift', [['1', '1 px'], ['2', '2 px']], '1') +
         info('Adds a small lift to the Idle clip. The first and last frames stay unchanged.') +
         '<button type="button" class="outline" data-bounce-preview>' + esc(t('Preview idle bounce')) + '</button>' +
@@ -2368,7 +2374,7 @@ export async function panelAction(key, v, el) {
         '</fieldset>' : ''
       let request = 0
       dialog('Animation quality audit', 'scan-line',
-        opts('tag', 'Animation clip', tags, a.frames[s.frame]?.tag) +
+        clipOpts('tag', 'Animation clip', tags, a.frames[s.frame]?.tag) +
         (linkedDirectionSet(a) ? tick('linkedSet', 'Apply to all directions', true) : '') +
         tick('jitter', 'Look for single-frame shifts', true) + contactPanel + anatomyPanel +
         '<section id="animationAuditResult" aria-live="polite"></section>',
@@ -2427,7 +2433,7 @@ export async function panelAction(key, v, el) {
             )) + '</strong></p>' + (part.framesChecked ? info(t('Minimum observed: {layers} visible layers, {pixels} visible pixels.',
               { layers: part.minObservedVisibleLayers, pixels: part.minObservedVisiblePixels })) : '') +
             (part.examples.length ? '<ul>' + part.examples.map(f => '<li>' + esc(
-              t(directions[f.direction] ?? f.direction) + ' · ' + optionLabel(f.tag) + ' · ' +
+              t(directions[f.direction] ?? f.direction) + ' · ' + animationLabel(f.tag) + ' · ' +
               t('Playback position {position}', { position: f.position + 1 }) + ': ' +
               f.layers.map(part => part.layerName + ': ' + t(visibilityStates[part.state] ?? part.state) + ' (' + part.visiblePixels + '/' + part.placedPixels + ' px)').join('; ')
             ) + '</li>').join('') + '</ul>' : '') +
@@ -2980,7 +2986,7 @@ export async function panelAction(key, v, el) {
       return dialog(
         'Clip settings',
         'list-video',
-        info(optionLabel(tag)) +
+        info(animationLabel(tag)) +
           split(
             opts('direction', 'Facing', [['none', 'Unspecified'], ...Object.entries(directionLabels)], clip?.direction ?? 'none'),
             opts('playback', 'Playback', [['loop', 'Loop'], ['once', 'One-shot']], clip?.loop === false ? 'once' : 'loop'),

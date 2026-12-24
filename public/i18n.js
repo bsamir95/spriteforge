@@ -43,6 +43,14 @@ export function optionLabel(value) {
   return locale !== 'en' && Object.hasOwn(translations, upper) ? t(upper) : label
 }
 
+// Animation tags are stable API IDs, not general UI vocabulary (e.g. water
+// means a material outside animation and watering inside animation).
+export function animationLabel(value) {
+  const label = String(value ?? '')
+  const key = 'animation-tag:' + label.toLowerCase()
+  return locale !== 'en' && Object.hasOwn(translations, key) ? t(key) : label
+}
+
 export const localeTag = () => ({ en: 'en', az: 'az-Latn-AZ', ru: 'ru' })[locale]
 export const formatDate = (value, timeOnly = false) =>
   new Intl.DateTimeFormat(

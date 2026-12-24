@@ -1,6 +1,7 @@
 import { humanoidFrame } from './humanoid-rig.js'
 import { line, resize } from './raster.js'
-import { skeletonToLocal, solveSkeleton } from './skeleton.js'
+import { framePlacements } from './layer-placement.js'
+import { skeletonPixel, skeletonToLocal, solveSkeleton } from './skeleton.js'
 
 export const fieldToolLayers = ['Pickaxe', 'Scythe', 'Fishing rod', 'Fishing line', 'Shovel']
 
@@ -86,6 +87,107 @@ export function drawFieldTools({ part, stamp }, bind) {
   }
 }
 
+// Nearest-neighbour inverse sampling can lose individual texels on a
+// rotated, one-pixel line, even though the authored local path is connected.
+// At the authored pose, repair only disconnected rod/line components by
+// inserting the smallest useful adjacent native line texel(s). Source colours,
+// bobber, layer binding and pose do not change. This is not global dilation
+// or a claim about arbitrary later rotations/retargeting.
+function joinAuthoredLine(asset, store, pose, local, scale, lineInk) {
+  const layer = asset.layers.find(({ name }) => name === 'Fishing line')
+  const rod = asset.layers.find(({ name }) => name === 'Fishing rod')
+  const linePart = framePlacements(asset, pose, layer)[0]
+  const rodPart = framePlacements(asset, pose, rod)[0]
+  if (!linePart.bone || !rodPart.bone || !lineInk?.[3]) return local
+  const width = asset.width, height = asset.height
+  const rodImage = store.placedLayer(asset, rodPart).image
+  const opaque = image => new Set(Array.from({ length: width * height }, (_, i) => i).filter(i => image.data[i * 4 + 3]))
+  const fixed = opaque(rodImage)
+  const project = image => opaque(store.placedLayer(asset, linePart, resize(image, width, height)).image)
+  const neighbors = (i, w, h) => {
+    const x = i % w, y = Math.floor(i / w), out = []
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      const u = x + dx, v = y + dy
+      if ((dx || dy) && u >= 0 && u < w && v >= 0 && v < h) out.push(v * w + u)
+    }
+    return out
+  }
+  function components(cells) {
+    const remaining = new Set(cells); let count = 0
+    while (remaining.size) {
+      const i = remaining.values().next().value, queue = [i]
+      count++; remaining.delete(i)
+      while (queue.length) for (const j of neighbors(queue.pop(), width, height)) if (remaining.delete(j)) queue.push(j)
+    }
+    return count
+  }
+  const initial = project(local)
+  let joined = new Set([...fixed, ...initial]), disconnected = components(joined)
+  if (disconnected <= 1) return local
+  // Precompute exact nearest-source lookup, using the renderer's mirror tie
+  // convention and the same integer logical-to-scaled texel mapping.
+  const lookup = new Map()
+  for (let y = 1; y < height - 1; y++) for (let x = 1; x < width - 1; x++) {
+    const [u, v] = skeletonToLocal(linePart.bone, x, y)
+    const [sx, sy] = skeletonPixel(u - linePart.x, v - linePart.y, linePart.bone.mirrorX)
+    if (sx < 0 || sy < 0 || sx >= width || sy >= height) continue
+    const i = Math.floor(sy / scale) * local.w + Math.floor(sx / scale)
+    if (!lookup.has(i)) lookup.set(i, [])
+    lookup.get(i).push(y * width + x)
+  }
+  const before = Buffer.from(local.data)
+  // Keep any pre-existing pixels and reject a partial repair.
+  // The deterministic bound avoids a runaway search on unfamiliar poses.
+  for (let pass = 0; pass < 6 && disconnected > 1; pass++) {
+    let best
+    for (let i = 0; i < local.w * local.h; i++) {
+      if (local.data[4 * i + 3] || !lookup.has(i) || !neighbors(i, local.w, local.h).some(j => local.data[4 * j + 3])) continue
+      const projected = lookup.get(i).filter(j => !joined.has(j))
+      if (!projected.length) continue
+      const merged = new Set([...joined, ...projected]), n = components(merged)
+      if (n >= disconnected) continue
+      if (!best || n < best.n || n === best.n && projected.length < best.added) best = { i, n, added: projected.length }
+    }
+    if (!best) break
+    local.data.set(lineInk, 4 * best.i)
+    const actual = project(local)
+    if ([...actual].some(i => !initial.has(i) && (i % width === 0 || i % width === width - 1 || Math.floor(i / width) === 0 || Math.floor(i / width) === height - 1))) {
+      local.data.set(before); return local
+    }
+    joined = new Set([...fixed, ...actual]); disconnected = components(joined)
+  }
+  if (disconnected > 1) local.data.set(before)
+  return local
+}
+
+// The generated compact/slender bodies are resampled after the original
+// source poses were authored. At native 32px only, give independently
+// generated fishing cels the same final-pose repair. User-authored or saved
+// projects and higher-density retargeted art are intentionally untouched.
+export function repairGeneratedFishingLines(asset, store) {
+  if (asset.width !== 32 || asset.height !== 32) return asset
+  const layer = asset.layers.find(({ name }) => name === 'Fishing line')
+  if (!layer) return asset
+  for (const pose of asset.frames) {
+    if (!['fish-cast', 'fish-wait', 'fish-reel'].includes(pose.tag)) continue
+    const over = pose.overrides[layer.id]
+    if (!over?.pixels) continue
+    const source = store.layerPixels(asset, layer, over)
+    const image = { ...source, data: Buffer.from(source.data) }
+    const colors = new Map()
+    for (let i = 0; i < image.data.length; i += 4) if (image.data[i + 3]) {
+      const c = image.data.readUInt32BE(i)
+      colors.set(c, (colors.get(c) || 0) + 1)
+    }
+    const ink = [...colors.entries()].sort((a, b) => b[1] - a[1])[0]?.[0]
+    if (ink === undefined) continue
+    const color = Buffer.alloc(4); color.writeUInt32BE(ink)
+    const repaired = joinAuthoredLine(asset, store, pose, image, 1, color)
+    if (!repaired.data.equals(source.data)) over.pixels = store.put(repaired)
+  }
+  return asset
+}
+
 // Draw in the rod's local space so the tip stays joined when the rig is mirrored or resized.
 function lineCel(asset, store, draw, pose, scale, direction, tag, index) {
   if (tag === 'fish-cast' && index < 5 || tag === 'fish-reel' && index >= 4) return null
@@ -99,9 +201,11 @@ function lineCel(asset, store, draw, pose, scale, direction, tag, index) {
   const [u, v] = local(bob + 1)
   const drawing = draw(), dot = drawing.part('Fishing line cel')
   line(25, 19, x, y, (x, y) => dot(x, y, 'y'))
+  const image = drawing.parts[0].image
+  const lineInk = Buffer.from(image.data.subarray(4 * (19 * image.w + 25), 4 * (19 * image.w + 25) + 4))
   dot(x, y, 'j')
   dot(u, v, 'w')
-  return store.put(resize(drawing.parts[0].image, asset.width, asset.height))
+  return store.put(resize(joinAuthoredLine(asset, store, pose, image, scale, lineInk), asset.width, asset.height))
 }
 
 export function appendFieldTools(asset, store, scaled, scale, direction, limbs, draw, axial = false) {

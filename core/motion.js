@@ -5,6 +5,7 @@ import { editable } from './store.js'
 import { buildTraveler } from './traveler.js'
 import { bodyProfiles, retargetBody } from './body-profile.js'
 import { applyArchetype, archetypePalette, archetypes } from './archetypes.js'
+import { repairGeneratedFishingLines } from './field-tools.js'
 import { characterDirections, directionName, linkDirectionSet } from './direction-set.js'
 import { orderedLayers, mapAttachmentPoints } from './layer-placement.js'
 
@@ -79,7 +80,7 @@ register(
         const styled = archetypePalette(config)
         const character = buildTraveler(p, store, styled)
         applyArchetype(character, store, p.style, styled)
-        return bodyShape ? retargetBody(character, store, bodyShape) : character
+        return bodyShape ? repairGeneratedFishingLines(retargetBody(character, store, bodyShape), store) : character
       }
       if (o.motion === 'modular-study' && o.facing === 'all')
         return linkDirectionSet(characterDirections.map((facing) => create({ ...settings, facing, name: directionName(o.name, facing) })))
