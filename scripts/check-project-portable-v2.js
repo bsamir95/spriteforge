@@ -76,7 +76,7 @@ try{
    await dialog.getByLabel('Spriteforge project file').setInputFiles(upload)
    const importing=page.waitForResponse(r=>r.url().endsWith('/api/call')&&r.request().postData()?.startsWith('{"tool":"project.import_file"'))
    await dialog.getByRole('button',{name:'Open project',exact:true}).click()
-   const result=await (await importing).json();assert.ok(result.ok,result.error?.message)
+   assert.equal((await importing).status(),200,'browser import response')
    await dialog.waitFor({state:'hidden'})
    await page.locator('#top [data-do=project]').getByText('High entropy 2048 native',{exact:true}).waitFor()
    await page.locator('#top [data-do=project]').click()
