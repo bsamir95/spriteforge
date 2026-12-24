@@ -79,3 +79,5 @@ node scripts/quality-learning/reference-index.js lookup sample/quality-learning-
 ```
 
 Əlavə mümkün lisenziyalı mənbə (bu run-da datasetə daxil edilməyib): [Pixel-Boy Ninja Adventure, CC0](https://pixel-boy.itch.io/ninja-adventure-asset-pack). Yalnız ayrıca lisenziya təsdiqli seçilmiş rastrlar və təlim/test split ayrılığı ilə növbəti datasetə baxılmalıdır. Eyni müəllifin əvvəlki nümunələrini yeni müstəqil test kimi saymaq olmaz.
+
+Yekun regression (real Python + Chromium): **838 test, 837 keçdi, 0 fail, 1 optional skip**; skip olan tileset route ayrıca 4/4 keçdi. Runtime paket audit: 5 447 796 packed byte, 450 fayl, research material dataset/weights runtime-da yoxdur. Bu gecə yeni production UI/engine funksiyası əlavə edilməyib; yeni training source-only qalır.
