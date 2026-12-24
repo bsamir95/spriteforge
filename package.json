@@ -28,6 +28,9 @@
   "files": [
     "core",
     "public",
+    "plugins/python-analysis/index.js",
+    "plugins/python-analysis/worker.py",
+    "plugins/python-analysis/requirements.txt",
     "sample/cottage.png",
     "sample/woodland.png",
     "sample/PROMPTS.md",

@@ -20,3 +20,8 @@ Thumbs.db
 coverage/
 test-results/
 playwright-report/
+
+# Optional local Python environment
+.venv-python-analysis/
+__pycache__/
+*.pyc

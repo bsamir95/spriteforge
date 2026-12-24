@@ -214,6 +214,8 @@ In other stdio clients use `node` as the command and the same two arguments. Omi
 
 Add `"--lean"` after `"--compact"` for a smaller MCP response. It keeps asset IDs, version, QA and downloadable export data, while summarizing large character descriptors and leaving the inline preview image available. Check `structuredContent.detailOmitted` for details the profile did not include. Use `asset.inspect` for an existing asset's full editable metadata, instead of repeating the write. A client can request the normal response for a specific call by setting `_meta: {"spriteforge/responseProfile":"full"}` in that MCP call's parameters, alongside `name` and `arguments`, not inside the tool arguments. CLI, REST and SDK behavior do not change.
 
+**Optional local Python analysis:** the Node.js runtime does not require Python. Enable the OpenCV/NumPy plugin explicitly for contour, component, palette and frame-drift diagnostics. See [setup and limits (AZ)](docs/PYTHON-ANALYSIS.az.md).
+
 1. Read `workspace.brief` and `style.get` to establish project context.
 2. Discover operations with `system.search` and inspect arguments with `system.describe`.
 3. Use `generator.preview` to inspect images or `workflow.preview` to dry-run a sequence. Batch previews list technical QA for tracked outputs; set `importantAliases` if intermediate sketches are intentionally incomplete.

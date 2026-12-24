@@ -1,0 +1,56 @@
+# İstəyə bağlı Python Analysis — ilkin inteqrasiya
+
+SpriteForge-un əsas Node.js/SQLite mühərriki, editoru və mövcud alətləri dəyişdirilmir. Python ayrıca, lokal və istəyə bağlı OpenCV/NumPy analiz modulu kimi qoşulur. Standart npm quraşdırması Python və bu Python asılılıqlarını quraşdırmır, heç bir Python prosesi açmır. Modul sönükdürsə əlavə UI düyməsi və MCP alətləri görünmür. Modul açılıb, amma interpreter/asılılıq tapılmırsa `python_analysis.health` bunu bildirir; Node.js nüvəsi əvvəlki kimi işləyir.
+
+## Windows (PowerShell)
+
+Layihənin kök qovluğunda (Python 3.12 və Node 24 test edilmiş əsas versiyalardır):
+
+```powershell
+py -3.12 -m venv .venv-python-analysis
+.\.venv-python-analysis\Scripts\python.exe -m pip install -r plugins\python-analysis\requirements.txt
+$env:SPRITEFORGE_PYTHON_ANALYSIS = '1'
+$env:SPRITEFORGE_PYTHON_EXECUTABLE = (Resolve-Path .\.venv-python-analysis\Scripts\python.exe).Path
+node cli.js python_analysis.health '{}'
+npm start
+```
+
+Söndürmək üçün həmin terminalda `Remove-Item Env:SPRITEFORGE_PYTHON_ANALYSIS` və proqramı yenidən başladın. Heç bir asset silinmir.
+
+## Linux/macOS (sh)
+
+```sh
+python3 -m venv .venv-python-analysis
+.venv-python-analysis/bin/python -m pip install -r plugins/python-analysis/requirements.txt
+export SPRITEFORGE_PYTHON_ANALYSIS=1
+export SPRITEFORGE_PYTHON_EXECUTABLE="$PWD/.venv-python-analysis/bin/python"
+node cli.js python_analysis.health '{}'
+npm start
+```
+
+Actual Linux Python 3.12.16, OpenCV 5.1.0 və NumPy 2.5.5 ilə sınaqdan keçirilib. Windows/macOS-da quraşdırma və native wheel əlçatanlığı ayrıca yoxlanmalıdır; test edilmiş status kimi təqdim olunmur. Asılılıqların ilkin `pip install`-ı şəbəkədən paket endirə bilər; analiz özü lokal işləyir. Python virtual mühiti Git-ə/release paketinə daxil edilmir.
+
+## İstifadə
+
+- **UI:** AI Assistant → AI Control Center → Python analysis (optional). Seçilmiş asset üzrə kadr aralığını və alpha həddini təyin et, Analyze frames; mənbə piksellərini və revision-u dəyişdirmədən nəticəyə bax.
+- **CLI:** `node cli.js python_analysis.inspect '{"assetId":"cottage","frames":[0],"alphaThreshold":128}'`.
+- **MCP:** konfiqurasiyada yalnız istədiyin halda bu iki environment dəyişənini əlavə et. `--compact --lean` saxlanılır; `system.search {"namespace":"python_analysis"}` ilə alətləri tap, `system.invoke {"tool":"python_analysis.inspect","args":{"assetId":"cottage","frames":[0]}}` istifadə et. Modul 19 compact birbaşa alətin sayını artırmır.
+- **SDK/REST:** eyni aktivləşdirilmiş server və core registry; `studio().call('python_analysis.inspect',{assetId:'cottage',frames:[0]})` və eyni REST tool call. Sağlamlıq yoxlaması modeli və ya asılılığı avtomatik endirmir.
+
+## Nə ölçür və nə ölçmür?
+
+- Native RGBA-dan görünən, opaque və qismən şəffaf piksellər; alpha həddinə görə maska.
+- 8-connected komponentlər, bounding box, centroid, 4-connected qapalı boşluqlar, dəqiq grid perimetri; say və ən böyük 12 komponent.
+- Dəqiq RGB rəng tezliyi və 16 əsas rəng; sol-sağ maska IoU.
+- İstifadəçinin seçdiyi kadrlarda ilk kadrla siluet IoU, fərqlənən maska pikselləri, centroid və baseline dəyişməsi. Yerimə, zərbə və başqa məqsədli hərəkətdə fərq normal ola bilər. Animasiya avtomatik dəyişdirilmir, vizual keyfiyyət balı və ya semantik material identifikasiyası iddia olunmur.
+
+Native frame hash Node və Python arasında yoxlanılır. Worker yalnız stdout JSON qaytarır, qapalı sabit komanda, shell olmadan lokal Python executable, 512×512 per-frame / maksimum 8 frame / 1 megapiksel ümumi, 6 MiB stdin, 64 KiB stdout, 5 saniyə timeout. Kənar fayl yolu, URL, shell əmri, model yolu və ya kod input kimi qəbul olunmur; provider açarları subprocess-ə ötürülmür. İlk pilot kiçik bounded read-only əməliyyatdır; bundan sonra daha uzun model inference üçün ayrıca async worker/queue lazım ola bilər, UI/server-i uzun müddət bloklamamalıdır.
+
+## Test
+
+```sh
+SPRITEFORGE_TEST_PYTHON="$PWD/.venv-python-analysis/bin/python" node --test tests/optional-python-analysis.test.js
+SPRITEFORGE_TEST_PYTHON="$PWD/.venv-python-analysis/bin/python" node scripts/check-python-analysis-browser.js
+```
+
+İkinci komanda Playwright Chromium tələb edir (`SPRITEFORGE_BROWSER_PATH` ilə mövcud executable seçilə bilər). Standart `npm test` Python olmadan da işləyir, real Python testini yalnız `SPRITEFORGE_TEST_PYTHON` göstəriləndə icra edir. Eksperimental model, PyTorch, avtomatik segmentasiya və prompt-to-asset ayrıca gələcək mərhələlərdir; əsas editor və mövcud JavaScript QA qorunur.

@@ -90,3 +90,6 @@ node cli.js make oak,pine,tower --style cartoon --out woodland.zip
 ```
 
 Ətraflı CLI, SDK və MCP nümunələri üçün [ingiliscə README](../README.md#use-in-a-build-pipeline), provayderlər üçün isə [quraşdırma bələdçisi](PROVIDERS.md) mövcuddur. [Qalan işlər](ROADMAP.md) və [MIT lisenziyası](../LICENSE) repozitoriyadadır.
+
+
+**İstəyə bağlı Python Analysis:** əsas Node.js mühərriki Python tələb etmir; [ayrıca lokal OpenCV modulunu qoşmaq](PYTHON-ANALYSIS.az.md) mümkün olur. Kontur, komponent, palitra və kadr fərqlərini mənbəni dəyişdirmədən ölçür.

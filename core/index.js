@@ -91,6 +91,11 @@ import { pathToFileURL } from 'node:url'
 import { resolve, delimiter } from 'node:path'
 import { register, tools } from './registry.js'
 import { registerProvider } from './providers.js'
+// Optional built-in local analysis uses the same plugin registry as user extensions.
+if (process.env.SPRITEFORGE_PYTHON_ANALYSIS === '1') {
+  const { default: plugin } = await import('../plugins/python-analysis/index.js')
+  plugin({ register })
+}
 for (const entry of (process.env.SPRITEFORGE_PLUGINS || '').split(delimiter).filter(Boolean)) {
   const plugin = await import(pathToFileURL(resolve(entry)).href)
   // Retain fail-fast validation for third-party registrations: a malformed

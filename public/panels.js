@@ -552,6 +552,7 @@ async function center() {
         B('skills', 'book-open', 'Art guides', 'outline', 'Art guides'),
       ) +
       command('providers', 'image-plus', 'Image providers') +
+      (cap.tools.includes('python_analysis.inspect') ? command('python-analysis', 'scan-line', 'Python analysis (optional)') : '') +
       `<h3>${esc(t('Operation history'))}</h3><div>` +
       (audit || info('Changes from the editor, CLI, REST and MCP will appear here.')) +
       '</div>',
@@ -559,6 +560,29 @@ async function center() {
     null,
     true,
   )
+}
+async function pythonAnalysis() {
+  const a = asset()
+  const {result: health} = await api('python_analysis.health', {}, false)
+  if (!health.available || !a) {
+    return dialog('Python analysis (optional)', 'scan-line', info(!health.available ? 'Python analysis is unavailable. See the optional installation guide.' : 'Select an asset first.'))
+  }
+  dialog('Python analysis (optional)', 'scan-line',
+    info('Local contour and frame analysis. Source pixels are not changed.') +
+    `<p class="muted">${esc(a.name)} · OpenCV ${esc(health.opencv)}</p>` +
+    split(num('start', 'Starting frame', s.frame+1, 1, a.frames.length), num('count', 'Frames to inspect', 1, 1, Math.min(8,a.frames.length))) +
+    num('threshold', 'Alpha threshold', 128, 1, 255) + info('Frame differences can be intentional. Human visual review is required.') +
+    '<div id="python-analysis-result" role="status"></div>', 'Analyze frames', async f => {
+      const panel = $('dialog form'), target = panel.querySelector('#python-analysis-result')
+      target.textContent=t('Analyzing…')
+      const frames=Array.from({length:f.count},(_,i)=>f.start-1+i)
+      const {result:r}=await api('python_analysis.inspect',{assetId:a.id,frames,alphaThreshold:f.threshold},false)
+      if (!panel.isConnected) return false
+      const rows=r.analysis.frames.map(x=>`<div class="item"><strong>${esc(t('Frame'))} ${x.index+1}</strong> · ${esc(t('Visible pixels'))}: ${x.visible} · ${esc(t('Components'))}: ${x.components8} · ${esc(t('Enclosed holes'))}: ${x.holes4}<br><small>${esc(t('Partial alpha'))}: ${x.partialAlpha} · ${esc(t('Colors'))}: ${x.paletteColors} · ${esc(t('Baseline Y'))}: ${x.baselineY??'—'}</small></div>`).join('')
+      const comparisons=r.analysis.comparisons.map(x=>`<div class="item"><strong>${esc(t('Frame comparison'))}: ${x.from+1} → ${x.to+1}</strong><br><small>${esc(t('Silhouette overlap'))}: ${x.silhouetteIoU===null?'—':`${Math.round(x.silhouetteIoU*100)}%`} · ${esc(t('Baseline change'))}: ${x.baselineDelta??'—'} px · ${esc(t('Centroid change'))}: ${x.centroidDelta?.join(', ')??'—'} px</small></div>`).join('')
+      target.innerHTML=rows+comparisons+`<details><summary>${esc(t('Detailed measurements'))}</summary>${json(r.analysis)}</details>`
+      return false
+    }, true)
 }
 async function registry() {
   const items = await (await fetch('/api/tools')).json()
@@ -1498,6 +1522,8 @@ export async function panelAction(key, v, el) {
       return center()
     case 'tools':
       return registry()
+    case 'python-analysis':
+      return pythonAnalysis()
     case 'commands': {
       dialog(
         'Commands',

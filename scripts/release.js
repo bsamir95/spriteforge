@@ -31,6 +31,7 @@ if (fromCheckout) {
 }
 const allowed = {
   core: /\.(?:js|mjs|html|md)$/,
+  plugins: /\.(?:js|py|txt|md)$/,
   public: /\.(?:css|html|js|svg|png)$/,
   scripts: /\.(?:js|mjs|md|gd|tscn|tres|godot|json|svg|png|py)$/,
   tests: /\.(?:test\.js|js|json|svg|png|jpe?g|md)$/,
