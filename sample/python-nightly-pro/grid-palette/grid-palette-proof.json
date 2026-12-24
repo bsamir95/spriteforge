@@ -1,0 +1,731 @@
+{
+  "source": "native original fish-right frame-0..6; injected defects and sparse test are synthetic",
+  "sourcePngSha256": [
+    "15c4c89c9a9b6c63fc6d468273f95bdb556d20249151cb358df43043b3c5850c",
+    "bf6e2ac26d0e9fb1214b60ebdd33722242e9f4fed5a78992ebedcbf5af480862",
+    "cba0eef9ee8d183875c01df2a287358e3c525a794b90b91eeeeeff199b0ff963",
+    "a294d31fb2504dc9a1d8fb6c29e600eea830696a996b396f7aaf8edc32005c1f",
+    "f3688b0bc9e3635bb50619a460fddd74ab0f26319fdfa401856a4a59595e5e10",
+    "c439ee208d5ac5376ab6f54c569f45f4441eebfc1f636213f784bb70a943de77",
+    "c439ee208d5ac5376ab6f54c569f45f4441eebfc1f636213f784bb70a943de77"
+  ],
+  "nativeRgbaHashes": [
+    "e74372878d26f32c0f131773ab8c7637b42adc2e67683f980f8186fb3bea6803",
+    "433f986a6a8b02c347e39ccaadde30f3252fb3f41ceae5403031d881846390c0",
+    "b99a8dc0078c1e00872c3737c3b50213c1283ff272d1b74317361a7db025ffb4",
+    "e4e78b372210b2a1da9f040ce57d54e722b30ea7c399391d23ce62fdaaf52cae",
+    "49944d4c3c85264f08822fe938429e23dad506ed7c798af92f04a44634295926",
+    "f75ac6f0e54fb7311b6db9286cb45c177139dfd028defa014ff3553c518320d6",
+    "f75ac6f0e54fb7311b6db9286cb45c177139dfd028defa014ff3553c518320d6",
+    "8417495e14aa5c12b2c10762468ce61d878783b4b83cd437e1e3e0b78ea554f3"
+  ],
+  "cleanGrid": {
+    "status": "exact-compatible",
+    "scale": 5,
+    "phaseX": 2,
+    "phaseY": 3,
+    "crop": {
+      "x": 2,
+      "y": 3,
+      "width": 160,
+      "height": 160
+    },
+    "nativeWidth": 32,
+    "nativeHeight": 32,
+    "informativeExactAnchorFrames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "latticeInference": false,
+    "harmonicAmbiguityResolved": false,
+    "frames": [
+      {
+        "index": 0,
+        "status": "exact-compatible",
+        "reasons": [],
+        "visibleOutsideCrop": 0,
+        "informativeExactAnchor": true,
+        "nonUniformBlocks": 0,
+        "unresolvedBlocks": 0,
+        "changedPixelsAgainstCandidate": 0,
+        "alphaChangedPixelsAgainstCandidate": 0,
+        "visibleUnionPixels": 6900,
+        "changedVisibleFraction": 0.0,
+        "nativeRgbaSha256": "e74372878d26f32c0f131773ab8c7637b42adc2e67683f980f8186fb3bea6803",
+        "blockExamples": []
+      },
+      {
+        "index": 1,
+        "status": "exact-compatible",
+        "reasons": [],
+        "visibleOutsideCrop": 0,
+        "informativeExactAnchor": true,
+        "nonUniformBlocks": 0,
+        "unresolvedBlocks": 0,
+        "changedPixelsAgainstCandidate": 0,
+        "alphaChangedPixelsAgainstCandidate": 0,
+        "visibleUnionPixels": 6650,
+        "changedVisibleFraction": 0.0,
+        "nativeRgbaSha256": "433f986a6a8b02c347e39ccaadde30f3252fb3f41ceae5403031d881846390c0",
+        "blockExamples": []
+      },
+      {
+        "index": 2,
+        "status": "exact-compatible",
+        "reasons": [],
+        "visibleOutsideCrop": 0,
+        "informativeExactAnchor": true,
+        "nonUniformBlocks": 0,
+        "unresolvedBlocks": 0,
+        "changedPixelsAgainstCandidate": 0,
+        "alphaChangedPixelsAgainstCandidate": 0,
+        "visibleUnionPixels": 6400,
+        "changedVisibleFraction": 0.0,
+        "nativeRgbaSha256": "b99a8dc0078c1e00872c3737c3b50213c1283ff272d1b74317361a7db025ffb4",
+        "blockExamples": []
+      },
+      {
+        "index": 3,
+        "status": "exact-compatible",
+        "reasons": [],
+        "visibleOutsideCrop": 0,
+        "informativeExactAnchor": true,
+        "nonUniformBlocks": 0,
+        "unresolvedBlocks": 0,
+        "changedPixelsAgainstCandidate": 0,
+        "alphaChangedPixelsAgainstCandidate": 0,
+        "visibleUnionPixels": 6400,
+        "changedVisibleFraction": 0.0,
+        "nativeRgbaSha256": "e4e78b372210b2a1da9f040ce57d54e722b30ea7c399391d23ce62fdaaf52cae",
+        "blockExamples": []
+      },
+      {
+        "index": 4,
+        "status": "exact-compatible",
+        "reasons": [],
+        "visibleOutsideCrop": 0,
+        "informativeExactAnchor": true,
+        "nonUniformBlocks": 0,
+        "unresolvedBlocks": 0,
+        "changedPixelsAgainstCandidate": 0,
+        "alphaChangedPixelsAgainstCandidate": 0,
+        "visibleUnionPixels": 6450,
+        "changedVisibleFraction": 0.0,
+        "nativeRgbaSha256": "49944d4c3c85264f08822fe938429e23dad506ed7c798af92f04a44634295926",
+        "blockExamples": []
+      },
+      {
+        "index": 5,
+        "status": "exact-compatible",
+        "reasons": [],
+        "visibleOutsideCrop": 0,
+        "informativeExactAnchor": true,
+        "nonUniformBlocks": 0,
+        "unresolvedBlocks": 0,
+        "changedPixelsAgainstCandidate": 0,
+        "alphaChangedPixelsAgainstCandidate": 0,
+        "visibleUnionPixels": 6825,
+        "changedVisibleFraction": 0.0,
+        "nativeRgbaSha256": "f75ac6f0e54fb7311b6db9286cb45c177139dfd028defa014ff3553c518320d6",
+        "blockExamples": []
+      },
+      {
+        "index": 6,
+        "status": "exact-compatible",
+        "reasons": [],
+        "visibleOutsideCrop": 0,
+        "informativeExactAnchor": true,
+        "nonUniformBlocks": 0,
+        "unresolvedBlocks": 0,
+        "changedPixelsAgainstCandidate": 0,
+        "alphaChangedPixelsAgainstCandidate": 0,
+        "visibleUnionPixels": 6825,
+        "changedVisibleFraction": 0.0,
+        "nativeRgbaSha256": "f75ac6f0e54fb7311b6db9286cb45c177139dfd028defa014ff3553c518320d6",
+        "blockExamples": []
+      },
+      {
+        "index": 7,
+        "status": "exact-compatible",
+        "reasons": [],
+        "visibleOutsideCrop": 0,
+        "informativeExactAnchor": false,
+        "nonUniformBlocks": 0,
+        "unresolvedBlocks": 0,
+        "changedPixelsAgainstCandidate": 0,
+        "alphaChangedPixelsAgainstCandidate": 0,
+        "visibleUnionPixels": 25,
+        "changedVisibleFraction": 0.0,
+        "nativeRgbaSha256": "8417495e14aa5c12b2c10762468ce61d878783b4b83cd437e1e3e0b78ea554f3",
+        "blockExamples": []
+      }
+    ]
+  },
+  "degradedGrid": {
+    "status": "repair-review",
+    "scale": 5,
+    "phaseX": 2,
+    "phaseY": 3,
+    "crop": {
+      "x": 2,
+      "y": 3,
+      "width": 160,
+      "height": 160
+    },
+    "nativeWidth": 32,
+    "nativeHeight": 32,
+    "informativeExactAnchorFrames": [
+      0,
+      3,
+      4,
+      5,
+      6
+    ],
+    "latticeInference": false,
+    "harmonicAmbiguityResolved": false,
+    "frames": [
+      {
+        "index": 0,
+        "status": "exact-compatible",
+        "reasons": [],
+        "visibleOutsideCrop": 0,
+        "informativeExactAnchor": true,
+        "nonUniformBlocks": 0,
+        "unresolvedBlocks": 0,
+        "changedPixelsAgainstCandidate": 0,
+        "alphaChangedPixelsAgainstCandidate": 0,
+        "visibleUnionPixels": 6900,
+        "changedVisibleFraction": 0.0,
+        "nativeRgbaSha256": "e74372878d26f32c0f131773ab8c7637b42adc2e67683f980f8186fb3bea6803",
+        "blockExamples": []
+      },
+      {
+        "index": 1,
+        "status": "repair-review",
+        "reasons": [],
+        "visibleOutsideCrop": 0,
+        "informativeExactAnchor": false,
+        "nonUniformBlocks": 1,
+        "unresolvedBlocks": 0,
+        "changedPixelsAgainstCandidate": 1,
+        "alphaChangedPixelsAgainstCandidate": 0,
+        "visibleUnionPixels": 6650,
+        "changedVisibleFraction": 0.00015,
+        "nativeRgbaSha256": "433f986a6a8b02c347e39ccaadde30f3252fb3f41ceae5403031d881846390c0",
+        "blockExamples": [
+          {
+            "cell": [
+              16,
+              4
+            ],
+            "majorityVotes": 24,
+            "unresolved": false
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "status": "repair-review",
+        "reasons": [],
+        "visibleOutsideCrop": 0,
+        "informativeExactAnchor": false,
+        "nonUniformBlocks": 1,
+        "unresolvedBlocks": 0,
+        "changedPixelsAgainstCandidate": 1,
+        "alphaChangedPixelsAgainstCandidate": 1,
+        "visibleUnionPixels": 6400,
+        "changedVisibleFraction": 0.000156,
+        "nativeRgbaSha256": "b99a8dc0078c1e00872c3737c3b50213c1283ff272d1b74317361a7db025ffb4",
+        "blockExamples": [
+          {
+            "cell": [
+              16,
+              4
+            ],
+            "majorityVotes": 24,
+            "unresolved": false
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "status": "exact-compatible",
+        "reasons": [],
+        "visibleOutsideCrop": 0,
+        "informativeExactAnchor": true,
+        "nonUniformBlocks": 0,
+        "unresolvedBlocks": 0,
+        "changedPixelsAgainstCandidate": 0,
+        "alphaChangedPixelsAgainstCandidate": 0,
+        "visibleUnionPixels": 6400,
+        "changedVisibleFraction": 0.0,
+        "nativeRgbaSha256": "e4e78b372210b2a1da9f040ce57d54e722b30ea7c399391d23ce62fdaaf52cae",
+        "blockExamples": []
+      },
+      {
+        "index": 4,
+        "status": "exact-compatible",
+        "reasons": [],
+        "visibleOutsideCrop": 0,
+        "informativeExactAnchor": true,
+        "nonUniformBlocks": 0,
+        "unresolvedBlocks": 0,
+        "changedPixelsAgainstCandidate": 0,
+        "alphaChangedPixelsAgainstCandidate": 0,
+        "visibleUnionPixels": 6450,
+        "changedVisibleFraction": 0.0,
+        "nativeRgbaSha256": "49944d4c3c85264f08822fe938429e23dad506ed7c798af92f04a44634295926",
+        "blockExamples": []
+      },
+      {
+        "index": 5,
+        "status": "exact-compatible",
+        "reasons": [],
+        "visibleOutsideCrop": 0,
+        "informativeExactAnchor": true,
+        "nonUniformBlocks": 0,
+        "unresolvedBlocks": 0,
+        "changedPixelsAgainstCandidate": 0,
+        "alphaChangedPixelsAgainstCandidate": 0,
+        "visibleUnionPixels": 6825,
+        "changedVisibleFraction": 0.0,
+        "nativeRgbaSha256": "f75ac6f0e54fb7311b6db9286cb45c177139dfd028defa014ff3553c518320d6",
+        "blockExamples": []
+      },
+      {
+        "index": 6,
+        "status": "exact-compatible",
+        "reasons": [],
+        "visibleOutsideCrop": 0,
+        "informativeExactAnchor": true,
+        "nonUniformBlocks": 0,
+        "unresolvedBlocks": 0,
+        "changedPixelsAgainstCandidate": 0,
+        "alphaChangedPixelsAgainstCandidate": 0,
+        "visibleUnionPixels": 6825,
+        "changedVisibleFraction": 0.0,
+        "nativeRgbaSha256": "f75ac6f0e54fb7311b6db9286cb45c177139dfd028defa014ff3553c518320d6",
+        "blockExamples": []
+      },
+      {
+        "index": 7,
+        "status": "exact-compatible",
+        "reasons": [],
+        "visibleOutsideCrop": 0,
+        "informativeExactAnchor": false,
+        "nonUniformBlocks": 0,
+        "unresolvedBlocks": 0,
+        "changedPixelsAgainstCandidate": 0,
+        "alphaChangedPixelsAgainstCandidate": 0,
+        "visibleUnionPixels": 25,
+        "changedVisibleFraction": 0.0,
+        "nativeRgbaSha256": "8417495e14aa5c12b2c10762468ce61d878783b4b83cd437e1e3e0b78ea554f3",
+        "blockExamples": []
+      }
+    ]
+  },
+  "nonMajorityGrid": {
+    "status": "abstain",
+    "scale": 5,
+    "phaseX": 2,
+    "phaseY": 3,
+    "crop": {
+      "x": 2,
+      "y": 3,
+      "width": 160,
+      "height": 160
+    },
+    "nativeWidth": 32,
+    "nativeHeight": 32,
+    "informativeExactAnchorFrames": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "latticeInference": false,
+    "harmonicAmbiguityResolved": false,
+    "frames": [
+      {
+        "index": 0,
+        "status": "exact-compatible",
+        "reasons": [],
+        "visibleOutsideCrop": 0,
+        "informativeExactAnchor": true,
+        "nonUniformBlocks": 0,
+        "unresolvedBlocks": 0,
+        "changedPixelsAgainstCandidate": 0,
+        "alphaChangedPixelsAgainstCandidate": 0,
+        "visibleUnionPixels": 6900,
+        "changedVisibleFraction": 0.0,
+        "nativeRgbaSha256": "e74372878d26f32c0f131773ab8c7637b42adc2e67683f980f8186fb3bea6803",
+        "blockExamples": []
+      },
+      {
+        "index": 1,
+        "status": "abstain",
+        "reasons": [
+          "nonmajority-blocks"
+        ],
+        "visibleOutsideCrop": 0,
+        "informativeExactAnchor": false,
+        "nonUniformBlocks": 1,
+        "unresolvedBlocks": 1,
+        "changedPixelsAgainstCandidate": null,
+        "alphaChangedPixelsAgainstCandidate": null,
+        "visibleUnionPixels": null,
+        "changedVisibleFraction": null,
+        "nativeRgbaSha256": null,
+        "blockExamples": [
+          {
+            "cell": [
+              0,
+              0
+            ],
+            "majorityVotes": 1,
+            "unresolved": true
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "status": "exact-compatible",
+        "reasons": [],
+        "visibleOutsideCrop": 0,
+        "informativeExactAnchor": true,
+        "nonUniformBlocks": 0,
+        "unresolvedBlocks": 0,
+        "changedPixelsAgainstCandidate": 0,
+        "alphaChangedPixelsAgainstCandidate": 0,
+        "visibleUnionPixels": 6400,
+        "changedVisibleFraction": 0.0,
+        "nativeRgbaSha256": "b99a8dc0078c1e00872c3737c3b50213c1283ff272d1b74317361a7db025ffb4",
+        "blockExamples": []
+      },
+      {
+        "index": 3,
+        "status": "exact-compatible",
+        "reasons": [],
+        "visibleOutsideCrop": 0,
+        "informativeExactAnchor": true,
+        "nonUniformBlocks": 0,
+        "unresolvedBlocks": 0,
+        "changedPixelsAgainstCandidate": 0,
+        "alphaChangedPixelsAgainstCandidate": 0,
+        "visibleUnionPixels": 6400,
+        "changedVisibleFraction": 0.0,
+        "nativeRgbaSha256": "e4e78b372210b2a1da9f040ce57d54e722b30ea7c399391d23ce62fdaaf52cae",
+        "blockExamples": []
+      },
+      {
+        "index": 4,
+        "status": "exact-compatible",
+        "reasons": [],
+        "visibleOutsideCrop": 0,
+        "informativeExactAnchor": true,
+        "nonUniformBlocks": 0,
+        "unresolvedBlocks": 0,
+        "changedPixelsAgainstCandidate": 0,
+        "alphaChangedPixelsAgainstCandidate": 0,
+        "visibleUnionPixels": 6450,
+        "changedVisibleFraction": 0.0,
+        "nativeRgbaSha256": "49944d4c3c85264f08822fe938429e23dad506ed7c798af92f04a44634295926",
+        "blockExamples": []
+      },
+      {
+        "index": 5,
+        "status": "exact-compatible",
+        "reasons": [],
+        "visibleOutsideCrop": 0,
+        "informativeExactAnchor": true,
+        "nonUniformBlocks": 0,
+        "unresolvedBlocks": 0,
+        "changedPixelsAgainstCandidate": 0,
+        "alphaChangedPixelsAgainstCandidate": 0,
+        "visibleUnionPixels": 6825,
+        "changedVisibleFraction": 0.0,
+        "nativeRgbaSha256": "f75ac6f0e54fb7311b6db9286cb45c177139dfd028defa014ff3553c518320d6",
+        "blockExamples": []
+      },
+      {
+        "index": 6,
+        "status": "exact-compatible",
+        "reasons": [],
+        "visibleOutsideCrop": 0,
+        "informativeExactAnchor": true,
+        "nonUniformBlocks": 0,
+        "unresolvedBlocks": 0,
+        "changedPixelsAgainstCandidate": 0,
+        "alphaChangedPixelsAgainstCandidate": 0,
+        "visibleUnionPixels": 6825,
+        "changedVisibleFraction": 0.0,
+        "nativeRgbaSha256": "f75ac6f0e54fb7311b6db9286cb45c177139dfd028defa014ff3553c518320d6",
+        "blockExamples": []
+      },
+      {
+        "index": 7,
+        "status": "exact-compatible",
+        "reasons": [],
+        "visibleOutsideCrop": 0,
+        "informativeExactAnchor": false,
+        "nonUniformBlocks": 0,
+        "unresolvedBlocks": 0,
+        "changedPixelsAgainstCandidate": 0,
+        "alphaChangedPixelsAgainstCandidate": 0,
+        "visibleUnionPixels": 25,
+        "changedVisibleFraction": 0.0,
+        "nativeRgbaSha256": "8417495e14aa5c12b2c10762468ce61d878783b4b83cd437e1e3e0b78ea554f3",
+        "blockExamples": []
+      }
+    ]
+  },
+  "paletteBaseline": {
+    "frames": [
+      {
+        "index": 0,
+        "visiblePixels": 276,
+        "outOfPalettePixels": 0,
+        "outOfPaletteColors": 0,
+        "examples": []
+      },
+      {
+        "index": 1,
+        "visiblePixels": 266,
+        "outOfPalettePixels": 0,
+        "outOfPaletteColors": 0,
+        "examples": []
+      },
+      {
+        "index": 2,
+        "visiblePixels": 256,
+        "outOfPalettePixels": 0,
+        "outOfPaletteColors": 0,
+        "examples": []
+      },
+      {
+        "index": 3,
+        "visiblePixels": 256,
+        "outOfPalettePixels": 0,
+        "outOfPaletteColors": 0,
+        "examples": []
+      },
+      {
+        "index": 4,
+        "visiblePixels": 258,
+        "outOfPalettePixels": 0,
+        "outOfPaletteColors": 0,
+        "examples": []
+      },
+      {
+        "index": 5,
+        "visiblePixels": 273,
+        "outOfPalettePixels": 0,
+        "outOfPaletteColors": 0,
+        "examples": []
+      },
+      {
+        "index": 6,
+        "visiblePixels": 273,
+        "outOfPalettePixels": 0,
+        "outOfPaletteColors": 0,
+        "examples": []
+      }
+    ],
+    "triples": [
+      {
+        "frames": [
+          0,
+          1,
+          2
+        ],
+        "opaqueColorExcursions": 4,
+        "isolatedExcursions": 0,
+        "isolatedSubtleOutOfPaletteCandidates": 0,
+        "reviewExamples": []
+      },
+      {
+        "frames": [
+          1,
+          2,
+          3
+        ],
+        "opaqueColorExcursions": 5,
+        "isolatedExcursions": 0,
+        "isolatedSubtleOutOfPaletteCandidates": 0,
+        "reviewExamples": []
+      },
+      {
+        "frames": [
+          2,
+          3,
+          4
+        ],
+        "opaqueColorExcursions": 2,
+        "isolatedExcursions": 0,
+        "isolatedSubtleOutOfPaletteCandidates": 0,
+        "reviewExamples": []
+      },
+      {
+        "frames": [
+          3,
+          4,
+          5
+        ],
+        "opaqueColorExcursions": 3,
+        "isolatedExcursions": 0,
+        "isolatedSubtleOutOfPaletteCandidates": 0,
+        "reviewExamples": []
+      },
+      {
+        "frames": [
+          4,
+          5,
+          6
+        ],
+        "opaqueColorExcursions": 0,
+        "isolatedExcursions": 0,
+        "isolatedSubtleOutOfPaletteCandidates": 0,
+        "reviewExamples": []
+      }
+    ],
+    "loop": false,
+    "approvedPaletteColors": 30,
+    "automaticCorrection": false,
+    "interpretation": "review-only; movement or intentional effects may cause excursions"
+  },
+  "paletteInjected": {
+    "frames": [
+      {
+        "index": 0,
+        "visiblePixels": 276,
+        "outOfPalettePixels": 0,
+        "outOfPaletteColors": 0,
+        "examples": []
+      },
+      {
+        "index": 1,
+        "visiblePixels": 266,
+        "outOfPalettePixels": 1,
+        "outOfPaletteColors": 1,
+        "examples": [
+          {
+            "color": "#8d6349",
+            "pixels": 1
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "visiblePixels": 256,
+        "outOfPalettePixels": 0,
+        "outOfPaletteColors": 0,
+        "examples": []
+      },
+      {
+        "index": 3,
+        "visiblePixels": 256,
+        "outOfPalettePixels": 0,
+        "outOfPaletteColors": 0,
+        "examples": []
+      },
+      {
+        "index": 4,
+        "visiblePixels": 258,
+        "outOfPalettePixels": 0,
+        "outOfPaletteColors": 0,
+        "examples": []
+      },
+      {
+        "index": 5,
+        "visiblePixels": 273,
+        "outOfPalettePixels": 0,
+        "outOfPaletteColors": 0,
+        "examples": []
+      },
+      {
+        "index": 6,
+        "visiblePixels": 273,
+        "outOfPalettePixels": 0,
+        "outOfPaletteColors": 0,
+        "examples": []
+      }
+    ],
+    "triples": [
+      {
+        "frames": [
+          0,
+          1,
+          2
+        ],
+        "opaqueColorExcursions": 5,
+        "isolatedExcursions": 1,
+        "isolatedSubtleOutOfPaletteCandidates": 1,
+        "reviewExamples": [
+          {
+            "x": 16,
+            "y": 4,
+            "from": "#896047",
+            "middle": "#8d6349"
+          }
+        ]
+      },
+      {
+        "frames": [
+          1,
+          2,
+          3
+        ],
+        "opaqueColorExcursions": 5,
+        "isolatedExcursions": 0,
+        "isolatedSubtleOutOfPaletteCandidates": 0,
+        "reviewExamples": []
+      },
+      {
+        "frames": [
+          2,
+          3,
+          4
+        ],
+        "opaqueColorExcursions": 2,
+        "isolatedExcursions": 0,
+        "isolatedSubtleOutOfPaletteCandidates": 0,
+        "reviewExamples": []
+      },
+      {
+        "frames": [
+          3,
+          4,
+          5
+        ],
+        "opaqueColorExcursions": 3,
+        "isolatedExcursions": 0,
+        "isolatedSubtleOutOfPaletteCandidates": 0,
+        "reviewExamples": []
+      },
+      {
+        "frames": [
+          4,
+          5,
+          6
+        ],
+        "opaqueColorExcursions": 0,
+        "isolatedExcursions": 0,
+        "isolatedSubtleOutOfPaletteCandidates": 0,
+        "reviewExamples": []
+      }
+    ],
+    "loop": false,
+    "approvedPaletteColors": 30,
+    "automaticCorrection": false,
+    "interpretation": "review-only; movement or intentional effects may cause excursions"
+  },
+  "ordinaryMotionExcursions": 14,
+  "assertions": "all passed; actual source files untouched"
+}
