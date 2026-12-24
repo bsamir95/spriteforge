@@ -244,3 +244,6 @@ Native Action Pro final broad regression: 758 total, 757 passed, 0 failed, 1 pri
 Baza ea0873d, work/character-directional-actions-pro. Ön/sol/sağ və ön diaqonal pickup/carry native, arxa diaqonal pickup sınaqları real. Direct rear eksperimental 6.3, əsas master-ə daxil deyil; bütün görünən/örtülü grip və support ayrılıqda qeyd edilir. Partial clip UI coverage + AZ/RU labels, responsive mobile. Bax docs/CHARACTER-DIRECTIONAL-ACTIONS-PRO.az.md. Main/push/release yoxdur.
 
 Directional Actions Pro yekun: 7/8 pickup/putdown/carry, 336 kadr/52 real Godot+Phaser clips, 168 old frames exact, 10 negative reject, 5691 reopen-layer; direct up experimental, no gameplay world pickup yet. Full regression 757 pass/0 fail/1 existing skip. Field Dig/Water front pilots ayrı iş axınıdır.
+
+## Dec24 — Native Field Pro başlanğıcı
+Baza dc4b935, work/character-native-field-pro, b303d0e front Dig7/Water8; Godot/Phaser 3/16 və3/17 actual, source exact, art7.8 hər ikisi. No gameplay field/full direction claim. Bax docs/CHARACTER-NATIVE-FIELD-PRO.az.md. Next world prop pickup/drop pilot and reusable action integration. No push.
