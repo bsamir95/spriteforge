@@ -1,0 +1,1751 @@
+{
+  "sourceHash": "37ccc5945ec1ec52159293809ea9b2125fbe2ba2c47dfe1b6b19fd107560a42f",
+  "projectHash": "5f8c184cc96232ff421008dc40444bb729e15f4fbcc2453afca49f66eb21a3b0",
+  "assetId": "2c17b3b7-36a",
+  "canId": "b811e735-e93",
+  "fxId": "6ac449a3-e38",
+  "sourceIds": {
+    "down": "57376cce-1f5",
+    "left": "65733d8f-982",
+    "right": "bfa84700-fb1",
+    "up": "3e48421a-ea8",
+    "down-left": "a7757a63-daf",
+    "down-right": "2a6ef60f-31b",
+    "up-left": "664e4bca-c78",
+    "up-right": "6af39fb3-3f7"
+  },
+  "sourceProtected": true,
+  "oldDuplicateFramesExact": 9,
+  "portableReopenExact": true,
+  "restOffsetsExact": true,
+  "bootMasksExact": true,
+  "maxLengthDrift": 2.220446049250313e-15,
+  "maxContactError": 1.7763568394002505e-15,
+  "scope": "Right native watering animation, separate editable tool and purposeful FX, planted feet. No gameplay simulation; three manually authored native tool poses around wrist pivot.",
+  "records": [
+    {
+      "frame": 9,
+      "name": "ready",
+      "hip": 0,
+      "flex": 0,
+      "hand": [
+        20,
+        22
+      ],
+      "tilt": 0,
+      "duration": 180,
+      "spout": [
+        28,
+        23
+      ],
+      "hash": "b38f3abc7b6d87f061c7606964efcab8d462cc3fa393b503afe71dab28af2585",
+      "bounds": {
+        "x": 11,
+        "y": 2,
+        "w": 18,
+        "h": 29
+      },
+      "bodyComponents": [
+        250
+      ],
+      "equipmentBodyComponents": [
+        297
+      ],
+      "fxPixels": 0,
+      "fxComponents": [],
+      "visibleToolPixels": 57,
+      "visiblePalmPixels": 12,
+      "contacts": [
+        {
+          "chainId": "near-grip",
+          "target": [
+            20,
+            22
+          ],
+          "actual": [
+            20,
+            22
+          ],
+          "error": 0
+        },
+        {
+          "chainId": "far-grip",
+          "target": [
+            17,
+            18
+          ],
+          "actual": [
+            17,
+            18
+          ],
+          "error": 0
+        },
+        {
+          "chainId": "near-plant",
+          "target": [
+            16,
+            28
+          ],
+          "actual": [
+            16,
+            28
+          ],
+          "error": 0
+        },
+        {
+          "chainId": "far-plant",
+          "target": [
+            16,
+            24
+          ],
+          "actual": [
+            16,
+            24
+          ],
+          "error": 0
+        }
+      ],
+      "solved": {
+        "root": {
+          "boneId": "root",
+          "x": 16,
+          "y": 28,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "hips": {
+          "boneId": "hips",
+          "x": 16,
+          "y": 19,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "torso": {
+          "boneId": "torso",
+          "x": 16,
+          "y": 12,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "head": {
+          "boneId": "head",
+          "x": 16,
+          "y": 6,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "far-thigh": {
+          "boneId": "far-thigh",
+          "x": 16,
+          "y": 18,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "far-shin": {
+          "boneId": "far-shin",
+          "x": 16,
+          "y": 21,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "far-foot": {
+          "boneId": "far-foot",
+          "x": 16,
+          "y": 24,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "far-upper-arm": {
+          "boneId": "far-upper-arm",
+          "x": 16,
+          "y": 10,
+          "angle": 1.6538884343610286e-13,
+          "localRotation": 1.6538884343610286e-13,
+          "limits": null
+        },
+        "far-forearm": {
+          "boneId": "far-forearm",
+          "x": 15.999999999999991,
+          "y": 13,
+          "angle": -1.0177774980683254e-13,
+          "localRotation": -2.671665932429354e-13,
+          "limits": null
+        },
+        "far-hand": {
+          "boneId": "far-hand",
+          "x": 17,
+          "y": 18,
+          "angle": 0,
+          "localRotation": 1.0177774980683254e-13,
+          "limits": null
+        },
+        "near-thigh": {
+          "boneId": "near-thigh",
+          "x": 16,
+          "y": 21,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "near-shin": {
+          "boneId": "near-shin",
+          "x": 16,
+          "y": 25,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "near-foot": {
+          "boneId": "near-foot",
+          "x": 16,
+          "y": 28,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "near-upper-arm": {
+          "boneId": "near-upper-arm",
+          "x": 16,
+          "y": 16,
+          "angle": -61.55480635426952,
+          "localRotation": -61.55480635426952,
+          "limits": null
+        },
+        "near-forearm": {
+          "boneId": "near-forearm",
+          "x": 19.51709254954378,
+          "y": 17.90527163363748,
+          "angle": 7.310194503132753,
+          "localRotation": 68.86500085740228,
+          "limits": null
+        },
+        "near-hand": {
+          "boneId": "near-hand",
+          "x": 20,
+          "y": 22,
+          "angle": 0,
+          "localRotation": -7.310194503132753,
+          "limits": null
+        }
+      }
+    },
+    {
+      "frame": 10,
+      "name": "raise",
+      "hip": 0,
+      "flex": 0,
+      "hand": [
+        20,
+        19
+      ],
+      "tilt": 0,
+      "duration": 125,
+      "spout": [
+        28,
+        20
+      ],
+      "hash": "a09f5f027052a08a816a2633fa36f19645d697a756bed33e34f1c3e23ff312a1",
+      "bounds": {
+        "x": 11,
+        "y": 2,
+        "w": 18,
+        "h": 29
+      },
+      "bodyComponents": [
+        241
+      ],
+      "equipmentBodyComponents": [
+        290
+      ],
+      "fxPixels": 0,
+      "fxComponents": [],
+      "visibleToolPixels": 57,
+      "visiblePalmPixels": 12,
+      "contacts": [
+        {
+          "chainId": "near-grip",
+          "target": [
+            20,
+            19
+          ],
+          "actual": [
+            20,
+            19
+          ],
+          "error": 0
+        },
+        {
+          "chainId": "far-grip",
+          "target": [
+            17,
+            18
+          ],
+          "actual": [
+            17,
+            18
+          ],
+          "error": 0
+        },
+        {
+          "chainId": "near-plant",
+          "target": [
+            16,
+            28
+          ],
+          "actual": [
+            16,
+            28
+          ],
+          "error": 0
+        },
+        {
+          "chainId": "far-plant",
+          "target": [
+            16,
+            24
+          ],
+          "actual": [
+            16,
+            24
+          ],
+          "error": 0
+        }
+      ],
+      "solved": {
+        "root": {
+          "boneId": "root",
+          "x": 16,
+          "y": 28,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "hips": {
+          "boneId": "hips",
+          "x": 16,
+          "y": 19,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "torso": {
+          "boneId": "torso",
+          "x": 16,
+          "y": 12,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "head": {
+          "boneId": "head",
+          "x": 16,
+          "y": 6,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "far-thigh": {
+          "boneId": "far-thigh",
+          "x": 16,
+          "y": 18,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "far-shin": {
+          "boneId": "far-shin",
+          "x": 16,
+          "y": 21,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "far-foot": {
+          "boneId": "far-foot",
+          "x": 16,
+          "y": 24,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "far-upper-arm": {
+          "boneId": "far-upper-arm",
+          "x": 16,
+          "y": 10,
+          "angle": 1.6538884343610286e-13,
+          "localRotation": 1.6538884343610286e-13,
+          "limits": null
+        },
+        "far-forearm": {
+          "boneId": "far-forearm",
+          "x": 15.999999999999991,
+          "y": 13,
+          "angle": -1.0177774980683254e-13,
+          "localRotation": -2.671665932429354e-13,
+          "limits": null
+        },
+        "far-hand": {
+          "boneId": "far-hand",
+          "x": 17,
+          "y": 18,
+          "angle": 0,
+          "localRotation": 1.0177774980683254e-13,
+          "limits": null
+        },
+        "near-thigh": {
+          "boneId": "near-thigh",
+          "x": 16,
+          "y": 21,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "near-shin": {
+          "boneId": "near-shin",
+          "x": 16,
+          "y": 25,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "near-foot": {
+          "boneId": "near-foot",
+          "x": 16,
+          "y": 28,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "near-upper-arm": {
+          "boneId": "near-upper-arm",
+          "x": 16,
+          "y": 16,
+          "angle": -106.26020470831196,
+          "localRotation": -106.26020470831196,
+          "limits": null
+        },
+        "near-forearm": {
+          "boneId": "near-forearm",
+          "x": 19.84,
+          "y": 14.879999999999999,
+          "angle": 11.812282227540997,
+          "localRotation": 118.07248693585296,
+          "limits": null
+        },
+        "near-hand": {
+          "boneId": "near-hand",
+          "x": 20,
+          "y": 19,
+          "angle": 0,
+          "localRotation": -11.812282227540997,
+          "limits": null
+        }
+      }
+    },
+    {
+      "frame": 11,
+      "name": "tip",
+      "hip": 1,
+      "flex": 1,
+      "hand": [
+        21,
+        18
+      ],
+      "tilt": 30,
+      "duration": 120,
+      "spout": [
+        29,
+        21
+      ],
+      "hash": "a7b656cf52e5591209901bda8f666534dcdc4c302838421c0f28ddfce8878ef3",
+      "bounds": {
+        "x": 12,
+        "y": 4,
+        "w": 18,
+        "h": 27
+      },
+      "bodyComponents": [
+        231
+      ],
+      "equipmentBodyComponents": [
+        271
+      ],
+      "fxPixels": 0,
+      "fxComponents": [],
+      "visibleToolPixels": 58,
+      "visiblePalmPixels": 12,
+      "contacts": [
+        {
+          "chainId": "near-grip",
+          "target": [
+            21,
+            18
+          ],
+          "actual": [
+            21,
+            18
+          ],
+          "error": 0
+        },
+        {
+          "chainId": "far-grip",
+          "target": [
+            17,
+            19
+          ],
+          "actual": [
+            17,
+            19
+          ],
+          "error": 0
+        },
+        {
+          "chainId": "near-plant",
+          "target": [
+            16,
+            28
+          ],
+          "actual": [
+            15.999999999999998,
+            28
+          ],
+          "error": 1.7763568394002505e-15
+        },
+        {
+          "chainId": "far-plant",
+          "target": [
+            16,
+            24
+          ],
+          "actual": [
+            16,
+            24
+          ],
+          "error": 0
+        }
+      ],
+      "solved": {
+        "root": {
+          "boneId": "root",
+          "x": 16,
+          "y": 28,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "hips": {
+          "boneId": "hips",
+          "x": 16,
+          "y": 20,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "torso": {
+          "boneId": "torso",
+          "x": 17,
+          "y": 14,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "head": {
+          "boneId": "head",
+          "x": 17,
+          "y": 8,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "far-thigh": {
+          "boneId": "far-thigh",
+          "x": 16,
+          "y": 19,
+          "angle": 33.55730976192072,
+          "localRotation": 33.55730976192072,
+          "limits": null
+        },
+        "far-shin": {
+          "boneId": "far-shin",
+          "x": 14.3416876048223,
+          "y": 21.5,
+          "angle": -33.55730976192072,
+          "localRotation": -67.11461952384144,
+          "limits": null
+        },
+        "far-foot": {
+          "boneId": "far-foot",
+          "x": 16,
+          "y": 24,
+          "angle": 0,
+          "localRotation": 33.55730976192072,
+          "limits": null
+        },
+        "far-upper-arm": {
+          "boneId": "far-upper-arm",
+          "x": 17,
+          "y": 12,
+          "angle": 40.36759354418558,
+          "localRotation": 40.36759354418558,
+          "limits": null
+        },
+        "far-forearm": {
+          "boneId": "far-forearm",
+          "x": 15.056932784466364,
+          "y": 14.285714285714285,
+          "angle": -11.089847915076945,
+          "localRotation": -51.457441459262526,
+          "limits": null
+        },
+        "far-hand": {
+          "boneId": "far-hand",
+          "x": 17,
+          "y": 19,
+          "angle": 0,
+          "localRotation": 11.089847915076945,
+          "limits": null
+        },
+        "near-thigh": {
+          "boneId": "near-thigh",
+          "x": 16,
+          "y": 22,
+          "angle": -26.38432974940796,
+          "localRotation": -26.38432974940796,
+          "limits": null
+        },
+        "near-shin": {
+          "boneId": "near-shin",
+          "x": 17.777560750641793,
+          "y": 25.583333333333332,
+          "angle": 36.336057514613934,
+          "localRotation": 62.720387264021895,
+          "limits": null
+        },
+        "near-foot": {
+          "boneId": "near-foot",
+          "x": 15.999999999999998,
+          "y": 28,
+          "angle": 0,
+          "localRotation": -36.336057514613934,
+          "limits": null
+        },
+        "near-upper-arm": {
+          "boneId": "near-upper-arm",
+          "x": 17,
+          "y": 18,
+          "angle": -152.04681311661886,
+          "localRotation": -152.04681311661886,
+          "limits": null
+        },
+        "near-forearm": {
+          "boneId": "near-forearm",
+          "x": 18.875,
+          "y": 14.466676493724357,
+          "angle": -16.987163090382957,
+          "localRotation": 135.05965002623591,
+          "limits": null
+        },
+        "near-hand": {
+          "boneId": "near-hand",
+          "x": 21,
+          "y": 18,
+          "angle": 0,
+          "localRotation": 16.987163090382957,
+          "limits": null
+        }
+      }
+    },
+    {
+      "frame": 12,
+      "name": "pour-start",
+      "hip": 1,
+      "flex": 1,
+      "hand": [
+        21,
+        17
+      ],
+      "tilt": 55,
+      "spray": 0,
+      "event": "pour",
+      "duration": 160,
+      "spout": [
+        28,
+        25
+      ],
+      "hash": "e2d28e39750129d992490ed2d89e26bedfff9fea82e91666c8b3c8718acdcbf7",
+      "bounds": {
+        "x": 12,
+        "y": 4,
+        "w": 18,
+        "h": 27
+      },
+      "bodyComponents": [
+        231
+      ],
+      "equipmentBodyComponents": [
+        265
+      ],
+      "fxPixels": 8,
+      "fxComponents": [
+        5,
+        1,
+        1,
+        1
+      ],
+      "visibleToolPixels": 54,
+      "visiblePalmPixels": 12,
+      "contacts": [
+        {
+          "chainId": "near-grip",
+          "target": [
+            21,
+            17
+          ],
+          "actual": [
+            21,
+            17
+          ],
+          "error": 0
+        },
+        {
+          "chainId": "far-grip",
+          "target": [
+            17,
+            19
+          ],
+          "actual": [
+            17,
+            19
+          ],
+          "error": 0
+        },
+        {
+          "chainId": "near-plant",
+          "target": [
+            16,
+            28
+          ],
+          "actual": [
+            15.999999999999998,
+            28
+          ],
+          "error": 1.7763568394002505e-15
+        },
+        {
+          "chainId": "far-plant",
+          "target": [
+            16,
+            24
+          ],
+          "actual": [
+            16,
+            24
+          ],
+          "error": 0
+        }
+      ],
+      "solved": {
+        "root": {
+          "boneId": "root",
+          "x": 16,
+          "y": 28,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "hips": {
+          "boneId": "hips",
+          "x": 16,
+          "y": 20,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "torso": {
+          "boneId": "torso",
+          "x": 17,
+          "y": 14,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "head": {
+          "boneId": "head",
+          "x": 17,
+          "y": 8,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "far-thigh": {
+          "boneId": "far-thigh",
+          "x": 16,
+          "y": 19,
+          "angle": 33.55730976192072,
+          "localRotation": 33.55730976192072,
+          "limits": null
+        },
+        "far-shin": {
+          "boneId": "far-shin",
+          "x": 14.3416876048223,
+          "y": 21.5,
+          "angle": -33.55730976192072,
+          "localRotation": -67.11461952384144,
+          "limits": null
+        },
+        "far-foot": {
+          "boneId": "far-foot",
+          "x": 16,
+          "y": 24,
+          "angle": 0,
+          "localRotation": 33.55730976192072,
+          "limits": null
+        },
+        "far-upper-arm": {
+          "boneId": "far-upper-arm",
+          "x": 17,
+          "y": 12,
+          "angle": 40.36759354418558,
+          "localRotation": 40.36759354418558,
+          "limits": null
+        },
+        "far-forearm": {
+          "boneId": "far-forearm",
+          "x": 15.056932784466364,
+          "y": 14.285714285714285,
+          "angle": -11.089847915076945,
+          "localRotation": -51.457441459262526,
+          "limits": null
+        },
+        "far-hand": {
+          "boneId": "far-hand",
+          "x": 17,
+          "y": 19,
+          "angle": 0,
+          "localRotation": 11.089847915076945,
+          "limits": null
+        },
+        "near-thigh": {
+          "boneId": "near-thigh",
+          "x": 16,
+          "y": 22,
+          "angle": -26.38432974940796,
+          "localRotation": -26.38432974940796,
+          "limits": null
+        },
+        "near-shin": {
+          "boneId": "near-shin",
+          "x": 17.777560750641793,
+          "y": 25.583333333333332,
+          "angle": 36.336057514613934,
+          "localRotation": 62.720387264021895,
+          "limits": null
+        },
+        "near-foot": {
+          "boneId": "near-foot",
+          "x": 15.999999999999998,
+          "y": 28,
+          "angle": 0,
+          "localRotation": -36.336057514613934,
+          "limits": null
+        },
+        "near-upper-arm": {
+          "boneId": "near-upper-arm",
+          "x": 17,
+          "y": 18,
+          "angle": -165.01910284332496,
+          "localRotation": -165.01910284332496,
+          "limits": null
+        },
+        "near-forearm": {
+          "boneId": "near-forearm",
+          "x": 18.033987935184943,
+          "y": 14.135951740739774,
+          "angle": -31.965718750796967,
+          "localRotation": 133.053384092528,
+          "limits": null
+        },
+        "near-hand": {
+          "boneId": "near-hand",
+          "x": 21,
+          "y": 17,
+          "angle": 0,
+          "localRotation": 31.965718750796967,
+          "limits": null
+        }
+      }
+    },
+    {
+      "frame": 13,
+      "name": "pour-flow",
+      "hip": 1,
+      "flex": 1,
+      "hand": [
+        21,
+        17
+      ],
+      "tilt": 55,
+      "spray": 1,
+      "duration": 170,
+      "spout": [
+        28,
+        25
+      ],
+      "hash": "e61dfcef2b5c6e80259f38616ec21bf23c21a5150e67dc5b9b995e2632bb799d",
+      "bounds": {
+        "x": 12,
+        "y": 4,
+        "w": 18,
+        "h": 27
+      },
+      "bodyComponents": [
+        231
+      ],
+      "equipmentBodyComponents": [
+        265
+      ],
+      "fxPixels": 7,
+      "fxComponents": [
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "visibleToolPixels": 54,
+      "visiblePalmPixels": 12,
+      "contacts": [
+        {
+          "chainId": "near-grip",
+          "target": [
+            21,
+            17
+          ],
+          "actual": [
+            21,
+            17
+          ],
+          "error": 0
+        },
+        {
+          "chainId": "far-grip",
+          "target": [
+            17,
+            19
+          ],
+          "actual": [
+            17,
+            19
+          ],
+          "error": 0
+        },
+        {
+          "chainId": "near-plant",
+          "target": [
+            16,
+            28
+          ],
+          "actual": [
+            15.999999999999998,
+            28
+          ],
+          "error": 1.7763568394002505e-15
+        },
+        {
+          "chainId": "far-plant",
+          "target": [
+            16,
+            24
+          ],
+          "actual": [
+            16,
+            24
+          ],
+          "error": 0
+        }
+      ],
+      "solved": {
+        "root": {
+          "boneId": "root",
+          "x": 16,
+          "y": 28,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "hips": {
+          "boneId": "hips",
+          "x": 16,
+          "y": 20,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "torso": {
+          "boneId": "torso",
+          "x": 17,
+          "y": 14,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "head": {
+          "boneId": "head",
+          "x": 17,
+          "y": 8,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "far-thigh": {
+          "boneId": "far-thigh",
+          "x": 16,
+          "y": 19,
+          "angle": 33.55730976192072,
+          "localRotation": 33.55730976192072,
+          "limits": null
+        },
+        "far-shin": {
+          "boneId": "far-shin",
+          "x": 14.3416876048223,
+          "y": 21.5,
+          "angle": -33.55730976192072,
+          "localRotation": -67.11461952384144,
+          "limits": null
+        },
+        "far-foot": {
+          "boneId": "far-foot",
+          "x": 16,
+          "y": 24,
+          "angle": 0,
+          "localRotation": 33.55730976192072,
+          "limits": null
+        },
+        "far-upper-arm": {
+          "boneId": "far-upper-arm",
+          "x": 17,
+          "y": 12,
+          "angle": 40.36759354418558,
+          "localRotation": 40.36759354418558,
+          "limits": null
+        },
+        "far-forearm": {
+          "boneId": "far-forearm",
+          "x": 15.056932784466364,
+          "y": 14.285714285714285,
+          "angle": -11.089847915076945,
+          "localRotation": -51.457441459262526,
+          "limits": null
+        },
+        "far-hand": {
+          "boneId": "far-hand",
+          "x": 17,
+          "y": 19,
+          "angle": 0,
+          "localRotation": 11.089847915076945,
+          "limits": null
+        },
+        "near-thigh": {
+          "boneId": "near-thigh",
+          "x": 16,
+          "y": 22,
+          "angle": -26.38432974940796,
+          "localRotation": -26.38432974940796,
+          "limits": null
+        },
+        "near-shin": {
+          "boneId": "near-shin",
+          "x": 17.777560750641793,
+          "y": 25.583333333333332,
+          "angle": 36.336057514613934,
+          "localRotation": 62.720387264021895,
+          "limits": null
+        },
+        "near-foot": {
+          "boneId": "near-foot",
+          "x": 15.999999999999998,
+          "y": 28,
+          "angle": 0,
+          "localRotation": -36.336057514613934,
+          "limits": null
+        },
+        "near-upper-arm": {
+          "boneId": "near-upper-arm",
+          "x": 17,
+          "y": 18,
+          "angle": -165.01910284332496,
+          "localRotation": -165.01910284332496,
+          "limits": null
+        },
+        "near-forearm": {
+          "boneId": "near-forearm",
+          "x": 18.033987935184943,
+          "y": 14.135951740739774,
+          "angle": -31.965718750796967,
+          "localRotation": 133.053384092528,
+          "limits": null
+        },
+        "near-hand": {
+          "boneId": "near-hand",
+          "x": 21,
+          "y": 17,
+          "angle": 0,
+          "localRotation": 31.965718750796967,
+          "limits": null
+        }
+      }
+    },
+    {
+      "frame": 14,
+      "name": "pour-end",
+      "hip": 1,
+      "flex": 1,
+      "hand": [
+        21,
+        17
+      ],
+      "tilt": 55,
+      "spray": 2,
+      "duration": 130,
+      "spout": [
+        28,
+        25
+      ],
+      "hash": "ed24e8b147f86af43af973143c5baf9bc4c95f117e1cc9b57444bfd119256ba7",
+      "bounds": {
+        "x": 12,
+        "y": 4,
+        "w": 18,
+        "h": 27
+      },
+      "bodyComponents": [
+        231
+      ],
+      "equipmentBodyComponents": [
+        265
+      ],
+      "fxPixels": 6,
+      "fxComponents": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "visibleToolPixels": 54,
+      "visiblePalmPixels": 12,
+      "contacts": [
+        {
+          "chainId": "near-grip",
+          "target": [
+            21,
+            17
+          ],
+          "actual": [
+            21,
+            17
+          ],
+          "error": 0
+        },
+        {
+          "chainId": "far-grip",
+          "target": [
+            17,
+            19
+          ],
+          "actual": [
+            17,
+            19
+          ],
+          "error": 0
+        },
+        {
+          "chainId": "near-plant",
+          "target": [
+            16,
+            28
+          ],
+          "actual": [
+            15.999999999999998,
+            28
+          ],
+          "error": 1.7763568394002505e-15
+        },
+        {
+          "chainId": "far-plant",
+          "target": [
+            16,
+            24
+          ],
+          "actual": [
+            16,
+            24
+          ],
+          "error": 0
+        }
+      ],
+      "solved": {
+        "root": {
+          "boneId": "root",
+          "x": 16,
+          "y": 28,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "hips": {
+          "boneId": "hips",
+          "x": 16,
+          "y": 20,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "torso": {
+          "boneId": "torso",
+          "x": 17,
+          "y": 14,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "head": {
+          "boneId": "head",
+          "x": 17,
+          "y": 8,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "far-thigh": {
+          "boneId": "far-thigh",
+          "x": 16,
+          "y": 19,
+          "angle": 33.55730976192072,
+          "localRotation": 33.55730976192072,
+          "limits": null
+        },
+        "far-shin": {
+          "boneId": "far-shin",
+          "x": 14.3416876048223,
+          "y": 21.5,
+          "angle": -33.55730976192072,
+          "localRotation": -67.11461952384144,
+          "limits": null
+        },
+        "far-foot": {
+          "boneId": "far-foot",
+          "x": 16,
+          "y": 24,
+          "angle": 0,
+          "localRotation": 33.55730976192072,
+          "limits": null
+        },
+        "far-upper-arm": {
+          "boneId": "far-upper-arm",
+          "x": 17,
+          "y": 12,
+          "angle": 40.36759354418558,
+          "localRotation": 40.36759354418558,
+          "limits": null
+        },
+        "far-forearm": {
+          "boneId": "far-forearm",
+          "x": 15.056932784466364,
+          "y": 14.285714285714285,
+          "angle": -11.089847915076945,
+          "localRotation": -51.457441459262526,
+          "limits": null
+        },
+        "far-hand": {
+          "boneId": "far-hand",
+          "x": 17,
+          "y": 19,
+          "angle": 0,
+          "localRotation": 11.089847915076945,
+          "limits": null
+        },
+        "near-thigh": {
+          "boneId": "near-thigh",
+          "x": 16,
+          "y": 22,
+          "angle": -26.38432974940796,
+          "localRotation": -26.38432974940796,
+          "limits": null
+        },
+        "near-shin": {
+          "boneId": "near-shin",
+          "x": 17.777560750641793,
+          "y": 25.583333333333332,
+          "angle": 36.336057514613934,
+          "localRotation": 62.720387264021895,
+          "limits": null
+        },
+        "near-foot": {
+          "boneId": "near-foot",
+          "x": 15.999999999999998,
+          "y": 28,
+          "angle": 0,
+          "localRotation": -36.336057514613934,
+          "limits": null
+        },
+        "near-upper-arm": {
+          "boneId": "near-upper-arm",
+          "x": 17,
+          "y": 18,
+          "angle": -165.01910284332496,
+          "localRotation": -165.01910284332496,
+          "limits": null
+        },
+        "near-forearm": {
+          "boneId": "near-forearm",
+          "x": 18.033987935184943,
+          "y": 14.135951740739774,
+          "angle": -31.965718750796967,
+          "localRotation": 133.053384092528,
+          "limits": null
+        },
+        "near-hand": {
+          "boneId": "near-hand",
+          "x": 21,
+          "y": 17,
+          "angle": 0,
+          "localRotation": 31.965718750796967,
+          "limits": null
+        }
+      }
+    },
+    {
+      "frame": 15,
+      "name": "return",
+      "hip": 0,
+      "flex": 0,
+      "hand": [
+        20,
+        19
+      ],
+      "tilt": 30,
+      "duration": 145,
+      "spout": [
+        28,
+        22
+      ],
+      "hash": "11e723a6c80a2bb843cb4c9840eecde0eb03750397a8f0ed3dd4c9ec5bcf0e32",
+      "bounds": {
+        "x": 11,
+        "y": 2,
+        "w": 18,
+        "h": 29
+      },
+      "bodyComponents": [
+        241
+      ],
+      "equipmentBodyComponents": [
+        283
+      ],
+      "fxPixels": 0,
+      "fxComponents": [],
+      "visibleToolPixels": 58,
+      "visiblePalmPixels": 12,
+      "contacts": [
+        {
+          "chainId": "near-grip",
+          "target": [
+            20,
+            19
+          ],
+          "actual": [
+            20,
+            19
+          ],
+          "error": 0
+        },
+        {
+          "chainId": "far-grip",
+          "target": [
+            17,
+            18
+          ],
+          "actual": [
+            17,
+            18
+          ],
+          "error": 0
+        },
+        {
+          "chainId": "near-plant",
+          "target": [
+            16,
+            28
+          ],
+          "actual": [
+            16,
+            28
+          ],
+          "error": 0
+        },
+        {
+          "chainId": "far-plant",
+          "target": [
+            16,
+            24
+          ],
+          "actual": [
+            16,
+            24
+          ],
+          "error": 0
+        }
+      ],
+      "solved": {
+        "root": {
+          "boneId": "root",
+          "x": 16,
+          "y": 28,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "hips": {
+          "boneId": "hips",
+          "x": 16,
+          "y": 19,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "torso": {
+          "boneId": "torso",
+          "x": 16,
+          "y": 12,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "head": {
+          "boneId": "head",
+          "x": 16,
+          "y": 6,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "far-thigh": {
+          "boneId": "far-thigh",
+          "x": 16,
+          "y": 18,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "far-shin": {
+          "boneId": "far-shin",
+          "x": 16,
+          "y": 21,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "far-foot": {
+          "boneId": "far-foot",
+          "x": 16,
+          "y": 24,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "far-upper-arm": {
+          "boneId": "far-upper-arm",
+          "x": 16,
+          "y": 10,
+          "angle": 1.6538884343610286e-13,
+          "localRotation": 1.6538884343610286e-13,
+          "limits": null
+        },
+        "far-forearm": {
+          "boneId": "far-forearm",
+          "x": 15.999999999999991,
+          "y": 13,
+          "angle": -1.0177774980683254e-13,
+          "localRotation": -2.671665932429354e-13,
+          "limits": null
+        },
+        "far-hand": {
+          "boneId": "far-hand",
+          "x": 17,
+          "y": 18,
+          "angle": 0,
+          "localRotation": 1.0177774980683254e-13,
+          "limits": null
+        },
+        "near-thigh": {
+          "boneId": "near-thigh",
+          "x": 16,
+          "y": 21,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "near-shin": {
+          "boneId": "near-shin",
+          "x": 16,
+          "y": 25,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "near-foot": {
+          "boneId": "near-foot",
+          "x": 16,
+          "y": 28,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "near-upper-arm": {
+          "boneId": "near-upper-arm",
+          "x": 16,
+          "y": 16,
+          "angle": -106.26020470831196,
+          "localRotation": -106.26020470831196,
+          "limits": null
+        },
+        "near-forearm": {
+          "boneId": "near-forearm",
+          "x": 19.84,
+          "y": 14.879999999999999,
+          "angle": 11.812282227540997,
+          "localRotation": 118.07248693585296,
+          "limits": null
+        },
+        "near-hand": {
+          "boneId": "near-hand",
+          "x": 20,
+          "y": 19,
+          "angle": 0,
+          "localRotation": -11.812282227540997,
+          "limits": null
+        }
+      }
+    },
+    {
+      "frame": 16,
+      "name": "ready-end",
+      "hip": 0,
+      "flex": 0,
+      "hand": [
+        20,
+        22
+      ],
+      "tilt": 0,
+      "duration": 180,
+      "spout": [
+        28,
+        23
+      ],
+      "hash": "b38f3abc7b6d87f061c7606964efcab8d462cc3fa393b503afe71dab28af2585",
+      "bounds": {
+        "x": 11,
+        "y": 2,
+        "w": 18,
+        "h": 29
+      },
+      "bodyComponents": [
+        250
+      ],
+      "equipmentBodyComponents": [
+        297
+      ],
+      "fxPixels": 0,
+      "fxComponents": [],
+      "visibleToolPixels": 57,
+      "visiblePalmPixels": 12,
+      "contacts": [
+        {
+          "chainId": "near-grip",
+          "target": [
+            20,
+            22
+          ],
+          "actual": [
+            20,
+            22
+          ],
+          "error": 0
+        },
+        {
+          "chainId": "far-grip",
+          "target": [
+            17,
+            18
+          ],
+          "actual": [
+            17,
+            18
+          ],
+          "error": 0
+        },
+        {
+          "chainId": "near-plant",
+          "target": [
+            16,
+            28
+          ],
+          "actual": [
+            16,
+            28
+          ],
+          "error": 0
+        },
+        {
+          "chainId": "far-plant",
+          "target": [
+            16,
+            24
+          ],
+          "actual": [
+            16,
+            24
+          ],
+          "error": 0
+        }
+      ],
+      "solved": {
+        "root": {
+          "boneId": "root",
+          "x": 16,
+          "y": 28,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "hips": {
+          "boneId": "hips",
+          "x": 16,
+          "y": 19,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "torso": {
+          "boneId": "torso",
+          "x": 16,
+          "y": 12,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "head": {
+          "boneId": "head",
+          "x": 16,
+          "y": 6,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "far-thigh": {
+          "boneId": "far-thigh",
+          "x": 16,
+          "y": 18,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "far-shin": {
+          "boneId": "far-shin",
+          "x": 16,
+          "y": 21,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "far-foot": {
+          "boneId": "far-foot",
+          "x": 16,
+          "y": 24,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "far-upper-arm": {
+          "boneId": "far-upper-arm",
+          "x": 16,
+          "y": 10,
+          "angle": 1.6538884343610286e-13,
+          "localRotation": 1.6538884343610286e-13,
+          "limits": null
+        },
+        "far-forearm": {
+          "boneId": "far-forearm",
+          "x": 15.999999999999991,
+          "y": 13,
+          "angle": -1.0177774980683254e-13,
+          "localRotation": -2.671665932429354e-13,
+          "limits": null
+        },
+        "far-hand": {
+          "boneId": "far-hand",
+          "x": 17,
+          "y": 18,
+          "angle": 0,
+          "localRotation": 1.0177774980683254e-13,
+          "limits": null
+        },
+        "near-thigh": {
+          "boneId": "near-thigh",
+          "x": 16,
+          "y": 21,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "near-shin": {
+          "boneId": "near-shin",
+          "x": 16,
+          "y": 25,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "near-foot": {
+          "boneId": "near-foot",
+          "x": 16,
+          "y": 28,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        "near-upper-arm": {
+          "boneId": "near-upper-arm",
+          "x": 16,
+          "y": 16,
+          "angle": -61.55480635426952,
+          "localRotation": -61.55480635426952,
+          "limits": null
+        },
+        "near-forearm": {
+          "boneId": "near-forearm",
+          "x": 19.51709254954378,
+          "y": 17.90527163363748,
+          "angle": 7.310194503132753,
+          "localRotation": 68.86500085740228,
+          "limits": null
+        },
+        "near-hand": {
+          "boneId": "near-hand",
+          "x": 20,
+          "y": 22,
+          "angle": 0,
+          "localRotation": -7.310194503132753,
+          "limits": null
+        }
+      }
+    }
+  ]
+}

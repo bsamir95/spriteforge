@@ -1,0 +1,206 @@
+{
+  "projectHash": "5f8c184cc96232ff421008dc40444bb729e15f4fbcc2453afca49f66eb21a3b0",
+  "actualFrames": 8,
+  "sourceEightStructurallyExact": true,
+  "oldNineCompositesExact": true,
+  "restOffsetsExact": true,
+  "isolatedBootMasksExact": true,
+  "nativePrimitiveOutside": 0,
+  "minCanvasMargin": 1,
+  "heldVisiblePalmContacts": 8,
+  "pourOnlyFXFrames": 3,
+  "measuredToolAngles": {
+    "0": 7.125016348901798,
+    "30": 20.556045219583464,
+    "55": 48.81407483429035
+  },
+  "threeNativeToolSilhouettes": 3,
+  "fullAlphaOnly": true,
+  "bodyConnectedAll": true,
+  "bodyAndCanConnectedAll": true,
+  "events": [
+    {
+      "frame": 12,
+      "event": "pour",
+      "wet": true
+    }
+  ],
+  "maxProjectedArmLegLengthDrift": 2.220446049250313e-15,
+  "maxContinuousIkError": 1.7763568394002505e-15,
+  "zipProof": {
+    "tag": "water",
+    "frames": 8,
+    "exact": true,
+    "loop": false
+  },
+  "records": [
+    {
+      "frame": 9,
+      "name": "ready",
+      "tiltState": 0,
+      "measuredSpoutAngle": 7.125016348901798,
+      "spout": [
+        28,
+        23
+      ],
+      "visibleToolPixels": 57,
+      "visiblePalmPixels": 12,
+      "visibleWaterPixels": 0,
+      "fxComponents": [],
+      "event": null,
+      "bodyConnected": true,
+      "bodyWithCanConnected": true,
+      "footMasksExact": true,
+      "margin": 1
+    },
+    {
+      "frame": 10,
+      "name": "raise",
+      "tiltState": 0,
+      "measuredSpoutAngle": 7.125016348901798,
+      "spout": [
+        28,
+        20
+      ],
+      "visibleToolPixels": 57,
+      "visiblePalmPixels": 12,
+      "visibleWaterPixels": 0,
+      "fxComponents": [],
+      "event": null,
+      "bodyConnected": true,
+      "bodyWithCanConnected": true,
+      "footMasksExact": true,
+      "margin": 1
+    },
+    {
+      "frame": 11,
+      "name": "tip",
+      "tiltState": 30,
+      "measuredSpoutAngle": 20.556045219583464,
+      "spout": [
+        29,
+        21
+      ],
+      "visibleToolPixels": 58,
+      "visiblePalmPixels": 12,
+      "visibleWaterPixels": 0,
+      "fxComponents": [],
+      "event": null,
+      "bodyConnected": true,
+      "bodyWithCanConnected": true,
+      "footMasksExact": true,
+      "margin": 1
+    },
+    {
+      "frame": 12,
+      "name": "pour-start",
+      "tiltState": 55,
+      "measuredSpoutAngle": 48.81407483429035,
+      "spout": [
+        28,
+        25
+      ],
+      "visibleToolPixels": 54,
+      "visiblePalmPixels": 12,
+      "visibleWaterPixels": 8,
+      "fxComponents": [
+        5,
+        1,
+        1,
+        1
+      ],
+      "event": "pour",
+      "bodyConnected": true,
+      "bodyWithCanConnected": true,
+      "footMasksExact": true,
+      "margin": 1
+    },
+    {
+      "frame": 13,
+      "name": "pour-flow",
+      "tiltState": 55,
+      "measuredSpoutAngle": 48.81407483429035,
+      "spout": [
+        28,
+        25
+      ],
+      "visibleToolPixels": 54,
+      "visiblePalmPixels": 12,
+      "visibleWaterPixels": 7,
+      "fxComponents": [
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "event": null,
+      "bodyConnected": true,
+      "bodyWithCanConnected": true,
+      "footMasksExact": true,
+      "margin": 1
+    },
+    {
+      "frame": 14,
+      "name": "pour-end",
+      "tiltState": 55,
+      "measuredSpoutAngle": 48.81407483429035,
+      "spout": [
+        28,
+        25
+      ],
+      "visibleToolPixels": 54,
+      "visiblePalmPixels": 12,
+      "visibleWaterPixels": 6,
+      "fxComponents": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "event": null,
+      "bodyConnected": true,
+      "bodyWithCanConnected": true,
+      "footMasksExact": true,
+      "margin": 1
+    },
+    {
+      "frame": 15,
+      "name": "return",
+      "tiltState": 30,
+      "measuredSpoutAngle": 20.556045219583464,
+      "spout": [
+        28,
+        22
+      ],
+      "visibleToolPixels": 58,
+      "visiblePalmPixels": 12,
+      "visibleWaterPixels": 0,
+      "fxComponents": [],
+      "event": null,
+      "bodyConnected": true,
+      "bodyWithCanConnected": true,
+      "footMasksExact": true,
+      "margin": 1
+    },
+    {
+      "frame": 16,
+      "name": "ready-end",
+      "tiltState": 0,
+      "measuredSpoutAngle": 7.125016348901798,
+      "spout": [
+        28,
+        23
+      ],
+      "visibleToolPixels": 57,
+      "visiblePalmPixels": 12,
+      "visibleWaterPixels": 0,
+      "fxComponents": [],
+      "event": null,
+      "bodyConnected": true,
+      "bodyWithCanConnected": true,
+      "footMasksExact": true,
+      "margin": 1
+    }
+  ]
+}

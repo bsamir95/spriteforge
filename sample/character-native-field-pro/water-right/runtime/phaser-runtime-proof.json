@@ -1,0 +1,68 @@
+{
+  "clipCount": 3,
+  "frameCount": 17,
+  "fullActualPlayback": true,
+  "textureRectsExact": true,
+  "frameDurationExact": true,
+  "missedClips": [],
+  "clips": [
+    {
+      "clip": "clip_12_2c17b3b7-36a_idle",
+      "tag": "idle",
+      "direction": "right",
+      "frames": 1,
+      "loop": true,
+      "order": [
+        0
+      ],
+      "missing": [],
+      "durationMs": 200,
+      "events": []
+    },
+    {
+      "clip": "clip_12_2c17b3b7-36a_water",
+      "tag": "water",
+      "direction": "right",
+      "frames": 8,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 1210,
+      "events": [
+        {
+          "position": 3,
+          "event": "pour"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_2c17b3b7-36a_walk",
+      "tag": "walk",
+      "direction": "right",
+      "frames": 8,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 800,
+      "events": []
+    }
+  ]
+}

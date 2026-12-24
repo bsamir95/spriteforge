@@ -1,0 +1,31 @@
+{
+  "sourceHash": "5f8c184cc96232ff421008dc40444bb729e15f4fbcc2453afca49f66eb21a3b0",
+  "assetId": "2c17b3b7-36a",
+  "canvas": [
+    32,
+    32
+  ],
+  "direction": "right",
+  "tags": [
+    {
+      "tag": "idle",
+      "count": 1,
+      "loop": true
+    },
+    {
+      "tag": "walk",
+      "count": 8,
+      "loop": true
+    },
+    {
+      "tag": "water",
+      "count": 8,
+      "loop": false
+    }
+  ],
+  "frames": 17,
+  "allNativeLayerRenders": 306,
+  "portableExact": true,
+  "sourceUnchanged": true,
+  "engineParity": true
+}
