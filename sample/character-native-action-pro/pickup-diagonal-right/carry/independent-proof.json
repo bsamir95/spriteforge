@@ -1,0 +1,196 @@
+{
+  "projectHash": "dc7fccf9e396c76396338aca7a008d263940dfbb0b7f7d9afcb15977cdac1cbb",
+  "sourcePickupStructurallyExact": true,
+  "old21FramesExact": true,
+  "firstCarryIdleEqualsPickupHold": true,
+  "actualFrames": 12,
+  "visiblePalms": 24,
+  "visibleSupportSamplesIncludingLoop": 9,
+  "visibleRasterWorldDrift": {
+    "near": 0.7905694150420933,
+    "far": 0.7097039216746368
+  },
+  "unknownSupportSamples": {
+    "near": 0,
+    "far": 1
+  },
+  "continuousGroundDrift": {
+    "near": 0,
+    "far": 5.0242958677880805e-15
+  },
+  "heldGripRelativeToCrateExact": true,
+  "maxProjectedArmLegLengthDrift": 1.7763568394002505e-15,
+  "maxContinuousIkError": 5.0242958677880805e-15,
+  "zipProof": [
+    {
+      "tag": "carry-idle",
+      "frames": 4,
+      "exact": true,
+      "loop": true
+    },
+    {
+      "tag": "carry-walk",
+      "frames": 8,
+      "exact": true,
+      "loop": true
+    }
+  ],
+  "rows": [
+    {
+      "frame": 21,
+      "tag": "carry-idle",
+      "index": 0,
+      "palms": [
+        true,
+        true
+      ],
+      "visibleBootPixels": [
+        23,
+        23
+      ]
+    },
+    {
+      "frame": 22,
+      "tag": "carry-idle",
+      "index": 1,
+      "palms": [
+        true,
+        true
+      ],
+      "visibleBootPixels": [
+        23,
+        23
+      ]
+    },
+    {
+      "frame": 23,
+      "tag": "carry-idle",
+      "index": 2,
+      "palms": [
+        true,
+        true
+      ],
+      "visibleBootPixels": [
+        23,
+        23
+      ]
+    },
+    {
+      "frame": 24,
+      "tag": "carry-idle",
+      "index": 3,
+      "palms": [
+        true,
+        true
+      ],
+      "visibleBootPixels": [
+        23,
+        23
+      ]
+    },
+    {
+      "frame": 25,
+      "tag": "carry-walk",
+      "index": 0,
+      "palms": [
+        true,
+        true
+      ],
+      "visibleBootPixels": [
+        23,
+        23
+      ]
+    },
+    {
+      "frame": 26,
+      "tag": "carry-walk",
+      "index": 1,
+      "palms": [
+        true,
+        true
+      ],
+      "visibleBootPixels": [
+        23,
+        19
+      ]
+    },
+    {
+      "frame": 27,
+      "tag": "carry-walk",
+      "index": 2,
+      "palms": [
+        true,
+        true
+      ],
+      "visibleBootPixels": [
+        23,
+        22
+      ]
+    },
+    {
+      "frame": 28,
+      "tag": "carry-walk",
+      "index": 3,
+      "palms": [
+        true,
+        true
+      ],
+      "visibleBootPixels": [
+        23,
+        18
+      ]
+    },
+    {
+      "frame": 29,
+      "tag": "carry-walk",
+      "index": 4,
+      "palms": [
+        true,
+        true
+      ],
+      "visibleBootPixels": [
+        23,
+        15
+      ]
+    },
+    {
+      "frame": 30,
+      "tag": "carry-walk",
+      "index": 5,
+      "palms": [
+        true,
+        true
+      ],
+      "visibleBootPixels": [
+        23,
+        13
+      ]
+    },
+    {
+      "frame": 31,
+      "tag": "carry-walk",
+      "index": 6,
+      "palms": [
+        true,
+        true
+      ],
+      "visibleBootPixels": [
+        23,
+        19
+      ]
+    },
+    {
+      "frame": 32,
+      "tag": "carry-walk",
+      "index": 7,
+      "palms": [
+        true,
+        true
+      ],
+      "visibleBootPixels": [
+        23,
+        23
+      ]
+    }
+  ]
+}
