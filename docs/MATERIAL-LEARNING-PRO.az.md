@@ -94,3 +94,15 @@ SPRITEFORGE_TEST_PYTHON=.venv-python-analysis/bin/python node --test tests/mater
 ```
 
 Sabit saxlanmış editable arxivlərdən iki faktiki extraction və təlim nəticəsi (dataset.json, weights.json, evaluation.json, holdout.png) byte-identical. 4/4 focused test (Python həqiqətən işə düşdü; mask alpha, source identity, səhv weights, ölçü və existing-output qorunması yoxlandı). V3 sübutları: `sample/material-learning-pro/research-v3/` (holdout, original guided native sheet, report/weights, candidate mask/inference), `sample/material-learning-pro/v3-fixtures/` (orijinal editable fixture-lər). Məqsəd: indi annotasiyaların keyfiyyətini və real müstəqil obyekt ailələrinin sayını artırmaq; təxminlər qəbul edilməyən yerdə manual guided axınla işləmək, yeni dataset olmadan eyni holdout-da yenidən hiperparametr tənzimləyib “yeni test” kimi göstərməmək.
+
+### Zəif hissəyə başqa yanaşma: müstəqil ailə şahidləri (yalnız validation)
+
+V3 holdout artıq açıqlandığına görə modelin nəticəsinə baxıb həmin test üzərində ikinci optimallaşdırma edilmədi. Fərqli qeyri-parametrik üsul `validate-family-retrieval.py`: eyni 29 göstərici, hər material+təlim ailəsindən maksimum 24 real piksel prototipi; iki müstəqil ailə uyğunluğunu tələb edən ikinci ən yaxın məsafə. Bir keramika ailəsi olduğuna görə bu material ümumiyyətlə təklif edilmir. Məsafə və margin yalnız validation dəstindən kalibrasiya olunur, test piksel faylları oxunmur. V3 test faylları olmayan ayrıca qovluqda təkrar icra edildi və bütün nəticə JSON byte-identical oldu.
+
+| Yalnız validation | V3 MLP | Alternativ retrieval |
+|---|---:|---:|
+| Accepted precision | 84,28% | 92,87% |
+| Coverage | 36,80% | 10,30% |
+| Açıq unsupported false acceptance | 34,02% | 2,87% |
+
+Alternativ daha ehtiyatlıdır, lakin demək olar on pikseldən doqquzundan imtina edir; coverage gate-i keçmir. Bu yeni holdout-da yaxşılaşma iddiası deyil. Yeni tədqiqat namizədini production-a buraxmamaq və mövcud insan işarəli Reference Studio axınını istifadə etmək qərarı qüvvədədir. `family-retrieval-validation.json` və ayrıca focused contract test (1/1) sübutdur. Yeni gerçək material ailələri hazırlanmadan daha çox hiperparametr sınağı üçün V3-ü “gizli test” saymaq olmaz.

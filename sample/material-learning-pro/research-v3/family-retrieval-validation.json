@@ -1,0 +1,404 @@
+{
+  "scope": "validation-only alternative; no V3 test raster, labels or scores used for selection; no independent performance or production claim",
+  "method": "normalized local features with bounded actual train points and second-nearest independent family witness",
+  "familyMinimum": 2,
+  "prototypeCapPerFamilyAndLabel": 24,
+  "trainFamilies": {
+    "wood": 10,
+    "stone": 7,
+    "vegetation": 8,
+    "cloth": 4,
+    "metal": 3,
+    "ceramic": 1,
+    "out-of-scope": 3
+  },
+  "ineligibleLabels": [
+    "ceramic"
+  ],
+  "trainExamples": [
+    "alder",
+    "alder",
+    "broadleaf",
+    "quiet-rock",
+    "soil",
+    "slate",
+    "sandstone",
+    "slate",
+    "ruin",
+    "market",
+    "logs",
+    "undergrowth",
+    "palm",
+    "fence",
+    "fence",
+    "pottery",
+    "copper-can",
+    "canvas-shelter",
+    "iron-lantern",
+    "sand-ground",
+    "warm-flagstone",
+    "stone-planter",
+    "waymarker",
+    "bridge",
+    "agave",
+    "produce-crates",
+    "pottery",
+    "fence"
+  ],
+  "validationExamples": [
+    "granite",
+    "cart",
+    "juniper",
+    "herbalist",
+    "linen-banner",
+    "bellows",
+    "cart",
+    "new-wash-basin"
+  ],
+  "uncalibratedValidation": {
+    "pixels": 7971,
+    "materialPixels": 7483,
+    "coverage": 0.9991981825471068,
+    "acceptedAccuracy": 0.6529817953546767,
+    "rawMaterialAccuracy": 0.6950420954162769,
+    "macroF1": 0.38641425014479447,
+    "unsupportedPixels": 488,
+    "unsupportedFalseAccepted": 488,
+    "unsupportedFalseAcceptance": 1.0,
+    "confusion": [
+      [
+        4058,
+        23,
+        12,
+        99,
+        3,
+        0,
+        3
+      ],
+      [
+        5,
+        493,
+        6,
+        7,
+        0,
+        0,
+        0
+      ],
+      [
+        14,
+        42,
+        558,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        693,
+        665,
+        82,
+        86,
+        40,
+        0,
+        3
+      ],
+      [
+        27,
+        111,
+        0,
+        6,
+        6,
+        0,
+        0
+      ],
+      [
+        0,
+        405,
+        0,
+        36,
+        0,
+        0,
+        0
+      ],
+      [
+        339,
+        29,
+        17,
+        103,
+        0,
+        0,
+        0
+      ]
+    ],
+    "perClass": {
+      "wood": {
+        "support": 4198,
+        "precision": 0.7901090342679128,
+        "recall": 0.9666507860886137,
+        "f1": 0.8695093207628027
+      },
+      "stone": {
+        "support": 511,
+        "precision": 0.27884615384615385,
+        "recall": 0.9647749510763209,
+        "f1": 0.43264589732338743
+      },
+      "vegetation": {
+        "support": 614,
+        "precision": 0.8266666666666667,
+        "recall": 0.9087947882736156,
+        "f1": 0.8657874321179209
+      },
+      "cloth": {
+        "support": 1569,
+        "precision": 0.2551928783382789,
+        "recall": 0.05481198215423837,
+        "f1": 0.09024134312696747
+      },
+      "metal": {
+        "support": 150,
+        "precision": 0.12244897959183673,
+        "recall": 0.04,
+        "f1": 0.06030150753768844
+      },
+      "ceramic": {
+        "support": 441,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  "chosenDistanceSquared": 3.4857444763183594,
+  "chosenMargin": 0.3,
+  "selectedValidation": {
+    "pixels": 7971,
+    "materialPixels": 7483,
+    "coverage": 0.10303354269677936,
+    "acceptedAccuracy": 0.9286624203821656,
+    "rawMaterialAccuracy": 0.0974208205265268,
+    "macroF1": 0.1368405414197831,
+    "unsupportedPixels": 488,
+    "unsupportedFalseAccepted": 14,
+    "unsupportedFalseAcceptance": 0.028688524590163935,
+    "confusion": [
+      [
+        530,
+        0,
+        0,
+        3,
+        0,
+        0,
+        3665
+      ],
+      [
+        4,
+        121,
+        3,
+        0,
+        0,
+        0,
+        383
+      ],
+      [
+        0,
+        6,
+        78,
+        0,
+        0,
+        0,
+        530
+      ],
+      [
+        17,
+        7,
+        0,
+        0,
+        0,
+        0,
+        1545
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        148
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        441
+      ],
+      [
+        14,
+        0,
+        0,
+        0,
+        0,
+        0,
+        474
+      ]
+    ],
+    "perClass": {
+      "wood": {
+        "support": 4198,
+        "precision": 0.9380530973451328,
+        "recall": 0.126250595521677,
+        "f1": 0.22254881377283225
+      },
+      "stone": {
+        "support": 511,
+        "precision": 0.8897058823529411,
+        "recall": 0.23679060665362034,
+        "f1": 0.3740340030911901
+      },
+      "vegetation": {
+        "support": 614,
+        "precision": 0.9629629629629629,
+        "recall": 0.1270358306188925,
+        "f1": 0.22446043165467627
+      },
+      "cloth": {
+        "support": 1569,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "metal": {
+        "support": 150,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "ceramic": {
+        "support": 441,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  "calibrationPassed": false,
+  "mlpV3SelectedValidation": {
+    "pixels": 7971,
+    "materialPixels": 7483,
+    "coverage": 0.3680342108779901,
+    "acceptedAccuracy": 0.8428082191780822,
+    "rawMaterialAccuracy": 0.328878791928371,
+    "macroF1": 0.3046844416666831,
+    "unsupportedPixels": 488,
+    "unsupportedFalseAccepted": 166,
+    "unsupportedFalseAcceptance": 0.3401639344262295,
+    "confusion": [
+      [
+        1781,
+        0,
+        0,
+        5,
+        4,
+        1,
+        2407
+      ],
+      [
+        0,
+        99,
+        2,
+        0,
+        3,
+        0,
+        407
+      ],
+      [
+        0,
+        0,
+        543,
+        0,
+        0,
+        0,
+        71
+      ],
+      [
+        14,
+        122,
+        44,
+        33,
+        43,
+        0,
+        1313
+      ],
+      [
+        4,
+        1,
+        0,
+        0,
+        5,
+        0,
+        140
+      ],
+      [
+        0,
+        33,
+        0,
+        17,
+        0,
+        0,
+        391
+      ],
+      [
+        147,
+        0,
+        3,
+        2,
+        0,
+        14,
+        322
+      ]
+    ],
+    "perClass": {
+      "wood": {
+        "support": 4198,
+        "precision": 0.9152106885919835,
+        "recall": 0.42424964268699383,
+        "f1": 0.5797526041666666
+      },
+      "stone": {
+        "support": 511,
+        "precision": 0.38823529411764707,
+        "recall": 0.19373776908023482,
+        "f1": 0.2584856396866841
+      },
+      "vegetation": {
+        "support": 614,
+        "precision": 0.9172297297297297,
+        "recall": 0.8843648208469055,
+        "f1": 0.900497512437811
+      },
+      "cloth": {
+        "support": 1569,
+        "precision": 0.5789473684210527,
+        "recall": 0.021032504780114723,
+        "f1": 0.04059040590405904
+      },
+      "metal": {
+        "support": 150,
+        "precision": 0.09090909090909091,
+        "recall": 0.03333333333333333,
+        "f1": 0.04878048780487805
+      },
+      "ceramic": {
+        "support": 441,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  "status": "research-validation-only"
+}
