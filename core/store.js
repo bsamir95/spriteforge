@@ -166,10 +166,17 @@ export class Store {
     return id
   }
   pixels(a, id) {
-    const buf = this.db.prepare('SELECT data FROM blobs WHERE id=?').get(id)
-    check(buf, 'Missing pixel data')
-    const data = inflateRawSync(buf.data)
-    check(data.length === a.width * a.height * 4, 'Mismatched pixel dimensions')
+    const area = a.width * a.height
+    check(Number.isSafeInteger(a.width) && Number.isSafeInteger(a.height) && a.width > 0 && a.height > 0 && area <= 16777216, 'Invalid pixel dimensions')
+    const expected = area * 4
+    const buf = this.db.prepare('SELECT data FROM blobs WHERE id=? AND length(data)<=?').get(id, expected + 65536)
+    check(buf, 'Missing pixel data or oversized compressed blob')
+    let inflated
+    try { inflated = inflateRawSync(buf.data, { maxOutputLength: expected, info: true }) }
+    catch { check(false, 'Invalid or oversized compressed pixel data') }
+    const data = inflated.buffer
+    check(inflated.engine.bytesWritten === buf.data.length && data.length === expected, 'Mismatched pixel dimensions or trailing compressed data')
+    check(digest(data) === id, 'Invalid pixel data digest')
     return { w: a.width, h: a.height, data }
   }
   layer(name, image) {
