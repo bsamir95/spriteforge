@@ -36,7 +36,16 @@ function contrast(im,mask,mapping,cache){
  return {distinctEdges,collapsedEdges,strongEdges,collapsedStrongEdges,reversedStrongEdges,
   collapsedStrongFraction:round(collapsedStrongEdges/(strongEdges||1))}
 }
-export function optimizeMaterialDetail(im,mask,base,detail,baseline,mode){
+// Guarded contact reviews also treat perceptually near-equal tones as a
+// collapse; the existing exact-RGB legacy metrics remain unchanged.
+export function measureInternalStrongCollapse(im,mask,mapping){
+ let count=0
+ const cache=new Map()
+ const l=n=>{if(!cache.has(n))cache.set(n,L(n));return cache.get(n)}
+ pairs(im,mask,(a,b)=>{if(Math.abs(l(a)-l(b))>=STRONG&&Math.abs(l(mapping.get(a))-l(mapping.get(b)))<.005)count++})
+ return count
+}
+export function optimizeMaterialDetail(im,mask,base,detail,baseline,mode,contactLimits){
  validate(im,mask,base,detail)
  check(mode==='relative-lightness'||mode==='absolute-lightness','Choose a resolved material tone mode')
  const counts=new Map(),light=new Map()
@@ -75,6 +84,14 @@ export function optimizeMaterialDetail(im,mask,base,detail,baseline,mode){
   for(let i=0;i<n;i++)p[i+1]=p[i]+rows[i].pixels*((desired[i][0]-l)**2+.35*((desired[i][1]-a)**2+(desired[i][2]-b)**2))
   return p
  })
+ // Optional constraints are per native source tone against fixed visible
+ // contacts. Prefix counts exclude invalid contiguous bins without modifying
+ // costs, tie-breaking or old default assignment.
+ const blocked=contactLimits?labs.map(([l])=>{
+  const p=new Uint32Array(n+1)
+  for(let i=0;i<n;i++){const range=contactLimits.get(rows[i].n);p[i+1]=p[i]+(range&&(l<range[0]||l>range[1])?1:0)}
+  return p
+ }):null
  let prev=new Float64Array(n+1).fill(Infinity);prev[0]=0;const trace=[]
  for(let k=0;k<m;k++){
   const next=new Float64Array(n+1).fill(Infinity),p=new Int32Array(n+1)
@@ -83,12 +100,13 @@ export function optimizeMaterialDetail(im,mask,base,detail,baseline,mode){
    // artificial lightness difference merely from arbitrary RGB tie order.
    if(start>0&&start<n&&Math.abs(rows[start].l-rows[start-1].l)<=1e-7)continue
    if(end>0&&end<n&&Math.abs(rows[end].l-rows[end-1].l)<=1e-7)continue
+   if(blocked&&blocked[k][end]!==blocked[k][start])continue
    const v=prev[start]+pref[k][end]-pref[k][start]+EDGE_PENALTY*internal[start][end]
    if(v<next[end]-1e-12){next[end]=v;p[end]=start}
   }
   trace.push(p);prev=next
  }
- check(Number.isFinite(prev[n]),'No exact ordered detail palette assignment is available')
+ check(Number.isFinite(prev[n]),contactLimits?'No ordered detail palette assignment can preserve the reviewed strong fixed contacts':'No exact ordered detail palette assignment is available')
  const mapping=new Map();let end=n
  for(let k=m-1;k>=0;k--){const start=trace[k][end];for(let i=start;i<end;i++)mapping.set(rows[i].n,detail[k]);end=start}
  check(end===0&&mapping.size===n,'Detail palette assignment is incomplete')

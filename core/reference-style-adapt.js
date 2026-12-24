@@ -9,12 +9,12 @@ import {materialRasterTarget} from './material-samples.js'
 import {protectedRasterMask} from './protected-regions.js'
 import {mergedRampEdges} from './material-ramp.js'
 import {oklab,rgbNumber,rgbHex} from './adaptive-palette.js'
-import {optimizeMaterialDetail} from './material-detail-mapping.js'
+import {optimizeMaterialDetail,measureInternalStrongCollapse} from './material-detail-mapping.js'
 
 const part=z.strictObject({layerId:id,projectMaterial:z.enum(Object.keys(materials)),
  pinnedColors:z.array(rgb).max(32).default([]),outlineColors:z.array(rgb).max(16).default([]),
  mode:z.enum(['auto','absolute-lightness','relative-lightness','restore-ordered-contrast']).default('auto'),detailPalette:z.array(rgb).min(5).max(12).optional(),
- contrastPalette:z.array(rgb).min(3).max(12).optional()})
+ contrastPalette:z.array(rgb).min(3).max(12).optional(),preserveContacts:z.literal(true).optional()})
 const fields={...asset,parts:z.array(part).min(1).max(6).refine(parts=>new Set(parts.map(p=>p.layerId)).size===parts.length,'Choose each isolated part once')}
 const stamp=z.string().regex(/^[a-f0-9]{64}$/)
 const example={assetId:'reference',parts:[{layerId:'wood',projectMaterial:'wood',outlineColors:['#29242b']},
@@ -79,6 +79,39 @@ function materialRamp(style,name){
  check(!style.locked||tones.every(c=>allowed.has(c)),'All project material tones must belong to the locked project palette')
  return tones
 }
+// Build exact fixed-contact constraints only from visible opaque composite
+// neighbors outside the one eligible layer mask. Never infer translucent art.
+function fixedContacts(before,eligible){
+ const {w,h,data}=before,limits=new Map(),pairs=[],cache=new Map()
+ let skippedPartialContacts=0
+ const light=n=>{if(!cache.has(n))cache.set(n,L(n));return cache.get(n)}
+ for(let i=0;i<eligible.length;i++)if(eligible[i]){
+  const x=i%w,y=Math.floor(i/w),n=data.readUIntBE(i*4,3),a=light(n)
+  for(const j of [x>0?i-1:-1,x+1<w?i+1:-1,y>0?i-w:-1,y+1<h?i+w:-1])if(j>=0&&!eligible[j]){
+   const alpha=data[j*4+3];if(alpha!==255){if(alpha)skippedPartialContacts++;continue}
+   const b=light(data.readUIntBE(j*4,3)),old=a-b
+   if(Math.abs(old)<.005)continue
+   const strong=Math.abs(old)>=.025
+   pairs.push({n,b,old,strong})
+   if(strong){
+    const range=limits.get(n)??[-Infinity,Infinity]
+    if(old>0)range[0]=Math.max(range[0],b+.005)
+    else range[1]=Math.min(range[1],b-.005)
+    limits.set(n,range)
+   }
+  }
+ }
+ function metrics(mapping){
+  let strongEdges=0,reversedEdges=0,reversedStrongEdges=0,collapsedStrongEdges=0
+  for(const {n,b,old,strong} of pairs){
+   const next=light(mapping.get(n))-b,reversed=Math.abs(next)>=.005&&old*next<0
+   if(reversed)reversedEdges++
+   if(strong){strongEdges++;if(Math.abs(next)<.005)collapsedStrongEdges++;if(reversed)reversedStrongEdges++}
+  }
+  return {edges:pairs.length,strongEdges,reversedEdges,reversedStrongEdges,collapsedStrongEdges,skippedPartialContacts}
+ }
+ return {limits,metrics}
+}
 function buildPart(c,a,p,before,protection){
  const {layer}=materialRasterTarget(c.p,{assetId:a.id,layerId:p.layerId})
  check(layer.opacity===1&&layer.blend==='normal'&&!layer.nativeContour,
@@ -114,11 +147,23 @@ function buildPart(c,a,p,before,protection){
   check(contrastPalette.every(c=>allowed.has(rgbNumber(c))),'Every contrast palette color must already belong to the project palette')
  }
  const m=restoring?orderedContrast(raw,eligible,counts,contrastPalette):planToneMapping([...counts.keys()],ramp.map(rgbNumber),p.mode)
- let detailPalette,detailContrast
+ let detailPalette,detailContrast,contactContrast
  if(p.detailPalette){
   detailPalette=p.detailPalette.map(c=>c.toLowerCase())
   check(detailPalette.every(c=>allowed.has(rgbNumber(c))),'Every detail palette color must already belong to the project palette')
-  const refined=optimizeMaterialDetail(raw,eligible,ramp.map(rgbNumber),detailPalette.map(rgbNumber),m.mapping,m.mode)
+  let refined=optimizeMaterialDetail(raw,eligible,ramp.map(rgbNumber),detailPalette.map(rgbNumber),m.mapping,m.mode)
+  if(p.preserveContacts){
+   const contact=fixedContacts(before,eligible),strict=optimizeMaterialDetail(raw,eligible,ramp.map(rgbNumber),detailPalette.map(rgbNumber),m.mapping,m.mode,contact.limits)
+   contactContrast={baseline:{...contact.metrics(refined.mapping),internalNearCollapsedStrongEdges:measureInternalStrongCollapse(raw,eligible,refined.mapping)},proposed:{...contact.metrics(strict.mapping),internalNearCollapsedStrongEdges:measureInternalStrongCollapse(raw,eligible,strict.mapping)}}
+   check(!contactContrast.proposed.reversedStrongEdges&&!contactContrast.proposed.collapsedStrongEdges,
+    'The detail palette could not safely preserve strong fixed contacts')
+   check(contactContrast.proposed.reversedEdges<=contactContrast.baseline.reversedEdges&&
+    contactContrast.proposed.internalNearCollapsedStrongEdges<=contactContrast.baseline.internalNearCollapsedStrongEdges&&
+    strict.contrast.proposed.collapsedStrongEdges<=refined.contrast.proposed.collapsedStrongEdges&&
+    strict.contrast.proposed.reversedStrongEdges<=refined.contrast.proposed.reversedStrongEdges,
+    'Preserving fixed contacts would regress other reviewed neighboring details')
+   refined=strict
+  }
   m.mapping=refined.mapping;detailContrast=refined.contrast
  }
  const replacement={...raw,data:Buffer.from(raw.data)},changed=bitmap(w,h)
@@ -147,7 +192,7 @@ function buildPart(c,a,p,before,protection){
    requestedMode:p.mode,mappingMode:m.mode,sourceLightnessSpan:m.sourceLightnessSpan,mappingSummary:ordered.slice(0,24),
    mappingOmitted:Math.max(0,rows.length-24),metrics,
    ...(detailPalette?{detailPalette,detailContrast,detailOptimization:'monotonic-edge-aware'}:{}),
-   ...(contrastPalette?{contrastPalette,contrastRestoration:m.restoration}:{})}}
+   ...(contrastPalette?{contrastPalette,contrastRestoration:m.restoration}:{}),...(contactContrast?{contactContrast,preserveContacts:true}:{})}}
 }
 function reverseEdges(before,after,changed){
  const {w,h}=before,cache=new Map()
@@ -171,6 +216,8 @@ function plan(c,o){
  check(a.layers.length<=24&&!a.buildingConstruction&&!a.terrainPath&&!a.modularComponent&&!a.atlasId,
   'Choose standalone editable raster parts, not linked building or terrain geometry')
  const before=c.store.render(a),protection=protectedRasterMask(c.store,a),changed=bitmap(a.width,a.height)
+ check(!o.parts.some(p=>p.preserveContacts)||(o.parts.length===1&&!!o.parts[0].detailPalette),
+  'Fixed contact preservation requires one explicit isolated material part with a detail palette')
  const parts=o.parts.map(p=>buildPart(c,a,p,before,protection))
  const replacements=new Map(parts.map(p=>[p.layer.id,p.replacement]))
  for(const part of parts)for(let at=3;at<changed.data.length;at+=4)if(part.changed.data[at]){
@@ -203,7 +250,7 @@ function plan(c,o){
  return {a,before,after,changed,replacements,metadata,fingerprint:fingerprint.digest('hex')}
 }
 register('reference_style.adapt_preview',
- 'Review complete eligible tone mappings for 1–6 explicitly assigned isolated static material layers. Uses the named four-tone project ramps in perceptual lightness order, with exact pinned and outline swatches, protected/partial/non-isolated pixels untouched. Optional approved 5–12 project palette tones preserve detail using monotonic edge-aware optimization and report a same-mask four-tone comparison. Explicit ordered contrast mode can expand a narrow but distinct, spatially supported source tone set to the same number of reviewed project colors; ambiguous or flat data is rejected. Reports collapsed or reversed neighboring contrasts. No material or lighting inference, no project write.',
+ 'Review complete eligible tone mappings for 1–6 explicitly assigned isolated static material layers. Uses the named four-tone project ramps in perceptual lightness order, with exact pinned and outline swatches, protected/partial/non-isolated pixels untouched. Optional approved 5–12 project palette tones preserve detail using monotonic edge-aware optimization and report a same-mask four-tone comparison. One explicit detail part may also preserve strong contacts to fixed visible opaque neighbors; rejects infeasible or regressive assignments. Explicit ordered contrast mode can expand a narrow but distinct, spatially supported source tone set to the same number of reviewed project colors; ambiguous or flat data is rejected. Reports collapsed or reversed neighboring contrasts. No material or lighting inference, no project write.',
  fields,example,(c,o)=>{
   const r=plan(c,o)
   return {mimeType:'image/png',before:encode(r.before),after:encode(r.after),changedMask:encode(r.changed),

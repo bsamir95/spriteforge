@@ -39,6 +39,11 @@ export function openReferenceStyleAdapt({asset,style,api,change,sameTarget,getVe
   add.disabled=busy||parts.length>=Math.min(6,eligible.length)
   compare.disabled=busy||!ready||!ramps.length||parts.some(p=>!p.layerId||!p.projectMaterial)
   save.disabled=busy||!review||!accepted.checked
+  for(const [i,p] of parts.entries()){
+   if(!contactEligible(p))p.preserveContacts=false
+   const control=list.querySelector('[data-contact-part="'+i+'"]')
+   if(control){control.disabled=busy||!contactEligible(p);control.checked=!!p.preserveContacts}
+  }
  }
  function invalidate(){review=null;accepted.checked=false;confirmation.hidden=true;images.replaceChildren();metrics.replaceChildren();status.textContent='';sync()}
  async function run(fn){
@@ -47,8 +52,15 @@ export function openReferenceStyleAdapt({asset,style,api,change,sameTarget,getVe
   try{await fn()}catch(e){if(modal.open){invalidate();status.textContent=errorText(e)}}
   finally{busy=false;work.inert=false;modal.removeAttribute('aria-busy');sync()}
  }
- const newPart=()=>({layerId:'',projectMaterial:'',mode:'auto',swatches:[],uniqueColors:0,pinned:'',outline:'',useDetail:false,detailPalette:'',contrastPalette:''})
+ const newPart=()=>({layerId:'',projectMaterial:'',mode:'auto',swatches:[],uniqueColors:0,pinned:'',outline:'',useDetail:false,detailPalette:'',contrastPalette:'',preserveContacts:false})
  const colorList=value=>value.split(/[\s,;]+/).map(s=>s.trim().toLowerCase()).filter(Boolean)
+ function contactEligible(part){
+  const shades=colorList(part.detailPalette),anchors=(ramps.find(([k])=>k===part.projectMaterial)?.[1]??[]).map(c=>c.toLowerCase())
+  return parts.length===1&&!!part.layerId&&!!part.projectMaterial&&part.mode!=='restore-ordered-contrast'&&part.useDetail&&
+   shades.length>=5&&shades.length<=12&&shades.every(c=>hex.test(c)&&allowed.has(c))&&new Set(shades).size===shades.length&&
+   anchors.length===4&&anchors.every(c=>shades.includes(c))
+ }
+
  function updateColor(part,key,c,checked){
   const values=new Set(colorList(part[key]));if(checked)values.add(c);else values.delete(c)
   part[key]=[...values].join(', ');invalidate();draw()
@@ -89,6 +101,12 @@ export function openReferenceStyleAdapt({asset,style,api,change,sameTarget,getVe
      row.append(field('Choose a project palette color',picker),append,field(restore?'Ordered contrast palette HEX colors':'Ordered detail palette HEX colors',order),sort)
     }
    }
+   const contacts=el('input');contacts.type='checkbox';contacts.dataset.contactPart=String(index);contacts.checked=!!part.preserveContacts;contacts.disabled=!contactEligible(part)
+   contacts.onchange=()=>{part.preserveContacts=contacts.checked&&contactEligible(part);invalidate()}
+   const contactField=field('Preserve strong fixed material contacts',contacts)
+   contactField.style.cssText='display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:8px;min-height:44px;max-width:100%'
+   contacts.style.cssText='width:20px;height:20px;flex:0 0 20px';contactField.prepend(contacts)
+   row.append(contactField,el('p','Optional: one isolated material with an explicit 5–12 color detail palette. Protect strong neighboring lightness boundaries against unchanged opaque pixels. An unsafe palette is refused; no shape or relighting is inferred.'))
    const details=el('details');details.open=!!(part.pinned||part.outline);details.append(el('summary','Preserve source and outline colors'))
    details.append(el('p','Choose exact colors to preserve. These are explicit swatches, not inferred outlines.'))
    if(part.layerId)details.append(el('p','{count} editable source colors; first 24 shown.',{count:part.uniqueColors}))
@@ -151,6 +169,7 @@ export function openReferenceStyleAdapt({asset,style,api,change,sameTarget,getVe
     const detailPalette=colorList(p.detailPalette),anchors=(ramps.find(([k])=>k===p.projectMaterial)?.[1]??[]).map(c=>c.toLowerCase())
     if(detailPalette.length<5||detailPalette.length>12||detailPalette.some(c=>!hex.test(c)||!allowed.has(c))||new Set(detailPalette).size!==detailPalette.length||!anchors.every(c=>detailPalette.includes(c)))throw Error(t('Choose 5–12 distinct project palette colors including all four material anchors.'))
     result.detailPalette=detailPalette
+    if(p.preserveContacts&&contactEligible(p))result.preserveContacts=true
    }
    return result
   })
@@ -181,6 +200,15 @@ export function openReferenceStyleAdapt({asset,style,api,change,sameTarget,getVe
      el('p','All collapsed contrast edges: {before} → {after} (of {total})',{before:b.collapsedEdges,after:a.collapsedEdges,total:b.distinctEdges}),
      el('p','Reversed strong edges: {before} → {after}',{before:b.reversedStrongEdges,after:a.reversedStrongEdges}),
      el('p','These are measured neighboring contrasts, not a visual quality score.'))
+   }
+   if(part.contactContrast){
+    const {baseline:b,proposed:a}=part.contactContrast
+    p.append(el('strong','Fixed contact comparison'),
+     el('p','Measured fixed contacts: {count} · strong: {strong} · skipped partial-alpha: {skipped}',{count:b.edges,strong:b.strongEdges,skipped:b.skippedPartialContacts}),
+     el('p','Fixed contacts collapsed (strong): {before} → {after}',{before:b.collapsedStrongEdges,after:a.collapsedStrongEdges}),
+     el('p','Fixed contacts reversed (strong): {before} → {after}',{before:b.reversedStrongEdges,after:a.reversedStrongEdges}),
+     el('p','All fixed contact reversals: {before} → {after}',{before:b.reversedEdges,after:a.reversedEdges}),
+     el('p','Comparison is against the unconstrained detail palette, not a visual quality score.'))
    }
    if(part.contrastRestoration){
     const r=part.contrastRestoration,shades=el('div');shades.style.cssText='display:flex;flex-wrap:wrap;gap:4px';for(const c of part.contrastPalette??[])shades.append(chip(c))
