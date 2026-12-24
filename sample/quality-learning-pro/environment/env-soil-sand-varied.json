@@ -1,0 +1,159 @@
+{
+  "candidateId": "env-soil-sand-varied",
+  "artifactRgbaSha256s": [
+    "9aa1c96e83246387575e53604d1163dc3808c4aa430ac8e91c9aeb62f42fb2c5",
+    "f9372438a61f66a8af1afbf34203a5adce0b9dc5f509c91861394defaf70e8ce",
+    "e8a044937b3907bd86f967947f67563cf8bfcce7f76002b73f29fc8b447d2609",
+    "61ee29b68e6a1673280bc5908d34648a3edfffe8ed67343d244f32a549ae8849"
+  ],
+  "checks": {
+    "seamContinuity": {
+      "passed": true,
+      "note": "Grid jumps on current raster plus 400 source atlas joins."
+    },
+    "transitionValidity": {
+      "passed": true,
+      "note": "Fresh source replay verified 256 masks / 47 unique; noise-control raster not an atlas."
+    },
+    "textureRepetition": {
+      "passed": true,
+      "lowRepetitionPassed": true,
+      "calmTexturePassed": true,
+      "palettePassed": true
+    }
+  },
+  "metrics": {
+    "adjacent": [
+      {
+        "opaquePairs": 960,
+        "informativePairs": 319,
+        "exactPairs": 222,
+        "patternPairs": 132,
+        "nearNonExactPairs": 0,
+        "offsetTiles": [
+          1,
+          0
+        ],
+        "exactFraction": 0.23125,
+        "patternFraction": 0.413793
+      },
+      {
+        "opaquePairs": 960,
+        "informativePairs": 329,
+        "exactPairs": 227,
+        "patternPairs": 122,
+        "nearNonExactPairs": 0,
+        "offsetTiles": [
+          0,
+          1
+        ],
+        "exactFraction": 0.236458,
+        "patternFraction": 0.370821
+      }
+    ],
+    "gridSegmentsChecked": 1920,
+    "gridCandidates": 0,
+    "noise": {
+      "highNeighbors": 14919,
+      "opaqueNeighbors": 2095104,
+      "highContrastNeighborFraction": 0.007121,
+      "orphanPixels": 889,
+      "opaquePixels": 1048576,
+      "orphanFraction": 0.000848
+    },
+    "palette": [
+      "#826b54",
+      "#8d7057",
+      "#94775c",
+      "#9d8163",
+      "#a68a6b",
+      "#b69a78",
+      "#bfa581",
+      "#c7ad88",
+      "#cdb593"
+    ],
+    "quadrantBoundariesExcluded": true,
+    "mapCropEvidence": [
+      {
+        "path": "sample/quality-learning-pro/environment/env-soil-sand-varied-0-0.png",
+        "pngSha256": "65a945fe44c5adc4a9735dacc05a715cc0a3755e32ce444c741a9935567fe080",
+        "rgbaSha256": "b40738fc403df734d439688ff4522bef97d63f3b5fc8e10963872d4ba4f4aae4",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "path": "sample/quality-learning-pro/environment/env-soil-sand-varied-512-0.png",
+        "pngSha256": "2a9c81065d9d2ceab855f32c67ff4ade76dd1395e0c30d8f28759c0eaad7c75b",
+        "rgbaSha256": "c52b2c4b53244b6df34b12b5aa2a6d811799e425a8d72a44d0690f465e8a3b71",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "path": "sample/quality-learning-pro/environment/env-soil-sand-varied-0-512.png",
+        "pngSha256": "4acfcb03ed88973e35638444b05bfd99755598cf14e5a26dcf3eee8c17991393",
+        "rgbaSha256": "743778381d5370dd709e8c6f6026f798b8e4104b8683720646654ce0079e4853",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "path": "sample/quality-learning-pro/environment/env-soil-sand-varied-512-512.png",
+        "pngSha256": "4669b2bd02aae68e576bb7bd2c140158fd4d8dad5f74a643f133a02123c3a612",
+        "rgbaSha256": "8317d4786f0da2f0ff8b46d973a20a981f72c9e3e635d652da2c4506ebe89a38",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "controlledChangedPixels": null,
+    "technicalThresholds": {
+      "exactAdjacentFractionMax": 0.4,
+      "nearPatternAdjacentFractionMax": 0.55,
+      "highContrastNeighborFractionMax": 0.04,
+      "orphanFractionMax": 0.015,
+      "gridEdgeCandidatesMax": 0,
+      "variantInteriorDistinctPixelsMin": 40
+    },
+    "paletteExact": true,
+    "sourceReplayPngExact": true,
+    "transitionProof": {
+      "rawSourceSha256": "c07014a9dc875d796b8e957b34c442c95fd8ee6382044c3097d75ea0268e852d",
+      "validation": {
+        "status": "Passed",
+        "combinations": 256,
+        "unique": 47,
+        "empty": [],
+        "pairsChecked": 400,
+        "seams": 0,
+        "examples": [],
+        "errors": [],
+        "foregroundSeams": 0,
+        "backgroundSeams": 0,
+        "repeatSeams": 0,
+        "backgroundExamples": [],
+        "repeatExamples": [],
+        "palette": [
+          "#826b54",
+          "#8d7057",
+          "#94775c",
+          "#9d8163",
+          "#a68a6b",
+          "#b69a78",
+          "#bfa581",
+          "#c7ad88",
+          "#cdb593"
+        ]
+      },
+      "pathAlphaUnchanged": true,
+      "scope": "actual source-only SDK replay; controlled corruption not a valid new atlas"
+    },
+    "variantInteriorDifferences": {
+      "soil": 166,
+      "sand": 94
+    },
+    "technicalAll": true
+  },
+  "visualReviewNotes": {
+    "nativeReadability": "Calmer varied ground than repetitive primary; transition steps remain stylized; not commercial certification.",
+    "actual1x": "512×512 native crop reviewed; not an independent end-user/gameplay review.",
+    "verdict": "candidate only, needs independent review"
+  }
+}

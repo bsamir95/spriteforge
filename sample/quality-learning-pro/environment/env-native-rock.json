@@ -1,0 +1,71 @@
+{
+  "candidateId": "env-native-rock",
+  "artifactRgbaSha256s": [
+    "937797c95c3902932d2424a7d039f17baaa8e40e972e631de52669c6db172536"
+  ],
+  "checks": {
+    "silhouetteReadability": {
+      "passed": true,
+      "note": "Shape connectedness is a narrow technical proxy only; human readability review still required."
+    },
+    "scaleConsistency": {
+      "passed": true,
+      "note": "Author native dimensions, no image resize."
+    },
+    "materialConsistency": {
+      "passed": true,
+      "note": "Palette lock and binary alpha only; not semantic material proof."
+    },
+    "grounding": {
+      "passed": true,
+      "note": "Declared pivot lands within visible bounds and <=12px from bottom; this is not collision/runtime proof."
+    }
+  },
+  "metrics": {
+    "boundsInclusive": [
+      4,
+      3,
+      37,
+      29
+    ],
+    "visiblePixels": 709,
+    "paletteColors": 10,
+    "partialAlpha": 0,
+    "mainComponentFraction": 1.0,
+    "components8": 1,
+    "noise": {
+      "highNeighbors": 545,
+      "opaqueNeighbors": 1353,
+      "highContrastNeighborFraction": 0.402809,
+      "orphanPixels": 39,
+      "opaquePixels": 709,
+      "orphanFraction": 0.055007
+    },
+    "expectedNativeDimensions": [
+      40,
+      32
+    ],
+    "declaredGroundPivot": [
+      20,
+      25
+    ],
+    "context": {
+      "path": "sample/nature-pro/nature-preview.png",
+      "sha256": "b0253c9fc34444510cc7f7a3994586e42abe072ad2a08ee6103994149b5ed03c"
+    },
+    "scope": "technical proxies only; no artistic score",
+    "tileSize": 32,
+    "collision": {
+      "x": 6,
+      "y": 14,
+      "width": 29,
+      "height": 12
+    },
+    "lighting": "upper-left"
+  },
+  "visualReviewNotes": {
+    "nativeReadability": "Facets and ground contact legible; repeated similar light patches, modest naturalism.",
+    "actual1x": "Native PNG and neutral-meadow context reviewed.",
+    "verdict": "candidate only"
+  }
+}

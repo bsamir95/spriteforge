@@ -1,0 +1,106 @@
+{
+  "candidateId": "env-building-meadow-storehouse",
+  "artifactRgbaSha256s": [
+    "3288713727f4e093d11f93a63a7454c402f3084860da291720ef5dc818b3478d"
+  ],
+  "checks": {
+    "silhouetteReadability": {
+      "passed": true,
+      "note": "Shape connectedness is a narrow technical proxy only; human readability review still required."
+    },
+    "scaleConsistency": {
+      "passed": true,
+      "note": "Author native dimensions, no image resize."
+    },
+    "materialConsistency": {
+      "passed": true,
+      "note": "Palette lock and binary alpha only; not semantic material proof."
+    },
+    "grounding": {
+      "passed": true,
+      "note": "Declared pivot lands within visible bounds and <=12px from bottom; this is not collision/runtime proof."
+    }
+  },
+  "metrics": {
+    "boundsInclusive": [
+      2,
+      5,
+      133,
+      88
+    ],
+    "visiblePixels": 8658,
+    "paletteColors": 17,
+    "partialAlpha": 0,
+    "mainComponentFraction": 1.0,
+    "components8": 1,
+    "noise": {
+      "highNeighbors": 5282,
+      "opaqueNeighbors": 17082,
+      "highContrastNeighborFraction": 0.309214,
+      "orphanPixels": 78,
+      "opaquePixels": 8658,
+      "orphanFraction": 0.009009
+    },
+    "expectedNativeDimensions": [
+      137,
+      94
+    ],
+    "declaredGroundPivot": [
+      68,
+      88
+    ],
+    "context": {
+      "path": "sample/asset-production-pro/pilot21-town-buildings/town-building-family-native.png",
+      "sha256": "991ce2f3f0cf4609e9249d6ee62291c97e24bc1f6438537134c80b4c45844ccb"
+    },
+    "scope": "technical proxies only; no artistic score",
+    "actorVisibleHeight": 27,
+    "doorHeight": 29,
+    "roomPlan": {
+      "width": 5,
+      "height": 3,
+      "rooms": [
+        {
+          "id": "main",
+          "x": 0,
+          "y": 0,
+          "width": 4,
+          "height": 2,
+          "roof": "gable-x",
+          "wallHeight": 35,
+          "kind": "room"
+        },
+        {
+          "id": "annex",
+          "x": 4,
+          "y": 1,
+          "width": 1,
+          "height": 2,
+          "roof": "shed",
+          "wallHeight": 27,
+          "kind": "room"
+        },
+        {
+          "id": "deck",
+          "x": 1,
+          "y": 2,
+          "width": 2,
+          "height": 1,
+          "roof": "flat",
+          "wallHeight": 12,
+          "kind": "terrace"
+        }
+      ]
+    },
+    "declaredPlacementVerified": true,
+    "paletteProfile": {
+      "path": "sample/asset-production-pro/pilot20-style/style-profile.json",
+      "sha256": "58431976308080ffe6b961058b9d3f2a8182c7d1eba55db04d00f7cb57414969"
+    }
+  },
+  "visualReviewNotes": {
+    "nativeReadability": "Legible roof/wall/entry; source family is still toy-like, user previously rejected generator-house art as premium.",
+    "actual1x": "Native family board reviewed. No new exact gameplay scene for these three outputs in this task.",
+    "verdict": "hold as generator examples; no golden/reward eligibility"
+  }
+}

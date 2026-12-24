@@ -1,0 +1,53 @@
+{
+  "references": [
+    {
+      "url": "https://www.slynyrd.com/blog/2019/8/27/pixelblog-20-top-down-tiles",
+      "principle": "Conceal obvious repeats in quiet, consistent ground texture at gameplay scale."
+    },
+    {
+      "url": "https://www.slynyrd.com/blog/2023/3/26/pixelblog-43-top-down-tiles-part-2",
+      "principle": "Check the base texture on all four sides; use deliberate layer/edge variants."
+    },
+    {
+      "url": "https://www.slynyrd.com/blog/2018/2/15/pixelblog-2-texture",
+      "principle": "Treat texture as connected color clusters rather than adding orphan noise."
+    },
+    {
+      "url": "https://www.slynyrd.com/blog/2019/9/18/pixelblog-21-top-down-objects",
+      "principle": "Use believable silhouettes and separate shadows where useful for tile placement."
+    },
+    {
+      "url": "https://www.slynyrd.com/blog/2023/5/22/pixelblog-44-top-down-trees",
+      "principle": "Build distinctive visible branch/canopy clusters and deliberate ground contact."
+    },
+    {
+      "url": "https://www.slynyrd.com/blog/2018/3/14/pixelblog-3-graphical-projections-1",
+      "principle": "Maintain shared projection and lighting among objects."
+    },
+    {
+      "url": "https://lospec.com/pixel-art-tutorials/tags/clusters",
+      "principle": "Cluster-based pixel readability is a relevant practical study category; no borrowed image assets."
+    }
+  ],
+  "thresholds": {
+    "exactAdjacentFractionMax": 0.4,
+    "nearPatternAdjacentFractionMax": 0.55,
+    "highContrastNeighborFractionMax": 0.04,
+    "orphanFractionMax": 0.015,
+    "gridEdgeCandidatesMax": 0,
+    "variantInteriorDistinctPixelsMin": 40
+  },
+  "technicalSelectedTerrain": [
+    "env-stone-gravel-varied",
+    "env-soil-sand-varied"
+  ],
+  "goldenPromotion": false,
+  "reviewStatus": "No numeric independent visual score supplied; all candidates remain quarantined.",
+  "nativeMapReplay": "Fresh SDK fixture, four source maps byte exact, source atlas validation only.",
+  "limits": [
+    "Only prior quiet material pairs; not universal thresholds.",
+    "Opaque map quadrants omit cross-quadrant pairs.",
+    "Object tests are narrow proxies; ground/scale context and artistic suitability require independent review.",
+    "Controlled negative is explicitly derived raster corruption, not a source asset."
+  ]
+}

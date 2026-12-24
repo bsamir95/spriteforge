@@ -1,0 +1,1206 @@
+{
+  "schemaVersion": 1,
+  "groupLocks": {
+    "env-calm-terrain": "train",
+    "env-objects": "train"
+  },
+  "candidates": [
+    {
+      "id": "env-stone-gravel-primary",
+      "category": "terrain",
+      "familyId": "stone-gravel",
+      "groupId": "env-calm-terrain",
+      "producerId": "spriteforge-native-fixture",
+      "role": "train",
+      "source": {
+        "path": "sample/asset-production-pro/pilot11-quiet-materials/stone-gravel-large-primary.png",
+        "sha256": "4df2c0af8932383e4c463ac26d8b1f2f700985fc9e06520e98da793adc4c09a0",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/README.md",
+          "sha256": "7bb3d7047bb9719fee9516be522adfe9320e7d4a9dd940a2801f720d775517ca"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/quiet-stone-a.png",
+          "pngSha256": "a40dc0f40f035c90b6c04ee117e41d248ff77fa9182fa35cd169cf69d6b2664c",
+          "rgbaSha256": "c7ba4c598182d46da984cfe442bf1295e89be19a0b5962a0aa67be1d8b702f3d",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/quiet-gravel-a.png",
+          "pngSha256": "6b86e6194349f767a047edea3092d05350ddeac312f831deaba46179c5befdb6",
+          "rgbaSha256": "b013014f80071d37e1256b677c73caa8aad5766bea9931058a6823577b83c8f6",
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#8d9485",
+          "#858d7f",
+          "#9aa18e",
+          "#777e70",
+          "#a3a997",
+          "#a49882",
+          "#9b907b",
+          "#aea189",
+          "#8d816f",
+          "#b7aa92"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "seamContinuity": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-stone-gravel-primary.json",
+            "sha256": "627213f9e1b9fcad7b90c4365f93f67a9884e384bd53869dcb25a77015b74974"
+          }
+        },
+        "transitionValidity": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-stone-gravel-primary.json",
+            "sha256": "627213f9e1b9fcad7b90c4365f93f67a9884e384bd53869dcb25a77015b74974"
+          }
+        },
+        "textureRepetition": {
+          "passed": false,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-stone-gravel-primary.json",
+            "sha256": "627213f9e1b9fcad7b90c4365f93f67a9884e384bd53869dcb25a77015b74974"
+          }
+        }
+      }
+    },
+    {
+      "id": "env-stone-gravel-varied",
+      "category": "terrain",
+      "familyId": "stone-gravel",
+      "groupId": "env-calm-terrain",
+      "producerId": "spriteforge-native-fixture",
+      "role": "train",
+      "source": {
+        "path": "sample/asset-production-pro/pilot11-quiet-materials/stone-gravel-large-varied.png",
+        "sha256": "aa6e237956c8b2a9bb1e838aefc58b79d88ae7ab8ae7f45c3b21223d937c5c79",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/README.md",
+          "sha256": "7bb3d7047bb9719fee9516be522adfe9320e7d4a9dd940a2801f720d775517ca"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/quiet-stone-a.png",
+          "pngSha256": "a40dc0f40f035c90b6c04ee117e41d248ff77fa9182fa35cd169cf69d6b2664c",
+          "rgbaSha256": "c7ba4c598182d46da984cfe442bf1295e89be19a0b5962a0aa67be1d8b702f3d",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/quiet-stone-b.png",
+          "pngSha256": "4351284e2b6727cfd86c2413aa7d4260bd64eb1732817c8eac14ac59611a4a26",
+          "rgbaSha256": "517941dc6418dea1edf706c4960b87b73f15825c2eff590d0ed56494d91b7c0d",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/quiet-gravel-a.png",
+          "pngSha256": "6b86e6194349f767a047edea3092d05350ddeac312f831deaba46179c5befdb6",
+          "rgbaSha256": "b013014f80071d37e1256b677c73caa8aad5766bea9931058a6823577b83c8f6",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/quiet-gravel-b.png",
+          "pngSha256": "7e0fd82cfe6270ddc46b5100988df12a22f5adc8be857e6fdd82a7cf81089395",
+          "rgbaSha256": "512afac79a7f97d6387653213a73df2d3d05384d6e775a60a71750aacfff3148",
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#8d9485",
+          "#858d7f",
+          "#9aa18e",
+          "#777e70",
+          "#a3a997",
+          "#a49882",
+          "#9b907b",
+          "#aea189",
+          "#8d816f",
+          "#b7aa92"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "seamContinuity": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-stone-gravel-varied.json",
+            "sha256": "04e81bf67abb8e7192c116c4b1345452c4785c9e1e8ee525ad076e561765b8fc"
+          }
+        },
+        "transitionValidity": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-stone-gravel-varied.json",
+            "sha256": "04e81bf67abb8e7192c116c4b1345452c4785c9e1e8ee525ad076e561765b8fc"
+          }
+        },
+        "textureRepetition": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-stone-gravel-varied.json",
+            "sha256": "04e81bf67abb8e7192c116c4b1345452c4785c9e1e8ee525ad076e561765b8fc"
+          }
+        }
+      }
+    },
+    {
+      "id": "env-stone-gravel-noise-control",
+      "category": "terrain",
+      "familyId": "stone-gravel",
+      "groupId": "env-calm-terrain",
+      "producerId": "spriteforge-native-fixture",
+      "role": "train",
+      "source": {
+        "path": "sample/asset-production-pro/pilot11-quiet-materials/stone-gravel-large-varied.png",
+        "sha256": "aa6e237956c8b2a9bb1e838aefc58b79d88ae7ab8ae7f45c3b21223d937c5c79",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/README.md",
+          "sha256": "7bb3d7047bb9719fee9516be522adfe9320e7d4a9dd940a2801f720d775517ca"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/environment/env-stone-gravel-noise-control-0-0.png",
+          "pngSha256": "344bb2166d765fe8df38ac174d890902e1ed09ebfe16d2bd61753c3836c622d2",
+          "rgbaSha256": "53a4b1a45253dc2dc83d103f8652d2315f70482ba3a38dc54e46adcc19b24998",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "sample/quality-learning-pro/environment/env-stone-gravel-noise-control-512-0.png",
+          "pngSha256": "a51b8e4e7b3df37b34ac67da80b8284ce2c13a39e83197ec0ed31192236cb675",
+          "rgbaSha256": "84a8a98f167cb0c65028f42e4fe22d164441f816f7c23ed2514261a28c23bc94",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "sample/quality-learning-pro/environment/env-stone-gravel-noise-control-0-512.png",
+          "pngSha256": "28f5cc719637c0c2d2d165f9b9bb4037b866ab38ed1fc618668cb65c7c55d405",
+          "rgbaSha256": "e9f33516b37c61395cd92a44555916723fcb9047a303619aca2543e2f4aba024",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "sample/quality-learning-pro/environment/env-stone-gravel-noise-control-512-512.png",
+          "pngSha256": "ef767e7bc5b1e5ebe9c7542c7f46141f3af8c10ac692cfe45a4601f1b1d9a1c1",
+          "rgbaSha256": "a78433a6da2846b6fb6578605336a8c89dbb0557353d0f1925aae0db4b1f8918",
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#8d9485",
+          "#858d7f",
+          "#9aa18e",
+          "#777e70",
+          "#a3a997",
+          "#a49882",
+          "#9b907b",
+          "#aea189",
+          "#8d816f",
+          "#b7aa92"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "seamContinuity": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-stone-gravel-noise-control.json",
+            "sha256": "4f342305156aff1c8b7b5817208e4411c9d24f951f1a43b097bebdb7610798a0"
+          }
+        },
+        "transitionValidity": {
+          "passed": false,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-stone-gravel-noise-control.json",
+            "sha256": "4f342305156aff1c8b7b5817208e4411c9d24f951f1a43b097bebdb7610798a0"
+          }
+        },
+        "textureRepetition": {
+          "passed": false,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-stone-gravel-noise-control.json",
+            "sha256": "4f342305156aff1c8b7b5817208e4411c9d24f951f1a43b097bebdb7610798a0"
+          }
+        }
+      }
+    },
+    {
+      "id": "env-soil-sand-primary",
+      "category": "terrain",
+      "familyId": "soil-sand",
+      "groupId": "env-calm-terrain",
+      "producerId": "spriteforge-native-fixture",
+      "role": "train",
+      "source": {
+        "path": "sample/asset-production-pro/pilot11-quiet-materials/soil-sand-large-primary.png",
+        "sha256": "403946ed3ca3f0abdbf53467045367d3fab44d197e48101d489e6fe242866e70",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/README.md",
+          "sha256": "7bb3d7047bb9719fee9516be522adfe9320e7d4a9dd940a2801f720d775517ca"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/quiet-soil-a.png",
+          "pngSha256": "82027ef9783398917e01484e6a28c89c950823a086cb6e9582d863fe52f0c849",
+          "rgbaSha256": "9aa1c96e83246387575e53604d1163dc3808c4aa430ac8e91c9aeb62f42fb2c5",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/quiet-sand-a.png",
+          "pngSha256": "b17cc2b42cb87c43d43a200bdb87a9c258413390eb394785c33b006ab2e95f8a",
+          "rgbaSha256": "e8a044937b3907bd86f967947f67563cf8bfcce7f76002b73f29fc8b447d2609",
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#c7ad88",
+          "#bfa581",
+          "#cdb593",
+          "#b69a78",
+          "#94775c",
+          "#8d7057",
+          "#9d8163",
+          "#826b54",
+          "#a68a6b"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "seamContinuity": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-soil-sand-primary.json",
+            "sha256": "6ab72b38c7a592021006cc0d7beea63d49d7cefbe91e2fda5d1cb54a64c8d937"
+          }
+        },
+        "transitionValidity": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-soil-sand-primary.json",
+            "sha256": "6ab72b38c7a592021006cc0d7beea63d49d7cefbe91e2fda5d1cb54a64c8d937"
+          }
+        },
+        "textureRepetition": {
+          "passed": false,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-soil-sand-primary.json",
+            "sha256": "6ab72b38c7a592021006cc0d7beea63d49d7cefbe91e2fda5d1cb54a64c8d937"
+          }
+        }
+      }
+    },
+    {
+      "id": "env-soil-sand-varied",
+      "category": "terrain",
+      "familyId": "soil-sand",
+      "groupId": "env-calm-terrain",
+      "producerId": "spriteforge-native-fixture",
+      "role": "train",
+      "source": {
+        "path": "sample/asset-production-pro/pilot11-quiet-materials/soil-sand-large-varied.png",
+        "sha256": "c07014a9dc875d796b8e957b34c442c95fd8ee6382044c3097d75ea0268e852d",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/README.md",
+          "sha256": "7bb3d7047bb9719fee9516be522adfe9320e7d4a9dd940a2801f720d775517ca"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/quiet-soil-a.png",
+          "pngSha256": "82027ef9783398917e01484e6a28c89c950823a086cb6e9582d863fe52f0c849",
+          "rgbaSha256": "9aa1c96e83246387575e53604d1163dc3808c4aa430ac8e91c9aeb62f42fb2c5",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/quiet-soil-b.png",
+          "pngSha256": "1e99184d2bb66946e6c3cb10bf4bce69f478d1db6af85cf8a47701a85782c81d",
+          "rgbaSha256": "f9372438a61f66a8af1afbf34203a5adce0b9dc5f509c91861394defaf70e8ce",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/quiet-sand-a.png",
+          "pngSha256": "b17cc2b42cb87c43d43a200bdb87a9c258413390eb394785c33b006ab2e95f8a",
+          "rgbaSha256": "e8a044937b3907bd86f967947f67563cf8bfcce7f76002b73f29fc8b447d2609",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/quiet-sand-b.png",
+          "pngSha256": "1242444fd370c7ebe99f7a8ed7dffe2ccc2890fbad4ee8e5b1cf12abbc4d9947",
+          "rgbaSha256": "61ee29b68e6a1673280bc5908d34648a3edfffe8ed67343d244f32a549ae8849",
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#c7ad88",
+          "#bfa581",
+          "#cdb593",
+          "#b69a78",
+          "#94775c",
+          "#8d7057",
+          "#9d8163",
+          "#826b54",
+          "#a68a6b"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "seamContinuity": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-soil-sand-varied.json",
+            "sha256": "1c1dcaf92b511df631c437d041aa4ca8b0da2bcaa7e5e400d2c49833b8310152"
+          }
+        },
+        "transitionValidity": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-soil-sand-varied.json",
+            "sha256": "1c1dcaf92b511df631c437d041aa4ca8b0da2bcaa7e5e400d2c49833b8310152"
+          }
+        },
+        "textureRepetition": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-soil-sand-varied.json",
+            "sha256": "1c1dcaf92b511df631c437d041aa4ca8b0da2bcaa7e5e400d2c49833b8310152"
+          }
+        }
+      }
+    },
+    {
+      "id": "env-native-tree",
+      "category": "vegetation",
+      "familyId": "tree",
+      "groupId": "env-objects",
+      "producerId": "spriteforge-native-fixture",
+      "role": "train",
+      "source": {
+        "path": "sample/nature-pro/tree.png",
+        "sha256": "bc1d546023aaeef0f4cea4f154aaaafb37d461edb3ca1bc5fb3ea28fdda17c43",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "sample/nature-pro/README.md",
+          "sha256": "51e676e823d8a750a8d206fddbf0f3b058d01c3d4516f575491b6c88ec95c0dc"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/nature-pro/tree.png",
+          "pngSha256": "bc1d546023aaeef0f4cea4f154aaaafb37d461edb3ca1bc5fb3ea28fdda17c43",
+          "rgbaSha256": "29c153a50cfd7f9b57e33a8dac2682cb324f7c72712a6f5a7e2ff8d80d68f2a6",
+          "width": 64,
+          "height": 80
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#342a32",
+          "#503c42",
+          "#694936",
+          "#896047",
+          "#b47b52",
+          "#d9a36a",
+          "#eac58a",
+          "#51505b",
+          "#6b6870",
+          "#8a8580",
+          "#ada49a",
+          "#d1c5b0",
+          "#28483d",
+          "#3e6548",
+          "#58804d",
+          "#79a15a",
+          "#a9bc72"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "silhouetteReadability": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-native-tree.json",
+            "sha256": "b80d59b9fd31ea3762739a90bba0a11a9268f18021b4075f659810a4faf38aa7"
+          }
+        },
+        "scaleConsistency": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-native-tree.json",
+            "sha256": "b80d59b9fd31ea3762739a90bba0a11a9268f18021b4075f659810a4faf38aa7"
+          }
+        },
+        "materialConsistency": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-native-tree.json",
+            "sha256": "b80d59b9fd31ea3762739a90bba0a11a9268f18021b4075f659810a4faf38aa7"
+          }
+        },
+        "grounding": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-native-tree.json",
+            "sha256": "b80d59b9fd31ea3762739a90bba0a11a9268f18021b4075f659810a4faf38aa7"
+          }
+        }
+      }
+    },
+    {
+      "id": "env-native-rock",
+      "category": "prop",
+      "familyId": "rock",
+      "groupId": "env-objects",
+      "producerId": "spriteforge-native-fixture",
+      "role": "train",
+      "source": {
+        "path": "sample/nature-pro/rock.png",
+        "sha256": "2eb3ba9adf42482f7b3f097d2773c374a63442830e4524ac5cdd0327c7b43609",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "sample/nature-pro/README.md",
+          "sha256": "51e676e823d8a750a8d206fddbf0f3b058d01c3d4516f575491b6c88ec95c0dc"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/nature-pro/rock.png",
+          "pngSha256": "2eb3ba9adf42482f7b3f097d2773c374a63442830e4524ac5cdd0327c7b43609",
+          "rgbaSha256": "937797c95c3902932d2424a7d039f17baaa8e40e972e631de52669c6db172536",
+          "width": 40,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#342a32",
+          "#503c42",
+          "#694936",
+          "#896047",
+          "#b47b52",
+          "#d9a36a",
+          "#eac58a",
+          "#51505b",
+          "#6b6870",
+          "#8a8580",
+          "#ada49a",
+          "#d1c5b0",
+          "#28483d",
+          "#3e6548",
+          "#58804d",
+          "#79a15a",
+          "#a9bc72"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "silhouetteReadability": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-native-rock.json",
+            "sha256": "441f949132b4b3cf97379795af8fd54f4a8c4c066750ae69729b43e0bfeef030"
+          }
+        },
+        "scaleConsistency": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-native-rock.json",
+            "sha256": "441f949132b4b3cf97379795af8fd54f4a8c4c066750ae69729b43e0bfeef030"
+          }
+        },
+        "materialConsistency": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-native-rock.json",
+            "sha256": "441f949132b4b3cf97379795af8fd54f4a8c4c066750ae69729b43e0bfeef030"
+          }
+        },
+        "grounding": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-native-rock.json",
+            "sha256": "441f949132b4b3cf97379795af8fd54f4a8c4c066750ae69729b43e0bfeef030"
+          }
+        }
+      }
+    },
+    {
+      "id": "env-building-alder-market-house",
+      "category": "building",
+      "familyId": "modular-town",
+      "groupId": "env-objects",
+      "producerId": "spriteforge-native-fixture",
+      "role": "train",
+      "source": {
+        "path": "sample/asset-production-pro/pilot21-town-buildings/alder-market-house.png",
+        "sha256": "34b402d0667e6168250417fedc9c09a2b88c4aa49c3546700d1cb10385d6e256",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "scripts/fixtures/asset-production/replay-pilot21-town-buildings.js",
+          "sha256": "d543402b626ecb592b272d3257f60bf5ccac389eda593108ffd00df158f793a5"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/asset-production-pro/pilot21-town-buildings/alder-market-house.png",
+          "pngSha256": "34b402d0667e6168250417fedc9c09a2b88c4aa49c3546700d1cb10385d6e256",
+          "rgbaSha256": "8ecd3d95def19a0f460e137e2d8e96f042d9ec2149e958356ad2ef4a8299f774",
+          "width": 119,
+          "height": 93
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#68845a",
+          "#a68a6b",
+          "#638057",
+          "#6d895d",
+          "#6e895d",
+          "#647f57",
+          "#355343",
+          "#7d9b5a",
+          "#60824f",
+          "#a26e53",
+          "#456748",
+          "#ceb18c",
+          "#6c4a42",
+          "#988c75",
+          "#37483b",
+          "#725740",
+          "#895b49",
+          "#7c9765",
+          "#5b4435",
+          "#514035",
+          "#b58c5e",
+          "#706b5d",
+          "#a5b56f",
+          "#947252",
+          "#45694b",
+          "#af9272",
+          "#3a4c3c",
+          "#28483d",
+          "#8d6849",
+          "#607953",
+          "#9d8163",
+          "#5b7d50",
+          "#506f4f",
+          "#49372f",
+          "#5c7652",
+          "#53664c",
+          "#b48261",
+          "#4a3c35",
+          "#947153",
+          "#a3876a",
+          "#6b503e",
+          "#b18a63",
+          "#b7a58a",
+          "#4d5942",
+          "#795a43",
+          "#c49371",
+          "#5f7952",
+          "#514339",
+          "#c28e66",
+          "#503c42",
+          "#b18a64",
+          "#365b43",
+          "#94775c",
+          "#ab755d",
+          "#342a32",
+          "#b88c63",
+          "#596d4d",
+          "#241c32",
+          "#775a44",
+          "#6b6870",
+          "#3c4d4d",
+          "#a97b56",
+          "#63827b",
+          "#373b36",
+          "#4b5854",
+          "#51505b",
+          "#9a7150",
+          "#865e50",
+          "#8a8580",
+          "#ada49a",
+          "#5d5143",
+          "#6f503b",
+          "#4f3d32",
+          "#624b3f",
+          "#b49b57",
+          "#cda374",
+          "#68493f",
+          "#d0ac80",
+          "#9bb278",
+          "#91a16c",
+          "#b69a78",
+          "#738d62",
+          "#856148",
+          "#e2ccb0",
+          "#d2a578",
+          "#596b46",
+          "#d2b86d",
+          "#50483d",
+          "#b19a7e",
+          "#385540",
+          "#424b43",
+          "#906b4c",
+          "#795b43",
+          "#6c6755",
+          "#b07860",
+          "#b6a083",
+          "#debc8b",
+          "#526743",
+          "#324723",
+          "#795344",
+          "#8b8879",
+          "#4c4735",
+          "#684c39",
+          "#3e6548",
+          "#79553f",
+          "#8e8a80",
+          "#d1c5b0",
+          "#4b6b49",
+          "#b29472",
+          "#d8cdb7",
+          "#54303a",
+          "#5a4638",
+          "#a3b6a0",
+          "#401e09",
+          "#624933",
+          "#788178",
+          "#895039",
+          "#7d7c58",
+          "#75533e",
+          "#a07c51",
+          "#aeb39d",
+          "#e0b969",
+          "#859a76",
+          "#996055",
+          "#b7cca8",
+          "#e7cd89",
+          "#61544a",
+          "#cba779",
+          "#ceaa7f",
+          "#ecc89d",
+          "#486445",
+          "#d9a36a",
+          "#94634f",
+          "#9f9a88",
+          "#bf8066",
+          "#c8a478",
+          "#ffce58",
+          "#87a566",
+          "#a88671",
+          "#b18b52",
+          "#b2a99a",
+          "#bc7447",
+          "#4c5440",
+          "#c7a06a",
+          "#796c53",
+          "#58804d",
+          "#638254",
+          "#e3c296",
+          "#f07f60",
+          "#f1d79a",
+          "#fff5de"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "silhouetteReadability": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-building-alder-market-house.json",
+            "sha256": "991f3b8b6b984b044cd5d7962514e99e0d7bb32a63f8e252f733571ab7ebb3b7"
+          }
+        },
+        "scaleConsistency": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-building-alder-market-house.json",
+            "sha256": "991f3b8b6b984b044cd5d7962514e99e0d7bb32a63f8e252f733571ab7ebb3b7"
+          }
+        },
+        "materialConsistency": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-building-alder-market-house.json",
+            "sha256": "991f3b8b6b984b044cd5d7962514e99e0d7bb32a63f8e252f733571ab7ebb3b7"
+          }
+        },
+        "grounding": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-building-alder-market-house.json",
+            "sha256": "991f3b8b6b984b044cd5d7962514e99e0d7bb32a63f8e252f733571ab7ebb3b7"
+          }
+        }
+      }
+    },
+    {
+      "id": "env-building-meadow-storehouse",
+      "category": "building",
+      "familyId": "modular-town",
+      "groupId": "env-objects",
+      "producerId": "spriteforge-native-fixture",
+      "role": "train",
+      "source": {
+        "path": "sample/asset-production-pro/pilot21-town-buildings/meadow-storehouse.png",
+        "sha256": "16519c499aac66dccc6b6363bc3436a6f1c9a9bcbfa2ced2b34531ad8557090d",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "scripts/fixtures/asset-production/replay-pilot21-town-buildings.js",
+          "sha256": "d543402b626ecb592b272d3257f60bf5ccac389eda593108ffd00df158f793a5"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/asset-production-pro/pilot21-town-buildings/meadow-storehouse.png",
+          "pngSha256": "16519c499aac66dccc6b6363bc3436a6f1c9a9bcbfa2ced2b34531ad8557090d",
+          "rgbaSha256": "3288713727f4e093d11f93a63a7454c402f3084860da291720ef5dc818b3478d",
+          "width": 137,
+          "height": 94
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#68845a",
+          "#a68a6b",
+          "#638057",
+          "#6d895d",
+          "#6e895d",
+          "#647f57",
+          "#355343",
+          "#7d9b5a",
+          "#60824f",
+          "#a26e53",
+          "#456748",
+          "#ceb18c",
+          "#6c4a42",
+          "#988c75",
+          "#37483b",
+          "#725740",
+          "#895b49",
+          "#7c9765",
+          "#5b4435",
+          "#514035",
+          "#b58c5e",
+          "#706b5d",
+          "#a5b56f",
+          "#947252",
+          "#45694b",
+          "#af9272",
+          "#3a4c3c",
+          "#28483d",
+          "#8d6849",
+          "#607953",
+          "#9d8163",
+          "#5b7d50",
+          "#506f4f",
+          "#49372f",
+          "#5c7652",
+          "#53664c",
+          "#b48261",
+          "#4a3c35",
+          "#947153",
+          "#a3876a",
+          "#6b503e",
+          "#b18a63",
+          "#b7a58a",
+          "#4d5942",
+          "#795a43",
+          "#c49371",
+          "#5f7952",
+          "#514339",
+          "#c28e66",
+          "#503c42",
+          "#b18a64",
+          "#365b43",
+          "#94775c",
+          "#ab755d",
+          "#342a32",
+          "#b88c63",
+          "#596d4d",
+          "#241c32",
+          "#775a44",
+          "#6b6870",
+          "#3c4d4d",
+          "#a97b56",
+          "#63827b",
+          "#373b36",
+          "#4b5854",
+          "#51505b",
+          "#9a7150",
+          "#865e50",
+          "#8a8580",
+          "#ada49a",
+          "#5d5143",
+          "#6f503b",
+          "#4f3d32",
+          "#624b3f",
+          "#b49b57",
+          "#cda374",
+          "#68493f",
+          "#d0ac80",
+          "#9bb278",
+          "#91a16c",
+          "#b69a78",
+          "#738d62",
+          "#856148",
+          "#e2ccb0",
+          "#d2a578",
+          "#596b46",
+          "#d2b86d",
+          "#50483d",
+          "#b19a7e",
+          "#385540",
+          "#424b43",
+          "#906b4c",
+          "#795b43",
+          "#6c6755",
+          "#b07860",
+          "#b6a083",
+          "#debc8b",
+          "#526743",
+          "#324723",
+          "#795344",
+          "#8b8879",
+          "#4c4735",
+          "#684c39",
+          "#3e6548",
+          "#79553f",
+          "#8e8a80",
+          "#d1c5b0",
+          "#4b6b49",
+          "#b29472",
+          "#d8cdb7",
+          "#54303a",
+          "#5a4638",
+          "#a3b6a0",
+          "#401e09",
+          "#624933",
+          "#788178",
+          "#895039",
+          "#7d7c58",
+          "#75533e",
+          "#a07c51",
+          "#aeb39d",
+          "#e0b969",
+          "#859a76",
+          "#996055",
+          "#b7cca8",
+          "#e7cd89",
+          "#61544a",
+          "#cba779",
+          "#ceaa7f",
+          "#ecc89d",
+          "#486445",
+          "#d9a36a",
+          "#94634f",
+          "#9f9a88",
+          "#bf8066",
+          "#c8a478",
+          "#ffce58",
+          "#87a566",
+          "#a88671",
+          "#b18b52",
+          "#b2a99a",
+          "#bc7447",
+          "#4c5440",
+          "#c7a06a",
+          "#796c53",
+          "#58804d",
+          "#638254",
+          "#e3c296",
+          "#f07f60",
+          "#f1d79a",
+          "#fff5de"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "silhouetteReadability": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-building-meadow-storehouse.json",
+            "sha256": "c231f8ff419fff86bcc010f8c35410cb0563453f8df26b749cbfcf5f6433abf4"
+          }
+        },
+        "scaleConsistency": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-building-meadow-storehouse.json",
+            "sha256": "c231f8ff419fff86bcc010f8c35410cb0563453f8df26b749cbfcf5f6433abf4"
+          }
+        },
+        "materialConsistency": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-building-meadow-storehouse.json",
+            "sha256": "c231f8ff419fff86bcc010f8c35410cb0563453f8df26b749cbfcf5f6433abf4"
+          }
+        },
+        "grounding": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-building-meadow-storehouse.json",
+            "sha256": "c231f8ff419fff86bcc010f8c35410cb0563453f8df26b749cbfcf5f6433abf4"
+          }
+        }
+      }
+    },
+    {
+      "id": "env-building-willow-lane-cottage",
+      "category": "building",
+      "familyId": "modular-town",
+      "groupId": "env-objects",
+      "producerId": "spriteforge-native-fixture",
+      "role": "train",
+      "source": {
+        "path": "sample/asset-production-pro/pilot21-town-buildings/willow-lane-cottage.png",
+        "sha256": "cf069abdfc70b8c30fc442aa725be748802cd88d0b5acbce86aac8307ef3e450",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "scripts/fixtures/asset-production/replay-pilot21-town-buildings.js",
+          "sha256": "d543402b626ecb592b272d3257f60bf5ccac389eda593108ffd00df158f793a5"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/asset-production-pro/pilot21-town-buildings/willow-lane-cottage.png",
+          "pngSha256": "cf069abdfc70b8c30fc442aa725be748802cd88d0b5acbce86aac8307ef3e450",
+          "rgbaSha256": "d3f772fa1a96af97ae5688d09c31cb0f7f43fcd7164fe863398c61e0736a113e",
+          "width": 107,
+          "height": 82
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#68845a",
+          "#a68a6b",
+          "#638057",
+          "#6d895d",
+          "#6e895d",
+          "#647f57",
+          "#355343",
+          "#7d9b5a",
+          "#60824f",
+          "#a26e53",
+          "#456748",
+          "#ceb18c",
+          "#6c4a42",
+          "#988c75",
+          "#37483b",
+          "#725740",
+          "#895b49",
+          "#7c9765",
+          "#5b4435",
+          "#514035",
+          "#b58c5e",
+          "#706b5d",
+          "#a5b56f",
+          "#947252",
+          "#45694b",
+          "#af9272",
+          "#3a4c3c",
+          "#28483d",
+          "#8d6849",
+          "#607953",
+          "#9d8163",
+          "#5b7d50",
+          "#506f4f",
+          "#49372f",
+          "#5c7652",
+          "#53664c",
+          "#b48261",
+          "#4a3c35",
+          "#947153",
+          "#a3876a",
+          "#6b503e",
+          "#b18a63",
+          "#b7a58a",
+          "#4d5942",
+          "#795a43",
+          "#c49371",
+          "#5f7952",
+          "#514339",
+          "#c28e66",
+          "#503c42",
+          "#b18a64",
+          "#365b43",
+          "#94775c",
+          "#ab755d",
+          "#342a32",
+          "#b88c63",
+          "#596d4d",
+          "#241c32",
+          "#775a44",
+          "#6b6870",
+          "#3c4d4d",
+          "#a97b56",
+          "#63827b",
+          "#373b36",
+          "#4b5854",
+          "#51505b",
+          "#9a7150",
+          "#865e50",
+          "#8a8580",
+          "#ada49a",
+          "#5d5143",
+          "#6f503b",
+          "#4f3d32",
+          "#624b3f",
+          "#b49b57",
+          "#cda374",
+          "#68493f",
+          "#d0ac80",
+          "#9bb278",
+          "#91a16c",
+          "#b69a78",
+          "#738d62",
+          "#856148",
+          "#e2ccb0",
+          "#d2a578",
+          "#596b46",
+          "#d2b86d",
+          "#50483d",
+          "#b19a7e",
+          "#385540",
+          "#424b43",
+          "#906b4c",
+          "#795b43",
+          "#6c6755",
+          "#b07860",
+          "#b6a083",
+          "#debc8b",
+          "#526743",
+          "#324723",
+          "#795344",
+          "#8b8879",
+          "#4c4735",
+          "#684c39",
+          "#3e6548",
+          "#79553f",
+          "#8e8a80",
+          "#d1c5b0",
+          "#4b6b49",
+          "#b29472",
+          "#d8cdb7",
+          "#54303a",
+          "#5a4638",
+          "#a3b6a0",
+          "#401e09",
+          "#624933",
+          "#788178",
+          "#895039",
+          "#7d7c58",
+          "#75533e",
+          "#a07c51",
+          "#aeb39d",
+          "#e0b969",
+          "#859a76",
+          "#996055",
+          "#b7cca8",
+          "#e7cd89",
+          "#61544a",
+          "#cba779",
+          "#ceaa7f",
+          "#ecc89d",
+          "#486445",
+          "#d9a36a",
+          "#94634f",
+          "#9f9a88",
+          "#bf8066",
+          "#c8a478",
+          "#ffce58",
+          "#87a566",
+          "#a88671",
+          "#b18b52",
+          "#b2a99a",
+          "#bc7447",
+          "#4c5440",
+          "#c7a06a",
+          "#796c53",
+          "#58804d",
+          "#638254",
+          "#e3c296",
+          "#f07f60",
+          "#f1d79a",
+          "#fff5de"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "silhouetteReadability": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-building-willow-lane-cottage.json",
+            "sha256": "a7d70d8b8535a2c3275e5f83d29426ccbf6be4ce77d6a9f4b540510b9d40bbc4"
+          }
+        },
+        "scaleConsistency": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-building-willow-lane-cottage.json",
+            "sha256": "a7d70d8b8535a2c3275e5f83d29426ccbf6be4ce77d6a9f4b540510b9d40bbc4"
+          }
+        },
+        "materialConsistency": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-building-willow-lane-cottage.json",
+            "sha256": "a7d70d8b8535a2c3275e5f83d29426ccbf6be4ce77d6a9f4b540510b9d40bbc4"
+          }
+        },
+        "grounding": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-building-willow-lane-cottage.json",
+            "sha256": "a7d70d8b8535a2c3275e5f83d29426ccbf6be4ce77d6a9f4b540510b9d40bbc4"
+          }
+        }
+      }
+    }
+  ]
+}

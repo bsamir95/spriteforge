@@ -1,0 +1,156 @@
+{
+  "candidateId": "env-stone-gravel-primary",
+  "artifactRgbaSha256s": [
+    "c7ba4c598182d46da984cfe442bf1295e89be19a0b5962a0aa67be1d8b702f3d",
+    "b013014f80071d37e1256b677c73caa8aad5766bea9931058a6823577b83c8f6"
+  ],
+  "checks": {
+    "seamContinuity": {
+      "passed": true,
+      "note": "Grid jumps on current raster plus 400 source atlas joins."
+    },
+    "transitionValidity": {
+      "passed": true,
+      "note": "Fresh source replay verified 256 masks / 47 unique; noise-control raster not an atlas."
+    },
+    "textureRepetition": {
+      "passed": false,
+      "lowRepetitionPassed": false,
+      "calmTexturePassed": true,
+      "palettePassed": true
+    }
+  },
+  "metrics": {
+    "adjacent": [
+      {
+        "opaquePairs": 960,
+        "informativePairs": 960,
+        "exactPairs": 768,
+        "patternPairs": 770,
+        "nearNonExactPairs": 2,
+        "offsetTiles": [
+          1,
+          0
+        ],
+        "exactFraction": 0.8,
+        "patternFraction": 0.802083
+      },
+      {
+        "opaquePairs": 960,
+        "informativePairs": 960,
+        "exactPairs": 740,
+        "patternPairs": 740,
+        "nearNonExactPairs": 0,
+        "offsetTiles": [
+          0,
+          1
+        ],
+        "exactFraction": 0.770833,
+        "patternFraction": 0.770833
+      }
+    ],
+    "gridSegmentsChecked": 1920,
+    "gridCandidates": 0,
+    "noise": {
+      "highNeighbors": 32804,
+      "opaqueNeighbors": 2095104,
+      "highContrastNeighborFraction": 0.015657,
+      "orphanPixels": 4936,
+      "opaquePixels": 1048576,
+      "orphanFraction": 0.004707
+    },
+    "palette": [
+      "#777e70",
+      "#858d7f",
+      "#8d816f",
+      "#8d9485",
+      "#9aa18e",
+      "#9b907b",
+      "#a3a997",
+      "#a49882",
+      "#aea189",
+      "#b7aa92"
+    ],
+    "quadrantBoundariesExcluded": true,
+    "mapCropEvidence": [
+      {
+        "path": "sample/quality-learning-pro/environment/env-stone-gravel-primary-0-0.png",
+        "pngSha256": "73a8484f3072a9612017def245b8a80b0a2eab7f333a46dc9ef5c01a795422d4",
+        "rgbaSha256": "8fe3c966c9b5cc88fe83d47f505d6b1277badc7b552007887e1a7a999aae0724",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "path": "sample/quality-learning-pro/environment/env-stone-gravel-primary-512-0.png",
+        "pngSha256": "da1d227a08fd9955653df6c10b3a4f9a2ab85047f344b893ad64609dd170e024",
+        "rgbaSha256": "46c74490424c3ab5ecfc435fdcde02a478889d78872347339e248da2bca03b8c",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "path": "sample/quality-learning-pro/environment/env-stone-gravel-primary-0-512.png",
+        "pngSha256": "e8e54b8d03fd5a241c588051c615fcf3b4e2df2e58153aee460e8a9faed16568",
+        "rgbaSha256": "28070f8fff6cd08b4754c25766cfa5c207e15ce2ab5f131b9eebb6d7b3975b97",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "path": "sample/quality-learning-pro/environment/env-stone-gravel-primary-512-512.png",
+        "pngSha256": "497b524bf1cbef0d0ea9e3f5043f0877e570745a98b06fdb6b06410e894bc768",
+        "rgbaSha256": "aa88d7602c4d37cda361c274bf14c00087f93cd5d46c04043e731b5d88c16d39",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "controlledChangedPixels": null,
+    "technicalThresholds": {
+      "exactAdjacentFractionMax": 0.4,
+      "nearPatternAdjacentFractionMax": 0.55,
+      "highContrastNeighborFractionMax": 0.04,
+      "orphanFractionMax": 0.015,
+      "gridEdgeCandidatesMax": 0,
+      "variantInteriorDistinctPixelsMin": 40
+    },
+    "paletteExact": true,
+    "sourceReplayPngExact": true,
+    "transitionProof": {
+      "rawSourceSha256": "4df2c0af8932383e4c463ac26d8b1f2f700985fc9e06520e98da793adc4c09a0",
+      "validation": {
+        "status": "Passed",
+        "combinations": 256,
+        "unique": 47,
+        "empty": [],
+        "pairsChecked": 400,
+        "seams": 0,
+        "examples": [],
+        "errors": [],
+        "foregroundSeams": 0,
+        "backgroundSeams": 0,
+        "repeatSeams": 0,
+        "backgroundExamples": [],
+        "repeatExamples": [],
+        "palette": [
+          "#777e70",
+          "#858d7f",
+          "#8d816f",
+          "#8d9485",
+          "#9aa18e",
+          "#9b907b",
+          "#a3a997",
+          "#a49882",
+          "#aea189",
+          "#b7aa92"
+        ]
+      },
+      "pathAlphaUnchanged": true,
+      "scope": "actual source-only SDK replay; controlled corruption not a valid new atlas"
+    },
+    "variantInteriorDifferences": {},
+    "technicalAll": false
+  },
+  "visualReviewNotes": {
+    "nativeReadability": "Grid rhythm visible, quiet base leaves room for props; primary-only pattern too uniform.",
+    "actual1x": "512×512 native crop reviewed; map topology unchanged.",
+    "verdict": "reject for this calm-style repeat target"
+  }
+}

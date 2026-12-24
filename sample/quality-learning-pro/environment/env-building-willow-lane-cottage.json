@@ -1,0 +1,96 @@
+{
+  "candidateId": "env-building-willow-lane-cottage",
+  "artifactRgbaSha256s": [
+    "d3f772fa1a96af97ae5688d09c31cb0f7f43fcd7164fe863398c61e0736a113e"
+  ],
+  "checks": {
+    "silhouetteReadability": {
+      "passed": true,
+      "note": "Shape connectedness is a narrow technical proxy only; human readability review still required."
+    },
+    "scaleConsistency": {
+      "passed": true,
+      "note": "Author native dimensions, no image resize."
+    },
+    "materialConsistency": {
+      "passed": true,
+      "note": "Palette lock and binary alpha only; not semantic material proof."
+    },
+    "grounding": {
+      "passed": true,
+      "note": "Declared pivot lands within visible bounds and <=12px from bottom; this is not collision/runtime proof."
+    }
+  },
+  "metrics": {
+    "boundsInclusive": [
+      2,
+      4,
+      103,
+      76
+    ],
+    "visiblePixels": 6086,
+    "paletteColors": 20,
+    "partialAlpha": 0,
+    "mainComponentFraction": 1.0,
+    "components8": 1,
+    "noise": {
+      "highNeighbors": 3239,
+      "opaqueNeighbors": 11994,
+      "highContrastNeighborFraction": 0.270052,
+      "orphanPixels": 174,
+      "opaquePixels": 6086,
+      "orphanFraction": 0.02859
+    },
+    "expectedNativeDimensions": [
+      107,
+      82
+    ],
+    "declaredGroundPivot": [
+      53,
+      76
+    ],
+    "context": {
+      "path": "sample/asset-production-pro/pilot21-town-buildings/town-building-family-native.png",
+      "sha256": "991ce2f3f0cf4609e9249d6ee62291c97e24bc1f6438537134c80b4c45844ccb"
+    },
+    "scope": "technical proxies only; no artistic score",
+    "actorVisibleHeight": 27,
+    "doorHeight": 29,
+    "roomPlan": {
+      "width": 4,
+      "height": 3,
+      "rooms": [
+        {
+          "id": "main",
+          "x": 0,
+          "y": 0,
+          "width": 3,
+          "height": 2,
+          "roof": "hip",
+          "wallHeight": 35,
+          "kind": "room"
+        },
+        {
+          "id": "wing",
+          "x": 2,
+          "y": 2,
+          "width": 2,
+          "height": 1,
+          "roof": "gable-y",
+          "wallHeight": 30,
+          "kind": "room"
+        }
+      ]
+    },
+    "declaredPlacementVerified": true,
+    "paletteProfile": {
+      "path": "sample/asset-production-pro/pilot20-style/style-profile.json",
+      "sha256": "58431976308080ffe6b961058b9d3f2a8182c7d1eba55db04d00f7cb57414969"
+    }
+  },
+  "visualReviewNotes": {
+    "nativeReadability": "Legible roof/wall/entry; source family is still toy-like, user previously rejected generator-house art as premium.",
+    "actual1x": "Native family board reviewed. No new exact gameplay scene for these three outputs in this task.",
+    "verdict": "hold as generator examples; no golden/reward eligibility"
+  }
+}

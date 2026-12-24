@@ -1,0 +1,71 @@
+{
+  "candidateId": "env-native-tree",
+  "artifactRgbaSha256s": [
+    "29c153a50cfd7f9b57e33a8dac2682cb324f7c72712a6f5a7e2ff8d80d68f2a6"
+  ],
+  "checks": {
+    "silhouetteReadability": {
+      "passed": true,
+      "note": "Shape connectedness is a narrow technical proxy only; human readability review still required."
+    },
+    "scaleConsistency": {
+      "passed": true,
+      "note": "Author native dimensions, no image resize."
+    },
+    "materialConsistency": {
+      "passed": true,
+      "note": "Palette lock and binary alpha only; not semantic material proof."
+    },
+    "grounding": {
+      "passed": true,
+      "note": "Declared pivot lands within visible bounds and <=12px from bottom; this is not collision/runtime proof."
+    }
+  },
+  "metrics": {
+    "boundsInclusive": [
+      3,
+      4,
+      61,
+      74
+    ],
+    "visiblePixels": 2461,
+    "paletteColors": 11,
+    "partialAlpha": 0,
+    "mainComponentFraction": 1.0,
+    "components8": 1,
+    "noise": {
+      "highNeighbors": 1454,
+      "opaqueNeighbors": 4765,
+      "highContrastNeighborFraction": 0.305142,
+      "orphanPixels": 76,
+      "opaquePixels": 2461,
+      "orphanFraction": 0.030882
+    },
+    "expectedNativeDimensions": [
+      64,
+      80
+    ],
+    "declaredGroundPivot": [
+      32,
+      70
+    ],
+    "context": {
+      "path": "sample/nature-pro/nature-preview.png",
+      "sha256": "b0253c9fc34444510cc7f7a3994586e42abe072ad2a08ee6103994149b5ed03c"
+    },
+    "scope": "technical proxies only; no artistic score",
+    "tileSize": 32,
+    "collision": {
+      "x": 27,
+      "y": 61,
+      "width": 11,
+      "height": 10
+    },
+    "lighting": "upper-left"
+  },
+  "visualReviewNotes": {
+    "nativeReadability": "Canopy and trunk read clearly, contact shadow anchors the roots; repeated broad round crowns still geometric.",
+    "actual1x": "Native PNG and meadow context reviewed; no current mixed-town gameplay proof.",
+    "verdict": "candidate only"
+  }
+}
