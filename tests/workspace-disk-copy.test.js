@@ -7,6 +7,7 @@ import { join } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { DatabaseSync } from 'node:sqlite'
 import { Store } from '../core/store.js'
+import { newProject } from '../core/content.js'
 import { copyWorkspaceFile } from '../core/workspace-disk-copy.js'
 import { downloadWorkspaceBackup, readWorkspaceBackup, workspaceBackupLimit } from '../core/workspace-backup.js'
 
@@ -117,5 +118,55 @@ test('legacy browser backup recovers a new full editable workspace; compaction o
     malformed.exec('UPDATE projects SET head=9999999;');malformed.close()
     await assert.rejects(copyWorkspaceFile(missingHead,join(dir,'missing-head-new.sqlite'),{restore:true}),/missing project head/)
     assert.ok(!existsSync(join(dir,'missing-head-new.sqlite')))
+  }finally{store.db.close();rmSync(dir,{recursive:true,force:true})}
+})
+
+test('full restore rejects malformed active or historical JSON and graph without deleting evidence', async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'sf-malformed-history-')),src=join(dir,'active.sqlite'),trusted=join(dir,'trusted.sqlite')
+  const store=new Store(src)
+  try{
+    const {p,row}=store.load('woodland'),oldHead=row.head
+    store.save({...p,name:'Current'},row,'Rename')
+    const head=store.row(p.id).head
+    store.record(p.id,{operation:'Fixture'})
+    store.save(newProject('another-project','Another project'),null,'Initialize')
+    const otherHead=store.row('another-project').head
+    store.db.prepare('INSERT INTO snapshots VALUES(?,?,?)').run(p.id,'Old',oldHead)
+    await copyWorkspaceFile(src,trusted)
+    const bytes=readFileSync(trusted)
+    const cases=[
+      ['active-json', db=>db.prepare("UPDATE revisions SET doc='not JSON' WHERE n=?").run(head), /malformed revision JSON/],
+      ['historical-json', db=>db.prepare("UPDATE revisions SET doc='not JSON' WHERE n=?").run(oldHead), /malformed revision JSON/],
+      ['wrong-identity', db=>db.prepare("UPDATE revisions SET doc=json_set(doc,'$.id','other') WHERE n=?").run(oldHead), /invalid revision identity/],
+      ['duplicate-identity', db=>{const {doc}=db.prepare('SELECT doc FROM revisions WHERE n=?').get(oldHead);db.prepare('UPDATE revisions SET doc=? WHERE n=?').run(doc.slice(0,-1)+',"id":"other"}',oldHead)}, /ambiguous duplicate/],
+      ['broken-shape', db=>db.prepare("UPDATE revisions SET doc=json_remove(doc,'$.assets') WHERE n=?").run(oldHead), /invalid revision identity or document shape/],
+      ['missing-parent', db=>db.prepare('UPDATE revisions SET parent=999999 WHERE n=?').run(head), /invalid revision parent/],
+      ['cross-project-parent', db=>db.prepare('UPDATE revisions SET parent=? WHERE n=?').run(otherHead,head), /invalid revision parent/],
+      ['forward-parent-cycle', db=>db.prepare('UPDATE revisions SET parent=? WHERE n=?').run(head,oldHead), /invalid revision parent/],
+      ['missing-revision-project', db=>db.prepare("UPDATE revisions SET project='missing' WHERE n=?").run(oldHead), /snapshot revision or project/],
+      ['redo-invalid-json', db=>db.exec("UPDATE projects SET redo='broken'"), /malformed redo JSON/],
+      ['redo-object', db=>db.exec("UPDATE projects SET redo='{}'"), /redo history must be an array/],
+      ['redo-missing', db=>db.exec("UPDATE projects SET redo='[999999]'"), /invalid redo revision/],
+      ['redo-cross-project', db=>db.prepare('UPDATE projects SET redo=? WHERE id=?').run(JSON.stringify([otherHead]),p.id), /invalid redo revision/],
+      ['redo-string', db=>db.prepare('UPDATE projects SET redo=?').run(JSON.stringify([String(oldHead)])), /invalid redo revision/],
+      ['audit-invalid', db=>db.exec("UPDATE audit SET detail='broken'"), /malformed audit JSON/],
+      ['audit-orphan', db=>db.exec("UPDATE audit SET project='missing'"), /missing audit project/],
+    ]
+    for(const [name,mutate,error] of cases){
+      const file=join(dir,name+'.sqlite'),output=join(dir,name+'-restored.sqlite'),snapshot=join(dir,name+'-preserved.sqlite')
+      writeFileSync(file,bytes)
+      const db=new DatabaseSync(file)
+      try{mutate(db);assert.equal(db.prepare('PRAGMA integrity_check').get().integrity_check,'ok')}finally{db.close()}
+      const before=readFileSync(file)
+      // Structural SQLite backup remains allowed to support offline manual
+      // repair without destructive deletion or loss of the original.
+      const preserved=await copyWorkspaceFile(file,snapshot)
+      assert.ok(preserved.standalone)
+      await assert.rejects(copyWorkspaceFile(snapshot,output,{restore:true}),error,name)
+      assert.ok(!existsSync(output),name)
+      assert.deepEqual(readFileSync(file),before,name+' source changed')
+      const a=new DatabaseSync(file,{readOnly:true}), b=new DatabaseSync(snapshot,{readOnly:true})
+      try{assert.deepEqual(allRows(a),allRows(b),name+' history lost')}finally{a.close();b.close()}
+    }
   }finally{store.db.close();rmSync(dir,{recursive:true,force:true})}
 })

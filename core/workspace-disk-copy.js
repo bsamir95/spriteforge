@@ -49,7 +49,7 @@ async function checkStandalone(file) {
   }
 }
 
-function verify(db) {
+function verify(db, restore = false) {
   db.exec('PRAGMA trusted_schema=OFF; PRAGMA query_only=ON; PRAGMA cell_size_check=ON;')
   // Full restore is a new, executable database, not just extraction of a
   // validated project. Reject unknown schema objects/triggers/virtual tables.
@@ -67,12 +67,67 @@ function verify(db) {
   const result = db.prepare('PRAGMA integrity_check(1)').all()
   if (result.length !== 1 || result[0].integrity_check !== 'ok')
     throw Error('Workspace backup failed the integrity check')
-  // Detect broken project heads and snapshot references. Neither query
-  // assembles blob contents or project documents in JS memory.
-  if (db.prepare('SELECT 1 FROM projects p LEFT JOIN revisions r ON r.n=p.head AND r.project=p.id WHERE r.n IS NULL LIMIT 1').get() ||
-      db.prepare('SELECT 1 FROM snapshots s LEFT JOIN revisions r ON r.n=s.head AND r.project=s.project WHERE r.n IS NULL LIMIT 1').get())
-    throw Error('Workspace has a missing project head or snapshot revision')
+  if (restore) verifyHistory(db)
   return Object.fromEntries(Object.keys(columns).map(name=>[name,db.prepare('SELECT COUNT(*) AS count FROM '+name).get().count]))
+}
+
+// A DB can have valid SQLite pages and a malformed application history.
+// Restore rejects rather than rewriting any revision. Backups deliberately
+// preserve even such recoverable evidence for future repair. All checks use
+// SQL predicates with LIMIT 1, not a JS array of the revision documents, and
+// do not apply the portable-project aggregate content limit.
+function verifyHistory(db) {
+  const invalid = (query, message) => {
+    const row = db.prepare(query).get()
+    if (row) throw Error(message + (row.revision == null ? '' : ' (revision ' + row.revision + ')'))
+  }
+  invalid(`SELECT p.head AS revision FROM projects p
+    LEFT JOIN revisions r ON r.n=p.head AND r.project=p.id
+    WHERE typeof(p.id)!='text' OR typeof(p.version)!='integer' OR p.version<1
+      OR typeof(p.head)!='integer' OR r.n IS NULL LIMIT 1`,
+    'Workspace has a missing project head or invalid project row')
+  invalid(`SELECT s.head AS revision FROM snapshots s
+    LEFT JOIN projects p ON p.id=s.project
+    LEFT JOIN revisions r ON r.n=s.head AND r.project=s.project
+    WHERE p.id IS NULL OR typeof(s.head)!='integer' OR r.n IS NULL LIMIT 1`,
+    'Workspace has a missing snapshot revision or project')
+  invalid(`SELECT r.n AS revision FROM revisions r LEFT JOIN projects p ON p.id=r.project
+    LEFT JOIN revisions parent ON parent.n=r.parent AND parent.project=r.project
+    WHERE p.id IS NULL OR r.n<1 OR (r.parent IS NOT NULL AND
+      (typeof(r.parent)!='integer' OR parent.n IS NULL OR parent.n>=r.n)) LIMIT 1`,
+    'Workspace has a missing or invalid revision parent/project')
+  invalid(`SELECT n AS revision FROM revisions
+    WHERE typeof(doc)!='text' OR json_valid(doc)!=1 LIMIT 1`,
+    'Workspace contains malformed revision JSON')
+  // json_valid must run first: other SQLite JSON functions throw on
+  // malformed input. Check minimal stable properties, not current rich
+  // portable schema requirements, since older revisions can predate tools.
+  invalid(`SELECT n AS revision FROM revisions
+    WHERE json_type(doc)!='object' OR json_type(doc,'$.id') IS NOT 'text'
+      OR json_extract(doc,'$.id') IS NOT project
+      OR json_type(doc,'$.name') IS NOT 'text'
+      OR json_type(doc,'$.assets') IS NOT 'object'
+      OR json_type(doc,'$.style') IS NOT 'object'
+      OR json_type(doc,'$.categories') IS NOT 'array' LIMIT 1`,
+    'Workspace contains invalid revision identity or document shape')
+  // SQLite's json_extract and JS JSON.parse can disagree about duplicate
+  // object members. Reject ambiguous top-level revision field names.
+  invalid(`SELECT r.n AS revision FROM revisions r
+    WHERE EXISTS (SELECT 1 FROM json_each(r.doc) GROUP BY key HAVING COUNT(*)>1) LIMIT 1`,
+    'Workspace contains ambiguous duplicate revision fields')
+  invalid(`SELECT head AS revision FROM projects
+    WHERE typeof(redo)!='text' OR json_valid(redo)!=1 LIMIT 1`,
+    'Workspace contains malformed redo JSON')
+  invalid(`SELECT head AS revision FROM projects
+    WHERE json_type(redo)!='array' LIMIT 1`,
+    'Workspace redo history must be an array')
+  invalid(`SELECT p.head AS revision FROM projects p JOIN json_each(p.redo) j
+    LEFT JOIN revisions r ON r.n=j.value AND r.project=p.id
+    WHERE j.type!='integer' OR r.n IS NULL LIMIT 1`,
+    'Workspace contains a missing or invalid redo revision')
+  invalid(`SELECT a.n AS revision FROM audit a LEFT JOIN projects p ON p.id=a.project
+    WHERE p.id IS NULL OR typeof(a.detail)!='text' OR json_valid(a.detail)!=1 LIMIT 1`,
+    'Workspace contains malformed audit JSON or missing audit project')
 }
 
 function readOnly(file) {
@@ -102,7 +157,7 @@ export async function copyWorkspaceFile(sourcePath, destinationPath, { restore =
     input = readOnly(source)
     // Validate source schema before copying. Integrity of the finished
     // snapshot is checked below, even when the live source changes.
-    verify(input)
+    verify(input, restore)
     await backup(input, temp, { rate: 128 })
     input.close()
     input = null
@@ -117,7 +172,7 @@ export async function copyWorkspaceFile(sourcePath, destinationPath, { restore =
     } finally { writable.close() }
     const final = readOnly(temp)
     let counts
-    try { counts = verify(final) } finally { final.close() }
+    try { counts = verify(final, restore) } finally { final.close() }
     await checkStandalone(temp)
     const handle=await open(temp,'r+')
     try { await handle.sync() } finally { await handle.close() }
