@@ -1,0 +1,93 @@
+{
+  "description": "Original flat wood planes made with SpriteForge SDK draw.stroke; raster prototype only, not a product feature.",
+  "vertices": {
+    "A": [
+      12,
+      23
+    ],
+    "B": [
+      36,
+      23
+    ],
+    "C": [
+      46,
+      15
+    ],
+    "D": [
+      22,
+      15
+    ],
+    "E": [
+      36,
+      45
+    ],
+    "F": [
+      12,
+      45
+    ],
+    "G": [
+      46,
+      37
+    ]
+  },
+  "faceMetrics": [
+    {
+      "name": "top",
+      "targetPixels": 192,
+      "uniqueSourceTexels": 192,
+      "sourceTexels": 192
+    },
+    {
+      "name": "side",
+      "targetPixels": 220,
+      "uniqueSourceTexels": 220,
+      "sourceTexels": 220
+    },
+    {
+      "name": "front",
+      "targetPixels": 528,
+      "uniqueSourceTexels": 528,
+      "sourceTexels": 528
+    }
+  ],
+  "overlapPixels": 0,
+  "interiorGaps": 0,
+  "outsideCoverage": 0,
+  "comparison": "Left old prototype, center v2, right existing authored project produce-crates; not matched subject or quality equivalent.",
+  "sharedPalette": [
+    "#342A32",
+    "#503C42",
+    "#694936",
+    "#896047",
+    "#B47B52",
+    "#D9A36A",
+    "#EAC58A"
+  ],
+  "source": [
+    {
+      "name": "front",
+      "w": 24,
+      "h": 22,
+      "sha256": "01468cddb1cf79b34509fa3cedf2b814233e8717aa09c20466f197ce5537ab57"
+    },
+    {
+      "name": "side",
+      "w": 10,
+      "h": 22,
+      "sha256": "b40a1a1bdb66b36df733d2b52e90d5d4eebd4cf4b55bf1022ece8f9116c474fa"
+    },
+    {
+      "name": "top",
+      "w": 24,
+      "h": 8,
+      "sha256": "d6b294fe50896b18a3fcc757ec11357a211e63fa8709d4b43f582984153c82e8"
+    }
+  ],
+  "baseline": "Two projected upright faces without a top; not a benchmark for product automatic composition.",
+  "limitations": [
+    "Explicit manually authored faces and manual matching anchors",
+    "No inferred hidden surfaces or semantic material detection",
+    "No native GUI or engine validation",
+    "Half-open nearest raster rules; no invented colours; visual quality not independently approved"
+  ]
+}
