@@ -41,3 +41,5 @@ Version numbers are tentative. Start with the next unverified acceptance conditi
 ### 0.5.0 first-use gate
 
 Do not turn a technical pass into a usability claim. Use the [15-minute terrain scorecard](TERRAIN-FIRST-USE.az.md) with a person unfamiliar with SpriteForge. Provide only the two texture PNGs and one prop; record the first place they need help before changing the UI. The later character trial should follow the same principle with user-authored art. Document only observed results, and label automation and engine captures separately.
+
+Workflow Simplification Pro preserves all existing 369 contracts and 35 Reference Studio routes, reduces initial menu density, and adds curated EN/AZ search intents without raising the 19-tool compact startup payload. See [measured workflow and preservation audit (AZ)](WORKFLOW-SIMPLIFICATION-PRO.az.md).

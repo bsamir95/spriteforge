@@ -44,6 +44,7 @@ Mənbə kodundan başladıqda layihələr `data/studio.sqlite` faylında saxlan�
 
 ## Reference Studio
 
+Yeni sadə giriş: **Hazırla → Seç → Redaktə et → Yoxla → İxrac et**. Cari kətana uyğun ən çox üç tövsiyə; bütün əvvəlki alətlər **Referans Studiyasının bütün alətləri** kataloqunda və mərhələlərdə qalır. [Ölçülən A/B workflow](WORKFLOW-SIMPLIFICATION-PRO.az.md).
 ![48×48 fənərdə yalnız metal tonları dəyişdirilib; alt sırada oyundakı 1× ölçü](images/native/reference-studio-lantern.png)
 
 **Resurs kitabxanası → Reference Studio** bölməsində PNG/JPEG-i aç, ölçünü və layihənin palitrasını seç. İstədiyin hissəni kətanda əl ilə seç, lazım gələrsə rəngə görə daralt və **Material tonları** ilə üç tonu dəyiş. Nəticəni önizlə, redaktə olunan surəti saxla və PNG + JSON ixrac et. Orijinal yerində qalır.
@@ -60,7 +61,7 @@ Mənbə kodundan başladıqda layihələr `data/studio.sqlite` faylında saxlan�
 
 Avtomatik hissə təklifi sınaq mərhələsindədir. Fənərdə metalın konturu taxta və şüşə ilə eyni rəngi paylaşdığı üçün avtomatik seçim nəticə vermədi. Əl ilə seçim və rəng filtri palitra hazırlığından sonra **189 metal pikselini** dəyişdi, taxta ilə şüşənin **805 pikseli** isə olduğu kimi qaldı.
 
-Bu mənbə **0.5.0 inkişaf versiyasıdır**; son yayımlanmış mənbə versiyası **0.4.0** olaraq qalır. 21 dekabrın yoxlamasında **287 test keçdi**, 1 opsional test buraxıldı. 24 dekabrın son ayrıca Reference/Material/Native Contour reqressiyasında **242/242** test keçdi; tam layihə test paketi bu mərhələdə yenidən işlədilməyib. Müstəqil ilk istifadəçi sınağı aparılmayıb.
+Bu mənbə **0.5.0 inkişaf versiyasıdır**; son yayımlanmış mənbə versiyası **0.4.0** olaraq qalır. 21 dekabrın yoxlamasında **287 test keçdi**, 1 opsional test buraxıldı. 24 dekabrın Workflow Simplification tam paket reqressiyasında **727 keçdi, 0 fail, 1 optional skip**, həmin optional Tileset transport testi ayrıca işə salındı və **1/1 keçdi**. 33/34 köhnə browser yoxlaması keçdi; tarixi Watermill fixture çatmadığı üçün biri icra edilmədi. Müstəqil ilk istifadəçi sınağı aparılmayıb.
 
 ## Personaj və animasiya studiyası
 

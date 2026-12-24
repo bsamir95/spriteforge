@@ -24,6 +24,8 @@ Bring your own PNG or JPEG into [Reference Studio](#reference-studio).
 
 ## Reference Studio
 
+The five-stage Reference Studio landing shows up to three contextual suggested actions; all existing tools are accessible in the workflow stages or the searchable **All Reference Studio tools** catalog. [Measured simplification study (AZ)](docs/WORKFLOW-SIMPLIFICATION-PRO.az.md).
+
 ![The same 48 px wooden lantern before and after changing only its metal tones in Spriteforge, with actual-size 1× previews](docs/images/native/reference-studio-lantern.png)
 
 1. Open **Asset Library → Reference Studio → Prepare reference image**. Preview PNG or JPEG cropping, pixel-size fitting, and palette mapping. Use a transparent PNG or remove a nearly uniform edge-connected background. Save one editable raster layer or split by palette color.
@@ -241,7 +243,7 @@ This source is the **0.5.0 development preview**, not a published release, npm r
 
 Run `npm test` for engine, renderer, and transport tests. GitHub Actions is configured for Windows, macOS, and Linux with Node.js 24, plus a Chromium editor check on Linux. See [Contributing](CONTRIBUTING.md) for browser tests and packaging.
 
-Reference Studio verification (2026-12-21): **287 automated tests passed**, with one optional Tileset Creator transport-parity test skipped in that run. The lantern flow was also checked separately in Chromium and by a headless Godot asset import. An independent first-time-user trial and Unity Editor playback were not verified. The latest 2026-12-24 targeted Reference/Material/Native Contour regression passed 242/242, including visible-face rectification, the expanded exact material mask, and the opt-in fixed contact guard; this is not a rerun of the entire repository suite.
+Reference Studio verification (2026-12-21): **287 automated tests passed**, with one optional Tileset Creator transport-parity test skipped in that run. The lantern flow was also checked separately in Chromium and by a headless Godot asset import. An independent first-time-user trial and Unity Editor playback were not verified. The 2026-12-24 Workflow Simplification full suite passed 727 tests with one optional Tileset transport test skipped; that test passed separately with its opt-in env flag. Browser regression: 33/34 migrated checkers passed, one blocked by unavailable historical Watermill fixture. The guided UI A/B passed on EN1440 and AZ390.
 
 ## License
 

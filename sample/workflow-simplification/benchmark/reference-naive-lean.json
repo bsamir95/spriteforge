@@ -1,0 +1,148 @@
+{
+  "mode": "mcp-lean-batch",
+  "kind": "reference",
+  "calls": 16,
+  "requestBytes": 4122,
+  "responseBytes": 39009,
+  "milliseconds": 103.36969999999928,
+  "catalog": {
+    "tools": 19,
+    "bytes": 52034,
+    "milliseconds": 49.107192000000396
+  },
+  "qa": "Passed",
+  "qaWarnings": [],
+  "pngSha256": "88f0c038ace904a155ed5aa479a1b05a20f83d01674e8375fededeeb7881f741",
+  "rgbaSha256": "d9399b39c8fa8eec319a14d01cb0ec01ca74ecc4f89bb0e6cd3f6414383c145f",
+  "metadata": {
+    "name": "CC0 ochre ornament QA \u00b7 component \u00b7 adapted style",
+    "category": "Imports",
+    "width": 32,
+    "height": 32,
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "anchor": [
+      0.5,
+      1
+    ],
+    "pixelScale": 1,
+    "tileSize": 16,
+    "worldScale": 32,
+    "perspective": "Three-quarter",
+    "source": "Duplicate",
+    "status": "Draft",
+    "approved": false,
+    "hasSelection": true,
+    "materialMaskCount": 1,
+    "layerNames": [
+      "CC0 ochre ornament QA",
+      "Ochre material layer"
+    ],
+    "frameCount": 1
+  },
+  "sourceRasterExact": true,
+  "referenceNamedMaskMetadataIntentionallyAdded": true,
+  "usedGenericBatch": false,
+  "undoVerified": true,
+  "undoVerificationCalls": 3,
+  "perAPI": [
+    {
+      "tool": "style.update",
+      "requestBytes": 250,
+      "responseBytes": 1556,
+      "milliseconds": 12.651589000000058
+    },
+    {
+      "tool": "image.import",
+      "requestBytes": 1253,
+      "responseBytes": 1485,
+      "milliseconds": 8.820580000000518
+    },
+    {
+      "tool": "asset.inspect",
+      "requestBytes": 95,
+      "responseBytes": 2381,
+      "milliseconds": 2.4593699999995806
+    },
+    {
+      "tool": "render.preview",
+      "requestBytes": 96,
+      "responseBytes": 1848,
+      "milliseconds": 8.028204000000187
+    },
+    {
+      "tool": "material_masks.preview",
+      "requestBytes": 213,
+      "responseBytes": 2364,
+      "milliseconds": 7.913360999999895
+    },
+    {
+      "tool": "material_masks.save",
+      "requestBytes": 341,
+      "responseBytes": 2065,
+      "milliseconds": 4.614886999999726
+    },
+    {
+      "tool": "material_masks.activate",
+      "requestBytes": 129,
+      "responseBytes": 1573,
+      "milliseconds": 5.212981999999101
+    },
+    {
+      "tool": "reference_component.preview",
+      "requestBytes": 184,
+      "responseBytes": 3536,
+      "milliseconds": 4.060150000000249
+    },
+    {
+      "tool": "reference_component.apply",
+      "requestBytes": 263,
+      "responseBytes": 1754,
+      "milliseconds": 7.822065000000293
+    },
+    {
+      "tool": "reference_style.adapt_preview",
+      "requestBytes": 344,
+      "responseBytes": 5901,
+      "milliseconds": 14.574966000000131
+    },
+    {
+      "tool": "reference_style.adapt_apply",
+      "requestBytes": 439,
+      "responseBytes": 3472,
+      "milliseconds": 8.075463999999556
+    },
+    {
+      "tool": "render.preview",
+      "requestBytes": 96,
+      "responseBytes": 1908,
+      "milliseconds": 4.878211999999621
+    },
+    {
+      "tool": "render.preview",
+      "requestBytes": 96,
+      "responseBytes": 1848,
+      "milliseconds": 2.950466000000233
+    },
+    {
+      "tool": "quality.validate_asset",
+      "requestBytes": 104,
+      "responseBytes": 1048,
+      "milliseconds": 4.356385000000046
+    },
+    {
+      "tool": "export.asset",
+      "requestBytes": 109,
+      "responseBytes": 3966,
+      "milliseconds": 5.004085999999916
+    },
+    {
+      "tool": "export.asset",
+      "requestBytes": 110,
+      "responseBytes": 2304,
+      "milliseconds": 1.6778019999992466
+    }
+  ]
+}

@@ -1,0 +1,1071 @@
+{
+  "node": "v24.24.0",
+  "platform": "linux",
+  "method": "JSON encoded application payload only (exclude transport framing); no startup or schema catalogue in execution timer; one fresh in-memory state each; fixed QA fixture pre-reviewed, no measured human latency",
+  "results": [
+    {
+      "mode": "sdk-direct",
+      "kind": "reference",
+      "calls": 15,
+      "requestBytes": 3472,
+      "responseBytes": 28387,
+      "milliseconds": 159.15284599999995,
+      "qa": "Passed",
+      "qaWarnings": [],
+      "pngSha256": "88f0c038ace904a155ed5aa479a1b05a20f83d01674e8375fededeeb7881f741",
+      "rgbaSha256": "d9399b39c8fa8eec319a14d01cb0ec01ca74ecc4f89bb0e6cd3f6414383c145f",
+      "metadata": {
+        "name": "CC0 ochre ornament QA · component · adapted style",
+        "category": "Imports",
+        "width": 32,
+        "height": 32,
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "pixelScale": 1,
+        "tileSize": 16,
+        "worldScale": 32,
+        "perspective": "Three-quarter",
+        "source": "Duplicate",
+        "status": "Draft",
+        "approved": false,
+        "hasSelection": true,
+        "materialMaskCount": 1,
+        "layerNames": [
+          "CC0 ochre ornament QA",
+          "Ochre material layer"
+        ],
+        "frameCount": 1
+      },
+      "sourceRasterExact": true,
+      "referenceNamedMaskMetadataIntentionallyAdded": true,
+      "usedGenericBatch": false,
+      "undoVerified": true,
+      "undoVerificationCalls": 3,
+      "perAPI": [
+        {
+          "tool": "style.update",
+          "requestBytes": 213,
+          "responseBytes": 656,
+          "milliseconds": 6.2460769999997865
+        },
+        {
+          "tool": "image.import",
+          "requestBytes": 1216,
+          "responseBytes": 1002,
+          "milliseconds": 4.248674999999821
+        },
+        {
+          "tool": "render.preview",
+          "requestBytes": 59,
+          "responseBytes": 1445,
+          "milliseconds": 17.36455100000012
+        },
+        {
+          "tool": "material_masks.preview",
+          "requestBytes": 176,
+          "responseBytes": 1837,
+          "milliseconds": 9.482480000000123
+        },
+        {
+          "tool": "material_masks.save",
+          "requestBytes": 304,
+          "responseBytes": 1297,
+          "milliseconds": 8.90048999999999
+        },
+        {
+          "tool": "material_masks.activate",
+          "requestBytes": 92,
+          "responseBytes": 1065,
+          "milliseconds": 2.381916000000274
+        },
+        {
+          "tool": "reference_component.preview",
+          "requestBytes": 147,
+          "responseBytes": 2981,
+          "milliseconds": 24.328212999999778
+        },
+        {
+          "tool": "reference_component.apply",
+          "requestBytes": 226,
+          "responseBytes": 1298,
+          "milliseconds": 11.531681999999819
+        },
+        {
+          "tool": "reference_style.adapt_preview",
+          "requestBytes": 307,
+          "responseBytes": 5491,
+          "milliseconds": 38.06857200000013
+        },
+        {
+          "tool": "reference_style.adapt_apply",
+          "requestBytes": 402,
+          "responseBytes": 3498,
+          "milliseconds": 21.539831999999933
+        },
+        {
+          "tool": "render.preview",
+          "requestBytes": 59,
+          "responseBytes": 1505,
+          "milliseconds": 1.3027329999999893
+        },
+        {
+          "tool": "render.preview",
+          "requestBytes": 59,
+          "responseBytes": 1445,
+          "milliseconds": 1.1861330000001544
+        },
+        {
+          "tool": "quality.validate_asset",
+          "requestBytes": 67,
+          "responseBytes": 427,
+          "milliseconds": 5.105592999999772
+        },
+        {
+          "tool": "export.asset",
+          "requestBytes": 72,
+          "responseBytes": 2461,
+          "milliseconds": 2.842638000000079
+        },
+        {
+          "tool": "export.asset",
+          "requestBytes": 73,
+          "responseBytes": 1979,
+          "milliseconds": 1.1002779999998893
+        }
+      ]
+    },
+    {
+      "mode": "sdk-batch",
+      "kind": "reference",
+      "calls": 15,
+      "requestBytes": 3472,
+      "responseBytes": 28387,
+      "milliseconds": 66.36764900000026,
+      "qa": "Passed",
+      "qaWarnings": [],
+      "pngSha256": "88f0c038ace904a155ed5aa479a1b05a20f83d01674e8375fededeeb7881f741",
+      "rgbaSha256": "d9399b39c8fa8eec319a14d01cb0ec01ca74ecc4f89bb0e6cd3f6414383c145f",
+      "metadata": {
+        "name": "CC0 ochre ornament QA · component · adapted style",
+        "category": "Imports",
+        "width": 32,
+        "height": 32,
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "pixelScale": 1,
+        "tileSize": 16,
+        "worldScale": 32,
+        "perspective": "Three-quarter",
+        "source": "Duplicate",
+        "status": "Draft",
+        "approved": false,
+        "hasSelection": true,
+        "materialMaskCount": 1,
+        "layerNames": [
+          "CC0 ochre ornament QA",
+          "Ochre material layer"
+        ],
+        "frameCount": 1
+      },
+      "sourceRasterExact": true,
+      "referenceNamedMaskMetadataIntentionallyAdded": true,
+      "usedGenericBatch": false,
+      "undoVerified": true,
+      "undoVerificationCalls": 3,
+      "perAPI": [
+        {
+          "tool": "style.update",
+          "requestBytes": 213,
+          "responseBytes": 656,
+          "milliseconds": 1.10779999999977
+        },
+        {
+          "tool": "image.import",
+          "requestBytes": 1216,
+          "responseBytes": 1002,
+          "milliseconds": 1.4584930000000895
+        },
+        {
+          "tool": "render.preview",
+          "requestBytes": 59,
+          "responseBytes": 1445,
+          "milliseconds": 1.156746000000112
+        },
+        {
+          "tool": "material_masks.preview",
+          "requestBytes": 176,
+          "responseBytes": 1837,
+          "milliseconds": 1.8502480000001924
+        },
+        {
+          "tool": "material_masks.save",
+          "requestBytes": 304,
+          "responseBytes": 1297,
+          "milliseconds": 3.544930000000022
+        },
+        {
+          "tool": "material_masks.activate",
+          "requestBytes": 92,
+          "responseBytes": 1065,
+          "milliseconds": 0.9082750000002306
+        },
+        {
+          "tool": "reference_component.preview",
+          "requestBytes": 147,
+          "responseBytes": 2981,
+          "milliseconds": 2.630416999999852
+        },
+        {
+          "tool": "reference_component.apply",
+          "requestBytes": 226,
+          "responseBytes": 1298,
+          "milliseconds": 8.407742999999755
+        },
+        {
+          "tool": "reference_style.adapt_preview",
+          "requestBytes": 307,
+          "responseBytes": 5491,
+          "milliseconds": 23.228451999999834
+        },
+        {
+          "tool": "reference_style.adapt_apply",
+          "requestBytes": 402,
+          "responseBytes": 3498,
+          "milliseconds": 10.795039999999972
+        },
+        {
+          "tool": "render.preview",
+          "requestBytes": 59,
+          "responseBytes": 1505,
+          "milliseconds": 0.7294240000001082
+        },
+        {
+          "tool": "render.preview",
+          "requestBytes": 59,
+          "responseBytes": 1445,
+          "milliseconds": 0.6684730000001764
+        },
+        {
+          "tool": "quality.validate_asset",
+          "requestBytes": 67,
+          "responseBytes": 427,
+          "milliseconds": 1.961529000000155
+        },
+        {
+          "tool": "export.asset",
+          "requestBytes": 72,
+          "responseBytes": 2461,
+          "milliseconds": 1.3651730000001407
+        },
+        {
+          "tool": "export.asset",
+          "requestBytes": 73,
+          "responseBytes": 1979,
+          "milliseconds": 0.8931210000000647
+        }
+      ]
+    },
+    {
+      "mode": "mcp-full-direct",
+      "kind": "reference",
+      "calls": 15,
+      "requestBytes": 3547,
+      "responseBytes": 46955,
+      "milliseconds": 211.00497200000063,
+      "catalog": {
+        "tools": 369,
+        "bytes": 897996,
+        "milliseconds": 1691.7574370000002
+      },
+      "qa": "Passed",
+      "qaWarnings": [],
+      "pngSha256": "88f0c038ace904a155ed5aa479a1b05a20f83d01674e8375fededeeb7881f741",
+      "rgbaSha256": "d9399b39c8fa8eec319a14d01cb0ec01ca74ecc4f89bb0e6cd3f6414383c145f",
+      "metadata": {
+        "name": "CC0 ochre ornament QA · component · adapted style",
+        "category": "Imports",
+        "width": 32,
+        "height": 32,
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "pixelScale": 1,
+        "tileSize": 16,
+        "worldScale": 32,
+        "perspective": "Three-quarter",
+        "source": "Duplicate",
+        "status": "Draft",
+        "approved": false,
+        "hasSelection": true,
+        "materialMaskCount": 1,
+        "layerNames": [
+          "CC0 ochre ornament QA",
+          "Ochre material layer"
+        ],
+        "frameCount": 1
+      },
+      "sourceRasterExact": true,
+      "referenceNamedMaskMetadataIntentionallyAdded": true,
+      "usedGenericBatch": false,
+      "undoVerified": true,
+      "undoVerificationCalls": 3,
+      "perAPI": [
+        {
+          "tool": "style.update",
+          "requestBytes": 218,
+          "responseBytes": 1502,
+          "milliseconds": 25.42037100000016
+        },
+        {
+          "tool": "image.import",
+          "requestBytes": 1221,
+          "responseBytes": 2355,
+          "milliseconds": 15.2301039999993
+        },
+        {
+          "tool": "render.preview",
+          "requestBytes": 64,
+          "responseBytes": 1794,
+          "milliseconds": 8.630827000000863
+        },
+        {
+          "tool": "material_masks.preview",
+          "requestBytes": 181,
+          "responseBytes": 2310,
+          "milliseconds": 17.556328999999096
+        },
+        {
+          "tool": "material_masks.save",
+          "requestBytes": 309,
+          "responseBytes": 2981,
+          "milliseconds": 8.534566000000268
+        },
+        {
+          "tool": "material_masks.activate",
+          "requestBytes": 97,
+          "responseBytes": 2487,
+          "milliseconds": 6.425420000001395
+        },
+        {
+          "tool": "reference_component.preview",
+          "requestBytes": 152,
+          "responseBytes": 3482,
+          "milliseconds": 10.463046000000759
+        },
+        {
+          "tool": "reference_component.apply",
+          "requestBytes": 231,
+          "responseBytes": 3000,
+          "milliseconds": 11.276747999998406
+        },
+        {
+          "tool": "reference_style.adapt_preview",
+          "requestBytes": 312,
+          "responseBytes": 8510,
+          "milliseconds": 35.16963399999986
+        },
+        {
+          "tool": "reference_style.adapt_apply",
+          "requestBytes": 407,
+          "responseBytes": 7687,
+          "milliseconds": 30.998665999999503
+        },
+        {
+          "tool": "render.preview",
+          "requestBytes": 64,
+          "responseBytes": 1854,
+          "milliseconds": 12.385245999999825
+        },
+        {
+          "tool": "render.preview",
+          "requestBytes": 64,
+          "responseBytes": 1794,
+          "milliseconds": 1.819456999999602
+        },
+        {
+          "tool": "quality.validate_asset",
+          "requestBytes": 72,
+          "responseBytes": 994,
+          "milliseconds": 10.121796000001268
+        },
+        {
+          "tool": "export.asset",
+          "requestBytes": 77,
+          "responseBytes": 3912,
+          "milliseconds": 7.8042290000012144
+        },
+        {
+          "tool": "export.asset",
+          "requestBytes": 78,
+          "responseBytes": 2293,
+          "milliseconds": 8.407645999999659
+        }
+      ]
+    },
+    {
+      "mode": "mcp-lean-batch",
+      "kind": "reference",
+      "calls": 15,
+      "requestBytes": 4027,
+      "responseBytes": 36628,
+      "milliseconds": 173.35670299999947,
+      "catalog": {
+        "tools": 19,
+        "bytes": 52034,
+        "milliseconds": 91.12863600000128
+      },
+      "qa": "Passed",
+      "qaWarnings": [],
+      "pngSha256": "88f0c038ace904a155ed5aa479a1b05a20f83d01674e8375fededeeb7881f741",
+      "rgbaSha256": "d9399b39c8fa8eec319a14d01cb0ec01ca74ecc4f89bb0e6cd3f6414383c145f",
+      "metadata": {
+        "name": "CC0 ochre ornament QA · component · adapted style",
+        "category": "Imports",
+        "width": 32,
+        "height": 32,
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "pixelScale": 1,
+        "tileSize": 16,
+        "worldScale": 32,
+        "perspective": "Three-quarter",
+        "source": "Duplicate",
+        "status": "Draft",
+        "approved": false,
+        "hasSelection": true,
+        "materialMaskCount": 1,
+        "layerNames": [
+          "CC0 ochre ornament QA",
+          "Ochre material layer"
+        ],
+        "frameCount": 1
+      },
+      "sourceRasterExact": true,
+      "referenceNamedMaskMetadataIntentionallyAdded": true,
+      "usedGenericBatch": false,
+      "undoVerified": true,
+      "undoVerificationCalls": 3,
+      "perAPI": [
+        {
+          "tool": "style.update",
+          "requestBytes": 250,
+          "responseBytes": 1556,
+          "milliseconds": 18.61922500000037
+        },
+        {
+          "tool": "image.import",
+          "requestBytes": 1253,
+          "responseBytes": 1485,
+          "milliseconds": 8.52105499999925
+        },
+        {
+          "tool": "render.preview",
+          "requestBytes": 96,
+          "responseBytes": 1848,
+          "milliseconds": 16.9310889999997
+        },
+        {
+          "tool": "material_masks.preview",
+          "requestBytes": 213,
+          "responseBytes": 2364,
+          "milliseconds": 8.838633999999729
+        },
+        {
+          "tool": "material_masks.save",
+          "requestBytes": 341,
+          "responseBytes": 2065,
+          "milliseconds": 11.70009299999947
+        },
+        {
+          "tool": "material_masks.activate",
+          "requestBytes": 129,
+          "responseBytes": 1573,
+          "milliseconds": 6.664333999999144
+        },
+        {
+          "tool": "reference_component.preview",
+          "requestBytes": 184,
+          "responseBytes": 3536,
+          "milliseconds": 10.074210000000676
+        },
+        {
+          "tool": "reference_component.apply",
+          "requestBytes": 263,
+          "responseBytes": 1754,
+          "milliseconds": 10.517157999998744
+        },
+        {
+          "tool": "reference_style.adapt_preview",
+          "requestBytes": 344,
+          "responseBytes": 5901,
+          "milliseconds": 36.17179100000067
+        },
+        {
+          "tool": "reference_style.adapt_apply",
+          "requestBytes": 439,
+          "responseBytes": 3472,
+          "milliseconds": 27.59203399999933
+        },
+        {
+          "tool": "render.preview",
+          "requestBytes": 96,
+          "responseBytes": 1908,
+          "milliseconds": 2.637985999999728
+        },
+        {
+          "tool": "render.preview",
+          "requestBytes": 96,
+          "responseBytes": 1848,
+          "milliseconds": 1.5035199999983888
+        },
+        {
+          "tool": "quality.validate_asset",
+          "requestBytes": 104,
+          "responseBytes": 1048,
+          "milliseconds": 3.5908159999999043
+        },
+        {
+          "tool": "export.asset",
+          "requestBytes": 109,
+          "responseBytes": 3966,
+          "milliseconds": 7.51594600000135
+        },
+        {
+          "tool": "export.asset",
+          "requestBytes": 110,
+          "responseBytes": 2304,
+          "milliseconds": 2.1714649999994435
+        }
+      ]
+    },
+    {
+      "mode": "sdk-direct",
+      "kind": "blank",
+      "calls": 17,
+      "requestBytes": 2214,
+      "responseBytes": 20637,
+      "milliseconds": 34.4435169999997,
+      "qa": "Warning",
+      "qaWarnings": [
+        "1 isolated pixels"
+      ],
+      "pngSha256": "2b1631cb83b07e07bf50dfdaa69175cc7bced3df37ceb661a381b507fdecdf07",
+      "rgbaSha256": "c3f12ef529ea55709e39b86f7e2fcdb9f77227876cab3d3265130128861618d1",
+      "metadata": {
+        "name": "Original native copper pot",
+        "category": "Items",
+        "width": 32,
+        "height": 32,
+        "pivot": [
+          0.5,
+          0.8125
+        ],
+        "anchor": [
+          0.5,
+          0.8125
+        ],
+        "collision": {
+          "x": 9,
+          "y": 21,
+          "width": 14,
+          "height": 5
+        },
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter",
+        "source": "Drawing",
+        "status": "Draft",
+        "approved": false,
+        "hasSelection": false,
+        "layerNames": [
+          "Layer 1",
+          "Body",
+          "Light and handle"
+        ],
+        "frameCount": 1
+      },
+      "sourceRasterExact": false,
+      "referenceNamedMaskMetadataIntentionallyAdded": false,
+      "usedGenericBatch": false,
+      "undoVerified": true,
+      "undoVerificationCalls": 13,
+      "perAPI": [
+        {
+          "tool": "style.update",
+          "requestBytes": 213,
+          "responseBytes": 656,
+          "milliseconds": 2.1694429999988643
+        },
+        {
+          "tool": "asset.create",
+          "requestBytes": 91,
+          "responseBytes": 983,
+          "milliseconds": 2.347906000000876
+        },
+        {
+          "tool": "layer.create",
+          "requestBytes": 71,
+          "responseBytes": 1131,
+          "milliseconds": 1.6976049999993847
+        },
+        {
+          "tool": "draw.stroke",
+          "requestBytes": 156,
+          "responseBytes": 1105,
+          "milliseconds": 8.099088999999367
+        },
+        {
+          "tool": "draw.stroke",
+          "requestBytes": 156,
+          "responseBytes": 1105,
+          "milliseconds": 1.666386999999304
+        },
+        {
+          "tool": "draw.stroke",
+          "requestBytes": 158,
+          "responseBytes": 1105,
+          "milliseconds": 1.7301670000015292
+        },
+        {
+          "tool": "draw.stroke",
+          "requestBytes": 157,
+          "responseBytes": 1105,
+          "milliseconds": 0.8503649999984191
+        },
+        {
+          "tool": "layer.create",
+          "requestBytes": 83,
+          "responseBytes": 1266,
+          "milliseconds": 0.5437679999995453
+        },
+        {
+          "tool": "draw.stroke",
+          "requestBytes": 174,
+          "responseBytes": 1241,
+          "milliseconds": 2.239747999999963
+        },
+        {
+          "tool": "draw.stroke",
+          "requestBytes": 150,
+          "responseBytes": 1241,
+          "milliseconds": 1.2533669999993435
+        },
+        {
+          "tool": "draw.stroke",
+          "requestBytes": 150,
+          "responseBytes": 1242,
+          "milliseconds": 0.7658900000005815
+        },
+        {
+          "tool": "draw.stroke",
+          "requestBytes": 150,
+          "responseBytes": 1242,
+          "milliseconds": 0.9844670000002225
+        },
+        {
+          "tool": "asset.update",
+          "requestBytes": 234,
+          "responseBytes": 1330,
+          "milliseconds": 3.734802999999374
+        },
+        {
+          "tool": "render.preview",
+          "requestBytes": 59,
+          "responseBytes": 1078,
+          "milliseconds": 1.6876119999997172
+        },
+        {
+          "tool": "quality.validate_asset",
+          "requestBytes": 67,
+          "responseBytes": 447,
+          "milliseconds": 0.988682000001063
+        },
+        {
+          "tool": "export.asset",
+          "requestBytes": 72,
+          "responseBytes": 2124,
+          "milliseconds": 1.180065000000468
+        },
+        {
+          "tool": "export.asset",
+          "requestBytes": 73,
+          "responseBytes": 2236,
+          "milliseconds": 0.505064000000857
+        }
+      ]
+    },
+    {
+      "mode": "sdk-batch",
+      "kind": "blank",
+      "calls": 6,
+      "requestBytes": 4250,
+      "responseBytes": 11194,
+      "milliseconds": 25.59717400000045,
+      "qa": "Warning",
+      "qaWarnings": [
+        "1 isolated pixels"
+      ],
+      "pngSha256": "2b1631cb83b07e07bf50dfdaa69175cc7bced3df37ceb661a381b507fdecdf07",
+      "rgbaSha256": "c3f12ef529ea55709e39b86f7e2fcdb9f77227876cab3d3265130128861618d1",
+      "metadata": {
+        "name": "Original native copper pot",
+        "category": "Items",
+        "width": 32,
+        "height": 32,
+        "pivot": [
+          0.5,
+          0.8125
+        ],
+        "anchor": [
+          0.5,
+          0.8125
+        ],
+        "collision": {
+          "x": 9,
+          "y": 21,
+          "width": 14,
+          "height": 5
+        },
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter",
+        "source": "Drawing",
+        "status": "Draft",
+        "approved": false,
+        "hasSelection": false,
+        "layerNames": [
+          "Layer 1",
+          "Body",
+          "Light and handle"
+        ],
+        "frameCount": 1
+      },
+      "sourceRasterExact": false,
+      "referenceNamedMaskMetadataIntentionallyAdded": false,
+      "usedGenericBatch": true,
+      "undoVerified": true,
+      "undoVerificationCalls": 2,
+      "perAPI": [
+        {
+          "tool": "style.update",
+          "requestBytes": 213,
+          "responseBytes": 656,
+          "milliseconds": 1.1207099999992352
+        },
+        {
+          "tool": "workflow.preview",
+          "requestBytes": 1863,
+          "responseBytes": 2895,
+          "milliseconds": 13.658131999998659
+        },
+        {
+          "tool": "workflow.batch",
+          "requestBytes": 1962,
+          "responseBytes": 2839,
+          "milliseconds": 8.483872999999221
+        },
+        {
+          "tool": "quality.validate_asset",
+          "requestBytes": 67,
+          "responseBytes": 446,
+          "milliseconds": 0.667927000000418
+        },
+        {
+          "tool": "export.asset",
+          "requestBytes": 72,
+          "responseBytes": 2123,
+          "milliseconds": 0.9612429999997403
+        },
+        {
+          "tool": "export.asset",
+          "requestBytes": 73,
+          "responseBytes": 2235,
+          "milliseconds": 0.4063479999986157
+        }
+      ]
+    },
+    {
+      "mode": "mcp-full-direct",
+      "kind": "blank",
+      "calls": 17,
+      "requestBytes": 2299,
+      "responseBytes": 43107,
+      "milliseconds": 102.3422810000011,
+      "catalog": {
+        "tools": 369,
+        "bytes": 897996,
+        "milliseconds": 1143.4112000000005
+      },
+      "qa": "Warning",
+      "qaWarnings": [
+        "1 isolated pixels"
+      ],
+      "pngSha256": "2b1631cb83b07e07bf50dfdaa69175cc7bced3df37ceb661a381b507fdecdf07",
+      "rgbaSha256": "c3f12ef529ea55709e39b86f7e2fcdb9f77227876cab3d3265130128861618d1",
+      "metadata": {
+        "name": "Original native copper pot",
+        "category": "Items",
+        "width": 32,
+        "height": 32,
+        "pivot": [
+          0.5,
+          0.8125
+        ],
+        "anchor": [
+          0.5,
+          0.8125
+        ],
+        "collision": {
+          "x": 9,
+          "y": 21,
+          "width": 14,
+          "height": 5
+        },
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter",
+        "source": "Drawing",
+        "status": "Draft",
+        "approved": false,
+        "hasSelection": false,
+        "layerNames": [
+          "Layer 1",
+          "Body",
+          "Light and handle"
+        ],
+        "frameCount": 1
+      },
+      "sourceRasterExact": false,
+      "referenceNamedMaskMetadataIntentionallyAdded": false,
+      "usedGenericBatch": false,
+      "undoVerified": true,
+      "undoVerificationCalls": 13,
+      "perAPI": [
+        {
+          "tool": "style.update",
+          "requestBytes": 218,
+          "responseBytes": 1502,
+          "milliseconds": 20.85892199999944
+        },
+        {
+          "tool": "asset.create",
+          "requestBytes": 96,
+          "responseBytes": 2322,
+          "milliseconds": 15.887234999998327
+        },
+        {
+          "tool": "layer.create",
+          "requestBytes": 76,
+          "responseBytes": 2646,
+          "milliseconds": 4.6410479999976815
+        },
+        {
+          "tool": "draw.stroke",
+          "requestBytes": 161,
+          "responseBytes": 2590,
+          "milliseconds": 10.244923999998719
+        },
+        {
+          "tool": "draw.stroke",
+          "requestBytes": 161,
+          "responseBytes": 2590,
+          "milliseconds": 4.3981779999994615
+        },
+        {
+          "tool": "draw.stroke",
+          "requestBytes": 163,
+          "responseBytes": 2590,
+          "milliseconds": 4.224398000002111
+        },
+        {
+          "tool": "draw.stroke",
+          "requestBytes": 162,
+          "responseBytes": 2590,
+          "milliseconds": 3.7346699999980046
+        },
+        {
+          "tool": "layer.create",
+          "requestBytes": 88,
+          "responseBytes": 2940,
+          "milliseconds": 3.37145899999814
+        },
+        {
+          "tool": "draw.stroke",
+          "requestBytes": 179,
+          "responseBytes": 2886,
+          "milliseconds": 3.322330000002694
+        },
+        {
+          "tool": "draw.stroke",
+          "requestBytes": 155,
+          "responseBytes": 2886,
+          "milliseconds": 2.7076359999991837
+        },
+        {
+          "tool": "draw.stroke",
+          "requestBytes": 155,
+          "responseBytes": 2888,
+          "milliseconds": 2.378736000002391
+        },
+        {
+          "tool": "draw.stroke",
+          "requestBytes": 155,
+          "responseBytes": 2888,
+          "milliseconds": 2.3279010000005655
+        },
+        {
+          "tool": "asset.update",
+          "requestBytes": 239,
+          "responseBytes": 3078,
+          "milliseconds": 5.01361199999883
+        },
+        {
+          "tool": "render.preview",
+          "requestBytes": 64,
+          "responseBytes": 1428,
+          "milliseconds": 7.4181250000001455
+        },
+        {
+          "tool": "quality.validate_asset",
+          "requestBytes": 72,
+          "responseBytes": 1036,
+          "milliseconds": 4.671839999999065
+        },
+        {
+          "tool": "export.asset",
+          "requestBytes": 77,
+          "responseBytes": 3696,
+          "milliseconds": 4.248810000000958
+        },
+        {
+          "tool": "export.asset",
+          "requestBytes": 78,
+          "responseBytes": 2551,
+          "milliseconds": 2.007708000001003
+        }
+      ]
+    },
+    {
+      "mode": "mcp-lean-batch",
+      "kind": "blank",
+      "calls": 6,
+      "requestBytes": 4408,
+      "responseBytes": 19712,
+      "milliseconds": 154.70364999999947,
+      "catalog": {
+        "tools": 19,
+        "bytes": 52034,
+        "milliseconds": 240.62892199999987
+      },
+      "qa": "Warning",
+      "qaWarnings": [
+        "1 isolated pixels"
+      ],
+      "pngSha256": "2b1631cb83b07e07bf50dfdaa69175cc7bced3df37ceb661a381b507fdecdf07",
+      "rgbaSha256": "c3f12ef529ea55709e39b86f7e2fcdb9f77227876cab3d3265130128861618d1",
+      "metadata": {
+        "name": "Original native copper pot",
+        "category": "Items",
+        "width": 32,
+        "height": 32,
+        "pivot": [
+          0.5,
+          0.8125
+        ],
+        "anchor": [
+          0.5,
+          0.8125
+        ],
+        "collision": {
+          "x": 9,
+          "y": 21,
+          "width": 14,
+          "height": 5
+        },
+        "pixelScale": 1,
+        "tileSize": 32,
+        "worldScale": 32,
+        "perspective": "Three-quarter",
+        "source": "Drawing",
+        "status": "Draft",
+        "approved": false,
+        "hasSelection": false,
+        "layerNames": [
+          "Layer 1",
+          "Body",
+          "Light and handle"
+        ],
+        "frameCount": 1
+      },
+      "sourceRasterExact": false,
+      "referenceNamedMaskMetadataIntentionallyAdded": false,
+      "usedGenericBatch": true,
+      "undoVerified": true,
+      "undoVerificationCalls": 2,
+      "perAPI": [
+        {
+          "tool": "style.update",
+          "requestBytes": 250,
+          "responseBytes": 1556,
+          "milliseconds": 19.2212580000014
+        },
+        {
+          "tool": "workflow.preview",
+          "requestBytes": 1868,
+          "responseBytes": 5380,
+          "milliseconds": 84.94970999999714
+        },
+        {
+          "tool": "workflow.batch",
+          "requestBytes": 1967,
+          "responseBytes": 5380,
+          "milliseconds": 27.861182000000554
+        },
+        {
+          "tool": "quality.validate_asset",
+          "requestBytes": 104,
+          "responseBytes": 1088,
+          "milliseconds": 8.716862000001129
+        },
+        {
+          "tool": "export.asset",
+          "requestBytes": 109,
+          "responseBytes": 3748,
+          "milliseconds": 11.184904000001552
+        },
+        {
+          "tool": "export.asset",
+          "requestBytes": 110,
+          "responseBytes": 2560,
+          "milliseconds": 2.2911109999986365
+        }
+      ]
+    }
+  ]
+}
