@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "labels": [
+    "wood",
+    "stone",
+    "vegetation",
+    "cloth",
+    "metal",
+    "ceramic",
+    "out-of-scope"
+  ],
+  "labelColorsRgb": [
+    [
+      184,
+      122,
+      66
+    ],
+    [
+      125,
+      145,
+      166
+    ],
+    [
+      75,
+      184,
+      89
+    ],
+    [
+      208,
+      105,
+      152
+    ],
+    [
+      97,
+      178,
+      216
+    ],
+    [
+      232,
+      164,
+      88
+    ],
+    [
+      91,
+      94,
+      105
+    ]
+  ],
+  "examples": [
+    {
+      "author": "Idylwild",
+      "license": "CC0-1.0",
+      "licensePage": "https://opengameart.org/content/idylwilds-inventory",
+      "sourceArchive": "sample/material-learning-quality-pro/originals/idylwild-inventory.zip",
+      "sourceArchiveSha256": "ecf73c5d795eb94e409dc361fad51c78b5c640fe44eb44b13e55e572eecca5de",
+      "sourceMember": "iron_pickaxe.png",
+      "reviewNote": "Author names iron tool. Visually confirmed brown wooden shaft and gray metal blade; common black outline left unknown.",
+      "id": "idylwild-pickaxe",
+      "image": "sample/material-learning-quality-pro/diagnostics/idylwild-pickaxe.png",
+      "reviewMask": "sample/material-learning-quality-pro/diagnostics/idylwild-pickaxe-mask.png",
+      "sourceSha256": "950540eb5c6aba72e3fbcac4c1e0b6cbf4790eee317db69d1cb2e66d2192095d",
+      "pngSha256": "ffa1db955127f9e0b188ed623f8e429638f32f8a8842d02f993e3e7e12cc626f",
+      "maskSha256": "8e3081cd92e0477700eb0ed8339e74eafff58d1bd083358b816c6d34af79b72c",
+      "rgbaSha256": "b7a80069bfdb319e6abeb5c37a1ef3b9f4231155cca189269d0171ca8d085f0a",
+      "counts": {
+        "wood": 50,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 50,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 82,
+      "role": "diagnostic-only-excluded-from-all-ML-splits"
+    },
+    {
+      "author": "NettySvit",
+      "license": "CC0-1.0",
+      "licensePage": "https://opengameart.org/content/mushroom-village-tileset",
+      "sourceFile": "sample/material-learning-quality-pro/originals/netty-mushroomvillage.png",
+      "cropXYWH": [
+        240,
+        16,
+        16,
+        32
+      ],
+      "reviewNote": "Visually reviewed green/teal leaves and pink flowers above rim; peach/terracotta vessel surfaces below rim. Soil/interior and mixed rim pixels left unknown.",
+      "id": "netty-potted-plant",
+      "image": "sample/material-learning-quality-pro/diagnostics/netty-potted-plant.png",
+      "reviewMask": "sample/material-learning-quality-pro/diagnostics/netty-potted-plant-mask.png",
+      "sourceSha256": "d61182a6d60e4a88ee205c56e3de66d1b40258666213cb0182204b5cb89ca3b7",
+      "pngSha256": "905d6d9cbf28696b19a07ad4bed395081bd8d059b2ea9150b6758490371bfe30",
+      "maskSha256": "d37cb74b6a54c2864c7b536bda55dd819d185991826434df3d2240ac94d2b80a",
+      "rgbaSha256": "9560a5b0274964c591468ba53476cab52dcd6f96d477f9f76501cc9ee0e2dd86",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 92,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 121,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 36,
+      "role": "diagnostic-only-excluded-from-all-ML-splits"
+    }
+  ]
+}
