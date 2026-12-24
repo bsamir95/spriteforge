@@ -1,0 +1,3644 @@
+[
+  {
+    "class": "farmer",
+    "locale": "en",
+    "viewport": 1440,
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "tags": 37,
+    "timelineOptions": [
+      {
+        "value": "",
+        "label": "All frames"
+      },
+      {
+        "value": "idle",
+        "label": "idle"
+      },
+      {
+        "value": "walk",
+        "label": "walk"
+      },
+      {
+        "value": "water",
+        "label": "water"
+      },
+      {
+        "value": "equip-axe",
+        "label": "equip-axe"
+      },
+      {
+        "value": "chop",
+        "label": "chop"
+      },
+      {
+        "value": "equip-can",
+        "label": "equip-can"
+      },
+      {
+        "value": "pick-up",
+        "label": "pick-up"
+      },
+      {
+        "value": "carry-idle",
+        "label": "carry-idle"
+      },
+      {
+        "value": "carry-walk",
+        "label": "carry-walk"
+      },
+      {
+        "value": "put-down",
+        "label": "put-down"
+      },
+      {
+        "value": "till",
+        "label": "till"
+      },
+      {
+        "value": "plant",
+        "label": "plant"
+      },
+      {
+        "value": "harvest",
+        "label": "harvest"
+      },
+      {
+        "value": "run",
+        "label": "run"
+      },
+      {
+        "value": "jump",
+        "label": "jump"
+      },
+      {
+        "value": "attack",
+        "label": "attack"
+      },
+      {
+        "value": "hurt",
+        "label": "hurt"
+      },
+      {
+        "value": "ko",
+        "label": "ko"
+      },
+      {
+        "value": "mine",
+        "label": "mine"
+      },
+      {
+        "value": "scythe",
+        "label": "scythe"
+      },
+      {
+        "value": "fish-cast",
+        "label": "fish-cast"
+      },
+      {
+        "value": "fish-wait",
+        "label": "fish-wait"
+      },
+      {
+        "value": "fish-reel",
+        "label": "fish-reel"
+      },
+      {
+        "value": "dig",
+        "label": "dig"
+      },
+      {
+        "value": "sprint",
+        "label": "sprint"
+      },
+      {
+        "value": "heavy-attack",
+        "label": "heavy-attack"
+      },
+      {
+        "value": "block",
+        "label": "block"
+      },
+      {
+        "value": "dodge",
+        "label": "dodge"
+      },
+      {
+        "value": "push",
+        "label": "push"
+      },
+      {
+        "value": "pull",
+        "label": "pull"
+      },
+      {
+        "value": "sit",
+        "label": "sit"
+      },
+      {
+        "value": "open",
+        "label": "open"
+      },
+      {
+        "value": "wave",
+        "label": "wave"
+      },
+      {
+        "value": "laugh",
+        "label": "laugh"
+      },
+      {
+        "value": "cry",
+        "label": "cry"
+      },
+      {
+        "value": "talk",
+        "label": "talk"
+      },
+      {
+        "value": "death",
+        "label": "death"
+      }
+    ],
+    "boardTags": [
+      {
+        "value": "",
+        "label": "All frames"
+      },
+      {
+        "value": "idle",
+        "label": "idle"
+      },
+      {
+        "value": "walk",
+        "label": "walk"
+      },
+      {
+        "value": "water",
+        "label": "water"
+      },
+      {
+        "value": "equip-axe",
+        "label": "equip-axe"
+      },
+      {
+        "value": "chop",
+        "label": "chop"
+      },
+      {
+        "value": "equip-can",
+        "label": "equip-can"
+      },
+      {
+        "value": "pick-up",
+        "label": "pick-up"
+      },
+      {
+        "value": "carry-idle",
+        "label": "carry-idle"
+      },
+      {
+        "value": "carry-walk",
+        "label": "carry-walk"
+      },
+      {
+        "value": "put-down",
+        "label": "put-down"
+      },
+      {
+        "value": "till",
+        "label": "till"
+      },
+      {
+        "value": "plant",
+        "label": "plant"
+      },
+      {
+        "value": "harvest",
+        "label": "harvest"
+      },
+      {
+        "value": "run",
+        "label": "run"
+      },
+      {
+        "value": "jump",
+        "label": "jump"
+      },
+      {
+        "value": "attack",
+        "label": "attack"
+      },
+      {
+        "value": "hurt",
+        "label": "hurt"
+      },
+      {
+        "value": "ko",
+        "label": "ko"
+      },
+      {
+        "value": "mine",
+        "label": "mine"
+      },
+      {
+        "value": "scythe",
+        "label": "scythe"
+      },
+      {
+        "value": "fish-cast",
+        "label": "fish-cast"
+      },
+      {
+        "value": "fish-wait",
+        "label": "fish-wait"
+      },
+      {
+        "value": "fish-reel",
+        "label": "fish-reel"
+      },
+      {
+        "value": "dig",
+        "label": "dig"
+      },
+      {
+        "value": "sprint",
+        "label": "sprint"
+      },
+      {
+        "value": "heavy-attack",
+        "label": "heavy-attack"
+      },
+      {
+        "value": "block",
+        "label": "block"
+      },
+      {
+        "value": "dodge",
+        "label": "dodge"
+      },
+      {
+        "value": "push",
+        "label": "push"
+      },
+      {
+        "value": "pull",
+        "label": "pull"
+      },
+      {
+        "value": "sit",
+        "label": "sit"
+      },
+      {
+        "value": "open",
+        "label": "open"
+      },
+      {
+        "value": "wave",
+        "label": "wave"
+      },
+      {
+        "value": "laugh",
+        "label": "laugh"
+      },
+      {
+        "value": "cry",
+        "label": "cry"
+      },
+      {
+        "value": "talk",
+        "label": "talk"
+      },
+      {
+        "value": "death",
+        "label": "death"
+      }
+    ],
+    "unknownLabels": [],
+    "allActualTagsSelected": 37,
+    "allActualTagDetails": [
+      {
+        "tag": "idle",
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "frames": 4,
+        "loop": true,
+        "duration": 1000,
+        "firstDuration": 320
+      },
+      {
+        "tag": "walk",
+        "order": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "frames": 8,
+        "loop": true,
+        "duration": 760,
+        "firstDuration": 95
+      },
+      {
+        "tag": "water",
+        "order": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "frames": 6,
+        "loop": false,
+        "duration": 1010,
+        "firstDuration": 220
+      },
+      {
+        "tag": "equip-axe",
+        "order": [
+          18,
+          19,
+          20,
+          21
+        ],
+        "frames": 4,
+        "loop": false,
+        "duration": 390,
+        "firstDuration": 80
+      },
+      {
+        "tag": "chop",
+        "order": [
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "frames": 8,
+        "loop": false,
+        "duration": 830,
+        "firstDuration": 110
+      },
+      {
+        "tag": "equip-can",
+        "order": [
+          30,
+          31,
+          32,
+          33
+        ],
+        "frames": 4,
+        "loop": false,
+        "duration": 390,
+        "firstDuration": 120
+      },
+      {
+        "tag": "pick-up",
+        "order": [
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "frames": 5,
+        "loop": false,
+        "duration": 605,
+        "firstDuration": 100
+      },
+      {
+        "tag": "carry-idle",
+        "order": [
+          39,
+          40,
+          41,
+          42,
+          43
+        ],
+        "frames": 5,
+        "loop": true,
+        "duration": 785,
+        "firstDuration": 235
+      },
+      {
+        "tag": "carry-walk",
+        "order": [
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51
+        ],
+        "frames": 8,
+        "loop": true,
+        "duration": 760,
+        "firstDuration": 95
+      },
+      {
+        "tag": "put-down",
+        "order": [
+          52,
+          53,
+          54,
+          55,
+          56
+        ],
+        "frames": 5,
+        "loop": false,
+        "duration": 620,
+        "firstDuration": 110
+      },
+      {
+        "tag": "till",
+        "order": [
+          57,
+          58,
+          59,
+          60,
+          61,
+          62
+        ],
+        "frames": 6,
+        "loop": false,
+        "duration": 690,
+        "firstDuration": 110
+      },
+      {
+        "tag": "plant",
+        "order": [
+          63,
+          64,
+          65,
+          66,
+          67,
+          68
+        ],
+        "frames": 6,
+        "loop": false,
+        "duration": 750,
+        "firstDuration": 110
+      },
+      {
+        "tag": "harvest",
+        "order": [
+          69,
+          70,
+          71,
+          72,
+          73,
+          74
+        ],
+        "frames": 6,
+        "loop": false,
+        "duration": 790,
+        "firstDuration": 110
+      },
+      {
+        "tag": "run",
+        "order": [
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82
+        ],
+        "frames": 8,
+        "loop": true,
+        "duration": 520,
+        "firstDuration": 65
+      },
+      {
+        "tag": "jump",
+        "order": [
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89
+        ],
+        "frames": 7,
+        "loop": false,
+        "duration": 875,
+        "firstDuration": 150
+      },
+      {
+        "tag": "attack",
+        "order": [
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96
+        ],
+        "frames": 7,
+        "loop": false,
+        "duration": 800,
+        "firstDuration": 145
+      },
+      {
+        "tag": "hurt",
+        "order": [
+          97,
+          98,
+          99,
+          100
+        ],
+        "frames": 4,
+        "loop": false,
+        "duration": 485,
+        "firstDuration": 90
+      },
+      {
+        "tag": "ko",
+        "order": [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "frames": 5,
+        "loop": false,
+        "duration": 815,
+        "firstDuration": 100
+      },
+      {
+        "tag": "mine",
+        "order": [
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112
+        ],
+        "frames": 7,
+        "loop": false,
+        "duration": 770,
+        "firstDuration": 125
+      },
+      {
+        "tag": "scythe",
+        "order": [
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119
+        ],
+        "frames": 7,
+        "loop": false,
+        "duration": 715,
+        "firstDuration": 120
+      },
+      {
+        "tag": "fish-cast",
+        "order": [
+          120,
+          121,
+          122,
+          123,
+          124,
+          125
+        ],
+        "frames": 6,
+        "loop": false,
+        "duration": 690,
+        "firstDuration": 130
+      },
+      {
+        "tag": "fish-wait",
+        "order": [
+          126,
+          127,
+          128,
+          129
+        ],
+        "frames": 4,
+        "loop": true,
+        "duration": 960,
+        "firstDuration": 240
+      },
+      {
+        "tag": "fish-reel",
+        "order": [
+          130,
+          131,
+          132,
+          133,
+          134,
+          135
+        ],
+        "frames": 6,
+        "loop": false,
+        "duration": 700,
+        "firstDuration": 125
+      },
+      {
+        "tag": "dig",
+        "order": [
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142
+        ],
+        "frames": 7,
+        "loop": false,
+        "duration": 810,
+        "firstDuration": 135
+      },
+      {
+        "tag": "sprint",
+        "order": [
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150
+        ],
+        "frames": 8,
+        "loop": true,
+        "duration": 396,
+        "firstDuration": 54
+      },
+      {
+        "tag": "heavy-attack",
+        "order": [
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157
+        ],
+        "frames": 7,
+        "loop": false,
+        "duration": 970,
+        "firstDuration": 140
+      },
+      {
+        "tag": "block",
+        "order": [
+          158,
+          159,
+          160
+        ],
+        "frames": 3,
+        "loop": true,
+        "duration": 520,
+        "firstDuration": 180
+      },
+      {
+        "tag": "dodge",
+        "order": [
+          161,
+          162,
+          163,
+          164,
+          165
+        ],
+        "frames": 5,
+        "loop": false,
+        "duration": 510,
+        "firstDuration": 105
+      },
+      {
+        "tag": "push",
+        "order": [
+          166,
+          167,
+          168,
+          169
+        ],
+        "frames": 4,
+        "loop": true,
+        "duration": 450,
+        "firstDuration": 130
+      },
+      {
+        "tag": "pull",
+        "order": [
+          170,
+          171,
+          172,
+          173
+        ],
+        "frames": 4,
+        "loop": true,
+        "duration": 460,
+        "firstDuration": 145
+      },
+      {
+        "tag": "sit",
+        "order": [
+          174,
+          175,
+          176,
+          177
+        ],
+        "frames": 4,
+        "loop": false,
+        "duration": 755,
+        "firstDuration": 140
+      },
+      {
+        "tag": "open",
+        "order": [
+          178,
+          179,
+          180,
+          181,
+          182
+        ],
+        "frames": 5,
+        "loop": false,
+        "duration": 635,
+        "firstDuration": 140
+      },
+      {
+        "tag": "wave",
+        "order": [
+          183,
+          184,
+          185,
+          186,
+          187,
+          188
+        ],
+        "frames": 6,
+        "loop": false,
+        "duration": 710,
+        "firstDuration": 110
+      },
+      {
+        "tag": "laugh",
+        "order": [
+          189,
+          190,
+          191,
+          192
+        ],
+        "frames": 4,
+        "loop": true,
+        "duration": 490,
+        "firstDuration": 175
+      },
+      {
+        "tag": "cry",
+        "order": [
+          193,
+          194,
+          195,
+          196
+        ],
+        "frames": 4,
+        "loop": true,
+        "duration": 840,
+        "firstDuration": 240
+      },
+      {
+        "tag": "talk",
+        "order": [
+          197,
+          198,
+          199,
+          200
+        ],
+        "frames": 4,
+        "loop": true,
+        "duration": 675,
+        "firstDuration": 185
+      },
+      {
+        "tag": "death",
+        "order": [
+          201,
+          202,
+          203,
+          204,
+          205
+        ],
+        "frames": 5,
+        "loop": false,
+        "duration": 1165,
+        "firstDuration": 100
+      }
+    ],
+    "elapsedSeekChecks": 148,
+    "perViewChecks": 592,
+    "boardChecks": [
+      {
+        "tag": "idle",
+        "time": 0,
+        "frames": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "idle",
+        "time": 320,
+        "frames": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "tag": "idle",
+        "time": 999,
+        "frames": [
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "tag": "idle",
+        "time": 1000,
+        "frames": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "walk",
+        "time": 0,
+        "frames": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "tag": "walk",
+        "time": 95,
+        "frames": [
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "tag": "walk",
+        "time": 759,
+        "frames": [
+          11,
+          11,
+          11,
+          11
+        ]
+      },
+      {
+        "tag": "walk",
+        "time": 760,
+        "frames": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "tag": "water",
+        "time": 0,
+        "frames": [
+          12,
+          12,
+          12,
+          12
+        ]
+      },
+      {
+        "tag": "water",
+        "time": 220,
+        "frames": [
+          13,
+          13,
+          13,
+          13
+        ]
+      },
+      {
+        "tag": "water",
+        "time": 1009,
+        "frames": [
+          17,
+          17,
+          17,
+          17
+        ]
+      },
+      {
+        "tag": "water",
+        "time": 1010,
+        "frames": [
+          17,
+          17,
+          17,
+          17
+        ]
+      },
+      {
+        "tag": "equip-axe",
+        "time": 0,
+        "frames": [
+          18,
+          18,
+          18,
+          18
+        ]
+      },
+      {
+        "tag": "equip-axe",
+        "time": 80,
+        "frames": [
+          19,
+          19,
+          19,
+          19
+        ]
+      },
+      {
+        "tag": "equip-axe",
+        "time": 389,
+        "frames": [
+          21,
+          21,
+          21,
+          21
+        ]
+      },
+      {
+        "tag": "equip-axe",
+        "time": 390,
+        "frames": [
+          21,
+          21,
+          21,
+          21
+        ]
+      },
+      {
+        "tag": "chop",
+        "time": 0,
+        "frames": [
+          22,
+          22,
+          22,
+          22
+        ]
+      },
+      {
+        "tag": "chop",
+        "time": 110,
+        "frames": [
+          23,
+          23,
+          23,
+          23
+        ]
+      },
+      {
+        "tag": "chop",
+        "time": 829,
+        "frames": [
+          29,
+          29,
+          29,
+          29
+        ]
+      },
+      {
+        "tag": "chop",
+        "time": 830,
+        "frames": [
+          29,
+          29,
+          29,
+          29
+        ]
+      },
+      {
+        "tag": "equip-can",
+        "time": 0,
+        "frames": [
+          30,
+          30,
+          30,
+          30
+        ]
+      },
+      {
+        "tag": "equip-can",
+        "time": 120,
+        "frames": [
+          31,
+          31,
+          31,
+          31
+        ]
+      },
+      {
+        "tag": "equip-can",
+        "time": 389,
+        "frames": [
+          33,
+          33,
+          33,
+          33
+        ]
+      },
+      {
+        "tag": "equip-can",
+        "time": 390,
+        "frames": [
+          33,
+          33,
+          33,
+          33
+        ]
+      },
+      {
+        "tag": "pick-up",
+        "time": 0,
+        "frames": [
+          34,
+          34,
+          34,
+          34
+        ]
+      },
+      {
+        "tag": "pick-up",
+        "time": 100,
+        "frames": [
+          35,
+          35,
+          35,
+          35
+        ]
+      },
+      {
+        "tag": "pick-up",
+        "time": 604,
+        "frames": [
+          38,
+          38,
+          38,
+          38
+        ]
+      },
+      {
+        "tag": "pick-up",
+        "time": 605,
+        "frames": [
+          38,
+          38,
+          38,
+          38
+        ]
+      },
+      {
+        "tag": "carry-idle",
+        "time": 0,
+        "frames": [
+          39,
+          39,
+          39,
+          39
+        ]
+      },
+      {
+        "tag": "carry-idle",
+        "time": 235,
+        "frames": [
+          40,
+          40,
+          40,
+          40
+        ]
+      },
+      {
+        "tag": "carry-idle",
+        "time": 784,
+        "frames": [
+          43,
+          43,
+          43,
+          43
+        ]
+      },
+      {
+        "tag": "carry-idle",
+        "time": 785,
+        "frames": [
+          39,
+          39,
+          39,
+          39
+        ]
+      },
+      {
+        "tag": "carry-walk",
+        "time": 0,
+        "frames": [
+          44,
+          44,
+          44,
+          44
+        ]
+      },
+      {
+        "tag": "carry-walk",
+        "time": 95,
+        "frames": [
+          45,
+          45,
+          45,
+          45
+        ]
+      },
+      {
+        "tag": "carry-walk",
+        "time": 759,
+        "frames": [
+          51,
+          51,
+          51,
+          51
+        ]
+      },
+      {
+        "tag": "carry-walk",
+        "time": 760,
+        "frames": [
+          44,
+          44,
+          44,
+          44
+        ]
+      },
+      {
+        "tag": "put-down",
+        "time": 0,
+        "frames": [
+          52,
+          52,
+          52,
+          52
+        ]
+      },
+      {
+        "tag": "put-down",
+        "time": 110,
+        "frames": [
+          53,
+          53,
+          53,
+          53
+        ]
+      },
+      {
+        "tag": "put-down",
+        "time": 619,
+        "frames": [
+          56,
+          56,
+          56,
+          56
+        ]
+      },
+      {
+        "tag": "put-down",
+        "time": 620,
+        "frames": [
+          56,
+          56,
+          56,
+          56
+        ]
+      },
+      {
+        "tag": "till",
+        "time": 0,
+        "frames": [
+          57,
+          57,
+          57,
+          57
+        ]
+      },
+      {
+        "tag": "till",
+        "time": 110,
+        "frames": [
+          58,
+          58,
+          58,
+          58
+        ]
+      },
+      {
+        "tag": "till",
+        "time": 689,
+        "frames": [
+          62,
+          62,
+          62,
+          62
+        ]
+      },
+      {
+        "tag": "till",
+        "time": 690,
+        "frames": [
+          62,
+          62,
+          62,
+          62
+        ]
+      },
+      {
+        "tag": "plant",
+        "time": 0,
+        "frames": [
+          63,
+          63,
+          63,
+          63
+        ]
+      },
+      {
+        "tag": "plant",
+        "time": 110,
+        "frames": [
+          64,
+          64,
+          64,
+          64
+        ]
+      },
+      {
+        "tag": "plant",
+        "time": 749,
+        "frames": [
+          68,
+          68,
+          68,
+          68
+        ]
+      },
+      {
+        "tag": "plant",
+        "time": 750,
+        "frames": [
+          68,
+          68,
+          68,
+          68
+        ]
+      },
+      {
+        "tag": "harvest",
+        "time": 0,
+        "frames": [
+          69,
+          69,
+          69,
+          69
+        ]
+      },
+      {
+        "tag": "harvest",
+        "time": 110,
+        "frames": [
+          70,
+          70,
+          70,
+          70
+        ]
+      },
+      {
+        "tag": "harvest",
+        "time": 789,
+        "frames": [
+          74,
+          74,
+          74,
+          74
+        ]
+      },
+      {
+        "tag": "harvest",
+        "time": 790,
+        "frames": [
+          74,
+          74,
+          74,
+          74
+        ]
+      },
+      {
+        "tag": "run",
+        "time": 0,
+        "frames": [
+          75,
+          75,
+          75,
+          75
+        ]
+      },
+      {
+        "tag": "run",
+        "time": 65,
+        "frames": [
+          76,
+          76,
+          76,
+          76
+        ]
+      },
+      {
+        "tag": "run",
+        "time": 519,
+        "frames": [
+          82,
+          82,
+          82,
+          82
+        ]
+      },
+      {
+        "tag": "run",
+        "time": 520,
+        "frames": [
+          75,
+          75,
+          75,
+          75
+        ]
+      },
+      {
+        "tag": "jump",
+        "time": 0,
+        "frames": [
+          83,
+          83,
+          83,
+          83
+        ]
+      },
+      {
+        "tag": "jump",
+        "time": 150,
+        "frames": [
+          84,
+          84,
+          84,
+          84
+        ]
+      },
+      {
+        "tag": "jump",
+        "time": 874,
+        "frames": [
+          89,
+          89,
+          89,
+          89
+        ]
+      },
+      {
+        "tag": "jump",
+        "time": 875,
+        "frames": [
+          89,
+          89,
+          89,
+          89
+        ]
+      },
+      {
+        "tag": "attack",
+        "time": 0,
+        "frames": [
+          90,
+          90,
+          90,
+          90
+        ]
+      },
+      {
+        "tag": "attack",
+        "time": 145,
+        "frames": [
+          91,
+          91,
+          91,
+          91
+        ]
+      },
+      {
+        "tag": "attack",
+        "time": 799,
+        "frames": [
+          96,
+          96,
+          96,
+          96
+        ]
+      },
+      {
+        "tag": "attack",
+        "time": 800,
+        "frames": [
+          96,
+          96,
+          96,
+          96
+        ]
+      },
+      {
+        "tag": "hurt",
+        "time": 0,
+        "frames": [
+          97,
+          97,
+          97,
+          97
+        ]
+      },
+      {
+        "tag": "hurt",
+        "time": 90,
+        "frames": [
+          98,
+          98,
+          98,
+          98
+        ]
+      },
+      {
+        "tag": "hurt",
+        "time": 484,
+        "frames": [
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      {
+        "tag": "hurt",
+        "time": 485,
+        "frames": [
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      {
+        "tag": "ko",
+        "time": 0,
+        "frames": [
+          101,
+          101,
+          101,
+          101
+        ]
+      },
+      {
+        "tag": "ko",
+        "time": 100,
+        "frames": [
+          102,
+          102,
+          102,
+          102
+        ]
+      },
+      {
+        "tag": "ko",
+        "time": 814,
+        "frames": [
+          105,
+          105,
+          105,
+          105
+        ]
+      },
+      {
+        "tag": "ko",
+        "time": 815,
+        "frames": [
+          105,
+          105,
+          105,
+          105
+        ]
+      },
+      {
+        "tag": "mine",
+        "time": 0,
+        "frames": [
+          106,
+          106,
+          106,
+          106
+        ]
+      },
+      {
+        "tag": "mine",
+        "time": 125,
+        "frames": [
+          107,
+          107,
+          107,
+          107
+        ]
+      },
+      {
+        "tag": "mine",
+        "time": 769,
+        "frames": [
+          112,
+          112,
+          112,
+          112
+        ]
+      },
+      {
+        "tag": "mine",
+        "time": 770,
+        "frames": [
+          112,
+          112,
+          112,
+          112
+        ]
+      },
+      {
+        "tag": "scythe",
+        "time": 0,
+        "frames": [
+          113,
+          113,
+          113,
+          113
+        ]
+      },
+      {
+        "tag": "scythe",
+        "time": 120,
+        "frames": [
+          114,
+          114,
+          114,
+          114
+        ]
+      },
+      {
+        "tag": "scythe",
+        "time": 714,
+        "frames": [
+          119,
+          119,
+          119,
+          119
+        ]
+      },
+      {
+        "tag": "scythe",
+        "time": 715,
+        "frames": [
+          119,
+          119,
+          119,
+          119
+        ]
+      },
+      {
+        "tag": "fish-cast",
+        "time": 0,
+        "frames": [
+          120,
+          120,
+          120,
+          120
+        ]
+      },
+      {
+        "tag": "fish-cast",
+        "time": 130,
+        "frames": [
+          121,
+          121,
+          121,
+          121
+        ]
+      },
+      {
+        "tag": "fish-cast",
+        "time": 689,
+        "frames": [
+          125,
+          125,
+          125,
+          125
+        ]
+      },
+      {
+        "tag": "fish-cast",
+        "time": 690,
+        "frames": [
+          125,
+          125,
+          125,
+          125
+        ]
+      },
+      {
+        "tag": "fish-wait",
+        "time": 0,
+        "frames": [
+          126,
+          126,
+          126,
+          126
+        ]
+      },
+      {
+        "tag": "fish-wait",
+        "time": 240,
+        "frames": [
+          127,
+          127,
+          127,
+          127
+        ]
+      },
+      {
+        "tag": "fish-wait",
+        "time": 959,
+        "frames": [
+          129,
+          129,
+          129,
+          129
+        ]
+      },
+      {
+        "tag": "fish-wait",
+        "time": 960,
+        "frames": [
+          126,
+          126,
+          126,
+          126
+        ]
+      },
+      {
+        "tag": "fish-reel",
+        "time": 0,
+        "frames": [
+          130,
+          130,
+          130,
+          130
+        ]
+      },
+      {
+        "tag": "fish-reel",
+        "time": 125,
+        "frames": [
+          131,
+          131,
+          131,
+          131
+        ]
+      },
+      {
+        "tag": "fish-reel",
+        "time": 699,
+        "frames": [
+          135,
+          135,
+          135,
+          135
+        ]
+      },
+      {
+        "tag": "fish-reel",
+        "time": 700,
+        "frames": [
+          135,
+          135,
+          135,
+          135
+        ]
+      },
+      {
+        "tag": "dig",
+        "time": 0,
+        "frames": [
+          136,
+          136,
+          136,
+          136
+        ]
+      },
+      {
+        "tag": "dig",
+        "time": 135,
+        "frames": [
+          137,
+          137,
+          137,
+          137
+        ]
+      },
+      {
+        "tag": "dig",
+        "time": 809,
+        "frames": [
+          142,
+          142,
+          142,
+          142
+        ]
+      },
+      {
+        "tag": "dig",
+        "time": 810,
+        "frames": [
+          142,
+          142,
+          142,
+          142
+        ]
+      },
+      {
+        "tag": "sprint",
+        "time": 0,
+        "frames": [
+          143,
+          143,
+          143,
+          143
+        ]
+      },
+      {
+        "tag": "sprint",
+        "time": 54,
+        "frames": [
+          144,
+          144,
+          144,
+          144
+        ]
+      },
+      {
+        "tag": "sprint",
+        "time": 395,
+        "frames": [
+          150,
+          150,
+          150,
+          150
+        ]
+      },
+      {
+        "tag": "sprint",
+        "time": 396,
+        "frames": [
+          143,
+          143,
+          143,
+          143
+        ]
+      },
+      {
+        "tag": "heavy-attack",
+        "time": 0,
+        "frames": [
+          151,
+          151,
+          151,
+          151
+        ]
+      },
+      {
+        "tag": "heavy-attack",
+        "time": 140,
+        "frames": [
+          152,
+          152,
+          152,
+          152
+        ]
+      },
+      {
+        "tag": "heavy-attack",
+        "time": 969,
+        "frames": [
+          157,
+          157,
+          157,
+          157
+        ]
+      },
+      {
+        "tag": "heavy-attack",
+        "time": 970,
+        "frames": [
+          157,
+          157,
+          157,
+          157
+        ]
+      },
+      {
+        "tag": "block",
+        "time": 0,
+        "frames": [
+          158,
+          158,
+          158,
+          158
+        ]
+      },
+      {
+        "tag": "block",
+        "time": 180,
+        "frames": [
+          159,
+          159,
+          159,
+          159
+        ]
+      },
+      {
+        "tag": "block",
+        "time": 519,
+        "frames": [
+          160,
+          160,
+          160,
+          160
+        ]
+      },
+      {
+        "tag": "block",
+        "time": 520,
+        "frames": [
+          158,
+          158,
+          158,
+          158
+        ]
+      },
+      {
+        "tag": "dodge",
+        "time": 0,
+        "frames": [
+          161,
+          161,
+          161,
+          161
+        ]
+      },
+      {
+        "tag": "dodge",
+        "time": 105,
+        "frames": [
+          162,
+          162,
+          162,
+          162
+        ]
+      },
+      {
+        "tag": "dodge",
+        "time": 509,
+        "frames": [
+          165,
+          165,
+          165,
+          165
+        ]
+      },
+      {
+        "tag": "dodge",
+        "time": 510,
+        "frames": [
+          165,
+          165,
+          165,
+          165
+        ]
+      },
+      {
+        "tag": "push",
+        "time": 0,
+        "frames": [
+          166,
+          166,
+          166,
+          166
+        ]
+      },
+      {
+        "tag": "push",
+        "time": 130,
+        "frames": [
+          167,
+          167,
+          167,
+          167
+        ]
+      },
+      {
+        "tag": "push",
+        "time": 449,
+        "frames": [
+          169,
+          169,
+          169,
+          169
+        ]
+      },
+      {
+        "tag": "push",
+        "time": 450,
+        "frames": [
+          166,
+          166,
+          166,
+          166
+        ]
+      },
+      {
+        "tag": "pull",
+        "time": 0,
+        "frames": [
+          170,
+          170,
+          170,
+          170
+        ]
+      },
+      {
+        "tag": "pull",
+        "time": 145,
+        "frames": [
+          171,
+          171,
+          171,
+          171
+        ]
+      },
+      {
+        "tag": "pull",
+        "time": 459,
+        "frames": [
+          173,
+          173,
+          173,
+          173
+        ]
+      },
+      {
+        "tag": "pull",
+        "time": 460,
+        "frames": [
+          170,
+          170,
+          170,
+          170
+        ]
+      },
+      {
+        "tag": "sit",
+        "time": 0,
+        "frames": [
+          174,
+          174,
+          174,
+          174
+        ]
+      },
+      {
+        "tag": "sit",
+        "time": 140,
+        "frames": [
+          175,
+          175,
+          175,
+          175
+        ]
+      },
+      {
+        "tag": "sit",
+        "time": 754,
+        "frames": [
+          177,
+          177,
+          177,
+          177
+        ]
+      },
+      {
+        "tag": "sit",
+        "time": 755,
+        "frames": [
+          177,
+          177,
+          177,
+          177
+        ]
+      },
+      {
+        "tag": "open",
+        "time": 0,
+        "frames": [
+          178,
+          178,
+          178,
+          178
+        ]
+      },
+      {
+        "tag": "open",
+        "time": 140,
+        "frames": [
+          179,
+          179,
+          179,
+          179
+        ]
+      },
+      {
+        "tag": "open",
+        "time": 634,
+        "frames": [
+          182,
+          182,
+          182,
+          182
+        ]
+      },
+      {
+        "tag": "open",
+        "time": 635,
+        "frames": [
+          182,
+          182,
+          182,
+          182
+        ]
+      },
+      {
+        "tag": "wave",
+        "time": 0,
+        "frames": [
+          183,
+          183,
+          183,
+          183
+        ]
+      },
+      {
+        "tag": "wave",
+        "time": 110,
+        "frames": [
+          184,
+          184,
+          184,
+          184
+        ]
+      },
+      {
+        "tag": "wave",
+        "time": 709,
+        "frames": [
+          188,
+          188,
+          188,
+          188
+        ]
+      },
+      {
+        "tag": "wave",
+        "time": 710,
+        "frames": [
+          188,
+          188,
+          188,
+          188
+        ]
+      },
+      {
+        "tag": "laugh",
+        "time": 0,
+        "frames": [
+          189,
+          189,
+          189,
+          189
+        ]
+      },
+      {
+        "tag": "laugh",
+        "time": 175,
+        "frames": [
+          190,
+          190,
+          190,
+          190
+        ]
+      },
+      {
+        "tag": "laugh",
+        "time": 489,
+        "frames": [
+          192,
+          192,
+          192,
+          192
+        ]
+      },
+      {
+        "tag": "laugh",
+        "time": 490,
+        "frames": [
+          189,
+          189,
+          189,
+          189
+        ]
+      },
+      {
+        "tag": "cry",
+        "time": 0,
+        "frames": [
+          193,
+          193,
+          193,
+          193
+        ]
+      },
+      {
+        "tag": "cry",
+        "time": 240,
+        "frames": [
+          194,
+          194,
+          194,
+          194
+        ]
+      },
+      {
+        "tag": "cry",
+        "time": 839,
+        "frames": [
+          196,
+          196,
+          196,
+          196
+        ]
+      },
+      {
+        "tag": "cry",
+        "time": 840,
+        "frames": [
+          193,
+          193,
+          193,
+          193
+        ]
+      },
+      {
+        "tag": "talk",
+        "time": 0,
+        "frames": [
+          197,
+          197,
+          197,
+          197
+        ]
+      },
+      {
+        "tag": "talk",
+        "time": 185,
+        "frames": [
+          198,
+          198,
+          198,
+          198
+        ]
+      },
+      {
+        "tag": "talk",
+        "time": 674,
+        "frames": [
+          200,
+          200,
+          200,
+          200
+        ]
+      },
+      {
+        "tag": "talk",
+        "time": 675,
+        "frames": [
+          197,
+          197,
+          197,
+          197
+        ]
+      },
+      {
+        "tag": "death",
+        "time": 0,
+        "frames": [
+          201,
+          201,
+          201,
+          201
+        ]
+      },
+      {
+        "tag": "death",
+        "time": 100,
+        "frames": [
+          202,
+          202,
+          202,
+          202
+        ]
+      },
+      {
+        "tag": "death",
+        "time": 1164,
+        "frames": [
+          205,
+          205,
+          205,
+          205
+        ]
+      },
+      {
+        "tag": "death",
+        "time": 1165,
+        "frames": [
+          205,
+          205,
+          205,
+          205
+        ]
+      }
+    ],
+    "representativePlayback": [
+      {
+        "tag": "walk",
+        "loop": true,
+        "boardPlayed": true
+      },
+      {
+        "tag": "water",
+        "loop": false,
+        "boardPlayed": true
+      },
+      {
+        "tag": "heavy-attack",
+        "loop": false,
+        "boardPlayed": true
+      },
+      {
+        "tag": "fish-wait",
+        "loop": true,
+        "boardPlayed": true
+      },
+      {
+        "tag": "death",
+        "loop": false,
+        "boardPlayed": true
+      }
+    ],
+    "directionToggleCount": 4,
+    "frameEditUndo": true,
+    "previewReadOnly": true,
+    "idleSha256": "bf6774b36daa3a0b0fd8bf5cefcb8643f3854bcc3833011fc1d58d6bbd597c88",
+    "layerNames": [
+      "Coat back",
+      "Coat hem",
+      "Far thigh",
+      "Far shin",
+      "Far boot",
+      "Near thigh",
+      "Near shin",
+      "Near boot",
+      "Backpack",
+      "Tunic",
+      "Scarf tail",
+      "Head base",
+      "Hood",
+      "Feather",
+      "Face",
+      "Hair",
+      "Eyes",
+      "Temple helmet",
+      "Braid upper",
+      "Braid end",
+      "Scarf",
+      "Far upper sleeve",
+      "Far forearm",
+      "Far glove",
+      "Near upper sleeve",
+      "Near forearm",
+      "Watering can",
+      "Axe",
+      "Basket",
+      "Hoe",
+      "Seeds",
+      "Harvest beet",
+      "Hand prop",
+      "Sword",
+      "Pickaxe",
+      "Scythe",
+      "Fishing rod",
+      "Fishing line",
+      "Shovel",
+      "Near glove",
+      "Water drops",
+      "Basket rim"
+    ],
+    "pageErrors": [],
+    "overflow": false
+  },
+  {
+    "class": "female",
+    "locale": "az",
+    "viewport": 390,
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "tags": 37,
+    "timelineOptions": [
+      {
+        "value": "",
+        "label": "Bütün kadrlar"
+      },
+      {
+        "value": "idle",
+        "label": "Sakit"
+      },
+      {
+        "value": "walk",
+        "label": "Yerimə"
+      },
+      {
+        "value": "water",
+        "label": "Su"
+      },
+      {
+        "value": "equip-axe",
+        "label": "equip-axe"
+      },
+      {
+        "value": "chop",
+        "label": "chop"
+      },
+      {
+        "value": "equip-can",
+        "label": "equip-can"
+      },
+      {
+        "value": "pick-up",
+        "label": "pick-up"
+      },
+      {
+        "value": "carry-idle",
+        "label": "carry-idle"
+      },
+      {
+        "value": "carry-walk",
+        "label": "carry-walk"
+      },
+      {
+        "value": "put-down",
+        "label": "put-down"
+      },
+      {
+        "value": "till",
+        "label": "till"
+      },
+      {
+        "value": "plant",
+        "label": "plant"
+      },
+      {
+        "value": "harvest",
+        "label": "harvest"
+      },
+      {
+        "value": "run",
+        "label": "Qaçış"
+      },
+      {
+        "value": "jump",
+        "label": "jump"
+      },
+      {
+        "value": "attack",
+        "label": "attack"
+      },
+      {
+        "value": "hurt",
+        "label": "hurt"
+      },
+      {
+        "value": "ko",
+        "label": "ko"
+      },
+      {
+        "value": "mine",
+        "label": "mine"
+      },
+      {
+        "value": "scythe",
+        "label": "scythe"
+      },
+      {
+        "value": "fish-cast",
+        "label": "fish-cast"
+      },
+      {
+        "value": "fish-wait",
+        "label": "fish-wait"
+      },
+      {
+        "value": "fish-reel",
+        "label": "fish-reel"
+      },
+      {
+        "value": "dig",
+        "label": "dig"
+      },
+      {
+        "value": "sprint",
+        "label": "sprint"
+      },
+      {
+        "value": "heavy-attack",
+        "label": "heavy-attack"
+      },
+      {
+        "value": "block",
+        "label": "block"
+      },
+      {
+        "value": "dodge",
+        "label": "dodge"
+      },
+      {
+        "value": "push",
+        "label": "push"
+      },
+      {
+        "value": "pull",
+        "label": "pull"
+      },
+      {
+        "value": "sit",
+        "label": "sit"
+      },
+      {
+        "value": "open",
+        "label": "open"
+      },
+      {
+        "value": "wave",
+        "label": "wave"
+      },
+      {
+        "value": "laugh",
+        "label": "laugh"
+      },
+      {
+        "value": "cry",
+        "label": "cry"
+      },
+      {
+        "value": "talk",
+        "label": "talk"
+      },
+      {
+        "value": "death",
+        "label": "death"
+      }
+    ],
+    "boardTags": [
+      {
+        "value": "",
+        "label": "Bütün kadrlar"
+      },
+      {
+        "value": "idle",
+        "label": "Sakit"
+      },
+      {
+        "value": "walk",
+        "label": "Yerimə"
+      },
+      {
+        "value": "water",
+        "label": "Su"
+      },
+      {
+        "value": "equip-axe",
+        "label": "equip-axe"
+      },
+      {
+        "value": "chop",
+        "label": "chop"
+      },
+      {
+        "value": "equip-can",
+        "label": "equip-can"
+      },
+      {
+        "value": "pick-up",
+        "label": "pick-up"
+      },
+      {
+        "value": "carry-idle",
+        "label": "carry-idle"
+      },
+      {
+        "value": "carry-walk",
+        "label": "carry-walk"
+      },
+      {
+        "value": "put-down",
+        "label": "put-down"
+      },
+      {
+        "value": "till",
+        "label": "till"
+      },
+      {
+        "value": "plant",
+        "label": "plant"
+      },
+      {
+        "value": "harvest",
+        "label": "harvest"
+      },
+      {
+        "value": "run",
+        "label": "Qaçış"
+      },
+      {
+        "value": "jump",
+        "label": "jump"
+      },
+      {
+        "value": "attack",
+        "label": "attack"
+      },
+      {
+        "value": "hurt",
+        "label": "hurt"
+      },
+      {
+        "value": "ko",
+        "label": "ko"
+      },
+      {
+        "value": "mine",
+        "label": "mine"
+      },
+      {
+        "value": "scythe",
+        "label": "scythe"
+      },
+      {
+        "value": "fish-cast",
+        "label": "fish-cast"
+      },
+      {
+        "value": "fish-wait",
+        "label": "fish-wait"
+      },
+      {
+        "value": "fish-reel",
+        "label": "fish-reel"
+      },
+      {
+        "value": "dig",
+        "label": "dig"
+      },
+      {
+        "value": "sprint",
+        "label": "sprint"
+      },
+      {
+        "value": "heavy-attack",
+        "label": "heavy-attack"
+      },
+      {
+        "value": "block",
+        "label": "block"
+      },
+      {
+        "value": "dodge",
+        "label": "dodge"
+      },
+      {
+        "value": "push",
+        "label": "push"
+      },
+      {
+        "value": "pull",
+        "label": "pull"
+      },
+      {
+        "value": "sit",
+        "label": "sit"
+      },
+      {
+        "value": "open",
+        "label": "open"
+      },
+      {
+        "value": "wave",
+        "label": "wave"
+      },
+      {
+        "value": "laugh",
+        "label": "laugh"
+      },
+      {
+        "value": "cry",
+        "label": "cry"
+      },
+      {
+        "value": "talk",
+        "label": "talk"
+      },
+      {
+        "value": "death",
+        "label": "death"
+      }
+    ],
+    "unknownLabels": [
+      "equip-axe",
+      "chop",
+      "equip-can",
+      "pick-up",
+      "carry-idle",
+      "carry-walk",
+      "put-down",
+      "till",
+      "plant",
+      "harvest",
+      "jump",
+      "attack",
+      "hurt",
+      "ko",
+      "mine",
+      "scythe",
+      "fish-cast",
+      "fish-wait",
+      "fish-reel",
+      "dig",
+      "sprint",
+      "heavy-attack",
+      "block",
+      "dodge",
+      "push",
+      "pull",
+      "sit",
+      "open",
+      "wave",
+      "laugh",
+      "cry",
+      "talk",
+      "death"
+    ],
+    "actualTimelineTagsSelected": 6,
+    "allLoadedTagDetails": [
+      {
+        "tag": "idle",
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "frames": 4,
+        "loop": true,
+        "duration": 1000,
+        "firstDuration": 320
+      },
+      {
+        "tag": "walk",
+        "order": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "frames": 8,
+        "loop": true,
+        "duration": 760,
+        "firstDuration": 95
+      },
+      {
+        "tag": "water",
+        "order": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "frames": 6,
+        "loop": false,
+        "duration": 1010,
+        "firstDuration": 220
+      },
+      {
+        "tag": "equip-axe",
+        "order": [
+          18,
+          19,
+          20,
+          21
+        ],
+        "frames": 4,
+        "loop": false,
+        "duration": 390,
+        "firstDuration": 80
+      },
+      {
+        "tag": "chop",
+        "order": [
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "frames": 8,
+        "loop": false,
+        "duration": 830,
+        "firstDuration": 110
+      },
+      {
+        "tag": "equip-can",
+        "order": [
+          30,
+          31,
+          32,
+          33
+        ],
+        "frames": 4,
+        "loop": false,
+        "duration": 390,
+        "firstDuration": 120
+      },
+      {
+        "tag": "pick-up",
+        "order": [
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "frames": 5,
+        "loop": false,
+        "duration": 605,
+        "firstDuration": 100
+      },
+      {
+        "tag": "carry-idle",
+        "order": [
+          39,
+          40,
+          41,
+          42,
+          43
+        ],
+        "frames": 5,
+        "loop": true,
+        "duration": 785,
+        "firstDuration": 235
+      },
+      {
+        "tag": "carry-walk",
+        "order": [
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51
+        ],
+        "frames": 8,
+        "loop": true,
+        "duration": 760,
+        "firstDuration": 95
+      },
+      {
+        "tag": "put-down",
+        "order": [
+          52,
+          53,
+          54,
+          55,
+          56
+        ],
+        "frames": 5,
+        "loop": false,
+        "duration": 620,
+        "firstDuration": 110
+      },
+      {
+        "tag": "till",
+        "order": [
+          57,
+          58,
+          59,
+          60,
+          61,
+          62
+        ],
+        "frames": 6,
+        "loop": false,
+        "duration": 690,
+        "firstDuration": 110
+      },
+      {
+        "tag": "plant",
+        "order": [
+          63,
+          64,
+          65,
+          66,
+          67,
+          68
+        ],
+        "frames": 6,
+        "loop": false,
+        "duration": 750,
+        "firstDuration": 110
+      },
+      {
+        "tag": "harvest",
+        "order": [
+          69,
+          70,
+          71,
+          72,
+          73,
+          74
+        ],
+        "frames": 6,
+        "loop": false,
+        "duration": 790,
+        "firstDuration": 110
+      },
+      {
+        "tag": "run",
+        "order": [
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82
+        ],
+        "frames": 8,
+        "loop": true,
+        "duration": 520,
+        "firstDuration": 65
+      },
+      {
+        "tag": "jump",
+        "order": [
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89
+        ],
+        "frames": 7,
+        "loop": false,
+        "duration": 875,
+        "firstDuration": 150
+      },
+      {
+        "tag": "attack",
+        "order": [
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96
+        ],
+        "frames": 7,
+        "loop": false,
+        "duration": 800,
+        "firstDuration": 145
+      },
+      {
+        "tag": "hurt",
+        "order": [
+          97,
+          98,
+          99,
+          100
+        ],
+        "frames": 4,
+        "loop": false,
+        "duration": 485,
+        "firstDuration": 90
+      },
+      {
+        "tag": "ko",
+        "order": [
+          101,
+          102,
+          103,
+          104,
+          105
+        ],
+        "frames": 5,
+        "loop": false,
+        "duration": 815,
+        "firstDuration": 100
+      },
+      {
+        "tag": "mine",
+        "order": [
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112
+        ],
+        "frames": 7,
+        "loop": false,
+        "duration": 770,
+        "firstDuration": 125
+      },
+      {
+        "tag": "scythe",
+        "order": [
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119
+        ],
+        "frames": 7,
+        "loop": false,
+        "duration": 715,
+        "firstDuration": 120
+      },
+      {
+        "tag": "fish-cast",
+        "order": [
+          120,
+          121,
+          122,
+          123,
+          124,
+          125
+        ],
+        "frames": 6,
+        "loop": false,
+        "duration": 690,
+        "firstDuration": 130
+      },
+      {
+        "tag": "fish-wait",
+        "order": [
+          126,
+          127,
+          128,
+          129
+        ],
+        "frames": 4,
+        "loop": true,
+        "duration": 960,
+        "firstDuration": 240
+      },
+      {
+        "tag": "fish-reel",
+        "order": [
+          130,
+          131,
+          132,
+          133,
+          134,
+          135
+        ],
+        "frames": 6,
+        "loop": false,
+        "duration": 700,
+        "firstDuration": 125
+      },
+      {
+        "tag": "dig",
+        "order": [
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142
+        ],
+        "frames": 7,
+        "loop": false,
+        "duration": 810,
+        "firstDuration": 135
+      },
+      {
+        "tag": "sprint",
+        "order": [
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150
+        ],
+        "frames": 8,
+        "loop": true,
+        "duration": 396,
+        "firstDuration": 54
+      },
+      {
+        "tag": "heavy-attack",
+        "order": [
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157
+        ],
+        "frames": 7,
+        "loop": false,
+        "duration": 970,
+        "firstDuration": 140
+      },
+      {
+        "tag": "block",
+        "order": [
+          158,
+          159,
+          160
+        ],
+        "frames": 3,
+        "loop": true,
+        "duration": 520,
+        "firstDuration": 180
+      },
+      {
+        "tag": "dodge",
+        "order": [
+          161,
+          162,
+          163,
+          164,
+          165
+        ],
+        "frames": 5,
+        "loop": false,
+        "duration": 510,
+        "firstDuration": 105
+      },
+      {
+        "tag": "push",
+        "order": [
+          166,
+          167,
+          168,
+          169
+        ],
+        "frames": 4,
+        "loop": true,
+        "duration": 450,
+        "firstDuration": 130
+      },
+      {
+        "tag": "pull",
+        "order": [
+          170,
+          171,
+          172,
+          173
+        ],
+        "frames": 4,
+        "loop": true,
+        "duration": 460,
+        "firstDuration": 145
+      },
+      {
+        "tag": "sit",
+        "order": [
+          174,
+          175,
+          176,
+          177
+        ],
+        "frames": 4,
+        "loop": false,
+        "duration": 755,
+        "firstDuration": 140
+      },
+      {
+        "tag": "open",
+        "order": [
+          178,
+          179,
+          180,
+          181,
+          182
+        ],
+        "frames": 5,
+        "loop": false,
+        "duration": 635,
+        "firstDuration": 140
+      },
+      {
+        "tag": "wave",
+        "order": [
+          183,
+          184,
+          185,
+          186,
+          187,
+          188
+        ],
+        "frames": 6,
+        "loop": false,
+        "duration": 710,
+        "firstDuration": 110
+      },
+      {
+        "tag": "laugh",
+        "order": [
+          189,
+          190,
+          191,
+          192
+        ],
+        "frames": 4,
+        "loop": true,
+        "duration": 490,
+        "firstDuration": 175
+      },
+      {
+        "tag": "cry",
+        "order": [
+          193,
+          194,
+          195,
+          196
+        ],
+        "frames": 4,
+        "loop": true,
+        "duration": 840,
+        "firstDuration": 240
+      },
+      {
+        "tag": "talk",
+        "order": [
+          197,
+          198,
+          199,
+          200
+        ],
+        "frames": 4,
+        "loop": true,
+        "duration": 675,
+        "firstDuration": 185
+      },
+      {
+        "tag": "death",
+        "order": [
+          201,
+          202,
+          203,
+          204,
+          205
+        ],
+        "frames": 5,
+        "loop": false,
+        "duration": 1165,
+        "firstDuration": 100
+      }
+    ],
+    "elapsedSeekChecks": 24,
+    "perViewChecks": 96,
+    "boardChecks": [
+      {
+        "tag": "idle",
+        "time": 0,
+        "frames": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "idle",
+        "time": 320,
+        "frames": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "tag": "idle",
+        "time": 999,
+        "frames": [
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "tag": "idle",
+        "time": 1000,
+        "frames": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "walk",
+        "time": 0,
+        "frames": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "tag": "walk",
+        "time": 95,
+        "frames": [
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "tag": "walk",
+        "time": 759,
+        "frames": [
+          11,
+          11,
+          11,
+          11
+        ]
+      },
+      {
+        "tag": "walk",
+        "time": 760,
+        "frames": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "tag": "water",
+        "time": 0,
+        "frames": [
+          12,
+          12,
+          12,
+          12
+        ]
+      },
+      {
+        "tag": "water",
+        "time": 220,
+        "frames": [
+          13,
+          13,
+          13,
+          13
+        ]
+      },
+      {
+        "tag": "water",
+        "time": 1009,
+        "frames": [
+          17,
+          17,
+          17,
+          17
+        ]
+      },
+      {
+        "tag": "water",
+        "time": 1010,
+        "frames": [
+          17,
+          17,
+          17,
+          17
+        ]
+      },
+      {
+        "tag": "fish-wait",
+        "time": 0,
+        "frames": [
+          126,
+          126,
+          126,
+          126
+        ]
+      },
+      {
+        "tag": "fish-wait",
+        "time": 240,
+        "frames": [
+          127,
+          127,
+          127,
+          127
+        ]
+      },
+      {
+        "tag": "fish-wait",
+        "time": 959,
+        "frames": [
+          129,
+          129,
+          129,
+          129
+        ]
+      },
+      {
+        "tag": "fish-wait",
+        "time": 960,
+        "frames": [
+          126,
+          126,
+          126,
+          126
+        ]
+      },
+      {
+        "tag": "heavy-attack",
+        "time": 0,
+        "frames": [
+          151,
+          151,
+          151,
+          151
+        ]
+      },
+      {
+        "tag": "heavy-attack",
+        "time": 140,
+        "frames": [
+          152,
+          152,
+          152,
+          152
+        ]
+      },
+      {
+        "tag": "heavy-attack",
+        "time": 969,
+        "frames": [
+          157,
+          157,
+          157,
+          157
+        ]
+      },
+      {
+        "tag": "heavy-attack",
+        "time": 970,
+        "frames": [
+          157,
+          157,
+          157,
+          157
+        ]
+      },
+      {
+        "tag": "death",
+        "time": 0,
+        "frames": [
+          201,
+          201,
+          201,
+          201
+        ]
+      },
+      {
+        "tag": "death",
+        "time": 100,
+        "frames": [
+          202,
+          202,
+          202,
+          202
+        ]
+      },
+      {
+        "tag": "death",
+        "time": 1164,
+        "frames": [
+          205,
+          205,
+          205,
+          205
+        ]
+      },
+      {
+        "tag": "death",
+        "time": 1165,
+        "frames": [
+          205,
+          205,
+          205,
+          205
+        ]
+      }
+    ],
+    "representativePlayback": [
+      {
+        "tag": "walk",
+        "loop": true,
+        "boardPlayed": true
+      },
+      {
+        "tag": "water",
+        "loop": false,
+        "boardPlayed": true
+      },
+      {
+        "tag": "heavy-attack",
+        "loop": false,
+        "boardPlayed": true
+      },
+      {
+        "tag": "fish-wait",
+        "loop": true,
+        "boardPlayed": true
+      },
+      {
+        "tag": "death",
+        "loop": false,
+        "boardPlayed": true
+      }
+    ],
+    "directionToggleCount": 4,
+    "frameEditUndo": true,
+    "previewReadOnly": true,
+    "idleSha256": "ad7c68b1836a54cb3b51b4364776a7a6d68b80f219aab8270390aa90e4981bcd",
+    "layerNames": [
+      "Coat back",
+      "Coat hem",
+      "Far thigh",
+      "Far shin",
+      "Far boot",
+      "Near thigh",
+      "Near shin",
+      "Near boot",
+      "Backpack",
+      "Tunic",
+      "Scarf tail",
+      "Head base",
+      "Hood",
+      "Feather",
+      "Face",
+      "Hair",
+      "Eyes",
+      "Temple helmet",
+      "Braid upper",
+      "Braid end",
+      "Scarf",
+      "Far upper sleeve",
+      "Far forearm",
+      "Far glove",
+      "Near upper sleeve",
+      "Near forearm",
+      "Watering can",
+      "Axe",
+      "Basket",
+      "Hoe",
+      "Seeds",
+      "Harvest beet",
+      "Hand prop",
+      "Sword",
+      "Pickaxe",
+      "Scythe",
+      "Fishing rod",
+      "Fishing line",
+      "Shovel",
+      "Near glove",
+      "Water drops",
+      "Basket rim"
+    ],
+    "pageErrors": [],
+    "overflow": false
+  }
+]

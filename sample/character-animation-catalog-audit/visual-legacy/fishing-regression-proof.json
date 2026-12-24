@@ -1,0 +1,638 @@
+[
+  {
+    "name": "farmer",
+    "active": 36,
+    "changed": 5,
+    "unchangedFrameState": 824,
+    "sourceRemovedOrRecolored": 0,
+    "addedLocalPixels": 5,
+    "beforeUnion": 6,
+    "afterUnion": 1,
+    "beforeVisible": 5,
+    "afterVisible": 0,
+    "edge": 0,
+    "details": [
+      {
+        "d": "down",
+        "index": 127,
+        "tag": "fish-wait",
+        "added": 1,
+        "removed": 0,
+        "recolored": 0,
+        "prior": {
+          "union": 2,
+          "whole": 2,
+          "edge": 0
+        },
+        "after": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        }
+      },
+      {
+        "d": "left",
+        "index": 131,
+        "tag": "fish-reel",
+        "added": 1,
+        "removed": 0,
+        "recolored": 0,
+        "prior": {
+          "union": 2,
+          "whole": 2,
+          "edge": 0
+        },
+        "after": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        }
+      },
+      {
+        "d": "left",
+        "index": 132,
+        "tag": "fish-reel",
+        "added": 1,
+        "removed": 0,
+        "recolored": 0,
+        "prior": {
+          "union": 2,
+          "whole": 2,
+          "edge": 0
+        },
+        "after": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        }
+      },
+      {
+        "d": "right",
+        "index": 131,
+        "tag": "fish-reel",
+        "added": 1,
+        "removed": 0,
+        "recolored": 0,
+        "prior": {
+          "union": 2,
+          "whole": 2,
+          "edge": 0
+        },
+        "after": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        }
+      },
+      {
+        "d": "right",
+        "index": 132,
+        "tag": "fish-reel",
+        "added": 1,
+        "removed": 0,
+        "recolored": 0,
+        "prior": {
+          "union": 2,
+          "whole": 2,
+          "edge": 0
+        },
+        "after": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        }
+      }
+    ]
+  },
+  {
+    "name": "knight",
+    "active": 36,
+    "changed": 5,
+    "unchangedFrameState": 824,
+    "sourceRemovedOrRecolored": 0,
+    "addedLocalPixels": 5,
+    "beforeUnion": 6,
+    "afterUnion": 1,
+    "beforeVisible": 5,
+    "afterVisible": 0,
+    "edge": 0,
+    "details": [
+      {
+        "d": "down",
+        "index": 127,
+        "tag": "fish-wait",
+        "added": 1,
+        "removed": 0,
+        "recolored": 0,
+        "prior": {
+          "union": 2,
+          "whole": 2,
+          "edge": 0
+        },
+        "after": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        }
+      },
+      {
+        "d": "left",
+        "index": 131,
+        "tag": "fish-reel",
+        "added": 1,
+        "removed": 0,
+        "recolored": 0,
+        "prior": {
+          "union": 2,
+          "whole": 2,
+          "edge": 0
+        },
+        "after": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        }
+      },
+      {
+        "d": "left",
+        "index": 132,
+        "tag": "fish-reel",
+        "added": 1,
+        "removed": 0,
+        "recolored": 0,
+        "prior": {
+          "union": 2,
+          "whole": 2,
+          "edge": 0
+        },
+        "after": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        }
+      },
+      {
+        "d": "right",
+        "index": 131,
+        "tag": "fish-reel",
+        "added": 1,
+        "removed": 0,
+        "recolored": 0,
+        "prior": {
+          "union": 2,
+          "whole": 2,
+          "edge": 0
+        },
+        "after": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        }
+      },
+      {
+        "d": "right",
+        "index": 132,
+        "tag": "fish-reel",
+        "added": 1,
+        "removed": 0,
+        "recolored": 0,
+        "prior": {
+          "union": 2,
+          "whole": 2,
+          "edge": 0
+        },
+        "after": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        }
+      }
+    ]
+  },
+  {
+    "name": "orc",
+    "active": 36,
+    "changed": 17,
+    "unchangedFrameState": 824,
+    "sourceRemovedOrRecolored": 0,
+    "addedLocalPixels": 19,
+    "beforeUnion": 14,
+    "afterUnion": 0,
+    "beforeVisible": 11,
+    "afterVisible": 0,
+    "edge": 0,
+    "details": [
+      {
+        "d": "down",
+        "index": 125,
+        "tag": "fish-cast",
+        "added": 1,
+        "removed": 0,
+        "recolored": 0,
+        "prior": {
+          "union": 2,
+          "whole": 2,
+          "edge": 0
+        },
+        "after": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        }
+      },
+      {
+        "d": "down",
+        "index": 126,
+        "tag": "fish-wait",
+        "added": 1,
+        "removed": 0,
+        "recolored": 0,
+        "prior": {
+          "union": 2,
+          "whole": 2,
+          "edge": 0
+        },
+        "after": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        }
+      },
+      {
+        "d": "down",
+        "index": 127,
+        "tag": "fish-wait",
+        "added": 1,
+        "removed": 0,
+        "recolored": 0,
+        "prior": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        },
+        "after": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        }
+      },
+      {
+        "d": "down",
+        "index": 128,
+        "tag": "fish-wait",
+        "added": 1,
+        "removed": 0,
+        "recolored": 0,
+        "prior": {
+          "union": 2,
+          "whole": 2,
+          "edge": 0
+        },
+        "after": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        }
+      },
+      {
+        "d": "down",
+        "index": 130,
+        "tag": "fish-reel",
+        "added": 1,
+        "removed": 0,
+        "recolored": 0,
+        "prior": {
+          "union": 2,
+          "whole": 2,
+          "edge": 0
+        },
+        "after": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        }
+      },
+      {
+        "d": "down",
+        "index": 132,
+        "tag": "fish-reel",
+        "added": 1,
+        "removed": 0,
+        "recolored": 0,
+        "prior": {
+          "union": 2,
+          "whole": 1,
+          "edge": 0
+        },
+        "after": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        }
+      },
+      {
+        "d": "left",
+        "index": 131,
+        "tag": "fish-reel",
+        "added": 1,
+        "removed": 0,
+        "recolored": 0,
+        "prior": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        },
+        "after": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        }
+      },
+      {
+        "d": "left",
+        "index": 132,
+        "tag": "fish-reel",
+        "added": 2,
+        "removed": 0,
+        "recolored": 0,
+        "prior": {
+          "union": 2,
+          "whole": 2,
+          "edge": 0
+        },
+        "after": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        }
+      },
+      {
+        "d": "left",
+        "index": 133,
+        "tag": "fish-reel",
+        "added": 1,
+        "removed": 0,
+        "recolored": 0,
+        "prior": {
+          "union": 2,
+          "whole": 1,
+          "edge": 0
+        },
+        "after": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        }
+      },
+      {
+        "d": "right",
+        "index": 131,
+        "tag": "fish-reel",
+        "added": 1,
+        "removed": 0,
+        "recolored": 0,
+        "prior": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        },
+        "after": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        }
+      },
+      {
+        "d": "right",
+        "index": 132,
+        "tag": "fish-reel",
+        "added": 2,
+        "removed": 0,
+        "recolored": 0,
+        "prior": {
+          "union": 2,
+          "whole": 2,
+          "edge": 0
+        },
+        "after": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        }
+      },
+      {
+        "d": "right",
+        "index": 133,
+        "tag": "fish-reel",
+        "added": 1,
+        "removed": 0,
+        "recolored": 0,
+        "prior": {
+          "union": 2,
+          "whole": 1,
+          "edge": 0
+        },
+        "after": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        }
+      },
+      {
+        "d": "up",
+        "index": 125,
+        "tag": "fish-cast",
+        "added": 1,
+        "removed": 0,
+        "recolored": 0,
+        "prior": {
+          "union": 2,
+          "whole": 2,
+          "edge": 0
+        },
+        "after": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        }
+      },
+      {
+        "d": "up",
+        "index": 126,
+        "tag": "fish-wait",
+        "added": 1,
+        "removed": 0,
+        "recolored": 0,
+        "prior": {
+          "union": 2,
+          "whole": 2,
+          "edge": 0
+        },
+        "after": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        }
+      },
+      {
+        "d": "up",
+        "index": 128,
+        "tag": "fish-wait",
+        "added": 1,
+        "removed": 0,
+        "recolored": 0,
+        "prior": {
+          "union": 2,
+          "whole": 2,
+          "edge": 0
+        },
+        "after": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        }
+      },
+      {
+        "d": "up",
+        "index": 129,
+        "tag": "fish-wait",
+        "added": 1,
+        "removed": 0,
+        "recolored": 0,
+        "prior": {
+          "union": 2,
+          "whole": 2,
+          "edge": 0
+        },
+        "after": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        }
+      },
+      {
+        "d": "up",
+        "index": 130,
+        "tag": "fish-reel",
+        "added": 1,
+        "removed": 0,
+        "recolored": 0,
+        "prior": {
+          "union": 2,
+          "whole": 2,
+          "edge": 0
+        },
+        "after": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        }
+      }
+    ]
+  },
+  {
+    "name": "courier",
+    "active": 36,
+    "changed": 5,
+    "unchangedFrameState": 824,
+    "sourceRemovedOrRecolored": 0,
+    "addedLocalPixels": 5,
+    "beforeUnion": 6,
+    "afterUnion": 1,
+    "beforeVisible": 5,
+    "afterVisible": 0,
+    "edge": 0,
+    "details": [
+      {
+        "d": "down",
+        "index": 127,
+        "tag": "fish-wait",
+        "added": 1,
+        "removed": 0,
+        "recolored": 0,
+        "prior": {
+          "union": 2,
+          "whole": 2,
+          "edge": 0
+        },
+        "after": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        }
+      },
+      {
+        "d": "left",
+        "index": 131,
+        "tag": "fish-reel",
+        "added": 1,
+        "removed": 0,
+        "recolored": 0,
+        "prior": {
+          "union": 2,
+          "whole": 2,
+          "edge": 0
+        },
+        "after": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        }
+      },
+      {
+        "d": "left",
+        "index": 132,
+        "tag": "fish-reel",
+        "added": 1,
+        "removed": 0,
+        "recolored": 0,
+        "prior": {
+          "union": 2,
+          "whole": 2,
+          "edge": 0
+        },
+        "after": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        }
+      },
+      {
+        "d": "right",
+        "index": 131,
+        "tag": "fish-reel",
+        "added": 1,
+        "removed": 0,
+        "recolored": 0,
+        "prior": {
+          "union": 2,
+          "whole": 2,
+          "edge": 0
+        },
+        "after": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        }
+      },
+      {
+        "d": "right",
+        "index": 132,
+        "tag": "fish-reel",
+        "added": 1,
+        "removed": 0,
+        "recolored": 0,
+        "prior": {
+          "union": 2,
+          "whole": 2,
+          "edge": 0
+        },
+        "after": {
+          "union": 1,
+          "whole": 1,
+          "edge": 0
+        }
+      }
+    ]
+  }
+]

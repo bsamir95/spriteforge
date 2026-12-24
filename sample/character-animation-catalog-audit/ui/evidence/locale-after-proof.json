@@ -1,0 +1,977 @@
+{
+  "documentedTags": [
+    "attack",
+    "block",
+    "carry-idle",
+    "carry-walk",
+    "chop",
+    "cry",
+    "death",
+    "dig",
+    "dodge",
+    "equip-axe",
+    "equip-can",
+    "fish-cast",
+    "fish-reel",
+    "fish-wait",
+    "harvest",
+    "heavy-attack",
+    "hurt",
+    "idle",
+    "jump",
+    "ko",
+    "laugh",
+    "mine",
+    "open",
+    "pick-up",
+    "plant",
+    "pull",
+    "push",
+    "put-down",
+    "run",
+    "scythe",
+    "sit",
+    "sprint",
+    "talk",
+    "till",
+    "walk",
+    "water",
+    "wave"
+  ],
+  "records": [
+    {
+      "language": "az",
+      "generic": {
+        "material": "Su",
+        "motion": "Suvarma",
+        "custom": "custom-example"
+      },
+      "timeline": [
+        {
+          "id": "idle",
+          "label": "Sakit duruş"
+        },
+        {
+          "id": "walk",
+          "label": "Yerimə"
+        },
+        {
+          "id": "water",
+          "label": "Suvarma"
+        },
+        {
+          "id": "equip-axe",
+          "label": "Baltanı götürmə"
+        },
+        {
+          "id": "chop",
+          "label": "Odun doğrama"
+        },
+        {
+          "id": "equip-can",
+          "label": "Su qabını götürmə"
+        },
+        {
+          "id": "pick-up",
+          "label": "Götürmə"
+        },
+        {
+          "id": "carry-idle",
+          "label": "Yüklə dayanma"
+        },
+        {
+          "id": "carry-walk",
+          "label": "Yüklə yerimə"
+        },
+        {
+          "id": "put-down",
+          "label": "Yerə qoyma"
+        },
+        {
+          "id": "till",
+          "label": "Torpağı belləmə"
+        },
+        {
+          "id": "plant",
+          "label": "Əkmə"
+        },
+        {
+          "id": "harvest",
+          "label": "Məhsul yığımı"
+        },
+        {
+          "id": "run",
+          "label": "Qaçış"
+        },
+        {
+          "id": "jump",
+          "label": "Tullanma"
+        },
+        {
+          "id": "attack",
+          "label": "Hücum"
+        },
+        {
+          "id": "hurt",
+          "label": "Zərbə alma"
+        },
+        {
+          "id": "ko",
+          "label": "Huşunu itirmə"
+        },
+        {
+          "id": "mine",
+          "label": "Mədən qazma"
+        },
+        {
+          "id": "scythe",
+          "label": "Oraqla biçmə"
+        },
+        {
+          "id": "fish-cast",
+          "label": "Qarmağı atma"
+        },
+        {
+          "id": "fish-wait",
+          "label": "Balığı gözləmə"
+        },
+        {
+          "id": "fish-reel",
+          "label": "Qarmağı çəkmə"
+        },
+        {
+          "id": "dig",
+          "label": "Qazma"
+        },
+        {
+          "id": "sprint",
+          "label": "Sürətli qaçış"
+        },
+        {
+          "id": "heavy-attack",
+          "label": "Güclü hücum"
+        },
+        {
+          "id": "block",
+          "label": "Müdafiə"
+        },
+        {
+          "id": "dodge",
+          "label": "Yayınma"
+        },
+        {
+          "id": "push",
+          "label": "İtələmə"
+        },
+        {
+          "id": "pull",
+          "label": "Çəkmə"
+        },
+        {
+          "id": "sit",
+          "label": "Oturma"
+        },
+        {
+          "id": "open",
+          "label": "Açma"
+        },
+        {
+          "id": "wave",
+          "label": "Əl yelləmə"
+        },
+        {
+          "id": "laugh",
+          "label": "Gülmə"
+        },
+        {
+          "id": "cry",
+          "label": "Ağlama"
+        },
+        {
+          "id": "talk",
+          "label": "Danışma"
+        },
+        {
+          "id": "death",
+          "label": "Ölmə"
+        }
+      ],
+      "board": [
+        {
+          "id": "idle",
+          "label": "Sakit duruş"
+        },
+        {
+          "id": "walk",
+          "label": "Yerimə"
+        },
+        {
+          "id": "water",
+          "label": "Suvarma"
+        },
+        {
+          "id": "equip-axe",
+          "label": "Baltanı götürmə"
+        },
+        {
+          "id": "chop",
+          "label": "Odun doğrama"
+        },
+        {
+          "id": "equip-can",
+          "label": "Su qabını götürmə"
+        },
+        {
+          "id": "pick-up",
+          "label": "Götürmə"
+        },
+        {
+          "id": "carry-idle",
+          "label": "Yüklə dayanma"
+        },
+        {
+          "id": "carry-walk",
+          "label": "Yüklə yerimə"
+        },
+        {
+          "id": "put-down",
+          "label": "Yerə qoyma"
+        },
+        {
+          "id": "till",
+          "label": "Torpağı belləmə"
+        },
+        {
+          "id": "plant",
+          "label": "Əkmə"
+        },
+        {
+          "id": "harvest",
+          "label": "Məhsul yığımı"
+        },
+        {
+          "id": "run",
+          "label": "Qaçış"
+        },
+        {
+          "id": "jump",
+          "label": "Tullanma"
+        },
+        {
+          "id": "attack",
+          "label": "Hücum"
+        },
+        {
+          "id": "hurt",
+          "label": "Zərbə alma"
+        },
+        {
+          "id": "ko",
+          "label": "Huşunu itirmə"
+        },
+        {
+          "id": "mine",
+          "label": "Mədən qazma"
+        },
+        {
+          "id": "scythe",
+          "label": "Oraqla biçmə"
+        },
+        {
+          "id": "fish-cast",
+          "label": "Qarmağı atma"
+        },
+        {
+          "id": "fish-wait",
+          "label": "Balığı gözləmə"
+        },
+        {
+          "id": "fish-reel",
+          "label": "Qarmağı çəkmə"
+        },
+        {
+          "id": "dig",
+          "label": "Qazma"
+        },
+        {
+          "id": "sprint",
+          "label": "Sürətli qaçış"
+        },
+        {
+          "id": "heavy-attack",
+          "label": "Güclü hücum"
+        },
+        {
+          "id": "block",
+          "label": "Müdafiə"
+        },
+        {
+          "id": "dodge",
+          "label": "Yayınma"
+        },
+        {
+          "id": "push",
+          "label": "İtələmə"
+        },
+        {
+          "id": "pull",
+          "label": "Çəkmə"
+        },
+        {
+          "id": "sit",
+          "label": "Oturma"
+        },
+        {
+          "id": "open",
+          "label": "Açma"
+        },
+        {
+          "id": "wave",
+          "label": "Əl yelləmə"
+        },
+        {
+          "id": "laugh",
+          "label": "Gülmə"
+        },
+        {
+          "id": "cry",
+          "label": "Ağlama"
+        },
+        {
+          "id": "talk",
+          "label": "Danışma"
+        },
+        {
+          "id": "death",
+          "label": "Ölmə"
+        }
+      ],
+      "stableIds": true,
+      "optionCount": 37,
+      "projectReadOnly": true
+    },
+    {
+      "language": "ru",
+      "generic": {
+        "material": "Вода",
+        "motion": "Полив",
+        "custom": "custom-example"
+      },
+      "timeline": [
+        {
+          "id": "idle",
+          "label": "Покой"
+        },
+        {
+          "id": "walk",
+          "label": "Ходьба"
+        },
+        {
+          "id": "water",
+          "label": "Полив"
+        },
+        {
+          "id": "equip-axe",
+          "label": "Взять топор"
+        },
+        {
+          "id": "chop",
+          "label": "Рубка"
+        },
+        {
+          "id": "equip-can",
+          "label": "Взять лейку"
+        },
+        {
+          "id": "pick-up",
+          "label": "Поднять предмет"
+        },
+        {
+          "id": "carry-idle",
+          "label": "Стоять с грузом"
+        },
+        {
+          "id": "carry-walk",
+          "label": "Идти с грузом"
+        },
+        {
+          "id": "put-down",
+          "label": "Положить предмет"
+        },
+        {
+          "id": "till",
+          "label": "Вспашка"
+        },
+        {
+          "id": "plant",
+          "label": "Посадка"
+        },
+        {
+          "id": "harvest",
+          "label": "Сбор урожая"
+        },
+        {
+          "id": "run",
+          "label": "Бег"
+        },
+        {
+          "id": "jump",
+          "label": "Прыжок"
+        },
+        {
+          "id": "attack",
+          "label": "Атака"
+        },
+        {
+          "id": "hurt",
+          "label": "Получение урона"
+        },
+        {
+          "id": "ko",
+          "label": "Нокаут"
+        },
+        {
+          "id": "mine",
+          "label": "Добыча руды"
+        },
+        {
+          "id": "scythe",
+          "label": "Покос"
+        },
+        {
+          "id": "fish-cast",
+          "label": "Заброс удочки"
+        },
+        {
+          "id": "fish-wait",
+          "label": "Ожидание клёва"
+        },
+        {
+          "id": "fish-reel",
+          "label": "Подмотка удочки"
+        },
+        {
+          "id": "dig",
+          "label": "Копание"
+        },
+        {
+          "id": "sprint",
+          "label": "Спринт"
+        },
+        {
+          "id": "heavy-attack",
+          "label": "Тяжёлая атака"
+        },
+        {
+          "id": "block",
+          "label": "Блок"
+        },
+        {
+          "id": "dodge",
+          "label": "Уклонение"
+        },
+        {
+          "id": "push",
+          "label": "Толкать"
+        },
+        {
+          "id": "pull",
+          "label": "Тянуть"
+        },
+        {
+          "id": "sit",
+          "label": "Сесть"
+        },
+        {
+          "id": "open",
+          "label": "Открыть"
+        },
+        {
+          "id": "wave",
+          "label": "Помахать рукой"
+        },
+        {
+          "id": "laugh",
+          "label": "Смеяться"
+        },
+        {
+          "id": "cry",
+          "label": "Плакать"
+        },
+        {
+          "id": "talk",
+          "label": "Разговаривать"
+        },
+        {
+          "id": "death",
+          "label": "Смерть"
+        }
+      ],
+      "board": [
+        {
+          "id": "idle",
+          "label": "Покой"
+        },
+        {
+          "id": "walk",
+          "label": "Ходьба"
+        },
+        {
+          "id": "water",
+          "label": "Полив"
+        },
+        {
+          "id": "equip-axe",
+          "label": "Взять топор"
+        },
+        {
+          "id": "chop",
+          "label": "Рубка"
+        },
+        {
+          "id": "equip-can",
+          "label": "Взять лейку"
+        },
+        {
+          "id": "pick-up",
+          "label": "Поднять предмет"
+        },
+        {
+          "id": "carry-idle",
+          "label": "Стоять с грузом"
+        },
+        {
+          "id": "carry-walk",
+          "label": "Идти с грузом"
+        },
+        {
+          "id": "put-down",
+          "label": "Положить предмет"
+        },
+        {
+          "id": "till",
+          "label": "Вспашка"
+        },
+        {
+          "id": "plant",
+          "label": "Посадка"
+        },
+        {
+          "id": "harvest",
+          "label": "Сбор урожая"
+        },
+        {
+          "id": "run",
+          "label": "Бег"
+        },
+        {
+          "id": "jump",
+          "label": "Прыжок"
+        },
+        {
+          "id": "attack",
+          "label": "Атака"
+        },
+        {
+          "id": "hurt",
+          "label": "Получение урона"
+        },
+        {
+          "id": "ko",
+          "label": "Нокаут"
+        },
+        {
+          "id": "mine",
+          "label": "Добыча руды"
+        },
+        {
+          "id": "scythe",
+          "label": "Покос"
+        },
+        {
+          "id": "fish-cast",
+          "label": "Заброс удочки"
+        },
+        {
+          "id": "fish-wait",
+          "label": "Ожидание клёва"
+        },
+        {
+          "id": "fish-reel",
+          "label": "Подмотка удочки"
+        },
+        {
+          "id": "dig",
+          "label": "Копание"
+        },
+        {
+          "id": "sprint",
+          "label": "Спринт"
+        },
+        {
+          "id": "heavy-attack",
+          "label": "Тяжёлая атака"
+        },
+        {
+          "id": "block",
+          "label": "Блок"
+        },
+        {
+          "id": "dodge",
+          "label": "Уклонение"
+        },
+        {
+          "id": "push",
+          "label": "Толкать"
+        },
+        {
+          "id": "pull",
+          "label": "Тянуть"
+        },
+        {
+          "id": "sit",
+          "label": "Сесть"
+        },
+        {
+          "id": "open",
+          "label": "Открыть"
+        },
+        {
+          "id": "wave",
+          "label": "Помахать рукой"
+        },
+        {
+          "id": "laugh",
+          "label": "Смеяться"
+        },
+        {
+          "id": "cry",
+          "label": "Плакать"
+        },
+        {
+          "id": "talk",
+          "label": "Разговаривать"
+        },
+        {
+          "id": "death",
+          "label": "Смерть"
+        }
+      ],
+      "stableIds": true,
+      "optionCount": 37,
+      "projectReadOnly": true
+    },
+    {
+      "language": "en",
+      "generic": {
+        "material": "water",
+        "motion": "water",
+        "custom": "custom-example"
+      },
+      "timeline": [
+        {
+          "id": "idle",
+          "label": "idle"
+        },
+        {
+          "id": "walk",
+          "label": "walk"
+        },
+        {
+          "id": "water",
+          "label": "water"
+        },
+        {
+          "id": "equip-axe",
+          "label": "equip-axe"
+        },
+        {
+          "id": "chop",
+          "label": "chop"
+        },
+        {
+          "id": "equip-can",
+          "label": "equip-can"
+        },
+        {
+          "id": "pick-up",
+          "label": "pick-up"
+        },
+        {
+          "id": "carry-idle",
+          "label": "carry-idle"
+        },
+        {
+          "id": "carry-walk",
+          "label": "carry-walk"
+        },
+        {
+          "id": "put-down",
+          "label": "put-down"
+        },
+        {
+          "id": "till",
+          "label": "till"
+        },
+        {
+          "id": "plant",
+          "label": "plant"
+        },
+        {
+          "id": "harvest",
+          "label": "harvest"
+        },
+        {
+          "id": "run",
+          "label": "run"
+        },
+        {
+          "id": "jump",
+          "label": "jump"
+        },
+        {
+          "id": "attack",
+          "label": "attack"
+        },
+        {
+          "id": "hurt",
+          "label": "hurt"
+        },
+        {
+          "id": "ko",
+          "label": "ko"
+        },
+        {
+          "id": "mine",
+          "label": "mine"
+        },
+        {
+          "id": "scythe",
+          "label": "scythe"
+        },
+        {
+          "id": "fish-cast",
+          "label": "fish-cast"
+        },
+        {
+          "id": "fish-wait",
+          "label": "fish-wait"
+        },
+        {
+          "id": "fish-reel",
+          "label": "fish-reel"
+        },
+        {
+          "id": "dig",
+          "label": "dig"
+        },
+        {
+          "id": "sprint",
+          "label": "sprint"
+        },
+        {
+          "id": "heavy-attack",
+          "label": "heavy-attack"
+        },
+        {
+          "id": "block",
+          "label": "block"
+        },
+        {
+          "id": "dodge",
+          "label": "dodge"
+        },
+        {
+          "id": "push",
+          "label": "push"
+        },
+        {
+          "id": "pull",
+          "label": "pull"
+        },
+        {
+          "id": "sit",
+          "label": "sit"
+        },
+        {
+          "id": "open",
+          "label": "open"
+        },
+        {
+          "id": "wave",
+          "label": "wave"
+        },
+        {
+          "id": "laugh",
+          "label": "laugh"
+        },
+        {
+          "id": "cry",
+          "label": "cry"
+        },
+        {
+          "id": "talk",
+          "label": "talk"
+        },
+        {
+          "id": "death",
+          "label": "death"
+        }
+      ],
+      "board": [
+        {
+          "id": "idle",
+          "label": "idle"
+        },
+        {
+          "id": "walk",
+          "label": "walk"
+        },
+        {
+          "id": "water",
+          "label": "water"
+        },
+        {
+          "id": "equip-axe",
+          "label": "equip-axe"
+        },
+        {
+          "id": "chop",
+          "label": "chop"
+        },
+        {
+          "id": "equip-can",
+          "label": "equip-can"
+        },
+        {
+          "id": "pick-up",
+          "label": "pick-up"
+        },
+        {
+          "id": "carry-idle",
+          "label": "carry-idle"
+        },
+        {
+          "id": "carry-walk",
+          "label": "carry-walk"
+        },
+        {
+          "id": "put-down",
+          "label": "put-down"
+        },
+        {
+          "id": "till",
+          "label": "till"
+        },
+        {
+          "id": "plant",
+          "label": "plant"
+        },
+        {
+          "id": "harvest",
+          "label": "harvest"
+        },
+        {
+          "id": "run",
+          "label": "run"
+        },
+        {
+          "id": "jump",
+          "label": "jump"
+        },
+        {
+          "id": "attack",
+          "label": "attack"
+        },
+        {
+          "id": "hurt",
+          "label": "hurt"
+        },
+        {
+          "id": "ko",
+          "label": "ko"
+        },
+        {
+          "id": "mine",
+          "label": "mine"
+        },
+        {
+          "id": "scythe",
+          "label": "scythe"
+        },
+        {
+          "id": "fish-cast",
+          "label": "fish-cast"
+        },
+        {
+          "id": "fish-wait",
+          "label": "fish-wait"
+        },
+        {
+          "id": "fish-reel",
+          "label": "fish-reel"
+        },
+        {
+          "id": "dig",
+          "label": "dig"
+        },
+        {
+          "id": "sprint",
+          "label": "sprint"
+        },
+        {
+          "id": "heavy-attack",
+          "label": "heavy-attack"
+        },
+        {
+          "id": "block",
+          "label": "block"
+        },
+        {
+          "id": "dodge",
+          "label": "dodge"
+        },
+        {
+          "id": "push",
+          "label": "push"
+        },
+        {
+          "id": "pull",
+          "label": "pull"
+        },
+        {
+          "id": "sit",
+          "label": "sit"
+        },
+        {
+          "id": "open",
+          "label": "open"
+        },
+        {
+          "id": "wave",
+          "label": "wave"
+        },
+        {
+          "id": "laugh",
+          "label": "laugh"
+        },
+        {
+          "id": "cry",
+          "label": "cry"
+        },
+        {
+          "id": "talk",
+          "label": "talk"
+        },
+        {
+          "id": "death",
+          "label": "death"
+        }
+      ],
+      "stableIds": true,
+      "optionCount": 37,
+      "projectReadOnly": true
+    }
+  ],
+  "errors": []
+}
