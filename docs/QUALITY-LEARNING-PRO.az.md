@@ -62,3 +62,20 @@ Avtomatik material tanıma üçün yeni, ayrı müəllif/üslub data lazımdır.
 44 mövcud native/control namizədi (10 environment, 34 character/animation) vahid manifestdə. İlk texniki ledger: 29 reject, 15 quarantine, 0 reward. Native 4 terrain map SDK replay byte-exact; 400 seam join/pair 0 mismatch, 256→47 mask, 80% adjacent təkrar → 23,125%. Palette-legal süni confetti control 0 repeat və 0 grid namizədi olsa da 26,18% yüksək kontrast/11,09% orphan (normal varied 1,32% /0,48%) — texniki qapı rədd edir. Bu, sadəcə daha çox variasiya = keyfiyyət olmadığını göstərir.
 
 Personaj: 4 actual native layihə, 3 qrup lock, 224 native PNG frame artifacts; 26 idarə olunan qüsur (duplicate facing, itkin boot, palette-only, alpha-only, pivot, timing, wrong loop, actual contact .4→2.4px) rədd, 8 native quarantine. Compact yerişdə loop seam ayrıca baxış tələb edir; arxa saç başı örtəndə yanlış anatomy failure yaradılmır. Review-lər ayrıca attestations; texniki testlər həqiqi bədii balı əvəz etmir.
+
+## Yekun gecəlik nəticə — ayrı mənbələrdə learning gate
+
+[MATERIAL-LEARNING-QUALITY-PRO.az.md](MATERIAL-LEARNING-QUALITY-PRO.az.md) 68 lisenziyalı şəkil və reviewed material maskasını 7 müəllif domenindən audit edir: 39 train / 8 validation / 21 əvvəldən ayrılmış holdout. Təlimdən əvvəl dataset freeze SHA `99af03153eff1efa29e12e147055c834fc74904d261e6a427b0da38525df5fb9` commit `b31dd9d`. Local 29-feature və context 50-feature model validation-dan seçildi; hər ikisi ümumi gate-i keçmədi. Eyni 21 təzə test assetində əvvəlki V3-model qəbul dəqiqliyi 17,50%, yeni local 16,59%, context 12,87%; coverage müvafiq 57,19%, 21,47%, 25,22%. Context NettySvit-də 99,32%/60,94% göstərsə də bu digər müəlliflərə keçmədi. Local known unsupported false acceptance 58,44%-dən 4,76%-ə enib, ancaq bu ümumi keyfiyyət üçün kifayət deyil. İki tam təlim, weights və holdout proof byte-exact. Avtomatik model production-da qoşulmur.
+
+## Yekun keyfiyyət ledger-i
+
+57 namizəd: **6 rewarded-train, 42 reject, 9 quarantine**. Əvvəlki 44 texniki namizədin üzərinə 11 müstəqil native environment/character baxışı, 8 real Idylwild əşya ikonu və 5 Crawl ikonu ilə nəticələr yeniləndi (11 baxış mövcud 44-ün içindədir, əlavə namizəd deyil). Müstəqil AI reviewer bədii score-u insan təsdiqi deyil. Env/bina/character kateqoriyalarında heç bir nümunə 8,5 həddinə çatmadı; ümumi art score iddiası yoxdur. Idylwild dəmir, odun, göbələk, alma, paltar, dəbilqə 8,5 və yuxarı ayrı review ilə seçildi. Bunlar **xarici CC0 inventory tədqiqat referanslarıdır**, SpriteForge-un çəkdiyi assetlər deyil; cozy stilin universal sübutu da deyil. Wheat limitlə quarantine, urn material qeyri-müəyyənliyinə görə reject. Crawl 4 quarantine (orijinal inventory context hüquqları təsdiqlənmədi), 1 reject (380 rəng palitra limitini aşdı); kontekst uydurulmayıb. Qüsurlu sample mənbə faylları silinmədən təlim siyahısından çıxarılır.
+
+`sample/quality-learning-pro/ledger/final-ledger.json` qərarlar, `final-reference-index.json` yalnız seçilmiş 6 nümunə, mənbə və annotation hash-ləri, ayrıca validation ilə seçilmiş guided research recipe. Build bütün gate-i yenidən hesablayır, lookup CLI planlı tam re-verification edir; building lookup boş qayıdır, zəif/başqa kateqoriyaya fallback etmir. Bu source-only tədqiqatdır. Növbəti mərhələdə orijinal native assetlərə manual redaktə+reviewed material maskaları, eyni stil üzrə təkrar olmayan yeni author holdout və həqiqi gameplay konteksti tələb olunur. Eyni açıqlanmış holdout ilə yenidən tuning etməyəcəyik.
+
+```sh
+node scripts/quality-learning/reference-index.js lookup sample/quality-learning-pro/ledger/final-reference-index.json item-icon metal
+node scripts/quality-learning/reference-index.js lookup sample/quality-learning-pro/ledger/final-reference-index.json building
+```
+
+Əlavə mümkün lisenziyalı mənbə (bu run-da datasetə daxil edilməyib): [Pixel-Boy Ninja Adventure, CC0](https://pixel-boy.itch.io/ninja-adventure-asset-pack). Yalnız ayrıca lisenziya təsdiqli seçilmiş rastrlar və təlim/test split ayrılığı ilə növbəti datasetə baxılmalıdır. Eyni müəllifin əvvəlki nümunələrini yeni müstəqil test kimi saymaq olmaz.
