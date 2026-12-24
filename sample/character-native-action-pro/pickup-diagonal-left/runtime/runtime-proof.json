@@ -1,0 +1,68 @@
+{
+	"allActualPlayback": true,
+	"allAtlasVisibleRGBA": true,
+	"clipCount": 4,
+	"clips": [
+		{
+			"clip": "clip_12_5099603a-121_idle",
+			"direction": "down-left",
+			"durationMs": 200.0,
+			"events": [],
+			"frames": 1,
+			"loop": true,
+			"tag": "idle",
+			"visited": 1
+		},
+		{
+			"clip": "clip_12_5099603a-121_walk",
+			"direction": "down-left",
+			"durationMs": 800.0,
+			"events": [],
+			"frames": 8,
+			"loop": true,
+			"tag": "walk",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_5099603a-121_floor-pickup",
+			"direction": "down-left",
+			"durationMs": 1110.0,
+			"events": [
+				{
+					"event": "crate_grasp",
+					"position": 3
+				},
+				{
+					"event": "crate_lifted",
+					"position": 4
+				}
+			],
+			"frames": 7,
+			"loop": false,
+			"tag": "floor-pickup",
+			"visited": 7
+		},
+		{
+			"clip": "clip_12_5099603a-121_floor-putdown",
+			"direction": "down-left",
+			"durationMs": 780.0,
+			"events": [
+				{
+					"event": "crate_grounded",
+					"position": 2
+				},
+				{
+					"event": "crate_release",
+					"position": 3
+				}
+			],
+			"frames": 5,
+			"loop": false,
+			"tag": "floor-putdown",
+			"visited": 5
+		}
+	],
+	"fixedFps": 60,
+	"frameCount": 21,
+	"timingExact": true
+}
