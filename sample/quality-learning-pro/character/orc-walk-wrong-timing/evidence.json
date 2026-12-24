@@ -1,0 +1,714 @@
+{
+  "candidateId": "orc-walk-wrong-timing",
+  "artifactRgbaSha256s": [
+    "8e8ef9f67da9b32efe6185810219eb865fbbf8fb0ebf97aed4d2798edb61446b",
+    "bf614f68f5fb5d82d03f509ecb1948f3b6b68ab4713ded62241faf1fc256351b",
+    "995c25a134bff542977a8aabad0957dfb7fa79fd70514e6cc4ef27453f6f5ce7",
+    "669011e1b076ec7e9f45e17cd33e28e1484e46e81b3361d055d1617655924749",
+    "fa0b2dad5a1feeffc0e6d0d33c3f1bfbfbdcd60c3afe20ca390d8a00fb817998",
+    "bc2270a406420e59dbeb5aa49e4664342413c687b6b362bf48fd17dabf049678",
+    "3f7973a2e994b37a96d7d77e471df1a409afabd933e45bb3fdc366635ddd0627",
+    "ecc80f3ca3f7d056c67fc38253476e63720f81ec882af5f6fcbc8a1a062c5e5f"
+  ],
+  "caseType": "controlled-negative",
+  "groundTruth": "One authored frame duration changed by +37ms without changing native pixels.",
+  "sourceKey": "orc",
+  "sourceSha256": "8fc8b6659a67c8c890ff89c95d5f911c917b2651878eb928493622b91587409e",
+  "checks": {
+    "motionConsistency": {
+      "passed": null,
+      "moved": true,
+      "distinctFrames": 8,
+      "anatomy": {
+        "status": "measured",
+        "report": {
+          "framesChecked": 8,
+          "framesNotComparable": 0,
+          "notComparable": [],
+          "parts": [
+            {
+              "name": "head",
+              "layerNames": [
+                "Head",
+                "Hair"
+              ],
+              "minVisibleLayers": 1,
+              "minVisiblePixels": 1,
+              "framesChecked": 8,
+              "framesNotComparable": 0,
+              "belowThreshold": 0,
+              "minObservedVisibleLayers": 2,
+              "minObservedVisiblePixels": 97,
+              "examples": [],
+              "layerStates": [
+                {
+                  "layerName": "Head",
+                  "visible": 0,
+                  "partly-occluded": 8,
+                  "occluded": 0,
+                  "hidden": 0,
+                  "empty-source": 0,
+                  "placed-empty": 0
+                },
+                {
+                  "layerName": "Hair",
+                  "visible": 8,
+                  "partly-occluded": 0,
+                  "occluded": 0,
+                  "hidden": 0,
+                  "empty-source": 0,
+                  "placed-empty": 0
+                }
+              ],
+              "omittedExamples": 0
+            },
+            {
+              "name": "torso",
+              "layerNames": [
+                "Torso"
+              ],
+              "minVisibleLayers": 1,
+              "minVisiblePixels": 1,
+              "framesChecked": 8,
+              "framesNotComparable": 0,
+              "belowThreshold": 0,
+              "minObservedVisibleLayers": 1,
+              "minObservedVisiblePixels": 67,
+              "examples": [],
+              "layerStates": [
+                {
+                  "layerName": "Torso",
+                  "visible": 0,
+                  "partly-occluded": 8,
+                  "occluded": 0,
+                  "hidden": 0,
+                  "empty-source": 0,
+                  "placed-empty": 0
+                }
+              ],
+              "omittedExamples": 0
+            },
+            {
+              "name": "boot",
+              "layerNames": [
+                "Near boot",
+                "Far boot"
+              ],
+              "minVisibleLayers": 1,
+              "minVisiblePixels": 1,
+              "framesChecked": 8,
+              "framesNotComparable": 0,
+              "belowThreshold": 0,
+              "minObservedVisibleLayers": 1,
+              "minObservedVisiblePixels": 19,
+              "examples": [],
+              "layerStates": [
+                {
+                  "layerName": "Near boot",
+                  "visible": 5,
+                  "partly-occluded": 3,
+                  "occluded": 0,
+                  "hidden": 0,
+                  "empty-source": 0,
+                  "placed-empty": 0
+                },
+                {
+                  "layerName": "Far boot",
+                  "visible": 0,
+                  "partly-occluded": 7,
+                  "occluded": 1,
+                  "hidden": 0,
+                  "empty-source": 0,
+                  "placed-empty": 0
+                }
+              ],
+              "omittedExamples": 0
+            }
+          ],
+          "fragments": {
+            "connectivity": 8,
+            "maxPixels": 2,
+            "framesWithCandidates": 0,
+            "examples": [],
+            "omittedFrames": 0
+          },
+          "facing": "Declared metadata only; visual direction is not inferred.",
+          "omittedNotComparable": 0
+        },
+        "scope": "Visible layer ownership, only declared standing/walk profiles; not anatomy beauty or inferred body part."
+      },
+      "contact": null,
+      "contactStatus": "not-measured-no-world-track",
+      "temporalCandidates": 1,
+      "scope": "Named visible parts and actual varied poses. Historical measured Orchard world contact only; other cases have no world contact proof."
+    },
+    "pivotAlignment": {
+      "passed": true,
+      "scope": "Native authored pivot/anchor unchanged; no universal pixel height target.",
+      "actual": {
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "anchor": [
+          0.5,
+          0.875
+        ],
+        "width": 32,
+        "height": 32
+      },
+      "expected": {
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "anchor": [
+          0.5,
+          0.875
+        ],
+        "width": 32,
+        "height": 32
+      }
+    },
+    "frameSemantics": {
+      "passed": false,
+      "scope": "Exact nominated source clip order, phase index, duration and event metadata.",
+      "actual": [
+        {
+          "index": 1,
+          "tag": "walk",
+          "duration": 100,
+          "event": null
+        },
+        {
+          "index": 2,
+          "tag": "walk",
+          "duration": 137,
+          "event": null
+        },
+        {
+          "index": 3,
+          "tag": "walk",
+          "duration": 100,
+          "event": null
+        },
+        {
+          "index": 4,
+          "tag": "walk",
+          "duration": 100,
+          "event": null
+        },
+        {
+          "index": 5,
+          "tag": "walk",
+          "duration": 100,
+          "event": null
+        },
+        {
+          "index": 6,
+          "tag": "walk",
+          "duration": 100,
+          "event": null
+        },
+        {
+          "index": 7,
+          "tag": "walk",
+          "duration": 100,
+          "event": null
+        },
+        {
+          "index": 8,
+          "tag": "walk",
+          "duration": 100,
+          "event": null
+        }
+      ],
+      "expected": [
+        {
+          "index": 1,
+          "tag": "walk",
+          "duration": 100,
+          "event": null
+        },
+        {
+          "index": 2,
+          "tag": "walk",
+          "duration": 100,
+          "event": null
+        },
+        {
+          "index": 3,
+          "tag": "walk",
+          "duration": 100,
+          "event": null
+        },
+        {
+          "index": 4,
+          "tag": "walk",
+          "duration": 100,
+          "event": null
+        },
+        {
+          "index": 5,
+          "tag": "walk",
+          "duration": 100,
+          "event": null
+        },
+        {
+          "index": 6,
+          "tag": "walk",
+          "duration": 100,
+          "event": null
+        },
+        {
+          "index": 7,
+          "tag": "walk",
+          "duration": 100,
+          "event": null
+        },
+        {
+          "index": 8,
+          "tag": "walk",
+          "duration": 100,
+          "event": null
+        }
+      ]
+    },
+    "loopOrTransition": {
+      "passed": true,
+      "scope": "Authored loop contract; statistical seam outlier requires manual review, not defect inference.",
+      "expectedLoop": true,
+      "actualLoop": true,
+      "boundary": {
+        "from": 8,
+        "to": 1,
+        "coveredPixels": 268,
+        "changedPixels": 65,
+        "changedFraction": 0.242537,
+        "interiorMedian": 0.657143,
+        "interiorMAD": 0.052894,
+        "reviewThreshold": 0.868719,
+        "outlierCandidate": false
+      }
+    }
+  },
+  "metrics": {
+    "raster": [
+      {
+        "visible": 264,
+        "partialAlpha": 0,
+        "components8": 1,
+        "largestComponent": 264,
+        "bounds": [
+          10,
+          2,
+          13,
+          29
+        ],
+        "edgeContact": false,
+        "baselineY": 30
+      },
+      {
+        "visible": 246,
+        "partialAlpha": 0,
+        "components8": 1,
+        "largestComponent": 246,
+        "bounds": [
+          10,
+          3,
+          13,
+          27
+        ],
+        "edgeContact": false,
+        "baselineY": 29
+      },
+      {
+        "visible": 243,
+        "partialAlpha": 0,
+        "components8": 1,
+        "largestComponent": 243,
+        "bounds": [
+          10,
+          2,
+          13,
+          27
+        ],
+        "edgeContact": false,
+        "baselineY": 28
+      },
+      {
+        "visible": 258,
+        "partialAlpha": 0,
+        "components8": 1,
+        "largestComponent": 258,
+        "bounds": [
+          10,
+          2,
+          13,
+          28
+        ],
+        "edgeContact": false,
+        "baselineY": 29
+      },
+      {
+        "visible": 263,
+        "partialAlpha": 0,
+        "components8": 1,
+        "largestComponent": 263,
+        "bounds": [
+          10,
+          2,
+          13,
+          29
+        ],
+        "edgeContact": false,
+        "baselineY": 30
+      },
+      {
+        "visible": 247,
+        "partialAlpha": 0,
+        "components8": 1,
+        "largestComponent": 247,
+        "bounds": [
+          10,
+          3,
+          13,
+          28
+        ],
+        "edgeContact": false,
+        "baselineY": 30
+      },
+      {
+        "visible": 251,
+        "partialAlpha": 0,
+        "components8": 1,
+        "largestComponent": 251,
+        "bounds": [
+          10,
+          2,
+          13,
+          29
+        ],
+        "edgeContact": false,
+        "baselineY": 30
+      },
+      {
+        "visible": 257,
+        "partialAlpha": 0,
+        "components8": 1,
+        "largestComponent": 257,
+        "bounds": [
+          10,
+          2,
+          13,
+          29
+        ],
+        "edgeContact": false,
+        "baselineY": 30
+      }
+    ],
+    "motion": {
+      "width": 32,
+      "height": 32,
+      "loop": true,
+      "binaryAlphaPolicy": true,
+      "frames": [
+        {
+          "index": 1,
+          "visible": 264,
+          "partialAlpha": 0
+        },
+        {
+          "index": 2,
+          "visible": 246,
+          "partialAlpha": 0
+        },
+        {
+          "index": 3,
+          "visible": 243,
+          "partialAlpha": 0
+        },
+        {
+          "index": 4,
+          "visible": 258,
+          "partialAlpha": 0
+        },
+        {
+          "index": 5,
+          "visible": 263,
+          "partialAlpha": 0
+        },
+        {
+          "index": 6,
+          "visible": 247,
+          "partialAlpha": 0
+        },
+        {
+          "index": 7,
+          "visible": 251,
+          "partialAlpha": 0
+        },
+        {
+          "index": 8,
+          "visible": 257,
+          "partialAlpha": 0
+        }
+      ],
+      "transitions": [
+        {
+          "from": 1,
+          "to": 2,
+          "coveredPixels": 280,
+          "changedPixels": 187,
+          "changedFraction": 0.667857
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "coveredPixels": 269,
+          "changedPixels": 191,
+          "changedFraction": 0.710037
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "coveredPixels": 260,
+          "changedPixels": 77,
+          "changedFraction": 0.296154
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "coveredPixels": 270,
+          "changedPixels": 58,
+          "changedFraction": 0.214815
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "coveredPixels": 280,
+          "changedPixels": 184,
+          "changedFraction": 0.657143
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "coveredPixels": 272,
+          "changedPixels": 181,
+          "changedFraction": 0.665441
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "coveredPixels": 263,
+          "changedPixels": 62,
+          "changedFraction": 0.235741
+        }
+      ],
+      "boundary": {
+        "from": 8,
+        "to": 1,
+        "coveredPixels": 268,
+        "changedPixels": 65,
+        "changedFraction": 0.242537,
+        "interiorMedian": 0.657143,
+        "interiorMAD": 0.052894,
+        "reviewThreshold": 0.868719,
+        "outlierCandidate": false
+      },
+      "temporal": {
+        "maxArtifactPixels": 2,
+        "frames": [
+          {
+            "index": 1,
+            "candidateCount": 0,
+            "examinedSmallChanges": 2,
+            "eligibleSmallChanges": 2,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 2,
+            "candidateCount": 0,
+            "examinedSmallChanges": 5,
+            "eligibleSmallChanges": 5,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 3,
+            "candidateCount": 0,
+            "examinedSmallChanges": 2,
+            "eligibleSmallChanges": 2,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 4,
+            "candidateCount": 0,
+            "examinedSmallChanges": 3,
+            "eligibleSmallChanges": 3,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 5,
+            "candidateCount": 1,
+            "examinedSmallChanges": 4,
+            "eligibleSmallChanges": 4,
+            "truncated": false,
+            "examples": [
+              {
+                "index": 5,
+                "kind": "transient-addition",
+                "pixels": 1,
+                "bounds": [
+                  22,
+                  17,
+                  1,
+                  1
+                ],
+                "coordinates": [
+                  [
+                    22,
+                    17
+                  ]
+                ],
+                "stableRingPixels": 8
+              }
+            ]
+          },
+          {
+            "index": 6,
+            "candidateCount": 0,
+            "examinedSmallChanges": 4,
+            "eligibleSmallChanges": 4,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 7,
+            "candidateCount": 0,
+            "examinedSmallChanges": 1,
+            "eligibleSmallChanges": 1,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 8,
+            "candidateCount": 0,
+            "examinedSmallChanges": 0,
+            "eligibleSmallChanges": 0,
+            "truncated": false,
+            "examples": []
+          }
+        ],
+        "candidateCount": 1,
+        "truncated": false
+      },
+      "pivot": {
+        "reference": [
+          16,
+          16
+        ],
+        "samples": [
+          {
+            "index": 1,
+            "pivot": [
+              16,
+              16
+            ],
+            "delta": [
+              0,
+              0
+            ]
+          },
+          {
+            "index": 2,
+            "pivot": [
+              16,
+              16
+            ],
+            "delta": [
+              0,
+              0
+            ]
+          },
+          {
+            "index": 3,
+            "pivot": [
+              16,
+              16
+            ],
+            "delta": [
+              0,
+              0
+            ]
+          },
+          {
+            "index": 4,
+            "pivot": [
+              16,
+              16
+            ],
+            "delta": [
+              0,
+              0
+            ]
+          },
+          {
+            "index": 5,
+            "pivot": [
+              16,
+              16
+            ],
+            "delta": [
+              0,
+              0
+            ]
+          },
+          {
+            "index": 6,
+            "pivot": [
+              16,
+              16
+            ],
+            "delta": [
+              0,
+              0
+            ]
+          },
+          {
+            "index": 7,
+            "pivot": [
+              16,
+              16
+            ],
+            "delta": [
+              0,
+              0
+            ]
+          },
+          {
+            "index": 8,
+            "pivot": [
+              16,
+              16
+            ],
+            "delta": [
+              0,
+              0
+            ]
+          }
+        ],
+        "changedCount": 0,
+        "unknownCount": 0
+      },
+      "contacts": [],
+      "visualReview": "Human Review Required"
+    }
+  },
+  "visualHistory": "Prior scoped art score 7.8/10, not a new independent approval or premium positive.",
+  "boardPaths": [],
+  "limitations": "Only technical, profile-specific evidence. No independent visual acceptance, no art score, no tutorial assets, no automatic correction."
+}

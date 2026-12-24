@@ -1,0 +1,484 @@
+{
+  "candidateId": "orc-neutral-native",
+  "artifactRgbaSha256s": [
+    "35141291c584e327b95c36d0c6b47ffc785c0c6028892e1c3b908baa5df4357a",
+    "3575c8d8c9d8125fb51cf0b4ab0b5173e5fcf180c0e919b80188862a3656aaa5",
+    "83903bef32c0685867809a72b3b0adc3f6a85c5bbaa8c30d95974e7ade84ca33",
+    "8c92a0cc224f3e89e8dd57c50724e60f2fbdb1a86905d674df10071f0fe71293",
+    "9d4961c7eda6fad04b2ba6c74dcfae7b56234c8ef16a7c24cbffb32c23c2dd8e",
+    "fdbddfee9bf88795290a7822fa15bf75ba451785e6b012b9d6e817299025d366",
+    "3793fa762ec32c8837d49920f66de8111b5a186d82f157f4a93303af7613d47f",
+    "cc364b565130249e4d5d1a2297bf42c6e6346d611c039c0e098c49b8f6de769c"
+  ],
+  "caseType": "native-control",
+  "groundTruth": "Original neutral direction poses; technical control, no premium reference label.",
+  "sourceKey": "orc",
+  "sourceSha256": "8fc8b6659a67c8c890ff89c95d5f911c917b2651878eb928493622b91587409e",
+  "checks": {
+    "silhouetteReadability": {
+      "passed": true,
+      "scope": "Technical proxy: connected nonempty silhouette only. Human readability undetermined.",
+      "metrics": [
+        {
+          "visible": 363,
+          "partialAlpha": 0,
+          "components8": 1,
+          "largestComponent": 363,
+          "bounds": [
+            7,
+            2,
+            19,
+            27
+          ],
+          "edgeContact": false,
+          "baselineY": 28
+        },
+        {
+          "visible": 341,
+          "partialAlpha": 0,
+          "components8": 1,
+          "largestComponent": 341,
+          "bounds": [
+            8,
+            2,
+            16,
+            29
+          ],
+          "edgeContact": false,
+          "baselineY": 30
+        },
+        {
+          "visible": 247,
+          "partialAlpha": 0,
+          "components8": 1,
+          "largestComponent": 247,
+          "bounds": [
+            10,
+            2,
+            13,
+            29
+          ],
+          "edgeContact": false,
+          "baselineY": 30
+        },
+        {
+          "visible": 321,
+          "partialAlpha": 0,
+          "components8": 1,
+          "largestComponent": 321,
+          "bounds": [
+            8,
+            2,
+            16,
+            28
+          ],
+          "edgeContact": false,
+          "baselineY": 29
+        },
+        {
+          "visible": 364,
+          "partialAlpha": 0,
+          "components8": 1,
+          "largestComponent": 364,
+          "bounds": [
+            7,
+            2,
+            19,
+            27
+          ],
+          "edgeContact": false,
+          "baselineY": 28
+        },
+        {
+          "visible": 320,
+          "partialAlpha": 0,
+          "components8": 1,
+          "largestComponent": 320,
+          "bounds": [
+            9,
+            2,
+            16,
+            28
+          ],
+          "edgeContact": false,
+          "baselineY": 29
+        },
+        {
+          "visible": 247,
+          "partialAlpha": 0,
+          "components8": 1,
+          "largestComponent": 247,
+          "bounds": [
+            10,
+            2,
+            13,
+            29
+          ],
+          "edgeContact": false,
+          "baselineY": 30
+        },
+        {
+          "visible": 342,
+          "partialAlpha": 0,
+          "components8": 1,
+          "largestComponent": 342,
+          "bounds": [
+            9,
+            2,
+            16,
+            29
+          ],
+          "edgeContact": false,
+          "baselineY": 30
+        }
+      ]
+    },
+    "anatomyConsistency": {
+      "passed": true,
+      "scope": "Visible layer ownership, only declared standing/walk profiles; not anatomy beauty or inferred body part.",
+      "anatomy": {
+        "status": "measured",
+        "report": {
+          "framesChecked": 8,
+          "framesNotComparable": 0,
+          "notComparable": [],
+          "parts": [
+            {
+              "name": "head",
+              "layerNames": [
+                "Head",
+                "Hair"
+              ],
+              "minVisibleLayers": 1,
+              "minVisiblePixels": 1,
+              "framesChecked": 8,
+              "framesNotComparable": 0,
+              "belowThreshold": 0,
+              "minObservedVisibleLayers": 2,
+              "minObservedVisiblePixels": 97,
+              "examples": [],
+              "layerStates": [
+                {
+                  "layerName": "Head",
+                  "visible": 0,
+                  "partly-occluded": 8,
+                  "occluded": 0,
+                  "hidden": 0,
+                  "empty-source": 0,
+                  "placed-empty": 0
+                },
+                {
+                  "layerName": "Hair",
+                  "visible": 8,
+                  "partly-occluded": 0,
+                  "occluded": 0,
+                  "hidden": 0,
+                  "empty-source": 0,
+                  "placed-empty": 0
+                }
+              ],
+              "omittedExamples": 0
+            },
+            {
+              "name": "torso",
+              "layerNames": [
+                "Torso"
+              ],
+              "minVisibleLayers": 1,
+              "minVisiblePixels": 1,
+              "framesChecked": 8,
+              "framesNotComparable": 0,
+              "belowThreshold": 0,
+              "minObservedVisibleLayers": 1,
+              "minObservedVisiblePixels": 72,
+              "examples": [],
+              "layerStates": [
+                {
+                  "layerName": "Torso",
+                  "visible": 0,
+                  "partly-occluded": 8,
+                  "occluded": 0,
+                  "hidden": 0,
+                  "empty-source": 0,
+                  "placed-empty": 0
+                }
+              ],
+              "omittedExamples": 0
+            },
+            {
+              "name": "boot",
+              "layerNames": [
+                "Near boot",
+                "Far boot"
+              ],
+              "minVisibleLayers": 1,
+              "minVisiblePixels": 1,
+              "framesChecked": 8,
+              "framesNotComparable": 0,
+              "belowThreshold": 0,
+              "minObservedVisibleLayers": 2,
+              "minObservedVisiblePixels": 24,
+              "examples": [],
+              "layerStates": [
+                {
+                  "layerName": "Near boot",
+                  "visible": 7,
+                  "partly-occluded": 1,
+                  "occluded": 0,
+                  "hidden": 0,
+                  "empty-source": 0,
+                  "placed-empty": 0
+                },
+                {
+                  "layerName": "Far boot",
+                  "visible": 4,
+                  "partly-occluded": 4,
+                  "occluded": 0,
+                  "hidden": 0,
+                  "empty-source": 0,
+                  "placed-empty": 0
+                }
+              ],
+              "omittedExamples": 0
+            }
+          ],
+          "fragments": {
+            "connectivity": 8,
+            "maxPixels": 2,
+            "framesWithCandidates": 0,
+            "examples": [],
+            "omittedFrames": 0
+          },
+          "facing": "Declared metadata only; visual direction is not inferred.",
+          "omittedNotComparable": 0
+        },
+        "scope": "Visible layer ownership, only declared standing/walk profiles; not anatomy beauty or inferred body part."
+      }
+    },
+    "pivotAlignment": {
+      "passed": true,
+      "scope": "Explicit authored normalized pivot and anchor; not world contact.",
+      "profiles": [
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "width": 32,
+          "height": 32
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "width": 32,
+          "height": 32
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "width": 32,
+          "height": 32
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "width": 32,
+          "height": 32
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "width": 32,
+          "height": 32
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "width": 32,
+          "height": 32
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "width": 32,
+          "height": 32
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "width": 32,
+          "height": 32
+        }
+      ]
+    },
+    "directionConsistency": {
+      "passed": true,
+      "scope": "Declared reciprocal direction group and distinct explicit opposite raster; does not infer visual gaze or require asymmetry.",
+      "allDirected": true,
+      "equalOpposite": false
+    }
+  },
+  "metrics": [
+    {
+      "visible": 363,
+      "partialAlpha": 0,
+      "components8": 1,
+      "largestComponent": 363,
+      "bounds": [
+        7,
+        2,
+        19,
+        27
+      ],
+      "edgeContact": false,
+      "baselineY": 28
+    },
+    {
+      "visible": 341,
+      "partialAlpha": 0,
+      "components8": 1,
+      "largestComponent": 341,
+      "bounds": [
+        8,
+        2,
+        16,
+        29
+      ],
+      "edgeContact": false,
+      "baselineY": 30
+    },
+    {
+      "visible": 247,
+      "partialAlpha": 0,
+      "components8": 1,
+      "largestComponent": 247,
+      "bounds": [
+        10,
+        2,
+        13,
+        29
+      ],
+      "edgeContact": false,
+      "baselineY": 30
+    },
+    {
+      "visible": 321,
+      "partialAlpha": 0,
+      "components8": 1,
+      "largestComponent": 321,
+      "bounds": [
+        8,
+        2,
+        16,
+        28
+      ],
+      "edgeContact": false,
+      "baselineY": 29
+    },
+    {
+      "visible": 364,
+      "partialAlpha": 0,
+      "components8": 1,
+      "largestComponent": 364,
+      "bounds": [
+        7,
+        2,
+        19,
+        27
+      ],
+      "edgeContact": false,
+      "baselineY": 28
+    },
+    {
+      "visible": 320,
+      "partialAlpha": 0,
+      "components8": 1,
+      "largestComponent": 320,
+      "bounds": [
+        9,
+        2,
+        16,
+        28
+      ],
+      "edgeContact": false,
+      "baselineY": 29
+    },
+    {
+      "visible": 247,
+      "partialAlpha": 0,
+      "components8": 1,
+      "largestComponent": 247,
+      "bounds": [
+        10,
+        2,
+        13,
+        29
+      ],
+      "edgeContact": false,
+      "baselineY": 30
+    },
+    {
+      "visible": 342,
+      "partialAlpha": 0,
+      "components8": 1,
+      "largestComponent": 342,
+      "bounds": [
+        9,
+        2,
+        16,
+        29
+      ],
+      "edgeContact": false,
+      "baselineY": 30
+    }
+  ],
+  "visualHistory": "Prior scoped art score 7.8/10, not a new independent approval or premium positive.",
+  "boardPaths": [],
+  "limitations": "Only technical, profile-specific evidence. No independent visual acceptance, no art score, no tutorial assets, no automatic correction."
+}

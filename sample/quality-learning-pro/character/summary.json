@@ -1,0 +1,1164 @@
+{
+  "format": "spriteforge.character-evidence.v1",
+  "outOfScope": {
+    "status": "unknown",
+    "reason": "Explicit named anatomy unavailable"
+  },
+  "sources": [
+    {
+      "source": {
+        "path": "sample/character-profile-motion-pro/motion/compact-1x1-motion.spriteforge",
+        "sha256": "2a7342530c2990b2ee2094190c8c4b4e1cb81c52745f3f37ac1a676a621c55cc",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-PROFILE-MOTION-PRO.az.md",
+          "sha256": "471c42ab9af38b2b64165bfffbabb326c59462bd56767c634d82b97e07ede71c"
+        }
+      },
+      "key": "compact",
+      "role": "train",
+      "groupId": "profile-native-body",
+      "visualHistory": "Prior technical prototype explicitly not artistically accepted.",
+      "directions": [
+        "down",
+        "right",
+        "up",
+        "left"
+      ],
+      "staticPalette": [
+        "#345a58",
+        "#39445b",
+        "#40363a",
+        "#44363a",
+        "#493238",
+        "#4e3c39",
+        "#535e75",
+        "#56846b",
+        "#634333",
+        "#75829b",
+        "#79553e",
+        "#87ac7d",
+        "#96603f",
+        "#b87a63",
+        "#c0ce9a",
+        "#e1ae7c",
+        "#f5c78b"
+      ],
+      "walkPalette": [
+        "#345a58",
+        "#40363a",
+        "#44363a",
+        "#4e3c39",
+        "#535e75",
+        "#56846b",
+        "#634333",
+        "#79553e",
+        "#87ac7d",
+        "#b87a63",
+        "#c0ce9a",
+        "#e1ae7c",
+        "#f5c78b"
+      ],
+      "expectedFrames": {
+        "tag": "Walk",
+        "loop": true,
+        "sequence": [
+          {
+            "index": 2,
+            "tag": "Walk",
+            "duration": 140,
+            "event": null
+          },
+          {
+            "index": 3,
+            "tag": "Walk",
+            "duration": 140,
+            "event": null
+          },
+          {
+            "index": 4,
+            "tag": "Walk",
+            "duration": 140,
+            "event": null
+          },
+          {
+            "index": 5,
+            "tag": "Walk",
+            "duration": 140,
+            "event": null
+          }
+        ]
+      },
+      "expectedStaticProfiles": [
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "width": 16,
+          "height": 16
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "width": 16,
+          "height": 16
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "width": 16,
+          "height": 16
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "frames": [
+        "89ff46167e28fbd6c551a0ef0d2c3dad683f784bf0bea78da6b0bbf6366627f9",
+        "3ca177af1e49ec73e1d616685742f206c6d13dc645605a390073bac3a6b6c710",
+        "3d54d069f6dd60a7ab7c27291fcd6214d63e3d3a67c3cbe49a9b0f79622d9560",
+        "bba69c5c4d8573c37f140be0b20fa09f9eb0fc3c3a6deb991f05ae2b505386eb"
+      ]
+    },
+    {
+      "source": {
+        "path": "sample/character-profile-motion-pro/motion/adult-1x2-motion.spriteforge",
+        "sha256": "f1aed393ac3d4edbd4b0a8c0930c7b3434d05b06252a0cdf39fb92f0e50e5235",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-PROFILE-MOTION-PRO.az.md",
+          "sha256": "471c42ab9af38b2b64165bfffbabb326c59462bd56767c634d82b97e07ede71c"
+        }
+      },
+      "key": "tall",
+      "role": "train",
+      "groupId": "profile-native-body",
+      "visualHistory": "Prior technical prototype explicitly not artistically accepted.",
+      "directions": [
+        "down",
+        "right",
+        "up",
+        "left"
+      ],
+      "staticPalette": [
+        "#345a58",
+        "#39445b",
+        "#40363a",
+        "#44363a",
+        "#493238",
+        "#4e3c39",
+        "#535e75",
+        "#56846b",
+        "#634333",
+        "#75829b",
+        "#79553e",
+        "#87ac7d",
+        "#b87a63",
+        "#c0ce9a",
+        "#e1ae7c"
+      ],
+      "walkPalette": [
+        "#345a58",
+        "#39445b",
+        "#40363a",
+        "#44363a",
+        "#4e3c39",
+        "#535e75",
+        "#56846b",
+        "#634333",
+        "#75829b",
+        "#79553e",
+        "#87ac7d",
+        "#b87a63",
+        "#c0ce9a",
+        "#e1ae7c"
+      ],
+      "expectedFrames": {
+        "tag": "Walk",
+        "loop": true,
+        "sequence": [
+          {
+            "index": 2,
+            "tag": "Walk",
+            "duration": 100,
+            "event": null
+          },
+          {
+            "index": 3,
+            "tag": "Walk",
+            "duration": 100,
+            "event": null
+          },
+          {
+            "index": 4,
+            "tag": "Walk",
+            "duration": 100,
+            "event": null
+          },
+          {
+            "index": 5,
+            "tag": "Walk",
+            "duration": 100,
+            "event": null
+          },
+          {
+            "index": 6,
+            "tag": "Walk",
+            "duration": 100,
+            "event": null
+          },
+          {
+            "index": 7,
+            "tag": "Walk",
+            "duration": 100,
+            "event": null
+          },
+          {
+            "index": 8,
+            "tag": "Walk",
+            "duration": 100,
+            "event": null
+          },
+          {
+            "index": 9,
+            "tag": "Walk",
+            "duration": 100,
+            "event": null
+          }
+        ]
+      },
+      "expectedStaticProfiles": [
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchor": [
+            0.5,
+            0.90625
+          ],
+          "width": 16,
+          "height": 32
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchor": [
+            0.5,
+            0.90625
+          ],
+          "width": 16,
+          "height": 32
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchor": [
+            0.5,
+            0.90625
+          ],
+          "width": 16,
+          "height": 32
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchor": [
+            0.5,
+            0.90625
+          ],
+          "width": 16,
+          "height": 32
+        }
+      ],
+      "frames": [
+        "5b6207167a0eba00c8754a321d56825614417147d81c6618aca12b0a0a10c861",
+        "25c210f8396a39e95d83e25779187ea0c1d1f23cd9c23420fbc4a99dfd5d1f0f",
+        "4c224c38184ea736a2008b083daba09a5e458da1c516c5134ce1949945a9f63f",
+        "6e07454b18870f1bd262ab8a4343c850386586c5a0cfbe034bc9d0e389fcb44b",
+        "acfca496f7d11a5bde4ce301d63a18af094446717ffb1a36eae736a5e0025134",
+        "0272ef4a2ff8a06aca26ceae170fd67d8c3d977be8aea19c61d505868a953dc5",
+        "04d81a322342629493656a804cb1c11cb44a536cf5fad707af358943f1e516e6",
+        "853449b90b80f65e4d24f6866d1337df5da8edc1190d40f24714c43d0d9d2d4b"
+      ]
+    },
+    {
+      "source": {
+        "path": "sample/character-final-visual-pro/worker-motion.spriteforge",
+        "sha256": "af63ba68653ae032a19d42b29742175f46e4b5361a5ae9035d29e24b2cc31dc3",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-ANIMATION-ORIGINAL-PRO.az.md",
+          "sha256": "cf0ce5186541c0ac4ccc4ef445a1a4b80a02f1db9bd8d1506317cfdb9638d08a"
+        }
+      },
+      "key": "orchard",
+      "role": "validation",
+      "groupId": "orchard-native-worker",
+      "visualHistory": "Past native iteration; no new independent visual approval for these exact artifacts.",
+      "directions": [
+        "down",
+        "right",
+        "up",
+        "left"
+      ],
+      "staticPalette": [
+        "#28483d",
+        "#342a32",
+        "#3e6548",
+        "#503c42",
+        "#51505b",
+        "#58804d",
+        "#694936",
+        "#6b6870",
+        "#79a15a",
+        "#896047",
+        "#b47b52",
+        "#d9a36a",
+        "#e0b969"
+      ],
+      "walkPalette": [
+        "#28483d",
+        "#342a32",
+        "#3e6548",
+        "#503c42",
+        "#51505b",
+        "#58804d",
+        "#694936",
+        "#6b6870",
+        "#896047",
+        "#b47b52",
+        "#d9a36a",
+        "#e0b969"
+      ],
+      "expectedFrames": {
+        "tag": "walk",
+        "loop": true,
+        "sequence": [
+          {
+            "index": 4,
+            "tag": "walk",
+            "duration": 95,
+            "event": "step_near"
+          },
+          {
+            "index": 5,
+            "tag": "walk",
+            "duration": 95,
+            "event": null
+          },
+          {
+            "index": 6,
+            "tag": "walk",
+            "duration": 95,
+            "event": null
+          },
+          {
+            "index": 7,
+            "tag": "walk",
+            "duration": 95,
+            "event": null
+          },
+          {
+            "index": 8,
+            "tag": "walk",
+            "duration": 95,
+            "event": "step_far"
+          },
+          {
+            "index": 9,
+            "tag": "walk",
+            "duration": 95,
+            "event": null
+          },
+          {
+            "index": 10,
+            "tag": "walk",
+            "duration": 95,
+            "event": null
+          },
+          {
+            "index": 11,
+            "tag": "walk",
+            "duration": 95,
+            "event": null
+          }
+        ]
+      },
+      "expectedStaticProfiles": [
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchor": [
+            0.5,
+            0.90625
+          ],
+          "width": 32,
+          "height": 32
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchor": [
+            0.5,
+            0.90625
+          ],
+          "width": 32,
+          "height": 32
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchor": [
+            0.5,
+            0.90625
+          ],
+          "width": 32,
+          "height": 32
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchor": [
+            0.5,
+            0.90625
+          ],
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "frames": [
+        "6bbba8ffb8e4f2d37fb5a1b56df5b6f0a0d87bb26542ccfa06bdefb268bafc21",
+        "201ecd31b45010076f3d3a90d0efcd2f56416c1e9cccfcf17c8104e37eeb914e",
+        "1680575df6d4b7e47bb6651be65618f30814b182de387a7c0145d23ca48bb796",
+        "581450ea6466f8eff9c3bf3efbec14199cfb5e8bb14bef62ef434b956008f1e0",
+        "15fe8fbd817f0ca64e7c0a10ce2ed9a05e6293db09dacb48cc3b25b3e55576a8",
+        "43c35f375decedd75b0e197a834f53a59182fbe25bf69aa7d8397cad0ee4de47",
+        "5ac046bb25e3fc1045d7f8d03c9812a9b844b658f50add5a9af30f51ce5fe72e",
+        "fd9d1b2ee537e75208d8bf0fe2545b2830713877da54766468560ee3d58568fe"
+      ]
+    },
+    {
+      "source": {
+        "path": "sample/character-archetype-pro/orc/orc.spriteforge",
+        "sha256": "8fc8b6659a67c8c890ff89c95d5f911c917b2651878eb928493622b91587409e",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-ARCHETYPE-PRO.az.md",
+          "sha256": "113507b2ec1b07890f590d8b25b0e033c2013691c4bf5b05911e19997f92affe"
+        }
+      },
+      "key": "orc",
+      "role": "test",
+      "groupId": "broad-native-orc",
+      "visualHistory": "Prior scoped art score 7.8/10, not a new independent approval or premium positive.",
+      "directions": [
+        "down",
+        "down-right",
+        "right",
+        "up-right",
+        "up",
+        "up-left",
+        "left",
+        "down-left"
+      ],
+      "staticPalette": [
+        "#342a32",
+        "#392a3d",
+        "#39445b",
+        "#3e593f",
+        "#475442",
+        "#493238",
+        "#4e3c39",
+        "#535e75",
+        "#61754b",
+        "#634039",
+        "#6c8a54",
+        "#75829b",
+        "#805636",
+        "#81a35f",
+        "#98614c",
+        "#a57b4d",
+        "#aec17b",
+        "#bc8561",
+        "#c08b5e",
+        "#d8bd72",
+        "#e7d6b2"
+      ],
+      "walkPalette": [
+        "#342a32",
+        "#392a3d",
+        "#39445b",
+        "#3e593f",
+        "#475442",
+        "#493238",
+        "#4e3c39",
+        "#535e75",
+        "#61754b",
+        "#634039",
+        "#6c8a54",
+        "#75829b",
+        "#805636",
+        "#81a35f",
+        "#98614c",
+        "#a57b4d",
+        "#aec17b",
+        "#bc8561",
+        "#c08b5e",
+        "#e7d6b2"
+      ],
+      "expectedFrames": {
+        "tag": "walk",
+        "loop": true,
+        "sequence": [
+          {
+            "index": 1,
+            "tag": "walk",
+            "duration": 100,
+            "event": null
+          },
+          {
+            "index": 2,
+            "tag": "walk",
+            "duration": 100,
+            "event": null
+          },
+          {
+            "index": 3,
+            "tag": "walk",
+            "duration": 100,
+            "event": null
+          },
+          {
+            "index": 4,
+            "tag": "walk",
+            "duration": 100,
+            "event": null
+          },
+          {
+            "index": 5,
+            "tag": "walk",
+            "duration": 100,
+            "event": null
+          },
+          {
+            "index": 6,
+            "tag": "walk",
+            "duration": 100,
+            "event": null
+          },
+          {
+            "index": 7,
+            "tag": "walk",
+            "duration": 100,
+            "event": null
+          },
+          {
+            "index": 8,
+            "tag": "walk",
+            "duration": 100,
+            "event": null
+          }
+        ]
+      },
+      "expectedStaticProfiles": [
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "width": 32,
+          "height": 32
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "width": 32,
+          "height": 32
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "width": 32,
+          "height": 32
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "width": 32,
+          "height": 32
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "width": 32,
+          "height": 32
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "width": 32,
+          "height": 32
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "width": 32,
+          "height": 32
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "frames": [
+        "8e8ef9f67da9b32efe6185810219eb865fbbf8fb0ebf97aed4d2798edb61446b",
+        "bf614f68f5fb5d82d03f509ecb1948f3b6b68ab4713ded62241faf1fc256351b",
+        "995c25a134bff542977a8aabad0957dfb7fa79fd70514e6cc4ef27453f6f5ce7",
+        "669011e1b076ec7e9f45e17cd33e28e1484e46e81b3361d055d1617655924749",
+        "fa0b2dad5a1feeffc0e6d0d33c3f1bfbfbdcd60c3afe20ca390d8a00fb817998",
+        "bc2270a406420e59dbeb5aa49e4664342413c687b6b362bf48fd17dabf049678",
+        "3f7973a2e994b37a96d7d77e471df1a409afabd933e45bb3fdc366635ddd0627",
+        "ecc80f3ca3f7d056c67fc38253476e63720f81ec882af5f6fcbc8a1a062c5e5f"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "compact-neutral-native",
+      "category": "character",
+      "caseType": "native-control",
+      "groundTruth": "Original neutral direction poses; technical control, no premium reference label.",
+      "technicalFailures": [],
+      "missingChecks": [],
+      "hardPixel": false,
+      "evidence": "sample/quality-learning-pro/character/compact-neutral-native/evidence.json"
+    },
+    {
+      "id": "compact-neutral-duplicate-direction",
+      "category": "character",
+      "caseType": "controlled-negative",
+      "groundTruth": "Left view replaced by exact right native raster without changing declared direction.",
+      "technicalFailures": [
+        "directionConsistency"
+      ],
+      "missingChecks": [
+        "anatomyConsistency"
+      ],
+      "hardPixel": false,
+      "evidence": "sample/quality-learning-pro/character/compact-neutral-duplicate-direction/evidence.json"
+    },
+    {
+      "id": "compact-walk-native",
+      "category": "animation",
+      "caseType": "native-control",
+      "groundTruth": "Unmodified native walk clip, technical control only.",
+      "technicalFailures": [],
+      "missingChecks": [
+        "motionConsistency",
+        "loopOrTransition"
+      ],
+      "hardPixel": false,
+      "evidence": "sample/quality-learning-pro/character/compact-walk-native/evidence.json"
+    },
+    {
+      "id": "compact-walk-missing-boots",
+      "category": "animation",
+      "caseType": "controlled-negative",
+      "groundTruth": "Both named boot layers hidden only in one frame. No intentional swing/occlusion inference.",
+      "technicalFailures": [
+        "motionConsistency"
+      ],
+      "missingChecks": [
+        "loopOrTransition"
+      ],
+      "hardPixel": false,
+      "evidence": "sample/quality-learning-pro/character/compact-walk-missing-boots/evidence.json"
+    },
+    {
+      "id": "compact-walk-palette-flicker",
+      "category": "animation",
+      "caseType": "controlled-negative",
+      "groundTruth": "One opaque visible pixel changed to deliberate foreign RGB, alpha unchanged.",
+      "technicalFailures": [],
+      "missingChecks": [
+        "motionConsistency",
+        "loopOrTransition"
+      ],
+      "hardPixel": true,
+      "evidence": "sample/quality-learning-pro/character/compact-walk-palette-flicker/evidence.json"
+    },
+    {
+      "id": "compact-walk-partial-alpha",
+      "category": "animation",
+      "caseType": "controlled-negative",
+      "groundTruth": "One opaque visible pixel changed to alpha128, RGB unchanged.",
+      "technicalFailures": [],
+      "missingChecks": [
+        "motionConsistency",
+        "loopOrTransition"
+      ],
+      "hardPixel": true,
+      "evidence": "sample/quality-learning-pro/character/compact-walk-partial-alpha/evidence.json"
+    },
+    {
+      "id": "compact-walk-wrong-timing",
+      "category": "animation",
+      "caseType": "controlled-negative",
+      "groundTruth": "One authored frame duration changed by +37ms without changing native pixels.",
+      "technicalFailures": [
+        "frameSemantics"
+      ],
+      "missingChecks": [
+        "motionConsistency",
+        "loopOrTransition"
+      ],
+      "hardPixel": false,
+      "evidence": "sample/quality-learning-pro/character/compact-walk-wrong-timing/evidence.json"
+    },
+    {
+      "id": "compact-walk-pivot-drift",
+      "category": "animation",
+      "caseType": "controlled-negative",
+      "groundTruth": "Declared horizontal pivot shifted by 1 native px; native pixels unchanged.",
+      "technicalFailures": [
+        "pivotAlignment"
+      ],
+      "missingChecks": [
+        "motionConsistency",
+        "loopOrTransition"
+      ],
+      "hardPixel": false,
+      "evidence": "sample/quality-learning-pro/character/compact-walk-pivot-drift/evidence.json"
+    },
+    {
+      "id": "tall-neutral-native",
+      "category": "character",
+      "caseType": "native-control",
+      "groundTruth": "Original neutral direction poses; technical control, no premium reference label.",
+      "technicalFailures": [],
+      "missingChecks": [],
+      "hardPixel": false,
+      "evidence": "sample/quality-learning-pro/character/tall-neutral-native/evidence.json"
+    },
+    {
+      "id": "tall-neutral-duplicate-direction",
+      "category": "character",
+      "caseType": "controlled-negative",
+      "groundTruth": "Left view replaced by exact right native raster without changing declared direction.",
+      "technicalFailures": [
+        "directionConsistency"
+      ],
+      "missingChecks": [
+        "anatomyConsistency"
+      ],
+      "hardPixel": false,
+      "evidence": "sample/quality-learning-pro/character/tall-neutral-duplicate-direction/evidence.json"
+    },
+    {
+      "id": "tall-walk-native",
+      "category": "animation",
+      "caseType": "native-control",
+      "groundTruth": "Unmodified native walk clip, technical control only.",
+      "technicalFailures": [],
+      "missingChecks": [
+        "motionConsistency"
+      ],
+      "hardPixel": false,
+      "evidence": "sample/quality-learning-pro/character/tall-walk-native/evidence.json"
+    },
+    {
+      "id": "tall-walk-missing-boots",
+      "category": "animation",
+      "caseType": "controlled-negative",
+      "groundTruth": "Both named boot layers hidden only in one frame. No intentional swing/occlusion inference.",
+      "technicalFailures": [
+        "motionConsistency"
+      ],
+      "missingChecks": [],
+      "hardPixel": false,
+      "evidence": "sample/quality-learning-pro/character/tall-walk-missing-boots/evidence.json"
+    },
+    {
+      "id": "tall-walk-palette-flicker",
+      "category": "animation",
+      "caseType": "controlled-negative",
+      "groundTruth": "One opaque visible pixel changed to deliberate foreign RGB, alpha unchanged.",
+      "technicalFailures": [],
+      "missingChecks": [
+        "motionConsistency"
+      ],
+      "hardPixel": true,
+      "evidence": "sample/quality-learning-pro/character/tall-walk-palette-flicker/evidence.json"
+    },
+    {
+      "id": "tall-walk-partial-alpha",
+      "category": "animation",
+      "caseType": "controlled-negative",
+      "groundTruth": "One opaque visible pixel changed to alpha128, RGB unchanged.",
+      "technicalFailures": [],
+      "missingChecks": [
+        "motionConsistency"
+      ],
+      "hardPixel": true,
+      "evidence": "sample/quality-learning-pro/character/tall-walk-partial-alpha/evidence.json"
+    },
+    {
+      "id": "tall-walk-wrong-timing",
+      "category": "animation",
+      "caseType": "controlled-negative",
+      "groundTruth": "One authored frame duration changed by +37ms without changing native pixels.",
+      "technicalFailures": [
+        "frameSemantics"
+      ],
+      "missingChecks": [
+        "motionConsistency"
+      ],
+      "hardPixel": false,
+      "evidence": "sample/quality-learning-pro/character/tall-walk-wrong-timing/evidence.json"
+    },
+    {
+      "id": "tall-walk-pivot-drift",
+      "category": "animation",
+      "caseType": "controlled-negative",
+      "groundTruth": "Declared horizontal pivot shifted by 1 native px; native pixels unchanged.",
+      "technicalFailures": [
+        "pivotAlignment"
+      ],
+      "missingChecks": [
+        "motionConsistency"
+      ],
+      "hardPixel": false,
+      "evidence": "sample/quality-learning-pro/character/tall-walk-pivot-drift/evidence.json"
+    },
+    {
+      "id": "orchard-neutral-native",
+      "category": "character",
+      "caseType": "native-control",
+      "groundTruth": "Original neutral direction poses; technical control, no premium reference label.",
+      "technicalFailures": [],
+      "missingChecks": [],
+      "hardPixel": false,
+      "evidence": "sample/quality-learning-pro/character/orchard-neutral-native/evidence.json"
+    },
+    {
+      "id": "orchard-neutral-duplicate-direction",
+      "category": "character",
+      "caseType": "controlled-negative",
+      "groundTruth": "Left view replaced by exact right native raster without changing declared direction.",
+      "technicalFailures": [
+        "directionConsistency"
+      ],
+      "missingChecks": [
+        "anatomyConsistency"
+      ],
+      "hardPixel": false,
+      "evidence": "sample/quality-learning-pro/character/orchard-neutral-duplicate-direction/evidence.json"
+    },
+    {
+      "id": "orchard-walk-native",
+      "category": "animation",
+      "caseType": "native-control",
+      "groundTruth": "Unmodified native walk clip, technical control only.",
+      "technicalFailures": [],
+      "missingChecks": [],
+      "hardPixel": false,
+      "evidence": "sample/quality-learning-pro/character/orchard-walk-native/evidence.json"
+    },
+    {
+      "id": "orchard-walk-missing-boots",
+      "category": "animation",
+      "caseType": "controlled-negative",
+      "groundTruth": "Both named boot layers hidden only in one frame. No intentional swing/occlusion inference.",
+      "technicalFailures": [
+        "motionConsistency"
+      ],
+      "missingChecks": [],
+      "hardPixel": false,
+      "evidence": "sample/quality-learning-pro/character/orchard-walk-missing-boots/evidence.json"
+    },
+    {
+      "id": "orchard-walk-palette-flicker",
+      "category": "animation",
+      "caseType": "controlled-negative",
+      "groundTruth": "One opaque visible pixel changed to deliberate foreign RGB, alpha unchanged.",
+      "technicalFailures": [],
+      "missingChecks": [
+        "motionConsistency"
+      ],
+      "hardPixel": true,
+      "evidence": "sample/quality-learning-pro/character/orchard-walk-palette-flicker/evidence.json"
+    },
+    {
+      "id": "orchard-walk-partial-alpha",
+      "category": "animation",
+      "caseType": "controlled-negative",
+      "groundTruth": "One opaque visible pixel changed to alpha128, RGB unchanged.",
+      "technicalFailures": [],
+      "missingChecks": [
+        "motionConsistency"
+      ],
+      "hardPixel": true,
+      "evidence": "sample/quality-learning-pro/character/orchard-walk-partial-alpha/evidence.json"
+    },
+    {
+      "id": "orchard-walk-wrong-timing",
+      "category": "animation",
+      "caseType": "controlled-negative",
+      "groundTruth": "One authored frame duration changed by +37ms without changing native pixels.",
+      "technicalFailures": [
+        "frameSemantics"
+      ],
+      "missingChecks": [],
+      "hardPixel": false,
+      "evidence": "sample/quality-learning-pro/character/orchard-walk-wrong-timing/evidence.json"
+    },
+    {
+      "id": "orchard-walk-pivot-drift",
+      "category": "animation",
+      "caseType": "controlled-negative",
+      "groundTruth": "Declared horizontal pivot shifted by 1 native px; native pixels unchanged.",
+      "technicalFailures": [
+        "pivotAlignment"
+      ],
+      "missingChecks": [],
+      "hardPixel": false,
+      "evidence": "sample/quality-learning-pro/character/orchard-walk-pivot-drift/evidence.json"
+    },
+    {
+      "id": "orchard-walk-contact-slip",
+      "category": "animation",
+      "caseType": "controlled-negative",
+      "groundTruth": "Historical real right-walk onset retained, one raster shifted +2px, the visible sole nominated at shifted position.",
+      "technicalFailures": [
+        "motionConsistency"
+      ],
+      "missingChecks": [],
+      "hardPixel": false,
+      "evidence": "sample/quality-learning-pro/character/orchard-walk-contact-slip/evidence.json"
+    },
+    {
+      "id": "orchard-walk-wrong-loop",
+      "category": "animation",
+      "caseType": "controlled-negative",
+      "groundTruth": "Declared source loop changed to nonloop without changing native pixels.",
+      "technicalFailures": [
+        "loopOrTransition"
+      ],
+      "missingChecks": [],
+      "hardPixel": false,
+      "evidence": "sample/quality-learning-pro/character/orchard-walk-wrong-loop/evidence.json"
+    },
+    {
+      "id": "orc-neutral-native",
+      "category": "character",
+      "caseType": "native-control",
+      "groundTruth": "Original neutral direction poses; technical control, no premium reference label.",
+      "technicalFailures": [],
+      "missingChecks": [],
+      "hardPixel": false,
+      "evidence": "sample/quality-learning-pro/character/orc-neutral-native/evidence.json"
+    },
+    {
+      "id": "orc-neutral-duplicate-direction",
+      "category": "character",
+      "caseType": "controlled-negative",
+      "groundTruth": "Left view replaced by exact right native raster without changing declared direction.",
+      "technicalFailures": [
+        "directionConsistency"
+      ],
+      "missingChecks": [
+        "anatomyConsistency"
+      ],
+      "hardPixel": false,
+      "evidence": "sample/quality-learning-pro/character/orc-neutral-duplicate-direction/evidence.json"
+    },
+    {
+      "id": "orc-walk-native",
+      "category": "animation",
+      "caseType": "native-control",
+      "groundTruth": "Unmodified native walk clip, technical control only.",
+      "technicalFailures": [],
+      "missingChecks": [
+        "motionConsistency"
+      ],
+      "hardPixel": false,
+      "evidence": "sample/quality-learning-pro/character/orc-walk-native/evidence.json"
+    },
+    {
+      "id": "orc-walk-missing-boots",
+      "category": "animation",
+      "caseType": "controlled-negative",
+      "groundTruth": "Both named boot layers hidden only in one frame. No intentional swing/occlusion inference.",
+      "technicalFailures": [
+        "motionConsistency"
+      ],
+      "missingChecks": [],
+      "hardPixel": false,
+      "evidence": "sample/quality-learning-pro/character/orc-walk-missing-boots/evidence.json"
+    },
+    {
+      "id": "orc-walk-palette-flicker",
+      "category": "animation",
+      "caseType": "controlled-negative",
+      "groundTruth": "One opaque visible pixel changed to deliberate foreign RGB, alpha unchanged.",
+      "technicalFailures": [],
+      "missingChecks": [
+        "motionConsistency"
+      ],
+      "hardPixel": true,
+      "evidence": "sample/quality-learning-pro/character/orc-walk-palette-flicker/evidence.json"
+    },
+    {
+      "id": "orc-walk-partial-alpha",
+      "category": "animation",
+      "caseType": "controlled-negative",
+      "groundTruth": "One opaque visible pixel changed to alpha128, RGB unchanged.",
+      "technicalFailures": [],
+      "missingChecks": [
+        "motionConsistency"
+      ],
+      "hardPixel": true,
+      "evidence": "sample/quality-learning-pro/character/orc-walk-partial-alpha/evidence.json"
+    },
+    {
+      "id": "orc-walk-wrong-timing",
+      "category": "animation",
+      "caseType": "controlled-negative",
+      "groundTruth": "One authored frame duration changed by +37ms without changing native pixels.",
+      "technicalFailures": [
+        "frameSemantics"
+      ],
+      "missingChecks": [
+        "motionConsistency"
+      ],
+      "hardPixel": false,
+      "evidence": "sample/quality-learning-pro/character/orc-walk-wrong-timing/evidence.json"
+    },
+    {
+      "id": "orc-walk-pivot-drift",
+      "category": "animation",
+      "caseType": "controlled-negative",
+      "groundTruth": "Declared horizontal pivot shifted by 1 native px; native pixels unchanged.",
+      "technicalFailures": [
+        "pivotAlignment"
+      ],
+      "missingChecks": [
+        "motionConsistency"
+      ],
+      "hardPixel": false,
+      "evidence": "sample/quality-learning-pro/character/orc-walk-pivot-drift/evidence.json"
+    }
+  ],
+  "nativeFrames": 224,
+  "controlledNegatives": 26,
+  "nativeControls": 8,
+  "sourceUnchanged": true,
+  "visualReview": null,
+  "references": [
+    {
+      "url": "https://www.slynyrd.com/blog/2025/3/24/pixelblog-55-top-down-character-animation",
+      "principles": "Compare rotations, synchronized pose dimensions, deliberate simplification and consistent phase rhythm."
+    },
+    {
+      "url": "https://saint11.org/blog/consistency/",
+      "principles": "Native project grid and style consistency; intentional exceptions are not automatically wrong."
+    },
+    {
+      "url": "https://saint11.org/blog/pixel-art-tutorials/",
+      "principles": "Tutorial topics used for guidance, not pixels or training examples."
+    }
+  ]
+}

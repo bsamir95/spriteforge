@@ -1,0 +1,320 @@
+{
+  "candidateId": "tall-neutral-native",
+  "artifactRgbaSha256s": [
+    "c43fd46f52f5f0f1a3f0e02a859ebff6b6da88b5e565a182a88bef27b6f97220",
+    "d014490f46f0a38d65b1bbf436e38839b575a0cad25c23740c0334aa51b70ad8",
+    "9f34ee6662659bee17c42813051bd232238aa160b7d8e33d24f6cb4f80a1fce6",
+    "5136583961126554e89bd0f6eed1f8ebfcd518166ff270cf3074d03dec9daa35"
+  ],
+  "caseType": "native-control",
+  "groundTruth": "Original neutral direction poses; technical control, no premium reference label.",
+  "sourceKey": "tall",
+  "sourceSha256": "f1aed393ac3d4edbd4b0a8c0930c7b3434d05b06252a0cdf39fb92f0e50e5235",
+  "checks": {
+    "silhouetteReadability": {
+      "passed": true,
+      "scope": "Technical proxy: connected nonempty silhouette only. Human readability undetermined.",
+      "metrics": [
+        {
+          "visible": 235,
+          "partialAlpha": 0,
+          "components8": 1,
+          "largestComponent": 235,
+          "bounds": [
+            1,
+            3,
+            13,
+            27
+          ],
+          "edgeContact": false,
+          "baselineY": 29
+        },
+        {
+          "visible": 171,
+          "partialAlpha": 0,
+          "components8": 1,
+          "largestComponent": 171,
+          "bounds": [
+            4,
+            3,
+            9,
+            27
+          ],
+          "edgeContact": false,
+          "baselineY": 29
+        },
+        {
+          "visible": 235,
+          "partialAlpha": 0,
+          "components8": 1,
+          "largestComponent": 235,
+          "bounds": [
+            1,
+            3,
+            13,
+            27
+          ],
+          "edgeContact": false,
+          "baselineY": 29
+        },
+        {
+          "visible": 171,
+          "partialAlpha": 0,
+          "components8": 1,
+          "largestComponent": 171,
+          "bounds": [
+            3,
+            3,
+            9,
+            27
+          ],
+          "edgeContact": false,
+          "baselineY": 29
+        }
+      ]
+    },
+    "anatomyConsistency": {
+      "passed": true,
+      "scope": "Visible layer ownership, only declared standing/walk profiles; not anatomy beauty or inferred body part.",
+      "anatomy": {
+        "status": "measured",
+        "report": {
+          "framesChecked": 4,
+          "framesNotComparable": 0,
+          "notComparable": [],
+          "parts": [
+            {
+              "name": "head",
+              "layerNames": [
+                "Head",
+                "Hair"
+              ],
+              "minVisibleLayers": 1,
+              "minVisiblePixels": 1,
+              "framesChecked": 4,
+              "framesNotComparable": 0,
+              "belowThreshold": 0,
+              "minObservedVisibleLayers": 1,
+              "minObservedVisiblePixels": 62,
+              "examples": [],
+              "layerStates": [
+                {
+                  "layerName": "Head",
+                  "visible": 0,
+                  "partly-occluded": 3,
+                  "occluded": 1,
+                  "hidden": 0,
+                  "empty-source": 0,
+                  "placed-empty": 0
+                },
+                {
+                  "layerName": "Hair",
+                  "visible": 4,
+                  "partly-occluded": 0,
+                  "occluded": 0,
+                  "hidden": 0,
+                  "empty-source": 0,
+                  "placed-empty": 0
+                }
+              ],
+              "omittedExamples": 0
+            },
+            {
+              "name": "torso",
+              "layerNames": [
+                "Torso"
+              ],
+              "minVisibleLayers": 1,
+              "minVisiblePixels": 1,
+              "framesChecked": 4,
+              "framesNotComparable": 0,
+              "belowThreshold": 0,
+              "minObservedVisibleLayers": 1,
+              "minObservedVisiblePixels": 35,
+              "examples": [],
+              "layerStates": [
+                {
+                  "layerName": "Torso",
+                  "visible": 0,
+                  "partly-occluded": 4,
+                  "occluded": 0,
+                  "hidden": 0,
+                  "empty-source": 0,
+                  "placed-empty": 0
+                }
+              ],
+              "omittedExamples": 0
+            },
+            {
+              "name": "boot",
+              "layerNames": [
+                "Near boot",
+                "Far boot"
+              ],
+              "minVisibleLayers": 1,
+              "minVisiblePixels": 1,
+              "framesChecked": 4,
+              "framesNotComparable": 0,
+              "belowThreshold": 0,
+              "minObservedVisibleLayers": 2,
+              "minObservedVisiblePixels": 20,
+              "examples": [],
+              "layerStates": [
+                {
+                  "layerName": "Near boot",
+                  "visible": 4,
+                  "partly-occluded": 0,
+                  "occluded": 0,
+                  "hidden": 0,
+                  "empty-source": 0,
+                  "placed-empty": 0
+                },
+                {
+                  "layerName": "Far boot",
+                  "visible": 4,
+                  "partly-occluded": 0,
+                  "occluded": 0,
+                  "hidden": 0,
+                  "empty-source": 0,
+                  "placed-empty": 0
+                }
+              ],
+              "omittedExamples": 0
+            }
+          ],
+          "fragments": {
+            "connectivity": 8,
+            "maxPixels": 2,
+            "framesWithCandidates": 0,
+            "examples": [],
+            "omittedFrames": 0
+          },
+          "facing": "Declared metadata only; visual direction is not inferred.",
+          "omittedNotComparable": 0
+        },
+        "scope": "Visible layer ownership, only declared standing/walk profiles; not anatomy beauty or inferred body part."
+      }
+    },
+    "pivotAlignment": {
+      "passed": true,
+      "scope": "Explicit authored normalized pivot and anchor; not world contact.",
+      "profiles": [
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchor": [
+            0.5,
+            0.90625
+          ],
+          "width": 16,
+          "height": 32
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchor": [
+            0.5,
+            0.90625
+          ],
+          "width": 16,
+          "height": 32
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchor": [
+            0.5,
+            0.90625
+          ],
+          "width": 16,
+          "height": 32
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchor": [
+            0.5,
+            0.90625
+          ],
+          "width": 16,
+          "height": 32
+        }
+      ]
+    },
+    "directionConsistency": {
+      "passed": true,
+      "scope": "Declared reciprocal direction group and distinct explicit opposite raster; does not infer visual gaze or require asymmetry.",
+      "allDirected": true,
+      "equalOpposite": false
+    }
+  },
+  "metrics": [
+    {
+      "visible": 235,
+      "partialAlpha": 0,
+      "components8": 1,
+      "largestComponent": 235,
+      "bounds": [
+        1,
+        3,
+        13,
+        27
+      ],
+      "edgeContact": false,
+      "baselineY": 29
+    },
+    {
+      "visible": 171,
+      "partialAlpha": 0,
+      "components8": 1,
+      "largestComponent": 171,
+      "bounds": [
+        4,
+        3,
+        9,
+        27
+      ],
+      "edgeContact": false,
+      "baselineY": 29
+    },
+    {
+      "visible": 235,
+      "partialAlpha": 0,
+      "components8": 1,
+      "largestComponent": 235,
+      "bounds": [
+        1,
+        3,
+        13,
+        27
+      ],
+      "edgeContact": false,
+      "baselineY": 29
+    },
+    {
+      "visible": 171,
+      "partialAlpha": 0,
+      "components8": 1,
+      "largestComponent": 171,
+      "bounds": [
+        3,
+        3,
+        9,
+        27
+      ],
+      "edgeContact": false,
+      "baselineY": 29
+    }
+  ],
+  "visualHistory": "Prior technical prototype explicitly not artistically accepted.",
+  "boardPaths": [],
+  "limitations": "Only technical, profile-specific evidence. No independent visual acceptance, no art score, no tutorial assets, no automatic correction."
+}

@@ -1,0 +1,746 @@
+{
+  "candidateId": "tall-walk-partial-alpha",
+  "artifactRgbaSha256s": [
+    "5b6207167a0eba00c8754a321d56825614417147d81c6618aca12b0a0a10c861",
+    "aff481459bb84499317a88cec9b5efeb727fe80e03b37eb1374afbe5fc6066ff",
+    "4c224c38184ea736a2008b083daba09a5e458da1c516c5134ce1949945a9f63f",
+    "6e07454b18870f1bd262ab8a4343c850386586c5a0cfbe034bc9d0e389fcb44b",
+    "acfca496f7d11a5bde4ce301d63a18af094446717ffb1a36eae736a5e0025134",
+    "0272ef4a2ff8a06aca26ceae170fd67d8c3d977be8aea19c61d505868a953dc5",
+    "04d81a322342629493656a804cb1c11cb44a536cf5fad707af358943f1e516e6",
+    "853449b90b80f65e4d24f6866d1337df5da8edc1190d40f24714c43d0d9d2d4b"
+  ],
+  "caseType": "controlled-negative",
+  "groundTruth": "One opaque visible pixel changed to alpha128, RGB unchanged.",
+  "sourceKey": "tall",
+  "sourceSha256": "f1aed393ac3d4edbd4b0a8c0930c7b3434d05b06252a0cdf39fb92f0e50e5235",
+  "checks": {
+    "motionConsistency": {
+      "passed": null,
+      "moved": true,
+      "distinctFrames": 8,
+      "anatomy": {
+        "status": "unknown",
+        "report": {
+          "framesChecked": 7,
+          "framesNotComparable": 1,
+          "notComparable": [
+            {
+              "assetId": "1e18cddc-aad",
+              "direction": "right",
+              "tag": "Walk",
+              "index": 3,
+              "position": 1,
+              "reason": "composite-pixel-mismatch",
+              "layerName": "Hair"
+            }
+          ],
+          "parts": [
+            {
+              "name": "head",
+              "layerNames": [
+                "Head",
+                "Hair"
+              ],
+              "minVisibleLayers": 1,
+              "minVisiblePixels": 1,
+              "framesChecked": 7,
+              "framesNotComparable": 1,
+              "belowThreshold": 0,
+              "minObservedVisibleLayers": 2,
+              "minObservedVisiblePixels": 62,
+              "examples": [],
+              "layerStates": [
+                {
+                  "layerName": "Head",
+                  "visible": 0,
+                  "partly-occluded": 7,
+                  "occluded": 0,
+                  "hidden": 0,
+                  "empty-source": 0,
+                  "placed-empty": 0
+                },
+                {
+                  "layerName": "Hair",
+                  "visible": 7,
+                  "partly-occluded": 0,
+                  "occluded": 0,
+                  "hidden": 0,
+                  "empty-source": 0,
+                  "placed-empty": 0
+                }
+              ],
+              "omittedExamples": 0
+            },
+            {
+              "name": "torso",
+              "layerNames": [
+                "Torso"
+              ],
+              "minVisibleLayers": 1,
+              "minVisiblePixels": 1,
+              "framesChecked": 7,
+              "framesNotComparable": 1,
+              "belowThreshold": 0,
+              "minObservedVisibleLayers": 1,
+              "minObservedVisiblePixels": 35,
+              "examples": [],
+              "layerStates": [
+                {
+                  "layerName": "Torso",
+                  "visible": 0,
+                  "partly-occluded": 7,
+                  "occluded": 0,
+                  "hidden": 0,
+                  "empty-source": 0,
+                  "placed-empty": 0
+                }
+              ],
+              "omittedExamples": 0
+            },
+            {
+              "name": "boot",
+              "layerNames": [
+                "Near boot",
+                "Far boot"
+              ],
+              "minVisibleLayers": 1,
+              "minVisiblePixels": 1,
+              "framesChecked": 7,
+              "framesNotComparable": 1,
+              "belowThreshold": 0,
+              "minObservedVisibleLayers": 2,
+              "minObservedVisiblePixels": 11,
+              "examples": [],
+              "layerStates": [
+                {
+                  "layerName": "Near boot",
+                  "visible": 7,
+                  "partly-occluded": 0,
+                  "occluded": 0,
+                  "hidden": 0,
+                  "empty-source": 0,
+                  "placed-empty": 0
+                },
+                {
+                  "layerName": "Far boot",
+                  "visible": 2,
+                  "partly-occluded": 5,
+                  "occluded": 0,
+                  "hidden": 0,
+                  "empty-source": 0,
+                  "placed-empty": 0
+                }
+              ],
+              "omittedExamples": 0
+            }
+          ],
+          "fragments": {
+            "connectivity": 8,
+            "maxPixels": 2,
+            "framesWithCandidates": 0,
+            "examples": [],
+            "omittedFrames": 0
+          },
+          "facing": "Declared metadata only; visual direction is not inferred.",
+          "omittedNotComparable": 0
+        },
+        "scope": "Visible layer ownership, only declared standing/walk profiles; not anatomy beauty or inferred body part."
+      },
+      "contact": null,
+      "contactStatus": "not-measured-no-world-track",
+      "temporalCandidates": 2,
+      "scope": "Named visible parts and actual varied poses. Historical measured Orchard world contact only; other cases have no world contact proof."
+    },
+    "pivotAlignment": {
+      "passed": true,
+      "scope": "Native authored pivot/anchor unchanged; no universal pixel height target.",
+      "actual": {
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "anchor": [
+          0.5,
+          0.90625
+        ],
+        "width": 16,
+        "height": 32
+      },
+      "expected": {
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "anchor": [
+          0.5,
+          0.90625
+        ],
+        "width": 16,
+        "height": 32
+      }
+    },
+    "frameSemantics": {
+      "passed": true,
+      "scope": "Exact nominated source clip order, phase index, duration and event metadata.",
+      "actual": [
+        {
+          "index": 2,
+          "tag": "Walk",
+          "duration": 100,
+          "event": null
+        },
+        {
+          "index": 3,
+          "tag": "Walk",
+          "duration": 100,
+          "event": null
+        },
+        {
+          "index": 4,
+          "tag": "Walk",
+          "duration": 100,
+          "event": null
+        },
+        {
+          "index": 5,
+          "tag": "Walk",
+          "duration": 100,
+          "event": null
+        },
+        {
+          "index": 6,
+          "tag": "Walk",
+          "duration": 100,
+          "event": null
+        },
+        {
+          "index": 7,
+          "tag": "Walk",
+          "duration": 100,
+          "event": null
+        },
+        {
+          "index": 8,
+          "tag": "Walk",
+          "duration": 100,
+          "event": null
+        },
+        {
+          "index": 9,
+          "tag": "Walk",
+          "duration": 100,
+          "event": null
+        }
+      ],
+      "expected": [
+        {
+          "index": 2,
+          "tag": "Walk",
+          "duration": 100,
+          "event": null
+        },
+        {
+          "index": 3,
+          "tag": "Walk",
+          "duration": 100,
+          "event": null
+        },
+        {
+          "index": 4,
+          "tag": "Walk",
+          "duration": 100,
+          "event": null
+        },
+        {
+          "index": 5,
+          "tag": "Walk",
+          "duration": 100,
+          "event": null
+        },
+        {
+          "index": 6,
+          "tag": "Walk",
+          "duration": 100,
+          "event": null
+        },
+        {
+          "index": 7,
+          "tag": "Walk",
+          "duration": 100,
+          "event": null
+        },
+        {
+          "index": 8,
+          "tag": "Walk",
+          "duration": 100,
+          "event": null
+        },
+        {
+          "index": 9,
+          "tag": "Walk",
+          "duration": 100,
+          "event": null
+        }
+      ]
+    },
+    "loopOrTransition": {
+      "passed": true,
+      "scope": "Authored loop contract; statistical seam outlier requires manual review, not defect inference.",
+      "expectedLoop": true,
+      "actualLoop": true,
+      "boundary": {
+        "from": 9,
+        "to": 2,
+        "coveredPixels": 181,
+        "changedPixels": 33,
+        "changedFraction": 0.18232,
+        "interiorMedian": 0.513966,
+        "interiorMAD": 0.03198,
+        "reviewThreshold": 0.663966,
+        "outlierCandidate": false
+      }
+    }
+  },
+  "metrics": {
+    "raster": [
+      {
+        "visible": 179,
+        "partialAlpha": 0,
+        "components8": 1,
+        "largestComponent": 179,
+        "bounds": [
+          4,
+          4,
+          9,
+          26
+        ],
+        "edgeContact": false,
+        "baselineY": 29
+      },
+      {
+        "visible": 166,
+        "partialAlpha": 1,
+        "components8": 1,
+        "largestComponent": 166,
+        "bounds": [
+          4,
+          4,
+          9,
+          26
+        ],
+        "edgeContact": false,
+        "baselineY": 29
+      },
+      {
+        "visible": 156,
+        "partialAlpha": 0,
+        "components8": 1,
+        "largestComponent": 156,
+        "bounds": [
+          4,
+          4,
+          9,
+          26
+        ],
+        "edgeContact": false,
+        "baselineY": 29
+      },
+      {
+        "visible": 164,
+        "partialAlpha": 0,
+        "components8": 1,
+        "largestComponent": 164,
+        "bounds": [
+          4,
+          3,
+          9,
+          27
+        ],
+        "edgeContact": false,
+        "baselineY": 29
+      },
+      {
+        "visible": 165,
+        "partialAlpha": 0,
+        "components8": 1,
+        "largestComponent": 165,
+        "bounds": [
+          4,
+          4,
+          9,
+          26
+        ],
+        "edgeContact": false,
+        "baselineY": 29
+      },
+      {
+        "visible": 158,
+        "partialAlpha": 0,
+        "components8": 1,
+        "largestComponent": 158,
+        "bounds": [
+          4,
+          4,
+          9,
+          25
+        ],
+        "edgeContact": false,
+        "baselineY": 28
+      },
+      {
+        "visible": 156,
+        "partialAlpha": 0,
+        "components8": 1,
+        "largestComponent": 156,
+        "bounds": [
+          4,
+          3,
+          9,
+          25
+        ],
+        "edgeContact": false,
+        "baselineY": 27
+      },
+      {
+        "visible": 167,
+        "partialAlpha": 0,
+        "components8": 1,
+        "largestComponent": 167,
+        "bounds": [
+          4,
+          4,
+          9,
+          25
+        ],
+        "edgeContact": false,
+        "baselineY": 28
+      }
+    ],
+    "motion": {
+      "width": 16,
+      "height": 32,
+      "loop": true,
+      "binaryAlphaPolicy": true,
+      "frames": [
+        {
+          "index": 2,
+          "visible": 179,
+          "partialAlpha": 0
+        },
+        {
+          "index": 3,
+          "visible": 166,
+          "partialAlpha": 1
+        },
+        {
+          "index": 4,
+          "visible": 156,
+          "partialAlpha": 0
+        },
+        {
+          "index": 5,
+          "visible": 164,
+          "partialAlpha": 0
+        },
+        {
+          "index": 6,
+          "visible": 165,
+          "partialAlpha": 0
+        },
+        {
+          "index": 7,
+          "visible": 158,
+          "partialAlpha": 0
+        },
+        {
+          "index": 8,
+          "visible": 156,
+          "partialAlpha": 0
+        },
+        {
+          "index": 9,
+          "visible": 167,
+          "partialAlpha": 0
+        }
+      ],
+      "transitions": [
+        {
+          "from": 2,
+          "to": 3,
+          "coveredPixels": 183,
+          "changedPixels": 36,
+          "changedFraction": 0.196721
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "coveredPixels": 171,
+          "changedPixels": 35,
+          "changedFraction": 0.204678
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "coveredPixels": 179,
+          "changedPixels": 92,
+          "changedFraction": 0.513966
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "coveredPixels": 185,
+          "changedPixels": 101,
+          "changedFraction": 0.545946
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "coveredPixels": 172,
+          "changedPixels": 47,
+          "changedFraction": 0.273256
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "coveredPixels": 173,
+          "changedPixels": 91,
+          "changedFraction": 0.526012
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "coveredPixels": 182,
+          "changedPixels": 97,
+          "changedFraction": 0.532967
+        }
+      ],
+      "boundary": {
+        "from": 9,
+        "to": 2,
+        "coveredPixels": 181,
+        "changedPixels": 33,
+        "changedFraction": 0.18232,
+        "interiorMedian": 0.513966,
+        "interiorMAD": 0.03198,
+        "reviewThreshold": 0.663966,
+        "outlierCandidate": false
+      },
+      "temporal": {
+        "maxArtifactPixels": 2,
+        "frames": [
+          {
+            "index": 2,
+            "candidateCount": 0,
+            "examinedSmallChanges": 6,
+            "eligibleSmallChanges": 6,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 3,
+            "candidateCount": 1,
+            "examinedSmallChanges": 3,
+            "eligibleSmallChanges": 3,
+            "truncated": false,
+            "examples": [
+              {
+                "index": 3,
+                "kind": "transient-partial-alpha",
+                "pixels": 1,
+                "bounds": [
+                  6,
+                  4,
+                  1,
+                  1
+                ],
+                "coordinates": [
+                  [
+                    6,
+                    4
+                  ]
+                ],
+                "stableRingPixels": 8
+              }
+            ]
+          },
+          {
+            "index": 4,
+            "candidateCount": 0,
+            "examinedSmallChanges": 2,
+            "eligibleSmallChanges": 2,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 5,
+            "candidateCount": 1,
+            "examinedSmallChanges": 4,
+            "eligibleSmallChanges": 4,
+            "truncated": false,
+            "examples": [
+              {
+                "index": 5,
+                "kind": "transient-removal",
+                "pixels": 1,
+                "bounds": [
+                  11,
+                  17,
+                  1,
+                  1
+                ],
+                "coordinates": [
+                  [
+                    11,
+                    17
+                  ]
+                ],
+                "stableRingPixels": 8
+              }
+            ]
+          },
+          {
+            "index": 6,
+            "candidateCount": 0,
+            "examinedSmallChanges": 3,
+            "eligibleSmallChanges": 3,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 7,
+            "candidateCount": 0,
+            "examinedSmallChanges": 1,
+            "eligibleSmallChanges": 1,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 8,
+            "candidateCount": 0,
+            "examinedSmallChanges": 6,
+            "eligibleSmallChanges": 6,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 9,
+            "candidateCount": 0,
+            "examinedSmallChanges": 2,
+            "eligibleSmallChanges": 2,
+            "truncated": false,
+            "examples": []
+          }
+        ],
+        "candidateCount": 2,
+        "truncated": false
+      },
+      "pivot": {
+        "reference": [
+          8,
+          16
+        ],
+        "samples": [
+          {
+            "index": 2,
+            "pivot": [
+              8,
+              16
+            ],
+            "delta": [
+              0,
+              0
+            ]
+          },
+          {
+            "index": 3,
+            "pivot": [
+              8,
+              16
+            ],
+            "delta": [
+              0,
+              0
+            ]
+          },
+          {
+            "index": 4,
+            "pivot": [
+              8,
+              16
+            ],
+            "delta": [
+              0,
+              0
+            ]
+          },
+          {
+            "index": 5,
+            "pivot": [
+              8,
+              16
+            ],
+            "delta": [
+              0,
+              0
+            ]
+          },
+          {
+            "index": 6,
+            "pivot": [
+              8,
+              16
+            ],
+            "delta": [
+              0,
+              0
+            ]
+          },
+          {
+            "index": 7,
+            "pivot": [
+              8,
+              16
+            ],
+            "delta": [
+              0,
+              0
+            ]
+          },
+          {
+            "index": 8,
+            "pivot": [
+              8,
+              16
+            ],
+            "delta": [
+              0,
+              0
+            ]
+          },
+          {
+            "index": 9,
+            "pivot": [
+              8,
+              16
+            ],
+            "delta": [
+              0,
+              0
+            ]
+          }
+        ],
+        "changedCount": 0,
+        "unknownCount": 0
+      },
+      "contacts": [],
+      "visualReview": "Human Review Required"
+    }
+  },
+  "visualHistory": "Prior technical prototype explicitly not artistically accepted.",
+  "boardPaths": [
+    "sample/quality-learning-pro/character/tall-walk-partial-alpha-comparison-1x.png",
+    "sample/quality-learning-pro/character/tall-walk-partial-alpha-comparison-4x.png"
+  ],
+  "limitations": "Only technical, profile-specific evidence. No independent visual acceptance, no art score, no tutorial assets, no automatic correction."
+}

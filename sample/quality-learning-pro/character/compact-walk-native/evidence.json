@@ -1,0 +1,463 @@
+{
+  "candidateId": "compact-walk-native",
+  "artifactRgbaSha256s": [
+    "89ff46167e28fbd6c551a0ef0d2c3dad683f784bf0bea78da6b0bbf6366627f9",
+    "3ca177af1e49ec73e1d616685742f206c6d13dc645605a390073bac3a6b6c710",
+    "3d54d069f6dd60a7ab7c27291fcd6214d63e3d3a67c3cbe49a9b0f79622d9560",
+    "bba69c5c4d8573c37f140be0b20fa09f9eb0fc3c3a6deb991f05ae2b505386eb"
+  ],
+  "caseType": "native-control",
+  "groundTruth": "Unmodified native walk clip, technical control only.",
+  "sourceKey": "compact",
+  "sourceSha256": "2a7342530c2990b2ee2094190c8c4b4e1cb81c52745f3f37ac1a676a621c55cc",
+  "checks": {
+    "motionConsistency": {
+      "passed": null,
+      "moved": true,
+      "distinctFrames": 4,
+      "anatomy": {
+        "status": "measured",
+        "report": {
+          "framesChecked": 4,
+          "framesNotComparable": 0,
+          "notComparable": [],
+          "parts": [
+            {
+              "name": "head",
+              "layerNames": [
+                "Head",
+                "Hair"
+              ],
+              "minVisibleLayers": 1,
+              "minVisiblePixels": 1,
+              "framesChecked": 4,
+              "framesNotComparable": 0,
+              "belowThreshold": 0,
+              "minObservedVisibleLayers": 2,
+              "minObservedVisiblePixels": 30,
+              "examples": [],
+              "layerStates": [
+                {
+                  "layerName": "Head",
+                  "visible": 0,
+                  "partly-occluded": 4,
+                  "occluded": 0,
+                  "hidden": 0,
+                  "empty-source": 0,
+                  "placed-empty": 0
+                },
+                {
+                  "layerName": "Hair",
+                  "visible": 4,
+                  "partly-occluded": 0,
+                  "occluded": 0,
+                  "hidden": 0,
+                  "empty-source": 0,
+                  "placed-empty": 0
+                }
+              ],
+              "omittedExamples": 0
+            },
+            {
+              "name": "torso",
+              "layerNames": [
+                "Torso"
+              ],
+              "minVisibleLayers": 1,
+              "minVisiblePixels": 1,
+              "framesChecked": 4,
+              "framesNotComparable": 0,
+              "belowThreshold": 0,
+              "minObservedVisibleLayers": 1,
+              "minObservedVisiblePixels": 8,
+              "examples": [],
+              "layerStates": [
+                {
+                  "layerName": "Torso",
+                  "visible": 0,
+                  "partly-occluded": 4,
+                  "occluded": 0,
+                  "hidden": 0,
+                  "empty-source": 0,
+                  "placed-empty": 0
+                }
+              ],
+              "omittedExamples": 0
+            },
+            {
+              "name": "boot",
+              "layerNames": [
+                "Near boot",
+                "Far boot"
+              ],
+              "minVisibleLayers": 1,
+              "minVisiblePixels": 1,
+              "framesChecked": 4,
+              "framesNotComparable": 0,
+              "belowThreshold": 0,
+              "minObservedVisibleLayers": 1,
+              "minObservedVisiblePixels": 6,
+              "examples": [],
+              "layerStates": [
+                {
+                  "layerName": "Near boot",
+                  "visible": 4,
+                  "partly-occluded": 0,
+                  "occluded": 0,
+                  "hidden": 0,
+                  "empty-source": 0,
+                  "placed-empty": 0
+                },
+                {
+                  "layerName": "Far boot",
+                  "visible": 1,
+                  "partly-occluded": 2,
+                  "occluded": 1,
+                  "hidden": 0,
+                  "empty-source": 0,
+                  "placed-empty": 0
+                }
+              ],
+              "omittedExamples": 0
+            }
+          ],
+          "fragments": {
+            "connectivity": 8,
+            "maxPixels": 2,
+            "framesWithCandidates": 0,
+            "examples": [],
+            "omittedFrames": 0
+          },
+          "facing": "Declared metadata only; visual direction is not inferred.",
+          "omittedNotComparable": 0
+        },
+        "scope": "Visible layer ownership, only declared standing/walk profiles; not anatomy beauty or inferred body part."
+      },
+      "contact": null,
+      "contactStatus": "not-measured-no-world-track",
+      "temporalCandidates": 0,
+      "scope": "Named visible parts and actual varied poses. Historical measured Orchard world contact only; other cases have no world contact proof."
+    },
+    "pivotAlignment": {
+      "passed": true,
+      "scope": "Native authored pivot/anchor unchanged; no universal pixel height target.",
+      "actual": {
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "anchor": [
+          0.5,
+          0.875
+        ],
+        "width": 16,
+        "height": 16
+      },
+      "expected": {
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "anchor": [
+          0.5,
+          0.875
+        ],
+        "width": 16,
+        "height": 16
+      }
+    },
+    "frameSemantics": {
+      "passed": true,
+      "scope": "Exact nominated source clip order, phase index, duration and event metadata.",
+      "actual": [
+        {
+          "index": 2,
+          "tag": "Walk",
+          "duration": 140,
+          "event": null
+        },
+        {
+          "index": 3,
+          "tag": "Walk",
+          "duration": 140,
+          "event": null
+        },
+        {
+          "index": 4,
+          "tag": "Walk",
+          "duration": 140,
+          "event": null
+        },
+        {
+          "index": 5,
+          "tag": "Walk",
+          "duration": 140,
+          "event": null
+        }
+      ],
+      "expected": [
+        {
+          "index": 2,
+          "tag": "Walk",
+          "duration": 140,
+          "event": null
+        },
+        {
+          "index": 3,
+          "tag": "Walk",
+          "duration": 140,
+          "event": null
+        },
+        {
+          "index": 4,
+          "tag": "Walk",
+          "duration": 140,
+          "event": null
+        },
+        {
+          "index": 5,
+          "tag": "Walk",
+          "duration": 140,
+          "event": null
+        }
+      ]
+    },
+    "loopOrTransition": {
+      "passed": null,
+      "scope": "Authored loop contract; statistical seam outlier requires manual review, not defect inference.",
+      "expectedLoop": true,
+      "actualLoop": true,
+      "boundary": {
+        "from": 5,
+        "to": 2,
+        "coveredPixels": 70,
+        "changedPixels": 52,
+        "changedFraction": 0.742857,
+        "interiorMedian": 0.296875,
+        "interiorMAD": 0.066106,
+        "reviewThreshold": 0.561299,
+        "outlierCandidate": true
+      }
+    }
+  },
+  "metrics": {
+    "raster": [
+      {
+        "visible": 61,
+        "partialAlpha": 0,
+        "components8": 1,
+        "largestComponent": 61,
+        "bounds": [
+          5,
+          2,
+          7,
+          13
+        ],
+        "edgeContact": false,
+        "baselineY": 14
+      },
+      {
+        "visible": 60,
+        "partialAlpha": 0,
+        "components8": 1,
+        "largestComponent": 60,
+        "bounds": [
+          5,
+          2,
+          7,
+          13
+        ],
+        "edgeContact": false,
+        "baselineY": 14
+      },
+      {
+        "visible": 62,
+        "partialAlpha": 0,
+        "components8": 1,
+        "largestComponent": 62,
+        "bounds": [
+          5,
+          2,
+          7,
+          13
+        ],
+        "edgeContact": false,
+        "baselineY": 14
+      },
+      {
+        "visible": 58,
+        "partialAlpha": 0,
+        "components8": 1,
+        "largestComponent": 58,
+        "bounds": [
+          5,
+          1,
+          7,
+          13
+        ],
+        "edgeContact": false,
+        "baselineY": 13
+      }
+    ],
+    "motion": {
+      "width": 16,
+      "height": 16,
+      "loop": true,
+      "binaryAlphaPolicy": true,
+      "frames": [
+        {
+          "index": 2,
+          "visible": 61,
+          "partialAlpha": 0
+        },
+        {
+          "index": 3,
+          "visible": 60,
+          "partialAlpha": 0
+        },
+        {
+          "index": 4,
+          "visible": 62,
+          "partialAlpha": 0
+        },
+        {
+          "index": 5,
+          "visible": 58,
+          "partialAlpha": 0
+        }
+      ],
+      "transitions": [
+        {
+          "from": 2,
+          "to": 3,
+          "coveredPixels": 65,
+          "changedPixels": 15,
+          "changedFraction": 0.230769
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "coveredPixels": 64,
+          "changedPixels": 19,
+          "changedFraction": 0.296875
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "coveredPixels": 70,
+          "changedPixels": 51,
+          "changedFraction": 0.728571
+        }
+      ],
+      "boundary": {
+        "from": 5,
+        "to": 2,
+        "coveredPixels": 70,
+        "changedPixels": 52,
+        "changedFraction": 0.742857,
+        "interiorMedian": 0.296875,
+        "interiorMAD": 0.066106,
+        "reviewThreshold": 0.561299,
+        "outlierCandidate": true
+      },
+      "temporal": {
+        "maxArtifactPixels": 2,
+        "frames": [
+          {
+            "index": 2,
+            "candidateCount": 0,
+            "examinedSmallChanges": 4,
+            "eligibleSmallChanges": 4,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 3,
+            "candidateCount": 0,
+            "examinedSmallChanges": 2,
+            "eligibleSmallChanges": 2,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 4,
+            "candidateCount": 0,
+            "examinedSmallChanges": 2,
+            "eligibleSmallChanges": 2,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 5,
+            "candidateCount": 0,
+            "examinedSmallChanges": 4,
+            "eligibleSmallChanges": 4,
+            "truncated": false,
+            "examples": []
+          }
+        ],
+        "candidateCount": 0,
+        "truncated": false
+      },
+      "pivot": {
+        "reference": [
+          8,
+          8
+        ],
+        "samples": [
+          {
+            "index": 2,
+            "pivot": [
+              8,
+              8
+            ],
+            "delta": [
+              0,
+              0
+            ]
+          },
+          {
+            "index": 3,
+            "pivot": [
+              8,
+              8
+            ],
+            "delta": [
+              0,
+              0
+            ]
+          },
+          {
+            "index": 4,
+            "pivot": [
+              8,
+              8
+            ],
+            "delta": [
+              0,
+              0
+            ]
+          },
+          {
+            "index": 5,
+            "pivot": [
+              8,
+              8
+            ],
+            "delta": [
+              0,
+              0
+            ]
+          }
+        ],
+        "changedCount": 0,
+        "unknownCount": 0
+      },
+      "contacts": [],
+      "visualReview": "Human Review Required"
+    }
+  },
+  "visualHistory": "Prior technical prototype explicitly not artistically accepted.",
+  "boardPaths": [],
+  "limitations": "Only technical, profile-specific evidence. No independent visual acceptance, no art score, no tutorial assets, no automatic correction."
+}

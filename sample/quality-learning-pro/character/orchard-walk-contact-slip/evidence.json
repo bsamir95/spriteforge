@@ -1,0 +1,838 @@
+{
+  "candidateId": "orchard-walk-contact-slip",
+  "artifactRgbaSha256s": [
+    "6bbba8ffb8e4f2d37fb5a1b56df5b6f0a0d87bb26542ccfa06bdefb268bafc21",
+    "d1002f62e22ff161d2516374abe745a823eb0ee95addda447d49fdd804934a7b",
+    "1680575df6d4b7e47bb6651be65618f30814b182de387a7c0145d23ca48bb796",
+    "581450ea6466f8eff9c3bf3efbec14199cfb5e8bb14bef62ef434b956008f1e0",
+    "15fe8fbd817f0ca64e7c0a10ce2ed9a05e6293db09dacb48cc3b25b3e55576a8",
+    "43c35f375decedd75b0e197a834f53a59182fbe25bf69aa7d8397cad0ee4de47",
+    "5ac046bb25e3fc1045d7f8d03c9812a9b844b658f50add5a9af30f51ce5fe72e",
+    "fd9d1b2ee537e75208d8bf0fe2545b2830713877da54766468560ee3d58568fe"
+  ],
+  "caseType": "controlled-negative",
+  "groundTruth": "Historical real right-walk onset retained, one raster shifted +2px, the visible sole nominated at shifted position.",
+  "sourceKey": "orchard",
+  "sourceSha256": "af63ba68653ae032a19d42b29742175f46e4b5361a5ae9035d29e24b2cc31dc3",
+  "checks": {
+    "motionConsistency": {
+      "passed": false,
+      "moved": true,
+      "distinctFrames": 8,
+      "anatomy": {
+        "status": "unknown",
+        "report": {
+          "framesChecked": 7,
+          "framesNotComparable": 1,
+          "notComparable": [
+            {
+              "assetId": "3cea6697-558",
+              "direction": "right",
+              "tag": "walk",
+              "index": 5,
+              "position": 1,
+              "reason": "composite-pixel-mismatch",
+              "layerName": "Near glove"
+            }
+          ],
+          "parts": [
+            {
+              "name": "head",
+              "layerNames": [
+                "Face",
+                "Hair",
+                "Hood"
+              ],
+              "minVisibleLayers": 1,
+              "minVisiblePixels": 1,
+              "framesChecked": 7,
+              "framesNotComparable": 1,
+              "belowThreshold": 0,
+              "minObservedVisibleLayers": 3,
+              "minObservedVisiblePixels": 79,
+              "examples": [],
+              "layerStates": [
+                {
+                  "layerName": "Face",
+                  "visible": 0,
+                  "partly-occluded": 7,
+                  "occluded": 0,
+                  "hidden": 0,
+                  "empty-source": 0,
+                  "placed-empty": 0
+                },
+                {
+                  "layerName": "Hair",
+                  "visible": 0,
+                  "partly-occluded": 7,
+                  "occluded": 0,
+                  "hidden": 0,
+                  "empty-source": 0,
+                  "placed-empty": 0
+                },
+                {
+                  "layerName": "Hood",
+                  "visible": 7,
+                  "partly-occluded": 0,
+                  "occluded": 0,
+                  "hidden": 0,
+                  "empty-source": 0,
+                  "placed-empty": 0
+                }
+              ],
+              "omittedExamples": 0
+            },
+            {
+              "name": "torso",
+              "layerNames": [
+                "Tunic"
+              ],
+              "minVisibleLayers": 1,
+              "minVisiblePixels": 1,
+              "framesChecked": 7,
+              "framesNotComparable": 1,
+              "belowThreshold": 0,
+              "minObservedVisibleLayers": 1,
+              "minObservedVisiblePixels": 24,
+              "examples": [],
+              "layerStates": [
+                {
+                  "layerName": "Tunic",
+                  "visible": 0,
+                  "partly-occluded": 7,
+                  "occluded": 0,
+                  "hidden": 0,
+                  "empty-source": 0,
+                  "placed-empty": 0
+                }
+              ],
+              "omittedExamples": 0
+            },
+            {
+              "name": "boot",
+              "layerNames": [
+                "Near boot",
+                "Far boot"
+              ],
+              "minVisibleLayers": 1,
+              "minVisiblePixels": 1,
+              "framesChecked": 7,
+              "framesNotComparable": 1,
+              "belowThreshold": 0,
+              "minObservedVisibleLayers": 2,
+              "minObservedVisiblePixels": 26,
+              "examples": [],
+              "layerStates": [
+                {
+                  "layerName": "Near boot",
+                  "visible": 7,
+                  "partly-occluded": 0,
+                  "occluded": 0,
+                  "hidden": 0,
+                  "empty-source": 0,
+                  "placed-empty": 0
+                },
+                {
+                  "layerName": "Far boot",
+                  "visible": 4,
+                  "partly-occluded": 3,
+                  "occluded": 0,
+                  "hidden": 0,
+                  "empty-source": 0,
+                  "placed-empty": 0
+                }
+              ],
+              "omittedExamples": 0
+            }
+          ],
+          "fragments": {
+            "connectivity": 8,
+            "maxPixels": 2,
+            "framesWithCandidates": 0,
+            "examples": [],
+            "omittedFrames": 0
+          },
+          "facing": "Declared metadata only; visual direction is not inferred.",
+          "omittedNotComparable": 0
+        },
+        "scope": "Visible layer ownership, only declared standing/walk profiles; not anatomy beauty or inferred body part."
+      },
+      "contact": {
+        "name": "Near boot",
+        "tolerance": 0.5,
+        "samples": [
+          {
+            "index": 4,
+            "sole": [
+              21,
+              29
+            ],
+            "worldSole": [
+              198.8,
+              164
+            ],
+            "reason": null
+          },
+          {
+            "index": 5,
+            "sole": [
+              21,
+              29
+            ],
+            "worldSole": [
+              201.2,
+              164
+            ],
+            "reason": null
+          },
+          {
+            "index": 6,
+            "sole": [
+              16,
+              29
+            ],
+            "worldSole": [
+              198.6,
+              164
+            ],
+            "reason": null
+          },
+          {
+            "index": 7,
+            "sole": [
+              14,
+              29
+            ],
+            "worldSole": [
+              198.6,
+              164
+            ],
+            "reason": null
+          }
+        ],
+        "observed": 4,
+        "unknown": 0,
+        "status": "measured",
+        "maxWorldDrift": 2.4,
+        "worstIndex": 5,
+        "exceedsTolerance": true
+      },
+      "contactStatus": "measured",
+      "temporalCandidates": 0,
+      "scope": "Named visible parts and actual varied poses. Historical measured Orchard world contact only; other cases have no world contact proof."
+    },
+    "pivotAlignment": {
+      "passed": true,
+      "scope": "Native authored pivot/anchor unchanged; no universal pixel height target.",
+      "actual": {
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "anchor": [
+          0.5,
+          0.90625
+        ],
+        "width": 32,
+        "height": 32
+      },
+      "expected": {
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "anchor": [
+          0.5,
+          0.90625
+        ],
+        "width": 32,
+        "height": 32
+      }
+    },
+    "frameSemantics": {
+      "passed": true,
+      "scope": "Exact nominated source clip order, phase index, duration and event metadata.",
+      "actual": [
+        {
+          "index": 4,
+          "tag": "walk",
+          "duration": 95,
+          "event": "step_near"
+        },
+        {
+          "index": 5,
+          "tag": "walk",
+          "duration": 95,
+          "event": null
+        },
+        {
+          "index": 6,
+          "tag": "walk",
+          "duration": 95,
+          "event": null
+        },
+        {
+          "index": 7,
+          "tag": "walk",
+          "duration": 95,
+          "event": null
+        },
+        {
+          "index": 8,
+          "tag": "walk",
+          "duration": 95,
+          "event": "step_far"
+        },
+        {
+          "index": 9,
+          "tag": "walk",
+          "duration": 95,
+          "event": null
+        },
+        {
+          "index": 10,
+          "tag": "walk",
+          "duration": 95,
+          "event": null
+        },
+        {
+          "index": 11,
+          "tag": "walk",
+          "duration": 95,
+          "event": null
+        }
+      ],
+      "expected": [
+        {
+          "index": 4,
+          "tag": "walk",
+          "duration": 95,
+          "event": "step_near"
+        },
+        {
+          "index": 5,
+          "tag": "walk",
+          "duration": 95,
+          "event": null
+        },
+        {
+          "index": 6,
+          "tag": "walk",
+          "duration": 95,
+          "event": null
+        },
+        {
+          "index": 7,
+          "tag": "walk",
+          "duration": 95,
+          "event": null
+        },
+        {
+          "index": 8,
+          "tag": "walk",
+          "duration": 95,
+          "event": "step_far"
+        },
+        {
+          "index": 9,
+          "tag": "walk",
+          "duration": 95,
+          "event": null
+        },
+        {
+          "index": 10,
+          "tag": "walk",
+          "duration": 95,
+          "event": null
+        },
+        {
+          "index": 11,
+          "tag": "walk",
+          "duration": 95,
+          "event": null
+        }
+      ]
+    },
+    "loopOrTransition": {
+      "passed": true,
+      "scope": "Authored loop contract; statistical seam outlier requires manual review, not defect inference.",
+      "expectedLoop": true,
+      "actualLoop": true,
+      "boundary": {
+        "from": 11,
+        "to": 4,
+        "coveredPixels": 244,
+        "changedPixels": 69,
+        "changedFraction": 0.282787,
+        "interiorMedian": 0.743191,
+        "interiorMAD": 0.028905,
+        "reviewThreshold": 0.928989,
+        "outlierCandidate": false
+      }
+    }
+  },
+  "metrics": {
+    "raster": [
+      {
+        "visible": 232,
+        "partialAlpha": 0,
+        "components8": 1,
+        "largestComponent": 232,
+        "bounds": [
+          9,
+          3,
+          15,
+          27
+        ],
+        "edgeContact": false,
+        "baselineY": 29
+      },
+      {
+        "visible": 218,
+        "partialAlpha": 0,
+        "components8": 1,
+        "largestComponent": 218,
+        "bounds": [
+          11,
+          4,
+          13,
+          26
+        ],
+        "edgeContact": false,
+        "baselineY": 29
+      },
+      {
+        "visible": 211,
+        "partialAlpha": 0,
+        "components8": 1,
+        "largestComponent": 211,
+        "bounds": [
+          9,
+          2,
+          13,
+          28
+        ],
+        "edgeContact": false,
+        "baselineY": 29
+      },
+      {
+        "visible": 223,
+        "partialAlpha": 0,
+        "components8": 1,
+        "largestComponent": 223,
+        "bounds": [
+          9,
+          3,
+          14,
+          27
+        ],
+        "edgeContact": false,
+        "baselineY": 29
+      },
+      {
+        "visible": 220,
+        "partialAlpha": 0,
+        "components8": 1,
+        "largestComponent": 220,
+        "bounds": [
+          9,
+          3,
+          15,
+          26
+        ],
+        "edgeContact": false,
+        "baselineY": 28
+      },
+      {
+        "visible": 205,
+        "partialAlpha": 0,
+        "components8": 1,
+        "largestComponent": 205,
+        "bounds": [
+          9,
+          4,
+          13,
+          25
+        ],
+        "edgeContact": false,
+        "baselineY": 28
+      },
+      {
+        "visible": 202,
+        "partialAlpha": 0,
+        "components8": 1,
+        "largestComponent": 202,
+        "bounds": [
+          9,
+          2,
+          13,
+          27
+        ],
+        "edgeContact": false,
+        "baselineY": 28
+      },
+      {
+        "visible": 227,
+        "partialAlpha": 0,
+        "components8": 1,
+        "largestComponent": 227,
+        "bounds": [
+          9,
+          3,
+          14,
+          26
+        ],
+        "edgeContact": false,
+        "baselineY": 28
+      }
+    ],
+    "motion": {
+      "width": 32,
+      "height": 32,
+      "loop": true,
+      "binaryAlphaPolicy": true,
+      "frames": [
+        {
+          "index": 4,
+          "visible": 232,
+          "partialAlpha": 0
+        },
+        {
+          "index": 5,
+          "visible": 218,
+          "partialAlpha": 0
+        },
+        {
+          "index": 6,
+          "visible": 211,
+          "partialAlpha": 0
+        },
+        {
+          "index": 7,
+          "visible": 223,
+          "partialAlpha": 0
+        },
+        {
+          "index": 8,
+          "visible": 220,
+          "partialAlpha": 0
+        },
+        {
+          "index": 9,
+          "visible": 205,
+          "partialAlpha": 0
+        },
+        {
+          "index": 10,
+          "visible": 202,
+          "partialAlpha": 0
+        },
+        {
+          "index": 11,
+          "visible": 227,
+          "partialAlpha": 0
+        }
+      ],
+      "transitions": [
+        {
+          "from": 4,
+          "to": 5,
+          "coveredPixels": 273,
+          "changedPixels": 207,
+          "changedFraction": 0.758242
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "coveredPixels": 278,
+          "changedPixels": 227,
+          "changedFraction": 0.816547
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "coveredPixels": 257,
+          "changedPixels": 191,
+          "changedFraction": 0.743191
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "coveredPixels": 234,
+          "changedPixels": 69,
+          "changedFraction": 0.294872
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "coveredPixels": 245,
+          "changedPixels": 177,
+          "changedFraction": 0.722449
+        },
+        {
+          "from": 9,
+          "to": 10,
+          "coveredPixels": 245,
+          "changedPixels": 191,
+          "changedFraction": 0.779592
+        },
+        {
+          "from": 10,
+          "to": 11,
+          "coveredPixels": 252,
+          "changedPixels": 180,
+          "changedFraction": 0.714286
+        }
+      ],
+      "boundary": {
+        "from": 11,
+        "to": 4,
+        "coveredPixels": 244,
+        "changedPixels": 69,
+        "changedFraction": 0.282787,
+        "interiorMedian": 0.743191,
+        "interiorMAD": 0.028905,
+        "reviewThreshold": 0.928989,
+        "outlierCandidate": false
+      },
+      "temporal": {
+        "maxArtifactPixels": 2,
+        "frames": [
+          {
+            "index": 4,
+            "candidateCount": 0,
+            "examinedSmallChanges": 3,
+            "eligibleSmallChanges": 3,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 5,
+            "candidateCount": 0,
+            "examinedSmallChanges": 5,
+            "eligibleSmallChanges": 5,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 6,
+            "candidateCount": 0,
+            "examinedSmallChanges": 5,
+            "eligibleSmallChanges": 5,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 7,
+            "candidateCount": 0,
+            "examinedSmallChanges": 2,
+            "eligibleSmallChanges": 2,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 8,
+            "candidateCount": 0,
+            "examinedSmallChanges": 3,
+            "eligibleSmallChanges": 3,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 9,
+            "candidateCount": 0,
+            "examinedSmallChanges": 8,
+            "eligibleSmallChanges": 8,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 10,
+            "candidateCount": 0,
+            "examinedSmallChanges": 9,
+            "eligibleSmallChanges": 9,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 11,
+            "candidateCount": 0,
+            "examinedSmallChanges": 3,
+            "eligibleSmallChanges": 3,
+            "truncated": false,
+            "examples": []
+          }
+        ],
+        "candidateCount": 0,
+        "truncated": false
+      },
+      "pivot": {
+        "reference": [
+          16,
+          16
+        ],
+        "samples": [
+          {
+            "index": 4,
+            "pivot": [
+              16,
+              16
+            ],
+            "delta": [
+              0,
+              0
+            ]
+          },
+          {
+            "index": 5,
+            "pivot": [
+              16,
+              16
+            ],
+            "delta": [
+              0,
+              0
+            ]
+          },
+          {
+            "index": 6,
+            "pivot": [
+              16,
+              16
+            ],
+            "delta": [
+              0,
+              0
+            ]
+          },
+          {
+            "index": 7,
+            "pivot": [
+              16,
+              16
+            ],
+            "delta": [
+              0,
+              0
+            ]
+          },
+          {
+            "index": 8,
+            "pivot": [
+              16,
+              16
+            ],
+            "delta": [
+              0,
+              0
+            ]
+          },
+          {
+            "index": 9,
+            "pivot": [
+              16,
+              16
+            ],
+            "delta": [
+              0,
+              0
+            ]
+          },
+          {
+            "index": 10,
+            "pivot": [
+              16,
+              16
+            ],
+            "delta": [
+              0,
+              0
+            ]
+          },
+          {
+            "index": 11,
+            "pivot": [
+              16,
+              16
+            ],
+            "delta": [
+              0,
+              0
+            ]
+          }
+        ],
+        "changedCount": 0,
+        "unknownCount": 0
+      },
+      "contacts": [
+        {
+          "name": "Near boot",
+          "tolerance": 0.5,
+          "samples": [
+            {
+              "index": 4,
+              "sole": [
+                21,
+                29
+              ],
+              "worldSole": [
+                198.8,
+                164
+              ],
+              "reason": null
+            },
+            {
+              "index": 5,
+              "sole": [
+                21,
+                29
+              ],
+              "worldSole": [
+                201.2,
+                164
+              ],
+              "reason": null
+            },
+            {
+              "index": 6,
+              "sole": [
+                16,
+                29
+              ],
+              "worldSole": [
+                198.6,
+                164
+              ],
+              "reason": null
+            },
+            {
+              "index": 7,
+              "sole": [
+                14,
+                29
+              ],
+              "worldSole": [
+                198.6,
+                164
+              ],
+              "reason": null
+            }
+          ],
+          "observed": 4,
+          "unknown": 0,
+          "status": "measured",
+          "maxWorldDrift": 2.4,
+          "worstIndex": 5,
+          "exceedsTolerance": true
+        }
+      ],
+      "visualReview": "Human Review Required"
+    }
+  },
+  "visualHistory": "Past native iteration; no new independent visual approval for these exact artifacts.",
+  "boardPaths": [
+    "sample/quality-learning-pro/character/orchard-walk-contact-slip-comparison-1x.png",
+    "sample/quality-learning-pro/character/orchard-walk-contact-slip-comparison-4x.png"
+  ],
+  "limitations": "Only technical, profile-specific evidence. No independent visual acceptance, no art score, no tutorial assets, no automatic correction."
+}
