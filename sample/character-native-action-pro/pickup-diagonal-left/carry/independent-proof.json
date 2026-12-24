@@ -1,0 +1,1185 @@
+{
+  "projectHash": "5d8bf9997502ec7961ff31309f32c52569bdea015768b64e028ce9c1a6a2f6da",
+  "sourcePickupStructurallyExact": true,
+  "old21FramesExact": true,
+  "firstCarryIdleEqualsPickupHold": true,
+  "actualFrames": 12,
+  "visiblePalms": 24,
+  "minFarPalm": 8,
+  "uniqueIdle": 2,
+  "uniqueWalk": 8,
+  "fullAlphaOnly": true,
+  "nativePrimitiveOutside": 0,
+  "edgeContacts": [
+    {
+      "tag": "carry-walk",
+      "index": 0,
+      "bounds": {
+        "x": 8,
+        "y": 3,
+        "w": 16,
+        "h": 29
+      }
+    },
+    {
+      "tag": "carry-walk",
+      "index": 1,
+      "bounds": {
+        "x": 8,
+        "y": 4,
+        "w": 16,
+        "h": 28
+      }
+    }
+  ],
+  "verifiedArtLayerRenders": 192,
+  "exactArtLayerRenders": 116,
+  "maxArtLayerDiffPixels": 6,
+  "artProjectionDiffs": [
+    {
+      "role": "Head",
+      "frame": 21,
+      "diff": 0
+    },
+    {
+      "role": "Hair",
+      "frame": 21,
+      "diff": 0
+    },
+    {
+      "role": "Torso",
+      "frame": 21,
+      "diff": 0
+    },
+    {
+      "role": "Neck",
+      "frame": 21,
+      "diff": 0
+    },
+    {
+      "role": "Far thigh",
+      "frame": 21,
+      "diff": 0
+    },
+    {
+      "role": "Far shin",
+      "frame": 21,
+      "diff": 0
+    },
+    {
+      "role": "Far boot",
+      "frame": 21,
+      "diff": 0
+    },
+    {
+      "role": "Far upper arm",
+      "frame": 21,
+      "diff": 0
+    },
+    {
+      "role": "Far forearm",
+      "frame": 21,
+      "diff": 5
+    },
+    {
+      "role": "Far hand",
+      "frame": 21,
+      "diff": 0
+    },
+    {
+      "role": "Near thigh",
+      "frame": 21,
+      "diff": 0
+    },
+    {
+      "role": "Near shin",
+      "frame": 21,
+      "diff": 0
+    },
+    {
+      "role": "Near boot",
+      "frame": 21,
+      "diff": 0
+    },
+    {
+      "role": "Near upper arm",
+      "frame": 21,
+      "diff": 2
+    },
+    {
+      "role": "Near forearm",
+      "frame": 21,
+      "diff": 2
+    },
+    {
+      "role": "Near hand",
+      "frame": 21,
+      "diff": 0
+    },
+    {
+      "role": "Head",
+      "frame": 22,
+      "diff": 0
+    },
+    {
+      "role": "Hair",
+      "frame": 22,
+      "diff": 0
+    },
+    {
+      "role": "Torso",
+      "frame": 22,
+      "diff": 0
+    },
+    {
+      "role": "Neck",
+      "frame": 22,
+      "diff": 0
+    },
+    {
+      "role": "Far thigh",
+      "frame": 22,
+      "diff": 0
+    },
+    {
+      "role": "Far shin",
+      "frame": 22,
+      "diff": 1
+    },
+    {
+      "role": "Far boot",
+      "frame": 22,
+      "diff": 0
+    },
+    {
+      "role": "Far upper arm",
+      "frame": 22,
+      "diff": 0
+    },
+    {
+      "role": "Far forearm",
+      "frame": 22,
+      "diff": 5
+    },
+    {
+      "role": "Far hand",
+      "frame": 22,
+      "diff": 0
+    },
+    {
+      "role": "Near thigh",
+      "frame": 22,
+      "diff": 3
+    },
+    {
+      "role": "Near shin",
+      "frame": 22,
+      "diff": 1
+    },
+    {
+      "role": "Near boot",
+      "frame": 22,
+      "diff": 0
+    },
+    {
+      "role": "Near upper arm",
+      "frame": 22,
+      "diff": 2
+    },
+    {
+      "role": "Near forearm",
+      "frame": 22,
+      "diff": 2
+    },
+    {
+      "role": "Near hand",
+      "frame": 22,
+      "diff": 0
+    },
+    {
+      "role": "Head",
+      "frame": 23,
+      "diff": 0
+    },
+    {
+      "role": "Hair",
+      "frame": 23,
+      "diff": 0
+    },
+    {
+      "role": "Torso",
+      "frame": 23,
+      "diff": 0
+    },
+    {
+      "role": "Neck",
+      "frame": 23,
+      "diff": 0
+    },
+    {
+      "role": "Far thigh",
+      "frame": 23,
+      "diff": 0
+    },
+    {
+      "role": "Far shin",
+      "frame": 23,
+      "diff": 1
+    },
+    {
+      "role": "Far boot",
+      "frame": 23,
+      "diff": 0
+    },
+    {
+      "role": "Far upper arm",
+      "frame": 23,
+      "diff": 0
+    },
+    {
+      "role": "Far forearm",
+      "frame": 23,
+      "diff": 5
+    },
+    {
+      "role": "Far hand",
+      "frame": 23,
+      "diff": 0
+    },
+    {
+      "role": "Near thigh",
+      "frame": 23,
+      "diff": 3
+    },
+    {
+      "role": "Near shin",
+      "frame": 23,
+      "diff": 1
+    },
+    {
+      "role": "Near boot",
+      "frame": 23,
+      "diff": 0
+    },
+    {
+      "role": "Near upper arm",
+      "frame": 23,
+      "diff": 2
+    },
+    {
+      "role": "Near forearm",
+      "frame": 23,
+      "diff": 2
+    },
+    {
+      "role": "Near hand",
+      "frame": 23,
+      "diff": 0
+    },
+    {
+      "role": "Head",
+      "frame": 24,
+      "diff": 0
+    },
+    {
+      "role": "Hair",
+      "frame": 24,
+      "diff": 0
+    },
+    {
+      "role": "Torso",
+      "frame": 24,
+      "diff": 0
+    },
+    {
+      "role": "Neck",
+      "frame": 24,
+      "diff": 0
+    },
+    {
+      "role": "Far thigh",
+      "frame": 24,
+      "diff": 0
+    },
+    {
+      "role": "Far shin",
+      "frame": 24,
+      "diff": 0
+    },
+    {
+      "role": "Far boot",
+      "frame": 24,
+      "diff": 0
+    },
+    {
+      "role": "Far upper arm",
+      "frame": 24,
+      "diff": 0
+    },
+    {
+      "role": "Far forearm",
+      "frame": 24,
+      "diff": 5
+    },
+    {
+      "role": "Far hand",
+      "frame": 24,
+      "diff": 0
+    },
+    {
+      "role": "Near thigh",
+      "frame": 24,
+      "diff": 0
+    },
+    {
+      "role": "Near shin",
+      "frame": 24,
+      "diff": 0
+    },
+    {
+      "role": "Near boot",
+      "frame": 24,
+      "diff": 0
+    },
+    {
+      "role": "Near upper arm",
+      "frame": 24,
+      "diff": 2
+    },
+    {
+      "role": "Near forearm",
+      "frame": 24,
+      "diff": 2
+    },
+    {
+      "role": "Near hand",
+      "frame": 24,
+      "diff": 0
+    },
+    {
+      "role": "Head",
+      "frame": 25,
+      "diff": 0
+    },
+    {
+      "role": "Hair",
+      "frame": 25,
+      "diff": 0
+    },
+    {
+      "role": "Torso",
+      "frame": 25,
+      "diff": 0
+    },
+    {
+      "role": "Neck",
+      "frame": 25,
+      "diff": 0
+    },
+    {
+      "role": "Far thigh",
+      "frame": 25,
+      "diff": 2
+    },
+    {
+      "role": "Far shin",
+      "frame": 25,
+      "diff": 2
+    },
+    {
+      "role": "Far boot",
+      "frame": 25,
+      "diff": 0
+    },
+    {
+      "role": "Far upper arm",
+      "frame": 25,
+      "diff": 1
+    },
+    {
+      "role": "Far forearm",
+      "frame": 25,
+      "diff": 2
+    },
+    {
+      "role": "Far hand",
+      "frame": 25,
+      "diff": 0
+    },
+    {
+      "role": "Near thigh",
+      "frame": 25,
+      "diff": 0
+    },
+    {
+      "role": "Near shin",
+      "frame": 25,
+      "diff": 3
+    },
+    {
+      "role": "Near boot",
+      "frame": 25,
+      "diff": 0
+    },
+    {
+      "role": "Near upper arm",
+      "frame": 25,
+      "diff": 4
+    },
+    {
+      "role": "Near forearm",
+      "frame": 25,
+      "diff": 6
+    },
+    {
+      "role": "Near hand",
+      "frame": 25,
+      "diff": 0
+    },
+    {
+      "role": "Head",
+      "frame": 26,
+      "diff": 0
+    },
+    {
+      "role": "Hair",
+      "frame": 26,
+      "diff": 0
+    },
+    {
+      "role": "Torso",
+      "frame": 26,
+      "diff": 0
+    },
+    {
+      "role": "Neck",
+      "frame": 26,
+      "diff": 0
+    },
+    {
+      "role": "Far thigh",
+      "frame": 26,
+      "diff": 5
+    },
+    {
+      "role": "Far shin",
+      "frame": 26,
+      "diff": 0
+    },
+    {
+      "role": "Far boot",
+      "frame": 26,
+      "diff": 0
+    },
+    {
+      "role": "Far upper arm",
+      "frame": 26,
+      "diff": 2
+    },
+    {
+      "role": "Far forearm",
+      "frame": 26,
+      "diff": 6
+    },
+    {
+      "role": "Far hand",
+      "frame": 26,
+      "diff": 0
+    },
+    {
+      "role": "Near thigh",
+      "frame": 26,
+      "diff": 0
+    },
+    {
+      "role": "Near shin",
+      "frame": 26,
+      "diff": 3
+    },
+    {
+      "role": "Near boot",
+      "frame": 26,
+      "diff": 0
+    },
+    {
+      "role": "Near upper arm",
+      "frame": 26,
+      "diff": 4
+    },
+    {
+      "role": "Near forearm",
+      "frame": 26,
+      "diff": 4
+    },
+    {
+      "role": "Near hand",
+      "frame": 26,
+      "diff": 0
+    },
+    {
+      "role": "Head",
+      "frame": 27,
+      "diff": 0
+    },
+    {
+      "role": "Hair",
+      "frame": 27,
+      "diff": 0
+    },
+    {
+      "role": "Torso",
+      "frame": 27,
+      "diff": 0
+    },
+    {
+      "role": "Neck",
+      "frame": 27,
+      "diff": 0
+    },
+    {
+      "role": "Far thigh",
+      "frame": 27,
+      "diff": 3
+    },
+    {
+      "role": "Far shin",
+      "frame": 27,
+      "diff": 1
+    },
+    {
+      "role": "Far boot",
+      "frame": 27,
+      "diff": 0
+    },
+    {
+      "role": "Far upper arm",
+      "frame": 27,
+      "diff": 3
+    },
+    {
+      "role": "Far forearm",
+      "frame": 27,
+      "diff": 4
+    },
+    {
+      "role": "Far hand",
+      "frame": 27,
+      "diff": 0
+    },
+    {
+      "role": "Near thigh",
+      "frame": 27,
+      "diff": 2
+    },
+    {
+      "role": "Near shin",
+      "frame": 27,
+      "diff": 4
+    },
+    {
+      "role": "Near boot",
+      "frame": 27,
+      "diff": 0
+    },
+    {
+      "role": "Near upper arm",
+      "frame": 27,
+      "diff": 2
+    },
+    {
+      "role": "Near forearm",
+      "frame": 27,
+      "diff": 1
+    },
+    {
+      "role": "Near hand",
+      "frame": 27,
+      "diff": 0
+    },
+    {
+      "role": "Head",
+      "frame": 28,
+      "diff": 0
+    },
+    {
+      "role": "Hair",
+      "frame": 28,
+      "diff": 0
+    },
+    {
+      "role": "Torso",
+      "frame": 28,
+      "diff": 0
+    },
+    {
+      "role": "Neck",
+      "frame": 28,
+      "diff": 0
+    },
+    {
+      "role": "Far thigh",
+      "frame": 28,
+      "diff": 5
+    },
+    {
+      "role": "Far shin",
+      "frame": 28,
+      "diff": 0
+    },
+    {
+      "role": "Far boot",
+      "frame": 28,
+      "diff": 0
+    },
+    {
+      "role": "Far upper arm",
+      "frame": 28,
+      "diff": 2
+    },
+    {
+      "role": "Far forearm",
+      "frame": 28,
+      "diff": 2
+    },
+    {
+      "role": "Far hand",
+      "frame": 28,
+      "diff": 0
+    },
+    {
+      "role": "Near thigh",
+      "frame": 28,
+      "diff": 6
+    },
+    {
+      "role": "Near shin",
+      "frame": 28,
+      "diff": 2
+    },
+    {
+      "role": "Near boot",
+      "frame": 28,
+      "diff": 0
+    },
+    {
+      "role": "Near upper arm",
+      "frame": 28,
+      "diff": 3
+    },
+    {
+      "role": "Near forearm",
+      "frame": 28,
+      "diff": 3
+    },
+    {
+      "role": "Near hand",
+      "frame": 28,
+      "diff": 0
+    },
+    {
+      "role": "Head",
+      "frame": 29,
+      "diff": 0
+    },
+    {
+      "role": "Hair",
+      "frame": 29,
+      "diff": 0
+    },
+    {
+      "role": "Torso",
+      "frame": 29,
+      "diff": 0
+    },
+    {
+      "role": "Neck",
+      "frame": 29,
+      "diff": 0
+    },
+    {
+      "role": "Far thigh",
+      "frame": 29,
+      "diff": 3
+    },
+    {
+      "role": "Far shin",
+      "frame": 29,
+      "diff": 0
+    },
+    {
+      "role": "Far boot",
+      "frame": 29,
+      "diff": 0
+    },
+    {
+      "role": "Far upper arm",
+      "frame": 29,
+      "diff": 1
+    },
+    {
+      "role": "Far forearm",
+      "frame": 29,
+      "diff": 2
+    },
+    {
+      "role": "Far hand",
+      "frame": 29,
+      "diff": 0
+    },
+    {
+      "role": "Near thigh",
+      "frame": 29,
+      "diff": 3
+    },
+    {
+      "role": "Near shin",
+      "frame": 29,
+      "diff": 4
+    },
+    {
+      "role": "Near boot",
+      "frame": 29,
+      "diff": 0
+    },
+    {
+      "role": "Near upper arm",
+      "frame": 29,
+      "diff": 4
+    },
+    {
+      "role": "Near forearm",
+      "frame": 29,
+      "diff": 6
+    },
+    {
+      "role": "Near hand",
+      "frame": 29,
+      "diff": 0
+    },
+    {
+      "role": "Head",
+      "frame": 30,
+      "diff": 0
+    },
+    {
+      "role": "Hair",
+      "frame": 30,
+      "diff": 0
+    },
+    {
+      "role": "Torso",
+      "frame": 30,
+      "diff": 0
+    },
+    {
+      "role": "Neck",
+      "frame": 30,
+      "diff": 0
+    },
+    {
+      "role": "Far thigh",
+      "frame": 30,
+      "diff": 4
+    },
+    {
+      "role": "Far shin",
+      "frame": 30,
+      "diff": 0
+    },
+    {
+      "role": "Far boot",
+      "frame": 30,
+      "diff": 0
+    },
+    {
+      "role": "Far upper arm",
+      "frame": 30,
+      "diff": 2
+    },
+    {
+      "role": "Far forearm",
+      "frame": 30,
+      "diff": 6
+    },
+    {
+      "role": "Far hand",
+      "frame": 30,
+      "diff": 0
+    },
+    {
+      "role": "Near thigh",
+      "frame": 30,
+      "diff": 4
+    },
+    {
+      "role": "Near shin",
+      "frame": 30,
+      "diff": 2
+    },
+    {
+      "role": "Near boot",
+      "frame": 30,
+      "diff": 0
+    },
+    {
+      "role": "Near upper arm",
+      "frame": 30,
+      "diff": 4
+    },
+    {
+      "role": "Near forearm",
+      "frame": 30,
+      "diff": 4
+    },
+    {
+      "role": "Near hand",
+      "frame": 30,
+      "diff": 0
+    },
+    {
+      "role": "Head",
+      "frame": 31,
+      "diff": 0
+    },
+    {
+      "role": "Hair",
+      "frame": 31,
+      "diff": 0
+    },
+    {
+      "role": "Torso",
+      "frame": 31,
+      "diff": 0
+    },
+    {
+      "role": "Neck",
+      "frame": 31,
+      "diff": 0
+    },
+    {
+      "role": "Far thigh",
+      "frame": 31,
+      "diff": 3
+    },
+    {
+      "role": "Far shin",
+      "frame": 31,
+      "diff": 2
+    },
+    {
+      "role": "Far boot",
+      "frame": 31,
+      "diff": 0
+    },
+    {
+      "role": "Far upper arm",
+      "frame": 31,
+      "diff": 3
+    },
+    {
+      "role": "Far forearm",
+      "frame": 31,
+      "diff": 4
+    },
+    {
+      "role": "Far hand",
+      "frame": 31,
+      "diff": 0
+    },
+    {
+      "role": "Near thigh",
+      "frame": 31,
+      "diff": 2
+    },
+    {
+      "role": "Near shin",
+      "frame": 31,
+      "diff": 2
+    },
+    {
+      "role": "Near boot",
+      "frame": 31,
+      "diff": 0
+    },
+    {
+      "role": "Near upper arm",
+      "frame": 31,
+      "diff": 2
+    },
+    {
+      "role": "Near forearm",
+      "frame": 31,
+      "diff": 1
+    },
+    {
+      "role": "Near hand",
+      "frame": 31,
+      "diff": 0
+    },
+    {
+      "role": "Head",
+      "frame": 32,
+      "diff": 0
+    },
+    {
+      "role": "Hair",
+      "frame": 32,
+      "diff": 0
+    },
+    {
+      "role": "Torso",
+      "frame": 32,
+      "diff": 0
+    },
+    {
+      "role": "Neck",
+      "frame": 32,
+      "diff": 0
+    },
+    {
+      "role": "Far thigh",
+      "frame": 32,
+      "diff": 5
+    },
+    {
+      "role": "Far shin",
+      "frame": 32,
+      "diff": 2
+    },
+    {
+      "role": "Far boot",
+      "frame": 32,
+      "diff": 0
+    },
+    {
+      "role": "Far upper arm",
+      "frame": 32,
+      "diff": 2
+    },
+    {
+      "role": "Far forearm",
+      "frame": 32,
+      "diff": 2
+    },
+    {
+      "role": "Far hand",
+      "frame": 32,
+      "diff": 0
+    },
+    {
+      "role": "Near thigh",
+      "frame": 32,
+      "diff": 3
+    },
+    {
+      "role": "Near shin",
+      "frame": 32,
+      "diff": 5
+    },
+    {
+      "role": "Near boot",
+      "frame": 32,
+      "diff": 0
+    },
+    {
+      "role": "Near upper arm",
+      "frame": 32,
+      "diff": 3
+    },
+    {
+      "role": "Near forearm",
+      "frame": 32,
+      "diff": 3
+    },
+    {
+      "role": "Near hand",
+      "frame": 32,
+      "diff": 0
+    }
+  ],
+  "crateRelativeGripExact": true,
+  "visibleSupportSamplesIncludingLoop": 9,
+  "occludedSupportSamples": 1,
+  "visibleRasterWorldDrift": {
+    "near": 0.7905694150420933,
+    "far": 0.7097039216746368
+  },
+  "continuousGroundDrift": {
+    "near": 3.552713678800501e-15,
+    "far": 0
+  },
+  "maxProjectedArmLegLengthDrift": 2.6645352591003757e-15,
+  "maxContinuousIkError": 5.0242958677880805e-15,
+  "zipProof": [
+    {
+      "tag": "carry-idle",
+      "frames": 4,
+      "exact": true,
+      "loop": true
+    },
+    {
+      "tag": "carry-walk",
+      "frames": 8,
+      "exact": true,
+      "loop": true
+    }
+  ],
+  "rows": [
+    {
+      "frame": 21,
+      "tag": "carry-idle",
+      "index": 0,
+      "palms": [
+        true,
+        true
+      ],
+      "visibleBootPixels": [
+        23,
+        23
+      ]
+    },
+    {
+      "frame": 22,
+      "tag": "carry-idle",
+      "index": 1,
+      "palms": [
+        true,
+        true
+      ],
+      "visibleBootPixels": [
+        23,
+        23
+      ]
+    },
+    {
+      "frame": 23,
+      "tag": "carry-idle",
+      "index": 2,
+      "palms": [
+        true,
+        true
+      ],
+      "visibleBootPixels": [
+        23,
+        23
+      ]
+    },
+    {
+      "frame": 24,
+      "tag": "carry-idle",
+      "index": 3,
+      "palms": [
+        true,
+        true
+      ],
+      "visibleBootPixels": [
+        23,
+        23
+      ]
+    },
+    {
+      "frame": 25,
+      "tag": "carry-walk",
+      "index": 0,
+      "palms": [
+        true,
+        true
+      ],
+      "visibleBootPixels": [
+        23,
+        15
+      ]
+    },
+    {
+      "frame": 26,
+      "tag": "carry-walk",
+      "index": 1,
+      "palms": [
+        true,
+        true
+      ],
+      "visibleBootPixels": [
+        23,
+        14
+      ]
+    },
+    {
+      "frame": 27,
+      "tag": "carry-walk",
+      "index": 2,
+      "palms": [
+        true,
+        true
+      ],
+      "visibleBootPixels": [
+        23,
+        19
+      ]
+    },
+    {
+      "frame": 28,
+      "tag": "carry-walk",
+      "index": 3,
+      "palms": [
+        true,
+        true
+      ],
+      "visibleBootPixels": [
+        23,
+        23
+      ]
+    },
+    {
+      "frame": 29,
+      "tag": "carry-walk",
+      "index": 4,
+      "palms": [
+        true,
+        true
+      ],
+      "visibleBootPixels": [
+        23,
+        23
+      ]
+    },
+    {
+      "frame": 30,
+      "tag": "carry-walk",
+      "index": 5,
+      "palms": [
+        true,
+        true
+      ],
+      "visibleBootPixels": [
+        23,
+        19
+      ]
+    },
+    {
+      "frame": 31,
+      "tag": "carry-walk",
+      "index": 6,
+      "palms": [
+        true,
+        true
+      ],
+      "visibleBootPixels": [
+        23,
+        22
+      ]
+    },
+    {
+      "frame": 32,
+      "tag": "carry-walk",
+      "index": 7,
+      "palms": [
+        true,
+        true
+      ],
+      "visibleBootPixels": [
+        23,
+        18
+      ]
+    }
+  ]
+}
