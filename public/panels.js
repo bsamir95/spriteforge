@@ -35,6 +35,7 @@ import {
 import { t, optionLabel, formatDate, errorText } from './i18n.js'
 import { openPreferences, openGuide } from './guidance.js'
 import { clipFrameIndices, clipSettings, clipOrder } from './clips.js'
+import { solveSkeleton } from './skeleton.js'
 import { openGameMetadataPanel } from './game-metadata-panel.js'
 import { openWorkspaceRecovery } from './workspace-recovery-panel.js'
 import { openMeshPanel } from './mesh-panel.js'
@@ -104,6 +105,74 @@ const rigCharacters = [['forest-traveler', 'Forest Traveler'], ['orchard-keeper'
 const skeletalMotions = ['rig-study', 'tool-study', 'farm-study', 'modular-study']
 const skeletalDirections = ['right', 'left']
 const linkedDirectionSet = (a) => Boolean(a?.directionSet && Object.values(a.directionSet.members).includes(a.id))
+export function supportsNumericBody(a) {
+  const bones = new Set(a?.skeleton?.bones.map(({ id }) => id) ?? [])
+  const chains = new Set(a?.skeleton?.chains.map(({ id }) => id) ?? [])
+  return ['head', 'hips', 'near-hand', 'far-hand', 'near-foot', 'far-foot'].every(id => bones.has(id)) &&
+    ['near-hand', 'far-hand', 'near-foot', 'far-foot'].every(id => chains.has(id))
+}
+function validIkTriples(rig) {
+  if (!rig || rig.chains.length >= 64) return []
+  const bones = new Map(rig.bones.map(b => [b.id, b]))
+  const occupied = new Set(rig.chains.flatMap(c => [c.upperId, c.lowerId]))
+  return rig.bones.flatMap(end => {
+    const lower = bones.get(end.parentId), upper = bones.get(lower?.parentId)
+    if (!lower || !upper || occupied.has(lower.id) || occupied.has(upper.id) ||
+      !Math.hypot(...lower.offset) || !Math.hypot(...end.offset)) return []
+    return [[upper.id, lower.id, end.id]]
+  })
+}
+const rememberRigBone = (a, id) => { s.rigSelection = { assetId: a.id, boneId: id } }
+function preferredBone(a, l) {
+  const bones = a.skeleton?.bones ?? []
+  const bound = a.skeleton?.bindings.find(b => b.layerId === l?.id)?.boneId
+  const remembered = s.rigSelection?.assetId === a.id ? s.rigSelection.boneId : null
+  return bound ?? (bones.some(b => b.id === remembered) ? remembered : bones[0]?.id)
+}
+function restPoint(a, id) {
+  const p = solveSkeleton(a.skeleton, {}).get(id)
+  return [Math.round(p.x), Math.round(p.y)]
+}
+function childOffset(a, id) {
+  const [x, y] = restPoint(a, id), length = Math.max(1, Math.round(Math.min(a.width, a.height) / 8))
+  // Point the initial segment toward the canvas interior, including when
+  // the root anchor lies on the ground boundary at y == canvas height.
+  const clamp = (v, size) => Math.max(0, Math.min(size - 1, v))
+  const tx = clamp(x, a.width)
+  const ty = clamp(y + (y > (a.height - 1) / 2 ? -length : length), a.height)
+  if (tx !== x || ty !== y) return [tx - x, ty - y]
+  const hx = clamp(x + (x > (a.width - 1) / 2 ? -length : length), a.width)
+  if (hx !== x) return [hx - x, 0]
+  // A one-pixel canvas cannot contain two distinct integer points.
+  return [0, -1]
+}
+function rigEntries(a, l, p) {
+  return [
+    ...(!a.approved ? [['addBone', 'bone', 'Add bone']] : []),
+    ...(p.assets.some(candidate => candidate.skeleton && candidate.id !== a.id && candidate.width === a.width && candidate.height === a.height)
+      ? [['reuseSkeleton', 'copy', 'Reuse skeleton']] : []),
+    ...(a.skeleton ? [
+      ['skeletonOverlay', 'bone', 'Show skeleton'],
+      ...(!a.approved ? [
+        ['poseLibrary', 'library', 'Pose library'],
+        ['boneLimits', 'bone', 'Bone rotation limits'],
+        ...(a.skeleton.chains.some(({ id }) => id.endsWith('foot')) ? [['lockFoot', 'crosshair', 'Lock a planted foot']] : []),
+        ['boneRest', 'bone', 'Edit rest offset'],
+        ...(!a.generator ? [['renameBone', 'pencil', 'Rename bone'], ...(a.skeleton.chains.length ? [['renameChain', 'pencil', 'Rename IK chain']] : [])] : []),
+        ...(l ? [['bindBone', 'link', 'Bind layer to bone']] : []),
+        ...(a.skeleton.bones.length > 1 && a.skeleton.bindings.some(({ layerId }) => layerId === l?.id)
+          ? [['layerMesh', 'grid-3x3', 'Layer mesh']] : []),
+        ...(validIkTriples(a.skeleton).length ? [['addIkChain', 'crosshair', 'Add IK chain']] : []),
+        ['bonePose', 'bone', 'Edit bone pose'],
+        ...(clipOrder(a, a.frames[s.frame].tag).length >= 2 && motionSources(p.assets, a, a.frames[s.frame].tag).length
+          ? [['clipMotion', 'copy', 'Copy skeletal motion']] : []),
+        ...(a.frames.length > 2 ? [['boneCurve', 'activity', 'Bone curve editor']] : []),
+        ...(a.skeleton.chains.length ? [['ikTarget', 'crosshair', 'Edit IK target']] : []),
+      ] : []),
+    ] : []),
+  ]
+}
+
 const groupName = (a) => a.name.replace(/ · (Front|Left|Right|Back)$/, '')
 const info = (text) => `<p class="muted">${esc(t(text))}</p>`
 const view = (id = s.id, head) =>
@@ -2198,6 +2267,8 @@ export async function panelAction(key, v, el) {
       }
       return
     }
+    case 'rigMenu':
+      return menu(el, rigEntries(a, l, p))
     case 'timelineMenu':
       return menu(el, [
         ['auditAnimation', 'scan-line', 'Animation quality audit'],
@@ -2208,26 +2279,7 @@ export async function panelAction(key, v, el) {
         ...(a.frames.length > 1 ? [['transitionPreview', 'blend', 'Preview a transition']] : []),
         ['gameMetadata', 'boxes', 'Hitboxes and sockets'],
         ...(a.frames[s.frame].tag ? [['clipSettings', 'list-video', 'Clip settings']] : []),
-        ['addBone', 'bone', 'Add bone'],
-        ...(p.assets.some((candidate) => candidate.skeleton && candidate.id !== a.id && candidate.width === a.width && candidate.height === a.height)
-          ? [['reuseSkeleton', 'copy', 'Reuse skeleton']]
-          : []),
-        ...(a.skeleton ? [
-          ['poseLibrary', 'library', 'Pose library'],
-          ['boneLimits', 'bone', 'Bone rotation limits'],
-          ...(a.skeleton.chains.some(({ id }) => id.endsWith('foot')) ? [['lockFoot', 'crosshair', 'Lock a planted foot']] : []),
-          ['boneRest', 'bone', 'Edit rest offset'],
-          ['bindBone', 'link', 'Bind layer to bone'],
-          ...(a.skeleton.bones.length > 1 && a.skeleton.bindings.some(({ layerId }) => layerId === l?.id)
-            ? [['layerMesh', 'grid-3x3', 'Layer mesh']]
-            : []),
-          ['addIkChain', 'crosshair', 'Add IK chain'],
-          ['bonePose', 'bone', 'Edit bone pose'],
-          ...(!a.approved && clipOrder(a, a.frames[s.frame].tag).length >= 2 && motionSources(p.assets, a, a.frames[s.frame].tag).length
-            ? [['clipMotion', 'copy', 'Copy skeletal motion']] : []),
-          ...(a.frames.length > 2 ? [['boneCurve', 'activity', 'Bone curve editor']] : []),
-          ['ikTarget', 'crosshair', 'Edit IK target'],
-        ] : []),
+        ...rigEntries(a, l, p).filter(([key]) => key !== 'skeletonOverlay'),
         ['range', 'between-horizontal-start', 'Frame range & FPS'],
         ...(l && a.frames.length > 2 ? [['easeLayer', 'activity', 'Ease between layer keys']] : []),
         ...(l && a.layers.length > 1
@@ -2256,6 +2308,7 @@ export async function panelAction(key, v, el) {
       ])
 
     case 'numericBody': {
+      if (!supportsNumericBody(a)) return
       const decimal = (name, title) => field(name, title, 1, 'number', 'min="0.7" max="1.3" step="0.01" required')
       return dialog('Custom body proportions', 'person-standing',
         field('name', 'Asset name', groupName(a).slice(0, 70) + ' proportions', 'text', 'required maxlength="96"') +
@@ -2434,11 +2487,30 @@ export async function panelAction(key, v, el) {
       return
     }
     case 'boneLimits': {
-      return dialog('Bone rotation limits', 'bone',
-        opts('boneId', 'Bone', a.skeleton.bones.map(({ id }) => [id, id])) +
-        split(num('min', 'Minimum degrees', -45, -360, 360), num('max', 'Maximum degrees', 45, -360, 360)) +
+      const bones = a.skeleton.bones, selected = preferredBone(a, l)
+      const degree = (key, title, value) => field(key, title, value, 'number', 'min="-360" max="360" step="any" required')
+      dialog('Bone rotation limits', 'bone',
+        opts('boneId', 'Bone', bones.map(({ id }) => [id, id]), selected) +
+        split(degree('min', 'Minimum degrees', -45), degree('max', 'Maximum degrees', 45)) +
         tick('disable', 'Remove limits', false), 'Save',
-        ({ boneId, min, max, disable }) => apply('skeleton.rotation_limits', { boneId, limits: disable ? null : { min, max } }))
+        async ({ boneId, min, max, disable }) => {
+          if (!disable && min > max) throw new Error(t('Minimum rotation cannot exceed maximum rotation'))
+          await apply('skeleton.rotation_limits', { boneId, limits: disable ? null : { min, max } })
+          rememberRigBone(a, boneId)
+        })
+      const form = $('dialog form'), syncDisabled = () => {
+        form.elements.min.disabled = form.elements.max.disabled = form.elements.disable.checked
+      }, fillLimits = () => {
+        const limits = bones.find(b => b.id === form.elements.boneId.value).rotationLimits
+        form.elements.min.value = limits?.min ?? -45
+        form.elements.max.value = limits?.max ?? 45
+        form.elements.disable.checked = !limits
+        syncDisabled()
+      }
+      form.elements.disable.onchange = syncDisabled
+      form.elements.boneId.onchange = fillLimits
+      fillLimits()
+      return
     }
     case 'lockFoot': {
       const chains = a.skeleton.chains.filter(({ id }) => id.endsWith('foot'))
@@ -2479,33 +2551,50 @@ export async function panelAction(key, v, el) {
       return
     }
     case 'addBone': {
-      const bones = a.skeleton?.bones ?? []
-      return dialog(
+      const bones = a.skeleton?.bones ?? [], selected = preferredBone(a, l)
+      const root = (a.anchor ?? [.5, 1]).map((v, i) => Math.round(v * [a.width, a.height][i]))
+      const [x, y] = bones.length ? childOffset(a, selected) : root
+      dialog(
         'Add bone', 'bone',
-        field('boneId', 'Bone ID', bones.length ? 'new-bone' : 'root', 'text', 'required maxlength="64"') +
-          (bones.length ? opts('parentId', 'Parent bone', bones.map(({ id }) => [id, id]), bones[0].id) : '') +
-          split(
-            num('x', 'Offset X', bones.length ? 0 : Math.floor(a.width / 2), -4096, 4096),
-            num('y', 'Offset Y', bones.length ? 0 : a.height - 1, -4096, 4096),
-          ),
+        info('Root coordinates are canvas pixels. Child offsets are relative to the parent bone.') +
+        field('boneId', 'Bone ID', bones.length ? 'new-bone' : 'root', 'text', 'required maxlength="64" pattern="[a-zA-Z0-9_-]+"') +
+          (bones.length ? opts('parentId', 'Parent bone', bones.map(({ id }) => [id, id]), selected) : '') +
+          split(num('x', 'Offset X', x, -4096, 4096), num('y', 'Offset Y', y, -4096, 4096)) +
+          (bones.length ? '<p id="rigParentPosition" class="muted"></p>' : ''),
         'Add bone',
-        ({ x, y, ...values }) => apply('skeleton.add_bone', { ...values, offset: [x, y] }),
+        async ({ x, y, ...values }) => {
+          await apply('skeleton.add_bone', { ...values, offset: [x, y] })
+          rememberRigBone(a, values.boneId)
+        },
       )
+      const form = $('dialog form')
+      if (bones.length) {
+        const showParent = (reset = false) => {
+          const p = form.elements.parentId.value, [px, py] = restPoint(a, p)
+          $('#rigParentPosition').textContent = t('Parent rest position: {x}, {y} px', { x: px, y: py })
+          if (reset) [form.elements.x.value, form.elements.y.value] = childOffset(a, p)
+        }
+        form.elements.parentId.onchange = () => showParent(true)
+        showParent()
+      }
+      return
     }
     case 'boneRest': {
       const bones = a.skeleton.bones
       dialog(
         'Edit rest offset', 'bone',
-        opts('boneId', 'Bone', bones.map(({ id }) => [id, id]), bones[0].id) +
-          split(num('x', 'Offset X', 0, -4096, 4096), num('y', 'Offset Y', 0, -4096, 4096)),
+        opts('boneId', 'Bone', bones.map(({ id }) => [id, id]), preferredBone(a, l)) +
+          split(num('x', 'Offset X', 0, -4096, 4096), num('y', 'Offset Y', 0, -4096, 4096)) + '<p id="rigRestPosition" class="muted"></p>',
         'Save',
-        ({ boneId, x, y }) => apply('skeleton.rest_pose', { boneId, offset: [x, y] }),
+        async ({ boneId, x, y }) => { await apply('skeleton.rest_pose', { boneId, offset: [x, y] }); rememberRigBone(a, boneId) },
       )
       const form = $('dialog form')
       const showRest = () => {
         const [x, y] = bones.find(({ id }) => id === form.elements.boneId.value).offset
         form.elements.x.value = Math.round(x)
         form.elements.y.value = Math.round(y)
+        const [px, py] = restPoint(a, form.elements.boneId.value)
+        $('#rigRestPosition').textContent = t('Bone rest position: {x}, {y} px', { x: px, y: py })
       }
       form.elements.boneId.onchange = showRest
       showRest()
@@ -2517,26 +2606,69 @@ export async function panelAction(key, v, el) {
         save: (mesh) => apply('skeleton.layer_mesh', { layerId: l.id, mesh }),
       })
     case 'bindBone': {
+      if (!l) return
       const current = a.skeleton.bindings.find(({ layerId }) => layerId === l.id)
-      const [x, y] = current?.pivot ?? [Math.floor(a.width / 2), Math.floor(a.height / 2)]
-      return dialog(
+      const selected = current?.boneId ?? preferredBone(a, l)
+      const [x, y] = current?.pivot ?? restPoint(a, selected)
+      dialog(
         'Bind layer to bone', 'link',
-        info(l.name) + opts('boneId', 'Bone', [['', 'Unbound'], ...a.skeleton.bones.map(({ id }) => [id, id])], current?.boneId ?? '') +
+        info(l.name) + info('Pivot is a source-canvas point. Selecting a different bone suggests its rest position.') +
+          opts('boneId', 'Bone', [['', 'Unbound'], ...a.skeleton.bones.map(({ id }) => [id, id])], selected) +
           split(num('x', 'Pivot X', Math.round(x), -4096, 4096), num('y', 'Pivot Y', Math.round(y), -4096, 4096)),
         'Save',
-        ({ boneId, x, y }) => apply('skeleton.bind_layer', { layerId: l.id, ...(boneId ? { boneId, pivot: [x, y] } : {}) }),
+        async ({ boneId, x, y }) => {
+          await apply('skeleton.bind_layer', { layerId: l.id, ...(boneId ? { boneId, pivot: [x, y] } : {}) })
+          if (boneId) rememberRigBone(a, boneId)
+        },
       )
+      const form = $('dialog form')
+      form.elements.boneId.onchange = () => {
+        const boneId = form.elements.boneId.value
+        if (!boneId) return
+        const [px, py] = current?.boneId === boneId ? current.pivot : restPoint(a, boneId)
+        form.elements.x.value = Math.round(px)
+        form.elements.y.value = Math.round(py)
+      }
+      return
     }
     case 'addIkChain': {
-      const bones = a.skeleton.bones.map(({ id }) => [id, id])
+      const triples = validIkTriples(a.skeleton)
+      if (!triples.length) return
+      const selected = preferredBone(a, l)
+      const chosen = triples.find(triple => triple.includes(selected)) ?? triples[0]
       return dialog(
         'Add IK chain', 'crosshair',
-        field('chainId', 'IK chain', 'new-chain', 'text', 'required') +
-          opts('upperId', 'Upper bone', bones) + opts('lowerId', 'Lower bone', bones) + opts('endId', 'End bone', bones) +
-          opts('bend', 'Bend direction', [['1', 'Positive'], ['-1', 'Negative']], '1'),
+        info('Choose three consecutive bones with nonzero segments. Already driven IK joints are excluded.') +
+        field('chainId', 'IK chain', 'new-chain', 'text', 'required maxlength="64" pattern="[a-zA-Z0-9_-]+"') +
+        opts('chain', 'Consecutive bones', triples.map(ids => [ids.join('|'), ids.join(' → ')]), chosen.join('|')) +
+        opts('bend', 'Bend direction', [['1', 'Positive'], ['-1', 'Negative']], '1'),
         'Add IK chain',
-        ({ bend, ...values }) => apply('skeleton.add_chain', { ...values, bend: Number(bend) }),
+        ({ bend, chainId, chain }) => {
+          const [upperId, lowerId, endId] = chain.split('|')
+          return apply('skeleton.add_chain', { chainId, upperId, lowerId, endId, bend: Number(bend) })
+        },
       )
+    }
+    case 'renameBone':
+    case 'renameChain': {
+      if (!a.skeleton || a.generator || a.approved) return
+      const isBone = key === 'renameBone', kind = isBone ? 'boneId' : 'chainId', next = isBone ? 'newBoneId' : 'newChainId'
+      const entries = isBone ? a.skeleton.bones : a.skeleton.chains
+      if (!entries.length) return
+      const linked = linkedDirectionSet(a), selected = isBone ? preferredBone(a, l) : entries[0].id
+      dialog(isBone ? 'Rename bone' : 'Rename IK chain', 'pencil',
+        opts(kind, isBone ? 'Bone' : 'IK chain', entries.map(({ id }) => [id, id]), selected) +
+        field(next, isBone ? 'New bone ID' : 'New IK chain ID', selected, 'text', 'required maxlength="64" pattern="[a-zA-Z0-9_-]+"') +
+        info('Renames the ID and all references without changing geometry or artwork.') +
+        (linked ? info('This character is linked. Renaming requires all views to change together.') + tick('linkedSet', 'Rename all linked directions together', false) : ''),
+        'Save', async values => {
+          if (linked && !values.linkedSet) throw new Error(t('Rename the complete linked direction set explicitly'))
+          await apply(isBone ? 'skeleton.rename_bone' : 'skeleton.rename_chain', values)
+          if (isBone) rememberRigBone(a, values[next])
+        })
+      const form = $('dialog form')
+      form.elements[kind].onchange = () => { form.elements[next].value = form.elements[kind].value }
+      return
     }
     case 'reuseSkeleton': {
       const templates = p.assets
@@ -2556,7 +2688,7 @@ export async function panelAction(key, v, el) {
       const bind = (name, label) => field(name, label, 0, 'number', 'min="-360" max="360" step="any" required')
       dialog(
         'Edit bone pose', 'bone',
-        opts('boneId', 'Bone', a.skeleton.bones.map(({ id }) => [id, id])) +
+        opts('boneId', 'Bone', a.skeleton.bones.map(({ id }) => [id, id]), preferredBone(a, l)) +
           split(bind('x', 'Offset X'), bind('y', 'Offset Y'), bind('degrees', 'Angle · degrees')),
         'Save', (pose) => apply('skeleton.pose', { index, ...pose }),
       )
@@ -2570,6 +2702,7 @@ export async function panelAction(key, v, el) {
       return
     }
     case 'ikTarget': {
+      if (!a.skeleton?.chains.length) return
       const index = s.frame
       dialog(
         'Edit IK target', 'crosshair',

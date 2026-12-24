@@ -193,22 +193,41 @@ function references(p) {
 function validateSkeleton(asset, layerIds) {
   if (!asset.skeleton) {
     check(!asset.poseLibrary?.length, 'Saved poses require a skeleton')
+    check(asset.frames.every(frame => !Object.keys(frame.bonePose ?? {}).length && !Object.keys(frame.ikTargets ?? {}).length),
+      'Frame skeletal channels require a skeleton')
     return
   }
   const { bones, chains, bindings } = asset.skeleton
-  const parents = new Map()
+  const parents = new Map(), byId = new Map()
   for (const bone of bones) {
-    // Parents precede children in the serialized hierarchy.
-    check(!parents.has(bone.id) && (!bone.parentId || parents.has(bone.parentId)), 'Invalid skeleton hierarchy')
+    // The authoring API creates one root, then children of existing bones.
+    // Preserve that same invariant for portable input; parent order also
+    // rules out cycles without an unbounded traversal.
+    check(!parents.has(bone.id) &&
+      (parents.size ? !!bone.parentId && parents.has(bone.parentId) : bone.parentId === undefined),
+      'Invalid skeleton hierarchy: exactly one root and parents before children are required')
     parents.set(bone.id, bone.parentId)
+    byId.set(bone.id, bone)
   }
-  const chainIds = new Set()
+  const chainIds = new Set(), driven = new Set()
   for (const chain of chains) {
     check(
       !chainIds.has(chain.id) && parents.get(chain.lowerId) === chain.upperId && parents.get(chain.endId) === chain.lowerId,
       'Invalid skeleton IK chain',
     )
+    // Match skeleton.add_chain: each rotationally driven joint has a
+    // single IK owner, and the two rest links must have measurable length.
+    // End-effectors can be roots of other chains; only upper/lower joints
+    // are driven by this chain.
+    check([chain.upperId, chain.lowerId].every(id => !driven.has(id)),
+      'A joint can be driven by only one IK chain')
+    check([chain.lowerId, chain.endId].every(id => {
+      const length = Math.hypot(...byId.get(id).offset)
+      return Number.isFinite(length) && length > 0
+    }), 'IK bones need nonzero finite rest lengths')
     chainIds.add(chain.id)
+    driven.add(chain.upperId)
+    driven.add(chain.lowerId)
   }
   const boundLayers = new Set()
   for (const binding of bindings) {

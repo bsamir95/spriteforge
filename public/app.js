@@ -3,7 +3,7 @@ import { supportsModularSpan } from './modular-span-panel.js'
 import { openReferenceWindow } from './reference-window.js'
 import { mirrorPoints, pencilPoints } from './draw-geometry.js'
 import { renderFirstUse } from './guidance.js'
-import { panelAction } from './panels.js'
+import { panelAction, supportsNumericBody } from './panels.js'
 import { supportsComponentAssembly, supportsModularAssembly } from './component-assembly-panel.js'
 import { supportsPixelEffects } from './pixel-effects-panel.js'
 import { supportsNineSlice } from './nine-slice-panel.js'
@@ -381,7 +381,7 @@ function inspector() {
       ${a.artVersion ? B('remix', 'wand-sparkles', 'Change style', 'soft', 'Change style') : ''}
       ${a.generator?.motion === 'modular-study' && a.skeleton ? B('characterAppearance', 'shirt', 'Swap appearance', 'soft', 'Swap appearance') + B('hairPalette', 'palette', 'Map hair colors', 'outline', 'Map hair colors') : a.source === 'Character template' && a.generator?.revision === 2 ? B('characterVariant', 'user-round', 'Create character variant', 'soft', 'Create character variant') : ''}
       ${a.generator?.motion === 'modular-study' && a.skeleton && (!a.generator.bodyShape || a.generator.bodyShape === 'standard') ? B('bodyVariant', 'person-standing', 'Create body variant', 'outline', 'Create body variant') : ''}
-      ${a.skeleton?.bones.some(({ id }) => id === 'hips') ? B('numericBody', 'person-standing', 'Custom body proportions', 'outline', 'Custom body proportions') : ''}
+      ${supportsNumericBody(a) ? B('numericBody', 'person-standing', 'Custom body proportions', 'outline', 'Custom body proportions') : ''}
       ${a.generator?.motion === 'modular-study' && a.skeleton ? B('secondaryMotion', 'wind', 'Secondary motion', 'outline', 'Secondary motion') : ''}
       ${a.directionSet && Object.values(a.directionSet.members).includes(a.id) ? `<div class="row direction-nav">${directionEntries(a).map(([direction, id]) => B('open:' + id, '', directionLabels[direction] || direction, id === a.id ? 'active' : 'outline', directionLabels[direction] || direction)).join('')}</div>` + (a.generator?.motion === 'modular-study' ? B('directionAppearance', 'shirt', 'Swap appearance in all directions', 'soft', 'Swap appearance in all directions') : '') + B('duplicateDirectionSet', 'copy', 'Duplicate all directions', 'outline', 'Duplicate all directions') : ''}
       ${B('duplicate', 'copy', 'Duplicate asset', 'outline', 'Duplicate asset')}
@@ -436,6 +436,7 @@ function dock() {
         <select id="playbackRate" aria-label="${esc(t('Preview speed'))}">${playbackRates.map((rate) =>
           `<option value="${rate}"${rate === s.playbackRate ? ' selected' : ''}>${rate}×</option>`).join('')}</select>
       </label>
+      ${!a.approved || a.skeleton ? B('rigMenu', 'bone', 'Rig tools', 'outline', 'Rig') : ''}
       <button type="button" data-do="frameSelectionMode" aria-pressed="${s.frameSelectionMode}">${esc(t('Select frames'))}</button>
       ${s.frameSelection.size ? B('editSelected', 'layers', 'Edit selected frames', 'soft', 'Edit selected frames') +
         B('clearFrameSelection', 'x', 'Clear frame selection') : ''}

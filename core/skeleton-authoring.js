@@ -1,10 +1,13 @@
-import { asset, edit, frameIndex, id, label, point, register, result, tools, z } from './registry.js'
+import { asset, edit, frameIndex, id, label, point, register, result, tools, update, z } from './registry.js'
 import { check } from './raster.js'
-import { findAsset } from './store.js'
+import { editable, findAsset } from './store.js'
 import { clipOrder } from './clips.js'
 import { poseLibrarySchema, rotationLimitsSchema } from './rig-pose-schema.js'
-import { radians, skeletonContacts, solveSkeleton } from './skeleton.js'
+import { orderedIkChains, radians, skeletonContacts, solveSkeleton } from './skeleton.js'
 import { retargetBody } from './body-profile.js'
+import { directionSetMembers } from './direction-set.js'
+import { validateGameMetadata } from './game-metadata.js'
+import { validateLayerMesh } from './layer-mesh-schema.js'
 
 edit(
   'skeleton.add_bone',
@@ -75,6 +78,105 @@ edit(
     check([lowerId, endId].every((id) => Math.hypot(...bones.get(id).offset) > 0), 'IK bones need nonzero lengths')
     rig.chains.push({ id: chainId, upperId, lowerId, endId, bend })
   },
+)
+
+// Renaming is a symbolic topology edit, not reparenting or rebinding: every
+// reference is migrated in place without changing geometry, layer order or pixels.
+function validateRenameReferences(a) {
+  const rig = a.skeleton
+  check(rig, 'Create a skeleton first')
+  const bones = new Map()
+  for (const bone of rig.bones) {
+    check(!bones.has(bone.id) && (!bone.parentId || bones.has(bone.parentId)), 'Invalid skeleton hierarchy')
+    bones.set(bone.id, bone)
+  }
+  const chains = new Set()
+  for (const chain of rig.chains) {
+    check(!chains.has(chain.id) && bones.has(chain.upperId) &&
+      bones.get(chain.lowerId)?.parentId === chain.upperId &&
+      bones.get(chain.endId)?.parentId === chain.lowerId, 'Invalid skeleton IK chain')
+    chains.add(chain.id)
+  }
+  const layers = new Set(a.layers.map(l => l.id)), bound = new Set()
+  for (const binding of rig.bindings) {
+    check(layers.has(binding.layerId) && !bound.has(binding.layerId) && bones.has(binding.boneId),
+      'Invalid skeleton layer binding')
+    if (binding.mesh) validateLayerMesh(a, binding, binding.mesh)
+    bound.add(binding.layerId)
+  }
+  for (const frame of [...a.frames, ...(a.poseLibrary ?? [])]) {
+    check(Object.keys(frame.bonePose ?? {}).every(key => bones.has(key)), 'Frame or saved pose refers to a missing bone')
+    check(Object.keys(frame.ikTargets ?? {}).every(key => chains.has(key)), 'Frame or saved pose refers to a missing IK chain')
+    orderedIkChains(rig, frame.ikTargets)
+  }
+  validateGameMetadata(a)
+}
+function renameKey(record, before, after) {
+  if (!record || !Object.hasOwn(record, before)) return record
+  return Object.fromEntries(Object.entries(record).map(([key, value]) => [key === before ? after : key, value]))
+}
+function renameRigIds({p}, a, kind, before, after, linkedSet) {
+  check(before !== after, 'Choose a different ID')
+  check(!a.directionSet || linkedSet, 'Rename the complete linked direction set explicitly')
+  check(a.directionSet || !linkedSet, 'Choose a linked directional character')
+  const members = linkedSet ? directionSetMembers(p, a.id).assets : [a]
+  // Validate every member before editing any. Generator role IDs also drive
+  // procedural appearance and motion tools, so only authored rigs are supported.
+  for (const member of members) {
+    editable(member)
+    check(!member.generator, 'Generator-owned rig IDs are semantic; use an authored custom rig')
+    validateRenameReferences(member)
+    const entries = kind === 'bone' ? member.skeleton.bones : member.skeleton.chains
+    check(entries.some(item => item.id === before), 'Choose an existing ' + kind + ' on every selected view')
+    check(!entries.some(item => item.id === after), 'The new ' + kind + ' ID already exists')
+  }
+  for (const member of members) {
+    const rig = member.skeleton, frames = [...member.frames, ...(member.poseLibrary ?? [])]
+    if (kind === 'bone') {
+      const rename = value => value === before ? after : value
+      for (const bone of rig.bones) {
+        bone.id = rename(bone.id)
+        if (bone.parentId === before) bone.parentId = after
+      }
+      for (const chain of rig.chains)
+        for (const key of ['upperId', 'lowerId', 'endId']) chain[key] = rename(chain[key])
+      for (const binding of rig.bindings) {
+        binding.boneId = rename(binding.boneId)
+        if (binding.mesh) binding.mesh.boneId = rename(binding.mesh.boneId)
+      }
+      for (const frame of frames) {
+        if (frame.bonePose) frame.bonePose = renameKey(frame.bonePose, before, after)
+        for (const target of Object.values(frame.ikTargets ?? {}))
+          if (!Array.isArray(target) && target.boneId === before) target.boneId = after
+      }
+      for (const socket of member.gameSockets ?? [])
+        if (socket.boneId === before) socket.boneId = after
+    } else {
+      rig.chains.find(chain => chain.id === before).id = after
+      for (const frame of frames)
+        if (frame.ikTargets) frame.ikTargets = renameKey(frame.ikTargets, before, after)
+    }
+    validateRenameReferences(member)
+    // edit() updates the selected asset once; the other linked assets share the
+    // same project transaction and must receive their own asset revision.
+    if (member.id !== a.id) update(member)
+  }
+  return { renamed: { kind, before, after, assetIds: members.map(member => member.id) } }
+}
+
+edit(
+  'skeleton.rename_bone',
+  'Rename an authored bone and all dependent references without changing geometry or pixels. Linked characters require linkedSet=true to rename all views atomically. Generator-owned IDs are not supported.',
+  { boneId: id, newBoneId: id, linkedSet: z.boolean().optional() },
+  { boneId: 'foot', newBoneId: 'left-foot' },
+  (c, { boneId, newBoneId, linkedSet }, a) => renameRigIds(c, a, 'bone', boneId, newBoneId, linkedSet),
+)
+edit(
+  'skeleton.rename_chain',
+  'Rename an authored IK chain and its frame and saved-pose targets without changing geometry or pixels. Linked characters require linkedSet=true to rename all views atomically. Generator-owned IDs are not supported.',
+  { chainId: id, newChainId: id, linkedSet: z.boolean().optional() },
+  { chainId: 'foot', newChainId: 'left-foot' },
+  (c, { chainId, newChainId, linkedSet }, a) => renameRigIds(c, a, 'chain', chainId, newChainId, linkedSet),
 )
 
 register(

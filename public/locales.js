@@ -5469,5 +5469,23 @@ export const translations = {
   "Mirror both axes": ["Hər iki ox üzrə güzgülə", "Отразить по обеим осям"],
   "Mirror X axis": ["Güzgüləmə X oxu", "Ось X отражения"],
   "Mirror Y axis": ["Güzgüləmə Y oxu", "Ось Y отражения"],
-  "Mirror axes use integer or half-pixel coordinates. Blank uses the layer center.": ["Güzgü oxları tam və ya yarım piksel koordinatlarından istifadə edir. Boş xana qatın mərkəzini bildirir.", "Оси отражения задаются в целых или половинных пикселях. Пустое поле означает центр слоя."]
+  "Mirror axes use integer or half-pixel coordinates. Blank uses the layer center.": ["Güzgü oxları tam və ya yarım piksel koordinatlarından istifadə edir. Boş xana qatın mərkəzini bildirir.", "Оси отражения задаются в целых или половинных пикселях. Пустое поле означает центр слоя."],
+  "Rig tools": ["Skelet alətləri", "Инструменты скелета"],
+  "Rig": ["Skelet", "Скелет"],
+  "Root coordinates are canvas pixels. Child offsets are relative to the parent bone.": ["Kökün koordinatları kanvas pikselləridir. Övlad sümüyünün ofseti üst sümüyə nisbətəndir.", "Координаты корня — пиксели холста. Смещение дочерней кости относительно родительской."],
+  "Parent rest position: {x}, {y} px": ["Üst sümüyün ilkin mövqeyi: {x}, {y} px", "Исходная позиция родителя: {x}, {y} пк"],
+  "Bone rest position: {x}, {y} px": ["Sümüyün ilkin mövqeyi: {x}, {y} px", "Исходная позиция кости: {x}, {y} пк"],
+  "Pivot is a source-canvas point. Selecting a different bone suggests its rest position.": ["Pivot mənbə kanvasında nöqtədir. Başqa sümüyü seçdikdə onun ilkin mövqeyi təklif olunur.", "Опора — точка исходного холста. При выборе другой кости предлагается её исходная позиция."],
+  "Choose three consecutive bones with nonzero segments. Already driven IK joints are excluded.": ["Sıfır olmayan hissəli üç ardıcıl sümük seçin. Artıq IK ilə idarə olunan oynaqlar istisna edilir.", "Выберите три последовательные кости с ненулевыми сегментами. Уже управляемые IK суставы исключены."],
+  "Consecutive bones": ["Ardıcıl sümüklər", "Последовательные кости"],
+  "Minimum rotation cannot exceed maximum rotation": ["Minimum dönmə maksimumdan böyük ola bilməz", "Минимальный поворот не может превышать максимальный"],
+  "Rename bone": ["Sümüyün adını dəyiş", "Переименовать кость"],
+  "Rename IK chain": ["IK zəncirinin adını dəyiş", "Переименовать цепь IK"],
+  "New bone ID": ["Yeni sümük ID-si", "Новый ID кости"],
+  "New IK chain ID": ["Yeni IK zəncir ID-si", "Новый ID цепи IK"],
+  "Renames the ID and all references without changing geometry or artwork.": ["Həndəsə və rəsmi dəyişmədən ID-ni və bütün istinadları yeniləyir.", "Переименовывает ID и все ссылки без изменения геометрии или рисунка."],
+  "This character is linked. Renaming requires all views to change together.": ["Bu personajın görünüşləri bağlıdır. Ad dəyişikliyi bütün görünüşlərə eyni anda tətbiq edilməlidir.", "Виды персонажа связаны. Переименование требует одновременного изменения всех видов."],
+  "Rename all linked directions together": ["Bütün bağlı istiqamətlərin adını birlikdə dəyiş", "Переименовать все связанные направления вместе"],
+  "Rename the complete linked direction set explicitly": ["Bütün bağlı istiqamətlərin adını dəyişməyi açıq seçin", "Явно выберите переименование всего связанного набора направлений"]
+
 }

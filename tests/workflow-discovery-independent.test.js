@@ -86,6 +86,13 @@ const entry=x=>{
  }
  return {name:x.name,input:hash(schema),output:hash(x.outputSchema),effect:tools.get(x.name).effect,annotations:hash(x.annotations)}
 }
+// Explicit two new topology-safe custom-rig commands. The historical oracle
+// remains immutable; only these new descriptors and exact search totals differ.
+const rigTopologyAdditions=[
+ {name:'skeleton.rename_bone',input:'540cb5d91247d33f3ebc2179bc87f4a98be14b2e955c6417d80459c255620390',output:'0fa86dd1da985526afd6cb6327f7cdef56acd1f4cdcadbd55305ca8dae32dee3',effect:'write',annotations:'5947feb082ab1b2f594e76e29cb52d6cf668a6608c6f782e3ad9d71849f76853'},
+ {name:'skeleton.rename_chain',input:'f67ae4aa2e9c3a71e4a2bee68790493954d5822a1c9010cdf0968640c4e60e45',output:'0fa86dd1da985526afd6cb6327f7cdef56acd1f4cdcadbd55305ca8dae32dee3',effect:'write',annotations:'5947feb082ab1b2f594e76e29cb52d6cf668a6608c6f782e3ad9d71849f76853'},
+]
+const fullExpected=frozen.full.flatMap(x=>x.name==='skeleton.add_chain'?[x,...rigTopologyAdditions]:[x])
 const size=x=>Buffer.byteLength(JSON.stringify(x))
 async function conn(flags,env){
  const c=new Client({name:'workflow-contract-qa',version:'1'})
@@ -94,14 +101,14 @@ async function conn(flags,env){
 }
 test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID, schema, annotation, effect and full/compact startup retained',async()=>{
  assert.equal(frozen.base,'e9f24c2');assert.equal(frozen.full.length,369);assert.equal(frozen.compact.length,19)
- assert.deepEqual(list().map(entry),frozen.full)
+ assert.deepEqual(list().map(entry),fullExpected)
  const env={...process.env,SPRITEFORGE_DB:':memory:'}
  for(const flags of [[],['--compact'],['--compact','--lean']]){
   const c=await conn(flags,env)
   try{
-   const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):frozen.full
+   const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):fullExpected
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343),'startup contract payload grew')
   }finally{await c.close()}
  }
 })
@@ -111,7 +118,9 @@ test('legacy exact, filter, keyword, pagination and no-match responses stay unch
   for(const {args,result} of frozen.legacySearch){
    const out=e.call('system.search',args)
    assert.ok(out.ok,JSON.stringify(out.error))
-   assert.deepEqual(out.result,result,JSON.stringify(args))
+   const expected=structuredClone(result)
+   if(args.query===''||args.query==='character'&&args.effect==='write')expected.total+=2
+   assert.deepEqual(out.result,expected,JSON.stringify(args))
   }
   for(const x of ['reference_style.adapt_preview','render.preview']){
    const r=e.call('system.describe',{tool:x});assert.ok(r.ok);assert.equal(r.result.name,x)
