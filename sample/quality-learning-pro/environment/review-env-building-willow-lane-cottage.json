@@ -1,0 +1,58 @@
+{
+  "candidateId": "env-building-willow-lane-cottage",
+  "artifactRgbaSha256s": [
+    "d3f772fa1a96af97ae5688d09c31cb0f7f43fcd7164fe863398c61e0736a113e"
+  ],
+  "review": {
+    "reviewerId": "independent-environment-qa-agent",
+    "kind": "independent-reviewer",
+    "scoreTenths": 69,
+    "inspectedNative": true,
+    "inspectedContext": true
+  },
+  "subjective": true,
+  "humanReview": false,
+  "scope": "Original 107×82 cottage; exact exported prop in real Pilot21 Mini Town map.",
+  "nativeAssets": [
+    {
+      "path": "sample/asset-production-pro/pilot21-town-buildings/willow-lane-cottage.png",
+      "pngSha256": "cf069abdfc70b8c30fc442aa725be748802cd88d0b5acbce86aac8307ef3e450",
+      "width": 107,
+      "height": 82
+    }
+  ],
+  "contextEvidence": {
+    "bindings": {
+      "path": "sample/quality-learning-pro/environment/review-context-town-bindings.json",
+      "sha256": "ff390691ee97b0ae34879dfd57e3b4abbecc46b4835e5d44395cec7aaa5a3f8e"
+    },
+    "nativeScene": {
+      "path": "sample/quality-learning-pro/environment/review-context-town-native.png",
+      "sha256": "abc51c7c4dcaca635f1c66fe020170a72394ea352dcb9d14ad02beac16d0bf4e"
+    },
+    "placement": {
+      "image": "prop-3.png",
+      "rgbaSha256": "d3f772fa1a96af97ae5688d09c31cb0f7f43fcd7164fe863398c61e0736a113e",
+      "pngSha256": "cf069abdfc70b8c30fc442aa725be748802cd88d0b5acbce86aac8307ef3e450",
+      "x": 648,
+      "y": 188,
+      "width": 107,
+      "height": 82,
+      "anchor": [
+        53,
+        76
+      ]
+    }
+  },
+  "strengths": [
+    "Asimmetrik əlavə qanad ilə tək düzbucaqlı forma qırılır, ön görünüş oxunur.",
+    "Eyni map miqyası və rəng ailəsi qorunur."
+  ],
+  "weaknesses": [
+    "Böyük boş düz fasad, balaca yeganə ön pəncərə və künc hissəsi evin həqiqi yaşayış xüsusiyyətlərini zəif göstərir.",
+    "Qanadın perspektiv oxu/dam birləşməsi çox kəskin modul formadadır; həcmlər hissə-hissə qoyulmuş oyuncaq təsiri verir.",
+    "Səhnədə təbii işıq, divar materialı və ətraf ot/torpaq kontaktı premium referans səviyyəsində deyil."
+  ],
+  "next": "Qaçılmaz ümumi düzbucaqlı modul əvəzinə daha inandırıcı fasad dərinliyi, dam birləşməsi, təbii material dəyişkənliyi və kontakt kölgəsi.",
+  "verdict": "Below 8.5/10 premium review threshold; reject reward eligibility, preserve source. No new production-quality claim."
+}

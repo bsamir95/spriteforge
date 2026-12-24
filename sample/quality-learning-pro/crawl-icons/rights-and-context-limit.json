@@ -1,0 +1,19 @@
+{
+  "author": "Dungeon Crawl Stone Soup artists",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "officialRelease": "https://github.com/crawl/tiles/tree/a6ea1655db5c044829d9eea19a232fa6fcac87b0/releases/Nov-2015",
+  "licenseLedger": {
+    "path": "sample/material-data-pro/LICENSES.md",
+    "sha256": "82aaa2ceeedfdfffbd2f8ea69a08dd3050c8f960e09f31384e0f27721b57dff1"
+  },
+  "officialReadme": "https://github.com/crawl/tiles/blob/a6ea1655db5c044829d9eea19a232fa6fcac87b0/README.md",
+  "officialReadmeSha256": "b278580bc67fd1035d04c356a74b6efb94a802eea39b63da88777b99ebc08c16",
+  "unknownLicenseList": "https://github.com/crawl/tiles/blob/a6ea1655db5c044829d9eea19a232fa6fcac87b0/TILES_UNDER_UNKNOWN_LICENSE.md",
+  "unknownLicenseListSha256": "e0c16a00493cd00b11829174ea3c961165322e189b0e5f415edc49e5fee7442c",
+  "inventoryRenderer": "https://github.com/crawl/crawl/blob/0.17.0/crawl-ref/source/tilereg-inv.cc",
+  "inventoryRendererSha256": "398ffd17ef02fe291d6d123da4f2b24dc291c9e55500b867d81a5d992b132ade",
+  "inventoryContextLimitation": "Source review shows official InventoryRegion draws TILE_ITEM_SLOT. The official CC0 export excludes slot.png, slot_eq.png, slot_eq_cursed.png for unclear rights and does not contain them. The official screenshot page describes version 0.14, not exact 2015 source item appearances. No exact authorized native inventory screenshot/sheet found; no substitute artificial context or score generated.",
+  "officialScreenshotPage": "https://crawl.develz.org/wordpress/screenshots",
+  "sourceRole": "crawl=train only; DawnLike test untouched; no unknown-license images downloaded or redistributed."
+}

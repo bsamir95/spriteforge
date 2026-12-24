@@ -1,0 +1,94 @@
+{
+  "candidateId": "reward-icon-idylwild-cloth_robe",
+  "artifactRgbaSha256s": [
+    "0873cbcac62fbdcc7dce98f3292086f4d221b1d8054549e3b13bb793ea07dc77"
+  ],
+  "sourceMemberSha256": "3533468ad7d76f8c2a4364b396d40e348fc5406ef0d9e0ba44a913fe064cf511",
+  "sourceMember": "cloth_robe.png",
+  "materialManifestId": "idylwild-cloth_robe",
+  "family": "idylwild/robe",
+  "groupId": "idylwild",
+  "role": "train",
+  "license": "CC0-1.0",
+  "artist": "Idylwild",
+  "metrics": {
+    "visible": 589,
+    "opaque": 589,
+    "partialAlpha": 0,
+    "alphaDistribution": {
+      "0": 435,
+      "255": 589
+    },
+    "bounds": [
+      1,
+      0,
+      29,
+      32
+    ],
+    "components8": 1,
+    "largestComponent": 589,
+    "edgeContact": true,
+    "paletteColors": 9
+  },
+  "checks": {
+    "silhouetteReadability": {
+      "passed": true,
+      "scope": "Connected native silhouette measured plus independent visual legibility in both contexts; not terrain/game-world shape.",
+      "visualFinding": "The waist, splayed arms, sleeves and flared hem establish a recognisable garment, with continuous folds describing draped fabric rather than a flat cutout."
+    },
+    "scaleConsistency": {
+      "passed": true,
+      "scope": "Exact original 32px decoded member, exact native source sheet cell, no resampling. Inventory icon framing only, not character/world scale.",
+      "sourceCell": [
+        2,
+        0
+      ],
+      "edgeContact": true
+    },
+    "materialConsistency": {
+      "passed": true,
+      "scope": "Independent visible material impression within this artist's inventory style. Not model ground-truth material segmentation.",
+      "intendedMaterial": "cloth",
+      "visualFinding": "The waist, splayed arms, sleeves and flared hem establish a recognisable garment, with continuous folds describing draped fabric rather than a flat cutout.",
+      "uncertainty": null
+    },
+    "inventoryReadability": {
+      "passed": true,
+      "scope": "Independently inspected full original pack and native 32px item on dark and pale inventory-style slots; not a live game UI playtest.",
+      "visualFinding": "Readable in native context with an inventory gutter. It fills the whole 32px height, so an unguttered packing could look crowded; no claim of verified outside-canvas shape."
+    }
+  },
+  "review": {
+    "reviewerId": "independent-icon-reviewer",
+    "kind": "independent-reviewer",
+    "scoreTenths": 85,
+    "inspectedNative": true,
+    "inspectedContext": true
+  },
+  "reviewRationale": "The waist, splayed arms, sleeves and flared hem establish a recognisable garment, with continuous folds describing draped fabric rather than a flat cutout.",
+  "reviewLimitations": "Readable in native context with an inventory gutter. It fills the whole 32px height, so an unguttered packing could look crowded; no claim of verified outside-canvas shape.",
+  "context": {
+    "nativeSourceSheet": {
+      "path": "sample/quality-learning-pro/icons/armory-original-sheet.png",
+      "sha256": "c68a4104857ce0f012761b0839f4510b676bc2ba201a02dd957e2242b429363e"
+    },
+    "nativeSheetCell": [
+      2,
+      0
+    ],
+    "fullOriginalSheetAt2x": {
+      "path": "sample/quality-learning-pro/icons/armory-source-context-2x.png",
+      "sha256": "cc4a315eab9a7f403f346c2808879657eda132e4e0687a01ae08423738342edc"
+    },
+    "nativeInventorySlotBoard": {
+      "path": "sample/quality-learning-pro/icons/selected-inventory-context-1x.png",
+      "sha256": "ba1e34071b4be1f7414737229a98b554b0de4a61975ff344e1f5a3b700b72434"
+    },
+    "comparisonAt4x": {
+      "path": "sample/quality-learning-pro/icons/selected-inventory-context-4x.png",
+      "sha256": "213ee066b72d4b630e51b1fa25f6eef064576a70dddfb8fb741be56274c3b4ec"
+    },
+    "slot": 7
+  },
+  "assessmentScope": "Original external item-icon reference only. Subjective independent review in 0.3-point increments; no score calculated from metrics. No training label changes, no premium/world-art claims."
+}

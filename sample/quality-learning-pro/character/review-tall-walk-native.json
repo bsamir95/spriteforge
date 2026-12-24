@@ -1,0 +1,53 @@
+{
+  "candidateId": "tall-walk-native",
+  "artifactRgbaSha256s": [
+    "5b6207167a0eba00c8754a321d56825614417147d81c6618aca12b0a0a10c861",
+    "25c210f8396a39e95d83e25779187ea0c1d1f23cd9c23420fbc4a99dfd5d1f0f",
+    "4c224c38184ea736a2008b083daba09a5e458da1c516c5134ce1949945a9f63f",
+    "6e07454b18870f1bd262ab8a4343c850386586c5a0cfbe034bc9d0e389fcb44b",
+    "acfca496f7d11a5bde4ce301d63a18af094446717ffb1a36eae736a5e0025134",
+    "0272ef4a2ff8a06aca26ceae170fd67d8c3d977be8aea19c61d505868a953dc5",
+    "04d81a322342629493656a804cb1c11cb44a536cf5fad707af358943f1e516e6",
+    "853449b90b80f65e4d24f6866d1337df5da8edc1190d40f24714c43d0d9d2d4b"
+  ],
+  "review": {
+    "reviewerId": "environment-independent-visual-qa",
+    "kind": "independent-reviewer",
+    "scoreTenths": 60,
+    "inspectedNative": true,
+    "inspectedContext": true
+  },
+  "nativeBoard": {
+    "path": "sample/quality-learning-pro/character/review-tall-walk-native-1x.png",
+    "sha256": "55f8c9cb8200a7de26501d8f9909ecf9b78dd1b92030530076744eb402d9d4e9"
+  },
+  "nearest4xReviewBoard": {
+    "path": "sample/quality-learning-pro/character/review-tall-walk-native-4x.png",
+    "sha256": "3039d8199b30575604d970de6876c84b5774cd32a5f39bdeb233b9dfe7246ddd"
+  },
+  "contextMatches": [
+    {
+      "path": "sample/character-profile-motion-pro/evidence/runtime/right-walk-native.png",
+      "sha256": "e3b8f6fb01fe074812bb01d58bfb347b8b8228890ff1ddf0f2b27aabb074d3d1",
+      "artifactIndex": 1,
+      "nativeTopLeft": [
+        185,
+        135
+      ],
+      "opaquePixelsExact": 166,
+      "nativeSceneDimensions": [
+        384,
+        320
+      ]
+    }
+  ],
+  "previousEngineEvidence": {
+    "path": "sample/character-profile-motion-pro/evidence/runtime/proof.json",
+    "sha256": "e0082d4c8852368144de1e7ff2f9141c2eeb5280e7e4c13d2e97270b0352051c"
+  },
+  "notesAz": "Səkkiz sağa-yeriş kadrının hər biri ayrıca oxunur; lakin uzun və dar bədən, kiçik ayaq ayrılığı, profil başın və qolların müstəvi görünməsi proporsiya problemini saxlayır. Xəritədə personaj çox incə və zəif ifadəlidir. Əvvəlki istifadəçi rədd etdiyi prototip kimi qalır, premium deyil.",
+  "limitationsAz": "Kadr ardıcıllığı və bir faktiki oyun içi kadrı yoxlanıb; yeni canlı animasiya icrası aparılmayıb. İstifadəçi qəbulunun əvəzi deyil.",
+  "manualSubjectiveReview": true,
+  "notUserApproval": true,
+  "notAutoTraining": true
+}

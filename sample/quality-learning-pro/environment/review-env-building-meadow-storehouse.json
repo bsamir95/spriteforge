@@ -1,0 +1,58 @@
+{
+  "candidateId": "env-building-meadow-storehouse",
+  "artifactRgbaSha256s": [
+    "3288713727f4e093d11f93a63a7454c402f3084860da291720ef5dc818b3478d"
+  ],
+  "review": {
+    "reviewerId": "independent-environment-qa-agent",
+    "kind": "independent-reviewer",
+    "scoreTenths": 75,
+    "inspectedNative": true,
+    "inspectedContext": true
+  },
+  "subjective": true,
+  "humanReview": false,
+  "scope": "Original 137×94 storehouse; exact exported prop in real Pilot21 Mini Town map.",
+  "nativeAssets": [
+    {
+      "path": "sample/asset-production-pro/pilot21-town-buildings/meadow-storehouse.png",
+      "pngSha256": "16519c499aac66dccc6b6363bc3436a6f1c9a9bcbfa2ced2b34531ad8557090d",
+      "width": 137,
+      "height": 94
+    }
+  ],
+  "contextEvidence": {
+    "bindings": {
+      "path": "sample/quality-learning-pro/environment/review-context-town-bindings.json",
+      "sha256": "ff390691ee97b0ae34879dfd57e3b4abbecc46b4835e5d44395cec7aaa5a3f8e"
+    },
+    "nativeScene": {
+      "path": "sample/quality-learning-pro/environment/review-context-town-native.png",
+      "sha256": "abc51c7c4dcaca635f1c66fe020170a72394ea352dcb9d14ad02beac16d0bf4e"
+    },
+    "placement": {
+      "image": "prop-2.png",
+      "rgbaSha256": "3288713727f4e093d11f93a63a7454c402f3084860da291720ef5dc818b3478d",
+      "pngSha256": "16519c499aac66dccc6b6363bc3436a6f1c9a9bcbfa2ced2b34531ad8557090d",
+      "x": 130,
+      "y": 430,
+      "width": 137,
+      "height": 94,
+      "anchor": [
+        68,
+        88
+      ]
+    }
+  },
+  "strengths": [
+    "Əsas korpus, əlavə qanad və ön terras fərqli struktur yaradır; digər evlərdən daha uzun siluet oxunur.",
+    "Torpaq yolu girişə bağlanır; daş və taxta bölgüsü ayrı görünür."
+  ],
+  "weaknesses": [
+    "Eyni maili dam örtüyü və bərabər ritmli divar zolaqları hələ süni maket təsiri verir.",
+    "Ön giriş həddən artıq uzun düz terras kimi görünür; həcmin yerdə oturuşu daha dolğun əlaqə istəyir.",
+    "Anbar funksiyasını ciddi fərqləndirən böyük işçi girişi və istifadə izləri çatmır; pəncərələr dekorativ şablona yaxın."
+  ],
+  "next": "Konstruksiya içində anbara xas giriş/daş-taxta kontaktını, dama işıq və funksional fərqləndirici elementləri artır.",
+  "verdict": "Below 8.5/10 premium review threshold; reject reward eligibility, preserve source. No new production-quality claim."
+}

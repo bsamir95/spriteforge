@@ -1,0 +1,47 @@
+{
+  "candidateId": "crawl-icon-crawl-14-crystal",
+  "artifactRgbaSha256s": [
+    "5c59054e1ddff565612d63dc61866b365268d8aecda0301f9163613c59e15182"
+  ],
+  "materialManifestId": "crawl-14",
+  "family": "crawl/crystal",
+  "groupId": "crawl",
+  "role": "train",
+  "sourceFile": "releases/Nov-2015/item/misc/misc_crystal.png",
+  "sourceSha256": "b76687f69e2b01f253dd7059be7fcc8dbc4211f9ea1f9d723d27e17590f2afbf",
+  "checks": {
+    "silhouetteReadability": {
+      "passed": true,
+      "scope": "Isolated native observation only, not source inventory context; item appears recognisable. Component count is descriptive, not a rejection threshold.",
+      "finding": "Isolated blue glowing orb-like shape reads as a magical object; precise crystal vs glass material is ambiguous."
+    },
+    "scaleConsistency": {
+      "passed": true,
+      "scope": "Exact native 32×32 source file only; no context scale or padding claims."
+    },
+    "materialConsistency": {
+      "passed": null,
+      "scope": "Visible impression in isolated native item; no model-ground-truth claim."
+    },
+    "inventoryReadability": {
+      "passed": null,
+      "scope": "No exact permitted source inventory context; abstain, no visual approval."
+    }
+  },
+  "nativeObserved": true,
+  "contextObserved": false,
+  "visualScore": null,
+  "metrics": {
+    "visible": 496,
+    "partialAlpha": 495,
+    "colors": 380,
+    "components8": 1,
+    "bounds": [
+      2,
+      0,
+      30,
+      27
+    ]
+  },
+  "limitation": "No original source inventory context; no substitute padded board, no reward attestation."
+}

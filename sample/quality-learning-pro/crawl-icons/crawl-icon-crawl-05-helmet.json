@@ -1,0 +1,47 @@
+{
+  "candidateId": "crawl-icon-crawl-05-helmet",
+  "artifactRgbaSha256s": [
+    "700cbbee99914eb8bbc7ea54c33218bc3a7ca5866bf75b4a94ed09af0190fa7d"
+  ],
+  "materialManifestId": "crawl-05",
+  "family": "crawl/helmet",
+  "groupId": "crawl",
+  "role": "train",
+  "sourceFile": "releases/Nov-2015/item/armour/headgear/helmet1.png",
+  "sourceSha256": "07d20bad5505785c51f1e34c076af4a79527143d32946eca1ed072e57cb8257c",
+  "checks": {
+    "silhouetteReadability": {
+      "passed": true,
+      "scope": "Isolated native observation only, not source inventory context; item appears recognisable. Component count is descriptive, not a rejection threshold.",
+      "finding": "Isolated silver/grey helmet shell and dark face opening read as metal; narrow small-scale rim."
+    },
+    "scaleConsistency": {
+      "passed": true,
+      "scope": "Exact native 32×32 source file only; no context scale or padding claims."
+    },
+    "materialConsistency": {
+      "passed": true,
+      "scope": "Visible impression in isolated native item; no model-ground-truth claim."
+    },
+    "inventoryReadability": {
+      "passed": null,
+      "scope": "No exact permitted source inventory context; abstain, no visual approval."
+    }
+  },
+  "nativeObserved": true,
+  "contextObserved": false,
+  "visualScore": null,
+  "metrics": {
+    "visible": 399,
+    "partialAlpha": 0,
+    "colors": 123,
+    "components8": 1,
+    "bounds": [
+      6,
+      7,
+      22,
+      23
+    ]
+  },
+  "limitation": "No original source inventory context; no substitute padded board, no reward attestation."
+}

@@ -1,0 +1,94 @@
+{
+  "candidateId": "reward-icon-idylwild-wheat",
+  "artifactRgbaSha256s": [
+    "94c513df6554d03382f1fd14ade8cf2752751fd7c03d1c0f54be20e93abc898d"
+  ],
+  "sourceMemberSha256": "f26a4439300b194edc88e67a40812e09c1e7260d9bbee727f2e955b796fec0a3",
+  "sourceMember": "wheat.png",
+  "materialManifestId": "idylwild-wheat",
+  "family": "idylwild/wheat",
+  "groupId": "idylwild",
+  "role": "train",
+  "license": "CC0-1.0",
+  "artist": "Idylwild",
+  "metrics": {
+    "visible": 280,
+    "opaque": 280,
+    "partialAlpha": 0,
+    "alphaDistribution": {
+      "0": 744,
+      "255": 280
+    },
+    "bounds": [
+      2,
+      1,
+      27,
+      29
+    ],
+    "components8": 1,
+    "largestComponent": 280,
+    "edgeContact": false,
+    "paletteColors": 6
+  },
+  "checks": {
+    "silhouetteReadability": {
+      "passed": true,
+      "scope": "Connected native silhouette measured plus independent visual legibility in both contexts; not terrain/game-world shape.",
+      "visualFinding": "The bundled stalks and clustered golden heads create an unmistakable harvesting-item silhouette without relying on its orange/brown outline."
+    },
+    "scaleConsistency": {
+      "passed": true,
+      "scope": "Exact original 32px decoded member, exact native source sheet cell, no resampling. Inventory icon framing only, not character/world scale.",
+      "sourceCell": [
+        5,
+        3
+      ],
+      "edgeContact": false
+    },
+    "materialConsistency": {
+      "passed": true,
+      "scope": "Independent visible material impression within this artist's inventory style. Not model ground-truth material segmentation.",
+      "intendedMaterial": "vegetation",
+      "visualFinding": "The bundled stalks and clustered golden heads create an unmistakable harvesting-item silhouette without relying on its orange/brown outline.",
+      "uncertainty": null
+    },
+    "inventoryReadability": {
+      "passed": true,
+      "scope": "Independently inspected full original pack and native 32px item on dark and pale inventory-style slots; not a live game UI playtest.",
+      "visualFinding": "Readable against dark and light slots. Fine one-pixel stems become less emphatic on pale backgrounds, preventing a higher score."
+    }
+  },
+  "review": {
+    "reviewerId": "independent-icon-reviewer",
+    "kind": "independent-reviewer",
+    "scoreTenths": 85,
+    "inspectedNative": true,
+    "inspectedContext": true
+  },
+  "reviewRationale": "The bundled stalks and clustered golden heads create an unmistakable harvesting-item silhouette without relying on its orange/brown outline.",
+  "reviewLimitations": "Readable against dark and light slots. Fine one-pixel stems become less emphatic on pale backgrounds, preventing a higher score.",
+  "context": {
+    "nativeSourceSheet": {
+      "path": "sample/quality-learning-pro/icons/inventory-original-sheet.png",
+      "sha256": "af628e521ac169b308c6ce334e9e4a8cad081e0770f2d26106e87a622aa68b47"
+    },
+    "nativeSheetCell": [
+      5,
+      3
+    ],
+    "fullOriginalSheetAt2x": {
+      "path": "sample/quality-learning-pro/icons/inventory-source-context-2x.png",
+      "sha256": "66b398b45efd7cb24da05a9c9feb48ea8de510030a13d2070ab58a70b66ca6d9"
+    },
+    "nativeInventorySlotBoard": {
+      "path": "sample/quality-learning-pro/icons/selected-inventory-context-1x.png",
+      "sha256": "ba1e34071b4be1f7414737229a98b554b0de4a61975ff344e1f5a3b700b72434"
+    },
+    "comparisonAt4x": {
+      "path": "sample/quality-learning-pro/icons/selected-inventory-context-4x.png",
+      "sha256": "213ee066b72d4b630e51b1fa25f6eef064576a70dddfb8fb741be56274c3b4ec"
+    },
+    "slot": 2
+  },
+  "assessmentScope": "Original external item-icon reference only. Subjective independent review in 0.3-point increments; no score calculated from metrics. No training label changes, no premium/world-art claims."
+}

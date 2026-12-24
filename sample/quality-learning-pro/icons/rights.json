@@ -1,0 +1,40 @@
+{
+  "author": "Idylwild",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "publisherPagesChecked": [
+    "https://opengameart.org/content/idylwilds-inventory",
+    "https://opengameart.org/content/idylwilds-armory"
+  ],
+  "publisherPublicationDate": "2025-01-01",
+  "rightsScope": "Both original publisher pages explicitly carry CC0 and permission to reuse, including commercial purposes. Attribution retained voluntarily. No claim of author endorsement.",
+  "sources": [
+    {
+      "name": "inventory",
+      "archive": {
+        "source": "idylwild",
+        "path": "sample/material-learning-quality-pro/originals/idylwild-inventory.zip",
+        "downloadUrl": "https://opengameart.org/sites/default/files/idylwilds_inventory.zip",
+        "sha256": "ecf73c5d795eb94e409dc361fad51c78b5c640fe44eb44b13e55e572eecca5de"
+      },
+      "nativeSheet": {
+        "path": "sample/quality-learning-pro/icons/inventory-original-sheet.png",
+        "sha256": "af628e521ac169b308c6ce334e9e4a8cad081e0770f2d26106e87a622aa68b47"
+      }
+    },
+    {
+      "name": "armory",
+      "archive": {
+        "source": "idylwild",
+        "path": "sample/material-learning-quality-pro/originals/idylwild-armory.zip",
+        "downloadUrl": "https://opengameart.org/sites/default/files/idylwilds_armory.zip",
+        "sha256": "738c7559fa82f23c4cd3de8b98f4431c2a16db8a33e869c04cd3013b6ec7d2db"
+      },
+      "nativeSheet": {
+        "path": "sample/quality-learning-pro/icons/armory-original-sheet.png",
+        "sha256": "c68a4104857ce0f012761b0839f4510b676bc2ba201a02dd957e2242b429363e"
+      }
+    }
+  ],
+  "reviewBoundary": "Only Idylwild train-domain nominations used as candidate examples; original full sheets used only as visual inventory context. No validation/test examples examined. External art, not made by SpriteForge."
+}

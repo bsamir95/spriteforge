@@ -1,0 +1,47 @@
+{
+  "candidateId": "crawl-icon-crawl-08-coins",
+  "artifactRgbaSha256s": [
+    "27b55686a9a731ced828241c8e2937528fb5e5cb9c817101f169f3529e64902a"
+  ],
+  "materialManifestId": "crawl-08",
+  "family": "crawl/coins",
+  "groupId": "crawl",
+  "role": "train",
+  "sourceFile": "releases/Nov-2015/item/gold/04.png",
+  "sourceSha256": "cfafd9371ef27c67dfa19f12c07d3b6e6eb4b56d425d13536b459991cc2185a0",
+  "checks": {
+    "silhouetteReadability": {
+      "passed": true,
+      "scope": "Isolated native observation only, not source inventory context; item appears recognisable. Component count is descriptive, not a rejection threshold.",
+      "finding": "Separate gold discs are recognisable as a coin arrangement; intentionally disconnected components are not a defect."
+    },
+    "scaleConsistency": {
+      "passed": true,
+      "scope": "Exact native 32×32 source file only; no context scale or padding claims."
+    },
+    "materialConsistency": {
+      "passed": true,
+      "scope": "Visible impression in isolated native item; no model-ground-truth claim."
+    },
+    "inventoryReadability": {
+      "passed": null,
+      "scope": "No exact permitted source inventory context; abstain, no visual approval."
+    }
+  },
+  "nativeObserved": true,
+  "contextObserved": false,
+  "visualScore": null,
+  "metrics": {
+    "visible": 346,
+    "partialAlpha": 0,
+    "colors": 8,
+    "components8": 1,
+    "bounds": [
+      1,
+      5,
+      30,
+      23
+    ]
+  },
+  "limitation": "No original source inventory context; no substitute padded board, no reward attestation."
+}

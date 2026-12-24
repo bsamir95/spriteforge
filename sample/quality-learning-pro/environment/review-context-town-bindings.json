@@ -1,0 +1,69 @@
+{
+  "scope": "Earlier real Pilot21 native map, recovered from own saved archive, not newly generated or edited. Exact candidate PNG and RGBA in exported Godot package; no new runtime execution claim.",
+  "sourceArchiveName": "SpriteForge-Pilot21-Mini-Town.zip",
+  "sourceArchiveSha256": "b9409a8ae3d04e08f027ff043cceed571853c9f458d0e8eb7524a70e5dc99962",
+  "godotArchiveSha256": "761b93a9e529789c3ebbd977baf422df9a31e549c40e461c2aa8a1e5ef8d5339",
+  "priorProof": {
+    "path": "sample/asset-production-pro/pilot21-town/proof.json",
+    "sha256": "727572860055b1b7f2ff30f59ea904c6b83b8ee73924b58a7851e7ef05145f09"
+  },
+  "nativeMap": {
+    "path": "sample/quality-learning-pro/environment/review-context-town-native.png",
+    "sha256": "abc51c7c4dcaca635f1c66fe020170a72394ea352dcb9d14ad02beac16d0bf4e"
+  },
+  "exportedSceneJsonSha256": "bdf9fc3303e310ebc178b0f84537a1fef1435b10861153a28ef88eb714fd7c4d",
+  "props": {
+    "env-native-rock": {
+      "image": "prop-27.png",
+      "rgbaSha256": "937797c95c3902932d2424a7d039f17baaa8e40e972e631de52669c6db172536",
+      "pngSha256": "2eb3ba9adf42482f7b3f097d2773c374a63442830e4524ac5cdd0327c7b43609",
+      "x": 66,
+      "y": 215,
+      "width": 40,
+      "height": 32,
+      "anchor": [
+        20,
+        25
+      ]
+    },
+    "env-building-alder-market-house": {
+      "image": "prop-1.png",
+      "rgbaSha256": "8ecd3d95def19a0f460e137e2d8e96f042d9ec2149e958356ad2ef4a8299f774",
+      "pngSha256": "34b402d0667e6168250417fedc9c09a2b88c4aa49c3546700d1cb10385d6e256",
+      "x": 320,
+      "y": 180,
+      "width": 119,
+      "height": 93,
+      "anchor": [
+        59,
+        87
+      ]
+    },
+    "env-building-meadow-storehouse": {
+      "image": "prop-2.png",
+      "rgbaSha256": "3288713727f4e093d11f93a63a7454c402f3084860da291720ef5dc818b3478d",
+      "pngSha256": "16519c499aac66dccc6b6363bc3436a6f1c9a9bcbfa2ced2b34531ad8557090d",
+      "x": 130,
+      "y": 430,
+      "width": 137,
+      "height": 94,
+      "anchor": [
+        68,
+        88
+      ]
+    },
+    "env-building-willow-lane-cottage": {
+      "image": "prop-3.png",
+      "rgbaSha256": "d3f772fa1a96af97ae5688d09c31cb0f7f43fcd7164fe863398c61e0736a113e",
+      "pngSha256": "cf069abdfc70b8c30fc442aa725be748802cd88d0b5acbce86aac8307ef3e450",
+      "x": 648,
+      "y": 188,
+      "width": 107,
+      "height": 82,
+      "anchor": [
+        53,
+        76
+      ]
+    }
+  }
+}

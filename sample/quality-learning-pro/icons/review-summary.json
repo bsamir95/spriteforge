@@ -1,0 +1,136 @@
+{
+  "reviewerId": "independent-icon-reviewer",
+  "producerId": "idylwild-original-artist",
+  "license": "CC0-1.0",
+  "candidateMappings": [
+    {
+      "candidateId": "reward-icon-idylwild-log",
+      "materialManifestId": "idylwild-log",
+      "familyId": "idylwild-log",
+      "groupId": "idylwild",
+      "role": "train",
+      "scoreTenths": 88,
+      "alphaPolicy": "preserve",
+      "partialAlpha": 5,
+      "edgeContact": false,
+      "materialConsistency": true,
+      "nativeSheetCell": [
+        5,
+        1
+      ]
+    },
+    {
+      "candidateId": "reward-icon-idylwild-wheat",
+      "materialManifestId": "idylwild-wheat",
+      "familyId": "idylwild-wheat",
+      "groupId": "idylwild",
+      "role": "train",
+      "scoreTenths": 85,
+      "alphaPolicy": "binary",
+      "partialAlpha": 0,
+      "edgeContact": false,
+      "materialConsistency": true,
+      "nativeSheetCell": [
+        5,
+        3
+      ]
+    },
+    {
+      "candidateId": "reward-icon-idylwild-iron_ingot",
+      "materialManifestId": "idylwild-iron_ingot",
+      "familyId": "idylwild-ingot",
+      "groupId": "idylwild",
+      "role": "train",
+      "scoreTenths": 88,
+      "alphaPolicy": "binary",
+      "partialAlpha": 0,
+      "edgeContact": false,
+      "materialConsistency": true,
+      "nativeSheetCell": [
+        1,
+        1
+      ]
+    },
+    {
+      "candidateId": "reward-icon-idylwild-urn",
+      "materialManifestId": "idylwild-urn",
+      "familyId": "idylwild-urn",
+      "groupId": "idylwild",
+      "role": "train",
+      "scoreTenths": 82,
+      "alphaPolicy": "binary",
+      "partialAlpha": 0,
+      "edgeContact": false,
+      "materialConsistency": null,
+      "nativeSheetCell": [
+        0,
+        4
+      ]
+    },
+    {
+      "candidateId": "reward-icon-idylwild-apple",
+      "materialManifestId": "idylwild-apple",
+      "familyId": "idylwild-food",
+      "groupId": "idylwild",
+      "role": "train",
+      "scoreTenths": 85,
+      "alphaPolicy": "binary",
+      "partialAlpha": 0,
+      "edgeContact": false,
+      "materialConsistency": true,
+      "nativeSheetCell": [
+        2,
+        3
+      ]
+    },
+    {
+      "candidateId": "reward-icon-idylwild-mushroom",
+      "materialManifestId": "idylwild-mushroom",
+      "familyId": "idylwild-fungus",
+      "groupId": "idylwild",
+      "role": "train",
+      "scoreTenths": 88,
+      "alphaPolicy": "binary",
+      "partialAlpha": 0,
+      "edgeContact": false,
+      "materialConsistency": true,
+      "nativeSheetCell": [
+        1,
+        3
+      ]
+    },
+    {
+      "candidateId": "reward-icon-idylwild-cloth_robe",
+      "materialManifestId": "idylwild-cloth_robe",
+      "familyId": "idylwild-robe",
+      "groupId": "idylwild",
+      "role": "train",
+      "scoreTenths": 85,
+      "alphaPolicy": "binary",
+      "partialAlpha": 0,
+      "edgeContact": true,
+      "materialConsistency": true,
+      "nativeSheetCell": [
+        2,
+        0
+      ]
+    },
+    {
+      "candidateId": "reward-icon-idylwild-platemail_helmet",
+      "materialManifestId": "idylwild-platemail_helmet",
+      "familyId": "idylwild-plate-helmet",
+      "groupId": "idylwild",
+      "role": "train",
+      "scoreTenths": 85,
+      "alphaPolicy": "binary",
+      "partialAlpha": 0,
+      "edgeContact": false,
+      "materialConsistency": true,
+      "nativeSheetCell": [
+        1,
+        4
+      ]
+    }
+  ],
+  "scope": "8 distinct original external icon families. Native size and actual source pack context inspected; synthetic inventory slots for contrast, not terrain/world proof. Below-cutoff urn retained as a negative visual review. No validation/test images examined."
+}

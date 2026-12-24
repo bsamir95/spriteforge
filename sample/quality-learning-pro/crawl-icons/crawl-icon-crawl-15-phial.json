@@ -1,0 +1,47 @@
+{
+  "candidateId": "crawl-icon-crawl-15-phial",
+  "artifactRgbaSha256s": [
+    "43805ca20583eb8e49f04982cdbf52a681f8dfe18c35b0c63c35e2d00cab12b0"
+  ],
+  "materialManifestId": "crawl-15",
+  "family": "crawl/glassy-phial",
+  "groupId": "crawl",
+  "role": "train",
+  "sourceFile": "releases/Nov-2015/item/misc/misc_phial.png",
+  "sourceSha256": "eae25762e0aaa58a3d2c021d9a244b21b5ba114b8a1b5221c96769fb43738a66",
+  "checks": {
+    "silhouetteReadability": {
+      "passed": true,
+      "scope": "Isolated native observation only, not source inventory context; item appears recognisable. Component count is descriptive, not a rejection threshold.",
+      "finding": "Isolated cyan-blue diagonal vial is recognisable; glass, liquid, and glow details are not independently separable here."
+    },
+    "scaleConsistency": {
+      "passed": true,
+      "scope": "Exact native 32×32 source file only; no context scale or padding claims."
+    },
+    "materialConsistency": {
+      "passed": null,
+      "scope": "Visible impression in isolated native item; no model-ground-truth claim."
+    },
+    "inventoryReadability": {
+      "passed": null,
+      "scope": "No exact permitted source inventory context; abstain, no visual approval."
+    }
+  },
+  "nativeObserved": true,
+  "contextObserved": false,
+  "visualScore": null,
+  "metrics": {
+    "visible": 272,
+    "partialAlpha": 104,
+    "colors": 21,
+    "components8": 1,
+    "bounds": [
+      4,
+      4,
+      25,
+      25
+    ]
+  },
+  "limitation": "No original source inventory context; no substitute padded board, no reward attestation."
+}

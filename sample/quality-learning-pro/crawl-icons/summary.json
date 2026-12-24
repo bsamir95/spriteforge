@@ -1,0 +1,45 @@
+{
+  "candidates": [
+    {
+      "candidateId": "crawl-icon-crawl-04-robe",
+      "materialManifestId": "crawl-04",
+      "nativeContextOnly": "isolated",
+      "visualScore": null,
+      "sourceRole": "train"
+    },
+    {
+      "candidateId": "crawl-icon-crawl-05-helmet",
+      "materialManifestId": "crawl-05",
+      "nativeContextOnly": "isolated",
+      "visualScore": null,
+      "sourceRole": "train"
+    },
+    {
+      "candidateId": "crawl-icon-crawl-08-coins",
+      "materialManifestId": "crawl-08",
+      "nativeContextOnly": "isolated",
+      "visualScore": null,
+      "sourceRole": "train"
+    },
+    {
+      "candidateId": "crawl-icon-crawl-14-crystal",
+      "materialManifestId": "crawl-14",
+      "nativeContextOnly": "isolated",
+      "visualScore": null,
+      "sourceRole": "train"
+    },
+    {
+      "candidateId": "crawl-icon-crawl-15-phial",
+      "materialManifestId": "crawl-15",
+      "nativeContextOnly": "isolated",
+      "visualScore": null,
+      "sourceRole": "train"
+    }
+  ],
+  "decision": "Four quarantine for missing exact inventory context and independent visual review. Crystal rejects the current <=256-color pixel-contract budget (380 native RGB, 495/496 visible partial alpha), which is appropriate for a separate effect-like item rather than strict pixel-art reward. No new gold examples.",
+  "gateStatus": {
+    "quarantine": 4,
+    "reject": 1,
+    "rewarded-train": 0
+  }
+}

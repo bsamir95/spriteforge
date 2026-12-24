@@ -1,0 +1,53 @@
+{
+  "candidateId": "orchard-walk-native",
+  "artifactRgbaSha256s": [
+    "6bbba8ffb8e4f2d37fb5a1b56df5b6f0a0d87bb26542ccfa06bdefb268bafc21",
+    "201ecd31b45010076f3d3a90d0efcd2f56416c1e9cccfcf17c8104e37eeb914e",
+    "1680575df6d4b7e47bb6651be65618f30814b182de387a7c0145d23ca48bb796",
+    "581450ea6466f8eff9c3bf3efbec14199cfb5e8bb14bef62ef434b956008f1e0",
+    "15fe8fbd817f0ca64e7c0a10ce2ed9a05e6293db09dacb48cc3b25b3e55576a8",
+    "43c35f375decedd75b0e197a834f53a59182fbe25bf69aa7d8397cad0ee4de47",
+    "5ac046bb25e3fc1045d7f8d03c9812a9b844b658f50add5a9af30f51ce5fe72e",
+    "fd9d1b2ee537e75208d8bf0fe2545b2830713877da54766468560ee3d58568fe"
+  ],
+  "review": {
+    "reviewerId": "environment-independent-visual-qa",
+    "kind": "independent-reviewer",
+    "scoreTenths": 75,
+    "inspectedNative": true,
+    "inspectedContext": true
+  },
+  "nativeBoard": {
+    "path": "sample/quality-learning-pro/character/review-orchard-walk-native-1x.png",
+    "sha256": "b2a63a7bef57f38c09620bb807d548d1336972390cfa33960b265f3043fd9b04"
+  },
+  "nearest4xReviewBoard": {
+    "path": "sample/quality-learning-pro/character/review-orchard-walk-native-4x.png",
+    "sha256": "f1a0ed9caa2b01acdce2ef43faed744713678e5d14bb03deb0d3d4cc44eccbcb"
+  },
+  "contextMatches": [
+    {
+      "path": "sample/character-final-visual-pro/evidence/engine/right-walk-native.png",
+      "sha256": "c359ec568765a5ad7440322d8794ece695d3e4dbc32f642e98777a12c6eb7132",
+      "artifactIndex": 1,
+      "nativeTopLeft": [
+        200,
+        135
+      ],
+      "opaquePixelsExact": 218,
+      "nativeSceneDimensions": [
+        384,
+        320
+      ]
+    }
+  ],
+  "previousEngineEvidence": {
+    "path": "sample/character-final-visual-pro/evidence/engine/phaser-proof.json",
+    "sha256": "cf1d64f2a795882c2a1cbf5e00d14ba661e844c73aa280cdff1fb3af1a6fd5d4"
+  },
+  "notesAz": "Şlyapa və çanta profilində tanınır, qara kontur palitrası xəritə ilə əsasən uyğun gəlir. Ayaqlar bütün səkkiz kadrda qorunur. Yana baxışda bədənin qollarla üst-üstə düşməsi və dar siluet, nisbətən uzun ayaqlar; şlyapa və bədən yuxarı-aşağı hərəkətinin bəzi fazaları sərt görünür. Native xəritə ölçüsündə aydın işçi obrazıdır, amma premium animasiya deyil.",
+  "limitationsAz": "Səkkiz sağa-yeriş kadrı və faktiki Phaser görüntüsü yoxlanıb; əvvəlki playback qeydi mövcuddur, bu yeni canlı icra və bütün istiqamətlər üzrə animasiya rəyi deyil.",
+  "manualSubjectiveReview": true,
+  "notUserApproval": true,
+  "notAutoTraining": true
+}

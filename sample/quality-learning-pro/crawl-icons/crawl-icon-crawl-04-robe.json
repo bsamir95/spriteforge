@@ -1,0 +1,47 @@
+{
+  "candidateId": "crawl-icon-crawl-04-robe",
+  "artifactRgbaSha256s": [
+    "38c1ad71664e278f9a8fc5de46443be0740974ec530790d33334ae619f99097e"
+  ],
+  "materialManifestId": "crawl-04",
+  "family": "crawl/belted-robe",
+  "groupId": "crawl",
+  "role": "train",
+  "sourceFile": "releases/Nov-2015/item/armour/robe1.png",
+  "sourceSha256": "b799ce6c3bc0a89bf7c4d41ab59efab1b20effca00eefbe56967bc5adbfc18a4",
+  "checks": {
+    "silhouetteReadability": {
+      "passed": true,
+      "scope": "Isolated native observation only, not source inventory context; item appears recognisable. Component count is descriptive, not a rejection threshold.",
+      "finding": "Isolated native silhouette reads as a belted garment; cloth folds are plausible without proving exact material semantics."
+    },
+    "scaleConsistency": {
+      "passed": true,
+      "scope": "Exact native 32×32 source file only; no context scale or padding claims."
+    },
+    "materialConsistency": {
+      "passed": true,
+      "scope": "Visible impression in isolated native item; no model-ground-truth claim."
+    },
+    "inventoryReadability": {
+      "passed": null,
+      "scope": "No exact permitted source inventory context; abstain, no visual approval."
+    }
+  },
+  "nativeObserved": true,
+  "contextObserved": false,
+  "visualScore": null,
+  "metrics": {
+    "visible": 622,
+    "partialAlpha": 55,
+    "colors": 102,
+    "components8": 1,
+    "bounds": [
+      2,
+      1,
+      30,
+      29
+    ]
+  },
+  "limitation": "No original source inventory context; no substitute padded board, no reward attestation."
+}

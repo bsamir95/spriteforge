@@ -1,0 +1,53 @@
+{
+  "candidateId": "orc-walk-native",
+  "artifactRgbaSha256s": [
+    "8e8ef9f67da9b32efe6185810219eb865fbbf8fb0ebf97aed4d2798edb61446b",
+    "bf614f68f5fb5d82d03f509ecb1948f3b6b68ab4713ded62241faf1fc256351b",
+    "995c25a134bff542977a8aabad0957dfb7fa79fd70514e6cc4ef27453f6f5ce7",
+    "669011e1b076ec7e9f45e17cd33e28e1484e46e81b3361d055d1617655924749",
+    "fa0b2dad5a1feeffc0e6d0d33c3f1bfbfbdcd60c3afe20ca390d8a00fb817998",
+    "bc2270a406420e59dbeb5aa49e4664342413c687b6b362bf48fd17dabf049678",
+    "3f7973a2e994b37a96d7d77e471df1a409afabd933e45bb3fdc366635ddd0627",
+    "ecc80f3ca3f7d056c67fc38253476e63720f81ec882af5f6fcbc8a1a062c5e5f"
+  ],
+  "review": {
+    "reviewerId": "environment-independent-visual-qa",
+    "kind": "independent-reviewer",
+    "scoreTenths": 75,
+    "inspectedNative": true,
+    "inspectedContext": true
+  },
+  "nativeBoard": {
+    "path": "sample/quality-learning-pro/character/review-orc-walk-native-1x.png",
+    "sha256": "669e0d725ed9facdb3ddbcf5019348e533c88de5f41102df1091ad070f417b51"
+  },
+  "nearest4xReviewBoard": {
+    "path": "sample/quality-learning-pro/character/review-orc-walk-native-4x.png",
+    "sha256": "a119155f0ebb5c662f52da3478b6e7a455f7f1d1fbb260eab15c296c7e02300a"
+  },
+  "contextMatches": [
+    {
+      "path": "sample/character-archetype-pro/scene/orc/right-walk-native.png",
+      "sha256": "588fc08b440eeb9f5606703862ef5ad8011723f6ff18d42597f49c1293c2bcca",
+      "artifactIndex": 1,
+      "nativeTopLeft": [
+        177,
+        136
+      ],
+      "opaquePixelsExact": 246,
+      "nativeSceneDimensions": [
+        384,
+        320
+      ]
+    }
+  ],
+  "previousEngineEvidence": {
+    "path": "sample/character-archetype-pro/scene/orc/phaser-proof.json",
+    "sha256": "18f7c78952aa558ae7e46d48a3391a98af2a9815720d867ad739028d9e5f68a8"
+  },
+  "notesAz": "Səkkiz sağa-yeriş kadrında baş və zireh sabitdir, ayaq və qollar itmir. Lakin ayaq addımının siluet amplitudu kiçik, ayaqların bir-birindən ayrılması məhdud, qolların hərəkəti azdır. Ön görünüşdəki güclü ork həcmi yan profildə zəifləyir. Oyunda işlək, lakin premium deyil.",
+  "limitationsAz": "Səkkiz sağa-yeriş kadrı və faktiki bir Phaser səhnəsi yoxlanılıb. Canlı playback yenidən işə salınmayıb. Əvvəlki 7.8 neytral arxetip balı ilə hərəkət balı fərqli sahələrdir.",
+  "manualSubjectiveReview": true,
+  "notUserApproval": true,
+  "notAutoTraining": true
+}

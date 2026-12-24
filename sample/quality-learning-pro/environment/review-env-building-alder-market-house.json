@@ -1,0 +1,58 @@
+{
+  "candidateId": "env-building-alder-market-house",
+  "artifactRgbaSha256s": [
+    "8ecd3d95def19a0f460e137e2d8e96f042d9ec2149e958356ad2ef4a8299f774"
+  ],
+  "review": {
+    "reviewerId": "independent-environment-qa-agent",
+    "kind": "independent-reviewer",
+    "scoreTenths": 72,
+    "inspectedNative": true,
+    "inspectedContext": true
+  },
+  "subjective": true,
+  "humanReview": false,
+  "scope": "Original 119×93 market house; exact exported prop in real Pilot21 Mini Town map.",
+  "nativeAssets": [
+    {
+      "path": "sample/asset-production-pro/pilot21-town-buildings/alder-market-house.png",
+      "pngSha256": "34b402d0667e6168250417fedc9c09a2b88c4aa49c3546700d1cb10385d6e256",
+      "width": 119,
+      "height": 93
+    }
+  ],
+  "contextEvidence": {
+    "bindings": {
+      "path": "sample/quality-learning-pro/environment/review-context-town-bindings.json",
+      "sha256": "ff390691ee97b0ae34879dfd57e3b4abbecc46b4835e5d44395cec7aaa5a3f8e"
+    },
+    "nativeScene": {
+      "path": "sample/quality-learning-pro/environment/review-context-town-native.png",
+      "sha256": "abc51c7c4dcaca635f1c66fe020170a72394ea352dcb9d14ad02beac16d0bf4e"
+    },
+    "placement": {
+      "image": "prop-1.png",
+      "rgbaSha256": "8ecd3d95def19a0f460e137e2d8e96f042d9ec2149e958356ad2ef4a8299f774",
+      "pngSha256": "34b402d0667e6168250417fedc9c09a2b88c4aa49c3546700d1cb10385d6e256",
+      "x": 320,
+      "y": 180,
+      "width": 119,
+      "height": 93,
+      "anchor": [
+        59,
+        87
+      ]
+    }
+  },
+  "strengths": [
+    "Dam, fasad, pəncərə və giriş 1× oxunur; yol girişlə həqiqətən əlaqələnir.",
+    "Layihə miqyasında personajın boyuna uyğun qapı və çəkilmiş yer kölgəsi var."
+  ],
+  "weaknesses": [
+    "Dam zolaqları və pəncərə/fasad ritmi eyni modulların təkrarı kimi hiss olunur.",
+    "Ön balaca damlı giriş və pilləkənlər tikilini maket görünüşünə yaxınlaşdırır; şəhər market funksiyası siluetdən tam seçilmir.",
+    "Divar səthləri çox düz, yan üz dərinliyi sadələşdirilmişdir; user-in rədd etdiyi generator evi estetikasından tam çıxmayıb."
+  ],
+  "next": "Mövcud konstruksiya qaydalarını saxla, real market silueti, fasad materialı, dam dərinliyi və qeyri-repetitiv giriş detalını ayrıca bədii pilotda yoxla.",
+  "verdict": "Below 8.5/10 premium review threshold; reject reward eligibility, preserve source. No new production-quality claim."
+}

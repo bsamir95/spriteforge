@@ -1,0 +1,113 @@
+{
+  "candidateId": "env-stone-gravel-varied",
+  "artifactRgbaSha256s": [
+    "c7ba4c598182d46da984cfe442bf1295e89be19a0b5962a0aa67be1d8b702f3d",
+    "517941dc6418dea1edf706c4960b87b73f15825c2eff590d0ed56494d91b7c0d",
+    "b013014f80071d37e1256b677c73caa8aad5766bea9931058a6823577b83c8f6",
+    "512afac79a7f97d6387653213a73df2d3d05384d6e775a60a71750aacfff3148"
+  ],
+  "review": {
+    "reviewerId": "independent-environment-qa-agent",
+    "kind": "independent-reviewer",
+    "scoreTenths": 69,
+    "inspectedNative": true,
+    "inspectedContext": true
+  },
+  "subjective": true,
+  "humanReview": false,
+  "scope": "Native 32×32 stone/gravel tile family and actual large/continuous path rendering only.",
+  "nativeAssets": [
+    {
+      "path": "sample/asset-production-pro/pilot11-quiet-materials/quiet-stone-a.png",
+      "pngSha256": "a40dc0f40f035c90b6c04ee117e41d248ff77fa9182fa35cd169cf69d6b2664c",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "path": "sample/asset-production-pro/pilot11-quiet-materials/quiet-stone-b.png",
+      "pngSha256": "4351284e2b6727cfd86c2413aa7d4260bd64eb1732817c8eac14ac59611a4a26",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "path": "sample/asset-production-pro/pilot11-quiet-materials/quiet-gravel-a.png",
+      "pngSha256": "6b86e6194349f767a047edea3092d05350ddeac312f831deaba46179c5befdb6",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "path": "sample/asset-production-pro/pilot11-quiet-materials/quiet-gravel-b.png",
+      "pngSha256": "7e0fd82cfe6270ddc46b5100988df12a22f5adc8be857e6fdd82a7cf81089395",
+      "width": 32,
+      "height": 32
+    }
+  ],
+  "contextEvidence": {
+    "scope": "Actual original 1024×1024 native material map verified against four crop bytes; actual continuous path authored rendering viewed. No mixed scene gameplay claim.",
+    "large": {
+      "path": "sample/asset-production-pro/pilot11-quiet-materials/stone-gravel-large-varied.png",
+      "sha256": "aa6e237956c8b2a9bb1e838aefc58b79d88ae7ab8ae7f45c3b21223d937c5c79"
+    },
+    "continuous": {
+      "path": "sample/asset-production-pro/pilot11-quiet-materials/stone-gravel-continuous-varied.png",
+      "sha256": "38d24f0cfc6fa8be1c7e847ef8daf61cf52900e615228f608698546e8b6025b3"
+    },
+    "crops": [
+      {
+        "path": "sample/quality-learning-pro/environment/env-stone-gravel-varied-0-0.png",
+        "pngSha256": "7da5f4c141e5c6e71aa984c7d472e05e07fdd9c722333f0cfe9538c1eb074c84",
+        "rgbaSha256": "ca48ace89503a39db1869206a81a688a261718a20294e3b5137e74adffa85016",
+        "crop": [
+          0,
+          0,
+          512,
+          512
+        ]
+      },
+      {
+        "path": "sample/quality-learning-pro/environment/env-stone-gravel-varied-512-0.png",
+        "pngSha256": "af8c85ab1bd67c6a2a66abf6d043289c8de87c54ddf431c7789be702815d686b",
+        "rgbaSha256": "78a5ae90fcec0cdf9c73bfe3d9008d5d4d8170661eec22a4b89e392a8bc3a5f9",
+        "crop": [
+          512,
+          0,
+          512,
+          512
+        ]
+      },
+      {
+        "path": "sample/quality-learning-pro/environment/env-stone-gravel-varied-0-512.png",
+        "pngSha256": "dc578a57148ab196c51faaf954767466ca566e5a4e829f00eaec5b6c9c830290",
+        "rgbaSha256": "3dbb12a566d1deb6cc5d68a6f18886a5081b404c9919b5a301c098779454410f",
+        "crop": [
+          0,
+          512,
+          512,
+          512
+        ]
+      },
+      {
+        "path": "sample/quality-learning-pro/environment/env-stone-gravel-varied-512-512.png",
+        "pngSha256": "417f0edbb622b3d616167530d105ba1eb371c22678a2a9ff28e5769958d494c1",
+        "rgbaSha256": "f2153b4429a2444b2ce3b3f42dad12d12bb5a29fe709b6bc479e1453cae4202e",
+        "crop": [
+          512,
+          512,
+          512,
+          512
+        ]
+      }
+    ]
+  },
+  "strengths": [
+    "Yaxın rənglər sakit səth yaradır; keçiddə açıq band və tikiş görünmür.",
+    "Əyri yol eyni native ölçünü qoruyur."
+  ],
+  "weaknesses": [
+    "Dörd tile 1× görünüşündə müxtəliflik məhduddur: çınqıl işarələri və daş tağları eyni periodik aralıqla təkrarlanır.",
+    "512×512 və əyri yol görünüşündə ritm hələ dekorativ şəbəkə kimi sezilir; daşın həcm və faset oxunaqlığı aşağıdır.",
+    "İki sahənin sərhədi kəskin və makro tile addımları qabarıqdır, materialların təbii qarşılaşması çatmır."
+  ],
+  "next": "Makro səviyyədə nizamsız detal fazaları, seyrək iri/kiçik material qruplaşmaları, keçid rənginin incə əlaqəsi; əlavə səs-küy yox.",
+  "verdict": "Below 8.5/10 premium review threshold; reject reward eligibility, preserve source. No new production-quality claim."
+}

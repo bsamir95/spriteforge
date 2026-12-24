@@ -1,0 +1,94 @@
+{
+  "candidateId": "reward-icon-idylwild-iron_ingot",
+  "artifactRgbaSha256s": [
+    "3e9fa14890b50ca2f30e4d783c675569dd53cb94ee1610532fc6e1408bb6687a"
+  ],
+  "sourceMemberSha256": "cc1a5b10fb064871a3d94d43af4691c000a1a54df323b27924bc4b8d72d5637d",
+  "sourceMember": "iron_ingot.png",
+  "materialManifestId": "idylwild-iron_ingot",
+  "family": "idylwild/ingot",
+  "groupId": "idylwild",
+  "role": "train",
+  "license": "CC0-1.0",
+  "artist": "Idylwild",
+  "metrics": {
+    "visible": 373,
+    "opaque": 373,
+    "partialAlpha": 0,
+    "alphaDistribution": {
+      "0": 651,
+      "255": 373
+    },
+    "bounds": [
+      4,
+      3,
+      24,
+      27
+    ],
+    "components8": 1,
+    "largestComponent": 373,
+    "edgeContact": false,
+    "paletteColors": 7
+  },
+  "checks": {
+    "silhouetteReadability": {
+      "passed": true,
+      "scope": "Connected native silhouette measured plus independent visual legibility in both contexts; not terrain/game-world shape.",
+      "visualFinding": "The top beveled plane, cold silver highlight and dark front/side plane make the cast-metal object convincing at 32px."
+    },
+    "scaleConsistency": {
+      "passed": true,
+      "scope": "Exact original 32px decoded member, exact native source sheet cell, no resampling. Inventory icon framing only, not character/world scale.",
+      "sourceCell": [
+        1,
+        1
+      ],
+      "edgeContact": false
+    },
+    "materialConsistency": {
+      "passed": true,
+      "scope": "Independent visible material impression within this artist's inventory style. Not model ground-truth material segmentation.",
+      "intendedMaterial": "metal",
+      "visualFinding": "The top beveled plane, cold silver highlight and dark front/side plane make the cast-metal object convincing at 32px.",
+      "uncertainty": null
+    },
+    "inventoryReadability": {
+      "passed": true,
+      "scope": "Independently inspected full original pack and native 32px item on dark and pale inventory-style slots; not a live game UI playtest.",
+      "visualFinding": "Unambiguous bar icon; differentiated from planks by facet-based metallic contrast. Other ingot metals share shape intentionally and need color or labels for exact metal type."
+    }
+  },
+  "review": {
+    "reviewerId": "independent-icon-reviewer",
+    "kind": "independent-reviewer",
+    "scoreTenths": 88,
+    "inspectedNative": true,
+    "inspectedContext": true
+  },
+  "reviewRationale": "The top beveled plane, cold silver highlight and dark front/side plane make the cast-metal object convincing at 32px.",
+  "reviewLimitations": "Unambiguous bar icon; differentiated from planks by facet-based metallic contrast. Other ingot metals share shape intentionally and need color or labels for exact metal type.",
+  "context": {
+    "nativeSourceSheet": {
+      "path": "sample/quality-learning-pro/icons/inventory-original-sheet.png",
+      "sha256": "af628e521ac169b308c6ce334e9e4a8cad081e0770f2d26106e87a622aa68b47"
+    },
+    "nativeSheetCell": [
+      1,
+      1
+    ],
+    "fullOriginalSheetAt2x": {
+      "path": "sample/quality-learning-pro/icons/inventory-source-context-2x.png",
+      "sha256": "66b398b45efd7cb24da05a9c9feb48ea8de510030a13d2070ab58a70b66ca6d9"
+    },
+    "nativeInventorySlotBoard": {
+      "path": "sample/quality-learning-pro/icons/selected-inventory-context-1x.png",
+      "sha256": "ba1e34071b4be1f7414737229a98b554b0de4a61975ff344e1f5a3b700b72434"
+    },
+    "comparisonAt4x": {
+      "path": "sample/quality-learning-pro/icons/selected-inventory-context-4x.png",
+      "sha256": "213ee066b72d4b630e51b1fa25f6eef064576a70dddfb8fb741be56274c3b4ec"
+    },
+    "slot": 3
+  },
+  "assessmentScope": "Original external item-icon reference only. Subjective independent review in 0.3-point increments; no score calculated from metrics. No training label changes, no premium/world-art claims."
+}

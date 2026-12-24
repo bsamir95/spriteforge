@@ -1,0 +1,77 @@
+{
+  "scope": "Native board reviewed; exact matching gameplay context unavailable; not visual attestation.",
+  "notScored": [
+    {
+      "candidateId": "compact-neutral-native",
+      "artifactRgbaSha256s": [
+        "7f18151f991420f372b22e9930bb2b00c09d2b231b3e14d377390ce74d58c5b1",
+        "ce0de5fa6f3d82f0fa853507dd5eaa3301f0dca0c7a755de580b8fad56cc0015",
+        "d77449f9d4e6c872ddf8ce44f02e7dff47f0ffa22519de337978a7f60b6a2041",
+        "b9c0da32514c9ff46dedc1c4d649607f2980a8ce98590546ac9a0441324191e0"
+      ],
+      "nativeBoard": {
+        "path": "sample/quality-learning-pro/character/review-compact-neutral-native-1x.png",
+        "sha256": "f6742fb45db52edcac0e281c127ed4710b7c970c9c5edb286795cd056fd64364"
+      },
+      "nearest4xReviewBoard": {
+        "path": "sample/quality-learning-pro/character/review-compact-neutral-native-4x.png",
+        "sha256": "f645d09d92296d141df0c448131ec16f8f01c675db138b36842ce1bf19979020"
+      },
+      "notesAz": "Native 1×/4× formalar baxılıb: çox sadə baş-gövdə oxunur, amma qollar və ayaqlar həddən artıq minimaldır. Bu dəqiq kadrların native oyun səhnəsi tapılmadı; əvvəlki istifadəçi rəddi qalır. Kontekst yoxlanmadan bal vermirəm."
+    },
+    {
+      "candidateId": "compact-walk-native",
+      "artifactRgbaSha256s": [
+        "89ff46167e28fbd6c551a0ef0d2c3dad683f784bf0bea78da6b0bbf6366627f9",
+        "3ca177af1e49ec73e1d616685742f206c6d13dc645605a390073bac3a6b6c710",
+        "3d54d069f6dd60a7ab7c27291fcd6214d63e3d3a67c3cbe49a9b0f79622d9560",
+        "bba69c5c4d8573c37f140be0b20fa09f9eb0fc3c3a6deb991f05ae2b505386eb"
+      ],
+      "nativeBoard": {
+        "path": "sample/quality-learning-pro/character/review-compact-walk-native-1x.png",
+        "sha256": "178713ede1453b114a46530bcb7b2a03c04c58ce3e8af8c1fdf8b1177097c146"
+      },
+      "nearest4xReviewBoard": {
+        "path": "sample/quality-learning-pro/character/review-compact-walk-native-4x.png",
+        "sha256": "92f3cff6444b8ce0838880d8a9cec0647e04a33e3c13ffa84824dc1532dcb8e1"
+      },
+      "notesAz": "Dörd kadrın sağa addımı oxunur, ancaq profil və ayaqlar çox nazik görünür; bu dəqiq animasiya kadrlarının native dünya səhnəsi tapılmadı. Əvvəlki prototip rəddi qalır; bal yoxdur."
+    },
+    {
+      "candidateId": "tall-neutral-native",
+      "artifactRgbaSha256s": [
+        "c43fd46f52f5f0f1a3f0e02a859ebff6b6da88b5e565a182a88bef27b6f97220",
+        "d014490f46f0a38d65b1bbf436e38839b575a0cad25c23740c0334aa51b70ad8",
+        "9f34ee6662659bee17c42813051bd232238aa160b7d8e33d24f6cb4f80a1fce6",
+        "5136583961126554e89bd0f6eed1f8ebfcd518166ff270cf3074d03dec9daa35"
+      ],
+      "nativeBoard": {
+        "path": "sample/quality-learning-pro/character/review-tall-neutral-native-1x.png",
+        "sha256": "e983c1f25bfefc9d40928ecee6494b93a4ce74cb89143ae3359afca0a5a32dc0"
+      },
+      "nearest4xReviewBoard": {
+        "path": "sample/quality-learning-pro/character/review-tall-neutral-native-4x.png",
+        "sha256": "28f87d1f6661f9ab53271c8d404354817a5ff1feb974a130b8681a240e00d03e"
+      },
+      "notesAz": "Native kadrlar və yaxın plan baxılıb; bədən ensiz, ayaqlar uzun, yan qol/gövdə ayrılığı zəifdir. Eyni personajın yürüş səhnəsi var, lakin dəqiq neytral kadrların world sübutu tapılmadı. Neytral sistemdə təsdiq verilmir."
+    },
+    {
+      "candidateId": "orchard-neutral-native",
+      "artifactRgbaSha256s": [
+        "5608c833b7c574b1b87d712ab3cd017c9d313991c363f231c1520e02ed19118a",
+        "77380e4c6a5c9510bc1a5b9df0fd97edd6b0edbc2a021c41cf6145818ba3d369",
+        "888e8776ff5a2ac24e1ef89ca948579e16a9325557be1adbca70a69f9dd8aa6a",
+        "47dcb41eb59de302f6af4d0690711dfbcce3dd53f3ec6ac467ace394c979a7c9"
+      ],
+      "nativeBoard": {
+        "path": "sample/quality-learning-pro/character/review-orchard-neutral-native-1x.png",
+        "sha256": "3c833bdb1dc1552f3dde9e1dc1eb5a7d60d7c63a71070dba550ca1bd7ce52cca"
+      },
+      "nearest4xReviewBoard": {
+        "path": "sample/quality-learning-pro/character/review-orchard-neutral-native-4x.png",
+        "sha256": "393b9b14ab80492a3eeefd2ed765870d8805e97fa759dbd8ae0a75ffe9f86820"
+      },
+      "notesAz": "Şlyapa, çanta, gövdə və ayaqlar tanınır, amma dəqiq neytral kadrların world kontekst uyğunluğu təsdiqlənməyib. Native 1×/4× baxış keçirilib, bal verilməyib."
+    }
+  ]
+}

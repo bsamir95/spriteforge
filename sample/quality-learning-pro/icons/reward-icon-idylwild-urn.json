@@ -1,0 +1,94 @@
+{
+  "candidateId": "reward-icon-idylwild-urn",
+  "artifactRgbaSha256s": [
+    "6a994d04189239ea7dd4369301250254e59ee4398ace6db0942595297077a8ee"
+  ],
+  "sourceMemberSha256": "cf98ed7c57351cd842353f70ee2211a42edd6f0e5bf57f44a3fe452a7f6e1b4d",
+  "sourceMember": "urn.png",
+  "materialManifestId": "idylwild-urn",
+  "family": "idylwild/urn",
+  "groupId": "idylwild",
+  "role": "train",
+  "license": "CC0-1.0",
+  "artist": "Idylwild",
+  "metrics": {
+    "visible": 424,
+    "opaque": 424,
+    "partialAlpha": 0,
+    "alphaDistribution": {
+      "0": 600,
+      "255": 424
+    },
+    "bounds": [
+      4,
+      4,
+      24,
+      26
+    ],
+    "components8": 1,
+    "largestComponent": 424,
+    "edgeContact": false,
+    "paletteColors": 8
+  },
+  "checks": {
+    "silhouetteReadability": {
+      "passed": true,
+      "scope": "Connected native silhouette measured plus independent visual legibility in both contexts; not terrain/game-world shape.",
+      "visualFinding": "The rim, dark opening and narrowed foot communicate a vessel clearly; material is less certain because the olive-gold highlight also reads as old brass."
+    },
+    "scaleConsistency": {
+      "passed": true,
+      "scope": "Exact original 32px decoded member, exact native source sheet cell, no resampling. Inventory icon framing only, not character/world scale.",
+      "sourceCell": [
+        0,
+        4
+      ],
+      "edgeContact": false
+    },
+    "materialConsistency": {
+      "passed": null,
+      "scope": "Independent visible material impression within this artist's inventory style. Not model ground-truth material segmentation.",
+      "intendedMaterial": "ceramic",
+      "visualFinding": "The rim, dark opening and narrowed foot communicate a vessel clearly; material is less certain because the olive-gold highlight also reads as old brass.",
+      "uncertainty": "The source identifies an urn/vase, not its material. It is useful as a container silhouette but not a confident ceramic material reference. Kept below the 8.5 art gate."
+    },
+    "inventoryReadability": {
+      "passed": true,
+      "scope": "Independently inspected full original pack and native 32px item on dark and pale inventory-style slots; not a live game UI playtest.",
+      "visualFinding": "The source identifies an urn/vase, not its material. It is useful as a container silhouette but not a confident ceramic material reference. Kept below the 8.5 art gate."
+    }
+  },
+  "review": {
+    "reviewerId": "independent-icon-reviewer",
+    "kind": "independent-reviewer",
+    "scoreTenths": 82,
+    "inspectedNative": true,
+    "inspectedContext": true
+  },
+  "reviewRationale": "The rim, dark opening and narrowed foot communicate a vessel clearly; material is less certain because the olive-gold highlight also reads as old brass.",
+  "reviewLimitations": "The source identifies an urn/vase, not its material. It is useful as a container silhouette but not a confident ceramic material reference. Kept below the 8.5 art gate.",
+  "context": {
+    "nativeSourceSheet": {
+      "path": "sample/quality-learning-pro/icons/inventory-original-sheet.png",
+      "sha256": "af628e521ac169b308c6ce334e9e4a8cad081e0770f2d26106e87a622aa68b47"
+    },
+    "nativeSheetCell": [
+      0,
+      4
+    ],
+    "fullOriginalSheetAt2x": {
+      "path": "sample/quality-learning-pro/icons/inventory-source-context-2x.png",
+      "sha256": "66b398b45efd7cb24da05a9c9feb48ea8de510030a13d2070ab58a70b66ca6d9"
+    },
+    "nativeInventorySlotBoard": {
+      "path": "sample/quality-learning-pro/icons/selected-inventory-context-1x.png",
+      "sha256": "ba1e34071b4be1f7414737229a98b554b0de4a61975ff344e1f5a3b700b72434"
+    },
+    "comparisonAt4x": {
+      "path": "sample/quality-learning-pro/icons/selected-inventory-context-4x.png",
+      "sha256": "213ee066b72d4b630e51b1fa25f6eef064576a70dddfb8fb741be56274c3b4ec"
+    },
+    "slot": 4
+  },
+  "assessmentScope": "Original external item-icon reference only. Subjective independent review in 0.3-point increments; no score calculated from metrics. No training label changes, no premium/world-art claims."
+}

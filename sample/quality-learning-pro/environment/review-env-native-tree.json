@@ -1,0 +1,45 @@
+{
+  "candidateId": "env-native-tree",
+  "artifactRgbaSha256s": [
+    "29c153a50cfd7f9b57e33a8dac2682cb324f7c72712a6f5a7e2ff8d80d68f2a6"
+  ],
+  "review": {
+    "reviewerId": "independent-environment-qa-agent",
+    "kind": "independent-reviewer",
+    "scoreTenths": 78,
+    "inspectedNative": true,
+    "inspectedContext": true
+  },
+  "subjective": true,
+  "humanReview": false,
+  "scope": "Original Meadow broadleaf 64×80 native pixel art in actual Willow Market field scene.",
+  "nativeAssets": [
+    {
+      "path": "sample/nature-pro/tree.png",
+      "pngSha256": "bc1d546023aaeef0f4cea4f154aaaafb37d461edb3ca1bc5fb3ea28fdda17c43",
+      "width": 64,
+      "height": 80
+    }
+  ],
+  "contextEvidence": {
+    "bindings": {
+      "path": "sample/quality-learning-pro/environment/review-context-tree-bindings.json",
+      "sha256": "4f0149c52dd679cd8cd6fdff2041e456adaf7d6751ad09f9afa614578a3bd29d"
+    },
+    "nativeScene": {
+      "path": "sample/scene-editable-closure-pro/evidence/field-native-preview.png",
+      "sha256": "aec6d733c3a0b39a4e3e17e173ef44d49f572d84e8654b95f4df0289cc022e60"
+    }
+  },
+  "strengths": [
+    "Siluet, gövdə, kök və kölgə 1× də aydın; səhnədə ağacın ölçüsü personaj və evlə uyğun görünür.",
+    "Yaşıl cluster-lar, isti gövdə və yuxarı-sol işıq istiqaməti oxunur."
+  ],
+  "weaknesses": [
+    "Yarpaqlı tac iri yuvarlaq kütlələrə bölünüb, təbii budaq/çətir ritmi hələ geometrikdir.",
+    "Eyni assetin səhnədə iki yerləşməsi oxşar tac konturu təkrarı yaradır; müxtəlif növ ağac üçün premium dərinlik deyil.",
+    "Gövdə-kök konturu qalın və tünd qalıb, material keçidində daha məqsədli xırda piksel klasteri lazımdır."
+  ],
+  "next": "Təkrar tac loblarını azalt, növə uyğun budaq istiqaməti və asimmetriya ver, kök kölgəsini zəminlə eyni üslubda saxla.",
+  "verdict": "Below 8.5/10 premium review threshold; reject reward eligibility, preserve source. No new production-quality claim."
+}

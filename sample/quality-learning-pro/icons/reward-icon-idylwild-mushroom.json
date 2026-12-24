@@ -1,0 +1,94 @@
+{
+  "candidateId": "reward-icon-idylwild-mushroom",
+  "artifactRgbaSha256s": [
+    "8c5b044dcfbf94df53874268a2ba5fb4c1e5edb5bd540af5d6b6a5209987e167"
+  ],
+  "sourceMemberSha256": "99c85343fad67f5b67cd0efe97d376c7969aa7151233a476bf84cf6759a4ce37",
+  "sourceMember": "mushroom.png",
+  "materialManifestId": "idylwild-mushroom",
+  "family": "idylwild/fungus",
+  "groupId": "idylwild",
+  "role": "train",
+  "license": "CC0-1.0",
+  "artist": "Idylwild",
+  "metrics": {
+    "visible": 352,
+    "opaque": 352,
+    "partialAlpha": 0,
+    "alphaDistribution": {
+      "0": 672,
+      "255": 352
+    },
+    "bounds": [
+      6,
+      2,
+      20,
+      28
+    ],
+    "components8": 1,
+    "largestComponent": 352,
+    "edgeContact": false,
+    "paletteColors": 14
+  },
+  "checks": {
+    "silhouetteReadability": {
+      "passed": true,
+      "scope": "Connected native silhouette measured plus independent visual legibility in both contexts; not terrain/game-world shape.",
+      "visualFinding": "The broad spotted cap, pinched underside and tapered stem remain distinct at native scale; sparse high-value spots explain the cap without breaking its silhouette."
+    },
+    "scaleConsistency": {
+      "passed": true,
+      "scope": "Exact original 32px decoded member, exact native source sheet cell, no resampling. Inventory icon framing only, not character/world scale.",
+      "sourceCell": [
+        1,
+        3
+      ],
+      "edgeContact": false
+    },
+    "materialConsistency": {
+      "passed": true,
+      "scope": "Independent visible material impression within this artist's inventory style. Not model ground-truth material segmentation.",
+      "intendedMaterial": "fungus (out-of-scope for material classifier)",
+      "visualFinding": "The broad spotted cap, pinched underside and tapered stem remain distinct at native scale; sparse high-value spots explain the cap without breaking its silhouette.",
+      "uncertainty": null
+    },
+    "inventoryReadability": {
+      "passed": true,
+      "scope": "Independently inspected full original pack and native 32px item on dark and pale inventory-style slots; not a live game UI playtest.",
+      "visualFinding": "Reads immediately beside the herb, fruit and bread. Clear material separation, stable outlines and pleasing compact pixel clusters."
+    }
+  },
+  "review": {
+    "reviewerId": "independent-icon-reviewer",
+    "kind": "independent-reviewer",
+    "scoreTenths": 88,
+    "inspectedNative": true,
+    "inspectedContext": true
+  },
+  "reviewRationale": "The broad spotted cap, pinched underside and tapered stem remain distinct at native scale; sparse high-value spots explain the cap without breaking its silhouette.",
+  "reviewLimitations": "Reads immediately beside the herb, fruit and bread. Clear material separation, stable outlines and pleasing compact pixel clusters.",
+  "context": {
+    "nativeSourceSheet": {
+      "path": "sample/quality-learning-pro/icons/inventory-original-sheet.png",
+      "sha256": "af628e521ac169b308c6ce334e9e4a8cad081e0770f2d26106e87a622aa68b47"
+    },
+    "nativeSheetCell": [
+      1,
+      3
+    ],
+    "fullOriginalSheetAt2x": {
+      "path": "sample/quality-learning-pro/icons/inventory-source-context-2x.png",
+      "sha256": "66b398b45efd7cb24da05a9c9feb48ea8de510030a13d2070ab58a70b66ca6d9"
+    },
+    "nativeInventorySlotBoard": {
+      "path": "sample/quality-learning-pro/icons/selected-inventory-context-1x.png",
+      "sha256": "ba1e34071b4be1f7414737229a98b554b0de4a61975ff344e1f5a3b700b72434"
+    },
+    "comparisonAt4x": {
+      "path": "sample/quality-learning-pro/icons/selected-inventory-context-4x.png",
+      "sha256": "213ee066b72d4b630e51b1fa25f6eef064576a70dddfb8fb741be56274c3b4ec"
+    },
+    "slot": 6
+  },
+  "assessmentScope": "Original external item-icon reference only. Subjective independent review in 0.3-point increments; no score calculated from metrics. No training label changes, no premium/world-art claims."
+}

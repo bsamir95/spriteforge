@@ -1,0 +1,151 @@
+{
+  "candidateId": "orc-neutral-native",
+  "artifactRgbaSha256s": [
+    "35141291c584e327b95c36d0c6b47ffc785c0c6028892e1c3b908baa5df4357a",
+    "3575c8d8c9d8125fb51cf0b4ab0b5173e5fcf180c0e919b80188862a3656aaa5",
+    "83903bef32c0685867809a72b3b0adc3f6a85c5bbaa8c30d95974e7ade84ca33",
+    "8c92a0cc224f3e89e8dd57c50724e60f2fbdb1a86905d674df10071f0fe71293",
+    "9d4961c7eda6fad04b2ba6c74dcfae7b56234c8ef16a7c24cbffb32c23c2dd8e",
+    "fdbddfee9bf88795290a7822fa15bf75ba451785e6b012b9d6e817299025d366",
+    "3793fa762ec32c8837d49920f66de8111b5a186d82f157f4a93303af7613d47f",
+    "cc364b565130249e4d5d1a2297bf42c6e6346d611c039c0e098c49b8f6de769c"
+  ],
+  "review": {
+    "reviewerId": "environment-independent-visual-qa",
+    "kind": "independent-reviewer",
+    "scoreTenths": 78,
+    "inspectedNative": true,
+    "inspectedContext": true
+  },
+  "nativeBoard": {
+    "path": "sample/quality-learning-pro/character/review-orc-neutral-native-1x.png",
+    "sha256": "0a2c53855dea33643a20b1858752bcf98f3df361c9ebdfd2f96ae10e219fd9dc"
+  },
+  "nearest4xReviewBoard": {
+    "path": "sample/quality-learning-pro/character/review-orc-neutral-native-4x.png",
+    "sha256": "06a5fe778d6a8a94e5193c8f35275e8bf40ab8eff402c23080645386f541552b"
+  },
+  "contextMatches": [
+    {
+      "path": "sample/character-archetype-pro/scene/orc/down-idle-native.png",
+      "sha256": "ef653770ca685fad60220ae5bc22df713a9b2005e080b9719d23346961e42216",
+      "artifactIndex": 0,
+      "nativeTopLeft": [
+        228,
+        118
+      ],
+      "opaquePixelsExact": 363,
+      "nativeSceneDimensions": [
+        384,
+        320
+      ]
+    },
+    {
+      "path": "sample/character-archetype-pro/scene/orc/down-right-idle-native.png",
+      "sha256": "8f4690ce997a57af14f46d30f234bff0de0614120c52f61efbdfc874a5e91bb7",
+      "artifactIndex": 1,
+      "nativeTopLeft": [
+        241,
+        123
+      ],
+      "opaquePixelsExact": 341,
+      "nativeSceneDimensions": [
+        384,
+        320
+      ]
+    },
+    {
+      "path": "sample/character-archetype-pro/scene/orc/right-idle-native.png",
+      "sha256": "cdaa49945760116c53b4c71c0f1c8d54a8e45e35e98611106f37d20e606f26f0",
+      "artifactIndex": 2,
+      "nativeTopLeft": [
+        177,
+        136
+      ],
+      "opaquePixelsExact": 247,
+      "nativeSceneDimensions": [
+        384,
+        320
+      ]
+    },
+    {
+      "path": "sample/character-archetype-pro/scene/orc/up-right-idle-native.png",
+      "sha256": "6a38ecc1c3c02e81b77d6d7c4bca828e385d6557fe61501a62f59a9f723a904a",
+      "artifactIndex": 3,
+      "nativeTopLeft": [
+        241,
+        149
+      ],
+      "opaquePixelsExact": 321,
+      "nativeSceneDimensions": [
+        384,
+        320
+      ]
+    },
+    {
+      "path": "sample/character-archetype-pro/scene/orc/up-idle-native.png",
+      "sha256": "3807ba245b100a6f7feda8a872072d4f85ad6f6f5eb03782a3fe57999387481d",
+      "artifactIndex": 4,
+      "nativeTopLeft": [
+        228,
+        249
+      ],
+      "opaquePixelsExact": 364,
+      "nativeSceneDimensions": [
+        384,
+        320
+      ]
+    },
+    {
+      "path": "sample/character-archetype-pro/scene/orc/up-left-idle-native.png",
+      "sha256": "4e113ed5c79fbb0cd59f63a63f11a596b061329a929457a920313a1bd91aaa27",
+      "artifactIndex": 5,
+      "nativeTopLeft": [
+        215,
+        149
+      ],
+      "opaquePixelsExact": 320,
+      "nativeSceneDimensions": [
+        384,
+        320
+      ]
+    },
+    {
+      "path": "sample/character-archetype-pro/scene/orc/left-idle-native.png",
+      "sha256": "f312b712e5688d49f3b650b2f8a8ffa06dd3c1fa44247246e2445e4da809d2d8",
+      "artifactIndex": 6,
+      "nativeTopLeft": [
+        286,
+        136
+      ],
+      "opaquePixelsExact": 247,
+      "nativeSceneDimensions": [
+        384,
+        320
+      ]
+    },
+    {
+      "path": "sample/character-archetype-pro/scene/orc/down-left-idle-native.png",
+      "sha256": "207d5f58b101ef5f7ca3e289472980cf2593bfa0c3503654b4523184566eaee9",
+      "artifactIndex": 7,
+      "nativeTopLeft": [
+        215,
+        123
+      ],
+      "opaquePixelsExact": 342,
+      "nativeSceneDimensions": [
+        384,
+        320
+      ]
+    }
+  ],
+  "previousEngineEvidence": {
+    "path": "sample/character-archetype-pro/scene/orc/proof.json",
+    "sha256": "db8467e2a708b0c950061626c8422b3366574014889acd0fa48258137c68da97"
+  },
+  "notesAz": "Səkkiz istiqamət bir-birindən vizual seçilir. Ön və arxa görünüşdə geniş çiyin, yaşıl həcmli baş və əyri qollar arxetipi yaxşı oxudur. Yandan isə bədən daralır; iri baş və çox nizamlı kontur təbii quruluş hissini azaldır. Xəritədə tanınan orkdur, əvvəlki 7.8 nəticəsi ilə uyğundur, daha yüksək bal üçün kifayət etmir.",
+  "limitationsAz": "Bütün səkkiz neytral native kadr faktiki oyun görüntüsündə piksel səviyyəsində təsdiqlənib. Bu statik kadr rəyi hərəkət və ya bütün avadanlıq variasiyalarını əhatə etmir.",
+  "manualSubjectiveReview": true,
+  "notUserApproval": true,
+  "notAutoTraining": true
+}

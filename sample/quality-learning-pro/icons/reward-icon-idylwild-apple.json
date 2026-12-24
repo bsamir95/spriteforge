@@ -1,0 +1,94 @@
+{
+  "candidateId": "reward-icon-idylwild-apple",
+  "artifactRgbaSha256s": [
+    "db060fcccdf3877eaedacdae5d6171c642917993d9394682ddaf20cffc867af7"
+  ],
+  "sourceMemberSha256": "64931dd4a8d0fd35e8552f41197716e41ffb923f619b0589573b4fd881467af9",
+  "sourceMember": "apple.png",
+  "materialManifestId": "idylwild-apple",
+  "family": "idylwild/food",
+  "groupId": "idylwild",
+  "role": "train",
+  "license": "CC0-1.0",
+  "artist": "Idylwild",
+  "metrics": {
+    "visible": 335,
+    "opaque": 335,
+    "partialAlpha": 0,
+    "alphaDistribution": {
+      "0": 689,
+      "255": 335
+    },
+    "bounds": [
+      6,
+      2,
+      20,
+      26
+    ],
+    "components8": 1,
+    "largestComponent": 335,
+    "edgeContact": false,
+    "paletteColors": 13
+  },
+  "checks": {
+    "silhouetteReadability": {
+      "passed": true,
+      "scope": "Connected native silhouette measured plus independent visual legibility in both contexts; not terrain/game-world shape.",
+      "visualFinding": "A rounded red silhouette and visible short stem distinguish fruit immediately. Light toward the upper left follows the shared shading convention."
+    },
+    "scaleConsistency": {
+      "passed": true,
+      "scope": "Exact original 32px decoded member, exact native source sheet cell, no resampling. Inventory icon framing only, not character/world scale.",
+      "sourceCell": [
+        2,
+        3
+      ],
+      "edgeContact": false
+    },
+    "materialConsistency": {
+      "passed": true,
+      "scope": "Independent visible material impression within this artist's inventory style. Not model ground-truth material segmentation.",
+      "intendedMaterial": "fruit skin (out-of-scope for material classifier)",
+      "visualFinding": "A rounded red silhouette and visible short stem distinguish fruit immediately. Light toward the upper left follows the shared shading convention.",
+      "uncertainty": null
+    },
+    "inventoryReadability": {
+      "passed": true,
+      "scope": "Independently inspected full original pack and native 32px item on dark and pale inventory-style slots; not a live game UI playtest.",
+      "visualFinding": "Good native item contrast on both backgrounds. Dense light-red dotted shading across the skin is a little busier than necessary; not a fine-art top score."
+    }
+  },
+  "review": {
+    "reviewerId": "independent-icon-reviewer",
+    "kind": "independent-reviewer",
+    "scoreTenths": 85,
+    "inspectedNative": true,
+    "inspectedContext": true
+  },
+  "reviewRationale": "A rounded red silhouette and visible short stem distinguish fruit immediately. Light toward the upper left follows the shared shading convention.",
+  "reviewLimitations": "Good native item contrast on both backgrounds. Dense light-red dotted shading across the skin is a little busier than necessary; not a fine-art top score.",
+  "context": {
+    "nativeSourceSheet": {
+      "path": "sample/quality-learning-pro/icons/inventory-original-sheet.png",
+      "sha256": "af628e521ac169b308c6ce334e9e4a8cad081e0770f2d26106e87a622aa68b47"
+    },
+    "nativeSheetCell": [
+      2,
+      3
+    ],
+    "fullOriginalSheetAt2x": {
+      "path": "sample/quality-learning-pro/icons/inventory-source-context-2x.png",
+      "sha256": "66b398b45efd7cb24da05a9c9feb48ea8de510030a13d2070ab58a70b66ca6d9"
+    },
+    "nativeInventorySlotBoard": {
+      "path": "sample/quality-learning-pro/icons/selected-inventory-context-1x.png",
+      "sha256": "ba1e34071b4be1f7414737229a98b554b0de4a61975ff344e1f5a3b700b72434"
+    },
+    "comparisonAt4x": {
+      "path": "sample/quality-learning-pro/icons/selected-inventory-context-4x.png",
+      "sha256": "213ee066b72d4b630e51b1fa25f6eef064576a70dddfb8fb741be56274c3b4ec"
+    },
+    "slot": 5
+  },
+  "assessmentScope": "Original external item-icon reference only. Subjective independent review in 0.3-point increments; no score calculated from metrics. No training label changes, no premium/world-art claims."
+}

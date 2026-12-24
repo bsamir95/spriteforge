@@ -1,0 +1,58 @@
+{
+  "candidateId": "env-native-rock",
+  "artifactRgbaSha256s": [
+    "937797c95c3902932d2424a7d039f17baaa8e40e972e631de52669c6db172536"
+  ],
+  "review": {
+    "reviewerId": "independent-environment-qa-agent",
+    "kind": "independent-reviewer",
+    "scoreTenths": 72,
+    "inspectedNative": true,
+    "inspectedContext": true
+  },
+  "subjective": true,
+  "humanReview": false,
+  "scope": "Original Meadow granite 40×32 native in actual matched Mini Town scene.",
+  "nativeAssets": [
+    {
+      "path": "sample/nature-pro/rock.png",
+      "pngSha256": "2eb3ba9adf42482f7b3f097d2773c374a63442830e4524ac5cdd0327c7b43609",
+      "width": 40,
+      "height": 32
+    }
+  ],
+  "contextEvidence": {
+    "bindings": {
+      "path": "sample/quality-learning-pro/environment/review-context-town-bindings.json",
+      "sha256": "ff390691ee97b0ae34879dfd57e3b4abbecc46b4835e5d44395cec7aaa5a3f8e"
+    },
+    "nativeScene": {
+      "path": "sample/quality-learning-pro/environment/review-context-town-native.png",
+      "sha256": "abc51c7c4dcaca635f1c66fe020170a72394ea352dcb9d14ad02beac16d0bf4e"
+    },
+    "placement": {
+      "image": "prop-27.png",
+      "rgbaSha256": "937797c95c3902932d2424a7d039f17baaa8e40e972e631de52669c6db172536",
+      "pngSha256": "2eb3ba9adf42482f7b3f097d2773c374a63442830e4524ac5cdd0327c7b43609",
+      "x": 66,
+      "y": 215,
+      "width": 40,
+      "height": 32,
+      "anchor": [
+        20,
+        25
+      ]
+    }
+  },
+  "strengths": [
+    "1× görünüşdə qaya kimi oxunur, faset və kontakt kölgəsi var; yolun kənarında ölçüsü inandırıcıdır.",
+    "Soyuq daş və yaşıl zəmin arasında aydın material fərqi."
+  ],
+  "weaknesses": [
+    "Dairəvi kontur və iri hamar parlaq hissələr qayanı daha çox sadə dekorativ daş kimi göstərir.",
+    "Tünd alt haşiyə və yaşıl yosun daxili material əlaqəsini azaldır; qaya faset ritmi məhduddur.",
+    "Səhnədə digər sandstone forması ilə üslub/faset incəliyi tam eyni hiss olunmur."
+  ],
+  "next": "Təbii qırıq fasetlər, iyerarxiyalı açıq/tünd səthlər və daha sakit lokal yosun detallarına bax.",
+  "verdict": "Below 8.5/10 premium review threshold; reject reward eligibility, preserve source. No new production-quality claim."
+}

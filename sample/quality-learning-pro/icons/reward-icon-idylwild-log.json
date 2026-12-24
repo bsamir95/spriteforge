@@ -1,0 +1,95 @@
+{
+  "candidateId": "reward-icon-idylwild-log",
+  "artifactRgbaSha256s": [
+    "03e11cf6ef6a77fa948403a9234babee58b6d056e3a466c3b3a5da046d371214"
+  ],
+  "sourceMemberSha256": "a7f270f29f05a39c15fff4c13a2338fbe5747f6911e94049bf480c97db941850",
+  "sourceMember": "log.png",
+  "materialManifestId": "idylwild-log",
+  "family": "idylwild/log",
+  "groupId": "idylwild",
+  "role": "train",
+  "license": "CC0-1.0",
+  "artist": "Idylwild",
+  "metrics": {
+    "visible": 405,
+    "opaque": 400,
+    "partialAlpha": 5,
+    "alphaDistribution": {
+      "0": 619,
+      "254": 5,
+      "255": 400
+    },
+    "bounds": [
+      3,
+      2,
+      27,
+      27
+    ],
+    "components8": 1,
+    "largestComponent": 405,
+    "edgeContact": false,
+    "paletteColors": 15
+  },
+  "checks": {
+    "silhouetteReadability": {
+      "passed": true,
+      "scope": "Connected native silhouette measured plus independent visual legibility in both contexts; not terrain/game-world shape.",
+      "visualFinding": "At native size the short branch, cylindrical log, and exposed end grain stand apart. Bark darks and warm end rings explain the volume."
+    },
+    "scaleConsistency": {
+      "passed": true,
+      "scope": "Exact original 32px decoded member, exact native source sheet cell, no resampling. Inventory icon framing only, not character/world scale.",
+      "sourceCell": [
+        5,
+        1
+      ],
+      "edgeContact": false
+    },
+    "materialConsistency": {
+      "passed": true,
+      "scope": "Independent visible material impression within this artist's inventory style. Not model ground-truth material segmentation.",
+      "intendedMaterial": "wood",
+      "visualFinding": "At native size the short branch, cylindrical log, and exposed end grain stand apart. Bark darks and warm end rings explain the volume.",
+      "uncertainty": null
+    },
+    "inventoryReadability": {
+      "passed": true,
+      "scope": "Independently inspected full original pack and native 32px item on dark and pale inventory-style slots; not a live game UI playtest.",
+      "visualFinding": "Clear crafting item in both backgrounds; diagonal framing and restrained warm highlights fit the pack. Five alpha254 pixels are retained exactly, not represented as binary alpha."
+    }
+  },
+  "review": {
+    "reviewerId": "independent-icon-reviewer",
+    "kind": "independent-reviewer",
+    "scoreTenths": 88,
+    "inspectedNative": true,
+    "inspectedContext": true
+  },
+  "reviewRationale": "At native size the short branch, cylindrical log, and exposed end grain stand apart. Bark darks and warm end rings explain the volume.",
+  "reviewLimitations": "Clear crafting item in both backgrounds; diagonal framing and restrained warm highlights fit the pack. Five alpha254 pixels are retained exactly, not represented as binary alpha.",
+  "context": {
+    "nativeSourceSheet": {
+      "path": "sample/quality-learning-pro/icons/inventory-original-sheet.png",
+      "sha256": "af628e521ac169b308c6ce334e9e4a8cad081e0770f2d26106e87a622aa68b47"
+    },
+    "nativeSheetCell": [
+      5,
+      1
+    ],
+    "fullOriginalSheetAt2x": {
+      "path": "sample/quality-learning-pro/icons/inventory-source-context-2x.png",
+      "sha256": "66b398b45efd7cb24da05a9c9feb48ea8de510030a13d2070ab58a70b66ca6d9"
+    },
+    "nativeInventorySlotBoard": {
+      "path": "sample/quality-learning-pro/icons/selected-inventory-context-1x.png",
+      "sha256": "ba1e34071b4be1f7414737229a98b554b0de4a61975ff344e1f5a3b700b72434"
+    },
+    "comparisonAt4x": {
+      "path": "sample/quality-learning-pro/icons/selected-inventory-context-4x.png",
+      "sha256": "213ee066b72d4b630e51b1fa25f6eef064576a70dddfb8fb741be56274c3b4ec"
+    },
+    "slot": 1
+  },
+  "assessmentScope": "Original external item-icon reference only. Subjective independent review in 0.3-point increments; no score calculated from metrics. No training label changes, no premium/world-art claims."
+}

@@ -1,0 +1,113 @@
+{
+  "candidateId": "env-soil-sand-varied",
+  "artifactRgbaSha256s": [
+    "9aa1c96e83246387575e53604d1163dc3808c4aa430ac8e91c9aeb62f42fb2c5",
+    "f9372438a61f66a8af1afbf34203a5adce0b9dc5f509c91861394defaf70e8ce",
+    "e8a044937b3907bd86f967947f67563cf8bfcce7f76002b73f29fc8b447d2609",
+    "61ee29b68e6a1673280bc5908d34648a3edfffe8ed67343d244f32a549ae8849"
+  ],
+  "review": {
+    "reviewerId": "independent-environment-qa-agent",
+    "kind": "independent-reviewer",
+    "scoreTenths": 72,
+    "inspectedNative": true,
+    "inspectedContext": true
+  },
+  "subjective": true,
+  "humanReview": false,
+  "scope": "Native 32×32 soil/sand tile family and actual large/continuous path rendering only.",
+  "nativeAssets": [
+    {
+      "path": "sample/asset-production-pro/pilot11-quiet-materials/quiet-soil-a.png",
+      "pngSha256": "82027ef9783398917e01484e6a28c89c950823a086cb6e9582d863fe52f0c849",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "path": "sample/asset-production-pro/pilot11-quiet-materials/quiet-soil-b.png",
+      "pngSha256": "1e99184d2bb66946e6c3cb10bf4bce69f478d1db6af85cf8a47701a85782c81d",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "path": "sample/asset-production-pro/pilot11-quiet-materials/quiet-sand-a.png",
+      "pngSha256": "b17cc2b42cb87c43d43a200bdb87a9c258413390eb394785c33b006ab2e95f8a",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "path": "sample/asset-production-pro/pilot11-quiet-materials/quiet-sand-b.png",
+      "pngSha256": "1242444fd370c7ebe99f7a8ed7dffe2ccc2890fbad4ee8e5b1cf12abbc4d9947",
+      "width": 32,
+      "height": 32
+    }
+  ],
+  "contextEvidence": {
+    "scope": "Actual original 1024×1024 native material map verified against four crop bytes; actual continuous path authored rendering viewed. No mixed scene gameplay claim.",
+    "large": {
+      "path": "sample/asset-production-pro/pilot11-quiet-materials/soil-sand-large-varied.png",
+      "sha256": "c07014a9dc875d796b8e957b34c442c95fd8ee6382044c3097d75ea0268e852d"
+    },
+    "continuous": {
+      "path": "sample/asset-production-pro/pilot11-quiet-materials/soil-sand-continuous-varied.png",
+      "sha256": "0ffb118cad9afbe213ab0621a877016b3ce56bd5ea78e607fdc3743ec8311c53"
+    },
+    "crops": [
+      {
+        "path": "sample/quality-learning-pro/environment/env-soil-sand-varied-0-0.png",
+        "pngSha256": "65a945fe44c5adc4a9735dacc05a715cc0a3755e32ce444c741a9935567fe080",
+        "rgbaSha256": "b40738fc403df734d439688ff4522bef97d63f3b5fc8e10963872d4ba4f4aae4",
+        "crop": [
+          0,
+          0,
+          512,
+          512
+        ]
+      },
+      {
+        "path": "sample/quality-learning-pro/environment/env-soil-sand-varied-512-0.png",
+        "pngSha256": "2a9c81065d9d2ceab855f32c67ff4ade76dd1395e0c30d8f28759c0eaad7c75b",
+        "rgbaSha256": "c52b2c4b53244b6df34b12b5aa2a6d811799e425a8d72a44d0690f465e8a3b71",
+        "crop": [
+          512,
+          0,
+          512,
+          512
+        ]
+      },
+      {
+        "path": "sample/quality-learning-pro/environment/env-soil-sand-varied-0-512.png",
+        "pngSha256": "4acfcb03ed88973e35638444b05bfd99755598cf14e5a26dcf3eee8c17991393",
+        "rgbaSha256": "743778381d5370dd709e8c6f6026f798b8e4104b8683720646654ce0079e4853",
+        "crop": [
+          0,
+          512,
+          512,
+          512
+        ]
+      },
+      {
+        "path": "sample/quality-learning-pro/environment/env-soil-sand-varied-512-512.png",
+        "pngSha256": "4669b2bd02aae68e576bb7bd2c140158fd4d8dad5f74a643f133a02123c3a612",
+        "rgbaSha256": "8317d4786f0da2f0ff8b46d973a20a981f72c9e3e635d652da2c4506ebe89a38",
+        "crop": [
+          512,
+          512,
+          512,
+          512
+        ]
+      }
+    ]
+  },
+  "strengths": [
+    "İsti muted palitra sakitdir, torpaq/qum fərqi dərhal oxunur.",
+    "Əyri yol native piksel şəbəkəsində yumşaq istiqamət dəyişir."
+  ],
+  "weaknesses": [
+    "4 ayrı tile olsa da xırda açıq ləkələr eyni diagonal ritmdə görünür; uzun qum sahəsi təkrar naxış hissi verir.",
+    "Torpaq və qum kənarları böyük Blob47 kvadrat pillələrinə bağlıdır; əyri yol kənarında belə sərt kontrast sərhədi var.",
+    "Təbii quru torpaq teksturası üçün dəyər və detal kütləsi hələ çox homogen qalır."
+  ],
+  "next": "Faza və paylanma balansı, bir neçə daha fərqli lokal klaster, sakit kənar variasiyası. Mövcud sakit rəng və aşağı noise qorunsun.",
+  "verdict": "Below 8.5/10 premium review threshold; reject reward eligibility, preserve source. No new production-quality claim."
+}

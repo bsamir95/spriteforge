@@ -1,0 +1,94 @@
+{
+  "candidateId": "reward-icon-idylwild-platemail_helmet",
+  "artifactRgbaSha256s": [
+    "33af1351a90c9c420eee73b3fb3dc7c1cee28663bf06627de63eff5c92b54678"
+  ],
+  "sourceMemberSha256": "e50537000f68daebf535556d09cf7f1022f2cc485fa761f55c83af7c16062167",
+  "sourceMember": "platemail_helmet.png",
+  "materialManifestId": "idylwild-platemail_helmet",
+  "family": "idylwild/plate-helmet",
+  "groupId": "idylwild",
+  "role": "train",
+  "license": "CC0-1.0",
+  "artist": "Idylwild",
+  "metrics": {
+    "visible": 553,
+    "opaque": 553,
+    "partialAlpha": 0,
+    "alphaDistribution": {
+      "0": 471,
+      "255": 553
+    },
+    "bounds": [
+      5,
+      1,
+      23,
+      30
+    ],
+    "components8": 1,
+    "largestComponent": 553,
+    "edgeContact": false,
+    "paletteColors": 8
+  },
+  "checks": {
+    "silhouetteReadability": {
+      "passed": true,
+      "scope": "Connected native silhouette measured plus independent visual legibility in both contexts; not terrain/game-world shape.",
+      "visualFinding": "The large dark face opening, shaped helmet shell and bright specular planes give a clear metal protective item. Negative space communicates its facing."
+    },
+    "scaleConsistency": {
+      "passed": true,
+      "scope": "Exact original 32px decoded member, exact native source sheet cell, no resampling. Inventory icon framing only, not character/world scale.",
+      "sourceCell": [
+        1,
+        4
+      ],
+      "edgeContact": false
+    },
+    "materialConsistency": {
+      "passed": true,
+      "scope": "Independent visible material impression within this artist's inventory style. Not model ground-truth material segmentation.",
+      "intendedMaterial": "metal armor",
+      "visualFinding": "The large dark face opening, shaped helmet shell and bright specular planes give a clear metal protective item. Negative space communicates its facing.",
+      "uncertainty": null
+    },
+    "inventoryReadability": {
+      "passed": true,
+      "scope": "Independently inspected full original pack and native 32px item on dark and pale inventory-style slots; not a live game UI playtest.",
+      "visualFinding": "Still recognisable on two backgrounds next to other helmets. Some clustered edge highlights crowd the small face opening; precise subtype can still need an item label."
+    }
+  },
+  "review": {
+    "reviewerId": "independent-icon-reviewer",
+    "kind": "independent-reviewer",
+    "scoreTenths": 85,
+    "inspectedNative": true,
+    "inspectedContext": true
+  },
+  "reviewRationale": "The large dark face opening, shaped helmet shell and bright specular planes give a clear metal protective item. Negative space communicates its facing.",
+  "reviewLimitations": "Still recognisable on two backgrounds next to other helmets. Some clustered edge highlights crowd the small face opening; precise subtype can still need an item label.",
+  "context": {
+    "nativeSourceSheet": {
+      "path": "sample/quality-learning-pro/icons/armory-original-sheet.png",
+      "sha256": "c68a4104857ce0f012761b0839f4510b676bc2ba201a02dd957e2242b429363e"
+    },
+    "nativeSheetCell": [
+      1,
+      4
+    ],
+    "fullOriginalSheetAt2x": {
+      "path": "sample/quality-learning-pro/icons/armory-source-context-2x.png",
+      "sha256": "cc4a315eab9a7f403f346c2808879657eda132e4e0687a01ae08423738342edc"
+    },
+    "nativeInventorySlotBoard": {
+      "path": "sample/quality-learning-pro/icons/selected-inventory-context-1x.png",
+      "sha256": "ba1e34071b4be1f7414737229a98b554b0de4a61975ff344e1f5a3b700b72434"
+    },
+    "comparisonAt4x": {
+      "path": "sample/quality-learning-pro/icons/selected-inventory-context-4x.png",
+      "sha256": "213ee066b72d4b630e51b1fa25f6eef064576a70dddfb8fb741be56274c3b4ec"
+    },
+    "slot": 8
+  },
+  "assessmentScope": "Original external item-icon reference only. Subjective independent review in 0.3-point increments; no score calculated from metrics. No training label changes, no premium/world-art claims."
+}
