@@ -247,3 +247,6 @@ Directional Actions Pro yekun: 7/8 pickup/putdown/carry, 336 kadr/52 real Godot+
 
 ## Dec24 — Native Field Pro başlanğıcı
 Baza dc4b935, work/character-native-field-pro, b303d0e front Dig7/Water8; Godot/Phaser 3/16 və3/17 actual, source exact, art7.8 hər ikisi. No gameplay field/full direction claim. Bax docs/CHARACTER-NATIVE-FIELD-PRO.az.md. Next world prop pickup/drop pilot and reusable action integration. No push.
+
+## Dec24 — Scene Native Carry Pro
+Baza 80b9292, work/scene-native-carry-pro: front-only optional real F pickup/drop, 24 native frames (5 world split/19 held), 38/38 isolated held contacts, exact prop + lifecycle and blockers. Both actual Godot and Phaser 2 loops/8 events/~4px/s and collision y224, wrong input rejects. Editable Willow master portable, actual 3× clear Phaser screenshots, EN1440/AZ390 UI, SDK/CLI/REST/MCP PNG and ZIP exact. 0980c7a right Dig7 art7.5 and 09aea1f right Water8 art7.8 real engine. Bax docs/SCENE-NATIVE-CARRY-PRO.az.md. Other directions/arbitrary props/gameplay field actions open; main/push yoxdur.

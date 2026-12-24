@@ -13,6 +13,7 @@ import { familyStyles, styleId } from './style-family-schema.js'
 import { styleFamilyRaster } from './style-family.js'
 import {maxBuildingFootprints,maxSceneFootprints,extendedFootprints,validateExtendedBuildingProp} from './building-scene-placement.js'
 import {scenePathOverlaySchema,prepareScenePathOverlay} from './scene-path-overlay.js'
+import {sceneCarrySchema,prepareNativeCarry} from './scene-carry.js'
 
 const tileSize = 32
 const stageSize = 32
@@ -27,7 +28,7 @@ export const sceneSchema = z.strictObject({
   pathOverlay: scenePathOverlaySchema.optional(),
   spawn: cell,
   style: styleId.optional(),
-  player: z.strictObject({ assetId: id, walkSpeed: z.number().min(1).max(512).optional(), runSpeed: z.number().min(1).max(512).optional(), walkProjectionY: z.number().min(0.25).max(1).optional(), directionMode:z.literal('eight').optional(), anchorMode:z.literal('authored').optional() }).optional(),
+  player: z.strictObject({ assetId: id, walkSpeed: z.number().min(1).max(512).optional(), runSpeed: z.number().min(1).max(512).optional(), walkProjectionY: z.number().min(0.25).max(1).optional(), directionMode:z.literal('eight').optional(), anchorMode:z.literal('authored').optional(), carry:sceneCarrySchema.optional() }).optional(),
   props: z.array(z.strictObject({ assetId: id, x: point, y: point, style: styleId.optional(), collision: collisionSpec.optional(), collisionFootprints:z.array(footprintSpec).min(1).max(maxBuildingFootprints).optional(), anchor: z.tuple([int(0,256),int(0,256)]).optional() })).max(32),
   blocked: z.array(cell).max(stageSize ** 2),
 })
@@ -101,20 +102,21 @@ function exportPlayer(ctx, player) {
     const exported = Object.fromEntries(Object.entries(views).map(([direction,{asset:view,orders:sequences}]) => [
       direction, Object.fromEntries(Object.entries(sequences).map(([tag,indices]) => [tag,indices.map(index => {
         const key = view.id + ':' + index
+        const carryFrame = direction==='down' ? player.carry?.frames.get(index) : undefined
         if (!frameNames.has(key)) {
           const image = 'player-' + frameNames.size + '.png'
-          const pixels = view === asset && index === orders.idle[0] ? player.still : ctx.store.render(view,index)
+          const pixels = carryFrame?.pixels ?? (view === asset && index === orders.idle[0] ? player.still : ctx.store.render(view,index))
           check(bounds(pixels), 'Player ' + direction + ' ' + tag + ' frame ' + (index+1) + ' has no visible pixels.')
           frameNames.set(key,image)
           playerFrames[image] = png(pixels)
         }
         const {duration,event} = view.frames[index]
         const image = frameNames.get(key)
-        return {image,duration,...(event ? {event} : {}),...(['mine','dig'].includes(tag) ? addAudio(view.frames[index], image) : {})}
+        return {image,duration,...(event ? {event} : {}),...(['mine','dig'].includes(tag) ? addAudio(view.frames[index], image) : {}),...(carryFrame?{ownership:carryFrame.ownership,objectOffset:carryFrame.objectOffset}:{})}
       })])),
     ]))
     const {idle,walk} = exported.down
-    return {actor:{width:asset.width,height:asset.height,anchor,...speed,...(directionMode==='eight'?{directionMode}:{}),clips:{idle,walk,...(runSpeed===undefined?{}:{run:exported.down.run})},views:exported},playerFrames,playerAudio}
+    return {actor:{width:asset.width,height:asset.height,anchor,...speed,...(directionMode==='eight'?{directionMode}:{}),clips:{idle,walk,...(runSpeed===undefined?{}:{run:exported.down.run})},views:exported,...(player.carry?{carry:player.carry.manifest}:{})},playerFrames,playerAudio}
   }
   const clips = Object.fromEntries(Object.entries(orders).map(([state, indices]) => [state, indices.map(index => {
     const image = 'player-' + index + '.png'
@@ -187,6 +189,8 @@ export function prepareSceneStage(ctx, o) {
   check(scene.props.reduce((n,p)=>n+(p.collisionFootprints?.length??(p.collision?1:0)),0)<=maxSceneFootprints,'Scene collision budget exceeds 128 footprints')
   const props=scene.props.map((entry,i)=>prepareSceneProp(ctx,scene,width,height,entry,i,propRasters))
   const player=preparePlayer(ctx,scene.player)
+  const carry=prepareNativeCarry(ctx,scene,player,props,width,height)
+  if(carry) player.carry=carry
   const drawn=props.map(({x,y,raster,anchor})=>({x,y,raster,anchor:anchor??[raster.w/2,raster.h]}))
   if (player) drawn.push({x:playerX,y:playerY,raster:player.still,anchor:player.anchor})
   const preview=blit(bitmap(width,height),terrain)
@@ -310,7 +314,7 @@ register('scene.stage.export','Export a playable Godot 4 project or an offline P
       }
       Object.assign(entries,files,playerFrames,playerAudio)
       entries['scene.json']=jsonFile(manifest)
-      for (const [name,contents] of Object.entries(sceneGodotProjectFiles({ nativeTerrain: !!editable, pathOverlay:!!overlayInfo, animatedPlayer: !!actor, explicitWalkSpeed: actor?.walkSpeed!==undefined, explicitWalkProjectionY: actor?.walkProjectionY!==undefined, eightDirections:actor?.directionMode==='eight', explicitRunSpeed:actor?.runSpeed!==undefined, explicitPropAnchors: props.some(prop=>prop.anchor), multiPropFootprints:props.some(prop=>prop.collisionFootprints), extendedPropFootprints:props.some(prop=>extendedFootprints(prop.collisionFootprints)) }))) entries[name]=Buffer.from(contents,'utf8')
+      for (const [name,contents] of Object.entries(sceneGodotProjectFiles({ nativeTerrain: !!editable, pathOverlay:!!overlayInfo, animatedPlayer: !!actor, explicitWalkSpeed: actor?.walkSpeed!==undefined, explicitWalkProjectionY: actor?.walkProjectionY!==undefined, eightDirections:actor?.directionMode==='eight', explicitRunSpeed:actor?.runSpeed!==undefined, nativeCarry:!!actor?.carry, explicitPropAnchors: props.some(prop=>prop.anchor), multiPropFootprints:props.some(prop=>prop.collisionFootprints), extendedPropFootprints:props.some(prop=>extendedFootprints(prop.collisionFootprints)) }))) entries[name]=Buffer.from(contents,'utf8')
     }
     const archive=zip(entries,{mtime:new Date(2000,0,1)})
     return {...publicResult(p),target:o.target,terrainMode,data:archive.toString('base64'),mimeType:'application/zip',

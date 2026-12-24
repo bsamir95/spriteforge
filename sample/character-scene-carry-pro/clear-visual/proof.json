@@ -1,0 +1,522 @@
+{
+  "sourceUnchanged": true,
+  "sourceActorHash": "94eef4477aa7a1f17dceee4f8d97ff9ebb8527fad7aeddc6611131e7b374534d",
+  "phaserZipSha256": "d78c12ea1c069ab02ffd74e30f1489512eeb7d1b45e1344094c134c9f0a9916b",
+  "scope": "Actual Phaser 4 scene, same Willow map and source art; only clear-path spawn and crate placement changed for readable screenshots. Real keyboard F then ArrowDown then F; no injected movement, compositing or altered pixel art.",
+  "deviceScaleFactor": 3,
+  "cropCss": [
+    60,
+    60
+  ],
+  "cropDevicePixels": [
+    180,
+    180
+  ],
+  "fullPageCss": [
+    800,
+    650
+  ],
+  "nativeCanvas": [
+    384,
+    320
+  ],
+  "captures": [
+    {
+      "name": "ground",
+      "before": {
+        "x": 112,
+        "y": 176,
+        "player": {
+          "clip": "idle",
+          "frame": 1,
+          "image": "player-1.png",
+          "anchor": [
+            16,
+            28
+          ],
+          "facing": "down",
+          "acting": false,
+          "events": []
+        },
+        "carry": {
+          "state": "world",
+          "ownership": "world",
+          "propIndex": 12,
+          "x": 112,
+          "y": 178,
+          "visible": true,
+          "dropTarget": null,
+          "objectOffset": null
+        }
+      },
+      "after": {
+        "x": 112,
+        "y": 176,
+        "player": {
+          "clip": "idle",
+          "frame": 1,
+          "image": "player-1.png",
+          "anchor": [
+            16,
+            28
+          ],
+          "facing": "down",
+          "acting": false,
+          "events": []
+        },
+        "carry": {
+          "state": "world",
+          "ownership": "world",
+          "propIndex": 12,
+          "x": 112,
+          "y": 178,
+          "visible": true,
+          "dropTarget": null,
+          "objectOffset": null
+        }
+      },
+      "frameExact": true,
+      "ownershipExact": true,
+      "clipCss": [
+        60,
+        60
+      ],
+      "devicePixelSize": [
+        180,
+        180
+      ]
+    },
+    {
+      "name": "approach",
+      "before": {
+        "x": 112,
+        "y": 176,
+        "player": {
+          "clip": "floor-pickup",
+          "frame": 0,
+          "image": "player-21.png",
+          "anchor": [
+            16,
+            28
+          ],
+          "facing": "down",
+          "acting": true,
+          "events": []
+        },
+        "carry": {
+          "state": "picking",
+          "ownership": "world",
+          "propIndex": 12,
+          "x": 112,
+          "y": 178,
+          "visible": true,
+          "dropTarget": null,
+          "objectOffset": [
+            0,
+            2
+          ]
+        }
+      },
+      "after": {
+        "x": 112,
+        "y": 176,
+        "player": {
+          "clip": "floor-pickup",
+          "frame": 0,
+          "image": "player-21.png",
+          "anchor": [
+            16,
+            28
+          ],
+          "facing": "down",
+          "acting": true,
+          "events": []
+        },
+        "carry": {
+          "state": "picking",
+          "ownership": "world",
+          "propIndex": 12,
+          "x": 112,
+          "y": 178,
+          "visible": true,
+          "dropTarget": null,
+          "objectOffset": [
+            0,
+            2
+          ]
+        }
+      },
+      "frameExact": true,
+      "ownershipExact": true,
+      "clipCss": [
+        60,
+        60
+      ],
+      "devicePixelSize": [
+        180,
+        180
+      ]
+    },
+    {
+      "name": "held",
+      "before": {
+        "x": 112,
+        "y": 176,
+        "player": {
+          "clip": "carry-idle",
+          "frame": 0,
+          "image": "player-33.png",
+          "anchor": [
+            16,
+            28
+          ],
+          "facing": "down",
+          "acting": false,
+          "events": [
+            {
+              "event": "crate_grasp",
+              "clip": "floor-pickup",
+              "facing": "down",
+              "frame": 3
+            },
+            {
+              "event": "crate_lifted",
+              "clip": "floor-pickup",
+              "facing": "down",
+              "frame": 4
+            }
+          ]
+        },
+        "carry": {
+          "state": "held",
+          "ownership": "held",
+          "propIndex": 12,
+          "x": 112,
+          "y": 178,
+          "visible": false,
+          "dropTarget": null,
+          "objectOffset": [
+            0,
+            -6
+          ]
+        }
+      },
+      "after": {
+        "x": 112,
+        "y": 176,
+        "player": {
+          "clip": "carry-idle",
+          "frame": 0,
+          "image": "player-33.png",
+          "anchor": [
+            16,
+            28
+          ],
+          "facing": "down",
+          "acting": false,
+          "events": [
+            {
+              "event": "crate_grasp",
+              "clip": "floor-pickup",
+              "facing": "down",
+              "frame": 3
+            },
+            {
+              "event": "crate_lifted",
+              "clip": "floor-pickup",
+              "facing": "down",
+              "frame": 4
+            }
+          ]
+        },
+        "carry": {
+          "state": "held",
+          "ownership": "held",
+          "propIndex": 12,
+          "x": 112,
+          "y": 178,
+          "visible": false,
+          "dropTarget": null,
+          "objectOffset": [
+            0,
+            -6
+          ]
+        }
+      },
+      "frameExact": true,
+      "ownershipExact": true,
+      "clipCss": [
+        60,
+        60
+      ],
+      "devicePixelSize": [
+        180,
+        180
+      ]
+    },
+    {
+      "name": "moved",
+      "before": {
+        "x": 112,
+        "y": 187.99999999999932,
+        "player": {
+          "clip": "carry-idle",
+          "frame": 0,
+          "image": "player-33.png",
+          "anchor": [
+            16,
+            28
+          ],
+          "facing": "down",
+          "acting": false,
+          "events": [
+            {
+              "event": "crate_grasp",
+              "clip": "floor-pickup",
+              "facing": "down",
+              "frame": 3
+            },
+            {
+              "event": "crate_lifted",
+              "clip": "floor-pickup",
+              "facing": "down",
+              "frame": 4
+            }
+          ]
+        },
+        "carry": {
+          "state": "held",
+          "ownership": "held",
+          "propIndex": 12,
+          "x": 112,
+          "y": 178,
+          "visible": false,
+          "dropTarget": null,
+          "objectOffset": [
+            0,
+            -6
+          ]
+        }
+      },
+      "after": {
+        "x": 112,
+        "y": 187.99999999999932,
+        "player": {
+          "clip": "carry-idle",
+          "frame": 0,
+          "image": "player-33.png",
+          "anchor": [
+            16,
+            28
+          ],
+          "facing": "down",
+          "acting": false,
+          "events": [
+            {
+              "event": "crate_grasp",
+              "clip": "floor-pickup",
+              "facing": "down",
+              "frame": 3
+            },
+            {
+              "event": "crate_lifted",
+              "clip": "floor-pickup",
+              "facing": "down",
+              "frame": 4
+            }
+          ]
+        },
+        "carry": {
+          "state": "held",
+          "ownership": "held",
+          "propIndex": 12,
+          "x": 112,
+          "y": 178,
+          "visible": false,
+          "dropTarget": null,
+          "objectOffset": [
+            0,
+            -6
+          ]
+        }
+      },
+      "frameExact": true,
+      "ownershipExact": true,
+      "clipCss": [
+        60,
+        60
+      ],
+      "devicePixelSize": [
+        180,
+        180
+      ]
+    },
+    {
+      "name": "dropped",
+      "before": {
+        "x": 112,
+        "y": 187.99999999999932,
+        "player": {
+          "clip": "idle",
+          "frame": 0,
+          "image": "player-0.png",
+          "anchor": [
+            16,
+            28
+          ],
+          "facing": "down",
+          "acting": false,
+          "events": [
+            {
+              "event": "crate_grasp",
+              "clip": "floor-pickup",
+              "facing": "down",
+              "frame": 3
+            },
+            {
+              "event": "crate_lifted",
+              "clip": "floor-pickup",
+              "facing": "down",
+              "frame": 4
+            },
+            {
+              "event": "crate_grounded",
+              "clip": "floor-putdown",
+              "facing": "down",
+              "frame": 2
+            },
+            {
+              "event": "crate_release",
+              "clip": "floor-putdown",
+              "facing": "down",
+              "frame": 3
+            }
+          ]
+        },
+        "carry": {
+          "state": "world",
+          "ownership": "world",
+          "propIndex": 12,
+          "x": 112,
+          "y": 190,
+          "visible": true,
+          "dropTarget": null,
+          "objectOffset": null
+        }
+      },
+      "after": {
+        "x": 112,
+        "y": 187.99999999999932,
+        "player": {
+          "clip": "idle",
+          "frame": 0,
+          "image": "player-0.png",
+          "anchor": [
+            16,
+            28
+          ],
+          "facing": "down",
+          "acting": false,
+          "events": [
+            {
+              "event": "crate_grasp",
+              "clip": "floor-pickup",
+              "facing": "down",
+              "frame": 3
+            },
+            {
+              "event": "crate_lifted",
+              "clip": "floor-pickup",
+              "facing": "down",
+              "frame": 4
+            },
+            {
+              "event": "crate_grounded",
+              "clip": "floor-putdown",
+              "facing": "down",
+              "frame": 2
+            },
+            {
+              "event": "crate_release",
+              "clip": "floor-putdown",
+              "facing": "down",
+              "frame": 3
+            }
+          ]
+        },
+        "carry": {
+          "state": "world",
+          "ownership": "world",
+          "propIndex": 12,
+          "x": 112,
+          "y": 190,
+          "visible": true,
+          "dropTarget": null,
+          "objectOffset": null
+        }
+      },
+      "frameExact": true,
+      "ownershipExact": true,
+      "clipCss": [
+        60,
+        60
+      ],
+      "devicePixelSize": [
+        180,
+        180
+      ]
+    }
+  ],
+  "final": {
+    "x": 112,
+    "y": 187.99999999999932,
+    "player": {
+      "clip": "idle",
+      "frame": 1,
+      "image": "player-1.png",
+      "anchor": [
+        16,
+        28
+      ],
+      "facing": "down",
+      "acting": false,
+      "events": [
+        {
+          "event": "crate_grasp",
+          "clip": "floor-pickup",
+          "facing": "down",
+          "frame": 3
+        },
+        {
+          "event": "crate_lifted",
+          "clip": "floor-pickup",
+          "facing": "down",
+          "frame": 4
+        },
+        {
+          "event": "crate_grounded",
+          "clip": "floor-putdown",
+          "facing": "down",
+          "frame": 2
+        },
+        {
+          "event": "crate_release",
+          "clip": "floor-putdown",
+          "facing": "down",
+          "frame": 3
+        }
+      ]
+    },
+    "carry": {
+      "state": "world",
+      "ownership": "world",
+      "propIndex": 12,
+      "x": 112,
+      "y": 190,
+      "visible": true,
+      "dropTarget": null,
+      "objectOffset": null
+    }
+  },
+  "errors": []
+}

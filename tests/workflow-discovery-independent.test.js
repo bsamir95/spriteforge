@@ -64,8 +64,25 @@ const runAdditions={
  'scene.prop_brush.preview':'044cfad3d37e6b6078d47d07cc2d42ec4b90512e7568156ec32338635b59ad0c',
  'scene.prop_brush_preset.preview':'99b6985e73a512bc7e9d35934570e30d7f46379714235d3b34fce27d743e9ec6',
 }
+// Optional reviewed carry configuration; the previous Run contract remains exact.
+const carryAdditions={
+ 'scene.stage.preview':'b04a1a37f12b1625e6ddef4e9b6084ffab14a7c60bb9f307d73931c05211e8d4',
+ 'scene.stage.compare_styles':'30b26a9a818ad34db7f0bd0722bf1944f992f3d0fd17411c2af15c194640ac0c',
+ 'scene.stage.save':'b0cea61755179005d78133ed4d878ec301a38d984d1e2c7a179d0989a0197b1c',
+ 'scene.stage.export':'626515fd28980c12eaf42d9f67422f23b20bce7fd04855287632dc1060c004b7',
+ 'scene.prop_variants.preview':'9015afe162d2c5fa9914a5978a51c3e717bf4883bf6ac8a976cfe89b8e229a2c',
+ 'scene.prop_brush.preview':'877184956cabcae08d1d975c281853d4257581ea98c8d7adb9f1cf05af1aefb5',
+ 'scene.prop_brush_preset.preview':'d151b72c01192a80d629d330f0c60b318f8a307fb68c1aacad9f056a415493dd',
+}
 const entry=x=>{
  const schema=structuredClone(x.inputSchema)
+ if(Object.hasOwn(carryAdditions,x.name)){
+  assert.equal(hash(schema),carryAdditions[x.name],x.name+' reviewed optional carry pilot')
+  const player=schema.properties.scene.properties.player
+  assert.deepEqual(player.properties.carry,{type:'object',properties:{propIndex:{type:'integer',minimum:0,maximum:31},carrySpeed:{type:'number',minimum:1,maximum:512}},required:['propIndex','carrySpeed'],additionalProperties:false})
+  assert.ok(!player.required?.includes('carry'))
+  delete player.properties.carry
+ }
  if(Object.hasOwn(runAdditions,x.name)){
   assert.equal(hash(schema),runAdditions[x.name],x.name+' reviewed optional run speed')
   const player=schema.properties.scene.properties.player
@@ -126,7 +143,7 @@ test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID,
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):fullExpected
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547),'startup contract payload grew')
   }finally{await c.close()}
  }
 })

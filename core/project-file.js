@@ -20,6 +20,7 @@ import {variantOverridesSchema,normalizeVariantOverrides} from './tile-variant-o
 import { savedTerrainPathSchema } from './continuous-path-schema.js'
 import { validateSavedTerrainPath } from './continuous-path-materials.js'
 import { validateScenePathOverlay } from './scene-path-overlay.js'
+import { sceneSchema } from './scene-stage.js'
 import { buildingConstructionSchema,validateBuildingConstruction } from './building-constructor-schema.js'
 import { modularComponentSchema,normalizeModularComponent } from './modular-component-schema.js'
 
@@ -132,6 +133,13 @@ function references(p) {
     if(a.terrainPath)validateSavedTerrainPath(a.terrainPath)
     if(a.modularComponent)normalizeModularComponent(a.modularComponent,a.width,a.height)
     if(a.buildingConstruction)validateBuildingConstruction(a.buildingConstruction)
+    if(a.sceneStage?.player?.carry!==undefined){
+      const scene=sceneSchema.parse(a.sceneStage),player=scene.player,carry=player.carry,prop=scene.props[carry.propIndex]
+      check(player.directionMode==='eight'&&player.anchorMode==='authored'&&Number.isFinite(player.walkSpeed)&&Number.isFinite(player.walkProjectionY)&&carry.carrySpeed<=player.walkSpeed, 'Invalid saved native carry player configuration')
+      check(prop&&prop.anchor&&!prop.style&&!prop.collision&&!prop.collisionFootprints&&!p.assets[prop.assetId]?.styleFamily&&p.assets[prop.assetId]?.frames.length===1, 'Invalid saved native carry prop')
+      const actor=p.assets[player.assetId],views=actor?.directionSet?.members
+      check(views&&Object.keys(views).length===8&&Object.values(views).every(id=>p.assets[id]&&a.references.includes(id))&&a.references.includes(prop.assetId), 'Missing saved native carry asset references')
+    }
     if(a.sceneStage?.pathOverlay){
       const map=p.assets[a.sceneStage.mapId]
       check(map?.atlasId && map.width===a.width && map.height===a.height,'Path overlay scene map dimensions do not match')

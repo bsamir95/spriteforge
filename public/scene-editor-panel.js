@@ -54,7 +54,12 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     '<input name="stageWalkProjectionY" type="number" min="0.25" max="1" step="any" aria-label="' + label('Vertical walk scale (optional)') + '" aria-describedby="stage-projection-hint"></label>' +
     '<p id="stage-projection-hint" class="muted">' + label('With an explicit walk speed, 0.5 halves ground movement on screen Y for a 30° camera. Leave blank for equal movement.') + '</p>' +
     '<label class="toggle"><input type="checkbox" name="stageAuthoredAnchor">' + label('Use sprite anchor') + '</label>' +
-    '<p class="muted">' + label('Use the reviewed sprite anchor for placement. Leave unchecked for the legacy visible-feet anchor.') + '</p></div>' +
+    '<p class="muted">' + label('Use the reviewed sprite anchor for placement. Leave unchecked for the legacy visible-feet anchor.') + '</p>' +
+    '<details id="stage-carry-control" hidden><summary>' + label('Native object carry (front pilot)') + '</summary>' +
+    '<p class="muted">' + label('Choose a placed, non-colliding prop matching the authored held object. Press F to pick it up or put it down. This pilot carries only while facing down.') + '</p>' +
+    '<label class="control">' + label('Carry object') + '<select name="stageCarryProp" aria-label="' + label('Carry object') + '"></select></label>' +
+    '<label class="control">' + label('Carry speed (px/s)') + '<input name="stageCarrySpeed" type="number" min="1" max="512" step="any" aria-label="' + label('Carry speed (px/s)') + '"></label>' +
+    '<p id="stage-carry-hint" class="muted" role="status"></p></details></div>' +
     '<label class="toggle"><input type="checkbox" name="stageCollision">' + label('Add collision to new props') + '</label>' +
     '<p id="stage-building-collision-hint" class="muted" hidden></p>' +
     '<label class="control">' + label('Placed prop') + '<select name="placedProp" aria-label="' + label('Placed prop') + '"></select></label>' +
@@ -313,6 +318,18 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     const actorRun=actor&&wantsEight?scenePlayerViews(actor,byId,'eight',true):null
     $('#stage-run-control').hidden=!scene?.player||(!actorRun&&scene.player.runSpeed===undefined)
     f.stageRunSpeed.disabled=busy||!scene?.player||(!actorRun&&scene.player.runSpeed===undefined)
+    const carryReady=actorEight?.down.asset?.layers?.some(l=>l.name==='Wooden floor crate')&&['floor-pickup','floor-putdown','carry-idle','carry-walk'].every(tag=>actorEight.down.asset.clips?.some(c=>c.tag===tag))
+    const carryConfigured=scene?.player?.carry!==undefined
+    $('#stage-carry-control').hidden=!scene?.player||(!carryReady&&!carryConfigured)
+    const eligibleProps=(scene?.props??[]).flatMap((p,i)=>{const a=byId(p.assetId);return a?.frames?.length===1&&!a.styleFamily&&!p.style&&!p.collision&&!p.collisionFootprints?.length?[new Option(assetName(p.assetId)+' #'+(i+1),String(i))]:[]})
+    const assigned=scene?.player?.carry?.propIndex
+    if(assigned!==undefined&&!eligibleProps.some(o=>o.value===String(assigned))){const p=scene.props[assigned];eligibleProps.push(new Option(p?assetName(p.assetId)+' #'+(assigned+1):t('Carry object unavailable'),String(assigned)))}
+    f.stageCarryProp.replaceChildren(new Option(t('No carry object'),''),...eligibleProps)
+    f.stageCarryProp.value=assigned===undefined?'':String(assigned)
+    const carryRequirements=carryReady&&wantsEight&&scene?.player?.anchorMode==='authored'&&Number.isFinite(scene.player.walkSpeed)&&Number.isFinite(scene.player.walkProjectionY)
+    f.stageCarryProp.disabled=busy||!scene?.player||(!carryRequirements&&!carryConfigured)
+    f.stageCarrySpeed.disabled=busy||!carryConfigured
+    $('#stage-carry-hint').textContent=t(carryRequirements?'The selected prop must exactly match the authored crate. The preview validates this.':'Carry needs eight directions, the sprite anchor, walk speed and vertical walk scale.')
 
     const actorViews = actor ? (wantsEight?actorEight:scenePlayerViews(actor,byId)) : null
     $('#stage-directions-control').hidden=!scene?.player||(!wantsEight&&!actorEight&&Object.keys(actor?.directionSet?.members??{}).length!==8)
@@ -538,6 +555,9 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
       error(Error(t('Walk projection Y requires an explicit walk speed')))
       return
     }
+    if(scene.player?.carry&&(!f.stageCarrySpeed.checkValidity()||f.stageCarrySpeed.value===''||!Number.isFinite(scene.player.walkSpeed)||scene.player.carry.carrySpeed>scene.player.walkSpeed)){
+      status('');error(Error(t('Enter a carry speed from 1 to the walk speed.')));return
+    }
     status('Rendering…')
     timer = setTimeout(async () => {
       if (!current() || ticket !== revision) return
@@ -572,6 +592,8 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     f.stageRunSpeed.value=scene?.player?.runSpeed??''
     f.stageWalkProjectionY.value=scene?.player?.walkProjectionY??''
     f.stageAuthoredAnchor.checked=scene?.player?.anchorMode==='authored'
+    f.stageCarrySpeed.value=scene?.player?.carry?.carrySpeed??''
+    if(scene?.player?.carry)$('#stage-carry-control').open=true
   }
   function chooseMap(id) {
     const map = maps.find(a => a.id === id)
@@ -580,7 +602,8 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     brushPoints=[]
     editingId = undefined
     f.stageName.value = t('New scene')
-    const player = scene?.player
+    const player = scene?.player ? structuredClone(scene.player) : undefined
+    if(player)delete player.carry // A new map has no selected world prop.
     scene = { ...(player ? { player } : {}), mapId: id, spawn: [Math.floor(map.grid[0].length / 2), Math.floor(map.grid.length / 2)], props: [], blocked: [] }
     board.replaceChildren()
     syncActor()
@@ -618,7 +641,12 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     } else if (mode === 'move' && f.placedProp.value !== '') {
       nextSelected = Number(f.placedProp.value)
       Object.assign(scene.props[nextSelected], point)
-    } else if (mode === 'remove' && here) scene.props.splice(here.i, 1)
+    } else if (mode === 'remove' && here) {
+      const carry=scene.player?.carry
+      if(carry?.propIndex===here.i){delete scene.player.carry;f.stageCarrySpeed.value=''}
+      else if(carry&&carry.propIndex>here.i)carry.propIndex--
+      scene.props.splice(here.i, 1)
+    }
     else return
     syncProps(nextSelected)
     schedule()
@@ -647,14 +675,26 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
       else delete p.style
       schedule()
     }
+    if(event.target===f.stageCarryProp&&scene?.player){
+      if(f.stageCarryProp.value===''){delete scene.player.carry;f.stageCarrySpeed.value=''}
+      else {
+        const index=Number(f.stageCarryProp.value),prop=scene.props[index],asset=(s.p?.assets??project.assets).find(a=>a.id===prop?.assetId)
+        if(!prop||!asset)return
+        // The pilot uses a whole-pixel foot anchor, explicitly visible in preview.
+        prop.anchor=[Math.floor(asset.width/2),asset.height]
+        const carrySpeed=scene.player.carry?.carrySpeed??Math.min(8,scene.player.walkSpeed)
+        scene.player.carry={propIndex:index,carrySpeed};f.stageCarrySpeed.value=String(carrySpeed)
+      }
+      schedule()
+    }
     if(event.target===f.stageDirectionMode&&scene?.player){
       if(f.stageDirectionMode.value==='eight')scene.player.directionMode='eight'
-      else {delete scene.player.directionMode;delete scene.player.runSpeed;f.stageRunSpeed.value=''}
+      else {delete scene.player.directionMode;delete scene.player.runSpeed;delete scene.player.carry;f.stageRunSpeed.value='';f.stageCarrySpeed.value=''}
       schedule()
     }
     if(event.target===f.stageAuthoredAnchor&&scene?.player){
       if(f.stageAuthoredAnchor.checked)scene.player.anchorMode='authored'
-      else delete scene.player.anchorMode
+      else {delete scene.player.anchorMode;delete scene.player.carry;f.stageCarrySpeed.value=''}
       schedule()
     }
     if (event.target === f.stageActor && scene) {
@@ -663,6 +703,11 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
       syncActor()
       schedule()
     }
+  })
+  f.stageCarrySpeed.addEventListener('input',()=>{
+    if(!scene?.player?.carry||!current())return
+    if(f.stageCarrySpeed.checkValidity()&&f.stageCarrySpeed.value!=='')scene.player.carry.carrySpeed=f.stageCarrySpeed.valueAsNumber
+    schedule()
   })
   f.stageWalkSpeed.addEventListener('input',()=>{
     if(!scene?.player||!current())return

@@ -1,0 +1,283 @@
+{
+  "actualPhaser": true,
+  "actualFKeyboard": true,
+  "nativeTilemap": true,
+  "arcadePhysics": true,
+  "initialActor": [
+    48,
+    176
+  ],
+  "initialCrate": [
+    48,
+    178
+  ],
+  "pickup": {
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "movementLocked": true,
+    "frameOwnership": [
+      [
+        0,
+        "world"
+      ],
+      [
+        1,
+        "world"
+      ],
+      [
+        2,
+        "world"
+      ],
+      [
+        3,
+        "held"
+      ],
+      [
+        4,
+        "held"
+      ],
+      [
+        5,
+        "held"
+      ],
+      [
+        6,
+        "held"
+      ]
+    ],
+    "before": [
+      48,
+      176
+    ],
+    "after": [
+      48,
+      176
+    ]
+  },
+  "putdown": {
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "movementLocked": true,
+    "frameOwnership": [
+      [
+        0,
+        "held"
+      ],
+      [
+        1,
+        "held"
+      ],
+      [
+        2,
+        "held"
+      ],
+      [
+        3,
+        "world"
+      ],
+      [
+        4,
+        "world"
+      ]
+    ],
+    "before": [
+      48,
+      182.6666666666663
+    ],
+    "after": [
+      48,
+      182.6666666666663
+    ]
+  },
+  "invalidFacingRejected": true,
+  "misalignedRejected": true,
+  "unsupportedHeldDirectionsRejected": true,
+  "heldFDoesNotRepeat": true,
+  "blockedDropRejected": true,
+  "outOfBoundsRejected": true,
+  "walkFrames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "projectedCarrySpeed": 4,
+  "measuredSpeed": 3.9999999999997726,
+  "walkDistance": 6.666666666666288,
+  "firstDrop": [
+    48,
+    185
+  ],
+  "collision": {
+    "y": 224,
+    "actualArrowDown": true,
+    "contacts": [
+      "prop-4"
+    ],
+    "clip": "carry-idle"
+  },
+  "secondPickup": {
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "movementLocked": true,
+    "frameOwnership": [
+      [
+        0,
+        "world"
+      ],
+      [
+        1,
+        "world"
+      ],
+      [
+        2,
+        "world"
+      ],
+      [
+        3,
+        "held"
+      ],
+      [
+        4,
+        "held"
+      ],
+      [
+        5,
+        "held"
+      ],
+      [
+        6,
+        "held"
+      ]
+    ],
+    "before": [
+      48,
+      182.6666666666663
+    ],
+    "after": [
+      48,
+      182.6666666666663
+    ]
+  },
+  "secondRelease": {
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "movementLocked": true,
+    "frameOwnership": [
+      [
+        0,
+        "held"
+      ],
+      [
+        1,
+        "held"
+      ],
+      [
+        2,
+        "held"
+      ],
+      [
+        3,
+        "world"
+      ],
+      [
+        4,
+        "world"
+      ]
+    ],
+    "before": [
+      48,
+      224
+    ],
+    "after": [
+      48,
+      224
+    ]
+  },
+  "secondDrop": [
+    48,
+    226
+  ],
+  "propCount": 13,
+  "otherPropsExact": true,
+  "events": [
+    {
+      "event": "crate_grasp",
+      "clip": "floor-pickup",
+      "facing": "down",
+      "frame": 3
+    },
+    {
+      "event": "crate_lifted",
+      "clip": "floor-pickup",
+      "facing": "down",
+      "frame": 4
+    },
+    {
+      "event": "crate_grounded",
+      "clip": "floor-putdown",
+      "facing": "down",
+      "frame": 2
+    },
+    {
+      "event": "crate_release",
+      "clip": "floor-putdown",
+      "facing": "down",
+      "frame": 3
+    },
+    {
+      "event": "crate_grasp",
+      "clip": "floor-pickup",
+      "facing": "down",
+      "frame": 3
+    },
+    {
+      "event": "crate_lifted",
+      "clip": "floor-pickup",
+      "facing": "down",
+      "frame": 4
+    },
+    {
+      "event": "crate_grounded",
+      "clip": "floor-putdown",
+      "facing": "down",
+      "frame": 2
+    },
+    {
+      "event": "crate_release",
+      "clip": "floor-putdown",
+      "facing": "down",
+      "frame": 3
+    }
+  ],
+  "zipSha256": "40789ba74f5848dfc0d4872dc83cdc606a5eb046f6312f592c0d4d8e40db9fb4",
+  "errors": []
+}

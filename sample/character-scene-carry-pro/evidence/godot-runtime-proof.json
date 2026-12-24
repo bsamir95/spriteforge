@@ -1,0 +1,178 @@
+{
+	"actualGodot": true,
+	"actualHeldCollision": [
+		48.0,
+		223.999954223633
+	],
+	"blockedDropRejected": true,
+	"collisionDropTarget": [
+		48.0,
+		226.0
+	],
+	"dropTarget": [
+		48.0,
+		184.0
+	],
+	"events": [
+		{
+			"clip": "floor-pickup",
+			"event": "crate_grasp",
+			"facing": "down",
+			"frame": 3,
+			"object": [
+				48.0,
+				178.0
+			],
+			"worldVisible": false
+		},
+		{
+			"clip": "floor-pickup",
+			"event": "crate_lifted",
+			"facing": "down",
+			"frame": 4,
+			"object": [
+				48.0,
+				178.0
+			],
+			"worldVisible": false
+		},
+		{
+			"clip": "floor-putdown",
+			"event": "crate_grounded",
+			"facing": "down",
+			"frame": 2,
+			"object": [
+				48.0,
+				178.0
+			],
+			"worldVisible": false
+		},
+		{
+			"clip": "floor-putdown",
+			"event": "crate_release",
+			"facing": "down",
+			"frame": 3,
+			"object": [
+				48.0,
+				184.0
+			],
+			"worldVisible": true
+		},
+		{
+			"clip": "floor-pickup",
+			"event": "crate_grasp",
+			"facing": "down",
+			"frame": 3,
+			"object": [
+				48.0,
+				184.0
+			],
+			"worldVisible": false
+		},
+		{
+			"clip": "floor-pickup",
+			"event": "crate_lifted",
+			"facing": "down",
+			"frame": 4,
+			"object": [
+				48.0,
+				184.0
+			],
+			"worldVisible": false
+		},
+		{
+			"clip": "floor-putdown",
+			"event": "crate_grounded",
+			"facing": "down",
+			"frame": 2,
+			"object": [
+				48.0,
+				184.0
+			],
+			"worldVisible": false
+		},
+		{
+			"clip": "floor-putdown",
+			"event": "crate_release",
+			"facing": "down",
+			"frame": 3,
+			"object": [
+				48.0,
+				226.0
+			],
+			"worldVisible": true
+		}
+	],
+	"finalPropsCount": 13,
+	"initialActor": [
+		48.0,
+		176.0
+	],
+	"initialCrate": [
+		48.0,
+		178.0
+	],
+	"inputActions": true,
+	"invalidFacingRejected": true,
+	"measuredSpeed": 3.99993896484375,
+	"misalignedRejected": true,
+	"notOSKeyboard": true,
+	"originalPropsCount": 13,
+	"outOfBoundsDropRejected": true,
+	"pickup": {
+		"final": "held",
+		"frames": [
+			0,
+			1,
+			2,
+			3,
+			4,
+			5,
+			6
+		],
+		"movementLocked": true,
+		"visible": {
+			"0": true,
+			"1": true,
+			"2": true,
+			"3": false,
+			"4": false,
+			"5": false,
+			"6": false
+		}
+	},
+	"projectedCarrySpeed": 4.0,
+	"putdown": {
+		"final": "world",
+		"frames": [
+			0,
+			1,
+			2,
+			3,
+			4
+		],
+		"movementLocked": true,
+		"visible": {
+			"0": false,
+			"1": false,
+			"2": false,
+			"3": true,
+			"4": true
+		}
+	},
+	"registeredFAction": true,
+	"repickAndRelease": true,
+	"unsupportedHeldMovementRejected": true,
+	"walkDistance": 5.99990844726562,
+	"walkFrames": [
+		0,
+		1,
+		2,
+		3,
+		4,
+		5,
+		6,
+		7
+	],
+	"worldCrateCount": 1
+}
