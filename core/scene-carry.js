@@ -1,4 +1,4 @@
-// Opt-in, native front-only world crate pilot. Keep the source artwork and
+// Opt-in native world crate pilot; front legacy plus three cardinal facings. Keep the source artwork and
 // its occlusion: body-only frames are emitted only while the prop is in the
 // world, and all held frames use the original authored composite.
 import { z, int } from './registry.js'
@@ -7,6 +7,7 @@ import { blit, bounds, check, region } from './raster.js'
 export const sceneCarrySchema = z.strictObject({
   propIndex: int(0, 31),
   carrySpeed: z.number().min(1).max(512),
+  mode: z.literal('three').optional(),
 })
 
 const tags = ['floor-pickup', 'floor-putdown', 'carry-idle', 'carry-walk']
@@ -29,18 +30,18 @@ function touches(a,b) {
   return false
 }
 
-function ordersFor(asset) {
+function ordersFor(asset, facing = 'down') {
   return Object.fromEntries(tags.map(tag => {
     const matching = asset.clips?.filter(c => c.tag === tag) ?? []
     const loop = tag.startsWith('carry-')
     const tagged = asset.frames.flatMap((f, index) => f.tag === tag ? [index] : [])
     const order = matching[0]?.order ?? tagged
-    check(matching.length === 1 && matching[0].direction === 'down' && matching[0].loop === loop &&
+    check(matching.length === 1 && matching[0].direction === facing && matching[0].loop === loop &&
       Array.isArray(order) && order.length >= (tag === 'carry-idle' ? 1 : 2) && order.length <= 32 &&
       order.length === tagged.length && new Set(order).size === order.length && order.every(index =>
         tagged.includes(index) && Number.isInteger(asset.frames[index].duration) &&
         asset.frames[index].duration >= 10 && asset.frames[index].duration <= 60000),
-    'Native carry needs a unique, authored front ' + tag + ' clip with valid order and loop')
+    'Native carry needs a unique, authored ' + (facing==='down'?'front':facing) + ' ' + tag + ' clip with valid order and loop')
     return [tag, order]
   }))
 }
@@ -95,7 +96,50 @@ export function prepareNativeCarry(ctx, scene, player, props, width, height) {
   check(prop && !prop.collision && !prop.collisionFootprints && !prop.style &&
     !ctx.p.assets[prop.assetId]?.styleFamily,
   'Native carry requires one selected static non-colliding native prop without style variants')
-  const view = player.views.down
+  // Down is always the original world variant. The side images are
+  // additional authored projections, not mirrors of the initial prop.
+  const facings=config.mode==='three'?['down','left','right']:['down']
+  const viewFrames={},variants={},groundImages={},viewOrders={}
+  let front
+  for(const facing of facings) {
+    const view=player.views[facing]
+    check(view, 'Native carry is missing its required ' + facing + ' direction')
+    const prepared=prepareFacing(ctx,player,view,facing)
+    const {ground,objectAnchor,floorOffset,frames,orders}=prepared
+    if(facing==='down') {
+      check(equalPoint(prop.anchor, objectAnchor) && pixelEqual(prop.raster, ground.crop),
+        'Native carry prop must exactly match the cropped authored floor crate and its integer native anchor')
+      validateInitialApproach(scene, props, prop, floorOffset, width, height, objectAnchor)
+      front=prepared
+    } else {
+      // Projected side faces may expose a different subset of material
+      // colors, but must not introduce alternate material or scale.
+      const colorSet=im=>new Set(Array.from({length:im.w*im.h},(_,i)=>i*4)
+        .filter(i=>im.data[i+3]).map(i=>Buffer.from(im.data.subarray(i,i+3)).toString('hex')))
+      const palette=colorSet(front.ground.crop),sidePalette=colorSet(ground.crop)
+      check([...sidePalette].every(c=>palette.has(c)),
+        'Native carry side object introduces a new ground material color')
+      const fw=front.ground.box.w,fh=front.ground.box.h
+      check(ground.box.w>=fw/1.5&&ground.box.w<=fw*1.5&&ground.box.h>=fh/1.5&&ground.box.h<=fh*1.5,
+        'Native carry side object changes its native scale')
+    }
+    viewOrders[facing]=orders
+    viewFrames[facing]=frames
+    if(config.mode==='three') {
+      const image=facing==='down'?(prop.image??'prop-'+config.propIndex+'.png'):'carry-ground-'+facing+'.png'
+      variants[facing]={image,objectAnchor,floorOffset,width:ground.box.w,height:ground.box.h}
+      if(facing!=='down')groundImages[image]=ground.crop
+    }
+  }
+  // Publish new clip orders only after every enabled view has validated.
+  for(const facing of facings)Object.assign(player.views[facing].orders,viewOrders[facing])
+  const manifest={propIndex:config.propIndex,carrySpeed:config.carrySpeed,facing:'down',
+    floorOffset:front.floorOffset,objectAnchor:front.objectAnchor,
+    ...(config.mode==='three'?{mode:'three',variants}:{})}
+  return {manifest,frames:front.frames,viewFrames,groundImages}
+}
+
+function prepareFacing(ctx,player,view,facing) {
   const asset = view.asset
   const layers = asset.layers.filter(l => l.name === 'Wooden floor crate')
   check(layers.length === 1 && layers[0].visible && layers[0].opacity === 1 &&
@@ -109,7 +153,7 @@ export function prepareNativeCarry(ctx, scene, player, props, width, height) {
     return matches[0]
   })
   cloned.layers.find(l => l.id === layer.id).visible = false
-  const orders = ordersFor(asset)
+  const orders = ordersFor(asset,facing)
   const [grasp, lifted] = eventPositions(asset, orders['floor-pickup'], ['crate_grasp', 'crate_lifted'], 'floor-pickup')
   const [grounded, release] = eventPositions(asset, orders['floor-putdown'], ['crate_grounded', 'crate_release'], 'floor-putdown')
   check(grasp > 0 && lifted > grasp && lifted < orders['floor-pickup'].length-1 &&
@@ -129,10 +173,9 @@ export function prepareNativeCarry(ctx, scene, player, props, width, height) {
   const ground = isolate(orders['floor-pickup'][0])
   const objectAnchor = [Math.floor(ground.box.w/2), ground.box.h]
   const floorOffset = [ground.box.x + objectAnchor[0] - player.anchor[0], ground.box.y + objectAnchor[1] - player.anchor[1]]
-  check(floorOffset[1] > 0, 'Native front carry requires the world prop in front of the player foot anchor')
-  check(equalPoint(prop.anchor, objectAnchor) && pixelEqual(prop.raster, ground.crop),
-    'Native carry prop must exactly match the cropped authored floor crate and its integer native anchor')
-  validateInitialApproach(scene, props, prop, floorOffset, width, height, objectAnchor)
+  check(floorOffset[1] > 0 && (facing==='down' || facing==='left' && floorOffset[0]<0 || facing==='right' && floorOffset[0]>0),
+    facing==='down'?'Native front carry requires the world prop in front of the player foot anchor':
+      'Native side carry requires the world prop on the authored side and in front of the player depth anchor')
 
   // The opt-in must not expose crate pixels in ordinary locomotion or other
   // established actions; the selected native actor should be truly empty-handed.
@@ -183,6 +226,5 @@ export function prepareNativeCarry(ctx, scene, player, props, width, height) {
     'Native carry hold, first carry-idle and putdown start must match exact authored pixels')
   check(frames.get(orders['floor-pickup'][lifted]).objectOffset[1] < floorOffset[1],
     'Native carry lift event does not lift the authored object')
-  Object.assign(view.orders,orders)
-  return { manifest:{propIndex:config.propIndex,carrySpeed:config.carrySpeed,facing:'down',floorOffset,objectAnchor}, frames }
+  return {ground,objectAnchor,floorOffset,frames,orders}
 }

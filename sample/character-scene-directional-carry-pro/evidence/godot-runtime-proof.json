@@ -1,0 +1,699 @@
+{
+	"actions": [
+		{
+			"dropTarget": [
+				112.0,
+				178.0
+			],
+			"facing": "down",
+			"frames": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6
+			],
+			"movementLocked": true,
+			"ownership": {
+				"0": {
+					"object": [
+						112.0,
+						178.0
+					],
+					"visible": true,
+					"worldFacing": "down"
+				},
+				"1": {
+					"object": [
+						112.0,
+						178.0
+					],
+					"visible": true,
+					"worldFacing": "down"
+				},
+				"2": {
+					"object": [
+						112.0,
+						178.0
+					],
+					"visible": true,
+					"worldFacing": "down"
+				},
+				"3": {
+					"object": [
+						112.0,
+						178.0
+					],
+					"visible": false,
+					"worldFacing": "down"
+				},
+				"4": {
+					"object": [
+						112.0,
+						178.0
+					],
+					"visible": false,
+					"worldFacing": "down"
+				},
+				"5": {
+					"object": [
+						112.0,
+						178.0
+					],
+					"visible": false,
+					"worldFacing": "down"
+				},
+				"6": {
+					"object": [
+						112.0,
+						178.0
+					],
+					"visible": false,
+					"worldFacing": "down"
+				}
+			},
+			"startActor": [
+				112.0,
+				176.0
+			],
+			"tag": "floor-pickup",
+			"worldAfter": "down",
+			"worldBefore": "down"
+		},
+		{
+			"dropTarget": [
+				92.0,
+				179.0
+			],
+			"facing": "left",
+			"frames": [
+				0,
+				1,
+				2,
+				3,
+				4
+			],
+			"movementLocked": true,
+			"ownership": {
+				"0": {
+					"object": [
+						112.0,
+						178.0
+					],
+					"visible": false,
+					"worldFacing": "down"
+				},
+				"1": {
+					"object": [
+						112.0,
+						178.0
+					],
+					"visible": false,
+					"worldFacing": "down"
+				},
+				"2": {
+					"object": [
+						112.0,
+						178.0
+					],
+					"visible": false,
+					"worldFacing": "down"
+				},
+				"3": {
+					"object": [
+						92.0,
+						179.0
+					],
+					"visible": true,
+					"worldFacing": "left"
+				},
+				"4": {
+					"object": [
+						92.0,
+						179.0
+					],
+					"visible": true,
+					"worldFacing": "left"
+				}
+			},
+			"startActor": [
+				100.666839599609,
+				176.0
+			],
+			"tag": "floor-putdown",
+			"worldAfter": "left",
+			"worldBefore": "down"
+		},
+		{
+			"dropTarget": [
+				92.0,
+				179.0
+			],
+			"facing": "left",
+			"frames": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6
+			],
+			"movementLocked": true,
+			"ownership": {
+				"0": {
+					"object": [
+						92.0,
+						179.0
+					],
+					"visible": true,
+					"worldFacing": "left"
+				},
+				"1": {
+					"object": [
+						92.0,
+						179.0
+					],
+					"visible": true,
+					"worldFacing": "left"
+				},
+				"2": {
+					"object": [
+						92.0,
+						179.0
+					],
+					"visible": true,
+					"worldFacing": "left"
+				},
+				"3": {
+					"object": [
+						92.0,
+						179.0
+					],
+					"visible": false,
+					"worldFacing": "left"
+				},
+				"4": {
+					"object": [
+						92.0,
+						179.0
+					],
+					"visible": false,
+					"worldFacing": "left"
+				},
+				"5": {
+					"object": [
+						92.0,
+						179.0
+					],
+					"visible": false,
+					"worldFacing": "left"
+				},
+				"6": {
+					"object": [
+						92.0,
+						179.0
+					],
+					"visible": false,
+					"worldFacing": "left"
+				}
+			},
+			"startActor": [
+				101.0,
+				176.0
+			],
+			"tag": "floor-pickup",
+			"worldAfter": "left",
+			"worldBefore": "left"
+		},
+		{
+			"dropTarget": [
+				122.0,
+				179.0
+			],
+			"facing": "right",
+			"frames": [
+				0,
+				1,
+				2,
+				3,
+				4
+			],
+			"movementLocked": true,
+			"ownership": {
+				"0": {
+					"object": [
+						92.0,
+						179.0
+					],
+					"visible": false,
+					"worldFacing": "left"
+				},
+				"1": {
+					"object": [
+						92.0,
+						179.0
+					],
+					"visible": false,
+					"worldFacing": "left"
+				},
+				"2": {
+					"object": [
+						92.0,
+						179.0
+					],
+					"visible": false,
+					"worldFacing": "left"
+				},
+				"3": {
+					"object": [
+						122.0,
+						179.0
+					],
+					"visible": true,
+					"worldFacing": "right"
+				},
+				"4": {
+					"object": [
+						122.0,
+						179.0
+					],
+					"visible": true,
+					"worldFacing": "right"
+				}
+			},
+			"startActor": [
+				112.333160400391,
+				176.0
+			],
+			"tag": "floor-putdown",
+			"worldAfter": "right",
+			"worldBefore": "left"
+		},
+		{
+			"dropTarget": [
+				122.0,
+				179.0
+			],
+			"facing": "right",
+			"frames": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6
+			],
+			"movementLocked": true,
+			"ownership": {
+				"0": {
+					"object": [
+						122.0,
+						179.0
+					],
+					"visible": true,
+					"worldFacing": "right"
+				},
+				"1": {
+					"object": [
+						122.0,
+						179.0
+					],
+					"visible": true,
+					"worldFacing": "right"
+				},
+				"2": {
+					"object": [
+						122.0,
+						179.0
+					],
+					"visible": true,
+					"worldFacing": "right"
+				},
+				"3": {
+					"object": [
+						122.0,
+						179.0
+					],
+					"visible": false,
+					"worldFacing": "right"
+				},
+				"4": {
+					"object": [
+						122.0,
+						179.0
+					],
+					"visible": false,
+					"worldFacing": "right"
+				},
+				"5": {
+					"object": [
+						122.0,
+						179.0
+					],
+					"visible": false,
+					"worldFacing": "right"
+				},
+				"6": {
+					"object": [
+						122.0,
+						179.0
+					],
+					"visible": false,
+					"worldFacing": "right"
+				}
+			},
+			"startActor": [
+				112.0,
+				176.0
+			],
+			"tag": "floor-pickup",
+			"worldAfter": "right",
+			"worldBefore": "right"
+		},
+		{
+			"dropTarget": [
+				112.0,
+				184.0
+			],
+			"facing": "down",
+			"frames": [
+				0,
+				1,
+				2,
+				3,
+				4
+			],
+			"movementLocked": true,
+			"ownership": {
+				"0": {
+					"object": [
+						122.0,
+						179.0
+					],
+					"visible": false,
+					"worldFacing": "right"
+				},
+				"1": {
+					"object": [
+						122.0,
+						179.0
+					],
+					"visible": false,
+					"worldFacing": "right"
+				},
+				"2": {
+					"object": [
+						122.0,
+						179.0
+					],
+					"visible": false,
+					"worldFacing": "right"
+				},
+				"3": {
+					"object": [
+						112.0,
+						184.0
+					],
+					"visible": true,
+					"worldFacing": "down"
+				},
+				"4": {
+					"object": [
+						112.0,
+						184.0
+					],
+					"visible": true,
+					"worldFacing": "down"
+				}
+			},
+			"startActor": [
+				112.0,
+				181.666580200195
+			],
+			"tag": "floor-putdown",
+			"worldAfter": "down",
+			"worldBefore": "right"
+		}
+	],
+	"actualGodot": true,
+	"collision": [
+		{
+			"blockedIdle": true,
+			"facing": "left",
+			"position": [
+				166.000076293945,
+				210.0
+			]
+		},
+		{
+			"blockedIdle": true,
+			"facing": "right",
+			"position": [
+				125.999473571777,
+				210.0
+			]
+		}
+	],
+	"events": [
+		{
+			"clip": "floor-pickup",
+			"event": "crate_grasp",
+			"facing": "down",
+			"frame": 3,
+			"object": [
+				112.0,
+				178.0
+			],
+			"visible": false,
+			"worldFacing": "down"
+		},
+		{
+			"clip": "floor-pickup",
+			"event": "crate_lifted",
+			"facing": "down",
+			"frame": 4,
+			"object": [
+				112.0,
+				178.0
+			],
+			"visible": false,
+			"worldFacing": "down"
+		},
+		{
+			"clip": "floor-putdown",
+			"event": "crate_grounded",
+			"facing": "left",
+			"frame": 2,
+			"object": [
+				112.0,
+				178.0
+			],
+			"visible": false,
+			"worldFacing": "down"
+		},
+		{
+			"clip": "floor-putdown",
+			"event": "crate_release",
+			"facing": "left",
+			"frame": 3,
+			"object": [
+				92.0,
+				179.0
+			],
+			"visible": true,
+			"worldFacing": "left"
+		},
+		{
+			"clip": "floor-pickup",
+			"event": "crate_grasp",
+			"facing": "left",
+			"frame": 3,
+			"object": [
+				92.0,
+				179.0
+			],
+			"visible": false,
+			"worldFacing": "left"
+		},
+		{
+			"clip": "floor-pickup",
+			"event": "crate_lifted",
+			"facing": "left",
+			"frame": 4,
+			"object": [
+				92.0,
+				179.0
+			],
+			"visible": false,
+			"worldFacing": "left"
+		},
+		{
+			"clip": "floor-putdown",
+			"event": "crate_grounded",
+			"facing": "right",
+			"frame": 2,
+			"object": [
+				92.0,
+				179.0
+			],
+			"visible": false,
+			"worldFacing": "left"
+		},
+		{
+			"clip": "floor-putdown",
+			"event": "crate_release",
+			"facing": "right",
+			"frame": 3,
+			"object": [
+				122.0,
+				179.0
+			],
+			"visible": true,
+			"worldFacing": "right"
+		},
+		{
+			"clip": "floor-pickup",
+			"event": "crate_grasp",
+			"facing": "right",
+			"frame": 3,
+			"object": [
+				122.0,
+				179.0
+			],
+			"visible": false,
+			"worldFacing": "right"
+		},
+		{
+			"clip": "floor-pickup",
+			"event": "crate_lifted",
+			"facing": "right",
+			"frame": 4,
+			"object": [
+				122.0,
+				179.0
+			],
+			"visible": false,
+			"worldFacing": "right"
+		},
+		{
+			"clip": "floor-putdown",
+			"event": "crate_grounded",
+			"facing": "down",
+			"frame": 2,
+			"object": [
+				122.0,
+				179.0
+			],
+			"visible": false,
+			"worldFacing": "right"
+		},
+		{
+			"clip": "floor-putdown",
+			"event": "crate_release",
+			"facing": "down",
+			"frame": 3,
+			"object": [
+				112.0,
+				184.0
+			],
+			"visible": true,
+			"worldFacing": "down"
+		}
+	],
+	"finalCrate": [
+		112.0,
+		184.0
+	],
+	"finalWorldFacing": "down",
+	"initialCrate": [
+		112.0,
+		178.0
+	],
+	"inputActions": true,
+	"invalidOrientationRejected": true,
+	"misalignedRejected": true,
+	"notOSKeyboard": true,
+	"propCount": 13,
+	"registeredFAction": true,
+	"samePropNode": true,
+	"sideAabbAndBoundsRejected": true,
+	"unsupportedHeldUpDiagonalRejected": true,
+	"walks": [
+		{
+			"end": [
+				100.666839599609,
+				176.0
+			],
+			"expectedSpeed": 8.0,
+			"facing": "left",
+			"frames": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7
+			],
+			"speed": 7.9998779296875,
+			"start": [
+				112.0,
+				176.0
+			],
+			"worldFacingUnchanged": "down"
+		},
+		{
+			"end": [
+				112.333160400391,
+				176.0
+			],
+			"expectedSpeed": 8.0,
+			"facing": "right",
+			"frames": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7
+			],
+			"speed": 7.9998779296875,
+			"start": [
+				101.0,
+				176.0
+			],
+			"worldFacingUnchanged": "left"
+		},
+		{
+			"end": [
+				112.0,
+				181.666580200195
+			],
+			"expectedSpeed": 4.0,
+			"facing": "down",
+			"frames": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7
+			],
+			"speed": 3.99993896484375,
+			"start": [
+				112.0,
+				176.0
+			],
+			"worldFacingUnchanged": "right"
+		}
+	]
+}

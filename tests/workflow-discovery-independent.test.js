@@ -74,8 +74,25 @@ const carryAdditions={
  'scene.prop_brush.preview':'877184956cabcae08d1d975c281853d4257581ea98c8d7adb9f1cf05af1aefb5',
  'scene.prop_brush_preset.preview':'d151b72c01192a80d629d330f0c60b318f8a307fb68c1aacad9f056a415493dd',
 }
+// Explicit three-direction mode is one optional literal on the existing carry object.
+const directionalCarryAdditions={
+ 'scene.stage.preview':'b935802d1c4b0be235009af284e65d0a1cbe31b9414b07f38b8055e6b69b8b23',
+ 'scene.stage.compare_styles':'1d34244d3a7a8ae7f67c712e1d8ff258deb85398dc08f17820b304daee03b4b8',
+ 'scene.stage.save':'5ac6fab6e85a483d0d8111704c0d32af7193d47473e179c39ef39ca2879a4d92',
+ 'scene.stage.export':'427f143623be639854eb7ed3581056608f4a83bec0607d4bd720a9317c19168a',
+ 'scene.prop_variants.preview':'126800429dd459fc7d1b2c15e121bcbd634bee070cdde23c87c10bac1ff47ff3',
+ 'scene.prop_brush.preview':'0e474b1d362ee4d86cda8982ae32ab83617127c4751f71c08aaa00fb2bfe111f',
+ 'scene.prop_brush_preset.preview':'fad3f20e58680870c2804b144ad55182917d78a1d0fc89a00624c87c6960411e',
+}
 const entry=x=>{
  const schema=structuredClone(x.inputSchema)
+ if(Object.hasOwn(directionalCarryAdditions,x.name)){
+  assert.equal(hash(schema),directionalCarryAdditions[x.name],x.name+' reviewed optional three-way mode')
+  const carry=schema.properties.scene.properties.player.properties.carry
+  assert.deepEqual(carry.properties.mode,{type:'string',const:'three'})
+  assert.ok(!carry.required?.includes('mode'))
+  delete carry.properties.mode
+ }
  if(Object.hasOwn(carryAdditions,x.name)){
   assert.equal(hash(schema),carryAdditions[x.name],x.name+' reviewed optional carry pilot')
   const player=schema.properties.scene.properties.player
@@ -143,7 +160,7 @@ test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID,
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):fullExpected
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287),'startup contract payload grew')
   }finally{await c.close()}
  }
 })

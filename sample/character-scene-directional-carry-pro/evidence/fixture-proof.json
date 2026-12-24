@@ -1,0 +1,77 @@
+{
+  "sourceHash": "94eef4477aa7a1f17dceee4f8d97ff9ebb8527fad7aeddc6611131e7b374534d",
+  "sourceUnchanged": true,
+  "sceneId": "366824ba-cd9",
+  "sourceActor": "ce1e5896-612",
+  "editableNative": true,
+  "portableReopenExact": true,
+  "portableHash": "d67ec61727bd842ae558c84f360590ecde21ca6a6d44897edd8fbbf956c01120",
+  "manifestExact": true,
+  "props": 13,
+  "spawn": [
+    112,
+    176
+  ],
+  "carry": {
+    "propIndex": 12,
+    "carrySpeed": 8,
+    "facing": "down",
+    "floorOffset": [
+      0,
+      2
+    ],
+    "objectAnchor": [
+      4,
+      6
+    ],
+    "mode": "three",
+    "variants": {
+      "down": {
+        "image": "prop-12.png",
+        "objectAnchor": [
+          4,
+          6
+        ],
+        "floorOffset": [
+          0,
+          2
+        ],
+        "width": 9,
+        "height": 6
+      },
+      "left": {
+        "image": "carry-ground-left.png",
+        "objectAnchor": [
+          4,
+          8
+        ],
+        "floorOffset": [
+          -9,
+          3
+        ],
+        "width": 8,
+        "height": 8
+      },
+      "right": {
+        "image": "carry-ground-right.png",
+        "objectAnchor": [
+          4,
+          8
+        ],
+        "floorOffset": [
+          10,
+          3
+        ],
+        "width": 8,
+        "height": 8
+      }
+    }
+  },
+  "world": [
+    384,
+    320
+  ],
+  "actionFrameCount": 72,
+  "godotZipHash": "c9ebaf3a92e990b2cc7dbe5dcf14e5ecac8c07a7f8cd1c2f23207c45283d5f47",
+  "phaserZipHash": "35a94ff329cc6901cfa84ae305507a9eb7a841a9bafab48f64d692fbfc38f4a6"
+}

@@ -899,7 +899,259 @@ func finish_player_carry() -> void:
 `
 }
 
-export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = false, animatedPlayer = false, explicitWalkSpeed = false, explicitWalkProjectionY = false, eightDirections = false, explicitRunSpeed = false, explicitPropAnchors = false, multiPropFootprints = false, extendedPropFootprints = false, nativeCarry = false } = {}) {
+// Explicit three-direction extension. Start with the reviewed front-only
+// adapter, then replace only its carry behavior for mode "three". Neither
+// the existing front-only generator nor the ordinary runtime changes bytes.
+function withDirectionalCarry(base, projected) {
+  const front=withNativeCarry(base, projected)
+  const directional=front
+    .replace('var carry_drop_anchor := Vector2.ZERO', `var carry_drop_anchor := Vector2.ZERO
+const CARRY_FACINGS := [&"down", &"left", &"right"]
+var carry_world_facing: StringName = &"down"
+var carry_action_facing: StringName = &"down"
+var carry_profiles := {}`)
+    .replace('        if facing == &"down":\n            tags.append_array', '        if facing in CARRY_FACINGS:\n            tags.append_array')
+    .replace(`        # This reviewed pilot only contains front-facing carry locomotion.
+        # Reject unsupported directional input, rather than silently turning
+        # the actor or picking a different unreviewed action animation.
+        if not is_zero_approx(direction.x) or direction.y <= 0:
+            direction = Vector2.ZERO
+        else:
+            direction = Vector2(0, minf(direction.y, 1.0))
+        player.velocity = direction * carry_speed
+`, `        # The held actor can move down or to either side. Never infer a
+        # missing rear/diagonal animation or reinterpret unsupported input.
+        if direction.y < 0 or (not is_zero_approx(direction.x) and not is_zero_approx(direction.y)):
+            direction = Vector2.ZERO
+        elif is_zero_approx(direction.x):
+            direction = Vector2(0, minf(direction.y, 1.0))
+        else:
+            direction = Vector2(clampf(direction.x, -1.0, 1.0), 0)
+        player.velocity = direction * carry_speed
+`)
+    .replace(`        if carry_state == &"held":
+            # Ignore subpixel separation jitter from a blocked physics body.
+            # A carry walk must make genuine progress along its authored facing.
+            clip = &"carry-walk" if direction.y > 0 and player.position.y - last.y > carry_speed * ${projected?'walk_projection_y * ':''}_delta * 0.05 else &"carry-idle"
+`, `        if carry_state == &"held":
+            carry_select_profile(player_facing)
+            # Measure actual progress in the accepted direction, not merely
+            # pressed input or small collision-separation jitter.
+            var expected := direction.length() * carry_speed
+${projected?'            if direction.y > 0:\n                expected *= walk_projection_y\n':''}            var progress := (player.position - last).dot(direction.normalized())
+            clip = &"carry-walk" if not direction.is_zero_approx() and progress > expected * _delta * 0.05 else &"carry-idle"
+`)
+  const start=directional.indexOf('func set_player_carry(spec: Variant, objects: Array) -> bool:')
+  if(start<0 || !directional.includes('if facing in CARRY_FACINGS:') || !directional.includes('var progress := (player.position - last).dot(direction.normalized())')) throw new Error('Cannot attach the three-direction native carry runtime')
+  return directional.slice(0,start)+`func set_player_carry(spec: Variant, objects: Array) -> bool:
+    if not spec is Dictionary or spec.get("directionMode") != "eight" or not player_directional or player_sprite == null or not number(spec.get("walkSpeed")) or not number(spec.get("walkProjectionY")):
+        return false
+    var carry: Variant = spec.get("carry")
+    if not carry is Dictionary or carry.get("mode") != "three" or carry.get("facing") != "down" or not integer(carry.get("propIndex")) or not number(carry.get("carrySpeed")):
+        return false
+    var prop_index := int(carry.propIndex)
+    if prop_index < 0 or prop_index >= props.size() or prop_index >= objects.size() or carry.carrySpeed < 1 or carry.carrySpeed > spec.walkSpeed or carry.carrySpeed > 512:
+        return false
+    if not carry_int_point(carry.get("floorOffset")) or not carry_int_point(carry.get("objectAnchor")):
+        return false
+    var object_spec: Variant = objects[prop_index]
+    if not object_spec is Dictionary or object_spec.get("collision") != null or object_spec.get("collisionFootprints") != null or not carry_int_point(object_spec.get("anchor")):
+        return false
+    carry_prop = props[prop_index]
+    carry_speed = float(carry.carrySpeed)
+    var variants: Variant = carry.get("variants")
+    if not variants is Dictionary or variants.size() != CARRY_FACINGS.size():
+        return false
+    for facing: StringName in spec.views:
+        if facing in CARRY_FACINGS:
+            continue
+        for tag: StringName in [&"floor-pickup", &"floor-putdown", &"carry-idle", &"carry-walk"]:
+            if spec.views[facing].has(tag):
+                return false
+    for facing: StringName in CARRY_FACINGS:
+        var profile: Variant = variants.get(facing)
+        if not profile is Dictionary or not carry_int_point(profile.get("floorOffset")) or not carry_int_point(profile.get("objectAnchor")) or not integer(profile.get("width")) or not integer(profile.get("height")):
+            return false
+        var crop_size := Vector2(profile.width, profile.height)
+        var floor_offset := Vector2(profile.floorOffset[0], profile.floorOffset[1])
+        var object_anchor := Vector2(profile.objectAnchor[0], profile.objectAnchor[1])
+        if crop_size.x < 1 or crop_size.y < 1 or crop_size.x > spec.width or crop_size.y > spec.height or object_anchor != Vector2(floor(crop_size.x / 2.0), crop_size.y):
+            return false
+        if floor_offset.y <= 0 or (facing == &"down" and floor_offset.x != 0) or (facing == &"left" and floor_offset.x >= 0) or (facing == &"right" and floor_offset.x <= 0):
+            return false
+        var file: Variant = profile.get("image")
+        var expected_file := String(object_spec.get("image", "")) if facing == &"down" else "carry-ground-" + String(facing) + ".png"
+        if not file is String or file != expected_file or file.get_file() != file or file.get_extension() != "png":
+            return false
+        var texture: Texture2D
+        if facing == &"down":
+            texture = carry_prop.texture
+            if floor_offset != Vector2(carry.floorOffset[0], carry.floorOffset[1]) or object_anchor != Vector2(carry.objectAnchor[0], carry.objectAnchor[1]) or object_anchor != Vector2(object_spec.anchor[0], object_spec.anchor[1]):
+                return false
+        else:
+            var art := load_png("res://" + file)
+            if art == null:
+                return false
+            texture = ImageTexture.create_from_image(art)
+        if texture == null or texture.get_size() != crop_size:
+            return false
+        carry_profiles[facing] = {"texture": texture, "floor_offset": floor_offset, "object_anchor": object_anchor}
+        if not validate_carry_view(spec, facing, crop_size, floor_offset, object_anchor):
+            return false
+    carry_select_profile(carry_world_facing)
+    if carry_prop.offset != -carry_object_anchor or carry_prop.get_parent() != world or not carry_prop.position.is_equal_approx(carry_prop.position.round()) or not carry_can_place(carry_prop.position, carry_world_facing):
+        return false
+    if not InputMap.has_action(&"spriteforge_carry"):
+        InputMap.add_action(&"spriteforge_carry")
+        var carry_key := InputEventKey.new()
+        carry_key.physical_keycode = KEY_F
+        InputMap.action_add_event(&"spriteforge_carry", carry_key)
+    player_sprite.frame_changed.connect(report_player_carry_frame)
+    player_sprite.animation_finished.connect(finish_player_carry)
+    return true
+
+func validate_carry_view(spec: Dictionary, facing: StringName, crop_size: Vector2, floor_offset: Vector2, object_anchor: Vector2) -> bool:
+    var view: Variant = spec.get("views", {}).get(facing)
+    if not view is Dictionary:
+        return false
+    for tag: StringName in [&"floor-pickup", &"floor-putdown", &"carry-idle", &"carry-walk"]:
+        var order: Variant = view.get(tag)
+        var animation := player_animation_name(facing, tag)
+        if not order is Array or order.size() < (1 if tag == &"carry-idle" else 2) or order.size() > 32 or not player_sprite.sprite_frames.has_animation(animation):
+            return false
+        var ownership: String = "world" if tag == &"floor-pickup" else "held"
+        var expected: Array = ["crate_grasp", "crate_lifted"] if tag == &"floor-pickup" else (["crate_grounded", "crate_release"] if tag == &"floor-putdown" else [])
+        var seen := []
+        var grounded := false
+        for index in range(order.size()):
+            var frame: Variant = order[index]
+            if not frame is Dictionary or not carry_int_point(frame.get("objectOffset")):
+                return false
+            var frame_offset := Vector2(frame.objectOffset[0], frame.objectOffset[1])
+            var origin := Vector2(spec.anchor[0], spec.anchor[1]) + frame_offset - object_anchor
+            if not Rect2(Vector2.ZERO, Vector2(spec.width, spec.height)).encloses(Rect2(origin, crop_size)):
+                return false
+            var event: Variant = frame.get("event", "")
+            if event == null:
+                event = ""
+            if not event is String:
+                return false
+            if not event.is_empty():
+                if seen.size() >= expected.size() or event != expected[seen.size()]:
+                    return false
+                if index == 0 or (event in ["crate_lifted", "crate_release"] and index == order.size() - 1):
+                    return false
+                seen.append(event)
+                if event == "crate_grasp":
+                    ownership = "held"
+                elif event == "crate_grounded":
+                    grounded = true
+                elif event == "crate_release":
+                    ownership = "world"
+            if frame.get("ownership") != ownership:
+                return false
+            if ownership == "world" or event == "crate_grasp" or grounded:
+                if frame_offset != floor_offset:
+                    return false
+            if event == "crate_lifted" and frame_offset.y >= floor_offset.y:
+                return false
+        if seen != expected:
+            return false
+    return true
+
+func carry_select_profile(facing: StringName) -> void:
+    var profile: Dictionary = carry_profiles[facing]
+    carry_floor_offset = profile.floor_offset
+    carry_object_anchor = profile.object_anchor
+
+func carry_can_place(anchor: Vector2, facing: StringName = &"") -> bool:
+    if facing.is_empty():
+        facing = carry_world_facing if carry_state == &"world" else player_facing
+    if carry_prop == null or not carry_profiles.has(facing) or not anchor.is_equal_approx(anchor.round()):
+        return false
+    var profile: Dictionary = carry_profiles[facing]
+    var texture: Texture2D = profile.texture
+    var target := Rect2(anchor - Vector2(profile.object_anchor), texture.get_size())
+    if not Rect2(Vector2.ZERO, bounds).encloses(target):
+        return false
+    for entry in blockers:
+        if target.intersects(entry.rect):
+            return false
+    return true
+
+func start_player_carry() -> bool:
+    if carry_prop == null or player_digging or player_sprite == null or not carry_profiles.has(player_facing):
+        return false
+    var profile: Dictionary = carry_profiles[player_facing]
+    var target := player.position.round() + Vector2(profile.floor_offset)
+    var tag: StringName
+    if carry_state == &"world":
+        if player_facing != carry_world_facing or not carry_prop.visible or carry_prop.position != target or not carry_can_place(target, player_facing):
+            return false
+        tag = &"floor-pickup"
+        carry_state = &"picking"
+    elif carry_state == &"held":
+        if carry_prop.visible or not carry_can_place(target, player_facing):
+            return false
+        carry_drop_anchor = target
+        tag = &"floor-putdown"
+        carry_state = &"putting"
+    else:
+        return false
+    carry_action_facing = player_facing
+    carry_select_profile(carry_action_facing)
+    carry_last_frame = -1
+    player.velocity = Vector2.ZERO
+    player_sprite.play(player_animation_name(carry_action_facing, tag))
+    report_player_carry_frame()
+    return true
+
+func report_player_carry_frame() -> void:
+    if not carry_state in [&"picking", &"putting"] or player_sprite == null:
+        return
+    var clip: StringName = &"floor-pickup" if carry_state == &"picking" else &"floor-putdown"
+    if player_sprite.animation != player_animation_name(carry_action_facing, clip):
+        return
+    var current := player_sprite.frame
+    if current <= carry_last_frame:
+        return
+    for index in range(carry_last_frame + 1, current + 1):
+        var event: String = player_events.get(player_sprite.animation, {}).get(index, "")
+        if event == "crate_grasp":
+            carry_prop.hide()
+        elif event == "crate_release":
+            # The original world prop node remains authoritative. Swap its
+            # native ground projection only at the authored release instant.
+            var profile: Dictionary = carry_profiles[carry_action_facing]
+            carry_prop.texture = profile.texture
+            carry_prop.offset = -Vector2(profile.object_anchor)
+            carry_prop.set_meta("native_anchor", Vector2(profile.object_anchor))
+            carry_prop.position = carry_drop_anchor
+            carry_world_facing = carry_action_facing
+            carry_prop.show()
+        if not event.is_empty():
+            player_frame_event.emit(event, carry_action_facing, clip, index)
+    carry_last_frame = current
+
+func finish_player_carry() -> void:
+    if not carry_state in [&"picking", &"putting"]:
+        return
+    report_player_carry_frame()
+    player_facing = carry_action_facing
+    if carry_state == &"picking":
+        if carry_prop.visible:
+            return fail("Native carry clip did not grasp its world object.")
+        carry_state = &"held"
+        player_sprite.play(player_animation_name(carry_action_facing, &"carry-idle"))
+    else:
+        if not carry_prop.visible:
+            return fail("Native putdown clip did not release its world object.")
+        carry_state = &"world"
+        player_sprite.play(player_animation_name(carry_action_facing, &"idle"))
+`
+}
+
+export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = false, animatedPlayer = false, explicitWalkSpeed = false, explicitWalkProjectionY = false, eightDirections = false, explicitRunSpeed = false, explicitPropAnchors = false, multiPropFootprints = false, extendedPropFootprints = false, nativeCarry = false, directionalCarry = false } = {}) {
   const legacy = nativeTerrain ? nativeScript : script
   const anchored = explicitPropAnchors ? withPropAnchors(legacy) : legacy
   const collisionBase = multiPropFootprints ? withPropFootprints(anchored,extendedPropFootprints) : anchored
@@ -996,7 +1248,8 @@ export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = fa
       'var clip := (&"run" if running else &"walk") if player.position.distance_squared_to(last) > 0.00000001 else &"idle"')
     :runtime
   if(nativeCarry && (!animatedPlayer || !explicitPropAnchors || !eightDirections || !explicitWalkSpeed || !explicitWalkProjectionY)) throw new Error('Native carry requires an eight-direction library player, explicit speed/projection and reviewed prop anchors')
-  const carryRuntime=nativeCarry?withNativeCarry(runRuntime,explicitWalkProjectionY):runRuntime
+  if(directionalCarry && !nativeCarry) throw new Error('Directional carry requires the native carry runtime')
+  const carryRuntime=directionalCarry?withDirectionalCarry(runRuntime,explicitWalkProjectionY):nativeCarry?withNativeCarry(runRuntime,explicitWalkProjectionY):runRuntime
   return {
     'project.godot': project,
     'scene-main.tscn': nativeTerrain ? nativeScene : scene,

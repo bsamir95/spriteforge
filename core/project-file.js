@@ -139,6 +139,10 @@ function references(p) {
       check(prop&&prop.anchor&&!prop.style&&!prop.collision&&!prop.collisionFootprints&&!p.assets[prop.assetId]?.styleFamily&&p.assets[prop.assetId]?.frames.length===1, 'Invalid saved native carry prop')
       const actor=p.assets[player.assetId],views=actor?.directionSet?.members
       check(views&&Object.keys(views).length===8&&Object.values(views).every(id=>p.assets[id]&&a.references.includes(id))&&a.references.includes(prop.assetId), 'Missing saved native carry asset references')
+      if(carry.mode==='three')for(const direction of ['down','left','right']){
+        const view=p.assets[views[direction]]
+        check(view?.layers.filter(l=>l.name==='Wooden floor crate').length===1&&['floor-pickup','floor-putdown','carry-idle','carry-walk'].every(tag=>view.clips?.some(c=>c.tag===tag&&c.direction===direction)), 'Missing saved directional carry clips or object layer')
+      }
     }
     if(a.sceneStage?.pathOverlay){
       const map=p.assets[a.sceneStage.mapId]

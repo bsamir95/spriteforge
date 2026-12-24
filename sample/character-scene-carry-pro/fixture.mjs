@@ -8,8 +8,8 @@ const at=path=>new URL(path,import.meta.url),sha=x=>createHash('sha256').update(
 const actorPath=at('../character-native-action-pro/directional-integrated/directional-actions.spriteforge')
 const proofPath=at('../character-native-action-pro/directional-integrated/proof.json')
 const terrainPath=at('../asset-production-pro/pilot2/willow-market.spriteforge')
-export function makeNativeCarryScene(){
- const actorRaw=fs.readFileSync(actorPath),terrainRaw=fs.readFileSync(terrainPath),sourceProof=JSON.parse(fs.readFileSync(proofPath))
+export function makeNativeCarryScene({actorFile=actorPath,proofFile=proofPath}={}){
+ const actorRaw=fs.readFileSync(actorFile),terrainRaw=fs.readFileSync(terrainPath),sourceProof=JSON.parse(fs.readFileSync(proofFile))
  assert.equal(sha(actorRaw),sourceProof.projectHash)
  const actor=JSON.parse(actorRaw),terrain=JSON.parse(terrainRaw),archive=structuredClone(terrain)
  const group=sourceProof.group,oldScene=Object.values(terrain.project.assets).find(a=>a.name==='Willow Market · scale-check scene')
@@ -52,7 +52,7 @@ export function makeNativeCarryScene(){
   const originalProps=Object.fromEntries([...new Set(original.props.map(x=>x.assetId))].map(id=>[id,e.store.render(get(id))]))
   const originalTerrain=e.store.render(get(original.mapId))
   const assertSourceUnchanged=()=>{
-   assert.deepEqual(fs.readFileSync(actorPath),actorRaw);assert.deepEqual(fs.readFileSync(terrainPath),terrainRaw)
+   assert.deepEqual(fs.readFileSync(actorFile),actorRaw);assert.deepEqual(fs.readFileSync(terrainPath),terrainRaw)
    assert.deepEqual(e.store.load(projectId).p.style,originalStyle);assert.deepEqual(get(oldScene.id).sceneStage,original)
    assert.deepEqual(e.store.render(get(original.mapId)),originalTerrain)
    for(const [id,im] of Object.entries(originalProps))assert.deepEqual(e.store.render(get(id)),im)

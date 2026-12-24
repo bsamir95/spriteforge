@@ -102,7 +102,7 @@ function exportPlayer(ctx, player) {
     const exported = Object.fromEntries(Object.entries(views).map(([direction,{asset:view,orders:sequences}]) => [
       direction, Object.fromEntries(Object.entries(sequences).map(([tag,indices]) => [tag,indices.map(index => {
         const key = view.id + ':' + index
-        const carryFrame = direction==='down' ? player.carry?.frames.get(index) : undefined
+        const carryFrame = player.carry?.viewFrames[direction]?.get(index)
         if (!frameNames.has(key)) {
           const image = 'player-' + frameNames.size + '.png'
           const pixels = carryFrame?.pixels ?? (view === asset && index === orders.idle[0] ? player.still : ctx.store.render(view,index))
@@ -294,6 +294,7 @@ register('scene.stage.export','Export a playable Godot 4 project or an offline P
       files[info.image]=bytes
       return {...info,width:raster.w,height:raster.h,sha256:digest(bytes)}
     })
+    if(p.player?.carry?.manifest.mode==='three')for(const [image,raster] of Object.entries(p.player.carry.groundImages))files[image]=png(raster)
     const overlayBytes=p.pathOverlay?png(p.pathOverlay.raster):null
     const overlayInfo=p.pathOverlay?{image:p.pathOverlay.image,width:p.width,height:p.height,sha256:digest(overlayBytes)}:null
     const { actor, playerFrames, playerAudio }=exportPlayer(ctx,p.player)
@@ -314,7 +315,7 @@ register('scene.stage.export','Export a playable Godot 4 project or an offline P
       }
       Object.assign(entries,files,playerFrames,playerAudio)
       entries['scene.json']=jsonFile(manifest)
-      for (const [name,contents] of Object.entries(sceneGodotProjectFiles({ nativeTerrain: !!editable, pathOverlay:!!overlayInfo, animatedPlayer: !!actor, explicitWalkSpeed: actor?.walkSpeed!==undefined, explicitWalkProjectionY: actor?.walkProjectionY!==undefined, eightDirections:actor?.directionMode==='eight', explicitRunSpeed:actor?.runSpeed!==undefined, nativeCarry:!!actor?.carry, explicitPropAnchors: props.some(prop=>prop.anchor), multiPropFootprints:props.some(prop=>prop.collisionFootprints), extendedPropFootprints:props.some(prop=>extendedFootprints(prop.collisionFootprints)) }))) entries[name]=Buffer.from(contents,'utf8')
+      for (const [name,contents] of Object.entries(sceneGodotProjectFiles({ nativeTerrain: !!editable, pathOverlay:!!overlayInfo, animatedPlayer: !!actor, explicitWalkSpeed: actor?.walkSpeed!==undefined, explicitWalkProjectionY: actor?.walkProjectionY!==undefined, eightDirections:actor?.directionMode==='eight', explicitRunSpeed:actor?.runSpeed!==undefined, nativeCarry:!!actor?.carry, directionalCarry:actor?.carry?.mode==='three', explicitPropAnchors: props.some(prop=>prop.anchor), multiPropFootprints:props.some(prop=>prop.collisionFootprints), extendedPropFootprints:props.some(prop=>extendedFootprints(prop.collisionFootprints)) }))) entries[name]=Buffer.from(contents,'utf8')
     }
     const archive=zip(entries,{mtime:new Date(2000,0,1)})
     return {...publicResult(p),target:o.target,terrainMode,data:archive.toString('base64'),mimeType:'application/zip',

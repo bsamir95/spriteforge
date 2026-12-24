@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path'
 import { extendedFootprints } from './building-scene-placement.js'
 import { jsonFile } from './pack.js'
 import { eightScenePlayerDirections } from '../public/scene-player-clips.js'
-import { applyCarryRuntime, carryClipTags, validateCarryContract } from './phaser-scene/carry-patch.js'
+import { applyCarryRuntime, applyThreeCarryRuntime, carryClipTags, validateCarryContract, validateThreeCarryContract } from './phaser-scene/carry-patch.js'
 
 const require = createRequire(import.meta.url)
 const runtimeFiles = ['README.md', 'index.html', 'game.js', 'serve.mjs']
@@ -147,24 +147,39 @@ export function scenePhaserProjectFiles({ manifest, tileset, map, atlas, props =
           }`
     output['game.js']=Buffer.from(output['game.js'].toString('utf8').replace(legacy,local))
   }
+  const threeCarry = manifest.player?.carry?.mode === 'three'
   if (manifest.player?.carry !== undefined) {
-    validateCarryContract(manifest)
-    output['game.js'] = Buffer.from(applyCarryRuntime(output['game.js'].toString('utf8')))
+    if (threeCarry) validateThreeCarryContract(manifest)
+    else {
+      if (manifest.player.carry?.mode !== undefined) throw new Error('Unsupported Phaser carry mode')
+      validateCarryContract(manifest)
+    }
+    const frontRuntime = applyCarryRuntime(output['game.js'].toString('utf8'))
+    output['game.js'] = Buffer.from(threeCarry ? applyThreeCarryRuntime(frontRuntime) : frontRuntime)
     const html = output['index.html'].toString('utf8')
     const walkHelp = '<kbd>↑ ↓ ← →</kbd> or <kbd>W A S D</kbd> to walk'
     if (!html.includes(walkHelp)) throw new Error('Phaser carry controls markup changed')
-    output['index.html'] = Buffer.from(html.replace(walkHelp, walkHelp +
-      '<br><kbd>F</kbd> pick up / put down crate · while holding: <kbd>↓</kbd> or <kbd>S</kbd> only'))
+    const carryHelp = threeCarry ?
+      '<br><kbd>F</kbd> pick up / put down crate · while holding: <kbd>← ↓ →</kbd> or <kbd>A S D</kbd>, no diagonals; approach the dropped crate from its matching direction' :
+      '<br><kbd>F</kbd> pick up / put down crate · while holding: <kbd>↓</kbd> or <kbd>S</kbd> only'
+    output['index.html'] = Buffer.from(html.replace(walkHelp, walkHelp + carryHelp))
   }
   for (const { image } of manifest.props) {
     if (typeof image !== 'string' || !/^prop-[a-z0-9-]+[.]png$/i.test(image)) throw new Error('Invalid Phaser scene prop filename')
     const bytes = props instanceof Map ? props.get(image) : props[image]
     output['assets/' + image] = pngBytes(bytes,image)
   }
+  if (threeCarry) {
+    for (const direction of ['left','right']) {
+      const image = manifest.player.carry.variants[direction].image
+      const bytes = props instanceof Map ? props.get(image) : props[image]
+      output['assets/' + image] = pngBytes(bytes,image)
+    }
+  }
   if (manifest.player) {
     const views = manifest.player.views
     const sets = views ? (manifest.player.directionMode==='eight'?eightScenePlayerDirections:['down', 'left', 'right', 'up']).map((facing) => views[facing]) : [manifest.player.clips]
-    for (const clips of sets) for (const tag of ['idle', 'walk', ...(manifest.player.runSpeed!==undefined?['run']:[]), ...['dig','mine'].filter(tag => views && clips?.[tag] !== undefined), ...(manifest.player.carry !== undefined && clips === views?.down ? carryClipTags : [])]) {
+    for (const clips of sets) for (const tag of ['idle', 'walk', ...(manifest.player.runSpeed!==undefined?['run']:[]), ...['dig','mine'].filter(tag => views && clips?.[tag] !== undefined), ...(manifest.player.carry !== undefined && (clips === views?.down || threeCarry && (clips === views?.left || clips === views?.right)) ? carryClipTags : [])]) {
       const frames = clips?.[tag]
       if (!Array.isArray(frames) || !frames.length) throw new Error('Phaser player requires idle and walk frames')
       for (const { image, sound } of frames) {

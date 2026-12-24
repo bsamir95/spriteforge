@@ -55,8 +55,9 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     '<p id="stage-projection-hint" class="muted">' + label('With an explicit walk speed, 0.5 halves ground movement on screen Y for a 30° camera. Leave blank for equal movement.') + '</p>' +
     '<label class="toggle"><input type="checkbox" name="stageAuthoredAnchor">' + label('Use sprite anchor') + '</label>' +
     '<p class="muted">' + label('Use the reviewed sprite anchor for placement. Leave unchecked for the legacy visible-feet anchor.') + '</p>' +
-    '<details id="stage-carry-control" hidden><summary>' + label('Native object carry (front pilot)') + '</summary>' +
-    '<p class="muted">' + label('Choose a placed, non-colliding prop matching the authored held object. Press F to pick it up or put it down. This pilot carries only while facing down.') + '</p>' +
+    '<details id="stage-carry-control" hidden><summary>' + label('Native object carry pilot') + '</summary>' +
+    '<p id="stage-carry-mode-help" class="muted">' + label('Choose a placed, non-colliding prop matching the authored held object. Press F to pick it up or put it down. This pilot carries only while facing down.') + '</p>' +
+    '<label class="control">' + label('Carry directions') + '<select name="stageCarryMode" aria-label="' + label('Carry directions') + '"><option value="">' + label('Front only') + '</option><option value="three">' + label('Front, left and right') + '</option></select></label>' +
     '<label class="control">' + label('Carry object') + '<select name="stageCarryProp" aria-label="' + label('Carry object') + '"></select></label>' +
     '<label class="control">' + label('Carry speed (px/s)') + '<input name="stageCarrySpeed" type="number" min="1" max="512" step="any" aria-label="' + label('Carry speed (px/s)') + '"></label>' +
     '<p id="stage-carry-hint" class="muted" role="status"></p></details></div>' +
@@ -318,7 +319,8 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     const actorRun=actor&&wantsEight?scenePlayerViews(actor,byId,'eight',true):null
     $('#stage-run-control').hidden=!scene?.player||(!actorRun&&scene.player.runSpeed===undefined)
     f.stageRunSpeed.disabled=busy||!scene?.player||(!actorRun&&scene.player.runSpeed===undefined)
-    const carryReady=actorEight?.down.asset?.layers?.some(l=>l.name==='Wooden floor crate')&&['floor-pickup','floor-putdown','carry-idle','carry-walk'].every(tag=>actorEight.down.asset.clips?.some(c=>c.tag===tag))
+    const carryReadyFor=d=>actorEight?.[d]?.asset?.layers?.some(l=>l.name==='Wooden floor crate')&&['floor-pickup','floor-putdown','carry-idle','carry-walk'].every(tag=>actorEight[d].asset.clips?.some(c=>c.tag===tag))
+    const carryReady=carryReadyFor('down'),threeReady=['down','left','right'].every(carryReadyFor)
     const carryConfigured=scene?.player?.carry!==undefined
     $('#stage-carry-control').hidden=!scene?.player||(!carryReady&&!carryConfigured)
     const eligibleProps=(scene?.props??[]).flatMap((p,i)=>{const a=byId(p.assetId);return a?.frames?.length===1&&!a.styleFamily&&!p.style&&!p.collision&&!p.collisionFootprints?.length?[new Option(assetName(p.assetId)+' #'+(i+1),String(i))]:[]})
@@ -329,6 +331,10 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     const carryRequirements=carryReady&&wantsEight&&scene?.player?.anchorMode==='authored'&&Number.isFinite(scene.player.walkSpeed)&&Number.isFinite(scene.player.walkProjectionY)
     f.stageCarryProp.disabled=busy||!scene?.player||(!carryRequirements&&!carryConfigured)
     f.stageCarrySpeed.disabled=busy||!carryConfigured
+    f.stageCarryMode.disabled=busy||!carryConfigured
+    f.stageCarryMode.querySelector('[value=three]').disabled=!threeReady
+    f.stageCarryMode.value=scene?.player?.carry?.mode??''
+    $('#stage-carry-mode-help').textContent=t(scene?.player?.carry?.mode==='three'?'Press F at the exact approach point. Carry down, left or right. Put down to change the world object orientation; only that orientation can pick it up again.':'Choose a placed, non-colliding prop matching the authored held object. Press F to pick it up or put it down. This pilot carries only while facing down.')
     $('#stage-carry-hint').textContent=t(carryRequirements?'The selected prop must exactly match the authored crate. The preview validates this.':'Carry needs eight directions, the sprite anchor, walk speed and vertical walk scale.')
 
     const actorViews = actor ? (wantsEight?actorEight:scenePlayerViews(actor,byId)) : null
@@ -675,6 +681,11 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
       else delete p.style
       schedule()
     }
+    if(event.target===f.stageCarryMode&&scene?.player?.carry){
+      if(f.stageCarryMode.value==='three')scene.player.carry.mode='three'
+      else delete scene.player.carry.mode
+      schedule()
+    }
     if(event.target===f.stageCarryProp&&scene?.player){
       if(f.stageCarryProp.value===''){delete scene.player.carry;f.stageCarrySpeed.value=''}
       else {
@@ -683,7 +694,8 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
         // The pilot uses a whole-pixel foot anchor, explicitly visible in preview.
         prop.anchor=[Math.floor(asset.width/2),asset.height]
         const carrySpeed=scene.player.carry?.carrySpeed??Math.min(8,scene.player.walkSpeed)
-        scene.player.carry={propIndex:index,carrySpeed};f.stageCarrySpeed.value=String(carrySpeed)
+        const mode=scene.player.carry?.mode
+        scene.player.carry={propIndex:index,carrySpeed,...(mode?{mode}:{})};f.stageCarrySpeed.value=String(carrySpeed)
       }
       schedule()
     }
