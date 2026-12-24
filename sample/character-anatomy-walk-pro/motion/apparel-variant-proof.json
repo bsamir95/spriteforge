@@ -1,0 +1,93 @@
+{
+  "sourceSha256": "39ec5c84008b4b9e61af6cffb6d4d954f36fff5ac09bfbc7a639d566f9b6c728",
+  "directions": [
+    "down",
+    "up",
+    "right",
+    "left"
+  ],
+  "recipe": {
+    "assetId": "7c735f60-dad",
+    "name": "Orchard worker",
+    "tag": "walk",
+    "position": 1,
+    "palettes": [
+      {
+        "name": "Terracotta coat",
+        "layers": [
+          "Tunic",
+          "Near upper sleeve",
+          "Far upper sleeve",
+          "Near forearm",
+          "Far forearm"
+        ],
+        "mapping": [
+          {
+            "from": "#28483d",
+            "to": "#503c42"
+          },
+          {
+            "from": "#3e6548",
+            "to": "#633e49"
+          },
+          {
+            "from": "#58804d",
+            "to": "#94534d"
+          },
+          {
+            "from": "#79a15a",
+            "to": "#bd7459"
+          }
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Satchel retained",
+        "layers": [
+          {
+            "name": "Backpack",
+            "visible": true
+          }
+        ]
+      }
+    ]
+  },
+  "variantMembers": {
+    "down": "c3cf2f31-90c",
+    "left": "c04a01d2-496",
+    "right": "10fafa19-136",
+    "up": "eaf52502-f9f"
+  },
+  "comparisons": {
+    "down": {
+      "frames": 26,
+      "changedPixels": 744
+    },
+    "up": {
+      "frames": 26,
+      "changedPixels": 642
+    },
+    "right": {
+      "frames": 26,
+      "changedPixels": 639
+    },
+    "left": {
+      "frames": 26,
+      "changedPixels": 639
+    }
+  },
+  "changedPixels": 2664,
+  "untouchedLayerFrames": 1352,
+  "remappedLayerFrames": 520,
+  "validation": {
+    "status": "Passed",
+    "visual": "Human Review Required",
+    "variants": 1,
+    "tag": "walk",
+    "framesChecked": 32,
+    "motionPreserved": true
+  },
+  "sourceProtected": true,
+  "note": "Comparison ONLY, not an animation sequence. Existing palette-only coat edit verified on all authored V3 cels; accessory and hair unchanged."
+}

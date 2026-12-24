@@ -1,0 +1,180 @@
+{
+  "sourceSha256": "39ec5c84008b4b9e61af6cffb6d4d954f36fff5ac09bfbc7a639d566f9b6c728",
+  "frames": 104,
+  "rgbaVisiblePixels": 28438,
+  "usedPaletteColors": 15,
+  "nativeCelOverrides": 1272,
+  "sourceProtected": true,
+  "manualCelEditUndoExact": true,
+  "summary": {
+    "down": {
+      "frames": 26,
+      "bootMin": 31,
+      "zeroBothThighs": 0,
+      "zeroOneBoot": 0,
+      "zeroWaterBag": 0,
+      "waterCanMin": 34,
+      "waterBackpackMin": 24
+    },
+    "up": {
+      "frames": 26,
+      "bootMin": 31,
+      "zeroBothThighs": 0,
+      "zeroOneBoot": 0,
+      "zeroWaterBag": 0,
+      "waterCanMin": 34,
+      "waterBackpackMin": 27
+    },
+    "right": {
+      "frames": 26,
+      "bootMin": 27,
+      "zeroBothThighs": 0,
+      "zeroOneBoot": 0,
+      "zeroWaterBag": 0,
+      "waterCanMin": 34,
+      "waterBackpackMin": 24
+    },
+    "left": {
+      "frames": 26,
+      "bootMin": 24,
+      "zeroBothThighs": 0,
+      "zeroOneBoot": 0,
+      "zeroWaterBag": 0,
+      "waterCanMin": 34,
+      "waterBackpackMin": 24
+    }
+  },
+  "visibleSoleWorldContact": [
+    {
+      "direction": "down",
+      "tag": "walk",
+      "bone": "near-foot",
+      "start": 0,
+      "end": 2,
+      "maxDrift": 0.4400000000000013
+    },
+    {
+      "direction": "down",
+      "tag": "walk",
+      "bone": "far-foot",
+      "start": 4,
+      "end": 6,
+      "maxDrift": 0.4400000000000013
+    },
+    {
+      "direction": "down",
+      "tag": "run",
+      "bone": "near-foot",
+      "start": 0,
+      "end": 2,
+      "maxDrift": 0
+    },
+    {
+      "direction": "down",
+      "tag": "run",
+      "bone": "far-foot",
+      "start": 4,
+      "end": 6,
+      "maxDrift": 0
+    },
+    {
+      "direction": "up",
+      "tag": "walk",
+      "bone": "near-foot",
+      "start": 0,
+      "end": 2,
+      "maxDrift": 0.4400000000000013
+    },
+    {
+      "direction": "up",
+      "tag": "walk",
+      "bone": "far-foot",
+      "start": 4,
+      "end": 6,
+      "maxDrift": 0.4400000000000013
+    },
+    {
+      "direction": "up",
+      "tag": "run",
+      "bone": "near-foot",
+      "start": 0,
+      "end": 2,
+      "maxDrift": 0
+    },
+    {
+      "direction": "up",
+      "tag": "run",
+      "bone": "far-foot",
+      "start": 4,
+      "end": 6,
+      "maxDrift": 0
+    },
+    {
+      "direction": "right",
+      "tag": "walk",
+      "bone": "near-foot",
+      "start": 0,
+      "end": 3,
+      "maxDrift": 0.4400000000000013
+    },
+    {
+      "direction": "right",
+      "tag": "walk",
+      "bone": "far-foot",
+      "start": 4,
+      "end": 7,
+      "maxDrift": 0.4400000000000013
+    },
+    {
+      "direction": "right",
+      "tag": "run",
+      "bone": "near-foot",
+      "start": 0,
+      "end": 2,
+      "maxDrift": 0
+    },
+    {
+      "direction": "right",
+      "tag": "run",
+      "bone": "far-foot",
+      "start": 4,
+      "end": 6,
+      "maxDrift": 0
+    },
+    {
+      "direction": "left",
+      "tag": "walk",
+      "bone": "near-foot",
+      "start": 0,
+      "end": 3,
+      "maxDrift": 0.4400000000000013
+    },
+    {
+      "direction": "left",
+      "tag": "walk",
+      "bone": "far-foot",
+      "start": 4,
+      "end": 7,
+      "maxDrift": 0.4400000000000013
+    },
+    {
+      "direction": "left",
+      "tag": "run",
+      "bone": "near-foot",
+      "start": 0,
+      "end": 2,
+      "maxDrift": 0
+    },
+    {
+      "direction": "left",
+      "tag": "run",
+      "bone": "far-foot",
+      "start": 4,
+      "end": 6,
+      "maxDrift": 0
+    }
+  ],
+  "maxWalkSoleDrift": 0.4400000000000013,
+  "maxRunSoleDrift": 0,
+  "limitation": "Projected FK native pose art preserves inspectable editable joints and cels, not rigid IK biomechanics. Foot contact measured only at authored frame starts; subframe interpolation is not implied. Water pose and spout angle edited; no simulated liquid effects. Visual assessment required."
+}

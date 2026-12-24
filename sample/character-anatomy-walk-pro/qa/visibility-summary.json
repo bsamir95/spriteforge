@@ -1,0 +1,35 @@
+{
+  "old": {
+    "frames": 104,
+    "axialWalkOneBootAbsent": 3,
+    "bothThighsInvisible": 82,
+    "downWaterBagInvisible": 3,
+    "fourConnectedFragments": 2,
+    "eightConnectedFragments": 0,
+    "waterCanMinVisiblePixels": 16,
+    "canOutsideWaterMax": 0,
+    "walkMinimumBootPixelsByDirection": {
+      "down": 11,
+      "up": 16,
+      "right": 15,
+      "left": 13
+    }
+  },
+  "new": {
+    "frames": 104,
+    "axialWalkOneBootAbsent": 0,
+    "bothThighsInvisible": 0,
+    "downWaterBagInvisible": 0,
+    "fourConnectedFragments": 0,
+    "eightConnectedFragments": 0,
+    "waterCanMinVisiblePixels": 34,
+    "canOutsideWaterMax": 0,
+    "walkMinimumBootPixelsByDirection": {
+      "down": 32,
+      "up": 32,
+      "right": 27,
+      "left": 27
+    }
+  },
+  "method": "Topmost layer ownership recomposites exact native RGBA for all frames, ordinary opaque layers only; 4-connectivity is a review diagnostic, not a semantic defect score"
+}
