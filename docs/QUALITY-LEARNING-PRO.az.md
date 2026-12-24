@@ -1,0 +1,44 @@
+# SpriteForge — keyfiyyətlə öyrənmə dövrəsi
+
+25 dekabr 2026; baza `work/material-data-pro` (`dd6c8c1`), ayrıca `work/quality-learning-pro`. Məqsəd çoxlu şəkil yığmaq və öz təxminini yenidən öyrətmək deyil. Məqsəd etibarlı məlumat, ölçülə bilən nəticə, zəif namizədin təlimdən çıxarılması, güclü namizədin müstəqil yoxlanması və təhlükəsiz təkrar istifadədir.
+
+## Mənbələr və istifadə qaydası
+
+| Mənbə | Nə üçün? | Təlim datası kimi? |
+|---|---|---|
+| [itch.io — CC0 pixel art](https://itch.io/game-assets/free/tag-cc0/tag-pixel-art) | Obyekt/animasiya/terrain paketlərini tapmaq. Hər creator səhifəsində lisenziyanı ayrıca yoxla. | Yalnız konkret artın lisenziyası təsdiqlənəndə; tag kifayət deyil. |
+| [Kenney](https://kenney.nl/assets) | Təmiz native format və kateqoriya ardıcıllığı. | Konkret paketdə CC0 və source archive yoxlanarsa. Əldə edilə bilməyən faylı dataset-də göstərmə. |
+| [OpenGameArt](https://opengameart.org/) | Çox müxtəlif müəllif, material və üslub. | CC0/uyğun CC BY yalnız konkret səhifə, müəllif, lisenziya, exact PNG SHA və dəyişiklik qeydi ilə. |
+| [CraftPix — File Licenses](https://craftpix.net/file-licenses/) | Saytın ümumi kateqoriyalarını görmək. | **Xeyr**. 3.1.1 bəndi həm free, həm paid materialın AI/ML development, train, test, validation və improvement üçün istifadəsini qadağan edir. Bu pilotda CraftPix artwork götürülmür və AI QA-da işlədilmir. |
+| [Lospec dərslikləri](https://lospec.com/pixel-art-tutorials), [clusters](https://lospec.com/pixel-art-tutorials/tags/clusters), [palette](https://lospec.com/pixel-art-tutorials/tags/palette) | Piksel qrupları, rəng rampası, kənar və native ölçü prinsipləri. | Məqalə və dərslik qaydaları; müəllif şəkilləri avtomatik dataset deyil. |
+| [Saint11 Pixel Art Tutorials](https://saint11.org/blog/pixel-art-tutorials/) | Hərəkət, həcm, işıq, timing, piksel səviyyəsində oxunaqlılıq. | Dərsliklərə istinad; müəllif GIF/şəkil faylları təlimə daxil edilməyib. |
+| [Slynyrd Pixelblog 20](https://www.slynyrd.com/blog/2019/8/27/pixelblog-20-top-down-tiles), [43](https://www.slynyrd.com/blog/2023/3/26/pixelblog-43-top-down-tiles-part-2) | Sakit geniş səth, təbii material keçidi, variant ritmi, dərinlik və işıq. | Məqalə qaydaları; ödənişli/müəllif artı təlim deyil. |
+| [Slynyrd Pixelblog 21](https://www.slynyrd.com/blog/2019/9/18/pixelblog-21-top-down-objects), [3](https://www.slynyrd.com/blog/2018/3/14/pixelblog-3-graphical-projections-1) | Ortaq kamera proyeksiyası, yerə oturan obyekt, siluet, material və kölgə. | Üslub prinsipləri; birbaşa asset kopyalanmır. |
+| [Slynyrd Pixelblog 22](https://www.slynyrd.com/blog/2019/10/21/pixelblog-22-top-down-character-sprites), [55](https://www.slynyrd.com/blog/2025/3/24/pixelblog-55-top-down-character-animation) | 1×/2× native tile miqyası, 4/8 istiqamət, balans, təmas və ritm. | Təlimat kimi; art/animasiya kadrları dataset-ə daxil edilməyib. |
+
+Lisenziya dəyişə bilər; 2026-12-25-də açılan mənbələr yoxlanıb. Qadağan və ya qeyri-müəyyən mənbə avtomatik intake-dən kənarda. Heç bir mahnı/audio götürülmür.
+
+## Qapalı keyfiyyət dövrəsi
+
+1. Mənbə qəbulunu lisenziya, SHA, original native piksel, family/source split və manual reviewed mask/recipe ilə bağla. Səs-küylü, qarışıq və etiketsiz bölgəni naməlum saxla.
+2. Məhsulun mövcud qabiliyyətlərini ölç: native kontur, grid, palitra, alpha, frame/routing/mask, export. Aydın texniki qüsur olduqda namizəd bloklanır. Modelin öz proqnozu reviewer deyil.
+3. Kateqoriyaya uyğun vizual baxış: prop/bitki/bina üçün siluet, ölçü, işıq, material, yerə oturma; terrain üçün mask, seam, təkrar/ritm; character üçün bədən nisbəti, facing, görünən ayaq təması, kadr fazaları. Şübhəli namizədi istisna və ya manual review tələb edən kimi saxla.
+4. **85/100 vizual hədd** yalnız ayrıca reviewer baxışı olduqda dəyərləndirilir (0,3 addımlı subyektiv şkala mümkündür). Texniki müqavilə ilə bədii score ayrı. Keçməyən nümunə original fayldan silinmir; train siyahısından çıxır.
+5. Qəbul edilən **train** nümunələrinə reward və family/platform/category cap; validation/test faylları heç vaxt train siyahısına avtomatik keçmir. Dəyişikliklər və sonrakı accepted model version müqaviləsi saxlanılır. Bərabər seed və metadata = təkrar nəticə.
+6. Yalnız validation ilə recipe seç, yeni mənbə holdout-u son yoxlama üçün. Əvvəlki exposed V3/DawnLike test yenidən blind sayıla bilməz. Model gate fail olduqda weights research-only; runtime auto aktivləşmir.
+
+## İlkin reward təlimi: mövcud guided Reference Studio
+
+Native V3 train/validation-dan **12 / 6 mixed obyekt ailəsi**, 20 namizəd recipe (1,2,3,4,6 user click per part; unrestricted və ya yalnız klikdən məlum RGB ətrafı). Modelə bütün maska yox, yalnız manual user-click simulyasiyası verilir; maksimum mümkün 6 click nöqtəsinin birləşməsi bütün variantların score-undan çıxarılır ki, çox klik özü-özlüyündə bal artırmasın. V3 exposed test **heç oxunmur**. Precision, coverage, out-of-scope yanlış qəbul və family-macro gate; harmonik precision/coverage ≥85 technical quality points, klik xərci ayrıca reward-dan düşülür. Bu bədii bal deyil.
+
+- 2-click unrestricted əvvəlki baza: 88,41% precision, 65,20% coverage, 75/100 texniki keyfiyyət, reward 0 (85 gate altda).
+- 6-click unrestricted seçilmiş **research recipe**: 93,66% precision, 87,63% coverage, 1,70% unsupported false acceptance. 90,5/100 quality; klik xərci sonrası 83 reward point. İstifadəçidən altı klik tələb oluna bilər; avtomatik tanıma deyil.
+- 6-click + 32 channel RGB yaxınlığı: 97,4% precision/78,7% coverage, quality 87,1; daha çox imtina, aşağı reward.
+- Faktiki Engine `reference_segmentation.preview` (bellows) həm seçilmiş, həm baza recipe ilə eyni pure core pixel sayını qaytardı; source PNG/version dəyişmədi. Heç bir avtomatik apply yoxdur.
+- İkinci tam sweep nəticəsi byte-for-byte eyni. Təlim low/high qərarı dataset/policy parametrlərinə aiddir, hazır universal model deyil.
+
+`scripts/quality-learning/guided-reward-sweep.js` və `sample/quality-learning-pro/guided/reward-sweep.json`. Yalnız source checkout-da, işlək npm runtime aləti artırılmayıb.
+
+## Açıq problem
+
+Avtomatik material tanıma üçün yeni, ayrı müəllif/üslub data lazımdır. Material Data Pro eyni xarici holdout-da əvvəlki V3 31,73% accepted, əlavə data ilə 27,56%, gate FAIL. Ona görə aşağı score-lu modeldən pseudo-label götürülmür. Guide və asset QA research nəticələri keyfiyyət təminatı yox, sübutdur. Eksperimentin şərtləri keçməyənədək production default dəyişmir.
