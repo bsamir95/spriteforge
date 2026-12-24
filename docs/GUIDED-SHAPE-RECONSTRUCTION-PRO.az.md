@@ -26,3 +26,25 @@ Bu, manual clone-dan fərqli olaraq **təhlükəsiz uyğunluq yoxlaması** verir
 Production actual arch: 70/70 exact, context 58/58 opaque and 8 colors, support45.31%; səhv origin 55 mismatch, flipX 53 mismatch, hər ikisində 0 changes. Mənbə, qalan 954 qorunan native koordinat, approval/version/fingerprint, preview read-only, one Undo, editable ZIP və portable reopen. Actual independent gate/window 45 +90 exact; SDK/CLI/REST/compact lean MCP eyni native PNG/fingerprint (3 image, no duplicate base64), invalid target/weak/mismatch/partial/locked palette/flipX/flipY. **6/6 focused test passed**; EN1440/AZ390 actual browser positive 90 pix and ground truth full RGBA exact, wrong mirror abstain, consent invalidation, source/profile/selection untouched, one Undo/no overflow. UI yalnız seçilmiş binary zədə sahəsinə işləyir; yeni canvas selection məntiqi yaradılmayıb.
 
 ![Actual browser review](../sample/guided-shape-reconstruction/reviewed/browser/repair-preview-1440.png)
+
+## 3. Görünən müstəvi səth bucağı
+
+`reference_plane.preview/apply`: explicit planar=true, native sourceRect tam opaque görünən sadə düzbucaqlı, 3 integer target edge anchor. Şaquli tərəf və orijinal hündürlük qorunur; en 80–100%, məhdud shear, inverse nearest native sampling. Digər qat, qoruma, clipping, bütöv source rəng itkisi və locked palette-dən kənar rənglər rədd edilir. Qalan source texel itkisi açıq metrikdir, yeni rəng yaradılmır. Explicit source rectangle selection-dan müstəqildir; mövcud selection dəyişmir. Məkan metadata-sı saxlanır, avtomatik dönmür; `metadataNeedsReview:true`. Bütöv obyekt və gizli tərəf yaranmır.
+
+Actual native timber plaque: 24×18, 432 opaque source texel →396, 36 source texel discarded, 91.67% retained, 8/8 RGB, 0 hole, rare color texel loss 0. Native vertical frame və oblique grain açıq oxunur, əvvəlki rotate və axis resize ilə eyni deyil. 5/5 core +2/2 independent actual SDK/CLI/REST/compact lean MCP parity. Native PNG exact prototype. Actual EN1440/AZ390 browser sınağı dünən keçdi: invalid nonvertical input rejected, explicit consent, version, source/profile/pivot/anchor/collision unchanged, Undo, no overflow. UI report və ekranlar ayrıca sınaqda müşahidə edilmişdi; müvəqqəti fayllar resume zamanı əlçatan deyil.
+
+![Düz lövhə: rigid rotate, resize və actual visible face transform](../sample/guided-shape-reconstruction/plane/comparison-ground-4x.png)
+
+Əlavə native pəncərə holdout-da width16 slope4 414→368, width17 slope3 414→391, 7/7 RGB, 0 outside, 0 other changes, 1296 qorunan piksel. Ancaq dar muntin/şaquli çərçivə xətləri zəifləyir və yüngül variantda mərkəzi bar itir. Rəng sayı qorunsa da struktur detallarının qorunması kifayət deyil. Bu iki variant yalnız preview edilmişdir, premium nəticə olaraq qəbul olunmur. Növbəti əsas məsələ mühüm mənbə piksel zolaqlarını (muntin, ink, graining) explicit qoruyaraq compression.
+
+![Pəncərə saxlanmış native preview variantları](../sample/guided-shape-reconstruction/reviewed/plane-holdout/window-projection-choices-4x.png)
+
+## 4. Real mühərrik yoxlaması
+
+Exact donor repaired gate 116×42, 45/45 selected missing, full original RGBA e59f341a… exact. Originating `Village fence native kit` scene, 384×288, 108 native terrain cells, 23 props, actual 32px actor, 10/10 style colors; yuxarıdakı proof JSON-da 7 əvvəlki prop index bir native gate ilə əvəzlənib, digər terrain/style/source dəyişməyib. Anchor [58,35], authored 96×4 footprint iki exact 48×4 footprint kimi export. Godot 4.8 actual native TileMapLayer, 19 reachable prop anchor + 4 boundary, Y-sort/movement; Phaser4 actual 1632/1632 opaque gate texel framebuffer, hər iki gate collision y167 exact, all local. Portable reopen and PNG byte equality. Plane ayrıca engine scene sınağı tamamlanmayıb (dünən limit), yalnız native tool/export/portable preview mövcuddur.
+
+![Eyni native gate scene, damaged/restored](../sample/guided-shape-reconstruction/reviewed/scene/repair-scene-ab-native.png)
+
+## 5. Regresiya və məhdudiyyətlər
+
+Son normal əlaqəli suite 169/169, 0 fail/skip. Material kontrast və existing reference workflow qorunur; semantik bütün obyekt rekonstruksiyası və avtomatik perspective hələ həll edilməyib. Push yalnız ayrıca branch; main/release toxunulmur.

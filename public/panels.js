@@ -47,6 +47,7 @@ import { openProtectedRegions } from './protected-regions-panel.js'
 import { openMaterialRamp } from './material-ramp-panel.js'
 import { openReferenceStudio } from './reference-studio-panel.js'
 import {openReferenceSegmentation,supportsReferenceSegmentation} from './reference-segmentation-panel.js'
+import {openReferencePlane,supportsReferencePlane} from './reference-plane-panel.js'
 import {openReferenceRepair,supportsReferenceRepair} from './reference-repair-panel.js'
 import {openReferenceStyleAdapt,supportsReferenceStyleAdapt} from './reference-style-adapt-panel.js'
 import {openReferenceStyleFit,supportsReferenceStyleFit} from './reference-style-fit-panel.js'
@@ -2859,6 +2860,11 @@ export async function panelAction(key, v, el) {
       if(!supportsReferenceStyleFit(a))return
       const projectId=s.projectId,assetId=a.id
       return openReferenceStyleFit({asset:a,assets:p.assets,api,t,getVersion:()=>s.version,sameTarget:()=>s.projectId===projectId&&s.id===assetId})
+    }
+    case 'referencePlane': {
+      if(!supportsReferencePlane(a,l))return
+      const projectId=s.projectId,assetId=a.id,layerId=l.id
+      return openReferencePlane({asset:a,layer:l,api,change,t,getVersion:()=>s.version,sameTarget:()=>s.projectId===projectId&&s.id===assetId&&s.layer===layerId})
     }
     case 'referenceRepair': {
       if(!supportsReferenceRepair(a,l))return

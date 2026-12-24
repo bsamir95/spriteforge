@@ -1,0 +1,30 @@
+{
+  "native": [
+    384,
+    288
+  ],
+  "sampled": [
+    {
+      "propIndex": 22,
+      "nativeOpaquePixelsVerified": 1632
+    }
+  ],
+  "stops": [
+    {
+      "propIndex": 22,
+      "contact": "prop-22:0",
+      "axis": "y",
+      "stop": 167,
+      "expected": 167
+    },
+    {
+      "propIndex": 22,
+      "contact": "prop-22:1",
+      "axis": "y",
+      "stop": 167,
+      "expected": 167
+    }
+  ],
+  "allRequestsLocal": true,
+  "actualPhaser": true
+}
