@@ -66,7 +66,7 @@ export function openReferenceMultiface({asset,assets,api,change,sameProject,getV
   const confirm=checkField('I reviewed all three faces and spatial metadata',accepted)
   const zoom=el('select');for(const z of [1,2,4])zoom.append(new Option(z+'×',String(z)))
   function sync(){confirm.style.display=review?'flex':'none';preview.disabled=busy||!declared.checked;save.disabled=busy||!accepted.checked||!review}
-  function invalidate(){review=null;accepted.checked=false;output.replaceChildren();status.textContent='';sync()}
+  function invalidate(){fitStatus.textContent='';review=null;accepted.checked=false;output.replaceChildren();status.textContent='';sync()}
   function verify(){if(!modal.open||!sameProject()||getVersion()!==version)throw Error(t('Three-face sources changed. Reopen the assembly panel.'))}
   async function run(fn){
     if(busy||!modal.open)return
@@ -74,6 +74,29 @@ export function openReferenceMultiface({asset,assets,api,change,sameProject,getV
     try{await fn()}catch(e){if(modal.open){invalidate();status.textContent=errorText(e)}}
     finally{busy=false;work.inert=false;modal.removeAttribute('aria-busy');sync()}
   }
+  const fitStatus=el('p');fitStatus.setAttribute('role','status')
+  const fitButton=btn('Fit geometry to selected face sizes',()=>{
+    fitStatus.textContent=''
+    try{
+      verify()
+      const source=sourceFields.map(f=>f.args())
+      for(const {assetId,sourceRect:r} of source){
+        const a=candidates.find(a=>a.id===assetId)
+        if(!Object.values(r).every(Number.isInteger)||r.x<0||r.y<0||r.width<2||r.height<2||r.x+r.width>a.width||r.y+r.height>a.height)
+          throw Error(t('Enter valid native source rectangles before fitting.'))
+      }
+      const [front,right,top]=source.map(f=>f.sourceRect)
+      if(front.height!==right.height)throw Error(t('Fit requires front and right source rectangles of equal height.'))
+      if(top.width*2<front.width||top.width>front.width*2)throw Error(t('Fit requires top width between half and twice front width.'))
+      const w=front.width+right.width,H=front.height+top.height
+      if(w>256||H>256)throw Error(t('The selected faces cannot fit a 256 pixel canvas without resizing.'))
+      const px=Math.min(4,Math.floor((256-w)/2)),py=Math.min(4,Math.floor((256-H)/2))
+      const cornerX=px+front.width,cornerY=py+top.height
+      for(const [input,val] of [[cw,w+px*2],[ch,H+py*2],[jx,cornerX],[jy,cornerY],[lx,px],[ly,cornerY],[rx,px+w],[ry,py],[h,front.height]])input.value=val
+      invalidate();drawGuide()
+      fitStatus.textContent=t('Geometry fitted from rectangle sizes only. Adjust the slopes if needed, then preview and review.')
+    }catch(e){fitStatus.textContent=errorText(e)}
+  })
   const preview=btn('Preview three-face assembly',()=>void run(async()=>{
     verify();invalidate()
     if(!name.value.trim()||![name,...numbers].every(n=>n.reportValidity())||!numbers.every(n=>Number.isInteger(v(n))))throw Error(t('Enter a name and valid native pixel coordinates.'))
@@ -99,7 +122,7 @@ export function openReferenceMultiface({asset,assets,api,change,sameProject,getV
   save.className='primary'
   name.oninput=declared.onchange=()=>invalidate();accepted.onchange=sync
   head.append(el('h2','Assemble three visible faces'),btn('Close',()=>modal.close()))
-  work.append(field('New asset name',name),...sourceFields.map(s=>s.set),el('p','Use absolute output coordinates. The left and right endpoints sit at or above the shared corner; both upright faces must match their selected widths and common height.'),geometry,fit,checkField('I confirm these are three visible flat faces',declared),preview,status,output,confirm,save)
+  work.append(field('New asset name',name),...sourceFields.map(s=>s.set),el('p','Use absolute output coordinates. The left and right endpoints sit at or above the shared corner; both upright faces must match their selected widths and common height.'),fitButton,fitStatus,geometry,fit,checkField('I confirm these are three visible flat faces',declared),preview,status,output,confirm,save)
   modal.append(head,el('p','Choose fully opaque, isolated rectangles for the front, right and top. SpriteForge joins existing pixels without inferring hidden geometry or changing lighting.'),work)
   sourceFields.forEach(f=>f.selectSource());drawGuide();sync()
   modal.addEventListener('close',()=>modal.remove(),{once:true})

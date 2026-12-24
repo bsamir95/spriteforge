@@ -38,3 +38,31 @@ Core + adjacent regression 10/10 (multiface2, plane5, component assembly3); root
 ![Actual mobile UI](../sample/reference-multiface/evidence/browser/assembly-preview-390.png)
 
 Native source replay: `node scripts/reference-multiface/draw-wood-faces-v2.mjs /tmp/wood-proof`; `node scripts/reference-multiface/draw-stone-actual.mjs /tmp/stone-proof`. Root PNG byte matches both frozen fixtures.
+
+## 4. Actual oyun scene, eyni üslub və miqyas
+
+Willow Market ayrıca surətdə 384×320 native map, 120 editable tile, 14 props, 32px actor. Wood canvas64×64, görünən 34×30, position[240,219], anchor[25,43], explicit manual footprint 25×8; stone canvas56×48, görünən 32×22, position[302,187], anchor[28,33], footprint24×8, no inferred metadata. Original terrain, style, six input sources unchanged, both exported prop PNGs exact and portable reopen. Actual Phaser4 canvas verifies all 940 timber and 556 stone opaque pixels, specific physics stops y207 and y175. Actual Godot4.8 native TileMapLayer 120 cells, 14 props, 15 reachable footprints+4 world edge, player walk/Y-sort/canopy; headless no framebuffer screenshot. Source replay script creates native scene exact.
+
+![Native actual Willow Market with two assembled assets](../sample/reference-multiface/evidence/scene/scene-native.png)
+
+Wood fits scale and color reasonably; stone still regular/mechanical compared with native arch/rocks. Scene proof indicates real engine compatibility, not premium asset pack or automated full-object reconstruction.
+
+## 5. Üç əvvəllər yoxlanmamış xarici referans
+
+Pinned official CC0 DCSS sealed_door (framed front), misc_lamp (curved metal/flame), misc_box (already projected) native32×32; exact source hash/blob/unknown-license check. Actual SDK import, explicit region selection and style fit, visible RGBA canonical exact. Sealed_door region 252 opaque, lamp 24 opaque+11 partial+29 transparent, box 143 opaque. Raw box PNG trailing content rejected; lossless canonical fallback, original preserved. All three outside default project palette, perspective/lighting unknown warnings. Manual independent review declines multiface: door single flat front, lamp nonplanar/mixed, box already sheared faces and shadow; no independently available front/right/top rectangles. This is an explicit human decision, not an automatic semantic abstention feature. No hidden faces invented, no arbitrary crop forced.
+
+![External reference region review](../sample/reference-multiface/external/selection-review-4x.png)
+
+Sources and attribution: [external holdout manifest](../sample/reference-multiface/external/README.az.md).
+
+## 6. İş axını sürəti — yalnız ölçülmüş sürtünməni azaltmaq
+
+Mövcud panelin ilk defaults bir 64×64 pilotun koordinatları idi; fərqli face ölçüsündə 9 numeric geometry field əl ilə dəyişirdi. Explicit **Fit geometry to selected face sizes** istifadəçinin selected source rect ölçülərindən front level, right slope = top depth, 0–4 native pixel padding hesablayır. Source dəyişmir, heç bir həndəsə tanıması deyil, output coordinates editable; unequal front/right height, invalid top width, clipping/256 canvas reject. Review invalidates on refit. Actual EN1440 V2 8/9 field dəyişiklik button ilə doldu, 42×38, 940 native output/0 source loss; AZ390 stone 9/9 values, 40×28, 544 native output, no loss (different front-level geometry, əvvəlki maili stone 556 output-la müqayisə deyil). SDK preview object actual UI API ilə exact; project version/source unchanged. UI speed step targeted, no redundant screen.
+
+![Əsl fit düyməsi, fərqli stone source dimensions](../sample/reference-multiface/evidence/fit/stone-fit.png)
+
+## 7. Qərar və qalan iş
+
+Verified three-face assembly and source-size workflow; original single-face/structure and component assembly preserved. Artwork simple, rectangular block geometry, arbitrary image material extraction/curved/nonplanar objects, inferred hidden side, automatic consistent lighting, premium game art not solved. Next meaningful direction is **controlled face texture restoration/annotation on an actual real object** rather than many new UI tools. No main/push/release for these new changes.
+
+Final adjacent focused after fit UI: **13/13**, zero fail/skip. External source SDK replay, frozen visual and exact original blob/license data tracked. Scene replay byte-identical. Full repository suite not rerun.

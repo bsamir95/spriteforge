@@ -1,0 +1,336 @@
+[
+  {
+    "fixture": "v2",
+    "width": 1440,
+    "before": [
+      64,
+      64,
+      36,
+      23,
+      12,
+      23,
+      46,
+      15,
+      22
+    ],
+    "fitted": [
+      42,
+      38,
+      28,
+      12,
+      4,
+      12,
+      38,
+      4,
+      22
+    ],
+    "manualGeometryEntriesAvoided": 8,
+    "oneClick": true,
+    "inconsistentHeightRefused": true,
+    "reviewInvalidated": true,
+    "projectUnchanged": true,
+    "sdkPreviewExact": true,
+    "metrics": {
+      "faces": {
+        "front": {
+          "sourceRect": {
+            "x": 0,
+            "y": 0,
+            "width": 24,
+            "height": 22
+          },
+          "target": [
+            [
+              4,
+              12
+            ],
+            [
+              28,
+              12
+            ],
+            [
+              28,
+              34
+            ],
+            [
+              4,
+              34
+            ]
+          ],
+          "bounds": {
+            "x": 4,
+            "y": 12,
+            "w": 24,
+            "h": 22
+          },
+          "sourceTexels": 528,
+          "projectedTexels": 528,
+          "distinctSourceTexelsSampled": 528,
+          "droppedSourceTexels": 0,
+          "sourceColors": 4,
+          "projectedColors": 4,
+          "entireColorsLost": 0,
+          "rareColorTexelsLost": 0,
+          "colorsOutsideProjectPalette": 4,
+          "meanProjectedLuma": 0.3805
+        },
+        "right": {
+          "sourceRect": {
+            "x": 0,
+            "y": 0,
+            "width": 10,
+            "height": 22
+          },
+          "target": [
+            [
+              28,
+              12
+            ],
+            [
+              38,
+              4
+            ],
+            [
+              38,
+              26
+            ],
+            [
+              28,
+              34
+            ]
+          ],
+          "bounds": {
+            "x": 28,
+            "y": 4,
+            "w": 10,
+            "h": 30
+          },
+          "sourceTexels": 220,
+          "projectedTexels": 220,
+          "distinctSourceTexelsSampled": 220,
+          "droppedSourceTexels": 0,
+          "sourceColors": 3,
+          "projectedColors": 3,
+          "entireColorsLost": 0,
+          "rareColorTexelsLost": 0,
+          "colorsOutsideProjectPalette": 3,
+          "meanProjectedLuma": 0.3167
+        },
+        "top": {
+          "sourceRect": {
+            "x": 0,
+            "y": 0,
+            "width": 24,
+            "height": 8
+          },
+          "target": [
+            [
+              4,
+              12
+            ],
+            [
+              28,
+              12
+            ],
+            [
+              38,
+              4
+            ],
+            [
+              14,
+              4
+            ]
+          ],
+          "bounds": {
+            "x": 5,
+            "y": 4,
+            "w": 32,
+            "h": 8
+          },
+          "sourceTexels": 192,
+          "projectedTexels": 192,
+          "distinctSourceTexelsSampled": 192,
+          "droppedSourceTexels": 0,
+          "sourceColors": 3,
+          "projectedColors": 3,
+          "entireColorsLost": 0,
+          "rareColorTexelsLost": 0,
+          "colorsOutsideProjectPalette": 3,
+          "meanProjectedLuma": 0.4983
+        }
+      },
+      "opaquePixels": 940,
+      "transparentHoles": 0,
+      "interiorOverlaps": 0,
+      "seamTiePixels": 0,
+      "newColors": 0
+    }
+  },
+  {
+    "fixture": "stone",
+    "width": 390,
+    "before": [
+      64,
+      64,
+      36,
+      23,
+      12,
+      23,
+      46,
+      15,
+      22
+    ],
+    "fitted": [
+      40,
+      28,
+      24,
+      12,
+      4,
+      12,
+      36,
+      4,
+      12
+    ],
+    "manualGeometryEntriesAvoided": 9,
+    "oneClick": true,
+    "inconsistentHeightRefused": true,
+    "reviewInvalidated": true,
+    "projectUnchanged": true,
+    "sdkPreviewExact": true,
+    "metrics": {
+      "faces": {
+        "front": {
+          "sourceRect": {
+            "x": 0,
+            "y": 0,
+            "width": 20,
+            "height": 12
+          },
+          "target": [
+            [
+              4,
+              12
+            ],
+            [
+              24,
+              12
+            ],
+            [
+              24,
+              24
+            ],
+            [
+              4,
+              24
+            ]
+          ],
+          "bounds": {
+            "x": 4,
+            "y": 12,
+            "w": 20,
+            "h": 12
+          },
+          "sourceTexels": 240,
+          "projectedTexels": 240,
+          "distinctSourceTexelsSampled": 240,
+          "droppedSourceTexels": 0,
+          "sourceColors": 4,
+          "projectedColors": 4,
+          "entireColorsLost": 0,
+          "rareColorTexelsLost": 0,
+          "colorsOutsideProjectPalette": 4,
+          "meanProjectedLuma": 0.4683
+        },
+        "right": {
+          "sourceRect": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 12
+          },
+          "target": [
+            [
+              24,
+              12
+            ],
+            [
+              36,
+              4
+            ],
+            [
+              36,
+              16
+            ],
+            [
+              24,
+              24
+            ]
+          ],
+          "bounds": {
+            "x": 24,
+            "y": 4,
+            "w": 12,
+            "h": 20
+          },
+          "sourceTexels": 144,
+          "projectedTexels": 144,
+          "distinctSourceTexelsSampled": 144,
+          "droppedSourceTexels": 0,
+          "sourceColors": 3,
+          "projectedColors": 3,
+          "entireColorsLost": 0,
+          "rareColorTexelsLost": 0,
+          "colorsOutsideProjectPalette": 3,
+          "meanProjectedLuma": 0.3854
+        },
+        "top": {
+          "sourceRect": {
+            "x": 0,
+            "y": 0,
+            "width": 20,
+            "height": 8
+          },
+          "target": [
+            [
+              4,
+              12
+            ],
+            [
+              24,
+              12
+            ],
+            [
+              36,
+              4
+            ],
+            [
+              16,
+              4
+            ]
+          ],
+          "bounds": {
+            "x": 5,
+            "y": 4,
+            "w": 30,
+            "h": 8
+          },
+          "sourceTexels": 160,
+          "projectedTexels": 160,
+          "distinctSourceTexelsSampled": 160,
+          "droppedSourceTexels": 0,
+          "sourceColors": 3,
+          "projectedColors": 3,
+          "entireColorsLost": 0,
+          "rareColorTexelsLost": 0,
+          "colorsOutsideProjectPalette": 3,
+          "meanProjectedLuma": 0.6226
+        }
+      },
+      "opaquePixels": 544,
+      "transparentHoles": 0,
+      "interiorOverlaps": 0,
+      "seamTiePixels": 0,
+      "newColors": 0
+    }
+  }
+]

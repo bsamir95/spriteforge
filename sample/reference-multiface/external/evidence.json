@@ -1,0 +1,363 @@
+[
+  {
+    "name": "sealed_door",
+    "path": "releases/Nov-2015/dngn/doors/sealed_door.png",
+    "rect": {
+      "x": 7,
+      "y": 15,
+      "width": 18,
+      "height": 14
+    },
+    "classification": "flat framed gate; front candidate only; arch/background remain single native raster",
+    "reason": "Top/right faces are absent; rectangular gate interior is not the whole arch.",
+    "sha256": "58597a6bf665dea3bcacdee543de0eb1cdb07ce603f9f2e11bc26efea7233a86",
+    "gitBlob": "9bebb72fe1d3237952e5fbdba1a4134d42b0a131",
+    "rawImportError": null,
+    "canonicalSha256": "bdd6a9941398ff901a2d6ca4f6a8b08a5a852bc29e6cd4c9650450c793f5a469",
+    "license": "CC0 release; exact blob verified; not listed as unknown by filename",
+    "fit": {
+      "status": "human-visual-review-required",
+      "assetId": "5f15a467-949",
+      "native": {
+        "width": 32,
+        "height": 32,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "w": 32,
+          "h": 32
+        },
+        "visiblePixels": 1024,
+        "partialAlphaPixels": 0,
+        "visibleColors": 71,
+        "transparentPixels": 0
+      },
+      "palette": {
+        "locked": false,
+        "paletteColors": 40,
+        "insidePixels": 0,
+        "outsidePixels": 1024,
+        "insideColors": 0,
+        "outsideColors": 71,
+        "membershipRatio": 0,
+        "distance": {
+          "status": "measured",
+          "method": "OKLab×100",
+          "weight": "visible-pixels",
+          "mean": 8.8811,
+          "p95": 25.2284,
+          "max": 25.2284
+        }
+      },
+      "project": {
+        "tileSize": 16,
+        "pixelScale": 1,
+        "worldScale": 32,
+        "perspective": "Three-quarter",
+        "lighting": "Upper left"
+      },
+      "recorded": {
+        "pixelScale": 1,
+        "tileSize": 16,
+        "worldScale": 32,
+        "perspective": "Three-quarter",
+        "evidence": "metadata-only",
+        "pixelScaleStatus": "match",
+        "tileSizeStatus": "match",
+        "worldScaleStatus": "match"
+      },
+      "declarations": {
+        "perspective": {
+          "source": null,
+          "target": "Three-quarter",
+          "status": "unknown",
+          "evidence": "not-observed"
+        },
+        "lighting": {
+          "source": null,
+          "target": "Upper left",
+          "status": "unknown",
+          "evidence": "not-observed"
+        }
+      },
+      "scale": {
+        "boundsInTileCells": {
+          "width": 2,
+          "height": 2
+        }
+      },
+      "grid": {
+        "width": 32,
+        "height": 32,
+        "evidence": {
+          "visiblePixels": 1024,
+          "partialAlphaPixels": 0,
+          "transparentRgbCanonicalized": 0,
+          "visibleColors": 71,
+          "visibleColorsTruncated": false,
+          "xTransitionCoordinates": 31,
+          "yTransitionCoordinates": 31
+        },
+        "candidates": [],
+        "status": "abstain",
+        "reason": "no-exact-grid"
+      },
+      "warnings": [
+        "colors-outside-project-palette",
+        "perspective-unknown",
+        "lighting-unknown"
+      ],
+      "reviewedVersion": 2
+    },
+    "visibleCanonicalExact": true,
+    "changedTransparentRgb": 0,
+    "region": {
+      "opaque": 252,
+      "partial": 0,
+      "transparent": 0
+    },
+    "sourceUnchanged": true,
+    "multiface": "abstain: not three explicitly available flat faces"
+  },
+  {
+    "name": "misc_lamp",
+    "path": "releases/Nov-2015/item/misc/misc_lamp.png",
+    "rect": {
+      "x": 12,
+      "y": 14,
+      "width": 8,
+      "height": 8
+    },
+    "classification": "curved mixed material lamp and flame",
+    "reason": "Nonplanar metal curves, open interstices, partial alpha and flame; no three planar faces.",
+    "sha256": "dfd73b73a89546d236b07f0f18b18a61e12dbf0067a8543d950cb8000dd1a8da",
+    "gitBlob": "caf08b1bd34af5e7cc1e24d9db29f7c829b55958",
+    "rawImportError": null,
+    "canonicalSha256": "f445833bfda260939c6e812a055e6c86ec7fe3fe9ff3d6e1398f97668638bfb7",
+    "license": "CC0 release; exact blob verified; not listed as unknown by filename",
+    "fit": {
+      "status": "human-visual-review-required",
+      "assetId": "6b7693f4-f7d",
+      "native": {
+        "width": 32,
+        "height": 32,
+        "bounds": {
+          "x": 5,
+          "y": 0,
+          "w": 26,
+          "h": 31
+        },
+        "visiblePixels": 344,
+        "partialAlphaPixels": 11,
+        "visibleColors": 12,
+        "transparentPixels": 680
+      },
+      "palette": {
+        "locked": false,
+        "paletteColors": 40,
+        "insidePixels": 0,
+        "outsidePixels": 344,
+        "insideColors": 0,
+        "outsideColors": 12,
+        "membershipRatio": 0,
+        "distance": {
+          "status": "measured",
+          "method": "OKLab×100",
+          "weight": "visible-pixels",
+          "mean": 13.0756,
+          "p95": 25.2284,
+          "max": 25.2284
+        }
+      },
+      "project": {
+        "tileSize": 16,
+        "pixelScale": 1,
+        "worldScale": 32,
+        "perspective": "Three-quarter",
+        "lighting": "Upper left"
+      },
+      "recorded": {
+        "pixelScale": 1,
+        "tileSize": 16,
+        "worldScale": 32,
+        "perspective": "Three-quarter",
+        "evidence": "metadata-only",
+        "pixelScaleStatus": "match",
+        "tileSizeStatus": "match",
+        "worldScaleStatus": "match"
+      },
+      "declarations": {
+        "perspective": {
+          "source": null,
+          "target": "Three-quarter",
+          "status": "unknown",
+          "evidence": "not-observed"
+        },
+        "lighting": {
+          "source": null,
+          "target": "Upper left",
+          "status": "unknown",
+          "evidence": "not-observed"
+        }
+      },
+      "scale": {
+        "boundsInTileCells": {
+          "width": 1.625,
+          "height": 1.9375
+        }
+      },
+      "grid": {
+        "width": 32,
+        "height": 32,
+        "evidence": {
+          "visiblePixels": 344,
+          "partialAlphaPixels": 11,
+          "transparentRgbCanonicalized": 0,
+          "visibleColors": 12,
+          "visibleColorsTruncated": false,
+          "xTransitionCoordinates": 27,
+          "yTransitionCoordinates": 31
+        },
+        "candidates": [],
+        "status": "abstain",
+        "reason": "no-exact-grid"
+      },
+      "warnings": [
+        "partial-alpha-present",
+        "colors-outside-project-palette",
+        "perspective-unknown",
+        "lighting-unknown"
+      ],
+      "reviewedVersion": 5
+    },
+    "visibleCanonicalExact": true,
+    "changedTransparentRgb": 0,
+    "region": {
+      "opaque": 24,
+      "partial": 11,
+      "transparent": 29
+    },
+    "sourceUnchanged": true,
+    "multiface": "abstain: not three explicitly available flat faces"
+  },
+  {
+    "name": "misc_box",
+    "path": "releases/Nov-2015/item/misc/misc_box.png",
+    "rect": {
+      "x": 5,
+      "y": 15,
+      "width": 13,
+      "height": 11
+    },
+    "classification": "already-perspective stone box; visible front candidate only",
+    "reason": "Side/top already sheared; drop shadow and border belong to final raster. Cropping arbitrary rectangles is not flat-face reconstruction.",
+    "sha256": "6542848a73d6464de2f7200835e759f23be8dde1400f835622b73e4cee608294",
+    "gitBlob": "a12b8bbdf68e5d0b4096891a66c49ae73ee1e697",
+    "rawImportError": "unrecognised content at end of stream",
+    "canonicalSha256": "aa6305b98de18c4a74ab4d46243439df43f2380c1b72f1a8da2c23b4018ccb42",
+    "license": "CC0 release; exact blob verified; not listed as unknown by filename",
+    "fit": {
+      "status": "human-visual-review-required",
+      "assetId": "a8bce9e9-2a2",
+      "native": {
+        "width": 32,
+        "height": 32,
+        "bounds": {
+          "x": 4,
+          "y": 6,
+          "w": 26,
+          "h": 22
+        },
+        "visiblePixels": 482,
+        "partialAlphaPixels": 0,
+        "visibleColors": 7,
+        "transparentPixels": 542
+      },
+      "palette": {
+        "locked": false,
+        "paletteColors": 40,
+        "insidePixels": 0,
+        "outsidePixels": 482,
+        "insideColors": 0,
+        "outsideColors": 7,
+        "membershipRatio": 0,
+        "distance": {
+          "status": "measured",
+          "method": "OKLab×100",
+          "weight": "visible-pixels",
+          "mean": 9.3137,
+          "p95": 25.2284,
+          "max": 25.2284
+        }
+      },
+      "project": {
+        "tileSize": 16,
+        "pixelScale": 1,
+        "worldScale": 32,
+        "perspective": "Three-quarter",
+        "lighting": "Upper left"
+      },
+      "recorded": {
+        "pixelScale": 1,
+        "tileSize": 16,
+        "worldScale": 32,
+        "perspective": "Three-quarter",
+        "evidence": "metadata-only",
+        "pixelScaleStatus": "match",
+        "tileSizeStatus": "match",
+        "worldScaleStatus": "match"
+      },
+      "declarations": {
+        "perspective": {
+          "source": null,
+          "target": "Three-quarter",
+          "status": "unknown",
+          "evidence": "not-observed"
+        },
+        "lighting": {
+          "source": null,
+          "target": "Upper left",
+          "status": "unknown",
+          "evidence": "not-observed"
+        }
+      },
+      "scale": {
+        "boundsInTileCells": {
+          "width": 1.625,
+          "height": 1.375
+        }
+      },
+      "grid": {
+        "width": 32,
+        "height": 32,
+        "evidence": {
+          "visiblePixels": 482,
+          "partialAlphaPixels": 0,
+          "transparentRgbCanonicalized": 0,
+          "visibleColors": 7,
+          "visibleColorsTruncated": false,
+          "xTransitionCoordinates": 27,
+          "yTransitionCoordinates": 23
+        },
+        "candidates": [],
+        "status": "abstain",
+        "reason": "no-exact-grid"
+      },
+      "warnings": [
+        "colors-outside-project-palette",
+        "perspective-unknown",
+        "lighting-unknown"
+      ],
+      "reviewedVersion": 8
+    },
+    "visibleCanonicalExact": true,
+    "changedTransparentRgb": 0,
+    "region": {
+      "opaque": 143,
+      "partial": 0,
+      "transparent": 0
+    },
+    "sourceUnchanged": true,
+    "multiface": "abstain: not three explicitly available flat faces"
+  }
+]
