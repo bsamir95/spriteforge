@@ -1,0 +1,5157 @@
+{
+  "profileCount": 4,
+  "rigCount": 32,
+  "sourceProtected": true,
+  "portableReopenExact": true,
+  "sourceSha256": "108b6c15bdc4bf4d33fb69fc69a1712fd5de4a466222dcd31ec9dd793b48222e",
+  "profiles": [
+    {
+      "id": "compact-1x1",
+      "canvas": [
+        16,
+        16
+      ],
+      "tileUnits": [
+        1,
+        1
+      ],
+      "anchor": [
+        8,
+        14
+      ],
+      "projectFile": "rigs/compact-1x1.spriteforge",
+      "sha256": "60ed76497a4938246be160934d74a62339b04cc264d450ced8ade574adf6c552",
+      "group": {
+        "mannequin": {
+          "set": {
+            "down": "675afb59-ca7",
+            "left": "0aba0147-211",
+            "right": "dbf4e93e-57c",
+            "up": "56a765f9-00c"
+          },
+          "views": {
+            "down": {
+              "sourceId": "fd66864f-625",
+              "assetId": "b8895d25-020",
+              "joints": {
+                "root": [
+                  8,
+                  14
+                ],
+                "hips": [
+                  8,
+                  10
+                ],
+                "torso": [
+                  8,
+                  8
+                ],
+                "head": [
+                  8,
+                  3
+                ],
+                "far-thigh": [
+                  6,
+                  10
+                ],
+                "far-shin": [
+                  6,
+                  12
+                ],
+                "far-foot": [
+                  6,
+                  13
+                ],
+                "far-upper-arm": [
+                  4,
+                  7
+                ],
+                "far-forearm": [
+                  4,
+                  9
+                ],
+                "far-hand": [
+                  4,
+                  11
+                ],
+                "near-thigh": [
+                  10,
+                  10
+                ],
+                "near-shin": [
+                  10,
+                  12
+                ],
+                "near-foot": [
+                  10,
+                  13
+                ],
+                "near-upper-arm": [
+                  12,
+                  7
+                ],
+                "near-forearm": [
+                  12,
+                  9
+                ],
+                "near-hand": [
+                  12,
+                  11
+                ]
+              },
+              "rigLayers": [
+                {
+                  "layerName": "Far thigh",
+                  "layerId": "744f1463-586",
+                  "boneId": "far-thigh"
+                },
+                {
+                  "layerName": "Far shin",
+                  "layerId": "c12baae7-8ee",
+                  "boneId": "far-shin"
+                },
+                {
+                  "layerName": "Far boot",
+                  "layerId": "30a40a7e-914",
+                  "boneId": "far-foot"
+                },
+                {
+                  "layerName": "Near thigh",
+                  "layerId": "2ff2c93f-7ca",
+                  "boneId": "near-thigh"
+                },
+                {
+                  "layerName": "Near shin",
+                  "layerId": "8a9c0f02-245",
+                  "boneId": "near-shin"
+                },
+                {
+                  "layerName": "Near boot",
+                  "layerId": "6760206c-7f6",
+                  "boneId": "near-foot"
+                },
+                {
+                  "layerName": "Far upper arm",
+                  "layerId": "90aa8fd3-fdf",
+                  "boneId": "far-upper-arm"
+                },
+                {
+                  "layerName": "Far forearm",
+                  "layerId": "0290f74e-470",
+                  "boneId": "far-forearm"
+                },
+                {
+                  "layerName": "Far hand",
+                  "layerId": "a52de49a-a4a",
+                  "boneId": "far-hand"
+                },
+                {
+                  "layerName": "Torso",
+                  "layerId": "9e2f2ae9-aaa",
+                  "boneId": "torso"
+                },
+                {
+                  "layerName": "Near upper arm",
+                  "layerId": "23b946f0-ae6",
+                  "boneId": "near-upper-arm"
+                },
+                {
+                  "layerName": "Near forearm",
+                  "layerId": "03c0be6f-468",
+                  "boneId": "near-forearm"
+                },
+                {
+                  "layerName": "Near hand",
+                  "layerId": "99cc24f0-a5a",
+                  "boneId": "near-hand"
+                },
+                {
+                  "layerName": "Neck",
+                  "layerId": "49fb349b-166",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Head",
+                  "layerId": "f71f8db0-3bc",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Hair",
+                  "layerId": "886994f9-72f",
+                  "boneId": "head"
+                }
+              ],
+              "nativeRestPNGHash": "7154b449744a721fb32806678c229917a79496cba5956ea0c1329e3756e39065",
+              "artExact": true,
+              "steps": 33,
+              "groupAssetId": "675afb59-ca7"
+            },
+            "up": {
+              "sourceId": "b41715ff-307",
+              "assetId": "f3d6712c-342",
+              "joints": {
+                "root": [
+                  8,
+                  14
+                ],
+                "hips": [
+                  8,
+                  10
+                ],
+                "torso": [
+                  8,
+                  8
+                ],
+                "head": [
+                  8,
+                  3
+                ],
+                "far-thigh": [
+                  10,
+                  10
+                ],
+                "far-shin": [
+                  10,
+                  12
+                ],
+                "far-foot": [
+                  10,
+                  13
+                ],
+                "far-upper-arm": [
+                  12,
+                  7
+                ],
+                "far-forearm": [
+                  12,
+                  9
+                ],
+                "far-hand": [
+                  12,
+                  11
+                ],
+                "near-thigh": [
+                  6,
+                  10
+                ],
+                "near-shin": [
+                  6,
+                  12
+                ],
+                "near-foot": [
+                  6,
+                  13
+                ],
+                "near-upper-arm": [
+                  4,
+                  7
+                ],
+                "near-forearm": [
+                  4,
+                  9
+                ],
+                "near-hand": [
+                  4,
+                  11
+                ]
+              },
+              "rigLayers": [
+                {
+                  "layerName": "Far thigh",
+                  "layerId": "5b5416fe-18b",
+                  "boneId": "far-thigh"
+                },
+                {
+                  "layerName": "Far shin",
+                  "layerId": "b67db28d-232",
+                  "boneId": "far-shin"
+                },
+                {
+                  "layerName": "Far boot",
+                  "layerId": "aced34c6-7fa",
+                  "boneId": "far-foot"
+                },
+                {
+                  "layerName": "Near thigh",
+                  "layerId": "6c3bf8bf-416",
+                  "boneId": "near-thigh"
+                },
+                {
+                  "layerName": "Near shin",
+                  "layerId": "3079e3f1-507",
+                  "boneId": "near-shin"
+                },
+                {
+                  "layerName": "Near boot",
+                  "layerId": "1e578d2a-0a5",
+                  "boneId": "near-foot"
+                },
+                {
+                  "layerName": "Far upper arm",
+                  "layerId": "b381a35b-e89",
+                  "boneId": "far-upper-arm"
+                },
+                {
+                  "layerName": "Far forearm",
+                  "layerId": "509cac26-6a3",
+                  "boneId": "far-forearm"
+                },
+                {
+                  "layerName": "Far hand",
+                  "layerId": "ef3e570a-5c3",
+                  "boneId": "far-hand"
+                },
+                {
+                  "layerName": "Torso",
+                  "layerId": "5b057f7e-7f2",
+                  "boneId": "torso"
+                },
+                {
+                  "layerName": "Near upper arm",
+                  "layerId": "16999734-a39",
+                  "boneId": "near-upper-arm"
+                },
+                {
+                  "layerName": "Near forearm",
+                  "layerId": "73792a12-c55",
+                  "boneId": "near-forearm"
+                },
+                {
+                  "layerName": "Near hand",
+                  "layerId": "815d4a20-488",
+                  "boneId": "near-hand"
+                },
+                {
+                  "layerName": "Neck",
+                  "layerId": "f559d772-251",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Head",
+                  "layerId": "3733191a-d56",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Hair",
+                  "layerId": "deaf38a2-f3e",
+                  "boneId": "head"
+                }
+              ],
+              "nativeRestPNGHash": "5774d552efb91f35cdcd169cf037283b93d3a06c476e753055ff4b15ff39e010",
+              "artExact": true,
+              "steps": 33,
+              "groupAssetId": "56a765f9-00c"
+            },
+            "right": {
+              "sourceId": "e94fdf8d-b21",
+              "assetId": "e3d7171f-646",
+              "joints": {
+                "root": [
+                  8,
+                  14
+                ],
+                "hips": [
+                  8,
+                  10
+                ],
+                "torso": [
+                  8,
+                  8
+                ],
+                "head": [
+                  8,
+                  3
+                ],
+                "far-thigh": [
+                  9,
+                  10
+                ],
+                "far-shin": [
+                  9,
+                  11
+                ],
+                "far-foot": [
+                  9,
+                  12
+                ],
+                "far-upper-arm": [
+                  9,
+                  7
+                ],
+                "far-forearm": [
+                  9,
+                  9
+                ],
+                "far-hand": [
+                  9,
+                  10
+                ],
+                "near-thigh": [
+                  6,
+                  10
+                ],
+                "near-shin": [
+                  6,
+                  12
+                ],
+                "near-foot": [
+                  6,
+                  13
+                ],
+                "near-upper-arm": [
+                  7,
+                  7
+                ],
+                "near-forearm": [
+                  7,
+                  9
+                ],
+                "near-hand": [
+                  7,
+                  11
+                ]
+              },
+              "rigLayers": [
+                {
+                  "layerName": "Far thigh",
+                  "layerId": "78d2af90-3ca",
+                  "boneId": "far-thigh"
+                },
+                {
+                  "layerName": "Far shin",
+                  "layerId": "ecb7d0be-2f4",
+                  "boneId": "far-shin"
+                },
+                {
+                  "layerName": "Far boot",
+                  "layerId": "37d4d0ce-2b3",
+                  "boneId": "far-foot"
+                },
+                {
+                  "layerName": "Near thigh",
+                  "layerId": "cdfb10a7-1f3",
+                  "boneId": "near-thigh"
+                },
+                {
+                  "layerName": "Near shin",
+                  "layerId": "c355a15d-4e8",
+                  "boneId": "near-shin"
+                },
+                {
+                  "layerName": "Near boot",
+                  "layerId": "5ba99cc4-41f",
+                  "boneId": "near-foot"
+                },
+                {
+                  "layerName": "Far upper arm",
+                  "layerId": "54274463-997",
+                  "boneId": "far-upper-arm"
+                },
+                {
+                  "layerName": "Far forearm",
+                  "layerId": "8dad859d-961",
+                  "boneId": "far-forearm"
+                },
+                {
+                  "layerName": "Far hand",
+                  "layerId": "27dd2854-76a",
+                  "boneId": "far-hand"
+                },
+                {
+                  "layerName": "Torso",
+                  "layerId": "8e98f991-5d8",
+                  "boneId": "torso"
+                },
+                {
+                  "layerName": "Near upper arm",
+                  "layerId": "83022de5-eb8",
+                  "boneId": "near-upper-arm"
+                },
+                {
+                  "layerName": "Near forearm",
+                  "layerId": "7e695475-ba3",
+                  "boneId": "near-forearm"
+                },
+                {
+                  "layerName": "Near hand",
+                  "layerId": "5acb65ef-6bb",
+                  "boneId": "near-hand"
+                },
+                {
+                  "layerName": "Neck",
+                  "layerId": "bce7e6d7-857",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Head",
+                  "layerId": "938b2c46-c53",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Hair",
+                  "layerId": "899cc071-1b5",
+                  "boneId": "head"
+                }
+              ],
+              "nativeRestPNGHash": "a5fac0ae8f4e36b2ee5e77c28cadd74e1b854b9471abe43b9aaa9dc576c496e8",
+              "artExact": true,
+              "steps": 33,
+              "groupAssetId": "dbf4e93e-57c"
+            },
+            "left": {
+              "sourceId": "7673e27c-d6e",
+              "assetId": "e673c35b-a02",
+              "joints": {
+                "root": [
+                  8,
+                  14
+                ],
+                "hips": [
+                  7,
+                  10
+                ],
+                "torso": [
+                  7,
+                  8
+                ],
+                "head": [
+                  7,
+                  3
+                ],
+                "far-thigh": [
+                  6,
+                  10
+                ],
+                "far-shin": [
+                  6,
+                  11
+                ],
+                "far-foot": [
+                  6,
+                  12
+                ],
+                "far-upper-arm": [
+                  6,
+                  7
+                ],
+                "far-forearm": [
+                  6,
+                  9
+                ],
+                "far-hand": [
+                  6,
+                  10
+                ],
+                "near-thigh": [
+                  9,
+                  10
+                ],
+                "near-shin": [
+                  9,
+                  12
+                ],
+                "near-foot": [
+                  9,
+                  13
+                ],
+                "near-upper-arm": [
+                  8,
+                  7
+                ],
+                "near-forearm": [
+                  8,
+                  9
+                ],
+                "near-hand": [
+                  8,
+                  11
+                ]
+              },
+              "rigLayers": [
+                {
+                  "layerName": "Far thigh",
+                  "layerId": "29a13051-6f3",
+                  "boneId": "far-thigh"
+                },
+                {
+                  "layerName": "Far shin",
+                  "layerId": "84304f32-4c9",
+                  "boneId": "far-shin"
+                },
+                {
+                  "layerName": "Far boot",
+                  "layerId": "ad6fa3af-046",
+                  "boneId": "far-foot"
+                },
+                {
+                  "layerName": "Near thigh",
+                  "layerId": "45cd35ad-c08",
+                  "boneId": "near-thigh"
+                },
+                {
+                  "layerName": "Near shin",
+                  "layerId": "4f3c23c6-7c2",
+                  "boneId": "near-shin"
+                },
+                {
+                  "layerName": "Near boot",
+                  "layerId": "ebec067a-0d4",
+                  "boneId": "near-foot"
+                },
+                {
+                  "layerName": "Far upper arm",
+                  "layerId": "78b092f9-7db",
+                  "boneId": "far-upper-arm"
+                },
+                {
+                  "layerName": "Far forearm",
+                  "layerId": "4b6fcdd2-62e",
+                  "boneId": "far-forearm"
+                },
+                {
+                  "layerName": "Far hand",
+                  "layerId": "eff6cced-fe4",
+                  "boneId": "far-hand"
+                },
+                {
+                  "layerName": "Torso",
+                  "layerId": "c5ef3f63-b1e",
+                  "boneId": "torso"
+                },
+                {
+                  "layerName": "Near upper arm",
+                  "layerId": "bec76ff0-d4d",
+                  "boneId": "near-upper-arm"
+                },
+                {
+                  "layerName": "Near forearm",
+                  "layerId": "e1c56587-d17",
+                  "boneId": "near-forearm"
+                },
+                {
+                  "layerName": "Near hand",
+                  "layerId": "94e947c9-5c5",
+                  "boneId": "near-hand"
+                },
+                {
+                  "layerName": "Neck",
+                  "layerId": "d14fd0b2-5f9",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Head",
+                  "layerId": "8bbe537e-e52",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Hair",
+                  "layerId": "b7bb71e8-ea8",
+                  "boneId": "head"
+                }
+              ],
+              "nativeRestPNGHash": "fa077f99da00ef78c75db20b6e39213e43a9faabf69b3699952c6b0e6bd1cbba",
+              "artExact": true,
+              "steps": 33,
+              "groupAssetId": "0aba0147-211"
+            }
+          }
+        },
+        "dressed": {
+          "set": {
+            "down": "b317d658-c41",
+            "left": "714ababf-871",
+            "right": "24f1c755-8f6",
+            "up": "cc55d861-f6b"
+          },
+          "views": {
+            "down": {
+              "sourceId": "4e070bdc-223",
+              "assetId": "f5299ec1-14c",
+              "joints": {
+                "root": [
+                  8,
+                  14
+                ],
+                "hips": [
+                  8,
+                  10
+                ],
+                "torso": [
+                  8,
+                  8
+                ],
+                "head": [
+                  8,
+                  3
+                ],
+                "far-thigh": [
+                  6,
+                  10
+                ],
+                "far-shin": [
+                  6,
+                  12
+                ],
+                "far-foot": [
+                  6,
+                  13
+                ],
+                "far-upper-arm": [
+                  4,
+                  7
+                ],
+                "far-forearm": [
+                  4,
+                  9
+                ],
+                "far-hand": [
+                  4,
+                  11
+                ],
+                "near-thigh": [
+                  10,
+                  10
+                ],
+                "near-shin": [
+                  10,
+                  12
+                ],
+                "near-foot": [
+                  10,
+                  13
+                ],
+                "near-upper-arm": [
+                  12,
+                  7
+                ],
+                "near-forearm": [
+                  12,
+                  9
+                ],
+                "near-hand": [
+                  12,
+                  11
+                ]
+              },
+              "rigLayers": [
+                {
+                  "layerName": "Far thigh",
+                  "layerId": "8cf5d7cf-150",
+                  "boneId": "far-thigh"
+                },
+                {
+                  "layerName": "Far shin",
+                  "layerId": "48ae49c7-1cd",
+                  "boneId": "far-shin"
+                },
+                {
+                  "layerName": "Far boot",
+                  "layerId": "15a2c5fa-e51",
+                  "boneId": "far-foot"
+                },
+                {
+                  "layerName": "Near thigh",
+                  "layerId": "ad5bdc8b-e97",
+                  "boneId": "near-thigh"
+                },
+                {
+                  "layerName": "Near shin",
+                  "layerId": "967fe876-e32",
+                  "boneId": "near-shin"
+                },
+                {
+                  "layerName": "Near boot",
+                  "layerId": "a4b12a7f-669",
+                  "boneId": "near-foot"
+                },
+                {
+                  "layerName": "Far upper arm",
+                  "layerId": "c62b9ef5-67a",
+                  "boneId": "far-upper-arm"
+                },
+                {
+                  "layerName": "Far forearm",
+                  "layerId": "d8b05a6b-eb9",
+                  "boneId": "far-forearm"
+                },
+                {
+                  "layerName": "Far hand",
+                  "layerId": "166112cf-b7c",
+                  "boneId": "far-hand"
+                },
+                {
+                  "layerName": "Torso",
+                  "layerId": "b3f4e775-8ab",
+                  "boneId": "torso"
+                },
+                {
+                  "layerName": "Near upper arm",
+                  "layerId": "5cdc6770-a77",
+                  "boneId": "near-upper-arm"
+                },
+                {
+                  "layerName": "Near forearm",
+                  "layerId": "0d64fd08-cfe",
+                  "boneId": "near-forearm"
+                },
+                {
+                  "layerName": "Near hand",
+                  "layerId": "cd7c8578-cbf",
+                  "boneId": "near-hand"
+                },
+                {
+                  "layerName": "Neck",
+                  "layerId": "f027f5ea-77e",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Head",
+                  "layerId": "06f3c358-b0b",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Hair",
+                  "layerId": "e07950a7-53c",
+                  "boneId": "head"
+                }
+              ],
+              "nativeRestPNGHash": "d452e2d33e1d8362a76d2c2ec65a945920fc26e74693d437c2e87deb52cc1c6a",
+              "artExact": true,
+              "steps": 33,
+              "groupAssetId": "b317d658-c41"
+            },
+            "up": {
+              "sourceId": "5b2703ec-dfc",
+              "assetId": "092720da-14a",
+              "joints": {
+                "root": [
+                  8,
+                  14
+                ],
+                "hips": [
+                  8,
+                  10
+                ],
+                "torso": [
+                  8,
+                  8
+                ],
+                "head": [
+                  8,
+                  3
+                ],
+                "far-thigh": [
+                  10,
+                  10
+                ],
+                "far-shin": [
+                  10,
+                  12
+                ],
+                "far-foot": [
+                  10,
+                  13
+                ],
+                "far-upper-arm": [
+                  12,
+                  7
+                ],
+                "far-forearm": [
+                  12,
+                  9
+                ],
+                "far-hand": [
+                  12,
+                  11
+                ],
+                "near-thigh": [
+                  6,
+                  10
+                ],
+                "near-shin": [
+                  6,
+                  12
+                ],
+                "near-foot": [
+                  6,
+                  13
+                ],
+                "near-upper-arm": [
+                  4,
+                  7
+                ],
+                "near-forearm": [
+                  4,
+                  9
+                ],
+                "near-hand": [
+                  4,
+                  11
+                ]
+              },
+              "rigLayers": [
+                {
+                  "layerName": "Far thigh",
+                  "layerId": "abdef9c8-e29",
+                  "boneId": "far-thigh"
+                },
+                {
+                  "layerName": "Far shin",
+                  "layerId": "feaf3fa4-a02",
+                  "boneId": "far-shin"
+                },
+                {
+                  "layerName": "Far boot",
+                  "layerId": "83ebe6db-5cb",
+                  "boneId": "far-foot"
+                },
+                {
+                  "layerName": "Near thigh",
+                  "layerId": "3e15cf43-dd5",
+                  "boneId": "near-thigh"
+                },
+                {
+                  "layerName": "Near shin",
+                  "layerId": "b4b81f68-7df",
+                  "boneId": "near-shin"
+                },
+                {
+                  "layerName": "Near boot",
+                  "layerId": "885d7a80-0ba",
+                  "boneId": "near-foot"
+                },
+                {
+                  "layerName": "Far upper arm",
+                  "layerId": "2ab0347e-119",
+                  "boneId": "far-upper-arm"
+                },
+                {
+                  "layerName": "Far forearm",
+                  "layerId": "65d82de7-f44",
+                  "boneId": "far-forearm"
+                },
+                {
+                  "layerName": "Far hand",
+                  "layerId": "0db2f2ac-e6d",
+                  "boneId": "far-hand"
+                },
+                {
+                  "layerName": "Torso",
+                  "layerId": "21ffe1a2-67e",
+                  "boneId": "torso"
+                },
+                {
+                  "layerName": "Near upper arm",
+                  "layerId": "ea5bbcb8-2e9",
+                  "boneId": "near-upper-arm"
+                },
+                {
+                  "layerName": "Near forearm",
+                  "layerId": "904dbdac-03e",
+                  "boneId": "near-forearm"
+                },
+                {
+                  "layerName": "Near hand",
+                  "layerId": "1b007e62-2e0",
+                  "boneId": "near-hand"
+                },
+                {
+                  "layerName": "Neck",
+                  "layerId": "2038b867-331",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Head",
+                  "layerId": "edeb4262-576",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Hair",
+                  "layerId": "e21c5bf7-f46",
+                  "boneId": "head"
+                }
+              ],
+              "nativeRestPNGHash": "24cbbb622607e773a5c0f5724bab077263b271783d8b97adfb6093263d1f2e1e",
+              "artExact": true,
+              "steps": 33,
+              "groupAssetId": "cc55d861-f6b"
+            },
+            "right": {
+              "sourceId": "e213390c-04f",
+              "assetId": "7f11e1ff-97e",
+              "joints": {
+                "root": [
+                  8,
+                  14
+                ],
+                "hips": [
+                  8,
+                  10
+                ],
+                "torso": [
+                  8,
+                  8
+                ],
+                "head": [
+                  8,
+                  3
+                ],
+                "far-thigh": [
+                  9,
+                  10
+                ],
+                "far-shin": [
+                  9,
+                  11
+                ],
+                "far-foot": [
+                  9,
+                  12
+                ],
+                "far-upper-arm": [
+                  9,
+                  7
+                ],
+                "far-forearm": [
+                  9,
+                  9
+                ],
+                "far-hand": [
+                  9,
+                  10
+                ],
+                "near-thigh": [
+                  6,
+                  10
+                ],
+                "near-shin": [
+                  6,
+                  12
+                ],
+                "near-foot": [
+                  6,
+                  13
+                ],
+                "near-upper-arm": [
+                  7,
+                  7
+                ],
+                "near-forearm": [
+                  7,
+                  9
+                ],
+                "near-hand": [
+                  7,
+                  11
+                ]
+              },
+              "rigLayers": [
+                {
+                  "layerName": "Far thigh",
+                  "layerId": "9cc8507b-6c0",
+                  "boneId": "far-thigh"
+                },
+                {
+                  "layerName": "Far shin",
+                  "layerId": "412a364f-0d7",
+                  "boneId": "far-shin"
+                },
+                {
+                  "layerName": "Far boot",
+                  "layerId": "136bbe68-365",
+                  "boneId": "far-foot"
+                },
+                {
+                  "layerName": "Near thigh",
+                  "layerId": "c2bc0c00-e42",
+                  "boneId": "near-thigh"
+                },
+                {
+                  "layerName": "Near shin",
+                  "layerId": "fe12f220-886",
+                  "boneId": "near-shin"
+                },
+                {
+                  "layerName": "Near boot",
+                  "layerId": "e9baf8ab-54d",
+                  "boneId": "near-foot"
+                },
+                {
+                  "layerName": "Far upper arm",
+                  "layerId": "8ddf783c-993",
+                  "boneId": "far-upper-arm"
+                },
+                {
+                  "layerName": "Far forearm",
+                  "layerId": "977afa11-307",
+                  "boneId": "far-forearm"
+                },
+                {
+                  "layerName": "Far hand",
+                  "layerId": "78100d8c-26b",
+                  "boneId": "far-hand"
+                },
+                {
+                  "layerName": "Torso",
+                  "layerId": "d59c2041-319",
+                  "boneId": "torso"
+                },
+                {
+                  "layerName": "Near upper arm",
+                  "layerId": "3a3accee-e07",
+                  "boneId": "near-upper-arm"
+                },
+                {
+                  "layerName": "Near forearm",
+                  "layerId": "dbdb2fcf-0c0",
+                  "boneId": "near-forearm"
+                },
+                {
+                  "layerName": "Near hand",
+                  "layerId": "ab50f36a-7b4",
+                  "boneId": "near-hand"
+                },
+                {
+                  "layerName": "Neck",
+                  "layerId": "a8a99b6a-365",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Head",
+                  "layerId": "89891b9d-ca5",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Hair",
+                  "layerId": "a95677dc-725",
+                  "boneId": "head"
+                }
+              ],
+              "nativeRestPNGHash": "2cfb8b6e293ea6a2e47474726af68b035604e1c591c421825fa41a97072c2201",
+              "artExact": true,
+              "steps": 33,
+              "groupAssetId": "24f1c755-8f6"
+            },
+            "left": {
+              "sourceId": "ad8c5443-f4a",
+              "assetId": "2657dfdd-1f3",
+              "joints": {
+                "root": [
+                  8,
+                  14
+                ],
+                "hips": [
+                  7,
+                  10
+                ],
+                "torso": [
+                  7,
+                  8
+                ],
+                "head": [
+                  7,
+                  3
+                ],
+                "far-thigh": [
+                  6,
+                  10
+                ],
+                "far-shin": [
+                  6,
+                  11
+                ],
+                "far-foot": [
+                  6,
+                  12
+                ],
+                "far-upper-arm": [
+                  6,
+                  7
+                ],
+                "far-forearm": [
+                  6,
+                  9
+                ],
+                "far-hand": [
+                  6,
+                  10
+                ],
+                "near-thigh": [
+                  9,
+                  10
+                ],
+                "near-shin": [
+                  9,
+                  12
+                ],
+                "near-foot": [
+                  9,
+                  13
+                ],
+                "near-upper-arm": [
+                  8,
+                  7
+                ],
+                "near-forearm": [
+                  8,
+                  9
+                ],
+                "near-hand": [
+                  8,
+                  11
+                ]
+              },
+              "rigLayers": [
+                {
+                  "layerName": "Far thigh",
+                  "layerId": "9bd78ec5-e73",
+                  "boneId": "far-thigh"
+                },
+                {
+                  "layerName": "Far shin",
+                  "layerId": "2534bb4c-c11",
+                  "boneId": "far-shin"
+                },
+                {
+                  "layerName": "Far boot",
+                  "layerId": "49a677c9-1d3",
+                  "boneId": "far-foot"
+                },
+                {
+                  "layerName": "Near thigh",
+                  "layerId": "e77f1b15-bf5",
+                  "boneId": "near-thigh"
+                },
+                {
+                  "layerName": "Near shin",
+                  "layerId": "af2985d9-dee",
+                  "boneId": "near-shin"
+                },
+                {
+                  "layerName": "Near boot",
+                  "layerId": "966d6cf8-916",
+                  "boneId": "near-foot"
+                },
+                {
+                  "layerName": "Far upper arm",
+                  "layerId": "b40d90b1-87d",
+                  "boneId": "far-upper-arm"
+                },
+                {
+                  "layerName": "Far forearm",
+                  "layerId": "0ec5428b-94e",
+                  "boneId": "far-forearm"
+                },
+                {
+                  "layerName": "Far hand",
+                  "layerId": "c7a33bac-f83",
+                  "boneId": "far-hand"
+                },
+                {
+                  "layerName": "Torso",
+                  "layerId": "a5d11324-d2a",
+                  "boneId": "torso"
+                },
+                {
+                  "layerName": "Near upper arm",
+                  "layerId": "2b0455aa-703",
+                  "boneId": "near-upper-arm"
+                },
+                {
+                  "layerName": "Near forearm",
+                  "layerId": "d4435f77-3e2",
+                  "boneId": "near-forearm"
+                },
+                {
+                  "layerName": "Near hand",
+                  "layerId": "d844f718-6dd",
+                  "boneId": "near-hand"
+                },
+                {
+                  "layerName": "Neck",
+                  "layerId": "90d34cdd-89b",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Head",
+                  "layerId": "f94b97c5-8b5",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Hair",
+                  "layerId": "1c60c93d-8cb",
+                  "boneId": "head"
+                }
+              ],
+              "nativeRestPNGHash": "c21921fe34a6f3e2aed80568668a1777ca93cec734127b59f62e7ad153b39b1d",
+              "artExact": true,
+              "steps": 33,
+              "groupAssetId": "714ababf-871"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "adult-1x2",
+      "canvas": [
+        16,
+        32
+      ],
+      "tileUnits": [
+        1,
+        2
+      ],
+      "anchor": [
+        8,
+        29
+      ],
+      "projectFile": "rigs/adult-1x2.spriteforge",
+      "sha256": "ed3b2889df213d62098c22234b5b530a3039fb4b73c8a6b5f85b8d82792a223d",
+      "group": {
+        "mannequin": {
+          "set": {
+            "down": "f9737a16-66e",
+            "left": "42138bbf-c70",
+            "right": "1da6cd1b-3ee",
+            "up": "30ac4908-b57"
+          },
+          "views": {
+            "down": {
+              "sourceId": "a03384c6-3d9",
+              "assetId": "78220a41-1fa",
+              "joints": {
+                "root": [
+                  8,
+                  29
+                ],
+                "hips": [
+                  8,
+                  19
+                ],
+                "torso": [
+                  8,
+                  13
+                ],
+                "head": [
+                  8,
+                  7
+                ],
+                "far-thigh": [
+                  5,
+                  19
+                ],
+                "far-shin": [
+                  5,
+                  24
+                ],
+                "far-foot": [
+                  5,
+                  27
+                ],
+                "far-upper-arm": [
+                  3,
+                  12
+                ],
+                "far-forearm": [
+                  2,
+                  16
+                ],
+                "far-hand": [
+                  3,
+                  21
+                ],
+                "near-thigh": [
+                  10,
+                  19
+                ],
+                "near-shin": [
+                  10,
+                  24
+                ],
+                "near-foot": [
+                  10,
+                  27
+                ],
+                "near-upper-arm": [
+                  12,
+                  12
+                ],
+                "near-forearm": [
+                  14,
+                  16
+                ],
+                "near-hand": [
+                  12,
+                  21
+                ]
+              },
+              "rigLayers": [
+                {
+                  "layerName": "Far thigh",
+                  "layerId": "4be4f785-176",
+                  "boneId": "far-thigh"
+                },
+                {
+                  "layerName": "Far shin",
+                  "layerId": "ed15ce52-ec4",
+                  "boneId": "far-shin"
+                },
+                {
+                  "layerName": "Far boot",
+                  "layerId": "8c5686db-b5e",
+                  "boneId": "far-foot"
+                },
+                {
+                  "layerName": "Near thigh",
+                  "layerId": "4272bbf0-21b",
+                  "boneId": "near-thigh"
+                },
+                {
+                  "layerName": "Near shin",
+                  "layerId": "d3f40de1-5b5",
+                  "boneId": "near-shin"
+                },
+                {
+                  "layerName": "Near boot",
+                  "layerId": "f3557785-1f6",
+                  "boneId": "near-foot"
+                },
+                {
+                  "layerName": "Far upper arm",
+                  "layerId": "5320d235-857",
+                  "boneId": "far-upper-arm"
+                },
+                {
+                  "layerName": "Far forearm",
+                  "layerId": "1d04bc4d-60d",
+                  "boneId": "far-forearm"
+                },
+                {
+                  "layerName": "Far hand",
+                  "layerId": "eed2cafe-45d",
+                  "boneId": "far-hand"
+                },
+                {
+                  "layerName": "Torso",
+                  "layerId": "3fbdbc21-378",
+                  "boneId": "torso"
+                },
+                {
+                  "layerName": "Near upper arm",
+                  "layerId": "3cf755d9-97f",
+                  "boneId": "near-upper-arm"
+                },
+                {
+                  "layerName": "Near forearm",
+                  "layerId": "b3ef0ca0-426",
+                  "boneId": "near-forearm"
+                },
+                {
+                  "layerName": "Near hand",
+                  "layerId": "55083a6d-e3f",
+                  "boneId": "near-hand"
+                },
+                {
+                  "layerName": "Neck",
+                  "layerId": "259b1c88-8d5",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Head",
+                  "layerId": "3e994d83-602",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Hair",
+                  "layerId": "a818a33b-4b9",
+                  "boneId": "head"
+                }
+              ],
+              "nativeRestPNGHash": "d7524c8052eaabde30b26c1fc61d8a57bdd3b7c58be62aa986583a2f21c2ad77",
+              "artExact": true,
+              "steps": 33,
+              "groupAssetId": "f9737a16-66e"
+            },
+            "up": {
+              "sourceId": "6601d92c-21c",
+              "assetId": "3cf60a4e-fc3",
+              "joints": {
+                "root": [
+                  8,
+                  29
+                ],
+                "hips": [
+                  8,
+                  19
+                ],
+                "torso": [
+                  8,
+                  13
+                ],
+                "head": [
+                  8,
+                  7
+                ],
+                "far-thigh": [
+                  10,
+                  19
+                ],
+                "far-shin": [
+                  10,
+                  24
+                ],
+                "far-foot": [
+                  10,
+                  27
+                ],
+                "far-upper-arm": [
+                  12,
+                  12
+                ],
+                "far-forearm": [
+                  14,
+                  16
+                ],
+                "far-hand": [
+                  12,
+                  21
+                ],
+                "near-thigh": [
+                  5,
+                  19
+                ],
+                "near-shin": [
+                  5,
+                  24
+                ],
+                "near-foot": [
+                  5,
+                  27
+                ],
+                "near-upper-arm": [
+                  3,
+                  12
+                ],
+                "near-forearm": [
+                  2,
+                  16
+                ],
+                "near-hand": [
+                  3,
+                  21
+                ]
+              },
+              "rigLayers": [
+                {
+                  "layerName": "Far thigh",
+                  "layerId": "ba7ed61c-f20",
+                  "boneId": "far-thigh"
+                },
+                {
+                  "layerName": "Far shin",
+                  "layerId": "c6eff070-10b",
+                  "boneId": "far-shin"
+                },
+                {
+                  "layerName": "Far boot",
+                  "layerId": "7aa8d4f9-d72",
+                  "boneId": "far-foot"
+                },
+                {
+                  "layerName": "Near thigh",
+                  "layerId": "a5ce2187-10b",
+                  "boneId": "near-thigh"
+                },
+                {
+                  "layerName": "Near shin",
+                  "layerId": "dede8490-2b1",
+                  "boneId": "near-shin"
+                },
+                {
+                  "layerName": "Near boot",
+                  "layerId": "f4380a16-f8f",
+                  "boneId": "near-foot"
+                },
+                {
+                  "layerName": "Far upper arm",
+                  "layerId": "222862ab-ce3",
+                  "boneId": "far-upper-arm"
+                },
+                {
+                  "layerName": "Far forearm",
+                  "layerId": "5e0723fa-0a9",
+                  "boneId": "far-forearm"
+                },
+                {
+                  "layerName": "Far hand",
+                  "layerId": "2ec0fc63-cf2",
+                  "boneId": "far-hand"
+                },
+                {
+                  "layerName": "Torso",
+                  "layerId": "7b439ccf-b4a",
+                  "boneId": "torso"
+                },
+                {
+                  "layerName": "Near upper arm",
+                  "layerId": "270d2f0f-3cb",
+                  "boneId": "near-upper-arm"
+                },
+                {
+                  "layerName": "Near forearm",
+                  "layerId": "8b24ed5b-239",
+                  "boneId": "near-forearm"
+                },
+                {
+                  "layerName": "Near hand",
+                  "layerId": "b641a115-a8b",
+                  "boneId": "near-hand"
+                },
+                {
+                  "layerName": "Neck",
+                  "layerId": "b85204af-c29",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Head",
+                  "layerId": "f126020a-07d",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Hair",
+                  "layerId": "1c25bd1a-9a3",
+                  "boneId": "head"
+                }
+              ],
+              "nativeRestPNGHash": "4365d9c0ce9fd645a5ad255781e02c6ad14409ac1c349eda0fb6a3735cc6d262",
+              "artExact": true,
+              "steps": 33,
+              "groupAssetId": "30ac4908-b57"
+            },
+            "right": {
+              "sourceId": "c6669b22-65a",
+              "assetId": "3998c9e4-bbf",
+              "joints": {
+                "root": [
+                  8,
+                  29
+                ],
+                "hips": [
+                  8,
+                  19
+                ],
+                "torso": [
+                  8,
+                  13
+                ],
+                "head": [
+                  8,
+                  7
+                ],
+                "far-thigh": [
+                  10,
+                  19
+                ],
+                "far-shin": [
+                  10,
+                  22
+                ],
+                "far-foot": [
+                  10,
+                  25
+                ],
+                "far-upper-arm": [
+                  10,
+                  12
+                ],
+                "far-forearm": [
+                  9,
+                  16
+                ],
+                "far-hand": [
+                  10,
+                  20
+                ],
+                "near-thigh": [
+                  5,
+                  19
+                ],
+                "near-shin": [
+                  5,
+                  24
+                ],
+                "near-foot": [
+                  5,
+                  27
+                ],
+                "near-upper-arm": [
+                  6,
+                  13
+                ],
+                "near-forearm": [
+                  5,
+                  16
+                ],
+                "near-hand": [
+                  6,
+                  21
+                ]
+              },
+              "rigLayers": [
+                {
+                  "layerName": "Far thigh",
+                  "layerId": "e91e5874-977",
+                  "boneId": "far-thigh"
+                },
+                {
+                  "layerName": "Far shin",
+                  "layerId": "2fb0759c-f2c",
+                  "boneId": "far-shin"
+                },
+                {
+                  "layerName": "Far boot",
+                  "layerId": "248db026-242",
+                  "boneId": "far-foot"
+                },
+                {
+                  "layerName": "Near thigh",
+                  "layerId": "1ea10af3-f34",
+                  "boneId": "near-thigh"
+                },
+                {
+                  "layerName": "Near shin",
+                  "layerId": "4a07be73-04c",
+                  "boneId": "near-shin"
+                },
+                {
+                  "layerName": "Near boot",
+                  "layerId": "5c56fd8a-fec",
+                  "boneId": "near-foot"
+                },
+                {
+                  "layerName": "Far upper arm",
+                  "layerId": "4fad2cf6-873",
+                  "boneId": "far-upper-arm"
+                },
+                {
+                  "layerName": "Far forearm",
+                  "layerId": "7f563c04-b27",
+                  "boneId": "far-forearm"
+                },
+                {
+                  "layerName": "Far hand",
+                  "layerId": "dc16990c-23d",
+                  "boneId": "far-hand"
+                },
+                {
+                  "layerName": "Torso",
+                  "layerId": "f3d0067a-2d0",
+                  "boneId": "torso"
+                },
+                {
+                  "layerName": "Near upper arm",
+                  "layerId": "a5482410-933",
+                  "boneId": "near-upper-arm"
+                },
+                {
+                  "layerName": "Near forearm",
+                  "layerId": "ac9bda64-799",
+                  "boneId": "near-forearm"
+                },
+                {
+                  "layerName": "Near hand",
+                  "layerId": "d7cb17b9-f18",
+                  "boneId": "near-hand"
+                },
+                {
+                  "layerName": "Neck",
+                  "layerId": "4bd22ee4-0a6",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Head",
+                  "layerId": "3ce32713-d81",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Hair",
+                  "layerId": "146a8be7-3de",
+                  "boneId": "head"
+                }
+              ],
+              "nativeRestPNGHash": "eba38b653c65d381274929ac01c9f5b08f4c80d4fc1de7ef29b4eeb3db231308",
+              "artExact": true,
+              "steps": 33,
+              "groupAssetId": "1da6cd1b-3ee"
+            },
+            "left": {
+              "sourceId": "7f89d486-8d0",
+              "assetId": "f19b9194-7e0",
+              "joints": {
+                "root": [
+                  8,
+                  29
+                ],
+                "hips": [
+                  7,
+                  19
+                ],
+                "torso": [
+                  7,
+                  13
+                ],
+                "head": [
+                  7,
+                  7
+                ],
+                "far-thigh": [
+                  5,
+                  19
+                ],
+                "far-shin": [
+                  5,
+                  22
+                ],
+                "far-foot": [
+                  5,
+                  25
+                ],
+                "far-upper-arm": [
+                  5,
+                  12
+                ],
+                "far-forearm": [
+                  6,
+                  16
+                ],
+                "far-hand": [
+                  5,
+                  20
+                ],
+                "near-thigh": [
+                  10,
+                  19
+                ],
+                "near-shin": [
+                  10,
+                  24
+                ],
+                "near-foot": [
+                  10,
+                  27
+                ],
+                "near-upper-arm": [
+                  9,
+                  13
+                ],
+                "near-forearm": [
+                  10,
+                  16
+                ],
+                "near-hand": [
+                  9,
+                  21
+                ]
+              },
+              "rigLayers": [
+                {
+                  "layerName": "Far thigh",
+                  "layerId": "01bcd35d-20d",
+                  "boneId": "far-thigh"
+                },
+                {
+                  "layerName": "Far shin",
+                  "layerId": "2baa5494-f93",
+                  "boneId": "far-shin"
+                },
+                {
+                  "layerName": "Far boot",
+                  "layerId": "91df1cab-685",
+                  "boneId": "far-foot"
+                },
+                {
+                  "layerName": "Near thigh",
+                  "layerId": "9d1a71a7-f4d",
+                  "boneId": "near-thigh"
+                },
+                {
+                  "layerName": "Near shin",
+                  "layerId": "3baf1636-57a",
+                  "boneId": "near-shin"
+                },
+                {
+                  "layerName": "Near boot",
+                  "layerId": "5c23163f-92e",
+                  "boneId": "near-foot"
+                },
+                {
+                  "layerName": "Far upper arm",
+                  "layerId": "402a66b1-6aa",
+                  "boneId": "far-upper-arm"
+                },
+                {
+                  "layerName": "Far forearm",
+                  "layerId": "668b9f76-1af",
+                  "boneId": "far-forearm"
+                },
+                {
+                  "layerName": "Far hand",
+                  "layerId": "41bc1ac1-713",
+                  "boneId": "far-hand"
+                },
+                {
+                  "layerName": "Torso",
+                  "layerId": "9449ba0d-17d",
+                  "boneId": "torso"
+                },
+                {
+                  "layerName": "Near upper arm",
+                  "layerId": "3c2f6400-21a",
+                  "boneId": "near-upper-arm"
+                },
+                {
+                  "layerName": "Near forearm",
+                  "layerId": "1071f3d0-9df",
+                  "boneId": "near-forearm"
+                },
+                {
+                  "layerName": "Near hand",
+                  "layerId": "2745507a-31f",
+                  "boneId": "near-hand"
+                },
+                {
+                  "layerName": "Neck",
+                  "layerId": "2ea0eb70-744",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Head",
+                  "layerId": "15fa3d6c-07c",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Hair",
+                  "layerId": "3737bf8f-664",
+                  "boneId": "head"
+                }
+              ],
+              "nativeRestPNGHash": "d7301711402fee1eeddbc4ee89993a84168f3266822f62dc8d2e542f2d5df152",
+              "artExact": true,
+              "steps": 33,
+              "groupAssetId": "42138bbf-c70"
+            }
+          }
+        },
+        "dressed": {
+          "set": {
+            "down": "d4884cf1-5b6",
+            "left": "ebb15b78-8cd",
+            "right": "31a2395c-24e",
+            "up": "ead67ba1-223"
+          },
+          "views": {
+            "down": {
+              "sourceId": "30cd6e37-f35",
+              "assetId": "89ef3f4d-f7c",
+              "joints": {
+                "root": [
+                  8,
+                  29
+                ],
+                "hips": [
+                  8,
+                  19
+                ],
+                "torso": [
+                  8,
+                  13
+                ],
+                "head": [
+                  8,
+                  7
+                ],
+                "far-thigh": [
+                  5,
+                  19
+                ],
+                "far-shin": [
+                  5,
+                  24
+                ],
+                "far-foot": [
+                  5,
+                  27
+                ],
+                "far-upper-arm": [
+                  3,
+                  12
+                ],
+                "far-forearm": [
+                  2,
+                  16
+                ],
+                "far-hand": [
+                  3,
+                  21
+                ],
+                "near-thigh": [
+                  10,
+                  19
+                ],
+                "near-shin": [
+                  10,
+                  24
+                ],
+                "near-foot": [
+                  10,
+                  27
+                ],
+                "near-upper-arm": [
+                  12,
+                  12
+                ],
+                "near-forearm": [
+                  14,
+                  16
+                ],
+                "near-hand": [
+                  12,
+                  21
+                ]
+              },
+              "rigLayers": [
+                {
+                  "layerName": "Far thigh",
+                  "layerId": "643df585-d97",
+                  "boneId": "far-thigh"
+                },
+                {
+                  "layerName": "Far shin",
+                  "layerId": "7816693e-e45",
+                  "boneId": "far-shin"
+                },
+                {
+                  "layerName": "Far boot",
+                  "layerId": "347f0a51-b31",
+                  "boneId": "far-foot"
+                },
+                {
+                  "layerName": "Near thigh",
+                  "layerId": "d1823b4f-90b",
+                  "boneId": "near-thigh"
+                },
+                {
+                  "layerName": "Near shin",
+                  "layerId": "51bcacff-12b",
+                  "boneId": "near-shin"
+                },
+                {
+                  "layerName": "Near boot",
+                  "layerId": "576a9124-139",
+                  "boneId": "near-foot"
+                },
+                {
+                  "layerName": "Far upper arm",
+                  "layerId": "b739cb05-f86",
+                  "boneId": "far-upper-arm"
+                },
+                {
+                  "layerName": "Far forearm",
+                  "layerId": "5ef34b35-13c",
+                  "boneId": "far-forearm"
+                },
+                {
+                  "layerName": "Far hand",
+                  "layerId": "6eda97ee-4bc",
+                  "boneId": "far-hand"
+                },
+                {
+                  "layerName": "Torso",
+                  "layerId": "1f5e9284-c76",
+                  "boneId": "torso"
+                },
+                {
+                  "layerName": "Near upper arm",
+                  "layerId": "d775e77f-27a",
+                  "boneId": "near-upper-arm"
+                },
+                {
+                  "layerName": "Near forearm",
+                  "layerId": "48cfb934-060",
+                  "boneId": "near-forearm"
+                },
+                {
+                  "layerName": "Near hand",
+                  "layerId": "c5dbdfdd-ae8",
+                  "boneId": "near-hand"
+                },
+                {
+                  "layerName": "Neck",
+                  "layerId": "6dff89ec-ef6",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Head",
+                  "layerId": "f8d2e9c7-34e",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Hair",
+                  "layerId": "fe25426e-0b8",
+                  "boneId": "head"
+                }
+              ],
+              "nativeRestPNGHash": "136ef3cdb9a3eb238d9b07bf42176e94ddc67c21331d8166ff0936c49f7e62c6",
+              "artExact": true,
+              "steps": 33,
+              "groupAssetId": "d4884cf1-5b6"
+            },
+            "up": {
+              "sourceId": "e50d88c5-7ef",
+              "assetId": "ca818fe8-477",
+              "joints": {
+                "root": [
+                  8,
+                  29
+                ],
+                "hips": [
+                  8,
+                  19
+                ],
+                "torso": [
+                  8,
+                  13
+                ],
+                "head": [
+                  8,
+                  7
+                ],
+                "far-thigh": [
+                  10,
+                  19
+                ],
+                "far-shin": [
+                  10,
+                  24
+                ],
+                "far-foot": [
+                  10,
+                  27
+                ],
+                "far-upper-arm": [
+                  12,
+                  12
+                ],
+                "far-forearm": [
+                  14,
+                  16
+                ],
+                "far-hand": [
+                  12,
+                  21
+                ],
+                "near-thigh": [
+                  5,
+                  19
+                ],
+                "near-shin": [
+                  5,
+                  24
+                ],
+                "near-foot": [
+                  5,
+                  27
+                ],
+                "near-upper-arm": [
+                  3,
+                  12
+                ],
+                "near-forearm": [
+                  2,
+                  16
+                ],
+                "near-hand": [
+                  3,
+                  21
+                ]
+              },
+              "rigLayers": [
+                {
+                  "layerName": "Far thigh",
+                  "layerId": "90dd8fed-e6d",
+                  "boneId": "far-thigh"
+                },
+                {
+                  "layerName": "Far shin",
+                  "layerId": "968a5ab6-bcc",
+                  "boneId": "far-shin"
+                },
+                {
+                  "layerName": "Far boot",
+                  "layerId": "9ba18346-b45",
+                  "boneId": "far-foot"
+                },
+                {
+                  "layerName": "Near thigh",
+                  "layerId": "8a21d5de-571",
+                  "boneId": "near-thigh"
+                },
+                {
+                  "layerName": "Near shin",
+                  "layerId": "9270604a-0e2",
+                  "boneId": "near-shin"
+                },
+                {
+                  "layerName": "Near boot",
+                  "layerId": "3f6d5133-c23",
+                  "boneId": "near-foot"
+                },
+                {
+                  "layerName": "Far upper arm",
+                  "layerId": "98e06a86-218",
+                  "boneId": "far-upper-arm"
+                },
+                {
+                  "layerName": "Far forearm",
+                  "layerId": "5835e6d5-ac0",
+                  "boneId": "far-forearm"
+                },
+                {
+                  "layerName": "Far hand",
+                  "layerId": "a6a56a4f-95a",
+                  "boneId": "far-hand"
+                },
+                {
+                  "layerName": "Torso",
+                  "layerId": "cdf595dc-001",
+                  "boneId": "torso"
+                },
+                {
+                  "layerName": "Near upper arm",
+                  "layerId": "cc944ef1-804",
+                  "boneId": "near-upper-arm"
+                },
+                {
+                  "layerName": "Near forearm",
+                  "layerId": "4b66d012-9a6",
+                  "boneId": "near-forearm"
+                },
+                {
+                  "layerName": "Near hand",
+                  "layerId": "2c395514-9c9",
+                  "boneId": "near-hand"
+                },
+                {
+                  "layerName": "Neck",
+                  "layerId": "5d19c4ca-1c9",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Head",
+                  "layerId": "3239dcde-528",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Hair",
+                  "layerId": "7adbe7fd-f80",
+                  "boneId": "head"
+                }
+              ],
+              "nativeRestPNGHash": "31b33d74425da78aeb2c7f940eb3f55689cdb0932a4d5f7599e6817e8f1eedb4",
+              "artExact": true,
+              "steps": 33,
+              "groupAssetId": "ead67ba1-223"
+            },
+            "right": {
+              "sourceId": "6e5e0a28-a94",
+              "assetId": "decd68a0-793",
+              "joints": {
+                "root": [
+                  8,
+                  29
+                ],
+                "hips": [
+                  8,
+                  19
+                ],
+                "torso": [
+                  8,
+                  13
+                ],
+                "head": [
+                  8,
+                  7
+                ],
+                "far-thigh": [
+                  10,
+                  19
+                ],
+                "far-shin": [
+                  10,
+                  22
+                ],
+                "far-foot": [
+                  10,
+                  25
+                ],
+                "far-upper-arm": [
+                  10,
+                  12
+                ],
+                "far-forearm": [
+                  9,
+                  16
+                ],
+                "far-hand": [
+                  10,
+                  20
+                ],
+                "near-thigh": [
+                  5,
+                  19
+                ],
+                "near-shin": [
+                  5,
+                  24
+                ],
+                "near-foot": [
+                  5,
+                  27
+                ],
+                "near-upper-arm": [
+                  6,
+                  13
+                ],
+                "near-forearm": [
+                  5,
+                  16
+                ],
+                "near-hand": [
+                  6,
+                  21
+                ]
+              },
+              "rigLayers": [
+                {
+                  "layerName": "Far thigh",
+                  "layerId": "9246373a-2d7",
+                  "boneId": "far-thigh"
+                },
+                {
+                  "layerName": "Far shin",
+                  "layerId": "4d549a9b-298",
+                  "boneId": "far-shin"
+                },
+                {
+                  "layerName": "Far boot",
+                  "layerId": "997b26fc-b65",
+                  "boneId": "far-foot"
+                },
+                {
+                  "layerName": "Near thigh",
+                  "layerId": "9332e758-a3c",
+                  "boneId": "near-thigh"
+                },
+                {
+                  "layerName": "Near shin",
+                  "layerId": "130ea826-bc1",
+                  "boneId": "near-shin"
+                },
+                {
+                  "layerName": "Near boot",
+                  "layerId": "dc257794-315",
+                  "boneId": "near-foot"
+                },
+                {
+                  "layerName": "Far upper arm",
+                  "layerId": "2de29b35-53f",
+                  "boneId": "far-upper-arm"
+                },
+                {
+                  "layerName": "Far forearm",
+                  "layerId": "9e8c4bfa-ce1",
+                  "boneId": "far-forearm"
+                },
+                {
+                  "layerName": "Far hand",
+                  "layerId": "efb92696-2ce",
+                  "boneId": "far-hand"
+                },
+                {
+                  "layerName": "Torso",
+                  "layerId": "4b7c79c9-ed8",
+                  "boneId": "torso"
+                },
+                {
+                  "layerName": "Near upper arm",
+                  "layerId": "9a05a5cf-038",
+                  "boneId": "near-upper-arm"
+                },
+                {
+                  "layerName": "Near forearm",
+                  "layerId": "f7c86894-9f2",
+                  "boneId": "near-forearm"
+                },
+                {
+                  "layerName": "Near hand",
+                  "layerId": "ba11faca-1a3",
+                  "boneId": "near-hand"
+                },
+                {
+                  "layerName": "Neck",
+                  "layerId": "1bf7c1c6-85f",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Head",
+                  "layerId": "526240f1-f09",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Hair",
+                  "layerId": "453a3586-8b2",
+                  "boneId": "head"
+                }
+              ],
+              "nativeRestPNGHash": "bb4a9f9e0c6018ed2255ba1191937b31109ec95c3ecac0ae405eb04b1c605774",
+              "artExact": true,
+              "steps": 33,
+              "groupAssetId": "31a2395c-24e"
+            },
+            "left": {
+              "sourceId": "1ba6dcb4-658",
+              "assetId": "8d9c1951-75d",
+              "joints": {
+                "root": [
+                  8,
+                  29
+                ],
+                "hips": [
+                  7,
+                  19
+                ],
+                "torso": [
+                  7,
+                  13
+                ],
+                "head": [
+                  7,
+                  7
+                ],
+                "far-thigh": [
+                  5,
+                  19
+                ],
+                "far-shin": [
+                  5,
+                  22
+                ],
+                "far-foot": [
+                  5,
+                  25
+                ],
+                "far-upper-arm": [
+                  5,
+                  12
+                ],
+                "far-forearm": [
+                  6,
+                  16
+                ],
+                "far-hand": [
+                  5,
+                  20
+                ],
+                "near-thigh": [
+                  10,
+                  19
+                ],
+                "near-shin": [
+                  10,
+                  24
+                ],
+                "near-foot": [
+                  10,
+                  27
+                ],
+                "near-upper-arm": [
+                  9,
+                  13
+                ],
+                "near-forearm": [
+                  10,
+                  16
+                ],
+                "near-hand": [
+                  9,
+                  21
+                ]
+              },
+              "rigLayers": [
+                {
+                  "layerName": "Far thigh",
+                  "layerId": "79006b09-1f7",
+                  "boneId": "far-thigh"
+                },
+                {
+                  "layerName": "Far shin",
+                  "layerId": "624a5dc1-c26",
+                  "boneId": "far-shin"
+                },
+                {
+                  "layerName": "Far boot",
+                  "layerId": "948c7901-216",
+                  "boneId": "far-foot"
+                },
+                {
+                  "layerName": "Near thigh",
+                  "layerId": "080daaf5-d84",
+                  "boneId": "near-thigh"
+                },
+                {
+                  "layerName": "Near shin",
+                  "layerId": "e536893e-fb6",
+                  "boneId": "near-shin"
+                },
+                {
+                  "layerName": "Near boot",
+                  "layerId": "8f40dbd8-9a5",
+                  "boneId": "near-foot"
+                },
+                {
+                  "layerName": "Far upper arm",
+                  "layerId": "f7474189-5da",
+                  "boneId": "far-upper-arm"
+                },
+                {
+                  "layerName": "Far forearm",
+                  "layerId": "9d005966-11e",
+                  "boneId": "far-forearm"
+                },
+                {
+                  "layerName": "Far hand",
+                  "layerId": "d7ba1232-639",
+                  "boneId": "far-hand"
+                },
+                {
+                  "layerName": "Torso",
+                  "layerId": "2baa95e7-883",
+                  "boneId": "torso"
+                },
+                {
+                  "layerName": "Near upper arm",
+                  "layerId": "f597f846-d98",
+                  "boneId": "near-upper-arm"
+                },
+                {
+                  "layerName": "Near forearm",
+                  "layerId": "34f49a5f-657",
+                  "boneId": "near-forearm"
+                },
+                {
+                  "layerName": "Near hand",
+                  "layerId": "ca1fdb86-681",
+                  "boneId": "near-hand"
+                },
+                {
+                  "layerName": "Neck",
+                  "layerId": "812ea83c-d9b",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Head",
+                  "layerId": "b8e7eef2-b94",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Hair",
+                  "layerId": "68e3a08f-d46",
+                  "boneId": "head"
+                }
+              ],
+              "nativeRestPNGHash": "d73eb59960598c5b0331d8d89fb224512700341b11d88d4af7012e8336b2e548",
+              "artExact": true,
+              "steps": 33,
+              "groupAssetId": "ebb15b78-8cd"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "adult-2x2",
+      "canvas": [
+        32,
+        32
+      ],
+      "tileUnits": [
+        2,
+        2
+      ],
+      "anchor": [
+        16,
+        29
+      ],
+      "projectFile": "rigs/adult-2x2.spriteforge",
+      "sha256": "1021cc09026ca9c7ea030cb9ec6f31f4fffd0bf53931cc34a4006405f9528a07",
+      "group": {
+        "mannequin": {
+          "set": {
+            "down": "f903f1e3-ec8",
+            "left": "36397307-f02",
+            "right": "6bd1bf08-d08",
+            "up": "199900ee-f4c"
+          },
+          "views": {
+            "down": {
+              "sourceId": "36ba58b2-07f",
+              "assetId": "0fb9bd5d-339",
+              "joints": {
+                "root": [
+                  16,
+                  29
+                ],
+                "hips": [
+                  16,
+                  20
+                ],
+                "torso": [
+                  16,
+                  13
+                ],
+                "head": [
+                  16,
+                  7
+                ],
+                "far-thigh": [
+                  12,
+                  20
+                ],
+                "far-shin": [
+                  12,
+                  24
+                ],
+                "far-foot": [
+                  12,
+                  27
+                ],
+                "far-upper-arm": [
+                  8,
+                  13
+                ],
+                "far-forearm": [
+                  7,
+                  17
+                ],
+                "far-hand": [
+                  8,
+                  22
+                ],
+                "near-thigh": [
+                  19,
+                  20
+                ],
+                "near-shin": [
+                  19,
+                  24
+                ],
+                "near-foot": [
+                  19,
+                  27
+                ],
+                "near-upper-arm": [
+                  23,
+                  13
+                ],
+                "near-forearm": [
+                  25,
+                  17
+                ],
+                "near-hand": [
+                  23,
+                  22
+                ]
+              },
+              "rigLayers": [
+                {
+                  "layerName": "Far thigh",
+                  "layerId": "1b5c46e4-c65",
+                  "boneId": "far-thigh"
+                },
+                {
+                  "layerName": "Far shin",
+                  "layerId": "907dd745-c7c",
+                  "boneId": "far-shin"
+                },
+                {
+                  "layerName": "Far boot",
+                  "layerId": "0402ad81-297",
+                  "boneId": "far-foot"
+                },
+                {
+                  "layerName": "Near thigh",
+                  "layerId": "752ece39-52b",
+                  "boneId": "near-thigh"
+                },
+                {
+                  "layerName": "Near shin",
+                  "layerId": "91ef7689-ca1",
+                  "boneId": "near-shin"
+                },
+                {
+                  "layerName": "Near boot",
+                  "layerId": "29a5c2fe-792",
+                  "boneId": "near-foot"
+                },
+                {
+                  "layerName": "Far upper arm",
+                  "layerId": "8cd85f88-8f2",
+                  "boneId": "far-upper-arm"
+                },
+                {
+                  "layerName": "Far forearm",
+                  "layerId": "8717a490-53a",
+                  "boneId": "far-forearm"
+                },
+                {
+                  "layerName": "Far hand",
+                  "layerId": "b43e689d-138",
+                  "boneId": "far-hand"
+                },
+                {
+                  "layerName": "Torso",
+                  "layerId": "91075cd8-c13",
+                  "boneId": "torso"
+                },
+                {
+                  "layerName": "Near upper arm",
+                  "layerId": "75250bda-1cf",
+                  "boneId": "near-upper-arm"
+                },
+                {
+                  "layerName": "Near forearm",
+                  "layerId": "dad13253-bb5",
+                  "boneId": "near-forearm"
+                },
+                {
+                  "layerName": "Near hand",
+                  "layerId": "1357bef5-de6",
+                  "boneId": "near-hand"
+                },
+                {
+                  "layerName": "Neck",
+                  "layerId": "849c5d39-95a",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Head",
+                  "layerId": "a4cecb7c-882",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Hair",
+                  "layerId": "685fc2ee-213",
+                  "boneId": "head"
+                }
+              ],
+              "nativeRestPNGHash": "28ffe3e28aad5adb668d8a7eca13336a30052d43034162baab608fd138dbeae4",
+              "artExact": true,
+              "steps": 33,
+              "groupAssetId": "f903f1e3-ec8"
+            },
+            "up": {
+              "sourceId": "f5086ea7-772",
+              "assetId": "db13fc9b-b48",
+              "joints": {
+                "root": [
+                  16,
+                  29
+                ],
+                "hips": [
+                  16,
+                  20
+                ],
+                "torso": [
+                  16,
+                  13
+                ],
+                "head": [
+                  16,
+                  7
+                ],
+                "far-thigh": [
+                  19,
+                  20
+                ],
+                "far-shin": [
+                  19,
+                  24
+                ],
+                "far-foot": [
+                  19,
+                  27
+                ],
+                "far-upper-arm": [
+                  23,
+                  13
+                ],
+                "far-forearm": [
+                  25,
+                  17
+                ],
+                "far-hand": [
+                  23,
+                  22
+                ],
+                "near-thigh": [
+                  12,
+                  20
+                ],
+                "near-shin": [
+                  12,
+                  24
+                ],
+                "near-foot": [
+                  12,
+                  27
+                ],
+                "near-upper-arm": [
+                  8,
+                  13
+                ],
+                "near-forearm": [
+                  7,
+                  17
+                ],
+                "near-hand": [
+                  8,
+                  22
+                ]
+              },
+              "rigLayers": [
+                {
+                  "layerName": "Far thigh",
+                  "layerId": "64077994-cf6",
+                  "boneId": "far-thigh"
+                },
+                {
+                  "layerName": "Far shin",
+                  "layerId": "3b7b6c8b-7b9",
+                  "boneId": "far-shin"
+                },
+                {
+                  "layerName": "Far boot",
+                  "layerId": "062e840d-fa0",
+                  "boneId": "far-foot"
+                },
+                {
+                  "layerName": "Near thigh",
+                  "layerId": "39630fe7-3f7",
+                  "boneId": "near-thigh"
+                },
+                {
+                  "layerName": "Near shin",
+                  "layerId": "e205f8e6-51d",
+                  "boneId": "near-shin"
+                },
+                {
+                  "layerName": "Near boot",
+                  "layerId": "714fb9b4-583",
+                  "boneId": "near-foot"
+                },
+                {
+                  "layerName": "Far upper arm",
+                  "layerId": "5996de19-e43",
+                  "boneId": "far-upper-arm"
+                },
+                {
+                  "layerName": "Far forearm",
+                  "layerId": "3a72ff1e-d2c",
+                  "boneId": "far-forearm"
+                },
+                {
+                  "layerName": "Far hand",
+                  "layerId": "8f350f60-0bc",
+                  "boneId": "far-hand"
+                },
+                {
+                  "layerName": "Torso",
+                  "layerId": "c377e184-3e6",
+                  "boneId": "torso"
+                },
+                {
+                  "layerName": "Near upper arm",
+                  "layerId": "5e70ddc7-f73",
+                  "boneId": "near-upper-arm"
+                },
+                {
+                  "layerName": "Near forearm",
+                  "layerId": "f67e460c-e92",
+                  "boneId": "near-forearm"
+                },
+                {
+                  "layerName": "Near hand",
+                  "layerId": "a697a950-490",
+                  "boneId": "near-hand"
+                },
+                {
+                  "layerName": "Neck",
+                  "layerId": "65c52d95-134",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Head",
+                  "layerId": "39773197-f4b",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Hair",
+                  "layerId": "b45ade28-5f6",
+                  "boneId": "head"
+                }
+              ],
+              "nativeRestPNGHash": "80a6996ae538a6a160ea194983e81ac86fe4e0a2597742460f637eeda0372c29",
+              "artExact": true,
+              "steps": 33,
+              "groupAssetId": "199900ee-f4c"
+            },
+            "right": {
+              "sourceId": "1c6de90b-46d",
+              "assetId": "c9144363-f85",
+              "joints": {
+                "root": [
+                  16,
+                  29
+                ],
+                "hips": [
+                  16,
+                  20
+                ],
+                "torso": [
+                  16,
+                  13
+                ],
+                "head": [
+                  16,
+                  7
+                ],
+                "far-thigh": [
+                  18,
+                  20
+                ],
+                "far-shin": [
+                  18,
+                  22
+                ],
+                "far-foot": [
+                  18,
+                  25
+                ],
+                "far-upper-arm": [
+                  18,
+                  13
+                ],
+                "far-forearm": [
+                  17,
+                  17
+                ],
+                "far-hand": [
+                  18,
+                  21
+                ],
+                "near-thigh": [
+                  13,
+                  20
+                ],
+                "near-shin": [
+                  13,
+                  24
+                ],
+                "near-foot": [
+                  13,
+                  27
+                ],
+                "near-upper-arm": [
+                  14,
+                  14
+                ],
+                "near-forearm": [
+                  13,
+                  17
+                ],
+                "near-hand": [
+                  14,
+                  22
+                ]
+              },
+              "rigLayers": [
+                {
+                  "layerName": "Far thigh",
+                  "layerId": "4b578243-79a",
+                  "boneId": "far-thigh"
+                },
+                {
+                  "layerName": "Far shin",
+                  "layerId": "c8190d32-915",
+                  "boneId": "far-shin"
+                },
+                {
+                  "layerName": "Far boot",
+                  "layerId": "2923f72a-485",
+                  "boneId": "far-foot"
+                },
+                {
+                  "layerName": "Near thigh",
+                  "layerId": "fbae6b90-3ff",
+                  "boneId": "near-thigh"
+                },
+                {
+                  "layerName": "Near shin",
+                  "layerId": "912db36c-1ca",
+                  "boneId": "near-shin"
+                },
+                {
+                  "layerName": "Near boot",
+                  "layerId": "315253cf-271",
+                  "boneId": "near-foot"
+                },
+                {
+                  "layerName": "Far upper arm",
+                  "layerId": "d1fd2d83-d0e",
+                  "boneId": "far-upper-arm"
+                },
+                {
+                  "layerName": "Far forearm",
+                  "layerId": "8f8733c4-d18",
+                  "boneId": "far-forearm"
+                },
+                {
+                  "layerName": "Far hand",
+                  "layerId": "df6d4065-25f",
+                  "boneId": "far-hand"
+                },
+                {
+                  "layerName": "Torso",
+                  "layerId": "3c53719d-3aa",
+                  "boneId": "torso"
+                },
+                {
+                  "layerName": "Near upper arm",
+                  "layerId": "eb394a84-34d",
+                  "boneId": "near-upper-arm"
+                },
+                {
+                  "layerName": "Near forearm",
+                  "layerId": "b19b12c2-c72",
+                  "boneId": "near-forearm"
+                },
+                {
+                  "layerName": "Near hand",
+                  "layerId": "fd5ca48b-08b",
+                  "boneId": "near-hand"
+                },
+                {
+                  "layerName": "Neck",
+                  "layerId": "3e272cf4-0f3",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Head",
+                  "layerId": "ecd6c748-7dc",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Hair",
+                  "layerId": "6de2458d-380",
+                  "boneId": "head"
+                }
+              ],
+              "nativeRestPNGHash": "5e97f13e4ca03282192c3179b0f268c248721a6954814f84f2377a83d7d7dabb",
+              "artExact": true,
+              "steps": 33,
+              "groupAssetId": "6bd1bf08-d08"
+            },
+            "left": {
+              "sourceId": "cb1cb188-078",
+              "assetId": "40c6fe84-452",
+              "joints": {
+                "root": [
+                  16,
+                  29
+                ],
+                "hips": [
+                  15,
+                  20
+                ],
+                "torso": [
+                  15,
+                  13
+                ],
+                "head": [
+                  15,
+                  7
+                ],
+                "far-thigh": [
+                  13,
+                  20
+                ],
+                "far-shin": [
+                  13,
+                  22
+                ],
+                "far-foot": [
+                  13,
+                  25
+                ],
+                "far-upper-arm": [
+                  13,
+                  13
+                ],
+                "far-forearm": [
+                  14,
+                  17
+                ],
+                "far-hand": [
+                  13,
+                  21
+                ],
+                "near-thigh": [
+                  18,
+                  20
+                ],
+                "near-shin": [
+                  18,
+                  24
+                ],
+                "near-foot": [
+                  18,
+                  27
+                ],
+                "near-upper-arm": [
+                  17,
+                  14
+                ],
+                "near-forearm": [
+                  18,
+                  17
+                ],
+                "near-hand": [
+                  17,
+                  22
+                ]
+              },
+              "rigLayers": [
+                {
+                  "layerName": "Far thigh",
+                  "layerId": "868246e5-6fd",
+                  "boneId": "far-thigh"
+                },
+                {
+                  "layerName": "Far shin",
+                  "layerId": "b2a39859-8c3",
+                  "boneId": "far-shin"
+                },
+                {
+                  "layerName": "Far boot",
+                  "layerId": "a276501f-5df",
+                  "boneId": "far-foot"
+                },
+                {
+                  "layerName": "Near thigh",
+                  "layerId": "2e71168c-31a",
+                  "boneId": "near-thigh"
+                },
+                {
+                  "layerName": "Near shin",
+                  "layerId": "11d4e8d7-978",
+                  "boneId": "near-shin"
+                },
+                {
+                  "layerName": "Near boot",
+                  "layerId": "979fbf27-046",
+                  "boneId": "near-foot"
+                },
+                {
+                  "layerName": "Far upper arm",
+                  "layerId": "bf122cad-f76",
+                  "boneId": "far-upper-arm"
+                },
+                {
+                  "layerName": "Far forearm",
+                  "layerId": "cd1db25a-e02",
+                  "boneId": "far-forearm"
+                },
+                {
+                  "layerName": "Far hand",
+                  "layerId": "1a6d8912-462",
+                  "boneId": "far-hand"
+                },
+                {
+                  "layerName": "Torso",
+                  "layerId": "69d5b8da-32f",
+                  "boneId": "torso"
+                },
+                {
+                  "layerName": "Near upper arm",
+                  "layerId": "55d51d6b-e70",
+                  "boneId": "near-upper-arm"
+                },
+                {
+                  "layerName": "Near forearm",
+                  "layerId": "2896b495-5ab",
+                  "boneId": "near-forearm"
+                },
+                {
+                  "layerName": "Near hand",
+                  "layerId": "24d491d0-15c",
+                  "boneId": "near-hand"
+                },
+                {
+                  "layerName": "Neck",
+                  "layerId": "73a75f26-37c",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Head",
+                  "layerId": "4c74a1ba-20e",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Hair",
+                  "layerId": "acb50dd3-316",
+                  "boneId": "head"
+                }
+              ],
+              "nativeRestPNGHash": "9df8c226716810d52b237f49066f3e90fe3201e00b87fda270367520cef80b3c",
+              "artExact": true,
+              "steps": 33,
+              "groupAssetId": "36397307-f02"
+            }
+          }
+        },
+        "dressed": {
+          "set": {
+            "down": "27672109-68b",
+            "left": "2f536622-635",
+            "right": "d9f13237-e7e",
+            "up": "30181c01-3c4"
+          },
+          "views": {
+            "down": {
+              "sourceId": "c17118ff-eb3",
+              "assetId": "e64959bf-8b1",
+              "joints": {
+                "root": [
+                  16,
+                  29
+                ],
+                "hips": [
+                  16,
+                  20
+                ],
+                "torso": [
+                  16,
+                  13
+                ],
+                "head": [
+                  16,
+                  7
+                ],
+                "far-thigh": [
+                  12,
+                  20
+                ],
+                "far-shin": [
+                  12,
+                  24
+                ],
+                "far-foot": [
+                  12,
+                  27
+                ],
+                "far-upper-arm": [
+                  8,
+                  13
+                ],
+                "far-forearm": [
+                  7,
+                  17
+                ],
+                "far-hand": [
+                  8,
+                  22
+                ],
+                "near-thigh": [
+                  19,
+                  20
+                ],
+                "near-shin": [
+                  19,
+                  24
+                ],
+                "near-foot": [
+                  19,
+                  27
+                ],
+                "near-upper-arm": [
+                  23,
+                  13
+                ],
+                "near-forearm": [
+                  25,
+                  17
+                ],
+                "near-hand": [
+                  23,
+                  22
+                ]
+              },
+              "rigLayers": [
+                {
+                  "layerName": "Far thigh",
+                  "layerId": "857699b1-b31",
+                  "boneId": "far-thigh"
+                },
+                {
+                  "layerName": "Far shin",
+                  "layerId": "16b33af4-004",
+                  "boneId": "far-shin"
+                },
+                {
+                  "layerName": "Far boot",
+                  "layerId": "3d5a23b7-3f3",
+                  "boneId": "far-foot"
+                },
+                {
+                  "layerName": "Near thigh",
+                  "layerId": "6dba142f-b74",
+                  "boneId": "near-thigh"
+                },
+                {
+                  "layerName": "Near shin",
+                  "layerId": "f917e5a9-f71",
+                  "boneId": "near-shin"
+                },
+                {
+                  "layerName": "Near boot",
+                  "layerId": "4fd5b3e1-4c2",
+                  "boneId": "near-foot"
+                },
+                {
+                  "layerName": "Far upper arm",
+                  "layerId": "b42a892e-0d8",
+                  "boneId": "far-upper-arm"
+                },
+                {
+                  "layerName": "Far forearm",
+                  "layerId": "6d0c9eb6-951",
+                  "boneId": "far-forearm"
+                },
+                {
+                  "layerName": "Far hand",
+                  "layerId": "1ba7f044-30e",
+                  "boneId": "far-hand"
+                },
+                {
+                  "layerName": "Torso",
+                  "layerId": "3ed32107-1a3",
+                  "boneId": "torso"
+                },
+                {
+                  "layerName": "Near upper arm",
+                  "layerId": "824b65bb-fd6",
+                  "boneId": "near-upper-arm"
+                },
+                {
+                  "layerName": "Near forearm",
+                  "layerId": "7ac32c22-0e0",
+                  "boneId": "near-forearm"
+                },
+                {
+                  "layerName": "Near hand",
+                  "layerId": "e1253923-cab",
+                  "boneId": "near-hand"
+                },
+                {
+                  "layerName": "Neck",
+                  "layerId": "d5ce07b7-d73",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Head",
+                  "layerId": "39442c23-731",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Hair",
+                  "layerId": "1e890405-ace",
+                  "boneId": "head"
+                }
+              ],
+              "nativeRestPNGHash": "2d16122ef45b829105ea375a6474df947ae3457904b11b368c49a7affefe227f",
+              "artExact": true,
+              "steps": 33,
+              "groupAssetId": "27672109-68b"
+            },
+            "up": {
+              "sourceId": "646d22dd-a77",
+              "assetId": "8e6b3680-665",
+              "joints": {
+                "root": [
+                  16,
+                  29
+                ],
+                "hips": [
+                  16,
+                  20
+                ],
+                "torso": [
+                  16,
+                  13
+                ],
+                "head": [
+                  16,
+                  7
+                ],
+                "far-thigh": [
+                  19,
+                  20
+                ],
+                "far-shin": [
+                  19,
+                  24
+                ],
+                "far-foot": [
+                  19,
+                  27
+                ],
+                "far-upper-arm": [
+                  23,
+                  13
+                ],
+                "far-forearm": [
+                  25,
+                  17
+                ],
+                "far-hand": [
+                  23,
+                  22
+                ],
+                "near-thigh": [
+                  12,
+                  20
+                ],
+                "near-shin": [
+                  12,
+                  24
+                ],
+                "near-foot": [
+                  12,
+                  27
+                ],
+                "near-upper-arm": [
+                  8,
+                  13
+                ],
+                "near-forearm": [
+                  7,
+                  17
+                ],
+                "near-hand": [
+                  8,
+                  22
+                ]
+              },
+              "rigLayers": [
+                {
+                  "layerName": "Far thigh",
+                  "layerId": "845e83fa-d6d",
+                  "boneId": "far-thigh"
+                },
+                {
+                  "layerName": "Far shin",
+                  "layerId": "0d876b23-47a",
+                  "boneId": "far-shin"
+                },
+                {
+                  "layerName": "Far boot",
+                  "layerId": "9fa5e58d-6ef",
+                  "boneId": "far-foot"
+                },
+                {
+                  "layerName": "Near thigh",
+                  "layerId": "00fe0f24-eb0",
+                  "boneId": "near-thigh"
+                },
+                {
+                  "layerName": "Near shin",
+                  "layerId": "600a8806-cd7",
+                  "boneId": "near-shin"
+                },
+                {
+                  "layerName": "Near boot",
+                  "layerId": "3aeb2c54-0e7",
+                  "boneId": "near-foot"
+                },
+                {
+                  "layerName": "Far upper arm",
+                  "layerId": "82d25d82-6e8",
+                  "boneId": "far-upper-arm"
+                },
+                {
+                  "layerName": "Far forearm",
+                  "layerId": "79248e50-102",
+                  "boneId": "far-forearm"
+                },
+                {
+                  "layerName": "Far hand",
+                  "layerId": "b9150e99-74d",
+                  "boneId": "far-hand"
+                },
+                {
+                  "layerName": "Torso",
+                  "layerId": "b111aa3b-f9c",
+                  "boneId": "torso"
+                },
+                {
+                  "layerName": "Near upper arm",
+                  "layerId": "55ff5917-689",
+                  "boneId": "near-upper-arm"
+                },
+                {
+                  "layerName": "Near forearm",
+                  "layerId": "ab35a30d-939",
+                  "boneId": "near-forearm"
+                },
+                {
+                  "layerName": "Near hand",
+                  "layerId": "e84ac263-fd2",
+                  "boneId": "near-hand"
+                },
+                {
+                  "layerName": "Neck",
+                  "layerId": "684827d9-b81",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Head",
+                  "layerId": "4c0e9edf-45b",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Hair",
+                  "layerId": "d610a875-878",
+                  "boneId": "head"
+                }
+              ],
+              "nativeRestPNGHash": "ba119d57f41b43d9f345f0c61b6b2544e62b5d88da2d6443fd649f188624f4a5",
+              "artExact": true,
+              "steps": 33,
+              "groupAssetId": "30181c01-3c4"
+            },
+            "right": {
+              "sourceId": "75cb86b1-a7b",
+              "assetId": "496d4e52-db5",
+              "joints": {
+                "root": [
+                  16,
+                  29
+                ],
+                "hips": [
+                  16,
+                  20
+                ],
+                "torso": [
+                  16,
+                  13
+                ],
+                "head": [
+                  16,
+                  7
+                ],
+                "far-thigh": [
+                  18,
+                  20
+                ],
+                "far-shin": [
+                  18,
+                  22
+                ],
+                "far-foot": [
+                  18,
+                  25
+                ],
+                "far-upper-arm": [
+                  18,
+                  13
+                ],
+                "far-forearm": [
+                  17,
+                  17
+                ],
+                "far-hand": [
+                  18,
+                  21
+                ],
+                "near-thigh": [
+                  13,
+                  20
+                ],
+                "near-shin": [
+                  13,
+                  24
+                ],
+                "near-foot": [
+                  13,
+                  27
+                ],
+                "near-upper-arm": [
+                  14,
+                  14
+                ],
+                "near-forearm": [
+                  13,
+                  17
+                ],
+                "near-hand": [
+                  14,
+                  22
+                ]
+              },
+              "rigLayers": [
+                {
+                  "layerName": "Far thigh",
+                  "layerId": "fb0bf8fb-08f",
+                  "boneId": "far-thigh"
+                },
+                {
+                  "layerName": "Far shin",
+                  "layerId": "7518cc0d-22e",
+                  "boneId": "far-shin"
+                },
+                {
+                  "layerName": "Far boot",
+                  "layerId": "8b7835ec-b6f",
+                  "boneId": "far-foot"
+                },
+                {
+                  "layerName": "Near thigh",
+                  "layerId": "3c698464-9c5",
+                  "boneId": "near-thigh"
+                },
+                {
+                  "layerName": "Near shin",
+                  "layerId": "ec2f8754-a35",
+                  "boneId": "near-shin"
+                },
+                {
+                  "layerName": "Near boot",
+                  "layerId": "720d5165-828",
+                  "boneId": "near-foot"
+                },
+                {
+                  "layerName": "Far upper arm",
+                  "layerId": "55fc7c83-7fe",
+                  "boneId": "far-upper-arm"
+                },
+                {
+                  "layerName": "Far forearm",
+                  "layerId": "8f0bbfb7-edd",
+                  "boneId": "far-forearm"
+                },
+                {
+                  "layerName": "Far hand",
+                  "layerId": "9bed5595-259",
+                  "boneId": "far-hand"
+                },
+                {
+                  "layerName": "Torso",
+                  "layerId": "64658567-b14",
+                  "boneId": "torso"
+                },
+                {
+                  "layerName": "Near upper arm",
+                  "layerId": "85429916-1b5",
+                  "boneId": "near-upper-arm"
+                },
+                {
+                  "layerName": "Near forearm",
+                  "layerId": "7c0ed5f2-f88",
+                  "boneId": "near-forearm"
+                },
+                {
+                  "layerName": "Near hand",
+                  "layerId": "c5d29ecc-7c9",
+                  "boneId": "near-hand"
+                },
+                {
+                  "layerName": "Neck",
+                  "layerId": "4f916809-21f",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Head",
+                  "layerId": "305e0c66-ff7",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Hair",
+                  "layerId": "9152744f-61d",
+                  "boneId": "head"
+                }
+              ],
+              "nativeRestPNGHash": "c4bfad81285c67595c855b9009c8ea707d277807986cc4581a92b3bd1aecdafe",
+              "artExact": true,
+              "steps": 33,
+              "groupAssetId": "d9f13237-e7e"
+            },
+            "left": {
+              "sourceId": "fef8e977-175",
+              "assetId": "86430b9f-b24",
+              "joints": {
+                "root": [
+                  16,
+                  29
+                ],
+                "hips": [
+                  15,
+                  20
+                ],
+                "torso": [
+                  15,
+                  13
+                ],
+                "head": [
+                  15,
+                  7
+                ],
+                "far-thigh": [
+                  13,
+                  20
+                ],
+                "far-shin": [
+                  13,
+                  22
+                ],
+                "far-foot": [
+                  13,
+                  25
+                ],
+                "far-upper-arm": [
+                  13,
+                  13
+                ],
+                "far-forearm": [
+                  14,
+                  17
+                ],
+                "far-hand": [
+                  13,
+                  21
+                ],
+                "near-thigh": [
+                  18,
+                  20
+                ],
+                "near-shin": [
+                  18,
+                  24
+                ],
+                "near-foot": [
+                  18,
+                  27
+                ],
+                "near-upper-arm": [
+                  17,
+                  14
+                ],
+                "near-forearm": [
+                  18,
+                  17
+                ],
+                "near-hand": [
+                  17,
+                  22
+                ]
+              },
+              "rigLayers": [
+                {
+                  "layerName": "Far thigh",
+                  "layerId": "e475617c-ca4",
+                  "boneId": "far-thigh"
+                },
+                {
+                  "layerName": "Far shin",
+                  "layerId": "9b30be32-93e",
+                  "boneId": "far-shin"
+                },
+                {
+                  "layerName": "Far boot",
+                  "layerId": "d2b2a056-df6",
+                  "boneId": "far-foot"
+                },
+                {
+                  "layerName": "Near thigh",
+                  "layerId": "3a418fa2-cfa",
+                  "boneId": "near-thigh"
+                },
+                {
+                  "layerName": "Near shin",
+                  "layerId": "ecc0a9ad-892",
+                  "boneId": "near-shin"
+                },
+                {
+                  "layerName": "Near boot",
+                  "layerId": "fae9b1d2-e50",
+                  "boneId": "near-foot"
+                },
+                {
+                  "layerName": "Far upper arm",
+                  "layerId": "bed272b8-513",
+                  "boneId": "far-upper-arm"
+                },
+                {
+                  "layerName": "Far forearm",
+                  "layerId": "3fd22558-900",
+                  "boneId": "far-forearm"
+                },
+                {
+                  "layerName": "Far hand",
+                  "layerId": "528480aa-890",
+                  "boneId": "far-hand"
+                },
+                {
+                  "layerName": "Torso",
+                  "layerId": "2690c827-050",
+                  "boneId": "torso"
+                },
+                {
+                  "layerName": "Near upper arm",
+                  "layerId": "1ffa4d0b-169",
+                  "boneId": "near-upper-arm"
+                },
+                {
+                  "layerName": "Near forearm",
+                  "layerId": "e84fe9b8-89f",
+                  "boneId": "near-forearm"
+                },
+                {
+                  "layerName": "Near hand",
+                  "layerId": "5ad2603c-c28",
+                  "boneId": "near-hand"
+                },
+                {
+                  "layerName": "Neck",
+                  "layerId": "1ae42377-05f",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Head",
+                  "layerId": "6abec2f7-ba6",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Hair",
+                  "layerId": "54f5906f-dd0",
+                  "boneId": "head"
+                }
+              ],
+              "nativeRestPNGHash": "71e1a5f0c83607c732c8ebf45e49736157e060fe2f946f4853aed07d90f6a23c",
+              "artExact": true,
+              "steps": 33,
+              "groupAssetId": "2f536622-635"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lean-2x2",
+      "canvas": [
+        32,
+        32
+      ],
+      "tileUnits": [
+        2,
+        2
+      ],
+      "anchor": [
+        16,
+        29
+      ],
+      "projectFile": "rigs/lean-2x2.spriteforge",
+      "sha256": "7637bf309c006c2b905be0e8eeb3a7e13d2c6e214af91b46242f3e017e3d5c5c",
+      "group": {
+        "mannequin": {
+          "set": {
+            "down": "6dcdfd05-15a",
+            "left": "9890d831-afc",
+            "right": "ce4d0f1e-03c",
+            "up": "549cc7cb-352"
+          },
+          "views": {
+            "down": {
+              "sourceId": "7fcfa20e-6c5",
+              "assetId": "593d2c5e-9be",
+              "joints": {
+                "root": [
+                  16,
+                  29
+                ],
+                "hips": [
+                  16,
+                  19
+                ],
+                "torso": [
+                  16,
+                  13
+                ],
+                "head": [
+                  16,
+                  6
+                ],
+                "far-thigh": [
+                  13,
+                  19
+                ],
+                "far-shin": [
+                  13,
+                  24
+                ],
+                "far-foot": [
+                  13,
+                  27
+                ],
+                "far-upper-arm": [
+                  10,
+                  12
+                ],
+                "far-forearm": [
+                  9,
+                  16
+                ],
+                "far-hand": [
+                  10,
+                  21
+                ],
+                "near-thigh": [
+                  19,
+                  19
+                ],
+                "near-shin": [
+                  19,
+                  24
+                ],
+                "near-foot": [
+                  19,
+                  27
+                ],
+                "near-upper-arm": [
+                  21,
+                  12
+                ],
+                "near-forearm": [
+                  23,
+                  16
+                ],
+                "near-hand": [
+                  21,
+                  21
+                ]
+              },
+              "rigLayers": [
+                {
+                  "layerName": "Far thigh",
+                  "layerId": "c2349ce6-c47",
+                  "boneId": "far-thigh"
+                },
+                {
+                  "layerName": "Far shin",
+                  "layerId": "cec51fe0-110",
+                  "boneId": "far-shin"
+                },
+                {
+                  "layerName": "Far boot",
+                  "layerId": "478a6ed9-d25",
+                  "boneId": "far-foot"
+                },
+                {
+                  "layerName": "Near thigh",
+                  "layerId": "ea254187-e68",
+                  "boneId": "near-thigh"
+                },
+                {
+                  "layerName": "Near shin",
+                  "layerId": "d2a55578-721",
+                  "boneId": "near-shin"
+                },
+                {
+                  "layerName": "Near boot",
+                  "layerId": "101d219b-c91",
+                  "boneId": "near-foot"
+                },
+                {
+                  "layerName": "Far upper arm",
+                  "layerId": "10304d84-9f3",
+                  "boneId": "far-upper-arm"
+                },
+                {
+                  "layerName": "Far forearm",
+                  "layerId": "5754f60e-05d",
+                  "boneId": "far-forearm"
+                },
+                {
+                  "layerName": "Far hand",
+                  "layerId": "d23fa04d-2d9",
+                  "boneId": "far-hand"
+                },
+                {
+                  "layerName": "Torso",
+                  "layerId": "4d0c4b96-d55",
+                  "boneId": "torso"
+                },
+                {
+                  "layerName": "Near upper arm",
+                  "layerId": "0cb232a0-77f",
+                  "boneId": "near-upper-arm"
+                },
+                {
+                  "layerName": "Near forearm",
+                  "layerId": "cd8c76b5-63d",
+                  "boneId": "near-forearm"
+                },
+                {
+                  "layerName": "Near hand",
+                  "layerId": "c555beb4-c51",
+                  "boneId": "near-hand"
+                },
+                {
+                  "layerName": "Neck",
+                  "layerId": "3881ecf0-0d3",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Head",
+                  "layerId": "454eec2e-ca7",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Hair",
+                  "layerId": "04baa537-a43",
+                  "boneId": "head"
+                }
+              ],
+              "nativeRestPNGHash": "97b78449729dd7cd4fefe84c7edcfe4fab236359f4ea650bcb2762f1d37c3e7f",
+              "artExact": true,
+              "steps": 33,
+              "groupAssetId": "6dcdfd05-15a"
+            },
+            "up": {
+              "sourceId": "474e4be4-92f",
+              "assetId": "cbc05dc2-9aa",
+              "joints": {
+                "root": [
+                  16,
+                  29
+                ],
+                "hips": [
+                  16,
+                  19
+                ],
+                "torso": [
+                  16,
+                  13
+                ],
+                "head": [
+                  16,
+                  6
+                ],
+                "far-thigh": [
+                  19,
+                  19
+                ],
+                "far-shin": [
+                  19,
+                  24
+                ],
+                "far-foot": [
+                  19,
+                  27
+                ],
+                "far-upper-arm": [
+                  21,
+                  12
+                ],
+                "far-forearm": [
+                  23,
+                  16
+                ],
+                "far-hand": [
+                  21,
+                  21
+                ],
+                "near-thigh": [
+                  13,
+                  19
+                ],
+                "near-shin": [
+                  13,
+                  24
+                ],
+                "near-foot": [
+                  13,
+                  27
+                ],
+                "near-upper-arm": [
+                  10,
+                  12
+                ],
+                "near-forearm": [
+                  9,
+                  16
+                ],
+                "near-hand": [
+                  10,
+                  21
+                ]
+              },
+              "rigLayers": [
+                {
+                  "layerName": "Far thigh",
+                  "layerId": "ccb483dc-057",
+                  "boneId": "far-thigh"
+                },
+                {
+                  "layerName": "Far shin",
+                  "layerId": "73f2ec23-2eb",
+                  "boneId": "far-shin"
+                },
+                {
+                  "layerName": "Far boot",
+                  "layerId": "21f60b1a-0ac",
+                  "boneId": "far-foot"
+                },
+                {
+                  "layerName": "Near thigh",
+                  "layerId": "d9d7bdde-99e",
+                  "boneId": "near-thigh"
+                },
+                {
+                  "layerName": "Near shin",
+                  "layerId": "3bcb683c-1c2",
+                  "boneId": "near-shin"
+                },
+                {
+                  "layerName": "Near boot",
+                  "layerId": "87cde9fe-9cd",
+                  "boneId": "near-foot"
+                },
+                {
+                  "layerName": "Far upper arm",
+                  "layerId": "5a81c783-72f",
+                  "boneId": "far-upper-arm"
+                },
+                {
+                  "layerName": "Far forearm",
+                  "layerId": "948773fe-be0",
+                  "boneId": "far-forearm"
+                },
+                {
+                  "layerName": "Far hand",
+                  "layerId": "e6a8759d-bba",
+                  "boneId": "far-hand"
+                },
+                {
+                  "layerName": "Torso",
+                  "layerId": "3b6ff84c-c01",
+                  "boneId": "torso"
+                },
+                {
+                  "layerName": "Near upper arm",
+                  "layerId": "78581e89-cc5",
+                  "boneId": "near-upper-arm"
+                },
+                {
+                  "layerName": "Near forearm",
+                  "layerId": "2db6810a-065",
+                  "boneId": "near-forearm"
+                },
+                {
+                  "layerName": "Near hand",
+                  "layerId": "383580f4-562",
+                  "boneId": "near-hand"
+                },
+                {
+                  "layerName": "Neck",
+                  "layerId": "dc2a38c4-2cf",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Head",
+                  "layerId": "eec81414-c8a",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Hair",
+                  "layerId": "19e978d7-262",
+                  "boneId": "head"
+                }
+              ],
+              "nativeRestPNGHash": "7adb68031e0dd82801423d83fe6304437cec227f62e5e120ca434038fe9cc5ee",
+              "artExact": true,
+              "steps": 33,
+              "groupAssetId": "549cc7cb-352"
+            },
+            "right": {
+              "sourceId": "9e146edd-628",
+              "assetId": "d5aeeece-f1a",
+              "joints": {
+                "root": [
+                  16,
+                  29
+                ],
+                "hips": [
+                  16,
+                  19
+                ],
+                "torso": [
+                  16,
+                  13
+                ],
+                "head": [
+                  16,
+                  6
+                ],
+                "far-thigh": [
+                  18,
+                  19
+                ],
+                "far-shin": [
+                  18,
+                  22
+                ],
+                "far-foot": [
+                  18,
+                  25
+                ],
+                "far-upper-arm": [
+                  18,
+                  12
+                ],
+                "far-forearm": [
+                  17,
+                  16
+                ],
+                "far-hand": [
+                  18,
+                  20
+                ],
+                "near-thigh": [
+                  13,
+                  19
+                ],
+                "near-shin": [
+                  13,
+                  24
+                ],
+                "near-foot": [
+                  13,
+                  27
+                ],
+                "near-upper-arm": [
+                  14,
+                  13
+                ],
+                "near-forearm": [
+                  13,
+                  16
+                ],
+                "near-hand": [
+                  14,
+                  21
+                ]
+              },
+              "rigLayers": [
+                {
+                  "layerName": "Far thigh",
+                  "layerId": "5ef17468-bc0",
+                  "boneId": "far-thigh"
+                },
+                {
+                  "layerName": "Far shin",
+                  "layerId": "e29e3e09-5e5",
+                  "boneId": "far-shin"
+                },
+                {
+                  "layerName": "Far boot",
+                  "layerId": "333913f7-fb1",
+                  "boneId": "far-foot"
+                },
+                {
+                  "layerName": "Near thigh",
+                  "layerId": "fa66e2ea-ec4",
+                  "boneId": "near-thigh"
+                },
+                {
+                  "layerName": "Near shin",
+                  "layerId": "26a6c296-58a",
+                  "boneId": "near-shin"
+                },
+                {
+                  "layerName": "Near boot",
+                  "layerId": "cfa3f052-212",
+                  "boneId": "near-foot"
+                },
+                {
+                  "layerName": "Far upper arm",
+                  "layerId": "458610f2-6ba",
+                  "boneId": "far-upper-arm"
+                },
+                {
+                  "layerName": "Far forearm",
+                  "layerId": "28a6691b-ab9",
+                  "boneId": "far-forearm"
+                },
+                {
+                  "layerName": "Far hand",
+                  "layerId": "a6f99c6b-ff1",
+                  "boneId": "far-hand"
+                },
+                {
+                  "layerName": "Torso",
+                  "layerId": "ad11288c-d2e",
+                  "boneId": "torso"
+                },
+                {
+                  "layerName": "Near upper arm",
+                  "layerId": "439fdba0-99b",
+                  "boneId": "near-upper-arm"
+                },
+                {
+                  "layerName": "Near forearm",
+                  "layerId": "aed9df5c-63b",
+                  "boneId": "near-forearm"
+                },
+                {
+                  "layerName": "Near hand",
+                  "layerId": "2f5c0bda-d62",
+                  "boneId": "near-hand"
+                },
+                {
+                  "layerName": "Neck",
+                  "layerId": "c9ccf0d1-c35",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Head",
+                  "layerId": "1552fb83-771",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Hair",
+                  "layerId": "f21f795f-d2c",
+                  "boneId": "head"
+                }
+              ],
+              "nativeRestPNGHash": "e2cebf83e10197af8c904fe5a94235ef7b18aca8704b4501336eb61c3c5ebea8",
+              "artExact": true,
+              "steps": 33,
+              "groupAssetId": "ce4d0f1e-03c"
+            },
+            "left": {
+              "sourceId": "94b00aa8-d5f",
+              "assetId": "f4d6de11-b92",
+              "joints": {
+                "root": [
+                  16,
+                  29
+                ],
+                "hips": [
+                  15,
+                  19
+                ],
+                "torso": [
+                  15,
+                  13
+                ],
+                "head": [
+                  15,
+                  6
+                ],
+                "far-thigh": [
+                  13,
+                  19
+                ],
+                "far-shin": [
+                  13,
+                  22
+                ],
+                "far-foot": [
+                  13,
+                  25
+                ],
+                "far-upper-arm": [
+                  13,
+                  12
+                ],
+                "far-forearm": [
+                  14,
+                  16
+                ],
+                "far-hand": [
+                  13,
+                  20
+                ],
+                "near-thigh": [
+                  18,
+                  19
+                ],
+                "near-shin": [
+                  18,
+                  24
+                ],
+                "near-foot": [
+                  18,
+                  27
+                ],
+                "near-upper-arm": [
+                  17,
+                  13
+                ],
+                "near-forearm": [
+                  18,
+                  16
+                ],
+                "near-hand": [
+                  17,
+                  21
+                ]
+              },
+              "rigLayers": [
+                {
+                  "layerName": "Far thigh",
+                  "layerId": "e12c39f9-1d5",
+                  "boneId": "far-thigh"
+                },
+                {
+                  "layerName": "Far shin",
+                  "layerId": "f18746ba-f39",
+                  "boneId": "far-shin"
+                },
+                {
+                  "layerName": "Far boot",
+                  "layerId": "27927487-4a1",
+                  "boneId": "far-foot"
+                },
+                {
+                  "layerName": "Near thigh",
+                  "layerId": "69b63202-c90",
+                  "boneId": "near-thigh"
+                },
+                {
+                  "layerName": "Near shin",
+                  "layerId": "5384c301-7cf",
+                  "boneId": "near-shin"
+                },
+                {
+                  "layerName": "Near boot",
+                  "layerId": "89ca7c82-7ee",
+                  "boneId": "near-foot"
+                },
+                {
+                  "layerName": "Far upper arm",
+                  "layerId": "3de7d6a6-eb3",
+                  "boneId": "far-upper-arm"
+                },
+                {
+                  "layerName": "Far forearm",
+                  "layerId": "87b93c3e-536",
+                  "boneId": "far-forearm"
+                },
+                {
+                  "layerName": "Far hand",
+                  "layerId": "25f14ccf-f33",
+                  "boneId": "far-hand"
+                },
+                {
+                  "layerName": "Torso",
+                  "layerId": "b6ef5083-d49",
+                  "boneId": "torso"
+                },
+                {
+                  "layerName": "Near upper arm",
+                  "layerId": "566e323c-af2",
+                  "boneId": "near-upper-arm"
+                },
+                {
+                  "layerName": "Near forearm",
+                  "layerId": "f33eb0ad-7b7",
+                  "boneId": "near-forearm"
+                },
+                {
+                  "layerName": "Near hand",
+                  "layerId": "4eae968d-b13",
+                  "boneId": "near-hand"
+                },
+                {
+                  "layerName": "Neck",
+                  "layerId": "a73e478c-50a",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Head",
+                  "layerId": "9df2d8c1-61b",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Hair",
+                  "layerId": "be576824-332",
+                  "boneId": "head"
+                }
+              ],
+              "nativeRestPNGHash": "5868eede917aaef05b2f61177c406d9f448b01a4722ae95f512f2d2dd2ff3e14",
+              "artExact": true,
+              "steps": 33,
+              "groupAssetId": "9890d831-afc"
+            }
+          }
+        },
+        "dressed": {
+          "set": {
+            "down": "561d118e-f3f",
+            "left": "7c7f1eec-8c7",
+            "right": "bb6d7c78-925",
+            "up": "af77cf78-0f7"
+          },
+          "views": {
+            "down": {
+              "sourceId": "bcb7d96b-671",
+              "assetId": "13c67bde-d42",
+              "joints": {
+                "root": [
+                  16,
+                  29
+                ],
+                "hips": [
+                  16,
+                  19
+                ],
+                "torso": [
+                  16,
+                  13
+                ],
+                "head": [
+                  16,
+                  6
+                ],
+                "far-thigh": [
+                  13,
+                  19
+                ],
+                "far-shin": [
+                  13,
+                  24
+                ],
+                "far-foot": [
+                  13,
+                  27
+                ],
+                "far-upper-arm": [
+                  10,
+                  12
+                ],
+                "far-forearm": [
+                  9,
+                  16
+                ],
+                "far-hand": [
+                  10,
+                  21
+                ],
+                "near-thigh": [
+                  19,
+                  19
+                ],
+                "near-shin": [
+                  19,
+                  24
+                ],
+                "near-foot": [
+                  19,
+                  27
+                ],
+                "near-upper-arm": [
+                  21,
+                  12
+                ],
+                "near-forearm": [
+                  23,
+                  16
+                ],
+                "near-hand": [
+                  21,
+                  21
+                ]
+              },
+              "rigLayers": [
+                {
+                  "layerName": "Far thigh",
+                  "layerId": "2ca7825f-91c",
+                  "boneId": "far-thigh"
+                },
+                {
+                  "layerName": "Far shin",
+                  "layerId": "513ec406-ba8",
+                  "boneId": "far-shin"
+                },
+                {
+                  "layerName": "Far boot",
+                  "layerId": "c487f15e-129",
+                  "boneId": "far-foot"
+                },
+                {
+                  "layerName": "Near thigh",
+                  "layerId": "91a00b2a-aa3",
+                  "boneId": "near-thigh"
+                },
+                {
+                  "layerName": "Near shin",
+                  "layerId": "bdc52640-5f8",
+                  "boneId": "near-shin"
+                },
+                {
+                  "layerName": "Near boot",
+                  "layerId": "0cc4a026-0b4",
+                  "boneId": "near-foot"
+                },
+                {
+                  "layerName": "Far upper arm",
+                  "layerId": "a5941012-44a",
+                  "boneId": "far-upper-arm"
+                },
+                {
+                  "layerName": "Far forearm",
+                  "layerId": "8c61773b-8ed",
+                  "boneId": "far-forearm"
+                },
+                {
+                  "layerName": "Far hand",
+                  "layerId": "24aca011-c77",
+                  "boneId": "far-hand"
+                },
+                {
+                  "layerName": "Torso",
+                  "layerId": "2f7e8b8d-3f2",
+                  "boneId": "torso"
+                },
+                {
+                  "layerName": "Near upper arm",
+                  "layerId": "c9f1e44e-894",
+                  "boneId": "near-upper-arm"
+                },
+                {
+                  "layerName": "Near forearm",
+                  "layerId": "8d4ced93-28c",
+                  "boneId": "near-forearm"
+                },
+                {
+                  "layerName": "Near hand",
+                  "layerId": "8f81c1cf-bbc",
+                  "boneId": "near-hand"
+                },
+                {
+                  "layerName": "Neck",
+                  "layerId": "429f55ec-7a2",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Head",
+                  "layerId": "597c0622-0d6",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Hair",
+                  "layerId": "9366ea73-a5f",
+                  "boneId": "head"
+                }
+              ],
+              "nativeRestPNGHash": "63c6e9e4d8d849d36d34e61e1404c947c842b1622b152d8b9123c53c4f75ae17",
+              "artExact": true,
+              "steps": 33,
+              "groupAssetId": "561d118e-f3f"
+            },
+            "up": {
+              "sourceId": "61b0c540-f86",
+              "assetId": "aa2b3821-eb5",
+              "joints": {
+                "root": [
+                  16,
+                  29
+                ],
+                "hips": [
+                  16,
+                  19
+                ],
+                "torso": [
+                  16,
+                  13
+                ],
+                "head": [
+                  16,
+                  6
+                ],
+                "far-thigh": [
+                  19,
+                  19
+                ],
+                "far-shin": [
+                  19,
+                  24
+                ],
+                "far-foot": [
+                  19,
+                  27
+                ],
+                "far-upper-arm": [
+                  21,
+                  12
+                ],
+                "far-forearm": [
+                  23,
+                  16
+                ],
+                "far-hand": [
+                  21,
+                  21
+                ],
+                "near-thigh": [
+                  13,
+                  19
+                ],
+                "near-shin": [
+                  13,
+                  24
+                ],
+                "near-foot": [
+                  13,
+                  27
+                ],
+                "near-upper-arm": [
+                  10,
+                  12
+                ],
+                "near-forearm": [
+                  9,
+                  16
+                ],
+                "near-hand": [
+                  10,
+                  21
+                ]
+              },
+              "rigLayers": [
+                {
+                  "layerName": "Far thigh",
+                  "layerId": "4895ab35-c3b",
+                  "boneId": "far-thigh"
+                },
+                {
+                  "layerName": "Far shin",
+                  "layerId": "d415ed5b-c23",
+                  "boneId": "far-shin"
+                },
+                {
+                  "layerName": "Far boot",
+                  "layerId": "78d085e8-d16",
+                  "boneId": "far-foot"
+                },
+                {
+                  "layerName": "Near thigh",
+                  "layerId": "fa6daea3-a4a",
+                  "boneId": "near-thigh"
+                },
+                {
+                  "layerName": "Near shin",
+                  "layerId": "65204ebc-8b6",
+                  "boneId": "near-shin"
+                },
+                {
+                  "layerName": "Near boot",
+                  "layerId": "25286c46-518",
+                  "boneId": "near-foot"
+                },
+                {
+                  "layerName": "Far upper arm",
+                  "layerId": "80d5a207-776",
+                  "boneId": "far-upper-arm"
+                },
+                {
+                  "layerName": "Far forearm",
+                  "layerId": "91172932-31f",
+                  "boneId": "far-forearm"
+                },
+                {
+                  "layerName": "Far hand",
+                  "layerId": "b3b4eded-56f",
+                  "boneId": "far-hand"
+                },
+                {
+                  "layerName": "Torso",
+                  "layerId": "aa525cde-6e2",
+                  "boneId": "torso"
+                },
+                {
+                  "layerName": "Near upper arm",
+                  "layerId": "4987ec45-bf9",
+                  "boneId": "near-upper-arm"
+                },
+                {
+                  "layerName": "Near forearm",
+                  "layerId": "9ebee3d3-b0c",
+                  "boneId": "near-forearm"
+                },
+                {
+                  "layerName": "Near hand",
+                  "layerId": "c57a05d0-f87",
+                  "boneId": "near-hand"
+                },
+                {
+                  "layerName": "Neck",
+                  "layerId": "666b69d5-2f4",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Head",
+                  "layerId": "3e7d3b96-cd8",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Hair",
+                  "layerId": "d09bdb6c-565",
+                  "boneId": "head"
+                }
+              ],
+              "nativeRestPNGHash": "91fb5af2e5b2170623b3c023b485a733f6fd50b64aa9f788563ba0d22748abfc",
+              "artExact": true,
+              "steps": 33,
+              "groupAssetId": "af77cf78-0f7"
+            },
+            "right": {
+              "sourceId": "95d15cb4-efe",
+              "assetId": "1c8bd89b-680",
+              "joints": {
+                "root": [
+                  16,
+                  29
+                ],
+                "hips": [
+                  16,
+                  19
+                ],
+                "torso": [
+                  16,
+                  13
+                ],
+                "head": [
+                  16,
+                  6
+                ],
+                "far-thigh": [
+                  18,
+                  19
+                ],
+                "far-shin": [
+                  18,
+                  22
+                ],
+                "far-foot": [
+                  18,
+                  25
+                ],
+                "far-upper-arm": [
+                  18,
+                  12
+                ],
+                "far-forearm": [
+                  17,
+                  16
+                ],
+                "far-hand": [
+                  18,
+                  20
+                ],
+                "near-thigh": [
+                  13,
+                  19
+                ],
+                "near-shin": [
+                  13,
+                  24
+                ],
+                "near-foot": [
+                  13,
+                  27
+                ],
+                "near-upper-arm": [
+                  14,
+                  13
+                ],
+                "near-forearm": [
+                  13,
+                  16
+                ],
+                "near-hand": [
+                  14,
+                  21
+                ]
+              },
+              "rigLayers": [
+                {
+                  "layerName": "Far thigh",
+                  "layerId": "0016ad87-dff",
+                  "boneId": "far-thigh"
+                },
+                {
+                  "layerName": "Far shin",
+                  "layerId": "ac9bc5d6-25e",
+                  "boneId": "far-shin"
+                },
+                {
+                  "layerName": "Far boot",
+                  "layerId": "5ff8879b-9e4",
+                  "boneId": "far-foot"
+                },
+                {
+                  "layerName": "Near thigh",
+                  "layerId": "28cac421-13f",
+                  "boneId": "near-thigh"
+                },
+                {
+                  "layerName": "Near shin",
+                  "layerId": "43325719-3c5",
+                  "boneId": "near-shin"
+                },
+                {
+                  "layerName": "Near boot",
+                  "layerId": "64da31b2-dda",
+                  "boneId": "near-foot"
+                },
+                {
+                  "layerName": "Far upper arm",
+                  "layerId": "3d4ff230-fd3",
+                  "boneId": "far-upper-arm"
+                },
+                {
+                  "layerName": "Far forearm",
+                  "layerId": "2a24bf4c-c28",
+                  "boneId": "far-forearm"
+                },
+                {
+                  "layerName": "Far hand",
+                  "layerId": "9d96d7f5-cfd",
+                  "boneId": "far-hand"
+                },
+                {
+                  "layerName": "Torso",
+                  "layerId": "b37c203c-222",
+                  "boneId": "torso"
+                },
+                {
+                  "layerName": "Near upper arm",
+                  "layerId": "ecc0fb82-f81",
+                  "boneId": "near-upper-arm"
+                },
+                {
+                  "layerName": "Near forearm",
+                  "layerId": "1a9ae0b6-ac4",
+                  "boneId": "near-forearm"
+                },
+                {
+                  "layerName": "Near hand",
+                  "layerId": "1424bed8-7fd",
+                  "boneId": "near-hand"
+                },
+                {
+                  "layerName": "Neck",
+                  "layerId": "caa9ece0-041",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Head",
+                  "layerId": "40e47fb9-87e",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Hair",
+                  "layerId": "ea1d7ee4-7e8",
+                  "boneId": "head"
+                }
+              ],
+              "nativeRestPNGHash": "6da98345b120a0c25b706db32b9a0da766d56817e8bde22db344773f2542b3a6",
+              "artExact": true,
+              "steps": 33,
+              "groupAssetId": "bb6d7c78-925"
+            },
+            "left": {
+              "sourceId": "abf3c1d3-cb0",
+              "assetId": "1b1877be-644",
+              "joints": {
+                "root": [
+                  16,
+                  29
+                ],
+                "hips": [
+                  15,
+                  19
+                ],
+                "torso": [
+                  15,
+                  13
+                ],
+                "head": [
+                  15,
+                  6
+                ],
+                "far-thigh": [
+                  13,
+                  19
+                ],
+                "far-shin": [
+                  13,
+                  22
+                ],
+                "far-foot": [
+                  13,
+                  25
+                ],
+                "far-upper-arm": [
+                  13,
+                  12
+                ],
+                "far-forearm": [
+                  14,
+                  16
+                ],
+                "far-hand": [
+                  13,
+                  20
+                ],
+                "near-thigh": [
+                  18,
+                  19
+                ],
+                "near-shin": [
+                  18,
+                  24
+                ],
+                "near-foot": [
+                  18,
+                  27
+                ],
+                "near-upper-arm": [
+                  17,
+                  13
+                ],
+                "near-forearm": [
+                  18,
+                  16
+                ],
+                "near-hand": [
+                  17,
+                  21
+                ]
+              },
+              "rigLayers": [
+                {
+                  "layerName": "Far thigh",
+                  "layerId": "6ef77396-6a7",
+                  "boneId": "far-thigh"
+                },
+                {
+                  "layerName": "Far shin",
+                  "layerId": "9fb1baae-ddd",
+                  "boneId": "far-shin"
+                },
+                {
+                  "layerName": "Far boot",
+                  "layerId": "80058425-088",
+                  "boneId": "far-foot"
+                },
+                {
+                  "layerName": "Near thigh",
+                  "layerId": "8cfc95e5-f32",
+                  "boneId": "near-thigh"
+                },
+                {
+                  "layerName": "Near shin",
+                  "layerId": "3979b352-83d",
+                  "boneId": "near-shin"
+                },
+                {
+                  "layerName": "Near boot",
+                  "layerId": "3a520f2f-75f",
+                  "boneId": "near-foot"
+                },
+                {
+                  "layerName": "Far upper arm",
+                  "layerId": "a1b6f153-429",
+                  "boneId": "far-upper-arm"
+                },
+                {
+                  "layerName": "Far forearm",
+                  "layerId": "4325ac38-bf2",
+                  "boneId": "far-forearm"
+                },
+                {
+                  "layerName": "Far hand",
+                  "layerId": "3b5d1ffb-9cb",
+                  "boneId": "far-hand"
+                },
+                {
+                  "layerName": "Torso",
+                  "layerId": "257c42c1-4fb",
+                  "boneId": "torso"
+                },
+                {
+                  "layerName": "Near upper arm",
+                  "layerId": "a60d3e14-a7a",
+                  "boneId": "near-upper-arm"
+                },
+                {
+                  "layerName": "Near forearm",
+                  "layerId": "bbdbb66d-f25",
+                  "boneId": "near-forearm"
+                },
+                {
+                  "layerName": "Near hand",
+                  "layerId": "508748af-3ea",
+                  "boneId": "near-hand"
+                },
+                {
+                  "layerName": "Neck",
+                  "layerId": "ef40475c-118",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Head",
+                  "layerId": "1f5bdba4-e47",
+                  "boneId": "head"
+                },
+                {
+                  "layerName": "Hair",
+                  "layerId": "92f44cd8-bb0",
+                  "boneId": "head"
+                }
+              ],
+              "nativeRestPNGHash": "c47ad6c5dd5ad1aeb5efdd55c19696758a91495e604490d71dea12c16b5b6d0a",
+              "artExact": true,
+              "steps": 33,
+              "groupAssetId": "7c7f1eec-8c7"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

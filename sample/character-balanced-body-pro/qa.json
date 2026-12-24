@@ -1,0 +1,893 @@
+{
+  "sourceAndLinkedRenders": 64,
+  "sourceLayers": 512,
+  "frontBackVisibleBoots": 32,
+  "frontBackVisibleThighs": 32,
+  "exactSideMirrors": 8,
+  "records": [
+    {
+      "id": "compact-1x1",
+      "views": {
+        "down": {
+          "mannequin": {
+            "bounds": {
+              "x": 3,
+              "y": 1,
+              "w": 10,
+              "h": 14
+            },
+            "partVisibility": {
+              "Far thigh": 2,
+              "Far shin": 3,
+              "Far boot": 6,
+              "Near thigh": 3,
+              "Near shin": 3,
+              "Near boot": 6,
+              "Far upper arm": 3,
+              "Far forearm": 1,
+              "Far hand": 4,
+              "Torso": 26,
+              "Near upper arm": 4,
+              "Near forearm": 2,
+              "Near hand": 4,
+              "Neck": 2,
+              "Head": 24,
+              "Hair": 12
+            }
+          },
+          "dressed": {
+            "bounds": {
+              "x": 3,
+              "y": 1,
+              "w": 10,
+              "h": 14
+            },
+            "partVisibility": {
+              "Far thigh": 2,
+              "Far shin": 3,
+              "Far boot": 6,
+              "Near thigh": 3,
+              "Near shin": 3,
+              "Near boot": 6,
+              "Far upper arm": 3,
+              "Far forearm": 1,
+              "Far hand": 4,
+              "Torso": 26,
+              "Near upper arm": 4,
+              "Near forearm": 2,
+              "Near hand": 4,
+              "Neck": 2,
+              "Head": 24,
+              "Hair": 12
+            }
+          }
+        },
+        "up": {
+          "mannequin": {
+            "bounds": {
+              "x": 3,
+              "y": 1,
+              "w": 10,
+              "h": 14
+            },
+            "partVisibility": {
+              "Far thigh": 3,
+              "Far shin": 3,
+              "Far boot": 6,
+              "Near thigh": 2,
+              "Near shin": 3,
+              "Near boot": 6,
+              "Far upper arm": 3,
+              "Far forearm": 1,
+              "Far hand": 4,
+              "Torso": 26,
+              "Near upper arm": 4,
+              "Near forearm": 2,
+              "Near hand": 4,
+              "Neck": 2,
+              "Head": 0,
+              "Hair": 36
+            }
+          },
+          "dressed": {
+            "bounds": {
+              "x": 3,
+              "y": 1,
+              "w": 10,
+              "h": 14
+            },
+            "partVisibility": {
+              "Far thigh": 3,
+              "Far shin": 3,
+              "Far boot": 6,
+              "Near thigh": 2,
+              "Near shin": 3,
+              "Near boot": 6,
+              "Far upper arm": 3,
+              "Far forearm": 1,
+              "Far hand": 4,
+              "Torso": 26,
+              "Near upper arm": 4,
+              "Near forearm": 2,
+              "Near hand": 4,
+              "Neck": 2,
+              "Head": 0,
+              "Hair": 36
+            }
+          }
+        },
+        "right": {
+          "mannequin": {
+            "bounds": {
+              "x": 5,
+              "y": 1,
+              "w": 7,
+              "h": 14
+            },
+            "partVisibility": {
+              "Far thigh": 0,
+              "Far shin": 2,
+              "Far boot": 6,
+              "Near thigh": 2,
+              "Near shin": 2,
+              "Near boot": 6,
+              "Far upper arm": 1,
+              "Far forearm": 0,
+              "Far hand": 1,
+              "Torso": 8,
+              "Near upper arm": 3,
+              "Near forearm": 2,
+              "Near hand": 4,
+              "Neck": 2,
+              "Head": 20,
+              "Hair": 10
+            }
+          },
+          "dressed": {
+            "bounds": {
+              "x": 5,
+              "y": 1,
+              "w": 7,
+              "h": 14
+            },
+            "partVisibility": {
+              "Far thigh": 0,
+              "Far shin": 2,
+              "Far boot": 6,
+              "Near thigh": 2,
+              "Near shin": 2,
+              "Near boot": 6,
+              "Far upper arm": 1,
+              "Far forearm": 0,
+              "Far hand": 1,
+              "Torso": 8,
+              "Near upper arm": 3,
+              "Near forearm": 2,
+              "Near hand": 4,
+              "Neck": 2,
+              "Head": 20,
+              "Hair": 10
+            }
+          }
+        },
+        "left": {
+          "mannequin": {
+            "bounds": {
+              "x": 4,
+              "y": 1,
+              "w": 7,
+              "h": 14
+            },
+            "partVisibility": {
+              "Far thigh": 0,
+              "Far shin": 2,
+              "Far boot": 6,
+              "Near thigh": 2,
+              "Near shin": 2,
+              "Near boot": 6,
+              "Far upper arm": 1,
+              "Far forearm": 0,
+              "Far hand": 1,
+              "Torso": 8,
+              "Near upper arm": 3,
+              "Near forearm": 2,
+              "Near hand": 4,
+              "Neck": 2,
+              "Head": 20,
+              "Hair": 10
+            }
+          },
+          "dressed": {
+            "bounds": {
+              "x": 4,
+              "y": 1,
+              "w": 7,
+              "h": 14
+            },
+            "partVisibility": {
+              "Far thigh": 0,
+              "Far shin": 2,
+              "Far boot": 6,
+              "Near thigh": 2,
+              "Near shin": 2,
+              "Near boot": 6,
+              "Far upper arm": 1,
+              "Far forearm": 0,
+              "Far hand": 1,
+              "Torso": 8,
+              "Near upper arm": 3,
+              "Near forearm": 2,
+              "Near hand": 4,
+              "Neck": 2,
+              "Head": 20,
+              "Hair": 10
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "adult-1x2",
+      "views": {
+        "down": {
+          "mannequin": {
+            "bounds": {
+              "x": 0,
+              "y": 3,
+              "w": 15,
+              "h": 27
+            },
+            "partVisibility": {
+              "Far thigh": 12,
+              "Far shin": 9,
+              "Far boot": 10,
+              "Near thigh": 12,
+              "Near shin": 9,
+              "Near boot": 10,
+              "Far upper arm": 11,
+              "Far forearm": 8,
+              "Far hand": 4,
+              "Torso": 72,
+              "Near upper arm": 13,
+              "Near forearm": 8,
+              "Near hand": 4,
+              "Neck": 4,
+              "Head": 45,
+              "Hair": 24
+            }
+          },
+          "dressed": {
+            "bounds": {
+              "x": 0,
+              "y": 3,
+              "w": 15,
+              "h": 27
+            },
+            "partVisibility": {
+              "Far thigh": 12,
+              "Far shin": 9,
+              "Far boot": 10,
+              "Near thigh": 12,
+              "Near shin": 9,
+              "Near boot": 10,
+              "Far upper arm": 11,
+              "Far forearm": 8,
+              "Far hand": 4,
+              "Torso": 72,
+              "Near upper arm": 13,
+              "Near forearm": 8,
+              "Near hand": 4,
+              "Neck": 4,
+              "Head": 45,
+              "Hair": 24
+            }
+          }
+        },
+        "up": {
+          "mannequin": {
+            "bounds": {
+              "x": 0,
+              "y": 3,
+              "w": 15,
+              "h": 27
+            },
+            "partVisibility": {
+              "Far thigh": 12,
+              "Far shin": 9,
+              "Far boot": 10,
+              "Near thigh": 12,
+              "Near shin": 9,
+              "Near boot": 10,
+              "Far upper arm": 6,
+              "Far forearm": 5,
+              "Far hand": 3,
+              "Torso": 81,
+              "Near upper arm": 13,
+              "Near forearm": 8,
+              "Near hand": 4,
+              "Neck": 4,
+              "Head": 0,
+              "Hair": 69
+            }
+          },
+          "dressed": {
+            "bounds": {
+              "x": 0,
+              "y": 3,
+              "w": 15,
+              "h": 27
+            },
+            "partVisibility": {
+              "Far thigh": 12,
+              "Far shin": 9,
+              "Far boot": 10,
+              "Near thigh": 12,
+              "Near shin": 9,
+              "Near boot": 10,
+              "Far upper arm": 6,
+              "Far forearm": 5,
+              "Far hand": 3,
+              "Torso": 81,
+              "Near upper arm": 13,
+              "Near forearm": 8,
+              "Near hand": 4,
+              "Neck": 4,
+              "Head": 0,
+              "Hair": 69
+            }
+          }
+        },
+        "right": {
+          "mannequin": {
+            "bounds": {
+              "x": 4,
+              "y": 3,
+              "w": 9,
+              "h": 27
+            },
+            "partVisibility": {
+              "Far thigh": 4,
+              "Far shin": 6,
+              "Far boot": 10,
+              "Near thigh": 9,
+              "Near shin": 6,
+              "Near boot": 10,
+              "Far upper arm": 2,
+              "Far forearm": 0,
+              "Far hand": 1,
+              "Torso": 35,
+              "Near upper arm": 10,
+              "Near forearm": 8,
+              "Near hand": 4,
+              "Neck": 4,
+              "Head": 38,
+              "Hair": 24
+            }
+          },
+          "dressed": {
+            "bounds": {
+              "x": 4,
+              "y": 3,
+              "w": 9,
+              "h": 27
+            },
+            "partVisibility": {
+              "Far thigh": 4,
+              "Far shin": 6,
+              "Far boot": 10,
+              "Near thigh": 9,
+              "Near shin": 6,
+              "Near boot": 10,
+              "Far upper arm": 2,
+              "Far forearm": 0,
+              "Far hand": 1,
+              "Torso": 35,
+              "Near upper arm": 10,
+              "Near forearm": 8,
+              "Near hand": 4,
+              "Neck": 4,
+              "Head": 38,
+              "Hair": 24
+            }
+          }
+        },
+        "left": {
+          "mannequin": {
+            "bounds": {
+              "x": 3,
+              "y": 3,
+              "w": 9,
+              "h": 27
+            },
+            "partVisibility": {
+              "Far thigh": 4,
+              "Far shin": 6,
+              "Far boot": 10,
+              "Near thigh": 9,
+              "Near shin": 6,
+              "Near boot": 10,
+              "Far upper arm": 2,
+              "Far forearm": 0,
+              "Far hand": 1,
+              "Torso": 35,
+              "Near upper arm": 10,
+              "Near forearm": 8,
+              "Near hand": 4,
+              "Neck": 4,
+              "Head": 38,
+              "Hair": 24
+            }
+          },
+          "dressed": {
+            "bounds": {
+              "x": 3,
+              "y": 3,
+              "w": 9,
+              "h": 27
+            },
+            "partVisibility": {
+              "Far thigh": 4,
+              "Far shin": 6,
+              "Far boot": 10,
+              "Near thigh": 9,
+              "Near shin": 6,
+              "Near boot": 10,
+              "Far upper arm": 2,
+              "Far forearm": 0,
+              "Far hand": 1,
+              "Torso": 35,
+              "Near upper arm": 10,
+              "Near forearm": 8,
+              "Near hand": 4,
+              "Neck": 4,
+              "Head": 38,
+              "Hair": 24
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "adult-2x2",
+      "views": {
+        "down": {
+          "mannequin": {
+            "bounds": {
+              "x": 5,
+              "y": 3,
+              "w": 21,
+              "h": 27
+            },
+            "partVisibility": {
+              "Far thigh": 13,
+              "Far shin": 15,
+              "Far boot": 16,
+              "Near thigh": 13,
+              "Near shin": 15,
+              "Near boot": 16,
+              "Far upper arm": 11,
+              "Far forearm": 11,
+              "Far hand": 6,
+              "Torso": 138,
+              "Near upper arm": 15,
+              "Near forearm": 12,
+              "Near hand": 6,
+              "Neck": 4,
+              "Head": 63,
+              "Hair": 33
+            }
+          },
+          "dressed": {
+            "bounds": {
+              "x": 5,
+              "y": 3,
+              "w": 21,
+              "h": 27
+            },
+            "partVisibility": {
+              "Far thigh": 13,
+              "Far shin": 15,
+              "Far boot": 16,
+              "Near thigh": 13,
+              "Near shin": 15,
+              "Near boot": 16,
+              "Far upper arm": 11,
+              "Far forearm": 11,
+              "Far hand": 6,
+              "Torso": 138,
+              "Near upper arm": 15,
+              "Near forearm": 12,
+              "Near hand": 6,
+              "Neck": 4,
+              "Head": 63,
+              "Hair": 33
+            }
+          }
+        },
+        "up": {
+          "mannequin": {
+            "bounds": {
+              "x": 5,
+              "y": 3,
+              "w": 21,
+              "h": 27
+            },
+            "partVisibility": {
+              "Far thigh": 13,
+              "Far shin": 15,
+              "Far boot": 16,
+              "Near thigh": 13,
+              "Near shin": 15,
+              "Near boot": 16,
+              "Far upper arm": 11,
+              "Far forearm": 11,
+              "Far hand": 6,
+              "Torso": 138,
+              "Near upper arm": 15,
+              "Near forearm": 12,
+              "Near hand": 6,
+              "Neck": 4,
+              "Head": 0,
+              "Hair": 96
+            }
+          },
+          "dressed": {
+            "bounds": {
+              "x": 5,
+              "y": 3,
+              "w": 21,
+              "h": 27
+            },
+            "partVisibility": {
+              "Far thigh": 13,
+              "Far shin": 15,
+              "Far boot": 16,
+              "Near thigh": 13,
+              "Near shin": 15,
+              "Near boot": 16,
+              "Far upper arm": 11,
+              "Far forearm": 11,
+              "Far hand": 6,
+              "Torso": 138,
+              "Near upper arm": 15,
+              "Near forearm": 12,
+              "Near hand": 6,
+              "Neck": 4,
+              "Head": 0,
+              "Hair": 96
+            }
+          }
+        },
+        "right": {
+          "mannequin": {
+            "bounds": {
+              "x": 10,
+              "y": 3,
+              "w": 13,
+              "h": 27
+            },
+            "partVisibility": {
+              "Far thigh": 0,
+              "Far shin": 12,
+              "Far boot": 16,
+              "Near thigh": 8,
+              "Near shin": 12,
+              "Near boot": 16,
+              "Far upper arm": 0,
+              "Far forearm": 0,
+              "Far hand": 0,
+              "Torso": 85,
+              "Near upper arm": 11,
+              "Near forearm": 12,
+              "Near hand": 6,
+              "Neck": 4,
+              "Head": 56,
+              "Hair": 33
+            }
+          },
+          "dressed": {
+            "bounds": {
+              "x": 10,
+              "y": 3,
+              "w": 13,
+              "h": 27
+            },
+            "partVisibility": {
+              "Far thigh": 0,
+              "Far shin": 12,
+              "Far boot": 16,
+              "Near thigh": 8,
+              "Near shin": 12,
+              "Near boot": 16,
+              "Far upper arm": 0,
+              "Far forearm": 0,
+              "Far hand": 0,
+              "Torso": 85,
+              "Near upper arm": 11,
+              "Near forearm": 12,
+              "Near hand": 6,
+              "Neck": 4,
+              "Head": 56,
+              "Hair": 33
+            }
+          }
+        },
+        "left": {
+          "mannequin": {
+            "bounds": {
+              "x": 9,
+              "y": 3,
+              "w": 13,
+              "h": 27
+            },
+            "partVisibility": {
+              "Far thigh": 0,
+              "Far shin": 12,
+              "Far boot": 16,
+              "Near thigh": 8,
+              "Near shin": 12,
+              "Near boot": 16,
+              "Far upper arm": 0,
+              "Far forearm": 0,
+              "Far hand": 0,
+              "Torso": 85,
+              "Near upper arm": 11,
+              "Near forearm": 12,
+              "Near hand": 6,
+              "Neck": 4,
+              "Head": 56,
+              "Hair": 33
+            }
+          },
+          "dressed": {
+            "bounds": {
+              "x": 9,
+              "y": 3,
+              "w": 13,
+              "h": 27
+            },
+            "partVisibility": {
+              "Far thigh": 0,
+              "Far shin": 12,
+              "Far boot": 16,
+              "Near thigh": 8,
+              "Near shin": 12,
+              "Near boot": 16,
+              "Far upper arm": 0,
+              "Far forearm": 0,
+              "Far hand": 0,
+              "Torso": 85,
+              "Near upper arm": 11,
+              "Near forearm": 12,
+              "Near hand": 6,
+              "Neck": 4,
+              "Head": 56,
+              "Hair": 33
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lean-2x2",
+      "views": {
+        "down": {
+          "mannequin": {
+            "bounds": {
+              "x": 7,
+              "y": 2,
+              "w": 17,
+              "h": 28
+            },
+            "partVisibility": {
+              "Far thigh": 16,
+              "Far shin": 12,
+              "Far boot": 13,
+              "Near thigh": 15,
+              "Near shin": 12,
+              "Near boot": 13,
+              "Far upper arm": 11,
+              "Far forearm": 8,
+              "Far hand": 4,
+              "Torso": 89,
+              "Near upper arm": 13,
+              "Near forearm": 8,
+              "Near hand": 4,
+              "Neck": 4,
+              "Head": 68,
+              "Hair": 30
+            }
+          },
+          "dressed": {
+            "bounds": {
+              "x": 7,
+              "y": 2,
+              "w": 17,
+              "h": 28
+            },
+            "partVisibility": {
+              "Far thigh": 16,
+              "Far shin": 12,
+              "Far boot": 13,
+              "Near thigh": 15,
+              "Near shin": 12,
+              "Near boot": 13,
+              "Far upper arm": 11,
+              "Far forearm": 8,
+              "Far hand": 4,
+              "Torso": 89,
+              "Near upper arm": 13,
+              "Near forearm": 8,
+              "Near hand": 4,
+              "Neck": 4,
+              "Head": 68,
+              "Hair": 30
+            }
+          }
+        },
+        "up": {
+          "mannequin": {
+            "bounds": {
+              "x": 7,
+              "y": 2,
+              "w": 17,
+              "h": 28
+            },
+            "partVisibility": {
+              "Far thigh": 15,
+              "Far shin": 12,
+              "Far boot": 13,
+              "Near thigh": 16,
+              "Near shin": 12,
+              "Near boot": 13,
+              "Far upper arm": 6,
+              "Far forearm": 6,
+              "Far hand": 3,
+              "Torso": 97,
+              "Near upper arm": 13,
+              "Near forearm": 8,
+              "Near hand": 4,
+              "Neck": 4,
+              "Head": 0,
+              "Hair": 98
+            }
+          },
+          "dressed": {
+            "bounds": {
+              "x": 7,
+              "y": 2,
+              "w": 17,
+              "h": 28
+            },
+            "partVisibility": {
+              "Far thigh": 15,
+              "Far shin": 12,
+              "Far boot": 13,
+              "Near thigh": 16,
+              "Near shin": 12,
+              "Near boot": 13,
+              "Far upper arm": 6,
+              "Far forearm": 6,
+              "Far hand": 3,
+              "Torso": 97,
+              "Near upper arm": 13,
+              "Near forearm": 8,
+              "Near hand": 4,
+              "Neck": 4,
+              "Head": 0,
+              "Hair": 98
+            }
+          }
+        },
+        "right": {
+          "mannequin": {
+            "bounds": {
+              "x": 11,
+              "y": 2,
+              "w": 11,
+              "h": 28
+            },
+            "partVisibility": {
+              "Far thigh": 5,
+              "Far shin": 9,
+              "Far boot": 13,
+              "Near thigh": 12,
+              "Near shin": 9,
+              "Near boot": 13,
+              "Far upper arm": 0,
+              "Far forearm": 0,
+              "Far hand": 0,
+              "Torso": 62,
+              "Near upper arm": 10,
+              "Near forearm": 8,
+              "Near hand": 4,
+              "Neck": 4,
+              "Head": 59,
+              "Hair": 30
+            }
+          },
+          "dressed": {
+            "bounds": {
+              "x": 11,
+              "y": 2,
+              "w": 11,
+              "h": 28
+            },
+            "partVisibility": {
+              "Far thigh": 5,
+              "Far shin": 9,
+              "Far boot": 13,
+              "Near thigh": 12,
+              "Near shin": 9,
+              "Near boot": 13,
+              "Far upper arm": 0,
+              "Far forearm": 0,
+              "Far hand": 0,
+              "Torso": 62,
+              "Near upper arm": 10,
+              "Near forearm": 8,
+              "Near hand": 4,
+              "Neck": 4,
+              "Head": 59,
+              "Hair": 30
+            }
+          }
+        },
+        "left": {
+          "mannequin": {
+            "bounds": {
+              "x": 10,
+              "y": 2,
+              "w": 11,
+              "h": 28
+            },
+            "partVisibility": {
+              "Far thigh": 5,
+              "Far shin": 9,
+              "Far boot": 13,
+              "Near thigh": 12,
+              "Near shin": 9,
+              "Near boot": 13,
+              "Far upper arm": 0,
+              "Far forearm": 0,
+              "Far hand": 0,
+              "Torso": 62,
+              "Near upper arm": 10,
+              "Near forearm": 8,
+              "Near hand": 4,
+              "Neck": 4,
+              "Head": 59,
+              "Hair": 30
+            }
+          },
+          "dressed": {
+            "bounds": {
+              "x": 10,
+              "y": 2,
+              "w": 11,
+              "h": 28
+            },
+            "partVisibility": {
+              "Far thigh": 5,
+              "Far shin": 9,
+              "Far boot": 13,
+              "Near thigh": 12,
+              "Near shin": 9,
+              "Near boot": 13,
+              "Far upper arm": 0,
+              "Far forearm": 0,
+              "Far hand": 0,
+              "Torso": 62,
+              "Near upper arm": 10,
+              "Near forearm": 8,
+              "Near hand": 4,
+              "Neck": 4,
+              "Head": 59,
+              "Hair": 30
+            }
+          }
+        }
+      }
+    }
+  ]
+}
