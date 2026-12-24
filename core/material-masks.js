@@ -11,7 +11,7 @@ export const materialMasksSchema=z.array(z.strictObject({id,name,mask:hash})).ma
   if(new Set(rs.map(r=>r.id)).size!==rs.length||new Set(rs.map(r=>r.name.toLowerCase())).size!==rs.length)
     ctx.addIssue({code:'custom',message:'Duplicate named material mask'})
 })
-const recipe={...asset,layerIds:z.array(id).min(1).max(8),colors:z.array(rgb).min(1).max(48),
+const recipe={...asset,layerIds:z.array(id).min(1).max(8),colors:z.array(rgb).min(1).max(256),
   seeds:z.array(point).min(1).max(16).optional(),combine:z.enum(['replace','add','subtract','intersect']).default('replace')}
 const example={assetId:'drawing',layerIds:['ink'],colors:['#664432','#aa7755'],seeds:[[10,10]]}
 function target(p,assetId){
@@ -83,7 +83,7 @@ function plan(c,o){
   return {a,mask,composite,fingerprint,selectedPixels,candidatePixels,protectedPixels}
 }
 function metrics(r){return {fingerprint:r.fingerprint,selectedPixels:r.selectedPixels,candidatePixels:r.candidatePixels,protectedPixels:r.protectedPixels}}
-register('material_masks.preview','Preview a positive editable canvas mask using exact visible opaque RGB contributed by the chosen aligned layers. Optional four-connected seeds, selection boolean operations, protected pixels excluded. Conservative: identical underneath pixels are omitted. No semantic material inference or edits.',recipe,example,(c,o)=>{
+register('material_masks.preview','Preview a positive editable canvas mask using up to 256 exact visible opaque RGB colors contributed by the chosen aligned layers. Optional four-connected seeds, selection boolean operations, protected pixels excluded. Conservative: identical underneath pixels are omitted. No semantic material inference or edits.',recipe,example,(c,o)=>{
   const r=plan(c,o), overlay={...r.composite,data:Buffer.from(r.composite.data)}
   for(let i=0;i<overlay.data.length;i+=4)if(r.mask.data[i+3]){
     const visible=overlay.data[i+3]>0

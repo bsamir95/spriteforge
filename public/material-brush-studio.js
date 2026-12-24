@@ -37,8 +37,10 @@ export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersio
    },rect(r){guides.replaceChildren();const n=el('span');n.className='material-crop';Object.assign(n.style,{left:r.x/w*100+'%',top:r.y/h*100+'%',width:r.width/w*100+'%',height:r.height/h*100+'%'});guides.append(n)}}
  }
  const chooseZoom=(label,view,width,height)=>{const z=select([['1','1×'],['2','2×'],['4','4×'],['8','8×']],Math.max(width,height)<=64?4:Math.max(width,height)<=128?2:1);z.onchange=()=>view.zoom(Number(z.value));return {z,field:field(label,z)}}
- const chooseMaskColors=txt(''),maskName=txt(t('Material area')),seedToggle=Object.assign(el('input'),{type:'checkbox',checked:true}),combine=select([['replace','Replace current selection'],['add','Add to current selection'],['subtract','Subtract from selection'],['intersect','Intersect with selection']],'replace')
- maskName.maxLength=64;chooseMaskColors.maxLength=384
+ const chooseMaskColors=Object.assign(el('textarea'),{rows:3,maxLength:4096,spellcheck:false}),maskName=txt(t('Material area')),seedToggle=Object.assign(el('input'),{type:'checkbox',checked:true}),combine=select([['replace','Replace current selection'],['add','Add to current selection'],['subtract','Subtract from selection'],['intersect','Intersect with selection']],'replace')
+ maskName.maxLength=64;chooseMaskColors.style.cssText='width:100%;min-height:64px;resize:vertical;font-family:monospace'
+ const maskColorHelp=el('p','Up to 256 exact mask colors. Paste HEX values separated by spaces, commas or new lines. Stamp and relief colors remain separate (up to 16).');maskColorHelp.id='material-mask-color-help';maskColorHelp.className='muted';chooseMaskColors.setAttribute('aria-describedby',maskColorHelp.id)
+ function seedBrushColors(){const colors=parseColors(chooseMaskColors.value);if(colors.length<=16&&colors.every(rgb))brushColors.value=colors.join(', ')}
  const maskLayerList=el('div');maskLayerList.className='modular-layers'
  for(const l of asset.layers.filter(l=>sourceLayer(asset,l))){
    const box=Object.assign(el('input'),{type:'checkbox',value:l.id,checked:l.id===layer.id});box.setAttribute('aria-label',l.name);maskLayerList.append(toggle(l.name,box))
@@ -49,8 +51,8 @@ export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersio
      if(d[3]!==255){status.textContent=t('Choose an opaque material pixel.');return}
      const color='#'+[...d.slice(0,3)].map(v=>v.toString(16).padStart(2,'0')).join('')
      const values=parseColors(chooseMaskColors.value);if(!values.includes(color))values.push(color)
-     if(values.length>16){status.textContent=t('Choose up to 16 exact base colors.');return}
-     chooseMaskColors.value=values.join(', ');brushColors.value=chooseMaskColors.value
+     if(values.length>256){status.textContent=t('Choose 1–256 exact mask colors.');return}
+     chooseMaskColors.value=values.join(', ');seedBrushColors()
      if(seedToggle.checked&&!seeds.some(([a,b])=>a===x&&b===y)){if(seeds.length>=16){status.textContent=t('Choose up to 16 seed pixels.');return}seeds.push([x,y])}
      dirtyMask();maskView.mark(seeds);seedInfo.textContent=t('Seed pixels: {count}.',{count:seeds.length})
    }catch(e){status.textContent=t(e.message??String(e))}
@@ -67,7 +69,7 @@ export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersio
  }
  const previewMask=button('Preview material mask',()=>safe(async()=>{
    dirtyMask();verify();const colors=parseColors(chooseMaskColors.value)
-   if(!colors.length||colors.length>16||colors.some(c=>!rgb(c)))throw Error(t('Choose up to 16 exact base colors.'))
+   if(!colors.length||colors.length>256||colors.some(c=>!rgb(c)))throw Error(t('Choose 1–256 exact mask colors.'))
    const layerIds=[...maskLayerList.querySelectorAll('input:checked')].map(n=>n.value)
    if(!layerIds.length||layerIds.length>8)throw Error(t('Choose 1–8 visible material layers.'))
    if(seedToggle.checked&&!seeds.length)throw Error(t('Click at least one seed pixel, or turn off connected seeds.'))
@@ -99,7 +101,7 @@ export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersio
  savedSelect.onchange=()=>{activateMask.disabled=removeMask.disabled=!savedSelect.value;invalidateRefinement();syncRefinementControls();if(refineDetails.open&&activeSelection&&savedSelect.value)safe(()=>readRefinement(false),refineStatus)}
  const clearSeeds=button('Clear seed pixels',()=>{seeds=[];maskView.mark([]);seedInfo.textContent=t('Seed pixels: {count}.',{count:0});dirtyMask()})
  for(const node of [chooseMaskColors,seedToggle,combine,maskLayerList]){node.addEventListener('input',dirtyMask);node.addEventListener('change',dirtyMask)}
- chooseMaskColors.addEventListener('change',()=>{brushColors.value=chooseMaskColors.value;dirtyBrush()})
+ chooseMaskColors.addEventListener('change',()=>{seedBrushColors();dirtyBrush()})
  seedToggle.addEventListener('change',()=>{maskView.mark(seedToggle.checked?seeds:[]);seedInfo.textContent=t('Seed pixels: {count}.',{count:seedToggle.checked?seeds.length:0})})
  const refineDetails=el('details'),refineStatus=el('p'),refineLegend=el('p')
  refineStatus.setAttribute('role','status');refineStatus.className='muted'
@@ -390,11 +392,11 @@ export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersio
    field('Exact relief base colors',reliefBase),field('Relief ramp source',rampMode),rampField,materialField,rampSwatches,field('Relief light source',lightSource),lightField,
    group(field('Relief depth',depth),field('Height sampling radius (px)',radius),field('Maximum ramp steps',maxSteps),field('Slope threshold (%)',threshold)),reliefActions,reliefPictures)
  const tabMask=button('1. Material mask',()=>showStep('mask')),tabBrush=button('2. Material stamp',()=>showStep('brush')),tabRelief=button('3. Material relief',()=>showStep('relief'))
- function showStep(step){maskStep.hidden=step!=='mask';brushStep.hidden=step!=='brush';reliefStep.hidden=step!=='relief';tabMask.classList.toggle('primary',step==='mask');tabBrush.classList.toggle('primary',step==='brush');tabRelief.classList.toggle('primary',step==='relief');status.textContent='';if(step==='brush')updateSelectionInfo();if(step==='relief'){if(!reliefBase.value)reliefBase.value=chooseMaskColors.value||brushColors.value;refreshGuideAssets();updateRampFields();updateReliefControls()}}
+ function showStep(step){maskStep.hidden=step!=='mask';brushStep.hidden=step!=='brush';reliefStep.hidden=step!=='relief';tabMask.classList.toggle('primary',step==='mask');tabBrush.classList.toggle('primary',step==='brush');tabRelief.classList.toggle('primary',step==='relief');status.textContent='';if(step==='brush')updateSelectionInfo();if(step==='relief'){if(!reliefBase.value){const mask=parseColors(chooseMaskColors.value),brush=parseColors(brushColors.value);if(mask.length&&mask.length<=16&&mask.every(rgb))reliefBase.value=mask.join(', ');else if(brush.length&&brush.length<=16&&brush.every(rgb))reliefBase.value=brush.join(', ')}refreshGuideAssets();updateRampFields();updateReliefControls()}}
  const tabBar=el('div');tabBar.className='modular-part-actions';tabBar.append(tabMask,tabBrush,tabRelief)
  const maskActions=el('div');maskActions.className='modular-part-actions';maskActions.append(previewMask,saveMask)
  const useActions=el('div');useActions.className='modular-part-actions';useActions.append(activateMask,removeMask)
- maskStep.append(el('h3','Define a material area'),el('p','Click exact opaque source pixels to collect RGB colors and optional connected seeds. This is a deterministic mask, not object recognition.'),maskZoom.field,maskView.outer,el('strong','Material layers'),maskLayerList,field('Exact material colors',chooseMaskColors),toggle('Use connected seed pixels',seedToggle),seedInfo,clearSeeds,field('Selection update',combine),field('Material mask name',maskName),maskActions,maskPictures,field('Saved material masks',savedSelect),useActions,refineDetails)
+ maskStep.append(el('h3','Define a material area'),el('p','Click exact opaque source pixels to collect RGB colors and optional connected seeds. This is a deterministic mask, not object recognition.'),maskZoom.field,maskView.outer,el('strong','Material layers'),maskLayerList,field('Exact material colors',chooseMaskColors),maskColorHelp,toggle('Use connected seed pixels',seedToggle),seedInfo,clearSeeds,field('Selection update',combine),field('Material mask name',maskName),maskActions,maskPictures,field('Saved material masks',savedSelect),useActions,refineDetails)
  brushStep.append(el('h3','Stamp native material details'),selectionInfo,presetDetails,el('p','Choose an editable raster stamp from your asset library. Transparent pixels in the native crop leave the target untouched. Create stamps using the normal canvas tools.'),field('Stamp source asset',stampAsset),field('Stamp source layer',stampLayer),stampZoom.field,sourceStamp.outer,group(field('Crop X (px)',sx),field('Crop Y (px)',sy),field('Crop width (px)',sw),field('Crop height (px)',sh)),field('Exact material colors',brushColors),targetZoom.field,targetView.outer,el('p','Click target pixels to define a path. Native dabs repeat at the chosen spacing; the preview shows actual output.'),pathInfo,undoPoint,clearPath,group(field('Stamp spacing (px)',spacing),field('Stamp rotation',rotation),field('Stamp variation',variation),field('Seed',seed),field('Contour margin (px)',margin)),previewBrush,applyBrush,brushPictures)
  const header=el('header');header.className='modular-header';header.append(el('h2','Material brush studio'),button('Close',()=>dialog.close()))
  work.append(tabBar,maskStep,brushStep,reliefStep,status);dialog.append(header,el('p',layer.name),work)

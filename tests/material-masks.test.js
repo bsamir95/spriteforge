@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import fs from 'node:fs'
 import {Engine} from '../core/index.js'
 import {bitmap,color,decode,get,png,set} from '../core/raster.js'
 import {digest} from '../core/store.js'
@@ -72,4 +73,49 @@ test('same-size recolor reuses canvas geometry; all-match and boolean operations
  const saved=run('material_masks.save',{...opts,name:'Wood',fingerprint:review.result.fingerprint,expectedVersion:review.version})
  run('palette.map_layers',{assetId,layerIds:opts.layerIds,mapping:[{from:'#664432',to:'#935d34'}]})
  assert.equal(run('material_masks.activate',{assetId,maskId:saved.result.maskId}).result.selectedPixels,16)
+})
+
+test('149 reviewed RGBs of a genuine external mangrove form one exact 384-pixel named mask; original limits and guards remain',t=>{
+ const e=new Engine(':memory:');t.after(()=>e.store.db.close())
+ const call=(tool,o={})=>{const r=e.call(tool,o);assert.ok(r.ok,r.error?.message);return r}
+ const read=name=>fs.readFileSync(new URL('../sample/reference-visible-surface/'+name,import.meta.url))
+ const source=read('mangrove2.png'),native=decode(source),expected=decode(read('mangrove-reviewed-mask.png')),colors=new Set()
+ let first
+ for(let i=0;i<expected.data.length;i+=4)if(expected.data[i+3]){
+  assert.equal(native.data[i+3],255)
+  colors.add('#'+native.data.subarray(i,i+3).toString('hex'))
+  first??=[(i/4)%native.w,Math.floor(i/(4*native.w))]
+ }
+ assert.equal(colors.size,149)
+ assert.deepEqual([...colors],JSON.parse(read("organic-proof.json").toString("utf8")).reviewedColors)
+ const {assetId,asset}=call('image.import',{name:'Reviewed CC0 mangrove',png:source.toString('base64')}).result
+ const opts={assetId,layerIds:[asset.layers[0].id],colors:[...colors]},before=call('render.preview',{assetId}).result.data
+ const oldHead=e.store.row('woodland').head
+ const subset=opts.colors.slice(0,48),prior=call('material_masks.preview',{...opts,colors:subset}).result,priorMask=decode(Buffer.from(prior.mask,'base64'))
+ let oldCount=0
+ for(let i=0;i<native.data.length;i+=4){
+  const match=native.data[i+3]===255&&subset.includes('#'+native.data.subarray(i,i+3).toString('hex'))
+  assert.equal(priorMask.data[i+3],match?255:0)
+  if(match)oldCount++
+ }
+ assert.equal(prior.selectedPixels,oldCount);assert.ok(oldCount<384)
+ const review=call('material_masks.preview',opts)
+ assert.equal(review.result.selectedPixels,384);assert.deepEqual(decode(Buffer.from(review.result.mask,'base64')),expected)
+ assert.equal(e.store.row('woodland').head,oldHead)
+ const overflow=Array.from({length:257},(_,i)=>'#'+i.toString(16).padStart(6,'0'))
+ assert.equal(e.call('material_masks.preview',{...opts,colors:overflow}).ok,false)
+ assert.equal(e.call('material_masks.save',{...opts,colors:overflow,name:'Too many',expectedVersion:review.version,fingerprint:review.result.fingerprint}).ok,false)
+ assert.equal(e.store.row('woodland').head,oldHead)
+ const saved=call('material_masks.save',{...opts,name:'Reviewed canopy',expectedVersion:review.version,fingerprint:review.result.fingerprint})
+ assert.equal(saved.version,review.version+1);assert.equal(saved.result.masks.length,1);assert.equal(saved.result.masks[0].pixels,384)
+ assert.equal(call('render.preview',{assetId}).result.data,before)
+ assert.equal(e.call('material_masks.save',{...opts,name:'Stale',expectedVersion:review.version,fingerprint:review.result.fingerprint}).error.code,'CONFLICT')
+ call('history.undo');assert.equal(call('material_masks.list',{assetId}).result.masks.length,0)
+ call('selection.create_mask',{assetId,mode:'rectangle',x:first[0],y:first[1],width:1,height:1})
+ call('protected_regions.save',{assetId,name:'Canopy highlight'})
+ const guarded=call('material_masks.preview',opts)
+ const mask=decode(Buffer.from(guarded.result.mask,'base64')),changed=Buffer.from(expected.data)
+ changed.fill(0,(first[1]*native.w+first[0])*4,(first[1]*native.w+first[0])*4+4)
+ assert.equal(guarded.result.selectedPixels,383);assert.deepEqual(mask.data,changed)
+ assert.equal(call('render.preview',{assetId}).result.data,before)
 })
