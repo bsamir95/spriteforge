@@ -57,3 +57,7 @@ node scripts/refine-character-pilots.js <pilot.spriteforge> output/character-rev
 ```
 
 Nəticə: ayrıca layihə nüsxəsi, iki PNG+JSON dəsti, 1× siluet müqayisəsi və `walk-audit.json`. Ölçü 8 px / 760 ms sürətində hər dayaq fazasının **kadr başlanğıclarına** aiddir; bütün mümkün sürətlər, döngələr və kadrlar arasındakı vizual sürüşmə haqqında iddia deyil. Godot veriləndə 16 pilot klipi və bir mövcud suvarma klipi mühərrikdə oxudulur. Real yeni istifadəçi sınağı bu daxili testdən ayrı qalır.
+
+### 24 dekabr — proporsiya və faza qaydası
+
+[Personaj proporsiyası və hərəkət standartı](character-proportion-spec.md): 32px native humanoid pilotu, sadə bədən sxemi əvvəl, 8 kadr contact/down/passing/swing, explicit dünya dayaq koordinatı, scoped ölçü həddi və vizual qəbul. Digər bədən profillərinə eyni eni mexaniki tətbiq etmə.
