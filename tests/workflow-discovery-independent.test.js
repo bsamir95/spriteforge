@@ -26,8 +26,27 @@ const additions={
  'scene.prop_brush.preview':'955371fab6ee5f564e58423ef57795987fd7bb55dfac14504114ef4b2ba231cf',
  'scene.prop_brush_preset.preview':'831ca662168f522e747ac728393e2e81996591d4187d3c09a2cc9d320e1d2156',
 }
+// Current projection addition is one optional property on seven existing
+// scene tools. Prove both this reviewed schema and the previous reviewed
+// schema before comparing back to the untouched historical registry fixture.
+const projectionAdditions={
+ 'scene.stage.preview':'689b4723faacd6ab6451946c2ea9cbd86d474aac143465fc4b5e51411602caff',
+ 'scene.stage.compare_styles':'64b7e83b4ac5aafe343ea72d559c385930637cf1a8876a2b389b7c0ca8f3b9d1',
+ 'scene.stage.save':'6c24782b3fe0f3cba62ff48c7c75e6057e5163e123c722f601fd164c88d06ca1',
+ 'scene.stage.export':'6a34b9a11ee19676f32296931ff25c0b9d311f2d854e643affacf58ec61265bd',
+ 'scene.prop_variants.preview':'b5ca1f7c7a07c7946e0a8cac405daf0aba115e5254ff3d081a2a6ecec83e9b96',
+ 'scene.prop_brush.preview':'754bf210ec38225fa9eb4fbe8036bcfb788384cc5f304a9b1ba6f87803b8e7c5',
+ 'scene.prop_brush_preset.preview':'dbf403b787904b713f6546447ec6a77727cb0e9e797f50e84dfc4ff69fe25aac',
+}
 const entry=x=>{
  const schema=structuredClone(x.inputSchema)
+ if(Object.hasOwn(projectionAdditions,x.name)){
+  assert.equal(hash(schema),projectionAdditions[x.name],x.name+' reviewed optional projection')
+  const player=schema.properties.scene.properties.player
+  assert.deepEqual(player.properties.walkProjectionY,{type:'number',minimum:0.25,maximum:1})
+  assert.ok(!player.required?.includes('walkProjectionY'))
+  delete player.properties.walkProjectionY
+ }
  if(Object.hasOwn(additions,x.name)){
   assert.equal(hash(schema),additions[x.name],x.name+' reviewed additive input')
   const parent=x.name==='quality.audit_animation'?schema:schema.properties.scene.properties.player
@@ -53,7 +72,7 @@ test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID,
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):frozen.full
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441),'startup contract payload grew')
   }finally{await c.close()}
  }
 })

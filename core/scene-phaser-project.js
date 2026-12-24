@@ -67,6 +67,18 @@ export function scenePhaserProjectFiles({ manifest, tileset, map, atlas, props =
     requireFit(Number.isFinite(walkSpeed) && walkSpeed>=1 && walkSpeed<=512,'Invalid player walk speed.')`)
       .replace('motion.normalize().scale(110)','motion.normalize().scale(walkSpeed)'))
   }
+  if(manifest.player?.walkProjectionY!==undefined){
+    if(manifest.player.walkSpeed===undefined)throw new Error('Walk projection Y requires an explicit walk speed')
+    output['game.js']=Buffer.from(output['game.js'].toString('utf8')
+      .replace("    requireFit(Number.isFinite(walkSpeed) && walkSpeed>=1 && walkSpeed<=512,'Invalid player walk speed.')",`    requireFit(Number.isFinite(walkSpeed) && walkSpeed>=1 && walkSpeed<=512,'Invalid player walk speed.')
+    const walkProjectionY = playerArt?.walkProjectionY
+    requireFit(Number.isFinite(walkProjectionY) && walkProjectionY>=0.25 && walkProjectionY<=1,'Invalid player walk projection Y.')`)
+      .replace('else motion.normalize().scale(walkSpeed)',`else {
+            motion.normalize().scale(walkSpeed)
+            motion.y *= walkProjectionY
+          }`)
+      .replace('(oldX-foot.x)**2+(oldY-foot.y)**2 > 0.0225','(oldX-foot.x)**2+(oldY-foot.y)**2 > 0.00000001'))
+  }
   if (manifest.props.some(prop => prop.anchor)) {
     const legacy = "return this.add.image(prop.x, prop.y, 'prop-' + index).setOrigin(.5, 1).setDepth(prop.y)"
     const authored = `const sprite = this.add.image(prop.x, prop.y, 'prop-' + index)

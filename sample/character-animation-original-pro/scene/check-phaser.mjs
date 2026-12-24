@@ -34,7 +34,7 @@ try{
  const place=(x,y,hold=false)=>page.evaluate(([x,y,h])=>window.spriteforgeProof.place(x,y,h),[x,y,hold])
  const waitPlayer=(p)=>page.waitForFunction(p=>Object.entries(p).every(([k,v])=>window.spriteforgeProof.sample().player[k]===v),p)
  const capture=()=>page.evaluate(()=>({s:window.spriteforgeProof.sample(),png:document.querySelector('canvas').toDataURL('image/png').split(',')[1]}))
- const expectedSpeed=manifest.player.walkSpeed??110
+ const expectedSpeed=manifest.player.walkSpeed??110,projectionY=manifest.player.walkProjectionY??1
  const measurements=[]
  async function visual(facing,clip,filename){
   for(let trial=0;trial<40;trial++){
@@ -71,14 +71,14 @@ try{
   const pixel=await visual(facing,'walk',facing+'-walk-native.png')
   await page.keyboard.up(key);await waitPlayer({facing,clip:'idle'})
   const idle=await visual(facing,'idle',facing+'-idle-native.png')
-  const step=expectedSpeed/last.physicsFps,changes=[]
+  const axisSpeed=expectedSpeed*(axis==='y'?projectionY:1),step=axisSpeed/last.physicsFps,changes=[]
   for(let i=1;i<walking.length;i++){const delta=sign*(walking[i].pos-walking[i-1].pos);if(delta>0.01)changes.push(delta)}
   const minStep=Math.min(...changes)
   // Each successful fixed-step interval should be an integer multiple; the
   // minimum single-step displacement must agree with the manifest speed.
   assert.ok(changes.length>=3&&Math.abs(minStep-step)<.025,{minStep,step})
   for(const d of changes)assert.ok(Math.abs(d/step-Math.round(d/step))<.025, 'Physics step mismatch')
-  measurements.push({facing,seen,expectedFrames:manifest.player.views[facing].walk.length,expectedSpeed,physicsFps:last.physicsFps,minimumMeasuredStep:minStep,measuredSpeed:minStep*last.physicsFps,walkPixels:pixel,idlePixels:idle,walkDistance:sign*(last[axis]-before[axis]),samples:walking})
+  measurements.push({facing,seen,expectedFrames:manifest.player.views[facing].walk.length,expectedSpeed:axisSpeed,physicsFps:last.physicsFps,minimumMeasuredStep:minStep,measuredSpeed:minStep*last.physicsFps,walkPixels:pixel,idlePixels:idle,walkDistance:sign*(last[axis]-before[axis]),samples:walking})
  }
  const action=Object.entries(manifest.player.views).find(([d,v])=>v.dig?.length)
  let actionProof=null
@@ -92,13 +92,13 @@ try{
   actionProof={facing,movementLocked:true,events:expected}
  }
  await place(146,171);await page.keyboard.down('ArrowDown')
- await page.waitForFunction(()=>window.spriteforgeProof.sample().contacts.includes('prop-3'),null,{timeout:5000})
+ await page.waitForFunction(()=>window.spriteforgeProof.sample().contacts.includes('prop-3'),null,{timeout:Math.max(5000,Math.ceil(23000/(expectedSpeed*projectionY))+1500)})
  await page.keyboard.up('ArrowDown');await waitPlayer({clip:'idle'})
  const collision=await state();assert.ok(Math.abs(collision.y-193)<.5,JSON.stringify(collision))
  const collisionProof={prop:3,stopY:collision.y,expectedY:193,actualKeyboard:true}
  await place(240,170,true);await waitPlayer({clip:'idle'})
  await page.screenshot({path:join(out,'phaser-viewport.png')})
  assert.deepEqual(errors,[])
- writeFileSync(join(out,'phaser-proof.json'),JSON.stringify({actualPhaser:true,silent:true,expectedSpeed,measurements,actionProof,collisionProof},null,2))
+ writeFileSync(join(out,'phaser-proof.json'),JSON.stringify({actualPhaser:true,silent:true,expectedSpeed,projectionY,measurements,actionProof,collisionProof},null,2))
  console.log('PASS actual native',measurements.map(({samples,...m})=>m))
 }finally{await cleanupSceneProof({browser,stopServer,work:dir}).catch(async()=>{await browser?.close();await stopServer?.();await rm(dir,{recursive:true,force:true})})}

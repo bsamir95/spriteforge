@@ -44,6 +44,9 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     '<div id="stage-speed-control" hidden><label class="control">' + label('Walk speed (px/s, optional)') +
     '<input name="stageWalkSpeed" type="number" min="1" max="512" step="any" aria-label="' + label('Walk speed (px/s, optional)') + '" aria-describedby="stage-speed-hint"></label>' +
     '<p id="stage-speed-hint" class="muted">' + label('Leave blank for the engine default. Set a reviewed native speed to match the same walking animation in Godot and Phaser.') + '</p>' +
+    '<label class="control">' + label('Vertical walk scale (optional)') +
+    '<input name="stageWalkProjectionY" type="number" min="0.25" max="1" step="any" aria-label="' + label('Vertical walk scale (optional)') + '" aria-describedby="stage-projection-hint"></label>' +
+    '<p id="stage-projection-hint" class="muted">' + label('With an explicit walk speed, 0.5 halves ground movement on screen Y for a 30° camera. Leave blank for equal movement.') + '</p>' +
     '<label class="toggle"><input type="checkbox" name="stageAuthoredAnchor">' + label('Use sprite anchor') + '</label>' +
     '<p class="muted">' + label('Use the reviewed sprite anchor for placement. Leave unchecked for the legacy visible-feet anchor.') + '</p></div>' +
     '<label class="toggle"><input type="checkbox" name="stageCollision">' + label('Add collision to new props') + '</label>' +
@@ -293,7 +296,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     for (const el of form.querySelectorAll('input,select,[data-stage],[data-stage-cell]')) el.disabled = busy
     f.stageMap.disabled = busy || !maps.length
     f.stageActor.disabled = busy || !scene
-    f.stageWalkSpeed.disabled=f.stageAuthoredAnchor.disabled=busy||!scene?.player
+    f.stageWalkSpeed.disabled=f.stageWalkProjectionY.disabled=f.stageAuthoredAnchor.disabled=busy||!scene?.player
     $('#stage-speed-control').hidden=!scene?.player
     syncPathOverlay()
     const library = s.p?.assets ?? project.assets
@@ -495,6 +498,16 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
       error(Error(t('Enter a walk speed from 1 to 512 px/s, or leave it blank.')))
       return
     }
+    if(scene.player&&!f.stageWalkProjectionY.checkValidity()){
+      status('')
+      error(Error(t('Enter a vertical walk scale from 0.25 to 1, or leave it blank.')))
+      return
+    }
+    if(scene.player&&scene.player.walkProjectionY!==undefined&&scene.player.walkSpeed===undefined){
+      status('')
+      error(Error(t('Walk projection Y requires an explicit walk speed')))
+      return
+    }
     status('Rendering…')
     timer = setTimeout(async () => {
       if (!current() || ticket !== revision) return
@@ -525,6 +538,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     }
     f.stageActor.value = id
     f.stageWalkSpeed.value=scene?.player?.walkSpeed??''
+    f.stageWalkProjectionY.value=scene?.player?.walkProjectionY??''
     f.stageAuthoredAnchor.checked=scene?.player?.anchorMode==='authored'
   }
   function chooseMap(id) {
@@ -618,6 +632,14 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     if(f.stageWalkSpeed.checkValidity()){
       if(f.stageWalkSpeed.value==='')delete scene.player.walkSpeed
       else scene.player.walkSpeed=f.stageWalkSpeed.valueAsNumber
+    }
+    schedule()
+  })
+  f.stageWalkProjectionY.addEventListener('input',()=>{
+    if(!scene?.player||!current())return
+    if(f.stageWalkProjectionY.checkValidity()){
+      if(f.stageWalkProjectionY.value==='')delete scene.player.walkProjectionY
+      else scene.player.walkProjectionY=f.stageWalkProjectionY.valueAsNumber
     }
     schedule()
   })

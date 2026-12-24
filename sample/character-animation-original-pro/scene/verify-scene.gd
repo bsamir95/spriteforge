@@ -13,6 +13,7 @@ func verify() -> void:
     main.test_mode = true
     var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://scene.json"))
     var speed: float = data.player.get("walkSpeed",108.0)
+    var projection_y: float = data.player.get("walkProjectionY",1.0)
     var player: CharacterBody2D = main.player
     var sprite: AnimatedSprite2D = main.player_sprite
     var terrain: TileMapLayer = main.get_node("Terrain") as TileMapLayer
@@ -45,8 +46,10 @@ func verify() -> void:
         main.test_direction=Vector2.ZERO
         await main.tick_many(2)
         if not require_ok(sprite.animation==idle and count>0 and player.position.distance_to(initial)>1.0,"Directional state failed "+facing): return
-        if not require_ok(absf(min_step*Engine.physics_ticks_per_second-speed)<0.03,"Runtime speed mismatch "+facing+" "+str(min_step*Engine.physics_ticks_per_second)):return
+        var expected_speed: float = speed * (projection_y if absf(direction.y)>0 else 1.0)
+        if not require_ok(absf(min_step*Engine.physics_ticks_per_second-expected_speed)<0.03,"Runtime speed mismatch "+facing+" "+str(min_step*Engine.physics_ticks_per_second)):return
         if not require_ok(sprite.sprite_frames.get_frame_count(walk)==data.player.views[facing].walk.size(),"Walk/hold count mismatch "+facing):return
+        if data.player.has("walkProjectionY") and not require_ok(observed.size()==data.player.views[facing].walk.size(),"Missed projected walk frame "+facing):return
         total+=observed.size()
         print("PASS ",facing," walk→idle ",count," observed physics samples, ",observed.size()," distinct positions, speed=",min_step*Engine.physics_ticks_per_second)
     main.test_direction=Vector2.ZERO
@@ -54,7 +57,7 @@ func verify() -> void:
     await main.tick_many(2)
     main.collisions.clear()
     main.test_direction=Vector2.DOWN
-    await main.tick_many(100)
+    await main.tick_many(maxi(100,ceili(22.5/(speed*projection_y)*Engine.physics_ticks_per_second)+10))
     main.test_direction=Vector2.ZERO
     var stop:=player.position.y
     if not require_ok(absf(stop-193.0)<0.5 and main.collisions.size()>0,"Well collision mismatch "+str(stop)):return

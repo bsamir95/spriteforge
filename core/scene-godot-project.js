@@ -698,7 +698,7 @@ function withPropFootprints(base, extended=false) {
                     return fail("Local prop footprint outside the terrain.")
                 solid(center, extent, "prop " + str(props.size() - 1) + ":" + str(i))`)
 }
-export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = false, animatedPlayer = false, explicitWalkSpeed = false, explicitPropAnchors = false, multiPropFootprints = false, extendedPropFootprints = false } = {}) {
+export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = false, animatedPlayer = false, explicitWalkSpeed = false, explicitWalkProjectionY = false, explicitPropAnchors = false, multiPropFootprints = false, extendedPropFootprints = false } = {}) {
   const legacy = nativeTerrain ? nativeScript : script
   const anchored = explicitPropAnchors ? withPropAnchors(legacy) : legacy
   const collisionBase = multiPropFootprints ? withPropFootprints(anchored,extendedPropFootprints) : anchored
@@ -717,7 +717,7 @@ export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = fa
   const animated = animatedPlayer ? withLibraryPlayer(base) : base
   // Keep older exported program bytes and per-engine movement defaults intact.
   // Only the opt-in manifest gets the runtime setting and validation.
-  const runtime=explicitWalkSpeed?animated
+  const speedRuntime=explicitWalkSpeed?animated
     .replace('const SPEED := 108.0','const SPEED := 108.0\nvar walk_speed := SPEED')
     .replace('direction.limit_length() * SPEED','direction.limit_length() * walk_speed')
     .replace('    var feet: Variant = spec.get("anchor")',`    var configured_speed: Variant = spec.get("walkSpeed")
@@ -726,6 +726,24 @@ export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = fa
     walk_speed = float(configured_speed)
     var feet: Variant = spec.get("anchor")`)
     :animated
+  // Projection is an independent opt-in. Normalize ground input before
+  // foreshortening the screen Y component; do not re-normalize after scaling.
+  // For a reviewed low native speed, detect measured movement instead of
+  // requiring a legacy 0.15 px step every physics tick.
+  if(explicitWalkProjectionY&&(!explicitWalkSpeed||!animatedPlayer))
+    throw new Error('Walk projection Y requires an explicit walk speed and a library player')
+  const runtime=explicitWalkProjectionY?speedRuntime
+    .replace('var walk_speed := SPEED','var walk_speed := SPEED\nvar walk_projection_y := 1.0')
+    .replace('    player.velocity = direction.limit_length() * walk_speed',`    var movement := direction.limit_length() * walk_speed
+    movement.y *= walk_projection_y
+    player.velocity = movement`)
+    .replace('    walk_speed = float(configured_speed)',`    walk_speed = float(configured_speed)
+    var configured_projection_y: Variant = spec.get("walkProjectionY")
+    if not number(configured_projection_y) or configured_projection_y < 0.25 or configured_projection_y > 1.0:
+        return false
+    walk_projection_y = float(configured_projection_y)`)
+    .replace('player.position.distance_squared_to(last) > 0.0225','player.position.distance_squared_to(last) > 0.00000001')
+    :speedRuntime
   return {
     'project.godot': project,
     'scene-main.tscn': nativeTerrain ? nativeScene : scene,

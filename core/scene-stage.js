@@ -27,7 +27,7 @@ export const sceneSchema = z.strictObject({
   pathOverlay: scenePathOverlaySchema.optional(),
   spawn: cell,
   style: styleId.optional(),
-  player: z.strictObject({ assetId: id, walkSpeed: z.number().min(1).max(512).optional(), anchorMode:z.literal('authored').optional() }).optional(),
+  player: z.strictObject({ assetId: id, walkSpeed: z.number().min(1).max(512).optional(), walkProjectionY: z.number().min(0.25).max(1).optional(), anchorMode:z.literal('authored').optional() }).optional(),
   props: z.array(z.strictObject({ assetId: id, x: point, y: point, style: styleId.optional(), collision: collisionSpec.optional(), collisionFootprints:z.array(footprintSpec).min(1).max(maxBuildingFootprints).optional(), anchor: z.tuple([int(0,256),int(0,256)]).optional() })).max(32),
   blocked: z.array(cell).max(stageSize ** 2),
 })
@@ -47,6 +47,7 @@ function nativePlayerAnchor(asset){
 }
 function preparePlayer(ctx, player) {
   if (!player) return undefined
+  check(player.walkProjectionY===undefined||player.walkSpeed!==undefined, 'Walk projection Y requires an explicit walk speed')
   const selected = findAsset(ctx.p, player.assetId)
   const views = scenePlayerViews(selected, id => ctx.p.assets[id])
   const asset = views?.down.asset ?? selected
@@ -66,13 +67,14 @@ function preparePlayer(ctx, player) {
       check(point.every((v,i)=>v===anchor[i]),'Authored player anchors must match in all four directional views')
     }
   }
-  return { asset, still, orders, anchor, views, ...(player.walkSpeed===undefined?{}:{walkSpeed:player.walkSpeed}) }
+  return { asset, still, orders, anchor, views, ...(player.walkSpeed===undefined?{}:{walkSpeed:player.walkSpeed}),
+    ...(player.walkProjectionY===undefined?{}:{walkProjectionY:player.walkProjectionY}) }
 }
 
 function exportPlayer(ctx, player) {
   if (!player) return {}
-  const { asset, orders, anchor, views, walkSpeed } = player
-  const speed=walkSpeed===undefined?{}:{walkSpeed}
+  const { asset, orders, anchor, views, walkSpeed, walkProjectionY } = player
+  const speed={...(walkSpeed===undefined?{}:{walkSpeed}),...(walkProjectionY===undefined?{}:{walkProjectionY})}
   const playerFrames = {}, playerAudio = {}
   const addAudio = (frame, image) => {
     if (!frame.event || !frame.sfx) return {}
@@ -301,7 +303,7 @@ register('scene.stage.export','Export a playable Godot 4 project or an offline P
       }
       Object.assign(entries,files,playerFrames,playerAudio)
       entries['scene.json']=jsonFile(manifest)
-      for (const [name,contents] of Object.entries(sceneGodotProjectFiles({ nativeTerrain: !!editable, pathOverlay:!!overlayInfo, animatedPlayer: !!actor, explicitWalkSpeed: actor?.walkSpeed!==undefined, explicitPropAnchors: props.some(prop=>prop.anchor), multiPropFootprints:props.some(prop=>prop.collisionFootprints), extendedPropFootprints:props.some(prop=>extendedFootprints(prop.collisionFootprints)) }))) entries[name]=Buffer.from(contents,'utf8')
+      for (const [name,contents] of Object.entries(sceneGodotProjectFiles({ nativeTerrain: !!editable, pathOverlay:!!overlayInfo, animatedPlayer: !!actor, explicitWalkSpeed: actor?.walkSpeed!==undefined, explicitWalkProjectionY: actor?.walkProjectionY!==undefined, explicitPropAnchors: props.some(prop=>prop.anchor), multiPropFootprints:props.some(prop=>prop.collisionFootprints), extendedPropFootprints:props.some(prop=>extendedFootprints(prop.collisionFootprints)) }))) entries[name]=Buffer.from(contents,'utf8')
     }
     const archive=zip(entries,{mtime:new Date(2000,0,1)})
     return {...publicResult(p),target:o.target,terrainMode,data:archive.toString('base64'),mimeType:'application/zip',
