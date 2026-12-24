@@ -1,0 +1,2325 @@
+{
+  "sourceProtected": true,
+  "source": "6a30cd95d59770fbafa74abe0a900cce03713b4f110d11c7992bf53bac63eff4",
+  "linked": {
+    "down": "aacdb6a5-71b",
+    "left": "9f334927-beb",
+    "right": "bc651cb4-9b2",
+    "up": "a3105103-ea0",
+    "down-left": "14228391-8e4",
+    "down-right": "e74fca23-20d",
+    "up-left": "a780c0f9-b76",
+    "up-right": "2e311104-fda"
+  },
+  "records": {
+    "down": {
+      "assetId": "aacdb6a5-71b",
+      "hash": "bfa43a3339d7b4191a3a4839de1a46e4a961e47a133c82014c70d316e0d3e283",
+      "bounds": {
+        "x": 4,
+        "y": 3,
+        "w": 24,
+        "h": 27
+      },
+      "bones": [
+        {
+          "id": "root",
+          "offset": [
+            16,
+            29
+          ]
+        },
+        {
+          "id": "hips",
+          "parentId": "root",
+          "offset": [
+            0,
+            -9
+          ]
+        },
+        {
+          "id": "torso",
+          "parentId": "hips",
+          "offset": [
+            0,
+            -7
+          ]
+        },
+        {
+          "id": "head",
+          "parentId": "torso",
+          "offset": [
+            0,
+            -6
+          ]
+        },
+        {
+          "id": "far-thigh",
+          "parentId": "hips",
+          "offset": [
+            -4,
+            0
+          ]
+        },
+        {
+          "id": "far-shin",
+          "parentId": "far-thigh",
+          "offset": [
+            0,
+            4
+          ]
+        },
+        {
+          "id": "far-foot",
+          "parentId": "far-shin",
+          "offset": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "far-upper-arm",
+          "parentId": "torso",
+          "offset": [
+            -8,
+            0
+          ]
+        },
+        {
+          "id": "far-forearm",
+          "parentId": "far-upper-arm",
+          "offset": [
+            -1,
+            4
+          ]
+        },
+        {
+          "id": "far-hand",
+          "parentId": "far-forearm",
+          "offset": [
+            1,
+            5
+          ]
+        },
+        {
+          "id": "near-thigh",
+          "parentId": "hips",
+          "offset": [
+            3,
+            0
+          ]
+        },
+        {
+          "id": "near-shin",
+          "parentId": "near-thigh",
+          "offset": [
+            0,
+            4
+          ]
+        },
+        {
+          "id": "near-foot",
+          "parentId": "near-shin",
+          "offset": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "near-upper-arm",
+          "parentId": "torso",
+          "offset": [
+            7,
+            0
+          ]
+        },
+        {
+          "id": "near-forearm",
+          "parentId": "near-upper-arm",
+          "offset": [
+            2,
+            4
+          ]
+        },
+        {
+          "id": "near-hand",
+          "parentId": "near-forearm",
+          "offset": [
+            -2,
+            5
+          ]
+        }
+      ],
+      "joints": [
+        {
+          "boneId": "root",
+          "x": 16,
+          "y": 29,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "hips",
+          "x": 16,
+          "y": 20,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "torso",
+          "x": 16,
+          "y": 13,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "head",
+          "x": 16,
+          "y": 7,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-thigh",
+          "x": 12,
+          "y": 20,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-shin",
+          "x": 12,
+          "y": 24,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-foot",
+          "x": 12,
+          "y": 27,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-upper-arm",
+          "x": 8,
+          "y": 13,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-forearm",
+          "x": 7,
+          "y": 17,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-hand",
+          "x": 8,
+          "y": 22,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-thigh",
+          "x": 19,
+          "y": 20,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-shin",
+          "x": 19,
+          "y": 24,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-foot",
+          "x": 19,
+          "y": 27,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-upper-arm",
+          "x": 23,
+          "y": 13,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-forearm",
+          "x": 25,
+          "y": 17,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-hand",
+          "x": 23,
+          "y": 22,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        }
+      ],
+      "layers": [
+        "Far thigh",
+        "Far shin",
+        "Far boot",
+        "Near thigh",
+        "Near shin",
+        "Near boot",
+        "Far upper arm",
+        "Far forearm",
+        "Far hand",
+        "Torso",
+        "Near upper arm",
+        "Near forearm",
+        "Near hand",
+        "Neck",
+        "Head",
+        "Hair"
+      ]
+    },
+    "down-right": {
+      "assetId": "e74fca23-20d",
+      "hash": "dde6e5cfcf2e8cfe8adcb6b5e4d5d6274e61518ca39c2c2fcf69966b8648b6a0",
+      "bounds": {
+        "x": 7,
+        "y": 3,
+        "w": 18,
+        "h": 27
+      },
+      "bones": [
+        {
+          "id": "root",
+          "offset": [
+            16,
+            29
+          ]
+        },
+        {
+          "id": "hips",
+          "parentId": "root",
+          "offset": [
+            0,
+            -9
+          ]
+        },
+        {
+          "id": "torso",
+          "parentId": "hips",
+          "offset": [
+            0,
+            -6
+          ]
+        },
+        {
+          "id": "head",
+          "parentId": "torso",
+          "offset": [
+            0,
+            -7
+          ]
+        },
+        {
+          "id": "far-thigh",
+          "parentId": "hips",
+          "offset": [
+            4,
+            -1
+          ]
+        },
+        {
+          "id": "far-shin",
+          "parentId": "far-thigh",
+          "offset": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "far-foot",
+          "parentId": "far-shin",
+          "offset": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "far-upper-arm",
+          "parentId": "torso",
+          "offset": [
+            6,
+            -1
+          ]
+        },
+        {
+          "id": "far-forearm",
+          "parentId": "far-upper-arm",
+          "offset": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "far-hand",
+          "parentId": "far-forearm",
+          "offset": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "near-thigh",
+          "parentId": "hips",
+          "offset": [
+            -2,
+            0
+          ]
+        },
+        {
+          "id": "near-shin",
+          "parentId": "near-thigh",
+          "offset": [
+            0,
+            4
+          ]
+        },
+        {
+          "id": "near-foot",
+          "parentId": "near-shin",
+          "offset": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "near-upper-arm",
+          "parentId": "torso",
+          "offset": [
+            -5,
+            0
+          ]
+        },
+        {
+          "id": "near-forearm",
+          "parentId": "near-upper-arm",
+          "offset": [
+            -3,
+            3
+          ]
+        },
+        {
+          "id": "near-hand",
+          "parentId": "near-forearm",
+          "offset": [
+            2,
+            5
+          ]
+        }
+      ],
+      "joints": [
+        {
+          "boneId": "root",
+          "x": 16,
+          "y": 29,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "hips",
+          "x": 16,
+          "y": 20,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "torso",
+          "x": 16,
+          "y": 14,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "head",
+          "x": 16,
+          "y": 7,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-thigh",
+          "x": 20,
+          "y": 19,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-shin",
+          "x": 20,
+          "y": 22,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-foot",
+          "x": 20,
+          "y": 25,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-upper-arm",
+          "x": 22,
+          "y": 13,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-forearm",
+          "x": 23,
+          "y": 17,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-hand",
+          "x": 23,
+          "y": 20,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-thigh",
+          "x": 14,
+          "y": 20,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-shin",
+          "x": 14,
+          "y": 24,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-foot",
+          "x": 14,
+          "y": 27,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-upper-arm",
+          "x": 11,
+          "y": 14,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-forearm",
+          "x": 8,
+          "y": 17,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-hand",
+          "x": 10,
+          "y": 22,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        }
+      ],
+      "layers": [
+        "Far thigh",
+        "Far shin",
+        "Far boot",
+        "Near thigh",
+        "Near shin",
+        "Near boot",
+        "Far upper arm",
+        "Far forearm",
+        "Far hand",
+        "Torso",
+        "Near upper arm",
+        "Near forearm",
+        "Near hand",
+        "Neck",
+        "Head",
+        "Hair"
+      ]
+    },
+    "right": {
+      "assetId": "bc651cb4-9b2",
+      "hash": "1bf79a9b890c831aecd7b998d560183c3020b5068de82d25a9f41ac238eb441e",
+      "bounds": {
+        "x": 10,
+        "y": 3,
+        "w": 14,
+        "h": 27
+      },
+      "bones": [
+        {
+          "id": "root",
+          "offset": [
+            16,
+            29
+          ]
+        },
+        {
+          "id": "hips",
+          "parentId": "root",
+          "offset": [
+            0,
+            -9
+          ]
+        },
+        {
+          "id": "torso",
+          "parentId": "hips",
+          "offset": [
+            0,
+            -7
+          ]
+        },
+        {
+          "id": "head",
+          "parentId": "torso",
+          "offset": [
+            0,
+            -6
+          ]
+        },
+        {
+          "id": "far-thigh",
+          "parentId": "hips",
+          "offset": [
+            2,
+            0
+          ]
+        },
+        {
+          "id": "far-shin",
+          "parentId": "far-thigh",
+          "offset": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "far-foot",
+          "parentId": "far-shin",
+          "offset": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "far-upper-arm",
+          "parentId": "torso",
+          "offset": [
+            2,
+            0
+          ]
+        },
+        {
+          "id": "far-forearm",
+          "parentId": "far-upper-arm",
+          "offset": [
+            -1,
+            4
+          ]
+        },
+        {
+          "id": "far-hand",
+          "parentId": "far-forearm",
+          "offset": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "near-thigh",
+          "parentId": "hips",
+          "offset": [
+            -3,
+            0
+          ]
+        },
+        {
+          "id": "near-shin",
+          "parentId": "near-thigh",
+          "offset": [
+            0,
+            4
+          ]
+        },
+        {
+          "id": "near-foot",
+          "parentId": "near-shin",
+          "offset": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "near-upper-arm",
+          "parentId": "torso",
+          "offset": [
+            -2,
+            1
+          ]
+        },
+        {
+          "id": "near-forearm",
+          "parentId": "near-upper-arm",
+          "offset": [
+            -1,
+            3
+          ]
+        },
+        {
+          "id": "near-hand",
+          "parentId": "near-forearm",
+          "offset": [
+            1,
+            5
+          ]
+        }
+      ],
+      "joints": [
+        {
+          "boneId": "root",
+          "x": 16,
+          "y": 29,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "hips",
+          "x": 16,
+          "y": 20,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "torso",
+          "x": 16,
+          "y": 13,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "head",
+          "x": 16,
+          "y": 7,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-thigh",
+          "x": 18,
+          "y": 20,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-shin",
+          "x": 18,
+          "y": 22,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-foot",
+          "x": 18,
+          "y": 25,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-upper-arm",
+          "x": 18,
+          "y": 13,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-forearm",
+          "x": 17,
+          "y": 17,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-hand",
+          "x": 18,
+          "y": 21,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-thigh",
+          "x": 13,
+          "y": 20,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-shin",
+          "x": 13,
+          "y": 24,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-foot",
+          "x": 13,
+          "y": 27,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-upper-arm",
+          "x": 14,
+          "y": 14,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-forearm",
+          "x": 13,
+          "y": 17,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-hand",
+          "x": 14,
+          "y": 22,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        }
+      ],
+      "layers": [
+        "Far thigh",
+        "Far shin",
+        "Far boot",
+        "Near thigh",
+        "Near shin",
+        "Near boot",
+        "Far upper arm",
+        "Far forearm",
+        "Far hand",
+        "Torso",
+        "Near upper arm",
+        "Near forearm",
+        "Near hand",
+        "Neck",
+        "Head",
+        "Hair"
+      ]
+    },
+    "up-right": {
+      "assetId": "2e311104-fda",
+      "hash": "81fb7086b154982569827f4ca88df187fb39e3fb49041ff6dc55f074e6cad546",
+      "bounds": {
+        "x": 7,
+        "y": 3,
+        "w": 18,
+        "h": 27
+      },
+      "bones": [
+        {
+          "id": "root",
+          "offset": [
+            16,
+            29
+          ]
+        },
+        {
+          "id": "hips",
+          "parentId": "root",
+          "offset": [
+            0,
+            -9
+          ]
+        },
+        {
+          "id": "torso",
+          "parentId": "hips",
+          "offset": [
+            0,
+            -6
+          ]
+        },
+        {
+          "id": "head",
+          "parentId": "torso",
+          "offset": [
+            0,
+            -7
+          ]
+        },
+        {
+          "id": "far-thigh",
+          "parentId": "hips",
+          "offset": [
+            4,
+            -1
+          ]
+        },
+        {
+          "id": "far-shin",
+          "parentId": "far-thigh",
+          "offset": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "far-foot",
+          "parentId": "far-shin",
+          "offset": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "far-upper-arm",
+          "parentId": "torso",
+          "offset": [
+            6,
+            -1
+          ]
+        },
+        {
+          "id": "far-forearm",
+          "parentId": "far-upper-arm",
+          "offset": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "far-hand",
+          "parentId": "far-forearm",
+          "offset": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "near-thigh",
+          "parentId": "hips",
+          "offset": [
+            -2,
+            0
+          ]
+        },
+        {
+          "id": "near-shin",
+          "parentId": "near-thigh",
+          "offset": [
+            0,
+            4
+          ]
+        },
+        {
+          "id": "near-foot",
+          "parentId": "near-shin",
+          "offset": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "near-upper-arm",
+          "parentId": "torso",
+          "offset": [
+            -5,
+            0
+          ]
+        },
+        {
+          "id": "near-forearm",
+          "parentId": "near-upper-arm",
+          "offset": [
+            -3,
+            3
+          ]
+        },
+        {
+          "id": "near-hand",
+          "parentId": "near-forearm",
+          "offset": [
+            2,
+            5
+          ]
+        }
+      ],
+      "joints": [
+        {
+          "boneId": "root",
+          "x": 16,
+          "y": 29,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "hips",
+          "x": 16,
+          "y": 20,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "torso",
+          "x": 16,
+          "y": 14,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "head",
+          "x": 16,
+          "y": 7,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-thigh",
+          "x": 20,
+          "y": 19,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-shin",
+          "x": 20,
+          "y": 22,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-foot",
+          "x": 20,
+          "y": 25,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-upper-arm",
+          "x": 22,
+          "y": 13,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-forearm",
+          "x": 23,
+          "y": 17,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-hand",
+          "x": 23,
+          "y": 20,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-thigh",
+          "x": 14,
+          "y": 20,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-shin",
+          "x": 14,
+          "y": 24,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-foot",
+          "x": 14,
+          "y": 27,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-upper-arm",
+          "x": 11,
+          "y": 14,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-forearm",
+          "x": 8,
+          "y": 17,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-hand",
+          "x": 10,
+          "y": 22,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        }
+      ],
+      "layers": [
+        "Far thigh",
+        "Far shin",
+        "Far boot",
+        "Near thigh",
+        "Near shin",
+        "Near boot",
+        "Far upper arm",
+        "Far forearm",
+        "Far hand",
+        "Torso",
+        "Near upper arm",
+        "Near forearm",
+        "Near hand",
+        "Neck",
+        "Head",
+        "Hair"
+      ]
+    },
+    "up": {
+      "assetId": "a3105103-ea0",
+      "hash": "7269cb9a6604c18585a79794b61f1407ee29844c335c55740c8c0c79c49332fc",
+      "bounds": {
+        "x": 4,
+        "y": 3,
+        "w": 24,
+        "h": 27
+      },
+      "bones": [
+        {
+          "id": "root",
+          "offset": [
+            16,
+            29
+          ]
+        },
+        {
+          "id": "hips",
+          "parentId": "root",
+          "offset": [
+            0,
+            -9
+          ]
+        },
+        {
+          "id": "torso",
+          "parentId": "hips",
+          "offset": [
+            0,
+            -7
+          ]
+        },
+        {
+          "id": "head",
+          "parentId": "torso",
+          "offset": [
+            0,
+            -6
+          ]
+        },
+        {
+          "id": "far-thigh",
+          "parentId": "hips",
+          "offset": [
+            3,
+            0
+          ]
+        },
+        {
+          "id": "far-shin",
+          "parentId": "far-thigh",
+          "offset": [
+            0,
+            4
+          ]
+        },
+        {
+          "id": "far-foot",
+          "parentId": "far-shin",
+          "offset": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "far-upper-arm",
+          "parentId": "torso",
+          "offset": [
+            7,
+            0
+          ]
+        },
+        {
+          "id": "far-forearm",
+          "parentId": "far-upper-arm",
+          "offset": [
+            2,
+            4
+          ]
+        },
+        {
+          "id": "far-hand",
+          "parentId": "far-forearm",
+          "offset": [
+            -2,
+            5
+          ]
+        },
+        {
+          "id": "near-thigh",
+          "parentId": "hips",
+          "offset": [
+            -4,
+            0
+          ]
+        },
+        {
+          "id": "near-shin",
+          "parentId": "near-thigh",
+          "offset": [
+            0,
+            4
+          ]
+        },
+        {
+          "id": "near-foot",
+          "parentId": "near-shin",
+          "offset": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "near-upper-arm",
+          "parentId": "torso",
+          "offset": [
+            -8,
+            0
+          ]
+        },
+        {
+          "id": "near-forearm",
+          "parentId": "near-upper-arm",
+          "offset": [
+            -1,
+            4
+          ]
+        },
+        {
+          "id": "near-hand",
+          "parentId": "near-forearm",
+          "offset": [
+            1,
+            5
+          ]
+        }
+      ],
+      "joints": [
+        {
+          "boneId": "root",
+          "x": 16,
+          "y": 29,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "hips",
+          "x": 16,
+          "y": 20,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "torso",
+          "x": 16,
+          "y": 13,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "head",
+          "x": 16,
+          "y": 7,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-thigh",
+          "x": 19,
+          "y": 20,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-shin",
+          "x": 19,
+          "y": 24,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-foot",
+          "x": 19,
+          "y": 27,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-upper-arm",
+          "x": 23,
+          "y": 13,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-forearm",
+          "x": 25,
+          "y": 17,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-hand",
+          "x": 23,
+          "y": 22,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-thigh",
+          "x": 12,
+          "y": 20,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-shin",
+          "x": 12,
+          "y": 24,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-foot",
+          "x": 12,
+          "y": 27,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-upper-arm",
+          "x": 8,
+          "y": 13,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-forearm",
+          "x": 7,
+          "y": 17,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-hand",
+          "x": 8,
+          "y": 22,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        }
+      ],
+      "layers": [
+        "Far thigh",
+        "Far shin",
+        "Far boot",
+        "Near thigh",
+        "Near shin",
+        "Near boot",
+        "Far upper arm",
+        "Far forearm",
+        "Far hand",
+        "Torso",
+        "Near upper arm",
+        "Near forearm",
+        "Near hand",
+        "Neck",
+        "Head",
+        "Hair"
+      ]
+    },
+    "up-left": {
+      "assetId": "a780c0f9-b76",
+      "hash": "62146f7732e6bc5ed829c96555f996b2c97309c2f78d85c6e2333c8164f5d901",
+      "bounds": {
+        "x": 7,
+        "y": 3,
+        "w": 18,
+        "h": 27
+      },
+      "bones": [
+        {
+          "id": "root",
+          "offset": [
+            16,
+            29
+          ]
+        },
+        {
+          "id": "hips",
+          "parentId": "root",
+          "offset": [
+            -1,
+            -9
+          ]
+        },
+        {
+          "id": "torso",
+          "parentId": "hips",
+          "offset": [
+            0,
+            -6
+          ]
+        },
+        {
+          "id": "head",
+          "parentId": "torso",
+          "offset": [
+            0,
+            -7
+          ]
+        },
+        {
+          "id": "far-thigh",
+          "parentId": "hips",
+          "offset": [
+            -4,
+            -1
+          ]
+        },
+        {
+          "id": "far-shin",
+          "parentId": "far-thigh",
+          "offset": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "far-foot",
+          "parentId": "far-shin",
+          "offset": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "far-upper-arm",
+          "parentId": "torso",
+          "offset": [
+            -6,
+            -1
+          ]
+        },
+        {
+          "id": "far-forearm",
+          "parentId": "far-upper-arm",
+          "offset": [
+            -1,
+            4
+          ]
+        },
+        {
+          "id": "far-hand",
+          "parentId": "far-forearm",
+          "offset": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "near-thigh",
+          "parentId": "hips",
+          "offset": [
+            2,
+            0
+          ]
+        },
+        {
+          "id": "near-shin",
+          "parentId": "near-thigh",
+          "offset": [
+            0,
+            4
+          ]
+        },
+        {
+          "id": "near-foot",
+          "parentId": "near-shin",
+          "offset": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "near-upper-arm",
+          "parentId": "torso",
+          "offset": [
+            5,
+            0
+          ]
+        },
+        {
+          "id": "near-forearm",
+          "parentId": "near-upper-arm",
+          "offset": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": "near-hand",
+          "parentId": "near-forearm",
+          "offset": [
+            -2,
+            5
+          ]
+        }
+      ],
+      "joints": [
+        {
+          "boneId": "root",
+          "x": 16,
+          "y": 29,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "hips",
+          "x": 15,
+          "y": 20,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "torso",
+          "x": 15,
+          "y": 14,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "head",
+          "x": 15,
+          "y": 7,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-thigh",
+          "x": 11,
+          "y": 19,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-shin",
+          "x": 11,
+          "y": 22,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-foot",
+          "x": 11,
+          "y": 25,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-upper-arm",
+          "x": 9,
+          "y": 13,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-forearm",
+          "x": 8,
+          "y": 17,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-hand",
+          "x": 8,
+          "y": 20,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-thigh",
+          "x": 17,
+          "y": 20,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-shin",
+          "x": 17,
+          "y": 24,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-foot",
+          "x": 17,
+          "y": 27,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-upper-arm",
+          "x": 20,
+          "y": 14,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-forearm",
+          "x": 23,
+          "y": 17,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-hand",
+          "x": 21,
+          "y": 22,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        }
+      ],
+      "layers": [
+        "Far thigh",
+        "Far shin",
+        "Far boot",
+        "Near thigh",
+        "Near shin",
+        "Near boot",
+        "Far upper arm",
+        "Far forearm",
+        "Far hand",
+        "Torso",
+        "Near upper arm",
+        "Near forearm",
+        "Near hand",
+        "Neck",
+        "Head",
+        "Hair"
+      ]
+    },
+    "left": {
+      "assetId": "9f334927-beb",
+      "hash": "0fe4dea683ac3d4412feda15c7decff1879b94725dd0154ac691ca9d1370b679",
+      "bounds": {
+        "x": 8,
+        "y": 3,
+        "w": 14,
+        "h": 27
+      },
+      "bones": [
+        {
+          "id": "root",
+          "offset": [
+            16,
+            29
+          ]
+        },
+        {
+          "id": "hips",
+          "parentId": "root",
+          "offset": [
+            -1,
+            -9
+          ]
+        },
+        {
+          "id": "torso",
+          "parentId": "hips",
+          "offset": [
+            0,
+            -7
+          ]
+        },
+        {
+          "id": "head",
+          "parentId": "torso",
+          "offset": [
+            0,
+            -6
+          ]
+        },
+        {
+          "id": "far-thigh",
+          "parentId": "hips",
+          "offset": [
+            -2,
+            0
+          ]
+        },
+        {
+          "id": "far-shin",
+          "parentId": "far-thigh",
+          "offset": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "far-foot",
+          "parentId": "far-shin",
+          "offset": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "far-upper-arm",
+          "parentId": "torso",
+          "offset": [
+            -2,
+            0
+          ]
+        },
+        {
+          "id": "far-forearm",
+          "parentId": "far-upper-arm",
+          "offset": [
+            1,
+            4
+          ]
+        },
+        {
+          "id": "far-hand",
+          "parentId": "far-forearm",
+          "offset": [
+            -1,
+            4
+          ]
+        },
+        {
+          "id": "near-thigh",
+          "parentId": "hips",
+          "offset": [
+            3,
+            0
+          ]
+        },
+        {
+          "id": "near-shin",
+          "parentId": "near-thigh",
+          "offset": [
+            0,
+            4
+          ]
+        },
+        {
+          "id": "near-foot",
+          "parentId": "near-shin",
+          "offset": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "near-upper-arm",
+          "parentId": "torso",
+          "offset": [
+            2,
+            1
+          ]
+        },
+        {
+          "id": "near-forearm",
+          "parentId": "near-upper-arm",
+          "offset": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "near-hand",
+          "parentId": "near-forearm",
+          "offset": [
+            -1,
+            5
+          ]
+        }
+      ],
+      "joints": [
+        {
+          "boneId": "root",
+          "x": 16,
+          "y": 29,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "hips",
+          "x": 15,
+          "y": 20,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "torso",
+          "x": 15,
+          "y": 13,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "head",
+          "x": 15,
+          "y": 7,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-thigh",
+          "x": 13,
+          "y": 20,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-shin",
+          "x": 13,
+          "y": 22,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-foot",
+          "x": 13,
+          "y": 25,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-upper-arm",
+          "x": 13,
+          "y": 13,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-forearm",
+          "x": 14,
+          "y": 17,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-hand",
+          "x": 13,
+          "y": 21,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-thigh",
+          "x": 18,
+          "y": 20,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-shin",
+          "x": 18,
+          "y": 24,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-foot",
+          "x": 18,
+          "y": 27,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-upper-arm",
+          "x": 17,
+          "y": 14,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-forearm",
+          "x": 18,
+          "y": 17,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-hand",
+          "x": 17,
+          "y": 22,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        }
+      ],
+      "layers": [
+        "Far thigh",
+        "Far shin",
+        "Far boot",
+        "Near thigh",
+        "Near shin",
+        "Near boot",
+        "Far upper arm",
+        "Far forearm",
+        "Far hand",
+        "Torso",
+        "Near upper arm",
+        "Near forearm",
+        "Near hand",
+        "Neck",
+        "Head",
+        "Hair"
+      ]
+    },
+    "down-left": {
+      "assetId": "14228391-8e4",
+      "hash": "a691f98c4d25fc2594ba15ee65dd8fd5a3adf4f0a3f35cc4dd851842368370df",
+      "bounds": {
+        "x": 7,
+        "y": 3,
+        "w": 18,
+        "h": 27
+      },
+      "bones": [
+        {
+          "id": "root",
+          "offset": [
+            16,
+            29
+          ]
+        },
+        {
+          "id": "hips",
+          "parentId": "root",
+          "offset": [
+            -1,
+            -9
+          ]
+        },
+        {
+          "id": "torso",
+          "parentId": "hips",
+          "offset": [
+            0,
+            -6
+          ]
+        },
+        {
+          "id": "head",
+          "parentId": "torso",
+          "offset": [
+            0,
+            -7
+          ]
+        },
+        {
+          "id": "far-thigh",
+          "parentId": "hips",
+          "offset": [
+            -4,
+            -1
+          ]
+        },
+        {
+          "id": "far-shin",
+          "parentId": "far-thigh",
+          "offset": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "far-foot",
+          "parentId": "far-shin",
+          "offset": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "far-upper-arm",
+          "parentId": "torso",
+          "offset": [
+            -6,
+            -1
+          ]
+        },
+        {
+          "id": "far-forearm",
+          "parentId": "far-upper-arm",
+          "offset": [
+            -1,
+            4
+          ]
+        },
+        {
+          "id": "far-hand",
+          "parentId": "far-forearm",
+          "offset": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "near-thigh",
+          "parentId": "hips",
+          "offset": [
+            2,
+            0
+          ]
+        },
+        {
+          "id": "near-shin",
+          "parentId": "near-thigh",
+          "offset": [
+            0,
+            4
+          ]
+        },
+        {
+          "id": "near-foot",
+          "parentId": "near-shin",
+          "offset": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "near-upper-arm",
+          "parentId": "torso",
+          "offset": [
+            5,
+            0
+          ]
+        },
+        {
+          "id": "near-forearm",
+          "parentId": "near-upper-arm",
+          "offset": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": "near-hand",
+          "parentId": "near-forearm",
+          "offset": [
+            -2,
+            5
+          ]
+        }
+      ],
+      "joints": [
+        {
+          "boneId": "root",
+          "x": 16,
+          "y": 29,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "hips",
+          "x": 15,
+          "y": 20,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "torso",
+          "x": 15,
+          "y": 14,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "head",
+          "x": 15,
+          "y": 7,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-thigh",
+          "x": 11,
+          "y": 19,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-shin",
+          "x": 11,
+          "y": 22,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-foot",
+          "x": 11,
+          "y": 25,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-upper-arm",
+          "x": 9,
+          "y": 13,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-forearm",
+          "x": 8,
+          "y": 17,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "far-hand",
+          "x": 8,
+          "y": 20,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-thigh",
+          "x": 17,
+          "y": 20,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-shin",
+          "x": 17,
+          "y": 24,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-foot",
+          "x": 17,
+          "y": 27,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-upper-arm",
+          "x": 20,
+          "y": 14,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-forearm",
+          "x": 23,
+          "y": 17,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        },
+        {
+          "boneId": "near-hand",
+          "x": 21,
+          "y": 22,
+          "angle": 0,
+          "localRotation": 0,
+          "limits": null
+        }
+      ],
+      "layers": [
+        "Far thigh",
+        "Far shin",
+        "Far boot",
+        "Near thigh",
+        "Near shin",
+        "Near boot",
+        "Far upper arm",
+        "Far forearm",
+        "Far hand",
+        "Torso",
+        "Near upper arm",
+        "Near forearm",
+        "Near hand",
+        "Neck",
+        "Head",
+        "Hair"
+      ]
+    }
+  },
+  "order": [
+    "down",
+    "down-right",
+    "right",
+    "up-right",
+    "up",
+    "up-left",
+    "left",
+    "down-left"
+  ],
+  "portableReopenExact": true,
+  "scope": "Eight neutral original native views, four explicitly authored diagonal rigs; left diagonals mirrored. No locomotion or diagonal movement proof.",
+  "projectHash": "9d36e0c0d598ab3f9d9629f0e3804e785c75bde48a5465cd095ec025f9bb6641"
+}
