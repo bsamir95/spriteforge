@@ -10,6 +10,8 @@ This is development source for 0.5.0, not a tagged or published release. The las
 
 ## Verification
 
+The security and data-integrity work based on merged `78cd075` is a separate release candidate, not a publication. See [audit acceptance gates and evidence (AZ)](RELEASE-INTEGRITY-PLAN.az.md) for the updated limits, archive compatibility, runtime package and remaining verification. Historical test counts below apply to the earlier reference candidate only.
+
 - 287 automated tests passed on the Reference Studio candidate. One optional Tileset Creator transport-parity test was skipped in that run.
 - A separate Chromium run imported a 48×48 lantern PNG, previewed the palette and material changes, saved an editable copy, and exported PNG + JSON. All 189 pixels targeted by the three metal tones were changed; all 805 wood and glass pixels stayed unchanged relative to the prepared reference. The exported PNG matched the preview. Godot 4.8 headless checked its dimensions and pivot.
 - The candidate does not demonstrate automatic separation of shared contours. An independent first-use trial and Unity Editor playback were not verified.
