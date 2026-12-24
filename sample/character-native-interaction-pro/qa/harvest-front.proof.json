@@ -1,0 +1,229 @@
+{
+  "portableHash": "95f0e586cffe0abf34548f4fa7d39ae17bc8bd297be8f285d9d8b18ad746d27c",
+  "sourceHash": "37ccc5945ec1ec52159293809ea9b2125fbe2ba2c47dfe1b6b19fd107560a42f",
+  "assetId": "f8444c79-73d",
+  "direction": "down",
+  "tag": "harvest",
+  "event": "harvest_grasp",
+  "frames": 7,
+  "oldFramesExact": 9,
+  "oldLayerRenders": 144,
+  "newLayersInOld": 18,
+  "sourceEightExact": true,
+  "rigCompatible": true,
+  "exactSheet": true,
+  "extraLayers": [
+    "Harvest planted turnip",
+    "Harvest held turnip"
+  ],
+  "events": 1,
+  "boundary": [],
+  "maxIkError": 3.972054645195637e-15,
+  "maxSegmentDrift": 2.220446049250313e-15,
+  "eventVisibilityPredicates": [
+    "Harvest held turnip"
+  ],
+  "eventContactPredicates": [
+    [
+      "Harvest held turnip",
+      "Near hand",
+      1
+    ]
+  ],
+  "eventOnlyVisible": [],
+  "transferEvidence": {
+    "frame": 12,
+    "unchangedRgbaAtTransfer": true,
+    "sha256": "38df573b687fd66706948ed2c668c889c56241dbc7dd5895a438fbb668d158fa",
+    "afterVisibleHand": true
+  },
+  "eventSemanticReviewPending": true,
+  "rows": [
+    {
+      "frame": 9,
+      "event": null,
+      "duration": 180,
+      "sha256": "0125087d0b44e1ea3e9b053860841a9ec6772e1fb07004a58a2ac0b841ff4b8a",
+      "bounds": {
+        "x": 8,
+        "y": 2,
+        "w": 23,
+        "h": 29
+      },
+      "components": [
+        334,
+        29
+      ],
+      "extraVisiblePixels": {
+        "Harvest planted turnip": 29,
+        "Harvest held turnip": 0
+      },
+      "eventContactChecks": [],
+      "footDisplacements": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": 10,
+      "event": null,
+      "duration": 130,
+      "sha256": "0e8b345102deb03a5f45249a7f882ac247ab06d0ed85b2b3ca88fe574f619976",
+      "bounds": {
+        "x": 7,
+        "y": 6,
+        "w": 24,
+        "h": 25
+      },
+      "components": [
+        296,
+        29
+      ],
+      "extraVisiblePixels": {
+        "Harvest planted turnip": 29,
+        "Harvest held turnip": 0
+      },
+      "eventContactChecks": [],
+      "footDisplacements": [
+        0,
+        1.7763568394002505e-15,
+        0
+      ]
+    },
+    {
+      "frame": 11,
+      "event": null,
+      "duration": 110,
+      "sha256": "1cdb329815eae795a3be23b965dba7a8e9adb5ecd65228614b874696abd33d01",
+      "bounds": {
+        "x": 7,
+        "y": 10,
+        "w": 24,
+        "h": 21
+      },
+      "components": [
+        293
+      ],
+      "extraVisiblePixels": {
+        "Harvest planted turnip": 29,
+        "Harvest held turnip": 0
+      },
+      "eventContactChecks": [],
+      "footDisplacements": [
+        0,
+        3.972054645195637e-15,
+        0
+      ]
+    },
+    {
+      "frame": 12,
+      "event": "harvest_grasp",
+      "duration": 160,
+      "sha256": "079b633b5577a9c506cb4eb37b2c950dd8ca650358e385c800e0f57320659d03",
+      "bounds": {
+        "x": 7,
+        "y": 10,
+        "w": 24,
+        "h": 21
+      },
+      "components": [
+        291
+      ],
+      "extraVisiblePixels": {
+        "Harvest planted turnip": 0,
+        "Harvest held turnip": 19
+      },
+      "eventContactChecks": [
+        {
+          "layers": [
+            "Harvest held turnip",
+            "Near hand"
+          ],
+          "distance": 1,
+          "limit": 1
+        }
+      ],
+      "footDisplacements": [
+        0,
+        3.972054645195637e-15,
+        0
+      ]
+    },
+    {
+      "frame": 13,
+      "event": null,
+      "duration": 130,
+      "sha256": "4e38f5ef6a3440c8c652cc58c55ccdcc8fe07c83f5513551988aeec21c29871f",
+      "bounds": {
+        "x": 7,
+        "y": 7,
+        "w": 21,
+        "h": 22
+      },
+      "components": [
+        308
+      ],
+      "extraVisiblePixels": {
+        "Harvest planted turnip": 0,
+        "Harvest held turnip": 19
+      },
+      "eventContactChecks": [],
+      "footDisplacements": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": 14,
+      "event": null,
+      "duration": 130,
+      "sha256": "9ed6544b7e709e61872fbfe33cca20ad28bc64ddc0f7db2815e13cd3b0888f69",
+      "bounds": {
+        "x": 7,
+        "y": 5,
+        "w": 21,
+        "h": 24
+      },
+      "components": [
+        313
+      ],
+      "extraVisiblePixels": {
+        "Harvest planted turnip": 0,
+        "Harvest held turnip": 19
+      },
+      "eventContactChecks": [],
+      "footDisplacements": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": 15,
+      "event": null,
+      "duration": 240,
+      "sha256": "61e398928e18f3236f272faf3e2e0a68922ba940ab0d787244014cbebac9caf0",
+      "bounds": {
+        "x": 8,
+        "y": 2,
+        "w": 19,
+        "h": 27
+      },
+      "components": [
+        347
+      ],
+      "extraVisiblePixels": {
+        "Harvest planted turnip": 0,
+        "Harvest held turnip": 19
+      },
+      "eventContactChecks": [],
+      "footDisplacements": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

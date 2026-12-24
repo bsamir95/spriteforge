@@ -1,0 +1,101 @@
+{
+  "eventFramebufferScreenshots": [
+    {
+      "clip": "clip_12_ce1e5896-612_plant",
+      "tag": "plant",
+      "direction": "down",
+      "position": 3,
+      "event": "plant_seed",
+      "opaque": 315,
+      "native": "events/clip_12_ce1e5896-612_plant-3.png",
+      "nearest4x": "events/clip_12_ce1e5896-612_plant-3-4x.png"
+    },
+    {
+      "clip": "clip_12_ce1e5896-612_water",
+      "tag": "water",
+      "direction": "down",
+      "position": 3,
+      "event": "pour",
+      "opaque": 344,
+      "native": "events/clip_12_ce1e5896-612_water-3.png",
+      "nearest4x": "events/clip_12_ce1e5896-612_water-3-4x.png"
+    },
+    {
+      "clip": "clip_12_ce1e5896-612_harvest",
+      "tag": "harvest",
+      "direction": "down",
+      "position": 3,
+      "event": "harvest_grasp",
+      "opaque": 291,
+      "native": "events/clip_12_ce1e5896-612_harvest-3.png",
+      "nearest4x": "events/clip_12_ce1e5896-612_harvest-3-4x.png"
+    },
+    {
+      "clip": "clip_12_ce1e5896-612_dig",
+      "tag": "dig",
+      "direction": "down",
+      "position": 3,
+      "event": "dig_ground",
+      "opaque": 281,
+      "native": "events/clip_12_ce1e5896-612_dig-3.png",
+      "nearest4x": "events/clip_12_ce1e5896-612_dig-3-4x.png"
+    },
+    {
+      "clip": "clip_12_d4b969d8-c34_water",
+      "tag": "water",
+      "direction": "right",
+      "position": 3,
+      "event": "pour",
+      "opaque": 273,
+      "native": "events/clip_12_d4b969d8-c34_water-3.png",
+      "nearest4x": "events/clip_12_d4b969d8-c34_water-3-4x.png"
+    },
+    {
+      "clip": "clip_12_d4b969d8-c34_dig",
+      "tag": "dig",
+      "direction": "right",
+      "position": 3,
+      "event": "dig_ground",
+      "opaque": 264,
+      "native": "events/clip_12_d4b969d8-c34_dig-3.png",
+      "nearest4x": "events/clip_12_d4b969d8-c34_dig-3-4x.png"
+    }
+  ],
+  "clipCount": 58,
+  "frameCount": 380,
+  "actualGodot": true,
+  "actualPhaser": true,
+  "engineAtlasAndMetadataExact": true,
+  "eventCallbacksExact": true,
+  "sourceIndicesExact": true,
+  "frameDurationsExact": true,
+  "godotZipHash": "990108b2b0741a0d3a917316ca64b577f34bf1e60f2e605866d0961ef0d7d4f2",
+  "phaserZipHash": "44baef622f7eb4187aa4d803a712863065ad3ab7b314ec6e5fdebd4b055c278b",
+  "atlasSha256": "5aa0876e8f6f2b05fe62e4fb77f35f6315bf21f5ea7239eea62f131bd499d2a5",
+  "metadataSha256": "2baace713c15a920be9f382ed6fc41c1dfdf73ae275f8fd4af61ae8e4c8931d4",
+  "scopes": [
+    {
+      "direction": "down",
+      "tag": "plant",
+      "frames": 7,
+      "eventPositions": [
+        {
+          "position": 3,
+          "event": "plant_seed"
+        }
+      ]
+    },
+    {
+      "direction": "down",
+      "tag": "harvest",
+      "frames": 7,
+      "eventPositions": [
+        {
+          "position": 3,
+          "event": "harvest_grasp"
+        }
+      ]
+    }
+  ],
+  "clarification": "Engine clips and event metadata observed at playback frame callbacks; game logic and independent scene interaction are not asserted."
+}

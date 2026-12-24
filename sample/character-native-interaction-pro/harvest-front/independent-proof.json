@@ -1,0 +1,128 @@
+{
+  "projectHash": "95f0e586cffe0abf34548f4fa7d39ae17bc8bd297be8f285d9d8b18ad746d27c",
+  "sourceHash": "37ccc5945ec1ec52159293809ea9b2125fbe2ba2c47dfe1b6b19fd107560a42f",
+  "assetId": "f8444c79-73d",
+  "sourceEightExact": true,
+  "oldNativeFramesExact": 9,
+  "oldLayerRendersExact": 144,
+  "oldAddedLayersHidden": true,
+  "uniquePhysicalCrop": true,
+  "worldPositionStableBeforeGrip": true,
+  "sameCropPixelsAtTransfer": true,
+  "plantedFrames": 3,
+  "heldFrames": 4,
+  "visibleGraspCount": 1,
+  "visibleHeldContacts": 4,
+  "preGraspContacts": 0,
+  "fixedBootMasksExact": true,
+  "maxProjectedArmLegLengthDrift": 2.220446049250313e-15,
+  "maxContinuousIkError": 3.972054645195637e-15,
+  "atlasExportExact": true,
+  "rows": [
+    {
+      "frame": 9,
+      "event": null,
+      "ownership": "world",
+      "cropBounds": {
+        "x": 25,
+        "y": 23,
+        "w": 6,
+        "h": 8
+      },
+      "visibleCropPixels": 29,
+      "visibleNearHandContact": false,
+      "visibleFarHandContact": false,
+      "compositeHash": "0125087d0b44e1ea3e9b053860841a9ec6772e1fb07004a58a2ac0b841ff4b8a"
+    },
+    {
+      "frame": 10,
+      "event": null,
+      "ownership": "world",
+      "cropBounds": {
+        "x": 25,
+        "y": 23,
+        "w": 6,
+        "h": 8
+      },
+      "visibleCropPixels": 29,
+      "visibleNearHandContact": false,
+      "visibleFarHandContact": false,
+      "compositeHash": "0e8b345102deb03a5f45249a7f882ac247ab06d0ed85b2b3ca88fe574f619976"
+    },
+    {
+      "frame": 11,
+      "event": null,
+      "ownership": "world",
+      "cropBounds": {
+        "x": 25,
+        "y": 23,
+        "w": 6,
+        "h": 8
+      },
+      "visibleCropPixels": 29,
+      "visibleNearHandContact": false,
+      "visibleFarHandContact": false,
+      "compositeHash": "1cdb329815eae795a3be23b965dba7a8e9adb5ecd65228614b874696abd33d01"
+    },
+    {
+      "frame": 12,
+      "event": "harvest_grasp",
+      "ownership": "held",
+      "cropBounds": {
+        "x": 25,
+        "y": 23,
+        "w": 6,
+        "h": 8
+      },
+      "visibleCropPixels": 19,
+      "visibleNearHandContact": true,
+      "visibleFarHandContact": false,
+      "compositeHash": "079b633b5577a9c506cb4eb37b2c950dd8ca650358e385c800e0f57320659d03"
+    },
+    {
+      "frame": 13,
+      "event": null,
+      "ownership": "held",
+      "cropBounds": {
+        "x": 22,
+        "y": 19,
+        "w": 6,
+        "h": 8
+      },
+      "visibleCropPixels": 19,
+      "visibleNearHandContact": true,
+      "visibleFarHandContact": false,
+      "compositeHash": "4e38f5ef6a3440c8c652cc58c55ccdcc8fe07c83f5513551988aeec21c29871f"
+    },
+    {
+      "frame": 14,
+      "event": null,
+      "ownership": "held",
+      "cropBounds": {
+        "x": 21,
+        "y": 16,
+        "w": 6,
+        "h": 8
+      },
+      "visibleCropPixels": 19,
+      "visibleNearHandContact": true,
+      "visibleFarHandContact": false,
+      "compositeHash": "9ed6544b7e709e61872fbfe33cca20ad28bc64ddc0f7db2815e13cd3b0888f69"
+    },
+    {
+      "frame": 15,
+      "event": null,
+      "ownership": "held",
+      "cropBounds": {
+        "x": 21,
+        "y": 17,
+        "w": 6,
+        "h": 8
+      },
+      "visibleCropPixels": 19,
+      "visibleNearHandContact": true,
+      "visibleFarHandContact": false,
+      "compositeHash": "61e398928e18f3236f272faf3e2e0a68922ba940ab0d787244014cbebac9caf0"
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "projectHash": "c457bb74ad6c44d36f9ade58063ddf894048d154295d714e06bca9a883570921",
+  "actualFrames": 7,
+  "sourceAllAssetsExact": 102,
+  "oldNineCompositesExact": true,
+  "isolatedOldLayersExact": 144,
+  "restOffsetsExact": true,
+  "isolatedBootMasksExact": true,
+  "minCanvasMargin": 1,
+  "visiblePouchGrips": 7,
+  "visibleSeedPalmContacts": 3,
+  "visibleGroundFrames": 3,
+  "events": [
+    {
+      "frame": 12,
+      "event": "plant_seed",
+      "visibleRelease": [
+        27,
+        28
+      ],
+      "visibleGround": [
+        27,
+        30
+      ]
+    }
+  ],
+  "fullAlphaOnly": true,
+  "bodyConnectedAll": true,
+  "bodyAndPouchConnectedAll": true,
+  "maxProjectedArmLegLengthDrift": 2.220446049250313e-15,
+  "maxContinuousIkError": 3.552713678800501e-15,
+  "sheetExact": true,
+  "godotAtlasExact": true,
+  "records": [
+    {
+      "frame": 9,
+      "name": "ready",
+      "seed": null,
+      "visiblePouch": 26,
+      "visibleSeeds": 0,
+      "fixedBoots": true,
+      "bodyConnected": true,
+      "ground": false,
+      "margin": 2,
+      "event": null
+    },
+    {
+      "frame": 10,
+      "name": "take-seed",
+      "seed": "held",
+      "visiblePouch": 26,
+      "visibleSeeds": 2,
+      "fixedBoots": true,
+      "bodyConnected": true,
+      "ground": false,
+      "margin": 2,
+      "event": null
+    },
+    {
+      "frame": 11,
+      "name": "reach",
+      "seed": "held",
+      "visiblePouch": 26,
+      "visibleSeeds": 2,
+      "fixedBoots": true,
+      "bodyConnected": true,
+      "ground": false,
+      "margin": 3,
+      "event": null
+    },
+    {
+      "frame": 12,
+      "name": "seed-release",
+      "seed": "release",
+      "visiblePouch": 26,
+      "visibleSeeds": 5,
+      "fixedBoots": true,
+      "bodyConnected": true,
+      "ground": true,
+      "margin": 1,
+      "event": "plant_seed"
+    },
+    {
+      "frame": 13,
+      "name": "settled",
+      "seed": "settled",
+      "visiblePouch": 26,
+      "visibleSeeds": 3,
+      "fixedBoots": true,
+      "bodyConnected": true,
+      "ground": true,
+      "margin": 1,
+      "event": null
+    },
+    {
+      "frame": 14,
+      "name": "recover",
+      "seed": "settled",
+      "visiblePouch": 26,
+      "visibleSeeds": 3,
+      "fixedBoots": true,
+      "bodyConnected": true,
+      "ground": true,
+      "margin": 1,
+      "event": null
+    },
+    {
+      "frame": 15,
+      "name": "ready-end",
+      "seed": null,
+      "visiblePouch": 26,
+      "visibleSeeds": 0,
+      "fixedBoots": true,
+      "bodyConnected": true,
+      "ground": false,
+      "margin": 2,
+      "event": null
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "sourceHash": "6fc02ce6cdbc98beda20f2561d16494691522105898da34d78cdb156162263e6",
+  "projectHash": "cb7acb77018e8594a6ca14a355c0d08de3580b4c56aaafbbb43970232b6cbbfd",
+  "group": {
+    "down": "ce1e5896-612",
+    "left": "a57422df-694",
+    "right": "d4b969d8-c34",
+    "up": "f319cc4e-311",
+    "down-left": "fd0bf0f8-166",
+    "down-right": "a329391e-27f",
+    "up-left": "d6dedca8-66e",
+    "up-right": "f90020ae-17f"
+  },
+  "oldFrames": 366,
+  "oldLayerRenders": 6681,
+  "oldFrameMetadataExact": 366,
+  "newFrames": 14,
+  "newLayerRenders": 252,
+  "reopenedLayers": 7271,
+  "inactiveLayerChecks": 338,
+  "unchangedAssets": 125,
+  "assets": 126,
+  "styleExact": true,
+  "sourceFilesExact": true,
+  "referencesExact": true,
+  "rigExact": true,
+  "portableExact": true,
+  "engineAtlasAndMetadataExact": true,
+  "exportFrames": 380,
+  "exportClips": 58,
+  "sceneExistingControlsExact": true,
+  "sceneFieldRuntime": false,
+  "available": {
+    "floor-pickup": [
+      "down",
+      "left",
+      "right",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ],
+    "floor-putdown": [
+      "down",
+      "left",
+      "right",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ],
+    "carry-idle": [
+      "down",
+      "left",
+      "right",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ],
+    "carry-walk": [
+      "down",
+      "left",
+      "right",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ],
+    "dig": [
+      "down",
+      "right"
+    ],
+    "water": [
+      "down",
+      "right"
+    ],
+    "plant": [
+      "down"
+    ],
+    "harvest": [
+      "down"
+    ]
+  },
+  "missing": {
+    "floor-pickup": [
+      "up"
+    ],
+    "floor-putdown": [
+      "up"
+    ],
+    "carry-idle": [
+      "up"
+    ],
+    "carry-walk": [
+      "up"
+    ],
+    "dig": [
+      "left",
+      "up",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ],
+    "water": [
+      "left",
+      "up",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ],
+    "plant": [
+      "left",
+      "right",
+      "up",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ],
+    "harvest": [
+      "left",
+      "right",
+      "up",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ]
+  },
+  "donors": [
+    {
+      "direction": "down",
+      "tag": "plant",
+      "donorId": "9c28a770-1b1",
+      "donorHash": "c457bb74ad6c44d36f9ade58063ddf894048d154295d714e06bca9a883570921",
+      "old": 60,
+      "first": 9,
+      "count": 7,
+      "layerMap": {
+        "158d0d08-db6": "158d0d08-db6",
+        "d59de547-520": "d59de547-520",
+        "5c0979b1-a7f": "5c0979b1-a7f",
+        "bed04c85-d0f": "bed04c85-d0f",
+        "fa5b68ba-a3b": "fa5b68ba-a3b",
+        "48d03ad5-11e": "48d03ad5-11e",
+        "80eb3d9e-545": "80eb3d9e-545",
+        "4f2f7a4d-31f": "4f2f7a4d-31f",
+        "f327b30a-054": "f327b30a-054",
+        "27b3049c-9e5": "27b3049c-9e5",
+        "8254f809-6f8": "8254f809-6f8",
+        "57b86f69-231": "57b86f69-231",
+        "74e724b0-ad3": "74e724b0-ad3",
+        "6352a6fe-ffa": "6352a6fe-ffa",
+        "bc9c1a50-8b0": "bc9c1a50-8b0",
+        "48b8c762-b7b": "48b8c762-b7b",
+        "c5cf982e-01d": "c5cf982e-01d",
+        "3eadf3c0-f51": "3eadf3c0-f51"
+      },
+      "chainMap": {
+        "near-grip": "near-grip",
+        "far-grip": "far-grip",
+        "near-plant": "near-plant",
+        "far-plant": "far-plant"
+      },
+      "newLayers": [
+        {
+          "id": "c5cf982e-01d",
+          "name": "Seed pouch"
+        },
+        {
+          "id": "3eadf3c0-f51",
+          "name": "Planting seed"
+        }
+      ],
+      "sharedNineLayers": 144,
+      "copiedBlobCount": 53
+    },
+    {
+      "direction": "down",
+      "tag": "harvest",
+      "donorId": "f8444c79-73d",
+      "donorHash": "95f0e586cffe0abf34548f4fa7d39ae17bc8bd297be8f285d9d8b18ad746d27c",
+      "old": 67,
+      "first": 9,
+      "count": 7,
+      "layerMap": {
+        "158d0d08-db6": "158d0d08-db6",
+        "d59de547-520": "d59de547-520",
+        "5c0979b1-a7f": "5c0979b1-a7f",
+        "bed04c85-d0f": "bed04c85-d0f",
+        "fa5b68ba-a3b": "fa5b68ba-a3b",
+        "48d03ad5-11e": "48d03ad5-11e",
+        "80eb3d9e-545": "80eb3d9e-545",
+        "4f2f7a4d-31f": "4f2f7a4d-31f",
+        "f327b30a-054": "f327b30a-054",
+        "27b3049c-9e5": "27b3049c-9e5",
+        "8254f809-6f8": "8254f809-6f8",
+        "57b86f69-231": "57b86f69-231",
+        "74e724b0-ad3": "74e724b0-ad3",
+        "6352a6fe-ffa": "6352a6fe-ffa",
+        "bc9c1a50-8b0": "bc9c1a50-8b0",
+        "48b8c762-b7b": "48b8c762-b7b",
+        "97dfa78d-7e8": "97dfa78d-7e8",
+        "443889e7-703": "443889e7-703"
+      },
+      "chainMap": {
+        "near-grip": "near-grip",
+        "far-grip": "far-grip",
+        "near-plant": "near-plant",
+        "far-plant": "far-plant"
+      },
+      "newLayers": [
+        {
+          "id": "97dfa78d-7e8",
+          "name": "Harvest planted turnip"
+        },
+        {
+          "id": "443889e7-703",
+          "name": "Harvest held turnip"
+        }
+      ],
+      "sharedNineLayers": 144,
+      "copiedBlobCount": 62
+    }
+  ],
+  "scope": "Reviewed same-actor editable interaction donors only; partial direction exports rejected. No arbitrary retarget or newly enabled gameplay.",
+  "review": {
+    "version": 1,
+    "actions": [
+      {
+        "direction": "down",
+        "donorHash": "c457bb74ad6c44d36f9ade58063ddf894048d154295d714e06bca9a883570921",
+        "event": "plant_seed",
+        "frameCount": 7,
+        "layers": [
+          "Seed pouch",
+          "Planting seed"
+        ],
+        "tag": "plant"
+      },
+      {
+        "direction": "down",
+        "donorHash": "95f0e586cffe0abf34548f4fa7d39ae17bc8bd297be8f285d9d8b18ad746d27c",
+        "event": "harvest_grasp",
+        "frameCount": 7,
+        "layers": [
+          "Harvest planted turnip",
+          "Harvest held turnip"
+        ],
+        "tag": "harvest"
+      }
+    ]
+  }
+}

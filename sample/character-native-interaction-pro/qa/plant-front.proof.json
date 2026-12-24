@@ -1,0 +1,287 @@
+{
+  "portableHash": "c457bb74ad6c44d36f9ade58063ddf894048d154295d714e06bca9a883570921",
+  "sourceHash": "37ccc5945ec1ec52159293809ea9b2125fbe2ba2c47dfe1b6b19fd107560a42f",
+  "assetId": "9c28a770-1b1",
+  "direction": "down",
+  "tag": "plant",
+  "event": "plant_seed",
+  "frames": 7,
+  "oldFramesExact": 9,
+  "oldLayerRenders": 144,
+  "newLayersInOld": 18,
+  "sourceEightExact": true,
+  "rigCompatible": true,
+  "exactSheet": true,
+  "extraLayers": [
+    "Seed pouch",
+    "Planting seed"
+  ],
+  "events": 1,
+  "boundary": [],
+  "maxIkError": 3.552713678800501e-15,
+  "maxSegmentDrift": 2.220446049250313e-15,
+  "eventVisibilityPredicates": [
+    "Seed pouch",
+    "Planting seed"
+  ],
+  "eventContactPredicates": [
+    [
+      "Planting seed",
+      "Near hand",
+      2
+    ]
+  ],
+  "eventOnlyVisible": [],
+  "transferEvidence": null,
+  "eventSemanticReviewPending": true,
+  "rows": [
+    {
+      "frame": 9,
+      "event": null,
+      "duration": 180,
+      "sha256": "00472059329954588e8a047c438c72445c7a8a6a6609525d5b63bfb4902bd2f0",
+      "bounds": {
+        "x": 6,
+        "y": 2,
+        "w": 21,
+        "h": 27
+      },
+      "components": [
+        361
+      ],
+      "extraVisiblePixels": {
+        "Seed pouch": 26,
+        "Planting seed": 0
+      },
+      "eventContactChecks": [
+        {
+          "layers": [
+            "Seed pouch",
+            "Far hand"
+          ],
+          "distance": 1,
+          "limit": 1
+        }
+      ],
+      "footDisplacements": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": 10,
+      "event": null,
+      "duration": 145,
+      "sha256": "a62b89952c6e12b83a13c900ee08ae79c00748e94bae67f5c2599edaf6e526e5",
+      "bounds": {
+        "x": 8,
+        "y": 2,
+        "w": 16,
+        "h": 27
+      },
+      "components": [
+        305
+      ],
+      "extraVisiblePixels": {
+        "Seed pouch": 26,
+        "Planting seed": 2
+      },
+      "eventContactChecks": [
+        {
+          "layers": [
+            "Seed pouch",
+            "Far hand"
+          ],
+          "distance": 1,
+          "limit": 1
+        }
+      ],
+      "footDisplacements": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": 11,
+      "event": null,
+      "duration": 140,
+      "sha256": "ef31359c32378a3065ad34dd251f32b1ed732945681a80e5d83555ddbe20858c",
+      "bounds": {
+        "x": 7,
+        "y": 4,
+        "w": 20,
+        "h": 25
+      },
+      "components": [
+        328
+      ],
+      "extraVisiblePixels": {
+        "Seed pouch": 26,
+        "Planting seed": 2
+      },
+      "eventContactChecks": [
+        {
+          "layers": [
+            "Seed pouch",
+            "Far hand"
+          ],
+          "distance": 1,
+          "limit": 1
+        }
+      ],
+      "footDisplacements": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": 12,
+      "event": "plant_seed",
+      "duration": 180,
+      "sha256": "97688f6f8de4de4061d37b196c30d709a36fd02661d4d982738463883ac7e192",
+      "bounds": {
+        "x": 8,
+        "y": 7,
+        "w": 21,
+        "h": 24
+      },
+      "components": [
+        315
+      ],
+      "extraVisiblePixels": {
+        "Seed pouch": 26,
+        "Planting seed": 5
+      },
+      "eventContactChecks": [
+        {
+          "layers": [
+            "Seed pouch",
+            "Far hand"
+          ],
+          "distance": 1,
+          "limit": 1
+        },
+        {
+          "layers": [
+            "Planting seed",
+            "Near hand"
+          ],
+          "distance": 1,
+          "limit": 2
+        }
+      ],
+      "footDisplacements": [
+        0,
+        1.7763568394002505e-15,
+        0
+      ]
+    },
+    {
+      "frame": 13,
+      "event": null,
+      "duration": 130,
+      "sha256": "d3939cf4a7750a62dc733cf7f5c5097653c493bfa247895902e0a7d1c742313c",
+      "bounds": {
+        "x": 7,
+        "y": 6,
+        "w": 22,
+        "h": 25
+      },
+      "components": [
+        314,
+        3
+      ],
+      "extraVisiblePixels": {
+        "Seed pouch": 26,
+        "Planting seed": 3
+      },
+      "eventContactChecks": [
+        {
+          "layers": [
+            "Seed pouch",
+            "Far hand"
+          ],
+          "distance": 1,
+          "limit": 1
+        }
+      ],
+      "footDisplacements": [
+        0,
+        1.7763568394002505e-15,
+        0
+      ]
+    },
+    {
+      "frame": 14,
+      "event": null,
+      "duration": 135,
+      "sha256": "1eec6972f36c8c4dfe69e7d5a57656c61559d919ea7a5bb01a58dce9cde2ac09",
+      "bounds": {
+        "x": 6,
+        "y": 4,
+        "w": 23,
+        "h": 27
+      },
+      "components": [
+        333,
+        3
+      ],
+      "extraVisiblePixels": {
+        "Seed pouch": 26,
+        "Planting seed": 3
+      },
+      "eventContactChecks": [
+        {
+          "layers": [
+            "Seed pouch",
+            "Far hand"
+          ],
+          "distance": 1,
+          "limit": 1
+        }
+      ],
+      "footDisplacements": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": 15,
+      "event": null,
+      "duration": 180,
+      "sha256": "00472059329954588e8a047c438c72445c7a8a6a6609525d5b63bfb4902bd2f0",
+      "bounds": {
+        "x": 6,
+        "y": 2,
+        "w": 21,
+        "h": 27
+      },
+      "components": [
+        361
+      ],
+      "extraVisiblePixels": {
+        "Seed pouch": 26,
+        "Planting seed": 0
+      },
+      "eventContactChecks": [
+        {
+          "layers": [
+            "Seed pouch",
+            "Far hand"
+          ],
+          "distance": 1,
+          "limit": 1
+        }
+      ],
+      "footDisplacements": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}
