@@ -52,3 +52,11 @@ V3 holdout-a toxunmadan yalnız train/validation üzərində fərqli ailə əsas
 - Kontakt landmark-ı insan/rig metadata-sı ilə nominasiya edilir; görünməyən ayaq üçün məcburi proqnoz yoxdur. Loop yalnız tam clip olaraq seçiləndə mənalıdır; sərt artistic cut qüsur deyil.
 - Terrain diaqnostikası crop sərhədlərini keçmir, intent/semantic material sərhədini bilmir, bədii seam/yüksəklik qərarını əvəz etmir. Əvvəlki yaxşı su və terrain rəngi dəyişdirilməyib.
 - Bu mərhələdə Linux native və Chromium yoxlanılıb. Windows/macOS Python, real Tiled, bağımsız istifadəçi first-use və GitHub CI ayrıca qalır. Main/push/release yoxdur.
+
+## Yekun keyfiyyət və performans
+
+- Tam `npm test` (real Python interpreter explicit aktiv): **813 test, 812 pass, 0 fail, 1 əvvəlki optional skip**, 183 149,85 ms. Sonradan əlavə edilən validation-only retrieval müqaviləsi 1/1 ayrıca keçdi. Skip edilmiş tileset surface route ayrıca `SPRITEFORGE_TILESET_ROUTE_CHECK=1` ilə 4/4 keçdi (hamısı eyni test run deyil).
+- Actual clean installed npm tarball, SDK/CLI/compact MCP/HTTP, browser Quick Start, Godot/Phaser ZIP. Son pack budget (sənədlər əlavə olunandan sonra) 5 435 230 B compressed / 8 817 266 B unpacked, 447 file; research weights, project archives və testlər runtime-da yoxdur.
+- Python aktiv halda mövcud native Godot 4.8 water motion, 6 frame/710 ms, 806 graph step, 123 blocked edge, 308 bridge route; mövcud Phaser real Chromium keyboard bridge round trip 308 və ramp/blocked edge keçdi. Real Tiled runtime yenidən yoxlanılmayıb.
+- Linux Node v24.24.0/OpenCV ölçməsi (3 lokal çağırış, process startup və native render daxildir): 8×32px motion median 130,3ms /3334B, palette 150,7ms /3010B, single controlled grid 105,5ms /1470B, real 512px terrain 184,8ms /2168B. Bunlar lokal müşahidədir, zəmanət deyil. Compact MCP catalogue both enabled/disabled **19 alət, 52 034 byte**; optional 3 alətin namespace discovery 1872B. `scripts/python-nightly/benchmark-runtime.js`, `sample/python-nightly-pro/runtime-benchmark.json`.
+- Visual review: native character board-da injected namizədlər dəqiq koordinatla görünür, mənbə pikselləri eynidir. Real terrain crop-da textural təkrar gözlə də görünür, 0 grid candidate premium terrain demək deyil. Kettle diaqnostik fixture yalnız maska/edit proof-dur, premium art deyil.

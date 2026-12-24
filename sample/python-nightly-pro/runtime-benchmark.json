@@ -1,0 +1,78 @@
+{
+  "platform": "linux",
+  "node": "v24.24.0",
+  "measurements": [
+    {
+      "name": "motion-native-8-frames",
+      "width": 32,
+      "height": 32,
+      "frames": 8,
+      "elapsedMs": [
+        199.1,
+        125.8,
+        130.3
+      ],
+      "medianMs": 130.3,
+      "resultJsonBytes": 3334
+    },
+    {
+      "name": "palette-native-8-frames",
+      "width": 32,
+      "height": 32,
+      "frames": 8,
+      "elapsedMs": [
+        150.7,
+        123.4,
+        200.4
+      ],
+      "medianMs": 150.7,
+      "resultJsonBytes": 3010
+    },
+    {
+      "name": "grid-controlled-raster",
+      "width": 163,
+      "height": 165,
+      "frames": 1,
+      "elapsedMs": [
+        115.8,
+        103.5,
+        105.5
+      ],
+      "medianMs": 105.5,
+      "resultJsonBytes": 1470
+    },
+    {
+      "name": "terrain-native-512",
+      "width": 512,
+      "height": 512,
+      "frames": 1,
+      "elapsedMs": [
+        184.8,
+        191.1,
+        179.6
+      ],
+      "medianMs": 184.8,
+      "resultJsonBytes": 2168
+    }
+  ],
+  "compact": [
+    {
+      "python": false,
+      "directCount": 19,
+      "catalogueBytes": 52034,
+      "namespaceBytes": 438,
+      "discovered": []
+    },
+    {
+      "python": true,
+      "directCount": 19,
+      "catalogueBytes": 52034,
+      "namespaceBytes": 1872,
+      "discovered": [
+        "python_analysis.health",
+        "python_analysis.inspect",
+        "python_analysis.review"
+      ]
+    }
+  ]
+}
