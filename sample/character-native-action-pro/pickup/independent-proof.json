@@ -1,0 +1,243 @@
+{
+  "projectHash": "82b4e122a99a510dcfcd8accc4d36f9ee5a012aa50e60fafa614f99325832af9",
+  "actualFrames": 12,
+  "sourceEightStructurallyExact": true,
+  "oldNineCompositesExact": true,
+  "restOffsetsExact": true,
+  "isolatedBootMasksExact": true,
+  "groundCrateMaskExact": true,
+  "heldVisiblePalmContacts": 14,
+  "unheldFalseContacts": 0,
+  "maxProjectedArmLegLengthDrift": 2.220446049250313e-15,
+  "maxContinuousIkError": 3.972054645195637e-15,
+  "zipProof": [
+    {
+      "tag": "floor-pickup",
+      "frames": 7,
+      "exact": true
+    },
+    {
+      "tag": "floor-putdown",
+      "frames": 5,
+      "exact": true
+    }
+  ],
+  "records": [
+    {
+      "frame": 9,
+      "name": "ready",
+      "held": false,
+      "event": null,
+      "groundCrateHash": "b06db7245a550ba4e2bda04781e645fced5b835d49ff2f3d88c1eaf5a44d0f9d",
+      "footMasksExact": true,
+      "visibleBootPixels": [
+        5,
+        2
+      ],
+      "visibleContacts": [
+        false,
+        false
+      ],
+      "torsoEquivalentPitchDegrees": -2.1316282072803006e-14,
+      "bodyPrimitiveOutside": 0
+    },
+    {
+      "frame": 10,
+      "name": "bend-knees",
+      "held": false,
+      "event": null,
+      "groundCrateHash": "b06db7245a550ba4e2bda04781e645fced5b835d49ff2f3d88c1eaf5a44d0f9d",
+      "footMasksExact": true,
+      "visibleBootPixels": [
+        5,
+        2
+      ],
+      "visibleContacts": [
+        false,
+        false
+      ],
+      "torsoEquivalentPitchDegrees": 12.071649045040843,
+      "bodyPrimitiveOutside": 0
+    },
+    {
+      "frame": 11,
+      "name": "deep-reach",
+      "held": false,
+      "event": null,
+      "groundCrateHash": "b06db7245a550ba4e2bda04781e645fced5b835d49ff2f3d88c1eaf5a44d0f9d",
+      "footMasksExact": true,
+      "visibleBootPixels": [
+        5,
+        2
+      ],
+      "visibleContacts": [
+        false,
+        false
+      ],
+      "torsoEquivalentPitchDegrees": 21.7867892982618,
+      "bodyPrimitiveOutside": 0
+    },
+    {
+      "frame": 12,
+      "name": "grasp-ground",
+      "held": true,
+      "event": "crate_grasp",
+      "groundCrateHash": "b06db7245a550ba4e2bda04781e645fced5b835d49ff2f3d88c1eaf5a44d0f9d",
+      "footMasksExact": true,
+      "visibleBootPixels": [
+        2,
+        2
+      ],
+      "visibleContacts": [
+        true,
+        true
+      ],
+      "torsoEquivalentPitchDegrees": 21.7867892982618,
+      "bodyPrimitiveOutside": 0
+    },
+    {
+      "frame": 13,
+      "name": "lift-clear",
+      "held": true,
+      "event": "crate_lifted",
+      "groundCrateHash": null,
+      "footMasksExact": true,
+      "visibleBootPixels": [
+        13,
+        12
+      ],
+      "visibleContacts": [
+        true,
+        true
+      ],
+      "torsoEquivalentPitchDegrees": 21.7867892982618,
+      "bodyPrimitiveOutside": 0
+    },
+    {
+      "frame": 14,
+      "name": "rise",
+      "held": true,
+      "event": null,
+      "groundCrateHash": null,
+      "footMasksExact": true,
+      "visibleBootPixels": [
+        19,
+        19
+      ],
+      "visibleContacts": [
+        true,
+        true
+      ],
+      "torsoEquivalentPitchDegrees": 12.071649045040843,
+      "bodyPrimitiveOutside": 0
+    },
+    {
+      "frame": 15,
+      "name": "waist-hold",
+      "held": true,
+      "event": null,
+      "groundCrateHash": null,
+      "footMasksExact": true,
+      "visibleBootPixels": [
+        19,
+        19
+      ],
+      "visibleContacts": [
+        true,
+        true
+      ],
+      "torsoEquivalentPitchDegrees": -2.1316282072803006e-14,
+      "bodyPrimitiveOutside": 0
+    },
+    {
+      "frame": 16,
+      "name": "waist-hold",
+      "held": true,
+      "event": null,
+      "groundCrateHash": null,
+      "footMasksExact": true,
+      "visibleBootPixels": [
+        19,
+        19
+      ],
+      "visibleContacts": [
+        true,
+        true
+      ],
+      "torsoEquivalentPitchDegrees": -2.1316282072803006e-14,
+      "bodyPrimitiveOutside": 0
+    },
+    {
+      "frame": 17,
+      "name": "bend-lower",
+      "held": true,
+      "event": null,
+      "groundCrateHash": null,
+      "footMasksExact": true,
+      "visibleBootPixels": [
+        17,
+        16
+      ],
+      "visibleContacts": [
+        true,
+        true
+      ],
+      "torsoEquivalentPitchDegrees": 12.071649045040843,
+      "bodyPrimitiveOutside": 0
+    },
+    {
+      "frame": 18,
+      "name": "set-on-ground",
+      "held": true,
+      "event": "crate_grounded",
+      "groundCrateHash": "b06db7245a550ba4e2bda04781e645fced5b835d49ff2f3d88c1eaf5a44d0f9d",
+      "footMasksExact": true,
+      "visibleBootPixels": [
+        2,
+        2
+      ],
+      "visibleContacts": [
+        true,
+        true
+      ],
+      "torsoEquivalentPitchDegrees": 21.7867892982618,
+      "bodyPrimitiveOutside": 0
+    },
+    {
+      "frame": 19,
+      "name": "release-ground",
+      "held": false,
+      "event": "crate_release",
+      "groundCrateHash": "b06db7245a550ba4e2bda04781e645fced5b835d49ff2f3d88c1eaf5a44d0f9d",
+      "footMasksExact": true,
+      "visibleBootPixels": [
+        5,
+        2
+      ],
+      "visibleContacts": [
+        false,
+        false
+      ],
+      "torsoEquivalentPitchDegrees": 21.7867892982618,
+      "bodyPrimitiveOutside": 0
+    },
+    {
+      "frame": 20,
+      "name": "stand",
+      "held": false,
+      "event": null,
+      "groundCrateHash": "b06db7245a550ba4e2bda04781e645fced5b835d49ff2f3d88c1eaf5a44d0f9d",
+      "footMasksExact": true,
+      "visibleBootPixels": [
+        5,
+        2
+      ],
+      "visibleContacts": [
+        false,
+        false
+      ],
+      "torsoEquivalentPitchDegrees": -2.1316282072803006e-14,
+      "bodyPrimitiveOutside": 0
+    }
+  ]
+}
