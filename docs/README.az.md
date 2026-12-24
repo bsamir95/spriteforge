@@ -54,11 +54,13 @@ Mənbə kodundan başladıqda layihələr `data/studio.sqlite` faylında saxlan�
 
 
 
+**Görünən düz səthi düzbucaqlıya çevir:** üç tam ədədli piksel kənarını işarələ, native çıxış ölçüsünü seç, itirilən/təkrarlanan texelləri və rəngləri önizlə. Müstəqil redaktə olunan səth nüsxəsi yaranır; mənbə dəyişmir. Material maskasında 256-dək açıq təsdiqli dəqiq RGB seçmək mümkündür; möhür və relyef 16 rənglik ayrı seçimdir. Bu iş axını gizli həndəsəni, materialı və işığı özü tanımır. [Real xarici referanslarla sınaq](REFERENCE-VISIBLE-SURFACE-PRO.az.md).
+
 **Seçimli Vision AI (eksperimental):** qurulmuş xidmətə yalnız açıq təsdiqlə görünən sprite sübutu göndərilə bilər. Cavab yerli maska və qoruma qaydaları ilə yoxlanılır; bir nüsxə saxlamaq ayrıca təsdiq tələb edir. Canlı hesabla sınaq yox, lokal mock sınağı aparılır. [Quraşdırma və məhdudiyyətlər](VISION-PROVIDER.az.md).
 
 Avtomatik hissə təklifi sınaq mərhələsindədir. Fənərdə metalın konturu taxta və şüşə ilə eyni rəngi paylaşdığı üçün avtomatik seçim nəticə vermədi. Əl ilə seçim və rəng filtri palitra hazırlığından sonra **189 metal pikselini** dəyişdi, taxta ilə şüşənin **805 pikseli** isə olduğu kimi qaldı.
 
-Bu mənbə **0.5.0 inkişaf versiyasıdır**; son yayımlanmış mənbə versiyası **0.4.0** olaraq qalır. Son sınaqda **287 test keçdi**, 1 opsional test buraxıldı. Müstəqil ilk istifadəçi sınağı aparılmayıb.
+Bu mənbə **0.5.0 inkişaf versiyasıdır**; son yayımlanmış mənbə versiyası **0.4.0** olaraq qalır. 21 dekabrın yoxlamasında **287 test keçdi**, 1 opsional test buraxıldı. 24 dekabrın ayrıca Reference/Material/Native Contour reqressiyasında **236/236** test keçdi; tam layihə test paketi bu mərhələdə yenidən işlədilməyib. Müstəqil ilk istifadəçi sınağı aparılmayıb.
 
 ## Personaj və animasiya studiyası
 

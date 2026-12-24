@@ -1,0 +1,7 @@
+# Görünən səth — xarici holdout və material maskası
+
+Bu qovluq yalnız QA məqsədi üçündür. `altar-generic.raw.png` və `mangrove2.raw.png` Crawl Stone Soup tile kolleksiyasının [CC0 buraxılışından](https://github.com/crawl/tiles/blob/a6ea1655db5c044829d9eea19a232fa6fcac87b0/README.md) götürülüb. Orijinal fayl, canonical RGBA PNG, source Git blob/SHA və lisenziya qeydini `sources.json` saxlayır; adlar [naməlum lisenziya siyahısında](https://github.com/crawl/tiles/blob/a6ea1655db5c044829d9eea19a232fa6fcac87b0/TILES_UNDER_UNKNOWN_LICENSE.md) tapılmadı. `misc_box` əvvəlki yoxlanmış xarici mənbədir (`../reference-multiface/external/`).
+
+`rectify-proof.mjs`: mövcud görünən box sağ və üst müstəvisi (84/84 və 84/84 mənbə texeli), altar frontal paneli (90/90) çəkilməmiş gizli səth və yeni rəng olmadan rectification edilir; mənbə PNG dəyişmir. Məhdud konservativ aperture əl ilə işarələnib, tam obyekt/memarlıq bərpası deyil. Native 1×, 4× review PNG, source və lost mask və dəqiq metrik `rectify-proof.json`. Bu xarici art layihənin öz vizual üslubuna avtomatik uyğun sayılmır.
+
+`organic-proof.mjs`: asimmetrik mangrove düz müstəvi deyil. Mövcud exact mask aləti ilə əl ilə müəyyən edilmiş yaşıl rəng qaydasına uyğun 149 unikal RGB, 384 pixel. Əvvəlki 48 rənglik limit üzrə 4 combine mərhələsi, yeni 256 rənglik limit üzrə 1 addım eyni mask PNG bitləri. Qalan qəhvəyi gövdə/qara kontur və kölgə daxil edilməyib; bu semantik tanıma iddiası deyil. Mənbə dəyişməyib.

@@ -12,7 +12,7 @@ Mövcud draw.material_courses (daş/taxta tikişləri), draw.stone_facets, draw.
 
 - `material_masks.preview`: eyni kətan ölçülü bir və ya bir neçə qatdan dəqiq görünən tam qeyri-şəffaf RGB rənglərini, istəyə görə 4-qonşulu başlanğıc nöqtələrini seçir. Mövcud seçimlə əvəzlə/birləşdir/çıxart/kəsişmə; qorunan sahə kənarda. Eyni rəngli alt qatın üstü örtüldükdə ehtiyatlı davranır və qeyri-müəyyən pikselləri buraxa bilər.
 - `material_masks.save`: baxılmış overlay/fingerprint/revision əsasında adı olan maskanı saxlayır, kətanın piksellərinə və cari seçiminə toxunmur. `material_masks.activate` maskanı cari seçimə çevirir, yeni qorunan piksellər çıxılır. `list/remove` də mövcuddur. Hər yazı bir Undo yaradır.
-- Saxlanılan maska **kətan koordinatlarıdır**, canlı material tanıma deyil. Eyni ölçüdə rəngləmə zamanı istifadə edilə bilər; kətanı yenidən ölçmək üçün əvvəl maskaları silmək lazımdır. Maksimum 8 maska, 48 rəng, 16 başlanğıc nöqtəsi; 256×256 statik rastr. Layihə və .sfasset.zip arxivində bərpa edilir.
+- Saxlanılan maska **kətan koordinatlarıdır**, canlı material tanıma deyil. Eyni ölçüdə rəngləmə zamanı istifadə edilə bilər; kətanı yenidən ölçmək üçün əvvəl maskaları silmək lazımdır. Pilot17-də maksimum 8 maska, 48 rəng, 16 başlanğıc nöqtəsi; 24 dekabrda exact mask rəng həddi 256-ya yüksəldilib ([real sınaq](REFERENCE-VISIBLE-SURFACE-PRO.az.md)), möhür/relyef alətləri ayrıca 16 rəngdə qalır; 256×256 statik rastr. Layihə və .sfasset.zip arxivində bərpa edilir.
 
 ### Yerli material ştampı
 

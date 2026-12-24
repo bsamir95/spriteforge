@@ -1,0 +1,152 @@
+[
+  {
+    "name": "misc-box-right",
+    "path": "../reference-multiface/external/misc_box-canonical.png",
+    "source": [
+      [
+        19,
+        13
+      ],
+      [
+        25,
+        7
+      ],
+      [
+        19,
+        27
+      ]
+    ],
+    "output": {
+      "width": 6,
+      "height": 14
+    },
+    "review": "Visible side slab, conservative excludes final black vertical pixel edge. Dithered side shading, verify details.",
+    "metrics": {
+      "sourceTexels": 84,
+      "projectedTexels": 84,
+      "distinctSourceTexelsSampled": 84,
+      "droppedSourceTexels": 0,
+      "duplicatedSourceTexels": 0,
+      "rareColorTexelsLost": 0,
+      "sourceColors": 5,
+      "projectedColors": 5,
+      "entireColorsLost": 0,
+      "lostColorSummary": [],
+      "lostColorOmitted": 0,
+      "colorsOutsideProjectPalette": 5,
+      "newColors": 0,
+      "sourceBounds": {
+        "x": 19,
+        "y": 7,
+        "w": 6,
+        "h": 19
+      },
+      "lostSourceBounds": null,
+      "boundaryCenters": 6,
+      "nearestTies": 78,
+      "adjustedSamples": 84,
+      "transparentHoles": 0
+    },
+    "sourceUnchanged": true
+  },
+  {
+    "name": "misc-box-top",
+    "path": "../reference-multiface/external/misc_box-canonical.png",
+    "source": [
+      [
+        5,
+        13
+      ],
+      [
+        19,
+        13
+      ],
+      [
+        11,
+        7
+      ]
+    ],
+    "output": {
+      "width": 14,
+      "height": 6
+    },
+    "review": "Top visible planar surface only, excludes black outer rim and other faces.",
+    "metrics": {
+      "sourceTexels": 84,
+      "projectedTexels": 84,
+      "distinctSourceTexelsSampled": 84,
+      "droppedSourceTexels": 0,
+      "duplicatedSourceTexels": 0,
+      "rareColorTexelsLost": 0,
+      "sourceColors": 4,
+      "projectedColors": 4,
+      "entireColorsLost": 0,
+      "lostColorSummary": [],
+      "lostColorOmitted": 0,
+      "colorsOutsideProjectPalette": 4,
+      "newColors": 0,
+      "sourceBounds": {
+        "x": 5,
+        "y": 7,
+        "w": 19,
+        "h": 6
+      },
+      "lostSourceBounds": null,
+      "boundaryCenters": 6,
+      "nearestTies": 78,
+      "adjustedSamples": 84,
+      "transparentHoles": 0
+    },
+    "sourceUnchanged": true
+  },
+  {
+    "name": "altar-upper-face",
+    "path": "altar-generic.png",
+    "source": [
+      [
+        11,
+        5
+      ],
+      [
+        21,
+        5
+      ],
+      [
+        11,
+        14
+      ]
+    ],
+    "output": {
+      "width": 10,
+      "height": 9
+    },
+    "review": "Interior of frontal grey slab only; no candle, gold or lower stepped geometry. Axis-aligned control.",
+    "metrics": {
+      "sourceTexels": 90,
+      "projectedTexels": 90,
+      "distinctSourceTexelsSampled": 90,
+      "droppedSourceTexels": 0,
+      "duplicatedSourceTexels": 0,
+      "rareColorTexelsLost": 0,
+      "sourceColors": 3,
+      "projectedColors": 3,
+      "entireColorsLost": 0,
+      "lostColorSummary": [],
+      "lostColorOmitted": 0,
+      "colorsOutsideProjectPalette": 3,
+      "newColors": 0,
+      "sourceBounds": {
+        "x": 11,
+        "y": 5,
+        "w": 10,
+        "h": 9
+      },
+      "lostSourceBounds": null,
+      "boundaryCenters": 0,
+      "nearestTies": 0,
+      "adjustedSamples": 0,
+      "transparentHoles": 0
+    },
+    "sourceUnchanged": true
+  }
+]

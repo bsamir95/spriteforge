@@ -1,0 +1,302 @@
+{
+  "sourceUnchanged": true,
+  "segmentedCompositeExact": true,
+  "nativeSize": [
+    32,
+    32
+  ],
+  "alphaExact": true,
+  "protectedPixels": 927,
+  "eligible": 97,
+  "edited": 89,
+  "materialRamp": [
+    "#342a32",
+    "#503c42",
+    "#694936",
+    "#896047"
+  ],
+  "detailPalette": [
+    "#342a32",
+    "#503c42",
+    "#694936",
+    "#896047",
+    "#b47b52"
+  ],
+  "segmentation": {
+    "sourcePixels": 695,
+    "safePixels": 695,
+    "assignedPixels": 476,
+    "residualPixels": 219,
+    "protectedPixels": 0,
+    "overlapPixels": 0,
+    "partialAlphaPixels": 0,
+    "nonContributingPixels": 0,
+    "excludedPixels": 214,
+    "colorRestrictedPixels": 0,
+    "unseededPixels": 5,
+    "ambiguousPixels": 0
+  },
+  "normalCollapsedEdges": 11,
+  "detailCollapsedEdges": 11,
+  "normalReversedEdges": 2,
+  "detailReversedEdges": 2,
+  "review": {
+    "mimeType": "image/png",
+    "changedMask": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAcklEQVR4Ae3BoREDMRAAMfXf9AYYeJ6EvHMhllzXdV3Xdb0UsmRYCCFkWAghZFgIIWRYCCHDQgghfxBCCBkWQggZFEIIIUNCCCFLCPmREEIIIWQLOSxkCdlCyBZySMhTCNnyFPJSyFPIku9CDgr5k5DDPvngWKj6A9peAAAAAElFTkSuQmCC",
+    "parts": [
+      {
+        "layerId": "9cc56e68-19f",
+        "layerName": "Warm trunk",
+        "projectMaterial": "wood",
+        "projectRamp": [
+          "#342a32",
+          "#503c42",
+          "#694936",
+          "#896047"
+        ],
+        "sourceColors": 6,
+        "mappedColors": 6,
+        "usedRampColors": [
+          "#342a32",
+          "#503c42",
+          "#694936",
+          "#896047"
+        ],
+        "pinnedColors": [],
+        "outlineColors": [],
+        "requestedMode": "auto",
+        "mappingMode": "relative-lightness",
+        "sourceLightnessSpan": 0.1871,
+        "mappingSummary": [
+          {
+            "from": "#4d3812",
+            "to": "#503c42",
+            "pixels": 26
+          },
+          {
+            "from": "#3b270d",
+            "to": "#342a32",
+            "pixels": 22
+          },
+          {
+            "from": "#302311",
+            "to": "#342a32",
+            "pixels": 17
+          },
+          {
+            "from": "#5a4119",
+            "to": "#694936",
+            "pixels": 11
+          },
+          {
+            "from": "#523a14",
+            "to": "#694936",
+            "pixels": 7
+          },
+          {
+            "from": "#6a5227",
+            "to": "#896047",
+            "pixels": 6
+          }
+        ],
+        "mappingOmitted": 0,
+        "metrics": {
+          "visibleRawPixels": 89,
+          "editablePixels": 89,
+          "changedPixels": 89,
+          "pinnedPixels": 0,
+          "protectedPixels": 0,
+          "partialAlphaPixels": 0,
+          "nonIsolatedPixels": 0,
+          "unmappedPixels": 0,
+          "retainedOutsidePalettePixels": 0,
+          "lightnessP95Delta": 0.0721,
+          "lightnessMeanDelta": 0.0306
+        },
+        "detailPalette": [
+          "#342a32",
+          "#503c42",
+          "#694936",
+          "#896047",
+          "#b47b52"
+        ],
+        "detailContrast": {
+          "baseline": {
+            "distinctEdges": 93,
+            "collapsedEdges": 11,
+            "strongEdges": 80,
+            "collapsedStrongEdges": 6,
+            "reversedStrongEdges": 0,
+            "collapsedStrongFraction": 0.075
+          },
+          "proposed": {
+            "distinctEdges": 93,
+            "collapsedEdges": 11,
+            "strongEdges": 80,
+            "collapsedStrongEdges": 6,
+            "reversedStrongEdges": 0,
+            "collapsedStrongFraction": 0.075
+          }
+        },
+        "detailOptimization": "monotonic-edge-aware"
+      }
+    ],
+    "changedPixels": 89,
+    "canApply": true,
+    "paletteLocked": false,
+    "paletteConforming": false,
+    "outsideProjectPalettePixels": 606,
+    "styleVersion": 3,
+    "collapsedEdges": {
+      "count": 11,
+      "samples": [
+        {
+          "a": [
+            17,
+            17
+          ],
+          "b": [
+            17,
+            18
+          ]
+        },
+        {
+          "a": [
+            15,
+            18
+          ],
+          "b": [
+            16,
+            18
+          ]
+        },
+        {
+          "a": [
+            15,
+            18
+          ],
+          "b": [
+            15,
+            19
+          ]
+        },
+        {
+          "a": [
+            14,
+            20
+          ],
+          "b": [
+            15,
+            20
+          ]
+        },
+        {
+          "a": [
+            14,
+            20
+          ],
+          "b": [
+            14,
+            21
+          ]
+        },
+        {
+          "a": [
+            17,
+            22
+          ],
+          "b": [
+            18,
+            22
+          ]
+        },
+        {
+          "a": [
+            17,
+            23
+          ],
+          "b": [
+            18,
+            23
+          ]
+        },
+        {
+          "a": [
+            17,
+            24
+          ],
+          "b": [
+            18,
+            24
+          ]
+        },
+        {
+          "a": [
+            18,
+            24
+          ],
+          "b": [
+            18,
+            25
+          ]
+        },
+        {
+          "a": [
+            13,
+            25
+          ],
+          "b": [
+            14,
+            25
+          ]
+        },
+        {
+          "a": [
+            19,
+            25
+          ],
+          "b": [
+            20,
+            25
+          ]
+        }
+      ],
+      "omitted": 0
+    },
+    "reversedEdges": {
+      "count": 2,
+      "samples": [
+        {
+          "a": [
+            14,
+            16
+          ],
+          "b": [
+            15,
+            16
+          ]
+        },
+        {
+          "a": [
+            17,
+            16
+          ],
+          "b": [
+            18,
+            16
+          ]
+        }
+      ],
+      "omitted": 0,
+      "distinctEdges": 192
+    },
+    "collapseFraction": 0.0573,
+    "warnings": [
+      "detail-palette-no-strong-edge-improvement",
+      "adjacent-lightness-reversal"
+    ],
+    "fingerprint": "bfee4655ce169d25f20c1e5e0c95588b0773b3ce169fda74f8d1c774f2d48ee5",
+    "reviewedVersion": 4,
+    "outputSha256": "c63db9f793922a79fe0a533f5b3306f1d982587fa22b372bda4ac422fc39bbb4"
+  }
+}
