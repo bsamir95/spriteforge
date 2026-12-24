@@ -1,0 +1,57 @@
+{
+  "checks": [
+    {
+      "name": "stale-proof",
+      "rejected": true,
+      "noOutput": true
+    },
+    {
+      "name": "same-joint-different-bend",
+      "rejected": true,
+      "noOutput": true
+    },
+    {
+      "name": "duplicate-field-donor",
+      "rejected": true,
+      "noOutput": true
+    },
+    {
+      "name": "partial-dig",
+      "rejected": true,
+      "available": [
+        "down",
+        "right"
+      ],
+      "missing": [
+        "left",
+        "up",
+        "down-left",
+        "down-right",
+        "up-left",
+        "up-right"
+      ]
+    },
+    {
+      "name": "partial-water",
+      "rejected": true,
+      "available": [
+        "down",
+        "right"
+      ],
+      "missing": [
+        "left",
+        "up",
+        "down-left",
+        "down-right",
+        "up-left",
+        "up-right"
+      ]
+    },
+    {
+      "name": "locomotion-unchanged",
+      "passed": true,
+      "frames": 168
+    }
+  ],
+  "sourceExact": true
+}
