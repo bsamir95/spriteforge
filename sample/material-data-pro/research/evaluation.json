@@ -1,0 +1,1682 @@
+{
+  "status": "research-only",
+  "manifestSha256": "26c333d4f92df2a891da611c2817bb387a89a8b050c7bc319d9bc48fad7d25c3",
+  "weightsSha256": "ba0ba4a6f598dc01e566dba319099733c9c6b98d370761cbe7bf8e6a4f8ef848",
+  "external": {
+    "trainImages": 17,
+    "testImages": 18,
+    "trainFamilies": 17,
+    "testFamilies": 14,
+    "trainLabeledPixels": 5652,
+    "testLabeledPixels": 1327,
+    "testUnassessedOpaquePixels": 794
+  },
+  "trainFamiliesByMaterial": {
+    "wood": 10,
+    "stone": 10,
+    "vegetation": 10,
+    "cloth": 9,
+    "metal": 7,
+    "ceramic": 1
+  },
+  "testFamiliesByMaterial": {
+    "wood": 3,
+    "stone": 3,
+    "vegetation": 3,
+    "cloth": 1,
+    "metal": 2,
+    "ceramic": 1
+  },
+  "validation": {
+    "pixels": 7971,
+    "materialPixels": 7483,
+    "coverage": 0.47841774689295735,
+    "acceptedAccuracy": 0.8411749415128672,
+    "rawMaterialAccuracy": 0.43244687959374584,
+    "macroF1": 0.35710799459302484,
+    "unsupportedPixels": 488,
+    "unsupportedFalseAccepted": 267,
+    "unsupportedFalseAcceptance": 0.5471311475409836,
+    "confusion": [
+      [
+        2472,
+        5,
+        0,
+        0,
+        0,
+        1,
+        1720
+      ],
+      [
+        0,
+        180,
+        1,
+        0,
+        0,
+        0,
+        330
+      ],
+      [
+        2,
+        0,
+        547,
+        0,
+        0,
+        0,
+        65
+      ],
+      [
+        30,
+        79,
+        37,
+        31,
+        136,
+        0,
+        1256
+      ],
+      [
+        6,
+        4,
+        0,
+        0,
+        6,
+        0,
+        134
+      ],
+      [
+        0,
+        32,
+        0,
+        0,
+        11,
+        0,
+        398
+      ],
+      [
+        235,
+        1,
+        4,
+        6,
+        3,
+        18,
+        221
+      ]
+    ],
+    "perClass": {
+      "wood": {
+        "support": 4198,
+        "precision": 0.9005464480874317,
+        "recall": 0.5888518342067651,
+        "f1": 0.7120841134956071
+      },
+      "stone": {
+        "support": 511,
+        "precision": 0.5980066445182725,
+        "recall": 0.3522504892367906,
+        "f1": 0.4433497536945813
+      },
+      "vegetation": {
+        "support": 614,
+        "precision": 0.9286926994906621,
+        "recall": 0.8908794788273615,
+        "f1": 0.9093931837073982
+      },
+      "cloth": {
+        "support": 1569,
+        "precision": 0.8378378378378378,
+        "recall": 0.019757807520713832,
+        "f1": 0.038605230386052306
+      },
+      "metal": {
+        "support": 150,
+        "precision": 0.038461538461538464,
+        "recall": 0.04,
+        "f1": 0.0392156862745098
+      },
+      "ceramic": {
+        "support": 441,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  "gateChecks": {
+    "validationCalibrated": false,
+    "acceptedAccuracy": false,
+    "coverage": false,
+    "macroF1": false,
+    "acceptedRecallPerClass": false,
+    "unsupportedFalseAcceptance": false,
+    "independentTestFamilies": false,
+    "trainingSourceDiversity": false
+  },
+  "oldV3OnSameExternalHoldout": {
+    "raw": {
+      "pixels": 1327,
+      "materialPixels": 1285,
+      "coverage": 0.9914396887159533,
+      "acceptedAccuracy": 0.2933130699088146,
+      "rawMaterialAccuracy": 0.30038910505836575,
+      "macroF1": 0.2992270969533069,
+      "unsupportedPixels": 42,
+      "unsupportedFalseAccepted": 42,
+      "unsupportedFalseAcceptance": 1.0,
+      "confusion": [
+        [
+          175,
+          10,
+          14,
+          15,
+          93,
+          28,
+          7
+        ],
+        [
+          10,
+          0,
+          0,
+          43,
+          87,
+          65,
+          0
+        ],
+        [
+          1,
+          3,
+          54,
+          20,
+          13,
+          10,
+          0
+        ],
+        [
+          52,
+          0,
+          0,
+          15,
+          69,
+          14,
+          2
+        ],
+        [
+          23,
+          46,
+          0,
+          71,
+          50,
+          53,
+          2
+        ],
+        [
+          21,
+          2,
+          0,
+          94,
+          31,
+          92,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          22,
+          0,
+          15,
+          0
+        ]
+      ],
+      "perClass": {
+        "wood": {
+          "support": 342,
+          "precision": 0.6205673758865248,
+          "recall": 0.5116959064327485,
+          "f1": 0.5608974358974358
+        },
+        "stone": {
+          "support": 205,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "vegetation": {
+          "support": 101,
+          "precision": 0.7941176470588235,
+          "recall": 0.5346534653465347,
+          "f1": 0.6390532544378699
+        },
+        "cloth": {
+          "support": 152,
+          "precision": 0.05357142857142857,
+          "recall": 0.09868421052631579,
+          "f1": 0.06944444444444443
+        },
+        "metal": {
+          "support": 245,
+          "precision": 0.1457725947521866,
+          "recall": 0.20408163265306123,
+          "f1": 0.17006802721088435
+        },
+        "ceramic": {
+          "support": 240,
+          "precision": 0.33212996389891697,
+          "recall": 0.38333333333333336,
+          "f1": 0.35589941972920697
+        }
+      }
+    },
+    "accepted": {
+      "pixels": 1327,
+      "materialPixels": 1285,
+      "coverage": 0.5299610894941634,
+      "acceptedAccuracy": 0.31734837799717913,
+      "rawMaterialAccuracy": 0.17509727626459143,
+      "macroF1": 0.23279093958769181,
+      "unsupportedPixels": 42,
+      "unsupportedFalseAccepted": 28,
+      "unsupportedFalseAcceptance": 0.6666666666666666,
+      "confusion": [
+        [
+          77,
+          0,
+          14,
+          4,
+          85,
+          4,
+          158
+        ],
+        [
+          4,
+          0,
+          0,
+          22,
+          41,
+          50,
+          88
+        ],
+        [
+          0,
+          0,
+          51,
+          1,
+          0,
+          2,
+          47
+        ],
+        [
+          31,
+          0,
+          0,
+          0,
+          66,
+          14,
+          41
+        ],
+        [
+          5,
+          16,
+          0,
+          13,
+          29,
+          25,
+          157
+        ],
+        [
+          1,
+          0,
+          0,
+          43,
+          15,
+          68,
+          113
+        ],
+        [
+          0,
+          0,
+          0,
+          15,
+          0,
+          13,
+          14
+        ]
+      ],
+      "perClass": {
+        "wood": {
+          "support": 342,
+          "precision": 0.652542372881356,
+          "recall": 0.22514619883040934,
+          "f1": 0.3347826086956522
+        },
+        "stone": {
+          "support": 205,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "vegetation": {
+          "support": 101,
+          "precision": 0.7846153846153846,
+          "recall": 0.504950495049505,
+          "f1": 0.6144578313253013
+        },
+        "cloth": {
+          "support": 152,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "metal": {
+          "support": 245,
+          "precision": 0.1228813559322034,
+          "recall": 0.11836734693877551,
+          "f1": 0.12058212058212059
+        },
+        "ceramic": {
+          "support": 240,
+          "precision": 0.38636363636363635,
+          "recall": 0.2833333333333333,
+          "f1": 0.3269230769230769
+        }
+      }
+    }
+  },
+  "enrichedOnSameExternalHoldout": {
+    "raw": {
+      "pixels": 1327,
+      "materialPixels": 1285,
+      "coverage": 0.8249027237354085,
+      "acceptedAccuracy": 0.3137074517019319,
+      "rawMaterialAccuracy": 0.26536964980544747,
+      "macroF1": 0.28221670911990826,
+      "unsupportedPixels": 42,
+      "unsupportedFalseAccepted": 27,
+      "unsupportedFalseAcceptance": 0.6428571428571429,
+      "confusion": [
+        [
+          114,
+          0,
+          0,
+          44,
+          110,
+          20,
+          54
+        ],
+        [
+          1,
+          0,
+          1,
+          4,
+          129,
+          50,
+          20
+        ],
+        [
+          18,
+          0,
+          42,
+          14,
+          20,
+          1,
+          6
+        ],
+        [
+          10,
+          2,
+          0,
+          8,
+          81,
+          0,
+          51
+        ],
+        [
+          5,
+          32,
+          1,
+          29,
+          121,
+          13,
+          44
+        ],
+        [
+          0,
+          0,
+          0,
+          55,
+          79,
+          56,
+          50
+        ],
+        [
+          0,
+          7,
+          0,
+          5,
+          15,
+          0,
+          15
+        ]
+      ],
+      "perClass": {
+        "wood": {
+          "support": 342,
+          "precision": 0.7702702702702703,
+          "recall": 0.3333333333333333,
+          "f1": 0.46530612244897956
+        },
+        "stone": {
+          "support": 205,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "vegetation": {
+          "support": 101,
+          "precision": 0.9545454545454546,
+          "recall": 0.4158415841584158,
+          "f1": 0.5793103448275863
+        },
+        "cloth": {
+          "support": 152,
+          "precision": 0.050314465408805034,
+          "recall": 0.05263157894736842,
+          "f1": 0.05144694533762058
+        },
+        "metal": {
+          "support": 245,
+          "precision": 0.218018018018018,
+          "recall": 0.49387755102040815,
+          "f1": 0.30250000000000005
+        },
+        "ceramic": {
+          "support": 240,
+          "precision": 0.4,
+          "recall": 0.23333333333333334,
+          "f1": 0.2947368421052632
+        }
+      }
+    },
+    "accepted": {
+      "pixels": 1327,
+      "materialPixels": 1285,
+      "coverage": 0.29027237354085605,
+      "acceptedAccuracy": 0.2755905511811024,
+      "rawMaterialAccuracy": 0.08171206225680934,
+      "macroF1": 0.11825613829931052,
+      "unsupportedPixels": 42,
+      "unsupportedFalseAccepted": 8,
+      "unsupportedFalseAcceptance": 0.19047619047619047,
+      "confusion": [
+        [
+          38,
+          0,
+          0,
+          12,
+          38,
+          3,
+          251
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          58,
+          41,
+          106
+        ],
+        [
+          2,
+          0,
+          12,
+          1,
+          9,
+          0,
+          77
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          25,
+          0,
+          126
+        ],
+        [
+          2,
+          7,
+          0,
+          4,
+          27,
+          9,
+          196
+        ],
+        [
+          0,
+          0,
+          0,
+          30,
+          26,
+          28,
+          156
+        ],
+        [
+          0,
+          3,
+          0,
+          2,
+          3,
+          0,
+          34
+        ]
+      ],
+      "perClass": {
+        "wood": {
+          "support": 342,
+          "precision": 0.8837209302325582,
+          "recall": 0.1111111111111111,
+          "f1": 0.19740259740259736
+        },
+        "stone": {
+          "support": 205,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "vegetation": {
+          "support": 101,
+          "precision": 1.0,
+          "recall": 0.1188118811881188,
+          "f1": 0.21238938053097342
+        },
+        "cloth": {
+          "support": 152,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "metal": {
+          "support": 245,
+          "precision": 0.14516129032258066,
+          "recall": 0.11020408163265306,
+          "f1": 0.12529002320185617
+        },
+        "ceramic": {
+          "support": 240,
+          "precision": 0.345679012345679,
+          "recall": 0.11666666666666667,
+          "f1": 0.17445482866043613
+        }
+      }
+    }
+  },
+  "epoch": 29,
+  "threshold": 0.95,
+  "margin": 0.1,
+  "sources": {
+    "crawl": {
+      "repo": "https://github.com/crawl/tiles",
+      "commit": "a6ea1655db5c044829d9eea19a232fa6fcac87b0",
+      "license": "CC0-1.0",
+      "attribution": "Dungeon Crawl Stone Soup artists; CC0-only release export",
+      "sourceDir": "releases/Nov-2015",
+      "split": "train"
+    },
+    "dawnlike": {
+      "repo": "https://github.com/tommyettinger/DawnLikeAtlas",
+      "commit": "b5898187c2253d9213e4ae02d7228e81cdace302",
+      "license": "CC-BY-4.0",
+      "attribution": "DragonDePlatino and DawnBringer (DawnLike), Tommy Ettinger (DawnLikeAtlas named split); https://opengameart.org/comment/60159 ; https://creativecommons.org/licenses/by/4.0/",
+      "sourceDir": "renamed",
+      "split": "test"
+    }
+  },
+  "records": [
+    {
+      "id": "crawl-00",
+      "source": "crawl",
+      "split": "train",
+      "sourceFile": "releases/Nov-2015/player/body/dress_green.png",
+      "png": "sample/material-data-pro/sources/crawl/crawl-00.png",
+      "sha256": "652e1927869c8d8b672681c631d3b6f540098e7754276f71092df631578410e2",
+      "family": "crawl/dress",
+      "material": "cloth",
+      "excludeRgb": [
+        "000000"
+      ],
+      "annotationNote": "Visually checked single-material object; shared dark outlines/cast shadows and partial alpha remain unknown.",
+      "name": "dress_green",
+      "group": "crawl/dress",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "49e7e10d43347f2d9be854eee5a145ef2e101b35e3dae1071967f12811013272",
+      "labelSha256": "7974baae348d4db5b987cbde5a4db88925e3b2ff8034c595add892869dc6ff9c",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 170,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 64
+    },
+    {
+      "id": "crawl-01",
+      "source": "crawl",
+      "split": "train",
+      "sourceFile": "releases/Nov-2015/player/body/shirt_check.png",
+      "png": "sample/material-data-pro/sources/crawl/crawl-01.png",
+      "sha256": "8fde6dfbcae6814f16fe259ccac44be0a8b230a8114bb7411dc72ceadffe0523",
+      "family": "crawl/shirt",
+      "material": "cloth",
+      "excludeRgb": [
+        "000000"
+      ],
+      "annotationNote": "Visually checked single-material object; shared dark outlines/cast shadows and partial alpha remain unknown.",
+      "name": "shirt_check",
+      "group": "crawl/shirt",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "b6cd4baf2ca64007072a7272b680258786b62927aa07b1d9c7f27fdbe1b462ee",
+      "labelSha256": "28f633838e438d1ff184c3ff74a5b1661440326fe2104569e658fa08e9050a51",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 82,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 26
+    },
+    {
+      "id": "crawl-02",
+      "source": "crawl",
+      "split": "train",
+      "sourceFile": "releases/Nov-2015/player/cloak/blue.png",
+      "png": "sample/material-data-pro/sources/crawl/crawl-02.png",
+      "sha256": "e074c7462f7640e2bded0302d365a75ddf14b2fcbb246a0c37b66d4dc764ecde",
+      "family": "crawl/cloak",
+      "material": "cloth",
+      "excludeRgb": [
+        "000000"
+      ],
+      "annotationNote": "Visually checked single-material object; shared dark outlines/cast shadows and partial alpha remain unknown.",
+      "name": "blue",
+      "group": "crawl/cloak",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "aa5dda64b302ed9b497ec36b623b1d6f392e71fdd4caf50d8057900147d5e435",
+      "labelSha256": "2c514913a8fabd1b0fbd349bc4d6ef6028b7ac05f4841d4fdf02c5c4808fdda3",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 316,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 70
+    },
+    {
+      "id": "crawl-03",
+      "source": "crawl",
+      "split": "train",
+      "sourceFile": "releases/Nov-2015/player/body/robe_jester.png",
+      "png": "sample/material-data-pro/sources/crawl/crawl-03.png",
+      "sha256": "2d4fec4341bc1fff0712c6c475109d0526f0e0797a0158c34858792513c7bf12",
+      "family": "crawl/jester",
+      "material": "cloth",
+      "excludeRgb": [
+        "000000"
+      ],
+      "annotationNote": "Colored garment only; dark outline and partial-alpha remain unknown.",
+      "name": "robe_jester",
+      "group": "crawl/jester",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "ace53973a454962eaad3850ac74072c628d6e7028d995c02d0fc00b555969756",
+      "labelSha256": "7c563f68a4bf4083b0dbcebd735b4a55479650e9055d9de7663bedd18b5c6a72",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 124,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 36
+    },
+    {
+      "id": "crawl-04",
+      "source": "crawl",
+      "split": "train",
+      "sourceFile": "releases/Nov-2015/item/armour/robe1.png",
+      "png": "sample/material-data-pro/sources/crawl/crawl-04.png",
+      "sha256": "b799ce6c3bc0a89bf7c4d41ab59efab1b20effca00eefbe56967bc5adbfc18a4",
+      "family": "crawl/belted-robe",
+      "material": "cloth",
+      "excludeRgb": [
+        "000000"
+      ],
+      "regions": [
+        [
+          0,
+          0,
+          32,
+          13
+        ]
+      ],
+      "annotationNote": "Top cloth only, belt and lower shadow excluded.",
+      "name": "robe1",
+      "group": "crawl/belted-robe",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "38c1ad71664e278f9a8fc5de46443be0740974ec530790d33334ae619f99097e",
+      "labelSha256": "a3c9b3ab18d068e406f9b763a9e244649aac599555402d966bfd55e2f8e39c41",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 193,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 374
+    },
+    {
+      "id": "crawl-05",
+      "source": "crawl",
+      "split": "train",
+      "sourceFile": "releases/Nov-2015/item/armour/headgear/helmet1.png",
+      "png": "sample/material-data-pro/sources/crawl/crawl-05.png",
+      "sha256": "07d20bad5505785c51f1e34c076af4a79527143d32946eca1ed072e57cb8257c",
+      "family": "crawl/helmet",
+      "material": "metal",
+      "excludeRgb": [
+        "000000"
+      ],
+      "annotationNote": "Visually checked single-material object; shared dark outlines/cast shadows and partial alpha remain unknown.",
+      "name": "helmet1",
+      "group": "crawl/helmet",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "700cbbee99914eb8bbc7ea54c33218bc3a7ca5866bf75b4a94ed09af0190fa7d",
+      "labelSha256": "b4035bd278282a4f23f1d7b8f29b1c4b01d1372a70366c25568e4b15e3d01592",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 317,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 82
+    },
+    {
+      "id": "crawl-06",
+      "source": "crawl",
+      "split": "train",
+      "sourceFile": "releases/Nov-2015/item/armour/plate1.png",
+      "png": "sample/material-data-pro/sources/crawl/crawl-06.png",
+      "sha256": "7de29509aa674daddf52d28180d5644ddbb8b34d0ead5c0cd93e639b01b192ff",
+      "family": "crawl/plate",
+      "material": "metal",
+      "excludeRgb": [
+        "000000"
+      ],
+      "annotationNote": "Visually checked single-material object; shared dark outlines/cast shadows and partial alpha remain unknown.",
+      "name": "plate1",
+      "group": "crawl/plate",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "bb91ae9f75ee98ee8ddc2eb11d5ee7b58a40818ba440754d149b92ef7ba5f3cc",
+      "labelSha256": "6564aa0316167534bb421513b330d42a16edcbec1a8305107b0be4cfe662016a",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 434,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 118
+    },
+    {
+      "id": "crawl-07",
+      "source": "crawl",
+      "split": "train",
+      "sourceFile": "releases/Nov-2015/item/armour/scale_mail1.png",
+      "png": "sample/material-data-pro/sources/crawl/crawl-07.png",
+      "sha256": "95d0d78c98c2a68d22872e863d2ad33807318d47363d103b13c941b46204ec5c",
+      "family": "crawl/scale-mail",
+      "material": "metal",
+      "excludeRgb": [
+        "000000"
+      ],
+      "annotationNote": "Visually checked single-material object; shared dark outlines/cast shadows and partial alpha remain unknown.",
+      "name": "scale_mail1",
+      "group": "crawl/scale-mail",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "31691c3a563db19d3aeeda08660f4411ad2a6a1b3dc70a45777c9420dc69708c",
+      "labelSha256": "7db0cc567b11956f54a9b615ef773e5b60b3f5b97961f69ff144577e8aeaf48b",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 386,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 141
+    },
+    {
+      "id": "crawl-08",
+      "source": "crawl",
+      "split": "train",
+      "sourceFile": "releases/Nov-2015/item/gold/04.png",
+      "png": "sample/material-data-pro/sources/crawl/crawl-08.png",
+      "sha256": "cfafd9371ef27c67dfa19f12c07d3b6e6eb4b56d425d13536b459991cc2185a0",
+      "family": "crawl/coins",
+      "material": "metal",
+      "excludeRgb": [
+        "000000"
+      ],
+      "annotationNote": "Visually checked single-material object; shared dark outlines/cast shadows and partial alpha remain unknown.",
+      "name": "04",
+      "group": "crawl/coins",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "27b55686a9a731ced828241c8e2937528fb5e5cb9c817101f169f3529e64902a",
+      "labelSha256": "e38105cdd18052a912205cf2f7260d1b2e1fb7485cf67a5e7a32122de1b2bbd4",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 244,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 102
+    },
+    {
+      "id": "crawl-09",
+      "source": "crawl",
+      "split": "train",
+      "sourceFile": "releases/Nov-2015/dngn/statues/statue_cat.png",
+      "png": "sample/material-data-pro/sources/crawl/crawl-09.png",
+      "sha256": "0a2ca933681addd5c81110426db78ebde2ab19af4be7860c60d2b74cf3018758",
+      "family": "crawl/statue",
+      "material": "stone",
+      "excludeRgb": [
+        "000000"
+      ],
+      "annotationNote": "Visually checked single-material object; shared dark outlines/cast shadows and partial alpha remain unknown.",
+      "name": "statue_cat",
+      "group": "crawl/statue",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "12d8d38684642fd90c7830759479363e29806efbca44fd2ce06a5dfcdf64dbae",
+      "labelSha256": "58023f2d4078b79c9af2b524551f0a50998e1a1414b0253e070695fca3a507b4",
+      "counts": {
+        "wood": 0,
+        "stone": 401,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 158
+    },
+    {
+      "id": "crawl-10",
+      "source": "crawl",
+      "split": "train",
+      "sourceFile": "releases/Nov-2015/dngn/wall/stone2_brown0.png",
+      "png": "sample/material-data-pro/sources/crawl/crawl-10.png",
+      "sha256": "36c8276cb248a179fb831f66b3068f581b07ff9a5949c0ac4c77fa2296dd9e27",
+      "family": "crawl/stone-block",
+      "material": "stone",
+      "excludeRgb": [
+        "000000"
+      ],
+      "annotationNote": "Visually checked single-material object; shared dark outlines/cast shadows and partial alpha remain unknown.",
+      "name": "stone2_brown0",
+      "group": "crawl/stone-block",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "407149c3b7f3005ad16cd942dc1db57ee4e28f5cd46d511586d01897f6c1fe22",
+      "labelSha256": "5a648d8015900d89664e00e125df179636301a2d8fa191c1aa2bd9358ea53a69",
+      "counts": {
+        "wood": 0,
+        "stone": 1024,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 0
+    },
+    {
+      "id": "crawl-11",
+      "source": "crawl",
+      "split": "train",
+      "sourceFile": "releases/Nov-2015/dngn/wall/sandstone_wall0.png",
+      "png": "sample/material-data-pro/sources/crawl/crawl-11.png",
+      "sha256": "baa7291d00f9aefc457430071b6458ba6301ea3f1b874fbaf160335714c5880a",
+      "family": "crawl/sandstone",
+      "material": "stone",
+      "excludeRgb": [
+        "000000"
+      ],
+      "annotationNote": "Visually checked single-material object; shared dark outlines/cast shadows and partial alpha remain unknown.",
+      "name": "sandstone_wall0",
+      "group": "crawl/sandstone",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "ceef1e412696df781d9d3dbf344a5142eff42589c5b13e7e38df77890e6d3400",
+      "labelSha256": "5a648d8015900d89664e00e125df179636301a2d8fa191c1aa2bd9358ea53a69",
+      "counts": {
+        "wood": 0,
+        "stone": 1024,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 0
+    },
+    {
+      "id": "crawl-12",
+      "source": "crawl",
+      "split": "train",
+      "sourceFile": "releases/Nov-2015/dngn/trees/tree1_red.png",
+      "png": "sample/material-data-pro/sources/crawl/crawl-12.png",
+      "sha256": "7a2ce62819bb11fa2c5f197abf02af902c67fe861abd5d915920f3f59cbf2e1d",
+      "family": "crawl/autumn-tree",
+      "material": "vegetation",
+      "excludeRgb": [
+        "000000"
+      ],
+      "regions": [
+        [
+          0,
+          0,
+          32,
+          13
+        ]
+      ],
+      "annotationNote": "Only upper crown, trunk and shade unlabelled.",
+      "name": "tree1_red",
+      "group": "crawl/autumn-tree",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "c84011e548813bf8649452a108d3676a5ba9f7d50ca5b2109740d7b1b5d6c1ac",
+      "labelSha256": "11bb5fe09c9e4060f3d3e8d272183e5966a114864ac918cf439616191dbdd3e3",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 258,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 345
+    },
+    {
+      "id": "crawl-13",
+      "source": "crawl",
+      "split": "train",
+      "sourceFile": "releases/Nov-2015/dngn/trees/mangrove1.png",
+      "png": "sample/material-data-pro/sources/crawl/crawl-13.png",
+      "sha256": "a460cb1f9d355a91869f12cf87c867a05bef2e312aae13cb610dcb0715fbbf4b",
+      "family": "crawl/mangrove",
+      "material": "vegetation",
+      "excludeRgb": [
+        "000000"
+      ],
+      "regions": [
+        [
+          0,
+          0,
+          32,
+          13
+        ]
+      ],
+      "annotationNote": "Only upper foliage crown.",
+      "name": "mangrove1",
+      "group": "crawl/mangrove",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "e4c02fed3991d7dc6bc56e5c338bda0a5fdcd98d5277db8e47c84e8d5b5813e8",
+      "labelSha256": "62d79762367b9571567a0c616c8b6fad8be699513667abc02c3ad1eab4638947",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 255,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 406
+    },
+    {
+      "id": "crawl-14",
+      "source": "crawl",
+      "split": "train",
+      "sourceFile": "releases/Nov-2015/item/misc/misc_crystal.png",
+      "png": "sample/material-data-pro/sources/crawl/crawl-14.png",
+      "sha256": "b76687f69e2b01f253dd7059be7fcc8dbc4211f9ea1f9d723d27e17590f2afbf",
+      "family": "crawl/crystal",
+      "material": "out-of-scope",
+      "excludeRgb": [
+        "000000"
+      ],
+      "annotationNote": "Visually checked single-material object; shared dark outlines/cast shadows and partial alpha remain unknown.",
+      "name": "misc_crystal",
+      "group": "crawl/crystal",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "5c59054e1ddff565612d63dc61866b365268d8aecda0301f9163613c59e15182",
+      "labelSha256": "1a656a97bc46f25e1028dd84dd0f3f46c28309b5eb50c0ddf74dd468b7fed2ad",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 1,
+      "unassessedOpaque": 0
+    },
+    {
+      "id": "crawl-15",
+      "source": "crawl",
+      "split": "train",
+      "sourceFile": "releases/Nov-2015/item/misc/misc_phial.png",
+      "png": "sample/material-data-pro/sources/crawl/crawl-15.png",
+      "sha256": "eae25762e0aaa58a3d2c021d9a244b21b5ba114b8a1b5221c96769fb43738a66",
+      "family": "crawl/glassy-phial",
+      "material": "out-of-scope",
+      "excludeRgb": [
+        "000000"
+      ],
+      "annotationNote": "Visually checked single-material object; shared dark outlines/cast shadows and partial alpha remain unknown.",
+      "name": "misc_phial",
+      "group": "crawl/glassy-phial",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "43805ca20583eb8e49f04982cdbf52a681f8dfe18c35b0c63c35e2d00cab12b0",
+      "labelSha256": "057376c9cf54a924ac8ec9b411317f07ce7829a894132d4c3c044de4ba18cb3d",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 78,
+      "unassessedOpaque": 90
+    },
+    {
+      "id": "crawl-16",
+      "source": "crawl",
+      "split": "train",
+      "sourceFile": "releases/Nov-2015/item/armour/animal_skin1.png",
+      "png": "sample/material-data-pro/sources/crawl/crawl-16.png",
+      "sha256": "5146edd20a0de811d5d0ab9364e2db88dae701e9997d216c0a8805a7f82130c4",
+      "family": "crawl/animal-hide",
+      "material": "out-of-scope",
+      "excludeRgb": [
+        "000000"
+      ],
+      "annotationNote": "Visually checked single-material object; shared dark outlines/cast shadows and partial alpha remain unknown.",
+      "name": "animal_skin1",
+      "group": "crawl/animal-hide",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "61f82f24d63472d21199bc8bee62371e7c9b8606ffd456d4a1a13497215bef4a",
+      "labelSha256": "5e8efab854b16cbf169f2eae2e22b281df41363118d3dba08410b4b359e807dd",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 345,
+      "unassessedOpaque": 66
+    },
+    {
+      "id": "dawnlike-17",
+      "source": "dawnlike",
+      "split": "test",
+      "sourceFile": "renamed/wooden chair left.png",
+      "png": "sample/material-data-pro/sources/dawnlike/dawnlike-17.png",
+      "sha256": "a652a76beef8365cc013d2e6bbd428268f2a5255e09d98e5bdb5f3a998afcc26",
+      "family": "dawnlike/chair",
+      "material": "wood",
+      "excludeRgb": [
+        "140c1c"
+      ],
+      "annotationNote": "Visually checked single-material object; shared dark outlines/cast shadows and partial alpha remain unknown.",
+      "name": "wooden chair left",
+      "group": "dawnlike/chair",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "252839341b7ff6f51145d19dd29c486de6862d10ef926b89f21e2002d9a8e729",
+      "labelSha256": "564ab21801894d19cf6cb353fc5d856feac3304f89d6748077ecf6e3657ef4a4",
+      "counts": {
+        "wood": 81,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 61
+    },
+    {
+      "id": "dawnlike-18",
+      "source": "dawnlike",
+      "split": "test",
+      "sourceFile": "renamed/wooden table.png",
+      "png": "sample/material-data-pro/sources/dawnlike/dawnlike-18.png",
+      "sha256": "e6f10e6b66549fd8f01e4cd873fb41491188f01703143617672c6eacd1d1f99e",
+      "family": "dawnlike/table",
+      "material": "wood",
+      "excludeRgb": [
+        "140c1c"
+      ],
+      "annotationNote": "Visually checked single-material object; shared dark outlines/cast shadows and partial alpha remain unknown.",
+      "name": "wooden table",
+      "group": "dawnlike/table",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "21f44e1dfe92d69e15c48ccb98a5945c866ff6bce3083cc7bee2f400dc3d6278",
+      "labelSha256": "2f66fb2ed62f1768ab13c47deaa3833414508d234b7ad8f17ad57a834fdd4707",
+      "counts": {
+        "wood": 141,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 23
+    },
+    {
+      "id": "dawnlike-19",
+      "source": "dawnlike",
+      "split": "test",
+      "sourceFile": "renamed/woodpile.png",
+      "png": "sample/material-data-pro/sources/dawnlike/dawnlike-19.png",
+      "sha256": "fa1b9cc53cdfa2ab1378bc48326a9a023f48573568e7a4b96acb574d7c695134",
+      "family": "dawnlike/woodpile",
+      "material": "wood",
+      "excludeRgb": [
+        "140c1c"
+      ],
+      "annotationNote": "Visually checked single-material object; shared dark outlines/cast shadows and partial alpha remain unknown.",
+      "name": "woodpile",
+      "group": "dawnlike/woodpile",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "72e87f27ffbce1d8ffa9b96bfed26dc0a7b9554c0b53b6cc6071c349cc89f52e",
+      "labelSha256": "a8c2fce2ad0c60efb31d2bbd6deb77f37610832484088fb5e2bd2ece232a2c40",
+      "counts": {
+        "wood": 120,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 95
+    },
+    {
+      "id": "dawnlike-20",
+      "source": "dawnlike",
+      "split": "test",
+      "sourceFile": "renamed/stone chair left.png",
+      "png": "sample/material-data-pro/sources/dawnlike/dawnlike-20.png",
+      "sha256": "daafb207c32c01f4e6cb1d127a4c2a87d1e7564c9dde799e52c8a068100cf25d",
+      "family": "dawnlike/stone-chair",
+      "material": "stone",
+      "excludeRgb": [
+        "140c1c"
+      ],
+      "annotationNote": "Visually checked single-material object; shared dark outlines/cast shadows and partial alpha remain unknown.",
+      "name": "stone chair left",
+      "group": "dawnlike/stone-chair",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "dbec10b6eaa410fad21474f518b1e335687191d9a24a3ed96d7d562b7c8f00de",
+      "labelSha256": "7bc5881d434f233b9a5b1bb5aebb828d378b206bdd985f5a4ffe43c8653e21ea",
+      "counts": {
+        "wood": 0,
+        "stone": 83,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 61
+    },
+    {
+      "id": "dawnlike-21",
+      "source": "dawnlike",
+      "split": "test",
+      "sourceFile": "renamed/stone archway.png",
+      "png": "sample/material-data-pro/sources/dawnlike/dawnlike-21.png",
+      "sha256": "a205ed8ebae0df1edbc0c3b5ec94ce9882c63d25cfb66ff550ab6abafd7d654f",
+      "family": "dawnlike/archway",
+      "material": "stone",
+      "excludeRgb": [
+        "140c1c"
+      ],
+      "annotationNote": "Visually checked single-material object; shared dark outlines/cast shadows and partial alpha remain unknown.",
+      "name": "stone archway",
+      "group": "dawnlike/archway",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "44988d4deaa7c9cb919d9c4469cf0ed82b11ccd9d6f38fe01077af1432669a66",
+      "labelSha256": "b8a6422c7e41f31c1d2f11837ae8e740c726545df185bb598c49e2d8ad12f710",
+      "counts": {
+        "wood": 0,
+        "stone": 76,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 70
+    },
+    {
+      "id": "dawnlike-22",
+      "source": "dawnlike",
+      "split": "test",
+      "sourceFile": "renamed/rock.png",
+      "png": "sample/material-data-pro/sources/dawnlike/dawnlike-22.png",
+      "sha256": "861c6407c9e7bb3441c0f11ea67dbbbb61730e57f4b5c50d513c040d61e5af83",
+      "family": "dawnlike/rock",
+      "material": "stone",
+      "excludeRgb": [
+        "140c1c"
+      ],
+      "annotationNote": "Visually checked single-material object; shared dark outlines/cast shadows and partial alpha remain unknown.",
+      "name": "rock",
+      "group": "dawnlike/rock",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "c61bb245ccbd2d025417c87d425280381dc168470a1dff505f71c4a0dfbbd0e8",
+      "labelSha256": "45d8f575ac1b2c2d4a4d352d4dde66c0c3bccb59d2b9e44854c577e25c0b7c92",
+      "counts": {
+        "wood": 0,
+        "stone": 46,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 12
+    },
+    {
+      "id": "dawnlike-23",
+      "source": "dawnlike",
+      "split": "test",
+      "sourceFile": "renamed/peasant robes.png",
+      "png": "sample/material-data-pro/sources/dawnlike/dawnlike-23.png",
+      "sha256": "65f39b4797a52c8b0103c74ae7f050ef10e03ae07f9a1cba149dbb5558a70aa1",
+      "family": "dawnlike/robes",
+      "material": "cloth",
+      "excludeRgb": [
+        "140c1c"
+      ],
+      "annotationNote": "Visually checked single-material object; shared dark outlines/cast shadows and partial alpha remain unknown.",
+      "name": "peasant robes",
+      "group": "dawnlike/robes",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "46c16da86cd77673b9ceb4e12f8a2112aafd526c961b12beb743c95da8bcc10a",
+      "labelSha256": "3977b9311ebd9d17982849aad4492b58dca9bbac77ccff33b23ad1b40a5fb4de",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 71,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 64
+    },
+    {
+      "id": "dawnlike-24",
+      "source": "dawnlike",
+      "split": "test",
+      "sourceFile": "renamed/monk robes.png",
+      "png": "sample/material-data-pro/sources/dawnlike/dawnlike-24.png",
+      "sha256": "357bc0ba1d68b9be08f31a33274c90492cec1c5dcd095a3a2e209cfb89f11736",
+      "family": "dawnlike/robes",
+      "material": "cloth",
+      "excludeRgb": [
+        "140c1c"
+      ],
+      "annotationNote": "Visually checked single-material object; shared dark outlines/cast shadows and partial alpha remain unknown.",
+      "name": "monk robes",
+      "group": "dawnlike/robes",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "06b9b68d720738caa0440b7fdaa1b4bf0ce63e65dac68e0a8037233b6833eb61",
+      "labelSha256": "04276c3a983e98a4693e89841cfb7d301725de09ebb64ff888b6e48eecc2fbc6",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 81,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 54
+    },
+    {
+      "id": "dawnlike-25",
+      "source": "dawnlike",
+      "split": "test",
+      "sourceFile": "renamed/helmet.png",
+      "png": "sample/material-data-pro/sources/dawnlike/dawnlike-25.png",
+      "sha256": "ee53ee1fec1dd83af0c2516ef59c96034f999af92c67209e32d40c20b593b208",
+      "family": "dawnlike/helmet",
+      "material": "metal",
+      "excludeRgb": [
+        "140c1c"
+      ],
+      "annotationNote": "Visually checked single-material object; shared dark outlines/cast shadows and partial alpha remain unknown.",
+      "name": "helmet",
+      "group": "dawnlike/helmet",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "a5bbca12e5a64399c52b269117b7ab8c9c78213b1760d3e453715ae571095e80",
+      "labelSha256": "a3ad9fa84e5bb37ffdf405931137e5385e511ff61a5bd317448e85f56b13c426",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 45,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 28
+    },
+    {
+      "id": "dawnlike-26",
+      "source": "dawnlike",
+      "split": "test",
+      "sourceFile": "renamed/iron armor.png",
+      "png": "sample/material-data-pro/sources/dawnlike/dawnlike-26.png",
+      "sha256": "58da554df7289ca9c0529dcef4832662a81a4ea7781acb3686bd4a2d62652df9",
+      "family": "dawnlike/armor",
+      "material": "metal",
+      "excludeRgb": [
+        "140c1c"
+      ],
+      "annotationNote": "Visually checked single-material object; shared dark outlines/cast shadows and partial alpha remain unknown.",
+      "name": "iron armor",
+      "group": "dawnlike/armor",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "9ec45187ff54d1f5fb3619b0b218bfeb4553c2ba2c009c72a778bc96d32055da",
+      "labelSha256": "5f0ccbdede99ffa4fe869aff31e5fc4e0b314bfc36a625d6cad4ba2611311f55",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 100,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 30
+    },
+    {
+      "id": "dawnlike-27",
+      "source": "dawnlike",
+      "split": "test",
+      "sourceFile": "renamed/bronze armor.png",
+      "png": "sample/material-data-pro/sources/dawnlike/dawnlike-27.png",
+      "sha256": "b36f7d1e93cb7330ac9ca8d8d828e0c7c5418c398980d04707c5d4be1d10624b",
+      "family": "dawnlike/armor",
+      "material": "metal",
+      "excludeRgb": [
+        "140c1c"
+      ],
+      "annotationNote": "Visually checked single-material object; shared dark outlines/cast shadows and partial alpha remain unknown.",
+      "name": "bronze armor",
+      "group": "dawnlike/armor",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "4db5b4b6d6c1800fd69826299c30852899f96bf02affd7e09900f1bb1ab267a8",
+      "labelSha256": "5f0ccbdede99ffa4fe869aff31e5fc4e0b314bfc36a625d6cad4ba2611311f55",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 100,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 30
+    },
+    {
+      "id": "dawnlike-28",
+      "source": "dawnlike",
+      "split": "test",
+      "sourceFile": "renamed/pot.png",
+      "png": "sample/material-data-pro/sources/dawnlike/dawnlike-28.png",
+      "sha256": "f4004e1ce1d577d56d481daf510a4bdf1763e1af14fb7e3c436c843a757e4d8a",
+      "family": "dawnlike/pots",
+      "material": "ceramic",
+      "excludeRgb": [
+        "140c1c"
+      ],
+      "annotationNote": "Visually checked single-material object; shared dark outlines/cast shadows and partial alpha remain unknown.",
+      "name": "pot",
+      "group": "dawnlike/pots",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "2e704afac5de533c31519ed7c4ec658e3ec6535933b5783fb5e53f22bb0cb42f",
+      "labelSha256": "ee92b8777531eeff4e624482271795b8dd3722eadcbc692d8690dec5f7c640c3",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 80
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 22
+    },
+    {
+      "id": "dawnlike-29",
+      "source": "dawnlike",
+      "split": "test",
+      "sourceFile": "renamed/ornate pot.png",
+      "png": "sample/material-data-pro/sources/dawnlike/dawnlike-29.png",
+      "sha256": "da4cd72fc96a0dc394e7a335e0c0a3f44f1fc792990c0494a87427f5db5792ec",
+      "family": "dawnlike/pots",
+      "material": "ceramic",
+      "excludeRgb": [
+        "140c1c"
+      ],
+      "annotationNote": "Visually checked single-material object; shared dark outlines/cast shadows and partial alpha remain unknown.",
+      "name": "ornate pot",
+      "group": "dawnlike/pots",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "545fbc83bb3550943422a939dac3fb233bbbe4bfc377205368ad2ff67d730944",
+      "labelSha256": "ee92b8777531eeff4e624482271795b8dd3722eadcbc692d8690dec5f7c640c3",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 80
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 22
+    },
+    {
+      "id": "dawnlike-30",
+      "source": "dawnlike",
+      "split": "test",
+      "sourceFile": "renamed/dairy pot.png",
+      "png": "sample/material-data-pro/sources/dawnlike/dawnlike-30.png",
+      "sha256": "5f93817436e579c49b232fd186db9e489c7e8fa94773f1ae67a2dad31cec3fa6",
+      "family": "dawnlike/pots",
+      "material": "ceramic",
+      "excludeRgb": [
+        "140c1c"
+      ],
+      "annotationNote": "Visually checked single-material object; shared dark outlines/cast shadows and partial alpha remain unknown.",
+      "name": "dairy pot",
+      "group": "dawnlike/pots",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "dccef9ca1fd19a166e0706f96fa8e339b00e2b761fc912e20046c1464033ac84",
+      "labelSha256": "ee92b8777531eeff4e624482271795b8dd3722eadcbc692d8690dec5f7c640c3",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 80
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 22
+    },
+    {
+      "id": "dawnlike-31",
+      "source": "dawnlike",
+      "split": "test",
+      "sourceFile": "renamed/large rotting plant.png",
+      "png": "sample/material-data-pro/sources/dawnlike/dawnlike-31.png",
+      "sha256": "29a17a869dbd779d000c8f5d39b4665dd825e83def865b4059a1a0e99a52caca",
+      "family": "dawnlike/rotting-plant",
+      "material": "vegetation",
+      "excludeRgb": [
+        "140c1c"
+      ],
+      "annotationNote": "Visually plant-only object; outline excluded.",
+      "name": "large rotting plant",
+      "group": "dawnlike/rotting-plant",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "7747c1d6fe0b18a6dc65a48182731e612680e7aa20cdaa7908f26ca236505904",
+      "labelSha256": "841a95d80e933243a6450bf1f796db313ff184bc4a05f70807e15490dc4a3a6c",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 77,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 55
+    },
+    {
+      "id": "dawnlike-32",
+      "source": "dawnlike",
+      "split": "test",
+      "sourceFile": "renamed/potted plants.png",
+      "png": "sample/material-data-pro/sources/dawnlike/dawnlike-32.png",
+      "sha256": "15e6718cc99880916df65657f6f6ef1908fa4a057ef523c2015c68718483c1d5",
+      "family": "dawnlike/potted-plant",
+      "material": "vegetation",
+      "excludeRgb": [
+        "140c1c"
+      ],
+      "includeRgb": [
+        "6daa2c"
+      ],
+      "annotationNote": "Visually confirmed green leaf pixels only. Pot, flower and any shared shades unknown.",
+      "name": "potted plants",
+      "group": "dawnlike/potted-plant",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "78ebe972d7f9a33e3a7ecf2675d6a0b02de488624be62a67ac8d81ee75ec3616",
+      "labelSha256": "0fb7fb0e61392e21e0fad5cc7bcb1dfd2ba19a60433805213c4c734848a435bb",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 16,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 107
+    },
+    {
+      "id": "dawnlike-33",
+      "source": "dawnlike",
+      "split": "test",
+      "sourceFile": "renamed/potted seedlings.png",
+      "png": "sample/material-data-pro/sources/dawnlike/dawnlike-33.png",
+      "sha256": "316d8ce0cdd233d445089ede01965696e7436b0befeb8a46481898a9a8fe31ac",
+      "family": "dawnlike/seedling",
+      "material": "vegetation",
+      "excludeRgb": [
+        "140c1c"
+      ],
+      "includeRgb": [
+        "346524"
+      ],
+      "annotationNote": "Visually confirmed green leaves only; dish/soil/pot unknown.",
+      "name": "potted seedlings",
+      "group": "dawnlike/seedling",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "26249d134d943300a97584e9d57e11f5f487e622c1957525ab4017e450ecc5d8",
+      "labelSha256": "a65cfe1f29da35063c7d269ba7395c69af91b26484ef2e63266ab7b3e2e0af3a",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 8,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 38
+    },
+    {
+      "id": "dawnlike-34",
+      "source": "dawnlike",
+      "split": "test",
+      "sourceFile": "renamed/glass wand.png",
+      "png": "sample/material-data-pro/sources/dawnlike/dawnlike-34.png",
+      "sha256": "e7dd13ff161591693faf3c0a2fdcf7dfb799dca15a385b348027227741430667",
+      "family": "dawnlike/glass-wand",
+      "material": "out-of-scope",
+      "excludeRgb": [
+        "140c1c"
+      ],
+      "annotationNote": "Glassy shaft, dark outline unknown; reject glass.",
+      "name": "glass wand",
+      "group": "dawnlike/glass-wand",
+      "evidenceKind": "external-reviewed-partial",
+      "rgbaSha256": "a9a870a1f355619969348d5b06289198d0aa02271e5caf0548e8619152535b5b",
+      "labelSha256": "c7ebe47f8b57235b72f55b956e175f91f12f0c74de4f6823f8f1674a71beb6b1",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 42,
+      "unassessedOpaque": 0
+    }
+  ]
+}

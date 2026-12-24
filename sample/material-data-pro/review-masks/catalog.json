@@ -1,0 +1,637 @@
+{
+  "palette": {
+    "wood": [
+      184,
+      122,
+      66
+    ],
+    "stone": [
+      125,
+      145,
+      166
+    ],
+    "vegetation": [
+      75,
+      184,
+      89
+    ],
+    "cloth": [
+      208,
+      105,
+      152
+    ],
+    "metal": [
+      97,
+      178,
+      216
+    ],
+    "ceramic": [
+      232,
+      164,
+      88
+    ],
+    "out-of-scope": [
+      91,
+      94,
+      105
+    ]
+  },
+  "unknownAlpha": 0,
+  "records": [
+    {
+      "id": "crawl-00",
+      "sourceSha256": "652e1927869c8d8b672681c631d3b6f540098e7754276f71092df631578410e2",
+      "maskFile": "crawl-00.png",
+      "maskSha256": "c81139a8e29771da96d07cedb03f84e5dc796ea0f82885e8db1a656a689e03bc",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 170,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 64,
+      "status": "reviewable-annotation-not-model-prediction"
+    },
+    {
+      "id": "crawl-01",
+      "sourceSha256": "8fde6dfbcae6814f16fe259ccac44be0a8b230a8114bb7411dc72ceadffe0523",
+      "maskFile": "crawl-01.png",
+      "maskSha256": "f671104da6bd4e882a10cce5bb7c5dc78475e14437da79ce0e466e15108d928c",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 82,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 26,
+      "status": "reviewable-annotation-not-model-prediction"
+    },
+    {
+      "id": "crawl-02",
+      "sourceSha256": "e074c7462f7640e2bded0302d365a75ddf14b2fcbb246a0c37b66d4dc764ecde",
+      "maskFile": "crawl-02.png",
+      "maskSha256": "9a04947253ede79ceb98f0aabb730f7a30ab0b20bd804c1475345272afdec4a2",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 316,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 70,
+      "status": "reviewable-annotation-not-model-prediction"
+    },
+    {
+      "id": "crawl-03",
+      "sourceSha256": "2d4fec4341bc1fff0712c6c475109d0526f0e0797a0158c34858792513c7bf12",
+      "maskFile": "crawl-03.png",
+      "maskSha256": "6e544f8a972d97f6932857d5a35e9a2df6e9e1b8797009bd0707596412892de8",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 124,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 36,
+      "status": "reviewable-annotation-not-model-prediction"
+    },
+    {
+      "id": "crawl-04",
+      "sourceSha256": "b799ce6c3bc0a89bf7c4d41ab59efab1b20effca00eefbe56967bc5adbfc18a4",
+      "maskFile": "crawl-04.png",
+      "maskSha256": "624fb87ef4ba1ed826aead06c4b1dc7edc474e7b100fb0c475b32bbc1ceeba58",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 193,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 374,
+      "status": "reviewable-annotation-not-model-prediction"
+    },
+    {
+      "id": "crawl-05",
+      "sourceSha256": "07d20bad5505785c51f1e34c076af4a79527143d32946eca1ed072e57cb8257c",
+      "maskFile": "crawl-05.png",
+      "maskSha256": "701f0aee753b26cf45f28828945d6041792ee7542ae5bc06e8b62be22fe1980c",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 317,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 82,
+      "status": "reviewable-annotation-not-model-prediction"
+    },
+    {
+      "id": "crawl-06",
+      "sourceSha256": "7de29509aa674daddf52d28180d5644ddbb8b34d0ead5c0cd93e639b01b192ff",
+      "maskFile": "crawl-06.png",
+      "maskSha256": "4804f72a2f865a0f1ed1148bff40c4e39ec2596bf79c95ce36cca1028031d755",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 434,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 118,
+      "status": "reviewable-annotation-not-model-prediction"
+    },
+    {
+      "id": "crawl-07",
+      "sourceSha256": "95d0d78c98c2a68d22872e863d2ad33807318d47363d103b13c941b46204ec5c",
+      "maskFile": "crawl-07.png",
+      "maskSha256": "f4b1be2ef0ad5bccfc20ab146ae818569bc82d0731887621ef88e201d05d3264",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 386,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 141,
+      "status": "reviewable-annotation-not-model-prediction"
+    },
+    {
+      "id": "crawl-08",
+      "sourceSha256": "cfafd9371ef27c67dfa19f12c07d3b6e6eb4b56d425d13536b459991cc2185a0",
+      "maskFile": "crawl-08.png",
+      "maskSha256": "6ee47ff32b65e171a84165b696ca38f8a601bb6f6cb581be73eb463ccb2fb29a",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 244,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 102,
+      "status": "reviewable-annotation-not-model-prediction"
+    },
+    {
+      "id": "crawl-09",
+      "sourceSha256": "0a2ca933681addd5c81110426db78ebde2ab19af4be7860c60d2b74cf3018758",
+      "maskFile": "crawl-09.png",
+      "maskSha256": "c6f29beff64ad51c241f453b5e8e454790277caa03c05930a9d1abea95b4e0b9",
+      "counts": {
+        "wood": 0,
+        "stone": 401,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 158,
+      "status": "reviewable-annotation-not-model-prediction"
+    },
+    {
+      "id": "crawl-10",
+      "sourceSha256": "36c8276cb248a179fb831f66b3068f581b07ff9a5949c0ac4c77fa2296dd9e27",
+      "maskFile": "crawl-10.png",
+      "maskSha256": "3c16dfcff163adeb7b8cd270f4befb4a5504eb422b53e48e03cae9734a860654",
+      "counts": {
+        "wood": 0,
+        "stone": 1024,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 0,
+      "status": "reviewable-annotation-not-model-prediction"
+    },
+    {
+      "id": "crawl-11",
+      "sourceSha256": "baa7291d00f9aefc457430071b6458ba6301ea3f1b874fbaf160335714c5880a",
+      "maskFile": "crawl-11.png",
+      "maskSha256": "3c16dfcff163adeb7b8cd270f4befb4a5504eb422b53e48e03cae9734a860654",
+      "counts": {
+        "wood": 0,
+        "stone": 1024,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 0,
+      "status": "reviewable-annotation-not-model-prediction"
+    },
+    {
+      "id": "crawl-12",
+      "sourceSha256": "7a2ce62819bb11fa2c5f197abf02af902c67fe861abd5d915920f3f59cbf2e1d",
+      "maskFile": "crawl-12.png",
+      "maskSha256": "d9c2e978401e2d9a99664f6c50b1845b111e41af69ed862cfeceb9235a35a036",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 258,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 345,
+      "status": "reviewable-annotation-not-model-prediction"
+    },
+    {
+      "id": "crawl-13",
+      "sourceSha256": "a460cb1f9d355a91869f12cf87c867a05bef2e312aae13cb610dcb0715fbbf4b",
+      "maskFile": "crawl-13.png",
+      "maskSha256": "2e5027ed8bff6b5e5eaf9f937631665ac9929a0da25e310a0c6d68a6034960c0",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 255,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 406,
+      "status": "reviewable-annotation-not-model-prediction"
+    },
+    {
+      "id": "crawl-14",
+      "sourceSha256": "b76687f69e2b01f253dd7059be7fcc8dbc4211f9ea1f9d723d27e17590f2afbf",
+      "maskFile": "crawl-14.png",
+      "maskSha256": "441cada14ca8ead289e357ba642f20f019bde6283cfbb4e38412dc4b4d36efae",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 1,
+      "unassessedOpaque": 0,
+      "status": "reviewable-annotation-not-model-prediction"
+    },
+    {
+      "id": "crawl-15",
+      "sourceSha256": "eae25762e0aaa58a3d2c021d9a244b21b5ba114b8a1b5221c96769fb43738a66",
+      "maskFile": "crawl-15.png",
+      "maskSha256": "ad37d7e6a5d79e8acd6c6672fd262208977fdd669b4f0eebb1c3c2cf8cac3975",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 78,
+      "unassessedOpaque": 90,
+      "status": "reviewable-annotation-not-model-prediction"
+    },
+    {
+      "id": "crawl-16",
+      "sourceSha256": "5146edd20a0de811d5d0ab9364e2db88dae701e9997d216c0a8805a7f82130c4",
+      "maskFile": "crawl-16.png",
+      "maskSha256": "9721db79aa467b3e7b87f51f735612e28ee95588d6226161dd7dc8a4fbe89d6d",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 345,
+      "unassessedOpaque": 66,
+      "status": "reviewable-annotation-not-model-prediction"
+    },
+    {
+      "id": "dawnlike-17",
+      "sourceSha256": "a652a76beef8365cc013d2e6bbd428268f2a5255e09d98e5bdb5f3a998afcc26",
+      "maskFile": "dawnlike-17.png",
+      "maskSha256": "34fcc4753c4bd4781aa71700fa70f97c9387bb51c9cb2a5470d8fcf299f3a279",
+      "counts": {
+        "wood": 81,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 61,
+      "status": "reviewable-annotation-not-model-prediction"
+    },
+    {
+      "id": "dawnlike-18",
+      "sourceSha256": "e6f10e6b66549fd8f01e4cd873fb41491188f01703143617672c6eacd1d1f99e",
+      "maskFile": "dawnlike-18.png",
+      "maskSha256": "9482c04bedbceaa8d04d57c80e5d7aecc895055cd4be565f9c4c9044ee78066c",
+      "counts": {
+        "wood": 141,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 23,
+      "status": "reviewable-annotation-not-model-prediction"
+    },
+    {
+      "id": "dawnlike-19",
+      "sourceSha256": "fa1b9cc53cdfa2ab1378bc48326a9a023f48573568e7a4b96acb574d7c695134",
+      "maskFile": "dawnlike-19.png",
+      "maskSha256": "b8ba9fbe8314bb324b3e87333eebd2f081e36abc2475b644f07a8f4f54ce353a",
+      "counts": {
+        "wood": 120,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 95,
+      "status": "reviewable-annotation-not-model-prediction"
+    },
+    {
+      "id": "dawnlike-20",
+      "sourceSha256": "daafb207c32c01f4e6cb1d127a4c2a87d1e7564c9dde799e52c8a068100cf25d",
+      "maskFile": "dawnlike-20.png",
+      "maskSha256": "63fdb365c0e871396d4d63dd324c1c5dd645413c56eb2f6eeb1ff2c04683d4c4",
+      "counts": {
+        "wood": 0,
+        "stone": 83,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 61,
+      "status": "reviewable-annotation-not-model-prediction"
+    },
+    {
+      "id": "dawnlike-21",
+      "sourceSha256": "a205ed8ebae0df1edbc0c3b5ec94ce9882c63d25cfb66ff550ab6abafd7d654f",
+      "maskFile": "dawnlike-21.png",
+      "maskSha256": "24aa1812969d80320fd598f64503cb83ab139d3695b50b3d4415be8fdfdd6053",
+      "counts": {
+        "wood": 0,
+        "stone": 76,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 70,
+      "status": "reviewable-annotation-not-model-prediction"
+    },
+    {
+      "id": "dawnlike-22",
+      "sourceSha256": "861c6407c9e7bb3441c0f11ea67dbbbb61730e57f4b5c50d513c040d61e5af83",
+      "maskFile": "dawnlike-22.png",
+      "maskSha256": "7087df5674c6b0f82ae21a9f4e96c35154cbc5cac965cdbb9661bce64a871ef0",
+      "counts": {
+        "wood": 0,
+        "stone": 46,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 12,
+      "status": "reviewable-annotation-not-model-prediction"
+    },
+    {
+      "id": "dawnlike-23",
+      "sourceSha256": "65f39b4797a52c8b0103c74ae7f050ef10e03ae07f9a1cba149dbb5558a70aa1",
+      "maskFile": "dawnlike-23.png",
+      "maskSha256": "3bb537b04261b9d14d718b9af9f6947150797476665b344b39c5e40b986c6fa2",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 71,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 64,
+      "status": "reviewable-annotation-not-model-prediction"
+    },
+    {
+      "id": "dawnlike-24",
+      "sourceSha256": "357bc0ba1d68b9be08f31a33274c90492cec1c5dcd095a3a2e209cfb89f11736",
+      "maskFile": "dawnlike-24.png",
+      "maskSha256": "168975f3a58be336cdcee95bb1baff01cca7b18a2de45b26b1037889da7b292d",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 81,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 54,
+      "status": "reviewable-annotation-not-model-prediction"
+    },
+    {
+      "id": "dawnlike-25",
+      "sourceSha256": "ee53ee1fec1dd83af0c2516ef59c96034f999af92c67209e32d40c20b593b208",
+      "maskFile": "dawnlike-25.png",
+      "maskSha256": "326d7e4abe9095115424f50a8cc3ca8794d04b4c494a9a220bb7d730130f3a0a",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 45,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 28,
+      "status": "reviewable-annotation-not-model-prediction"
+    },
+    {
+      "id": "dawnlike-26",
+      "sourceSha256": "58da554df7289ca9c0529dcef4832662a81a4ea7781acb3686bd4a2d62652df9",
+      "maskFile": "dawnlike-26.png",
+      "maskSha256": "546f0328afc456971a84aa908ecce0998668a65d6a6cd09fed8be450a29fd740",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 100,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 30,
+      "status": "reviewable-annotation-not-model-prediction"
+    },
+    {
+      "id": "dawnlike-27",
+      "sourceSha256": "b36f7d1e93cb7330ac9ca8d8d828e0c7c5418c398980d04707c5d4be1d10624b",
+      "maskFile": "dawnlike-27.png",
+      "maskSha256": "546f0328afc456971a84aa908ecce0998668a65d6a6cd09fed8be450a29fd740",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 100,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 30,
+      "status": "reviewable-annotation-not-model-prediction"
+    },
+    {
+      "id": "dawnlike-28",
+      "sourceSha256": "f4004e1ce1d577d56d481daf510a4bdf1763e1af14fb7e3c436c843a757e4d8a",
+      "maskFile": "dawnlike-28.png",
+      "maskSha256": "7f732306c37331169eccba10ba9c9348544c7c3e6e722f4793316088966b7962",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 80
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 22,
+      "status": "reviewable-annotation-not-model-prediction"
+    },
+    {
+      "id": "dawnlike-29",
+      "sourceSha256": "da4cd72fc96a0dc394e7a335e0c0a3f44f1fc792990c0494a87427f5db5792ec",
+      "maskFile": "dawnlike-29.png",
+      "maskSha256": "7f732306c37331169eccba10ba9c9348544c7c3e6e722f4793316088966b7962",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 80
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 22,
+      "status": "reviewable-annotation-not-model-prediction"
+    },
+    {
+      "id": "dawnlike-30",
+      "sourceSha256": "5f93817436e579c49b232fd186db9e489c7e8fa94773f1ae67a2dad31cec3fa6",
+      "maskFile": "dawnlike-30.png",
+      "maskSha256": "7f732306c37331169eccba10ba9c9348544c7c3e6e722f4793316088966b7962",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 80
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 22,
+      "status": "reviewable-annotation-not-model-prediction"
+    },
+    {
+      "id": "dawnlike-31",
+      "sourceSha256": "29a17a869dbd779d000c8f5d39b4665dd825e83def865b4059a1a0e99a52caca",
+      "maskFile": "dawnlike-31.png",
+      "maskSha256": "ee8b83cfc04dd204e0c059d531ccb1576fd9aaa8d309037b9d0651191a80e74a",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 77,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 55,
+      "status": "reviewable-annotation-not-model-prediction"
+    },
+    {
+      "id": "dawnlike-32",
+      "sourceSha256": "15e6718cc99880916df65657f6f6ef1908fa4a057ef523c2015c68718483c1d5",
+      "maskFile": "dawnlike-32.png",
+      "maskSha256": "87f46c5f8e26c43c7a226d77dff116609663d77c944a5dffacc0bdf102e3376d",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 16,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 107,
+      "status": "reviewable-annotation-not-model-prediction"
+    },
+    {
+      "id": "dawnlike-33",
+      "sourceSha256": "316d8ce0cdd233d445089ede01965696e7436b0befeb8a46481898a9a8fe31ac",
+      "maskFile": "dawnlike-33.png",
+      "maskSha256": "e1e0bb87f844628f7ceba5947c76500398c675a97523ad08754c5b3d506d1319",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 8,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 0,
+      "unassessedOpaque": 38,
+      "status": "reviewable-annotation-not-model-prediction"
+    },
+    {
+      "id": "dawnlike-34",
+      "sourceSha256": "e7dd13ff161591693faf3c0a2fdcf7dfb799dca15a385b348027227741430667",
+      "maskFile": "dawnlike-34.png",
+      "maskSha256": "74821c6a6203f42c93468e48a4dbca0c12922fba29bccaf5a284d59e1c31c459",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0
+      },
+      "unsupported": 42,
+      "unassessedOpaque": 0,
+      "status": "reviewable-annotation-not-model-prediction"
+    }
+  ]
+}
