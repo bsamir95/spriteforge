@@ -1,4 +1,5 @@
 import { clipOrder, clipSettings } from './clips.js'
+import { anatomyCheck, auditAnatomy } from './animation-anatomy-qa.js'
 import { framePlacements } from './layer-placement.js'
 import { bitmap, blit, bounds, check, png, resize } from './raster.js'
 import { asset, frameIndex, id, int, label, point, register, rgb, unit, z } from './registry.js'
@@ -339,17 +340,35 @@ function audit({ p, store }, o) {
     code: 'palette-outside', severity: 'error', framesOutside: palette.framesOutside,
     pixelsOutside: palette.pixelsOutside, firstFrame: palette.examples[0],
   })
+  const anatomy = o.anatomy ? auditAnatomy({ store, views, options: o.anatomy, getImage }) : null
+  if (anatomy) {
+    for (const part of anatomy.parts) if (part.belowThreshold) issues.push({
+      code: 'part-visibility-below-expectation', severity: 'warning', part: part.name,
+      framesBelow: part.belowThreshold, ...(part.examples.length ? { firstFrame: part.examples[0] } : {}),
+    })
+    if (anatomy.framesNotComparable) issues.push({ code: 'anatomy-not-comparable', severity: 'warning',
+      frames: anatomy.framesNotComparable, firstFrame: anatomy.notComparable[0] })
+    if (anatomy.color?.candidates) issues.push({ code: 'part-color-reversal-candidate', severity: 'warning',
+      candidates: anatomy.color.candidates, firstFrame: anatomy.color.examples[0] })
+    if (anatomy.fragments?.framesWithCandidates) issues.push({ code: 'small-fragment-candidate', severity: 'warning',
+      frames: anatomy.fragments.framesWithCandidates, firstFrame: anatomy.fragments.examples[0] })
+  }
   const status = issues.some((i) => i.severity === 'error') ? 'Failed' : issues.length ? 'Warning' : 'Passed'
   const validation = {
     status, visual: 'Human Review Required', issues, coverage, contacts, grips, boundaries, jitter: o.jitter ? { maxShift: o.jitter.maxShift, candidates } : null,
     ...(palette ? { palette: { ...palette, omittedFrames: palette.framesOutside - palette.examples.length } } : {}),
     ...(o.anchors.length ? { anchors } : {}),
+    ...(anatomy ? { anatomy } : {}),
     limitations: [
       'Canvas-edge contact is a clipping risk, not proof of lost pixels.',
       'Foot drift is measured at frame starts using authored contact ranges and world velocity.',
       'Boundary and layer ordering checks require explicit expectations; deliberate motion and overlap are not otherwise judged.',
       'Jitter review only finds exact whole-sprite translations that revert on the next playback frame. Intentional bounce or impact may match; partial, redrawn or clipped motion is not assessed.',
       ...(palette ? ['Palette checks rendered RGB for every visible pixel; counts are per playback position. Examples show up to 24 frames and 8 colors per frame.'] : []),
+      ...(anatomy ? [
+        'Declared part visibility counts topmost pixels of opaque normal layers; partial alpha/blending abstains. Hidden or empty placed art and actual occlusion are reported separately. Minimums must be authored per clip/view; natural overlap is not automatically a defect.',
+        'Same-shape color reversal compares visible layers in one clip A-B-A; deliberate flash and shading can match. Small disconnected components may be intentional. Neither these nor facing metadata establish visual or anatomical correctness.',
+      ] : []),
       ...(o.anchors.length ? ['Anchor comparisons require the same pose and visible pixels on equal, unclipped canvases. They do not infer the intended motion.'] : []),
     ],
   }
@@ -365,13 +384,13 @@ function audit({ p, store }, o) {
 
 register(
   'quality.audit_animation',
-  'Check animation frames, with optional strict palette, exact-pose anchor comparison, planted-foot drift and layer checks. Jitter flags candidates only. Positions are zero-based clip playback positions. An optional PNG shows the same positions in each view. Visual approval is separate.',
+  'Check animation frames, with optional strict palette, exact-pose anchor comparison, planted-foot drift and layer checks. Optional anatomy reviews explicitly declared part visibility, same-shape color reversals and small fragments. Jitter flags candidates only. Positions are zero-based clip playback positions. An optional PNG shows the same positions in each view. Visual approval is separate.',
   {
     ...asset, linkedSet: z.boolean().default(false), tags: z.array(label).min(1).max(32).optional(),
     contacts: z.array(contact).max(32).default([]), grips: z.array(grip).max(32).default([]),
     requiredBindings: z.array(binding).max(64).default([]), boundaries: z.array(boundary).max(32).default([]),
     drawOrder: z.array(orderCheck).max(32).default([]), jitter: z.strictObject({ maxShift: int(1, 8).default(3) }).optional(),
-    palette: paletteCheck.optional(), anchors: z.array(anchorCheck).max(24).default([]),
+    anatomy: anatomyCheck.optional(), palette: paletteCheck.optional(), anchors: z.array(anchorCheck).max(24).default([]),
     preview: z.strictObject({ tag: label, positions: z.array(frameIndex).min(1).max(12), cellSize: int(16, 160).default(64) }).optional(),
   },
   { assetId: 'character', tags: ['walk'], preview: { tag: 'walk', positions: [0, 2, 4] } },

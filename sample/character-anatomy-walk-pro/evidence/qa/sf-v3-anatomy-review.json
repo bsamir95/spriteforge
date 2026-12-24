@@ -1,0 +1,214 @@
+{
+  "framesChecked": 104,
+  "framesNotComparable": 0,
+  "notComparable": [],
+  "parts": [
+    {
+      "name": "Axial shoe pair",
+      "layerNames": [
+        "Far boot",
+        "Near boot"
+      ],
+      "minVisibleLayers": 2,
+      "minVisiblePixels": 1,
+      "directions": [
+        "down",
+        "up"
+      ],
+      "tags": [
+        "walk"
+      ],
+      "framesChecked": 16,
+      "framesNotComparable": 0,
+      "belowThreshold": 0,
+      "minObservedVisibleLayers": 2,
+      "minObservedVisiblePixels": 32,
+      "examples": [],
+      "layerStates": [
+        {
+          "layerName": "Far boot",
+          "visible": 10,
+          "partly-occluded": 6,
+          "occluded": 0,
+          "hidden": 0,
+          "empty-source": 0,
+          "placed-empty": 0
+        },
+        {
+          "layerName": "Near boot",
+          "visible": 10,
+          "partly-occluded": 6,
+          "occluded": 0,
+          "hidden": 0,
+          "empty-source": 0,
+          "placed-empty": 0
+        }
+      ],
+      "omittedExamples": 0
+    },
+    {
+      "name": "Any thigh",
+      "layerNames": [
+        "Far thigh",
+        "Near thigh"
+      ],
+      "minVisibleLayers": 1,
+      "minVisiblePixels": 1,
+      "framesChecked": 104,
+      "framesNotComparable": 0,
+      "belowThreshold": 0,
+      "minObservedVisibleLayers": 1,
+      "minObservedVisiblePixels": 3,
+      "examples": [],
+      "layerStates": [
+        {
+          "layerName": "Far thigh",
+          "visible": 0,
+          "partly-occluded": 92,
+          "occluded": 12,
+          "hidden": 0,
+          "empty-source": 0,
+          "placed-empty": 0
+        },
+        {
+          "layerName": "Near thigh",
+          "visible": 0,
+          "partly-occluded": 94,
+          "occluded": 10,
+          "hidden": 0,
+          "empty-source": 0,
+          "placed-empty": 0
+        }
+      ],
+      "omittedExamples": 0
+    },
+    {
+      "name": "Front bag visible",
+      "layerNames": [
+        "Backpack"
+      ],
+      "minVisibleLayers": 1,
+      "minVisiblePixels": 1,
+      "directions": [
+        "down"
+      ],
+      "tags": [
+        "water"
+      ],
+      "framesChecked": 6,
+      "framesNotComparable": 0,
+      "belowThreshold": 0,
+      "minObservedVisibleLayers": 1,
+      "minObservedVisiblePixels": 24,
+      "examples": [],
+      "layerStates": [
+        {
+          "layerName": "Backpack",
+          "visible": 0,
+          "partly-occluded": 6,
+          "occluded": 0,
+          "hidden": 0,
+          "empty-source": 0,
+          "placed-empty": 0
+        }
+      ],
+      "omittedExamples": 0
+    },
+    {
+      "name": "Profile shoes",
+      "layerNames": [
+        "Far boot",
+        "Near boot"
+      ],
+      "minVisibleLayers": 1,
+      "minVisiblePixels": 1,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "tags": [
+        "walk"
+      ],
+      "framesChecked": 16,
+      "framesNotComparable": 0,
+      "belowThreshold": 0,
+      "minObservedVisibleLayers": 2,
+      "minObservedVisiblePixels": 27,
+      "examples": [],
+      "layerStates": [
+        {
+          "layerName": "Far boot",
+          "visible": 4,
+          "partly-occluded": 12,
+          "occluded": 0,
+          "hidden": 0,
+          "empty-source": 0,
+          "placed-empty": 0
+        },
+        {
+          "layerName": "Near boot",
+          "visible": 14,
+          "partly-occluded": 2,
+          "occluded": 0,
+          "hidden": 0,
+          "empty-source": 0,
+          "placed-empty": 0
+        }
+      ],
+      "omittedExamples": 0
+    },
+    {
+      "name": "Every boot",
+      "layerNames": [
+        "Far boot",
+        "Near boot"
+      ],
+      "minVisibleLayers": 2,
+      "minVisiblePixels": 1,
+      "framesChecked": 104,
+      "framesNotComparable": 0,
+      "belowThreshold": 0,
+      "minObservedVisibleLayers": 2,
+      "minObservedVisiblePixels": 24,
+      "examples": [],
+      "layerStates": [
+        {
+          "layerName": "Far boot",
+          "visible": 59,
+          "partly-occluded": 45,
+          "occluded": 0,
+          "hidden": 0,
+          "empty-source": 0,
+          "placed-empty": 0
+        },
+        {
+          "layerName": "Near boot",
+          "visible": 89,
+          "partly-occluded": 15,
+          "occluded": 0,
+          "hidden": 0,
+          "empty-source": 0,
+          "placed-empty": 0
+        }
+      ],
+      "omittedExamples": 0
+    }
+  ],
+  "color": {
+    "layerNames": [
+      "Tunic"
+    ],
+    "candidates": 0,
+    "examples": [],
+    "omittedExamples": 0
+  },
+  "fragments": {
+    "connectivity": 4,
+    "maxPixels": 2,
+    "framesWithCandidates": 0,
+    "examples": [],
+    "omittedFrames": 0
+  },
+  "facing": "Declared metadata only; visual direction is not inferred.",
+  "omittedNotComparable": 0
+}

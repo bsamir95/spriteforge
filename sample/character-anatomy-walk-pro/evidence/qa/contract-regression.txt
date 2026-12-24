@@ -1,0 +1,12 @@
+✔ e9f24c2 baseline plus reviewed optional fields: every prior registered ID, schema, annotation, effect and full/compact startup retained (4363.844805ms)
+✔ legacy exact, filter, keyword, pagination and no-match responses stay unchanged (515.949937ms)
+✔ curated workflow intent returns actual exact tools, filters and pages without unrelated fallback (128.409116ms)
+✔ agent intent discovery parity: actual SDK, CLI, REST, compact lean MCP; read-only project state (3568.277983ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9268.586874

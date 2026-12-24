@@ -78,6 +78,13 @@ export function leanMcpResponse(response) {
       summary.validation.anchors = { checked: anchors.length, flagged: flagged.length }
       if (flagged.length) summary.validation.anchors.first = flagged.find(({ status }) => status === 'Offset') ?? flagged[0]
     }
+    const { anatomy } = result.validation
+    if (isObject(anatomy)) summary.validation.anatomy = {
+      ...pick(anatomy, ['framesChecked', 'framesNotComparable']),
+      parts: anatomy.parts.map(part => pick(part, ['name', 'framesChecked', 'framesNotComparable', 'belowThreshold', 'minObservedVisibleLayers', 'minObservedVisiblePixels'])),
+      ...(anatomy.color ? { colorCandidates: anatomy.color.candidates } : {}),
+      ...(anatomy.fragments ? { fragmentFrames: anatomy.fragments.framesWithCandidates } : {}),
+    }
     if (jitter?.candidates?.length) {
       summary.validation.jitter = { candidateCount: jitter.candidates.length, first: jitter.candidates[0] }
     }

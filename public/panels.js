@@ -2301,13 +2301,26 @@ export async function panelAction(key, v, el) {
         info('Use inclusive positions in clip playback order, starting at 1, and signed world speed in sprite pixels per second. Leave both speeds at 0 for a stationary stance.') +
         info('This measures one bone in the selected view only, with a 0.5 px tolerance. With all directions on, the other views still get the visual checks.') +
         '</fieldset>' : ''
+      const viewsFor = linked => linked
+        ? Object.values(a.directionSet.members).map(id => p.assets.find(x => x.id === id)) : [a]
+      const commonLayerNames = linked => [...new Set(a.layers.map(x => x.name))]
+        .filter(name => viewsFor(linked).every(view => view?.layers.filter(x => x.name === name).length === 1))
+      const localNames = commonLayerNames(false)
+      const anatomyPanel = localNames.length ? tick('measureAnatomy', 'Review part visibility', false) +
+        '<fieldset id="anatomyAuditFields" hidden disabled>' +
+        opts('anatomyLayer1', 'First part layer', localNames, l?.name) +
+        opts('anatomyLayer2', 'Second part layer', [['', 'No second layer'], ...localNames], '') +
+        opts('anatomyMin', 'Minimum visible layers', ['1', '2'], '1') +
+        info('Use the selected clip and views. Choose a lower minimum for natural overlap; this is a review, not anatomical approval.') +
+        '</fieldset>' : ''
       let request = 0
       dialog('Animation quality audit', 'scan-line',
         opts('tag', 'Animation clip', tags, a.frames[s.frame]?.tag) +
         (linkedDirectionSet(a) ? tick('linkedSet', 'Apply to all directions', true) : '') +
-        tick('jitter', 'Look for single-frame shifts', true) + contactPanel +
+        tick('jitter', 'Look for single-frame shifts', true) + contactPanel + anatomyPanel +
         '<section id="animationAuditResult" aria-live="polite"></section>',
-        'Check', async ({ tag, linkedSet, jitter, measureFoot, boneId, stanceStart, stanceEnd, vx, vy, axis }) => {
+        'Check', async ({ tag, linkedSet, jitter, measureFoot, boneId, stanceStart, stanceEnd, vx, vy, axis,
+          measureAnatomy, anatomyLayer1, anatomyLayer2, anatomyMin }) => {
           const ticket = ++request
           const args = { assetId: a.id, tags: [tag], linkedSet: Boolean(linkedSet) }
           if (measureFoot) {
@@ -2317,7 +2330,15 @@ export async function panelAction(key, v, el) {
             args.contacts = [{ tag, boneId, start: stanceStart - 1, end: stanceEnd - 1, velocity: [vx, vy], axis }]
           }
           if (jitter) args.jitter = {}
-          const all = linkedSet ? Object.values(a.directionSet.members).map((id) => p.assets.find((x) => x.id === id)) : [a]
+          if (measureAnatomy) {
+            const layerNames = [anatomyLayer1, anatomyLayer2].filter(Boolean), minimum = Number(anatomyMin)
+            const available = commonLayerNames(Boolean(linkedSet))
+            if (!layerNames.length || new Set(layerNames).size !== layerNames.length || !layerNames.every(name => available.includes(name)) ||
+              !Number.isInteger(minimum) || minimum < 1 || minimum > layerNames.length)
+              throw Error(t('Choose distinct layers common to the selected views and a valid minimum.'))
+            args.anatomy = { parts: [{ name: 'Selected artwork', layerNames, tags: [tag], minVisibleLayers: minimum }] }
+          }
+          const all = viewsFor(Boolean(linkedSet))
           const length = Math.min(...all.map((x) => clipLength(x, tag)))
           if (length > 0) args.preview = { tag, positions: Array.from({ length: Math.min(length, 6) }, (_, i) =>
             Math.round(i * (length - 1) / Math.max(1, Math.min(length, 6) - 1))) }
@@ -2340,10 +2361,29 @@ export async function panelAction(key, v, el) {
             { drift: format(m.drift), tolerance: format(m.tolerance), position: m.position + 1, view: t(m.direction),
               bone: m.boneId, axis: m.axis.toUpperCase() },
           ))).join('') : info('Planted-foot drift not checked.')
-          output.innerHTML = preview + info(q.status + ' · ' + t(q.visual)) + contactReview +
+          const visibilityStates = { visible: 'visible', hidden: 'hidden', 'partly-occluded': 'partly occluded',
+            occluded: 'fully occluded', 'empty-source': 'empty source', 'placed-empty': 'empty placed layer' }
+          const directions = { down: 'Front (down)', up: 'Back (up)', left: 'Left', right: 'Right' }
+          const anatomyIssueNames = { 'part-visibility-below-expectation': 'Part visibility below minimum',
+            'anatomy-not-comparable': 'Visibility not comparable', 'part-color-reversal-candidate': 'Possible color reversal',
+            'small-fragment-candidate': 'Possible small disconnected fragment' }
+          const visibilityReview = q.anatomy ? '<section id="anatomyAuditReview">' + info('Part visibility (review only)') +
+            q.anatomy.parts.map(part => info(part.layerNames.join(' / ')) + '<p><strong>' + esc(t(
+              'Below minimum: {below}/{checked} positions; not comparable: {unavailable}.',
+              { below: part.belowThreshold, checked: part.framesChecked, unavailable: part.framesNotComparable }
+            )) + '</strong></p>' + (part.framesChecked ? info(t('Minimum observed: {layers} visible layers, {pixels} visible pixels.',
+              { layers: part.minObservedVisibleLayers, pixels: part.minObservedVisiblePixels })) : '') +
+            (part.examples.length ? '<ul>' + part.examples.map(f => '<li>' + esc(
+              t(directions[f.direction] ?? f.direction) + ' · ' + optionLabel(f.tag) + ' · ' +
+              t('Playback position {position}', { position: f.position + 1 }) + ': ' +
+              f.layers.map(part => part.layerName + ': ' + t(visibilityStates[part.state] ?? part.state) + ' (' + part.visiblePixels + '/' + part.placedPixels + ' px)').join('; ')
+            ) + '</li>').join('') + '</ul>' : '') +
+            (part.omittedExamples ? info(t('More positions below minimum: {count}', { count: part.omittedExamples })) : '')).join('') +
+            info('Visibility counts do not infer anatomy, direction or the artistic quality of a pose.') + '</section>' : ''
+          output.innerHTML = preview + info(t(q.status) + ' · ' + t(q.visual)) + contactReview + visibilityReview +
             (q.issues.length ? '<ul>' + q.issues.slice(0, 40).map((issue) =>
               '<li>' + esc([issue.direction, issue.tag, issue.index !== undefined ? t('Frame') + ' ' + (issue.index + 1) : null,
-                t(issue.code)].filter(Boolean).join(' · ')) + '</li>').join('') + '</ul>' : info('No issue detected by these checks.')) +
+                t(anatomyIssueNames[issue.code] ?? issue.code)].filter(Boolean).join(' · ')) + '</li>').join('') + '</ul>' : info('No issue detected by these checks.')) +
             (q.issues.length > 40 ? info(String(q.issues.length) + ' ' + t('issues in total')) : '') + shiftReview
           return false
         }, true)
@@ -2366,11 +2406,31 @@ export async function panelAction(key, v, el) {
           stanceEnd.value = Math.min(2, max)
         }
       }
+      const updateAnatomy = () => {
+        if (!localNames.length) return
+        const { linkedSet, measureAnatomy, anatomyLayer1, anatomyLayer2, anatomyMin } = form.elements
+        const names = commonLayerNames(Boolean(linkedSet?.checked))
+        measureAnatomy.disabled = !names.length
+        if (!names.length) measureAnatomy.checked = false
+        const first = names.includes(anatomyLayer1.value) ? anatomyLayer1.value : names[0] ?? ''
+        anatomyLayer1.innerHTML = names.map(name => '<option value="' + esc(name) + '">' + esc(name) + '</option>').join('')
+        anatomyLayer1.value = first
+        const second = names.includes(anatomyLayer2.value) && anatomyLayer2.value !== first ? anatomyLayer2.value : ''
+        anatomyLayer2.innerHTML = '<option value="">' + esc(t('No second layer')) + '</option>' +
+          names.filter(name => name !== first).map(name => '<option value="' + esc(name) + '">' + esc(name) + '</option>').join('')
+        anatomyLayer2.value = second
+        anatomyMin.querySelector('[value="2"]').disabled = !second
+        if (!second) anatomyMin.value = '1'
+        const fields = $('#anatomyAuditFields')
+        fields.hidden = fields.disabled = !measureAnatomy.checked
+      }
       form.addEventListener('input', reset)
       form.addEventListener('change', ({ target }) => {
         if (target.name === 'tag' || target.name === 'measureFoot') updateContact()
+        if (['linkedSet', 'measureAnatomy', 'anatomyLayer1', 'anatomyLayer2'].includes(target.name)) updateAnatomy()
       })
       updateContact()
+      updateAnatomy()
       return
     }
     case 'boneLimits': {

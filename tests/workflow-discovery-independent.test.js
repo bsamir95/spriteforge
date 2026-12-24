@@ -12,14 +12,39 @@ import {studio} from '../sdk.js'
 import {testServer} from '../scripts/test-server.js'
 const frozen=JSON.parse(readFileSync(new URL('./fixtures/workflow-tool-contracts-e9f24c2.json',import.meta.url)))
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex')
-const entry=x=>({name:x.name,input:hash(x.inputSchema),output:hash(x.outputSchema),effect:tools.get(x.name).effect,annotations:hash(x.annotations)})
+// Explicit, reviewed additive input-only revisions since e9f24c2: 6bc1c9c
+// added optional scene player settings; anatomy review adds one optional field.
+// Preserve the original frozen oracle and still assert all original properties,
+// required fields, IDs, output, annotations and order exactly.
+const additions={
+ 'quality.audit_animation':'3973de18020c6b4e13066168633f64e8a22af69daa4d77fef3c43f5ac07b6130',
+ 'scene.stage.preview':'c6677c69fc41ac7c241b9a97c57aa77547ad4ff9cba8b5b74a268b89287da9f3',
+ 'scene.stage.compare_styles':'52b56bc7354b0d0761de9b36480cf0dee8c982ad06ec8a301a96345d506079b1',
+ 'scene.stage.save':'a9fbf0a727277dac9f81d29dd5eea2f09beb5e3d8c7e7fbbd7f342dbbe9bf686',
+ 'scene.stage.export':'9c8784d2bff9da7be6d9ad422f2f42a0ff8e88ab13880b90ee632a91ffcaf641',
+ 'scene.prop_variants.preview':'d56e9dfad1a6b0a8824f5e8d1552dc8d1208f2a5ae9af4cb7285a0480e0dd980',
+ 'scene.prop_brush.preview':'955371fab6ee5f564e58423ef57795987fd7bb55dfac14504114ef4b2ba231cf',
+ 'scene.prop_brush_preset.preview':'831ca662168f522e747ac728393e2e81996591d4187d3c09a2cc9d320e1d2156',
+}
+const entry=x=>{
+ const schema=structuredClone(x.inputSchema)
+ if(Object.hasOwn(additions,x.name)){
+  assert.equal(hash(schema),additions[x.name],x.name+' reviewed additive input')
+  const parent=x.name==='quality.audit_animation'?schema:schema.properties.scene.properties.player
+  for(const name of x.name==='quality.audit_animation'?['anatomy']:['walkSpeed','anchorMode']){
+   assert.ok(Object.hasOwn(parent.properties,name));assert.ok(!parent.required?.includes(name))
+   delete parent.properties[name]
+  }
+ }
+ return {name:x.name,input:hash(schema),output:hash(x.outputSchema),effect:tools.get(x.name).effect,annotations:hash(x.annotations)}
+}
 const size=x=>Buffer.byteLength(JSON.stringify(x))
 async function conn(flags,env){
  const c=new Client({name:'workflow-contract-qa',version:'1'})
  await c.connect(new StdioClientTransport({command:process.execPath,args:['mcp.js',...flags],env}))
  return c
 }
-test('e9f24c2 baseline: every registered ID, schemas, annotations, effect and actual full/compact startup contracts retained',async()=>{
+test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID, schema, annotation, effect and full/compact startup retained',async()=>{
  assert.equal(frozen.base,'e9f24c2');assert.equal(frozen.full.length,369);assert.equal(frozen.compact.length,19)
  assert.deepEqual(list().map(entry),frozen.full)
  const env={...process.env,SPRITEFORGE_DB:':memory:'}
@@ -28,7 +53,7 @@ test('e9f24c2 baseline: every registered ID, schemas, annotations, effect and ac
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):frozen.full
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030),'startup contract payload grew')
   }finally{await c.close()}
  }
 })
