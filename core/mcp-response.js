@@ -57,6 +57,10 @@ export function leanMcpResponse(response) {
         summary.validation[key + 'Count'] = result.validation[key].length
       }
     }
+    // The explicit variant edge-preserve mode retains existing risky
+    // source boundaries; disclose it even in compact text-only review.
+    if(isObject(result.validation.edgeContact))
+      summary.validation.edgeContact=pick(result.validation.edgeContact,['policy','framesChecked','sourceEdgeFrames','framesWithPreservedContact','limitation'])
     const { issues, jitter } = result.validation
     if (Array.isArray(issues) && issues.length) {
       summary.validation.issues = issues.slice(0, 2)

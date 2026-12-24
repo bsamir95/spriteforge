@@ -1,7 +1,7 @@
 import { asset, int, label, register, rgb, tools, z } from './registry.js'
 import { bitmap, blit, check, png } from './raster.js'
 import { digest, findAsset } from './store.js'
-import { characterDirections, directionSetMembers } from './direction-set.js'
+import { characterDirections, eightCharacterDirections, directionSetMembers } from './direction-set.js'
 import { clipOrder } from './clips.js'
 import { frameGameMetadata } from './game-metadata.js'
 
@@ -19,6 +19,7 @@ const shape = {
   palettes: z.array(paletteRecipe).min(1).max(3),
   equipment: z.array(equipmentRecipe).min(1).max(2),
   position: int(0, 239).default(0),
+  preserveExistingEdgeContact: z.boolean().optional(),
 }
 const example = {
   assetId: 'orc-front', name: 'Orc', palettes: [
@@ -62,10 +63,26 @@ function collectColors({ data }, colors) {
   }
 }
 
+// Collect only native boundary alpha samples. RGB is deliberately ignored:
+// the same source-owned edge pixels may be recolored without new contact.
+function edgeAlpha({w,h,data}) {
+  const out=Buffer.alloc(w*Math.min(h,2)+Math.max(h-2,0)*Math.min(w,2))
+  let at=0
+  for(let x=0;x<w;x++)out[at++]=data[x*4+3]
+  for(let y=1;y<h-1;y++){
+    out[at++]=data[y*w*4+3]
+    if(w>1)out[at++]=data[(y*w+w-1)*4+3]
+  }
+  if(h>1)for(let x=0;x<w;x++)out[at++]=data[((h-1)*w+x)*4+3]
+  return out
+}
+const hasEdge = mask => mask.some(alpha=>alpha!==0)
+
 function build(ctx, o, preview) {
   const { assets: originals, directions } = directionSetMembers(ctx.p, o.assetId)
-  check(directions.length === characterDirections.length && originals.every((a) => a.skeleton && !a.styleFamily),
-    'Variant matrix needs four linked skeletal raster views')
+  check([characterDirections.length,eightCharacterDirections.length].includes(directions.length) &&
+    originals.every((a) => a.skeleton && !a.styleFamily && (directions.length===characterDirections.length||a.layers.every(l=>!l.vector))),
+    'Variant matrix needs four or eight linked skeletal raster views')
   const [w, h] = [originals[0].width, originals[0].height]
   check(originals.every((a) => a.width === w && a.height === h) && w <= 128 && h <= 128,
     'Variant matrix needs matching canvases at most 128×128')
@@ -84,6 +101,20 @@ function build(ctx, o, preview) {
   }
   for (const p of o.equipment) unique(p.layers.map(({ name }) => name), 'Equipment layer names must be unique')
 
+  // Keep the same 32M source-frame limit and, in explicit edge review,
+  // count the baseline plus all variant frames against that limit. This
+  // bounds the extra full-animation verification without changing defaults.
+  const framePixels=w*h*originals.reduce((sum,a)=>sum+a.frames.length,0)
+  let edgeReviewPixels=framePixels*(count+1)
+  if(o.preserveExistingEdgeContact)check(edgeReviewPixels<=32_000_000,
+    'Source edge preservation exceeds 32 million source and variant frame pixels')
+  const baseEdges=o.preserveExistingEdgeContact?originals.map(a=>a.frames.map((_,i)=>edgeAlpha(ctx.store.render(a,i)))):null
+  const preservedEdges=baseEdges?{
+    policy:'exact-source-boundary-alpha', framesChecked:0,
+    sourceEdgeFrames:baseEdges.reduce((sum,masks)=>sum+masks.filter(hasEdge).length,0),
+    framesWithPreservedContact:0,
+    limitation:'Existing contact is retained; raster boundary equality cannot prove pixels outside the source canvas.',
+  }:null
   const baseMotion = originals.map((a, i) => motion(a, orders[i]))
   const allowed = new Set(), seenLayers = new Set()
   const enabled = new Set(o.equipment.flatMap(({ layers }) => layers.filter(({ visible }) => visible).map(({ name }) => name)))
@@ -125,7 +156,18 @@ function build(ctx, o, preview) {
       })
       for (const { name: key, visible } of equipment.layers) {
         const part = layer(a, key)
-        if (part.visible !== visible) tool(ctx, 'layer.update', { assetId: a.id, layerId: part.id, patch: { visible } })
+        if (part.visible !== visible) {
+          // Adding or removing a layer that itself touches the edge may
+          // change hidden edge occupancy even when the composite mask is
+          // identical. Preserve mode intentionally refuses that ambiguity.
+          if(baseEdges){
+            edgeReviewPixels+=a.width*a.height*a.frames.length
+            check(edgeReviewPixels<=32_000_000,'Source edge preservation exceeds 32 million source, variant and visibility-layer frame pixels')
+            check(a.frames.every((_,index)=>!hasEdge(edgeAlpha(ctx.store.render(a,index,part.id)))),
+              a.name+': visibility changes on an edge-touching layer cannot preserve source boundary evidence: '+key,'VARIANT_QA_FAILED')
+          }
+          tool(ctx, 'layer.update', { assetId: a.id, layerId: part.id, patch: { visible } })
+        }
       }
       const order = clipOrder(a, o.tag)
       check(motion(a, order) === baseMotion[i], 'Variant changed animation or gameplay metadata: ' + a.name)
@@ -133,12 +175,21 @@ function build(ctx, o, preview) {
       const audit = auditTool.run(ctx, auditTool.schema.parse({
         assetId: a.id, tags: [o.tag], palette: { source: { kind: 'colors', colors: legal } },
       })).validation
-      const broken = audit.palette.framesOutside || audit.issues.some(({ code }) => code === 'empty-frame' || code === 'canvas-edge-contact')
+      const broken = audit.palette.framesOutside || audit.issues.some(({ code }) => code === 'empty-frame' || (!baseEdges && code === 'canvas-edge-contact'))
       const evidence = audit.palette.examples[0]
       check(!broken, a.name + ': ' + (evidence
         ? 'off-palette ' + evidence.colors[0].color + ' at clip position ' + evidence.position
         : 'empty or canvas-edge frame in ' + o.tag), 'VARIANT_QA_FAILED')
       const renders = order.map((index) => ctx.store.render(a, index))
+      if(baseEdges){
+        const renderedClip=new Map(order.map((index,j)=>[index,renders[j]]))
+        for(let index=0;index<a.frames.length;index++){
+          const observed=edgeAlpha(renderedClip.get(index)??ctx.store.render(a,index))
+          check(observed.equals(baseEdges[i][index]),a.name+': source edge alpha changed at frame '+index,'VARIANT_QA_FAILED')
+          preservedEdges.framesChecked++
+          if(hasEdge(observed))preservedEdges.framesWithPreservedContact++
+        }
+      }
       const clipHash = digest(Buffer.concat(renders.map(({ data }) => data)))
       check(!seen[i].has(clipHash), 'Variant looks identical to another ' + direction + ' clip: ' + name, 'DUPLICATE_VARIANT')
       seen[i].add(clipHash)
@@ -149,7 +200,8 @@ function build(ctx, o, preview) {
       ...(preview ? {} : { assetId: fork.assetId, directionSet: fork.directionSet }) })
   }
   const validation = { status: 'Passed', visual: 'Human Review Required', variants: count, tag: o.tag,
-    framesChecked: count * orders.reduce((sum, order) => sum + order.length, 0), motionPreserved: true }
+    framesChecked: count * orders.reduce((sum, order) => sum + order.length, 0), motionPreserved: true,
+    ...(preservedEdges?{edgeContact:preservedEdges}:{}) }
   const output = { count, items, validation, directions, position: o.position, cellSize: [w, h] }
   if (!preview) return { ...output, committed: true, assetId: items[0].assetId, assetIds: items.flatMap(({ directionSet }) => Object.values(directionSet.members)) }
   return { ...output, reviewToken: reviewToken(ctx, o), committed: false, fileName: 'character-variants.png',
@@ -157,7 +209,7 @@ function build(ctx, o, preview) {
 }
 
 register('character.preview_variants',
-  'Preview a 1–6 variant palette/equipment matrix on a linked four-view skeletal character. Checks the selected clip, returns a native contact sheet and review token, and saves nothing.',
+  'Preview a 1–6 variant palette/equipment matrix on a linked four- or eight-view skeletal raster character. Checks the selected clip; optional preserveExistingEdgeContact reviews exact source boundary alpha across all frames. Returns a native contact sheet and review token, saves nothing.',
   shape, example, (ctx, o) => build(ctx, o, true), 'preview')
 register('character.create_variants',
   'Save the previously reviewed matrix as one undoable edit. Requires the same recipe, reviewToken and expectedVersion. Any failure rolls back the entire matrix.',

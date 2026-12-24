@@ -48,8 +48,20 @@ const directionAdditions={
  'scene.prop_brush.preview':'c5cbd90fb68a8701b9b3f92534d3fe78990ac3434cbdc41014bf0dce65beb251',
  'scene.prop_brush_preset.preview':'17a9b4f9f2fdabaa307e150283d809ca500662f97af3c734b9cb282059f73f83',
 }
+// Optional source edge preservation keeps both reviewed variant recipe
+// contracts otherwise exact, including the historical default strict schema.
+const variantEdgeAdditions={
+ 'character.preview_variants':'32668d85e2b730db5c4b70394eb88cc45a44446b0917b554f55dfede4d19bad4',
+ 'character.create_variants':'d9eb150b55f64553bc159afba7925376a0858cb023517f90883b009b43ab83aa',
+}
 const entry=x=>{
  const schema=structuredClone(x.inputSchema)
+ if(Object.hasOwn(variantEdgeAdditions,x.name)){
+  assert.equal(hash(schema),variantEdgeAdditions[x.name],x.name+' reviewed optional source edge preservation')
+  assert.deepEqual(schema.properties.preserveExistingEdgeContact,{type:'boolean'})
+  assert.ok(!schema.required?.includes('preserveExistingEdgeContact'))
+  delete schema.properties.preserveExistingEdgeContact
+ }
  if(Object.hasOwn(directionAdditions,x.name)){
   assert.equal(hash(schema),directionAdditions[x.name],x.name+' reviewed optional direction mode')
   const player=schema.properties.scene.properties.player
@@ -89,7 +101,7 @@ test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID,
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):frozen.full
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203),'startup contract payload grew')
   }finally{await c.close()}
  }
 })
