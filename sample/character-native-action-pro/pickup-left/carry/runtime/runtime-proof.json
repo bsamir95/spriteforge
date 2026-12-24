@@ -1,0 +1,88 @@
+{
+	"allActualPlayback": true,
+	"allAtlasVisibleRGBA": true,
+	"clipCount": 6,
+	"clips": [
+		{
+			"clip": "clip_12_0de7691b-b30_idle",
+			"direction": "left",
+			"durationMs": 200.0,
+			"events": [],
+			"frames": 1,
+			"loop": true,
+			"tag": "idle",
+			"visited": 1
+		},
+		{
+			"clip": "clip_12_0de7691b-b30_walk",
+			"direction": "left",
+			"durationMs": 800.0,
+			"events": [],
+			"frames": 8,
+			"loop": true,
+			"tag": "walk",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_0de7691b-b30_floor-pickup",
+			"direction": "left",
+			"durationMs": 1110.0,
+			"events": [
+				{
+					"event": "crate_grasp",
+					"position": 3
+				},
+				{
+					"event": "crate_lifted",
+					"position": 4
+				}
+			],
+			"frames": 7,
+			"loop": false,
+			"tag": "floor-pickup",
+			"visited": 7
+		},
+		{
+			"clip": "clip_12_0de7691b-b30_floor-putdown",
+			"direction": "left",
+			"durationMs": 780.0,
+			"events": [
+				{
+					"event": "crate_grounded",
+					"position": 2
+				},
+				{
+					"event": "crate_release",
+					"position": 3
+				}
+			],
+			"frames": 5,
+			"loop": false,
+			"tag": "floor-putdown",
+			"visited": 5
+		},
+		{
+			"clip": "clip_12_0de7691b-b30_carry-idle",
+			"direction": "left",
+			"durationMs": 720.0,
+			"events": [],
+			"frames": 4,
+			"loop": true,
+			"tag": "carry-idle",
+			"visited": 4
+		},
+		{
+			"clip": "clip_12_0de7691b-b30_carry-walk",
+			"direction": "left",
+			"durationMs": 1000.0,
+			"events": [],
+			"frames": 8,
+			"loop": true,
+			"tag": "carry-walk",
+			"visited": 8
+		}
+	],
+	"fixedFps": 60,
+	"frameCount": 33,
+	"timingExact": true
+}

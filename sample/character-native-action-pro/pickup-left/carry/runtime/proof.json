@@ -1,0 +1,46 @@
+{
+  "sourceHash": "8bf2a7ca01bcdf89df9e15bda63d8c54d5ccf7563d393c61d3ef4a50f1e67fae",
+  "assetId": "0de7691b-b30",
+  "canvas": [
+    32,
+    32
+  ],
+  "direction": "left",
+  "tags": [
+    {
+      "tag": "idle",
+      "count": 1,
+      "loop": true
+    },
+    {
+      "tag": "walk",
+      "count": 8,
+      "loop": true
+    },
+    {
+      "tag": "floor-pickup",
+      "count": 7,
+      "loop": false
+    },
+    {
+      "tag": "floor-putdown",
+      "count": 5,
+      "loop": false
+    },
+    {
+      "tag": "carry-idle",
+      "count": 4,
+      "loop": true
+    },
+    {
+      "tag": "carry-walk",
+      "count": 8,
+      "loop": true
+    }
+  ],
+  "frames": 33,
+  "allNativeLayerRenders": 561,
+  "portableExact": true,
+  "sourceUnchanged": true,
+  "engineParity": true
+}
