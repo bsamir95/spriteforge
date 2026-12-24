@@ -1,6 +1,7 @@
 import { z, register, tools, label, id, int, list } from './registry.js'
 import { digest, findAsset } from './store.js'
 import { png, resize, check } from './raster.js'
+import { searchIntent } from './search-intents.js'
 import { kitEditFields, kitEditCommitFields, runKitEdit } from './kit-edit.js'
 
 register(
@@ -19,18 +20,19 @@ register(
       .toLowerCase()
       .split(/[\s._]+/)
       .filter(Boolean)
-    const results = [...tools.values()]
-      .filter(
-        ({ effect, info: { name, description } }) =>
-          (!o.effect || o.effect === effect) &&
-          (!o.namespace || name.startsWith(o.namespace + '.')) &&
-          words.every((w) => (name + ' ' + description).toLowerCase().includes(w)),
-      )
+    const exact = o.query.trim().toLowerCase()
+    const intent = tools.has(exact) ? undefined : searchIntent(o.query)
+    const allowed = ({ effect, info: { name } }) =>
+      (!o.effect || o.effect === effect) && (!o.namespace || name.startsWith(o.namespace + '.'))
+    const results = (intent === undefined ? [...tools.values()] : intent.map(name => tools.get(name)).filter(Boolean))
+      .filter(t => allowed(t) && (intent !== undefined || words.every(w => (t.info.name + ' ' + t.info.description).toLowerCase().includes(w))))
       .map(({ effect, info: { name, description } }) => ({ name, description, effect }))
-    // A match in the tool name outranks a keyword mentioned only in the description.
+    // Preserve original keyword order for all unknown phrases. A literal tool
+    // ID always outranks the same substring appearing in another tool.
     const keywords = (name) => name.toLowerCase().split(/[._-]/)
     const rank = (name) => words.reduce((sum, term) => sum + (keywords(name).includes(term) ? 2 : name.toLowerCase().includes(term) ? 1 : 0), 0)
-    if (words.length) results.sort((a, b) => rank(b.name) - rank(a.name))
+    if (intent === undefined && words.length) results.sort((a, b) =>
+      Number(b.name === exact) - Number(a.name === exact) || rank(b.name) - rank(a.name))
     return {
       total: results.length,
       tools: results.slice(o.offset, o.offset + o.limit),

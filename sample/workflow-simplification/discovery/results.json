@@ -1,0 +1,141 @@
+{
+  "base": "e9f24c2",
+  "kind": "curated exact phrase hit-rate, top three, actual local Engine search",
+  "notGeneralSemanticBenchmark": true,
+  "count": 10,
+  "before": 1,
+  "after": 10,
+  "rows": [
+    {
+      "query": "animation walk",
+      "target": "timeline.preview_clip_motion",
+      "baseline": [],
+      "current": [
+        "timeline.preview_clip_motion",
+        "character.preview_direction_set",
+        "quality.audit_animation"
+      ],
+      "beforeFound": false,
+      "afterFound": true
+    },
+    {
+      "query": "repair shape",
+      "target": "reference_repair.preview",
+      "baseline": [
+        "tileset.preview"
+      ],
+      "current": [
+        "reference_repair.preview",
+        "reference_repair.apply",
+        "component_reshape.preview"
+      ],
+      "beforeFound": false,
+      "afterFound": true
+    },
+    {
+      "query": "material match",
+      "target": "reference_style.adapt_preview",
+      "baseline": [
+        "material_regions.preview",
+        "reference_material.apply",
+        "draw.material_courses"
+      ],
+      "current": [
+        "reference_style.adapt_preview",
+        "reference_style.fit",
+        "reference_style.adapt_apply"
+      ],
+      "beforeFound": false,
+      "afterFound": true
+    },
+    {
+      "query": "tile seam",
+      "target": "autotile.validate_tileset",
+      "baseline": [
+        "tileset.preview",
+        "terrain.path.preview"
+      ],
+      "current": [
+        "autotile.validate_tileset",
+        "tileset.preview"
+      ],
+      "beforeFound": false,
+      "afterFound": true
+    },
+    {
+      "query": "export Godot",
+      "target": "export.engine",
+      "baseline": [
+        "terrain.world.motion_godot_export",
+        "nine_slice.export",
+        "export.engine"
+      ],
+      "current": [
+        "export.engine",
+        "scene.stage.export",
+        "tileset.export"
+      ],
+      "beforeFound": true,
+      "afterFound": true
+    },
+    {
+      "query": "yerimə animasiyası",
+      "target": "timeline.preview_clip_motion",
+      "baseline": [],
+      "current": [
+        "timeline.preview_clip_motion",
+        "character.preview_direction_set",
+        "quality.audit_animation"
+      ],
+      "beforeFound": false,
+      "afterFound": true
+    },
+    {
+      "query": "itkin pikselləri bərpa et",
+      "target": "reference_repair.preview",
+      "baseline": [],
+      "current": [
+        "reference_repair.preview",
+        "reference_repair.apply",
+        "component_reshape.preview"
+      ],
+      "beforeFound": false,
+      "afterFound": true
+    },
+    {
+      "query": "materialı uyğunlaşdır",
+      "target": "reference_style.adapt_preview",
+      "baseline": [],
+      "current": [
+        "reference_style.adapt_preview",
+        "reference_style.fit",
+        "reference_style.adapt_apply"
+      ],
+      "beforeFound": false,
+      "afterFound": true
+    },
+    {
+      "query": "plitə tikişləri",
+      "target": "autotile.validate_tileset",
+      "baseline": [],
+      "current": [
+        "autotile.validate_tileset",
+        "tileset.preview"
+      ],
+      "beforeFound": false,
+      "afterFound": true
+    },
+    {
+      "query": "godot üçün ixrac",
+      "target": "export.engine",
+      "baseline": [],
+      "current": [
+        "export.engine",
+        "scene.stage.export",
+        "tileset.export"
+      ],
+      "beforeFound": false,
+      "afterFound": true
+    }
+  ]
+}
