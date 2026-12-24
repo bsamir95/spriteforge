@@ -1,0 +1,2915 @@
+{
+  "status": "actual editable native marker rigs, not accepted pixel-art",
+  "canvas": [
+    16,
+    16
+  ],
+  "anchor": [
+    8,
+    13
+  ],
+  "neutralFrames": 8,
+  "walkFrames": 32,
+  "solvedJoints": 640,
+  "maxNativeError": 0,
+  "portableReopenExact": true,
+  "projectHash": "84842f7c53e708a8d5b0e6a3f163f281b9edf86ba96a7ebc3114b25dff820efd",
+  "records": {
+    "down": {
+      "assetId": "c86493ed-9a7",
+      "neutralHash": "739bb42740e75f8ad9c8f2f014756d6c1a3b5f6c803fecb672d3e202dd33030a",
+      "neutralError": 0,
+      "rest": {
+        "root": [
+          8,
+          13
+        ],
+        "hips": [
+          8,
+          9
+        ],
+        "torso": [
+          8,
+          7
+        ],
+        "head": [
+          8,
+          4
+        ],
+        "near-thigh": [
+          9,
+          9
+        ],
+        "near-shin": [
+          10,
+          11
+        ],
+        "near-foot": [
+          10,
+          12
+        ],
+        "near-upper-arm": [
+          11,
+          7
+        ],
+        "near-forearm": [
+          11,
+          8
+        ],
+        "near-hand": [
+          11,
+          10
+        ],
+        "far-thigh": [
+          7,
+          9
+        ],
+        "far-shin": [
+          6,
+          11
+        ],
+        "far-foot": [
+          6,
+          12
+        ],
+        "far-upper-arm": [
+          5,
+          7
+        ],
+        "far-forearm": [
+          5,
+          8
+        ],
+        "far-hand": [
+          5,
+          10
+        ]
+      },
+      "frames": [
+        {
+          "index": 1,
+          "sourceFrame": 0,
+          "hash": "d5aa983b9a9d0f8bbf7f7b8780466b73b8f5213d30c683107a50b43b61e03dad",
+          "error": 0,
+          "target": {
+            "root": [
+              8,
+              13
+            ],
+            "hips": [
+              8,
+              9
+            ],
+            "torso": [
+              8,
+              7
+            ],
+            "head": [
+              8,
+              4
+            ],
+            "near-thigh": [
+              9,
+              9
+            ],
+            "near-shin": [
+              9,
+              11
+            ],
+            "near-foot": [
+              10,
+              13
+            ],
+            "near-upper-arm": [
+              11,
+              7
+            ],
+            "near-forearm": [
+              11,
+              8
+            ],
+            "near-hand": [
+              11,
+              10
+            ],
+            "far-thigh": [
+              7,
+              9
+            ],
+            "far-shin": [
+              6,
+              11
+            ],
+            "far-foot": [
+              6,
+              12
+            ],
+            "far-upper-arm": [
+              5,
+              7
+            ],
+            "far-forearm": [
+              5,
+              9
+            ],
+            "far-hand": [
+              5,
+              10
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "sourceFrame": 1,
+          "hash": "739bb42740e75f8ad9c8f2f014756d6c1a3b5f6c803fecb672d3e202dd33030a",
+          "error": 0,
+          "target": {
+            "root": [
+              8,
+              13
+            ],
+            "hips": [
+              8,
+              9
+            ],
+            "torso": [
+              8,
+              7
+            ],
+            "head": [
+              8,
+              4
+            ],
+            "near-thigh": [
+              9,
+              9
+            ],
+            "near-shin": [
+              10,
+              11
+            ],
+            "near-foot": [
+              10,
+              12
+            ],
+            "near-upper-arm": [
+              11,
+              7
+            ],
+            "near-forearm": [
+              11,
+              8
+            ],
+            "near-hand": [
+              11,
+              10
+            ],
+            "far-thigh": [
+              7,
+              9
+            ],
+            "far-shin": [
+              6,
+              11
+            ],
+            "far-foot": [
+              6,
+              11
+            ],
+            "far-upper-arm": [
+              5,
+              7
+            ],
+            "far-forearm": [
+              5,
+              8
+            ],
+            "far-hand": [
+              5,
+              10
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "sourceFrame": 2,
+          "hash": "fc1c0dee316699a357ef221e10aea20808790d42fadf9220bb4d476c93dc8550",
+          "error": 0,
+          "target": {
+            "root": [
+              8,
+              13
+            ],
+            "hips": [
+              8,
+              9
+            ],
+            "torso": [
+              8,
+              7
+            ],
+            "head": [
+              8,
+              4
+            ],
+            "near-thigh": [
+              9,
+              9
+            ],
+            "near-shin": [
+              10,
+              11
+            ],
+            "near-foot": [
+              10,
+              12
+            ],
+            "near-upper-arm": [
+              11,
+              7
+            ],
+            "near-forearm": [
+              11,
+              9
+            ],
+            "near-hand": [
+              11,
+              10
+            ],
+            "far-thigh": [
+              7,
+              9
+            ],
+            "far-shin": [
+              7,
+              11
+            ],
+            "far-foot": [
+              6,
+              13
+            ],
+            "far-upper-arm": [
+              5,
+              7
+            ],
+            "far-forearm": [
+              5,
+              8
+            ],
+            "far-hand": [
+              5,
+              10
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "sourceFrame": 3,
+          "hash": "739bb42740e75f8ad9c8f2f014756d6c1a3b5f6c803fecb672d3e202dd33030a",
+          "error": 0,
+          "target": {
+            "root": [
+              8,
+              13
+            ],
+            "hips": [
+              8,
+              9
+            ],
+            "torso": [
+              8,
+              7
+            ],
+            "head": [
+              8,
+              4
+            ],
+            "near-thigh": [
+              9,
+              9
+            ],
+            "near-shin": [
+              10,
+              11
+            ],
+            "near-foot": [
+              10,
+              11
+            ],
+            "near-upper-arm": [
+              11,
+              7
+            ],
+            "near-forearm": [
+              11,
+              8
+            ],
+            "near-hand": [
+              11,
+              10
+            ],
+            "far-thigh": [
+              7,
+              9
+            ],
+            "far-shin": [
+              6,
+              11
+            ],
+            "far-foot": [
+              6,
+              12
+            ],
+            "far-upper-arm": [
+              5,
+              7
+            ],
+            "far-forearm": [
+              5,
+              8
+            ],
+            "far-hand": [
+              5,
+              10
+            ]
+          }
+        }
+      ],
+      "neutralPreserved": true
+    },
+    "down-right": {
+      "assetId": "c1d2d4d5-862",
+      "neutralHash": "a133895f6d20d0b88292c18731c82686079c7d1d00b719e47def9203685f8856",
+      "neutralError": 0,
+      "rest": {
+        "root": [
+          8,
+          13
+        ],
+        "hips": [
+          8,
+          9
+        ],
+        "torso": [
+          8,
+          7
+        ],
+        "head": [
+          8,
+          4
+        ],
+        "near-thigh": [
+          7,
+          10
+        ],
+        "near-shin": [
+          7,
+          11
+        ],
+        "near-foot": [
+          7,
+          13
+        ],
+        "near-upper-arm": [
+          6,
+          8
+        ],
+        "near-forearm": [
+          6,
+          9
+        ],
+        "near-hand": [
+          6,
+          11
+        ],
+        "far-thigh": [
+          9,
+          8
+        ],
+        "far-shin": [
+          9,
+          10
+        ],
+        "far-foot": [
+          9,
+          12
+        ],
+        "far-upper-arm": [
+          10,
+          6
+        ],
+        "far-forearm": [
+          10,
+          7
+        ],
+        "far-hand": [
+          10,
+          9
+        ]
+      },
+      "frames": [
+        {
+          "index": 1,
+          "sourceFrame": 0,
+          "hash": "10dee6fa1d14d442a13760dedecd35483b84656c68c66df32659b944078f61f9",
+          "error": 0,
+          "target": {
+            "root": [
+              8,
+              13
+            ],
+            "hips": [
+              8,
+              9
+            ],
+            "torso": [
+              8,
+              7
+            ],
+            "head": [
+              8,
+              4
+            ],
+            "near-thigh": [
+              7,
+              10
+            ],
+            "near-shin": [
+              7,
+              11
+            ],
+            "near-foot": [
+              6,
+              12
+            ],
+            "near-upper-arm": [
+              6,
+              8
+            ],
+            "near-forearm": [
+              6,
+              10
+            ],
+            "near-hand": [
+              7,
+              11
+            ],
+            "far-thigh": [
+              9,
+              9
+            ],
+            "far-shin": [
+              10,
+              10
+            ],
+            "far-foot": [
+              10,
+              12
+            ],
+            "far-upper-arm": [
+              10,
+              6
+            ],
+            "far-forearm": [
+              10,
+              7
+            ],
+            "far-hand": [
+              10,
+              9
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "sourceFrame": 1,
+          "hash": "407b09be29128c2b6f099e015dbc259cd251e5768b43492d8874352511e782f2",
+          "error": 0,
+          "target": {
+            "root": [
+              8,
+              13
+            ],
+            "hips": [
+              8,
+              9
+            ],
+            "torso": [
+              8,
+              7
+            ],
+            "head": [
+              8,
+              4
+            ],
+            "near-thigh": [
+              7,
+              10
+            ],
+            "near-shin": [
+              8,
+              11
+            ],
+            "near-foot": [
+              7,
+              12
+            ],
+            "near-upper-arm": [
+              6,
+              8
+            ],
+            "near-forearm": [
+              6,
+              10
+            ],
+            "near-hand": [
+              6,
+              11
+            ],
+            "far-thigh": [
+              9,
+              9
+            ],
+            "far-shin": [
+              9,
+              10
+            ],
+            "far-foot": [
+              9,
+              12
+            ],
+            "far-upper-arm": [
+              10,
+              6
+            ],
+            "far-forearm": [
+              10,
+              7
+            ],
+            "far-hand": [
+              11,
+              9
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "sourceFrame": 2,
+          "hash": "cf7470e1112a51ab7e13f185415eef62b3a774707c64e4fdb2831ab096773000",
+          "error": 0,
+          "target": {
+            "root": [
+              8,
+              13
+            ],
+            "hips": [
+              8,
+              9
+            ],
+            "torso": [
+              8,
+              7
+            ],
+            "head": [
+              8,
+              4
+            ],
+            "near-thigh": [
+              7,
+              10
+            ],
+            "near-shin": [
+              8,
+              11
+            ],
+            "near-foot": [
+              8,
+              13
+            ],
+            "near-upper-arm": [
+              6,
+              8
+            ],
+            "near-forearm": [
+              6,
+              9
+            ],
+            "near-hand": [
+              5,
+              11
+            ],
+            "far-thigh": [
+              9,
+              9
+            ],
+            "far-shin": [
+              9,
+              10
+            ],
+            "far-foot": [
+              8,
+              11
+            ],
+            "far-upper-arm": [
+              10,
+              6
+            ],
+            "far-forearm": [
+              11,
+              8
+            ],
+            "far-hand": [
+              11,
+              9
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "sourceFrame": 3,
+          "hash": "0abf633ac41bc7bd23ef863d03054336b474568603be67942dee78cb425f71b7",
+          "error": 0,
+          "target": {
+            "root": [
+              8,
+              13
+            ],
+            "hips": [
+              8,
+              9
+            ],
+            "torso": [
+              8,
+              7
+            ],
+            "head": [
+              8,
+              4
+            ],
+            "near-thigh": [
+              7,
+              10
+            ],
+            "near-shin": [
+              7,
+              11
+            ],
+            "near-foot": [
+              7,
+              13
+            ],
+            "near-upper-arm": [
+              6,
+              8
+            ],
+            "near-forearm": [
+              6,
+              10
+            ],
+            "near-hand": [
+              6,
+              11
+            ],
+            "far-thigh": [
+              9,
+              9
+            ],
+            "far-shin": [
+              10,
+              10
+            ],
+            "far-foot": [
+              9,
+              11
+            ],
+            "far-upper-arm": [
+              10,
+              6
+            ],
+            "far-forearm": [
+              10,
+              7
+            ],
+            "far-hand": [
+              11,
+              9
+            ]
+          }
+        }
+      ],
+      "neutralPreserved": true
+    },
+    "right": {
+      "assetId": "ea2644c7-19f",
+      "neutralHash": "b6e32af792411570aaa26ce272ef84a4122aaa5d9ba2fbba485b01f6e35da635",
+      "neutralError": 0,
+      "rest": {
+        "root": [
+          8,
+          13
+        ],
+        "hips": [
+          8,
+          9
+        ],
+        "torso": [
+          8,
+          7
+        ],
+        "head": [
+          8,
+          4
+        ],
+        "near-thigh": [
+          8,
+          10
+        ],
+        "near-shin": [
+          8,
+          11
+        ],
+        "near-foot": [
+          8,
+          13
+        ],
+        "near-upper-arm": [
+          8,
+          8
+        ],
+        "near-forearm": [
+          8,
+          10
+        ],
+        "near-hand": [
+          8,
+          11
+        ],
+        "far-thigh": [
+          8,
+          8
+        ],
+        "far-shin": [
+          8,
+          10
+        ],
+        "far-foot": [
+          8,
+          11
+        ],
+        "far-upper-arm": [
+          8,
+          6
+        ],
+        "far-forearm": [
+          8,
+          7
+        ],
+        "far-hand": [
+          8,
+          8
+        ]
+      },
+      "frames": [
+        {
+          "index": 1,
+          "sourceFrame": 0,
+          "hash": "f957494c02f936bfa7560b7b924340e463dc6b4258dd0d067fe23123e58c06d0",
+          "error": 0,
+          "target": {
+            "root": [
+              8,
+              13
+            ],
+            "hips": [
+              8,
+              9
+            ],
+            "torso": [
+              8,
+              7
+            ],
+            "head": [
+              8,
+              4
+            ],
+            "near-thigh": [
+              8,
+              10
+            ],
+            "near-shin": [
+              8,
+              12
+            ],
+            "near-foot": [
+              7,
+              13
+            ],
+            "near-upper-arm": [
+              8,
+              8
+            ],
+            "near-forearm": [
+              9,
+              10
+            ],
+            "near-hand": [
+              9,
+              11
+            ],
+            "far-thigh": [
+              8,
+              8
+            ],
+            "far-shin": [
+              9,
+              10
+            ],
+            "far-foot": [
+              9,
+              11
+            ],
+            "far-upper-arm": [
+              8,
+              6
+            ],
+            "far-forearm": [
+              8,
+              7
+            ],
+            "far-hand": [
+              7,
+              8
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "sourceFrame": 1,
+          "hash": "e0e17373e32efbb8ae44aff8cd356719d0d0c4afc9e958247f2c1799bd804432",
+          "error": 0,
+          "target": {
+            "root": [
+              8,
+              13
+            ],
+            "hips": [
+              8,
+              9
+            ],
+            "torso": [
+              8,
+              7
+            ],
+            "head": [
+              8,
+              4
+            ],
+            "near-thigh": [
+              8,
+              10
+            ],
+            "near-shin": [
+              9,
+              11
+            ],
+            "near-foot": [
+              8,
+              12
+            ],
+            "near-upper-arm": [
+              8,
+              8
+            ],
+            "near-forearm": [
+              8,
+              10
+            ],
+            "near-hand": [
+              9,
+              11
+            ],
+            "far-thigh": [
+              8,
+              8
+            ],
+            "far-shin": [
+              8,
+              10
+            ],
+            "far-foot": [
+              8,
+              11
+            ],
+            "far-upper-arm": [
+              8,
+              6
+            ],
+            "far-forearm": [
+              8,
+              7
+            ],
+            "far-hand": [
+              9,
+              8
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "sourceFrame": 2,
+          "hash": "cef65d5f403283fbca4035fd61984249d2afbc0f0d6d210e69d8657636f3dd46",
+          "error": 0,
+          "target": {
+            "root": [
+              8,
+              13
+            ],
+            "hips": [
+              8,
+              9
+            ],
+            "torso": [
+              8,
+              7
+            ],
+            "head": [
+              8,
+              4
+            ],
+            "near-thigh": [
+              8,
+              10
+            ],
+            "near-shin": [
+              9,
+              11
+            ],
+            "near-foot": [
+              9,
+              13
+            ],
+            "near-upper-arm": [
+              8,
+              8
+            ],
+            "near-forearm": [
+              8,
+              10
+            ],
+            "near-hand": [
+              7,
+              11
+            ],
+            "far-thigh": [
+              8,
+              8
+            ],
+            "far-shin": [
+              8,
+              10
+            ],
+            "far-foot": [
+              7,
+              11
+            ],
+            "far-upper-arm": [
+              8,
+              6
+            ],
+            "far-forearm": [
+              9,
+              7
+            ],
+            "far-hand": [
+              9,
+              8
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "sourceFrame": 3,
+          "hash": "2e4ab4d4d27f5d958ed3e5715dc49d990cc3a546f2a61d83c82ca11553cfb7a8",
+          "error": 0,
+          "target": {
+            "root": [
+              8,
+              13
+            ],
+            "hips": [
+              8,
+              9
+            ],
+            "torso": [
+              8,
+              7
+            ],
+            "head": [
+              8,
+              4
+            ],
+            "near-thigh": [
+              8,
+              10
+            ],
+            "near-shin": [
+              8,
+              11
+            ],
+            "near-foot": [
+              8,
+              13
+            ],
+            "near-upper-arm": [
+              8,
+              8
+            ],
+            "near-forearm": [
+              8,
+              10
+            ],
+            "near-hand": [
+              9,
+              11
+            ],
+            "far-thigh": [
+              8,
+              8
+            ],
+            "far-shin": [
+              9,
+              9
+            ],
+            "far-foot": [
+              8,
+              10
+            ],
+            "far-upper-arm": [
+              8,
+              6
+            ],
+            "far-forearm": [
+              8,
+              7
+            ],
+            "far-hand": [
+              9,
+              8
+            ]
+          }
+        }
+      ],
+      "neutralPreserved": true
+    },
+    "up-right": {
+      "assetId": "0e3d06fd-aa0",
+      "neutralHash": "3eee2f695efda852efe16ff59453af63a34939106548c8d6ad82deb1818f63fd",
+      "neutralError": 0,
+      "rest": {
+        "root": [
+          8,
+          13
+        ],
+        "hips": [
+          8,
+          9
+        ],
+        "torso": [
+          8,
+          7
+        ],
+        "head": [
+          8,
+          4
+        ],
+        "near-thigh": [
+          9,
+          10
+        ],
+        "near-shin": [
+          9,
+          11
+        ],
+        "near-foot": [
+          9,
+          12
+        ],
+        "near-upper-arm": [
+          10,
+          8
+        ],
+        "near-forearm": [
+          10,
+          9
+        ],
+        "near-hand": [
+          10,
+          11
+        ],
+        "far-thigh": [
+          7,
+          8
+        ],
+        "far-shin": [
+          7,
+          10
+        ],
+        "far-foot": [
+          7,
+          11
+        ],
+        "far-upper-arm": [
+          6,
+          6
+        ],
+        "far-forearm": [
+          6,
+          7
+        ],
+        "far-hand": [
+          6,
+          8
+        ]
+      },
+      "frames": [
+        {
+          "index": 1,
+          "sourceFrame": 0,
+          "hash": "78bc543f59db470ffb62453b529da1f4751e8dc189c782b055d624fb3cc2eaa0",
+          "error": 0,
+          "target": {
+            "root": [
+              8,
+              13
+            ],
+            "hips": [
+              8,
+              9
+            ],
+            "torso": [
+              8,
+              7
+            ],
+            "head": [
+              8,
+              4
+            ],
+            "near-thigh": [
+              9,
+              10
+            ],
+            "near-shin": [
+              9,
+              11
+            ],
+            "near-foot": [
+              8,
+              13
+            ],
+            "near-upper-arm": [
+              10,
+              8
+            ],
+            "near-forearm": [
+              11,
+              9
+            ],
+            "near-hand": [
+              11,
+              10
+            ],
+            "far-thigh": [
+              7,
+              9
+            ],
+            "far-shin": [
+              8,
+              10
+            ],
+            "far-foot": [
+              8,
+              11
+            ],
+            "far-upper-arm": [
+              6,
+              6
+            ],
+            "far-forearm": [
+              6,
+              7
+            ],
+            "far-hand": [
+              5,
+              9
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "sourceFrame": 1,
+          "hash": "1ae3796a9c5665684493fb07a0b5cae242ba5bbb76ae71722f302b225b8fe5b8",
+          "error": 0,
+          "target": {
+            "root": [
+              8,
+              13
+            ],
+            "hips": [
+              8,
+              9
+            ],
+            "torso": [
+              8,
+              7
+            ],
+            "head": [
+              8,
+              4
+            ],
+            "near-thigh": [
+              9,
+              10
+            ],
+            "near-shin": [
+              10,
+              10
+            ],
+            "near-foot": [
+              9,
+              12
+            ],
+            "near-upper-arm": [
+              10,
+              8
+            ],
+            "near-forearm": [
+              10,
+              9
+            ],
+            "near-hand": [
+              11,
+              11
+            ],
+            "far-thigh": [
+              7,
+              9
+            ],
+            "far-shin": [
+              7,
+              10
+            ],
+            "far-foot": [
+              7,
+              11
+            ],
+            "far-upper-arm": [
+              6,
+              6
+            ],
+            "far-forearm": [
+              6,
+              7
+            ],
+            "far-hand": [
+              6,
+              8
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "sourceFrame": 2,
+          "hash": "7e099468b19fd0e670d4401136bee11847dcb15a794e369fbafdaf683c4d72ed",
+          "error": 0,
+          "target": {
+            "root": [
+              8,
+              13
+            ],
+            "hips": [
+              8,
+              9
+            ],
+            "torso": [
+              8,
+              7
+            ],
+            "head": [
+              8,
+              4
+            ],
+            "near-thigh": [
+              9,
+              10
+            ],
+            "near-shin": [
+              10,
+              11
+            ],
+            "near-foot": [
+              10,
+              12
+            ],
+            "near-upper-arm": [
+              10,
+              8
+            ],
+            "near-forearm": [
+              10,
+              10
+            ],
+            "near-hand": [
+              10,
+              11
+            ],
+            "far-thigh": [
+              7,
+              9
+            ],
+            "far-shin": [
+              7,
+              10
+            ],
+            "far-foot": [
+              6,
+              12
+            ],
+            "far-upper-arm": [
+              6,
+              6
+            ],
+            "far-forearm": [
+              6,
+              7
+            ],
+            "far-hand": [
+              7,
+              8
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "sourceFrame": 3,
+          "hash": "d48bd9375806b2401a77573e14052c1067f30d281a1d54bf2fafafba2e34e542",
+          "error": 0,
+          "target": {
+            "root": [
+              8,
+              13
+            ],
+            "hips": [
+              8,
+              9
+            ],
+            "torso": [
+              8,
+              7
+            ],
+            "head": [
+              8,
+              4
+            ],
+            "near-thigh": [
+              9,
+              10
+            ],
+            "near-shin": [
+              9,
+              11
+            ],
+            "near-foot": [
+              9,
+              12
+            ],
+            "near-upper-arm": [
+              10,
+              8
+            ],
+            "near-forearm": [
+              10,
+              9
+            ],
+            "near-hand": [
+              11,
+              11
+            ],
+            "far-thigh": [
+              7,
+              9
+            ],
+            "far-shin": [
+              8,
+              9
+            ],
+            "far-foot": [
+              7,
+              11
+            ],
+            "far-upper-arm": [
+              6,
+              6
+            ],
+            "far-forearm": [
+              6,
+              7
+            ],
+            "far-hand": [
+              6,
+              8
+            ]
+          }
+        }
+      ],
+      "neutralPreserved": true
+    },
+    "up": {
+      "assetId": "47c3ea75-2a9",
+      "neutralHash": "1dbadac40ef1de8850bc36b3109d2c743606f2df6f55f25de569df7df8abaaac",
+      "neutralError": 0,
+      "rest": {
+        "root": [
+          8,
+          13
+        ],
+        "hips": [
+          8,
+          9
+        ],
+        "torso": [
+          8,
+          7
+        ],
+        "head": [
+          8,
+          4
+        ],
+        "near-thigh": [
+          7,
+          9
+        ],
+        "near-shin": [
+          6,
+          10
+        ],
+        "near-foot": [
+          6,
+          12
+        ],
+        "near-upper-arm": [
+          5,
+          7
+        ],
+        "near-forearm": [
+          5,
+          8
+        ],
+        "near-hand": [
+          5,
+          10
+        ],
+        "far-thigh": [
+          9,
+          9
+        ],
+        "far-shin": [
+          10,
+          10
+        ],
+        "far-foot": [
+          10,
+          12
+        ],
+        "far-upper-arm": [
+          11,
+          7
+        ],
+        "far-forearm": [
+          11,
+          8
+        ],
+        "far-hand": [
+          11,
+          10
+        ]
+      },
+      "frames": [
+        {
+          "index": 1,
+          "sourceFrame": 0,
+          "hash": "11eec174567dbf3831805c6d6ba8ea69dbb91b9ceda73c87646098888f58f277",
+          "error": 0,
+          "target": {
+            "root": [
+              8,
+              13
+            ],
+            "hips": [
+              8,
+              9
+            ],
+            "torso": [
+              8,
+              7
+            ],
+            "head": [
+              8,
+              4
+            ],
+            "near-thigh": [
+              7,
+              9
+            ],
+            "near-shin": [
+              7,
+              10
+            ],
+            "near-foot": [
+              6,
+              11
+            ],
+            "near-upper-arm": [
+              5,
+              7
+            ],
+            "near-forearm": [
+              5,
+              9
+            ],
+            "near-hand": [
+              5,
+              10
+            ],
+            "far-thigh": [
+              9,
+              9
+            ],
+            "far-shin": [
+              10,
+              11
+            ],
+            "far-foot": [
+              10,
+              12
+            ],
+            "far-upper-arm": [
+              11,
+              7
+            ],
+            "far-forearm": [
+              11,
+              8
+            ],
+            "far-hand": [
+              11,
+              9
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "sourceFrame": 1,
+          "hash": "1dbadac40ef1de8850bc36b3109d2c743606f2df6f55f25de569df7df8abaaac",
+          "error": 0,
+          "target": {
+            "root": [
+              8,
+              13
+            ],
+            "hips": [
+              8,
+              9
+            ],
+            "torso": [
+              8,
+              7
+            ],
+            "head": [
+              8,
+              4
+            ],
+            "near-thigh": [
+              7,
+              9
+            ],
+            "near-shin": [
+              6,
+              10
+            ],
+            "near-foot": [
+              6,
+              12
+            ],
+            "near-upper-arm": [
+              5,
+              7
+            ],
+            "near-forearm": [
+              5,
+              8
+            ],
+            "near-hand": [
+              5,
+              9
+            ],
+            "far-thigh": [
+              9,
+              9
+            ],
+            "far-shin": [
+              10,
+              10
+            ],
+            "far-foot": [
+              10,
+              11
+            ],
+            "far-upper-arm": [
+              11,
+              7
+            ],
+            "far-forearm": [
+              11,
+              8
+            ],
+            "far-hand": [
+              11,
+              9
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "sourceFrame": 2,
+          "hash": "9d7e721ebf45410d7db718970dec2cb64aa0d884ff1b215742e0e7dffa22f593",
+          "error": 0,
+          "target": {
+            "root": [
+              8,
+              13
+            ],
+            "hips": [
+              8,
+              9
+            ],
+            "torso": [
+              8,
+              7
+            ],
+            "head": [
+              8,
+              4
+            ],
+            "near-thigh": [
+              7,
+              9
+            ],
+            "near-shin": [
+              6,
+              11
+            ],
+            "near-foot": [
+              6,
+              12
+            ],
+            "near-upper-arm": [
+              5,
+              7
+            ],
+            "near-forearm": [
+              5,
+              8
+            ],
+            "near-hand": [
+              5,
+              9
+            ],
+            "far-thigh": [
+              9,
+              9
+            ],
+            "far-shin": [
+              9,
+              10
+            ],
+            "far-foot": [
+              10,
+              11
+            ],
+            "far-upper-arm": [
+              11,
+              7
+            ],
+            "far-forearm": [
+              11,
+              9
+            ],
+            "far-hand": [
+              11,
+              10
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "sourceFrame": 3,
+          "hash": "1dbadac40ef1de8850bc36b3109d2c743606f2df6f55f25de569df7df8abaaac",
+          "error": 0,
+          "target": {
+            "root": [
+              8,
+              13
+            ],
+            "hips": [
+              8,
+              9
+            ],
+            "torso": [
+              8,
+              7
+            ],
+            "head": [
+              8,
+              4
+            ],
+            "near-thigh": [
+              7,
+              9
+            ],
+            "near-shin": [
+              6,
+              10
+            ],
+            "near-foot": [
+              6,
+              11
+            ],
+            "near-upper-arm": [
+              5,
+              7
+            ],
+            "near-forearm": [
+              5,
+              8
+            ],
+            "near-hand": [
+              5,
+              9
+            ],
+            "far-thigh": [
+              9,
+              9
+            ],
+            "far-shin": [
+              10,
+              10
+            ],
+            "far-foot": [
+              10,
+              12
+            ],
+            "far-upper-arm": [
+              11,
+              7
+            ],
+            "far-forearm": [
+              11,
+              8
+            ],
+            "far-hand": [
+              11,
+              9
+            ]
+          }
+        }
+      ],
+      "neutralPreserved": true
+    },
+    "up-left": {
+      "assetId": "747ad51c-8e8",
+      "neutralHash": "8ffa340ae81c0cdb257b84b48eb1a9fb8daf078a95a3918fee47bb1ab08e7f9f",
+      "neutralError": 0,
+      "rest": {
+        "root": [
+          8,
+          13
+        ],
+        "hips": [
+          8,
+          9
+        ],
+        "torso": [
+          8,
+          7
+        ],
+        "head": [
+          8,
+          4
+        ],
+        "near-thigh": [
+          7,
+          10
+        ],
+        "near-shin": [
+          7,
+          11
+        ],
+        "near-foot": [
+          7,
+          12
+        ],
+        "near-upper-arm": [
+          6,
+          8
+        ],
+        "near-forearm": [
+          6,
+          9
+        ],
+        "near-hand": [
+          6,
+          11
+        ],
+        "far-thigh": [
+          9,
+          8
+        ],
+        "far-shin": [
+          9,
+          10
+        ],
+        "far-foot": [
+          9,
+          11
+        ],
+        "far-upper-arm": [
+          10,
+          6
+        ],
+        "far-forearm": [
+          10,
+          7
+        ],
+        "far-hand": [
+          10,
+          8
+        ]
+      },
+      "frames": [
+        {
+          "index": 1,
+          "sourceFrame": 0,
+          "hash": "25a77d7b3977c80b06c96acac864d95ef5c92f29fa09dc2eaf202ddf6651e4d8",
+          "error": 0,
+          "target": {
+            "root": [
+              8,
+              13
+            ],
+            "hips": [
+              8,
+              9
+            ],
+            "torso": [
+              8,
+              7
+            ],
+            "head": [
+              8,
+              4
+            ],
+            "near-thigh": [
+              7,
+              10
+            ],
+            "near-shin": [
+              6,
+              11
+            ],
+            "near-foot": [
+              6,
+              12
+            ],
+            "near-upper-arm": [
+              6,
+              8
+            ],
+            "near-forearm": [
+              6,
+              10
+            ],
+            "near-hand": [
+              6,
+              11
+            ],
+            "far-thigh": [
+              9,
+              9
+            ],
+            "far-shin": [
+              9,
+              10
+            ],
+            "far-foot": [
+              10,
+              12
+            ],
+            "far-upper-arm": [
+              10,
+              6
+            ],
+            "far-forearm": [
+              10,
+              7
+            ],
+            "far-hand": [
+              9,
+              8
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "sourceFrame": 1,
+          "hash": "e4974e0701323cc67d3b04503c456615bfa16cdd448635b7e92ad4ad18969f6d",
+          "error": 0,
+          "target": {
+            "root": [
+              8,
+              13
+            ],
+            "hips": [
+              8,
+              9
+            ],
+            "torso": [
+              8,
+              7
+            ],
+            "head": [
+              8,
+              4
+            ],
+            "near-thigh": [
+              7,
+              10
+            ],
+            "near-shin": [
+              7,
+              11
+            ],
+            "near-foot": [
+              7,
+              12
+            ],
+            "near-upper-arm": [
+              6,
+              8
+            ],
+            "near-forearm": [
+              6,
+              9
+            ],
+            "near-hand": [
+              5,
+              11
+            ],
+            "far-thigh": [
+              9,
+              9
+            ],
+            "far-shin": [
+              8,
+              9
+            ],
+            "far-foot": [
+              9,
+              11
+            ],
+            "far-upper-arm": [
+              10,
+              6
+            ],
+            "far-forearm": [
+              10,
+              7
+            ],
+            "far-hand": [
+              10,
+              8
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "sourceFrame": 2,
+          "hash": "9a349acf082f0f45a7bbb6d321767f33058ec39ba07d30dd2447ed35b1aaccf5",
+          "error": 0,
+          "target": {
+            "root": [
+              8,
+              13
+            ],
+            "hips": [
+              8,
+              9
+            ],
+            "torso": [
+              8,
+              7
+            ],
+            "head": [
+              8,
+              4
+            ],
+            "near-thigh": [
+              7,
+              10
+            ],
+            "near-shin": [
+              7,
+              11
+            ],
+            "near-foot": [
+              8,
+              13
+            ],
+            "near-upper-arm": [
+              6,
+              8
+            ],
+            "near-forearm": [
+              5,
+              9
+            ],
+            "near-hand": [
+              5,
+              10
+            ],
+            "far-thigh": [
+              9,
+              9
+            ],
+            "far-shin": [
+              8,
+              10
+            ],
+            "far-foot": [
+              8,
+              11
+            ],
+            "far-upper-arm": [
+              10,
+              6
+            ],
+            "far-forearm": [
+              10,
+              7
+            ],
+            "far-hand": [
+              11,
+              9
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "sourceFrame": 3,
+          "hash": "6295796310f3f0a1848aef97a33fb88a04e6b17266abb37be97075eaf4157b26",
+          "error": 0,
+          "target": {
+            "root": [
+              8,
+              13
+            ],
+            "hips": [
+              8,
+              9
+            ],
+            "torso": [
+              8,
+              7
+            ],
+            "head": [
+              8,
+              4
+            ],
+            "near-thigh": [
+              7,
+              10
+            ],
+            "near-shin": [
+              6,
+              10
+            ],
+            "near-foot": [
+              7,
+              12
+            ],
+            "near-upper-arm": [
+              6,
+              8
+            ],
+            "near-forearm": [
+              6,
+              9
+            ],
+            "near-hand": [
+              5,
+              11
+            ],
+            "far-thigh": [
+              9,
+              9
+            ],
+            "far-shin": [
+              9,
+              10
+            ],
+            "far-foot": [
+              9,
+              11
+            ],
+            "far-upper-arm": [
+              10,
+              6
+            ],
+            "far-forearm": [
+              10,
+              7
+            ],
+            "far-hand": [
+              10,
+              8
+            ]
+          }
+        }
+      ],
+      "neutralPreserved": true
+    },
+    "left": {
+      "assetId": "d1bfe516-5b0",
+      "neutralHash": "b6e32af792411570aaa26ce272ef84a4122aaa5d9ba2fbba485b01f6e35da635",
+      "neutralError": 0,
+      "rest": {
+        "root": [
+          8,
+          13
+        ],
+        "hips": [
+          8,
+          9
+        ],
+        "torso": [
+          8,
+          7
+        ],
+        "head": [
+          8,
+          4
+        ],
+        "near-thigh": [
+          8,
+          10
+        ],
+        "near-shin": [
+          8,
+          11
+        ],
+        "near-foot": [
+          8,
+          13
+        ],
+        "near-upper-arm": [
+          8,
+          8
+        ],
+        "near-forearm": [
+          8,
+          10
+        ],
+        "near-hand": [
+          8,
+          11
+        ],
+        "far-thigh": [
+          8,
+          8
+        ],
+        "far-shin": [
+          8,
+          10
+        ],
+        "far-foot": [
+          8,
+          11
+        ],
+        "far-upper-arm": [
+          8,
+          6
+        ],
+        "far-forearm": [
+          8,
+          7
+        ],
+        "far-hand": [
+          8,
+          8
+        ]
+      },
+      "frames": [
+        {
+          "index": 1,
+          "sourceFrame": 0,
+          "hash": "750aa47d54141ba57d14f2a1aff644863b6692adfefd8af921e037fea31ea263",
+          "error": 0,
+          "target": {
+            "root": [
+              8,
+              13
+            ],
+            "hips": [
+              8,
+              9
+            ],
+            "torso": [
+              8,
+              7
+            ],
+            "head": [
+              8,
+              4
+            ],
+            "near-thigh": [
+              8,
+              10
+            ],
+            "near-shin": [
+              7,
+              11
+            ],
+            "near-foot": [
+              7,
+              13
+            ],
+            "near-upper-arm": [
+              8,
+              8
+            ],
+            "near-forearm": [
+              8,
+              10
+            ],
+            "near-hand": [
+              9,
+              11
+            ],
+            "far-thigh": [
+              8,
+              8
+            ],
+            "far-shin": [
+              8,
+              10
+            ],
+            "far-foot": [
+              9,
+              11
+            ],
+            "far-upper-arm": [
+              8,
+              6
+            ],
+            "far-forearm": [
+              7,
+              7
+            ],
+            "far-hand": [
+              7,
+              8
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "sourceFrame": 1,
+          "hash": "71c71ae72fc37afad9f01d61f9e3c63ce54f1381881c872c6e1e353446c8d359",
+          "error": 0,
+          "target": {
+            "root": [
+              8,
+              13
+            ],
+            "hips": [
+              8,
+              9
+            ],
+            "torso": [
+              8,
+              7
+            ],
+            "head": [
+              8,
+              4
+            ],
+            "near-thigh": [
+              8,
+              10
+            ],
+            "near-shin": [
+              8,
+              11
+            ],
+            "near-foot": [
+              8,
+              13
+            ],
+            "near-upper-arm": [
+              8,
+              8
+            ],
+            "near-forearm": [
+              8,
+              10
+            ],
+            "near-hand": [
+              7,
+              11
+            ],
+            "far-thigh": [
+              8,
+              8
+            ],
+            "far-shin": [
+              7,
+              9
+            ],
+            "far-foot": [
+              8,
+              10
+            ],
+            "far-upper-arm": [
+              8,
+              6
+            ],
+            "far-forearm": [
+              8,
+              7
+            ],
+            "far-hand": [
+              7,
+              8
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "sourceFrame": 2,
+          "hash": "01df374f4071bb2400b2e6f0fc03111711e0b459f99bc53f3b345a02862ac948",
+          "error": 0,
+          "target": {
+            "root": [
+              8,
+              13
+            ],
+            "hips": [
+              8,
+              9
+            ],
+            "torso": [
+              8,
+              7
+            ],
+            "head": [
+              8,
+              4
+            ],
+            "near-thigh": [
+              8,
+              10
+            ],
+            "near-shin": [
+              8,
+              12
+            ],
+            "near-foot": [
+              9,
+              13
+            ],
+            "near-upper-arm": [
+              8,
+              8
+            ],
+            "near-forearm": [
+              7,
+              10
+            ],
+            "near-hand": [
+              7,
+              11
+            ],
+            "far-thigh": [
+              8,
+              8
+            ],
+            "far-shin": [
+              7,
+              10
+            ],
+            "far-foot": [
+              7,
+              11
+            ],
+            "far-upper-arm": [
+              8,
+              6
+            ],
+            "far-forearm": [
+              8,
+              7
+            ],
+            "far-hand": [
+              9,
+              8
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "sourceFrame": 3,
+          "hash": "1de314cd5ba4d0fac413e92fd3609ab93ed243d4cccdf3da1aff364668a9f6b2",
+          "error": 0,
+          "target": {
+            "root": [
+              8,
+              13
+            ],
+            "hips": [
+              8,
+              9
+            ],
+            "torso": [
+              8,
+              7
+            ],
+            "head": [
+              8,
+              4
+            ],
+            "near-thigh": [
+              8,
+              10
+            ],
+            "near-shin": [
+              7,
+              11
+            ],
+            "near-foot": [
+              8,
+              12
+            ],
+            "near-upper-arm": [
+              8,
+              8
+            ],
+            "near-forearm": [
+              8,
+              10
+            ],
+            "near-hand": [
+              7,
+              11
+            ],
+            "far-thigh": [
+              8,
+              8
+            ],
+            "far-shin": [
+              8,
+              10
+            ],
+            "far-foot": [
+              8,
+              11
+            ],
+            "far-upper-arm": [
+              8,
+              6
+            ],
+            "far-forearm": [
+              8,
+              7
+            ],
+            "far-hand": [
+              7,
+              8
+            ]
+          }
+        }
+      ],
+      "neutralPreserved": true
+    },
+    "down-left": {
+      "assetId": "2e68ddfc-83b",
+      "neutralHash": "4cba6cc6dd24e75bc246960224664634534962b274eee4628df118506598f223",
+      "neutralError": 0,
+      "rest": {
+        "root": [
+          8,
+          13
+        ],
+        "hips": [
+          8,
+          9
+        ],
+        "torso": [
+          8,
+          7
+        ],
+        "head": [
+          8,
+          4
+        ],
+        "near-thigh": [
+          9,
+          10
+        ],
+        "near-shin": [
+          9,
+          11
+        ],
+        "near-foot": [
+          9,
+          13
+        ],
+        "near-upper-arm": [
+          10,
+          8
+        ],
+        "near-forearm": [
+          10,
+          9
+        ],
+        "near-hand": [
+          10,
+          11
+        ],
+        "far-thigh": [
+          7,
+          8
+        ],
+        "far-shin": [
+          7,
+          10
+        ],
+        "far-foot": [
+          7,
+          12
+        ],
+        "far-upper-arm": [
+          6,
+          6
+        ],
+        "far-forearm": [
+          6,
+          7
+        ],
+        "far-hand": [
+          6,
+          9
+        ]
+      },
+      "frames": [
+        {
+          "index": 1,
+          "sourceFrame": 0,
+          "hash": "c8fc1b6d06fb1328b1bf9644fa01178074c95e53c9f64a85da6d022499177f8c",
+          "error": 0,
+          "target": {
+            "root": [
+              8,
+              13
+            ],
+            "hips": [
+              8,
+              9
+            ],
+            "torso": [
+              8,
+              7
+            ],
+            "head": [
+              8,
+              4
+            ],
+            "near-thigh": [
+              9,
+              10
+            ],
+            "near-shin": [
+              8,
+              11
+            ],
+            "near-foot": [
+              8,
+              13
+            ],
+            "near-upper-arm": [
+              10,
+              8
+            ],
+            "near-forearm": [
+              10,
+              9
+            ],
+            "near-hand": [
+              11,
+              11
+            ],
+            "far-thigh": [
+              7,
+              9
+            ],
+            "far-shin": [
+              7,
+              10
+            ],
+            "far-foot": [
+              8,
+              11
+            ],
+            "far-upper-arm": [
+              6,
+              6
+            ],
+            "far-forearm": [
+              5,
+              8
+            ],
+            "far-hand": [
+              5,
+              9
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "sourceFrame": 1,
+          "hash": "0b05be5ffbc6be8ce1bb5c70e94669c9a03665d2ba53cb7fa8d7d3b824843c33",
+          "error": 0,
+          "target": {
+            "root": [
+              8,
+              13
+            ],
+            "hips": [
+              8,
+              9
+            ],
+            "torso": [
+              8,
+              7
+            ],
+            "head": [
+              8,
+              4
+            ],
+            "near-thigh": [
+              9,
+              10
+            ],
+            "near-shin": [
+              9,
+              11
+            ],
+            "near-foot": [
+              9,
+              13
+            ],
+            "near-upper-arm": [
+              10,
+              8
+            ],
+            "near-forearm": [
+              10,
+              10
+            ],
+            "near-hand": [
+              10,
+              11
+            ],
+            "far-thigh": [
+              7,
+              9
+            ],
+            "far-shin": [
+              6,
+              10
+            ],
+            "far-foot": [
+              7,
+              11
+            ],
+            "far-upper-arm": [
+              6,
+              6
+            ],
+            "far-forearm": [
+              6,
+              7
+            ],
+            "far-hand": [
+              5,
+              9
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "sourceFrame": 2,
+          "hash": "fe50d8af4dc90c7dc87f193a913f695cb0ac52946cbebc76b5a7cb7cf7d9e635",
+          "error": 0,
+          "target": {
+            "root": [
+              8,
+              13
+            ],
+            "hips": [
+              8,
+              9
+            ],
+            "torso": [
+              8,
+              7
+            ],
+            "head": [
+              8,
+              4
+            ],
+            "near-thigh": [
+              9,
+              10
+            ],
+            "near-shin": [
+              9,
+              11
+            ],
+            "near-foot": [
+              10,
+              12
+            ],
+            "near-upper-arm": [
+              10,
+              8
+            ],
+            "near-forearm": [
+              10,
+              10
+            ],
+            "near-hand": [
+              9,
+              11
+            ],
+            "far-thigh": [
+              7,
+              9
+            ],
+            "far-shin": [
+              6,
+              10
+            ],
+            "far-foot": [
+              6,
+              12
+            ],
+            "far-upper-arm": [
+              6,
+              6
+            ],
+            "far-forearm": [
+              6,
+              7
+            ],
+            "far-hand": [
+              6,
+              9
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "sourceFrame": 3,
+          "hash": "fd93a1b1a83ad056638a3163f4911410c961297dfe527ad9ad4b5a7233a45e35",
+          "error": 0,
+          "target": {
+            "root": [
+              8,
+              13
+            ],
+            "hips": [
+              8,
+              9
+            ],
+            "torso": [
+              8,
+              7
+            ],
+            "head": [
+              8,
+              4
+            ],
+            "near-thigh": [
+              9,
+              10
+            ],
+            "near-shin": [
+              8,
+              11
+            ],
+            "near-foot": [
+              9,
+              12
+            ],
+            "near-upper-arm": [
+              10,
+              8
+            ],
+            "near-forearm": [
+              10,
+              10
+            ],
+            "near-hand": [
+              10,
+              11
+            ],
+            "far-thigh": [
+              7,
+              9
+            ],
+            "far-shin": [
+              7,
+              10
+            ],
+            "far-foot": [
+              7,
+              12
+            ],
+            "far-upper-arm": [
+              6,
+              6
+            ],
+            "far-forearm": [
+              6,
+              7
+            ],
+            "far-hand": [
+              5,
+              9
+            ]
+          }
+        }
+      ],
+      "neutralPreserved": true
+    }
+  }
+}

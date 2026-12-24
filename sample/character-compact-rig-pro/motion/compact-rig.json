@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "profileId": "compact-1x1-physical",
+  "canvas": [
+    16,
+    16
+  ],
+  "tileUnits": [
+    1,
+    1
+  ],
+  "nativeTileSize": 16,
+  "anchor": [
+    8,
+    13
+  ],
+  "elevationDegrees": 30,
+  "pixelsPerUnit": 1,
+  "axes": {
+    "x": "anatomical-left",
+    "y": "forward",
+    "z": "up"
+  },
+  "directionYaw": {
+    "down": 0,
+    "down-right": 45,
+    "right": 90,
+    "up-right": 135,
+    "up": 180,
+    "up-left": 225,
+    "left": 270,
+    "down-left": 315
+  },
+  "joints": {
+    "root": {
+      "parentId": null,
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hips": {
+      "parentId": "root",
+      "position": [
+        0,
+        0,
+        4.618802153517006
+      ]
+    },
+    "torso": {
+      "parentId": "hips",
+      "position": [
+        0,
+        0,
+        6.928203230275509
+      ]
+    },
+    "head": {
+      "parentId": "torso",
+      "position": [
+        0,
+        0,
+        10.73871500692704
+      ]
+    },
+    "left-thigh": {
+      "parentId": "hips",
+      "position": [
+        1.45,
+        0,
+        4.618802153517006
+      ]
+    },
+    "left-shin": {
+      "parentId": "left-thigh",
+      "position": [
+        1.55,
+        0.15,
+        2.829016319029165
+      ]
+    },
+    "left-foot": {
+      "parentId": "left-shin",
+      "position": [
+        1.55,
+        0.15,
+        1.1547005383792515
+      ]
+    },
+    "left-upper-arm": {
+      "parentId": "torso",
+      "position": [
+        2.75,
+        0,
+        7.043673284113433
+      ]
+    },
+    "left-forearm": {
+      "parentId": "left-upper-arm",
+      "position": [
+        3.15,
+        0.08,
+        5.427092530382481
+      ]
+    },
+    "left-hand": {
+      "parentId": "left-forearm",
+      "position": [
+        3.2,
+        0.22,
+        3.8105117766515306
+      ]
+    },
+    "right-thigh": {
+      "parentId": "hips",
+      "position": [
+        -1.45,
+        0,
+        4.618802153517006
+      ]
+    },
+    "right-shin": {
+      "parentId": "right-thigh",
+      "position": [
+        -1.55,
+        0.15,
+        2.829016319029165
+      ]
+    },
+    "right-foot": {
+      "parentId": "right-shin",
+      "position": [
+        -1.55,
+        0.15,
+        1.1547005383792515
+      ]
+    },
+    "right-upper-arm": {
+      "parentId": "torso",
+      "position": [
+        -2.75,
+        0,
+        7.043673284113433
+      ]
+    },
+    "right-forearm": {
+      "parentId": "right-upper-arm",
+      "position": [
+        -3.15,
+        0.08,
+        5.427092530382481
+      ]
+    },
+    "right-hand": {
+      "parentId": "right-forearm",
+      "position": [
+        -3.2,
+        0.22,
+        3.8105117766515306
+      ]
+    }
+  },
+  "landmarks": {
+    "left-eye": {
+      "position": [
+        1.15,
+        1.82,
+        10.392304845413262
+      ],
+      "normal": [
+        0.55,
+        0.84,
+        0
+      ],
+      "kind": "eye"
+    },
+    "right-eye": {
+      "position": [
+        -1.15,
+        1.82,
+        10.392304845413262
+      ],
+      "normal": [
+        -0.55,
+        0.84,
+        0
+      ],
+      "kind": "eye"
+    },
+    "nose": {
+      "position": [
+        0,
+        2.45,
+        9.4108093877909
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "kind": "nose"
+    },
+    "left-sole": {
+      "position": [
+        1.55,
+        0.15,
+        0
+      ],
+      "kind": "sole"
+    },
+    "right-sole": {
+      "position": [
+        -1.55,
+        0.15,
+        0
+      ],
+      "kind": "sole"
+    }
+  },
+  "dimensions": {
+    "headCenterNativeY": 3.7,
+    "hipNativeY": 9,
+    "ankleNativeY": 12,
+    "projectedNeutralLegLength": 3,
+    "shoulderWidth": 5.5,
+    "footSpread": 3.1
+  },
+  "projection": "X=x*cos(yaw)+y*sin(yaw); D=y*cos(yaw)-x*sin(yaw); U=8+X; V=13+D*sin(elev)-z*cos(elev); cameraDepth=D*cos(elev)+z*sin(elev)",
+  "faceVisibility": "One canonical forward face; eye-visible 2/2/1/0 by yaw where native marker separability permits. Landmark hints do not replace artist occlusion.",
+  "depthConvention": "Larger cameraDepth nearer; physical identities persist, near/far aliases can change. Ties are not evidence of occlusion."
+}
