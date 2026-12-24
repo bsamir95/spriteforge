@@ -38,3 +38,7 @@ Aşağıdakı cədvəl əvvəlki genişləndirmənin tarixçəsini saxlayır; me
 - Həqiqi Edge: timeline seçimi və 4× önizləmə, səkkiz istiqamətli Creator, PNG import/ixrac, ayrıca transition/QA, bədən nisbəti, resize yaddaşı, hitbox və socket redaktəsi. Bu, müstəqil ilk istifadəçi sınağı deyil.
 - Godot 4.5.1: fermer, Temple Knight və ork × dörd istiqamət × 13 yeni klip = **156 klip real AnimatedSprite2D oxutmasında**. Kadr sayı, müddət, loop/one-shot və hadisə ardıcıllığı yoxlanıb. Hər üç personajın layihə faylı açılıb və 12 native idle önizləməsi yoxlanıb. Unity-də yalnız ixrac paketi yoxlanıb.
 - MSI-də 12 kadrın isti composite medianı: 32 px üçün 804,66 → 2,08 ms; 64 px üçün 2266,74 → 2,07 ms. Render baytları eynidir. Bunlar eyni kadrların təkrar kompozitidir; soyuq start, ümumi UI və ixrac vaxtı deyil.
+
+## 24 dekabr — native personaj V3 vizual düzəlişi
+
+Əvvəlki işlək funksiyalar və V2 personaj qorunur. [Kritik audit](CHARACTER-VISUAL-CRITICAL-AUDIT.az.md) əsasında yeni [V3 anatomiya və yerimə](CHARACTER-ANATOMY-WALK-PRO.az.md) pilotu: 4 native görünüş, 18 redaktə olunan lay, 16 klip/104 kadr. Ön/arxa Walk 3→0 tam örtülən çəkmə; hər iki bud görünməyən 82→0; ön suvarmada çanta tam örtülən 3→0. Optional `quality.audit_animation.anatomy` və Animation quality audit dialog-da seçilmiş layların görünürlük diaqnostikası; təbii örtülmə, FK və şablon fərqi istifadəçi tərəfindən qiymətləndirilir. Real Godot4.8/Phaser4 yerimə sınağı 24px/s, scene Run/Water gameplay deyil. Bədii 7.8 Walk, 7.5 Water: premium qəbul yox; ayrıca branch, main/release/push yoxdur.

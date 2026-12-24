@@ -51,3 +51,7 @@ CHROMIUM=/tmp/chromium node sample/character-animation-original-pro/scene/check-
 node sample/character-anatomy-walk-pro/qa/sole-contact-review.mjs /tmp/v3-visibility/audit.json /tmp/v3-scene/phaser-proof.json /tmp/sole.json
 ```
 İxrac pack-i və Godot generic/scene harness-i əvvəlki `sample/character-animation-original-pro/scene/README.az.md` üzrə təkrarlanır. Dondurulmuş native layihələri dəyişmədən yoxlamaq üçün əvvəlcə yalnız review, transport və export script-lərini işə sal. `replay` yeni random asset ID yarada bilər; texniki piksel nəticəsi yoxlanır.
+
+### Yekun regresiya (24 dekabr 2026)
+
+`SPRITEFORGE_TILESET_ROUTE_CHECK=1 CHROMIUM=/tmp/chromium node --test --test-concurrency=3 tests/*.test.js`: **739/739 keçdi, 0 fail, 0 skip**; 302.061 saniyə. Bu, actual working tree-də bütün Node dəstidir, optional Tileset browser route included. Əlavə actual EN1440/AZ390 constructor və anatomy browser harness-ləri, final V3 directional actual transport, Godot/Phaser engine və manual review yuxarıda ayrıca qeyd olunub. Raw test log: `sample/character-anatomy-walk-pro/evidence/full-regression.txt`. Bütün 6 konkret tapşırıq icra olundu; premium vizual qəbul ayrıca hələ açıqdır.
