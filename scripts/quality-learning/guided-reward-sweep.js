@@ -6,7 +6,7 @@ import { readFileSync,writeFileSync,existsSync,mkdirSync } from 'node:fs'
 import { join,dirname } from 'node:path'
 import { createHash } from 'node:crypto'
 import { Engine } from '../../core/index.js'
-import { png } from '../../core/raster.js'
+import { png, decode, bitmap, blit } from '../../core/raster.js'
 import { seededSegmentation } from '../../core/seeded-segmentation.js'
 const sha=b=>createHash('sha256').update(b).digest('hex')
 const CLASSES=['wood','stone','vegetation','cloth','metal','ceramic']
@@ -126,6 +126,14 @@ export function engineReplay(row,strategy){
   const expected=infer(row,strategy),image=png({w:row.w,h:row.h,data:row.data}).toString('base64')
   const call=(tool,args={})=>{const r=e.call(tool,args);assert.ok(r.ok,tool+': '+r.error?.message);return r}
   const imported=call('image.import',{name:'Reviewed diagnostic only',png:image}),asset=imported.result.asset
+  const sourceBefore=call('render.preview',{assetId:asset.id}).result.data
+  const rendered=decode(Buffer.from(sourceBefore,'base64'));assert.equal(rendered.w,row.w);assert.equal(rendered.h,row.h)
+  let hiddenRgbCanonicalized=0
+  for(let i=0;i<row.data.length;i+=4){
+    assert.equal(rendered.data[i+3],row.data[i+3])
+    if(row.data[i+3])assert.deepEqual(rendered.data.subarray(i,i+4),row.data.subarray(i,i+4))
+    else if(!rendered.data.subarray(i,i+3).equals(row.data.subarray(i,i+3)))hiddenRgbCanonicalized++
+  }
   const version=imported.version,parts=row.labels.map((c,k)=>({
     name:c===UNSUPPORTED?'Unsupported residual':CLASSES[c],seeds:expected.seeds[k].map(i=>({x:i%row.w,y:Math.floor(i/row.w)})),
     ...(expected.allowedColors?{allowedColors:[...expected.allowedColors[k]].map(x=>'#'+x.toString(16).padStart(6,'0'))}:{})
@@ -133,11 +141,61 @@ export function engineReplay(row,strategy){
   const r=call('reference_segmentation.preview',{assetId:asset.id,layerId:asset.layers[0].id,expectedVersion:version,parts})
   assert.equal(r.version,version)
   assert.deepEqual(r.result.parts.map(x=>x.pixels),row.labels.map((_,k)=>expected.result.reduce((n,v)=>n+(v===k),0)))
-  assert.equal(call('render.preview',{assetId:asset.id}).result.data,image)
-  return {family:row.item.group,strategy:strategy.id,parts:r.result.parts.map(x=>({name:x.name,pixels:x.pixels})),status:r.result.status,canApply:r.result.canApply,sourceUnchanged:true,versionUnchanged:true}
+  assert.equal(call('render.preview',{assetId:asset.id}).result.data,sourceBefore)
+  return {family:row.item.group,strategy:strategy.id,parts:r.result.parts.map(x=>({name:x.name,pixels:x.pixels})),status:r.result.status,canApply:r.result.canApply,sourceUnchanged:true,versionUnchanged:true,...(hiddenRgbCanonicalized?{hiddenRgbCanonicalized}:{})}
  }finally{e.store.db.close()}
 }
+export function replayExternalDiagnostic(manifestPath, frozenPath, out){
+ const manifest=JSON.parse(readFileSync(manifestPath)),frozen=JSON.parse(readFileSync(frozenPath))
+ assert.ok(frozen.selectedResearchRecipe,'A locked validation-qualified recipe is required')
+ assert.ok(!existsSync(out),'Choose a new report path')
+ assert.deepEqual(manifest.labels,[...CLASSES,'out-of-scope'])
+ const map=new Map(manifest.labelColorsRgb.map((rgb,k)=>[rgb.join(','),k===6?UNSUPPORTED:k]))
+ const results=[]
+ mkdirSync(dirname(out),{recursive:true})
+ for(const item of manifest.examples){
+   assert.equal(item.role,'diagnostic-only-excluded-from-all-ML-splits');assert.equal(item.license,'CC0-1.0')
+   const source=readFileSync(item.image),maskBytes=readFileSync(item.reviewMask)
+   assert.equal(sha(source),item.pngSha256);assert.equal(sha(maskBytes),item.maskSha256)
+   const im=decode(source),mask=decode(maskBytes);assert.equal(sha(im.data),item.rgbaSha256);assert.equal(im.w,mask.w);assert.equal(im.h,mask.h)
+   const {w,h,data}=im,gt=Buffer.alloc(w*h,UNKNOWN)
+   for(let i=0;i<gt.length;i++)if(mask.data[i*4+3]){
+      assert.equal(mask.data[i*4+3],255);assert.equal(data[i*4+3],255)
+      const color=Array.from(mask.data.subarray(i*4,i*4+3)).join(',');assert.ok(map.has(color));gt[i]=map.get(color)
+   }
+   const eligible=Uint8Array.from(gt,(_,i)=>data[i*4+3]===255?1:0)
+   const labels=[...CLASSES.keys(),UNSUPPORTED].filter(c=>gt.includes(c));assert.ok(labels.length>=2&&labels.length<=6)
+   const seedSets=labels.map(c=>seedOrder(gt,c,w,h)),allClicks=new Set(seedSets.flat())
+   const row={item:{group:item.id},w,h,data,gt,eligible,labels,seedSets,allClicks}
+   const baseline=strategies.find(x=>x.id==='click-2-open'),chosen=frozen.selectedResearchRecipe
+   const b=infer(row,baseline),c=infer(row,chosen)
+   const visualize=p=>{
+    const bmp=bitmap(w,h)
+    for(let i=0;i<gt.length;i++)if(gt[i]!==UNKNOWN&&p[i]!==UNKNOWN){
+      const col=manifest.labelColorsRgb[p[i]===UNSUPPORTED?6:p[i]]
+      if(col)bmp.data.set([...col,255],i*4)
+    }
+    return bmp
+   }
+   const sheet=bitmap(w*4+12,h)
+   ;[im,mask,visualize(b.pred),visualize(c.pred)].forEach((cell,k)=>blit(sheet,cell,k*(w+4),0))
+   const artifact=join(dirname(out),item.id+'-source-mask-baseline-recipe.png')
+   assert.ok(!existsSync(artifact));writeFileSync(artifact,png(sheet))
+   const replay=engineReplay(row,chosen)
+   results.push({id:item.id,author:item.author,sourceSha256:item.pngSha256,maskSha256:item.maskSha256,
+    knownScoringExcludesAllPotentialClicks:true,baseline:metrics(b.counts),selected:metrics(c.counts),baselineStrategy:baseline,selectedStrategy:chosen,
+    nativeSheet:artifact,nativeSheetSha256:sha(readFileSync(artifact)),engineReplay:replay})
+ }
+ const report={status:'external-diagnostic-only-no-retuning-or-deployment',frozenReportSha256:sha(readFileSync(frozenPath)),sourceManifestSha256:sha(readFileSync(manifestPath)),
+   limitation:'Two mixed objects, simulated user clicks; no known unsupported truth, unknown accepted not counted correct. Not an independent production release gate.',results,
+   baseline:metrics(sum(results.map(r=>r.baseline))),selected:metrics(sum(results.map(r=>r.selected)))}
+ writeFileSync(out,JSON.stringify(report,null,2)+'\n')
+ return report
+}
 if(process.argv[1]?.endsWith('/guided-reward-sweep.js')){
+ if(process.argv[2]==='--external-diagnostic'){
+   const report=replayExternalDiagnostic(...process.argv.slice(3));console.log(JSON.stringify({baseline:report.baseline,selected:report.selected,limitation:report.limitation},null,2))
+ }else{
  const [root,out]=process.argv.slice(2);assert.ok(root&&out);assert.ok(!existsSync(out),'Choose a new report path')
  const rows=loadDataset(root),result=sweep(rows),strategy=result.selectedResearchRecipe??result.bestDiagnostic.strategy
  const replay=engineReplay(rows.find(r=>r.item.split==='validation'&&r.item.group==='bellows'),strategy)
@@ -145,4 +203,5 @@ if(process.argv[1]?.endsWith('/guided-reward-sweep.js')){
  const report={...result,replays:[replay,baseline]}
  mkdirSync(dirname(out),{recursive:true});writeFileSync(out,JSON.stringify(report,null,2)+'\n')
  console.log(JSON.stringify({status:report.status,trainFamilies:report.trainFamilyCount,validationFamilies:report.validationFamilyCount,best:report.bestDiagnostic.strategy,bestPrecision:report.bestDiagnostic.precision,bestCoverage:report.bestDiagnostic.coverage,bestUnsupported:report.bestDiagnostic.unsupportedRate,bestReward:report.bestDiagnostic.rewardPoints,baselinePrecision:report.baseline.precision,baselineCoverage:report.baseline.coverage,baselineReward:report.baseline.rewardPoints,replay},null,2))
+ }
 }
