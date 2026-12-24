@@ -41,6 +41,11 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     '<label class="control">' + label('Scene player') + '<select name="stageActor" aria-label="' + label('Scene player') +
     '" aria-describedby="stage-actor-hint"><option value="">' + label('Test avatar') + '</option>' + choices(actors) + '</select></label>' +
     '<p id="stage-actor-hint" class="muted">' + label('Choose a library sprite with Idle and Walk clips.') + '</p>' +
+    '<div id="stage-speed-control" hidden><label class="control">' + label('Walk speed (px/s, optional)') +
+    '<input name="stageWalkSpeed" type="number" min="1" max="512" step="any" aria-label="' + label('Walk speed (px/s, optional)') + '" aria-describedby="stage-speed-hint"></label>' +
+    '<p id="stage-speed-hint" class="muted">' + label('Leave blank for the engine default. Set a reviewed native speed to match the same walking animation in Godot and Phaser.') + '</p>' +
+    '<label class="toggle"><input type="checkbox" name="stageAuthoredAnchor">' + label('Use sprite anchor') + '</label>' +
+    '<p class="muted">' + label('Use the reviewed sprite anchor for placement. Leave unchecked for the legacy visible-feet anchor.') + '</p></div>' +
     '<label class="toggle"><input type="checkbox" name="stageCollision">' + label('Add collision to new props') + '</label>' +
     '<p id="stage-building-collision-hint" class="muted" hidden></p>' +
     '<label class="control">' + label('Placed prop') + '<select name="placedProp" aria-label="' + label('Placed prop') + '"></select></label>' +
@@ -288,6 +293,8 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     for (const el of form.querySelectorAll('input,select,[data-stage],[data-stage-cell]')) el.disabled = busy
     f.stageMap.disabled = busy || !maps.length
     f.stageActor.disabled = busy || !scene
+    f.stageWalkSpeed.disabled=f.stageAuthoredAnchor.disabled=busy||!scene?.player
+    $('#stage-speed-control').hidden=!scene?.player
     syncPathOverlay()
     const library = s.p?.assets ?? project.assets
     const byId = id => library.find(a => a.id === id)
@@ -483,6 +490,11 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     controls()
     if (!scene) return
     $('#err').textContent = ''
+    if(scene.player&&!f.stageWalkSpeed.checkValidity()){
+      status('')
+      error(Error(t('Enter a walk speed from 1 to 512 px/s, or leave it blank.')))
+      return
+    }
     status('Rendering…')
     timer = setTimeout(async () => {
       if (!current() || ticket !== revision) return
@@ -512,6 +524,8 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
       f.stageActor.add(option)
     }
     f.stageActor.value = id
+    f.stageWalkSpeed.value=scene?.player?.walkSpeed??''
+    f.stageAuthoredAnchor.checked=scene?.player?.anchorMode==='authored'
   }
   function chooseMap(id) {
     const map = maps.find(a => a.id === id)
@@ -587,11 +601,25 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
       else delete p.style
       schedule()
     }
+    if(event.target===f.stageAuthoredAnchor&&scene?.player){
+      if(f.stageAuthoredAnchor.checked)scene.player.anchorMode='authored'
+      else delete scene.player.anchorMode
+      schedule()
+    }
     if (event.target === f.stageActor && scene) {
       if (f.stageActor.value) scene.player = { assetId: f.stageActor.value }
       else delete scene.player
+      syncActor()
       schedule()
     }
+  })
+  f.stageWalkSpeed.addEventListener('input',()=>{
+    if(!scene?.player||!current())return
+    if(f.stageWalkSpeed.checkValidity()){
+      if(f.stageWalkSpeed.value==='')delete scene.player.walkSpeed
+      else scene.player.walkSpeed=f.stageWalkSpeed.valueAsNumber
+    }
+    schedule()
   })
   function applySceneStyle(value, moveFocus = true) {
     if (value) scene.style=value

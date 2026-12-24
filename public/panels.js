@@ -873,7 +873,7 @@ function animationBoard(a, project) {
     tracks.forEach(({ frames, duration, repeat }, i) => {
       const card = cards[i]
       const img = card.querySelector('img')
-      const caption = card.querySelector('[data-frame]')
+      const caption = card.querySelector('p[data-frame]')
       img.hidden = !frames.length
       if (!frames.length) { caption.textContent = t('Clip unavailable in this direction'); return }
       const local = repeat ? time % duration : Math.min(time, duration - 1)

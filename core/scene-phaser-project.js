@@ -60,6 +60,13 @@ export function scenePhaserProjectFiles({ manifest, tileset, map, atlas, props =
       .replace('        const blockers = []', `        this.add.image(0,0,'path-overlay').setOrigin(0).setDepth(-9999)
         const blockers = []`))
   }
+  if(manifest.player?.walkSpeed!==undefined){
+    output['game.js']=Buffer.from(output['game.js'].toString('utf8')
+      .replace('    const playerArt = scene.player',`    const playerArt = scene.player
+    const walkSpeed = playerArt?.walkSpeed
+    requireFit(Number.isFinite(walkSpeed) && walkSpeed>=1 && walkSpeed<=512,'Invalid player walk speed.')`)
+      .replace('motion.normalize().scale(110)','motion.normalize().scale(walkSpeed)'))
+  }
   if (manifest.props.some(prop => prop.anchor)) {
     const legacy = "return this.add.image(prop.x, prop.y, 'prop-' + index).setOrigin(.5, 1).setDepth(prop.y)"
     const authored = `const sprite = this.add.image(prop.x, prop.y, 'prop-' + index)

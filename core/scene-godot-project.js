@@ -698,7 +698,7 @@ function withPropFootprints(base, extended=false) {
                     return fail("Local prop footprint outside the terrain.")
                 solid(center, extent, "prop " + str(props.size() - 1) + ":" + str(i))`)
 }
-export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = false, animatedPlayer = false, explicitPropAnchors = false, multiPropFootprints = false, extendedPropFootprints = false } = {}) {
+export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = false, animatedPlayer = false, explicitWalkSpeed = false, explicitPropAnchors = false, multiPropFootprints = false, extendedPropFootprints = false } = {}) {
   const legacy = nativeTerrain ? nativeScript : script
   const anchored = explicitPropAnchors ? withPropAnchors(legacy) : legacy
   const collisionBase = multiPropFootprints ? withPropFootprints(anchored,extendedPropFootprints) : anchored
@@ -714,9 +714,21 @@ export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = fa
     overlay_sprite.texture = ImageTexture.create_from_image(overlay_image)
     add_child(overlay_sprite)
     world.y_sort_enabled = true`) : collisionBase
+  const animated = animatedPlayer ? withLibraryPlayer(base) : base
+  // Keep older exported program bytes and per-engine movement defaults intact.
+  // Only the opt-in manifest gets the runtime setting and validation.
+  const runtime=explicitWalkSpeed?animated
+    .replace('const SPEED := 108.0','const SPEED := 108.0\nvar walk_speed := SPEED')
+    .replace('direction.limit_length() * SPEED','direction.limit_length() * walk_speed')
+    .replace('    var feet: Variant = spec.get("anchor")',`    var configured_speed: Variant = spec.get("walkSpeed")
+    if not number(configured_speed) or configured_speed < 1 or configured_speed > 512:
+        return false
+    walk_speed = float(configured_speed)
+    var feet: Variant = spec.get("anchor")`)
+    :animated
   return {
     'project.godot': project,
     'scene-main.tscn': nativeTerrain ? nativeScene : scene,
-    'scene-main.gd': animatedPlayer ? withLibraryPlayer(base) : base,
+    'scene-main.gd': runtime,
   }
 }

@@ -27,12 +27,24 @@ export const sceneSchema = z.strictObject({
   pathOverlay: scenePathOverlaySchema.optional(),
   spawn: cell,
   style: styleId.optional(),
-  player: z.strictObject({ assetId: id }).optional(),
+  player: z.strictObject({ assetId: id, walkSpeed: z.number().min(1).max(512).optional(), anchorMode:z.literal('authored').optional() }).optional(),
   props: z.array(z.strictObject({ assetId: id, x: point, y: point, style: styleId.optional(), collision: collisionSpec.optional(), collisionFootprints:z.array(footprintSpec).min(1).max(maxBuildingFootprints).optional(), anchor: z.tuple([int(0,256),int(0,256)]).optional() })).max(32),
   blocked: z.array(cell).max(stageSize ** 2),
 })
 const fields = { scene: sceneSchema.optional(), assetId: id.optional() }
 
+// Native Scene preview blits at whole-pixel coordinates. An explicitly
+// authored anchor must resolve to exact native pixels, not be rounded from
+// an arbitrary fractional position. Allow floating representation noise only.
+function nativePlayerAnchor(asset){
+  const normalized=asset.anchor
+  check(Array.isArray(normalized)&&normalized.length===2&&normalized.every(v=>Number.isFinite(v)&&v>=0&&v<=1),
+    'Authored player anchor must be a valid normalized point')
+  const pixel=normalized.map((v,i)=>v*[asset.width,asset.height][i])
+  check(pixel.every(v=>Math.abs(v-Math.round(v))<=1e-8),
+    'Authored player anchor must align to native whole pixels')
+  return pixel.map(Math.round)
+}
 function preparePlayer(ctx, player) {
   if (!player) return undefined
   const selected = findAsset(ctx.p, player.assetId)
@@ -45,13 +57,22 @@ function preparePlayer(ctx, player) {
   check(visible, 'The first Idle frame has no visible pixels.')
   // Use the first Idle frame's baseline as a stable ground point. Preserve
   // the full source canvas and use this SAME anchor for every frame.
-  const anchor = [Math.floor(asset.width / 2), visible.y + visible.h]
-  return { asset, still, orders, anchor, views }
+  let anchor = [Math.floor(asset.width / 2), visible.y + visible.h]
+  if(player.anchorMode==='authored'){
+    check(!selected.directionSet||views,'Authored player anchor needs every linked cardinal view available')
+    anchor=nativePlayerAnchor(asset)
+    if(views)for(const {asset:view} of Object.values(views)){
+      const point=nativePlayerAnchor(view)
+      check(point.every((v,i)=>v===anchor[i]),'Authored player anchors must match in all four directional views')
+    }
+  }
+  return { asset, still, orders, anchor, views, ...(player.walkSpeed===undefined?{}:{walkSpeed:player.walkSpeed}) }
 }
 
 function exportPlayer(ctx, player) {
   if (!player) return {}
-  const { asset, orders, anchor, views } = player
+  const { asset, orders, anchor, views, walkSpeed } = player
+  const speed=walkSpeed===undefined?{}:{walkSpeed}
   const playerFrames = {}, playerAudio = {}
   const addAudio = (frame, image) => {
     if (!frame.event || !frame.sfx) return {}
@@ -84,7 +105,7 @@ function exportPlayer(ctx, player) {
       })])),
     ]))
     const {idle,walk} = exported.down
-    return {actor:{width:asset.width,height:asset.height,anchor,clips:{idle,walk},views:exported},playerFrames,playerAudio}
+    return {actor:{width:asset.width,height:asset.height,anchor,...speed,clips:{idle,walk},views:exported},playerFrames,playerAudio}
   }
   const clips = Object.fromEntries(Object.entries(orders).map(([state, indices]) => [state, indices.map(index => {
     const image = 'player-' + index + '.png'
@@ -93,7 +114,7 @@ function exportPlayer(ctx, player) {
     playerFrames[image] = png(pixels)
     return { image, duration: asset.frames[index].duration }
   })]))
-  return { actor: { width: asset.width, height: asset.height, anchor, clips }, playerFrames }
+  return { actor: { width: asset.width, height: asset.height, anchor,...speed, clips }, playerFrames }
 }
 
 export function prepareSceneProp(ctx,scene,width,height,entry,i,propRasters=new Map()) {
@@ -280,7 +301,7 @@ register('scene.stage.export','Export a playable Godot 4 project or an offline P
       }
       Object.assign(entries,files,playerFrames,playerAudio)
       entries['scene.json']=jsonFile(manifest)
-      for (const [name,contents] of Object.entries(sceneGodotProjectFiles({ nativeTerrain: !!editable, pathOverlay:!!overlayInfo, animatedPlayer: !!actor, explicitPropAnchors: props.some(prop=>prop.anchor), multiPropFootprints:props.some(prop=>prop.collisionFootprints), extendedPropFootprints:props.some(prop=>extendedFootprints(prop.collisionFootprints)) }))) entries[name]=Buffer.from(contents,'utf8')
+      for (const [name,contents] of Object.entries(sceneGodotProjectFiles({ nativeTerrain: !!editable, pathOverlay:!!overlayInfo, animatedPlayer: !!actor, explicitWalkSpeed: actor?.walkSpeed!==undefined, explicitPropAnchors: props.some(prop=>prop.anchor), multiPropFootprints:props.some(prop=>prop.collisionFootprints), extendedPropFootprints:props.some(prop=>extendedFootprints(prop.collisionFootprints)) }))) entries[name]=Buffer.from(contents,'utf8')
     }
     const archive=zip(entries,{mtime:new Date(2000,0,1)})
     return {...publicResult(p),target:o.target,terrainMode,data:archive.toString('base64'),mimeType:'application/zip',

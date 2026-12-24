@@ -13,8 +13,8 @@ export function scenePlayerClips(asset) {
     const actual = asset.frames[matches[0]].tag
     if (!matches.every(index => asset.frames[index].tag === actual)) return null
     const order = (Array.isArray(asset.clips) ? asset.clips.find(clip => clip.tag === actual)?.order : undefined) ?? matches
-    if (!Array.isArray(order) || order.length !== matches.length || new Set(order).size !== matches.length ||
-        !order.every(index => matches.includes(index))) return null
+    if (!Array.isArray(order) || order.length < matches.length || order.length > 32 ||
+        !order.every(index => matches.includes(index)) || !matches.every(index => order.includes(index))) return null
     if (!order.every(index => Number.isInteger(asset.frames[index].duration) &&
         asset.frames[index].duration >= 10 && asset.frames[index].duration <= 60000)) return null
     result[state] = order
