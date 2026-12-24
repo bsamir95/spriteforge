@@ -698,7 +698,7 @@ function withPropFootprints(base, extended=false) {
                     return fail("Local prop footprint outside the terrain.")
                 solid(center, extent, "prop " + str(props.size() - 1) + ":" + str(i))`)
 }
-export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = false, animatedPlayer = false, explicitWalkSpeed = false, explicitWalkProjectionY = false, eightDirections = false, explicitPropAnchors = false, multiPropFootprints = false, extendedPropFootprints = false } = {}) {
+export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = false, animatedPlayer = false, explicitWalkSpeed = false, explicitWalkProjectionY = false, eightDirections = false, explicitRunSpeed = false, explicitPropAnchors = false, multiPropFootprints = false, extendedPropFootprints = false } = {}) {
   const legacy = nativeTerrain ? nativeScript : script
   const anchored = explicitPropAnchors ? withPropAnchors(legacy) : legacy
   const collisionBase = multiPropFootprints ? withPropFootprints(anchored,extendedPropFootprints) : anchored
@@ -770,9 +770,33 @@ export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = fa
     // Eight-way authoring may also use a reviewed low speed without projection.
     .replace('player.position.distance_squared_to(last) > 0.0225','player.position.distance_squared_to(last) > 0.00000001')
     :projectedRuntime
+  // Explicit native Run uses the same measured movement, projection, eight-view
+  // facing and action lock as Walk. Prior exports are unchanged when omitted.
+  if(explicitRunSpeed&&(!explicitWalkSpeed||!eightDirections||!animatedPlayer))
+    throw new Error('Run requires an explicit walk speed and an eight-direction library player')
+  const runRuntime=explicitRunSpeed?runtime
+    .replace('var walk_speed := SPEED','var walk_speed := SPEED\nvar run_speed := SPEED')
+    .replace('    walk_speed = float(configured_speed)',`    walk_speed = float(configured_speed)
+    var configured_run_speed: Variant = spec.get("runSpeed")
+    if not number(configured_run_speed) or configured_run_speed <= walk_speed or configured_run_speed > 512:
+        return false
+    run_speed = float(configured_run_speed)
+    if not InputMap.has_action(&"spriteforge_run"):
+        InputMap.add_action(&"spriteforge_run")
+        var run_key := InputEventKey.new()
+        run_key.physical_keycode = KEY_SHIFT
+        InputMap.action_add_event(&"spriteforge_run", run_key)`)
+    .replace('    '+(explicitWalkProjectionY?'var movement := ':'player.velocity = ')+'direction.limit_length() * walk_speed',`    var running := Input.is_action_pressed(&"spriteforge_run") and not direction.is_zero_approx()
+    ${explicitWalkProjectionY?'var movement := ':'player.velocity = '}direction.limit_length() * (run_speed if running else walk_speed)`)
+    .replace('for tag in [&"idle", &"walk", &"dig", &"mine"]:','for tag in [&"idle", &"walk", &"run", &"dig", &"mine"]:')
+    .replace('if not order is Array or order.is_empty():','if not order is Array or order.is_empty() or (tag == &"run" and (order.size() < 2 or order.size() > 32)):')
+    .replace('frames.set_animation_loop(animation, tag in [&"idle", &"walk"])','frames.set_animation_loop(animation, tag in [&"idle", &"walk", &"run"])')
+    .replace('var clip := &"walk" if player.position.distance_squared_to(last) > 0.00000001 else &"idle"',
+      'var clip := (&"run" if running else &"walk") if player.position.distance_squared_to(last) > 0.00000001 else &"idle"')
+    :runtime
   return {
     'project.godot': project,
     'scene-main.tscn': nativeTerrain ? nativeScene : scene,
-    'scene-main.gd': runtime,
+    'scene-main.gd': runRuntime,
   }
 }

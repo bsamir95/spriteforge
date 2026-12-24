@@ -104,6 +104,23 @@ export function scenePhaserProjectFiles({ manifest, tileset, map, atlas, props =
                 : motion.x ? (motion.x > 0 ? 'right' : 'left') : (motion.y > 0 ? 'down' : 'up')`)
       .replace('(oldX-foot.x)**2+(oldY-foot.y)**2 > 0.0225','(oldX-foot.x)**2+(oldY-foot.y)**2 > 0.00000001'))
   }
+  if(manifest.player?.runSpeed!==undefined){
+    const {runSpeed,walkSpeed,directionMode,views}=manifest.player
+    if(directionMode!=='eight'||!Number.isFinite(walkSpeed)||walkSpeed<1||walkSpeed>512||
+       !Number.isFinite(runSpeed)||runSpeed<=walkSpeed||runSpeed>512||
+       !views||eightScenePlayerDirections.some(d=>!Array.isArray(views[d]?.run)||views[d].run.length<2||views[d].run.length>32))
+      throw new Error('Run requires a faster explicit speed and looping frames in all eight directions')
+    output['game.js']=Buffer.from(output['game.js'].toString('utf8')
+      .replace('    const views = playerArt?.views',`    const runSpeed = playerArt?.runSpeed
+    requireFit(Number.isFinite(runSpeed) && runSpeed>walkSpeed && runSpeed<=512,'Invalid player Run speed.')
+    const views = playerArt?.views`)
+      .replace("['idle','walk', ...['dig','mine'].filter", "['idle','walk','run', ...['dig','mine'].filter")
+      .replace("requireFit(Array.isArray(frames) && frames.length > 0, 'Missing player clip: ' + tag)",
+        "requireFit(Array.isArray(frames) && frames.length > 0 && (tag!=='run'||frames.length>=2 && frames.length<=32), 'Missing or invalid player clip: ' + tag)")
+      .replace('motion.normalize().scale(walkSpeed)','motion.normalize().scale(arrows.shift.isDown ? runSpeed : walkSpeed)')
+      .replace("const next = motion.lengthSq() > 0 && sinceMove < 40 ? 'walk' : 'idle'",
+        "const next = motion.lengthSq() > 0 && sinceMove < 40 ? (arrows.shift.isDown ? 'run' : 'walk') : 'idle'"))
+  }
   if (manifest.props.some(prop => prop.anchor)) {
     const legacy = "return this.add.image(prop.x, prop.y, 'prop-' + index).setOrigin(.5, 1).setDepth(prop.y)"
     const authored = `const sprite = this.add.image(prop.x, prop.y, 'prop-' + index)
@@ -137,7 +154,7 @@ export function scenePhaserProjectFiles({ manifest, tileset, map, atlas, props =
   if (manifest.player) {
     const views = manifest.player.views
     const sets = views ? (manifest.player.directionMode==='eight'?eightScenePlayerDirections:['down', 'left', 'right', 'up']).map((facing) => views[facing]) : [manifest.player.clips]
-    for (const clips of sets) for (const tag of ['idle', 'walk', ...['dig','mine'].filter(tag => views && clips?.[tag] !== undefined)]) {
+    for (const clips of sets) for (const tag of ['idle', 'walk', ...(manifest.player.runSpeed!==undefined?['run']:[]), ...['dig','mine'].filter(tag => views && clips?.[tag] !== undefined)]) {
       const frames = clips?.[tag]
       if (!Array.isArray(frames) || !frames.length) throw new Error('Phaser player requires idle and walk frames')
       for (const { image, sound } of frames) {

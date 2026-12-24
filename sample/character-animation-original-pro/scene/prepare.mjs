@@ -22,7 +22,7 @@ try{
  const style=(await go('style_profile.export')).profile
  const props=await Promise.all(scene.props.map(async p=>[p.assetId,(await go('render.preview',{assetId:p.assetId})).data]))
  const character=await go('character.import_direction_set',{data:source.toString('base64'),name:'Original custom character · flattened QA playback'})
- const player={assetId:character.directionSet.members.down,...(process.env.SF_PLAYER_WALK_SPEED?{walkSpeed:Number(process.env.SF_PLAYER_WALK_SPEED)}:{}),...(process.env.SF_PLAYER_WALK_PROJECTION_Y?{walkProjectionY:Number(process.env.SF_PLAYER_WALK_PROJECTION_Y)}:{}),...(process.env.SF_PLAYER_DIRECTION_MODE?{directionMode:process.env.SF_PLAYER_DIRECTION_MODE}:{}),...(process.env.SF_PLAYER_AUTHORED_ANCHOR?{anchorMode:'authored'}:{})}
+ const player={assetId:character.directionSet.members.down,...(process.env.SF_PLAYER_WALK_SPEED?{walkSpeed:Number(process.env.SF_PLAYER_WALK_SPEED)}:{}),...(process.env.SF_PLAYER_RUN_SPEED?{runSpeed:Number(process.env.SF_PLAYER_RUN_SPEED)}:{}),...(process.env.SF_PLAYER_WALK_PROJECTION_Y?{walkProjectionY:Number(process.env.SF_PLAYER_WALK_PROJECTION_Y)}:{}),...(process.env.SF_PLAYER_DIRECTION_MODE?{directionMode:process.env.SF_PLAYER_DIRECTION_MODE}:{}),...(process.env.SF_PLAYER_AUTHORED_ANCHOR?{anchorMode:'authored'}:{})}
  assert.ok([4,8].includes(Object.keys(character.directionSet.members).length))
  const reexport=await go('character.export_direction_set',{assetId:player.assetId,tags,columns:meta.columns})
  const reopened=unzipSync(bytes(reexport)),newMeta=JSON.parse(Buffer.from(reopened['animations.json']))
@@ -46,11 +46,11 @@ try{
    assert.ok(sourceClip);assert.equal(sourceClip.frames.length,list.length)
    for(let i=0;i<list.length;i++){
     const f=meta.frames[sourceClip.frames[i]],entry=list[i]
-    assert.equal(f.duration,entry.duration);assert.equal(f.event??null,entry.event??null);assert.equal(entry.sound,undefined)
+    assert.equal(f.duration,entry.duration);assert.equal(f.event||null,entry.event||null);assert.equal(entry.sound,undefined)
     const original=region(sheet,...f.rect)
     assert.deepEqual(decode(Buffer.from(g[entry.image])),original)
     assert.deepEqual(Buffer.from(g[entry.image]),Buffer.from(p['assets/'+entry.image]))
-    frameRecords.push({direction,tag,position:i,image:entry.image,originalIndex:f.index,duration:entry.duration,event:entry.event??null})
+    frameRecords.push({direction,tag,position:i,image:entry.image,originalIndex:f.index,duration:entry.duration,event:entry.event||null})
    }
   }
  }

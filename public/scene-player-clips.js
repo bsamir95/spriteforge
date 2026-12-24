@@ -49,10 +49,28 @@ function oneShotOrder(member, tag) {
       member.frames[index].duration >= 10 && member.frames[index].duration <= 60000) ? frames : null
 }
 
+// Run is explicitly enabled only on eight linked authored loop clips.
+// Use identical validation to locomotion, plus explicit loop/direction metadata.
+function runOrder(member, direction) {
+  const tagged = member.frames.flatMap((f,index) =>
+    typeof f.tag === 'string' && f.tag.toLowerCase() === 'run' ? [index] : [])
+  if (tagged.length < 2 || tagged.length > 32) return null
+  const tag = member.frames[tagged[0]].tag
+  if (!tagged.every(index => member.frames[index].tag === tag)) return null
+  const matching = member.clips?.filter(clip => clip.tag === tag) ?? []
+  if (matching.length !== 1 || matching[0].loop !== true || matching[0].direction !== direction) return null
+  const frames = matching[0].order ?? tagged
+  return Array.isArray(frames) && frames.length >= tagged.length && frames.length <= 32 &&
+    frames.every(index => tagged.includes(index) && Number.isInteger(member.frames[index].duration) &&
+      member.frames[index].duration >= 10 && member.frames[index].duration <= 60000) &&
+    tagged.every(index => frames.includes(index)) ? frames : null
+}
+
 // One selected member can drive the whole linked actor. An incomplete set
 // remains usable as a single view instead of breaking existing saved scenes.
-export function scenePlayerViews(selected, getAsset, directionMode) {
+export function scenePlayerViews(selected, getAsset, directionMode, runEnabled = false) {
   const eight = directionMode === 'eight', directions = eight ? eightScenePlayerDirections : cardinalViews
+  if (runEnabled && !eight) return null
   const set = selected?.directionSet
   if (!set || !directions.some(direction => set.members?.[direction] === selected.id)) return null
   if (eight && (typeof set.id !== 'string' || !set.id || Object.keys(set.members).length !== directions.length)) return null
@@ -71,6 +89,11 @@ export function scenePlayerViews(selected, getAsset, directionMode) {
     if (eight) {
       const mine = oneShotOrder(member, 'mine')
       if (mine) order.mine = mine
+    }
+    if (runEnabled) {
+      const run = runOrder(member, direction)
+      if (!run) return null
+      order.run = run
     }
     views[direction] = {asset:member, orders:order}
   }

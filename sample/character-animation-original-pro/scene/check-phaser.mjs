@@ -34,7 +34,9 @@ try{
  const place=(x,y,hold=false)=>page.evaluate(([x,y,h])=>window.spriteforgeProof.place(x,y,h),[x,y,hold])
  const waitPlayer=(p)=>page.waitForFunction(p=>Object.entries(p).every(([k,v])=>window.spriteforgeProof.sample().player[k]===v),p)
  const capture=()=>page.evaluate(()=>({s:window.spriteforgeProof.sample(),png:document.querySelector('canvas').toDataURL('image/png').split(',')[1]}))
- const expectedSpeed=manifest.player.walkSpeed??110,projectionY=manifest.player.walkProjectionY??1
+ const checkRun=process.env.SF_CHECK_RUN==='1',motionClip=checkRun?'run':'walk'
+ const expectedSpeed=checkRun?manifest.player.runSpeed:(manifest.player.walkSpeed??110),projectionY=manifest.player.walkProjectionY??1
+ if(checkRun)assert.ok(Number.isFinite(expectedSpeed)&&expectedSpeed>manifest.player.walkSpeed)
  const measurements=[]
  async function visual(facing,clip,filename){
   for(let trial=0;trial<40;trial++){
@@ -58,19 +60,20 @@ try{
  if(manifest.player.directionMode==='eight')probes.push([['ArrowRight','ArrowDown'],'down-right',[244,145],'x',1],[['ArrowLeft','ArrowDown'],'down-left',[244,145],'x',-1],[['ArrowRight','ArrowUp'],'up-right',[244,183],'x',1],[['ArrowLeft','ArrowUp'],'up-left',[244,183],'x',-1])
  for(const [key,facing,start,axis,sign] of probes){
   const motionKeys=Array.isArray(key)?key:[key]
-  await place(...start);for(const input of motionKeys)await page.keyboard.down(input)
-  await waitPlayer({facing,clip:'walk'})
+  await place(...start);if(checkRun){await page.keyboard.down('Shift');await waitPlayer({clip:'idle'})}for(const input of motionKeys)await page.keyboard.down(input)
+  await waitPlayer({facing,clip:motionClip})
   const before=await state()
-  const timeout=Math.min(7000, Math.max(550, 2*manifest.player.views[facing].walk.reduce((n,f)=>n+f.duration,0)+150))
+  const timeout=Math.min(7000, Math.max(550, 2*manifest.player.views[facing][motionClip].reduce((n,f)=>n+f.duration,0)+150))
   const samples=await page.evaluate(async({axis,timeout})=>{
    const begin=performance.now(),all=[]
    while(performance.now()-begin<timeout){await new Promise(requestAnimationFrame);const s=window.spriteforgeProof.sample();all.push({t:performance.now()-begin,pos:s[axis],x:s.x,y:s.y,frame:s.player.frame,image:s.player.image,clip:s.player.clip})}
    return all
   },{axis,timeout})
-  const walking=samples.filter(s=>s.clip==='walk'),seen=[...new Set(walking.map(s=>s.frame))]
-  assert.equal(seen.length,manifest.player.views[facing].walk.length,'All authored playback positions must be observed '+facing)
+  const walking=samples.filter(s=>s.clip===motionClip),seen=[...new Set(walking.map(s=>s.frame))]
+  assert.equal(seen.length,manifest.player.views[facing][motionClip].length,'All authored playback positions must be observed '+facing)
   const last=await state();assert.ok(sign*(last[axis]-before[axis])>2,JSON.stringify(last))
-  const pixel=await visual(facing,'walk',facing+'-walk-native.png')
+  const pixel=await visual(facing,motionClip,facing+'-'+motionClip+'-native.png')
+  if(checkRun){await page.keyboard.up('Shift');await waitPlayer({facing,clip:'walk'})}
   await Promise.all(motionKeys.map(input=>page.keyboard.up(input)));await waitPlayer({facing,clip:'idle'})
   const idle=await visual(facing,'idle',facing+'-idle-native.png')
   const axisSpeed=expectedSpeed*(axis==='y'?projectionY:1)/(motionKeys.length===2?Math.SQRT2:1),step=axisSpeed/last.physicsFps,changes=[]
@@ -82,7 +85,7 @@ try{
   for(const d of changes)assert.ok(Math.abs(d/step-Math.round(d/step))<.025, 'Physics step mismatch')
   let diagonalYSpeed=null
   if(motionKeys.length===2){const dy=[];for(let i=1;i<walking.length;i++){const diff=Math.abs(walking[i].y-walking[i-1].y);if(diff>0.01)dy.push(diff)};diagonalYSpeed=Math.min(...dy)*last.physicsFps;assert.ok(Math.abs(diagonalYSpeed-expectedSpeed*projectionY/Math.SQRT2)<.03)}
-  measurements.push({facing,diagonalYSpeed,seen,expectedFrames:manifest.player.views[facing].walk.length,expectedSpeed:axisSpeed,physicsFps:last.physicsFps,minimumMeasuredStep:minStep,measuredSpeed:minStep*last.physicsFps,walkPixels:pixel,idlePixels:idle,walkDistance:sign*(last[axis]-before[axis]),samples:walking})
+  measurements.push({facing,diagonalYSpeed,seen,expectedFrames:manifest.player.views[facing][motionClip].length,expectedSpeed:axisSpeed,physicsFps:last.physicsFps,minimumMeasuredStep:minStep,measuredSpeed:minStep*last.physicsFps,walkPixels:pixel,idlePixels:idle,walkDistance:sign*(last[axis]-before[axis]),samples:walking})
  }
  const action=Object.entries(manifest.player.views).find(([d,v])=>v.dig?.length)
  let actionProof=null
@@ -95,14 +98,14 @@ try{
   assert.deepEqual(after.player.events.map(e=>e.event),expected);await page.keyboard.up('e')
   actionProof={facing,movementLocked:true,events:expected}
  }
- await place(146,171);await page.keyboard.down('ArrowDown')
+ await place(146,171);if(checkRun)await page.keyboard.down('Shift');await page.keyboard.down('ArrowDown')
  await page.waitForFunction(()=>window.spriteforgeProof.sample().contacts.includes('prop-3'),null,{timeout:Math.max(5000,Math.ceil(23000/(expectedSpeed*projectionY))+1500)})
- await page.keyboard.up('ArrowDown');await waitPlayer({clip:'idle'})
+ if(checkRun){await waitPlayer({clip:'idle'});await page.keyboard.up('Shift')}await page.keyboard.up('ArrowDown');await waitPlayer({clip:'idle'})
  const collision=await state();assert.ok(Math.abs(collision.y-193)<.5,JSON.stringify(collision))
  const collisionProof={prop:3,stopY:collision.y,expectedY:193,actualKeyboard:true}
  await place(240,170,true);await waitPlayer({clip:'idle'})
  await page.screenshot({path:join(out,'phaser-viewport.png')})
  assert.deepEqual(errors,[])
- writeFileSync(join(out,'phaser-proof.json'),JSON.stringify({actualPhaser:true,silent:true,expectedSpeed,projectionY,measurements,actionProof,collisionProof},null,2))
+ writeFileSync(join(out,'phaser-proof.json'),JSON.stringify({actualPhaser:true,silent:true,...(checkRun?{runShift:true}:{}),expectedSpeed,projectionY,measurements,actionProof,collisionProof},null,2))
  console.log('PASS actual native',measurements.map(({samples,...m})=>m))
 }finally{await cleanupSceneProof({browser,stopServer,work:dir}).catch(async()=>{await browser?.close();await stopServer?.();await rm(dir,{recursive:true,force:true})})}

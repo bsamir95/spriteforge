@@ -47,6 +47,9 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     '<p id="stage-directions-hint" class="muted"></p></div><label class="control">' + label('Walk speed (px/s, optional)') +
     '<input name="stageWalkSpeed" type="number" min="1" max="512" step="any" aria-label="' + label('Walk speed (px/s, optional)') + '" aria-describedby="stage-speed-hint"></label>' +
     '<p id="stage-speed-hint" class="muted">' + label('Leave blank for the engine default. Set a reviewed native speed to match the same walking animation in Godot and Phaser.') + '</p>' +
+    '<div id="stage-run-control" hidden><label class="control">' + label('Run speed (px/s, optional)') +
+    '<input name="stageRunSpeed" type="number" min="1" max="512" step="any" aria-label="' + label('Run speed (px/s, optional)') + '" aria-describedby="stage-run-hint"></label>' +
+    '<p id="stage-run-hint" class="muted">' + label('Set a reviewed run speed greater than walking speed. Hold Shift while moving to run. Leave blank to disable running.') + '</p></div>' +
     '<label class="control">' + label('Vertical walk scale (optional)') +
     '<input name="stageWalkProjectionY" type="number" min="0.25" max="1" step="any" aria-label="' + label('Vertical walk scale (optional)') + '" aria-describedby="stage-projection-hint"></label>' +
     '<p id="stage-projection-hint" class="muted">' + label('With an explicit walk speed, 0.5 halves ground movement on screen Y for a 30° camera. Leave blank for equal movement.') + '</p>' +
@@ -307,6 +310,10 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     const actor = byId(f.stageActor.value)
     const actorEight=actor?scenePlayerViews(actor,byId,'eight'):null
     const wantsEight=scene?.player?.directionMode==='eight'
+    const actorRun=actor&&wantsEight?scenePlayerViews(actor,byId,'eight',true):null
+    $('#stage-run-control').hidden=!scene?.player||(!actorRun&&scene.player.runSpeed===undefined)
+    f.stageRunSpeed.disabled=busy||!scene?.player||(!actorRun&&scene.player.runSpeed===undefined)
+
     const actorViews = actor ? (wantsEight?actorEight:scenePlayerViews(actor,byId)) : null
     $('#stage-directions-control').hidden=!scene?.player||(!wantsEight&&!actorEight&&Object.keys(actor?.directionSet?.members??{}).length!==8)
     f.stageDirectionMode.disabled=busy||!scene?.player
@@ -511,6 +518,16 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
       error(Error(t('Enter a walk speed from 1 to 512 px/s, or leave it blank.')))
       return
     }
+    if(scene.player&&!f.stageRunSpeed.checkValidity()){
+      status('')
+      error(Error(t('Enter a run speed from 1 to 512 px/s, or leave it blank.')))
+      return
+    }
+    if(scene.player?.runSpeed!==undefined&&(!Number.isFinite(scene.player.walkSpeed)||scene.player.runSpeed<=scene.player.walkSpeed||scene.player.directionMode!=='eight')){
+      status('')
+      error(Error(t('Running requires eight directions and a run speed greater than an explicit walk speed.')))
+      return
+    }
     if(scene.player&&!f.stageWalkProjectionY.checkValidity()){
       status('')
       error(Error(t('Enter a vertical walk scale from 0.25 to 1, or leave it blank.')))
@@ -552,6 +569,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     f.stageActor.value = id
     f.stageDirectionMode.value=scene?.player?.directionMode??''
     f.stageWalkSpeed.value=scene?.player?.walkSpeed??''
+    f.stageRunSpeed.value=scene?.player?.runSpeed??''
     f.stageWalkProjectionY.value=scene?.player?.walkProjectionY??''
     f.stageAuthoredAnchor.checked=scene?.player?.anchorMode==='authored'
   }
@@ -631,7 +649,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     }
     if(event.target===f.stageDirectionMode&&scene?.player){
       if(f.stageDirectionMode.value==='eight')scene.player.directionMode='eight'
-      else delete scene.player.directionMode
+      else {delete scene.player.directionMode;delete scene.player.runSpeed;f.stageRunSpeed.value=''}
       schedule()
     }
     if(event.target===f.stageAuthoredAnchor&&scene?.player){
@@ -651,6 +669,14 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     if(f.stageWalkSpeed.checkValidity()){
       if(f.stageWalkSpeed.value==='')delete scene.player.walkSpeed
       else scene.player.walkSpeed=f.stageWalkSpeed.valueAsNumber
+    }
+    schedule()
+  })
+  f.stageRunSpeed.addEventListener('input',()=>{
+    if(!scene?.player||!current())return
+    if(f.stageRunSpeed.checkValidity()){
+      if(f.stageRunSpeed.value==='')delete scene.player.runSpeed
+      else scene.player.runSpeed=f.stageRunSpeed.valueAsNumber
     }
     schedule()
   })
