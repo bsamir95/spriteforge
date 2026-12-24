@@ -1,0 +1,67 @@
+{
+  "clipCount": 3,
+  "frameCount": 16,
+  "fullActualPlayback": true,
+  "textureRectsExact": true,
+  "frameDurationExact": true,
+  "missedClips": [],
+  "clips": [
+    {
+      "clip": "clip_12_fcf11914-2d0_idle",
+      "tag": "idle",
+      "direction": "right",
+      "frames": 1,
+      "loop": true,
+      "order": [
+        0
+      ],
+      "missing": [],
+      "durationMs": 200,
+      "events": []
+    },
+    {
+      "clip": "clip_12_fcf11914-2d0_dig",
+      "tag": "dig",
+      "direction": "right",
+      "frames": 7,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "missing": [],
+      "durationMs": 1000,
+      "events": [
+        {
+          "position": 3,
+          "event": "dig_ground"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_fcf11914-2d0_walk",
+      "tag": "walk",
+      "direction": "right",
+      "frames": 8,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 800,
+      "events": []
+    }
+  ]
+}
