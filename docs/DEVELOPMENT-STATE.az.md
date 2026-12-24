@@ -227,3 +227,5 @@ Baza f44bd11, work/character-archetype-pro. 32×32 native cəngavər (31 lay, 8.
 
 ## Dec24 — Character Rig Pro Next
 Baza 15df488, work/character-rig-pro-next. Audit: native Walk skeleton keys əsasən translation/cels, IK chain yoxdur. Authored safe bone/chain rename (linked explicit atomic, FK/IK/socket/mesh/pose), portable graph guard, visible Rig/valid IK/rest pivot/limits/default ground child UX. 2 real native front crate-lift 32×32 6 və16×16 4 frame, 2 IK chain hərəsində, 20/20 visible/isolated grip, stable feet/arm length, no new body cels. 32/16 actual Godot/Phaser playback, 20 resolved socket; actual browser grip edit/Undo + manual 16/32/16×32. Existing source preserved; Orc xüsusi body sonrakı iş, all-directions/floor pickup/automatic retarget yox. Bax docs/CHARACTER-RIG-PRO-NEXT.az.md. No push/main/release.
+
+Character Rig Pro Next final geniş regression: 754 total, 753 keçdi, 0 failed, 1 mövcud Tileset parity skip. Actual 266469ms. 5d9f1e0 core/UI, 9435597 samples/QA; son sənəd commit-i full proof nəticəsini saxlayır.
