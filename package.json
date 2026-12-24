@@ -28,8 +28,11 @@
   "files": [
     "core",
     "public",
-    "sample",
-    "docs",
+    "sample/cottage.png",
+    "sample/woodland.png",
+    "sample/PROMPTS.md",
+    "docs/**/*.md",
+    "docs/**/*.txt",
     "CONTRIBUTING.md",
     "server.js",
     "cli.js",

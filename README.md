@@ -179,7 +179,7 @@ A generator pack includes individual PNGs, eligible SVGs, an atlas, and a manife
 
 ### JavaScript SDK
 
-For a separate Node.js project, run `npm pack` in the Spriteforge source directory. In the consuming project, run `npm install /path/to/spriteforge-0.5.0.tgz`, replacing the path with the generated archive. Use `npx spriteforge serve` to launch the installed editor. The same import works from the source directory.
+For a separate Node.js project, run `npm pack` in the Spriteforge source directory. In the consuming project, run `npm install /path/to/spriteforge-0.5.0.tgz`, replacing the path with the generated archive. Use `npx spriteforge serve` to launch the installed editor. The same import works from the source directory. The npm tarball is a lean runtime package (editor, CLI, MCP, SDK, documentation text and bundled Woodland artwork); the full Git checkout retains visual examples and reproducible QA evidence. The source ZIP remains a source preview, not the same installed-package artifact. [Runtime package checks](docs/RUNTIME-PACKAGE.md).
 
 ```js
 import { writeFile } from 'node:fs/promises'
