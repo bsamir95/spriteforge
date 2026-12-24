@@ -1,0 +1,305 @@
+{
+  "sourceHash": "cf66b0a2edbabd7f6e39483b60ae90fedb927b1779f2b6355c33975ef3c13174",
+  "projectHash": "ff3c312c106f96aea3b4778face022090a9cc38bf6aee336ce1e283ceed619a3",
+  "group": {
+    "down": "ce1e5896-612",
+    "left": "a57422df-694",
+    "right": "d4b969d8-c34",
+    "up": "f319cc4e-311",
+    "down-left": "fd0bf0f8-166",
+    "down-right": "a329391e-27f",
+    "up-left": "d6dedca8-66e",
+    "up-right": "f90020ae-17f"
+  },
+  "oldFrames": 405,
+  "oldLayerRenders": 8221,
+  "oldFrameMetadataExact": 405,
+  "newFrames": 15,
+  "newLayerRenders": 270,
+  "reopenedLayers": 8716,
+  "inactiveLayerChecks": 225,
+  "unchangedAssets": 125,
+  "assets": 126,
+  "styleExact": true,
+  "sourceFilesExact": true,
+  "referencesExact": true,
+  "rigExact": true,
+  "portableExact": true,
+  "engineAtlasAndMetadataExact": true,
+  "exportFrames": 420,
+  "exportClips": 64,
+  "sceneExistingControlsExact": true,
+  "sceneFieldRuntime": false,
+  "available": {
+    "floor-pickup": [
+      "down",
+      "left",
+      "right",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ],
+    "floor-putdown": [
+      "down",
+      "left",
+      "right",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ],
+    "carry-idle": [
+      "down",
+      "left",
+      "right",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ],
+    "carry-walk": [
+      "down",
+      "left",
+      "right",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ],
+    "dig": [
+      "down",
+      "left",
+      "right"
+    ],
+    "water": [
+      "down",
+      "left",
+      "right"
+    ],
+    "plant": [
+      "down"
+    ],
+    "harvest": [
+      "down"
+    ],
+    "fish-cast": [
+      "right"
+    ],
+    "fish-wait": [
+      "right"
+    ],
+    "fish-reel": [
+      "right"
+    ],
+    "chop": [
+      "right"
+    ]
+  },
+  "missing": {
+    "floor-pickup": [
+      "up"
+    ],
+    "floor-putdown": [
+      "up"
+    ],
+    "carry-idle": [
+      "up"
+    ],
+    "carry-walk": [
+      "up"
+    ],
+    "dig": [
+      "up",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ],
+    "water": [
+      "up",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ],
+    "plant": [
+      "left",
+      "right",
+      "up",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ],
+    "harvest": [
+      "left",
+      "right",
+      "up",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ],
+    "fish-cast": [
+      "down",
+      "left",
+      "up",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ],
+    "fish-wait": [
+      "down",
+      "left",
+      "up",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ],
+    "fish-reel": [
+      "down",
+      "left",
+      "up",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ],
+    "chop": [
+      "down",
+      "left",
+      "up",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ]
+  },
+  "donors": [
+    {
+      "direction": "left",
+      "tag": "dig",
+      "donorId": "3bbe7036-6d8",
+      "donorHash": "601eb292cca70253fc5b2b1d647dd2df63610a55ca48108ca3ada1abe14f532f",
+      "old": 45,
+      "first": 9,
+      "count": 7,
+      "layerMap": {
+        "bba046d2-5e6": "bba046d2-5e6",
+        "c8e338b6-944": "c8e338b6-944",
+        "5359e8c0-8bc": "5359e8c0-8bc",
+        "3a5221a1-d9a": "3a5221a1-d9a",
+        "65a4dca7-37a": "65a4dca7-37a",
+        "8e28bd72-15f": "8e28bd72-15f",
+        "3c6c777a-a61": "3c6c777a-a61",
+        "51b51210-584": "51b51210-584",
+        "7f199105-1bd": "7f199105-1bd",
+        "e5c54dcf-815": "e5c54dcf-815",
+        "12d1acbb-9e9": "12d1acbb-9e9",
+        "4753a56f-41e": "4753a56f-41e",
+        "b7ec6950-347": "b7ec6950-347",
+        "b103d5fa-e93": "b103d5fa-e93",
+        "aa91c224-d84": "aa91c224-d84",
+        "83e2a992-a32": "83e2a992-a32",
+        "5e51223b-ee7": "5e51223b-ee7",
+        "80463ed3-ad6": "80463ed3-ad6"
+      },
+      "chainMap": {
+        "near-grip": "near-grip",
+        "far-grip": "far-grip",
+        "near-plant": "near-plant",
+        "far-plant": "far-plant"
+      },
+      "newLayers": [
+        {
+          "id": "5e51223b-ee7",
+          "name": "Gardening spade"
+        },
+        {
+          "id": "80463ed3-ad6",
+          "name": "Soil contact cue"
+        }
+      ],
+      "sharedNineLayers": 144,
+      "copiedBlobCount": 65
+    },
+    {
+      "direction": "left",
+      "tag": "water",
+      "donorId": "cf425be1-050",
+      "donorHash": "d82ddddaf1fcce98f59a755d409226743d54b7f464761b5ef7589a82ce00ae54",
+      "old": 52,
+      "first": 9,
+      "count": 8,
+      "layerMap": {
+        "bba046d2-5e6": "bba046d2-5e6",
+        "c8e338b6-944": "c8e338b6-944",
+        "5359e8c0-8bc": "5359e8c0-8bc",
+        "3a5221a1-d9a": "3a5221a1-d9a",
+        "65a4dca7-37a": "65a4dca7-37a",
+        "8e28bd72-15f": "8e28bd72-15f",
+        "3c6c777a-a61": "3c6c777a-a61",
+        "51b51210-584": "51b51210-584",
+        "7f199105-1bd": "7f199105-1bd",
+        "e5c54dcf-815": "e5c54dcf-815",
+        "12d1acbb-9e9": "12d1acbb-9e9",
+        "4753a56f-41e": "4753a56f-41e",
+        "b7ec6950-347": "b7ec6950-347",
+        "b103d5fa-e93": "b103d5fa-e93",
+        "aa91c224-d84": "aa91c224-d84",
+        "83e2a992-a32": "83e2a992-a32",
+        "795406eb-99c": "795406eb-99c",
+        "2e5cfcad-25c": "2e5cfcad-25c"
+      },
+      "chainMap": {
+        "near-grip": "near-grip",
+        "far-grip": "far-grip",
+        "near-plant": "near-plant",
+        "far-plant": "far-plant"
+      },
+      "newLayers": [
+        {
+          "id": "795406eb-99c",
+          "name": "Watering can"
+        },
+        {
+          "id": "2e5cfcad-25c",
+          "name": "Water drops"
+        }
+      ],
+      "sharedNineLayers": 144,
+      "copiedBlobCount": 37
+    }
+  ],
+  "scope": "Reviewed same-actor editable interaction donors only; partial direction exports rejected. No arbitrary retarget or newly enabled gameplay.",
+  "review": {
+    "version": 1,
+    "actions": [
+      {
+        "direction": "left",
+        "donorHash": "601eb292cca70253fc5b2b1d647dd2df63610a55ca48108ca3ada1abe14f532f",
+        "event": "dig_ground",
+        "frameCount": 7,
+        "layers": [
+          "Gardening spade",
+          "Soil contact cue"
+        ],
+        "tag": "dig"
+      },
+      {
+        "direction": "left",
+        "donorHash": "d82ddddaf1fcce98f59a755d409226743d54b7f464761b5ef7589a82ce00ae54",
+        "event": "pour",
+        "frameCount": 8,
+        "layers": [
+          "Watering can",
+          "Water drops"
+        ],
+        "tag": "water"
+      }
+    ]
+  }
+}

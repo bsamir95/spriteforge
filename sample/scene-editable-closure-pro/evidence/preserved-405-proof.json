@@ -1,0 +1,482 @@
+{
+  "sourceSha": "cf66b0a2edbabd7f6e39483b60ae90fedb927b1779f2b6355c33975ef3c13174",
+  "outputSha": "ff3c312c106f96aea3b4778face022090a9cc38bf6aee336ce1e283ceed619a3",
+  "oldFramesExact": 405,
+  "oldStableClipMetadataExact": 62,
+  "atlasRectOrderAndLegacyNameMigrationAliasMayChange": true,
+  "sourceAssetMetadataExactExceptAppendedLeftNativeLayers": true,
+  "sourceRigExact": true,
+  "sourceFilesUnchanged": true,
+  "newActions": {
+    "dig": [
+      "down",
+      "left",
+      "right"
+    ],
+    "water": [
+      "down",
+      "left",
+      "right"
+    ]
+  },
+  "reports": [
+    {
+      "engine": "godot",
+      "oldZipHash": "e1797fc4cfa9317ae71a3a7c610825048f2748add8b50eae870c8ced53777824",
+      "newZipHash": "b6a58b3ee9434b49e60501061fcf02d5c4abfbcb8b7ba7bc4e0a78023a7b3984",
+      "oldStableClipsExact": 62,
+      "oldNativeRgbaFrameOccurrencesExact": 405,
+      "migrationOnlyAliasChanges": [
+        {
+          "stableName": "clip_12_d4b969d8-c34_idle",
+          "before": "d4b969d8-c34_18_idle",
+          "after": "d4b969d8-c34_20_idle"
+        },
+        {
+          "stableName": "clip_12_d4b969d8-c34_walk",
+          "before": "d4b969d8-c34_19_walk",
+          "after": "d4b969d8-c34_21_walk"
+        },
+        {
+          "stableName": "clip_12_d4b969d8-c34_run",
+          "before": "d4b969d8-c34_20_run",
+          "after": "d4b969d8-c34_22_run"
+        },
+        {
+          "stableName": "clip_12_d4b969d8-c34_floor-pickup",
+          "before": "d4b969d8-c34_21_floor-pickup",
+          "after": "d4b969d8-c34_23_floor-pickup"
+        },
+        {
+          "stableName": "clip_12_d4b969d8-c34_floor-putdown",
+          "before": "d4b969d8-c34_22_floor-putdown",
+          "after": "d4b969d8-c34_24_floor-putdown"
+        },
+        {
+          "stableName": "clip_12_d4b969d8-c34_carry-idle",
+          "before": "d4b969d8-c34_23_carry-idle",
+          "after": "d4b969d8-c34_25_carry-idle"
+        },
+        {
+          "stableName": "clip_12_d4b969d8-c34_carry-walk",
+          "before": "d4b969d8-c34_24_carry-walk",
+          "after": "d4b969d8-c34_26_carry-walk"
+        },
+        {
+          "stableName": "clip_12_d4b969d8-c34_dig",
+          "before": "d4b969d8-c34_25_dig",
+          "after": "d4b969d8-c34_27_dig"
+        },
+        {
+          "stableName": "clip_12_d4b969d8-c34_water",
+          "before": "d4b969d8-c34_26_water",
+          "after": "d4b969d8-c34_28_water"
+        },
+        {
+          "stableName": "clip_12_d4b969d8-c34_fish-cast",
+          "before": "d4b969d8-c34_27_fish-cast",
+          "after": "d4b969d8-c34_29_fish-cast"
+        },
+        {
+          "stableName": "clip_12_d4b969d8-c34_fish-wait",
+          "before": "d4b969d8-c34_28_fish-wait",
+          "after": "d4b969d8-c34_30_fish-wait"
+        },
+        {
+          "stableName": "clip_12_d4b969d8-c34_fish-reel",
+          "before": "d4b969d8-c34_29_fish-reel",
+          "after": "d4b969d8-c34_31_fish-reel"
+        },
+        {
+          "stableName": "clip_12_d4b969d8-c34_chop",
+          "before": "d4b969d8-c34_30_chop",
+          "after": "d4b969d8-c34_32_chop"
+        },
+        {
+          "stableName": "clip_12_f319cc4e-311_idle",
+          "before": "f319cc4e-311_31_idle",
+          "after": "f319cc4e-311_33_idle"
+        },
+        {
+          "stableName": "clip_12_f319cc4e-311_walk",
+          "before": "f319cc4e-311_32_walk",
+          "after": "f319cc4e-311_34_walk"
+        },
+        {
+          "stableName": "clip_12_f319cc4e-311_run",
+          "before": "f319cc4e-311_33_run",
+          "after": "f319cc4e-311_35_run"
+        },
+        {
+          "stableName": "clip_12_fd0bf0f8-166_idle",
+          "before": "fd0bf0f8-166_34_idle",
+          "after": "fd0bf0f8-166_36_idle"
+        },
+        {
+          "stableName": "clip_12_fd0bf0f8-166_walk",
+          "before": "fd0bf0f8-166_35_walk",
+          "after": "fd0bf0f8-166_37_walk"
+        },
+        {
+          "stableName": "clip_12_fd0bf0f8-166_run",
+          "before": "fd0bf0f8-166_36_run",
+          "after": "fd0bf0f8-166_38_run"
+        },
+        {
+          "stableName": "clip_12_fd0bf0f8-166_floor-pickup",
+          "before": "fd0bf0f8-166_37_floor-pickup",
+          "after": "fd0bf0f8-166_39_floor-pickup"
+        },
+        {
+          "stableName": "clip_12_fd0bf0f8-166_floor-putdown",
+          "before": "fd0bf0f8-166_38_floor-putdown",
+          "after": "fd0bf0f8-166_40_floor-putdown"
+        },
+        {
+          "stableName": "clip_12_fd0bf0f8-166_carry-idle",
+          "before": "fd0bf0f8-166_39_carry-idle",
+          "after": "fd0bf0f8-166_41_carry-idle"
+        },
+        {
+          "stableName": "clip_12_fd0bf0f8-166_carry-walk",
+          "before": "fd0bf0f8-166_40_carry-walk",
+          "after": "fd0bf0f8-166_42_carry-walk"
+        },
+        {
+          "stableName": "clip_12_a329391e-27f_idle",
+          "before": "a329391e-27f_41_idle",
+          "after": "a329391e-27f_43_idle"
+        },
+        {
+          "stableName": "clip_12_a329391e-27f_walk",
+          "before": "a329391e-27f_42_walk",
+          "after": "a329391e-27f_44_walk"
+        },
+        {
+          "stableName": "clip_12_a329391e-27f_run",
+          "before": "a329391e-27f_43_run",
+          "after": "a329391e-27f_45_run"
+        },
+        {
+          "stableName": "clip_12_a329391e-27f_floor-pickup",
+          "before": "a329391e-27f_44_floor-pickup",
+          "after": "a329391e-27f_46_floor-pickup"
+        },
+        {
+          "stableName": "clip_12_a329391e-27f_floor-putdown",
+          "before": "a329391e-27f_45_floor-putdown",
+          "after": "a329391e-27f_47_floor-putdown"
+        },
+        {
+          "stableName": "clip_12_a329391e-27f_carry-idle",
+          "before": "a329391e-27f_46_carry-idle",
+          "after": "a329391e-27f_48_carry-idle"
+        },
+        {
+          "stableName": "clip_12_a329391e-27f_carry-walk",
+          "before": "a329391e-27f_47_carry-walk",
+          "after": "a329391e-27f_49_carry-walk"
+        },
+        {
+          "stableName": "clip_12_d6dedca8-66e_idle",
+          "before": "d6dedca8-66e_48_idle",
+          "after": "d6dedca8-66e_50_idle"
+        },
+        {
+          "stableName": "clip_12_d6dedca8-66e_walk",
+          "before": "d6dedca8-66e_49_walk",
+          "after": "d6dedca8-66e_51_walk"
+        },
+        {
+          "stableName": "clip_12_d6dedca8-66e_run",
+          "before": "d6dedca8-66e_50_run",
+          "after": "d6dedca8-66e_52_run"
+        },
+        {
+          "stableName": "clip_12_d6dedca8-66e_floor-pickup",
+          "before": "d6dedca8-66e_51_floor-pickup",
+          "after": "d6dedca8-66e_53_floor-pickup"
+        },
+        {
+          "stableName": "clip_12_d6dedca8-66e_floor-putdown",
+          "before": "d6dedca8-66e_52_floor-putdown",
+          "after": "d6dedca8-66e_54_floor-putdown"
+        },
+        {
+          "stableName": "clip_12_d6dedca8-66e_carry-idle",
+          "before": "d6dedca8-66e_53_carry-idle",
+          "after": "d6dedca8-66e_55_carry-idle"
+        },
+        {
+          "stableName": "clip_12_d6dedca8-66e_carry-walk",
+          "before": "d6dedca8-66e_54_carry-walk",
+          "after": "d6dedca8-66e_56_carry-walk"
+        },
+        {
+          "stableName": "clip_12_f90020ae-17f_idle",
+          "before": "f90020ae-17f_55_idle",
+          "after": "f90020ae-17f_57_idle"
+        },
+        {
+          "stableName": "clip_12_f90020ae-17f_walk",
+          "before": "f90020ae-17f_56_walk",
+          "after": "f90020ae-17f_58_walk"
+        },
+        {
+          "stableName": "clip_12_f90020ae-17f_run",
+          "before": "f90020ae-17f_57_run",
+          "after": "f90020ae-17f_59_run"
+        },
+        {
+          "stableName": "clip_12_f90020ae-17f_floor-pickup",
+          "before": "f90020ae-17f_58_floor-pickup",
+          "after": "f90020ae-17f_60_floor-pickup"
+        },
+        {
+          "stableName": "clip_12_f90020ae-17f_floor-putdown",
+          "before": "f90020ae-17f_59_floor-putdown",
+          "after": "f90020ae-17f_61_floor-putdown"
+        },
+        {
+          "stableName": "clip_12_f90020ae-17f_carry-idle",
+          "before": "f90020ae-17f_60_carry-idle",
+          "after": "f90020ae-17f_62_carry-idle"
+        },
+        {
+          "stableName": "clip_12_f90020ae-17f_carry-walk",
+          "before": "f90020ae-17f_61_carry-walk",
+          "after": "f90020ae-17f_63_carry-walk"
+        }
+      ]
+    },
+    {
+      "engine": "phaser",
+      "oldZipHash": "ad302760028e84c9642f08bf468172c16745d85e10bfe26d27b1a6124e1064ff",
+      "newZipHash": "8f6164c801ca9297bad48727ef1807097d5e96fbacd3030ce90a2de144742ff2",
+      "oldStableClipsExact": 62,
+      "oldNativeRgbaFrameOccurrencesExact": 405,
+      "migrationOnlyAliasChanges": [
+        {
+          "stableName": "clip_12_d4b969d8-c34_idle",
+          "before": "d4b969d8-c34_18_idle",
+          "after": "d4b969d8-c34_20_idle"
+        },
+        {
+          "stableName": "clip_12_d4b969d8-c34_walk",
+          "before": "d4b969d8-c34_19_walk",
+          "after": "d4b969d8-c34_21_walk"
+        },
+        {
+          "stableName": "clip_12_d4b969d8-c34_run",
+          "before": "d4b969d8-c34_20_run",
+          "after": "d4b969d8-c34_22_run"
+        },
+        {
+          "stableName": "clip_12_d4b969d8-c34_floor-pickup",
+          "before": "d4b969d8-c34_21_floor-pickup",
+          "after": "d4b969d8-c34_23_floor-pickup"
+        },
+        {
+          "stableName": "clip_12_d4b969d8-c34_floor-putdown",
+          "before": "d4b969d8-c34_22_floor-putdown",
+          "after": "d4b969d8-c34_24_floor-putdown"
+        },
+        {
+          "stableName": "clip_12_d4b969d8-c34_carry-idle",
+          "before": "d4b969d8-c34_23_carry-idle",
+          "after": "d4b969d8-c34_25_carry-idle"
+        },
+        {
+          "stableName": "clip_12_d4b969d8-c34_carry-walk",
+          "before": "d4b969d8-c34_24_carry-walk",
+          "after": "d4b969d8-c34_26_carry-walk"
+        },
+        {
+          "stableName": "clip_12_d4b969d8-c34_dig",
+          "before": "d4b969d8-c34_25_dig",
+          "after": "d4b969d8-c34_27_dig"
+        },
+        {
+          "stableName": "clip_12_d4b969d8-c34_water",
+          "before": "d4b969d8-c34_26_water",
+          "after": "d4b969d8-c34_28_water"
+        },
+        {
+          "stableName": "clip_12_d4b969d8-c34_fish-cast",
+          "before": "d4b969d8-c34_27_fish-cast",
+          "after": "d4b969d8-c34_29_fish-cast"
+        },
+        {
+          "stableName": "clip_12_d4b969d8-c34_fish-wait",
+          "before": "d4b969d8-c34_28_fish-wait",
+          "after": "d4b969d8-c34_30_fish-wait"
+        },
+        {
+          "stableName": "clip_12_d4b969d8-c34_fish-reel",
+          "before": "d4b969d8-c34_29_fish-reel",
+          "after": "d4b969d8-c34_31_fish-reel"
+        },
+        {
+          "stableName": "clip_12_d4b969d8-c34_chop",
+          "before": "d4b969d8-c34_30_chop",
+          "after": "d4b969d8-c34_32_chop"
+        },
+        {
+          "stableName": "clip_12_f319cc4e-311_idle",
+          "before": "f319cc4e-311_31_idle",
+          "after": "f319cc4e-311_33_idle"
+        },
+        {
+          "stableName": "clip_12_f319cc4e-311_walk",
+          "before": "f319cc4e-311_32_walk",
+          "after": "f319cc4e-311_34_walk"
+        },
+        {
+          "stableName": "clip_12_f319cc4e-311_run",
+          "before": "f319cc4e-311_33_run",
+          "after": "f319cc4e-311_35_run"
+        },
+        {
+          "stableName": "clip_12_fd0bf0f8-166_idle",
+          "before": "fd0bf0f8-166_34_idle",
+          "after": "fd0bf0f8-166_36_idle"
+        },
+        {
+          "stableName": "clip_12_fd0bf0f8-166_walk",
+          "before": "fd0bf0f8-166_35_walk",
+          "after": "fd0bf0f8-166_37_walk"
+        },
+        {
+          "stableName": "clip_12_fd0bf0f8-166_run",
+          "before": "fd0bf0f8-166_36_run",
+          "after": "fd0bf0f8-166_38_run"
+        },
+        {
+          "stableName": "clip_12_fd0bf0f8-166_floor-pickup",
+          "before": "fd0bf0f8-166_37_floor-pickup",
+          "after": "fd0bf0f8-166_39_floor-pickup"
+        },
+        {
+          "stableName": "clip_12_fd0bf0f8-166_floor-putdown",
+          "before": "fd0bf0f8-166_38_floor-putdown",
+          "after": "fd0bf0f8-166_40_floor-putdown"
+        },
+        {
+          "stableName": "clip_12_fd0bf0f8-166_carry-idle",
+          "before": "fd0bf0f8-166_39_carry-idle",
+          "after": "fd0bf0f8-166_41_carry-idle"
+        },
+        {
+          "stableName": "clip_12_fd0bf0f8-166_carry-walk",
+          "before": "fd0bf0f8-166_40_carry-walk",
+          "after": "fd0bf0f8-166_42_carry-walk"
+        },
+        {
+          "stableName": "clip_12_a329391e-27f_idle",
+          "before": "a329391e-27f_41_idle",
+          "after": "a329391e-27f_43_idle"
+        },
+        {
+          "stableName": "clip_12_a329391e-27f_walk",
+          "before": "a329391e-27f_42_walk",
+          "after": "a329391e-27f_44_walk"
+        },
+        {
+          "stableName": "clip_12_a329391e-27f_run",
+          "before": "a329391e-27f_43_run",
+          "after": "a329391e-27f_45_run"
+        },
+        {
+          "stableName": "clip_12_a329391e-27f_floor-pickup",
+          "before": "a329391e-27f_44_floor-pickup",
+          "after": "a329391e-27f_46_floor-pickup"
+        },
+        {
+          "stableName": "clip_12_a329391e-27f_floor-putdown",
+          "before": "a329391e-27f_45_floor-putdown",
+          "after": "a329391e-27f_47_floor-putdown"
+        },
+        {
+          "stableName": "clip_12_a329391e-27f_carry-idle",
+          "before": "a329391e-27f_46_carry-idle",
+          "after": "a329391e-27f_48_carry-idle"
+        },
+        {
+          "stableName": "clip_12_a329391e-27f_carry-walk",
+          "before": "a329391e-27f_47_carry-walk",
+          "after": "a329391e-27f_49_carry-walk"
+        },
+        {
+          "stableName": "clip_12_d6dedca8-66e_idle",
+          "before": "d6dedca8-66e_48_idle",
+          "after": "d6dedca8-66e_50_idle"
+        },
+        {
+          "stableName": "clip_12_d6dedca8-66e_walk",
+          "before": "d6dedca8-66e_49_walk",
+          "after": "d6dedca8-66e_51_walk"
+        },
+        {
+          "stableName": "clip_12_d6dedca8-66e_run",
+          "before": "d6dedca8-66e_50_run",
+          "after": "d6dedca8-66e_52_run"
+        },
+        {
+          "stableName": "clip_12_d6dedca8-66e_floor-pickup",
+          "before": "d6dedca8-66e_51_floor-pickup",
+          "after": "d6dedca8-66e_53_floor-pickup"
+        },
+        {
+          "stableName": "clip_12_d6dedca8-66e_floor-putdown",
+          "before": "d6dedca8-66e_52_floor-putdown",
+          "after": "d6dedca8-66e_54_floor-putdown"
+        },
+        {
+          "stableName": "clip_12_d6dedca8-66e_carry-idle",
+          "before": "d6dedca8-66e_53_carry-idle",
+          "after": "d6dedca8-66e_55_carry-idle"
+        },
+        {
+          "stableName": "clip_12_d6dedca8-66e_carry-walk",
+          "before": "d6dedca8-66e_54_carry-walk",
+          "after": "d6dedca8-66e_56_carry-walk"
+        },
+        {
+          "stableName": "clip_12_f90020ae-17f_idle",
+          "before": "f90020ae-17f_55_idle",
+          "after": "f90020ae-17f_57_idle"
+        },
+        {
+          "stableName": "clip_12_f90020ae-17f_walk",
+          "before": "f90020ae-17f_56_walk",
+          "after": "f90020ae-17f_58_walk"
+        },
+        {
+          "stableName": "clip_12_f90020ae-17f_run",
+          "before": "f90020ae-17f_57_run",
+          "after": "f90020ae-17f_59_run"
+        },
+        {
+          "stableName": "clip_12_f90020ae-17f_floor-pickup",
+          "before": "f90020ae-17f_58_floor-pickup",
+          "after": "f90020ae-17f_60_floor-pickup"
+        },
+        {
+          "stableName": "clip_12_f90020ae-17f_floor-putdown",
+          "before": "f90020ae-17f_59_floor-putdown",
+          "after": "f90020ae-17f_61_floor-putdown"
+        },
+        {
+          "stableName": "clip_12_f90020ae-17f_carry-idle",
+          "before": "f90020ae-17f_60_carry-idle",
+          "after": "f90020ae-17f_62_carry-idle"
+        },
+        {
+          "stableName": "clip_12_f90020ae-17f_carry-walk",
+          "before": "f90020ae-17f_61_carry-walk",
+          "after": "f90020ae-17f_63_carry-walk"
+        }
+      ]
+    }
+  ]
+}

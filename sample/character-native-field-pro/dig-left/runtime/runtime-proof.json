@@ -1,0 +1,121 @@
+{
+	"allActualPlayback": true,
+	"allAtlasVisibleRGBA": true,
+	"clipCount": 3,
+	"clips": [
+		{
+			"clip": "clip_12_3bbe7036-6d8_idle",
+			"direction": "left",
+			"durationMs": 200.0,
+			"events": [],
+			"frames": 1,
+			"loop": true,
+			"observedEvents": [],
+			"observedSourceIndices": [
+				0
+			],
+			"order": [
+				0
+			],
+			"sourceIndices": [
+				0
+			],
+			"tag": "idle",
+			"visited": 1
+		},
+		{
+			"clip": "clip_12_3bbe7036-6d8_walk",
+			"direction": "left",
+			"durationMs": 800.0,
+			"events": [],
+			"frames": 8,
+			"loop": true,
+			"observedEvents": [],
+			"observedSourceIndices": [
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8
+			],
+			"order": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7
+			],
+			"sourceIndices": [
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8
+			],
+			"tag": "walk",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_3bbe7036-6d8_dig",
+			"direction": "left",
+			"durationMs": 1000.0,
+			"events": [
+				{
+					"event": "dig_ground",
+					"position": 3
+				}
+			],
+			"frames": 7,
+			"loop": false,
+			"observedEvents": [
+				{
+					"event": "dig_ground",
+					"position": 3
+				}
+			],
+			"observedSourceIndices": [
+				9,
+				10,
+				11,
+				12,
+				13,
+				14,
+				15
+			],
+			"order": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6
+			],
+			"sourceIndices": [
+				9,
+				10,
+				11,
+				12,
+				13,
+				14,
+				15
+			],
+			"tag": "dig",
+			"visited": 7
+		}
+	],
+	"eventCallbacksExact": true,
+	"fixedFps": 120,
+	"frameCount": 16,
+	"sourceIndicesExact": true,
+	"timingExact": true
+}

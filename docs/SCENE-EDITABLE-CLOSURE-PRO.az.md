@@ -32,3 +32,8 @@ node sample/scene-editable-closure-pro/surface-parity.mjs /tmp/sf-scene-closure-
 node --test tests/project-selection-export-independent.test.js tests/project-file.test.js tests/workflow-discovery-independent.test.js
 ```
 No main/push/release.
+
+## Məhdudiyyət faktiki aşılarkən yoxlama (420 kadr)
+Sol Dig və Water accepted native donorları ilə 420 kadr/64 klip. Əlavə 15 native frame-dən sonra test-only live project assembly eyni actor ID-lərini əvəz edir, mənbəni dəyişmir. Field tam portable 18,201,400 byte və carry 18,182,041 byte; hər ikisi real default full export-da mövcud 18MB cap ilə rədd edildi. Explicit selected field 15,367,680 byte, carry 15,349,626 byte, ayrı import/reopen successful; frozen native scene PNG və Godot/Phaser ZIP hash-ləri bit üzrə əvvəlki kimi. Faktiki hədd problemi aradan qaldırılıb, cap artırılmayıb. Yeni 420 actor selected 12,544,487 byte; SDK/CLI/REST/MCP configured buffer exact. Bax `sample/character-native-field-pro/left-integrated/README.az.md`.
+
+Yekun full regression: 768 total, **767 keçdi, 0 uğursuz, 1 əvvəlki skip**; 312039.12 ms. Bu run həm animation export determinism, həm selected project independent, həm lean summary testlərini əhatə edir. UI son proof EN1440/AZ390/RU390 (real 1+1 omitted preset), 44px+ controls, no clip/overlap, source unchanged.

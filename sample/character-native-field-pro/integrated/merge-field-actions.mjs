@@ -221,7 +221,11 @@ try{
  assert.equal(oldFrames,base.proof.exportFrames);assert.equal(oldLayerRenders,base.proof.reopenedLayers)
  const available=Object.fromEntries([...Object.keys(base.proof.available),...Object.keys(allowed)].map(tag=>[tag,directions.filter(d=>after.assets[group[d]].clips.some(c=>c.tag===tag))]))
  const missing=Object.fromEntries(Object.entries(available).map(([tag,views])=>[tag,directions.filter(d=>!views.includes(d))]))
- for(const tag of Object.keys(base.proof.available))assert.deepEqual(available[tag],base.proof.available[tag])
+ for(const tag of Object.keys(base.proof.available)){
+  const added=review?appended.filter(item=>item.tag===tag).map(item=>item.direction):[]
+  const expected=directions.filter(d=>base.proof.available[tag].includes(d)||added.includes(d))
+  assert.deepEqual(available[tag],expected,'Original direction coverage changed outside approved donor set')
+ }
  for(const tag of Object.keys(missing).filter(t=>missing[t].length&&available[t].length)){
   const r=e.call('character.export_direction_set',{projectId:outputPid,assetId:group.down,tags:[tag]});assert.equal(r.ok,false,'Partial directional export must refuse '+tag);assert.match(r.error.message,/Missing/)
  }

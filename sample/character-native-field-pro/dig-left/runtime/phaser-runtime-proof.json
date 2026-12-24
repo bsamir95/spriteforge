@@ -1,0 +1,134 @@
+{
+  "eventFramebufferScreenshots": [
+    {
+      "clip": "clip_12_3bbe7036-6d8_dig",
+      "tag": "dig",
+      "direction": "left",
+      "position": 3,
+      "event": "dig_ground",
+      "opaque": 276,
+      "native": "clip_12_3bbe7036-6d8_dig-3.png",
+      "nearest4x": "clip_12_3bbe7036-6d8_dig-3-4x.png"
+    }
+  ],
+  "clipCount": 3,
+  "frameCount": 16,
+  "fullActualPlayback": true,
+  "textureRectsExact": true,
+  "frameDurationExact": true,
+  "eventCallbacksExact": true,
+  "sourceIndicesExact": true,
+  "zipSha256": "835865ac8c406eb9166464a9c8243b41fdcdb5879e5feafb8207b8f8c9d46a08",
+  "missedClips": [],
+  "clips": [
+    {
+      "clip": "clip_12_3bbe7036-6d8_idle",
+      "tag": "idle",
+      "direction": "left",
+      "frames": 1,
+      "loop": true,
+      "order": [
+        0
+      ],
+      "missing": [],
+      "durationMs": 200,
+      "events": [],
+      "observedEvents": [],
+      "observedSourceIndices": [
+        0
+      ],
+      "sourceIndices": [
+        0
+      ]
+    },
+    {
+      "clip": "clip_12_3bbe7036-6d8_dig",
+      "tag": "dig",
+      "direction": "left",
+      "frames": 7,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "missing": [],
+      "durationMs": 1000,
+      "events": [
+        {
+          "position": 3,
+          "event": "dig_ground"
+        }
+      ],
+      "observedEvents": [
+        {
+          "position": 3,
+          "event": "dig_ground"
+        }
+      ],
+      "observedSourceIndices": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "sourceIndices": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "clip": "clip_12_3bbe7036-6d8_walk",
+      "tag": "walk",
+      "direction": "left",
+      "frames": 8,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 800,
+      "events": [],
+      "observedEvents": [],
+      "observedSourceIndices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "sourceIndices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    }
+  ]
+}

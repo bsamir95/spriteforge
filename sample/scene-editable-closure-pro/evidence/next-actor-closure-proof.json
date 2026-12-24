@@ -1,0 +1,3047 @@
+{
+  "actual": true,
+  "actorSha": "ff3c312c106f96aea3b4778face022090a9cc38bf6aee336ce1e283ceed619a3",
+  "frameCount": 420,
+  "clipCount": 64,
+  "limits": {
+    "portable": 18000000,
+    "raw": 12000000
+  },
+  "sourceUnchanged": true,
+  "results": [
+    {
+      "scope": "field",
+      "root": "846cd26d-038",
+      "fixtureOnlyLiveAssembly": true,
+      "fullAssets": 144,
+      "retainedAssets": 70,
+      "omittedAssets": 74,
+      "fullRequiredRawBytes": 11872600,
+      "fullComputedPortableBytes": 18201400,
+      "fullExportStatus": "rejected-by-existing-cap",
+      "fullActualExportBytes": null,
+      "fullCapError": "Project file exceeds 18 MB",
+      "remainingFullPortableHeadroom": -201400,
+      "remainingFullRawHeadroom": 127400,
+      "selectedPortableBytes": 15367680,
+      "selectedRawBytes": 10074240,
+      "remainingSelectedPortableHeadroom": 2632320,
+      "remainingSelectedRawHeadroom": 1925760,
+      "selectedSha": "6084db2822753a81910c0da1bac10afa4cf2853dda644ea1931aaef77db738a7",
+      "retainedBlobCount": 2002,
+      "fullBlobCount": 2323,
+      "retained": [
+        {
+          "id": "010cf08d-35e",
+          "name": "Canonical herbalist eight rest views · Front-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "031134c6-4d1",
+          "name": "Canonical herbalist eight rest views · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "0a256b09-8a0",
+          "name": "Native-cluster herbalist Walk right",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "0c61942a-c6d",
+          "name": "Native stylized 8-view breathing idle · Front-right",
+          "width": 32,
+          "height": 32,
+          "frames": 13
+        },
+        {
+          "id": "0ce0b9e1-2ee",
+          "name": "Native-cluster herbalist Walk up-left",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "0ea42091-ebe",
+          "name": "Meadow granite",
+          "width": 40,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "1222490c-fa1",
+          "name": "Native-cluster herbalist Walk up-right",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "1232b166-163",
+          "name": "Oak fence straight module",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "1dad80a1-a2a",
+          "name": "Canonical herbalist eight rest views · Back-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "232bb5f3-030",
+          "name": "Native-cluster herbalist Walk up",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "273b64de-682",
+          "name": "Canonical native-cluster herbalist neutral down",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "2a6ef60f-31b",
+          "name": "Native-cluster herbalist eight Walk · Front-right",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "2c5b3113-0bd",
+          "name": "Canonical native-cluster herbalist neutral down-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "2d88901d-51b",
+          "name": "Native-cluster herbalist Walk down-right",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "3150927f-238",
+          "name": "Native herbalist Run left",
+          "width": 32,
+          "height": 32,
+          "frames": 21
+        },
+        {
+          "id": "32ff105b-e02",
+          "name": "Willow Market scale-check ground",
+          "width": 384,
+          "height": 320,
+          "frames": 1
+        },
+        {
+          "id": "3e48421a-ea8",
+          "name": "Native-cluster herbalist eight Walk · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "424d040c-3fd",
+          "name": "Canonical herbalist eight rest views · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "4a5723a4-d65",
+          "name": "Native stylized 8-view breathing idle · Front-left",
+          "width": 32,
+          "height": 32,
+          "frames": 13
+        },
+        {
+          "id": "4bfded82-b7d",
+          "name": "Native herbalist Run down",
+          "width": 32,
+          "height": 32,
+          "frames": 21
+        },
+        {
+          "id": "52cd88b2-b6b",
+          "name": "Native stylized 8-view breathing idle · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 13
+        },
+        {
+          "id": "57376cce-1f5",
+          "name": "Native-cluster herbalist eight Walk · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "5c619e54-bda",
+          "name": "Canonical herbalist eight rest views · Front-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "6465a6a2-1ae",
+          "name": "Morning Harvest Market Stall",
+          "width": 88,
+          "height": 80,
+          "frames": 1
+        },
+        {
+          "id": "65733d8f-982",
+          "name": "Native-cluster herbalist eight Walk · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "664e4bca-c78",
+          "name": "Native-cluster herbalist eight Walk · Back-left",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "67e61324-5ea",
+          "name": "Canonical native-cluster herbalist neutral up-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "6af39fb3-3f7",
+          "name": "Native-cluster herbalist eight Walk · Back-right",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "6daefe06-d4e",
+          "name": "Native-cluster herbalist Walk down",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "6ee279aa-f30",
+          "name": "Herbalist outdoor workbench",
+          "width": 72,
+          "height": 64,
+          "frames": 1
+        },
+        {
+          "id": "726cb40c-555",
+          "name": "Native herbalist Run up-right",
+          "width": 32,
+          "height": 32,
+          "frames": 21
+        },
+        {
+          "id": "73692674-230",
+          "name": "Canonical herbalist eight rest views · Back-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "73efa1a1-22c",
+          "name": "Meadow broadleaf",
+          "width": 64,
+          "height": 80,
+          "frames": 1
+        },
+        {
+          "id": "7403e7a5-852",
+          "name": "Native stylized 8-view breathing idle · Back-left",
+          "width": 32,
+          "height": 32,
+          "frames": 13
+        },
+        {
+          "id": "7dd5f5d0-013",
+          "name": "Canonical native-cluster herbalist neutral right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "846cd26d-038",
+          "name": "Willow Market · native field QA",
+          "width": 384,
+          "height": 320,
+          "frames": 1
+        },
+        {
+          "id": "8520bd29-acd",
+          "name": "Willow native soil 3,4 · original crop",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "8b03acc4-ff1",
+          "name": "Canonical native-cluster herbalist neutral down-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "8dffdfe4-852",
+          "name": "Native herbalist Run right",
+          "width": 32,
+          "height": 32,
+          "frames": 21
+        },
+        {
+          "id": "913eaa00-3b3",
+          "name": "Willow native soil 3,4 · wet",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "918bac8e-5c0",
+          "name": "Native stylized 8-view breathing idle · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 13
+        },
+        {
+          "id": "96e69549-e51",
+          "name": "Native herbalist Run up",
+          "width": 32,
+          "height": 32,
+          "frames": 21
+        },
+        {
+          "id": "9a6668f0-212",
+          "name": "Native stylized 8-view breathing idle · Back-right",
+          "width": 32,
+          "height": 32,
+          "frames": 13
+        },
+        {
+          "id": "9beb855e-65a",
+          "name": "Willow Market scale-check ground atlas",
+          "width": 256,
+          "height": 192,
+          "frames": 1
+        },
+        {
+          "id": "a1ecbb42-62b",
+          "name": "Canonical native-cluster herbalist neutral up-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "a329391e-27f",
+          "name": "Native herbalist eight Run · Front-right",
+          "width": 32,
+          "height": 32,
+          "frames": 45
+        },
+        {
+          "id": "a57422df-694",
+          "name": "Native herbalist eight Run · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 60
+        },
+        {
+          "id": "a7757a63-daf",
+          "name": "Native-cluster herbalist eight Walk · Front-left",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "a89ba137-f1f",
+          "name": "Native herbalist Run up-left",
+          "width": 32,
+          "height": 32,
+          "frames": 21
+        },
+        {
+          "id": "ae89dd3c-7ea",
+          "name": "Canonical herbalist eight rest views · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "b004bb3c-bbc",
+          "name": "Hearthstone workshop",
+          "width": 96,
+          "height": 96,
+          "frames": 1
+        },
+        {
+          "id": "b658961a-b51",
+          "name": "Mosswake ruined arch",
+          "width": 64,
+          "height": 64,
+          "frames": 1
+        },
+        {
+          "id": "b9b44d81-58a",
+          "name": "Canonical herbalist eight rest views · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "bde665d2-f60",
+          "name": "Canonical native-cluster herbalist neutral left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "bfa84700-fb1",
+          "name": "Native-cluster herbalist eight Walk · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "c4ae5340-e8e",
+          "name": "Native stylized 8-view breathing idle · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 13
+        },
+        {
+          "id": "c946348e-ba6",
+          "name": "Native herbalist Run down-right",
+          "width": 32,
+          "height": 32,
+          "frames": 21
+        },
+        {
+          "id": "cc82b4f5-66e",
+          "name": "Native herbalist Run down-left",
+          "width": 32,
+          "height": 32,
+          "frames": 21
+        },
+        {
+          "id": "ce1e5896-612",
+          "name": "Native herbalist eight Run · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 74
+        },
+        {
+          "id": "d3c4dd1a-ce6",
+          "name": "Native stylized 8-view breathing idle · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 13
+        },
+        {
+          "id": "d4b969d8-c34",
+          "name": "Native herbalist eight Run · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 85
+        },
+        {
+          "id": "d6dedca8-66e",
+          "name": "Native herbalist eight Run · Back-left",
+          "width": 32,
+          "height": 32,
+          "frames": 45
+        },
+        {
+          "id": "d90ae8e5-e98",
+          "name": "Brookside draw well",
+          "width": 52,
+          "height": 56,
+          "frames": 1
+        },
+        {
+          "id": "e5f7a90e-1e1",
+          "name": "Native-cluster herbalist Walk down-left",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "e963a677-429",
+          "name": "Native-cluster herbalist Walk left",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "ebc4e2d7-a65",
+          "name": "Canonical native-cluster herbalist neutral up",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "f319cc4e-311",
+          "name": "Native herbalist eight Run · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 21
+        },
+        {
+          "id": "f66796f1-9a2",
+          "name": "Willow native soil 3,4 · dug",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "f90020ae-17f",
+          "name": "Native herbalist eight Run · Back-right",
+          "width": 32,
+          "height": 32,
+          "frames": 45
+        },
+        {
+          "id": "fd0bf0f8-166",
+          "name": "Native herbalist eight Run · Front-left",
+          "width": 32,
+          "height": 32,
+          "frames": 45
+        }
+      ],
+      "omitted": [
+        {
+          "id": "00314d1f-8bf",
+          "name": "Arm study A · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "0446e52e-67d",
+          "name": "Herbalist native eight views · Front-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "0a5398d7-680",
+          "name": "Herbalist native eight views · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "0cf8bf5d-c43",
+          "name": "Native carry ground crate · exact source",
+          "width": 9,
+          "height": 6,
+          "frames": 1
+        },
+        {
+          "id": "0d6f5c25-aa0",
+          "name": "Herbalist native up-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "10373ed7-c15",
+          "name": "adult-2x2 dressed up",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "14228391-8e4",
+          "name": "Arm study C – native eight neutral views · Front-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "14f1c689-202",
+          "name": "Study ground (not a new terrain preset)",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "1637da77-8d6",
+          "name": "Arm study C · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "1976cf53-037",
+          "name": "adult-2x2 mannequin right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "1c769745-5cb",
+          "name": "Herbalist native eight views · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "1cbde184-a2d",
+          "name": "adult-2x2 dressed linked rig · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "203d1040-01d",
+          "name": "adult-2x2 mannequin linked rig · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "2341137a-e92",
+          "name": "Herbalist native down",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "235d390f-d48",
+          "name": "Herbalist form B eight views · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "270d5d52-e74",
+          "name": "Arm study B · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "2bc1dc2e-cf7",
+          "name": "Herbalist form B down-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "2e311104-fda",
+          "name": "Arm study C – native eight neutral views · Back-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "344c7e88-5b9",
+          "name": "adult-2x2 mannequin left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "371320bd-0c6",
+          "name": "adult-2x2 mannequin linked rig · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "39027bdc-80a",
+          "name": "adult-2x2 mannequin down",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "3ad69c3d-de9",
+          "name": "Herbalist native up-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "3e60ee2f-8fe",
+          "name": "Herbalist form B left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "40f871c4-527",
+          "name": "Herbalist native eight views · Front-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "41da4a8a-bbd",
+          "name": "Herbalist native down-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "4675944f-39f",
+          "name": "Native turntable down-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "4c3a512c-671",
+          "name": "Arm study C · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "4d065ee7-b1c",
+          "name": "adult-2x2 mannequin linked rig · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "567225ad-49a",
+          "name": "Herbalist form B eight views · Front-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "56754bcd-4ab",
+          "name": "Herbalist native eight views · Back-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "6c2436f7-f37",
+          "name": "Herbalist form B up-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "765a177a-d36",
+          "name": "Herbalist form B eight views · Front-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "7e1c19aa-1e7",
+          "name": "Arm study C · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "827abc1d-b0c",
+          "name": "adult-2x2 dressed linked rig · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "832a0e6d-cdc",
+          "name": "Herbalist native eight views · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "83f409af-3e5",
+          "name": "Arm study B · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "86c376b3-318",
+          "name": "adult-2x2 dressed linked rig · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "8a307afe-800",
+          "name": "Native turntable down-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "8a3f1e5d-550",
+          "name": "Herbalist form B eight views · Back-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "8a4f4476-7e8",
+          "name": "Herbalist native eight views · Back-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "9ed81b14-45f",
+          "name": "Native turntable up-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "9efcd278-c5f",
+          "name": "Herbalist native up",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "9f334927-beb",
+          "name": "Arm study C – native eight neutral views · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "a3105103-ea0",
+          "name": "Arm study C – native eight neutral views · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "a780c0f9-b76",
+          "name": "Arm study C – native eight neutral views · Back-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "a8a87882-ecd",
+          "name": "Arm study A · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "a91e8548-61d",
+          "name": "Herbalist native eight views · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "a9bc0dfd-499",
+          "name": "adult-2x2 dressed left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "aacdb6a5-71b",
+          "name": "Arm study C – native eight neutral views · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "aedd59ca-c6b",
+          "name": "Study earthy path",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "b300d257-c6f",
+          "name": "adult-2x2 dressed right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "b821af17-098",
+          "name": "Herbalist form B right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "bc651cb4-9b2",
+          "name": "Arm study C – native eight neutral views · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "be9a2681-5f6",
+          "name": "Herbalist form B eight views · Back-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "c103068d-785",
+          "name": "Arm study A · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "c1ae9762-a05",
+          "name": "Willow Market · scale-check scene",
+          "width": 384,
+          "height": 320,
+          "frames": 1
+        },
+        {
+          "id": "c506a646-6ac",
+          "name": "Herbalist form B up-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "d0d7470e-54b",
+          "name": "adult-2x2 mannequin linked rig · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "d23943fd-68a",
+          "name": "Arm study A · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "d3a0dd20-bbd",
+          "name": "Herbalist native down-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "d3d135fc-9c8",
+          "name": "Herbalist form B eight views · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "dafaded8-54f",
+          "name": "Arm study B · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "dd903a1c-9b3",
+          "name": "Native turntable up-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "deafb01c-f45",
+          "name": "adult-2x2 dressed linked rig · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "e058650d-182",
+          "name": "Herbalist native left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "e34c2886-ca8",
+          "name": "Arm study C · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "e74fca23-20d",
+          "name": "Arm study C – native eight neutral views · Front-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "e81725bd-803",
+          "name": "Arm study B · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "ef5d05e4-a7a",
+          "name": "Herbalist form B down-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "ef634632-756",
+          "name": "adult-2x2 mannequin up",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "f16dacb6-9b3",
+          "name": "Herbalist form B eight views · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "faf8ab02-877",
+          "name": "Herbalist form B eight views · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "fbcbeb69-ca9",
+          "name": "Herbalist native right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "fcc72aa0-f9f",
+          "name": "adult-2x2 dressed down",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        }
+      ],
+      "wholeSelectedPortableReopenExact": true,
+      "sourceReadonly": true,
+      "styleAndRetainedMetadataExact": true,
+      "reachableBlobSetAndBytesExact": true,
+      "allRuntimeParityExact": true,
+      "parity": [
+        {
+          "tool": "scene.stage.preview",
+          "sha256": "aec6d733c3a0b39a4e3e17e173ef44d49f572d84e8654b95f4df0289cc022e60",
+          "frozenExact": true,
+          "fullLiveVsSubsetExact": true
+        },
+        {
+          "tool": "scene.stage.export",
+          "target": "godot",
+          "sha256": "d91118406dcc9a6eb333a715ade70918dcd334b1a88be1cb569d98cbf9fcaaad",
+          "frozenExact": true,
+          "fullLiveVsSubsetExact": true
+        },
+        {
+          "tool": "scene.stage.export",
+          "target": "phaser",
+          "sha256": "8e333e0e049709b880d5dbf7dd1cc8cd7747968ce0ac4e10f1e66cbb696fb905",
+          "frozenExact": true,
+          "fullLiveVsSubsetExact": true
+        }
+      ]
+    },
+    {
+      "scope": "carry",
+      "root": "33456ef4-63b",
+      "fixtureOnlyLiveAssembly": true,
+      "fullAssets": 141,
+      "retainedAssets": 68,
+      "omittedAssets": 73,
+      "fullRequiredRawBytes": 11860312,
+      "fullComputedPortableBytes": 18182041,
+      "fullExportStatus": "rejected-by-existing-cap",
+      "fullActualExportBytes": null,
+      "fullCapError": "Project file exceeds 18 MB",
+      "remainingFullPortableHeadroom": -182041,
+      "remainingFullRawHeadroom": 139688,
+      "selectedPortableBytes": 15349626,
+      "selectedRawBytes": 10062168,
+      "remainingSelectedPortableHeadroom": 2650374,
+      "remainingSelectedRawHeadroom": 1937832,
+      "selectedSha": "f4f3bca0fdeb4076e2a11262c4750be9b3210db0d8533baf821192a9a9a770ac",
+      "retainedBlobCount": 2000,
+      "fullBlobCount": 2320,
+      "retained": [
+        {
+          "id": "010cf08d-35e",
+          "name": "Canonical herbalist eight rest views · Front-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "031134c6-4d1",
+          "name": "Canonical herbalist eight rest views · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "0a256b09-8a0",
+          "name": "Native-cluster herbalist Walk right",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "0c61942a-c6d",
+          "name": "Native stylized 8-view breathing idle · Front-right",
+          "width": 32,
+          "height": 32,
+          "frames": 13
+        },
+        {
+          "id": "0ce0b9e1-2ee",
+          "name": "Native-cluster herbalist Walk up-left",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "0ea42091-ebe",
+          "name": "Meadow granite",
+          "width": 40,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "1222490c-fa1",
+          "name": "Native-cluster herbalist Walk up-right",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "1232b166-163",
+          "name": "Oak fence straight module",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "1dad80a1-a2a",
+          "name": "Canonical herbalist eight rest views · Back-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "232bb5f3-030",
+          "name": "Native-cluster herbalist Walk up",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "273b64de-682",
+          "name": "Canonical native-cluster herbalist neutral down",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "2a6ef60f-31b",
+          "name": "Native-cluster herbalist eight Walk · Front-right",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "2c5b3113-0bd",
+          "name": "Canonical native-cluster herbalist neutral down-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "2d88901d-51b",
+          "name": "Native-cluster herbalist Walk down-right",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "3150927f-238",
+          "name": "Native herbalist Run left",
+          "width": 32,
+          "height": 32,
+          "frames": 21
+        },
+        {
+          "id": "32ff105b-e02",
+          "name": "Willow Market scale-check ground",
+          "width": 384,
+          "height": 320,
+          "frames": 1
+        },
+        {
+          "id": "33456ef4-63b",
+          "name": "Willow Market · carry and native field actor",
+          "width": 384,
+          "height": 320,
+          "frames": 1
+        },
+        {
+          "id": "3e48421a-ea8",
+          "name": "Native-cluster herbalist eight Walk · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "424d040c-3fd",
+          "name": "Canonical herbalist eight rest views · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "4a5723a4-d65",
+          "name": "Native stylized 8-view breathing idle · Front-left",
+          "width": 32,
+          "height": 32,
+          "frames": 13
+        },
+        {
+          "id": "4bfded82-b7d",
+          "name": "Native herbalist Run down",
+          "width": 32,
+          "height": 32,
+          "frames": 21
+        },
+        {
+          "id": "52cd88b2-b6b",
+          "name": "Native stylized 8-view breathing idle · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 13
+        },
+        {
+          "id": "57376cce-1f5",
+          "name": "Native-cluster herbalist eight Walk · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "58f2c29a-548",
+          "name": "Native carry ground crate · exact source",
+          "width": 9,
+          "height": 6,
+          "frames": 1
+        },
+        {
+          "id": "5c619e54-bda",
+          "name": "Canonical herbalist eight rest views · Front-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "6465a6a2-1ae",
+          "name": "Morning Harvest Market Stall",
+          "width": 88,
+          "height": 80,
+          "frames": 1
+        },
+        {
+          "id": "65733d8f-982",
+          "name": "Native-cluster herbalist eight Walk · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "664e4bca-c78",
+          "name": "Native-cluster herbalist eight Walk · Back-left",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "67e61324-5ea",
+          "name": "Canonical native-cluster herbalist neutral up-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "6af39fb3-3f7",
+          "name": "Native-cluster herbalist eight Walk · Back-right",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "6daefe06-d4e",
+          "name": "Native-cluster herbalist Walk down",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "6ee279aa-f30",
+          "name": "Herbalist outdoor workbench",
+          "width": 72,
+          "height": 64,
+          "frames": 1
+        },
+        {
+          "id": "726cb40c-555",
+          "name": "Native herbalist Run up-right",
+          "width": 32,
+          "height": 32,
+          "frames": 21
+        },
+        {
+          "id": "73692674-230",
+          "name": "Canonical herbalist eight rest views · Back-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "73efa1a1-22c",
+          "name": "Meadow broadleaf",
+          "width": 64,
+          "height": 80,
+          "frames": 1
+        },
+        {
+          "id": "7403e7a5-852",
+          "name": "Native stylized 8-view breathing idle · Back-left",
+          "width": 32,
+          "height": 32,
+          "frames": 13
+        },
+        {
+          "id": "7dd5f5d0-013",
+          "name": "Canonical native-cluster herbalist neutral right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "8b03acc4-ff1",
+          "name": "Canonical native-cluster herbalist neutral down-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "8dffdfe4-852",
+          "name": "Native herbalist Run right",
+          "width": 32,
+          "height": 32,
+          "frames": 21
+        },
+        {
+          "id": "918bac8e-5c0",
+          "name": "Native stylized 8-view breathing idle · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 13
+        },
+        {
+          "id": "96e69549-e51",
+          "name": "Native herbalist Run up",
+          "width": 32,
+          "height": 32,
+          "frames": 21
+        },
+        {
+          "id": "9a6668f0-212",
+          "name": "Native stylized 8-view breathing idle · Back-right",
+          "width": 32,
+          "height": 32,
+          "frames": 13
+        },
+        {
+          "id": "9beb855e-65a",
+          "name": "Willow Market scale-check ground atlas",
+          "width": 256,
+          "height": 192,
+          "frames": 1
+        },
+        {
+          "id": "a1ecbb42-62b",
+          "name": "Canonical native-cluster herbalist neutral up-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "a329391e-27f",
+          "name": "Native herbalist eight Run · Front-right",
+          "width": 32,
+          "height": 32,
+          "frames": 45
+        },
+        {
+          "id": "a57422df-694",
+          "name": "Native herbalist eight Run · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 60
+        },
+        {
+          "id": "a7757a63-daf",
+          "name": "Native-cluster herbalist eight Walk · Front-left",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "a89ba137-f1f",
+          "name": "Native herbalist Run up-left",
+          "width": 32,
+          "height": 32,
+          "frames": 21
+        },
+        {
+          "id": "ae89dd3c-7ea",
+          "name": "Canonical herbalist eight rest views · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "b004bb3c-bbc",
+          "name": "Hearthstone workshop",
+          "width": 96,
+          "height": 96,
+          "frames": 1
+        },
+        {
+          "id": "b658961a-b51",
+          "name": "Mosswake ruined arch",
+          "width": 64,
+          "height": 64,
+          "frames": 1
+        },
+        {
+          "id": "b9b44d81-58a",
+          "name": "Canonical herbalist eight rest views · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "bde665d2-f60",
+          "name": "Canonical native-cluster herbalist neutral left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "bfa84700-fb1",
+          "name": "Native-cluster herbalist eight Walk · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "c4ae5340-e8e",
+          "name": "Native stylized 8-view breathing idle · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 13
+        },
+        {
+          "id": "c946348e-ba6",
+          "name": "Native herbalist Run down-right",
+          "width": 32,
+          "height": 32,
+          "frames": 21
+        },
+        {
+          "id": "cc82b4f5-66e",
+          "name": "Native herbalist Run down-left",
+          "width": 32,
+          "height": 32,
+          "frames": 21
+        },
+        {
+          "id": "ce1e5896-612",
+          "name": "Native herbalist eight Run · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 74
+        },
+        {
+          "id": "d3c4dd1a-ce6",
+          "name": "Native stylized 8-view breathing idle · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 13
+        },
+        {
+          "id": "d4b969d8-c34",
+          "name": "Native herbalist eight Run · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 85
+        },
+        {
+          "id": "d6dedca8-66e",
+          "name": "Native herbalist eight Run · Back-left",
+          "width": 32,
+          "height": 32,
+          "frames": 45
+        },
+        {
+          "id": "d90ae8e5-e98",
+          "name": "Brookside draw well",
+          "width": 52,
+          "height": 56,
+          "frames": 1
+        },
+        {
+          "id": "e5f7a90e-1e1",
+          "name": "Native-cluster herbalist Walk down-left",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "e963a677-429",
+          "name": "Native-cluster herbalist Walk left",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "ebc4e2d7-a65",
+          "name": "Canonical native-cluster herbalist neutral up",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "f319cc4e-311",
+          "name": "Native herbalist eight Run · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 21
+        },
+        {
+          "id": "f90020ae-17f",
+          "name": "Native herbalist eight Run · Back-right",
+          "width": 32,
+          "height": 32,
+          "frames": 45
+        },
+        {
+          "id": "fd0bf0f8-166",
+          "name": "Native herbalist eight Run · Front-left",
+          "width": 32,
+          "height": 32,
+          "frames": 45
+        }
+      ],
+      "omitted": [
+        {
+          "id": "00314d1f-8bf",
+          "name": "Arm study A · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "0446e52e-67d",
+          "name": "Herbalist native eight views · Front-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "0a5398d7-680",
+          "name": "Herbalist native eight views · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "0d6f5c25-aa0",
+          "name": "Herbalist native up-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "10373ed7-c15",
+          "name": "adult-2x2 dressed up",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "14228391-8e4",
+          "name": "Arm study C – native eight neutral views · Front-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "14f1c689-202",
+          "name": "Study ground (not a new terrain preset)",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "1637da77-8d6",
+          "name": "Arm study C · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "1976cf53-037",
+          "name": "adult-2x2 mannequin right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "1c769745-5cb",
+          "name": "Herbalist native eight views · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "1cbde184-a2d",
+          "name": "adult-2x2 dressed linked rig · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "203d1040-01d",
+          "name": "adult-2x2 mannequin linked rig · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "2341137a-e92",
+          "name": "Herbalist native down",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "235d390f-d48",
+          "name": "Herbalist form B eight views · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "270d5d52-e74",
+          "name": "Arm study B · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "2bc1dc2e-cf7",
+          "name": "Herbalist form B down-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "2e311104-fda",
+          "name": "Arm study C – native eight neutral views · Back-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "344c7e88-5b9",
+          "name": "adult-2x2 mannequin left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "371320bd-0c6",
+          "name": "adult-2x2 mannequin linked rig · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "39027bdc-80a",
+          "name": "adult-2x2 mannequin down",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "3ad69c3d-de9",
+          "name": "Herbalist native up-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "3e60ee2f-8fe",
+          "name": "Herbalist form B left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "40f871c4-527",
+          "name": "Herbalist native eight views · Front-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "41da4a8a-bbd",
+          "name": "Herbalist native down-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "4675944f-39f",
+          "name": "Native turntable down-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "4c3a512c-671",
+          "name": "Arm study C · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "4d065ee7-b1c",
+          "name": "adult-2x2 mannequin linked rig · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "567225ad-49a",
+          "name": "Herbalist form B eight views · Front-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "56754bcd-4ab",
+          "name": "Herbalist native eight views · Back-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "6c2436f7-f37",
+          "name": "Herbalist form B up-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "765a177a-d36",
+          "name": "Herbalist form B eight views · Front-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "7e1c19aa-1e7",
+          "name": "Arm study C · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "827abc1d-b0c",
+          "name": "adult-2x2 dressed linked rig · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "832a0e6d-cdc",
+          "name": "Herbalist native eight views · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "83f409af-3e5",
+          "name": "Arm study B · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "86c376b3-318",
+          "name": "adult-2x2 dressed linked rig · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "8a307afe-800",
+          "name": "Native turntable down-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "8a3f1e5d-550",
+          "name": "Herbalist form B eight views · Back-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "8a4f4476-7e8",
+          "name": "Herbalist native eight views · Back-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "9ed81b14-45f",
+          "name": "Native turntable up-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "9efcd278-c5f",
+          "name": "Herbalist native up",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "9f334927-beb",
+          "name": "Arm study C – native eight neutral views · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "a3105103-ea0",
+          "name": "Arm study C – native eight neutral views · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "a780c0f9-b76",
+          "name": "Arm study C – native eight neutral views · Back-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "a8a87882-ecd",
+          "name": "Arm study A · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "a91e8548-61d",
+          "name": "Herbalist native eight views · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "a9bc0dfd-499",
+          "name": "adult-2x2 dressed left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "aacdb6a5-71b",
+          "name": "Arm study C – native eight neutral views · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "aedd59ca-c6b",
+          "name": "Study earthy path",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "b300d257-c6f",
+          "name": "adult-2x2 dressed right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "b821af17-098",
+          "name": "Herbalist form B right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "bc651cb4-9b2",
+          "name": "Arm study C – native eight neutral views · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "be9a2681-5f6",
+          "name": "Herbalist form B eight views · Back-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "c103068d-785",
+          "name": "Arm study A · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "c1ae9762-a05",
+          "name": "Willow Market · scale-check scene",
+          "width": 384,
+          "height": 320,
+          "frames": 1
+        },
+        {
+          "id": "c506a646-6ac",
+          "name": "Herbalist form B up-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "d0d7470e-54b",
+          "name": "adult-2x2 mannequin linked rig · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "d23943fd-68a",
+          "name": "Arm study A · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "d3a0dd20-bbd",
+          "name": "Herbalist native down-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "d3d135fc-9c8",
+          "name": "Herbalist form B eight views · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "dafaded8-54f",
+          "name": "Arm study B · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "dd903a1c-9b3",
+          "name": "Native turntable up-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "deafb01c-f45",
+          "name": "adult-2x2 dressed linked rig · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "e058650d-182",
+          "name": "Herbalist native left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "e34c2886-ca8",
+          "name": "Arm study C · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "e74fca23-20d",
+          "name": "Arm study C – native eight neutral views · Front-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "e81725bd-803",
+          "name": "Arm study B · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "ef5d05e4-a7a",
+          "name": "Herbalist form B down-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "ef634632-756",
+          "name": "adult-2x2 mannequin up",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "f16dacb6-9b3",
+          "name": "Herbalist form B eight views · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "faf8ab02-877",
+          "name": "Herbalist form B eight views · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "fbcbeb69-ca9",
+          "name": "Herbalist native right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "fcc72aa0-f9f",
+          "name": "adult-2x2 dressed down",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        }
+      ],
+      "wholeSelectedPortableReopenExact": true,
+      "sourceReadonly": true,
+      "styleAndRetainedMetadataExact": true,
+      "reachableBlobSetAndBytesExact": true,
+      "allRuntimeParityExact": true,
+      "parity": [
+        {
+          "tool": "scene.stage.preview",
+          "sha256": "7b5e04f74a914e70502bbd85c1eb44183408d6fdb2f09884a4729d020d19ade6",
+          "frozenExact": true,
+          "fullLiveVsSubsetExact": true
+        },
+        {
+          "tool": "scene.stage.export",
+          "target": "godot",
+          "sha256": "c9ebaf3a92e990b2cc7dbe5dcf14e5ecac8c07a7f8cd1c2f23207c45283d5f47",
+          "frozenExact": true,
+          "fullLiveVsSubsetExact": true
+        },
+        {
+          "tool": "scene.stage.export",
+          "target": "phaser",
+          "sha256": "35a94ff329cc6901cfa84ae305507a9eb7a841a9bafab48f64d692fbfc38f4a6",
+          "frozenExact": true,
+          "fullLiveVsSubsetExact": true
+        }
+      ]
+    },
+    {
+      "scope": "actor",
+      "root": "ce1e5896-612",
+      "fixtureOnlyLiveAssembly": false,
+      "fullAssets": 126,
+      "retainedAssets": 56,
+      "omittedAssets": 70,
+      "fullRequiredRawBytes": 9277440,
+      "fullComputedPortableBytes": 14706599,
+      "fullExportStatus": "actual-pass",
+      "fullActualExportBytes": 14706599,
+      "fullCapError": null,
+      "remainingFullPortableHeadroom": 3293401,
+      "remainingFullRawHeadroom": 2722560,
+      "selectedPortableBytes": 12544487,
+      "selectedRawBytes": 7979008,
+      "remainingSelectedPortableHeadroom": 5455513,
+      "remainingSelectedRawHeadroom": 4020992,
+      "selectedSha": "11619dc98688c90c97ef607935955acc1b33021be7ab4aadcb1c7000ee488c2c",
+      "retainedBlobCount": 1948,
+      "fullBlobCount": 2265,
+      "retained": [
+        {
+          "id": "010cf08d-35e",
+          "name": "Canonical herbalist eight rest views · Front-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "031134c6-4d1",
+          "name": "Canonical herbalist eight rest views · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "0a256b09-8a0",
+          "name": "Native-cluster herbalist Walk right",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "0c61942a-c6d",
+          "name": "Native stylized 8-view breathing idle · Front-right",
+          "width": 32,
+          "height": 32,
+          "frames": 13
+        },
+        {
+          "id": "0ce0b9e1-2ee",
+          "name": "Native-cluster herbalist Walk up-left",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "1222490c-fa1",
+          "name": "Native-cluster herbalist Walk up-right",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "1dad80a1-a2a",
+          "name": "Canonical herbalist eight rest views · Back-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "232bb5f3-030",
+          "name": "Native-cluster herbalist Walk up",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "273b64de-682",
+          "name": "Canonical native-cluster herbalist neutral down",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "2a6ef60f-31b",
+          "name": "Native-cluster herbalist eight Walk · Front-right",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "2c5b3113-0bd",
+          "name": "Canonical native-cluster herbalist neutral down-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "2d88901d-51b",
+          "name": "Native-cluster herbalist Walk down-right",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "3150927f-238",
+          "name": "Native herbalist Run left",
+          "width": 32,
+          "height": 32,
+          "frames": 21
+        },
+        {
+          "id": "3e48421a-ea8",
+          "name": "Native-cluster herbalist eight Walk · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "424d040c-3fd",
+          "name": "Canonical herbalist eight rest views · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "4a5723a4-d65",
+          "name": "Native stylized 8-view breathing idle · Front-left",
+          "width": 32,
+          "height": 32,
+          "frames": 13
+        },
+        {
+          "id": "4bfded82-b7d",
+          "name": "Native herbalist Run down",
+          "width": 32,
+          "height": 32,
+          "frames": 21
+        },
+        {
+          "id": "52cd88b2-b6b",
+          "name": "Native stylized 8-view breathing idle · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 13
+        },
+        {
+          "id": "57376cce-1f5",
+          "name": "Native-cluster herbalist eight Walk · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "5c619e54-bda",
+          "name": "Canonical herbalist eight rest views · Front-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "65733d8f-982",
+          "name": "Native-cluster herbalist eight Walk · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "664e4bca-c78",
+          "name": "Native-cluster herbalist eight Walk · Back-left",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "67e61324-5ea",
+          "name": "Canonical native-cluster herbalist neutral up-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "6af39fb3-3f7",
+          "name": "Native-cluster herbalist eight Walk · Back-right",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "6daefe06-d4e",
+          "name": "Native-cluster herbalist Walk down",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "726cb40c-555",
+          "name": "Native herbalist Run up-right",
+          "width": 32,
+          "height": 32,
+          "frames": 21
+        },
+        {
+          "id": "73692674-230",
+          "name": "Canonical herbalist eight rest views · Back-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "7403e7a5-852",
+          "name": "Native stylized 8-view breathing idle · Back-left",
+          "width": 32,
+          "height": 32,
+          "frames": 13
+        },
+        {
+          "id": "7dd5f5d0-013",
+          "name": "Canonical native-cluster herbalist neutral right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "8b03acc4-ff1",
+          "name": "Canonical native-cluster herbalist neutral down-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "8dffdfe4-852",
+          "name": "Native herbalist Run right",
+          "width": 32,
+          "height": 32,
+          "frames": 21
+        },
+        {
+          "id": "918bac8e-5c0",
+          "name": "Native stylized 8-view breathing idle · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 13
+        },
+        {
+          "id": "96e69549-e51",
+          "name": "Native herbalist Run up",
+          "width": 32,
+          "height": 32,
+          "frames": 21
+        },
+        {
+          "id": "9a6668f0-212",
+          "name": "Native stylized 8-view breathing idle · Back-right",
+          "width": 32,
+          "height": 32,
+          "frames": 13
+        },
+        {
+          "id": "a1ecbb42-62b",
+          "name": "Canonical native-cluster herbalist neutral up-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "a329391e-27f",
+          "name": "Native herbalist eight Run · Front-right",
+          "width": 32,
+          "height": 32,
+          "frames": 45
+        },
+        {
+          "id": "a57422df-694",
+          "name": "Native herbalist eight Run · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 60
+        },
+        {
+          "id": "a7757a63-daf",
+          "name": "Native-cluster herbalist eight Walk · Front-left",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "a89ba137-f1f",
+          "name": "Native herbalist Run up-left",
+          "width": 32,
+          "height": 32,
+          "frames": 21
+        },
+        {
+          "id": "ae89dd3c-7ea",
+          "name": "Canonical herbalist eight rest views · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "b9b44d81-58a",
+          "name": "Canonical herbalist eight rest views · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "bde665d2-f60",
+          "name": "Canonical native-cluster herbalist neutral left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "bfa84700-fb1",
+          "name": "Native-cluster herbalist eight Walk · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "c4ae5340-e8e",
+          "name": "Native stylized 8-view breathing idle · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 13
+        },
+        {
+          "id": "c946348e-ba6",
+          "name": "Native herbalist Run down-right",
+          "width": 32,
+          "height": 32,
+          "frames": 21
+        },
+        {
+          "id": "cc82b4f5-66e",
+          "name": "Native herbalist Run down-left",
+          "width": 32,
+          "height": 32,
+          "frames": 21
+        },
+        {
+          "id": "ce1e5896-612",
+          "name": "Native herbalist eight Run · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 74
+        },
+        {
+          "id": "d3c4dd1a-ce6",
+          "name": "Native stylized 8-view breathing idle · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 13
+        },
+        {
+          "id": "d4b969d8-c34",
+          "name": "Native herbalist eight Run · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 85
+        },
+        {
+          "id": "d6dedca8-66e",
+          "name": "Native herbalist eight Run · Back-left",
+          "width": 32,
+          "height": 32,
+          "frames": 45
+        },
+        {
+          "id": "e5f7a90e-1e1",
+          "name": "Native-cluster herbalist Walk down-left",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "e963a677-429",
+          "name": "Native-cluster herbalist Walk left",
+          "width": 32,
+          "height": 32,
+          "frames": 9
+        },
+        {
+          "id": "ebc4e2d7-a65",
+          "name": "Canonical native-cluster herbalist neutral up",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "f319cc4e-311",
+          "name": "Native herbalist eight Run · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 21
+        },
+        {
+          "id": "f90020ae-17f",
+          "name": "Native herbalist eight Run · Back-right",
+          "width": 32,
+          "height": 32,
+          "frames": 45
+        },
+        {
+          "id": "fd0bf0f8-166",
+          "name": "Native herbalist eight Run · Front-left",
+          "width": 32,
+          "height": 32,
+          "frames": 45
+        }
+      ],
+      "omitted": [
+        {
+          "id": "00314d1f-8bf",
+          "name": "Arm study A · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "0446e52e-67d",
+          "name": "Herbalist native eight views · Front-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "0a5398d7-680",
+          "name": "Herbalist native eight views · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "0d6f5c25-aa0",
+          "name": "Herbalist native up-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "10373ed7-c15",
+          "name": "adult-2x2 dressed up",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "14228391-8e4",
+          "name": "Arm study C – native eight neutral views · Front-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "1637da77-8d6",
+          "name": "Arm study C · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "1976cf53-037",
+          "name": "adult-2x2 mannequin right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "1c769745-5cb",
+          "name": "Herbalist native eight views · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "1cbde184-a2d",
+          "name": "adult-2x2 dressed linked rig · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "203d1040-01d",
+          "name": "adult-2x2 mannequin linked rig · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "2341137a-e92",
+          "name": "Herbalist native down",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "235d390f-d48",
+          "name": "Herbalist form B eight views · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "270d5d52-e74",
+          "name": "Arm study B · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "2bc1dc2e-cf7",
+          "name": "Herbalist form B down-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "2e311104-fda",
+          "name": "Arm study C – native eight neutral views · Back-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "344c7e88-5b9",
+          "name": "adult-2x2 mannequin left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "371320bd-0c6",
+          "name": "adult-2x2 mannequin linked rig · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "39027bdc-80a",
+          "name": "adult-2x2 mannequin down",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "3ad69c3d-de9",
+          "name": "Herbalist native up-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "3e60ee2f-8fe",
+          "name": "Herbalist form B left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "40f871c4-527",
+          "name": "Herbalist native eight views · Front-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "41da4a8a-bbd",
+          "name": "Herbalist native down-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "4675944f-39f",
+          "name": "Native turntable down-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "4c3a512c-671",
+          "name": "Arm study C · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "4d065ee7-b1c",
+          "name": "adult-2x2 mannequin linked rig · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "567225ad-49a",
+          "name": "Herbalist form B eight views · Front-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "56754bcd-4ab",
+          "name": "Herbalist native eight views · Back-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "6c2436f7-f37",
+          "name": "Herbalist form B up-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "765a177a-d36",
+          "name": "Herbalist form B eight views · Front-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "7e1c19aa-1e7",
+          "name": "Arm study C · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "827abc1d-b0c",
+          "name": "adult-2x2 dressed linked rig · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "832a0e6d-cdc",
+          "name": "Herbalist native eight views · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "83f409af-3e5",
+          "name": "Arm study B · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "86c376b3-318",
+          "name": "adult-2x2 dressed linked rig · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "8a307afe-800",
+          "name": "Native turntable down-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "8a3f1e5d-550",
+          "name": "Herbalist form B eight views · Back-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "8a4f4476-7e8",
+          "name": "Herbalist native eight views · Back-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "9ed81b14-45f",
+          "name": "Native turntable up-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "9efcd278-c5f",
+          "name": "Herbalist native up",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "9f334927-beb",
+          "name": "Arm study C – native eight neutral views · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "a3105103-ea0",
+          "name": "Arm study C – native eight neutral views · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "a780c0f9-b76",
+          "name": "Arm study C – native eight neutral views · Back-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "a8a87882-ecd",
+          "name": "Arm study A · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "a91e8548-61d",
+          "name": "Herbalist native eight views · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "a9bc0dfd-499",
+          "name": "adult-2x2 dressed left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "aacdb6a5-71b",
+          "name": "Arm study C – native eight neutral views · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "b300d257-c6f",
+          "name": "adult-2x2 dressed right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "b821af17-098",
+          "name": "Herbalist form B right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "bc651cb4-9b2",
+          "name": "Arm study C – native eight neutral views · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "be9a2681-5f6",
+          "name": "Herbalist form B eight views · Back-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "c103068d-785",
+          "name": "Arm study A · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "c506a646-6ac",
+          "name": "Herbalist form B up-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "d0d7470e-54b",
+          "name": "adult-2x2 mannequin linked rig · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "d23943fd-68a",
+          "name": "Arm study A · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "d3a0dd20-bbd",
+          "name": "Herbalist native down-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "d3d135fc-9c8",
+          "name": "Herbalist form B eight views · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "dafaded8-54f",
+          "name": "Arm study B · Front",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "dd903a1c-9b3",
+          "name": "Native turntable up-left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "deafb01c-f45",
+          "name": "adult-2x2 dressed linked rig · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "e058650d-182",
+          "name": "Herbalist native left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "e34c2886-ca8",
+          "name": "Arm study C · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "e74fca23-20d",
+          "name": "Arm study C – native eight neutral views · Front-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "e81725bd-803",
+          "name": "Arm study B · Back",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "ef5d05e4-a7a",
+          "name": "Herbalist form B down-right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "ef634632-756",
+          "name": "adult-2x2 mannequin up",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "f16dacb6-9b3",
+          "name": "Herbalist form B eight views · Right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "faf8ab02-877",
+          "name": "Herbalist form B eight views · Left",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "fbcbeb69-ca9",
+          "name": "Herbalist native right",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "id": "fcc72aa0-f9f",
+          "name": "adult-2x2 dressed down",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        }
+      ],
+      "wholeSelectedPortableReopenExact": true,
+      "sourceReadonly": true,
+      "styleAndRetainedMetadataExact": true,
+      "reachableBlobSetAndBytesExact": true,
+      "allRuntimeParityExact": true,
+      "parity": [
+        {
+          "tool": "export.engine",
+          "engine": "godot",
+          "sha256": "b6a58b3ee9434b49e60501061fcf02d5c4abfbcb8b7ba7bc4e0a78023a7b3984",
+          "frameCount": 420,
+          "clipCount": 64,
+          "newActorPackExact": true,
+          "fullLiveVsSubsetExact": true
+        },
+        {
+          "tool": "export.engine",
+          "engine": "phaser",
+          "sha256": "8f6164c801ca9297bad48727ef1807097d5e96fbacd3030ce90a2de144742ff2",
+          "frameCount": 420,
+          "clipCount": 64,
+          "newActorPackExact": true,
+          "fullLiveVsSubsetExact": true
+        }
+      ]
+    }
+  ]
+}
