@@ -1,0 +1,118 @@
+{
+  "speed": 6,
+  "projection": 0.5,
+  "expected": [
+    [
+      6,
+      0
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      -6,
+      0
+    ],
+    [
+      0,
+      -3
+    ],
+    [
+      4.242640687119285,
+      2.1213203435596424
+    ]
+  ],
+  "godot": {
+    "blockedAnimation": "left_idle",
+    "blockedX": 5.00015497207642,
+    "rows": [
+      {
+        "dx": 6.0003662109375,
+        "dy": 0,
+        "released": "right_idle",
+        "walk": "right_walk"
+      },
+      {
+        "dx": 0,
+        "dy": 3.00018310546875,
+        "released": "down_idle",
+        "walk": "down_walk"
+      },
+      {
+        "dx": -6.0003662109375,
+        "dy": 0,
+        "released": "left_idle",
+        "walk": "left_walk"
+      },
+      {
+        "dx": 0,
+        "dy": -3.00018310546875,
+        "released": "up_idle",
+        "walk": "up_walk"
+      },
+      {
+        "dx": 4.2425537109375,
+        "dy": 2.12127685546875,
+        "released": "down_idle",
+        "walk": "down_walk"
+      }
+    ]
+  },
+  "phaser": {
+    "rows": [
+      {
+        "velocity": [
+          5.999999999999659,
+          0
+        ],
+        "facing": "right",
+        "walk": "walk",
+        "steps": 20,
+        "released": "idle"
+      },
+      {
+        "velocity": [
+          0,
+          2.9999999999998295
+        ],
+        "facing": "down",
+        "walk": "walk",
+        "steps": 20,
+        "released": "idle"
+      },
+      {
+        "velocity": [
+          -5.999999999999659,
+          0
+        ],
+        "facing": "left",
+        "walk": "walk",
+        "steps": 20,
+        "released": "idle"
+      },
+      {
+        "velocity": [
+          0,
+          -2.9999999999998295
+        ],
+        "facing": "up",
+        "walk": "walk",
+        "steps": 20,
+        "released": "idle"
+      },
+      {
+        "velocity": [
+          4.242640687118637,
+          2.1213203435593186
+        ],
+        "facing": "down",
+        "walk": "walk",
+        "steps": 20,
+        "released": "idle"
+      }
+    ],
+    "blockedX": 5,
+    "blockedAnimation": "idle"
+  }
+}

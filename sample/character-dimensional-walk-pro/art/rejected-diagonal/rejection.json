@@ -1,0 +1,49 @@
+{
+  "status": "rejected diagonal physical native animation due to cropping; no diagonal walk clip exported",
+  "direction": "down-right",
+  "position": 4,
+  "phase": "contact",
+  "physicalAliases": {
+    "root": "root",
+    "hips": "hips",
+    "torso": "torso",
+    "head": "head",
+    "near-thigh": "right-thigh",
+    "near-shin": "right-shin",
+    "near-foot": "right-foot",
+    "near-upper-arm": "right-upper-arm",
+    "near-forearm": "right-forearm",
+    "near-hand": "right-hand",
+    "far-thigh": "left-thigh",
+    "far-shin": "left-shin",
+    "far-foot": "left-foot",
+    "far-upper-arm": "left-upper-arm",
+    "far-forearm": "left-forearm",
+    "far-hand": "left-hand"
+  },
+  "cropped": [
+    {
+      "part": "Near boot",
+      "x": 16,
+      "y": 32
+    },
+    {
+      "part": "Near boot",
+      "x": 17,
+      "y": 32
+    }
+  ],
+  "connected": [
+    279
+  ],
+  "anchor": [
+    16,
+    29
+  ],
+  "canvas": [
+    32,
+    32
+  ],
+  "sourceRigUnmodified": true,
+  "note": "First four diagnostic poses were rendered; full set rejected at phase4. Cardinal 4 views are independently accepted for technical prototype only."
+}

@@ -1,0 +1,46 @@
+// Independently look at actual authored layer renders and R/G/B/A for a
+// physical sole marker. A hidden/absent marker is unknown, not zero drift.
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import {createHash} from 'node:crypto'
+import {Engine} from '../../../core/index.js'
+import {bitmap,blit,decode} from '../../../core/raster.js'
+import {framePlacements} from '../../../core/layer-placement.js'
+const read=n=>fs.readFileSync(new URL('../art/'+n,import.meta.url)),p=JSON.parse(read('walk-art-proof.json')),src=read('styled-walk.spriteforge'),sha=b=>createHash('sha256').update(b).digest('hex'),e=new Engine(':memory:')
+const call=(t,args)=>{const r=e.call(t,args);assert.ok(r.ok,r.error?.message);return r.result}
+try{
+ assert.equal(sha(src),p.projectHash)
+ const pid=call('project.import_file',{data:src.toString('base64')}).id,go=(t,args)=>call(t,{projectId:pid,...args}),rows={}
+ for(const d of p.cardinal){
+  const r=p.records[d],a=e.store.load(pid).p.assets[r.assetId],frames=[]
+  for(const f of r.frames){
+   const actual=e.store.render(a,f.frame),bytes=Buffer.from(go('render.preview',{assetId:a.id,frame:f.frame}).data,'base64');assert.equal(sha(bytes),f.hash);assert.deepEqual(decode(bytes).data,actual.data)
+   if(f.tag!=='walk')continue
+   const owner=Array(1024).fill(null),composed=bitmap(32,32)
+   for(const {layer:l,over}of framePlacements(a,a.frames[f.frame])){
+    if(!l.visible||l.opacity*(over.opacity??1)===0)continue
+    const im=e.store.render(a,f.frame,l.id);for(let i=0;i<1024;i++)if(im.data[4*i+3]===255)owner[i]=l.name
+    blit(composed,im,0,0)
+   }
+   assert.deepEqual(composed.data,actual.data)
+   const sole={}
+   for(const [side,s]of Object.entries(f.sole)){
+    const i=s.native[1]*32+s.native[0],seen=owner[i]===s.expectedRole
+    assert.equal(seen,s.visible)
+    assert.equal(owner[i],s.owner)
+    sole[side]={planted:s.planted,visible:seen,native:s.native,actualOwner:owner[i],expectedRole:s.expectedRole,nativeWorld:seen?s.nativeWorld:null}
+   }
+   const eyes=Object.keys(f.headMarkers).filter(k=>k.endsWith('-eye')).length
+   const rgb=actual.data
+   let totalEyePixels=0
+   for(let i=0;i<rgb.length;i+=4)if(rgb[i+3]===255&&rgb.subarray(i,i+3).toString('hex')==='392a3d')totalEyePixels++
+   assert.equal(totalEyePixels,eyes,'face marker not preserved '+d+'/'+f.frame)
+   frames.push({phase:f.phase,position:f.position,sole,eyePixels:eyes})
+  }
+  rows[d]=frames
+ }
+ const all=Object.values(rows).flatMap(a=>a.flatMap(f=>Object.values(f.sole).filter(s=>s.planted)))
+ const result={actualFrames:32,sourceUnchanged:sha(read('styled-walk.spriteforge'))===p.projectHash,physicalPlantedSamples:all.length,visibleOwnedSoleSamples:all.filter(s=>s.visible).length,unknownSamples:all.filter(s=>!s.visible).length,faceMarkerCountsVerified:true,rows}
+ fs.writeFileSync(new URL('art-contact-proof.json',import.meta.url),JSON.stringify(result,null,2)+'\n')
+ console.log({...result,rows:undefined})
+}finally{e.store.db.close()}
