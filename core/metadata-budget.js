@@ -151,7 +151,9 @@ export function validateImportedProjectMetadata(p,{legacy=false}={}){
     const soft=problem(v,field.name)
     if(soft){check(legacy,field.path+': '+soft,'METADATA_LIMIT');addWarning(field.path+': '+soft)}
   }
-  const doc=safeDoc(p),usage=projectMetadataUsage(p,doc)
+  const doc=safeDoc(p)
+  if(!warningCount&&bytes(doc)<=metadataLimits.projectBytes)return undefined
+  const usage=projectMetadataUsage(p,doc)
   if(usage.metadataBytes>metadataLimits.projectBytes){
     check(legacy,'Project metadata exceeds '+metadataLimits.projectBytes+' UTF-8 bytes','METADATA_LIMIT')
     addWarning('Project metadata exceeds '+metadataLimits.projectBytes+' UTF-8 bytes; reduce metadata before growing this project.')
@@ -186,7 +188,9 @@ export function serializeProjectMetadata(p,{previousDoc,legacyMetadata=false}={}
     const old=previous(),container=field.assetId===undefined?old?.style:old?.assets?.[field.assetId]
     check(own(container,field.name)&&isDeepStrictEqual(container[field.name],value),field.path+': '+issue,'METADATA_LIMIT')
   }
-  const doc=safeDoc(p),usage=projectMetadataUsage(p,doc)
+  const doc=safeDoc(p)
+  if(bytes(doc)<=metadataLimits.projectBytes)return doc
+  const usage=projectMetadataUsage(p,doc)
   if(usage.metadataBytes>metadataLimits.projectBytes||usage.documentBytes>metadataLimits.documentBytes){
     const old=previous(),oldUsage=old?projectMetadataUsage(old,priorDoc):null
     if(usage.metadataBytes>metadataLimits.projectBytes)
