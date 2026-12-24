@@ -1,0 +1,132 @@
+{
+  "projectHash": "dbb238543b73a5b6b6639697196a4d06137d059ffb13a9af52d990bbe8ae5a1d",
+  "assetId": "919dd0e8-68a",
+  "sourceEightExact": true,
+  "oldNineExact": true,
+  "actualFrames": 7,
+  "visiblePalmContacts": 14,
+  "visibleGroundContactFrames": 1,
+  "digGroundEventFrames": 1,
+  "fixedBootMasksExact": true,
+  "maxProjectedArmLegLengthDrift": 2.6645352591003757e-15,
+  "maxContinuousIkError": 3.552713678800501e-15,
+  "rigidGripError": 3.552713678800501e-15,
+  "boundaryContact": [
+    12
+  ],
+  "zipExact": true,
+  "rows": [
+    {
+      "index": 9,
+      "tag": "ready",
+      "event": null,
+      "visibleHands": [
+        true,
+        true
+      ],
+      "visibleGroundContact": false,
+      "visibleToolPixels": 40,
+      "visibleSoilPixels": 0,
+      "visibleBootPixels": [
+        19,
+        19
+      ]
+    },
+    {
+      "index": 10,
+      "tag": "anticipation",
+      "event": null,
+      "visibleHands": [
+        true,
+        true
+      ],
+      "visibleGroundContact": false,
+      "visibleToolPixels": 41,
+      "visibleSoilPixels": 0,
+      "visibleBootPixels": [
+        19,
+        19
+      ]
+    },
+    {
+      "index": 11,
+      "tag": "drive",
+      "event": null,
+      "visibleHands": [
+        true,
+        true
+      ],
+      "visibleGroundContact": false,
+      "visibleToolPixels": 32,
+      "visibleSoilPixels": 0,
+      "visibleBootPixels": [
+        9,
+        19
+      ]
+    },
+    {
+      "index": 12,
+      "tag": "ground-contact",
+      "event": "dig_ground",
+      "visibleHands": [
+        true,
+        true
+      ],
+      "visibleGroundContact": true,
+      "visibleToolPixels": 36,
+      "visibleSoilPixels": 6,
+      "visibleBootPixels": [
+        8,
+        19
+      ]
+    },
+    {
+      "index": 13,
+      "tag": "scoop-lift",
+      "event": null,
+      "visibleHands": [
+        true,
+        true
+      ],
+      "visibleGroundContact": false,
+      "visibleToolPixels": 40,
+      "visibleSoilPixels": 0,
+      "visibleBootPixels": [
+        19,
+        19
+      ]
+    },
+    {
+      "index": 14,
+      "tag": "recover",
+      "event": null,
+      "visibleHands": [
+        true,
+        true
+      ],
+      "visibleGroundContact": false,
+      "visibleToolPixels": 36,
+      "visibleSoilPixels": 0,
+      "visibleBootPixels": [
+        19,
+        19
+      ]
+    },
+    {
+      "index": 15,
+      "tag": "ready",
+      "event": null,
+      "visibleHands": [
+        true,
+        true
+      ],
+      "visibleGroundContact": false,
+      "visibleToolPixels": 40,
+      "visibleSoilPixels": 0,
+      "visibleBootPixels": [
+        19,
+        19
+      ]
+    }
+  ]
+}

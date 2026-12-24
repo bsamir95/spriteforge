@@ -1,0 +1,45 @@
+{
+	"allActualPlayback": true,
+	"allAtlasVisibleRGBA": true,
+	"clipCount": 3,
+	"clips": [
+		{
+			"clip": "clip_12_919dd0e8-68a_idle",
+			"direction": "down",
+			"durationMs": 200.0,
+			"events": [],
+			"frames": 1,
+			"loop": true,
+			"tag": "idle",
+			"visited": 1
+		},
+		{
+			"clip": "clip_12_919dd0e8-68a_walk",
+			"direction": "down",
+			"durationMs": 800.0,
+			"events": [],
+			"frames": 8,
+			"loop": true,
+			"tag": "walk",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_919dd0e8-68a_dig",
+			"direction": "down",
+			"durationMs": 1000.0,
+			"events": [
+				{
+					"event": "dig_ground",
+					"position": 3
+				}
+			],
+			"frames": 7,
+			"loop": false,
+			"tag": "dig",
+			"visited": 7
+		}
+	],
+	"fixedFps": 60,
+	"frameCount": 16,
+	"timingExact": true
+}

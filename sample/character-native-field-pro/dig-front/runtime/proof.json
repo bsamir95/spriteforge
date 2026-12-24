@@ -1,0 +1,31 @@
+{
+  "sourceHash": "dbb238543b73a5b6b6639697196a4d06137d059ffb13a9af52d990bbe8ae5a1d",
+  "assetId": "919dd0e8-68a",
+  "canvas": [
+    32,
+    32
+  ],
+  "direction": "down",
+  "tags": [
+    {
+      "tag": "idle",
+      "count": 1,
+      "loop": true
+    },
+    {
+      "tag": "walk",
+      "count": 8,
+      "loop": true
+    },
+    {
+      "tag": "dig",
+      "count": 7,
+      "loop": false
+    }
+  ],
+  "frames": 16,
+  "allNativeLayerRenders": 288,
+  "portableExact": true,
+  "sourceUnchanged": true,
+  "engineParity": true
+}
