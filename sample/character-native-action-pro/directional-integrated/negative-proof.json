@@ -1,0 +1,68 @@
+{
+  "checks": [
+    {
+      "name": "tampered-proof",
+      "rejected": true,
+      "noOutput": true
+    },
+    {
+      "name": "mixed-direction",
+      "rejected": true,
+      "noOutput": true
+    },
+    {
+      "name": "wrong-facing",
+      "rejected": true,
+      "noOutput": true
+    },
+    {
+      "name": "duplicate-direction",
+      "rejected": true,
+      "noOutput": true
+    },
+    {
+      "name": "rig-conflict",
+      "rejected": true,
+      "noOutput": true
+    },
+    {
+      "name": "frame-conflict",
+      "rejected": true,
+      "noOutput": true
+    },
+    {
+      "name": "partial-export-floor-pickup",
+      "rejected": true,
+      "missing": [
+        "up"
+      ]
+    },
+    {
+      "name": "partial-export-floor-putdown",
+      "rejected": true,
+      "missing": [
+        "up"
+      ]
+    },
+    {
+      "name": "partial-export-carry-idle",
+      "rejected": true,
+      "missing": [
+        "up"
+      ]
+    },
+    {
+      "name": "partial-export-carry-walk",
+      "rejected": true,
+      "missing": [
+        "up"
+      ]
+    },
+    {
+      "name": "existing-locomotion",
+      "passed": true,
+      "frames": 168
+    }
+  ],
+  "sourceExact": true
+}

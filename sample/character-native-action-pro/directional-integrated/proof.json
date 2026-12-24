@@ -1,0 +1,344 @@
+{
+  "sourceHash": "0a5df2c912327e3d8d8b02afdecf58ac5351727dae8cb5baf0550f39936bad38",
+  "projectHash": "94eef4477aa7a1f17dceee4f8d97ff9ebb8527fad7aeddc6611131e7b374534d",
+  "group": {
+    "down": "ce1e5896-612",
+    "left": "a57422df-694",
+    "right": "d4b969d8-c34",
+    "up": "f319cc4e-311",
+    "down-left": "fd0bf0f8-166",
+    "down-right": "a329391e-27f",
+    "up-left": "d6dedca8-66e",
+    "up-right": "f90020ae-17f"
+  },
+  "oldFrames": 168,
+  "oldLayerRenders": 2688,
+  "newFrames": 168,
+  "newLayerRenders": 2856,
+  "reopenedLayers": 5691,
+  "unchangedAssets": 119,
+  "assets": 126,
+  "styleExact": true,
+  "sourceFilesExact": true,
+  "referencesExact": true,
+  "portableExact": true,
+  "engineAtlasAndMetadataExact": true,
+  "exportFrames": 336,
+  "exportClips": 52,
+  "sceneLocomotionExact": true,
+  "scenePickupCarryRuntime": false,
+  "available": {
+    "floor-pickup": [
+      "down",
+      "left",
+      "right",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ],
+    "floor-putdown": [
+      "down",
+      "left",
+      "right",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ],
+    "carry-idle": [
+      "down",
+      "left",
+      "right",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ],
+    "carry-walk": [
+      "down",
+      "left",
+      "right",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ]
+  },
+  "missing": {
+    "floor-pickup": [
+      "up"
+    ],
+    "floor-putdown": [
+      "up"
+    ],
+    "carry-idle": [
+      "up"
+    ],
+    "carry-walk": [
+      "up"
+    ]
+  },
+  "donors": {
+    "down": {
+      "donorId": "d8795d3c-e5b",
+      "donorHash": "d6df66611b74da49ac81d1b2671adaba46879f4ac989ca721cab93f78885e46e",
+      "sourceReferences": [
+        "910510d5-e09"
+      ],
+      "layerMap": {
+        "158d0d08-db6": "158d0d08-db6",
+        "d59de547-520": "d59de547-520",
+        "5c0979b1-a7f": "5c0979b1-a7f",
+        "bed04c85-d0f": "bed04c85-d0f",
+        "fa5b68ba-a3b": "fa5b68ba-a3b",
+        "48d03ad5-11e": "48d03ad5-11e",
+        "80eb3d9e-545": "80eb3d9e-545",
+        "4f2f7a4d-31f": "4f2f7a4d-31f",
+        "f327b30a-054": "f327b30a-054",
+        "27b3049c-9e5": "27b3049c-9e5",
+        "8254f809-6f8": "8254f809-6f8",
+        "57b86f69-231": "57b86f69-231",
+        "74e724b0-ad3": "74e724b0-ad3",
+        "6352a6fe-ffa": "6352a6fe-ffa",
+        "bc9c1a50-8b0": "bc9c1a50-8b0",
+        "48b8c762-b7b": "48b8c762-b7b",
+        "f11d546b-616": "f11d546b-616"
+      },
+      "old": 21,
+      "firstAction": 9,
+      "newCount": 24,
+      "baseDonorLayers": 144,
+      "actionClips": [
+        "floor-pickup",
+        "floor-putdown",
+        "carry-idle",
+        "carry-walk"
+      ],
+      "copiedBlobCount": 107
+    },
+    "right": {
+      "donorId": "9bb0963c-6d5",
+      "donorHash": "73453a91550a4b144b3a001ae96e83e5918a7ea54df0b1406b4149f859097ed9",
+      "sourceReferences": [
+        "b3ede966-a29"
+      ],
+      "layerMap": {
+        "0feed2b7-595": "0feed2b7-595",
+        "af03954a-c1a": "af03954a-c1a",
+        "99d5794a-ae4": "99d5794a-ae4",
+        "a5033e1d-477": "a5033e1d-477",
+        "026bcd3a-e50": "026bcd3a-e50",
+        "fb420ade-67f": "fb420ade-67f",
+        "e1e38721-33e": "e1e38721-33e",
+        "23442024-e5a": "23442024-e5a",
+        "9b921dc3-775": "9b921dc3-775",
+        "5c87fa91-429": "5c87fa91-429",
+        "a335a97c-2ce": "a335a97c-2ce",
+        "262223e1-456": "262223e1-456",
+        "ab00b6a1-e59": "ab00b6a1-e59",
+        "ba9fb6bd-ff0": "ba9fb6bd-ff0",
+        "a51104c9-410": "a51104c9-410",
+        "4ec31874-af3": "4ec31874-af3",
+        "4983632f-26b": "4983632f-26b"
+      },
+      "old": 21,
+      "firstAction": 9,
+      "newCount": 24,
+      "baseDonorLayers": 144,
+      "actionClips": [
+        "floor-pickup",
+        "floor-putdown",
+        "carry-idle",
+        "carry-walk"
+      ],
+      "copiedBlobCount": 103
+    },
+    "left": {
+      "donorId": "0de7691b-b30",
+      "donorHash": "8bf2a7ca01bcdf89df9e15bda63d8c54d5ccf7563d393c61d3ef4a50f1e67fae",
+      "sourceReferences": [
+        "b0e2cd6c-53c"
+      ],
+      "layerMap": {
+        "bba046d2-5e6": "bba046d2-5e6",
+        "c8e338b6-944": "c8e338b6-944",
+        "5359e8c0-8bc": "5359e8c0-8bc",
+        "3a5221a1-d9a": "3a5221a1-d9a",
+        "65a4dca7-37a": "65a4dca7-37a",
+        "8e28bd72-15f": "8e28bd72-15f",
+        "3c6c777a-a61": "3c6c777a-a61",
+        "51b51210-584": "51b51210-584",
+        "7f199105-1bd": "7f199105-1bd",
+        "e5c54dcf-815": "e5c54dcf-815",
+        "12d1acbb-9e9": "12d1acbb-9e9",
+        "4753a56f-41e": "4753a56f-41e",
+        "b7ec6950-347": "b7ec6950-347",
+        "b103d5fa-e93": "b103d5fa-e93",
+        "aa91c224-d84": "aa91c224-d84",
+        "83e2a992-a32": "83e2a992-a32",
+        "758bede8-084": "758bede8-084"
+      },
+      "old": 21,
+      "firstAction": 9,
+      "newCount": 24,
+      "baseDonorLayers": 144,
+      "actionClips": [
+        "floor-pickup",
+        "floor-putdown",
+        "carry-idle",
+        "carry-walk"
+      ],
+      "copiedBlobCount": 103
+    },
+    "down-left": {
+      "donorId": "2edeea13-af5",
+      "donorHash": "5d8bf9997502ec7961ff31309f32c52569bdea015768b64e028ce9c1a6a2f6da",
+      "sourceReferences": [
+        "5099603a-121"
+      ],
+      "layerMap": {
+        "404633b3-c8b": "404633b3-c8b",
+        "34441e9c-2dc": "34441e9c-2dc",
+        "712292a0-309": "712292a0-309",
+        "3edecc0b-184": "3edecc0b-184",
+        "ec6a9aa7-a61": "ec6a9aa7-a61",
+        "3fc995dd-2c9": "3fc995dd-2c9",
+        "cd35e6b0-87e": "cd35e6b0-87e",
+        "43cecad6-01d": "43cecad6-01d",
+        "ecf2a070-df0": "ecf2a070-df0",
+        "970ea829-ca6": "970ea829-ca6",
+        "873a8697-729": "873a8697-729",
+        "6a7f9cb1-2ad": "6a7f9cb1-2ad",
+        "aee8c943-fd3": "aee8c943-fd3",
+        "03ae2f9f-72a": "03ae2f9f-72a",
+        "1df99ced-3ad": "1df99ced-3ad",
+        "ee4c0d25-565": "ee4c0d25-565",
+        "a2099949-4a3": "a2099949-4a3"
+      },
+      "old": 21,
+      "firstAction": 9,
+      "newCount": 24,
+      "baseDonorLayers": 144,
+      "actionClips": [
+        "floor-pickup",
+        "floor-putdown",
+        "carry-idle",
+        "carry-walk"
+      ],
+      "copiedBlobCount": 108
+    },
+    "down-right": {
+      "donorId": "8feb571a-e19",
+      "donorHash": "dc7fccf9e396c76396338aca7a008d263940dfbb0b7f7d9afcb15977cdac1cbb",
+      "sourceReferences": [
+        "6cf77d74-ddb"
+      ],
+      "layerMap": {
+        "43eedb33-ff1": "43eedb33-ff1",
+        "70bce75c-dc6": "70bce75c-dc6",
+        "a1a51f7f-01f": "a1a51f7f-01f",
+        "722be0bd-f73": "722be0bd-f73",
+        "70ef907c-760": "70ef907c-760",
+        "6cccbed0-d31": "6cccbed0-d31",
+        "7209e5e8-11e": "7209e5e8-11e",
+        "ad02b62c-3e4": "ad02b62c-3e4",
+        "ffb13f9f-9eb": "ffb13f9f-9eb",
+        "0aaa7c8a-7c9": "0aaa7c8a-7c9",
+        "da91ca51-1ca": "da91ca51-1ca",
+        "0237868c-54a": "0237868c-54a",
+        "5923cfa6-c7d": "5923cfa6-c7d",
+        "89bcc832-571": "89bcc832-571",
+        "4b74cbb0-f1f": "4b74cbb0-f1f",
+        "626f1108-35f": "626f1108-35f",
+        "49fe6b52-798": "49fe6b52-798"
+      },
+      "old": 21,
+      "firstAction": 9,
+      "newCount": 24,
+      "baseDonorLayers": 144,
+      "actionClips": [
+        "floor-pickup",
+        "floor-putdown",
+        "carry-idle",
+        "carry-walk"
+      ],
+      "copiedBlobCount": 108
+    },
+    "up-left": {
+      "donorId": "f970feaa-791",
+      "donorHash": "bbbe04bfd9ae11efb6df7173878bf5cceed7536756ea6498d5574d9ef0388b4d",
+      "sourceReferences": [
+        "420f12e6-4c0"
+      ],
+      "layerMap": {
+        "beba73ea-343": "beba73ea-343",
+        "474d396a-856": "474d396a-856",
+        "6ce1e7df-6c4": "6ce1e7df-6c4",
+        "b4401142-2d6": "b4401142-2d6",
+        "ecfeafe7-b6e": "ecfeafe7-b6e",
+        "c5d30c02-985": "c5d30c02-985",
+        "d9343272-72d": "d9343272-72d",
+        "f299cb70-a2d": "f299cb70-a2d",
+        "839098ab-d9c": "839098ab-d9c",
+        "3ce5c43b-ee8": "3ce5c43b-ee8",
+        "3a8df11f-f39": "3a8df11f-f39",
+        "4150d1dd-226": "4150d1dd-226",
+        "d4a68378-8a5": "d4a68378-8a5",
+        "ed0657d0-048": "ed0657d0-048",
+        "5976af81-de4": "5976af81-de4",
+        "eeeb79a3-d9f": "eeeb79a3-d9f",
+        "cb13f5aa-1f6": "cb13f5aa-1f6"
+      },
+      "old": 21,
+      "firstAction": 9,
+      "newCount": 24,
+      "baseDonorLayers": 144,
+      "actionClips": [
+        "floor-pickup",
+        "floor-putdown",
+        "carry-idle",
+        "carry-walk"
+      ],
+      "copiedBlobCount": 101
+    },
+    "up-right": {
+      "donorId": "730f2214-4da",
+      "donorHash": "8755761f363206b606582291afa7837fc25aed1f5d58ca22de4e6a0d6c4c8f51",
+      "sourceReferences": [
+        "6981db62-82b"
+      ],
+      "layerMap": {
+        "33004aaa-779": "33004aaa-779",
+        "987b1df9-e1c": "987b1df9-e1c",
+        "dac288e5-dec": "dac288e5-dec",
+        "a1244c36-a00": "a1244c36-a00",
+        "80d04c38-337": "80d04c38-337",
+        "52d0fec5-7a7": "52d0fec5-7a7",
+        "11a53ab7-84c": "11a53ab7-84c",
+        "e3b34027-0f8": "e3b34027-0f8",
+        "dc9d9ba7-8a9": "dc9d9ba7-8a9",
+        "5f2dad55-295": "5f2dad55-295",
+        "a62d4a2f-0a2": "a62d4a2f-0a2",
+        "d847d9f4-772": "d847d9f4-772",
+        "ac185b60-03f": "ac185b60-03f",
+        "46ebf7d0-2cb": "46ebf7d0-2cb",
+        "fcbc53c0-954": "fcbc53c0-954",
+        "3854afd4-345": "3854afd4-345",
+        "03094a28-457": "03094a28-457"
+      },
+      "old": 21,
+      "firstAction": 9,
+      "newCount": 24,
+      "baseDonorLayers": 144,
+      "actionClips": [
+        "floor-pickup",
+        "floor-putdown",
+        "carry-idle",
+        "carry-walk"
+      ],
+      "copiedBlobCount": 102
+    }
+  },
+  "scope": "Verified native same-actor fixture integration, not cross-rig retarget or complete gameplay pickup/carry; partial action directions are explicitly unavailable."
+}

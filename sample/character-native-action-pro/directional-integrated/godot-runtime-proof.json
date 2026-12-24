@@ -1,0 +1,920 @@
+{
+	"allActualPlayback": true,
+	"allAtlasVisibleRGBA": true,
+	"clipCount": 52,
+	"clips": [
+		{
+			"clip": "clip_12_ce1e5896-612_idle",
+			"direction": "down",
+			"durationMs": 1570.0,
+			"events": [],
+			"frames": 5,
+			"loop": true,
+			"tag": "idle",
+			"visited": 5
+		},
+		{
+			"clip": "clip_12_ce1e5896-612_walk",
+			"direction": "down",
+			"durationMs": 800.0,
+			"events": [],
+			"frames": 8,
+			"loop": true,
+			"tag": "walk",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_ce1e5896-612_run",
+			"direction": "down",
+			"durationMs": 520.0,
+			"events": [
+				{
+					"event": "run_contact_left",
+					"position": 0
+				},
+				{
+					"event": "",
+					"position": 1
+				},
+				{
+					"event": "",
+					"position": 2
+				},
+				{
+					"event": "",
+					"position": 3
+				},
+				{
+					"event": "run_contact_right",
+					"position": 4
+				},
+				{
+					"event": "",
+					"position": 5
+				},
+				{
+					"event": "",
+					"position": 6
+				},
+				{
+					"event": "",
+					"position": 7
+				}
+			],
+			"frames": 8,
+			"loop": true,
+			"tag": "run",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_ce1e5896-612_floor-pickup",
+			"direction": "down",
+			"durationMs": 1110.0,
+			"events": [
+				{
+					"event": "crate_grasp",
+					"position": 3
+				},
+				{
+					"event": "crate_lifted",
+					"position": 4
+				}
+			],
+			"frames": 7,
+			"loop": false,
+			"tag": "floor-pickup",
+			"visited": 7
+		},
+		{
+			"clip": "clip_12_ce1e5896-612_floor-putdown",
+			"direction": "down",
+			"durationMs": 780.0,
+			"events": [
+				{
+					"event": "crate_grounded",
+					"position": 2
+				},
+				{
+					"event": "crate_release",
+					"position": 3
+				}
+			],
+			"frames": 5,
+			"loop": false,
+			"tag": "floor-putdown",
+			"visited": 5
+		},
+		{
+			"clip": "clip_12_ce1e5896-612_carry-idle",
+			"direction": "down",
+			"durationMs": 720.0,
+			"events": [],
+			"frames": 4,
+			"loop": true,
+			"tag": "carry-idle",
+			"visited": 4
+		},
+		{
+			"clip": "clip_12_ce1e5896-612_carry-walk",
+			"direction": "down",
+			"durationMs": 1000.0,
+			"events": [],
+			"frames": 8,
+			"loop": true,
+			"tag": "carry-walk",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_a57422df-694_idle",
+			"direction": "left",
+			"durationMs": 1570.0,
+			"events": [],
+			"frames": 5,
+			"loop": true,
+			"tag": "idle",
+			"visited": 5
+		},
+		{
+			"clip": "clip_12_a57422df-694_walk",
+			"direction": "left",
+			"durationMs": 800.0,
+			"events": [],
+			"frames": 8,
+			"loop": true,
+			"tag": "walk",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_a57422df-694_run",
+			"direction": "left",
+			"durationMs": 520.0,
+			"events": [
+				{
+					"event": "run_contact_left",
+					"position": 0
+				},
+				{
+					"event": "",
+					"position": 1
+				},
+				{
+					"event": "",
+					"position": 2
+				},
+				{
+					"event": "",
+					"position": 3
+				},
+				{
+					"event": "run_contact_right",
+					"position": 4
+				},
+				{
+					"event": "",
+					"position": 5
+				},
+				{
+					"event": "",
+					"position": 6
+				},
+				{
+					"event": "",
+					"position": 7
+				}
+			],
+			"frames": 8,
+			"loop": true,
+			"tag": "run",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_a57422df-694_floor-pickup",
+			"direction": "left",
+			"durationMs": 1110.0,
+			"events": [
+				{
+					"event": "crate_grasp",
+					"position": 3
+				},
+				{
+					"event": "crate_lifted",
+					"position": 4
+				}
+			],
+			"frames": 7,
+			"loop": false,
+			"tag": "floor-pickup",
+			"visited": 7
+		},
+		{
+			"clip": "clip_12_a57422df-694_floor-putdown",
+			"direction": "left",
+			"durationMs": 780.0,
+			"events": [
+				{
+					"event": "crate_grounded",
+					"position": 2
+				},
+				{
+					"event": "crate_release",
+					"position": 3
+				}
+			],
+			"frames": 5,
+			"loop": false,
+			"tag": "floor-putdown",
+			"visited": 5
+		},
+		{
+			"clip": "clip_12_a57422df-694_carry-idle",
+			"direction": "left",
+			"durationMs": 720.0,
+			"events": [],
+			"frames": 4,
+			"loop": true,
+			"tag": "carry-idle",
+			"visited": 4
+		},
+		{
+			"clip": "clip_12_a57422df-694_carry-walk",
+			"direction": "left",
+			"durationMs": 1000.0,
+			"events": [],
+			"frames": 8,
+			"loop": true,
+			"tag": "carry-walk",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_d4b969d8-c34_idle",
+			"direction": "right",
+			"durationMs": 1570.0,
+			"events": [],
+			"frames": 5,
+			"loop": true,
+			"tag": "idle",
+			"visited": 5
+		},
+		{
+			"clip": "clip_12_d4b969d8-c34_walk",
+			"direction": "right",
+			"durationMs": 800.0,
+			"events": [],
+			"frames": 8,
+			"loop": true,
+			"tag": "walk",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_d4b969d8-c34_run",
+			"direction": "right",
+			"durationMs": 520.0,
+			"events": [
+				{
+					"event": "run_contact_left",
+					"position": 0
+				},
+				{
+					"event": "",
+					"position": 1
+				},
+				{
+					"event": "",
+					"position": 2
+				},
+				{
+					"event": "",
+					"position": 3
+				},
+				{
+					"event": "run_contact_right",
+					"position": 4
+				},
+				{
+					"event": "",
+					"position": 5
+				},
+				{
+					"event": "",
+					"position": 6
+				},
+				{
+					"event": "",
+					"position": 7
+				}
+			],
+			"frames": 8,
+			"loop": true,
+			"tag": "run",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_d4b969d8-c34_floor-pickup",
+			"direction": "right",
+			"durationMs": 1110.0,
+			"events": [
+				{
+					"event": "crate_grasp",
+					"position": 3
+				},
+				{
+					"event": "crate_lifted",
+					"position": 4
+				}
+			],
+			"frames": 7,
+			"loop": false,
+			"tag": "floor-pickup",
+			"visited": 7
+		},
+		{
+			"clip": "clip_12_d4b969d8-c34_floor-putdown",
+			"direction": "right",
+			"durationMs": 780.0,
+			"events": [
+				{
+					"event": "crate_grounded",
+					"position": 2
+				},
+				{
+					"event": "crate_release",
+					"position": 3
+				}
+			],
+			"frames": 5,
+			"loop": false,
+			"tag": "floor-putdown",
+			"visited": 5
+		},
+		{
+			"clip": "clip_12_d4b969d8-c34_carry-idle",
+			"direction": "right",
+			"durationMs": 720.0,
+			"events": [],
+			"frames": 4,
+			"loop": true,
+			"tag": "carry-idle",
+			"visited": 4
+		},
+		{
+			"clip": "clip_12_d4b969d8-c34_carry-walk",
+			"direction": "right",
+			"durationMs": 1000.0,
+			"events": [],
+			"frames": 8,
+			"loop": true,
+			"tag": "carry-walk",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_f319cc4e-311_idle",
+			"direction": "up",
+			"durationMs": 1570.0,
+			"events": [],
+			"frames": 5,
+			"loop": true,
+			"tag": "idle",
+			"visited": 5
+		},
+		{
+			"clip": "clip_12_f319cc4e-311_walk",
+			"direction": "up",
+			"durationMs": 800.0,
+			"events": [],
+			"frames": 8,
+			"loop": true,
+			"tag": "walk",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_f319cc4e-311_run",
+			"direction": "up",
+			"durationMs": 520.0,
+			"events": [
+				{
+					"event": "run_contact_left",
+					"position": 0
+				},
+				{
+					"event": "",
+					"position": 1
+				},
+				{
+					"event": "",
+					"position": 2
+				},
+				{
+					"event": "",
+					"position": 3
+				},
+				{
+					"event": "run_contact_right",
+					"position": 4
+				},
+				{
+					"event": "",
+					"position": 5
+				},
+				{
+					"event": "",
+					"position": 6
+				},
+				{
+					"event": "",
+					"position": 7
+				}
+			],
+			"frames": 8,
+			"loop": true,
+			"tag": "run",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_fd0bf0f8-166_idle",
+			"direction": "down-left",
+			"durationMs": 1570.0,
+			"events": [],
+			"frames": 5,
+			"loop": true,
+			"tag": "idle",
+			"visited": 5
+		},
+		{
+			"clip": "clip_12_fd0bf0f8-166_walk",
+			"direction": "down-left",
+			"durationMs": 800.0,
+			"events": [],
+			"frames": 8,
+			"loop": true,
+			"tag": "walk",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_fd0bf0f8-166_run",
+			"direction": "down-left",
+			"durationMs": 520.0,
+			"events": [
+				{
+					"event": "run_contact_left",
+					"position": 0
+				},
+				{
+					"event": "",
+					"position": 1
+				},
+				{
+					"event": "",
+					"position": 2
+				},
+				{
+					"event": "",
+					"position": 3
+				},
+				{
+					"event": "run_contact_right",
+					"position": 4
+				},
+				{
+					"event": "",
+					"position": 5
+				},
+				{
+					"event": "",
+					"position": 6
+				},
+				{
+					"event": "",
+					"position": 7
+				}
+			],
+			"frames": 8,
+			"loop": true,
+			"tag": "run",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_fd0bf0f8-166_floor-pickup",
+			"direction": "down-left",
+			"durationMs": 1110.0,
+			"events": [
+				{
+					"event": "crate_grasp",
+					"position": 3
+				},
+				{
+					"event": "crate_lifted",
+					"position": 4
+				}
+			],
+			"frames": 7,
+			"loop": false,
+			"tag": "floor-pickup",
+			"visited": 7
+		},
+		{
+			"clip": "clip_12_fd0bf0f8-166_floor-putdown",
+			"direction": "down-left",
+			"durationMs": 780.0,
+			"events": [
+				{
+					"event": "crate_grounded",
+					"position": 2
+				},
+				{
+					"event": "crate_release",
+					"position": 3
+				}
+			],
+			"frames": 5,
+			"loop": false,
+			"tag": "floor-putdown",
+			"visited": 5
+		},
+		{
+			"clip": "clip_12_fd0bf0f8-166_carry-idle",
+			"direction": "down-left",
+			"durationMs": 720.0,
+			"events": [],
+			"frames": 4,
+			"loop": true,
+			"tag": "carry-idle",
+			"visited": 4
+		},
+		{
+			"clip": "clip_12_fd0bf0f8-166_carry-walk",
+			"direction": "down-left",
+			"durationMs": 1000.0,
+			"events": [],
+			"frames": 8,
+			"loop": true,
+			"tag": "carry-walk",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_a329391e-27f_idle",
+			"direction": "down-right",
+			"durationMs": 1570.0,
+			"events": [],
+			"frames": 5,
+			"loop": true,
+			"tag": "idle",
+			"visited": 5
+		},
+		{
+			"clip": "clip_12_a329391e-27f_walk",
+			"direction": "down-right",
+			"durationMs": 800.0,
+			"events": [],
+			"frames": 8,
+			"loop": true,
+			"tag": "walk",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_a329391e-27f_run",
+			"direction": "down-right",
+			"durationMs": 520.0,
+			"events": [
+				{
+					"event": "run_contact_left",
+					"position": 0
+				},
+				{
+					"event": "",
+					"position": 1
+				},
+				{
+					"event": "",
+					"position": 2
+				},
+				{
+					"event": "",
+					"position": 3
+				},
+				{
+					"event": "run_contact_right",
+					"position": 4
+				},
+				{
+					"event": "",
+					"position": 5
+				},
+				{
+					"event": "",
+					"position": 6
+				},
+				{
+					"event": "",
+					"position": 7
+				}
+			],
+			"frames": 8,
+			"loop": true,
+			"tag": "run",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_a329391e-27f_floor-pickup",
+			"direction": "down-right",
+			"durationMs": 1110.0,
+			"events": [
+				{
+					"event": "crate_grasp",
+					"position": 3
+				},
+				{
+					"event": "crate_lifted",
+					"position": 4
+				}
+			],
+			"frames": 7,
+			"loop": false,
+			"tag": "floor-pickup",
+			"visited": 7
+		},
+		{
+			"clip": "clip_12_a329391e-27f_floor-putdown",
+			"direction": "down-right",
+			"durationMs": 780.0,
+			"events": [
+				{
+					"event": "crate_grounded",
+					"position": 2
+				},
+				{
+					"event": "crate_release",
+					"position": 3
+				}
+			],
+			"frames": 5,
+			"loop": false,
+			"tag": "floor-putdown",
+			"visited": 5
+		},
+		{
+			"clip": "clip_12_a329391e-27f_carry-idle",
+			"direction": "down-right",
+			"durationMs": 720.0,
+			"events": [],
+			"frames": 4,
+			"loop": true,
+			"tag": "carry-idle",
+			"visited": 4
+		},
+		{
+			"clip": "clip_12_a329391e-27f_carry-walk",
+			"direction": "down-right",
+			"durationMs": 1000.0,
+			"events": [],
+			"frames": 8,
+			"loop": true,
+			"tag": "carry-walk",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_d6dedca8-66e_idle",
+			"direction": "up-left",
+			"durationMs": 1570.0,
+			"events": [],
+			"frames": 5,
+			"loop": true,
+			"tag": "idle",
+			"visited": 5
+		},
+		{
+			"clip": "clip_12_d6dedca8-66e_walk",
+			"direction": "up-left",
+			"durationMs": 800.0,
+			"events": [],
+			"frames": 8,
+			"loop": true,
+			"tag": "walk",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_d6dedca8-66e_run",
+			"direction": "up-left",
+			"durationMs": 520.0,
+			"events": [
+				{
+					"event": "run_contact_left",
+					"position": 0
+				},
+				{
+					"event": "",
+					"position": 1
+				},
+				{
+					"event": "",
+					"position": 2
+				},
+				{
+					"event": "",
+					"position": 3
+				},
+				{
+					"event": "run_contact_right",
+					"position": 4
+				},
+				{
+					"event": "",
+					"position": 5
+				},
+				{
+					"event": "",
+					"position": 6
+				},
+				{
+					"event": "",
+					"position": 7
+				}
+			],
+			"frames": 8,
+			"loop": true,
+			"tag": "run",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_d6dedca8-66e_floor-pickup",
+			"direction": "up-left",
+			"durationMs": 1110.0,
+			"events": [
+				{
+					"event": "crate_grasp",
+					"position": 3
+				},
+				{
+					"event": "crate_lifted",
+					"position": 4
+				}
+			],
+			"frames": 7,
+			"loop": false,
+			"tag": "floor-pickup",
+			"visited": 7
+		},
+		{
+			"clip": "clip_12_d6dedca8-66e_floor-putdown",
+			"direction": "up-left",
+			"durationMs": 780.0,
+			"events": [
+				{
+					"event": "crate_grounded",
+					"position": 2
+				},
+				{
+					"event": "crate_release",
+					"position": 3
+				}
+			],
+			"frames": 5,
+			"loop": false,
+			"tag": "floor-putdown",
+			"visited": 5
+		},
+		{
+			"clip": "clip_12_d6dedca8-66e_carry-idle",
+			"direction": "up-left",
+			"durationMs": 720.0,
+			"events": [],
+			"frames": 4,
+			"loop": true,
+			"tag": "carry-idle",
+			"visited": 4
+		},
+		{
+			"clip": "clip_12_d6dedca8-66e_carry-walk",
+			"direction": "up-left",
+			"durationMs": 1000.0,
+			"events": [],
+			"frames": 8,
+			"loop": true,
+			"tag": "carry-walk",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_f90020ae-17f_idle",
+			"direction": "up-right",
+			"durationMs": 1570.0,
+			"events": [],
+			"frames": 5,
+			"loop": true,
+			"tag": "idle",
+			"visited": 5
+		},
+		{
+			"clip": "clip_12_f90020ae-17f_walk",
+			"direction": "up-right",
+			"durationMs": 800.0,
+			"events": [],
+			"frames": 8,
+			"loop": true,
+			"tag": "walk",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_f90020ae-17f_run",
+			"direction": "up-right",
+			"durationMs": 520.0,
+			"events": [
+				{
+					"event": "run_contact_left",
+					"position": 0
+				},
+				{
+					"event": "",
+					"position": 1
+				},
+				{
+					"event": "",
+					"position": 2
+				},
+				{
+					"event": "",
+					"position": 3
+				},
+				{
+					"event": "run_contact_right",
+					"position": 4
+				},
+				{
+					"event": "",
+					"position": 5
+				},
+				{
+					"event": "",
+					"position": 6
+				},
+				{
+					"event": "",
+					"position": 7
+				}
+			],
+			"frames": 8,
+			"loop": true,
+			"tag": "run",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_f90020ae-17f_floor-pickup",
+			"direction": "up-right",
+			"durationMs": 1110.0,
+			"events": [
+				{
+					"event": "crate_grasp",
+					"position": 3
+				},
+				{
+					"event": "crate_lifted",
+					"position": 4
+				}
+			],
+			"frames": 7,
+			"loop": false,
+			"tag": "floor-pickup",
+			"visited": 7
+		},
+		{
+			"clip": "clip_12_f90020ae-17f_floor-putdown",
+			"direction": "up-right",
+			"durationMs": 780.0,
+			"events": [
+				{
+					"event": "crate_grounded",
+					"position": 2
+				},
+				{
+					"event": "crate_release",
+					"position": 3
+				}
+			],
+			"frames": 5,
+			"loop": false,
+			"tag": "floor-putdown",
+			"visited": 5
+		},
+		{
+			"clip": "clip_12_f90020ae-17f_carry-idle",
+			"direction": "up-right",
+			"durationMs": 720.0,
+			"events": [],
+			"frames": 4,
+			"loop": true,
+			"tag": "carry-idle",
+			"visited": 4
+		},
+		{
+			"clip": "clip_12_f90020ae-17f_carry-walk",
+			"direction": "up-right",
+			"durationMs": 1000.0,
+			"events": [],
+			"frames": 8,
+			"loop": true,
+			"tag": "carry-walk",
+			"visited": 8
+		}
+	],
+	"fixedFps": 60,
+	"frameCount": 336,
+	"timingExact": true
+}

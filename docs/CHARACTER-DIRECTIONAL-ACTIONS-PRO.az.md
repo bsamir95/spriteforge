@@ -24,3 +24,9 @@ Baza `ea0873d`, branch `work/character-directional-actions-pro`. Məqsəd: eyni 
 4. 1×1/1×2, fərqli bədən/gear və istiqamətlər sonra. Orc ayrıca bədən planı user təxirə salıb.
 
 Main/push/release yalnız istifadəçinin ayrıca təsdiqi ilə. Tested milestone ayrı commit, tam Git bundle ehtiyatı; test edilməmiş iş tam elan olunmur.
+
+## Yekun 7/8 master və regression
+
+- `8437f8d` arxa-sol carry, 24/24 izolə grip (12/24 görünən), 8/10 görünən dayaq, max .918px raster drift, continuous ~0; source21 exact, 6/33 real mühərrik, visual7.8.
+- `bc22575` arxa-sağ carry, ilk hold mismatch düzəldildi, exact pickup→carry; 24/24 izolə, 12/24 visible, 10/10 support max .791px, 1px margin; real 6/33. Art 7.5 — əl rəngi ilə qutunun görünən paneli bir qədər birləşir; təbii occlusion saxlanır.
+- `sample/character-native-action-pro/directional-integrated/directional-actions.spriteforge` SHA `94eef4477aa7a1f17dceee4f8d97ff9ebb8527fad7aeddc6611131e7b374534d`. 168 əvvəlki +168 yeni exact frame =336 kadr/52 klip; real Godot və Phaser actual. 2688 old +2856 new isolated layer exact, 5691 portable reopen, 119/126 other assets exact, style/ref/locomotion exact. 10 negative rejection/no partial write, 168 locomotion pass. Fixture merger default 7 accepted donors; straight up partial remains honest unavailable. No gameplay object physics, arbitrary retarget or 8/8 action claim. Full regression actual 758 total, 757 pass, 0 fail, 1 prior skip (454496ms). User-facing new board coverage and mobile CSS verified in Chromium.
