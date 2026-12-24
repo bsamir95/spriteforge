@@ -6,7 +6,7 @@ import {chromium} from 'playwright'
 import {studio} from '../sdk.js'
 import {decode} from '../core/raster.js'
 import {testServer} from './test-server.js'
-const fixture='sample/character-animation-original-pro/art',out=resolve(process.argv[2]??'output/original-character-browser')
+const fixture=process.env.SF_CHARACTER_ART_FIXTURE??'sample/character-animation-original-pro/art',out=resolve(process.argv[2]??'output/original-character-browser')
 await mkdir(out,{recursive:true})
 const source=await readFile(join(fixture,'worker-original.spriteforge'))
 const proof=JSON.parse(await readFile(join(fixture,'proof.json'),'utf8'))
