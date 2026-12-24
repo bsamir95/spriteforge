@@ -4,6 +4,7 @@ export const translations = {
   "Python analysis is unavailable. See the optional installation guide.": ["Python analizi əlçatan deyil. İstəyə bağlı quraşdırma təlimatına baxın.", "Анализ Python недоступен. См. руководство по установке."],
   "Select an asset first.": ["Əvvəlcə asset seçin.", "Сначала выберите ресурс."],
   "Local contour and frame analysis. Source pixels are not changed.": ["Lokal kontur və kadr analizi. Mənbə pikselləri dəyişdirilmir.", "Локальный анализ контура и кадров. Исходные пиксели не изменяются."],
+  "Frame": ["Kadr", "Кадр"],
   "Starting frame": ["Başlanğıc kadrı", "Начальный кадр"],
   "Frames to inspect": ["Yoxlanacaq kadrlar", "Кадры для проверки"],
   "Alpha threshold": ["Alpha həddi", "Порог альфа-канала"],

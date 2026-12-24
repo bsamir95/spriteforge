@@ -54,3 +54,10 @@ SPRITEFORGE_TEST_PYTHON="$PWD/.venv-python-analysis/bin/python" node scripts/che
 ```
 
 İkinci komanda Playwright Chromium tələb edir (`SPRITEFORGE_BROWSER_PATH` ilə mövcud executable seçilə bilər). Standart `npm test` Python olmadan da işləyir, real Python testini yalnız `SPRITEFORGE_TEST_PYTHON` göstəriləndə icra edir. Eksperimental model, PyTorch, avtomatik segmentasiya və prompt-to-asset ayrıca gələcək mərhələlərdir; əsas editor və mövcud JavaScript QA qorunur.
+
+### Faktiki pilot nəticəsi (25 dekabr 2026)
+
+- 8×8 məşq forması: 2 bağlı komponent, 1 qapalı boşluq, 20 grid kənarı; bir piksellik məqsədli horizontal sürüşmə `centroidDelta=[1,0]`, baseline dəyişmir. Alpha həddi dəyişəndə spek ayrıca düzgün seçilir. SDK/CLI/REST/compact lean MCP eyni JSON nəticəsini qaytardı; revision/blob/audit sayı dəyişmədi.
+- Əvvəlki real native 32×32 `Native-cluster herbalist Walk down` (`6daefe06-d4e`), mövcud cultivation arxivindən 8 animasiya kadrı: hər kadrda 21 rəng, bir bağlı komponent, baseline 28–29 px; ilk kadrla siluet örtüşməsi 81,79–94,29%. Bir lokal ölçüdə səkkiz kadrın bütöv analizi 278 ms (performans zəmanəti deyil). Mənbə layihə dəyişmədi. Bu fərqlərin animasiyada məqsədli olub-olmadığını insan qiymətləndirməlidir.
+- Python söndürüləndə heç bir əlavə alət/UI yoxdur; səhv interpreter konfiqurasiyası normal render-i pozmur. Actual Python-focused 3/3; browser EN1440 və AZ390, actual OpenCV cavabı; clean npm tarball 5 408 480 B (sınaq anında), default disabled, optional enabled halda quraşdırılmış CLI health/inspect, Quick Start və Godot/Phaser export yoxlanılıb. Source ZIP inventory Python fayllarını daxil edir, venv-i daxil etmir.
+- Bu, öyrədilmiş model deyil. İlk məqsəd native şəkil və animasiya ölçülərinin etibarlı ayrı backend-ə çıxarılmasıdır.

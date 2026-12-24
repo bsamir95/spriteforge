@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, rmSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
@@ -66,6 +66,20 @@ test('actual OpenCV topology and animation frame drift, SDK/CLI/REST/MCP parity,
     // A real shipped native image with many irregular contours also passes.
     const sample=call('python_analysis.inspect',{assetId:'cottage'}).analysis.frames[0]
     assert.ok(sample.visible>0&&sample.components8>0&&sample.paletteColors>0)
+    // Existing authored native character, not a newly synthesized showcase.
+    const native=new Engine(':memory:')
+    try{
+      const file=readFileSync('sample/scene-native-cultivation-pro/evidence/scene-cultivation-combined.spriteforge').toString('base64')
+      const imported=await native.execute('project.import_file',{data:file});assert.ok(imported.ok,imported.error?.message)
+      const projectId=imported.result.id,beforeNative=native.store.load(projectId)
+      const nativeReport=await native.execute('python_analysis.inspect',{projectId,assetId:'6daefe06-d4e',frames:[1,2,3,4,5,6,7,8]})
+      assert.ok(nativeReport.ok,nativeReport.error?.message)
+      const measured=nativeReport.result.analysis.frames
+      assert.deepEqual(measured.map(x=>x.baselineY),[29,29,28,28,29,29,28,28])
+      assert.ok(measured.every(x=>x.paletteColors===21&&x.components8===1))
+      assert.deepEqual(native.store.load(projectId),beforeNative)
+      console.log('Actual authored 32px herbalist: eight walk frames, 21 RGB colors each, native baseline 28–29 px, source unchanged')
+    }finally{native.store.db.close()}
   }finally{
     await client?.close();await server?.stop();sdk?.close();engine?.store.db.close()
     for(const k of ['SPRITEFORGE_PYTHON_ANALYSIS','SPRITEFORGE_PYTHON_EXECUTABLE','SPRITEFORGE_DB']){if(saved[k]===undefined)delete process.env[k];else process.env[k]=saved[k]}
