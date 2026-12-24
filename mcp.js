@@ -133,8 +133,8 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
       delete out[key]
     }
   }
-  if (['reference_style.adapt_preview','reference_repair.preview','reference_plane.preview','reference_multiface.preview'].includes(r.tool) && out) {
-    for(const key of ['before','after','changedMask']) if(typeof out[key]==='string'){
+  if (['reference_style.adapt_preview','reference_repair.preview','reference_plane.preview','reference_multiface.preview','reference_rectify.preview'].includes(r.tool) && out) {
+    for(const key of ['before','after','changedMask','sourceMask','lostMask']) if(typeof out[key]==='string'){
       content.push({type:'image',mimeType:'image/png',data:out[key]});delete out[key]
     }
   }

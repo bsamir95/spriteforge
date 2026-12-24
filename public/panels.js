@@ -48,6 +48,7 @@ import { openMaterialRamp } from './material-ramp-panel.js'
 import { openReferenceStudio } from './reference-studio-panel.js'
 import {openReferenceSegmentation,supportsReferenceSegmentation} from './reference-segmentation-panel.js'
 import {openReferenceMultiface} from './reference-multiface-panel.js'
+import {openReferenceRectify} from './reference-rectify-panel.js'
 import {openReferencePlane,supportsReferencePlane} from './reference-plane-panel.js'
 import {openReferenceRepair,supportsReferenceRepair} from './reference-repair-panel.js'
 import {openReferenceStyleAdapt,supportsReferenceStyleAdapt} from './reference-style-adapt-panel.js'
@@ -2865,6 +2866,10 @@ export async function panelAction(key, v, el) {
     case 'referenceMultiface': {
       const projectId=s.projectId
       return openReferenceMultiface({asset:a,assets:p.assets,api,change,t,getVersion:()=>s.version,sameProject:()=>s.projectId===projectId})
+    }
+    case 'referenceRectify': {
+      const projectId=s.projectId,assetId=a.id,layerId=l.id
+      return openReferenceRectify({asset:a,layer:l,api,change,t,getVersion:()=>s.version,sameTarget:()=>s.projectId===projectId&&s.id===assetId&&s.layer===layerId})
     }
     case 'referencePlane': {
       if(!supportsReferencePlane(a,l))return

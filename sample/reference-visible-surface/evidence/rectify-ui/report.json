@@ -1,0 +1,206 @@
+[
+  {
+    "width": 1440,
+    "locale": "en",
+    "source": "DCSS CC0 box right plane",
+    "sourceAnchors": [
+      [
+        19,
+        13
+      ],
+      [
+        25,
+        7
+      ],
+      [
+        19,
+        27
+      ]
+    ],
+    "output": {
+      "width": 6,
+      "height": 14
+    },
+    "metrics": {
+      "sourceTexels": 84,
+      "projectedTexels": 84,
+      "distinctSourceTexelsSampled": 84,
+      "droppedSourceTexels": 0,
+      "duplicatedSourceTexels": 0,
+      "rareColorTexelsLost": 0,
+      "sourceColors": 5,
+      "projectedColors": 5,
+      "entireColorsLost": 0,
+      "lostColorSummary": [],
+      "lostColorOmitted": 0,
+      "colorsOutsideProjectPalette": 5,
+      "newColors": 0,
+      "sourceBounds": {
+        "x": 19,
+        "y": 7,
+        "w": 6,
+        "h": 19
+      },
+      "lostSourceBounds": null,
+      "boundaryCenters": 6,
+      "nearestTies": 78,
+      "adjustedSamples": 84,
+      "transparentHoles": 0
+    },
+    "metadataNeedsReview": true,
+    "consentInvalidated": true,
+    "sourceUnchanged": true,
+    "oneUndo": true,
+    "lossProof": {
+      "entireColorLossRefused": true,
+      "resampled": {
+        "sourceTexels": 84,
+        "projectedTexels": 84,
+        "distinctSourceTexelsSampled": 74,
+        "droppedSourceTexels": 10,
+        "duplicatedSourceTexels": 10,
+        "rareColorTexelsLost": 0,
+        "sourceColors": 5,
+        "projectedColors": 5,
+        "entireColorsLost": 0,
+        "lostColorSummary": [
+          {
+            "color": "#303030",
+            "sourceTexels": 45,
+            "lostTexels": 3,
+            "projectedTexels": 46
+          },
+          {
+            "color": "#404040",
+            "sourceTexels": 12,
+            "lostTexels": 3,
+            "projectedTexels": 11
+          },
+          {
+            "color": "#505050",
+            "sourceTexels": 5,
+            "lostTexels": 3,
+            "projectedTexels": 2
+          },
+          {
+            "color": "#202020",
+            "sourceTexels": 21,
+            "lostTexels": 1,
+            "projectedTexels": 24
+          }
+        ],
+        "lostColorOmitted": 0,
+        "colorsOutsideProjectPalette": 5,
+        "newColors": 0,
+        "sourceBounds": {
+          "x": 19,
+          "y": 7,
+          "w": 6,
+          "h": 19
+        },
+        "lostSourceBounds": {
+          "x": 19,
+          "y": 7,
+          "w": 6,
+          "h": 13
+        },
+        "boundaryCenters": 6,
+        "nearestTies": 11,
+        "adjustedSamples": 14,
+        "transparentHoles": 0
+      },
+      "expanded": {
+        "sourceTexels": 84,
+        "projectedTexels": 98,
+        "distinctSourceTexelsSampled": 82,
+        "droppedSourceTexels": 2,
+        "duplicatedSourceTexels": 16,
+        "rareColorTexelsLost": 0,
+        "sourceColors": 5,
+        "projectedColors": 5,
+        "entireColorsLost": 0,
+        "lostColorSummary": [
+          {
+            "color": "#505050",
+            "sourceTexels": 5,
+            "lostTexels": 2,
+            "projectedTexels": 3
+          }
+        ],
+        "lostColorOmitted": 0,
+        "colorsOutsideProjectPalette": 5,
+        "newColors": 0,
+        "sourceBounds": {
+          "x": 19,
+          "y": 7,
+          "w": 6,
+          "h": 19
+        },
+        "lostSourceBounds": {
+          "x": 19,
+          "y": 11,
+          "w": 2,
+          "h": 2
+        },
+        "boundaryCenters": 6,
+        "nearestTies": 13,
+        "adjustedSamples": 17,
+        "transparentHoles": 0
+      }
+    }
+  },
+  {
+    "width": 390,
+    "locale": "az",
+    "source": "DCSS CC0 box right plane",
+    "sourceAnchors": [
+      [
+        19,
+        13
+      ],
+      [
+        25,
+        7
+      ],
+      [
+        19,
+        27
+      ]
+    ],
+    "output": {
+      "width": 6,
+      "height": 14
+    },
+    "metrics": {
+      "sourceTexels": 84,
+      "projectedTexels": 84,
+      "distinctSourceTexelsSampled": 84,
+      "droppedSourceTexels": 0,
+      "duplicatedSourceTexels": 0,
+      "rareColorTexelsLost": 0,
+      "sourceColors": 5,
+      "projectedColors": 5,
+      "entireColorsLost": 0,
+      "lostColorSummary": [],
+      "lostColorOmitted": 0,
+      "colorsOutsideProjectPalette": 5,
+      "newColors": 0,
+      "sourceBounds": {
+        "x": 19,
+        "y": 7,
+        "w": 6,
+        "h": 19
+      },
+      "lostSourceBounds": null,
+      "boundaryCenters": 6,
+      "nearestTies": 78,
+      "adjustedSamples": 84,
+      "transparentHoles": 0
+    },
+    "metadataNeedsReview": true,
+    "consentInvalidated": true,
+    "sourceUnchanged": true,
+    "oneUndo": true,
+    "lossProof": null
+  }
+]

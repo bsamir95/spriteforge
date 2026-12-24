@@ -55,7 +55,7 @@ export function openReferenceStudio({asset,layer,assets,go,t=translate}) {
     ['Protected areas','protectedRegions',editable],
   ])
   step('Review the edit at 1×','Preview the result first and save an editable copy if you like it.',[
-    ['Project one visible flat face','referencePlane',supportsReferencePlane(asset,layer)],['Assemble three visible faces','referenceMultiface',supportsReferenceMultiface(assets)],['Repair missing pixels from matching part','referenceRepair',supportsReferenceRepair(asset,layer)],['Separate and reshape','referenceReshape',selected&&supportsReferenceComponent(asset,layer)],
+    ['Project one visible flat face','referencePlane',supportsReferencePlane(asset,layer)],['Rectify one visible flat face','referenceRectify',supportsReferencePlane(asset,layer)],['Assemble three visible faces','referenceMultiface',supportsReferenceMultiface(assets)],['Repair missing pixels from matching part','referenceRepair',supportsReferenceRepair(asset,layer)],['Separate and reshape','referenceReshape',selected&&supportsReferenceComponent(asset,layer)],
     ['Reshape component','componentReshape',selected&&supportsComponentReshape(asset,layer)],['Material tones','materialRamp',selected],['Match several parts to project style','referenceStyleParts',raster&&asset.layers?.length>=2],['Adapt full material tones','referenceStyleAdapt',supportsReferenceStyleAdapt(asset)],['Inspect project style fit','referenceStyleFit',supportsReferenceStyleFit(asset)],['Detail contrast','detailContrast',selected],['Material finish','materialFinish',selected],
   ])
   step('Save or export','Keep the editable project or export the current sprite as PNG.',[['Export asset','export',!!asset],['Download editable project','saveProjectFile',!!asset]])
