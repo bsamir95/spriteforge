@@ -23,7 +23,10 @@ function stats(r){
  for(let y=0;y<r.h;y++)for(let x=0;x<r.w;x++){let p=(y*r.w+x)*4,a=r.data[p+3];if(a===0)continue;active.push(p/4);if(a!==255)partial++;colors.add(r.data.subarray(p,p+3).toString('hex'));if(x===0||x===r.w-1||y===0||y===r.h-1)touchesEdge++}
  const cells=new Set(active),components=[]
  for(const i of active){if(seen.has(i))continue;const q=[i];seen.add(i);for(let z=0;z<q.length;z++){const j=q[z],x=j%r.w,y=Math.floor(j/r.w);for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const k=(y+dy)*r.w+x+dx;if(x+dx<0||x+dx>=r.w||!cells.has(k)||seen.has(k))continue;seen.add(k);q.push(k)}}components.push(q.length)}
- return {opaque:active.length,bounds:bounds(r),components:components.sort((a,b)=>b-a),partial,touchesEdge,colors:[...colors].sort()}
+ // 4-connectivity of background; count enclosed transparent holes separately.
+ const exterior=new Set(),q=[];for(let y=0;y<r.h;y++)for(let x=0;x<r.w;x++){let i=y*r.w+x;if((x===0||y===0||x===r.w-1||y===r.h-1)&&!cells.has(i)){q.push(i);exterior.add(i)}}
+ for(let z=0;z<q.length;z++){const j=q[z],x=j%r.w,y=Math.floor(j/r.w);for(const [dx,dy] of [[-1,0],[1,0],[0,-1],[0,1]]){if(x+dx<0||x+dx>=r.w||y+dy<0||y+dy>=r.h)continue;const k=(y+dy)*r.w+x+dx;if(!cells.has(k)&&!exterior.has(k)){exterior.add(k);q.push(k)}}}
+ return {opaque:active.length,bounds:bounds(r),components:components.sort((a,b)=>b-a),enclosedTransparentPixels:r.w*r.h-active.length-exterior.size,partial,touchesEdge,colors:[...colors].sort()}
 }
 const records=[]
 for(const profile of proof.profiles){
@@ -35,7 +38,7 @@ for(const profile of proof.profiles){
   const id=pp.group.mannequin.set[d],a=()=>e.store.load(pid).p.assets[id],rest=pp.group.mannequin.views[d].joints,orig=a(),origStats=stats(e.store.render(orig,0)),sourceColors=new Set(orig.layers.flatMap(l=>stats(e.store.render(orig,0,l.id)).colors))
   // Duplicate before posing, preserve the unchanged neutral frame content in source project.
   for(let i=1;i<recipe.frameCount;i++)go('timeline.frame',{assetId:id,index:i-1,action:'duplicate'})
-  const frames=[],bootHistory={},hashes=[]
+  const frames=[],bootHistory={},bootOrigins={},hashes=[]
   for(const f of recipe.views[d].frames){
    go('timeline.frame',{assetId:id,index:f.index,action:'update',tag:'walk-study',duration:recipe.frameMs})
    go('workflow.batch',{steps:poseSteps(a(),rest,f.joints,f.index)})
@@ -52,8 +55,12 @@ for(const profile of proof.profiles){
     const avg=sole.length?[sole.reduce((p,c)=>p+c[0],0)/sole.length,sole[0][1]]:null
     const absolute=avg?.map((x,i)=>x+f.projectedWorld[i]),support=f.contacts[side].support
     const drift=support&&bootHistory[side]&&absolute?dist(absolute,bootHistory[side]):null
+    if(support&&absolute&&!bootOrigins[side])bootOrigins[side]=absolute
+    const cumulativeDrift=support&&absolute&&bootOrigins[side]?dist(absolute,bootOrigins[side]):null
+    if(!support)delete bootOrigins[side]
+    const matchingCompositePixels=sole.filter(([x,y])=>{const i=(y*boot.w+x)*4;return rendered.data.subarray(i,i+4).equals(boot.data.subarray(i,i+4))}).length
     if(support&&absolute)bootHistory[side]=absolute;else delete bootHistory[side]
-    boots[side]={support,solePixels:sole,absoluteCentroid: absolute??null,adjacentSupportDrift:drift,opaque:s.opaque}
+    boots[side]={support,solePixels:sole,absoluteCentroid: absolute??null,adjacentSupportDrift:drift,driftFromContact:cumulativeDrift,matchingCompositeSolePixels:matchingCompositePixels,opaque:s.opaque,components:s.components}
    }
    frames.push({index:f.index,phase:f.phase,hash,stats:frameStats,boots})
   }
@@ -61,8 +68,8 @@ for(const profile of proof.profiles){
  }
  put(record.sheet,png(sheet))
  record.sourceProtected=sha(read(pp.projectFile))===sourceHash
- record.summary={frames:recipe.frameCount*4,frameArtifacts:Object.values(record.directions).flatMap(v=>v.frames).filter(f=>f.stats.components.length>1).length,edgeTouchedFrames:Object.values(record.directions).flatMap(v=>v.frames).filter(f=>f.stats.touchesEdge>0).length,missingBootFrames:Object.values(record.directions).flatMap(v=>v.frames).filter(f=>Object.values(f.boots).some(b=>b.opaque===0)).length,maxAdjacentBootDrift:Math.max(0,...Object.values(record.directions).flatMap(v=>v.frames.flatMap(f=>Object.values(f.boots).map(b=>b.adjacentSupportDrift??0))))}
- records.push(record);console.log(profile.id,JSON.stringify(record.summary),'distinct',Object.fromEntries(Object.entries(record.directions).map(([k,v])=>[k,v.distinctFrames])))
+ record.summary={frames:recipe.frameCount*4,frameArtifacts:Object.values(record.directions).flatMap(v=>v.frames).filter(f=>f.stats.components.length>1).length,enclosedHoleFrames:Object.values(record.directions).flatMap(v=>v.frames).filter(f=>f.stats.enclosedTransparentPixels>0).length,edgeTouchedFrames:Object.values(record.directions).flatMap(v=>v.frames).filter(f=>f.stats.touchesEdge>0).length,missingBootFrames:Object.values(record.directions).flatMap(v=>v.frames).filter(f=>Object.values(f.boots).some(b=>b.opaque===0)).length,maxBootContactDrift:Math.max(0,...Object.values(record.directions).flatMap(v=>v.frames.flatMap(f=>Object.values(f.boots).map(b=>b.driftFromContact??0)))),maxAdjacentBootDrift:Math.max(0,...Object.values(record.directions).flatMap(v=>v.frames.flatMap(f=>Object.values(f.boots).map(b=>b.adjacentSupportDrift??0))))}
+ const exported=Buffer.from(go('project.export_file').data,'base64');record.portableProject={file:profile.id+'-walk.spriteforge',bytes:exported.length,sha256:sha(exported)};if(exported.length<=4000000){const reopened=call('project.import_file',{data:exported.toString('base64')}).id;for(const d of directions){const a=e.store.load(reopened).p.assets[pp.group.mannequin.set[d]];for(const f of record.directions[d].frames){assert.equal(sha(png(e.store.render(a,f.index))),f.hash)}}put(record.portableProject.file,exported);record.portableProject.saved=true;record.portableProject.reopenExact=true}else{record.portableProject.saved=false}records.push(record);console.log(profile.id,JSON.stringify(record.summary),'distinct',Object.fromEntries(Object.entries(record.directions).map(([k,v])=>[k,v.distinctFrames])))
  }finally{e.store.db.close()}
 }
 put('proof.json',JSON.stringify({status:'geometry and actual native raster study; not production visual acceptance',directionOrder:directions,records},null,2)+'\n')

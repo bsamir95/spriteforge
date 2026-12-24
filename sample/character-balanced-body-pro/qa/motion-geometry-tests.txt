@@ -1,9 +1,9 @@
-✔ compact-1x1 native gait geometry, deterministic and no source mutations (9.135566ms)
-✔ adult-1x2 native gait geometry, deterministic and no source mutations (7.097591ms)
-✔ adult-2x2 native gait geometry, deterministic and no source mutations (2.77484ms)
-✔ lean-2x2 native gait geometry, deterministic and no source mutations (2.169681ms)
-✔ native speeds derive from profile reach, timing and direction projection (4.216262ms)
-✔ invalid or impossible authoring rejects instead of blindly stretching (12.387071ms)
+✔ compact-1x1 native gait geometry, deterministic and no source mutations (8.489456ms)
+✔ adult-1x2 native gait geometry, deterministic and no source mutations (3.654927ms)
+✔ adult-2x2 native gait geometry, deterministic and no source mutations (1.89308ms)
+✔ lean-2x2 native gait geometry, deterministic and no source mutations (1.193407ms)
+✔ native speeds derive from profile reach, timing and direction projection (0.863162ms)
+✔ invalid or impossible authoring rejects instead of blindly stretching (5.549262ms)
 ℹ tests 6
 ℹ suites 0
 ℹ pass 6
@@ -11,4 +11,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 227.013951
+ℹ duration_ms 123.936901

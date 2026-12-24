@@ -13,7 +13,7 @@
         16,
         16
       ],
-      "sourceHash": "60ed76497a4938246be160934d74a62339b04cc264d450ced8ade574adf6c552",
+      "sourceHash": "51873f8a1ac98ccc488af42079ab9e162063174366d0cc2051dd5529d4cd5169",
       "recipe": {
         "profileId": "compact-1x1",
         "nativeCanvas": [
@@ -1655,6 +1655,7 @@
             "components": [
               105
             ],
+            "enclosedTransparentPixels": 0,
             "partial": 0,
             "touchesEdge": 0,
             "colors": [
@@ -1688,6 +1689,7 @@
                 "components": [
                   98
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -1726,7 +1728,12 @@
                     14
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 6
+                  "driftFromContact": 0,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 6,
+                  "components": [
+                    6
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -1749,7 +1756,12 @@
                     13
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 6
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 6,
+                  "components": [
+                    6
+                  ]
                 }
               }
             },
@@ -1768,6 +1780,7 @@
                 "components": [
                   104
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -1806,7 +1819,12 @@
                     14.5
                   ],
                   "adjacentSupportDrift": 0.5,
-                  "opaque": 6
+                  "driftFromContact": 0.5,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 6,
+                  "components": [
+                    6
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -1829,7 +1847,12 @@
                     14.5
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 6
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 6,
+                  "components": [
+                    6
+                  ]
                 }
               }
             },
@@ -1848,6 +1871,7 @@
                 "components": [
                   98
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -1886,7 +1910,12 @@
                     14
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 6
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 6,
+                  "components": [
+                    6
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -1909,7 +1938,12 @@
                     15
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 6
+                  "driftFromContact": 0,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 6,
+                  "components": [
+                    6
+                  ]
                 }
               }
             },
@@ -1928,6 +1962,7 @@
                 "components": [
                   104
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -1966,7 +2001,12 @@
                     15.5
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 6
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 6,
+                  "components": [
+                    6
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -1989,7 +2029,12 @@
                     15.5
                   ],
                   "adjacentSupportDrift": 0.5,
-                  "opaque": 6
+                  "driftFromContact": 0.5,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 6,
+                  "components": [
+                    6
+                  ]
                 }
               }
             }
@@ -2007,6 +2052,7 @@
             "components": [
               105
             ],
+            "enclosedTransparentPixels": 0,
             "partial": 0,
             "touchesEdge": 0,
             "colors": [
@@ -2038,6 +2084,7 @@
                 "components": [
                   98
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -2074,7 +2121,12 @@
                     13
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 6
+                  "driftFromContact": 0,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 6,
+                  "components": [
+                    6
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -2097,7 +2149,12 @@
                     14
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 6
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 6,
+                  "components": [
+                    6
+                  ]
                 }
               }
             },
@@ -2116,6 +2173,7 @@
                 "components": [
                   104
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -2152,7 +2210,12 @@
                     13.5
                   ],
                   "adjacentSupportDrift": 0.5,
-                  "opaque": 6
+                  "driftFromContact": 0.5,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 6,
+                  "components": [
+                    6
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -2175,7 +2238,12 @@
                     13.5
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 6
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 6,
+                  "components": [
+                    6
+                  ]
                 }
               }
             },
@@ -2194,6 +2262,7 @@
                 "components": [
                   98
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -2230,7 +2299,12 @@
                     13
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 6
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 6,
+                  "components": [
+                    6
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -2253,7 +2327,12 @@
                     12
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 6
+                  "driftFromContact": 0,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 6,
+                  "components": [
+                    6
+                  ]
                 }
               }
             },
@@ -2272,6 +2351,7 @@
                 "components": [
                   104
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -2308,7 +2388,12 @@
                     12.5
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 6
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 6,
+                  "components": [
+                    6
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -2331,7 +2416,12 @@
                     12.5
                   ],
                   "adjacentSupportDrift": 0.5,
-                  "opaque": 6
+                  "driftFromContact": 0.5,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 6,
+                  "components": [
+                    6
+                  ]
                 }
               }
             }
@@ -2349,6 +2439,7 @@
             "components": [
               69
             ],
+            "enclosedTransparentPixels": 2,
             "partial": 0,
             "touchesEdge": 0,
             "colors": [
@@ -2385,6 +2476,7 @@
                 "components": [
                   69
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -2426,7 +2518,12 @@
                     14
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 6
+                  "driftFromContact": 0,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 6,
+                  "components": [
+                    6
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -2449,7 +2546,12 @@
                     13
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 6
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 6,
+                  "components": [
+                    6
+                  ]
                 }
               }
             },
@@ -2468,6 +2570,7 @@
                 "components": [
                   69
                 ],
+                "enclosedTransparentPixels": 2,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -2509,7 +2612,12 @@
                     14
                   ],
                   "adjacentSupportDrift": 0.5,
-                  "opaque": 6
+                  "driftFromContact": 0.5,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 6,
+                  "components": [
+                    6
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -2532,7 +2640,12 @@
                     13
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 6
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 6,
+                  "components": [
+                    6
+                  ]
                 }
               }
             },
@@ -2551,6 +2664,7 @@
                 "components": [
                   69
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -2592,7 +2706,12 @@
                     14
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 6
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 6,
+                  "components": [
+                    6
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -2615,7 +2734,12 @@
                     13
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 6
+                  "driftFromContact": 0,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 6,
+                  "components": [
+                    6
+                  ]
                 }
               }
             },
@@ -2634,6 +2758,7 @@
                 "components": [
                   69
                 ],
+                "enclosedTransparentPixels": 2,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -2675,7 +2800,12 @@
                     14
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 6
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 6,
+                  "components": [
+                    6
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -2698,7 +2828,12 @@
                     13
                   ],
                   "adjacentSupportDrift": 0.5,
-                  "opaque": 6
+                  "driftFromContact": 0.5,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 6,
+                  "components": [
+                    6
+                  ]
                 }
               }
             }
@@ -2716,6 +2851,7 @@
             "components": [
               69
             ],
+            "enclosedTransparentPixels": 2,
             "partial": 0,
             "touchesEdge": 0,
             "colors": [
@@ -2752,6 +2888,7 @@
                 "components": [
                   71
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -2793,7 +2930,12 @@
                     14
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 6
+                  "driftFromContact": 0,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 6,
+                  "components": [
+                    6
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -2816,7 +2958,12 @@
                     13
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 6
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 6,
+                  "components": [
+                    6
+                  ]
                 }
               }
             },
@@ -2835,6 +2982,7 @@
                 "components": [
                   69
                 ],
+                "enclosedTransparentPixels": 2,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -2876,7 +3024,12 @@
                     14
                   ],
                   "adjacentSupportDrift": 0.5,
-                  "opaque": 6
+                  "driftFromContact": 0.5,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 6,
+                  "components": [
+                    6
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -2899,7 +3052,12 @@
                     13
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 6
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 6,
+                  "components": [
+                    6
+                  ]
                 }
               }
             },
@@ -2918,6 +3076,7 @@
                 "components": [
                   71
                 ],
+                "enclosedTransparentPixels": 1,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -2959,7 +3118,12 @@
                     14
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 6
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 6,
+                  "components": [
+                    6
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -2982,7 +3146,12 @@
                     13
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 6
+                  "driftFromContact": 0,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 6,
+                  "components": [
+                    6
+                  ]
                 }
               }
             },
@@ -3001,6 +3170,7 @@
                 "components": [
                   69
                 ],
+                "enclosedTransparentPixels": 2,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -3042,7 +3212,12 @@
                     14
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 6
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 6,
+                  "components": [
+                    6
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -3065,7 +3240,12 @@
                     13
                   ],
                   "adjacentSupportDrift": 0.5,
-                  "opaque": 6
+                  "driftFromContact": 0.5,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 6,
+                  "components": [
+                    6
+                  ]
                 }
               }
             }
@@ -3077,9 +3257,18 @@
       "summary": {
         "frames": 16,
         "frameArtifacts": 0,
+        "enclosedHoleFrames": 5,
         "edgeTouchedFrames": 0,
         "missingBootFrames": 0,
+        "maxBootContactDrift": 0.5,
         "maxAdjacentBootDrift": 0.5
+      },
+      "portableProject": {
+        "file": "compact-1x1-walk.spriteforge",
+        "bytes": 253439,
+        "sha256": "e6626438b37a48e024055178b1e39b6ef42a66e4471c59bf2b8517bf338b0a99",
+        "saved": true,
+        "reopenExact": true
       }
     },
     {
@@ -3088,7 +3277,7 @@
         16,
         32
       ],
-      "sourceHash": "ed3b2889df213d62098c22234b5b530a3039fb4b73c8a6b5f85b8d82792a223d",
+      "sourceHash": "b4451f387bfca313e20e7b31ef2b21ddc014bf138f938a6aa9b39da633e90266",
       "recipe": {
         "profileId": "adult-1x2",
         "nativeCanvas": [
@@ -4734,15 +4923,15 @@
                       28.5
                     ],
                     "shoulder": [
-                      12,
+                      11,
                       13.5000001
                     ],
                     "elbow": [
-                      14.68083090455981,
+                      13.68083090455981,
                       17.079545554545454
                     ],
                     "hand": [
-                      12,
+                      11,
                       21.7500001
                     ]
                   },
@@ -4760,15 +4949,15 @@
                       25.5
                     ],
                     "shoulder": [
-                      3,
+                      4,
                       13.5000001
                     ],
                     "elbow": [
-                      3,
+                      4,
                       17.62310572561766
                     ],
                     "hand": [
-                      3,
+                      4,
                       22.722125239210445
                     ]
                   }
@@ -4832,15 +5021,15 @@
                       27.75
                     ],
                     "shoulder": [
-                      12,
+                      11,
                       12.7500001
                     ],
                     "elbow": [
-                      14.372789925335397,
+                      13.372789925335397,
                       16.540760969565216
                     ],
                     "hand": [
-                      12,
+                      11,
                       21.3750001
                     ]
                   },
@@ -4858,15 +5047,15 @@
                       25.61360389693211
                     ],
                     "shoulder": [
-                      3,
+                      4,
                       12.7500001
                     ],
                     "elbow": [
-                      3,
+                      4,
                       16.87310572561766
                     ],
                     "hand": [
-                      3,
+                      4,
                       21.972125239210445
                     ]
                   }
@@ -4930,15 +5119,15 @@
                       27
                     ],
                     "shoulder": [
-                      12,
+                      11,
                       12.0000001
                     ],
                     "elbow": [
-                      14,
+                      13,
                       16.0000001
                     ],
                     "hand": [
-                      12,
+                      11,
                       21.0000001
                     ]
                   },
@@ -4956,15 +5145,15 @@
                       26.1
                     ],
                     "shoulder": [
-                      3,
+                      4,
                       12.0000001
                     ],
                     "elbow": [
-                      2.0000000000000036,
+                      3.0000000000000036,
                       16.0000001
                     ],
                     "hand": [
-                      3,
+                      4,
                       21.0000001
                     ]
                   }
@@ -5028,15 +5217,15 @@
                       26.25
                     ],
                     "shoulder": [
-                      12,
+                      11,
                       12.113603996932108
                     ],
                     "elbow": [
-                      13.515567138070763,
+                      12.515567138070763,
                       16.32110399693211
                     ],
                     "hand": [
-                      12,
+                      11,
                       21.48860399693211
                     ]
                   },
@@ -5054,15 +5243,15 @@
                       27.11360389693211
                     ],
                     "shoulder": [
-                      3,
+                      4,
                       12.113603996932108
                     ],
                     "elbow": [
-                      1.378231819965273,
+                      2.378231819965273,
                       15.904364866497327
                     ],
                     "hand": [
-                      3,
+                      4,
                       20.73860399693211
                     ]
                   }
@@ -5126,15 +5315,15 @@
                       25.5
                     ],
                     "shoulder": [
-                      12,
+                      11,
                       13.5000001
                     ],
                     "elbow": [
-                      12.722050724340546,
+                      11.722050724340546,
                       17.913461638461538
                     ],
                     "hand": [
-                      12,
+                      11,
                       23.2500001
                     ]
                   },
@@ -5152,15 +5341,15 @@
                       28.5
                     ],
                     "shoulder": [
-                      3,
+                      4,
                       13.5000001
                     ],
                     "elbow": [
-                      0.953819573243119,
+                      1.953819573243119,
                       17.079545554545454
                     ],
                     "hand": [
-                      3,
+                      4,
                       21.7500001
                     ]
                   }
@@ -5224,15 +5413,15 @@
                       25.61360389693211
                     ],
                     "shoulder": [
-                      12,
+                      11,
                       12.7500001
                     ],
                     "elbow": [
-                      13.515567138070763,
+                      12.515567138070763,
                       16.9575001
                     ],
                     "hand": [
-                      12,
+                      11,
                       22.1250001
                     ]
                   },
@@ -5250,15 +5439,15 @@
                       27.75
                     ],
                     "shoulder": [
-                      3,
+                      4,
                       12.7500001
                     ],
                     "elbow": [
-                      1.378231819965273,
+                      2.378231819965273,
                       16.540760969565216
                     ],
                     "hand": [
-                      3,
+                      4,
                       21.3750001
                     ]
                   }
@@ -5322,15 +5511,15 @@
                       26.1
                     ],
                     "shoulder": [
-                      12,
+                      11,
                       12.0000001
                     ],
                     "elbow": [
-                      14,
+                      13,
                       16.0000001
                     ],
                     "hand": [
-                      12,
+                      11,
                       21.0000001
                     ]
                   },
@@ -5348,15 +5537,15 @@
                       27
                     ],
                     "shoulder": [
-                      3,
+                      4,
                       12.0000001
                     ],
                     "elbow": [
-                      2.0000000000000036,
+                      3.0000000000000036,
                       16.0000001
                     ],
                     "hand": [
-                      3,
+                      4,
                       21.0000001
                     ]
                   }
@@ -5420,15 +5609,15 @@
                       27.11360389693211
                     ],
                     "shoulder": [
-                      12,
+                      11,
                       12.113603996932108
                     ],
                     "elbow": [
-                      14.372789925335397,
+                      13.372789925335397,
                       15.904364866497327
                     ],
                     "hand": [
-                      12,
+                      11,
                       20.73860399693211
                     ]
                   },
@@ -5446,15 +5635,15 @@
                       26.25
                     ],
                     "shoulder": [
-                      3,
+                      4,
                       12.113603996932108
                     ],
                     "elbow": [
-                      3,
+                      4,
                       16.236709622549768
                     ],
                     "hand": [
-                      3,
+                      4,
                       21.335729136142554
                     ]
                   }
@@ -5527,15 +5716,15 @@
                       25.5
                     ],
                     "shoulder": [
-                      3,
+                      4,
                       13.5000001
                     ],
                     "elbow": [
-                      3,
+                      4,
                       17.62310572561766
                     ],
                     "hand": [
-                      3,
+                      4,
                       22.722125239210445
                     ]
                   },
@@ -5553,15 +5742,15 @@
                       28.5
                     ],
                     "shoulder": [
-                      12,
+                      11,
                       13.5000001
                     ],
                     "elbow": [
-                      14.68083090455981,
+                      13.68083090455981,
                       17.079545554545454
                     ],
                     "hand": [
-                      12,
+                      11,
                       21.7500001
                     ]
                   }
@@ -5625,15 +5814,15 @@
                       26.25
                     ],
                     "shoulder": [
-                      3,
+                      4,
                       12.4800001
                     ],
                     "elbow": [
-                      3,
+                      4,
                       16.60310572561766
                     ],
                     "hand": [
-                      3,
+                      4,
                       21.702125239210446
                     ]
                   },
@@ -5651,15 +5840,15 @@
                       27.11360389693211
                     ],
                     "shoulder": [
-                      12,
+                      11,
                       12.4800001
                     ],
                     "elbow": [
-                      14.372789925335397,
+                      13.372789925335397,
                       16.270760969565217
                     ],
                     "hand": [
-                      12,
+                      11,
                       21.1050001
                     ]
                   }
@@ -5723,15 +5912,15 @@
                       27
                     ],
                     "shoulder": [
-                      3,
+                      4,
                       12.0000001
                     ],
                     "elbow": [
-                      2.0000000000000036,
+                      3.0000000000000036,
                       16.0000001
                     ],
                     "hand": [
-                      3,
+                      4,
                       21.0000001
                     ]
                   },
@@ -5749,15 +5938,15 @@
                       26.1
                     ],
                     "shoulder": [
-                      12,
+                      11,
                       12.0000001
                     ],
                     "elbow": [
-                      14,
+                      13,
                       16.0000001
                     ],
                     "hand": [
-                      12,
+                      11,
                       21.0000001
                     ]
                   }
@@ -5821,15 +6010,15 @@
                       27.75
                     ],
                     "shoulder": [
-                      3,
+                      4,
                       12.7500001
                     ],
                     "elbow": [
-                      1.378231819965273,
+                      2.378231819965273,
                       16.540760969565216
                     ],
                     "hand": [
-                      3,
+                      4,
                       21.3750001
                     ]
                   },
@@ -5847,15 +6036,15 @@
                       25.61360389693211
                     ],
                     "shoulder": [
-                      12,
+                      11,
                       12.7500001
                     ],
                     "elbow": [
-                      13.515567138070763,
+                      12.515567138070763,
                       16.9575001
                     ],
                     "hand": [
-                      12,
+                      11,
                       22.1250001
                     ]
                   }
@@ -5919,15 +6108,15 @@
                       28.5
                     ],
                     "shoulder": [
-                      3,
+                      4,
                       13.5000001
                     ],
                     "elbow": [
-                      0.953819573243119,
+                      1.953819573243119,
                       17.079545554545454
                     ],
                     "hand": [
-                      3,
+                      4,
                       21.7500001
                     ]
                   },
@@ -5945,15 +6134,15 @@
                       25.5
                     ],
                     "shoulder": [
-                      12,
+                      11,
                       13.5000001
                     ],
                     "elbow": [
-                      12.722050724340546,
+                      11.722050724340546,
                       17.913461638461538
                     ],
                     "hand": [
-                      12,
+                      11,
                       23.2500001
                     ]
                   }
@@ -6017,15 +6206,15 @@
                       27.11360389693211
                     ],
                     "shoulder": [
-                      3,
+                      4,
                       12.4800001
                     ],
                     "elbow": [
-                      1.378231819965273,
+                      2.378231819965273,
                       16.270760969565217
                     ],
                     "hand": [
-                      3,
+                      4,
                       21.1050001
                     ]
                   },
@@ -6043,15 +6232,15 @@
                       26.25
                     ],
                     "shoulder": [
-                      12,
+                      11,
                       12.4800001
                     ],
                     "elbow": [
-                      13.515567138070763,
+                      12.515567138070763,
                       16.6875001
                     ],
                     "hand": [
-                      12,
+                      11,
                       21.8550001
                     ]
                   }
@@ -6115,15 +6304,15 @@
                       26.1
                     ],
                     "shoulder": [
-                      3,
+                      4,
                       12.0000001
                     ],
                     "elbow": [
-                      2.0000000000000036,
+                      3.0000000000000036,
                       16.0000001
                     ],
                     "hand": [
-                      3,
+                      4,
                       21.0000001
                     ]
                   },
@@ -6141,15 +6330,15 @@
                       27
                     ],
                     "shoulder": [
-                      12,
+                      11,
                       12.0000001
                     ],
                     "elbow": [
-                      14,
+                      13,
                       16.0000001
                     ],
                     "hand": [
-                      12,
+                      11,
                       21.0000001
                     ]
                   }
@@ -6213,15 +6402,15 @@
                       25.61360389693211
                     ],
                     "shoulder": [
-                      3,
+                      4,
                       12.7500001
                     ],
                     "elbow": [
-                      3,
+                      4,
                       16.87310572561766
                     ],
                     "hand": [
-                      3,
+                      4,
                       21.972125239210445
                     ]
                   },
@@ -6239,15 +6428,15 @@
                       27.75
                     ],
                     "shoulder": [
-                      12,
+                      11,
                       12.7500001
                     ],
                     "elbow": [
-                      14.372789925335397,
+                      13.372789925335397,
                       16.540760969565216
                     ],
                     "hand": [
-                      12,
+                      11,
                       21.3750001
                     ]
                   }
@@ -6288,18 +6477,19 @@
       "directions": {
         "down": {
           "neutralStats": {
-            "opaque": 255,
+            "opaque": 235,
             "bounds": {
-              "x": 0,
+              "x": 1,
               "y": 3,
-              "w": 15,
+              "w": 13,
               "h": 27
             },
             "components": [
-              255
+              235
             ],
+            "enclosedTransparentPixels": 0,
             "partial": 0,
-            "touchesEdge": 2,
+            "touchesEdge": 0,
             "colors": [
               "44363a",
               "5aa9ad",
@@ -6319,20 +6509,21 @@
             {
               "index": 0,
               "phase": "contact",
-              "hash": "6eb7002ad6bcdf8830b44d1559fcda920943bbbc24cab86227bf120e9512e153",
+              "hash": "b0adb83996e14db9d267709e091f5bb7f0fe871fcbc128885160789efe4a2b22",
               "stats": {
-                "opaque": 240,
+                "opaque": 225,
                 "bounds": {
                   "x": 1,
                   "y": 5,
-                  "w": 15,
+                  "w": 14,
                   "h": 26
                 },
                 "components": [
-                  240
+                  225
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
-                "touchesEdge": 1,
+                "touchesEdge": 0,
                 "colors": [
                   "44363a",
                   "5aa9ad",
@@ -6369,7 +6560,12 @@
                     30
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": 0,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -6392,25 +6588,31 @@
                     27
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 }
               }
             },
             {
               "index": 1,
               "phase": "down",
-              "hash": "5bd058b8f65ba6568bdba791666504b67ac03efe74039be4b143aea5169f7bc0",
+              "hash": "3045c5bab3197cfb4d40d5b523b6114f83361a0256c77acfb508c053789038e0",
               "stats": {
-                "opaque": 244,
+                "opaque": 228,
                 "bounds": {
                   "x": 1,
                   "y": 4,
-                  "w": 14,
+                  "w": 13,
                   "h": 27
                 },
                 "components": [
-                  244
+                  228
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -6449,7 +6651,12 @@
                     30.75
                   ],
                   "adjacentSupportDrift": 0.75,
-                  "opaque": 10
+                  "driftFromContact": 0.75,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -6472,27 +6679,33 @@
                     28.75
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 }
               }
             },
             {
               "index": 2,
               "phase": "passing",
-              "hash": "9b01113bdb5adfa79050c40cb07d3c0ad9000a632974664e34f5908a14f4eaae",
+              "hash": "f25896755f62057d3c9c2771e20a245102a6eeec05bcfa5d59577ca5cf984c14",
               "stats": {
-                "opaque": 253,
+                "opaque": 235,
                 "bounds": {
-                  "x": 0,
+                  "x": 1,
                   "y": 3,
-                  "w": 15,
+                  "w": 13,
                   "h": 27
                 },
                 "components": [
-                  253
+                  235
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
-                "touchesEdge": 2,
+                "touchesEdge": 0,
                 "colors": [
                   "44363a",
                   "5aa9ad",
@@ -6529,7 +6742,12 @@
                     30.5
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 10
+                  "driftFromContact": 0.5,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -6552,25 +6770,31 @@
                     29.5
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 }
               }
             },
             {
               "index": 3,
               "phase": "up",
-              "hash": "e270a83a22cfaa4a487f6a113fa1aff9991fba4c8758cda26c8ce2a7181ffc4c",
+              "hash": "331440a709f362695e7a92c3d1a12622952ec0d37fb40cf5b04ea09f22b2dbc5",
               "stats": {
-                "opaque": 252,
+                "opaque": 235,
                 "bounds": {
                   "x": 0,
                   "y": 3,
-                  "w": 15,
+                  "w": 14,
                   "h": 27
                 },
                 "components": [
-                  252
+                  235
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 2,
                 "colors": [
@@ -6609,7 +6833,12 @@
                     30.25
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 10
+                  "driftFromContact": 0.25,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -6632,27 +6861,33 @@
                     31.25
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 }
               }
             },
             {
               "index": 4,
               "phase": "contact",
-              "hash": "66ee18befa716aa38b426c75fbda42e8447fecccc6a88ead856406226073d17d",
+              "hash": "8e27cf2f67f4835e37b138e77c50c3fc3e3ec612249fb270054d011f054e4c00",
               "stats": {
-                "opaque": 237,
+                "opaque": 228,
                 "bounds": {
                   "x": 0,
                   "y": 5,
-                  "w": 14,
+                  "w": 13,
                   "h": 26
                 },
                 "components": [
-                  237
+                  228
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
-                "touchesEdge": 5,
+                "touchesEdge": 3,
                 "colors": [
                   "44363a",
                   "5aa9ad",
@@ -6689,7 +6924,12 @@
                     30
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -6712,27 +6952,33 @@
                     33
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": 0,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 }
               }
             },
             {
               "index": 5,
               "phase": "down",
-              "hash": "0c6c0f0f1bc450b4992ec547cb3802dce5285f5677ecac3dc00c889972485c54",
+              "hash": "f39b63af72ec75f907093d76e779b2b36742c31df3f8d248bb14a367072babfb",
               "stats": {
-                "opaque": 249,
+                "opaque": 233,
                 "bounds": {
                   "x": 0,
                   "y": 4,
-                  "w": 15,
+                  "w": 14,
                   "h": 27
                 },
                 "components": [
-                  249
+                  233
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
-                "touchesEdge": 3,
+                "touchesEdge": 1,
                 "colors": [
                   "44363a",
                   "5aa9ad",
@@ -6769,7 +7015,12 @@
                     31.75
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -6792,27 +7043,33 @@
                     33.75
                   ],
                   "adjacentSupportDrift": 0.75,
-                  "opaque": 10
+                  "driftFromContact": 0.75,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 }
               }
             },
             {
               "index": 6,
               "phase": "passing",
-              "hash": "36c553349d8b8baf7be658deec281367d7ea66b446f0b4ba09088a8f87967d84",
+              "hash": "82c3abaeaa17bfeca74ac72856f319e2ebe0b6012c957f82c846fcf1cf6692d6",
               "stats": {
-                "opaque": 254,
+                "opaque": 234,
                 "bounds": {
-                  "x": 0,
+                  "x": 1,
                   "y": 3,
-                  "w": 15,
+                  "w": 13,
                   "h": 27
                 },
                 "components": [
-                  254
+                  234
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
-                "touchesEdge": 2,
+                "touchesEdge": 0,
                 "colors": [
                   "44363a",
                   "5aa9ad",
@@ -6849,7 +7106,12 @@
                     32.5
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -6872,25 +7134,31 @@
                     33.5
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 10
+                  "driftFromContact": 0.5,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 }
               }
             },
             {
               "index": 7,
               "phase": "up",
-              "hash": "6ffb29dc29229a5394ccc67896161ad080c9548d32d9bbd7fb42e2133c84e6c6",
+              "hash": "68f640396324f2c07d82ae3e921d1606bf96e352b4fb38a2cfdde738b84ae726",
               "stats": {
-                "opaque": 247,
+                "opaque": 228,
                 "bounds": {
                   "x": 1,
                   "y": 3,
-                  "w": 14,
+                  "w": 13,
                   "h": 27
                 },
                 "components": [
-                  247
+                  228
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -6929,7 +7197,12 @@
                     34.25
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -6952,7 +7225,12 @@
                     33.25
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 10
+                  "driftFromContact": 0.25,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 }
               }
             }
@@ -6960,18 +7238,19 @@
         },
         "up": {
           "neutralStats": {
-            "opaque": 255,
+            "opaque": 235,
             "bounds": {
-              "x": 0,
+              "x": 1,
               "y": 3,
-              "w": 15,
+              "w": 13,
               "h": 27
             },
             "components": [
-              255
+              235
             ],
+            "enclosedTransparentPixels": 0,
             "partial": 0,
-            "touchesEdge": 2,
+            "touchesEdge": 0,
             "colors": [
               "5aa9ad",
               "719dc2",
@@ -6989,20 +7268,21 @@
             {
               "index": 0,
               "phase": "contact",
-              "hash": "b85bb3f698d696f5fc7ec6cb6e11facdb4e84a32d3fc7a30ebf1d85596cdffd9",
+              "hash": "2950d8b9b743533c28b26d208a794ae93feac4a312bcb65834364f88f1f574f5",
               "stats": {
-                "opaque": 240,
+                "opaque": 225,
                 "bounds": {
                   "x": 1,
                   "y": 5,
-                  "w": 15,
+                  "w": 14,
                   "h": 26
                 },
                 "components": [
-                  240
+                  225
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
-                "touchesEdge": 1,
+                "touchesEdge": 0,
                 "colors": [
                   "5aa9ad",
                   "719dc2",
@@ -7037,7 +7317,12 @@
                     27
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": 0,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -7060,25 +7345,31 @@
                     30
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 }
               }
             },
             {
               "index": 1,
               "phase": "down",
-              "hash": "fa93f0e8a0a750e0d68c0c7f0bfa9dee836479541070cd0cce25e981ce0300cf",
+              "hash": "13c22a726b06c225f9df80c332a7c5189b77c74c4b605e3ba2cba4e705ffcee6",
               "stats": {
-                "opaque": 248,
+                "opaque": 229,
                 "bounds": {
                   "x": 1,
                   "y": 3,
-                  "w": 14,
+                  "w": 13,
                   "h": 27
                 },
                 "components": [
-                  248
+                  229
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -7115,7 +7406,12 @@
                     27.25
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 10
+                  "driftFromContact": 0.25,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -7138,27 +7434,33 @@
                     28.25
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 }
               }
             },
             {
               "index": 2,
               "phase": "passing",
-              "hash": "9af4263db2644728481868ecfaf4f71e64a25c6b11fc2d1314437809b223ab4b",
+              "hash": "bdf86b76475ff0f558fcd944a93c1ce47382f2d5b4b1d701797b22c15a2f9338",
               "stats": {
-                "opaque": 254,
+                "opaque": 234,
                 "bounds": {
-                  "x": 0,
+                  "x": 1,
                   "y": 3,
-                  "w": 15,
+                  "w": 13,
                   "h": 27
                 },
                 "components": [
-                  254
+                  234
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
-                "touchesEdge": 2,
+                "touchesEdge": 0,
                 "colors": [
                   "5aa9ad",
                   "719dc2",
@@ -7193,7 +7495,12 @@
                     27.5
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 10
+                  "driftFromContact": 0.5,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -7216,27 +7523,33 @@
                     26.5
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 }
               }
             },
             {
               "index": 3,
               "phase": "up",
-              "hash": "9661b160d99d6810d606effea08536b7e3a0ea4e444cbd1f29424db4eaf1935d",
+              "hash": "a18f943a889815da5c7d5f3334df701f9784f11590a2f27bd90dda924f88df45",
               "stats": {
-                "opaque": 249,
+                "opaque": 233,
                 "bounds": {
                   "x": 0,
                   "y": 4,
-                  "w": 15,
+                  "w": 14,
                   "h": 27
                 },
                 "components": [
-                  249
+                  233
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
-                "touchesEdge": 3,
+                "touchesEdge": 1,
                 "colors": [
                   "5aa9ad",
                   "719dc2",
@@ -7271,7 +7584,12 @@
                     27.75
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 10
+                  "driftFromContact": 0.75,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -7294,27 +7612,33 @@
                     25.75
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 }
               }
             },
             {
               "index": 4,
               "phase": "contact",
-              "hash": "bb4b4da29832ca3c0c43167ae3a4a79c3a7f8d8c67da947fcd68eee648bda928",
+              "hash": "21704b98398f38fb2ca1022a19dbc68bcf694e13785e6c0cb3541cb36dfb100b",
               "stats": {
-                "opaque": 237,
+                "opaque": 228,
                 "bounds": {
                   "x": 0,
                   "y": 5,
-                  "w": 14,
+                  "w": 13,
                   "h": 26
                 },
                 "components": [
-                  237
+                  228
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
-                "touchesEdge": 5,
+                "touchesEdge": 3,
                 "colors": [
                   "5aa9ad",
                   "719dc2",
@@ -7349,7 +7673,12 @@
                     27
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -7372,27 +7701,33 @@
                     24
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": 0,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 }
               }
             },
             {
               "index": 5,
               "phase": "down",
-              "hash": "b5e624eabd1e4be593d5cd55812e022854f03d132aac79504afc12963fd1543c",
+              "hash": "d2ace568f5dcd34f496f144b360e83d019eda41bf37319251513547cf77413c0",
               "stats": {
-                "opaque": 257,
+                "opaque": 239,
                 "bounds": {
                   "x": 0,
                   "y": 3,
-                  "w": 15,
+                  "w": 14,
                   "h": 27
                 },
                 "components": [
-                  257
+                  239
                 ],
+                "enclosedTransparentPixels": 3,
                 "partial": 0,
-                "touchesEdge": 3,
+                "touchesEdge": 1,
                 "colors": [
                   "5aa9ad",
                   "719dc2",
@@ -7427,7 +7762,12 @@
                     25.25
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -7450,27 +7790,33 @@
                     24.25
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 10
+                  "driftFromContact": 0.25,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 }
               }
             },
             {
               "index": 6,
               "phase": "passing",
-              "hash": "11cdcaec24a4d04bd21751853c841dcc21a3c477a1798f876ef4edd571de7e9f",
+              "hash": "d47e1e51de5463774e0614af3392eb237e0d5d1a779786d588b7a33707247a97",
               "stats": {
-                "opaque": 253,
+                "opaque": 235,
                 "bounds": {
-                  "x": 0,
+                  "x": 1,
                   "y": 3,
-                  "w": 15,
+                  "w": 13,
                   "h": 27
                 },
                 "components": [
-                  253
+                  235
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
-                "touchesEdge": 2,
+                "touchesEdge": 0,
                 "colors": [
                   "5aa9ad",
                   "719dc2",
@@ -7505,7 +7851,12 @@
                     23.5
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -7528,25 +7879,31 @@
                     24.5
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 10
+                  "driftFromContact": 0.5,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 }
               }
             },
             {
               "index": 7,
               "phase": "up",
-              "hash": "e196e4e16109326c083b629cdd080093c5db1dc1b18f280addd08223e44dadcb",
+              "hash": "f220f30fd1addb4f4e56f4bccf44c24afc312d7282a244789e47bf7de215baf0",
               "stats": {
-                "opaque": 244,
+                "opaque": 228,
                 "bounds": {
                   "x": 1,
                   "y": 4,
-                  "w": 14,
+                  "w": 13,
                   "h": 27
                 },
                 "components": [
-                  244
+                  228
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -7583,7 +7940,12 @@
                     22.75
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -7606,7 +7968,12 @@
                     24.75
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 10
+                  "driftFromContact": 0.75,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 }
               }
             }
@@ -7624,6 +7991,7 @@
             "components": [
               171
             ],
+            "enclosedTransparentPixels": 0,
             "partial": 0,
             "touchesEdge": 0,
             "colors": [
@@ -7661,6 +8029,7 @@
                 "components": [
                   175
                 ],
+                "enclosedTransparentPixels": 1,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -7704,7 +8073,12 @@
                     29
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": 0,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -7727,7 +8101,12 @@
                     27
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 }
               }
             },
@@ -7746,6 +8125,7 @@
                 "components": [
                   172
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -7788,7 +8168,12 @@
                     29
                   ],
                   "adjacentSupportDrift": 0.75,
-                  "opaque": 10
+                  "driftFromContact": 0.75,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -7811,7 +8196,12 @@
                     26
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 }
               }
             },
@@ -7830,6 +8220,7 @@
                 "components": [
                   169
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -7872,7 +8263,12 @@
                     29
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 10
+                  "driftFromContact": 0.5,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -7895,7 +8291,12 @@
                     26
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 }
               }
             },
@@ -7914,6 +8315,7 @@
                 "components": [
                   169
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -7956,7 +8358,12 @@
                     29
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 10
+                  "driftFromContact": 0.25,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -7979,7 +8386,12 @@
                     26
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 }
               }
             },
@@ -7998,6 +8410,7 @@
                 "components": [
                   174
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -8040,7 +8453,12 @@
                     29
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -8063,7 +8481,12 @@
                     27
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": 0,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 }
               }
             },
@@ -8082,6 +8505,7 @@
                 "components": [
                   171
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -8124,7 +8548,12 @@
                     28
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -8147,7 +8576,12 @@
                     27
                   ],
                   "adjacentSupportDrift": 0.75,
-                  "opaque": 10
+                  "driftFromContact": 0.75,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 }
               }
             },
@@ -8166,6 +8600,7 @@
                 "components": [
                   171
                 ],
+                "enclosedTransparentPixels": 15,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -8208,7 +8643,12 @@
                     28
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -8231,7 +8671,12 @@
                     27
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 10
+                  "driftFromContact": 0.5,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 }
               }
             },
@@ -8250,6 +8695,7 @@
                 "components": [
                   171
                 ],
+                "enclosedTransparentPixels": 9,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -8292,7 +8738,12 @@
                     28
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -8315,7 +8766,12 @@
                     27
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 10
+                  "driftFromContact": 0.25,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 }
               }
             }
@@ -8333,6 +8789,7 @@
             "components": [
               171
             ],
+            "enclosedTransparentPixels": 0,
             "partial": 0,
             "touchesEdge": 0,
             "colors": [
@@ -8370,6 +8827,7 @@
                 "components": [
                   178
                 ],
+                "enclosedTransparentPixels": 1,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -8413,7 +8871,12 @@
                     29
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": 0,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -8436,7 +8899,12 @@
                     27
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 }
               }
             },
@@ -8455,6 +8923,7 @@
                 "components": [
                   172
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -8497,7 +8966,12 @@
                     29
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 10
+                  "driftFromContact": 0.25,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -8520,7 +8994,12 @@
                     26
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 }
               }
             },
@@ -8539,6 +9018,7 @@
                 "components": [
                   169
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -8581,7 +9061,12 @@
                     29
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 10
+                  "driftFromContact": 0.5,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -8604,7 +9089,12 @@
                     26
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 }
               }
             },
@@ -8623,6 +9113,7 @@
                 "components": [
                   169
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -8665,7 +9156,12 @@
                     29
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 10
+                  "driftFromContact": 0.75,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -8688,7 +9184,12 @@
                     26
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 }
               }
             },
@@ -8707,6 +9208,7 @@
                 "components": [
                   176
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -8749,7 +9251,12 @@
                     29
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -8772,7 +9279,12 @@
                     27
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": 0,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 }
               }
             },
@@ -8791,6 +9303,7 @@
                 "components": [
                   171
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -8833,7 +9346,12 @@
                     28
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -8856,7 +9374,12 @@
                     27
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 10
+                  "driftFromContact": 0.25,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 }
               }
             },
@@ -8875,6 +9398,7 @@
                 "components": [
                   171
                 ],
+                "enclosedTransparentPixels": 15,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -8917,7 +9441,12 @@
                     28
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -8940,7 +9469,12 @@
                     27
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 10
+                  "driftFromContact": 0.5,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 }
               }
             },
@@ -8959,6 +9493,7 @@
                 "components": [
                   171
                 ],
+                "enclosedTransparentPixels": 9,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -9001,7 +9536,12 @@
                     28
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 10
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -9024,7 +9564,12 @@
                     27
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 10
+                  "driftFromContact": 0.75,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 10,
+                  "components": [
+                    10
+                  ]
                 }
               }
             }
@@ -9036,9 +9581,18 @@
       "summary": {
         "frames": 32,
         "frameArtifacts": 0,
-        "edgeTouchedFrames": 12,
+        "enclosedHoleFrames": 7,
+        "edgeTouchedFrames": 6,
         "missingBootFrames": 0,
+        "maxBootContactDrift": 0.75,
         "maxAdjacentBootDrift": 0.75
+      },
+      "portableProject": {
+        "file": "adult-1x2-walk.spriteforge",
+        "bytes": 416109,
+        "sha256": "7cc6c5ee6d29eb8b3505828baa656cd0c2ca6f511712a4cacf0bb6e1676574da",
+        "saved": true,
+        "reopenExact": true
       }
     },
     {
@@ -9047,7 +9601,7 @@
         32,
         32
       ],
-      "sourceHash": "1021cc09026ca9c7ea030cb9ec6f31f4fffd0bf53931cc34a4006405f9528a07",
+      "sourceHash": "a91dfc8ac7c0c8d74aeabe86c2faba8bb9205d3600adb7635d38dea81a8ea119",
       "recipe": {
         "profileId": "adult-2x2",
         "nativeCanvas": [
@@ -12257,6 +12811,7 @@
             "components": [
               387
             ],
+            "enclosedTransparentPixels": 0,
             "partial": 0,
             "touchesEdge": 0,
             "colors": [
@@ -12290,6 +12845,7 @@
                 "components": [
                   355
                 ],
+                "enclosedTransparentPixels": 1,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -12336,7 +12892,12 @@
                     30
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": 0,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -12367,7 +12928,12 @@
                     27
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 }
               }
             },
@@ -12386,6 +12952,7 @@
                 "components": [
                   367
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -12432,7 +12999,12 @@
                     30.75
                   ],
                   "adjacentSupportDrift": 0.75,
-                  "opaque": 16
+                  "driftFromContact": 0.75,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -12463,7 +13035,12 @@
                     28.75
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 }
               }
             },
@@ -12482,6 +13059,7 @@
                 "components": [
                   382
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -12528,7 +13106,12 @@
                     30.5
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 16
+                  "driftFromContact": 0.5,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -12559,7 +13142,12 @@
                     29.5
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 }
               }
             },
@@ -12578,6 +13166,7 @@
                 "components": [
                   386
                 ],
+                "enclosedTransparentPixels": 1,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -12624,7 +13213,12 @@
                     30.25
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 16
+                  "driftFromContact": 0.25,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -12655,7 +13249,12 @@
                     31.25
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 }
               }
             },
@@ -12674,6 +13273,7 @@
                 "components": [
                   359
                 ],
+                "enclosedTransparentPixels": 3,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -12720,7 +13320,12 @@
                     30
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -12751,7 +13356,12 @@
                     33
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": 0,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 }
               }
             },
@@ -12770,6 +13380,7 @@
                 "components": [
                   376
                 ],
+                "enclosedTransparentPixels": 1,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -12816,7 +13427,12 @@
                     31.75
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -12847,7 +13463,12 @@
                     33.75
                   ],
                   "adjacentSupportDrift": 0.75,
-                  "opaque": 16
+                  "driftFromContact": 0.75,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 }
               }
             },
@@ -12866,6 +13487,7 @@
                 "components": [
                   383
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -12912,7 +13534,12 @@
                     32.5
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -12943,7 +13570,12 @@
                     33.5
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 16
+                  "driftFromContact": 0.5,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 }
               }
             },
@@ -12962,6 +13594,7 @@
                 "components": [
                   375
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -13008,7 +13641,12 @@
                     34.25
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -13039,7 +13677,12 @@
                     33.25
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 16
+                  "driftFromContact": 0.25,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 }
               }
             }
@@ -13057,6 +13700,7 @@
             "components": [
               387
             ],
+            "enclosedTransparentPixels": 0,
             "partial": 0,
             "touchesEdge": 0,
             "colors": [
@@ -13088,6 +13732,7 @@
                 "components": [
                   355
                 ],
+                "enclosedTransparentPixels": 1,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -13132,7 +13777,12 @@
                     27
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": 0,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -13163,7 +13813,12 @@
                     30
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 }
               }
             },
@@ -13182,6 +13837,7 @@
                 "components": [
                   378
                 ],
+                "enclosedTransparentPixels": 4,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -13226,7 +13882,12 @@
                     27.25
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 16
+                  "driftFromContact": 0.25,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -13257,7 +13918,12 @@
                     28.25
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 }
               }
             },
@@ -13276,6 +13942,7 @@
                 "components": [
                   383
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -13320,7 +13987,12 @@
                     27.5
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 16
+                  "driftFromContact": 0.5,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -13351,7 +14023,12 @@
                     26.5
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 }
               }
             },
@@ -13370,6 +14047,7 @@
                 "components": [
                   376
                 ],
+                "enclosedTransparentPixels": 1,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -13414,7 +14092,12 @@
                     27.75
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 16
+                  "driftFromContact": 0.75,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -13445,7 +14128,12 @@
                     25.75
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 }
               }
             },
@@ -13464,6 +14152,7 @@
                 "components": [
                   359
                 ],
+                "enclosedTransparentPixels": 3,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -13508,7 +14197,12 @@
                     27
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -13539,7 +14233,12 @@
                     24
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": 0,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 }
               }
             },
@@ -13558,6 +14257,7 @@
                 "components": [
                   386
                 ],
+                "enclosedTransparentPixels": 6,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -13602,7 +14302,12 @@
                     25.25
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -13633,7 +14338,12 @@
                     24.25
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 16
+                  "driftFromContact": 0.25,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 }
               }
             },
@@ -13652,6 +14362,7 @@
                 "components": [
                   382
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -13696,7 +14407,12 @@
                     23.5
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -13727,7 +14443,12 @@
                     24.5
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 16
+                  "driftFromContact": 0.5,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 }
               }
             },
@@ -13746,6 +14467,7 @@
                 "components": [
                   367
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -13790,7 +14512,12 @@
                     22.75
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -13821,7 +14548,12 @@
                     24.75
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 16
+                  "driftFromContact": 0.75,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 }
               }
             }
@@ -13839,6 +14571,7 @@
             "components": [
               271
             ],
+            "enclosedTransparentPixels": 2,
             "partial": 0,
             "touchesEdge": 0,
             "colors": [
@@ -13874,6 +14607,7 @@
                 "components": [
                   262
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -13923,7 +14657,12 @@
                     29
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": 0,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -13954,7 +14693,12 @@
                     27
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 }
               }
             },
@@ -13973,6 +14717,7 @@
                 "components": [
                   269
                 ],
+                "enclosedTransparentPixels": 1,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -14022,7 +14767,12 @@
                     29
                   ],
                   "adjacentSupportDrift": 0.75,
-                  "opaque": 16
+                  "driftFromContact": 0.75,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -14053,7 +14803,12 @@
                     26
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 }
               }
             },
@@ -14072,6 +14827,7 @@
                 "components": [
                   266
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -14120,7 +14876,12 @@
                     29
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 16
+                  "driftFromContact": 0.5,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -14151,7 +14912,12 @@
                     26
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 }
               }
             },
@@ -14170,6 +14936,7 @@
                 "components": [
                   268
                 ],
+                "enclosedTransparentPixels": 1,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -14218,7 +14985,12 @@
                     29
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 16
+                  "driftFromContact": 0.25,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -14249,7 +15021,12 @@
                     26
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 }
               }
             },
@@ -14268,6 +15045,7 @@
                 "components": [
                   274
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -14317,7 +15095,12 @@
                     29
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -14348,7 +15131,12 @@
                     27
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": 0,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 }
               }
             },
@@ -14367,6 +15155,7 @@
                 "components": [
                   267
                 ],
+                "enclosedTransparentPixels": 1,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -14416,7 +15205,12 @@
                     28
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -14447,7 +15241,12 @@
                     27
                   ],
                   "adjacentSupportDrift": 0.75,
-                  "opaque": 16
+                  "driftFromContact": 0.75,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 }
               }
             },
@@ -14466,6 +15265,7 @@
                 "components": [
                   269
                 ],
+                "enclosedTransparentPixels": 4,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -14514,7 +15314,12 @@
                     28
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -14545,7 +15350,12 @@
                     27
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 16
+                  "driftFromContact": 0.5,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 }
               }
             },
@@ -14564,6 +15374,7 @@
                 "components": [
                   265
                 ],
+                "enclosedTransparentPixels": 1,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -14612,7 +15423,12 @@
                     28
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -14643,7 +15459,12 @@
                     27
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 16
+                  "driftFromContact": 0.25,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 }
               }
             }
@@ -14661,6 +15482,7 @@
             "components": [
               271
             ],
+            "enclosedTransparentPixels": 2,
             "partial": 0,
             "touchesEdge": 0,
             "colors": [
@@ -14696,6 +15518,7 @@
                 "components": [
                   265
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -14745,7 +15568,12 @@
                     29
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": 0,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -14776,7 +15604,12 @@
                     27
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 }
               }
             },
@@ -14795,6 +15628,7 @@
                 "components": [
                   269
                 ],
+                "enclosedTransparentPixels": 1,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -14844,7 +15678,12 @@
                     29
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 16
+                  "driftFromContact": 0.25,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -14875,7 +15714,12 @@
                     26
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 }
               }
             },
@@ -14894,6 +15738,7 @@
                 "components": [
                   266
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -14942,7 +15787,12 @@
                     29
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 16
+                  "driftFromContact": 0.5,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -14973,7 +15823,12 @@
                     26
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 }
               }
             },
@@ -14992,6 +15847,7 @@
                 "components": [
                   268
                 ],
+                "enclosedTransparentPixels": 1,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -15040,7 +15896,12 @@
                     29
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 16
+                  "driftFromContact": 0.75,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -15071,7 +15932,12 @@
                     26
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 }
               }
             },
@@ -15090,6 +15956,7 @@
                 "components": [
                   275
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -15139,7 +16006,12 @@
                     29
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -15170,7 +16042,12 @@
                     27
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": 0,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 }
               }
             },
@@ -15189,6 +16066,7 @@
                 "components": [
                   267
                 ],
+                "enclosedTransparentPixels": 1,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -15238,7 +16116,12 @@
                     28
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -15269,7 +16152,12 @@
                     27
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 16
+                  "driftFromContact": 0.25,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 }
               }
             },
@@ -15288,6 +16176,7 @@
                 "components": [
                   269
                 ],
+                "enclosedTransparentPixels": 4,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -15336,7 +16225,12 @@
                     28
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -15367,7 +16261,12 @@
                     27
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 16
+                  "driftFromContact": 0.5,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 }
               }
             },
@@ -15386,6 +16285,7 @@
                 "components": [
                   265
                 ],
+                "enclosedTransparentPixels": 1,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -15434,7 +16334,12 @@
                     28
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 16
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 5,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -15465,7 +16370,12 @@
                     27
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 16
+                  "driftFromContact": 0.75,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 16,
+                  "components": [
+                    16
+                  ]
                 }
               }
             }
@@ -15477,9 +16387,18 @@
       "summary": {
         "frames": 32,
         "frameArtifacts": 0,
+        "enclosedHoleFrames": 19,
         "edgeTouchedFrames": 0,
         "missingBootFrames": 0,
+        "maxBootContactDrift": 0.75,
         "maxAdjacentBootDrift": 0.75
+      },
+      "portableProject": {
+        "file": "adult-2x2-walk.spriteforge",
+        "bytes": 675649,
+        "sha256": "9877e588a233fa36cfb2ce8bd0b1c1debe20298b7084d12c9a7495ff9947ee95",
+        "saved": true,
+        "reopenExact": true
       }
     },
     {
@@ -15488,7 +16407,7 @@
         32,
         32
       ],
-      "sourceHash": "7637bf309c006c2b905be0e8eeb3a7e13d2c6e214af91b46242f3e017e3d5c5c",
+      "sourceHash": "7fe2493ea19561bc1507bb73f53eddc423baf4eb6d89d762a3f2e355f7fffaba",
       "recipe": {
         "profileId": "lean-2x2",
         "nativeCanvas": [
@@ -18698,6 +19617,7 @@
             "components": [
               320
             ],
+            "enclosedTransparentPixels": 0,
             "partial": 0,
             "touchesEdge": 0,
             "colors": [
@@ -18731,6 +19651,7 @@
                 "components": [
                   299
                 ],
+                "enclosedTransparentPixels": 1,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -18773,7 +19694,12 @@
                     30
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": 0,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -18800,7 +19726,12 @@
                     27
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 }
               }
             },
@@ -18819,6 +19750,7 @@
                 "components": [
                   306
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -18861,7 +19793,12 @@
                     30.75
                   ],
                   "adjacentSupportDrift": 0.75,
-                  "opaque": 13
+                  "driftFromContact": 0.75,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -18888,7 +19825,12 @@
                     28.75
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 }
               }
             },
@@ -18907,6 +19849,7 @@
                 "components": [
                   316
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -18949,7 +19892,12 @@
                     30.5
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 13
+                  "driftFromContact": 0.5,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -18976,7 +19924,12 @@
                     29.5
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 }
               }
             },
@@ -18995,6 +19948,7 @@
                 "components": [
                   317
                 ],
+                "enclosedTransparentPixels": 1,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -19037,7 +19991,12 @@
                     30.25
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 13
+                  "driftFromContact": 0.25,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -19064,7 +20023,12 @@
                     31.25
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 }
               }
             },
@@ -19083,6 +20047,7 @@
                 "components": [
                   299
                 ],
+                "enclosedTransparentPixels": 5,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -19125,7 +20090,12 @@
                     30
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -19152,7 +20122,12 @@
                     33
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": 0,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 }
               }
             },
@@ -19171,6 +20146,7 @@
                 "components": [
                   312
                 ],
+                "enclosedTransparentPixels": 4,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -19213,7 +20189,12 @@
                     31.75
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -19240,7 +20221,12 @@
                     33.75
                   ],
                   "adjacentSupportDrift": 0.75,
-                  "opaque": 13
+                  "driftFromContact": 0.75,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 }
               }
             },
@@ -19259,6 +20245,7 @@
                 "components": [
                   318
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -19301,7 +20288,12 @@
                     32.5
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -19328,7 +20320,12 @@
                     33.5
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 13
+                  "driftFromContact": 0.5,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 }
               }
             },
@@ -19347,6 +20344,7 @@
                 "components": [
                   310
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -19389,7 +20387,12 @@
                     34.25
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -19416,7 +20419,12 @@
                     33.25
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 13
+                  "driftFromContact": 0.25,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 }
               }
             }
@@ -19434,6 +20442,7 @@
             "components": [
               320
             ],
+            "enclosedTransparentPixels": 0,
             "partial": 0,
             "touchesEdge": 0,
             "colors": [
@@ -19465,6 +20474,7 @@
                 "components": [
                   299
                 ],
+                "enclosedTransparentPixels": 1,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -19505,7 +20515,12 @@
                     27
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": 0,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -19532,7 +20547,12 @@
                     30
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 }
               }
             },
@@ -19551,6 +20571,7 @@
                 "components": [
                   310
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -19591,7 +20612,12 @@
                     27.25
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 13
+                  "driftFromContact": 0.25,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -19618,7 +20644,12 @@
                     28.25
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 }
               }
             },
@@ -19637,6 +20668,7 @@
                 "components": [
                   318
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -19677,7 +20709,12 @@
                     27.5
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 13
+                  "driftFromContact": 0.5,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -19704,7 +20741,12 @@
                     26.5
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 }
               }
             },
@@ -19723,6 +20765,7 @@
                 "components": [
                   312
                 ],
+                "enclosedTransparentPixels": 4,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -19763,7 +20806,12 @@
                     27.75
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 13
+                  "driftFromContact": 0.75,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -19790,7 +20838,12 @@
                     25.75
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 }
               }
             },
@@ -19809,6 +20862,7 @@
                 "components": [
                   299
                 ],
+                "enclosedTransparentPixels": 5,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -19849,7 +20903,12 @@
                     27
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -19876,7 +20935,12 @@
                     24
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": 0,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 }
               }
             },
@@ -19895,6 +20959,7 @@
                 "components": [
                   320
                 ],
+                "enclosedTransparentPixels": 3,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -19935,7 +21000,12 @@
                     25.25
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -19962,7 +21032,12 @@
                     24.25
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 13
+                  "driftFromContact": 0.25,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 }
               }
             },
@@ -19981,6 +21056,7 @@
                 "components": [
                   316
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -20021,7 +21097,12 @@
                     23.5
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -20048,7 +21129,12 @@
                     24.5
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 13
+                  "driftFromContact": 0.5,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 }
               }
             },
@@ -20067,6 +21153,7 @@
                 "components": [
                   306
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -20107,7 +21194,12 @@
                     22.75
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -20134,7 +21226,12 @@
                     24.75
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 13
+                  "driftFromContact": 0.75,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 }
               }
             }
@@ -20152,6 +21249,7 @@
             "components": [
               238
             ],
+            "enclosedTransparentPixels": 6,
             "partial": 0,
             "touchesEdge": 0,
             "colors": [
@@ -20188,6 +21286,7 @@
                 "components": [
                   233
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -20233,7 +21332,12 @@
                     29
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": 0,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -20260,7 +21364,12 @@
                     27
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 2,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 }
               }
             },
@@ -20279,6 +21388,7 @@
                 "components": [
                   238
                 ],
+                "enclosedTransparentPixels": 7,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -20324,7 +21434,12 @@
                     29
                   ],
                   "adjacentSupportDrift": 0.75,
-                  "opaque": 13
+                  "driftFromContact": 0.75,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -20351,7 +21466,12 @@
                     26
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 }
               }
             },
@@ -20370,6 +21490,7 @@
                 "components": [
                   235
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -20415,7 +21536,12 @@
                     29
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 13
+                  "driftFromContact": 0.5,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -20442,7 +21568,12 @@
                     26
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 }
               }
             },
@@ -20461,6 +21592,7 @@
                 "components": [
                   237
                 ],
+                "enclosedTransparentPixels": 1,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -20506,7 +21638,12 @@
                     29
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 13
+                  "driftFromContact": 0.25,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -20533,7 +21670,12 @@
                     26
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 }
               }
             },
@@ -20552,6 +21694,7 @@
                 "components": [
                   241
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -20597,7 +21740,12 @@
                     29
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -20624,7 +21772,12 @@
                     27
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": 0,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 }
               }
             },
@@ -20643,6 +21796,7 @@
                 "components": [
                   237
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -20688,7 +21842,12 @@
                     28
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -20715,7 +21874,12 @@
                     27
                   ],
                   "adjacentSupportDrift": 0.75,
-                  "opaque": 13
+                  "driftFromContact": 0.75,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 }
               }
             },
@@ -20734,6 +21898,7 @@
                 "components": [
                   239
                 ],
+                "enclosedTransparentPixels": 9,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -20779,7 +21944,12 @@
                     28
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -20806,7 +21976,12 @@
                     27
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 13
+                  "driftFromContact": 0.5,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 }
               }
             },
@@ -20825,6 +22000,7 @@
                 "components": [
                   235
                 ],
+                "enclosedTransparentPixels": 5,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -20870,7 +22046,12 @@
                     28
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -20897,7 +22078,12 @@
                     27
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 13
+                  "driftFromContact": 0.25,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 }
               }
             }
@@ -20915,6 +22101,7 @@
             "components": [
               238
             ],
+            "enclosedTransparentPixels": 6,
             "partial": 0,
             "touchesEdge": 0,
             "colors": [
@@ -20951,6 +22138,7 @@
                 "components": [
                   236
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -20996,7 +22184,12 @@
                     29
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": 0,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -21023,7 +22216,12 @@
                     27
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 2,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 }
               }
             },
@@ -21042,6 +22240,7 @@
                 "components": [
                   238
                 ],
+                "enclosedTransparentPixels": 7,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -21087,7 +22286,12 @@
                     29
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 13
+                  "driftFromContact": 0.25,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -21114,7 +22318,12 @@
                     26
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 }
               }
             },
@@ -21133,6 +22342,7 @@
                 "components": [
                   235
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -21178,7 +22388,12 @@
                     29
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 13
+                  "driftFromContact": 0.5,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -21205,7 +22420,12 @@
                     26
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 }
               }
             },
@@ -21224,6 +22444,7 @@
                 "components": [
                   237
                 ],
+                "enclosedTransparentPixels": 1,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -21269,7 +22490,12 @@
                     29
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 13
+                  "driftFromContact": 0.75,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 },
                 "far": {
                   "support": false,
@@ -21296,7 +22522,12 @@
                     26
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 }
               }
             },
@@ -21315,6 +22546,7 @@
                 "components": [
                   243
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -21360,7 +22592,12 @@
                     29
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -21387,7 +22624,12 @@
                     27
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": 0,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 }
               }
             },
@@ -21406,6 +22648,7 @@
                 "components": [
                   237
                 ],
+                "enclosedTransparentPixels": 0,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -21451,7 +22694,12 @@
                     28
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -21478,7 +22726,12 @@
                     27
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 13
+                  "driftFromContact": 0.25,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 }
               }
             },
@@ -21497,6 +22750,7 @@
                 "components": [
                   239
                 ],
+                "enclosedTransparentPixels": 9,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -21542,7 +22796,12 @@
                     28
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -21569,7 +22828,12 @@
                     27
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 13
+                  "driftFromContact": 0.5,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 }
               }
             },
@@ -21588,6 +22852,7 @@
                 "components": [
                   235
                 ],
+                "enclosedTransparentPixels": 5,
                 "partial": 0,
                 "touchesEdge": 0,
                 "colors": [
@@ -21633,7 +22898,12 @@
                     28
                   ],
                   "adjacentSupportDrift": null,
-                  "opaque": 13
+                  "driftFromContact": null,
+                  "matchingCompositeSolePixels": 4,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 },
                 "far": {
                   "support": true,
@@ -21660,7 +22930,12 @@
                     27
                   ],
                   "adjacentSupportDrift": 0.25,
-                  "opaque": 13
+                  "driftFromContact": 0.75,
+                  "matchingCompositeSolePixels": 3,
+                  "opaque": 13,
+                  "components": [
+                    13
+                  ]
                 }
               }
             }
@@ -21672,9 +22947,18 @@
       "summary": {
         "frames": 32,
         "frameArtifacts": 0,
+        "enclosedHoleFrames": 16,
         "edgeTouchedFrames": 0,
         "missingBootFrames": 0,
+        "maxBootContactDrift": 0.75,
         "maxAdjacentBootDrift": 0.75
+      },
+      "portableProject": {
+        "file": "lean-2x2-walk.spriteforge",
+        "bytes": 670054,
+        "sha256": "d4f644ba7b259c9a48758c24ffb9ae2d7733f16efea431313ff7ac1bd72264a3",
+        "saved": true,
+        "reopenExact": true
       }
     }
   ]

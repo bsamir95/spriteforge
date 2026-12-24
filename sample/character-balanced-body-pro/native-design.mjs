@@ -4,7 +4,7 @@
 export const dirs=['down','up','right','left']
 export const profiles=[
  {id:'compact-1x1',canvas:[16,16],tileUnits:[1,1],head:{width:8,sideWidth:7,top:1,bottom:6},torso:{width:8,sideWidth:5,top:6,bottom:10},leg:{width:3,top:10,knee:12,ankle:13,sole:14},arm:{width:2,shoulder:7,elbow:9,hand:11},anchor:[8,14],shape:'compact'},
- {id:'adult-1x2',canvas:[16,32],tileUnits:[1,2],head:{width:9,sideWidth:8,top:3,bottom:11},torso:{width:10,sideWidth:7,top:11,bottom:20},leg:{width:4,top:19,knee:24,ankle:27,sole:29},arm:{width:3,shoulder:12,elbow:16,hand:21},anchor:[8,29],shape:'standard'},
+ {id:'adult-1x2',canvas:[16,32],tileUnits:[1,2],head:{width:9,sideWidth:8,top:3,bottom:11},torso:{width:10,sideWidth:7,top:11,bottom:20},leg:{width:4,top:19,knee:24,ankle:27,sole:29},arm:{width:3,shoulder:12,elbow:16,hand:21,frontalInset:1},anchor:[8,29],shape:'standard'},
  {id:'adult-2x2',canvas:[32,32],tileUnits:[2,2],head:{width:12,sideWidth:11,top:3,bottom:11},torso:{width:15,sideWidth:12,top:11,bottom:21},leg:{width:6,top:20,knee:24,ankle:27,sole:29},arm:{width:4,shoulder:13,elbow:17,hand:22},anchor:[16,29],shape:'broad'},
  {id:'lean-2x2',canvas:[32,32],tileUnits:[2,2],head:{width:11,sideWidth:10,top:2,bottom:11},torso:{width:12,sideWidth:10,top:11,bottom:20},leg:{width:5,top:19,knee:24,ankle:27,sole:29},arm:{width:3,shoulder:12,elbow:16,hand:21},anchor:[16,29],shape:'lean'}
 ]
@@ -48,7 +48,7 @@ export function design(p,d,mode='dressed'){
  const torsoW=side?p.torso.sideWidth:p.torso.width
  const legSpacing=side?(small?1.4:2.2):(p.leg.width+1)/2
  const legX=(s)=>side?x+(s==='near'?-1:1)*legSpacing*dirSign:x+(s==='near'?(back?-1:1):(back?1:-1))*legSpacing
- const armX=(s)=>side?x+(s==='near'?-1:1)*(small?1:2)*dirSign:x+(s==='near'?(back?-1:1):(back?1:-1))*(torsoW/2+p.arm.width/2-1)
+ const armX=(s)=>side?x+(s==='near'?-1:1)*(small?1:2)*dirSign:x+(s==='near'?(back?-1:1):(back?1:-1))*(torsoW/2+p.arm.width/2-1-(p.arm.frontalInset??0))
  function limb(s,kind){
   const near=s==='near',label=near?'Near ':'Far '
   if(kind==='leg'){
