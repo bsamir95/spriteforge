@@ -62,13 +62,22 @@ export const tools = new Map()
 export function register(name, description, shape, example, run, effect = 'write') {
   check(!tools.has(name), 'Tool name taken')
   const schema = z.strictObject({ ...base, ...shape })
-  const inputSchema = z.toJSONSchema(schema, { target: 'draft-7', io: 'input' })
-  delete inputSchema.$schema
-  inputSchema.examples = [example]
+  // Validation uses the Zod schema regardless of discovery mode. Convert to
+  // JSON Schema only when a client actually asks for this tool's contract.
+  // Compact MCP and direct SDK calls need not serialize hundreds of unused tools.
+  let inputSchema
   const info = {
     name,
     description,
-    inputSchema,
+    get inputSchema() {
+      if (!inputSchema) {
+        const materialized = z.toJSONSchema(schema, { target: 'draft-7', io: 'input' })
+        delete materialized.$schema
+        materialized.examples = [example]
+        inputSchema = materialized
+      }
+      return inputSchema
+    },
     outputSchema,
     annotations: {
       readOnlyHint: ['read', 'preview'].includes(effect),

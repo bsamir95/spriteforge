@@ -89,10 +89,15 @@ import './layer-mesh-tools.js'
 import './character-appearance.js'
 import { pathToFileURL } from 'node:url'
 import { resolve, delimiter } from 'node:path'
-import { register } from './registry.js'
+import { register, tools } from './registry.js'
 import { registerProvider } from './providers.js'
 for (const entry of (process.env.SPRITEFORGE_PLUGINS || '').split(delimiter).filter(Boolean)) {
   const plugin = await import(pathToFileURL(resolve(entry)).href)
-  await plugin.default({ register, registerProvider })
+  // Retain fail-fast validation for third-party registrations: a malformed
+  // plugin cannot appear to launch successfully and fail only at discovery.
+  await plugin.default({ register: (...args) => {
+    register(...args)
+    void tools.get(args[0]).info.inputSchema
+  }, registerProvider })
 }
 export * from './registry.js'
