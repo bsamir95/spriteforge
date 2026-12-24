@@ -51,7 +51,7 @@ try{
      }
     }
     await dialog.locator('figure img:not([hidden])').evaluateAll(xs=>Promise.all(xs.map(x=>x.decode())))
-    if(tag==='floor-pickup'){await dialog.locator('[name=seek]').evaluate(el=>{el.value=String(Math.floor(Number(el.max)/2));el.dispatchEvent(new Event('input',{bubbles:true}))});await page.screenshot({path:join(out,'partial-pickup-'+width+'.png')})}
+    if(['floor-pickup','dig','water'].includes(tag)){await dialog.locator('[name=seek]').evaluate(el=>{el.value=String(Math.floor(Number(el.max)/2));el.dispatchEvent(new Event('input',{bubbles:true}))});await page.screenshot({path:join(out,(tag==='floor-pickup'?'partial-pickup':tag)+'-'+width+'.png')})}
     reportTags.push({tag,available,missing:8-available,threeTimeSamples:true,renderChecks:checks})
    }
    // Full clip playback and partial non-loop completion are both real browser controls.

@@ -1,0 +1,344 @@
+[
+  {
+    "width": 1440,
+    "locale": "en",
+    "timeline": [
+      {
+        "direction": "down",
+        "tags": [
+          "idle",
+          "walk",
+          "run",
+          "floor-pickup",
+          "floor-putdown",
+          "carry-idle",
+          "carry-walk",
+          "dig",
+          "water"
+        ]
+      },
+      {
+        "direction": "left",
+        "tags": [
+          "idle",
+          "walk",
+          "run",
+          "floor-pickup",
+          "floor-putdown",
+          "carry-idle",
+          "carry-walk"
+        ]
+      },
+      {
+        "direction": "right",
+        "tags": [
+          "idle",
+          "walk",
+          "run",
+          "floor-pickup",
+          "floor-putdown",
+          "carry-idle",
+          "carry-walk",
+          "dig",
+          "water"
+        ]
+      },
+      {
+        "direction": "up",
+        "tags": [
+          "idle",
+          "walk",
+          "run"
+        ]
+      },
+      {
+        "direction": "down-left",
+        "tags": [
+          "idle",
+          "walk",
+          "run",
+          "floor-pickup",
+          "floor-putdown",
+          "carry-idle",
+          "carry-walk"
+        ]
+      },
+      {
+        "direction": "down-right",
+        "tags": [
+          "idle",
+          "walk",
+          "run",
+          "floor-pickup",
+          "floor-putdown",
+          "carry-idle",
+          "carry-walk"
+        ]
+      },
+      {
+        "direction": "up-left",
+        "tags": [
+          "idle",
+          "walk",
+          "run",
+          "floor-pickup",
+          "floor-putdown",
+          "carry-idle",
+          "carry-walk"
+        ]
+      },
+      {
+        "direction": "up-right",
+        "tags": [
+          "idle",
+          "walk",
+          "run",
+          "floor-pickup",
+          "floor-putdown",
+          "carry-idle",
+          "carry-walk"
+        ]
+      }
+    ],
+    "tags": [
+      {
+        "tag": "idle",
+        "available": 8,
+        "missing": 0,
+        "threeTimeSamples": true,
+        "renderChecks": 24
+      },
+      {
+        "tag": "walk",
+        "available": 8,
+        "missing": 0,
+        "threeTimeSamples": true,
+        "renderChecks": 24
+      },
+      {
+        "tag": "run",
+        "available": 8,
+        "missing": 0,
+        "threeTimeSamples": true,
+        "renderChecks": 24
+      },
+      {
+        "tag": "floor-pickup",
+        "available": 7,
+        "missing": 1,
+        "threeTimeSamples": true,
+        "renderChecks": 21
+      },
+      {
+        "tag": "floor-putdown",
+        "available": 7,
+        "missing": 1,
+        "threeTimeSamples": true,
+        "renderChecks": 21
+      },
+      {
+        "tag": "carry-idle",
+        "available": 7,
+        "missing": 1,
+        "threeTimeSamples": true,
+        "renderChecks": 21
+      },
+      {
+        "tag": "carry-walk",
+        "available": 7,
+        "missing": 1,
+        "threeTimeSamples": true,
+        "renderChecks": 21
+      },
+      {
+        "tag": "dig",
+        "available": 2,
+        "missing": 6,
+        "threeTimeSamples": true,
+        "renderChecks": 6
+      },
+      {
+        "tag": "water",
+        "available": 2,
+        "missing": 6,
+        "threeTimeSamples": true,
+        "renderChecks": 6
+      }
+    ],
+    "partialOneShotPlayback": true,
+    "fullLoopPlayback": true,
+    "readOnly": true,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "locale": "az",
+    "timeline": [
+      {
+        "direction": "down",
+        "tags": [
+          "idle",
+          "walk",
+          "run",
+          "floor-pickup",
+          "floor-putdown",
+          "carry-idle",
+          "carry-walk",
+          "dig",
+          "water"
+        ]
+      },
+      {
+        "direction": "left",
+        "tags": [
+          "idle",
+          "walk",
+          "run",
+          "floor-pickup",
+          "floor-putdown",
+          "carry-idle",
+          "carry-walk"
+        ]
+      },
+      {
+        "direction": "right",
+        "tags": [
+          "idle",
+          "walk",
+          "run",
+          "floor-pickup",
+          "floor-putdown",
+          "carry-idle",
+          "carry-walk",
+          "dig",
+          "water"
+        ]
+      },
+      {
+        "direction": "up",
+        "tags": [
+          "idle",
+          "walk",
+          "run"
+        ]
+      },
+      {
+        "direction": "down-left",
+        "tags": [
+          "idle",
+          "walk",
+          "run",
+          "floor-pickup",
+          "floor-putdown",
+          "carry-idle",
+          "carry-walk"
+        ]
+      },
+      {
+        "direction": "down-right",
+        "tags": [
+          "idle",
+          "walk",
+          "run",
+          "floor-pickup",
+          "floor-putdown",
+          "carry-idle",
+          "carry-walk"
+        ]
+      },
+      {
+        "direction": "up-left",
+        "tags": [
+          "idle",
+          "walk",
+          "run",
+          "floor-pickup",
+          "floor-putdown",
+          "carry-idle",
+          "carry-walk"
+        ]
+      },
+      {
+        "direction": "up-right",
+        "tags": [
+          "idle",
+          "walk",
+          "run",
+          "floor-pickup",
+          "floor-putdown",
+          "carry-idle",
+          "carry-walk"
+        ]
+      }
+    ],
+    "tags": [
+      {
+        "tag": "idle",
+        "available": 8,
+        "missing": 0,
+        "threeTimeSamples": true,
+        "renderChecks": 24
+      },
+      {
+        "tag": "walk",
+        "available": 8,
+        "missing": 0,
+        "threeTimeSamples": true,
+        "renderChecks": 24
+      },
+      {
+        "tag": "run",
+        "available": 8,
+        "missing": 0,
+        "threeTimeSamples": true,
+        "renderChecks": 24
+      },
+      {
+        "tag": "floor-pickup",
+        "available": 7,
+        "missing": 1,
+        "threeTimeSamples": true,
+        "renderChecks": 21
+      },
+      {
+        "tag": "floor-putdown",
+        "available": 7,
+        "missing": 1,
+        "threeTimeSamples": true,
+        "renderChecks": 21
+      },
+      {
+        "tag": "carry-idle",
+        "available": 7,
+        "missing": 1,
+        "threeTimeSamples": true,
+        "renderChecks": 21
+      },
+      {
+        "tag": "carry-walk",
+        "available": 7,
+        "missing": 1,
+        "threeTimeSamples": true,
+        "renderChecks": 21
+      },
+      {
+        "tag": "dig",
+        "available": 2,
+        "missing": 6,
+        "threeTimeSamples": true,
+        "renderChecks": 6
+      },
+      {
+        "tag": "water",
+        "available": 2,
+        "missing": 6,
+        "threeTimeSamples": true,
+        "renderChecks": 6
+      }
+    ],
+    "partialOneShotPlayback": true,
+    "fullLoopPlayback": true,
+    "readOnly": true,
+    "errors": []
+  }
+]
