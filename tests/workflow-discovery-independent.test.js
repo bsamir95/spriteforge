@@ -118,6 +118,11 @@ const cultivationAdditions={
 }
 const entry=x=>{
  const schema=structuredClone(x.inputSchema)
+ if(x.name==='project.import_file'){
+  assert.equal(hash(schema),'274466e93ce0f00d969060f760186d8327f72b3241528691a56489f2b3c584a6','reviewed bounded portable v2 request')
+  assert.deepEqual(schema.properties.data,{type:'string',maxLength:33554432})
+  schema.properties.data.maxLength=24000000
+ }
  if(x.name==='project.export_file'){
   assert.equal(hash(schema),'bc71438c88b66381ded4214add3bc0da9249b29cc4321432098b1d01cb0513f8','reviewed optional dependency-closed export roots')
   assert.deepEqual(schema.properties.assetIds,{minItems:1,maxItems:64,type:'array',items:{type:'string',pattern:'^[a-zA-Z0-9_-]{1,64}$'}})

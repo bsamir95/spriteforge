@@ -14,6 +14,7 @@ import {
 } from '@modelcontextprotocol/sdk/types.js'
 import { Engine, list } from './core/index.js'
 import { leanMcpResponse, responseProfileKey } from './core/mcp-response.js'
+import { projectRequestLimit } from './core/project-file-limits.js'
 import pkg from './package.json' with { type: 'json' }
 const engine = new Engine()
 const compact = process.argv.includes('--compact')
@@ -249,4 +250,4 @@ server.setRequestHandler(ReadResourceRequestSchema, (req) => {
   if (!r.ok) invalid(r.error.message)
   return { contents: [{ uri, mimeType: 'image/png', blob: r.result.data }] }
 })
-await server.connect(new StdioServerTransport())
+await server.connect(new StdioServerTransport(undefined,undefined,{maxBufferSize:projectRequestLimit}))

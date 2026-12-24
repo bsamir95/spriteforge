@@ -1,3 +1,4 @@
+import { projectFileLimit } from './project-file-limits.js'
 import {openMaterialBrushStudio,supportsMaterialBrushStudio} from './material-brush-studio.js'
 import { openNativePath,supportsNativePath,supportsEditableNativeContour } from './native-path-panel.js'
 import { openBuildingConstructor } from './building-constructor-panel.js'
@@ -220,7 +221,9 @@ function dialog(title, ic, body, label, submit, wide = false) {
   }
 }
 function download({ data, mimeType, fileName }) {
-  const blob = new Blob([Uint8Array.from(atob(data), (v) => v.charCodeAt(0))], { type: mimeType })
+  const binary=atob(data),bytes=new Uint8Array(binary.length)
+  for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i)
+  const blob=new Blob([bytes],{type:mimeType})
   let a = document.createElement('a')
   a.href = URL.createObjectURL(blob)
   a.download = fileName
@@ -1365,7 +1368,7 @@ export async function panelAction(key, v, el) {
           '<input name="projectFile" type="file" accept=".spriteforge,application/json" required></label>',
         'Open project',
         async (f) => {
-          if (f.projectFile.size > 18000000) throw Error(t('Project file is too large'))
+          if (f.projectFile.size > projectFileLimit) throw Error(t('Project file is too large'))
           const data = await new Promise((resolve, reject) => {
             const reader = new FileReader()
             reader.onload = () => resolve(String(reader.result).split(',')[1])

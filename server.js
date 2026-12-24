@@ -1,6 +1,7 @@
 import { createServer } from 'node:http'
 import { readFileSync } from 'node:fs'
 import { Engine, list } from './core/index.js'
+import { projectRequestLimit } from './core/project-file-limits.js'
 import { downloadWorkspaceBackup, readWorkspaceBackup, workspaceBackupLimit } from './core/workspace-backup.js'
 
 let port = Number(process.env.PORT || 4173)
@@ -80,6 +81,7 @@ const files = {
   '/clips.js': ['core/clips.js', 'text/javascript'],
   '/skeleton.js': ['core/skeleton.js', 'text/javascript'],
   '/panels.js': ['public/panels.js', 'text/javascript'],
+  '/project-file-limits.js': ['core/project-file-limits.js','text/javascript'],
   '/game-metadata-panel.js': ['public/game-metadata-panel.js', 'text/javascript'],
   '/curve-path-panel.js': ['public/curve-path-panel.js', 'text/javascript'],
   '/terrain-world-panel.js': ['public/terrain-world-panel.js', 'text/javascript'],
@@ -193,14 +195,18 @@ const server = createServer(async (req, res) => {
     if (req.method === 'POST' && path === '/api/call') {
       if (req.headers['content-type']?.split(';')[0] !== 'application/json')
         return send(415, { error: 'Expected JSON' })
+      if(Number(req.headers['content-length'])>projectRequestLimit)return send(413,{error:'Request too large'})
       let chunks = [],
         size = 0
       for await (let chunk of req) {
         size += chunk.length
-        if (size > 26000000) return send(413, { error: 'Request too large' })
+        if (size > projectRequestLimit) return send(413, { error: 'Request too large' })
         chunks.push(chunk)
       }
       const { tool, args } = JSON.parse(Buffer.concat(chunks))
+      chunks.length=0
+      if(size>26000000&&!(tool==='project.import_file'||tool==='system.invoke'&&args?.tool==='project.import_file'))
+        return send(413,{error:'Request too large'})
       let r = await engine.execute(tool, args, req.headers['x-studio'] === 'editor' ? 'ui' : 'rest')
       return send(r.ok ? 200 : r.error.code === 'CONFLICT' ? 409 : 400, r)
     }

@@ -1,7 +1,18 @@
 #!/usr/bin/env node
 import { Engine, list } from './core/index.js'
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readSync, writeFileSync } from 'node:fs'
+import { projectRequestLimit } from './core/project-file-limits.js'
 const [name, args = '{}', out] = process.argv.slice(2)
+function readBoundedStdin(){
+  const chunks=[],buffer=Buffer.allocUnsafe(65536)
+  let total=0,n
+  while((n=readSync(0,buffer,0,buffer.length,null))>0){
+    total+=n
+    if(total>projectRequestLimit)throw Error('Request too large')
+    chunks.push(Buffer.from(buffer.subarray(0,n)))
+  }
+  return Buffer.concat(chunks).toString('utf8')
+}
 try {
   if (name === 'make') (await import('./core/quick.js')).quick()
   else if (name === 'serve') await import('./server.js')
@@ -29,7 +40,7 @@ try {
     console.log(JSON.stringify(local[args] ? { name:args, usage:local[args] } : list().find((t) => t.name === args) || list(), null, 2))
   }
   else {
-    let params = JSON.parse(args === '-' ? readFileSync(0, 'utf8') : args)
+    let params = JSON.parse(args === '-' ? readBoundedStdin() : args)
     let r = await new Engine().execute(name, params)
     if (!r.ok) process.exitCode = 1
     if (out && r.result?.data) {

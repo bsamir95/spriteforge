@@ -3,7 +3,7 @@ import { inflateRawSync } from 'node:zlib'
 import { register, z, id, label, size, clipFields, attachmentFields, ikTarget } from './registry.js'
 import { uid, digest } from './store.js'
 import { check } from './raster.js'
-import { validateVectorSvg, MAX_VECTOR_BYTES } from './safe-vector-svg.js'
+import { validateVectorSvg } from './safe-vector-svg.js'
 import { validateClips } from './clip-edit.js'
 import { validateAttachments } from './layer-placement.js'
 import { orderedIkChains } from './skeleton.js'
@@ -28,6 +28,7 @@ import { modularComponentSchema,normalizeModularComponent } from './modular-comp
 
 import {nativeContourSchema} from './native-contour.js'
 import { selectProjectAssets } from './project-selection.js'
+import { legacyProjectRawLimit,legacyProjectFileLimit,projectRawLimit,projectFileLimit,projectBase64Limit,projectVectorLimit,projectSizeHelp } from './project-file-limits.js'
 
 const hash = z.string().regex(/^[a-f0-9]{64}$/)
 const offset = z.tuple([z.number(), z.number()])
@@ -301,26 +302,65 @@ function validateProtectedMask(data) {
   check(nonempty,'Empty protected region mask')
 }
 
+// Bound output before allocating the decompressed buffer. Reject extra
+// bytes after the DEFLATE stream as well as invalid length/content hashes.
+function inflateProjectBlob(encoded,length,remaining) {
+  const limit = Math.min(length || projectVectorLimit,remaining)
+  check(limit>0&&(!length||length<=remaining),'Project file exceeds 48 MiB of decoded content. '+projectSizeHelp)
+  let inflated
+  try {
+    inflated=inflateRawSync(encoded,{maxOutputLength:limit,info:true})
+  } catch {
+    check(false,'Invalid or oversized compressed project blob')
+  }
+  check(inflated.engine.bytesWritten===encoded.length,'Trailing compressed project blob data')
+  return inflated.buffer
+}
+const base64Length=n=>Math.ceil(n/3)*4
+function decodeProjectBase64(encoded,limit,message) {
+  check(typeof encoded==='string'&&encoded.length<=base64Length(limit)&&encoded.length%4===0,message)
+  const data=Buffer.from(encoded,'base64')
+  check(data.length<=limit&&data.toString('base64')===encoded,message)
+  return data
+}
 export function exportProjectFile(p, db, selection) {
-  const required = references(project.parse(p)),
-    blobs = {}, protectedKeys=protectedMaskKeys(p), materialKeys=materialMaskKeys(p)
-  let total = 0
-  for (const [key, length] of required) {
-    const row = db.prepare('SELECT data FROM blobs WHERE id=?').get(key)
-    check(row, 'Missing project blob')
-    const data = inflateRawSync(row.data, { maxOutputLength: length || MAX_VECTOR_BYTES })
-    check((!length || data.length === length) && digest(data) === key, 'Invalid project blob')
+  const required = references(project.parse(p)), protectedKeys=protectedMaskKeys(p), materialKeys=materialMaskKeys(p)
+  // The historical v1 path remains deterministic and byte-for-byte identical.
+  // Keep v1 raw strings only while it can still fit; v2 uses the existing
+  // bounded, verified native DEFLATE content rather than re-encoding pixels.
+  const legacy={},compressed={}
+  let total=0,legacyPossible=true,compressedBytes=0
+  const metadataBytes=Buffer.byteLength(JSON.stringify(p))
+  check(metadataBytes<projectFileLimit,'Project metadata exceeds the portable archive budget. '+projectSizeHelp)
+  const knownBytes=[...required.values()].reduce((sum,length)=>sum+length,0)
+  check(knownBytes<=projectRawLimit,'Project file exceeds 48 MiB of decoded content. '+projectSizeHelp)
+  for(const [key,length] of required){
+    const row=db.prepare('SELECT data FROM blobs WHERE id=? AND length(data)<=?').get(key,projectFileLimit)
+    check(row,'Missing or oversized project blob')
+    const data=inflateProjectBlob(row.data,length,projectRawLimit-total)
+    check((!length||data.length===length)&&digest(data)===key,'Invalid project blob')
     if(!length)validateVectorSvg(data)
     if(protectedKeys.has(key))validateProtectedMask(data)
     if(materialKeys.has(key))validateMaterialMask(data)
-    total += data.length
-    check(total <= 12000000, 'Project file exceeds 12 MB of uncompressed content')
-    blobs[key] = data.toString('base64')
+    total+=data.length
+    check(total<=projectRawLimit,'Project file exceeds 48 MiB of decoded content. '+projectSizeHelp)
+    if(total>legacyProjectRawLimit&&legacyPossible){
+      legacyPossible=false
+      for(const key of Object.keys(legacy))delete legacy[key]
+    }
+    if(legacyPossible)legacy[key]=data.toString('base64')
+    // An exact upper bound on the serialized entry's bytes: ASCII hash,
+    // quoted key/value, separators and optional comma. Metadata added once.
+    compressedBytes+=base64Length(row.data.length)+key.length+6
+    check(metadataBytes+compressedBytes<projectFileLimit,'Project file exceeds 24 MiB portable archive budget. '+projectSizeHelp)
+    compressed[key]=Buffer.from(row.data).toString('base64')
   }
-  const data = Buffer.from(JSON.stringify({ format: 'spriteforge-project', version: 1, project: p, blobs }))
-  check(data.length <= 18000000, 'Project file exceeds 18 MB')
-  return { data: data.toString('base64'), mimeType: 'application/json', fileName: p.id + (selection ? '-selection' : '') + '.spriteforge',
-    ...(selection ? {selection:{...selection,rawBytes:total,portableBytes:data.length}} : {}) }
+  let data=legacyPossible?Buffer.from(JSON.stringify({format:'spriteforge-project',version:1,project:p,blobs:legacy})):null
+  if(!data||data.length>legacyProjectFileLimit)
+    data=Buffer.from(JSON.stringify({format:'spriteforge-project',version:2,encoding:'deflate-raw',project:p,blobs:compressed}))
+  check(data.length<=projectFileLimit,'Project file exceeds 24 MiB portable archive budget. '+projectSizeHelp)
+  return {data:data.toString('base64'),mimeType:'application/json',fileName:p.id+(selection?'-selection':'')+'.spriteforge',
+    ...(selection?{selection:{...selection,rawBytes:total,portableBytes:data.length}}:{})}
 }
 
 register(
@@ -342,45 +382,36 @@ register(
 register(
   'project.import_file',
   'Import an editable project file as a separate project.',
-  { data: z.string().max(24000000), name: label.optional() },
+  { data: z.string().max(projectBase64Limit), name: label.optional() },
   {},
   (c, o) => {
+    const file=decodeProjectBase64(o.data,projectFileLimit,'Invalid or oversized project file encoding')
     let archive
     try {
-      archive = JSON.parse(Buffer.from(o.data, 'base64').toString('utf8'))
+      archive=JSON.parse(file.toString('utf8'))
     } catch {
-      check(false, 'Invalid project file')
+      check(false,'Invalid project file')
     }
-    check(archive?.format === 'spriteforge-project' && archive.version === 1, 'Unsupported project file')
+    check(archive?.format==='spriteforge-project'&&(archive.version===1||archive.version===2),'Unsupported project file')
+    const v2=archive.version===2
+    check(v2?archive.encoding==='deflate-raw':file.length<=legacyProjectFileLimit,'Invalid project format or archive size')
     const p = project.parse(archive.project),
       required = references(p), protectedKeys=protectedMaskKeys(p), materialKeys=materialMaskKeys(p)
-    check(archive.blobs && typeof archive.blobs === 'object', 'Missing project blobs')
-    let total = 0
-    for (const [key, length] of required) {
-      const encoded = archive.blobs[key]
-      check(
-        typeof encoded === 'string' &&
-          encoded.length <= 16000000 &&
-          encoded.length % 4 === 0,
-        'Invalid project blob encoding',
-      )
-      const data = Buffer.from(encoded, 'base64')
-      // The old repeated-group regex overflows V8's regexp stack on a valid
-      // 1024×1024 RGBA map. Bounded decode + canonical roundtrip validates
-      // alphabet, padding and unused pad bits without recursive backtracking.
-      check(data.toString('base64') === encoded, 'Invalid project blob encoding')
-      total += data.length
-      check(
-        total <= 12000000 &&
-          (!length || data.length === length) &&
-          (length || data.length <= MAX_VECTOR_BYTES) &&
-          digest(data) === key,
-        'Invalid project blob',
-      )
+    check(archive.blobs&&typeof archive.blobs==='object'&&!Array.isArray(archive.blobs),'Missing project blobs')
+    if(v2)check(Object.keys(archive.blobs).length===required.size&&Object.keys(archive.blobs).every(key=>required.has(key)),'Unexpected or missing compressed project blob')
+    const budget=v2?projectRawLimit:legacyProjectRawLimit
+    check([...required.values()].reduce((sum,length)=>sum+length,0)<=budget,'Project file exceeds decoded content budget. '+projectSizeHelp)
+    let total=0
+    for(const [key,length] of required){
+      const encoded=archive.blobs[key]
+      const raw=decodeProjectBase64(encoded,v2?projectFileLimit:legacyProjectRawLimit,'Invalid project blob encoding')
+      const data=v2?inflateProjectBlob(raw,length,budget-total):raw
+      total+=data.length
+      check(total<=budget&&(!length||data.length===length)&&(length||data.length<=projectVectorLimit)&&digest(data)===key,'Invalid project blob')
       if(!length)validateVectorSvg(data)
       if(protectedKeys.has(key))validateProtectedMask(data)
       if(materialKeys.has(key))validateMaterialMask(data)
-      c.store.put({ data })
+      c.store.put({data})
     }
     p.id = uid()
     if (o.name) p.name = o.name
