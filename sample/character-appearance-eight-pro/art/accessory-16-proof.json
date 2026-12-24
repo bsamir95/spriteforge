@@ -1,0 +1,2114 @@
+{
+  "w": 16,
+  "sourceProjectHash": "e3720860c21fccf079157064e3ba2639feb7717e4955deac44f4cd4b5b568e97",
+  "projectHash": "1ee28c82e41bc1502e1296a005b1670b5557100971fb1cf7487bea56a186e9d8",
+  "sourceProtected": true,
+  "portableReopenExact": true,
+  "group": {
+    "down": "e8ba0678-017",
+    "left": "de34e30a-1ca",
+    "right": "d4d81dd1-a77",
+    "up": "37b371b7-6bb",
+    "down-left": "e283a0fc-ca3",
+    "down-right": "4e7787ad-91e",
+    "up-left": "a5354863-47a",
+    "up-right": "4a207f5b-944"
+  },
+  "records": {
+    "down": {
+      "assetId": "e8ba0678-017",
+      "sourceId": "317f1672-7f9",
+      "capLayerId": "2c977e5c-a56",
+      "itemLayerId": "ad0ef734-19f",
+      "alias": "near-hand",
+      "physicalHand": "left-hand",
+      "sourceLayers": [
+        "Far thigh",
+        "Far shin",
+        "Far boot",
+        "Near thigh",
+        "Near shin",
+        "Near boot",
+        "Torso",
+        "Far upper arm",
+        "Far forearm",
+        "Far hand",
+        "Near upper arm",
+        "Near forearm",
+        "Near hand",
+        "Neck",
+        "Head",
+        "Hair"
+      ],
+      "frames": [
+        {
+          "f": 0,
+          "physicalHand": "left-hand",
+          "boneAlias": "near-hand",
+          "position": [
+            11,
+            10
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": false,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Torso",
+            "Far upper arm",
+            "Far forearm",
+            "Far hand",
+            "Near upper arm",
+            "Near forearm",
+            "Basket",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 6,
+          "visibleHandPixels": 3,
+          "gripContact": true,
+          "visibleGrip": true,
+          "connected": [
+            90
+          ],
+          "hash": "bb7786c02a783f462797652bb62180670e239ad8f89dbce729fcdf67b33d1157",
+          "capHash": "a2df87666cabd5712c8058c221c967421b0e5006e936df75184f0ac97bc21c3d",
+          "itemHash": "28b951ecde8738730cbd30fc41d8dc2a8ed85d1d0269affe2cc444307ff91258"
+        },
+        {
+          "f": 1,
+          "physicalHand": "left-hand",
+          "boneAlias": "near-hand",
+          "position": [
+            11,
+            10
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": false,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Torso",
+            "Far upper arm",
+            "Far forearm",
+            "Far hand",
+            "Near upper arm",
+            "Near forearm",
+            "Basket",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 6,
+          "visibleHandPixels": 3,
+          "gripContact": true,
+          "visibleGrip": true,
+          "connected": [
+            94
+          ],
+          "hash": "18edd8cd0e2c63cb78d6548c873e09073fa73b17309819e8e727af2c07d4817a",
+          "capHash": "a2df87666cabd5712c8058c221c967421b0e5006e936df75184f0ac97bc21c3d",
+          "itemHash": "28b951ecde8738730cbd30fc41d8dc2a8ed85d1d0269affe2cc444307ff91258"
+        },
+        {
+          "f": 2,
+          "physicalHand": "left-hand",
+          "boneAlias": "near-hand",
+          "position": [
+            11,
+            10
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": false,
+          "layerOrder": [
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Torso",
+            "Far upper arm",
+            "Far forearm",
+            "Far hand",
+            "Near upper arm",
+            "Near forearm",
+            "Basket",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 6,
+          "visibleHandPixels": 3,
+          "gripContact": true,
+          "visibleGrip": true,
+          "connected": [
+            87
+          ],
+          "hash": "2085c172b6b97cce8105ae0137db230978f1243a1a85200bbdaee60733a9e131",
+          "capHash": "a2df87666cabd5712c8058c221c967421b0e5006e936df75184f0ac97bc21c3d",
+          "itemHash": "28b951ecde8738730cbd30fc41d8dc2a8ed85d1d0269affe2cc444307ff91258"
+        },
+        {
+          "f": 3,
+          "physicalHand": "left-hand",
+          "boneAlias": "near-hand",
+          "position": [
+            11,
+            10
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": false,
+          "layerOrder": [
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Torso",
+            "Far upper arm",
+            "Far forearm",
+            "Far hand",
+            "Near upper arm",
+            "Near forearm",
+            "Basket",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 6,
+          "visibleHandPixels": 3,
+          "gripContact": true,
+          "visibleGrip": true,
+          "connected": [
+            93
+          ],
+          "hash": "c05c85758a4a53b8950622157be191a2a81b067507242519fff51c22f8bd1b37",
+          "capHash": "a2df87666cabd5712c8058c221c967421b0e5006e936df75184f0ac97bc21c3d",
+          "itemHash": "28b951ecde8738730cbd30fc41d8dc2a8ed85d1d0269affe2cc444307ff91258"
+        },
+        {
+          "f": 4,
+          "physicalHand": "left-hand",
+          "boneAlias": "near-hand",
+          "position": [
+            11,
+            10
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": false,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Torso",
+            "Far upper arm",
+            "Far forearm",
+            "Far hand",
+            "Near upper arm",
+            "Near forearm",
+            "Basket",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 6,
+          "visibleHandPixels": 3,
+          "gripContact": true,
+          "visibleGrip": true,
+          "connected": [
+            87
+          ],
+          "hash": "7527888ed11b91228d55c61e1d3627b6e3f22eb27cf22fcbdd0e6c2593ab4d21",
+          "capHash": "a2df87666cabd5712c8058c221c967421b0e5006e936df75184f0ac97bc21c3d",
+          "itemHash": "28b951ecde8738730cbd30fc41d8dc2a8ed85d1d0269affe2cc444307ff91258"
+        }
+      ],
+      "anchor": [
+        0.5,
+        0.8125
+      ]
+    },
+    "down-right": {
+      "assetId": "4e7787ad-91e",
+      "sourceId": "4c49813c-8f5",
+      "capLayerId": "2d3791d2-8df",
+      "itemLayerId": "bed7b950-761",
+      "alias": "far-hand",
+      "physicalHand": "left-hand",
+      "sourceLayers": [
+        "Far thigh",
+        "Far shin",
+        "Far boot",
+        "Near thigh",
+        "Near shin",
+        "Near boot",
+        "Far upper arm",
+        "Far forearm",
+        "Far hand",
+        "Torso",
+        "Near upper arm",
+        "Near forearm",
+        "Near hand",
+        "Neck",
+        "Head",
+        "Hair"
+      ],
+      "frames": [
+        {
+          "f": 0,
+          "physicalHand": "left-hand",
+          "boneAlias": "far-hand",
+          "position": [
+            10,
+            9
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": true,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far upper arm",
+            "Far forearm",
+            "Basket",
+            "Far hand",
+            "Torso",
+            "Near upper arm",
+            "Near forearm",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 4,
+          "visibleHandPixels": 1,
+          "gripContact": true,
+          "visibleGrip": true,
+          "connected": [
+            85
+          ],
+          "hash": "70293642626c134cea380bf72d39deca5a9053804235b8e758883b9568dec98c",
+          "capHash": "a2df87666cabd5712c8058c221c967421b0e5006e936df75184f0ac97bc21c3d",
+          "itemHash": "69ee68c86e09755f28b68f0274f40a0ea7484e628e2ecf4911471e6ec8a83b38"
+        },
+        {
+          "f": 1,
+          "physicalHand": "left-hand",
+          "boneAlias": "far-hand",
+          "position": [
+            10,
+            9
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": true,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far upper arm",
+            "Far forearm",
+            "Basket",
+            "Far hand",
+            "Torso",
+            "Near upper arm",
+            "Near forearm",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 4,
+          "visibleHandPixels": 1,
+          "gripContact": true,
+          "visibleGrip": true,
+          "connected": [
+            82
+          ],
+          "hash": "65c07982acd8c0d72d5b5b06ee49b6d85c8d49234b1d53263dd73dfd06e21dde",
+          "capHash": "a2df87666cabd5712c8058c221c967421b0e5006e936df75184f0ac97bc21c3d",
+          "itemHash": "69ee68c86e09755f28b68f0274f40a0ea7484e628e2ecf4911471e6ec8a83b38"
+        },
+        {
+          "f": 2,
+          "physicalHand": "left-hand",
+          "boneAlias": "far-hand",
+          "position": [
+            11,
+            9
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": true,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far upper arm",
+            "Far forearm",
+            "Basket",
+            "Far hand",
+            "Torso",
+            "Near upper arm",
+            "Near forearm",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 5,
+          "visibleHandPixels": 2,
+          "gripContact": true,
+          "visibleGrip": true,
+          "connected": [
+            86
+          ],
+          "hash": "87a6c158242434984c0e5c6c0f46a2acc9917b709f420be177167ab2781b478d",
+          "capHash": "a2df87666cabd5712c8058c221c967421b0e5006e936df75184f0ac97bc21c3d",
+          "itemHash": "c2bf19ab437551a07f9831c5ade4656ec413391ddbaa37f6e885cc32631b01fb"
+        },
+        {
+          "f": 3,
+          "physicalHand": "left-hand",
+          "boneAlias": "far-hand",
+          "position": [
+            11,
+            9
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": true,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far upper arm",
+            "Far forearm",
+            "Basket",
+            "Far hand",
+            "Torso",
+            "Near upper arm",
+            "Near forearm",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 5,
+          "visibleHandPixels": 2,
+          "gripContact": true,
+          "visibleGrip": true,
+          "connected": [
+            89
+          ],
+          "hash": "8cd5743fe13ee2da81b7d8ef93fa9de29df1f946a40656b85debb0e3cf0ccb0e",
+          "capHash": "a2df87666cabd5712c8058c221c967421b0e5006e936df75184f0ac97bc21c3d",
+          "itemHash": "c2bf19ab437551a07f9831c5ade4656ec413391ddbaa37f6e885cc32631b01fb"
+        },
+        {
+          "f": 4,
+          "physicalHand": "left-hand",
+          "boneAlias": "far-hand",
+          "position": [
+            11,
+            9
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": true,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far upper arm",
+            "Far forearm",
+            "Basket",
+            "Far hand",
+            "Torso",
+            "Near upper arm",
+            "Near forearm",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 5,
+          "visibleHandPixels": 2,
+          "gripContact": true,
+          "visibleGrip": true,
+          "connected": [
+            88
+          ],
+          "hash": "8d6ada3b51f0283848c16a9ac05cca1bf548e344de5b6da5a1d4c667f2b5d904",
+          "capHash": "a2df87666cabd5712c8058c221c967421b0e5006e936df75184f0ac97bc21c3d",
+          "itemHash": "c2bf19ab437551a07f9831c5ade4656ec413391ddbaa37f6e885cc32631b01fb"
+        }
+      ],
+      "anchor": [
+        0.5,
+        0.8125
+      ]
+    },
+    "right": {
+      "assetId": "d4d81dd1-a77",
+      "sourceId": "8188f04e-1e4",
+      "capLayerId": "0b06388d-927",
+      "itemLayerId": "5fb41880-777",
+      "alias": "far-hand",
+      "physicalHand": "left-hand",
+      "sourceLayers": [
+        "Far thigh",
+        "Far shin",
+        "Far boot",
+        "Near thigh",
+        "Near shin",
+        "Near boot",
+        "Far upper arm",
+        "Far forearm",
+        "Far hand",
+        "Torso",
+        "Near upper arm",
+        "Near forearm",
+        "Near hand",
+        "Neck",
+        "Head",
+        "Hair"
+      ],
+      "frames": [
+        {
+          "f": 0,
+          "physicalHand": "left-hand",
+          "boneAlias": "far-hand",
+          "position": [
+            8,
+            8
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": true,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far upper arm",
+            "Far forearm",
+            "Basket",
+            "Far hand",
+            "Torso",
+            "Near upper arm",
+            "Near forearm",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 0,
+          "visibleHandPixels": 0,
+          "gripContact": true,
+          "visibleGrip": false,
+          "connected": [
+            75
+          ],
+          "hash": "395e7df2907920a42b36e2e3168c6db072d5f60880a1e87d4cde95b392410914",
+          "capHash": "a2df87666cabd5712c8058c221c967421b0e5006e936df75184f0ac97bc21c3d",
+          "itemHash": "439331abda5b597047cf6f2d5994ee24bfb45b5a52011dd637a203e688fbb89b"
+        },
+        {
+          "f": 1,
+          "physicalHand": "left-hand",
+          "boneAlias": "far-hand",
+          "position": [
+            7,
+            8
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": true,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far upper arm",
+            "Far forearm",
+            "Basket",
+            "Far hand",
+            "Torso",
+            "Near upper arm",
+            "Near forearm",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 0,
+          "visibleHandPixels": 0,
+          "gripContact": true,
+          "visibleGrip": false,
+          "connected": [
+            77
+          ],
+          "hash": "6e34ad8935a98f05084c4b30c5b1a782e81f17912ae1c1fc3209ddd0a163da4a",
+          "capHash": "a2df87666cabd5712c8058c221c967421b0e5006e936df75184f0ac97bc21c3d",
+          "itemHash": "ea28a0679cfce1710a26ef5fae81170fcb28acf0a79040b3ab43f71abbe5c06e"
+        },
+        {
+          "f": 2,
+          "physicalHand": "left-hand",
+          "boneAlias": "far-hand",
+          "position": [
+            9,
+            8
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": true,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far upper arm",
+            "Far forearm",
+            "Basket",
+            "Far hand",
+            "Torso",
+            "Near upper arm",
+            "Near forearm",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 2,
+          "visibleHandPixels": 0,
+          "gripContact": true,
+          "visibleGrip": false,
+          "connected": [
+            73
+          ],
+          "hash": "5e443df7cda3cf658f7bf044cbf1c727131629d90ff98bbcfb2d82c37d432531",
+          "capHash": "a2df87666cabd5712c8058c221c967421b0e5006e936df75184f0ac97bc21c3d",
+          "itemHash": "72e76f70ea127780bce87c0ce36a4b39afd3af95012feeeb03f15e8cfbf69a20"
+        },
+        {
+          "f": 3,
+          "physicalHand": "left-hand",
+          "boneAlias": "far-hand",
+          "position": [
+            9,
+            8
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": true,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far upper arm",
+            "Far forearm",
+            "Basket",
+            "Far hand",
+            "Torso",
+            "Near upper arm",
+            "Near forearm",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 2,
+          "visibleHandPixels": 0,
+          "gripContact": true,
+          "visibleGrip": false,
+          "connected": [
+            77
+          ],
+          "hash": "27c064914027a6d483cfffdabdc31c95be831f3591dfacb79426b6d884915291",
+          "capHash": "a2df87666cabd5712c8058c221c967421b0e5006e936df75184f0ac97bc21c3d",
+          "itemHash": "72e76f70ea127780bce87c0ce36a4b39afd3af95012feeeb03f15e8cfbf69a20"
+        },
+        {
+          "f": 4,
+          "physicalHand": "left-hand",
+          "boneAlias": "far-hand",
+          "position": [
+            9,
+            8
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": true,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far upper arm",
+            "Far forearm",
+            "Basket",
+            "Far hand",
+            "Torso",
+            "Near upper arm",
+            "Near forearm",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 2,
+          "visibleHandPixels": 0,
+          "gripContact": true,
+          "visibleGrip": false,
+          "connected": [
+            75
+          ],
+          "hash": "25858dab947fa11b78de3b358d78ba8ed5c7d265f1931711fce9a200ea2282d9",
+          "capHash": "a2df87666cabd5712c8058c221c967421b0e5006e936df75184f0ac97bc21c3d",
+          "itemHash": "72e76f70ea127780bce87c0ce36a4b39afd3af95012feeeb03f15e8cfbf69a20"
+        }
+      ],
+      "anchor": [
+        0.5,
+        0.8125
+      ]
+    },
+    "up-right": {
+      "assetId": "4a207f5b-944",
+      "sourceId": "b351abf4-de0",
+      "capLayerId": "67c687b6-382",
+      "itemLayerId": "5f518848-251",
+      "alias": "far-hand",
+      "physicalHand": "left-hand",
+      "sourceLayers": [
+        "Far thigh",
+        "Far shin",
+        "Far boot",
+        "Near thigh",
+        "Near shin",
+        "Near boot",
+        "Far upper arm",
+        "Far forearm",
+        "Far hand",
+        "Torso",
+        "Near upper arm",
+        "Near forearm",
+        "Near hand",
+        "Neck",
+        "Head",
+        "Hair"
+      ],
+      "frames": [
+        {
+          "f": 0,
+          "physicalHand": "left-hand",
+          "boneAlias": "far-hand",
+          "position": [
+            6,
+            8
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": true,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far upper arm",
+            "Far forearm",
+            "Basket",
+            "Far hand",
+            "Torso",
+            "Near upper arm",
+            "Near forearm",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 1,
+          "visibleHandPixels": 0,
+          "gripContact": true,
+          "visibleGrip": false,
+          "connected": [
+            78
+          ],
+          "hash": "606f6dab8c6ae422c6b5c65e2fa42a2bf6e998db625c62e9e06f540b5d22d6e8",
+          "capHash": "a2df87666cabd5712c8058c221c967421b0e5006e936df75184f0ac97bc21c3d",
+          "itemHash": "83f79ebe13e0a2a6a45d20b102b29b6ffd52e78f97d4f3f824d6dcc37e2a0c4e"
+        },
+        {
+          "f": 1,
+          "physicalHand": "left-hand",
+          "boneAlias": "far-hand",
+          "position": [
+            5,
+            9
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": true,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far upper arm",
+            "Far forearm",
+            "Basket",
+            "Far hand",
+            "Torso",
+            "Near upper arm",
+            "Near forearm",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 4,
+          "visibleHandPixels": 1,
+          "gripContact": true,
+          "visibleGrip": true,
+          "connected": [
+            83
+          ],
+          "hash": "6ba11aba4df152b9344c641241e1ae8a4ea104245d9272d2563a5a2e05c220cc",
+          "capHash": "a2df87666cabd5712c8058c221c967421b0e5006e936df75184f0ac97bc21c3d",
+          "itemHash": "c2c5045aeedf897658e8cf0777b4ed575b31025bc0c5ba157d144f38a1efe2c9"
+        },
+        {
+          "f": 2,
+          "physicalHand": "left-hand",
+          "boneAlias": "far-hand",
+          "position": [
+            6,
+            8
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": true,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far upper arm",
+            "Far forearm",
+            "Basket",
+            "Far hand",
+            "Torso",
+            "Near upper arm",
+            "Near forearm",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 1,
+          "visibleHandPixels": 0,
+          "gripContact": true,
+          "visibleGrip": false,
+          "connected": [
+            78
+          ],
+          "hash": "6552863ea14c0cf9af4a5ed85290cb39acae95b77b0757138be4f398b6d647de",
+          "capHash": "a2df87666cabd5712c8058c221c967421b0e5006e936df75184f0ac97bc21c3d",
+          "itemHash": "83f79ebe13e0a2a6a45d20b102b29b6ffd52e78f97d4f3f824d6dcc37e2a0c4e"
+        },
+        {
+          "f": 3,
+          "physicalHand": "left-hand",
+          "boneAlias": "far-hand",
+          "position": [
+            7,
+            8
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": true,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far upper arm",
+            "Far forearm",
+            "Basket",
+            "Far hand",
+            "Torso",
+            "Near upper arm",
+            "Near forearm",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 0,
+          "visibleHandPixels": 0,
+          "gripContact": true,
+          "visibleGrip": false,
+          "connected": [
+            79
+          ],
+          "hash": "4a5dbad1d4d25e7fa77febaba2aa2f14d1b31c111620ce48d3775260776357f6",
+          "capHash": "a2df87666cabd5712c8058c221c967421b0e5006e936df75184f0ac97bc21c3d",
+          "itemHash": "ea28a0679cfce1710a26ef5fae81170fcb28acf0a79040b3ab43f71abbe5c06e"
+        },
+        {
+          "f": 4,
+          "physicalHand": "left-hand",
+          "boneAlias": "far-hand",
+          "position": [
+            6,
+            8
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": true,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far upper arm",
+            "Far forearm",
+            "Basket",
+            "Far hand",
+            "Torso",
+            "Near upper arm",
+            "Near forearm",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 1,
+          "visibleHandPixels": 0,
+          "gripContact": true,
+          "visibleGrip": false,
+          "connected": [
+            78
+          ],
+          "hash": "6552863ea14c0cf9af4a5ed85290cb39acae95b77b0757138be4f398b6d647de",
+          "capHash": "a2df87666cabd5712c8058c221c967421b0e5006e936df75184f0ac97bc21c3d",
+          "itemHash": "83f79ebe13e0a2a6a45d20b102b29b6ffd52e78f97d4f3f824d6dcc37e2a0c4e"
+        }
+      ],
+      "anchor": [
+        0.5,
+        0.8125
+      ]
+    },
+    "up": {
+      "assetId": "37b371b7-6bb",
+      "sourceId": "a2e8041c-222",
+      "capLayerId": "29dab705-f3c",
+      "itemLayerId": "330dd963-b3e",
+      "alias": "near-hand",
+      "physicalHand": "left-hand",
+      "sourceLayers": [
+        "Near thigh",
+        "Near shin",
+        "Near boot",
+        "Far thigh",
+        "Far shin",
+        "Far boot",
+        "Torso",
+        "Far upper arm",
+        "Far forearm",
+        "Far hand",
+        "Near upper arm",
+        "Near forearm",
+        "Near hand",
+        "Neck",
+        "Head",
+        "Hair"
+      ],
+      "frames": [
+        {
+          "f": 0,
+          "physicalHand": "left-hand",
+          "boneAlias": "near-hand",
+          "position": [
+            5,
+            10
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": false,
+          "layerOrder": [
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Torso",
+            "Far upper arm",
+            "Far forearm",
+            "Far hand",
+            "Near upper arm",
+            "Near forearm",
+            "Basket",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 6,
+          "visibleHandPixels": 3,
+          "gripContact": true,
+          "visibleGrip": true,
+          "connected": [
+            91
+          ],
+          "hash": "ffad70609bc80bae81a551a76e390ddb35c669766391297025be092d791c32bc",
+          "capHash": "a2df87666cabd5712c8058c221c967421b0e5006e936df75184f0ac97bc21c3d",
+          "itemHash": "17a4c032a31bca6fa27ffa1682053ad30d575e8c94dc3efa6bd5f5130c3c623c"
+        },
+        {
+          "f": 1,
+          "physicalHand": "left-hand",
+          "boneAlias": "near-hand",
+          "position": [
+            5,
+            10
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": false,
+          "layerOrder": [
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Torso",
+            "Far upper arm",
+            "Far forearm",
+            "Far hand",
+            "Near upper arm",
+            "Near forearm",
+            "Basket",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 6,
+          "visibleHandPixels": 3,
+          "gripContact": true,
+          "visibleGrip": true,
+          "connected": [
+            87
+          ],
+          "hash": "e456f3744f23f5e7036d054cbafbdfd68f5dd67df7416bcb39f0332cb60aa50b",
+          "capHash": "a2df87666cabd5712c8058c221c967421b0e5006e936df75184f0ac97bc21c3d",
+          "itemHash": "17a4c032a31bca6fa27ffa1682053ad30d575e8c94dc3efa6bd5f5130c3c623c"
+        },
+        {
+          "f": 2,
+          "physicalHand": "left-hand",
+          "boneAlias": "near-hand",
+          "position": [
+            5,
+            9
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": false,
+          "layerOrder": [
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Torso",
+            "Far upper arm",
+            "Far forearm",
+            "Far hand",
+            "Near upper arm",
+            "Near forearm",
+            "Basket",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 6,
+          "visibleHandPixels": 3,
+          "gripContact": true,
+          "visibleGrip": true,
+          "connected": [
+            86
+          ],
+          "hash": "3991a96a9838140043ba2e9514f217b0a47db25213fc978ba7320e1c62bdb3e6",
+          "capHash": "a2df87666cabd5712c8058c221c967421b0e5006e936df75184f0ac97bc21c3d",
+          "itemHash": "a3f247c8baf7f675a875ed054f6a2443c0b3bf11a051a42dd4554b38741cdf84"
+        },
+        {
+          "f": 3,
+          "physicalHand": "left-hand",
+          "boneAlias": "near-hand",
+          "position": [
+            5,
+            9
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": false,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Torso",
+            "Far upper arm",
+            "Far forearm",
+            "Far hand",
+            "Near upper arm",
+            "Near forearm",
+            "Basket",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 6,
+          "visibleHandPixels": 3,
+          "gripContact": true,
+          "visibleGrip": true,
+          "connected": [
+            87
+          ],
+          "hash": "9f663cf16b9ad15034cc770a766aad0a391bd319cb2fee6e1993bc726b1aee7f",
+          "capHash": "a2df87666cabd5712c8058c221c967421b0e5006e936df75184f0ac97bc21c3d",
+          "itemHash": "a3f247c8baf7f675a875ed054f6a2443c0b3bf11a051a42dd4554b38741cdf84"
+        },
+        {
+          "f": 4,
+          "physicalHand": "left-hand",
+          "boneAlias": "near-hand",
+          "position": [
+            5,
+            9
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": false,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Torso",
+            "Far upper arm",
+            "Far forearm",
+            "Far hand",
+            "Near upper arm",
+            "Near forearm",
+            "Basket",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 6,
+          "visibleHandPixels": 3,
+          "gripContact": true,
+          "visibleGrip": true,
+          "connected": [
+            85
+          ],
+          "hash": "fa2f487bff457ad145fbe6873b8c47507f1e2711f6be48f4d48487c95fe20f99",
+          "capHash": "a2df87666cabd5712c8058c221c967421b0e5006e936df75184f0ac97bc21c3d",
+          "itemHash": "a3f247c8baf7f675a875ed054f6a2443c0b3bf11a051a42dd4554b38741cdf84"
+        }
+      ],
+      "anchor": [
+        0.5,
+        0.8125
+      ]
+    },
+    "up-left": {
+      "assetId": "a5354863-47a",
+      "sourceId": "0e05c544-d31",
+      "capLayerId": "10825e0f-144",
+      "itemLayerId": "8515afb5-136",
+      "alias": "near-hand",
+      "physicalHand": "left-hand",
+      "sourceLayers": [
+        "Far thigh",
+        "Far shin",
+        "Far boot",
+        "Near thigh",
+        "Near shin",
+        "Near boot",
+        "Far upper arm",
+        "Far forearm",
+        "Far hand",
+        "Torso",
+        "Near upper arm",
+        "Near forearm",
+        "Near hand",
+        "Neck",
+        "Head",
+        "Hair"
+      ],
+      "frames": [
+        {
+          "f": 0,
+          "physicalHand": "left-hand",
+          "boneAlias": "near-hand",
+          "position": [
+            6,
+            11
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": false,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far upper arm",
+            "Far forearm",
+            "Far hand",
+            "Torso",
+            "Near upper arm",
+            "Near forearm",
+            "Basket",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 5,
+          "visibleHandPixels": 3,
+          "gripContact": true,
+          "visibleGrip": true,
+          "connected": [
+            80
+          ],
+          "hash": "bb44a895fc426dd1a3d6315ae48fd5e7cf488207a94387a33e595097f4e9b5d3",
+          "capHash": "8c35188fd3be828c342d91843d88e8592473b6a44a1eab162c75cde5134984dc",
+          "itemHash": "0172de277bda924d0a3b96a500bd545363f6ffa24e7e2d98275201e03aa02104"
+        },
+        {
+          "f": 1,
+          "physicalHand": "left-hand",
+          "boneAlias": "near-hand",
+          "position": [
+            6,
+            11
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": false,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far upper arm",
+            "Far forearm",
+            "Far hand",
+            "Torso",
+            "Near upper arm",
+            "Near forearm",
+            "Basket",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 5,
+          "visibleHandPixels": 3,
+          "gripContact": true,
+          "visibleGrip": true,
+          "connected": [
+            82
+          ],
+          "hash": "5b9489342f1d0f349c6408dadc4ef258c798bb541246e6caa605cb9d9a2ec520",
+          "capHash": "8c35188fd3be828c342d91843d88e8592473b6a44a1eab162c75cde5134984dc",
+          "itemHash": "0172de277bda924d0a3b96a500bd545363f6ffa24e7e2d98275201e03aa02104"
+        },
+        {
+          "f": 2,
+          "physicalHand": "left-hand",
+          "boneAlias": "near-hand",
+          "position": [
+            5,
+            11
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": false,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far upper arm",
+            "Far forearm",
+            "Far hand",
+            "Torso",
+            "Near upper arm",
+            "Near forearm",
+            "Basket",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 5,
+          "visibleHandPixels": 3,
+          "gripContact": true,
+          "visibleGrip": true,
+          "connected": [
+            82
+          ],
+          "hash": "464ae8d0f46122375f512cb50a0270c0c1fb3af4d0e5dc359c62f20fac76c78b",
+          "capHash": "8c35188fd3be828c342d91843d88e8592473b6a44a1eab162c75cde5134984dc",
+          "itemHash": "4fdf7ee5b7a9ddda2440111c7fc24e003e5a909b59e15892b7486e73a191c1e5"
+        },
+        {
+          "f": 3,
+          "physicalHand": "left-hand",
+          "boneAlias": "near-hand",
+          "position": [
+            5,
+            10
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": false,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far upper arm",
+            "Far forearm",
+            "Far hand",
+            "Torso",
+            "Near upper arm",
+            "Near forearm",
+            "Basket",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 5,
+          "visibleHandPixels": 3,
+          "gripContact": true,
+          "visibleGrip": true,
+          "connected": [
+            84
+          ],
+          "hash": "58d547a9f8f27bf9bc85e9b0841deff443e1fc406af2aea54d4b479a13d807a4",
+          "capHash": "8c35188fd3be828c342d91843d88e8592473b6a44a1eab162c75cde5134984dc",
+          "itemHash": "dc7c9cc635fa44b38215dc1579c2343d6a5eeb52d1432d1442e10993f8ea6271"
+        },
+        {
+          "f": 4,
+          "physicalHand": "left-hand",
+          "boneAlias": "near-hand",
+          "position": [
+            5,
+            11
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": false,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far upper arm",
+            "Far forearm",
+            "Far hand",
+            "Torso",
+            "Near upper arm",
+            "Near forearm",
+            "Basket",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 5,
+          "visibleHandPixels": 3,
+          "gripContact": true,
+          "visibleGrip": true,
+          "connected": [
+            82
+          ],
+          "hash": "464ae8d0f46122375f512cb50a0270c0c1fb3af4d0e5dc359c62f20fac76c78b",
+          "capHash": "8c35188fd3be828c342d91843d88e8592473b6a44a1eab162c75cde5134984dc",
+          "itemHash": "4fdf7ee5b7a9ddda2440111c7fc24e003e5a909b59e15892b7486e73a191c1e5"
+        }
+      ],
+      "anchor": [
+        0.5,
+        0.8125
+      ]
+    },
+    "left": {
+      "assetId": "de34e30a-1ca",
+      "sourceId": "98b48bc4-26b",
+      "capLayerId": "c65b8893-338",
+      "itemLayerId": "519e060a-fc7",
+      "alias": "near-hand",
+      "physicalHand": "left-hand",
+      "sourceLayers": [
+        "Far thigh",
+        "Far shin",
+        "Far boot",
+        "Near thigh",
+        "Near shin",
+        "Near boot",
+        "Far upper arm",
+        "Far forearm",
+        "Far hand",
+        "Torso",
+        "Near upper arm",
+        "Near forearm",
+        "Near hand",
+        "Neck",
+        "Head",
+        "Hair"
+      ],
+      "frames": [
+        {
+          "f": 0,
+          "physicalHand": "left-hand",
+          "boneAlias": "near-hand",
+          "position": [
+            8,
+            11
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": false,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far upper arm",
+            "Far forearm",
+            "Far hand",
+            "Torso",
+            "Near upper arm",
+            "Near forearm",
+            "Basket",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 5,
+          "visibleHandPixels": 3,
+          "gripContact": true,
+          "visibleGrip": true,
+          "connected": [
+            75
+          ],
+          "hash": "d137c3993f2920d3cf52281712f0c2e523e69bb441674ff475aa52823328fdba",
+          "capHash": "8c35188fd3be828c342d91843d88e8592473b6a44a1eab162c75cde5134984dc",
+          "itemHash": "0d75e34ca9d4eaa7fb3664be9baaf6a6090fd467718fa891c688442e52f9fe74"
+        },
+        {
+          "f": 1,
+          "physicalHand": "left-hand",
+          "boneAlias": "near-hand",
+          "position": [
+            9,
+            11
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": false,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far upper arm",
+            "Far forearm",
+            "Far hand",
+            "Torso",
+            "Near upper arm",
+            "Near forearm",
+            "Basket",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 5,
+          "visibleHandPixels": 3,
+          "gripContact": true,
+          "visibleGrip": true,
+          "connected": [
+            79
+          ],
+          "hash": "7e94f40f0b238cc61ab7ee6706a1f4e575f0d5a63421885f78305cb64ee520c6",
+          "capHash": "8c35188fd3be828c342d91843d88e8592473b6a44a1eab162c75cde5134984dc",
+          "itemHash": "3d0917dbe94b37947b385f0f87bcf14e09a2c2a580e67e3315c8636df0ef2b31"
+        },
+        {
+          "f": 2,
+          "physicalHand": "left-hand",
+          "boneAlias": "near-hand",
+          "position": [
+            7,
+            11
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": false,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far upper arm",
+            "Far forearm",
+            "Far hand",
+            "Torso",
+            "Near upper arm",
+            "Near forearm",
+            "Basket",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 5,
+          "visibleHandPixels": 3,
+          "gripContact": true,
+          "visibleGrip": true,
+          "connected": [
+            75
+          ],
+          "hash": "774d057f4230965ba9504b4e934e3ca5e083427ecfc3963168babdeccda76e98",
+          "capHash": "8c35188fd3be828c342d91843d88e8592473b6a44a1eab162c75cde5134984dc",
+          "itemHash": "461b2d72189ec46188c564bfd1c114ce607ec5a00eec32221d28a57385cd6d7f"
+        },
+        {
+          "f": 3,
+          "physicalHand": "left-hand",
+          "boneAlias": "near-hand",
+          "position": [
+            7,
+            11
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": false,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far upper arm",
+            "Far forearm",
+            "Far hand",
+            "Torso",
+            "Near upper arm",
+            "Near forearm",
+            "Basket",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 5,
+          "visibleHandPixels": 3,
+          "gripContact": true,
+          "visibleGrip": true,
+          "connected": [
+            79
+          ],
+          "hash": "cd53af81c3a8e3488eed2c750d17a50c46031b57b4200a40af73c2550409cb95",
+          "capHash": "8c35188fd3be828c342d91843d88e8592473b6a44a1eab162c75cde5134984dc",
+          "itemHash": "461b2d72189ec46188c564bfd1c114ce607ec5a00eec32221d28a57385cd6d7f"
+        },
+        {
+          "f": 4,
+          "physicalHand": "left-hand",
+          "boneAlias": "near-hand",
+          "position": [
+            7,
+            11
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": false,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far upper arm",
+            "Far forearm",
+            "Far hand",
+            "Torso",
+            "Near upper arm",
+            "Near forearm",
+            "Basket",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 5,
+          "visibleHandPixels": 3,
+          "gripContact": true,
+          "visibleGrip": true,
+          "connected": [
+            75
+          ],
+          "hash": "24d05d276b4c44ba63e38f3a91a5d6d3ebdd7a0f819a5d3fb777d486f22a926b",
+          "capHash": "8c35188fd3be828c342d91843d88e8592473b6a44a1eab162c75cde5134984dc",
+          "itemHash": "461b2d72189ec46188c564bfd1c114ce607ec5a00eec32221d28a57385cd6d7f"
+        }
+      ],
+      "anchor": [
+        0.5,
+        0.8125
+      ]
+    },
+    "down-left": {
+      "assetId": "e283a0fc-ca3",
+      "sourceId": "50105bcf-c5a",
+      "capLayerId": "db0d1646-a68",
+      "itemLayerId": "e27b7aa0-710",
+      "alias": "near-hand",
+      "physicalHand": "left-hand",
+      "sourceLayers": [
+        "Far thigh",
+        "Far shin",
+        "Far boot",
+        "Near thigh",
+        "Near shin",
+        "Near boot",
+        "Far upper arm",
+        "Far forearm",
+        "Far hand",
+        "Torso",
+        "Near upper arm",
+        "Near forearm",
+        "Near hand",
+        "Neck",
+        "Head",
+        "Hair"
+      ],
+      "frames": [
+        {
+          "f": 0,
+          "physicalHand": "left-hand",
+          "boneAlias": "near-hand",
+          "position": [
+            10,
+            11
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": false,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far upper arm",
+            "Far forearm",
+            "Far hand",
+            "Torso",
+            "Near upper arm",
+            "Near forearm",
+            "Basket",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 5,
+          "visibleHandPixels": 3,
+          "gripContact": true,
+          "visibleGrip": true,
+          "connected": [
+            84
+          ],
+          "hash": "29635788a421887ea3bacf84461d3708a7ac337dbac6d3c3b07338f3381cbc17",
+          "capHash": "8c35188fd3be828c342d91843d88e8592473b6a44a1eab162c75cde5134984dc",
+          "itemHash": "10cfd3c587875327b3818d5157e4dc00e6442ec39285b9111fd6b375c6723300"
+        },
+        {
+          "f": 1,
+          "physicalHand": "left-hand",
+          "boneAlias": "near-hand",
+          "position": [
+            11,
+            11
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": false,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far upper arm",
+            "Far forearm",
+            "Far hand",
+            "Torso",
+            "Near upper arm",
+            "Near forearm",
+            "Basket",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 5,
+          "visibleHandPixels": 3,
+          "gripContact": true,
+          "visibleGrip": true,
+          "connected": [
+            89
+          ],
+          "hash": "e00e70b0021680a2014b2ae181a4e4b2d9444e4b37e068e2f2c32f2155ac2771",
+          "capHash": "8c35188fd3be828c342d91843d88e8592473b6a44a1eab162c75cde5134984dc",
+          "itemHash": "bc0d81de9daa20566ae868483da5c0a496a06aeeb293c4daeff0b7c5318fb858"
+        },
+        {
+          "f": 2,
+          "physicalHand": "left-hand",
+          "boneAlias": "near-hand",
+          "position": [
+            10,
+            11
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": false,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far upper arm",
+            "Far forearm",
+            "Far hand",
+            "Torso",
+            "Near upper arm",
+            "Near forearm",
+            "Basket",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 5,
+          "visibleHandPixels": 3,
+          "gripContact": true,
+          "visibleGrip": true,
+          "connected": [
+            86
+          ],
+          "hash": "8d6b1b4b1193ee5cbfb444a48109422f85520a78503f47efc6124c36ac69f2c3",
+          "capHash": "8c35188fd3be828c342d91843d88e8592473b6a44a1eab162c75cde5134984dc",
+          "itemHash": "10cfd3c587875327b3818d5157e4dc00e6442ec39285b9111fd6b375c6723300"
+        },
+        {
+          "f": 3,
+          "physicalHand": "left-hand",
+          "boneAlias": "near-hand",
+          "position": [
+            9,
+            11
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": false,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far upper arm",
+            "Far forearm",
+            "Far hand",
+            "Torso",
+            "Near upper arm",
+            "Near forearm",
+            "Basket",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 5,
+          "visibleHandPixels": 3,
+          "gripContact": true,
+          "visibleGrip": true,
+          "connected": [
+            84
+          ],
+          "hash": "167f6b979f7b1fad1d527cb0abf1b54ea963ba3dc74c29d18bb9067d3c10bb48",
+          "capHash": "8c35188fd3be828c342d91843d88e8592473b6a44a1eab162c75cde5134984dc",
+          "itemHash": "3d0917dbe94b37947b385f0f87bcf14e09a2c2a580e67e3315c8636df0ef2b31"
+        },
+        {
+          "f": 4,
+          "physicalHand": "left-hand",
+          "boneAlias": "near-hand",
+          "position": [
+            10,
+            11
+          ],
+          "head": [
+            8,
+            4
+          ],
+          "far": false,
+          "layerOrder": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot",
+            "Far upper arm",
+            "Far forearm",
+            "Far hand",
+            "Torso",
+            "Near upper arm",
+            "Near forearm",
+            "Basket",
+            "Near hand",
+            "Neck",
+            "Head",
+            "Hair",
+            "Cap"
+          ],
+          "visibleCapPixels": 19,
+          "visibleItemPixels": 5,
+          "visibleHandPixels": 3,
+          "gripContact": true,
+          "visibleGrip": true,
+          "connected": [
+            85
+          ],
+          "hash": "e27bcbbaa8bb291fded64ad9ef115449a4a93b8359dec048fab4eec0471892fb",
+          "capHash": "8c35188fd3be828c342d91843d88e8592473b6a44a1eab162c75cde5134984dc",
+          "itemHash": "10cfd3c587875327b3818d5157e4dc00e6442ec39285b9111fd6b375c6723300"
+        }
+      ],
+      "anchor": [
+        0.5,
+        0.8125
+      ]
+    }
+  },
+  "capName": "Cap",
+  "itemName": "Basket",
+  "colors": {
+    "o": "#342a32",
+    "z": "#4e3c39",
+    "h": "#694936",
+    "b": "#896047",
+    "k": "#b47b52",
+    "B": "#ae8154",
+    "y": "#e0b969",
+    "L": "#f5d49b",
+    "m": "#747149",
+    "g": "#504e38"
+  },
+  "sourcePalette": {
+    "o": "#342a32",
+    "d": "#493238",
+    "h": "#694936",
+    "b": "#896047",
+    "k": "#b47b52",
+    "s": "#e1ae7c",
+    "r": "#b87a63",
+    "L": "#f5c78b",
+    "g": "#345a58",
+    "m": "#56846b",
+    "v": "#6f9877",
+    "G": "#87ac7d",
+    "C": "#c0ce9a",
+    "n": "#39445b",
+    "p": "#535e75",
+    "P": "#75829b",
+    "z": "#4e3c39",
+    "B": "#ae8154",
+    "eye": "#392a3d",
+    "nose": "#a87567"
+  },
+  "frameCount": 4,
+  "frameMs": 140,
+  "scope": "Actual source duplicate with two new editable native rigid-bound raster layers only. Four-view aliases follow same physical left hand through eight poses; far side occlusion allowed, visible grip separately reported. Source first row, cap-only second, basket-only third, both fourth."
+}

@@ -1,0 +1,109 @@
+{
+  "nativeCanvas": [
+    32,
+    32
+  ],
+  "directions": 8,
+  "variants": 4,
+  "sourceUnchanged": true,
+  "previewNoWrites": true,
+  "oneAtomicCommit": true,
+  "oneUndoRedo": true,
+  "actualSdkCliRestMcpPreviewExact": true,
+  "portableReopen": true,
+  "motionFrameChecks": 288,
+  "unchangedRasterChecks": 1440,
+  "exportVariant": "Market 32 · Clay · Market",
+  "sourceHash": "2870a615577ea179222ef64e9a4a3ff72b8acc9e9e8ec16e24ee8e7bb7885a32",
+  "portableHash": "f735ee19085aa637931bf83d6752acda2e6c04eeb72d127ec518260b20686a48",
+  "previewSha": "08efe0ac95acc8d77de7c07dbf2f7ffe81aa5b8a4c82f4f224e47367670fa61f",
+  "items": [
+    {
+      "name": "Market 32 · Clay · Everyday",
+      "palette": "Clay",
+      "equipment": "Everyday",
+      "directionSet": {
+        "id": "4523f68a-24e",
+        "members": {
+          "down": "08e38135-aa6",
+          "left": "dc9cb217-3df",
+          "right": "d2397bcb-995",
+          "up": "8ebeebcb-26c",
+          "down-left": "34a5c46d-766",
+          "down-right": "fe655029-f0f",
+          "up-left": "fb63ad70-8ca",
+          "up-right": "b7f9e169-75d"
+        }
+      }
+    },
+    {
+      "name": "Market 32 · Clay · Market",
+      "palette": "Clay",
+      "equipment": "Market",
+      "directionSet": {
+        "id": "1b651f2d-1e9",
+        "members": {
+          "down": "2bfb2437-61c",
+          "left": "c935e000-db4",
+          "right": "ed525e21-8d1",
+          "up": "5ff8d481-27c",
+          "down-left": "f7a1ab94-2b4",
+          "down-right": "cf17022b-a5a",
+          "up-left": "079a6a36-5cd",
+          "up-right": "77a099f6-0e7"
+        }
+      }
+    },
+    {
+      "name": "Market 32 · Indigo · Everyday",
+      "palette": "Indigo",
+      "equipment": "Everyday",
+      "directionSet": {
+        "id": "bb9d9e73-988",
+        "members": {
+          "down": "61dd2fdd-2c2",
+          "left": "e867cff5-85a",
+          "right": "bccbf2b9-69f",
+          "up": "d768a9b2-d44",
+          "down-left": "30073a93-35b",
+          "down-right": "13631d73-260",
+          "up-left": "a7b2cb33-703",
+          "up-right": "10399fda-283"
+        }
+      }
+    },
+    {
+      "name": "Market 32 · Indigo · Market",
+      "palette": "Indigo",
+      "equipment": "Market",
+      "directionSet": {
+        "id": "e9fd4fb4-c84",
+        "members": {
+          "down": "596d1f7c-676",
+          "left": "ab0e85ae-d4b",
+          "right": "0b8e105f-311",
+          "up": "2e18215b-adb",
+          "down-left": "3eaaf2ec-75e",
+          "down-right": "800683db-67c",
+          "up-left": "ecaea827-1a1",
+          "up-right": "22c60568-36f"
+        }
+      }
+    }
+  ],
+  "validation": {
+    "status": "Passed",
+    "visual": "Human Review Required",
+    "variants": 4,
+    "tag": "walk",
+    "framesChecked": 256,
+    "motionPreserved": true,
+    "edgeContact": {
+      "policy": "exact-source-boundary-alpha",
+      "framesChecked": 288,
+      "sourceEdgeFrames": 4,
+      "framesWithPreservedContact": 16,
+      "limitation": "Existing contact is retained; raster boundary equality cannot prove pixels outside the source canvas."
+    }
+  }
+}

@@ -1,0 +1,78 @@
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+ERROR: Could not create directory: '/home/agent/.local/share/godot'.
+   at: make_dir_recursive (core/io/dir_access.cpp:176)
+ERROR: Error attempting to create data dir: /home/agent/.local/share/godot/app_userdata/Spriteforge Scene.
+   at: ensure_user_data_dir (core/os/os.cpp:440)
+ERROR: Could not create directory: 'user://logs'.
+   at: make_dir_recursive (core/io/dir_access.cpp:176)
+ERROR: Failed to open log file for writing: user://logs/godot.log
+   at: rotate_file (core/io/logger.cpp:164)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS: scene uses native editable Terrain TileMapLayer (120 cells), with no flattened backdrop.
+PASS right walk→idle 80 observed physics samples, 4 distinct positions, projected velocity=(7.142857, 0.0)
+PASS left walk→idle 80 observed physics samples, 4 distinct positions, projected velocity=(-7.142857, 0.0)
+PASS down walk→idle 80 observed physics samples, 4 distinct positions, projected velocity=(0.0, 3.571429)
+PASS up walk→idle 80 observed physics samples, 4 distinct positions, projected velocity=(0.0, -3.571429)
+PASS down-right walk→idle 80 observed physics samples, 4 distinct positions, projected velocity=(5.050763, 2.525381)
+PASS down-left walk→idle 80 observed physics samples, 4 distinct positions, projected velocity=(-5.050763, 2.525381)
+PASS up-right walk→idle 80 observed physics samples, 4 distinct positions, projected velocity=(5.050763, -2.525381)
+PASS up-left walk→idle 80 observed physics samples, 4 distinct positions, projected velocity=(-5.050763, -2.525381)
+PASS physical well collision stop y=192.992385864258
+PASS native scene 120 TileMapLayer cells, 12 props, player Y-sort, explicit speed, 8 directional animation states, 32 observed frame positions

@@ -1,0 +1,102 @@
+{
+  "nativeCanvas": [
+    16,
+    16
+  ],
+  "directions": 8,
+  "variants": 4,
+  "sourceUnchanged": true,
+  "previewNoWrites": true,
+  "oneAtomicCommit": true,
+  "oneUndoRedo": true,
+  "actualSdkCliRestMcpPreviewExact": true,
+  "portableReopen": true,
+  "motionFrameChecks": 160,
+  "unchangedRasterChecks": 800,
+  "exportVariant": "Market 16 · Clay · Market",
+  "sourceHash": "1ee28c82e41bc1502e1296a005b1670b5557100971fb1cf7487bea56a186e9d8",
+  "portableHash": "ceda15f25800996f8538406d92394811fe8e0f6c7a1480e9b68921ae83efa47e",
+  "previewSha": "7149cc3c6fe0303d4b2ca10d2d22623885ade806a988912cc03ad1c1d21b6710",
+  "items": [
+    {
+      "name": "Market 16 · Clay · Everyday",
+      "palette": "Clay",
+      "equipment": "Everyday",
+      "directionSet": {
+        "id": "7aad7d6a-ee0",
+        "members": {
+          "down": "2a508c01-2ef",
+          "left": "512d188e-950",
+          "right": "1786af36-8da",
+          "up": "42ce9ebb-2cb",
+          "down-left": "6446053a-531",
+          "down-right": "d18e8079-282",
+          "up-left": "ce6b3326-f6b",
+          "up-right": "1a626423-dcd"
+        }
+      }
+    },
+    {
+      "name": "Market 16 · Clay · Market",
+      "palette": "Clay",
+      "equipment": "Market",
+      "directionSet": {
+        "id": "91701da1-22e",
+        "members": {
+          "down": "70859b0a-056",
+          "left": "da2afad4-656",
+          "right": "e3744fa1-4f5",
+          "up": "8d26804a-7c3",
+          "down-left": "56bb6c7f-c83",
+          "down-right": "c9b30856-16b",
+          "up-left": "f8e634bc-8bc",
+          "up-right": "1c806373-970"
+        }
+      }
+    },
+    {
+      "name": "Market 16 · Indigo · Everyday",
+      "palette": "Indigo",
+      "equipment": "Everyday",
+      "directionSet": {
+        "id": "804c8862-f00",
+        "members": {
+          "down": "4e0ad16c-20c",
+          "left": "50516844-1cd",
+          "right": "88cd069a-706",
+          "up": "dbf01731-bd5",
+          "down-left": "5a1ab0a1-4f0",
+          "down-right": "8df582ef-adc",
+          "up-left": "51cfc737-3b9",
+          "up-right": "f64e6f69-982"
+        }
+      }
+    },
+    {
+      "name": "Market 16 · Indigo · Market",
+      "palette": "Indigo",
+      "equipment": "Market",
+      "directionSet": {
+        "id": "50f9502a-e22",
+        "members": {
+          "down": "11a9f3d7-ee7",
+          "left": "d6cf2459-88a",
+          "right": "f496db08-25a",
+          "up": "d6c35597-071",
+          "down-left": "e3ac2164-255",
+          "down-right": "82925934-188",
+          "up-left": "bf064143-c00",
+          "up-right": "1fc2ab5b-1be"
+        }
+      }
+    }
+  ],
+  "validation": {
+    "status": "Passed",
+    "visual": "Human Review Required",
+    "variants": 4,
+    "tag": "walk",
+    "framesChecked": 128,
+    "motionPreserved": true
+  }
+}
