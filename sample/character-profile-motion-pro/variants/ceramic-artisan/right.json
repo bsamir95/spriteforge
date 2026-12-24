@@ -1,0 +1,513 @@
+{
+  "id": "858c5681-33c",
+  "name": "ceramic-artisan · Right",
+  "projectId": "05830cc7-57b",
+  "width": 32,
+  "height": 32,
+  "layers": [
+    {
+      "id": "4daeb5f3-21b",
+      "name": "Far thigh",
+      "x": 0,
+      "y": 0,
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "hasMask": false
+    },
+    {
+      "id": "28727ee2-37e",
+      "name": "Far shin",
+      "x": 0,
+      "y": 0,
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "hasMask": false
+    },
+    {
+      "id": "8d228ef5-910",
+      "name": "Far boot",
+      "x": 0,
+      "y": 0,
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "hasMask": false
+    },
+    {
+      "id": "24db4f1e-1a9",
+      "name": "Near thigh",
+      "x": 0,
+      "y": 0,
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "hasMask": false
+    },
+    {
+      "id": "58c40388-765",
+      "name": "Near shin",
+      "x": 0,
+      "y": 0,
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "hasMask": false
+    },
+    {
+      "id": "e26611a4-848",
+      "name": "Near boot",
+      "x": 0,
+      "y": 0,
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "hasMask": false
+    },
+    {
+      "id": "de432499-f85",
+      "name": "Far upper arm",
+      "x": 0,
+      "y": 0,
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "hasMask": false
+    },
+    {
+      "id": "698db099-a2d",
+      "name": "Far forearm",
+      "x": 0,
+      "y": 0,
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "hasMask": false
+    },
+    {
+      "id": "f2cde8d1-ea9",
+      "name": "Far hand",
+      "x": 0,
+      "y": 0,
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "hasMask": false
+    },
+    {
+      "id": "1291dddd-220",
+      "name": "Torso",
+      "x": 0,
+      "y": 0,
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "hasMask": false
+    },
+    {
+      "id": "e50114a6-2ac",
+      "name": "Near upper arm",
+      "x": 0,
+      "y": 0,
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "hasMask": false
+    },
+    {
+      "id": "5066d958-816",
+      "name": "Near forearm",
+      "x": 0,
+      "y": 0,
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "hasMask": false
+    },
+    {
+      "id": "cb6d3268-283",
+      "name": "Near hand",
+      "x": 0,
+      "y": 0,
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "hasMask": false
+    },
+    {
+      "id": "aca0381a-5c4",
+      "name": "Neck",
+      "x": 0,
+      "y": 0,
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "hasMask": false
+    },
+    {
+      "id": "54691675-4bd",
+      "name": "Head",
+      "x": 0,
+      "y": 0,
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "hasMask": false
+    },
+    {
+      "id": "700d22fb-c74",
+      "name": "Hair",
+      "x": 0,
+      "y": 0,
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "hasMask": false
+    }
+  ],
+  "frames": [
+    {
+      "duration": 125,
+      "tag": "Idle",
+      "overrides": {}
+    }
+  ],
+  "clips": [
+    {
+      "tag": "Idle",
+      "direction": "right",
+      "loop": true
+    }
+  ],
+  "skeleton": {
+    "bones": [
+      {
+        "id": "root",
+        "offset": [
+          16,
+          29
+        ]
+      },
+      {
+        "id": "hips",
+        "parentId": "root",
+        "offset": [
+          0,
+          -10
+        ]
+      },
+      {
+        "id": "torso",
+        "parentId": "hips",
+        "offset": [
+          0,
+          -6
+        ]
+      },
+      {
+        "id": "head",
+        "parentId": "torso",
+        "offset": [
+          0,
+          -7
+        ]
+      },
+      {
+        "id": "far-thigh",
+        "parentId": "hips",
+        "offset": [
+          2,
+          0
+        ]
+      },
+      {
+        "id": "far-shin",
+        "parentId": "far-thigh",
+        "offset": [
+          0,
+          3
+        ]
+      },
+      {
+        "id": "far-foot",
+        "parentId": "far-shin",
+        "offset": [
+          0,
+          3
+        ]
+      },
+      {
+        "id": "far-upper-arm",
+        "parentId": "torso",
+        "offset": [
+          2,
+          -1
+        ]
+      },
+      {
+        "id": "far-forearm",
+        "parentId": "far-upper-arm",
+        "offset": [
+          -1,
+          4
+        ]
+      },
+      {
+        "id": "far-hand",
+        "parentId": "far-forearm",
+        "offset": [
+          1,
+          4
+        ]
+      },
+      {
+        "id": "near-thigh",
+        "parentId": "hips",
+        "offset": [
+          -3,
+          0
+        ]
+      },
+      {
+        "id": "near-shin",
+        "parentId": "near-thigh",
+        "offset": [
+          0,
+          5
+        ]
+      },
+      {
+        "id": "near-foot",
+        "parentId": "near-shin",
+        "offset": [
+          0,
+          3
+        ]
+      },
+      {
+        "id": "near-upper-arm",
+        "parentId": "torso",
+        "offset": [
+          -2,
+          0
+        ]
+      },
+      {
+        "id": "near-forearm",
+        "parentId": "near-upper-arm",
+        "offset": [
+          -1,
+          3
+        ]
+      },
+      {
+        "id": "near-hand",
+        "parentId": "near-forearm",
+        "offset": [
+          1,
+          5
+        ]
+      }
+    ],
+    "chains": [],
+    "bindings": [
+      {
+        "layerId": "4daeb5f3-21b",
+        "boneId": "far-thigh",
+        "pivot": [
+          18,
+          19
+        ]
+      },
+      {
+        "layerId": "28727ee2-37e",
+        "boneId": "far-shin",
+        "pivot": [
+          18,
+          22
+        ]
+      },
+      {
+        "layerId": "8d228ef5-910",
+        "boneId": "far-foot",
+        "pivot": [
+          18,
+          25
+        ]
+      },
+      {
+        "layerId": "24db4f1e-1a9",
+        "boneId": "near-thigh",
+        "pivot": [
+          13,
+          19
+        ]
+      },
+      {
+        "layerId": "58c40388-765",
+        "boneId": "near-shin",
+        "pivot": [
+          13,
+          24
+        ]
+      },
+      {
+        "layerId": "e26611a4-848",
+        "boneId": "near-foot",
+        "pivot": [
+          13,
+          27
+        ]
+      },
+      {
+        "layerId": "de432499-f85",
+        "boneId": "far-upper-arm",
+        "pivot": [
+          18,
+          12
+        ]
+      },
+      {
+        "layerId": "698db099-a2d",
+        "boneId": "far-forearm",
+        "pivot": [
+          17,
+          16
+        ]
+      },
+      {
+        "layerId": "f2cde8d1-ea9",
+        "boneId": "far-hand",
+        "pivot": [
+          18,
+          20
+        ]
+      },
+      {
+        "layerId": "1291dddd-220",
+        "boneId": "torso",
+        "pivot": [
+          16,
+          13
+        ]
+      },
+      {
+        "layerId": "e50114a6-2ac",
+        "boneId": "near-upper-arm",
+        "pivot": [
+          14,
+          13
+        ]
+      },
+      {
+        "layerId": "5066d958-816",
+        "boneId": "near-forearm",
+        "pivot": [
+          13,
+          16
+        ]
+      },
+      {
+        "layerId": "cb6d3268-283",
+        "boneId": "near-hand",
+        "pivot": [
+          14,
+          21
+        ]
+      },
+      {
+        "layerId": "aca0381a-5c4",
+        "boneId": "head",
+        "pivot": [
+          16,
+          6
+        ]
+      },
+      {
+        "layerId": "54691675-4bd",
+        "boneId": "head",
+        "pivot": [
+          16,
+          6
+        ]
+      },
+      {
+        "layerId": "700d22fb-c74",
+        "boneId": "head",
+        "pivot": [
+          16,
+          6
+        ]
+      }
+    ]
+  },
+  "references": [
+    "0f507389-ceb"
+  ],
+  "category": "Imports",
+  "description": "Native balanced anatomy prototype; editable component layers, no scaled pixels.",
+  "tags": [
+    "dressed",
+    "lean-2x2",
+    "right",
+    "balanced-neutral"
+  ],
+  "favorite": false,
+  "styleId": "main",
+  "styleVersion": 1,
+  "pixelScale": 1,
+  "tileSize": 16,
+  "worldScale": 32,
+  "perspective": "3/4 top-down",
+  "created": "2026-12-24T11:50:33.291Z",
+  "modified": "2026-12-24T11:50:33.705Z",
+  "version": 41,
+  "source": "Duplicate",
+  "license": "Unspecified",
+  "provenance": "",
+  "anchor": [
+    0.5,
+    0.90625
+  ],
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "editableAssetOrigin": {
+    "assetId": "8af8a50a-9e2",
+    "projectId": "da98ba67-13d",
+    "source": "Drawing",
+    "provenance": "",
+    "references": []
+  },
+  "status": "Draft",
+  "approved": false,
+  "directionSet": {
+    "id": "1714b6c8-ef4",
+    "members": {
+      "down": "45cb71d9-858",
+      "left": "1bc9f0d0-cb5",
+      "right": "858c5681-33c",
+      "up": "2a5e2fa0-005"
+    }
+  },
+  "previewKey": "91b7c95890be7a988239c8e4",
+  "hasSelection": false
+}

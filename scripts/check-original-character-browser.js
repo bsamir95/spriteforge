@@ -6,11 +6,16 @@ import {chromium} from 'playwright'
 import {studio} from '../sdk.js'
 import {decode} from '../core/raster.js'
 import {testServer} from './test-server.js'
-const fixture=process.env.SF_CHARACTER_ART_FIXTURE??'sample/character-animation-original-pro/art',out=resolve(process.argv[2]??'output/original-character-browser')
+const profileName=process.env.SF_BALANCED_BODY_PROFILE
+const fixture=profileName?'sample/character-balanced-body-pro':process.env.SF_CHARACTER_ART_FIXTURE??'sample/character-animation-original-pro/art',out=resolve(process.argv[2]??'output/original-character-browser')
 await mkdir(out,{recursive:true})
-const source=await readFile(join(fixture,'worker-original.spriteforge'))
-const proof=JSON.parse(await readFile(join(fixture,'proof.json'),'utf8'))
-const expected=Object.fromEntries(await Promise.all(['down','left','right','up'].map(async d=>[d,decode(await readFile(join(fixture,d+'.png')))])))
+const source=await readFile(join(fixture,profileName?'balanced-body-pro.spriteforge':'worker-original.spriteforge'))
+const raw=JSON.parse(await readFile(join(fixture,'proof.json'),'utf8')),profile=profileName?raw.profiles.find(p=>p.id===profileName):null
+if(profileName)assert.ok(profile,'Unknown native body profile')
+const directions=['down','left','right','up']
+const proof=profile?{assets:Object.fromEntries(directions.map(d=>[d,profile.views[d].assets.dressed])),metrics:Object.fromEntries(directions.map(d=>[d,{layers:Object.keys(profile.views[d].layers.dressed)}]))}:raw
+const expected=Object.fromEntries(await Promise.all(directions.map(async d=>[d,decode(await readFile(join(fixture,profileName?profileName+'-dressed-'+d+'.png':d+'.png')))])))
+const [nativeW,nativeH]=profile?.canvas??[32,32],chosenColor=profileName?'#fbe283':'#eac58a',chosenLayer=profileName?'Torso':'Tunic'
 const temp=await mkdtemp(join(tmpdir(),'sf-character-browser-'))
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM||undefined,args:['--no-sandbox']})
 const report=[]
@@ -62,7 +67,7 @@ try{
    const render=async (id,frame=0,layerId)=>decode(Buffer.from((await sdk.call('render.preview',{projectId,assetId:id,frame,...(layerId?{layerId}:{})})).result.data,'base64'))
    for(const [dir,id] of Object.entries(members)){
     const a=await readAsset(id)
-    assert.equal(a.layers.length,proof.metrics[dir].layers.length);assert.deepEqual([a.width,a.height],[32,32])
+    assert.equal(a.layers.length,proof.metrics[dir].layers.length);assert.deepEqual([a.width,a.height],[nativeW,nativeH])
     assert.deepEqual((await render(id)).data,expected[dir].data)
     assert.deepEqual((await render(proof.assets[dir])).data,expected[dir].data)
    }
@@ -74,24 +79,24 @@ try{
    await dialog.getByLabel(await t('Duration · milliseconds'),{exact:true}).fill('240')
    await (await b('Save',dialog)).click();const timed=(await done(settings)).json;await dialog.waitFor({state:'hidden'});await versionReady(timed.version)
    const editedAsset=await readAsset(front);assert.equal(editedAsset.frames.length,2);assert.equal(editedAsset.frames[1].duration,240)
-   const selected=editedAsset.layers.find(l=>l.name==='Tunic')
+   const selected=editedAsset.layers.find(l=>l.name===chosenLayer)
    assert.ok(selected)
    const raster=await render(front,1,selected.id),full=await render(front,1)
    let target
-   for(let y=13;y<24&&!target;y++)for(let x=9;x<24;x++){
-    const i=(y*32+x)*4
-    if(raster.data[i+3]===255&&raster.data.subarray(i,i+4).equals(full.data.subarray(i,i+4))&&raster.data.subarray(i,i+3).toString('hex')!=='eac58a'){target=[x,y];break}
+   for(let y=profileName?0:13;y<(profileName?nativeH:24)&&!target;y++)for(let x=profileName?0:9;x<(profileName?nativeW:24);x++){
+    const i=(y*nativeW+x)*4
+    if(raster.data[i+3]===255&&raster.data.subarray(i,i+4).equals(full.data.subarray(i,i+4))&&raster.data.subarray(i,i+3).toString('hex')!==chosenColor.slice(1).toLowerCase()){target=[x,y];break}
    }
    assert.ok(target)
-   const layer=page.locator('[data-layer="'+selected.id+'"]'),palette=page.locator('[data-do="pick:#eac58a" i]')
+   const layer=page.locator('[data-layer="'+selected.id+'"]'),palette=page.locator('[data-do="pick:'+chosenColor+'" i]')
    if(!await layer.isVisible())await page.locator('[data-do=toggleright]').click()
    await layer.click()
    if(!await palette.isVisible())await page.locator('[data-do=toggleright]').click()
    await palette.click()
    if(az&&await page.locator('body').evaluate(n=>n.classList.contains('mobile-right')))await page.locator('[data-do=toggleright]').click()
    await page.waitForFunction(()=>{const c=document.querySelector('#canvas');return c?.dataset.url&&c.dataset.url===c.dataset.ready})
-   const c=page.locator('#canvas'),box=await c.boundingBox();assert.ok(box.width>32)
-   const edit=p('draw.stroke');await page.mouse.click(box.x+(target[0]+.5)*box.width/32,box.y+(target[1]+.5)*box.height/32)
+   const c=page.locator('#canvas'),box=await c.boundingBox();assert.ok(box.width>nativeW)
+   const edit=p('draw.stroke');await page.mouse.click(box.x+(target[0]+.5)*box.width/nativeW,box.y+(target[1]+.5)*box.height/nativeH)
    const stroke=await done(edit);assert.equal(stroke.args.assetId,front);assert.equal(stroke.args.layerId,selected.id);assert.equal(stroke.args.frame,1)
    await versionReady(stroke.json.version)
    const after=await render(front,1)
@@ -118,7 +123,7 @@ try{
    assert.equal((await api('workspace.inspect')).version,stateBefore.version)
    for(const [dir,id] of Object.entries(proof.assets))assert.deepEqual((await render(id)).data,expected[dir].data)
    assert.deepEqual(errors,[])
-   report.push({width,locale:az?'az':'en',distinctViews:4,editableLayersPerView:proof.metrics.down.layers.length,source:'SDK-authored original art, UI constructor imported editable original project (not new UI drawing)',sourcePixelsExact:true,sdkPreviewExact:true,createRevision:1,reviewInvalidated:true,manualPixelChange:changed,manualFrame:stroke.args.frame,frameDurations:editedAsset.frames.map(f=>f.duration),previewBoardDuration:end,previewNoWrite:true,captionFrameExact:true,oneUndo:true,dialogOverflow,boardOverflow,uiDocumentOverflow:await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)})
+   report.push({nativeCanvas:[nativeW,nativeH],profile:profileName??'original-worker',width,locale:az?'az':'en',distinctViews:4,editableLayersPerView:proof.metrics.down.layers.length,source:'SDK-authored original art, UI constructor imported editable original project (not new UI drawing)',sourcePixelsExact:true,sdkPreviewExact:true,createRevision:1,reviewInvalidated:true,manualPixelChange:changed,manualFrame:stroke.args.frame,frameDurations:editedAsset.frames.map(f=>f.duration),previewBoardDuration:end,previewNoWrite:true,captionFrameExact:true,oneUndo:true,dialogOverflow,boardOverflow,uiDocumentOverflow:await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)})
   }finally{await page.close();await sdk.close();await server.stop()}
  }
  await writeFile(join(out,'report.json'),JSON.stringify(report,null,2)+'\n')

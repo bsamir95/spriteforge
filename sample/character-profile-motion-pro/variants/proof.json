@@ -1,0 +1,2235 @@
+{
+  "sourceSha256": "c625511f94f53c7e2d4bd426b3f04780fb736d5aff198675352c9a0ddeb8e9f4",
+  "variants": [
+    {
+      "id": "compact-gardener",
+      "profile": "compact-1x1",
+      "canvas": [
+        16,
+        16
+      ],
+      "tileUnits": [
+        1,
+        1
+      ],
+      "anchor": [
+        8,
+        14
+      ],
+      "recipe": {
+        "id": "compact-gardener",
+        "profile": "compact-1x1",
+        "hairStyle": "cap",
+        "outfit": "jacket",
+        "hair": [
+          "#535758",
+          "#353e44",
+          "#78827a"
+        ],
+        "shirt": [
+          "#75895c",
+          "#a3ae78",
+          "#4a6454",
+          "#dad5a4"
+        ],
+        "skin": [
+          "#d8a374",
+          "#efca97",
+          "#9e6d54"
+        ],
+        "detail": [
+          "#c3a975",
+          "#f0d69b",
+          "#918060"
+        ]
+      },
+      "source": "rigs/compact-1x1.spriteforge",
+      "sourceHash": "51873f8a1ac98ccc488af42079ab9e162063174366d0cc2051dd5529d4cd5169",
+      "sourceRetained": true,
+      "views": {
+        "down": {
+          "assetId": "8dd767cd-221",
+          "sourceId": "ae2302cb-e9f",
+          "sourcePNG": "d452e2d33e1d8362a76d2c2ec65a945920fc26e74693d437c2e87deb52cc1c6a",
+          "exportPNG": "260f0cc509b8ed33e364c2eca94a1c4798de6078275081e3f023a703f5dfcac1",
+          "bounds": {
+            "x": 3,
+            "y": 1,
+            "w": 10,
+            "h": 14
+          },
+          "originalBounds": {
+            "x": 3,
+            "y": 1,
+            "w": 10,
+            "h": 14
+          },
+          "layers": [
+            {
+              "role": "Far upper arm",
+              "differences": 6,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far forearm",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far hand",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Torso",
+              "differences": 31,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near upper arm",
+              "differences": 6,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near forearm",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near hand",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Neck",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Head",
+              "differences": 34,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Hair",
+              "differences": 14,
+              "alphaDifferences": 6
+            }
+          ],
+          "untouchedRoles": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot"
+          ],
+          "geometrySteps": 17,
+          "png": "compact-gardener/down.png"
+        },
+        "up": {
+          "assetId": "0c96c1b2-dfe",
+          "sourceId": "dbb97fb7-0e5",
+          "sourcePNG": "24cbbb622607e773a5c0f5724bab077263b271783d8b97adfb6093263d1f2e1e",
+          "exportPNG": "f4b928dcda9590c898ea026c81ace90ff3c42c5576c8c80cb87b4c7b3cc9caa5",
+          "bounds": {
+            "x": 3,
+            "y": 1,
+            "w": 10,
+            "h": 14
+          },
+          "originalBounds": {
+            "x": 3,
+            "y": 1,
+            "w": 10,
+            "h": 14
+          },
+          "layers": [
+            {
+              "role": "Far upper arm",
+              "differences": 6,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far forearm",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far hand",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Torso",
+              "differences": 31,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near upper arm",
+              "differences": 6,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near forearm",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near hand",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Neck",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Head",
+              "differences": 36,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Hair",
+              "differences": 27,
+              "alphaDifferences": 0
+            }
+          ],
+          "untouchedRoles": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot"
+          ],
+          "geometrySteps": 16,
+          "png": "compact-gardener/up.png"
+        },
+        "right": {
+          "assetId": "f4026964-654",
+          "sourceId": "a8a05f63-70a",
+          "sourcePNG": "2cfb8b6e293ea6a2e47474726af68b035604e1c591c421825fa41a97072c2201",
+          "exportPNG": "cdefd262ac0bb7c3ceb218a23c22da1e07cefc0aec9808767c9c8fca05f002ee",
+          "bounds": {
+            "x": 5,
+            "y": 1,
+            "w": 8,
+            "h": 14
+          },
+          "originalBounds": {
+            "x": 5,
+            "y": 1,
+            "w": 7,
+            "h": 14
+          },
+          "layers": [
+            {
+              "role": "Far upper arm",
+              "differences": 6,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far forearm",
+              "differences": 2,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far hand",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Torso",
+              "differences": 14,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near upper arm",
+              "differences": 6,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near forearm",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near hand",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Neck",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Head",
+              "differences": 29,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Hair",
+              "differences": 13,
+              "alphaDifferences": 7
+            }
+          ],
+          "untouchedRoles": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot"
+          ],
+          "geometrySteps": 16,
+          "png": "compact-gardener/right.png"
+        },
+        "left": {
+          "assetId": "cec13d0d-4d8",
+          "sourceId": "ed8fe053-2cf",
+          "sourcePNG": "c21921fe34a6f3e2aed80568668a1777ca93cec734127b59f62e7ad153b39b1d",
+          "exportPNG": "048da28a4c7e201876fae7686e9bcc99dda06f410091d85c5d709e1784706419",
+          "bounds": {
+            "x": 3,
+            "y": 1,
+            "w": 8,
+            "h": 14
+          },
+          "originalBounds": {
+            "x": 4,
+            "y": 1,
+            "w": 7,
+            "h": 14
+          },
+          "layers": [
+            {
+              "role": "Far upper arm",
+              "differences": 6,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far forearm",
+              "differences": 2,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far hand",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Torso",
+              "differences": 14,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near upper arm",
+              "differences": 6,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near forearm",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near hand",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Neck",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Head",
+              "differences": 29,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Hair",
+              "differences": 13,
+              "alphaDifferences": 7
+            }
+          ],
+          "untouchedRoles": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot"
+          ],
+          "geometrySteps": 16,
+          "png": "compact-gardener/left.png"
+        }
+      },
+      "project": "compact-gardener/editable.spriteforge",
+      "projectHash": "97a938b162000ba294262f09f56fa225f17b04acc4142b5317a7aa00d31b632b",
+      "reopenExact": true
+    },
+    {
+      "id": "compact-vendor",
+      "profile": "compact-1x1",
+      "canvas": [
+        16,
+        16
+      ],
+      "tileUnits": [
+        1,
+        1
+      ],
+      "anchor": [
+        8,
+        14
+      ],
+      "recipe": {
+        "id": "compact-vendor",
+        "profile": "compact-1x1",
+        "hairStyle": "fringe",
+        "outfit": "apron",
+        "hair": [
+          "#553947",
+          "#392d43",
+          "#865752"
+        ],
+        "shirt": [
+          "#976a57",
+          "#c09270",
+          "#654752",
+          "#f0c39c"
+        ],
+        "skin": [
+          "#b97950",
+          "#d5a475",
+          "#855543"
+        ],
+        "detail": [
+          "#c9bd99",
+          "#f0dfb5",
+          "#a3937b"
+        ]
+      },
+      "source": "rigs/compact-1x1.spriteforge",
+      "sourceHash": "51873f8a1ac98ccc488af42079ab9e162063174366d0cc2051dd5529d4cd5169",
+      "sourceRetained": true,
+      "views": {
+        "down": {
+          "assetId": "43052865-ee4",
+          "sourceId": "ae2302cb-e9f",
+          "sourcePNG": "d452e2d33e1d8362a76d2c2ec65a945920fc26e74693d437c2e87deb52cc1c6a",
+          "exportPNG": "deb46957ec72d8d20efbac481595859a9da8169628529b98c2fcafa6f5287942",
+          "bounds": {
+            "x": 3,
+            "y": 1,
+            "w": 10,
+            "h": 14
+          },
+          "originalBounds": {
+            "x": 3,
+            "y": 1,
+            "w": 10,
+            "h": 14
+          },
+          "layers": [
+            {
+              "role": "Far upper arm",
+              "differences": 6,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far forearm",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far hand",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Torso",
+              "differences": 31,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near upper arm",
+              "differences": 6,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near forearm",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near hand",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Neck",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Head",
+              "differences": 34,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Hair",
+              "differences": 9,
+              "alphaDifferences": 4
+            }
+          ],
+          "untouchedRoles": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot"
+          ],
+          "geometrySteps": 19,
+          "png": "compact-vendor/down.png"
+        },
+        "up": {
+          "assetId": "91a9f486-017",
+          "sourceId": "dbb97fb7-0e5",
+          "sourcePNG": "24cbbb622607e773a5c0f5724bab077263b271783d8b97adfb6093263d1f2e1e",
+          "exportPNG": "076abdcceaf5b3be3d2e1c09ede2d5d75b5db37b6ced045d2899b4285c691bdb",
+          "bounds": {
+            "x": 3,
+            "y": 1,
+            "w": 10,
+            "h": 14
+          },
+          "originalBounds": {
+            "x": 3,
+            "y": 1,
+            "w": 10,
+            "h": 14
+          },
+          "layers": [
+            {
+              "role": "Far upper arm",
+              "differences": 6,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far forearm",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far hand",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Torso",
+              "differences": 31,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near upper arm",
+              "differences": 6,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near forearm",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near hand",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Neck",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Head",
+              "differences": 36,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Hair",
+              "differences": 24,
+              "alphaDifferences": 0
+            }
+          ],
+          "untouchedRoles": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot"
+          ],
+          "geometrySteps": 9,
+          "png": "compact-vendor/up.png"
+        },
+        "right": {
+          "assetId": "4fa2626b-23c",
+          "sourceId": "a8a05f63-70a",
+          "sourcePNG": "2cfb8b6e293ea6a2e47474726af68b035604e1c591c421825fa41a97072c2201",
+          "exportPNG": "709410d9dca678f2ee06bd82620c48d30e2610afcafdf7b20e6b157357db863b",
+          "bounds": {
+            "x": 5,
+            "y": 1,
+            "w": 7,
+            "h": 14
+          },
+          "originalBounds": {
+            "x": 5,
+            "y": 1,
+            "w": 7,
+            "h": 14
+          },
+          "layers": [
+            {
+              "role": "Far upper arm",
+              "differences": 6,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far forearm",
+              "differences": 2,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far hand",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Torso",
+              "differences": 14,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near upper arm",
+              "differences": 6,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near forearm",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near hand",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Neck",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Head",
+              "differences": 29,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Hair",
+              "differences": 7,
+              "alphaDifferences": 3
+            }
+          ],
+          "untouchedRoles": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot"
+          ],
+          "geometrySteps": 8,
+          "png": "compact-vendor/right.png"
+        },
+        "left": {
+          "assetId": "a43b30bf-045",
+          "sourceId": "ed8fe053-2cf",
+          "sourcePNG": "c21921fe34a6f3e2aed80568668a1777ca93cec734127b59f62e7ad153b39b1d",
+          "exportPNG": "aaa448b336b6c566711ffaf0c6abda2e50e91f3974eca92cab647dfb14f2fbec",
+          "bounds": {
+            "x": 4,
+            "y": 1,
+            "w": 7,
+            "h": 14
+          },
+          "originalBounds": {
+            "x": 4,
+            "y": 1,
+            "w": 7,
+            "h": 14
+          },
+          "layers": [
+            {
+              "role": "Far upper arm",
+              "differences": 6,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far forearm",
+              "differences": 2,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far hand",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Torso",
+              "differences": 14,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near upper arm",
+              "differences": 6,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near forearm",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near hand",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Neck",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Head",
+              "differences": 29,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Hair",
+              "differences": 7,
+              "alphaDifferences": 3
+            }
+          ],
+          "untouchedRoles": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot"
+          ],
+          "geometrySteps": 8,
+          "png": "compact-vendor/left.png"
+        }
+      },
+      "project": "compact-vendor/editable.spriteforge",
+      "projectHash": "712942de3063f4fd5e22a8fe18cfbb975db9f1902db8aa41b4f43aab1f9200ea",
+      "reopenExact": true
+    },
+    {
+      "id": "road-traveler",
+      "profile": "adult-1x2",
+      "canvas": [
+        16,
+        32
+      ],
+      "tileUnits": [
+        1,
+        2
+      ],
+      "anchor": [
+        8,
+        29
+      ],
+      "recipe": {
+        "id": "road-traveler",
+        "profile": "adult-1x2",
+        "hairStyle": "swept",
+        "outfit": "jacket",
+        "hair": [
+          "#453b45",
+          "#2f303b",
+          "#695666"
+        ],
+        "shirt": [
+          "#526e80",
+          "#7796a0",
+          "#364957",
+          "#d5c9a1"
+        ],
+        "skin": [
+          "#be845f",
+          "#e2b38a",
+          "#875c55"
+        ],
+        "detail": [
+          "#b88e65",
+          "#dec398",
+          "#876849"
+        ]
+      },
+      "source": "rigs/adult-1x2.spriteforge",
+      "sourceHash": "b4451f387bfca313e20e7b31ef2b21ddc014bf138f938a6aa9b39da633e90266",
+      "sourceRetained": true,
+      "views": {
+        "down": {
+          "assetId": "efd2138b-a92",
+          "sourceId": "d4035466-d02",
+          "sourcePNG": "845040b1d6b79c9ce85949c19e94f8db830be0abc63e962ada24ece847504b6f",
+          "exportPNG": "5e66ee990fce9a5484eed43049f175ffd3ffa8bc67942efbfce1eab5b07f0403",
+          "bounds": {
+            "x": 1,
+            "y": 3,
+            "w": 13,
+            "h": 27
+          },
+          "originalBounds": {
+            "x": 1,
+            "y": 3,
+            "w": 13,
+            "h": 27
+          },
+          "layers": [
+            {
+              "role": "Far upper arm",
+              "differences": 9,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far forearm",
+              "differences": 7,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far hand",
+              "differences": 2,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Torso",
+              "differences": 89,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near upper arm",
+              "differences": 10,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near forearm",
+              "differences": 6,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near hand",
+              "differences": 2,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Neck",
+              "differences": 8,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Head",
+              "differences": 58,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Hair",
+              "differences": 18,
+              "alphaDifferences": 4
+            }
+          ],
+          "untouchedRoles": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot"
+          ],
+          "geometrySteps": 16,
+          "png": "road-traveler/down.png"
+        },
+        "up": {
+          "assetId": "1a5a2681-b8a",
+          "sourceId": "d7746509-901",
+          "sourcePNG": "bf65e29a46ce6228083040c8fd613098896fa7b51c8bcce291174a485590189f",
+          "exportPNG": "16ce559e2472aaa38f1bd84435bb26645906c27b70fc3723aaf8131dc520be3a",
+          "bounds": {
+            "x": 1,
+            "y": 3,
+            "w": 13,
+            "h": 27
+          },
+          "originalBounds": {
+            "x": 1,
+            "y": 3,
+            "w": 13,
+            "h": 27
+          },
+          "layers": [
+            {
+              "role": "Far upper arm",
+              "differences": 13,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far forearm",
+              "differences": 9,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far hand",
+              "differences": 3,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Torso",
+              "differences": 83,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near upper arm",
+              "differences": 8,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near forearm",
+              "differences": 7,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near hand",
+              "differences": 2,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Neck",
+              "differences": 8,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Head",
+              "differences": 69,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Hair",
+              "differences": 49,
+              "alphaDifferences": 0
+            }
+          ],
+          "untouchedRoles": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot"
+          ],
+          "geometrySteps": 13,
+          "png": "road-traveler/up.png"
+        },
+        "right": {
+          "assetId": "15b3dd52-ffe",
+          "sourceId": "4361a6a6-b07",
+          "sourcePNG": "bb4a9f9e0c6018ed2255ba1191937b31109ec95c3ecac0ae405eb04b1c605774",
+          "exportPNG": "c2113ebba6bb1a968e48061c0cd4bf29c784f63fcb52543dd5e9a597fc2780a5",
+          "bounds": {
+            "x": 4,
+            "y": 3,
+            "w": 9,
+            "h": 27
+          },
+          "originalBounds": {
+            "x": 4,
+            "y": 3,
+            "w": 9,
+            "h": 27
+          },
+          "layers": [
+            {
+              "role": "Far upper arm",
+              "differences": 13,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far forearm",
+              "differences": 8,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far hand",
+              "differences": 3,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Torso",
+              "differences": 50,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near upper arm",
+              "differences": 10,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near forearm",
+              "differences": 8,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near hand",
+              "differences": 3,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Neck",
+              "differences": 8,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Head",
+              "differences": 51,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Hair",
+              "differences": 16,
+              "alphaDifferences": 2
+            }
+          ],
+          "untouchedRoles": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot"
+          ],
+          "geometrySteps": 12,
+          "png": "road-traveler/right.png"
+        },
+        "left": {
+          "assetId": "aaa0b84a-95b",
+          "sourceId": "c17d52c4-c00",
+          "sourcePNG": "d73eb59960598c5b0331d8d89fb224512700341b11d88d4af7012e8336b2e548",
+          "exportPNG": "676d912eca6baa3db9ec0ac064cc9087ca6a1efa35c20e5013167f580c246409",
+          "bounds": {
+            "x": 3,
+            "y": 3,
+            "w": 9,
+            "h": 27
+          },
+          "originalBounds": {
+            "x": 3,
+            "y": 3,
+            "w": 9,
+            "h": 27
+          },
+          "layers": [
+            {
+              "role": "Far upper arm",
+              "differences": 13,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far forearm",
+              "differences": 8,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far hand",
+              "differences": 3,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Torso",
+              "differences": 50,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near upper arm",
+              "differences": 10,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near forearm",
+              "differences": 8,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near hand",
+              "differences": 3,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Neck",
+              "differences": 8,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Head",
+              "differences": 51,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Hair",
+              "differences": 16,
+              "alphaDifferences": 2
+            }
+          ],
+          "untouchedRoles": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot"
+          ],
+          "geometrySteps": 12,
+          "png": "road-traveler/left.png"
+        }
+      },
+      "project": "road-traveler/editable.spriteforge",
+      "projectHash": "96bda6ee6b2accf204ab4d31f7572b584da65d9972509768938bb2a5b0356682",
+      "reopenExact": true
+    },
+    {
+      "id": "herbalist",
+      "profile": "adult-1x2",
+      "canvas": [
+        16,
+        32
+      ],
+      "tileUnits": [
+        1,
+        2
+      ],
+      "anchor": [
+        8,
+        29
+      ],
+      "recipe": {
+        "id": "herbalist",
+        "profile": "adult-1x2",
+        "hairStyle": "long",
+        "outfit": "apron",
+        "hair": [
+          "#874d36",
+          "#593843",
+          "#b77a4d"
+        ],
+        "shirt": [
+          "#6b7652",
+          "#9ba26b",
+          "#4c5949",
+          "#d7d09b"
+        ],
+        "skin": [
+          "#deb084",
+          "#f5d29f",
+          "#aa7564"
+        ],
+        "detail": [
+          "#a48e75",
+          "#d4bb92",
+          "#7f705e"
+        ]
+      },
+      "source": "rigs/adult-1x2.spriteforge",
+      "sourceHash": "b4451f387bfca313e20e7b31ef2b21ddc014bf138f938a6aa9b39da633e90266",
+      "sourceRetained": true,
+      "views": {
+        "down": {
+          "assetId": "0b5699d2-9b1",
+          "sourceId": "d4035466-d02",
+          "sourcePNG": "845040b1d6b79c9ce85949c19e94f8db830be0abc63e962ada24ece847504b6f",
+          "exportPNG": "c7ee1c97acdfd75a74b1dd1837dc398bde1cc31dd2578e07a54d50e1a7a299a2",
+          "bounds": {
+            "x": 1,
+            "y": 3,
+            "w": 13,
+            "h": 27
+          },
+          "originalBounds": {
+            "x": 1,
+            "y": 3,
+            "w": 13,
+            "h": 27
+          },
+          "layers": [
+            {
+              "role": "Far upper arm",
+              "differences": 9,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far forearm",
+              "differences": 7,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far hand",
+              "differences": 2,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Torso",
+              "differences": 89,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near upper arm",
+              "differences": 10,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near forearm",
+              "differences": 6,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near hand",
+              "differences": 2,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Neck",
+              "differences": 8,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Head",
+              "differences": 58,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Hair",
+              "differences": 26,
+              "alphaDifferences": 11
+            }
+          ],
+          "untouchedRoles": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot"
+          ],
+          "geometrySteps": 60,
+          "png": "herbalist/down.png"
+        },
+        "up": {
+          "assetId": "323e7e81-8ff",
+          "sourceId": "d7746509-901",
+          "sourcePNG": "bf65e29a46ce6228083040c8fd613098896fa7b51c8bcce291174a485590189f",
+          "exportPNG": "662f234565a9c2ba882c97232238b0cb5a3e88ab4a75d7efad55c3dcc90721d1",
+          "bounds": {
+            "x": 1,
+            "y": 3,
+            "w": 13,
+            "h": 27
+          },
+          "originalBounds": {
+            "x": 1,
+            "y": 3,
+            "w": 13,
+            "h": 27
+          },
+          "layers": [
+            {
+              "role": "Far upper arm",
+              "differences": 13,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far forearm",
+              "differences": 9,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far hand",
+              "differences": 3,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Torso",
+              "differences": 83,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near upper arm",
+              "differences": 8,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near forearm",
+              "differences": 7,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near hand",
+              "differences": 2,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Neck",
+              "differences": 8,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Head",
+              "differences": 69,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Hair",
+              "differences": 49,
+              "alphaDifferences": 0
+            }
+          ],
+          "untouchedRoles": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot"
+          ],
+          "geometrySteps": 24,
+          "png": "herbalist/up.png"
+        },
+        "right": {
+          "assetId": "7de74005-d44",
+          "sourceId": "4361a6a6-b07",
+          "sourcePNG": "bb4a9f9e0c6018ed2255ba1191937b31109ec95c3ecac0ae405eb04b1c605774",
+          "exportPNG": "6cf71122976f59b3b6379ab44eb65d9a09f245a835170dd58d4bad474845409a",
+          "bounds": {
+            "x": 4,
+            "y": 3,
+            "w": 9,
+            "h": 27
+          },
+          "originalBounds": {
+            "x": 4,
+            "y": 3,
+            "w": 9,
+            "h": 27
+          },
+          "layers": [
+            {
+              "role": "Far upper arm",
+              "differences": 13,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far forearm",
+              "differences": 8,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far hand",
+              "differences": 3,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Torso",
+              "differences": 50,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near upper arm",
+              "differences": 10,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near forearm",
+              "differences": 8,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near hand",
+              "differences": 3,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Neck",
+              "differences": 8,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Head",
+              "differences": 51,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Hair",
+              "differences": 21,
+              "alphaDifferences": 5
+            }
+          ],
+          "untouchedRoles": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot"
+          ],
+          "geometrySteps": 29,
+          "png": "herbalist/right.png"
+        },
+        "left": {
+          "assetId": "c6f8d11b-fe4",
+          "sourceId": "c17d52c4-c00",
+          "sourcePNG": "d73eb59960598c5b0331d8d89fb224512700341b11d88d4af7012e8336b2e548",
+          "exportPNG": "3474f36dfb826bde9976f00f00ff059b7c534d57147f20be3b6ed8ddda499c5f",
+          "bounds": {
+            "x": 3,
+            "y": 3,
+            "w": 9,
+            "h": 27
+          },
+          "originalBounds": {
+            "x": 3,
+            "y": 3,
+            "w": 9,
+            "h": 27
+          },
+          "layers": [
+            {
+              "role": "Far upper arm",
+              "differences": 13,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far forearm",
+              "differences": 8,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far hand",
+              "differences": 3,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Torso",
+              "differences": 50,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near upper arm",
+              "differences": 10,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near forearm",
+              "differences": 8,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near hand",
+              "differences": 3,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Neck",
+              "differences": 8,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Head",
+              "differences": 51,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Hair",
+              "differences": 21,
+              "alphaDifferences": 5
+            }
+          ],
+          "untouchedRoles": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot"
+          ],
+          "geometrySteps": 29,
+          "png": "herbalist/left.png"
+        }
+      },
+      "project": "herbalist/editable.spriteforge",
+      "projectHash": "1eec416e66eb513fc9814bdaaad01925f03f2adfe041dd83fce147596cae3303",
+      "reopenExact": true
+    },
+    {
+      "id": "carpenter",
+      "profile": "adult-2x2",
+      "canvas": [
+        32,
+        32
+      ],
+      "tileUnits": [
+        2,
+        2
+      ],
+      "anchor": [
+        16,
+        29
+      ],
+      "recipe": {
+        "id": "carpenter",
+        "profile": "adult-2x2",
+        "hairStyle": "cap",
+        "outfit": "vest",
+        "hair": [
+          "#647b86",
+          "#3f5662",
+          "#9cb0b1"
+        ],
+        "shirt": [
+          "#886852",
+          "#b6936c",
+          "#5d4d4a",
+          "#d7bc93"
+        ],
+        "skin": [
+          "#c48962",
+          "#e5b183",
+          "#8e6052"
+        ],
+        "detail": [
+          "#5d7880",
+          "#8fa4a5",
+          "#475663"
+        ]
+      },
+      "source": "rigs/adult-2x2.spriteforge",
+      "sourceHash": "a91dfc8ac7c0c8d74aeabe86c2faba8bb9205d3600adb7635d38dea81a8ea119",
+      "sourceRetained": true,
+      "views": {
+        "down": {
+          "assetId": "04f263d9-314",
+          "sourceId": "86c376b3-318",
+          "sourcePNG": "2d16122ef45b829105ea375a6474df947ae3457904b11b368c49a7affefe227f",
+          "exportPNG": "b2416eb9fdf33fada8792dbf2ac4adcfbfbfd81fa02319c0023203670d39fd7c",
+          "bounds": {
+            "x": 5,
+            "y": 3,
+            "w": 21,
+            "h": 27
+          },
+          "originalBounds": {
+            "x": 5,
+            "y": 3,
+            "w": 21,
+            "h": 27
+          },
+          "layers": [
+            {
+              "role": "Far upper arm",
+              "differences": 13,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far forearm",
+              "differences": 11,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far hand",
+              "differences": 2,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Torso",
+              "differences": 149,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near upper arm",
+              "differences": 12,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near forearm",
+              "differences": 11,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near hand",
+              "differences": 2,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Neck",
+              "differences": 8,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Head",
+              "differences": 86,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Hair",
+              "differences": 32,
+              "alphaDifferences": 9
+            }
+          ],
+          "untouchedRoles": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot"
+          ],
+          "geometrySteps": 113,
+          "png": "carpenter/down.png"
+        },
+        "up": {
+          "assetId": "e14157f3-3fb",
+          "sourceId": "827abc1d-b0c",
+          "sourcePNG": "ba119d57f41b43d9f345f0c61b6b2544e62b5d88da2d6443fd649f188624f4a5",
+          "exportPNG": "a34a5c6a75a0412eccb65633c41d8087b2921a38d133fd83a289c36cea4cfde8",
+          "bounds": {
+            "x": 5,
+            "y": 3,
+            "w": 21,
+            "h": 27
+          },
+          "originalBounds": {
+            "x": 5,
+            "y": 3,
+            "w": 21,
+            "h": 27
+          },
+          "layers": [
+            {
+              "role": "Far upper arm",
+              "differences": 13,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far forearm",
+              "differences": 11,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far hand",
+              "differences": 2,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Torso",
+              "differences": 149,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near upper arm",
+              "differences": 12,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near forearm",
+              "differences": 11,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near hand",
+              "differences": 2,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Neck",
+              "differences": 8,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Head",
+              "differences": 96,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Hair",
+              "differences": 77,
+              "alphaDifferences": 0
+            }
+          ],
+          "untouchedRoles": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot"
+          ],
+          "geometrySteps": 131,
+          "png": "carpenter/up.png"
+        },
+        "right": {
+          "assetId": "78cdee8f-084",
+          "sourceId": "1cbde184-a2d",
+          "sourcePNG": "c4bfad81285c67595c855b9009c8ea707d277807986cc4581a92b3bd1aecdafe",
+          "exportPNG": "34b961cd7f94964f79d45571b8f0d9aae8c4a8aa359ac9e57dc0dd6d9707d86d",
+          "bounds": {
+            "x": 10,
+            "y": 3,
+            "w": 13,
+            "h": 27
+          },
+          "originalBounds": {
+            "x": 10,
+            "y": 3,
+            "w": 13,
+            "h": 27
+          },
+          "layers": [
+            {
+              "role": "Far upper arm",
+              "differences": 18,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far forearm",
+              "differences": 12,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far hand",
+              "differences": 6,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Torso",
+              "differences": 101,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near upper arm",
+              "differences": 14,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near forearm",
+              "differences": 15,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near hand",
+              "differences": 6,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Neck",
+              "differences": 8,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Head",
+              "differences": 79,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Hair",
+              "differences": 32,
+              "alphaDifferences": 10
+            }
+          ],
+          "untouchedRoles": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot"
+          ],
+          "geometrySteps": 109,
+          "png": "carpenter/right.png"
+        },
+        "left": {
+          "assetId": "04ad708e-46e",
+          "sourceId": "deafb01c-f45",
+          "sourcePNG": "71e1a5f0c83607c732c8ebf45e49736157e060fe2f946f4853aed07d90f6a23c",
+          "exportPNG": "5391d91fe5e71223d0f6d51ba90c81c1d9fb6ef5e9335b409d11f4b18f8ab299",
+          "bounds": {
+            "x": 9,
+            "y": 3,
+            "w": 13,
+            "h": 27
+          },
+          "originalBounds": {
+            "x": 9,
+            "y": 3,
+            "w": 13,
+            "h": 27
+          },
+          "layers": [
+            {
+              "role": "Far upper arm",
+              "differences": 18,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far forearm",
+              "differences": 12,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far hand",
+              "differences": 6,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Torso",
+              "differences": 101,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near upper arm",
+              "differences": 14,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near forearm",
+              "differences": 15,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near hand",
+              "differences": 6,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Neck",
+              "differences": 8,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Head",
+              "differences": 79,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Hair",
+              "differences": 32,
+              "alphaDifferences": 10
+            }
+          ],
+          "untouchedRoles": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot"
+          ],
+          "geometrySteps": 109,
+          "png": "carpenter/left.png"
+        }
+      },
+      "project": "carpenter/editable.spriteforge",
+      "projectHash": "f2b47f7d96f6f0da1c53d79a882975a7aae38ddae9a30b2dd1e0a11a40804315",
+      "reopenExact": true
+    },
+    {
+      "id": "ceramic-artisan",
+      "profile": "lean-2x2",
+      "canvas": [
+        32,
+        32
+      ],
+      "tileUnits": [
+        2,
+        2
+      ],
+      "anchor": [
+        16,
+        29
+      ],
+      "recipe": {
+        "id": "ceramic-artisan",
+        "profile": "lean-2x2",
+        "hairStyle": "tied",
+        "outfit": "apron",
+        "hair": [
+          "#4d394a",
+          "#332b3b",
+          "#79556c"
+        ],
+        "shirt": [
+          "#967055",
+          "#c99b74",
+          "#6a4e4e",
+          "#efe1b3"
+        ],
+        "skin": [
+          "#a96c4f",
+          "#d29a70",
+          "#714e45"
+        ],
+        "detail": [
+          "#758b8c",
+          "#abc0bc",
+          "#4c646c"
+        ]
+      },
+      "source": "rigs/lean-2x2.spriteforge",
+      "sourceHash": "7fe2493ea19561bc1507bb73f53eddc423baf4eb6d89d762a3f2e355f7fffaba",
+      "sourceRetained": true,
+      "views": {
+        "down": {
+          "assetId": "45cb71d9-858",
+          "sourceId": "114ea348-dd9",
+          "sourcePNG": "63c6e9e4d8d849d36d34e61e1404c947c842b1622b152d8b9123c53c4f75ae17",
+          "exportPNG": "5590737a5ea09068c270d823d3c97f5c7f15f226dab7048604f8e7852c62cdf2",
+          "bounds": {
+            "x": 7,
+            "y": 2,
+            "w": 17,
+            "h": 28
+          },
+          "originalBounds": {
+            "x": 7,
+            "y": 2,
+            "w": 17,
+            "h": 28
+          },
+          "layers": [
+            {
+              "role": "Far upper arm",
+              "differences": 8,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far forearm",
+              "differences": 7,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far hand",
+              "differences": 2,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Torso",
+              "differences": 107,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near upper arm",
+              "differences": 9,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near forearm",
+              "differences": 6,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near hand",
+              "differences": 2,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Neck",
+              "differences": 8,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Head",
+              "differences": 85,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Hair",
+              "differences": 33,
+              "alphaDifferences": 14
+            }
+          ],
+          "untouchedRoles": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot"
+          ],
+          "geometrySteps": 73,
+          "png": "ceramic-artisan/down.png"
+        },
+        "up": {
+          "assetId": "2a5e2fa0-005",
+          "sourceId": "f14a9859-c01",
+          "sourcePNG": "91fb5af2e5b2170623b3c023b485a733f6fd50b64aa9f788563ba0d22748abfc",
+          "exportPNG": "6a02d16f5099a517208863c723dee061a9d949475be9ee49cf8eb20a9569eb31",
+          "bounds": {
+            "x": 7,
+            "y": 2,
+            "w": 17,
+            "h": 28
+          },
+          "originalBounds": {
+            "x": 7,
+            "y": 2,
+            "w": 17,
+            "h": 28
+          },
+          "layers": [
+            {
+              "role": "Far upper arm",
+              "differences": 10,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far forearm",
+              "differences": 6,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far hand",
+              "differences": 2,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Torso",
+              "differences": 106,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near upper arm",
+              "differences": 8,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near forearm",
+              "differences": 7,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near hand",
+              "differences": 2,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Neck",
+              "differences": 8,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Head",
+              "differences": 98,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Hair",
+              "differences": 75,
+              "alphaDifferences": 1
+            }
+          ],
+          "untouchedRoles": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot"
+          ],
+          "geometrySteps": 31,
+          "png": "ceramic-artisan/up.png"
+        },
+        "right": {
+          "assetId": "858c5681-33c",
+          "sourceId": "0f507389-ceb",
+          "sourcePNG": "6da98345b120a0c25b706db32b9a0da766d56817e8bde22db344773f2542b3a6",
+          "exportPNG": "ebd1751a12c57a9c0cf4278dbfb421e7529a937324d7f20c7ba3392aa3062471",
+          "bounds": {
+            "x": 11,
+            "y": 2,
+            "w": 11,
+            "h": 28
+          },
+          "originalBounds": {
+            "x": 11,
+            "y": 2,
+            "w": 11,
+            "h": 28
+          },
+          "layers": [
+            {
+              "role": "Far upper arm",
+              "differences": 15,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far forearm",
+              "differences": 8,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far hand",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Torso",
+              "differences": 74,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near upper arm",
+              "differences": 12,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near forearm",
+              "differences": 10,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near hand",
+              "differences": 3,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Neck",
+              "differences": 8,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Head",
+              "differences": 77,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Hair",
+              "differences": 27,
+              "alphaDifferences": 7
+            }
+          ],
+          "untouchedRoles": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot"
+          ],
+          "geometrySteps": 37,
+          "png": "ceramic-artisan/right.png"
+        },
+        "left": {
+          "assetId": "1bc9f0d0-cb5",
+          "sourceId": "4d94a6b5-223",
+          "sourcePNG": "c47ad6c5dd5ad1aeb5efdd55c19696758a91495e604490d71dea12c16b5b6d0a",
+          "exportPNG": "e8ed24508f0756e68f174be8104e21ec3cde941975896432f824aaabb0958c1f",
+          "bounds": {
+            "x": 10,
+            "y": 2,
+            "w": 11,
+            "h": 28
+          },
+          "originalBounds": {
+            "x": 10,
+            "y": 2,
+            "w": 11,
+            "h": 28
+          },
+          "layers": [
+            {
+              "role": "Far upper arm",
+              "differences": 15,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far forearm",
+              "differences": 8,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Far hand",
+              "differences": 4,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Torso",
+              "differences": 74,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near upper arm",
+              "differences": 12,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near forearm",
+              "differences": 10,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Near hand",
+              "differences": 3,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Neck",
+              "differences": 8,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Head",
+              "differences": 77,
+              "alphaDifferences": 0
+            },
+            {
+              "role": "Hair",
+              "differences": 27,
+              "alphaDifferences": 7
+            }
+          ],
+          "untouchedRoles": [
+            "Far thigh",
+            "Far shin",
+            "Far boot",
+            "Near thigh",
+            "Near shin",
+            "Near boot"
+          ],
+          "geometrySteps": 37,
+          "png": "ceramic-artisan/left.png"
+        }
+      },
+      "project": "ceramic-artisan/editable.spriteforge",
+      "projectHash": "874645da614eb098bfb7c2844bbbca86ed0ef806404867b233fdc839c3c5e652",
+      "reopenExact": true
+    }
+  ],
+  "nativeTileSize": 16,
+  "geometryApplicability": "neutral bind-space; animated painted cels need per-pose replay and QA; palette mapping covers all painted cels",
+  "sourceUnchanged": true,
+  "deterministicReplayPNGHashes": 24
+}

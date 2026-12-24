@@ -1,0 +1,918 @@
+{
+  "id": "herbalist-motion",
+  "source": "../motion/adult-1x2-motion.spriteforge",
+  "sourceHash": "f1aed393ac3d4edbd4b0a8c0930c7b3434d05b06252a0cdf39fb92f0e50e5235",
+  "nativeCanvas": [
+    16,
+    32
+  ],
+  "anchor": [
+    8,
+    29
+  ],
+  "recipe": {
+    "id": "herbalist",
+    "profile": "adult-1x2",
+    "hairStyle": "long",
+    "outfit": "apron",
+    "hair": [
+      "#874d36",
+      "#593843",
+      "#b77a4d"
+    ],
+    "shirt": [
+      "#6b7652",
+      "#9ba26b",
+      "#4c5949",
+      "#d7d09b"
+    ],
+    "skin": [
+      "#deb084",
+      "#f5d29f",
+      "#aa7564"
+    ],
+    "detail": [
+      "#a48e75",
+      "#d4bb92",
+      "#7f705e"
+    ]
+  },
+  "views": {
+    "down": {
+      "sourceId": "ebf8900f-da6",
+      "assetId": "b3d291cf-e48",
+      "frames": [
+        {
+          "index": 0,
+          "tag": "Idle",
+          "duration": 350,
+          "sourceHash": "845040b1d6b79c9ce85949c19e94f8db830be0abc63e962ada24ece847504b6f",
+          "variantHash": "c7ee1c97acdfd75a74b1dd1837dc398bde1cc31dd2578e07a54d50e1a7a299a2",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              0
+            ],
+            "Head": [
+              0,
+              0
+            ],
+            "Torso": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "tag": "Idle",
+          "duration": 350,
+          "sourceHash": "2c18f81aa010a43fcf8fa98e9596f12ce783c2660d270c18105efcd967db423f",
+          "variantHash": "936804bf7986e9ac4a00cdb1f6ca4231849959730c8d9bce7c4614cb0bf71155",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              1
+            ],
+            "Head": [
+              0,
+              1
+            ],
+            "Torso": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "tag": "Walk",
+          "duration": 100,
+          "sourceHash": "32a9524462899091a67ffcd74bc5f98d3a7bdea0697a2a13bc6224b66c7c099d",
+          "variantHash": "0d341b7ec63070805580ea7cc4bfdfba96ede2b542917348c2832baf12a92522",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              1
+            ],
+            "Head": [
+              0,
+              1
+            ],
+            "Torso": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "tag": "Walk",
+          "duration": 100,
+          "sourceHash": "26f0fc62e30431a388e07b1b1ee0ebc11247846533dd57d16355861f6f90ea82",
+          "variantHash": "86f7d27a3e8fcf57982d7234c026c41db683dc323a2c40f7747d2738b9e95bb6",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              1
+            ],
+            "Head": [
+              0,
+              1
+            ],
+            "Torso": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "tag": "Walk",
+          "duration": 100,
+          "sourceHash": "445f8b19eacd504b2243acfa7c11e32b4d80bf74147b92c9df7ea0d655bd4e8f",
+          "variantHash": "67986ed4ffe22be35cf5c531c0113d4963c66c8fa2a47b79d54e5450961b475c",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              0
+            ],
+            "Head": [
+              0,
+              0
+            ],
+            "Torso": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "index": 5,
+          "tag": "Walk",
+          "duration": 100,
+          "sourceHash": "ae97ae64207e7020bb04642f7a901b8832b248425f476e94fb9dafad00a2028d",
+          "variantHash": "b86348942c3add07aab6529a609c5d1085c41a906b44006d87537c8faa2ebabf",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              0
+            ],
+            "Head": [
+              0,
+              0
+            ],
+            "Torso": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "index": 6,
+          "tag": "Walk",
+          "duration": 100,
+          "sourceHash": "81f9b652ffca53ac5685242f17561b8c69bfb317d1fca8baaada583cee1647df",
+          "variantHash": "84239b1aec664f36f22dfb3fa0cd9d5ed4d482c7088810258a40543a7e39b2a8",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              1
+            ],
+            "Head": [
+              0,
+              1
+            ],
+            "Torso": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "index": 7,
+          "tag": "Walk",
+          "duration": 100,
+          "sourceHash": "366e7c6245b681a2758e53ad9ef8243dae3e8de36c5106bfe23f47b6b7332541",
+          "variantHash": "61b289d248aa72ff4610404b5b8b5d1f7b5d1d2814d5cc890012e6188577757b",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              1
+            ],
+            "Head": [
+              0,
+              1
+            ],
+            "Torso": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "index": 8,
+          "tag": "Walk",
+          "duration": 100,
+          "sourceHash": "f375a7b9902232e8f6c56f3f88ad0f1350e7207e694af532b14622d2acbeffbd",
+          "variantHash": "105a4af1e1ffb9af17660873dce8d30be7aa23e500ed91dd732e31460ed8816c",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              0
+            ],
+            "Head": [
+              0,
+              0
+            ],
+            "Torso": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "index": 9,
+          "tag": "Walk",
+          "duration": 100,
+          "sourceHash": "01e8f03d3c73580a61d2878fd62a1b454beac30cc8358c1902006a8428943d61",
+          "variantHash": "7251c7c9197737501d19bbc3536ee6e1e3e9b144cc96486e6e659de42bf857cd",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              0
+            ],
+            "Head": [
+              0,
+              0
+            ],
+            "Torso": [
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "geometryStrokes": 600,
+      "exactLayerProof": true
+    },
+    "up": {
+      "sourceId": "6097ffa0-c7d",
+      "assetId": "2f80be33-65c",
+      "frames": [
+        {
+          "index": 0,
+          "tag": "Idle",
+          "duration": 350,
+          "sourceHash": "bf65e29a46ce6228083040c8fd613098896fa7b51c8bcce291174a485590189f",
+          "variantHash": "662f234565a9c2ba882c97232238b0cb5a3e88ab4a75d7efad55c3dcc90721d1",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              0
+            ],
+            "Head": [
+              0,
+              0
+            ],
+            "Torso": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "tag": "Idle",
+          "duration": 350,
+          "sourceHash": "771929d88cd3499f3afc85b75516d2a5bb26e95909cd090906463a706ead770b",
+          "variantHash": "438fccb6603ab2c7e77e7639b3d092e356d3e5a0092bcbdbbe43e0152491455f",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              1
+            ],
+            "Head": [
+              0,
+              1
+            ],
+            "Torso": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "tag": "Walk",
+          "duration": 100,
+          "sourceHash": "7ba92034f6e2dc6e32e6d47132a156cd4887d7edd02be189711dbbf438eaf86b",
+          "variantHash": "7eb743339d9e7e9ae735f56f7fd06d763a35a4eb5103e483151b30ad18750392",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              1
+            ],
+            "Head": [
+              0,
+              1
+            ],
+            "Torso": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "tag": "Walk",
+          "duration": 100,
+          "sourceHash": "2670be7a4f4d66ceeb24408b4c255dcbdc8a16a9ee10a0159dec97f0874c4991",
+          "variantHash": "d354e46fcc61276fe22eda210467d7877f2db62970c8a08f0af1191fc6b30f32",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              1
+            ],
+            "Head": [
+              0,
+              1
+            ],
+            "Torso": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "tag": "Walk",
+          "duration": 100,
+          "sourceHash": "595f21e4cc5b51ae1b817fb8cfcfb13606ef29a67e5aaa9c4fcc022797b90b81",
+          "variantHash": "25236ab130f55d071d06f9a562e606e4b3a66d8e8244adc6c33c8535a388bf19",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              0
+            ],
+            "Head": [
+              0,
+              0
+            ],
+            "Torso": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "index": 5,
+          "tag": "Walk",
+          "duration": 100,
+          "sourceHash": "1c09f3b25346d416af6fcda854ce55cbade999a50b061ffd07fc98102c5682f4",
+          "variantHash": "44c5d28ff8b1976029a8630175fef45d617eed85bc9f0e3233569f199e283f20",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              0
+            ],
+            "Head": [
+              0,
+              0
+            ],
+            "Torso": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "index": 6,
+          "tag": "Walk",
+          "duration": 100,
+          "sourceHash": "dfa7717eeb7981622fa186173b8f6f1cc4e94a8b7d6981480226d330ffde3dc7",
+          "variantHash": "afaaaa7f2986886269b071fd0bf5c94991b3b7cae65d3fbed7ccb374b85c6604",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              1
+            ],
+            "Head": [
+              0,
+              1
+            ],
+            "Torso": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "index": 7,
+          "tag": "Walk",
+          "duration": 100,
+          "sourceHash": "d332d7766d48c381d5a52f870011e77b0a06b28b2dcd1a57b0f128939b27128b",
+          "variantHash": "848c8ca16bce0c073e3a793230fbc857decf574118323b81492cfa09d429f4dd",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              1
+            ],
+            "Head": [
+              0,
+              1
+            ],
+            "Torso": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "index": 8,
+          "tag": "Walk",
+          "duration": 100,
+          "sourceHash": "e79d1bcffda5abec097c1cc3760e7bd2786b46d4b63e58eaf7d4c9d4a49b6475",
+          "variantHash": "ec07467562aae66a849498faed494a13037d2a2e7d36ed9e5bee29cf1da522a3",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              0
+            ],
+            "Head": [
+              0,
+              0
+            ],
+            "Torso": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "index": 9,
+          "tag": "Walk",
+          "duration": 100,
+          "sourceHash": "d03ed8734880332b6ff262804efa5db2a13bcde89d555ae9d03a27f3f82b0c1a",
+          "variantHash": "8f5523e3146bc68d985e2c59d75fdab5279d9cdc170569777c05cd686f1348a2",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              0
+            ],
+            "Head": [
+              0,
+              0
+            ],
+            "Torso": [
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "geometryStrokes": 240,
+      "exactLayerProof": true
+    },
+    "right": {
+      "sourceId": "1e18cddc-aad",
+      "assetId": "9719d614-ee2",
+      "frames": [
+        {
+          "index": 0,
+          "tag": "Idle",
+          "duration": 350,
+          "sourceHash": "bb4a9f9e0c6018ed2255ba1191937b31109ec95c3ecac0ae405eb04b1c605774",
+          "variantHash": "6cf71122976f59b3b6379ab44eb65d9a09f245a835170dd58d4bad474845409a",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              0
+            ],
+            "Head": [
+              0,
+              0
+            ],
+            "Torso": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "tag": "Idle",
+          "duration": 350,
+          "sourceHash": "0428b8d94e184ea160d8727b8203c200662db0b78cd84d4c3a772bfa73e2e2bc",
+          "variantHash": "3e08a8d31585c305d14ebeba6aefc4091e868915d68edffa9d067a9aa7fd09d5",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              1
+            ],
+            "Head": [
+              0,
+              1
+            ],
+            "Torso": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "tag": "Walk",
+          "duration": 100,
+          "sourceHash": "72a1ccf290af4376291a1be7a8647344c4d67dd2ae48ea09956b45945060cf66",
+          "variantHash": "d1c6a77c64f41f07f47a1b926ea1b88f50de1ad62f75e5902c0760e10d1458e5",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              1
+            ],
+            "Head": [
+              0,
+              1
+            ],
+            "Torso": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "tag": "Walk",
+          "duration": 100,
+          "sourceHash": "180018f3cf1f56a79e8f7034d78f5f8a5ae2be20231770b407277ad7faec9e32",
+          "variantHash": "79320c049ceb9fc420bbe88c1d3af7547cc531687b73bdd63fd7b1e43143d17f",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              1
+            ],
+            "Head": [
+              0,
+              1
+            ],
+            "Torso": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "tag": "Walk",
+          "duration": 100,
+          "sourceHash": "0be0a8650d0eeabf5ad7ff53f368fa066e8a2b43f13fe98abaafd3d3d7d495f3",
+          "variantHash": "01b26bd0b2e22f3c1a2b5e149d4cdceaae9c37be6cffb952a4db17dcd9627430",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              1
+            ],
+            "Head": [
+              0,
+              1
+            ],
+            "Torso": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "index": 5,
+          "tag": "Walk",
+          "duration": 100,
+          "sourceHash": "42392a09d09c10db13a17cfcbc39b06102092613fcc9c7728d0550d50a64d176",
+          "variantHash": "c61c8763811a9dbdac447a5795beacaf5bf916d096339dc6e3b07e0561da8889",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              0
+            ],
+            "Head": [
+              0,
+              0
+            ],
+            "Torso": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "index": 6,
+          "tag": "Walk",
+          "duration": 100,
+          "sourceHash": "fb50a20b8697882fb066720dd13a5178fb6eac7263d7280eadd9c2f60740a939",
+          "variantHash": "2164d7ccfdc63d918994ae0ab2af7fee9365f237d26b035029480e9773235c6b",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              1
+            ],
+            "Head": [
+              0,
+              1
+            ],
+            "Torso": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "index": 7,
+          "tag": "Walk",
+          "duration": 100,
+          "sourceHash": "e6edb8ac610b37cfc26cfe34785ce41a0cf839f034e30ec3a547e89adb59c6ff",
+          "variantHash": "7954d5b43d04fd86cbd3a30bd3391d0bdb59a3f454df4afde7f77f6509643464",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              1
+            ],
+            "Head": [
+              0,
+              1
+            ],
+            "Torso": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "index": 8,
+          "tag": "Walk",
+          "duration": 100,
+          "sourceHash": "1b3abf6aab4f403d36dddc05df864a2b13005b9b0720c7bcbd5c1d77c8f6964d",
+          "variantHash": "072bf66e305ca5bbd8a34919413491b211ae5d5ae2575a3f0906f7af3dcd3219",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              0
+            ],
+            "Head": [
+              0,
+              0
+            ],
+            "Torso": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "index": 9,
+          "tag": "Walk",
+          "duration": 100,
+          "sourceHash": "8c58c8dae09a55e473bc27668986783b44c0a24227cb2bd53b7a6dcc22a4126d",
+          "variantHash": "c20724c5b54fc4010d61258dab76c6d34c071e84e1df30fbf08932b9d25fc194",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              1
+            ],
+            "Head": [
+              0,
+              1
+            ],
+            "Torso": [
+              0,
+              1
+            ]
+          }
+        }
+      ],
+      "geometryStrokes": 290,
+      "exactLayerProof": true
+    },
+    "left": {
+      "sourceId": "56688b50-02c",
+      "assetId": "d7ba2bb9-275",
+      "frames": [
+        {
+          "index": 0,
+          "tag": "Idle",
+          "duration": 350,
+          "sourceHash": "d73eb59960598c5b0331d8d89fb224512700341b11d88d4af7012e8336b2e548",
+          "variantHash": "3474f36dfb826bde9976f00f00ff059b7c534d57147f20be3b6ed8ddda499c5f",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              0
+            ],
+            "Head": [
+              0,
+              0
+            ],
+            "Torso": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "tag": "Idle",
+          "duration": 350,
+          "sourceHash": "8af9008ca64d262671b6036d555923e352550231e3741fb7bc62de26e4e1489e",
+          "variantHash": "ee6b14dba180341ab6a82cb98d4425edecf887b48e9ac541dbc4e9bb86af25e9",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              1
+            ],
+            "Head": [
+              0,
+              1
+            ],
+            "Torso": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "tag": "Walk",
+          "duration": 100,
+          "sourceHash": "011bb8560e66c74ba0438274570515557a2337fb03572a0b99b05eb9572c9838",
+          "variantHash": "e616bd3d6515d5c55a0925e63338a2e67a74a0cd9121f60f20f4f64cf9eb94a1",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              1
+            ],
+            "Head": [
+              0,
+              1
+            ],
+            "Torso": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "tag": "Walk",
+          "duration": 100,
+          "sourceHash": "7979cb9f4be7438fcb67d9a93b35e3e0e6291846d33dc43221b239b2959b5c56",
+          "variantHash": "365fbf589a3c39014ea2a039e08eb62a2d8dae6407ec84aa683e84d4ef28c0ee",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              1
+            ],
+            "Head": [
+              0,
+              1
+            ],
+            "Torso": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "tag": "Walk",
+          "duration": 100,
+          "sourceHash": "47016ddbcb52b6287d1b833a1cebfe9ee775a4c8eb54e8ada2448f1fbf18a686",
+          "variantHash": "8aba3f64434cc3f87887cb17b889de453322ba70e98a59db6d41cc26a99cdd22",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              1
+            ],
+            "Head": [
+              0,
+              1
+            ],
+            "Torso": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "index": 5,
+          "tag": "Walk",
+          "duration": 100,
+          "sourceHash": "bf0d721bfc63cf0501685037cc25089c53ce8fc818914360929429b06d2cbf7c",
+          "variantHash": "5ba9b5b0719d5fc7de182a2a5340524e88daf1bb27bed567435106dccc443d03",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              0
+            ],
+            "Head": [
+              0,
+              0
+            ],
+            "Torso": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "index": 6,
+          "tag": "Walk",
+          "duration": 100,
+          "sourceHash": "023bc40bb41271fe4b5cd1cd9865c9f5b9cadaa3ca580e77ff42267877091b4f",
+          "variantHash": "ce0b5db48e566f789b05ff87c8f4d1acf8ea19a2c12b9fc9883a0190c751cbad",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              1
+            ],
+            "Head": [
+              0,
+              1
+            ],
+            "Torso": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "index": 7,
+          "tag": "Walk",
+          "duration": 100,
+          "sourceHash": "156b2907896ec5357fe0ae57d5cdcc0cd0797eaced457782dc91f6c73348b104",
+          "variantHash": "5d198392d562e8053293ef9cad1c5793bafbcb359bfcc9daed46b195436f902a",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              1
+            ],
+            "Head": [
+              0,
+              1
+            ],
+            "Torso": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "index": 8,
+          "tag": "Walk",
+          "duration": 100,
+          "sourceHash": "6a9897d6bea3e3586c8ad1160335713cd3d41eab9c056037f0758c70795a02e5",
+          "variantHash": "b64a08b662c46dca4522056b2af186817597393fad060adbc07481751c521bf5",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              0
+            ],
+            "Head": [
+              0,
+              0
+            ],
+            "Torso": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "index": 9,
+          "tag": "Walk",
+          "duration": 100,
+          "sourceHash": "a23c131328d1c55c53c074260df9f5bb728b46447edca0d73d42eb5c2b42b4c4",
+          "variantHash": "8f65caa7dfc10b1f85e564ca68b0695c2f9e6f2f64816bdae21722f2705854be",
+          "translatedRoles": {
+            "Hair": [
+              0,
+              1
+            ],
+            "Head": [
+              0,
+              1
+            ],
+            "Torso": [
+              0,
+              1
+            ]
+          }
+        }
+      ],
+      "geometryStrokes": 290,
+      "exactLayerProof": true
+    }
+  },
+  "sourceUnchanged": true,
+  "scope": "Idle/Walk; palette maps all cels; Head/Hair/Torso neutral artwork proven translated exactly in each frame",
+  "projectHash": "408bf32c76831bbba5f2e79579f56949bcfe4bbdb2f877acc781f8cce2abcf47",
+  "reopenExact": true
+}
