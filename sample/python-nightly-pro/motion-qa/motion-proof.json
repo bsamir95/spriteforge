@@ -1,0 +1,656 @@
+{
+  "source": "Native SpriteForge authored herbalist and Orchard V5; controlled corruptions only",
+  "herbalistSourceHashes": [
+    "1df4a1cbff00dabbf6f00a6faac6f6f9a2080ea5cda60adea190ceace64610d7",
+    "37fb85c6e37ba4e74a28c49957e3e03e4026a7e776412835071349e93ff49deb",
+    "e889bb95921ab69ad2562a45de78e3df1018a72d62552e84bc964b64dae89b88",
+    "522e913dcb7822ad1cbe4405e54ebb976a345bc36eb1695a301ba73843098a13",
+    "75741884c4bc4b92af02d83329528dd186198cc84d0d490654afabc3085ba8ba",
+    "8510cbc1f480e82be1864ce92b968b9a2a2f1d483b79cce8bdd4fb0c5279ebf8",
+    "b2b42cc300ddf6cad7c071abe38dd03d1a494f75b1e08436d88a1cb14a4cfcd1",
+    "0f3813addf8fe4ef2e9971aaea13037cb04da2c9583bacf7d19ff527427d0957"
+  ],
+  "orchardSourceHashes": {
+    "down": [
+      "5608c833b7c574b1b87d712ab3cd017c9d313991c363f231c1520e02ed19118a",
+      "5608c833b7c574b1b87d712ab3cd017c9d313991c363f231c1520e02ed19118a",
+      "d8bfcdeff900c1fc5c6fd6ed64e39db639fd5d612b2b515da5ce5916277280c3",
+      "5608c833b7c574b1b87d712ab3cd017c9d313991c363f231c1520e02ed19118a",
+      "e47717136ac978c91845dfda819bf1e8af9ea1e04f08ce19579d868a28753ef0",
+      "8111fa4da169d6b6a6daf909e98169cdfc8fd49f99e655f85a1cdd889e3a3aa5",
+      "30e9c0c5b17b577672a341bdb7675c1a61ac8ef219f70d19c8319941a7f3c0e5",
+      "b163c7db3944fffc77b09b95136d43b81127fd1f3d15eca57a4458b4ac9b77f7",
+      "1e1f2c3b2e8a99d043f5d05f8b0a7033e6f998ece0307393309853880d8bac1a",
+      "22e71b8a79273e92bc3249b88dcaa4714cb71473315ab9130778b10412036ab3",
+      "41890787148991039aabe86ef42cf4a7ae9124bf50b125af1834effb3d6def82",
+      "4f94671dba360f8f30bcfa3fd1dfc94d61e6250df5b548dc083b7b035849e1a7"
+    ],
+    "left": [
+      "47dcb41eb59de302f6af4d0690711dfbcce3dd53f3ec6ac467ace394c979a7c9",
+      "5e7405c34531f699944d90204c782c51a8a908ff2067e5038fd4b219fe3a60d7",
+      "177d081776ea05c7596d642bfe05bd27e7d447047652c46b716a462ce9665787",
+      "c33743fe36fe88e2068a02a4997aa5ad59657d0761b0908814b215388013fcbf",
+      "e02b2c598a0de7632947686a4ea3e23de6e798e1fb0c2c2fac393900239e6ed0",
+      "0ef4c9e5f5319a902713f938b18768795b57870c72110171ae77d48fde9fc4a7",
+      "893d3ee56683f19c0d018829a1cb434fc67913504d29f8c68384c653143c1c95",
+      "a0eb64aa720571c1a4cb3731af4465b97df6dd2d827b9d3fa23596fe54768305",
+      "1e11066437961652f8f896620ac6939f7e7a0bf8ab78f64ceb94efd3764fe9bf",
+      "a6a2497b880e47638087db428d70edac94cb8fd743263af72ae2190c196aab9a",
+      "147c15c8aef502c4e3f7289a202fe134be2467c420d834864a6041ead87d42dd",
+      "5bd35bfd00d7f78d15e15508cc40e6a8f4e600ada39478ee99ff3a384e757660"
+    ],
+    "right": [
+      "77380e4c6a5c9510bc1a5b9df0fd97edd6b0edbc2a021c41cf6145818ba3d369",
+      "fd7ac39b708cd38cdce2497ede1a031a1ccaa4755a9709af6d824f4074e10352",
+      "01c50260a2efe56c3f632be0853527768d0820a121efce3c291cb5bb7d23bab9",
+      "fa79e43e4faa2b0bd73613046b0dd8fea449e306cb08fa87b66bee6983dcce9c",
+      "6bbba8ffb8e4f2d37fb5a1b56df5b6f0a0d87bb26542ccfa06bdefb268bafc21",
+      "201ecd31b45010076f3d3a90d0efcd2f56416c1e9cccfcf17c8104e37eeb914e",
+      "1680575df6d4b7e47bb6651be65618f30814b182de387a7c0145d23ca48bb796",
+      "581450ea6466f8eff9c3bf3efbec14199cfb5e8bb14bef62ef434b956008f1e0",
+      "15fe8fbd817f0ca64e7c0a10ce2ed9a05e6293db09dacb48cc3b25b3e55576a8",
+      "43c35f375decedd75b0e197a834f53a59182fbe25bf69aa7d8397cad0ee4de47",
+      "5ac046bb25e3fc1045d7f8d03c9812a9b844b658f50add5a9af30f51ce5fe72e",
+      "fd9d1b2ee537e75208d8bf0fe2545b2830713877da54766468560ee3d58568fe"
+    ],
+    "up": [
+      "888e8776ff5a2ac24e1ef89ca948579e16a9325557be1adbca70a69f9dd8aa6a",
+      "888e8776ff5a2ac24e1ef89ca948579e16a9325557be1adbca70a69f9dd8aa6a",
+      "946171f1d08d3f47392f3386cc0ffa1f99bb4d231afdf6c2590fc13ff159b238",
+      "888e8776ff5a2ac24e1ef89ca948579e16a9325557be1adbca70a69f9dd8aa6a",
+      "2499e85f1ec76454141bd7b7ee83834929877ae6875c7e30ebf7334708e67cb4",
+      "9f955c9eead6aab8f4a66e5bd493666554056f9f79fa677f7ae9fb663b1cd108",
+      "5cad78293dda6d659e3474f60fb2e9c2d8373f85bdbe746ed2b839eee4baf8ea",
+      "7bfd3979756c35aa64afa6fb864860b8a1d0e116d19ec677007d9c53c180491c",
+      "8a90220eee3bde14b7c633df60a9a6e6420e5da7466e5c47ba32bfabb90ceb07",
+      "5539e08815a0dbb8dd1e3d0819c8032c3d26b28ac6bc27106a80d03c0e6baaba",
+      "e60518769c9e0bf39279ad045e04f044b14cfa9662aefd9128a1d9506766029b",
+      "c3a354e10518eecc55a0cb03f17ce0c1376316ab4216bfd9f9ea224b8a76d75e"
+    ]
+  },
+  "clean": {
+    "candidates": 0,
+    "seam": {
+      "from": 8,
+      "to": 1,
+      "coveredPixels": 352,
+      "changedPixels": 61,
+      "changedFraction": 0.173295,
+      "interiorMedian": 0.426513,
+      "interiorMAD": 0.150518,
+      "reviewThreshold": 1.028585,
+      "outlierCandidate": false
+    }
+  },
+  "corrupt": {
+    "candidates": [
+      {
+        "index": 4,
+        "kind": "transient-removal",
+        "pixels": 1,
+        "bounds": [
+          16,
+          5,
+          1,
+          1
+        ],
+        "coordinates": [
+          [
+            16,
+            5
+          ]
+        ],
+        "stableRingPixels": 8
+      },
+      {
+        "index": 4,
+        "kind": "transient-addition",
+        "pixels": 1,
+        "bounds": [
+          2,
+          6,
+          1,
+          1
+        ],
+        "coordinates": [
+          [
+            2,
+            6
+          ]
+        ],
+        "stableRingPixels": 8
+      },
+      {
+        "index": 8,
+        "kind": "transient-partial-alpha",
+        "pixels": 1,
+        "bounds": [
+          16,
+          5,
+          1,
+          1
+        ],
+        "coordinates": [
+          [
+            16,
+            5
+          ]
+        ],
+        "stableRingPixels": 8
+      }
+    ],
+    "partialAlpha": 1
+  },
+  "orchard": {
+    "down": {
+      "idleCandidates": [
+        {
+          "index": 2,
+          "kind": "transient-addition",
+          "pixels": 1,
+          "bounds": [
+            22,
+            14,
+            1,
+            1
+          ],
+          "coordinates": [
+            [
+              22,
+              14
+            ]
+          ],
+          "stableRingPixels": 8
+        }
+      ],
+      "walkCandidates": 0,
+      "walkSeam": {
+        "from": 11,
+        "to": 4,
+        "coveredPixels": 244,
+        "changedPixels": 39,
+        "changedFraction": 0.159836,
+        "interiorMedian": 0.667984,
+        "interiorMAD": 0.019516,
+        "reviewThreshold": 0.83498,
+        "outlierCandidate": false
+      }
+    },
+    "left": {
+      "idleCandidates": [
+        {
+          "index": 0,
+          "kind": "transient-removal",
+          "pixels": 1,
+          "bounds": [
+            14,
+            27,
+            1,
+            1
+          ],
+          "coordinates": [
+            [
+              14,
+              27
+            ]
+          ],
+          "stableRingPixels": 8
+        }
+      ],
+      "walkCandidates": 0,
+      "walkSeam": {
+        "from": 11,
+        "to": 4,
+        "coveredPixels": 243,
+        "changedPixels": 69,
+        "changedFraction": 0.283951,
+        "interiorMedian": 0.717647,
+        "interiorMAD": 0.025544,
+        "reviewThreshold": 0.897059,
+        "outlierCandidate": false
+      }
+    },
+    "right": {
+      "idleCandidates": [
+        {
+          "index": 0,
+          "kind": "transient-removal",
+          "pixels": 1,
+          "bounds": [
+            17,
+            27,
+            1,
+            1
+          ],
+          "coordinates": [
+            [
+              17,
+              27
+            ]
+          ],
+          "stableRingPixels": 8
+        }
+      ],
+      "walkCandidates": 0,
+      "walkSeam": {
+        "from": 11,
+        "to": 4,
+        "coveredPixels": 244,
+        "changedPixels": 69,
+        "changedFraction": 0.282787,
+        "interiorMedian": 0.724806,
+        "interiorMAD": 0.018385,
+        "reviewThreshold": 0.906007,
+        "outlierCandidate": false
+      }
+    },
+    "up": {
+      "idleCandidates": [],
+      "walkCandidates": 0,
+      "walkSeam": {
+        "from": 11,
+        "to": 4,
+        "coveredPixels": 238,
+        "changedPixels": 14,
+        "changedFraction": 0.058824,
+        "interiorMedian": 0.630769,
+        "interiorMAD": 0.033542,
+        "reviewThreshold": 0.788461,
+        "outlierCandidate": false
+      }
+    }
+  },
+  "damagedBackWalkSeam": {
+    "from": 11,
+    "to": 4,
+    "coveredPixels": 335,
+    "changedPixels": 282,
+    "changedFraction": 0.841791,
+    "interiorMedian": 0.642308,
+    "interiorMAD": 0.022003,
+    "reviewThreshold": 0.802885,
+    "outlierCandidate": true
+  },
+  "recordedContact": {
+    "clean": {
+      "name": "Near boot",
+      "tolerance": 0.5,
+      "samples": [
+        {
+          "index": 4,
+          "sole": [
+            21,
+            29
+          ],
+          "worldSole": [
+            198.8,
+            164
+          ],
+          "reason": null
+        },
+        {
+          "index": 5,
+          "sole": [
+            19,
+            29
+          ],
+          "worldSole": [
+            199.2,
+            164
+          ],
+          "reason": null
+        },
+        {
+          "index": 6,
+          "sole": [
+            16,
+            29
+          ],
+          "worldSole": [
+            198.6,
+            164
+          ],
+          "reason": null
+        },
+        {
+          "index": 7,
+          "sole": [
+            14,
+            29
+          ],
+          "worldSole": [
+            198.6,
+            164
+          ],
+          "reason": null
+        }
+      ],
+      "observed": 4,
+      "unknown": 0,
+      "status": "measured",
+      "maxWorldDrift": 0.4,
+      "worstIndex": 5,
+      "exceedsTolerance": false
+    },
+    "corrupted": {
+      "name": "Near boot",
+      "tolerance": 0.5,
+      "samples": [
+        {
+          "index": 4,
+          "sole": [
+            21,
+            29
+          ],
+          "worldSole": [
+            198.8,
+            164
+          ],
+          "reason": null
+        },
+        {
+          "index": 5,
+          "sole": [
+            21,
+            29
+          ],
+          "worldSole": [
+            201.2,
+            164
+          ],
+          "reason": null
+        },
+        {
+          "index": 6,
+          "sole": [
+            16,
+            29
+          ],
+          "worldSole": [
+            198.6,
+            164
+          ],
+          "reason": null
+        },
+        {
+          "index": 7,
+          "sole": [
+            14,
+            29
+          ],
+          "worldSole": [
+            198.6,
+            164
+          ],
+          "reason": null
+        }
+      ],
+      "observed": 4,
+      "unknown": 0,
+      "status": "measured",
+      "maxWorldDrift": 2.4,
+      "worstIndex": 5,
+      "exceedsTolerance": true
+    },
+    "occluded": {
+      "name": "Near boot",
+      "tolerance": 0.5,
+      "samples": [
+        {
+          "index": 4,
+          "sole": [
+            21,
+            29
+          ],
+          "worldSole": [
+            198.8,
+            164
+          ],
+          "reason": null
+        },
+        {
+          "index": 5,
+          "sole": [
+            19,
+            29
+          ],
+          "worldSole": null,
+          "reason": "sole-not-opaque"
+        },
+        {
+          "index": 6,
+          "sole": [
+            16,
+            29
+          ],
+          "worldSole": [
+            198.6,
+            164
+          ],
+          "reason": null
+        },
+        {
+          "index": 7,
+          "sole": [
+            14,
+            29
+          ],
+          "worldSole": [
+            198.6,
+            164
+          ],
+          "reason": null
+        }
+      ],
+      "observed": 3,
+      "unknown": 1,
+      "status": "partial",
+      "maxWorldDrift": 0.2,
+      "worstIndex": 6,
+      "exceedsTolerance": false
+    },
+    "pivotClean": {
+      "reference": [
+        16,
+        16
+      ],
+      "samples": [
+        {
+          "index": 4,
+          "pivot": [
+            16,
+            16
+          ],
+          "delta": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 5,
+          "pivot": [
+            16,
+            16
+          ],
+          "delta": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 6,
+          "pivot": [
+            16,
+            16
+          ],
+          "delta": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 7,
+          "pivot": [
+            16,
+            16
+          ],
+          "delta": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 8,
+          "pivot": [
+            16,
+            16
+          ],
+          "delta": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 9,
+          "pivot": [
+            16,
+            16
+          ],
+          "delta": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 10,
+          "pivot": [
+            16,
+            16
+          ],
+          "delta": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 11,
+          "pivot": [
+            16,
+            16
+          ],
+          "delta": [
+            0,
+            0
+          ]
+        }
+      ],
+      "changedCount": 0,
+      "unknownCount": 0
+    },
+    "pivotCorrupted": {
+      "reference": [
+        16,
+        16
+      ],
+      "samples": [
+        {
+          "index": 4,
+          "pivot": [
+            16,
+            16
+          ],
+          "delta": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 5,
+          "pivot": [
+            17,
+            16
+          ],
+          "delta": [
+            1,
+            0
+          ]
+        },
+        {
+          "index": 6,
+          "pivot": [
+            16,
+            16
+          ],
+          "delta": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 7,
+          "pivot": [
+            16,
+            16
+          ],
+          "delta": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 8,
+          "pivot": [
+            16,
+            16
+          ],
+          "delta": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 9,
+          "pivot": [
+            16,
+            16
+          ],
+          "delta": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 10,
+          "pivot": [
+            16,
+            16
+          ],
+          "delta": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 11,
+          "pivot": [
+            16,
+            16
+          ],
+          "delta": [
+            0,
+            0
+          ]
+        }
+      ],
+      "changedCount": 1,
+      "unknownCount": 0
+    }
+  },
+  "pureTests": {
+    "malformedRejected": 11,
+    "noisyReportTruncated": true,
+    "noisyComponentsExamined": 256
+  },
+  "sourceUnchanged": true,
+  "limitations": "Candidates only; three real Orchard idle frames contain one micro-motion candidate each. No semantic inference or certainty of foot identity. Historical Phaser sample replay, not live engine retest. No automatic repair."
+}
