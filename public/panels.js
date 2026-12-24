@@ -567,22 +567,86 @@ async function pythonAnalysis() {
   if (!health.available || !a) {
     return dialog('Python analysis (optional)', 'scan-line', info(!health.available ? 'Python analysis is unavailable. See the optional installation guide.' : 'Select an asset first.'))
   }
+  let requestEpoch=0
   dialog('Python analysis (optional)', 'scan-line',
     info('Local contour and frame analysis. Source pixels are not changed.') +
     `<p class="muted">${esc(a.name)} · OpenCV ${esc(health.opencv)}</p>` +
+    opts('mode','Analysis mode', [['inspect','Contour overview'],['grid','Shared pixel lattice'],['palette','Palette stability'],['motion','Motion review'],['terrain','Terrain raster review']], 'inspect') +
     split(num('start', 'Starting frame', s.frame+1, 1, a.frames.length), num('count', 'Frames to inspect', 1, 1, Math.min(8,a.frames.length))) +
-    num('threshold', 'Alpha threshold', 128, 1, 255) + info('Frame differences can be intentional. Human visual review is required.') +
+    '<div data-review-mode="inspect">'+num('threshold', 'Alpha threshold', 128, 1, 255)+'</div>'+
+    '<div data-review-mode="grid" hidden>'+info('Enter a reviewed grid scale and phase; this does not infer the original grid.')+
+      num('scale','Reviewed scale',2,2,16)+split(num('phaseX','Grid phase X',0,0,15),num('phaseY','Grid phase Y',0,0,15))+'</div>'+
+    '<div data-review-mode="palette" hidden>'+info('Review three or more ordered frames against an approved RGB palette.')+
+      area('palette','Approved RGB palette',(s.p.style?.palette??[]).join(' '),3)+tick('paletteLoop','Treat as complete looping clip',false)+'</div>'+
+    '<div data-review-mode="motion" hidden>'+info('Small transient changes and loop jumps are review candidates, not confirmed defects.')+
+      tick('motionLoop','Treat as complete looping clip',false)+tick('binaryAlpha','Require binary alpha',false)+num('artifactSize','Maximum candidate size (px)',2,1,4)+'</div>'+
+    '<div data-review-mode="terrain" hidden>'+info('Select a complete, aligned terrain map raster (not an atlas). Only one frame is analyzed.')+num('tileSize','Tile size',32,8,128)+'</div>'+
+    info('Frame differences can be intentional. Human visual review is required.') +
     '<div id="python-analysis-result" role="status"></div>', 'Analyze frames', async f => {
       const panel = $('dialog form'), target = panel.querySelector('#python-analysis-result')
+      const epoch=++requestEpoch
       target.textContent=t('Analyzing…')
-      const frames=Array.from({length:f.count},(_,i)=>f.start-1+i)
+      const frames=Array.from({length:f.mode==='terrain'?1:f.count},(_,i)=>f.start-1+i)
+      if(frames.some(i=>i>=a.frames.length)) {target.textContent=t('Choose existing frames.');return false}
+      if(f.mode!=='inspect'){
+        let options
+        if(f.mode==='grid')options={mode:f.mode,scale:f.scale,phaseX:f.phaseX,phaseY:f.phaseY}
+        else if(f.mode==='palette'){
+          const colors=[...new Set(f.palette.trim().split(/[\s,;]+/).map(x=>x.toLowerCase()))]
+          if(!colors.every(x=>/^#[0-9a-f]{6}$/.test(x))||frames.length<3){target.textContent=t('Enter valid RGB colors and at least three frames.');return false}
+          options={mode:f.mode,approvedPalette:colors.map(x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16))),loop:f.paletteLoop}
+        }else if(f.mode==='motion')options={mode:f.mode,loop:f.motionLoop,binaryAlpha:f.binaryAlpha,maxArtifactPixels:f.artifactSize}
+        else options={mode:'terrain',tileSize:f.tileSize}
+        let r
+        try {({result:r}=await api('python_analysis.review',{assetId:a.id,frames,options},false))}
+        catch(e){if(panel.isConnected&&epoch===requestEpoch)target.textContent='';throw e}
+        if(!panel.isConnected||epoch!==requestEpoch)return false
+        const q=r.analysis.report
+        let summary='', evidence=[]
+        const frameNo=ordinal=>r.analysis.sources[ordinal].index+1
+        const percent=v=>v==null?'—':(v*100).toFixed(1)+'%'
+        if(f.mode==='grid'){
+          summary=t('Grid compatibility')+': '+t(q.status)+' · '+q.nativeWidth+' × '+q.nativeHeight+' px'
+          evidence=q.frames.map(x=>t('Frame')+' '+frameNo(x.index)+' · '+t(x.status)+' · '+t('Nonuniform cells')+': '+x.nonUniformBlocks+' · '+t('Unresolved cells')+': '+x.unresolvedBlocks)
+        }else if(f.mode==='palette'){
+          summary=t('Out-of-palette pixels')+': '+q.frames.reduce((n,x)=>n+x.outOfPalettePixels,0)+' / '+q.frames.reduce((n,x)=>n+x.visiblePixels,0)+' · '+t('Review candidates')+': '+q.triples.reduce((n,x)=>n+x.isolatedSubtleOutOfPaletteCandidates,0)
+          evidence=q.frames.map(x=>t('Frame')+' '+frameNo(x.index)+' · '+t('Out-of-palette pixels')+': '+x.outOfPalettePixels+' / '+x.visiblePixels)
+          for(const x of q.triples.flatMap(t=>t.reviewExamples.map(x=>({...x,frame:t.frames[1]}))).slice(0,8))evidence.push(t('Frame')+' '+frameNo(x.frame)+' · ('+x.x+', '+x.y+') · '+x.from+' → '+x.middle)
+        }else if(f.mode==='motion'){
+          summary=t('Review candidates')+': '+q.temporal.candidateCount+' · '+t('Loop boundary outlier')+': '+t(q.boundary?.outlierCandidate===true?'Yes':q.boundary?.outlierCandidate===false?'No':'Not measured')
+          evidence=q.temporal.frames.flatMap(x=>x.examples).slice(0,8).map(x=>t('Frame')+' '+(x.index+1)+' · '+t(x.kind)+' · '+x.coordinates.map(p=>'('+p.join(', ')+')').join(', '))
+          if(q.boundary)evidence.push(t('Loop boundary change')+': '+percent(q.boundary.changedFraction)+' · '+t('Interior median')+': '+percent(q.boundary.interiorMedian))
+        }else{
+          summary=t('Grid edge candidates')+': '+q.gridEdgeCandidates.candidateSegments+' · '+t('Opaque cells')+': '+q.repetition.opaqueCells
+          evidence=q.repetition.offsets.map(x=>'Δ '+x.offsetTiles.join(', ')+' · '+t('Exact repeats')+': '+x.exactPairs+'/'+x.opaquePairs+' · '+t('Similar texture patterns')+': '+x.patternPairs+'/'+x.informativePairs)
+          evidence.push(...q.gridEdgeCandidates.examples.slice(0,8).map(x=>t('Grid edge candidates')+' · '+x.cell.join(', ')+' · '+percent(x.excessFraction)))
+        }
+        target.innerHTML='<div class="item"><strong>'+esc(summary)+'</strong></div>'+
+          (evidence.length?'<details><summary>'+esc(t('Review locations and counts'))+'</summary>'+evidence.map(x=>'<div class="item">'+esc(x)+'</div>').join('')+'</details>':'')+
+          '<details><summary>'+esc(t('Detailed measurements'))+'</summary>'+json(r.analysis)+'</details>'
+        return false
+      }
       const {result:r}=await api('python_analysis.inspect',{assetId:a.id,frames,alphaThreshold:f.threshold},false)
-      if (!panel.isConnected) return false
+      if (!panel.isConnected||epoch!==requestEpoch) return false
       const rows=r.analysis.frames.map(x=>`<div class="item"><strong>${esc(t('Frame'))} ${x.index+1}</strong> · ${esc(t('Visible pixels'))}: ${x.visible} · ${esc(t('Components'))}: ${x.components8} · ${esc(t('Enclosed holes'))}: ${x.holes4}<br><small>${esc(t('Partial alpha'))}: ${x.partialAlpha} · ${esc(t('Colors'))}: ${x.paletteColors} · ${esc(t('Baseline Y'))}: ${x.baselineY??'—'}</small></div>`).join('')
       const comparisons=r.analysis.comparisons.map(x=>`<div class="item"><strong>${esc(t('Frame comparison'))}: ${x.from+1} → ${x.to+1}</strong><br><small>${esc(t('Silhouette overlap'))}: ${x.silhouetteIoU===null?'—':`${Math.round(x.silhouetteIoU*100)}%`} · ${esc(t('Baseline change'))}: ${x.baselineDelta??'—'} px · ${esc(t('Centroid change'))}: ${x.centroidDelta?.join(', ')??'—'} px</small></div>`).join('')
       target.innerHTML=rows+comparisons+`<details><summary>${esc(t('Detailed measurements'))}</summary>${json(r.analysis)}</details>`
       return false
     }, true)
+  const panel=$('dialog form')
+  const sync=()=>{
+    requestEpoch++
+    const mode=panel.elements.mode.value
+    for(const box of panel.querySelectorAll('[data-review-mode]')){
+      box.hidden=box.dataset.reviewMode!==mode
+      for(const input of box.querySelectorAll('input,textarea,select'))input.disabled=box.hidden
+    }
+    panel.elements.count.disabled=mode==='terrain'
+    panel.querySelector('#python-analysis-result').textContent=''
+    panel.querySelector('#err').textContent=''
+  }
+  panel.elements.mode.onchange=sync;sync()
+  panel.addEventListener('input',()=>{requestEpoch++;panel.querySelector('#python-analysis-result').textContent='';panel.querySelector('#err').textContent=''})
 }
 async function registry() {
   const items = await (await fetch('/api/tools')).json()

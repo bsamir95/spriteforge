@@ -59,7 +59,7 @@ test('actual OpenCV topology and animation frame drift, SDK/CLI/REST/MCP parity,
     assert.equal(resp.status,200);assert.deepEqual((await resp.json()).result,expected)
     client=new Client({name:'optional-python-test',version:'1'});await client.connect(new StdioClientTransport({command:process.execPath,args:['mcp.js','--compact','--lean'],env:{...process.env,SPRITEFORGE_DB:db}}))
     const discovery=await client.callTool({name:'system.search',arguments:{namespace:'python_analysis'}})
-    assert.deepEqual(discovery.structuredContent.result.tools.map(x=>x.name),['python_analysis.health','python_analysis.inspect'])
+    assert.deepEqual(discovery.structuredContent.result.tools.map(x=>x.name),['python_analysis.health','python_analysis.inspect','python_analysis.review'])
     const report=await client.callTool({name:'system.invoke',arguments:{tool:'python_analysis.inspect',args}})
     assert.deepEqual(report.structuredContent.result,expected)
     assert.deepEqual(snapshot(),before)

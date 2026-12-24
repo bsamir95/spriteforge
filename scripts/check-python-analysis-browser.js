@@ -5,7 +5,7 @@ import { testServer } from './test-server.js'
 
 if(!process.env.SPRITEFORGE_TEST_PYTHON)throw Error('Set SPRITEFORGE_TEST_PYTHON to the optional dependency interpreter')
 await mkdir('output/playwright/python-analysis',{recursive:true})
-const browser=await chromium.launch({executablePath:process.env.SPRITEFORGE_BROWSER_PATH||undefined})
+const browser=await chromium.launch({executablePath:process.env.SPRITEFORGE_BROWSER_PATH||undefined,args:['--no-sandbox']})
 try{
   for(const mode of ['0','1']){
     process.env.SPRITEFORGE_PYTHON_ANALYSIS=mode
@@ -30,6 +30,25 @@ try{
         await dialog.getByText('Detailed measurements',{exact:true}).click()
         await dialog.screenshot({path:'output/playwright/python-analysis/desktop.png'})
         assert.equal(response.result.analysis.frames.length,1)
+        async function review(mode, configure, label){
+          await dialog.locator('[name=mode]').selectOption(mode)
+          await configure?.()
+          const pending=page.waitForResponse(x=>x.url().endsWith('/api/call')&&x.request().postDataJSON().tool==='python_analysis.review')
+          await dialog.getByRole('button',{name:'Analyze frames'}).click()
+          const r=await (await pending).json();assert.ok(r.ok,r.error?.message);assert.equal(r.result.analysis.mode,mode)
+          await dialog.locator('#python-analysis-result strong').filter({hasText:label}).waitFor();return r
+        }
+        await review('grid',null,'Grid compatibility:')
+        await review('motion',null,'Review candidates:')
+        await review('terrain',()=>dialog.locator('[name=tileSize]').fill('16'),'Grid edge candidates:')
+        await dialog.screenshot({path:'output/playwright/python-analysis/terrain-desktop.png'})
+        // The existing authored campfire is a real animation, not a synthetic UI stub.
+        await dialog.getByRole('button',{name:'Close',exact:true}).click()
+        await page.locator('#assets [data-do="open:campfire"]').click()
+        await page.locator('[data-do="center"]').first().click()
+        await dialog.getByRole('button',{name:'Python analysis (optional)',exact:true}).click()
+        await review('palette',async()=>{await dialog.locator('[name=count]').fill('3');await dialog.locator('[name=palette]').fill('#ffffff #000000')},'Out-of-palette pixels:')
+        await dialog.screenshot({path:'output/playwright/python-analysis/palette-desktop.png'})
         await dialog.getByRole('button',{name:'Close',exact:true}).click()
         await page.getByRole('button',{name:'Settings',exact:true}).click()
         await dialog.getByLabel('Interface language').selectOption('az')
@@ -45,6 +64,12 @@ try{
         await dialog.getByRole('heading',{name:'Python analizi (istəyə bağlı)'}).waitFor()
         await dialog.getByRole('button',{name:'Kadrları analiz et'}).click()
         await dialog.getByText('Qapalı boşluqlar:',{exact:false}).waitFor()
+        await dialog.locator('[name=mode]').selectOption('motion')
+        await dialog.locator('[name=count]').fill('3')
+        const req2=page.waitForResponse(x=>x.url().endsWith('/api/call')&&x.request().postDataJSON().tool==='python_analysis.review')
+        await dialog.getByRole('button',{name:'Kadrları analiz et'}).click()
+        const rr=await (await req2).json();assert.ok(rr.ok,rr.error?.message)
+        await dialog.getByText('Yoxlama namizədləri:',{exact:false}).waitFor()
         const box=await dialog.boundingBox();assert.ok(box.width<=390 && box.x>=0)
         await dialog.screenshot({path:'output/playwright/python-analysis/az390.png'})
       }

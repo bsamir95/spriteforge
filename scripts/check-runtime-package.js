@@ -31,7 +31,7 @@ try{
    'Runtime package budget exceeded: '+meta.size+' compressed, '+meta.unpackedSize+' unpacked bytes')
  assert.ok(names.every(n=>!n.startsWith('sample/')||sampleFiles.includes(n)))
  assert.ok(!names.some(n=>/^(?:tests|scripts|output|data)\//.test(n)||/\.(?:spriteforge|sqlite|zip|bundle|tgz)$/.test(n)))
- for(const required of ['package.json','README.md','LICENSE','cli.js','sdk.js','sdk.d.ts','mcp.js','server.js','core/content.js','core/phaser-scene/game.js','core/phaser-scene/serve.mjs','public/index.html','public/app.js','docs/STYLE-LETTERING-OFL.txt','plugins/python-analysis/index.js','plugins/python-analysis/worker.py','plugins/python-analysis/requirements.txt'])assert.ok(names.includes(required),'Missing packaged runtime file: '+required)
+ for(const required of ['package.json','README.md','LICENSE','cli.js','sdk.js','sdk.d.ts','mcp.js','server.js','core/content.js','core/phaser-scene/game.js','core/phaser-scene/serve.mjs','public/index.html','public/app.js','docs/STYLE-LETTERING-OFL.txt','plugins/python-analysis/index.js','plugins/python-analysis/worker.py','plugins/python-analysis/grid_palette.py','plugins/python-analysis/motion_qa.py','plugins/python-analysis/terrain_qa.py','plugins/python-analysis/requirements.txt'])assert.ok(names.includes(required),'Missing packaged runtime file: '+required)
  const tar=join(root,meta.filename)
  assert.equal((await stat(tar)).size,meta.size,'Pack metadata must match real tarball')
  console.log('Runtime tarball: '+meta.size+' packed bytes; '+meta.unpackedSize+' unpacked bytes; '+meta.entryCount+' files')
@@ -64,6 +64,7 @@ try{
    const pythonEnv={SPRITEFORGE_PYTHON_ANALYSIS:'1',SPRITEFORGE_PYTHON_EXECUTABLE:process.env.SPRITEFORGE_TEST_PYTHON}
    assert.equal(cli('python_analysis.health',{},pythonEnv).available,true)
    assert.ok(cli('python_analysis.inspect',{assetId:'cottage'},pythonEnv).analysis.frames[0].visible>0)
+   for(const options of [{mode:'motion'},{mode:'grid',scale:2},{mode:'terrain',tileSize:16}])assert.equal(cli('python_analysis.review',{assetId:'cottage',options},pythonEnv).analysis.mode,options.mode)
    console.log('Installed optional Python/OpenCV analytics: PASS (default disabled)')
   }
   // Consumer imports npm exports by package name, not an absolute checkout

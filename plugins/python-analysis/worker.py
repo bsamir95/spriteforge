@@ -5,6 +5,7 @@ import base64
 import hashlib
 import json
 import sys
+from pathlib import Path
 
 MAX_REQUEST = 6 * 1024 * 1024
 MAX_PIXELS = 1024 * 1024
@@ -67,24 +68,34 @@ def run():
     if request == {'command': 'health'}:
         return {'protocol': 1, 'backend': 'opencv', 'python': '.'.join(map(str, sys.version_info[:3])),
                 'opencv': cv2.__version__, 'numpy': np.__version__}
-    if set(request) != {'command', 'width', 'height', 'threshold', 'frames'} or request['command'] != 'inspect':
+    command = request.get('command')
+    if command == 'review':
+        if set(request) != {'command', 'width', 'height', 'frames', 'options'}:
+            raise ValueError('request')
+    elif command != 'inspect' or set(request) != {'command', 'width', 'height', 'threshold', 'frames'}:
         raise ValueError('request')
-    w, h, threshold = (request[k] for k in ('width', 'height', 'threshold'))
+    w, h = request['width'], request['height']
+    threshold = request.get('threshold', 128)
     frames = request['frames']
     if not all(type(v) is int for v in (w, h, threshold)) or not (1<=w<=MAX_SIDE and 1<=h<=MAX_SIDE and 1<=threshold<=255):
         raise ValueError('dimensions')
     if not isinstance(frames, list) or not 1<=len(frames)<=MAX_FRAMES or w*h*len(frames)>MAX_PIXELS:
         raise ValueError('frame budget')
     reports, comparisons, seen = [], [], set()
+    images, identities = [], []
     first_mask, first_report = None, None
     for f in frames:
-        if set(f) != {'index', 'rgba', 'sha256'} or type(f['index']) is not int or not 0<=f['index']<=239 or f['index'] in seen:
+        if not isinstance(f, dict) or set(f) != {'index', 'rgba', 'sha256'} or type(f['index']) is not int or not 0<=f['index']<=239 or f['index'] in seen:
             raise ValueError('frame')
         seen.add(f['index'])
         raw = base64.b64decode(f['rgba'], validate=True)
         if len(raw)!=w*h*4 or hashlib.sha256(raw).hexdigest()!=f['sha256']:
             raise ValueError('pixel data')
         rgba=np.frombuffer(raw, dtype=np.uint8).reshape((h,w,4))
+        if command == 'review':
+            images.append(rgba)
+            identities.append({'index': f['index'], 'rgbaSha256': f['sha256']})
+            continue
         report, mask=summarize(rgba, threshold, np, cv2)
         report.update(index=f['index'], rgbaSha256=f['sha256'])
         reports.append(report)
@@ -98,6 +109,29 @@ def run():
                                 'changedSilhouettePixels':int(np.count_nonzero(first_mask^mask)),
                                 'centroidDelta':[round(c1[i]-c0[i],4) for i in range(2)] if c0 and c1 else None,
                                 'baselineDelta':b1-b0 if b0 is not None and b1 is not None else None})
+    if command == 'review':
+        options = request['options']
+        if not isinstance(options, dict):
+            raise ValueError('options')
+        mode = options.get('mode')
+        # Under isolated (-I) execution, explicitly add ONLY the trusted sibling
+        # module directory. No user-supplied imports, paths, or code.
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        if mode == 'grid' and set(options) == {'mode','scale','phaseX','phaseY'}:
+            from grid_palette import grid_sequence_report
+            report=grid_sequence_report(images, options['scale'], options['phaseX'], options['phaseY'])
+        elif mode == 'palette' and set(options) == {'mode','approvedPalette','loop'}:
+            from grid_palette import palette_sequence_report
+            report=palette_sequence_report(images, options['approvedPalette'], loop=options['loop'])
+        elif mode == 'motion' and set(options) <= {'mode','loop','binaryAlpha','maxArtifactPixels','pivots','contactTracks'}:
+            from motion_qa import analyze_motion
+            report=analyze_motion(images, [i['index'] for i in identities], {k:v for k,v in options.items() if k!='mode'})
+        elif mode == 'terrain' and set(options) == {'mode','tileSize'} and len(images)==1:
+            from terrain_qa import analyze_terrain
+            report=analyze_terrain(images[0], options['tileSize'])
+        else:
+            raise ValueError('review mode')
+        return {'protocol':1,'backend':'opencv','mode':mode,'width':w,'height':h,'sources':identities,'report':report}
     return {'protocol':1,'backend':'opencv','width':w,'height':h,'threshold':threshold,
             'frames':reports,'comparisons':comparisons}
 
