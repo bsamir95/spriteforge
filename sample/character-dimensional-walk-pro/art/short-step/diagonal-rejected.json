@@ -1,0 +1,92 @@
+{
+  "status": "rejected; no diagonal Walk export",
+  "canvas": [
+    32,
+    32
+  ],
+  "anchor": [
+    16,
+    29
+  ],
+  "sourceRigUnmodified": true,
+  "outside": [
+    {
+      "part": "Near boot",
+      "x": 16,
+      "y": 32,
+      "position": 4
+    }
+  ],
+  "checks": [
+    {
+      "position": 0,
+      "phase": "contact",
+      "outside": [],
+      "connected": [
+        255
+      ]
+    },
+    {
+      "position": 1,
+      "phase": "down",
+      "outside": [],
+      "connected": [
+        262
+      ]
+    },
+    {
+      "position": 2,
+      "phase": "passing",
+      "outside": [],
+      "connected": [
+        277
+      ]
+    },
+    {
+      "position": 3,
+      "phase": "up",
+      "outside": [],
+      "connected": [
+        278
+      ]
+    },
+    {
+      "position": 4,
+      "phase": "contact",
+      "outside": [
+        {
+          "part": "Near boot",
+          "x": 16,
+          "y": 32
+        }
+      ],
+      "connected": [
+        281
+      ]
+    },
+    {
+      "position": 5,
+      "phase": "down",
+      "outside": [],
+      "connected": [
+        284
+      ]
+    },
+    {
+      "position": 6,
+      "phase": "passing",
+      "outside": [],
+      "connected": [
+        278
+      ]
+    },
+    {
+      "position": 7,
+      "phase": "up",
+      "outside": [],
+      "connected": [
+        255
+      ]
+    }
+  ]
+}

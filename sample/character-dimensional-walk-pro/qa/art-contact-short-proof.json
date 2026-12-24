@@ -1,0 +1,1090 @@
+{
+  "actualFrames": 32,
+  "sourceUnchanged": true,
+  "physicalPlantedSamples": 40,
+  "visibleOwnedSoleSamples": 32,
+  "unknownSamples": 8,
+  "faceMarkerCountsVerified": true,
+  "rows": {
+    "down": [
+      {
+        "phase": "contact",
+        "position": 0,
+        "sole": {
+          "left": {
+            "planted": true,
+            "visible": true,
+            "native": [
+              19,
+              30
+            ],
+            "actualOwner": "Near boot",
+            "expectedRole": "Near boot",
+            "nativeWorld": [
+              19,
+              30
+            ]
+          },
+          "right": {
+            "planted": true,
+            "visible": true,
+            "native": [
+              13,
+              28
+            ],
+            "actualOwner": "Far boot",
+            "expectedRole": "Far boot",
+            "nativeWorld": [
+              13,
+              28
+            ]
+          }
+        },
+        "eyePixels": 2
+      },
+      {
+        "phase": "down",
+        "position": 1,
+        "sole": {
+          "left": {
+            "planted": true,
+            "visible": true,
+            "native": [
+              19,
+              30
+            ],
+            "actualOwner": "Near boot",
+            "expectedRole": "Near boot",
+            "nativeWorld": [
+              19,
+              30.5
+            ]
+          },
+          "right": {
+            "planted": false,
+            "visible": true,
+            "native": [
+              13,
+              27
+            ],
+            "actualOwner": "Far boot",
+            "expectedRole": "Far boot",
+            "nativeWorld": [
+              13,
+              27.5
+            ]
+          }
+        },
+        "eyePixels": 2
+      },
+      {
+        "phase": "passing",
+        "position": 2,
+        "sole": {
+          "left": {
+            "planted": true,
+            "visible": true,
+            "native": [
+              19,
+              29
+            ],
+            "actualOwner": "Near boot",
+            "expectedRole": "Near boot",
+            "nativeWorld": [
+              19,
+              30
+            ]
+          },
+          "right": {
+            "planted": false,
+            "visible": true,
+            "native": [
+              13,
+              28
+            ],
+            "actualOwner": "Far boot",
+            "expectedRole": "Far boot",
+            "nativeWorld": [
+              13,
+              29
+            ]
+          }
+        },
+        "eyePixels": 2
+      },
+      {
+        "phase": "up",
+        "position": 3,
+        "sole": {
+          "left": {
+            "planted": true,
+            "visible": true,
+            "native": [
+              19,
+              29
+            ],
+            "actualOwner": "Near boot",
+            "expectedRole": "Near boot",
+            "nativeWorld": [
+              19,
+              30.5
+            ]
+          },
+          "right": {
+            "planted": false,
+            "visible": true,
+            "native": [
+              13,
+              29
+            ],
+            "actualOwner": "Far boot",
+            "expectedRole": "Far boot",
+            "nativeWorld": [
+              13,
+              30.5
+            ]
+          }
+        },
+        "eyePixels": 2
+      },
+      {
+        "phase": "contact",
+        "position": 4,
+        "sole": {
+          "left": {
+            "planted": true,
+            "visible": true,
+            "native": [
+              19,
+              28
+            ],
+            "actualOwner": "Near boot",
+            "expectedRole": "Near boot",
+            "nativeWorld": [
+              19,
+              30
+            ]
+          },
+          "right": {
+            "planted": true,
+            "visible": true,
+            "native": [
+              13,
+              30
+            ],
+            "actualOwner": "Far boot",
+            "expectedRole": "Far boot",
+            "nativeWorld": [
+              13,
+              32
+            ]
+          }
+        },
+        "eyePixels": 2
+      },
+      {
+        "phase": "down",
+        "position": 5,
+        "sole": {
+          "left": {
+            "planted": false,
+            "visible": true,
+            "native": [
+              19,
+              27
+            ],
+            "actualOwner": "Near boot",
+            "expectedRole": "Near boot",
+            "nativeWorld": [
+              19,
+              29.5
+            ]
+          },
+          "right": {
+            "planted": true,
+            "visible": true,
+            "native": [
+              13,
+              30
+            ],
+            "actualOwner": "Far boot",
+            "expectedRole": "Far boot",
+            "nativeWorld": [
+              13,
+              32.5
+            ]
+          }
+        },
+        "eyePixels": 2
+      },
+      {
+        "phase": "passing",
+        "position": 6,
+        "sole": {
+          "left": {
+            "planted": false,
+            "visible": true,
+            "native": [
+              19,
+              28
+            ],
+            "actualOwner": "Near boot",
+            "expectedRole": "Near boot",
+            "nativeWorld": [
+              19,
+              31
+            ]
+          },
+          "right": {
+            "planted": true,
+            "visible": true,
+            "native": [
+              13,
+              29
+            ],
+            "actualOwner": "Far boot",
+            "expectedRole": "Far boot",
+            "nativeWorld": [
+              13,
+              32
+            ]
+          }
+        },
+        "eyePixels": 2
+      },
+      {
+        "phase": "up",
+        "position": 7,
+        "sole": {
+          "left": {
+            "planted": false,
+            "visible": true,
+            "native": [
+              19,
+              29
+            ],
+            "actualOwner": "Near boot",
+            "expectedRole": "Near boot",
+            "nativeWorld": [
+              19,
+              32.5
+            ]
+          },
+          "right": {
+            "planted": true,
+            "visible": true,
+            "native": [
+              13,
+              29
+            ],
+            "actualOwner": "Far boot",
+            "expectedRole": "Far boot",
+            "nativeWorld": [
+              13,
+              32.5
+            ]
+          }
+        },
+        "eyePixels": 2
+      }
+    ],
+    "up": [
+      {
+        "phase": "contact",
+        "position": 0,
+        "sole": {
+          "left": {
+            "planted": true,
+            "visible": true,
+            "native": [
+              13,
+              28
+            ],
+            "actualOwner": "Near boot",
+            "expectedRole": "Near boot",
+            "nativeWorld": [
+              13,
+              28
+            ]
+          },
+          "right": {
+            "planted": true,
+            "visible": true,
+            "native": [
+              19,
+              30
+            ],
+            "actualOwner": "Far boot",
+            "expectedRole": "Far boot",
+            "nativeWorld": [
+              19,
+              30
+            ]
+          }
+        },
+        "eyePixels": 0
+      },
+      {
+        "phase": "down",
+        "position": 1,
+        "sole": {
+          "left": {
+            "planted": true,
+            "visible": true,
+            "native": [
+              13,
+              28
+            ],
+            "actualOwner": "Near boot",
+            "expectedRole": "Near boot",
+            "nativeWorld": [
+              13,
+              27.5
+            ]
+          },
+          "right": {
+            "planted": false,
+            "visible": false,
+            "native": [
+              19,
+              29
+            ],
+            "actualOwner": null,
+            "expectedRole": "Far boot",
+            "nativeWorld": null
+          }
+        },
+        "eyePixels": 0
+      },
+      {
+        "phase": "passing",
+        "position": 2,
+        "sole": {
+          "left": {
+            "planted": true,
+            "visible": true,
+            "native": [
+              13,
+              29
+            ],
+            "actualOwner": "Near boot",
+            "expectedRole": "Near boot",
+            "nativeWorld": [
+              13,
+              28
+            ]
+          },
+          "right": {
+            "planted": false,
+            "visible": true,
+            "native": [
+              19,
+              27
+            ],
+            "actualOwner": "Far boot",
+            "expectedRole": "Far boot",
+            "nativeWorld": [
+              19,
+              26
+            ]
+          }
+        },
+        "eyePixels": 0
+      },
+      {
+        "phase": "up",
+        "position": 3,
+        "sole": {
+          "left": {
+            "planted": true,
+            "visible": true,
+            "native": [
+              13,
+              29
+            ],
+            "actualOwner": "Near boot",
+            "expectedRole": "Near boot",
+            "nativeWorld": [
+              13,
+              27.5
+            ]
+          },
+          "right": {
+            "planted": false,
+            "visible": true,
+            "native": [
+              19,
+              27
+            ],
+            "actualOwner": "Far boot",
+            "expectedRole": "Far boot",
+            "nativeWorld": [
+              19,
+              25.5
+            ]
+          }
+        },
+        "eyePixels": 0
+      },
+      {
+        "phase": "contact",
+        "position": 4,
+        "sole": {
+          "left": {
+            "planted": true,
+            "visible": true,
+            "native": [
+              13,
+              30
+            ],
+            "actualOwner": "Near boot",
+            "expectedRole": "Near boot",
+            "nativeWorld": [
+              13,
+              28
+            ]
+          },
+          "right": {
+            "planted": true,
+            "visible": true,
+            "native": [
+              19,
+              28
+            ],
+            "actualOwner": "Far boot",
+            "expectedRole": "Far boot",
+            "nativeWorld": [
+              19,
+              26
+            ]
+          }
+        },
+        "eyePixels": 0
+      },
+      {
+        "phase": "down",
+        "position": 5,
+        "sole": {
+          "left": {
+            "planted": false,
+            "visible": false,
+            "native": [
+              13,
+              29
+            ],
+            "actualOwner": null,
+            "expectedRole": "Near boot",
+            "nativeWorld": null
+          },
+          "right": {
+            "planted": true,
+            "visible": true,
+            "native": [
+              19,
+              28
+            ],
+            "actualOwner": "Far boot",
+            "expectedRole": "Far boot",
+            "nativeWorld": [
+              19,
+              25.5
+            ]
+          }
+        },
+        "eyePixels": 0
+      },
+      {
+        "phase": "passing",
+        "position": 6,
+        "sole": {
+          "left": {
+            "planted": false,
+            "visible": true,
+            "native": [
+              13,
+              27
+            ],
+            "actualOwner": "Near boot",
+            "expectedRole": "Near boot",
+            "nativeWorld": [
+              13,
+              24
+            ]
+          },
+          "right": {
+            "planted": true,
+            "visible": true,
+            "native": [
+              19,
+              29
+            ],
+            "actualOwner": "Far boot",
+            "expectedRole": "Far boot",
+            "nativeWorld": [
+              19,
+              26
+            ]
+          }
+        },
+        "eyePixels": 0
+      },
+      {
+        "phase": "up",
+        "position": 7,
+        "sole": {
+          "left": {
+            "planted": false,
+            "visible": true,
+            "native": [
+              13,
+              27
+            ],
+            "actualOwner": "Near boot",
+            "expectedRole": "Near boot",
+            "nativeWorld": [
+              13,
+              23.5
+            ]
+          },
+          "right": {
+            "planted": true,
+            "visible": true,
+            "native": [
+              19,
+              29
+            ],
+            "actualOwner": "Far boot",
+            "expectedRole": "Far boot",
+            "nativeWorld": [
+              19,
+              25.5
+            ]
+          }
+        },
+        "eyePixels": 0
+      }
+    ],
+    "right": [
+      {
+        "phase": "contact",
+        "position": 0,
+        "sole": {
+          "left": {
+            "planted": true,
+            "visible": true,
+            "native": [
+              18,
+              27
+            ],
+            "actualOwner": "Far boot",
+            "expectedRole": "Far boot",
+            "nativeWorld": [
+              18,
+              27
+            ]
+          },
+          "right": {
+            "planted": true,
+            "visible": true,
+            "native": [
+              14,
+              31
+            ],
+            "actualOwner": "Near boot",
+            "expectedRole": "Near boot",
+            "nativeWorld": [
+              14,
+              31
+            ]
+          }
+        },
+        "eyePixels": 1
+      },
+      {
+        "phase": "down",
+        "position": 1,
+        "sole": {
+          "left": {
+            "planted": true,
+            "visible": false,
+            "native": [
+              17,
+              27
+            ],
+            "actualOwner": "Near shin",
+            "expectedRole": "Far boot",
+            "nativeWorld": null
+          },
+          "right": {
+            "planted": false,
+            "visible": true,
+            "native": [
+              15,
+              30
+            ],
+            "actualOwner": "Near boot",
+            "expectedRole": "Near boot",
+            "nativeWorld": [
+              16,
+              30
+            ]
+          }
+        },
+        "eyePixels": 1
+      },
+      {
+        "phase": "passing",
+        "position": 2,
+        "sole": {
+          "left": {
+            "planted": true,
+            "visible": false,
+            "native": [
+              16,
+              27
+            ],
+            "actualOwner": "Near shin",
+            "expectedRole": "Far boot",
+            "nativeWorld": null
+          },
+          "right": {
+            "planted": false,
+            "visible": true,
+            "native": [
+              16,
+              29
+            ],
+            "actualOwner": "Near boot",
+            "expectedRole": "Near boot",
+            "nativeWorld": [
+              18,
+              29
+            ]
+          }
+        },
+        "eyePixels": 1
+      },
+      {
+        "phase": "up",
+        "position": 3,
+        "sole": {
+          "left": {
+            "planted": true,
+            "visible": false,
+            "native": [
+              15,
+              27
+            ],
+            "actualOwner": "Near hand",
+            "expectedRole": "Far boot",
+            "nativeWorld": null
+          },
+          "right": {
+            "planted": false,
+            "visible": true,
+            "native": [
+              18,
+              30
+            ],
+            "actualOwner": "Near boot",
+            "expectedRole": "Near boot",
+            "nativeWorld": [
+              21,
+              30
+            ]
+          }
+        },
+        "eyePixels": 1
+      },
+      {
+        "phase": "contact",
+        "position": 4,
+        "sole": {
+          "left": {
+            "planted": true,
+            "visible": false,
+            "native": [
+              14,
+              27
+            ],
+            "actualOwner": "Near hand",
+            "expectedRole": "Far boot",
+            "nativeWorld": null
+          },
+          "right": {
+            "planted": true,
+            "visible": true,
+            "native": [
+              18,
+              31
+            ],
+            "actualOwner": "Near boot",
+            "expectedRole": "Near boot",
+            "nativeWorld": [
+              22,
+              31
+            ]
+          }
+        },
+        "eyePixels": 1
+      },
+      {
+        "phase": "down",
+        "position": 5,
+        "sole": {
+          "left": {
+            "planted": false,
+            "visible": false,
+            "native": [
+              15,
+              26
+            ],
+            "actualOwner": "Near hand",
+            "expectedRole": "Far boot",
+            "nativeWorld": null
+          },
+          "right": {
+            "planted": true,
+            "visible": true,
+            "native": [
+              17,
+              31
+            ],
+            "actualOwner": "Near boot",
+            "expectedRole": "Near boot",
+            "nativeWorld": [
+              22,
+              31
+            ]
+          }
+        },
+        "eyePixels": 1
+      },
+      {
+        "phase": "passing",
+        "position": 6,
+        "sole": {
+          "left": {
+            "planted": false,
+            "visible": false,
+            "native": [
+              16,
+              26
+            ],
+            "actualOwner": "Near thigh",
+            "expectedRole": "Far boot",
+            "nativeWorld": null
+          },
+          "right": {
+            "planted": true,
+            "visible": true,
+            "native": [
+              16,
+              31
+            ],
+            "actualOwner": "Near boot",
+            "expectedRole": "Near boot",
+            "nativeWorld": [
+              22,
+              31
+            ]
+          }
+        },
+        "eyePixels": 1
+      },
+      {
+        "phase": "up",
+        "position": 7,
+        "sole": {
+          "left": {
+            "planted": false,
+            "visible": false,
+            "native": [
+              18,
+              26
+            ],
+            "actualOwner": "Near hand",
+            "expectedRole": "Far boot",
+            "nativeWorld": null
+          },
+          "right": {
+            "planted": true,
+            "visible": true,
+            "native": [
+              15,
+              31
+            ],
+            "actualOwner": "Near boot",
+            "expectedRole": "Near boot",
+            "nativeWorld": [
+              22,
+              31
+            ]
+          }
+        },
+        "eyePixels": 1
+      }
+    ],
+    "left": [
+      {
+        "phase": "contact",
+        "position": 0,
+        "sole": {
+          "left": {
+            "planted": true,
+            "visible": true,
+            "native": [
+              14,
+              31
+            ],
+            "actualOwner": "Near boot",
+            "expectedRole": "Near boot",
+            "nativeWorld": [
+              14,
+              31
+            ]
+          },
+          "right": {
+            "planted": true,
+            "visible": false,
+            "native": [
+              18,
+              27
+            ],
+            "actualOwner": "Near hand",
+            "expectedRole": "Far boot",
+            "nativeWorld": null
+          }
+        },
+        "eyePixels": 1
+      },
+      {
+        "phase": "down",
+        "position": 1,
+        "sole": {
+          "left": {
+            "planted": true,
+            "visible": true,
+            "native": [
+              15,
+              31
+            ],
+            "actualOwner": "Near boot",
+            "expectedRole": "Near boot",
+            "nativeWorld": [
+              14,
+              31
+            ]
+          },
+          "right": {
+            "planted": false,
+            "visible": false,
+            "native": [
+              17,
+              26
+            ],
+            "actualOwner": "Near hand",
+            "expectedRole": "Far boot",
+            "nativeWorld": null
+          }
+        },
+        "eyePixels": 1
+      },
+      {
+        "phase": "passing",
+        "position": 2,
+        "sole": {
+          "left": {
+            "planted": true,
+            "visible": true,
+            "native": [
+              16,
+              31
+            ],
+            "actualOwner": "Near boot",
+            "expectedRole": "Near boot",
+            "nativeWorld": [
+              14,
+              31
+            ]
+          },
+          "right": {
+            "planted": false,
+            "visible": false,
+            "native": [
+              16,
+              26
+            ],
+            "actualOwner": "Near thigh",
+            "expectedRole": "Far boot",
+            "nativeWorld": null
+          }
+        },
+        "eyePixels": 1
+      },
+      {
+        "phase": "up",
+        "position": 3,
+        "sole": {
+          "left": {
+            "planted": true,
+            "visible": true,
+            "native": [
+              17,
+              31
+            ],
+            "actualOwner": "Near boot",
+            "expectedRole": "Near boot",
+            "nativeWorld": [
+              14,
+              31
+            ]
+          },
+          "right": {
+            "planted": false,
+            "visible": false,
+            "native": [
+              14,
+              26
+            ],
+            "actualOwner": "Near hand",
+            "expectedRole": "Far boot",
+            "nativeWorld": null
+          }
+        },
+        "eyePixels": 1
+      },
+      {
+        "phase": "contact",
+        "position": 4,
+        "sole": {
+          "left": {
+            "planted": true,
+            "visible": true,
+            "native": [
+              18,
+              31
+            ],
+            "actualOwner": "Near boot",
+            "expectedRole": "Near boot",
+            "nativeWorld": [
+              14,
+              31
+            ]
+          },
+          "right": {
+            "planted": true,
+            "visible": true,
+            "native": [
+              14,
+              27
+            ],
+            "actualOwner": "Far boot",
+            "expectedRole": "Far boot",
+            "nativeWorld": [
+              10,
+              27
+            ]
+          }
+        },
+        "eyePixels": 1
+      },
+      {
+        "phase": "down",
+        "position": 5,
+        "sole": {
+          "left": {
+            "planted": false,
+            "visible": true,
+            "native": [
+              17,
+              30
+            ],
+            "actualOwner": "Near boot",
+            "expectedRole": "Near boot",
+            "nativeWorld": [
+              12,
+              30
+            ]
+          },
+          "right": {
+            "planted": true,
+            "visible": false,
+            "native": [
+              15,
+              27
+            ],
+            "actualOwner": "Near shin",
+            "expectedRole": "Far boot",
+            "nativeWorld": null
+          }
+        },
+        "eyePixels": 1
+      },
+      {
+        "phase": "passing",
+        "position": 6,
+        "sole": {
+          "left": {
+            "planted": false,
+            "visible": true,
+            "native": [
+              16,
+              29
+            ],
+            "actualOwner": "Near boot",
+            "expectedRole": "Near boot",
+            "nativeWorld": [
+              10,
+              29
+            ]
+          },
+          "right": {
+            "planted": true,
+            "visible": false,
+            "native": [
+              16,
+              27
+            ],
+            "actualOwner": "Near shin",
+            "expectedRole": "Far boot",
+            "nativeWorld": null
+          }
+        },
+        "eyePixels": 1
+      },
+      {
+        "phase": "up",
+        "position": 7,
+        "sole": {
+          "left": {
+            "planted": false,
+            "visible": true,
+            "native": [
+              14,
+              30
+            ],
+            "actualOwner": "Near boot",
+            "expectedRole": "Near boot",
+            "nativeWorld": [
+              7,
+              30
+            ]
+          },
+          "right": {
+            "planted": true,
+            "visible": false,
+            "native": [
+              17,
+              27
+            ],
+            "actualOwner": "Near hand",
+            "expectedRole": "Far boot",
+            "nativeWorld": null
+          }
+        },
+        "eyePixels": 1
+      }
+    ]
+  }
+}

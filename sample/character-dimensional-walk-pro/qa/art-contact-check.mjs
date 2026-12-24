@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto'
 import {Engine} from '../../../core/index.js'
 import {bitmap,blit,decode} from '../../../core/raster.js'
 import {framePlacements} from '../../../core/layer-placement.js'
-const read=n=>fs.readFileSync(new URL('../art/'+n,import.meta.url)),p=JSON.parse(read('walk-art-proof.json')),src=read('styled-walk.spriteforge'),sha=b=>createHash('sha256').update(b).digest('hex'),e=new Engine(':memory:')
+const short=process.argv.includes('--short'),read=n=>fs.readFileSync(new URL((short?'../art/short-step/':'../art/')+n,import.meta.url)),p=JSON.parse(read('walk-art-proof.json')),src=read('styled-walk.spriteforge'),sha=b=>createHash('sha256').update(b).digest('hex'),e=new Engine(':memory:')
 const call=(t,args)=>{const r=e.call(t,args);assert.ok(r.ok,r.error?.message);return r.result}
 try{
  assert.equal(sha(src),p.projectHash)
@@ -41,6 +41,6 @@ try{
  }
  const all=Object.values(rows).flatMap(a=>a.flatMap(f=>Object.values(f.sole).filter(s=>s.planted)))
  const result={actualFrames:32,sourceUnchanged:sha(read('styled-walk.spriteforge'))===p.projectHash,physicalPlantedSamples:all.length,visibleOwnedSoleSamples:all.filter(s=>s.visible).length,unknownSamples:all.filter(s=>!s.visible).length,faceMarkerCountsVerified:true,rows}
- fs.writeFileSync(new URL('art-contact-proof.json',import.meta.url),JSON.stringify(result,null,2)+'\n')
+ fs.writeFileSync(new URL(short?'art-contact-short-proof.json':'art-contact-proof.json',import.meta.url),JSON.stringify(result,null,2)+'\n')
  console.log({...result,rows:undefined})
 }finally{e.store.db.close()}

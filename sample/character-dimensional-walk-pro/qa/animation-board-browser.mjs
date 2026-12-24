@@ -5,7 +5,7 @@ import {chromium} from 'playwright'
 import {testServer} from '../../../scripts/test-server.js'
 const out=resolve(process.argv[2]??'/tmp/sf-dimensional-walk-ui')
 await mkdir(out,{recursive:true})
-const source=await readFile(new URL('../art/styled-walk.spriteforge',import.meta.url)),proof=JSON.parse(await readFile(new URL('../art/walk-art-proof.json',import.meta.url),'utf8'))
+const fixture=process.env.SF_SHORT_WALK==='1'?'../art/short-step/':'../art/',source=await readFile(new URL(fixture+'styled-walk.spriteforge',import.meta.url)),proof=JSON.parse(await readFile(new URL(fixture+'walk-art-proof.json',import.meta.url),'utf8'))
 const server=await testServer(),call=async(tool,args)=>{const response=await fetch(server.url+'/api/call',{method:'POST',headers:{'content-type':'application/json',connection:'close'},body:JSON.stringify({tool,args})});const r=await response.json();assert.ok(r.ok,r.error?.message);return r}
 const report=[];let browser
 try{
