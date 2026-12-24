@@ -14,14 +14,14 @@ const signature=issue=>JSON.stringify([issue.scope,issue.sourceId,issue.kind,iss
 function scan(p,owner,sourceId,scope){
   const edges=[],issues=[]
   const issue=(kind,targetId,code,message)=>issues.push({sourceId,scope,kind,targetId:typeof targetId==='string'?targetId:null,code,message})
-  const add=(kind,targetId,{targetType='asset',targetAssetId,hard=true,accept}={})=>{
+  const add=(kind,targetId,{targetType='asset',targetAssetId,hard=true,accept,missingMessage}={})=>{
     const edge={sourceId,scope,kind,targetType,targetId,hard,...(targetAssetId===undefined?{}:{targetAssetId})}
     if(!validId(targetId)){if(hard)issue(kind,targetId,'INVALID_ID','Invalid '+kind+' dependency ID');return}
     edges.push(edge)
     if(!hard)return
     const target=targetType==='asset'?(own(p.assets,targetId)?p.assets[targetId]:undefined):
       (own(p.assets,targetAssetId)&&Array.isArray(p.assets[targetAssetId]?.layers)?p.assets[targetAssetId].layers.find(l=>l.id===targetId):undefined)
-    if(!target)issue(kind,targetId,'MISSING','Missing '+kind+' dependency '+targetId)
+    if(!target)issue(kind,targetId,'MISSING',missingMessage??('Missing '+kind+' dependency '+targetId))
     else if(accept&&!accept(target))issue(kind,targetId,'WRONG_KIND','Invalid '+kind+' dependency type '+targetId)
   }
   const list=(kind,values,opts)=>{
@@ -100,7 +100,7 @@ export function assetDependencies(p,a,key=a?.id){
       else for(const prop of s.props)add('scene.prop',prop?.assetId,{accept:t=>!t.atlasId&&!t.tileset&&!t.sceneStage})
       if(s.pathOverlay!==undefined){
         add('scene.path',s.pathOverlay?.assetId,{accept:t=>object(t.terrainPath)})
-        add('scene.path-layer',s.pathOverlay?.layerId,{targetType:'layer',targetAssetId:s.pathOverlay?.assetId})
+        add('scene.path-layer',s.pathOverlay?.layerId,{targetType:'layer',targetAssetId:s.pathOverlay?.assetId,missingMessage:'Choose an existing normal raster layer of the saved continuous terrain path'})
       }
       if(s.player!==undefined){
         const player=s.player
