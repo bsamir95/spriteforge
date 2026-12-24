@@ -1,0 +1,4355 @@
+{
+  "Knight": {
+    "summary": {
+      "frames": 72,
+      "framesWithSilhouetteChange": 72,
+      "idleWithSilhouetteChange": 8,
+      "idleMeanIoU": 0.9215,
+      "walkMeanIoU": 0.9139
+    },
+    "frames": [
+      {
+        "direction": "down",
+        "tag": "idle",
+        "position": 0,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          29
+        ],
+        "newBounds": [
+          8,
+          2,
+          29,
+          29
+        ],
+        "addedSilhouettePx": 37,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9008
+      },
+      {
+        "direction": "down",
+        "tag": "walk",
+        "position": 0,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          30
+        ],
+        "newBounds": [
+          8,
+          2,
+          29,
+          30
+        ],
+        "addedSilhouettePx": 38,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.8995
+      },
+      {
+        "direction": "down",
+        "tag": "walk",
+        "position": 1,
+        "sourceBounds": [
+          8,
+          3,
+          26,
+          30
+        ],
+        "newBounds": [
+          8,
+          3,
+          29,
+          30
+        ],
+        "addedSilhouettePx": 35,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9038
+      },
+      {
+        "direction": "down",
+        "tag": "walk",
+        "position": 2,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          29
+        ],
+        "newBounds": [
+          8,
+          2,
+          29,
+          29
+        ],
+        "addedSilhouettePx": 37,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9019
+      },
+      {
+        "direction": "down",
+        "tag": "walk",
+        "position": 3,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          29
+        ],
+        "newBounds": [
+          8,
+          2,
+          29,
+          29
+        ],
+        "addedSilhouettePx": 36,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9048
+      },
+      {
+        "direction": "down",
+        "tag": "walk",
+        "position": 4,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          30
+        ],
+        "newBounds": [
+          8,
+          2,
+          29,
+          30
+        ],
+        "addedSilhouettePx": 37,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9021
+      },
+      {
+        "direction": "down",
+        "tag": "walk",
+        "position": 5,
+        "sourceBounds": [
+          8,
+          3,
+          26,
+          30
+        ],
+        "newBounds": [
+          8,
+          3,
+          29,
+          30
+        ],
+        "addedSilhouettePx": 36,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9014
+      },
+      {
+        "direction": "down",
+        "tag": "walk",
+        "position": 6,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          29
+        ],
+        "newBounds": [
+          8,
+          2,
+          29,
+          29
+        ],
+        "addedSilhouettePx": 37,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9019
+      },
+      {
+        "direction": "down",
+        "tag": "walk",
+        "position": 7,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          29
+        ],
+        "newBounds": [
+          8,
+          2,
+          29,
+          29
+        ],
+        "addedSilhouettePx": 37,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9021
+      },
+      {
+        "direction": "left",
+        "tag": "idle",
+        "position": 0,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          31
+        ],
+        "newBounds": [
+          10,
+          2,
+          22,
+          31
+        ],
+        "addedSilhouettePx": 19,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9255
+      },
+      {
+        "direction": "left",
+        "tag": "walk",
+        "position": 0,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          31
+        ],
+        "newBounds": [
+          10,
+          2,
+          22,
+          31
+        ],
+        "addedSilhouettePx": 17,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9363
+      },
+      {
+        "direction": "left",
+        "tag": "walk",
+        "position": 1,
+        "sourceBounds": [
+          11,
+          3,
+          22,
+          31
+        ],
+        "newBounds": [
+          10,
+          3,
+          22,
+          31
+        ],
+        "addedSilhouettePx": 14,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9444
+      },
+      {
+        "direction": "left",
+        "tag": "walk",
+        "position": 2,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          31
+        ],
+        "newBounds": [
+          10,
+          2,
+          22,
+          31
+        ],
+        "addedSilhouettePx": 14,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9447
+      },
+      {
+        "direction": "left",
+        "tag": "walk",
+        "position": 3,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          31
+        ],
+        "newBounds": [
+          10,
+          2,
+          22,
+          31
+        ],
+        "addedSilhouettePx": 19,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9278
+      },
+      {
+        "direction": "left",
+        "tag": "walk",
+        "position": 4,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          31
+        ],
+        "newBounds": [
+          9,
+          2,
+          22,
+          31
+        ],
+        "addedSilhouettePx": 26,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9058
+      },
+      {
+        "direction": "left",
+        "tag": "walk",
+        "position": 5,
+        "sourceBounds": [
+          11,
+          3,
+          22,
+          30
+        ],
+        "newBounds": [
+          10,
+          3,
+          22,
+          30
+        ],
+        "addedSilhouettePx": 21,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9167
+      },
+      {
+        "direction": "left",
+        "tag": "walk",
+        "position": 6,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          29
+        ],
+        "newBounds": [
+          10,
+          2,
+          22,
+          29
+        ],
+        "addedSilhouettePx": 15,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9393
+      },
+      {
+        "direction": "left",
+        "tag": "walk",
+        "position": 7,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          30
+        ],
+        "newBounds": [
+          10,
+          2,
+          22,
+          30
+        ],
+        "addedSilhouettePx": 14,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9464
+      },
+      {
+        "direction": "right",
+        "tag": "idle",
+        "position": 0,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          31
+        ],
+        "newBounds": [
+          10,
+          2,
+          22,
+          31
+        ],
+        "addedSilhouettePx": 16,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9365
+      },
+      {
+        "direction": "right",
+        "tag": "walk",
+        "position": 0,
+        "sourceBounds": [
+          11,
+          2,
+          23,
+          31
+        ],
+        "newBounds": [
+          10,
+          2,
+          23,
+          31
+        ],
+        "addedSilhouettePx": 15,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.944
+      },
+      {
+        "direction": "right",
+        "tag": "walk",
+        "position": 1,
+        "sourceBounds": [
+          11,
+          3,
+          22,
+          30
+        ],
+        "newBounds": [
+          10,
+          3,
+          22,
+          30
+        ],
+        "addedSilhouettePx": 15,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9398
+      },
+      {
+        "direction": "right",
+        "tag": "walk",
+        "position": 2,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          29
+        ],
+        "newBounds": [
+          10,
+          2,
+          22,
+          29
+        ],
+        "addedSilhouettePx": 15,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9393
+      },
+      {
+        "direction": "right",
+        "tag": "walk",
+        "position": 3,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          30
+        ],
+        "newBounds": [
+          10,
+          2,
+          23,
+          30
+        ],
+        "addedSilhouettePx": 21,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9211
+      },
+      {
+        "direction": "right",
+        "tag": "walk",
+        "position": 4,
+        "sourceBounds": [
+          11,
+          2,
+          23,
+          31
+        ],
+        "newBounds": [
+          10,
+          2,
+          24,
+          31
+        ],
+        "addedSilhouettePx": 27,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9025
+      },
+      {
+        "direction": "right",
+        "tag": "walk",
+        "position": 5,
+        "sourceBounds": [
+          11,
+          3,
+          22,
+          31
+        ],
+        "newBounds": [
+          10,
+          3,
+          23,
+          31
+        ],
+        "addedSilhouettePx": 21,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9183
+      },
+      {
+        "direction": "right",
+        "tag": "walk",
+        "position": 6,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          31
+        ],
+        "newBounds": [
+          10,
+          2,
+          22,
+          31
+        ],
+        "addedSilhouettePx": 15,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9409
+      },
+      {
+        "direction": "right",
+        "tag": "walk",
+        "position": 7,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          31
+        ],
+        "newBounds": [
+          10,
+          2,
+          22,
+          31
+        ],
+        "addedSilhouettePx": 15,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9423
+      },
+      {
+        "direction": "up",
+        "tag": "idle",
+        "position": 0,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          29
+        ],
+        "newBounds": [
+          3,
+          2,
+          26,
+          29
+        ],
+        "addedSilhouettePx": 48,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.876
+      },
+      {
+        "direction": "up",
+        "tag": "walk",
+        "position": 0,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          30
+        ],
+        "newBounds": [
+          3,
+          2,
+          26,
+          30
+        ],
+        "addedSilhouettePx": 49,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.8721
+      },
+      {
+        "direction": "up",
+        "tag": "walk",
+        "position": 1,
+        "sourceBounds": [
+          8,
+          3,
+          26,
+          29
+        ],
+        "newBounds": [
+          3,
+          3,
+          26,
+          29
+        ],
+        "addedSilhouettePx": 48,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.871
+      },
+      {
+        "direction": "up",
+        "tag": "walk",
+        "position": 2,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          29
+        ],
+        "newBounds": [
+          3,
+          2,
+          26,
+          29
+        ],
+        "addedSilhouettePx": 50,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.8667
+      },
+      {
+        "direction": "up",
+        "tag": "walk",
+        "position": 3,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          29
+        ],
+        "newBounds": [
+          3,
+          2,
+          26,
+          29
+        ],
+        "addedSilhouettePx": 49,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.8704
+      },
+      {
+        "direction": "up",
+        "tag": "walk",
+        "position": 4,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          30
+        ],
+        "newBounds": [
+          3,
+          2,
+          26,
+          30
+        ],
+        "addedSilhouettePx": 50,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.8701
+      },
+      {
+        "direction": "up",
+        "tag": "walk",
+        "position": 5,
+        "sourceBounds": [
+          8,
+          3,
+          26,
+          29
+        ],
+        "newBounds": [
+          3,
+          3,
+          26,
+          29
+        ],
+        "addedSilhouettePx": 50,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.8663
+      },
+      {
+        "direction": "up",
+        "tag": "walk",
+        "position": 6,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          29
+        ],
+        "newBounds": [
+          3,
+          2,
+          26,
+          29
+        ],
+        "addedSilhouettePx": 50,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.8667
+      },
+      {
+        "direction": "up",
+        "tag": "walk",
+        "position": 7,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          29
+        ],
+        "newBounds": [
+          3,
+          2,
+          26,
+          29
+        ],
+        "addedSilhouettePx": 49,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.8697
+      },
+      {
+        "direction": "down-left",
+        "tag": "idle",
+        "position": 0,
+        "sourceBounds": [
+          10,
+          2,
+          24,
+          31
+        ],
+        "newBounds": [
+          10,
+          2,
+          24,
+          31
+        ],
+        "addedSilhouettePx": 14,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9577
+      },
+      {
+        "direction": "down-left",
+        "tag": "walk",
+        "position": 0,
+        "sourceBounds": [
+          8,
+          2,
+          25,
+          32
+        ],
+        "newBounds": [
+          8,
+          2,
+          26,
+          32
+        ],
+        "addedSilhouettePx": 21,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9397
+      },
+      {
+        "direction": "down-left",
+        "tag": "walk",
+        "position": 1,
+        "sourceBounds": [
+          8,
+          3,
+          24,
+          32
+        ],
+        "newBounds": [
+          8,
+          3,
+          25,
+          32
+        ],
+        "addedSilhouettePx": 16,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.952
+      },
+      {
+        "direction": "down-left",
+        "tag": "walk",
+        "position": 2,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          31
+        ],
+        "newBounds": [
+          9,
+          2,
+          24,
+          31
+        ],
+        "addedSilhouettePx": 15,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9548
+      },
+      {
+        "direction": "down-left",
+        "tag": "walk",
+        "position": 3,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          31
+        ],
+        "newBounds": [
+          9,
+          2,
+          24,
+          31
+        ],
+        "addedSilhouettePx": 20,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9381
+      },
+      {
+        "direction": "down-left",
+        "tag": "walk",
+        "position": 4,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          31
+        ],
+        "newBounds": [
+          9,
+          2,
+          24,
+          31
+        ],
+        "addedSilhouettePx": 21,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9352
+      },
+      {
+        "direction": "down-left",
+        "tag": "walk",
+        "position": 5,
+        "sourceBounds": [
+          10,
+          3,
+          24,
+          30
+        ],
+        "newBounds": [
+          10,
+          3,
+          24,
+          30
+        ],
+        "addedSilhouettePx": 19,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9391
+      },
+      {
+        "direction": "down-left",
+        "tag": "walk",
+        "position": 6,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          30
+        ],
+        "newBounds": [
+          9,
+          2,
+          24,
+          30
+        ],
+        "addedSilhouettePx": 14,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9574
+      },
+      {
+        "direction": "down-left",
+        "tag": "walk",
+        "position": 7,
+        "sourceBounds": [
+          8,
+          2,
+          24,
+          31
+        ],
+        "newBounds": [
+          8,
+          2,
+          25,
+          31
+        ],
+        "addedSilhouettePx": 17,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9496
+      },
+      {
+        "direction": "down-right",
+        "tag": "idle",
+        "position": 0,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          31
+        ],
+        "newBounds": [
+          9,
+          2,
+          25,
+          31
+        ],
+        "addedSilhouettePx": 22,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9349
+      },
+      {
+        "direction": "down-right",
+        "tag": "walk",
+        "position": 0,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          31
+        ],
+        "newBounds": [
+          9,
+          2,
+          24,
+          31
+        ],
+        "addedSilhouettePx": 25,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9247
+      },
+      {
+        "direction": "down-right",
+        "tag": "walk",
+        "position": 1,
+        "sourceBounds": [
+          9,
+          3,
+          24,
+          30
+        ],
+        "newBounds": [
+          9,
+          3,
+          25,
+          30
+        ],
+        "addedSilhouettePx": 27,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9159
+      },
+      {
+        "direction": "down-right",
+        "tag": "walk",
+        "position": 2,
+        "sourceBounds": [
+          9,
+          2,
+          25,
+          30
+        ],
+        "newBounds": [
+          9,
+          2,
+          26,
+          30
+        ],
+        "addedSilhouettePx": 28,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9184
+      },
+      {
+        "direction": "down-right",
+        "tag": "walk",
+        "position": 3,
+        "sourceBounds": [
+          9,
+          2,
+          26,
+          31
+        ],
+        "newBounds": [
+          9,
+          2,
+          27,
+          31
+        ],
+        "addedSilhouettePx": 31,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9119
+      },
+      {
+        "direction": "down-right",
+        "tag": "walk",
+        "position": 4,
+        "sourceBounds": [
+          9,
+          2,
+          26,
+          32
+        ],
+        "newBounds": [
+          9,
+          2,
+          27,
+          32
+        ],
+        "addedSilhouettePx": 31,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9134
+      },
+      {
+        "direction": "down-right",
+        "tag": "walk",
+        "position": 5,
+        "sourceBounds": [
+          9,
+          3,
+          26,
+          32
+        ],
+        "newBounds": [
+          9,
+          3,
+          27,
+          32
+        ],
+        "addedSilhouettePx": 28,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9188
+      },
+      {
+        "direction": "down-right",
+        "tag": "walk",
+        "position": 6,
+        "sourceBounds": [
+          9,
+          2,
+          25,
+          31
+        ],
+        "newBounds": [
+          9,
+          2,
+          26,
+          31
+        ],
+        "addedSilhouettePx": 28,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9188
+      },
+      {
+        "direction": "down-right",
+        "tag": "walk",
+        "position": 7,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          31
+        ],
+        "newBounds": [
+          9,
+          2,
+          24,
+          31
+        ],
+        "addedSilhouettePx": 25,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9235
+      },
+      {
+        "direction": "up-left",
+        "tag": "idle",
+        "position": 0,
+        "sourceBounds": [
+          10,
+          2,
+          24,
+          30
+        ],
+        "newBounds": [
+          7,
+          2,
+          24,
+          30
+        ],
+        "addedSilhouettePx": 32,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.903
+      },
+      {
+        "direction": "up-left",
+        "tag": "walk",
+        "position": 0,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          29
+        ],
+        "newBounds": [
+          8,
+          2,
+          24,
+          29
+        ],
+        "addedSilhouettePx": 32,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.8994
+      },
+      {
+        "direction": "up-left",
+        "tag": "walk",
+        "position": 1,
+        "sourceBounds": [
+          10,
+          3,
+          24,
+          30
+        ],
+        "newBounds": [
+          7,
+          3,
+          24,
+          30
+        ],
+        "addedSilhouettePx": 37,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.8833
+      },
+      {
+        "direction": "up-left",
+        "tag": "walk",
+        "position": 2,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          30
+        ],
+        "newBounds": [
+          6,
+          2,
+          24,
+          30
+        ],
+        "addedSilhouettePx": 39,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.8811
+      },
+      {
+        "direction": "up-left",
+        "tag": "walk",
+        "position": 3,
+        "sourceBounds": [
+          8,
+          2,
+          24,
+          30
+        ],
+        "newBounds": [
+          5,
+          2,
+          24,
+          30
+        ],
+        "addedSilhouettePx": 42,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.8739
+      },
+      {
+        "direction": "up-left",
+        "tag": "walk",
+        "position": 4,
+        "sourceBounds": [
+          8,
+          2,
+          25,
+          31
+        ],
+        "newBounds": [
+          5,
+          2,
+          25,
+          31
+        ],
+        "addedSilhouettePx": 39,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.8863
+      },
+      {
+        "direction": "up-left",
+        "tag": "walk",
+        "position": 5,
+        "sourceBounds": [
+          8,
+          3,
+          24,
+          30
+        ],
+        "newBounds": [
+          5,
+          3,
+          24,
+          30
+        ],
+        "addedSilhouettePx": 39,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.8811
+      },
+      {
+        "direction": "up-left",
+        "tag": "walk",
+        "position": 6,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          29
+        ],
+        "newBounds": [
+          6,
+          2,
+          24,
+          29
+        ],
+        "addedSilhouettePx": 38,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.8848
+      },
+      {
+        "direction": "up-left",
+        "tag": "walk",
+        "position": 7,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          29
+        ],
+        "newBounds": [
+          8,
+          2,
+          24,
+          29
+        ],
+        "addedSilhouettePx": 31,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9022
+      },
+      {
+        "direction": "up-right",
+        "tag": "idle",
+        "position": 0,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          30
+        ],
+        "newBounds": [
+          8,
+          2,
+          24,
+          30
+        ],
+        "addedSilhouettePx": 20,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9377
+      },
+      {
+        "direction": "up-right",
+        "tag": "walk",
+        "position": 0,
+        "sourceBounds": [
+          9,
+          2,
+          26,
+          31
+        ],
+        "newBounds": [
+          6,
+          2,
+          26,
+          31
+        ],
+        "addedSilhouettePx": 33,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9018
+      },
+      {
+        "direction": "up-right",
+        "tag": "walk",
+        "position": 1,
+        "sourceBounds": [
+          9,
+          3,
+          26,
+          30
+        ],
+        "newBounds": [
+          7,
+          3,
+          26,
+          30
+        ],
+        "addedSilhouettePx": 28,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9122
+      },
+      {
+        "direction": "up-right",
+        "tag": "walk",
+        "position": 2,
+        "sourceBounds": [
+          9,
+          2,
+          25,
+          29
+        ],
+        "newBounds": [
+          8,
+          2,
+          25,
+          29
+        ],
+        "addedSilhouettePx": 21,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9338
+      },
+      {
+        "direction": "up-right",
+        "tag": "walk",
+        "position": 3,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          29
+        ],
+        "newBounds": [
+          9,
+          2,
+          24,
+          29
+        ],
+        "addedSilhouettePx": 17,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9437
+      },
+      {
+        "direction": "up-right",
+        "tag": "walk",
+        "position": 4,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          29
+        ],
+        "newBounds": [
+          9,
+          2,
+          24,
+          29
+        ],
+        "addedSilhouettePx": 17,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9439
+      },
+      {
+        "direction": "up-right",
+        "tag": "walk",
+        "position": 5,
+        "sourceBounds": [
+          9,
+          3,
+          24,
+          30
+        ],
+        "newBounds": [
+          9,
+          3,
+          24,
+          30
+        ],
+        "addedSilhouettePx": 18,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9402
+      },
+      {
+        "direction": "up-right",
+        "tag": "walk",
+        "position": 6,
+        "sourceBounds": [
+          9,
+          2,
+          25,
+          30
+        ],
+        "newBounds": [
+          8,
+          2,
+          25,
+          30
+        ],
+        "addedSilhouettePx": 22,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9299
+      },
+      {
+        "direction": "up-right",
+        "tag": "walk",
+        "position": 7,
+        "sourceBounds": [
+          9,
+          2,
+          26,
+          30
+        ],
+        "newBounds": [
+          7,
+          2,
+          26,
+          30
+        ],
+        "addedSilhouettePx": 31,
+        "removedSilhouettePx": 0,
+        "intersectionOverUnion": 0.9037
+      }
+    ]
+  },
+  "Orc": {
+    "summary": {
+      "frames": 72,
+      "framesWithSilhouetteChange": 72,
+      "idleWithSilhouetteChange": 8,
+      "idleMeanIoU": 0.899,
+      "walkMeanIoU": 0.8995
+    },
+    "frames": [
+      {
+        "direction": "down",
+        "tag": "idle",
+        "position": 0,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          29
+        ],
+        "newBounds": [
+          7,
+          2,
+          26,
+          29
+        ],
+        "addedSilhouettePx": 36,
+        "removedSilhouettePx": 9,
+        "intersectionOverUnion": 0.879
+      },
+      {
+        "direction": "down",
+        "tag": "walk",
+        "position": 0,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          30
+        ],
+        "newBounds": [
+          7,
+          2,
+          26,
+          30
+        ],
+        "addedSilhouettePx": 38,
+        "removedSilhouettePx": 9,
+        "intersectionOverUnion": 0.8757
+      },
+      {
+        "direction": "down",
+        "tag": "walk",
+        "position": 1,
+        "sourceBounds": [
+          8,
+          3,
+          26,
+          30
+        ],
+        "newBounds": [
+          7,
+          3,
+          26,
+          30
+        ],
+        "addedSilhouettePx": 34,
+        "removedSilhouettePx": 9,
+        "intersectionOverUnion": 0.8815
+      },
+      {
+        "direction": "down",
+        "tag": "walk",
+        "position": 2,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          29
+        ],
+        "newBounds": [
+          7,
+          2,
+          26,
+          29
+        ],
+        "addedSilhouettePx": 37,
+        "removedSilhouettePx": 9,
+        "intersectionOverUnion": 0.878
+      },
+      {
+        "direction": "down",
+        "tag": "walk",
+        "position": 3,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          29
+        ],
+        "newBounds": [
+          7,
+          2,
+          26,
+          29
+        ],
+        "addedSilhouettePx": 36,
+        "removedSilhouettePx": 9,
+        "intersectionOverUnion": 0.881
+      },
+      {
+        "direction": "down",
+        "tag": "walk",
+        "position": 4,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          30
+        ],
+        "newBounds": [
+          7,
+          2,
+          26,
+          30
+        ],
+        "addedSilhouettePx": 38,
+        "removedSilhouettePx": 9,
+        "intersectionOverUnion": 0.876
+      },
+      {
+        "direction": "down",
+        "tag": "walk",
+        "position": 5,
+        "sourceBounds": [
+          8,
+          3,
+          26,
+          30
+        ],
+        "newBounds": [
+          7,
+          3,
+          26,
+          30
+        ],
+        "addedSilhouettePx": 35,
+        "removedSilhouettePx": 9,
+        "intersectionOverUnion": 0.8791
+      },
+      {
+        "direction": "down",
+        "tag": "walk",
+        "position": 6,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          29
+        ],
+        "newBounds": [
+          7,
+          2,
+          26,
+          29
+        ],
+        "addedSilhouettePx": 37,
+        "removedSilhouettePx": 9,
+        "intersectionOverUnion": 0.878
+      },
+      {
+        "direction": "down",
+        "tag": "walk",
+        "position": 7,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          29
+        ],
+        "newBounds": [
+          7,
+          2,
+          26,
+          29
+        ],
+        "addedSilhouettePx": 37,
+        "removedSilhouettePx": 9,
+        "intersectionOverUnion": 0.8783
+      },
+      {
+        "direction": "left",
+        "tag": "idle",
+        "position": 0,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          31
+        ],
+        "newBounds": [
+          10,
+          2,
+          23,
+          31
+        ],
+        "addedSilhouettePx": 18,
+        "removedSilhouettePx": 7,
+        "intersectionOverUnion": 0.9016
+      },
+      {
+        "direction": "left",
+        "tag": "walk",
+        "position": 0,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          31
+        ],
+        "newBounds": [
+          10,
+          2,
+          23,
+          31
+        ],
+        "addedSilhouettePx": 20,
+        "removedSilhouettePx": 7,
+        "intersectionOverUnion": 0.9
+      },
+      {
+        "direction": "left",
+        "tag": "walk",
+        "position": 1,
+        "sourceBounds": [
+          11,
+          3,
+          22,
+          31
+        ],
+        "newBounds": [
+          10,
+          3,
+          23,
+          31
+        ],
+        "addedSilhouettePx": 18,
+        "removedSilhouettePx": 7,
+        "intersectionOverUnion": 0.9023
+      },
+      {
+        "direction": "left",
+        "tag": "walk",
+        "position": 2,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          31
+        ],
+        "newBounds": [
+          10,
+          2,
+          23,
+          31
+        ],
+        "addedSilhouettePx": 18,
+        "removedSilhouettePx": 6,
+        "intersectionOverUnion": 0.9066
+      },
+      {
+        "direction": "left",
+        "tag": "walk",
+        "position": 3,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          31
+        ],
+        "newBounds": [
+          10,
+          2,
+          23,
+          31
+        ],
+        "addedSilhouettePx": 18,
+        "removedSilhouettePx": 6,
+        "intersectionOverUnion": 0.9084
+      },
+      {
+        "direction": "left",
+        "tag": "walk",
+        "position": 4,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          31
+        ],
+        "newBounds": [
+          10,
+          2,
+          23,
+          31
+        ],
+        "addedSilhouettePx": 19,
+        "removedSilhouettePx": 7,
+        "intersectionOverUnion": 0.9033
+      },
+      {
+        "direction": "left",
+        "tag": "walk",
+        "position": 5,
+        "sourceBounds": [
+          11,
+          3,
+          22,
+          30
+        ],
+        "newBounds": [
+          10,
+          3,
+          23,
+          30
+        ],
+        "addedSilhouettePx": 21,
+        "removedSilhouettePx": 6,
+        "intersectionOverUnion": 0.8929
+      },
+      {
+        "direction": "left",
+        "tag": "walk",
+        "position": 6,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          29
+        ],
+        "newBounds": [
+          10,
+          2,
+          23,
+          29
+        ],
+        "addedSilhouettePx": 18,
+        "removedSilhouettePx": 7,
+        "intersectionOverUnion": 0.9
+      },
+      {
+        "direction": "left",
+        "tag": "walk",
+        "position": 7,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          30
+        ],
+        "newBounds": [
+          10,
+          2,
+          23,
+          30
+        ],
+        "addedSilhouettePx": 20,
+        "removedSilhouettePx": 7,
+        "intersectionOverUnion": 0.8989
+      },
+      {
+        "direction": "right",
+        "tag": "idle",
+        "position": 0,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          31
+        ],
+        "newBounds": [
+          10,
+          2,
+          23,
+          31
+        ],
+        "addedSilhouettePx": 18,
+        "removedSilhouettePx": 7,
+        "intersectionOverUnion": 0.9016
+      },
+      {
+        "direction": "right",
+        "tag": "walk",
+        "position": 0,
+        "sourceBounds": [
+          11,
+          2,
+          23,
+          31
+        ],
+        "newBounds": [
+          10,
+          2,
+          23,
+          31
+        ],
+        "addedSilhouettePx": 18,
+        "removedSilhouettePx": 7,
+        "intersectionOverUnion": 0.9077
+      },
+      {
+        "direction": "right",
+        "tag": "walk",
+        "position": 1,
+        "sourceBounds": [
+          11,
+          3,
+          22,
+          30
+        ],
+        "newBounds": [
+          10,
+          3,
+          23,
+          30
+        ],
+        "addedSilhouettePx": 18,
+        "removedSilhouettePx": 6,
+        "intersectionOverUnion": 0.9048
+      },
+      {
+        "direction": "right",
+        "tag": "walk",
+        "position": 2,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          29
+        ],
+        "newBounds": [
+          10,
+          2,
+          23,
+          29
+        ],
+        "addedSilhouettePx": 18,
+        "removedSilhouettePx": 7,
+        "intersectionOverUnion": 0.9
+      },
+      {
+        "direction": "right",
+        "tag": "walk",
+        "position": 3,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          30
+        ],
+        "newBounds": [
+          10,
+          2,
+          23,
+          30
+        ],
+        "addedSilhouettePx": 20,
+        "removedSilhouettePx": 7,
+        "intersectionOverUnion": 0.8981
+      },
+      {
+        "direction": "right",
+        "tag": "walk",
+        "position": 4,
+        "sourceBounds": [
+          11,
+          2,
+          23,
+          31
+        ],
+        "newBounds": [
+          10,
+          2,
+          23,
+          31
+        ],
+        "addedSilhouettePx": 20,
+        "removedSilhouettePx": 7,
+        "intersectionOverUnion": 0.9
+      },
+      {
+        "direction": "right",
+        "tag": "walk",
+        "position": 5,
+        "sourceBounds": [
+          11,
+          3,
+          22,
+          31
+        ],
+        "newBounds": [
+          10,
+          3,
+          23,
+          31
+        ],
+        "addedSilhouettePx": 18,
+        "removedSilhouettePx": 7,
+        "intersectionOverUnion": 0.9016
+      },
+      {
+        "direction": "right",
+        "tag": "walk",
+        "position": 6,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          31
+        ],
+        "newBounds": [
+          10,
+          2,
+          23,
+          31
+        ],
+        "addedSilhouettePx": 18,
+        "removedSilhouettePx": 6,
+        "intersectionOverUnion": 0.9066
+      },
+      {
+        "direction": "right",
+        "tag": "walk",
+        "position": 7,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          31
+        ],
+        "newBounds": [
+          10,
+          2,
+          23,
+          31
+        ],
+        "addedSilhouettePx": 18,
+        "removedSilhouettePx": 6,
+        "intersectionOverUnion": 0.9087
+      },
+      {
+        "direction": "up",
+        "tag": "idle",
+        "position": 0,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          29
+        ],
+        "newBounds": [
+          7,
+          2,
+          26,
+          29
+        ],
+        "addedSilhouettePx": 35,
+        "removedSilhouettePx": 10,
+        "intersectionOverUnion": 0.8797
+      },
+      {
+        "direction": "up",
+        "tag": "walk",
+        "position": 0,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          30
+        ],
+        "newBounds": [
+          7,
+          2,
+          26,
+          30
+        ],
+        "addedSilhouettePx": 36,
+        "removedSilhouettePx": 10,
+        "intersectionOverUnion": 0.8757
+      },
+      {
+        "direction": "up",
+        "tag": "walk",
+        "position": 1,
+        "sourceBounds": [
+          8,
+          3,
+          26,
+          29
+        ],
+        "newBounds": [
+          7,
+          3,
+          26,
+          29
+        ],
+        "addedSilhouettePx": 32,
+        "removedSilhouettePx": 11,
+        "intersectionOverUnion": 0.8792
+      },
+      {
+        "direction": "up",
+        "tag": "walk",
+        "position": 2,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          29
+        ],
+        "newBounds": [
+          7,
+          2,
+          26,
+          29
+        ],
+        "addedSilhouettePx": 33,
+        "removedSilhouettePx": 10,
+        "intersectionOverUnion": 0.8799
+      },
+      {
+        "direction": "up",
+        "tag": "walk",
+        "position": 3,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          29
+        ],
+        "newBounds": [
+          7,
+          2,
+          26,
+          29
+        ],
+        "addedSilhouettePx": 34,
+        "removedSilhouettePx": 10,
+        "intersectionOverUnion": 0.8788
+      },
+      {
+        "direction": "up",
+        "tag": "walk",
+        "position": 4,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          30
+        ],
+        "newBounds": [
+          7,
+          2,
+          26,
+          30
+        ],
+        "addedSilhouettePx": 36,
+        "removedSilhouettePx": 10,
+        "intersectionOverUnion": 0.876
+      },
+      {
+        "direction": "up",
+        "tag": "walk",
+        "position": 5,
+        "sourceBounds": [
+          8,
+          3,
+          26,
+          29
+        ],
+        "newBounds": [
+          7,
+          3,
+          26,
+          29
+        ],
+        "addedSilhouettePx": 31,
+        "removedSilhouettePx": 10,
+        "intersectionOverUnion": 0.8845
+      },
+      {
+        "direction": "up",
+        "tag": "walk",
+        "position": 6,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          29
+        ],
+        "newBounds": [
+          7,
+          2,
+          26,
+          29
+        ],
+        "addedSilhouettePx": 33,
+        "removedSilhouettePx": 10,
+        "intersectionOverUnion": 0.8799
+      },
+      {
+        "direction": "up",
+        "tag": "walk",
+        "position": 7,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          29
+        ],
+        "newBounds": [
+          7,
+          2,
+          26,
+          29
+        ],
+        "addedSilhouettePx": 34,
+        "removedSilhouettePx": 10,
+        "intersectionOverUnion": 0.8781
+      },
+      {
+        "direction": "down-left",
+        "tag": "idle",
+        "position": 0,
+        "sourceBounds": [
+          10,
+          2,
+          24,
+          31
+        ],
+        "newBounds": [
+          9,
+          2,
+          25,
+          31
+        ],
+        "addedSilhouettePx": 29,
+        "removedSilhouettePx": 4,
+        "intersectionOverUnion": 0.9046
+      },
+      {
+        "direction": "down-left",
+        "tag": "walk",
+        "position": 0,
+        "sourceBounds": [
+          8,
+          2,
+          25,
+          32
+        ],
+        "newBounds": [
+          7,
+          2,
+          25,
+          32
+        ],
+        "addedSilhouettePx": 29,
+        "removedSilhouettePx": 4,
+        "intersectionOverUnion": 0.9073
+      },
+      {
+        "direction": "down-left",
+        "tag": "walk",
+        "position": 1,
+        "sourceBounds": [
+          8,
+          3,
+          24,
+          32
+        ],
+        "newBounds": [
+          7,
+          3,
+          25,
+          32
+        ],
+        "addedSilhouettePx": 29,
+        "removedSilhouettePx": 3,
+        "intersectionOverUnion": 0.9075
+      },
+      {
+        "direction": "down-left",
+        "tag": "walk",
+        "position": 2,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          31
+        ],
+        "newBounds": [
+          8,
+          2,
+          25,
+          31
+        ],
+        "addedSilhouettePx": 30,
+        "removedSilhouettePx": 4,
+        "intersectionOverUnion": 0.902
+      },
+      {
+        "direction": "down-left",
+        "tag": "walk",
+        "position": 3,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          31
+        ],
+        "newBounds": [
+          9,
+          2,
+          25,
+          31
+        ],
+        "addedSilhouettePx": 27,
+        "removedSilhouettePx": 4,
+        "intersectionOverUnion": 0.9061
+      },
+      {
+        "direction": "down-left",
+        "tag": "walk",
+        "position": 4,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          31
+        ],
+        "newBounds": [
+          9,
+          2,
+          25,
+          31
+        ],
+        "addedSilhouettePx": 26,
+        "removedSilhouettePx": 4,
+        "intersectionOverUnion": 0.9088
+      },
+      {
+        "direction": "down-left",
+        "tag": "walk",
+        "position": 5,
+        "sourceBounds": [
+          10,
+          3,
+          24,
+          30
+        ],
+        "newBounds": [
+          9,
+          3,
+          25,
+          30
+        ],
+        "addedSilhouettePx": 28,
+        "removedSilhouettePx": 3,
+        "intersectionOverUnion": 0.9034
+      },
+      {
+        "direction": "down-left",
+        "tag": "walk",
+        "position": 6,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          30
+        ],
+        "newBounds": [
+          8,
+          2,
+          25,
+          30
+        ],
+        "addedSilhouettePx": 30,
+        "removedSilhouettePx": 4,
+        "intersectionOverUnion": 0.9014
+      },
+      {
+        "direction": "down-left",
+        "tag": "walk",
+        "position": 7,
+        "sourceBounds": [
+          8,
+          2,
+          24,
+          31
+        ],
+        "newBounds": [
+          8,
+          2,
+          25,
+          31
+        ],
+        "addedSilhouettePx": 28,
+        "removedSilhouettePx": 4,
+        "intersectionOverUnion": 0.908
+      },
+      {
+        "direction": "down-right",
+        "tag": "idle",
+        "position": 0,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          31
+        ],
+        "newBounds": [
+          8,
+          2,
+          24,
+          31
+        ],
+        "addedSilhouettePx": 29,
+        "removedSilhouettePx": 4,
+        "intersectionOverUnion": 0.9043
+      },
+      {
+        "direction": "down-right",
+        "tag": "walk",
+        "position": 0,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          31
+        ],
+        "newBounds": [
+          8,
+          2,
+          24,
+          31
+        ],
+        "addedSilhouettePx": 24,
+        "removedSilhouettePx": 4,
+        "intersectionOverUnion": 0.9154
+      },
+      {
+        "direction": "down-right",
+        "tag": "walk",
+        "position": 1,
+        "sourceBounds": [
+          9,
+          3,
+          24,
+          30
+        ],
+        "newBounds": [
+          8,
+          3,
+          24,
+          30
+        ],
+        "addedSilhouettePx": 26,
+        "removedSilhouettePx": 3,
+        "intersectionOverUnion": 0.9094
+      },
+      {
+        "direction": "down-right",
+        "tag": "walk",
+        "position": 2,
+        "sourceBounds": [
+          9,
+          2,
+          25,
+          30
+        ],
+        "newBounds": [
+          8,
+          2,
+          25,
+          30
+        ],
+        "addedSilhouettePx": 28,
+        "removedSilhouettePx": 4,
+        "intersectionOverUnion": 0.9067
+      },
+      {
+        "direction": "down-right",
+        "tag": "walk",
+        "position": 3,
+        "sourceBounds": [
+          9,
+          2,
+          26,
+          31
+        ],
+        "newBounds": [
+          8,
+          2,
+          26,
+          31
+        ],
+        "addedSilhouettePx": 28,
+        "removedSilhouettePx": 4,
+        "intersectionOverUnion": 0.9083
+      },
+      {
+        "direction": "down-right",
+        "tag": "walk",
+        "position": 4,
+        "sourceBounds": [
+          9,
+          2,
+          26,
+          32
+        ],
+        "newBounds": [
+          8,
+          2,
+          26,
+          32
+        ],
+        "addedSilhouettePx": 29,
+        "removedSilhouettePx": 4,
+        "intersectionOverUnion": 0.9073
+      },
+      {
+        "direction": "down-right",
+        "tag": "walk",
+        "position": 5,
+        "sourceBounds": [
+          9,
+          3,
+          26,
+          32
+        ],
+        "newBounds": [
+          8,
+          3,
+          26,
+          32
+        ],
+        "addedSilhouettePx": 29,
+        "removedSilhouettePx": 3,
+        "intersectionOverUnion": 0.9075
+      },
+      {
+        "direction": "down-right",
+        "tag": "walk",
+        "position": 6,
+        "sourceBounds": [
+          9,
+          2,
+          25,
+          31
+        ],
+        "newBounds": [
+          8,
+          2,
+          25,
+          31
+        ],
+        "addedSilhouettePx": 28,
+        "removedSilhouettePx": 4,
+        "intersectionOverUnion": 0.9072
+      },
+      {
+        "direction": "down-right",
+        "tag": "walk",
+        "position": 7,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          31
+        ],
+        "newBounds": [
+          8,
+          2,
+          24,
+          31
+        ],
+        "addedSilhouettePx": 27,
+        "removedSilhouettePx": 4,
+        "intersectionOverUnion": 0.9058
+      },
+      {
+        "direction": "up-left",
+        "tag": "idle",
+        "position": 0,
+        "sourceBounds": [
+          10,
+          2,
+          24,
+          30
+        ],
+        "newBounds": [
+          9,
+          2,
+          25,
+          30
+        ],
+        "addedSilhouettePx": 26,
+        "removedSilhouettePx": 4,
+        "intersectionOverUnion": 0.9074
+      },
+      {
+        "direction": "up-left",
+        "tag": "walk",
+        "position": 0,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          29
+        ],
+        "newBounds": [
+          9,
+          2,
+          25,
+          29
+        ],
+        "addedSilhouettePx": 26,
+        "removedSilhouettePx": 4,
+        "intersectionOverUnion": 0.9038
+      },
+      {
+        "direction": "up-left",
+        "tag": "walk",
+        "position": 1,
+        "sourceBounds": [
+          10,
+          3,
+          24,
+          30
+        ],
+        "newBounds": [
+          9,
+          3,
+          25,
+          30
+        ],
+        "addedSilhouettePx": 26,
+        "removedSilhouettePx": 3,
+        "intersectionOverUnion": 0.9052
+      },
+      {
+        "direction": "up-left",
+        "tag": "walk",
+        "position": 2,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          30
+        ],
+        "newBounds": [
+          8,
+          2,
+          25,
+          30
+        ],
+        "addedSilhouettePx": 25,
+        "removedSilhouettePx": 4,
+        "intersectionOverUnion": 0.9076
+      },
+      {
+        "direction": "up-left",
+        "tag": "walk",
+        "position": 3,
+        "sourceBounds": [
+          8,
+          2,
+          24,
+          30
+        ],
+        "newBounds": [
+          8,
+          2,
+          25,
+          30
+        ],
+        "addedSilhouettePx": 24,
+        "removedSilhouettePx": 4,
+        "intersectionOverUnion": 0.9111
+      },
+      {
+        "direction": "up-left",
+        "tag": "walk",
+        "position": 4,
+        "sourceBounds": [
+          8,
+          2,
+          25,
+          31
+        ],
+        "newBounds": [
+          7,
+          2,
+          25,
+          31
+        ],
+        "addedSilhouettePx": 28,
+        "removedSilhouettePx": 4,
+        "intersectionOverUnion": 0.9036
+      },
+      {
+        "direction": "up-left",
+        "tag": "walk",
+        "position": 5,
+        "sourceBounds": [
+          8,
+          3,
+          24,
+          30
+        ],
+        "newBounds": [
+          7,
+          3,
+          25,
+          30
+        ],
+        "addedSilhouettePx": 24,
+        "removedSilhouettePx": 3,
+        "intersectionOverUnion": 0.9137
+      },
+      {
+        "direction": "up-left",
+        "tag": "walk",
+        "position": 6,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          29
+        ],
+        "newBounds": [
+          8,
+          2,
+          25,
+          29
+        ],
+        "addedSilhouettePx": 25,
+        "removedSilhouettePx": 4,
+        "intersectionOverUnion": 0.9085
+      },
+      {
+        "direction": "up-left",
+        "tag": "walk",
+        "position": 7,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          29
+        ],
+        "newBounds": [
+          9,
+          2,
+          25,
+          29
+        ],
+        "addedSilhouettePx": 24,
+        "removedSilhouettePx": 4,
+        "intersectionOverUnion": 0.9097
+      },
+      {
+        "direction": "up-right",
+        "tag": "idle",
+        "position": 0,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          30
+        ],
+        "newBounds": [
+          8,
+          2,
+          24,
+          30
+        ],
+        "addedSilhouettePx": 24,
+        "removedSilhouettePx": 4,
+        "intersectionOverUnion": 0.9138
+      },
+      {
+        "direction": "up-right",
+        "tag": "walk",
+        "position": 0,
+        "sourceBounds": [
+          9,
+          2,
+          26,
+          31
+        ],
+        "newBounds": [
+          8,
+          2,
+          26,
+          31
+        ],
+        "addedSilhouettePx": 27,
+        "removedSilhouettePx": 4,
+        "intersectionOverUnion": 0.9061
+      },
+      {
+        "direction": "up-right",
+        "tag": "walk",
+        "position": 1,
+        "sourceBounds": [
+          9,
+          3,
+          26,
+          30
+        ],
+        "newBounds": [
+          8,
+          3,
+          26,
+          30
+        ],
+        "addedSilhouettePx": 22,
+        "removedSilhouettePx": 3,
+        "intersectionOverUnion": 0.9201
+      },
+      {
+        "direction": "up-right",
+        "tag": "walk",
+        "position": 2,
+        "sourceBounds": [
+          9,
+          2,
+          25,
+          29
+        ],
+        "newBounds": [
+          8,
+          2,
+          25,
+          29
+        ],
+        "addedSilhouettePx": 23,
+        "removedSilhouettePx": 4,
+        "intersectionOverUnion": 0.9154
+      },
+      {
+        "direction": "up-right",
+        "tag": "walk",
+        "position": 3,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          29
+        ],
+        "newBounds": [
+          8,
+          2,
+          24,
+          29
+        ],
+        "addedSilhouettePx": 23,
+        "removedSilhouettePx": 4,
+        "intersectionOverUnion": 0.9123
+      },
+      {
+        "direction": "up-right",
+        "tag": "walk",
+        "position": 4,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          29
+        ],
+        "newBounds": [
+          8,
+          2,
+          24,
+          29
+        ],
+        "addedSilhouettePx": 25,
+        "removedSilhouettePx": 4,
+        "intersectionOverUnion": 0.9068
+      },
+      {
+        "direction": "up-right",
+        "tag": "walk",
+        "position": 5,
+        "sourceBounds": [
+          9,
+          3,
+          24,
+          30
+        ],
+        "newBounds": [
+          8,
+          3,
+          24,
+          30
+        ],
+        "addedSilhouettePx": 25,
+        "removedSilhouettePx": 3,
+        "intersectionOverUnion": 0.9091
+      },
+      {
+        "direction": "up-right",
+        "tag": "walk",
+        "position": 6,
+        "sourceBounds": [
+          9,
+          2,
+          25,
+          30
+        ],
+        "newBounds": [
+          8,
+          2,
+          25,
+          30
+        ],
+        "addedSilhouettePx": 23,
+        "removedSilhouettePx": 4,
+        "intersectionOverUnion": 0.9143
+      },
+      {
+        "direction": "up-right",
+        "tag": "walk",
+        "position": 7,
+        "sourceBounds": [
+          9,
+          2,
+          26,
+          30
+        ],
+        "newBounds": [
+          8,
+          2,
+          26,
+          30
+        ],
+        "addedSilhouettePx": 24,
+        "removedSilhouettePx": 4,
+        "intersectionOverUnion": 0.9111
+      }
+    ]
+  },
+  "Woman": {
+    "summary": {
+      "frames": 72,
+      "framesWithSilhouetteChange": 72,
+      "idleWithSilhouetteChange": 8,
+      "idleMeanIoU": 0.8598,
+      "walkMeanIoU": 0.8584
+    },
+    "frames": [
+      {
+        "direction": "down",
+        "tag": "idle",
+        "position": 0,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          29
+        ],
+        "newBounds": [
+          8,
+          1,
+          26,
+          29
+        ],
+        "addedSilhouettePx": 42,
+        "removedSilhouettePx": 8,
+        "intersectionOverUnion": 0.8677
+      },
+      {
+        "direction": "down",
+        "tag": "walk",
+        "position": 0,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          30
+        ],
+        "newBounds": [
+          8,
+          1,
+          26,
+          30
+        ],
+        "addedSilhouettePx": 41,
+        "removedSilhouettePx": 7,
+        "intersectionOverUnion": 0.874
+      },
+      {
+        "direction": "down",
+        "tag": "walk",
+        "position": 1,
+        "sourceBounds": [
+          8,
+          3,
+          26,
+          30
+        ],
+        "newBounds": [
+          8,
+          2,
+          26,
+          30
+        ],
+        "addedSilhouettePx": 39,
+        "removedSilhouettePx": 6,
+        "intersectionOverUnion": 0.8777
+      },
+      {
+        "direction": "down",
+        "tag": "walk",
+        "position": 2,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          29
+        ],
+        "newBounds": [
+          8,
+          1,
+          26,
+          29
+        ],
+        "addedSilhouettePx": 40,
+        "removedSilhouettePx": 8,
+        "intersectionOverUnion": 0.8737
+      },
+      {
+        "direction": "down",
+        "tag": "walk",
+        "position": 3,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          29
+        ],
+        "newBounds": [
+          8,
+          1,
+          26,
+          29
+        ],
+        "addedSilhouettePx": 40,
+        "removedSilhouettePx": 8,
+        "intersectionOverUnion": 0.8743
+      },
+      {
+        "direction": "down",
+        "tag": "walk",
+        "position": 4,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          30
+        ],
+        "newBounds": [
+          8,
+          1,
+          26,
+          30
+        ],
+        "addedSilhouettePx": 41,
+        "removedSilhouettePx": 8,
+        "intersectionOverUnion": 0.8717
+      },
+      {
+        "direction": "down",
+        "tag": "walk",
+        "position": 5,
+        "sourceBounds": [
+          8,
+          3,
+          26,
+          30
+        ],
+        "newBounds": [
+          8,
+          2,
+          26,
+          30
+        ],
+        "addedSilhouettePx": 39,
+        "removedSilhouettePx": 6,
+        "intersectionOverUnion": 0.8777
+      },
+      {
+        "direction": "down",
+        "tag": "walk",
+        "position": 6,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          29
+        ],
+        "newBounds": [
+          8,
+          1,
+          26,
+          29
+        ],
+        "addedSilhouettePx": 40,
+        "removedSilhouettePx": 8,
+        "intersectionOverUnion": 0.8737
+      },
+      {
+        "direction": "down",
+        "tag": "walk",
+        "position": 7,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          29
+        ],
+        "newBounds": [
+          8,
+          1,
+          26,
+          29
+        ],
+        "addedSilhouettePx": 40,
+        "removedSilhouettePx": 7,
+        "intersectionOverUnion": 0.8766
+      },
+      {
+        "direction": "left",
+        "tag": "idle",
+        "position": 0,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          31
+        ],
+        "newBounds": [
+          10,
+          1,
+          23,
+          31
+        ],
+        "addedSilhouettePx": 36,
+        "removedSilhouettePx": 14,
+        "intersectionOverUnion": 0.8162
+      },
+      {
+        "direction": "left",
+        "tag": "walk",
+        "position": 0,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          31
+        ],
+        "newBounds": [
+          10,
+          1,
+          23,
+          31
+        ],
+        "addedSilhouettePx": 35,
+        "removedSilhouettePx": 13,
+        "intersectionOverUnion": 0.8316
+      },
+      {
+        "direction": "left",
+        "tag": "walk",
+        "position": 1,
+        "sourceBounds": [
+          11,
+          3,
+          22,
+          31
+        ],
+        "newBounds": [
+          10,
+          2,
+          23,
+          31
+        ],
+        "addedSilhouettePx": 33,
+        "removedSilhouettePx": 14,
+        "intersectionOverUnion": 0.8266
+      },
+      {
+        "direction": "left",
+        "tag": "walk",
+        "position": 2,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          31
+        ],
+        "newBounds": [
+          10,
+          1,
+          23,
+          31
+        ],
+        "addedSilhouettePx": 33,
+        "removedSilhouettePx": 14,
+        "intersectionOverUnion": 0.8272
+      },
+      {
+        "direction": "left",
+        "tag": "walk",
+        "position": 3,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          31
+        ],
+        "newBounds": [
+          10,
+          1,
+          23,
+          31
+        ],
+        "addedSilhouettePx": 33,
+        "removedSilhouettePx": 14,
+        "intersectionOverUnion": 0.8303
+      },
+      {
+        "direction": "left",
+        "tag": "walk",
+        "position": 4,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          31
+        ],
+        "newBounds": [
+          10,
+          1,
+          23,
+          31
+        ],
+        "addedSilhouettePx": 33,
+        "removedSilhouettePx": 14,
+        "intersectionOverUnion": 0.8339
+      },
+      {
+        "direction": "left",
+        "tag": "walk",
+        "position": 5,
+        "sourceBounds": [
+          11,
+          3,
+          22,
+          30
+        ],
+        "newBounds": [
+          10,
+          2,
+          23,
+          30
+        ],
+        "addedSilhouettePx": 34,
+        "removedSilhouettePx": 14,
+        "intersectionOverUnion": 0.8189
+      },
+      {
+        "direction": "left",
+        "tag": "walk",
+        "position": 6,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          29
+        ],
+        "newBounds": [
+          10,
+          1,
+          23,
+          29
+        ],
+        "addedSilhouettePx": 34,
+        "removedSilhouettePx": 14,
+        "intersectionOverUnion": 0.8195
+      },
+      {
+        "direction": "left",
+        "tag": "walk",
+        "position": 7,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          30
+        ],
+        "newBounds": [
+          10,
+          1,
+          23,
+          30
+        ],
+        "addedSilhouettePx": 34,
+        "removedSilhouettePx": 14,
+        "intersectionOverUnion": 0.8292
+      },
+      {
+        "direction": "right",
+        "tag": "idle",
+        "position": 0,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          31
+        ],
+        "newBounds": [
+          10,
+          1,
+          23,
+          31
+        ],
+        "addedSilhouettePx": 36,
+        "removedSilhouettePx": 15,
+        "intersectionOverUnion": 0.8125
+      },
+      {
+        "direction": "right",
+        "tag": "walk",
+        "position": 0,
+        "sourceBounds": [
+          11,
+          2,
+          23,
+          31
+        ],
+        "newBounds": [
+          10,
+          1,
+          23,
+          31
+        ],
+        "addedSilhouettePx": 33,
+        "removedSilhouettePx": 15,
+        "intersectionOverUnion": 0.8322
+      },
+      {
+        "direction": "right",
+        "tag": "walk",
+        "position": 1,
+        "sourceBounds": [
+          11,
+          3,
+          22,
+          30
+        ],
+        "newBounds": [
+          10,
+          2,
+          23,
+          30
+        ],
+        "addedSilhouettePx": 34,
+        "removedSilhouettePx": 15,
+        "intersectionOverUnion": 0.8172
+      },
+      {
+        "direction": "right",
+        "tag": "walk",
+        "position": 2,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          29
+        ],
+        "newBounds": [
+          10,
+          1,
+          23,
+          29
+        ],
+        "addedSilhouettePx": 34,
+        "removedSilhouettePx": 15,
+        "intersectionOverUnion": 0.8158
+      },
+      {
+        "direction": "right",
+        "tag": "walk",
+        "position": 3,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          30
+        ],
+        "newBounds": [
+          10,
+          1,
+          23,
+          30
+        ],
+        "addedSilhouettePx": 34,
+        "removedSilhouettePx": 13,
+        "intersectionOverUnion": 0.8315
+      },
+      {
+        "direction": "right",
+        "tag": "walk",
+        "position": 4,
+        "sourceBounds": [
+          11,
+          2,
+          23,
+          31
+        ],
+        "newBounds": [
+          10,
+          1,
+          23,
+          31
+        ],
+        "addedSilhouettePx": 35,
+        "removedSilhouettePx": 11,
+        "intersectionOverUnion": 0.8386
+      },
+      {
+        "direction": "right",
+        "tag": "walk",
+        "position": 5,
+        "sourceBounds": [
+          11,
+          3,
+          22,
+          31
+        ],
+        "newBounds": [
+          10,
+          2,
+          23,
+          31
+        ],
+        "addedSilhouettePx": 33,
+        "removedSilhouettePx": 13,
+        "intersectionOverUnion": 0.829
+      },
+      {
+        "direction": "right",
+        "tag": "walk",
+        "position": 6,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          31
+        ],
+        "newBounds": [
+          10,
+          1,
+          23,
+          31
+        ],
+        "addedSilhouettePx": 33,
+        "removedSilhouettePx": 15,
+        "intersectionOverUnion": 0.8235
+      },
+      {
+        "direction": "right",
+        "tag": "walk",
+        "position": 7,
+        "sourceBounds": [
+          11,
+          2,
+          22,
+          31
+        ],
+        "newBounds": [
+          10,
+          1,
+          23,
+          31
+        ],
+        "addedSilhouettePx": 33,
+        "removedSilhouettePx": 15,
+        "intersectionOverUnion": 0.8273
+      },
+      {
+        "direction": "up",
+        "tag": "idle",
+        "position": 0,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          29
+        ],
+        "newBounds": [
+          8,
+          1,
+          26,
+          29
+        ],
+        "addedSilhouettePx": 29,
+        "removedSilhouettePx": 5,
+        "intersectionOverUnion": 0.9076
+      },
+      {
+        "direction": "up",
+        "tag": "walk",
+        "position": 0,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          30
+        ],
+        "newBounds": [
+          8,
+          1,
+          26,
+          30
+        ],
+        "addedSilhouettePx": 28,
+        "removedSilhouettePx": 4,
+        "intersectionOverUnion": 0.9116
+      },
+      {
+        "direction": "up",
+        "tag": "walk",
+        "position": 1,
+        "sourceBounds": [
+          8,
+          3,
+          26,
+          29
+        ],
+        "newBounds": [
+          8,
+          2,
+          26,
+          29
+        ],
+        "addedSilhouettePx": 31,
+        "removedSilhouettePx": 4,
+        "intersectionOverUnion": 0.9014
+      },
+      {
+        "direction": "up",
+        "tag": "walk",
+        "position": 2,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          29
+        ],
+        "newBounds": [
+          8,
+          1,
+          26,
+          29
+        ],
+        "addedSilhouettePx": 30,
+        "removedSilhouettePx": 5,
+        "intersectionOverUnion": 0.9014
+      },
+      {
+        "direction": "up",
+        "tag": "walk",
+        "position": 3,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          29
+        ],
+        "newBounds": [
+          8,
+          1,
+          26,
+          29
+        ],
+        "addedSilhouettePx": 30,
+        "removedSilhouettePx": 5,
+        "intersectionOverUnion": 0.9025
+      },
+      {
+        "direction": "up",
+        "tag": "walk",
+        "position": 4,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          30
+        ],
+        "newBounds": [
+          8,
+          1,
+          26,
+          30
+        ],
+        "addedSilhouettePx": 28,
+        "removedSilhouettePx": 5,
+        "intersectionOverUnion": 0.9091
+      },
+      {
+        "direction": "up",
+        "tag": "walk",
+        "position": 5,
+        "sourceBounds": [
+          8,
+          3,
+          26,
+          29
+        ],
+        "newBounds": [
+          8,
+          2,
+          26,
+          29
+        ],
+        "addedSilhouettePx": 31,
+        "removedSilhouettePx": 4,
+        "intersectionOverUnion": 0.9014
+      },
+      {
+        "direction": "up",
+        "tag": "walk",
+        "position": 6,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          29
+        ],
+        "newBounds": [
+          8,
+          1,
+          26,
+          29
+        ],
+        "addedSilhouettePx": 30,
+        "removedSilhouettePx": 5,
+        "intersectionOverUnion": 0.9014
+      },
+      {
+        "direction": "up",
+        "tag": "walk",
+        "position": 7,
+        "sourceBounds": [
+          8,
+          2,
+          26,
+          29
+        ],
+        "newBounds": [
+          8,
+          1,
+          26,
+          29
+        ],
+        "addedSilhouettePx": 30,
+        "removedSilhouettePx": 4,
+        "intersectionOverUnion": 0.9048
+      },
+      {
+        "direction": "down-left",
+        "tag": "idle",
+        "position": 0,
+        "sourceBounds": [
+          10,
+          2,
+          24,
+          31
+        ],
+        "newBounds": [
+          8,
+          1,
+          23,
+          31
+        ],
+        "addedSilhouettePx": 34,
+        "removedSilhouettePx": 14,
+        "intersectionOverUnion": 0.8632
+      },
+      {
+        "direction": "down-left",
+        "tag": "walk",
+        "position": 0,
+        "sourceBounds": [
+          8,
+          2,
+          25,
+          32
+        ],
+        "newBounds": [
+          8,
+          1,
+          25,
+          32
+        ],
+        "addedSilhouettePx": 35,
+        "removedSilhouettePx": 13,
+        "intersectionOverUnion": 0.8674
+      },
+      {
+        "direction": "down-left",
+        "tag": "walk",
+        "position": 1,
+        "sourceBounds": [
+          8,
+          3,
+          24,
+          32
+        ],
+        "newBounds": [
+          8,
+          2,
+          24,
+          32
+        ],
+        "addedSilhouettePx": 32,
+        "removedSilhouettePx": 12,
+        "intersectionOverUnion": 0.8739
+      },
+      {
+        "direction": "down-left",
+        "tag": "walk",
+        "position": 2,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          31
+        ],
+        "newBounds": [
+          8,
+          1,
+          23,
+          31
+        ],
+        "addedSilhouettePx": 37,
+        "removedSilhouettePx": 14,
+        "intersectionOverUnion": 0.8559
+      },
+      {
+        "direction": "down-left",
+        "tag": "walk",
+        "position": 3,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          31
+        ],
+        "newBounds": [
+          8,
+          1,
+          23,
+          31
+        ],
+        "addedSilhouettePx": 39,
+        "removedSilhouettePx": 16,
+        "intersectionOverUnion": 0.8392
+      },
+      {
+        "direction": "down-left",
+        "tag": "walk",
+        "position": 4,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          31
+        ],
+        "newBounds": [
+          8,
+          1,
+          23,
+          31
+        ],
+        "addedSilhouettePx": 40,
+        "removedSilhouettePx": 16,
+        "intersectionOverUnion": 0.8367
+      },
+      {
+        "direction": "down-left",
+        "tag": "walk",
+        "position": 5,
+        "sourceBounds": [
+          10,
+          3,
+          24,
+          30
+        ],
+        "newBounds": [
+          8,
+          2,
+          23,
+          30
+        ],
+        "addedSilhouettePx": 40,
+        "removedSilhouettePx": 16,
+        "intersectionOverUnion": 0.8318
+      },
+      {
+        "direction": "down-left",
+        "tag": "walk",
+        "position": 6,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          30
+        ],
+        "newBounds": [
+          8,
+          1,
+          23,
+          30
+        ],
+        "addedSilhouettePx": 35,
+        "removedSilhouettePx": 14,
+        "intersectionOverUnion": 0.86
+      },
+      {
+        "direction": "down-left",
+        "tag": "walk",
+        "position": 7,
+        "sourceBounds": [
+          8,
+          2,
+          24,
+          31
+        ],
+        "newBounds": [
+          8,
+          1,
+          24,
+          31
+        ],
+        "addedSilhouettePx": 34,
+        "removedSilhouettePx": 13,
+        "intersectionOverUnion": 0.8672
+      },
+      {
+        "direction": "down-right",
+        "tag": "idle",
+        "position": 0,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          31
+        ],
+        "newBounds": [
+          10,
+          1,
+          25,
+          31
+        ],
+        "addedSilhouettePx": 34,
+        "removedSilhouettePx": 14,
+        "intersectionOverUnion": 0.8629
+      },
+      {
+        "direction": "down-right",
+        "tag": "walk",
+        "position": 0,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          31
+        ],
+        "newBounds": [
+          10,
+          1,
+          25,
+          31
+        ],
+        "addedSilhouettePx": 39,
+        "removedSilhouettePx": 16,
+        "intersectionOverUnion": 0.841
+      },
+      {
+        "direction": "down-right",
+        "tag": "walk",
+        "position": 1,
+        "sourceBounds": [
+          9,
+          3,
+          24,
+          30
+        ],
+        "newBounds": [
+          10,
+          2,
+          25,
+          30
+        ],
+        "addedSilhouettePx": 40,
+        "removedSilhouettePx": 16,
+        "intersectionOverUnion": 0.8323
+      },
+      {
+        "direction": "down-right",
+        "tag": "walk",
+        "position": 2,
+        "sourceBounds": [
+          9,
+          2,
+          25,
+          30
+        ],
+        "newBounds": [
+          10,
+          1,
+          25,
+          30
+        ],
+        "addedSilhouettePx": 35,
+        "removedSilhouettePx": 14,
+        "intersectionOverUnion": 0.86
+      },
+      {
+        "direction": "down-right",
+        "tag": "walk",
+        "position": 3,
+        "sourceBounds": [
+          9,
+          2,
+          26,
+          31
+        ],
+        "newBounds": [
+          10,
+          1,
+          26,
+          31
+        ],
+        "addedSilhouettePx": 35,
+        "removedSilhouettePx": 13,
+        "intersectionOverUnion": 0.8652
+      },
+      {
+        "direction": "down-right",
+        "tag": "walk",
+        "position": 4,
+        "sourceBounds": [
+          9,
+          2,
+          26,
+          32
+        ],
+        "newBounds": [
+          9,
+          1,
+          26,
+          32
+        ],
+        "addedSilhouettePx": 36,
+        "removedSilhouettePx": 13,
+        "intersectionOverUnion": 0.865
+      },
+      {
+        "direction": "down-right",
+        "tag": "walk",
+        "position": 5,
+        "sourceBounds": [
+          9,
+          3,
+          26,
+          32
+        ],
+        "newBounds": [
+          10,
+          2,
+          26,
+          32
+        ],
+        "addedSilhouettePx": 32,
+        "removedSilhouettePx": 12,
+        "intersectionOverUnion": 0.8739
+      },
+      {
+        "direction": "down-right",
+        "tag": "walk",
+        "position": 6,
+        "sourceBounds": [
+          9,
+          2,
+          25,
+          31
+        ],
+        "newBounds": [
+          10,
+          1,
+          25,
+          31
+        ],
+        "addedSilhouettePx": 37,
+        "removedSilhouettePx": 14,
+        "intersectionOverUnion": 0.8559
+      },
+      {
+        "direction": "down-right",
+        "tag": "walk",
+        "position": 7,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          31
+        ],
+        "newBounds": [
+          10,
+          1,
+          25,
+          31
+        ],
+        "addedSilhouettePx": 39,
+        "removedSilhouettePx": 16,
+        "intersectionOverUnion": 0.8387
+      },
+      {
+        "direction": "up-left",
+        "tag": "idle",
+        "position": 0,
+        "sourceBounds": [
+          10,
+          2,
+          24,
+          30
+        ],
+        "newBounds": [
+          10,
+          1,
+          23,
+          30
+        ],
+        "addedSilhouettePx": 22,
+        "removedSilhouettePx": 18,
+        "intersectionOverUnion": 0.875
+      },
+      {
+        "direction": "up-left",
+        "tag": "walk",
+        "position": 0,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          29
+        ],
+        "newBounds": [
+          9,
+          1,
+          23,
+          29
+        ],
+        "addedSilhouettePx": 22,
+        "removedSilhouettePx": 24,
+        "intersectionOverUnion": 0.8506
+      },
+      {
+        "direction": "up-left",
+        "tag": "walk",
+        "position": 1,
+        "sourceBounds": [
+          10,
+          3,
+          24,
+          30
+        ],
+        "newBounds": [
+          10,
+          2,
+          23,
+          30
+        ],
+        "addedSilhouettePx": 23,
+        "removedSilhouettePx": 23,
+        "intersectionOverUnion": 0.8482
+      },
+      {
+        "direction": "up-left",
+        "tag": "walk",
+        "position": 2,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          30
+        ],
+        "newBounds": [
+          9,
+          1,
+          23,
+          30
+        ],
+        "addedSilhouettePx": 24,
+        "removedSilhouettePx": 19,
+        "intersectionOverUnion": 0.8626
+      },
+      {
+        "direction": "up-left",
+        "tag": "walk",
+        "position": 3,
+        "sourceBounds": [
+          8,
+          2,
+          24,
+          30
+        ],
+        "newBounds": [
+          8,
+          1,
+          24,
+          30
+        ],
+        "addedSilhouettePx": 24,
+        "removedSilhouettePx": 15,
+        "intersectionOverUnion": 0.8762
+      },
+      {
+        "direction": "up-left",
+        "tag": "walk",
+        "position": 4,
+        "sourceBounds": [
+          8,
+          2,
+          25,
+          31
+        ],
+        "newBounds": [
+          8,
+          1,
+          25,
+          31
+        ],
+        "addedSilhouettePx": 24,
+        "removedSilhouettePx": 14,
+        "intersectionOverUnion": 0.8841
+      },
+      {
+        "direction": "up-left",
+        "tag": "walk",
+        "position": 5,
+        "sourceBounds": [
+          8,
+          3,
+          24,
+          30
+        ],
+        "newBounds": [
+          8,
+          2,
+          24,
+          30
+        ],
+        "addedSilhouettePx": 25,
+        "removedSilhouettePx": 15,
+        "intersectionOverUnion": 0.8726
+      },
+      {
+        "direction": "up-left",
+        "tag": "walk",
+        "position": 6,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          29
+        ],
+        "newBounds": [
+          9,
+          1,
+          23,
+          29
+        ],
+        "addedSilhouettePx": 24,
+        "removedSilhouettePx": 19,
+        "intersectionOverUnion": 0.8639
+      },
+      {
+        "direction": "up-left",
+        "tag": "walk",
+        "position": 7,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          29
+        ],
+        "newBounds": [
+          9,
+          1,
+          23,
+          29
+        ],
+        "addedSilhouettePx": 23,
+        "removedSilhouettePx": 23,
+        "intersectionOverUnion": 0.8511
+      },
+      {
+        "direction": "up-right",
+        "tag": "idle",
+        "position": 0,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          30
+        ],
+        "newBounds": [
+          10,
+          1,
+          24,
+          30
+        ],
+        "addedSilhouettePx": 22,
+        "removedSilhouettePx": 19,
+        "intersectionOverUnion": 0.8731
+      },
+      {
+        "direction": "up-right",
+        "tag": "walk",
+        "position": 0,
+        "sourceBounds": [
+          9,
+          2,
+          26,
+          31
+        ],
+        "newBounds": [
+          9,
+          1,
+          26,
+          31
+        ],
+        "addedSilhouettePx": 24,
+        "removedSilhouettePx": 14,
+        "intersectionOverUnion": 0.8838
+      },
+      {
+        "direction": "up-right",
+        "tag": "walk",
+        "position": 1,
+        "sourceBounds": [
+          9,
+          3,
+          26,
+          30
+        ],
+        "newBounds": [
+          10,
+          2,
+          26,
+          30
+        ],
+        "addedSilhouettePx": 25,
+        "removedSilhouettePx": 15,
+        "intersectionOverUnion": 0.8734
+      },
+      {
+        "direction": "up-right",
+        "tag": "walk",
+        "position": 2,
+        "sourceBounds": [
+          9,
+          2,
+          25,
+          29
+        ],
+        "newBounds": [
+          10,
+          1,
+          25,
+          29
+        ],
+        "addedSilhouettePx": 24,
+        "removedSilhouettePx": 20,
+        "intersectionOverUnion": 0.8625
+      },
+      {
+        "direction": "up-right",
+        "tag": "walk",
+        "position": 3,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          29
+        ],
+        "newBounds": [
+          10,
+          1,
+          24,
+          29
+        ],
+        "addedSilhouettePx": 23,
+        "removedSilhouettePx": 23,
+        "intersectionOverUnion": 0.8506
+      },
+      {
+        "direction": "up-right",
+        "tag": "walk",
+        "position": 4,
+        "sourceBounds": [
+          9,
+          2,
+          24,
+          29
+        ],
+        "newBounds": [
+          10,
+          1,
+          24,
+          29
+        ],
+        "addedSilhouettePx": 22,
+        "removedSilhouettePx": 24,
+        "intersectionOverUnion": 0.8506
+      },
+      {
+        "direction": "up-right",
+        "tag": "walk",
+        "position": 5,
+        "sourceBounds": [
+          9,
+          3,
+          24,
+          30
+        ],
+        "newBounds": [
+          10,
+          2,
+          24,
+          30
+        ],
+        "addedSilhouettePx": 23,
+        "removedSilhouettePx": 24,
+        "intersectionOverUnion": 0.8464
+      },
+      {
+        "direction": "up-right",
+        "tag": "walk",
+        "position": 6,
+        "sourceBounds": [
+          9,
+          2,
+          25,
+          30
+        ],
+        "newBounds": [
+          10,
+          1,
+          25,
+          30
+        ],
+        "addedSilhouettePx": 24,
+        "removedSilhouettePx": 20,
+        "intersectionOverUnion": 0.8608
+      },
+      {
+        "direction": "up-right",
+        "tag": "walk",
+        "position": 7,
+        "sourceBounds": [
+          9,
+          2,
+          26,
+          30
+        ],
+        "newBounds": [
+          10,
+          1,
+          26,
+          30
+        ],
+        "addedSilhouettePx": 25,
+        "removedSilhouettePx": 15,
+        "intersectionOverUnion": 0.8734
+      }
+    ]
+  }
+}

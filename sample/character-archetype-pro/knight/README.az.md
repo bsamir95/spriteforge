@@ -4,7 +4,7 @@ Bu, mövcud canonical 16-joint yeriş personajının rəngini sadəcə dəyişm�
 
 `node replay.mjs`: actual 8 bağlı istiqamət, 64 Walk +8 Idle, 72 kadr. Original 1152 layer-frame RGBA, 16 solved joint, anchor, timeline, source və portable reopen exact. Heç bir yeni sərhəd pikseli və qopmuş kompozit yoxdur. Qalxan fiziki sol əl, isolated grip actual 72/72, görünən 63, təbii occluded 9. `python presentation.py`: actual PNG-dən nearest-neighbor vizual board, GIF decoded 8×100ms exact.
 
-Əvvəlki 3-view art sınağı `initial-three/` içindədir; final 8 view helmet rim qalan 0–4 saç pikseli və 1 baş pikselini örtəcək şəkildə lokal düzəlib. Orijinal mənbə dəyişməyib.
+Final 8 view helmet rim qalan 0–4 saç pikseli və 1 baş pikselini örtəcək şəkildə lokal düzəlib. Orijinal mənbə dəyişməyib. Arxa və arxa-diaqonal qalxanlarda eyni ön nişan təkrarlanmır: tünd daxili səth, dəri tutacaq və kənar metal rim; eyni native mask/pivot.
 
 - `knight.spriteforge`: editable master.
 - `knight-directional.zip`, `knight-godot.zip`: actual export.

@@ -5,17 +5,17 @@
 import {art as human,palette as P} from '../../character-stylized-walk-pro/art/artist-model.mjs'
 export const palette={o:'#342a32',z:'#4e3c39',D:'#493238',k:'#a57b4d',b:'#805636',B:'#c08b5e',r:'#634039',R:'#98614c',f:'#bc8561',
  h:'#475442',H:'#61754b',G:'#81a35f',g:'#6c8a54',d:'#3e593f',s:'#aec17b',y:'#d8bd72',t:'#e7d6b2',u:'#a99b77',eye:'#392a3d',n:'#39445b',p:'#535e75',q:'#75829b'}
-const front=[8,3,['.....ooooo.....','...oHHhHHho....','..oGGgGGgHHo...','ooGGGsGGggHooo.','oHGdgdgdgHHgHo','oHdgEgdEgHHgHo','.oHGggsggHHo..','..ogtDggDtgo...','...ogtgHtgdo...','....oddddo.....']]
-const back=[8,3,['.....ooooo.....','...oHHhHHho....','..oHHhHHHhHo...','ooHHhHHHhHhooo.','oHghhhhHHhhgHo','oHdhHHHHhhHgHo','.oHhhHHhHHHo..','..ogHHHhHHHo...','...ogggggHdo...','....oddddo.....']]
-const side=[10,3,['....ooooo....','..oHHhHHHo...','.oHHhHGGHHo..','ogHdGGGGgHoo.','oHggEEGggHHoo','oghGGdggGGHoo','.ogHgggsGGHH.','..oHgggDtgdo.','...odgtdgdo..','....odddo....']]
-const diag=[9,3,['....oooooo....','...oHHhHHHo...','..oHGgGsGHHo..','ooHHgGGGGgHoo.','oHgdEgdgggHHoo','oHggGGdEsggHoo','.oHGGggsgGGHo.','..ogggDtgtgo..','...odggtgdo...','....oddddo....']]
-const backDiag=[9,3,['....oooooo....','...oHHhHHHo...','..oHHhHHHHHo..','ooHHhHHhHHHoo.','oHhhHHhhhHHHoo','oHhHHhHHhHHHoo','.oHHhHHHHgHHo.','..oHHhHHgggo..','...odggggdo...','....oddddo....']]
+const front=[8,3,['.....ooooo.....','...oHHHHHHo....','..oGGGGggHHo...','ooGGGGGgggHooo.','oHGddggddHHgHo','oHdgEggEgHHgHo','.oGGggsGGHHo..','..ogggDDggdo...','..ogtgggtgdo...','...oddddddo....']]
+const back=[8,3,['.....ooooo.....','...oHHHHhho....','..oGGGHHHhHo...','ooGGHHHHHHhooo.','oHgGHHHHhhhHHo','oHdgHHHhhhHgHo','.oGgHHHHHhHo..','..ogHHHHhhHo...','..ogggHHHgdo...','...oddddddo....']]
+const side=[10,3,['....ooooo....','..oHHHHHHo...','.oGGGHHgHHo..','ogGHHGGGgHoo.','oHggHHddgHHoo','oHdgGGgEggHoo','.oGGGggsGGHH.','..oggggDgtgdo','...odggtgddo.','....odddo....']]
+const diag=[9,3,['....oooooo....','...oHHHHHHo...','..oGGGGggHHo..','ooGGGGGgggHoo.','oHgGddgddgHHoo','oHggEgsEgggHoo','.oGGGggsGGHHo.','..ogggDDggdo..','..odgtggtgdo..','...oddddddo...']]
+const backDiag=[9,3,['....oooooo....','...oHHHHHHo...','..oGGHHHHhHo..','ooGGHHHHHHHoo.','oHGHHHHhhhHHoo','oHggHHHhhhHHoo','.oGGHHHHHgHHo.','..ogHHHgggdo..','..odggggggdo..','...oddddddo...']]
 // Shoulder caps, broad chest, asymmetric crossed leather-strap, belt,
 // muted cloth. Side/back templates are independent native material planes.
-const torsoFront=[7,11,['.....ooooo.....','..ookBBBkkooo..','.okBBBBkBBkkko.','okBBrrrRBBkkbko','okBRfrRkrrkkbko','okBRfrkrrRkkbko','.oRRkkkRRRkkbo.','.oRkkkRRRrkkbo.','..obbbbbbbbbbo.','..okBByBBbkbbo.','...oddddddo....']]
-const torsoBack=[7,11,['.....ooooo.....','..ookBBBkkooo..','.okBBBBkBBkkko.','okBBRRRRBBkkbko','okBRRkRRRRkkbko','okBRRkRRRRkkbko','.oRRRkkRRRkkbo.','.oRRRRkkRrkkbo.','..obbbbbbbbbbo.','..okBBkBBbkbbo.','...oddddddo....']]
-const torsoDiag=[8,11,['....oooooo.....','..ookBBBkooo...','.okBBRBBkkbko..','okBBRfrRBBkkbo.','okBRfRkkRRkkbo.','okBRkkkRRRkkbo.','.oRkkRRRRrkkbo.','.oRRRRRRRrkkbo.','..obbbbbbbbbo..','..okBByBBbbo...','...oddddddo....']]
-const torsoBackDiag=[8,11,['....oooooo.....','..ookBBBkooo...','.okBBBBBkkbko..','okBBRRRRBBkkbo.','okBRRkkRRRkkbo.','okBRRRkRRRkkbo.','.oRRRRkkRrkkbo.','.oRRRRRRrkbbbo.','..obbbbbbbbbo..','..okBBkBBbbo...','...oddddddo....']]
+const torsoFront=[7,11,['.....ooooo.....','.oookBBBBkooo..','.okBBBBkBBkkko.','okBBrrrRBBkkbko','okBRfrRkrrkkbko','okBRfrkrrRkkbko','.oRRkkkRRRkkbo.','.oRkkkRRRrkkbo.','..obbbbbbbbbbo.','..okBByBBbkbbo.','...oddddddo....']]
+const torsoBack=[7,11,['.....ooooo.....','.oookBBBBkooo..','.okBBBBkBBkkko.','okBBRRRRBBkkbko','okBRRkRRRRkkbko','okBRRkRRRRkkbko','.oRRRkkRRRkkbo.','.oRRRRkkRrkkbo.','..obbbbbbbbbbo.','..okBBkBBbkbbo.','...oddddddo....']]
+const torsoDiag=[8,11,['....oooooo.....','.oookBBBBkooo..','.okBBRBBkkbko..','okBBRfrRBBkkbo.','okBRfRkkRRkkbo.','okBRkkkRRRkkbo.','.oRkkRRRRrkkbo.','.oRRRRRRRrkkbo.','..obbbbbbbbbo..','..okBByBBbbo...','...oddddddo....']]
+const torsoBackDiag=[8,11,['....oooooo.....','.oookBBBBkooo..','.okBBBBBkkbko..','okBBRRRRBBkkbo.','okBRRkkRRRkkbo.','okBRRRkRRRkkbo.','.oRRRRkkRrkkbo.','.oRRRRRRrkbbbo.','..obbbbbbbbbo..','..okBBkBBbbo...','...oddddddo....']]
 const torsoSide=[10,11,['....oooo....','..ookBkkoo..','.okBBBRkbko.','okBRfRkkbboo','okBRfRkrkbbo','okBRRkrrkbbo','.oRRRkrrkbbo','.oRRRrrrkbbo','..obbbbbbbbo','..okBBbkbbo.','...odddddo..']]
 const mirrors=d=>d.endsWith('left')
 const cap=s=>s[0].toUpperCase()+s.slice(1)

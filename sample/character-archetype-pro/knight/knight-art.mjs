@@ -29,6 +29,9 @@ export function shoulder([x,y],near){const rr=near?['.oddo.','oLLLdo','oLmmdo','
 export function shield([x,y],d){const side=d==='left'||d==='right',f=d.endsWith('left')
  const front=['.ooooo.','oLmmmmdo','oLggGmdo','oLggGmdo','oLggGmdo','.oLmmdo.','..oddo..','...oo...']
  const profile=['.ooo.','oLmd o'.replace(' ',''),'oLmd o'.replace(' ',''),'oLmd o'.replace(' ',''),'oLmd o'.replace(' ',''),'.odo.','..o..']
- const rr=side?profile:front,off=d==='down'?2:d==='up'?-2:d==='right'?1:d==='left'?-1:0
+ // Same native silhouette and hand pivot. Rear faces expose the darker
+ // interior, leather grip and rivets rather than repeating the front heraldry.
+ const rear=['.ooooo.','oLqsssdo','oLqbgddo','oLqbbddo','oLqbgddo','.oLqddo.','..oddo..','...oo...']
+ const rr=side?profile:d.startsWith('up')?rear:front,off=d==='down'?2:d==='up'?-2:d==='right'?1:d==='left'?-1:0
  return rows(x-Math.floor(Math.max(...rr.map(r=>r.length))/2)+off,y-5,rr,f)
 }

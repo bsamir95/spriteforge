@@ -1,0 +1,24 @@
+{
+  "variants": 2,
+  "frameChecks": 144,
+  "previewNoWrites": true,
+  "oneAtomicCommit": true,
+  "oneUndoRestoresSource": true,
+  "portableReopen": true,
+  "exclusiveHairStates": true,
+  "validation": {
+    "status": "Passed",
+    "visual": "Human Review Required",
+    "variants": 2,
+    "tag": "walk",
+    "framesChecked": 128,
+    "motionPreserved": true,
+    "edgeContact": {
+      "policy": "exact-source-boundary-alpha",
+      "framesChecked": 144,
+      "sourceEdgeFrames": 4,
+      "framesWithPreservedContact": 8,
+      "limitation": "Existing contact is retained; raster boundary equality cannot prove pixels outside the source canvas."
+    }
+  }
+}

@@ -37,6 +37,15 @@ try{
   go('timeline.frame',{assetId,index:0,action:'update',tag:'idle',duration:200})
   const start=inspect(assetId);assert.equal(start.skeleton.bindings.length,20)
   for(const f of motion.frames){const i=f.index+1;go('timeline.frame',{assetId,index:i-1,action:'duplicate'});go('timeline.frame',{assetId,index:i,action:'update',tag:'walk',duration:motion.frameMs})}
+  const modulePadding={}
+  function checkPadding(name,index){
+   const im=decode(render(assetId,index,layers[name])),box=bounds(im)
+   assert.ok(box,'empty actual isolated module '+d+' '+name+' '+index)
+   const padding=Math.min(box.x,box.y,32-box.x-box.w,32-box.y-box.h)
+   assert.ok(padding>=1,'actual edge-touching isolated module '+d+' '+name+' '+index)
+   ;(modulePadding[name]??=[]).push({frame:index,bounds:box,padding})
+  }
+  checkPadding('Hair',0);checkPadding('Bag',0)
   const frames=[{frame:0,tag:'idle',hash:neutralHash,bounds:bounds(decode(neutralBytes))}]
   for(const f of motion.frames){
    const i=f.index+1,s=art(d,f.rig),hat=art(d,f.rig,{hat:true}),target=Object.fromEntries(Object.entries(s.physicalAliases).map(([a,b])=>[a,f.views[d].nativeJoints[b]]));assert.equal(s.connected.length,1,d+' disconnected');assert.equal(s.outside.length,0,d+' cropped');assert.equal(hat.outside.length,0,d+' hat cropped')
@@ -49,6 +58,7 @@ try{
    }
    steps.push(...reorder(assetId,i,optionOrder(s),layers));batch(steps)
    const bytes=render(assetId,i),im=decode(bytes),hash=sha(bytes);assert.deepEqual(im.data,modelBitmap(s).data,d+' actual walk '+f.index)
+   checkPadding('Hair',i);checkPadding('Bag',i)
    const pose=Object.fromEntries(go('skeleton.inspect_pose',{assetId,index:i}).joints.map(j=>[j.boneId,[j.x,j.y]]));assert.deepEqual(pose,target)
    const sole=Object.fromEntries(['left','right'].map(side=>{const c=f.views[d].contacts[side],a=Object.keys(s.physicalAliases).find(k=>s.physicalAliases[k]===side+'-foot'),role=a.startsWith('near')?'Near boot':'Far boot',owner=s.owner.get(c.native[1]*32+c.native[0])??null;return [side,{planted:c.planted,visible:owner===role,owner,expectedRole:role,native:c.native,nativeWorld:owner===role?c.nativeWorld:null}]}))
    frames.push({frame:i,tag:'walk',position:f.index,phase:f.phase,hash,bounds:bounds(im),pose,sole,headMarkers:s.headMarkers,visibleBagPixels:[...s.owner.values()].filter(v=>v==='Bag').length,connected:s.connected,clipped:s.outside});put(d+'-walk-'+f.index+'.png',bytes);blit(sheet,im,i*32,row*32)
@@ -59,7 +69,7 @@ try{
   go('layer.update',{assetId,layerId:layers.Hat,patch:{visible:true}})
   const hatProof=[]
   for(const f of [null,...motion.frames]){const idx=f?f.index+1:0,p=f?f.rig:neutral,bytes=render(assetId,idx)
-   assert.deepEqual(decode(bytes).data,modelBitmap(art(d,p,{hat:true})).data,d+' hat actual '+idx);hatProof.push({frame:idx,hash:sha(bytes)})}
+   assert.deepEqual(decode(bytes).data,modelBitmap(art(d,p,{hat:true})).data,d+' hat actual '+idx);checkPadding('Hat',idx);hatProof.push({frame:idx,hash:sha(bytes)})}
   go('layer.update',{assetId,layerId:layers.Hat,patch:{visible:false}})
   go('layer.update',{assetId,layerId:layers.Bag,patch:{visible:false}})
   for(const f of [null,...motion.frames]){const idx=f?f.index+1:0,physical=f?f.rig:neutral;assert.deepEqual(decode(render(assetId,idx)).data,modelBitmap(art(d,physical,{bag:false})).data,d+' bag visibility '+idx)}
@@ -68,11 +78,11 @@ try{
   for(const [name,opts]of alternatives){
    go('layer.update',{assetId,layerId:layers.Hair,patch:{visible:false}});go('layer.update',{assetId,layerId:layers[name],patch:{visible:true}})
    hairProof[name]=[]
-   for(const f of [null,...motion.frames]){const idx=f?f.index+1:0,physical=f?f.rig:neutral,bytes=render(assetId,idx);assert.deepEqual(decode(bytes).data,modelBitmap(art(d,physical,opts)).data,d+' hair module '+name+' '+idx);hairProof[name].push({frame:idx,hash:sha(bytes)})}
+   for(const f of [null,...motion.frames]){const idx=f?f.index+1:0,physical=f?f.rig:neutral,bytes=render(assetId,idx);assert.deepEqual(decode(bytes).data,modelBitmap(art(d,physical,opts)).data,d+' hair module '+name+' '+idx);checkPadding(name,idx);hairProof[name].push({frame:idx,hash:sha(bytes)})}
    go('layer.update',{assetId,layerId:layers[name],patch:{visible:false}});go('layer.update',{assetId,layerId:layers.Hair,patch:{visible:true}})
   }
   for(const f of frames)assert.equal(sha(render(assetId,f.frame)),f.hash)
-  records[d]={assetId,neutralHash,frames,hatProof,hairProof,bagToggleVerified:true,layers:inspect(assetId).layers.map(l=>({name:l.name,id:l.id,visible:l.visible})),bindings:inspect(assetId).skeleton.bindings,projectedVelocity:motion.frames[0].views[d].projectedVelocity};views[d]={kind:'asset',assetId}
+  records[d]={assetId,neutralHash,frames,hatProof,hairProof,modulePadding,bagToggleVerified:true,layers:inspect(assetId).layers.map(l=>({name:l.name,id:l.id,visible:l.visible})),bindings:inspect(assetId).skeleton.bindings,projectedVelocity:motion.frames[0].views[d].projectedVelocity};views[d]={kind:'asset',assetId}
   console.log('verified',d,'8 Walk + Idle; hat/bag toggles exact')
  }
  const group=go('character.create_direction_set',{name:'Market artisan woman native 8-dir',views,directionCount:8}).directionSet.members

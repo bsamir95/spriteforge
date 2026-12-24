@@ -4,17 +4,17 @@
     32,
     32
   ],
-  "sourceHash": "44e480c148cd792e6f76aff353a770adaa0be335f378755f8fa151cf004818be",
-  "sheetHash": "abfb92bd6c148b3b3d5062084f27c3f69ff1f67aa088cd1993260674de8060df",
+  "sourceHash": "8fc8b6659a67c8c890ff89c95d5f911c917b2651878eb928493622b91587409e",
+  "sheetHash": "78814dcfcc5c2232a13ed3329a7db79b48599038e34c5e72c4dbb7736133fcba",
   "group": {
-    "down": "5d0ccea1-62b",
-    "left": "c61b3c0d-1ec",
-    "right": "a9cb82cc-8c5",
-    "up": "b0f85caf-e8f",
-    "down-left": "b0efe5ce-9ca",
-    "down-right": "a2697b17-660",
-    "up-left": "6f875b2e-052",
-    "up-right": "80440a83-20e"
+    "down": "844cdf55-2d5",
+    "left": "8e063a74-1c5",
+    "right": "43178430-5cc",
+    "up": "0285cae2-9f7",
+    "down-left": "3aa19264-244",
+    "down-right": "b9e5fecb-23a",
+    "up-left": "ab5c4f89-2f2",
+    "up-right": "d8eb9c55-fc8"
   },
   "directions": 8,
   "clips": 16,
@@ -44,8 +44,8 @@
           "tag": "idle",
           "index": 0,
           "duration": 200,
-          "hash": "293d4262d2714e201af735fd162dbc1e2bc3d5c2f9dfcb4c5153396273902e15",
-          "opaque": 361,
+          "hash": "35141291c584e327b95c36d0c6b47ffc785c0c6028892e1c3b908baa5df4357a",
+          "opaque": 363,
           "partialAlpha": 0,
           "colors": 20,
           "edge": {
@@ -61,18 +61,18 @@
             28
           ],
           "components4": [
-            361
+            363
           ],
           "components8": [
-            361
+            363
           ]
         },
         {
           "tag": "walk",
           "index": 1,
           "duration": 100,
-          "hash": "8fc8eeb4165ab8fdbf0b4c865de5add02f1389437d8b994a8eb9c092f9471ada",
-          "opaque": 367,
+          "hash": "dc88e3eb1cc95121432a448ad3556c33c7f9f2a33a5f208d09c9f88e84226f46",
+          "opaque": 369,
           "partialAlpha": 0,
           "colors": 20,
           "edge": {
@@ -88,18 +88,18 @@
             29
           ],
           "components4": [
-            367
+            369
           ],
           "components8": [
-            367
+            369
           ]
         },
         {
           "tag": "walk",
           "index": 2,
           "duration": 100,
-          "hash": "99632bfe0b05b5e20dc0ac221b0e8b2c13c2185fd5971aa45433b79bbc58d25a",
-          "opaque": 352,
+          "hash": "d2594fdfa8be50a176a941da5a6f8e32a2a9edf7575c0dc8cdb9a648e18685f5",
+          "opaque": 354,
           "partialAlpha": 0,
           "colors": 20,
           "edge": {
@@ -115,71 +115,17 @@
             29
           ],
           "components4": [
-            352
+            354
           ],
           "components8": [
-            352
+            354
           ]
         },
         {
           "tag": "walk",
           "index": 3,
           "duration": 100,
-          "hash": "2fde56cb3867367ce83b08cb020d54345f9ef650755a0f465f49c2855adcda7d",
-          "opaque": 366,
-          "partialAlpha": 0,
-          "colors": 20,
-          "edge": {
-            "left": 0,
-            "right": 0,
-            "top": 0,
-            "bottom": 0
-          },
-          "bounds": [
-            7,
-            2,
-            25,
-            28
-          ],
-          "components4": [
-            366
-          ],
-          "components8": [
-            366
-          ]
-        },
-        {
-          "tag": "walk",
-          "index": 4,
-          "duration": 100,
-          "hash": "44adf36699881291439ccacfa476be2be3ebd2b6615d10a61b4f902b3868cec5",
-          "opaque": 367,
-          "partialAlpha": 0,
-          "colors": 20,
-          "edge": {
-            "left": 0,
-            "right": 0,
-            "top": 0,
-            "bottom": 0
-          },
-          "bounds": [
-            7,
-            2,
-            25,
-            28
-          ],
-          "components4": [
-            367
-          ],
-          "components8": [
-            367
-          ]
-        },
-        {
-          "tag": "walk",
-          "index": 5,
-          "duration": 100,
-          "hash": "06fb4a1c523a89d5b2e184ac7d9da7a413d5dc069eeb40eb6216aa7e8c74743a",
+          "hash": "62be654168671e745d778580716a820a7f808920f0c29d54b76632408384de6c",
           "opaque": 368,
           "partialAlpha": 0,
           "colors": 20,
@@ -193,7 +139,7 @@
             7,
             2,
             25,
-            29
+            28
           ],
           "components4": [
             368
@@ -204,10 +150,64 @@
         },
         {
           "tag": "walk",
+          "index": 4,
+          "duration": 100,
+          "hash": "c68a9f15b99dab2f0662bcf6cfd32c32a83b177143d0c69807ba65aa6a67dcb1",
+          "opaque": 369,
+          "partialAlpha": 0,
+          "colors": 20,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            7,
+            2,
+            25,
+            28
+          ],
+          "components4": [
+            369
+          ],
+          "components8": [
+            369
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 5,
+          "duration": 100,
+          "hash": "3a9941991f6337b860dcc5fa028a318ef7bc6608b73688bda4d8e2728e7fb74e",
+          "opaque": 370,
+          "partialAlpha": 0,
+          "colors": 20,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            7,
+            2,
+            25,
+            29
+          ],
+          "components4": [
+            370
+          ],
+          "components8": [
+            370
+          ]
+        },
+        {
+          "tag": "walk",
           "index": 6,
           "duration": 100,
-          "hash": "eefdb99e640de2508d55b91a8cf787badfb0a3199a21eb5c68d24273e975fb45",
-          "opaque": 353,
+          "hash": "b5887f3ebd09e160613fc29e2e54f38b06ca9c6b631fe9b5383fce734f98e483",
+          "opaque": 355,
           "partialAlpha": 0,
           "colors": 20,
           "edge": {
@@ -223,18 +223,18 @@
             29
           ],
           "components4": [
-            353
+            355
           ],
           "components8": [
-            353
+            355
           ]
         },
         {
           "tag": "walk",
           "index": 7,
           "duration": 100,
-          "hash": "c217f77ac6f5b0d946e2e60b273e0c395e1f68dec3f015af32b8593f79f750b2",
-          "opaque": 366,
+          "hash": "da9db492e9a0aa61664bcebf37d80ac74da5440f477d7a43e94d6032c9f8d853",
+          "opaque": 368,
           "partialAlpha": 0,
           "colors": 20,
           "edge": {
@@ -250,18 +250,18 @@
             28
           ],
           "components4": [
-            366
+            368
           ],
           "components8": [
-            366
+            368
           ]
         },
         {
           "tag": "walk",
           "index": 8,
           "duration": 100,
-          "hash": "92436f7b05ad708833638a200733d20f16daa95d1de0706af3c50ae13832b75e",
-          "opaque": 367,
+          "hash": "ace8703b7df6b44f3c0565de47cb0b53d3d226ab860a90a16f8e81f1d27a0e23",
+          "opaque": 369,
           "partialAlpha": 0,
           "colors": 20,
           "edge": {
@@ -277,10 +277,10 @@
             28
           ],
           "components4": [
-            367
+            369
           ],
           "components8": [
-            367
+            369
           ]
         }
       ]
@@ -297,8 +297,8 @@
           "tag": "idle",
           "index": 0,
           "duration": 200,
-          "hash": "08a454830c2cccf7564a65042839fd348338ffa10bce713065b84ba924698642",
-          "opaque": 245,
+          "hash": "3793fa762ec32c8837d49920f66de8111b5a186d82f157f4a93303af7613d47f",
+          "opaque": 247,
           "partialAlpha": 0,
           "colors": 19,
           "edge": {
@@ -314,18 +314,18 @@
             30
           ],
           "components4": [
-            245
+            247
           ],
           "components8": [
-            245
+            247
           ]
         },
         {
           "tag": "walk",
           "index": 1,
           "duration": 100,
-          "hash": "45d30845b9a17249ec9e2df3f9fbd3b1e102239e248d7571dd095c607f91284d",
-          "opaque": 261,
+          "hash": "1b56b99dd938dc2506486edf7c632655b65831aaee18a5bb53f66b147c91ffb3",
+          "opaque": 263,
           "partialAlpha": 0,
           "colors": 20,
           "edge": {
@@ -341,18 +341,18 @@
             30
           ],
           "components4": [
-            261
+            263
           ],
           "components8": [
-            261
+            263
           ]
         },
         {
           "tag": "walk",
           "index": 2,
           "duration": 100,
-          "hash": "e7032c060afa7d8ddf797afb0286d1a309eb48bf1d3f0e0af3f79bd1e6c521f5",
-          "opaque": 247,
+          "hash": "87d00292c3abd7292003404c5161d67f9e49b08c7e3a1f58db91fd9db1354d79",
+          "opaque": 249,
           "partialAlpha": 0,
           "colors": 20,
           "edge": {
@@ -368,18 +368,18 @@
             30
           ],
           "components4": [
-            247
+            249
           ],
           "components8": [
-            247
+            249
           ]
         },
         {
           "tag": "walk",
           "index": 3,
           "duration": 100,
-          "hash": "8c5825a8af52b8030fd661d7261da24000bdd03899b0fcecce91d52e975be8de",
-          "opaque": 249,
+          "hash": "a05fdf197e71c0730dc456a0187c3e2c7ca211fd45a758f5a94e2142d665abf7",
+          "opaque": 251,
           "partialAlpha": 0,
           "colors": 19,
           "edge": {
@@ -395,18 +395,18 @@
             30
           ],
           "components4": [
-            249
+            251
           ],
           "components8": [
-            249
+            251
           ]
         },
         {
           "tag": "walk",
           "index": 4,
           "duration": 100,
-          "hash": "8bbecded30bf55e1e2ebc3cb23ef331149e6611512385fa7749b7a2ca753386d",
-          "opaque": 254,
+          "hash": "bb785f64a741850775a0e741a6f3e67ec7e3daa0d603557f43c6e8f4e620ad06",
+          "opaque": 256,
           "partialAlpha": 0,
           "colors": 20,
           "edge": {
@@ -422,162 +422,17 @@
             30
           ],
           "components4": [
-            254
+            256
           ],
           "components8": [
-            254
+            256
           ]
         },
         {
           "tag": "walk",
           "index": 5,
           "duration": 100,
-          "hash": "1de35174554bd646399e978f5dbedf486bcb41328b3ef95286897cea8667fe3c",
-          "opaque": 260,
-          "partialAlpha": 0,
-          "colors": 20,
-          "edge": {
-            "left": 0,
-            "right": 0,
-            "top": 0,
-            "bottom": 0
-          },
-          "bounds": [
-            10,
-            2,
-            22,
-            30
-          ],
-          "components4": [
-            260
-          ],
-          "components8": [
-            260
-          ]
-        },
-        {
-          "tag": "walk",
-          "index": 6,
-          "duration": 100,
-          "hash": "76b7703f4caaf7edd95027cba7d837dc44f0d9bb22b9ab5f882dfe04b3656361",
-          "opaque": 244,
-          "partialAlpha": 0,
-          "colors": 19,
-          "edge": {
-            "left": 0,
-            "right": 0,
-            "top": 0,
-            "bottom": 0
-          },
-          "bounds": [
-            10,
-            3,
-            22,
-            29
-          ],
-          "components4": [
-            244
-          ],
-          "components8": [
-            244
-          ]
-        },
-        {
-          "tag": "walk",
-          "index": 7,
-          "duration": 100,
-          "hash": "e205aff984d8d9dafd0fdc7442cd46b8733bcfd2991a8f5db9a2cee28071b652",
-          "opaque": 241,
-          "partialAlpha": 0,
-          "colors": 19,
-          "edge": {
-            "left": 0,
-            "right": 0,
-            "top": 0,
-            "bottom": 0
-          },
-          "bounds": [
-            10,
-            2,
-            22,
-            28
-          ],
-          "components4": [
-            241
-          ],
-          "components8": [
-            241
-          ]
-        },
-        {
-          "tag": "walk",
-          "index": 8,
-          "duration": 100,
-          "hash": "f11d3cbba3139860c443b6d68eb59ce0201914dcec0e8e1d42ea2d26c052cced",
-          "opaque": 258,
-          "partialAlpha": 0,
-          "colors": 20,
-          "edge": {
-            "left": 0,
-            "right": 0,
-            "top": 0,
-            "bottom": 0
-          },
-          "bounds": [
-            10,
-            2,
-            22,
-            29
-          ],
-          "components4": [
-            258
-          ],
-          "components8": [
-            258
-          ]
-        }
-      ]
-    },
-    "right": {
-      "frameCount": 9,
-      "layerCount": 16,
-      "boneCount": 16,
-      "bindingCount": 16,
-      "unboundLayerNames": [],
-      "distinctWalkFrames": 8,
-      "frames": [
-        {
-          "tag": "idle",
-          "index": 0,
-          "duration": 200,
-          "hash": "b6618ee92778e1392ac6122549a1e6537e3eea51563eaa7274141e86e4d19ab4",
-          "opaque": 245,
-          "partialAlpha": 0,
-          "colors": 19,
-          "edge": {
-            "left": 0,
-            "right": 0,
-            "top": 0,
-            "bottom": 0
-          },
-          "bounds": [
-            10,
-            2,
-            22,
-            30
-          ],
-          "components4": [
-            245
-          ],
-          "components8": [
-            245
-          ]
-        },
-        {
-          "tag": "walk",
-          "index": 1,
-          "duration": 100,
-          "hash": "2eea40605ca4493752cac450433547fd57cd97b625f9afb1dec11fb196b9749f",
+          "hash": "7adb2744995a741d91997349f64d62798ffbb5ab9a06bf0b6066267e889cfadc",
           "opaque": 262,
           "partialAlpha": 0,
           "colors": 20,
@@ -602,12 +457,12 @@
         },
         {
           "tag": "walk",
-          "index": 2,
+          "index": 6,
           "duration": 100,
-          "hash": "3514532104dc78bf3865af09e14531d6930c4902776d20e8a553cc772a06d27a",
-          "opaque": 244,
+          "hash": "27aef441832abb38709446da4036872dc597afdec7cfb4b663157126a96678ba",
+          "opaque": 246,
           "partialAlpha": 0,
-          "colors": 20,
+          "colors": 19,
           "edge": {
             "left": 0,
             "right": 0,
@@ -621,18 +476,18 @@
             29
           ],
           "components4": [
-            244
+            246
           ],
           "components8": [
-            244
+            246
           ]
         },
         {
           "tag": "walk",
-          "index": 3,
+          "index": 7,
           "duration": 100,
-          "hash": "c3cb807847d822cb7166c4d0d769e82d1b4449ee27abe1b5dda5f0920279d54e",
-          "opaque": 241,
+          "hash": "786692d2fc9b4f9c9c41709e45de4e6386fc240319796dc0bd041882107d95e2",
+          "opaque": 243,
           "partialAlpha": 0,
           "colors": 19,
           "edge": {
@@ -648,18 +503,18 @@
             28
           ],
           "components4": [
-            241
+            243
           ],
           "components8": [
-            241
+            243
           ]
         },
         {
           "tag": "walk",
-          "index": 4,
+          "index": 8,
           "duration": 100,
-          "hash": "8822e152966fa5a812bebc29fc18eb43b3b591d5042a93296c4d33834e0e8eae",
-          "opaque": 256,
+          "hash": "015ec7ff4d04d1fd4d237ecf7c8234fb1c914dcf04d2b1a8b0509b6e3b0f5f35",
+          "opaque": 260,
           "partialAlpha": 0,
           "colors": 20,
           "edge": {
@@ -675,72 +530,28 @@
             29
           ],
           "components4": [
-            256
+            260
           ],
           "components8": [
-            256
+            260
           ]
-        },
+        }
+      ]
+    },
+    "right": {
+      "frameCount": 9,
+      "layerCount": 16,
+      "boneCount": 16,
+      "bindingCount": 16,
+      "unboundLayerNames": [],
+      "distinctWalkFrames": 8,
+      "frames": [
         {
-          "tag": "walk",
-          "index": 5,
-          "duration": 100,
-          "hash": "8997e544a8538c066d39b0435bc35af8f77d3225a2b5be576cd574e6af9e18c3",
-          "opaque": 261,
-          "partialAlpha": 0,
-          "colors": 20,
-          "edge": {
-            "left": 0,
-            "right": 0,
-            "top": 0,
-            "bottom": 0
-          },
-          "bounds": [
-            10,
-            2,
-            22,
-            30
-          ],
-          "components4": [
-            261
-          ],
-          "components8": [
-            261
-          ]
-        },
-        {
-          "tag": "walk",
-          "index": 6,
-          "duration": 100,
-          "hash": "5d486aa4cad26274e3d8b0aa25c98f8b735a378f48a949f624b724837414be4c",
-          "opaque": 245,
-          "partialAlpha": 0,
-          "colors": 18,
-          "edge": {
-            "left": 0,
-            "right": 0,
-            "top": 0,
-            "bottom": 0
-          },
-          "bounds": [
-            10,
-            3,
-            22,
-            30
-          ],
-          "components4": [
-            245
-          ],
-          "components8": [
-            245
-          ]
-        },
-        {
-          "tag": "walk",
-          "index": 7,
-          "duration": 100,
-          "hash": "4460d0d134ecae17d01d67516ac5973196c296934cec5baa538407d599ba1d8f",
-          "opaque": 249,
+          "tag": "idle",
+          "index": 0,
+          "duration": 200,
+          "hash": "83903bef32c0685867809a72b3b0adc3f6a85c5bbaa8c30d95974e7ade84ca33",
+          "opaque": 247,
           "partialAlpha": 0,
           "colors": 19,
           "edge": {
@@ -756,18 +567,18 @@
             30
           ],
           "components4": [
-            249
+            247
           ],
           "components8": [
-            249
+            247
           ]
         },
         {
           "tag": "walk",
-          "index": 8,
+          "index": 1,
           "duration": 100,
-          "hash": "cd0b3d7d24d3c16f5d24a0f0502450bfe79a0574df02ad95b1a6929b7e09a549",
-          "opaque": 255,
+          "hash": "8e8ef9f67da9b32efe6185810219eb865fbbf8fb0ebf97aed4d2798edb61446b",
+          "opaque": 264,
           "partialAlpha": 0,
           "colors": 20,
           "edge": {
@@ -783,10 +594,199 @@
             30
           ],
           "components4": [
-            255
+            264
           ],
           "components8": [
-            255
+            264
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 2,
+          "duration": 100,
+          "hash": "bf614f68f5fb5d82d03f509ecb1948f3b6b68ab4713ded62241faf1fc256351b",
+          "opaque": 246,
+          "partialAlpha": 0,
+          "colors": 20,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            3,
+            22,
+            29
+          ],
+          "components4": [
+            246
+          ],
+          "components8": [
+            246
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 3,
+          "duration": 100,
+          "hash": "995c25a134bff542977a8aabad0957dfb7fa79fd70514e6cc4ef27453f6f5ce7",
+          "opaque": 243,
+          "partialAlpha": 0,
+          "colors": 19,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            2,
+            22,
+            28
+          ],
+          "components4": [
+            243
+          ],
+          "components8": [
+            243
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 4,
+          "duration": 100,
+          "hash": "669011e1b076ec7e9f45e17cd33e28e1484e46e81b3361d055d1617655924749",
+          "opaque": 258,
+          "partialAlpha": 0,
+          "colors": 20,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            2,
+            22,
+            29
+          ],
+          "components4": [
+            258
+          ],
+          "components8": [
+            258
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 5,
+          "duration": 100,
+          "hash": "fa0b2dad5a1feeffc0e6d0d33c3f1bfbfbdcd60c3afe20ca390d8a00fb817998",
+          "opaque": 263,
+          "partialAlpha": 0,
+          "colors": 20,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            2,
+            22,
+            30
+          ],
+          "components4": [
+            263
+          ],
+          "components8": [
+            263
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 6,
+          "duration": 100,
+          "hash": "bc2270a406420e59dbeb5aa49e4664342413c687b6b362bf48fd17dabf049678",
+          "opaque": 247,
+          "partialAlpha": 0,
+          "colors": 18,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            3,
+            22,
+            30
+          ],
+          "components4": [
+            247
+          ],
+          "components8": [
+            247
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 7,
+          "duration": 100,
+          "hash": "3f7973a2e994b37a96d7d77e471df1a409afabd933e45bb3fdc366635ddd0627",
+          "opaque": 251,
+          "partialAlpha": 0,
+          "colors": 19,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            2,
+            22,
+            30
+          ],
+          "components4": [
+            251
+          ],
+          "components8": [
+            251
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 8,
+          "duration": 100,
+          "hash": "ecc80f3ca3f7d056c67fc38253476e63720f81ec882af5f6fcbc8a1a062c5e5f",
+          "opaque": 257,
+          "partialAlpha": 0,
+          "colors": 20,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            2,
+            22,
+            30
+          ],
+          "components4": [
+            257
+          ],
+          "components8": [
+            257
           ]
         }
       ]
@@ -803,8 +803,8 @@
           "tag": "idle",
           "index": 0,
           "duration": 200,
-          "hash": "11419c6978d9dc05f0a1618924c818c5dbe112722c86e8ac60541364f65a5daf",
-          "opaque": 362,
+          "hash": "9d4961c7eda6fad04b2ba6c74dcfae7b56234c8ef16a7c24cbffb32c23c2dd8e",
+          "opaque": 364,
           "partialAlpha": 0,
           "colors": 16,
           "edge": {
@@ -820,18 +820,18 @@
             28
           ],
           "components4": [
-            362
+            364
           ],
           "components8": [
-            362
+            364
           ]
         },
         {
           "tag": "walk",
           "index": 1,
           "duration": 100,
-          "hash": "c07ecde6897a2ac54611b9cc0e6bf8b5a2ed7813f9c13a8f78ac431922288574",
-          "opaque": 358,
+          "hash": "e598f30d1b5157dc14d8987e46bad1fb57ce9738d00677dd63eaec8e7389641a",
+          "opaque": 360,
           "partialAlpha": 0,
           "colors": 16,
           "edge": {
@@ -847,18 +847,18 @@
             29
           ],
           "components4": [
-            358
+            360
           ],
           "components8": [
-            358
+            360
           ]
         },
         {
           "tag": "walk",
           "index": 2,
           "duration": 100,
-          "hash": "72e905ac1d97763f1f8ac52787658bb00ef313c1eed006cbdb0ffe5f2b68446d",
-          "opaque": 343,
+          "hash": "2201631c5c9ea29cdcb11481762af0705ee818142c0b89d9571458dc2d66d17b",
+          "opaque": 345,
           "partialAlpha": 0,
           "colors": 16,
           "edge": {
@@ -874,18 +874,18 @@
             28
           ],
           "components4": [
-            343
+            345
           ],
           "components8": [
-            343
+            345
           ]
         },
         {
           "tag": "walk",
           "index": 3,
           "duration": 100,
-          "hash": "a43998aacf663fdde72feb0b3cb61b122edf51eaa014db38251564279e0cd58f",
-          "opaque": 346,
+          "hash": "c641c21c308cf2d627c713d039c9d9b68fab86038af5e2539a705f20811d5534",
+          "opaque": 348,
           "partialAlpha": 0,
           "colors": 16,
           "edge": {
@@ -901,17 +901,125 @@
             28
           ],
           "components4": [
-            346
+            348
           ],
           "components8": [
-            346
+            348
           ]
         },
         {
           "tag": "walk",
           "index": 4,
           "duration": 100,
-          "hash": "50fd36903160dd963aa16ded66fd574aac5df4eb450a3d45ddaa481a19eb95b7",
+          "hash": "b4617cf4c90ee0ea579f5ea1a8f8ea927000d6fae6bf2ca12a8084b5f531f528",
+          "opaque": 353,
+          "partialAlpha": 0,
+          "colors": 16,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            7,
+            2,
+            25,
+            28
+          ],
+          "components4": [
+            353
+          ],
+          "components8": [
+            353
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 5,
+          "duration": 100,
+          "hash": "5acd5a786624b84456fa32818f57cfeccafe892a90014d15e4cecfb4ef99b0ca",
+          "opaque": 361,
+          "partialAlpha": 0,
+          "colors": 16,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            7,
+            2,
+            25,
+            29
+          ],
+          "components4": [
+            361
+          ],
+          "components8": [
+            361
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 6,
+          "duration": 100,
+          "hash": "70edfc244d1e589c14b0835ba1a383708f5b5fb1dbb304c0ea51fc872058c08e",
+          "opaque": 345,
+          "partialAlpha": 0,
+          "colors": 16,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            7,
+            3,
+            25,
+            28
+          ],
+          "components4": [
+            345
+          ],
+          "components8": [
+            345
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 7,
+          "duration": 100,
+          "hash": "60cfad2ba2fa70dd51004c55af925a35cd6137b70ed5b503d82122fe05e6a322",
+          "opaque": 348,
+          "partialAlpha": 0,
+          "colors": 16,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            7,
+            2,
+            25,
+            28
+          ],
+          "components4": [
+            348
+          ],
+          "components8": [
+            348
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 8,
+          "duration": 100,
+          "hash": "c3757cf20e3f29bfbfd3e96ccb0327121a8ae6e33d1d7b17582cfbf74d5308d7",
           "opaque": 351,
           "partialAlpha": 0,
           "colors": 16,
@@ -933,114 +1041,6 @@
           "components8": [
             351
           ]
-        },
-        {
-          "tag": "walk",
-          "index": 5,
-          "duration": 100,
-          "hash": "d63344c6b4920cbb894e119cc5cd46dc337dd9f4b4388949276c38fbde09ecdf",
-          "opaque": 359,
-          "partialAlpha": 0,
-          "colors": 16,
-          "edge": {
-            "left": 0,
-            "right": 0,
-            "top": 0,
-            "bottom": 0
-          },
-          "bounds": [
-            7,
-            2,
-            25,
-            29
-          ],
-          "components4": [
-            359
-          ],
-          "components8": [
-            359
-          ]
-        },
-        {
-          "tag": "walk",
-          "index": 6,
-          "duration": 100,
-          "hash": "c1b15b7a4162ffa1a3f70771ebe2c9226431fa660b1965657a27dde49fc0c9a4",
-          "opaque": 343,
-          "partialAlpha": 0,
-          "colors": 16,
-          "edge": {
-            "left": 0,
-            "right": 0,
-            "top": 0,
-            "bottom": 0
-          },
-          "bounds": [
-            7,
-            3,
-            25,
-            28
-          ],
-          "components4": [
-            343
-          ],
-          "components8": [
-            343
-          ]
-        },
-        {
-          "tag": "walk",
-          "index": 7,
-          "duration": 100,
-          "hash": "6bf077fec61ca2cb3330a811df989207be43dc817009f78861727b99bae6515d",
-          "opaque": 346,
-          "partialAlpha": 0,
-          "colors": 16,
-          "edge": {
-            "left": 0,
-            "right": 0,
-            "top": 0,
-            "bottom": 0
-          },
-          "bounds": [
-            7,
-            2,
-            25,
-            28
-          ],
-          "components4": [
-            346
-          ],
-          "components8": [
-            346
-          ]
-        },
-        {
-          "tag": "walk",
-          "index": 8,
-          "duration": 100,
-          "hash": "774cad2cbafd96b9e4074b16fa0587a59e11aef93cbe7b88382d36f1fa7971d6",
-          "opaque": 349,
-          "partialAlpha": 0,
-          "colors": 16,
-          "edge": {
-            "left": 0,
-            "right": 0,
-            "top": 0,
-            "bottom": 0
-          },
-          "bounds": [
-            7,
-            2,
-            25,
-            28
-          ],
-          "components4": [
-            349
-          ],
-          "components8": [
-            349
-          ]
         }
       ]
     },
@@ -1056,223 +1056,7 @@
           "tag": "idle",
           "index": 0,
           "duration": 200,
-          "hash": "5d75cab1bcc152c5fc4b4b8f965d1f9a665cedc8230af7ad1bc937bd15175495",
-          "opaque": 340,
-          "partialAlpha": 0,
-          "colors": 21,
-          "edge": {
-            "left": 0,
-            "right": 0,
-            "top": 0,
-            "bottom": 0
-          },
-          "bounds": [
-            9,
-            2,
-            24,
-            30
-          ],
-          "components4": [
-            340
-          ],
-          "components8": [
-            340
-          ]
-        },
-        {
-          "tag": "walk",
-          "index": 1,
-          "duration": 100,
-          "hash": "15512313807ad460c25a4571cdb79035b3119c0dc7ef5e333db5472de95b00d4",
-          "opaque": 350,
-          "partialAlpha": 0,
-          "colors": 21,
-          "edge": {
-            "left": 0,
-            "right": 0,
-            "top": 0,
-            "bottom": 2
-          },
-          "bounds": [
-            7,
-            2,
-            24,
-            31
-          ],
-          "components4": [
-            350
-          ],
-          "components8": [
-            350
-          ]
-        },
-        {
-          "tag": "walk",
-          "index": 2,
-          "duration": 100,
-          "hash": "d1b9d8ad027427857e66957bf57d2aecaee5f49281fb76c02f895ad0dbc99306",
-          "opaque": 341,
-          "partialAlpha": 0,
-          "colors": 20,
-          "edge": {
-            "left": 0,
-            "right": 0,
-            "top": 0,
-            "bottom": 2
-          },
-          "bounds": [
-            7,
-            3,
-            24,
-            31
-          ],
-          "components4": [
-            341
-          ],
-          "components8": [
-            341
-          ]
-        },
-        {
-          "tag": "walk",
-          "index": 3,
-          "duration": 100,
-          "hash": "172340c796c03e0f8c99255e91295b448f70a4afcb15448cc9fd501a24558d39",
-          "opaque": 341,
-          "partialAlpha": 0,
-          "colors": 21,
-          "edge": {
-            "left": 0,
-            "right": 0,
-            "top": 0,
-            "bottom": 0
-          },
-          "bounds": [
-            8,
-            2,
-            24,
-            30
-          ],
-          "components4": [
-            341
-          ],
-          "components8": [
-            341
-          ]
-        },
-        {
-          "tag": "walk",
-          "index": 4,
-          "duration": 100,
-          "hash": "3e9fc933d5e5b31d0c26ac4593010ec0e7c89f43733a53420285025123f17df7",
-          "opaque": 324,
-          "partialAlpha": 0,
-          "colors": 21,
-          "edge": {
-            "left": 0,
-            "right": 0,
-            "top": 0,
-            "bottom": 0
-          },
-          "bounds": [
-            9,
-            2,
-            24,
-            30
-          ],
-          "components4": [
-            324
-          ],
-          "components8": [
-            324
-          ]
-        },
-        {
-          "tag": "walk",
-          "index": 5,
-          "duration": 100,
-          "hash": "1baa60eb1ad6f58fb54eece5cd5d288d9b11f578903ce7450b0878b3d1275c82",
-          "opaque": 323,
-          "partialAlpha": 0,
-          "colors": 21,
-          "edge": {
-            "left": 0,
-            "right": 0,
-            "top": 0,
-            "bottom": 0
-          },
-          "bounds": [
-            9,
-            2,
-            24,
-            30
-          ],
-          "components4": [
-            323
-          ],
-          "components8": [
-            323
-          ]
-        },
-        {
-          "tag": "walk",
-          "index": 6,
-          "duration": 100,
-          "hash": "596f5c46d3cda8a70ef6ec5eac12627e8f01588df10ec8fcaf3bfe058b07870a",
-          "opaque": 316,
-          "partialAlpha": 0,
-          "colors": 20,
-          "edge": {
-            "left": 0,
-            "right": 0,
-            "top": 0,
-            "bottom": 0
-          },
-          "bounds": [
-            9,
-            3,
-            24,
-            29
-          ],
-          "components4": [
-            316
-          ],
-          "components8": [
-            316
-          ]
-        },
-        {
-          "tag": "walk",
-          "index": 7,
-          "duration": 100,
-          "hash": "484b2af83dca12c906f97a88ea721eadef4def8a28b06e9f4897fc039bdfd32b",
-          "opaque": 339,
-          "partialAlpha": 0,
-          "colors": 21,
-          "edge": {
-            "left": 0,
-            "right": 0,
-            "top": 0,
-            "bottom": 0
-          },
-          "bounds": [
-            8,
-            2,
-            24,
-            29
-          ],
-          "components4": [
-            339
-          ],
-          "components8": [
-            339
-          ]
-        },
-        {
-          "tag": "walk",
-          "index": 8,
-          "duration": 100,
-          "hash": "15bad2608282f43e0d42f99bce6a4f4993b9abbbf74e730c0b4a209b612d388b",
+          "hash": "cc364b565130249e4d5d1a2297bf42c6e6346d611c039c0e098c49b8f6de769c",
           "opaque": 342,
           "partialAlpha": 0,
           "colors": 21,
@@ -1283,7 +1067,7 @@
             "bottom": 0
           },
           "bounds": [
-            8,
+            9,
             2,
             24,
             30
@@ -1293,6 +1077,222 @@
           ],
           "components8": [
             342
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 1,
+          "duration": 100,
+          "hash": "9313718f403fb81a30ae0418eff9fd78eaf285134ccc958007fff76467e27d56",
+          "opaque": 352,
+          "partialAlpha": 0,
+          "colors": 21,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 2
+          },
+          "bounds": [
+            7,
+            2,
+            24,
+            31
+          ],
+          "components4": [
+            352
+          ],
+          "components8": [
+            352
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 2,
+          "duration": 100,
+          "hash": "1cd8f8493152d9296b01b8d99794fb213d2479682e7a5ab1c456db4f231ed33a",
+          "opaque": 343,
+          "partialAlpha": 0,
+          "colors": 20,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 2
+          },
+          "bounds": [
+            7,
+            3,
+            24,
+            31
+          ],
+          "components4": [
+            343
+          ],
+          "components8": [
+            343
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 3,
+          "duration": 100,
+          "hash": "ef1e47ec5d9c5df173dc50ac29917cfb25060d6ba4afc0f4b99180feaee4a32f",
+          "opaque": 343,
+          "partialAlpha": 0,
+          "colors": 21,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            2,
+            24,
+            30
+          ],
+          "components4": [
+            343
+          ],
+          "components8": [
+            343
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 4,
+          "duration": 100,
+          "hash": "ee91e75bfd61b5daf34c8fa9c04b5281c2d2b2135c704147171a5a120ff65449",
+          "opaque": 326,
+          "partialAlpha": 0,
+          "colors": 21,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            9,
+            2,
+            24,
+            30
+          ],
+          "components4": [
+            326
+          ],
+          "components8": [
+            326
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 5,
+          "duration": 100,
+          "hash": "00a64a3a752f2da7a422d52e74a8f606255917863a156e0d53f293d856a89b6d",
+          "opaque": 325,
+          "partialAlpha": 0,
+          "colors": 21,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            9,
+            2,
+            24,
+            30
+          ],
+          "components4": [
+            325
+          ],
+          "components8": [
+            325
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 6,
+          "duration": 100,
+          "hash": "59c06f8b7ae5d5cfbfd9383a1974595e5505c0dfdbf96af974811616d201264c",
+          "opaque": 318,
+          "partialAlpha": 0,
+          "colors": 20,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            9,
+            3,
+            24,
+            29
+          ],
+          "components4": [
+            318
+          ],
+          "components8": [
+            318
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 7,
+          "duration": 100,
+          "hash": "33de7b70e83fea8bbf0ecc58f1a7f8946bc8c8a542012f306498ce6f806e17ce",
+          "opaque": 341,
+          "partialAlpha": 0,
+          "colors": 21,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            2,
+            24,
+            29
+          ],
+          "components4": [
+            341
+          ],
+          "components8": [
+            341
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 8,
+          "duration": 100,
+          "hash": "376401ed0afc7be141b556c8d5078d7ce1d29520eabc9de61a597b7af8966e47",
+          "opaque": 344,
+          "partialAlpha": 0,
+          "colors": 21,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            2,
+            24,
+            30
+          ],
+          "components4": [
+            344
+          ],
+          "components8": [
+            344
           ]
         }
       ]
@@ -1309,8 +1309,8 @@
           "tag": "idle",
           "index": 0,
           "duration": 200,
-          "hash": "93972e9c716f8413de00316ddee89741180799c5e81891f1ea138eacd204d9f8",
-          "opaque": 339,
+          "hash": "3575c8d8c9d8125fb51cf0b4ab0b5173e5fcf180c0e919b80188862a3656aaa5",
+          "opaque": 341,
           "partialAlpha": 0,
           "colors": 21,
           "edge": {
@@ -1326,6 +1326,87 @@
             30
           ],
           "components4": [
+            341
+          ],
+          "components8": [
+            341
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 1,
+          "duration": 100,
+          "hash": "bab983cc5779555f37b99bdfbe5544eda2182e61dbfdd5b518d9b43869b2387d",
+          "opaque": 327,
+          "partialAlpha": 0,
+          "colors": 20,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            2,
+            23,
+            30
+          ],
+          "components4": [
+            327
+          ],
+          "components8": [
+            327
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 2,
+          "duration": 100,
+          "hash": "0f15f1f968962e21c6c3d420baaa3d032f710ae98f816be044190fe8fa8adfa5",
+          "opaque": 317,
+          "partialAlpha": 0,
+          "colors": 19,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            3,
+            23,
+            29
+          ],
+          "components4": [
+            317
+          ],
+          "components8": [
+            317
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 3,
+          "duration": 100,
+          "hash": "f1872761d21b6693fac0612850935d7d3e346defde8ec86ffb2c551e043db455",
+          "opaque": 339,
+          "partialAlpha": 0,
+          "colors": 21,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            2,
+            24,
+            29
+          ],
+          "components4": [
             339
           ],
           "components8": [
@@ -1334,9 +1415,117 @@
         },
         {
           "tag": "walk",
-          "index": 1,
+          "index": 4,
           "duration": 100,
-          "hash": "ed17d3c9180c72a41b308fb3043e8d45cd0c14a571e209741d4c1c85e04ab785",
+          "hash": "ffb526b181776ee44f05850c3587e3185cf6bf1b39c31345e8bb648ed6156d13",
+          "opaque": 345,
+          "partialAlpha": 0,
+          "colors": 21,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            2,
+            25,
+            30
+          ],
+          "components4": [
+            345
+          ],
+          "components8": [
+            345
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 5,
+          "duration": 100,
+          "hash": "62b6743678771f4ede1b1cdf4c7a422e512d0be807c249886f59f76da4786cce",
+          "opaque": 352,
+          "partialAlpha": 0,
+          "colors": 21,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 2
+          },
+          "bounds": [
+            8,
+            2,
+            25,
+            31
+          ],
+          "components4": [
+            352
+          ],
+          "components8": [
+            352
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 6,
+          "duration": 100,
+          "hash": "2d9310c1b9c692be8139c300d73079060e647353c5d7f7974f8198d5f25bf15b",
+          "opaque": 343,
+          "partialAlpha": 0,
+          "colors": 20,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 2
+          },
+          "bounds": [
+            8,
+            3,
+            25,
+            31
+          ],
+          "components4": [
+            343
+          ],
+          "components8": [
+            343
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 7,
+          "duration": 100,
+          "hash": "869273cc4004cccb71a2cc3d312de5c4e3751525d5bcf62d65b9af1410c390b5",
+          "opaque": 341,
+          "partialAlpha": 0,
+          "colors": 20,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            2,
+            24,
+            30
+          ],
+          "components4": [
+            341
+          ],
+          "components8": [
+            341
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 8,
+          "duration": 100,
+          "hash": "81514be432acbf31858c382ca4914d0e8d61f7dd3795afb531daf815bcfe6ffc",
           "opaque": 325,
           "partialAlpha": 0,
           "colors": 20,
@@ -1357,195 +1546,6 @@
           ],
           "components8": [
             325
-          ]
-        },
-        {
-          "tag": "walk",
-          "index": 2,
-          "duration": 100,
-          "hash": "0cf9790ff95f4b16bcff7703b1e982bd174cea2b0817c786348394c4feec69f1",
-          "opaque": 315,
-          "partialAlpha": 0,
-          "colors": 19,
-          "edge": {
-            "left": 0,
-            "right": 0,
-            "top": 0,
-            "bottom": 0
-          },
-          "bounds": [
-            8,
-            3,
-            23,
-            29
-          ],
-          "components4": [
-            315
-          ],
-          "components8": [
-            315
-          ]
-        },
-        {
-          "tag": "walk",
-          "index": 3,
-          "duration": 100,
-          "hash": "ee9048dd3093ac08d97cb0a3a9f0dedd157b2b6b4b81b0a78edf742b46dc2dd0",
-          "opaque": 337,
-          "partialAlpha": 0,
-          "colors": 21,
-          "edge": {
-            "left": 0,
-            "right": 0,
-            "top": 0,
-            "bottom": 0
-          },
-          "bounds": [
-            8,
-            2,
-            24,
-            29
-          ],
-          "components4": [
-            337
-          ],
-          "components8": [
-            337
-          ]
-        },
-        {
-          "tag": "walk",
-          "index": 4,
-          "duration": 100,
-          "hash": "1026d816dfd066d9c0a5c037bf3f0e904b3dccf83055014667f8b3f892bca28a",
-          "opaque": 343,
-          "partialAlpha": 0,
-          "colors": 21,
-          "edge": {
-            "left": 0,
-            "right": 0,
-            "top": 0,
-            "bottom": 0
-          },
-          "bounds": [
-            8,
-            2,
-            25,
-            30
-          ],
-          "components4": [
-            343
-          ],
-          "components8": [
-            343
-          ]
-        },
-        {
-          "tag": "walk",
-          "index": 5,
-          "duration": 100,
-          "hash": "409c03d9119f9d15e61a6be68aff362fa316abc75f08b9f1cc04a132badec596",
-          "opaque": 350,
-          "partialAlpha": 0,
-          "colors": 21,
-          "edge": {
-            "left": 0,
-            "right": 0,
-            "top": 0,
-            "bottom": 2
-          },
-          "bounds": [
-            8,
-            2,
-            25,
-            31
-          ],
-          "components4": [
-            350
-          ],
-          "components8": [
-            350
-          ]
-        },
-        {
-          "tag": "walk",
-          "index": 6,
-          "duration": 100,
-          "hash": "f965a27e4cbfde6a45cdf286c187bb38b803a7e572d6d87bb5bbce622485e112",
-          "opaque": 341,
-          "partialAlpha": 0,
-          "colors": 20,
-          "edge": {
-            "left": 0,
-            "right": 0,
-            "top": 0,
-            "bottom": 2
-          },
-          "bounds": [
-            8,
-            3,
-            25,
-            31
-          ],
-          "components4": [
-            341
-          ],
-          "components8": [
-            341
-          ]
-        },
-        {
-          "tag": "walk",
-          "index": 7,
-          "duration": 100,
-          "hash": "fe1e59d5a4ba1e8c2d9d62f2e69edf42115838cb5c24d3d0f5fdf3a9b45c174a",
-          "opaque": 339,
-          "partialAlpha": 0,
-          "colors": 20,
-          "edge": {
-            "left": 0,
-            "right": 0,
-            "top": 0,
-            "bottom": 0
-          },
-          "bounds": [
-            8,
-            2,
-            24,
-            30
-          ],
-          "components4": [
-            339
-          ],
-          "components8": [
-            339
-          ]
-        },
-        {
-          "tag": "walk",
-          "index": 8,
-          "duration": 100,
-          "hash": "b24f2fbe065db29402ce825055674cb5bae721bd66fbdee1093881de4d51e5bd",
-          "opaque": 323,
-          "partialAlpha": 0,
-          "colors": 20,
-          "edge": {
-            "left": 0,
-            "right": 0,
-            "top": 0,
-            "bottom": 0
-          },
-          "bounds": [
-            8,
-            2,
-            23,
-            30
-          ],
-          "components4": [
-            323
-          ],
-          "components8": [
-            323
           ]
         }
       ]
@@ -1562,8 +1562,8 @@
           "tag": "idle",
           "index": 0,
           "duration": 200,
-          "hash": "a12160acd7afbfcc747219b8e462c2d39d439afb9900b42f8faaedcb51b01162",
-          "opaque": 317,
+          "hash": "fdbddfee9bf88795290a7822fa15bf75ba451785e6b012b9d6e817299025d366",
+          "opaque": 320,
           "partialAlpha": 0,
           "colors": 16,
           "edge": {
@@ -1579,18 +1579,18 @@
             29
           ],
           "components4": [
-            317
+            320
           ],
           "components8": [
-            317
+            320
           ]
         },
         {
           "tag": "walk",
           "index": 1,
           "duration": 100,
-          "hash": "4885c4c8b4ca87349a05944ad2f3838434760de527b0186a43ad13a4ac98fd32",
-          "opaque": 305,
+          "hash": "757ff11350cc5982f88c78a10db9d0fbf44949128a6fcecb30697dc03b313e37",
+          "opaque": 308,
           "partialAlpha": 0,
           "colors": 15,
           "edge": {
@@ -1606,18 +1606,18 @@
             28
           ],
           "components4": [
-            305
+            308
           ],
           "components8": [
-            305
+            308
           ]
         },
         {
           "tag": "walk",
           "index": 2,
           "duration": 100,
-          "hash": "cd6555dbd9b556c02c2c3830f666e157e46dfebc311fd2fcfa01f74a7c9213c0",
-          "opaque": 300,
+          "hash": "7e78e02732526fbccf60f592110c4b2fb9713e0d489eaec1bb31e8bbea371836",
+          "opaque": 303,
           "partialAlpha": 0,
           "colors": 16,
           "edge": {
@@ -1633,18 +1633,18 @@
             29
           ],
           "components4": [
-            300
+            303
           ],
           "components8": [
-            300
+            303
           ]
         },
         {
           "tag": "walk",
           "index": 3,
           "duration": 100,
-          "hash": "d3d5785297be208e35d11b791c866f9c2c26b2704ef697c6d3233c061577daaf",
-          "opaque": 307,
+          "hash": "d47af4e5150db4e34aeb8e848f9f31ac3f69ceb36f2de7765ee333323cc11095",
+          "opaque": 310,
           "partialAlpha": 0,
           "colors": 16,
           "edge": {
@@ -1660,18 +1660,18 @@
             29
           ],
           "components4": [
-            307
+            310
           ],
           "components8": [
-            307
+            310
           ]
         },
         {
           "tag": "walk",
           "index": 4,
           "duration": 100,
-          "hash": "8ca878562c89dcacb5cd8b84a05518ff1f2386ba99bbbab128ed297b337597c2",
-          "opaque": 308,
+          "hash": "2864c5d80734ba0caae681f40386654258e36176ca6d8d0fb5c7513ebd05e1f6",
+          "opaque": 311,
           "partialAlpha": 0,
           "colors": 16,
           "edge": {
@@ -1687,18 +1687,18 @@
             29
           ],
           "components4": [
-            308
+            311
           ],
           "components8": [
-            308
+            311
           ]
         },
         {
           "tag": "walk",
           "index": 5,
           "duration": 100,
-          "hash": "8d551b33b907b0c4e27a80811937f04d42df52b15a12c2c8e27ab399482d28b8",
-          "opaque": 325,
+          "hash": "349cd4f9db7431783e98976457731d85188b2215cbd37d8e98f0517ad2a579d4",
+          "opaque": 328,
           "partialAlpha": 0,
           "colors": 16,
           "edge": {
@@ -1714,18 +1714,18 @@
             30
           ],
           "components4": [
-            325
+            328
           ],
           "components8": [
-            325
+            328
           ]
         },
         {
           "tag": "walk",
           "index": 6,
           "duration": 100,
-          "hash": "8a76a6c48077deda501a00c92f2e18687002bf8909d08876665e58c7c3c5616d",
-          "opaque": 308,
+          "hash": "1b858e2ac2e8aae07fa1d193c5cd680e35ab9224071e0064f5f5d2b407863105",
+          "opaque": 310,
           "partialAlpha": 0,
           "colors": 15,
           "edge": {
@@ -1741,18 +1741,18 @@
             29
           ],
           "components4": [
-            308
+            310
           ],
           "components8": [
-            308
+            310
           ]
         },
         {
           "tag": "walk",
           "index": 7,
           "duration": 100,
-          "hash": "519f088fc230246dd09a8522fddc8f428a1b4c51ba1d0a04676f6a6d1fd3ab13",
-          "opaque": 310,
+          "hash": "eae139fbd5463be39ae4e130de9576ec5cf7c4738ba8f5c77e5afb74d03839fd",
+          "opaque": 313,
           "partialAlpha": 0,
           "colors": 16,
           "edge": {
@@ -1768,18 +1768,18 @@
             28
           ],
           "components4": [
-            310
+            313
           ],
           "components8": [
-            310
+            313
           ]
         },
         {
           "tag": "walk",
           "index": 8,
           "duration": 100,
-          "hash": "89e95f03635f59eea2465b169d4dd0ed0444733424b69e7c476d8057ece7388b",
-          "opaque": 303,
+          "hash": "251c9253929bff5979ba81e553261fec4a97af5eabb9a35c1536643184868e1c",
+          "opaque": 306,
           "partialAlpha": 0,
           "colors": 15,
           "edge": {
@@ -1795,10 +1795,10 @@
             28
           ],
           "components4": [
-            303
+            306
           ],
           "components8": [
-            303
+            306
           ]
         }
       ]
@@ -1815,8 +1815,8 @@
           "tag": "idle",
           "index": 0,
           "duration": 200,
-          "hash": "ef5d78963981332b184e0374ad01d01ae480b3960e6e70c35fc1327684899346",
-          "opaque": 318,
+          "hash": "8c92a0cc224f3e89e8dd57c50724e60f2fbdb1a86905d674df10071f0fe71293",
+          "opaque": 321,
           "partialAlpha": 0,
           "colors": 16,
           "edge": {
@@ -1832,18 +1832,18 @@
             29
           ],
           "components4": [
-            318
+            321
           ],
           "components8": [
-            318
+            321
           ]
         },
         {
           "tag": "walk",
           "index": 1,
           "duration": 100,
-          "hash": "2193fde68b2ef50744de1baf063bf749d9f769131304f206ef4f0dd20d51d800",
-          "opaque": 323,
+          "hash": "0a0c48fa6bd98e0a4fdea833cda48ceeaa6f8b4f19baeb2e16a203649e75f6fc",
+          "opaque": 326,
           "partialAlpha": 0,
           "colors": 16,
           "edge": {
@@ -1859,18 +1859,18 @@
             30
           ],
           "components4": [
-            323
+            326
           ],
           "components8": [
-            323
+            326
           ]
         },
         {
           "tag": "walk",
           "index": 2,
           "duration": 100,
-          "hash": "ae5d06344b61f9e1b6ceeb1df496ffd423024c506c552b35c92a97dfc6dcc29a",
-          "opaque": 308,
+          "hash": "62ec0c47b8f656a60d8dfcf63c89b56e84589773d1c937f73bc7e0a44b3e0d12",
+          "opaque": 310,
           "partialAlpha": 0,
           "colors": 15,
           "edge": {
@@ -1886,18 +1886,18 @@
             29
           ],
           "components4": [
-            308
+            310
           ],
           "components8": [
-            308
+            310
           ]
         },
         {
           "tag": "walk",
           "index": 3,
           "duration": 100,
-          "hash": "cf745fb6177a415546cd8a3ba7a730bd69cd0b286d53fbfa9ece71fe17125a86",
-          "opaque": 312,
+          "hash": "1d7415a1226498f873b4ba22abf757944ee80812b085a23ae72b3a20ba0e9700",
+          "opaque": 315,
           "partialAlpha": 0,
           "colors": 16,
           "edge": {
@@ -1913,44 +1913,17 @@
             28
           ],
           "components4": [
-            312
+            315
           ],
           "components8": [
-            312
+            315
           ]
         },
         {
           "tag": "walk",
           "index": 4,
           "duration": 100,
-          "hash": "b28c55f25561bbf50f150513d543b709397df8da105e3ff99989eafc18435d77",
-          "opaque": 301,
-          "partialAlpha": 0,
-          "colors": 16,
-          "edge": {
-            "left": 0,
-            "right": 0,
-            "top": 0,
-            "bottom": 0
-          },
-          "bounds": [
-            8,
-            2,
-            23,
-            28
-          ],
-          "components4": [
-            301
-          ],
-          "components8": [
-            301
-          ]
-        },
-        {
-          "tag": "walk",
-          "index": 5,
-          "duration": 100,
-          "hash": "da2a43551c4342201e6406f0def527928d758b5c8bc877a18dd1c13e2a6e84ec",
+          "hash": "7d5105b0fc83bad43e24f31be0df609bc168dd15e137870c94fa85d995e51ccb",
           "opaque": 304,
           "partialAlpha": 0,
           "colors": 16,
@@ -1975,10 +1948,37 @@
         },
         {
           "tag": "walk",
+          "index": 5,
+          "duration": 100,
+          "hash": "d243aabb242acde19b77445492e81fb092a05815dedc19ea09ec5b17e48e03ac",
+          "opaque": 307,
+          "partialAlpha": 0,
+          "colors": 16,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            2,
+            23,
+            28
+          ],
+          "components4": [
+            307
+          ],
+          "components8": [
+            307
+          ]
+        },
+        {
+          "tag": "walk",
           "index": 6,
           "duration": 100,
-          "hash": "d3e313985d1f51d7b730b18c63592347b0fe153936683df0b6849a795705a01d",
-          "opaque": 302,
+          "hash": "ac1f40a0e15f2d2b59a26c8e4c64c85883a40c02bdb536f1b242b6ec64351b64",
+          "opaque": 305,
           "partialAlpha": 0,
           "colors": 16,
           "edge": {
@@ -1994,18 +1994,18 @@
             29
           ],
           "components4": [
-            302
+            305
           ],
           "components8": [
-            302
+            305
           ]
         },
         {
           "tag": "walk",
           "index": 7,
           "duration": 100,
-          "hash": "8ef86ed9b206b69e312c6eb97bd0e92ac1f5db5b0833ab664d4a520633adcdb7",
-          "opaque": 308,
+          "hash": "eb228c897c9444fc311675391b81d1e3a2ec09e88fb48aad2c3cf70f743e14bf",
+          "opaque": 311,
           "partialAlpha": 0,
           "colors": 16,
           "edge": {
@@ -2021,18 +2021,18 @@
             29
           ],
           "components4": [
-            308
+            311
           ],
           "components8": [
-            308
+            311
           ]
         },
         {
           "tag": "walk",
           "index": 8,
           "duration": 100,
-          "hash": "6931acf281b1af9f1585cfaba03604aa202af14706fc7523289edb0801571015",
-          "opaque": 308,
+          "hash": "7cb4496ebbe05998647f3ab62cba4ea5a754b7b38d7f32e1e8fef9e0a33a1bf1",
+          "opaque": 311,
           "partialAlpha": 0,
           "colors": 16,
           "edge": {
@@ -2048,10 +2048,10 @@
             29
           ],
           "components4": [
-            308
+            311
           ],
           "components8": [
-            308
+            311
           ]
         }
       ]

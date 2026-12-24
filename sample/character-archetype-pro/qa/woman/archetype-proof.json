@@ -1,0 +1,2060 @@
+{
+  "label": "woman",
+  "nativeCanvas": [
+    32,
+    32
+  ],
+  "sourceHash": "59513c0317dd7ef8b91da3dbd161314280091ff065acc14661fc1084c91dfd9c",
+  "sheetHash": "2df7c72bf7104d52b9bdbd734be1a901d78bdeac35e24823b7b22890776622a1",
+  "group": {
+    "down": "e86ad951-faa",
+    "left": "20518031-a35",
+    "right": "bce4382b-bf3",
+    "up": "f7427555-177",
+    "down-left": "34dd388a-fc9",
+    "down-right": "cda3027d-557",
+    "up-left": "eb43b491-e22",
+    "up-right": "817d2629-efb"
+  },
+  "directions": 8,
+  "clips": 16,
+  "exportedUniqueFrames": 72,
+  "frameOccurrencesChecked": 72,
+  "sourceFramesChecked": 72,
+  "layersChecked": 160,
+  "portableExactAllLayerFrames": true,
+  "flattenedSheetRoundtripExact": true,
+  "sdkCliRestLeanMcpExact": true,
+  "readOnlySource": true,
+  "boundaryContactFrames": 4,
+  "partialAlphaFrames": 0,
+  "disconnected4Frames": 0,
+  "disconnected8Frames": 0,
+  "limitations": "Boundary contact is not proof of clipping. Alpha components may be intentional. No artistic, joint-contact, or visual-direction inference.",
+  "records": {
+    "down": {
+      "frameCount": 9,
+      "layerCount": 20,
+      "boneCount": 16,
+      "bindingCount": 20,
+      "unboundLayerNames": [],
+      "distinctWalkFrames": 8,
+      "frames": [
+        {
+          "tag": "idle",
+          "index": 0,
+          "duration": 200,
+          "hash": "35da3d2eb2bc2eafade43d583afa673fdc1cc0abe7df4a14508221c6bec81e97",
+          "opaque": 370,
+          "partialAlpha": 0,
+          "colors": 23,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            1,
+            25,
+            28
+          ],
+          "components4": [
+            370
+          ],
+          "components8": [
+            370
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 1,
+          "duration": 100,
+          "hash": "e7428a8ee3ace329cfc0cbdb92099f18e7947dc10ba9862e757382f13677bb2d",
+          "opaque": 374,
+          "partialAlpha": 0,
+          "colors": 23,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            1,
+            25,
+            29
+          ],
+          "components4": [
+            374
+          ],
+          "components8": [
+            374
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 2,
+          "duration": 100,
+          "hash": "1efcf94674b871eba029cbbfc9cb4779fd97dd6588f1226771781d6723b615d7",
+          "opaque": 362,
+          "partialAlpha": 0,
+          "colors": 23,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            2,
+            25,
+            29
+          ],
+          "components4": [
+            362
+          ],
+          "components8": [
+            362
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 3,
+          "duration": 100,
+          "hash": "b47987965172e8612b2b2853d081d3826619d94ffd75ad861b092b4d2f901b14",
+          "opaque": 372,
+          "partialAlpha": 0,
+          "colors": 23,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            1,
+            25,
+            28
+          ],
+          "components4": [
+            372
+          ],
+          "components8": [
+            372
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 4,
+          "duration": 100,
+          "hash": "373d3e2a40a8a88d0ab54c3f6f4eaeef9ff06410b4545a855880ff7d7936880c",
+          "opaque": 374,
+          "partialAlpha": 0,
+          "colors": 23,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            1,
+            25,
+            28
+          ],
+          "components4": [
+            374
+          ],
+          "components8": [
+            374
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 5,
+          "duration": 100,
+          "hash": "15809b23adde6ae3af0512fb42289b969e094c98c42199575e9b7b6ea5eccd3e",
+          "opaque": 374,
+          "partialAlpha": 0,
+          "colors": 22,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            1,
+            25,
+            29
+          ],
+          "components4": [
+            374
+          ],
+          "components8": [
+            374
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 6,
+          "duration": 100,
+          "hash": "4704a0bb47f57f36c05d94beb61d9a37ed14e74cf95f9205e057af048fb4d2a2",
+          "opaque": 362,
+          "partialAlpha": 0,
+          "colors": 22,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            2,
+            25,
+            29
+          ],
+          "components4": [
+            362
+          ],
+          "components8": [
+            362
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 7,
+          "duration": 100,
+          "hash": "681d840448ef7f8c4ae593e091812fcd3731c2e266bba3cdb6f9e831f6667915",
+          "opaque": 372,
+          "partialAlpha": 0,
+          "colors": 22,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            1,
+            25,
+            28
+          ],
+          "components4": [
+            372
+          ],
+          "components8": [
+            372
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 8,
+          "duration": 100,
+          "hash": "d2dba1108b31a3d6721378644129862d4ab3bd2554aec1b2a0e4657abe6d452e",
+          "opaque": 374,
+          "partialAlpha": 0,
+          "colors": 23,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            1,
+            25,
+            28
+          ],
+          "components4": [
+            374
+          ],
+          "components8": [
+            374
+          ]
+        }
+      ]
+    },
+    "left": {
+      "frameCount": 9,
+      "layerCount": 20,
+      "boneCount": 16,
+      "bindingCount": 20,
+      "unboundLayerNames": [],
+      "distinctWalkFrames": 8,
+      "frames": [
+        {
+          "tag": "idle",
+          "index": 0,
+          "duration": 200,
+          "hash": "7daab93c726a4b11f5795116f14e886150e0216e4c614b170e190426043396cd",
+          "opaque": 258,
+          "partialAlpha": 0,
+          "colors": 20,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            1,
+            22,
+            30
+          ],
+          "components4": [
+            258
+          ],
+          "components8": [
+            258
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 1,
+          "duration": 100,
+          "hash": "4c85a26090221a71b213e45327601d6bbd0d3694339768542d22b3012e95b99b",
+          "opaque": 272,
+          "partialAlpha": 0,
+          "colors": 20,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            1,
+            22,
+            30
+          ],
+          "components4": [
+            272
+          ],
+          "components8": [
+            272
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 2,
+          "duration": 100,
+          "hash": "6975526a0be9383a84a1ceff2e55a5f2022a3cb308ce199204ab54122607c415",
+          "opaque": 257,
+          "partialAlpha": 0,
+          "colors": 20,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            2,
+            22,
+            30
+          ],
+          "components4": [
+            257
+          ],
+          "components8": [
+            257
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 3,
+          "duration": 100,
+          "hash": "e0d7b65ebfd79df0c36e24f485278b902befcd8656fd797e507b3810e3d10370",
+          "opaque": 258,
+          "partialAlpha": 0,
+          "colors": 19,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            1,
+            22,
+            30
+          ],
+          "components4": [
+            258
+          ],
+          "components8": [
+            258
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 4,
+          "duration": 100,
+          "hash": "ad310ed9a487ee55cbc8954842e1c3fa619a5c3ceb4422a4c9cb2034b2b38e4c",
+          "opaque": 263,
+          "partialAlpha": 0,
+          "colors": 21,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            1,
+            22,
+            30
+          ],
+          "components4": [
+            263
+          ],
+          "components8": [
+            263
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 5,
+          "duration": 100,
+          "hash": "719ffa468219175a5afb8ba8fdf15ea1b0a60526a0e5725c91080c42ad4875af",
+          "opaque": 269,
+          "partialAlpha": 0,
+          "colors": 22,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            1,
+            22,
+            30
+          ],
+          "components4": [
+            269
+          ],
+          "components8": [
+            269
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 6,
+          "duration": 100,
+          "hash": "0ba9bc98253f5f6edf8fa6a80ad2b315b11ad9f2e8997b95263b0f91e36da32f",
+          "opaque": 251,
+          "partialAlpha": 0,
+          "colors": 21,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            2,
+            22,
+            29
+          ],
+          "components4": [
+            251
+          ],
+          "components8": [
+            251
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 7,
+          "duration": 100,
+          "hash": "c2e6d9555c1e787e46d767bb871a83ae0fc570c71caf6e6ec1ecc2c69cbe7a03",
+          "opaque": 252,
+          "partialAlpha": 0,
+          "colors": 21,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            1,
+            22,
+            28
+          ],
+          "components4": [
+            252
+          ],
+          "components8": [
+            252
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 8,
+          "duration": 100,
+          "hash": "ca23151835d81a187711331ece55ddc4ecd23cbc5273d0b555ab56b2ae3dd4ef",
+          "opaque": 267,
+          "partialAlpha": 0,
+          "colors": 20,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            1,
+            22,
+            29
+          ],
+          "components4": [
+            267
+          ],
+          "components8": [
+            267
+          ]
+        }
+      ]
+    },
+    "right": {
+      "frameCount": 9,
+      "layerCount": 20,
+      "boneCount": 16,
+      "bindingCount": 20,
+      "unboundLayerNames": [],
+      "distinctWalkFrames": 8,
+      "frames": [
+        {
+          "tag": "idle",
+          "index": 0,
+          "duration": 200,
+          "hash": "fc2081f834826ad9d40a7551797462fffa530713075b4b264f4b3a0c82d27e00",
+          "opaque": 257,
+          "partialAlpha": 0,
+          "colors": 20,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            1,
+            22,
+            30
+          ],
+          "components4": [
+            257
+          ],
+          "components8": [
+            257
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 1,
+          "duration": 100,
+          "hash": "312d0d768ed40d648f4ad375da4d3e959fea140c70d5450db7c68d2acd358bbd",
+          "opaque": 271,
+          "partialAlpha": 0,
+          "colors": 22,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            1,
+            22,
+            30
+          ],
+          "components4": [
+            271
+          ],
+          "components8": [
+            271
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 2,
+          "duration": 100,
+          "hash": "c0eb3669f799f138c437f1f3ca9ff2fd3d7e8c6a4210ba958a9cbd2c9272997a",
+          "opaque": 253,
+          "partialAlpha": 0,
+          "colors": 22,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            2,
+            22,
+            29
+          ],
+          "components4": [
+            253
+          ],
+          "components8": [
+            253
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 3,
+          "duration": 100,
+          "hash": "e31bfefc076c7860682f0a804cdc9fddfdfaa6ec7a0365fe8399716f5d8087d0",
+          "opaque": 251,
+          "partialAlpha": 0,
+          "colors": 19,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            1,
+            22,
+            28
+          ],
+          "components4": [
+            251
+          ],
+          "components8": [
+            251
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 4,
+          "duration": 100,
+          "hash": "bc3edf5b34860266feb6acfdeedd12a87c9dd973a3718eb5abd59a7688e9c47f",
+          "opaque": 266,
+          "partialAlpha": 0,
+          "colors": 20,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            1,
+            22,
+            29
+          ],
+          "components4": [
+            266
+          ],
+          "components8": [
+            266
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 5,
+          "duration": 100,
+          "hash": "3b24068cb6a4f9246ad471a8296c14b3f87a978f03902e326f790fca95820336",
+          "opaque": 274,
+          "partialAlpha": 0,
+          "colors": 20,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            1,
+            22,
+            30
+          ],
+          "components4": [
+            274
+          ],
+          "components8": [
+            274
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 6,
+          "duration": 100,
+          "hash": "64b8db677fa5ccb184cb5be5b21e0670503b0a853d0a5c4ba1e70a3b8f5e45b3",
+          "opaque": 256,
+          "partialAlpha": 0,
+          "colors": 20,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            2,
+            22,
+            30
+          ],
+          "components4": [
+            256
+          ],
+          "components8": [
+            256
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 7,
+          "duration": 100,
+          "hash": "d8c2b9de19b453be6aeeb5efa6b9d0a1599bbec9b400a1dfea350838d522879c",
+          "opaque": 257,
+          "partialAlpha": 0,
+          "colors": 20,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            1,
+            22,
+            30
+          ],
+          "components4": [
+            257
+          ],
+          "components8": [
+            257
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 8,
+          "duration": 100,
+          "hash": "727e6843d10c7787772d20488c12d3aa25da81e774495ef835dfd49e09775678",
+          "opaque": 263,
+          "partialAlpha": 0,
+          "colors": 21,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            1,
+            22,
+            30
+          ],
+          "components4": [
+            263
+          ],
+          "components8": [
+            263
+          ]
+        }
+      ]
+    },
+    "up": {
+      "frameCount": 9,
+      "layerCount": 20,
+      "boneCount": 16,
+      "bindingCount": 20,
+      "unboundLayerNames": [],
+      "distinctWalkFrames": 8,
+      "frames": [
+        {
+          "tag": "idle",
+          "index": 0,
+          "duration": 200,
+          "hash": "b8b63c720d1469a4ef7259a47d2d34bcfa9fb5699a899b9aee2a8259f142072b",
+          "opaque": 363,
+          "partialAlpha": 0,
+          "colors": 18,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            1,
+            25,
+            28
+          ],
+          "components4": [
+            363
+          ],
+          "components8": [
+            363
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 1,
+          "duration": 100,
+          "hash": "c2a6b86f9eb11fffe37b0cf065ddd96a03ecdad1da5f9a205616f4f249271b01",
+          "opaque": 358,
+          "partialAlpha": 0,
+          "colors": 18,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            1,
+            25,
+            29
+          ],
+          "components4": [
+            358
+          ],
+          "components8": [
+            358
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 2,
+          "duration": 100,
+          "hash": "dafebda9f30c4bb7ebc621297739689e169a7bb6d5c48962625a328d6c0346e6",
+          "opaque": 351,
+          "partialAlpha": 0,
+          "colors": 16,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            2,
+            25,
+            28
+          ],
+          "components4": [
+            351
+          ],
+          "components8": [
+            351
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 3,
+          "duration": 100,
+          "hash": "aebb7031338cb07dbb5ec453b4648dff8cc4099f779217519b7664ca66fcd1bd",
+          "opaque": 350,
+          "partialAlpha": 0,
+          "colors": 18,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            1,
+            25,
+            28
+          ],
+          "components4": [
+            350
+          ],
+          "components8": [
+            350
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 4,
+          "duration": 100,
+          "hash": "d4807abdee02fb4f68fab7c6fbcb4dca4927da3130f2e01c9dfb5a547af52063",
+          "opaque": 354,
+          "partialAlpha": 0,
+          "colors": 18,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            1,
+            25,
+            28
+          ],
+          "components4": [
+            354
+          ],
+          "components8": [
+            354
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 5,
+          "duration": 100,
+          "hash": "d507475fbaab5909dae4575f9c2031e5ff6e6036b6c9b5f3f47aad97d7b0b9b7",
+          "opaque": 358,
+          "partialAlpha": 0,
+          "colors": 18,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            1,
+            25,
+            29
+          ],
+          "components4": [
+            358
+          ],
+          "components8": [
+            358
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 6,
+          "duration": 100,
+          "hash": "e22c66eaa73e5f4c969d58a0906c754ad1f847790df19cc5a3008315948755a4",
+          "opaque": 351,
+          "partialAlpha": 0,
+          "colors": 18,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            2,
+            25,
+            28
+          ],
+          "components4": [
+            351
+          ],
+          "components8": [
+            351
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 7,
+          "duration": 100,
+          "hash": "f767653a0df916b16b6db3c86862bafca20dbb79a78bd1b582653b6537cf0644",
+          "opaque": 350,
+          "partialAlpha": 0,
+          "colors": 16,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            1,
+            25,
+            28
+          ],
+          "components4": [
+            350
+          ],
+          "components8": [
+            350
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 8,
+          "duration": 100,
+          "hash": "d8bc11fd3e651e66cb7aa919e7151b622ec056f37744a68de0c6cd464a21cd16",
+          "opaque": 353,
+          "partialAlpha": 0,
+          "colors": 16,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            1,
+            25,
+            28
+          ],
+          "components4": [
+            353
+          ],
+          "components8": [
+            353
+          ]
+        }
+      ]
+    },
+    "down-left": {
+      "frameCount": 9,
+      "layerCount": 20,
+      "boneCount": 16,
+      "bindingCount": 20,
+      "unboundLayerNames": [],
+      "distinctWalkFrames": 8,
+      "frames": [
+        {
+          "tag": "idle",
+          "index": 0,
+          "duration": 200,
+          "hash": "a5931912d0b280bba7fc4e13ad6dae98412a27c55c0a993b42beb115dfeafb1c",
+          "opaque": 337,
+          "partialAlpha": 0,
+          "colors": 22,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            1,
+            22,
+            30
+          ],
+          "components4": [
+            337
+          ],
+          "components8": [
+            337
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 1,
+          "duration": 100,
+          "hash": "465836ea7b24e1025f8e794f1e46a54bcd12dbebee3fc617c382a7c4e0f885c0",
+          "opaque": 349,
+          "partialAlpha": 0,
+          "colors": 23,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 2
+          },
+          "bounds": [
+            8,
+            1,
+            24,
+            31
+          ],
+          "components4": [
+            349
+          ],
+          "components8": [
+            349
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 2,
+          "duration": 100,
+          "hash": "81cafdffbcb56012f8e6933b42a731755cec3e9fee13f574fe84bbf2741f7445",
+          "opaque": 337,
+          "partialAlpha": 0,
+          "colors": 22,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 2
+          },
+          "bounds": [
+            8,
+            2,
+            23,
+            31
+          ],
+          "components4": [
+            337
+          ],
+          "components8": [
+            337
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 3,
+          "duration": 100,
+          "hash": "83b9b65a37fc93d7ecba762931670e3274a63e47e0af7cc7378a2e8703267dc6",
+          "opaque": 340,
+          "partialAlpha": 0,
+          "colors": 23,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            1,
+            22,
+            30
+          ],
+          "components4": [
+            340
+          ],
+          "components8": [
+            340
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 4,
+          "duration": 100,
+          "hash": "9a75bb3c4b7999cd7b073193dd07dd7948c92355984e759d6a1ab7b9665fde73",
+          "opaque": 326,
+          "partialAlpha": 0,
+          "colors": 23,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            1,
+            22,
+            30
+          ],
+          "components4": [
+            326
+          ],
+          "components8": [
+            326
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 5,
+          "duration": 100,
+          "hash": "8c3963e2b5868c46ca72ea4511cfdb799494fbb9f9a0ac3cc57eddb1563b0646",
+          "opaque": 327,
+          "partialAlpha": 0,
+          "colors": 22,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            1,
+            22,
+            30
+          ],
+          "components4": [
+            327
+          ],
+          "components8": [
+            327
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 6,
+          "duration": 100,
+          "hash": "facdccc851c4f3b8912d7509a75cab2c60b9efff68d90b6e56e9cfc82c814a6b",
+          "opaque": 317,
+          "partialAlpha": 0,
+          "colors": 22,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            2,
+            22,
+            29
+          ],
+          "components4": [
+            317
+          ],
+          "components8": [
+            317
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 7,
+          "duration": 100,
+          "hash": "9468dbf37bd960003c4b13d3bdbde442b7fc31fa1f4b6a51300945d1696a9a70",
+          "opaque": 336,
+          "partialAlpha": 0,
+          "colors": 23,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            1,
+            22,
+            29
+          ],
+          "components4": [
+            336
+          ],
+          "components8": [
+            336
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 8,
+          "duration": 100,
+          "hash": "a6eb9f3c8d86ba5dca18c399efe1a0eda7de80670c79e713838e6c12a687844c",
+          "opaque": 341,
+          "partialAlpha": 0,
+          "colors": 23,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            1,
+            23,
+            30
+          ],
+          "components4": [
+            341
+          ],
+          "components8": [
+            341
+          ]
+        }
+      ]
+    },
+    "down-right": {
+      "frameCount": 9,
+      "layerCount": 20,
+      "boneCount": 16,
+      "bindingCount": 20,
+      "unboundLayerNames": [],
+      "distinctWalkFrames": 8,
+      "frames": [
+        {
+          "tag": "idle",
+          "index": 0,
+          "duration": 200,
+          "hash": "fcbfdebd5ab9aedfa8c70ef147cf449c48ccddfc04278b0c022ffbe869e8b7f9",
+          "opaque": 336,
+          "partialAlpha": 0,
+          "colors": 22,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            1,
+            24,
+            30
+          ],
+          "components4": [
+            336
+          ],
+          "components8": [
+            336
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 1,
+          "duration": 100,
+          "hash": "06fd56995e1290de51298a3d2c2f346346b58c5960bfc2ce25888d5a18e7def6",
+          "opaque": 330,
+          "partialAlpha": 0,
+          "colors": 21,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            1,
+            24,
+            30
+          ],
+          "components4": [
+            330
+          ],
+          "components8": [
+            330
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 2,
+          "duration": 100,
+          "hash": "3c5fcba89f1935fc4d5f49046ae820119ba3c09df313ada737a7f18f390d03e7",
+          "opaque": 318,
+          "partialAlpha": 0,
+          "colors": 22,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            2,
+            24,
+            29
+          ],
+          "components4": [
+            318
+          ],
+          "components8": [
+            318
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 3,
+          "duration": 100,
+          "hash": "bc69b182f5c0a154b4418004bdaed6816c7033f9d8ad5a4b80c9a334cabdd831",
+          "opaque": 336,
+          "partialAlpha": 0,
+          "colors": 23,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            1,
+            24,
+            29
+          ],
+          "components4": [
+            336
+          ],
+          "components8": [
+            336
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 4,
+          "duration": 100,
+          "hash": "a0e82411e257d94666b578ef11a3523c4a3374f3b0b924eb53e19aa25a2744fe",
+          "opaque": 343,
+          "partialAlpha": 0,
+          "colors": 23,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            1,
+            25,
+            30
+          ],
+          "components4": [
+            343
+          ],
+          "components8": [
+            343
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 5,
+          "duration": 100,
+          "hash": "8efc842834916a94e862ba9458ae479f911bdfca9c6dc6ac58fa986c7671f782",
+          "opaque": 350,
+          "partialAlpha": 0,
+          "colors": 23,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 2
+          },
+          "bounds": [
+            9,
+            1,
+            25,
+            31
+          ],
+          "components4": [
+            350
+          ],
+          "components8": [
+            350
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 6,
+          "duration": 100,
+          "hash": "b1ce12e69d7e44af8bb2546fb90c21b37c3d019f61f0bccb5a6490dc97423346",
+          "opaque": 337,
+          "partialAlpha": 0,
+          "colors": 23,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 2
+          },
+          "bounds": [
+            10,
+            2,
+            25,
+            31
+          ],
+          "components4": [
+            337
+          ],
+          "components8": [
+            337
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 7,
+          "duration": 100,
+          "hash": "895bf887efccc2b041f70f538ac63d8b0453ef217818ff692d9eee1f66358aa4",
+          "opaque": 340,
+          "partialAlpha": 0,
+          "colors": 22,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            1,
+            24,
+            30
+          ],
+          "components4": [
+            340
+          ],
+          "components8": [
+            340
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 8,
+          "duration": 100,
+          "hash": "8c924092c99f8366837866b42d4a6751ad6a2127d186924cd61ec9219e7e1e1c",
+          "opaque": 325,
+          "partialAlpha": 0,
+          "colors": 22,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            1,
+            24,
+            30
+          ],
+          "components4": [
+            325
+          ],
+          "components8": [
+            325
+          ]
+        }
+      ]
+    },
+    "up-left": {
+      "frameCount": 9,
+      "layerCount": 20,
+      "boneCount": 16,
+      "bindingCount": 20,
+      "unboundLayerNames": [],
+      "distinctWalkFrames": 8,
+      "frames": [
+        {
+          "tag": "idle",
+          "index": 0,
+          "duration": 200,
+          "hash": "84f25814db8e4d0ee63b98e195b8b0fb5e99da5ddffaeaf4e0390242e31c1abf",
+          "opaque": 302,
+          "partialAlpha": 0,
+          "colors": 19,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            1,
+            22,
+            29
+          ],
+          "components4": [
+            302
+          ],
+          "components8": [
+            302
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 1,
+          "duration": 100,
+          "hash": "4019865c3bfb4b2a966710a8a03c54a3d21a3b2b803742c8c55a56afa5faa202",
+          "opaque": 284,
+          "partialAlpha": 0,
+          "colors": 18,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            9,
+            1,
+            22,
+            28
+          ],
+          "components4": [
+            284
+          ],
+          "components8": [
+            284
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 2,
+          "duration": 100,
+          "hash": "ff4582eeb6e67f770fb56ed0e647a43f49446c648f30c9a6aa71dc3217f17720",
+          "opaque": 280,
+          "partialAlpha": 0,
+          "colors": 16,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            2,
+            22,
+            29
+          ],
+          "components4": [
+            280
+          ],
+          "components8": [
+            280
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 3,
+          "duration": 100,
+          "hash": "8442363a7ab46202ed8e750886b3b9ac0d77003615be13200bc8cbaf90b3165b",
+          "opaque": 294,
+          "partialAlpha": 0,
+          "colors": 18,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            9,
+            1,
+            22,
+            29
+          ],
+          "components4": [
+            294
+          ],
+          "components8": [
+            294
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 4,
+          "duration": 100,
+          "hash": "c34c13911239bd6b1488a632d09c133ee476f29ba094fbc68774926b09a96b6d",
+          "opaque": 300,
+          "partialAlpha": 0,
+          "colors": 19,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            1,
+            23,
+            29
+          ],
+          "components4": [
+            300
+          ],
+          "components8": [
+            300
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 5,
+          "duration": 100,
+          "hash": "899cb6bba116e0ad74d838fbc1603a93650e9339ce801a334faa2b1231f33f06",
+          "opaque": 314,
+          "partialAlpha": 0,
+          "colors": 19,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            1,
+            24,
+            30
+          ],
+          "components4": [
+            314
+          ],
+          "components8": [
+            314
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 6,
+          "duration": 100,
+          "hash": "b47acfe373e73bfc6653023ab5887035ae390302adfd2f63c5fe43350f975da2",
+          "opaque": 299,
+          "partialAlpha": 0,
+          "colors": 19,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            8,
+            2,
+            23,
+            29
+          ],
+          "components4": [
+            299
+          ],
+          "components8": [
+            299
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 7,
+          "duration": 100,
+          "hash": "dc9fa4ca61a17e7d0d78e079fafddc6a165237ac33292f7351f01dea6029085b",
+          "opaque": 297,
+          "partialAlpha": 0,
+          "colors": 18,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            9,
+            1,
+            22,
+            28
+          ],
+          "components4": [
+            297
+          ],
+          "components8": [
+            297
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 8,
+          "duration": 100,
+          "hash": "41cd5d463de0e0504b9ffc0f8d229fd964af0a661f9274718fffd3b7ef791ca3",
+          "opaque": 286,
+          "partialAlpha": 0,
+          "colors": 17,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            9,
+            1,
+            22,
+            28
+          ],
+          "components4": [
+            286
+          ],
+          "components8": [
+            286
+          ]
+        }
+      ]
+    },
+    "up-right": {
+      "frameCount": 9,
+      "layerCount": 20,
+      "boneCount": 16,
+      "bindingCount": 20,
+      "unboundLayerNames": [],
+      "distinctWalkFrames": 8,
+      "frames": [
+        {
+          "tag": "idle",
+          "index": 0,
+          "duration": 200,
+          "hash": "a954ef9916e950740d2f13c9ca895211d4b64ff7e7a46dcd70f39b01a0111beb",
+          "opaque": 304,
+          "partialAlpha": 0,
+          "colors": 19,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            1,
+            23,
+            29
+          ],
+          "components4": [
+            304
+          ],
+          "components8": [
+            304
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 1,
+          "duration": 100,
+          "hash": "2bbad5d0f2292f2055687ce2b453fa8f1f6629f856c780b1edf739c391e55f24",
+          "opaque": 313,
+          "partialAlpha": 0,
+          "colors": 18,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            9,
+            1,
+            25,
+            30
+          ],
+          "components4": [
+            313
+          ],
+          "components8": [
+            313
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 2,
+          "duration": 100,
+          "hash": "f205cbd2a858e9b43d827b9d7ec5201da01176574103f7dcc01e09f678205bdb",
+          "opaque": 301,
+          "partialAlpha": 0,
+          "colors": 19,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            2,
+            25,
+            29
+          ],
+          "components4": [
+            301
+          ],
+          "components8": [
+            301
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 3,
+          "duration": 100,
+          "hash": "77bab7da61b22f44516edc7c6856a84b540e01f58dcb7087446facf396ef7080",
+          "opaque": 300,
+          "partialAlpha": 0,
+          "colors": 19,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            1,
+            24,
+            28
+          ],
+          "components4": [
+            300
+          ],
+          "components8": [
+            300
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 4,
+          "duration": 100,
+          "hash": "8b3109d3545eb816ad335e313e9587eedd1515a8cb31776877796eb8146d91ed",
+          "opaque": 285,
+          "partialAlpha": 0,
+          "colors": 18,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            1,
+            23,
+            28
+          ],
+          "components4": [
+            285
+          ],
+          "components8": [
+            285
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 5,
+          "duration": 100,
+          "hash": "3ab9803b8084a119a775411dfd90bb083f789187d8daf0c7f3c7c21c9f505d15",
+          "opaque": 284,
+          "partialAlpha": 0,
+          "colors": 17,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            1,
+            23,
+            28
+          ],
+          "components4": [
+            284
+          ],
+          "components8": [
+            284
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 6,
+          "duration": 100,
+          "hash": "a722f8ec2e1960fb5e8537e5088dc17441561da453de16b03f73ee90ac6e1c6c",
+          "opaque": 282,
+          "partialAlpha": 0,
+          "colors": 18,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            2,
+            23,
+            29
+          ],
+          "components4": [
+            282
+          ],
+          "components8": [
+            282
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 7,
+          "duration": 100,
+          "hash": "7d39e88043d2728b331ab5201e243c98b631c4e33a22bf86928f4b9407e22d20",
+          "opaque": 296,
+          "partialAlpha": 0,
+          "colors": 18,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            1,
+            24,
+            29
+          ],
+          "components4": [
+            296
+          ],
+          "components8": [
+            296
+          ]
+        },
+        {
+          "tag": "walk",
+          "index": 8,
+          "duration": 100,
+          "hash": "924f147ea3d70a742af22ba52dc1d0deebddad0e605737b34bec674daaf7f2ea",
+          "opaque": 301,
+          "partialAlpha": 0,
+          "colors": 19,
+          "edge": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "bounds": [
+            10,
+            1,
+            25,
+            29
+          ],
+          "components4": [
+            301
+          ],
+          "components8": [
+            301
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -14,6 +14,7 @@ for d,r in proof['records'].items():
  vis={l['name']:l['visible'] for l in r['layers']}
  assert vis['Hair'] and vis['Bag'] and not vis['Hat'] and not vis['Hair Copper Bob'] and not vis['Hair Ash Braid']
  assert len(r['frames'])==9 and len(r['hatProof'])==9 and r['bagToggleVerified']
+ assert set(r['modulePadding'])=={'Hair','Hair Copper Bob','Hair Ash Braid','Hat','Bag'} and all(len(v)==9 and all(x['padding']>=1 for x in v) for v in r['modulePadding'].values())
  assert set(r['hairProof'])=={'Hair Copper Bob','Hair Ash Braid'} and all(len(v)==9 for v in r['hairProof'].values())
  assert len({f['hash'] for f in r['frames'][1:]})==8
  prev={};face=None
@@ -51,6 +52,6 @@ with zipfile.ZipFile(p/'woman-directional.zip') as z:
 for scale in [1,4]:
  im=Image.open(p/f'woman-walk-{scale}x.gif');assert im.n_frames==8
  for i in range(im.n_frames):im.seek(i);assert im.info['duration']==100
-result={'nativeFrames':frames,'atlasExactFrames':72,'visiblePlanted':visible,'allPlanted':planted,'unknownPlanted':planted-visible,'maxAdjacentVisibleDrift':drift,'adjacentVisibleComparisons':comparisons,'hairAlternativeToggleFrames':144,'hatToggleFrames':72,'bagToggleFrames':72,'rigidFaceMarkers':True,'gifFrames':8,'gifDurationMs':800}
+result={'nativeFrames':frames,'atlasExactFrames':72,'visiblePlanted':visible,'allPlanted':planted,'unknownPlanted':planted-visible,'maxAdjacentVisibleDrift':drift,'adjacentVisibleComparisons':comparisons,'hairAlternativeToggleFrames':144,'actualPaddedModuleFrames':360,'minimumModulePadding':min(x['padding'] for r in proof['records'].values() for v in r['modulePadding'].values() for x in v),'hatToggleFrames':72,'bagToggleFrames':72,'rigidFaceMarkers':True,'gifFrames':8,'gifDurationMs':800}
 (p/'qa.json').write_text(json.dumps(result,indent=2)+'\n')
 print(result)

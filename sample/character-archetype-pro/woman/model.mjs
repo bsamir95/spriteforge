@@ -15,7 +15,7 @@ const rows={
  hairSide:[10,1,['....ooooo....','..oodhhhdoo..','.odhbbhhhddo.','odhbbhhhhhddo','odhbhdhhhhdo.','odhbhdo..od..','odhddo.......','odhdo........','odhdho.......','odhdho.......','.odhho.......','.odhdo.......','..odo........','...oo........']],
  hairDiag:[10,1,['....ooooo....','..oodhhhdoo..','.odhbbhhhddo.','odhbbhhhhhhdo','odhbhddhhhdo.','odhdo...ohdo.','odho.....odo.','odho......odo','odho......oddo','.odh.......ohdo','.odo.......ohdo','...........odo.','............oo.']],
  hairBack:[10,1,['....ooooo....','..oodhhhdoo..','.odhbbhhhddo.','odhbbhhhhhhdo','odhbhhhhhhhdo','odhbhhhhhhddo','odhbhhhhhhhdo','odhbhhhhhhddo','.odhbhhhhddo.','.odhbhhhhddo.','..odhbhhddo..','..odhbhhddo..','...odhddo....','....odo......']],
- hairBackDiag:[10,1,['....ooooo....','..oodhhhdoo..','.odhbbhhhddo.','odhbbhhhhhhdo','odhbhhhhhhhdo','odhbhhhhhhddo','odhbhhhhddo..','odhbhhhddo...','.odhbhhddo...','.odhbhhddo...','..odhbhddo...','..odhbhdo....','...odddo.....','....odo......']],
+ hairBackDiag:[10,1,['....ooooo....','...odhhhdo...','.odhbbhhhdo..','odhbbhhhhhdo.','odhbhhhhhhhdo','odhbhhhhhhddo','odhbhhhhddo..','odhbhhhddo...','.odhbhhddo...','.odhbhhddo...','..odhbhddo...','..odhbhdo....','...odddo.....','....odo......']],
  torsoFront:[10,12,['....gggg....','..gGCCvggo..','.gGvCCmvvggo','.gGvvmmmvggo','.gGvmmmmvggo','..gvmmmmggo.','..gbtybbggo.','.gGvvmmmvggo','ogGvvmmmvvgo','ogGvmmmvvmgo','ogvmmmmmmvgo','.oggggggggo.']],
  torsoBack:[10,12,['....gggg....','..gGvvvggo..','.gGvvmmvvggo','.gGvvmmmvggo','.gGvmmmmvggo','..gvmmmmggo.','..gbbbbhggo.','.gGvvmmmvggo','ogGvvmmmvvgo','ogGvmmmvvmgo','ogvmmmmmmvgo','.oggggggggo.']],
  torsoSide:[12,12,['..gggg...','.gGCCvgo.','ogGCCvmgo','ogGvmmmgo','ogvmmmmgo','.gvmvmggo','.gbtybggo','ogGvvmmgo','ogGvmmmgo','ogvmmvmgo','ogvmmmmgo','.ogggggo.']],
@@ -46,6 +46,9 @@ export function art(d,physical=canonical,{hairColor='chestnut',hairStyle='braid'
  layers.Head=mapRows(faceTemplate(d),d,headDX,headDY,p,outside,'Head')
  let hair=hairTemplate(d)
  if(hairStyle==='bob'){hair=[hair[0],hair[1],hair[2].slice(0,d.startsWith('up')?10:9)]}
+ // Visibility variants require native padding: shorten one top cap row,
+ // never move the head/eye or change rig coordinates.
+ hair=[hair[0],hair[1]+1,hair[2].slice(1)]
  layers.Hair=mapRows(hair,d,headDX,headDY,hp,outside,'Hair')
  const headMarkers={},faceLandmarks=projectRig(directionYaw[d],canonical).landmarks
  // One bounded face-window correction: retain the silhouette, but clear
@@ -71,9 +74,10 @@ export function art(d,physical=canonical,{hairColor='chestnut',hairStyle='braid'
  if(d==='up'||d.startsWith('up-')){const rearHair=hairTemplate(d),common=mapRows([rearHair[0],rearHair[1],rearHair[2].slice(0,10)],d,headDX,headDY,hp,outside,'Head rear coverage');for(const i of layers.Head.keys())if(!common.has(i))layers.Head.delete(i)}
  layers.Torso=mapRows(torsoTemplate(d),d,torsoDX,torsoDY,p,outside,'Torso')
  layers.Bag=bag?mapRows(d==='right'||d==='left'?rows.bagSide:d.startsWith('up')?rows.bagBack:rows.bagFront,d,torsoDX,torsoDY,p,outside,'Bag'):new Map()
- layers.Hat=hat?mapRows(rows.hat,d,headDX,headDY,p,outside,'Hat'):new Map()
+ layers.Hat=hat?mapRows([rows.hat[0],rows.hat[1]+1,rows.hat[2].slice(1)],d,headDX,headDY,p,outside,'Hat'):new Map()
  // Place satchel above tunic but behind near limb; hat follows head.
  const order=[...q.order];order.splice(order.indexOf('Torso')+1,0,'Bag');order.push('Hat')
+ for(const name of ['Hair','Hat','Bag'])for(const i of layers[name].keys()){const x=i%32,y=Math.floor(i/32);if(x<1||x>30||y<1||y>30)throw Error('module must keep one native padding pixel '+d+' '+name+' '+x+','+y)}
  const b=board(layers,order)
  const eyes=[...b.composite].filter(([,v])=>v.c===p.eye).map(([i])=>i).sort((a,b)=>a-b)
  const expected=Object.entries(headMarkers).filter(([k])=>k.endsWith('eye')).map(([,m])=>m.native[1]*32+m.native[0]).sort((a,b)=>a-b)

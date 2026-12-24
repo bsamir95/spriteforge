@@ -17,3 +17,13 @@ Universal 3D deformasiya və bütün mümkün animasiyalarda clipping
 yoxluğu barədə iddia yoxdur; mövcud diagonal source-da bəzi
 tam çəkilən piksellər aşağı canvas sərhədinə toxunur,
 heç bir piksel canvas xaricində nəzərdə tutulmayıb.
+
+## V2 lokal vizual cilalama
+
+V1 8971ef4 checkpoint-də qorunur. Daha iri native yaşıl ton
+klasterləri, aydın qaş/göz və çənə, ön/45° iki diş və yan
+burun, yığcam çiyin səthi. 72/72 actual frame və pose yoxlanılıb;
+heç bir kadr V1 native bounding box-ından çıxmır.
+V1–V2 müqayisəsi v1-v2-labelled.png, ölçülər v2-shape-qa.json.
+Təkrar yoxlama: python sample/character-archetype-pro/orc/visual-v2-check.py.
+Yeni frame, sürət, anchor və ayaq həndəsəsi yoxdur.
