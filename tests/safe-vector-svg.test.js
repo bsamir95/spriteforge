@@ -88,6 +88,12 @@ test('portable import rejects hash-correct hostile vector blobs atomically, incl
       assert.equal(r.ok,false,name)
       assert.match(r.error.message,/Unsafe or invalid vector SVG blob/,name)
       assert.deepEqual(counts(dest),before,name)
+      // New compressed archives must enforce exactly the same SVG boundary.
+      const v2={...a,version:2,encoding:'deflate-raw',blobs:Object.fromEntries(Object.entries(a.blobs).map(([k,v])=>[k,deflateRawSync(Buffer.from(v,'base64')).toString('base64')]))}
+      const compressed=dest.call('project.import_file',{data:Buffer.from(JSON.stringify(v2)).toString('base64')})
+      assert.equal(compressed.ok,false,name+' v2')
+      assert.match(compressed.error.message,/Unsafe or invalid vector SVG blob/,name+' v2')
+      assert.deepEqual(counts(dest),before,name+' v2')
     }
     const imported=call(dest,'project.import_file',{data:Buffer.from(JSON.stringify(archive)).toString('base64')})
     assert.equal(call(dest,'export.svg',{projectId:imported.id,assetId}).data,call(source,'export.svg',{projectId,assetId}).data)
