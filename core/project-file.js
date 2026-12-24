@@ -3,6 +3,7 @@ import { inflateRawSync } from 'node:zlib'
 import { register, z, id, label, size, clipFields, attachmentFields, ikTarget } from './registry.js'
 import { uid, digest } from './store.js'
 import { check } from './raster.js'
+import { validateVectorSvg, MAX_VECTOR_BYTES } from './safe-vector-svg.js'
 import { validateClips } from './clip-edit.js'
 import { validateAttachments } from './layer-placement.js'
 import { orderedIkChains } from './skeleton.js'
@@ -307,8 +308,9 @@ export function exportProjectFile(p, db, selection) {
   for (const [key, length] of required) {
     const row = db.prepare('SELECT data FROM blobs WHERE id=?').get(key)
     check(row, 'Missing project blob')
-    const data = inflateRawSync(row.data, { maxOutputLength: length || 4000000 })
+    const data = inflateRawSync(row.data, { maxOutputLength: length || MAX_VECTOR_BYTES })
     check((!length || data.length === length) && digest(data) === key, 'Invalid project blob')
+    if(!length)validateVectorSvg(data)
     if(protectedKeys.has(key))validateProtectedMask(data)
     if(materialKeys.has(key))validateMaterialMask(data)
     total += data.length
@@ -371,12 +373,13 @@ register(
       check(
         total <= 12000000 &&
           (!length || data.length === length) &&
-          (length || data.length <= 4000000) &&
+          (length || data.length <= MAX_VECTOR_BYTES) &&
           digest(data) === key,
         'Invalid project blob',
       )
+      if(!length)validateVectorSvg(data)
       if(protectedKeys.has(key))validateProtectedMask(data)
-    if(materialKeys.has(key))validateMaterialMask(data)
+      if(materialKeys.has(key))validateMaterialMask(data)
       c.store.put({ data })
     }
     p.id = uid()

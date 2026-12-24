@@ -1,4 +1,5 @@
 import { inflateRawSync } from 'node:zlib'
+import { validateVectorSvg, MAX_VECTOR_BYTES } from './safe-vector-svg.js'
 import {
   register,
   tools,
@@ -355,7 +356,7 @@ register(
     return { ...update(a, [l.id]), layerId: l.id }
   },
 )
-const xml = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;')
+const xml = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 register(
   'export.svg',
   'Export vector layers as grouped SVG paths. Edited raster tracks, masks and painterly styles are embedded as PNG with a layer report.',
@@ -371,6 +372,7 @@ register(
     const layers = [],
       width = a.width,
       height = a.height
+    check(Number.isInteger(width)&&width>=1&&width<=2048&&Number.isInteger(height)&&height>=1&&height<=2048,'Invalid SVG canvas dimensions')
     const raster = (b) =>
       `<image width="${width}" height="${height}" href="data:image/png;base64,${png(b).toString('base64')}"/>`
     let content = ''
@@ -382,13 +384,16 @@ register(
         if (!l.visible) continue
         const vector = l.vector && !l.mask && (over.pixels || l.pixels) === l.vector.original
         const op = l.opacity * (over.opacity ?? 1)
+        check(/^[A-Za-z0-9_-]{1,64}$/.test(l.id)&&Number.isFinite(op)&&op>=0&&op<=1,'Invalid SVG layer metadata')
         let body
         if (vector) {
-          let row = store.db.prepare('SELECT data FROM blobs WHERE id=?').get(l.vector.blob)
-          body = inflateRawSync(row.data)
-            .toString()
-            .replaceAll('id="', 'id="l' + l.id + '-')
-            .replaceAll('url(#', 'url(#l' + l.id + '-')
+          check(Number.isFinite(x) && Number.isFinite(y),
+            'Invalid vector layer placement')
+          const row = store.db.prepare('SELECT data FROM blobs WHERE id=?').get(l.vector.blob)
+          check(row,'Missing vector SVG blob')
+          const data=inflateRawSync(row.data,{maxOutputLength:MAX_VECTOR_BYTES})
+          check(digest(data)===l.vector.blob,'Invalid vector SVG blob')
+          body = validateVectorSvg(data,{prefix:'l'+l.id+'-'})
           body = `<g transform="translate(${x} ${y})">${body}</g>`
         } else body = raster(store.render(a, o.frame, l.id))
         content += `<g id="layer-${l.id}" opacity="${op}"><title>${xml(l.name)}</title>${body}</g>`
