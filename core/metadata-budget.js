@@ -7,7 +7,7 @@ import { check } from './raster.js'
 export const metadataLimits=Object.freeze({
   description:8192,license:256,provenance:16384,notes:8192,secondary:512,
   rulesBytes:65536,rulesDepth:16,rulesNodes:4096,rulesEntries:256,rulesKeyBytes:128,
-  projectBytes:4*1024*1024,
+  projectBytes:4*1024*1024,documentBytes:12*1024*1024,
 })
 const bytes=value=>Buffer.byteLength(value,'utf8')
 const own=(value,key)=>value!=null&&Object.hasOwn(value,key)
@@ -87,6 +87,44 @@ function safeDoc(p){
   return doc
 }
 
+// A native animation matrix stores many repeated, product-owned frame
+// encodings. Count the complete document against a separate hard budget, and
+// discount ONLY known exact encodings from the free/extension metadata cap.
+// Unknown fields inside a structured encoding disqualify that whole field;
+// they never become an unrestricted passthrough bucket.
+const nativeId=v=>typeof v==='string'&&/^[a-zA-Z0-9_-]{1,64}$/.test(v)&&v!=='__proto__'
+const finite=v=>typeof v==='number'&&Number.isFinite(v)
+const pair=v=>Array.isArray(v)&&v.length===2&&Object.keys(v).length===2&&keysAre(v,['0','1'])&&v.every(finite)
+const keysAre=(value,allowed)=>Object.keys(value).every(k=>allowed.includes(k))
+const idsOf=(rows,max)=>Array.isArray(rows)&&rows.length<=max?new Set(rows.map(x=>x?.id).filter(nativeId)):new Set()
+const exactRecord=(v,ids,max,valid)=>plain(v)&&Object.keys(v).length<=max&&
+  Object.entries(v).every(([id,value])=>ids.has(id)&&valid(value))
+const optionalFinite=(obj,keys)=>plain(obj)&&keysAre(obj,keys)&&Object.values(obj).every(finite)
+const nativePose=(v,ids)=>exactRecord(v,ids,128,value=>optionalFinite(value,['x','y','degrees']))
+const nativeTargets=(v,chains,bones)=>exactRecord(v,chains,64,target=>pair(target)||
+  plain(target)&&keysAre(target,['boneId','offset','align'])&&bones.has(target.boneId)&&pair(target.offset)&&
+  (!own(target,'align')||typeof target.align==='boolean'))
+const nativeOrder=(v,layers)=>Array.isArray(v)&&v.length<=256&&Object.keys(v).length===v.length&&new Set(v).size===v.length&&Array.from(v).every(id=>layers.has(id))
+const nativeOverride=value=>plain(value)&&keysAre(value,['pixels','celLink','x','y','opacity'])&&
+  Object.entries(value).every(([key,v])=>key==='pixels'?typeof v==='string'&&/^[a-f0-9]{64}$/.test(v):
+    key==='celLink'?nativeId(v):key==='opacity'?finite(v)&&v>=0&&v<=1:finite(v))
+export function projectMetadataUsage(p,doc=safeDoc(p)){
+  let structuredBytes=0
+  for(const a of Object.values(p.assets??{})){
+    if(!Array.isArray(a?.frames)||a.frames.length>240)continue
+    const layers=idsOf(a.layers,256),bones=idsOf(a.skeleton?.bones,128),chains=idsOf(a.skeleton?.chains,64)
+    for(const f of a.frames){
+      if(!plain(f))continue
+      if(nativePose(f.bonePose,bones))structuredBytes+=bytes(JSON.stringify(f.bonePose))
+      if(nativeTargets(f.ikTargets,chains,bones))structuredBytes+=bytes(JSON.stringify(f.ikTargets))
+      if(nativeOrder(f.layerOrder,layers))structuredBytes+=bytes(JSON.stringify(f.layerOrder))
+      if(exactRecord(f.overrides,layers,256,nativeOverride))structuredBytes+=bytes(JSON.stringify(f.overrides))
+    }
+  }
+  const documentBytes=bytes(doc)
+  return {metadataBytes:Math.max(0,documentBytes-structuredBytes),documentBytes,structuredBytes}
+}
+
 // Raw import preflight runs before schema parse, blob insertion, rendering,
 // or normalization. Historic v1 size cap already bounds legacy metadata.
 export function validateImportedProjectMetadata(p,{legacy=false}={}){
@@ -113,15 +151,19 @@ export function validateImportedProjectMetadata(p,{legacy=false}={}){
     const soft=problem(v,field.name)
     if(soft){check(legacy,field.path+': '+soft,'METADATA_LIMIT');addWarning(field.path+': '+soft)}
   }
-  const doc=safeDoc(p),count=bytes(doc)
-  if(count>metadataLimits.projectBytes){
+  const doc=safeDoc(p),usage=projectMetadataUsage(p,doc)
+  if(usage.metadataBytes>metadataLimits.projectBytes){
     check(legacy,'Project metadata exceeds '+metadataLimits.projectBytes+' UTF-8 bytes','METADATA_LIMIT')
     addWarning('Project metadata exceeds '+metadataLimits.projectBytes+' UTF-8 bytes; reduce metadata before growing this project.')
   }
+  if(usage.documentBytes>metadataLimits.documentBytes){
+    check(legacy,'Project document exceeds '+metadataLimits.documentBytes+' UTF-8 bytes','METADATA_LIMIT')
+    addWarning('Project document exceeds '+metadataLimits.documentBytes+' UTF-8 bytes; reduce its size before growing this project.')
+  }
   // Never permit a v1 document beyond the historical serialized file ceiling,
   // even if called directly on an already-decoded document.
-  check(!legacy||count<=18000000,'Legacy project metadata exceeds the 18 MB file limit','METADATA_LIMIT')
-  return warningCount?{count:warningCount,messages:warnings,metadataBytes:count,limitBytes:metadataLimits.projectBytes}:undefined
+  check(!legacy||usage.documentBytes<=18000000,'Legacy project metadata exceeds the 18 MB file limit','METADATA_LIMIT')
+  return warningCount?{count:warningCount,messages:warnings,...usage,limitBytes:metadataLimits.projectBytes,documentLimitBytes:metadataLimits.documentBytes}:undefined
 }
 
 // Final write preflight against actual document bytes. Prior document is read
@@ -144,10 +186,15 @@ export function serializeProjectMetadata(p,{previousDoc,legacyMetadata=false}={}
     const old=previous(),container=field.assetId===undefined?old?.style:old?.assets?.[field.assetId]
     check(own(container,field.name)&&isDeepStrictEqual(container[field.name],value),field.path+': '+issue,'METADATA_LIMIT')
   }
-  const doc=safeDoc(p),size=bytes(doc)
-  if(size>metadataLimits.projectBytes){
-    previous()
-    check(priorDoc&&size<=bytes(priorDoc),'Project metadata exceeds '+metadataLimits.projectBytes+' UTF-8 bytes. Reduce metadata before adding more.','METADATA_LIMIT')
+  const doc=safeDoc(p),usage=projectMetadataUsage(p,doc)
+  if(usage.metadataBytes>metadataLimits.projectBytes||usage.documentBytes>metadataLimits.documentBytes){
+    const old=previous(),oldUsage=old?projectMetadataUsage(old,priorDoc):null
+    if(usage.metadataBytes>metadataLimits.projectBytes)
+      check(oldUsage&&usage.metadataBytes<=oldUsage.metadataBytes&&usage.documentBytes<=oldUsage.documentBytes,
+        'Project metadata exceeds '+metadataLimits.projectBytes+' UTF-8 bytes. Reduce metadata before adding more.','METADATA_LIMIT')
+    if(usage.documentBytes>metadataLimits.documentBytes)
+      check(oldUsage&&usage.documentBytes<=oldUsage.documentBytes,
+        'Project document exceeds '+metadataLimits.documentBytes+' UTF-8 bytes. Reduce document size before adding more.','METADATA_LIMIT')
   }
   return doc
 }

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { setTimeout as delay } from 'node:timers/promises'
 import { register, result, z, id, label, int, size, tools } from './registry.js'
 import { findAsset, uid, now } from './store.js'
-import { metadataText,metadataLimits } from './metadata-budget.js'
+import { metadataText,metadataLimits,projectMetadataUsage } from './metadata-budget.js'
 import { get, check, decode, png, region, resize, bounds, nearest, map, bitmap, blit } from './raster.js'
 
 // Only trusted startup configuration chooses endpoints, credentials and workflows.
@@ -221,8 +221,9 @@ export async function prepare(engine, o) {
   // Final project metadata (including adapter result) is checked again on save.
   metadataText('description').parse(o.prompt)
   metadataText('provenance').parse(fullPrompt)
-  const knownBytes=Buffer.byteLength(JSON.stringify(p))+Buffer.byteLength(JSON.stringify({description:o.prompt,provenance:fullPrompt,generator:o}))
-  check(knownBytes<=metadataLimits.projectBytes,'Project metadata budget would be exceeded by generation','METADATA_LIMIT')
+  const usage=projectMetadataUsage(p),knownBytes=Buffer.byteLength(JSON.stringify({description:o.prompt,provenance:fullPrompt,generator:o}))
+  check(usage.metadataBytes+knownBytes<=metadataLimits.projectBytes&&usage.documentBytes+knownBytes<=metadataLimits.documentBytes,
+    'Project metadata budget would be exceeded by generation','METADATA_LIMIT')
   let source, mask
   if (o.sourceId) {
     check(adapter.modes.includes('reference'), 'This adapter does not accept a source')

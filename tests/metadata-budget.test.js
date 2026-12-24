@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import {Engine,tools,list} from '../core/index.js'
-import {metadataLimits as L,validateImportedProjectMetadata} from '../core/metadata-budget.js'
+import {metadataLimits as L,validateImportedProjectMetadata,projectMetadataUsage,serializeProjectMetadata} from '../core/metadata-budget.js'
 import {registerProvider} from '../core/providers.js'
 import {bitmap,png} from '../core/raster.js'
 const unpack=r=>JSON.parse(Buffer.from(r.data,'base64').toString())
@@ -135,4 +135,39 @@ test('real SDK, REST and compact lean MCP reject the same oversized UTF-8 write 
   assert.equal(r.structuredContent.ok,false);assert.match(r.structuredContent.error.message,/UTF-8 bytes/)
   assert.deepEqual(e.store.load('woodland'),before)
  }finally{await client?.close();await server?.stop();sdk.close();e.store.db.close();rmSync(dir,{recursive:true,force:true,maxRetries:5,retryDelay:50})}
+})
+
+test('structured frame allowance excludes only exact native encodings, not unknown nested metadata',t=>{
+ const {e,projectId,id}=fixture(t),{p,row}=e.store.load(projectId),a=p.assets[id],layer=a.layers[0].id
+ a.skeleton={bones:[{id:'root',offset:[0,0]}],chains:[],bindings:[]}
+ a.frames[0].bonePose={root:{x:0,y:0,degrees:0}}
+ a.frames[0].layerOrder=[layer]
+ const valid=projectMetadataUsage(p);assert.ok(valid.structuredBytes>0)
+ // Unknown free-form text inside an otherwise valid numeric pose cannot be
+ // hidden by using the structured allowance.
+ a.frames[0].bonePose.root.pasted='x'.repeat(L.projectBytes)
+ const invalid=projectMetadataUsage(p)
+ assert.ok(invalid.metadataBytes>L.projectBytes)
+ const old=e.store.load(projectId)
+ assert.throws(()=>e.store.save(p,row,'invalid nested metadata'),/Project metadata exceeds/)
+ assert.deepEqual(e.store.load(projectId),old)
+ assert.throws(()=>validateImportedProjectMetadata(p,{legacy:false}),/Project metadata exceeds/)
+ delete a.frames[0].bonePose.root.pasted
+ a.frames[0].bonePose['unlinked-bone']={x:0,y:0,degrees:0}
+ assert.ok(projectMetadataUsage(p).structuredBytes<valid.structuredBytes)
+ delete a.frames[0].bonePose['unlinked-bone']
+ assert.doesNotThrow(()=>e.store.save(p,row,'native frame structured values'))
+})
+test('separate serialized document limit still bounds a large genuine-shaped numeric rig matrix',()=>{
+ const bones=Array.from({length:128},(_,i)=>({id:'bone-'+i,offset:[0,0]}))
+ const bonePose=Object.fromEntries(bones.map(({id},i)=>[id,{x:i+.123456789,y:i+.987654321,degrees:i+.192837465}]))
+ const frames=Array.from({length:240},()=>({duration:100,tag:'walk',bonePose,overrides:{}}))
+ const p={style:{notes:'bounded'},assets:Object.fromEntries(Array.from({length:7},(_,i)=>['asset-'+i,{skeleton:{bones,chains:[],bindings:[]},frames}]))}
+ const usage=projectMetadataUsage(p)
+ assert.ok(usage.metadataBytes<L.projectBytes,JSON.stringify(usage))
+ assert.ok(usage.documentBytes>L.documentBytes&&usage.documentBytes<=18000000,JSON.stringify(usage))
+ assert.throws(()=>serializeProjectMetadata(p),/Project document exceeds/)
+ assert.throws(()=>validateImportedProjectMetadata(p,{legacy:false}),/Project document exceeds/)
+ const warning=validateImportedProjectMetadata(p,{legacy:true})
+ assert.ok(warning.count>=1);assert.equal(warning.documentBytes,usage.documentBytes)
 })
