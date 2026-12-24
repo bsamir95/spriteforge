@@ -20,8 +20,17 @@ export default async function checkQuickStart(page,url){
   await close()
   await help()
   await b('Reference Studio').click()
-  await page.getByRole('dialog',{name:'Reference Studio'}).getByRole('button',{name:'Prepare reference image'}).waitFor()
-  await page.getByRole('dialog',{name:'Reference Studio'}).getByRole('button',{name:'Close',exact:true}).click()
+  const studio=page.getByRole('dialog',{name:'Reference Studio',exact:true})
+  // The simplified landing intentionally exposes stages, not every action.
+  // Exercise the actual discoverable Prepare workflow instead of expecting
+  // the old flat route inventory or merely accepting a visible label.
+  await b('Prepare reference',studio).click()
+  await b('Prepare reference image',studio).waitFor()
+  await b('Back to Reference Studio',studio).click()
+  await b('Prepare reference',studio).click()
+  await b('Prepare reference image',studio).click()
+  await page.getByRole('dialog',{name:'Prepare reference image',exact:true}).waitFor()
+  await b('Close',page.getByRole('dialog',{name:'Prepare reference image',exact:true})).click()
   await help()
   await b('New vector canvas').click()
   await d.getByRole('heading',{name:'New vector canvas'}).waitFor()
@@ -92,5 +101,5 @@ export default async function checkQuickStart(page,url){
   await b(/^Oynana bilən xəritə qur/).click()
   assert.equal(await overflow(),false)
   await d.screenshot({path:'output/playwright/quick-start-az.png'})
-  return {errors,quickStart:'blank canvas, vector drawing, five linked styles, map tools, mobile layout, Azerbaijani light theme'}
+  return {errors,quickStart:'blank canvas, staged reference preparation, vector drawing, five linked styles, map tools, mobile layout, Azerbaijani light theme'}
 }
