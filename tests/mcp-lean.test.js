@@ -70,3 +70,30 @@ test('lean preserves downloadable ZIP bytes and full structured errors', async (
     assert.deepEqual(JSON.parse(err.content[0].text).error, err.structuredContent.error)
   } finally { await lean.close() }
 })
+
+test('lean selected editable project export keeps exact archive once and exposes compact selection counts', async () => {
+  const lean=await client('--lean')
+  try{
+    const invoke=(tool,args={})=>lean.callTool({name:'system.invoke',arguments:{tool,args}})
+    const create=await invoke('asset.create',{name:'Selection export test',width:8,height:8})
+    assert.ok(create.structuredContent.ok)
+    const assetId=create.structuredContent.result.assetId
+    assert.ok(assetId)
+    const before=await invoke('workspace.brief',{})
+    const req={name:'system.invoke',arguments:{tool:'project.export_file',args:{assetIds:[assetId]}}}
+    const response=await lean.callTool(req),fullResponse=await lean.callTool({...req,_meta:full})
+    assert.ok(response.structuredContent.ok)
+    assert.equal(response.structuredContent.result.data,fullResponse.structuredContent.result.data)
+    const {data,selection}=response.structuredContent.result
+    const portable=JSON.parse(Buffer.from(data,'base64'))
+    assert.deepEqual(Object.keys(portable.project.assets),[assetId])
+    assert.equal(selection.portableBytes,Buffer.from(data,'base64').length)
+    const summary=JSON.parse(response.content[0].text).result.selection
+    assert.deepEqual(summary,{
+      selectedCount:selection.selectedCount,retainedCount:selection.retainedCount,
+      omittedCount:selection.omittedCount,rawBytes:selection.rawBytes,portableBytes:selection.portableBytes,
+    })
+    assert.ok(!response.content[0].text.includes(data.slice(0,200)))
+    assert.equal((await invoke('workspace.brief',{})).structuredContent.version,before.structuredContent.version)
+  }finally{await lean.close()}
+})

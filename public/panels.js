@@ -32,7 +32,7 @@ import {
   setFrame,
   applyOnionSettings,
 } from './app.js'
-import { t, optionLabel, animationLabel, formatDate, errorText } from './i18n.js'
+import { t, optionLabel, animationLabel, formatDate, errorText, localeTag } from './i18n.js'
 import { openPreferences, openGuide } from './guidance.js'
 import { clipFrameIndices, clipSettings, clipOrder } from './clips.js'
 import { solveSkeleton } from './skeleton.js'
@@ -1260,6 +1260,7 @@ export async function panelAction(key, v, el) {
         ['newProject', 'folder-plus', 'New project'],
         ['renameProject', 'pencil', 'Rename project'],
         ['saveProjectFile', 'download', 'Save editable project'],
+        ...(a ? [['exportSelectedProjectFile', 'package', 'Export selected asset and dependencies']] : []),
         ['exportEditableKit', 'package', 'Export editable kit ZIP'],
         ['openProjectFile', 'upload', 'Open editable project'],
         ['stylePalette', 'palette', 'Linked style palettes'],
@@ -1281,6 +1282,78 @@ export async function panelAction(key, v, el) {
       download(r.result)
       toast('Editable project saved')
       break
+    }
+    case 'exportSelectedProjectFile': {
+      if (!a) return
+      // Explicit partial archive. The full save above deliberately stays
+      // unchanged. Review a read-only snapshot before downloading its bytes.
+      const projectId=s.projectId,assetId=a.id,version=s.version
+      const matches=()=>s.projectId===projectId&&s.id===assetId&&s.version===version
+      const bytes=n=>new Intl.NumberFormat(localeTag()).format(n)+' B'
+      const metaRows=[
+        ['selectedCount','Selected assets'],
+        ['retainedCount','Retained assets (including dependencies)'],
+        ['omittedCount','Omitted assets'],
+        ['rawBytes','Raw blob size'],
+        ['portableBytes','Archive file size'],
+      ]
+      const optionalRows=[
+        ['omittedPropBrushPresetCount','Omitted prop brush presets'],
+        ['omittedMaterialBrushPresetCount','Omitted material brush presets'],
+      ]
+      const summaryRows=metaRows.map(([k,label])=>'<dt>'+esc(t(label))+'</dt><dd data-selected-export-stat="'+k+'"></dd>').join('')+
+        optionalRows.map(([k,label])=>'<dt data-selected-export-optional="'+k+'" hidden>'+esc(t(label))+'</dt><dd data-selected-export-stat="'+k+'" hidden></dd>').join('')
+      let prepared=null
+      dialog(
+        'Export selected asset and dependencies',
+        'package',
+        '<p id="selected-export-target"><strong>'+esc(t('Selected asset'))+'</strong><br>'+esc(a.name)+'</p>'+
+        info('Only the selected asset and its required dependencies will be included. Other assets are omitted. Export does not change the source project.')+
+        info('The file opens as a new project. Your existing projects are preserved.')+
+        info('Use Save editable project for the complete project.')+
+        '<dl id="selected-export-summary" aria-live="polite" hidden>'+summaryRows+'</dl>'+
+        '<p id="selected-export-preset-notice" class="muted" hidden>'+esc(t('Presets referring to assets outside the retained set are omitted.'))+'</p>'+
+        '<p id="selected-export-status" role="status" class="muted"></p>',
+        'Prepare archive',
+        async () => {
+          if(!matches())throw Error(t('Project or selection changed. Reopen selected export.'))
+          if(prepared){
+            download(prepared)
+            toast('Selected editable archive saved')
+            return
+          }
+          const {result}=await api('project.export_file',{projectId,assetIds:[assetId],expectedVersion:version})
+          if(!form.isConnected)return false
+          if(!matches())throw Error(t('Project or selection changed. Reopen selected export.'))
+          const m=result.selection
+          if(!m||m.selectedCount!==1||!m.assetIds?.includes(assetId)||
+             !metaRows.every(([k])=>Number.isSafeInteger(m[k])&&m[k]>=0)||!result.data)
+            throw Error(t('Could not prepare selected archive'))
+          for(const [key] of metaRows){
+            form.querySelector('[data-selected-export-stat="'+key+'"]').textContent=
+              key.endsWith('Bytes')?bytes(m[key]):new Intl.NumberFormat(localeTag()).format(m[key])
+          }
+          let omittedPresets=false
+          for(const [key] of optionalRows){
+            const count=m[key]??0
+            if(!Number.isSafeInteger(count)||count<0)throw Error(t('Could not prepare selected archive'))
+            const row=form.querySelector('[data-selected-export-optional="'+key+'"]')
+            const value=form.querySelector('[data-selected-export-stat="'+key+'"]')
+            row.hidden=value.hidden=count===0
+            value.textContent=new Intl.NumberFormat(localeTag()).format(count)
+            omittedPresets ||= count>0
+          }
+          prepared=result
+          form.querySelector('#selected-export-preset-notice').hidden=!omittedPresets
+          form.querySelector('#selected-export-summary').hidden=false
+          form.querySelector('#selected-export-status').textContent=t('Archive ready. Review the counts and download.')
+          form.querySelector('.actions .primary').textContent=t('Download selected archive')
+          return false
+        },
+      )
+      const form=$('dialog form')
+      $('dialog').classList.add('selected-project-export')
+      return
     }
     case 'openProjectFile':
       return dialog(

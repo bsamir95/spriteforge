@@ -1853,3 +1853,21 @@ body.focus #first-use { display: none; }
 .segmentation-overlay-chip{display:inline-block;width:14px;height:14px;margin-right:5px;border:1px solid var(--line)}
 .segmentation-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;font-size:12px}
 @media(max-width:580px){.segmentation-parts,.segmentation-metrics{grid-template-columns:1fr}.reference-segmentation-dialog button{min-height:44px;white-space:normal}}
+
+/* Explicit selected editable archive: long multilingual labels and narrow viewports. */
+.selected-project-export .dh h2,
+.selected-project-export #selected-export-target { min-width:0; overflow-wrap:anywhere; }
+.selected-project-export .dh h2 { flex:1; }
+.selected-project-export .dh .grow { display:none; }
+.selected-project-export form { display:flex; flex-direction:column; max-height:88vh; }
+.selected-project-export .dh,.selected-project-export .actions { flex:0 0 auto; }
+.selected-project-export .content { flex:1 1 auto; min-height:0; max-height:none; }
+.selected-project-export #selected-export-summary { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 12px; margin:0; padding:10px; border:1px solid var(--line); border-radius:8px; overflow-wrap:anywhere; }
+.selected-project-export [hidden] { display:none!important; }
+.selected-project-export #selected-export-summary dd { margin:0; text-align:right; font-variant-numeric:tabular-nums; }
+.selected-project-export .actions { flex-wrap:wrap; }
+.selected-project-export .actions button { min-width:0; min-height:44px; white-space:normal; }
+@media(max-width:580px) {
+  .selected-project-export .actions button { flex:1 1 120px; }
+  .selected-project-export #selected-export-summary { gap:8px; }
+}

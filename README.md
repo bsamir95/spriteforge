@@ -130,6 +130,8 @@ The editor runs on a local Node.js server. GitHub Pages alone cannot run the SQL
 
 Open the project menu and choose **Save editable project** to download a `.spriteforge` file. On another installation, choose **Open editable project** to create a separate copy with layers, cels, vectors, tiles, and asset references intact. The file stores the current project state. Undo history and snapshots remain in the original database. The current format supports up to 12 MB of uncompressed blob data.
 
+For a smaller editable handoff, choose **Export selected asset and dependencies** from the project menu, prepare the archive, review which assets and presets are retained, then download. The selected asset's complete known dependency closure (including linked directional views, referenced map/atlas, scene props and project style references) is preserved. The original project is not modified. This is also available as `project.export_file {assetIds: [assetId]}` (1–64 distinct roots); no argument still saves the entire project. The archive limits remain 18 MB portable / 12 MB raw. Unknown or ambiguous dependency metadata is rejected rather than silently discarded. Large binary MCP responses may exceed a client's default stdio buffer; use the UI or SDK file-save path, or a compatible client configured for the archive size. [Verified scene and actor selection export (AZ)](docs/SCENE-EDITABLE-CLOSURE-PRO.az.md).
+
 | To do this | Open |
 | --- | --- |
 | Preview a subject in six styles using the same seed | **Create → Compare** |

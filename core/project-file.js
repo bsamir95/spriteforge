@@ -25,6 +25,7 @@ import { buildingConstructionSchema,validateBuildingConstruction } from './build
 import { modularComponentSchema,normalizeModularComponent } from './modular-component-schema.js'
 
 import {nativeContourSchema} from './native-contour.js'
+import { selectProjectAssets } from './project-selection.js'
 
 const hash = z.string().regex(/^[a-f0-9]{64}$/)
 const offset = z.tuple([z.number(), z.number()])
@@ -290,7 +291,7 @@ function validateProtectedMask(data) {
   check(nonempty,'Empty protected region mask')
 }
 
-export function exportProjectFile(p, db) {
+export function exportProjectFile(p, db, selection) {
   const required = references(project.parse(p)),
     blobs = {}, protectedKeys=protectedMaskKeys(p), materialKeys=materialMaskKeys(p)
   let total = 0
@@ -307,15 +308,20 @@ export function exportProjectFile(p, db) {
   }
   const data = Buffer.from(JSON.stringify({ format: 'spriteforge-project', version: 1, project: p, blobs }))
   check(data.length <= 18000000, 'Project file exceeds 18 MB')
-  return { data: data.toString('base64'), mimeType: 'application/json', fileName: p.id + '.spriteforge' }
+  return { data: data.toString('base64'), mimeType: 'application/json', fileName: p.id + (selection ? '-selection' : '') + '.spriteforge',
+    ...(selection ? {selection:{...selection,rawBytes:total,portableBytes:data.length}} : {}) }
 }
 
 register(
   'project.export_file',
   'Export the current editable project as a portable Spriteforge file.',
+  { assetIds: z.array(id).min(1).max(64).optional() },
   {},
-  {},
-  ({ p, store }) => exportProjectFile(p, store.db),
+  ({ p, store }, {assetIds}) => {
+    if(assetIds===undefined)return exportProjectFile(p,store.db)
+    const {copy,selection}=selectProjectAssets(p,assetIds,store)
+    return exportProjectFile(copy,store.db,selection)
+  },
   'read',
 )
 

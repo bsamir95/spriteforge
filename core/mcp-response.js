@@ -43,6 +43,8 @@ export function leanMcpResponse(response) {
     'fileName', 'mimeType', 'committed', 'ephemeralIds', 'reviewToken', 'reviewScope', 'unreviewedOutputs',
     'total', 'next', 'directionSet'])
   if (Array.isArray(result.assets)) summary.assetCount = result.assets.length
+  if (response.tool==='project.export_file'&&isObject(result.selection))
+    summary.selection=pick(result.selection,['selectedCount','retainedCount','omittedCount','rawBytes','portableBytes','omittedPropBrushPresetCount','omittedMaterialBrushPresetCount'])
   if (response.tool==='scene.prop_brush_preset.list'&&Array.isArray(result.presets)) {
     summary.presets=result.presets.map(row=>({...pick(row,['id','name','status']),memberCount:row.members?.length??0}))
   }

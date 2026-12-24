@@ -96,6 +96,12 @@ const fieldAdditions={
 }
 const entry=x=>{
  const schema=structuredClone(x.inputSchema)
+ if(x.name==='project.export_file'){
+  assert.equal(hash(schema),'bc71438c88b66381ded4214add3bc0da9249b29cc4321432098b1d01cb0513f8','reviewed optional dependency-closed export roots')
+  assert.deepEqual(schema.properties.assetIds,{minItems:1,maxItems:64,type:'array',items:{type:'string',pattern:'^[a-zA-Z0-9_-]{1,64}$'}})
+  assert.ok(!schema.required?.includes('assetIds'))
+  delete schema.properties.assetIds
+ }
  if(Object.hasOwn(fieldAdditions,x.name)){
   assert.equal(hash(schema),fieldAdditions[x.name],x.name+' reviewed optional field pilot')
   const player=schema.properties.scene.properties.player,coord={type:'integer',minimum:0,maximum:31},assetId={type:'string',pattern:'^[a-zA-Z0-9_-]{1,64}$'}
@@ -177,7 +183,7 @@ test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID,
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):fullExpected
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115),'startup contract payload grew')
   }finally{await c.close()}
  }
 })
