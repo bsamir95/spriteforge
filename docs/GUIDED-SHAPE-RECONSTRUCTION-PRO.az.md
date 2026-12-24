@@ -48,3 +48,23 @@ Exact donor repaired gate 116×42, 45/45 selected missing, full original RGBA e5
 ## 5. Regresiya və məhdudiyyətlər
 
 Son normal əlaqəli suite 169/169, 0 fail/skip. Material kontrast və existing reference workflow qorunur; semantik bütün obyekt rekonstruksiyası və avtomatik perspective hələ həll edilməyib. Push yalnız ayrıca branch; main/release toxunulmur.
+
+## 6. Struktur sütunlarının saxlanması (Dec24)
+
+Əvvəlki hazır 7f520fd branch `work/reference-studio-pro-dec24` GitHub-a göndərilib və exact remote SHA təsdiqlənib (main ae2dcf0 unchanged). Yeni development branch `work/reference-plane-structure-preserve`.
+
+Pəncərə holdout-da əvvəlki nearest projection 18→17 genişlikdə x32 source sütununu itirirdi. Bu sütun 15 glazed-row taxta muntin pikselini ehtiva edir; əvvəlki variantda iki şüşə sütunu bir böyük şüşə kimi görünürdü. Yeni optional `reference_plane.preview/apply` alətinin top-level `preserveColumns:[24,28,32,37,41]` parametri: istifadəçi explicit absolute source X seçir. DP monoton, unique source sütunları arasından target width qədər seçib legacy NN index-lərindən minimum kvadrat fərqlə bütün explicit sütunları saxlayır. Deterministic lexicographic lower tie. Pins absent → əvvəlki native PNG və fingerprint unchanged. Invalid/duplicate/descending/outside pins, width-dən artıq required rədd. Metadata source/target və guard-lar dəyişməyib, review/version/fingerprint/Undo. `structure` metadata actual preserved texel count, required/retained/dropped columns; user can see loss. Sütunlarla detail face geometry boyunca hərəkət edir, fixed protection mask deyil.
+
+- Mild 18→17: x32 saxlanır, x33 dropped; 15/15 muntin, 115/115 pin texel, 391/414 native samples, 7/7 RGB.
+- Strong 18→16: əvvəlki x28/x37 inner frame itkisi aradan qalxır; x29/x38 drop, 368/414 samples, 115/115 pins, 7/7 RGB. İki şüşə, horizontal sash və şaquli çərçivə oxunaqlıdır.
+- Plaque daha əvvəl yaxşı idi; pins absent exact original.
+- Native 1× / 4× visual A/B, independently exhaustive subset oracle, no new colors, no semantic feature detector. Bütün detallar avtomatik bərpa olunmur, horizontal foreshortening hələ bəzi nonpinned source column-ları atır.
+
+![Pəncərə mild: original, legacy, structure preserved](../sample/guided-shape-reconstruction/structure/window-mild-ab-4x.png)
+![Pəncərə strong: original, legacy, structure preserved](../sample/guided-shape-reconstruction/structure/window-strong-ab-4x.png)
+
+Focused legacy+plane structure 10/10, independent production SDK/CLI/REST/compact lean MCP 2/2; old and new native exact RGBA oracle, 3 image no duplicated base64, invalid constraints/stale/guard refuse, one revision source unchanged, Undo/Redo/portable reopen. Tam repository regresiya bu kiçik opt-in əlavə üçün təkrar edilməyib.
+
+Actual EN1440/AZ390 Chromium: current Reference Studio panel, click-toggle x32/native coordinate, green source-column guide, retained/dropped values shown, 23/23 selected texel, 391 projected, 7/7 RGB, zero holes. Old default exact, malformed pins reject, consent invalidated after changes, one Undo, source/profile/spatial metadata unchanged, no overflow. Existing projection UI used.
+
+![Actual mobile review](../sample/guided-shape-reconstruction/structure/browser/structure-preview-390.png)
