@@ -1,0 +1,12 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS: scene uses native editable Terrain TileMapLayer (120 cells), with no flattened backdrop.
+PASS Run right frames=8 velocity=(23.07692, 0.0) Shift release Walk and Idle
+PASS Run left frames=8 velocity=(-23.07692, 0.0) Shift release Walk and Idle
+PASS Run down frames=8 velocity=(0.0, 11.53846) Shift release Walk and Idle
+PASS Run up frames=8 velocity=(0.0, -11.53846) Shift release Walk and Idle
+PASS Run down-right frames=8 velocity=(16.31785, 8.158924) Shift release Walk and Idle
+PASS Run down-left frames=8 velocity=(-16.31785, 8.158924) Shift release Walk and Idle
+PASS Run up-right frames=8 velocity=(16.31785, -8.158924) Shift release Walk and Idle
+PASS Run up-left frames=8 velocity=(-16.31785, -8.158924) Shift release Walk and Idle
+PASS Run collision y=192.999938964844 / 8 directions / 64 actual Run frame positions
