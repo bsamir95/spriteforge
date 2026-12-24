@@ -94,6 +94,17 @@ const fieldAdditions={
  'scene.prop_brush.preview':'81b3d55eede5ebaa189f127e331be113b177ca9f3077eecdd165e796fddcb726',
  'scene.prop_brush_preset.preview':'b4a3d0e9e3b1593b2af613cd356e1dcc8c65df66f1c881c16afcc0ef2a7df7c4',
 }
+// Add one explicit third field facing without changing the legacy literal
+// contract or any of the seven existing schema shapes.
+const threeFieldAdditions={
+ 'scene.stage.preview':'a903bb8769581ca919ff18b4c6556ad7d2d72f89348adc0170f6bda6e6438b59',
+ 'scene.stage.compare_styles':'dee134b44c221b0576a2dedc1a35f2fcb2f0bd9b635c372bb542f3e5ed219701',
+ 'scene.stage.save':'7874c3510a7e732db8ae4773241671a68a7312765173b0a8a08d6eee10caea9f',
+ 'scene.stage.export':'cd93563b5605c825ba6325b6f5f6c6c65e01febb7437dd4f2eed573314706537',
+ 'scene.prop_variants.preview':'5bccb40d3f32d696ab55e13689d5d0788eec70d4cafb63db6aff3029d20b32b5',
+ 'scene.prop_brush.preview':'0303861a43ef0bb8b40982f178d77c9a01c03bd8d4bdb2136a4b1f031c5dd258',
+ 'scene.prop_brush_preset.preview':'f032f63c017d04ce5a2913b1ea3800902744f50452fd37e4147f638f2d36a75d',
+}
 const entry=x=>{
  const schema=structuredClone(x.inputSchema)
  if(x.name==='project.export_file'){
@@ -101,6 +112,12 @@ const entry=x=>{
   assert.deepEqual(schema.properties.assetIds,{minItems:1,maxItems:64,type:'array',items:{type:'string',pattern:'^[a-zA-Z0-9_-]{1,64}$'}})
   assert.ok(!schema.required?.includes('assetIds'))
   delete schema.properties.assetIds
+ }
+ if(Object.hasOwn(threeFieldAdditions,x.name)){
+  assert.equal(hash(schema),threeFieldAdditions[x.name],x.name+' reviewed three-facing opt-in')
+  const field=schema.properties.scene.properties.player.properties.field
+  assert.deepEqual(field.properties.mode,{type:'string',enum:['down-right','down-left-right']})
+  field.properties.mode={type:'string',const:'down-right'}
  }
  if(Object.hasOwn(fieldAdditions,x.name)){
   assert.equal(hash(schema),fieldAdditions[x.name],x.name+' reviewed optional field pilot')
@@ -183,7 +200,7 @@ test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID,
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):fullExpected
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)),'startup contract payload grew')
   }finally{await c.close()}
  }
 })

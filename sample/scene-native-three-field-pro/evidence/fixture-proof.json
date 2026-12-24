@@ -1,0 +1,216 @@
+{
+  "sourceSha": "6084db2822753a81910c0da1bac10afa4cf2853dda644ea1931aaef77db738a7",
+  "sourceUnchanged": true,
+  "oldSceneId": "846cd26d-038",
+  "newSceneId": "3a4c19bc-716",
+  "oldSceneExportsExact": {
+    "godot": "d91118406dcc9a6eb333a715ade70918dcd334b1a88be1cb569d98cbf9fcaaad",
+    "phaser": "8e333e0e049709b880d5dbf7dd1cc8cd7747968ce0ac4e10f1e66cbb696fb905"
+  },
+  "newExports": {
+    "godot": "9910495872160f646834500c70f015fedb97cb025328cb2439af6be96fe67d24",
+    "phaser": "3a3ae1b802867bac65d69c9e5104c3696b104b0588beb95c51cda1798f319b2c"
+  },
+  "previewUnchanged": true,
+  "selectedReopenExportExact": true,
+  "selected": {
+    "assetIds": [
+      "3a4c19bc-716"
+    ],
+    "retainedAssetIds": [
+      "010cf08d-35e",
+      "031134c6-4d1",
+      "0a256b09-8a0",
+      "0c61942a-c6d",
+      "0ce0b9e1-2ee",
+      "0ea42091-ebe",
+      "1222490c-fa1",
+      "1232b166-163",
+      "1dad80a1-a2a",
+      "232bb5f3-030",
+      "273b64de-682",
+      "2a6ef60f-31b",
+      "2c5b3113-0bd",
+      "2d88901d-51b",
+      "3150927f-238",
+      "32ff105b-e02",
+      "3a4c19bc-716",
+      "3e48421a-ea8",
+      "424d040c-3fd",
+      "4a5723a4-d65",
+      "4bfded82-b7d",
+      "52cd88b2-b6b",
+      "57376cce-1f5",
+      "5c619e54-bda",
+      "6465a6a2-1ae",
+      "65733d8f-982",
+      "664e4bca-c78",
+      "67e61324-5ea",
+      "6af39fb3-3f7",
+      "6daefe06-d4e",
+      "6ee279aa-f30",
+      "726cb40c-555",
+      "73692674-230",
+      "73efa1a1-22c",
+      "7403e7a5-852",
+      "7dd5f5d0-013",
+      "8520bd29-acd",
+      "8b03acc4-ff1",
+      "8dffdfe4-852",
+      "913eaa00-3b3",
+      "918bac8e-5c0",
+      "96e69549-e51",
+      "9a6668f0-212",
+      "9beb855e-65a",
+      "a1ecbb42-62b",
+      "a329391e-27f",
+      "a57422df-694",
+      "a7757a63-daf",
+      "a89ba137-f1f",
+      "ae89dd3c-7ea",
+      "b004bb3c-bbc",
+      "b658961a-b51",
+      "b9b44d81-58a",
+      "bde665d2-f60",
+      "bfa84700-fb1",
+      "c4ae5340-e8e",
+      "c946348e-ba6",
+      "cc82b4f5-66e",
+      "ce1e5896-612",
+      "d3c4dd1a-ce6",
+      "d4b969d8-c34",
+      "d6dedca8-66e",
+      "d90ae8e5-e98",
+      "e5f7a90e-1e1",
+      "e963a677-429",
+      "ebc4e2d7-a65",
+      "f319cc4e-311",
+      "f66796f1-9a2",
+      "f90020ae-17f",
+      "fd0bf0f8-166"
+    ],
+    "selectedCount": 1,
+    "retainedCount": 70,
+    "omittedCount": 1,
+    "rawBytes": 10074240,
+    "portableBytes": 15367695
+  },
+  "portableSha": "3bb4e90901b12b7098984fb93d19d90ae63c0807bca91259b3477501fb10706c",
+  "manifestField": {
+    "mode": "down-left-right",
+    "cells": [
+      [
+        3,
+        4
+      ]
+    ],
+    "dugImage": "field-dug.png",
+    "wetImage": "field-wet.png",
+    "views": {
+      "down": {
+        "dig": [
+          [
+            8,
+            3
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            10,
+            3
+          ]
+        ],
+        "water": [
+          [
+            10,
+            1
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            13,
+            1
+          ]
+        ]
+      },
+      "left": {
+        "dig": [
+          [
+            -14,
+            3
+          ],
+          [
+            -13,
+            3
+          ],
+          [
+            -12,
+            3
+          ]
+        ],
+        "water": [
+          [
+            -13,
+            2
+          ],
+          [
+            -12,
+            2
+          ],
+          [
+            -11,
+            2
+          ],
+          [
+            -10,
+            2
+          ]
+        ]
+      },
+      "right": {
+        "dig": [
+          [
+            11,
+            3
+          ],
+          [
+            12,
+            3
+          ],
+          [
+            13,
+            3
+          ]
+        ],
+        "water": [
+          [
+            10,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            13,
+            2
+          ]
+        ]
+      }
+    }
+  },
+  "actionFrames": 45,
+  "sourceRetainedNativeAssets": true
+}

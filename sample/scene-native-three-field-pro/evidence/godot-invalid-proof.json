@@ -1,0 +1,100 @@
+{
+  "exactZipSha256": "9910495872160f646834500c70f015fedb97cb025328cb2439af6be96fe67d24",
+  "validBaselineExit": 0,
+  "actualGodot": true,
+  "temporaryCopiesOnly": true,
+  "rejectedCount": 15,
+  "results": [
+    {
+      "name": "old-mode-wrong-runtime",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    },
+    {
+      "name": "missing-left-profile",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    },
+    {
+      "name": "extra-up-profile",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    },
+    {
+      "name": "left-offset-positive",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    },
+    {
+      "name": "left-offset-zero",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    },
+    {
+      "name": "left-offset-outside-canvas",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    },
+    {
+      "name": "left-offset-upward",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    },
+    {
+      "name": "left-offset-duplicate",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    },
+    {
+      "name": "missing-left-action",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid library player frames."
+    },
+    {
+      "name": "unsupported-up-action",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    },
+    {
+      "name": "wrong-left-event",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    },
+    {
+      "name": "early-left-event",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    },
+    {
+      "name": "duplicate-left-event",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    },
+    {
+      "name": "late-left-pour-without-third-flow",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    },
+    {
+      "name": "conflicting-carry",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    }
+  ],
+  "originalUntouched": true
+}

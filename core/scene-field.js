@@ -7,11 +7,16 @@ import { findAsset } from './store.js'
 const tileSize=32
 const tileCoord=int(0,31)
 export const sceneFieldSchema=z.strictObject({
-  mode:z.literal('down-right'),
+  mode:z.enum(['down-right','down-left-right']),
   cells:z.array(z.tuple([tileCoord,tileCoord])).min(1).max(64),
   dugAssetId:id,
   wetAssetId:id,
 })
+
+export function nativeFieldDirections(mode){
+  check(mode==='down-right'||mode==='down-left-right','Unsupported native field mode')
+  return mode==='down-left-right'?['down','left','right']:['down','right']
+}
 
 const pixelEqual=(a,b)=>a.w===b.w&&a.h===b.h&&Buffer.from(a.data).equals(Buffer.from(b.data))
 const binaryAlpha=b=>{
@@ -166,7 +171,7 @@ function deriveFacing(ctx,view,anchor,facing) {
       .sort((a,b)=>a[1]-b[1]||a[0]-b[0])
     check(points.length&&points.length<=128&&points.every(([dx,dy])=>Number.isInteger(dx)&&Number.isInteger(dy)&&
       dx+anchor[0]>=0&&dx+anchor[0]<a.width&&dy+anchor[1]>=0&&dy+anchor[1]<a.height&&dy>=0&&
-      (facing==='down'?dy>0:dx>0)),
+      (facing==='down'?dy>0:facing==='left'?dx<0:dx>0)),
     'Native field contact offsets are outside the reviewed native ground plane')
     offsets[tag]=points
   }
@@ -178,7 +183,7 @@ export function prepareNativeField(ctx,scene,player,props,terrain,pathOverlay,li
   if(!config)return
   check(!scene.player.carry,'Native field and native carry are mutually exclusive pilots')
   check(scene.player.directionMode==='eight'&&scene.player.anchorMode==='authored'&&
-    player?.views?.down&&player?.views?.right&&Number.isFinite(scene.player.walkSpeed)&&Number.isFinite(scene.player.walkProjectionY),
+    nativeFieldDirections(config.mode).every(facing=>player?.views?.[facing])&&Number.isFinite(scene.player.walkSpeed)&&Number.isFinite(scene.player.walkProjectionY),
     'Native field requires eight directional views, authored integer player anchor, explicit walk speed and projection')
   check(linked&&linked.map&&linked.tileset,'Native field requires a verified editable Tileset Creator terrain')
   check(config.dugAssetId!==config.wetAssetId,'Choose distinct dug and wet native field assets')
@@ -186,7 +191,7 @@ export function prepareNativeField(ctx,scene,player,props,terrain,pathOverlay,li
   const set=new Set(config.cells.map(c=>c.join(',')))
   check(set.size===config.cells.length,'Duplicate native field cell')
   for(const [x,y]of config.cells)validateCell(scene,props,pathOverlay,terrain,linked,x,y,dug,wet)
-  const prepared=Object.fromEntries(['down','right'].map(facing=>[
+  const prepared=Object.fromEntries(nativeFieldDirections(config.mode).map(facing=>[
     facing,deriveFacing(ctx,player.views[facing],player.anchor,facing)]))
   for(const [facing,{orders}]of Object.entries(prepared))Object.assign(player.views[facing].orders,orders)
   return {

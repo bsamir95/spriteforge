@@ -21,6 +21,7 @@ import { savedTerrainPathSchema } from './continuous-path-schema.js'
 import { validateSavedTerrainPath } from './continuous-path-materials.js'
 import { validateScenePathOverlay } from './scene-path-overlay.js'
 import { sceneSchema, prepareSceneStage } from './scene-stage.js'
+import { nativeFieldDirections } from './scene-field.js'
 import { buildingConstructionSchema,validateBuildingConstruction } from './building-constructor-schema.js'
 import { modularComponentSchema,normalizeModularComponent } from './modular-component-schema.js'
 
@@ -157,7 +158,7 @@ function references(p) {
       }), 'Missing or invalid saved native field tile references')
       const views=p.assets[player.assetId]?.directionSet?.members
       check(views&&Object.keys(views).length===8&&Object.values(views).every(id=>p.assets[id]&&a.references.includes(id)), 'Missing saved native field actor references')
-      for(const direction of ['down','right']){
+      for(const direction of nativeFieldDirections(field.mode)){
         const view=p.assets[views[direction]]
         check(['dig','water'].every(tag=>view.clips?.some(c=>c.tag===tag&&c.direction===direction&&!c.loop)), 'Missing saved native field action clips')
       }

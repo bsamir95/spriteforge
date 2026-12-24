@@ -63,6 +63,34 @@ export function validateFieldContract(scene,map,tileset) {
   }
 }
 
+// The three-facing extension reuses the reviewed two-facing rules without
+// changing their serialized source or accepting incomplete additional views.
+// Validate the common down/right pair, then validate the left pair by passing
+// its actual frames through the same structural validator.
+export function validateThreeFieldContract(scene,map,tileset) {
+  const player=scene.player,field=player?.field,supported=['down','left','right']
+  const check=(ok,message)=>{if(!ok)throw new Error('Invalid three-facing native field: '+message)}
+  const tags=['field-dig','field-water']
+  check(field?.mode==='down-left-right'&&player.width===32&&player.height===32&&
+    field.views&&Object.keys(field.views).length===3&&supported.every(d=>Object.hasOwn(field.views,d)&&player.views?.[d]),
+    'expected exact down/left/right contacts with a native 32px actor')
+  for(const [direction,clips] of Object.entries(player.views))
+    if(!supported.includes(direction))check(!tags.some(tag=>Object.hasOwn(clips,tag)),'unsupported field facing '+direction)
+  const {left: leftContact,...rightContacts}=field.views
+  const leftClips=player.views.left,ordinaryLeft=Object.fromEntries(Object.entries(leftClips).filter(([tag])=>!tags.includes(tag)))
+  const common={...player,views:{...player.views,left:ordinaryLeft},field:{...field,mode:'down-right',views:rightContacts}}
+  validateFieldContract({...scene,player:common},map,tileset)
+  validateFieldContract({...scene,player:{...common,views:{...common.views,right:leftClips},
+    field:{...common.field,views:{down:field.views.down,right:leftContact}}}},map,tileset)
+  for(const direction of supported)for(const action of ['dig','water']){
+    const offsets=field.views[direction][action],frames=player.views[direction]['field-'+action]
+    check(frames.length>=3,'field action needs at least three frames')
+    if(action==='water')check(frames.findIndex(frame=>frame.event==='pour')+2<frames.length,'water needs three consecutive flow frames from its event')
+    check(offsets.length<=128&&offsets.every(([dx,dy])=>dy>=0&&(direction==='down'?dy>0:direction==='left'?dx<0:dx>0)),
+      'contact must be in front of '+direction)
+  }
+}
+
 // The same raster acceptance rule runs before ZIP creation and against
 // the actual decoded textures in the exported standalone game.
 export function validateFieldRasters(scene,map,tileset,getRaster) {
@@ -106,7 +134,7 @@ export function validateFieldRasters(scene,map,tileset,getRaster) {
   }
 }
 
-export function applyFieldRuntime(source) {
+export function applyFieldRuntime(source, three=false) {
   function replaceOnce(search,replacement){
     const at=source.indexOf(search)
     if(at<0||source.indexOf(search,at+search.length)>=0)throw new Error('Phaser field runtime anchor changed: '+search.slice(0,64))
@@ -114,9 +142,10 @@ export function applyFieldRuntime(source) {
   }
   replaceOnce('    const uniqueFrames = new Set(), uniqueSounds = new Set()',`    const uniqueFrames = new Set(), uniqueSounds = new Set()
     const validateFieldContract = ${validateFieldContract.toString()}
-    validateFieldContract(scene,map,tileset)
+    ${three?`const validateThreeFieldContract = ${validateThreeFieldContract.toString()}
+    validateThreeFieldContract(scene,map,tileset)`:'validateFieldContract(scene,map,tileset)'}
     const field = playerArt.field`)
-  replaceOnce('    const size = scene.tileSize',`    for(const direction of ['down','right']) for(const tag of ${JSON.stringify(fieldClipTags)}) for(const frame of views[direction][tag]) uniqueFrames.add(frame.image)
+  replaceOnce('    const size = scene.tileSize',`    for(const direction of ${three?"['down','left','right']":"['down','right']"}) for(const tag of ${JSON.stringify(fieldClipTags)}) for(const frame of views[direction][tag]) uniqueFrames.add(frame.image)
     const size = scene.tileSize`)
   replaceOnce('        for (const image of uniqueFrames) this.load.image(image,path(image))',`        this.load.image(field.dugImage,path(field.dugImage))
         this.load.image(field.wetImage,path(field.wetImage))

@@ -1,0 +1,63 @@
+{
+  "zipSha256": "3a3ae1b802867bac65d69c9e5104c3696b104b0588beb95c51cda1798f319b2c",
+  "start": [
+    112,
+    144
+  ],
+  "realWalkRoot": [
+    126.0000000000004,
+    144
+  ],
+  "target": [
+    3,
+    4
+  ],
+  "noPlacementHook": true,
+  "actualLeftInput": true,
+  "events": [
+    {
+      "clip": "field-dig",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "event": {
+        "event": "dig_ground",
+        "clip": "field-dig",
+        "facing": "left",
+        "frame": 3
+      }
+    },
+    {
+      "clip": "field-water",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "event": {
+        "event": "pour",
+        "clip": "field-water",
+        "facing": "left",
+        "frame": 3
+      }
+    }
+  ],
+  "end": [
+    {
+      "x": 3,
+      "y": 4,
+      "state": "wet"
+    }
+  ]
+}

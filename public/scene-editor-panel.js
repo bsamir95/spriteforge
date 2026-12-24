@@ -1,6 +1,30 @@
 import { t, errorText } from './i18n.js'
 import { scenePlayerClips, scenePlayerViews } from './scene-player-clips.js'
 
+// A selector is only a metadata eligibility check. Actual tool/hand/cell
+// contacts still require the authoritative server preview before save/export.
+function fieldClipReady(view, direction) {
+  const asset = view?.asset
+  if (!asset || asset.width !== 32 || asset.height !== 32) return false
+  const layers = ['Gardening spade','Soil contact cue','Watering can','Water drops','Near hand','Far hand']
+  if (!layers.every(name => {
+    const matches = asset.layers?.filter(l => l.name === name) ?? []
+    return matches.length === 1 && matches[0].visible && matches[0].opacity === 1 && matches[0].blend === 'normal'
+  })) return false
+  return [['dig','dig_ground'],['water','pour']].every(([tag,event]) => {
+    const clips = asset.clips?.filter(c => c.tag === tag) ?? []
+    if (clips.length !== 1 || clips[0].direction !== direction || clips[0].loop !== false) return false
+    const tagged = asset.frames.flatMap((f,i) => f.tag === tag ? [i] : [])
+    const order = clips[0].order ?? tagged
+    if (!Array.isArray(order) || order.length < 3 || order.length > 32 || order.length !== tagged.length ||
+        new Set(order).size !== order.length || !order.every(i => tagged.includes(i) &&
+          Number.isInteger(asset.frames[i].duration) && asset.frames[i].duration >= 10 &&
+          asset.frames[i].duration <= 60000 && asset.frames[i].sfx === undefined)) return false
+    const events = order.flatMap((f,i) => asset.frames[f].event ? [{pos:i,name:asset.frames[f].event}] : [])
+    return events.length === 1 && events[0].name === event && events[0].pos > 0 && events[0].pos < order.length - 1
+  })
+}
+
 export function openSceneEditor({ dialog, esc, api, change, load, download, s, project, selected, openTileset, openSavedOnStart = false }) {
   const projectId = s.projectId
   const label = key => esc(t(key))
@@ -62,7 +86,9 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     '<label class="control">' + label('Carry speed (px/s)') + '<input name="stageCarrySpeed" type="number" min="1" max="512" step="any" aria-label="' + label('Carry speed (px/s)') + '"></label>' +
     '<p id="stage-carry-hint" class="muted" role="status"></p></details>' +
     '<details id="stage-field-control" hidden><summary>' + label('Native field action pilot') + '</summary>' +
-    '<p class="muted">' + label('Face down or right on nominated soil cells. E digs; R waters. Carry must be disabled. Changes happen at the authored contact frame only.') + '</p>' +
+    '<p id="stage-field-mode-help" class="muted">' + label('Face down or right on nominated soil cells. E digs; R waters. Carry must be disabled. Changes happen at the authored contact frame only.') + '</p>' +
+    '<label class="control">' + label('Field directions') + '<select name="stageFieldMode" aria-label="' + label('Field directions') + '" aria-describedby="stage-field-mode-help stage-field-availability"><option value="down-right">' + label('Front and right') + '</option><option value="down-left-right">' + label('Front, left and right') + '</option></select></label>' +
+    '<p id="stage-field-availability" class="muted" role="status"></p>' +
     '<div class="split" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))"><label class="control">' + label('Dug soil tile') + '<select name="stageFieldDug" aria-label="' + label('Dug soil tile') + '"></select></label>' +
     '<label class="control">' + label('Wet soil tile') + '<select name="stageFieldWet" aria-label="' + label('Wet soil tile') + '"></select></label></div>' +
     '<label class="control">' + label('Field cells (column,row; one-based)') + '<input name="stageFieldCells" placeholder="4,6; 5,6" maxlength="400" autocomplete="off"></label>' +
@@ -345,9 +371,17 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     $('#stage-carry-hint').textContent=t(carryRequirements?'The selected prop must exactly match the authored crate. The preview validates this.':'Carry needs eight directions, the sprite anchor, walk speed and vertical walk scale.')
 
     const field = scene?.player?.field
-    const fieldReady = ['down','right'].every(d => ['dig','water'].every(tag=>actorEight?.[d]?.asset?.clips?.some(c=>c.tag===tag&&c.direction===d)))
+    const fieldReady = ['down','right'].every(d => fieldClipReady(actorEight?.[d],d))
+    const leftReady = fieldReady && fieldClipReady(actorEight?.left,'left')
     const fieldRequirements=fieldReady&&wantsEight&&scene?.player?.anchorMode==='authored'&&Number.isFinite(scene.player.walkSpeed)&&Number.isFinite(scene.player.walkProjectionY)&&!carryConfigured
     $('#stage-field-control').hidden=!scene?.player||(!fieldReady&&!field)
+    const fieldMode = f.stageFieldMode.value
+    const modeReady = fieldMode==='down-right' ? fieldReady : fieldMode==='down-left-right' && leftReady
+    f.stageFieldMode.disabled=busy||!fieldRequirements
+    f.stageFieldMode.style.minHeight='44px'
+    f.stageFieldMode.querySelector('[value="down-left-right"]').disabled=!leftReady
+    $('#stage-field-mode-help').textContent=t(fieldMode==='down-left-right'?'Face down, left or right on nominated soil cells. E digs; R waters. Carry must be disabled. Changes happen at the authored contact frame only.':'Face down or right on nominated soil cells. E digs; R waters. Carry must be disabled. Changes happen at the authored contact frame only.')
+    $('#stage-field-availability').textContent=t(leftReady?'Three field directions available. Preview verifies actual native contact.':'Left field actions unavailable: matching authored left Dig and Water clips with contact events are required.')
     const fieldTiles=library.filter(a=>a.width===32&&a.height===32&&a.frames?.length===1&&!a.atlasId&&!a.tileset&&!a.sceneStage&&!a.styleFamily)
     for(const [el,value] of [[f.stageFieldDug,field?.dugAssetId],[f.stageFieldWet,field?.wetAssetId]]){
       const previous=el.value||value||''
@@ -359,10 +393,10 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     }
     f.stageFieldCells.disabled=busy||!fieldRequirements
     for(const key of ['applyField','clearField'])Object.assign($('[data-stage='+key+']').style,{flex:'1 1 160px',minWidth:'0',whiteSpace:'normal',minHeight:'44px'})
-    $('[data-stage=applyField]').disabled=busy||!fieldRequirements
+    $('[data-stage=applyField]').disabled=busy||!fieldRequirements||!modeReady
     $('[data-stage=clearField]').disabled=busy||!field
     f.stageCarryProp.disabled ||= !!field
-    $('#stage-field-hint').textContent=t(field?'Field configuration active; preview validates named cells and soil tiles.':fieldRequirements?'Select two native 32 px soil tiles and nominate field cells.':'Field needs a supported actor, authored anchor, explicit movement and no carry.')
+    $('#stage-field-hint').textContent=t(field&&field.mode!==fieldMode?'Direction choice is not applied yet. Apply field configuration to update the scene.':field?'Field configuration active; preview validates named cells and soil tiles.':fieldRequirements?'Select two native 32 px soil tiles and nominate field cells.':'Field needs a supported actor, authored anchor, explicit movement and no carry.')
     const actorViews = actor ? (wantsEight?actorEight:scenePlayerViews(actor,byId)) : null
     $('#stage-directions-control').hidden=!scene?.player||(!wantsEight&&!actorEight&&Object.keys(actor?.directionSet?.members??{}).length!==8)
     f.stageDirectionMode.disabled=busy||!scene?.player
@@ -629,6 +663,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     f.stageCarrySpeed.value=scene?.player?.carry?.carrySpeed??''
     if(scene?.player?.carry)$('#stage-carry-control').open=true
     const field=scene?.player?.field
+    f.stageFieldMode.value=field?.mode??'down-right'
     f.stageFieldDug.value=field?.dugAssetId??''
     f.stageFieldWet.value=field?.wetAssetId??''
     f.stageFieldCells.value=field?.cells.map(([x,y])=>(x+1)+','+(y+1)).join('; ')??''
@@ -714,6 +749,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
       else delete p.style
       schedule()
     }
+    if(event.target===f.stageFieldMode)controls()
     if(event.target===f.stageCarryMode&&scene?.player?.carry){
       if(f.stageCarryMode.value==='three')scene.player.carry.mode='three'
       else delete scene.player.carry.mode
@@ -734,12 +770,12 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     }
     if(event.target===f.stageDirectionMode&&scene?.player){
       if(f.stageDirectionMode.value==='eight')scene.player.directionMode='eight'
-      else {delete scene.player.directionMode;delete scene.player.runSpeed;delete scene.player.carry;delete scene.player.field;f.stageRunSpeed.value='';f.stageCarrySpeed.value=''}
+      else {delete scene.player.directionMode;delete scene.player.runSpeed;delete scene.player.carry;delete scene.player.field;f.stageFieldMode.value='down-right';f.stageRunSpeed.value='';f.stageCarrySpeed.value=''}
       schedule()
     }
     if(event.target===f.stageAuthoredAnchor&&scene?.player){
       if(f.stageAuthoredAnchor.checked)scene.player.anchorMode='authored'
-      else {delete scene.player.anchorMode;delete scene.player.carry;delete scene.player.field;f.stageCarrySpeed.value=''}
+      else {delete scene.player.anchorMode;delete scene.player.carry;delete scene.player.field;f.stageFieldMode.value='down-right';f.stageCarrySpeed.value=''}
       schedule()
     }
     if (event.target === f.stageActor && scene) {
@@ -794,13 +830,17 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     }
     if (button?.dataset.applySceneStyle && state()) return applySceneStyle(button.dataset.applySceneStyle)
     const key = button?.dataset.stage
-    if(key==='clearField'&&scene?.player){delete scene.player.field;f.stageFieldCells.value='';schedule();return}
+    if(key==='clearField'&&scene?.player){delete scene.player.field;f.stageFieldMode.value='down-right';f.stageFieldCells.value='';schedule();return}
     if(key==='applyField'&&scene?.player&&!scene.player.carry){
       const raw=f.stageFieldCells.value.trim()
       if(!/^\d+\s*,\s*\d+(?:\s*;\s*\d+\s*,\s*\d+)*$/.test(raw)||!f.stageFieldDug.value||!f.stageFieldWet.value)
         return error(Error(t('Choose both soil tiles and enter valid one-based cell coordinates.')))
       const cells=raw.split(';').map(pair=>pair.split(',').map(v=>Number(v)-1))
-      scene.player.field={mode:'down-right',cells,dugAssetId:f.stageFieldDug.value,wetAssetId:f.stageFieldWet.value}
+      const mode=f.stageFieldMode.value
+      const views=scenePlayerViews((s.p?.assets??project.assets).find(a=>a.id===scene.player.assetId),id=>(s.p?.assets??project.assets).find(a=>a.id===id),'eight')
+      const required=mode==='down-left-right'?['down','left','right']:mode==='down-right'?['down','right']:[]
+      if(!required.length||!required.every(d=>fieldClipReady(views?.[d],d)))return error(Error(t('Selected field directions require matching authored Dig and Water clips.')))
+      scene.player.field={mode,cells,dugAssetId:f.stageFieldDug.value,wetAssetId:f.stageFieldWet.value}
       schedule();return
     }
     if(key==='brushAddMember'){

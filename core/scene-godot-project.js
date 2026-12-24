@@ -1472,7 +1472,24 @@ func finish_player_field() -> void:
 `
 }
 
-export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = false, animatedPlayer = false, explicitWalkSpeed = false, explicitWalkProjectionY = false, eightDirections = false, explicitRunSpeed = false, explicitPropAnchors = false, multiPropFootprints = false, extendedPropFootprints = false, nativeCarry = false, directionalCarry = false, nativeField = false } = {}) {
+// The third authored facing is an opt-in extension of the already verified
+// field runtime. Keep the old two-facing generated source exactly intact.
+function withDirectionalField(base) {
+  const patches=[
+    ['const FIELD_FACINGS := [&"down", &"right"]','const FIELD_FACINGS := [&"down", &"left", &"right"]'],
+    ['field.get("mode") != "down-right"','field.get("mode") != "down-left-right"'],
+    ['(facing == &"right" and offset.x <= 0):','(facing == &"right" and offset.x <= 0) or (facing == &"left" and offset.x >= 0):'],
+    ['if seen or event != expected or index == 0 or index == order.size() - 1:','if seen or event != expected or index == 0 or index == order.size() - 1 or (action == &"water" and index + 2 >= order.size()):'],
+  ]
+  let runtime=withNativeField(base)
+  for(const [old,replacement] of patches){
+    if(runtime.indexOf(old)<0 || runtime.indexOf(old)!==runtime.lastIndexOf(old)) throw new Error('Cannot attach reviewed three-direction native field runtime')
+    runtime=runtime.replace(old,replacement)
+  }
+  return runtime
+}
+
+export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = false, animatedPlayer = false, explicitWalkSpeed = false, explicitWalkProjectionY = false, eightDirections = false, explicitRunSpeed = false, explicitPropAnchors = false, multiPropFootprints = false, extendedPropFootprints = false, nativeCarry = false, directionalCarry = false, nativeField = false, directionalField = false } = {}) {
   const legacy = nativeTerrain ? nativeScript : script
   const anchored = explicitPropAnchors ? withPropAnchors(legacy) : legacy
   const collisionBase = multiPropFootprints ? withPropFootprints(anchored,extendedPropFootprints) : anchored
@@ -1572,7 +1589,8 @@ export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = fa
   if(directionalCarry && !nativeCarry) throw new Error('Directional carry requires the native carry runtime')
   const carryRuntime=directionalCarry?withDirectionalCarry(runRuntime,explicitWalkProjectionY):nativeCarry?withNativeCarry(runRuntime,explicitWalkProjectionY):runRuntime
   if(nativeField && (!nativeTerrain || !animatedPlayer || !eightDirections || !explicitWalkSpeed || !explicitWalkProjectionY || nativeCarry)) throw new Error('Native field requires editable terrain and an eight-direction library player with explicit speed/projection and without native carry')
-  const fieldRuntime=nativeField?withNativeField(carryRuntime):carryRuntime
+  if(directionalField && !nativeField) throw new Error('Directional field requires the native field runtime')
+  const fieldRuntime=directionalField?withDirectionalField(carryRuntime):nativeField?withNativeField(carryRuntime):carryRuntime
   return {
     'project.godot': project,
     'scene-main.tscn': nativeTerrain ? nativeScene : scene,

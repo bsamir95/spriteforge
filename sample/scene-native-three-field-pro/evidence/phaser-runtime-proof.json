@@ -1,0 +1,934 @@
+{
+  "actualPhaser": true,
+  "actualERKeyboard": true,
+  "nativeTilemap": true,
+  "freshSceneReplayPerFacing": true,
+  "cell": [
+    3,
+    4
+  ],
+  "replays": [
+    {
+      "face": "down",
+      "dig": {
+        "face": "down",
+        "tag": "field-dig",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "stateByFrame": [
+          [
+            0,
+            "bare"
+          ],
+          [
+            1,
+            "bare"
+          ],
+          [
+            2,
+            "bare"
+          ],
+          [
+            3,
+            "dug"
+          ],
+          [
+            4,
+            "dug"
+          ],
+          [
+            5,
+            "dug"
+          ],
+          [
+            6,
+            "dug"
+          ]
+        ],
+        "target": [
+          3,
+          4
+        ],
+        "actor": [
+          102,
+          142
+        ],
+        "movementLocked": true,
+        "actualEvent": {
+          "event": "dig_ground",
+          "clip": "field-dig",
+          "facing": "down",
+          "frame": 3
+        },
+        "maxSampleGapMs": 36.90000000002328
+      },
+      "water": {
+        "face": "down",
+        "tag": "field-water",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "stateByFrame": [
+          [
+            0,
+            "dug"
+          ],
+          [
+            1,
+            "dug"
+          ],
+          [
+            2,
+            "dug"
+          ],
+          [
+            3,
+            "wet"
+          ],
+          [
+            4,
+            "wet"
+          ],
+          [
+            5,
+            "wet"
+          ],
+          [
+            6,
+            "wet"
+          ],
+          [
+            7,
+            "wet"
+          ]
+        ],
+        "target": [
+          3,
+          4
+        ],
+        "actor": [
+          102,
+          142
+        ],
+        "movementLocked": true,
+        "actualEvent": {
+          "event": "pour",
+          "clip": "field-water",
+          "facing": "down",
+          "frame": 3
+        },
+        "maxSampleGapMs": 39.199999999953434
+      },
+      "final": [
+        {
+          "x": 3,
+          "y": 4,
+          "state": "wet"
+        }
+      ],
+      "events": [
+        {
+          "event": "dig_ground",
+          "clip": "field-dig",
+          "facing": "down",
+          "frame": 3
+        },
+        {
+          "event": "pour",
+          "clip": "field-water",
+          "facing": "down",
+          "frame": 3
+        }
+      ],
+      "wrongTargetRejected": true,
+      "mixedCellDigWaterRejected": true,
+      "unsupportedFacingRejected": true,
+      "wrongStateAndRepeatRejected": true,
+      "propsAndTerrainUnchanged": true,
+      "wetStillVisibleAfterWalkingAway": true,
+      "simultaneousERInjectedSameTickRejected": true,
+      "movingERRejected": true
+    },
+    {
+      "face": "left",
+      "dig": {
+        "face": "left",
+        "tag": "field-dig",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "stateByFrame": [
+          [
+            0,
+            "bare"
+          ],
+          [
+            1,
+            "bare"
+          ],
+          [
+            2,
+            "bare"
+          ],
+          [
+            3,
+            "dug"
+          ],
+          [
+            4,
+            "dug"
+          ],
+          [
+            5,
+            "dug"
+          ],
+          [
+            6,
+            "dug"
+          ]
+        ],
+        "target": [
+          3,
+          4
+        ],
+        "actor": [
+          124,
+          142
+        ],
+        "movementLocked": true,
+        "actualEvent": {
+          "event": "dig_ground",
+          "clip": "field-dig",
+          "facing": "left",
+          "frame": 3
+        },
+        "maxSampleGapMs": 35.59999999997672
+      },
+      "water": {
+        "face": "left",
+        "tag": "field-water",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "stateByFrame": [
+          [
+            0,
+            "dug"
+          ],
+          [
+            1,
+            "dug"
+          ],
+          [
+            2,
+            "dug"
+          ],
+          [
+            3,
+            "wet"
+          ],
+          [
+            4,
+            "wet"
+          ],
+          [
+            5,
+            "wet"
+          ],
+          [
+            6,
+            "wet"
+          ],
+          [
+            7,
+            "wet"
+          ]
+        ],
+        "target": [
+          3,
+          4
+        ],
+        "actor": [
+          124,
+          142
+        ],
+        "movementLocked": true,
+        "actualEvent": {
+          "event": "pour",
+          "clip": "field-water",
+          "facing": "left",
+          "frame": 3
+        },
+        "maxSampleGapMs": 22.400000000023283
+      },
+      "final": [
+        {
+          "x": 3,
+          "y": 4,
+          "state": "wet"
+        }
+      ],
+      "events": [
+        {
+          "event": "dig_ground",
+          "clip": "field-dig",
+          "facing": "left",
+          "frame": 3
+        },
+        {
+          "event": "pour",
+          "clip": "field-water",
+          "facing": "left",
+          "frame": 3
+        }
+      ],
+      "wrongTargetRejected": true,
+      "mixedCellDigWaterRejected": true,
+      "unsupportedFacingRejected": true,
+      "wrongStateAndRepeatRejected": true,
+      "propsAndTerrainUnchanged": true,
+      "wetStillVisibleAfterWalkingAway": true,
+      "simultaneousERInjectedSameTickRejected": true,
+      "movingERRejected": true
+    },
+    {
+      "face": "right",
+      "dig": {
+        "face": "right",
+        "tag": "field-dig",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "stateByFrame": [
+          [
+            0,
+            "bare"
+          ],
+          [
+            1,
+            "bare"
+          ],
+          [
+            2,
+            "bare"
+          ],
+          [
+            3,
+            "dug"
+          ],
+          [
+            4,
+            "dug"
+          ],
+          [
+            5,
+            "dug"
+          ],
+          [
+            6,
+            "dug"
+          ]
+        ],
+        "target": [
+          3,
+          4
+        ],
+        "actor": [
+          100,
+          142
+        ],
+        "movementLocked": true,
+        "actualEvent": {
+          "event": "dig_ground",
+          "clip": "field-dig",
+          "facing": "right",
+          "frame": 3
+        },
+        "maxSampleGapMs": 44.59999999997672
+      },
+      "water": {
+        "face": "right",
+        "tag": "field-water",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "stateByFrame": [
+          [
+            0,
+            "dug"
+          ],
+          [
+            1,
+            "dug"
+          ],
+          [
+            2,
+            "dug"
+          ],
+          [
+            3,
+            "wet"
+          ],
+          [
+            4,
+            "wet"
+          ],
+          [
+            5,
+            "wet"
+          ],
+          [
+            6,
+            "wet"
+          ],
+          [
+            7,
+            "wet"
+          ]
+        ],
+        "target": [
+          3,
+          4
+        ],
+        "actor": [
+          100,
+          142
+        ],
+        "movementLocked": true,
+        "actualEvent": {
+          "event": "pour",
+          "clip": "field-water",
+          "facing": "right",
+          "frame": 3
+        },
+        "maxSampleGapMs": 29.699999999953434
+      },
+      "final": [
+        {
+          "x": 3,
+          "y": 4,
+          "state": "wet"
+        }
+      ],
+      "events": [
+        {
+          "event": "dig_ground",
+          "clip": "field-dig",
+          "facing": "right",
+          "frame": 3
+        },
+        {
+          "event": "pour",
+          "clip": "field-water",
+          "facing": "right",
+          "frame": 3
+        }
+      ],
+      "wrongTargetRejected": true,
+      "mixedCellDigWaterRejected": true,
+      "unsupportedFacingRejected": true,
+      "wrongStateAndRepeatRejected": true,
+      "propsAndTerrainUnchanged": true,
+      "wetStillVisibleAfterWalkingAway": true,
+      "simultaneousERInjectedSameTickRejected": true,
+      "movingERRejected": true
+    }
+  ],
+  "actualActionFrames": 45,
+  "eventCount": 6,
+  "visual": [
+    {
+      "name": "down-01-bare",
+      "facing": "down",
+      "state": "bare",
+      "clip": "idle",
+      "frame": 0,
+      "actor": [
+        102,
+        142
+      ],
+      "fieldVisiblePixels": 837,
+      "opaqueCompared": 1173,
+      "exact": true,
+      "nativeCanvas": [
+        384,
+        320
+      ],
+      "crop": [
+        82,
+        108,
+        60,
+        60
+      ],
+      "cropScale": 4
+    },
+    {
+      "name": "down-contact-dig",
+      "facing": "down",
+      "state": "dug",
+      "clip": "field-dig",
+      "frame": 3,
+      "actor": [
+        102,
+        142
+      ],
+      "fieldVisiblePixels": 809,
+      "opaqueCompared": 1090,
+      "exact": true,
+      "nativeCanvas": [
+        384,
+        320
+      ],
+      "crop": [
+        82,
+        108,
+        60,
+        60
+      ],
+      "cropScale": 4
+    },
+    {
+      "name": "down-02-dug",
+      "facing": "down",
+      "state": "dug",
+      "clip": "idle",
+      "frame": 1,
+      "actor": [
+        102,
+        142
+      ],
+      "fieldVisiblePixels": 837,
+      "opaqueCompared": 1173,
+      "exact": true,
+      "nativeCanvas": [
+        384,
+        320
+      ],
+      "crop": [
+        82,
+        108,
+        60,
+        60
+      ],
+      "cropScale": 4
+    },
+    {
+      "name": "down-contact-water",
+      "facing": "down",
+      "state": "wet",
+      "clip": "field-water",
+      "frame": 3,
+      "actor": [
+        102,
+        142
+      ],
+      "fieldVisiblePixels": 805,
+      "opaqueCompared": 1149,
+      "exact": true,
+      "nativeCanvas": [
+        384,
+        320
+      ],
+      "crop": [
+        82,
+        108,
+        60,
+        60
+      ],
+      "cropScale": 4
+    },
+    {
+      "name": "down-03-wet",
+      "facing": "down",
+      "state": "wet",
+      "clip": "idle",
+      "frame": 0,
+      "actor": [
+        102,
+        142
+      ],
+      "fieldVisiblePixels": 837,
+      "opaqueCompared": 1173,
+      "exact": true,
+      "nativeCanvas": [
+        384,
+        320
+      ],
+      "crop": [
+        82,
+        108,
+        60,
+        60
+      ],
+      "cropScale": 4
+    },
+    {
+      "name": "down-04-wet-clear",
+      "facing": "left",
+      "state": "wet",
+      "clip": "idle",
+      "frame": 0,
+      "actor": [
+        82.83333333333279,
+        142
+      ],
+      "fieldVisiblePixels": 1024,
+      "opaqueCompared": 1260,
+      "exact": true,
+      "nativeCanvas": [
+        384,
+        320
+      ],
+      "crop": [
+        82,
+        108,
+        60,
+        60
+      ],
+      "cropScale": 4
+    },
+    {
+      "name": "left-01-bare",
+      "facing": "left",
+      "state": "bare",
+      "clip": "idle",
+      "frame": 0,
+      "actor": [
+        124,
+        142
+      ],
+      "fieldVisiblePixels": 909,
+      "opaqueCompared": 1145,
+      "exact": true,
+      "nativeCanvas": [
+        384,
+        320
+      ],
+      "crop": [
+        82,
+        108,
+        60,
+        60
+      ],
+      "cropScale": 4
+    },
+    {
+      "name": "left-contact-dig",
+      "facing": "left",
+      "state": "dug",
+      "clip": "field-dig",
+      "frame": 3,
+      "actor": [
+        124,
+        142
+      ],
+      "fieldVisiblePixels": 818,
+      "opaqueCompared": 1094,
+      "exact": true,
+      "nativeCanvas": [
+        384,
+        320
+      ],
+      "crop": [
+        82,
+        108,
+        60,
+        60
+      ],
+      "cropScale": 4
+    },
+    {
+      "name": "left-02-dug",
+      "facing": "left",
+      "state": "dug",
+      "clip": "idle",
+      "frame": 1,
+      "actor": [
+        124,
+        142
+      ],
+      "fieldVisiblePixels": 909,
+      "opaqueCompared": 1145,
+      "exact": true,
+      "nativeCanvas": [
+        384,
+        320
+      ],
+      "crop": [
+        82,
+        108,
+        60,
+        60
+      ],
+      "cropScale": 4
+    },
+    {
+      "name": "left-contact-water",
+      "facing": "left",
+      "state": "wet",
+      "clip": "field-water",
+      "frame": 3,
+      "actor": [
+        124,
+        142
+      ],
+      "fieldVisiblePixels": 849,
+      "opaqueCompared": 1121,
+      "exact": true,
+      "nativeCanvas": [
+        384,
+        320
+      ],
+      "crop": [
+        82,
+        108,
+        60,
+        60
+      ],
+      "cropScale": 4
+    },
+    {
+      "name": "left-03-wet",
+      "facing": "left",
+      "state": "wet",
+      "clip": "idle",
+      "frame": 0,
+      "actor": [
+        124,
+        142
+      ],
+      "fieldVisiblePixels": 909,
+      "opaqueCompared": 1145,
+      "exact": true,
+      "nativeCanvas": [
+        384,
+        320
+      ],
+      "crop": [
+        82,
+        108,
+        60,
+        60
+      ],
+      "cropScale": 4
+    },
+    {
+      "name": "left-04-wet-clear",
+      "facing": "left",
+      "state": "wet",
+      "clip": "idle",
+      "frame": 0,
+      "actor": [
+        82.83333333333216,
+        142
+      ],
+      "fieldVisiblePixels": 1024,
+      "opaqueCompared": 1260,
+      "exact": true,
+      "nativeCanvas": [
+        384,
+        320
+      ],
+      "crop": [
+        82,
+        108,
+        60,
+        60
+      ],
+      "cropScale": 4
+    },
+    {
+      "name": "right-01-bare",
+      "facing": "right",
+      "state": "bare",
+      "clip": "idle",
+      "frame": 0,
+      "actor": [
+        100,
+        142
+      ],
+      "fieldVisiblePixels": 903,
+      "opaqueCompared": 1139,
+      "exact": true,
+      "nativeCanvas": [
+        384,
+        320
+      ],
+      "crop": [
+        82,
+        108,
+        60,
+        60
+      ],
+      "cropScale": 4
+    },
+    {
+      "name": "right-contact-dig",
+      "facing": "right",
+      "state": "dug",
+      "clip": "field-dig",
+      "frame": 3,
+      "actor": [
+        100,
+        142
+      ],
+      "fieldVisiblePixels": 819,
+      "opaqueCompared": 1083,
+      "exact": true,
+      "nativeCanvas": [
+        384,
+        320
+      ],
+      "crop": [
+        82,
+        108,
+        60,
+        60
+      ],
+      "cropScale": 4
+    },
+    {
+      "name": "right-02-dug",
+      "facing": "right",
+      "state": "dug",
+      "clip": "idle",
+      "frame": 1,
+      "actor": [
+        100,
+        142
+      ],
+      "fieldVisiblePixels": 903,
+      "opaqueCompared": 1139,
+      "exact": true,
+      "nativeCanvas": [
+        384,
+        320
+      ],
+      "crop": [
+        82,
+        108,
+        60,
+        60
+      ],
+      "cropScale": 4
+    },
+    {
+      "name": "right-contact-water",
+      "facing": "right",
+      "state": "wet",
+      "clip": "field-water",
+      "frame": 3,
+      "actor": [
+        100,
+        142
+      ],
+      "fieldVisiblePixels": 845,
+      "opaqueCompared": 1118,
+      "exact": true,
+      "nativeCanvas": [
+        384,
+        320
+      ],
+      "crop": [
+        82,
+        108,
+        60,
+        60
+      ],
+      "cropScale": 4
+    },
+    {
+      "name": "right-03-wet",
+      "facing": "right",
+      "state": "wet",
+      "clip": "idle",
+      "frame": 0,
+      "actor": [
+        100,
+        142
+      ],
+      "fieldVisiblePixels": 903,
+      "opaqueCompared": 1139,
+      "exact": true,
+      "nativeCanvas": [
+        384,
+        320
+      ],
+      "crop": [
+        82,
+        108,
+        60,
+        60
+      ],
+      "cropScale": 4
+    },
+    {
+      "name": "right-04-wet-clear",
+      "facing": "left",
+      "state": "wet",
+      "clip": "idle",
+      "frame": 0,
+      "actor": [
+        82.83333333333285,
+        142
+      ],
+      "fieldVisiblePixels": 1024,
+      "opaqueCompared": 1260,
+      "exact": true,
+      "nativeCanvas": [
+        384,
+        320
+      ],
+      "crop": [
+        82,
+        108,
+        60,
+        60
+      ],
+      "cropScale": 4
+    }
+  ],
+  "zipSha256": "3a3ae1b802867bac65d69c9e5104c3696b104b0588beb95c51cda1798f319b2c",
+  "errors": [],
+  "scope": "Single-cell runtime state; restart resets bare; actual native Canvas screenshots with opaque field/actor pixel oracle."
+}
