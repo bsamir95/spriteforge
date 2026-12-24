@@ -1,0 +1,159 @@
+{
+  "sourceSha": "3bb4e90901b12b7098984fb93d19d90ae63c0807bca91259b3477501fb10706c",
+  "sourceUnchanged": true,
+  "sourceActor": "ce1e5896-612",
+  "actorAnchor": [
+    16,
+    28
+  ],
+  "tile": [
+    3,
+    4
+  ],
+  "exactRootWorld": [
+    104,
+    144
+  ],
+  "rootLocal": [
+    8,
+    16
+  ],
+  "geometryCandidates": [
+    {
+      "cell": [
+        3,
+        4
+      ],
+      "fringe": true,
+      "overlappingProps": []
+    },
+    {
+      "cell": [
+        4,
+        4
+      ],
+      "fringe": false,
+      "overlappingProps": [
+        "6465a6a2-1ae"
+      ]
+    },
+    {
+      "cell": [
+        5,
+        4
+      ],
+      "fringe": false,
+      "overlappingProps": [
+        "6465a6a2-1ae"
+      ]
+    },
+    {
+      "cell": [
+        6,
+        4
+      ],
+      "fringe": true,
+      "overlappingProps": [
+        "6465a6a2-1ae"
+      ]
+    },
+    {
+      "cell": [
+        7,
+        4
+      ],
+      "fringe": false,
+      "overlappingProps": [
+        "6465a6a2-1ae"
+      ]
+    },
+    {
+      "cell": [
+        8,
+        4
+      ],
+      "fringe": false,
+      "overlappingProps": [
+        "6ee279aa-f30"
+      ]
+    },
+    {
+      "cell": [
+        9,
+        5
+      ],
+      "fringe": true,
+      "overlappingProps": [
+        "b658961a-b51"
+      ]
+    }
+  ],
+  "chosenSingleCellReason": "Only unoccupied full interior soil with actual compatible tile fringe; separate plant and ripe-harvest scenes preserve original map/props.",
+  "art": [
+    {
+      "name": "seed",
+      "id": "7c635a03-8c0",
+      "sourceAssetId": "ce1e5896-612",
+      "sourceFrame": 64,
+      "sourceLayerId": "3eadf3c0-f51",
+      "sourceBounds": {
+        "x": 26,
+        "y": 30,
+        "w": 3,
+        "h": 1
+      },
+      "overlayBounds": {
+        "x": 18,
+        "y": 18,
+        "w": 3,
+        "h": 1
+      },
+      "opaque": 3,
+      "translation": [
+        -8,
+        -12
+      ],
+      "sha256": "e7e1d48f7bafdc4fdc53b170a7b430f711af91da8d0bb5725c418bb76b07b5ac",
+      "sourcePixelSha": "fe3d7c5d05fbb242ed9b5a7a2ac8fb53ec8ecbe1dc253299abb547b4552e6959",
+      "sourceRGBAExact": true,
+      "editable": true
+    },
+    {
+      "name": "crop",
+      "id": "6af1e3a8-c03",
+      "sourceAssetId": "ce1e5896-612",
+      "sourceFrame": 67,
+      "sourceLayerId": "97dfa78d-7e8",
+      "sourceBounds": {
+        "x": 25,
+        "y": 23,
+        "w": 6,
+        "h": 8
+      },
+      "overlayBounds": {
+        "x": 17,
+        "y": 11,
+        "w": 6,
+        "h": 8
+      },
+      "opaque": 29,
+      "translation": [
+        -8,
+        -12
+      ],
+      "sha256": "0b4a9b7ebe310b370ddbfd988047ec227975f695d1d6ffb637aac3584c3a3c13",
+      "sourcePixelSha": "38df573b687fd66706948ed2c668c889c56241dbc7dd5895a438fbb668d158fa",
+      "sourceRGBAExact": true,
+      "editable": true
+    }
+  ],
+  "boardOrder": [
+    "bare",
+    "dug",
+    "planted",
+    "watered",
+    "ripe",
+    "wet"
+  ],
+  "visualBoardIsAuthoredAssetPreviewNotRuntime": true
+}

@@ -158,6 +158,14 @@ function references(p) {
       }), 'Missing or invalid saved native field tile references')
       const views=p.assets[player.assetId]?.directionSet?.members
       check(views&&Object.keys(views).length===8&&Object.values(views).every(id=>p.assets[id]&&a.references.includes(id)), 'Missing saved native field actor references')
+      if(field.cultivation){
+        const c=field.cultivation
+        check(field.mode==='down-left-right'&&new Set(c.ripeCells.map(cell=>cell.join(','))).size===c.ripeCells.length&&c.ripeCells.every(([x,y])=>field.cells.some(([u,v])=>u===x&&v===y)), 'Invalid saved cultivation cells or mode')
+        check(new Set([field.dugAssetId,field.wetAssetId,c.seedAssetId,c.cropAssetId]).size===4&&[c.seedAssetId,c.cropAssetId].every(id=>{
+          const tile=p.assets[id];return a.references.includes(id)&&tile?.width===32&&tile?.height===32&&tile.frames.length===1&&!tile.atlasId&&!tile.tileset&&!tile.sceneStage&&!tile.styleFamily
+        }), 'Missing or invalid saved cultivation overlay references')
+        check(['plant','harvest'].every(tag=>p.assets[views.down]?.clips?.some(clip=>clip.tag===tag&&clip.direction==='down'&&!clip.loop)), 'Missing saved cultivation action clips')
+      }
       for(const direction of nativeFieldDirections(field.mode)){
         const view=p.assets[views[direction]]
         check(['dig','water'].every(tag=>view.clips?.some(c=>c.tag===tag&&c.direction===direction&&!c.loop)), 'Missing saved native field action clips')
@@ -319,7 +327,10 @@ register(
   { assetIds: z.array(id).min(1).max(64).optional() },
   {},
   ({ p, store }, {assetIds}) => {
-    if(assetIds===undefined)return exportProjectFile(p,store.db)
+    if(assetIds===undefined){
+      for(const a of Object.values(p.assets))if(a.sceneStage?.player?.field?.cultivation)prepareSceneStage({p,store},{assetId:a.id})
+      return exportProjectFile(p,store.db)
+    }
     const {copy,selection}=selectProjectAssets(p,assetIds,store)
     return exportProjectFile(copy,store.db,selection)
   },

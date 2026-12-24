@@ -1,0 +1,148 @@
+{
+  "exactZipSha256": "5e669f8c1c5e344aa6acba737728a37e66ac68dbe3c96b019c69ac1a0e0a1b4f",
+  "validBaselineExit": 0,
+  "actualGodot": true,
+  "temporaryCopiesOnly": true,
+  "rejectedCount": 23,
+  "results": [
+    {
+      "name": "old-mode-wrong-runtime",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    },
+    {
+      "name": "no-cultivation",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    },
+    {
+      "name": "extra-cultivation-key",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    },
+    {
+      "name": "wrong-seed-file",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    },
+    {
+      "name": "wrong-crop-file",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    },
+    {
+      "name": "ripe-outside-cells",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    },
+    {
+      "name": "ripe-duplicates",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    },
+    {
+      "name": "missing-harvest-profile",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    },
+    {
+      "name": "extra-profile-key",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    },
+    {
+      "name": "noninteger-root",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    },
+    {
+      "name": "outside-root",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    },
+    {
+      "name": "shift-root",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    },
+    {
+      "name": "offset-not-on-art",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    },
+    {
+      "name": "missing-crop-support",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    },
+    {
+      "name": "wrong-event-profile",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    },
+    {
+      "name": "early-plant-event",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    },
+    {
+      "name": "late-plant-event",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    },
+    {
+      "name": "duplicate-harvest-event",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    },
+    {
+      "name": "missing-harvest-clip",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid library player frames."
+    },
+    {
+      "name": "unsupported-left-plant",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    },
+    {
+      "name": "missing-seed-image",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    },
+    {
+      "name": "seed-partial-alpha",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    },
+    {
+      "name": "crop-added-fringe-pixel",
+      "exit": 1,
+      "rejected": true,
+      "message": "Spriteforge scene: Invalid native field pilot."
+    }
+  ],
+  "originalUntouched": true
+}

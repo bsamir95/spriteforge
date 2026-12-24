@@ -106,7 +106,10 @@ export function selectProjectAssets(p, requested, store) {
       if(scene.pathOverlay)include(scene.pathOverlay.assetId)
       if(scene.player){
         include(scene.player.assetId)
-        if(scene.player.field){include(scene.player.field.dugAssetId);include(scene.player.field.wetAssetId)}
+        if(scene.player.field){
+          include(scene.player.field.dugAssetId);include(scene.player.field.wetAssetId)
+          if(scene.player.field.cultivation){include(scene.player.field.cultivation.seedAssetId);include(scene.player.field.cultivation.cropAssetId)}
+        }
       }
     }
   }

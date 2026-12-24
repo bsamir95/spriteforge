@@ -1,0 +1,37 @@
+{
+  "zipSha256": "a6dc48c662a42e7b194e2cda66a45a37731314380d363c061509added029ae96",
+  "actualKeyboard": true,
+  "noPlacementHook": true,
+  "root": [
+    104.49999999999979,
+    143.66666666666663
+  ],
+  "before": {
+    "state": "ripe",
+    "actor": [
+      77.83333333333236,
+      144
+    ],
+    "actualCanvasSha": "0bd7611135a535d66eb63a5d39857e554d2165b8cc3c751d1cf416c61171dec4",
+    "cropSha": "84f8d630b6ed7e3136913ed650abe43f6f7971e3424c97193d27c0f166307232",
+    "tileRGBAsha": "4485db69bae5cdd45365394b809dffd9a83f2a7af5a585d367bce931d475ea5a",
+    "exactVisiblePixels": 1024
+  },
+  "after": {
+    "state": "harvested",
+    "actor": [
+      77.83333333333236,
+      143.66666666666663
+    ],
+    "actualCanvasSha": "adba774d1efb98238f39da66d096eb7d47727a27799b61a65570fdf2f67aaab9",
+    "cropSha": "a1de55027d22bc1f673e99eac579fae7ff1faefb4b38a66ba94eae0bbf98ec89",
+    "tileRGBAsha": "1bc4b8b4f7c62d75477801d8b8c07350a6c183406ad360d8ac7fd6e0abb20a8c",
+    "exactVisiblePixels": 1024
+  },
+  "event": {
+    "event": "harvest_grasp",
+    "clip": "field-harvest",
+    "facing": "down",
+    "frame": 3
+  }
+}

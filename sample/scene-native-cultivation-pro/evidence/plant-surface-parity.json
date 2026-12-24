@@ -1,0 +1,87 @@
+{
+  "sourceHash": "268cf9ae8428cbe7bdd1c91d7b0cbbc440160e0877668dd333d0fc7e587aba44",
+  "readOnly": true,
+  "results": [
+    {
+      "tool": "scene.stage.preview",
+      "target": null,
+      "surfaces": [
+        {
+          "surface": "SDK",
+          "sha256": "aec6d733c3a0b39a4e3e17e173ef44d49f572d84e8654b95f4df0289cc022e60",
+          "byteCount": 211795
+        },
+        {
+          "surface": "CLI",
+          "sha256": "aec6d733c3a0b39a4e3e17e173ef44d49f572d84e8654b95f4df0289cc022e60",
+          "byteCount": 211795
+        },
+        {
+          "surface": "REST",
+          "sha256": "aec6d733c3a0b39a4e3e17e173ef44d49f572d84e8654b95f4df0289cc022e60",
+          "byteCount": 211795
+        },
+        {
+          "surface": "MCP compact lean",
+          "sha256": "aec6d733c3a0b39a4e3e17e173ef44d49f572d84e8654b95f4df0289cc022e60",
+          "byteCount": 211795
+        }
+      ],
+      "exact": true
+    },
+    {
+      "tool": "scene.stage.export",
+      "target": "godot",
+      "surfaces": [
+        {
+          "surface": "SDK",
+          "sha256": "5e669f8c1c5e344aa6acba737728a37e66ac68dbe3c96b019c69ac1a0e0a1b4f",
+          "byteCount": 342783
+        },
+        {
+          "surface": "CLI",
+          "sha256": "5e669f8c1c5e344aa6acba737728a37e66ac68dbe3c96b019c69ac1a0e0a1b4f",
+          "byteCount": 342783
+        },
+        {
+          "surface": "REST",
+          "sha256": "5e669f8c1c5e344aa6acba737728a37e66ac68dbe3c96b019c69ac1a0e0a1b4f",
+          "byteCount": 342783
+        },
+        {
+          "surface": "MCP compact lean",
+          "sha256": "5e669f8c1c5e344aa6acba737728a37e66ac68dbe3c96b019c69ac1a0e0a1b4f",
+          "byteCount": 342783
+        }
+      ],
+      "exact": true
+    },
+    {
+      "tool": "scene.stage.export",
+      "target": "phaser",
+      "surfaces": [
+        {
+          "surface": "SDK",
+          "sha256": "13a206086e534a271e7216ea364d0479fe4028abf514a1df4738b503e8e98d85",
+          "byteCount": 670032
+        },
+        {
+          "surface": "CLI",
+          "sha256": "13a206086e534a271e7216ea364d0479fe4028abf514a1df4738b503e8e98d85",
+          "byteCount": 670032
+        },
+        {
+          "surface": "REST",
+          "sha256": "13a206086e534a271e7216ea364d0479fe4028abf514a1df4738b503e8e98d85",
+          "byteCount": 670032
+        },
+        {
+          "surface": "MCP compact lean",
+          "sha256": "13a206086e534a271e7216ea364d0479fe4028abf514a1df4738b503e8e98d85",
+          "byteCount": 670032
+        }
+      ],
+      "exact": true
+    }
+  ]
+}

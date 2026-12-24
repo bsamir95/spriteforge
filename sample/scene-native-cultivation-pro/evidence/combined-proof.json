@@ -1,0 +1,140 @@
+{
+  "sourceUnchanged": true,
+  "individualSourcesUnchanged": true,
+  "fixtureOnlyAssembly": true,
+  "actualRootSelection": true,
+  "roots": [
+    "838a09b2-24c",
+    "9a696ae0-af1"
+  ],
+  "selected": {
+    "assetIds": [
+      "838a09b2-24c",
+      "9a696ae0-af1"
+    ],
+    "retainedAssetIds": [
+      "010cf08d-35e",
+      "031134c6-4d1",
+      "0a256b09-8a0",
+      "0c61942a-c6d",
+      "0ce0b9e1-2ee",
+      "0ea42091-ebe",
+      "1222490c-fa1",
+      "1232b166-163",
+      "1dad80a1-a2a",
+      "232bb5f3-030",
+      "273b64de-682",
+      "2a6ef60f-31b",
+      "2c5b3113-0bd",
+      "2d88901d-51b",
+      "3150927f-238",
+      "32ff105b-e02",
+      "3e48421a-ea8",
+      "424d040c-3fd",
+      "4a5723a4-d65",
+      "4bfded82-b7d",
+      "52cd88b2-b6b",
+      "57376cce-1f5",
+      "5c619e54-bda",
+      "6465a6a2-1ae",
+      "65733d8f-982",
+      "664e4bca-c78",
+      "67e61324-5ea",
+      "6af1e3a8-c03",
+      "6af39fb3-3f7",
+      "6daefe06-d4e",
+      "6ee279aa-f30",
+      "726cb40c-555",
+      "73692674-230",
+      "73efa1a1-22c",
+      "7403e7a5-852",
+      "7c635a03-8c0",
+      "7dd5f5d0-013",
+      "838a09b2-24c",
+      "8520bd29-acd",
+      "8b03acc4-ff1",
+      "8dffdfe4-852",
+      "913eaa00-3b3",
+      "918bac8e-5c0",
+      "96e69549-e51",
+      "9a6668f0-212",
+      "9a696ae0-af1",
+      "9beb855e-65a",
+      "a1ecbb42-62b",
+      "a329391e-27f",
+      "a57422df-694",
+      "a7757a63-daf",
+      "a89ba137-f1f",
+      "ae89dd3c-7ea",
+      "b004bb3c-bbc",
+      "b658961a-b51",
+      "b9b44d81-58a",
+      "bde665d2-f60",
+      "bfa84700-fb1",
+      "c4ae5340-e8e",
+      "c946348e-ba6",
+      "cc82b4f5-66e",
+      "ce1e5896-612",
+      "d3c4dd1a-ce6",
+      "d4b969d8-c34",
+      "d6dedca8-66e",
+      "d90ae8e5-e98",
+      "e5f7a90e-1e1",
+      "e963a677-429",
+      "ebc4e2d7-a65",
+      "f319cc4e-311",
+      "f66796f1-9a2",
+      "f90020ae-17f",
+      "fd0bf0f8-166"
+    ],
+    "selectedCount": 2,
+    "retainedCount": 73,
+    "omittedCount": 0,
+    "rawBytes": 10573952,
+    "portableBytes": 16038862
+  },
+  "portableSha": "64876ba43050f45c26f98911624f2429f60707624d6d631dbeea9608d4a00e44",
+  "repeatedExportExact": true,
+  "selectedReopenExact": true,
+  "oldExportsExact": true,
+  "exports": {
+    "plant": {
+      "sceneId": "838a09b2-24c",
+      "parity": {
+        "godot": {
+          "sha256": "5e669f8c1c5e344aa6acba737728a37e66ac68dbe3c96b019c69ac1a0e0a1b4f",
+          "previousSha": "cfad5812e9c5ade7ce14153b7906e2423c431fc6448d713adef0283930144d59",
+          "changedEntries": [
+            "scene-main.gd"
+          ],
+          "directVsCombinedExact": true
+        },
+        "phaser": {
+          "sha256": "13a206086e534a271e7216ea364d0479fe4028abf514a1df4738b503e8e98d85",
+          "previousSha": "13a206086e534a271e7216ea364d0479fe4028abf514a1df4738b503e8e98d85",
+          "changedEntries": [],
+          "directVsCombinedExact": true
+        }
+      }
+    },
+    "harvest": {
+      "sceneId": "9a696ae0-af1",
+      "parity": {
+        "godot": {
+          "sha256": "b3527ea1de882eed5640f8f22489a000cef72c46c9610edad9de8bb21ac93d1b",
+          "previousSha": "6c0393623f1c05fbf0c6ef1668f2b4a8e5d995a4461c4d26a0c1ec6a950c2fda",
+          "changedEntries": [
+            "scene-main.gd"
+          ],
+          "directVsCombinedExact": true
+        },
+        "phaser": {
+          "sha256": "a6dc48c662a42e7b194e2cda66a45a37731314380d363c061509added029ae96",
+          "previousSha": "a6dc48c662a42e7b194e2cda66a45a37731314380d363c061509added029ae96",
+          "changedEntries": [],
+          "directVsCombinedExact": true
+        }
+      }
+    }
+  }
+}

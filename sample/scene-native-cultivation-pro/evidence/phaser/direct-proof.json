@@ -1,0 +1,182 @@
+{
+  "actualZipSha": "a6dc48c662a42e7b194e2cda66a45a37731314380d363c061509added029ae96",
+  "fileParity": 253,
+  "malformedRejected": [
+    "wrong-mode",
+    "duplicate-ripe",
+    "non-field-ripe",
+    "wrong-image",
+    "empty-offsets",
+    "duplicate-offset",
+    "wrong-root",
+    "outside-root",
+    "wrong-event",
+    "missing-clip",
+    "left-alias",
+    "duplicate-event",
+    "late-plant-event",
+    "missing-cultivation",
+    "empty-seed",
+    "soft-crop",
+    "extra-crop",
+    "empty-actor"
+  ],
+  "field": {
+    "seedImage": "field-seed.png",
+    "cropImage": "field-crop.png",
+    "ripeCells": [
+      [
+        3,
+        4
+      ]
+    ],
+    "actions": {
+      "plant": {
+        "offsets": [
+          [
+            10,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            12,
+            2
+          ]
+        ],
+        "root": [
+          8,
+          16
+        ],
+        "event": "plant_seed"
+      },
+      "harvest": {
+        "offsets": [
+          [
+            11,
+            -5
+          ],
+          [
+            13,
+            -5
+          ],
+          [
+            11,
+            -4
+          ],
+          [
+            12,
+            -4
+          ],
+          [
+            13,
+            -4
+          ],
+          [
+            11,
+            -3
+          ],
+          [
+            12,
+            -3
+          ],
+          [
+            10,
+            -2
+          ],
+          [
+            11,
+            -2
+          ],
+          [
+            12,
+            -2
+          ],
+          [
+            13,
+            -2
+          ],
+          [
+            9,
+            -1
+          ],
+          [
+            10,
+            -1
+          ],
+          [
+            11,
+            -1
+          ],
+          [
+            12,
+            -1
+          ],
+          [
+            13,
+            -1
+          ],
+          [
+            14,
+            -1
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            10,
+            0
+          ],
+          [
+            11,
+            0
+          ],
+          [
+            12,
+            0
+          ],
+          [
+            13,
+            0
+          ],
+          [
+            14,
+            0
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            12,
+            2
+          ]
+        ],
+        "root": [
+          8,
+          16
+        ],
+        "event": "harvest_grasp"
+      }
+    }
+  }
+}

@@ -3,15 +3,14 @@ import { scenePlayerClips, scenePlayerViews } from './scene-player-clips.js'
 
 // A selector is only a metadata eligibility check. Actual tool/hand/cell
 // contacts still require the authoritative server preview before save/export.
-function fieldClipReady(view, direction) {
+function fieldActionsReady(view, direction, layers, actions) {
   const asset = view?.asset
   if (!asset || asset.width !== 32 || asset.height !== 32) return false
-  const layers = ['Gardening spade','Soil contact cue','Watering can','Water drops','Near hand','Far hand']
   if (!layers.every(name => {
     const matches = asset.layers?.filter(l => l.name === name) ?? []
     return matches.length === 1 && matches[0].visible && matches[0].opacity === 1 && matches[0].blend === 'normal'
   })) return false
-  return [['dig','dig_ground'],['water','pour']].every(([tag,event]) => {
+  return actions.every(([tag,event]) => {
     const clips = asset.clips?.filter(c => c.tag === tag) ?? []
     if (clips.length !== 1 || clips[0].direction !== direction || clips[0].loop !== false) return false
     const tagged = asset.frames.flatMap((f,i) => f.tag === tag ? [i] : [])
@@ -23,6 +22,24 @@ function fieldClipReady(view, direction) {
     const events = order.flatMap((f,i) => asset.frames[f].event ? [{pos:i,name:asset.frames[f].event}] : [])
     return events.length === 1 && events[0].name === event && events[0].pos > 0 && events[0].pos < order.length - 1
   })
+}
+
+const fieldClipReady=(view,direction)=>fieldActionsReady(view,direction,
+  ['Gardening spade','Soil contact cue','Watering can','Water drops','Near hand','Far hand'],
+  [['dig','dig_ground'],['water','pour']])
+function cultivationReady(view) {
+  if (!fieldActionsReady(view,'down',
+    ['Seed pouch','Planting seed','Harvest planted turnip','Harvest held turnip','Near hand','Far hand'],
+    [['plant','plant_seed'],['harvest','harvest_grasp']])) return false
+  const a=view.asset,clip=a.clips.find(c=>c.tag==='plant'),order=clip.order??a.frames.flatMap((f,i)=>f.tag==='plant'?[i]:[])
+  const release=order.findIndex(i=>a.frames[i].event==='plant_seed')
+  return release>=2&&release+3<order.length
+}
+
+const cellText=cells=>cells?.map(([x,y])=>(x+1)+','+(y+1)).join('; ')??''
+function parseCells(raw) {
+  if (!/^\d+\s*,\s*\d+(?:\s*;\s*\d+\s*,\s*\d+)*$/.test(raw.trim())) return null
+  return raw.trim().split(';').map(pair=>pair.split(',').map(v=>Number(v)-1))
 }
 
 export function openSceneEditor({ dialog, esc, api, change, load, download, s, project, selected, openTileset, openSavedOnStart = false }) {
@@ -93,6 +110,13 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     '<label class="control">' + label('Wet soil tile') + '<select name="stageFieldWet" aria-label="' + label('Wet soil tile') + '"></select></label></div>' +
     '<label class="control">' + label('Field cells (column,row; one-based)') + '<input name="stageFieldCells" placeholder="4,6; 5,6" maxlength="400" autocomplete="off"></label>' +
     '<p class="muted">' + label('Use semicolons between cells. Only unobstructed, complete soil tiles are valid. Preview checks compatibility.') + '</p>' +
+    '<section id="stage-cultivation-control" hidden><label class="toggle" style="min-height:44px;display:flex;align-items:center;gap:8px"><input type="checkbox" name="stageCultivation">' + label('Enable native planting and harvest') + '</label>' +
+    '<p id="stage-cultivation-availability" class="muted" role="status"></p>' +
+    '<div id="stage-cultivation-options" hidden><p class="muted">' + label('Face down and move to the exact seed or crop contact position. T plants dug soil; H harvests chosen ripe crops. No auto-movement, automatic crop growth or inventory.') + '</p>' +
+    '<div class="split" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))"><label class="control">' + label('Planted seed overlay') + '<select name="stageSeedAsset" aria-label="' + label('Planted seed overlay') + '"></select></label>' +
+    '<label class="control">' + label('Ripe crop overlay') + '<select name="stageCropAsset" aria-label="' + label('Ripe crop overlay') + '"></select></label></div>' +
+    '<label class="control">' + label('Initially ripe cells (optional; one-based)') + '<input name="stageRipeCells" maxlength="400" autocomplete="off"></label>' +
+    '<p class="muted">' + label('Ripe cells must belong to the selected field cells; blank means planting only. Use independent sparse 32 px overlays. Preview checks exact pixels and contact.') + '</p></div></section>' +
     '<div class="row" style="display:flex;flex-wrap:wrap;gap:8px">' + btn('applyField','Apply field configuration') + btn('clearField','Disable field actions') + '</div><p id="stage-field-hint" class="muted" role="status"></p></details></div>' +
     '<label class="toggle"><input type="checkbox" name="stageCollision">' + label('Add collision to new props') + '</label>' +
     '<p id="stage-building-collision-hint" class="muted" hidden></p>' +
@@ -383,6 +407,25 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     $('#stage-field-mode-help').textContent=t(fieldMode==='down-left-right'?'Face down, left or right on nominated soil cells. E digs; R waters. Carry must be disabled. Changes happen at the authored contact frame only.':'Face down or right on nominated soil cells. E digs; R waters. Carry must be disabled. Changes happen at the authored contact frame only.')
     $('#stage-field-availability').textContent=t(leftReady?'Three field directions available. Preview verifies actual native contact.':'Left field actions unavailable: matching authored left Dig and Water clips with contact events are required.')
     const fieldTiles=library.filter(a=>a.width===32&&a.height===32&&a.frames?.length===1&&!a.atlasId&&!a.tileset&&!a.sceneStage&&!a.styleFamily)
+    const canCultivate=leftReady&&cultivationReady(actorEight?.down)
+    const cultivation=field?.cultivation
+    const cultivationMode=fieldMode==='down-left-right'
+    $('#stage-cultivation-control').hidden=!cultivationMode&&!cultivation
+    f.stageCultivation.disabled=busy||!fieldRequirements||!cultivationMode||!canCultivate
+    $('#stage-cultivation-availability').textContent=t(!cultivationMode?'Applying two field directions removes the optional cultivation configuration; assets stay unchanged.':canCultivate?'Native front Plant and Harvest available. Preview verifies actual contact.':'Planting and harvest unavailable: authored front clips, contact events and editable layers are required.')
+    $('#stage-cultivation-options').hidden=!f.stageCultivation.checked||!cultivationMode
+    const cropTiles=fieldTiles.filter(a=>!a.grid&&!a.directionSet&&!a.skeleton&&!a.rigs?.length)
+    for(const [el,value] of [[f.stageSeedAsset,cultivation?.seedAssetId],[f.stageCropAsset,cultivation?.cropAssetId]]){
+      const previous=el.value||''
+      const options=[new Option(t('Choose a cultivation overlay'),''),...cropTiles.map(a=>new Option(a.name,a.id))]
+      if(value&&!cropTiles.some(a=>a.id===value))options.push(new Option(assetName(value),value))
+      el.replaceChildren(...options)
+      el.value=previous
+      el.style.minHeight='44px'
+      el.disabled=busy||!fieldRequirements||!cultivationMode||!canCultivate||!f.stageCultivation.checked
+    }
+    f.stageRipeCells.disabled=f.stageSeedAsset.disabled
+    f.stageRipeCells.style.minHeight='44px'
     for(const [el,value] of [[f.stageFieldDug,field?.dugAssetId],[f.stageFieldWet,field?.wetAssetId]]){
       const previous=el.value||value||''
       const options=[new Option(t('Choose a soil tile'),''),...fieldTiles.map(a=>new Option(a.name,a.id))]
@@ -393,10 +436,13 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     }
     f.stageFieldCells.disabled=busy||!fieldRequirements
     for(const key of ['applyField','clearField'])Object.assign($('[data-stage='+key+']').style,{flex:'1 1 160px',minWidth:'0',whiteSpace:'normal',minHeight:'44px'})
-    $('[data-stage=applyField]').disabled=busy||!fieldRequirements||!modeReady
+    $('[data-stage=applyField]').disabled=busy||!fieldRequirements||!modeReady||(cultivationMode&&f.stageCultivation.checked&&!canCultivate)
     $('[data-stage=clearField]').disabled=busy||!field
     f.stageCarryProp.disabled ||= !!field
-    $('#stage-field-hint').textContent=t(field&&field.mode!==fieldMode?'Direction choice is not applied yet. Apply field configuration to update the scene.':field?'Field configuration active; preview validates named cells and soil tiles.':fieldRequirements?'Select two native 32 px soil tiles and nominate field cells.':'Field needs a supported actor, authored anchor, explicit movement and no carry.')
+    const cultivationDraftChanged=Boolean(cultivation)!==Boolean(cultivationMode&&f.stageCultivation.checked)||
+      (cultivationMode&&f.stageCultivation.checked&&!!cultivation&&(f.stageSeedAsset.value!==cultivation.seedAssetId||
+        f.stageCropAsset.value!==cultivation.cropAssetId||f.stageRipeCells.value!==cellText(cultivation.ripeCells)))
+    $('#stage-field-hint').textContent=t(field&&cultivationDraftChanged?'Cultivation choice is not applied yet. Apply field configuration to update the scene.':field&&field.mode!==fieldMode?'Direction choice is not applied yet. Apply field configuration to update the scene.':field?'Field configuration active; preview validates named cells and soil tiles.':fieldRequirements?'Select two native 32 px soil tiles and nominate field cells.':'Field needs a supported actor, authored anchor, explicit movement and no carry.')
     const actorViews = actor ? (wantsEight?actorEight:scenePlayerViews(actor,byId)) : null
     $('#stage-directions-control').hidden=!scene?.player||(!wantsEight&&!actorEight&&Object.keys(actor?.directionSet?.members??{}).length!==8)
     f.stageDirectionMode.disabled=busy||!scene?.player
@@ -666,7 +712,12 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     f.stageFieldMode.value=field?.mode??'down-right'
     f.stageFieldDug.value=field?.dugAssetId??''
     f.stageFieldWet.value=field?.wetAssetId??''
-    f.stageFieldCells.value=field?.cells.map(([x,y])=>(x+1)+','+(y+1)).join('; ')??''
+    f.stageFieldCells.value=cellText(field?.cells)
+    f.stageCultivation.checked=Boolean(field?.cultivation)
+    // Options are populated in controls() even when opening a different saved scene.
+    f.stageSeedAsset.replaceChildren(new Option(assetName(field?.cultivation?.seedAssetId)??'',field?.cultivation?.seedAssetId??''))
+    f.stageCropAsset.replaceChildren(new Option(assetName(field?.cultivation?.cropAssetId)??'',field?.cultivation?.cropAssetId??''))
+    f.stageRipeCells.value=cellText(field?.cultivation?.ripeCells)
     if(field)$('#stage-field-control').open=true
   }
   function chooseMap(id) {
@@ -749,7 +800,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
       else delete p.style
       schedule()
     }
-    if(event.target===f.stageFieldMode)controls()
+    if([f.stageFieldMode,f.stageCultivation,f.stageSeedAsset,f.stageCropAsset,f.stageRipeCells].includes(event.target))controls()
     if(event.target===f.stageCarryMode&&scene?.player?.carry){
       if(f.stageCarryMode.value==='three')scene.player.carry.mode='three'
       else delete scene.player.carry.mode
@@ -770,12 +821,12 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     }
     if(event.target===f.stageDirectionMode&&scene?.player){
       if(f.stageDirectionMode.value==='eight')scene.player.directionMode='eight'
-      else {delete scene.player.directionMode;delete scene.player.runSpeed;delete scene.player.carry;delete scene.player.field;f.stageFieldMode.value='down-right';f.stageRunSpeed.value='';f.stageCarrySpeed.value=''}
+      else {delete scene.player.directionMode;delete scene.player.runSpeed;delete scene.player.carry;delete scene.player.field;f.stageFieldMode.value='down-right';f.stageCultivation.checked=false;f.stageSeedAsset.value=f.stageCropAsset.value=f.stageRipeCells.value='';f.stageRunSpeed.value='';f.stageCarrySpeed.value=''}
       schedule()
     }
     if(event.target===f.stageAuthoredAnchor&&scene?.player){
       if(f.stageAuthoredAnchor.checked)scene.player.anchorMode='authored'
-      else {delete scene.player.anchorMode;delete scene.player.carry;delete scene.player.field;f.stageFieldMode.value='down-right';f.stageCarrySpeed.value=''}
+      else {delete scene.player.anchorMode;delete scene.player.carry;delete scene.player.field;f.stageFieldMode.value='down-right';f.stageCultivation.checked=false;f.stageSeedAsset.value=f.stageCropAsset.value=f.stageRipeCells.value='';f.stageCarrySpeed.value=''}
       schedule()
     }
     if (event.target === f.stageActor && scene) {
@@ -830,17 +881,29 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     }
     if (button?.dataset.applySceneStyle && state()) return applySceneStyle(button.dataset.applySceneStyle)
     const key = button?.dataset.stage
-    if(key==='clearField'&&scene?.player){delete scene.player.field;f.stageFieldMode.value='down-right';f.stageFieldCells.value='';schedule();return}
+    if(key==='clearField'&&scene?.player){delete scene.player.field;f.stageFieldMode.value='down-right';f.stageFieldCells.value='';f.stageCultivation.checked=false;f.stageSeedAsset.value=f.stageCropAsset.value=f.stageRipeCells.value='';schedule();return}
     if(key==='applyField'&&scene?.player&&!scene.player.carry){
-      const raw=f.stageFieldCells.value.trim()
-      if(!/^\d+\s*,\s*\d+(?:\s*;\s*\d+\s*,\s*\d+)*$/.test(raw)||!f.stageFieldDug.value||!f.stageFieldWet.value)
+      const cells=parseCells(f.stageFieldCells.value)
+      if(!cells||!f.stageFieldDug.value||!f.stageFieldWet.value)
         return error(Error(t('Choose both soil tiles and enter valid one-based cell coordinates.')))
-      const cells=raw.split(';').map(pair=>pair.split(',').map(v=>Number(v)-1))
       const mode=f.stageFieldMode.value
       const views=scenePlayerViews((s.p?.assets??project.assets).find(a=>a.id===scene.player.assetId),id=>(s.p?.assets??project.assets).find(a=>a.id===id),'eight')
       const required=mode==='down-left-right'?['down','left','right']:mode==='down-right'?['down','right']:[]
       if(!required.length||!required.every(d=>fieldClipReady(views?.[d],d)))return error(Error(t('Selected field directions require matching authored Dig and Water clips.')))
-      scene.player.field={mode,cells,dugAssetId:f.stageFieldDug.value,wetAssetId:f.stageFieldWet.value}
+      let cultivation
+      if(mode==='down-left-right'&&f.stageCultivation.checked){
+        if(!cultivationReady(views?.down))return error(Error(t('Planting and harvest require matching authored front clips.')))
+        const seedAssetId=f.stageSeedAsset.value,cropAssetId=f.stageCropAsset.value
+        const ripeCells=f.stageRipeCells.value.trim()?parseCells(f.stageRipeCells.value):[]
+        const validIds=new Set([seedAssetId,cropAssetId,f.stageFieldDug.value,f.stageFieldWet.value])
+        if(!seedAssetId||!cropAssetId||validIds.size!==4)return error(Error(t('Choose distinct soil, seed and crop assets.')))
+        const nominated=new Set(cells.map(p=>p.join(',')))
+        if(!ripeCells||new Set(ripeCells.map(p=>p.join(','))).size!==ripeCells.length||!ripeCells.every(p=>nominated.has(p.join(','))))
+          return error(Error(t('Initially ripe cells must be unique nominated field cells.')))
+        cultivation={seedAssetId,cropAssetId,ripeCells}
+      }
+      scene.player.field={mode,cells,dugAssetId:f.stageFieldDug.value,wetAssetId:f.stageFieldWet.value,...(cultivation?{cultivation}:{})}
+      if(mode==='down-right'){f.stageCultivation.checked=false;f.stageSeedAsset.value=f.stageCropAsset.value=f.stageRipeCells.value=''}
       schedule();return
     }
     if(key==='brushAddMember'){

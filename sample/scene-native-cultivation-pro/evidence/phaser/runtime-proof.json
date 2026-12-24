@@ -1,0 +1,196 @@
+[
+  {
+    "type": "plant",
+    "wetFirst": false,
+    "initial": "bare",
+    "final": "watered",
+    "records": [
+      {
+        "tag": "dig",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "event": {
+          "event": "dig_ground",
+          "clip": "field-dig",
+          "facing": "down",
+          "frame": 3
+        },
+        "state": "dug",
+        "comparedPixels": 1061,
+        "actor": [
+          112,
+          144
+        ]
+      },
+      {
+        "tag": "plant",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "event": {
+          "event": "plant_seed",
+          "clip": "field-plant",
+          "facing": "down",
+          "frame": 3
+        },
+        "state": "planted",
+        "comparedPixels": 1073,
+        "actor": [
+          104,
+          144
+        ]
+      },
+      {
+        "tag": "water",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "event": {
+          "event": "pour",
+          "clip": "field-water",
+          "facing": "down",
+          "frame": 3
+        },
+        "state": "watered",
+        "comparedPixels": 1114,
+        "actor": [
+          104,
+          144
+        ]
+      }
+    ]
+  },
+  {
+    "type": "plant",
+    "wetFirst": true,
+    "initial": "bare",
+    "final": "watered",
+    "records": [
+      {
+        "tag": "dig",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "event": {
+          "event": "dig_ground",
+          "clip": "field-dig",
+          "facing": "down",
+          "frame": 3
+        },
+        "state": "dug",
+        "comparedPixels": 1061,
+        "actor": [
+          112,
+          144
+        ]
+      },
+      {
+        "tag": "water",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "event": {
+          "event": "pour",
+          "clip": "field-water",
+          "facing": "down",
+          "frame": 3
+        },
+        "state": "wet",
+        "comparedPixels": 1109,
+        "actor": [
+          112,
+          144
+        ]
+      },
+      {
+        "tag": "plant",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "event": {
+          "event": "plant_seed",
+          "clip": "field-plant",
+          "facing": "down",
+          "frame": 3
+        },
+        "state": "watered",
+        "comparedPixels": 1073,
+        "actor": [
+          104,
+          144
+        ]
+      }
+    ]
+  },
+  {
+    "type": "harvest",
+    "wetFirst": false,
+    "initial": "ripe",
+    "final": "harvested",
+    "records": [
+      {
+        "tag": "harvest",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "event": {
+          "event": "harvest_grasp",
+          "clip": "field-harvest",
+          "facing": "down",
+          "frame": 3
+        },
+        "state": "harvested",
+        "comparedPixels": 1040,
+        "actor": [
+          104,
+          144
+        ]
+      }
+    ]
+  }
+]

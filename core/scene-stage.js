@@ -15,6 +15,7 @@ import {maxBuildingFootprints,maxSceneFootprints,extendedFootprints,validateExte
 import {scenePathOverlaySchema,prepareScenePathOverlay} from './scene-path-overlay.js'
 import {sceneCarrySchema,prepareNativeCarry} from './scene-carry.js'
 import {sceneFieldSchema,prepareNativeField} from './scene-field.js'
+import {drawInitialCultivation} from './scene-cultivation.js'
 
 const tileSize = 32
 const stageSize = 32
@@ -106,7 +107,7 @@ function exportPlayer(ctx, player) {
         const carryFrame = player.carry?.viewFrames[direction]?.get(index)
         if (!frameNames.has(key)) {
           const image = 'player-' + frameNames.size + '.png'
-          const pixels = carryFrame?.pixels ?? (view === asset && index === orders.idle[0] ? player.still : ctx.store.render(view,index))
+          const pixels = carryFrame?.pixels ?? player.field?.viewFrames?.[direction]?.get(index) ?? (view === asset && index === orders.idle[0] ? player.still : ctx.store.render(view,index))
           check(bounds(pixels), 'Player ' + direction + ' ' + tag + ' frame ' + (index+1) + ' has no visible pixels.')
           frameNames.set(key,image)
           playerFrames[image] = png(pixels)
@@ -199,6 +200,7 @@ export function prepareSceneStage(ctx, o) {
   if (player) drawn.push({x:playerX,y:playerY,raster:player.still,anchor:player.anchor})
   const preview=blit(bitmap(width,height),terrain)
   if(pathOverlay)blit(preview,pathOverlay.raster)
+  drawInitialCultivation(preview,field)
   for (const {x,y,raster,anchor} of drawn.sort((a,b)=>a.y-b.y)) {
     blit(preview,raster,Math.floor(x-anchor[0]),y-anchor[1])
   }
@@ -246,6 +248,7 @@ register('scene.stage.compare_styles',
       const images=new Map()
       const view=blit(bitmap(w,h),p.terrain,-x,-y)
       if(p.pathOverlay)blit(view,p.pathOverlay.raster,-x,-y)
+      drawInitialCultivation(view,p.player?.field,x,y)
       for(const prop of drawn) {
         // An explicit placement override stays fixed, just as it does when applying the scene default.
         if(prop.asset?.styleFamily&&!prop.style&&!images.has(prop.assetId))images.set(prop.assetId,styleFamilyRaster(ctx.p,prop.asset,style.id))
@@ -261,7 +264,7 @@ register('scene.stage.save','Save a new scene, or explicitly update a saved scen
     check(!o.replaceAssetId || (o.scene && !o.assetId),'Pass a scene draft to update a saved scene')
     const p=prepareSceneStage(ctx,o)
     const actors = p.player?.views ? Object.values(p.player.views).map(({asset})=>asset.id) : p.scene.player ? [p.scene.player.assetId] : []
-    const references=[...new Set([p.scene.mapId,...p.scene.props.map(prop=>prop.assetId),...(p.scene.pathOverlay?[p.scene.pathOverlay.assetId]:[]),...(p.scene.player?.field?[p.scene.player.field.dugAssetId,p.scene.player.field.wetAssetId]:[]),...actors])]
+    const references=[...new Set([p.scene.mapId,...p.scene.props.map(prop=>prop.assetId),...(p.scene.pathOverlay?[p.scene.pathOverlay.assetId]:[]),...(p.scene.player?.field?[p.scene.player.field.dugAssetId,p.scene.player.field.wetAssetId]:[]),...(p.scene.player?.field?.cultivation?[p.scene.player.field.cultivation.seedAssetId,p.scene.player.field.cultivation.cropAssetId]:[]),...actors])]
     const meta={sceneStage:p.scene,references,tileSize}
     if(o.replaceAssetId){
       const target=findAsset(ctx.p,o.replaceAssetId)
@@ -320,7 +323,7 @@ register('scene.stage.export','Export a playable Godot 4 project or an offline P
       }
       Object.assign(entries,files,playerFrames,playerAudio)
       entries['scene.json']=jsonFile(manifest)
-      for (const [name,contents] of Object.entries(sceneGodotProjectFiles({ nativeTerrain: !!editable, pathOverlay:!!overlayInfo, animatedPlayer: !!actor, explicitWalkSpeed: actor?.walkSpeed!==undefined, explicitWalkProjectionY: actor?.walkProjectionY!==undefined, eightDirections:actor?.directionMode==='eight', explicitRunSpeed:actor?.runSpeed!==undefined, nativeCarry:!!actor?.carry, directionalCarry:actor?.carry?.mode==='three', nativeField:!!actor?.field, directionalField:actor?.field?.mode==='down-left-right', explicitPropAnchors: props.some(prop=>prop.anchor), multiPropFootprints:props.some(prop=>prop.collisionFootprints), extendedPropFootprints:props.some(prop=>extendedFootprints(prop.collisionFootprints)) }))) entries[name]=Buffer.from(contents,'utf8')
+      for (const [name,contents] of Object.entries(sceneGodotProjectFiles({ nativeTerrain: !!editable, pathOverlay:!!overlayInfo, animatedPlayer: !!actor, explicitWalkSpeed: actor?.walkSpeed!==undefined, explicitWalkProjectionY: actor?.walkProjectionY!==undefined, eightDirections:actor?.directionMode==='eight', explicitRunSpeed:actor?.runSpeed!==undefined, nativeCarry:!!actor?.carry, directionalCarry:actor?.carry?.mode==='three', nativeField:!!actor?.field, directionalField:actor?.field?.mode==='down-left-right', cultivationField:!!actor?.field?.cultivation, explicitPropAnchors: props.some(prop=>prop.anchor), multiPropFootprints:props.some(prop=>prop.collisionFootprints), extendedPropFootprints:props.some(prop=>extendedFootprints(prop.collisionFootprints)) }))) entries[name]=Buffer.from(contents,'utf8')
     }
     const archive=zip(entries,{mtime:new Date(2000,0,1)})
     return {...publicResult(p),target:o.target,terrainMode,data:archive.toString('base64'),mimeType:'application/zip',

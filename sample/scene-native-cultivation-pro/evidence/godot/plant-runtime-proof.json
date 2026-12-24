@@ -1,0 +1,232 @@
+{
+  "actualGodot": true,
+  "cultivation": true,
+  "mode": "down-left-right",
+  "noStateInjection": true,
+  "noTeleport": true,
+  "notOSKeyboard": true,
+  "registeredActionInputs": true,
+  "replays": [
+    {
+      "actions": [
+        {
+          "action": "dig",
+          "event": {
+            "clip": "field-dig",
+            "event": "dig_ground",
+            "facing": "down",
+            "frame": 3,
+            "overlayExact": true,
+            "state": "dug"
+          },
+          "frames": {
+            "0": "bare",
+            "1": "bare",
+            "2": "bare",
+            "3": "dug",
+            "4": "dug",
+            "5": "dug",
+            "6": "dug"
+          },
+          "movementLocked": true,
+          "root": [
+            104.166786193848,
+            143.750015258789
+          ]
+        },
+        {
+          "action": "plant",
+          "event": {
+            "clip": "field-plant",
+            "event": "plant_seed",
+            "facing": "down",
+            "frame": 3,
+            "overlayExact": true,
+            "state": "planted"
+          },
+          "frames": {
+            "0": "dug",
+            "1": "dug",
+            "2": "dug",
+            "3": "planted",
+            "4": "planted",
+            "5": "planted",
+            "6": "planted"
+          },
+          "movementLocked": true,
+          "root": [
+            104.166786193848,
+            143.750015258789
+          ]
+        },
+        {
+          "action": "water",
+          "event": {
+            "clip": "field-water",
+            "event": "pour",
+            "facing": "down",
+            "frame": 3,
+            "overlayExact": true,
+            "state": "watered"
+          },
+          "frames": {
+            "0": "planted",
+            "1": "planted",
+            "2": "planted",
+            "3": "watered",
+            "4": "watered",
+            "5": "watered",
+            "6": "watered",
+            "7": "watered"
+          },
+          "movementLocked": true,
+          "root": [
+            104.166786193848,
+            143.750015258789
+          ]
+        }
+      ],
+      "events": [
+        {
+          "clip": "field-dig",
+          "event": "dig_ground",
+          "facing": "down",
+          "frame": 3,
+          "overlayExact": true,
+          "state": "dug"
+        },
+        {
+          "clip": "field-plant",
+          "event": "plant_seed",
+          "facing": "down",
+          "frame": 3,
+          "overlayExact": true,
+          "state": "planted"
+        },
+        {
+          "clip": "field-water",
+          "event": "pour",
+          "facing": "down",
+          "frame": 3,
+          "overlayExact": true,
+          "state": "watered"
+        }
+      ],
+      "exactNativeRootWalked": true,
+      "finalState": "watered",
+      "ripe": false,
+      "waterBeforePlant": false
+    },
+    {
+      "actions": [
+        {
+          "action": "dig",
+          "event": {
+            "clip": "field-dig",
+            "event": "dig_ground",
+            "facing": "down",
+            "frame": 3,
+            "overlayExact": true,
+            "state": "dug"
+          },
+          "frames": {
+            "0": "bare",
+            "1": "bare",
+            "2": "bare",
+            "3": "dug",
+            "4": "dug",
+            "5": "dug",
+            "6": "dug"
+          },
+          "movementLocked": true,
+          "root": [
+            104.166786193848,
+            143.750015258789
+          ]
+        },
+        {
+          "action": "water",
+          "event": {
+            "clip": "field-water",
+            "event": "pour",
+            "facing": "down",
+            "frame": 3,
+            "overlayExact": true,
+            "state": "wet"
+          },
+          "frames": {
+            "0": "dug",
+            "1": "dug",
+            "2": "dug",
+            "3": "wet",
+            "4": "wet",
+            "5": "wet",
+            "6": "wet",
+            "7": "wet"
+          },
+          "movementLocked": true,
+          "root": [
+            104.166786193848,
+            143.750015258789
+          ]
+        },
+        {
+          "action": "plant",
+          "event": {
+            "clip": "field-plant",
+            "event": "plant_seed",
+            "facing": "down",
+            "frame": 3,
+            "overlayExact": true,
+            "state": "watered"
+          },
+          "frames": {
+            "0": "wet",
+            "1": "wet",
+            "2": "wet",
+            "3": "watered",
+            "4": "watered",
+            "5": "watered",
+            "6": "watered"
+          },
+          "movementLocked": true,
+          "root": [
+            104.166786193848,
+            143.750015258789
+          ]
+        }
+      ],
+      "events": [
+        {
+          "clip": "field-dig",
+          "event": "dig_ground",
+          "facing": "down",
+          "frame": 3,
+          "overlayExact": true,
+          "state": "dug"
+        },
+        {
+          "clip": "field-water",
+          "event": "pour",
+          "facing": "down",
+          "frame": 3,
+          "overlayExact": true,
+          "state": "wet"
+        },
+        {
+          "clip": "field-plant",
+          "event": "plant_seed",
+          "facing": "down",
+          "frame": 3,
+          "overlayExact": true,
+          "state": "watered"
+        }
+      ],
+      "exactNativeRootWalked": true,
+      "finalState": "watered",
+      "ripe": false,
+      "waterBeforePlant": true
+    }
+  ],
+  "godotZipSha256": "5e669f8c1c5e344aa6acba737728a37e66ac68dbe3c96b019c69ac1a0e0a1b4f"
+}

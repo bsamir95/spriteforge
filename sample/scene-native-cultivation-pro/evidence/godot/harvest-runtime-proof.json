@@ -1,0 +1,55 @@
+{
+  "actualGodot": true,
+  "cultivation": true,
+  "mode": "down-left-right",
+  "noStateInjection": true,
+  "noTeleport": true,
+  "notOSKeyboard": true,
+  "registeredActionInputs": true,
+  "replays": [
+    {
+      "actions": [
+        {
+          "action": "harvest",
+          "event": {
+            "clip": "field-harvest",
+            "event": "harvest_grasp",
+            "facing": "down",
+            "frame": 3,
+            "overlayExact": true,
+            "state": "harvested"
+          },
+          "frames": {
+            "0": "ripe",
+            "1": "ripe",
+            "2": "ripe",
+            "3": "harvested",
+            "4": "harvested",
+            "5": "harvested",
+            "6": "harvested"
+          },
+          "movementLocked": true,
+          "root": [
+            104.166786193848,
+            143.750015258789
+          ]
+        }
+      ],
+      "events": [
+        {
+          "clip": "field-harvest",
+          "event": "harvest_grasp",
+          "facing": "down",
+          "frame": 3,
+          "overlayExact": true,
+          "state": "harvested"
+        }
+      ],
+      "exactNativeRootWalked": true,
+      "finalState": "harvested",
+      "ripe": true,
+      "waterBeforePlant": false
+    }
+  ],
+  "godotZipSha256": "b3527ea1de882eed5640f8f22489a000cef72c46c9610edad9de8bb21ac93d1b"
+}

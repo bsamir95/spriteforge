@@ -1,0 +1,498 @@
+{
+  "mode": "harvest",
+  "sourceSha": "3bb4e90901b12b7098984fb93d19d90ae63c0807bca91259b3477501fb10706c",
+  "sourceUnchanged": true,
+  "sceneId": "9a696ae0-af1",
+  "oldSceneId": "3a4c19bc-716",
+  "root": [
+    104,
+    144
+  ],
+  "cell": [
+    3,
+    4
+  ],
+  "oldClipPixelsAndMetadataExact": true,
+  "nativeCultivationFrames": 14,
+  "cultivationActorOwnershipRecomposedExact": true,
+  "ownership": [
+    {
+      "tag": "plant",
+      "index": 60,
+      "frame": 0,
+      "split": false,
+      "actorExact": true
+    },
+    {
+      "tag": "plant",
+      "index": 61,
+      "frame": 1,
+      "split": false,
+      "actorExact": true
+    },
+    {
+      "tag": "plant",
+      "index": 62,
+      "frame": 2,
+      "split": false,
+      "actorExact": true
+    },
+    {
+      "tag": "plant",
+      "index": 63,
+      "frame": 3,
+      "split": true,
+      "changed": 3,
+      "compositeExact": true,
+      "worldPixelCount": 3
+    },
+    {
+      "tag": "plant",
+      "index": 64,
+      "frame": 4,
+      "split": true,
+      "changed": 3,
+      "compositeExact": true,
+      "worldPixelCount": 3
+    },
+    {
+      "tag": "plant",
+      "index": 65,
+      "frame": 5,
+      "split": true,
+      "changed": 3,
+      "compositeExact": true,
+      "worldPixelCount": 3
+    },
+    {
+      "tag": "plant",
+      "index": 66,
+      "frame": 6,
+      "split": false,
+      "actorExact": true,
+      "persistentSeedIntentional": true
+    },
+    {
+      "tag": "harvest",
+      "index": 67,
+      "frame": 0,
+      "split": true,
+      "changed": 29,
+      "compositeExact": true,
+      "worldPixelCount": 29
+    },
+    {
+      "tag": "harvest",
+      "index": 68,
+      "frame": 1,
+      "split": true,
+      "changed": 29,
+      "compositeExact": true,
+      "worldPixelCount": 29
+    },
+    {
+      "tag": "harvest",
+      "index": 69,
+      "frame": 2,
+      "split": true,
+      "changed": 29,
+      "compositeExact": true,
+      "worldPixelCount": 29
+    },
+    {
+      "tag": "harvest",
+      "index": 70,
+      "frame": 3,
+      "split": false,
+      "actorExact": true
+    },
+    {
+      "tag": "harvest",
+      "index": 71,
+      "frame": 4,
+      "split": false,
+      "actorExact": true
+    },
+    {
+      "tag": "harvest",
+      "index": 72,
+      "frame": 5,
+      "split": false,
+      "actorExact": true
+    },
+    {
+      "tag": "harvest",
+      "index": 73,
+      "frame": 6,
+      "split": false,
+      "actorExact": true
+    }
+  ],
+  "oldExports": {
+    "godot": "9910495872160f646834500c70f015fedb97cb025328cb2439af6be96fe67d24",
+    "phaser": "3a3ae1b802867bac65d69c9e5104c3696b104b0588beb95c51cda1798f319b2c"
+  },
+  "newExports": {
+    "godot": "b3527ea1de882eed5640f8f22489a000cef72c46c9610edad9de8bb21ac93d1b",
+    "phaser": "a6dc48c662a42e7b194e2cda66a45a37731314380d363c061509added029ae96"
+  },
+  "selected": {
+    "assetIds": [
+      "9a696ae0-af1"
+    ],
+    "retainedAssetIds": [
+      "010cf08d-35e",
+      "031134c6-4d1",
+      "0a256b09-8a0",
+      "0c61942a-c6d",
+      "0ce0b9e1-2ee",
+      "0ea42091-ebe",
+      "1222490c-fa1",
+      "1232b166-163",
+      "1dad80a1-a2a",
+      "232bb5f3-030",
+      "273b64de-682",
+      "2a6ef60f-31b",
+      "2c5b3113-0bd",
+      "2d88901d-51b",
+      "3150927f-238",
+      "32ff105b-e02",
+      "3e48421a-ea8",
+      "424d040c-3fd",
+      "4a5723a4-d65",
+      "4bfded82-b7d",
+      "52cd88b2-b6b",
+      "57376cce-1f5",
+      "5c619e54-bda",
+      "6465a6a2-1ae",
+      "65733d8f-982",
+      "664e4bca-c78",
+      "67e61324-5ea",
+      "6af1e3a8-c03",
+      "6af39fb3-3f7",
+      "6daefe06-d4e",
+      "6ee279aa-f30",
+      "726cb40c-555",
+      "73692674-230",
+      "73efa1a1-22c",
+      "7403e7a5-852",
+      "7c635a03-8c0",
+      "7dd5f5d0-013",
+      "8520bd29-acd",
+      "8b03acc4-ff1",
+      "8dffdfe4-852",
+      "913eaa00-3b3",
+      "918bac8e-5c0",
+      "96e69549-e51",
+      "9a6668f0-212",
+      "9a696ae0-af1",
+      "9beb855e-65a",
+      "a1ecbb42-62b",
+      "a329391e-27f",
+      "a57422df-694",
+      "a7757a63-daf",
+      "a89ba137-f1f",
+      "ae89dd3c-7ea",
+      "b004bb3c-bbc",
+      "b658961a-b51",
+      "b9b44d81-58a",
+      "bde665d2-f60",
+      "bfa84700-fb1",
+      "c4ae5340-e8e",
+      "c946348e-ba6",
+      "cc82b4f5-66e",
+      "ce1e5896-612",
+      "d3c4dd1a-ce6",
+      "d4b969d8-c34",
+      "d6dedca8-66e",
+      "d90ae8e5-e98",
+      "e5f7a90e-1e1",
+      "e963a677-429",
+      "ebc4e2d7-a65",
+      "f319cc4e-311",
+      "f66796f1-9a2",
+      "f90020ae-17f",
+      "fd0bf0f8-166"
+    ],
+    "selectedCount": 1,
+    "retainedCount": 72,
+    "omittedCount": 2,
+    "rawBytes": 10082432,
+    "portableBytes": 15380672
+  },
+  "portableSha": "b2961a36b51d4c42d2a7ee2d3092bacb1a271462e90f31a06f7ef12ab69c4c61",
+  "selectedReopenExact": true,
+  "manifestField": {
+    "mode": "down-left-right",
+    "cells": [
+      [
+        3,
+        4
+      ]
+    ],
+    "dugImage": "field-dug.png",
+    "wetImage": "field-wet.png",
+    "views": {
+      "down": {
+        "dig": [
+          [
+            8,
+            3
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            10,
+            3
+          ]
+        ],
+        "water": [
+          [
+            10,
+            1
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            13,
+            1
+          ]
+        ]
+      },
+      "left": {
+        "dig": [
+          [
+            -14,
+            3
+          ],
+          [
+            -13,
+            3
+          ],
+          [
+            -12,
+            3
+          ]
+        ],
+        "water": [
+          [
+            -13,
+            2
+          ],
+          [
+            -12,
+            2
+          ],
+          [
+            -11,
+            2
+          ],
+          [
+            -10,
+            2
+          ]
+        ]
+      },
+      "right": {
+        "dig": [
+          [
+            11,
+            3
+          ],
+          [
+            12,
+            3
+          ],
+          [
+            13,
+            3
+          ]
+        ],
+        "water": [
+          [
+            10,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            13,
+            2
+          ]
+        ]
+      }
+    },
+    "cultivation": {
+      "seedImage": "field-seed.png",
+      "cropImage": "field-crop.png",
+      "ripeCells": [
+        [
+          3,
+          4
+        ]
+      ],
+      "actions": {
+        "plant": {
+          "offsets": [
+            [
+              10,
+              2
+            ],
+            [
+              11,
+              2
+            ],
+            [
+              12,
+              2
+            ]
+          ],
+          "root": [
+            8,
+            16
+          ],
+          "event": "plant_seed"
+        },
+        "harvest": {
+          "offsets": [
+            [
+              11,
+              -5
+            ],
+            [
+              13,
+              -5
+            ],
+            [
+              11,
+              -4
+            ],
+            [
+              12,
+              -4
+            ],
+            [
+              13,
+              -4
+            ],
+            [
+              11,
+              -3
+            ],
+            [
+              12,
+              -3
+            ],
+            [
+              10,
+              -2
+            ],
+            [
+              11,
+              -2
+            ],
+            [
+              12,
+              -2
+            ],
+            [
+              13,
+              -2
+            ],
+            [
+              9,
+              -1
+            ],
+            [
+              10,
+              -1
+            ],
+            [
+              11,
+              -1
+            ],
+            [
+              12,
+              -1
+            ],
+            [
+              13,
+              -1
+            ],
+            [
+              14,
+              -1
+            ],
+            [
+              9,
+              0
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              11,
+              0
+            ],
+            [
+              12,
+              0
+            ],
+            [
+              13,
+              0
+            ],
+            [
+              14,
+              0
+            ],
+            [
+              10,
+              1
+            ],
+            [
+              11,
+              1
+            ],
+            [
+              12,
+              1
+            ],
+            [
+              13,
+              1
+            ],
+            [
+              11,
+              2
+            ],
+            [
+              12,
+              2
+            ]
+          ],
+          "root": [
+            8,
+            16
+          ],
+          "event": "harvest_grasp"
+        }
+      }
+    }
+  }
+}

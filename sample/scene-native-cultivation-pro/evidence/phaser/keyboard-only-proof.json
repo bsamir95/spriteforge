@@ -1,0 +1,76 @@
+{
+  "keyboardOnly": true,
+  "noProofPlacementHook": true,
+  "spawn": [
+    112,
+    144
+  ],
+  "left": [
+    103.8333333333331,
+    144
+  ],
+  "up": [
+    103.8333333333331,
+    142.74999999999986
+  ],
+  "aligned": [
+    103.8333333333331,
+    144.16666666666669
+  ],
+  "events": [
+    {
+      "tag": "dig",
+      "from": [
+        112,
+        144
+      ],
+      "to": [
+        112,
+        144
+      ],
+      "event": {
+        "event": "dig_ground",
+        "clip": "field-dig",
+        "facing": "down",
+        "frame": 3
+      },
+      "state": "dug"
+    },
+    {
+      "tag": "plant",
+      "from": [
+        103.8333333333331,
+        144.16666666666669
+      ],
+      "to": [
+        103.8333333333331,
+        144.16666666666669
+      ],
+      "event": {
+        "event": "plant_seed",
+        "clip": "field-plant",
+        "facing": "down",
+        "frame": 3
+      },
+      "state": "planted"
+    },
+    {
+      "tag": "water",
+      "from": [
+        103.8333333333331,
+        144.16666666666669
+      ],
+      "to": [
+        103.8333333333331,
+        144.16666666666669
+      ],
+      "event": {
+        "event": "pour",
+        "clip": "field-water",
+        "facing": "down",
+        "frame": 3
+      },
+      "state": "watered"
+    }
+  ]
+}

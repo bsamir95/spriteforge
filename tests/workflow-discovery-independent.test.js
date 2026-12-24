@@ -105,6 +105,17 @@ const threeFieldAdditions={
  'scene.prop_brush.preview':'0303861a43ef0bb8b40982f178d77c9a01c03bd8d4bdb2136a4b1f031c5dd258',
  'scene.prop_brush_preset.preview':'f032f63c017d04ce5a2913b1ea3800902744f50452fd37e4147f638f2d36a75d',
 }
+// Optional native cultivation child object only. Normalize it away and
+// continue checking the complete historical three-facing descriptor.
+const cultivationAdditions={
+ 'scene.stage.preview':'c98337f8007e6c33addb9d2d696db60b8fb7284bc337b2da1739a928a30a49a9',
+ 'scene.stage.compare_styles':'b9f6fef3b8591e699b79c022db24ea1a85e344c1485505634fccdb610c8f3ea8',
+ 'scene.stage.save':'09b91248e227d99e64d5b20e451d5fb1b7636b0cddf5648ac9988a6ed715ea7f',
+ 'scene.stage.export':'0aa8d5a4730c02345867e3a563bf155fb3adfcb9471e0cb94e10f0dcd0ec5b73',
+ 'scene.prop_variants.preview':'d51a99629f0a9ebb4cb67a27a413f7e6d044b7f2a6aed8d8d010dc5b7e3aa573',
+ 'scene.prop_brush.preview':'01f8787e8118ecd587a8fd8e6d099080da1c22c9b6883f63c4a23132260cb20e',
+ 'scene.prop_brush_preset.preview':'e72a19a49ebc546089630400cfced777a11b5b8800f5fd632dcbd0b1aea05bde',
+}
 const entry=x=>{
  const schema=structuredClone(x.inputSchema)
  if(x.name==='project.export_file'){
@@ -112,6 +123,13 @@ const entry=x=>{
   assert.deepEqual(schema.properties.assetIds,{minItems:1,maxItems:64,type:'array',items:{type:'string',pattern:'^[a-zA-Z0-9_-]{1,64}$'}})
   assert.ok(!schema.required?.includes('assetIds'))
   delete schema.properties.assetIds
+ }
+ if(Object.hasOwn(cultivationAdditions,x.name)){
+  assert.equal(hash(schema),cultivationAdditions[x.name],x.name+' reviewed native cultivation opt-in')
+  const field=schema.properties.scene.properties.player.properties.field,coord={type:'integer',minimum:0,maximum:31},assetId={type:'string',pattern:'^[a-zA-Z0-9_-]{1,64}$'}
+  assert.deepEqual(field.properties.cultivation,{type:'object',properties:{seedAssetId:assetId,cropAssetId:assetId,ripeCells:{maxItems:64,type:'array',items:{type:'array',items:[coord,coord],additionalItems:false,minItems:2,maxItems:2}}},required:['seedAssetId','cropAssetId','ripeCells'],additionalProperties:false})
+  assert.ok(!field.required?.includes('cultivation'))
+  delete field.properties.cultivation
  }
  if(Object.hasOwn(threeFieldAdditions,x.name)){
   assert.equal(hash(schema),threeFieldAdditions[x.name],x.name+' reviewed three-facing opt-in')
@@ -200,7 +218,7 @@ test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID,
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):fullExpected
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)),'startup contract payload grew')
   }finally{await c.close()}
  }
 })

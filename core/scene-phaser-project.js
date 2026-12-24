@@ -9,6 +9,7 @@ import { decode } from './raster.js'
 import { eightScenePlayerDirections } from '../public/scene-player-clips.js'
 import { applyCarryRuntime, applyThreeCarryRuntime, carryClipTags, validateCarryContract, validateThreeCarryContract } from './phaser-scene/carry-patch.js'
 
+import { applyCultivationRuntime, cultivationClipTags, validateCultivationContract, validateCultivationRasters } from './phaser-scene/cultivation-patch.js'
 import { applyFieldRuntime, fieldClipTags, validateFieldContract, validateThreeFieldContract, validateFieldRasters } from './phaser-scene/field-patch.js'
 
 const require = createRequire(import.meta.url)
@@ -168,21 +169,30 @@ export function scenePhaserProjectFiles({ manifest, tileset, map, atlas, props =
     output['index.html'] = Buffer.from(html.replace(walkHelp, walkHelp + carryHelp))
   }
   const threeField = manifest.player?.field?.mode === 'down-left-right'
+  const cultivation = manifest.player?.field?.cultivation !== undefined
   if (manifest.player?.field !== undefined) {
+    if(!cultivation&&Object.values(manifest.player.views??{}).some(view=>cultivationClipTags.some(tag=>Object.hasOwn(view,tag))))throw new Error('Cultivation clips require explicit field cultivation')
     if(threeField)validateThreeFieldContract(manifest,map,tileset)
     else validateFieldContract(manifest,map,tileset)
-    output['game.js'] = Buffer.from(applyFieldRuntime(output['game.js'].toString('utf8'),threeField))
+    const fieldRuntime=applyFieldRuntime(output['game.js'].toString('utf8'),threeField)
+    if(cultivation)validateCultivationContract(manifest)
+    output['game.js'] = Buffer.from(cultivation?applyCultivationRuntime(fieldRuntime):fieldRuntime)
     const html = output['index.html'].toString('utf8'), walkHelp = '<kbd>↑ ↓ ← →</kbd> or <kbd>W A S D</kbd> to walk'
     if (!html.includes(walkHelp)) throw new Error('Phaser field controls markup changed')
     output['index.html'] = Buffer.from(html.replace(walkHelp, walkHelp +
       (threeField?'<br><kbd>E</kbd> till nominated soil · <kbd>R</kbd> water tilled soil · stop facing down, left or right and align the tool with one field cell':'<br><kbd>E</kbd> till nominated soil · <kbd>R</kbd> water tilled soil · stop facing down or right and align the tool with one field cell')))
-    for (const image of [manifest.player.field.dugImage, manifest.player.field.wetImage]) {
+    if(cultivation)output['index.html']=Buffer.from(output['index.html'].toString('utf8').replace(walkHelp,walkHelp+'<br><kbd>T</kbd> sow dug/wet soil · <kbd>H</kbd> gather nominated ripe crop · stand at the exact front-facing plot root'))
+    for (const image of [manifest.player.field.dugImage, manifest.player.field.wetImage,...(cultivation?[manifest.player.field.cultivation.seedImage,manifest.player.field.cultivation.cropImage]:[])]) {
       const bytes = props instanceof Map ? props.get(image) : props[image]
       const png=pngBytes(bytes,image)
       const raster=decode(png,32)
       if(raster.w!==32||raster.h!==32)throw new Error('Invalid field overlay dimensions: '+image)
       output['assets/' + image] = png
     }
+    if(cultivation)validateCultivationRasters(manifest,image=>{
+      const source=image.startsWith('player-')?playerFrames:props
+      return decode(pngBytes(source instanceof Map?source.get(image):source[image],image))
+    })
     validateFieldRasters(manifest,map,tileset,image=>{
       const bytes=image==='atlas.png'?atlas:image==='path-overlay.png'?pathOverlay:props instanceof Map?props.get(image):props[image]
       return decode(pngBytes(bytes,image))
@@ -203,7 +213,7 @@ export function scenePhaserProjectFiles({ manifest, tileset, map, atlas, props =
   if (manifest.player) {
     const views = manifest.player.views
     const sets = views ? (manifest.player.directionMode==='eight'?eightScenePlayerDirections:['down', 'left', 'right', 'up']).map((facing) => views[facing]) : [manifest.player.clips]
-    for (const clips of sets) for (const tag of ['idle', 'walk', ...(manifest.player.runSpeed!==undefined?['run']:[]), ...['dig','mine'].filter(tag => views && clips?.[tag] !== undefined), ...(manifest.player.carry !== undefined && (clips === views?.down || threeCarry && (clips === views?.left || clips === views?.right)) ? carryClipTags : []), ...(manifest.player.field !== undefined && (clips === views?.down || clips === views?.right || threeField&&clips===views?.left) ? fieldClipTags : [])]) {
+    for (const clips of sets) for (const tag of ['idle', 'walk', ...(manifest.player.runSpeed!==undefined?['run']:[]), ...['dig','mine'].filter(tag => views && clips?.[tag] !== undefined), ...(manifest.player.carry !== undefined && (clips === views?.down || threeCarry && (clips === views?.left || clips === views?.right)) ? carryClipTags : []), ...(manifest.player.field !== undefined && (clips === views?.down || clips === views?.right || threeField&&clips===views?.left) ? fieldClipTags : []), ...(cultivation&&clips===views?.down?cultivationClipTags:[])]) {
       const frames = clips?.[tag]
       if (!Array.isArray(frames) || !frames.length) throw new Error('Phaser player requires idle and walk frames')
       for (const { image, sound } of frames) {

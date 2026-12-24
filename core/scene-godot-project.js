@@ -1489,7 +1489,222 @@ function withDirectionalField(base) {
   return runtime
 }
 
-export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = false, animatedPlayer = false, explicitWalkSpeed = false, explicitWalkProjectionY = false, eightDirections = false, explicitRunSpeed = false, explicitPropAnchors = false, multiPropFootprints = false, extendedPropFootprints = false, nativeCarry = false, directionalCarry = false, nativeField = false, directionalField = false } = {}) {
+// Cultivation is separate from both earlier field contracts. Match all source
+// anchors exactly; no runtime behavior changes unless explicitly requested.
+function withCultivationField(base) {
+  const patches = [
+    ['var field_wet_texture: Texture2D', `var field_wet_texture: Texture2D
+var field_seed_texture: Texture2D
+var field_crop_texture: Texture2D
+var field_plant_overlays := {}
+var field_local_roots := {}`],
+    ['            tags.append_array([&"field-dig", &"field-water"])', `            tags.append_array([&"field-dig", &"field-water"])
+        if facing == &"down":
+            tags.append_array([&"field-plant", &"field-harvest"])`],
+    ['        if key == KEY_Q and start_player_dig(&"mine"):\n            get_viewport().set_input_as_handled()', '        if key == KEY_Q:\n            get_viewport().set_input_as_handled()'],
+    ['    if field_dig_input != field_water_input and direction.is_zero_approx() and not field_active and not player_digging:\n        start_player_field(&"dig" if field_dig_input else &"water")', `    var field_plant_input := Input.is_action_just_pressed(&"spriteforge_field_plant")
+    var field_harvest_input := Input.is_action_just_pressed(&"spriteforge_field_harvest")
+    var field_mine_input := Input.is_action_just_pressed(&"spriteforge_field_mine")
+    if int(field_dig_input) + int(field_water_input) + int(field_plant_input) + int(field_harvest_input) + int(field_mine_input) == 1 and direction.is_zero_approx() and not field_active and not player_digging:
+        if field_mine_input:
+            start_player_dig(&"mine")
+        var action: StringName = &"dig" if field_dig_input else (&"water" if field_water_input else (&"plant" if field_plant_input else &"harvest"))
+        if not field_mine_input:
+            start_player_field(action)`],
+    ['    # Independent mutable overlay plane.', `    if not set_cultivation(spec, field):
+        return false
+
+    # Independent mutable overlay plane.`],
+    ['    player_sprite.frame_changed.connect(report_player_field_frame)', `    for entry: Array in [[&"spriteforge_field_plant", KEY_T], [&"spriteforge_field_harvest", KEY_H], [&"spriteforge_field_mine", KEY_Q]]:
+        if not InputMap.has_action(entry[0]):
+            InputMap.add_action(entry[0])
+            var action_key := InputEventKey.new()
+            action_key.physical_keycode = entry[1]
+            InputMap.action_add_event(entry[0], action_key)
+    for cell: Vector2i in field_cells:
+        if field_cells[cell] == &"ripe":
+            field_soil_mark(cell).texture = field_wet_texture
+            field_plant_mark(cell).texture = field_crop_texture
+    player_sprite.frame_changed.connect(report_player_field_frame)`],
+    ['    return target\n\nfunc start_player_field', `    if field_local_roots.has(action) and anchor != target * TILE + field_local_roots[action]:
+        return Vector2i(-1,-1)
+    return target
+
+func start_player_field`],
+    ['action not in [&"dig", &"water"]:', 'action not in [&"dig", &"water", &"plant", &"harvest"]:'],
+    ['    var expected: StringName = &"bare" if action == &"dig" else &"dug"\n    if field_cells.get(target, &"") != expected:', '    if not cultivation_transition(action, field_cells.get(target, &"")):'],
+    ['        var expected: String = "dig_ground" if field_action == &"dig" else "pour"', '        var expected: String = {"dig":"dig_ground", "water":"pour", "plant":"plant_seed", "harvest":"harvest_grasp"}[String(field_action)]'],
+    ['        var previous: StringName = &"bare" if field_action == &"dig" else &"dug"\n        if Vector2i(player.position.round()) != field_anchor or field_cell_for(field_action_facing, field_action) != field_target or field_cells.get(field_target, &"") != previous:', '        if Vector2i(player.position.round()) != field_anchor or field_cell_for(field_action_facing, field_action) != field_target or not cultivation_transition(field_action, field_cells.get(field_target, &"")):'],
+    [`        var mark: Sprite2D = field_overlays.get(field_target)
+        if mark == null:
+            mark = Sprite2D.new()
+            mark.name = "Field_%d_%d" % [field_target.x, field_target.y]
+            mark.centered = false
+            mark.position = Vector2(field_target * TILE)
+            field_layer.add_child(mark)
+            field_overlays[field_target] = mark
+        mark.texture = field_dug_texture if field_action == &"dig" else field_wet_texture
+        field_cells[field_target] = &"dug" if field_action == &"dig" else &"wet"`, `        var previous: StringName = field_cells[field_target]
+        if field_action == &"dig":
+            field_soil_mark(field_target).texture = field_dug_texture
+            field_cells[field_target] = &"dug"
+        elif field_action == &"water":
+            field_soil_mark(field_target).texture = field_wet_texture
+            field_cells[field_target] = &"watered" if previous == &"planted" else &"wet"
+        elif field_action == &"plant":
+            field_plant_mark(field_target).texture = field_seed_texture
+            field_cells[field_target] = &"watered" if previous == &"wet" else &"planted"
+        elif field_action == &"harvest":
+            var crop: Sprite2D = field_plant_overlays.get(field_target)
+            if crop == null:
+                return fail("Missing ripe crop overlay.")
+            field_plant_overlays.erase(field_target)
+            crop.hide()
+            crop.queue_free()
+            field_cells[field_target] = &"harvested"`],
+  ]
+  let runtime=withDirectionalField(base)
+  for(const [old,replacement] of patches){
+    if(runtime.indexOf(old)<0 || runtime.indexOf(old)!==runtime.lastIndexOf(old)) throw new Error('Cannot attach reviewed cultivation field runtime: '+old.slice(0,80))
+    runtime=runtime.replace(old,replacement)
+  }
+  return runtime+`
+func field_soil_mark(cell: Vector2i) -> Sprite2D:
+    var mark: Sprite2D = field_overlays.get(cell)
+    if mark == null:
+        mark = Sprite2D.new()
+        mark.name = "Field_%d_%d" % [cell.x, cell.y]
+        mark.centered = false
+        mark.position = Vector2(cell * TILE)
+        field_layer.add_child(mark)
+        field_overlays[cell] = mark
+    return mark
+
+func field_plant_mark(cell: Vector2i) -> Sprite2D:
+    var mark: Sprite2D = field_plant_overlays.get(cell)
+    if mark == null:
+        mark = Sprite2D.new()
+        mark.name = "FieldPlant_%d_%d" % [cell.x, cell.y]
+        mark.centered = false
+        mark.position = Vector2(cell * TILE)
+        field_layer.add_child(mark)
+        field_plant_overlays[cell] = mark
+    return mark
+
+func cultivation_transition(action: StringName, state: StringName) -> bool:
+    return (action == &"dig" and state == &"bare") or (action == &"water" and state in [&"dug", &"planted"]) or (action == &"plant" and state in [&"dug", &"wet"]) or (action == &"harvest" and state == &"ripe")
+
+func cultivation_art_ok(art: Image) -> bool:
+    if art == null or art.get_size() != Vector2i(TILE,TILE):
+        return false
+    var occupied := false
+    for y in range(TILE):
+        for x in range(TILE):
+            var alpha := art.get_pixel(x,y).a
+            if alpha not in [0.0,1.0] or (alpha > 0 and (x < 4 or y < 4 or x >= TILE - 4 or y >= TILE - 4)):
+                return false
+            occupied = occupied or alpha == 1.0
+    return occupied
+
+func cultivation_load_exact_png(path: String) -> Image:
+    # Godot texture import fixes transparent edge RGB automatically. Keep
+    # native overlay bytes exact instead of using the imported texture.
+    if not FileAccess.file_exists(path):
+        return null
+    var art := Image.new()
+    if art.load_png_from_buffer(FileAccess.get_file_as_bytes(path)) != OK:
+        return null
+    art.convert(Image.FORMAT_RGBA8)
+    return art
+
+func set_cultivation(spec: Dictionary, field: Dictionary) -> bool:
+    var cultivation: Variant = field.get("cultivation")
+    if not cultivation is Dictionary or cultivation.size() != 4 or cultivation.get("seedImage") != "field-seed.png" or cultivation.get("cropImage") != "field-crop.png":
+        return false
+    var seed := cultivation_load_exact_png("res://field-seed.png")
+    var crop := cultivation_load_exact_png("res://field-crop.png")
+    if not cultivation_art_ok(seed) or not cultivation_art_ok(crop) or seed.get_data() == crop.get_data():
+        return false
+    var seed_count := 0
+    for y in range(TILE):
+        for x in range(TILE):
+            seed_count += int(seed.get_pixel(x,y).a > 0)
+    if seed_count != 3:
+        return false
+    field_seed_texture = ImageTexture.create_from_image(seed)
+    field_crop_texture = ImageTexture.create_from_image(crop)
+    var ripe: Variant = cultivation.get("ripeCells")
+    if not ripe is Array or ripe.size() > field_cells.size():
+        return false
+    for raw: Variant in ripe:
+        if not field_int_point(raw):
+            return false
+        var cell := Vector2i(raw[0],raw[1])
+        if field_cells.get(cell, &"") != &"bare":
+            return false
+        field_cells[cell] = &"ripe"
+    var actions: Variant = cultivation.get("actions")
+    if not actions is Dictionary or actions.size() != 2:
+        return false
+    for facing: StringName in spec.views:
+        if facing != &"down" and (spec.views[facing].has("field-plant") or spec.views[facing].has("field-harvest")):
+            return false
+    var actor_anchor := Vector2i(spec.anchor[0],spec.anchor[1])
+    var actor_rect := Rect2i(Vector2i.ZERO, Vector2i(spec.width,spec.height))
+    for action: StringName in [&"plant", &"harvest"]:
+        var profile: Variant = actions.get(action)
+        var expected := "plant_seed" if action == &"plant" else "harvest_grasp"
+        if not profile is Dictionary or profile.size() != 3 or profile.get("event") != expected or not field_int_point(profile.get("root")):
+            return false
+        var root := Vector2i(profile.root[0],profile.root[1])
+        if not Rect2i(Vector2i.ZERO,Vector2i(TILE,TILE)).has_point(root):
+            return false
+        var offsets: Variant = profile.get("offsets")
+        if not offsets is Array or offsets.is_empty() or offsets.size() > 128:
+            return false
+        var contacts: Array[Vector2i] = []
+        for raw: Variant in offsets:
+            if not field_int_point(raw):
+                return false
+            var offset := Vector2i(raw[0],raw[1])
+            var contact := root + offset
+            if contacts.has(offset) or not actor_rect.has_point(actor_anchor + offset) or not Rect2i(Vector2i(4,4), Vector2i(TILE - 8,TILE - 8)).has_point(contact):
+                return false
+            contacts.append(offset)
+        var art: Image = seed if action == &"plant" else crop
+        for y in range(TILE):
+            for x in range(TILE):
+                var p := Vector2i(x,y)
+                if (art.get_pixelv(p).a > 0) != contacts.has(p - root):
+                    return false
+        var tag := StringName("field-" + String(action))
+        var animation := player_animation_name(&"down", tag)
+        var order: Variant = spec.views["down"].get(tag)
+        if not order is Array or order.size() < 3 or order.size() > 32 or not player_sprite.sprite_frames.has_animation(animation):
+            return false
+        var seen := false
+        for index in range(order.size()):
+            var frame: Variant = order[index]
+            if not frame is Dictionary or frame.get("sound") != null or not integer(frame.get("duration")) or frame.duration < 10 or frame.duration > 60000:
+                return false
+            var event: Variant = frame.get("event", "")
+            if event == null:
+                event = ""
+            if not event is String:
+                return false
+            if not event.is_empty():
+                if seen or event != expected or index == 0 or index == order.size() - 1 or (action == &"plant" and (index < 2 or index + 3 >= order.size())):
+                    return false
+                seen = true
+        if not seen:
+            return false
+        field_profiles[&"down"][action] = contacts
+        field_local_roots[action] = root
+    return true
+`
+}
+
+export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = false, animatedPlayer = false, explicitWalkSpeed = false, explicitWalkProjectionY = false, eightDirections = false, explicitRunSpeed = false, explicitPropAnchors = false, multiPropFootprints = false, extendedPropFootprints = false, nativeCarry = false, directionalCarry = false, nativeField = false, directionalField = false, cultivationField = false } = {}) {
   const legacy = nativeTerrain ? nativeScript : script
   const anchored = explicitPropAnchors ? withPropAnchors(legacy) : legacy
   const collisionBase = multiPropFootprints ? withPropFootprints(anchored,extendedPropFootprints) : anchored
@@ -1590,7 +1805,8 @@ export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = fa
   const carryRuntime=directionalCarry?withDirectionalCarry(runRuntime,explicitWalkProjectionY):nativeCarry?withNativeCarry(runRuntime,explicitWalkProjectionY):runRuntime
   if(nativeField && (!nativeTerrain || !animatedPlayer || !eightDirections || !explicitWalkSpeed || !explicitWalkProjectionY || nativeCarry)) throw new Error('Native field requires editable terrain and an eight-direction library player with explicit speed/projection and without native carry')
   if(directionalField && !nativeField) throw new Error('Directional field requires the native field runtime')
-  const fieldRuntime=directionalField?withDirectionalField(carryRuntime):nativeField?withNativeField(carryRuntime):carryRuntime
+  if(cultivationField && !directionalField) throw new Error('Cultivation requires the three-direction native field runtime')
+  const fieldRuntime=cultivationField?withCultivationField(carryRuntime):directionalField?withDirectionalField(carryRuntime):nativeField?withNativeField(carryRuntime):carryRuntime
   return {
     'project.godot': project,
     'scene-main.tscn': nativeTerrain ? nativeScene : scene,

@@ -3,6 +3,7 @@
 import { z, id, int } from './registry.js'
 import { bounds, blit, check, region } from './raster.js'
 import { findAsset } from './store.js'
+import { prepareCultivation } from './scene-cultivation.js'
 
 const tileSize=32
 const tileCoord=int(0,31)
@@ -11,6 +12,7 @@ export const sceneFieldSchema=z.strictObject({
   cells:z.array(z.tuple([tileCoord,tileCoord])).min(1).max(64),
   dugAssetId:id,
   wetAssetId:id,
+  cultivation:z.strictObject({seedAssetId:id,cropAssetId:id,ripeCells:z.array(z.tuple([tileCoord,tileCoord])).max(64)}).optional(),
 })
 
 export function nativeFieldDirections(mode){
@@ -194,9 +196,11 @@ export function prepareNativeField(ctx,scene,player,props,terrain,pathOverlay,li
   const prepared=Object.fromEntries(nativeFieldDirections(config.mode).map(facing=>[
     facing,deriveFacing(ctx,player.views[facing],player.anchor,facing)]))
   for(const [facing,{orders}]of Object.entries(prepared))Object.assign(player.views[facing].orders,orders)
+  const cultivation=prepareCultivation(ctx,config,player,{overlay,actionOrder,singleLayer,frameOwners,touches,binaryAlpha})
   return {
     manifest:{mode:config.mode,cells:config.cells,dugImage:'field-dug.png',wetImage:'field-wet.png',
-      views:Object.fromEntries(Object.entries(prepared).map(([facing,p])=>[facing,p.offsets]))},
-    groundImages:{'field-dug.png':dug,'field-wet.png':wet},terrainExport:linked,
+      views:Object.fromEntries(Object.entries(prepared).map(([facing,p])=>[facing,p.offsets])),...(cultivation?{cultivation:cultivation.manifest}:{})},
+    groundImages:{'field-dug.png':dug,'field-wet.png':wet,...cultivation?.groundImages},terrainExport:linked,
+    ...(cultivation?{viewFrames:cultivation.viewFrames}:{})
   }
 }
