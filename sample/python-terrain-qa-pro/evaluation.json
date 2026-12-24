@@ -1,0 +1,3139 @@
+{
+  "schema": 1,
+  "method": "opaque aligned crops, no semantic inference",
+  "realNativeMaps": [
+    {
+      "source": "sample/asset-production-pro/pilot11-quiet-materials/soil-sand-large-primary.png",
+      "sourceSha256": "403946ed3ca3f0abdbf53467045367d3fab44d197e48101d489e6fe242866e70",
+      "width": 1024,
+      "height": 1024,
+      "nativeTileSize": 32,
+      "cropCoveragePixels": 1048576,
+      "cropBoundaryNote": "pairs/segments crossing 512-pixel quadrant borders are not evaluated",
+      "offsets": [
+        {
+          "offsetTiles": [
+            1,
+            0
+          ],
+          "opaquePairs": 960,
+          "informativePairs": 960,
+          "exactPairs": 768,
+          "informativeExactPairs": 768,
+          "patternPairs": 768,
+          "nearNonExactPairs": 0,
+          "exactFraction": 0.8,
+          "patternFraction": 0.8,
+          "patternFractionOfOpaquePairs": 0.8
+        },
+        {
+          "offsetTiles": [
+            0,
+            1
+          ],
+          "opaquePairs": 960,
+          "informativePairs": 960,
+          "exactPairs": 740,
+          "informativeExactPairs": 740,
+          "patternPairs": 740,
+          "nearNonExactPairs": 0,
+          "exactFraction": 0.770833,
+          "patternFraction": 0.770833,
+          "patternFractionOfOpaquePairs": 0.770833
+        },
+        {
+          "offsetTiles": [
+            2,
+            0
+          ],
+          "opaquePairs": 896,
+          "informativePairs": 896,
+          "exactPairs": 664,
+          "informativeExactPairs": 664,
+          "patternPairs": 664,
+          "nearNonExactPairs": 0,
+          "exactFraction": 0.741071,
+          "patternFraction": 0.741071,
+          "patternFractionOfOpaquePairs": 0.741071
+        },
+        {
+          "offsetTiles": [
+            0,
+            2
+          ],
+          "opaquePairs": 896,
+          "informativePairs": 896,
+          "exactPairs": 641,
+          "informativeExactPairs": 641,
+          "patternPairs": 641,
+          "nearNonExactPairs": 0,
+          "exactFraction": 0.715402,
+          "patternFraction": 0.715402,
+          "patternFractionOfOpaquePairs": 0.715402
+        },
+        {
+          "offsetTiles": [
+            4,
+            0
+          ],
+          "opaquePairs": 768,
+          "informativePairs": 768,
+          "exactPairs": 512,
+          "informativeExactPairs": 512,
+          "patternPairs": 512,
+          "nearNonExactPairs": 0,
+          "exactFraction": 0.666667,
+          "patternFraction": 0.666667,
+          "patternFractionOfOpaquePairs": 0.666667
+        },
+        {
+          "offsetTiles": [
+            0,
+            4
+          ],
+          "opaquePairs": 768,
+          "informativePairs": 768,
+          "exactPairs": 485,
+          "informativeExactPairs": 485,
+          "patternPairs": 485,
+          "nearNonExactPairs": 0,
+          "exactFraction": 0.63151,
+          "patternFraction": 0.63151,
+          "patternFractionOfOpaquePairs": 0.63151
+        }
+      ],
+      "edgeSegmentsChecked": 1920,
+      "gridCandidates": 0,
+      "quadrants": [
+        {
+          "origin": [
+            0,
+            0
+          ],
+          "width": 512,
+          "height": 512,
+          "tileSize": 32,
+          "cols": 16,
+          "rows": 16,
+          "repetition": {
+            "opaqueCells": 256,
+            "informativeCells": 256,
+            "lowContrastCells": 0,
+            "offsets": [
+              {
+                "offsetTiles": [
+                  1,
+                  0
+                ],
+                "opaquePairs": 240,
+                "informativePairs": 240,
+                "exactPairs": 189,
+                "exactFraction": 0.7875,
+                "informativeExactPairs": 189,
+                "patternPairs": 189,
+                "patternFraction": 0.7875,
+                "patternFractionOfOpaquePairs": 0.7875,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  1
+                ],
+                "opaquePairs": 240,
+                "informativePairs": 240,
+                "exactPairs": 189,
+                "exactFraction": 0.7875,
+                "informativeExactPairs": 189,
+                "patternPairs": 189,
+                "patternFraction": 0.7875,
+                "patternFractionOfOpaquePairs": 0.7875,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  2,
+                  0
+                ],
+                "opaquePairs": 224,
+                "informativePairs": 224,
+                "exactPairs": 162,
+                "exactFraction": 0.723214,
+                "informativeExactPairs": 162,
+                "patternPairs": 162,
+                "patternFraction": 0.723214,
+                "patternFractionOfOpaquePairs": 0.723214,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  2
+                ],
+                "opaquePairs": 224,
+                "informativePairs": 224,
+                "exactPairs": 162,
+                "exactFraction": 0.723214,
+                "informativeExactPairs": 162,
+                "patternPairs": 162,
+                "patternFraction": 0.723214,
+                "patternFractionOfOpaquePairs": 0.723214,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  4,
+                  0
+                ],
+                "opaquePairs": 192,
+                "informativePairs": 192,
+                "exactPairs": 117,
+                "exactFraction": 0.609375,
+                "informativeExactPairs": 117,
+                "patternPairs": 117,
+                "patternFraction": 0.609375,
+                "patternFractionOfOpaquePairs": 0.609375,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  4
+                ],
+                "opaquePairs": 192,
+                "informativePairs": 192,
+                "exactPairs": 117,
+                "exactFraction": 0.609375,
+                "informativeExactPairs": 117,
+                "patternPairs": 117,
+                "patternFraction": 0.609375,
+                "patternFractionOfOpaquePairs": 0.609375,
+                "nearNonExactPairs": 0
+              }
+            ]
+          },
+          "gridEdgeCandidates": {
+            "segmentsChecked": 480,
+            "segmentsSkipped": 0,
+            "candidateSegments": 0,
+            "examples": []
+          },
+          "scope": "opaque-aligned-raster; candidates-only; not semantic/atlas-seam validation"
+        },
+        {
+          "origin": [
+            512,
+            0
+          ],
+          "width": 512,
+          "height": 512,
+          "tileSize": 32,
+          "cols": 16,
+          "rows": 16,
+          "repetition": {
+            "opaqueCells": 256,
+            "informativeCells": 256,
+            "lowContrastCells": 0,
+            "offsets": [
+              {
+                "offsetTiles": [
+                  1,
+                  0
+                ],
+                "opaquePairs": 240,
+                "informativePairs": 240,
+                "exactPairs": 177,
+                "exactFraction": 0.7375,
+                "informativeExactPairs": 177,
+                "patternPairs": 177,
+                "patternFraction": 0.7375,
+                "patternFractionOfOpaquePairs": 0.7375,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  1
+                ],
+                "opaquePairs": 240,
+                "informativePairs": 240,
+                "exactPairs": 186,
+                "exactFraction": 0.775,
+                "informativeExactPairs": 186,
+                "patternPairs": 186,
+                "patternFraction": 0.775,
+                "patternFractionOfOpaquePairs": 0.775,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  2,
+                  0
+                ],
+                "opaquePairs": 224,
+                "informativePairs": 224,
+                "exactPairs": 151,
+                "exactFraction": 0.674107,
+                "informativeExactPairs": 151,
+                "patternPairs": 151,
+                "patternFraction": 0.674107,
+                "patternFractionOfOpaquePairs": 0.674107,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  2
+                ],
+                "opaquePairs": 224,
+                "informativePairs": 224,
+                "exactPairs": 160,
+                "exactFraction": 0.714286,
+                "informativeExactPairs": 160,
+                "patternPairs": 160,
+                "patternFraction": 0.714286,
+                "patternFractionOfOpaquePairs": 0.714286,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  4,
+                  0
+                ],
+                "opaquePairs": 192,
+                "informativePairs": 192,
+                "exactPairs": 117,
+                "exactFraction": 0.609375,
+                "informativeExactPairs": 117,
+                "patternPairs": 117,
+                "patternFraction": 0.609375,
+                "patternFractionOfOpaquePairs": 0.609375,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  4
+                ],
+                "opaquePairs": 192,
+                "informativePairs": 192,
+                "exactPairs": 120,
+                "exactFraction": 0.625,
+                "informativeExactPairs": 120,
+                "patternPairs": 120,
+                "patternFraction": 0.625,
+                "patternFractionOfOpaquePairs": 0.625,
+                "nearNonExactPairs": 0
+              }
+            ]
+          },
+          "gridEdgeCandidates": {
+            "segmentsChecked": 480,
+            "segmentsSkipped": 0,
+            "candidateSegments": 0,
+            "examples": []
+          },
+          "scope": "opaque-aligned-raster; candidates-only; not semantic/atlas-seam validation"
+        },
+        {
+          "origin": [
+            0,
+            512
+          ],
+          "width": 512,
+          "height": 512,
+          "tileSize": 32,
+          "cols": 16,
+          "rows": 16,
+          "repetition": {
+            "opaqueCells": 256,
+            "informativeCells": 256,
+            "lowContrastCells": 0,
+            "offsets": [
+              {
+                "offsetTiles": [
+                  1,
+                  0
+                ],
+                "opaquePairs": 240,
+                "informativePairs": 240,
+                "exactPairs": 177,
+                "exactFraction": 0.7375,
+                "informativeExactPairs": 177,
+                "patternPairs": 177,
+                "patternFraction": 0.7375,
+                "patternFractionOfOpaquePairs": 0.7375,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  1
+                ],
+                "opaquePairs": 240,
+                "informativePairs": 240,
+                "exactPairs": 185,
+                "exactFraction": 0.770833,
+                "informativeExactPairs": 185,
+                "patternPairs": 185,
+                "patternFraction": 0.770833,
+                "patternFractionOfOpaquePairs": 0.770833,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  2,
+                  0
+                ],
+                "opaquePairs": 224,
+                "informativePairs": 224,
+                "exactPairs": 143,
+                "exactFraction": 0.638393,
+                "informativeExactPairs": 143,
+                "patternPairs": 143,
+                "patternFraction": 0.638393,
+                "patternFractionOfOpaquePairs": 0.638393,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  2
+                ],
+                "opaquePairs": 224,
+                "informativePairs": 224,
+                "exactPairs": 155,
+                "exactFraction": 0.691964,
+                "informativeExactPairs": 155,
+                "patternPairs": 155,
+                "patternFraction": 0.691964,
+                "patternFractionOfOpaquePairs": 0.691964,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  4,
+                  0
+                ],
+                "opaquePairs": 192,
+                "informativePairs": 192,
+                "exactPairs": 102,
+                "exactFraction": 0.53125,
+                "informativeExactPairs": 102,
+                "patternPairs": 102,
+                "patternFraction": 0.53125,
+                "patternFractionOfOpaquePairs": 0.53125,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  4
+                ],
+                "opaquePairs": 192,
+                "informativePairs": 192,
+                "exactPairs": 116,
+                "exactFraction": 0.604167,
+                "informativeExactPairs": 116,
+                "patternPairs": 116,
+                "patternFraction": 0.604167,
+                "patternFractionOfOpaquePairs": 0.604167,
+                "nearNonExactPairs": 0
+              }
+            ]
+          },
+          "gridEdgeCandidates": {
+            "segmentsChecked": 480,
+            "segmentsSkipped": 0,
+            "candidateSegments": 0,
+            "examples": []
+          },
+          "scope": "opaque-aligned-raster; candidates-only; not semantic/atlas-seam validation"
+        },
+        {
+          "origin": [
+            512,
+            512
+          ],
+          "width": 512,
+          "height": 512,
+          "tileSize": 32,
+          "cols": 16,
+          "rows": 16,
+          "repetition": {
+            "opaqueCells": 256,
+            "informativeCells": 256,
+            "lowContrastCells": 0,
+            "offsets": [
+              {
+                "offsetTiles": [
+                  1,
+                  0
+                ],
+                "opaquePairs": 240,
+                "informativePairs": 240,
+                "exactPairs": 225,
+                "exactFraction": 0.9375,
+                "informativeExactPairs": 225,
+                "patternPairs": 225,
+                "patternFraction": 0.9375,
+                "patternFractionOfOpaquePairs": 0.9375,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  1
+                ],
+                "opaquePairs": 240,
+                "informativePairs": 240,
+                "exactPairs": 180,
+                "exactFraction": 0.75,
+                "informativeExactPairs": 180,
+                "patternPairs": 180,
+                "patternFraction": 0.75,
+                "patternFractionOfOpaquePairs": 0.75,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  2,
+                  0
+                ],
+                "opaquePairs": 224,
+                "informativePairs": 224,
+                "exactPairs": 208,
+                "exactFraction": 0.928571,
+                "informativeExactPairs": 208,
+                "patternPairs": 208,
+                "patternFraction": 0.928571,
+                "patternFractionOfOpaquePairs": 0.928571,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  2
+                ],
+                "opaquePairs": 224,
+                "informativePairs": 224,
+                "exactPairs": 164,
+                "exactFraction": 0.732143,
+                "informativeExactPairs": 164,
+                "patternPairs": 164,
+                "patternFraction": 0.732143,
+                "patternFractionOfOpaquePairs": 0.732143,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  4,
+                  0
+                ],
+                "opaquePairs": 192,
+                "informativePairs": 192,
+                "exactPairs": 176,
+                "exactFraction": 0.916667,
+                "informativeExactPairs": 176,
+                "patternPairs": 176,
+                "patternFraction": 0.916667,
+                "patternFractionOfOpaquePairs": 0.916667,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  4
+                ],
+                "opaquePairs": 192,
+                "informativePairs": 192,
+                "exactPairs": 132,
+                "exactFraction": 0.6875,
+                "informativeExactPairs": 132,
+                "patternPairs": 132,
+                "patternFraction": 0.6875,
+                "patternFractionOfOpaquePairs": 0.6875,
+                "nearNonExactPairs": 0
+              }
+            ]
+          },
+          "gridEdgeCandidates": {
+            "segmentsChecked": 480,
+            "segmentsSkipped": 0,
+            "candidateSegments": 0,
+            "examples": []
+          },
+          "scope": "opaque-aligned-raster; candidates-only; not semantic/atlas-seam validation"
+        }
+      ]
+    },
+    {
+      "source": "sample/asset-production-pro/pilot11-quiet-materials/soil-sand-large-varied.png",
+      "sourceSha256": "c07014a9dc875d796b8e957b34c442c95fd8ee6382044c3097d75ea0268e852d",
+      "width": 1024,
+      "height": 1024,
+      "nativeTileSize": 32,
+      "cropCoveragePixels": 1048576,
+      "cropBoundaryNote": "pairs/segments crossing 512-pixel quadrant borders are not evaluated",
+      "offsets": [
+        {
+          "offsetTiles": [
+            1,
+            0
+          ],
+          "opaquePairs": 960,
+          "informativePairs": 319,
+          "exactPairs": 222,
+          "informativeExactPairs": 132,
+          "patternPairs": 132,
+          "nearNonExactPairs": 0,
+          "exactFraction": 0.23125,
+          "patternFraction": 0.413793,
+          "patternFractionOfOpaquePairs": 0.1375
+        },
+        {
+          "offsetTiles": [
+            0,
+            1
+          ],
+          "opaquePairs": 960,
+          "informativePairs": 329,
+          "exactPairs": 227,
+          "informativeExactPairs": 122,
+          "patternPairs": 122,
+          "nearNonExactPairs": 0,
+          "exactFraction": 0.236458,
+          "patternFraction": 0.370821,
+          "patternFractionOfOpaquePairs": 0.127083
+        },
+        {
+          "offsetTiles": [
+            2,
+            0
+          ],
+          "opaquePairs": 896,
+          "informativePairs": 367,
+          "exactPairs": 351,
+          "informativeExactPairs": 193,
+          "patternPairs": 193,
+          "nearNonExactPairs": 0,
+          "exactFraction": 0.391741,
+          "patternFraction": 0.525886,
+          "patternFractionOfOpaquePairs": 0.215402
+        },
+        {
+          "offsetTiles": [
+            0,
+            2
+          ],
+          "opaquePairs": 896,
+          "informativePairs": 352,
+          "exactPairs": 303,
+          "informativeExactPairs": 157,
+          "patternPairs": 157,
+          "nearNonExactPairs": 0,
+          "exactFraction": 0.33817,
+          "patternFraction": 0.446023,
+          "patternFractionOfOpaquePairs": 0.175223
+        },
+        {
+          "offsetTiles": [
+            4,
+            0
+          ],
+          "opaquePairs": 768,
+          "informativePairs": 292,
+          "exactPairs": 255,
+          "informativeExactPairs": 138,
+          "patternPairs": 138,
+          "nearNonExactPairs": 0,
+          "exactFraction": 0.332031,
+          "patternFraction": 0.472603,
+          "patternFractionOfOpaquePairs": 0.179688
+        },
+        {
+          "offsetTiles": [
+            0,
+            4
+          ],
+          "opaquePairs": 768,
+          "informativePairs": 278,
+          "exactPairs": 204,
+          "informativeExactPairs": 102,
+          "patternPairs": 102,
+          "nearNonExactPairs": 0,
+          "exactFraction": 0.265625,
+          "patternFraction": 0.366906,
+          "patternFractionOfOpaquePairs": 0.132812
+        }
+      ],
+      "edgeSegmentsChecked": 1920,
+      "gridCandidates": 0,
+      "quadrants": [
+        {
+          "origin": [
+            0,
+            0
+          ],
+          "width": 512,
+          "height": 512,
+          "tileSize": 32,
+          "cols": 16,
+          "rows": 16,
+          "repetition": {
+            "opaqueCells": 256,
+            "informativeCells": 154,
+            "lowContrastCells": 102,
+            "offsets": [
+              {
+                "offsetTiles": [
+                  1,
+                  0
+                ],
+                "opaquePairs": 240,
+                "informativePairs": 69,
+                "exactPairs": 41,
+                "exactFraction": 0.170833,
+                "informativeExactPairs": 23,
+                "patternPairs": 23,
+                "patternFraction": 0.333333,
+                "patternFractionOfOpaquePairs": 0.095833,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  1
+                ],
+                "opaquePairs": 240,
+                "informativePairs": 76,
+                "exactPairs": 56,
+                "exactFraction": 0.233333,
+                "informativeExactPairs": 29,
+                "patternPairs": 29,
+                "patternFraction": 0.381579,
+                "patternFractionOfOpaquePairs": 0.120833,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  2,
+                  0
+                ],
+                "opaquePairs": 224,
+                "informativePairs": 91,
+                "exactPairs": 91,
+                "exactFraction": 0.40625,
+                "informativeExactPairs": 46,
+                "patternPairs": 46,
+                "patternFraction": 0.505495,
+                "patternFractionOfOpaquePairs": 0.205357,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  2
+                ],
+                "opaquePairs": 224,
+                "informativePairs": 82,
+                "exactPairs": 76,
+                "exactFraction": 0.339286,
+                "informativeExactPairs": 40,
+                "patternPairs": 40,
+                "patternFraction": 0.487805,
+                "patternFractionOfOpaquePairs": 0.178571,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  4,
+                  0
+                ],
+                "opaquePairs": 192,
+                "informativePairs": 70,
+                "exactPairs": 55,
+                "exactFraction": 0.286458,
+                "informativeExactPairs": 27,
+                "patternPairs": 27,
+                "patternFraction": 0.385714,
+                "patternFractionOfOpaquePairs": 0.140625,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  4
+                ],
+                "opaquePairs": 192,
+                "informativePairs": 66,
+                "exactPairs": 48,
+                "exactFraction": 0.25,
+                "informativeExactPairs": 24,
+                "patternPairs": 24,
+                "patternFraction": 0.363636,
+                "patternFractionOfOpaquePairs": 0.125,
+                "nearNonExactPairs": 0
+              }
+            ]
+          },
+          "gridEdgeCandidates": {
+            "segmentsChecked": 480,
+            "segmentsSkipped": 0,
+            "candidateSegments": 0,
+            "examples": []
+          },
+          "scope": "opaque-aligned-raster; candidates-only; not semantic/atlas-seam validation"
+        },
+        {
+          "origin": [
+            512,
+            0
+          ],
+          "width": 512,
+          "height": 512,
+          "tileSize": 32,
+          "cols": 16,
+          "rows": 16,
+          "repetition": {
+            "opaqueCells": 256,
+            "informativeCells": 159,
+            "lowContrastCells": 97,
+            "offsets": [
+              {
+                "offsetTiles": [
+                  1,
+                  0
+                ],
+                "opaquePairs": 240,
+                "informativePairs": 86,
+                "exactPairs": 56,
+                "exactFraction": 0.233333,
+                "informativeExactPairs": 28,
+                "patternPairs": 28,
+                "patternFraction": 0.325581,
+                "patternFractionOfOpaquePairs": 0.116667,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  1
+                ],
+                "opaquePairs": 240,
+                "informativePairs": 90,
+                "exactPairs": 63,
+                "exactFraction": 0.2625,
+                "informativeExactPairs": 34,
+                "patternPairs": 34,
+                "patternFraction": 0.377778,
+                "patternFractionOfOpaquePairs": 0.141667,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  2,
+                  0
+                ],
+                "opaquePairs": 224,
+                "informativePairs": 86,
+                "exactPairs": 67,
+                "exactFraction": 0.299107,
+                "informativeExactPairs": 33,
+                "patternPairs": 33,
+                "patternFraction": 0.383721,
+                "patternFractionOfOpaquePairs": 0.147321,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  2
+                ],
+                "opaquePairs": 224,
+                "informativePairs": 91,
+                "exactPairs": 70,
+                "exactFraction": 0.3125,
+                "informativeExactPairs": 38,
+                "patternPairs": 38,
+                "patternFraction": 0.417582,
+                "patternFractionOfOpaquePairs": 0.169643,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  4,
+                  0
+                ],
+                "opaquePairs": 192,
+                "informativePairs": 64,
+                "exactPairs": 42,
+                "exactFraction": 0.21875,
+                "informativeExactPairs": 19,
+                "patternPairs": 19,
+                "patternFraction": 0.296875,
+                "patternFractionOfOpaquePairs": 0.098958,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  4
+                ],
+                "opaquePairs": 192,
+                "informativePairs": 80,
+                "exactPairs": 57,
+                "exactFraction": 0.296875,
+                "informativeExactPairs": 28,
+                "patternPairs": 28,
+                "patternFraction": 0.35,
+                "patternFractionOfOpaquePairs": 0.145833,
+                "nearNonExactPairs": 0
+              }
+            ]
+          },
+          "gridEdgeCandidates": {
+            "segmentsChecked": 480,
+            "segmentsSkipped": 0,
+            "candidateSegments": 0,
+            "examples": []
+          },
+          "scope": "opaque-aligned-raster; candidates-only; not semantic/atlas-seam validation"
+        },
+        {
+          "origin": [
+            0,
+            512
+          ],
+          "width": 512,
+          "height": 512,
+          "tileSize": 32,
+          "cols": 16,
+          "rows": 16,
+          "repetition": {
+            "opaqueCells": 256,
+            "informativeCells": 162,
+            "lowContrastCells": 94,
+            "offsets": [
+              {
+                "offsetTiles": [
+                  1,
+                  0
+                ],
+                "opaquePairs": 240,
+                "informativePairs": 85,
+                "exactPairs": 44,
+                "exactFraction": 0.183333,
+                "informativeExactPairs": 25,
+                "patternPairs": 25,
+                "patternFraction": 0.294118,
+                "patternFractionOfOpaquePairs": 0.104167,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  1
+                ],
+                "opaquePairs": 240,
+                "informativePairs": 87,
+                "exactPairs": 53,
+                "exactFraction": 0.220833,
+                "informativeExactPairs": 32,
+                "patternPairs": 32,
+                "patternFraction": 0.367816,
+                "patternFractionOfOpaquePairs": 0.133333,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  2,
+                  0
+                ],
+                "opaquePairs": 224,
+                "informativePairs": 98,
+                "exactPairs": 74,
+                "exactFraction": 0.330357,
+                "informativeExactPairs": 38,
+                "patternPairs": 38,
+                "patternFraction": 0.387755,
+                "patternFractionOfOpaquePairs": 0.169643,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  2
+                ],
+                "opaquePairs": 224,
+                "informativePairs": 102,
+                "exactPairs": 80,
+                "exactFraction": 0.357143,
+                "informativeExactPairs": 41,
+                "patternPairs": 41,
+                "patternFraction": 0.401961,
+                "patternFractionOfOpaquePairs": 0.183036,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  4,
+                  0
+                ],
+                "opaquePairs": 192,
+                "informativePairs": 80,
+                "exactPairs": 56,
+                "exactFraction": 0.291667,
+                "informativeExactPairs": 27,
+                "patternPairs": 27,
+                "patternFraction": 0.3375,
+                "patternFractionOfOpaquePairs": 0.140625,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  4
+                ],
+                "opaquePairs": 192,
+                "informativePairs": 77,
+                "exactPairs": 49,
+                "exactFraction": 0.255208,
+                "informativeExactPairs": 26,
+                "patternPairs": 26,
+                "patternFraction": 0.337662,
+                "patternFractionOfOpaquePairs": 0.135417,
+                "nearNonExactPairs": 0
+              }
+            ]
+          },
+          "gridEdgeCandidates": {
+            "segmentsChecked": 480,
+            "segmentsSkipped": 0,
+            "candidateSegments": 0,
+            "examples": []
+          },
+          "scope": "opaque-aligned-raster; candidates-only; not semantic/atlas-seam validation"
+        },
+        {
+          "origin": [
+            512,
+            512
+          ],
+          "width": 512,
+          "height": 512,
+          "tileSize": 32,
+          "cols": 16,
+          "rows": 16,
+          "repetition": {
+            "opaqueCells": 256,
+            "informativeCells": 157,
+            "lowContrastCells": 99,
+            "offsets": [
+              {
+                "offsetTiles": [
+                  1,
+                  0
+                ],
+                "opaquePairs": 240,
+                "informativePairs": 79,
+                "exactPairs": 81,
+                "exactFraction": 0.3375,
+                "informativeExactPairs": 56,
+                "patternPairs": 56,
+                "patternFraction": 0.708861,
+                "patternFractionOfOpaquePairs": 0.233333,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  1
+                ],
+                "opaquePairs": 240,
+                "informativePairs": 76,
+                "exactPairs": 55,
+                "exactFraction": 0.229167,
+                "informativeExactPairs": 27,
+                "patternPairs": 27,
+                "patternFraction": 0.355263,
+                "patternFractionOfOpaquePairs": 0.1125,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  2,
+                  0
+                ],
+                "opaquePairs": 224,
+                "informativePairs": 92,
+                "exactPairs": 119,
+                "exactFraction": 0.53125,
+                "informativeExactPairs": 76,
+                "patternPairs": 76,
+                "patternFraction": 0.826087,
+                "patternFractionOfOpaquePairs": 0.339286,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  2
+                ],
+                "opaquePairs": 224,
+                "informativePairs": 77,
+                "exactPairs": 77,
+                "exactFraction": 0.34375,
+                "informativeExactPairs": 38,
+                "patternPairs": 38,
+                "patternFraction": 0.493506,
+                "patternFractionOfOpaquePairs": 0.169643,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  4,
+                  0
+                ],
+                "opaquePairs": 192,
+                "informativePairs": 78,
+                "exactPairs": 102,
+                "exactFraction": 0.53125,
+                "informativeExactPairs": 65,
+                "patternPairs": 65,
+                "patternFraction": 0.833333,
+                "patternFractionOfOpaquePairs": 0.338542,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  4
+                ],
+                "opaquePairs": 192,
+                "informativePairs": 55,
+                "exactPairs": 50,
+                "exactFraction": 0.260417,
+                "informativeExactPairs": 24,
+                "patternPairs": 24,
+                "patternFraction": 0.436364,
+                "patternFractionOfOpaquePairs": 0.125,
+                "nearNonExactPairs": 0
+              }
+            ]
+          },
+          "gridEdgeCandidates": {
+            "segmentsChecked": 480,
+            "segmentsSkipped": 0,
+            "candidateSegments": 0,
+            "examples": []
+          },
+          "scope": "opaque-aligned-raster; candidates-only; not semantic/atlas-seam validation"
+        }
+      ]
+    },
+    {
+      "source": "sample/asset-production-pro/pilot11-quiet-materials/stone-gravel-large-primary.png",
+      "sourceSha256": "4df2c0af8932383e4c463ac26d8b1f2f700985fc9e06520e98da793adc4c09a0",
+      "width": 1024,
+      "height": 1024,
+      "nativeTileSize": 32,
+      "cropCoveragePixels": 1048576,
+      "cropBoundaryNote": "pairs/segments crossing 512-pixel quadrant borders are not evaluated",
+      "offsets": [
+        {
+          "offsetTiles": [
+            1,
+            0
+          ],
+          "opaquePairs": 960,
+          "informativePairs": 960,
+          "exactPairs": 768,
+          "informativeExactPairs": 768,
+          "patternPairs": 770,
+          "nearNonExactPairs": 2,
+          "exactFraction": 0.8,
+          "patternFraction": 0.802083,
+          "patternFractionOfOpaquePairs": 0.802083
+        },
+        {
+          "offsetTiles": [
+            0,
+            1
+          ],
+          "opaquePairs": 960,
+          "informativePairs": 960,
+          "exactPairs": 740,
+          "informativeExactPairs": 740,
+          "patternPairs": 740,
+          "nearNonExactPairs": 0,
+          "exactFraction": 0.770833,
+          "patternFraction": 0.770833,
+          "patternFractionOfOpaquePairs": 0.770833
+        },
+        {
+          "offsetTiles": [
+            2,
+            0
+          ],
+          "opaquePairs": 896,
+          "informativePairs": 896,
+          "exactPairs": 664,
+          "informativeExactPairs": 664,
+          "patternPairs": 665,
+          "nearNonExactPairs": 1,
+          "exactFraction": 0.741071,
+          "patternFraction": 0.742188,
+          "patternFractionOfOpaquePairs": 0.742188
+        },
+        {
+          "offsetTiles": [
+            0,
+            2
+          ],
+          "opaquePairs": 896,
+          "informativePairs": 896,
+          "exactPairs": 641,
+          "informativeExactPairs": 641,
+          "patternPairs": 641,
+          "nearNonExactPairs": 0,
+          "exactFraction": 0.715402,
+          "patternFraction": 0.715402,
+          "patternFractionOfOpaquePairs": 0.715402
+        },
+        {
+          "offsetTiles": [
+            4,
+            0
+          ],
+          "opaquePairs": 768,
+          "informativePairs": 768,
+          "exactPairs": 512,
+          "informativeExactPairs": 512,
+          "patternPairs": 512,
+          "nearNonExactPairs": 0,
+          "exactFraction": 0.666667,
+          "patternFraction": 0.666667,
+          "patternFractionOfOpaquePairs": 0.666667
+        },
+        {
+          "offsetTiles": [
+            0,
+            4
+          ],
+          "opaquePairs": 768,
+          "informativePairs": 768,
+          "exactPairs": 485,
+          "informativeExactPairs": 485,
+          "patternPairs": 485,
+          "nearNonExactPairs": 0,
+          "exactFraction": 0.63151,
+          "patternFraction": 0.63151,
+          "patternFractionOfOpaquePairs": 0.63151
+        }
+      ],
+      "edgeSegmentsChecked": 1920,
+      "gridCandidates": 0,
+      "quadrants": [
+        {
+          "origin": [
+            0,
+            0
+          ],
+          "width": 512,
+          "height": 512,
+          "tileSize": 32,
+          "cols": 16,
+          "rows": 16,
+          "repetition": {
+            "opaqueCells": 256,
+            "informativeCells": 256,
+            "lowContrastCells": 0,
+            "offsets": [
+              {
+                "offsetTiles": [
+                  1,
+                  0
+                ],
+                "opaquePairs": 240,
+                "informativePairs": 240,
+                "exactPairs": 189,
+                "exactFraction": 0.7875,
+                "informativeExactPairs": 189,
+                "patternPairs": 190,
+                "patternFraction": 0.791667,
+                "patternFractionOfOpaquePairs": 0.791667,
+                "nearNonExactPairs": 1
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  1
+                ],
+                "opaquePairs": 240,
+                "informativePairs": 240,
+                "exactPairs": 189,
+                "exactFraction": 0.7875,
+                "informativeExactPairs": 189,
+                "patternPairs": 189,
+                "patternFraction": 0.7875,
+                "patternFractionOfOpaquePairs": 0.7875,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  2,
+                  0
+                ],
+                "opaquePairs": 224,
+                "informativePairs": 224,
+                "exactPairs": 162,
+                "exactFraction": 0.723214,
+                "informativeExactPairs": 162,
+                "patternPairs": 162,
+                "patternFraction": 0.723214,
+                "patternFractionOfOpaquePairs": 0.723214,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  2
+                ],
+                "opaquePairs": 224,
+                "informativePairs": 224,
+                "exactPairs": 162,
+                "exactFraction": 0.723214,
+                "informativeExactPairs": 162,
+                "patternPairs": 162,
+                "patternFraction": 0.723214,
+                "patternFractionOfOpaquePairs": 0.723214,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  4,
+                  0
+                ],
+                "opaquePairs": 192,
+                "informativePairs": 192,
+                "exactPairs": 117,
+                "exactFraction": 0.609375,
+                "informativeExactPairs": 117,
+                "patternPairs": 117,
+                "patternFraction": 0.609375,
+                "patternFractionOfOpaquePairs": 0.609375,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  4
+                ],
+                "opaquePairs": 192,
+                "informativePairs": 192,
+                "exactPairs": 117,
+                "exactFraction": 0.609375,
+                "informativeExactPairs": 117,
+                "patternPairs": 117,
+                "patternFraction": 0.609375,
+                "patternFractionOfOpaquePairs": 0.609375,
+                "nearNonExactPairs": 0
+              }
+            ]
+          },
+          "gridEdgeCandidates": {
+            "segmentsChecked": 480,
+            "segmentsSkipped": 0,
+            "candidateSegments": 0,
+            "examples": []
+          },
+          "scope": "opaque-aligned-raster; candidates-only; not semantic/atlas-seam validation"
+        },
+        {
+          "origin": [
+            512,
+            0
+          ],
+          "width": 512,
+          "height": 512,
+          "tileSize": 32,
+          "cols": 16,
+          "rows": 16,
+          "repetition": {
+            "opaqueCells": 256,
+            "informativeCells": 256,
+            "lowContrastCells": 0,
+            "offsets": [
+              {
+                "offsetTiles": [
+                  1,
+                  0
+                ],
+                "opaquePairs": 240,
+                "informativePairs": 240,
+                "exactPairs": 177,
+                "exactFraction": 0.7375,
+                "informativeExactPairs": 177,
+                "patternPairs": 177,
+                "patternFraction": 0.7375,
+                "patternFractionOfOpaquePairs": 0.7375,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  1
+                ],
+                "opaquePairs": 240,
+                "informativePairs": 240,
+                "exactPairs": 186,
+                "exactFraction": 0.775,
+                "informativeExactPairs": 186,
+                "patternPairs": 186,
+                "patternFraction": 0.775,
+                "patternFractionOfOpaquePairs": 0.775,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  2,
+                  0
+                ],
+                "opaquePairs": 224,
+                "informativePairs": 224,
+                "exactPairs": 151,
+                "exactFraction": 0.674107,
+                "informativeExactPairs": 151,
+                "patternPairs": 151,
+                "patternFraction": 0.674107,
+                "patternFractionOfOpaquePairs": 0.674107,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  2
+                ],
+                "opaquePairs": 224,
+                "informativePairs": 224,
+                "exactPairs": 160,
+                "exactFraction": 0.714286,
+                "informativeExactPairs": 160,
+                "patternPairs": 160,
+                "patternFraction": 0.714286,
+                "patternFractionOfOpaquePairs": 0.714286,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  4,
+                  0
+                ],
+                "opaquePairs": 192,
+                "informativePairs": 192,
+                "exactPairs": 117,
+                "exactFraction": 0.609375,
+                "informativeExactPairs": 117,
+                "patternPairs": 117,
+                "patternFraction": 0.609375,
+                "patternFractionOfOpaquePairs": 0.609375,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  4
+                ],
+                "opaquePairs": 192,
+                "informativePairs": 192,
+                "exactPairs": 120,
+                "exactFraction": 0.625,
+                "informativeExactPairs": 120,
+                "patternPairs": 120,
+                "patternFraction": 0.625,
+                "patternFractionOfOpaquePairs": 0.625,
+                "nearNonExactPairs": 0
+              }
+            ]
+          },
+          "gridEdgeCandidates": {
+            "segmentsChecked": 480,
+            "segmentsSkipped": 0,
+            "candidateSegments": 0,
+            "examples": []
+          },
+          "scope": "opaque-aligned-raster; candidates-only; not semantic/atlas-seam validation"
+        },
+        {
+          "origin": [
+            0,
+            512
+          ],
+          "width": 512,
+          "height": 512,
+          "tileSize": 32,
+          "cols": 16,
+          "rows": 16,
+          "repetition": {
+            "opaqueCells": 256,
+            "informativeCells": 256,
+            "lowContrastCells": 0,
+            "offsets": [
+              {
+                "offsetTiles": [
+                  1,
+                  0
+                ],
+                "opaquePairs": 240,
+                "informativePairs": 240,
+                "exactPairs": 177,
+                "exactFraction": 0.7375,
+                "informativeExactPairs": 177,
+                "patternPairs": 177,
+                "patternFraction": 0.7375,
+                "patternFractionOfOpaquePairs": 0.7375,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  1
+                ],
+                "opaquePairs": 240,
+                "informativePairs": 240,
+                "exactPairs": 185,
+                "exactFraction": 0.770833,
+                "informativeExactPairs": 185,
+                "patternPairs": 185,
+                "patternFraction": 0.770833,
+                "patternFractionOfOpaquePairs": 0.770833,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  2,
+                  0
+                ],
+                "opaquePairs": 224,
+                "informativePairs": 224,
+                "exactPairs": 143,
+                "exactFraction": 0.638393,
+                "informativeExactPairs": 143,
+                "patternPairs": 143,
+                "patternFraction": 0.638393,
+                "patternFractionOfOpaquePairs": 0.638393,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  2
+                ],
+                "opaquePairs": 224,
+                "informativePairs": 224,
+                "exactPairs": 155,
+                "exactFraction": 0.691964,
+                "informativeExactPairs": 155,
+                "patternPairs": 155,
+                "patternFraction": 0.691964,
+                "patternFractionOfOpaquePairs": 0.691964,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  4,
+                  0
+                ],
+                "opaquePairs": 192,
+                "informativePairs": 192,
+                "exactPairs": 102,
+                "exactFraction": 0.53125,
+                "informativeExactPairs": 102,
+                "patternPairs": 102,
+                "patternFraction": 0.53125,
+                "patternFractionOfOpaquePairs": 0.53125,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  4
+                ],
+                "opaquePairs": 192,
+                "informativePairs": 192,
+                "exactPairs": 116,
+                "exactFraction": 0.604167,
+                "informativeExactPairs": 116,
+                "patternPairs": 116,
+                "patternFraction": 0.604167,
+                "patternFractionOfOpaquePairs": 0.604167,
+                "nearNonExactPairs": 0
+              }
+            ]
+          },
+          "gridEdgeCandidates": {
+            "segmentsChecked": 480,
+            "segmentsSkipped": 0,
+            "candidateSegments": 0,
+            "examples": []
+          },
+          "scope": "opaque-aligned-raster; candidates-only; not semantic/atlas-seam validation"
+        },
+        {
+          "origin": [
+            512,
+            512
+          ],
+          "width": 512,
+          "height": 512,
+          "tileSize": 32,
+          "cols": 16,
+          "rows": 16,
+          "repetition": {
+            "opaqueCells": 256,
+            "informativeCells": 256,
+            "lowContrastCells": 0,
+            "offsets": [
+              {
+                "offsetTiles": [
+                  1,
+                  0
+                ],
+                "opaquePairs": 240,
+                "informativePairs": 240,
+                "exactPairs": 225,
+                "exactFraction": 0.9375,
+                "informativeExactPairs": 225,
+                "patternPairs": 226,
+                "patternFraction": 0.941667,
+                "patternFractionOfOpaquePairs": 0.941667,
+                "nearNonExactPairs": 1
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  1
+                ],
+                "opaquePairs": 240,
+                "informativePairs": 240,
+                "exactPairs": 180,
+                "exactFraction": 0.75,
+                "informativeExactPairs": 180,
+                "patternPairs": 180,
+                "patternFraction": 0.75,
+                "patternFractionOfOpaquePairs": 0.75,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  2,
+                  0
+                ],
+                "opaquePairs": 224,
+                "informativePairs": 224,
+                "exactPairs": 208,
+                "exactFraction": 0.928571,
+                "informativeExactPairs": 208,
+                "patternPairs": 209,
+                "patternFraction": 0.933036,
+                "patternFractionOfOpaquePairs": 0.933036,
+                "nearNonExactPairs": 1
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  2
+                ],
+                "opaquePairs": 224,
+                "informativePairs": 224,
+                "exactPairs": 164,
+                "exactFraction": 0.732143,
+                "informativeExactPairs": 164,
+                "patternPairs": 164,
+                "patternFraction": 0.732143,
+                "patternFractionOfOpaquePairs": 0.732143,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  4,
+                  0
+                ],
+                "opaquePairs": 192,
+                "informativePairs": 192,
+                "exactPairs": 176,
+                "exactFraction": 0.916667,
+                "informativeExactPairs": 176,
+                "patternPairs": 176,
+                "patternFraction": 0.916667,
+                "patternFractionOfOpaquePairs": 0.916667,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  4
+                ],
+                "opaquePairs": 192,
+                "informativePairs": 192,
+                "exactPairs": 132,
+                "exactFraction": 0.6875,
+                "informativeExactPairs": 132,
+                "patternPairs": 132,
+                "patternFraction": 0.6875,
+                "patternFractionOfOpaquePairs": 0.6875,
+                "nearNonExactPairs": 0
+              }
+            ]
+          },
+          "gridEdgeCandidates": {
+            "segmentsChecked": 480,
+            "segmentsSkipped": 0,
+            "candidateSegments": 0,
+            "examples": []
+          },
+          "scope": "opaque-aligned-raster; candidates-only; not semantic/atlas-seam validation"
+        }
+      ]
+    },
+    {
+      "source": "sample/asset-production-pro/pilot11-quiet-materials/stone-gravel-large-varied.png",
+      "sourceSha256": "aa6e237956c8b2a9bb1e838aefc58b79d88ae7ab8ae7f45c3b21223d937c5c79",
+      "width": 1024,
+      "height": 1024,
+      "nativeTileSize": 32,
+      "cropCoveragePixels": 1048576,
+      "cropBoundaryNote": "pairs/segments crossing 512-pixel quadrant borders are not evaluated",
+      "offsets": [
+        {
+          "offsetTiles": [
+            1,
+            0
+          ],
+          "opaquePairs": 960,
+          "informativePairs": 960,
+          "exactPairs": 222,
+          "informativeExactPairs": 222,
+          "patternPairs": 224,
+          "nearNonExactPairs": 2,
+          "exactFraction": 0.23125,
+          "patternFraction": 0.233333,
+          "patternFractionOfOpaquePairs": 0.233333
+        },
+        {
+          "offsetTiles": [
+            0,
+            1
+          ],
+          "opaquePairs": 960,
+          "informativePairs": 960,
+          "exactPairs": 227,
+          "informativeExactPairs": 227,
+          "patternPairs": 227,
+          "nearNonExactPairs": 0,
+          "exactFraction": 0.236458,
+          "patternFraction": 0.236458,
+          "patternFractionOfOpaquePairs": 0.236458
+        },
+        {
+          "offsetTiles": [
+            2,
+            0
+          ],
+          "opaquePairs": 896,
+          "informativePairs": 896,
+          "exactPairs": 351,
+          "informativeExactPairs": 351,
+          "patternPairs": 352,
+          "nearNonExactPairs": 1,
+          "exactFraction": 0.391741,
+          "patternFraction": 0.392857,
+          "patternFractionOfOpaquePairs": 0.392857
+        },
+        {
+          "offsetTiles": [
+            0,
+            2
+          ],
+          "opaquePairs": 896,
+          "informativePairs": 896,
+          "exactPairs": 303,
+          "informativeExactPairs": 303,
+          "patternPairs": 303,
+          "nearNonExactPairs": 0,
+          "exactFraction": 0.33817,
+          "patternFraction": 0.33817,
+          "patternFractionOfOpaquePairs": 0.33817
+        },
+        {
+          "offsetTiles": [
+            4,
+            0
+          ],
+          "opaquePairs": 768,
+          "informativePairs": 768,
+          "exactPairs": 255,
+          "informativeExactPairs": 255,
+          "patternPairs": 255,
+          "nearNonExactPairs": 0,
+          "exactFraction": 0.332031,
+          "patternFraction": 0.332031,
+          "patternFractionOfOpaquePairs": 0.332031
+        },
+        {
+          "offsetTiles": [
+            0,
+            4
+          ],
+          "opaquePairs": 768,
+          "informativePairs": 768,
+          "exactPairs": 204,
+          "informativeExactPairs": 204,
+          "patternPairs": 204,
+          "nearNonExactPairs": 0,
+          "exactFraction": 0.265625,
+          "patternFraction": 0.265625,
+          "patternFractionOfOpaquePairs": 0.265625
+        }
+      ],
+      "edgeSegmentsChecked": 1920,
+      "gridCandidates": 0,
+      "quadrants": [
+        {
+          "origin": [
+            0,
+            0
+          ],
+          "width": 512,
+          "height": 512,
+          "tileSize": 32,
+          "cols": 16,
+          "rows": 16,
+          "repetition": {
+            "opaqueCells": 256,
+            "informativeCells": 256,
+            "lowContrastCells": 0,
+            "offsets": [
+              {
+                "offsetTiles": [
+                  1,
+                  0
+                ],
+                "opaquePairs": 240,
+                "informativePairs": 240,
+                "exactPairs": 41,
+                "exactFraction": 0.170833,
+                "informativeExactPairs": 41,
+                "patternPairs": 42,
+                "patternFraction": 0.175,
+                "patternFractionOfOpaquePairs": 0.175,
+                "nearNonExactPairs": 1
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  1
+                ],
+                "opaquePairs": 240,
+                "informativePairs": 240,
+                "exactPairs": 56,
+                "exactFraction": 0.233333,
+                "informativeExactPairs": 56,
+                "patternPairs": 56,
+                "patternFraction": 0.233333,
+                "patternFractionOfOpaquePairs": 0.233333,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  2,
+                  0
+                ],
+                "opaquePairs": 224,
+                "informativePairs": 224,
+                "exactPairs": 91,
+                "exactFraction": 0.40625,
+                "informativeExactPairs": 91,
+                "patternPairs": 91,
+                "patternFraction": 0.40625,
+                "patternFractionOfOpaquePairs": 0.40625,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  2
+                ],
+                "opaquePairs": 224,
+                "informativePairs": 224,
+                "exactPairs": 76,
+                "exactFraction": 0.339286,
+                "informativeExactPairs": 76,
+                "patternPairs": 76,
+                "patternFraction": 0.339286,
+                "patternFractionOfOpaquePairs": 0.339286,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  4,
+                  0
+                ],
+                "opaquePairs": 192,
+                "informativePairs": 192,
+                "exactPairs": 55,
+                "exactFraction": 0.286458,
+                "informativeExactPairs": 55,
+                "patternPairs": 55,
+                "patternFraction": 0.286458,
+                "patternFractionOfOpaquePairs": 0.286458,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  4
+                ],
+                "opaquePairs": 192,
+                "informativePairs": 192,
+                "exactPairs": 48,
+                "exactFraction": 0.25,
+                "informativeExactPairs": 48,
+                "patternPairs": 48,
+                "patternFraction": 0.25,
+                "patternFractionOfOpaquePairs": 0.25,
+                "nearNonExactPairs": 0
+              }
+            ]
+          },
+          "gridEdgeCandidates": {
+            "segmentsChecked": 480,
+            "segmentsSkipped": 0,
+            "candidateSegments": 0,
+            "examples": []
+          },
+          "scope": "opaque-aligned-raster; candidates-only; not semantic/atlas-seam validation"
+        },
+        {
+          "origin": [
+            512,
+            0
+          ],
+          "width": 512,
+          "height": 512,
+          "tileSize": 32,
+          "cols": 16,
+          "rows": 16,
+          "repetition": {
+            "opaqueCells": 256,
+            "informativeCells": 256,
+            "lowContrastCells": 0,
+            "offsets": [
+              {
+                "offsetTiles": [
+                  1,
+                  0
+                ],
+                "opaquePairs": 240,
+                "informativePairs": 240,
+                "exactPairs": 56,
+                "exactFraction": 0.233333,
+                "informativeExactPairs": 56,
+                "patternPairs": 56,
+                "patternFraction": 0.233333,
+                "patternFractionOfOpaquePairs": 0.233333,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  1
+                ],
+                "opaquePairs": 240,
+                "informativePairs": 240,
+                "exactPairs": 63,
+                "exactFraction": 0.2625,
+                "informativeExactPairs": 63,
+                "patternPairs": 63,
+                "patternFraction": 0.2625,
+                "patternFractionOfOpaquePairs": 0.2625,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  2,
+                  0
+                ],
+                "opaquePairs": 224,
+                "informativePairs": 224,
+                "exactPairs": 67,
+                "exactFraction": 0.299107,
+                "informativeExactPairs": 67,
+                "patternPairs": 67,
+                "patternFraction": 0.299107,
+                "patternFractionOfOpaquePairs": 0.299107,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  2
+                ],
+                "opaquePairs": 224,
+                "informativePairs": 224,
+                "exactPairs": 70,
+                "exactFraction": 0.3125,
+                "informativeExactPairs": 70,
+                "patternPairs": 70,
+                "patternFraction": 0.3125,
+                "patternFractionOfOpaquePairs": 0.3125,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  4,
+                  0
+                ],
+                "opaquePairs": 192,
+                "informativePairs": 192,
+                "exactPairs": 42,
+                "exactFraction": 0.21875,
+                "informativeExactPairs": 42,
+                "patternPairs": 42,
+                "patternFraction": 0.21875,
+                "patternFractionOfOpaquePairs": 0.21875,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  4
+                ],
+                "opaquePairs": 192,
+                "informativePairs": 192,
+                "exactPairs": 57,
+                "exactFraction": 0.296875,
+                "informativeExactPairs": 57,
+                "patternPairs": 57,
+                "patternFraction": 0.296875,
+                "patternFractionOfOpaquePairs": 0.296875,
+                "nearNonExactPairs": 0
+              }
+            ]
+          },
+          "gridEdgeCandidates": {
+            "segmentsChecked": 480,
+            "segmentsSkipped": 0,
+            "candidateSegments": 0,
+            "examples": []
+          },
+          "scope": "opaque-aligned-raster; candidates-only; not semantic/atlas-seam validation"
+        },
+        {
+          "origin": [
+            0,
+            512
+          ],
+          "width": 512,
+          "height": 512,
+          "tileSize": 32,
+          "cols": 16,
+          "rows": 16,
+          "repetition": {
+            "opaqueCells": 256,
+            "informativeCells": 256,
+            "lowContrastCells": 0,
+            "offsets": [
+              {
+                "offsetTiles": [
+                  1,
+                  0
+                ],
+                "opaquePairs": 240,
+                "informativePairs": 240,
+                "exactPairs": 44,
+                "exactFraction": 0.183333,
+                "informativeExactPairs": 44,
+                "patternPairs": 44,
+                "patternFraction": 0.183333,
+                "patternFractionOfOpaquePairs": 0.183333,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  1
+                ],
+                "opaquePairs": 240,
+                "informativePairs": 240,
+                "exactPairs": 53,
+                "exactFraction": 0.220833,
+                "informativeExactPairs": 53,
+                "patternPairs": 53,
+                "patternFraction": 0.220833,
+                "patternFractionOfOpaquePairs": 0.220833,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  2,
+                  0
+                ],
+                "opaquePairs": 224,
+                "informativePairs": 224,
+                "exactPairs": 74,
+                "exactFraction": 0.330357,
+                "informativeExactPairs": 74,
+                "patternPairs": 74,
+                "patternFraction": 0.330357,
+                "patternFractionOfOpaquePairs": 0.330357,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  2
+                ],
+                "opaquePairs": 224,
+                "informativePairs": 224,
+                "exactPairs": 80,
+                "exactFraction": 0.357143,
+                "informativeExactPairs": 80,
+                "patternPairs": 80,
+                "patternFraction": 0.357143,
+                "patternFractionOfOpaquePairs": 0.357143,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  4,
+                  0
+                ],
+                "opaquePairs": 192,
+                "informativePairs": 192,
+                "exactPairs": 56,
+                "exactFraction": 0.291667,
+                "informativeExactPairs": 56,
+                "patternPairs": 56,
+                "patternFraction": 0.291667,
+                "patternFractionOfOpaquePairs": 0.291667,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  4
+                ],
+                "opaquePairs": 192,
+                "informativePairs": 192,
+                "exactPairs": 49,
+                "exactFraction": 0.255208,
+                "informativeExactPairs": 49,
+                "patternPairs": 49,
+                "patternFraction": 0.255208,
+                "patternFractionOfOpaquePairs": 0.255208,
+                "nearNonExactPairs": 0
+              }
+            ]
+          },
+          "gridEdgeCandidates": {
+            "segmentsChecked": 480,
+            "segmentsSkipped": 0,
+            "candidateSegments": 0,
+            "examples": []
+          },
+          "scope": "opaque-aligned-raster; candidates-only; not semantic/atlas-seam validation"
+        },
+        {
+          "origin": [
+            512,
+            512
+          ],
+          "width": 512,
+          "height": 512,
+          "tileSize": 32,
+          "cols": 16,
+          "rows": 16,
+          "repetition": {
+            "opaqueCells": 256,
+            "informativeCells": 256,
+            "lowContrastCells": 0,
+            "offsets": [
+              {
+                "offsetTiles": [
+                  1,
+                  0
+                ],
+                "opaquePairs": 240,
+                "informativePairs": 240,
+                "exactPairs": 81,
+                "exactFraction": 0.3375,
+                "informativeExactPairs": 81,
+                "patternPairs": 82,
+                "patternFraction": 0.341667,
+                "patternFractionOfOpaquePairs": 0.341667,
+                "nearNonExactPairs": 1
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  1
+                ],
+                "opaquePairs": 240,
+                "informativePairs": 240,
+                "exactPairs": 55,
+                "exactFraction": 0.229167,
+                "informativeExactPairs": 55,
+                "patternPairs": 55,
+                "patternFraction": 0.229167,
+                "patternFractionOfOpaquePairs": 0.229167,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  2,
+                  0
+                ],
+                "opaquePairs": 224,
+                "informativePairs": 224,
+                "exactPairs": 119,
+                "exactFraction": 0.53125,
+                "informativeExactPairs": 119,
+                "patternPairs": 120,
+                "patternFraction": 0.535714,
+                "patternFractionOfOpaquePairs": 0.535714,
+                "nearNonExactPairs": 1
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  2
+                ],
+                "opaquePairs": 224,
+                "informativePairs": 224,
+                "exactPairs": 77,
+                "exactFraction": 0.34375,
+                "informativeExactPairs": 77,
+                "patternPairs": 77,
+                "patternFraction": 0.34375,
+                "patternFractionOfOpaquePairs": 0.34375,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  4,
+                  0
+                ],
+                "opaquePairs": 192,
+                "informativePairs": 192,
+                "exactPairs": 102,
+                "exactFraction": 0.53125,
+                "informativeExactPairs": 102,
+                "patternPairs": 102,
+                "patternFraction": 0.53125,
+                "patternFractionOfOpaquePairs": 0.53125,
+                "nearNonExactPairs": 0
+              },
+              {
+                "offsetTiles": [
+                  0,
+                  4
+                ],
+                "opaquePairs": 192,
+                "informativePairs": 192,
+                "exactPairs": 50,
+                "exactFraction": 0.260417,
+                "informativeExactPairs": 50,
+                "patternPairs": 50,
+                "patternFraction": 0.260417,
+                "patternFractionOfOpaquePairs": 0.260417,
+                "nearNonExactPairs": 0
+              }
+            ]
+          },
+          "gridEdgeCandidates": {
+            "segmentsChecked": 480,
+            "segmentsSkipped": 0,
+            "candidateSegments": 0,
+            "examples": []
+          },
+          "scope": "opaque-aligned-raster; candidates-only; not semantic/atlas-seam validation"
+        }
+      ]
+    }
+  ],
+  "controlled": {
+    "inputs": {
+      "sources": [
+        {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/soil-sand-large-varied.png",
+          "sha256": "c07014a9dc875d796b8e957b34c442c95fd8ee6382044c3097d75ea0268e852d"
+        },
+        {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/quiet-soil-a.png",
+          "sha256": "82027ef9783398917e01484e6a28c89c950823a086cb6e9582d863fe52f0c849"
+        }
+      ],
+      "brightnessSplit": {
+        "operation": "clip(RGB+50) on x>=256",
+        "expectedBoundarySegments": 16
+      },
+      "subtleSplit": {
+        "operation": "clip(RGB+12) on x>=256",
+        "expectedBoundarySegments": 16
+      },
+      "nearClone": {
+        "operation": "repeat native tile then unique 1\u201316 red-channel increments at each center"
+      }
+    },
+    "reports": {
+      "native": {
+        "width": 512,
+        "height": 512,
+        "tileSize": 32,
+        "cols": 16,
+        "rows": 16,
+        "repetition": {
+          "opaqueCells": 256,
+          "informativeCells": 154,
+          "lowContrastCells": 102,
+          "offsets": [
+            {
+              "offsetTiles": [
+                1,
+                0
+              ],
+              "opaquePairs": 240,
+              "informativePairs": 69,
+              "exactPairs": 41,
+              "exactFraction": 0.170833,
+              "informativeExactPairs": 23,
+              "patternPairs": 23,
+              "patternFraction": 0.333333,
+              "patternFractionOfOpaquePairs": 0.095833,
+              "nearNonExactPairs": 0
+            },
+            {
+              "offsetTiles": [
+                0,
+                1
+              ],
+              "opaquePairs": 240,
+              "informativePairs": 76,
+              "exactPairs": 56,
+              "exactFraction": 0.233333,
+              "informativeExactPairs": 29,
+              "patternPairs": 29,
+              "patternFraction": 0.381579,
+              "patternFractionOfOpaquePairs": 0.120833,
+              "nearNonExactPairs": 0
+            },
+            {
+              "offsetTiles": [
+                2,
+                0
+              ],
+              "opaquePairs": 224,
+              "informativePairs": 91,
+              "exactPairs": 91,
+              "exactFraction": 0.40625,
+              "informativeExactPairs": 46,
+              "patternPairs": 46,
+              "patternFraction": 0.505495,
+              "patternFractionOfOpaquePairs": 0.205357,
+              "nearNonExactPairs": 0
+            },
+            {
+              "offsetTiles": [
+                0,
+                2
+              ],
+              "opaquePairs": 224,
+              "informativePairs": 82,
+              "exactPairs": 76,
+              "exactFraction": 0.339286,
+              "informativeExactPairs": 40,
+              "patternPairs": 40,
+              "patternFraction": 0.487805,
+              "patternFractionOfOpaquePairs": 0.178571,
+              "nearNonExactPairs": 0
+            },
+            {
+              "offsetTiles": [
+                4,
+                0
+              ],
+              "opaquePairs": 192,
+              "informativePairs": 70,
+              "exactPairs": 55,
+              "exactFraction": 0.286458,
+              "informativeExactPairs": 27,
+              "patternPairs": 27,
+              "patternFraction": 0.385714,
+              "patternFractionOfOpaquePairs": 0.140625,
+              "nearNonExactPairs": 0
+            },
+            {
+              "offsetTiles": [
+                0,
+                4
+              ],
+              "opaquePairs": 192,
+              "informativePairs": 66,
+              "exactPairs": 48,
+              "exactFraction": 0.25,
+              "informativeExactPairs": 24,
+              "patternPairs": 24,
+              "patternFraction": 0.363636,
+              "patternFractionOfOpaquePairs": 0.125,
+              "nearNonExactPairs": 0
+            }
+          ]
+        },
+        "gridEdgeCandidates": {
+          "segmentsChecked": 480,
+          "segmentsSkipped": 0,
+          "candidateSegments": 0,
+          "examples": []
+        },
+        "scope": "opaque-aligned-raster; candidates-only; not semantic/atlas-seam validation"
+      },
+      "brightnessSplit": {
+        "width": 512,
+        "height": 512,
+        "tileSize": 32,
+        "cols": 16,
+        "rows": 16,
+        "repetition": {
+          "opaqueCells": 256,
+          "informativeCells": 154,
+          "lowContrastCells": 102,
+          "offsets": [
+            {
+              "offsetTiles": [
+                1,
+                0
+              ],
+              "opaquePairs": 240,
+              "informativePairs": 69,
+              "exactPairs": 37,
+              "exactFraction": 0.154167,
+              "informativeExactPairs": 21,
+              "patternPairs": 21,
+              "patternFraction": 0.304348,
+              "patternFractionOfOpaquePairs": 0.0875,
+              "nearNonExactPairs": 0
+            },
+            {
+              "offsetTiles": [
+                0,
+                1
+              ],
+              "opaquePairs": 240,
+              "informativePairs": 76,
+              "exactPairs": 56,
+              "exactFraction": 0.233333,
+              "informativeExactPairs": 29,
+              "patternPairs": 29,
+              "patternFraction": 0.381579,
+              "patternFractionOfOpaquePairs": 0.120833,
+              "nearNonExactPairs": 0
+            },
+            {
+              "offsetTiles": [
+                2,
+                0
+              ],
+              "opaquePairs": 224,
+              "informativePairs": 91,
+              "exactPairs": 80,
+              "exactFraction": 0.357143,
+              "informativeExactPairs": 40,
+              "patternPairs": 40,
+              "patternFraction": 0.43956,
+              "patternFractionOfOpaquePairs": 0.178571,
+              "nearNonExactPairs": 0
+            },
+            {
+              "offsetTiles": [
+                0,
+                2
+              ],
+              "opaquePairs": 224,
+              "informativePairs": 82,
+              "exactPairs": 76,
+              "exactFraction": 0.339286,
+              "informativeExactPairs": 40,
+              "patternPairs": 40,
+              "patternFraction": 0.487805,
+              "patternFractionOfOpaquePairs": 0.178571,
+              "nearNonExactPairs": 0
+            },
+            {
+              "offsetTiles": [
+                4,
+                0
+              ],
+              "opaquePairs": 192,
+              "informativePairs": 70,
+              "exactPairs": 42,
+              "exactFraction": 0.21875,
+              "informativeExactPairs": 21,
+              "patternPairs": 21,
+              "patternFraction": 0.3,
+              "patternFractionOfOpaquePairs": 0.109375,
+              "nearNonExactPairs": 0
+            },
+            {
+              "offsetTiles": [
+                0,
+                4
+              ],
+              "opaquePairs": 192,
+              "informativePairs": 66,
+              "exactPairs": 48,
+              "exactFraction": 0.25,
+              "informativeExactPairs": 24,
+              "patternPairs": 24,
+              "patternFraction": 0.363636,
+              "patternFractionOfOpaquePairs": 0.125,
+              "nearNonExactPairs": 0
+            }
+          ]
+        },
+        "gridEdgeCandidates": {
+          "segmentsChecked": 480,
+          "segmentsSkipped": 0,
+          "candidateSegments": 16,
+          "examples": [
+            {
+              "axis": "vertical",
+              "cell": [
+                8,
+                0
+              ],
+              "gridPixel": 256,
+              "alongPixel": 0,
+              "sampledPixels": 32,
+              "excessFraction": 1.0,
+              "meanJump": 50.0,
+              "localMeanJump": 0.0,
+              "meanExcess": 50.0
+            },
+            {
+              "axis": "vertical",
+              "cell": [
+                8,
+                1
+              ],
+              "gridPixel": 256,
+              "alongPixel": 32,
+              "sampledPixels": 32,
+              "excessFraction": 1.0,
+              "meanJump": 50.0,
+              "localMeanJump": 0.0,
+              "meanExcess": 50.0
+            },
+            {
+              "axis": "vertical",
+              "cell": [
+                8,
+                2
+              ],
+              "gridPixel": 256,
+              "alongPixel": 64,
+              "sampledPixels": 32,
+              "excessFraction": 1.0,
+              "meanJump": 50.0,
+              "localMeanJump": 0.0,
+              "meanExcess": 50.0
+            },
+            {
+              "axis": "vertical",
+              "cell": [
+                8,
+                3
+              ],
+              "gridPixel": 256,
+              "alongPixel": 96,
+              "sampledPixels": 32,
+              "excessFraction": 1.0,
+              "meanJump": 50.0,
+              "localMeanJump": 0.0,
+              "meanExcess": 50.0
+            },
+            {
+              "axis": "vertical",
+              "cell": [
+                8,
+                5
+              ],
+              "gridPixel": 256,
+              "alongPixel": 160,
+              "sampledPixels": 32,
+              "excessFraction": 1.0,
+              "meanJump": 50.0,
+              "localMeanJump": 0.0,
+              "meanExcess": 50.0
+            },
+            {
+              "axis": "vertical",
+              "cell": [
+                8,
+                6
+              ],
+              "gridPixel": 256,
+              "alongPixel": 192,
+              "sampledPixels": 32,
+              "excessFraction": 1.0,
+              "meanJump": 50.0,
+              "localMeanJump": 0.0,
+              "meanExcess": 50.0
+            },
+            {
+              "axis": "vertical",
+              "cell": [
+                8,
+                7
+              ],
+              "gridPixel": 256,
+              "alongPixel": 224,
+              "sampledPixels": 32,
+              "excessFraction": 1.0,
+              "meanJump": 50.0,
+              "localMeanJump": 0.0,
+              "meanExcess": 50.0
+            },
+            {
+              "axis": "vertical",
+              "cell": [
+                8,
+                8
+              ],
+              "gridPixel": 256,
+              "alongPixel": 256,
+              "sampledPixels": 32,
+              "excessFraction": 1.0,
+              "meanJump": 50.0,
+              "localMeanJump": 0.0,
+              "meanExcess": 50.0
+            },
+            {
+              "axis": "vertical",
+              "cell": [
+                8,
+                9
+              ],
+              "gridPixel": 256,
+              "alongPixel": 288,
+              "sampledPixels": 32,
+              "excessFraction": 1.0,
+              "meanJump": 50.0,
+              "localMeanJump": 0.0,
+              "meanExcess": 50.0
+            },
+            {
+              "axis": "vertical",
+              "cell": [
+                8,
+                10
+              ],
+              "gridPixel": 256,
+              "alongPixel": 320,
+              "sampledPixels": 32,
+              "excessFraction": 1.0,
+              "meanJump": 50.0,
+              "localMeanJump": 0.0,
+              "meanExcess": 50.0
+            },
+            {
+              "axis": "vertical",
+              "cell": [
+                8,
+                11
+              ],
+              "gridPixel": 256,
+              "alongPixel": 352,
+              "sampledPixels": 32,
+              "excessFraction": 1.0,
+              "meanJump": 50.0,
+              "localMeanJump": 0.0,
+              "meanExcess": 50.0
+            },
+            {
+              "axis": "vertical",
+              "cell": [
+                8,
+                12
+              ],
+              "gridPixel": 256,
+              "alongPixel": 384,
+              "sampledPixels": 32,
+              "excessFraction": 1.0,
+              "meanJump": 50.0,
+              "localMeanJump": 0.0,
+              "meanExcess": 50.0
+            }
+          ]
+        },
+        "scope": "opaque-aligned-raster; candidates-only; not semantic/atlas-seam validation"
+      },
+      "subtleSplit": {
+        "width": 512,
+        "height": 512,
+        "tileSize": 32,
+        "cols": 16,
+        "rows": 16,
+        "repetition": {
+          "opaqueCells": 256,
+          "informativeCells": 154,
+          "lowContrastCells": 102,
+          "offsets": [
+            {
+              "offsetTiles": [
+                1,
+                0
+              ],
+              "opaquePairs": 240,
+              "informativePairs": 69,
+              "exactPairs": 37,
+              "exactFraction": 0.154167,
+              "informativeExactPairs": 21,
+              "patternPairs": 23,
+              "patternFraction": 0.333333,
+              "patternFractionOfOpaquePairs": 0.095833,
+              "nearNonExactPairs": 2
+            },
+            {
+              "offsetTiles": [
+                0,
+                1
+              ],
+              "opaquePairs": 240,
+              "informativePairs": 76,
+              "exactPairs": 56,
+              "exactFraction": 0.233333,
+              "informativeExactPairs": 29,
+              "patternPairs": 29,
+              "patternFraction": 0.381579,
+              "patternFractionOfOpaquePairs": 0.120833,
+              "nearNonExactPairs": 0
+            },
+            {
+              "offsetTiles": [
+                2,
+                0
+              ],
+              "opaquePairs": 224,
+              "informativePairs": 91,
+              "exactPairs": 80,
+              "exactFraction": 0.357143,
+              "informativeExactPairs": 40,
+              "patternPairs": 46,
+              "patternFraction": 0.505495,
+              "patternFractionOfOpaquePairs": 0.205357,
+              "nearNonExactPairs": 6
+            },
+            {
+              "offsetTiles": [
+                0,
+                2
+              ],
+              "opaquePairs": 224,
+              "informativePairs": 82,
+              "exactPairs": 76,
+              "exactFraction": 0.339286,
+              "informativeExactPairs": 40,
+              "patternPairs": 40,
+              "patternFraction": 0.487805,
+              "patternFractionOfOpaquePairs": 0.178571,
+              "nearNonExactPairs": 0
+            },
+            {
+              "offsetTiles": [
+                4,
+                0
+              ],
+              "opaquePairs": 192,
+              "informativePairs": 70,
+              "exactPairs": 42,
+              "exactFraction": 0.21875,
+              "informativeExactPairs": 21,
+              "patternPairs": 27,
+              "patternFraction": 0.385714,
+              "patternFractionOfOpaquePairs": 0.140625,
+              "nearNonExactPairs": 6
+            },
+            {
+              "offsetTiles": [
+                0,
+                4
+              ],
+              "opaquePairs": 192,
+              "informativePairs": 66,
+              "exactPairs": 48,
+              "exactFraction": 0.25,
+              "informativeExactPairs": 24,
+              "patternPairs": 24,
+              "patternFraction": 0.363636,
+              "patternFractionOfOpaquePairs": 0.125,
+              "nearNonExactPairs": 0
+            }
+          ]
+        },
+        "gridEdgeCandidates": {
+          "segmentsChecked": 480,
+          "segmentsSkipped": 0,
+          "candidateSegments": 16,
+          "examples": [
+            {
+              "axis": "vertical",
+              "cell": [
+                8,
+                0
+              ],
+              "gridPixel": 256,
+              "alongPixel": 0,
+              "sampledPixels": 32,
+              "excessFraction": 1.0,
+              "meanJump": 12.0,
+              "localMeanJump": 0.0,
+              "meanExcess": 12.0
+            },
+            {
+              "axis": "vertical",
+              "cell": [
+                8,
+                1
+              ],
+              "gridPixel": 256,
+              "alongPixel": 32,
+              "sampledPixels": 32,
+              "excessFraction": 1.0,
+              "meanJump": 12.0,
+              "localMeanJump": 0.0,
+              "meanExcess": 12.0
+            },
+            {
+              "axis": "vertical",
+              "cell": [
+                8,
+                2
+              ],
+              "gridPixel": 256,
+              "alongPixel": 64,
+              "sampledPixels": 32,
+              "excessFraction": 1.0,
+              "meanJump": 12.0,
+              "localMeanJump": 0.0,
+              "meanExcess": 12.0
+            },
+            {
+              "axis": "vertical",
+              "cell": [
+                8,
+                3
+              ],
+              "gridPixel": 256,
+              "alongPixel": 96,
+              "sampledPixels": 32,
+              "excessFraction": 1.0,
+              "meanJump": 12.0,
+              "localMeanJump": 0.0,
+              "meanExcess": 12.0
+            },
+            {
+              "axis": "vertical",
+              "cell": [
+                8,
+                5
+              ],
+              "gridPixel": 256,
+              "alongPixel": 160,
+              "sampledPixels": 32,
+              "excessFraction": 1.0,
+              "meanJump": 12.0,
+              "localMeanJump": 0.0,
+              "meanExcess": 12.0
+            },
+            {
+              "axis": "vertical",
+              "cell": [
+                8,
+                6
+              ],
+              "gridPixel": 256,
+              "alongPixel": 192,
+              "sampledPixels": 32,
+              "excessFraction": 1.0,
+              "meanJump": 12.0,
+              "localMeanJump": 0.0,
+              "meanExcess": 12.0
+            },
+            {
+              "axis": "vertical",
+              "cell": [
+                8,
+                7
+              ],
+              "gridPixel": 256,
+              "alongPixel": 224,
+              "sampledPixels": 32,
+              "excessFraction": 1.0,
+              "meanJump": 12.0,
+              "localMeanJump": 0.0,
+              "meanExcess": 12.0
+            },
+            {
+              "axis": "vertical",
+              "cell": [
+                8,
+                8
+              ],
+              "gridPixel": 256,
+              "alongPixel": 256,
+              "sampledPixels": 32,
+              "excessFraction": 1.0,
+              "meanJump": 12.0,
+              "localMeanJump": 0.0,
+              "meanExcess": 12.0
+            },
+            {
+              "axis": "vertical",
+              "cell": [
+                8,
+                9
+              ],
+              "gridPixel": 256,
+              "alongPixel": 288,
+              "sampledPixels": 32,
+              "excessFraction": 1.0,
+              "meanJump": 12.0,
+              "localMeanJump": 0.0,
+              "meanExcess": 12.0
+            },
+            {
+              "axis": "vertical",
+              "cell": [
+                8,
+                10
+              ],
+              "gridPixel": 256,
+              "alongPixel": 320,
+              "sampledPixels": 32,
+              "excessFraction": 1.0,
+              "meanJump": 12.0,
+              "localMeanJump": 0.0,
+              "meanExcess": 12.0
+            },
+            {
+              "axis": "vertical",
+              "cell": [
+                8,
+                11
+              ],
+              "gridPixel": 256,
+              "alongPixel": 352,
+              "sampledPixels": 32,
+              "excessFraction": 1.0,
+              "meanJump": 12.0,
+              "localMeanJump": 0.0,
+              "meanExcess": 12.0
+            },
+            {
+              "axis": "vertical",
+              "cell": [
+                8,
+                12
+              ],
+              "gridPixel": 256,
+              "alongPixel": 384,
+              "sampledPixels": 32,
+              "excessFraction": 1.0,
+              "meanJump": 12.0,
+              "localMeanJump": 0.0,
+              "meanExcess": 12.0
+            }
+          ]
+        },
+        "scope": "opaque-aligned-raster; candidates-only; not semantic/atlas-seam validation"
+      },
+      "nearClone": {
+        "width": 128,
+        "height": 128,
+        "tileSize": 32,
+        "cols": 4,
+        "rows": 4,
+        "repetition": {
+          "opaqueCells": 16,
+          "informativeCells": 16,
+          "lowContrastCells": 0,
+          "offsets": [
+            {
+              "offsetTiles": [
+                1,
+                0
+              ],
+              "opaquePairs": 12,
+              "informativePairs": 12,
+              "exactPairs": 0,
+              "exactFraction": 0.0,
+              "informativeExactPairs": 0,
+              "patternPairs": 12,
+              "patternFraction": 1.0,
+              "patternFractionOfOpaquePairs": 1.0,
+              "nearNonExactPairs": 12
+            },
+            {
+              "offsetTiles": [
+                0,
+                1
+              ],
+              "opaquePairs": 12,
+              "informativePairs": 12,
+              "exactPairs": 0,
+              "exactFraction": 0.0,
+              "informativeExactPairs": 0,
+              "patternPairs": 12,
+              "patternFraction": 1.0,
+              "patternFractionOfOpaquePairs": 1.0,
+              "nearNonExactPairs": 12
+            },
+            {
+              "offsetTiles": [
+                2,
+                0
+              ],
+              "opaquePairs": 8,
+              "informativePairs": 8,
+              "exactPairs": 0,
+              "exactFraction": 0.0,
+              "informativeExactPairs": 0,
+              "patternPairs": 8,
+              "patternFraction": 1.0,
+              "patternFractionOfOpaquePairs": 1.0,
+              "nearNonExactPairs": 8
+            },
+            {
+              "offsetTiles": [
+                0,
+                2
+              ],
+              "opaquePairs": 8,
+              "informativePairs": 8,
+              "exactPairs": 0,
+              "exactFraction": 0.0,
+              "informativeExactPairs": 0,
+              "patternPairs": 8,
+              "patternFraction": 1.0,
+              "patternFractionOfOpaquePairs": 1.0,
+              "nearNonExactPairs": 8
+            }
+          ]
+        },
+        "gridEdgeCandidates": {
+          "segmentsChecked": 24,
+          "segmentsSkipped": 0,
+          "candidateSegments": 0,
+          "examples": []
+        },
+        "scope": "opaque-aligned-raster; candidates-only; not semantic/atlas-seam validation"
+      },
+      "exactClone": {
+        "width": 128,
+        "height": 128,
+        "tileSize": 32,
+        "cols": 4,
+        "rows": 4,
+        "repetition": {
+          "opaqueCells": 16,
+          "informativeCells": 16,
+          "lowContrastCells": 0,
+          "offsets": [
+            {
+              "offsetTiles": [
+                1,
+                0
+              ],
+              "opaquePairs": 12,
+              "informativePairs": 12,
+              "exactPairs": 12,
+              "exactFraction": 1.0,
+              "informativeExactPairs": 12,
+              "patternPairs": 12,
+              "patternFraction": 1.0,
+              "patternFractionOfOpaquePairs": 1.0,
+              "nearNonExactPairs": 0
+            },
+            {
+              "offsetTiles": [
+                0,
+                1
+              ],
+              "opaquePairs": 12,
+              "informativePairs": 12,
+              "exactPairs": 12,
+              "exactFraction": 1.0,
+              "informativeExactPairs": 12,
+              "patternPairs": 12,
+              "patternFraction": 1.0,
+              "patternFractionOfOpaquePairs": 1.0,
+              "nearNonExactPairs": 0
+            },
+            {
+              "offsetTiles": [
+                2,
+                0
+              ],
+              "opaquePairs": 8,
+              "informativePairs": 8,
+              "exactPairs": 8,
+              "exactFraction": 1.0,
+              "informativeExactPairs": 8,
+              "patternPairs": 8,
+              "patternFraction": 1.0,
+              "patternFractionOfOpaquePairs": 1.0,
+              "nearNonExactPairs": 0
+            },
+            {
+              "offsetTiles": [
+                0,
+                2
+              ],
+              "opaquePairs": 8,
+              "informativePairs": 8,
+              "exactPairs": 8,
+              "exactFraction": 1.0,
+              "informativeExactPairs": 8,
+              "patternPairs": 8,
+              "patternFraction": 1.0,
+              "patternFractionOfOpaquePairs": 1.0,
+              "nearNonExactPairs": 0
+            }
+          ]
+        },
+        "gridEdgeCandidates": {
+          "segmentsChecked": 24,
+          "segmentsSkipped": 0,
+          "candidateSegments": 0,
+          "examples": []
+        },
+        "scope": "opaque-aligned-raster; candidates-only; not semantic/atlas-seam validation"
+      }
+    },
+    "renderedPngSha256": {
+      "native": "65a945fe44c5adc4a9735dacc05a715cc0a3755e32ce444c741a9935567fe080",
+      "brightnessSplit": "61f7eafd46dfa0454d62f184db41ed6c36b8ed5b9f6694602ff81f5cf7925d3e",
+      "subtleSplit": "4e4f944799c1c722a06587d9e6dd0756bdd6a4c24401bdaafe94f8b739cc86a1",
+      "nearClone": "6d303373cbff7e3319cd789ce5e664216a453cbadbf838fbe92a3363cb705637",
+      "exactClone": "99a03e0cce4fe6010edb758e1e6bbf1f08dbca961efac977afa6bd087eb2a91c"
+    }
+  },
+  "limits": [
+    "not atlas-mask validation",
+    "intentional grid-aligned transitions may be candidates",
+    "no candidates does not prove visual quality",
+    "no automatic modifications"
+  ]
+}
