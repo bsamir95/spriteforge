@@ -46,6 +46,7 @@ import {
 } from './raster.js'
 import { styles } from './illustration.js'
 import { newProject, materials } from './content.js'
+import { metadataText, metadataRules } from './metadata-budget.js'
 
 register(
   'project.create',
@@ -108,7 +109,7 @@ register(
         name: label,
         primary: label,
         renderer: z.enum(Object.keys(styles)),
-        secondary: z.string(),
+        secondary: metadataText('secondary'),
         atmosphere: label,
         perspective: label,
         palette: colors,
@@ -125,9 +126,9 @@ register(
         masters: z.array(id),
         constraints: z.array(label),
         forbidden: z.array(label),
-        notes: z.string(),
+        notes: metadataText('notes'),
         materials: z.partialRecord(z.enum(Object.keys(materials)), z.array(rgb).length(4)),
-        rules: z.record(z.string(), z.unknown()),
+        rules: metadataRules,
       })
       .partial(),
   },
@@ -196,8 +197,8 @@ edit(
     patch: z
       .strictObject({
         name: label,
-        description: z.string(),
-        license: z.string(),
+        description: metadataText('description'),
+        license: metadataText('license'),
         category: label,
         tags: z.array(label),
         favorite: z.boolean(),
@@ -269,8 +270,8 @@ register(
     name: label,
     png: z.string().max(24000000),
     category: label.default('Imports'),
-    provenance: z.string().default('Local PNG'),
-    license: z.string().default('Unspecified'),
+    provenance: metadataText('provenance').default('Local PNG'),
+    license: metadataText('license').default('Unspecified'),
   },
   {
     name: 'Dot',

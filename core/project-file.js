@@ -29,6 +29,7 @@ import { modularComponentSchema,normalizeModularComponent } from './modular-comp
 import {nativeContourSchema} from './native-contour.js'
 import { selectProjectAssets } from './project-selection.js'
 import { legacyProjectRawLimit,legacyProjectFileLimit,projectRawLimit,projectFileLimit,projectBase64Limit,projectVectorLimit,projectSizeHelp } from './project-file-limits.js'
+import { validateImportedProjectMetadata } from './metadata-budget.js'
 
 const hash = z.string().regex(/^[a-f0-9]{64}$/)
 const offset = z.tuple([z.number(), z.number()])
@@ -356,8 +357,10 @@ export function exportProjectFile(p, db, selection) {
     compressed[key]=Buffer.from(row.data).toString('base64')
   }
   let data=legacyPossible?Buffer.from(JSON.stringify({format:'spriteforge-project',version:1,project:p,blobs:legacy})):null
-  if(!data||data.length>legacyProjectFileLimit)
+  if(!data||data.length>legacyProjectFileLimit){
+    validateImportedProjectMetadata(p,{legacy:false})
     data=Buffer.from(JSON.stringify({format:'spriteforge-project',version:2,encoding:'deflate-raw',project:p,blobs:compressed}))
+  }
   check(data.length<=projectFileLimit,'Project file exceeds 24 MiB portable archive budget. '+projectSizeHelp)
   return {data:data.toString('base64'),mimeType:'application/json',fileName:p.id+(selection?'-selection':'')+'.spriteforge',
     ...(selection?{selection:{...selection,rawBytes:total,portableBytes:data.length}}:{})}
@@ -395,6 +398,8 @@ register(
     check(archive?.format==='spriteforge-project'&&(archive.version===1||archive.version===2),'Unsupported project file')
     const v2=archive.version===2
     check(v2?archive.encoding==='deflate-raw':file.length<=legacyProjectFileLimit,'Invalid project format or archive size')
+
+    const metadataWarning=validateImportedProjectMetadata(archive.project,{legacy:!v2})
     const p = project.parse(archive.project),
       required = references(p), protectedKeys=protectedMaskKeys(p), materialKeys=materialMaskKeys(p)
     check(archive.blobs&&typeof archive.blobs==='object'&&!Array.isArray(archive.blobs),'Missing project blobs')
@@ -421,9 +426,9 @@ register(
     // project is saved; legacy files avoid this additional rendering.
     for(const a of Object.values(p.assets))if(a.sceneStage?.player?.field!==undefined)
       prepareSceneStage({p,store:c.store},{assetId:a.id})
-    c.store.save(p, null, 'Import project file')
+    c.store.save(p, null, 'Import project file',{legacyMetadata:archive.version===1})
     c.p = p
-    return { id: p.id, name: p.name }
+    return { id: p.id, name: p.name, ...(metadataWarning?{metadataWarning}:{}) }
   },
   'control',
 )

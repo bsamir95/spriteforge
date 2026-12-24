@@ -123,6 +123,32 @@ const entry=x=>{
   assert.deepEqual(schema.properties.data,{type:'string',maxLength:33554432})
   schema.properties.data.maxLength=24000000
  }
+ // Security-reviewed metadata bounds intentionally tighten only these
+ // fields. Check full current descriptor then normalize the exact old fields
+ // back to the frozen oracle; every other contract remains unchanged.
+ if(x.name==='style.update'){
+  assert.equal(hash(schema),'d76a16c550d30f97d51de860b4238b8c419fce5129a5c5be0f565f8a26b80875')
+  const properties=schema.properties.patch.properties
+  for(const [name,maxLength] of [['secondary',512],['notes',8192]]){
+   assert.deepEqual(properties[name],{type:'string',maxLength});delete properties[name].maxLength
+  }
+  assert.deepEqual(properties.rules,{type:'object',additionalProperties:true})
+  properties.rules={type:'object',propertyNames:{type:'string'},additionalProperties:{}}
+ }
+ if(x.name==='asset.update'){
+  assert.equal(hash(schema),'04186397eb3bf5924fdd1eed669ffd605493b0fe4a9697214146d8c04f95cf66')
+  for(const [name,maxLength] of [['description',8192],['license',256]]){
+   const property=schema.properties.patch.properties[name]
+   assert.deepEqual(property,{type:'string',maxLength});delete property.maxLength
+  }
+ }
+ if(x.name==='image.import'){
+  assert.equal(hash(schema),'8b0e735c1c1828d45f2c5c68277493181303107190249e461f5d1a0737961b58')
+  for(const [name,maxLength,def] of [['provenance',16384,'Local PNG'],['license',256,'Unspecified']]){
+   const property=schema.properties[name]
+   assert.deepEqual(property,{default:def,type:'string',maxLength});delete property.maxLength
+  }
+ }
  if(x.name==='project.export_file'){
   assert.equal(hash(schema),'bc71438c88b66381ded4214add3bc0da9249b29cc4321432098b1d01cb0513f8','reviewed optional dependency-closed export roots')
   assert.deepEqual(schema.properties.assetIds,{minItems:1,maxItems:64,type:'array',items:{type:'string',pattern:'^[a-zA-Z0-9_-]{1,64}$'}})
@@ -223,7 +249,7 @@ test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID,
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):fullExpected
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68),'startup contract payload grew')
   }finally{await c.close()}
  }
 })

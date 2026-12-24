@@ -3,6 +3,7 @@ import { digest, findAsset } from './store.js'
 import { png, resize, check } from './raster.js'
 import { searchIntent } from './search-intents.js'
 import { kitEditFields, kitEditCommitFields, runKitEdit } from './kit-edit.js'
+import { metadataRules } from './metadata-budget.js'
 
 register(
   'system.search',
@@ -222,6 +223,10 @@ function reviewedOutputs(ctx, o, touched, bindings, last) {
   }
 }
 function batch(ctx, o, preview) {
+  // Guard raw rule trees before recursive binding resolution/review hashing.
+  for(const [index,step] of o.steps.entries())if(step.tool==='style.update'&&step.args.patch&&Object.hasOwn(step.args.patch,'rules')){
+    try{metadataRules.parse(step.args.patch.rules)}catch(e){e.step=index;throw e}
+  }
   const bindings = new Map(), touched = new Set(),
     events = []
   const reviewing = preview || o.review || !!o.reviewToken
@@ -265,6 +270,7 @@ function batch(ctx, o, preview) {
       throw e
     }
   }
+  if(preview)ctx.store.preflightMetadata(ctx.p,ctx.row)
   if (reviewing) {
     for (const { id, version } of Object.values(ctx.p.assets))
       if (!originalVersions.has(id) || originalVersions.get(id) !== version) touched.add(id)

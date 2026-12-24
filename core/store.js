@@ -10,6 +10,7 @@ import { newProject, sample, library } from './content.js'
 import { framePlacements } from './layer-placement.js'
 import { skeletonPixel, skeletonToLocal } from './skeleton.js'
 import { renderLayerMesh } from './layer-mesh.js'
+import { serializeProjectMetadata } from './metadata-budget.js'
 
 export const uid = () => randomUUID().slice(0, 12)
 export const now = () => new Date().toISOString()
@@ -123,10 +124,14 @@ export class Store {
     check(r, 'Unknown revision', 'NOT_FOUND')
     return { p: JSON.parse(r.doc), row, r }
   }
-  save(p, row, op) {
+  preflightMetadata(p, row, options={}) {
+    return serializeProjectMetadata(p,{...options,previousDoc:row?()=>this.db.prepare('SELECT doc FROM revisions WHERE n=?').get(row.head)?.doc:undefined})
+  }
+  save(p, row, op, options={}) {
+    const doc=this.preflightMetadata(p,row,options)
     const head = this.db
       .prepare('INSERT INTO revisions(project,parent,doc,operation,created) VALUES(?,?,?,?,?)')
-      .run(p.id, row?.head ?? null, JSON.stringify(p), op, now()).lastInsertRowid
+      .run(p.id, row?.head ?? null, doc, op, now()).lastInsertRowid
     this.db
       .prepare("INSERT OR REPLACE INTO projects VALUES(?,?,?,'[]')")
       .run(p.id, (row?.version || 0) + 1, head)

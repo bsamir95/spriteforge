@@ -10,6 +10,7 @@ import { buildingConstructionSchema,validateBuildingConstruction } from './build
 import { modularComponentSchema,normalizeModularComponent } from './modular-component-schema.js'
 
 import {nativeContourSchema} from './native-contour.js'
+import {metadataLimits} from './metadata-budget.js'
 
 const format='spriteforge-editable-asset', version=1
 const maxLayers=24, maxSide=256, maxBlobs=maxLayers*2+8+8+1, maxRaw=maxSide*maxSide*4*maxBlobs
@@ -20,7 +21,7 @@ const supportedLayer=z.strictObject({
   nativeContour:nativeContourSchema.optional(),opacity:unit,blend:z.enum(['normal','multiply','screen','add']),
 })
 const origin=z.strictObject({
-  assetId:id,projectId:id,source:z.string().max(256),provenance:z.string().max(4096),
+  assetId:id,projectId:id,source:z.string().max(256),provenance:z.string().max(metadataLimits.provenance),
   references:z.array(id).max(96),
 })
 const manifestSchema=z.strictObject({
