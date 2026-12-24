@@ -1,6 +1,6 @@
 // Independently inspect any editable eight-view master. Run from repository root:
 // node sample/character-archetype-pro/qa/archetype-check.mjs <project.spriteforge> <down-id> <32> <label>
-// Optional OUTPUT_DIR (defaults to qa/<label>). No external provider or project mutations.
+// Optional OUTPUT_DIR (defaults to qa/<label>), TAGS=idle,walk,run, EXPORT_ENGINES=1. No external provider or project mutations.
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync,mkdirSync,mkdtempSync,rmSync} from 'node:fs'
 import {resolve,join,dirname} from 'node:path'
@@ -18,7 +18,7 @@ import {testServer} from '../../../scripts/test-server.js'
 const [fileArg,assetId,sizeText,label]=process.argv.slice(2),size=Number(sizeText)
 assert.ok(fileArg&&assetId&&[16,32].includes(size)&&/^[a-z0-9-]+$/i.test(label??''),'Expected file, down-id, size 16/32, label')
 const file=resolve(fileArg),out=resolve(process.env.OUTPUT_DIR??join(dirname(fileURLToPath(import.meta.url)),label));mkdirSync(out,{recursive:true})
-const src=readFileSync(file),sha=b=>createHash('sha256').update(b).digest('hex'),dirs=['down','left','right','up','down-left','down-right','up-left','up-right'],tags=['idle','walk']
+const src=readFileSync(file),sha=b=>createHash('sha256').update(b).digest('hex'),dirs=['down','left','right','up','down-left','down-right','up-left','up-right'],tags=(process.env.TAGS??'idle,walk').split(',').filter(Boolean)
 const normalized=a=>{const {projectId,...rest}=a;return rest}
 const semantic=m=>({...m,frames:m.frames.map(({assetId,index,hitboxes,hurtboxes,...f})=>({...f,hitboxes:hitboxes??[],hurtboxes:hurtboxes??[]}))})
 const archive=r=>unzipSync(Buffer.from(r.data,'base64'))
@@ -109,6 +109,14 @@ try{
  const ret=raw('character.export_direction_set',{projectId:reopen,assetId:flat.assetId,tags,columns:8}).result
  assert.deepEqual(semantic(ret.metadata),semantic(meta));assert.deepEqual(archive(ret)['sheet.png'],z['sheet.png'])
  assert.deepEqual(readFileSync(file),src);assert.deepEqual(e.store.load(projectId).p,state)
+ if(process.env.EXPORT_ENGINES==='1'){
+  let packs={}
+  for(const engine of ['godot','phaser']){const bytes=Buffer.from(go('export.engine',{engine,ids:Object.values(members)}).data,'base64');writeFileSync(join(out,engine+'.zip'),bytes);packs[engine]=unzipSync(bytes)}
+  assert.deepEqual(packs.godot['atlas.png'],packs.phaser['atlas.png']);assert.deepEqual(packs.godot['animations.json'],packs.phaser['animations.json'])
+  const atlas=decode(Buffer.from(packs.godot['atlas.png'])),clips=JSON.parse(Buffer.from(packs.godot['animations.json']))
+  assert.equal(clips.length,meta.clips.length)
+  for(const clip of clips){const sourceClip=meta.clips.find(c=>c.direction===clip.direction&&c.tag===clip.tag);assert.ok(sourceClip);assert.equal(clip.frames.length,sourceClip.frames.length);assert.equal(clip.loop,sourceClip.loop);for(let i=0;i<clip.frames.length;i++){const a=clip.frames[i],b=meta.frames[sourceClip.frames[i]];assert.equal(a.ms,b.duration);assert.equal(a.event??null,b.event??null);assert.deepEqual(a.anchor,b.anchor);assert.deepEqual(a.pivot,b.pivot);assert.deepEqual(region(atlas,...a.rect),region(sheet,...b.rect))}}
+ }
  writeFileSync(join(out,'native-sheet.png'),z['sheet.png']);writeFileSync(join(out,'native-sheet-4x.png'),png(resize(sheet,sheet.w*4,sheet.h*4)))
  const proof={label,nativeCanvas:[size,size],sourceHash:sha(src),sheetHash:sha(z['sheet.png']),group:members,directions:8,clips:meta.clips.length,exportedUniqueFrames:meta.frames.length,frameOccurrencesChecked:framesChecked,sourceFramesChecked:allFramesChecked,layersChecked,portableExactAllLayerFrames:true,flattenedSheetRoundtripExact:true,sdkCliRestLeanMcpExact:true,readOnlySource:true,boundaryContactFrames:rendered.filter(f=>Object.values(f.edge).some(Boolean)).length,partialAlphaFrames:rendered.filter(f=>f.partialAlpha>0).length,disconnected4Frames:rendered.filter(f=>f.components4.length>1).length,disconnected8Frames:rendered.filter(f=>f.components8.length>1).length,limitations:'Boundary contact is not proof of clipping. Alpha components may be intentional. No artistic, joint-contact, or visual-direction inference.',records}
  writeFileSync(join(out,'archetype-proof.json'),JSON.stringify(proof,null,2)+'\n');console.log({...proof,records:undefined})

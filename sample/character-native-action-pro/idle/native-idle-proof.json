@@ -1,0 +1,4411 @@
+{
+  "sourceHash": "37ccc5945ec1ec52159293809ea9b2125fbe2ba2c47dfe1b6b19fd107560a42f",
+  "projectHash": "a104374b0e1c4cdf981ea5d683f80b2e277016613ae0785c9e0fd9284c82c927",
+  "sourceProtected": true,
+  "portableReopenExact": true,
+  "group": {
+    "down": "918bac8e-5c0",
+    "left": "d3c4dd1a-ce6",
+    "right": "52cd88b2-b6b",
+    "up": "c4ae5340-e8e",
+    "down-left": "4a5723a4-d65",
+    "down-right": "0c61942a-c6d",
+    "up-left": "7403e7a5-852",
+    "up-right": "9a6668f0-212"
+  },
+  "records": {
+    "down": {
+      "assetId": "918bac8e-5c0",
+      "sourceId": "57376cce-1f5",
+      "order": [
+        0,
+        9,
+        10,
+        11,
+        12
+      ],
+      "rows": [
+        {
+          "position": 0,
+          "index": 0,
+          "phase": "rest",
+          "duration": 200,
+          "hash": "e6ebd226858c3ed4053bef7f16f2440c1c90eddb0418a2deca1e877f074e6031",
+          "bounds": {
+            "x": 8,
+            "y": 2,
+            "w": 18,
+            "h": 27
+          },
+          "components": [
+            336
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 0,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              12
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              13,
+              19
+            ],
+            "far-shin": [
+              13,
+              23
+            ],
+            "far-foot": [
+              13,
+              26
+            ],
+            "far-upper-arm": [
+              11,
+              13
+            ],
+            "far-forearm": [
+              9,
+              17
+            ],
+            "far-hand": [
+              9,
+              21
+            ],
+            "near-thigh": [
+              19,
+              19
+            ],
+            "near-shin": [
+              19,
+              23
+            ],
+            "near-foot": [
+              19,
+              26
+            ],
+            "near-upper-arm": [
+              22,
+              13
+            ],
+            "near-forearm": [
+              23,
+              17
+            ],
+            "near-hand": [
+              23,
+              21
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "b85b531270c25dac48fe1d634a9214d184d3c4a0ed6d17d24f008e1abe21bcdc",
+            "Far shin": "673755d7783eef131651f2dfc28820b53bdcde9ce5950e19515be55138c4f396",
+            "Far boot": "6b1f13df8484dfc1ed766b07250597a94e325b9057b9439a8ee23d0210d26ff7",
+            "Near thigh": "8739ce41937f331e96768b0be8745d1f5d2d8f8889917e5a94135c90f19ab50b",
+            "Near shin": "aaa5892608647646298379f052ca0bb4e562b3f4a3cad86c53e3f6c7e9a7a1f0",
+            "Near boot": "dbb3da586c795af64d436086a4eb14d742609fae15c050220d2fd496f85dc9c7",
+            "Torso": "92abcbf12f92135adaafc7f4b3d0a192f7358918378a6496d32c8a86e6d0baea",
+            "Far upper arm": "22fb2a41f983eebc4cbf4b7486aaeba2b65e0413b5715bd18ceee80349f0e541",
+            "Far forearm": "f0f4f1008a9fb9590082ae453fcee4ad1bce0609c36f669bbe7c4e017bc30277",
+            "Far hand": "d7effe015e527899cce63014d69952e16ecff46d543c47faf50459c46211b76c",
+            "Near upper arm": "1c0519cbb090b6fd75eb3377b53ec193259a5ec2918acb4545d1d3f10aea3510",
+            "Near forearm": "70fce47f0cc71c3102ea52b8b1caf914d28b8a68666020bbee41199b325f2bab",
+            "Near hand": "dd5957369e8637811f711b12772d9295775f0372dc6f61bfaab408f41bbd7ef7",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "673dc6c74386c9a582673080ee8c7700b44dd96cdfd567900d5cbce099e6e971",
+            "Hair": "e2cdcc9f3b4d16302cb6689f1048b27205ed512825770282dc7f396edeab223c"
+          }
+        },
+        {
+          "position": 1,
+          "index": 9,
+          "phase": "rest-hold",
+          "duration": 380,
+          "hash": "e6ebd226858c3ed4053bef7f16f2440c1c90eddb0418a2deca1e877f074e6031",
+          "bounds": {
+            "x": 8,
+            "y": 2,
+            "w": 18,
+            "h": 27
+          },
+          "components": [
+            336
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 0,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              12
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              13,
+              19
+            ],
+            "far-shin": [
+              13,
+              23
+            ],
+            "far-foot": [
+              13,
+              26
+            ],
+            "far-upper-arm": [
+              11,
+              13
+            ],
+            "far-forearm": [
+              9,
+              17
+            ],
+            "far-hand": [
+              9,
+              21
+            ],
+            "near-thigh": [
+              19,
+              19
+            ],
+            "near-shin": [
+              19,
+              23
+            ],
+            "near-foot": [
+              19,
+              26
+            ],
+            "near-upper-arm": [
+              22,
+              13
+            ],
+            "near-forearm": [
+              23,
+              17
+            ],
+            "near-hand": [
+              23,
+              21
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "b85b531270c25dac48fe1d634a9214d184d3c4a0ed6d17d24f008e1abe21bcdc",
+            "Far shin": "673755d7783eef131651f2dfc28820b53bdcde9ce5950e19515be55138c4f396",
+            "Far boot": "6b1f13df8484dfc1ed766b07250597a94e325b9057b9439a8ee23d0210d26ff7",
+            "Near thigh": "8739ce41937f331e96768b0be8745d1f5d2d8f8889917e5a94135c90f19ab50b",
+            "Near shin": "aaa5892608647646298379f052ca0bb4e562b3f4a3cad86c53e3f6c7e9a7a1f0",
+            "Near boot": "dbb3da586c795af64d436086a4eb14d742609fae15c050220d2fd496f85dc9c7",
+            "Torso": "92abcbf12f92135adaafc7f4b3d0a192f7358918378a6496d32c8a86e6d0baea",
+            "Far upper arm": "22fb2a41f983eebc4cbf4b7486aaeba2b65e0413b5715bd18ceee80349f0e541",
+            "Far forearm": "f0f4f1008a9fb9590082ae453fcee4ad1bce0609c36f669bbe7c4e017bc30277",
+            "Far hand": "d7effe015e527899cce63014d69952e16ecff46d543c47faf50459c46211b76c",
+            "Near upper arm": "1c0519cbb090b6fd75eb3377b53ec193259a5ec2918acb4545d1d3f10aea3510",
+            "Near forearm": "70fce47f0cc71c3102ea52b8b1caf914d28b8a68666020bbee41199b325f2bab",
+            "Near hand": "dd5957369e8637811f711b12772d9295775f0372dc6f61bfaab408f41bbd7ef7",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "673dc6c74386c9a582673080ee8c7700b44dd96cdfd567900d5cbce099e6e971",
+            "Hair": "e2cdcc9f3b4d16302cb6689f1048b27205ed512825770282dc7f396edeab223c"
+          }
+        },
+        {
+          "position": 2,
+          "index": 10,
+          "phase": "inhale-start",
+          "duration": 250,
+          "hash": "460e7d07c5009443a7994dba3fb06d7eaec260665e477c8601fd814cdd7048e8",
+          "bounds": {
+            "x": 8,
+            "y": 2,
+            "w": 18,
+            "h": 27
+          },
+          "components": [
+            338
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 54,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              12
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              13,
+              19
+            ],
+            "far-shin": [
+              13,
+              23
+            ],
+            "far-foot": [
+              13,
+              26
+            ],
+            "far-upper-arm": [
+              11,
+              12
+            ],
+            "far-forearm": [
+              9,
+              16
+            ],
+            "far-hand": [
+              9,
+              20
+            ],
+            "near-thigh": [
+              19,
+              19
+            ],
+            "near-shin": [
+              19,
+              23
+            ],
+            "near-foot": [
+              19,
+              26
+            ],
+            "near-upper-arm": [
+              22,
+              12
+            ],
+            "near-forearm": [
+              23,
+              16
+            ],
+            "near-hand": [
+              23,
+              20
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "b85b531270c25dac48fe1d634a9214d184d3c4a0ed6d17d24f008e1abe21bcdc",
+            "Far shin": "673755d7783eef131651f2dfc28820b53bdcde9ce5950e19515be55138c4f396",
+            "Far boot": "6b1f13df8484dfc1ed766b07250597a94e325b9057b9439a8ee23d0210d26ff7",
+            "Near thigh": "8739ce41937f331e96768b0be8745d1f5d2d8f8889917e5a94135c90f19ab50b",
+            "Near shin": "aaa5892608647646298379f052ca0bb4e562b3f4a3cad86c53e3f6c7e9a7a1f0",
+            "Near boot": "dbb3da586c795af64d436086a4eb14d742609fae15c050220d2fd496f85dc9c7",
+            "Torso": "92abcbf12f92135adaafc7f4b3d0a192f7358918378a6496d32c8a86e6d0baea",
+            "Far upper arm": "4b61466a2746ab95573f397116024d3dbfd6d6616c6be2de9c9080384016a4c1",
+            "Far forearm": "cce66dcdbaf961cc8c120418d5aea4d0e3f28a0af46d34d10b10b073260b749b",
+            "Far hand": "070aa6ece2be322a873b8dcf1519f1e1faca2bcec8247e5547c539f8bcddbd74",
+            "Near upper arm": "3b1912cb5336a979905ef4cf84894daccf19c0487b059ad75d0c662d176554f8",
+            "Near forearm": "dd60166637c41b18cf0777e7f657af70070f0faf07a4385f4f8088f0b6e2aa14",
+            "Near hand": "888691a5a4fa48928a8f7f0308ad03943b57621abd486c15cfa97cea078ce7ec",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "673dc6c74386c9a582673080ee8c7700b44dd96cdfd567900d5cbce099e6e971",
+            "Hair": "e2cdcc9f3b4d16302cb6689f1048b27205ed512825770282dc7f396edeab223c"
+          }
+        },
+        {
+          "position": 3,
+          "index": 11,
+          "phase": "expanded-chest",
+          "duration": 460,
+          "hash": "76f0eeb031c022cec18327fc7a4f5af9de9de5bbf14e167324efeffecd4bb86c",
+          "bounds": {
+            "x": 8,
+            "y": 2,
+            "w": 18,
+            "h": 27
+          },
+          "components": [
+            336
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 98,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              11
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              13,
+              19
+            ],
+            "far-shin": [
+              13,
+              23
+            ],
+            "far-foot": [
+              13,
+              26
+            ],
+            "far-upper-arm": [
+              11,
+              12
+            ],
+            "far-forearm": [
+              9,
+              16
+            ],
+            "far-hand": [
+              9,
+              20
+            ],
+            "near-thigh": [
+              19,
+              19
+            ],
+            "near-shin": [
+              19,
+              23
+            ],
+            "near-foot": [
+              19,
+              26
+            ],
+            "near-upper-arm": [
+              22,
+              12
+            ],
+            "near-forearm": [
+              23,
+              16
+            ],
+            "near-hand": [
+              23,
+              20
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "b85b531270c25dac48fe1d634a9214d184d3c4a0ed6d17d24f008e1abe21bcdc",
+            "Far shin": "673755d7783eef131651f2dfc28820b53bdcde9ce5950e19515be55138c4f396",
+            "Far boot": "6b1f13df8484dfc1ed766b07250597a94e325b9057b9439a8ee23d0210d26ff7",
+            "Near thigh": "8739ce41937f331e96768b0be8745d1f5d2d8f8889917e5a94135c90f19ab50b",
+            "Near shin": "aaa5892608647646298379f052ca0bb4e562b3f4a3cad86c53e3f6c7e9a7a1f0",
+            "Near boot": "dbb3da586c795af64d436086a4eb14d742609fae15c050220d2fd496f85dc9c7",
+            "Torso": "6337249dd6e3773ff0f1504aed8853a2820ddbc3b09eda9dfc03ecd8ca2d85e9",
+            "Far upper arm": "4b61466a2746ab95573f397116024d3dbfd6d6616c6be2de9c9080384016a4c1",
+            "Far forearm": "cce66dcdbaf961cc8c120418d5aea4d0e3f28a0af46d34d10b10b073260b749b",
+            "Far hand": "070aa6ece2be322a873b8dcf1519f1e1faca2bcec8247e5547c539f8bcddbd74",
+            "Near upper arm": "3b1912cb5336a979905ef4cf84894daccf19c0487b059ad75d0c662d176554f8",
+            "Near forearm": "dd60166637c41b18cf0777e7f657af70070f0faf07a4385f4f8088f0b6e2aa14",
+            "Near hand": "888691a5a4fa48928a8f7f0308ad03943b57621abd486c15cfa97cea078ce7ec",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "673dc6c74386c9a582673080ee8c7700b44dd96cdfd567900d5cbce099e6e971",
+            "Hair": "e2cdcc9f3b4d16302cb6689f1048b27205ed512825770282dc7f396edeab223c"
+          }
+        },
+        {
+          "position": 4,
+          "index": 12,
+          "phase": "exhale",
+          "duration": 280,
+          "hash": "460e7d07c5009443a7994dba3fb06d7eaec260665e477c8601fd814cdd7048e8",
+          "bounds": {
+            "x": 8,
+            "y": 2,
+            "w": 18,
+            "h": 27
+          },
+          "components": [
+            338
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 54,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              12
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              13,
+              19
+            ],
+            "far-shin": [
+              13,
+              23
+            ],
+            "far-foot": [
+              13,
+              26
+            ],
+            "far-upper-arm": [
+              11,
+              12
+            ],
+            "far-forearm": [
+              9,
+              16
+            ],
+            "far-hand": [
+              9,
+              20
+            ],
+            "near-thigh": [
+              19,
+              19
+            ],
+            "near-shin": [
+              19,
+              23
+            ],
+            "near-foot": [
+              19,
+              26
+            ],
+            "near-upper-arm": [
+              22,
+              12
+            ],
+            "near-forearm": [
+              23,
+              16
+            ],
+            "near-hand": [
+              23,
+              20
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "b85b531270c25dac48fe1d634a9214d184d3c4a0ed6d17d24f008e1abe21bcdc",
+            "Far shin": "673755d7783eef131651f2dfc28820b53bdcde9ce5950e19515be55138c4f396",
+            "Far boot": "6b1f13df8484dfc1ed766b07250597a94e325b9057b9439a8ee23d0210d26ff7",
+            "Near thigh": "8739ce41937f331e96768b0be8745d1f5d2d8f8889917e5a94135c90f19ab50b",
+            "Near shin": "aaa5892608647646298379f052ca0bb4e562b3f4a3cad86c53e3f6c7e9a7a1f0",
+            "Near boot": "dbb3da586c795af64d436086a4eb14d742609fae15c050220d2fd496f85dc9c7",
+            "Torso": "92abcbf12f92135adaafc7f4b3d0a192f7358918378a6496d32c8a86e6d0baea",
+            "Far upper arm": "4b61466a2746ab95573f397116024d3dbfd6d6616c6be2de9c9080384016a4c1",
+            "Far forearm": "cce66dcdbaf961cc8c120418d5aea4d0e3f28a0af46d34d10b10b073260b749b",
+            "Far hand": "070aa6ece2be322a873b8dcf1519f1e1faca2bcec8247e5547c539f8bcddbd74",
+            "Near upper arm": "3b1912cb5336a979905ef4cf84894daccf19c0487b059ad75d0c662d176554f8",
+            "Near forearm": "dd60166637c41b18cf0777e7f657af70070f0faf07a4385f4f8088f0b6e2aa14",
+            "Near hand": "888691a5a4fa48928a8f7f0308ad03943b57621abd486c15cfa97cea078ce7ec",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "673dc6c74386c9a582673080ee8c7700b44dd96cdfd567900d5cbce099e6e971",
+            "Hair": "e2cdcc9f3b4d16302cb6689f1048b27205ed512825770282dc7f396edeab223c"
+          }
+        }
+      ],
+      "clip": {
+        "tag": "idle",
+        "direction": "down",
+        "loop": true,
+        "order": [
+          0,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "unique": 3,
+      "sourceIdleHash": "e6ebd226858c3ed4053bef7f16f2440c1c90eddb0418a2deca1e877f074e6031"
+    },
+    "down-right": {
+      "assetId": "0c61942a-c6d",
+      "sourceId": "2a6ef60f-31b",
+      "order": [
+        0,
+        9,
+        10,
+        11,
+        12
+      ],
+      "rows": [
+        {
+          "position": 0,
+          "index": 0,
+          "phase": "rest",
+          "duration": 200,
+          "hash": "fe2dab5621e475460a2dae6abf2389fd0ea6125a912ed8efb8ec2df0c01206af",
+          "bounds": {
+            "x": 9,
+            "y": 2,
+            "w": 15,
+            "h": 29
+          },
+          "components": [
+            316
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 0,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              12
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              18,
+              18
+            ],
+            "far-shin": [
+              19,
+              22
+            ],
+            "far-foot": [
+              19,
+              25
+            ],
+            "far-upper-arm": [
+              20,
+              11
+            ],
+            "far-forearm": [
+              21,
+              14
+            ],
+            "far-hand": [
+              21,
+              19
+            ],
+            "near-thigh": [
+              14,
+              20
+            ],
+            "near-shin": [
+              14,
+              24
+            ],
+            "near-foot": [
+              14,
+              27
+            ],
+            "near-upper-arm": [
+              12,
+              15
+            ],
+            "near-forearm": [
+              11,
+              19
+            ],
+            "near-hand": [
+              12,
+              24
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "17e20784a34be310e1614927c43dcd312b15b2e526b421862ce6032639171008",
+            "Far shin": "745b03ab3dc1160706605f50bdf44da8dabf35b7decd281822f195fc49c1dc2e",
+            "Far boot": "eb356efc88523428ea9e5f689212e10413e5475b0b248efa365f9f659b7556bb",
+            "Near thigh": "af29aa96ea4ce7b6c70f904a4c36cd62a971af3f0009d7809bd17d88c6dcfd55",
+            "Near shin": "1bc61770082adc16727340513c338ba78de35cce2298561ec99c2ab224659a81",
+            "Near boot": "dc318239612d673eada4ad7d75aa27e15464b1342611b2c5f4bb869d8e7e7947",
+            "Far upper arm": "eb75aaca0f44556ab30d1beb3a458366337cca723116f9dd8c0ec214a3fc401a",
+            "Far forearm": "477d07a3295c7378358401c2f28bae75bd0109729e49979569236b8695504f77",
+            "Far hand": "49013d03f9746a217276ad225ef45eba2fd2e2f525ca03abef4e2687339372ee",
+            "Torso": "c851cfdabc6c63c06458684c0276efbc7a9cc8179af1b48da83aa5f137097296",
+            "Near upper arm": "51da9f70f21e7e040eea490f7c91232e252512d41e24b4b7aacf46abc5bfb3d2",
+            "Near forearm": "cbbbfb5f82a03dff7df3e6c21fa6cdab26d421178809d3a1b07212c7273d7daa",
+            "Near hand": "b8039931e035a83f1db78640ad34eafb881320e9808c379826d9718e43f4fdc1",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "4abcdc78616cebeabf93e193ebbd98d48a78bcc8f4f0a8b41c7d6f030ee88f14",
+            "Hair": "d29ccc0f7a5efb44d47f5246caf7ee0d3f572be50fdcfd1b488bb0c30dbf12c6"
+          }
+        },
+        {
+          "position": 1,
+          "index": 9,
+          "phase": "rest-hold",
+          "duration": 380,
+          "hash": "fe2dab5621e475460a2dae6abf2389fd0ea6125a912ed8efb8ec2df0c01206af",
+          "bounds": {
+            "x": 9,
+            "y": 2,
+            "w": 15,
+            "h": 29
+          },
+          "components": [
+            316
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 0,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              12
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              18,
+              18
+            ],
+            "far-shin": [
+              19,
+              22
+            ],
+            "far-foot": [
+              19,
+              25
+            ],
+            "far-upper-arm": [
+              20,
+              11
+            ],
+            "far-forearm": [
+              21,
+              14
+            ],
+            "far-hand": [
+              21,
+              19
+            ],
+            "near-thigh": [
+              14,
+              20
+            ],
+            "near-shin": [
+              14,
+              24
+            ],
+            "near-foot": [
+              14,
+              27
+            ],
+            "near-upper-arm": [
+              12,
+              15
+            ],
+            "near-forearm": [
+              11,
+              19
+            ],
+            "near-hand": [
+              12,
+              24
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "17e20784a34be310e1614927c43dcd312b15b2e526b421862ce6032639171008",
+            "Far shin": "745b03ab3dc1160706605f50bdf44da8dabf35b7decd281822f195fc49c1dc2e",
+            "Far boot": "eb356efc88523428ea9e5f689212e10413e5475b0b248efa365f9f659b7556bb",
+            "Near thigh": "af29aa96ea4ce7b6c70f904a4c36cd62a971af3f0009d7809bd17d88c6dcfd55",
+            "Near shin": "1bc61770082adc16727340513c338ba78de35cce2298561ec99c2ab224659a81",
+            "Near boot": "dc318239612d673eada4ad7d75aa27e15464b1342611b2c5f4bb869d8e7e7947",
+            "Far upper arm": "eb75aaca0f44556ab30d1beb3a458366337cca723116f9dd8c0ec214a3fc401a",
+            "Far forearm": "477d07a3295c7378358401c2f28bae75bd0109729e49979569236b8695504f77",
+            "Far hand": "49013d03f9746a217276ad225ef45eba2fd2e2f525ca03abef4e2687339372ee",
+            "Torso": "c851cfdabc6c63c06458684c0276efbc7a9cc8179af1b48da83aa5f137097296",
+            "Near upper arm": "51da9f70f21e7e040eea490f7c91232e252512d41e24b4b7aacf46abc5bfb3d2",
+            "Near forearm": "cbbbfb5f82a03dff7df3e6c21fa6cdab26d421178809d3a1b07212c7273d7daa",
+            "Near hand": "b8039931e035a83f1db78640ad34eafb881320e9808c379826d9718e43f4fdc1",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "4abcdc78616cebeabf93e193ebbd98d48a78bcc8f4f0a8b41c7d6f030ee88f14",
+            "Hair": "d29ccc0f7a5efb44d47f5246caf7ee0d3f572be50fdcfd1b488bb0c30dbf12c6"
+          }
+        },
+        {
+          "position": 2,
+          "index": 10,
+          "phase": "inhale-start",
+          "duration": 250,
+          "hash": "9e7d76695afd5d656a7216143794f90875d7f06952577e4433f9ad2450ba2d6b",
+          "bounds": {
+            "x": 9,
+            "y": 2,
+            "w": 15,
+            "h": 29
+          },
+          "components": [
+            312
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 44,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              12
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              18,
+              18
+            ],
+            "far-shin": [
+              19,
+              22
+            ],
+            "far-foot": [
+              19,
+              25
+            ],
+            "far-upper-arm": [
+              20,
+              10
+            ],
+            "far-forearm": [
+              21,
+              13
+            ],
+            "far-hand": [
+              21,
+              18
+            ],
+            "near-thigh": [
+              14,
+              20
+            ],
+            "near-shin": [
+              14,
+              24
+            ],
+            "near-foot": [
+              14,
+              27
+            ],
+            "near-upper-arm": [
+              12,
+              14
+            ],
+            "near-forearm": [
+              11,
+              18
+            ],
+            "near-hand": [
+              12,
+              23
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "17e20784a34be310e1614927c43dcd312b15b2e526b421862ce6032639171008",
+            "Far shin": "745b03ab3dc1160706605f50bdf44da8dabf35b7decd281822f195fc49c1dc2e",
+            "Far boot": "eb356efc88523428ea9e5f689212e10413e5475b0b248efa365f9f659b7556bb",
+            "Near thigh": "af29aa96ea4ce7b6c70f904a4c36cd62a971af3f0009d7809bd17d88c6dcfd55",
+            "Near shin": "1bc61770082adc16727340513c338ba78de35cce2298561ec99c2ab224659a81",
+            "Near boot": "dc318239612d673eada4ad7d75aa27e15464b1342611b2c5f4bb869d8e7e7947",
+            "Far upper arm": "887b44d90a6a8d6440f1e2ecec36d6b5e48136923e643c5d9d17b4081d4c4e19",
+            "Far forearm": "8c05c3d00e95bada983bf4e826ad73b3536840e312c7ceff01cebe97023a2891",
+            "Far hand": "bbe50e545ce466871dbe31e94a0826bd2ff3f1d195210c2dfc70db3a6be8904e",
+            "Torso": "c851cfdabc6c63c06458684c0276efbc7a9cc8179af1b48da83aa5f137097296",
+            "Near upper arm": "0a7b203cde9f65d1d99cf6c485d32e36d8f59f2a1780cedc4bd6cc570bd712bd",
+            "Near forearm": "8a97a12fef80ecba0858b334f8de0ac5e642412c3e735d5ccc94fdab42b525b5",
+            "Near hand": "44edc5a9ba7a6265c0fbc4770c946e0e1ff26940dd3ba47693d68efaed58562c",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "4abcdc78616cebeabf93e193ebbd98d48a78bcc8f4f0a8b41c7d6f030ee88f14",
+            "Hair": "d29ccc0f7a5efb44d47f5246caf7ee0d3f572be50fdcfd1b488bb0c30dbf12c6"
+          }
+        },
+        {
+          "position": 3,
+          "index": 11,
+          "phase": "expanded-chest",
+          "duration": 460,
+          "hash": "2943f88c4571365055fd18b5635765dd9ce94a5a5706ed60cba1a8341910a80e",
+          "bounds": {
+            "x": 9,
+            "y": 2,
+            "w": 15,
+            "h": 29
+          },
+          "components": [
+            313
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 76,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              11
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              18,
+              18
+            ],
+            "far-shin": [
+              19,
+              22
+            ],
+            "far-foot": [
+              19,
+              25
+            ],
+            "far-upper-arm": [
+              20,
+              10
+            ],
+            "far-forearm": [
+              21,
+              13
+            ],
+            "far-hand": [
+              21,
+              18
+            ],
+            "near-thigh": [
+              14,
+              20
+            ],
+            "near-shin": [
+              14,
+              24
+            ],
+            "near-foot": [
+              14,
+              27
+            ],
+            "near-upper-arm": [
+              12,
+              14
+            ],
+            "near-forearm": [
+              11,
+              18
+            ],
+            "near-hand": [
+              12,
+              23
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "17e20784a34be310e1614927c43dcd312b15b2e526b421862ce6032639171008",
+            "Far shin": "745b03ab3dc1160706605f50bdf44da8dabf35b7decd281822f195fc49c1dc2e",
+            "Far boot": "eb356efc88523428ea9e5f689212e10413e5475b0b248efa365f9f659b7556bb",
+            "Near thigh": "af29aa96ea4ce7b6c70f904a4c36cd62a971af3f0009d7809bd17d88c6dcfd55",
+            "Near shin": "1bc61770082adc16727340513c338ba78de35cce2298561ec99c2ab224659a81",
+            "Near boot": "dc318239612d673eada4ad7d75aa27e15464b1342611b2c5f4bb869d8e7e7947",
+            "Far upper arm": "887b44d90a6a8d6440f1e2ecec36d6b5e48136923e643c5d9d17b4081d4c4e19",
+            "Far forearm": "8c05c3d00e95bada983bf4e826ad73b3536840e312c7ceff01cebe97023a2891",
+            "Far hand": "bbe50e545ce466871dbe31e94a0826bd2ff3f1d195210c2dfc70db3a6be8904e",
+            "Torso": "79192e0b588d7a6c27e7fe5bdf2b404e53ee92e73c543629a39f4121fd45a81e",
+            "Near upper arm": "0a7b203cde9f65d1d99cf6c485d32e36d8f59f2a1780cedc4bd6cc570bd712bd",
+            "Near forearm": "8a97a12fef80ecba0858b334f8de0ac5e642412c3e735d5ccc94fdab42b525b5",
+            "Near hand": "44edc5a9ba7a6265c0fbc4770c946e0e1ff26940dd3ba47693d68efaed58562c",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "4abcdc78616cebeabf93e193ebbd98d48a78bcc8f4f0a8b41c7d6f030ee88f14",
+            "Hair": "d29ccc0f7a5efb44d47f5246caf7ee0d3f572be50fdcfd1b488bb0c30dbf12c6"
+          }
+        },
+        {
+          "position": 4,
+          "index": 12,
+          "phase": "exhale",
+          "duration": 280,
+          "hash": "9e7d76695afd5d656a7216143794f90875d7f06952577e4433f9ad2450ba2d6b",
+          "bounds": {
+            "x": 9,
+            "y": 2,
+            "w": 15,
+            "h": 29
+          },
+          "components": [
+            312
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 44,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              12
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              18,
+              18
+            ],
+            "far-shin": [
+              19,
+              22
+            ],
+            "far-foot": [
+              19,
+              25
+            ],
+            "far-upper-arm": [
+              20,
+              10
+            ],
+            "far-forearm": [
+              21,
+              13
+            ],
+            "far-hand": [
+              21,
+              18
+            ],
+            "near-thigh": [
+              14,
+              20
+            ],
+            "near-shin": [
+              14,
+              24
+            ],
+            "near-foot": [
+              14,
+              27
+            ],
+            "near-upper-arm": [
+              12,
+              14
+            ],
+            "near-forearm": [
+              11,
+              18
+            ],
+            "near-hand": [
+              12,
+              23
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "17e20784a34be310e1614927c43dcd312b15b2e526b421862ce6032639171008",
+            "Far shin": "745b03ab3dc1160706605f50bdf44da8dabf35b7decd281822f195fc49c1dc2e",
+            "Far boot": "eb356efc88523428ea9e5f689212e10413e5475b0b248efa365f9f659b7556bb",
+            "Near thigh": "af29aa96ea4ce7b6c70f904a4c36cd62a971af3f0009d7809bd17d88c6dcfd55",
+            "Near shin": "1bc61770082adc16727340513c338ba78de35cce2298561ec99c2ab224659a81",
+            "Near boot": "dc318239612d673eada4ad7d75aa27e15464b1342611b2c5f4bb869d8e7e7947",
+            "Far upper arm": "887b44d90a6a8d6440f1e2ecec36d6b5e48136923e643c5d9d17b4081d4c4e19",
+            "Far forearm": "8c05c3d00e95bada983bf4e826ad73b3536840e312c7ceff01cebe97023a2891",
+            "Far hand": "bbe50e545ce466871dbe31e94a0826bd2ff3f1d195210c2dfc70db3a6be8904e",
+            "Torso": "c851cfdabc6c63c06458684c0276efbc7a9cc8179af1b48da83aa5f137097296",
+            "Near upper arm": "0a7b203cde9f65d1d99cf6c485d32e36d8f59f2a1780cedc4bd6cc570bd712bd",
+            "Near forearm": "8a97a12fef80ecba0858b334f8de0ac5e642412c3e735d5ccc94fdab42b525b5",
+            "Near hand": "44edc5a9ba7a6265c0fbc4770c946e0e1ff26940dd3ba47693d68efaed58562c",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "4abcdc78616cebeabf93e193ebbd98d48a78bcc8f4f0a8b41c7d6f030ee88f14",
+            "Hair": "d29ccc0f7a5efb44d47f5246caf7ee0d3f572be50fdcfd1b488bb0c30dbf12c6"
+          }
+        }
+      ],
+      "clip": {
+        "tag": "idle",
+        "direction": "down-right",
+        "loop": true,
+        "order": [
+          0,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "unique": 3,
+      "sourceIdleHash": "fe2dab5621e475460a2dae6abf2389fd0ea6125a912ed8efb8ec2df0c01206af"
+    },
+    "right": {
+      "assetId": "52cd88b2-b6b",
+      "sourceId": "bfa84700-fb1",
+      "order": [
+        0,
+        9,
+        10,
+        11,
+        12
+      ],
+      "rows": [
+        {
+          "position": 0,
+          "index": 0,
+          "phase": "rest",
+          "duration": 200,
+          "hash": "56263e1df2692050b3224c4087e28b44e54ae33b1a0ebe90763f94392a63b7c5",
+          "bounds": {
+            "x": 11,
+            "y": 2,
+            "w": 11,
+            "h": 29
+          },
+          "components": [
+            236
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 0,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              12
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              16,
+              18
+            ],
+            "far-shin": [
+              16,
+              21
+            ],
+            "far-foot": [
+              16,
+              24
+            ],
+            "far-upper-arm": [
+              16,
+              10
+            ],
+            "far-forearm": [
+              16,
+              13
+            ],
+            "far-hand": [
+              17,
+              18
+            ],
+            "near-thigh": [
+              16,
+              21
+            ],
+            "near-shin": [
+              16,
+              25
+            ],
+            "near-foot": [
+              16,
+              28
+            ],
+            "near-upper-arm": [
+              16,
+              16
+            ],
+            "near-forearm": [
+              16,
+              20
+            ],
+            "near-hand": [
+              17,
+              24
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "8bc9f99db7954bf55df64c4ad3218ed004e6c82157b6dc9fccda3c0da37bf6f9",
+            "Far shin": "746988ef33a14e0bb3691ad3c983ada40195bed56bf2cdfc767be349fa3912fb",
+            "Far boot": "31b64b71371b17257a42856f6c0f85d12837b46dd70b0b39727aa6e5ccbe6585",
+            "Near thigh": "521f9b09ba7847731c3dc8262ec086cd69ff45daa0ab30cce3c49d375e064e67",
+            "Near shin": "f7a5b28c060d5566425629ef90613df5f4d7ffb60e66d70cbe35515b08fcec30",
+            "Near boot": "0a924f42da60a79b1bd35f9e3bbc775f34fbdde2fc9cc87c7ff988a20e7c294f",
+            "Far upper arm": "e7463111fc2d7a013e754252eddbeb11105f012f1c607d7e2a257c62e19b5c99",
+            "Far forearm": "8898d83427c876abb40c65a713406b8959389e10a635d2c9308d80bf918a809c",
+            "Far hand": "8234ef34b3bdd7d030308d972b4858a45c96ca2287278daec4dc7dc7b9ec8522",
+            "Torso": "e6c0c179872d99c280ec825c2927ca7e5b3d00b826e478662f9ca875fdc3b4f2",
+            "Near upper arm": "cec87885879e8672aad8cd10a82df4df34a6a1c3ff6c9f7415f19c3504e2da88",
+            "Near forearm": "ffda760aba4f980ac640e24624aef2fbc5f03e53fb7b85b09d0cd388086475d8",
+            "Near hand": "0ffb902c68abd9bf4ed6b95b1bda55afe9a2ba712d02cb545a42d29704c62dbc",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "099cfeb0e25df437cd5c3873d835e26fc1a52f8c0d5e6ed4336af6658a498179",
+            "Hair": "e8cec7acc0028d637e8f38c934be19a05fe5cc3ea12a627f3905e7869eb29142"
+          }
+        },
+        {
+          "position": 1,
+          "index": 9,
+          "phase": "rest-hold",
+          "duration": 380,
+          "hash": "56263e1df2692050b3224c4087e28b44e54ae33b1a0ebe90763f94392a63b7c5",
+          "bounds": {
+            "x": 11,
+            "y": 2,
+            "w": 11,
+            "h": 29
+          },
+          "components": [
+            236
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 0,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              12
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              16,
+              18
+            ],
+            "far-shin": [
+              16,
+              21
+            ],
+            "far-foot": [
+              16,
+              24
+            ],
+            "far-upper-arm": [
+              16,
+              10
+            ],
+            "far-forearm": [
+              16,
+              13
+            ],
+            "far-hand": [
+              17,
+              18
+            ],
+            "near-thigh": [
+              16,
+              21
+            ],
+            "near-shin": [
+              16,
+              25
+            ],
+            "near-foot": [
+              16,
+              28
+            ],
+            "near-upper-arm": [
+              16,
+              16
+            ],
+            "near-forearm": [
+              16,
+              20
+            ],
+            "near-hand": [
+              17,
+              24
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "8bc9f99db7954bf55df64c4ad3218ed004e6c82157b6dc9fccda3c0da37bf6f9",
+            "Far shin": "746988ef33a14e0bb3691ad3c983ada40195bed56bf2cdfc767be349fa3912fb",
+            "Far boot": "31b64b71371b17257a42856f6c0f85d12837b46dd70b0b39727aa6e5ccbe6585",
+            "Near thigh": "521f9b09ba7847731c3dc8262ec086cd69ff45daa0ab30cce3c49d375e064e67",
+            "Near shin": "f7a5b28c060d5566425629ef90613df5f4d7ffb60e66d70cbe35515b08fcec30",
+            "Near boot": "0a924f42da60a79b1bd35f9e3bbc775f34fbdde2fc9cc87c7ff988a20e7c294f",
+            "Far upper arm": "e7463111fc2d7a013e754252eddbeb11105f012f1c607d7e2a257c62e19b5c99",
+            "Far forearm": "8898d83427c876abb40c65a713406b8959389e10a635d2c9308d80bf918a809c",
+            "Far hand": "8234ef34b3bdd7d030308d972b4858a45c96ca2287278daec4dc7dc7b9ec8522",
+            "Torso": "e6c0c179872d99c280ec825c2927ca7e5b3d00b826e478662f9ca875fdc3b4f2",
+            "Near upper arm": "cec87885879e8672aad8cd10a82df4df34a6a1c3ff6c9f7415f19c3504e2da88",
+            "Near forearm": "ffda760aba4f980ac640e24624aef2fbc5f03e53fb7b85b09d0cd388086475d8",
+            "Near hand": "0ffb902c68abd9bf4ed6b95b1bda55afe9a2ba712d02cb545a42d29704c62dbc",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "099cfeb0e25df437cd5c3873d835e26fc1a52f8c0d5e6ed4336af6658a498179",
+            "Hair": "e8cec7acc0028d637e8f38c934be19a05fe5cc3ea12a627f3905e7869eb29142"
+          }
+        },
+        {
+          "position": 2,
+          "index": 10,
+          "phase": "inhale-start",
+          "duration": 250,
+          "hash": "c0fd21320f3f7ada15651652a9bd8f222430e0642e2a7364e2658f734f282f03",
+          "bounds": {
+            "x": 11,
+            "y": 2,
+            "w": 11,
+            "h": 29
+          },
+          "components": [
+            237
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 24,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              12
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              16,
+              18
+            ],
+            "far-shin": [
+              16,
+              21
+            ],
+            "far-foot": [
+              16,
+              24
+            ],
+            "far-upper-arm": [
+              16,
+              9
+            ],
+            "far-forearm": [
+              16,
+              12
+            ],
+            "far-hand": [
+              17,
+              17
+            ],
+            "near-thigh": [
+              16,
+              21
+            ],
+            "near-shin": [
+              16,
+              25
+            ],
+            "near-foot": [
+              16,
+              28
+            ],
+            "near-upper-arm": [
+              16,
+              15
+            ],
+            "near-forearm": [
+              16,
+              19
+            ],
+            "near-hand": [
+              17,
+              23
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "8bc9f99db7954bf55df64c4ad3218ed004e6c82157b6dc9fccda3c0da37bf6f9",
+            "Far shin": "746988ef33a14e0bb3691ad3c983ada40195bed56bf2cdfc767be349fa3912fb",
+            "Far boot": "31b64b71371b17257a42856f6c0f85d12837b46dd70b0b39727aa6e5ccbe6585",
+            "Near thigh": "521f9b09ba7847731c3dc8262ec086cd69ff45daa0ab30cce3c49d375e064e67",
+            "Near shin": "f7a5b28c060d5566425629ef90613df5f4d7ffb60e66d70cbe35515b08fcec30",
+            "Near boot": "0a924f42da60a79b1bd35f9e3bbc775f34fbdde2fc9cc87c7ff988a20e7c294f",
+            "Far upper arm": "c602755f64ced34d1c31b00d2a4646ab37ac9b2d8c51d98f947c7b56ecf30f38",
+            "Far forearm": "653dce4581b3ed8d257e08b6d7c16d437ad6cec0ad8b5579ca5e0f27bd517a58",
+            "Far hand": "4f7df55631d7d6eb644fbcc5b60b418a2a191da7e6db4ca4579f34d1d3623870",
+            "Torso": "e6c0c179872d99c280ec825c2927ca7e5b3d00b826e478662f9ca875fdc3b4f2",
+            "Near upper arm": "75e8096585a2ddd32e5581b02c89bfbe222847182f3642f662ccd9a648621bb6",
+            "Near forearm": "31314d9cdaeac1f2a21751c1293f4805249b4cc5135a8b919355614628751dfb",
+            "Near hand": "f11ea8627177c07ebca9ec31f1d051a7e149c3cc3d763b8de8a366f23a468ed9",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "099cfeb0e25df437cd5c3873d835e26fc1a52f8c0d5e6ed4336af6658a498179",
+            "Hair": "e8cec7acc0028d637e8f38c934be19a05fe5cc3ea12a627f3905e7869eb29142"
+          }
+        },
+        {
+          "position": 3,
+          "index": 11,
+          "phase": "expanded-chest",
+          "duration": 460,
+          "hash": "b454e372d4898e4273fb411b1ca591d7a9653aba91c7ede6015ab4fd95ec85fb",
+          "bounds": {
+            "x": 11,
+            "y": 2,
+            "w": 11,
+            "h": 29
+          },
+          "components": [
+            236
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 54,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              11
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              16,
+              18
+            ],
+            "far-shin": [
+              16,
+              21
+            ],
+            "far-foot": [
+              16,
+              24
+            ],
+            "far-upper-arm": [
+              16,
+              9
+            ],
+            "far-forearm": [
+              16,
+              12
+            ],
+            "far-hand": [
+              17,
+              17
+            ],
+            "near-thigh": [
+              16,
+              21
+            ],
+            "near-shin": [
+              16,
+              25
+            ],
+            "near-foot": [
+              16,
+              28
+            ],
+            "near-upper-arm": [
+              16,
+              15
+            ],
+            "near-forearm": [
+              16,
+              19
+            ],
+            "near-hand": [
+              17,
+              23
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "8bc9f99db7954bf55df64c4ad3218ed004e6c82157b6dc9fccda3c0da37bf6f9",
+            "Far shin": "746988ef33a14e0bb3691ad3c983ada40195bed56bf2cdfc767be349fa3912fb",
+            "Far boot": "31b64b71371b17257a42856f6c0f85d12837b46dd70b0b39727aa6e5ccbe6585",
+            "Near thigh": "521f9b09ba7847731c3dc8262ec086cd69ff45daa0ab30cce3c49d375e064e67",
+            "Near shin": "f7a5b28c060d5566425629ef90613df5f4d7ffb60e66d70cbe35515b08fcec30",
+            "Near boot": "0a924f42da60a79b1bd35f9e3bbc775f34fbdde2fc9cc87c7ff988a20e7c294f",
+            "Far upper arm": "c602755f64ced34d1c31b00d2a4646ab37ac9b2d8c51d98f947c7b56ecf30f38",
+            "Far forearm": "653dce4581b3ed8d257e08b6d7c16d437ad6cec0ad8b5579ca5e0f27bd517a58",
+            "Far hand": "4f7df55631d7d6eb644fbcc5b60b418a2a191da7e6db4ca4579f34d1d3623870",
+            "Torso": "5830a7a574607f4d2ff2f4d429613339b2b2bd1cdd5aeb1c9a79195a65723020",
+            "Near upper arm": "75e8096585a2ddd32e5581b02c89bfbe222847182f3642f662ccd9a648621bb6",
+            "Near forearm": "31314d9cdaeac1f2a21751c1293f4805249b4cc5135a8b919355614628751dfb",
+            "Near hand": "f11ea8627177c07ebca9ec31f1d051a7e149c3cc3d763b8de8a366f23a468ed9",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "099cfeb0e25df437cd5c3873d835e26fc1a52f8c0d5e6ed4336af6658a498179",
+            "Hair": "e8cec7acc0028d637e8f38c934be19a05fe5cc3ea12a627f3905e7869eb29142"
+          }
+        },
+        {
+          "position": 4,
+          "index": 12,
+          "phase": "exhale",
+          "duration": 280,
+          "hash": "c0fd21320f3f7ada15651652a9bd8f222430e0642e2a7364e2658f734f282f03",
+          "bounds": {
+            "x": 11,
+            "y": 2,
+            "w": 11,
+            "h": 29
+          },
+          "components": [
+            237
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 24,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              12
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              16,
+              18
+            ],
+            "far-shin": [
+              16,
+              21
+            ],
+            "far-foot": [
+              16,
+              24
+            ],
+            "far-upper-arm": [
+              16,
+              9
+            ],
+            "far-forearm": [
+              16,
+              12
+            ],
+            "far-hand": [
+              17,
+              17
+            ],
+            "near-thigh": [
+              16,
+              21
+            ],
+            "near-shin": [
+              16,
+              25
+            ],
+            "near-foot": [
+              16,
+              28
+            ],
+            "near-upper-arm": [
+              16,
+              15
+            ],
+            "near-forearm": [
+              16,
+              19
+            ],
+            "near-hand": [
+              17,
+              23
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "8bc9f99db7954bf55df64c4ad3218ed004e6c82157b6dc9fccda3c0da37bf6f9",
+            "Far shin": "746988ef33a14e0bb3691ad3c983ada40195bed56bf2cdfc767be349fa3912fb",
+            "Far boot": "31b64b71371b17257a42856f6c0f85d12837b46dd70b0b39727aa6e5ccbe6585",
+            "Near thigh": "521f9b09ba7847731c3dc8262ec086cd69ff45daa0ab30cce3c49d375e064e67",
+            "Near shin": "f7a5b28c060d5566425629ef90613df5f4d7ffb60e66d70cbe35515b08fcec30",
+            "Near boot": "0a924f42da60a79b1bd35f9e3bbc775f34fbdde2fc9cc87c7ff988a20e7c294f",
+            "Far upper arm": "c602755f64ced34d1c31b00d2a4646ab37ac9b2d8c51d98f947c7b56ecf30f38",
+            "Far forearm": "653dce4581b3ed8d257e08b6d7c16d437ad6cec0ad8b5579ca5e0f27bd517a58",
+            "Far hand": "4f7df55631d7d6eb644fbcc5b60b418a2a191da7e6db4ca4579f34d1d3623870",
+            "Torso": "e6c0c179872d99c280ec825c2927ca7e5b3d00b826e478662f9ca875fdc3b4f2",
+            "Near upper arm": "75e8096585a2ddd32e5581b02c89bfbe222847182f3642f662ccd9a648621bb6",
+            "Near forearm": "31314d9cdaeac1f2a21751c1293f4805249b4cc5135a8b919355614628751dfb",
+            "Near hand": "f11ea8627177c07ebca9ec31f1d051a7e149c3cc3d763b8de8a366f23a468ed9",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "099cfeb0e25df437cd5c3873d835e26fc1a52f8c0d5e6ed4336af6658a498179",
+            "Hair": "e8cec7acc0028d637e8f38c934be19a05fe5cc3ea12a627f3905e7869eb29142"
+          }
+        }
+      ],
+      "clip": {
+        "tag": "idle",
+        "direction": "right",
+        "loop": true,
+        "order": [
+          0,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "unique": 3,
+      "sourceIdleHash": "56263e1df2692050b3224c4087e28b44e54ae33b1a0ebe90763f94392a63b7c5"
+    },
+    "up-right": {
+      "assetId": "9a6668f0-212",
+      "sourceId": "6af39fb3-3f7",
+      "order": [
+        0,
+        9,
+        10,
+        11,
+        12
+      ],
+      "rows": [
+        {
+          "position": 0,
+          "index": 0,
+          "phase": "rest",
+          "duration": 200,
+          "hash": "c71f9c877571b6d3022b300b05a0f619c326d25f3bcaccc84430e288f5b83d0e",
+          "bounds": {
+            "x": 9,
+            "y": 2,
+            "w": 15,
+            "h": 28
+          },
+          "components": [
+            301
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 0,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              12
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              14,
+              18
+            ],
+            "far-shin": [
+              14,
+              22
+            ],
+            "far-foot": [
+              14,
+              25
+            ],
+            "far-upper-arm": [
+              12,
+              11
+            ],
+            "far-forearm": [
+              11,
+              14
+            ],
+            "far-hand": [
+              12,
+              18
+            ],
+            "near-thigh": [
+              18,
+              20
+            ],
+            "near-shin": [
+              19,
+              24
+            ],
+            "near-foot": [
+              19,
+              27
+            ],
+            "near-upper-arm": [
+              20,
+              15
+            ],
+            "near-forearm": [
+              21,
+              19
+            ],
+            "near-hand": [
+              21,
+              23
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "7e3a82d287bb4ad0d8a8be57f7e945b24eddb8311ed48c3b2b29575522492542",
+            "Far shin": "2b1ffb35f7c9d35dbf16bd5248fdbe63b7230e2921f013c59b68ff6bab546653",
+            "Far boot": "b1c59f26b34ded25d23d5b8ac7b4b9110309db6cd03d7098210e1401da25d775",
+            "Near thigh": "d910efc053773c9639179426ed8931a5935f37077e8c7d212fd0761c426a6ebf",
+            "Near shin": "879b901d96f784b0447940c19e1ac288df9253c5d1a047614848aa210e14166e",
+            "Near boot": "6215b6a9772aed43caf6b92bda0200db9f087a6018429f969a5978283337b6da",
+            "Far upper arm": "75635e615dee86e8ad163b8a0d28b65cdbf7548c676436db0a78887e98db5fbd",
+            "Far forearm": "cad06201c952201ad415cbc1cc92c86df77f33b33909ba6fefc1d1426bdbc3cc",
+            "Far hand": "e8af12b9a7c11b1742cc60fe224dd0bf20481db5fccdc93175645e297eaa3327",
+            "Torso": "af159c8359d733ea375796ced7ac7ead5711ddddfa5194aa67f8894383710b70",
+            "Near upper arm": "b0f3fa733133676dfe6700f47aff03b0ca7d82ddadc9726ccb3677226b226579",
+            "Near forearm": "e2052dcc0c4570d6a31f2164f0434c5d99dcd492809a22adb7a6f4526f9edc96",
+            "Near hand": "13bda6cd88d4926d939524d5607e1b1c8466399b7ef4aafca4dab0f803f293c1",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "2635fd0f52bcc5dde70a6adc9025a3377e4f66cef717ed2616f36bf095bbde71",
+            "Hair": "27e33e7b3b857bf5a854ee84a6ac53cc910af4b46d4f2c55d6e20d36ff6b0c11"
+          }
+        },
+        {
+          "position": 1,
+          "index": 9,
+          "phase": "rest-hold",
+          "duration": 380,
+          "hash": "c71f9c877571b6d3022b300b05a0f619c326d25f3bcaccc84430e288f5b83d0e",
+          "bounds": {
+            "x": 9,
+            "y": 2,
+            "w": 15,
+            "h": 28
+          },
+          "components": [
+            301
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 0,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              12
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              14,
+              18
+            ],
+            "far-shin": [
+              14,
+              22
+            ],
+            "far-foot": [
+              14,
+              25
+            ],
+            "far-upper-arm": [
+              12,
+              11
+            ],
+            "far-forearm": [
+              11,
+              14
+            ],
+            "far-hand": [
+              12,
+              18
+            ],
+            "near-thigh": [
+              18,
+              20
+            ],
+            "near-shin": [
+              19,
+              24
+            ],
+            "near-foot": [
+              19,
+              27
+            ],
+            "near-upper-arm": [
+              20,
+              15
+            ],
+            "near-forearm": [
+              21,
+              19
+            ],
+            "near-hand": [
+              21,
+              23
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "7e3a82d287bb4ad0d8a8be57f7e945b24eddb8311ed48c3b2b29575522492542",
+            "Far shin": "2b1ffb35f7c9d35dbf16bd5248fdbe63b7230e2921f013c59b68ff6bab546653",
+            "Far boot": "b1c59f26b34ded25d23d5b8ac7b4b9110309db6cd03d7098210e1401da25d775",
+            "Near thigh": "d910efc053773c9639179426ed8931a5935f37077e8c7d212fd0761c426a6ebf",
+            "Near shin": "879b901d96f784b0447940c19e1ac288df9253c5d1a047614848aa210e14166e",
+            "Near boot": "6215b6a9772aed43caf6b92bda0200db9f087a6018429f969a5978283337b6da",
+            "Far upper arm": "75635e615dee86e8ad163b8a0d28b65cdbf7548c676436db0a78887e98db5fbd",
+            "Far forearm": "cad06201c952201ad415cbc1cc92c86df77f33b33909ba6fefc1d1426bdbc3cc",
+            "Far hand": "e8af12b9a7c11b1742cc60fe224dd0bf20481db5fccdc93175645e297eaa3327",
+            "Torso": "af159c8359d733ea375796ced7ac7ead5711ddddfa5194aa67f8894383710b70",
+            "Near upper arm": "b0f3fa733133676dfe6700f47aff03b0ca7d82ddadc9726ccb3677226b226579",
+            "Near forearm": "e2052dcc0c4570d6a31f2164f0434c5d99dcd492809a22adb7a6f4526f9edc96",
+            "Near hand": "13bda6cd88d4926d939524d5607e1b1c8466399b7ef4aafca4dab0f803f293c1",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "2635fd0f52bcc5dde70a6adc9025a3377e4f66cef717ed2616f36bf095bbde71",
+            "Hair": "27e33e7b3b857bf5a854ee84a6ac53cc910af4b46d4f2c55d6e20d36ff6b0c11"
+          }
+        },
+        {
+          "position": 2,
+          "index": 10,
+          "phase": "inhale-start",
+          "duration": 250,
+          "hash": "7cc267dda023b81f378b7742b85f022a64ad8ecf3748930b3ded1c616a516b4f",
+          "bounds": {
+            "x": 9,
+            "y": 2,
+            "w": 15,
+            "h": 28
+          },
+          "components": [
+            301
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 28,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              12
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              14,
+              18
+            ],
+            "far-shin": [
+              14,
+              22
+            ],
+            "far-foot": [
+              14,
+              25
+            ],
+            "far-upper-arm": [
+              12,
+              10
+            ],
+            "far-forearm": [
+              11,
+              13
+            ],
+            "far-hand": [
+              12,
+              17
+            ],
+            "near-thigh": [
+              18,
+              20
+            ],
+            "near-shin": [
+              19,
+              24
+            ],
+            "near-foot": [
+              19,
+              27
+            ],
+            "near-upper-arm": [
+              20,
+              14
+            ],
+            "near-forearm": [
+              21,
+              18
+            ],
+            "near-hand": [
+              21,
+              22
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "7e3a82d287bb4ad0d8a8be57f7e945b24eddb8311ed48c3b2b29575522492542",
+            "Far shin": "2b1ffb35f7c9d35dbf16bd5248fdbe63b7230e2921f013c59b68ff6bab546653",
+            "Far boot": "b1c59f26b34ded25d23d5b8ac7b4b9110309db6cd03d7098210e1401da25d775",
+            "Near thigh": "d910efc053773c9639179426ed8931a5935f37077e8c7d212fd0761c426a6ebf",
+            "Near shin": "879b901d96f784b0447940c19e1ac288df9253c5d1a047614848aa210e14166e",
+            "Near boot": "6215b6a9772aed43caf6b92bda0200db9f087a6018429f969a5978283337b6da",
+            "Far upper arm": "f62aaf99f31df411a1d661c8b7d3200dc768d0191ba0c65368dd17c75f06ed0e",
+            "Far forearm": "f035591abb3f98ca467f434d8a3b51b4308b5d7b8d723597c5c998e87d7e59fd",
+            "Far hand": "faeb029730ac97f63fad55b2a6504facb88a0be1d445c526cac8025a9f4c9b30",
+            "Torso": "af159c8359d733ea375796ced7ac7ead5711ddddfa5194aa67f8894383710b70",
+            "Near upper arm": "eab7f28a953a9b4dcb5a300fd9161e7ca2b49841cd1a8a8995c77a69b71007ee",
+            "Near forearm": "b4d45f22c5f730384dca31a9aba0a919c49add436ccad26cc9d166e13040db57",
+            "Near hand": "026dd0e1e2c54df5a03d9b0dbc5a64e39b3c7ae6c23cacf9ac9f4f251e31f494",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "2635fd0f52bcc5dde70a6adc9025a3377e4f66cef717ed2616f36bf095bbde71",
+            "Hair": "27e33e7b3b857bf5a854ee84a6ac53cc910af4b46d4f2c55d6e20d36ff6b0c11"
+          }
+        },
+        {
+          "position": 3,
+          "index": 11,
+          "phase": "expanded-chest",
+          "duration": 460,
+          "hash": "a45355c0bd234990b761d2827b1234deb7ab5359b8edbd60240b2397167f7267",
+          "bounds": {
+            "x": 9,
+            "y": 2,
+            "w": 15,
+            "h": 28
+          },
+          "components": [
+            301
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 74,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              11
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              14,
+              18
+            ],
+            "far-shin": [
+              14,
+              22
+            ],
+            "far-foot": [
+              14,
+              25
+            ],
+            "far-upper-arm": [
+              12,
+              10
+            ],
+            "far-forearm": [
+              11,
+              13
+            ],
+            "far-hand": [
+              12,
+              17
+            ],
+            "near-thigh": [
+              18,
+              20
+            ],
+            "near-shin": [
+              19,
+              24
+            ],
+            "near-foot": [
+              19,
+              27
+            ],
+            "near-upper-arm": [
+              20,
+              14
+            ],
+            "near-forearm": [
+              21,
+              18
+            ],
+            "near-hand": [
+              21,
+              22
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "7e3a82d287bb4ad0d8a8be57f7e945b24eddb8311ed48c3b2b29575522492542",
+            "Far shin": "2b1ffb35f7c9d35dbf16bd5248fdbe63b7230e2921f013c59b68ff6bab546653",
+            "Far boot": "b1c59f26b34ded25d23d5b8ac7b4b9110309db6cd03d7098210e1401da25d775",
+            "Near thigh": "d910efc053773c9639179426ed8931a5935f37077e8c7d212fd0761c426a6ebf",
+            "Near shin": "879b901d96f784b0447940c19e1ac288df9253c5d1a047614848aa210e14166e",
+            "Near boot": "6215b6a9772aed43caf6b92bda0200db9f087a6018429f969a5978283337b6da",
+            "Far upper arm": "f62aaf99f31df411a1d661c8b7d3200dc768d0191ba0c65368dd17c75f06ed0e",
+            "Far forearm": "f035591abb3f98ca467f434d8a3b51b4308b5d7b8d723597c5c998e87d7e59fd",
+            "Far hand": "faeb029730ac97f63fad55b2a6504facb88a0be1d445c526cac8025a9f4c9b30",
+            "Torso": "ee16e086b11d15432cb65779171c3e858c1a767ea0bd010ded9322ac0280c53f",
+            "Near upper arm": "eab7f28a953a9b4dcb5a300fd9161e7ca2b49841cd1a8a8995c77a69b71007ee",
+            "Near forearm": "b4d45f22c5f730384dca31a9aba0a919c49add436ccad26cc9d166e13040db57",
+            "Near hand": "026dd0e1e2c54df5a03d9b0dbc5a64e39b3c7ae6c23cacf9ac9f4f251e31f494",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "2635fd0f52bcc5dde70a6adc9025a3377e4f66cef717ed2616f36bf095bbde71",
+            "Hair": "27e33e7b3b857bf5a854ee84a6ac53cc910af4b46d4f2c55d6e20d36ff6b0c11"
+          }
+        },
+        {
+          "position": 4,
+          "index": 12,
+          "phase": "exhale",
+          "duration": 280,
+          "hash": "7cc267dda023b81f378b7742b85f022a64ad8ecf3748930b3ded1c616a516b4f",
+          "bounds": {
+            "x": 9,
+            "y": 2,
+            "w": 15,
+            "h": 28
+          },
+          "components": [
+            301
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 28,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              12
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              14,
+              18
+            ],
+            "far-shin": [
+              14,
+              22
+            ],
+            "far-foot": [
+              14,
+              25
+            ],
+            "far-upper-arm": [
+              12,
+              10
+            ],
+            "far-forearm": [
+              11,
+              13
+            ],
+            "far-hand": [
+              12,
+              17
+            ],
+            "near-thigh": [
+              18,
+              20
+            ],
+            "near-shin": [
+              19,
+              24
+            ],
+            "near-foot": [
+              19,
+              27
+            ],
+            "near-upper-arm": [
+              20,
+              14
+            ],
+            "near-forearm": [
+              21,
+              18
+            ],
+            "near-hand": [
+              21,
+              22
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "7e3a82d287bb4ad0d8a8be57f7e945b24eddb8311ed48c3b2b29575522492542",
+            "Far shin": "2b1ffb35f7c9d35dbf16bd5248fdbe63b7230e2921f013c59b68ff6bab546653",
+            "Far boot": "b1c59f26b34ded25d23d5b8ac7b4b9110309db6cd03d7098210e1401da25d775",
+            "Near thigh": "d910efc053773c9639179426ed8931a5935f37077e8c7d212fd0761c426a6ebf",
+            "Near shin": "879b901d96f784b0447940c19e1ac288df9253c5d1a047614848aa210e14166e",
+            "Near boot": "6215b6a9772aed43caf6b92bda0200db9f087a6018429f969a5978283337b6da",
+            "Far upper arm": "f62aaf99f31df411a1d661c8b7d3200dc768d0191ba0c65368dd17c75f06ed0e",
+            "Far forearm": "f035591abb3f98ca467f434d8a3b51b4308b5d7b8d723597c5c998e87d7e59fd",
+            "Far hand": "faeb029730ac97f63fad55b2a6504facb88a0be1d445c526cac8025a9f4c9b30",
+            "Torso": "af159c8359d733ea375796ced7ac7ead5711ddddfa5194aa67f8894383710b70",
+            "Near upper arm": "eab7f28a953a9b4dcb5a300fd9161e7ca2b49841cd1a8a8995c77a69b71007ee",
+            "Near forearm": "b4d45f22c5f730384dca31a9aba0a919c49add436ccad26cc9d166e13040db57",
+            "Near hand": "026dd0e1e2c54df5a03d9b0dbc5a64e39b3c7ae6c23cacf9ac9f4f251e31f494",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "2635fd0f52bcc5dde70a6adc9025a3377e4f66cef717ed2616f36bf095bbde71",
+            "Hair": "27e33e7b3b857bf5a854ee84a6ac53cc910af4b46d4f2c55d6e20d36ff6b0c11"
+          }
+        }
+      ],
+      "clip": {
+        "tag": "idle",
+        "direction": "up-right",
+        "loop": true,
+        "order": [
+          0,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "unique": 3,
+      "sourceIdleHash": "c71f9c877571b6d3022b300b05a0f619c326d25f3bcaccc84430e288f5b83d0e"
+    },
+    "up": {
+      "assetId": "c4ae5340-e8e",
+      "sourceId": "3e48421a-ea8",
+      "order": [
+        0,
+        9,
+        10,
+        11,
+        12
+      ],
+      "rows": [
+        {
+          "position": 0,
+          "index": 0,
+          "phase": "rest",
+          "duration": 200,
+          "hash": "de6fbcf11cc30cace9c023000a478ced37b74e08eda9794746d9cf4657b19b36",
+          "bounds": {
+            "x": 8,
+            "y": 2,
+            "w": 18,
+            "h": 27
+          },
+          "components": [
+            339
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 0,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              12
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              19,
+              19
+            ],
+            "far-shin": [
+              19,
+              23
+            ],
+            "far-foot": [
+              19,
+              26
+            ],
+            "far-upper-arm": [
+              22,
+              13
+            ],
+            "far-forearm": [
+              23,
+              16
+            ],
+            "far-hand": [
+              23,
+              21
+            ],
+            "near-thigh": [
+              13,
+              19
+            ],
+            "near-shin": [
+              13,
+              23
+            ],
+            "near-foot": [
+              13,
+              26
+            ],
+            "near-upper-arm": [
+              11,
+              13
+            ],
+            "near-forearm": [
+              9,
+              16
+            ],
+            "near-hand": [
+              9,
+              21
+            ]
+          },
+          "layerHashes": {
+            "Near thigh": "4388237b51906593c7836cd7e14eacadb79e3e7080939b47ececfcda5c8ab709",
+            "Near shin": "f05468374cd3f737ce2c7555195bf4371655ffaa6c319b70ebb91d6e75ff4c89",
+            "Near boot": "dab7a170438f08760db6efd7774d96e2b0e8f7814ca5eb3ce0733ecab0403b66",
+            "Far thigh": "0b72c556efcd13e7db5f4ce4182fccbafc2e89be019331198d4c3cb4291458bd",
+            "Far shin": "de54bc49ddee02ddfa14846629c867a6d029391f72df5c292f1c18b95701eccc",
+            "Far boot": "6b64c0e99c90880a6fa7cbabcc5b2253be64d64162285fceb73ccb388d09ee38",
+            "Torso": "102a0272c49470218e2289eaa9a4bd0263fb7fd2bc3bc810dc272703d0a98979",
+            "Far upper arm": "3b81ce1fe250af3f53d300d57919b87d095d272d71221139d4823dcd45805052",
+            "Far forearm": "2d1cb1f1109b15f24d72470479025554e502793a0849bd0a938cd50da4d7fadc",
+            "Far hand": "7d04d0cfc0d344607d15801ab16ed6b03063b012f7e2ff31615b16809cbc378d",
+            "Near upper arm": "acd3fb90029b55997a67489e6474ffa03d6e7eeaf8cad969b63e6d567e9baefb",
+            "Near forearm": "c37d3f3aa4c439fd66554562af5368c4907853655ef6bd893e976f3eb941f605",
+            "Near hand": "74db6089dc549f20b397de24d306f5014327dc64164772bf3759495cd6cd22ca",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "7d139745d0c7d9f380dd5be7235089e33baf0fbd0f40a8756f600d27032f0fa8",
+            "Hair": "53f110f1f6730a56e835dd51ee24ec18137bd3a81f54957843a7e066c340d79c"
+          }
+        },
+        {
+          "position": 1,
+          "index": 9,
+          "phase": "rest-hold",
+          "duration": 380,
+          "hash": "de6fbcf11cc30cace9c023000a478ced37b74e08eda9794746d9cf4657b19b36",
+          "bounds": {
+            "x": 8,
+            "y": 2,
+            "w": 18,
+            "h": 27
+          },
+          "components": [
+            339
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 0,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              12
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              19,
+              19
+            ],
+            "far-shin": [
+              19,
+              23
+            ],
+            "far-foot": [
+              19,
+              26
+            ],
+            "far-upper-arm": [
+              22,
+              13
+            ],
+            "far-forearm": [
+              23,
+              16
+            ],
+            "far-hand": [
+              23,
+              21
+            ],
+            "near-thigh": [
+              13,
+              19
+            ],
+            "near-shin": [
+              13,
+              23
+            ],
+            "near-foot": [
+              13,
+              26
+            ],
+            "near-upper-arm": [
+              11,
+              13
+            ],
+            "near-forearm": [
+              9,
+              16
+            ],
+            "near-hand": [
+              9,
+              21
+            ]
+          },
+          "layerHashes": {
+            "Near thigh": "4388237b51906593c7836cd7e14eacadb79e3e7080939b47ececfcda5c8ab709",
+            "Near shin": "f05468374cd3f737ce2c7555195bf4371655ffaa6c319b70ebb91d6e75ff4c89",
+            "Near boot": "dab7a170438f08760db6efd7774d96e2b0e8f7814ca5eb3ce0733ecab0403b66",
+            "Far thigh": "0b72c556efcd13e7db5f4ce4182fccbafc2e89be019331198d4c3cb4291458bd",
+            "Far shin": "de54bc49ddee02ddfa14846629c867a6d029391f72df5c292f1c18b95701eccc",
+            "Far boot": "6b64c0e99c90880a6fa7cbabcc5b2253be64d64162285fceb73ccb388d09ee38",
+            "Torso": "102a0272c49470218e2289eaa9a4bd0263fb7fd2bc3bc810dc272703d0a98979",
+            "Far upper arm": "3b81ce1fe250af3f53d300d57919b87d095d272d71221139d4823dcd45805052",
+            "Far forearm": "2d1cb1f1109b15f24d72470479025554e502793a0849bd0a938cd50da4d7fadc",
+            "Far hand": "7d04d0cfc0d344607d15801ab16ed6b03063b012f7e2ff31615b16809cbc378d",
+            "Near upper arm": "acd3fb90029b55997a67489e6474ffa03d6e7eeaf8cad969b63e6d567e9baefb",
+            "Near forearm": "c37d3f3aa4c439fd66554562af5368c4907853655ef6bd893e976f3eb941f605",
+            "Near hand": "74db6089dc549f20b397de24d306f5014327dc64164772bf3759495cd6cd22ca",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "7d139745d0c7d9f380dd5be7235089e33baf0fbd0f40a8756f600d27032f0fa8",
+            "Hair": "53f110f1f6730a56e835dd51ee24ec18137bd3a81f54957843a7e066c340d79c"
+          }
+        },
+        {
+          "position": 2,
+          "index": 10,
+          "phase": "inhale-start",
+          "duration": 250,
+          "hash": "4bd3e3ae9a1d280324eadffb3982dfaca0df1440187d35f606fb047bc8c0f729",
+          "bounds": {
+            "x": 8,
+            "y": 2,
+            "w": 18,
+            "h": 27
+          },
+          "components": [
+            341
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 54,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              12
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              19,
+              19
+            ],
+            "far-shin": [
+              19,
+              23
+            ],
+            "far-foot": [
+              19,
+              26
+            ],
+            "far-upper-arm": [
+              22,
+              12
+            ],
+            "far-forearm": [
+              23,
+              15
+            ],
+            "far-hand": [
+              23,
+              20
+            ],
+            "near-thigh": [
+              13,
+              19
+            ],
+            "near-shin": [
+              13,
+              23
+            ],
+            "near-foot": [
+              13,
+              26
+            ],
+            "near-upper-arm": [
+              11,
+              12
+            ],
+            "near-forearm": [
+              9,
+              15
+            ],
+            "near-hand": [
+              9,
+              20
+            ]
+          },
+          "layerHashes": {
+            "Near thigh": "4388237b51906593c7836cd7e14eacadb79e3e7080939b47ececfcda5c8ab709",
+            "Near shin": "f05468374cd3f737ce2c7555195bf4371655ffaa6c319b70ebb91d6e75ff4c89",
+            "Near boot": "dab7a170438f08760db6efd7774d96e2b0e8f7814ca5eb3ce0733ecab0403b66",
+            "Far thigh": "0b72c556efcd13e7db5f4ce4182fccbafc2e89be019331198d4c3cb4291458bd",
+            "Far shin": "de54bc49ddee02ddfa14846629c867a6d029391f72df5c292f1c18b95701eccc",
+            "Far boot": "6b64c0e99c90880a6fa7cbabcc5b2253be64d64162285fceb73ccb388d09ee38",
+            "Torso": "102a0272c49470218e2289eaa9a4bd0263fb7fd2bc3bc810dc272703d0a98979",
+            "Far upper arm": "85a4930ea23462e504f3a0707c41e91ca1e68513cd4a56215f7ed4f547e157ea",
+            "Far forearm": "02b6afb3a1d1ac052f401c5abc4bcbd7775f4ac648ad27c1138667f70c0e78a6",
+            "Far hand": "d34efb8df2e5f75f3009afc72655c5f8493af86d9152467232f1bb7a79b6e3e3",
+            "Near upper arm": "1d31d0ea8ca0748e929cb86f58bdf8fdbdc3c27241d943ca52d44b35edd265a1",
+            "Near forearm": "5c3f07989fd8df697c2a799457e299e6d9cda3dffbf79f5763a1a84ff7c690b5",
+            "Near hand": "b3fbccac6cbef2c321c174cb9c358b9486b1dd16464de7ceb2b9cc69f11f653f",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "7d139745d0c7d9f380dd5be7235089e33baf0fbd0f40a8756f600d27032f0fa8",
+            "Hair": "53f110f1f6730a56e835dd51ee24ec18137bd3a81f54957843a7e066c340d79c"
+          }
+        },
+        {
+          "position": 3,
+          "index": 11,
+          "phase": "expanded-chest",
+          "duration": 460,
+          "hash": "b25786197413b7a1b1df4a43e847a00d7f9bbcc06e7c7ff605907094e402e92a",
+          "bounds": {
+            "x": 8,
+            "y": 2,
+            "w": 18,
+            "h": 27
+          },
+          "components": [
+            339
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 98,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              11
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              19,
+              19
+            ],
+            "far-shin": [
+              19,
+              23
+            ],
+            "far-foot": [
+              19,
+              26
+            ],
+            "far-upper-arm": [
+              22,
+              12
+            ],
+            "far-forearm": [
+              23,
+              15
+            ],
+            "far-hand": [
+              23,
+              20
+            ],
+            "near-thigh": [
+              13,
+              19
+            ],
+            "near-shin": [
+              13,
+              23
+            ],
+            "near-foot": [
+              13,
+              26
+            ],
+            "near-upper-arm": [
+              11,
+              12
+            ],
+            "near-forearm": [
+              9,
+              15
+            ],
+            "near-hand": [
+              9,
+              20
+            ]
+          },
+          "layerHashes": {
+            "Near thigh": "4388237b51906593c7836cd7e14eacadb79e3e7080939b47ececfcda5c8ab709",
+            "Near shin": "f05468374cd3f737ce2c7555195bf4371655ffaa6c319b70ebb91d6e75ff4c89",
+            "Near boot": "dab7a170438f08760db6efd7774d96e2b0e8f7814ca5eb3ce0733ecab0403b66",
+            "Far thigh": "0b72c556efcd13e7db5f4ce4182fccbafc2e89be019331198d4c3cb4291458bd",
+            "Far shin": "de54bc49ddee02ddfa14846629c867a6d029391f72df5c292f1c18b95701eccc",
+            "Far boot": "6b64c0e99c90880a6fa7cbabcc5b2253be64d64162285fceb73ccb388d09ee38",
+            "Torso": "ee424b42151485876da38402f809ef4357d3d29d32a598956142b9ba7cc5d620",
+            "Far upper arm": "85a4930ea23462e504f3a0707c41e91ca1e68513cd4a56215f7ed4f547e157ea",
+            "Far forearm": "02b6afb3a1d1ac052f401c5abc4bcbd7775f4ac648ad27c1138667f70c0e78a6",
+            "Far hand": "d34efb8df2e5f75f3009afc72655c5f8493af86d9152467232f1bb7a79b6e3e3",
+            "Near upper arm": "1d31d0ea8ca0748e929cb86f58bdf8fdbdc3c27241d943ca52d44b35edd265a1",
+            "Near forearm": "5c3f07989fd8df697c2a799457e299e6d9cda3dffbf79f5763a1a84ff7c690b5",
+            "Near hand": "b3fbccac6cbef2c321c174cb9c358b9486b1dd16464de7ceb2b9cc69f11f653f",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "7d139745d0c7d9f380dd5be7235089e33baf0fbd0f40a8756f600d27032f0fa8",
+            "Hair": "53f110f1f6730a56e835dd51ee24ec18137bd3a81f54957843a7e066c340d79c"
+          }
+        },
+        {
+          "position": 4,
+          "index": 12,
+          "phase": "exhale",
+          "duration": 280,
+          "hash": "4bd3e3ae9a1d280324eadffb3982dfaca0df1440187d35f606fb047bc8c0f729",
+          "bounds": {
+            "x": 8,
+            "y": 2,
+            "w": 18,
+            "h": 27
+          },
+          "components": [
+            341
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 54,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              12
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              19,
+              19
+            ],
+            "far-shin": [
+              19,
+              23
+            ],
+            "far-foot": [
+              19,
+              26
+            ],
+            "far-upper-arm": [
+              22,
+              12
+            ],
+            "far-forearm": [
+              23,
+              15
+            ],
+            "far-hand": [
+              23,
+              20
+            ],
+            "near-thigh": [
+              13,
+              19
+            ],
+            "near-shin": [
+              13,
+              23
+            ],
+            "near-foot": [
+              13,
+              26
+            ],
+            "near-upper-arm": [
+              11,
+              12
+            ],
+            "near-forearm": [
+              9,
+              15
+            ],
+            "near-hand": [
+              9,
+              20
+            ]
+          },
+          "layerHashes": {
+            "Near thigh": "4388237b51906593c7836cd7e14eacadb79e3e7080939b47ececfcda5c8ab709",
+            "Near shin": "f05468374cd3f737ce2c7555195bf4371655ffaa6c319b70ebb91d6e75ff4c89",
+            "Near boot": "dab7a170438f08760db6efd7774d96e2b0e8f7814ca5eb3ce0733ecab0403b66",
+            "Far thigh": "0b72c556efcd13e7db5f4ce4182fccbafc2e89be019331198d4c3cb4291458bd",
+            "Far shin": "de54bc49ddee02ddfa14846629c867a6d029391f72df5c292f1c18b95701eccc",
+            "Far boot": "6b64c0e99c90880a6fa7cbabcc5b2253be64d64162285fceb73ccb388d09ee38",
+            "Torso": "102a0272c49470218e2289eaa9a4bd0263fb7fd2bc3bc810dc272703d0a98979",
+            "Far upper arm": "85a4930ea23462e504f3a0707c41e91ca1e68513cd4a56215f7ed4f547e157ea",
+            "Far forearm": "02b6afb3a1d1ac052f401c5abc4bcbd7775f4ac648ad27c1138667f70c0e78a6",
+            "Far hand": "d34efb8df2e5f75f3009afc72655c5f8493af86d9152467232f1bb7a79b6e3e3",
+            "Near upper arm": "1d31d0ea8ca0748e929cb86f58bdf8fdbdc3c27241d943ca52d44b35edd265a1",
+            "Near forearm": "5c3f07989fd8df697c2a799457e299e6d9cda3dffbf79f5763a1a84ff7c690b5",
+            "Near hand": "b3fbccac6cbef2c321c174cb9c358b9486b1dd16464de7ceb2b9cc69f11f653f",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "7d139745d0c7d9f380dd5be7235089e33baf0fbd0f40a8756f600d27032f0fa8",
+            "Hair": "53f110f1f6730a56e835dd51ee24ec18137bd3a81f54957843a7e066c340d79c"
+          }
+        }
+      ],
+      "clip": {
+        "tag": "idle",
+        "direction": "up",
+        "loop": true,
+        "order": [
+          0,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "unique": 3,
+      "sourceIdleHash": "de6fbcf11cc30cace9c023000a478ced37b74e08eda9794746d9cf4657b19b36"
+    },
+    "up-left": {
+      "assetId": "7403e7a5-852",
+      "sourceId": "664e4bca-c78",
+      "order": [
+        0,
+        9,
+        10,
+        11,
+        12
+      ],
+      "rows": [
+        {
+          "position": 0,
+          "index": 0,
+          "phase": "rest",
+          "duration": 200,
+          "hash": "b2dd7cd479570c87f020f6599ff04a065f11b7b79da03ddacd734cc8c2b9f788",
+          "bounds": {
+            "x": 10,
+            "y": 2,
+            "w": 14,
+            "h": 28
+          },
+          "components": [
+            298
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 0,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              12
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              18,
+              18
+            ],
+            "far-shin": [
+              18,
+              22
+            ],
+            "far-foot": [
+              18,
+              25
+            ],
+            "far-upper-arm": [
+              20,
+              11
+            ],
+            "far-forearm": [
+              21,
+              14
+            ],
+            "far-hand": [
+              20,
+              18
+            ],
+            "near-thigh": [
+              14,
+              20
+            ],
+            "near-shin": [
+              13,
+              24
+            ],
+            "near-foot": [
+              13,
+              27
+            ],
+            "near-upper-arm": [
+              12,
+              15
+            ],
+            "near-forearm": [
+              11,
+              19
+            ],
+            "near-hand": [
+              11,
+              23
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "daa277e908ea16e94c45462ae643e06e2ac9c4f485c271aad0ac4a6c41df4f15",
+            "Far shin": "756ce2f2ddc53b0b57b822b634ef1ca04095074fd5029d68bf910c34725e1bef",
+            "Far boot": "f9cb0f1f7b28cdddec0665105b0a6345241fd3e721c05c6199a07093a90300a7",
+            "Near thigh": "2351f746ddcf7a5efe5de40ab8bf19596155bf341a36b708b39583f3cd41d95b",
+            "Near shin": "93f513942d3f170bb863feeebe4951f00d47ba95e71e8d0a64d930da7402ecf1",
+            "Near boot": "1bee0aeaa9a7e62bb362c4ec4c7a45d05ba94665e870a96e8abe9284b153eb83",
+            "Far upper arm": "f98912b6409d2629886b1de2e902b6aa723814412f961491388b469b16e6c979",
+            "Far forearm": "a0034d4513a2d5b6e95190da1df13bc032ca4aa5547818fa9770b829b8e84d95",
+            "Far hand": "919ea08edbb72efa7d7874fab8556d913b9bd1cec3088fba8b1f00f7735bb213",
+            "Torso": "7f3754df7335ee48712300bbf02a28b10575b471fb633df63c95e60144a03456",
+            "Near upper arm": "7503a830224b2e5606b99df5ed6d65fefe1490adb60e1397ac0e487706f1f3fa",
+            "Near forearm": "91ee03877289452d6dd5d54d92895ff83c87d2d5940b5fb8eaa9a4cc9a295670",
+            "Near hand": "22d54b2c498b8d4aa9fd00f4a2d29a49f01f61022c60caf5c1cf891cae1c4b6e",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "389da84c1c6807012c0a816489b32ef9d6834034096284aa2bdc863a4787d208",
+            "Hair": "f820221dcf8b3db573c063e26118a94955a218447a193820cea8afaa1f52445d"
+          }
+        },
+        {
+          "position": 1,
+          "index": 9,
+          "phase": "rest-hold",
+          "duration": 380,
+          "hash": "b2dd7cd479570c87f020f6599ff04a065f11b7b79da03ddacd734cc8c2b9f788",
+          "bounds": {
+            "x": 10,
+            "y": 2,
+            "w": 14,
+            "h": 28
+          },
+          "components": [
+            298
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 0,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              12
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              18,
+              18
+            ],
+            "far-shin": [
+              18,
+              22
+            ],
+            "far-foot": [
+              18,
+              25
+            ],
+            "far-upper-arm": [
+              20,
+              11
+            ],
+            "far-forearm": [
+              21,
+              14
+            ],
+            "far-hand": [
+              20,
+              18
+            ],
+            "near-thigh": [
+              14,
+              20
+            ],
+            "near-shin": [
+              13,
+              24
+            ],
+            "near-foot": [
+              13,
+              27
+            ],
+            "near-upper-arm": [
+              12,
+              15
+            ],
+            "near-forearm": [
+              11,
+              19
+            ],
+            "near-hand": [
+              11,
+              23
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "daa277e908ea16e94c45462ae643e06e2ac9c4f485c271aad0ac4a6c41df4f15",
+            "Far shin": "756ce2f2ddc53b0b57b822b634ef1ca04095074fd5029d68bf910c34725e1bef",
+            "Far boot": "f9cb0f1f7b28cdddec0665105b0a6345241fd3e721c05c6199a07093a90300a7",
+            "Near thigh": "2351f746ddcf7a5efe5de40ab8bf19596155bf341a36b708b39583f3cd41d95b",
+            "Near shin": "93f513942d3f170bb863feeebe4951f00d47ba95e71e8d0a64d930da7402ecf1",
+            "Near boot": "1bee0aeaa9a7e62bb362c4ec4c7a45d05ba94665e870a96e8abe9284b153eb83",
+            "Far upper arm": "f98912b6409d2629886b1de2e902b6aa723814412f961491388b469b16e6c979",
+            "Far forearm": "a0034d4513a2d5b6e95190da1df13bc032ca4aa5547818fa9770b829b8e84d95",
+            "Far hand": "919ea08edbb72efa7d7874fab8556d913b9bd1cec3088fba8b1f00f7735bb213",
+            "Torso": "7f3754df7335ee48712300bbf02a28b10575b471fb633df63c95e60144a03456",
+            "Near upper arm": "7503a830224b2e5606b99df5ed6d65fefe1490adb60e1397ac0e487706f1f3fa",
+            "Near forearm": "91ee03877289452d6dd5d54d92895ff83c87d2d5940b5fb8eaa9a4cc9a295670",
+            "Near hand": "22d54b2c498b8d4aa9fd00f4a2d29a49f01f61022c60caf5c1cf891cae1c4b6e",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "389da84c1c6807012c0a816489b32ef9d6834034096284aa2bdc863a4787d208",
+            "Hair": "f820221dcf8b3db573c063e26118a94955a218447a193820cea8afaa1f52445d"
+          }
+        },
+        {
+          "position": 2,
+          "index": 10,
+          "phase": "inhale-start",
+          "duration": 250,
+          "hash": "e516819ccfa15792cc50bd9a187f18b6bd74edc32ac5f568edefb015aac0a8d4",
+          "bounds": {
+            "x": 10,
+            "y": 2,
+            "w": 14,
+            "h": 28
+          },
+          "components": [
+            298
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 29,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              12
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              18,
+              18
+            ],
+            "far-shin": [
+              18,
+              22
+            ],
+            "far-foot": [
+              18,
+              25
+            ],
+            "far-upper-arm": [
+              20,
+              10
+            ],
+            "far-forearm": [
+              21,
+              13
+            ],
+            "far-hand": [
+              20,
+              17
+            ],
+            "near-thigh": [
+              14,
+              20
+            ],
+            "near-shin": [
+              13,
+              24
+            ],
+            "near-foot": [
+              13,
+              27
+            ],
+            "near-upper-arm": [
+              12,
+              14
+            ],
+            "near-forearm": [
+              11,
+              18
+            ],
+            "near-hand": [
+              11,
+              22
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "daa277e908ea16e94c45462ae643e06e2ac9c4f485c271aad0ac4a6c41df4f15",
+            "Far shin": "756ce2f2ddc53b0b57b822b634ef1ca04095074fd5029d68bf910c34725e1bef",
+            "Far boot": "f9cb0f1f7b28cdddec0665105b0a6345241fd3e721c05c6199a07093a90300a7",
+            "Near thigh": "2351f746ddcf7a5efe5de40ab8bf19596155bf341a36b708b39583f3cd41d95b",
+            "Near shin": "93f513942d3f170bb863feeebe4951f00d47ba95e71e8d0a64d930da7402ecf1",
+            "Near boot": "1bee0aeaa9a7e62bb362c4ec4c7a45d05ba94665e870a96e8abe9284b153eb83",
+            "Far upper arm": "14ac71bec098155f0195674319409b1d694f7cc6d01a8928e93abe4b65d36a80",
+            "Far forearm": "8f8461040eb561ca5fed893501a45fe82985cc22ac49b9a4a74e801cb4348fbd",
+            "Far hand": "76e5b3c783598ceca898009f7cd66323c0908c4eadca512a57f94d9914e7c0f5",
+            "Torso": "7f3754df7335ee48712300bbf02a28b10575b471fb633df63c95e60144a03456",
+            "Near upper arm": "6070ba3ba36a8b1b87b92168a17b8758603e3d4ce6f725e2e92a0b0b90177cf0",
+            "Near forearm": "2ad08294604e1882cc3884205b1994f97cb6d2cabcbfdd7fcd3d9f2003cf9133",
+            "Near hand": "c3805dc4953a81c507f12fab372c19986b1b3ba8112137c89b75008ffbd29c2e",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "389da84c1c6807012c0a816489b32ef9d6834034096284aa2bdc863a4787d208",
+            "Hair": "f820221dcf8b3db573c063e26118a94955a218447a193820cea8afaa1f52445d"
+          }
+        },
+        {
+          "position": 3,
+          "index": 11,
+          "phase": "expanded-chest",
+          "duration": 460,
+          "hash": "24a075bc8659237c8992dc7f33486bdd0947c11e3accb33fea9b84a5ef5fafcf",
+          "bounds": {
+            "x": 10,
+            "y": 2,
+            "w": 14,
+            "h": 28
+          },
+          "components": [
+            298
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 75,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              11
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              18,
+              18
+            ],
+            "far-shin": [
+              18,
+              22
+            ],
+            "far-foot": [
+              18,
+              25
+            ],
+            "far-upper-arm": [
+              20,
+              10
+            ],
+            "far-forearm": [
+              21,
+              13
+            ],
+            "far-hand": [
+              20,
+              17
+            ],
+            "near-thigh": [
+              14,
+              20
+            ],
+            "near-shin": [
+              13,
+              24
+            ],
+            "near-foot": [
+              13,
+              27
+            ],
+            "near-upper-arm": [
+              12,
+              14
+            ],
+            "near-forearm": [
+              11,
+              18
+            ],
+            "near-hand": [
+              11,
+              22
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "daa277e908ea16e94c45462ae643e06e2ac9c4f485c271aad0ac4a6c41df4f15",
+            "Far shin": "756ce2f2ddc53b0b57b822b634ef1ca04095074fd5029d68bf910c34725e1bef",
+            "Far boot": "f9cb0f1f7b28cdddec0665105b0a6345241fd3e721c05c6199a07093a90300a7",
+            "Near thigh": "2351f746ddcf7a5efe5de40ab8bf19596155bf341a36b708b39583f3cd41d95b",
+            "Near shin": "93f513942d3f170bb863feeebe4951f00d47ba95e71e8d0a64d930da7402ecf1",
+            "Near boot": "1bee0aeaa9a7e62bb362c4ec4c7a45d05ba94665e870a96e8abe9284b153eb83",
+            "Far upper arm": "14ac71bec098155f0195674319409b1d694f7cc6d01a8928e93abe4b65d36a80",
+            "Far forearm": "8f8461040eb561ca5fed893501a45fe82985cc22ac49b9a4a74e801cb4348fbd",
+            "Far hand": "76e5b3c783598ceca898009f7cd66323c0908c4eadca512a57f94d9914e7c0f5",
+            "Torso": "557bbfa95719a46991370899e17856639d02b89c247732218ba63af06dddd096",
+            "Near upper arm": "6070ba3ba36a8b1b87b92168a17b8758603e3d4ce6f725e2e92a0b0b90177cf0",
+            "Near forearm": "2ad08294604e1882cc3884205b1994f97cb6d2cabcbfdd7fcd3d9f2003cf9133",
+            "Near hand": "c3805dc4953a81c507f12fab372c19986b1b3ba8112137c89b75008ffbd29c2e",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "389da84c1c6807012c0a816489b32ef9d6834034096284aa2bdc863a4787d208",
+            "Hair": "f820221dcf8b3db573c063e26118a94955a218447a193820cea8afaa1f52445d"
+          }
+        },
+        {
+          "position": 4,
+          "index": 12,
+          "phase": "exhale",
+          "duration": 280,
+          "hash": "e516819ccfa15792cc50bd9a187f18b6bd74edc32ac5f568edefb015aac0a8d4",
+          "bounds": {
+            "x": 10,
+            "y": 2,
+            "w": 14,
+            "h": 28
+          },
+          "components": [
+            298
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 29,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              12
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              18,
+              18
+            ],
+            "far-shin": [
+              18,
+              22
+            ],
+            "far-foot": [
+              18,
+              25
+            ],
+            "far-upper-arm": [
+              20,
+              10
+            ],
+            "far-forearm": [
+              21,
+              13
+            ],
+            "far-hand": [
+              20,
+              17
+            ],
+            "near-thigh": [
+              14,
+              20
+            ],
+            "near-shin": [
+              13,
+              24
+            ],
+            "near-foot": [
+              13,
+              27
+            ],
+            "near-upper-arm": [
+              12,
+              14
+            ],
+            "near-forearm": [
+              11,
+              18
+            ],
+            "near-hand": [
+              11,
+              22
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "daa277e908ea16e94c45462ae643e06e2ac9c4f485c271aad0ac4a6c41df4f15",
+            "Far shin": "756ce2f2ddc53b0b57b822b634ef1ca04095074fd5029d68bf910c34725e1bef",
+            "Far boot": "f9cb0f1f7b28cdddec0665105b0a6345241fd3e721c05c6199a07093a90300a7",
+            "Near thigh": "2351f746ddcf7a5efe5de40ab8bf19596155bf341a36b708b39583f3cd41d95b",
+            "Near shin": "93f513942d3f170bb863feeebe4951f00d47ba95e71e8d0a64d930da7402ecf1",
+            "Near boot": "1bee0aeaa9a7e62bb362c4ec4c7a45d05ba94665e870a96e8abe9284b153eb83",
+            "Far upper arm": "14ac71bec098155f0195674319409b1d694f7cc6d01a8928e93abe4b65d36a80",
+            "Far forearm": "8f8461040eb561ca5fed893501a45fe82985cc22ac49b9a4a74e801cb4348fbd",
+            "Far hand": "76e5b3c783598ceca898009f7cd66323c0908c4eadca512a57f94d9914e7c0f5",
+            "Torso": "7f3754df7335ee48712300bbf02a28b10575b471fb633df63c95e60144a03456",
+            "Near upper arm": "6070ba3ba36a8b1b87b92168a17b8758603e3d4ce6f725e2e92a0b0b90177cf0",
+            "Near forearm": "2ad08294604e1882cc3884205b1994f97cb6d2cabcbfdd7fcd3d9f2003cf9133",
+            "Near hand": "c3805dc4953a81c507f12fab372c19986b1b3ba8112137c89b75008ffbd29c2e",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "389da84c1c6807012c0a816489b32ef9d6834034096284aa2bdc863a4787d208",
+            "Hair": "f820221dcf8b3db573c063e26118a94955a218447a193820cea8afaa1f52445d"
+          }
+        }
+      ],
+      "clip": {
+        "tag": "idle",
+        "direction": "up-left",
+        "loop": true,
+        "order": [
+          0,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "unique": 3,
+      "sourceIdleHash": "b2dd7cd479570c87f020f6599ff04a065f11b7b79da03ddacd734cc8c2b9f788"
+    },
+    "left": {
+      "assetId": "d3c4dd1a-ce6",
+      "sourceId": "65733d8f-982",
+      "order": [
+        0,
+        9,
+        10,
+        11,
+        12
+      ],
+      "rows": [
+        {
+          "position": 0,
+          "index": 0,
+          "phase": "rest",
+          "duration": 200,
+          "hash": "f2decd0cbec66997810dfa996af0ec5f6f6f69c4b584da2e17500978c2b098e0",
+          "bounds": {
+            "x": 11,
+            "y": 2,
+            "w": 11,
+            "h": 29
+          },
+          "components": [
+            236
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 0,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              12
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              16,
+              18
+            ],
+            "far-shin": [
+              16,
+              21
+            ],
+            "far-foot": [
+              16,
+              24
+            ],
+            "far-upper-arm": [
+              16,
+              10
+            ],
+            "far-forearm": [
+              16,
+              13
+            ],
+            "far-hand": [
+              16,
+              18
+            ],
+            "near-thigh": [
+              16,
+              21
+            ],
+            "near-shin": [
+              16,
+              25
+            ],
+            "near-foot": [
+              16,
+              28
+            ],
+            "near-upper-arm": [
+              16,
+              16
+            ],
+            "near-forearm": [
+              16,
+              20
+            ],
+            "near-hand": [
+              15,
+              24
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "0c844582396dbee2a28604279a2c1fb8499d5f9d0278933ca44aa021c6a76d82",
+            "Far shin": "52ffa67d6629532484da45e6f788199c46d73fac8bc87326eb903f24530102ba",
+            "Far boot": "843012e3c08bc413329eb505f542bd410b28f4e8b0c15ac03a39cce635ce8bf2",
+            "Near thigh": "e4d3991fc46762bfbf22fa4e185e1c865904dab4b4e49c75e7d5609b4001251a",
+            "Near shin": "53ab1e838a1b3cbaab85e20a36d507f292f3ae6817624d6373f630b43abda19b",
+            "Near boot": "e97f212e38652212b567b6a0675a62320d06f35e3ed383a5899deae1008c027c",
+            "Far upper arm": "e7463111fc2d7a013e754252eddbeb11105f012f1c607d7e2a257c62e19b5c99",
+            "Far forearm": "3b32e1a06cb319ebc8c32b4a6448fcb25aa670aebd4efabedc9f494908805844",
+            "Far hand": "0bf4953c9f0fa2fb0f4438aecc066642d011b4acfd44cbb8ed652bdb65532c6d",
+            "Torso": "c665b1daf2821b633e68d3d7f67071356c461a700076655aea3adecd07dc37f5",
+            "Near upper arm": "a585b1c5e8d9b30a64f716f670840d49f3d7159ed49d4a5899cc45fe4fec6349",
+            "Near forearm": "83648c0e3cab9e873e5425ca1d38e60a8e3f666017b9a40bb3efa505aeb0fe34",
+            "Near hand": "16c0b076440da84c60761ad537daa73e77422e2cf6b98722d825153731b97c4e",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "199ff4a9f4767e8479e00dd75d0e2fd71f88ce930e6d4857f13c7fba06b248da",
+            "Hair": "3b716e95f6fa769d5bfb4eea067c2362165595135d06804311f252a493d85350"
+          }
+        },
+        {
+          "position": 1,
+          "index": 9,
+          "phase": "rest-hold",
+          "duration": 380,
+          "hash": "f2decd0cbec66997810dfa996af0ec5f6f6f69c4b584da2e17500978c2b098e0",
+          "bounds": {
+            "x": 11,
+            "y": 2,
+            "w": 11,
+            "h": 29
+          },
+          "components": [
+            236
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 0,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              12
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              16,
+              18
+            ],
+            "far-shin": [
+              16,
+              21
+            ],
+            "far-foot": [
+              16,
+              24
+            ],
+            "far-upper-arm": [
+              16,
+              10
+            ],
+            "far-forearm": [
+              16,
+              13
+            ],
+            "far-hand": [
+              16,
+              18
+            ],
+            "near-thigh": [
+              16,
+              21
+            ],
+            "near-shin": [
+              16,
+              25
+            ],
+            "near-foot": [
+              16,
+              28
+            ],
+            "near-upper-arm": [
+              16,
+              16
+            ],
+            "near-forearm": [
+              16,
+              20
+            ],
+            "near-hand": [
+              15,
+              24
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "0c844582396dbee2a28604279a2c1fb8499d5f9d0278933ca44aa021c6a76d82",
+            "Far shin": "52ffa67d6629532484da45e6f788199c46d73fac8bc87326eb903f24530102ba",
+            "Far boot": "843012e3c08bc413329eb505f542bd410b28f4e8b0c15ac03a39cce635ce8bf2",
+            "Near thigh": "e4d3991fc46762bfbf22fa4e185e1c865904dab4b4e49c75e7d5609b4001251a",
+            "Near shin": "53ab1e838a1b3cbaab85e20a36d507f292f3ae6817624d6373f630b43abda19b",
+            "Near boot": "e97f212e38652212b567b6a0675a62320d06f35e3ed383a5899deae1008c027c",
+            "Far upper arm": "e7463111fc2d7a013e754252eddbeb11105f012f1c607d7e2a257c62e19b5c99",
+            "Far forearm": "3b32e1a06cb319ebc8c32b4a6448fcb25aa670aebd4efabedc9f494908805844",
+            "Far hand": "0bf4953c9f0fa2fb0f4438aecc066642d011b4acfd44cbb8ed652bdb65532c6d",
+            "Torso": "c665b1daf2821b633e68d3d7f67071356c461a700076655aea3adecd07dc37f5",
+            "Near upper arm": "a585b1c5e8d9b30a64f716f670840d49f3d7159ed49d4a5899cc45fe4fec6349",
+            "Near forearm": "83648c0e3cab9e873e5425ca1d38e60a8e3f666017b9a40bb3efa505aeb0fe34",
+            "Near hand": "16c0b076440da84c60761ad537daa73e77422e2cf6b98722d825153731b97c4e",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "199ff4a9f4767e8479e00dd75d0e2fd71f88ce930e6d4857f13c7fba06b248da",
+            "Hair": "3b716e95f6fa769d5bfb4eea067c2362165595135d06804311f252a493d85350"
+          }
+        },
+        {
+          "position": 2,
+          "index": 10,
+          "phase": "inhale-start",
+          "duration": 250,
+          "hash": "2b784cb3fffd320f3b17dca6be5983dc552131d22eecf27a1bbb54da93d02af9",
+          "bounds": {
+            "x": 11,
+            "y": 2,
+            "w": 11,
+            "h": 29
+          },
+          "components": [
+            236
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 22,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              12
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              16,
+              18
+            ],
+            "far-shin": [
+              16,
+              21
+            ],
+            "far-foot": [
+              16,
+              24
+            ],
+            "far-upper-arm": [
+              16,
+              9
+            ],
+            "far-forearm": [
+              16,
+              12
+            ],
+            "far-hand": [
+              16,
+              17
+            ],
+            "near-thigh": [
+              16,
+              21
+            ],
+            "near-shin": [
+              16,
+              25
+            ],
+            "near-foot": [
+              16,
+              28
+            ],
+            "near-upper-arm": [
+              16,
+              15
+            ],
+            "near-forearm": [
+              16,
+              19
+            ],
+            "near-hand": [
+              15,
+              23
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "0c844582396dbee2a28604279a2c1fb8499d5f9d0278933ca44aa021c6a76d82",
+            "Far shin": "52ffa67d6629532484da45e6f788199c46d73fac8bc87326eb903f24530102ba",
+            "Far boot": "843012e3c08bc413329eb505f542bd410b28f4e8b0c15ac03a39cce635ce8bf2",
+            "Near thigh": "e4d3991fc46762bfbf22fa4e185e1c865904dab4b4e49c75e7d5609b4001251a",
+            "Near shin": "53ab1e838a1b3cbaab85e20a36d507f292f3ae6817624d6373f630b43abda19b",
+            "Near boot": "e97f212e38652212b567b6a0675a62320d06f35e3ed383a5899deae1008c027c",
+            "Far upper arm": "c602755f64ced34d1c31b00d2a4646ab37ac9b2d8c51d98f947c7b56ecf30f38",
+            "Far forearm": "05330dac21d23ff3e71b434011783680195b683488fdd4e753e73abb86716376",
+            "Far hand": "917aa9f1d716577cbf2cbe2ef9732533b3e0d39965b47d480abd3a6b5c64db36",
+            "Torso": "c665b1daf2821b633e68d3d7f67071356c461a700076655aea3adecd07dc37f5",
+            "Near upper arm": "edb08837f110b9cc9adf25a09d734cd5787638353e87d180962016b9de795b87",
+            "Near forearm": "4cb75469971e80d770e0c17b4aa21150289b3d84d696be37bc0248affddc9a9e",
+            "Near hand": "82fd8b8e5be1e365032d70e2f934ab90b5ec93dc9843a87cbf032b293e1729e6",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "199ff4a9f4767e8479e00dd75d0e2fd71f88ce930e6d4857f13c7fba06b248da",
+            "Hair": "3b716e95f6fa769d5bfb4eea067c2362165595135d06804311f252a493d85350"
+          }
+        },
+        {
+          "position": 3,
+          "index": 11,
+          "phase": "expanded-chest",
+          "duration": 460,
+          "hash": "865c9517a6502872e8dba8e0d99e62f3aa0881efe4b01640a5d49c2a07af8bd6",
+          "bounds": {
+            "x": 11,
+            "y": 2,
+            "w": 11,
+            "h": 29
+          },
+          "components": [
+            235
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 52,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              11
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              16,
+              18
+            ],
+            "far-shin": [
+              16,
+              21
+            ],
+            "far-foot": [
+              16,
+              24
+            ],
+            "far-upper-arm": [
+              16,
+              9
+            ],
+            "far-forearm": [
+              16,
+              12
+            ],
+            "far-hand": [
+              16,
+              17
+            ],
+            "near-thigh": [
+              16,
+              21
+            ],
+            "near-shin": [
+              16,
+              25
+            ],
+            "near-foot": [
+              16,
+              28
+            ],
+            "near-upper-arm": [
+              16,
+              15
+            ],
+            "near-forearm": [
+              16,
+              19
+            ],
+            "near-hand": [
+              15,
+              23
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "0c844582396dbee2a28604279a2c1fb8499d5f9d0278933ca44aa021c6a76d82",
+            "Far shin": "52ffa67d6629532484da45e6f788199c46d73fac8bc87326eb903f24530102ba",
+            "Far boot": "843012e3c08bc413329eb505f542bd410b28f4e8b0c15ac03a39cce635ce8bf2",
+            "Near thigh": "e4d3991fc46762bfbf22fa4e185e1c865904dab4b4e49c75e7d5609b4001251a",
+            "Near shin": "53ab1e838a1b3cbaab85e20a36d507f292f3ae6817624d6373f630b43abda19b",
+            "Near boot": "e97f212e38652212b567b6a0675a62320d06f35e3ed383a5899deae1008c027c",
+            "Far upper arm": "c602755f64ced34d1c31b00d2a4646ab37ac9b2d8c51d98f947c7b56ecf30f38",
+            "Far forearm": "05330dac21d23ff3e71b434011783680195b683488fdd4e753e73abb86716376",
+            "Far hand": "917aa9f1d716577cbf2cbe2ef9732533b3e0d39965b47d480abd3a6b5c64db36",
+            "Torso": "ac5c18a0021daf6bcf05eda411950a4ca8da7878e91894b6c8313e7a5edf9c28",
+            "Near upper arm": "edb08837f110b9cc9adf25a09d734cd5787638353e87d180962016b9de795b87",
+            "Near forearm": "4cb75469971e80d770e0c17b4aa21150289b3d84d696be37bc0248affddc9a9e",
+            "Near hand": "82fd8b8e5be1e365032d70e2f934ab90b5ec93dc9843a87cbf032b293e1729e6",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "199ff4a9f4767e8479e00dd75d0e2fd71f88ce930e6d4857f13c7fba06b248da",
+            "Hair": "3b716e95f6fa769d5bfb4eea067c2362165595135d06804311f252a493d85350"
+          }
+        },
+        {
+          "position": 4,
+          "index": 12,
+          "phase": "exhale",
+          "duration": 280,
+          "hash": "2b784cb3fffd320f3b17dca6be5983dc552131d22eecf27a1bbb54da93d02af9",
+          "bounds": {
+            "x": 11,
+            "y": 2,
+            "w": 11,
+            "h": 29
+          },
+          "components": [
+            236
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 22,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              12
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              16,
+              18
+            ],
+            "far-shin": [
+              16,
+              21
+            ],
+            "far-foot": [
+              16,
+              24
+            ],
+            "far-upper-arm": [
+              16,
+              9
+            ],
+            "far-forearm": [
+              16,
+              12
+            ],
+            "far-hand": [
+              16,
+              17
+            ],
+            "near-thigh": [
+              16,
+              21
+            ],
+            "near-shin": [
+              16,
+              25
+            ],
+            "near-foot": [
+              16,
+              28
+            ],
+            "near-upper-arm": [
+              16,
+              15
+            ],
+            "near-forearm": [
+              16,
+              19
+            ],
+            "near-hand": [
+              15,
+              23
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "0c844582396dbee2a28604279a2c1fb8499d5f9d0278933ca44aa021c6a76d82",
+            "Far shin": "52ffa67d6629532484da45e6f788199c46d73fac8bc87326eb903f24530102ba",
+            "Far boot": "843012e3c08bc413329eb505f542bd410b28f4e8b0c15ac03a39cce635ce8bf2",
+            "Near thigh": "e4d3991fc46762bfbf22fa4e185e1c865904dab4b4e49c75e7d5609b4001251a",
+            "Near shin": "53ab1e838a1b3cbaab85e20a36d507f292f3ae6817624d6373f630b43abda19b",
+            "Near boot": "e97f212e38652212b567b6a0675a62320d06f35e3ed383a5899deae1008c027c",
+            "Far upper arm": "c602755f64ced34d1c31b00d2a4646ab37ac9b2d8c51d98f947c7b56ecf30f38",
+            "Far forearm": "05330dac21d23ff3e71b434011783680195b683488fdd4e753e73abb86716376",
+            "Far hand": "917aa9f1d716577cbf2cbe2ef9732533b3e0d39965b47d480abd3a6b5c64db36",
+            "Torso": "c665b1daf2821b633e68d3d7f67071356c461a700076655aea3adecd07dc37f5",
+            "Near upper arm": "edb08837f110b9cc9adf25a09d734cd5787638353e87d180962016b9de795b87",
+            "Near forearm": "4cb75469971e80d770e0c17b4aa21150289b3d84d696be37bc0248affddc9a9e",
+            "Near hand": "82fd8b8e5be1e365032d70e2f934ab90b5ec93dc9843a87cbf032b293e1729e6",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "199ff4a9f4767e8479e00dd75d0e2fd71f88ce930e6d4857f13c7fba06b248da",
+            "Hair": "3b716e95f6fa769d5bfb4eea067c2362165595135d06804311f252a493d85350"
+          }
+        }
+      ],
+      "clip": {
+        "tag": "idle",
+        "direction": "left",
+        "loop": true,
+        "order": [
+          0,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "unique": 3,
+      "sourceIdleHash": "f2decd0cbec66997810dfa996af0ec5f6f6f69c4b584da2e17500978c2b098e0"
+    },
+    "down-left": {
+      "assetId": "4a5723a4-d65",
+      "sourceId": "a7757a63-daf",
+      "order": [
+        0,
+        9,
+        10,
+        11,
+        12
+      ],
+      "rows": [
+        {
+          "position": 0,
+          "index": 0,
+          "phase": "rest",
+          "duration": 200,
+          "hash": "b97ef4a28efcecadd6ee744da5d899aa9479997f76466bc119b6e96a3a09f890",
+          "bounds": {
+            "x": 10,
+            "y": 2,
+            "w": 14,
+            "h": 29
+          },
+          "components": [
+            317
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 0,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              12
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              14,
+              18
+            ],
+            "far-shin": [
+              13,
+              22
+            ],
+            "far-foot": [
+              13,
+              25
+            ],
+            "far-upper-arm": [
+              12,
+              11
+            ],
+            "far-forearm": [
+              11,
+              14
+            ],
+            "far-hand": [
+              11,
+              19
+            ],
+            "near-thigh": [
+              18,
+              20
+            ],
+            "near-shin": [
+              18,
+              24
+            ],
+            "near-foot": [
+              18,
+              27
+            ],
+            "near-upper-arm": [
+              20,
+              15
+            ],
+            "near-forearm": [
+              21,
+              19
+            ],
+            "near-hand": [
+              20,
+              24
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "639eb232b2659e5f2b1c22541aca69b42299920c3aab037879c4f72101cbf1cf",
+            "Far shin": "512e444cbdb1e67a788f3b5572d47580cc48d16ab01099eac092a234dc1df248",
+            "Far boot": "0945e624d092fa9db7b92ae8331dcaaefd76e68bc765014738e244193adbc66c",
+            "Near thigh": "05599b389ad8d782d045cc4863e80efc300a4829b11c56f4c3a33d13dde41e28",
+            "Near shin": "663bb3a4619be0c855316e3b2303e3c6e99f82cd7942fb5ae2a95cd74b5ff83e",
+            "Near boot": "19c6ee0a7f8c0efb5141a29313dc82e744e8823fa2a48f8fe0207d89a301d837",
+            "Far upper arm": "729b7f8d77cfe0e9528ac63d4b7133bff030b46bb44ab1ba65a446d5a70b3e0d",
+            "Far forearm": "78fb615ba7d0384aabf6fddfd43c70870a6263218796e3c08fa119dd916fba63",
+            "Far hand": "10444be117b1a4cb8fee1416c863cdef30fe6cbcb1a8b911feb02d0f0004da5a",
+            "Torso": "75e9ad249c918149768592bfdaf64722c4a432965eba7639b9d8095b811fb703",
+            "Near upper arm": "e37cb48b555d01c9dc87673957d185b26bbde6d1c7f4fa1b03e04d11fd5ce336",
+            "Near forearm": "b18c038dd7f1606493637405a481fc4445574b08489fcdc177ec557ed6d89dc4",
+            "Near hand": "0e6544a0bc3eb77bba43bff30042240ee0aaeab86259389e547e8514b488fc71",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "eafe848be50777200aa9896618217f11ce5579a98ff15b0bb0f54887baf8192a",
+            "Hair": "44f5086a217afb8f6645c5c92078b757d05e92716c043f89cb65cbeeff6d370d"
+          }
+        },
+        {
+          "position": 1,
+          "index": 9,
+          "phase": "rest-hold",
+          "duration": 380,
+          "hash": "b97ef4a28efcecadd6ee744da5d899aa9479997f76466bc119b6e96a3a09f890",
+          "bounds": {
+            "x": 10,
+            "y": 2,
+            "w": 14,
+            "h": 29
+          },
+          "components": [
+            317
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 0,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              12
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              14,
+              18
+            ],
+            "far-shin": [
+              13,
+              22
+            ],
+            "far-foot": [
+              13,
+              25
+            ],
+            "far-upper-arm": [
+              12,
+              11
+            ],
+            "far-forearm": [
+              11,
+              14
+            ],
+            "far-hand": [
+              11,
+              19
+            ],
+            "near-thigh": [
+              18,
+              20
+            ],
+            "near-shin": [
+              18,
+              24
+            ],
+            "near-foot": [
+              18,
+              27
+            ],
+            "near-upper-arm": [
+              20,
+              15
+            ],
+            "near-forearm": [
+              21,
+              19
+            ],
+            "near-hand": [
+              20,
+              24
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "639eb232b2659e5f2b1c22541aca69b42299920c3aab037879c4f72101cbf1cf",
+            "Far shin": "512e444cbdb1e67a788f3b5572d47580cc48d16ab01099eac092a234dc1df248",
+            "Far boot": "0945e624d092fa9db7b92ae8331dcaaefd76e68bc765014738e244193adbc66c",
+            "Near thigh": "05599b389ad8d782d045cc4863e80efc300a4829b11c56f4c3a33d13dde41e28",
+            "Near shin": "663bb3a4619be0c855316e3b2303e3c6e99f82cd7942fb5ae2a95cd74b5ff83e",
+            "Near boot": "19c6ee0a7f8c0efb5141a29313dc82e744e8823fa2a48f8fe0207d89a301d837",
+            "Far upper arm": "729b7f8d77cfe0e9528ac63d4b7133bff030b46bb44ab1ba65a446d5a70b3e0d",
+            "Far forearm": "78fb615ba7d0384aabf6fddfd43c70870a6263218796e3c08fa119dd916fba63",
+            "Far hand": "10444be117b1a4cb8fee1416c863cdef30fe6cbcb1a8b911feb02d0f0004da5a",
+            "Torso": "75e9ad249c918149768592bfdaf64722c4a432965eba7639b9d8095b811fb703",
+            "Near upper arm": "e37cb48b555d01c9dc87673957d185b26bbde6d1c7f4fa1b03e04d11fd5ce336",
+            "Near forearm": "b18c038dd7f1606493637405a481fc4445574b08489fcdc177ec557ed6d89dc4",
+            "Near hand": "0e6544a0bc3eb77bba43bff30042240ee0aaeab86259389e547e8514b488fc71",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "eafe848be50777200aa9896618217f11ce5579a98ff15b0bb0f54887baf8192a",
+            "Hair": "44f5086a217afb8f6645c5c92078b757d05e92716c043f89cb65cbeeff6d370d"
+          }
+        },
+        {
+          "position": 2,
+          "index": 10,
+          "phase": "inhale-start",
+          "duration": 250,
+          "hash": "85946373ff22c4231ffd7a2fef7088172487b0a1f42e0147dd727bade3ade9af",
+          "bounds": {
+            "x": 10,
+            "y": 2,
+            "w": 14,
+            "h": 29
+          },
+          "components": [
+            313
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 42,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              12
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              14,
+              18
+            ],
+            "far-shin": [
+              13,
+              22
+            ],
+            "far-foot": [
+              13,
+              25
+            ],
+            "far-upper-arm": [
+              12,
+              10
+            ],
+            "far-forearm": [
+              11,
+              13
+            ],
+            "far-hand": [
+              11,
+              18
+            ],
+            "near-thigh": [
+              18,
+              20
+            ],
+            "near-shin": [
+              18,
+              24
+            ],
+            "near-foot": [
+              18,
+              27
+            ],
+            "near-upper-arm": [
+              20,
+              14
+            ],
+            "near-forearm": [
+              21,
+              18
+            ],
+            "near-hand": [
+              20,
+              23
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "639eb232b2659e5f2b1c22541aca69b42299920c3aab037879c4f72101cbf1cf",
+            "Far shin": "512e444cbdb1e67a788f3b5572d47580cc48d16ab01099eac092a234dc1df248",
+            "Far boot": "0945e624d092fa9db7b92ae8331dcaaefd76e68bc765014738e244193adbc66c",
+            "Near thigh": "05599b389ad8d782d045cc4863e80efc300a4829b11c56f4c3a33d13dde41e28",
+            "Near shin": "663bb3a4619be0c855316e3b2303e3c6e99f82cd7942fb5ae2a95cd74b5ff83e",
+            "Near boot": "19c6ee0a7f8c0efb5141a29313dc82e744e8823fa2a48f8fe0207d89a301d837",
+            "Far upper arm": "623624056bd571011a1bf5da92324378efcf96bc0bb8adea1c48fc8e40ef833c",
+            "Far forearm": "6c9e6453a007c40311265563bec08bdd30640837e8723099f98cc4c729edfe97",
+            "Far hand": "914a384b07607240ffe494237703a85ca54cda6d8502ea08e0bd68e39cea1082",
+            "Torso": "75e9ad249c918149768592bfdaf64722c4a432965eba7639b9d8095b811fb703",
+            "Near upper arm": "2be6493419e1e62b5f68eb37720d8d2fffb42c8ad98858fae0372d913c8d0ebd",
+            "Near forearm": "a26f256bd648b50a8d79ac5c69eb5dd8b9e5d5fa25f62e4ed9f25c5bba8cb958",
+            "Near hand": "5438ac56963ec54518b81b2cdc0bbf307124d77cafe0f049401a91e8797bde73",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "eafe848be50777200aa9896618217f11ce5579a98ff15b0bb0f54887baf8192a",
+            "Hair": "44f5086a217afb8f6645c5c92078b757d05e92716c043f89cb65cbeeff6d370d"
+          }
+        },
+        {
+          "position": 3,
+          "index": 11,
+          "phase": "expanded-chest",
+          "duration": 460,
+          "hash": "d0c34f430038e69f2788f7643989d1c440b0118d88f770b7d1c0e5c1fecabc2b",
+          "bounds": {
+            "x": 10,
+            "y": 2,
+            "w": 14,
+            "h": 29
+          },
+          "components": [
+            314
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 76,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              11
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              14,
+              18
+            ],
+            "far-shin": [
+              13,
+              22
+            ],
+            "far-foot": [
+              13,
+              25
+            ],
+            "far-upper-arm": [
+              12,
+              10
+            ],
+            "far-forearm": [
+              11,
+              13
+            ],
+            "far-hand": [
+              11,
+              18
+            ],
+            "near-thigh": [
+              18,
+              20
+            ],
+            "near-shin": [
+              18,
+              24
+            ],
+            "near-foot": [
+              18,
+              27
+            ],
+            "near-upper-arm": [
+              20,
+              14
+            ],
+            "near-forearm": [
+              21,
+              18
+            ],
+            "near-hand": [
+              20,
+              23
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "639eb232b2659e5f2b1c22541aca69b42299920c3aab037879c4f72101cbf1cf",
+            "Far shin": "512e444cbdb1e67a788f3b5572d47580cc48d16ab01099eac092a234dc1df248",
+            "Far boot": "0945e624d092fa9db7b92ae8331dcaaefd76e68bc765014738e244193adbc66c",
+            "Near thigh": "05599b389ad8d782d045cc4863e80efc300a4829b11c56f4c3a33d13dde41e28",
+            "Near shin": "663bb3a4619be0c855316e3b2303e3c6e99f82cd7942fb5ae2a95cd74b5ff83e",
+            "Near boot": "19c6ee0a7f8c0efb5141a29313dc82e744e8823fa2a48f8fe0207d89a301d837",
+            "Far upper arm": "623624056bd571011a1bf5da92324378efcf96bc0bb8adea1c48fc8e40ef833c",
+            "Far forearm": "6c9e6453a007c40311265563bec08bdd30640837e8723099f98cc4c729edfe97",
+            "Far hand": "914a384b07607240ffe494237703a85ca54cda6d8502ea08e0bd68e39cea1082",
+            "Torso": "9842f921e1cd339714bd120b030b0f11937168e7ac1b8c1726cdc1e2151f6f47",
+            "Near upper arm": "2be6493419e1e62b5f68eb37720d8d2fffb42c8ad98858fae0372d913c8d0ebd",
+            "Near forearm": "a26f256bd648b50a8d79ac5c69eb5dd8b9e5d5fa25f62e4ed9f25c5bba8cb958",
+            "Near hand": "5438ac56963ec54518b81b2cdc0bbf307124d77cafe0f049401a91e8797bde73",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "eafe848be50777200aa9896618217f11ce5579a98ff15b0bb0f54887baf8192a",
+            "Hair": "44f5086a217afb8f6645c5c92078b757d05e92716c043f89cb65cbeeff6d370d"
+          }
+        },
+        {
+          "position": 4,
+          "index": 12,
+          "phase": "exhale",
+          "duration": 280,
+          "hash": "85946373ff22c4231ffd7a2fef7088172487b0a1f42e0147dd727bade3ade9af",
+          "bounds": {
+            "x": 10,
+            "y": 2,
+            "w": 14,
+            "h": 29
+          },
+          "components": [
+            313
+          ],
+          "newEdgePixels": [],
+          "changedPixels": 42,
+          "joints": {
+            "root": [
+              16,
+              28
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              12
+            ],
+            "head": [
+              16,
+              6
+            ],
+            "far-thigh": [
+              14,
+              18
+            ],
+            "far-shin": [
+              13,
+              22
+            ],
+            "far-foot": [
+              13,
+              25
+            ],
+            "far-upper-arm": [
+              12,
+              10
+            ],
+            "far-forearm": [
+              11,
+              13
+            ],
+            "far-hand": [
+              11,
+              18
+            ],
+            "near-thigh": [
+              18,
+              20
+            ],
+            "near-shin": [
+              18,
+              24
+            ],
+            "near-foot": [
+              18,
+              27
+            ],
+            "near-upper-arm": [
+              20,
+              14
+            ],
+            "near-forearm": [
+              21,
+              18
+            ],
+            "near-hand": [
+              20,
+              23
+            ]
+          },
+          "layerHashes": {
+            "Far thigh": "639eb232b2659e5f2b1c22541aca69b42299920c3aab037879c4f72101cbf1cf",
+            "Far shin": "512e444cbdb1e67a788f3b5572d47580cc48d16ab01099eac092a234dc1df248",
+            "Far boot": "0945e624d092fa9db7b92ae8331dcaaefd76e68bc765014738e244193adbc66c",
+            "Near thigh": "05599b389ad8d782d045cc4863e80efc300a4829b11c56f4c3a33d13dde41e28",
+            "Near shin": "663bb3a4619be0c855316e3b2303e3c6e99f82cd7942fb5ae2a95cd74b5ff83e",
+            "Near boot": "19c6ee0a7f8c0efb5141a29313dc82e744e8823fa2a48f8fe0207d89a301d837",
+            "Far upper arm": "623624056bd571011a1bf5da92324378efcf96bc0bb8adea1c48fc8e40ef833c",
+            "Far forearm": "6c9e6453a007c40311265563bec08bdd30640837e8723099f98cc4c729edfe97",
+            "Far hand": "914a384b07607240ffe494237703a85ca54cda6d8502ea08e0bd68e39cea1082",
+            "Torso": "75e9ad249c918149768592bfdaf64722c4a432965eba7639b9d8095b811fb703",
+            "Near upper arm": "2be6493419e1e62b5f68eb37720d8d2fffb42c8ad98858fae0372d913c8d0ebd",
+            "Near forearm": "a26f256bd648b50a8d79ac5c69eb5dd8b9e5d5fa25f62e4ed9f25c5bba8cb958",
+            "Near hand": "5438ac56963ec54518b81b2cdc0bbf307124d77cafe0f049401a91e8797bde73",
+            "Neck": "091c377a8a7e1dfa92c05f100a6d44104270909e62f6d95995bd6f18a3e338ef",
+            "Head": "eafe848be50777200aa9896618217f11ce5579a98ff15b0bb0f54887baf8192a",
+            "Hair": "44f5086a217afb8f6645c5c92078b757d05e92716c043f89cb65cbeeff6d370d"
+          }
+        }
+      ],
+      "clip": {
+        "tag": "idle",
+        "direction": "down-left",
+        "loop": true,
+        "order": [
+          0,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "unique": 3,
+      "sourceIdleHash": "b97ef4a28efcecadd6ee744da5d899aa9479997f76466bc119b6e96a3a09f890"
+    }
+  },
+  "phase": [
+    {
+      "name": "rest",
+      "duration": 200,
+      "keys": {}
+    },
+    {
+      "name": "rest-hold",
+      "duration": 380,
+      "keys": {}
+    },
+    {
+      "name": "inhale-start",
+      "duration": 250,
+      "keys": {
+        "near-upper-arm": [
+          0,
+          -1
+        ],
+        "far-upper-arm": [
+          0,
+          -1
+        ]
+      }
+    },
+    {
+      "name": "expanded-chest",
+      "duration": 460,
+      "keys": {
+        "torso": [
+          0,
+          -1
+        ],
+        "head": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "exhale",
+      "duration": 280,
+      "keys": {
+        "near-upper-arm": [
+          0,
+          -1
+        ],
+        "far-upper-arm": [
+          0,
+          -1
+        ]
+      }
+    }
+  ],
+  "dirs": [
+    "down",
+    "down-right",
+    "right",
+    "up-right",
+    "up",
+    "up-left",
+    "left",
+    "down-left"
+  ],
+  "scope": "All eight actual native views, 5-frame 1570ms idle loop. Existing source 72 frames and duplicate original 9 each preserved, pure pose keys no new cels, head/hair/neck/feet/root stable; relaxed hands option follows shoulder movement."
+}
