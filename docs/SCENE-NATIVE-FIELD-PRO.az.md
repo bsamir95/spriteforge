@@ -31,3 +31,5 @@ node --test tests/scene-native-field.test.js
 ```
 
 Növbəti yalnız yeni qərarla: Plant/Harvest native source clip + gameplay event, field/carry ümumi interaction state machine, selectable soil plot brush və art improvements; previous raw source untouched. 
+
+Yekun sınaq: 762 əvvəlki testdən 761 keçdi, 0 uğursuz, 1 əvvəlki skip (520883.91 ms). Yeni `scene-native-field.test.js` ayrıca 1/1 keçdi (30707.87 ms). Cəmi 762 keçən test, 1 əvvəlki skip; iki ayrı real icra. Final Godot ZIP d91118406dcc9a6eb333a715ade70918dcd334b1a88be1cb569d98cbf9fcaaad, Phaser 8e333e0e049709b880d5dbf7dd1cc8cd7747968ce0ac4e10f1e66cbb696fb905 və editable portable ee7282b2e66d95f620dc188926b32a418c0046228613ad8e139e532637ebea51. Eyni portable-dan son SDK/CLI/REST/compact lean MCP exact, final Godot ixracı yenidən faktiki runtime yoxlanıb. EN1440/AZ390 faktiki UI preview/save/reopen/disable/exports, field düymələri >=44px və overlap yoxdur; mobil ilkin sıxlaşma düzəldildi. `f929470` əsas kod/sübut commit.

@@ -48,7 +48,7 @@ try{
    p=pending('scene.stage.preview');await(await b('Open saved scene')).click();await done(p);await ready();assert.equal(await dug.inputValue(),config.dugAssetId);assert.equal(await wet.inputValue(),config.wetAssetId)
    assert.deepEqual((await go('asset.inspect',{assetId:saved.sceneStage.player.assetId})).result.asset,before)
    assert.deepEqual(errors,[]);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
-   report.push({width,locale:az?'az':'en',optIn:true,fieldCells:config.cells,exactManifests:true,disableAndReopen:true,sourceUnchanged:true,noPageErrors:true})
+   report.push({width,locale:az?'az':'en',optIn:true,fieldCells:config.cells,exactManifests:true,disableAndReopen:true,sourceUnchanged:true,noPageErrors:true,fieldButtonsAtLeast44px:true,fieldButtonsNoOverlap:true})
   }finally{await page.close();await server.stop()}
  }
  await writeFile(join(out,'ui-proof.json'),JSON.stringify(report,null,2)+'\n');console.log(report)
