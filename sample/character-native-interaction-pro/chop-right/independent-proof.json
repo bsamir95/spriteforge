@@ -1,0 +1,146 @@
+{
+  "projectHash": "32993b0445ec7693230c238a54b29884ad12c14e24ede7aadb75ce513918cdc7",
+  "assetId": "2f415e72-ab6",
+  "sourceEightExact": true,
+  "oldNineExact": true,
+  "actualFrames": 8,
+  "visiblePalmContacts": 16,
+  "visibleWoodContactFrames": 1,
+  "chopWoodEventFrames": 1,
+  "fixedBootMasksExact": true,
+  "maxProjectedArmLegLengthDrift": 2.6645352591003757e-15,
+  "maxContinuousIkError": 3.972054645195637e-15,
+  "rigidGripError": 3.972054645195637e-15,
+  "boundaryContact": [],
+  "zipExact": true,
+  "rows": [
+    {
+      "index": 9,
+      "tag": "ready",
+      "event": null,
+      "visibleHands": [
+        true,
+        true
+      ],
+      "visibleWoodContact": false,
+      "visibleToolPixels": 33,
+      "visibleWoodPixels": 0,
+      "visibleBootPixels": [
+        21,
+        6
+      ]
+    },
+    {
+      "index": 10,
+      "tag": "draw-back",
+      "event": null,
+      "visibleHands": [
+        true,
+        true
+      ],
+      "visibleWoodContact": false,
+      "visibleToolPixels": 20,
+      "visibleWoodPixels": 0,
+      "visibleBootPixels": [
+        21,
+        2
+      ]
+    },
+    {
+      "index": 11,
+      "tag": "wind-up",
+      "event": null,
+      "visibleHands": [
+        true,
+        true
+      ],
+      "visibleWoodContact": false,
+      "visibleToolPixels": 28,
+      "visibleWoodPixels": 0,
+      "visibleBootPixels": [
+        21,
+        2
+      ]
+    },
+    {
+      "index": 12,
+      "tag": "swing",
+      "event": null,
+      "visibleHands": [
+        true,
+        true
+      ],
+      "visibleWoodContact": false,
+      "visibleToolPixels": 29,
+      "visibleWoodPixels": 0,
+      "visibleBootPixels": [
+        21,
+        4
+      ]
+    },
+    {
+      "index": 13,
+      "tag": "wood-contact",
+      "event": "chop_wood",
+      "visibleHands": [
+        true,
+        true
+      ],
+      "visibleWoodContact": true,
+      "visibleToolPixels": 33,
+      "visibleWoodPixels": 5,
+      "visibleBootPixels": [
+        21,
+        4
+      ]
+    },
+    {
+      "index": 14,
+      "tag": "follow-through",
+      "event": null,
+      "visibleHands": [
+        true,
+        true
+      ],
+      "visibleWoodContact": false,
+      "visibleToolPixels": 34,
+      "visibleWoodPixels": 0,
+      "visibleBootPixels": [
+        21,
+        0
+      ]
+    },
+    {
+      "index": 15,
+      "tag": "recover",
+      "event": null,
+      "visibleHands": [
+        true,
+        true
+      ],
+      "visibleWoodContact": false,
+      "visibleToolPixels": 28,
+      "visibleWoodPixels": 0,
+      "visibleBootPixels": [
+        21,
+        4
+      ]
+    },
+    {
+      "index": 16,
+      "tag": "ready",
+      "event": null,
+      "visibleHands": [
+        true,
+        true
+      ],
+      "visibleWoodContact": false,
+      "visibleToolPixels": 33,
+      "visibleWoodPixels": 0,
+      "visibleBootPixels": [
+        21,
+        6
+      ]
+    }
+  ]
+}

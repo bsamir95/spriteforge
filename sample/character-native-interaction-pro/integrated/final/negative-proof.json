@@ -1,0 +1,38 @@
+[
+  {
+    "name": "duplicate action",
+    "rejected": true,
+    "noPartialOutput": true,
+    "message": "AssertionError [ERR_ASSERTION]: Duplicate review action"
+  },
+  {
+    "name": "unreviewed donor hash",
+    "rejected": true,
+    "noPartialOutput": true,
+    "message": "AssertionError [ERR_ASSERTION]: Reviewed donor set differs"
+  },
+  {
+    "name": "wrong native event",
+    "rejected": true,
+    "noPartialOutput": true,
+    "message": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:"
+  },
+  {
+    "name": "wrong equipment role",
+    "rejected": true,
+    "noPartialOutput": true,
+    "message": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:"
+  },
+  {
+    "name": "wrong loop",
+    "rejected": true,
+    "noPartialOutput": true,
+    "message": "AssertionError [ERR_ASSERTION]: Reviewed loop differs"
+  },
+  {
+    "name": "false event in loop",
+    "rejected": true,
+    "noPartialOutput": true,
+    "message": "AssertionError [ERR_ASSERTION]: Reviewed native event count"
+  }
+]

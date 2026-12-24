@@ -1,0 +1,176 @@
+{
+  "castPortableHash": "a30eeadb6d8ad4acf1ec6ef9caeb233ce3c8b110b0d890a7f034cc3d6deb0da0",
+  "waitReelPortableHash": "ab3d866aa404331190efc3464c88ef027cb29578aca477780566e211f5e27ee6",
+  "events": [
+    {
+      "frame": 15,
+      "clipIndex": 2,
+      "event": "fishing_reel"
+    }
+  ],
+  "exactEdges": [
+    {
+      "edge": "cast→wait",
+      "exactComposite": true,
+      "exactIsolatedLayers": 19,
+      "worldPoseExact": true
+    },
+    {
+      "edge": "cast→reel",
+      "exactComposite": true,
+      "exactIsolatedLayers": 19,
+      "worldPoseExact": true
+    },
+    {
+      "edge": "reel→cast",
+      "exactComposite": true,
+      "exactIsolatedLayers": 19,
+      "worldPoseExact": true
+    }
+  ],
+  "waitLoopBodyExact": 16,
+  "actualVisibleLineContinuousFrames": 10,
+  "actualReelHousingContactFrames": 3,
+  "lineRows": [
+    {
+      "frame": 9,
+      "linePixels": 12,
+      "tip": [
+        29,
+        14
+      ],
+      "float": [
+        29,
+        27
+      ],
+      "actualTipFloatConnected": true,
+      "reelHousingContact": false
+    },
+    {
+      "frame": 10,
+      "linePixels": 11,
+      "tip": [
+        29,
+        14
+      ],
+      "float": [
+        29,
+        26
+      ],
+      "actualTipFloatConnected": true,
+      "reelHousingContact": false
+    },
+    {
+      "frame": 11,
+      "linePixels": 12,
+      "tip": [
+        29,
+        14
+      ],
+      "float": [
+        29,
+        27
+      ],
+      "actualTipFloatConnected": true,
+      "reelHousingContact": false
+    },
+    {
+      "frame": 12,
+      "linePixels": 12,
+      "tip": [
+        29,
+        14
+      ],
+      "float": [
+        30,
+        27
+      ],
+      "actualTipFloatConnected": true,
+      "reelHousingContact": false
+    },
+    {
+      "frame": 13,
+      "linePixels": 12,
+      "tip": [
+        29,
+        14
+      ],
+      "float": [
+        29,
+        27
+      ],
+      "actualTipFloatConnected": true,
+      "reelHousingContact": false
+    },
+    {
+      "frame": 14,
+      "linePixels": 12,
+      "tip": [
+        29,
+        8
+      ],
+      "float": [
+        29,
+        21
+      ],
+      "actualTipFloatConnected": true,
+      "reelHousingContact": true
+    },
+    {
+      "frame": 15,
+      "linePixels": 10,
+      "tip": [
+        29,
+        6
+      ],
+      "float": [
+        29,
+        17
+      ],
+      "actualTipFloatConnected": true,
+      "reelHousingContact": true
+    },
+    {
+      "frame": 16,
+      "linePixels": 9,
+      "tip": [
+        28,
+        6
+      ],
+      "float": [
+        28,
+        16
+      ],
+      "actualTipFloatConnected": true,
+      "reelHousingContact": true
+    },
+    {
+      "frame": 17,
+      "linePixels": 8,
+      "tip": [
+        24,
+        6
+      ],
+      "float": [
+        26,
+        15
+      ],
+      "actualTipFloatConnected": true,
+      "reelHousingContact": false
+    },
+    {
+      "frame": 18,
+      "linePixels": 8,
+      "tip": [
+        28,
+        11
+      ],
+      "float": [
+        28,
+        20
+      ],
+      "actualTipFloatConnected": true,
+      "reelHousingContact": false
+    }
+  ]
+}

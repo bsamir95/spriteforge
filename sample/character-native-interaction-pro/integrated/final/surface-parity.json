@@ -1,0 +1,281 @@
+{
+  "sourceHash": "cf66b0a2edbabd7f6e39483b60ae90fedb927b1779f2b6355c33975ef3c13174",
+  "readOnly": true,
+  "results": [
+    {
+      "tool": "export.engine",
+      "target": "godot",
+      "surfaces": [
+        {
+          "surface": "SDK",
+          "sha256": "e1797fc4cfa9317ae71a3a7c610825048f2748add8b50eae870c8ced53777824",
+          "byteCount": 138630
+        },
+        {
+          "surface": "CLI",
+          "sha256": "e1797fc4cfa9317ae71a3a7c610825048f2748add8b50eae870c8ced53777824",
+          "byteCount": 138630
+        },
+        {
+          "surface": "REST",
+          "sha256": "e1797fc4cfa9317ae71a3a7c610825048f2748add8b50eae870c8ced53777824",
+          "byteCount": 138630
+        },
+        {
+          "surface": "MCP compact lean",
+          "sha256": "e1797fc4cfa9317ae71a3a7c610825048f2748add8b50eae870c8ced53777824",
+          "byteCount": 138630
+        }
+      ],
+      "exact": true
+    },
+    {
+      "tool": "export.engine",
+      "target": "phaser",
+      "surfaces": [
+        {
+          "surface": "SDK",
+          "sha256": "ad302760028e84c9642f08bf468172c16745d85e10bfe26d27b1a6124e1064ff",
+          "byteCount": 138400
+        },
+        {
+          "surface": "CLI",
+          "sha256": "ad302760028e84c9642f08bf468172c16745d85e10bfe26d27b1a6124e1064ff",
+          "byteCount": 138400
+        },
+        {
+          "surface": "REST",
+          "sha256": "ad302760028e84c9642f08bf468172c16745d85e10bfe26d27b1a6124e1064ff",
+          "byteCount": 138400
+        },
+        {
+          "surface": "MCP compact lean",
+          "sha256": "ad302760028e84c9642f08bf468172c16745d85e10bfe26d27b1a6124e1064ff",
+          "byteCount": 138400
+        }
+      ],
+      "exact": true
+    },
+    {
+      "tool": "character.export_direction_set",
+      "target": "locomotion",
+      "surfaces": [
+        {
+          "surface": "SDK",
+          "sha256": "003224620582a3bd688d0807603da96522e229023f681ba1179d7d9961af2cd1",
+          "byteCount": 52622
+        },
+        {
+          "surface": "CLI",
+          "sha256": "003224620582a3bd688d0807603da96522e229023f681ba1179d7d9961af2cd1",
+          "byteCount": 52622
+        },
+        {
+          "surface": "REST",
+          "sha256": "003224620582a3bd688d0807603da96522e229023f681ba1179d7d9961af2cd1",
+          "byteCount": 52622
+        },
+        {
+          "surface": "MCP compact lean",
+          "sha256": "003224620582a3bd688d0807603da96522e229023f681ba1179d7d9961af2cd1",
+          "byteCount": 52622
+        }
+      ],
+      "exact": true
+    }
+  ],
+  "partialDirectionRejected": [
+    {
+      "surface": "SDK",
+      "tag": "floor-pickup"
+    },
+    {
+      "surface": "CLI",
+      "tag": "floor-pickup"
+    },
+    {
+      "surface": "REST",
+      "tag": "floor-pickup"
+    },
+    {
+      "surface": "MCP compact lean",
+      "tag": "floor-pickup"
+    },
+    {
+      "surface": "SDK",
+      "tag": "floor-putdown"
+    },
+    {
+      "surface": "CLI",
+      "tag": "floor-putdown"
+    },
+    {
+      "surface": "REST",
+      "tag": "floor-putdown"
+    },
+    {
+      "surface": "MCP compact lean",
+      "tag": "floor-putdown"
+    },
+    {
+      "surface": "SDK",
+      "tag": "carry-idle"
+    },
+    {
+      "surface": "CLI",
+      "tag": "carry-idle"
+    },
+    {
+      "surface": "REST",
+      "tag": "carry-idle"
+    },
+    {
+      "surface": "MCP compact lean",
+      "tag": "carry-idle"
+    },
+    {
+      "surface": "SDK",
+      "tag": "carry-walk"
+    },
+    {
+      "surface": "CLI",
+      "tag": "carry-walk"
+    },
+    {
+      "surface": "REST",
+      "tag": "carry-walk"
+    },
+    {
+      "surface": "MCP compact lean",
+      "tag": "carry-walk"
+    },
+    {
+      "surface": "SDK",
+      "tag": "dig"
+    },
+    {
+      "surface": "CLI",
+      "tag": "dig"
+    },
+    {
+      "surface": "REST",
+      "tag": "dig"
+    },
+    {
+      "surface": "MCP compact lean",
+      "tag": "dig"
+    },
+    {
+      "surface": "SDK",
+      "tag": "water"
+    },
+    {
+      "surface": "CLI",
+      "tag": "water"
+    },
+    {
+      "surface": "REST",
+      "tag": "water"
+    },
+    {
+      "surface": "MCP compact lean",
+      "tag": "water"
+    },
+    {
+      "surface": "SDK",
+      "tag": "plant"
+    },
+    {
+      "surface": "CLI",
+      "tag": "plant"
+    },
+    {
+      "surface": "REST",
+      "tag": "plant"
+    },
+    {
+      "surface": "MCP compact lean",
+      "tag": "plant"
+    },
+    {
+      "surface": "SDK",
+      "tag": "harvest"
+    },
+    {
+      "surface": "CLI",
+      "tag": "harvest"
+    },
+    {
+      "surface": "REST",
+      "tag": "harvest"
+    },
+    {
+      "surface": "MCP compact lean",
+      "tag": "harvest"
+    },
+    {
+      "surface": "SDK",
+      "tag": "fish-cast"
+    },
+    {
+      "surface": "CLI",
+      "tag": "fish-cast"
+    },
+    {
+      "surface": "REST",
+      "tag": "fish-cast"
+    },
+    {
+      "surface": "MCP compact lean",
+      "tag": "fish-cast"
+    },
+    {
+      "surface": "SDK",
+      "tag": "fish-wait"
+    },
+    {
+      "surface": "CLI",
+      "tag": "fish-wait"
+    },
+    {
+      "surface": "REST",
+      "tag": "fish-wait"
+    },
+    {
+      "surface": "MCP compact lean",
+      "tag": "fish-wait"
+    },
+    {
+      "surface": "SDK",
+      "tag": "fish-reel"
+    },
+    {
+      "surface": "CLI",
+      "tag": "fish-reel"
+    },
+    {
+      "surface": "REST",
+      "tag": "fish-reel"
+    },
+    {
+      "surface": "MCP compact lean",
+      "tag": "fish-reel"
+    },
+    {
+      "surface": "SDK",
+      "tag": "chop"
+    },
+    {
+      "surface": "CLI",
+      "tag": "chop"
+    },
+    {
+      "surface": "REST",
+      "tag": "chop"
+    },
+    {
+      "surface": "MCP compact lean",
+      "tag": "chop"
+    }
+  ]
+}

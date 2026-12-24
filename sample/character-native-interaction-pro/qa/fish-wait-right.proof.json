@@ -1,0 +1,252 @@
+{
+  "portableHash": "ab3d866aa404331190efc3464c88ef027cb29578aca477780566e211f5e27ee6",
+  "sourceHash": "37ccc5945ec1ec52159293809ea9b2125fbe2ba2c47dfe1b6b19fd107560a42f",
+  "assetId": "3a6d554b-fc7",
+  "direction": "right",
+  "tag": "fish-wait",
+  "event": null,
+  "frames": 4,
+  "oldFramesExact": 9,
+  "oldLayerRenders": 144,
+  "newLayersInOld": 27,
+  "sourceEightExact": true,
+  "rigCompatible": true,
+  "exactSheet": true,
+  "extraLayers": [
+    "Fishing rod",
+    "Fishing line",
+    "Fishing bobber"
+  ],
+  "events": 0,
+  "boundary": [],
+  "maxIkError": 0,
+  "maxSegmentDrift": 8.881784197001252e-16,
+  "eventVisibilityPredicates": [],
+  "eventContactPredicates": [],
+  "eventOnlyVisible": [],
+  "transferEvidence": null,
+  "eventSemanticReviewPending": true,
+  "rows": [
+    {
+      "frame": 9,
+      "event": null,
+      "duration": 300,
+      "sha256": "f75ac6f0e54fb7311b6db9286cb45c177139dfd028defa014ff3553c518320d6",
+      "bounds": {
+        "x": 11,
+        "y": 2,
+        "w": 19,
+        "h": 29
+      },
+      "components": [
+        251,
+        18,
+        2,
+        1,
+        1
+      ],
+      "extraVisiblePixels": {
+        "Fishing rod": 15,
+        "Fishing line": 12,
+        "Fishing bobber": 4
+      },
+      "eventContactChecks": [
+        {
+          "layers": [
+            "Fishing rod",
+            "Near hand"
+          ],
+          "distance": 1,
+          "limit": 1
+        },
+        {
+          "layers": [
+            "Fishing rod",
+            "Fishing line"
+          ],
+          "distance": 1,
+          "limit": 1
+        },
+        {
+          "layers": [
+            "Fishing line",
+            "Fishing bobber"
+          ],
+          "distance": 1,
+          "limit": 1
+        }
+      ],
+      "footDisplacements": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": 10,
+      "event": null,
+      "duration": 220,
+      "sha256": "f7f35336f06b1608afe7b5888f9f9fae33603b462b669f9bff4cb94410a2a4e0",
+      "bounds": {
+        "x": 11,
+        "y": 2,
+        "w": 19,
+        "h": 29
+      },
+      "components": [
+        251,
+        17,
+        2,
+        1,
+        1
+      ],
+      "extraVisiblePixels": {
+        "Fishing rod": 15,
+        "Fishing line": 11,
+        "Fishing bobber": 4
+      },
+      "eventContactChecks": [
+        {
+          "layers": [
+            "Fishing rod",
+            "Near hand"
+          ],
+          "distance": 1,
+          "limit": 1
+        },
+        {
+          "layers": [
+            "Fishing rod",
+            "Fishing line"
+          ],
+          "distance": 1,
+          "limit": 1
+        },
+        {
+          "layers": [
+            "Fishing line",
+            "Fishing bobber"
+          ],
+          "distance": 1,
+          "limit": 1
+        }
+      ],
+      "footDisplacements": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": 11,
+      "event": null,
+      "duration": 260,
+      "sha256": "f75ac6f0e54fb7311b6db9286cb45c177139dfd028defa014ff3553c518320d6",
+      "bounds": {
+        "x": 11,
+        "y": 2,
+        "w": 19,
+        "h": 29
+      },
+      "components": [
+        251,
+        18,
+        2,
+        1,
+        1
+      ],
+      "extraVisiblePixels": {
+        "Fishing rod": 15,
+        "Fishing line": 12,
+        "Fishing bobber": 4
+      },
+      "eventContactChecks": [
+        {
+          "layers": [
+            "Fishing rod",
+            "Near hand"
+          ],
+          "distance": 1,
+          "limit": 1
+        },
+        {
+          "layers": [
+            "Fishing rod",
+            "Fishing line"
+          ],
+          "distance": 1,
+          "limit": 1
+        },
+        {
+          "layers": [
+            "Fishing line",
+            "Fishing bobber"
+          ],
+          "distance": 1,
+          "limit": 1
+        }
+      ],
+      "footDisplacements": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": 12,
+      "event": null,
+      "duration": 220,
+      "sha256": "daa8ec8ba4207a21bf50812cf883fd2497583f7edbd4a9adc47207990953fb23",
+      "bounds": {
+        "x": 11,
+        "y": 2,
+        "w": 20,
+        "h": 29
+      },
+      "components": [
+        251,
+        10,
+        8,
+        2,
+        1,
+        1
+      ],
+      "extraVisiblePixels": {
+        "Fishing rod": 15,
+        "Fishing line": 12,
+        "Fishing bobber": 4
+      },
+      "eventContactChecks": [
+        {
+          "layers": [
+            "Fishing rod",
+            "Near hand"
+          ],
+          "distance": 1,
+          "limit": 1
+        },
+        {
+          "layers": [
+            "Fishing rod",
+            "Fishing line"
+          ],
+          "distance": 1,
+          "limit": 1
+        },
+        {
+          "layers": [
+            "Fishing line",
+            "Fishing bobber"
+          ],
+          "distance": 1,
+          "limit": 1
+        }
+      ],
+      "footDisplacements": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

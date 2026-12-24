@@ -1,0 +1,170 @@
+{
+  "eventFramebufferScreenshots": [
+    {
+      "clip": "clip_12_ce1e5896-612_plant",
+      "tag": "plant",
+      "direction": "down",
+      "position": 3,
+      "event": "plant_seed",
+      "opaque": 315,
+      "native": "events/clip_12_ce1e5896-612_plant-3.png",
+      "nearest4x": "events/clip_12_ce1e5896-612_plant-3-4x.png"
+    },
+    {
+      "clip": "clip_12_ce1e5896-612_water",
+      "tag": "water",
+      "direction": "down",
+      "position": 3,
+      "event": "pour",
+      "opaque": 344,
+      "native": "events/clip_12_ce1e5896-612_water-3.png",
+      "nearest4x": "events/clip_12_ce1e5896-612_water-3-4x.png"
+    },
+    {
+      "clip": "clip_12_ce1e5896-612_harvest",
+      "tag": "harvest",
+      "direction": "down",
+      "position": 3,
+      "event": "harvest_grasp",
+      "opaque": 291,
+      "native": "events/clip_12_ce1e5896-612_harvest-3.png",
+      "nearest4x": "events/clip_12_ce1e5896-612_harvest-3-4x.png"
+    },
+    {
+      "clip": "clip_12_ce1e5896-612_dig",
+      "tag": "dig",
+      "direction": "down",
+      "position": 3,
+      "event": "dig_ground",
+      "opaque": 281,
+      "native": "events/clip_12_ce1e5896-612_dig-3.png",
+      "nearest4x": "events/clip_12_ce1e5896-612_dig-3-4x.png"
+    },
+    {
+      "clip": "clip_12_d4b969d8-c34_fish-cast",
+      "tag": "fish-cast",
+      "direction": "right",
+      "position": 3,
+      "event": "fishing_cast",
+      "opaque": 256,
+      "native": "events/clip_12_d4b969d8-c34_fish-cast-3.png",
+      "nearest4x": "events/clip_12_d4b969d8-c34_fish-cast-3-4x.png"
+    },
+    {
+      "clip": "clip_12_d4b969d8-c34_fish-reel",
+      "tag": "fish-reel",
+      "direction": "right",
+      "position": 2,
+      "event": "fishing_reel",
+      "opaque": 252,
+      "native": "events/clip_12_d4b969d8-c34_fish-reel-2.png",
+      "nearest4x": "events/clip_12_d4b969d8-c34_fish-reel-2-4x.png"
+    },
+    {
+      "clip": "clip_12_d4b969d8-c34_water",
+      "tag": "water",
+      "direction": "right",
+      "position": 3,
+      "event": "pour",
+      "opaque": 273,
+      "native": "events/clip_12_d4b969d8-c34_water-3.png",
+      "nearest4x": "events/clip_12_d4b969d8-c34_water-3-4x.png"
+    },
+    {
+      "clip": "clip_12_d4b969d8-c34_dig",
+      "tag": "dig",
+      "direction": "right",
+      "position": 3,
+      "event": "dig_ground",
+      "opaque": 264,
+      "native": "events/clip_12_d4b969d8-c34_dig-3.png",
+      "nearest4x": "events/clip_12_d4b969d8-c34_dig-3-4x.png"
+    },
+    {
+      "clip": "clip_12_d4b969d8-c34_chop",
+      "tag": "chop",
+      "direction": "right",
+      "position": 4,
+      "event": "chop_wood",
+      "opaque": 252,
+      "native": "events/clip_12_d4b969d8-c34_chop-4.png",
+      "nearest4x": "events/clip_12_d4b969d8-c34_chop-4-4x.png"
+    }
+  ],
+  "clipCount": 62,
+  "frameCount": 405,
+  "actualGodot": true,
+  "actualPhaser": true,
+  "engineAtlasAndMetadataExact": true,
+  "eventCallbacksExact": true,
+  "sourceIndicesExact": true,
+  "frameDurationsExact": true,
+  "godotZipHash": "e1797fc4cfa9317ae71a3a7c610825048f2748add8b50eae870c8ced53777824",
+  "phaserZipHash": "ad302760028e84c9642f08bf468172c16745d85e10bfe26d27b1a6124e1064ff",
+  "atlasSha256": "256a32e1ad3836e3250874634dbc18a24b910d12b1eddca2350f20c7937a0d83",
+  "metadataSha256": "ed6fc08da1a2f196f9c2954a78d6bf1addff7e8df20a4859bc760310fad9b47a",
+  "scopes": [
+    {
+      "direction": "down",
+      "tag": "plant",
+      "frames": 7,
+      "eventPositions": [
+        {
+          "position": 3,
+          "event": "plant_seed"
+        }
+      ]
+    },
+    {
+      "direction": "down",
+      "tag": "harvest",
+      "frames": 7,
+      "eventPositions": [
+        {
+          "position": 3,
+          "event": "harvest_grasp"
+        }
+      ]
+    },
+    {
+      "direction": "right",
+      "tag": "fish-cast",
+      "frames": 7,
+      "eventPositions": [
+        {
+          "position": 3,
+          "event": "fishing_cast"
+        }
+      ]
+    },
+    {
+      "direction": "right",
+      "tag": "fish-wait",
+      "frames": 4,
+      "eventPositions": []
+    },
+    {
+      "direction": "right",
+      "tag": "fish-reel",
+      "frames": 6,
+      "eventPositions": [
+        {
+          "position": 2,
+          "event": "fishing_reel"
+        }
+      ]
+    },
+    {
+      "direction": "right",
+      "tag": "chop",
+      "frames": 8,
+      "eventPositions": [
+        {
+          "position": 4,
+          "event": "chop_wood"
+        }
+      ]
+    }
+  ],
+  "clarification": "Engine clips and event metadata observed at playback frame callbacks; game logic and independent scene interaction are not asserted."
+}

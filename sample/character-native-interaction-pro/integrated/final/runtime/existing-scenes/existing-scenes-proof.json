@@ -1,0 +1,67 @@
+{
+  "actorSha": "cf66b0a2edbabd7f6e39483b60ae90fedb927b1779f2b6355c33975ef3c13174",
+  "previousActorSha": "6fc02ce6cdbc98beda20f2561d16494691522105898da34d78cdb156162263e6",
+  "scenes": [
+    {
+      "scope": "native field E/R",
+      "originalPortableSha": "ee7282b2e66d95f620dc188926b32a418c0046228613ad8e139e532637ebea51",
+      "sceneId": "846cd26d-038",
+      "replacementOfSameDirectionalAssets": true,
+      "originalNonDirectionalSceneAssetsExact": true,
+      "sourceSceneMetadataExact": true,
+      "copiedBlobs": 136,
+      "rawBytes": 11635032,
+      "portableBytes": 17830635,
+      "portableBudget": 18000000,
+      "rawBudget": 12000000,
+      "exactFrozenExports": [
+        {
+          "target": "godot",
+          "exactFrozenZip": true,
+          "sha256": "d91118406dcc9a6eb333a715ade70918dcd334b1a88be1cb569d98cbf9fcaaad",
+          "bytes": 312899
+        },
+        {
+          "target": "phaser",
+          "exactFrozenZip": true,
+          "sha256": "8e333e0e049709b880d5dbf7dd1cc8cd7747968ce0ac4e10f1e66cbb696fb905",
+          "bytes": 639312
+        }
+      ],
+      "portableReopenExact": true,
+      "reexportedPortableBytes": 17830635,
+      "sourceUnchanged": true
+    },
+    {
+      "scope": "three-direction native carry F",
+      "originalPortableSha": "34137b157d92dc832a25a77e13e406e91c85d2346299d0773d66127c6dc105d1",
+      "sceneId": "33456ef4-63b",
+      "replacementOfSameDirectionalAssets": true,
+      "originalNonDirectionalSceneAssetsExact": true,
+      "sourceSceneMetadataExact": true,
+      "copiedBlobs": 136,
+      "rawBytes": 11622744,
+      "portableBytes": 17811276,
+      "portableBudget": 18000000,
+      "rawBudget": 12000000,
+      "exactFrozenExports": [
+        {
+          "target": "godot",
+          "exactFrozenZip": true,
+          "sha256": "c9ebaf3a92e990b2cc7dbe5dcf14e5ecac8c07a7f8cd1c2f23207c45283d5f47",
+          "bytes": 346384
+        },
+        {
+          "target": "phaser",
+          "exactFrozenZip": true,
+          "sha256": "35a94ff329cc6901cfa84ae305507a9eb7a841a9bafab48f64d692fbfc38f4a6",
+          "bytes": 673966
+        }
+      ],
+      "portableReopenExact": true,
+      "reexportedPortableBytes": 17811276,
+      "sourceUnchanged": true
+    }
+  ],
+  "allExact": true
+}

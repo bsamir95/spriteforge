@@ -1,0 +1,36 @@
+{
+  "sourceHash": "ab3d866aa404331190efc3464c88ef027cb29578aca477780566e211f5e27ee6",
+  "assetId": "3a6d554b-fc7",
+  "canvas": [
+    32,
+    32
+  ],
+  "direction": "right",
+  "tags": [
+    {
+      "tag": "idle",
+      "count": 1,
+      "loop": true
+    },
+    {
+      "tag": "walk",
+      "count": 8,
+      "loop": true
+    },
+    {
+      "tag": "fish-wait",
+      "count": 4,
+      "loop": true
+    },
+    {
+      "tag": "fish-reel",
+      "count": 6,
+      "loop": false
+    }
+  ],
+  "frames": 19,
+  "allNativeLayerRenders": 361,
+  "portableExact": true,
+  "sourceUnchanged": true,
+  "engineParity": true
+}

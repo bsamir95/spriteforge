@@ -1,0 +1,24 @@
+{
+  "portableHash": "ab3d866aa404331190efc3464c88ef027cb29578aca477780566e211f5e27ee6",
+  "scope": "1× və 4× actual native sheet fazaları, müstəqil PNG/JSON + motion GIF, visible reel/line və cast keçidləri. Lokal 32 px animasiya, game-state simulyasiyası deyil.",
+  "reviews": [
+    {
+      "tag": "fish-wait",
+      "score": 7.8,
+      "accepted": true,
+      "finding": "4 kadrda xırda şamandıra/iplə oturma hərəkəti, əl/torsonun stabil native silueti, sakit gözləmə. Qəsdən böyük bədən hərəkəti yoxdur; loop-da oxunan sakit ritm.",
+      "event": null,
+      "nativeLoop": true
+    },
+    {
+      "tag": "fish-reel",
+      "score": 7.8,
+      "accepted": true,
+      "finding": "6 kadrda irəli tutulan tilov, arxa əlin makaraya keçməsi, ipin qısalması və hazır vəziyyətə dönüş oxunur. Əl hərəkəti yüksək native sıxlıqda incədir, amma həqiqi ip/şamandıra və makaraya üç görünən təmasla dəstəklənir.",
+      "event": "fishing_reel",
+      "nativeLoop": false,
+      "eventClipIndex": 2
+    }
+  ],
+  "limitation": "Sağ istiqamətdə kiçik lokal atış, gözləmə, ip yığma animasiyası; uzaq şamandıra, su sahəsinə atış, balıq dişləməsi, tutma və inventar hadisələri təqdim edilmir. GIF reel təqdimat üçün təkrarlanır, native klip loop=false."
+}

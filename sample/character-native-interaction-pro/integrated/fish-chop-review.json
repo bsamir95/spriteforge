@@ -1,0 +1,6 @@
+{"version":2,"actions":[
+ {"direction":"right","donorHash":"a30eeadb6d8ad4acf1ec6ef9caeb233ce3c8b110b0d890a7f034cc3d6deb0da0","event":"fishing_cast","frameCount":7,"layers":["Fishing rod","Fishing line","Fishing bobber"],"loop":false,"tag":"fish-cast"},
+ {"direction":"right","donorHash":"ab3d866aa404331190efc3464c88ef027cb29578aca477780566e211f5e27ee6","event":null,"frameCount":4,"layers":["Fishing rod","Fishing line","Fishing bobber"],"loop":true,"tag":"fish-wait"},
+ {"direction":"right","donorHash":"ab3d866aa404331190efc3464c88ef027cb29578aca477780566e211f5e27ee6","event":"fishing_reel","frameCount":6,"layers":["Fishing rod","Fishing line","Fishing bobber"],"loop":false,"tag":"fish-reel"},
+ {"direction":"right","donorHash":"32993b0445ec7693230c238a54b29884ad12c14e24ede7aadb75ce513918cdc7","event":"chop_wood","frameCount":8,"layers":["Woodcutting axe","Wood contact cue"],"loop":false,"tag":"chop"}
+]}

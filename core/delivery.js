@@ -236,7 +236,7 @@ register(
       ),
     }
     return {
-      data: zip(files).toString('base64'),
+      data: zip(files,{mtime:new Date(2000,0,1)}).toString('base64'),
       mimeType: 'application/zip',
       fileName: 'spriteforge-' + o.engine + '.zip',
       metadata: { engine: o.engine, clips },

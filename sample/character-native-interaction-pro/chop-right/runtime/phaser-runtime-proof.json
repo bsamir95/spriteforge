@@ -1,0 +1,68 @@
+{
+  "clipCount": 3,
+  "frameCount": 17,
+  "fullActualPlayback": true,
+  "textureRectsExact": true,
+  "frameDurationExact": true,
+  "missedClips": [],
+  "clips": [
+    {
+      "clip": "clip_12_2f415e72-ab6_idle",
+      "tag": "idle",
+      "direction": "right",
+      "frames": 1,
+      "loop": true,
+      "order": [
+        0
+      ],
+      "missing": [],
+      "durationMs": 200,
+      "events": []
+    },
+    {
+      "clip": "clip_12_2f415e72-ab6_chop",
+      "tag": "chop",
+      "direction": "right",
+      "frames": 8,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 1125,
+      "events": [
+        {
+          "position": 4,
+          "event": "chop_wood"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_2f415e72-ab6_walk",
+      "tag": "walk",
+      "direction": "right",
+      "frames": 8,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 800,
+      "events": []
+    }
+  ]
+}

@@ -268,3 +268,6 @@ Scene Native Field Pro `f929470` tam reqressiya: əvvəlki suite 762 total, 761 
 
 ## Dec24 — Native Interaction Pro mərhələ 1
 Baza c89addd, work/character-native-interaction-pro. Native Plant/Harvest down 7+7, 7.8/7.8 visual acceptance; same original actor/source rig, old 366 frames/6681 layers exact, 380 frames/58 clips actual Godot+Phaser playback. Plant event index3 visible seed, Harvest same pixel world→hand at index3. No gameplay change. See docs/CHARACTER-NATIVE-INTERACTION-PRO.az.md. Fishing/woodcutting and shared runtime later. No push.
+
+## Dec24 — Native Interaction Pro mərhələ 2
+dcce8e6: Plant/Harvest 380/58. Son actor cf66b0a2…: fish-cast/wait/reel right 7+4+6, chop right8, final 405 kadr/62 klip; 25 new/467 isolated donor layers, old380/7271 exact, 8221 reopen. Art 7.8 bütün 6 native action (scoped). Actual both engines 405 frames and 9 event pixel proof; wait/reel shared 3 equipped layers + exact transitions. Deterministic generic ZIP timestamp fix; all contents exact, 32 focused tests pass (last full suite 762 previous baseline). Same actor real field/carry scene export byte exact, 17.83 MB near existing18MB limit. Next dependency-closed editable archive (preserve full source; no cap raise) then remaining directions/real field, fish/chop events. Docs CHARACTER-NATIVE-INTERACTION-PRO.az.md. No push.

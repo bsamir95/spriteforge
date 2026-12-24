@@ -3,6 +3,8 @@
 // Optional config: {eventVisible:[layerName,...],eventContacts:[[layerA,layerB,maxManhattan=1],...],
 // perFrameContacts:[[layerA,layerB,maxManhattan=1],...],allowBoundary:[frameIndex,...],
 // eventOnlyVisible:[layerName,...],transfer:{world,held,hand},
+// multiClip:{tag:{count,loop,event},...} for explicitly reviewed multi-action donors.
+// Set event argument "-" for a zero-event clip; enable only with explicit multiClip.
 // requireStableFeet:true, requireStableBoots:true}. Contact checks do not replace visual action review.
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -67,8 +69,32 @@ try{
  assert.deepEqual(a.skeleton.bindings.map(b=>({...b,layerId:baseLayerMap[b.layerId]})),orig.skeleton.bindings)
  assert.equal(new Set(a.layers.map(l=>l.name)).size,a.layers.length);assert.equal(orig.layers.length,16);assert.ok(extra.length>0)
  for(const l of extra){assert.ok(!l.attachment&&!l.vector&&!l.mask&&l.opacity===1&&l.visible&&l.blend==='normal');assert.ok(blank(e.store.pixels(a,l.pixels)),'Extra layer base must be blank '+l.name)}
- assert.equal(a.clips.length,3);assert.deepEqual(a.clips.filter(c=>c.tag!==tag),orig.clips);assert.equal(clip.loop,false)
- const frames=a.frames.length-old;assert.ok(frames>=6&&frames<=8);assert.deepEqual(clip.order,Array.from({length:frames},(_,i)=>old+i))
+ const multi=cfg.multiClip
+ let frames
+ if(multi){
+  const tags=Object.keys(multi)
+  assert.ok(tags.length>1&&tags.length<=4&&tags.includes(tag))
+  assert.equal(a.clips.length,orig.clips.length+tags.length)
+  assert.deepEqual(a.clips.filter(c=>!tags.includes(c.tag)),orig.clips)
+  let next=old
+  for(const [name,spec]of Object.entries(multi)){
+   assert.ok(Number.isInteger(spec.count)&&spec.count>=3&&spec.count<=12&&typeof spec.loop==='boolean')
+   assert.ok(spec.event===null||typeof spec.event==='string')
+   const cs=a.clips.filter(c=>c.tag===name);assert.equal(cs.length,1)
+   const c=cs[0];assert.equal(c.direction,dir);assert.equal(c.loop,spec.loop)
+   assert.deepEqual(c.order,Array.from({length:spec.count},(_,i)=>next+i))
+   const events=c.order.flatMap(i=>a.frames[i].event==null?[]:[a.frames[i].event])
+   assert.deepEqual(events,spec.event===null?[]:[spec.event])
+   assert.ok(c.order.every(i=>a.frames[i].tag===name));next+=spec.count
+  }
+  assert.equal(a.frames.length,next)
+  assert.equal(multi[tag].event,event==='-'?null:event)
+  frames=clip.order.length
+ }else{
+  assert.notEqual(event,'-')
+  assert.equal(a.clips.length,3);assert.deepEqual(a.clips.filter(c=>c.tag!==tag),orig.clips);assert.equal(clip.loop,false)
+  frames=a.frames.length-old;assert.ok(frames>=6&&frames<=8);assert.deepEqual(clip.order,Array.from({length:frames},(_,i)=>old+i))
+ }
  const names=a.layers.map(l=>l.name);for(const name of [...(cfg.eventVisible??[]),...(cfg.eventContacts??[]).flatMap(x=>x.slice(0,2)),...(cfg.perFrameContacts??[]).flatMap(x=>x.slice(0,2)),...(cfg.eventOnlyVisible??[]),...Object.values(cfg.transfer??{})])assert.ok(names.includes(name),'Unknown configured layer '+name)
  let oldLayerRenders=0,newLayersInOld=0
  for(let i=0;i<old;i++){
@@ -114,13 +140,13 @@ try{
   const r=q.records?.find(r=>r.frame===i);if(r?.hash)assert.equal(sha(im.data),r.hash)
   rows.push({frame:i,event:f.event??null,duration:f.duration,sha256:sha(im.data),bounds:b,components:connectedComponents(pixels(im)),extraVisiblePixels:counts,eventContactChecks:contactChecks,footDisplacements:feet})
  }
- assert.equal(events,1,'Exactly one authoritative event required')
+ assert.equal(events,event==='-'?0:1,'Incorrect authoritative event count')
  assert.equal(extraEverVisible.size,extra.length,'Some declared equipment layers never contribute to actual output')
  const sheet=Buffer.from(call('export.asset',{projectId:id,assetId:a.id,tag,format:'sheet',columns:frames}).data,'base64'),z=unzipSync(sheet),meta=JSON.parse(strFromU8(z['sheet.json'])),atlas=decode(Buffer.from(z['sheet.png']))
  assert.equal(meta.frames.length,frames)
  for(const [i,f]of meta.frames.entries()){const r=rows[i];assert.equal(sha(region(atlas,...f.rect).data),r.sha256);assert.equal(f.frame,r.frame);assert.equal(f.duration,r.duration);assert.equal(f.event??null,r.event);assert.deepEqual(f.anchor,a.anchor);assert.deepEqual(f.pivot,a.pivot)}
  assert.deepEqual(fs.readFileSync(port),raw);assert.deepEqual(fs.readFileSync(source),srcRaw)
- const report={portableHash:sha(raw),sourceHash:sha(srcRaw),assetId:a.id,direction:dir,tag,event,frames,oldFramesExact:old,oldLayerRenders,newLayersInOld,sourceEightExact:true,rigCompatible:true,exactSheet:true,extraLayers:extra.map(l=>l.name),events,boundary,maxIkError,maxSegmentDrift,
+ const report={portableHash:sha(raw),sourceHash:sha(srcRaw),assetId:a.id,direction:dir,tag,event:event==='-'?null:event,frames,oldFramesExact:old,oldLayerRenders,newLayersInOld,sourceEightExact:true,rigCompatible:true,exactSheet:true,extraLayers:extra.map(l=>l.name),events,boundary,maxIkError,maxSegmentDrift,
   eventVisibilityPredicates:cfg.eventVisible??[],eventContactPredicates:cfg.eventContacts??[],eventOnlyVisible:cfg.eventOnlyVisible??[],transferEvidence,eventSemanticReviewPending:true,rows}
  fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({...report,rows:undefined}))
 }finally{e.store.db.close()}

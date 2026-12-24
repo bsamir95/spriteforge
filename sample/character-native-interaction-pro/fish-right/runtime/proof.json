@@ -1,0 +1,31 @@
+{
+  "sourceHash": "a30eeadb6d8ad4acf1ec6ef9caeb233ce3c8b110b0d890a7f034cc3d6deb0da0",
+  "assetId": "a6b50f8f-207",
+  "canvas": [
+    32,
+    32
+  ],
+  "direction": "right",
+  "tags": [
+    {
+      "tag": "idle",
+      "count": 1,
+      "loop": true
+    },
+    {
+      "tag": "walk",
+      "count": 8,
+      "loop": true
+    },
+    {
+      "tag": "fish-cast",
+      "count": 7,
+      "loop": false
+    }
+  ],
+  "frames": 16,
+  "allNativeLayerRenders": 304,
+  "portableExact": true,
+  "sourceUnchanged": true,
+  "engineParity": true
+}

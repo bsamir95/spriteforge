@@ -1,0 +1,109 @@
+{
+  "projectHash": "a30eeadb6d8ad4acf1ec6ef9caeb233ce3c8b110b0d890a7f034cc3d6deb0da0",
+  "sourceHash": "37ccc5945ec1ec52159293809ea9b2125fbe2ba2c47dfe1b6b19fd107560a42f",
+  "actualFrames": 7,
+  "uniqueComposites": 6,
+  "sourceEightStructurallyExact": true,
+  "oldNineCompositesExact": true,
+  "oldExtraLayersEmpty": true,
+  "restOffsetsExact": true,
+  "isolatedBootMasksExact": true,
+  "minCanvasMargin": 1,
+  "heldVisiblePalmContacts": 7,
+  "continuousVisibleTipLineFloat": 7,
+  "fullAlphaOnly": true,
+  "bodyConnectedAll": true,
+  "events": [
+    {
+      "frame": 12,
+      "event": "fishing_cast"
+    }
+  ],
+  "maxProjectedArmLegLengthDrift": 2.220446049250313e-15,
+  "maxContinuousIkError": 1.7763568394002505e-15,
+  "zipProof": {
+    "tag": "fish-cast",
+    "frames": 7,
+    "exact": true,
+    "loop": false
+  },
+  "records": [
+    {
+      "frame": 9,
+      "name": "ready",
+      "visibleRodPixels": 17,
+      "visibleLinePixels": 8,
+      "visibleFloatPixels": 4,
+      "visiblePalmPixels": 12,
+      "visibleLineContinuous": true,
+      "margin": 1,
+      "event": null
+    },
+    {
+      "frame": 10,
+      "name": "raise",
+      "visibleRodPixels": 18,
+      "visibleLinePixels": 7,
+      "visibleFloatPixels": 4,
+      "visiblePalmPixels": 12,
+      "visibleLineContinuous": true,
+      "margin": 1,
+      "event": null
+    },
+    {
+      "frame": 11,
+      "name": "load-back",
+      "visibleRodPixels": 15,
+      "visibleLinePixels": 7,
+      "visibleFloatPixels": 4,
+      "visiblePalmPixels": 12,
+      "visibleLineContinuous": true,
+      "margin": 1,
+      "event": null
+    },
+    {
+      "frame": 12,
+      "name": "forward-release",
+      "visibleRodPixels": 15,
+      "visibleLinePixels": 10,
+      "visibleFloatPixels": 4,
+      "visiblePalmPixels": 12,
+      "visibleLineContinuous": true,
+      "margin": 1,
+      "event": "fishing_cast"
+    },
+    {
+      "frame": 13,
+      "name": "line-flight",
+      "visibleRodPixels": 15,
+      "visibleLinePixels": 11,
+      "visibleFloatPixels": 4,
+      "visiblePalmPixels": 12,
+      "visibleLineContinuous": true,
+      "margin": 1,
+      "event": null
+    },
+    {
+      "frame": 14,
+      "name": "settle",
+      "visibleRodPixels": 15,
+      "visibleLinePixels": 12,
+      "visibleFloatPixels": 4,
+      "visiblePalmPixels": 12,
+      "visibleLineContinuous": true,
+      "margin": 1,
+      "event": null
+    },
+    {
+      "frame": 15,
+      "name": "taut-wait",
+      "visibleRodPixels": 15,
+      "visibleLinePixels": 12,
+      "visibleFloatPixels": 4,
+      "visiblePalmPixels": 12,
+      "visibleLineContinuous": true,
+      "margin": 1,
+      "event": null
+    }
+  ]
+}

@@ -28,7 +28,7 @@ try{
     await page.waitForFunction(id=>import('/app.js').then(a=>a.s.id===id),id)
     const options=await page.locator('#clip option').evaluateAll(xs=>xs.filter(x=>x.value).map(x=>({tag:x.value,label:x.textContent})))
     assert.deepEqual(options.map(o=>o.tag).sort(),assets[direction].clips.map(c=>c.tag).sort())
-    if(az)for(const o of options){if(o.tag==='floor-pickup')assert.equal(o.label,'Yerdən götürmə');if(o.tag==='floor-putdown')assert.equal(o.label,'Yerə qoyma')}
+    if(az)for(const o of options){if(o.tag==='floor-pickup')assert.equal(o.label,'Yerdən götürmə');if(o.tag==='floor-putdown')assert.equal(o.label,'Yerə qoyma');if(o.tag==='plant')assert.equal(o.label,'Əkmə');if(o.tag==='harvest')assert.equal(o.label,'Məhsul yığımı');if(o.tag==='fish-cast')assert.equal(o.label,'Qarmağı atma');if(o.tag==='chop')assert.equal(o.label,'Odun doğrama')}
     timeline.push({direction,tags:options.map(o=>o.tag)})
    }
    await page.evaluate(id=>import('/app.js').then(a=>a.action('open:'+id)),group.down);await page.waitForFunction(id=>import('/app.js').then(a=>a.s.id===id),group.down)
@@ -51,13 +51,13 @@ try{
      }
     }
     await dialog.locator('figure img:not([hidden])').evaluateAll(xs=>Promise.all(xs.map(x=>x.decode())))
-    if(['floor-pickup','dig','water'].includes(tag)){await dialog.locator('[name=seek]').evaluate(el=>{el.value=String(Math.floor(Number(el.max)/2));el.dispatchEvent(new Event('input',{bubbles:true}))});await page.screenshot({path:join(out,(tag==='floor-pickup'?'partial-pickup':tag)+'-'+width+'.png')})}
+    if(['floor-pickup','dig','water','plant','harvest','fish-cast','chop'].includes(tag)){await dialog.locator('[name=seek]').evaluate(el=>{el.value=String(Math.floor(Number(el.max)/2));el.dispatchEvent(new Event('input',{bubbles:true}))});await page.screenshot({path:join(out,(tag==='floor-pickup'?'partial-pickup':tag)+'-'+width+'.png')})}
     reportTags.push({tag,available,missing:8-available,threeTimeSamples:true,renderChecks:checks})
    }
    // Full clip playback and partial non-loop completion are both real browser controls.
-   for(const tag of ['walk','floor-pickup']){
+   for(const tag of ['walk','floor-pickup',...tags.filter(t=>['plant','harvest','fish-cast','chop'].includes(t))]){
     await dialog.locator('[name=tag]').selectOption(tag);await dialog.locator('[name=rate]').selectOption('4');const play=dialog.locator('[data-board-play]');await play.click();await page.waitForFunction(()=>Number(document.querySelector('[data-board-time]').textContent.split(' / ')[0])>0)
-    if(tag==='floor-pickup'){await page.waitForFunction(()=>document.querySelector('[data-board-play]').getAttribute('aria-pressed')==='false');assert.equal(Number(await dialog.locator('[name=seek]').inputValue()),Number(await dialog.locator('[name=seek]').getAttribute('max')))}else{await play.click();assert.equal(await play.getAttribute('aria-pressed'),'false')}
+    if(tag!=='walk'){await page.waitForFunction(()=>document.querySelector('[data-board-play]').getAttribute('aria-pressed')==='false');assert.equal(Number(await dialog.locator('[name=seek]').inputValue()),Number(await dialog.locator('[name=seek]').getAttribute('max')))}else{await play.click();assert.equal(await play.getAttribute('aria-pressed'),'false')}
    }
    await page.keyboard.press('Escape');await dialog.waitFor({state:'hidden'});assert.equal((await query('workspace.inspect')).version,before);assert.deepEqual(errors,[])
    report.push({width,locale:az?'az':'en',timeline,tags:reportTags,partialOneShotPlayback:true,fullLoopPlayback:true,readOnly:true,errors})

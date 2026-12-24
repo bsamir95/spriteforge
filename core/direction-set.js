@@ -292,7 +292,7 @@ register(
       metadata.clips.push(...clips.values())
     }
     return { mimeType: 'application/zip', fileName: `${first.directionSet.id}-directions.zip`,
-      data: zip({ 'sheet.png': png(sheet), 'animations.json': jsonFile(metadata) }).toString('base64'), metadata }
+      data: zip({ 'sheet.png': png(sheet), 'animations.json': jsonFile(metadata) },{mtime:new Date(2000,0,1)}).toString('base64'), metadata }
   },
   'read',
 )

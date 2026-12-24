@@ -1,0 +1,45 @@
+{
+	"allActualPlayback": true,
+	"allAtlasVisibleRGBA": true,
+	"clipCount": 3,
+	"clips": [
+		{
+			"clip": "clip_12_2f415e72-ab6_idle",
+			"direction": "right",
+			"durationMs": 200.0,
+			"events": [],
+			"frames": 1,
+			"loop": true,
+			"tag": "idle",
+			"visited": 1
+		},
+		{
+			"clip": "clip_12_2f415e72-ab6_walk",
+			"direction": "right",
+			"durationMs": 800.0,
+			"events": [],
+			"frames": 8,
+			"loop": true,
+			"tag": "walk",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_2f415e72-ab6_chop",
+			"direction": "right",
+			"durationMs": 1125.0,
+			"events": [
+				{
+					"event": "chop_wood",
+					"position": 4
+				}
+			],
+			"frames": 8,
+			"loop": false,
+			"tag": "chop",
+			"visited": 8
+		}
+	],
+	"fixedFps": 60,
+	"frameCount": 17,
+	"timingExact": true
+}

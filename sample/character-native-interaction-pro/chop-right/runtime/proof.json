@@ -1,0 +1,31 @@
+{
+  "sourceHash": "32993b0445ec7693230c238a54b29884ad12c14e24ede7aadb75ce513918cdc7",
+  "assetId": "2f415e72-ab6",
+  "canvas": [
+    32,
+    32
+  ],
+  "direction": "right",
+  "tags": [
+    {
+      "tag": "idle",
+      "count": 1,
+      "loop": true
+    },
+    {
+      "tag": "walk",
+      "count": 8,
+      "loop": true
+    },
+    {
+      "tag": "chop",
+      "count": 8,
+      "loop": false
+    }
+  ],
+  "frames": 17,
+  "allNativeLayerRenders": 306,
+  "portableExact": true,
+  "sourceUnchanged": true,
+  "engineParity": true
+}

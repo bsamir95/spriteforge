@@ -1,0 +1,106 @@
+{
+  "actorSha": "cf66b0a2edbabd7f6e39483b60ae90fedb927b1779f2b6355c33975ef3c13174",
+  "sourceUnchanged": true,
+  "readOnly": true,
+  "allEntriesExact": true,
+  "allRepeatExportsByteExact": true,
+  "packages": [
+    {
+      "name": "godot.zip",
+      "oldZipHash": "4cc9f3954fa74a888b222e02571a93b84ce4b3dec40b0a8b2626eacc3ed841af",
+      "newZipHash": "e1797fc4cfa9317ae71a3a7c610825048f2748add8b50eae870c8ced53777824",
+      "entriesExact": true,
+      "repeatZipByteExact": true,
+      "entries": [
+        {
+          "name": "atlas.png",
+          "bytes": 311779,
+          "sha256": "256a32e1ad3836e3250874634dbc18a24b910d12b1eddca2350f20c7937a0d83"
+        },
+        {
+          "name": "atlas.json",
+          "bytes": 162778,
+          "sha256": "cf60353aadd80855d00c1f76573e3e2faa02ed3a1d684298f9b2579c63cd36a5"
+        },
+        {
+          "name": "animations.json",
+          "bytes": 136760,
+          "sha256": "ed6fc08da1a2f196f9c2954a78d6bf1addff7e8df20a4859bc760310fad9b47a"
+        },
+        {
+          "name": "metadata.json",
+          "bytes": 200116,
+          "sha256": "3caebae7aeb4c9503113192e25e245ff1834956fe6782f0ba1eb86658c135f6c"
+        },
+        {
+          "name": "spriteforge.gd",
+          "bytes": 1049,
+          "sha256": "d182f6034a2dd573813f7da60c5434a0a9ffa7fce7ed25edb3ae9c0816c6fad1"
+        },
+        {
+          "name": "README.txt",
+          "bytes": 749,
+          "sha256": "acb5ec71a33b2a8222be8048a3073d6fb147599a435cc86c9f07cf43f53f894a"
+        }
+      ]
+    },
+    {
+      "name": "phaser.zip",
+      "oldZipHash": "c2d80d53bc442f8cdd6a8cae2659d4ec855d314bc8b2a89bcc1f953524529374",
+      "newZipHash": "ad302760028e84c9642f08bf468172c16745d85e10bfe26d27b1a6124e1064ff",
+      "entriesExact": true,
+      "repeatZipByteExact": true,
+      "entries": [
+        {
+          "name": "atlas.png",
+          "bytes": 311779,
+          "sha256": "256a32e1ad3836e3250874634dbc18a24b910d12b1eddca2350f20c7937a0d83"
+        },
+        {
+          "name": "atlas.json",
+          "bytes": 162778,
+          "sha256": "cf60353aadd80855d00c1f76573e3e2faa02ed3a1d684298f9b2579c63cd36a5"
+        },
+        {
+          "name": "animations.json",
+          "bytes": 136760,
+          "sha256": "ed6fc08da1a2f196f9c2954a78d6bf1addff7e8df20a4859bc760310fad9b47a"
+        },
+        {
+          "name": "metadata.json",
+          "bytes": 200116,
+          "sha256": "3caebae7aeb4c9503113192e25e245ff1834956fe6782f0ba1eb86658c135f6c"
+        },
+        {
+          "name": "spriteforge.js",
+          "bytes": 644,
+          "sha256": "763c0d9f4ef80023d62f925830bfd828a5b49b54c7ab654cefcc519a4464082f"
+        },
+        {
+          "name": "README.txt",
+          "bytes": 624,
+          "sha256": "c372cc7649e98bae66d3fce629ce820ab8a0f78b47a3e9ef4f464748d63a37dc"
+        }
+      ]
+    },
+    {
+      "name": "locomotion-directional.zip",
+      "oldZipHash": "da60f4faa0f362c2e626ac70eb17e13e37f5648833f41c302dcf64d1cd1c200c",
+      "newZipHash": "003224620582a3bd688d0807603da96522e229023f681ba1179d7d9961af2cd1",
+      "entriesExact": true,
+      "repeatZipByteExact": true,
+      "entries": [
+        {
+          "name": "sheet.png",
+          "bytes": 126882,
+          "sha256": "33b383137eade565f40bed67053c4e213af95b6450084444851994dca87bb2f8"
+        },
+        {
+          "name": "animations.json",
+          "bytes": 64730,
+          "sha256": "21c076a15a2bec389457d454bd082762427552dfbfab89d075e8ce05a14dc56f"
+        }
+      ]
+    }
+  ]
+}

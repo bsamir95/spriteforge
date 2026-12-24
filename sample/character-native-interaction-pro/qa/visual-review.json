@@ -1,0 +1,43 @@
+{
+  "scope": "Müstəqil native 1× və nearest-neighbor 4× pose/phase sheet baxışı; texniki motion preview piksel və müddət yoxlaması ayrıca motion-preview-proof.json. Bunlar müəllifli lokal animasiyalardır, world gameplay və ya universal premium nəticə deyil.",
+  "reviews": [
+    {
+      "asset": "plant-front",
+      "portableHash": "c457bb74ad6c44d36f9ade58063ddf894048d154295d714e06bca9a883570921",
+      "initialScore": 7.5,
+      "finalScore": 7.8,
+      "accepted": true,
+      "event": "plant_seed",
+      "finding": "İlkin əyilmə ümumi əl jestinə oxşayırdı. Reviziya əl uzanmasını və açıq barmaqları oxunaqlı edir; kiçik toxum daha aydın, torpaq izi lokal, qalan palitra/ayaq dayaq sabitdir. 1×-də toxum qəsdən xırdadır.",
+      "limitation": "Yalnız ön istiqamət, əkin jesti; faktiki torpaq vəziyyəti və bitki böyüməsi burada yoxdur."
+    },
+    {
+      "asset": "harvest-front",
+      "portableHash": "95f0e586cffe0abf34548f4fa7d39ae17bc8bd297be8f285d9d8b18ad746d27c",
+      "finalScore": 7.8,
+      "accepted": true,
+      "event": "harvest_grasp",
+      "finding": "Dayaq və əyilmə aydındır, şalğamın göyərti/soğanaq silueti oxunur, öncə yerdəki obyektə çatıb sonra götürmə və dikəlmə. Hadisədə raster yer dəyişmədən dünya→əl sahiblik keçidi və görünən əldə təmas yoxlanılıb.",
+      "limitation": "Yalnız ön istiqamət, lokal şalğam götürmə; torpaqdan kök çıxarma və inventar vəziyyəti iddia edilmir."
+    },
+    {
+      "asset": "fish-right",
+      "portableHash": "a30eeadb6d8ad4acf1ec6ef9caeb233ce3c8b110b0d890a7f034cc3d6deb0da0",
+      "finalScore": 7.8,
+      "accepted": true,
+      "event": "fishing_cast",
+      "finding": "Tilov, nazik ip və qırmızı şamandıra 1×-də seçilir; yuxarı yığım, irəli buraxma və ipin oturması fərqli fazadır. Hər kadrda əl/tilov/ip/şamandıra təması; 32 px sərhədi pozulmur.",
+      "limitation": "Yalnız sağa lokal atış, su sahəsi, real balıq, uzun məsafəli ip və ayrıca reel/wait dövrü yoxlanılmayıb."
+    },
+    {
+      "asset": "chop-right",
+      "portableHash": "32993b0445ec7693230c238a54b29884ad12c14e24ede7aadb75ce513918cdc7",
+      "initialScore": 7.5,
+      "finalScore": 7.8,
+      "accepted": true,
+      "event": "chop_wood",
+      "finding": "İlkin dar alət çəkicə oxşayırdı; reviziyada daha geniş asimmetrik kəsici kənar, tünd birləşmə və işıq rampı. Qarşıdan yellənmə, təmasda lokal qırıntı, geri yığılma aydın; iki əl təması və 1 px qorunan sərhəd.",
+      "limitation": "Yalnız sağ istiqamət, yerli ağac aləti təmas jesti; ağacın real zərər/kəsilmə vəziyyəti yoxdur."
+    }
+  ]
+}

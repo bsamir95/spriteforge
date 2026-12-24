@@ -1,0 +1,164 @@
+{
+  "projectHash": "ab3d866aa404331190efc3464c88ef027cb29578aca477780566e211f5e27ee6",
+  "sourceHash": "37ccc5945ec1ec52159293809ea9b2125fbe2ba2c47dfe1b6b19fd107560a42f",
+  "actualFrames": 10,
+  "uniqueComposites": 8,
+  "sourceEightStructurallyExact": true,
+  "oldNineCompositesExact": true,
+  "oldExtraLayersEmpty": true,
+  "restOffsetsExact": true,
+  "isolatedBootMasksExact": true,
+  "minCanvasMargin": 1,
+  "heldVisiblePalmContacts": 10,
+  "visibleFarHandReelContacts": 3,
+  "continuousVisibleTipLineFloat": 10,
+  "fullAlphaOnly": true,
+  "bodyConnectedAll": true,
+  "castEndWaitStartExact": true,
+  "castEndReelStartExact": true,
+  "reelEndCastStartExact": true,
+  "events": [
+    {
+      "frame": 15,
+      "event": "fishing_reel"
+    }
+  ],
+  "maxProjectedArmLegLengthDrift": 2.220446049250313e-15,
+  "maxContinuousIkError": 1.7763568394002505e-15,
+  "zipProof": [
+    {
+      "tag": "fish-wait",
+      "frames": 4,
+      "exact": true,
+      "loop": true
+    },
+    {
+      "tag": "fish-reel",
+      "frames": 6,
+      "exact": true,
+      "loop": false
+    }
+  ],
+  "records": [
+    {
+      "frame": 9,
+      "name": "wait-rest",
+      "visibleRodPixels": 15,
+      "visibleLinePixels": 12,
+      "visibleFloatPixels": 4,
+      "visiblePalmPixels": 12,
+      "visibleLineContinuous": true,
+      "visibleReelContact": null,
+      "margin": 1,
+      "event": null
+    },
+    {
+      "frame": 10,
+      "name": "wait-rise",
+      "visibleRodPixels": 15,
+      "visibleLinePixels": 11,
+      "visibleFloatPixels": 4,
+      "visiblePalmPixels": 12,
+      "visibleLineContinuous": true,
+      "visibleReelContact": null,
+      "margin": 1,
+      "event": null
+    },
+    {
+      "frame": 11,
+      "name": "wait-settle",
+      "visibleRodPixels": 15,
+      "visibleLinePixels": 12,
+      "visibleFloatPixels": 4,
+      "visiblePalmPixels": 12,
+      "visibleLineContinuous": true,
+      "visibleReelContact": null,
+      "margin": 1,
+      "event": null
+    },
+    {
+      "frame": 12,
+      "name": "wait-drift",
+      "visibleRodPixels": 15,
+      "visibleLinePixels": 12,
+      "visibleFloatPixels": 4,
+      "visiblePalmPixels": 12,
+      "visibleLineContinuous": true,
+      "visibleReelContact": null,
+      "margin": 1,
+      "event": null
+    },
+    {
+      "frame": 13,
+      "name": "reel-ready",
+      "visibleRodPixels": 15,
+      "visibleLinePixels": 12,
+      "visibleFloatPixels": 4,
+      "visiblePalmPixels": 12,
+      "visibleLineContinuous": true,
+      "visibleReelContact": null,
+      "margin": 1,
+      "event": null
+    },
+    {
+      "frame": 14,
+      "name": "reach-reel",
+      "visibleRodPixels": 14,
+      "visibleLinePixels": 12,
+      "visibleFloatPixels": 4,
+      "visiblePalmPixels": 6,
+      "visibleLineContinuous": true,
+      "visibleReelContact": true,
+      "margin": 1,
+      "event": null
+    },
+    {
+      "frame": 15,
+      "name": "first-pull",
+      "visibleRodPixels": 15,
+      "visibleLinePixels": 10,
+      "visibleFloatPixels": 4,
+      "visiblePalmPixels": 6,
+      "visibleLineContinuous": true,
+      "visibleReelContact": true,
+      "margin": 1,
+      "event": "fishing_reel"
+    },
+    {
+      "frame": 16,
+      "name": "wind",
+      "visibleRodPixels": 15,
+      "visibleLinePixels": 9,
+      "visibleFloatPixels": 4,
+      "visiblePalmPixels": 6,
+      "visibleLineContinuous": true,
+      "visibleReelContact": true,
+      "margin": 1,
+      "event": null
+    },
+    {
+      "frame": 17,
+      "name": "recover",
+      "visibleRodPixels": 18,
+      "visibleLinePixels": 8,
+      "visibleFloatPixels": 4,
+      "visiblePalmPixels": 12,
+      "visibleLineContinuous": true,
+      "visibleReelContact": null,
+      "margin": 1,
+      "event": null
+    },
+    {
+      "frame": 18,
+      "name": "ready-return",
+      "visibleRodPixels": 17,
+      "visibleLinePixels": 8,
+      "visibleFloatPixels": 4,
+      "visiblePalmPixels": 12,
+      "visibleLineContinuous": true,
+      "visibleReelContact": null,
+      "margin": 1,
+      "event": null
+    }
+  ]
+}

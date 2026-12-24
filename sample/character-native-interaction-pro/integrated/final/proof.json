@@ -1,0 +1,447 @@
+{
+  "sourceHash": "cb7acb77018e8594a6ca14a355c0d08de3580b4c56aaafbbb43970232b6cbbfd",
+  "projectHash": "cf66b0a2edbabd7f6e39483b60ae90fedb927b1779f2b6355c33975ef3c13174",
+  "group": {
+    "down": "ce1e5896-612",
+    "left": "a57422df-694",
+    "right": "d4b969d8-c34",
+    "up": "f319cc4e-311",
+    "down-left": "fd0bf0f8-166",
+    "down-right": "a329391e-27f",
+    "up-left": "d6dedca8-66e",
+    "up-right": "f90020ae-17f"
+  },
+  "oldFrames": 380,
+  "oldLayerRenders": 7271,
+  "oldFrameMetadataExact": 380,
+  "newFrames": 25,
+  "newLayerRenders": 467,
+  "reopenedLayers": 8221,
+  "inactiveLayerChecks": 483,
+  "unchangedAssets": 125,
+  "assets": 126,
+  "styleExact": true,
+  "sourceFilesExact": true,
+  "referencesExact": true,
+  "rigExact": true,
+  "portableExact": true,
+  "engineAtlasAndMetadataExact": true,
+  "exportFrames": 405,
+  "exportClips": 62,
+  "sceneExistingControlsExact": true,
+  "sceneFieldRuntime": false,
+  "available": {
+    "floor-pickup": [
+      "down",
+      "left",
+      "right",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ],
+    "floor-putdown": [
+      "down",
+      "left",
+      "right",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ],
+    "carry-idle": [
+      "down",
+      "left",
+      "right",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ],
+    "carry-walk": [
+      "down",
+      "left",
+      "right",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ],
+    "dig": [
+      "down",
+      "right"
+    ],
+    "water": [
+      "down",
+      "right"
+    ],
+    "plant": [
+      "down"
+    ],
+    "harvest": [
+      "down"
+    ],
+    "fish-cast": [
+      "right"
+    ],
+    "fish-wait": [
+      "right"
+    ],
+    "fish-reel": [
+      "right"
+    ],
+    "chop": [
+      "right"
+    ]
+  },
+  "missing": {
+    "floor-pickup": [
+      "up"
+    ],
+    "floor-putdown": [
+      "up"
+    ],
+    "carry-idle": [
+      "up"
+    ],
+    "carry-walk": [
+      "up"
+    ],
+    "dig": [
+      "left",
+      "up",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ],
+    "water": [
+      "left",
+      "up",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ],
+    "plant": [
+      "left",
+      "right",
+      "up",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ],
+    "harvest": [
+      "left",
+      "right",
+      "up",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ],
+    "fish-cast": [
+      "down",
+      "left",
+      "up",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ],
+    "fish-wait": [
+      "down",
+      "left",
+      "up",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ],
+    "fish-reel": [
+      "down",
+      "left",
+      "up",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ],
+    "chop": [
+      "down",
+      "left",
+      "up",
+      "down-left",
+      "down-right",
+      "up-left",
+      "up-right"
+    ]
+  },
+  "donors": [
+    {
+      "direction": "right",
+      "tag": "fish-cast",
+      "donorId": "a6b50f8f-207",
+      "donorHash": "a30eeadb6d8ad4acf1ec6ef9caeb233ce3c8b110b0d890a7f034cc3d6deb0da0",
+      "old": 60,
+      "first": 9,
+      "count": 7,
+      "layerMap": {
+        "0feed2b7-595": "0feed2b7-595",
+        "af03954a-c1a": "af03954a-c1a",
+        "99d5794a-ae4": "99d5794a-ae4",
+        "a5033e1d-477": "a5033e1d-477",
+        "026bcd3a-e50": "026bcd3a-e50",
+        "fb420ade-67f": "fb420ade-67f",
+        "e1e38721-33e": "e1e38721-33e",
+        "23442024-e5a": "23442024-e5a",
+        "9b921dc3-775": "9b921dc3-775",
+        "5c87fa91-429": "5c87fa91-429",
+        "a335a97c-2ce": "a335a97c-2ce",
+        "262223e1-456": "262223e1-456",
+        "ab00b6a1-e59": "ab00b6a1-e59",
+        "ba9fb6bd-ff0": "ba9fb6bd-ff0",
+        "a51104c9-410": "a51104c9-410",
+        "4ec31874-af3": "4ec31874-af3",
+        "e7a356dd-8c9": "e7a356dd-8c9",
+        "68793b49-a7f": "68793b49-a7f",
+        "94d9eaf2-c4d": "94d9eaf2-c4d"
+      },
+      "chainMap": {
+        "near-grip": "near-grip",
+        "far-grip": "far-grip",
+        "near-plant": "near-plant",
+        "far-plant": "far-plant"
+      },
+      "newLayers": [
+        {
+          "id": "e7a356dd-8c9",
+          "name": "Fishing rod"
+        },
+        {
+          "id": "68793b49-a7f",
+          "name": "Fishing line"
+        },
+        {
+          "id": "94d9eaf2-c4d",
+          "name": "Fishing bobber"
+        }
+      ],
+      "sharedNineLayers": 144,
+      "copiedBlobCount": 51,
+      "reusedLayers": []
+    },
+    {
+      "direction": "right",
+      "tag": "fish-wait",
+      "donorId": "3a6d554b-fc7",
+      "donorHash": "ab3d866aa404331190efc3464c88ef027cb29578aca477780566e211f5e27ee6",
+      "old": 67,
+      "first": 9,
+      "count": 4,
+      "layerMap": {
+        "0feed2b7-595": "0feed2b7-595",
+        "af03954a-c1a": "af03954a-c1a",
+        "99d5794a-ae4": "99d5794a-ae4",
+        "a5033e1d-477": "a5033e1d-477",
+        "026bcd3a-e50": "026bcd3a-e50",
+        "fb420ade-67f": "fb420ade-67f",
+        "e1e38721-33e": "e1e38721-33e",
+        "23442024-e5a": "23442024-e5a",
+        "9b921dc3-775": "9b921dc3-775",
+        "5c87fa91-429": "5c87fa91-429",
+        "a335a97c-2ce": "a335a97c-2ce",
+        "262223e1-456": "262223e1-456",
+        "ab00b6a1-e59": "ab00b6a1-e59",
+        "ba9fb6bd-ff0": "ba9fb6bd-ff0",
+        "a51104c9-410": "a51104c9-410",
+        "4ec31874-af3": "4ec31874-af3",
+        "a2b75a5d-c40": "e7a356dd-8c9",
+        "c13f087b-b9b": "68793b49-a7f",
+        "38a2f9ad-b7a": "94d9eaf2-c4d"
+      },
+      "chainMap": {
+        "near-grip": "near-grip",
+        "far-grip": "far-grip",
+        "near-plant": "near-plant",
+        "far-plant": "far-plant"
+      },
+      "newLayers": [],
+      "sharedNineLayers": 144,
+      "copiedBlobCount": 55,
+      "reusedLayers": [
+        {
+          "id": "e7a356dd-8c9",
+          "name": "Fishing rod"
+        },
+        {
+          "id": "68793b49-a7f",
+          "name": "Fishing line"
+        },
+        {
+          "id": "94d9eaf2-c4d",
+          "name": "Fishing bobber"
+        }
+      ]
+    },
+    {
+      "direction": "right",
+      "tag": "fish-reel",
+      "donorId": "3a6d554b-fc7",
+      "donorHash": "ab3d866aa404331190efc3464c88ef027cb29578aca477780566e211f5e27ee6",
+      "old": 71,
+      "first": 13,
+      "count": 6,
+      "layerMap": {
+        "0feed2b7-595": "0feed2b7-595",
+        "af03954a-c1a": "af03954a-c1a",
+        "99d5794a-ae4": "99d5794a-ae4",
+        "a5033e1d-477": "a5033e1d-477",
+        "026bcd3a-e50": "026bcd3a-e50",
+        "fb420ade-67f": "fb420ade-67f",
+        "e1e38721-33e": "e1e38721-33e",
+        "23442024-e5a": "23442024-e5a",
+        "9b921dc3-775": "9b921dc3-775",
+        "5c87fa91-429": "5c87fa91-429",
+        "a335a97c-2ce": "a335a97c-2ce",
+        "262223e1-456": "262223e1-456",
+        "ab00b6a1-e59": "ab00b6a1-e59",
+        "ba9fb6bd-ff0": "ba9fb6bd-ff0",
+        "a51104c9-410": "a51104c9-410",
+        "4ec31874-af3": "4ec31874-af3",
+        "a2b75a5d-c40": "e7a356dd-8c9",
+        "c13f087b-b9b": "68793b49-a7f",
+        "38a2f9ad-b7a": "94d9eaf2-c4d"
+      },
+      "chainMap": {
+        "near-grip": "near-grip",
+        "far-grip": "far-grip",
+        "near-plant": "near-plant",
+        "far-plant": "far-plant"
+      },
+      "newLayers": [],
+      "sharedNineLayers": 144,
+      "copiedBlobCount": 55,
+      "reusedLayers": [
+        {
+          "id": "e7a356dd-8c9",
+          "name": "Fishing rod"
+        },
+        {
+          "id": "68793b49-a7f",
+          "name": "Fishing line"
+        },
+        {
+          "id": "94d9eaf2-c4d",
+          "name": "Fishing bobber"
+        }
+      ]
+    },
+    {
+      "direction": "right",
+      "tag": "chop",
+      "donorId": "2f415e72-ab6",
+      "donorHash": "32993b0445ec7693230c238a54b29884ad12c14e24ede7aadb75ce513918cdc7",
+      "old": 77,
+      "first": 9,
+      "count": 8,
+      "layerMap": {
+        "0feed2b7-595": "0feed2b7-595",
+        "af03954a-c1a": "af03954a-c1a",
+        "99d5794a-ae4": "99d5794a-ae4",
+        "a5033e1d-477": "a5033e1d-477",
+        "026bcd3a-e50": "026bcd3a-e50",
+        "fb420ade-67f": "fb420ade-67f",
+        "e1e38721-33e": "e1e38721-33e",
+        "23442024-e5a": "23442024-e5a",
+        "9b921dc3-775": "9b921dc3-775",
+        "5c87fa91-429": "5c87fa91-429",
+        "a335a97c-2ce": "a335a97c-2ce",
+        "262223e1-456": "262223e1-456",
+        "ab00b6a1-e59": "ab00b6a1-e59",
+        "ba9fb6bd-ff0": "ba9fb6bd-ff0",
+        "a51104c9-410": "a51104c9-410",
+        "4ec31874-af3": "4ec31874-af3",
+        "2badb9ba-138": "2badb9ba-138",
+        "2fb6f58a-049": "2fb6f58a-049"
+      },
+      "chainMap": {
+        "near-grip": "near-grip",
+        "far-grip": "far-grip",
+        "near-plant": "near-plant",
+        "far-plant": "far-plant"
+      },
+      "newLayers": [
+        {
+          "id": "2badb9ba-138",
+          "name": "Woodcutting axe"
+        },
+        {
+          "id": "2fb6f58a-049",
+          "name": "Wood contact cue"
+        }
+      ],
+      "sharedNineLayers": 144,
+      "copiedBlobCount": 73,
+      "reusedLayers": []
+    }
+  ],
+  "scope": "Reviewed same-actor editable interaction donors only; partial direction exports rejected. No arbitrary retarget or newly enabled gameplay.",
+  "review": {
+    "version": 2,
+    "actions": [
+      {
+        "direction": "right",
+        "donorHash": "a30eeadb6d8ad4acf1ec6ef9caeb233ce3c8b110b0d890a7f034cc3d6deb0da0",
+        "event": "fishing_cast",
+        "frameCount": 7,
+        "layers": [
+          "Fishing rod",
+          "Fishing line",
+          "Fishing bobber"
+        ],
+        "loop": false,
+        "tag": "fish-cast"
+      },
+      {
+        "direction": "right",
+        "donorHash": "ab3d866aa404331190efc3464c88ef027cb29578aca477780566e211f5e27ee6",
+        "event": null,
+        "frameCount": 4,
+        "layers": [
+          "Fishing rod",
+          "Fishing line",
+          "Fishing bobber"
+        ],
+        "loop": true,
+        "tag": "fish-wait"
+      },
+      {
+        "direction": "right",
+        "donorHash": "ab3d866aa404331190efc3464c88ef027cb29578aca477780566e211f5e27ee6",
+        "event": "fishing_reel",
+        "frameCount": 6,
+        "layers": [
+          "Fishing rod",
+          "Fishing line",
+          "Fishing bobber"
+        ],
+        "loop": false,
+        "tag": "fish-reel"
+      },
+      {
+        "direction": "right",
+        "donorHash": "32993b0445ec7693230c238a54b29884ad12c14e24ede7aadb75ce513918cdc7",
+        "event": "chop_wood",
+        "frameCount": 8,
+        "layers": [
+          "Woodcutting axe",
+          "Wood contact cue"
+        ],
+        "loop": false,
+        "tag": "chop"
+      }
+    ]
+  }
+}

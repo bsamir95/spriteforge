@@ -1,0 +1,385 @@
+{
+  "portableHash": "32993b0445ec7693230c238a54b29884ad12c14e24ede7aadb75ce513918cdc7",
+  "sourceHash": "37ccc5945ec1ec52159293809ea9b2125fbe2ba2c47dfe1b6b19fd107560a42f",
+  "assetId": "2f415e72-ab6",
+  "direction": "right",
+  "tag": "chop",
+  "event": "chop_wood",
+  "frames": 8,
+  "oldFramesExact": 9,
+  "oldLayerRenders": 144,
+  "newLayersInOld": 18,
+  "sourceEightExact": true,
+  "rigCompatible": true,
+  "exactSheet": true,
+  "extraLayers": [
+    "Woodcutting axe",
+    "Wood contact cue"
+  ],
+  "events": 1,
+  "boundary": [],
+  "maxIkError": 3.972054645195637e-15,
+  "maxSegmentDrift": 2.6645352591003757e-15,
+  "eventVisibilityPredicates": [
+    "Woodcutting axe",
+    "Wood contact cue"
+  ],
+  "eventContactPredicates": [
+    [
+      "Woodcutting axe",
+      "Wood contact cue",
+      1
+    ]
+  ],
+  "eventOnlyVisible": [
+    "Wood contact cue"
+  ],
+  "transferEvidence": null,
+  "eventSemanticReviewPending": true,
+  "rows": [
+    {
+      "frame": 9,
+      "event": null,
+      "duration": 170,
+      "sha256": "de719a8a3e40c47470b4c62ce5e13d1eb7527eb7322bf1eeb1eb888e0df39859",
+      "bounds": {
+        "x": 12,
+        "y": 2,
+        "w": 16,
+        "h": 29
+      },
+      "components": [
+        264
+      ],
+      "extraVisiblePixels": {
+        "Woodcutting axe": 33,
+        "Wood contact cue": 0
+      },
+      "eventContactChecks": [
+        {
+          "layers": [
+            "Woodcutting axe",
+            "Near hand"
+          ],
+          "distance": 1,
+          "limit": 1
+        },
+        {
+          "layers": [
+            "Woodcutting axe",
+            "Far hand"
+          ],
+          "distance": 1,
+          "limit": 1
+        }
+      ],
+      "footDisplacements": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": 10,
+      "event": null,
+      "duration": 120,
+      "sha256": "ce94295b86f18c01f1f5cb9ffffc54324b7cba460ca292fb2722dc56f10e1de2",
+      "bounds": {
+        "x": 7,
+        "y": 3,
+        "w": 15,
+        "h": 28
+      },
+      "components": [
+        253
+      ],
+      "extraVisiblePixels": {
+        "Woodcutting axe": 20,
+        "Wood contact cue": 0
+      },
+      "eventContactChecks": [
+        {
+          "layers": [
+            "Woodcutting axe",
+            "Near hand"
+          ],
+          "distance": 1,
+          "limit": 1
+        },
+        {
+          "layers": [
+            "Woodcutting axe",
+            "Far hand"
+          ],
+          "distance": 1,
+          "limit": 1
+        }
+      ],
+      "footDisplacements": [
+        0,
+        3.552713678800501e-15,
+        0
+      ]
+    },
+    {
+      "frame": 11,
+      "event": null,
+      "duration": 170,
+      "sha256": "be732e3452d581dc680dc86d48a500f35e2b923de818c80d2ead86c0e6766cb1",
+      "bounds": {
+        "x": 7,
+        "y": 3,
+        "w": 15,
+        "h": 28
+      },
+      "components": [
+        258
+      ],
+      "extraVisiblePixels": {
+        "Woodcutting axe": 28,
+        "Wood contact cue": 0
+      },
+      "eventContactChecks": [
+        {
+          "layers": [
+            "Woodcutting axe",
+            "Near hand"
+          ],
+          "distance": 1,
+          "limit": 1
+        },
+        {
+          "layers": [
+            "Woodcutting axe",
+            "Far hand"
+          ],
+          "distance": 1,
+          "limit": 1
+        }
+      ],
+      "footDisplacements": [
+        0,
+        3.552713678800501e-15,
+        0
+      ]
+    },
+    {
+      "frame": 12,
+      "event": null,
+      "duration": 75,
+      "sha256": "d0a77eadf018b2c0deea44a8f28a458b2a522a7cb830cf89c8ef785ebfd4ee54",
+      "bounds": {
+        "x": 13,
+        "y": 4,
+        "w": 17,
+        "h": 27
+      },
+      "components": [
+        262
+      ],
+      "extraVisiblePixels": {
+        "Woodcutting axe": 29,
+        "Wood contact cue": 0
+      },
+      "eventContactChecks": [
+        {
+          "layers": [
+            "Woodcutting axe",
+            "Near hand"
+          ],
+          "distance": 1,
+          "limit": 1
+        },
+        {
+          "layers": [
+            "Woodcutting axe",
+            "Far hand"
+          ],
+          "distance": 1,
+          "limit": 1
+        }
+      ],
+      "footDisplacements": [
+        1.7763568394002505e-15,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": 13,
+      "event": "chop_wood",
+      "duration": 170,
+      "sha256": "2211b386889e4edd88c3f85b8e2244113f366a3db6d21695201259cc3b0e48a0",
+      "bounds": {
+        "x": 13,
+        "y": 5,
+        "w": 18,
+        "h": 26
+      },
+      "components": [
+        252
+      ],
+      "extraVisiblePixels": {
+        "Woodcutting axe": 33,
+        "Wood contact cue": 5
+      },
+      "eventContactChecks": [
+        {
+          "layers": [
+            "Woodcutting axe",
+            "Near hand"
+          ],
+          "distance": 1,
+          "limit": 1
+        },
+        {
+          "layers": [
+            "Woodcutting axe",
+            "Far hand"
+          ],
+          "distance": 1,
+          "limit": 1
+        },
+        {
+          "layers": [
+            "Woodcutting axe",
+            "Wood contact cue"
+          ],
+          "distance": 1,
+          "limit": 1
+        }
+      ],
+      "footDisplacements": [
+        1.7763568394002505e-15,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": 14,
+      "event": null,
+      "duration": 100,
+      "sha256": "014784370ae8133882d02c96a1db2d48e9a87e17836032188626e76e07701bbb",
+      "bounds": {
+        "x": 12,
+        "y": 6,
+        "w": 19,
+        "h": 25
+      },
+      "components": [
+        252
+      ],
+      "extraVisiblePixels": {
+        "Woodcutting axe": 34,
+        "Wood contact cue": 0
+      },
+      "eventContactChecks": [
+        {
+          "layers": [
+            "Woodcutting axe",
+            "Near hand"
+          ],
+          "distance": 1,
+          "limit": 1
+        },
+        {
+          "layers": [
+            "Woodcutting axe",
+            "Far hand"
+          ],
+          "distance": 1,
+          "limit": 1
+        }
+      ],
+      "footDisplacements": [
+        1.7763568394002505e-15,
+        3.972054645195637e-15,
+        0
+      ]
+    },
+    {
+      "frame": 15,
+      "event": null,
+      "duration": 140,
+      "sha256": "5530543ef5e38aef051446da3cc74ee93efc3732f42a2d23af335ec59a74e00b",
+      "bounds": {
+        "x": 12,
+        "y": 3,
+        "w": 18,
+        "h": 28
+      },
+      "components": [
+        265
+      ],
+      "extraVisiblePixels": {
+        "Woodcutting axe": 28,
+        "Wood contact cue": 0
+      },
+      "eventContactChecks": [
+        {
+          "layers": [
+            "Woodcutting axe",
+            "Near hand"
+          ],
+          "distance": 1,
+          "limit": 1
+        },
+        {
+          "layers": [
+            "Woodcutting axe",
+            "Far hand"
+          ],
+          "distance": 1,
+          "limit": 1
+        }
+      ],
+      "footDisplacements": [
+        1.7763568394002505e-15,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": 16,
+      "event": null,
+      "duration": 180,
+      "sha256": "de719a8a3e40c47470b4c62ce5e13d1eb7527eb7322bf1eeb1eb888e0df39859",
+      "bounds": {
+        "x": 12,
+        "y": 2,
+        "w": 16,
+        "h": 29
+      },
+      "components": [
+        264
+      ],
+      "extraVisiblePixels": {
+        "Woodcutting axe": 33,
+        "Wood contact cue": 0
+      },
+      "eventContactChecks": [
+        {
+          "layers": [
+            "Woodcutting axe",
+            "Near hand"
+          ],
+          "distance": 1,
+          "limit": 1
+        },
+        {
+          "layers": [
+            "Woodcutting axe",
+            "Far hand"
+          ],
+          "distance": 1,
+          "limit": 1
+        }
+      ],
+      "footDisplacements": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}
