@@ -120,7 +120,12 @@ test('actual 16px compact eight-view palette variants preserve all native layers
  f.run('history.redo');assert.deepEqual(f.state(),committed)
  // Incomplete reciprocal set is rejected even though all previously saved clones survive.
  f.run('history.undo')
- f.run('asset.delete',{assetId:f.proof.group['up-right']})
+ const complete=f.state(),completeVersion=f.version()
+ assert.equal(f.call('asset.delete',{assetId:f.proof.group['up-right']}).error?.code,'DEPENDENCY_CONFLICT')
+ assert.deepEqual(f.state(),complete);assert.equal(f.version(),completeVersion)
+ // Model a pre-existing corrupted database directly; the public delete no longer creates it.
+ const broken=f.engine.store.load(f.projectId);delete broken.p.assets[f.proof.group['up-right']]
+ f.engine.store.save(broken.p,broken.row,'adversarial legacy fixture')
  const missingVersion=f.version(),missing=f.call('character.preview_variants',recipe)
  assert.equal(missing.ok,false);assert.equal(f.version(),missingVersion)
  assert.deepEqual(f.read(f.file),f.source)

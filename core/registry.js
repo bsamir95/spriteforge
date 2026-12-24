@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { uid, now, describe, editable, findAsset, findLayer, Store } from './store.js'
 import { check } from './raster.js'
+import { dependencyIssueKeys, validateDependencyMutation } from './project-dependencies.js'
 export { z }
 export const id = z
   .string()
@@ -185,10 +186,12 @@ export class Engine {
         !name.startsWith('style_family.') && !['asset.delete', 'asset.duplicate'].includes(name)
           ? Object.values(ctx.p.assets).filter(a=>a.styleFamily).map(a=>[a.id,familyVisualState(a)])
           : []
+      const dependencyBefore = (tool.effect === 'write' || tool.effect === 'external' || tool.effect === 'preview') ? dependencyIssueKeys(ctx.p) : null
       const result = tool.run(ctx, o)
       for (const [key, previous] of linkedBefore)
         check(ctx.p.assets[key] && familyVisualState(ctx.p.assets[key]) === previous,
           'Edit linked geometry in Style Family, not with raster or timeline tools.', 'LINKED_GEOMETRY')
+      if (dependencyBefore) validateDependencyMutation(dependencyBefore,ctx.p)
       if (tool.effect === 'write' || tool.effect === 'external') store.save(ctx.p, ctx.row, name)
       response.projectId = ctx.p.id
       response.version = store.row(ctx.p.id).version

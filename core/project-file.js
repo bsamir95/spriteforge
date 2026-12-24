@@ -30,6 +30,7 @@ import {nativeContourSchema} from './native-contour.js'
 import { selectProjectAssets } from './project-selection.js'
 import { legacyProjectRawLimit,legacyProjectFileLimit,projectRawLimit,projectFileLimit,projectBase64Limit,projectVectorLimit,projectSizeHelp } from './project-file-limits.js'
 import { validateImportedProjectMetadata } from './metadata-budget.js'
+import { validateProjectDependencies } from './project-dependencies.js'
 
 const hash = z.string().regex(/^[a-f0-9]{64}$/)
 const offset = z.tuple([z.number(), z.number()])
@@ -118,6 +119,7 @@ const project = z
   .passthrough()
 
 function references(p) {
+  validateProjectDependencies(p)
   validateBrushPresets(p.propBrushPresets)
   validateMaterialBrushPresets(p.materialBrushPresets)
   const found = new Map()
@@ -138,6 +140,9 @@ function references(p) {
     if(a.terrainPath)validateSavedTerrainPath(a.terrainPath)
     if(a.modularComponent)normalizeModularComponent(a.modularComponent,a.width,a.height)
     if(a.buildingConstruction)validateBuildingConstruction(a.buildingConstruction)
+    // Every saved scene uses the same strict supported scene contract, not
+    // only those opting into native carry or field actions. No metadata rewrite.
+    if(a.sceneStage!==undefined)sceneSchema.parse(a.sceneStage)
     if(a.sceneStage?.player?.carry!==undefined){
       const scene=sceneSchema.parse(a.sceneStage),player=scene.player,carry=player.carry,prop=scene.props[carry.propIndex]
       check(player.directionMode==='eight'&&player.anchorMode==='authored'&&Number.isFinite(player.walkSpeed)&&Number.isFinite(player.walkProjectionY)&&carry.carrySpeed<=player.walkSpeed, 'Invalid saved native carry player configuration')

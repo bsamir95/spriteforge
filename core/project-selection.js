@@ -3,7 +3,7 @@
 import { check } from './raster.js'
 import { id, z } from './registry.js'
 import { sceneSchema, prepareSceneStage } from './scene-stage.js'
-import { characterDirections, eightCharacterDirections, directionSetMembers } from './direction-set.js'
+import { assetDependencies, styleDependencies } from './project-dependencies.js'
 import { brushPresetsSchema, validateBrushPresets } from './prop-brush-preset-schema.js'
 import { materialBrushPresetsSchema, validateMaterialBrushPresets } from './material-brush-preset-schema.js'
 
@@ -55,63 +55,26 @@ export function selectProjectAssets(p, requested, store) {
   }
   const assetIds = [...roots].sort()
   assetIds.forEach(include)
-  check(Array.isArray(p.style.references)&&Array.isArray(p.style.masters),'Invalid style references')
-  p.style.references.forEach(include)
-  p.style.masters.forEach(include)
+  const styleGraph=styleDependencies(p)
+  check(!styleGraph.issues.length,styleGraph.issues[0]?.message??'Invalid style dependencies')
+  for(const edge of styleGraph.edges)if(edge.hard&&edge.targetType==='asset')include(edge.targetId)
   for(let i=0;i<queue.length;i++){
     const a=p.assets[queue[i]]
     known(a,assetFields,'asset')
     for(const layer of a.layers) known(layer,layerFields,'layer')
     for(const frame of a.frames) known(frame,frameFields,'frame')
-    for (const [key,value] of Object.entries(a))
+    for(const [key,value] of Object.entries(a))
       if(!['references','atlasId','directionSet','sceneStage','editableAssetOrigin'].includes(key)) suspiciousMetadata(value)
-    check(Array.isArray(a.references),'Invalid asset references')
     if(a.editableAssetOrigin!==undefined)originSchema.parse(a.editableAssetOrigin)
-    a.references.forEach(include)
-    if(a.atlasId!==undefined) include(a.atlasId)
-    if(a.tileset?.authoredSourceLayer!==undefined)
-      check(a.layers.some(l=>l.id===a.tileset.authoredSourceLayer),'Missing authored tileset source layer')
-    if(a.directionSet!==undefined){
-      const group=groupSchema.parse(a.directionSet), members=Object.values(group.members)
-      const directions=keys(group.members).length===4 ? characterDirections : eightCharacterDirections
-      check(keys(group.members).length===directions.length&&directions.every(d=>Object.hasOwn(group.members,d))&&new Set(members).size===directions.length,'Invalid saved direction set mapping')
-      members.forEach(include)
-      // Ordinary duplicate operations historically copy a linked actor's
-      // direction metadata. They are detached single-view assets; allow
-      // these only if their explicit lineage reaches an actual group member.
-      if(!members.includes(a.id)){
-        const visited=new Set(), lineage=[a]
-        let linked=false
-        while(lineage.length&&!linked){
-          const candidate=lineage.pop()
-          if(!candidate||visited.has(candidate.id))continue
-          visited.add(candidate.id)
-          if(members.includes(candidate.id)){linked=true;break}
-          if(candidate.source==='Duplicate'&&Array.isArray(candidate.references))
-            for(const ref of candidate.references)if(Object.hasOwn(p.assets,ref))lineage.push(p.assets[ref])
-        }
-        check(linked,'Detached direction set has no duplicate member lineage')
-      }
-      const {assets} = directionSetMembers(p,members[0])
-      for(const [index,direction] of directions.entries()){
-        const member=assets[index]
-        check(member.directionSet.id===group.id&&member.id===group.members[direction]&&
-          (member.clips??[]).every(clip=>!clip.direction||clip.direction===direction),'Invalid reciprocal direction set')
-      }
-    }
-    if(a.sceneStage!==undefined){
-      const scene=sceneSchema.parse(a.sceneStage)
-      include(scene.mapId)
-      for(const prop of scene.props)include(prop.assetId)
-      if(scene.pathOverlay)include(scene.pathOverlay.assetId)
-      if(scene.player){
-        include(scene.player.assetId)
-        if(scene.player.field){
-          include(scene.player.field.dugAssetId);include(scene.player.field.wetAssetId)
-          if(scene.player.field.cultivation){include(scene.player.field.cultivation.seedAssetId);include(scene.player.field.cultivation.cropAssetId)}
-        }
-      }
-    }
+    if(a.directionSet!==undefined)groupSchema.parse(a.directionSet)
+    if(a.sceneStage!==undefined)sceneSchema.parse(a.sceneStage)
+    const graph=assetDependencies(p,a,queue[i])
+    check(!graph.issues.length,graph.issues[0]?.message??'Invalid asset dependencies')
+    for(const edge of graph.edges)if(edge.hard&&edge.targetType==='asset')include(edge.targetId)
+    // Direction groups are exact editable actor sets; existing selection
+    // export additionally requires every authored clip to match its facing.
+    if(a.directionSet)for(const [direction,id] of Object.entries(a.directionSet.members))
+      check((p.assets[id].clips??[]).every(clip=>!clip.direction||clip.direction===direction),'Invalid reciprocal direction set')
   }
   const assets=Object.fromEntries(Object.entries(p.assets).filter(([assetId])=>selected.has(assetId)))
   const copy={...p,assets}

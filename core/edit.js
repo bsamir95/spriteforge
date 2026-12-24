@@ -1,4 +1,5 @@
 import { setCelPixels } from './cels.js'
+import { assertAssetUnreferenced } from './project-dependencies.js'
 import {
   z,
   register,
@@ -255,10 +256,7 @@ register(
   ({ p }, o) => {
     const a = findAsset(p, o.assetId)
     editable(a)
-    check(
-      !Object.values(p.assets).some((x) => x.references.includes(a.id)) && !p.style.references.includes(a.id),
-      'Asset still referenced',
-    )
+    assertAssetUnreferenced(p,a.id)
     delete p.assets[a.id]
     return { assetId: a.id }
   },
