@@ -1,0 +1,345 @@
+{
+  "policy": "Two simulated known-label clicks per part, including an explicit unsupported part when available. Only those clicks reach the existing production tool; remaining labelled pixels are assessed. Different task from autonomous classification; no user study.",
+  "rows": [
+    {
+      "group": "hollow-stump",
+      "name": "Weathered hollow stump",
+      "skipped": "Only one labelled region; existing tool requires at least two explicit parts."
+    },
+    {
+      "group": "ashlar-step",
+      "name": "ashlar-step",
+      "evidenceKind": "historical-native",
+      "seeds": [
+        {
+          "name": "stone",
+          "seeds": [
+            {
+              "x": 6,
+              "y": 8
+            },
+            {
+              "x": 30,
+              "y": 12
+            }
+          ]
+        },
+        {
+          "name": "Manual residual / unsupported",
+          "seeds": [
+            {
+              "x": 32,
+              "y": 14
+            },
+            {
+              "x": 1,
+              "y": 15
+            }
+          ]
+        }
+      ],
+      "guided": {
+        "materialPixels": 357,
+        "unsupportedPixels": 54,
+        "acceptedMaterialPixels": 308,
+        "correctAccepted": 308,
+        "falseAcceptedUnsupported": 0,
+        "unassessedAccepted": 0,
+        "coverage": 0.8627450980392157,
+        "acceptedAccuracy": 1,
+        "unsupportedFalseAcceptance": 0
+      },
+      "sameClicksNearestColor": {
+        "materialPixels": 357,
+        "unsupportedPixels": 54,
+        "acceptedMaterialPixels": 275,
+        "correctAccepted": 275,
+        "falseAcceptedUnsupported": 0,
+        "unassessedAccepted": 0,
+        "coverage": 0.7703081232492998,
+        "acceptedAccuracy": 1,
+        "unsupportedFalseAcceptance": 0
+      },
+      "projectQa": {
+        "previewUnchanged": true,
+        "previewStatus": "ready",
+        "canApply": true,
+        "reason": null
+      }
+    },
+    {
+      "group": "seedling-row",
+      "name": "Young leafy garden row",
+      "evidenceKind": "historical-native",
+      "seeds": [
+        {
+          "name": "vegetation",
+          "seeds": [
+            {
+              "x": 8,
+              "y": 7
+            },
+            {
+              "x": 25,
+              "y": 8
+            }
+          ]
+        },
+        {
+          "name": "Manual residual / unsupported",
+          "seeds": [
+            {
+              "x": 4,
+              "y": 14
+            },
+            {
+              "x": 26,
+              "y": 14
+            }
+          ]
+        }
+      ],
+      "guided": {
+        "materialPixels": 76,
+        "unsupportedPixels": 22,
+        "acceptedMaterialPixels": 73,
+        "correctAccepted": 73,
+        "falseAcceptedUnsupported": 0,
+        "unassessedAccepted": 0,
+        "coverage": 0.9605263157894737,
+        "acceptedAccuracy": 1,
+        "unsupportedFalseAcceptance": 0
+      },
+      "sameClicksNearestColor": {
+        "materialPixels": 76,
+        "unsupportedPixels": 22,
+        "acceptedMaterialPixels": 54,
+        "correctAccepted": 54,
+        "falseAcceptedUnsupported": 0,
+        "unassessedAccepted": 0,
+        "coverage": 0.7105263157894737,
+        "acceptedAccuracy": 1,
+        "unsupportedFalseAcceptance": 0
+      },
+      "projectQa": {
+        "previewUnchanged": true,
+        "previewStatus": "abstain",
+        "canApply": false,
+        "reason": "no-unassigned-remainder"
+      }
+    },
+    {
+      "group": "orchard-worker",
+      "name": "Orchard hand down",
+      "evidenceKind": "historical-native",
+      "seeds": [
+        {
+          "name": "cloth",
+          "seeds": [
+            {
+              "x": 14,
+              "y": 5
+            },
+            {
+              "x": 23,
+              "y": 19
+            }
+          ]
+        },
+        {
+          "name": "Manual residual / unsupported",
+          "seeds": [
+            {
+              "x": 14,
+              "y": 11
+            },
+            {
+              "x": 20,
+              "y": 10
+            }
+          ]
+        }
+      ],
+      "guided": {
+        "materialPixels": 79,
+        "unsupportedPixels": 44,
+        "acceptedMaterialPixels": 51,
+        "correctAccepted": 51,
+        "falseAcceptedUnsupported": 5,
+        "unassessedAccepted": 190,
+        "coverage": 0.6455696202531646,
+        "acceptedAccuracy": 0.9107142857142857,
+        "unsupportedFalseAcceptance": 0.11363636363636363
+      },
+      "sameClicksNearestColor": {
+        "materialPixels": 79,
+        "unsupportedPixels": 44,
+        "acceptedMaterialPixels": 14,
+        "correctAccepted": 14,
+        "falseAcceptedUnsupported": 4,
+        "unassessedAccepted": 76,
+        "coverage": 0.17721518987341772,
+        "acceptedAccuracy": 0.7777777777777778,
+        "unsupportedFalseAcceptance": 0.09090909090909091
+      },
+      "projectQa": {
+        "previewUnchanged": true,
+        "previewStatus": "ready",
+        "canApply": true,
+        "reason": null
+      }
+    },
+    {
+      "group": "metal-armour",
+      "name": "Iron warden original knight · Front",
+      "skipped": "Only one labelled region; existing tool requires at least two explicit parts."
+    },
+    {
+      "group": "new-mortar",
+      "name": "Ochre ceramic mortar and wooden pestle (test fixture)",
+      "evidenceKind": "native-diagnostic-fixture",
+      "seeds": [
+        {
+          "name": "wood",
+          "seeds": [
+            {
+              "x": 30,
+              "y": 6
+            },
+            {
+              "x": 27,
+              "y": 5
+            }
+          ]
+        },
+        {
+          "name": "ceramic",
+          "seeds": [
+            {
+              "x": 16,
+              "y": 16
+            },
+            {
+              "x": 28,
+              "y": 13
+            }
+          ]
+        }
+      ],
+      "guided": {
+        "materialPixels": 537,
+        "unsupportedPixels": 0,
+        "acceptedMaterialPixels": 537,
+        "correctAccepted": 484,
+        "falseAcceptedUnsupported": 0,
+        "unassessedAccepted": 0,
+        "coverage": 1,
+        "acceptedAccuracy": 0.9013035381750466,
+        "unsupportedFalseAcceptance": null
+      },
+      "sameClicksNearestColor": {
+        "materialPixels": 537,
+        "unsupportedPixels": 0,
+        "acceptedMaterialPixels": 537,
+        "correctAccepted": 158,
+        "falseAcceptedUnsupported": 0,
+        "unassessedAccepted": 0,
+        "coverage": 1,
+        "acceptedAccuracy": 0.2942271880819367,
+        "unsupportedFalseAcceptance": null
+      },
+      "projectQa": {
+        "previewUnchanged": true,
+        "previewStatus": "abstain",
+        "canApply": false,
+        "reason": "no-unassigned-remainder"
+      }
+    },
+    {
+      "group": "new-kettle",
+      "name": "Sooted iron kettle with cloth sleeve (test fixture)",
+      "evidenceKind": "native-diagnostic-fixture",
+      "seeds": [
+        {
+          "name": "cloth",
+          "seeds": [
+            {
+              "x": 17,
+              "y": 4
+            },
+            {
+              "x": 22,
+              "y": 6
+            }
+          ]
+        },
+        {
+          "name": "metal",
+          "seeds": [
+            {
+              "x": 18,
+              "y": 21
+            },
+            {
+              "x": 25,
+              "y": 26
+            }
+          ]
+        }
+      ],
+      "guided": {
+        "materialPixels": 609,
+        "unsupportedPixels": 0,
+        "acceptedMaterialPixels": 434,
+        "correctAccepted": 431,
+        "falseAcceptedUnsupported": 0,
+        "unassessedAccepted": 0,
+        "coverage": 0.7126436781609196,
+        "acceptedAccuracy": 0.9930875576036866,
+        "unsupportedFalseAcceptance": null
+      },
+      "sameClicksNearestColor": {
+        "materialPixels": 609,
+        "unsupportedPixels": 0,
+        "acceptedMaterialPixels": 609,
+        "correctAccepted": 609,
+        "falseAcceptedUnsupported": 0,
+        "unassessedAccepted": 0,
+        "coverage": 1,
+        "acceptedAccuracy": 1,
+        "unsupportedFalseAcceptance": null
+      },
+      "projectQa": {
+        "previewUnchanged": true,
+        "previewStatus": "ready",
+        "canApply": true,
+        "reason": null,
+        "diagnosticApplyExactRgba": true,
+        "portableReopenExact": true,
+        "oneUndo": true
+      }
+    }
+  ],
+  "guided": {
+    "materialPixels": 1658,
+    "unsupportedPixels": 120,
+    "acceptedMaterialPixels": 1403,
+    "correctAccepted": 1347,
+    "falseAcceptedUnsupported": 5,
+    "unassessedAccepted": 190,
+    "coverage": 0.8462002412545235,
+    "acceptedAccuracy": 0.9566761363636364,
+    "unsupportedFalseAcceptance": 0.041666666666666664
+  },
+  "sameClicksNearestColor": {
+    "materialPixels": 1658,
+    "unsupportedPixels": 120,
+    "acceptedMaterialPixels": 1489,
+    "correctAccepted": 1110,
+    "falseAcceptedUnsupported": 4,
+    "unassessedAccepted": 76,
+    "coverage": 0.8980699638118215,
+    "acceptedAccuracy": 0.7434695244474213,
+    "unsupportedFalseAcceptance": 0.03333333333333333
+  }
+}

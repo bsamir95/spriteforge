@@ -1,0 +1,36 @@
+{
+  "status": "research-only-review-required",
+  "sourcePngSha256": "9310bc0f5b7e210a57322b866b0b85f1d19de05e38ae6c2120e9b6f60b0de2cb",
+  "sourceRgbaSha256": "4f4342c11da4e087bfe2a0ec3baa3fef6209f5b3187977df169ca1f80b4af24a",
+  "modelSha256": "4700d67323fa62acf5e994a3a33ff41bd65af6bd17e8946c77056c5b32b99088",
+  "modelStatus": "research-only",
+  "width": 40,
+  "height": 36,
+  "threshold": 0.95,
+  "margin": 0.1,
+  "opaquePixels": 613,
+  "partialAlphaPixels": 0,
+  "acceptedPixels": 187,
+  "masks": [
+    {
+      "material": "wood",
+      "pixels": 17,
+      "maskFile": "wood-candidate-mask.png",
+      "maskPngSha256": "e407bc61b82ef8146502cffebcc0052fb87ecd3e4c689bb1ce15b8e5e6cbe23d"
+    },
+    {
+      "material": "stone",
+      "pixels": 14,
+      "maskFile": "stone-candidate-mask.png",
+      "maskPngSha256": "a080e2292e644a58d14c1a6fbfa3d7c9a5cb54cfc37ee473c6b29dc4d793374e"
+    },
+    {
+      "material": "metal",
+      "pixels": 156,
+      "maskFile": "metal-candidate-mask.png",
+      "maskPngSha256": "dac4424973d93a079166a30cf40b28c0f1e69ae69827c52f8d187276402b1edf"
+    }
+  ],
+  "sourceRecomposesExactly": true,
+  "warning": "Not approved semantic material segmentation. Masks may be wrong. User must review/correct them before using existing reference_component.multi_preview and separately approving apply."
+}

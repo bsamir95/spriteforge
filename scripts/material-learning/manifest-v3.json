@@ -1,0 +1,597 @@
+{
+  "version": 3,
+  "classes": [
+    "wood",
+    "stone",
+    "vegetation",
+    "cloth",
+    "metal",
+    "ceramic"
+  ],
+  "annotationPolicy": "Native visible artist-labelled layers; ambiguous mixed media remain 255 unlabelled; explicitly out-of-scope pure layers use reserved 254 and are evaluated for false acceptance. Prior test families may be reused in training or validation, never test. New production families and native diagnostic fixtures are separately recorded and locked before fitting.",
+  "examples": [
+    {
+      "split": "train",
+      "group": "alder",
+      "project": "sample/alder-family-pro/alder-family-variants.spriteforge",
+      "assetId": "31c9226a-55b",
+      "layers": {
+        "Bent trunk": "wood",
+        "Windward canopy base": "vegetation",
+        "Canopy planes": "vegetation",
+        "Leaf clusters": "vegetation"
+      },
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "train",
+      "group": "alder",
+      "project": "sample/alder-family-pro/alder-family-variants.spriteforge",
+      "assetId": "07092cd2-c4c",
+      "layers": {
+        "Two stems": "wood",
+        "Twin canopy base": "vegetation",
+        "Canopy planes": "vegetation",
+        "Leaf clusters": "vegetation"
+      },
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "train",
+      "group": "broadleaf",
+      "project": "sample/asset-production-pro/Willow-Court.spriteforge",
+      "assetId": "2bc1f165-dac",
+      "layers": {
+        "Trunk · branches and roots": "wood",
+        "Canopy · silhouette and shade": "vegetation",
+        "Canopy · crown planes": "vegetation",
+        "Canopy · leaf clusters": "vegetation"
+      },
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "train",
+      "group": "quiet-rock",
+      "project": "sample/asset-production-pro/pilot11-quiet-materials/quiet-extension-materials.spriteforge",
+      "assetId": "f933e2f4-a2e",
+      "layers": {
+        "Quiet weathered stone field": "stone",
+        "Broad low-contrast rock planes": "stone",
+        "Sparse broken fractures and upper-left lips": "stone"
+      },
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "train",
+      "group": "slate",
+      "project": "sample/asset-production-pro/pilot3/alder-trail.spriteforge",
+      "assetId": "6c01ce88-207",
+      "layers": {
+        "Rear central slate blade": "stone",
+        "Front leaning left slate": "stone",
+        "Right broken slate ribs": "stone"
+      },
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "train",
+      "group": "slate",
+      "project": "sample/asset-production-pro/pilot4/slate-family-variants.spriteforge",
+      "assetId": "82db6c92-2ec",
+      "layers": {
+        "Leaning main slate blade": "stone",
+        "Low detached rib at right": "stone",
+        "Front thin fracture chip": "stone"
+      },
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "train",
+      "group": "ruin",
+      "project": "sample/ruin-pro/mosswake-ruin.spriteforge",
+      "assetId": "01781274-e6a",
+      "layers": {
+        "Rear stone depth": "stone",
+        "Front stone silhouette": "stone",
+        "Carved masonry courses": "stone",
+        "Weathered chips and fissures": "stone",
+        "Moss and small growth": "vegetation"
+      },
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "train",
+      "group": "market",
+      "project": "sample/asset-production-pro/pilot2/willow-market.spriteforge",
+      "assetId": "6465a6a2-1ae",
+      "layers": {
+        "Open timber posts and shelf": "wood",
+        "Wooden counter and side panel": "wood",
+        "Striped cloth canopy": "cloth"
+      },
+      "evidenceKind": "historical-native",
+      "regions": {
+        "Striped cloth canopy": [
+          [
+            22,
+            10,
+            61,
+            25
+          ]
+        ]
+      },
+      "reviewNote": "Exclude the authored wooden upper rail from the cloth layer; label interior only."
+    },
+    {
+      "split": "train",
+      "group": "logs",
+      "project": "sample/asset-production-pro/pilot14-grounding/mature-yard-grounding.spriteforge",
+      "assetId": "7dabaafc-886",
+      "layers": {
+        "Split-log bottom tier": "wood",
+        "Upper tier with edge light": "wood",
+        "Visible split-log ends": "wood"
+      },
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "train",
+      "group": "undergrowth",
+      "project": "sample/asset-production-pro/pilot12-undergrowth/woodland-undergrowth.spriteforge",
+      "assetId": "d3a92846-526",
+      "layers": {
+        "Low foliage mass": "vegetation",
+        "Directional leaf planes": "vegetation"
+      },
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "train",
+      "group": "soil",
+      "project": "sample/asset-production-pro/pilot11-quiet-materials/quiet-extension-materials.spriteforge",
+      "assetId": "094b0c20-85e",
+      "layers": {
+        "Warm compact soil": "out-of-scope",
+        "Broad subdued loam pools": "out-of-scope",
+        "Rare clod cracks and lip": "out-of-scope"
+      },
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "validation",
+      "group": "juniper",
+      "project": "sample/asset-production-pro/pilot3/alder-trail.spriteforge",
+      "assetId": "c0173268-e93",
+      "layers": {
+        "Woody stem": "wood",
+        "Foliage base": "vegetation",
+        "Needles and planes": "vegetation"
+      },
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "validation",
+      "group": "granite",
+      "project": "sample/asset-production-pro/Willow-Court.spriteforge",
+      "assetId": "ac8b7b63-61f",
+      "layers": {
+        "Rock · silhouette": "stone",
+        "Rock · faceted planes": "stone"
+      },
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "validation",
+      "group": "cart",
+      "project": "sample/asset-production-pro/Willow-Court.spriteforge",
+      "assetId": "ac5ab6e0-fb7",
+      "layers": {
+        "Axle frame and hand shafts": "wood",
+        "Open planked load bed": "wood"
+      },
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "validation",
+      "group": "herbalist",
+      "project": "sample/asset-production-pro/pilot2/willow-market.spriteforge",
+      "assetId": "6ee279aa-f30",
+      "layers": {
+        "Frame and upright rack": "wood",
+        "Crossbeam and raised shelves": "wood",
+        "Workbench counter and drawer front": "wood",
+        "Upper shelf apothecary glass": "out-of-scope"
+      },
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "train",
+      "group": "palm",
+      "project": "sample/asset-production-pro/pilot7-botany/desert-botany.spriteforge",
+      "assetId": "ba208af1-c75",
+      "layers": {
+        "Bent trunk": "wood",
+        "Back fronds": "vegetation",
+        "Sunlit fan": "vegetation",
+        "Front drooping blades": "vegetation"
+      },
+      "previouslyHeldOut": true,
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "train",
+      "group": "sandstone",
+      "project": "sample/asset-production-pro/pilot3/alder-trail.spriteforge",
+      "assetId": "70125d48-690",
+      "layers": {
+        "Low eroded foundation": "stone",
+        "Broad main sandstone outcrop": "stone",
+        "Detached low ledges and fragments": "stone"
+      },
+      "previouslyHeldOut": true,
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "train",
+      "group": "fence",
+      "project": "sample/asset-production-pro/pilot13-village-fence/modular-fences.spriteforge",
+      "assetId": "0248985e-1ce",
+      "layers": {
+        "Upper and lower rails": "wood",
+        "Woodgrain": "wood"
+      },
+      "previouslyHeldOut": true,
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "train",
+      "group": "fence",
+      "project": "sample/asset-production-pro/pilot13-village-fence/modular-fences.spriteforge",
+      "assetId": "8e937b0a-652",
+      "layers": {
+        "Signpost and arm": "wood",
+        "Wooden plaque": "wood"
+      },
+      "previouslyHeldOut": true,
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "train",
+      "group": "pottery",
+      "project": "sample/asset-production-pro/pilot7-desert/saffron-courtyard.spriteforge",
+      "assetId": "18d1f3a0-3d4",
+      "layers": {
+        "Tall terracotta amphora": "ceramic",
+        "Blue-green water jug": "ceramic"
+      },
+      "previouslyHeldOut": true,
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "train",
+      "group": "copper-can",
+      "project": "sample/asset-production-pro/pilot16-drawing/copper-watering-can.sfasset.zip",
+      "assetId": "v2-copper",
+      "layers": {
+        "Curved handle": "metal",
+        "Spout": "metal",
+        "Copper vessel": "metal"
+      },
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "train",
+      "group": "canvas-shelter",
+      "project": "sample/asset-production-pro/pilot17-native/shelter.sfasset.zip",
+      "assetId": "v2-shelter",
+      "layers": {
+        "Timber stakes": "wood",
+        "Rear cloth side and entry": "cloth",
+        "Canvas front planes": "cloth"
+      },
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "train",
+      "group": "iron-lantern",
+      "project": "sample/asset-production-pro/pilot18-lantern/lantern.sfasset.zip",
+      "assetId": "v2-lantern",
+      "layers": {
+        "Wall plate and swan neck": "metal",
+        "Lantern suspension ring": "metal",
+        "Warm glass facets": "out-of-scope",
+        "Iron roof curve": "metal",
+        "Iron roof highlights": "metal",
+        "Open iron frame": "metal",
+        "Base and finial": "metal"
+      },
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "train",
+      "group": "sand-ground",
+      "project": "sample/asset-production-pro/pilot8-terrain-variants/desert-sand-quiet-d.sfasset.zip",
+      "assetId": "v2-sand",
+      "layers": {
+        "Warm sand ground": "out-of-scope",
+        "Wind-carved ripple planes": "out-of-scope",
+        "Sparse grit clusters": "out-of-scope",
+        "Quiet interior sand bed": "out-of-scope",
+        "Sparse naturally clustered grains": "out-of-scope"
+      },
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "train",
+      "group": "warm-flagstone",
+      "project": "sample/asset-production-pro/pilot8-terrain-variants/desert-flagstone-b.sfasset.zip",
+      "assetId": "v2-flagstone",
+      "layers": {
+        "Irregular slab faces": "stone",
+        "Directional bevels": "stone",
+        "Wear and chips": "stone",
+        "Hand-shaped irregular slabs": "stone",
+        "Upper-left bevel highlights": "stone",
+        "Surface chips": "stone"
+      },
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "validation",
+      "group": "linen-banner",
+      "project": "sample/asset-production-pro/pilot16-drawing/linen-trader-banner.sfasset.zip",
+      "assetId": "v2-banner",
+      "layers": {
+        "Timber frame": "wood",
+        "Hanging cloth": "cloth"
+      },
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "train",
+      "group": "stone-planter",
+      "project": "sample/asset-production-pro/pilot19-planter/planter.sfasset.zip",
+      "assetId": "v2-planter",
+      "layers": {
+        "Stone wall and carved panel": "stone",
+        "Garden leaves and flowers": "vegetation"
+      },
+      "previouslyHeldOut": true,
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "train",
+      "group": "waymarker",
+      "project": "sample/asset-production-pro/pilot17-native/marker.sfasset.zip",
+      "assetId": "v2-marker",
+      "layers": {
+        "Stone silhouette and planes": "stone",
+        "Engraved direction mark": "stone",
+        "Moss at base": "vegetation"
+      },
+      "previouslyHeldOut": true,
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "train",
+      "group": "bridge",
+      "project": "sample/asset-production-pro/pilot21-bridge/bridge.sfasset.zip",
+      "assetId": "v2-bridge",
+      "layers": {
+        "Support beams and piers": "wood",
+        "Far railing": "wood",
+        "Walkable timber deck": "wood",
+        "Plank seams and wear": "wood",
+        "Near railing": "wood"
+      },
+      "previouslyHeldOut": true,
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "validation",
+      "group": "bellows",
+      "project": "sample/asset-production-pro/pilot17-bellows/bellows.sfasset.zip",
+      "assetId": "v2-bellows",
+      "layers": {
+        "Lower oak frame": "wood",
+        "Upper oak board": "wood",
+        "Leather folded chamber": "out-of-scope",
+        "Iron nozzle and fasteners": "metal"
+      },
+      "previouslyHeldOut": true,
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "train",
+      "group": "agave",
+      "project": "sample/asset-production-pro/pilot7-botany/agave-scrub.sfasset.zip",
+      "assetId": "v2-agave",
+      "layers": {
+        "Succulent leaves": "vegetation"
+      },
+      "previouslyHeldOut": true,
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "train",
+      "group": "produce-crates",
+      "project": "sample/asset-production-pro/pilot19-world-props/produce-crates.sfasset.zip",
+      "assetId": "v2-crates",
+      "layers": {
+        "Lower crate": "wood",
+        "Hanging linen": "cloth"
+      },
+      "previouslyHeldOut": true,
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "train",
+      "group": "pottery",
+      "project": "sample/asset-production-pro/pilot7-market/Silk-Road-Market.spriteforge",
+      "assetId": "ab367250-1ef",
+      "layers": {
+        "Open timber frame": "wood",
+        "Ceramic merchandise": "ceramic",
+        "Striped shade cloth": "cloth"
+      },
+      "evidenceKind": "historical-native",
+      "regions": {
+        "Ceramic merchandise": [
+          [
+            29,
+            33,
+            38,
+            48
+          ],
+          [
+            41,
+            30,
+            70,
+            48
+          ]
+        ],
+        "Striped shade cloth": [
+          [
+            22,
+            10,
+            61,
+            25
+          ]
+        ]
+      },
+      "reviewNote": "Reviewed against authored recipe: ceramic layer also contains textiles at x16..28; exclude all of that area; cloth layer contains top wood support, keep only fabric interior."
+    },
+    {
+      "split": "train",
+      "group": "fence",
+      "project": "sample/asset-production-pro/pilot13-village-fence/fence-gate.sfasset.zip",
+      "assetId": "v3-gate",
+      "layers": {
+        "Gate frame": "wood",
+        "Iron hinge and latch": "metal"
+      },
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "validation",
+      "group": "cart",
+      "project": "sample/asset-production-pro/pilot18-cart/cart.preferred.sfasset.zip",
+      "assetId": "v3-cart",
+      "layers": {
+        "Oak cart body": "wood",
+        "Editable canvas roof silhouette": "cloth",
+        "Canvas roof folds and rim": "cloth"
+      },
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "test",
+      "group": "hollow-stump",
+      "project": "sample/asset-production-pro/pilot16-stump/stump.sfasset.zip",
+      "assetId": "v3-stump",
+      "layers": {
+        "Root and trunk mass": "wood",
+        "Cut wood and hollow": "wood",
+        "Bark planes": "wood"
+      },
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "test",
+      "group": "ashlar-step",
+      "project": "sample/asset-production-pro/pilot14-grounding/ashlar-step.sfasset.zip",
+      "assetId": "v3-step",
+      "layers": {
+        "Weathered stone front": "stone",
+        "Stone tread upper plane": "stone",
+        "Packed earth contact": "out-of-scope"
+      },
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "test",
+      "group": "seedling-row",
+      "project": "sample/asset-production-pro/pilot14-scene-proof/seedling-row.sfasset.zip",
+      "assetId": "v3-seedling",
+      "layers": {
+        "Leaf clusters": "vegetation",
+        "Ground contact": "out-of-scope"
+      },
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "test",
+      "group": "orchard-worker",
+      "project": "sample/character-final-visual-pro/worker-motion.spriteforge",
+      "assetId": "01fba7df-01c",
+      "layers": {
+        "Far upper sleeve": "cloth",
+        "Near upper sleeve": "cloth",
+        "Hood": "cloth",
+        "Face": "out-of-scope",
+        "Hair": "out-of-scope"
+      },
+      "evidenceKind": "historical-native"
+    },
+    {
+      "split": "test",
+      "group": "metal-armour",
+      "project": "sample/character-archetype-pro/knight/knight.spriteforge",
+      "assetId": "ed03e4d8-2c6",
+      "layers": {
+        "Cuirass": "metal",
+        "Far Cuisses": "metal",
+        "Far Greave": "metal",
+        "Far Sabatons": "metal",
+        "Far Pauldron": "metal",
+        "Far Vambrace": "metal",
+        "Far Gauntlet": "metal",
+        "Near Cuisses": "metal",
+        "Near Greave": "metal",
+        "Near Sabatons": "metal",
+        "Near Pauldron": "metal",
+        "Near Vambrace": "metal",
+        "Near Gauntlet": "metal",
+        "Helmet": "metal",
+        "Head": "out-of-scope",
+        "Hair": "out-of-scope"
+      },
+      "evidenceKind": "historical-native",
+      "frameIndex": 0
+    },
+    {
+      "split": "validation",
+      "group": "new-wash-basin",
+      "project": "sample/material-learning-pro/v3-fixtures/wash-basin.sfasset.zip",
+      "assetId": "v3-basin",
+      "layers": {
+        "Glazed ceramic basin": "ceramic",
+        "Standing water (out of scope)": "out-of-scope"
+      },
+      "evidenceKind": "native-diagnostic-fixture"
+    },
+    {
+      "split": "test",
+      "group": "new-mortar",
+      "project": "sample/material-learning-pro/v3-fixtures/mortar-bowl.sfasset.zip",
+      "assetId": "v3-mortar",
+      "layers": {
+        "Wooden pestle": "wood",
+        "Ochre ceramic mortar": "ceramic"
+      },
+      "evidenceKind": "native-diagnostic-fixture"
+    },
+    {
+      "split": "test",
+      "group": "new-kettle",
+      "project": "sample/material-learning-pro/v3-fixtures/iron-kettle.sfasset.zip",
+      "assetId": "v3-kettle",
+      "layers": {
+        "Forged iron handle spout and body": "metal",
+        "Coarse cloth sleeve": "cloth"
+      },
+      "evidenceKind": "native-diagnostic-fixture"
+    }
+  ],
+  "outOfScopeLabel": 254
+}
