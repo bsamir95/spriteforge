@@ -1,0 +1,937 @@
+{
+  "source": "sample/scene-native-cultivation-pro/evidence/scene-cultivation-combined.spriteforge",
+  "protocol": 1,
+  "backend": "opencv",
+  "width": 32,
+  "height": 32,
+  "threshold": 128,
+  "frames": [
+    {
+      "index": 1,
+      "rgbaSha256": "1df4a1cbff00dabbf6f00a6faac6f6f9a2080ea5cda60adea190ceace64610d7",
+      "visible": 340,
+      "opaque": 340,
+      "partialAlpha": 0,
+      "transparent": 684,
+      "silhouettePixels": 340,
+      "bounds": [
+        8,
+        2,
+        18,
+        28
+      ],
+      "centroid": [
+        15.9529,
+        15.5235
+      ],
+      "baselineY": 29,
+      "components8": 1,
+      "holes4": 2,
+      "perimeterEdges": 126,
+      "largestComponents": [
+        {
+          "bounds": [
+            8,
+            2,
+            18,
+            28
+          ],
+          "area": 340,
+          "centroid": [
+            15.9529,
+            15.5235
+          ]
+        }
+      ],
+      "leftRightSymmetryIoU": 0.770833,
+      "paletteColors": 21,
+      "dominantColors": [
+        {
+          "color": "#342a32",
+          "pixels": 72
+        },
+        {
+          "color": "#56846b",
+          "pixels": 44
+        },
+        {
+          "color": "#e1ae7c",
+          "pixels": 30
+        },
+        {
+          "color": "#b87a63",
+          "pixels": 29
+        },
+        {
+          "color": "#694936",
+          "pixels": 24
+        },
+        {
+          "color": "#345a58",
+          "pixels": 23
+        },
+        {
+          "color": "#896047",
+          "pixels": 23
+        },
+        {
+          "color": "#4e3c39",
+          "pixels": 20
+        },
+        {
+          "color": "#39445b",
+          "pixels": 15
+        },
+        {
+          "color": "#535e75",
+          "pixels": 13
+        },
+        {
+          "color": "#6f9877",
+          "pixels": 12
+        },
+        {
+          "color": "#493238",
+          "pixels": 8
+        },
+        {
+          "color": "#87ac7d",
+          "pixels": 5
+        },
+        {
+          "color": "#ae8154",
+          "pixels": 4
+        },
+        {
+          "color": "#b47b52",
+          "pixels": 4
+        },
+        {
+          "color": "#f5c78b",
+          "pixels": 4
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "rgbaSha256": "37fb85c6e37ba4e74a28c49957e3e03e4026a7e776412835071349e93ff49deb",
+      "visible": 329,
+      "opaque": 329,
+      "partialAlpha": 0,
+      "transparent": 695,
+      "silhouettePixels": 329,
+      "bounds": [
+        8,
+        3,
+        18,
+        27
+      ],
+      "centroid": [
+        16.0365,
+        15.8055
+      ],
+      "baselineY": 29,
+      "components8": 1,
+      "holes4": 2,
+      "perimeterEdges": 116,
+      "largestComponents": [
+        {
+          "bounds": [
+            8,
+            3,
+            18,
+            27
+          ],
+          "area": 329,
+          "centroid": [
+            16.0365,
+            15.8055
+          ]
+        }
+      ],
+      "leftRightSymmetryIoU": 0.759358,
+      "paletteColors": 21,
+      "dominantColors": [
+        {
+          "color": "#342a32",
+          "pixels": 70
+        },
+        {
+          "color": "#56846b",
+          "pixels": 47
+        },
+        {
+          "color": "#e1ae7c",
+          "pixels": 30
+        },
+        {
+          "color": "#b87a63",
+          "pixels": 28
+        },
+        {
+          "color": "#694936",
+          "pixels": 24
+        },
+        {
+          "color": "#896047",
+          "pixels": 23
+        },
+        {
+          "color": "#345a58",
+          "pixels": 22
+        },
+        {
+          "color": "#4e3c39",
+          "pixels": 20
+        },
+        {
+          "color": "#6f9877",
+          "pixels": 13
+        },
+        {
+          "color": "#39445b",
+          "pixels": 9
+        },
+        {
+          "color": "#535e75",
+          "pixels": 9
+        },
+        {
+          "color": "#493238",
+          "pixels": 8
+        },
+        {
+          "color": "#f5c78b",
+          "pixels": 5
+        },
+        {
+          "color": "#87ac7d",
+          "pixels": 4
+        },
+        {
+          "color": "#ae8154",
+          "pixels": 4
+        },
+        {
+          "color": "#b47b52",
+          "pixels": 4
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "rgbaSha256": "e889bb95921ab69ad2562a45de78e3df1018a72d62552e84bc964b64dae89b88",
+      "visible": 340,
+      "opaque": 340,
+      "partialAlpha": 0,
+      "transparent": 684,
+      "silhouettePixels": 340,
+      "bounds": [
+        8,
+        2,
+        18,
+        27
+      ],
+      "centroid": [
+        16.0235,
+        15.3324
+      ],
+      "baselineY": 28,
+      "components8": 1,
+      "holes4": 2,
+      "perimeterEdges": 122,
+      "largestComponents": [
+        {
+          "bounds": [
+            8,
+            2,
+            18,
+            27
+          ],
+          "area": 340,
+          "centroid": [
+            16.0235,
+            15.3324
+          ]
+        }
+      ],
+      "leftRightSymmetryIoU": 0.798942,
+      "paletteColors": 21,
+      "dominantColors": [
+        {
+          "color": "#342a32",
+          "pixels": 70
+        },
+        {
+          "color": "#56846b",
+          "pixels": 48
+        },
+        {
+          "color": "#b87a63",
+          "pixels": 31
+        },
+        {
+          "color": "#e1ae7c",
+          "pixels": 31
+        },
+        {
+          "color": "#694936",
+          "pixels": 24
+        },
+        {
+          "color": "#896047",
+          "pixels": 23
+        },
+        {
+          "color": "#345a58",
+          "pixels": 21
+        },
+        {
+          "color": "#4e3c39",
+          "pixels": 20
+        },
+        {
+          "color": "#39445b",
+          "pixels": 14
+        },
+        {
+          "color": "#6f9877",
+          "pixels": 13
+        },
+        {
+          "color": "#535e75",
+          "pixels": 11
+        },
+        {
+          "color": "#493238",
+          "pixels": 8
+        },
+        {
+          "color": "#87ac7d",
+          "pixels": 4
+        },
+        {
+          "color": "#ae8154",
+          "pixels": 4
+        },
+        {
+          "color": "#b47b52",
+          "pixels": 4
+        },
+        {
+          "color": "#f5c78b",
+          "pixels": 4
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "rgbaSha256": "522e913dcb7822ad1cbe4405e54ebb976a345bc36eb1695a301ba73843098a13",
+      "visible": 342,
+      "opaque": 342,
+      "partialAlpha": 0,
+      "transparent": 682,
+      "silhouettePixels": 342,
+      "bounds": [
+        8,
+        2,
+        18,
+        27
+      ],
+      "centroid": [
+        16.0585,
+        15.4327
+      ],
+      "baselineY": 28,
+      "components8": 1,
+      "holes4": 1,
+      "perimeterEdges": 122,
+      "largestComponents": [
+        {
+          "bounds": [
+            8,
+            2,
+            18,
+            27
+          ],
+          "area": 342,
+          "centroid": [
+            16.0585,
+            15.4327
+          ]
+        }
+      ],
+      "leftRightSymmetryIoU": 0.8,
+      "paletteColors": 21,
+      "dominantColors": [
+        {
+          "color": "#342a32",
+          "pixels": 70
+        },
+        {
+          "color": "#56846b",
+          "pixels": 48
+        },
+        {
+          "color": "#b87a63",
+          "pixels": 29
+        },
+        {
+          "color": "#e1ae7c",
+          "pixels": 29
+        },
+        {
+          "color": "#345a58",
+          "pixels": 24
+        },
+        {
+          "color": "#694936",
+          "pixels": 24
+        },
+        {
+          "color": "#896047",
+          "pixels": 23
+        },
+        {
+          "color": "#4e3c39",
+          "pixels": 20
+        },
+        {
+          "color": "#39445b",
+          "pixels": 16
+        },
+        {
+          "color": "#6f9877",
+          "pixels": 13
+        },
+        {
+          "color": "#535e75",
+          "pixels": 12
+        },
+        {
+          "color": "#493238",
+          "pixels": 8
+        },
+        {
+          "color": "#87ac7d",
+          "pixels": 4
+        },
+        {
+          "color": "#ae8154",
+          "pixels": 4
+        },
+        {
+          "color": "#b47b52",
+          "pixels": 4
+        },
+        {
+          "color": "#f5c78b",
+          "pixels": 4
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "rgbaSha256": "75741884c4bc4b92af02d83329528dd186198cc84d0d490654afabc3085ba8ba",
+      "visible": 341,
+      "opaque": 341,
+      "partialAlpha": 0,
+      "transparent": 683,
+      "silhouettePixels": 341,
+      "bounds": [
+        8,
+        2,
+        18,
+        28
+      ],
+      "centroid": [
+        16.0029,
+        15.563
+      ],
+      "baselineY": 29,
+      "components8": 1,
+      "holes4": 0,
+      "perimeterEdges": 124,
+      "largestComponents": [
+        {
+          "bounds": [
+            8,
+            2,
+            18,
+            28
+          ],
+          "area": 341,
+          "centroid": [
+            16.0029,
+            15.563
+          ]
+        }
+      ],
+      "leftRightSymmetryIoU": 0.766839,
+      "paletteColors": 21,
+      "dominantColors": [
+        {
+          "color": "#342a32",
+          "pixels": 72
+        },
+        {
+          "color": "#56846b",
+          "pixels": 44
+        },
+        {
+          "color": "#e1ae7c",
+          "pixels": 30
+        },
+        {
+          "color": "#b87a63",
+          "pixels": 29
+        },
+        {
+          "color": "#694936",
+          "pixels": 24
+        },
+        {
+          "color": "#896047",
+          "pixels": 23
+        },
+        {
+          "color": "#345a58",
+          "pixels": 22
+        },
+        {
+          "color": "#4e3c39",
+          "pixels": 20
+        },
+        {
+          "color": "#39445b",
+          "pixels": 17
+        },
+        {
+          "color": "#535e75",
+          "pixels": 12
+        },
+        {
+          "color": "#6f9877",
+          "pixels": 12
+        },
+        {
+          "color": "#493238",
+          "pixels": 8
+        },
+        {
+          "color": "#87ac7d",
+          "pixels": 7
+        },
+        {
+          "color": "#ae8154",
+          "pixels": 4
+        },
+        {
+          "color": "#b47b52",
+          "pixels": 4
+        },
+        {
+          "color": "#f5c78b",
+          "pixels": 4
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "rgbaSha256": "8510cbc1f480e82be1864ce92b968b9a2a2f1d483b79cce8bdd4fb0c5279ebf8",
+      "visible": 329,
+      "opaque": 329,
+      "partialAlpha": 0,
+      "transparent": 695,
+      "silhouettePixels": 329,
+      "bounds": [
+        8,
+        3,
+        18,
+        27
+      ],
+      "centroid": [
+        15.9878,
+        15.845
+      ],
+      "baselineY": 29,
+      "components8": 1,
+      "holes4": 2,
+      "perimeterEdges": 118,
+      "largestComponents": [
+        {
+          "bounds": [
+            8,
+            3,
+            18,
+            27
+          ],
+          "area": 329,
+          "centroid": [
+            15.9878,
+            15.845
+          ]
+        }
+      ],
+      "leftRightSymmetryIoU": 0.759358,
+      "paletteColors": 21,
+      "dominantColors": [
+        {
+          "color": "#342a32",
+          "pixels": 69
+        },
+        {
+          "color": "#56846b",
+          "pixels": 45
+        },
+        {
+          "color": "#b87a63",
+          "pixels": 31
+        },
+        {
+          "color": "#e1ae7c",
+          "pixels": 30
+        },
+        {
+          "color": "#694936",
+          "pixels": 24
+        },
+        {
+          "color": "#896047",
+          "pixels": 23
+        },
+        {
+          "color": "#345a58",
+          "pixels": 21
+        },
+        {
+          "color": "#4e3c39",
+          "pixels": 20
+        },
+        {
+          "color": "#6f9877",
+          "pixels": 13
+        },
+        {
+          "color": "#39445b",
+          "pixels": 12
+        },
+        {
+          "color": "#493238",
+          "pixels": 8
+        },
+        {
+          "color": "#535e75",
+          "pixels": 7
+        },
+        {
+          "color": "#87ac7d",
+          "pixels": 6
+        },
+        {
+          "color": "#ae8154",
+          "pixels": 4
+        },
+        {
+          "color": "#b47b52",
+          "pixels": 4
+        },
+        {
+          "color": "#f5c78b",
+          "pixels": 4
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "rgbaSha256": "b2b42cc300ddf6cad7c071abe38dd03d1a494f75b1e08436d88a1cb14a4cfcd1",
+      "visible": 340,
+      "opaque": 340,
+      "partialAlpha": 0,
+      "transparent": 684,
+      "silhouettePixels": 340,
+      "bounds": [
+        8,
+        2,
+        18,
+        27
+      ],
+      "centroid": [
+        15.9412,
+        15.3353
+      ],
+      "baselineY": 28,
+      "components8": 1,
+      "holes4": 1,
+      "perimeterEdges": 124,
+      "largestComponents": [
+        {
+          "bounds": [
+            8,
+            2,
+            18,
+            27
+          ],
+          "area": 340,
+          "centroid": [
+            15.9412,
+            15.3353
+          ]
+        }
+      ],
+      "leftRightSymmetryIoU": 0.808511,
+      "paletteColors": 21,
+      "dominantColors": [
+        {
+          "color": "#342a32",
+          "pixels": 70
+        },
+        {
+          "color": "#56846b",
+          "pixels": 48
+        },
+        {
+          "color": "#b87a63",
+          "pixels": 31
+        },
+        {
+          "color": "#e1ae7c",
+          "pixels": 31
+        },
+        {
+          "color": "#694936",
+          "pixels": 24
+        },
+        {
+          "color": "#896047",
+          "pixels": 23
+        },
+        {
+          "color": "#345a58",
+          "pixels": 21
+        },
+        {
+          "color": "#4e3c39",
+          "pixels": 20
+        },
+        {
+          "color": "#39445b",
+          "pixels": 15
+        },
+        {
+          "color": "#6f9877",
+          "pixels": 13
+        },
+        {
+          "color": "#535e75",
+          "pixels": 11
+        },
+        {
+          "color": "#493238",
+          "pixels": 8
+        },
+        {
+          "color": "#87ac7d",
+          "pixels": 4
+        },
+        {
+          "color": "#ae8154",
+          "pixels": 4
+        },
+        {
+          "color": "#b47b52",
+          "pixels": 4
+        },
+        {
+          "color": "#f5c78b",
+          "pixels": 4
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "rgbaSha256": "0f3813addf8fe4ef2e9971aaea13037cb04da2c9583bacf7d19ff527427d0957",
+      "visible": 341,
+      "opaque": 341,
+      "partialAlpha": 0,
+      "transparent": 683,
+      "silhouettePixels": 341,
+      "bounds": [
+        8,
+        2,
+        18,
+        27
+      ],
+      "centroid": [
+        15.9208,
+        15.4135
+      ],
+      "baselineY": 28,
+      "components8": 1,
+      "holes4": 2,
+      "perimeterEdges": 126,
+      "largestComponents": [
+        {
+          "bounds": [
+            8,
+            2,
+            18,
+            27
+          ],
+          "area": 341,
+          "centroid": [
+            15.9208,
+            15.4135
+          ]
+        }
+      ],
+      "leftRightSymmetryIoU": 0.81383,
+      "paletteColors": 21,
+      "dominantColors": [
+        {
+          "color": "#342a32",
+          "pixels": 70
+        },
+        {
+          "color": "#56846b",
+          "pixels": 48
+        },
+        {
+          "color": "#b87a63",
+          "pixels": 29
+        },
+        {
+          "color": "#e1ae7c",
+          "pixels": 29
+        },
+        {
+          "color": "#345a58",
+          "pixels": 24
+        },
+        {
+          "color": "#694936",
+          "pixels": 24
+        },
+        {
+          "color": "#896047",
+          "pixels": 23
+        },
+        {
+          "color": "#4e3c39",
+          "pixels": 20
+        },
+        {
+          "color": "#39445b",
+          "pixels": 16
+        },
+        {
+          "color": "#535e75",
+          "pixels": 12
+        },
+        {
+          "color": "#6f9877",
+          "pixels": 12
+        },
+        {
+          "color": "#493238",
+          "pixels": 8
+        },
+        {
+          "color": "#87ac7d",
+          "pixels": 4
+        },
+        {
+          "color": "#ae8154",
+          "pixels": 4
+        },
+        {
+          "color": "#b47b52",
+          "pixels": 4
+        },
+        {
+          "color": "#f5c78b",
+          "pixels": 4
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "from": 1,
+      "to": 2,
+      "silhouetteIoU": 0.927954,
+      "changedSilhouettePixels": 25,
+      "centroidDelta": [
+        0.0836,
+        0.282
+      ],
+      "baselineDelta": 0
+    },
+    {
+      "from": 1,
+      "to": 3,
+      "silhouetteIoU": 0.942857,
+      "changedSilhouettePixels": 20,
+      "centroidDelta": [
+        0.0706,
+        -0.1911
+      ],
+      "baselineDelta": -1
+    },
+    {
+      "from": 1,
+      "to": 4,
+      "silhouetteIoU": 0.910364,
+      "changedSilhouettePixels": 32,
+      "centroidDelta": [
+        0.1056,
+        -0.0908
+      ],
+      "baselineDelta": -1
+    },
+    {
+      "from": 1,
+      "to": 5,
+      "silhouetteIoU": 0.870879,
+      "changedSilhouettePixels": 47,
+      "centroidDelta": [
+        0.05,
+        0.0395
+      ],
+      "baselineDelta": 0
+    },
+    {
+      "from": 1,
+      "to": 6,
+      "silhouetteIoU": 0.817935,
+      "changedSilhouettePixels": 67,
+      "centroidDelta": [
+        0.0349,
+        0.3215
+      ],
+      "baselineDelta": 0
+    },
+    {
+      "from": 1,
+      "to": 7,
+      "silhouetteIoU": 0.904762,
+      "changedSilhouettePixels": 34,
+      "centroidDelta": [
+        -0.0117,
+        -0.1882
+      ],
+      "baselineDelta": -1
+    },
+    {
+      "from": 1,
+      "to": 8,
+      "silhouetteIoU": 0.934659,
+      "changedSilhouettePixels": 23,
+      "centroidDelta": [
+        -0.0321,
+        -0.11
+      ],
+      "baselineDelta": -1
+    }
+  ]
+}
