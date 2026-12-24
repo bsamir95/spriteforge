@@ -1,0 +1,133 @@
+{
+  "clipCount": 6,
+  "frameCount": 33,
+  "fullActualPlayback": true,
+  "textureRectsExact": true,
+  "frameDurationExact": true,
+  "missedClips": [],
+  "clips": [
+    {
+      "clip": "clip_12_9bb0963c-6d5_idle",
+      "tag": "idle",
+      "direction": "right",
+      "frames": 1,
+      "loop": true,
+      "order": [
+        0
+      ],
+      "missing": [],
+      "durationMs": 200,
+      "events": []
+    },
+    {
+      "clip": "clip_12_9bb0963c-6d5_floor-putdown",
+      "tag": "floor-putdown",
+      "direction": "right",
+      "frames": 5,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing": [],
+      "durationMs": 780,
+      "events": [
+        {
+          "position": 2,
+          "event": "crate_grounded"
+        },
+        {
+          "position": 3,
+          "event": "crate_release"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_9bb0963c-6d5_floor-pickup",
+      "tag": "floor-pickup",
+      "direction": "right",
+      "frames": 7,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "missing": [],
+      "durationMs": 1110,
+      "events": [
+        {
+          "position": 3,
+          "event": "crate_grasp"
+        },
+        {
+          "position": 4,
+          "event": "crate_lifted"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_9bb0963c-6d5_carry-idle",
+      "tag": "carry-idle",
+      "direction": "right",
+      "frames": 4,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 720,
+      "events": []
+    },
+    {
+      "clip": "clip_12_9bb0963c-6d5_walk",
+      "tag": "walk",
+      "direction": "right",
+      "frames": 8,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 800,
+      "events": []
+    },
+    {
+      "clip": "clip_12_9bb0963c-6d5_carry-walk",
+      "tag": "carry-walk",
+      "direction": "right",
+      "frames": 8,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 1000,
+      "events": []
+    }
+  ]
+}
