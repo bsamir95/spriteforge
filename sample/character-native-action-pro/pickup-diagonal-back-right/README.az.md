@@ -1,0 +1,11 @@
+# Arxa-sağ diaqonal: yerdən götürmə və yerə qoyma
+
+Orijinal up-right personajının ayrıca duplikatında 7 götürmə və 5 yerə qoyma kadrı hazırlanıb (32×32). Əvvəlki 9 Idle/Walk kadrı və 8 istiqamətli mənbə asset strukturu eynidir. Personaj düz və ya güzgülənmiş sprite deyil: həqiqi 135° proyeksiya, sabit istiqamətə uyğun native baş, bədən layları, iki qol və iki ayaq IK zənciri. Əllər fiziki sağ/sol kimliyini saxlayır.
+
+Yeşik 9×8 native komponentdir; arxa-sol versiyanın palitrasını, ölçüsünü və səth quruluşunu saxlayaraq uyğun əks perspectiva ilə çəkilib. Obyekt ayrılıqda redaktə edilə bilir; yerdə (22,17) nöqtəsində tutma hadisəsinə qədər bütün native piksel hash-ləri sabit qalır. Götürülmüş yeşik 6px yuxarı qalxır, x yalnız 1px dəyişir. Sol və sağ əllərin crate-relative hədəfləri yüklü fazada dəyişmir. Bədən qabağında yerləşən obyekt kameranın nəzərindən personajın arxasına düşdüyü üçün lay sırası yeşiyi personajdan geridə saxlayır. 7 yüklü kadrda 14/14 izolə edilmiş əl təması; 7/14 real kompozit görünən (yaxın əl). Uzaq əl həqiqətən örtülür; görünməyən əli görünən kimi saymırıq. Yük 61 native pikseldir; yüklü vəziyyətlərdə onlardan 17–21 piksel görünür. Ayrı diaqnostika bunun səbəbini göstərir. Boş/azad 5 kadrda təmas 0/10.
+
+Native 24 ayaqqabı layı bütün fazalarda yerə eyni formada basır, 4 qol/ayaq IK zəncirinin maksimal hədəf qalığı 3.55e−15, uzunluq fərqi 1.78e−15. Bədən hər kadrda bütöv, kəsilmə və yarı şəffaf pixel yoxdur, canvas kənarında azı 1px boşluq. Portativ yenidən açılma, mənbə 8 asset strukturu və köhnə 9 RGBA kadr, 357 fərdi native lay renderi, Godot/Phaser atlas və metadata eyniliyi yoxlanılıb. Hər iki real mühərrikdə 4 klip və 21 kadr playback uğurlu; standalone executable ixracı yoxlanılmayıb.
+
+Vizual qiymət: 7.8/10 (şərti, son komponent müqayisəsindən sonra). 9×8 yeşik ilə ölçü/forma arxa-sol versiyaya uyğunlaşdırılıb. Arxa bucaq əl və yeşiyin çoxunu təbii örtür; bu səbəbdən real oyunda yükün oxunaqlığı ön görünüşdən zəif qalır. Ayrı istiqamət pilotudur, real səhnədə obyekt fizikası və bu istiqamətdə Carry Walk hələ yoxdur.
+
+Reproduksiya: `node sample/character-native-action-pro/pickup-diagonal-back-right/replay.mjs`, sonra həmin qovluqdakı `independent-check.mjs` və `presentation.py`. `qa/check-single-master.mjs` ilə ümumi portativ/engine atlas yoxlaması.
