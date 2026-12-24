@@ -65,3 +65,7 @@ SPRITEFORGE_TEST_PYTHON="$PWD/.venv-python-analysis/bin/python" node scripts/che
 Yekun tam reqressiya (Python test interpreter-i explicit aktiv): **805 total, 804 pass, 0 fail, 0 cancelled, 1 əvvəlki optional skip** (`npm test`, 180078.96 ms). Standart tool kataloqu və audit branch qorunub.
 
 Lokal öyrətmə araşdırması: [Material Learning Pro](MATERIAL-LEARNING-PRO.az.md). İlk iki model quality gate-i keçməyib və runtime-a qoşulmayıb. Yalnız source checkout-da təkrar öyrətmə və research preview skriptləri mövcuddur.
+
+## Nightly Pro: əlavə read-only review rejimləri
+
+`python_analysis.review` vasitəsilə təsdiqlənmiş ortaq piksel şəbəkəsi, palitra sabitliyi, temporal kontur/loop/contact və terrain rastr təkrarı yoxlanılır. UI-da eyni analiz dialoqunun rejim seçimi, SDK/CLI/REST/MCP-də eyni core müqaviləsi. Bu alətlər mənbəni dəyişdirmir və semantik model deyil. Ətraflı istifadə, sınaq sübutları və məhdudiyyətlər: [Python Nightly Pro](PYTHON-NIGHTLY-PRO.az.md).
