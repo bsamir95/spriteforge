@@ -13,6 +13,7 @@ export const REQUIRED_CHECKS = Object.freeze({
  terrain:Object.freeze(['seamContinuity','transitionValidity','textureRepetition']),
  vegetation:Object.freeze(['silhouetteReadability','scaleConsistency','materialConsistency','grounding']),
  prop:Object.freeze(['silhouetteReadability','scaleConsistency','materialConsistency','grounding']),
+ 'item-icon':Object.freeze(['silhouetteReadability','scaleConsistency','materialConsistency','inventoryReadability']),
  building:Object.freeze(['silhouetteReadability','scaleConsistency','materialConsistency','grounding']),
  ui:Object.freeze(['readability','scaleConsistency','layoutIntegrity']),
  effect:Object.freeze(['silhouetteReadability','timingConsistency','loopOrTransition'])

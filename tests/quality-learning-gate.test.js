@@ -183,3 +183,12 @@ test('CLI real entry point: bounded input, deterministic output, exclusive creat
  assert.throws(()=>f.run([c],{limits:{totalCap:1000}}),/invalid-limits/)
  assert.throws(()=>f.run([c],{schemaVersion:42}),/invalid-manifest/)
 })
+test('inventory icons use native inventory readability, not terrain grounding',t=>{
+ const f=fixture(t)
+ const high=f.candidate('good-icon',{category:'item-icon',score:87})
+ const bad=f.candidate('no-inventory-proof',{category:'item-icon',score:93,missingCheck:'inventoryReadability'})
+ const r=rows(f.run([high,bad]))
+ assert.equal(r['good-icon'].status,'rewarded-train')
+ assert.equal(r['no-inventory-proof'].status,'quarantine')
+ assert.ok(r['no-inventory-proof'].missing.includes('missing-check:inventoryReadability'))
+})

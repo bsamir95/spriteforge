@@ -35,6 +35,10 @@ test('frozen guided recipe improves two new external diagnostic objects without 
   assert.deepEqual(result.baseline,expected.baseline);assert.deepEqual(result.selected,expected.selected)
   assert.equal(result.results.length,2);assert.equal(result.selected.correct,278);assert.equal(result.baseline.correct,230)
   assert.equal(result.selected.unsupportedRate,null);assert.equal(result.selected.unassessedAccepted,117)
+   const posthoc=read(src+'/posthoc/external-diagnostic.json')
+   assert.deepEqual(result.conservativePostHoc,posthoc.conservativePostHoc)
+   assert.equal(result.conservativePostHoc.precision,1);assert.equal(result.conservativePostHoc.unassessedAccepted,0)
+   assert.ok(result.results.every(x=>x.alternativeReplay.canApply&&x.alternativeReplay.sourceUnchanged))
   assert.ok(result.results.every(x=>x.selectedStrategy.id==='click-6-open'&&x.engineReplay.sourceUnchanged&&x.engineReplay.versionUnchanged))
  }finally{rmSync(dir,{recursive:true,force:true})}
 })

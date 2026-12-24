@@ -152,6 +152,10 @@ export function replayExternalDiagnostic(manifestPath, frozenPath, out){
  assert.deepEqual(manifest.labels,[...CLASSES,'out-of-scope'])
  const map=new Map(manifest.labelColorsRgb.map((rgb,k)=>[rgb.join(','),k===6?UNSUPPORTED:k]))
  const results=[]
+ // A second frozen validation-qualified alternative is a post-hoc diagnostic
+ // on these already-exposed external objects, not a reselected holdout winner.
+ const alternative=frozen.validationResults.find(x=>x.strategy.id==='click-6-rgb-32'&&x.rewardPoints>0)?.strategy
+ assert.ok(alternative,'Frozen alternative validation recipe required')
  mkdirSync(dirname(out),{recursive:true})
  for(const item of manifest.examples){
    assert.equal(item.role,'diagnostic-only-excluded-from-all-ML-splits');assert.equal(item.license,'CC0-1.0')
@@ -168,7 +172,7 @@ export function replayExternalDiagnostic(manifestPath, frozenPath, out){
    const seedSets=labels.map(c=>seedOrder(gt,c,w,h)),allClicks=new Set(seedSets.flat())
    const row={item:{group:item.id},w,h,data,gt,eligible,labels,seedSets,allClicks}
    const baseline=strategies.find(x=>x.id==='click-2-open'),chosen=frozen.selectedResearchRecipe
-   const b=infer(row,baseline),c=infer(row,chosen)
+   const b=infer(row,baseline),c=infer(row,chosen),alt=infer(row,alternative)
    const visualize=p=>{
     const bmp=bitmap(w,h)
     for(let i=0;i<gt.length;i++)if(gt[i]!==UNKNOWN&&p[i]!==UNKNOWN){
@@ -177,18 +181,18 @@ export function replayExternalDiagnostic(manifestPath, frozenPath, out){
     }
     return bmp
    }
-   const sheet=bitmap(w*4+12,h)
-   ;[im,mask,visualize(b.pred),visualize(c.pred)].forEach((cell,k)=>blit(sheet,cell,k*(w+4),0))
-   const artifact=join(dirname(out),item.id+'-source-mask-baseline-recipe.png')
+   const sheet=bitmap(w*5+16,h)
+   ;[im,mask,visualize(b.pred),visualize(c.pred),visualize(alt.pred)].forEach((cell,k)=>blit(sheet,cell,k*(w+4),0))
+   const artifact=join(dirname(out),item.id+'-source-mask-baseline-recipe-conservative.png')
    assert.ok(!existsSync(artifact));writeFileSync(artifact,png(sheet))
-   const replay=engineReplay(row,chosen)
+   const replay=engineReplay(row,chosen),alternativeReplay=engineReplay(row,alternative)
    results.push({id:item.id,author:item.author,sourceSha256:item.pngSha256,maskSha256:item.maskSha256,
-    knownScoringExcludesAllPotentialClicks:true,baseline:metrics(b.counts),selected:metrics(c.counts),baselineStrategy:baseline,selectedStrategy:chosen,
-    nativeSheet:artifact,nativeSheetSha256:sha(readFileSync(artifact)),engineReplay:replay})
+    knownScoringExcludesAllPotentialClicks:true,baseline:metrics(b.counts),selected:metrics(c.counts),conservativePostHoc:metrics(alt.counts),baselineStrategy:baseline,selectedStrategy:chosen,conservativeStrategy:alternative,
+    nativeSheet:artifact,nativeSheetSha256:sha(readFileSync(artifact)),engineReplay:replay,alternativeReplay})
  }
  const report={status:'external-diagnostic-only-no-retuning-or-deployment',frozenReportSha256:sha(readFileSync(frozenPath)),sourceManifestSha256:sha(readFileSync(manifestPath)),
    limitation:'Two mixed objects, simulated user clicks; no known unsupported truth, unknown accepted not counted correct. Not an independent production release gate.',results,
-   baseline:metrics(sum(results.map(r=>r.baseline))),selected:metrics(sum(results.map(r=>r.selected)))}
+   baseline:metrics(sum(results.map(r=>r.baseline))),selected:metrics(sum(results.map(r=>r.selected))),conservativePostHoc:metrics(sum(results.map(r=>r.conservativePostHoc)))}
  writeFileSync(out,JSON.stringify(report,null,2)+'\n')
  return report
 }

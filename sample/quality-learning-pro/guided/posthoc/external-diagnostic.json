@@ -1,0 +1,238 @@
+{
+  "status": "external-diagnostic-only-no-retuning-or-deployment",
+  "frozenReportSha256": "5bd51eec53ba229e9604116b0722594dfa2354b149594773ee6f4843574d6009",
+  "sourceManifestSha256": "9c6eca1631af702f8ea15e3172b1705f396876fba8f0a5f63d1b0c5f280e3f53",
+  "limitation": "Two mixed objects, simulated user clicks; no known unsupported truth, unknown accepted not counted correct. Not an independent production release gate.",
+  "results": [
+    {
+      "id": "idylwild-pickaxe",
+      "author": "Idylwild",
+      "sourceSha256": "ffa1db955127f9e0b188ed623f8e429638f32f8a8842d02f993e3e7e12cc626f",
+      "maskSha256": "8e3081cd92e0477700eb0ed8339e74eafff58d1bd083358b816c6d34af79b72c",
+      "knownScoringExcludesAllPotentialClicks": true,
+      "baseline": {
+        "material": 88,
+        "unsupported": 0,
+        "correct": 75,
+        "accepted": 86,
+        "falseUnsupported": 0,
+        "unassessedAccepted": 80,
+        "precision": 0.872093023255814,
+        "coverage": 0.9772727272727273,
+        "unsupportedRate": null,
+        "qualityPoints": 92.2
+      },
+      "selected": {
+        "material": 88,
+        "unsupported": 0,
+        "correct": 84,
+        "accepted": 88,
+        "falseUnsupported": 0,
+        "unassessedAccepted": 82,
+        "precision": 0.9545454545454546,
+        "coverage": 1,
+        "unsupportedRate": null,
+        "qualityPoints": 97.7
+      },
+      "conservativePostHoc": {
+        "material": 88,
+        "unsupported": 0,
+        "correct": 76,
+        "accepted": 76,
+        "falseUnsupported": 0,
+        "unassessedAccepted": 0,
+        "precision": 1,
+        "coverage": 0.8636363636363636,
+        "unsupportedRate": null,
+        "qualityPoints": 92.7
+      },
+      "baselineStrategy": {
+        "clicks": 2,
+        "radius": null,
+        "id": "click-2-open"
+      },
+      "selectedStrategy": {
+        "clicks": 6,
+        "radius": null,
+        "id": "click-6-open"
+      },
+      "conservativeStrategy": {
+        "clicks": 6,
+        "radius": 32,
+        "id": "click-6-rgb-32"
+      },
+      "nativeSheet": "sample/quality-learning-pro/guided/posthoc/idylwild-pickaxe-source-mask-baseline-recipe-conservative.png",
+      "nativeSheetSha256": "aa6e5509f1bbf0b3a7dc7b023e2c66cbdf058db98079647a427dcbbfd36a2f6b",
+      "engineReplay": {
+        "family": "idylwild-pickaxe",
+        "strategy": "click-6-open",
+        "parts": [
+          {
+            "name": "wood",
+            "pixels": 93
+          },
+          {
+            "name": "metal",
+            "pixels": 89
+          }
+        ],
+        "status": "abstain",
+        "canApply": false,
+        "sourceUnchanged": true,
+        "versionUnchanged": true
+      },
+      "alternativeReplay": {
+        "family": "idylwild-pickaxe",
+        "strategy": "click-6-rgb-32",
+        "parts": [
+          {
+            "name": "wood",
+            "pixels": 50
+          },
+          {
+            "name": "metal",
+            "pixels": 38
+          }
+        ],
+        "status": "ready",
+        "canApply": true,
+        "sourceUnchanged": true,
+        "versionUnchanged": true
+      }
+    },
+    {
+      "id": "netty-potted-plant",
+      "author": "NettySvit",
+      "sourceSha256": "905d6d9cbf28696b19a07ad4bed395081bd8d059b2ea9150b6758490371bfe30",
+      "maskSha256": "d37cb74b6a54c2864c7b536bda55dd819d185991826434df3d2240ac94d2b80a",
+      "knownScoringExcludesAllPotentialClicks": true,
+      "baseline": {
+        "material": 201,
+        "unsupported": 0,
+        "correct": 155,
+        "accepted": 189,
+        "falseUnsupported": 0,
+        "unassessedAccepted": 36,
+        "precision": 0.8201058201058201,
+        "coverage": 0.9402985074626866,
+        "unsupportedRate": null,
+        "qualityPoints": 87.6
+      },
+      "selected": {
+        "material": 201,
+        "unsupported": 0,
+        "correct": 194,
+        "accepted": 196,
+        "falseUnsupported": 0,
+        "unassessedAccepted": 35,
+        "precision": 0.9897959183673469,
+        "coverage": 0.9751243781094527,
+        "unsupportedRate": null,
+        "qualityPoints": 98.2
+      },
+      "conservativePostHoc": {
+        "material": 201,
+        "unsupported": 0,
+        "correct": 105,
+        "accepted": 105,
+        "falseUnsupported": 0,
+        "unassessedAccepted": 0,
+        "precision": 1,
+        "coverage": 0.5223880597014925,
+        "unsupportedRate": null,
+        "qualityPoints": 68.6
+      },
+      "baselineStrategy": {
+        "clicks": 2,
+        "radius": null,
+        "id": "click-2-open"
+      },
+      "selectedStrategy": {
+        "clicks": 6,
+        "radius": null,
+        "id": "click-6-open"
+      },
+      "conservativeStrategy": {
+        "clicks": 6,
+        "radius": 32,
+        "id": "click-6-rgb-32"
+      },
+      "nativeSheet": "sample/quality-learning-pro/guided/posthoc/netty-potted-plant-source-mask-baseline-recipe-conservative.png",
+      "nativeSheetSha256": "5219ea5722c4a263e7871d3321de096e2a088d1d9e64e8c45cefa4903cbd294a",
+      "engineReplay": {
+        "family": "netty-potted-plant",
+        "strategy": "click-6-open",
+        "parts": [
+          {
+            "name": "vegetation",
+            "pixels": 124
+          },
+          {
+            "name": "ceramic",
+            "pixels": 119
+          }
+        ],
+        "status": "ready",
+        "canApply": true,
+        "sourceUnchanged": true,
+        "versionUnchanged": true,
+        "hiddenRgbCanonicalized": 89
+      },
+      "alternativeReplay": {
+        "family": "netty-potted-plant",
+        "strategy": "click-6-rgb-32",
+        "parts": [
+          {
+            "name": "vegetation",
+            "pixels": 23
+          },
+          {
+            "name": "ceramic",
+            "pixels": 94
+          }
+        ],
+        "status": "ready",
+        "canApply": true,
+        "sourceUnchanged": true,
+        "versionUnchanged": true,
+        "hiddenRgbCanonicalized": 89
+      }
+    }
+  ],
+  "baseline": {
+    "material": 289,
+    "unsupported": 0,
+    "correct": 230,
+    "accepted": 275,
+    "falseUnsupported": 0,
+    "unassessedAccepted": 116,
+    "precision": 0.8363636363636363,
+    "coverage": 0.9515570934256056,
+    "unsupportedRate": null,
+    "qualityPoints": 89
+  },
+  "selected": {
+    "material": 289,
+    "unsupported": 0,
+    "correct": 278,
+    "accepted": 284,
+    "falseUnsupported": 0,
+    "unassessedAccepted": 117,
+    "precision": 0.9788732394366197,
+    "coverage": 0.9826989619377162,
+    "unsupportedRate": null,
+    "qualityPoints": 98.1
+  },
+  "conservativePostHoc": {
+    "material": 289,
+    "unsupported": 0,
+    "correct": 181,
+    "accepted": 181,
+    "falseUnsupported": 0,
+    "unassessedAccepted": 0,
+    "precision": 1,
+    "coverage": 0.6262975778546713,
+    "unsupportedRate": null,
+    "qualityPoints": 77
+  }
+}

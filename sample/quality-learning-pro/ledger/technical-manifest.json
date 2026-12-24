@@ -1,0 +1,4968 @@
+{
+  "schemaVersion": 1,
+  "groupLocks": {
+    "broad-native-orc": "test",
+    "env-calm-terrain": "train",
+    "env-objects": "train",
+    "orchard-native-worker": "validation",
+    "profile-native-body": "train"
+  },
+  "candidates": [
+    {
+      "id": "compact-neutral-duplicate-direction",
+      "category": "character",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "producerId": "spriteforge-native-corpus",
+      "role": "train",
+      "source": {
+        "path": "sample/character-profile-motion-pro/motion/compact-1x1-motion.spriteforge",
+        "sha256": "2a7342530c2990b2ee2094190c8c4b4e1cb81c52745f3f37ac1a676a621c55cc",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-PROFILE-MOTION-PRO.az.md",
+          "sha256": "471c42ab9af38b2b64165bfffbabb326c59462bd56767c634d82b97e07ede71c"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/character/compact-neutral-duplicate-direction/frame-00.png",
+          "pngSha256": "d452e2d33e1d8362a76d2c2ec65a945920fc26e74693d437c2e87deb52cc1c6a",
+          "rgbaSha256": "7f18151f991420f372b22e9930bb2b00c09d2b231b3e14d377390ce74d58c5b1",
+          "width": 16,
+          "height": 16
+        },
+        {
+          "path": "sample/quality-learning-pro/character/compact-neutral-duplicate-direction/frame-01.png",
+          "pngSha256": "2cfb8b6e293ea6a2e47474726af68b035604e1c591c421825fa41a97072c2201",
+          "rgbaSha256": "ce0de5fa6f3d82f0fa853507dd5eaa3301f0dca0c7a755de580b8fad56cc0015",
+          "width": 16,
+          "height": 16
+        },
+        {
+          "path": "sample/quality-learning-pro/character/compact-neutral-duplicate-direction/frame-02.png",
+          "pngSha256": "24cbbb622607e773a5c0f5724bab077263b271783d8b97adfb6093263d1f2e1e",
+          "rgbaSha256": "d77449f9d4e6c872ddf8ce44f02e7dff47f0ffa22519de337978a7f60b6a2041",
+          "width": 16,
+          "height": 16
+        },
+        {
+          "path": "sample/quality-learning-pro/character/compact-neutral-duplicate-direction/frame-03.png",
+          "pngSha256": "2cfb8b6e293ea6a2e47474726af68b035604e1c591c421825fa41a97072c2201",
+          "rgbaSha256": "ce0de5fa6f3d82f0fa853507dd5eaa3301f0dca0c7a755de580b8fad56cc0015",
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#345a58",
+          "#39445b",
+          "#40363a",
+          "#44363a",
+          "#493238",
+          "#4e3c39",
+          "#535e75",
+          "#56846b",
+          "#634333",
+          "#75829b",
+          "#79553e",
+          "#87ac7d",
+          "#96603f",
+          "#b87a63",
+          "#c0ce9a",
+          "#e1ae7c",
+          "#f5c78b"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "silhouetteReadability": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/compact-neutral-duplicate-direction/evidence.json",
+            "sha256": "41134528a77e9afdf155e9853db92a7bc6c678e427e2da5449ffe455ec8a20fb"
+          }
+        },
+        "pivotAlignment": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/compact-neutral-duplicate-direction/evidence.json",
+            "sha256": "41134528a77e9afdf155e9853db92a7bc6c678e427e2da5449ffe455ec8a20fb"
+          }
+        },
+        "directionConsistency": {
+          "passed": false,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/compact-neutral-duplicate-direction/evidence.json",
+            "sha256": "41134528a77e9afdf155e9853db92a7bc6c678e427e2da5449ffe455ec8a20fb"
+          }
+        }
+      }
+    },
+    {
+      "id": "compact-neutral-native",
+      "category": "character",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "producerId": "spriteforge-native-corpus",
+      "role": "train",
+      "source": {
+        "path": "sample/character-profile-motion-pro/motion/compact-1x1-motion.spriteforge",
+        "sha256": "2a7342530c2990b2ee2094190c8c4b4e1cb81c52745f3f37ac1a676a621c55cc",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-PROFILE-MOTION-PRO.az.md",
+          "sha256": "471c42ab9af38b2b64165bfffbabb326c59462bd56767c634d82b97e07ede71c"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/character/compact-neutral-native/frame-00.png",
+          "pngSha256": "d452e2d33e1d8362a76d2c2ec65a945920fc26e74693d437c2e87deb52cc1c6a",
+          "rgbaSha256": "7f18151f991420f372b22e9930bb2b00c09d2b231b3e14d377390ce74d58c5b1",
+          "width": 16,
+          "height": 16
+        },
+        {
+          "path": "sample/quality-learning-pro/character/compact-neutral-native/frame-01.png",
+          "pngSha256": "2cfb8b6e293ea6a2e47474726af68b035604e1c591c421825fa41a97072c2201",
+          "rgbaSha256": "ce0de5fa6f3d82f0fa853507dd5eaa3301f0dca0c7a755de580b8fad56cc0015",
+          "width": 16,
+          "height": 16
+        },
+        {
+          "path": "sample/quality-learning-pro/character/compact-neutral-native/frame-02.png",
+          "pngSha256": "24cbbb622607e773a5c0f5724bab077263b271783d8b97adfb6093263d1f2e1e",
+          "rgbaSha256": "d77449f9d4e6c872ddf8ce44f02e7dff47f0ffa22519de337978a7f60b6a2041",
+          "width": 16,
+          "height": 16
+        },
+        {
+          "path": "sample/quality-learning-pro/character/compact-neutral-native/frame-03.png",
+          "pngSha256": "c21921fe34a6f3e2aed80568668a1777ca93cec734127b59f62e7ad153b39b1d",
+          "rgbaSha256": "b9c0da32514c9ff46dedc1c4d649607f2980a8ce98590546ac9a0441324191e0",
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#345a58",
+          "#39445b",
+          "#40363a",
+          "#44363a",
+          "#493238",
+          "#4e3c39",
+          "#535e75",
+          "#56846b",
+          "#634333",
+          "#75829b",
+          "#79553e",
+          "#87ac7d",
+          "#96603f",
+          "#b87a63",
+          "#c0ce9a",
+          "#e1ae7c",
+          "#f5c78b"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "silhouetteReadability": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/compact-neutral-native/evidence.json",
+            "sha256": "e3cecd41fd3420dc3d49d5a7ae32d5a6a12e3943493cac32d9e3336389380f40"
+          }
+        },
+        "anatomyConsistency": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/compact-neutral-native/evidence.json",
+            "sha256": "e3cecd41fd3420dc3d49d5a7ae32d5a6a12e3943493cac32d9e3336389380f40"
+          }
+        },
+        "pivotAlignment": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/compact-neutral-native/evidence.json",
+            "sha256": "e3cecd41fd3420dc3d49d5a7ae32d5a6a12e3943493cac32d9e3336389380f40"
+          }
+        },
+        "directionConsistency": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/compact-neutral-native/evidence.json",
+            "sha256": "e3cecd41fd3420dc3d49d5a7ae32d5a6a12e3943493cac32d9e3336389380f40"
+          }
+        }
+      }
+    },
+    {
+      "id": "compact-walk-missing-boots",
+      "category": "animation",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "producerId": "spriteforge-native-corpus",
+      "role": "train",
+      "source": {
+        "path": "sample/character-profile-motion-pro/motion/compact-1x1-motion.spriteforge",
+        "sha256": "2a7342530c2990b2ee2094190c8c4b4e1cb81c52745f3f37ac1a676a621c55cc",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-PROFILE-MOTION-PRO.az.md",
+          "sha256": "471c42ab9af38b2b64165bfffbabb326c59462bd56767c634d82b97e07ede71c"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/character/compact-walk-missing-boots/frame-00.png",
+          "pngSha256": "ce0c87997c898c1d59097de799e343bb914efe0c50ceee8c5eb710b5c0365b75",
+          "rgbaSha256": "89ff46167e28fbd6c551a0ef0d2c3dad683f784bf0bea78da6b0bbf6366627f9",
+          "width": 16,
+          "height": 16
+        },
+        {
+          "path": "sample/quality-learning-pro/character/compact-walk-missing-boots/frame-01.png",
+          "pngSha256": "10a665208e2b598f33286e853c395f55af12130f1b8ab2a517c2595459770dc8",
+          "rgbaSha256": "556c0d02304d5cac0da7c5d94c6a871573390f00469c89a2b033e5171bf95eb8",
+          "width": 16,
+          "height": 16
+        },
+        {
+          "path": "sample/quality-learning-pro/character/compact-walk-missing-boots/frame-02.png",
+          "pngSha256": "178880359f5f0d79fd8c1202f872bf84d322069b36ee4387550b6eb8e5d834bc",
+          "rgbaSha256": "3d54d069f6dd60a7ab7c27291fcd6214d63e3d3a67c3cbe49a9b0f79622d9560",
+          "width": 16,
+          "height": 16
+        },
+        {
+          "path": "sample/quality-learning-pro/character/compact-walk-missing-boots/frame-03.png",
+          "pngSha256": "b24b693193fa0f23b6a3e60ae0c677aa86b28d981cd7c5cd69909a90e29fa2e1",
+          "rgbaSha256": "bba69c5c4d8573c37f140be0b20fa09f9eb0fc3c3a6deb991f05ae2b505386eb",
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#345a58",
+          "#40363a",
+          "#44363a",
+          "#4e3c39",
+          "#535e75",
+          "#56846b",
+          "#634333",
+          "#79553e",
+          "#87ac7d",
+          "#b87a63",
+          "#c0ce9a",
+          "#e1ae7c",
+          "#f5c78b"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "motionConsistency": {
+          "passed": false,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/compact-walk-missing-boots/evidence.json",
+            "sha256": "9286c5565f9eef007370b75c97c4a00f1028b97c104df9afc4a51973f79dd752"
+          }
+        },
+        "pivotAlignment": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/compact-walk-missing-boots/evidence.json",
+            "sha256": "9286c5565f9eef007370b75c97c4a00f1028b97c104df9afc4a51973f79dd752"
+          }
+        },
+        "frameSemantics": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/compact-walk-missing-boots/evidence.json",
+            "sha256": "9286c5565f9eef007370b75c97c4a00f1028b97c104df9afc4a51973f79dd752"
+          }
+        }
+      }
+    },
+    {
+      "id": "compact-walk-native",
+      "category": "animation",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "producerId": "spriteforge-native-corpus",
+      "role": "train",
+      "source": {
+        "path": "sample/character-profile-motion-pro/motion/compact-1x1-motion.spriteforge",
+        "sha256": "2a7342530c2990b2ee2094190c8c4b4e1cb81c52745f3f37ac1a676a621c55cc",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-PROFILE-MOTION-PRO.az.md",
+          "sha256": "471c42ab9af38b2b64165bfffbabb326c59462bd56767c634d82b97e07ede71c"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/character/compact-walk-native/frame-00.png",
+          "pngSha256": "ce0c87997c898c1d59097de799e343bb914efe0c50ceee8c5eb710b5c0365b75",
+          "rgbaSha256": "89ff46167e28fbd6c551a0ef0d2c3dad683f784bf0bea78da6b0bbf6366627f9",
+          "width": 16,
+          "height": 16
+        },
+        {
+          "path": "sample/quality-learning-pro/character/compact-walk-native/frame-01.png",
+          "pngSha256": "e1512377ce2c903ccd468c2318ad298dca2cb043a87b89a41c82a644ee3dd2af",
+          "rgbaSha256": "3ca177af1e49ec73e1d616685742f206c6d13dc645605a390073bac3a6b6c710",
+          "width": 16,
+          "height": 16
+        },
+        {
+          "path": "sample/quality-learning-pro/character/compact-walk-native/frame-02.png",
+          "pngSha256": "178880359f5f0d79fd8c1202f872bf84d322069b36ee4387550b6eb8e5d834bc",
+          "rgbaSha256": "3d54d069f6dd60a7ab7c27291fcd6214d63e3d3a67c3cbe49a9b0f79622d9560",
+          "width": 16,
+          "height": 16
+        },
+        {
+          "path": "sample/quality-learning-pro/character/compact-walk-native/frame-03.png",
+          "pngSha256": "b24b693193fa0f23b6a3e60ae0c677aa86b28d981cd7c5cd69909a90e29fa2e1",
+          "rgbaSha256": "bba69c5c4d8573c37f140be0b20fa09f9eb0fc3c3a6deb991f05ae2b505386eb",
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#345a58",
+          "#40363a",
+          "#44363a",
+          "#4e3c39",
+          "#535e75",
+          "#56846b",
+          "#634333",
+          "#79553e",
+          "#87ac7d",
+          "#b87a63",
+          "#c0ce9a",
+          "#e1ae7c",
+          "#f5c78b"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "pivotAlignment": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/compact-walk-native/evidence.json",
+            "sha256": "559c638c6f36f6d9371455e290fb764f98c8d1f16f5d5f8f96860dfd6fe93fdb"
+          }
+        },
+        "frameSemantics": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/compact-walk-native/evidence.json",
+            "sha256": "559c638c6f36f6d9371455e290fb764f98c8d1f16f5d5f8f96860dfd6fe93fdb"
+          }
+        }
+      }
+    },
+    {
+      "id": "compact-walk-palette-flicker",
+      "category": "animation",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "producerId": "spriteforge-native-corpus",
+      "role": "train",
+      "source": {
+        "path": "sample/character-profile-motion-pro/motion/compact-1x1-motion.spriteforge",
+        "sha256": "2a7342530c2990b2ee2094190c8c4b4e1cb81c52745f3f37ac1a676a621c55cc",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-PROFILE-MOTION-PRO.az.md",
+          "sha256": "471c42ab9af38b2b64165bfffbabb326c59462bd56767c634d82b97e07ede71c"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/character/compact-walk-palette-flicker/frame-00.png",
+          "pngSha256": "ce0c87997c898c1d59097de799e343bb914efe0c50ceee8c5eb710b5c0365b75",
+          "rgbaSha256": "89ff46167e28fbd6c551a0ef0d2c3dad683f784bf0bea78da6b0bbf6366627f9",
+          "width": 16,
+          "height": 16
+        },
+        {
+          "path": "sample/quality-learning-pro/character/compact-walk-palette-flicker/frame-01.png",
+          "pngSha256": "0e2f1123f98605144d34800154a569507b37bfa47ea7e41c9986a73f47b9d779",
+          "rgbaSha256": "c68b934326f76976de6d6c78626f00f57003ebbbf8d4fc9282ce8655aae90ab0",
+          "width": 16,
+          "height": 16
+        },
+        {
+          "path": "sample/quality-learning-pro/character/compact-walk-palette-flicker/frame-02.png",
+          "pngSha256": "178880359f5f0d79fd8c1202f872bf84d322069b36ee4387550b6eb8e5d834bc",
+          "rgbaSha256": "3d54d069f6dd60a7ab7c27291fcd6214d63e3d3a67c3cbe49a9b0f79622d9560",
+          "width": 16,
+          "height": 16
+        },
+        {
+          "path": "sample/quality-learning-pro/character/compact-walk-palette-flicker/frame-03.png",
+          "pngSha256": "b24b693193fa0f23b6a3e60ae0c677aa86b28d981cd7c5cd69909a90e29fa2e1",
+          "rgbaSha256": "bba69c5c4d8573c37f140be0b20fa09f9eb0fc3c3a6deb991f05ae2b505386eb",
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#345a58",
+          "#40363a",
+          "#44363a",
+          "#4e3c39",
+          "#535e75",
+          "#56846b",
+          "#634333",
+          "#79553e",
+          "#87ac7d",
+          "#b87a63",
+          "#c0ce9a",
+          "#e1ae7c",
+          "#f5c78b"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "pivotAlignment": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/compact-walk-palette-flicker/evidence.json",
+            "sha256": "708132442c830fe5185798a700436bcd6ebaa29009fc662c0d3499b61d61e24b"
+          }
+        },
+        "frameSemantics": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/compact-walk-palette-flicker/evidence.json",
+            "sha256": "708132442c830fe5185798a700436bcd6ebaa29009fc662c0d3499b61d61e24b"
+          }
+        }
+      }
+    },
+    {
+      "id": "compact-walk-partial-alpha",
+      "category": "animation",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "producerId": "spriteforge-native-corpus",
+      "role": "train",
+      "source": {
+        "path": "sample/character-profile-motion-pro/motion/compact-1x1-motion.spriteforge",
+        "sha256": "2a7342530c2990b2ee2094190c8c4b4e1cb81c52745f3f37ac1a676a621c55cc",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-PROFILE-MOTION-PRO.az.md",
+          "sha256": "471c42ab9af38b2b64165bfffbabb326c59462bd56767c634d82b97e07ede71c"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/character/compact-walk-partial-alpha/frame-00.png",
+          "pngSha256": "ce0c87997c898c1d59097de799e343bb914efe0c50ceee8c5eb710b5c0365b75",
+          "rgbaSha256": "89ff46167e28fbd6c551a0ef0d2c3dad683f784bf0bea78da6b0bbf6366627f9",
+          "width": 16,
+          "height": 16
+        },
+        {
+          "path": "sample/quality-learning-pro/character/compact-walk-partial-alpha/frame-01.png",
+          "pngSha256": "b4f07d7e6a430a7d790375a9bb3231926c253a578a9ca786dae771f0b024269b",
+          "rgbaSha256": "4ee561122ad464f85f9f66b33488cff7253df8ff7ea603acc852dbca4539c10e",
+          "width": 16,
+          "height": 16
+        },
+        {
+          "path": "sample/quality-learning-pro/character/compact-walk-partial-alpha/frame-02.png",
+          "pngSha256": "178880359f5f0d79fd8c1202f872bf84d322069b36ee4387550b6eb8e5d834bc",
+          "rgbaSha256": "3d54d069f6dd60a7ab7c27291fcd6214d63e3d3a67c3cbe49a9b0f79622d9560",
+          "width": 16,
+          "height": 16
+        },
+        {
+          "path": "sample/quality-learning-pro/character/compact-walk-partial-alpha/frame-03.png",
+          "pngSha256": "b24b693193fa0f23b6a3e60ae0c677aa86b28d981cd7c5cd69909a90e29fa2e1",
+          "rgbaSha256": "bba69c5c4d8573c37f140be0b20fa09f9eb0fc3c3a6deb991f05ae2b505386eb",
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#345a58",
+          "#40363a",
+          "#44363a",
+          "#4e3c39",
+          "#535e75",
+          "#56846b",
+          "#634333",
+          "#79553e",
+          "#87ac7d",
+          "#b87a63",
+          "#c0ce9a",
+          "#e1ae7c",
+          "#f5c78b"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "pivotAlignment": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/compact-walk-partial-alpha/evidence.json",
+            "sha256": "a86f0ee860a3688f23f932a6ce9fbca9292bb880fa483af08407a3537deaadf0"
+          }
+        },
+        "frameSemantics": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/compact-walk-partial-alpha/evidence.json",
+            "sha256": "a86f0ee860a3688f23f932a6ce9fbca9292bb880fa483af08407a3537deaadf0"
+          }
+        }
+      }
+    },
+    {
+      "id": "compact-walk-pivot-drift",
+      "category": "animation",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "producerId": "spriteforge-native-corpus",
+      "role": "train",
+      "source": {
+        "path": "sample/character-profile-motion-pro/motion/compact-1x1-motion.spriteforge",
+        "sha256": "2a7342530c2990b2ee2094190c8c4b4e1cb81c52745f3f37ac1a676a621c55cc",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-PROFILE-MOTION-PRO.az.md",
+          "sha256": "471c42ab9af38b2b64165bfffbabb326c59462bd56767c634d82b97e07ede71c"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/character/compact-walk-pivot-drift/frame-00.png",
+          "pngSha256": "ce0c87997c898c1d59097de799e343bb914efe0c50ceee8c5eb710b5c0365b75",
+          "rgbaSha256": "89ff46167e28fbd6c551a0ef0d2c3dad683f784bf0bea78da6b0bbf6366627f9",
+          "width": 16,
+          "height": 16
+        },
+        {
+          "path": "sample/quality-learning-pro/character/compact-walk-pivot-drift/frame-01.png",
+          "pngSha256": "e1512377ce2c903ccd468c2318ad298dca2cb043a87b89a41c82a644ee3dd2af",
+          "rgbaSha256": "3ca177af1e49ec73e1d616685742f206c6d13dc645605a390073bac3a6b6c710",
+          "width": 16,
+          "height": 16
+        },
+        {
+          "path": "sample/quality-learning-pro/character/compact-walk-pivot-drift/frame-02.png",
+          "pngSha256": "178880359f5f0d79fd8c1202f872bf84d322069b36ee4387550b6eb8e5d834bc",
+          "rgbaSha256": "3d54d069f6dd60a7ab7c27291fcd6214d63e3d3a67c3cbe49a9b0f79622d9560",
+          "width": 16,
+          "height": 16
+        },
+        {
+          "path": "sample/quality-learning-pro/character/compact-walk-pivot-drift/frame-03.png",
+          "pngSha256": "b24b693193fa0f23b6a3e60ae0c677aa86b28d981cd7c5cd69909a90e29fa2e1",
+          "rgbaSha256": "bba69c5c4d8573c37f140be0b20fa09f9eb0fc3c3a6deb991f05ae2b505386eb",
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#345a58",
+          "#40363a",
+          "#44363a",
+          "#4e3c39",
+          "#535e75",
+          "#56846b",
+          "#634333",
+          "#79553e",
+          "#87ac7d",
+          "#b87a63",
+          "#c0ce9a",
+          "#e1ae7c",
+          "#f5c78b"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "pivotAlignment": {
+          "passed": false,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/compact-walk-pivot-drift/evidence.json",
+            "sha256": "2615aa3f878665d2ea23114819beaa65308c6d9240ec9fb02f4d56e8b4aad1a9"
+          }
+        },
+        "frameSemantics": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/compact-walk-pivot-drift/evidence.json",
+            "sha256": "2615aa3f878665d2ea23114819beaa65308c6d9240ec9fb02f4d56e8b4aad1a9"
+          }
+        }
+      }
+    },
+    {
+      "id": "compact-walk-wrong-timing",
+      "category": "animation",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "producerId": "spriteforge-native-corpus",
+      "role": "train",
+      "source": {
+        "path": "sample/character-profile-motion-pro/motion/compact-1x1-motion.spriteforge",
+        "sha256": "2a7342530c2990b2ee2094190c8c4b4e1cb81c52745f3f37ac1a676a621c55cc",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-PROFILE-MOTION-PRO.az.md",
+          "sha256": "471c42ab9af38b2b64165bfffbabb326c59462bd56767c634d82b97e07ede71c"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/character/compact-walk-wrong-timing/frame-00.png",
+          "pngSha256": "ce0c87997c898c1d59097de799e343bb914efe0c50ceee8c5eb710b5c0365b75",
+          "rgbaSha256": "89ff46167e28fbd6c551a0ef0d2c3dad683f784bf0bea78da6b0bbf6366627f9",
+          "width": 16,
+          "height": 16
+        },
+        {
+          "path": "sample/quality-learning-pro/character/compact-walk-wrong-timing/frame-01.png",
+          "pngSha256": "e1512377ce2c903ccd468c2318ad298dca2cb043a87b89a41c82a644ee3dd2af",
+          "rgbaSha256": "3ca177af1e49ec73e1d616685742f206c6d13dc645605a390073bac3a6b6c710",
+          "width": 16,
+          "height": 16
+        },
+        {
+          "path": "sample/quality-learning-pro/character/compact-walk-wrong-timing/frame-02.png",
+          "pngSha256": "178880359f5f0d79fd8c1202f872bf84d322069b36ee4387550b6eb8e5d834bc",
+          "rgbaSha256": "3d54d069f6dd60a7ab7c27291fcd6214d63e3d3a67c3cbe49a9b0f79622d9560",
+          "width": 16,
+          "height": 16
+        },
+        {
+          "path": "sample/quality-learning-pro/character/compact-walk-wrong-timing/frame-03.png",
+          "pngSha256": "b24b693193fa0f23b6a3e60ae0c677aa86b28d981cd7c5cd69909a90e29fa2e1",
+          "rgbaSha256": "bba69c5c4d8573c37f140be0b20fa09f9eb0fc3c3a6deb991f05ae2b505386eb",
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#345a58",
+          "#40363a",
+          "#44363a",
+          "#4e3c39",
+          "#535e75",
+          "#56846b",
+          "#634333",
+          "#79553e",
+          "#87ac7d",
+          "#b87a63",
+          "#c0ce9a",
+          "#e1ae7c",
+          "#f5c78b"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "pivotAlignment": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/compact-walk-wrong-timing/evidence.json",
+            "sha256": "e1168339c03612f22e6dce8fc7a64abdda46c8ede31ae76511ed060b5f3d89af"
+          }
+        },
+        "frameSemantics": {
+          "passed": false,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/compact-walk-wrong-timing/evidence.json",
+            "sha256": "e1168339c03612f22e6dce8fc7a64abdda46c8ede31ae76511ed060b5f3d89af"
+          }
+        }
+      }
+    },
+    {
+      "id": "env-building-alder-market-house",
+      "category": "building",
+      "familyId": "modular-town",
+      "groupId": "env-objects",
+      "producerId": "spriteforge-native-fixture",
+      "role": "train",
+      "source": {
+        "path": "sample/asset-production-pro/pilot21-town-buildings/alder-market-house.png",
+        "sha256": "34b402d0667e6168250417fedc9c09a2b88c4aa49c3546700d1cb10385d6e256",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "scripts/fixtures/asset-production/replay-pilot21-town-buildings.js",
+          "sha256": "d543402b626ecb592b272d3257f60bf5ccac389eda593108ffd00df158f793a5"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/asset-production-pro/pilot21-town-buildings/alder-market-house.png",
+          "pngSha256": "34b402d0667e6168250417fedc9c09a2b88c4aa49c3546700d1cb10385d6e256",
+          "rgbaSha256": "8ecd3d95def19a0f460e137e2d8e96f042d9ec2149e958356ad2ef4a8299f774",
+          "width": 119,
+          "height": 93
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#68845a",
+          "#a68a6b",
+          "#638057",
+          "#6d895d",
+          "#6e895d",
+          "#647f57",
+          "#355343",
+          "#7d9b5a",
+          "#60824f",
+          "#a26e53",
+          "#456748",
+          "#ceb18c",
+          "#6c4a42",
+          "#988c75",
+          "#37483b",
+          "#725740",
+          "#895b49",
+          "#7c9765",
+          "#5b4435",
+          "#514035",
+          "#b58c5e",
+          "#706b5d",
+          "#a5b56f",
+          "#947252",
+          "#45694b",
+          "#af9272",
+          "#3a4c3c",
+          "#28483d",
+          "#8d6849",
+          "#607953",
+          "#9d8163",
+          "#5b7d50",
+          "#506f4f",
+          "#49372f",
+          "#5c7652",
+          "#53664c",
+          "#b48261",
+          "#4a3c35",
+          "#947153",
+          "#a3876a",
+          "#6b503e",
+          "#b18a63",
+          "#b7a58a",
+          "#4d5942",
+          "#795a43",
+          "#c49371",
+          "#5f7952",
+          "#514339",
+          "#c28e66",
+          "#503c42",
+          "#b18a64",
+          "#365b43",
+          "#94775c",
+          "#ab755d",
+          "#342a32",
+          "#b88c63",
+          "#596d4d",
+          "#241c32",
+          "#775a44",
+          "#6b6870",
+          "#3c4d4d",
+          "#a97b56",
+          "#63827b",
+          "#373b36",
+          "#4b5854",
+          "#51505b",
+          "#9a7150",
+          "#865e50",
+          "#8a8580",
+          "#ada49a",
+          "#5d5143",
+          "#6f503b",
+          "#4f3d32",
+          "#624b3f",
+          "#b49b57",
+          "#cda374",
+          "#68493f",
+          "#d0ac80",
+          "#9bb278",
+          "#91a16c",
+          "#b69a78",
+          "#738d62",
+          "#856148",
+          "#e2ccb0",
+          "#d2a578",
+          "#596b46",
+          "#d2b86d",
+          "#50483d",
+          "#b19a7e",
+          "#385540",
+          "#424b43",
+          "#906b4c",
+          "#795b43",
+          "#6c6755",
+          "#b07860",
+          "#b6a083",
+          "#debc8b",
+          "#526743",
+          "#324723",
+          "#795344",
+          "#8b8879",
+          "#4c4735",
+          "#684c39",
+          "#3e6548",
+          "#79553f",
+          "#8e8a80",
+          "#d1c5b0",
+          "#4b6b49",
+          "#b29472",
+          "#d8cdb7",
+          "#54303a",
+          "#5a4638",
+          "#a3b6a0",
+          "#401e09",
+          "#624933",
+          "#788178",
+          "#895039",
+          "#7d7c58",
+          "#75533e",
+          "#a07c51",
+          "#aeb39d",
+          "#e0b969",
+          "#859a76",
+          "#996055",
+          "#b7cca8",
+          "#e7cd89",
+          "#61544a",
+          "#cba779",
+          "#ceaa7f",
+          "#ecc89d",
+          "#486445",
+          "#d9a36a",
+          "#94634f",
+          "#9f9a88",
+          "#bf8066",
+          "#c8a478",
+          "#ffce58",
+          "#87a566",
+          "#a88671",
+          "#b18b52",
+          "#b2a99a",
+          "#bc7447",
+          "#4c5440",
+          "#c7a06a",
+          "#796c53",
+          "#58804d",
+          "#638254",
+          "#e3c296",
+          "#f07f60",
+          "#f1d79a",
+          "#fff5de"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "silhouetteReadability": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-building-alder-market-house.json",
+            "sha256": "991f3b8b6b984b044cd5d7962514e99e0d7bb32a63f8e252f733571ab7ebb3b7"
+          }
+        },
+        "scaleConsistency": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-building-alder-market-house.json",
+            "sha256": "991f3b8b6b984b044cd5d7962514e99e0d7bb32a63f8e252f733571ab7ebb3b7"
+          }
+        },
+        "materialConsistency": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-building-alder-market-house.json",
+            "sha256": "991f3b8b6b984b044cd5d7962514e99e0d7bb32a63f8e252f733571ab7ebb3b7"
+          }
+        },
+        "grounding": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-building-alder-market-house.json",
+            "sha256": "991f3b8b6b984b044cd5d7962514e99e0d7bb32a63f8e252f733571ab7ebb3b7"
+          }
+        }
+      }
+    },
+    {
+      "id": "env-building-meadow-storehouse",
+      "category": "building",
+      "familyId": "modular-town",
+      "groupId": "env-objects",
+      "producerId": "spriteforge-native-fixture",
+      "role": "train",
+      "source": {
+        "path": "sample/asset-production-pro/pilot21-town-buildings/meadow-storehouse.png",
+        "sha256": "16519c499aac66dccc6b6363bc3436a6f1c9a9bcbfa2ced2b34531ad8557090d",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "scripts/fixtures/asset-production/replay-pilot21-town-buildings.js",
+          "sha256": "d543402b626ecb592b272d3257f60bf5ccac389eda593108ffd00df158f793a5"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/asset-production-pro/pilot21-town-buildings/meadow-storehouse.png",
+          "pngSha256": "16519c499aac66dccc6b6363bc3436a6f1c9a9bcbfa2ced2b34531ad8557090d",
+          "rgbaSha256": "3288713727f4e093d11f93a63a7454c402f3084860da291720ef5dc818b3478d",
+          "width": 137,
+          "height": 94
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#68845a",
+          "#a68a6b",
+          "#638057",
+          "#6d895d",
+          "#6e895d",
+          "#647f57",
+          "#355343",
+          "#7d9b5a",
+          "#60824f",
+          "#a26e53",
+          "#456748",
+          "#ceb18c",
+          "#6c4a42",
+          "#988c75",
+          "#37483b",
+          "#725740",
+          "#895b49",
+          "#7c9765",
+          "#5b4435",
+          "#514035",
+          "#b58c5e",
+          "#706b5d",
+          "#a5b56f",
+          "#947252",
+          "#45694b",
+          "#af9272",
+          "#3a4c3c",
+          "#28483d",
+          "#8d6849",
+          "#607953",
+          "#9d8163",
+          "#5b7d50",
+          "#506f4f",
+          "#49372f",
+          "#5c7652",
+          "#53664c",
+          "#b48261",
+          "#4a3c35",
+          "#947153",
+          "#a3876a",
+          "#6b503e",
+          "#b18a63",
+          "#b7a58a",
+          "#4d5942",
+          "#795a43",
+          "#c49371",
+          "#5f7952",
+          "#514339",
+          "#c28e66",
+          "#503c42",
+          "#b18a64",
+          "#365b43",
+          "#94775c",
+          "#ab755d",
+          "#342a32",
+          "#b88c63",
+          "#596d4d",
+          "#241c32",
+          "#775a44",
+          "#6b6870",
+          "#3c4d4d",
+          "#a97b56",
+          "#63827b",
+          "#373b36",
+          "#4b5854",
+          "#51505b",
+          "#9a7150",
+          "#865e50",
+          "#8a8580",
+          "#ada49a",
+          "#5d5143",
+          "#6f503b",
+          "#4f3d32",
+          "#624b3f",
+          "#b49b57",
+          "#cda374",
+          "#68493f",
+          "#d0ac80",
+          "#9bb278",
+          "#91a16c",
+          "#b69a78",
+          "#738d62",
+          "#856148",
+          "#e2ccb0",
+          "#d2a578",
+          "#596b46",
+          "#d2b86d",
+          "#50483d",
+          "#b19a7e",
+          "#385540",
+          "#424b43",
+          "#906b4c",
+          "#795b43",
+          "#6c6755",
+          "#b07860",
+          "#b6a083",
+          "#debc8b",
+          "#526743",
+          "#324723",
+          "#795344",
+          "#8b8879",
+          "#4c4735",
+          "#684c39",
+          "#3e6548",
+          "#79553f",
+          "#8e8a80",
+          "#d1c5b0",
+          "#4b6b49",
+          "#b29472",
+          "#d8cdb7",
+          "#54303a",
+          "#5a4638",
+          "#a3b6a0",
+          "#401e09",
+          "#624933",
+          "#788178",
+          "#895039",
+          "#7d7c58",
+          "#75533e",
+          "#a07c51",
+          "#aeb39d",
+          "#e0b969",
+          "#859a76",
+          "#996055",
+          "#b7cca8",
+          "#e7cd89",
+          "#61544a",
+          "#cba779",
+          "#ceaa7f",
+          "#ecc89d",
+          "#486445",
+          "#d9a36a",
+          "#94634f",
+          "#9f9a88",
+          "#bf8066",
+          "#c8a478",
+          "#ffce58",
+          "#87a566",
+          "#a88671",
+          "#b18b52",
+          "#b2a99a",
+          "#bc7447",
+          "#4c5440",
+          "#c7a06a",
+          "#796c53",
+          "#58804d",
+          "#638254",
+          "#e3c296",
+          "#f07f60",
+          "#f1d79a",
+          "#fff5de"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "silhouetteReadability": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-building-meadow-storehouse.json",
+            "sha256": "c231f8ff419fff86bcc010f8c35410cb0563453f8df26b749cbfcf5f6433abf4"
+          }
+        },
+        "scaleConsistency": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-building-meadow-storehouse.json",
+            "sha256": "c231f8ff419fff86bcc010f8c35410cb0563453f8df26b749cbfcf5f6433abf4"
+          }
+        },
+        "materialConsistency": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-building-meadow-storehouse.json",
+            "sha256": "c231f8ff419fff86bcc010f8c35410cb0563453f8df26b749cbfcf5f6433abf4"
+          }
+        },
+        "grounding": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-building-meadow-storehouse.json",
+            "sha256": "c231f8ff419fff86bcc010f8c35410cb0563453f8df26b749cbfcf5f6433abf4"
+          }
+        }
+      }
+    },
+    {
+      "id": "env-building-willow-lane-cottage",
+      "category": "building",
+      "familyId": "modular-town",
+      "groupId": "env-objects",
+      "producerId": "spriteforge-native-fixture",
+      "role": "train",
+      "source": {
+        "path": "sample/asset-production-pro/pilot21-town-buildings/willow-lane-cottage.png",
+        "sha256": "cf069abdfc70b8c30fc442aa725be748802cd88d0b5acbce86aac8307ef3e450",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "scripts/fixtures/asset-production/replay-pilot21-town-buildings.js",
+          "sha256": "d543402b626ecb592b272d3257f60bf5ccac389eda593108ffd00df158f793a5"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/asset-production-pro/pilot21-town-buildings/willow-lane-cottage.png",
+          "pngSha256": "cf069abdfc70b8c30fc442aa725be748802cd88d0b5acbce86aac8307ef3e450",
+          "rgbaSha256": "d3f772fa1a96af97ae5688d09c31cb0f7f43fcd7164fe863398c61e0736a113e",
+          "width": 107,
+          "height": 82
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#68845a",
+          "#a68a6b",
+          "#638057",
+          "#6d895d",
+          "#6e895d",
+          "#647f57",
+          "#355343",
+          "#7d9b5a",
+          "#60824f",
+          "#a26e53",
+          "#456748",
+          "#ceb18c",
+          "#6c4a42",
+          "#988c75",
+          "#37483b",
+          "#725740",
+          "#895b49",
+          "#7c9765",
+          "#5b4435",
+          "#514035",
+          "#b58c5e",
+          "#706b5d",
+          "#a5b56f",
+          "#947252",
+          "#45694b",
+          "#af9272",
+          "#3a4c3c",
+          "#28483d",
+          "#8d6849",
+          "#607953",
+          "#9d8163",
+          "#5b7d50",
+          "#506f4f",
+          "#49372f",
+          "#5c7652",
+          "#53664c",
+          "#b48261",
+          "#4a3c35",
+          "#947153",
+          "#a3876a",
+          "#6b503e",
+          "#b18a63",
+          "#b7a58a",
+          "#4d5942",
+          "#795a43",
+          "#c49371",
+          "#5f7952",
+          "#514339",
+          "#c28e66",
+          "#503c42",
+          "#b18a64",
+          "#365b43",
+          "#94775c",
+          "#ab755d",
+          "#342a32",
+          "#b88c63",
+          "#596d4d",
+          "#241c32",
+          "#775a44",
+          "#6b6870",
+          "#3c4d4d",
+          "#a97b56",
+          "#63827b",
+          "#373b36",
+          "#4b5854",
+          "#51505b",
+          "#9a7150",
+          "#865e50",
+          "#8a8580",
+          "#ada49a",
+          "#5d5143",
+          "#6f503b",
+          "#4f3d32",
+          "#624b3f",
+          "#b49b57",
+          "#cda374",
+          "#68493f",
+          "#d0ac80",
+          "#9bb278",
+          "#91a16c",
+          "#b69a78",
+          "#738d62",
+          "#856148",
+          "#e2ccb0",
+          "#d2a578",
+          "#596b46",
+          "#d2b86d",
+          "#50483d",
+          "#b19a7e",
+          "#385540",
+          "#424b43",
+          "#906b4c",
+          "#795b43",
+          "#6c6755",
+          "#b07860",
+          "#b6a083",
+          "#debc8b",
+          "#526743",
+          "#324723",
+          "#795344",
+          "#8b8879",
+          "#4c4735",
+          "#684c39",
+          "#3e6548",
+          "#79553f",
+          "#8e8a80",
+          "#d1c5b0",
+          "#4b6b49",
+          "#b29472",
+          "#d8cdb7",
+          "#54303a",
+          "#5a4638",
+          "#a3b6a0",
+          "#401e09",
+          "#624933",
+          "#788178",
+          "#895039",
+          "#7d7c58",
+          "#75533e",
+          "#a07c51",
+          "#aeb39d",
+          "#e0b969",
+          "#859a76",
+          "#996055",
+          "#b7cca8",
+          "#e7cd89",
+          "#61544a",
+          "#cba779",
+          "#ceaa7f",
+          "#ecc89d",
+          "#486445",
+          "#d9a36a",
+          "#94634f",
+          "#9f9a88",
+          "#bf8066",
+          "#c8a478",
+          "#ffce58",
+          "#87a566",
+          "#a88671",
+          "#b18b52",
+          "#b2a99a",
+          "#bc7447",
+          "#4c5440",
+          "#c7a06a",
+          "#796c53",
+          "#58804d",
+          "#638254",
+          "#e3c296",
+          "#f07f60",
+          "#f1d79a",
+          "#fff5de"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "silhouetteReadability": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-building-willow-lane-cottage.json",
+            "sha256": "a7d70d8b8535a2c3275e5f83d29426ccbf6be4ce77d6a9f4b540510b9d40bbc4"
+          }
+        },
+        "scaleConsistency": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-building-willow-lane-cottage.json",
+            "sha256": "a7d70d8b8535a2c3275e5f83d29426ccbf6be4ce77d6a9f4b540510b9d40bbc4"
+          }
+        },
+        "materialConsistency": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-building-willow-lane-cottage.json",
+            "sha256": "a7d70d8b8535a2c3275e5f83d29426ccbf6be4ce77d6a9f4b540510b9d40bbc4"
+          }
+        },
+        "grounding": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-building-willow-lane-cottage.json",
+            "sha256": "a7d70d8b8535a2c3275e5f83d29426ccbf6be4ce77d6a9f4b540510b9d40bbc4"
+          }
+        }
+      }
+    },
+    {
+      "id": "env-native-rock",
+      "category": "prop",
+      "familyId": "rock",
+      "groupId": "env-objects",
+      "producerId": "spriteforge-native-fixture",
+      "role": "train",
+      "source": {
+        "path": "sample/nature-pro/rock.png",
+        "sha256": "2eb3ba9adf42482f7b3f097d2773c374a63442830e4524ac5cdd0327c7b43609",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "sample/nature-pro/README.md",
+          "sha256": "51e676e823d8a750a8d206fddbf0f3b058d01c3d4516f575491b6c88ec95c0dc"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/nature-pro/rock.png",
+          "pngSha256": "2eb3ba9adf42482f7b3f097d2773c374a63442830e4524ac5cdd0327c7b43609",
+          "rgbaSha256": "937797c95c3902932d2424a7d039f17baaa8e40e972e631de52669c6db172536",
+          "width": 40,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#342a32",
+          "#503c42",
+          "#694936",
+          "#896047",
+          "#b47b52",
+          "#d9a36a",
+          "#eac58a",
+          "#51505b",
+          "#6b6870",
+          "#8a8580",
+          "#ada49a",
+          "#d1c5b0",
+          "#28483d",
+          "#3e6548",
+          "#58804d",
+          "#79a15a",
+          "#a9bc72"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "silhouetteReadability": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-native-rock.json",
+            "sha256": "441f949132b4b3cf97379795af8fd54f4a8c4c066750ae69729b43e0bfeef030"
+          }
+        },
+        "scaleConsistency": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-native-rock.json",
+            "sha256": "441f949132b4b3cf97379795af8fd54f4a8c4c066750ae69729b43e0bfeef030"
+          }
+        },
+        "materialConsistency": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-native-rock.json",
+            "sha256": "441f949132b4b3cf97379795af8fd54f4a8c4c066750ae69729b43e0bfeef030"
+          }
+        },
+        "grounding": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-native-rock.json",
+            "sha256": "441f949132b4b3cf97379795af8fd54f4a8c4c066750ae69729b43e0bfeef030"
+          }
+        }
+      }
+    },
+    {
+      "id": "env-native-tree",
+      "category": "vegetation",
+      "familyId": "tree",
+      "groupId": "env-objects",
+      "producerId": "spriteforge-native-fixture",
+      "role": "train",
+      "source": {
+        "path": "sample/nature-pro/tree.png",
+        "sha256": "bc1d546023aaeef0f4cea4f154aaaafb37d461edb3ca1bc5fb3ea28fdda17c43",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "sample/nature-pro/README.md",
+          "sha256": "51e676e823d8a750a8d206fddbf0f3b058d01c3d4516f575491b6c88ec95c0dc"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/nature-pro/tree.png",
+          "pngSha256": "bc1d546023aaeef0f4cea4f154aaaafb37d461edb3ca1bc5fb3ea28fdda17c43",
+          "rgbaSha256": "29c153a50cfd7f9b57e33a8dac2682cb324f7c72712a6f5a7e2ff8d80d68f2a6",
+          "width": 64,
+          "height": 80
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#342a32",
+          "#503c42",
+          "#694936",
+          "#896047",
+          "#b47b52",
+          "#d9a36a",
+          "#eac58a",
+          "#51505b",
+          "#6b6870",
+          "#8a8580",
+          "#ada49a",
+          "#d1c5b0",
+          "#28483d",
+          "#3e6548",
+          "#58804d",
+          "#79a15a",
+          "#a9bc72"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "silhouetteReadability": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-native-tree.json",
+            "sha256": "b80d59b9fd31ea3762739a90bba0a11a9268f18021b4075f659810a4faf38aa7"
+          }
+        },
+        "scaleConsistency": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-native-tree.json",
+            "sha256": "b80d59b9fd31ea3762739a90bba0a11a9268f18021b4075f659810a4faf38aa7"
+          }
+        },
+        "materialConsistency": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-native-tree.json",
+            "sha256": "b80d59b9fd31ea3762739a90bba0a11a9268f18021b4075f659810a4faf38aa7"
+          }
+        },
+        "grounding": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-native-tree.json",
+            "sha256": "b80d59b9fd31ea3762739a90bba0a11a9268f18021b4075f659810a4faf38aa7"
+          }
+        }
+      }
+    },
+    {
+      "id": "env-soil-sand-primary",
+      "category": "terrain",
+      "familyId": "soil-sand",
+      "groupId": "env-calm-terrain",
+      "producerId": "spriteforge-native-fixture",
+      "role": "train",
+      "source": {
+        "path": "sample/asset-production-pro/pilot11-quiet-materials/soil-sand-large-primary.png",
+        "sha256": "403946ed3ca3f0abdbf53467045367d3fab44d197e48101d489e6fe242866e70",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/README.md",
+          "sha256": "7bb3d7047bb9719fee9516be522adfe9320e7d4a9dd940a2801f720d775517ca"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/quiet-soil-a.png",
+          "pngSha256": "82027ef9783398917e01484e6a28c89c950823a086cb6e9582d863fe52f0c849",
+          "rgbaSha256": "9aa1c96e83246387575e53604d1163dc3808c4aa430ac8e91c9aeb62f42fb2c5",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/quiet-sand-a.png",
+          "pngSha256": "b17cc2b42cb87c43d43a200bdb87a9c258413390eb394785c33b006ab2e95f8a",
+          "rgbaSha256": "e8a044937b3907bd86f967947f67563cf8bfcce7f76002b73f29fc8b447d2609",
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#c7ad88",
+          "#bfa581",
+          "#cdb593",
+          "#b69a78",
+          "#94775c",
+          "#8d7057",
+          "#9d8163",
+          "#826b54",
+          "#a68a6b"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "seamContinuity": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-soil-sand-primary.json",
+            "sha256": "6ab72b38c7a592021006cc0d7beea63d49d7cefbe91e2fda5d1cb54a64c8d937"
+          }
+        },
+        "transitionValidity": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-soil-sand-primary.json",
+            "sha256": "6ab72b38c7a592021006cc0d7beea63d49d7cefbe91e2fda5d1cb54a64c8d937"
+          }
+        },
+        "textureRepetition": {
+          "passed": false,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-soil-sand-primary.json",
+            "sha256": "6ab72b38c7a592021006cc0d7beea63d49d7cefbe91e2fda5d1cb54a64c8d937"
+          }
+        }
+      }
+    },
+    {
+      "id": "env-soil-sand-varied",
+      "category": "terrain",
+      "familyId": "soil-sand",
+      "groupId": "env-calm-terrain",
+      "producerId": "spriteforge-native-fixture",
+      "role": "train",
+      "source": {
+        "path": "sample/asset-production-pro/pilot11-quiet-materials/soil-sand-large-varied.png",
+        "sha256": "c07014a9dc875d796b8e957b34c442c95fd8ee6382044c3097d75ea0268e852d",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/README.md",
+          "sha256": "7bb3d7047bb9719fee9516be522adfe9320e7d4a9dd940a2801f720d775517ca"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/quiet-soil-a.png",
+          "pngSha256": "82027ef9783398917e01484e6a28c89c950823a086cb6e9582d863fe52f0c849",
+          "rgbaSha256": "9aa1c96e83246387575e53604d1163dc3808c4aa430ac8e91c9aeb62f42fb2c5",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/quiet-soil-b.png",
+          "pngSha256": "1e99184d2bb66946e6c3cb10bf4bce69f478d1db6af85cf8a47701a85782c81d",
+          "rgbaSha256": "f9372438a61f66a8af1afbf34203a5adce0b9dc5f509c91861394defaf70e8ce",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/quiet-sand-a.png",
+          "pngSha256": "b17cc2b42cb87c43d43a200bdb87a9c258413390eb394785c33b006ab2e95f8a",
+          "rgbaSha256": "e8a044937b3907bd86f967947f67563cf8bfcce7f76002b73f29fc8b447d2609",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/quiet-sand-b.png",
+          "pngSha256": "1242444fd370c7ebe99f7a8ed7dffe2ccc2890fbad4ee8e5b1cf12abbc4d9947",
+          "rgbaSha256": "61ee29b68e6a1673280bc5908d34648a3edfffe8ed67343d244f32a549ae8849",
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#c7ad88",
+          "#bfa581",
+          "#cdb593",
+          "#b69a78",
+          "#94775c",
+          "#8d7057",
+          "#9d8163",
+          "#826b54",
+          "#a68a6b"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "seamContinuity": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-soil-sand-varied.json",
+            "sha256": "1c1dcaf92b511df631c437d041aa4ca8b0da2bcaa7e5e400d2c49833b8310152"
+          }
+        },
+        "transitionValidity": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-soil-sand-varied.json",
+            "sha256": "1c1dcaf92b511df631c437d041aa4ca8b0da2bcaa7e5e400d2c49833b8310152"
+          }
+        },
+        "textureRepetition": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-soil-sand-varied.json",
+            "sha256": "1c1dcaf92b511df631c437d041aa4ca8b0da2bcaa7e5e400d2c49833b8310152"
+          }
+        }
+      }
+    },
+    {
+      "id": "env-stone-gravel-noise-control",
+      "category": "terrain",
+      "familyId": "stone-gravel",
+      "groupId": "env-calm-terrain",
+      "producerId": "spriteforge-native-fixture",
+      "role": "train",
+      "source": {
+        "path": "sample/asset-production-pro/pilot11-quiet-materials/stone-gravel-large-varied.png",
+        "sha256": "aa6e237956c8b2a9bb1e838aefc58b79d88ae7ab8ae7f45c3b21223d937c5c79",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/README.md",
+          "sha256": "7bb3d7047bb9719fee9516be522adfe9320e7d4a9dd940a2801f720d775517ca"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/environment/env-stone-gravel-noise-control-0-0.png",
+          "pngSha256": "344bb2166d765fe8df38ac174d890902e1ed09ebfe16d2bd61753c3836c622d2",
+          "rgbaSha256": "53a4b1a45253dc2dc83d103f8652d2315f70482ba3a38dc54e46adcc19b24998",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "sample/quality-learning-pro/environment/env-stone-gravel-noise-control-512-0.png",
+          "pngSha256": "a51b8e4e7b3df37b34ac67da80b8284ce2c13a39e83197ec0ed31192236cb675",
+          "rgbaSha256": "84a8a98f167cb0c65028f42e4fe22d164441f816f7c23ed2514261a28c23bc94",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "sample/quality-learning-pro/environment/env-stone-gravel-noise-control-0-512.png",
+          "pngSha256": "28f5cc719637c0c2d2d165f9b9bb4037b866ab38ed1fc618668cb65c7c55d405",
+          "rgbaSha256": "e9f33516b37c61395cd92a44555916723fcb9047a303619aca2543e2f4aba024",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "sample/quality-learning-pro/environment/env-stone-gravel-noise-control-512-512.png",
+          "pngSha256": "ef767e7bc5b1e5ebe9c7542c7f46141f3af8c10ac692cfe45a4601f1b1d9a1c1",
+          "rgbaSha256": "a78433a6da2846b6fb6578605336a8c89dbb0557353d0f1925aae0db4b1f8918",
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#8d9485",
+          "#858d7f",
+          "#9aa18e",
+          "#777e70",
+          "#a3a997",
+          "#a49882",
+          "#9b907b",
+          "#aea189",
+          "#8d816f",
+          "#b7aa92"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "seamContinuity": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-stone-gravel-noise-control.json",
+            "sha256": "4f342305156aff1c8b7b5817208e4411c9d24f951f1a43b097bebdb7610798a0"
+          }
+        },
+        "transitionValidity": {
+          "passed": false,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-stone-gravel-noise-control.json",
+            "sha256": "4f342305156aff1c8b7b5817208e4411c9d24f951f1a43b097bebdb7610798a0"
+          }
+        },
+        "textureRepetition": {
+          "passed": false,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-stone-gravel-noise-control.json",
+            "sha256": "4f342305156aff1c8b7b5817208e4411c9d24f951f1a43b097bebdb7610798a0"
+          }
+        }
+      }
+    },
+    {
+      "id": "env-stone-gravel-primary",
+      "category": "terrain",
+      "familyId": "stone-gravel",
+      "groupId": "env-calm-terrain",
+      "producerId": "spriteforge-native-fixture",
+      "role": "train",
+      "source": {
+        "path": "sample/asset-production-pro/pilot11-quiet-materials/stone-gravel-large-primary.png",
+        "sha256": "4df2c0af8932383e4c463ac26d8b1f2f700985fc9e06520e98da793adc4c09a0",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/README.md",
+          "sha256": "7bb3d7047bb9719fee9516be522adfe9320e7d4a9dd940a2801f720d775517ca"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/quiet-stone-a.png",
+          "pngSha256": "a40dc0f40f035c90b6c04ee117e41d248ff77fa9182fa35cd169cf69d6b2664c",
+          "rgbaSha256": "c7ba4c598182d46da984cfe442bf1295e89be19a0b5962a0aa67be1d8b702f3d",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/quiet-gravel-a.png",
+          "pngSha256": "6b86e6194349f767a047edea3092d05350ddeac312f831deaba46179c5befdb6",
+          "rgbaSha256": "b013014f80071d37e1256b677c73caa8aad5766bea9931058a6823577b83c8f6",
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#8d9485",
+          "#858d7f",
+          "#9aa18e",
+          "#777e70",
+          "#a3a997",
+          "#a49882",
+          "#9b907b",
+          "#aea189",
+          "#8d816f",
+          "#b7aa92"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "seamContinuity": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-stone-gravel-primary.json",
+            "sha256": "627213f9e1b9fcad7b90c4365f93f67a9884e384bd53869dcb25a77015b74974"
+          }
+        },
+        "transitionValidity": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-stone-gravel-primary.json",
+            "sha256": "627213f9e1b9fcad7b90c4365f93f67a9884e384bd53869dcb25a77015b74974"
+          }
+        },
+        "textureRepetition": {
+          "passed": false,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-stone-gravel-primary.json",
+            "sha256": "627213f9e1b9fcad7b90c4365f93f67a9884e384bd53869dcb25a77015b74974"
+          }
+        }
+      }
+    },
+    {
+      "id": "env-stone-gravel-varied",
+      "category": "terrain",
+      "familyId": "stone-gravel",
+      "groupId": "env-calm-terrain",
+      "producerId": "spriteforge-native-fixture",
+      "role": "train",
+      "source": {
+        "path": "sample/asset-production-pro/pilot11-quiet-materials/stone-gravel-large-varied.png",
+        "sha256": "aa6e237956c8b2a9bb1e838aefc58b79d88ae7ab8ae7f45c3b21223d937c5c79",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/README.md",
+          "sha256": "7bb3d7047bb9719fee9516be522adfe9320e7d4a9dd940a2801f720d775517ca"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/quiet-stone-a.png",
+          "pngSha256": "a40dc0f40f035c90b6c04ee117e41d248ff77fa9182fa35cd169cf69d6b2664c",
+          "rgbaSha256": "c7ba4c598182d46da984cfe442bf1295e89be19a0b5962a0aa67be1d8b702f3d",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/quiet-stone-b.png",
+          "pngSha256": "4351284e2b6727cfd86c2413aa7d4260bd64eb1732817c8eac14ac59611a4a26",
+          "rgbaSha256": "517941dc6418dea1edf706c4960b87b73f15825c2eff590d0ed56494d91b7c0d",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/quiet-gravel-a.png",
+          "pngSha256": "6b86e6194349f767a047edea3092d05350ddeac312f831deaba46179c5befdb6",
+          "rgbaSha256": "b013014f80071d37e1256b677c73caa8aad5766bea9931058a6823577b83c8f6",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/asset-production-pro/pilot11-quiet-materials/quiet-gravel-b.png",
+          "pngSha256": "7e0fd82cfe6270ddc46b5100988df12a22f5adc8be857e6fdd82a7cf81089395",
+          "rgbaSha256": "512afac79a7f97d6387653213a73df2d3d05384d6e775a60a71750aacfff3148",
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#8d9485",
+          "#858d7f",
+          "#9aa18e",
+          "#777e70",
+          "#a3a997",
+          "#a49882",
+          "#9b907b",
+          "#aea189",
+          "#8d816f",
+          "#b7aa92"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "seamContinuity": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-stone-gravel-varied.json",
+            "sha256": "04e81bf67abb8e7192c116c4b1345452c4785c9e1e8ee525ad076e561765b8fc"
+          }
+        },
+        "transitionValidity": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-stone-gravel-varied.json",
+            "sha256": "04e81bf67abb8e7192c116c4b1345452c4785c9e1e8ee525ad076e561765b8fc"
+          }
+        },
+        "textureRepetition": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/environment/env-stone-gravel-varied.json",
+            "sha256": "04e81bf67abb8e7192c116c4b1345452c4785c9e1e8ee525ad076e561765b8fc"
+          }
+        }
+      }
+    },
+    {
+      "id": "orc-neutral-duplicate-direction",
+      "category": "character",
+      "groupId": "broad-native-orc",
+      "familyId": "broad-native-orc",
+      "producerId": "spriteforge-native-corpus",
+      "role": "test",
+      "source": {
+        "path": "sample/character-archetype-pro/orc/orc.spriteforge",
+        "sha256": "8fc8b6659a67c8c890ff89c95d5f911c917b2651878eb928493622b91587409e",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-ARCHETYPE-PRO.az.md",
+          "sha256": "113507b2ec1b07890f590d8b25b0e033c2013691c4bf5b05911e19997f92affe"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/character/orc-neutral-duplicate-direction/frame-00.png",
+          "pngSha256": "71cc3043d8bc916f31c976716f88d1724bcf884610d38a272fbea4696b16e10a",
+          "rgbaSha256": "35141291c584e327b95c36d0c6b47ffc785c0c6028892e1c3b908baa5df4357a",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-neutral-duplicate-direction/frame-01.png",
+          "pngSha256": "6e7950804b1af463f10b37896701b00f50136c675ee96da01226e969fec03681",
+          "rgbaSha256": "3575c8d8c9d8125fb51cf0b4ab0b5173e5fcf180c0e919b80188862a3656aaa5",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-neutral-duplicate-direction/frame-02.png",
+          "pngSha256": "546708b161e3837a3eecda4bc04a8e1bcda92d48c7f0bffd79f17241e63159e0",
+          "rgbaSha256": "83903bef32c0685867809a72b3b0adc3f6a85c5bbaa8c30d95974e7ade84ca33",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-neutral-duplicate-direction/frame-03.png",
+          "pngSha256": "159e3142d46152bcb86d9f778698fed22c85e4c9608814eed0fa886009b214b1",
+          "rgbaSha256": "8c92a0cc224f3e89e8dd57c50724e60f2fbdb1a86905d674df10071f0fe71293",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-neutral-duplicate-direction/frame-04.png",
+          "pngSha256": "d1787313408fff2d021a048238e46cfe79e638efc7ed7b5c1e9fa00c62d87b25",
+          "rgbaSha256": "9d4961c7eda6fad04b2ba6c74dcfae7b56234c8ef16a7c24cbffb32c23c2dd8e",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-neutral-duplicate-direction/frame-05.png",
+          "pngSha256": "9ad0fdf491b8ce58e0260e60194b6e455e5275346275c7ce17837a7e3489c45b",
+          "rgbaSha256": "fdbddfee9bf88795290a7822fa15bf75ba451785e6b012b9d6e817299025d366",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-neutral-duplicate-direction/frame-06.png",
+          "pngSha256": "546708b161e3837a3eecda4bc04a8e1bcda92d48c7f0bffd79f17241e63159e0",
+          "rgbaSha256": "83903bef32c0685867809a72b3b0adc3f6a85c5bbaa8c30d95974e7ade84ca33",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-neutral-duplicate-direction/frame-07.png",
+          "pngSha256": "fc1ebf8e165ff8588a053214c585605bba049bf49094bae573097b7032b1791f",
+          "rgbaSha256": "cc364b565130249e4d5d1a2297bf42c6e6346d611c039c0e098c49b8f6de769c",
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#342a32",
+          "#392a3d",
+          "#39445b",
+          "#3e593f",
+          "#475442",
+          "#493238",
+          "#4e3c39",
+          "#535e75",
+          "#61754b",
+          "#634039",
+          "#6c8a54",
+          "#75829b",
+          "#805636",
+          "#81a35f",
+          "#98614c",
+          "#a57b4d",
+          "#aec17b",
+          "#bc8561",
+          "#c08b5e",
+          "#d8bd72",
+          "#e7d6b2"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "silhouetteReadability": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orc-neutral-duplicate-direction/evidence.json",
+            "sha256": "8949eaab67af3080d0e1a02c7058a82efd083b035e620ab5be16de4eb0257644"
+          }
+        },
+        "pivotAlignment": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orc-neutral-duplicate-direction/evidence.json",
+            "sha256": "8949eaab67af3080d0e1a02c7058a82efd083b035e620ab5be16de4eb0257644"
+          }
+        },
+        "directionConsistency": {
+          "passed": false,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orc-neutral-duplicate-direction/evidence.json",
+            "sha256": "8949eaab67af3080d0e1a02c7058a82efd083b035e620ab5be16de4eb0257644"
+          }
+        }
+      }
+    },
+    {
+      "id": "orc-neutral-native",
+      "category": "character",
+      "groupId": "broad-native-orc",
+      "familyId": "broad-native-orc",
+      "producerId": "spriteforge-native-corpus",
+      "role": "test",
+      "source": {
+        "path": "sample/character-archetype-pro/orc/orc.spriteforge",
+        "sha256": "8fc8b6659a67c8c890ff89c95d5f911c917b2651878eb928493622b91587409e",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-ARCHETYPE-PRO.az.md",
+          "sha256": "113507b2ec1b07890f590d8b25b0e033c2013691c4bf5b05911e19997f92affe"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/character/orc-neutral-native/frame-00.png",
+          "pngSha256": "71cc3043d8bc916f31c976716f88d1724bcf884610d38a272fbea4696b16e10a",
+          "rgbaSha256": "35141291c584e327b95c36d0c6b47ffc785c0c6028892e1c3b908baa5df4357a",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-neutral-native/frame-01.png",
+          "pngSha256": "6e7950804b1af463f10b37896701b00f50136c675ee96da01226e969fec03681",
+          "rgbaSha256": "3575c8d8c9d8125fb51cf0b4ab0b5173e5fcf180c0e919b80188862a3656aaa5",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-neutral-native/frame-02.png",
+          "pngSha256": "546708b161e3837a3eecda4bc04a8e1bcda92d48c7f0bffd79f17241e63159e0",
+          "rgbaSha256": "83903bef32c0685867809a72b3b0adc3f6a85c5bbaa8c30d95974e7ade84ca33",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-neutral-native/frame-03.png",
+          "pngSha256": "159e3142d46152bcb86d9f778698fed22c85e4c9608814eed0fa886009b214b1",
+          "rgbaSha256": "8c92a0cc224f3e89e8dd57c50724e60f2fbdb1a86905d674df10071f0fe71293",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-neutral-native/frame-04.png",
+          "pngSha256": "d1787313408fff2d021a048238e46cfe79e638efc7ed7b5c1e9fa00c62d87b25",
+          "rgbaSha256": "9d4961c7eda6fad04b2ba6c74dcfae7b56234c8ef16a7c24cbffb32c23c2dd8e",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-neutral-native/frame-05.png",
+          "pngSha256": "9ad0fdf491b8ce58e0260e60194b6e455e5275346275c7ce17837a7e3489c45b",
+          "rgbaSha256": "fdbddfee9bf88795290a7822fa15bf75ba451785e6b012b9d6e817299025d366",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-neutral-native/frame-06.png",
+          "pngSha256": "fa3a035a15960ad0e76b0bd9eee8c0c6ddf799601f6412a2dcdf730d0982bc67",
+          "rgbaSha256": "3793fa762ec32c8837d49920f66de8111b5a186d82f157f4a93303af7613d47f",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-neutral-native/frame-07.png",
+          "pngSha256": "fc1ebf8e165ff8588a053214c585605bba049bf49094bae573097b7032b1791f",
+          "rgbaSha256": "cc364b565130249e4d5d1a2297bf42c6e6346d611c039c0e098c49b8f6de769c",
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#342a32",
+          "#392a3d",
+          "#39445b",
+          "#3e593f",
+          "#475442",
+          "#493238",
+          "#4e3c39",
+          "#535e75",
+          "#61754b",
+          "#634039",
+          "#6c8a54",
+          "#75829b",
+          "#805636",
+          "#81a35f",
+          "#98614c",
+          "#a57b4d",
+          "#aec17b",
+          "#bc8561",
+          "#c08b5e",
+          "#d8bd72",
+          "#e7d6b2"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "silhouetteReadability": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orc-neutral-native/evidence.json",
+            "sha256": "36c70105fa771eb459d477c414e0456fe05b423fe73d8617586ffb84a8d3a924"
+          }
+        },
+        "anatomyConsistency": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orc-neutral-native/evidence.json",
+            "sha256": "36c70105fa771eb459d477c414e0456fe05b423fe73d8617586ffb84a8d3a924"
+          }
+        },
+        "pivotAlignment": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orc-neutral-native/evidence.json",
+            "sha256": "36c70105fa771eb459d477c414e0456fe05b423fe73d8617586ffb84a8d3a924"
+          }
+        },
+        "directionConsistency": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orc-neutral-native/evidence.json",
+            "sha256": "36c70105fa771eb459d477c414e0456fe05b423fe73d8617586ffb84a8d3a924"
+          }
+        }
+      }
+    },
+    {
+      "id": "orc-walk-missing-boots",
+      "category": "animation",
+      "groupId": "broad-native-orc",
+      "familyId": "broad-native-orc",
+      "producerId": "spriteforge-native-corpus",
+      "role": "test",
+      "source": {
+        "path": "sample/character-archetype-pro/orc/orc.spriteforge",
+        "sha256": "8fc8b6659a67c8c890ff89c95d5f911c917b2651878eb928493622b91587409e",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-ARCHETYPE-PRO.az.md",
+          "sha256": "113507b2ec1b07890f590d8b25b0e033c2013691c4bf5b05911e19997f92affe"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-missing-boots/frame-00.png",
+          "pngSha256": "43d6736cbe3f55f299e56dcbbe40dd6dc664f3c706fbd098d6cd9311a4e52e63",
+          "rgbaSha256": "8e8ef9f67da9b32efe6185810219eb865fbbf8fb0ebf97aed4d2798edb61446b",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-missing-boots/frame-01.png",
+          "pngSha256": "47b5c7e74d3ae6ff00cef6fa2b8daf96212821769381e8452119c7ed34881a65",
+          "rgbaSha256": "fac4622e8872a3edce8cf7683ce7b5a3e648da4ee7e8bc17931fc5bf9991cc7c",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-missing-boots/frame-02.png",
+          "pngSha256": "8644fe6643a82beee29ebe29655d7c9dfce9195a28b4911575dec360e363f526",
+          "rgbaSha256": "995c25a134bff542977a8aabad0957dfb7fa79fd70514e6cc4ef27453f6f5ce7",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-missing-boots/frame-03.png",
+          "pngSha256": "d7d0ec8d2b96a516de3f156a15ab45e9ec59fc0d3325dff4c3942471cbd59ed2",
+          "rgbaSha256": "669011e1b076ec7e9f45e17cd33e28e1484e46e81b3361d055d1617655924749",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-missing-boots/frame-04.png",
+          "pngSha256": "a794f271011ad724eef286118b62bb51c8f947765f98ec4d99e03e6f3950f861",
+          "rgbaSha256": "fa0b2dad5a1feeffc0e6d0d33c3f1bfbfbdcd60c3afe20ca390d8a00fb817998",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-missing-boots/frame-05.png",
+          "pngSha256": "541445e8ee59e92e41ac5c2e43057876d96026d98d0bf5ed6ad30de8fd9e886c",
+          "rgbaSha256": "bc2270a406420e59dbeb5aa49e4664342413c687b6b362bf48fd17dabf049678",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-missing-boots/frame-06.png",
+          "pngSha256": "5dd212981554097182a33c504bd6493e7b07d9cce5b4ee32c2cddb6efae27502",
+          "rgbaSha256": "3f7973a2e994b37a96d7d77e471df1a409afabd933e45bb3fdc366635ddd0627",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-missing-boots/frame-07.png",
+          "pngSha256": "21d091e392bf06f7b5c0bfc3a471865da1fdfbf5e3498701a8a51a2b92ac93d0",
+          "rgbaSha256": "ecc80f3ca3f7d056c67fc38253476e63720f81ec882af5f6fcbc8a1a062c5e5f",
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#342a32",
+          "#392a3d",
+          "#39445b",
+          "#3e593f",
+          "#475442",
+          "#493238",
+          "#4e3c39",
+          "#535e75",
+          "#61754b",
+          "#634039",
+          "#6c8a54",
+          "#75829b",
+          "#805636",
+          "#81a35f",
+          "#98614c",
+          "#a57b4d",
+          "#aec17b",
+          "#bc8561",
+          "#c08b5e",
+          "#e7d6b2"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "motionConsistency": {
+          "passed": false,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orc-walk-missing-boots/evidence.json",
+            "sha256": "8f9975339cca9729378267d393d51484799c2882b97f20986ca57d355ce99908"
+          }
+        },
+        "pivotAlignment": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orc-walk-missing-boots/evidence.json",
+            "sha256": "8f9975339cca9729378267d393d51484799c2882b97f20986ca57d355ce99908"
+          }
+        },
+        "frameSemantics": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orc-walk-missing-boots/evidence.json",
+            "sha256": "8f9975339cca9729378267d393d51484799c2882b97f20986ca57d355ce99908"
+          }
+        },
+        "loopOrTransition": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orc-walk-missing-boots/evidence.json",
+            "sha256": "8f9975339cca9729378267d393d51484799c2882b97f20986ca57d355ce99908"
+          }
+        }
+      }
+    },
+    {
+      "id": "orc-walk-native",
+      "category": "animation",
+      "groupId": "broad-native-orc",
+      "familyId": "broad-native-orc",
+      "producerId": "spriteforge-native-corpus",
+      "role": "test",
+      "source": {
+        "path": "sample/character-archetype-pro/orc/orc.spriteforge",
+        "sha256": "8fc8b6659a67c8c890ff89c95d5f911c917b2651878eb928493622b91587409e",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-ARCHETYPE-PRO.az.md",
+          "sha256": "113507b2ec1b07890f590d8b25b0e033c2013691c4bf5b05911e19997f92affe"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-native/frame-00.png",
+          "pngSha256": "43d6736cbe3f55f299e56dcbbe40dd6dc664f3c706fbd098d6cd9311a4e52e63",
+          "rgbaSha256": "8e8ef9f67da9b32efe6185810219eb865fbbf8fb0ebf97aed4d2798edb61446b",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-native/frame-01.png",
+          "pngSha256": "80d8250d50f60726c6b35518b46b1abf90b178d9084f7832a1e709bb4b1a50e2",
+          "rgbaSha256": "bf614f68f5fb5d82d03f509ecb1948f3b6b68ab4713ded62241faf1fc256351b",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-native/frame-02.png",
+          "pngSha256": "8644fe6643a82beee29ebe29655d7c9dfce9195a28b4911575dec360e363f526",
+          "rgbaSha256": "995c25a134bff542977a8aabad0957dfb7fa79fd70514e6cc4ef27453f6f5ce7",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-native/frame-03.png",
+          "pngSha256": "d7d0ec8d2b96a516de3f156a15ab45e9ec59fc0d3325dff4c3942471cbd59ed2",
+          "rgbaSha256": "669011e1b076ec7e9f45e17cd33e28e1484e46e81b3361d055d1617655924749",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-native/frame-04.png",
+          "pngSha256": "a794f271011ad724eef286118b62bb51c8f947765f98ec4d99e03e6f3950f861",
+          "rgbaSha256": "fa0b2dad5a1feeffc0e6d0d33c3f1bfbfbdcd60c3afe20ca390d8a00fb817998",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-native/frame-05.png",
+          "pngSha256": "541445e8ee59e92e41ac5c2e43057876d96026d98d0bf5ed6ad30de8fd9e886c",
+          "rgbaSha256": "bc2270a406420e59dbeb5aa49e4664342413c687b6b362bf48fd17dabf049678",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-native/frame-06.png",
+          "pngSha256": "5dd212981554097182a33c504bd6493e7b07d9cce5b4ee32c2cddb6efae27502",
+          "rgbaSha256": "3f7973a2e994b37a96d7d77e471df1a409afabd933e45bb3fdc366635ddd0627",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-native/frame-07.png",
+          "pngSha256": "21d091e392bf06f7b5c0bfc3a471865da1fdfbf5e3498701a8a51a2b92ac93d0",
+          "rgbaSha256": "ecc80f3ca3f7d056c67fc38253476e63720f81ec882af5f6fcbc8a1a062c5e5f",
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#342a32",
+          "#392a3d",
+          "#39445b",
+          "#3e593f",
+          "#475442",
+          "#493238",
+          "#4e3c39",
+          "#535e75",
+          "#61754b",
+          "#634039",
+          "#6c8a54",
+          "#75829b",
+          "#805636",
+          "#81a35f",
+          "#98614c",
+          "#a57b4d",
+          "#aec17b",
+          "#bc8561",
+          "#c08b5e",
+          "#e7d6b2"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "pivotAlignment": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orc-walk-native/evidence.json",
+            "sha256": "5b8472fb67e2dcc22f47308c7992031a48556f88aa1a2e3c89a793db15b6ce45"
+          }
+        },
+        "frameSemantics": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orc-walk-native/evidence.json",
+            "sha256": "5b8472fb67e2dcc22f47308c7992031a48556f88aa1a2e3c89a793db15b6ce45"
+          }
+        },
+        "loopOrTransition": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orc-walk-native/evidence.json",
+            "sha256": "5b8472fb67e2dcc22f47308c7992031a48556f88aa1a2e3c89a793db15b6ce45"
+          }
+        }
+      }
+    },
+    {
+      "id": "orc-walk-palette-flicker",
+      "category": "animation",
+      "groupId": "broad-native-orc",
+      "familyId": "broad-native-orc",
+      "producerId": "spriteforge-native-corpus",
+      "role": "test",
+      "source": {
+        "path": "sample/character-archetype-pro/orc/orc.spriteforge",
+        "sha256": "8fc8b6659a67c8c890ff89c95d5f911c917b2651878eb928493622b91587409e",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-ARCHETYPE-PRO.az.md",
+          "sha256": "113507b2ec1b07890f590d8b25b0e033c2013691c4bf5b05911e19997f92affe"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-palette-flicker/frame-00.png",
+          "pngSha256": "43d6736cbe3f55f299e56dcbbe40dd6dc664f3c706fbd098d6cd9311a4e52e63",
+          "rgbaSha256": "8e8ef9f67da9b32efe6185810219eb865fbbf8fb0ebf97aed4d2798edb61446b",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-palette-flicker/frame-01.png",
+          "pngSha256": "b2de85246c3d847d28a2d2ada4c5b11433fd76fad254d035d4f9249495c44ac5",
+          "rgbaSha256": "f68d1f99534d36b2813a70dbcc59c183f0478e474c9786d2a09b101fa50200ff",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-palette-flicker/frame-02.png",
+          "pngSha256": "8644fe6643a82beee29ebe29655d7c9dfce9195a28b4911575dec360e363f526",
+          "rgbaSha256": "995c25a134bff542977a8aabad0957dfb7fa79fd70514e6cc4ef27453f6f5ce7",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-palette-flicker/frame-03.png",
+          "pngSha256": "d7d0ec8d2b96a516de3f156a15ab45e9ec59fc0d3325dff4c3942471cbd59ed2",
+          "rgbaSha256": "669011e1b076ec7e9f45e17cd33e28e1484e46e81b3361d055d1617655924749",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-palette-flicker/frame-04.png",
+          "pngSha256": "a794f271011ad724eef286118b62bb51c8f947765f98ec4d99e03e6f3950f861",
+          "rgbaSha256": "fa0b2dad5a1feeffc0e6d0d33c3f1bfbfbdcd60c3afe20ca390d8a00fb817998",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-palette-flicker/frame-05.png",
+          "pngSha256": "541445e8ee59e92e41ac5c2e43057876d96026d98d0bf5ed6ad30de8fd9e886c",
+          "rgbaSha256": "bc2270a406420e59dbeb5aa49e4664342413c687b6b362bf48fd17dabf049678",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-palette-flicker/frame-06.png",
+          "pngSha256": "5dd212981554097182a33c504bd6493e7b07d9cce5b4ee32c2cddb6efae27502",
+          "rgbaSha256": "3f7973a2e994b37a96d7d77e471df1a409afabd933e45bb3fdc366635ddd0627",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-palette-flicker/frame-07.png",
+          "pngSha256": "21d091e392bf06f7b5c0bfc3a471865da1fdfbf5e3498701a8a51a2b92ac93d0",
+          "rgbaSha256": "ecc80f3ca3f7d056c67fc38253476e63720f81ec882af5f6fcbc8a1a062c5e5f",
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#342a32",
+          "#392a3d",
+          "#39445b",
+          "#3e593f",
+          "#475442",
+          "#493238",
+          "#4e3c39",
+          "#535e75",
+          "#61754b",
+          "#634039",
+          "#6c8a54",
+          "#75829b",
+          "#805636",
+          "#81a35f",
+          "#98614c",
+          "#a57b4d",
+          "#aec17b",
+          "#bc8561",
+          "#c08b5e",
+          "#e7d6b2"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "pivotAlignment": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orc-walk-palette-flicker/evidence.json",
+            "sha256": "c1a5efd1a13d268ca57edb3c0df55a16488db17514d6c0baae3b285e8834e5db"
+          }
+        },
+        "frameSemantics": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orc-walk-palette-flicker/evidence.json",
+            "sha256": "c1a5efd1a13d268ca57edb3c0df55a16488db17514d6c0baae3b285e8834e5db"
+          }
+        },
+        "loopOrTransition": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orc-walk-palette-flicker/evidence.json",
+            "sha256": "c1a5efd1a13d268ca57edb3c0df55a16488db17514d6c0baae3b285e8834e5db"
+          }
+        }
+      }
+    },
+    {
+      "id": "orc-walk-partial-alpha",
+      "category": "animation",
+      "groupId": "broad-native-orc",
+      "familyId": "broad-native-orc",
+      "producerId": "spriteforge-native-corpus",
+      "role": "test",
+      "source": {
+        "path": "sample/character-archetype-pro/orc/orc.spriteforge",
+        "sha256": "8fc8b6659a67c8c890ff89c95d5f911c917b2651878eb928493622b91587409e",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-ARCHETYPE-PRO.az.md",
+          "sha256": "113507b2ec1b07890f590d8b25b0e033c2013691c4bf5b05911e19997f92affe"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-partial-alpha/frame-00.png",
+          "pngSha256": "43d6736cbe3f55f299e56dcbbe40dd6dc664f3c706fbd098d6cd9311a4e52e63",
+          "rgbaSha256": "8e8ef9f67da9b32efe6185810219eb865fbbf8fb0ebf97aed4d2798edb61446b",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-partial-alpha/frame-01.png",
+          "pngSha256": "ace701dfc21ba7eb1d733d161392379a563dc9a384d490a2816f160c22d32cca",
+          "rgbaSha256": "65171156fb153b0b34d9ac32ec712d32fa3952f3a7bd79f54050a17b35957f8a",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-partial-alpha/frame-02.png",
+          "pngSha256": "8644fe6643a82beee29ebe29655d7c9dfce9195a28b4911575dec360e363f526",
+          "rgbaSha256": "995c25a134bff542977a8aabad0957dfb7fa79fd70514e6cc4ef27453f6f5ce7",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-partial-alpha/frame-03.png",
+          "pngSha256": "d7d0ec8d2b96a516de3f156a15ab45e9ec59fc0d3325dff4c3942471cbd59ed2",
+          "rgbaSha256": "669011e1b076ec7e9f45e17cd33e28e1484e46e81b3361d055d1617655924749",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-partial-alpha/frame-04.png",
+          "pngSha256": "a794f271011ad724eef286118b62bb51c8f947765f98ec4d99e03e6f3950f861",
+          "rgbaSha256": "fa0b2dad5a1feeffc0e6d0d33c3f1bfbfbdcd60c3afe20ca390d8a00fb817998",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-partial-alpha/frame-05.png",
+          "pngSha256": "541445e8ee59e92e41ac5c2e43057876d96026d98d0bf5ed6ad30de8fd9e886c",
+          "rgbaSha256": "bc2270a406420e59dbeb5aa49e4664342413c687b6b362bf48fd17dabf049678",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-partial-alpha/frame-06.png",
+          "pngSha256": "5dd212981554097182a33c504bd6493e7b07d9cce5b4ee32c2cddb6efae27502",
+          "rgbaSha256": "3f7973a2e994b37a96d7d77e471df1a409afabd933e45bb3fdc366635ddd0627",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-partial-alpha/frame-07.png",
+          "pngSha256": "21d091e392bf06f7b5c0bfc3a471865da1fdfbf5e3498701a8a51a2b92ac93d0",
+          "rgbaSha256": "ecc80f3ca3f7d056c67fc38253476e63720f81ec882af5f6fcbc8a1a062c5e5f",
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#342a32",
+          "#392a3d",
+          "#39445b",
+          "#3e593f",
+          "#475442",
+          "#493238",
+          "#4e3c39",
+          "#535e75",
+          "#61754b",
+          "#634039",
+          "#6c8a54",
+          "#75829b",
+          "#805636",
+          "#81a35f",
+          "#98614c",
+          "#a57b4d",
+          "#aec17b",
+          "#bc8561",
+          "#c08b5e",
+          "#e7d6b2"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "pivotAlignment": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orc-walk-partial-alpha/evidence.json",
+            "sha256": "c4a9ccaac095d8d1bc2e14d8d8855feec138149a9ad194d58fcf802938f6ef5c"
+          }
+        },
+        "frameSemantics": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orc-walk-partial-alpha/evidence.json",
+            "sha256": "c4a9ccaac095d8d1bc2e14d8d8855feec138149a9ad194d58fcf802938f6ef5c"
+          }
+        },
+        "loopOrTransition": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orc-walk-partial-alpha/evidence.json",
+            "sha256": "c4a9ccaac095d8d1bc2e14d8d8855feec138149a9ad194d58fcf802938f6ef5c"
+          }
+        }
+      }
+    },
+    {
+      "id": "orc-walk-pivot-drift",
+      "category": "animation",
+      "groupId": "broad-native-orc",
+      "familyId": "broad-native-orc",
+      "producerId": "spriteforge-native-corpus",
+      "role": "test",
+      "source": {
+        "path": "sample/character-archetype-pro/orc/orc.spriteforge",
+        "sha256": "8fc8b6659a67c8c890ff89c95d5f911c917b2651878eb928493622b91587409e",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-ARCHETYPE-PRO.az.md",
+          "sha256": "113507b2ec1b07890f590d8b25b0e033c2013691c4bf5b05911e19997f92affe"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-pivot-drift/frame-00.png",
+          "pngSha256": "43d6736cbe3f55f299e56dcbbe40dd6dc664f3c706fbd098d6cd9311a4e52e63",
+          "rgbaSha256": "8e8ef9f67da9b32efe6185810219eb865fbbf8fb0ebf97aed4d2798edb61446b",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-pivot-drift/frame-01.png",
+          "pngSha256": "80d8250d50f60726c6b35518b46b1abf90b178d9084f7832a1e709bb4b1a50e2",
+          "rgbaSha256": "bf614f68f5fb5d82d03f509ecb1948f3b6b68ab4713ded62241faf1fc256351b",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-pivot-drift/frame-02.png",
+          "pngSha256": "8644fe6643a82beee29ebe29655d7c9dfce9195a28b4911575dec360e363f526",
+          "rgbaSha256": "995c25a134bff542977a8aabad0957dfb7fa79fd70514e6cc4ef27453f6f5ce7",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-pivot-drift/frame-03.png",
+          "pngSha256": "d7d0ec8d2b96a516de3f156a15ab45e9ec59fc0d3325dff4c3942471cbd59ed2",
+          "rgbaSha256": "669011e1b076ec7e9f45e17cd33e28e1484e46e81b3361d055d1617655924749",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-pivot-drift/frame-04.png",
+          "pngSha256": "a794f271011ad724eef286118b62bb51c8f947765f98ec4d99e03e6f3950f861",
+          "rgbaSha256": "fa0b2dad5a1feeffc0e6d0d33c3f1bfbfbdcd60c3afe20ca390d8a00fb817998",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-pivot-drift/frame-05.png",
+          "pngSha256": "541445e8ee59e92e41ac5c2e43057876d96026d98d0bf5ed6ad30de8fd9e886c",
+          "rgbaSha256": "bc2270a406420e59dbeb5aa49e4664342413c687b6b362bf48fd17dabf049678",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-pivot-drift/frame-06.png",
+          "pngSha256": "5dd212981554097182a33c504bd6493e7b07d9cce5b4ee32c2cddb6efae27502",
+          "rgbaSha256": "3f7973a2e994b37a96d7d77e471df1a409afabd933e45bb3fdc366635ddd0627",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-pivot-drift/frame-07.png",
+          "pngSha256": "21d091e392bf06f7b5c0bfc3a471865da1fdfbf5e3498701a8a51a2b92ac93d0",
+          "rgbaSha256": "ecc80f3ca3f7d056c67fc38253476e63720f81ec882af5f6fcbc8a1a062c5e5f",
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#342a32",
+          "#392a3d",
+          "#39445b",
+          "#3e593f",
+          "#475442",
+          "#493238",
+          "#4e3c39",
+          "#535e75",
+          "#61754b",
+          "#634039",
+          "#6c8a54",
+          "#75829b",
+          "#805636",
+          "#81a35f",
+          "#98614c",
+          "#a57b4d",
+          "#aec17b",
+          "#bc8561",
+          "#c08b5e",
+          "#e7d6b2"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "pivotAlignment": {
+          "passed": false,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orc-walk-pivot-drift/evidence.json",
+            "sha256": "7fbeb23ddd55a6ef94e0c48c397ccd38b2bef62745ed6488d865860abd47c6a3"
+          }
+        },
+        "frameSemantics": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orc-walk-pivot-drift/evidence.json",
+            "sha256": "7fbeb23ddd55a6ef94e0c48c397ccd38b2bef62745ed6488d865860abd47c6a3"
+          }
+        },
+        "loopOrTransition": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orc-walk-pivot-drift/evidence.json",
+            "sha256": "7fbeb23ddd55a6ef94e0c48c397ccd38b2bef62745ed6488d865860abd47c6a3"
+          }
+        }
+      }
+    },
+    {
+      "id": "orc-walk-wrong-timing",
+      "category": "animation",
+      "groupId": "broad-native-orc",
+      "familyId": "broad-native-orc",
+      "producerId": "spriteforge-native-corpus",
+      "role": "test",
+      "source": {
+        "path": "sample/character-archetype-pro/orc/orc.spriteforge",
+        "sha256": "8fc8b6659a67c8c890ff89c95d5f911c917b2651878eb928493622b91587409e",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-ARCHETYPE-PRO.az.md",
+          "sha256": "113507b2ec1b07890f590d8b25b0e033c2013691c4bf5b05911e19997f92affe"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-wrong-timing/frame-00.png",
+          "pngSha256": "43d6736cbe3f55f299e56dcbbe40dd6dc664f3c706fbd098d6cd9311a4e52e63",
+          "rgbaSha256": "8e8ef9f67da9b32efe6185810219eb865fbbf8fb0ebf97aed4d2798edb61446b",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-wrong-timing/frame-01.png",
+          "pngSha256": "80d8250d50f60726c6b35518b46b1abf90b178d9084f7832a1e709bb4b1a50e2",
+          "rgbaSha256": "bf614f68f5fb5d82d03f509ecb1948f3b6b68ab4713ded62241faf1fc256351b",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-wrong-timing/frame-02.png",
+          "pngSha256": "8644fe6643a82beee29ebe29655d7c9dfce9195a28b4911575dec360e363f526",
+          "rgbaSha256": "995c25a134bff542977a8aabad0957dfb7fa79fd70514e6cc4ef27453f6f5ce7",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-wrong-timing/frame-03.png",
+          "pngSha256": "d7d0ec8d2b96a516de3f156a15ab45e9ec59fc0d3325dff4c3942471cbd59ed2",
+          "rgbaSha256": "669011e1b076ec7e9f45e17cd33e28e1484e46e81b3361d055d1617655924749",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-wrong-timing/frame-04.png",
+          "pngSha256": "a794f271011ad724eef286118b62bb51c8f947765f98ec4d99e03e6f3950f861",
+          "rgbaSha256": "fa0b2dad5a1feeffc0e6d0d33c3f1bfbfbdcd60c3afe20ca390d8a00fb817998",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-wrong-timing/frame-05.png",
+          "pngSha256": "541445e8ee59e92e41ac5c2e43057876d96026d98d0bf5ed6ad30de8fd9e886c",
+          "rgbaSha256": "bc2270a406420e59dbeb5aa49e4664342413c687b6b362bf48fd17dabf049678",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-wrong-timing/frame-06.png",
+          "pngSha256": "5dd212981554097182a33c504bd6493e7b07d9cce5b4ee32c2cddb6efae27502",
+          "rgbaSha256": "3f7973a2e994b37a96d7d77e471df1a409afabd933e45bb3fdc366635ddd0627",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orc-walk-wrong-timing/frame-07.png",
+          "pngSha256": "21d091e392bf06f7b5c0bfc3a471865da1fdfbf5e3498701a8a51a2b92ac93d0",
+          "rgbaSha256": "ecc80f3ca3f7d056c67fc38253476e63720f81ec882af5f6fcbc8a1a062c5e5f",
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#342a32",
+          "#392a3d",
+          "#39445b",
+          "#3e593f",
+          "#475442",
+          "#493238",
+          "#4e3c39",
+          "#535e75",
+          "#61754b",
+          "#634039",
+          "#6c8a54",
+          "#75829b",
+          "#805636",
+          "#81a35f",
+          "#98614c",
+          "#a57b4d",
+          "#aec17b",
+          "#bc8561",
+          "#c08b5e",
+          "#e7d6b2"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "pivotAlignment": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orc-walk-wrong-timing/evidence.json",
+            "sha256": "41254320f5b34ef25cbf77de9315700d0ae31a83301379550a80f4d2f4bf15d1"
+          }
+        },
+        "frameSemantics": {
+          "passed": false,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orc-walk-wrong-timing/evidence.json",
+            "sha256": "41254320f5b34ef25cbf77de9315700d0ae31a83301379550a80f4d2f4bf15d1"
+          }
+        },
+        "loopOrTransition": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orc-walk-wrong-timing/evidence.json",
+            "sha256": "41254320f5b34ef25cbf77de9315700d0ae31a83301379550a80f4d2f4bf15d1"
+          }
+        }
+      }
+    },
+    {
+      "id": "orchard-neutral-duplicate-direction",
+      "category": "character",
+      "groupId": "orchard-native-worker",
+      "familyId": "orchard-native-worker",
+      "producerId": "spriteforge-native-corpus",
+      "role": "validation",
+      "source": {
+        "path": "sample/character-final-visual-pro/worker-motion.spriteforge",
+        "sha256": "af63ba68653ae032a19d42b29742175f46e4b5361a5ae9035d29e24b2cc31dc3",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-ANIMATION-ORIGINAL-PRO.az.md",
+          "sha256": "cf0ce5186541c0ac4ccc4ef445a1a4b80a02f1db9bd8d1506317cfdb9638d08a"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/character/orchard-neutral-duplicate-direction/frame-00.png",
+          "pngSha256": "e41b00e5a99bca8fd9ec12ef326b4a0bd11cf629379a583b5548da45f138bec4",
+          "rgbaSha256": "5608c833b7c574b1b87d712ab3cd017c9d313991c363f231c1520e02ed19118a",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-neutral-duplicate-direction/frame-01.png",
+          "pngSha256": "d1e849f3f8bee7d5c08b63ab6e6dee56d49a0feecbd7555f45a560cd7ef2d03e",
+          "rgbaSha256": "77380e4c6a5c9510bc1a5b9df0fd97edd6b0edbc2a021c41cf6145818ba3d369",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-neutral-duplicate-direction/frame-02.png",
+          "pngSha256": "b3887ad99b49d444aa8e8fcffa83eaa2263177207d2c5850f7ebd9d67ffdedb9",
+          "rgbaSha256": "888e8776ff5a2ac24e1ef89ca948579e16a9325557be1adbca70a69f9dd8aa6a",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-neutral-duplicate-direction/frame-03.png",
+          "pngSha256": "d1e849f3f8bee7d5c08b63ab6e6dee56d49a0feecbd7555f45a560cd7ef2d03e",
+          "rgbaSha256": "77380e4c6a5c9510bc1a5b9df0fd97edd6b0edbc2a021c41cf6145818ba3d369",
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#28483d",
+          "#342a32",
+          "#3e6548",
+          "#503c42",
+          "#51505b",
+          "#58804d",
+          "#694936",
+          "#6b6870",
+          "#79a15a",
+          "#896047",
+          "#b47b52",
+          "#d9a36a",
+          "#e0b969"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "silhouetteReadability": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-neutral-duplicate-direction/evidence.json",
+            "sha256": "37ba5e72cdd14a3226be908298199b99ddd3fe73c764318ddb1c465d931f42e6"
+          }
+        },
+        "pivotAlignment": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-neutral-duplicate-direction/evidence.json",
+            "sha256": "37ba5e72cdd14a3226be908298199b99ddd3fe73c764318ddb1c465d931f42e6"
+          }
+        },
+        "directionConsistency": {
+          "passed": false,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-neutral-duplicate-direction/evidence.json",
+            "sha256": "37ba5e72cdd14a3226be908298199b99ddd3fe73c764318ddb1c465d931f42e6"
+          }
+        }
+      }
+    },
+    {
+      "id": "orchard-neutral-native",
+      "category": "character",
+      "groupId": "orchard-native-worker",
+      "familyId": "orchard-native-worker",
+      "producerId": "spriteforge-native-corpus",
+      "role": "validation",
+      "source": {
+        "path": "sample/character-final-visual-pro/worker-motion.spriteforge",
+        "sha256": "af63ba68653ae032a19d42b29742175f46e4b5361a5ae9035d29e24b2cc31dc3",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-ANIMATION-ORIGINAL-PRO.az.md",
+          "sha256": "cf0ce5186541c0ac4ccc4ef445a1a4b80a02f1db9bd8d1506317cfdb9638d08a"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/character/orchard-neutral-native/frame-00.png",
+          "pngSha256": "e41b00e5a99bca8fd9ec12ef326b4a0bd11cf629379a583b5548da45f138bec4",
+          "rgbaSha256": "5608c833b7c574b1b87d712ab3cd017c9d313991c363f231c1520e02ed19118a",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-neutral-native/frame-01.png",
+          "pngSha256": "d1e849f3f8bee7d5c08b63ab6e6dee56d49a0feecbd7555f45a560cd7ef2d03e",
+          "rgbaSha256": "77380e4c6a5c9510bc1a5b9df0fd97edd6b0edbc2a021c41cf6145818ba3d369",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-neutral-native/frame-02.png",
+          "pngSha256": "b3887ad99b49d444aa8e8fcffa83eaa2263177207d2c5850f7ebd9d67ffdedb9",
+          "rgbaSha256": "888e8776ff5a2ac24e1ef89ca948579e16a9325557be1adbca70a69f9dd8aa6a",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-neutral-native/frame-03.png",
+          "pngSha256": "7113fcb8246de66fb7837aafa5da0fddc71f2b4e14a641da13c2aff810021887",
+          "rgbaSha256": "47dcb41eb59de302f6af4d0690711dfbcce3dd53f3ec6ac467ace394c979a7c9",
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#28483d",
+          "#342a32",
+          "#3e6548",
+          "#503c42",
+          "#51505b",
+          "#58804d",
+          "#694936",
+          "#6b6870",
+          "#79a15a",
+          "#896047",
+          "#b47b52",
+          "#d9a36a",
+          "#e0b969"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "silhouetteReadability": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-neutral-native/evidence.json",
+            "sha256": "263b136d00fa6a078c3e26d1ff62b48896c110d71f8cf07e51556a22ae0f8ebb"
+          }
+        },
+        "anatomyConsistency": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-neutral-native/evidence.json",
+            "sha256": "263b136d00fa6a078c3e26d1ff62b48896c110d71f8cf07e51556a22ae0f8ebb"
+          }
+        },
+        "pivotAlignment": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-neutral-native/evidence.json",
+            "sha256": "263b136d00fa6a078c3e26d1ff62b48896c110d71f8cf07e51556a22ae0f8ebb"
+          }
+        },
+        "directionConsistency": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-neutral-native/evidence.json",
+            "sha256": "263b136d00fa6a078c3e26d1ff62b48896c110d71f8cf07e51556a22ae0f8ebb"
+          }
+        }
+      }
+    },
+    {
+      "id": "orchard-walk-contact-slip",
+      "category": "animation",
+      "groupId": "orchard-native-worker",
+      "familyId": "orchard-native-worker",
+      "producerId": "spriteforge-native-corpus",
+      "role": "validation",
+      "source": {
+        "path": "sample/character-final-visual-pro/worker-motion.spriteforge",
+        "sha256": "af63ba68653ae032a19d42b29742175f46e4b5361a5ae9035d29e24b2cc31dc3",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-ANIMATION-ORIGINAL-PRO.az.md",
+          "sha256": "cf0ce5186541c0ac4ccc4ef445a1a4b80a02f1db9bd8d1506317cfdb9638d08a"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-contact-slip/frame-00.png",
+          "pngSha256": "50d79900d1705816720b89c7f1ccb404f75b0320a28079681b4a6c1f88d4c012",
+          "rgbaSha256": "6bbba8ffb8e4f2d37fb5a1b56df5b6f0a0d87bb26542ccfa06bdefb268bafc21",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-contact-slip/frame-01.png",
+          "pngSha256": "0849c74afc249668ab438bb22838eddf7bec6c46c611d8ca6465b493424bce14",
+          "rgbaSha256": "d1002f62e22ff161d2516374abe745a823eb0ee95addda447d49fdd804934a7b",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-contact-slip/frame-02.png",
+          "pngSha256": "7e65a14a494e643496e0179811422f82860293fb79f31df4b6748f009b014793",
+          "rgbaSha256": "1680575df6d4b7e47bb6651be65618f30814b182de387a7c0145d23ca48bb796",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-contact-slip/frame-03.png",
+          "pngSha256": "8f2dde52f708aa5c71af47262596f6d0c2fa368fcd4224201d22ea14060ef058",
+          "rgbaSha256": "581450ea6466f8eff9c3bf3efbec14199cfb5e8bb14bef62ef434b956008f1e0",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-contact-slip/frame-04.png",
+          "pngSha256": "e671e6f661bede64a3f54888afb7dead795da3f3fbc02875e970271e070ea9d9",
+          "rgbaSha256": "15fe8fbd817f0ca64e7c0a10ce2ed9a05e6293db09dacb48cc3b25b3e55576a8",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-contact-slip/frame-05.png",
+          "pngSha256": "94e7a4c56692dbb25175a1541f4d98e0c2775822d1127821cd8dc59b9b96ff7d",
+          "rgbaSha256": "43c35f375decedd75b0e197a834f53a59182fbe25bf69aa7d8397cad0ee4de47",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-contact-slip/frame-06.png",
+          "pngSha256": "e7f5c34e15a5312b192487ea259519e34205a2e8c44e11630101034125e6b40a",
+          "rgbaSha256": "5ac046bb25e3fc1045d7f8d03c9812a9b844b658f50add5a9af30f51ce5fe72e",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-contact-slip/frame-07.png",
+          "pngSha256": "7252de05dbfb05d17780209722d1897c4d405f1915d4e014151ba7b337b77ec8",
+          "rgbaSha256": "fd9d1b2ee537e75208d8bf0fe2545b2830713877da54766468560ee3d58568fe",
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#28483d",
+          "#342a32",
+          "#3e6548",
+          "#503c42",
+          "#51505b",
+          "#58804d",
+          "#694936",
+          "#6b6870",
+          "#896047",
+          "#b47b52",
+          "#d9a36a",
+          "#e0b969"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "motionConsistency": {
+          "passed": false,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-walk-contact-slip/evidence.json",
+            "sha256": "453ebf1670074474082bdeb0025dbdbee3d5dcb0e5d0a05c9f34278745d53c78"
+          }
+        },
+        "pivotAlignment": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-walk-contact-slip/evidence.json",
+            "sha256": "453ebf1670074474082bdeb0025dbdbee3d5dcb0e5d0a05c9f34278745d53c78"
+          }
+        },
+        "frameSemantics": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-walk-contact-slip/evidence.json",
+            "sha256": "453ebf1670074474082bdeb0025dbdbee3d5dcb0e5d0a05c9f34278745d53c78"
+          }
+        },
+        "loopOrTransition": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-walk-contact-slip/evidence.json",
+            "sha256": "453ebf1670074474082bdeb0025dbdbee3d5dcb0e5d0a05c9f34278745d53c78"
+          }
+        }
+      }
+    },
+    {
+      "id": "orchard-walk-missing-boots",
+      "category": "animation",
+      "groupId": "orchard-native-worker",
+      "familyId": "orchard-native-worker",
+      "producerId": "spriteforge-native-corpus",
+      "role": "validation",
+      "source": {
+        "path": "sample/character-final-visual-pro/worker-motion.spriteforge",
+        "sha256": "af63ba68653ae032a19d42b29742175f46e4b5361a5ae9035d29e24b2cc31dc3",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-ANIMATION-ORIGINAL-PRO.az.md",
+          "sha256": "cf0ce5186541c0ac4ccc4ef445a1a4b80a02f1db9bd8d1506317cfdb9638d08a"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-missing-boots/frame-00.png",
+          "pngSha256": "50d79900d1705816720b89c7f1ccb404f75b0320a28079681b4a6c1f88d4c012",
+          "rgbaSha256": "6bbba8ffb8e4f2d37fb5a1b56df5b6f0a0d87bb26542ccfa06bdefb268bafc21",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-missing-boots/frame-01.png",
+          "pngSha256": "7b0e6b4ccd48668df4aae844b27435230110e51168914ea5ffbdb2413105c65a",
+          "rgbaSha256": "66634c0d2363b72be87711c3191d2eda969663c0759db165439f64266cb3bc70",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-missing-boots/frame-02.png",
+          "pngSha256": "7e65a14a494e643496e0179811422f82860293fb79f31df4b6748f009b014793",
+          "rgbaSha256": "1680575df6d4b7e47bb6651be65618f30814b182de387a7c0145d23ca48bb796",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-missing-boots/frame-03.png",
+          "pngSha256": "8f2dde52f708aa5c71af47262596f6d0c2fa368fcd4224201d22ea14060ef058",
+          "rgbaSha256": "581450ea6466f8eff9c3bf3efbec14199cfb5e8bb14bef62ef434b956008f1e0",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-missing-boots/frame-04.png",
+          "pngSha256": "e671e6f661bede64a3f54888afb7dead795da3f3fbc02875e970271e070ea9d9",
+          "rgbaSha256": "15fe8fbd817f0ca64e7c0a10ce2ed9a05e6293db09dacb48cc3b25b3e55576a8",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-missing-boots/frame-05.png",
+          "pngSha256": "94e7a4c56692dbb25175a1541f4d98e0c2775822d1127821cd8dc59b9b96ff7d",
+          "rgbaSha256": "43c35f375decedd75b0e197a834f53a59182fbe25bf69aa7d8397cad0ee4de47",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-missing-boots/frame-06.png",
+          "pngSha256": "e7f5c34e15a5312b192487ea259519e34205a2e8c44e11630101034125e6b40a",
+          "rgbaSha256": "5ac046bb25e3fc1045d7f8d03c9812a9b844b658f50add5a9af30f51ce5fe72e",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-missing-boots/frame-07.png",
+          "pngSha256": "7252de05dbfb05d17780209722d1897c4d405f1915d4e014151ba7b337b77ec8",
+          "rgbaSha256": "fd9d1b2ee537e75208d8bf0fe2545b2830713877da54766468560ee3d58568fe",
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#28483d",
+          "#342a32",
+          "#3e6548",
+          "#503c42",
+          "#51505b",
+          "#58804d",
+          "#694936",
+          "#6b6870",
+          "#896047",
+          "#b47b52",
+          "#d9a36a",
+          "#e0b969"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "motionConsistency": {
+          "passed": false,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-walk-missing-boots/evidence.json",
+            "sha256": "41f47d986de33ccd26cbd592ae89327c81b465d9b084f8edc2948671853799c0"
+          }
+        },
+        "pivotAlignment": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-walk-missing-boots/evidence.json",
+            "sha256": "41f47d986de33ccd26cbd592ae89327c81b465d9b084f8edc2948671853799c0"
+          }
+        },
+        "frameSemantics": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-walk-missing-boots/evidence.json",
+            "sha256": "41f47d986de33ccd26cbd592ae89327c81b465d9b084f8edc2948671853799c0"
+          }
+        },
+        "loopOrTransition": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-walk-missing-boots/evidence.json",
+            "sha256": "41f47d986de33ccd26cbd592ae89327c81b465d9b084f8edc2948671853799c0"
+          }
+        }
+      }
+    },
+    {
+      "id": "orchard-walk-native",
+      "category": "animation",
+      "groupId": "orchard-native-worker",
+      "familyId": "orchard-native-worker",
+      "producerId": "spriteforge-native-corpus",
+      "role": "validation",
+      "source": {
+        "path": "sample/character-final-visual-pro/worker-motion.spriteforge",
+        "sha256": "af63ba68653ae032a19d42b29742175f46e4b5361a5ae9035d29e24b2cc31dc3",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-ANIMATION-ORIGINAL-PRO.az.md",
+          "sha256": "cf0ce5186541c0ac4ccc4ef445a1a4b80a02f1db9bd8d1506317cfdb9638d08a"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-native/frame-00.png",
+          "pngSha256": "50d79900d1705816720b89c7f1ccb404f75b0320a28079681b4a6c1f88d4c012",
+          "rgbaSha256": "6bbba8ffb8e4f2d37fb5a1b56df5b6f0a0d87bb26542ccfa06bdefb268bafc21",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-native/frame-01.png",
+          "pngSha256": "9b37ea0b1906c75fcd2aeaedc757e2d452e43a10579b3a6e37aedd594c41c869",
+          "rgbaSha256": "201ecd31b45010076f3d3a90d0efcd2f56416c1e9cccfcf17c8104e37eeb914e",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-native/frame-02.png",
+          "pngSha256": "7e65a14a494e643496e0179811422f82860293fb79f31df4b6748f009b014793",
+          "rgbaSha256": "1680575df6d4b7e47bb6651be65618f30814b182de387a7c0145d23ca48bb796",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-native/frame-03.png",
+          "pngSha256": "8f2dde52f708aa5c71af47262596f6d0c2fa368fcd4224201d22ea14060ef058",
+          "rgbaSha256": "581450ea6466f8eff9c3bf3efbec14199cfb5e8bb14bef62ef434b956008f1e0",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-native/frame-04.png",
+          "pngSha256": "e671e6f661bede64a3f54888afb7dead795da3f3fbc02875e970271e070ea9d9",
+          "rgbaSha256": "15fe8fbd817f0ca64e7c0a10ce2ed9a05e6293db09dacb48cc3b25b3e55576a8",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-native/frame-05.png",
+          "pngSha256": "94e7a4c56692dbb25175a1541f4d98e0c2775822d1127821cd8dc59b9b96ff7d",
+          "rgbaSha256": "43c35f375decedd75b0e197a834f53a59182fbe25bf69aa7d8397cad0ee4de47",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-native/frame-06.png",
+          "pngSha256": "e7f5c34e15a5312b192487ea259519e34205a2e8c44e11630101034125e6b40a",
+          "rgbaSha256": "5ac046bb25e3fc1045d7f8d03c9812a9b844b658f50add5a9af30f51ce5fe72e",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-native/frame-07.png",
+          "pngSha256": "7252de05dbfb05d17780209722d1897c4d405f1915d4e014151ba7b337b77ec8",
+          "rgbaSha256": "fd9d1b2ee537e75208d8bf0fe2545b2830713877da54766468560ee3d58568fe",
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#28483d",
+          "#342a32",
+          "#3e6548",
+          "#503c42",
+          "#51505b",
+          "#58804d",
+          "#694936",
+          "#6b6870",
+          "#896047",
+          "#b47b52",
+          "#d9a36a",
+          "#e0b969"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "motionConsistency": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-walk-native/evidence.json",
+            "sha256": "db8bf9a2ebf25ddcde41c86f2aeab64f63e5d38123d6e8a9152edeb7a90463e1"
+          }
+        },
+        "pivotAlignment": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-walk-native/evidence.json",
+            "sha256": "db8bf9a2ebf25ddcde41c86f2aeab64f63e5d38123d6e8a9152edeb7a90463e1"
+          }
+        },
+        "frameSemantics": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-walk-native/evidence.json",
+            "sha256": "db8bf9a2ebf25ddcde41c86f2aeab64f63e5d38123d6e8a9152edeb7a90463e1"
+          }
+        },
+        "loopOrTransition": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-walk-native/evidence.json",
+            "sha256": "db8bf9a2ebf25ddcde41c86f2aeab64f63e5d38123d6e8a9152edeb7a90463e1"
+          }
+        }
+      }
+    },
+    {
+      "id": "orchard-walk-palette-flicker",
+      "category": "animation",
+      "groupId": "orchard-native-worker",
+      "familyId": "orchard-native-worker",
+      "producerId": "spriteforge-native-corpus",
+      "role": "validation",
+      "source": {
+        "path": "sample/character-final-visual-pro/worker-motion.spriteforge",
+        "sha256": "af63ba68653ae032a19d42b29742175f46e4b5361a5ae9035d29e24b2cc31dc3",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-ANIMATION-ORIGINAL-PRO.az.md",
+          "sha256": "cf0ce5186541c0ac4ccc4ef445a1a4b80a02f1db9bd8d1506317cfdb9638d08a"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-palette-flicker/frame-00.png",
+          "pngSha256": "50d79900d1705816720b89c7f1ccb404f75b0320a28079681b4a6c1f88d4c012",
+          "rgbaSha256": "6bbba8ffb8e4f2d37fb5a1b56df5b6f0a0d87bb26542ccfa06bdefb268bafc21",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-palette-flicker/frame-01.png",
+          "pngSha256": "f2de363c01d56a4a58eff2c28379db84ce8c31276eb18e589d4500eeaa47b48f",
+          "rgbaSha256": "51dec3352a2c79185a2031de85dbf7e803cb8de5a0f086ab68c3982dcd820b6e",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-palette-flicker/frame-02.png",
+          "pngSha256": "7e65a14a494e643496e0179811422f82860293fb79f31df4b6748f009b014793",
+          "rgbaSha256": "1680575df6d4b7e47bb6651be65618f30814b182de387a7c0145d23ca48bb796",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-palette-flicker/frame-03.png",
+          "pngSha256": "8f2dde52f708aa5c71af47262596f6d0c2fa368fcd4224201d22ea14060ef058",
+          "rgbaSha256": "581450ea6466f8eff9c3bf3efbec14199cfb5e8bb14bef62ef434b956008f1e0",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-palette-flicker/frame-04.png",
+          "pngSha256": "e671e6f661bede64a3f54888afb7dead795da3f3fbc02875e970271e070ea9d9",
+          "rgbaSha256": "15fe8fbd817f0ca64e7c0a10ce2ed9a05e6293db09dacb48cc3b25b3e55576a8",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-palette-flicker/frame-05.png",
+          "pngSha256": "94e7a4c56692dbb25175a1541f4d98e0c2775822d1127821cd8dc59b9b96ff7d",
+          "rgbaSha256": "43c35f375decedd75b0e197a834f53a59182fbe25bf69aa7d8397cad0ee4de47",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-palette-flicker/frame-06.png",
+          "pngSha256": "e7f5c34e15a5312b192487ea259519e34205a2e8c44e11630101034125e6b40a",
+          "rgbaSha256": "5ac046bb25e3fc1045d7f8d03c9812a9b844b658f50add5a9af30f51ce5fe72e",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-palette-flicker/frame-07.png",
+          "pngSha256": "7252de05dbfb05d17780209722d1897c4d405f1915d4e014151ba7b337b77ec8",
+          "rgbaSha256": "fd9d1b2ee537e75208d8bf0fe2545b2830713877da54766468560ee3d58568fe",
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#28483d",
+          "#342a32",
+          "#3e6548",
+          "#503c42",
+          "#51505b",
+          "#58804d",
+          "#694936",
+          "#6b6870",
+          "#896047",
+          "#b47b52",
+          "#d9a36a",
+          "#e0b969"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "pivotAlignment": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-walk-palette-flicker/evidence.json",
+            "sha256": "860b7da336d04e31dc614f4dc1dc04f67972bbc0aa8fa458fb76434a25dbdb2d"
+          }
+        },
+        "frameSemantics": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-walk-palette-flicker/evidence.json",
+            "sha256": "860b7da336d04e31dc614f4dc1dc04f67972bbc0aa8fa458fb76434a25dbdb2d"
+          }
+        },
+        "loopOrTransition": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-walk-palette-flicker/evidence.json",
+            "sha256": "860b7da336d04e31dc614f4dc1dc04f67972bbc0aa8fa458fb76434a25dbdb2d"
+          }
+        }
+      }
+    },
+    {
+      "id": "orchard-walk-partial-alpha",
+      "category": "animation",
+      "groupId": "orchard-native-worker",
+      "familyId": "orchard-native-worker",
+      "producerId": "spriteforge-native-corpus",
+      "role": "validation",
+      "source": {
+        "path": "sample/character-final-visual-pro/worker-motion.spriteforge",
+        "sha256": "af63ba68653ae032a19d42b29742175f46e4b5361a5ae9035d29e24b2cc31dc3",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-ANIMATION-ORIGINAL-PRO.az.md",
+          "sha256": "cf0ce5186541c0ac4ccc4ef445a1a4b80a02f1db9bd8d1506317cfdb9638d08a"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-partial-alpha/frame-00.png",
+          "pngSha256": "50d79900d1705816720b89c7f1ccb404f75b0320a28079681b4a6c1f88d4c012",
+          "rgbaSha256": "6bbba8ffb8e4f2d37fb5a1b56df5b6f0a0d87bb26542ccfa06bdefb268bafc21",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-partial-alpha/frame-01.png",
+          "pngSha256": "e27659e04119db0536b3eaa3636baf4056e8fc6cc65341018f632c85a5d27199",
+          "rgbaSha256": "8bb25294a823f52ec7697d92464ae72664993b6596ec3217aa6d270789444b70",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-partial-alpha/frame-02.png",
+          "pngSha256": "7e65a14a494e643496e0179811422f82860293fb79f31df4b6748f009b014793",
+          "rgbaSha256": "1680575df6d4b7e47bb6651be65618f30814b182de387a7c0145d23ca48bb796",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-partial-alpha/frame-03.png",
+          "pngSha256": "8f2dde52f708aa5c71af47262596f6d0c2fa368fcd4224201d22ea14060ef058",
+          "rgbaSha256": "581450ea6466f8eff9c3bf3efbec14199cfb5e8bb14bef62ef434b956008f1e0",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-partial-alpha/frame-04.png",
+          "pngSha256": "e671e6f661bede64a3f54888afb7dead795da3f3fbc02875e970271e070ea9d9",
+          "rgbaSha256": "15fe8fbd817f0ca64e7c0a10ce2ed9a05e6293db09dacb48cc3b25b3e55576a8",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-partial-alpha/frame-05.png",
+          "pngSha256": "94e7a4c56692dbb25175a1541f4d98e0c2775822d1127821cd8dc59b9b96ff7d",
+          "rgbaSha256": "43c35f375decedd75b0e197a834f53a59182fbe25bf69aa7d8397cad0ee4de47",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-partial-alpha/frame-06.png",
+          "pngSha256": "e7f5c34e15a5312b192487ea259519e34205a2e8c44e11630101034125e6b40a",
+          "rgbaSha256": "5ac046bb25e3fc1045d7f8d03c9812a9b844b658f50add5a9af30f51ce5fe72e",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-partial-alpha/frame-07.png",
+          "pngSha256": "7252de05dbfb05d17780209722d1897c4d405f1915d4e014151ba7b337b77ec8",
+          "rgbaSha256": "fd9d1b2ee537e75208d8bf0fe2545b2830713877da54766468560ee3d58568fe",
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#28483d",
+          "#342a32",
+          "#3e6548",
+          "#503c42",
+          "#51505b",
+          "#58804d",
+          "#694936",
+          "#6b6870",
+          "#896047",
+          "#b47b52",
+          "#d9a36a",
+          "#e0b969"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "pivotAlignment": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-walk-partial-alpha/evidence.json",
+            "sha256": "274ff8fd906379ac521f27d0b4ffb8a56261dafe9a2e7eb183f04d3bd11676c3"
+          }
+        },
+        "frameSemantics": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-walk-partial-alpha/evidence.json",
+            "sha256": "274ff8fd906379ac521f27d0b4ffb8a56261dafe9a2e7eb183f04d3bd11676c3"
+          }
+        },
+        "loopOrTransition": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-walk-partial-alpha/evidence.json",
+            "sha256": "274ff8fd906379ac521f27d0b4ffb8a56261dafe9a2e7eb183f04d3bd11676c3"
+          }
+        }
+      }
+    },
+    {
+      "id": "orchard-walk-pivot-drift",
+      "category": "animation",
+      "groupId": "orchard-native-worker",
+      "familyId": "orchard-native-worker",
+      "producerId": "spriteforge-native-corpus",
+      "role": "validation",
+      "source": {
+        "path": "sample/character-final-visual-pro/worker-motion.spriteforge",
+        "sha256": "af63ba68653ae032a19d42b29742175f46e4b5361a5ae9035d29e24b2cc31dc3",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-ANIMATION-ORIGINAL-PRO.az.md",
+          "sha256": "cf0ce5186541c0ac4ccc4ef445a1a4b80a02f1db9bd8d1506317cfdb9638d08a"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-pivot-drift/frame-00.png",
+          "pngSha256": "50d79900d1705816720b89c7f1ccb404f75b0320a28079681b4a6c1f88d4c012",
+          "rgbaSha256": "6bbba8ffb8e4f2d37fb5a1b56df5b6f0a0d87bb26542ccfa06bdefb268bafc21",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-pivot-drift/frame-01.png",
+          "pngSha256": "9b37ea0b1906c75fcd2aeaedc757e2d452e43a10579b3a6e37aedd594c41c869",
+          "rgbaSha256": "201ecd31b45010076f3d3a90d0efcd2f56416c1e9cccfcf17c8104e37eeb914e",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-pivot-drift/frame-02.png",
+          "pngSha256": "7e65a14a494e643496e0179811422f82860293fb79f31df4b6748f009b014793",
+          "rgbaSha256": "1680575df6d4b7e47bb6651be65618f30814b182de387a7c0145d23ca48bb796",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-pivot-drift/frame-03.png",
+          "pngSha256": "8f2dde52f708aa5c71af47262596f6d0c2fa368fcd4224201d22ea14060ef058",
+          "rgbaSha256": "581450ea6466f8eff9c3bf3efbec14199cfb5e8bb14bef62ef434b956008f1e0",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-pivot-drift/frame-04.png",
+          "pngSha256": "e671e6f661bede64a3f54888afb7dead795da3f3fbc02875e970271e070ea9d9",
+          "rgbaSha256": "15fe8fbd817f0ca64e7c0a10ce2ed9a05e6293db09dacb48cc3b25b3e55576a8",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-pivot-drift/frame-05.png",
+          "pngSha256": "94e7a4c56692dbb25175a1541f4d98e0c2775822d1127821cd8dc59b9b96ff7d",
+          "rgbaSha256": "43c35f375decedd75b0e197a834f53a59182fbe25bf69aa7d8397cad0ee4de47",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-pivot-drift/frame-06.png",
+          "pngSha256": "e7f5c34e15a5312b192487ea259519e34205a2e8c44e11630101034125e6b40a",
+          "rgbaSha256": "5ac046bb25e3fc1045d7f8d03c9812a9b844b658f50add5a9af30f51ce5fe72e",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-pivot-drift/frame-07.png",
+          "pngSha256": "7252de05dbfb05d17780209722d1897c4d405f1915d4e014151ba7b337b77ec8",
+          "rgbaSha256": "fd9d1b2ee537e75208d8bf0fe2545b2830713877da54766468560ee3d58568fe",
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#28483d",
+          "#342a32",
+          "#3e6548",
+          "#503c42",
+          "#51505b",
+          "#58804d",
+          "#694936",
+          "#6b6870",
+          "#896047",
+          "#b47b52",
+          "#d9a36a",
+          "#e0b969"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "motionConsistency": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-walk-pivot-drift/evidence.json",
+            "sha256": "12e8550d0d55d2dc46bfee12d95785fcae52e3c3307f793bd9930de7178ac469"
+          }
+        },
+        "pivotAlignment": {
+          "passed": false,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-walk-pivot-drift/evidence.json",
+            "sha256": "12e8550d0d55d2dc46bfee12d95785fcae52e3c3307f793bd9930de7178ac469"
+          }
+        },
+        "frameSemantics": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-walk-pivot-drift/evidence.json",
+            "sha256": "12e8550d0d55d2dc46bfee12d95785fcae52e3c3307f793bd9930de7178ac469"
+          }
+        },
+        "loopOrTransition": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-walk-pivot-drift/evidence.json",
+            "sha256": "12e8550d0d55d2dc46bfee12d95785fcae52e3c3307f793bd9930de7178ac469"
+          }
+        }
+      }
+    },
+    {
+      "id": "orchard-walk-wrong-loop",
+      "category": "animation",
+      "groupId": "orchard-native-worker",
+      "familyId": "orchard-native-worker",
+      "producerId": "spriteforge-native-corpus",
+      "role": "validation",
+      "source": {
+        "path": "sample/character-final-visual-pro/worker-motion.spriteforge",
+        "sha256": "af63ba68653ae032a19d42b29742175f46e4b5361a5ae9035d29e24b2cc31dc3",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-ANIMATION-ORIGINAL-PRO.az.md",
+          "sha256": "cf0ce5186541c0ac4ccc4ef445a1a4b80a02f1db9bd8d1506317cfdb9638d08a"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-wrong-loop/frame-00.png",
+          "pngSha256": "50d79900d1705816720b89c7f1ccb404f75b0320a28079681b4a6c1f88d4c012",
+          "rgbaSha256": "6bbba8ffb8e4f2d37fb5a1b56df5b6f0a0d87bb26542ccfa06bdefb268bafc21",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-wrong-loop/frame-01.png",
+          "pngSha256": "9b37ea0b1906c75fcd2aeaedc757e2d452e43a10579b3a6e37aedd594c41c869",
+          "rgbaSha256": "201ecd31b45010076f3d3a90d0efcd2f56416c1e9cccfcf17c8104e37eeb914e",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-wrong-loop/frame-02.png",
+          "pngSha256": "7e65a14a494e643496e0179811422f82860293fb79f31df4b6748f009b014793",
+          "rgbaSha256": "1680575df6d4b7e47bb6651be65618f30814b182de387a7c0145d23ca48bb796",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-wrong-loop/frame-03.png",
+          "pngSha256": "8f2dde52f708aa5c71af47262596f6d0c2fa368fcd4224201d22ea14060ef058",
+          "rgbaSha256": "581450ea6466f8eff9c3bf3efbec14199cfb5e8bb14bef62ef434b956008f1e0",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-wrong-loop/frame-04.png",
+          "pngSha256": "e671e6f661bede64a3f54888afb7dead795da3f3fbc02875e970271e070ea9d9",
+          "rgbaSha256": "15fe8fbd817f0ca64e7c0a10ce2ed9a05e6293db09dacb48cc3b25b3e55576a8",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-wrong-loop/frame-05.png",
+          "pngSha256": "94e7a4c56692dbb25175a1541f4d98e0c2775822d1127821cd8dc59b9b96ff7d",
+          "rgbaSha256": "43c35f375decedd75b0e197a834f53a59182fbe25bf69aa7d8397cad0ee4de47",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-wrong-loop/frame-06.png",
+          "pngSha256": "e7f5c34e15a5312b192487ea259519e34205a2e8c44e11630101034125e6b40a",
+          "rgbaSha256": "5ac046bb25e3fc1045d7f8d03c9812a9b844b658f50add5a9af30f51ce5fe72e",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-wrong-loop/frame-07.png",
+          "pngSha256": "7252de05dbfb05d17780209722d1897c4d405f1915d4e014151ba7b337b77ec8",
+          "rgbaSha256": "fd9d1b2ee537e75208d8bf0fe2545b2830713877da54766468560ee3d58568fe",
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#28483d",
+          "#342a32",
+          "#3e6548",
+          "#503c42",
+          "#51505b",
+          "#58804d",
+          "#694936",
+          "#6b6870",
+          "#896047",
+          "#b47b52",
+          "#d9a36a",
+          "#e0b969"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "motionConsistency": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-walk-wrong-loop/evidence.json",
+            "sha256": "87f1ad92f4854ea045c598516147c6f5941a134df39ec4640beb31e59864105b"
+          }
+        },
+        "pivotAlignment": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-walk-wrong-loop/evidence.json",
+            "sha256": "87f1ad92f4854ea045c598516147c6f5941a134df39ec4640beb31e59864105b"
+          }
+        },
+        "frameSemantics": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-walk-wrong-loop/evidence.json",
+            "sha256": "87f1ad92f4854ea045c598516147c6f5941a134df39ec4640beb31e59864105b"
+          }
+        },
+        "loopOrTransition": {
+          "passed": false,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-walk-wrong-loop/evidence.json",
+            "sha256": "87f1ad92f4854ea045c598516147c6f5941a134df39ec4640beb31e59864105b"
+          }
+        }
+      }
+    },
+    {
+      "id": "orchard-walk-wrong-timing",
+      "category": "animation",
+      "groupId": "orchard-native-worker",
+      "familyId": "orchard-native-worker",
+      "producerId": "spriteforge-native-corpus",
+      "role": "validation",
+      "source": {
+        "path": "sample/character-final-visual-pro/worker-motion.spriteforge",
+        "sha256": "af63ba68653ae032a19d42b29742175f46e4b5361a5ae9035d29e24b2cc31dc3",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-ANIMATION-ORIGINAL-PRO.az.md",
+          "sha256": "cf0ce5186541c0ac4ccc4ef445a1a4b80a02f1db9bd8d1506317cfdb9638d08a"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-wrong-timing/frame-00.png",
+          "pngSha256": "50d79900d1705816720b89c7f1ccb404f75b0320a28079681b4a6c1f88d4c012",
+          "rgbaSha256": "6bbba8ffb8e4f2d37fb5a1b56df5b6f0a0d87bb26542ccfa06bdefb268bafc21",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-wrong-timing/frame-01.png",
+          "pngSha256": "9b37ea0b1906c75fcd2aeaedc757e2d452e43a10579b3a6e37aedd594c41c869",
+          "rgbaSha256": "201ecd31b45010076f3d3a90d0efcd2f56416c1e9cccfcf17c8104e37eeb914e",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-wrong-timing/frame-02.png",
+          "pngSha256": "7e65a14a494e643496e0179811422f82860293fb79f31df4b6748f009b014793",
+          "rgbaSha256": "1680575df6d4b7e47bb6651be65618f30814b182de387a7c0145d23ca48bb796",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-wrong-timing/frame-03.png",
+          "pngSha256": "8f2dde52f708aa5c71af47262596f6d0c2fa368fcd4224201d22ea14060ef058",
+          "rgbaSha256": "581450ea6466f8eff9c3bf3efbec14199cfb5e8bb14bef62ef434b956008f1e0",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-wrong-timing/frame-04.png",
+          "pngSha256": "e671e6f661bede64a3f54888afb7dead795da3f3fbc02875e970271e070ea9d9",
+          "rgbaSha256": "15fe8fbd817f0ca64e7c0a10ce2ed9a05e6293db09dacb48cc3b25b3e55576a8",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-wrong-timing/frame-05.png",
+          "pngSha256": "94e7a4c56692dbb25175a1541f4d98e0c2775822d1127821cd8dc59b9b96ff7d",
+          "rgbaSha256": "43c35f375decedd75b0e197a834f53a59182fbe25bf69aa7d8397cad0ee4de47",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-wrong-timing/frame-06.png",
+          "pngSha256": "e7f5c34e15a5312b192487ea259519e34205a2e8c44e11630101034125e6b40a",
+          "rgbaSha256": "5ac046bb25e3fc1045d7f8d03c9812a9b844b658f50add5a9af30f51ce5fe72e",
+          "width": 32,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/orchard-walk-wrong-timing/frame-07.png",
+          "pngSha256": "7252de05dbfb05d17780209722d1897c4d405f1915d4e014151ba7b337b77ec8",
+          "rgbaSha256": "fd9d1b2ee537e75208d8bf0fe2545b2830713877da54766468560ee3d58568fe",
+          "width": 32,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#28483d",
+          "#342a32",
+          "#3e6548",
+          "#503c42",
+          "#51505b",
+          "#58804d",
+          "#694936",
+          "#6b6870",
+          "#896047",
+          "#b47b52",
+          "#d9a36a",
+          "#e0b969"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "motionConsistency": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-walk-wrong-timing/evidence.json",
+            "sha256": "5f99cb4dd528393a2bd466f9eb5fdfd03f0c3579bdff094eb56d3d558890da3b"
+          }
+        },
+        "pivotAlignment": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-walk-wrong-timing/evidence.json",
+            "sha256": "5f99cb4dd528393a2bd466f9eb5fdfd03f0c3579bdff094eb56d3d558890da3b"
+          }
+        },
+        "frameSemantics": {
+          "passed": false,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-walk-wrong-timing/evidence.json",
+            "sha256": "5f99cb4dd528393a2bd466f9eb5fdfd03f0c3579bdff094eb56d3d558890da3b"
+          }
+        },
+        "loopOrTransition": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/orchard-walk-wrong-timing/evidence.json",
+            "sha256": "5f99cb4dd528393a2bd466f9eb5fdfd03f0c3579bdff094eb56d3d558890da3b"
+          }
+        }
+      }
+    },
+    {
+      "id": "tall-neutral-duplicate-direction",
+      "category": "character",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "producerId": "spriteforge-native-corpus",
+      "role": "train",
+      "source": {
+        "path": "sample/character-profile-motion-pro/motion/adult-1x2-motion.spriteforge",
+        "sha256": "f1aed393ac3d4edbd4b0a8c0930c7b3434d05b06252a0cdf39fb92f0e50e5235",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-PROFILE-MOTION-PRO.az.md",
+          "sha256": "471c42ab9af38b2b64165bfffbabb326c59462bd56767c634d82b97e07ede71c"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/character/tall-neutral-duplicate-direction/frame-00.png",
+          "pngSha256": "845040b1d6b79c9ce85949c19e94f8db830be0abc63e962ada24ece847504b6f",
+          "rgbaSha256": "c43fd46f52f5f0f1a3f0e02a859ebff6b6da88b5e565a182a88bef27b6f97220",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-neutral-duplicate-direction/frame-01.png",
+          "pngSha256": "bb4a9f9e0c6018ed2255ba1191937b31109ec95c3ecac0ae405eb04b1c605774",
+          "rgbaSha256": "d014490f46f0a38d65b1bbf436e38839b575a0cad25c23740c0334aa51b70ad8",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-neutral-duplicate-direction/frame-02.png",
+          "pngSha256": "bf65e29a46ce6228083040c8fd613098896fa7b51c8bcce291174a485590189f",
+          "rgbaSha256": "9f34ee6662659bee17c42813051bd232238aa160b7d8e33d24f6cb4f80a1fce6",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-neutral-duplicate-direction/frame-03.png",
+          "pngSha256": "bb4a9f9e0c6018ed2255ba1191937b31109ec95c3ecac0ae405eb04b1c605774",
+          "rgbaSha256": "d014490f46f0a38d65b1bbf436e38839b575a0cad25c23740c0334aa51b70ad8",
+          "width": 16,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#345a58",
+          "#39445b",
+          "#40363a",
+          "#44363a",
+          "#493238",
+          "#4e3c39",
+          "#535e75",
+          "#56846b",
+          "#634333",
+          "#75829b",
+          "#79553e",
+          "#87ac7d",
+          "#b87a63",
+          "#c0ce9a",
+          "#e1ae7c"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "silhouetteReadability": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/tall-neutral-duplicate-direction/evidence.json",
+            "sha256": "bc18cd4b8bf5576cf2a396d7b711e3115a52f9d7330803d38a86fa80180bad56"
+          }
+        },
+        "pivotAlignment": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/tall-neutral-duplicate-direction/evidence.json",
+            "sha256": "bc18cd4b8bf5576cf2a396d7b711e3115a52f9d7330803d38a86fa80180bad56"
+          }
+        },
+        "directionConsistency": {
+          "passed": false,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/tall-neutral-duplicate-direction/evidence.json",
+            "sha256": "bc18cd4b8bf5576cf2a396d7b711e3115a52f9d7330803d38a86fa80180bad56"
+          }
+        }
+      }
+    },
+    {
+      "id": "tall-neutral-native",
+      "category": "character",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "producerId": "spriteforge-native-corpus",
+      "role": "train",
+      "source": {
+        "path": "sample/character-profile-motion-pro/motion/adult-1x2-motion.spriteforge",
+        "sha256": "f1aed393ac3d4edbd4b0a8c0930c7b3434d05b06252a0cdf39fb92f0e50e5235",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-PROFILE-MOTION-PRO.az.md",
+          "sha256": "471c42ab9af38b2b64165bfffbabb326c59462bd56767c634d82b97e07ede71c"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/character/tall-neutral-native/frame-00.png",
+          "pngSha256": "845040b1d6b79c9ce85949c19e94f8db830be0abc63e962ada24ece847504b6f",
+          "rgbaSha256": "c43fd46f52f5f0f1a3f0e02a859ebff6b6da88b5e565a182a88bef27b6f97220",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-neutral-native/frame-01.png",
+          "pngSha256": "bb4a9f9e0c6018ed2255ba1191937b31109ec95c3ecac0ae405eb04b1c605774",
+          "rgbaSha256": "d014490f46f0a38d65b1bbf436e38839b575a0cad25c23740c0334aa51b70ad8",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-neutral-native/frame-02.png",
+          "pngSha256": "bf65e29a46ce6228083040c8fd613098896fa7b51c8bcce291174a485590189f",
+          "rgbaSha256": "9f34ee6662659bee17c42813051bd232238aa160b7d8e33d24f6cb4f80a1fce6",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-neutral-native/frame-03.png",
+          "pngSha256": "d73eb59960598c5b0331d8d89fb224512700341b11d88d4af7012e8336b2e548",
+          "rgbaSha256": "5136583961126554e89bd0f6eed1f8ebfcd518166ff270cf3074d03dec9daa35",
+          "width": 16,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#345a58",
+          "#39445b",
+          "#40363a",
+          "#44363a",
+          "#493238",
+          "#4e3c39",
+          "#535e75",
+          "#56846b",
+          "#634333",
+          "#75829b",
+          "#79553e",
+          "#87ac7d",
+          "#b87a63",
+          "#c0ce9a",
+          "#e1ae7c"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "silhouetteReadability": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/tall-neutral-native/evidence.json",
+            "sha256": "e3aa7575ecb00ea43629c72ab3c953880e67c1e4b7af05f32eeb4e397e1d2e9c"
+          }
+        },
+        "anatomyConsistency": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/tall-neutral-native/evidence.json",
+            "sha256": "e3aa7575ecb00ea43629c72ab3c953880e67c1e4b7af05f32eeb4e397e1d2e9c"
+          }
+        },
+        "pivotAlignment": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/tall-neutral-native/evidence.json",
+            "sha256": "e3aa7575ecb00ea43629c72ab3c953880e67c1e4b7af05f32eeb4e397e1d2e9c"
+          }
+        },
+        "directionConsistency": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/tall-neutral-native/evidence.json",
+            "sha256": "e3aa7575ecb00ea43629c72ab3c953880e67c1e4b7af05f32eeb4e397e1d2e9c"
+          }
+        }
+      }
+    },
+    {
+      "id": "tall-walk-missing-boots",
+      "category": "animation",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "producerId": "spriteforge-native-corpus",
+      "role": "train",
+      "source": {
+        "path": "sample/character-profile-motion-pro/motion/adult-1x2-motion.spriteforge",
+        "sha256": "f1aed393ac3d4edbd4b0a8c0930c7b3434d05b06252a0cdf39fb92f0e50e5235",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-PROFILE-MOTION-PRO.az.md",
+          "sha256": "471c42ab9af38b2b64165bfffbabb326c59462bd56767c634d82b97e07ede71c"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-missing-boots/frame-00.png",
+          "pngSha256": "72a1ccf290af4376291a1be7a8647344c4d67dd2ae48ea09956b45945060cf66",
+          "rgbaSha256": "5b6207167a0eba00c8754a321d56825614417147d81c6618aca12b0a0a10c861",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-missing-boots/frame-01.png",
+          "pngSha256": "24b8567e901b58c3b79c9c5f1847b894d5a9842d70034f792c4d47ee309f056e",
+          "rgbaSha256": "d4e3896ded4c2bda89280f438d9c9ecd35afad1e2c2d13b23f5d652394bc43a1",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-missing-boots/frame-02.png",
+          "pngSha256": "0be0a8650d0eeabf5ad7ff53f368fa066e8a2b43f13fe98abaafd3d3d7d495f3",
+          "rgbaSha256": "4c224c38184ea736a2008b083daba09a5e458da1c516c5134ce1949945a9f63f",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-missing-boots/frame-03.png",
+          "pngSha256": "42392a09d09c10db13a17cfcbc39b06102092613fcc9c7728d0550d50a64d176",
+          "rgbaSha256": "6e07454b18870f1bd262ab8a4343c850386586c5a0cfbe034bc9d0e389fcb44b",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-missing-boots/frame-04.png",
+          "pngSha256": "fb50a20b8697882fb066720dd13a5178fb6eac7263d7280eadd9c2f60740a939",
+          "rgbaSha256": "acfca496f7d11a5bde4ce301d63a18af094446717ffb1a36eae736a5e0025134",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-missing-boots/frame-05.png",
+          "pngSha256": "e6edb8ac610b37cfc26cfe34785ce41a0cf839f034e30ec3a547e89adb59c6ff",
+          "rgbaSha256": "0272ef4a2ff8a06aca26ceae170fd67d8c3d977be8aea19c61d505868a953dc5",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-missing-boots/frame-06.png",
+          "pngSha256": "1b3abf6aab4f403d36dddc05df864a2b13005b9b0720c7bcbd5c1d77c8f6964d",
+          "rgbaSha256": "04d81a322342629493656a804cb1c11cb44a536cf5fad707af358943f1e516e6",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-missing-boots/frame-07.png",
+          "pngSha256": "8c58c8dae09a55e473bc27668986783b44c0a24227cb2bd53b7a6dcc22a4126d",
+          "rgbaSha256": "853449b90b80f65e4d24f6866d1337df5da8edc1190d40f24714c43d0d9d2d4b",
+          "width": 16,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#345a58",
+          "#39445b",
+          "#40363a",
+          "#44363a",
+          "#4e3c39",
+          "#535e75",
+          "#56846b",
+          "#634333",
+          "#75829b",
+          "#79553e",
+          "#87ac7d",
+          "#b87a63",
+          "#c0ce9a",
+          "#e1ae7c"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "motionConsistency": {
+          "passed": false,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/tall-walk-missing-boots/evidence.json",
+            "sha256": "85c507408c13415f2b5f34aaf0f98899b5db40759749b0abb152d81d9829fb31"
+          }
+        },
+        "pivotAlignment": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/tall-walk-missing-boots/evidence.json",
+            "sha256": "85c507408c13415f2b5f34aaf0f98899b5db40759749b0abb152d81d9829fb31"
+          }
+        },
+        "frameSemantics": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/tall-walk-missing-boots/evidence.json",
+            "sha256": "85c507408c13415f2b5f34aaf0f98899b5db40759749b0abb152d81d9829fb31"
+          }
+        },
+        "loopOrTransition": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/tall-walk-missing-boots/evidence.json",
+            "sha256": "85c507408c13415f2b5f34aaf0f98899b5db40759749b0abb152d81d9829fb31"
+          }
+        }
+      }
+    },
+    {
+      "id": "tall-walk-native",
+      "category": "animation",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "producerId": "spriteforge-native-corpus",
+      "role": "train",
+      "source": {
+        "path": "sample/character-profile-motion-pro/motion/adult-1x2-motion.spriteforge",
+        "sha256": "f1aed393ac3d4edbd4b0a8c0930c7b3434d05b06252a0cdf39fb92f0e50e5235",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-PROFILE-MOTION-PRO.az.md",
+          "sha256": "471c42ab9af38b2b64165bfffbabb326c59462bd56767c634d82b97e07ede71c"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-native/frame-00.png",
+          "pngSha256": "72a1ccf290af4376291a1be7a8647344c4d67dd2ae48ea09956b45945060cf66",
+          "rgbaSha256": "5b6207167a0eba00c8754a321d56825614417147d81c6618aca12b0a0a10c861",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-native/frame-01.png",
+          "pngSha256": "180018f3cf1f56a79e8f7034d78f5f8a5ae2be20231770b407277ad7faec9e32",
+          "rgbaSha256": "25c210f8396a39e95d83e25779187ea0c1d1f23cd9c23420fbc4a99dfd5d1f0f",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-native/frame-02.png",
+          "pngSha256": "0be0a8650d0eeabf5ad7ff53f368fa066e8a2b43f13fe98abaafd3d3d7d495f3",
+          "rgbaSha256": "4c224c38184ea736a2008b083daba09a5e458da1c516c5134ce1949945a9f63f",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-native/frame-03.png",
+          "pngSha256": "42392a09d09c10db13a17cfcbc39b06102092613fcc9c7728d0550d50a64d176",
+          "rgbaSha256": "6e07454b18870f1bd262ab8a4343c850386586c5a0cfbe034bc9d0e389fcb44b",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-native/frame-04.png",
+          "pngSha256": "fb50a20b8697882fb066720dd13a5178fb6eac7263d7280eadd9c2f60740a939",
+          "rgbaSha256": "acfca496f7d11a5bde4ce301d63a18af094446717ffb1a36eae736a5e0025134",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-native/frame-05.png",
+          "pngSha256": "e6edb8ac610b37cfc26cfe34785ce41a0cf839f034e30ec3a547e89adb59c6ff",
+          "rgbaSha256": "0272ef4a2ff8a06aca26ceae170fd67d8c3d977be8aea19c61d505868a953dc5",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-native/frame-06.png",
+          "pngSha256": "1b3abf6aab4f403d36dddc05df864a2b13005b9b0720c7bcbd5c1d77c8f6964d",
+          "rgbaSha256": "04d81a322342629493656a804cb1c11cb44a536cf5fad707af358943f1e516e6",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-native/frame-07.png",
+          "pngSha256": "8c58c8dae09a55e473bc27668986783b44c0a24227cb2bd53b7a6dcc22a4126d",
+          "rgbaSha256": "853449b90b80f65e4d24f6866d1337df5da8edc1190d40f24714c43d0d9d2d4b",
+          "width": 16,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#345a58",
+          "#39445b",
+          "#40363a",
+          "#44363a",
+          "#4e3c39",
+          "#535e75",
+          "#56846b",
+          "#634333",
+          "#75829b",
+          "#79553e",
+          "#87ac7d",
+          "#b87a63",
+          "#c0ce9a",
+          "#e1ae7c"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "pivotAlignment": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/tall-walk-native/evidence.json",
+            "sha256": "8c2e432431c461476226572c94251f6710f3eaadb72aac65d398f3430e308847"
+          }
+        },
+        "frameSemantics": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/tall-walk-native/evidence.json",
+            "sha256": "8c2e432431c461476226572c94251f6710f3eaadb72aac65d398f3430e308847"
+          }
+        },
+        "loopOrTransition": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/tall-walk-native/evidence.json",
+            "sha256": "8c2e432431c461476226572c94251f6710f3eaadb72aac65d398f3430e308847"
+          }
+        }
+      }
+    },
+    {
+      "id": "tall-walk-palette-flicker",
+      "category": "animation",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "producerId": "spriteforge-native-corpus",
+      "role": "train",
+      "source": {
+        "path": "sample/character-profile-motion-pro/motion/adult-1x2-motion.spriteforge",
+        "sha256": "f1aed393ac3d4edbd4b0a8c0930c7b3434d05b06252a0cdf39fb92f0e50e5235",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-PROFILE-MOTION-PRO.az.md",
+          "sha256": "471c42ab9af38b2b64165bfffbabb326c59462bd56767c634d82b97e07ede71c"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-palette-flicker/frame-00.png",
+          "pngSha256": "72a1ccf290af4376291a1be7a8647344c4d67dd2ae48ea09956b45945060cf66",
+          "rgbaSha256": "5b6207167a0eba00c8754a321d56825614417147d81c6618aca12b0a0a10c861",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-palette-flicker/frame-01.png",
+          "pngSha256": "bc74b73e716d5e9e1719b5fb6a9a0e0485debea1c18695f08e4df5031f1ffa44",
+          "rgbaSha256": "f5433b976b5ec297c0485621753a778f8461e7a99d9f6ff1dced48e69ff9454d",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-palette-flicker/frame-02.png",
+          "pngSha256": "0be0a8650d0eeabf5ad7ff53f368fa066e8a2b43f13fe98abaafd3d3d7d495f3",
+          "rgbaSha256": "4c224c38184ea736a2008b083daba09a5e458da1c516c5134ce1949945a9f63f",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-palette-flicker/frame-03.png",
+          "pngSha256": "42392a09d09c10db13a17cfcbc39b06102092613fcc9c7728d0550d50a64d176",
+          "rgbaSha256": "6e07454b18870f1bd262ab8a4343c850386586c5a0cfbe034bc9d0e389fcb44b",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-palette-flicker/frame-04.png",
+          "pngSha256": "fb50a20b8697882fb066720dd13a5178fb6eac7263d7280eadd9c2f60740a939",
+          "rgbaSha256": "acfca496f7d11a5bde4ce301d63a18af094446717ffb1a36eae736a5e0025134",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-palette-flicker/frame-05.png",
+          "pngSha256": "e6edb8ac610b37cfc26cfe34785ce41a0cf839f034e30ec3a547e89adb59c6ff",
+          "rgbaSha256": "0272ef4a2ff8a06aca26ceae170fd67d8c3d977be8aea19c61d505868a953dc5",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-palette-flicker/frame-06.png",
+          "pngSha256": "1b3abf6aab4f403d36dddc05df864a2b13005b9b0720c7bcbd5c1d77c8f6964d",
+          "rgbaSha256": "04d81a322342629493656a804cb1c11cb44a536cf5fad707af358943f1e516e6",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-palette-flicker/frame-07.png",
+          "pngSha256": "8c58c8dae09a55e473bc27668986783b44c0a24227cb2bd53b7a6dcc22a4126d",
+          "rgbaSha256": "853449b90b80f65e4d24f6866d1337df5da8edc1190d40f24714c43d0d9d2d4b",
+          "width": 16,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#345a58",
+          "#39445b",
+          "#40363a",
+          "#44363a",
+          "#4e3c39",
+          "#535e75",
+          "#56846b",
+          "#634333",
+          "#75829b",
+          "#79553e",
+          "#87ac7d",
+          "#b87a63",
+          "#c0ce9a",
+          "#e1ae7c"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "pivotAlignment": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/tall-walk-palette-flicker/evidence.json",
+            "sha256": "6941e49ef52b1f849f2405d7763304415f980c7ef022b06f7ef35762d9d8f6d5"
+          }
+        },
+        "frameSemantics": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/tall-walk-palette-flicker/evidence.json",
+            "sha256": "6941e49ef52b1f849f2405d7763304415f980c7ef022b06f7ef35762d9d8f6d5"
+          }
+        },
+        "loopOrTransition": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/tall-walk-palette-flicker/evidence.json",
+            "sha256": "6941e49ef52b1f849f2405d7763304415f980c7ef022b06f7ef35762d9d8f6d5"
+          }
+        }
+      }
+    },
+    {
+      "id": "tall-walk-partial-alpha",
+      "category": "animation",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "producerId": "spriteforge-native-corpus",
+      "role": "train",
+      "source": {
+        "path": "sample/character-profile-motion-pro/motion/adult-1x2-motion.spriteforge",
+        "sha256": "f1aed393ac3d4edbd4b0a8c0930c7b3434d05b06252a0cdf39fb92f0e50e5235",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-PROFILE-MOTION-PRO.az.md",
+          "sha256": "471c42ab9af38b2b64165bfffbabb326c59462bd56767c634d82b97e07ede71c"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-partial-alpha/frame-00.png",
+          "pngSha256": "72a1ccf290af4376291a1be7a8647344c4d67dd2ae48ea09956b45945060cf66",
+          "rgbaSha256": "5b6207167a0eba00c8754a321d56825614417147d81c6618aca12b0a0a10c861",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-partial-alpha/frame-01.png",
+          "pngSha256": "d1d9b3db6a382792e3b3b298694983d7235751da5658f6d01b06b01b6b06b128",
+          "rgbaSha256": "aff481459bb84499317a88cec9b5efeb727fe80e03b37eb1374afbe5fc6066ff",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-partial-alpha/frame-02.png",
+          "pngSha256": "0be0a8650d0eeabf5ad7ff53f368fa066e8a2b43f13fe98abaafd3d3d7d495f3",
+          "rgbaSha256": "4c224c38184ea736a2008b083daba09a5e458da1c516c5134ce1949945a9f63f",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-partial-alpha/frame-03.png",
+          "pngSha256": "42392a09d09c10db13a17cfcbc39b06102092613fcc9c7728d0550d50a64d176",
+          "rgbaSha256": "6e07454b18870f1bd262ab8a4343c850386586c5a0cfbe034bc9d0e389fcb44b",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-partial-alpha/frame-04.png",
+          "pngSha256": "fb50a20b8697882fb066720dd13a5178fb6eac7263d7280eadd9c2f60740a939",
+          "rgbaSha256": "acfca496f7d11a5bde4ce301d63a18af094446717ffb1a36eae736a5e0025134",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-partial-alpha/frame-05.png",
+          "pngSha256": "e6edb8ac610b37cfc26cfe34785ce41a0cf839f034e30ec3a547e89adb59c6ff",
+          "rgbaSha256": "0272ef4a2ff8a06aca26ceae170fd67d8c3d977be8aea19c61d505868a953dc5",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-partial-alpha/frame-06.png",
+          "pngSha256": "1b3abf6aab4f403d36dddc05df864a2b13005b9b0720c7bcbd5c1d77c8f6964d",
+          "rgbaSha256": "04d81a322342629493656a804cb1c11cb44a536cf5fad707af358943f1e516e6",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-partial-alpha/frame-07.png",
+          "pngSha256": "8c58c8dae09a55e473bc27668986783b44c0a24227cb2bd53b7a6dcc22a4126d",
+          "rgbaSha256": "853449b90b80f65e4d24f6866d1337df5da8edc1190d40f24714c43d0d9d2d4b",
+          "width": 16,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#345a58",
+          "#39445b",
+          "#40363a",
+          "#44363a",
+          "#4e3c39",
+          "#535e75",
+          "#56846b",
+          "#634333",
+          "#75829b",
+          "#79553e",
+          "#87ac7d",
+          "#b87a63",
+          "#c0ce9a",
+          "#e1ae7c"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "pivotAlignment": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/tall-walk-partial-alpha/evidence.json",
+            "sha256": "e647097d5ec60cdab523f983f095f93a5689bd1dcb4f40164110866eaaaec7ee"
+          }
+        },
+        "frameSemantics": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/tall-walk-partial-alpha/evidence.json",
+            "sha256": "e647097d5ec60cdab523f983f095f93a5689bd1dcb4f40164110866eaaaec7ee"
+          }
+        },
+        "loopOrTransition": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/tall-walk-partial-alpha/evidence.json",
+            "sha256": "e647097d5ec60cdab523f983f095f93a5689bd1dcb4f40164110866eaaaec7ee"
+          }
+        }
+      }
+    },
+    {
+      "id": "tall-walk-pivot-drift",
+      "category": "animation",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "producerId": "spriteforge-native-corpus",
+      "role": "train",
+      "source": {
+        "path": "sample/character-profile-motion-pro/motion/adult-1x2-motion.spriteforge",
+        "sha256": "f1aed393ac3d4edbd4b0a8c0930c7b3434d05b06252a0cdf39fb92f0e50e5235",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-PROFILE-MOTION-PRO.az.md",
+          "sha256": "471c42ab9af38b2b64165bfffbabb326c59462bd56767c634d82b97e07ede71c"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-pivot-drift/frame-00.png",
+          "pngSha256": "72a1ccf290af4376291a1be7a8647344c4d67dd2ae48ea09956b45945060cf66",
+          "rgbaSha256": "5b6207167a0eba00c8754a321d56825614417147d81c6618aca12b0a0a10c861",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-pivot-drift/frame-01.png",
+          "pngSha256": "180018f3cf1f56a79e8f7034d78f5f8a5ae2be20231770b407277ad7faec9e32",
+          "rgbaSha256": "25c210f8396a39e95d83e25779187ea0c1d1f23cd9c23420fbc4a99dfd5d1f0f",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-pivot-drift/frame-02.png",
+          "pngSha256": "0be0a8650d0eeabf5ad7ff53f368fa066e8a2b43f13fe98abaafd3d3d7d495f3",
+          "rgbaSha256": "4c224c38184ea736a2008b083daba09a5e458da1c516c5134ce1949945a9f63f",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-pivot-drift/frame-03.png",
+          "pngSha256": "42392a09d09c10db13a17cfcbc39b06102092613fcc9c7728d0550d50a64d176",
+          "rgbaSha256": "6e07454b18870f1bd262ab8a4343c850386586c5a0cfbe034bc9d0e389fcb44b",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-pivot-drift/frame-04.png",
+          "pngSha256": "fb50a20b8697882fb066720dd13a5178fb6eac7263d7280eadd9c2f60740a939",
+          "rgbaSha256": "acfca496f7d11a5bde4ce301d63a18af094446717ffb1a36eae736a5e0025134",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-pivot-drift/frame-05.png",
+          "pngSha256": "e6edb8ac610b37cfc26cfe34785ce41a0cf839f034e30ec3a547e89adb59c6ff",
+          "rgbaSha256": "0272ef4a2ff8a06aca26ceae170fd67d8c3d977be8aea19c61d505868a953dc5",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-pivot-drift/frame-06.png",
+          "pngSha256": "1b3abf6aab4f403d36dddc05df864a2b13005b9b0720c7bcbd5c1d77c8f6964d",
+          "rgbaSha256": "04d81a322342629493656a804cb1c11cb44a536cf5fad707af358943f1e516e6",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-pivot-drift/frame-07.png",
+          "pngSha256": "8c58c8dae09a55e473bc27668986783b44c0a24227cb2bd53b7a6dcc22a4126d",
+          "rgbaSha256": "853449b90b80f65e4d24f6866d1337df5da8edc1190d40f24714c43d0d9d2d4b",
+          "width": 16,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#345a58",
+          "#39445b",
+          "#40363a",
+          "#44363a",
+          "#4e3c39",
+          "#535e75",
+          "#56846b",
+          "#634333",
+          "#75829b",
+          "#79553e",
+          "#87ac7d",
+          "#b87a63",
+          "#c0ce9a",
+          "#e1ae7c"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "pivotAlignment": {
+          "passed": false,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/tall-walk-pivot-drift/evidence.json",
+            "sha256": "b06e5dcc427a6113b7b27dab64702289cbbed5c5c0f6d77e8490e84531d9336d"
+          }
+        },
+        "frameSemantics": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/tall-walk-pivot-drift/evidence.json",
+            "sha256": "b06e5dcc427a6113b7b27dab64702289cbbed5c5c0f6d77e8490e84531d9336d"
+          }
+        },
+        "loopOrTransition": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/tall-walk-pivot-drift/evidence.json",
+            "sha256": "b06e5dcc427a6113b7b27dab64702289cbbed5c5c0f6d77e8490e84531d9336d"
+          }
+        }
+      }
+    },
+    {
+      "id": "tall-walk-wrong-timing",
+      "category": "animation",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "producerId": "spriteforge-native-corpus",
+      "role": "train",
+      "source": {
+        "path": "sample/character-profile-motion-pro/motion/adult-1x2-motion.spriteforge",
+        "sha256": "f1aed393ac3d4edbd4b0a8c0930c7b3434d05b06252a0cdf39fb92f0e50e5235",
+        "license": "repository-original",
+        "rightsReviewed": true,
+        "rightsEvidence": {
+          "path": "docs/CHARACTER-PROFILE-MOTION-PRO.az.md",
+          "sha256": "471c42ab9af38b2b64165bfffbabb326c59462bd56767c634d82b97e07ede71c"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-wrong-timing/frame-00.png",
+          "pngSha256": "72a1ccf290af4376291a1be7a8647344c4d67dd2ae48ea09956b45945060cf66",
+          "rgbaSha256": "5b6207167a0eba00c8754a321d56825614417147d81c6618aca12b0a0a10c861",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-wrong-timing/frame-01.png",
+          "pngSha256": "180018f3cf1f56a79e8f7034d78f5f8a5ae2be20231770b407277ad7faec9e32",
+          "rgbaSha256": "25c210f8396a39e95d83e25779187ea0c1d1f23cd9c23420fbc4a99dfd5d1f0f",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-wrong-timing/frame-02.png",
+          "pngSha256": "0be0a8650d0eeabf5ad7ff53f368fa066e8a2b43f13fe98abaafd3d3d7d495f3",
+          "rgbaSha256": "4c224c38184ea736a2008b083daba09a5e458da1c516c5134ce1949945a9f63f",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-wrong-timing/frame-03.png",
+          "pngSha256": "42392a09d09c10db13a17cfcbc39b06102092613fcc9c7728d0550d50a64d176",
+          "rgbaSha256": "6e07454b18870f1bd262ab8a4343c850386586c5a0cfbe034bc9d0e389fcb44b",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-wrong-timing/frame-04.png",
+          "pngSha256": "fb50a20b8697882fb066720dd13a5178fb6eac7263d7280eadd9c2f60740a939",
+          "rgbaSha256": "acfca496f7d11a5bde4ce301d63a18af094446717ffb1a36eae736a5e0025134",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-wrong-timing/frame-05.png",
+          "pngSha256": "e6edb8ac610b37cfc26cfe34785ce41a0cf839f034e30ec3a547e89adb59c6ff",
+          "rgbaSha256": "0272ef4a2ff8a06aca26ceae170fd67d8c3d977be8aea19c61d505868a953dc5",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-wrong-timing/frame-06.png",
+          "pngSha256": "1b3abf6aab4f403d36dddc05df864a2b13005b9b0720c7bcbd5c1d77c8f6964d",
+          "rgbaSha256": "04d81a322342629493656a804cb1c11cb44a536cf5fad707af358943f1e516e6",
+          "width": 16,
+          "height": 32
+        },
+        {
+          "path": "sample/quality-learning-pro/character/tall-walk-wrong-timing/frame-07.png",
+          "pngSha256": "8c58c8dae09a55e473bc27668986783b44c0a24227cb2bd53b7a6dcc22a4126d",
+          "rgbaSha256": "853449b90b80f65e4d24f6866d1337df5da8edc1190d40f24714c43d0d9d2d4b",
+          "width": 16,
+          "height": 32
+        }
+      ],
+      "contract": {
+        "allowedPalette": [
+          "#345a58",
+          "#39445b",
+          "#40363a",
+          "#44363a",
+          "#4e3c39",
+          "#535e75",
+          "#56846b",
+          "#634333",
+          "#75829b",
+          "#79553e",
+          "#87ac7d",
+          "#b87a63",
+          "#c0ce9a",
+          "#e1ae7c"
+        ],
+        "alpha": "binary"
+      },
+      "checks": {
+        "pivotAlignment": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/tall-walk-wrong-timing/evidence.json",
+            "sha256": "573062b5934df716b9ba18db1d6072c64f51e09ebaee61dbad79544f88e329ad"
+          }
+        },
+        "frameSemantics": {
+          "passed": false,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/tall-walk-wrong-timing/evidence.json",
+            "sha256": "573062b5934df716b9ba18db1d6072c64f51e09ebaee61dbad79544f88e329ad"
+          }
+        },
+        "loopOrTransition": {
+          "passed": true,
+          "evidence": {
+            "path": "sample/quality-learning-pro/character/tall-walk-wrong-timing/evidence.json",
+            "sha256": "573062b5934df716b9ba18db1d6072c64f51e09ebaee61dbad79544f88e329ad"
+          }
+        }
+      }
+    }
+  ]
+}

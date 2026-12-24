@@ -42,3 +42,23 @@ Native V3 train/validation-dan **12 / 6 mixed obyekt ailəsi**, 20 namizəd reci
 ## Açıq problem
 
 Avtomatik material tanıma üçün yeni, ayrı müəllif/üslub data lazımdır. Material Data Pro eyni xarici holdout-da əvvəlki V3 31,73% accepted, əlavə data ilə 27,56%, gate FAIL. Ona görə aşağı score-lu modeldən pseudo-label götürülmür. Guide və asset QA research nəticələri keyfiyyət təminatı yox, sübutdur. Eksperimentin şərtləri keçməyənədək production default dəyişmir.
+
+### Frozen recipe: yeni xarici diaqnostika və ehtiyatlı alternativ
+
+İki yeni qarışıq material obyekti — Idylwild dəmir qazma aləti (taxta + metal), NettySvit dibçək bitkisi (keramika + bitki). Hər ikisi ML train/validation/test-dən ayrıca saxlanıb. Mənbə/maska SHA və [CC0 lisenziya sübutları](../sample/material-learning-quality-pro/diagnostics/manifest.json) qeydə alınıb. V3 train/validation nəticəsini dəyişdirmədən frozen recipe replay:
+
+| Variant | Düzgün qəbul / qəbul | Qiymətləndirilən precision | Coverage | Naməlum qəbul (doğru sayılmayıb) | Actual preview |
+|---|---:|---:|---:|---:|---|
+| 2-click baza | 230/275 | 83,64% | 95,16% | 116 | Core diaqnostika |
+| 6-click unrestricted | 278/284 | 97,89% | 98,27% | 117 | 1 ready, 1 abstain |
+| 6-click radius32 (sonradan diaqnostik müqayisə, validation-dan əvvəlcədən məlum) | 181/181 | 100% | 62,63% | 0 | 2/2 ready |
+
+289 known pixel, bütün namizəd click nöqtələri score-dan çıxıb. Bu nümunələrdə ayrıca məlum unsupported pixel yoxdur; false-acceptance dərəcəsi buna görə ölçülmür. Unrestricted pickaxe preview tam partition və residual boşluğu səbəbi ilə mövcud təhlükəsizlik qaydasına uyğun abstain oldu. Daha konservativ swatch recipe naməlum outline-ı residual saxlayaraq hər iki preview-nu ready etdi; bu, **etibarlı praktik alternativdir**, lakin əhatəsi aşağıdır. Seçilmiş policy dəyişdirilmədi, eyni xarici obyektlərin sonrakı müqayisəsi yeni blind sınaq sayılmır. Native source faylları dəyişməyib; Netty PNG import-da 89 tam şəffaf pikselin görünməyən RGB-si standart renderer tərəfindən canonical edildi, görünən RGBA və project version eyni qaldı. Avtomatik apply yoxdur.
+
+`sample/quality-learning-pro/guided/external-diagnostic.json` ilkin freeze, `posthoc/external-diagnostic.json` ikinci comparison. Native sheet sütunları: source, review mask, baza, 6-click open, konservativ 6-click radius32 (sonuncu posthoc sheet). Gerçək CLI test exposed V3 test rastrlarını fiziki çıxarır və eyni train/validation hesabatını bərpa edir — test sızması yoxdur. 2/2 yeni sınaq.
+
+### Ətraf mühit və personaj üçün reward qapısı
+
+44 mövcud native/control namizədi (10 environment, 34 character/animation) vahid manifestdə. İlk texniki ledger: 29 reject, 15 quarantine, 0 reward. Native 4 terrain map SDK replay byte-exact; 400 seam join/pair 0 mismatch, 256→47 mask, 80% adjacent təkrar → 23,125%. Palette-legal süni confetti control 0 repeat və 0 grid namizədi olsa da 26,18% yüksək kontrast/11,09% orphan (normal varied 1,32% /0,48%) — texniki qapı rədd edir. Bu, sadəcə daha çox variasiya = keyfiyyət olmadığını göstərir.
+
+Personaj: 4 actual native layihə, 3 qrup lock, 224 native PNG frame artifacts; 26 idarə olunan qüsur (duplicate facing, itkin boot, palette-only, alpha-only, pivot, timing, wrong loop, actual contact .4→2.4px) rədd, 8 native quarantine. Compact yerişdə loop seam ayrıca baxış tələb edir; arxa saç başı örtəndə yanlış anatomy failure yaradılmır. Review-lər ayrıca attestations; texniki testlər həqiqi bədii balı əvəz etmir.
