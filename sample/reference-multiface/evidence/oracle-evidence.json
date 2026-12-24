@@ -1,0 +1,122 @@
+[
+  {
+    "geometry": {
+      "joint": [
+        26,
+        15
+      ],
+      "left": [
+        -20,
+        -5
+      ],
+      "right": [
+        12,
+        -6
+      ],
+      "height": 20
+    },
+    "union": 820,
+    "shared": 0,
+    "outer": 0,
+    "perFace": {
+      "front": 400,
+      "right": 240,
+      "top": 180
+    },
+    "sampled": {
+      "front": 225,
+      "right": 180,
+      "top": 135
+    }
+  },
+  {
+    "geometry": {
+      "joint": [
+        26,
+        15
+      ],
+      "left": [
+        -17,
+        -7
+      ],
+      "right": [
+        13,
+        -5
+      ],
+      "height": 16
+    },
+    "union": 658,
+    "shared": 2,
+    "outer": 4,
+    "perFace": {
+      "front": 273,
+      "right": 209,
+      "top": 176
+    },
+    "sampled": {
+      "front": 225,
+      "right": 195,
+      "top": 135
+    }
+  },
+  {
+    "geometry": {
+      "joint": [
+        30,
+        22
+      ],
+      "left": [
+        -8,
+        -19
+      ],
+      "right": [
+        7,
+        -1
+      ],
+      "height": 1
+    },
+    "union": 157,
+    "shared": 1,
+    "outer": 2,
+    "perFace": {
+      "front": 8,
+      "right": 8,
+      "top": 141
+    },
+    "sampled": {
+      "front": 8,
+      "right": 8,
+      "top": 132
+    }
+  },
+  {
+    "geometry": {
+      "joint": [
+        30,
+        22
+      ],
+      "left": [
+        -9,
+        -9
+      ],
+      "right": [
+        7,
+        -7
+      ],
+      "height": 1
+    },
+    "union": 158,
+    "shared": 16,
+    "outer": 32,
+    "perFace": {
+      "front": 18,
+      "right": 14,
+      "top": 126
+    },
+    "sampled": {
+      "front": 18,
+      "right": 14,
+      "top": 126
+    }
+  }
+]

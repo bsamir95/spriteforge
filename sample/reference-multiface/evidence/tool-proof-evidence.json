@@ -1,0 +1,48 @@
+{
+  "seamTie": {
+    "union": 658,
+    "shared": 2,
+    "outer": 4,
+    "fullRGBAEqual": true
+  },
+  "art": {
+    "union": 940,
+    "perFace": {
+      "front": 528,
+      "right": 220,
+      "top": 192
+    },
+    "fullRGBAEqual": true
+  },
+  "invalid": [
+    "Left and right endpoints must lie to either side of the shared corner, at or above it",
+    "The top face must have positive visible depth",
+    "Left and right endpoints must lie to either side of the shared corner, at or above it",
+    "Left and right endpoints must lie to either side of the shared corner, at or above it",
+    "geometry.height Too small: expected number to be >=2",
+    "Assembled faces would leave the native canvas",
+    "Left and right endpoints must lie to either side of the shared corner, at or above it",
+    "Layer not found",
+    "Source face leaves its native canvas",
+    "Source face rectangles must not overlap in the same asset",
+    "Front and right source sizes must equal their exact native projected width and common height",
+    "Source face must be fully opaque, visible and isolated for every rectangular texel",
+    "Source face intersects protected artwork",
+    "Source face contains a color outside the locked project palette"
+  ],
+  "parity": [
+    "SDK",
+    "CLI",
+    "REST",
+    "compact lean MCP"
+  ],
+  "lifecycle": [
+    "one copy",
+    "one revision",
+    "3 exact editable ownership layers",
+    "source unchanged",
+    "undo",
+    "redo",
+    "portable re-open"
+  ]
+}

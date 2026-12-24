@@ -1,0 +1,232 @@
+{
+  "mimeType": "image/png",
+  "canvas": {
+    "width": 56,
+    "height": 48
+  },
+  "geometry": {
+    "joint": [
+      32,
+      24
+    ],
+    "left": [
+      12,
+      20
+    ],
+    "right": [
+      44,
+      18
+    ],
+    "height": 12
+  },
+  "faces": {
+    "front": {
+      "assetId": "21424f60-91e",
+      "layerId": "44f58ce0-ef0",
+      "sourceRect": {
+        "x": 0,
+        "y": 0,
+        "width": 20,
+        "height": 12
+      }
+    },
+    "right": {
+      "assetId": "14a43c4f-a92",
+      "layerId": "a323247e-fbd",
+      "sourceRect": {
+        "x": 0,
+        "y": 0,
+        "width": 12,
+        "height": 12
+      }
+    },
+    "top": {
+      "assetId": "a3671a4d-844",
+      "layerId": "108aedf1-b23",
+      "sourceRect": {
+        "x": 0,
+        "y": 0,
+        "width": 20,
+        "height": 8
+      }
+    }
+  },
+  "outline": [
+    [
+      24,
+      14
+    ],
+    [
+      44,
+      18
+    ],
+    [
+      44,
+      30
+    ],
+    [
+      32,
+      36
+    ],
+    [
+      12,
+      32
+    ],
+    [
+      12,
+      20
+    ]
+  ],
+  "metadataNeedsReview": true,
+  "projection": "three-declared-visible-planar-faces",
+  "boundaryTiePriority": [
+    "front",
+    "right",
+    "top"
+  ],
+  "metrics": {
+    "faces": {
+      "front": {
+        "sourceRect": {
+          "x": 0,
+          "y": 0,
+          "width": 20,
+          "height": 12
+        },
+        "target": [
+          [
+            12,
+            20
+          ],
+          [
+            32,
+            24
+          ],
+          [
+            32,
+            36
+          ],
+          [
+            12,
+            32
+          ]
+        ],
+        "bounds": {
+          "x": 12,
+          "y": 20,
+          "w": 20,
+          "h": 16
+        },
+        "sourceTexels": 240,
+        "projectedTexels": 244,
+        "distinctSourceTexelsSampled": 240,
+        "droppedSourceTexels": 0,
+        "sourceColors": 4,
+        "projectedColors": 4,
+        "entireColorsLost": 0,
+        "rareColorTexelsLost": 0,
+        "colorsOutsideProjectPalette": 0,
+        "meanProjectedLuma": 0.4659
+      },
+      "right": {
+        "sourceRect": {
+          "x": 0,
+          "y": 0,
+          "width": 12,
+          "height": 12
+        },
+        "target": [
+          [
+            32,
+            24
+          ],
+          [
+            44,
+            18
+          ],
+          [
+            44,
+            30
+          ],
+          [
+            32,
+            36
+          ]
+        ],
+        "bounds": {
+          "x": 32,
+          "y": 18,
+          "w": 12,
+          "h": 18
+        },
+        "sourceTexels": 144,
+        "projectedTexels": 144,
+        "distinctSourceTexelsSampled": 144,
+        "droppedSourceTexels": 0,
+        "sourceColors": 3,
+        "projectedColors": 3,
+        "entireColorsLost": 0,
+        "rareColorTexelsLost": 0,
+        "colorsOutsideProjectPalette": 0,
+        "meanProjectedLuma": 0.3854
+      },
+      "top": {
+        "sourceRect": {
+          "x": 0,
+          "y": 0,
+          "width": 20,
+          "height": 8
+        },
+        "target": [
+          [
+            12,
+            20
+          ],
+          [
+            32,
+            24
+          ],
+          [
+            44,
+            18
+          ],
+          [
+            24,
+            14
+          ]
+        ],
+        "bounds": {
+          "x": 13,
+          "y": 14,
+          "w": 30,
+          "h": 10
+        },
+        "sourceTexels": 160,
+        "projectedTexels": 168,
+        "distinctSourceTexelsSampled": 136,
+        "droppedSourceTexels": 24,
+        "sourceColors": 3,
+        "projectedColors": 3,
+        "entireColorsLost": 0,
+        "rareColorTexelsLost": 0,
+        "colorsOutsideProjectPalette": 0,
+        "meanProjectedLuma": 0.6231
+      }
+    },
+    "opaquePixels": 556,
+    "transparentHoles": 0,
+    "interiorOverlaps": 0,
+    "seamTiePixels": 4,
+    "newColors": 0
+  },
+  "outputSha256": "373171838eaabb87148d6db50231ed0434a4a9cabb5eb775bc82da829d8ea723",
+  "fingerprint": "6c47a90dbef789259ea156e768f151546e9991db6cbd0d523f41c0f85d2213a5",
+  "reviewedVersion": 51,
+  "sourceUnchanged": true,
+  "archiveExact": true,
+  "layerNames": [
+    "Front",
+    "Right",
+    "Top"
+  ]
+}

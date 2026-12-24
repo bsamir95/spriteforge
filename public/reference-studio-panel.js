@@ -2,6 +2,7 @@ import { t as translate } from './i18n.js'
 import {supportsAdaptivePalette} from './adaptive-palette-panel.js'
 import {supportsReferenceSegmentation} from './reference-segmentation-panel.js'
 import {supportsReferenceStyleAdapt} from './reference-style-adapt-panel.js'
+import {supportsReferenceMultiface} from './reference-multiface-panel.js'
 import {supportsReferencePlane} from './reference-plane-panel.js'
 import {supportsReferenceRepair} from './reference-repair-panel.js'
 import {supportsReferenceStyleFit} from './reference-style-fit-panel.js'
@@ -10,7 +11,7 @@ import { supportsComponentReshape } from './component-reshape-panel.js'
 import { supportsReferenceComponent } from './reference-component-panel.js'
 import { supportsPartSuggestions } from './part-suggestions-panel.js'
 
-export function openReferenceStudio({asset,layer,go,t=translate}) {
+export function openReferenceStudio({asset,layer,assets,go,t=translate}) {
   const dialog=document.createElement('dialog')
   dialog.setAttribute('aria-labelledby','reference-studio-title')
   dialog.style.cssText='width:min(570px,92vw);max-height:84vh;overflow:auto;padding:16px'
@@ -54,7 +55,7 @@ export function openReferenceStudio({asset,layer,go,t=translate}) {
     ['Protected areas','protectedRegions',editable],
   ])
   step('Review the edit at 1×','Preview the result first and save an editable copy if you like it.',[
-    ['Project one visible flat face','referencePlane',supportsReferencePlane(asset,layer)],['Repair missing pixels from matching part','referenceRepair',supportsReferenceRepair(asset,layer)],['Separate and reshape','referenceReshape',selected&&supportsReferenceComponent(asset,layer)],
+    ['Project one visible flat face','referencePlane',supportsReferencePlane(asset,layer)],['Assemble three visible faces','referenceMultiface',supportsReferenceMultiface(assets)],['Repair missing pixels from matching part','referenceRepair',supportsReferenceRepair(asset,layer)],['Separate and reshape','referenceReshape',selected&&supportsReferenceComponent(asset,layer)],
     ['Reshape component','componentReshape',selected&&supportsComponentReshape(asset,layer)],['Material tones','materialRamp',selected],['Match several parts to project style','referenceStyleParts',raster&&asset.layers?.length>=2],['Adapt full material tones','referenceStyleAdapt',supportsReferenceStyleAdapt(asset)],['Inspect project style fit','referenceStyleFit',supportsReferenceStyleFit(asset)],['Detail contrast','detailContrast',selected],['Material finish','materialFinish',selected],
   ])
   step('Save or export','Keep the editable project or export the current sprite as PNG.',[['Export asset','export',!!asset],['Download editable project','saveProjectFile',!!asset]])
