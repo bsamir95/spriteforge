@@ -1,0 +1,1849 @@
+{
+  "seed": 7183,
+  "classes": [
+    "wood",
+    "stone",
+    "vegetation",
+    "other"
+  ],
+  "samples": {
+    "train": {
+      "images": 21,
+      "families": 18,
+      "pixels": 27148
+    },
+    "validation": {
+      "images": 5,
+      "families": 5,
+      "pixels": 5132
+    },
+    "test": {
+      "images": 6,
+      "families": 6,
+      "pixels": 7199
+    }
+  },
+  "bestEpoch": 51,
+  "validationThreshold": 0.75,
+  "validationAccepted": {
+    "pixels": 5132,
+    "coverage": 0.9220576773187841,
+    "accuracy": 0.7394777864380359,
+    "acceptedAccuracy": 0.8019864750633982,
+    "macroF1": 0.6967479265644738,
+    "confusion": [
+      [
+        2419,
+        5,
+        12,
+        176,
+        272
+      ],
+      [
+        0,
+        447,
+        7,
+        4,
+        53
+      ],
+      [
+        0,
+        3,
+        595,
+        0,
+        16
+      ],
+      [
+        28,
+        618,
+        84,
+        334,
+        59
+      ]
+    ],
+    "perClass": {
+      "wood": {
+        "precision": 0.9885574172456069,
+        "recall": 0.8387656033287101,
+        "f1": 0.9075220408928906,
+        "support": 2884
+      },
+      "stone": {
+        "precision": 0.41658900279589933,
+        "recall": 0.8747553816046967,
+        "f1": 0.5643939393939393,
+        "support": 511
+      },
+      "vegetation": {
+        "precision": 0.8524355300859598,
+        "recall": 0.9690553745928339,
+        "f1": 0.9070121951219512,
+        "support": 614
+      },
+      "other": {
+        "precision": 0.6498054474708171,
+        "recall": 0.29741763134461263,
+        "f1": 0.40806353084911423,
+        "support": 1123
+      }
+    }
+  },
+  "testRaw": {
+    "pixels": 7199,
+    "coverage": 1.0,
+    "accuracy": 0.6845395193776913,
+    "acceptedAccuracy": 0.6845395193776913,
+    "macroF1": 0.5795613531351058,
+    "confusion": [
+      [
+        2863,
+        504,
+        43,
+        838,
+        0
+      ],
+      [
+        6,
+        1639,
+        50,
+        181,
+        0
+      ],
+      [
+        11,
+        7,
+        328,
+        243,
+        0
+      ],
+      [
+        241,
+        147,
+        0,
+        98,
+        0
+      ]
+    ],
+    "perClass": {
+      "wood": {
+        "precision": 0.9173341877603333,
+        "recall": 0.6739642184557438,
+        "f1": 0.7770389469398833,
+        "support": 4248
+      },
+      "stone": {
+        "precision": 0.7135393992163692,
+        "recall": 0.8736673773987207,
+        "f1": 0.7855260004792716,
+        "support": 1876
+      },
+      "vegetation": {
+        "precision": 0.7790973871733967,
+        "recall": 0.5568760611205433,
+        "f1": 0.6495049504950495,
+        "support": 589
+      },
+      "other": {
+        "precision": 0.07205882352941176,
+        "recall": 0.20164609053497942,
+        "f1": 0.10617551462621885,
+        "support": 486
+      }
+    }
+  },
+  "testAccepted": {
+    "pixels": 7199,
+    "coverage": 0.8572023892207251,
+    "accuracy": 0.6280038894290874,
+    "acceptedAccuracy": 0.732620320855615,
+    "macroF1": 0.5603074528920685,
+    "confusion": [
+      [
+        2645,
+        434,
+        34,
+        517,
+        618
+      ],
+      [
+        4,
+        1509,
+        24,
+        94,
+        245
+      ],
+      [
+        9,
+        0,
+        307,
+        212,
+        61
+      ],
+      [
+        197,
+        125,
+        0,
+        60,
+        104
+      ]
+    ],
+    "perClass": {
+      "wood": {
+        "precision": 0.9264448336252189,
+        "recall": 0.6226459510357816,
+        "f1": 0.74475573701253,
+        "support": 4248
+      },
+      "stone": {
+        "precision": 0.7296905222437138,
+        "recall": 0.8043710021321961,
+        "f1": 0.7652129817444219,
+        "support": 1876
+      },
+      "vegetation": {
+        "precision": 0.8410958904109589,
+        "recall": 0.5212224108658744,
+        "f1": 0.6436058700209644,
+        "support": 589
+      },
+      "other": {
+        "precision": 0.06795016987542468,
+        "recall": 0.12345679012345678,
+        "f1": 0.08765522279035791,
+        "support": 486
+      }
+    }
+  },
+  "testNearestPalette": {
+    "pixels": 7199,
+    "coverage": 1.0,
+    "accuracy": 0.7389915266009168,
+    "acceptedAccuracy": 0.7389915266009168,
+    "macroF1": 0.6267218088852292,
+    "confusion": [
+      [
+        3414,
+        0,
+        0,
+        834,
+        0
+      ],
+      [
+        143,
+        1456,
+        0,
+        277,
+        0
+      ],
+      [
+        19,
+        0,
+        288,
+        282,
+        0
+      ],
+      [
+        184,
+        140,
+        0,
+        162,
+        0
+      ]
+    ],
+    "perClass": {
+      "wood": {
+        "precision": 0.9079787234042553,
+        "recall": 0.8036723163841808,
+        "f1": 0.8526473526473527,
+        "support": 4248
+      },
+      "stone": {
+        "precision": 0.9122807017543859,
+        "recall": 0.7761194029850746,
+        "f1": 0.8387096774193548,
+        "support": 1876
+      },
+      "vegetation": {
+        "precision": 1.0,
+        "recall": 0.48896434634974534,
+        "f1": 0.6567844925883695,
+        "support": 589
+      },
+      "other": {
+        "precision": 0.10418006430868167,
+        "recall": 0.3333333333333333,
+        "f1": 0.15874571288584027,
+        "support": 486
+      }
+    }
+  },
+  "status": "research-only",
+  "history": [
+    {
+      "epoch": 1,
+      "trainLoss": 0.971679,
+      "validationMacroF1": 0.634824
+    },
+    {
+      "epoch": 2,
+      "trainLoss": 0.460656,
+      "validationMacroF1": 0.668391
+    },
+    {
+      "epoch": 3,
+      "trainLoss": 0.349982,
+      "validationMacroF1": 0.678898
+    },
+    {
+      "epoch": 4,
+      "trainLoss": 0.292463,
+      "validationMacroF1": 0.685755
+    },
+    {
+      "epoch": 5,
+      "trainLoss": 0.252716,
+      "validationMacroF1": 0.682291
+    },
+    {
+      "epoch": 6,
+      "trainLoss": 0.224084,
+      "validationMacroF1": 0.680461
+    },
+    {
+      "epoch": 7,
+      "trainLoss": 0.210522,
+      "validationMacroF1": 0.684365
+    },
+    {
+      "epoch": 8,
+      "trainLoss": 0.190129,
+      "validationMacroF1": 0.692771
+    },
+    {
+      "epoch": 9,
+      "trainLoss": 0.183171,
+      "validationMacroF1": 0.686421
+    },
+    {
+      "epoch": 10,
+      "trainLoss": 0.172348,
+      "validationMacroF1": 0.687849
+    },
+    {
+      "epoch": 11,
+      "trainLoss": 0.166486,
+      "validationMacroF1": 0.68915
+    },
+    {
+      "epoch": 12,
+      "trainLoss": 0.157129,
+      "validationMacroF1": 0.685738
+    },
+    {
+      "epoch": 13,
+      "trainLoss": 0.148217,
+      "validationMacroF1": 0.688358
+    },
+    {
+      "epoch": 14,
+      "trainLoss": 0.13836,
+      "validationMacroF1": 0.68882
+    },
+    {
+      "epoch": 15,
+      "trainLoss": 0.134749,
+      "validationMacroF1": 0.69839
+    },
+    {
+      "epoch": 16,
+      "trainLoss": 0.131452,
+      "validationMacroF1": 0.680119
+    },
+    {
+      "epoch": 17,
+      "trainLoss": 0.128239,
+      "validationMacroF1": 0.679987
+    },
+    {
+      "epoch": 18,
+      "trainLoss": 0.119725,
+      "validationMacroF1": 0.683516
+    },
+    {
+      "epoch": 19,
+      "trainLoss": 0.118254,
+      "validationMacroF1": 0.694858
+    },
+    {
+      "epoch": 20,
+      "trainLoss": 0.114612,
+      "validationMacroF1": 0.687885
+    },
+    {
+      "epoch": 21,
+      "trainLoss": 0.113106,
+      "validationMacroF1": 0.687653
+    },
+    {
+      "epoch": 22,
+      "trainLoss": 0.110412,
+      "validationMacroF1": 0.694351
+    },
+    {
+      "epoch": 23,
+      "trainLoss": 0.095419,
+      "validationMacroF1": 0.683391
+    },
+    {
+      "epoch": 24,
+      "trainLoss": 0.1046,
+      "validationMacroF1": 0.678904
+    },
+    {
+      "epoch": 25,
+      "trainLoss": 0.101994,
+      "validationMacroF1": 0.688789
+    },
+    {
+      "epoch": 26,
+      "trainLoss": 0.100032,
+      "validationMacroF1": 0.690844
+    },
+    {
+      "epoch": 27,
+      "trainLoss": 0.100935,
+      "validationMacroF1": 0.690406
+    },
+    {
+      "epoch": 28,
+      "trainLoss": 0.097001,
+      "validationMacroF1": 0.688703
+    },
+    {
+      "epoch": 29,
+      "trainLoss": 0.095272,
+      "validationMacroF1": 0.685378
+    },
+    {
+      "epoch": 30,
+      "trainLoss": 0.091818,
+      "validationMacroF1": 0.690579
+    },
+    {
+      "epoch": 31,
+      "trainLoss": 0.096198,
+      "validationMacroF1": 0.690206
+    },
+    {
+      "epoch": 32,
+      "trainLoss": 0.094281,
+      "validationMacroF1": 0.695795
+    },
+    {
+      "epoch": 33,
+      "trainLoss": 0.091626,
+      "validationMacroF1": 0.704949
+    },
+    {
+      "epoch": 34,
+      "trainLoss": 0.085818,
+      "validationMacroF1": 0.68939
+    },
+    {
+      "epoch": 35,
+      "trainLoss": 0.082564,
+      "validationMacroF1": 0.687967
+    },
+    {
+      "epoch": 36,
+      "trainLoss": 0.088629,
+      "validationMacroF1": 0.697394
+    },
+    {
+      "epoch": 37,
+      "trainLoss": 0.081238,
+      "validationMacroF1": 0.697793
+    },
+    {
+      "epoch": 38,
+      "trainLoss": 0.085039,
+      "validationMacroF1": 0.695135
+    },
+    {
+      "epoch": 39,
+      "trainLoss": 0.087597,
+      "validationMacroF1": 0.702197
+    },
+    {
+      "epoch": 40,
+      "trainLoss": 0.085523,
+      "validationMacroF1": 0.697534
+    },
+    {
+      "epoch": 41,
+      "trainLoss": 0.086806,
+      "validationMacroF1": 0.686505
+    },
+    {
+      "epoch": 42,
+      "trainLoss": 0.080296,
+      "validationMacroF1": 0.698954
+    },
+    {
+      "epoch": 43,
+      "trainLoss": 0.076669,
+      "validationMacroF1": 0.701598
+    },
+    {
+      "epoch": 44,
+      "trainLoss": 0.073661,
+      "validationMacroF1": 0.703101
+    },
+    {
+      "epoch": 45,
+      "trainLoss": 0.077197,
+      "validationMacroF1": 0.705421
+    },
+    {
+      "epoch": 46,
+      "trainLoss": 0.077889,
+      "validationMacroF1": 0.701988
+    },
+    {
+      "epoch": 47,
+      "trainLoss": 0.07148,
+      "validationMacroF1": 0.698166
+    },
+    {
+      "epoch": 48,
+      "trainLoss": 0.074666,
+      "validationMacroF1": 0.701664
+    },
+    {
+      "epoch": 49,
+      "trainLoss": 0.075146,
+      "validationMacroF1": 0.697342
+    },
+    {
+      "epoch": 50,
+      "trainLoss": 0.081494,
+      "validationMacroF1": 0.697691
+    },
+    {
+      "epoch": 51,
+      "trainLoss": 0.078101,
+      "validationMacroF1": 0.708916
+    },
+    {
+      "epoch": 52,
+      "trainLoss": 0.072412,
+      "validationMacroF1": 0.702684
+    },
+    {
+      "epoch": 53,
+      "trainLoss": 0.070279,
+      "validationMacroF1": 0.699529
+    },
+    {
+      "epoch": 54,
+      "trainLoss": 0.0734,
+      "validationMacroF1": 0.70601
+    },
+    {
+      "epoch": 55,
+      "trainLoss": 0.069155,
+      "validationMacroF1": 0.698233
+    },
+    {
+      "epoch": 56,
+      "trainLoss": 0.073551,
+      "validationMacroF1": 0.699672
+    },
+    {
+      "epoch": 57,
+      "trainLoss": 0.071999,
+      "validationMacroF1": 0.6961
+    },
+    {
+      "epoch": 58,
+      "trainLoss": 0.072722,
+      "validationMacroF1": 0.694339
+    },
+    {
+      "epoch": 59,
+      "trainLoss": 0.066249,
+      "validationMacroF1": 0.696426
+    },
+    {
+      "epoch": 60,
+      "trainLoss": 0.070992,
+      "validationMacroF1": 0.702268
+    },
+    {
+      "epoch": 61,
+      "trainLoss": 0.065143,
+      "validationMacroF1": 0.703089
+    },
+    {
+      "epoch": 62,
+      "trainLoss": 0.06927,
+      "validationMacroF1": 0.695636
+    },
+    {
+      "epoch": 63,
+      "trainLoss": 0.068266,
+      "validationMacroF1": 0.70164
+    },
+    {
+      "epoch": 64,
+      "trainLoss": 0.069355,
+      "validationMacroF1": 0.700628
+    },
+    {
+      "epoch": 65,
+      "trainLoss": 0.066316,
+      "validationMacroF1": 0.703618
+    },
+    {
+      "epoch": 66,
+      "trainLoss": 0.06702,
+      "validationMacroF1": 0.701623
+    },
+    {
+      "epoch": 67,
+      "trainLoss": 0.063721,
+      "validationMacroF1": 0.703334
+    },
+    {
+      "epoch": 68,
+      "trainLoss": 0.064387,
+      "validationMacroF1": 0.697676
+    },
+    {
+      "epoch": 69,
+      "trainLoss": 0.066921,
+      "validationMacroF1": 0.702248
+    },
+    {
+      "epoch": 70,
+      "trainLoss": 0.061088,
+      "validationMacroF1": 0.70145
+    },
+    {
+      "epoch": 71,
+      "trainLoss": 0.06287,
+      "validationMacroF1": 0.692801
+    },
+    {
+      "epoch": 72,
+      "trainLoss": 0.062687,
+      "validationMacroF1": 0.706804
+    },
+    {
+      "epoch": 73,
+      "trainLoss": 0.063672,
+      "validationMacroF1": 0.701672
+    },
+    {
+      "epoch": 74,
+      "trainLoss": 0.058234,
+      "validationMacroF1": 0.697214
+    },
+    {
+      "epoch": 75,
+      "trainLoss": 0.060494,
+      "validationMacroF1": 0.705323
+    },
+    {
+      "epoch": 76,
+      "trainLoss": 0.06385,
+      "validationMacroF1": 0.689357
+    },
+    {
+      "epoch": 77,
+      "trainLoss": 0.063182,
+      "validationMacroF1": 0.69684
+    },
+    {
+      "epoch": 78,
+      "trainLoss": 0.059911,
+      "validationMacroF1": 0.697034
+    },
+    {
+      "epoch": 79,
+      "trainLoss": 0.060178,
+      "validationMacroF1": 0.705687
+    },
+    {
+      "epoch": 80,
+      "trainLoss": 0.058144,
+      "validationMacroF1": 0.700841
+    }
+  ],
+  "dataset": {
+    "version": 2,
+    "classes": [
+      "wood",
+      "stone",
+      "vegetation",
+      "other"
+    ],
+    "examples": [
+      {
+        "split": "train",
+        "group": "alder",
+        "project": "sample/alder-family-pro/alder-family-variants.spriteforge",
+        "assetId": "31c9226a-55b",
+        "layers": {
+          "Bent trunk": "wood",
+          "Windward canopy base": "vegetation",
+          "Canopy planes": "vegetation",
+          "Leaf clusters": "vegetation"
+        },
+        "name": "Wind-swept alder",
+        "file": "31c9226a-55b.json",
+        "sourceProjectSha256": "2c854566d34802599cd6f97a0c01736b706e9090e5c05c377c1537208d0b5ad4",
+        "rgbaSha256": "b513be9467f14757dd5fd1157377938637c06119c49a569ab5b5e89feb2cafd1",
+        "labelSha256": "6d4c5bd7d3350555c902e68c4378b393ccd1bc42c4337f582bbfffdaa0675023",
+        "counts": {
+          "wood": 414,
+          "stone": 0,
+          "vegetation": 1499,
+          "other": 0
+        },
+        "unlabelled": 3207
+      },
+      {
+        "split": "train",
+        "group": "alder",
+        "project": "sample/alder-family-pro/alder-family-variants.spriteforge",
+        "assetId": "07092cd2-c4c",
+        "layers": {
+          "Two stems": "wood",
+          "Twin canopy base": "vegetation",
+          "Canopy planes": "vegetation",
+          "Leaf clusters": "vegetation"
+        },
+        "name": "Twin-stem alder",
+        "file": "07092cd2-c4c.json",
+        "sourceProjectSha256": "2c854566d34802599cd6f97a0c01736b706e9090e5c05c377c1537208d0b5ad4",
+        "rgbaSha256": "b19a2ef4a7bd8e441b83f704fe1e6541e886ee512ea09103a98a750e925f2a3e",
+        "labelSha256": "cde9efa04c5a72bc53733df328692d45467f48b87f0b3bbb3fca38df5bc1d2f5",
+        "counts": {
+          "wood": 494,
+          "stone": 0,
+          "vegetation": 1754,
+          "other": 0
+        },
+        "unlabelled": 2872
+      },
+      {
+        "split": "train",
+        "group": "broadleaf",
+        "project": "sample/asset-production-pro/Willow-Court.spriteforge",
+        "assetId": "2bc1f165-dac",
+        "layers": {
+          "Trunk · branches and roots": "wood",
+          "Canopy · silhouette and shade": "vegetation",
+          "Canopy · crown planes": "vegetation",
+          "Canopy · leaf clusters": "vegetation"
+        },
+        "name": "Meadow broadleaf",
+        "file": "2bc1f165-dac.json",
+        "sourceProjectSha256": "fc30d2394a6386f5c0f3942dafce8814877284813ffdc9ad1cbdfbe0cc9c914d",
+        "rgbaSha256": "29c153a50cfd7f9b57e33a8dac2682cb324f7c72712a6f5a7e2ff8d80d68f2a6",
+        "labelSha256": "1d297f85b9ffe27711d73614e262b951b467f3b6ef4f60e42167dfafe47c5b62",
+        "counts": {
+          "wood": 285,
+          "stone": 0,
+          "vegetation": 2121,
+          "other": 0
+        },
+        "unlabelled": 2714
+      },
+      {
+        "split": "validation",
+        "group": "granite",
+        "project": "sample/asset-production-pro/Willow-Court.spriteforge",
+        "assetId": "ac8b7b63-61f",
+        "layers": {
+          "Rock · silhouette": "stone",
+          "Rock · faceted planes": "stone"
+        },
+        "name": "Meadow granite",
+        "file": "ac8b7b63-61f.json",
+        "sourceProjectSha256": "fc30d2394a6386f5c0f3942dafce8814877284813ffdc9ad1cbdfbe0cc9c914d",
+        "rgbaSha256": "937797c95c3902932d2424a7d039f17baaa8e40e972e631de52669c6db172536",
+        "labelSha256": "8fdfa6ab975f477712ad64a67f8e631076a9f3ac9a9b96fce5e99bcca17a0f1e",
+        "counts": {
+          "wood": 0,
+          "stone": 511,
+          "vegetation": 0,
+          "other": 0
+        },
+        "unlabelled": 769
+      },
+      {
+        "split": "validation",
+        "group": "cart",
+        "project": "sample/asset-production-pro/Willow-Court.spriteforge",
+        "assetId": "ac5ab6e0-fb7",
+        "layers": {
+          "Axle frame and hand shafts": "wood",
+          "Open planked load bed": "wood"
+        },
+        "name": "Oak handcart",
+        "file": "ac5ab6e0-fb7.json",
+        "sourceProjectSha256": "fc30d2394a6386f5c0f3942dafce8814877284813ffdc9ad1cbdfbe0cc9c914d",
+        "rgbaSha256": "27b42c7fa72dfcd522ee28e3ef233bb2e43d6f80d7e730dd87ef02073b8610c6",
+        "labelSha256": "8add61afc789f0271c877ec3bb6635f7d9f95cbb6da612e2ad612763722f7114",
+        "counts": {
+          "wood": 996,
+          "stone": 0,
+          "vegetation": 0,
+          "other": 0
+        },
+        "unlabelled": 2460
+      },
+      {
+        "split": "train",
+        "group": "quiet-rock",
+        "project": "sample/asset-production-pro/pilot11-quiet-materials/quiet-extension-materials.spriteforge",
+        "assetId": "f933e2f4-a2e",
+        "layers": {
+          "Quiet weathered stone field": "stone",
+          "Broad low-contrast rock planes": "stone",
+          "Sparse broken fractures and upper-left lips": "stone"
+        },
+        "name": "Quiet stone · primary form",
+        "file": "f933e2f4-a2e.json",
+        "sourceProjectSha256": "358d876c65a63c34c0f61fc96f05100602483bf46b1e529980db572888cdc9ef",
+        "rgbaSha256": "c7ba4c598182d46da984cfe442bf1295e89be19a0b5962a0aa67be1d8b702f3d",
+        "labelSha256": "5a648d8015900d89664e00e125df179636301a2d8fa191c1aa2bd9358ea53a69",
+        "counts": {
+          "wood": 0,
+          "stone": 1024,
+          "vegetation": 0,
+          "other": 0
+        },
+        "unlabelled": 0
+      },
+      {
+        "split": "train",
+        "group": "soil",
+        "project": "sample/asset-production-pro/pilot11-quiet-materials/quiet-extension-materials.spriteforge",
+        "assetId": "094b0c20-85e",
+        "layers": {
+          "Warm compact soil": "other",
+          "Broad subdued loam pools": "other",
+          "Rare clod cracks and lip": "other"
+        },
+        "name": "Quiet soil · primary form",
+        "file": "094b0c20-85e.json",
+        "sourceProjectSha256": "358d876c65a63c34c0f61fc96f05100602483bf46b1e529980db572888cdc9ef",
+        "rgbaSha256": "9aa1c96e83246387575e53604d1163dc3808c4aa430ac8e91c9aeb62f42fb2c5",
+        "labelSha256": "fcb424e6d90e2da82f75e861af6e631e7d6b39d84b956bb83791ec42cce9b422",
+        "counts": {
+          "wood": 0,
+          "stone": 0,
+          "vegetation": 0,
+          "other": 1024
+        },
+        "unlabelled": 0
+      },
+      {
+        "split": "train",
+        "group": "slate",
+        "project": "sample/asset-production-pro/pilot3/alder-trail.spriteforge",
+        "assetId": "6c01ce88-207",
+        "layers": {
+          "Rear central slate blade": "stone",
+          "Front leaning left slate": "stone",
+          "Right broken slate ribs": "stone"
+        },
+        "name": "Split Slate Strata Cluster",
+        "file": "6c01ce88-207.json",
+        "sourceProjectSha256": "7dda0149f064dc72c54a79af978cb142605827c2d7fe04a8804168cdd70c4393",
+        "rgbaSha256": "de1873c323da0a69d297f7238f00faf501d8cf921bb8738ad063a8f1ea262ad8",
+        "labelSha256": "fe6d69497be5c6f32ef5214230fb544f8c778fa171f01698e41ce5c2aa3bdf9b",
+        "counts": {
+          "wood": 0,
+          "stone": 1459,
+          "vegetation": 0,
+          "other": 0
+        },
+        "unlabelled": 1453
+      },
+      {
+        "split": "validation",
+        "group": "juniper",
+        "project": "sample/asset-production-pro/pilot3/alder-trail.spriteforge",
+        "assetId": "c0173268-e93",
+        "layers": {
+          "Woody stem": "wood",
+          "Foliage base": "vegetation",
+          "Needles and planes": "vegetation"
+        },
+        "name": "Dwarf juniper",
+        "file": "c0173268-e93.json",
+        "sourceProjectSha256": "7dda0149f064dc72c54a79af978cb142605827c2d7fe04a8804168cdd70c4393",
+        "rgbaSha256": "2a643e8c44f121916061cd2479e88166bc46f58d1e3604b129be98e9debf20c0",
+        "labelSha256": "9695eacadbe4195459f12667cfec9b89486b7a2a93b00dbbf226b8f03c15373b",
+        "counts": {
+          "wood": 24,
+          "stone": 0,
+          "vegetation": 614,
+          "other": 0
+        },
+        "unlabelled": 962
+      },
+      {
+        "split": "train",
+        "group": "sandstone",
+        "project": "sample/asset-production-pro/pilot3/alder-trail.spriteforge",
+        "assetId": "70125d48-690",
+        "layers": {
+          "Low eroded foundation": "stone",
+          "Broad main sandstone outcrop": "stone",
+          "Detached low ledges and fragments": "stone"
+        },
+        "previouslyHeldOut": true,
+        "name": "Weathered Sandstone Shelf",
+        "file": "70125d48-690.json",
+        "sourceProjectSha256": "7dda0149f064dc72c54a79af978cb142605827c2d7fe04a8804168cdd70c4393",
+        "rgbaSha256": "ddef629f3d86e8a99240488145199b13fff4c11437309fe03c7fb138cedb5d7c",
+        "labelSha256": "1f3d44e5fa8c9518a63700ef6048b8dd7839cdb8b5503485167f6777626147be",
+        "counts": {
+          "wood": 0,
+          "stone": 1413,
+          "vegetation": 0,
+          "other": 0
+        },
+        "unlabelled": 1403
+      },
+      {
+        "split": "train",
+        "group": "slate",
+        "project": "sample/asset-production-pro/pilot4/slate-family-variants.spriteforge",
+        "assetId": "82db6c92-2ec",
+        "layers": {
+          "Leaning main slate blade": "stone",
+          "Low detached rib at right": "stone",
+          "Front thin fracture chip": "stone"
+        },
+        "name": "Leaning Slate Fault Ridge",
+        "file": "82db6c92-2ec.json",
+        "sourceProjectSha256": "d328708c09c642c050bb5e0de958afcad795cf66344625bd3ab3d8ce08b3e690",
+        "rgbaSha256": "5a2fa8a7eb5b38616a752f29d3fbc5c24f41174764d62d032d907c64b089f640",
+        "labelSha256": "0259538bc2ba1a19bb599a706802b792e4664603c0c7edd8d855646a3cc56c24",
+        "counts": {
+          "wood": 0,
+          "stone": 1126,
+          "vegetation": 0,
+          "other": 0
+        },
+        "unlabelled": 1370
+      },
+      {
+        "split": "train",
+        "group": "ruin",
+        "project": "sample/ruin-pro/mosswake-ruin.spriteforge",
+        "assetId": "01781274-e6a",
+        "layers": {
+          "Rear stone depth": "stone",
+          "Front stone silhouette": "stone",
+          "Carved masonry courses": "stone",
+          "Weathered chips and fissures": "stone",
+          "Moss and small growth": "vegetation"
+        },
+        "name": "Mosswake ruined arch",
+        "file": "01781274-e6a.json",
+        "sourceProjectSha256": "2e4d05415472430c1d2dcc97e0a1c2cb796bfa7fbf20110932078291cf89c10d",
+        "rgbaSha256": "508a14ea28315fc9190b35168182402b30c2ada7358ecfc5d79c2d4299399441",
+        "labelSha256": "319fa17f927742a4e8f131a8671b383cff2617d0d7015e20226e9cccb4d67217",
+        "counts": {
+          "wood": 0,
+          "stone": 1749,
+          "vegetation": 222,
+          "other": 0
+        },
+        "unlabelled": 2125
+      },
+      {
+        "split": "train",
+        "group": "market",
+        "project": "sample/asset-production-pro/pilot2/willow-market.spriteforge",
+        "assetId": "6465a6a2-1ae",
+        "layers": {
+          "Open timber posts and shelf": "wood",
+          "Wooden counter and side panel": "wood",
+          "Striped cloth canopy": "other"
+        },
+        "name": "Morning Harvest Market Stall",
+        "file": "6465a6a2-1ae.json",
+        "sourceProjectSha256": "e2eec2b7935c331bfa6e8fb8162d7e9792227e4697a2d89ac33ffd0f39f825aa",
+        "rgbaSha256": "8add38e46ab9c0d4453d2b7352c1f50b1c1913aeca3c510b1859558dbc2f12d3",
+        "labelSha256": "579291f8659d3b47cde1f95b331a9fb37ab9becf8c62d26c623ab31572951e6c",
+        "counts": {
+          "wood": 1538,
+          "stone": 0,
+          "vegetation": 0,
+          "other": 1710
+        },
+        "unlabelled": 3792
+      },
+      {
+        "split": "validation",
+        "group": "herbalist",
+        "project": "sample/asset-production-pro/pilot2/willow-market.spriteforge",
+        "assetId": "6ee279aa-f30",
+        "layers": {
+          "Frame and upright rack": "wood",
+          "Crossbeam and raised shelves": "wood",
+          "Workbench counter and drawer front": "wood",
+          "Upper shelf apothecary glass": "other",
+          "Lower shelf clay and glass vessels": "other"
+        },
+        "name": "Herbalist outdoor workbench",
+        "file": "6ee279aa-f30.json",
+        "sourceProjectSha256": "e2eec2b7935c331bfa6e8fb8162d7e9792227e4697a2d89ac33ffd0f39f825aa",
+        "rgbaSha256": "9ba77d0276141d211f57693152dbfc70e52102bba6455f203aec49b5720a622c",
+        "labelSha256": "f1cde352fbd44d1a2279023a8d971cfb8ad93c1eb9d0f15e7ba062ff0c550866",
+        "counts": {
+          "wood": 1615,
+          "stone": 0,
+          "vegetation": 0,
+          "other": 348
+        },
+        "unlabelled": 2645
+      },
+      {
+        "split": "train",
+        "group": "logs",
+        "project": "sample/asset-production-pro/pilot14-grounding/mature-yard-grounding.spriteforge",
+        "assetId": "7dabaafc-886",
+        "layers": {
+          "Split-log bottom tier": "wood",
+          "Upper tier with edge light": "wood",
+          "Visible split-log ends": "wood"
+        },
+        "name": "yard-woodpile",
+        "file": "7dabaafc-886.json",
+        "sourceProjectSha256": "1e8078e270d1693a46ea604510fa3157e693677d7abf92df3d3707b043b2946d",
+        "rgbaSha256": "b9532dda69f8b13d6f5f79603a08344c60e32f6e692e890befbdd2b7ff5b2168",
+        "labelSha256": "f21fb291af5bc018eb903674dfab0cd36619a8a8cfc064f9dd1484194459f1fe",
+        "counts": {
+          "wood": 415,
+          "stone": 0,
+          "vegetation": 0,
+          "other": 0
+        },
+        "unlabelled": 355
+      },
+      {
+        "split": "train",
+        "group": "undergrowth",
+        "project": "sample/asset-production-pro/pilot12-undergrowth/woodland-undergrowth.spriteforge",
+        "assetId": "d3a92846-526",
+        "layers": {
+          "Low foliage mass": "vegetation",
+          "Directional leaf planes": "vegetation"
+        },
+        "name": "Low woodland bush",
+        "file": "d3a92846-526.json",
+        "sourceProjectSha256": "47d54a92d8f089cf1f1044ae341f0dcaf1a2ece73bac15429124dc134421ac0d",
+        "rgbaSha256": "085dbcfc24d79cd836f0a2c57e525c7788b959c7eab1781b0cbdae9bfa8ab897",
+        "labelSha256": "39cdc2954bd4997743aeea50b719b93efa3345be2badae461f98aac430bb9093",
+        "counts": {
+          "wood": 0,
+          "stone": 0,
+          "vegetation": 359,
+          "other": 0
+        },
+        "unlabelled": 361
+      },
+      {
+        "split": "train",
+        "group": "palm",
+        "project": "sample/asset-production-pro/pilot7-botany/desert-botany.spriteforge",
+        "assetId": "ba208af1-c75",
+        "layers": {
+          "Bent trunk": "wood",
+          "Back fronds": "vegetation",
+          "Sunlit fan": "vegetation",
+          "Front drooping blades": "vegetation"
+        },
+        "previouslyHeldOut": true,
+        "name": "Windward date palm",
+        "file": "ba208af1-c75.json",
+        "sourceProjectSha256": "92d2054dc2e8145530f1537cd6730daf2092edfcb35dccc6ba8481d2302ebef2",
+        "rgbaSha256": "c0a69847d1855dbf90a3bebeca6ac5393fbe1d97529a6e602d0025266449dae4",
+        "labelSha256": "fd5114717a4d8ec8a91140e25cd60bfcb1ae9d06792ffa6d10a04270b54437e9",
+        "counts": {
+          "wood": 377,
+          "stone": 0,
+          "vegetation": 1327,
+          "other": 0
+        },
+        "unlabelled": 3224
+      },
+      {
+        "split": "train",
+        "group": "fence",
+        "project": "sample/asset-production-pro/pilot13-village-fence/modular-fences.spriteforge",
+        "assetId": "0248985e-1ce",
+        "layers": {
+          "Upper and lower rails": "wood",
+          "Woodgrain": "wood"
+        },
+        "previouslyHeldOut": true,
+        "name": "Village rail · east 32 px",
+        "file": "0248985e-1ce.json",
+        "sourceProjectSha256": "8462a02786eb5e72f7af8131bfa4dfd9f306821557dc0bba4e47df06a0eddcc9",
+        "rgbaSha256": "88efafb23c6220611e903968d5ae27163f8d463c60f61d8a9c184132d007e28e",
+        "labelSha256": "91db1a2799d92fc72459abdda910aa869cb3ae52aacb2b56cd866dbe89a1336f",
+        "counts": {
+          "wood": 320,
+          "stone": 0,
+          "vegetation": 0,
+          "other": 0
+        },
+        "unlabelled": 512
+      },
+      {
+        "split": "train",
+        "group": "fence",
+        "project": "sample/asset-production-pro/pilot13-village-fence/modular-fences.spriteforge",
+        "assetId": "8e937b0a-652",
+        "layers": {
+          "Signpost and arm": "wood",
+          "Wooden plaque": "wood"
+        },
+        "previouslyHeldOut": true,
+        "name": "Village hanging shop sign",
+        "file": "8e937b0a-652.json",
+        "sourceProjectSha256": "8462a02786eb5e72f7af8131bfa4dfd9f306821557dc0bba4e47df06a0eddcc9",
+        "rgbaSha256": "c63556a0b19dab5dfc01d2b758b94607156aeb1e57d3552a9f3e84812de8060d",
+        "labelSha256": "2addf5a06f1f12905df83373ea02baa7937f798fb137ff8d548cc8e69b2b998c",
+        "counts": {
+          "wood": 297,
+          "stone": 0,
+          "vegetation": 0,
+          "other": 0
+        },
+        "unlabelled": 423
+      },
+      {
+        "split": "train",
+        "group": "pottery",
+        "project": "sample/asset-production-pro/pilot7-desert/saffron-courtyard.spriteforge",
+        "assetId": "18d1f3a0-3d4",
+        "layers": {
+          "Tall terracotta amphora": "other",
+          "Blue-green water jug": "other"
+        },
+        "previouslyHeldOut": true,
+        "name": "Silk Road · grouped amphorae",
+        "file": "18d1f3a0-3d4.json",
+        "sourceProjectSha256": "b81233cc2adbb7a3dda10dc200c301e776b561fd9e9d6e2650aac794310976be",
+        "rgbaSha256": "99d32e1b75891bfca32552f2a0be6963ce922bcd88a161339d265ebd30bbbddd",
+        "labelSha256": "bb54e3eda5f1d23d55228fec57b25012db9f8558e3525b21e7813e68528d615b",
+        "counts": {
+          "wood": 0,
+          "stone": 0,
+          "vegetation": 0,
+          "other": 654
+        },
+        "unlabelled": 1362
+      },
+      {
+        "split": "train",
+        "group": "copper-can",
+        "project": "sample/asset-production-pro/pilot16-drawing/copper-watering-can.sfasset.zip",
+        "assetId": "v2-copper",
+        "layers": {
+          "Curved handle": "other",
+          "Spout": "other",
+          "Copper vessel": "other"
+        },
+        "name": "Copper watering can",
+        "file": "v2-copper.json",
+        "sourceProjectSha256": "dd4cf382a943e742ad5cb66c826627a422eba4c048d489d8f578f8ddb358399b",
+        "rgbaSha256": "3df82482d48a69c76a6810ba8478478a0d84af9565dfe6dd876b8687898c2e38",
+        "labelSha256": "63f5e343397fce7208ca8f544b3b8c2c2adbb3e82e12f5603b5ce3d91ff9d5e0",
+        "counts": {
+          "wood": 0,
+          "stone": 0,
+          "vegetation": 0,
+          "other": 795
+        },
+        "unlabelled": 1125
+      },
+      {
+        "split": "train",
+        "group": "canvas-shelter",
+        "project": "sample/asset-production-pro/pilot17-native/shelter.sfasset.zip",
+        "assetId": "v2-shelter",
+        "layers": {
+          "Timber stakes": "wood",
+          "Rear cloth side and entry": "other",
+          "Canvas front planes": "other"
+        },
+        "name": "Weathered canvas field shelter",
+        "file": "v2-shelter.json",
+        "sourceProjectSha256": "33f6afc3e6be2a8576b3bc3bc141624e5308112cdc346754b50fd9d48bb72226",
+        "rgbaSha256": "5f398579612ca4fa191a7415bc37838aba8f9cc9b5c8a506a2a7bb480e5e77e4",
+        "labelSha256": "c07ed2ccae39d6f652c132fa55d33e110a9bd0801aec76fdd0634e8274ad125c",
+        "counts": {
+          "wood": 27,
+          "stone": 0,
+          "vegetation": 0,
+          "other": 1422
+        },
+        "unlabelled": 2135
+      },
+      {
+        "split": "train",
+        "group": "iron-lantern",
+        "project": "sample/asset-production-pro/pilot18-lantern/lantern.sfasset.zip",
+        "assetId": "v2-lantern",
+        "layers": {
+          "Wall plate and swan neck": "other",
+          "Lantern suspension ring": "other",
+          "Warm glass facets": "other",
+          "Iron roof curve": "other",
+          "Iron roof highlights": "other",
+          "Open iron frame": "other",
+          "Base and finial": "other"
+        },
+        "name": "Cast iron hanging street lantern",
+        "file": "v2-lantern.json",
+        "sourceProjectSha256": "ad2585a94cebeb6222adc0e9f9ebd7ae1d6229547ed4fce1c7f18f1787dffc6a",
+        "rgbaSha256": "a6b48c1db47f521653d0e054555d391778aa30925c4af948531dba3767050771",
+        "labelSha256": "60578cb6e90e36469d68644bd817acef9bdbd3afa751599dfdeff903cbb7eac8",
+        "counts": {
+          "wood": 0,
+          "stone": 0,
+          "vegetation": 0,
+          "other": 1489
+        },
+        "unlabelled": 2095
+      },
+      {
+        "split": "train",
+        "group": "sand-ground",
+        "project": "sample/asset-production-pro/pilot8-terrain-variants/desert-sand-quiet-d.sfasset.zip",
+        "assetId": "v2-sand",
+        "layers": {
+          "Warm sand ground": "other",
+          "Wind-carved ripple planes": "other",
+          "Sparse grit clusters": "other",
+          "Quiet interior sand bed": "other",
+          "Sparse naturally clustered grains": "other"
+        },
+        "name": "Sun-baked sand · quiet open grains",
+        "file": "v2-sand.json",
+        "sourceProjectSha256": "32fe2d35f0fe05c512153ad28eaefa3dec8c72133da46eb459a05e14ffe49d68",
+        "rgbaSha256": "8a067e9eb3554653cce0e15b4688fa5acc5c72498a8e5f6551a7a9dc4f7e1b51",
+        "labelSha256": "fcb424e6d90e2da82f75e861af6e631e7d6b39d84b956bb83791ec42cce9b422",
+        "counts": {
+          "wood": 0,
+          "stone": 0,
+          "vegetation": 0,
+          "other": 1024
+        },
+        "unlabelled": 0
+      },
+      {
+        "split": "train",
+        "group": "warm-flagstone",
+        "project": "sample/asset-production-pro/pilot8-terrain-variants/desert-flagstone-b.sfasset.zip",
+        "assetId": "v2-flagstone",
+        "layers": {
+          "Irregular slab faces": "stone",
+          "Directional bevels": "stone",
+          "Wear and chips": "stone",
+          "Hand-shaped irregular slabs": "stone",
+          "Upper-left bevel highlights": "stone",
+          "Surface chips": "stone"
+        },
+        "name": "Worn flagstone · staggered six pieces",
+        "file": "v2-flagstone.json",
+        "sourceProjectSha256": "596d4a49cd8e68e95e2ad84d514050dfe5d6a133397c5e0b2862af1de4806f02",
+        "rgbaSha256": "6e2fcf2cf91c42cda78a3eb7fceea0af4d1237b65c2cf6270258397fd233f057",
+        "labelSha256": "6c5fb3edf3f3101abd0cc3bd98d1c57c9c5063f92d3a06bfbfe4df532b57ea32",
+        "counts": {
+          "wood": 0,
+          "stone": 810,
+          "vegetation": 0,
+          "other": 0
+        },
+        "unlabelled": 214
+      },
+      {
+        "split": "validation",
+        "group": "linen-banner",
+        "project": "sample/asset-production-pro/pilot16-drawing/linen-trader-banner.sfasset.zip",
+        "assetId": "v2-banner",
+        "layers": {
+          "Timber frame": "wood",
+          "Hanging cloth": "other"
+        },
+        "name": "Linen trader banner",
+        "file": "v2-banner.json",
+        "sourceProjectSha256": "80efb561487069c754013dba343d4c7669a8e31b3325342a1316eb0f7590b889",
+        "rgbaSha256": "6eb7bff472f90240f8f74db6d0f46c9b0198e23e3484618ec0b4e42885f507f1",
+        "labelSha256": "ecd7f8743e534140f3667121d4dd58e4230fa98f360621b76f7308e0dbab428b",
+        "counts": {
+          "wood": 249,
+          "stone": 0,
+          "vegetation": 0,
+          "other": 775
+        },
+        "unlabelled": 1352
+      },
+      {
+        "split": "test",
+        "group": "stone-planter",
+        "project": "sample/asset-production-pro/pilot19-planter/planter.sfasset.zip",
+        "assetId": "v2-planter",
+        "layers": {
+          "Stone wall and carved panel": "stone",
+          "Garden leaves and flowers": "vegetation"
+        },
+        "name": "Carved stone garden planter",
+        "file": "v2-planter.json",
+        "sourceProjectSha256": "54684b8140899ee50ea2c52d57ea5c677edf8def6217e30beabaea26a9bd666c",
+        "rgbaSha256": "23c5fa228070856a23fe2f6d25fca832372541df6af997d4e89c815c5afd8e2b",
+        "labelSha256": "02ebab72f7da31205f5553abb0b6e797b71d65dd8d995f9dea6bc258a3510d6d",
+        "counts": {
+          "wood": 0,
+          "stone": 667,
+          "vegetation": 126,
+          "other": 0
+        },
+        "unlabelled": 727
+      },
+      {
+        "split": "test",
+        "group": "waymarker",
+        "project": "sample/asset-production-pro/pilot17-native/marker.sfasset.zip",
+        "assetId": "v2-marker",
+        "layers": {
+          "Stone silhouette and planes": "stone",
+          "Engraved direction mark": "stone",
+          "Moss at base": "vegetation"
+        },
+        "name": "Carved stone waymarker",
+        "file": "v2-marker.json",
+        "sourceProjectSha256": "ac0ec33beb6f053eaa3ecd23a33f0787efdb93412a136317808d9fc89cc9f0d7",
+        "rgbaSha256": "6dc983aa9ab28a3ae6460dbe00db8ec5c13ee1b38656047d65382dbb52fc7877",
+        "labelSha256": "e3a51c3608a1218ba08b5d87b2cd2609d4574d6c021f050cc4a5fddf720b08a0",
+        "counts": {
+          "wood": 0,
+          "stone": 1209,
+          "vegetation": 110,
+          "other": 0
+        },
+        "unlabelled": 1369
+      },
+      {
+        "split": "test",
+        "group": "bridge",
+        "project": "sample/asset-production-pro/pilot21-bridge/bridge.sfasset.zip",
+        "assetId": "v2-bridge",
+        "layers": {
+          "Support beams and piers": "wood",
+          "Far railing": "wood",
+          "Walkable timber deck": "wood",
+          "Plank seams and wear": "wood",
+          "Near railing": "wood"
+        },
+        "name": "Town timber bridge, horizontal 96px",
+        "file": "v2-bridge.json",
+        "sourceProjectSha256": "6addbbd26a1c7672bede032e61bac964d17065e8008f3468eecf9b6313f59482",
+        "rgbaSha256": "7fd02779014c51f5af7b9355ba5b166cc5bd7ed0a8d008381ef901bdf8c1acab",
+        "labelSha256": "37eb02a3c2687dcefb21b1c219a34930ab5c84b2a1499e274fc7608e934153a4",
+        "counts": {
+          "wood": 3367,
+          "stone": 0,
+          "vegetation": 0,
+          "other": 0
+        },
+        "unlabelled": 833
+      },
+      {
+        "split": "test",
+        "group": "bellows",
+        "project": "sample/asset-production-pro/pilot17-bellows/bellows.sfasset.zip",
+        "assetId": "v2-bellows",
+        "layers": {
+          "Lower oak frame": "wood",
+          "Upper oak board": "wood",
+          "Leather folded chamber": "other",
+          "Iron nozzle and fasteners": "other"
+        },
+        "name": "Blacksmith bellows · original",
+        "file": "v2-bellows.json",
+        "sourceProjectSha256": "5d94c67682da6f6008ebb657f83e57903234cd6c6e0cd3f834216d7925f45027",
+        "rgbaSha256": "8e2648f2000eb7be0cd07f0603563e43728a4e4a69135153301bfc186f022f75",
+        "labelSha256": "55a0464605b0f23e3db84cadc58dcbd0536dde737f93bcbe91b7c521cafeab96",
+        "counts": {
+          "wood": 603,
+          "stone": 0,
+          "vegetation": 0,
+          "other": 414
+        },
+        "unlabelled": 1447
+      },
+      {
+        "split": "test",
+        "group": "agave",
+        "project": "sample/asset-production-pro/pilot7-botany/agave-scrub.sfasset.zip",
+        "assetId": "v2-agave",
+        "layers": {
+          "Succulent leaves": "vegetation"
+        },
+        "name": "Desert agave",
+        "file": "v2-agave.json",
+        "sourceProjectSha256": "5ac739bd2de50b20953742631490ef5403aaed652fcf91bd88281c743fe284e5",
+        "rgbaSha256": "c81a64636a7cc24584c16203707d50302b99fb634ee772a1e0275c4a9a20ea64",
+        "labelSha256": "1273ce5da8fe50af5d8d255f96e20459185d1a90f70c9f0f60b478d66d47420d",
+        "counts": {
+          "wood": 0,
+          "stone": 0,
+          "vegetation": 353,
+          "other": 0
+        },
+        "unlabelled": 671
+      },
+      {
+        "split": "test",
+        "group": "produce-crates",
+        "project": "sample/asset-production-pro/pilot19-world-props/produce-crates.sfasset.zip",
+        "assetId": "v2-crates",
+        "layers": {
+          "Lower crate": "wood",
+          "Hanging linen": "other"
+        },
+        "name": "Stacked produce crates with linen",
+        "file": "v2-crates.json",
+        "sourceProjectSha256": "40ae8d1033bf94f468c5f0b658550f3f99428bb5f27425869a4de35c9194f1af",
+        "rgbaSha256": "bb20be8b307eb4faa1a6a3d09548e68107aca582b71a0d4539a895f05f264000",
+        "labelSha256": "9f9752a220e206be36f881bf2c72c2dd24fd13454570bfb784a0d9fd5f87e08f",
+        "counts": {
+          "wood": 278,
+          "stone": 0,
+          "vegetation": 0,
+          "other": 72
+        },
+        "unlabelled": 802
+      }
+    ]
+  },
+  "weightsSha256": "e2cc6c893dc110857e4206cf7c69a8d401ee4b6dadb8f7fa1f5dd45a08c723dc",
+  "testByImage": [
+    {
+      "name": "Carved stone garden planter",
+      "group": "stone-planter",
+      "metrics": {
+        "pixels": 793,
+        "coverage": 0.78562421185372,
+        "accuracy": 0.6645649432534678,
+        "acceptedAccuracy": 0.8459069020866774,
+        "macroF1": 0.4107036948601622,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            424,
+            9,
+            67,
+            163
+          ],
+          [
+            9,
+            0,
+            103,
+            7,
+            7
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "stone": {
+            "precision": 1.0,
+            "recall": 0.6356821589205397,
+            "f1": 0.7772685609532539,
+            "support": 667
+          },
+          "vegetation": {
+            "precision": 0.9196428571428571,
+            "recall": 0.8174603174603174,
+            "f1": 0.865546218487395,
+            "support": 126
+          },
+          "other": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Carved stone waymarker",
+      "group": "waymarker",
+      "metrics": {
+        "pixels": 1319,
+        "coverage": 0.9378316906747536,
+        "accuracy": 0.9059893858984079,
+        "acceptedAccuracy": 0.9660468876313663,
+        "macroF1": 0.4705290396779759,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1085,
+            15,
+            27,
+            82
+          ],
+          [
+            0,
+            0,
+            110,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "stone": {
+            "precision": 1.0,
+            "recall": 0.8974358974358975,
+            "f1": 0.945945945945946,
+            "support": 1209
+          },
+          "vegetation": {
+            "precision": 0.88,
+            "recall": 1.0,
+            "f1": 0.9361702127659575,
+            "support": 110
+          },
+          "other": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Town timber bridge, horizontal 96px",
+      "group": "bridge",
+      "metrics": {
+        "pixels": 3367,
+        "coverage": 0.8375408375408375,
+        "accuracy": 0.5645975645975646,
+        "acceptedAccuracy": 0.6741134751773049,
+        "macroF1": 0.18042900531511008,
+        "confusion": [
+          [
+            1901,
+            434,
+            0,
+            485,
+            547
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "precision": 1.0,
+            "recall": 0.5645975645975646,
+            "f1": 0.7217160212604403,
+            "support": 3367
+          },
+          "stone": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "vegetation": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "other": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Blacksmith bellows · original",
+      "group": "bellows",
+      "metrics": {
+        "pixels": 1017,
+        "coverage": 0.8751229105211407,
+        "accuracy": 0.5722713864306784,
+        "acceptedAccuracy": 0.6539325842696629,
+        "macroF1": 0.2512403327010069,
+        "confusion": [
+          [
+            535,
+            0,
+            34,
+            1,
+            33
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            197,
+            76,
+            0,
+            47,
+            94
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "precision": 0.7308743169398907,
+            "recall": 0.8872305140961857,
+            "f1": 0.8014981273408239,
+            "support": 603
+          },
+          "stone": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "vegetation": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "other": {
+            "precision": 0.9791666666666666,
+            "recall": 0.11352657004830918,
+            "f1": 0.20346320346320346,
+            "support": 414
+          }
+        }
+      }
+    },
+    {
+      "name": "Desert agave",
+      "group": "agave",
+      "metrics": {
+        "pixels": 353,
+        "coverage": 0.8470254957507082,
+        "accuracy": 0.26628895184135976,
+        "acceptedAccuracy": 0.31438127090301005,
+        "macroF1": 0.10514541387024608,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            94,
+            205,
+            54
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "stone": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "vegetation": {
+            "precision": 1.0,
+            "recall": 0.26628895184135976,
+            "f1": 0.4205816554809843,
+            "support": 353
+          },
+          "other": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Stacked produce crates with linen",
+      "group": "produce-crates",
+      "metrics": {
+        "pixels": 350,
+        "coverage": 0.8628571428571429,
+        "accuracy": 0.6342857142857142,
+        "acceptedAccuracy": 0.7350993377483444,
+        "macroF1": 0.27061353820009915,
+        "confusion": [
+          [
+            209,
+            0,
+            0,
+            31,
+            38
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            49,
+            0,
+            13,
+            10
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "precision": 1.0,
+            "recall": 0.7517985611510791,
+            "f1": 0.8583162217659137,
+            "support": 278
+          },
+          "stone": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "vegetation": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "other": {
+            "precision": 0.29545454545454547,
+            "recall": 0.18055555555555555,
+            "f1": 0.2241379310344828,
+            "support": 72
+          }
+        }
+      }
+    }
+  ]
+}

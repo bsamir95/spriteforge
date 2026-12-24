@@ -1,0 +1,234 @@
+{
+  "version": 1,
+  "classes": [
+    "wood",
+    "stone",
+    "vegetation",
+    "other"
+  ],
+  "annotationPolicy": "Explicit artist-authored layer labels; mixed/unmapped layers and partial pixels remain unlabelled; all related variants stay in one split.",
+  "examples": [
+    {
+      "split": "train",
+      "group": "alder",
+      "project": "sample/alder-family-pro/alder-family-variants.spriteforge",
+      "assetId": "31c9226a-55b",
+      "layers": {
+        "Bent trunk": "wood",
+        "Windward canopy base": "vegetation",
+        "Canopy planes": "vegetation",
+        "Leaf clusters": "vegetation"
+      }
+    },
+    {
+      "split": "train",
+      "group": "alder",
+      "project": "sample/alder-family-pro/alder-family-variants.spriteforge",
+      "assetId": "07092cd2-c4c",
+      "layers": {
+        "Two stems": "wood",
+        "Twin canopy base": "vegetation",
+        "Canopy planes": "vegetation",
+        "Leaf clusters": "vegetation"
+      }
+    },
+    {
+      "split": "train",
+      "group": "broadleaf",
+      "project": "sample/asset-production-pro/Willow-Court.spriteforge",
+      "assetId": "2bc1f165-dac",
+      "layers": {
+        "Trunk · branches and roots": "wood",
+        "Canopy · silhouette and shade": "vegetation",
+        "Canopy · crown planes": "vegetation",
+        "Canopy · leaf clusters": "vegetation"
+      }
+    },
+    {
+      "split": "train",
+      "group": "quiet-rock",
+      "project": "sample/asset-production-pro/pilot11-quiet-materials/quiet-extension-materials.spriteforge",
+      "assetId": "f933e2f4-a2e",
+      "layers": {
+        "Quiet weathered stone field": "stone",
+        "Broad low-contrast rock planes": "stone",
+        "Sparse broken fractures and upper-left lips": "stone"
+      }
+    },
+    {
+      "split": "train",
+      "group": "slate",
+      "project": "sample/asset-production-pro/pilot3/alder-trail.spriteforge",
+      "assetId": "6c01ce88-207",
+      "layers": {
+        "Rear central slate blade": "stone",
+        "Front leaning left slate": "stone",
+        "Right broken slate ribs": "stone"
+      }
+    },
+    {
+      "split": "train",
+      "group": "slate",
+      "project": "sample/asset-production-pro/pilot4/slate-family-variants.spriteforge",
+      "assetId": "82db6c92-2ec",
+      "layers": {
+        "Leaning main slate blade": "stone",
+        "Low detached rib at right": "stone",
+        "Front thin fracture chip": "stone"
+      }
+    },
+    {
+      "split": "train",
+      "group": "ruin",
+      "project": "sample/ruin-pro/mosswake-ruin.spriteforge",
+      "assetId": "01781274-e6a",
+      "layers": {
+        "Rear stone depth": "stone",
+        "Front stone silhouette": "stone",
+        "Carved masonry courses": "stone",
+        "Weathered chips and fissures": "stone",
+        "Moss and small growth": "vegetation"
+      }
+    },
+    {
+      "split": "train",
+      "group": "market",
+      "project": "sample/asset-production-pro/pilot2/willow-market.spriteforge",
+      "assetId": "6465a6a2-1ae",
+      "layers": {
+        "Open timber posts and shelf": "wood",
+        "Wooden counter and side panel": "wood",
+        "Striped cloth canopy": "other"
+      }
+    },
+    {
+      "split": "train",
+      "group": "logs",
+      "project": "sample/asset-production-pro/pilot14-grounding/mature-yard-grounding.spriteforge",
+      "assetId": "7dabaafc-886",
+      "layers": {
+        "Split-log bottom tier": "wood",
+        "Upper tier with edge light": "wood",
+        "Visible split-log ends": "wood"
+      }
+    },
+    {
+      "split": "train",
+      "group": "undergrowth",
+      "project": "sample/asset-production-pro/pilot12-undergrowth/woodland-undergrowth.spriteforge",
+      "assetId": "d3a92846-526",
+      "layers": {
+        "Low foliage mass": "vegetation",
+        "Directional leaf planes": "vegetation"
+      }
+    },
+    {
+      "split": "train",
+      "group": "soil",
+      "project": "sample/asset-production-pro/pilot11-quiet-materials/quiet-extension-materials.spriteforge",
+      "assetId": "094b0c20-85e",
+      "layers": {
+        "Warm compact soil": "other",
+        "Broad subdued loam pools": "other",
+        "Rare clod cracks and lip": "other"
+      }
+    },
+    {
+      "split": "validation",
+      "group": "juniper",
+      "project": "sample/asset-production-pro/pilot3/alder-trail.spriteforge",
+      "assetId": "c0173268-e93",
+      "layers": {
+        "Woody stem": "wood",
+        "Foliage base": "vegetation",
+        "Needles and planes": "vegetation"
+      }
+    },
+    {
+      "split": "validation",
+      "group": "granite",
+      "project": "sample/asset-production-pro/Willow-Court.spriteforge",
+      "assetId": "ac8b7b63-61f",
+      "layers": {
+        "Rock · silhouette": "stone",
+        "Rock · faceted planes": "stone"
+      }
+    },
+    {
+      "split": "validation",
+      "group": "cart",
+      "project": "sample/asset-production-pro/Willow-Court.spriteforge",
+      "assetId": "ac5ab6e0-fb7",
+      "layers": {
+        "Axle frame and hand shafts": "wood",
+        "Open planked load bed": "wood"
+      }
+    },
+    {
+      "split": "validation",
+      "group": "herbalist",
+      "project": "sample/asset-production-pro/pilot2/willow-market.spriteforge",
+      "assetId": "6ee279aa-f30",
+      "layers": {
+        "Frame and upright rack": "wood",
+        "Crossbeam and raised shelves": "wood",
+        "Workbench counter and drawer front": "wood",
+        "Upper shelf apothecary glass": "other",
+        "Lower shelf clay and glass vessels": "other"
+      }
+    },
+    {
+      "split": "test",
+      "group": "palm",
+      "project": "sample/asset-production-pro/pilot7-botany/desert-botany.spriteforge",
+      "assetId": "ba208af1-c75",
+      "layers": {
+        "Bent trunk": "wood",
+        "Back fronds": "vegetation",
+        "Sunlit fan": "vegetation",
+        "Front drooping blades": "vegetation"
+      }
+    },
+    {
+      "split": "test",
+      "group": "sandstone",
+      "project": "sample/asset-production-pro/pilot3/alder-trail.spriteforge",
+      "assetId": "70125d48-690",
+      "layers": {
+        "Low eroded foundation": "stone",
+        "Broad main sandstone outcrop": "stone",
+        "Detached low ledges and fragments": "stone"
+      }
+    },
+    {
+      "split": "test",
+      "group": "fence",
+      "project": "sample/asset-production-pro/pilot13-village-fence/modular-fences.spriteforge",
+      "assetId": "0248985e-1ce",
+      "layers": {
+        "Upper and lower rails": "wood",
+        "Woodgrain": "wood"
+      }
+    },
+    {
+      "split": "test",
+      "group": "fence",
+      "project": "sample/asset-production-pro/pilot13-village-fence/modular-fences.spriteforge",
+      "assetId": "8e937b0a-652",
+      "layers": {
+        "Signpost and arm": "wood",
+        "Wooden plaque": "wood"
+      }
+    },
+    {
+      "split": "test",
+      "group": "pottery",
+      "project": "sample/asset-production-pro/pilot7-desert/saffron-courtyard.spriteforge",
+      "assetId": "18d1f3a0-3d4",
+      "layers": {
+        "Tall terracotta amphora": "other",
+        "Blue-green water jug": "other"
+      }
+    }
+  ]
+}

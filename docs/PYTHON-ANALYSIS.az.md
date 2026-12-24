@@ -63,3 +63,5 @@ SPRITEFORGE_TEST_PYTHON="$PWD/.venv-python-analysis/bin/python" node scripts/che
 - Bu, öyrədilmiş model deyil. İlk məqsəd native şəkil və animasiya ölçülərinin etibarlı ayrı backend-ə çıxarılmasıdır.
 
 Yekun tam reqressiya (Python test interpreter-i explicit aktiv): **805 total, 804 pass, 0 fail, 0 cancelled, 1 əvvəlki optional skip** (`npm test`, 180078.96 ms). Standart tool kataloqu və audit branch qorunub.
+
+Lokal öyrətmə araşdırması: [Material Learning Pro](MATERIAL-LEARNING-PRO.az.md). İlk iki model quality gate-i keçməyib və runtime-a qoşulmayıb. Yalnız source checkout-da təkrar öyrətmə və research preview skriptləri mövcuddur.
