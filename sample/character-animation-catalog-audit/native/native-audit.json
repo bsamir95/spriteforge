@@ -1,0 +1,952 @@
+{
+  "catalog": [
+    "attack",
+    "block",
+    "carry-idle",
+    "carry-walk",
+    "chop",
+    "cry",
+    "death",
+    "dig",
+    "dodge",
+    "equip-axe",
+    "equip-can",
+    "fish-cast",
+    "fish-reel",
+    "fish-wait",
+    "harvest",
+    "heavy-attack",
+    "hurt",
+    "idle",
+    "jump",
+    "ko",
+    "laugh",
+    "mine",
+    "open",
+    "pick-up",
+    "plant",
+    "pull",
+    "push",
+    "put-down",
+    "run",
+    "scythe",
+    "sit",
+    "sprint",
+    "talk",
+    "till",
+    "walk",
+    "water",
+    "wave"
+  ],
+  "sourceScope": "selected latest authored masters + two front grip fixtures + two earlier four-way authored sets, not donor generator copies",
+  "cases": [
+    {
+      "name": "herbalist32",
+      "sourceFile": "character-stylized-walk-pro/art/styled-walk.spriteforge",
+      "sourceHash": "37ccc5945ec1ec52159293809ea9b2125fbe2ba2c47dfe1b6b19fd107560a42f",
+      "sourceProtected": true,
+      "portableRoundtripExact": true,
+      "presentTags": [
+        "idle",
+        "walk"
+      ],
+      "missingCatalogTags": [
+        "attack",
+        "block",
+        "carry-idle",
+        "carry-walk",
+        "chop",
+        "cry",
+        "death",
+        "dig",
+        "dodge",
+        "equip-axe",
+        "equip-can",
+        "fish-cast",
+        "fish-reel",
+        "fish-wait",
+        "harvest",
+        "heavy-attack",
+        "hurt",
+        "jump",
+        "ko",
+        "laugh",
+        "mine",
+        "open",
+        "pick-up",
+        "plant",
+        "pull",
+        "push",
+        "put-down",
+        "run",
+        "scythe",
+        "sit",
+        "sprint",
+        "talk",
+        "till",
+        "water",
+        "wave"
+      ],
+      "extraTags": [],
+      "directionsByTag": {
+        "idle": [
+          "down",
+          "left",
+          "right",
+          "up",
+          "down-left",
+          "down-right",
+          "up-left",
+          "up-right"
+        ],
+        "walk": [
+          "down",
+          "left",
+          "right",
+          "up",
+          "down-left",
+          "down-right",
+          "up-left",
+          "up-right"
+        ]
+      },
+      "summary": {
+        "frames": 72,
+        "assets": 8,
+        "clipCount": 16,
+        "emptyFrames": 0,
+        "edgeFrames": 4,
+        "partialAlphaFrames": 0,
+        "disconnected4": 0,
+        "disconnected8": 0,
+        "posedFrames": 64,
+        "rotatedFrames": 0,
+        "ikTargetFrames": 0,
+        "socketFrames": 0,
+        "eventFrames": 0,
+        "maxIkError": 0,
+        "ikFramesOverHalfPixel": 0
+      },
+      "enginePacks": {
+        "godot": {
+          "file": "herbalist32-godot.zip",
+          "hash": "dd4ae7c1d909e69b641c445ffe69f81c6822ab17578affa9cf887a28105445e4",
+          "clipCount": 16
+        },
+        "phaser": {
+          "file": "herbalist32-phaser.zip",
+          "hash": "aa58c1058cea0b3d92adbd4cde601b96fe44493b7a9e300693c01173401e0ffb",
+          "clipCount": 16
+        }
+      }
+    },
+    {
+      "name": "compact16",
+      "sourceFile": "character-compact-rig-pro/art/compact-walk.spriteforge",
+      "sourceHash": "e3720860c21fccf079157064e3ba2639feb7717e4955deac44f4cd4b5b568e97",
+      "sourceProtected": true,
+      "portableRoundtripExact": true,
+      "presentTags": [
+        "idle",
+        "walk"
+      ],
+      "missingCatalogTags": [
+        "attack",
+        "block",
+        "carry-idle",
+        "carry-walk",
+        "chop",
+        "cry",
+        "death",
+        "dig",
+        "dodge",
+        "equip-axe",
+        "equip-can",
+        "fish-cast",
+        "fish-reel",
+        "fish-wait",
+        "harvest",
+        "heavy-attack",
+        "hurt",
+        "jump",
+        "ko",
+        "laugh",
+        "mine",
+        "open",
+        "pick-up",
+        "plant",
+        "pull",
+        "push",
+        "put-down",
+        "run",
+        "scythe",
+        "sit",
+        "sprint",
+        "talk",
+        "till",
+        "water",
+        "wave"
+      ],
+      "extraTags": [],
+      "directionsByTag": {
+        "idle": [
+          "down",
+          "left",
+          "right",
+          "up",
+          "down-left",
+          "down-right",
+          "up-left",
+          "up-right"
+        ],
+        "walk": [
+          "down",
+          "left",
+          "right",
+          "up",
+          "down-left",
+          "down-right",
+          "up-left",
+          "up-right"
+        ]
+      },
+      "summary": {
+        "frames": 40,
+        "assets": 8,
+        "clipCount": 16,
+        "emptyFrames": 0,
+        "edgeFrames": 0,
+        "partialAlphaFrames": 0,
+        "disconnected4": 0,
+        "disconnected8": 0,
+        "posedFrames": 32,
+        "rotatedFrames": 0,
+        "ikTargetFrames": 0,
+        "socketFrames": 0,
+        "eventFrames": 0,
+        "maxIkError": 0,
+        "ikFramesOverHalfPixel": 0
+      },
+      "enginePacks": {
+        "godot": {
+          "file": "compact16-godot.zip",
+          "hash": "6b8bb4cf5f0f0e0b5851db797a130cc0ed683cf65501a1e1614b19dd678a7171",
+          "clipCount": 16
+        },
+        "phaser": {
+          "file": "compact16-phaser.zip",
+          "hash": "00bbc20bccbab5352caf2b4019a73645a227fb1bca628824ec94b566e195ddfb",
+          "clipCount": 16
+        }
+      }
+    },
+    {
+      "name": "knight",
+      "sourceFile": "character-archetype-pro/knight/knight.spriteforge",
+      "sourceHash": "19ef5b5ead47011ea00f24caae37e46fac76e2414d091e83b98c92f81d6e9bdc",
+      "sourceProtected": true,
+      "portableRoundtripExact": true,
+      "presentTags": [
+        "idle",
+        "walk"
+      ],
+      "missingCatalogTags": [
+        "attack",
+        "block",
+        "carry-idle",
+        "carry-walk",
+        "chop",
+        "cry",
+        "death",
+        "dig",
+        "dodge",
+        "equip-axe",
+        "equip-can",
+        "fish-cast",
+        "fish-reel",
+        "fish-wait",
+        "harvest",
+        "heavy-attack",
+        "hurt",
+        "jump",
+        "ko",
+        "laugh",
+        "mine",
+        "open",
+        "pick-up",
+        "plant",
+        "pull",
+        "push",
+        "put-down",
+        "run",
+        "scythe",
+        "sit",
+        "sprint",
+        "talk",
+        "till",
+        "water",
+        "wave"
+      ],
+      "extraTags": [],
+      "directionsByTag": {
+        "idle": [
+          "down",
+          "left",
+          "right",
+          "up",
+          "down-left",
+          "down-right",
+          "up-left",
+          "up-right"
+        ],
+        "walk": [
+          "down",
+          "left",
+          "right",
+          "up",
+          "down-left",
+          "down-right",
+          "up-left",
+          "up-right"
+        ]
+      },
+      "summary": {
+        "frames": 72,
+        "assets": 8,
+        "clipCount": 16,
+        "emptyFrames": 0,
+        "edgeFrames": 4,
+        "partialAlphaFrames": 0,
+        "disconnected4": 0,
+        "disconnected8": 0,
+        "posedFrames": 64,
+        "rotatedFrames": 0,
+        "ikTargetFrames": 0,
+        "socketFrames": 0,
+        "eventFrames": 0,
+        "maxIkError": 0,
+        "ikFramesOverHalfPixel": 0
+      },
+      "enginePacks": {
+        "godot": {
+          "file": "knight-godot.zip",
+          "hash": "c54a3f176c7872bbcc97a79a6cae64b82c0e44ad2ea9cd7ce6a28e8220fe0773",
+          "clipCount": 16
+        },
+        "phaser": {
+          "file": "knight-phaser.zip",
+          "hash": "0daf031c359b49ec23a9cab0b2157cc393c80d791876f89eb98dd8804d69dd8f",
+          "clipCount": 16
+        }
+      }
+    },
+    {
+      "name": "orc",
+      "sourceFile": "character-archetype-pro/orc/orc.spriteforge",
+      "sourceHash": "8fc8b6659a67c8c890ff89c95d5f911c917b2651878eb928493622b91587409e",
+      "sourceProtected": true,
+      "portableRoundtripExact": true,
+      "presentTags": [
+        "idle",
+        "walk"
+      ],
+      "missingCatalogTags": [
+        "attack",
+        "block",
+        "carry-idle",
+        "carry-walk",
+        "chop",
+        "cry",
+        "death",
+        "dig",
+        "dodge",
+        "equip-axe",
+        "equip-can",
+        "fish-cast",
+        "fish-reel",
+        "fish-wait",
+        "harvest",
+        "heavy-attack",
+        "hurt",
+        "jump",
+        "ko",
+        "laugh",
+        "mine",
+        "open",
+        "pick-up",
+        "plant",
+        "pull",
+        "push",
+        "put-down",
+        "run",
+        "scythe",
+        "sit",
+        "sprint",
+        "talk",
+        "till",
+        "water",
+        "wave"
+      ],
+      "extraTags": [],
+      "directionsByTag": {
+        "idle": [
+          "down",
+          "left",
+          "right",
+          "up",
+          "down-left",
+          "down-right",
+          "up-left",
+          "up-right"
+        ],
+        "walk": [
+          "down",
+          "left",
+          "right",
+          "up",
+          "down-left",
+          "down-right",
+          "up-left",
+          "up-right"
+        ]
+      },
+      "summary": {
+        "frames": 72,
+        "assets": 8,
+        "clipCount": 16,
+        "emptyFrames": 0,
+        "edgeFrames": 4,
+        "partialAlphaFrames": 0,
+        "disconnected4": 0,
+        "disconnected8": 0,
+        "posedFrames": 64,
+        "rotatedFrames": 0,
+        "ikTargetFrames": 0,
+        "socketFrames": 0,
+        "eventFrames": 0,
+        "maxIkError": 0,
+        "ikFramesOverHalfPixel": 0
+      },
+      "enginePacks": {
+        "godot": {
+          "file": "orc-godot.zip",
+          "hash": "3cf262e5917974132a34e53977e75ae8e5677a2a3e8252b8ef9630dc47b3be5d",
+          "clipCount": 16
+        },
+        "phaser": {
+          "file": "orc-phaser.zip",
+          "hash": "bee5addc206c6bc5fcea8023af68c101149131b6748dc133bd54b30a3207a3fe",
+          "clipCount": 16
+        }
+      }
+    },
+    {
+      "name": "woman",
+      "sourceFile": "character-archetype-pro/woman/woman.spriteforge",
+      "sourceHash": "59513c0317dd7ef8b91da3dbd161314280091ff065acc14661fc1084c91dfd9c",
+      "sourceProtected": true,
+      "portableRoundtripExact": true,
+      "presentTags": [
+        "idle",
+        "walk"
+      ],
+      "missingCatalogTags": [
+        "attack",
+        "block",
+        "carry-idle",
+        "carry-walk",
+        "chop",
+        "cry",
+        "death",
+        "dig",
+        "dodge",
+        "equip-axe",
+        "equip-can",
+        "fish-cast",
+        "fish-reel",
+        "fish-wait",
+        "harvest",
+        "heavy-attack",
+        "hurt",
+        "jump",
+        "ko",
+        "laugh",
+        "mine",
+        "open",
+        "pick-up",
+        "plant",
+        "pull",
+        "push",
+        "put-down",
+        "run",
+        "scythe",
+        "sit",
+        "sprint",
+        "talk",
+        "till",
+        "water",
+        "wave"
+      ],
+      "extraTags": [],
+      "directionsByTag": {
+        "idle": [
+          "down",
+          "left",
+          "right",
+          "up",
+          "down-left",
+          "down-right",
+          "up-left",
+          "up-right"
+        ],
+        "walk": [
+          "down",
+          "left",
+          "right",
+          "up",
+          "down-left",
+          "down-right",
+          "up-left",
+          "up-right"
+        ]
+      },
+      "summary": {
+        "frames": 72,
+        "assets": 8,
+        "clipCount": 16,
+        "emptyFrames": 0,
+        "edgeFrames": 4,
+        "partialAlphaFrames": 0,
+        "disconnected4": 0,
+        "disconnected8": 0,
+        "posedFrames": 64,
+        "rotatedFrames": 0,
+        "ikTargetFrames": 0,
+        "socketFrames": 0,
+        "eventFrames": 0,
+        "maxIkError": 0,
+        "ikFramesOverHalfPixel": 0
+      },
+      "enginePacks": {
+        "godot": {
+          "file": "woman-godot.zip",
+          "hash": "6585cc3930c697b00b41b8eaab1ad685853b66abde4609bf92f9e2d8a4991200",
+          "clipCount": 16
+        },
+        "phaser": {
+          "file": "woman-phaser.zip",
+          "hash": "c90d27b9feaf4a5f170dc95fb7c52ecac8bebd0ac6e8e42137c2ea1c22e6f7bc",
+          "clipCount": 16
+        }
+      }
+    },
+    {
+      "name": "grip32",
+      "sourceFile": "character-rig-pro-next/qa/grip-engine/grip-sockets.spriteforge",
+      "sourceHash": "a3c5c2e1f90fc7c956437701edee588362d8a2dd81d796156697558416fef4d2",
+      "sourceProtected": true,
+      "portableRoundtripExact": true,
+      "presentTags": [
+        "crate-lift",
+        "idle",
+        "walk"
+      ],
+      "missingCatalogTags": [
+        "attack",
+        "block",
+        "carry-idle",
+        "carry-walk",
+        "chop",
+        "cry",
+        "death",
+        "dig",
+        "dodge",
+        "equip-axe",
+        "equip-can",
+        "fish-cast",
+        "fish-reel",
+        "fish-wait",
+        "harvest",
+        "heavy-attack",
+        "hurt",
+        "jump",
+        "ko",
+        "laugh",
+        "mine",
+        "open",
+        "pick-up",
+        "plant",
+        "pull",
+        "push",
+        "put-down",
+        "run",
+        "scythe",
+        "sit",
+        "sprint",
+        "talk",
+        "till",
+        "water",
+        "wave"
+      ],
+      "extraTags": [
+        "crate-lift"
+      ],
+      "directionsByTag": {
+        "crate-lift": [
+          "down"
+        ],
+        "idle": [
+          "down"
+        ],
+        "walk": [
+          "down"
+        ]
+      },
+      "summary": {
+        "frames": 15,
+        "assets": 1,
+        "clipCount": 3,
+        "emptyFrames": 0,
+        "edgeFrames": 0,
+        "partialAlphaFrames": 0,
+        "disconnected4": 0,
+        "disconnected8": 0,
+        "posedFrames": 14,
+        "rotatedFrames": 6,
+        "ikTargetFrames": 6,
+        "socketFrames": 15,
+        "eventFrames": 3,
+        "maxIkError": 3.552713678800501e-15,
+        "ikFramesOverHalfPixel": 0
+      },
+      "enginePacks": {
+        "godot": {
+          "file": "grip32-godot.zip",
+          "hash": "6a15655598d3a3b503241afaee60edcaf677b8c46ec88ea8dce8334a89f312df",
+          "clipCount": 3
+        },
+        "phaser": {
+          "file": "grip32-phaser.zip",
+          "hash": "75a1fbbfcf43eb9953c11a1bac60054d3a2974b380393fc15ba507da37962267",
+          "clipCount": 3
+        }
+      }
+    },
+    {
+      "name": "grip16",
+      "sourceFile": "character-rig-pro-next/qa/grip-compact-engine/grip-sockets.spriteforge",
+      "sourceHash": "2273e7354846c4f09a56b39f741058d833c185acaf82831009ff5ef6ee5aeefd",
+      "sourceProtected": true,
+      "portableRoundtripExact": true,
+      "presentTags": [
+        "crate-lift",
+        "idle",
+        "walk"
+      ],
+      "missingCatalogTags": [
+        "attack",
+        "block",
+        "carry-idle",
+        "carry-walk",
+        "chop",
+        "cry",
+        "death",
+        "dig",
+        "dodge",
+        "equip-axe",
+        "equip-can",
+        "fish-cast",
+        "fish-reel",
+        "fish-wait",
+        "harvest",
+        "heavy-attack",
+        "hurt",
+        "jump",
+        "ko",
+        "laugh",
+        "mine",
+        "open",
+        "pick-up",
+        "plant",
+        "pull",
+        "push",
+        "put-down",
+        "run",
+        "scythe",
+        "sit",
+        "sprint",
+        "talk",
+        "till",
+        "water",
+        "wave"
+      ],
+      "extraTags": [
+        "crate-lift"
+      ],
+      "directionsByTag": {
+        "crate-lift": [
+          "down"
+        ],
+        "idle": [
+          "down"
+        ],
+        "walk": [
+          "down"
+        ]
+      },
+      "summary": {
+        "frames": 9,
+        "assets": 1,
+        "clipCount": 3,
+        "emptyFrames": 0,
+        "edgeFrames": 0,
+        "partialAlphaFrames": 0,
+        "disconnected4": 0,
+        "disconnected8": 0,
+        "posedFrames": 8,
+        "rotatedFrames": 2,
+        "ikTargetFrames": 4,
+        "socketFrames": 9,
+        "eventFrames": 3,
+        "maxIkError": 1.7763568394002505e-15,
+        "ikFramesOverHalfPixel": 0
+      },
+      "enginePacks": {
+        "godot": {
+          "file": "grip16-godot.zip",
+          "hash": "1959996f82d2dfa015c1f437aa028e5885703b532008664c251cd55e399672f3",
+          "clipCount": 3
+        },
+        "phaser": {
+          "file": "grip16-phaser.zip",
+          "hash": "74190aeb0e48ea5435bc31bbb6e8419cad98d6bd21261e8532f10342d39676f8",
+          "clipCount": 3
+        }
+      }
+    },
+    {
+      "name": "historical-v3",
+      "sourceFile": "character-anatomy-walk-pro/motion/worker-motion.spriteforge",
+      "sourceHash": "39ec5c84008b4b9e61af6cffb6d4d954f36fff5ac09bfbc7a639d566f9b6c728",
+      "sourceProtected": true,
+      "portableRoundtripExact": true,
+      "presentTags": [
+        "idle",
+        "run",
+        "walk",
+        "water"
+      ],
+      "missingCatalogTags": [
+        "attack",
+        "block",
+        "carry-idle",
+        "carry-walk",
+        "chop",
+        "cry",
+        "death",
+        "dig",
+        "dodge",
+        "equip-axe",
+        "equip-can",
+        "fish-cast",
+        "fish-reel",
+        "fish-wait",
+        "harvest",
+        "heavy-attack",
+        "hurt",
+        "jump",
+        "ko",
+        "laugh",
+        "mine",
+        "open",
+        "pick-up",
+        "plant",
+        "pull",
+        "push",
+        "put-down",
+        "scythe",
+        "sit",
+        "sprint",
+        "talk",
+        "till",
+        "wave"
+      ],
+      "extraTags": [],
+      "directionsByTag": {
+        "idle": [
+          "down",
+          "left",
+          "right",
+          "up"
+        ],
+        "run": [
+          "down",
+          "left",
+          "right",
+          "up"
+        ],
+        "walk": [
+          "down",
+          "left",
+          "right",
+          "up"
+        ],
+        "water": [
+          "down",
+          "left",
+          "right",
+          "up"
+        ]
+      },
+      "summary": {
+        "frames": 104,
+        "assets": 4,
+        "clipCount": 16,
+        "emptyFrames": 0,
+        "edgeFrames": 0,
+        "partialAlphaFrames": 0,
+        "disconnected4": 0,
+        "disconnected8": 0,
+        "posedFrames": 104,
+        "rotatedFrames": 0,
+        "ikTargetFrames": 0,
+        "socketFrames": 0,
+        "eventFrames": 20,
+        "maxIkError": 0,
+        "ikFramesOverHalfPixel": 0
+      },
+      "enginePacks": {
+        "godot": {
+          "file": "historical-v3-godot.zip",
+          "hash": "2d8bd7647608bdb1331abcf7bb2954e0fb52c0e003b0a9fce015f6b07edefbc5",
+          "clipCount": 16
+        },
+        "phaser": {
+          "file": "historical-v3-phaser.zip",
+          "hash": "02410f87af0af05b82c3398563f06279b93876d6f4c7ccbea4fa188ff7533942",
+          "clipCount": 16
+        }
+      }
+    },
+    {
+      "name": "historical-original",
+      "sourceFile": "character-animation-original-pro/motion/worker-motion.spriteforge",
+      "sourceHash": "f7f4c0125a455e21d6a0aae714baec70f8a57ad28e6600ccaa59e7091f3ae3b8",
+      "sourceProtected": true,
+      "portableRoundtripExact": true,
+      "presentTags": [
+        "idle",
+        "run",
+        "walk",
+        "water"
+      ],
+      "missingCatalogTags": [
+        "attack",
+        "block",
+        "carry-idle",
+        "carry-walk",
+        "chop",
+        "cry",
+        "death",
+        "dig",
+        "dodge",
+        "equip-axe",
+        "equip-can",
+        "fish-cast",
+        "fish-reel",
+        "fish-wait",
+        "harvest",
+        "heavy-attack",
+        "hurt",
+        "jump",
+        "ko",
+        "laugh",
+        "mine",
+        "open",
+        "pick-up",
+        "plant",
+        "pull",
+        "push",
+        "put-down",
+        "scythe",
+        "sit",
+        "sprint",
+        "talk",
+        "till",
+        "wave"
+      ],
+      "extraTags": [],
+      "directionsByTag": {
+        "idle": [
+          "down",
+          "left",
+          "right",
+          "up"
+        ],
+        "run": [
+          "down",
+          "left",
+          "right",
+          "up"
+        ],
+        "walk": [
+          "down",
+          "left",
+          "right",
+          "up"
+        ],
+        "water": [
+          "down",
+          "left",
+          "right",
+          "up"
+        ]
+      },
+      "summary": {
+        "frames": 104,
+        "assets": 4,
+        "clipCount": 16,
+        "emptyFrames": 0,
+        "edgeFrames": 0,
+        "partialAlphaFrames": 0,
+        "disconnected4": 2,
+        "disconnected8": 0,
+        "posedFrames": 104,
+        "rotatedFrames": 104,
+        "ikTargetFrames": 104,
+        "socketFrames": 0,
+        "eventFrames": 20,
+        "maxIkError": 1.000000082740371e-8,
+        "ikFramesOverHalfPixel": 0
+      },
+      "enginePacks": {
+        "godot": {
+          "file": "historical-original-godot.zip",
+          "hash": "887806d89d850a5ea69a32252293864f03ed907668f68066795741b8099b1a37",
+          "clipCount": 16
+        },
+        "phaser": {
+          "file": "historical-original-phaser.zip",
+          "hash": "496ebe782aeeddf48da27d3a701a6e70b62a6bb8460ef8b267415abedd10aa47",
+          "clipCount": 16
+        }
+      }
+    }
+  ],
+  "total": {
+    "frames": 560,
+    "assets": 50,
+    "clipCount": 118,
+    "emptyFrames": 0,
+    "edgeFrames": 16,
+    "partialAlphaFrames": 0,
+    "disconnected4": 2,
+    "disconnected8": 0,
+    "posedFrames": 518,
+    "rotatedFrames": 112,
+    "ikTargetFrames": 114,
+    "socketFrames": 24,
+    "eventFrames": 46,
+    "ikFramesOverHalfPixel": 0
+  }
+}

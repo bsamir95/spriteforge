@@ -1,0 +1,74 @@
+{
+  "clipCount": 3,
+  "frameCount": 15,
+  "fullActualPlayback": true,
+  "textureRectsExact": true,
+  "frameDurationExact": true,
+  "missedClips": [],
+  "clips": [
+    {
+      "clip": "clip_12_f80fffc4-08d_idle",
+      "tag": "idle",
+      "direction": "down",
+      "frames": 1,
+      "loop": true,
+      "order": [
+        0
+      ],
+      "missing": [],
+      "durationMs": 200,
+      "events": []
+    },
+    {
+      "clip": "clip_12_f80fffc4-08d_crate-lift",
+      "tag": "crate-lift",
+      "direction": "down",
+      "frames": 6,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [],
+      "durationMs": 1000,
+      "events": [
+        {
+          "position": 0,
+          "event": "crate_grip"
+        },
+        {
+          "position": 2,
+          "event": "crate_lifted"
+        },
+        {
+          "position": 5,
+          "event": "crate_lowered"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_f80fffc4-08d_walk",
+      "tag": "walk",
+      "direction": "down",
+      "frames": 8,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 800,
+      "events": []
+    }
+  ]
+}

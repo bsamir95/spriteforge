@@ -1,0 +1,53 @@
+{
+	"allActualPlayback": true,
+	"allAtlasVisibleRGBA": true,
+	"clipCount": 3,
+	"clips": [
+		{
+			"clip": "clip_12_5f0eb22f-58a_idle",
+			"direction": "down",
+			"durationMs": 200.0,
+			"events": [],
+			"frames": 1,
+			"loop": true,
+			"tag": "idle",
+			"visited": 1
+		},
+		{
+			"clip": "clip_12_5f0eb22f-58a_walk",
+			"direction": "down",
+			"durationMs": 560.0,
+			"events": [],
+			"frames": 4,
+			"loop": true,
+			"tag": "walk",
+			"visited": 4
+		},
+		{
+			"clip": "clip_12_5f0eb22f-58a_crate-lift",
+			"direction": "down",
+			"durationMs": 1000.0,
+			"events": [
+				{
+					"event": "crate_grip",
+					"position": 0
+				},
+				{
+					"event": "crate_lifted",
+					"position": 1
+				},
+				{
+					"event": "crate_lowered",
+					"position": 3
+				}
+			],
+			"frames": 4,
+			"loop": false,
+			"tag": "crate-lift",
+			"visited": 4
+		}
+	],
+	"fixedFps": 60,
+	"frameCount": 9,
+	"timingExact": true
+}

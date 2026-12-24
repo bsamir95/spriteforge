@@ -1,0 +1,2348 @@
+{
+  "name": "grip32",
+  "sourceFile": "character-rig-pro-next/qa/grip-engine/grip-sockets.spriteforge",
+  "sourceHash": "a3c5c2e1f90fc7c956437701edee588362d8a2dd81d796156697558416fef4d2",
+  "sourceProtected": true,
+  "portableRoundtripExact": true,
+  "presentTags": [
+    "crate-lift",
+    "idle",
+    "walk"
+  ],
+  "missingCatalogTags": [
+    "attack",
+    "block",
+    "carry-idle",
+    "carry-walk",
+    "chop",
+    "cry",
+    "death",
+    "dig",
+    "dodge",
+    "equip-axe",
+    "equip-can",
+    "fish-cast",
+    "fish-reel",
+    "fish-wait",
+    "harvest",
+    "heavy-attack",
+    "hurt",
+    "jump",
+    "ko",
+    "laugh",
+    "mine",
+    "open",
+    "pick-up",
+    "plant",
+    "pull",
+    "push",
+    "put-down",
+    "run",
+    "scythe",
+    "sit",
+    "sprint",
+    "talk",
+    "till",
+    "water",
+    "wave"
+  ],
+  "extraTags": [
+    "crate-lift"
+  ],
+  "directionsByTag": {
+    "crate-lift": [
+      "down"
+    ],
+    "idle": [
+      "down"
+    ],
+    "walk": [
+      "down"
+    ]
+  },
+  "summary": {
+    "frames": 15,
+    "assets": 1,
+    "clipCount": 3,
+    "emptyFrames": 0,
+    "edgeFrames": 0,
+    "partialAlphaFrames": 0,
+    "disconnected4": 0,
+    "disconnected8": 0,
+    "posedFrames": 14,
+    "rotatedFrames": 6,
+    "ikTargetFrames": 6,
+    "socketFrames": 15,
+    "eventFrames": 3,
+    "maxIkError": 3.552713678800501e-15,
+    "ikFramesOverHalfPixel": 0
+  },
+  "assets": {
+    "f80fffc4-08d": {
+      "id": "f80fffc4-08d",
+      "name": "Native two-handed crate carry / front",
+      "direction": "down",
+      "canvas": [
+        32,
+        32
+      ],
+      "clips": {
+        "idle": {
+          "direction": "down",
+          "loop": true,
+          "order": [
+            0
+          ],
+          "durationMs": 200,
+          "events": [],
+          "distinctRasters": 1
+        },
+        "walk": {
+          "direction": "down",
+          "loop": true,
+          "order": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "durationMs": 800,
+          "events": [],
+          "distinctRasters": 8
+        },
+        "crate-lift": {
+          "direction": "down",
+          "loop": false,
+          "order": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "durationMs": 1000,
+          "events": [
+            {
+              "index": 9,
+              "event": "crate_grip"
+            },
+            {
+              "index": 11,
+              "event": "crate_lifted"
+            },
+            {
+              "index": 14,
+              "event": "crate_lowered"
+            }
+          ],
+          "distinctRasters": 3
+        }
+      },
+      "frames": [
+        {
+          "index": 0,
+          "tag": "idle",
+          "timeMs": 200,
+          "event": null,
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "rawHash": "e6ebd226858c3ed4053bef7f16f2440c1c90eddb0418a2deca1e877f074e6031",
+          "pngHash": "b61974db4b3815f906524b88aadb91f9e262ea8eba8d164189b149df161c5859",
+          "bounds": {
+            "x": 8,
+            "y": 2,
+            "w": 18,
+            "h": 27
+          },
+          "edge": false,
+          "partialAlpha": 0,
+          "components4": [
+            336
+          ],
+          "components8": [
+            336
+          ],
+          "poseControlCount": 0,
+          "rotationControlCount": 0,
+          "ikTargetCount": 0,
+          "ikContacts": [],
+          "maxIkError": null,
+          "pose": {
+            "root": {
+              "x": 16,
+              "y": 28,
+              "angle": 0
+            },
+            "hips": {
+              "x": 16,
+              "y": 19,
+              "angle": 0
+            },
+            "torso": {
+              "x": 16,
+              "y": 12,
+              "angle": 0
+            },
+            "head": {
+              "x": 16,
+              "y": 6,
+              "angle": 0
+            },
+            "far-thigh": {
+              "x": 13,
+              "y": 19,
+              "angle": 0
+            },
+            "far-shin": {
+              "x": 13,
+              "y": 23,
+              "angle": 0
+            },
+            "far-foot": {
+              "x": 13,
+              "y": 26,
+              "angle": 0
+            },
+            "far-upper-arm": {
+              "x": 11,
+              "y": 13,
+              "angle": 0
+            },
+            "far-forearm": {
+              "x": 9,
+              "y": 17,
+              "angle": 0
+            },
+            "far-hand": {
+              "x": 9,
+              "y": 21,
+              "angle": 0
+            },
+            "near-thigh": {
+              "x": 19,
+              "y": 19,
+              "angle": 0
+            },
+            "near-shin": {
+              "x": 19,
+              "y": 23,
+              "angle": 0
+            },
+            "near-foot": {
+              "x": 19,
+              "y": 26,
+              "angle": 0
+            },
+            "near-upper-arm": {
+              "x": 22,
+              "y": 13,
+              "angle": 0
+            },
+            "near-forearm": {
+              "x": 23,
+              "y": 17,
+              "angle": 0
+            },
+            "near-hand": {
+              "x": 23,
+              "y": 21,
+              "angle": 0
+            }
+          },
+          "game": {
+            "sockets": [
+              {
+                "name": "left-grip",
+                "x": 23,
+                "y": 21,
+                "angle": 0
+              },
+              {
+                "name": "right-grip",
+                "x": 9,
+                "y": 21,
+                "angle": 0
+              }
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "tag": "walk",
+          "timeMs": 100,
+          "event": null,
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "rawHash": "1df4a1cbff00dabbf6f00a6faac6f6f9a2080ea5cda60adea190ceace64610d7",
+          "pngHash": "db7dd29af9af2c2ee77260acb421de612b009b146e90ac77451eaf4a3804a7d3",
+          "bounds": {
+            "x": 8,
+            "y": 2,
+            "w": 18,
+            "h": 28
+          },
+          "edge": false,
+          "partialAlpha": 0,
+          "components4": [
+            340
+          ],
+          "components8": [
+            340
+          ],
+          "poseControlCount": 16,
+          "rotationControlCount": 0,
+          "ikTargetCount": 0,
+          "ikContacts": [],
+          "maxIkError": null,
+          "pose": {
+            "root": {
+              "x": 16,
+              "y": 28,
+              "angle": 0
+            },
+            "hips": {
+              "x": 16,
+              "y": 19,
+              "angle": 0
+            },
+            "torso": {
+              "x": 16,
+              "y": 12,
+              "angle": 0
+            },
+            "head": {
+              "x": 16,
+              "y": 6,
+              "angle": 0
+            },
+            "far-thigh": {
+              "x": 13,
+              "y": 19,
+              "angle": 0
+            },
+            "far-shin": {
+              "x": 13,
+              "y": 24,
+              "angle": 0
+            },
+            "far-foot": {
+              "x": 13,
+              "y": 25,
+              "angle": 0
+            },
+            "far-upper-arm": {
+              "x": 11,
+              "y": 13,
+              "angle": 0
+            },
+            "far-forearm": {
+              "x": 9,
+              "y": 17,
+              "angle": 0
+            },
+            "far-hand": {
+              "x": 9,
+              "y": 23,
+              "angle": 0
+            },
+            "near-thigh": {
+              "x": 19,
+              "y": 19,
+              "angle": 0
+            },
+            "near-shin": {
+              "x": 19,
+              "y": 24,
+              "angle": 0
+            },
+            "near-foot": {
+              "x": 19,
+              "y": 27,
+              "angle": 0
+            },
+            "near-upper-arm": {
+              "x": 22,
+              "y": 13,
+              "angle": 0
+            },
+            "near-forearm": {
+              "x": 23,
+              "y": 16,
+              "angle": 0
+            },
+            "near-hand": {
+              "x": 23,
+              "y": 21,
+              "angle": 0
+            }
+          },
+          "game": {
+            "sockets": [
+              {
+                "name": "left-grip",
+                "x": 23,
+                "y": 21,
+                "angle": 0
+              },
+              {
+                "name": "right-grip",
+                "x": 9,
+                "y": 23,
+                "angle": 0
+              }
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "tag": "walk",
+          "timeMs": 100,
+          "event": null,
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "rawHash": "37fb85c6e37ba4e74a28c49957e3e03e4026a7e776412835071349e93ff49deb",
+          "pngHash": "b5875e8df3e536cfaf11cefaa6ee9d719d820abb04d20af64d263d63d2d67c14",
+          "bounds": {
+            "x": 8,
+            "y": 3,
+            "w": 18,
+            "h": 27
+          },
+          "edge": false,
+          "partialAlpha": 0,
+          "components4": [
+            329
+          ],
+          "components8": [
+            329
+          ],
+          "poseControlCount": 16,
+          "rotationControlCount": 0,
+          "ikTargetCount": 0,
+          "ikContacts": [],
+          "maxIkError": null,
+          "pose": {
+            "root": {
+              "x": 16,
+              "y": 28,
+              "angle": 0
+            },
+            "hips": {
+              "x": 16,
+              "y": 20,
+              "angle": 0
+            },
+            "torso": {
+              "x": 16,
+              "y": 13,
+              "angle": 0
+            },
+            "head": {
+              "x": 16,
+              "y": 7,
+              "angle": 0
+            },
+            "far-thigh": {
+              "x": 13,
+              "y": 20,
+              "angle": 0
+            },
+            "far-shin": {
+              "x": 13,
+              "y": 24,
+              "angle": 0
+            },
+            "far-foot": {
+              "x": 13,
+              "y": 24,
+              "angle": 0
+            },
+            "far-upper-arm": {
+              "x": 11,
+              "y": 14,
+              "angle": 0
+            },
+            "far-forearm": {
+              "x": 9,
+              "y": 17,
+              "angle": 0
+            },
+            "far-hand": {
+              "x": 9,
+              "y": 23,
+              "angle": 0
+            },
+            "near-thigh": {
+              "x": 19,
+              "y": 20,
+              "angle": 0
+            },
+            "near-shin": {
+              "x": 19,
+              "y": 24,
+              "angle": 0
+            },
+            "near-foot": {
+              "x": 19,
+              "y": 27,
+              "angle": 0
+            },
+            "near-upper-arm": {
+              "x": 22,
+              "y": 14,
+              "angle": 0
+            },
+            "near-forearm": {
+              "x": 23,
+              "y": 17,
+              "angle": 0
+            },
+            "near-hand": {
+              "x": 23,
+              "y": 21,
+              "angle": 0
+            }
+          },
+          "game": {
+            "sockets": [
+              {
+                "name": "left-grip",
+                "x": 23,
+                "y": 21,
+                "angle": 0
+              },
+              {
+                "name": "right-grip",
+                "x": 9,
+                "y": 23,
+                "angle": 0
+              }
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "tag": "walk",
+          "timeMs": 100,
+          "event": null,
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "rawHash": "e889bb95921ab69ad2562a45de78e3df1018a72d62552e84bc964b64dae89b88",
+          "pngHash": "e2b71aac41a828e84e339d98fd2104a3f2dfa240cffbca1158116443b6e6771b",
+          "bounds": {
+            "x": 8,
+            "y": 2,
+            "w": 18,
+            "h": 27
+          },
+          "edge": false,
+          "partialAlpha": 0,
+          "components4": [
+            340
+          ],
+          "components8": [
+            340
+          ],
+          "poseControlCount": 16,
+          "rotationControlCount": 0,
+          "ikTargetCount": 0,
+          "ikContacts": [],
+          "maxIkError": null,
+          "pose": {
+            "root": {
+              "x": 16,
+              "y": 28,
+              "angle": 0
+            },
+            "hips": {
+              "x": 16,
+              "y": 19,
+              "angle": 0
+            },
+            "torso": {
+              "x": 16,
+              "y": 12,
+              "angle": 0
+            },
+            "head": {
+              "x": 16,
+              "y": 6,
+              "angle": 0
+            },
+            "far-thigh": {
+              "x": 13,
+              "y": 19,
+              "angle": 0
+            },
+            "far-shin": {
+              "x": 13,
+              "y": 24,
+              "angle": 0
+            },
+            "far-foot": {
+              "x": 13,
+              "y": 25,
+              "angle": 0
+            },
+            "far-upper-arm": {
+              "x": 11,
+              "y": 13,
+              "angle": 0
+            },
+            "far-forearm": {
+              "x": 9,
+              "y": 17,
+              "angle": 0
+            },
+            "far-hand": {
+              "x": 9,
+              "y": 22,
+              "angle": 0
+            },
+            "near-thigh": {
+              "x": 19,
+              "y": 19,
+              "angle": 0
+            },
+            "near-shin": {
+              "x": 19,
+              "y": 24,
+              "angle": 0
+            },
+            "near-foot": {
+              "x": 19,
+              "y": 26,
+              "angle": 0
+            },
+            "near-upper-arm": {
+              "x": 22,
+              "y": 13,
+              "angle": 0
+            },
+            "near-forearm": {
+              "x": 23,
+              "y": 17,
+              "angle": 0
+            },
+            "near-hand": {
+              "x": 23,
+              "y": 22,
+              "angle": 0
+            }
+          },
+          "game": {
+            "sockets": [
+              {
+                "name": "left-grip",
+                "x": 23,
+                "y": 22,
+                "angle": 0
+              },
+              {
+                "name": "right-grip",
+                "x": 9,
+                "y": 22,
+                "angle": 0
+              }
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "tag": "walk",
+          "timeMs": 100,
+          "event": null,
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "rawHash": "522e913dcb7822ad1cbe4405e54ebb976a345bc36eb1695a301ba73843098a13",
+          "pngHash": "ba4e0630235199d8277d606dac6f94adac4f3bb123a58cbb6565f2eb37c9c489",
+          "bounds": {
+            "x": 8,
+            "y": 2,
+            "w": 18,
+            "h": 27
+          },
+          "edge": false,
+          "partialAlpha": 0,
+          "components4": [
+            342
+          ],
+          "components8": [
+            342
+          ],
+          "poseControlCount": 16,
+          "rotationControlCount": 0,
+          "ikTargetCount": 0,
+          "ikContacts": [],
+          "maxIkError": null,
+          "pose": {
+            "root": {
+              "x": 16,
+              "y": 28,
+              "angle": 0
+            },
+            "hips": {
+              "x": 16,
+              "y": 19,
+              "angle": 0
+            },
+            "torso": {
+              "x": 16,
+              "y": 12,
+              "angle": 0
+            },
+            "head": {
+              "x": 16,
+              "y": 6,
+              "angle": 0
+            },
+            "far-thigh": {
+              "x": 13,
+              "y": 19,
+              "angle": 0
+            },
+            "far-shin": {
+              "x": 13,
+              "y": 24,
+              "angle": 0
+            },
+            "far-foot": {
+              "x": 13,
+              "y": 26,
+              "angle": 0
+            },
+            "far-upper-arm": {
+              "x": 11,
+              "y": 13,
+              "angle": 0
+            },
+            "far-forearm": {
+              "x": 9,
+              "y": 16,
+              "angle": 0
+            },
+            "far-hand": {
+              "x": 9,
+              "y": 21,
+              "angle": 0
+            },
+            "near-thigh": {
+              "x": 19,
+              "y": 19,
+              "angle": 0
+            },
+            "near-shin": {
+              "x": 19,
+              "y": 23,
+              "angle": 0
+            },
+            "near-foot": {
+              "x": 19,
+              "y": 26,
+              "angle": 0
+            },
+            "near-upper-arm": {
+              "x": 22,
+              "y": 13,
+              "angle": 0
+            },
+            "near-forearm": {
+              "x": 23,
+              "y": 17,
+              "angle": 0
+            },
+            "near-hand": {
+              "x": 23,
+              "y": 22,
+              "angle": 0
+            }
+          },
+          "game": {
+            "sockets": [
+              {
+                "name": "left-grip",
+                "x": 23,
+                "y": 22,
+                "angle": 0
+              },
+              {
+                "name": "right-grip",
+                "x": 9,
+                "y": 21,
+                "angle": 0
+              }
+            ]
+          }
+        },
+        {
+          "index": 5,
+          "tag": "walk",
+          "timeMs": 100,
+          "event": null,
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "rawHash": "75741884c4bc4b92af02d83329528dd186198cc84d0d490654afabc3085ba8ba",
+          "pngHash": "cef96bea0bb59de61d17742e0a7cb6fd6638d17fc35ec96a3a6b266afe1716cd",
+          "bounds": {
+            "x": 8,
+            "y": 2,
+            "w": 18,
+            "h": 28
+          },
+          "edge": false,
+          "partialAlpha": 0,
+          "components4": [
+            341
+          ],
+          "components8": [
+            341
+          ],
+          "poseControlCount": 16,
+          "rotationControlCount": 0,
+          "ikTargetCount": 0,
+          "ikContacts": [],
+          "maxIkError": null,
+          "pose": {
+            "root": {
+              "x": 16,
+              "y": 28,
+              "angle": 0
+            },
+            "hips": {
+              "x": 16,
+              "y": 19,
+              "angle": 0
+            },
+            "torso": {
+              "x": 16,
+              "y": 12,
+              "angle": 0
+            },
+            "head": {
+              "x": 16,
+              "y": 6,
+              "angle": 0
+            },
+            "far-thigh": {
+              "x": 13,
+              "y": 19,
+              "angle": 0
+            },
+            "far-shin": {
+              "x": 13,
+              "y": 24,
+              "angle": 0
+            },
+            "far-foot": {
+              "x": 13,
+              "y": 27,
+              "angle": 0
+            },
+            "far-upper-arm": {
+              "x": 11,
+              "y": 13,
+              "angle": 0
+            },
+            "far-forearm": {
+              "x": 9,
+              "y": 16,
+              "angle": 0
+            },
+            "far-hand": {
+              "x": 9,
+              "y": 21,
+              "angle": 0
+            },
+            "near-thigh": {
+              "x": 19,
+              "y": 19,
+              "angle": 0
+            },
+            "near-shin": {
+              "x": 19,
+              "y": 24,
+              "angle": 0
+            },
+            "near-foot": {
+              "x": 19,
+              "y": 25,
+              "angle": 0
+            },
+            "near-upper-arm": {
+              "x": 22,
+              "y": 13,
+              "angle": 0
+            },
+            "near-forearm": {
+              "x": 23,
+              "y": 17,
+              "angle": 0
+            },
+            "near-hand": {
+              "x": 23,
+              "y": 23,
+              "angle": 0
+            }
+          },
+          "game": {
+            "sockets": [
+              {
+                "name": "left-grip",
+                "x": 23,
+                "y": 23,
+                "angle": 0
+              },
+              {
+                "name": "right-grip",
+                "x": 9,
+                "y": 21,
+                "angle": 0
+              }
+            ]
+          }
+        },
+        {
+          "index": 6,
+          "tag": "walk",
+          "timeMs": 100,
+          "event": null,
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "rawHash": "8510cbc1f480e82be1864ce92b968b9a2a2f1d483b79cce8bdd4fb0c5279ebf8",
+          "pngHash": "780eae8d8751d81acbffd146429fcea39308e6f0b996ebc8d8de7dd7629afed1",
+          "bounds": {
+            "x": 8,
+            "y": 3,
+            "w": 18,
+            "h": 27
+          },
+          "edge": false,
+          "partialAlpha": 0,
+          "components4": [
+            329
+          ],
+          "components8": [
+            329
+          ],
+          "poseControlCount": 16,
+          "rotationControlCount": 0,
+          "ikTargetCount": 0,
+          "ikContacts": [],
+          "maxIkError": null,
+          "pose": {
+            "root": {
+              "x": 16,
+              "y": 28,
+              "angle": 0
+            },
+            "hips": {
+              "x": 16,
+              "y": 20,
+              "angle": 0
+            },
+            "torso": {
+              "x": 16,
+              "y": 13,
+              "angle": 0
+            },
+            "head": {
+              "x": 16,
+              "y": 7,
+              "angle": 0
+            },
+            "far-thigh": {
+              "x": 13,
+              "y": 20,
+              "angle": 0
+            },
+            "far-shin": {
+              "x": 13,
+              "y": 24,
+              "angle": 0
+            },
+            "far-foot": {
+              "x": 13,
+              "y": 27,
+              "angle": 0
+            },
+            "far-upper-arm": {
+              "x": 11,
+              "y": 14,
+              "angle": 0
+            },
+            "far-forearm": {
+              "x": 9,
+              "y": 17,
+              "angle": 0
+            },
+            "far-hand": {
+              "x": 9,
+              "y": 21,
+              "angle": 0
+            },
+            "near-thigh": {
+              "x": 19,
+              "y": 20,
+              "angle": 0
+            },
+            "near-shin": {
+              "x": 19,
+              "y": 24,
+              "angle": 0
+            },
+            "near-foot": {
+              "x": 19,
+              "y": 24,
+              "angle": 0
+            },
+            "near-upper-arm": {
+              "x": 22,
+              "y": 14,
+              "angle": 0
+            },
+            "near-forearm": {
+              "x": 23,
+              "y": 17,
+              "angle": 0
+            },
+            "near-hand": {
+              "x": 23,
+              "y": 23,
+              "angle": 0
+            }
+          },
+          "game": {
+            "sockets": [
+              {
+                "name": "left-grip",
+                "x": 23,
+                "y": 23,
+                "angle": 0
+              },
+              {
+                "name": "right-grip",
+                "x": 9,
+                "y": 21,
+                "angle": 0
+              }
+            ]
+          }
+        },
+        {
+          "index": 7,
+          "tag": "walk",
+          "timeMs": 100,
+          "event": null,
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "rawHash": "b2b42cc300ddf6cad7c071abe38dd03d1a494f75b1e08436d88a1cb14a4cfcd1",
+          "pngHash": "d37fe821c4434ce99695d9c6f603a9420434844c7b9ec22e0a01e102a465a641",
+          "bounds": {
+            "x": 8,
+            "y": 2,
+            "w": 18,
+            "h": 27
+          },
+          "edge": false,
+          "partialAlpha": 0,
+          "components4": [
+            340
+          ],
+          "components8": [
+            340
+          ],
+          "poseControlCount": 16,
+          "rotationControlCount": 0,
+          "ikTargetCount": 0,
+          "ikContacts": [],
+          "maxIkError": null,
+          "pose": {
+            "root": {
+              "x": 16,
+              "y": 28,
+              "angle": 0
+            },
+            "hips": {
+              "x": 16,
+              "y": 19,
+              "angle": 0
+            },
+            "torso": {
+              "x": 16,
+              "y": 12,
+              "angle": 0
+            },
+            "head": {
+              "x": 16,
+              "y": 6,
+              "angle": 0
+            },
+            "far-thigh": {
+              "x": 13,
+              "y": 19,
+              "angle": 0
+            },
+            "far-shin": {
+              "x": 13,
+              "y": 24,
+              "angle": 0
+            },
+            "far-foot": {
+              "x": 13,
+              "y": 26,
+              "angle": 0
+            },
+            "far-upper-arm": {
+              "x": 11,
+              "y": 13,
+              "angle": 0
+            },
+            "far-forearm": {
+              "x": 9,
+              "y": 17,
+              "angle": 0
+            },
+            "far-hand": {
+              "x": 9,
+              "y": 22,
+              "angle": 0
+            },
+            "near-thigh": {
+              "x": 19,
+              "y": 19,
+              "angle": 0
+            },
+            "near-shin": {
+              "x": 19,
+              "y": 24,
+              "angle": 0
+            },
+            "near-foot": {
+              "x": 19,
+              "y": 25,
+              "angle": 0
+            },
+            "near-upper-arm": {
+              "x": 22,
+              "y": 13,
+              "angle": 0
+            },
+            "near-forearm": {
+              "x": 23,
+              "y": 17,
+              "angle": 0
+            },
+            "near-hand": {
+              "x": 23,
+              "y": 22,
+              "angle": 0
+            }
+          },
+          "game": {
+            "sockets": [
+              {
+                "name": "left-grip",
+                "x": 23,
+                "y": 22,
+                "angle": 0
+              },
+              {
+                "name": "right-grip",
+                "x": 9,
+                "y": 22,
+                "angle": 0
+              }
+            ]
+          }
+        },
+        {
+          "index": 8,
+          "tag": "walk",
+          "timeMs": 100,
+          "event": null,
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "rawHash": "0f3813addf8fe4ef2e9971aaea13037cb04da2c9583bacf7d19ff527427d0957",
+          "pngHash": "6b001242296ff40c3a19a39a04e6afc4e2a25ea83a1a946a151969cec27b26f0",
+          "bounds": {
+            "x": 8,
+            "y": 2,
+            "w": 18,
+            "h": 27
+          },
+          "edge": false,
+          "partialAlpha": 0,
+          "components4": [
+            341
+          ],
+          "components8": [
+            341
+          ],
+          "poseControlCount": 16,
+          "rotationControlCount": 0,
+          "ikTargetCount": 0,
+          "ikContacts": [],
+          "maxIkError": null,
+          "pose": {
+            "root": {
+              "x": 16,
+              "y": 28,
+              "angle": 0
+            },
+            "hips": {
+              "x": 16,
+              "y": 19,
+              "angle": 0
+            },
+            "torso": {
+              "x": 16,
+              "y": 12,
+              "angle": 0
+            },
+            "head": {
+              "x": 16,
+              "y": 6,
+              "angle": 0
+            },
+            "far-thigh": {
+              "x": 13,
+              "y": 19,
+              "angle": 0
+            },
+            "far-shin": {
+              "x": 13,
+              "y": 23,
+              "angle": 0
+            },
+            "far-foot": {
+              "x": 13,
+              "y": 26,
+              "angle": 0
+            },
+            "far-upper-arm": {
+              "x": 11,
+              "y": 13,
+              "angle": 0
+            },
+            "far-forearm": {
+              "x": 9,
+              "y": 17,
+              "angle": 0
+            },
+            "far-hand": {
+              "x": 9,
+              "y": 22,
+              "angle": 0
+            },
+            "near-thigh": {
+              "x": 19,
+              "y": 19,
+              "angle": 0
+            },
+            "near-shin": {
+              "x": 19,
+              "y": 24,
+              "angle": 0
+            },
+            "near-foot": {
+              "x": 19,
+              "y": 26,
+              "angle": 0
+            },
+            "near-upper-arm": {
+              "x": 22,
+              "y": 13,
+              "angle": 0
+            },
+            "near-forearm": {
+              "x": 23,
+              "y": 16,
+              "angle": 0
+            },
+            "near-hand": {
+              "x": 23,
+              "y": 21,
+              "angle": 0
+            }
+          },
+          "game": {
+            "sockets": [
+              {
+                "name": "left-grip",
+                "x": 23,
+                "y": 21,
+                "angle": 0
+              },
+              {
+                "name": "right-grip",
+                "x": 9,
+                "y": 22,
+                "angle": 0
+              }
+            ]
+          }
+        },
+        {
+          "index": 9,
+          "tag": "crate-lift",
+          "timeMs": 140,
+          "event": "crate_grip",
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "rawHash": "86c2314db99f99b2ce471afc4993ce81bdde2ea8d486f377cb2fe321fe912dd7",
+          "pngHash": "1dd5ba24aa1dd1e62d3a8c0af10dcc1879f8324822726f3156ce4368e19d482b",
+          "bounds": {
+            "x": 8,
+            "y": 2,
+            "w": 17,
+            "h": 27
+          },
+          "edge": false,
+          "partialAlpha": 0,
+          "components4": [
+            322
+          ],
+          "components8": [
+            322
+          ],
+          "poseControlCount": 1,
+          "rotationControlCount": 1,
+          "ikTargetCount": 2,
+          "ikContacts": [
+            {
+              "chainId": "left-crate-grip",
+              "target": [
+                20,
+                20
+              ],
+              "actual": [
+                20,
+                20
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "right-crate-grip",
+              "target": [
+                12,
+                20
+              ],
+              "actual": [
+                12,
+                20
+              ],
+              "error": 0
+            }
+          ],
+          "maxIkError": 0,
+          "pose": {
+            "root": {
+              "x": 16,
+              "y": 28,
+              "angle": 0
+            },
+            "hips": {
+              "x": 16,
+              "y": 19,
+              "angle": 0
+            },
+            "torso": {
+              "x": 16,
+              "y": 12,
+              "angle": 0
+            },
+            "head": {
+              "x": 16,
+              "y": 6,
+              "angle": 0
+            },
+            "far-thigh": {
+              "x": 13,
+              "y": 19,
+              "angle": 0
+            },
+            "far-shin": {
+              "x": 13,
+              "y": 23,
+              "angle": 0
+            },
+            "far-foot": {
+              "x": 13,
+              "y": 26,
+              "angle": 0
+            },
+            "far-upper-arm": {
+              "x": 11,
+              "y": 13,
+              "angle": -0.05801852589722589
+            },
+            "far-forearm": {
+              "x": 9.235309131358395,
+              "y": 17.109241552663086,
+              "angle": -0.7631105083041051
+            },
+            "far-hand": {
+              "x": 12,
+              "y": 20,
+              "angle": 0
+            },
+            "near-thigh": {
+              "x": 19,
+              "y": 19,
+              "angle": 0
+            },
+            "near-shin": {
+              "x": 19,
+              "y": 23,
+              "angle": 0
+            },
+            "near-foot": {
+              "x": 19,
+              "y": 26,
+              "angle": 0
+            },
+            "near-upper-arm": {
+              "x": 22,
+              "y": 13,
+              "angle": 0.07110673935339218
+            },
+            "near-forearm": {
+              "x": 22.71328564792883,
+              "y": 17.060938756551096,
+              "angle": 0.7454756958269715
+            },
+            "near-hand": {
+              "x": 20,
+              "y": 20,
+              "angle": 0
+            }
+          },
+          "game": {
+            "sockets": [
+              {
+                "name": "left-grip",
+                "x": 20,
+                "y": 20,
+                "angle": 0
+              },
+              {
+                "name": "right-grip",
+                "x": 12,
+                "y": 20,
+                "angle": 0
+              }
+            ]
+          }
+        },
+        {
+          "index": 10,
+          "tag": "crate-lift",
+          "timeMs": 130,
+          "event": null,
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "rawHash": "796f8a0e4f081885d4ab6fa84fde614e4fa50be5924a2339149728b9632216ff",
+          "pngHash": "3ec99d52dcab37ebab73e6fe5d9a7a6ed60996ba9044040fb2a3520f64ecc4b5",
+          "bounds": {
+            "x": 8,
+            "y": 2,
+            "w": 17,
+            "h": 27
+          },
+          "edge": false,
+          "partialAlpha": 0,
+          "components4": [
+            317
+          ],
+          "components8": [
+            317
+          ],
+          "poseControlCount": 1,
+          "rotationControlCount": 1,
+          "ikTargetCount": 2,
+          "ikContacts": [
+            {
+              "chainId": "left-crate-grip",
+              "target": [
+                20,
+                18
+              ],
+              "actual": [
+                20,
+                18
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "right-crate-grip",
+              "target": [
+                12,
+                18
+              ],
+              "actual": [
+                12,
+                18.000000000000004
+              ],
+              "error": 3.552713678800501e-15
+            }
+          ],
+          "maxIkError": 3.552713678800501e-15,
+          "pose": {
+            "root": {
+              "x": 16,
+              "y": 28,
+              "angle": 0
+            },
+            "hips": {
+              "x": 16,
+              "y": 19,
+              "angle": 0
+            },
+            "torso": {
+              "x": 16,
+              "y": 12,
+              "angle": 0
+            },
+            "head": {
+              "x": 16,
+              "y": 6,
+              "angle": 0
+            },
+            "far-thigh": {
+              "x": 13,
+              "y": 19,
+              "angle": 0
+            },
+            "far-shin": {
+              "x": 13,
+              "y": 23,
+              "angle": 0
+            },
+            "far-foot": {
+              "x": 13,
+              "y": 26,
+              "angle": 0
+            },
+            "far-upper-arm": {
+              "x": 11,
+              "y": 13,
+              "angle": 0.19186764648814902
+            },
+            "far-forearm": {
+              "x": 8.273929992823525,
+              "y": 16.545214001435298,
+              "angle": -1.1985632366164802
+            },
+            "far-hand": {
+              "x": 12,
+              "y": 18.000000000000004,
+              "angle": 0
+            },
+            "near-thigh": {
+              "x": 19,
+              "y": 19,
+              "angle": 0
+            },
+            "near-shin": {
+              "x": 19,
+              "y": 23,
+              "angle": 0
+            },
+            "near-foot": {
+              "x": 19,
+              "y": 26,
+              "angle": 0
+            },
+            "near-upper-arm": {
+              "x": 22,
+              "y": 13,
+              "angle": -0.20357915566387796
+            },
+            "near-forearm": {
+              "x": 23.788052679956017,
+              "y": 16.715221071982405,
+              "angle": 1.2438055298750834
+            },
+            "near-hand": {
+              "x": 20,
+              "y": 18,
+              "angle": 0
+            }
+          },
+          "game": {
+            "sockets": [
+              {
+                "name": "left-grip",
+                "x": 20,
+                "y": 18,
+                "angle": 0
+              },
+              {
+                "name": "right-grip",
+                "x": 12,
+                "y": 18.000000000000004,
+                "angle": 0
+              }
+            ]
+          }
+        },
+        {
+          "index": 11,
+          "tag": "crate-lift",
+          "timeMs": 170,
+          "event": "crate_lifted",
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "rawHash": "6e2f1587d433e553cb477fbad676766d273851644d62b889801bf9b61acb2760",
+          "pngHash": "f7292b8d9d78bd115bda022f81cc480a3ea7da57fe740c4d2055a894d9cf2968",
+          "bounds": {
+            "x": 7,
+            "y": 2,
+            "w": 19,
+            "h": 27
+          },
+          "edge": false,
+          "partialAlpha": 0,
+          "components4": [
+            316
+          ],
+          "components8": [
+            316
+          ],
+          "poseControlCount": 1,
+          "rotationControlCount": 1,
+          "ikTargetCount": 2,
+          "ikContacts": [
+            {
+              "chainId": "left-crate-grip",
+              "target": [
+                20,
+                17
+              ],
+              "actual": [
+                20,
+                16.999999999999996
+              ],
+              "error": 3.552713678800501e-15
+            },
+            {
+              "chainId": "right-crate-grip",
+              "target": [
+                12,
+                16.999999999999996
+              ],
+              "actual": [
+                12,
+                16.999999999999996
+              ],
+              "error": 0
+            }
+          ],
+          "maxIkError": 3.552713678800501e-15,
+          "pose": {
+            "root": {
+              "x": 16,
+              "y": 28,
+              "angle": 0
+            },
+            "hips": {
+              "x": 16,
+              "y": 19,
+              "angle": 0
+            },
+            "torso": {
+              "x": 16,
+              "y": 12,
+              "angle": 0
+            },
+            "head": {
+              "x": 16,
+              "y": 6,
+              "angle": 0
+            },
+            "far-thigh": {
+              "x": 13,
+              "y": 19,
+              "angle": 0
+            },
+            "far-shin": {
+              "x": 13,
+              "y": 23,
+              "angle": 0
+            },
+            "far-foot": {
+              "x": 13,
+              "y": 26,
+              "angle": 0
+            },
+            "far-upper-arm": {
+              "x": 11,
+              "y": 13,
+              "angle": 0.25634261568846384
+            },
+            "far-forearm": {
+              "x": 8.051174966770795,
+              "y": 16.3622062583073,
+              "angle": -1.410664411685079
+            },
+            "far-hand": {
+              "x": 12,
+              "y": 16.999999999999996,
+              "angle": 0
+            },
+            "near-thigh": {
+              "x": 19,
+              "y": 19,
+              "angle": 0
+            },
+            "near-shin": {
+              "x": 19,
+              "y": 23,
+              "angle": 0
+            },
+            "near-foot": {
+              "x": 19,
+              "y": 26,
+              "angle": 0
+            },
+            "near-upper-arm": {
+              "x": 22,
+              "y": 13,
+              "angle": -0.2563426156884636
+            },
+            "near-forearm": {
+              "x": 23.981501278244824,
+              "y": 16.61575063912241,
+              "angle": 1.4745856262162516
+            },
+            "near-hand": {
+              "x": 20,
+              "y": 16.999999999999996,
+              "angle": 0
+            }
+          },
+          "game": {
+            "sockets": [
+              {
+                "name": "left-grip",
+                "x": 20,
+                "y": 16.999999999999996,
+                "angle": 0
+              },
+              {
+                "name": "right-grip",
+                "x": 12,
+                "y": 16.999999999999996,
+                "angle": 0
+              }
+            ]
+          }
+        },
+        {
+          "index": 12,
+          "tag": "crate-lift",
+          "timeMs": 260,
+          "event": null,
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "rawHash": "6e2f1587d433e553cb477fbad676766d273851644d62b889801bf9b61acb2760",
+          "pngHash": "f7292b8d9d78bd115bda022f81cc480a3ea7da57fe740c4d2055a894d9cf2968",
+          "bounds": {
+            "x": 7,
+            "y": 2,
+            "w": 19,
+            "h": 27
+          },
+          "edge": false,
+          "partialAlpha": 0,
+          "components4": [
+            316
+          ],
+          "components8": [
+            316
+          ],
+          "poseControlCount": 1,
+          "rotationControlCount": 1,
+          "ikTargetCount": 2,
+          "ikContacts": [
+            {
+              "chainId": "left-crate-grip",
+              "target": [
+                20,
+                17
+              ],
+              "actual": [
+                20,
+                16.999999999999996
+              ],
+              "error": 3.552713678800501e-15
+            },
+            {
+              "chainId": "right-crate-grip",
+              "target": [
+                12,
+                16.999999999999996
+              ],
+              "actual": [
+                12,
+                16.999999999999996
+              ],
+              "error": 0
+            }
+          ],
+          "maxIkError": 3.552713678800501e-15,
+          "pose": {
+            "root": {
+              "x": 16,
+              "y": 28,
+              "angle": 0
+            },
+            "hips": {
+              "x": 16,
+              "y": 19,
+              "angle": 0
+            },
+            "torso": {
+              "x": 16,
+              "y": 12,
+              "angle": 0
+            },
+            "head": {
+              "x": 16,
+              "y": 6,
+              "angle": 0
+            },
+            "far-thigh": {
+              "x": 13,
+              "y": 19,
+              "angle": 0
+            },
+            "far-shin": {
+              "x": 13,
+              "y": 23,
+              "angle": 0
+            },
+            "far-foot": {
+              "x": 13,
+              "y": 26,
+              "angle": 0
+            },
+            "far-upper-arm": {
+              "x": 11,
+              "y": 13,
+              "angle": 0.25634261568846384
+            },
+            "far-forearm": {
+              "x": 8.051174966770795,
+              "y": 16.3622062583073,
+              "angle": -1.410664411685079
+            },
+            "far-hand": {
+              "x": 12,
+              "y": 16.999999999999996,
+              "angle": 0
+            },
+            "near-thigh": {
+              "x": 19,
+              "y": 19,
+              "angle": 0
+            },
+            "near-shin": {
+              "x": 19,
+              "y": 23,
+              "angle": 0
+            },
+            "near-foot": {
+              "x": 19,
+              "y": 26,
+              "angle": 0
+            },
+            "near-upper-arm": {
+              "x": 22,
+              "y": 13,
+              "angle": -0.2563426156884636
+            },
+            "near-forearm": {
+              "x": 23.981501278244824,
+              "y": 16.61575063912241,
+              "angle": 1.4745856262162516
+            },
+            "near-hand": {
+              "x": 20,
+              "y": 16.999999999999996,
+              "angle": 0
+            }
+          },
+          "game": {
+            "sockets": [
+              {
+                "name": "left-grip",
+                "x": 20,
+                "y": 16.999999999999996,
+                "angle": 0
+              },
+              {
+                "name": "right-grip",
+                "x": 12,
+                "y": 16.999999999999996,
+                "angle": 0
+              }
+            ]
+          }
+        },
+        {
+          "index": 13,
+          "tag": "crate-lift",
+          "timeMs": 130,
+          "event": null,
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "rawHash": "796f8a0e4f081885d4ab6fa84fde614e4fa50be5924a2339149728b9632216ff",
+          "pngHash": "3ec99d52dcab37ebab73e6fe5d9a7a6ed60996ba9044040fb2a3520f64ecc4b5",
+          "bounds": {
+            "x": 8,
+            "y": 2,
+            "w": 17,
+            "h": 27
+          },
+          "edge": false,
+          "partialAlpha": 0,
+          "components4": [
+            317
+          ],
+          "components8": [
+            317
+          ],
+          "poseControlCount": 1,
+          "rotationControlCount": 1,
+          "ikTargetCount": 2,
+          "ikContacts": [
+            {
+              "chainId": "left-crate-grip",
+              "target": [
+                20,
+                18
+              ],
+              "actual": [
+                20,
+                18
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "right-crate-grip",
+              "target": [
+                12,
+                18
+              ],
+              "actual": [
+                12,
+                18.000000000000004
+              ],
+              "error": 3.552713678800501e-15
+            }
+          ],
+          "maxIkError": 3.552713678800501e-15,
+          "pose": {
+            "root": {
+              "x": 16,
+              "y": 28,
+              "angle": 0
+            },
+            "hips": {
+              "x": 16,
+              "y": 19,
+              "angle": 0
+            },
+            "torso": {
+              "x": 16,
+              "y": 12,
+              "angle": 0
+            },
+            "head": {
+              "x": 16,
+              "y": 6,
+              "angle": 0
+            },
+            "far-thigh": {
+              "x": 13,
+              "y": 19,
+              "angle": 0
+            },
+            "far-shin": {
+              "x": 13,
+              "y": 23,
+              "angle": 0
+            },
+            "far-foot": {
+              "x": 13,
+              "y": 26,
+              "angle": 0
+            },
+            "far-upper-arm": {
+              "x": 11,
+              "y": 13,
+              "angle": 0.19186764648814902
+            },
+            "far-forearm": {
+              "x": 8.273929992823525,
+              "y": 16.545214001435298,
+              "angle": -1.1985632366164802
+            },
+            "far-hand": {
+              "x": 12,
+              "y": 18.000000000000004,
+              "angle": 0
+            },
+            "near-thigh": {
+              "x": 19,
+              "y": 19,
+              "angle": 0
+            },
+            "near-shin": {
+              "x": 19,
+              "y": 23,
+              "angle": 0
+            },
+            "near-foot": {
+              "x": 19,
+              "y": 26,
+              "angle": 0
+            },
+            "near-upper-arm": {
+              "x": 22,
+              "y": 13,
+              "angle": -0.20357915566387796
+            },
+            "near-forearm": {
+              "x": 23.788052679956017,
+              "y": 16.715221071982405,
+              "angle": 1.2438055298750834
+            },
+            "near-hand": {
+              "x": 20,
+              "y": 18,
+              "angle": 0
+            }
+          },
+          "game": {
+            "sockets": [
+              {
+                "name": "left-grip",
+                "x": 20,
+                "y": 18,
+                "angle": 0
+              },
+              {
+                "name": "right-grip",
+                "x": 12,
+                "y": 18.000000000000004,
+                "angle": 0
+              }
+            ]
+          }
+        },
+        {
+          "index": 14,
+          "tag": "crate-lift",
+          "timeMs": 170,
+          "event": "crate_lowered",
+          "anchor": [
+            0.5,
+            0.875
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "rawHash": "86c2314db99f99b2ce471afc4993ce81bdde2ea8d486f377cb2fe321fe912dd7",
+          "pngHash": "1dd5ba24aa1dd1e62d3a8c0af10dcc1879f8324822726f3156ce4368e19d482b",
+          "bounds": {
+            "x": 8,
+            "y": 2,
+            "w": 17,
+            "h": 27
+          },
+          "edge": false,
+          "partialAlpha": 0,
+          "components4": [
+            322
+          ],
+          "components8": [
+            322
+          ],
+          "poseControlCount": 1,
+          "rotationControlCount": 1,
+          "ikTargetCount": 2,
+          "ikContacts": [
+            {
+              "chainId": "left-crate-grip",
+              "target": [
+                20,
+                20
+              ],
+              "actual": [
+                20,
+                20
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "right-crate-grip",
+              "target": [
+                12,
+                20
+              ],
+              "actual": [
+                12,
+                20
+              ],
+              "error": 0
+            }
+          ],
+          "maxIkError": 0,
+          "pose": {
+            "root": {
+              "x": 16,
+              "y": 28,
+              "angle": 0
+            },
+            "hips": {
+              "x": 16,
+              "y": 19,
+              "angle": 0
+            },
+            "torso": {
+              "x": 16,
+              "y": 12,
+              "angle": 0
+            },
+            "head": {
+              "x": 16,
+              "y": 6,
+              "angle": 0
+            },
+            "far-thigh": {
+              "x": 13,
+              "y": 19,
+              "angle": 0
+            },
+            "far-shin": {
+              "x": 13,
+              "y": 23,
+              "angle": 0
+            },
+            "far-foot": {
+              "x": 13,
+              "y": 26,
+              "angle": 0
+            },
+            "far-upper-arm": {
+              "x": 11,
+              "y": 13,
+              "angle": -0.05801852589722589
+            },
+            "far-forearm": {
+              "x": 9.235309131358395,
+              "y": 17.109241552663086,
+              "angle": -0.7631105083041051
+            },
+            "far-hand": {
+              "x": 12,
+              "y": 20,
+              "angle": 0
+            },
+            "near-thigh": {
+              "x": 19,
+              "y": 19,
+              "angle": 0
+            },
+            "near-shin": {
+              "x": 19,
+              "y": 23,
+              "angle": 0
+            },
+            "near-foot": {
+              "x": 19,
+              "y": 26,
+              "angle": 0
+            },
+            "near-upper-arm": {
+              "x": 22,
+              "y": 13,
+              "angle": 0.07110673935339218
+            },
+            "near-forearm": {
+              "x": 22.71328564792883,
+              "y": 17.060938756551096,
+              "angle": 0.7454756958269715
+            },
+            "near-hand": {
+              "x": 20,
+              "y": 20,
+              "angle": 0
+            }
+          },
+          "game": {
+            "sockets": [
+              {
+                "name": "left-grip",
+                "x": 20,
+                "y": 20,
+                "angle": 0
+              },
+              {
+                "name": "right-grip",
+                "x": 12,
+                "y": 20,
+                "angle": 0
+              }
+            ]
+          }
+        }
+      ],
+      "rigBoneCount": 16,
+      "ikChainCount": 2,
+      "gameSocketCount": 2
+    }
+  },
+  "gridRows": [
+    {
+      "direction": "down",
+      "id": "f80fffc4-08d",
+      "tag": "idle",
+      "order": [
+        0
+      ]
+    },
+    {
+      "direction": "down",
+      "id": "f80fffc4-08d",
+      "tag": "walk",
+      "order": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "direction": "down",
+      "id": "f80fffc4-08d",
+      "tag": "crate-lift",
+      "order": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    }
+  ],
+  "enginePacks": {
+    "godot": {
+      "file": "grip32-godot.zip",
+      "hash": "6a15655598d3a3b503241afaee60edcaf677b8c46ec88ea8dce8334a89f312df",
+      "clipCount": 3
+    },
+    "phaser": {
+      "file": "grip32-phaser.zip",
+      "hash": "75a1fbbfcf43eb9953c11a1bac60054d3a2974b380393fc15ba507da37962267",
+      "clipCount": 3
+    }
+  }
+}

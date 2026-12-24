@@ -1,0 +1,143 @@
+{
+  "presets": [
+    {
+      "preset": "farmer",
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "tagCount": 37,
+      "clips": 148,
+      "frameCount": 824,
+      "contactsChecked": 3296,
+      "contactAbove01": 0,
+      "contactAbove1": 0,
+      "equipmentChecks": 11124,
+      "engineAtlasParity": true,
+      "sdkPreviewExact": true,
+      "everySourcePngExportExact": true,
+      "emptyFrames": 0,
+      "edgeContactFrames": 2,
+      "disconnected8Frames": 16,
+      "partialAlphaFrames": 0,
+      "toolLeakCandidates": 0,
+      "missingExpectedToolCandidates": 0,
+      "intentionalUnarmedBlockFrames": 12,
+      "contactMax": 7.105427357601002e-15,
+      "flagCounts": {
+        "edge-contact": 2,
+        "disconnected-8": 16,
+        "partial-alpha": 0,
+        "tool-outside-clip": 0,
+        "expected-tool-absent": 0
+      }
+    },
+    {
+      "preset": "knight",
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "tagCount": 37,
+      "clips": 148,
+      "frameCount": 824,
+      "contactsChecked": 3296,
+      "contactAbove01": 0,
+      "contactAbove1": 0,
+      "equipmentChecks": 11124,
+      "engineAtlasParity": true,
+      "sdkPreviewExact": true,
+      "everySourcePngExportExact": true,
+      "emptyFrames": 0,
+      "edgeContactFrames": 0,
+      "disconnected8Frames": 16,
+      "partialAlphaFrames": 0,
+      "toolLeakCandidates": 0,
+      "missingExpectedToolCandidates": 0,
+      "intentionalUnarmedBlockFrames": 12,
+      "contactMax": 7.105427357601002e-15,
+      "flagCounts": {
+        "edge-contact": 0,
+        "disconnected-8": 16,
+        "partial-alpha": 0,
+        "tool-outside-clip": 0,
+        "expected-tool-absent": 0
+      }
+    },
+    {
+      "preset": "orc",
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "tagCount": 37,
+      "clips": 148,
+      "frameCount": 824,
+      "contactsChecked": 3296,
+      "contactAbove01": 0,
+      "contactAbove1": 0,
+      "equipmentChecks": 11124,
+      "engineAtlasParity": true,
+      "sdkPreviewExact": true,
+      "everySourcePngExportExact": true,
+      "emptyFrames": 0,
+      "edgeContactFrames": 4,
+      "disconnected8Frames": 18,
+      "partialAlphaFrames": 0,
+      "toolLeakCandidates": 0,
+      "missingExpectedToolCandidates": 0,
+      "intentionalUnarmedBlockFrames": 12,
+      "contactMax": 7.160723346098895e-15,
+      "flagCounts": {
+        "edge-contact": 4,
+        "disconnected-8": 18,
+        "partial-alpha": 0,
+        "tool-outside-clip": 0,
+        "expected-tool-absent": 0
+      }
+    },
+    {
+      "preset": "courier",
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "tagCount": 37,
+      "clips": 148,
+      "frameCount": 824,
+      "contactsChecked": 3296,
+      "contactAbove01": 0,
+      "contactAbove1": 0,
+      "equipmentChecks": 11124,
+      "engineAtlasParity": true,
+      "sdkPreviewExact": true,
+      "everySourcePngExportExact": true,
+      "emptyFrames": 0,
+      "edgeContactFrames": 2,
+      "disconnected8Frames": 16,
+      "partialAlphaFrames": 0,
+      "toolLeakCandidates": 0,
+      "missingExpectedToolCandidates": 0,
+      "intentionalUnarmedBlockFrames": 12,
+      "contactMax": 7.105427357601002e-15,
+      "flagCounts": {
+        "edge-contact": 2,
+        "disconnected-8": 16,
+        "partial-alpha": 0,
+        "tool-outside-clip": 0,
+        "expected-tool-absent": 0
+      }
+    }
+  ],
+  "clips": 592,
+  "frames": 3296,
+  "note": "All frame results are legacy procedural catalog; not new authored native archetypes."
+}

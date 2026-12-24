@@ -1,0 +1,3482 @@
+{
+  "clipCount": 148,
+  "frameCount": 824,
+  "fullActualPlayback": true,
+  "textureRectsExact": true,
+  "frameDurationExact": true,
+  "missedClips": [],
+  "clips": [
+    {
+      "clip": "clip_12_520495ad-a7b_equip-axe",
+      "tag": "equip-axe",
+      "direction": "down",
+      "frames": 4,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 390,
+      "events": [
+        {
+          "position": 2,
+          "event": "equip_axe"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_equip-can",
+      "tag": "equip-can",
+      "direction": "down",
+      "frames": 4,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 390,
+      "events": [
+        {
+          "position": 2,
+          "event": "equip_can"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_push",
+      "tag": "push",
+      "direction": "down",
+      "frames": 4,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 450,
+      "events": [
+        {
+          "position": 0,
+          "event": "push_contact"
+        },
+        {
+          "position": 1,
+          "event": "push_drive"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_pull",
+      "tag": "pull",
+      "direction": "down",
+      "frames": 4,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 460,
+      "events": [
+        {
+          "position": 0,
+          "event": "pull_grip"
+        },
+        {
+          "position": 1,
+          "event": "pull_drive"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_pick-up",
+      "tag": "pick-up",
+      "direction": "down",
+      "frames": 5,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing": [],
+      "durationMs": 605,
+      "events": [
+        {
+          "position": 2,
+          "event": "grab"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_plant",
+      "tag": "plant",
+      "direction": "down",
+      "frames": 6,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [],
+      "durationMs": 750,
+      "events": [
+        {
+          "position": 4,
+          "event": "plant_seed"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_hurt",
+      "tag": "hurt",
+      "direction": "down",
+      "frames": 4,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 485,
+      "events": [
+        {
+          "position": 0,
+          "event": "hurt"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_dodge",
+      "tag": "dodge",
+      "direction": "down",
+      "frames": 5,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing": [],
+      "durationMs": 510,
+      "events": [
+        {
+          "position": 1,
+          "event": "dodge_start"
+        },
+        {
+          "position": 4,
+          "event": "dodge_end"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_put-down",
+      "tag": "put-down",
+      "direction": "down",
+      "frames": 5,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing": [],
+      "durationMs": 620,
+      "events": [
+        {
+          "position": 3,
+          "event": "release"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_open",
+      "tag": "open",
+      "direction": "down",
+      "frames": 5,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing": [],
+      "durationMs": 635,
+      "events": [
+        {
+          "position": 2,
+          "event": "open_contact"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_water",
+      "tag": "water",
+      "direction": "down",
+      "frames": 6,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [],
+      "durationMs": 1010,
+      "events": [
+        {
+          "position": 2,
+          "event": "pour"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_jump",
+      "tag": "jump",
+      "direction": "down",
+      "frames": 7,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "missing": [],
+      "durationMs": 875,
+      "events": [
+        {
+          "position": 2,
+          "event": "takeoff"
+        },
+        {
+          "position": 5,
+          "event": "land"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_sprint",
+      "tag": "sprint",
+      "direction": "down",
+      "frames": 8,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 396,
+      "events": [
+        {
+          "position": 0,
+          "event": "step_near"
+        },
+        {
+          "position": 4,
+          "event": "step_far"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_fish-reel",
+      "tag": "fish-reel",
+      "direction": "down",
+      "frames": 6,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [],
+      "durationMs": 700,
+      "events": [
+        {
+          "position": 2,
+          "event": "reel_pull"
+        },
+        {
+          "position": 5,
+          "event": "line_clear"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_carry-idle",
+      "tag": "carry-idle",
+      "direction": "down",
+      "frames": 5,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing": [],
+      "durationMs": 785,
+      "events": []
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_till",
+      "tag": "till",
+      "direction": "down",
+      "frames": 6,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [],
+      "durationMs": 690,
+      "events": [
+        {
+          "position": 4,
+          "event": "till_soil"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_harvest",
+      "tag": "harvest",
+      "direction": "down",
+      "frames": 6,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [],
+      "durationMs": 790,
+      "events": [
+        {
+          "position": 3,
+          "event": "harvest_crop"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_attack",
+      "tag": "attack",
+      "direction": "down",
+      "frames": 7,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "missing": [],
+      "durationMs": 800,
+      "events": [
+        {
+          "position": 3,
+          "event": "impact"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_dig",
+      "tag": "dig",
+      "direction": "down",
+      "frames": 7,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "missing": [],
+      "durationMs": 810,
+      "events": [
+        {
+          "position": 2,
+          "event": "dig_ground"
+        },
+        {
+          "position": 4,
+          "event": "lift_soil"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_block",
+      "tag": "block",
+      "direction": "down",
+      "frames": 3,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "missing": [],
+      "durationMs": 520,
+      "events": [
+        {
+          "position": 0,
+          "event": "guard_on"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_chop",
+      "tag": "chop",
+      "direction": "down",
+      "frames": 8,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 830,
+      "events": [
+        {
+          "position": 4,
+          "event": "contact"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_scythe",
+      "tag": "scythe",
+      "direction": "down",
+      "frames": 7,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "missing": [],
+      "durationMs": 715,
+      "events": [
+        {
+          "position": 3,
+          "event": "cut_grass"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_ko",
+      "tag": "ko",
+      "direction": "down",
+      "frames": 5,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing": [],
+      "durationMs": 815,
+      "events": [
+        {
+          "position": 3,
+          "event": "down"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_fish-cast",
+      "tag": "fish-cast",
+      "direction": "down",
+      "frames": 6,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [],
+      "durationMs": 690,
+      "events": [
+        {
+          "position": 4,
+          "event": "cast_line"
+        },
+        {
+          "position": 5,
+          "event": "line_land"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_mine",
+      "tag": "mine",
+      "direction": "down",
+      "frames": 7,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "missing": [],
+      "durationMs": 770,
+      "events": [
+        {
+          "position": 4,
+          "event": "mine_impact"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_sit",
+      "tag": "sit",
+      "direction": "down",
+      "frames": 4,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 755,
+      "events": [
+        {
+          "position": 3,
+          "event": "seated"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_run",
+      "tag": "run",
+      "direction": "down",
+      "frames": 8,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 520,
+      "events": [
+        {
+          "position": 0,
+          "event": "step_near"
+        },
+        {
+          "position": 4,
+          "event": "step_far"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_idle",
+      "tag": "idle",
+      "direction": "down",
+      "frames": 4,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 1000,
+      "events": []
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_heavy-attack",
+      "tag": "heavy-attack",
+      "direction": "down",
+      "frames": 7,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "missing": [],
+      "durationMs": 970,
+      "events": [
+        {
+          "position": 4,
+          "event": "heavy_impact"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_walk",
+      "tag": "walk",
+      "direction": "down",
+      "frames": 8,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 760,
+      "events": [
+        {
+          "position": 0,
+          "event": "step_near"
+        },
+        {
+          "position": 4,
+          "event": "step_far"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_carry-walk",
+      "tag": "carry-walk",
+      "direction": "down",
+      "frames": 8,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 760,
+      "events": [
+        {
+          "position": 0,
+          "event": "step_near"
+        },
+        {
+          "position": 4,
+          "event": "step_far"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_fish-wait",
+      "tag": "fish-wait",
+      "direction": "down",
+      "frames": 4,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 960,
+      "events": []
+    },
+    {
+      "clip": "clip_12_92576558-963_equip-axe",
+      "tag": "equip-axe",
+      "direction": "left",
+      "frames": 4,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 390,
+      "events": [
+        {
+          "position": 2,
+          "event": "equip_axe"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_92576558-963_equip-can",
+      "tag": "equip-can",
+      "direction": "left",
+      "frames": 4,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 390,
+      "events": [
+        {
+          "position": 2,
+          "event": "equip_can"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_laugh",
+      "tag": "laugh",
+      "direction": "down",
+      "frames": 4,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 490,
+      "events": [
+        {
+          "position": 0,
+          "event": "laugh_beat"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_92576558-963_pick-up",
+      "tag": "pick-up",
+      "direction": "left",
+      "frames": 5,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing": [],
+      "durationMs": 605,
+      "events": [
+        {
+          "position": 2,
+          "event": "grab"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_92576558-963_hurt",
+      "tag": "hurt",
+      "direction": "left",
+      "frames": 4,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 485,
+      "events": [
+        {
+          "position": 0,
+          "event": "hurt"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_talk",
+      "tag": "talk",
+      "direction": "down",
+      "frames": 4,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 675,
+      "events": [
+        {
+          "position": 1,
+          "event": "talk_beat"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_92576558-963_plant",
+      "tag": "plant",
+      "direction": "left",
+      "frames": 6,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [],
+      "durationMs": 750,
+      "events": [
+        {
+          "position": 4,
+          "event": "plant_seed"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_92576558-963_put-down",
+      "tag": "put-down",
+      "direction": "left",
+      "frames": 5,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing": [],
+      "durationMs": 620,
+      "events": [
+        {
+          "position": 3,
+          "event": "release"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_92576558-963_water",
+      "tag": "water",
+      "direction": "left",
+      "frames": 6,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [],
+      "durationMs": 1010,
+      "events": [
+        {
+          "position": 2,
+          "event": "pour"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_92576558-963_jump",
+      "tag": "jump",
+      "direction": "left",
+      "frames": 7,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "missing": [],
+      "durationMs": 875,
+      "events": [
+        {
+          "position": 2,
+          "event": "takeoff"
+        },
+        {
+          "position": 5,
+          "event": "land"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_92576558-963_sprint",
+      "tag": "sprint",
+      "direction": "left",
+      "frames": 8,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 396,
+      "events": [
+        {
+          "position": 0,
+          "event": "step_near"
+        },
+        {
+          "position": 4,
+          "event": "step_far"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_cry",
+      "tag": "cry",
+      "direction": "down",
+      "frames": 4,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 840,
+      "events": [
+        {
+          "position": 1,
+          "event": "sob_beat"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_92576558-963_fish-reel",
+      "tag": "fish-reel",
+      "direction": "left",
+      "frames": 6,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [],
+      "durationMs": 700,
+      "events": [
+        {
+          "position": 2,
+          "event": "reel_pull"
+        },
+        {
+          "position": 5,
+          "event": "line_clear"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_92576558-963_carry-idle",
+      "tag": "carry-idle",
+      "direction": "left",
+      "frames": 5,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing": [],
+      "durationMs": 785,
+      "events": []
+    },
+    {
+      "clip": "clip_12_92576558-963_till",
+      "tag": "till",
+      "direction": "left",
+      "frames": 6,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [],
+      "durationMs": 690,
+      "events": [
+        {
+          "position": 4,
+          "event": "till_soil"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_92576558-963_harvest",
+      "tag": "harvest",
+      "direction": "left",
+      "frames": 6,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [],
+      "durationMs": 790,
+      "events": [
+        {
+          "position": 3,
+          "event": "harvest_crop"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_92576558-963_attack",
+      "tag": "attack",
+      "direction": "left",
+      "frames": 7,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "missing": [],
+      "durationMs": 800,
+      "events": [
+        {
+          "position": 3,
+          "event": "impact"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_92576558-963_dig",
+      "tag": "dig",
+      "direction": "left",
+      "frames": 7,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "missing": [],
+      "durationMs": 810,
+      "events": [
+        {
+          "position": 2,
+          "event": "dig_ground"
+        },
+        {
+          "position": 4,
+          "event": "lift_soil"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_92576558-963_block",
+      "tag": "block",
+      "direction": "left",
+      "frames": 3,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "missing": [],
+      "durationMs": 520,
+      "events": [
+        {
+          "position": 0,
+          "event": "guard_on"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_92576558-963_chop",
+      "tag": "chop",
+      "direction": "left",
+      "frames": 8,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 830,
+      "events": [
+        {
+          "position": 4,
+          "event": "contact"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_wave",
+      "tag": "wave",
+      "direction": "down",
+      "frames": 6,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [],
+      "durationMs": 710,
+      "events": [
+        {
+          "position": 3,
+          "event": "wave_peak"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_92576558-963_scythe",
+      "tag": "scythe",
+      "direction": "left",
+      "frames": 7,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "missing": [],
+      "durationMs": 715,
+      "events": [
+        {
+          "position": 3,
+          "event": "cut_grass"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_92576558-963_ko",
+      "tag": "ko",
+      "direction": "left",
+      "frames": 5,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing": [],
+      "durationMs": 815,
+      "events": [
+        {
+          "position": 3,
+          "event": "down"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_92576558-963_fish-cast",
+      "tag": "fish-cast",
+      "direction": "left",
+      "frames": 6,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [],
+      "durationMs": 690,
+      "events": [
+        {
+          "position": 4,
+          "event": "cast_line"
+        },
+        {
+          "position": 5,
+          "event": "line_land"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_92576558-963_mine",
+      "tag": "mine",
+      "direction": "left",
+      "frames": 7,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "missing": [],
+      "durationMs": 770,
+      "events": [
+        {
+          "position": 4,
+          "event": "mine_impact"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_92576558-963_run",
+      "tag": "run",
+      "direction": "left",
+      "frames": 8,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 520,
+      "events": [
+        {
+          "position": 0,
+          "event": "step_near"
+        },
+        {
+          "position": 4,
+          "event": "step_far"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_92576558-963_idle",
+      "tag": "idle",
+      "direction": "left",
+      "frames": 4,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 1000,
+      "events": []
+    },
+    {
+      "clip": "clip_12_92576558-963_heavy-attack",
+      "tag": "heavy-attack",
+      "direction": "left",
+      "frames": 7,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "missing": [],
+      "durationMs": 970,
+      "events": [
+        {
+          "position": 4,
+          "event": "heavy_impact"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_520495ad-a7b_death",
+      "tag": "death",
+      "direction": "down",
+      "frames": 5,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing": [],
+      "durationMs": 1165,
+      "events": [
+        {
+          "position": 3,
+          "event": "death_fall"
+        },
+        {
+          "position": 4,
+          "event": "death_settled"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_92576558-963_walk",
+      "tag": "walk",
+      "direction": "left",
+      "frames": 8,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 760,
+      "events": [
+        {
+          "position": 0,
+          "event": "step_near"
+        },
+        {
+          "position": 4,
+          "event": "step_far"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_92576558-963_carry-walk",
+      "tag": "carry-walk",
+      "direction": "left",
+      "frames": 8,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 760,
+      "events": [
+        {
+          "position": 0,
+          "event": "step_near"
+        },
+        {
+          "position": 4,
+          "event": "step_far"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_92576558-963_fish-wait",
+      "tag": "fish-wait",
+      "direction": "left",
+      "frames": 4,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 960,
+      "events": []
+    },
+    {
+      "clip": "clip_12_92576558-963_push",
+      "tag": "push",
+      "direction": "left",
+      "frames": 4,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 450,
+      "events": [
+        {
+          "position": 0,
+          "event": "push_contact"
+        },
+        {
+          "position": 1,
+          "event": "push_drive"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_equip-axe",
+      "tag": "equip-axe",
+      "direction": "right",
+      "frames": 4,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 390,
+      "events": [
+        {
+          "position": 2,
+          "event": "equip_axe"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_equip-can",
+      "tag": "equip-can",
+      "direction": "right",
+      "frames": 4,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 390,
+      "events": [
+        {
+          "position": 2,
+          "event": "equip_can"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_92576558-963_pull",
+      "tag": "pull",
+      "direction": "left",
+      "frames": 4,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 460,
+      "events": [
+        {
+          "position": 0,
+          "event": "pull_grip"
+        },
+        {
+          "position": 1,
+          "event": "pull_drive"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_92576558-963_laugh",
+      "tag": "laugh",
+      "direction": "left",
+      "frames": 4,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 490,
+      "events": [
+        {
+          "position": 0,
+          "event": "laugh_beat"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_pick-up",
+      "tag": "pick-up",
+      "direction": "right",
+      "frames": 5,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing": [],
+      "durationMs": 605,
+      "events": [
+        {
+          "position": 2,
+          "event": "grab"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_hurt",
+      "tag": "hurt",
+      "direction": "right",
+      "frames": 4,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 485,
+      "events": [
+        {
+          "position": 0,
+          "event": "hurt"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_92576558-963_dodge",
+      "tag": "dodge",
+      "direction": "left",
+      "frames": 5,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing": [],
+      "durationMs": 510,
+      "events": [
+        {
+          "position": 1,
+          "event": "dodge_start"
+        },
+        {
+          "position": 4,
+          "event": "dodge_end"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_92576558-963_talk",
+      "tag": "talk",
+      "direction": "left",
+      "frames": 4,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 675,
+      "events": [
+        {
+          "position": 1,
+          "event": "talk_beat"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_plant",
+      "tag": "plant",
+      "direction": "right",
+      "frames": 6,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [],
+      "durationMs": 750,
+      "events": [
+        {
+          "position": 4,
+          "event": "plant_seed"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_put-down",
+      "tag": "put-down",
+      "direction": "right",
+      "frames": 5,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing": [],
+      "durationMs": 620,
+      "events": [
+        {
+          "position": 3,
+          "event": "release"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_92576558-963_open",
+      "tag": "open",
+      "direction": "left",
+      "frames": 5,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing": [],
+      "durationMs": 635,
+      "events": [
+        {
+          "position": 2,
+          "event": "open_contact"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_water",
+      "tag": "water",
+      "direction": "right",
+      "frames": 6,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [],
+      "durationMs": 1010,
+      "events": [
+        {
+          "position": 2,
+          "event": "pour"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_jump",
+      "tag": "jump",
+      "direction": "right",
+      "frames": 7,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "missing": [],
+      "durationMs": 875,
+      "events": [
+        {
+          "position": 2,
+          "event": "takeoff"
+        },
+        {
+          "position": 5,
+          "event": "land"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_92576558-963_cry",
+      "tag": "cry",
+      "direction": "left",
+      "frames": 4,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 840,
+      "events": [
+        {
+          "position": 1,
+          "event": "sob_beat"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_carry-idle",
+      "tag": "carry-idle",
+      "direction": "right",
+      "frames": 5,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing": [],
+      "durationMs": 785,
+      "events": []
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_till",
+      "tag": "till",
+      "direction": "right",
+      "frames": 6,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [],
+      "durationMs": 690,
+      "events": [
+        {
+          "position": 4,
+          "event": "till_soil"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_harvest",
+      "tag": "harvest",
+      "direction": "right",
+      "frames": 6,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [],
+      "durationMs": 790,
+      "events": [
+        {
+          "position": 3,
+          "event": "harvest_crop"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_attack",
+      "tag": "attack",
+      "direction": "right",
+      "frames": 7,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "missing": [],
+      "durationMs": 800,
+      "events": [
+        {
+          "position": 3,
+          "event": "impact"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_chop",
+      "tag": "chop",
+      "direction": "right",
+      "frames": 8,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 830,
+      "events": [
+        {
+          "position": 4,
+          "event": "contact"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_92576558-963_wave",
+      "tag": "wave",
+      "direction": "left",
+      "frames": 6,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [],
+      "durationMs": 710,
+      "events": [
+        {
+          "position": 3,
+          "event": "wave_peak"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_scythe",
+      "tag": "scythe",
+      "direction": "right",
+      "frames": 7,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "missing": [],
+      "durationMs": 715,
+      "events": [
+        {
+          "position": 3,
+          "event": "cut_grass"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_ko",
+      "tag": "ko",
+      "direction": "right",
+      "frames": 5,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing": [],
+      "durationMs": 815,
+      "events": [
+        {
+          "position": 3,
+          "event": "down"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_fish-cast",
+      "tag": "fish-cast",
+      "direction": "right",
+      "frames": 6,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [],
+      "durationMs": 690,
+      "events": [
+        {
+          "position": 4,
+          "event": "cast_line"
+        },
+        {
+          "position": 5,
+          "event": "line_land"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_mine",
+      "tag": "mine",
+      "direction": "right",
+      "frames": 7,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "missing": [],
+      "durationMs": 770,
+      "events": [
+        {
+          "position": 4,
+          "event": "mine_impact"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_92576558-963_sit",
+      "tag": "sit",
+      "direction": "left",
+      "frames": 4,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 755,
+      "events": [
+        {
+          "position": 3,
+          "event": "seated"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_run",
+      "tag": "run",
+      "direction": "right",
+      "frames": 8,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 520,
+      "events": [
+        {
+          "position": 0,
+          "event": "step_near"
+        },
+        {
+          "position": 4,
+          "event": "step_far"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_idle",
+      "tag": "idle",
+      "direction": "right",
+      "frames": 4,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 1000,
+      "events": []
+    },
+    {
+      "clip": "clip_12_92576558-963_death",
+      "tag": "death",
+      "direction": "left",
+      "frames": 5,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing": [],
+      "durationMs": 1165,
+      "events": [
+        {
+          "position": 3,
+          "event": "death_fall"
+        },
+        {
+          "position": 4,
+          "event": "death_settled"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_walk",
+      "tag": "walk",
+      "direction": "right",
+      "frames": 8,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 760,
+      "events": [
+        {
+          "position": 0,
+          "event": "step_near"
+        },
+        {
+          "position": 4,
+          "event": "step_far"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_carry-walk",
+      "tag": "carry-walk",
+      "direction": "right",
+      "frames": 8,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 760,
+      "events": [
+        {
+          "position": 0,
+          "event": "step_near"
+        },
+        {
+          "position": 4,
+          "event": "step_far"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_fish-wait",
+      "tag": "fish-wait",
+      "direction": "right",
+      "frames": 4,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 960,
+      "events": []
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_push",
+      "tag": "push",
+      "direction": "right",
+      "frames": 4,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 450,
+      "events": [
+        {
+          "position": 0,
+          "event": "push_contact"
+        },
+        {
+          "position": 1,
+          "event": "push_drive"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_equip-axe",
+      "tag": "equip-axe",
+      "direction": "up",
+      "frames": 4,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 390,
+      "events": [
+        {
+          "position": 2,
+          "event": "equip_axe"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_equip-can",
+      "tag": "equip-can",
+      "direction": "up",
+      "frames": 4,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 390,
+      "events": [
+        {
+          "position": 2,
+          "event": "equip_can"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_pull",
+      "tag": "pull",
+      "direction": "right",
+      "frames": 4,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 460,
+      "events": [
+        {
+          "position": 0,
+          "event": "pull_grip"
+        },
+        {
+          "position": 1,
+          "event": "pull_drive"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_laugh",
+      "tag": "laugh",
+      "direction": "right",
+      "frames": 4,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 490,
+      "events": [
+        {
+          "position": 0,
+          "event": "laugh_beat"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_pick-up",
+      "tag": "pick-up",
+      "direction": "up",
+      "frames": 5,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing": [],
+      "durationMs": 605,
+      "events": [
+        {
+          "position": 2,
+          "event": "grab"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_hurt",
+      "tag": "hurt",
+      "direction": "up",
+      "frames": 4,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 485,
+      "events": [
+        {
+          "position": 0,
+          "event": "hurt"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_dodge",
+      "tag": "dodge",
+      "direction": "right",
+      "frames": 5,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing": [],
+      "durationMs": 510,
+      "events": [
+        {
+          "position": 1,
+          "event": "dodge_start"
+        },
+        {
+          "position": 4,
+          "event": "dodge_end"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_talk",
+      "tag": "talk",
+      "direction": "right",
+      "frames": 4,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 675,
+      "events": [
+        {
+          "position": 1,
+          "event": "talk_beat"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_plant",
+      "tag": "plant",
+      "direction": "up",
+      "frames": 6,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [],
+      "durationMs": 750,
+      "events": [
+        {
+          "position": 4,
+          "event": "plant_seed"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_put-down",
+      "tag": "put-down",
+      "direction": "up",
+      "frames": 5,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing": [],
+      "durationMs": 620,
+      "events": [
+        {
+          "position": 3,
+          "event": "release"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_open",
+      "tag": "open",
+      "direction": "right",
+      "frames": 5,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing": [],
+      "durationMs": 635,
+      "events": [
+        {
+          "position": 2,
+          "event": "open_contact"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_sprint",
+      "tag": "sprint",
+      "direction": "right",
+      "frames": 8,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 396,
+      "events": [
+        {
+          "position": 0,
+          "event": "step_near"
+        },
+        {
+          "position": 4,
+          "event": "step_far"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_water",
+      "tag": "water",
+      "direction": "up",
+      "frames": 6,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [],
+      "durationMs": 1010,
+      "events": [
+        {
+          "position": 2,
+          "event": "pour"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_jump",
+      "tag": "jump",
+      "direction": "up",
+      "frames": 7,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "missing": [],
+      "durationMs": 875,
+      "events": [
+        {
+          "position": 2,
+          "event": "takeoff"
+        },
+        {
+          "position": 5,
+          "event": "land"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_fish-reel",
+      "tag": "fish-reel",
+      "direction": "right",
+      "frames": 6,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [],
+      "durationMs": 700,
+      "events": [
+        {
+          "position": 2,
+          "event": "reel_pull"
+        },
+        {
+          "position": 5,
+          "event": "line_clear"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_cry",
+      "tag": "cry",
+      "direction": "right",
+      "frames": 4,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 840,
+      "events": [
+        {
+          "position": 1,
+          "event": "sob_beat"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_carry-idle",
+      "tag": "carry-idle",
+      "direction": "up",
+      "frames": 5,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing": [],
+      "durationMs": 785,
+      "events": []
+    },
+    {
+      "clip": "clip_12_de860605-438_till",
+      "tag": "till",
+      "direction": "up",
+      "frames": 6,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [],
+      "durationMs": 690,
+      "events": [
+        {
+          "position": 4,
+          "event": "till_soil"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_harvest",
+      "tag": "harvest",
+      "direction": "up",
+      "frames": 6,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [],
+      "durationMs": 790,
+      "events": [
+        {
+          "position": 3,
+          "event": "harvest_crop"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_dig",
+      "tag": "dig",
+      "direction": "right",
+      "frames": 7,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "missing": [],
+      "durationMs": 810,
+      "events": [
+        {
+          "position": 2,
+          "event": "dig_ground"
+        },
+        {
+          "position": 4,
+          "event": "lift_soil"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_block",
+      "tag": "block",
+      "direction": "right",
+      "frames": 3,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "missing": [],
+      "durationMs": 520,
+      "events": [
+        {
+          "position": 0,
+          "event": "guard_on"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_attack",
+      "tag": "attack",
+      "direction": "up",
+      "frames": 7,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "missing": [],
+      "durationMs": 800,
+      "events": [
+        {
+          "position": 3,
+          "event": "impact"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_chop",
+      "tag": "chop",
+      "direction": "up",
+      "frames": 8,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 830,
+      "events": [
+        {
+          "position": 4,
+          "event": "contact"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_wave",
+      "tag": "wave",
+      "direction": "right",
+      "frames": 6,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [],
+      "durationMs": 710,
+      "events": [
+        {
+          "position": 3,
+          "event": "wave_peak"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_sit",
+      "tag": "sit",
+      "direction": "right",
+      "frames": 4,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 755,
+      "events": [
+        {
+          "position": 3,
+          "event": "seated"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_run",
+      "tag": "run",
+      "direction": "up",
+      "frames": 8,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 520,
+      "events": [
+        {
+          "position": 0,
+          "event": "step_near"
+        },
+        {
+          "position": 4,
+          "event": "step_far"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_idle",
+      "tag": "idle",
+      "direction": "up",
+      "frames": 4,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 1000,
+      "events": []
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_heavy-attack",
+      "tag": "heavy-attack",
+      "direction": "right",
+      "frames": 7,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "missing": [],
+      "durationMs": 970,
+      "events": [
+        {
+          "position": 4,
+          "event": "heavy_impact"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_708ea6ef-66d_death",
+      "tag": "death",
+      "direction": "right",
+      "frames": 5,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing": [],
+      "durationMs": 1165,
+      "events": [
+        {
+          "position": 3,
+          "event": "death_fall"
+        },
+        {
+          "position": 4,
+          "event": "death_settled"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_walk",
+      "tag": "walk",
+      "direction": "up",
+      "frames": 8,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 760,
+      "events": [
+        {
+          "position": 0,
+          "event": "step_near"
+        },
+        {
+          "position": 4,
+          "event": "step_far"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_carry-walk",
+      "tag": "carry-walk",
+      "direction": "up",
+      "frames": 8,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 760,
+      "events": [
+        {
+          "position": 0,
+          "event": "step_near"
+        },
+        {
+          "position": 4,
+          "event": "step_far"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_push",
+      "tag": "push",
+      "direction": "up",
+      "frames": 4,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 450,
+      "events": [
+        {
+          "position": 0,
+          "event": "push_contact"
+        },
+        {
+          "position": 1,
+          "event": "push_drive"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_pull",
+      "tag": "pull",
+      "direction": "up",
+      "frames": 4,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 460,
+      "events": [
+        {
+          "position": 0,
+          "event": "pull_grip"
+        },
+        {
+          "position": 1,
+          "event": "pull_drive"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_laugh",
+      "tag": "laugh",
+      "direction": "up",
+      "frames": 4,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 490,
+      "events": [
+        {
+          "position": 0,
+          "event": "laugh_beat"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_dodge",
+      "tag": "dodge",
+      "direction": "up",
+      "frames": 5,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing": [],
+      "durationMs": 510,
+      "events": [
+        {
+          "position": 1,
+          "event": "dodge_start"
+        },
+        {
+          "position": 4,
+          "event": "dodge_end"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_talk",
+      "tag": "talk",
+      "direction": "up",
+      "frames": 4,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 675,
+      "events": [
+        {
+          "position": 1,
+          "event": "talk_beat"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_open",
+      "tag": "open",
+      "direction": "up",
+      "frames": 5,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing": [],
+      "durationMs": 635,
+      "events": [
+        {
+          "position": 2,
+          "event": "open_contact"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_sprint",
+      "tag": "sprint",
+      "direction": "up",
+      "frames": 8,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 396,
+      "events": [
+        {
+          "position": 0,
+          "event": "step_near"
+        },
+        {
+          "position": 4,
+          "event": "step_far"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_fish-reel",
+      "tag": "fish-reel",
+      "direction": "up",
+      "frames": 6,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [],
+      "durationMs": 700,
+      "events": [
+        {
+          "position": 2,
+          "event": "reel_pull"
+        },
+        {
+          "position": 5,
+          "event": "line_clear"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_cry",
+      "tag": "cry",
+      "direction": "up",
+      "frames": 4,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 840,
+      "events": [
+        {
+          "position": 1,
+          "event": "sob_beat"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_dig",
+      "tag": "dig",
+      "direction": "up",
+      "frames": 7,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "missing": [],
+      "durationMs": 810,
+      "events": [
+        {
+          "position": 2,
+          "event": "dig_ground"
+        },
+        {
+          "position": 4,
+          "event": "lift_soil"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_block",
+      "tag": "block",
+      "direction": "up",
+      "frames": 3,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "missing": [],
+      "durationMs": 520,
+      "events": [
+        {
+          "position": 0,
+          "event": "guard_on"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_scythe",
+      "tag": "scythe",
+      "direction": "up",
+      "frames": 7,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "missing": [],
+      "durationMs": 715,
+      "events": [
+        {
+          "position": 3,
+          "event": "cut_grass"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_wave",
+      "tag": "wave",
+      "direction": "up",
+      "frames": 6,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [],
+      "durationMs": 710,
+      "events": [
+        {
+          "position": 3,
+          "event": "wave_peak"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_ko",
+      "tag": "ko",
+      "direction": "up",
+      "frames": 5,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing": [],
+      "durationMs": 815,
+      "events": [
+        {
+          "position": 3,
+          "event": "down"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_fish-cast",
+      "tag": "fish-cast",
+      "direction": "up",
+      "frames": 6,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [],
+      "durationMs": 690,
+      "events": [
+        {
+          "position": 4,
+          "event": "cast_line"
+        },
+        {
+          "position": 5,
+          "event": "line_land"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_mine",
+      "tag": "mine",
+      "direction": "up",
+      "frames": 7,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "missing": [],
+      "durationMs": 770,
+      "events": [
+        {
+          "position": 4,
+          "event": "mine_impact"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_sit",
+      "tag": "sit",
+      "direction": "up",
+      "frames": 4,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 755,
+      "events": [
+        {
+          "position": 3,
+          "event": "seated"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_heavy-attack",
+      "tag": "heavy-attack",
+      "direction": "up",
+      "frames": 7,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "missing": [],
+      "durationMs": 970,
+      "events": [
+        {
+          "position": 4,
+          "event": "heavy_impact"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_death",
+      "tag": "death",
+      "direction": "up",
+      "frames": 5,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing": [],
+      "durationMs": 1165,
+      "events": [
+        {
+          "position": 3,
+          "event": "death_fall"
+        },
+        {
+          "position": 4,
+          "event": "death_settled"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_de860605-438_fish-wait",
+      "tag": "fish-wait",
+      "direction": "up",
+      "frames": 4,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 960,
+      "events": []
+    }
+  ]
+}

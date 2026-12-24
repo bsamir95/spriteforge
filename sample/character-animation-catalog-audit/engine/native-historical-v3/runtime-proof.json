@@ -1,0 +1,262 @@
+{
+	"allActualPlayback": true,
+	"allAtlasVisibleRGBA": true,
+	"clipCount": 16,
+	"clips": [
+		{
+			"clip": "clip_12_7c735f60-dad_idle",
+			"direction": "down",
+			"durationMs": 1000.0,
+			"events": [],
+			"frames": 4,
+			"loop": true,
+			"tag": "idle",
+			"visited": 4
+		},
+		{
+			"clip": "clip_12_7c735f60-dad_walk",
+			"direction": "down",
+			"durationMs": 760.0,
+			"events": [
+				{
+					"event": "step_near",
+					"position": 0
+				},
+				{
+					"event": "step_far",
+					"position": 4
+				}
+			],
+			"frames": 8,
+			"loop": true,
+			"tag": "walk",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_7c735f60-dad_water",
+			"direction": "down",
+			"durationMs": 1010.0,
+			"events": [
+				{
+					"event": "pour",
+					"position": 2
+				}
+			],
+			"frames": 6,
+			"loop": false,
+			"tag": "water",
+			"visited": 6
+		},
+		{
+			"clip": "clip_12_7c735f60-dad_run",
+			"direction": "down",
+			"durationMs": 520.0,
+			"events": [
+				{
+					"event": "step_near",
+					"position": 0
+				},
+				{
+					"event": "step_far",
+					"position": 4
+				}
+			],
+			"frames": 8,
+			"loop": true,
+			"tag": "run",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_01572b12-5cb_idle",
+			"direction": "left",
+			"durationMs": 1000.0,
+			"events": [],
+			"frames": 4,
+			"loop": true,
+			"tag": "idle",
+			"visited": 4
+		},
+		{
+			"clip": "clip_12_01572b12-5cb_walk",
+			"direction": "left",
+			"durationMs": 760.0,
+			"events": [
+				{
+					"event": "step_near",
+					"position": 0
+				},
+				{
+					"event": "step_far",
+					"position": 4
+				}
+			],
+			"frames": 8,
+			"loop": true,
+			"tag": "walk",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_01572b12-5cb_water",
+			"direction": "left",
+			"durationMs": 1010.0,
+			"events": [
+				{
+					"event": "pour",
+					"position": 2
+				}
+			],
+			"frames": 6,
+			"loop": false,
+			"tag": "water",
+			"visited": 6
+		},
+		{
+			"clip": "clip_12_01572b12-5cb_run",
+			"direction": "left",
+			"durationMs": 520.0,
+			"events": [
+				{
+					"event": "step_near",
+					"position": 0
+				},
+				{
+					"event": "step_far",
+					"position": 4
+				}
+			],
+			"frames": 8,
+			"loop": true,
+			"tag": "run",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_32f4af96-70c_idle",
+			"direction": "right",
+			"durationMs": 1000.0,
+			"events": [],
+			"frames": 4,
+			"loop": true,
+			"tag": "idle",
+			"visited": 4
+		},
+		{
+			"clip": "clip_12_32f4af96-70c_walk",
+			"direction": "right",
+			"durationMs": 760.0,
+			"events": [
+				{
+					"event": "step_near",
+					"position": 0
+				},
+				{
+					"event": "step_far",
+					"position": 4
+				}
+			],
+			"frames": 8,
+			"loop": true,
+			"tag": "walk",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_32f4af96-70c_water",
+			"direction": "right",
+			"durationMs": 1010.0,
+			"events": [
+				{
+					"event": "pour",
+					"position": 2
+				}
+			],
+			"frames": 6,
+			"loop": false,
+			"tag": "water",
+			"visited": 6
+		},
+		{
+			"clip": "clip_12_32f4af96-70c_run",
+			"direction": "right",
+			"durationMs": 520.0,
+			"events": [
+				{
+					"event": "step_near",
+					"position": 0
+				},
+				{
+					"event": "step_far",
+					"position": 4
+				}
+			],
+			"frames": 8,
+			"loop": true,
+			"tag": "run",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_dbe7924e-fb9_idle",
+			"direction": "up",
+			"durationMs": 1000.0,
+			"events": [],
+			"frames": 4,
+			"loop": true,
+			"tag": "idle",
+			"visited": 4
+		},
+		{
+			"clip": "clip_12_dbe7924e-fb9_walk",
+			"direction": "up",
+			"durationMs": 760.0,
+			"events": [
+				{
+					"event": "step_near",
+					"position": 0
+				},
+				{
+					"event": "step_far",
+					"position": 4
+				}
+			],
+			"frames": 8,
+			"loop": true,
+			"tag": "walk",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_dbe7924e-fb9_water",
+			"direction": "up",
+			"durationMs": 1010.0,
+			"events": [
+				{
+					"event": "pour",
+					"position": 2
+				}
+			],
+			"frames": 6,
+			"loop": false,
+			"tag": "water",
+			"visited": 6
+		},
+		{
+			"clip": "clip_12_dbe7924e-fb9_run",
+			"direction": "up",
+			"durationMs": 520.0,
+			"events": [
+				{
+					"event": "step_near",
+					"position": 0
+				},
+				{
+					"event": "step_far",
+					"position": 4
+				}
+			],
+			"frames": 8,
+			"loop": true,
+			"tag": "run",
+			"visited": 8
+		}
+	],
+	"fixedFps": 60,
+	"frameCount": 104,
+	"timingExact": true
+}

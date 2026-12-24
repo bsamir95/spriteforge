@@ -1,0 +1,398 @@
+{
+  "clipCount": 16,
+  "frameCount": 104,
+  "fullActualPlayback": true,
+  "textureRectsExact": true,
+  "frameDurationExact": true,
+  "missedClips": [],
+  "clips": [
+    {
+      "clip": "clip_12_c60b4cfa-92a_water",
+      "tag": "water",
+      "direction": "down",
+      "frames": 6,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [],
+      "durationMs": 1010,
+      "events": [
+        {
+          "position": 2,
+          "event": "pour"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_35c09f5d-71b_water",
+      "tag": "water",
+      "direction": "left",
+      "frames": 6,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [],
+      "durationMs": 1010,
+      "events": [
+        {
+          "position": 2,
+          "event": "pour"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_e36b79e8-66d_water",
+      "tag": "water",
+      "direction": "right",
+      "frames": 6,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [],
+      "durationMs": 1010,
+      "events": [
+        {
+          "position": 2,
+          "event": "pour"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_6e11b8da-89b_water",
+      "tag": "water",
+      "direction": "up",
+      "frames": 6,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "missing": [],
+      "durationMs": 1010,
+      "events": [
+        {
+          "position": 2,
+          "event": "pour"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_c60b4cfa-92a_run",
+      "tag": "run",
+      "direction": "down",
+      "frames": 8,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 520,
+      "events": [
+        {
+          "position": 0,
+          "event": "step_near"
+        },
+        {
+          "position": 4,
+          "event": "step_far"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_35c09f5d-71b_run",
+      "tag": "run",
+      "direction": "left",
+      "frames": 8,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 520,
+      "events": [
+        {
+          "position": 0,
+          "event": "step_near"
+        },
+        {
+          "position": 4,
+          "event": "step_far"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_e36b79e8-66d_run",
+      "tag": "run",
+      "direction": "right",
+      "frames": 8,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 520,
+      "events": [
+        {
+          "position": 0,
+          "event": "step_near"
+        },
+        {
+          "position": 4,
+          "event": "step_far"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_6e11b8da-89b_run",
+      "tag": "run",
+      "direction": "up",
+      "frames": 8,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 520,
+      "events": [
+        {
+          "position": 0,
+          "event": "step_near"
+        },
+        {
+          "position": 4,
+          "event": "step_far"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_c60b4cfa-92a_idle",
+      "tag": "idle",
+      "direction": "down",
+      "frames": 4,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 1000,
+      "events": []
+    },
+    {
+      "clip": "clip_12_35c09f5d-71b_idle",
+      "tag": "idle",
+      "direction": "left",
+      "frames": 4,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 1000,
+      "events": []
+    },
+    {
+      "clip": "clip_12_e36b79e8-66d_idle",
+      "tag": "idle",
+      "direction": "right",
+      "frames": 4,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 1000,
+      "events": []
+    },
+    {
+      "clip": "clip_12_6e11b8da-89b_idle",
+      "tag": "idle",
+      "direction": "up",
+      "frames": 4,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 1000,
+      "events": []
+    },
+    {
+      "clip": "clip_12_c60b4cfa-92a_walk",
+      "tag": "walk",
+      "direction": "down",
+      "frames": 8,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 760,
+      "events": [
+        {
+          "position": 0,
+          "event": "step_near"
+        },
+        {
+          "position": 4,
+          "event": "step_far"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_35c09f5d-71b_walk",
+      "tag": "walk",
+      "direction": "left",
+      "frames": 8,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 760,
+      "events": [
+        {
+          "position": 0,
+          "event": "step_near"
+        },
+        {
+          "position": 4,
+          "event": "step_far"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_e36b79e8-66d_walk",
+      "tag": "walk",
+      "direction": "right",
+      "frames": 8,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 760,
+      "events": [
+        {
+          "position": 0,
+          "event": "step_near"
+        },
+        {
+          "position": 4,
+          "event": "step_far"
+        }
+      ]
+    },
+    {
+      "clip": "clip_12_6e11b8da-89b_walk",
+      "tag": "walk",
+      "direction": "up",
+      "frames": 8,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 760,
+      "events": [
+        {
+          "position": 0,
+          "event": "step_near"
+        },
+        {
+          "position": 4,
+          "event": "step_far"
+        }
+      ]
+    }
+  ]
+}

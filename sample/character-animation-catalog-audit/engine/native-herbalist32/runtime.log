@@ -1,0 +1,7 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WARNING: Loaded resource as image file, this will not work on export: 'res://pack/atlas.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2894)
+     GDScript backtrace (most recent call first):
+         [0] verify (res://verify-all.gd:21)
+PASS 16 actual concurrent AnimatedSprite2D clips / 72 frame occurrences
