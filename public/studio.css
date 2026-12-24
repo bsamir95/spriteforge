@@ -1575,6 +1575,13 @@ body.focus {
 .frames button:focus-visible, .board-controls button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .board-controls { gap: 12px; margin: 12px 0; }
 .board-controls label { flex: 1; }
+@media (max-width: 580px) {
+  .animation-board-settings { display: grid; grid-template-columns: 1fr 1fr; }
+  .animation-board-settings > :first-child { grid-column: 1 / -1; }
+  .board-controls { flex-wrap: wrap; }
+  .board-controls button { flex-basis: 100%; min-height: 44px; }
+  .board-controls label { min-width: 0; }
+}
 .animation-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 8px; }
 .animation-board figure { margin: 0; padding: 8px; min-width: 0; border: 1px solid var(--line); border-radius: 8px; }
 .animation-board figcaption { font-weight: 650; }

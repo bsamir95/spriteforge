@@ -920,12 +920,14 @@ function animationBoard(a, project) {
   const rate = s.playbackRate
   dialog('Animation preview board', 'grid-2x2',
     info('Compare matching clips at the same elapsed time without changing any frame.') +
-    split(clipOpts('tag', 'Clip', [['', 'All frames'], ...tags.map((tag) => [tag, tag])], tags.includes(s.clip) ? s.clip : ''),
-      opts('rate', 'Preview speed', playbackRates.map((value) => [String(value), value + '×']), String(rate)),
-      opts('zoom', 'Pixel scale', [['1','1×'], ['2','2×'], ['3','3×'], ['4','4×']], '2')) +
+    '<div class="split animation-board-settings">' +
+    clipOpts('tag', 'Clip', [['', 'All frames'], ...tags.map((tag) => [tag, tag])], tags.includes(s.clip) ? s.clip : '') +
+    opts('rate', 'Preview speed', playbackRates.map((value) => [String(value), value + '×']), String(rate)) +
+    opts('zoom', 'Pixel scale', [['1','1×'], ['2','2×'], ['3','3×'], ['4','4×']], '2') + '</div>' +
     '<div class="row board-controls"><button type="button" class="soft" data-board-play aria-pressed="false">' + esc(t('Play preview')) +
     '</button><label class="control">' + esc(t('Preview time')) +
     '<input name="seek" type="range" value="0" min="0" max="1" step="1"></label><output data-board-time></output></div>' +
+    '<p data-board-coverage role="status" hidden></p>' +
     '<div class="animation-board">' + views.map(([key, item]) => '<figure><figcaption>' +
       esc(key ? t(directionLabels[key] || key) : item.name) + '</figcaption><div class="board-stage"><img alt=""></div>' +
       '<p data-frame></p></figure>').join('') + '</div>',
@@ -968,6 +970,10 @@ function animationBoard(a, project) {
       const frames = order.map((index) => ({ index, end: duration += item.frames[index].duration }))
       return { frames, duration, repeat: !tag || clipSettings(item, tag)?.loop !== false }
     })
+    const coverage = form.querySelector('[data-board-coverage]')
+    const available = tracks.filter(({ frames }) => frames.length).length
+    coverage.hidden = !tag || available === views.length
+    coverage.textContent = coverage.hidden ? '' : t('Clip available in {available} of {total} directions', { available, total: views.length })
     max = Math.max(1, ...tracks.map(({ duration }) => duration))
     seek.max = max
     time = 0
