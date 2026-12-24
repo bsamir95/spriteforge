@@ -239,3 +239,6 @@ Baza 209d8b1, work/character-native-action-pro. 79ab9d7 native 8×5 breathing Id
 Növbəti plan başladı: right-facing floor pickup7/putdown5 actual, 14/14 visible palm contacts (far1–4px), boot masks exact, 4 IK chain, 8 original members and old9 exact. Actual generic Godot/Phaser 4 clips/21 frames. Side carry və başqa direction-lar hələ yox; sonrakı addım direction generalization, Dig/Water. No push.
 
 Native Action Pro final broad regression: 758 total, 757 passed, 0 failed, 1 prior skip. Actual 230203ms. All milestone commits separate, right pickup ece7971. User requested stage updates without confirmation; next side carry/left/back/diagonal, then native Dig/Water.
+
+## Dec24 — Character Directional Actions Pro
+Baza ea0873d, work/character-directional-actions-pro. Ön/sol/sağ və ön diaqonal pickup/carry native, arxa diaqonal pickup sınaqları real. Direct rear eksperimental 6.3, əsas master-ə daxil deyil; bütün görünən/örtülü grip və support ayrılıqda qeyd edilir. Partial clip UI coverage + AZ/RU labels, responsive mobile. Bax docs/CHARACTER-DIRECTIONAL-ACTIONS-PRO.az.md. Main/push/release yoxdur.
