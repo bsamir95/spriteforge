@@ -25,3 +25,5 @@ node sample/character-scene-carry-pro/surface-parity.mjs /tmp/three-field/scene-
 node --test tests/scene-native-three-field.test.js tests/scene-native-three-field-independent.test.js
 ```
 Əsas qalan: `SCENE-INTERACTION-NEXT.az.md` mərhələ B (Plant/Harvest real world), C (Fish), D (Chop). Main/push/release yoxdur.
+
+Yekun reqressiya: `node --test --test-concurrency=6 tests/*.test.js`: **772 total, 771 pass, 0 fail, 1 əvvəlki skip**, 307999.84 ms. Native üç istiqamət core və müstəqil suite-ləri tam paket daxilində keçir. Əsas kod/sübut commit `7b25a3f`.
