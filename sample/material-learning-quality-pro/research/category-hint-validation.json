@@ -1,0 +1,5955 @@
+{
+  "status": "validation-only-simulated-hints",
+  "policy": "Simulated ideal user list (known material classes present, no positions). Original confidence/margin frozen; only reject disallowed classifications. Not autonomous recognition, no new user study; no test pixels read, no model tuned.",
+  "model": "local",
+  "modelSha256": "9f9eb5e1e733a9aaecd4a01ede5724e9c6ef842b6c021f4a72016218aafe0192",
+  "threshold": 0.95,
+  "margin": 0.1,
+  "testExampleRastersDecoded": 0,
+  "baseline": {
+    "pixels": 8645,
+    "materialPixels": 8040,
+    "coverage": 0.4532338308457711,
+    "acceptedAccuracy": 0.8500868701911144,
+    "rawMaterialAccuracy": 0.4259950248756219,
+    "macroF1": 0.365480325748939,
+    "unsupportedPixels": 605,
+    "unsupportedFalseAccepted": 385,
+    "unsupportedFalseAcceptance": 0.6363636363636364,
+    "confusion": [
+      [
+        2617,
+        34,
+        0,
+        8,
+        0,
+        2,
+        1694
+      ],
+      [
+        0,
+        221,
+        0,
+        18,
+        0,
+        0,
+        331
+      ],
+      [
+        0,
+        0,
+        554,
+        0,
+        0,
+        0,
+        76
+      ],
+      [
+        54,
+        14,
+        11,
+        33,
+        41,
+        6,
+        1661
+      ],
+      [
+        4,
+        3,
+        0,
+        0,
+        0,
+        0,
+        217
+      ],
+      [
+        0,
+        13,
+        0,
+        11,
+        0,
+        0,
+        417
+      ],
+      [
+        236,
+        1,
+        5,
+        119,
+        1,
+        23,
+        220
+      ]
+    ],
+    "perClass": {
+      "wood": {
+        "support": 4355,
+        "precision": 0.8990037787701821,
+        "recall": 0.6009184845005741,
+        "f1": 0.7203413157170383
+      },
+      "stone": {
+        "support": 570,
+        "precision": 0.7727272727272727,
+        "recall": 0.387719298245614,
+        "f1": 0.5163551401869159
+      },
+      "vegetation": {
+        "support": 630,
+        "precision": 0.9719298245614035,
+        "recall": 0.8793650793650793,
+        "f1": 0.9233333333333333
+      },
+      "cloth": {
+        "support": 1820,
+        "precision": 0.1746031746031746,
+        "recall": 0.018131868131868133,
+        "f1": 0.03285216525634645
+      },
+      "metal": {
+        "support": 224,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "ceramic": {
+        "support": 441,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  "categoryFilter": {
+    "pixels": 8645,
+    "materialPixels": 8040,
+    "coverage": 0.43333333333333335,
+    "acceptedAccuracy": 0.9206989247311828,
+    "rawMaterialAccuracy": 0.4259950248756219,
+    "macroF1": 0.37508952973773885,
+    "unsupportedPixels": 605,
+    "unsupportedFalseAccepted": 236,
+    "unsupportedFalseAcceptance": 0.39008264462809916,
+    "confusion": [
+      [
+        2617,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1737
+      ],
+      [
+        0,
+        221,
+        0,
+        0,
+        0,
+        0,
+        349
+      ],
+      [
+        0,
+        0,
+        554,
+        0,
+        0,
+        0,
+        76
+      ],
+      [
+        54,
+        0,
+        0,
+        33,
+        0,
+        0,
+        1733
+      ],
+      [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        220
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        441
+      ],
+      [
+        236,
+        0,
+        0,
+        0,
+        0,
+        0,
+        369
+      ]
+    ],
+    "perClass": {
+      "wood": {
+        "support": 4355,
+        "precision": 0.8990037787701821,
+        "recall": 0.6009184845005741,
+        "f1": 0.7203413157170383
+      },
+      "stone": {
+        "support": 570,
+        "precision": 1.0,
+        "recall": 0.387719298245614,
+        "f1": 0.5587863463969658
+      },
+      "vegetation": {
+        "support": 630,
+        "precision": 1.0,
+        "recall": 0.8793650793650793,
+        "f1": 0.9358108108108109
+      },
+      "cloth": {
+        "support": 1820,
+        "precision": 0.9705882352941176,
+        "recall": 0.018131868131868133,
+        "f1": 0.03559870550161812
+      },
+      "metal": {
+        "support": 224,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "ceramic": {
+        "support": 441,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  "incompleteDeclaration": {
+    "pixels": 8645,
+    "materialPixels": 8040,
+    "coverage": 0.07014925373134329,
+    "acceptedAccuracy": 0.99822695035461,
+    "rawMaterialAccuracy": 0.07002487562189055,
+    "macroF1": 0.15805307786303346,
+    "unsupportedPixels": 605,
+    "unsupportedFalseAccepted": 0,
+    "unsupportedFalseAcceptance": 0.0,
+    "confusion": [
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        4354
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        570
+      ],
+      [
+        0,
+        0,
+        538,
+        0,
+        0,
+        0,
+        92
+      ],
+      [
+        0,
+        0,
+        0,
+        25,
+        0,
+        0,
+        1795
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        224
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        441
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        605
+      ]
+    ],
+    "perClass": {
+      "wood": {
+        "support": 4355,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "stone": {
+        "support": 570,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "vegetation": {
+        "support": 630,
+        "precision": 1.0,
+        "recall": 0.8539682539682539,
+        "f1": 0.9212328767123287
+      },
+      "cloth": {
+        "support": 1820,
+        "precision": 0.9615384615384616,
+        "recall": 0.013736263736263736,
+        "f1": 0.027085590465872156
+      },
+      "metal": {
+        "support": 224,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "ceramic": {
+        "support": 441,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  "images": [
+    {
+      "name": "Meadow granite",
+      "domain": "native",
+      "simulatedAllowedMaterials": [
+        "stone"
+      ],
+      "omittedMaterial": "stone",
+      "baseline": {
+        "pixels": 511,
+        "materialPixels": 511,
+        "coverage": 0.4324853228962818,
+        "acceptedAccuracy": 1.0,
+        "rawMaterialAccuracy": 0.4324853228962818,
+        "macroF1": 0.6038251366120219,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            221,
+            0,
+            0,
+            0,
+            0,
+            290
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "stone": {
+            "support": 511,
+            "precision": 1.0,
+            "recall": 0.4324853228962818,
+            "f1": 0.6038251366120219
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "guidedCategoryFilter": {
+        "pixels": 511,
+        "materialPixels": 511,
+        "coverage": 0.4324853228962818,
+        "acceptedAccuracy": 1.0,
+        "rawMaterialAccuracy": 0.4324853228962818,
+        "macroF1": 0.6038251366120219,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            221,
+            0,
+            0,
+            0,
+            0,
+            290
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "stone": {
+            "support": 511,
+            "precision": 1.0,
+            "recall": 0.4324853228962818,
+            "f1": 0.6038251366120219
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "incompleteDeclaration": {
+        "pixels": 511,
+        "materialPixels": 511,
+        "coverage": 0.0,
+        "acceptedAccuracy": 0.0,
+        "rawMaterialAccuracy": 0.0,
+        "macroF1": 0.0,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            511
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "stone": {
+            "support": 511,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      }
+    },
+    {
+      "name": "Oak handcart",
+      "domain": "native",
+      "simulatedAllowedMaterials": [
+        "wood"
+      ],
+      "omittedMaterial": "wood",
+      "baseline": {
+        "pixels": 996,
+        "materialPixels": 996,
+        "coverage": 0.7640562248995983,
+        "acceptedAccuracy": 1.0,
+        "rawMaterialAccuracy": 0.7640562248995983,
+        "macroF1": 0.8662492885600455,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            761,
+            0,
+            0,
+            0,
+            0,
+            0,
+            235
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 996,
+            "precision": 1.0,
+            "recall": 0.7640562248995983,
+            "f1": 0.8662492885600455
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "guidedCategoryFilter": {
+        "pixels": 996,
+        "materialPixels": 996,
+        "coverage": 0.7640562248995983,
+        "acceptedAccuracy": 1.0,
+        "rawMaterialAccuracy": 0.7640562248995983,
+        "macroF1": 0.8662492885600455,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            761,
+            0,
+            0,
+            0,
+            0,
+            0,
+            235
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 996,
+            "precision": 1.0,
+            "recall": 0.7640562248995983,
+            "f1": 0.8662492885600455
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "incompleteDeclaration": {
+        "pixels": 996,
+        "materialPixels": 996,
+        "coverage": 0.0,
+        "acceptedAccuracy": 0.0,
+        "rawMaterialAccuracy": 0.0,
+        "macroF1": 0.0,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            996
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 996,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      }
+    },
+    {
+      "name": "Dwarf juniper",
+      "domain": "native",
+      "simulatedAllowedMaterials": [
+        "wood",
+        "vegetation"
+      ],
+      "omittedMaterial": "wood",
+      "baseline": {
+        "pixels": 638,
+        "materialPixels": 638,
+        "coverage": 0.8557993730407524,
+        "acceptedAccuracy": 1.0,
+        "rawMaterialAccuracy": 0.8557993730407524,
+        "macroF1": 0.7170138888888888,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            16
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            538,
+            0,
+            0,
+            0,
+            76
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 24,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 614,
+            "precision": 1.0,
+            "recall": 0.8762214983713354,
+            "f1": 0.9340277777777778
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "guidedCategoryFilter": {
+        "pixels": 638,
+        "materialPixels": 638,
+        "coverage": 0.8557993730407524,
+        "acceptedAccuracy": 1.0,
+        "rawMaterialAccuracy": 0.8557993730407524,
+        "macroF1": 0.7170138888888888,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            16
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            538,
+            0,
+            0,
+            0,
+            76
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 24,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 614,
+            "precision": 1.0,
+            "recall": 0.8762214983713354,
+            "f1": 0.9340277777777778
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "incompleteDeclaration": {
+        "pixels": 638,
+        "materialPixels": 638,
+        "coverage": 0.8432601880877743,
+        "acceptedAccuracy": 1.0,
+        "rawMaterialAccuracy": 0.8432601880877743,
+        "macroF1": 0.4670138888888889,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            24
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            538,
+            0,
+            0,
+            0,
+            76
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 24,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 614,
+            "precision": 1.0,
+            "recall": 0.8762214983713354,
+            "f1": 0.9340277777777778
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      }
+    },
+    {
+      "name": "Herbalist outdoor workbench",
+      "domain": "native",
+      "simulatedAllowedMaterials": [
+        "wood"
+      ],
+      "omittedMaterial": "wood",
+      "baseline": {
+        "pixels": 1795,
+        "materialPixels": 1615,
+        "coverage": 0.5647058823529412,
+        "acceptedAccuracy": 0.9485294117647058,
+        "rawMaterialAccuracy": 0.5591331269349845,
+        "macroF1": 0.7141162514827994,
+        "unsupportedPixels": 180,
+        "unsupportedFalseAccepted": 40,
+        "unsupportedFalseAcceptance": 0.2222222222222222,
+        "confusion": [
+          [
+            903,
+            0,
+            0,
+            7,
+            0,
+            2,
+            703
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            11,
+            1,
+            5,
+            0,
+            0,
+            23,
+            140
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 1615,
+            "precision": 0.9879649890590809,
+            "recall": 0.5591331269349845,
+            "f1": 0.7141162514827994
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "guidedCategoryFilter": {
+        "pixels": 1795,
+        "materialPixels": 1615,
+        "coverage": 0.5591331269349845,
+        "acceptedAccuracy": 0.9879649890590809,
+        "rawMaterialAccuracy": 0.5591331269349845,
+        "macroF1": 0.7141162514827994,
+        "unsupportedPixels": 180,
+        "unsupportedFalseAccepted": 11,
+        "unsupportedFalseAcceptance": 0.06111111111111111,
+        "confusion": [
+          [
+            903,
+            0,
+            0,
+            0,
+            0,
+            0,
+            712
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            169
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 1615,
+            "precision": 0.9879649890590809,
+            "recall": 0.5591331269349845,
+            "f1": 0.7141162514827994
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "incompleteDeclaration": {
+        "pixels": 1795,
+        "materialPixels": 1615,
+        "coverage": 0.0,
+        "acceptedAccuracy": 0.0,
+        "rawMaterialAccuracy": 0.0,
+        "macroF1": 0.0,
+        "unsupportedPixels": 180,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": 0.0,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1615
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            180
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 1615,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      }
+    },
+    {
+      "name": "Linen trader banner",
+      "domain": "native",
+      "simulatedAllowedMaterials": [
+        "wood",
+        "cloth"
+      ],
+      "omittedMaterial": "wood",
+      "baseline": {
+        "pixels": 1024,
+        "materialPixels": 1024,
+        "coverage": 0.2080078125,
+        "acceptedAccuracy": 0.6948356807511737,
+        "rawMaterialAccuracy": 0.14453125,
+        "macroF1": 0.3651545355828917,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            139,
+            13,
+            0,
+            1,
+            0,
+            0,
+            96
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            14,
+            11,
+            9,
+            21,
+            0,
+            715
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 249,
+            "precision": 0.9652777777777778,
+            "recall": 0.5582329317269076,
+            "f1": 0.7073791348600509
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 775,
+            "precision": 0.9,
+            "recall": 0.011612903225806452,
+            "f1": 0.022929936305732486
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "guidedCategoryFilter": {
+        "pixels": 1024,
+        "materialPixels": 1024,
+        "coverage": 0.150390625,
+        "acceptedAccuracy": 0.961038961038961,
+        "rawMaterialAccuracy": 0.14453125,
+        "macroF1": 0.3651545355828917,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            139,
+            0,
+            0,
+            1,
+            0,
+            0,
+            109
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            0,
+            9,
+            0,
+            0,
+            761
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 249,
+            "precision": 0.9652777777777778,
+            "recall": 0.5582329317269076,
+            "f1": 0.7073791348600509
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 775,
+            "precision": 0.9,
+            "recall": 0.011612903225806452,
+            "f1": 0.022929936305732486
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "incompleteDeclaration": {
+        "pixels": 1024,
+        "materialPixels": 1024,
+        "coverage": 0.009765625,
+        "acceptedAccuracy": 0.9,
+        "rawMaterialAccuracy": 0.0087890625,
+        "macroF1": 0.011464968152866243,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            248
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            766
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 249,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 775,
+            "precision": 0.9,
+            "recall": 0.011612903225806452,
+            "f1": 0.022929936305732486
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      }
+    },
+    {
+      "name": "Blacksmith bellows · original",
+      "domain": "native",
+      "simulatedAllowedMaterials": [
+        "wood",
+        "metal"
+      ],
+      "omittedMaterial": "wood",
+      "baseline": {
+        "pixels": 1017,
+        "materialPixels": 753,
+        "coverage": 0.48339973439575035,
+        "acceptedAccuracy": 0.5772495755517827,
+        "rawMaterialAccuracy": 0.45152722443559096,
+        "macroF1": 0.2901023890784983,
+        "unsupportedPixels": 264,
+        "unsupportedFalseAccepted": 225,
+        "unsupportedFalseAcceptance": 0.8522727272727273,
+        "confusion": [
+          [
+            340,
+            17,
+            0,
+            0,
+            0,
+            0,
+            246
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            0,
+            0,
+            0,
+            0,
+            143
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            225,
+            0,
+            0,
+            0,
+            0,
+            0,
+            39
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 603,
+            "precision": 0.5975395430579965,
+            "recall": 0.5638474295190713,
+            "f1": 0.5802047781569966
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 150,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "guidedCategoryFilter": {
+        "pixels": 1017,
+        "materialPixels": 753,
+        "coverage": 0.45683930942895085,
+        "acceptedAccuracy": 0.5975395430579965,
+        "rawMaterialAccuracy": 0.45152722443559096,
+        "macroF1": 0.2901023890784983,
+        "unsupportedPixels": 264,
+        "unsupportedFalseAccepted": 225,
+        "unsupportedFalseAcceptance": 0.8522727272727273,
+        "confusion": [
+          [
+            340,
+            0,
+            0,
+            0,
+            0,
+            0,
+            263
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            146
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            225,
+            0,
+            0,
+            0,
+            0,
+            0,
+            39
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 603,
+            "precision": 0.5975395430579965,
+            "recall": 0.5638474295190713,
+            "f1": 0.5802047781569966
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 150,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "incompleteDeclaration": {
+        "pixels": 1017,
+        "materialPixels": 753,
+        "coverage": 0.0,
+        "acceptedAccuracy": 0.0,
+        "rawMaterialAccuracy": 0.0,
+        "macroF1": 0.0,
+        "unsupportedPixels": 264,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": 0.0,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            603
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            150
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            264
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 603,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 150,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      }
+    },
+    {
+      "name": "Canopied village handcart",
+      "domain": "native",
+      "simulatedAllowedMaterials": [
+        "wood",
+        "cloth"
+      ],
+      "omittedMaterial": "wood",
+      "baseline": {
+        "pixels": 1505,
+        "materialPixels": 1505,
+        "coverage": 0.3149501661129568,
+        "acceptedAccuracy": 0.8502109704641351,
+        "rawMaterialAccuracy": 0.26777408637873756,
+        "macroF1": 0.3571550044668324,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            387,
+            4,
+            0,
+            0,
+            0,
+            0,
+            320
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            49,
+            0,
+            0,
+            16,
+            18,
+            0,
+            711
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 711,
+            "precision": 0.8876146788990825,
+            "recall": 0.5443037974683544,
+            "f1": 0.6748038360941586
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 794,
+            "precision": 1.0,
+            "recall": 0.020151133501259445,
+            "f1": 0.03950617283950617
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "guidedCategoryFilter": {
+        "pixels": 1505,
+        "materialPixels": 1505,
+        "coverage": 0.30033222591362124,
+        "acceptedAccuracy": 0.8915929203539823,
+        "rawMaterialAccuracy": 0.26777408637873756,
+        "macroF1": 0.3571550044668324,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            387,
+            0,
+            0,
+            0,
+            0,
+            0,
+            324
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            49,
+            0,
+            0,
+            16,
+            0,
+            0,
+            729
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 711,
+            "precision": 0.8876146788990825,
+            "recall": 0.5443037974683544,
+            "f1": 0.6748038360941586
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 794,
+            "precision": 1.0,
+            "recall": 0.020151133501259445,
+            "f1": 0.03950617283950617
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "incompleteDeclaration": {
+        "pixels": 1505,
+        "materialPixels": 1505,
+        "coverage": 0.0106312292358804,
+        "acceptedAccuracy": 1.0,
+        "rawMaterialAccuracy": 0.0106312292358804,
+        "macroF1": 0.019753086419753086,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            711
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            16,
+            0,
+            0,
+            778
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 711,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 794,
+            "precision": 1.0,
+            "recall": 0.020151133501259445,
+            "f1": 0.03950617283950617
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      }
+    },
+    {
+      "name": "Glazed square wash basin (validation fixture)",
+      "domain": "native",
+      "simulatedAllowedMaterials": [
+        "ceramic"
+      ],
+      "omittedMaterial": "ceramic",
+      "baseline": {
+        "pixels": 485,
+        "materialPixels": 441,
+        "coverage": 0.05442176870748299,
+        "acceptedAccuracy": 0.0,
+        "rawMaterialAccuracy": 0.0,
+        "macroF1": 0.0,
+        "unsupportedPixels": 44,
+        "unsupportedFalseAccepted": 7,
+        "unsupportedFalseAcceptance": 0.1590909090909091,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            13,
+            0,
+            11,
+            0,
+            0,
+            417
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            1,
+            0,
+            37
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 441,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "guidedCategoryFilter": {
+        "pixels": 485,
+        "materialPixels": 441,
+        "coverage": 0.0,
+        "acceptedAccuracy": 0.0,
+        "rawMaterialAccuracy": 0.0,
+        "macroF1": 0.0,
+        "unsupportedPixels": 44,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": 0.0,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            441
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            44
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 441,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "incompleteDeclaration": {
+        "pixels": 485,
+        "materialPixels": 441,
+        "coverage": 0.0,
+        "acceptedAccuracy": 0.0,
+        "rawMaterialAccuracy": 0.0,
+        "macroF1": 0.0,
+        "unsupportedPixels": 44,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": 0.0,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            441
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            44
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 441,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      }
+    },
+    {
+      "name": "wareya-bed",
+      "domain": "wareya",
+      "simulatedAllowedMaterials": [
+        "cloth"
+      ],
+      "omittedMaterial": "cloth",
+      "baseline": {
+        "pixels": 55,
+        "materialPixels": 55,
+        "coverage": 0.2909090909090909,
+        "acceptedAccuracy": 0.5,
+        "rawMaterialAccuracy": 0.14545454545454545,
+        "macroF1": 0.25396825396825395,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            2,
+            6,
+            39
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 55,
+            "precision": 1.0,
+            "recall": 0.14545454545454545,
+            "f1": 0.25396825396825395
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "guidedCategoryFilter": {
+        "pixels": 55,
+        "materialPixels": 55,
+        "coverage": 0.14545454545454545,
+        "acceptedAccuracy": 1.0,
+        "rawMaterialAccuracy": 0.14545454545454545,
+        "macroF1": 0.25396825396825395,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            47
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 55,
+            "precision": 1.0,
+            "recall": 0.14545454545454545,
+            "f1": 0.25396825396825395
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "incompleteDeclaration": {
+        "pixels": 55,
+        "materialPixels": 55,
+        "coverage": 0.0,
+        "acceptedAccuracy": 0.0,
+        "rawMaterialAccuracy": 0.0,
+        "macroF1": 0.0,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            55
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 55,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      }
+    },
+    {
+      "name": "wareya-carpet",
+      "domain": "wareya",
+      "simulatedAllowedMaterials": [
+        "cloth"
+      ],
+      "omittedMaterial": "cloth",
+      "baseline": {
+        "pixels": 196,
+        "materialPixels": 196,
+        "coverage": 0.0,
+        "acceptedAccuracy": 0.0,
+        "rawMaterialAccuracy": 0.0,
+        "macroF1": 0.0,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            196
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 196,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "guidedCategoryFilter": {
+        "pixels": 196,
+        "materialPixels": 196,
+        "coverage": 0.0,
+        "acceptedAccuracy": 0.0,
+        "rawMaterialAccuracy": 0.0,
+        "macroF1": 0.0,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            196
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 196,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "incompleteDeclaration": {
+        "pixels": 196,
+        "materialPixels": 196,
+        "coverage": 0.0,
+        "acceptedAccuracy": 0.0,
+        "rawMaterialAccuracy": 0.0,
+        "macroF1": 0.0,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            196
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 196,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      }
+    },
+    {
+      "name": "wareya-armor",
+      "domain": "wareya",
+      "simulatedAllowedMaterials": [
+        "metal"
+      ],
+      "omittedMaterial": "metal",
+      "baseline": {
+        "pixels": 74,
+        "materialPixels": 74,
+        "coverage": 0.0,
+        "acceptedAccuracy": 0.0,
+        "rawMaterialAccuracy": 0.0,
+        "macroF1": 0.0,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            74
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 74,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "guidedCategoryFilter": {
+        "pixels": 74,
+        "materialPixels": 74,
+        "coverage": 0.0,
+        "acceptedAccuracy": 0.0,
+        "rawMaterialAccuracy": 0.0,
+        "macroF1": 0.0,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            74
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 74,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "incompleteDeclaration": {
+        "pixels": 74,
+        "materialPixels": 74,
+        "coverage": 0.0,
+        "acceptedAccuracy": 0.0,
+        "rawMaterialAccuracy": 0.0,
+        "macroF1": 0.0,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            74
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 74,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      }
+    },
+    {
+      "name": "wareya-chest",
+      "domain": "wareya",
+      "simulatedAllowedMaterials": [
+        "wood"
+      ],
+      "omittedMaterial": "wood",
+      "baseline": {
+        "pixels": 40,
+        "materialPixels": 40,
+        "coverage": 0.4,
+        "acceptedAccuracy": 1.0,
+        "rawMaterialAccuracy": 0.4,
+        "macroF1": 0.5714285714285715,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            24
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 40,
+            "precision": 1.0,
+            "recall": 0.4,
+            "f1": 0.5714285714285715
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "guidedCategoryFilter": {
+        "pixels": 40,
+        "materialPixels": 40,
+        "coverage": 0.4,
+        "acceptedAccuracy": 1.0,
+        "rawMaterialAccuracy": 0.4,
+        "macroF1": 0.5714285714285715,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            24
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 40,
+            "precision": 1.0,
+            "recall": 0.4,
+            "f1": 0.5714285714285715
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "incompleteDeclaration": {
+        "pixels": 40,
+        "materialPixels": 40,
+        "coverage": 0.0,
+        "acceptedAccuracy": 0.0,
+        "rawMaterialAccuracy": 0.0,
+        "macroF1": 0.0,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            40
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 40,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      }
+    },
+    {
+      "name": "wareya-door",
+      "domain": "wareya",
+      "simulatedAllowedMaterials": [
+        "wood"
+      ],
+      "omittedMaterial": "wood",
+      "baseline": {
+        "pixels": 117,
+        "materialPixels": 117,
+        "coverage": 0.5384615384615384,
+        "acceptedAccuracy": 1.0,
+        "rawMaterialAccuracy": 0.5384615384615384,
+        "macroF1": 0.7000000000000001,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            63,
+            0,
+            0,
+            0,
+            0,
+            0,
+            54
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 117,
+            "precision": 1.0,
+            "recall": 0.5384615384615384,
+            "f1": 0.7000000000000001
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "guidedCategoryFilter": {
+        "pixels": 117,
+        "materialPixels": 117,
+        "coverage": 0.5384615384615384,
+        "acceptedAccuracy": 1.0,
+        "rawMaterialAccuracy": 0.5384615384615384,
+        "macroF1": 0.7000000000000001,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            63,
+            0,
+            0,
+            0,
+            0,
+            0,
+            54
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 117,
+            "precision": 1.0,
+            "recall": 0.5384615384615384,
+            "f1": 0.7000000000000001
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "incompleteDeclaration": {
+        "pixels": 117,
+        "materialPixels": 117,
+        "coverage": 0.0,
+        "acceptedAccuracy": 0.0,
+        "rawMaterialAccuracy": 0.0,
+        "macroF1": 0.0,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            117
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 117,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      }
+    },
+    {
+      "name": "wareya-rock",
+      "domain": "wareya",
+      "simulatedAllowedMaterials": [
+        "stone"
+      ],
+      "omittedMaterial": "stone",
+      "baseline": {
+        "pixels": 59,
+        "materialPixels": 59,
+        "coverage": 0.3050847457627119,
+        "acceptedAccuracy": 0.0,
+        "rawMaterialAccuracy": 0.0,
+        "macroF1": 0.0,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            18,
+            0,
+            0,
+            41
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "stone": {
+            "support": 59,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "guidedCategoryFilter": {
+        "pixels": 59,
+        "materialPixels": 59,
+        "coverage": 0.0,
+        "acceptedAccuracy": 0.0,
+        "rawMaterialAccuracy": 0.0,
+        "macroF1": 0.0,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            59
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "stone": {
+            "support": 59,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "incompleteDeclaration": {
+        "pixels": 59,
+        "materialPixels": 59,
+        "coverage": 0.0,
+        "acceptedAccuracy": 0.0,
+        "rawMaterialAccuracy": 0.0,
+        "macroF1": 0.0,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            59
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "stone": {
+            "support": 59,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      }
+    },
+    {
+      "name": "wareya-leaves",
+      "domain": "wareya",
+      "simulatedAllowedMaterials": [
+        "vegetation"
+      ],
+      "omittedMaterial": "vegetation",
+      "baseline": {
+        "pixels": 16,
+        "materialPixels": 16,
+        "coverage": 1.0,
+        "acceptedAccuracy": 1.0,
+        "rawMaterialAccuracy": 1.0,
+        "macroF1": 1.0,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 16,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "guidedCategoryFilter": {
+        "pixels": 16,
+        "materialPixels": 16,
+        "coverage": 1.0,
+        "acceptedAccuracy": 1.0,
+        "rawMaterialAccuracy": 1.0,
+        "macroF1": 1.0,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 16,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "incompleteDeclaration": {
+        "pixels": 16,
+        "materialPixels": 16,
+        "coverage": 0.0,
+        "acceptedAccuracy": 0.0,
+        "rawMaterialAccuracy": 0.0,
+        "macroF1": 0.0,
+        "unsupportedPixels": 0,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": null,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            16
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 16,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      }
+    },
+    {
+      "name": "wareya-water",
+      "domain": "wareya",
+      "simulatedAllowedMaterials": [],
+      "omittedMaterial": null,
+      "baseline": {
+        "pixels": 117,
+        "materialPixels": 0,
+        "coverage": 0.0,
+        "acceptedAccuracy": 0.0,
+        "rawMaterialAccuracy": 0.0,
+        "macroF1": 0.0,
+        "unsupportedPixels": 117,
+        "unsupportedFalseAccepted": 113,
+        "unsupportedFalseAcceptance": 0.9658119658119658,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            113,
+            0,
+            0,
+            4
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "guidedCategoryFilter": {
+        "pixels": 117,
+        "materialPixels": 0,
+        "coverage": 0.0,
+        "acceptedAccuracy": 0.0,
+        "rawMaterialAccuracy": 0.0,
+        "macroF1": 0.0,
+        "unsupportedPixels": 117,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": 0.0,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            117
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "incompleteDeclaration": {
+        "pixels": 117,
+        "materialPixels": 0,
+        "coverage": 0.0,
+        "acceptedAccuracy": 0.0,
+        "rawMaterialAccuracy": 0.0,
+        "macroF1": 0.0,
+        "unsupportedPixels": 117,
+        "unsupportedFalseAccepted": 0,
+        "unsupportedFalseAcceptance": 0.0,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            117
+          ]
+        ],
+        "perClass": {
+          "wood": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "stone": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "vegetation": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cloth": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "metal": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ceramic": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      }
+    }
+  ]
+}

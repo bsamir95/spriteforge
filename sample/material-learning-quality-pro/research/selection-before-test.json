@@ -1,0 +1,23 @@
+{
+  "chosen": "local",
+  "rule": "validation calibration status, then mean(native,wareya) raw macroF1 - .2 unsupported false acceptance",
+  "models": {
+    "local": {
+      "validationSelectionScore": 0.32819800723297077,
+      "calibrationPassed": false,
+      "threshold": 0.95,
+      "margin": 0.1,
+      "weightsSha256": "9f9eb5e1e733a9aaecd4a01ede5724e9c6ef842b6c021f4a72016218aafe0192"
+    },
+    "context": {
+      "validationSelectionScore": 0.277857289339022,
+      "calibrationPassed": false,
+      "threshold": 0.75,
+      "margin": 0.1,
+      "weightsSha256": "17a826d552fb0d8790a3db1c0d43940768762fc88933a0b2c369f50a72bb1a1a"
+    }
+  },
+  "testExampleRastersDecodedBeforeSelection": 0,
+  "originalSourceHashesVerifiedBeforeFit": true,
+  "manifestSha256": "99af03153eff1efa29e12e147055c834fc74904d261e6a427b0da38525df5fb9"
+}
