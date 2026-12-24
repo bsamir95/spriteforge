@@ -1,0 +1,115 @@
+{
+  "sourceAssetsExact": 126,
+  "locomotionFrames": 168,
+  "fieldActionFrames": 30,
+  "allFramePixelsDurationEventExact": true,
+  "sourceContactOffsets": {
+    "down": {
+      "dig": [
+        [
+          8,
+          3
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          10,
+          3
+        ]
+      ],
+      "water": [
+        [
+          10,
+          1
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          13,
+          1
+        ]
+      ]
+    },
+    "right": {
+      "dig": [
+        [
+          11,
+          3
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          13,
+          3
+        ]
+      ],
+      "water": [
+        [
+          10,
+          2
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          12,
+          2
+        ],
+        [
+          13,
+          2
+        ]
+      ]
+    }
+  },
+  "originalMapAtlasPropsExact": true,
+  "legacyCarryPackages": [
+    {
+      "scope": "character-scene-carry-pro",
+      "target": "godot",
+      "exact": true
+    },
+    {
+      "scope": "character-scene-carry-pro",
+      "target": "phaser",
+      "exact": true
+    },
+    {
+      "scope": "character-scene-directional-carry-pro",
+      "target": "godot",
+      "exact": true
+    },
+    {
+      "scope": "character-scene-directional-carry-pro",
+      "target": "phaser",
+      "exact": true
+    }
+  ],
+  "legacyRunCodeExact": true,
+  "invalidManifestRejected": [
+    "wrong-mode",
+    "duplicate-cell",
+    "grass-cell",
+    "transition-cell",
+    "prop-overlap-cell",
+    "duplicate-offset",
+    "offset-outside-native-raster",
+    "wrong-event",
+    "extra-unsupported-facing",
+    "wrong-image",
+    "field-and-carry",
+    "changed-four-pixel-perimeter"
+  ],
+  "portableHash": "ee7282b2e66d95f620dc188926b32a418c0046228613ad8e139e532637ebea51"
+}

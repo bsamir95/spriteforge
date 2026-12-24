@@ -1,0 +1,108 @@
+{
+  "sourceHash": "6fc02ce6cdbc98beda20f2561d16494691522105898da34d78cdb156162263e6",
+  "sourceUnchanged": true,
+  "sceneId": "846cd26d-038",
+  "sourceActor": "ce1e5896-612",
+  "editableNative": true,
+  "portableReopenExact": true,
+  "portableHash": "ee7282b2e66d95f620dc188926b32a418c0046228613ad8e139e532637ebea51",
+  "manifestExact": true,
+  "props": 12,
+  "spawn": [
+    112,
+    144
+  ],
+  "field": {
+    "mode": "down-right",
+    "cells": [
+      [
+        3,
+        4
+      ]
+    ],
+    "dugImage": "field-dug.png",
+    "wetImage": "field-wet.png",
+    "views": {
+      "down": {
+        "dig": [
+          [
+            8,
+            3
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            10,
+            3
+          ]
+        ],
+        "water": [
+          [
+            10,
+            1
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            13,
+            1
+          ]
+        ]
+      },
+      "right": {
+        "dig": [
+          [
+            11,
+            3
+          ],
+          [
+            12,
+            3
+          ],
+          [
+            13,
+            3
+          ]
+        ],
+        "water": [
+          [
+            10,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            13,
+            2
+          ]
+        ]
+      }
+    }
+  },
+  "fieldArtHashes": {
+    "base": "129e7bc79272cf38f04c5005aac0459d2a5dd92854e41276c30ff30d97f3c5f5",
+    "dug": "f610acfc04a480d2d6acadd125ab921ac1d96efa29b58960d37065c2ce300b4b",
+    "wet": "1bc4b8b4f7c62d75477801d8b8c07350a6c183406ad360d8ac7fd6e0abb20a8c"
+  },
+  "world": [
+    384,
+    320
+  ],
+  "actionFrameCount": 30,
+  "godotZipHash": "d91118406dcc9a6eb333a715ade70918dcd334b1a88be1cb569d98cbf9fcaaad",
+  "phaserZipHash": "8e333e0e049709b880d5dbf7dd1cc8cd7747968ce0ac4e10f1e66cbb696fb905"
+}

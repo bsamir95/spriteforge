@@ -20,7 +20,7 @@ import {variantOverridesSchema,normalizeVariantOverrides} from './tile-variant-o
 import { savedTerrainPathSchema } from './continuous-path-schema.js'
 import { validateSavedTerrainPath } from './continuous-path-materials.js'
 import { validateScenePathOverlay } from './scene-path-overlay.js'
-import { sceneSchema } from './scene-stage.js'
+import { sceneSchema, prepareSceneStage } from './scene-stage.js'
 import { buildingConstructionSchema,validateBuildingConstruction } from './building-constructor-schema.js'
 import { modularComponentSchema,normalizeModularComponent } from './modular-component-schema.js'
 
@@ -142,6 +142,23 @@ function references(p) {
       if(carry.mode==='three')for(const direction of ['down','left','right']){
         const view=p.assets[views[direction]]
         check(view?.layers.filter(l=>l.name==='Wooden floor crate').length===1&&['floor-pickup','floor-putdown','carry-idle','carry-walk'].every(tag=>view.clips?.some(c=>c.tag===tag&&c.direction===direction)), 'Missing saved directional carry clips or object layer')
+      }
+    }
+    if(a.sceneStage?.player?.field!==undefined){
+      const scene=sceneSchema.parse(a.sceneStage),player=scene.player,field=player.field
+      const map=p.assets[scene.mapId],atlas=p.assets[map?.atlasId]
+      check(!player.carry&&player.directionMode==='eight'&&player.anchorMode==='authored'&&Number.isFinite(player.walkSpeed)&&Number.isFinite(player.walkProjectionY), 'Invalid saved native field player configuration')
+      check(map?.grid?.length&&map.tileSize===32&&atlas?.tileset?.tileSize===32&&map.width===a.width&&map.height===a.height&&a.references.includes(map.id), 'Invalid saved native field map')
+      check(new Set(field.cells.map(cell=>cell.join(','))).size===field.cells.length&&field.cells.every(([x,y])=>x>=0&&y>=0&&x<map.grid[0].length&&y<map.grid.length&&!scene.blocked.some(([u,v])=>u===x&&v===y)), 'Invalid saved native field cells')
+      check(field.dugAssetId!==field.wetAssetId&&[field.dugAssetId,field.wetAssetId].every(id=>{
+        const tile=p.assets[id]
+        return a.references.includes(id)&&tile?.width===32&&tile?.height===32&&tile.frames.length===1&&!tile.atlasId&&!tile.tileset&&!tile.sceneStage&&!tile.styleFamily
+      }), 'Missing or invalid saved native field tile references')
+      const views=p.assets[player.assetId]?.directionSet?.members
+      check(views&&Object.keys(views).length===8&&Object.values(views).every(id=>p.assets[id]&&a.references.includes(id)), 'Missing saved native field actor references')
+      for(const direction of ['down','right']){
+        const view=p.assets[views[direction]]
+        check(['dig','water'].every(tag=>view.clips?.some(c=>c.tag===tag&&c.direction===direction&&!c.loop)), 'Missing saved native field action clips')
       }
     }
     if(a.sceneStage?.pathOverlay){
@@ -347,6 +364,11 @@ register(
     p.id = uid()
     if (o.name) p.name = o.name
     for (const a of Object.values(p.assets)) a.projectId = p.id
+    // Field scenes opt into a runtime state contract backed by exact raster and
+    // animation contact geometry. Recheck imported blobs before the new
+    // project is saved; legacy files avoid this additional rendering.
+    for(const a of Object.values(p.assets))if(a.sceneStage?.player?.field!==undefined)
+      prepareSceneStage({p,store:c.store},{assetId:a.id})
     c.store.save(p, null, 'Import project file')
     c.p = p
     return { id: p.id, name: p.name }

@@ -1151,7 +1151,328 @@ func finish_player_carry() -> void:
 `
 }
 
-export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = false, animatedPlayer = false, explicitWalkSpeed = false, explicitWalkProjectionY = false, eightDirections = false, explicitRunSpeed = false, explicitPropAnchors = false, multiPropFootprints = false, extendedPropFootprints = false, nativeCarry = false, directionalCarry = false } = {}) {
+// The reviewed field pilot is independently opted in. E/R drive authored
+// one-shots, and only their native contact event changes an eligible cell.
+// Existing carry and ordinary scene generators never get these replacements.
+function withNativeField(base) {
+  const fieldRuntime=base
+    .replace('var player_sound_events := 0', `var player_sound_events := 0
+const FIELD_FACINGS := [&"down", &"right"]
+var field_active := false
+var field_action: StringName = &""
+var field_action_facing: StringName = &"down"
+var field_target := Vector2i(-1, -1)
+var field_anchor := Vector2i.ZERO
+var field_last_frame := -1
+var field_applied := false
+var field_cells := {}
+var field_overlays := {}
+var field_profiles := {}
+var field_layer: Node2D
+var field_dug_texture: Texture2D
+var field_wet_texture: Texture2D`)
+    .replace('    get_window().size = Vector2i(bounds)', `    if not set_player_field(data.get("player")):
+        return fail("Invalid native field pilot.")
+    get_window().size = Vector2i(bounds)`)
+    .replace(/        for tag in (\[&"idle", &"walk", (?:&"run", )?&"dig", &"mine"\]):/, `        var tags := $1
+        if facing in FIELD_FACINGS:
+            tags.append_array([&"field-dig", &"field-water"])
+        for tag: StringName in tags:`)
+    .replace('    if player_digging or player_sprite == null or not player_directional:', '    if field_active or player_digging or player_sprite == null or not player_directional:')
+    .replace('        if key in [KEY_E, KEY_Q] and start_player_dig(&"mine" if key == KEY_Q else &"dig"):', '        if key == KEY_Q and start_player_dig(&"mine"):')
+    .replace(`    if player_digging:
+        player.velocity = Vector2.ZERO
+        return
+    var last := player.position`, `    var field_dig_input := Input.is_action_just_pressed(&"spriteforge_field_dig")
+    var field_water_input := Input.is_action_just_pressed(&"spriteforge_field_water")
+    # Concurrent movement and action is ambiguous; ordinary movement
+    # still proceeds, but no field target is inferred in that tick.
+    if field_dig_input != field_water_input and direction.is_zero_approx() and not field_active and not player_digging:
+        start_player_field(&"dig" if field_dig_input else &"water")
+    if player_digging or field_active:
+        player.velocity = Vector2.ZERO
+        return
+    var last := player.position`)
+  if(!fieldRuntime.includes('if facing in FIELD_FACINGS:') || !fieldRuntime.includes('if player_digging or field_active:') || !fieldRuntime.includes('if key == KEY_Q and start_player_dig')) throw new Error('Cannot attach reviewed native field runtime')
+  return fieldRuntime+`
+func field_int_point(value: Variant) -> bool:
+    return point(value) and integer(value[0]) and integer(value[1])
+
+func field_sprite_overlaps(sprite: Sprite2D, cell: Vector2i) -> bool:
+    var art := sprite.texture.get_image()
+    if art == null:
+        return true
+    var top_left := sprite.position + sprite.offset
+    var origin := Vector2i(floori(top_left.x), floori(top_left.y))
+    var overlap := Rect2i(origin, art.get_size()).intersection(Rect2i(cell * TILE, Vector2i(TILE,TILE)))
+    for y in range(overlap.position.y, overlap.end.y):
+        for x in range(overlap.position.x, overlap.end.x):
+            if art.get_pixel(x - origin.x, y - origin.y).a > 0:
+                return true
+    return false
+
+func field_tile_metadata(tiles: Array, tile_id: Variant) -> Dictionary:
+    if not integer(tile_id):
+        return {}
+    var result := {}
+    for tile: Variant in tiles:
+        if tile is Dictionary and tile.get("id") == tile_id:
+            if not result.is_empty():
+                return {}
+            result = tile
+    return result
+
+func field_soil_tile(map: Dictionary, tileset: Dictionary, cell: Vector2i, full_mask: int) -> Dictionary:
+    if cell.x <= 0 or cell.y <= 0 or cell.x >= map.width - 1 or cell.y >= map.height - 1:
+        return {}
+    for y in range(cell.y - 1, cell.y + 2):
+        for x in range(cell.x - 1, cell.x + 2):
+            if map.grid[y][x] != "1":
+                return {}
+    var tile := field_tile_metadata(tileset.tiles, map.cells[cell.y * int(map.width) + cell.x])
+    if tile.is_empty() or tile.get("material") != "soil" or tile.get("mask") != full_mask or not integer(tile.get("col")) or not integer(tile.get("row")):
+        return {}
+    var terrain := get_node_or_null("Terrain") as TileMapLayer
+    if terrain == null or terrain.get_cell_atlas_coords(cell) != Vector2i(tile.col, tile.row):
+        return {}
+    return tile
+
+func field_art_matches(terrain: Image, dug: Image, wet: Image, cell: Vector2i) -> bool:
+    var changed_dug := false
+    var changed_wet := false
+    var changed_states := false
+    for y in range(TILE):
+        for x in range(TILE):
+            var base_color := terrain.get_pixelv(cell * TILE + Vector2i(x,y))
+            var d := dug.get_pixel(x,y)
+            var w := wet.get_pixel(x,y)
+            if base_color.a != 1.0 or d.a not in [0.0,1.0] or w.a not in [0.0,1.0]:
+                return false
+            var composed_dug := base_color if d.a == 0.0 else d
+            var composed_wet := base_color if w.a == 0.0 else w
+            if x < 4 or y < 4 or x >= TILE - 4 or y >= TILE - 4:
+                if composed_dug != base_color or composed_wet != base_color:
+                    return false
+            changed_dug = changed_dug or composed_dug != base_color
+            changed_wet = changed_wet or composed_wet != base_color
+            changed_states = changed_states or composed_dug != composed_wet
+    return changed_dug and changed_wet and changed_states
+
+func set_player_field(spec: Variant) -> bool:
+    if not spec is Dictionary or spec.get("directionMode") != "eight" or not player_directional or player_sprite == null or spec.get("carry") != null or not number(spec.get("walkSpeed")) or not number(spec.get("walkProjectionY")) or spec.get("width") != TILE or spec.get("height") != TILE:
+        return false
+    var field: Variant = spec.get("field")
+    if not field is Dictionary or field.get("mode") != "down-right" or field.get("dugImage") != "field-dug.png" or field.get("wetImage") != "field-wet.png":
+        return false
+    if not field_int_point(spec.get("anchor")):
+        return false
+    var cells: Variant = field.get("cells")
+    if not cells is Array or cells.is_empty() or cells.size() > 64:
+        return false
+    var map: Variant = read_json("res://map.json")
+    var tileset: Variant = read_json("res://tileset.json")
+    if not map is Dictionary or not tileset is Dictionary or map.get("schemaVersion") != 1 or tileset.get("schemaVersion") != 1 or map.get("tileSize") != TILE or tileset.get("tileSize") != TILE:
+        return false
+    if map.get("width") != int(bounds.x) / TILE or map.get("height") != int(bounds.y) / TILE or not map.get("grid") is Array or map.grid.size() != map.height or not map.get("cells") is Array or map.cells.size() != map.width * map.height:
+        return false
+    for row: Variant in map.grid:
+        if not row is String or row.length() != map.width:
+            return false
+        for x in range(row.length()):
+            if row[x] not in ["0","1"]:
+                return false
+    var recipe: Variant = tileset.get("recipe")
+    if not recipe is Dictionary or recipe.get("foreground") != "soil" or recipe.get("background") != "grass" or not tileset.get("tiles") is Array or not tileset.get("lookup") is Array or tileset.lookup.size() < 256:
+        return false
+    var full := field_tile_metadata(tileset.tiles, tileset.lookup[255])
+    if full.is_empty() or full.get("material") != "soil" or not integer(full.get("mask")):
+        return false
+    var full_mask := int(full.mask)
+    if (tileset.get("system") == "blob47" and full_mask != 255) or (tileset.get("system") == "edge16" and full_mask != 15) or tileset.get("system") not in ["blob47","edge16"]:
+        return false
+    for raw: Variant in cells:
+        if not cell_inside(raw, int(bounds.x) / TILE, int(bounds.y) / TILE):
+            return false
+        var cell := Vector2i(raw[0], raw[1])
+        if field_cells.has(cell) or field_soil_tile(map,tileset,cell,full_mask).is_empty():
+            return false
+        var tile_box := Rect2(Vector2(cell * TILE), Vector2(TILE, TILE))
+        for entry in blockers:
+            if tile_box.intersects(entry.rect):
+                return false
+        for sprite: Sprite2D in props:
+            var origin := sprite.position + sprite.offset
+            var prop_box := Rect2(Vector2(floorf(origin.x),floorf(origin.y)),sprite.texture.get_size())
+            if tile_box.intersects(prop_box):
+                return false
+        var path := get_node_or_null("ContinuousPathOverlay") as Sprite2D
+        if path != null and field_sprite_overlaps(path,cell):
+            return false
+        field_cells[cell] = &"bare"
+    var dug := load_png("res://field-dug.png")
+    var wet := load_png("res://field-wet.png")
+    if dug == null or wet == null or dug.get_size() != Vector2i(TILE,TILE) or wet.get_size() != Vector2i(TILE,TILE) or dug.get_used_rect().size == Vector2i.ZERO or wet.get_used_rect().size == Vector2i.ZERO:
+        return false
+    var terrain := load_png("res://terrain.png")
+    if terrain == null or terrain.get_size() != Vector2i(bounds):
+        return false
+    for cell: Vector2i in field_cells:
+        if not field_art_matches(terrain,dug,wet,cell):
+            return false
+    field_dug_texture = ImageTexture.create_from_image(dug)
+    field_wet_texture = ImageTexture.create_from_image(wet)
+    var views: Variant = field.get("views")
+    if not views is Dictionary or views.size() != FIELD_FACINGS.size():
+        return false
+    for facing: StringName in spec.views:
+        if facing in FIELD_FACINGS:
+            continue
+        if spec.views[facing].has("field-dig") or spec.views[facing].has("field-water"):
+            return false
+    var actor_anchor := Vector2i(spec.anchor[0],spec.anchor[1])
+    var actor_rect := Rect2i(Vector2i.ZERO,Vector2i(spec.width,spec.height))
+    for facing: StringName in FIELD_FACINGS:
+        var profile: Variant = views.get(facing)
+        if not profile is Dictionary or profile.size() != 2:
+            return false
+        field_profiles[facing] = {}
+        for action: StringName in [&"dig", &"water"]:
+            var offsets: Variant = profile.get(action)
+            if not offsets is Array or offsets.is_empty() or offsets.size() > 128:
+                return false
+            var contacts: Array[Vector2i] = []
+            for raw: Variant in offsets:
+                if not field_int_point(raw):
+                    return false
+                var offset := Vector2i(raw[0],raw[1])
+                if not actor_rect.has_point(actor_anchor + offset) or contacts.has(offset) or offset.y < 0 or (facing == &"down" and offset.y <= 0) or (facing == &"right" and offset.x <= 0):
+                    return false
+                contacts.append(offset)
+            var tag := StringName("field-" + String(action))
+            var animation := player_animation_name(facing, tag)
+            var order: Variant = spec.views[facing].get(tag)
+            if not order is Array or order.size() < 3 or order.size() > 32 or not player_sprite.sprite_frames.has_animation(animation):
+                return false
+            var expected := "dig_ground" if action == &"dig" else "pour"
+            var seen := false
+            for index in range(order.size()):
+                var frame: Variant = order[index]
+                if not frame is Dictionary or frame.get("sound") != null or not integer(frame.get("duration")) or frame.duration < 10 or frame.duration > 60000:
+                    return false
+                var event: Variant = frame.get("event", "")
+                if event == null:
+                    event = ""
+                if not event is String:
+                    return false
+                if not event.is_empty():
+                    if seen or event != expected or index == 0 or index == order.size() - 1:
+                        return false
+                    seen = true
+            if not seen:
+                return false
+            field_profiles[facing][action] = contacts
+
+    # Independent mutable overlay plane. Existing terrain/continuous paths
+    # and y-sorted world props/player are not reparented or edited.
+    field_layer = Node2D.new()
+    field_layer.name = "NativeFieldOverlay"
+    add_child(field_layer)
+    move_child(field_layer, world.get_index())
+    if not InputMap.has_action(&"spriteforge_field_dig"):
+        InputMap.add_action(&"spriteforge_field_dig")
+        var dig_key := InputEventKey.new()
+        dig_key.physical_keycode = KEY_E
+        InputMap.action_add_event(&"spriteforge_field_dig", dig_key)
+    if not InputMap.has_action(&"spriteforge_field_water"):
+        InputMap.add_action(&"spriteforge_field_water")
+        var water_key := InputEventKey.new()
+        water_key.physical_keycode = KEY_R
+        InputMap.action_add_event(&"spriteforge_field_water", water_key)
+    player_sprite.frame_changed.connect(report_player_field_frame)
+    player_sprite.animation_finished.connect(finish_player_field)
+    return true
+
+func field_cell_for(facing: StringName, action: StringName) -> Vector2i:
+    if not field_profiles.has(facing) or not field_profiles[facing].has(action):
+        return Vector2i(-1,-1)
+    var anchor := Vector2i(player.position.round())
+    var target := Vector2i(-1,-1)
+    var first := true
+    for offset: Vector2i in field_profiles[facing][action]:
+        var contact := anchor + offset
+        var tile := Vector2i(floori(float(contact.x) / TILE), floori(float(contact.y) / TILE))
+        if first:
+            target = tile
+            first = false
+        elif tile != target:
+            return Vector2i(-1,-1)
+    return target
+
+func start_player_field(action: StringName) -> bool:
+    if field_active or player_digging or player_sprite == null or not field_profiles.has(player_facing) or action not in [&"dig", &"water"]:
+        return false
+    var target := field_cell_for(player_facing, action)
+    var expected: StringName = &"bare" if action == &"dig" else &"dug"
+    if field_cells.get(target, &"") != expected:
+        return false
+    field_action = action
+    field_action_facing = player_facing
+    field_target = target
+    field_anchor = Vector2i(player.position.round())
+    field_last_frame = -1
+    field_applied = false
+    field_active = true
+    player.velocity = Vector2.ZERO
+    player_sprite.play(player_animation_name(field_action_facing, StringName("field-" + String(action))))
+    report_player_field_frame()
+    return true
+
+func report_player_field_frame() -> void:
+    if not field_active or player_sprite == null:
+        return
+    var clip := StringName("field-" + String(field_action))
+    if player_sprite.animation != player_animation_name(field_action_facing, clip):
+        return
+    var current := player_sprite.frame
+    if current <= field_last_frame:
+        return
+    for index in range(field_last_frame + 1, current + 1):
+        var event: String = player_events.get(player_sprite.animation, {}).get(index, "")
+        if event.is_empty():
+            continue
+        var expected: String = "dig_ground" if field_action == &"dig" else "pour"
+        if field_applied or event != expected:
+            return fail("Unexpected native field event.")
+        var previous: StringName = &"bare" if field_action == &"dig" else &"dug"
+        if Vector2i(player.position.round()) != field_anchor or field_cell_for(field_action_facing, field_action) != field_target or field_cells.get(field_target, &"") != previous:
+            return fail("Native field target changed before authored contact.")
+        var mark: Sprite2D = field_overlays.get(field_target)
+        if mark == null:
+            mark = Sprite2D.new()
+            mark.name = "Field_%d_%d" % [field_target.x, field_target.y]
+            mark.centered = false
+            mark.position = Vector2(field_target * TILE)
+            field_layer.add_child(mark)
+            field_overlays[field_target] = mark
+        mark.texture = field_dug_texture if field_action == &"dig" else field_wet_texture
+        field_cells[field_target] = &"dug" if field_action == &"dig" else &"wet"
+        field_applied = true
+        player_frame_event.emit(event, field_action_facing, clip, index)
+    field_last_frame = current
+
+func finish_player_field() -> void:
+    if not field_active:
+        return
+    report_player_field_frame()
+    if not field_applied:
+        return fail("Native field clip ended without authored contact.")
+    player_facing = field_action_facing
+    field_active = false
+    player_sprite.play(player_animation_name(field_action_facing, &"idle"))
+`
+}
+
+export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = false, animatedPlayer = false, explicitWalkSpeed = false, explicitWalkProjectionY = false, eightDirections = false, explicitRunSpeed = false, explicitPropAnchors = false, multiPropFootprints = false, extendedPropFootprints = false, nativeCarry = false, directionalCarry = false, nativeField = false } = {}) {
   const legacy = nativeTerrain ? nativeScript : script
   const anchored = explicitPropAnchors ? withPropAnchors(legacy) : legacy
   const collisionBase = multiPropFootprints ? withPropFootprints(anchored,extendedPropFootprints) : anchored
@@ -1250,9 +1571,11 @@ export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = fa
   if(nativeCarry && (!animatedPlayer || !explicitPropAnchors || !eightDirections || !explicitWalkSpeed || !explicitWalkProjectionY)) throw new Error('Native carry requires an eight-direction library player, explicit speed/projection and reviewed prop anchors')
   if(directionalCarry && !nativeCarry) throw new Error('Directional carry requires the native carry runtime')
   const carryRuntime=directionalCarry?withDirectionalCarry(runRuntime,explicitWalkProjectionY):nativeCarry?withNativeCarry(runRuntime,explicitWalkProjectionY):runRuntime
+  if(nativeField && (!nativeTerrain || !animatedPlayer || !eightDirections || !explicitWalkSpeed || !explicitWalkProjectionY || nativeCarry)) throw new Error('Native field requires editable terrain and an eight-direction library player with explicit speed/projection and without native carry')
+  const fieldRuntime=nativeField?withNativeField(carryRuntime):carryRuntime
   return {
     'project.godot': project,
     'scene-main.tscn': nativeTerrain ? nativeScene : scene,
-    'scene-main.gd': carryRuntime,
+    'scene-main.gd': fieldRuntime,
   }
 }

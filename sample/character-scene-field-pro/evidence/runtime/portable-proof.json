@@ -1,0 +1,39 @@
+{
+  "sourceHash": "ee7282b2e66d95f620dc188926b32a418c0046228613ad8e139e532637ebea51",
+  "portableReopenExact": true,
+  "sourceUnchanged": true,
+  "rejected": [
+    {
+      "name": "missing overlay reference",
+      "error": "Missing or invalid saved native field tile references"
+    },
+    {
+      "name": "wrong soil terrain",
+      "error": "Native field requires a full interior soil cell, not a transition or map edge"
+    },
+    {
+      "name": "duplicate field target",
+      "error": "Invalid saved native field cells"
+    },
+    {
+      "name": "wrong dimensions",
+      "error": "Missing or invalid saved native field tile references"
+    },
+    {
+      "name": "invalid actor mode",
+      "error": "Invalid saved native field player configuration"
+    },
+    {
+      "name": "same state asset",
+      "error": "Missing or invalid saved native field tile references"
+    },
+    {
+      "name": "blocked field cell",
+      "error": "Invalid saved native field cells"
+    },
+    {
+      "name": "missing event",
+      "error": "Native field needs exact once-only dig_ground inside down dig clip"
+    }
+  ]
+}

@@ -60,7 +60,14 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     '<label class="control">' + label('Carry directions') + '<select name="stageCarryMode" aria-label="' + label('Carry directions') + '"><option value="">' + label('Front only') + '</option><option value="three">' + label('Front, left and right') + '</option></select></label>' +
     '<label class="control">' + label('Carry object') + '<select name="stageCarryProp" aria-label="' + label('Carry object') + '"></select></label>' +
     '<label class="control">' + label('Carry speed (px/s)') + '<input name="stageCarrySpeed" type="number" min="1" max="512" step="any" aria-label="' + label('Carry speed (px/s)') + '"></label>' +
-    '<p id="stage-carry-hint" class="muted" role="status"></p></details></div>' +
+    '<p id="stage-carry-hint" class="muted" role="status"></p></details>' +
+    '<details id="stage-field-control" hidden><summary>' + label('Native field action pilot') + '</summary>' +
+    '<p class="muted">' + label('Face down or right on nominated soil cells. E digs; R waters. Carry must be disabled. Changes happen at the authored contact frame only.') + '</p>' +
+    '<div class="split" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))"><label class="control">' + label('Dug soil tile') + '<select name="stageFieldDug" aria-label="' + label('Dug soil tile') + '"></select></label>' +
+    '<label class="control">' + label('Wet soil tile') + '<select name="stageFieldWet" aria-label="' + label('Wet soil tile') + '"></select></label></div>' +
+    '<label class="control">' + label('Field cells (column,row; one-based)') + '<input name="stageFieldCells" placeholder="4,6; 5,6" maxlength="400" autocomplete="off"></label>' +
+    '<p class="muted">' + label('Use semicolons between cells. Only unobstructed, complete soil tiles are valid. Preview checks compatibility.') + '</p>' +
+    '<div class="row" style="display:flex;flex-wrap:wrap;gap:8px">' + btn('applyField','Apply field configuration') + btn('clearField','Disable field actions') + '</div><p id="stage-field-hint" class="muted" role="status"></p></details></div>' +
     '<label class="toggle"><input type="checkbox" name="stageCollision">' + label('Add collision to new props') + '</label>' +
     '<p id="stage-building-collision-hint" class="muted" hidden></p>' +
     '<label class="control">' + label('Placed prop') + '<select name="placedProp" aria-label="' + label('Placed prop') + '"></select></label>' +
@@ -337,6 +344,25 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     $('#stage-carry-mode-help').textContent=t(scene?.player?.carry?.mode==='three'?'Press F at the exact approach point. Carry down, left or right. Put down to change the world object orientation; only that orientation can pick it up again.':'Choose a placed, non-colliding prop matching the authored held object. Press F to pick it up or put it down. This pilot carries only while facing down.')
     $('#stage-carry-hint').textContent=t(carryRequirements?'The selected prop must exactly match the authored crate. The preview validates this.':'Carry needs eight directions, the sprite anchor, walk speed and vertical walk scale.')
 
+    const field = scene?.player?.field
+    const fieldReady = ['down','right'].every(d => ['dig','water'].every(tag=>actorEight?.[d]?.asset?.clips?.some(c=>c.tag===tag&&c.direction===d)))
+    const fieldRequirements=fieldReady&&wantsEight&&scene?.player?.anchorMode==='authored'&&Number.isFinite(scene.player.walkSpeed)&&Number.isFinite(scene.player.walkProjectionY)&&!carryConfigured
+    $('#stage-field-control').hidden=!scene?.player||(!fieldReady&&!field)
+    const fieldTiles=library.filter(a=>a.width===32&&a.height===32&&a.frames?.length===1&&!a.atlasId&&!a.tileset&&!a.sceneStage&&!a.styleFamily)
+    for(const [el,value] of [[f.stageFieldDug,field?.dugAssetId],[f.stageFieldWet,field?.wetAssetId]]){
+      const previous=el.value||value||''
+      const options=[new Option(t('Choose a soil tile'),''),...fieldTiles.map(a=>new Option(a.name,a.id))]
+      if(value&&!fieldTiles.some(a=>a.id===value))options.push(new Option(assetName(value),value))
+      el.replaceChildren(...options)
+      el.value=previous
+      el.disabled=busy||!fieldRequirements
+    }
+    f.stageFieldCells.disabled=busy||!fieldRequirements
+    for(const key of ['applyField','clearField'])Object.assign($('[data-stage='+key+']').style,{flex:'1 1 160px',minWidth:'0',whiteSpace:'normal',minHeight:'44px'})
+    $('[data-stage=applyField]').disabled=busy||!fieldRequirements
+    $('[data-stage=clearField]').disabled=busy||!field
+    f.stageCarryProp.disabled ||= !!field
+    $('#stage-field-hint').textContent=t(field?'Field configuration active; preview validates named cells and soil tiles.':fieldRequirements?'Select two native 32 px soil tiles and nominate field cells.':'Field needs a supported actor, authored anchor, explicit movement and no carry.')
     const actorViews = actor ? (wantsEight?actorEight:scenePlayerViews(actor,byId)) : null
     $('#stage-directions-control').hidden=!scene?.player||(!wantsEight&&!actorEight&&Object.keys(actor?.directionSet?.members??{}).length!==8)
     f.stageDirectionMode.disabled=busy||!scene?.player
@@ -427,12 +453,14 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
       if (spawn) c.dataset.spawn = ''
       if (hit) c.dataset.blocked = ''
       if (list.some(({ i }) => String(i) === selectedIndex)) c.dataset.selected = ''
-      const suffix = [...(spawn ? [t('Player spawn')] : []), ...(hit ? [t('Blocked cell')] : []),
+      const fieldCell=scene.player?.field?.cells.some(([a,b])=>a===x&&b===y)
+      if(fieldCell)c.style.boxShadow='inset 0 0 0 2px #e6c873'
+      const suffix = [...(fieldCell?[t('Field plot')]:[]), ...(spawn ? [t('Player spawn')] : []), ...(hit ? [t('Blocked cell')] : []),
         ...list.map(({ p }) => assetName(p.assetId))].join(', ')
       const name = t('Column {column}, row {row}', { column: x + 1, row: y + 1 })
       c.setAttribute('aria-label', suffix ? name + ' · ' + suffix : name)
       c.title = c.getAttribute('aria-label')
-      c.textContent = spawn ? '●' : hit ? '×' : list.length ? '·' : ''
+      c.textContent = spawn ? '●' : hit ? '×' : fieldCell ? '◇' : list.length ? '·' : ''
       cells.append(c)
     }
     for (const p of scene.props) for(const box of p.collisionFootprints??(p.collision?[{...p.collision,dx:0,dy:0}]:[])) {
@@ -600,6 +628,11 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     f.stageAuthoredAnchor.checked=scene?.player?.anchorMode==='authored'
     f.stageCarrySpeed.value=scene?.player?.carry?.carrySpeed??''
     if(scene?.player?.carry)$('#stage-carry-control').open=true
+    const field=scene?.player?.field
+    f.stageFieldDug.value=field?.dugAssetId??''
+    f.stageFieldWet.value=field?.wetAssetId??''
+    f.stageFieldCells.value=field?.cells.map(([x,y])=>(x+1)+','+(y+1)).join('; ')??''
+    if(field)$('#stage-field-control').open=true
   }
   function chooseMap(id) {
     const map = maps.find(a => a.id === id)
@@ -609,7 +642,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     editingId = undefined
     f.stageName.value = t('New scene')
     const player = scene?.player ? structuredClone(scene.player) : undefined
-    if(player)delete player.carry // A new map has no selected world prop.
+    if(player){delete player.carry;delete player.field} // New map has no selected world prop or field.
     scene = { ...(player ? { player } : {}), mapId: id, spawn: [Math.floor(map.grid[0].length / 2), Math.floor(map.grid.length / 2)], props: [], blocked: [] }
     board.replaceChildren()
     syncActor()
@@ -701,12 +734,12 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     }
     if(event.target===f.stageDirectionMode&&scene?.player){
       if(f.stageDirectionMode.value==='eight')scene.player.directionMode='eight'
-      else {delete scene.player.directionMode;delete scene.player.runSpeed;delete scene.player.carry;f.stageRunSpeed.value='';f.stageCarrySpeed.value=''}
+      else {delete scene.player.directionMode;delete scene.player.runSpeed;delete scene.player.carry;delete scene.player.field;f.stageRunSpeed.value='';f.stageCarrySpeed.value=''}
       schedule()
     }
     if(event.target===f.stageAuthoredAnchor&&scene?.player){
       if(f.stageAuthoredAnchor.checked)scene.player.anchorMode='authored'
-      else {delete scene.player.anchorMode;delete scene.player.carry;f.stageCarrySpeed.value=''}
+      else {delete scene.player.anchorMode;delete scene.player.carry;delete scene.player.field;f.stageCarrySpeed.value=''}
       schedule()
     }
     if (event.target === f.stageActor && scene) {
@@ -761,6 +794,15 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     }
     if (button?.dataset.applySceneStyle && state()) return applySceneStyle(button.dataset.applySceneStyle)
     const key = button?.dataset.stage
+    if(key==='clearField'&&scene?.player){delete scene.player.field;f.stageFieldCells.value='';schedule();return}
+    if(key==='applyField'&&scene?.player&&!scene.player.carry){
+      const raw=f.stageFieldCells.value.trim()
+      if(!/^\d+\s*,\s*\d+(?:\s*;\s*\d+\s*,\s*\d+)*$/.test(raw)||!f.stageFieldDug.value||!f.stageFieldWet.value)
+        return error(Error(t('Choose both soil tiles and enter valid one-based cell coordinates.')))
+      const cells=raw.split(';').map(pair=>pair.split(',').map(v=>Number(v)-1))
+      scene.player.field={mode:'down-right',cells,dugAssetId:f.stageFieldDug.value,wetAssetId:f.stageFieldWet.value}
+      schedule();return
+    }
     if(key==='brushAddMember'){
       const a=availableLibrary().find(a=>a.id===f.brushLibraryAsset.value)
       if(!a||libraryMembers.some(m=>m.assetId===a.id)||libraryMembers.length>=8)return

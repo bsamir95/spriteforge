@@ -14,6 +14,7 @@ import { styleFamilyRaster } from './style-family.js'
 import {maxBuildingFootprints,maxSceneFootprints,extendedFootprints,validateExtendedBuildingProp} from './building-scene-placement.js'
 import {scenePathOverlaySchema,prepareScenePathOverlay} from './scene-path-overlay.js'
 import {sceneCarrySchema,prepareNativeCarry} from './scene-carry.js'
+import {sceneFieldSchema,prepareNativeField} from './scene-field.js'
 
 const tileSize = 32
 const stageSize = 32
@@ -28,7 +29,7 @@ export const sceneSchema = z.strictObject({
   pathOverlay: scenePathOverlaySchema.optional(),
   spawn: cell,
   style: styleId.optional(),
-  player: z.strictObject({ assetId: id, walkSpeed: z.number().min(1).max(512).optional(), runSpeed: z.number().min(1).max(512).optional(), walkProjectionY: z.number().min(0.25).max(1).optional(), directionMode:z.literal('eight').optional(), anchorMode:z.literal('authored').optional(), carry:sceneCarrySchema.optional() }).optional(),
+  player: z.strictObject({ assetId: id, walkSpeed: z.number().min(1).max(512).optional(), runSpeed: z.number().min(1).max(512).optional(), walkProjectionY: z.number().min(0.25).max(1).optional(), directionMode:z.literal('eight').optional(), anchorMode:z.literal('authored').optional(), carry:sceneCarrySchema.optional(), field:sceneFieldSchema.optional() }).optional(),
   props: z.array(z.strictObject({ assetId: id, x: point, y: point, style: styleId.optional(), collision: collisionSpec.optional(), collisionFootprints:z.array(footprintSpec).min(1).max(maxBuildingFootprints).optional(), anchor: z.tuple([int(0,256),int(0,256)]).optional() })).max(32),
   blocked: z.array(cell).max(stageSize ** 2),
 })
@@ -116,7 +117,7 @@ function exportPlayer(ctx, player) {
       })])),
     ]))
     const {idle,walk} = exported.down
-    return {actor:{width:asset.width,height:asset.height,anchor,...speed,...(directionMode==='eight'?{directionMode}:{}),clips:{idle,walk,...(runSpeed===undefined?{}:{run:exported.down.run})},views:exported,...(player.carry?{carry:player.carry.manifest}:{})},playerFrames,playerAudio}
+    return {actor:{width:asset.width,height:asset.height,anchor,...speed,...(directionMode==='eight'?{directionMode}:{}),clips:{idle,walk,...(runSpeed===undefined?{}:{run:exported.down.run})},views:exported,...(player.carry?{carry:player.carry.manifest}:{}),...(player.field?{field:player.field.manifest}:{})},playerFrames,playerAudio}
   }
   const clips = Object.fromEntries(Object.entries(orders).map(([state, indices]) => [state, indices.map(index => {
     const image = 'player-' + index + '.png'
@@ -166,6 +167,7 @@ export function prepareSceneStage(ctx, o) {
   const saved = o.assetId ? findAsset(p,o.assetId) : null
   check(!saved || saved.sceneStage, 'Choose a saved scene stage')
   const scene = sceneSchema.parse(saved ? saved.sceneStage : o.scene)
+  check(!(scene.player?.field&&scene.player?.carry),'Native field and native carry are mutually exclusive pilots')
   const map = findAsset(p,scene.mapId)
   check(map.atlasId && map.tileSize === tileSize && Array.isArray(map.grid) && map.grid.length,
     'Choose a linked 32px tilemap from Tileset Creator')
@@ -191,6 +193,8 @@ export function prepareSceneStage(ctx, o) {
   const player=preparePlayer(ctx,scene.player)
   const carry=prepareNativeCarry(ctx,scene,player,props,width,height)
   if(carry) player.carry=carry
+  const field=scene.player?.field?prepareNativeField(ctx,scene,player,props,terrain,pathOverlay,linkedTerrainExport(ctx,map,terrain)):undefined
+  if(field) player.field=field
   const drawn=props.map(({x,y,raster,anchor})=>({x,y,raster,anchor:anchor??[raster.w/2,raster.h]}))
   if (player) drawn.push({x:playerX,y:playerY,raster:player.still,anchor:player.anchor})
   const preview=blit(bitmap(width,height),terrain)
@@ -257,7 +261,7 @@ register('scene.stage.save','Save a new scene, or explicitly update a saved scen
     check(!o.replaceAssetId || (o.scene && !o.assetId),'Pass a scene draft to update a saved scene')
     const p=prepareSceneStage(ctx,o)
     const actors = p.player?.views ? Object.values(p.player.views).map(({asset})=>asset.id) : p.scene.player ? [p.scene.player.assetId] : []
-    const references=[...new Set([p.scene.mapId,...p.scene.props.map(prop=>prop.assetId),...(p.scene.pathOverlay?[p.scene.pathOverlay.assetId]:[]),...actors])]
+    const references=[...new Set([p.scene.mapId,...p.scene.props.map(prop=>prop.assetId),...(p.scene.pathOverlay?[p.scene.pathOverlay.assetId]:[]),...(p.scene.player?.field?[p.scene.player.field.dugAssetId,p.scene.player.field.wetAssetId]:[]),...actors])]
     const meta={sceneStage:p.scene,references,tileSize}
     if(o.replaceAssetId){
       const target=findAsset(ctx.p,o.replaceAssetId)
@@ -284,7 +288,7 @@ register('scene.stage.export','Export a playable Godot 4 project or an offline P
   {...fields,target:z.enum(['godot','phaser']).default('godot')},example,(ctx,o) => {
     const p=prepareSceneStage(ctx,o)
     const terrain=png(p.terrain)
-    const editable=linkedTerrainExport(ctx,p.map,p.terrain)
+    const editable=p.player?.field?.terrainExport??linkedTerrainExport(ctx,p.map,p.terrain)
     const terrainMode=editable ? 'tilemap' : 'image'
     if (o.target === 'phaser')
       check(editable, 'Phaser export needs a map saved in Tileset Creator. Save or import a 32px map there first.')
@@ -295,6 +299,7 @@ register('scene.stage.export','Export a playable Godot 4 project or an offline P
       return {...info,width:raster.w,height:raster.h,sha256:digest(bytes)}
     })
     if(p.player?.carry?.manifest.mode==='three')for(const [image,raster] of Object.entries(p.player.carry.groundImages))files[image]=png(raster)
+    if(p.player?.field)for(const [image,raster] of Object.entries(p.player.field.groundImages))files[image]=png(raster)
     const overlayBytes=p.pathOverlay?png(p.pathOverlay.raster):null
     const overlayInfo=p.pathOverlay?{image:p.pathOverlay.image,width:p.width,height:p.height,sha256:digest(overlayBytes)}:null
     const { actor, playerFrames, playerAudio }=exportPlayer(ctx,p.player)
@@ -315,7 +320,7 @@ register('scene.stage.export','Export a playable Godot 4 project or an offline P
       }
       Object.assign(entries,files,playerFrames,playerAudio)
       entries['scene.json']=jsonFile(manifest)
-      for (const [name,contents] of Object.entries(sceneGodotProjectFiles({ nativeTerrain: !!editable, pathOverlay:!!overlayInfo, animatedPlayer: !!actor, explicitWalkSpeed: actor?.walkSpeed!==undefined, explicitWalkProjectionY: actor?.walkProjectionY!==undefined, eightDirections:actor?.directionMode==='eight', explicitRunSpeed:actor?.runSpeed!==undefined, nativeCarry:!!actor?.carry, directionalCarry:actor?.carry?.mode==='three', explicitPropAnchors: props.some(prop=>prop.anchor), multiPropFootprints:props.some(prop=>prop.collisionFootprints), extendedPropFootprints:props.some(prop=>extendedFootprints(prop.collisionFootprints)) }))) entries[name]=Buffer.from(contents,'utf8')
+      for (const [name,contents] of Object.entries(sceneGodotProjectFiles({ nativeTerrain: !!editable, pathOverlay:!!overlayInfo, animatedPlayer: !!actor, explicitWalkSpeed: actor?.walkSpeed!==undefined, explicitWalkProjectionY: actor?.walkProjectionY!==undefined, eightDirections:actor?.directionMode==='eight', explicitRunSpeed:actor?.runSpeed!==undefined, nativeCarry:!!actor?.carry, directionalCarry:actor?.carry?.mode==='three', nativeField:!!actor?.field, explicitPropAnchors: props.some(prop=>prop.anchor), multiPropFootprints:props.some(prop=>prop.collisionFootprints), extendedPropFootprints:props.some(prop=>extendedFootprints(prop.collisionFootprints)) }))) entries[name]=Buffer.from(contents,'utf8')
     }
     const archive=zip(entries,{mtime:new Date(2000,0,1)})
     return {...publicResult(p),target:o.target,terrainMode,data:archive.toString('base64'),mimeType:'application/zip',

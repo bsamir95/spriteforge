@@ -1,0 +1,273 @@
+{
+  "actualActionFrames": 30,
+  "actualGodot": true,
+  "cell": [
+    3,
+    4
+  ],
+  "eventCount": 4,
+  "freshSceneReplayPerFacing": true,
+  "notOSKeyboard": true,
+  "registeredERActionInputs": true,
+  "replays": [
+    {
+      "dig": {
+        "actor": [
+          107.666732788086,
+          144.499969482422
+        ],
+        "event": {
+          "clip": "field-dig",
+          "event": "dig_ground",
+          "facing": "down",
+          "frame": 3,
+          "overlayExact": true,
+          "state": "dug",
+          "target": [
+            3,
+            4
+          ]
+        },
+        "facing": "down",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "movementLocked": true,
+        "overlayExact": true,
+        "stateByFrame": {
+          "0": "bare",
+          "1": "bare",
+          "2": "bare",
+          "3": "dug",
+          "4": "dug",
+          "5": "dug",
+          "6": "dug"
+        },
+        "tag": "field-dig",
+        "target": [
+          3,
+          4
+        ]
+      },
+      "events": [
+        {
+          "clip": "field-dig",
+          "event": "dig_ground",
+          "facing": "down",
+          "frame": 3,
+          "overlayExact": true,
+          "state": "dug",
+          "target": [
+            3,
+            4
+          ]
+        },
+        {
+          "clip": "field-water",
+          "event": "pour",
+          "facing": "down",
+          "frame": 3,
+          "overlayExact": true,
+          "state": "wet",
+          "target": [
+            3,
+            4
+          ]
+        }
+      ],
+      "facing": "down",
+      "finalState": "wet",
+      "mixedCellDigWaterRejected": true,
+      "movingERRejected": true,
+      "registeredER": true,
+      "sameOverlayNode": true,
+      "simultaneousERRejected": true,
+      "unsupportedFacingRejected": true,
+      "water": {
+        "actor": [
+          107.666732788086,
+          144.499969482422
+        ],
+        "event": {
+          "clip": "field-water",
+          "event": "pour",
+          "facing": "down",
+          "frame": 3,
+          "overlayExact": true,
+          "state": "wet",
+          "target": [
+            3,
+            4
+          ]
+        },
+        "facing": "down",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "movementLocked": true,
+        "overlayExact": true,
+        "stateByFrame": {
+          "0": "dug",
+          "1": "dug",
+          "2": "dug",
+          "3": "wet",
+          "4": "wet",
+          "5": "wet",
+          "6": "wet",
+          "7": "wet"
+        },
+        "tag": "field-water",
+        "target": [
+          3,
+          4
+        ]
+      },
+      "wrongStateAndRepeatRejected": true,
+      "wrongTargetRejected": true
+    },
+    {
+      "dig": {
+        "actor": [
+          108.666717529297,
+          144.0
+        ],
+        "event": {
+          "clip": "field-dig",
+          "event": "dig_ground",
+          "facing": "right",
+          "frame": 3,
+          "overlayExact": true,
+          "state": "dug",
+          "target": [
+            3,
+            4
+          ]
+        },
+        "facing": "right",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "movementLocked": true,
+        "overlayExact": true,
+        "stateByFrame": {
+          "0": "bare",
+          "1": "bare",
+          "2": "bare",
+          "3": "dug",
+          "4": "dug",
+          "5": "dug",
+          "6": "dug"
+        },
+        "tag": "field-dig",
+        "target": [
+          3,
+          4
+        ]
+      },
+      "events": [
+        {
+          "clip": "field-dig",
+          "event": "dig_ground",
+          "facing": "right",
+          "frame": 3,
+          "overlayExact": true,
+          "state": "dug",
+          "target": [
+            3,
+            4
+          ]
+        },
+        {
+          "clip": "field-water",
+          "event": "pour",
+          "facing": "right",
+          "frame": 3,
+          "overlayExact": true,
+          "state": "wet",
+          "target": [
+            3,
+            4
+          ]
+        }
+      ],
+      "facing": "right",
+      "finalState": "wet",
+      "mixedCellDigWaterRejected": true,
+      "movingERRejected": true,
+      "registeredER": true,
+      "sameOverlayNode": true,
+      "simultaneousERRejected": true,
+      "unsupportedFacingRejected": true,
+      "water": {
+        "actor": [
+          108.666717529297,
+          144.0
+        ],
+        "event": {
+          "clip": "field-water",
+          "event": "pour",
+          "facing": "right",
+          "frame": 3,
+          "overlayExact": true,
+          "state": "wet",
+          "target": [
+            3,
+            4
+          ]
+        },
+        "facing": "right",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "movementLocked": true,
+        "overlayExact": true,
+        "stateByFrame": {
+          "0": "dug",
+          "1": "dug",
+          "2": "dug",
+          "3": "wet",
+          "4": "wet",
+          "5": "wet",
+          "6": "wet",
+          "7": "wet"
+        },
+        "tag": "field-water",
+        "target": [
+          3,
+          4
+        ]
+      },
+      "wrongStateAndRepeatRejected": true,
+      "wrongTargetRejected": true
+    }
+  ],
+  "scope": "Runtime single-cell state, no persistence after scene restart.",
+  "godotZipHash": "d91118406dcc9a6eb333a715ade70918dcd334b1a88be1cb569d98cbf9fcaaad",
+  "portableHash": "ee7282b2e66d95f620dc188926b32a418c0046228613ad8e139e532637ebea51"
+}

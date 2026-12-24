@@ -8,8 +8,8 @@ import {Client} from '@modelcontextprotocol/sdk/client/index.js'
 import {StdioClientTransport} from '@modelcontextprotocol/sdk/client/stdio.js'
 import {studio} from '../../sdk.js'
 import {testServer} from '../../scripts/test-server.js'
-const [file,outArg]=process.argv.slice(2);assert.ok(file&&outArg);const out=resolve(outArg);mkdirSync(out,{recursive:true})
-const bytes=readFileSync(file),archive=JSON.parse(bytes),saved=Object.values(archive.project.assets).find(a=>a.sceneStage?.player?.carry);assert.ok(saved)
+const [file,outArg,mode='carry']=process.argv.slice(2);assert.ok(['carry','field'].includes(mode));assert.ok(file&&outArg);const out=resolve(outArg);mkdirSync(out,{recursive:true})
+const bytes=readFileSync(file),archive=JSON.parse(bytes),saved=Object.values(archive.project.assets).find(a=>a.sceneStage?.player?.[mode]);assert.ok(saved)
 const tmp=mkdtempSync(join(tmpdir(),'sf-carry-parity-')),db=join(tmp,'db.sqlite'),app=studio({database:db}),env={...process.env,SPRITEFORGE_DB:db}
 const client=new Client({name:'carry-surface-parity',version:'1'});let server
 const sha=b=>createHash('sha256').update(b).digest('hex')

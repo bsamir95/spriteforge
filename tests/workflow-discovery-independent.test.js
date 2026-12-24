@@ -84,8 +84,25 @@ const directionalCarryAdditions={
  'scene.prop_brush.preview':'0e474b1d362ee4d86cda8982ae32ab83617127c4751f71c08aaa00fb2bfe111f',
  'scene.prop_brush_preset.preview':'fad3f20e58680870c2804b144ad55182917d78a1d0fc89a00624c87c6960411e',
 }
+// Field scene opt-in is one schema addition, preserving every previous tool.
+const fieldAdditions={
+ 'scene.stage.preview':'35077112fae0f7833156382dd15f44bbd88b9de0050f626126acf65b6efe23ea',
+ 'scene.stage.compare_styles':'ba1ec00285ce7f96b7e777821097ba28c94fa83bf0b83772c97fa5c1fd4806c0',
+ 'scene.stage.save':'87cee6c263126fefb40559304cc18d16f49daa42ffa2db57fafe872ee055395e',
+ 'scene.stage.export':'9f740fc64f0371944baf982f7c23c00f6478885eb20f9717aa9adaf58896edb2',
+ 'scene.prop_variants.preview':'591a2c06cb70a97ac915c223d9eaf2f74ad63d962ae9fceea19416039540b098',
+ 'scene.prop_brush.preview':'81b3d55eede5ebaa189f127e331be113b177ca9f3077eecdd165e796fddcb726',
+ 'scene.prop_brush_preset.preview':'b4a3d0e9e3b1593b2af613cd356e1dcc8c65df66f1c881c16afcc0ef2a7df7c4',
+}
 const entry=x=>{
  const schema=structuredClone(x.inputSchema)
+ if(Object.hasOwn(fieldAdditions,x.name)){
+  assert.equal(hash(schema),fieldAdditions[x.name],x.name+' reviewed optional field pilot')
+  const player=schema.properties.scene.properties.player,coord={type:'integer',minimum:0,maximum:31},assetId={type:'string',pattern:'^[a-zA-Z0-9_-]{1,64}$'}
+  assert.deepEqual(player.properties.field,{type:'object',properties:{mode:{type:'string',const:'down-right'},cells:{minItems:1,maxItems:64,type:'array',items:{type:'array',items:[coord,coord],additionalItems:false,minItems:2,maxItems:2}},dugAssetId:assetId,wetAssetId:assetId},required:['mode','cells','dugAssetId','wetAssetId'],additionalProperties:false})
+  assert.ok(!player.required?.includes('field'))
+  delete player.properties.field
+ }
  if(Object.hasOwn(directionalCarryAdditions,x.name)){
   assert.equal(hash(schema),directionalCarryAdditions[x.name],x.name+' reviewed optional three-way mode')
   const carry=schema.properties.scene.properties.player.properties.carry
@@ -160,7 +177,7 @@ test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID,
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):fullExpected
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675),'startup contract payload grew')
   }finally{await c.close()}
  }
 })
