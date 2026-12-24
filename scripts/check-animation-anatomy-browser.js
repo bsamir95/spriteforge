@@ -6,9 +6,9 @@ import { testServer } from './test-server.js'
 
 const out = resolve(process.argv[2] ?? 'output/anatomy-browser')
 await mkdir(out, { recursive: true })
-const v4 = process.env.SF_ANATOMY_FIXTURE === 'v4'
-const fixture = v4 ? 'sample/character-motion-foundation-pro' : 'sample/character-animation-original-pro/motion'
-const linkedBelow = v4 ? 0 : 3, singleBelow = v4 ? 0 : 1, contactEnd = v4 ? 2 : 3
+const revised = ['v4', 'v5'].includes(process.env.SF_ANATOMY_FIXTURE)
+const fixture = process.env.SF_ANATOMY_FIXTURE === 'v5' ? 'sample/character-final-visual-pro' : revised ? 'sample/character-motion-foundation-pro' : 'sample/character-animation-original-pro/motion'
+const linkedBelow = revised ? 0 : 3, singleBelow = revised ? 0 : 1, contactEnd = revised ? 2 : 3
 const source = await readFile(join(fixture,'worker-motion.spriteforge'))
 const proof = JSON.parse(await readFile(join(fixture,'proof.json'), 'utf8'))
 const server = await testServer()
@@ -79,7 +79,7 @@ try {
       assert.equal(reviewed.result.validation.anatomy.parts[0].framesChecked, 32)
       await dialog.getByText(await t('Below minimum: {below}/{checked} positions; not comparable: {unavailable}.',
         { below: linkedBelow, checked: 32, unavailable: 0 }), { exact: true }).waitFor()
-      if (!v4) assert.match(await dialog.locator('#anatomyAuditReview').innerText(), new RegExp(await t('fully occluded')))
+      if (!revised) assert.match(await dialog.locator('#anatomyAuditReview').innerText(), new RegExp(await t('fully occluded')))
       await dialog.locator('#anatomyAuditReview').scrollIntoViewIfNeeded()
       await page.screenshot({ path: join(out, 'anatomy-' + width + '.png') })
       assert.equal(await dialog.evaluate(n => n.scrollWidth > n.clientWidth + 1), false)

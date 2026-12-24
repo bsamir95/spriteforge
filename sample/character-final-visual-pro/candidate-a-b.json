@@ -1,0 +1,1414 @@
+{
+  "A": {
+    "down": [
+      {
+        "tag": "idle",
+        "pos": 0,
+        "visible": {
+          "Far thigh": 14,
+          "Far shin": 6,
+          "Far boot": 17,
+          "Near thigh": 15,
+          "Near shin": 6,
+          "Near boot": 17,
+          "Far upper sleeve": 9,
+          "Far forearm": 5,
+          "Far glove": 5,
+          "Near upper sleeve": 7,
+          "Near forearm": 5,
+          "Near glove": 5,
+          "Tunic": 46,
+          "Backpack": 11,
+          "Face": 26,
+          "Hair": 2,
+          "Hood": 47,
+          "Watering can": 0
+        },
+        "sole": {
+          "far": {
+            "x": 13.5,
+            "y": 29,
+            "n": 4
+          },
+          "near": {
+            "x": 19.5,
+            "y": 29,
+            "n": 4
+          }
+        },
+        "leg": {
+          "far": {
+            "height": 11,
+            "shinThigh": 20
+          },
+          "near": {
+            "height": 12,
+            "shinThigh": 21
+          }
+        },
+        "footJoints": {
+          "far": {
+            "x": 13,
+            "y": 27,
+            "angle": 0
+          },
+          "near": {
+            "x": 19,
+            "y": 27,
+            "angle": 0
+          }
+        }
+      },
+      {
+        "tag": "walk",
+        "pos": 0,
+        "visible": {
+          "Far thigh": 7,
+          "Far shin": 2,
+          "Far boot": 17,
+          "Near thigh": 16,
+          "Near shin": 9,
+          "Near boot": 17,
+          "Far upper sleeve": 9,
+          "Far forearm": 8,
+          "Far glove": 5,
+          "Near upper sleeve": 5,
+          "Near forearm": 4,
+          "Near glove": 5,
+          "Tunic": 46,
+          "Backpack": 11,
+          "Face": 26,
+          "Hair": 2,
+          "Hood": 47,
+          "Watering can": 0
+        },
+        "sole": {
+          "far": {
+            "x": 13.5,
+            "y": 26,
+            "n": 4
+          },
+          "near": {
+            "x": 19.5,
+            "y": 30,
+            "n": 4
+          }
+        },
+        "leg": {
+          "far": {
+            "height": 8,
+            "shinThigh": 9
+          },
+          "near": {
+            "height": 13,
+            "shinThigh": 25
+          }
+        },
+        "footJoints": {
+          "far": {
+            "x": 13,
+            "y": 23.9,
+            "angle": 0
+          },
+          "near": {
+            "x": 19,
+            "y": 28,
+            "angle": 0
+          }
+        }
+      },
+      {
+        "tag": "walk",
+        "pos": 2,
+        "visible": {
+          "Far thigh": 10,
+          "Far shin": 3,
+          "Far boot": 17,
+          "Near thigh": 8,
+          "Near shin": 3,
+          "Near boot": 17,
+          "Far upper sleeve": 6,
+          "Far forearm": 8,
+          "Far glove": 5,
+          "Near upper sleeve": 5,
+          "Near forearm": 7,
+          "Near glove": 5,
+          "Tunic": 46,
+          "Backpack": 11,
+          "Face": 26,
+          "Hair": 2,
+          "Hood": 47,
+          "Watering can": 0
+        },
+        "sole": {
+          "far": {
+            "x": 13.5,
+            "y": 26,
+            "n": 4
+          },
+          "near": {
+            "x": 19.5,
+            "y": 25,
+            "n": 4
+          }
+        },
+        "leg": {
+          "far": {
+            "height": 9,
+            "shinThigh": 13
+          },
+          "near": {
+            "height": 9,
+            "shinThigh": 11
+          }
+        },
+        "footJoints": {
+          "far": {
+            "x": 13,
+            "y": 24.2,
+            "angle": 0
+          },
+          "near": {
+            "x": 19,
+            "y": 23.44,
+            "angle": 0
+          }
+        }
+      }
+    ],
+    "up": [
+      {
+        "tag": "idle",
+        "pos": 0,
+        "visible": {
+          "Far thigh": 15,
+          "Far shin": 6,
+          "Far boot": 17,
+          "Near thigh": 14,
+          "Near shin": 6,
+          "Near boot": 17,
+          "Far upper sleeve": 12,
+          "Far forearm": 5,
+          "Far glove": 5,
+          "Near upper sleeve": 9,
+          "Near forearm": 5,
+          "Near glove": 5,
+          "Tunic": 30,
+          "Backpack": 22,
+          "Face": 10,
+          "Hair": 18,
+          "Hood": 48,
+          "Watering can": 0
+        },
+        "sole": {
+          "far": {
+            "x": 19.5,
+            "y": 29,
+            "n": 4
+          },
+          "near": {
+            "x": 13.5,
+            "y": 29,
+            "n": 4
+          }
+        },
+        "leg": {
+          "far": {
+            "height": 12,
+            "shinThigh": 21
+          },
+          "near": {
+            "height": 11,
+            "shinThigh": 20
+          }
+        },
+        "footJoints": {
+          "far": {
+            "x": 19,
+            "y": 27,
+            "angle": 0
+          },
+          "near": {
+            "x": 13,
+            "y": 27,
+            "angle": 0
+          }
+        }
+      },
+      {
+        "tag": "walk",
+        "pos": 0,
+        "visible": {
+          "Far thigh": 16,
+          "Far shin": 9,
+          "Far boot": 17,
+          "Near thigh": 7,
+          "Near shin": 0,
+          "Near boot": 15,
+          "Far upper sleeve": 9,
+          "Far forearm": 5,
+          "Far glove": 5,
+          "Near upper sleeve": 9,
+          "Near forearm": 8,
+          "Near glove": 5,
+          "Tunic": 30,
+          "Backpack": 22,
+          "Face": 10,
+          "Hair": 18,
+          "Hood": 48,
+          "Watering can": 0
+        },
+        "sole": {
+          "far": {
+            "x": 19.5,
+            "y": 30,
+            "n": 4
+          },
+          "near": {
+            "x": 13.5,
+            "y": 25,
+            "n": 4
+          }
+        },
+        "leg": {
+          "far": {
+            "height": 13,
+            "shinThigh": 25
+          },
+          "near": {
+            "height": 7,
+            "shinThigh": 7
+          }
+        },
+        "footJoints": {
+          "far": {
+            "x": 19,
+            "y": 27.7,
+            "angle": 0
+          },
+          "near": {
+            "x": 13,
+            "y": 23,
+            "angle": 0
+          }
+        }
+      },
+      {
+        "tag": "walk",
+        "pos": 2,
+        "visible": {
+          "Far thigh": 15,
+          "Far shin": 9,
+          "Far boot": 17,
+          "Near thigh": 14,
+          "Near shin": 12,
+          "Near boot": 17,
+          "Far upper sleeve": 9,
+          "Far forearm": 8,
+          "Far glove": 5,
+          "Near upper sleeve": 6,
+          "Near forearm": 8,
+          "Near glove": 5,
+          "Tunic": 30,
+          "Backpack": 22,
+          "Face": 10,
+          "Hair": 18,
+          "Hood": 48,
+          "Watering can": 0
+        },
+        "sole": {
+          "far": {
+            "x": 19.5,
+            "y": 29,
+            "n": 4
+          },
+          "near": {
+            "x": 13.5,
+            "y": 30,
+            "n": 4
+          }
+        },
+        "leg": {
+          "far": {
+            "height": 13,
+            "shinThigh": 24
+          },
+          "near": {
+            "height": 13,
+            "shinThigh": 26
+          }
+        },
+        "footJoints": {
+          "far": {
+            "x": 19,
+            "y": 27,
+            "angle": 0
+          },
+          "near": {
+            "x": 13,
+            "y": 27.56,
+            "angle": 0
+          }
+        }
+      }
+    ],
+    "right": [
+      {
+        "tag": "idle",
+        "pos": 0,
+        "visible": {
+          "Far thigh": 9,
+          "Far shin": 7,
+          "Far boot": 16,
+          "Far upper sleeve": 0,
+          "Far forearm": 4,
+          "Far glove": 5,
+          "Near thigh": 13,
+          "Near shin": 9,
+          "Near boot": 19,
+          "Tunic": 29,
+          "Backpack": 14,
+          "Face": 28,
+          "Hair": 5,
+          "Hood": 46,
+          "Near upper sleeve": 20,
+          "Near forearm": 5,
+          "Near glove": 5,
+          "Watering can": 0
+        },
+        "sole": {
+          "far": {
+            "x": 20,
+            "y": 28,
+            "n": 5
+          },
+          "near": {
+            "x": 15,
+            "y": 29,
+            "n": 5
+          }
+        },
+        "leg": {
+          "far": {
+            "height": 9,
+            "shinThigh": 16
+          },
+          "near": {
+            "height": 11,
+            "shinThigh": 22
+          }
+        },
+        "footJoints": {
+          "far": {
+            "x": 19,
+            "y": 26,
+            "angle": 0
+          },
+          "near": {
+            "x": 14,
+            "y": 27,
+            "angle": 0
+          }
+        }
+      },
+      {
+        "tag": "walk",
+        "pos": 0,
+        "visible": {
+          "Far thigh": 1,
+          "Far shin": 9,
+          "Far boot": 16,
+          "Far upper sleeve": 0,
+          "Far forearm": 3,
+          "Far glove": 5,
+          "Near thigh": 20,
+          "Near shin": 9,
+          "Near boot": 19,
+          "Tunic": 32,
+          "Backpack": 11,
+          "Face": 28,
+          "Hair": 5,
+          "Hood": 46,
+          "Near upper sleeve": 18,
+          "Near forearm": 5,
+          "Near glove": 5,
+          "Watering can": 0
+        },
+        "sole": {
+          "far": {
+            "x": 14,
+            "y": 27,
+            "n": 5
+          },
+          "near": {
+            "x": 21,
+            "y": 29,
+            "n": 5
+          }
+        },
+        "leg": {
+          "far": {
+            "height": 9,
+            "shinThigh": 10
+          },
+          "near": {
+            "height": 11,
+            "shinThigh": 29
+          }
+        },
+        "footJoints": {
+          "far": {
+            "x": 12.8,
+            "y": 25,
+            "angle": 0
+          },
+          "near": {
+            "x": 20,
+            "y": 27,
+            "angle": 0
+          }
+        }
+      },
+      {
+        "tag": "walk",
+        "pos": 2,
+        "visible": {
+          "Far thigh": 2,
+          "Far shin": 7,
+          "Far boot": 8,
+          "Far upper sleeve": 0,
+          "Far forearm": 1,
+          "Far glove": 4,
+          "Near thigh": 12,
+          "Near shin": 9,
+          "Near boot": 19,
+          "Tunic": 29,
+          "Backpack": 14,
+          "Face": 28,
+          "Hair": 5,
+          "Hood": 46,
+          "Near upper sleeve": 17,
+          "Near forearm": 5,
+          "Near glove": 5,
+          "Watering can": 0
+        },
+        "sole": {
+          "far": {
+            "x": 18,
+            "y": 26,
+            "n": 3
+          },
+          "near": {
+            "x": 16,
+            "y": 29,
+            "n": 5
+          }
+        },
+        "leg": {
+          "far": {
+            "height": 7,
+            "shinThigh": 9
+          },
+          "near": {
+            "height": 12,
+            "shinThigh": 21
+          }
+        },
+        "footJoints": {
+          "far": {
+            "x": 15.9,
+            "y": 24,
+            "angle": 0
+          },
+          "near": {
+            "x": 15.44,
+            "y": 27,
+            "angle": 0
+          }
+        }
+      }
+    ],
+    "left": [
+      {
+        "tag": "idle",
+        "pos": 0,
+        "visible": {
+          "Far thigh": 9,
+          "Far shin": 7,
+          "Far boot": 16,
+          "Far upper sleeve": 0,
+          "Far forearm": 4,
+          "Far glove": 5,
+          "Near thigh": 13,
+          "Near shin": 9,
+          "Near boot": 19,
+          "Tunic": 29,
+          "Backpack": 14,
+          "Face": 28,
+          "Hair": 5,
+          "Hood": 46,
+          "Near upper sleeve": 20,
+          "Near forearm": 5,
+          "Near glove": 5,
+          "Watering can": 0
+        },
+        "sole": {
+          "far": {
+            "x": 11,
+            "y": 28,
+            "n": 5
+          },
+          "near": {
+            "x": 16,
+            "y": 29,
+            "n": 5
+          }
+        },
+        "leg": {
+          "far": {
+            "height": 9,
+            "shinThigh": 16
+          },
+          "near": {
+            "height": 11,
+            "shinThigh": 22
+          }
+        },
+        "footJoints": {
+          "far": {
+            "x": 12,
+            "y": 26,
+            "angle": 0
+          },
+          "near": {
+            "x": 17,
+            "y": 27,
+            "angle": 0
+          }
+        }
+      },
+      {
+        "tag": "walk",
+        "pos": 0,
+        "visible": {
+          "Far thigh": 0,
+          "Far shin": 9,
+          "Far boot": 16,
+          "Far upper sleeve": 0,
+          "Far forearm": 3,
+          "Far glove": 5,
+          "Near thigh": 20,
+          "Near shin": 9,
+          "Near boot": 19,
+          "Tunic": 32,
+          "Backpack": 11,
+          "Face": 28,
+          "Hair": 5,
+          "Hood": 46,
+          "Near upper sleeve": 18,
+          "Near forearm": 5,
+          "Near glove": 5,
+          "Watering can": 0
+        },
+        "sole": {
+          "far": {
+            "x": 17,
+            "y": 27,
+            "n": 5
+          },
+          "near": {
+            "x": 10,
+            "y": 29,
+            "n": 5
+          }
+        },
+        "leg": {
+          "far": {
+            "height": 7,
+            "shinThigh": 9
+          },
+          "near": {
+            "height": 11,
+            "shinThigh": 29
+          }
+        },
+        "footJoints": {
+          "far": {
+            "x": 18.2,
+            "y": 25,
+            "angle": 0
+          },
+          "near": {
+            "x": 11,
+            "y": 27,
+            "angle": 0
+          }
+        }
+      },
+      {
+        "tag": "walk",
+        "pos": 2,
+        "visible": {
+          "Far thigh": 2,
+          "Far shin": 7,
+          "Far boot": 8,
+          "Far upper sleeve": 0,
+          "Far forearm": 1,
+          "Far glove": 4,
+          "Near thigh": 12,
+          "Near shin": 9,
+          "Near boot": 19,
+          "Tunic": 29,
+          "Backpack": 14,
+          "Face": 28,
+          "Hair": 5,
+          "Hood": 46,
+          "Near upper sleeve": 17,
+          "Near forearm": 5,
+          "Near glove": 5,
+          "Watering can": 0
+        },
+        "sole": {
+          "far": {
+            "x": 13,
+            "y": 26,
+            "n": 3
+          },
+          "near": {
+            "x": 15,
+            "y": 29,
+            "n": 5
+          }
+        },
+        "leg": {
+          "far": {
+            "height": 7,
+            "shinThigh": 9
+          },
+          "near": {
+            "height": 12,
+            "shinThigh": 21
+          }
+        },
+        "footJoints": {
+          "far": {
+            "x": 15.1,
+            "y": 24,
+            "angle": 0
+          },
+          "near": {
+            "x": 15.56,
+            "y": 27,
+            "angle": 0
+          }
+        }
+      }
+    ]
+  },
+  "B": {
+    "down": [
+      {
+        "tag": "idle",
+        "pos": 0,
+        "visible": {
+          "Far thigh": 10,
+          "Far shin": 9,
+          "Far boot": 17,
+          "Near thigh": 11,
+          "Near shin": 9,
+          "Near boot": 17,
+          "Far upper sleeve": 9,
+          "Far forearm": 5,
+          "Far glove": 5,
+          "Near upper sleeve": 7,
+          "Near forearm": 5,
+          "Near glove": 5,
+          "Tunic": 46,
+          "Backpack": 11,
+          "Face": 26,
+          "Hair": 2,
+          "Hood": 47,
+          "Watering can": 0
+        },
+        "sole": {
+          "far": {
+            "x": 13.5,
+            "y": 29,
+            "n": 4
+          },
+          "near": {
+            "x": 19.5,
+            "y": 29,
+            "n": 4
+          }
+        },
+        "leg": {
+          "far": {
+            "height": 11,
+            "shinThigh": 19
+          },
+          "near": {
+            "height": 12,
+            "shinThigh": 20
+          }
+        },
+        "footJoints": {
+          "far": {
+            "x": 13,
+            "y": 27,
+            "angle": 0
+          },
+          "near": {
+            "x": 19,
+            "y": 27,
+            "angle": 0
+          }
+        }
+      },
+      {
+        "tag": "walk",
+        "pos": 0,
+        "visible": {
+          "Far thigh": 4,
+          "Far shin": 4,
+          "Far boot": 17,
+          "Near thigh": 15,
+          "Near shin": 9,
+          "Near boot": 17,
+          "Far upper sleeve": 9,
+          "Far forearm": 8,
+          "Far glove": 5,
+          "Near upper sleeve": 5,
+          "Near forearm": 4,
+          "Near glove": 5,
+          "Tunic": 46,
+          "Backpack": 11,
+          "Face": 26,
+          "Hair": 2,
+          "Hood": 47,
+          "Watering can": 0
+        },
+        "sole": {
+          "far": {
+            "x": 13.5,
+            "y": 26,
+            "n": 4
+          },
+          "near": {
+            "x": 19.5,
+            "y": 30,
+            "n": 4
+          }
+        },
+        "leg": {
+          "far": {
+            "height": 8,
+            "shinThigh": 8
+          },
+          "near": {
+            "height": 13,
+            "shinThigh": 24
+          }
+        },
+        "footJoints": {
+          "far": {
+            "x": 13,
+            "y": 23.9,
+            "angle": 0
+          },
+          "near": {
+            "x": 19,
+            "y": 28,
+            "angle": 0
+          }
+        }
+      },
+      {
+        "tag": "walk",
+        "pos": 2,
+        "visible": {
+          "Far thigh": 6,
+          "Far shin": 6,
+          "Far boot": 17,
+          "Near thigh": 7,
+          "Near shin": 3,
+          "Near boot": 17,
+          "Far upper sleeve": 6,
+          "Far forearm": 8,
+          "Far glove": 5,
+          "Near upper sleeve": 5,
+          "Near forearm": 7,
+          "Near glove": 5,
+          "Tunic": 46,
+          "Backpack": 11,
+          "Face": 26,
+          "Hair": 2,
+          "Hood": 47,
+          "Watering can": 0
+        },
+        "sole": {
+          "far": {
+            "x": 13.5,
+            "y": 26,
+            "n": 4
+          },
+          "near": {
+            "x": 19.5,
+            "y": 25,
+            "n": 4
+          }
+        },
+        "leg": {
+          "far": {
+            "height": 9,
+            "shinThigh": 12
+          },
+          "near": {
+            "height": 9,
+            "shinThigh": 10
+          }
+        },
+        "footJoints": {
+          "far": {
+            "x": 13,
+            "y": 24.2,
+            "angle": 0
+          },
+          "near": {
+            "x": 19,
+            "y": 23.44,
+            "angle": 0
+          }
+        }
+      }
+    ],
+    "up": [
+      {
+        "tag": "idle",
+        "pos": 0,
+        "visible": {
+          "Far thigh": 11,
+          "Far shin": 9,
+          "Far boot": 17,
+          "Near thigh": 10,
+          "Near shin": 9,
+          "Near boot": 17,
+          "Far upper sleeve": 12,
+          "Far forearm": 5,
+          "Far glove": 5,
+          "Near upper sleeve": 9,
+          "Near forearm": 5,
+          "Near glove": 5,
+          "Tunic": 30,
+          "Backpack": 22,
+          "Face": 10,
+          "Hair": 18,
+          "Hood": 48,
+          "Watering can": 0
+        },
+        "sole": {
+          "far": {
+            "x": 19.5,
+            "y": 29,
+            "n": 4
+          },
+          "near": {
+            "x": 13.5,
+            "y": 29,
+            "n": 4
+          }
+        },
+        "leg": {
+          "far": {
+            "height": 12,
+            "shinThigh": 20
+          },
+          "near": {
+            "height": 11,
+            "shinThigh": 19
+          }
+        },
+        "footJoints": {
+          "far": {
+            "x": 19,
+            "y": 27,
+            "angle": 0
+          },
+          "near": {
+            "x": 13,
+            "y": 27,
+            "angle": 0
+          }
+        }
+      },
+      {
+        "tag": "walk",
+        "pos": 0,
+        "visible": {
+          "Far thigh": 12,
+          "Far shin": 12,
+          "Far boot": 17,
+          "Near thigh": 4,
+          "Near shin": 2,
+          "Near boot": 15,
+          "Far upper sleeve": 9,
+          "Far forearm": 5,
+          "Far glove": 5,
+          "Near upper sleeve": 9,
+          "Near forearm": 8,
+          "Near glove": 5,
+          "Tunic": 30,
+          "Backpack": 22,
+          "Face": 10,
+          "Hair": 18,
+          "Hood": 48,
+          "Watering can": 0
+        },
+        "sole": {
+          "far": {
+            "x": 19.5,
+            "y": 30,
+            "n": 4
+          },
+          "near": {
+            "x": 13.5,
+            "y": 25,
+            "n": 4
+          }
+        },
+        "leg": {
+          "far": {
+            "height": 13,
+            "shinThigh": 24
+          },
+          "near": {
+            "height": 7,
+            "shinThigh": 6
+          }
+        },
+        "footJoints": {
+          "far": {
+            "x": 19,
+            "y": 27.7,
+            "angle": 0
+          },
+          "near": {
+            "x": 13,
+            "y": 23,
+            "angle": 0
+          }
+        }
+      },
+      {
+        "tag": "walk",
+        "pos": 2,
+        "visible": {
+          "Far thigh": 14,
+          "Far shin": 9,
+          "Far boot": 17,
+          "Near thigh": 13,
+          "Near shin": 12,
+          "Near boot": 17,
+          "Far upper sleeve": 9,
+          "Far forearm": 8,
+          "Far glove": 5,
+          "Near upper sleeve": 6,
+          "Near forearm": 8,
+          "Near glove": 5,
+          "Tunic": 30,
+          "Backpack": 22,
+          "Face": 10,
+          "Hair": 18,
+          "Hood": 48,
+          "Watering can": 0
+        },
+        "sole": {
+          "far": {
+            "x": 19.5,
+            "y": 29,
+            "n": 4
+          },
+          "near": {
+            "x": 13.5,
+            "y": 30,
+            "n": 4
+          }
+        },
+        "leg": {
+          "far": {
+            "height": 13,
+            "shinThigh": 23
+          },
+          "near": {
+            "height": 13,
+            "shinThigh": 25
+          }
+        },
+        "footJoints": {
+          "far": {
+            "x": 19,
+            "y": 27,
+            "angle": 0
+          },
+          "near": {
+            "x": 13,
+            "y": 27.56,
+            "angle": 0
+          }
+        }
+      }
+    ],
+    "right": [
+      {
+        "tag": "idle",
+        "pos": 0,
+        "visible": {
+          "Far thigh": 7,
+          "Far shin": 10,
+          "Far boot": 16,
+          "Far upper sleeve": 0,
+          "Far forearm": 4,
+          "Far glove": 5,
+          "Near thigh": 9,
+          "Near shin": 12,
+          "Near boot": 19,
+          "Tunic": 29,
+          "Backpack": 14,
+          "Face": 28,
+          "Hair": 5,
+          "Hood": 46,
+          "Near upper sleeve": 20,
+          "Near forearm": 5,
+          "Near glove": 5,
+          "Watering can": 0
+        },
+        "sole": {
+          "far": {
+            "x": 20,
+            "y": 28,
+            "n": 5
+          },
+          "near": {
+            "x": 15,
+            "y": 29,
+            "n": 5
+          }
+        },
+        "leg": {
+          "far": {
+            "height": 9,
+            "shinThigh": 17
+          },
+          "near": {
+            "height": 11,
+            "shinThigh": 21
+          }
+        },
+        "footJoints": {
+          "far": {
+            "x": 19,
+            "y": 26,
+            "angle": 0
+          },
+          "near": {
+            "x": 14,
+            "y": 27,
+            "angle": 0
+          }
+        }
+      },
+      {
+        "tag": "walk",
+        "pos": 0,
+        "visible": {
+          "Far thigh": 0,
+          "Far shin": 11,
+          "Far boot": 16,
+          "Far upper sleeve": 0,
+          "Far forearm": 3,
+          "Far glove": 5,
+          "Near thigh": 16,
+          "Near shin": 13,
+          "Near boot": 19,
+          "Tunic": 32,
+          "Backpack": 11,
+          "Face": 28,
+          "Hair": 5,
+          "Hood": 46,
+          "Near upper sleeve": 18,
+          "Near forearm": 5,
+          "Near glove": 5,
+          "Watering can": 0
+        },
+        "sole": {
+          "far": {
+            "x": 14,
+            "y": 27,
+            "n": 5
+          },
+          "near": {
+            "x": 21,
+            "y": 29,
+            "n": 5
+          }
+        },
+        "leg": {
+          "far": {
+            "height": 7,
+            "shinThigh": 11
+          },
+          "near": {
+            "height": 11,
+            "shinThigh": 29
+          }
+        },
+        "footJoints": {
+          "far": {
+            "x": 12.8,
+            "y": 25,
+            "angle": 0
+          },
+          "near": {
+            "x": 20,
+            "y": 27,
+            "angle": 0
+          }
+        }
+      },
+      {
+        "tag": "walk",
+        "pos": 2,
+        "visible": {
+          "Far thigh": 1,
+          "Far shin": 8,
+          "Far boot": 8,
+          "Far upper sleeve": 0,
+          "Far forearm": 1,
+          "Far glove": 5,
+          "Near thigh": 11,
+          "Near shin": 9,
+          "Near boot": 19,
+          "Tunic": 29,
+          "Backpack": 14,
+          "Face": 28,
+          "Hair": 5,
+          "Hood": 46,
+          "Near upper sleeve": 17,
+          "Near forearm": 5,
+          "Near glove": 5,
+          "Watering can": 0
+        },
+        "sole": {
+          "far": {
+            "x": 18,
+            "y": 26,
+            "n": 3
+          },
+          "near": {
+            "x": 16,
+            "y": 29,
+            "n": 5
+          }
+        },
+        "leg": {
+          "far": {
+            "height": 7,
+            "shinThigh": 9
+          },
+          "near": {
+            "height": 12,
+            "shinThigh": 20
+          }
+        },
+        "footJoints": {
+          "far": {
+            "x": 15.9,
+            "y": 24,
+            "angle": 0
+          },
+          "near": {
+            "x": 15.44,
+            "y": 27,
+            "angle": 0
+          }
+        }
+      }
+    ],
+    "left": [
+      {
+        "tag": "idle",
+        "pos": 0,
+        "visible": {
+          "Far thigh": 7,
+          "Far shin": 10,
+          "Far boot": 16,
+          "Far upper sleeve": 0,
+          "Far forearm": 4,
+          "Far glove": 5,
+          "Near thigh": 9,
+          "Near shin": 12,
+          "Near boot": 19,
+          "Tunic": 29,
+          "Backpack": 14,
+          "Face": 28,
+          "Hair": 5,
+          "Hood": 46,
+          "Near upper sleeve": 20,
+          "Near forearm": 5,
+          "Near glove": 5,
+          "Watering can": 0
+        },
+        "sole": {
+          "far": {
+            "x": 11,
+            "y": 28,
+            "n": 5
+          },
+          "near": {
+            "x": 16,
+            "y": 29,
+            "n": 5
+          }
+        },
+        "leg": {
+          "far": {
+            "height": 9,
+            "shinThigh": 17
+          },
+          "near": {
+            "height": 11,
+            "shinThigh": 21
+          }
+        },
+        "footJoints": {
+          "far": {
+            "x": 12,
+            "y": 26,
+            "angle": 0
+          },
+          "near": {
+            "x": 17,
+            "y": 27,
+            "angle": 0
+          }
+        }
+      },
+      {
+        "tag": "walk",
+        "pos": 0,
+        "visible": {
+          "Far thigh": 0,
+          "Far shin": 11,
+          "Far boot": 16,
+          "Far upper sleeve": 0,
+          "Far forearm": 2,
+          "Far glove": 5,
+          "Near thigh": 16,
+          "Near shin": 13,
+          "Near boot": 19,
+          "Tunic": 32,
+          "Backpack": 11,
+          "Face": 28,
+          "Hair": 5,
+          "Hood": 46,
+          "Near upper sleeve": 18,
+          "Near forearm": 5,
+          "Near glove": 5,
+          "Watering can": 0
+        },
+        "sole": {
+          "far": {
+            "x": 17,
+            "y": 27,
+            "n": 5
+          },
+          "near": {
+            "x": 10,
+            "y": 29,
+            "n": 5
+          }
+        },
+        "leg": {
+          "far": {
+            "height": 7,
+            "shinThigh": 11
+          },
+          "near": {
+            "height": 11,
+            "shinThigh": 29
+          }
+        },
+        "footJoints": {
+          "far": {
+            "x": 18.2,
+            "y": 25,
+            "angle": 0
+          },
+          "near": {
+            "x": 11,
+            "y": 27,
+            "angle": 0
+          }
+        }
+      },
+      {
+        "tag": "walk",
+        "pos": 2,
+        "visible": {
+          "Far thigh": 1,
+          "Far shin": 8,
+          "Far boot": 8,
+          "Far upper sleeve": 0,
+          "Far forearm": 1,
+          "Far glove": 5,
+          "Near thigh": 11,
+          "Near shin": 9,
+          "Near boot": 19,
+          "Tunic": 29,
+          "Backpack": 14,
+          "Face": 28,
+          "Hair": 5,
+          "Hood": 46,
+          "Near upper sleeve": 17,
+          "Near forearm": 5,
+          "Near glove": 5,
+          "Watering can": 0
+        },
+        "sole": {
+          "far": {
+            "x": 13,
+            "y": 26,
+            "n": 3
+          },
+          "near": {
+            "x": 15,
+            "y": 29,
+            "n": 5
+          }
+        },
+        "leg": {
+          "far": {
+            "height": 7,
+            "shinThigh": 9
+          },
+          "near": {
+            "height": 12,
+            "shinThigh": 20
+          }
+        },
+        "footJoints": {
+          "far": {
+            "x": 15.1,
+            "y": 24,
+            "angle": 0
+          },
+          "near": {
+            "x": 15.56,
+            "y": 27,
+            "angle": 0
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "frames": 104,
+  "V4SourceFramesExact": 104,
+  "revisedFrames": 104,
+  "changedPerTag": {
+    "idle": 16,
+    "walk": 32,
+    "water": 24,
+    "run": 32
+  },
+  "nativeSheetSHA": "b72634e1309626dea20ddc74322919b3a88aadda5c36c8e37d7776da43617671",
+  "rawVisibleRGBCount": 14,
+  "qa": {
+    "checked": 104,
+    "abstained": 0,
+    "belowThresholds": [
+      {
+        "name": "Axial boot pair",
+        "below": 0
+      },
+      {
+        "name": "At least one profile boot",
+        "below": 0
+      },
+      {
+        "name": "Thigh visibility",
+        "below": 0
+      },
+      {
+        "name": "Water Bag",
+        "below": 0
+      },
+      {
+        "name": "Water equipment",
+        "below": 0
+      }
+    ],
+    "colorCandidates": 0,
+    "fragmentFrames": 0,
+    "paletteOutsideFrames": 0
+  },
+  "sourceProtected": true,
+  "readOnly": true,
+  "perDir": {
+    "down": {
+      "changed": 26,
+      "frames": 26,
+      "oldPreserved": 26
+    },
+    "up": {
+      "changed": 26,
+      "frames": 26,
+      "oldPreserved": 26
+    },
+    "right": {
+      "changed": 26,
+      "frames": 26,
+      "oldPreserved": 26
+    },
+    "left": {
+      "changed": 26,
+      "frames": 26,
+      "oldPreserved": 26
+    }
+  }
+}

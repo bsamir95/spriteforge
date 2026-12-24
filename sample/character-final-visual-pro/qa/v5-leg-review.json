@@ -1,0 +1,3240 @@
+{
+  "sourceReadOnly": true,
+  "exactRecomposed": 104,
+  "stats": {
+    "down": {
+      "minLegVisibleHeight": 6,
+      "minShinThighPixels": 7,
+      "minTotalVisibleLegPixels": 22,
+      "shortLegsUnder5px": 0,
+      "legsWithoutVisibleThighOrShin": 0,
+      "meanVisibleLegHeight": 9.25,
+      "contactOrPassing": [
+        {
+          "position": 0,
+          "visibleHeights": [
+            8,
+            13
+          ],
+          "visibleShinThighPixels": [
+            9,
+            25
+          ]
+        },
+        {
+          "position": 2,
+          "visibleHeights": [
+            9,
+            9
+          ],
+          "visibleShinThighPixels": [
+            13,
+            11
+          ]
+        },
+        {
+          "position": 4,
+          "visibleHeights": [
+            12,
+            9
+          ],
+          "visibleShinThighPixels": [
+            24,
+            10
+          ]
+        },
+        {
+          "position": 6,
+          "visibleHeights": [
+            8,
+            10
+          ],
+          "visibleShinThighPixels": [
+            10,
+            14
+          ]
+        }
+      ]
+    },
+    "up": {
+      "minLegVisibleHeight": 7,
+      "minShinThighPixels": 7,
+      "minTotalVisibleLegPixels": 22,
+      "shortLegsUnder5px": 0,
+      "legsWithoutVisibleThighOrShin": 0,
+      "meanVisibleLegHeight": 10.75,
+      "contactOrPassing": [
+        {
+          "position": 0,
+          "visibleHeights": [
+            13,
+            7
+          ],
+          "visibleShinThighPixels": [
+            25,
+            7
+          ]
+        },
+        {
+          "position": 2,
+          "visibleHeights": [
+            13,
+            13
+          ],
+          "visibleShinThighPixels": [
+            24,
+            26
+          ]
+        },
+        {
+          "position": 4,
+          "visibleHeights": [
+            8,
+            12
+          ],
+          "visibleShinThighPixels": [
+            8,
+            24
+          ]
+        },
+        {
+          "position": 6,
+          "visibleHeights": [
+            14,
+            12
+          ],
+          "visibleShinThighPixels": [
+            27,
+            23
+          ]
+        }
+      ]
+    },
+    "right": {
+      "minLegVisibleHeight": 5,
+      "minShinThighPixels": 2,
+      "minTotalVisibleLegPixels": 10,
+      "shortLegsUnder5px": 0,
+      "legsWithoutVisibleThighOrShin": 0,
+      "meanVisibleLegHeight": 9.125,
+      "contactOrPassing": [
+        {
+          "position": 0,
+          "visibleHeights": [
+            9,
+            11
+          ],
+          "visibleShinThighPixels": [
+            10,
+            29
+          ]
+        },
+        {
+          "position": 2,
+          "visibleHeights": [
+            7,
+            12
+          ],
+          "visibleShinThighPixels": [
+            9,
+            21
+          ]
+        },
+        {
+          "position": 4,
+          "visibleHeights": [
+            10,
+            11
+          ],
+          "visibleShinThighPixels": [
+            21,
+            18
+          ]
+        },
+        {
+          "position": 6,
+          "visibleHeights": [
+            6,
+            10
+          ],
+          "visibleShinThighPixels": [
+            2,
+            22
+          ]
+        }
+      ]
+    },
+    "left": {
+      "minLegVisibleHeight": 5,
+      "minShinThighPixels": 2,
+      "minTotalVisibleLegPixels": 10,
+      "shortLegsUnder5px": 0,
+      "legsWithoutVisibleThighOrShin": 0,
+      "meanVisibleLegHeight": 8.9375,
+      "contactOrPassing": [
+        {
+          "position": 0,
+          "visibleHeights": [
+            7,
+            11
+          ],
+          "visibleShinThighPixels": [
+            9,
+            29
+          ]
+        },
+        {
+          "position": 2,
+          "visibleHeights": [
+            7,
+            12
+          ],
+          "visibleShinThighPixels": [
+            9,
+            21
+          ]
+        },
+        {
+          "position": 4,
+          "visibleHeights": [
+            10,
+            10
+          ],
+          "visibleShinThighPixels": [
+            21,
+            17
+          ]
+        },
+        {
+          "position": 6,
+          "visibleHeights": [
+            6,
+            10
+          ],
+          "visibleShinThighPixels": [
+            2,
+            22
+          ]
+        }
+      ]
+    }
+  },
+  "rows": [
+    {
+      "direction": "down",
+      "tag": "idle",
+      "index": 0,
+      "position": 0,
+      "parts": {
+        "Far": {
+          "thigh": 14,
+          "shin": 6,
+          "boot": 17,
+          "total": 37,
+          "visibleHeight": 11,
+          "ymin": 19,
+          "ymax": 29,
+          "visibleShinThigh": 20
+        },
+        "Near": {
+          "thigh": 15,
+          "shin": 6,
+          "boot": 17,
+          "total": 38,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 21
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "down",
+      "tag": "idle",
+      "index": 1,
+      "position": 1,
+      "parts": {
+        "Far": {
+          "thigh": 14,
+          "shin": 6,
+          "boot": 17,
+          "total": 37,
+          "visibleHeight": 11,
+          "ymin": 19,
+          "ymax": 29,
+          "visibleShinThigh": 20
+        },
+        "Near": {
+          "thigh": 15,
+          "shin": 6,
+          "boot": 17,
+          "total": 38,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 21
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "down",
+      "tag": "idle",
+      "index": 2,
+      "position": 2,
+      "parts": {
+        "Far": {
+          "thigh": 17,
+          "shin": 6,
+          "boot": 17,
+          "total": 40,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 23
+        },
+        "Near": {
+          "thigh": 18,
+          "shin": 6,
+          "boot": 17,
+          "total": 41,
+          "visibleHeight": 13,
+          "ymin": 17,
+          "ymax": 29,
+          "visibleShinThigh": 24
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "down",
+      "tag": "idle",
+      "index": 3,
+      "position": 3,
+      "parts": {
+        "Far": {
+          "thigh": 14,
+          "shin": 6,
+          "boot": 17,
+          "total": 37,
+          "visibleHeight": 11,
+          "ymin": 19,
+          "ymax": 29,
+          "visibleShinThigh": 20
+        },
+        "Near": {
+          "thigh": 15,
+          "shin": 6,
+          "boot": 17,
+          "total": 38,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 21
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "down",
+      "tag": "walk",
+      "index": 4,
+      "position": 0,
+      "parts": {
+        "Far": {
+          "thigh": 7,
+          "shin": 2,
+          "boot": 17,
+          "total": 26,
+          "visibleHeight": 8,
+          "ymin": 19,
+          "ymax": 26,
+          "visibleShinThigh": 9
+        },
+        "Near": {
+          "thigh": 16,
+          "shin": 9,
+          "boot": 17,
+          "total": 42,
+          "visibleHeight": 13,
+          "ymin": 18,
+          "ymax": 30,
+          "visibleShinThigh": 25
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "down",
+      "tag": "walk",
+      "index": 5,
+      "position": 1,
+      "parts": {
+        "Far": {
+          "thigh": 6,
+          "shin": 1,
+          "boot": 15,
+          "total": 22,
+          "visibleHeight": 6,
+          "ymin": 20,
+          "ymax": 25,
+          "visibleShinThigh": 7
+        },
+        "Near": {
+          "thigh": 9,
+          "shin": 6,
+          "boot": 17,
+          "total": 32,
+          "visibleHeight": 10,
+          "ymin": 19,
+          "ymax": 28,
+          "visibleShinThigh": 15
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "down",
+      "tag": "walk",
+      "index": 6,
+      "position": 2,
+      "parts": {
+        "Far": {
+          "thigh": 10,
+          "shin": 3,
+          "boot": 17,
+          "total": 30,
+          "visibleHeight": 9,
+          "ymin": 18,
+          "ymax": 26,
+          "visibleShinThigh": 13
+        },
+        "Near": {
+          "thigh": 8,
+          "shin": 3,
+          "boot": 17,
+          "total": 28,
+          "visibleHeight": 9,
+          "ymin": 17,
+          "ymax": 25,
+          "visibleShinThigh": 11
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "down",
+      "tag": "walk",
+      "index": 7,
+      "position": 3,
+      "parts": {
+        "Far": {
+          "thigh": 11,
+          "shin": 6,
+          "boot": 17,
+          "total": 34,
+          "visibleHeight": 10,
+          "ymin": 19,
+          "ymax": 28,
+          "visibleShinThigh": 17
+        },
+        "Near": {
+          "thigh": 8,
+          "shin": 2,
+          "boot": 17,
+          "total": 27,
+          "visibleHeight": 9,
+          "ymin": 18,
+          "ymax": 26,
+          "visibleShinThigh": 10
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "down",
+      "tag": "walk",
+      "index": 8,
+      "position": 4,
+      "parts": {
+        "Far": {
+          "thigh": 15,
+          "shin": 9,
+          "boot": 17,
+          "total": 41,
+          "visibleHeight": 12,
+          "ymin": 19,
+          "ymax": 30,
+          "visibleShinThigh": 24
+        },
+        "Near": {
+          "thigh": 8,
+          "shin": 2,
+          "boot": 17,
+          "total": 27,
+          "visibleHeight": 9,
+          "ymin": 18,
+          "ymax": 26,
+          "visibleShinThigh": 10
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "down",
+      "tag": "walk",
+      "index": 9,
+      "position": 5,
+      "parts": {
+        "Far": {
+          "thigh": 8,
+          "shin": 6,
+          "boot": 17,
+          "total": 31,
+          "visibleHeight": 9,
+          "ymin": 20,
+          "ymax": 28,
+          "visibleShinThigh": 14
+        },
+        "Near": {
+          "thigh": 7,
+          "shin": 1,
+          "boot": 15,
+          "total": 23,
+          "visibleHeight": 7,
+          "ymin": 19,
+          "ymax": 25,
+          "visibleShinThigh": 8
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "down",
+      "tag": "walk",
+      "index": 10,
+      "position": 6,
+      "parts": {
+        "Far": {
+          "thigh": 7,
+          "shin": 3,
+          "boot": 17,
+          "total": 27,
+          "visibleHeight": 8,
+          "ymin": 18,
+          "ymax": 25,
+          "visibleShinThigh": 10
+        },
+        "Near": {
+          "thigh": 11,
+          "shin": 3,
+          "boot": 17,
+          "total": 31,
+          "visibleHeight": 10,
+          "ymin": 17,
+          "ymax": 26,
+          "visibleShinThigh": 14
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "down",
+      "tag": "walk",
+      "index": 11,
+      "position": 7,
+      "parts": {
+        "Far": {
+          "thigh": 9,
+          "shin": 4,
+          "boot": 17,
+          "total": 30,
+          "visibleHeight": 8,
+          "ymin": 19,
+          "ymax": 26,
+          "visibleShinThigh": 13
+        },
+        "Near": {
+          "thigh": 12,
+          "shin": 6,
+          "boot": 17,
+          "total": 35,
+          "visibleHeight": 11,
+          "ymin": 18,
+          "ymax": 28,
+          "visibleShinThigh": 18
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "down",
+      "tag": "water",
+      "index": 12,
+      "position": 0,
+      "parts": {
+        "Far": {
+          "thigh": 14,
+          "shin": 6,
+          "boot": 17,
+          "total": 37,
+          "visibleHeight": 11,
+          "ymin": 19,
+          "ymax": 29,
+          "visibleShinThigh": 20
+        },
+        "Near": {
+          "thigh": 1,
+          "shin": 3,
+          "boot": 17,
+          "total": 21,
+          "visibleHeight": 11,
+          "ymin": 19,
+          "ymax": 29,
+          "visibleShinThigh": 4
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "down",
+      "tag": "water",
+      "index": 13,
+      "position": 1,
+      "parts": {
+        "Far": {
+          "thigh": 14,
+          "shin": 6,
+          "boot": 17,
+          "total": 37,
+          "visibleHeight": 11,
+          "ymin": 19,
+          "ymax": 29,
+          "visibleShinThigh": 20
+        },
+        "Near": {
+          "thigh": 0,
+          "shin": 6,
+          "boot": 17,
+          "total": 23,
+          "visibleHeight": 6,
+          "ymin": 24,
+          "ymax": 29,
+          "visibleShinThigh": 6
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "down",
+      "tag": "water",
+      "index": 14,
+      "position": 2,
+      "parts": {
+        "Far": {
+          "thigh": 17,
+          "shin": 6,
+          "boot": 17,
+          "total": 40,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 23
+        },
+        "Near": {
+          "thigh": 3,
+          "shin": 6,
+          "boot": 17,
+          "total": 26,
+          "visibleHeight": 7,
+          "ymin": 23,
+          "ymax": 29,
+          "visibleShinThigh": 9
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "down",
+      "tag": "water",
+      "index": 15,
+      "position": 3,
+      "parts": {
+        "Far": {
+          "thigh": 17,
+          "shin": 6,
+          "boot": 17,
+          "total": 40,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 23
+        },
+        "Near": {
+          "thigh": 3,
+          "shin": 6,
+          "boot": 17,
+          "total": 26,
+          "visibleHeight": 7,
+          "ymin": 23,
+          "ymax": 29,
+          "visibleShinThigh": 9
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "down",
+      "tag": "water",
+      "index": 16,
+      "position": 4,
+      "parts": {
+        "Far": {
+          "thigh": 14,
+          "shin": 6,
+          "boot": 17,
+          "total": 37,
+          "visibleHeight": 11,
+          "ymin": 19,
+          "ymax": 29,
+          "visibleShinThigh": 20
+        },
+        "Near": {
+          "thigh": 0,
+          "shin": 6,
+          "boot": 17,
+          "total": 23,
+          "visibleHeight": 6,
+          "ymin": 24,
+          "ymax": 29,
+          "visibleShinThigh": 6
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "down",
+      "tag": "water",
+      "index": 17,
+      "position": 5,
+      "parts": {
+        "Far": {
+          "thigh": 14,
+          "shin": 6,
+          "boot": 17,
+          "total": 37,
+          "visibleHeight": 11,
+          "ymin": 19,
+          "ymax": 29,
+          "visibleShinThigh": 20
+        },
+        "Near": {
+          "thigh": 1,
+          "shin": 3,
+          "boot": 17,
+          "total": 21,
+          "visibleHeight": 11,
+          "ymin": 19,
+          "ymax": 29,
+          "visibleShinThigh": 4
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "down",
+      "tag": "run",
+      "index": 18,
+      "position": 0,
+      "parts": {
+        "Far": {
+          "thigh": 6,
+          "shin": 4,
+          "boot": 15,
+          "total": 25,
+          "visibleHeight": 7,
+          "ymin": 19,
+          "ymax": 25,
+          "visibleShinThigh": 10
+        },
+        "Near": {
+          "thigh": 17,
+          "shin": 9,
+          "boot": 17,
+          "total": 43,
+          "visibleHeight": 13,
+          "ymin": 18,
+          "ymax": 30,
+          "visibleShinThigh": 26
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "down",
+      "tag": "run",
+      "index": 19,
+      "position": 1,
+      "parts": {
+        "Far": {
+          "thigh": 9,
+          "shin": 1,
+          "boot": 17,
+          "total": 27,
+          "visibleHeight": 7,
+          "ymin": 18,
+          "ymax": 24,
+          "visibleShinThigh": 10
+        },
+        "Near": {
+          "thigh": 16,
+          "shin": 6,
+          "boot": 17,
+          "total": 39,
+          "visibleHeight": 12,
+          "ymin": 17,
+          "ymax": 28,
+          "visibleShinThigh": 22
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "down",
+      "tag": "run",
+      "index": 20,
+      "position": 2,
+      "parts": {
+        "Far": {
+          "thigh": 15,
+          "shin": 6,
+          "boot": 17,
+          "total": 38,
+          "visibleHeight": 11,
+          "ymin": 17,
+          "ymax": 27,
+          "visibleShinThigh": 21
+        },
+        "Near": {
+          "thigh": 11,
+          "shin": 6,
+          "boot": 17,
+          "total": 34,
+          "visibleHeight": 11,
+          "ymin": 16,
+          "ymax": 26,
+          "visibleShinThigh": 17
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "down",
+      "tag": "run",
+      "index": 21,
+      "position": 3,
+      "parts": {
+        "Far": {
+          "thigh": 16,
+          "shin": 6,
+          "boot": 17,
+          "total": 39,
+          "visibleHeight": 11,
+          "ymin": 19,
+          "ymax": 29,
+          "visibleShinThigh": 22
+        },
+        "Near": {
+          "thigh": 8,
+          "shin": 2,
+          "boot": 17,
+          "total": 27,
+          "visibleHeight": 9,
+          "ymin": 18,
+          "ymax": 26,
+          "visibleShinThigh": 10
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "down",
+      "tag": "run",
+      "index": 22,
+      "position": 4,
+      "parts": {
+        "Far": {
+          "thigh": 16,
+          "shin": 9,
+          "boot": 17,
+          "total": 42,
+          "visibleHeight": 12,
+          "ymin": 19,
+          "ymax": 30,
+          "visibleShinThigh": 25
+        },
+        "Near": {
+          "thigh": 7,
+          "shin": 4,
+          "boot": 15,
+          "total": 26,
+          "visibleHeight": 8,
+          "ymin": 18,
+          "ymax": 25,
+          "visibleShinThigh": 11
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "down",
+      "tag": "run",
+      "index": 23,
+      "position": 5,
+      "parts": {
+        "Far": {
+          "thigh": 15,
+          "shin": 6,
+          "boot": 17,
+          "total": 38,
+          "visibleHeight": 11,
+          "ymin": 18,
+          "ymax": 28,
+          "visibleShinThigh": 21
+        },
+        "Near": {
+          "thigh": 8,
+          "shin": 0,
+          "boot": 17,
+          "total": 25,
+          "visibleHeight": 8,
+          "ymin": 17,
+          "ymax": 24,
+          "visibleShinThigh": 8
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "down",
+      "tag": "run",
+      "index": 24,
+      "position": 6,
+      "parts": {
+        "Far": {
+          "thigh": 10,
+          "shin": 6,
+          "boot": 17,
+          "total": 33,
+          "visibleHeight": 10,
+          "ymin": 17,
+          "ymax": 26,
+          "visibleShinThigh": 16
+        },
+        "Near": {
+          "thigh": 16,
+          "shin": 6,
+          "boot": 17,
+          "total": 39,
+          "visibleHeight": 12,
+          "ymin": 16,
+          "ymax": 27,
+          "visibleShinThigh": 22
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "down",
+      "tag": "run",
+      "index": 25,
+      "position": 7,
+      "parts": {
+        "Far": {
+          "thigh": 9,
+          "shin": 4,
+          "boot": 17,
+          "total": 30,
+          "visibleHeight": 8,
+          "ymin": 19,
+          "ymax": 26,
+          "visibleShinThigh": 13
+        },
+        "Near": {
+          "thigh": 17,
+          "shin": 6,
+          "boot": 17,
+          "total": 40,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 23
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "up",
+      "tag": "idle",
+      "index": 0,
+      "position": 0,
+      "parts": {
+        "Far": {
+          "thigh": 15,
+          "shin": 6,
+          "boot": 17,
+          "total": 38,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 21
+        },
+        "Near": {
+          "thigh": 14,
+          "shin": 6,
+          "boot": 17,
+          "total": 37,
+          "visibleHeight": 11,
+          "ymin": 19,
+          "ymax": 29,
+          "visibleShinThigh": 20
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "up",
+      "tag": "idle",
+      "index": 1,
+      "position": 1,
+      "parts": {
+        "Far": {
+          "thigh": 15,
+          "shin": 6,
+          "boot": 17,
+          "total": 38,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 21
+        },
+        "Near": {
+          "thigh": 14,
+          "shin": 6,
+          "boot": 17,
+          "total": 37,
+          "visibleHeight": 11,
+          "ymin": 19,
+          "ymax": 29,
+          "visibleShinThigh": 20
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "up",
+      "tag": "idle",
+      "index": 2,
+      "position": 2,
+      "parts": {
+        "Far": {
+          "thigh": 18,
+          "shin": 6,
+          "boot": 17,
+          "total": 41,
+          "visibleHeight": 13,
+          "ymin": 17,
+          "ymax": 29,
+          "visibleShinThigh": 24
+        },
+        "Near": {
+          "thigh": 17,
+          "shin": 6,
+          "boot": 17,
+          "total": 40,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 23
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "up",
+      "tag": "idle",
+      "index": 3,
+      "position": 3,
+      "parts": {
+        "Far": {
+          "thigh": 15,
+          "shin": 6,
+          "boot": 17,
+          "total": 38,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 21
+        },
+        "Near": {
+          "thigh": 14,
+          "shin": 6,
+          "boot": 17,
+          "total": 37,
+          "visibleHeight": 11,
+          "ymin": 19,
+          "ymax": 29,
+          "visibleShinThigh": 20
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "up",
+      "tag": "walk",
+      "index": 4,
+      "position": 0,
+      "parts": {
+        "Far": {
+          "thigh": 16,
+          "shin": 9,
+          "boot": 17,
+          "total": 42,
+          "visibleHeight": 13,
+          "ymin": 18,
+          "ymax": 30,
+          "visibleShinThigh": 25
+        },
+        "Near": {
+          "thigh": 7,
+          "shin": 0,
+          "boot": 15,
+          "total": 22,
+          "visibleHeight": 7,
+          "ymin": 19,
+          "ymax": 25,
+          "visibleShinThigh": 7
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "up",
+      "tag": "walk",
+      "index": 5,
+      "position": 1,
+      "parts": {
+        "Far": {
+          "thigh": 14,
+          "shin": 8,
+          "boot": 17,
+          "total": 39,
+          "visibleHeight": 11,
+          "ymin": 19,
+          "ymax": 29,
+          "visibleShinThigh": 22
+        },
+        "Near": {
+          "thigh": 7,
+          "shin": 3,
+          "boot": 17,
+          "total": 27,
+          "visibleHeight": 8,
+          "ymin": 20,
+          "ymax": 27,
+          "visibleShinThigh": 10
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "up",
+      "tag": "walk",
+      "index": 6,
+      "position": 2,
+      "parts": {
+        "Far": {
+          "thigh": 15,
+          "shin": 9,
+          "boot": 17,
+          "total": 41,
+          "visibleHeight": 13,
+          "ymin": 17,
+          "ymax": 29,
+          "visibleShinThigh": 24
+        },
+        "Near": {
+          "thigh": 14,
+          "shin": 12,
+          "boot": 17,
+          "total": 43,
+          "visibleHeight": 13,
+          "ymin": 18,
+          "ymax": 30,
+          "visibleShinThigh": 26
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "up",
+      "tag": "walk",
+      "index": 7,
+      "position": 3,
+      "parts": {
+        "Far": {
+          "thigh": 8,
+          "shin": 2,
+          "boot": 17,
+          "total": 27,
+          "visibleHeight": 9,
+          "ymin": 18,
+          "ymax": 26,
+          "visibleShinThigh": 10
+        },
+        "Near": {
+          "thigh": 17,
+          "shin": 11,
+          "boot": 17,
+          "total": 45,
+          "visibleHeight": 12,
+          "ymin": 19,
+          "ymax": 30,
+          "visibleShinThigh": 28
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "up",
+      "tag": "walk",
+      "index": 8,
+      "position": 4,
+      "parts": {
+        "Far": {
+          "thigh": 8,
+          "shin": 0,
+          "boot": 15,
+          "total": 23,
+          "visibleHeight": 8,
+          "ymin": 18,
+          "ymax": 25,
+          "visibleShinThigh": 8
+        },
+        "Near": {
+          "thigh": 15,
+          "shin": 9,
+          "boot": 17,
+          "total": 41,
+          "visibleHeight": 12,
+          "ymin": 19,
+          "ymax": 30,
+          "visibleShinThigh": 24
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "up",
+      "tag": "walk",
+      "index": 9,
+      "position": 5,
+      "parts": {
+        "Far": {
+          "thigh": 8,
+          "shin": 3,
+          "boot": 17,
+          "total": 28,
+          "visibleHeight": 9,
+          "ymin": 19,
+          "ymax": 27,
+          "visibleShinThigh": 11
+        },
+        "Near": {
+          "thigh": 13,
+          "shin": 8,
+          "boot": 17,
+          "total": 38,
+          "visibleHeight": 10,
+          "ymin": 20,
+          "ymax": 29,
+          "visibleShinThigh": 21
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "up",
+      "tag": "walk",
+      "index": 10,
+      "position": 6,
+      "parts": {
+        "Far": {
+          "thigh": 15,
+          "shin": 12,
+          "boot": 17,
+          "total": 44,
+          "visibleHeight": 14,
+          "ymin": 17,
+          "ymax": 30,
+          "visibleShinThigh": 27
+        },
+        "Near": {
+          "thigh": 14,
+          "shin": 9,
+          "boot": 17,
+          "total": 40,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 23
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "up",
+      "tag": "walk",
+      "index": 11,
+      "position": 7,
+      "parts": {
+        "Far": {
+          "thigh": 16,
+          "shin": 9,
+          "boot": 17,
+          "total": 42,
+          "visibleHeight": 13,
+          "ymin": 18,
+          "ymax": 30,
+          "visibleShinThigh": 25
+        },
+        "Near": {
+          "thigh": 7,
+          "shin": 2,
+          "boot": 17,
+          "total": 26,
+          "visibleHeight": 8,
+          "ymin": 19,
+          "ymax": 26,
+          "visibleShinThigh": 9
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "up",
+      "tag": "water",
+      "index": 12,
+      "position": 0,
+      "parts": {
+        "Far": {
+          "thigh": 15,
+          "shin": 6,
+          "boot": 17,
+          "total": 38,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 21
+        },
+        "Near": {
+          "thigh": 3,
+          "shin": 4,
+          "boot": 17,
+          "total": 24,
+          "visibleHeight": 11,
+          "ymin": 19,
+          "ymax": 29,
+          "visibleShinThigh": 7
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "up",
+      "tag": "water",
+      "index": 13,
+      "position": 1,
+      "parts": {
+        "Far": {
+          "thigh": 15,
+          "shin": 6,
+          "boot": 17,
+          "total": 38,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 21
+        },
+        "Near": {
+          "thigh": 3,
+          "shin": 6,
+          "boot": 17,
+          "total": 26,
+          "visibleHeight": 11,
+          "ymin": 19,
+          "ymax": 29,
+          "visibleShinThigh": 9
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "up",
+      "tag": "water",
+      "index": 14,
+      "position": 2,
+      "parts": {
+        "Far": {
+          "thigh": 18,
+          "shin": 6,
+          "boot": 17,
+          "total": 41,
+          "visibleHeight": 13,
+          "ymin": 17,
+          "ymax": 29,
+          "visibleShinThigh": 24
+        },
+        "Near": {
+          "thigh": 6,
+          "shin": 6,
+          "boot": 17,
+          "total": 29,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 12
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "up",
+      "tag": "water",
+      "index": 15,
+      "position": 3,
+      "parts": {
+        "Far": {
+          "thigh": 18,
+          "shin": 6,
+          "boot": 17,
+          "total": 41,
+          "visibleHeight": 13,
+          "ymin": 17,
+          "ymax": 29,
+          "visibleShinThigh": 24
+        },
+        "Near": {
+          "thigh": 6,
+          "shin": 6,
+          "boot": 17,
+          "total": 29,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 12
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "up",
+      "tag": "water",
+      "index": 16,
+      "position": 4,
+      "parts": {
+        "Far": {
+          "thigh": 15,
+          "shin": 6,
+          "boot": 17,
+          "total": 38,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 21
+        },
+        "Near": {
+          "thigh": 3,
+          "shin": 6,
+          "boot": 17,
+          "total": 26,
+          "visibleHeight": 11,
+          "ymin": 19,
+          "ymax": 29,
+          "visibleShinThigh": 9
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "up",
+      "tag": "water",
+      "index": 17,
+      "position": 5,
+      "parts": {
+        "Far": {
+          "thigh": 15,
+          "shin": 6,
+          "boot": 17,
+          "total": 38,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 21
+        },
+        "Near": {
+          "thigh": 3,
+          "shin": 4,
+          "boot": 17,
+          "total": 24,
+          "visibleHeight": 11,
+          "ymin": 19,
+          "ymax": 29,
+          "visibleShinThigh": 7
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "up",
+      "tag": "run",
+      "index": 18,
+      "position": 0,
+      "parts": {
+        "Far": {
+          "thigh": 19,
+          "shin": 8,
+          "boot": 17,
+          "total": 44,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 27
+        },
+        "Near": {
+          "thigh": 7,
+          "shin": 0,
+          "boot": 15,
+          "total": 22,
+          "visibleHeight": 7,
+          "ymin": 19,
+          "ymax": 25,
+          "visibleShinThigh": 7
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "up",
+      "tag": "run",
+      "index": 19,
+      "position": 1,
+      "parts": {
+        "Far": {
+          "thigh": 16,
+          "shin": 9,
+          "boot": 17,
+          "total": 42,
+          "visibleHeight": 13,
+          "ymin": 17,
+          "ymax": 29,
+          "visibleShinThigh": 25
+        },
+        "Near": {
+          "thigh": 10,
+          "shin": 6,
+          "boot": 17,
+          "total": 33,
+          "visibleHeight": 10,
+          "ymin": 18,
+          "ymax": 27,
+          "visibleShinThigh": 16
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "up",
+      "tag": "run",
+      "index": 20,
+      "position": 2,
+      "parts": {
+        "Far": {
+          "thigh": 15,
+          "shin": 9,
+          "boot": 17,
+          "total": 41,
+          "visibleHeight": 13,
+          "ymin": 16,
+          "ymax": 28,
+          "visibleShinThigh": 24
+        },
+        "Near": {
+          "thigh": 18,
+          "shin": 9,
+          "boot": 17,
+          "total": 44,
+          "visibleHeight": 13,
+          "ymin": 17,
+          "ymax": 29,
+          "visibleShinThigh": 27
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "up",
+      "tag": "run",
+      "index": 21,
+      "position": 3,
+      "parts": {
+        "Far": {
+          "thigh": 8,
+          "shin": 0,
+          "boot": 15,
+          "total": 23,
+          "visibleHeight": 8,
+          "ymin": 18,
+          "ymax": 25,
+          "visibleShinThigh": 8
+        },
+        "Near": {
+          "thigh": 18,
+          "shin": 11,
+          "boot": 17,
+          "total": 46,
+          "visibleHeight": 12,
+          "ymin": 19,
+          "ymax": 30,
+          "visibleShinThigh": 29
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "up",
+      "tag": "run",
+      "index": 22,
+      "position": 4,
+      "parts": {
+        "Far": {
+          "thigh": 8,
+          "shin": 0,
+          "boot": 15,
+          "total": 23,
+          "visibleHeight": 8,
+          "ymin": 18,
+          "ymax": 25,
+          "visibleShinThigh": 8
+        },
+        "Near": {
+          "thigh": 18,
+          "shin": 8,
+          "boot": 17,
+          "total": 43,
+          "visibleHeight": 11,
+          "ymin": 19,
+          "ymax": 29,
+          "visibleShinThigh": 26
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "up",
+      "tag": "run",
+      "index": 23,
+      "position": 5,
+      "parts": {
+        "Far": {
+          "thigh": 11,
+          "shin": 6,
+          "boot": 17,
+          "total": 34,
+          "visibleHeight": 11,
+          "ymin": 17,
+          "ymax": 27,
+          "visibleShinThigh": 17
+        },
+        "Near": {
+          "thigh": 17,
+          "shin": 11,
+          "boot": 17,
+          "total": 45,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 28
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "up",
+      "tag": "run",
+      "index": 24,
+      "position": 6,
+      "parts": {
+        "Far": {
+          "thigh": 19,
+          "shin": 9,
+          "boot": 17,
+          "total": 45,
+          "visibleHeight": 14,
+          "ymin": 16,
+          "ymax": 29,
+          "visibleShinThigh": 28
+        },
+        "Near": {
+          "thigh": 14,
+          "shin": 9,
+          "boot": 17,
+          "total": 40,
+          "visibleHeight": 12,
+          "ymin": 17,
+          "ymax": 28,
+          "visibleShinThigh": 23
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "up",
+      "tag": "run",
+      "index": 25,
+      "position": 7,
+      "parts": {
+        "Far": {
+          "thigh": 17,
+          "shin": 9,
+          "boot": 17,
+          "total": 43,
+          "visibleHeight": 13,
+          "ymin": 18,
+          "ymax": 30,
+          "visibleShinThigh": 26
+        },
+        "Near": {
+          "thigh": 7,
+          "shin": 0,
+          "boot": 15,
+          "total": 22,
+          "visibleHeight": 7,
+          "ymin": 19,
+          "ymax": 25,
+          "visibleShinThigh": 7
+        }
+      },
+      "tunicVisibleHeight": 7
+    },
+    {
+      "direction": "right",
+      "tag": "idle",
+      "index": 0,
+      "position": 0,
+      "parts": {
+        "Far": {
+          "thigh": 9,
+          "shin": 7,
+          "boot": 16,
+          "total": 32,
+          "visibleHeight": 9,
+          "ymin": 20,
+          "ymax": 28,
+          "visibleShinThigh": 16
+        },
+        "Near": {
+          "thigh": 13,
+          "shin": 9,
+          "boot": 19,
+          "total": 41,
+          "visibleHeight": 11,
+          "ymin": 19,
+          "ymax": 29,
+          "visibleShinThigh": 22
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "right",
+      "tag": "idle",
+      "index": 1,
+      "position": 1,
+      "parts": {
+        "Far": {
+          "thigh": 9,
+          "shin": 7,
+          "boot": 18,
+          "total": 34,
+          "visibleHeight": 9,
+          "ymin": 20,
+          "ymax": 28,
+          "visibleShinThigh": 16
+        },
+        "Near": {
+          "thigh": 13,
+          "shin": 9,
+          "boot": 19,
+          "total": 41,
+          "visibleHeight": 11,
+          "ymin": 19,
+          "ymax": 29,
+          "visibleShinThigh": 22
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "right",
+      "tag": "idle",
+      "index": 2,
+      "position": 2,
+      "parts": {
+        "Far": {
+          "thigh": 12,
+          "shin": 7,
+          "boot": 18,
+          "total": 37,
+          "visibleHeight": 10,
+          "ymin": 19,
+          "ymax": 28,
+          "visibleShinThigh": 19
+        },
+        "Near": {
+          "thigh": 16,
+          "shin": 9,
+          "boot": 19,
+          "total": 44,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 25
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "right",
+      "tag": "idle",
+      "index": 3,
+      "position": 3,
+      "parts": {
+        "Far": {
+          "thigh": 9,
+          "shin": 6,
+          "boot": 19,
+          "total": 34,
+          "visibleHeight": 9,
+          "ymin": 20,
+          "ymax": 28,
+          "visibleShinThigh": 15
+        },
+        "Near": {
+          "thigh": 13,
+          "shin": 9,
+          "boot": 19,
+          "total": 41,
+          "visibleHeight": 11,
+          "ymin": 19,
+          "ymax": 29,
+          "visibleShinThigh": 22
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "right",
+      "tag": "walk",
+      "index": 4,
+      "position": 0,
+      "parts": {
+        "Far": {
+          "thigh": 1,
+          "shin": 9,
+          "boot": 16,
+          "total": 26,
+          "visibleHeight": 9,
+          "ymin": 19,
+          "ymax": 27,
+          "visibleShinThigh": 10
+        },
+        "Near": {
+          "thigh": 20,
+          "shin": 9,
+          "boot": 19,
+          "total": 48,
+          "visibleHeight": 11,
+          "ymin": 19,
+          "ymax": 29,
+          "visibleShinThigh": 29
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "right",
+      "tag": "walk",
+      "index": 5,
+      "position": 1,
+      "parts": {
+        "Far": {
+          "thigh": 0,
+          "shin": 2,
+          "boot": 17,
+          "total": 19,
+          "visibleHeight": 5,
+          "ymin": 22,
+          "ymax": 26,
+          "visibleShinThigh": 2
+        },
+        "Near": {
+          "thigh": 14,
+          "shin": 9,
+          "boot": 19,
+          "total": 42,
+          "visibleHeight": 10,
+          "ymin": 20,
+          "ymax": 29,
+          "visibleShinThigh": 23
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "right",
+      "tag": "walk",
+      "index": 6,
+      "position": 2,
+      "parts": {
+        "Far": {
+          "thigh": 2,
+          "shin": 7,
+          "boot": 8,
+          "total": 17,
+          "visibleHeight": 7,
+          "ymin": 20,
+          "ymax": 26,
+          "visibleShinThigh": 9
+        },
+        "Near": {
+          "thigh": 12,
+          "shin": 9,
+          "boot": 19,
+          "total": 40,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 21
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "right",
+      "tag": "walk",
+      "index": 7,
+      "position": 3,
+      "parts": {
+        "Far": {
+          "thigh": 10,
+          "shin": 3,
+          "boot": 19,
+          "total": 32,
+          "visibleHeight": 9,
+          "ymin": 19,
+          "ymax": 27,
+          "visibleShinThigh": 13
+        },
+        "Near": {
+          "thigh": 11,
+          "shin": 9,
+          "boot": 19,
+          "total": 39,
+          "visibleHeight": 11,
+          "ymin": 19,
+          "ymax": 29,
+          "visibleShinThigh": 20
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "right",
+      "tag": "walk",
+      "index": 8,
+      "position": 4,
+      "parts": {
+        "Far": {
+          "thigh": 12,
+          "shin": 9,
+          "boot": 19,
+          "total": 40,
+          "visibleHeight": 10,
+          "ymin": 19,
+          "ymax": 28,
+          "visibleShinThigh": 21
+        },
+        "Near": {
+          "thigh": 8,
+          "shin": 10,
+          "boot": 16,
+          "total": 34,
+          "visibleHeight": 11,
+          "ymin": 18,
+          "ymax": 28,
+          "visibleShinThigh": 18
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "right",
+      "tag": "walk",
+      "index": 9,
+      "position": 5,
+      "parts": {
+        "Far": {
+          "thigh": 7,
+          "shin": 3,
+          "boot": 17,
+          "total": 27,
+          "visibleHeight": 9,
+          "ymin": 20,
+          "ymax": 28,
+          "visibleShinThigh": 10
+        },
+        "Near": {
+          "thigh": 2,
+          "shin": 9,
+          "boot": 18,
+          "total": 29,
+          "visibleHeight": 8,
+          "ymin": 20,
+          "ymax": 27,
+          "visibleShinThigh": 11
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "right",
+      "tag": "walk",
+      "index": 10,
+      "position": 6,
+      "parts": {
+        "Far": {
+          "thigh": 0,
+          "shin": 2,
+          "boot": 8,
+          "total": 10,
+          "visibleHeight": 6,
+          "ymin": 23,
+          "ymax": 28,
+          "visibleShinThigh": 2
+        },
+        "Near": {
+          "thigh": 13,
+          "shin": 9,
+          "boot": 18,
+          "total": 40,
+          "visibleHeight": 10,
+          "ymin": 18,
+          "ymax": 27,
+          "visibleShinThigh": 22
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "right",
+      "tag": "walk",
+      "index": 11,
+      "position": 7,
+      "parts": {
+        "Far": {
+          "thigh": 2,
+          "shin": 9,
+          "boot": 19,
+          "total": 30,
+          "visibleHeight": 8,
+          "ymin": 21,
+          "ymax": 28,
+          "visibleShinThigh": 11
+        },
+        "Near": {
+          "thigh": 16,
+          "shin": 9,
+          "boot": 19,
+          "total": 44,
+          "visibleHeight": 10,
+          "ymin": 19,
+          "ymax": 28,
+          "visibleShinThigh": 25
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "right",
+      "tag": "water",
+      "index": 12,
+      "position": 0,
+      "parts": {
+        "Far": {
+          "thigh": 3,
+          "shin": 4,
+          "boot": 16,
+          "total": 23,
+          "visibleHeight": 8,
+          "ymin": 21,
+          "ymax": 28,
+          "visibleShinThigh": 7
+        },
+        "Near": {
+          "thigh": 18,
+          "shin": 9,
+          "boot": 19,
+          "total": 46,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 27
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "right",
+      "tag": "water",
+      "index": 13,
+      "position": 1,
+      "parts": {
+        "Far": {
+          "thigh": 8,
+          "shin": 7,
+          "boot": 18,
+          "total": 33,
+          "visibleHeight": 10,
+          "ymin": 19,
+          "ymax": 28,
+          "visibleShinThigh": 15
+        },
+        "Near": {
+          "thigh": 19,
+          "shin": 9,
+          "boot": 19,
+          "total": 47,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 28
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "right",
+      "tag": "water",
+      "index": 14,
+      "position": 2,
+      "parts": {
+        "Far": {
+          "thigh": 15,
+          "shin": 7,
+          "boot": 18,
+          "total": 40,
+          "visibleHeight": 11,
+          "ymin": 18,
+          "ymax": 28,
+          "visibleShinThigh": 22
+        },
+        "Near": {
+          "thigh": 22,
+          "shin": 9,
+          "boot": 19,
+          "total": 50,
+          "visibleHeight": 13,
+          "ymin": 17,
+          "ymax": 29,
+          "visibleShinThigh": 31
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "right",
+      "tag": "water",
+      "index": 15,
+      "position": 3,
+      "parts": {
+        "Far": {
+          "thigh": 15,
+          "shin": 6,
+          "boot": 19,
+          "total": 40,
+          "visibleHeight": 11,
+          "ymin": 18,
+          "ymax": 28,
+          "visibleShinThigh": 21
+        },
+        "Near": {
+          "thigh": 22,
+          "shin": 9,
+          "boot": 19,
+          "total": 50,
+          "visibleHeight": 13,
+          "ymin": 17,
+          "ymax": 29,
+          "visibleShinThigh": 31
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "right",
+      "tag": "water",
+      "index": 16,
+      "position": 4,
+      "parts": {
+        "Far": {
+          "thigh": 8,
+          "shin": 6,
+          "boot": 19,
+          "total": 33,
+          "visibleHeight": 10,
+          "ymin": 19,
+          "ymax": 28,
+          "visibleShinThigh": 14
+        },
+        "Near": {
+          "thigh": 19,
+          "shin": 10,
+          "boot": 16,
+          "total": 45,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 29
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "right",
+      "tag": "water",
+      "index": 17,
+      "position": 5,
+      "parts": {
+        "Far": {
+          "thigh": 3,
+          "shin": 3,
+          "boot": 19,
+          "total": 25,
+          "visibleHeight": 8,
+          "ymin": 21,
+          "ymax": 28,
+          "visibleShinThigh": 6
+        },
+        "Near": {
+          "thigh": 18,
+          "shin": 10,
+          "boot": 18,
+          "total": 46,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 28
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "right",
+      "tag": "run",
+      "index": 18,
+      "position": 0,
+      "parts": {
+        "Far": {
+          "thigh": 1,
+          "shin": 9,
+          "boot": 16,
+          "total": 26,
+          "visibleHeight": 8,
+          "ymin": 19,
+          "ymax": 26,
+          "visibleShinThigh": 10
+        },
+        "Near": {
+          "thigh": 21,
+          "shin": 9,
+          "boot": 19,
+          "total": 49,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 30
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "right",
+      "tag": "run",
+      "index": 19,
+      "position": 1,
+      "parts": {
+        "Far": {
+          "thigh": 2,
+          "shin": 5,
+          "boot": 18,
+          "total": 25,
+          "visibleHeight": 8,
+          "ymin": 18,
+          "ymax": 25,
+          "visibleShinThigh": 7
+        },
+        "Near": {
+          "thigh": 21,
+          "shin": 9,
+          "boot": 19,
+          "total": 49,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 30
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "right",
+      "tag": "run",
+      "index": 20,
+      "position": 2,
+      "parts": {
+        "Far": {
+          "thigh": 5,
+          "shin": 3,
+          "boot": 7,
+          "total": 15,
+          "visibleHeight": 8,
+          "ymin": 18,
+          "ymax": 25,
+          "visibleShinThigh": 8
+        },
+        "Near": {
+          "thigh": 20,
+          "shin": 9,
+          "boot": 19,
+          "total": 48,
+          "visibleHeight": 13,
+          "ymin": 17,
+          "ymax": 29,
+          "visibleShinThigh": 29
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "right",
+      "tag": "run",
+      "index": 21,
+      "position": 3,
+      "parts": {
+        "Far": {
+          "thigh": 14,
+          "shin": 3,
+          "boot": 19,
+          "total": 36,
+          "visibleHeight": 9,
+          "ymin": 19,
+          "ymax": 27,
+          "visibleShinThigh": 17
+        },
+        "Near": {
+          "thigh": 8,
+          "shin": 9,
+          "boot": 19,
+          "total": 36,
+          "visibleHeight": 10,
+          "ymin": 19,
+          "ymax": 28,
+          "visibleShinThigh": 17
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "right",
+      "tag": "run",
+      "index": 22,
+      "position": 4,
+      "parts": {
+        "Far": {
+          "thigh": 13,
+          "shin": 9,
+          "boot": 19,
+          "total": 41,
+          "visibleHeight": 10,
+          "ymin": 19,
+          "ymax": 28,
+          "visibleShinThigh": 22
+        },
+        "Near": {
+          "thigh": 14,
+          "shin": 10,
+          "boot": 16,
+          "total": 40,
+          "visibleHeight": 10,
+          "ymin": 18,
+          "ymax": 27,
+          "visibleShinThigh": 24
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "right",
+      "tag": "run",
+      "index": 23,
+      "position": 5,
+      "parts": {
+        "Far": {
+          "thigh": 13,
+          "shin": 8,
+          "boot": 18,
+          "total": 39,
+          "visibleHeight": 11,
+          "ymin": 18,
+          "ymax": 28,
+          "visibleShinThigh": 21
+        },
+        "Near": {
+          "thigh": 15,
+          "shin": 9,
+          "boot": 18,
+          "total": 42,
+          "visibleHeight": 10,
+          "ymin": 17,
+          "ymax": 26,
+          "visibleShinThigh": 24
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "right",
+      "tag": "run",
+      "index": 24,
+      "position": 6,
+      "parts": {
+        "Far": {
+          "thigh": 1,
+          "shin": 1,
+          "boot": 12,
+          "total": 14,
+          "visibleHeight": 11,
+          "ymin": 18,
+          "ymax": 28,
+          "visibleShinThigh": 2
+        },
+        "Near": {
+          "thigh": 14,
+          "shin": 9,
+          "boot": 18,
+          "total": 41,
+          "visibleHeight": 10,
+          "ymin": 17,
+          "ymax": 26,
+          "visibleShinThigh": 23
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "right",
+      "tag": "run",
+      "index": 25,
+      "position": 7,
+      "parts": {
+        "Far": {
+          "thigh": 0,
+          "shin": 6,
+          "boot": 17,
+          "total": 23,
+          "visibleHeight": 6,
+          "ymin": 22,
+          "ymax": 27,
+          "visibleShinThigh": 6
+        },
+        "Near": {
+          "thigh": 18,
+          "shin": 9,
+          "boot": 19,
+          "total": 46,
+          "visibleHeight": 10,
+          "ymin": 19,
+          "ymax": 28,
+          "visibleShinThigh": 27
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "left",
+      "tag": "idle",
+      "index": 0,
+      "position": 0,
+      "parts": {
+        "Far": {
+          "thigh": 9,
+          "shin": 7,
+          "boot": 16,
+          "total": 32,
+          "visibleHeight": 9,
+          "ymin": 20,
+          "ymax": 28,
+          "visibleShinThigh": 16
+        },
+        "Near": {
+          "thigh": 13,
+          "shin": 9,
+          "boot": 19,
+          "total": 41,
+          "visibleHeight": 11,
+          "ymin": 19,
+          "ymax": 29,
+          "visibleShinThigh": 22
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "left",
+      "tag": "idle",
+      "index": 1,
+      "position": 1,
+      "parts": {
+        "Far": {
+          "thigh": 9,
+          "shin": 7,
+          "boot": 18,
+          "total": 34,
+          "visibleHeight": 9,
+          "ymin": 20,
+          "ymax": 28,
+          "visibleShinThigh": 16
+        },
+        "Near": {
+          "thigh": 13,
+          "shin": 9,
+          "boot": 19,
+          "total": 41,
+          "visibleHeight": 11,
+          "ymin": 19,
+          "ymax": 29,
+          "visibleShinThigh": 22
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "left",
+      "tag": "idle",
+      "index": 2,
+      "position": 2,
+      "parts": {
+        "Far": {
+          "thigh": 12,
+          "shin": 7,
+          "boot": 18,
+          "total": 37,
+          "visibleHeight": 10,
+          "ymin": 19,
+          "ymax": 28,
+          "visibleShinThigh": 19
+        },
+        "Near": {
+          "thigh": 16,
+          "shin": 9,
+          "boot": 19,
+          "total": 44,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 25
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "left",
+      "tag": "idle",
+      "index": 3,
+      "position": 3,
+      "parts": {
+        "Far": {
+          "thigh": 9,
+          "shin": 6,
+          "boot": 19,
+          "total": 34,
+          "visibleHeight": 9,
+          "ymin": 20,
+          "ymax": 28,
+          "visibleShinThigh": 15
+        },
+        "Near": {
+          "thigh": 13,
+          "shin": 9,
+          "boot": 19,
+          "total": 41,
+          "visibleHeight": 11,
+          "ymin": 19,
+          "ymax": 29,
+          "visibleShinThigh": 22
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "left",
+      "tag": "walk",
+      "index": 4,
+      "position": 0,
+      "parts": {
+        "Far": {
+          "thigh": 0,
+          "shin": 9,
+          "boot": 16,
+          "total": 25,
+          "visibleHeight": 7,
+          "ymin": 21,
+          "ymax": 27,
+          "visibleShinThigh": 9
+        },
+        "Near": {
+          "thigh": 20,
+          "shin": 9,
+          "boot": 19,
+          "total": 48,
+          "visibleHeight": 11,
+          "ymin": 19,
+          "ymax": 29,
+          "visibleShinThigh": 29
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "left",
+      "tag": "walk",
+      "index": 5,
+      "position": 1,
+      "parts": {
+        "Far": {
+          "thigh": 0,
+          "shin": 2,
+          "boot": 17,
+          "total": 19,
+          "visibleHeight": 5,
+          "ymin": 22,
+          "ymax": 26,
+          "visibleShinThigh": 2
+        },
+        "Near": {
+          "thigh": 14,
+          "shin": 9,
+          "boot": 19,
+          "total": 42,
+          "visibleHeight": 10,
+          "ymin": 20,
+          "ymax": 29,
+          "visibleShinThigh": 23
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "left",
+      "tag": "walk",
+      "index": 6,
+      "position": 2,
+      "parts": {
+        "Far": {
+          "thigh": 2,
+          "shin": 7,
+          "boot": 8,
+          "total": 17,
+          "visibleHeight": 7,
+          "ymin": 20,
+          "ymax": 26,
+          "visibleShinThigh": 9
+        },
+        "Near": {
+          "thigh": 12,
+          "shin": 9,
+          "boot": 19,
+          "total": 40,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 21
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "left",
+      "tag": "walk",
+      "index": 7,
+      "position": 3,
+      "parts": {
+        "Far": {
+          "thigh": 10,
+          "shin": 3,
+          "boot": 19,
+          "total": 32,
+          "visibleHeight": 9,
+          "ymin": 19,
+          "ymax": 27,
+          "visibleShinThigh": 13
+        },
+        "Near": {
+          "thigh": 11,
+          "shin": 9,
+          "boot": 19,
+          "total": 39,
+          "visibleHeight": 11,
+          "ymin": 19,
+          "ymax": 29,
+          "visibleShinThigh": 20
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "left",
+      "tag": "walk",
+      "index": 8,
+      "position": 4,
+      "parts": {
+        "Far": {
+          "thigh": 12,
+          "shin": 9,
+          "boot": 19,
+          "total": 40,
+          "visibleHeight": 10,
+          "ymin": 19,
+          "ymax": 28,
+          "visibleShinThigh": 21
+        },
+        "Near": {
+          "thigh": 7,
+          "shin": 10,
+          "boot": 16,
+          "total": 33,
+          "visibleHeight": 10,
+          "ymin": 19,
+          "ymax": 28,
+          "visibleShinThigh": 17
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "left",
+      "tag": "walk",
+      "index": 9,
+      "position": 5,
+      "parts": {
+        "Far": {
+          "thigh": 7,
+          "shin": 3,
+          "boot": 17,
+          "total": 27,
+          "visibleHeight": 9,
+          "ymin": 20,
+          "ymax": 28,
+          "visibleShinThigh": 10
+        },
+        "Near": {
+          "thigh": 2,
+          "shin": 9,
+          "boot": 18,
+          "total": 29,
+          "visibleHeight": 8,
+          "ymin": 20,
+          "ymax": 27,
+          "visibleShinThigh": 11
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "left",
+      "tag": "walk",
+      "index": 10,
+      "position": 6,
+      "parts": {
+        "Far": {
+          "thigh": 0,
+          "shin": 2,
+          "boot": 8,
+          "total": 10,
+          "visibleHeight": 6,
+          "ymin": 23,
+          "ymax": 28,
+          "visibleShinThigh": 2
+        },
+        "Near": {
+          "thigh": 13,
+          "shin": 9,
+          "boot": 18,
+          "total": 40,
+          "visibleHeight": 10,
+          "ymin": 18,
+          "ymax": 27,
+          "visibleShinThigh": 22
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "left",
+      "tag": "walk",
+      "index": 11,
+      "position": 7,
+      "parts": {
+        "Far": {
+          "thigh": 2,
+          "shin": 9,
+          "boot": 19,
+          "total": 30,
+          "visibleHeight": 8,
+          "ymin": 21,
+          "ymax": 28,
+          "visibleShinThigh": 11
+        },
+        "Near": {
+          "thigh": 16,
+          "shin": 9,
+          "boot": 19,
+          "total": 44,
+          "visibleHeight": 10,
+          "ymin": 19,
+          "ymax": 28,
+          "visibleShinThigh": 25
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "left",
+      "tag": "water",
+      "index": 12,
+      "position": 0,
+      "parts": {
+        "Far": {
+          "thigh": 3,
+          "shin": 4,
+          "boot": 16,
+          "total": 23,
+          "visibleHeight": 8,
+          "ymin": 21,
+          "ymax": 28,
+          "visibleShinThigh": 7
+        },
+        "Near": {
+          "thigh": 18,
+          "shin": 9,
+          "boot": 19,
+          "total": 46,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 27
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "left",
+      "tag": "water",
+      "index": 13,
+      "position": 1,
+      "parts": {
+        "Far": {
+          "thigh": 8,
+          "shin": 7,
+          "boot": 18,
+          "total": 33,
+          "visibleHeight": 10,
+          "ymin": 19,
+          "ymax": 28,
+          "visibleShinThigh": 15
+        },
+        "Near": {
+          "thigh": 19,
+          "shin": 9,
+          "boot": 19,
+          "total": 47,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 28
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "left",
+      "tag": "water",
+      "index": 14,
+      "position": 2,
+      "parts": {
+        "Far": {
+          "thigh": 14,
+          "shin": 7,
+          "boot": 18,
+          "total": 39,
+          "visibleHeight": 11,
+          "ymin": 18,
+          "ymax": 28,
+          "visibleShinThigh": 21
+        },
+        "Near": {
+          "thigh": 22,
+          "shin": 9,
+          "boot": 19,
+          "total": 50,
+          "visibleHeight": 13,
+          "ymin": 17,
+          "ymax": 29,
+          "visibleShinThigh": 31
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "left",
+      "tag": "water",
+      "index": 15,
+      "position": 3,
+      "parts": {
+        "Far": {
+          "thigh": 14,
+          "shin": 6,
+          "boot": 19,
+          "total": 39,
+          "visibleHeight": 11,
+          "ymin": 18,
+          "ymax": 28,
+          "visibleShinThigh": 20
+        },
+        "Near": {
+          "thigh": 22,
+          "shin": 9,
+          "boot": 19,
+          "total": 50,
+          "visibleHeight": 13,
+          "ymin": 17,
+          "ymax": 29,
+          "visibleShinThigh": 31
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "left",
+      "tag": "water",
+      "index": 16,
+      "position": 4,
+      "parts": {
+        "Far": {
+          "thigh": 8,
+          "shin": 6,
+          "boot": 19,
+          "total": 33,
+          "visibleHeight": 10,
+          "ymin": 19,
+          "ymax": 28,
+          "visibleShinThigh": 14
+        },
+        "Near": {
+          "thigh": 19,
+          "shin": 10,
+          "boot": 16,
+          "total": 45,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 29
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "left",
+      "tag": "water",
+      "index": 17,
+      "position": 5,
+      "parts": {
+        "Far": {
+          "thigh": 3,
+          "shin": 3,
+          "boot": 19,
+          "total": 25,
+          "visibleHeight": 8,
+          "ymin": 21,
+          "ymax": 28,
+          "visibleShinThigh": 6
+        },
+        "Near": {
+          "thigh": 18,
+          "shin": 10,
+          "boot": 18,
+          "total": 46,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 28
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "left",
+      "tag": "run",
+      "index": 18,
+      "position": 0,
+      "parts": {
+        "Far": {
+          "thigh": 1,
+          "shin": 9,
+          "boot": 16,
+          "total": 26,
+          "visibleHeight": 8,
+          "ymin": 19,
+          "ymax": 26,
+          "visibleShinThigh": 10
+        },
+        "Near": {
+          "thigh": 21,
+          "shin": 9,
+          "boot": 19,
+          "total": 49,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 30
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "left",
+      "tag": "run",
+      "index": 19,
+      "position": 1,
+      "parts": {
+        "Far": {
+          "thigh": 3,
+          "shin": 3,
+          "boot": 16,
+          "total": 22,
+          "visibleHeight": 8,
+          "ymin": 18,
+          "ymax": 25,
+          "visibleShinThigh": 6
+        },
+        "Near": {
+          "thigh": 19,
+          "shin": 12,
+          "boot": 19,
+          "total": 50,
+          "visibleHeight": 12,
+          "ymin": 18,
+          "ymax": 29,
+          "visibleShinThigh": 31
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "left",
+      "tag": "run",
+      "index": 20,
+      "position": 2,
+      "parts": {
+        "Far": {
+          "thigh": 5,
+          "shin": 3,
+          "boot": 7,
+          "total": 15,
+          "visibleHeight": 8,
+          "ymin": 18,
+          "ymax": 25,
+          "visibleShinThigh": 8
+        },
+        "Near": {
+          "thigh": 20,
+          "shin": 9,
+          "boot": 19,
+          "total": 48,
+          "visibleHeight": 13,
+          "ymin": 17,
+          "ymax": 29,
+          "visibleShinThigh": 29
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "left",
+      "tag": "run",
+      "index": 21,
+      "position": 3,
+      "parts": {
+        "Far": {
+          "thigh": 14,
+          "shin": 3,
+          "boot": 19,
+          "total": 36,
+          "visibleHeight": 9,
+          "ymin": 19,
+          "ymax": 27,
+          "visibleShinThigh": 17
+        },
+        "Near": {
+          "thigh": 8,
+          "shin": 9,
+          "boot": 19,
+          "total": 36,
+          "visibleHeight": 10,
+          "ymin": 19,
+          "ymax": 28,
+          "visibleShinThigh": 17
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "left",
+      "tag": "run",
+      "index": 22,
+      "position": 4,
+      "parts": {
+        "Far": {
+          "thigh": 13,
+          "shin": 9,
+          "boot": 19,
+          "total": 41,
+          "visibleHeight": 10,
+          "ymin": 19,
+          "ymax": 28,
+          "visibleShinThigh": 22
+        },
+        "Near": {
+          "thigh": 14,
+          "shin": 10,
+          "boot": 16,
+          "total": 40,
+          "visibleHeight": 10,
+          "ymin": 18,
+          "ymax": 27,
+          "visibleShinThigh": 24
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "left",
+      "tag": "run",
+      "index": 23,
+      "position": 5,
+      "parts": {
+        "Far": {
+          "thigh": 10,
+          "shin": 6,
+          "boot": 18,
+          "total": 34,
+          "visibleHeight": 11,
+          "ymin": 18,
+          "ymax": 28,
+          "visibleShinThigh": 16
+        },
+        "Near": {
+          "thigh": 15,
+          "shin": 9,
+          "boot": 18,
+          "total": 42,
+          "visibleHeight": 10,
+          "ymin": 17,
+          "ymax": 26,
+          "visibleShinThigh": 24
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "left",
+      "tag": "run",
+      "index": 24,
+      "position": 6,
+      "parts": {
+        "Far": {
+          "thigh": 1,
+          "shin": 1,
+          "boot": 12,
+          "total": 14,
+          "visibleHeight": 11,
+          "ymin": 18,
+          "ymax": 28,
+          "visibleShinThigh": 2
+        },
+        "Near": {
+          "thigh": 14,
+          "shin": 9,
+          "boot": 18,
+          "total": 41,
+          "visibleHeight": 10,
+          "ymin": 17,
+          "ymax": 26,
+          "visibleShinThigh": 23
+        }
+      },
+      "tunicVisibleHeight": 6
+    },
+    {
+      "direction": "left",
+      "tag": "run",
+      "index": 25,
+      "position": 7,
+      "parts": {
+        "Far": {
+          "thigh": 0,
+          "shin": 6,
+          "boot": 17,
+          "total": 23,
+          "visibleHeight": 6,
+          "ymin": 22,
+          "ymax": 27,
+          "visibleShinThigh": 6
+        },
+        "Near": {
+          "thigh": 18,
+          "shin": 9,
+          "boot": 19,
+          "total": 46,
+          "visibleHeight": 10,
+          "ymin": 19,
+          "ymax": 28,
+          "visibleShinThigh": 27
+        }
+      },
+      "tunicVisibleHeight": 6
+    }
+  ]
+}

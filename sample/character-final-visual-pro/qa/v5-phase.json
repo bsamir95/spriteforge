@@ -1,0 +1,1415 @@
+{
+  "scope": "Explicit original worker 8-frame walk; projection-axis gap and head/arm markers are not inferred anatomical quality. Arm comparison projects local hand displacement relative to each shoulder (not absolute screen hand order), not occlusion/shape.",
+  "readOnly": true,
+  "sourceProtected": true,
+  "rows": [
+    {
+      "direction": "down",
+      "neutralWidth": {
+        "torso": 11,
+        "bothLegs": 11,
+        "difference": 0,
+        "pilotGuideOnly": true
+      },
+      "progression": {
+        "alternateLead": true,
+        "passingGapPx": [
+          0.759999999999998,
+          0.759999999999998
+        ],
+        "passingCloserThanContact": true,
+        "passingRaisedHeadPx": [
+          1,
+          1
+        ],
+        "contactArmOppositeProjected": [
+          true,
+          true
+        ],
+        "passingVsDownGap": [
+          -1.8599999999999994,
+          -1.8599999999999994
+        ]
+      },
+      "contactJointMax": 0,
+      "frames": [
+        {
+          "position": 0,
+          "phase": "Contact A",
+          "frame": 4,
+          "ms": 95,
+          "headY": 11,
+          "legDifference": 4.100000000000001,
+          "armDifference": -2,
+          "armSwingDifference": -2,
+          "nearFoot": [
+            19,
+            28
+          ],
+          "farFoot": [
+            13,
+            23.9
+          ],
+          "bootPixels": {
+            "Far boot": 17,
+            "Near boot": 17
+          },
+          "sole": {
+            "Far boot": {
+              "x": 13.5,
+              "y": 26,
+              "pixels": 4
+            },
+            "Near boot": {
+              "x": 19.5,
+              "y": 30,
+              "pixels": 4
+            }
+          },
+          "bounds": {
+            "x": 10,
+            "y": 3,
+            "w": 13,
+            "h": 28
+          }
+        },
+        {
+          "position": 1,
+          "phase": "Down A",
+          "frame": 5,
+          "ms": 95,
+          "headY": 12,
+          "legDifference": 2.6199999999999974,
+          "armDifference": -1,
+          "armSwingDifference": -1,
+          "nearFoot": [
+            19,
+            25.72
+          ],
+          "farFoot": [
+            13,
+            23.1
+          ],
+          "bootPixels": {
+            "Far boot": 15,
+            "Near boot": 17
+          },
+          "sole": {
+            "Far boot": {
+              "x": 13.5,
+              "y": 25,
+              "pixels": 4
+            },
+            "Near boot": {
+              "x": 19.5,
+              "y": 28,
+              "pixels": 4
+            }
+          },
+          "bounds": {
+            "x": 10,
+            "y": 4,
+            "w": 13,
+            "h": 25
+          }
+        },
+        {
+          "position": 2,
+          "phase": "Passing A",
+          "frame": 6,
+          "ms": 95,
+          "headY": 10,
+          "legDifference": -0.759999999999998,
+          "armDifference": 0,
+          "armSwingDifference": 0,
+          "nearFoot": [
+            19,
+            23.44
+          ],
+          "farFoot": [
+            13,
+            24.2
+          ],
+          "bootPixels": {
+            "Far boot": 17,
+            "Near boot": 17
+          },
+          "sole": {
+            "Far boot": {
+              "x": 13.5,
+              "y": 26,
+              "pixels": 4
+            },
+            "Near boot": {
+              "x": 19.5,
+              "y": 25,
+              "pixels": 4
+            }
+          },
+          "bounds": {
+            "x": 10,
+            "y": 2,
+            "w": 13,
+            "h": 25
+          }
+        },
+        {
+          "position": 3,
+          "phase": "Swing B",
+          "frame": 7,
+          "ms": 95,
+          "headY": 11,
+          "legDifference": -2.599999999999998,
+          "armDifference": 1.5,
+          "armSwingDifference": 1.5,
+          "nearFoot": [
+            19,
+            23.8
+          ],
+          "farFoot": [
+            13,
+            26.4
+          ],
+          "bootPixels": {
+            "Far boot": 17,
+            "Near boot": 17
+          },
+          "sole": {
+            "Far boot": {
+              "x": 13.5,
+              "y": 28,
+              "pixels": 4
+            },
+            "Near boot": {
+              "x": 19.5,
+              "y": 26,
+              "pixels": 4
+            }
+          },
+          "bounds": {
+            "x": 10,
+            "y": 3,
+            "w": 13,
+            "h": 26
+          }
+        },
+        {
+          "position": 4,
+          "phase": "Contact B",
+          "frame": 8,
+          "ms": 95,
+          "headY": 11,
+          "legDifference": -4.100000000000001,
+          "armDifference": 2,
+          "armSwingDifference": 2,
+          "nearFoot": [
+            19,
+            23.9
+          ],
+          "farFoot": [
+            13,
+            28
+          ],
+          "bootPixels": {
+            "Far boot": 17,
+            "Near boot": 17
+          },
+          "sole": {
+            "Far boot": {
+              "x": 13.5,
+              "y": 30,
+              "pixels": 4
+            },
+            "Near boot": {
+              "x": 19.5,
+              "y": 26,
+              "pixels": 4
+            }
+          },
+          "bounds": {
+            "x": 10,
+            "y": 3,
+            "w": 13,
+            "h": 28
+          }
+        },
+        {
+          "position": 5,
+          "phase": "Down B",
+          "frame": 9,
+          "ms": 95,
+          "headY": 12,
+          "legDifference": -2.6199999999999974,
+          "armDifference": 1,
+          "armSwingDifference": 1,
+          "nearFoot": [
+            19,
+            23.1
+          ],
+          "farFoot": [
+            13,
+            25.72
+          ],
+          "bootPixels": {
+            "Far boot": 17,
+            "Near boot": 15
+          },
+          "sole": {
+            "Far boot": {
+              "x": 13.5,
+              "y": 28,
+              "pixels": 4
+            },
+            "Near boot": {
+              "x": 19.5,
+              "y": 25,
+              "pixels": 4
+            }
+          },
+          "bounds": {
+            "x": 10,
+            "y": 4,
+            "w": 13,
+            "h": 25
+          }
+        },
+        {
+          "position": 6,
+          "phase": "Passing B",
+          "frame": 10,
+          "ms": 95,
+          "headY": 10,
+          "legDifference": 0.759999999999998,
+          "armDifference": 0,
+          "armSwingDifference": 0,
+          "nearFoot": [
+            19,
+            24.2
+          ],
+          "farFoot": [
+            13,
+            23.44
+          ],
+          "bootPixels": {
+            "Far boot": 17,
+            "Near boot": 17
+          },
+          "sole": {
+            "Far boot": {
+              "x": 13.5,
+              "y": 25,
+              "pixels": 4
+            },
+            "Near boot": {
+              "x": 19.5,
+              "y": 26,
+              "pixels": 4
+            }
+          },
+          "bounds": {
+            "x": 10,
+            "y": 2,
+            "w": 13,
+            "h": 25
+          }
+        },
+        {
+          "position": 7,
+          "phase": "Swing A",
+          "frame": 11,
+          "ms": 95,
+          "headY": 11,
+          "legDifference": 2.599999999999998,
+          "armDifference": -1.5,
+          "armSwingDifference": -1.5,
+          "nearFoot": [
+            19,
+            26.4
+          ],
+          "farFoot": [
+            13,
+            23.8
+          ],
+          "bootPixels": {
+            "Far boot": 17,
+            "Near boot": 17
+          },
+          "sole": {
+            "Far boot": {
+              "x": 13.5,
+              "y": 26,
+              "pixels": 4
+            },
+            "Near boot": {
+              "x": 19.5,
+              "y": 28,
+              "pixels": 4
+            }
+          },
+          "bounds": {
+            "x": 10,
+            "y": 3,
+            "w": 13,
+            "h": 26
+          }
+        }
+      ]
+    },
+    {
+      "direction": "up",
+      "neutralWidth": {
+        "torso": 11,
+        "bothLegs": 11,
+        "difference": 0,
+        "pilotGuideOnly": true
+      },
+      "progression": {
+        "alternateLead": true,
+        "passingGapPx": [
+          0.5599999999999987,
+          0.5599999999999987
+        ],
+        "passingCloserThanContact": true,
+        "passingRaisedHeadPx": [
+          1,
+          1
+        ],
+        "contactArmOppositeProjected": [
+          true,
+          true
+        ],
+        "passingVsDownGap": [
+          -1.2600000000000016,
+          -1.2600000000000016
+        ]
+      },
+      "contactJointMax": 0,
+      "frames": [
+        {
+          "position": 0,
+          "phase": "Contact A",
+          "frame": 4,
+          "ms": 95,
+          "headY": 11,
+          "legDifference": 4.699999999999999,
+          "armDifference": -2,
+          "armSwingDifference": -2,
+          "nearFoot": [
+            13,
+            23
+          ],
+          "farFoot": [
+            19,
+            27.7
+          ],
+          "bootPixels": {
+            "Far boot": 17,
+            "Near boot": 15
+          },
+          "sole": {
+            "Far boot": {
+              "x": 19.5,
+              "y": 30,
+              "pixels": 4
+            },
+            "Near boot": {
+              "x": 13.5,
+              "y": 25,
+              "pixels": 4
+            }
+          },
+          "bounds": {
+            "x": 10,
+            "y": 3,
+            "w": 13,
+            "h": 28
+          }
+        },
+        {
+          "position": 1,
+          "phase": "Down A",
+          "frame": 5,
+          "ms": 95,
+          "headY": 12,
+          "legDifference": 1.8200000000000003,
+          "armDifference": -1,
+          "armSwingDifference": -1,
+          "nearFoot": [
+            13,
+            25.28
+          ],
+          "farFoot": [
+            19,
+            27.1
+          ],
+          "bootPixels": {
+            "Far boot": 17,
+            "Near boot": 17
+          },
+          "sole": {
+            "Far boot": {
+              "x": 19.5,
+              "y": 29,
+              "pixels": 4
+            },
+            "Near boot": {
+              "x": 13.5,
+              "y": 27,
+              "pixels": 4
+            }
+          },
+          "bounds": {
+            "x": 10,
+            "y": 4,
+            "w": 13,
+            "h": 26
+          }
+        },
+        {
+          "position": 2,
+          "phase": "Passing A",
+          "frame": 6,
+          "ms": 95,
+          "headY": 10,
+          "legDifference": -0.5599999999999987,
+          "armDifference": 0,
+          "armSwingDifference": 0,
+          "nearFoot": [
+            13,
+            27.56
+          ],
+          "farFoot": [
+            19,
+            27
+          ],
+          "bootPixels": {
+            "Far boot": 17,
+            "Near boot": 17
+          },
+          "sole": {
+            "Far boot": {
+              "x": 19.5,
+              "y": 29,
+              "pixels": 4
+            },
+            "Near boot": {
+              "x": 13.5,
+              "y": 30,
+              "pixels": 4
+            }
+          },
+          "bounds": {
+            "x": 10,
+            "y": 2,
+            "w": 13,
+            "h": 29
+          }
+        },
+        {
+          "position": 3,
+          "phase": "Swing B",
+          "frame": 7,
+          "ms": 95,
+          "headY": 11,
+          "legDifference": -3.5,
+          "armDifference": 1.5,
+          "armSwingDifference": 1.5,
+          "nearFoot": [
+            13,
+            27.7
+          ],
+          "farFoot": [
+            19,
+            24.2
+          ],
+          "bootPixels": {
+            "Far boot": 17,
+            "Near boot": 17
+          },
+          "sole": {
+            "Far boot": {
+              "x": 19.5,
+              "y": 26,
+              "pixels": 4
+            },
+            "Near boot": {
+              "x": 13.5,
+              "y": 30,
+              "pixels": 4
+            }
+          },
+          "bounds": {
+            "x": 10,
+            "y": 3,
+            "w": 13,
+            "h": 28
+          }
+        },
+        {
+          "position": 4,
+          "phase": "Contact B",
+          "frame": 8,
+          "ms": 95,
+          "headY": 11,
+          "legDifference": -4.699999999999999,
+          "armDifference": 2,
+          "armSwingDifference": 2,
+          "nearFoot": [
+            13,
+            27.7
+          ],
+          "farFoot": [
+            19,
+            23
+          ],
+          "bootPixels": {
+            "Far boot": 15,
+            "Near boot": 17
+          },
+          "sole": {
+            "Far boot": {
+              "x": 19.5,
+              "y": 25,
+              "pixels": 4
+            },
+            "Near boot": {
+              "x": 13.5,
+              "y": 30,
+              "pixels": 4
+            }
+          },
+          "bounds": {
+            "x": 10,
+            "y": 3,
+            "w": 13,
+            "h": 28
+          }
+        },
+        {
+          "position": 5,
+          "phase": "Down B",
+          "frame": 9,
+          "ms": 95,
+          "headY": 12,
+          "legDifference": -1.8200000000000003,
+          "armDifference": 1,
+          "armSwingDifference": 1,
+          "nearFoot": [
+            13,
+            27.1
+          ],
+          "farFoot": [
+            19,
+            25.28
+          ],
+          "bootPixels": {
+            "Far boot": 17,
+            "Near boot": 17
+          },
+          "sole": {
+            "Far boot": {
+              "x": 19.5,
+              "y": 27,
+              "pixels": 4
+            },
+            "Near boot": {
+              "x": 13.5,
+              "y": 29,
+              "pixels": 4
+            }
+          },
+          "bounds": {
+            "x": 10,
+            "y": 4,
+            "w": 13,
+            "h": 26
+          }
+        },
+        {
+          "position": 6,
+          "phase": "Passing B",
+          "frame": 10,
+          "ms": 95,
+          "headY": 10,
+          "legDifference": 0.5599999999999987,
+          "armDifference": 0,
+          "armSwingDifference": 0,
+          "nearFoot": [
+            13,
+            27
+          ],
+          "farFoot": [
+            19,
+            27.56
+          ],
+          "bootPixels": {
+            "Far boot": 17,
+            "Near boot": 17
+          },
+          "sole": {
+            "Far boot": {
+              "x": 19.5,
+              "y": 30,
+              "pixels": 4
+            },
+            "Near boot": {
+              "x": 13.5,
+              "y": 29,
+              "pixels": 4
+            }
+          },
+          "bounds": {
+            "x": 10,
+            "y": 2,
+            "w": 13,
+            "h": 29
+          }
+        },
+        {
+          "position": 7,
+          "phase": "Swing A",
+          "frame": 11,
+          "ms": 95,
+          "headY": 11,
+          "legDifference": 3.5,
+          "armDifference": -1.5,
+          "armSwingDifference": -1.5,
+          "nearFoot": [
+            13,
+            24.2
+          ],
+          "farFoot": [
+            19,
+            27.7
+          ],
+          "bootPixels": {
+            "Far boot": 17,
+            "Near boot": 17
+          },
+          "sole": {
+            "Far boot": {
+              "x": 19.5,
+              "y": 30,
+              "pixels": 4
+            },
+            "Near boot": {
+              "x": 13.5,
+              "y": 26,
+              "pixels": 4
+            }
+          },
+          "bounds": {
+            "x": 10,
+            "y": 3,
+            "w": 13,
+            "h": 28
+          }
+        }
+      ]
+    },
+    {
+      "direction": "right",
+      "neutralWidth": {
+        "torso": 10,
+        "bothLegs": 11,
+        "difference": 1,
+        "pilotGuideOnly": true
+      },
+      "progression": {
+        "alternateLead": true,
+        "passingGapPx": [
+          0.46000000000000085,
+          0.46000000000000085
+        ],
+        "passingCloserThanContact": true,
+        "passingRaisedHeadPx": [
+          1,
+          1
+        ],
+        "contactArmOppositeProjected": [
+          true,
+          true
+        ],
+        "passingVsDownGap": [
+          -4.059999999999999,
+          -4.059999999999999
+        ]
+      },
+      "contactJointMax": 0,
+      "frames": [
+        {
+          "position": 0,
+          "phase": "Contact A",
+          "frame": 4,
+          "ms": 95,
+          "headY": 11,
+          "legDifference": 7.199999999999999,
+          "armDifference": -8.4,
+          "armSwingDifference": -4.4,
+          "nearFoot": [
+            20,
+            27
+          ],
+          "farFoot": [
+            12.8,
+            25
+          ],
+          "bootPixels": {
+            "Far boot": 16,
+            "Near boot": 19
+          },
+          "sole": {
+            "Far boot": {
+              "x": 14,
+              "y": 27,
+              "pixels": 5
+            },
+            "Near boot": {
+              "x": 21,
+              "y": 29,
+              "pixels": 5
+            }
+          },
+          "bounds": {
+            "x": 9,
+            "y": 3,
+            "w": 15,
+            "h": 27
+          }
+        },
+        {
+          "position": 1,
+          "phase": "Down A",
+          "frame": 5,
+          "ms": 95,
+          "headY": 12,
+          "legDifference": 4.52,
+          "armDifference": -6.9,
+          "armSwingDifference": -2.9000000000000004,
+          "nearFoot": [
+            17.72,
+            27
+          ],
+          "farFoot": [
+            13.2,
+            24
+          ],
+          "bootPixels": {
+            "Far boot": 17,
+            "Near boot": 19
+          },
+          "sole": {
+            "Far boot": {
+              "x": 14,
+              "y": 26,
+              "pixels": 5
+            },
+            "Near boot": {
+              "x": 19,
+              "y": 29,
+              "pixels": 5
+            }
+          },
+          "bounds": {
+            "x": 9,
+            "y": 4,
+            "w": 13,
+            "h": 26
+          }
+        },
+        {
+          "position": 2,
+          "phase": "Passing A",
+          "frame": 6,
+          "ms": 95,
+          "headY": 10,
+          "legDifference": -0.46000000000000085,
+          "armDifference": -4.200000000000001,
+          "armSwingDifference": -0.20000000000000107,
+          "nearFoot": [
+            15.44,
+            27
+          ],
+          "farFoot": [
+            15.9,
+            24
+          ],
+          "bootPixels": {
+            "Far boot": 8,
+            "Near boot": 19
+          },
+          "sole": {
+            "Far boot": {
+              "x": 18,
+              "y": 26,
+              "pixels": 3
+            },
+            "Near boot": {
+              "x": 16,
+              "y": 29,
+              "pixels": 5
+            }
+          },
+          "bounds": {
+            "x": 9,
+            "y": 2,
+            "w": 13,
+            "h": 28
+          }
+        },
+        {
+          "position": 3,
+          "phase": "Swing B",
+          "frame": 7,
+          "ms": 95,
+          "headY": 11,
+          "legDifference": -6.140000000000001,
+          "armDifference": -1.5999999999999996,
+          "armSwingDifference": 2.4000000000000004,
+          "nearFoot": [
+            13.16,
+            27
+          ],
+          "farFoot": [
+            19.3,
+            25
+          ],
+          "bootPixels": {
+            "Far boot": 19,
+            "Near boot": 19
+          },
+          "sole": {
+            "Far boot": {
+              "x": 20,
+              "y": 27,
+              "pixels": 5
+            },
+            "Near boot": {
+              "x": 14,
+              "y": 29,
+              "pixels": 5
+            }
+          },
+          "bounds": {
+            "x": 9,
+            "y": 3,
+            "w": 14,
+            "h": 27
+          }
+        },
+        {
+          "position": 4,
+          "phase": "Contact B",
+          "frame": 8,
+          "ms": 95,
+          "headY": 11,
+          "legDifference": -7.199999999999999,
+          "armDifference": 0.40000000000000036,
+          "armSwingDifference": 4.4,
+          "nearFoot": [
+            12.8,
+            26
+          ],
+          "farFoot": [
+            20,
+            26
+          ],
+          "bootPixels": {
+            "Far boot": 19,
+            "Near boot": 16
+          },
+          "sole": {
+            "Far boot": {
+              "x": 21,
+              "y": 28,
+              "pixels": 5
+            },
+            "Near boot": {
+              "x": 14,
+              "y": 28,
+              "pixels": 5
+            }
+          },
+          "bounds": {
+            "x": 9,
+            "y": 3,
+            "w": 15,
+            "h": 26
+          }
+        },
+        {
+          "position": 5,
+          "phase": "Down B",
+          "frame": 9,
+          "ms": 95,
+          "headY": 12,
+          "legDifference": -4.52,
+          "armDifference": -1.1000000000000014,
+          "armSwingDifference": 2.8999999999999986,
+          "nearFoot": [
+            13.2,
+            25
+          ],
+          "farFoot": [
+            17.72,
+            26
+          ],
+          "bootPixels": {
+            "Far boot": 17,
+            "Near boot": 18
+          },
+          "sole": {
+            "Far boot": {
+              "x": 19,
+              "y": 28,
+              "pixels": 5
+            },
+            "Near boot": {
+              "x": 14,
+              "y": 27,
+              "pixels": 5
+            }
+          },
+          "bounds": {
+            "x": 9,
+            "y": 4,
+            "w": 13,
+            "h": 25
+          }
+        },
+        {
+          "position": 6,
+          "phase": "Passing B",
+          "frame": 10,
+          "ms": 95,
+          "headY": 10,
+          "legDifference": 0.46000000000000085,
+          "armDifference": -3.799999999999999,
+          "armSwingDifference": 0.20000000000000107,
+          "nearFoot": [
+            15.9,
+            25
+          ],
+          "farFoot": [
+            15.44,
+            26
+          ],
+          "bootPixels": {
+            "Far boot": 8,
+            "Near boot": 18
+          },
+          "sole": {
+            "Far boot": {
+              "x": 16,
+              "y": 28,
+              "pixels": 5
+            },
+            "Near boot": {
+              "x": 17,
+              "y": 27,
+              "pixels": 5
+            }
+          },
+          "bounds": {
+            "x": 9,
+            "y": 2,
+            "w": 13,
+            "h": 27
+          }
+        },
+        {
+          "position": 7,
+          "phase": "Swing A",
+          "frame": 11,
+          "ms": 95,
+          "headY": 11,
+          "legDifference": 6.140000000000001,
+          "armDifference": -6.400000000000002,
+          "armSwingDifference": -2.400000000000002,
+          "nearFoot": [
+            19.3,
+            26
+          ],
+          "farFoot": [
+            13.16,
+            26
+          ],
+          "bootPixels": {
+            "Far boot": 19,
+            "Near boot": 19
+          },
+          "sole": {
+            "Far boot": {
+              "x": 14,
+              "y": 28,
+              "pixels": 5
+            },
+            "Near boot": {
+              "x": 20,
+              "y": 28,
+              "pixels": 5
+            }
+          },
+          "bounds": {
+            "x": 9,
+            "y": 3,
+            "w": 14,
+            "h": 26
+          }
+        }
+      ]
+    },
+    {
+      "direction": "left",
+      "neutralWidth": {
+        "torso": 10,
+        "bothLegs": 11,
+        "difference": 1,
+        "pilotGuideOnly": true
+      },
+      "progression": {
+        "alternateLead": true,
+        "passingGapPx": [
+          0.46000000000000085,
+          0.46000000000000085
+        ],
+        "passingCloserThanContact": true,
+        "passingRaisedHeadPx": [
+          1,
+          1
+        ],
+        "contactArmOppositeProjected": [
+          true,
+          true
+        ],
+        "passingVsDownGap": [
+          -4.059999999999999,
+          -4.059999999999999
+        ]
+      },
+      "contactJointMax": 0,
+      "frames": [
+        {
+          "position": 0,
+          "phase": "Contact A",
+          "frame": 4,
+          "ms": 95,
+          "headY": 11,
+          "legDifference": 7.199999999999999,
+          "armDifference": -8.400000000000002,
+          "armSwingDifference": -4.400000000000002,
+          "nearFoot": [
+            11,
+            27
+          ],
+          "farFoot": [
+            18.2,
+            25
+          ],
+          "bootPixels": {
+            "Far boot": 16,
+            "Near boot": 19
+          },
+          "sole": {
+            "Far boot": {
+              "x": 17,
+              "y": 27,
+              "pixels": 5
+            },
+            "Near boot": {
+              "x": 10,
+              "y": 29,
+              "pixels": 5
+            }
+          },
+          "bounds": {
+            "x": 8,
+            "y": 3,
+            "w": 15,
+            "h": 27
+          }
+        },
+        {
+          "position": 1,
+          "phase": "Down A",
+          "frame": 5,
+          "ms": 95,
+          "headY": 12,
+          "legDifference": 4.52,
+          "armDifference": -6.899999999999999,
+          "armSwingDifference": -2.8999999999999986,
+          "nearFoot": [
+            13.280000000000001,
+            27
+          ],
+          "farFoot": [
+            17.8,
+            24
+          ],
+          "bootPixels": {
+            "Far boot": 17,
+            "Near boot": 19
+          },
+          "sole": {
+            "Far boot": {
+              "x": 17,
+              "y": 26,
+              "pixels": 5
+            },
+            "Near boot": {
+              "x": 12,
+              "y": 29,
+              "pixels": 5
+            }
+          },
+          "bounds": {
+            "x": 10,
+            "y": 4,
+            "w": 13,
+            "h": 26
+          }
+        },
+        {
+          "position": 2,
+          "phase": "Passing A",
+          "frame": 6,
+          "ms": 95,
+          "headY": 10,
+          "legDifference": -0.46000000000000085,
+          "armDifference": -4.200000000000001,
+          "armSwingDifference": -0.20000000000000107,
+          "nearFoot": [
+            15.56,
+            27
+          ],
+          "farFoot": [
+            15.1,
+            24
+          ],
+          "bootPixels": {
+            "Far boot": 8,
+            "Near boot": 19
+          },
+          "sole": {
+            "Far boot": {
+              "x": 13,
+              "y": 26,
+              "pixels": 3
+            },
+            "Near boot": {
+              "x": 15,
+              "y": 29,
+              "pixels": 5
+            }
+          },
+          "bounds": {
+            "x": 10,
+            "y": 2,
+            "w": 13,
+            "h": 28
+          }
+        },
+        {
+          "position": 3,
+          "phase": "Swing B",
+          "frame": 7,
+          "ms": 95,
+          "headY": 11,
+          "legDifference": -6.140000000000001,
+          "armDifference": -1.5999999999999996,
+          "armSwingDifference": 2.4000000000000004,
+          "nearFoot": [
+            17.84,
+            27
+          ],
+          "farFoot": [
+            11.7,
+            25
+          ],
+          "bootPixels": {
+            "Far boot": 19,
+            "Near boot": 19
+          },
+          "sole": {
+            "Far boot": {
+              "x": 11,
+              "y": 27,
+              "pixels": 5
+            },
+            "Near boot": {
+              "x": 17,
+              "y": 29,
+              "pixels": 5
+            }
+          },
+          "bounds": {
+            "x": 9,
+            "y": 3,
+            "w": 14,
+            "h": 27
+          }
+        },
+        {
+          "position": 4,
+          "phase": "Contact B",
+          "frame": 8,
+          "ms": 95,
+          "headY": 11,
+          "legDifference": -7.199999999999999,
+          "armDifference": 0.40000000000000036,
+          "armSwingDifference": 4.4,
+          "nearFoot": [
+            18.2,
+            26
+          ],
+          "farFoot": [
+            11,
+            26
+          ],
+          "bootPixels": {
+            "Far boot": 19,
+            "Near boot": 16
+          },
+          "sole": {
+            "Far boot": {
+              "x": 10,
+              "y": 28,
+              "pixels": 5
+            },
+            "Near boot": {
+              "x": 17,
+              "y": 28,
+              "pixels": 5
+            }
+          },
+          "bounds": {
+            "x": 8,
+            "y": 3,
+            "w": 15,
+            "h": 26
+          }
+        },
+        {
+          "position": 5,
+          "phase": "Down B",
+          "frame": 9,
+          "ms": 95,
+          "headY": 12,
+          "legDifference": -4.52,
+          "armDifference": -1.0999999999999996,
+          "armSwingDifference": 2.9000000000000004,
+          "nearFoot": [
+            17.8,
+            25
+          ],
+          "farFoot": [
+            13.280000000000001,
+            26
+          ],
+          "bootPixels": {
+            "Far boot": 17,
+            "Near boot": 18
+          },
+          "sole": {
+            "Far boot": {
+              "x": 12,
+              "y": 28,
+              "pixels": 5
+            },
+            "Near boot": {
+              "x": 17,
+              "y": 27,
+              "pixels": 5
+            }
+          },
+          "bounds": {
+            "x": 10,
+            "y": 4,
+            "w": 13,
+            "h": 25
+          }
+        },
+        {
+          "position": 6,
+          "phase": "Passing B",
+          "frame": 10,
+          "ms": 95,
+          "headY": 10,
+          "legDifference": 0.46000000000000085,
+          "armDifference": -3.799999999999999,
+          "armSwingDifference": 0.20000000000000107,
+          "nearFoot": [
+            15.1,
+            25
+          ],
+          "farFoot": [
+            15.56,
+            26
+          ],
+          "bootPixels": {
+            "Far boot": 8,
+            "Near boot": 18
+          },
+          "sole": {
+            "Far boot": {
+              "x": 15,
+              "y": 28,
+              "pixels": 5
+            },
+            "Near boot": {
+              "x": 14,
+              "y": 27,
+              "pixels": 5
+            }
+          },
+          "bounds": {
+            "x": 10,
+            "y": 2,
+            "w": 13,
+            "h": 27
+          }
+        },
+        {
+          "position": 7,
+          "phase": "Swing A",
+          "frame": 11,
+          "ms": 95,
+          "headY": 11,
+          "legDifference": 6.140000000000001,
+          "armDifference": -6.4,
+          "armSwingDifference": -2.4000000000000004,
+          "nearFoot": [
+            11.7,
+            26
+          ],
+          "farFoot": [
+            17.84,
+            26
+          ],
+          "bootPixels": {
+            "Far boot": 19,
+            "Near boot": 19
+          },
+          "sole": {
+            "Far boot": {
+              "x": 17,
+              "y": 28,
+              "pixels": 5
+            },
+            "Near boot": {
+              "x": 11,
+              "y": 28,
+              "pixels": 5
+            }
+          },
+          "bounds": {
+            "x": 9,
+            "y": 3,
+            "w": 14,
+            "h": 26
+          }
+        }
+      ]
+    }
+  ]
+}
