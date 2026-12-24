@@ -55,8 +55,10 @@ try{
  // Ample unobstructed central paths; each facing starts separately so no
  // unintended collision masks player walk animation.
  const probes=[['ArrowRight','right',[175,164],'x',1],['ArrowLeft','left',[320,164],'x',-1],['ArrowDown','down',[244,137],'y',1],['ArrowUp','up',[244,286],'y',-1]]
+ if(manifest.player.directionMode==='eight')probes.push([['ArrowRight','ArrowDown'],'down-right',[244,145],'x',1],[['ArrowLeft','ArrowDown'],'down-left',[244,145],'x',-1],[['ArrowRight','ArrowUp'],'up-right',[244,183],'x',1],[['ArrowLeft','ArrowUp'],'up-left',[244,183],'x',-1])
  for(const [key,facing,start,axis,sign] of probes){
-  await place(...start);await page.keyboard.down(key)
+  const motionKeys=Array.isArray(key)?key:[key]
+  await place(...start);for(const input of motionKeys)await page.keyboard.down(input)
   await waitPlayer({facing,clip:'walk'})
   const before=await state()
   const timeout=Math.min(7000, Math.max(550, 2*manifest.player.views[facing].walk.reduce((n,f)=>n+f.duration,0)+150))
@@ -69,16 +71,18 @@ try{
   assert.equal(seen.length,manifest.player.views[facing].walk.length,'All authored playback positions must be observed '+facing)
   const last=await state();assert.ok(sign*(last[axis]-before[axis])>2,JSON.stringify(last))
   const pixel=await visual(facing,'walk',facing+'-walk-native.png')
-  await page.keyboard.up(key);await waitPlayer({facing,clip:'idle'})
+  await Promise.all(motionKeys.map(input=>page.keyboard.up(input)));await waitPlayer({facing,clip:'idle'})
   const idle=await visual(facing,'idle',facing+'-idle-native.png')
-  const axisSpeed=expectedSpeed*(axis==='y'?projectionY:1),step=axisSpeed/last.physicsFps,changes=[]
+  const axisSpeed=expectedSpeed*(axis==='y'?projectionY:1)/(motionKeys.length===2?Math.SQRT2:1),step=axisSpeed/last.physicsFps,changes=[]
   for(let i=1;i<walking.length;i++){const delta=sign*(walking[i].pos-walking[i-1].pos);if(delta>0.01)changes.push(delta)}
   const minStep=Math.min(...changes)
   // Each successful fixed-step interval should be an integer multiple; the
   // minimum single-step displacement must agree with the manifest speed.
   assert.ok(changes.length>=3&&Math.abs(minStep-step)<.025,{minStep,step})
   for(const d of changes)assert.ok(Math.abs(d/step-Math.round(d/step))<.025, 'Physics step mismatch')
-  measurements.push({facing,seen,expectedFrames:manifest.player.views[facing].walk.length,expectedSpeed:axisSpeed,physicsFps:last.physicsFps,minimumMeasuredStep:minStep,measuredSpeed:minStep*last.physicsFps,walkPixels:pixel,idlePixels:idle,walkDistance:sign*(last[axis]-before[axis]),samples:walking})
+  let diagonalYSpeed=null
+  if(motionKeys.length===2){const dy=[];for(let i=1;i<walking.length;i++){const diff=Math.abs(walking[i].y-walking[i-1].y);if(diff>0.01)dy.push(diff)};diagonalYSpeed=Math.min(...dy)*last.physicsFps;assert.ok(Math.abs(diagonalYSpeed-expectedSpeed*projectionY/Math.SQRT2)<.03)}
+  measurements.push({facing,diagonalYSpeed,seen,expectedFrames:manifest.player.views[facing].walk.length,expectedSpeed:axisSpeed,physicsFps:last.physicsFps,minimumMeasuredStep:minStep,measuredSpeed:minStep*last.physicsFps,walkPixels:pixel,idlePixels:idle,walkDistance:sign*(last[axis]-before[axis]),samples:walking})
  }
  const action=Object.entries(manifest.player.views).find(([d,v])=>v.dig?.length)
  let actionProof=null

@@ -23,35 +23,62 @@ export function scenePlayerClips(asset) {
 }
 
 const cardinalViews = ['down', 'left', 'right', 'up']
+export const eightScenePlayerDirections = [...cardinalViews, 'down-left', 'down-right', 'up-left', 'up-right']
+
+// Eight-view playback is explicit and accepts only a fully registered,
+// native-aligned actor. Legacy cardinal/single selection is unchanged.
+function alignedAnchor(member, selected) {
+  const nativePoint = asset => {
+    const a = asset?.anchor
+    if (!Array.isArray(a) || a.length !== 2 || !a.every(v => Number.isFinite(v) && v >= 0 && v <= 1)) return null
+    const pixels = a.map((v,i) => v * [asset.width,asset.height][i])
+    return pixels.every(v => Math.abs(v - Math.round(v)) <= 1e-8) ? pixels.map(Math.round) : null
+  }
+  const a = nativePoint(member), b = nativePoint(selected)
+  return Boolean(a && b && a.every((v,i) => v === b[i]))
+}
+
+function oneShotOrder(member, tag) {
+  const clip = member.clips?.find(clip => clip.tag === tag && clip.loop === false)
+  if (!clip) return null
+  const tagged = member.frames.flatMap((f,index) => f.tag === tag ? [index] : [])
+  const frames = clip.order ?? tagged
+  return tagged.length > 0 && tagged.length <= 32 && frames.length === tagged.length &&
+    new Set(frames).size === frames.length && frames.every(index =>
+      tagged.includes(index) && Number.isInteger(member.frames[index].duration) &&
+      member.frames[index].duration >= 10 && member.frames[index].duration <= 60000) ? frames : null
+}
 
 // One selected member can drive the whole linked actor. An incomplete set
 // remains usable as a single view instead of breaking existing saved scenes.
-export function scenePlayerViews(selected, getAsset) {
+export function scenePlayerViews(selected, getAsset, directionMode) {
+  const eight = directionMode === 'eight', directions = eight ? eightScenePlayerDirections : cardinalViews
   const set = selected?.directionSet
-  if (!set || !cardinalViews.some(direction => set.members?.[direction] === selected.id)) return null
+  if (!set || !directions.some(direction => set.members?.[direction] === selected.id)) return null
+  if (eight && (typeof set.id !== 'string' || !set.id || Object.keys(set.members).length !== directions.length)) return null
   const views = {}
-  for (const direction of cardinalViews) {
+  for (const direction of directions) {
     const memberId = set.members[direction]
     const member = typeof memberId === 'string' ? getAsset(memberId) : null
     const order = scenePlayerClips(member)
     if (!order || member.directionSet?.id !== set.id ||
-        !cardinalViews.every(name => member.directionSet.members?.[name] === set.members[name]) ||
+        !directions.every(name => member.directionSet.members?.[name] === set.members[name]) ||
         member.width !== selected.width || member.height !== selected.height) return null
-    const dig = member.clips?.find(clip => clip.tag === 'dig' && clip.loop === false)
-    if (dig) {
-      const tagged = member.frames.flatMap((f,index)=>f.tag === dig.tag ? [index] : [])
-      const frames = dig.order ?? tagged
-      if (tagged.length > 0 && tagged.length <= 32 && frames.length === tagged.length &&
-          new Set(frames).size === frames.length && frames.every(index =>
-            tagged.includes(index) && Number.isInteger(member.frames[index].duration) &&
-            member.frames[index].duration >= 10 && member.frames[index].duration <= 60000)) order.dig = frames
+    if (eight && (member.id !== memberId || Object.keys(member.directionSet.members).length !== directions.length ||
+        !alignedAnchor(member, selected))) return null
+    const dig = oneShotOrder(member, 'dig')
+    if (dig) order.dig = dig
+    if (eight) {
+      const mine = oneShotOrder(member, 'mine')
+      if (mine) order.mine = mine
     }
     views[direction] = {asset:member, orders:order}
   }
-  if (new Set(Object.values(views).map(({asset})=>asset.id)).size !== cardinalViews.length) return null
+  if (new Set(Object.values(views).map(({asset})=>asset.id)).size !== directions.length) return null
   // Keep the control predictable: digging is either available in every
   // direction or absent, never a direction-specific surprise.
-  if (Object.values(views).some(({orders})=>!orders.dig))
-    for (const {orders} of Object.values(views)) delete orders.dig
+  for (const action of eight ? ['dig', 'mine'] : ['dig'])
+    if (Object.values(views).some(({orders}) => !orders[action]))
+      for (const {orders} of Object.values(views)) delete orders[action]
   return views
 }

@@ -5,6 +5,7 @@ import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { extendedFootprints } from './building-scene-placement.js'
 import { jsonFile } from './pack.js'
+import { eightScenePlayerDirections } from '../public/scene-player-clips.js'
 
 const require = createRequire(import.meta.url)
 const runtimeFiles = ['README.md', 'index.html', 'game.js', 'serve.mjs']
@@ -79,6 +80,30 @@ export function scenePhaserProjectFiles({ manifest, tileset, map, atlas, props =
           }`)
       .replace('(oldX-foot.x)**2+(oldY-foot.y)**2 > 0.0225','(oldX-foot.x)**2+(oldY-foot.y)**2 > 0.00000001'))
   }
+  if(manifest.player?.directionMode==='eight'){
+    const directions=eightScenePlayerDirections, views=manifest.player.views
+    if(!views||Object.keys(views).length!==directions.length||!directions.every(direction=>Object.hasOwn(views,direction)))
+      throw new Error('Eight-direction playback requires all eight views')
+    for(const action of ['dig','mine']){
+      const count=directions.filter(direction=>Object.hasOwn(views[direction],action)).length
+      if(count!==0&&count!==directions.length)throw new Error('Incomplete eight-direction action: '+action)
+    }
+    output['game.js']=Buffer.from(output['game.js'].toString('utf8')
+      .replace("    const sets = views ? ['down', 'left', 'right', 'up'].map((facing) => views[facing]) : [playerArt?.clips]",`    const directions = ${JSON.stringify(directions)}
+    requireFit(playerArt?.directionMode === 'eight' && views && Object.keys(views).length===8 && directions.every(direction=>Object.hasOwn(views,direction)),'Invalid eight-direction player views.')
+    const sets = directions.map(facing => views[facing])
+    for (const action of ['dig','mine']) {
+      const count = sets.filter(view=>view && Object.hasOwn(view,action)).length
+      requireFit(count===0 || count===8,'Incomplete eight-direction action.')
+    }`)
+      .replace(`              // Last axis wins while moving diagonally; favor vertical from a standstill.
+              facing = motion.x && (!motion.y || facing === 'left' || facing === 'right')
+                ? (motion.x > 0 ? 'right' : 'left') : (motion.y > 0 ? 'down' : 'up')`,`              // Decide direction on ground input before projecting screen Y.
+              facing = motion.x && motion.y
+                ? (motion.y > 0 ? 'down-' : 'up-') + (motion.x > 0 ? 'right' : 'left')
+                : motion.x ? (motion.x > 0 ? 'right' : 'left') : (motion.y > 0 ? 'down' : 'up')`)
+      .replace('(oldX-foot.x)**2+(oldY-foot.y)**2 > 0.0225','(oldX-foot.x)**2+(oldY-foot.y)**2 > 0.00000001'))
+  }
   if (manifest.props.some(prop => prop.anchor)) {
     const legacy = "return this.add.image(prop.x, prop.y, 'prop-' + index).setOrigin(.5, 1).setDepth(prop.y)"
     const authored = `const sprite = this.add.image(prop.x, prop.y, 'prop-' + index)
@@ -111,7 +136,7 @@ export function scenePhaserProjectFiles({ manifest, tileset, map, atlas, props =
   }
   if (manifest.player) {
     const views = manifest.player.views
-    const sets = views ? ['down', 'left', 'right', 'up'].map((facing) => views[facing]) : [manifest.player.clips]
+    const sets = views ? (manifest.player.directionMode==='eight'?eightScenePlayerDirections:['down', 'left', 'right', 'up']).map((facing) => views[facing]) : [manifest.player.clips]
     for (const clips of sets) for (const tag of ['idle', 'walk', ...['dig','mine'].filter(tag => views && clips?.[tag] !== undefined)]) {
       const frames = clips?.[tag]
       if (!Array.isArray(frames) || !frames.length) throw new Error('Phaser player requires idle and walk frames')

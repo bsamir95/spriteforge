@@ -698,7 +698,7 @@ function withPropFootprints(base, extended=false) {
                     return fail("Local prop footprint outside the terrain.")
                 solid(center, extent, "prop " + str(props.size() - 1) + ":" + str(i))`)
 }
-export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = false, animatedPlayer = false, explicitWalkSpeed = false, explicitWalkProjectionY = false, explicitPropAnchors = false, multiPropFootprints = false, extendedPropFootprints = false } = {}) {
+export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = false, animatedPlayer = false, explicitWalkSpeed = false, explicitWalkProjectionY = false, eightDirections = false, explicitPropAnchors = false, multiPropFootprints = false, extendedPropFootprints = false } = {}) {
   const legacy = nativeTerrain ? nativeScript : script
   const anchored = explicitPropAnchors ? withPropAnchors(legacy) : legacy
   const collisionBase = multiPropFootprints ? withPropFootprints(anchored,extendedPropFootprints) : anchored
@@ -732,7 +732,7 @@ export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = fa
   // requiring a legacy 0.15 px step every physics tick.
   if(explicitWalkProjectionY&&(!explicitWalkSpeed||!animatedPlayer))
     throw new Error('Walk projection Y requires an explicit walk speed and a library player')
-  const runtime=explicitWalkProjectionY?speedRuntime
+  const projectedRuntime=explicitWalkProjectionY?speedRuntime
     .replace('var walk_speed := SPEED','var walk_speed := SPEED\nvar walk_projection_y := 1.0')
     .replace('    player.velocity = direction.limit_length() * walk_speed',`    var movement := direction.limit_length() * walk_speed
     movement.y *= walk_projection_y
@@ -744,6 +744,32 @@ export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = fa
     walk_projection_y = float(configured_projection_y)`)
     .replace('player.position.distance_squared_to(last) > 0.0225','player.position.distance_squared_to(last) > 0.00000001')
     :speedRuntime
+  // An explicitly opted-in complete eight-way library actor. Keep the
+  // original cardinal generator byte-for-byte for every older scene.
+  if(eightDirections&&!animatedPlayer)throw new Error('Eight directions require a library player')
+  const runtime=eightDirections?projectedRuntime
+    .replace('    if player_directional and (not views is Dictionary or views.size() != 4):',`    if spec.get("directionMode") != "eight" or not player_directional or not views is Dictionary or views.size() != 8:`)
+    .replace('    var facings := [&"down", &"left", &"right", &"up"] if player_directional else [&""]',`    var facings := [&"down", &"left", &"right", &"up", &"down-left", &"down-right", &"up-left", &"up-right"]
+    for action: StringName in [&"dig", &"mine"]:
+        var action_views := 0
+        for facing: StringName in facings:
+            if not views.get(facing) is Dictionary:
+                return false
+            if views[facing].has(action):
+                action_views += 1
+        if action_views != 0 and action_views != 8:
+            return false`)
+    .replace('func player_direction(direction: Vector2) -> StringName:\n    if absf(direction.x) > absf(direction.y):',`func player_direction(direction: Vector2) -> StringName:
+    # Choose from the original ground input, before screen projection.
+    if not is_zero_approx(direction.x) and not is_zero_approx(direction.y):
+        return StringName(("down-" if direction.y > 0 else "up-") + ("right" if direction.x > 0 else "left"))
+    if absf(direction.x) > absf(direction.y):`)
+    .replace('var directions_to_check := [Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT, Vector2.UP]',
+      'var directions_to_check := [Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2(-1,1), Vector2(1,1), Vector2(-1,-1), Vector2(1,-1)]')
+    .replace('PASS: all four directional walk states','PASS: all eight directional walk states')
+    // Eight-way authoring may also use a reviewed low speed without projection.
+    .replace('player.position.distance_squared_to(last) > 0.0225','player.position.distance_squared_to(last) > 0.00000001')
+    :projectedRuntime
   return {
     'project.godot': project,
     'scene-main.tscn': nativeTerrain ? nativeScene : scene,

@@ -41,7 +41,10 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     '<label class="control">' + label('Scene player') + '<select name="stageActor" aria-label="' + label('Scene player') +
     '" aria-describedby="stage-actor-hint"><option value="">' + label('Test avatar') + '</option>' + choices(actors) + '</select></label>' +
     '<p id="stage-actor-hint" class="muted">' + label('Choose a library sprite with Idle and Walk clips.') + '</p>' +
-    '<div id="stage-speed-control" hidden><label class="control">' + label('Walk speed (px/s, optional)') +
+    '<div id="stage-speed-control" hidden><div id="stage-directions-control" hidden><label class="control">' + label('Player directions') +
+    '<select name="stageDirectionMode" aria-label="' + label('Player directions') + '" aria-describedby="stage-directions-hint">' +
+    '<option value="">' + label('Default four or single view') + '</option><option value="eight">' + label('Eight directions') + '</option></select></label>' +
+    '<p id="stage-directions-hint" class="muted"></p></div><label class="control">' + label('Walk speed (px/s, optional)') +
     '<input name="stageWalkSpeed" type="number" min="1" max="512" step="any" aria-label="' + label('Walk speed (px/s, optional)') + '" aria-describedby="stage-speed-hint"></label>' +
     '<p id="stage-speed-hint" class="muted">' + label('Leave blank for the engine default. Set a reviewed native speed to match the same walking animation in Godot and Phaser.') + '</p>' +
     '<label class="control">' + label('Vertical walk scale (optional)') +
@@ -302,8 +305,18 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     const library = s.p?.assets ?? project.assets
     const byId = id => library.find(a => a.id === id)
     const actor = byId(f.stageActor.value)
-    const actorViews = actor ? scenePlayerViews(actor,byId) : null
+    const actorEight=actor?scenePlayerViews(actor,byId,'eight'):null
+    const wantsEight=scene?.player?.directionMode==='eight'
+    const actorViews = actor ? (wantsEight?actorEight:scenePlayerViews(actor,byId)) : null
+    $('#stage-directions-control').hidden=!scene?.player||(!wantsEight&&!actorEight&&Object.keys(actor?.directionSet?.members??{}).length!==8)
+    f.stageDirectionMode.disabled=busy||!scene?.player
+    f.stageDirectionMode.querySelector('[value="eight"]').disabled=!actorEight
+    $('#stage-directions-hint').textContent=t(actorEight
+      ? 'Eight directions use all linked views, including four diagonal Idle and Walk clips.'
+      : 'Eight directions require eight linked Idle and Walk views with matching native size and anchor.')
     $('#stage-actor-hint').textContent = t(!actor ? 'Choose a library sprite with Idle and Walk clips.'
+      : wantsEight ? (actorViews?.down.orders.dig ? 'Eight directions linked. Press E to Dig in the exported scene.'
+      : actorViews ? 'Eight directions linked for Idle and Walk.' : 'Eight directions require eight linked Idle and Walk views with matching native size and anchor.')
       : actorViews?.down.orders.dig ? 'Four directions linked. Press E to Dig in the exported scene.'
       : actorViews ? 'Four directions linked for Idle and Walk.' : 'This sprite uses a single Idle and Walk view.')
     f.stageProp.disabled = busy || !props.length
@@ -537,6 +550,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
       f.stageActor.add(option)
     }
     f.stageActor.value = id
+    f.stageDirectionMode.value=scene?.player?.directionMode??''
     f.stageWalkSpeed.value=scene?.player?.walkSpeed??''
     f.stageWalkProjectionY.value=scene?.player?.walkProjectionY??''
     f.stageAuthoredAnchor.checked=scene?.player?.anchorMode==='authored'
@@ -613,6 +627,11 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
       const p=scene.props[f.placedProp.value]
       if (f.propStyle.value) p.style=f.propStyle.value
       else delete p.style
+      schedule()
+    }
+    if(event.target===f.stageDirectionMode&&scene?.player){
+      if(f.stageDirectionMode.value==='eight')scene.player.directionMode='eight'
+      else delete scene.player.directionMode
       schedule()
     }
     if(event.target===f.stageAuthoredAnchor&&scene?.player){

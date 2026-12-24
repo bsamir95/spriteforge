@@ -38,8 +38,25 @@ const projectionAdditions={
  'scene.prop_brush.preview':'754bf210ec38225fa9eb4fbe8036bcfb788384cc5f304a9b1ba6f87803b8e7c5',
  'scene.prop_brush_preset.preview':'dbf403b787904b713f6546447ec6a77727cb0e9e797f50e84dfc4ff69fe25aac',
 }
+// Explicit eight-direction playback adds one optional literal only.
+const directionAdditions={
+ 'scene.stage.preview':'65625eacb0abe300612d5f0041faaaf8d880c84d1af150f8700fc724dd2e5f8c',
+ 'scene.stage.compare_styles':'367365565b45267270f5944507213c937f02beb8ee79a343e3c565a85f7d7a58',
+ 'scene.stage.save':'13ffcb632ebb02a14c061f4fb008d8f68916ce7db0cbb2e86c49b1f71b5b583b',
+ 'scene.stage.export':'61482d96f22465e67d20a06942adfd3b712e71ca888baa3cbde98514cce4073f',
+ 'scene.prop_variants.preview':'8fa871a2fe11be7c1e0c9d49be8ebec01c4c9c22d6e3d0e73a5a712d2873122d',
+ 'scene.prop_brush.preview':'c5cbd90fb68a8701b9b3f92534d3fe78990ac3434cbdc41014bf0dce65beb251',
+ 'scene.prop_brush_preset.preview':'17a9b4f9f2fdabaa307e150283d809ca500662f97af3c734b9cb282059f73f83',
+}
 const entry=x=>{
  const schema=structuredClone(x.inputSchema)
+ if(Object.hasOwn(directionAdditions,x.name)){
+  assert.equal(hash(schema),directionAdditions[x.name],x.name+' reviewed optional direction mode')
+  const player=schema.properties.scene.properties.player
+  assert.deepEqual(player.properties.directionMode,{type:'string',const:'eight'})
+  assert.ok(!player.required?.includes('directionMode'))
+  delete player.properties.directionMode
+ }
  if(Object.hasOwn(projectionAdditions,x.name)){
   assert.equal(hash(schema),projectionAdditions[x.name],x.name+' reviewed optional projection')
   const player=schema.properties.scene.properties.player
@@ -72,7 +89,7 @@ test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID,
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):frozen.full
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350),'startup contract payload grew')
   }finally{await c.close()}
  }
 })
