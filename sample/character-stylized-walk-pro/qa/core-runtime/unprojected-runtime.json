@@ -1,0 +1,233 @@
+{
+  "speed": 6,
+  "projection": 1,
+  "projectionOmitted": true,
+  "expected": [
+    [
+      6,
+      0
+    ],
+    [
+      0,
+      6
+    ],
+    [
+      -6,
+      0
+    ],
+    [
+      0,
+      -6
+    ],
+    [
+      -4.242640687119285,
+      4.242640687119285
+    ],
+    [
+      4.242640687119285,
+      4.242640687119285
+    ],
+    [
+      -4.242640687119285,
+      -4.242640687119285
+    ],
+    [
+      4.242640687119285,
+      -4.242640687119285
+    ]
+  ],
+  "godot": {
+    "actions": [
+      {
+        "drift": 0,
+        "released": "up-right_idle",
+        "started": true
+      },
+      {
+        "drift": 0,
+        "released": "up-right_idle",
+        "started": true
+      }
+    ],
+    "blockedAnimation": "left_idle",
+    "blockedX": 5.00015497207642,
+    "events": [
+      [
+        "dig-proof",
+        "up-right",
+        "dig",
+        0
+      ],
+      [
+        "mine-proof",
+        "up-right",
+        "mine",
+        0
+      ]
+    ],
+    "rows": [
+      {
+        "dx": 6.0003662109375,
+        "dy": 0,
+        "released": "right_idle",
+        "walk": "right_walk"
+      },
+      {
+        "dx": 0,
+        "dy": 5.99990844726562,
+        "released": "down_idle",
+        "walk": "down_walk"
+      },
+      {
+        "dx": -6.0003662109375,
+        "dy": 0,
+        "released": "left_idle",
+        "walk": "left_walk"
+      },
+      {
+        "dx": 0,
+        "dy": -5.99990844726562,
+        "released": "up_idle",
+        "walk": "up_walk"
+      },
+      {
+        "dx": -4.2425537109375,
+        "dy": 4.2425537109375,
+        "released": "down-left_idle",
+        "walk": "down-left_walk"
+      },
+      {
+        "dx": 4.2425537109375,
+        "dy": 4.2425537109375,
+        "released": "down-right_idle",
+        "walk": "down-right_walk"
+      },
+      {
+        "dx": -4.2425537109375,
+        "dy": -4.2425537109375,
+        "released": "up-left_idle",
+        "walk": "up-left_walk"
+      },
+      {
+        "dx": 4.2425537109375,
+        "dy": -4.2425537109375,
+        "released": "up-right_idle",
+        "walk": "up-right_walk"
+      }
+    ]
+  },
+  "phaser": {
+    "rows": [
+      {
+        "velocity": [
+          5.999999999999659,
+          0
+        ],
+        "facing": "right",
+        "walk": "walk",
+        "steps": 20,
+        "released": "idle"
+      },
+      {
+        "velocity": [
+          0,
+          5.999999999999659
+        ],
+        "facing": "down",
+        "walk": "walk",
+        "steps": 20,
+        "released": "idle"
+      },
+      {
+        "velocity": [
+          -5.999999999999659,
+          0
+        ],
+        "facing": "left",
+        "walk": "walk",
+        "steps": 20,
+        "released": "idle"
+      },
+      {
+        "velocity": [
+          0,
+          -5.999999999999659
+        ],
+        "facing": "up",
+        "walk": "walk",
+        "steps": 20,
+        "released": "idle"
+      },
+      {
+        "velocity": [
+          -4.242640687118637,
+          4.24264068711949
+        ],
+        "facing": "down-left",
+        "walk": "walk",
+        "steps": 20,
+        "released": "idle"
+      },
+      {
+        "velocity": [
+          4.242640687118637,
+          4.24264068711949
+        ],
+        "facing": "down-right",
+        "walk": "walk",
+        "steps": 20,
+        "released": "idle"
+      },
+      {
+        "velocity": [
+          -4.242640687118637,
+          -4.24264068711949
+        ],
+        "facing": "up-left",
+        "walk": "walk",
+        "steps": 20,
+        "released": "idle"
+      },
+      {
+        "velocity": [
+          4.242640687118637,
+          -4.24264068711949
+        ],
+        "facing": "up-right",
+        "walk": "walk",
+        "steps": 20,
+        "released": "idle"
+      }
+    ],
+    "actions": [
+      {
+        "clip": "dig",
+        "drift": 0,
+        "retained": "up-right",
+        "events": [
+          {
+            "event": "dig-proof",
+            "clip": "dig",
+            "facing": "up-right",
+            "frame": 0
+          }
+        ]
+      },
+      {
+        "clip": "mine",
+        "drift": 0,
+        "retained": "up-right",
+        "events": [
+          {
+            "event": "mine-proof",
+            "clip": "mine",
+            "facing": "up-right",
+            "frame": 0
+          }
+        ]
+      }
+    ],
+    "blockedX": 5,
+    "blockedAnimation": "idle"
+  }
+}

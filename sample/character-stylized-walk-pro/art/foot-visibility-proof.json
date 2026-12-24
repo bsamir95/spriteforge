@@ -1,0 +1,8465 @@
+{
+  "sourceHash": "37ccc5945ec1ec52159293809ea9b2125fbe2ba2c47dfe1b6b19fd107560a42f",
+  "actualFrames": 64,
+  "samples": 80,
+  "cardinal": [
+    "down",
+    "up",
+    "right",
+    "left"
+  ],
+  "fullyVisible": 47,
+  "partiallyOccluded": 21,
+  "notAtMarker": 12,
+  "fullyHidden": 1,
+  "intervals": [
+    {
+      "direction": "down",
+      "side": "left",
+      "start": 0,
+      "end": 4,
+      "known": 5,
+      "unknown": 0,
+      "maxNativeVisibleMarkerDrift": 0.5,
+      "physicalWorldDrift": 0
+    },
+    {
+      "direction": "down",
+      "side": "right",
+      "start": 4,
+      "end": 8,
+      "known": 5,
+      "unknown": 0,
+      "maxNativeVisibleMarkerDrift": 0.5,
+      "physicalWorldDrift": 0
+    },
+    {
+      "direction": "down-right",
+      "side": "left",
+      "start": 0,
+      "end": 4,
+      "known": 3,
+      "unknown": 2,
+      "maxNativeVisibleMarkerDrift": 0.7097039216746368,
+      "physicalWorldDrift": 5.0242958677880805e-15
+    },
+    {
+      "direction": "down-right",
+      "side": "right",
+      "start": 4,
+      "end": 8,
+      "known": 5,
+      "unknown": 0,
+      "maxNativeVisibleMarkerDrift": 0.7905694150420933,
+      "physicalWorldDrift": 0
+    },
+    {
+      "direction": "right",
+      "side": "left",
+      "start": 0,
+      "end": 4,
+      "known": 1,
+      "unknown": 4,
+      "maxNativeVisibleMarkerDrift": null,
+      "physicalWorldDrift": 0
+    },
+    {
+      "direction": "right",
+      "side": "right",
+      "start": 4,
+      "end": 8,
+      "known": 5,
+      "unknown": 0,
+      "maxNativeVisibleMarkerDrift": 0,
+      "physicalWorldDrift": 0
+    },
+    {
+      "direction": "up-right",
+      "side": "left",
+      "start": 0,
+      "end": 4,
+      "known": 5,
+      "unknown": 0,
+      "maxNativeVisibleMarkerDrift": 0.7905694150420933,
+      "physicalWorldDrift": 3.552713678800501e-15
+    },
+    {
+      "direction": "up-right",
+      "side": "right",
+      "start": 4,
+      "end": 8,
+      "known": 5,
+      "unknown": 0,
+      "maxNativeVisibleMarkerDrift": 0.7097039216746368,
+      "physicalWorldDrift": 0
+    },
+    {
+      "direction": "up",
+      "side": "left",
+      "start": 0,
+      "end": 4,
+      "known": 5,
+      "unknown": 0,
+      "maxNativeVisibleMarkerDrift": 0.5,
+      "physicalWorldDrift": 0
+    },
+    {
+      "direction": "up",
+      "side": "right",
+      "start": 4,
+      "end": 8,
+      "known": 5,
+      "unknown": 0,
+      "maxNativeVisibleMarkerDrift": 0.5,
+      "physicalWorldDrift": 0
+    },
+    {
+      "direction": "up-left",
+      "side": "left",
+      "start": 0,
+      "end": 4,
+      "known": 5,
+      "unknown": 0,
+      "maxNativeVisibleMarkerDrift": 0.7097039216746361,
+      "physicalWorldDrift": 3.972054645195637e-15
+    },
+    {
+      "direction": "up-left",
+      "side": "right",
+      "start": 4,
+      "end": 8,
+      "known": 5,
+      "unknown": 0,
+      "maxNativeVisibleMarkerDrift": 0.7905694150420949,
+      "physicalWorldDrift": 1.7763568394002505e-15
+    },
+    {
+      "direction": "left",
+      "side": "left",
+      "start": 0,
+      "end": 4,
+      "known": 5,
+      "unknown": 0,
+      "maxNativeVisibleMarkerDrift": 0,
+      "physicalWorldDrift": 0
+    },
+    {
+      "direction": "left",
+      "side": "right",
+      "start": 4,
+      "end": 8,
+      "known": 1,
+      "unknown": 4,
+      "maxNativeVisibleMarkerDrift": null,
+      "physicalWorldDrift": 1.7763568394002505e-15
+    },
+    {
+      "direction": "down-left",
+      "side": "left",
+      "start": 0,
+      "end": 4,
+      "known": 5,
+      "unknown": 0,
+      "maxNativeVisibleMarkerDrift": 0.7905694150420933,
+      "physicalWorldDrift": 3.552713678800501e-15
+    },
+    {
+      "direction": "down-left",
+      "side": "right",
+      "start": 4,
+      "end": 8,
+      "known": 3,
+      "unknown": 2,
+      "maxNativeVisibleMarkerDrift": 0.7097039216746368,
+      "physicalWorldDrift": 0
+    }
+  ],
+  "visibleMaskSamples": [
+    {
+      "direction": "down",
+      "position": 0,
+      "frame": 1,
+      "side": "left",
+      "role": "Near boot",
+      "markerNative": [
+        19,
+        29
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          18,
+          26
+        ],
+        [
+          19,
+          26
+        ],
+        [
+          20,
+          26
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          17,
+          27
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          19,
+          27
+        ],
+        [
+          20,
+          27
+        ],
+        [
+          21,
+          27
+        ],
+        [
+          17,
+          28
+        ],
+        [
+          18,
+          28
+        ],
+        [
+          19,
+          28
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          21,
+          28
+        ],
+        [
+          18,
+          29
+        ],
+        [
+          19,
+          29
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          21,
+          29
+        ],
+        [
+          22,
+          29
+        ]
+      ],
+      "individualLayerPixels": 19,
+      "visibleBootPixels": 19,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        19.36842105263158,
+        27.57894736842105
+      ],
+      "bottomEdgeCentroid": [
+        20,
+        29
+      ],
+      "physicalWorld": [
+        19.45,
+        29.175
+      ],
+      "nativeMarkerWorld": [
+        19,
+        29
+      ],
+      "reason": null
+    },
+    {
+      "direction": "down",
+      "position": 0,
+      "frame": 1,
+      "side": "right",
+      "role": "Far boot",
+      "markerNative": [
+        13,
+        27
+      ],
+      "markerOwner": "Far boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          12,
+          24
+        ],
+        [
+          13,
+          24
+        ],
+        [
+          14,
+          24
+        ],
+        [
+          15,
+          24
+        ],
+        [
+          11,
+          25
+        ],
+        [
+          12,
+          25
+        ],
+        [
+          13,
+          25
+        ],
+        [
+          14,
+          25
+        ],
+        [
+          15,
+          25
+        ],
+        [
+          11,
+          26
+        ],
+        [
+          12,
+          26
+        ],
+        [
+          13,
+          26
+        ],
+        [
+          14,
+          26
+        ],
+        [
+          15,
+          26
+        ],
+        [
+          12,
+          27
+        ],
+        [
+          13,
+          27
+        ],
+        [
+          14,
+          27
+        ],
+        [
+          15,
+          27
+        ],
+        [
+          16,
+          27
+        ]
+      ],
+      "individualLayerPixels": 19,
+      "visibleBootPixels": 19,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        13.368421052631579,
+        25.57894736842105
+      ],
+      "bottomEdgeCentroid": [
+        14,
+        27
+      ],
+      "physicalWorld": [
+        12.55,
+        27.175
+      ],
+      "nativeMarkerWorld": [
+        13,
+        27
+      ],
+      "reason": null
+    },
+    {
+      "direction": "down",
+      "position": 1,
+      "frame": 2,
+      "side": "left",
+      "role": "Near boot",
+      "markerNative": [
+        19,
+        29
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          18,
+          26
+        ],
+        [
+          19,
+          26
+        ],
+        [
+          20,
+          26
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          17,
+          27
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          19,
+          27
+        ],
+        [
+          20,
+          27
+        ],
+        [
+          21,
+          27
+        ],
+        [
+          17,
+          28
+        ],
+        [
+          18,
+          28
+        ],
+        [
+          19,
+          28
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          21,
+          28
+        ],
+        [
+          18,
+          29
+        ],
+        [
+          19,
+          29
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          21,
+          29
+        ],
+        [
+          22,
+          29
+        ]
+      ],
+      "individualLayerPixels": 19,
+      "visibleBootPixels": 19,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        19.36842105263158,
+        27.57894736842105
+      ],
+      "bottomEdgeCentroid": [
+        20,
+        29
+      ],
+      "physicalWorld": [
+        19.45,
+        29.175
+      ],
+      "nativeMarkerWorld": [
+        19,
+        29.5
+      ],
+      "reason": null
+    },
+    {
+      "direction": "down",
+      "position": 2,
+      "frame": 3,
+      "side": "left",
+      "role": "Near boot",
+      "markerNative": [
+        19,
+        28
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          18,
+          25
+        ],
+        [
+          19,
+          25
+        ],
+        [
+          20,
+          25
+        ],
+        [
+          21,
+          25
+        ],
+        [
+          17,
+          26
+        ],
+        [
+          18,
+          26
+        ],
+        [
+          19,
+          26
+        ],
+        [
+          20,
+          26
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          17,
+          27
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          19,
+          27
+        ],
+        [
+          20,
+          27
+        ],
+        [
+          21,
+          27
+        ],
+        [
+          18,
+          28
+        ],
+        [
+          19,
+          28
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          21,
+          28
+        ],
+        [
+          22,
+          28
+        ]
+      ],
+      "individualLayerPixels": 19,
+      "visibleBootPixels": 19,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        19.36842105263158,
+        26.57894736842105
+      ],
+      "bottomEdgeCentroid": [
+        20,
+        28
+      ],
+      "physicalWorld": [
+        19.45,
+        29.175
+      ],
+      "nativeMarkerWorld": [
+        19,
+        29
+      ],
+      "reason": null
+    },
+    {
+      "direction": "down",
+      "position": 3,
+      "frame": 4,
+      "side": "left",
+      "role": "Near boot",
+      "markerNative": [
+        19,
+        28
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          18,
+          25
+        ],
+        [
+          19,
+          25
+        ],
+        [
+          20,
+          25
+        ],
+        [
+          21,
+          25
+        ],
+        [
+          17,
+          26
+        ],
+        [
+          18,
+          26
+        ],
+        [
+          19,
+          26
+        ],
+        [
+          20,
+          26
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          17,
+          27
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          19,
+          27
+        ],
+        [
+          20,
+          27
+        ],
+        [
+          21,
+          27
+        ],
+        [
+          18,
+          28
+        ],
+        [
+          19,
+          28
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          21,
+          28
+        ],
+        [
+          22,
+          28
+        ]
+      ],
+      "individualLayerPixels": 19,
+      "visibleBootPixels": 19,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        19.36842105263158,
+        26.57894736842105
+      ],
+      "bottomEdgeCentroid": [
+        20,
+        28
+      ],
+      "physicalWorld": [
+        19.45,
+        29.175
+      ],
+      "nativeMarkerWorld": [
+        19,
+        29.5
+      ],
+      "reason": null
+    },
+    {
+      "direction": "down",
+      "position": 4,
+      "frame": 5,
+      "side": "left",
+      "role": "Near boot",
+      "markerNative": [
+        19,
+        27
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          18,
+          24
+        ],
+        [
+          19,
+          24
+        ],
+        [
+          20,
+          24
+        ],
+        [
+          21,
+          24
+        ],
+        [
+          17,
+          25
+        ],
+        [
+          18,
+          25
+        ],
+        [
+          19,
+          25
+        ],
+        [
+          20,
+          25
+        ],
+        [
+          21,
+          25
+        ],
+        [
+          17,
+          26
+        ],
+        [
+          18,
+          26
+        ],
+        [
+          19,
+          26
+        ],
+        [
+          20,
+          26
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          19,
+          27
+        ],
+        [
+          20,
+          27
+        ],
+        [
+          21,
+          27
+        ],
+        [
+          22,
+          27
+        ]
+      ],
+      "individualLayerPixels": 19,
+      "visibleBootPixels": 19,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        19.36842105263158,
+        25.57894736842105
+      ],
+      "bottomEdgeCentroid": [
+        20,
+        27
+      ],
+      "physicalWorld": [
+        19.45,
+        29.175
+      ],
+      "nativeMarkerWorld": [
+        19,
+        29
+      ],
+      "reason": null
+    },
+    {
+      "direction": "down",
+      "position": 4,
+      "frame": 5,
+      "side": "right",
+      "role": "Far boot",
+      "markerNative": [
+        13,
+        29
+      ],
+      "markerOwner": "Far boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          12,
+          26
+        ],
+        [
+          13,
+          26
+        ],
+        [
+          14,
+          26
+        ],
+        [
+          15,
+          26
+        ],
+        [
+          11,
+          27
+        ],
+        [
+          12,
+          27
+        ],
+        [
+          13,
+          27
+        ],
+        [
+          14,
+          27
+        ],
+        [
+          15,
+          27
+        ],
+        [
+          11,
+          28
+        ],
+        [
+          12,
+          28
+        ],
+        [
+          13,
+          28
+        ],
+        [
+          14,
+          28
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          12,
+          29
+        ],
+        [
+          13,
+          29
+        ],
+        [
+          14,
+          29
+        ],
+        [
+          15,
+          29
+        ],
+        [
+          16,
+          29
+        ]
+      ],
+      "individualLayerPixels": 19,
+      "visibleBootPixels": 19,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        13.368421052631579,
+        27.57894736842105
+      ],
+      "bottomEdgeCentroid": [
+        14,
+        29
+      ],
+      "physicalWorld": [
+        12.55,
+        31.175
+      ],
+      "nativeMarkerWorld": [
+        13,
+        31
+      ],
+      "reason": null
+    },
+    {
+      "direction": "down",
+      "position": 5,
+      "frame": 6,
+      "side": "right",
+      "role": "Far boot",
+      "markerNative": [
+        13,
+        29
+      ],
+      "markerOwner": "Far boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          12,
+          26
+        ],
+        [
+          13,
+          26
+        ],
+        [
+          14,
+          26
+        ],
+        [
+          15,
+          26
+        ],
+        [
+          11,
+          27
+        ],
+        [
+          12,
+          27
+        ],
+        [
+          13,
+          27
+        ],
+        [
+          14,
+          27
+        ],
+        [
+          15,
+          27
+        ],
+        [
+          11,
+          28
+        ],
+        [
+          12,
+          28
+        ],
+        [
+          13,
+          28
+        ],
+        [
+          14,
+          28
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          12,
+          29
+        ],
+        [
+          13,
+          29
+        ],
+        [
+          14,
+          29
+        ],
+        [
+          15,
+          29
+        ],
+        [
+          16,
+          29
+        ]
+      ],
+      "individualLayerPixels": 19,
+      "visibleBootPixels": 19,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        13.368421052631579,
+        27.57894736842105
+      ],
+      "bottomEdgeCentroid": [
+        14,
+        29
+      ],
+      "physicalWorld": [
+        12.55,
+        31.175
+      ],
+      "nativeMarkerWorld": [
+        13,
+        31.5
+      ],
+      "reason": null
+    },
+    {
+      "direction": "down",
+      "position": 6,
+      "frame": 7,
+      "side": "right",
+      "role": "Far boot",
+      "markerNative": [
+        13,
+        28
+      ],
+      "markerOwner": "Far boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          12,
+          25
+        ],
+        [
+          13,
+          25
+        ],
+        [
+          14,
+          25
+        ],
+        [
+          15,
+          25
+        ],
+        [
+          11,
+          26
+        ],
+        [
+          12,
+          26
+        ],
+        [
+          13,
+          26
+        ],
+        [
+          14,
+          26
+        ],
+        [
+          15,
+          26
+        ],
+        [
+          11,
+          27
+        ],
+        [
+          12,
+          27
+        ],
+        [
+          13,
+          27
+        ],
+        [
+          14,
+          27
+        ],
+        [
+          15,
+          27
+        ],
+        [
+          12,
+          28
+        ],
+        [
+          13,
+          28
+        ],
+        [
+          14,
+          28
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          16,
+          28
+        ]
+      ],
+      "individualLayerPixels": 19,
+      "visibleBootPixels": 19,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        13.368421052631579,
+        26.57894736842105
+      ],
+      "bottomEdgeCentroid": [
+        14,
+        28
+      ],
+      "physicalWorld": [
+        12.55,
+        31.175
+      ],
+      "nativeMarkerWorld": [
+        13,
+        31
+      ],
+      "reason": null
+    },
+    {
+      "direction": "down",
+      "position": 7,
+      "frame": 8,
+      "side": "right",
+      "role": "Far boot",
+      "markerNative": [
+        13,
+        28
+      ],
+      "markerOwner": "Far boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          12,
+          25
+        ],
+        [
+          13,
+          25
+        ],
+        [
+          14,
+          25
+        ],
+        [
+          15,
+          25
+        ],
+        [
+          11,
+          26
+        ],
+        [
+          12,
+          26
+        ],
+        [
+          13,
+          26
+        ],
+        [
+          14,
+          26
+        ],
+        [
+          15,
+          26
+        ],
+        [
+          11,
+          27
+        ],
+        [
+          12,
+          27
+        ],
+        [
+          13,
+          27
+        ],
+        [
+          14,
+          27
+        ],
+        [
+          15,
+          27
+        ],
+        [
+          12,
+          28
+        ],
+        [
+          13,
+          28
+        ],
+        [
+          14,
+          28
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          16,
+          28
+        ]
+      ],
+      "individualLayerPixels": 19,
+      "visibleBootPixels": 19,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        13.368421052631579,
+        26.57894736842105
+      ],
+      "bottomEdgeCentroid": [
+        14,
+        28
+      ],
+      "physicalWorld": [
+        12.55,
+        31.175
+      ],
+      "nativeMarkerWorld": [
+        13,
+        31.5
+      ],
+      "reason": null
+    },
+    {
+      "direction": "down-right",
+      "position": 0,
+      "frame": 1,
+      "side": "left",
+      "role": "Far boot",
+      "markerNative": [
+        20,
+        28
+      ],
+      "markerOwner": "Far boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          19,
+          25
+        ],
+        [
+          20,
+          25
+        ],
+        [
+          21,
+          25
+        ],
+        [
+          22,
+          25
+        ],
+        [
+          18,
+          26
+        ],
+        [
+          19,
+          26
+        ],
+        [
+          20,
+          26
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          22,
+          26
+        ],
+        [
+          23,
+          26
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          19,
+          27
+        ],
+        [
+          20,
+          27
+        ],
+        [
+          21,
+          27
+        ],
+        [
+          22,
+          27
+        ],
+        [
+          23,
+          27
+        ],
+        [
+          19,
+          28
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          21,
+          28
+        ],
+        [
+          22,
+          28
+        ],
+        [
+          23,
+          28
+        ],
+        [
+          21,
+          29
+        ],
+        [
+          22,
+          29
+        ]
+      ],
+      "individualLayerPixels": 23,
+      "visibleBootPixels": 23,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        20.695652173913043,
+        26.782608695652176
+      ],
+      "bottomEdgeCentroid": [
+        21.5,
+        29
+      ],
+      "physicalWorld": [
+        20.101219330881975,
+        27.611091270347398
+      ],
+      "nativeMarkerWorld": [
+        20,
+        28
+      ],
+      "reason": null
+    },
+    {
+      "direction": "down-right",
+      "position": 0,
+      "frame": 1,
+      "side": "right",
+      "role": "Near boot",
+      "markerNative": [
+        12,
+        29
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          11,
+          26
+        ],
+        [
+          12,
+          26
+        ],
+        [
+          13,
+          26
+        ],
+        [
+          10,
+          27
+        ],
+        [
+          11,
+          27
+        ],
+        [
+          12,
+          27
+        ],
+        [
+          13,
+          27
+        ],
+        [
+          14,
+          27
+        ],
+        [
+          15,
+          27
+        ],
+        [
+          10,
+          28
+        ],
+        [
+          11,
+          28
+        ],
+        [
+          12,
+          28
+        ],
+        [
+          13,
+          28
+        ],
+        [
+          14,
+          28
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          11,
+          29
+        ],
+        [
+          12,
+          29
+        ],
+        [
+          13,
+          29
+        ],
+        [
+          14,
+          29
+        ],
+        [
+          15,
+          29
+        ],
+        [
+          13,
+          30
+        ],
+        [
+          14,
+          30
+        ]
+      ],
+      "individualLayerPixels": 23,
+      "visibleBootPixels": 22,
+      "occludedPixels": 1,
+      "visibleBootCentroid": [
+        12.636363636363637,
+        27.863636363636363
+      ],
+      "bottomEdgeCentroid": [
+        13.5,
+        30
+      ],
+      "physicalWorld": [
+        12.393755415948608,
+        28.63639610306789
+      ],
+      "nativeMarkerWorld": [
+        12,
+        29
+      ],
+      "reason": null
+    },
+    {
+      "direction": "down-right",
+      "position": 1,
+      "frame": 2,
+      "side": "left",
+      "role": "Far boot",
+      "markerNative": [
+        19,
+        27
+      ],
+      "markerOwner": "Far boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          18,
+          24
+        ],
+        [
+          19,
+          24
+        ],
+        [
+          20,
+          24
+        ],
+        [
+          21,
+          24
+        ],
+        [
+          17,
+          25
+        ],
+        [
+          18,
+          25
+        ],
+        [
+          19,
+          25
+        ],
+        [
+          20,
+          25
+        ],
+        [
+          21,
+          25
+        ],
+        [
+          22,
+          25
+        ],
+        [
+          17,
+          26
+        ],
+        [
+          18,
+          26
+        ],
+        [
+          19,
+          26
+        ],
+        [
+          20,
+          26
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          22,
+          26
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          19,
+          27
+        ],
+        [
+          20,
+          27
+        ],
+        [
+          21,
+          27
+        ],
+        [
+          22,
+          27
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          21,
+          28
+        ]
+      ],
+      "individualLayerPixels": 23,
+      "visibleBootPixels": 23,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        19.695652173913043,
+        25.782608695652176
+      ],
+      "bottomEdgeCentroid": [
+        20.5,
+        28
+      ],
+      "physicalWorld": [
+        20.101219330881975,
+        27.611091270347398
+      ],
+      "nativeMarkerWorld": [
+        19.707106781186546,
+        27.353553390593273
+      ],
+      "reason": null
+    },
+    {
+      "direction": "down-right",
+      "position": 2,
+      "frame": 3,
+      "side": "left",
+      "role": "Far boot",
+      "markerNative": [
+        19,
+        27
+      ],
+      "markerOwner": "Far boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          18,
+          24
+        ],
+        [
+          19,
+          24
+        ],
+        [
+          20,
+          24
+        ],
+        [
+          21,
+          24
+        ],
+        [
+          18,
+          25
+        ],
+        [
+          19,
+          25
+        ],
+        [
+          20,
+          25
+        ],
+        [
+          21,
+          25
+        ],
+        [
+          22,
+          25
+        ],
+        [
+          18,
+          26
+        ],
+        [
+          19,
+          26
+        ],
+        [
+          20,
+          26
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          22,
+          26
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          19,
+          27
+        ],
+        [
+          20,
+          27
+        ],
+        [
+          21,
+          27
+        ],
+        [
+          22,
+          27
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          21,
+          28
+        ]
+      ],
+      "individualLayerPixels": 23,
+      "visibleBootPixels": 21,
+      "occludedPixels": 2,
+      "visibleBootCentroid": [
+        19.952380952380953,
+        25.80952380952381
+      ],
+      "bottomEdgeCentroid": [
+        20.5,
+        28
+      ],
+      "physicalWorld": [
+        20.101219330881978,
+        27.611091270347398
+      ],
+      "nativeMarkerWorld": [
+        20.414213562373096,
+        27.707106781186546
+      ],
+      "reason": null
+    },
+    {
+      "direction": "down-right",
+      "position": 3,
+      "frame": 4,
+      "side": "left",
+      "role": "Far boot",
+      "markerNative": [
+        18,
+        27
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": false,
+      "visibleMask": [
+        [
+          18,
+          24
+        ],
+        [
+          19,
+          24
+        ],
+        [
+          20,
+          24
+        ],
+        [
+          18,
+          25
+        ],
+        [
+          19,
+          25
+        ],
+        [
+          20,
+          25
+        ],
+        [
+          21,
+          25
+        ],
+        [
+          18,
+          26
+        ],
+        [
+          19,
+          26
+        ],
+        [
+          20,
+          26
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          19,
+          27
+        ],
+        [
+          20,
+          27
+        ],
+        [
+          21,
+          27
+        ],
+        [
+          19,
+          28
+        ],
+        [
+          20,
+          28
+        ]
+      ],
+      "individualLayerPixels": 23,
+      "visibleBootPixels": 16,
+      "occludedPixels": 7,
+      "visibleBootCentroid": [
+        19.5,
+        25.8125
+      ],
+      "bottomEdgeCentroid": [
+        19.5,
+        28
+      ],
+      "physicalWorld": [
+        20.101219330881975,
+        27.6110912703474
+      ],
+      "nativeMarkerWorld": null,
+      "reason": "other visible layer owns physical sole coordinate"
+    },
+    {
+      "direction": "down-right",
+      "position": 4,
+      "frame": 5,
+      "side": "left",
+      "role": "Far boot",
+      "markerNative": [
+        17,
+        26
+      ],
+      "markerOwner": "Near shin",
+      "actualVisibleMarker": false,
+      "visibleMask": [
+        [
+          17,
+          23
+        ],
+        [
+          18,
+          23
+        ],
+        [
+          19,
+          23
+        ],
+        [
+          18,
+          24
+        ],
+        [
+          19,
+          24
+        ],
+        [
+          20,
+          24
+        ],
+        [
+          18,
+          25
+        ],
+        [
+          19,
+          25
+        ],
+        [
+          20,
+          25
+        ],
+        [
+          18,
+          26
+        ],
+        [
+          19,
+          26
+        ],
+        [
+          20,
+          26
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          19,
+          27
+        ]
+      ],
+      "individualLayerPixels": 23,
+      "visibleBootPixels": 14,
+      "occludedPixels": 9,
+      "visibleBootCentroid": [
+        18.714285714285715,
+        24.857142857142858
+      ],
+      "bottomEdgeCentroid": [
+        18.5,
+        27
+      ],
+      "physicalWorld": [
+        20.101219330881978,
+        27.6110912703474
+      ],
+      "nativeMarkerWorld": null,
+      "reason": "other visible layer owns physical sole coordinate"
+    },
+    {
+      "direction": "down-right",
+      "position": 4,
+      "frame": 5,
+      "side": "right",
+      "role": "Near boot",
+      "markerNative": [
+        15,
+        30
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          14,
+          27
+        ],
+        [
+          15,
+          27
+        ],
+        [
+          16,
+          27
+        ],
+        [
+          17,
+          27
+        ],
+        [
+          13,
+          28
+        ],
+        [
+          14,
+          28
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          16,
+          28
+        ],
+        [
+          17,
+          28
+        ],
+        [
+          18,
+          28
+        ],
+        [
+          13,
+          29
+        ],
+        [
+          14,
+          29
+        ],
+        [
+          15,
+          29
+        ],
+        [
+          16,
+          29
+        ],
+        [
+          17,
+          29
+        ],
+        [
+          18,
+          29
+        ],
+        [
+          14,
+          30
+        ],
+        [
+          15,
+          30
+        ],
+        [
+          16,
+          30
+        ],
+        [
+          17,
+          30
+        ],
+        [
+          18,
+          30
+        ],
+        [
+          16,
+          31
+        ],
+        [
+          17,
+          31
+        ]
+      ],
+      "individualLayerPixels": 23,
+      "visibleBootPixels": 23,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        15.695652173913043,
+        28.782608695652176
+      ],
+      "bottomEdgeCentroid": [
+        16.5,
+        31
+      ],
+      "physicalWorld": [
+        18.050609665440987,
+        31.464823227814083
+      ],
+      "nativeMarkerWorld": [
+        17.82842712474619,
+        31.414213562373096
+      ],
+      "reason": null
+    },
+    {
+      "direction": "down-right",
+      "position": 5,
+      "frame": 6,
+      "side": "right",
+      "role": "Near boot",
+      "markerNative": [
+        15,
+        30
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          14,
+          27
+        ],
+        [
+          15,
+          27
+        ],
+        [
+          16,
+          27
+        ],
+        [
+          17,
+          27
+        ],
+        [
+          13,
+          28
+        ],
+        [
+          14,
+          28
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          16,
+          28
+        ],
+        [
+          17,
+          28
+        ],
+        [
+          18,
+          28
+        ],
+        [
+          13,
+          29
+        ],
+        [
+          14,
+          29
+        ],
+        [
+          15,
+          29
+        ],
+        [
+          16,
+          29
+        ],
+        [
+          17,
+          29
+        ],
+        [
+          18,
+          29
+        ],
+        [
+          14,
+          30
+        ],
+        [
+          15,
+          30
+        ],
+        [
+          16,
+          30
+        ],
+        [
+          17,
+          30
+        ],
+        [
+          18,
+          30
+        ],
+        [
+          16,
+          31
+        ],
+        [
+          17,
+          31
+        ]
+      ],
+      "individualLayerPixels": 23,
+      "visibleBootPixels": 23,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        15.695652173913043,
+        28.782608695652176
+      ],
+      "bottomEdgeCentroid": [
+        16.5,
+        31
+      ],
+      "physicalWorld": [
+        18.050609665440987,
+        31.464823227814083
+      ],
+      "nativeMarkerWorld": [
+        18.535533905932738,
+        31.76776695296637
+      ],
+      "reason": null
+    },
+    {
+      "direction": "down-right",
+      "position": 6,
+      "frame": 7,
+      "side": "right",
+      "role": "Near boot",
+      "markerNative": [
+        14,
+        29
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          14,
+          26
+        ],
+        [
+          15,
+          26
+        ],
+        [
+          16,
+          26
+        ],
+        [
+          12,
+          27
+        ],
+        [
+          13,
+          27
+        ],
+        [
+          14,
+          27
+        ],
+        [
+          15,
+          27
+        ],
+        [
+          16,
+          27
+        ],
+        [
+          17,
+          27
+        ],
+        [
+          12,
+          28
+        ],
+        [
+          13,
+          28
+        ],
+        [
+          14,
+          28
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          16,
+          28
+        ],
+        [
+          17,
+          28
+        ],
+        [
+          13,
+          29
+        ],
+        [
+          14,
+          29
+        ],
+        [
+          15,
+          29
+        ],
+        [
+          16,
+          29
+        ],
+        [
+          17,
+          29
+        ],
+        [
+          15,
+          30
+        ],
+        [
+          16,
+          30
+        ]
+      ],
+      "individualLayerPixels": 23,
+      "visibleBootPixels": 22,
+      "occludedPixels": 1,
+      "visibleBootCentroid": [
+        14.772727272727273,
+        27.863636363636363
+      ],
+      "bottomEdgeCentroid": [
+        15.5,
+        30
+      ],
+      "physicalWorld": [
+        18.050609665440987,
+        31.464823227814083
+      ],
+      "nativeMarkerWorld": [
+        18.242640687119284,
+        31.121320343559642
+      ],
+      "reason": null
+    },
+    {
+      "direction": "down-right",
+      "position": 7,
+      "frame": 8,
+      "side": "right",
+      "role": "Near boot",
+      "markerNative": [
+        13,
+        29
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          12,
+          26
+        ],
+        [
+          15,
+          26
+        ],
+        [
+          11,
+          27
+        ],
+        [
+          12,
+          27
+        ],
+        [
+          13,
+          27
+        ],
+        [
+          14,
+          27
+        ],
+        [
+          15,
+          27
+        ],
+        [
+          16,
+          27
+        ],
+        [
+          11,
+          28
+        ],
+        [
+          12,
+          28
+        ],
+        [
+          13,
+          28
+        ],
+        [
+          14,
+          28
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          16,
+          28
+        ],
+        [
+          12,
+          29
+        ],
+        [
+          13,
+          29
+        ],
+        [
+          14,
+          29
+        ],
+        [
+          15,
+          29
+        ],
+        [
+          16,
+          29
+        ],
+        [
+          14,
+          30
+        ],
+        [
+          15,
+          30
+        ]
+      ],
+      "individualLayerPixels": 23,
+      "visibleBootPixels": 21,
+      "occludedPixels": 2,
+      "visibleBootCentroid": [
+        13.714285714285714,
+        27.952380952380953
+      ],
+      "bottomEdgeCentroid": [
+        14.5,
+        30
+      ],
+      "physicalWorld": [
+        18.050609665440987,
+        31.464823227814083
+      ],
+      "nativeMarkerWorld": [
+        17.94974746830583,
+        31.474873734152915
+      ],
+      "reason": null
+    },
+    {
+      "direction": "right",
+      "position": 0,
+      "frame": 1,
+      "side": "left",
+      "role": "Far boot",
+      "markerNative": [
+        18,
+        26
+      ],
+      "markerOwner": "Far boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          18,
+          26
+        ],
+        [
+          19,
+          26
+        ]
+      ],
+      "individualLayerPixels": 21,
+      "visibleBootPixels": 2,
+      "occludedPixels": 19,
+      "visibleBootCentroid": [
+        18.5,
+        26
+      ],
+      "bottomEdgeCentroid": [
+        18.5,
+        26
+      ],
+      "physicalWorld": [
+        18.35,
+        26.275
+      ],
+      "nativeMarkerWorld": [
+        18,
+        26
+      ],
+      "reason": null
+    },
+    {
+      "direction": "right",
+      "position": 0,
+      "frame": 1,
+      "side": "right",
+      "role": "Near boot",
+      "markerNative": [
+        14,
+        30
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          13,
+          27
+        ],
+        [
+          14,
+          27
+        ],
+        [
+          15,
+          27
+        ],
+        [
+          16,
+          27
+        ],
+        [
+          12,
+          28
+        ],
+        [
+          13,
+          28
+        ],
+        [
+          14,
+          28
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          16,
+          28
+        ],
+        [
+          17,
+          28
+        ],
+        [
+          12,
+          29
+        ],
+        [
+          13,
+          29
+        ],
+        [
+          14,
+          29
+        ],
+        [
+          15,
+          29
+        ],
+        [
+          16,
+          29
+        ],
+        [
+          17,
+          29
+        ],
+        [
+          13,
+          30
+        ],
+        [
+          14,
+          30
+        ],
+        [
+          15,
+          30
+        ],
+        [
+          16,
+          30
+        ],
+        [
+          17,
+          30
+        ]
+      ],
+      "individualLayerPixels": 21,
+      "visibleBootPixels": 21,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        14.619047619047619,
+        28.571428571428573
+      ],
+      "bottomEdgeCentroid": [
+        15,
+        30
+      ],
+      "physicalWorld": [
+        14.35,
+        29.725
+      ],
+      "nativeMarkerWorld": [
+        14,
+        30
+      ],
+      "reason": null
+    },
+    {
+      "direction": "right",
+      "position": 1,
+      "frame": 2,
+      "side": "left",
+      "role": "Far boot",
+      "markerNative": [
+        17,
+        26
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": false,
+      "visibleMask": [],
+      "individualLayerPixels": 21,
+      "visibleBootPixels": 0,
+      "occludedPixels": 21,
+      "visibleBootCentroid": null,
+      "bottomEdgeCentroid": null,
+      "physicalWorld": [
+        18.35,
+        26.275
+      ],
+      "nativeMarkerWorld": null,
+      "reason": "other visible layer owns physical sole coordinate"
+    },
+    {
+      "direction": "right",
+      "position": 2,
+      "frame": 3,
+      "side": "left",
+      "role": "Far boot",
+      "markerNative": [
+        16,
+        26
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": false,
+      "visibleMask": [
+        [
+          14,
+          24
+        ],
+        [
+          15,
+          24
+        ],
+        [
+          14,
+          25
+        ]
+      ],
+      "individualLayerPixels": 21,
+      "visibleBootPixels": 3,
+      "occludedPixels": 18,
+      "visibleBootCentroid": [
+        14.333333333333334,
+        24.333333333333332
+      ],
+      "bottomEdgeCentroid": [
+        14,
+        25
+      ],
+      "physicalWorld": [
+        18.35,
+        26.275
+      ],
+      "nativeMarkerWorld": null,
+      "reason": "other visible layer owns physical sole coordinate"
+    },
+    {
+      "direction": "right",
+      "position": 3,
+      "frame": 4,
+      "side": "left",
+      "role": "Far boot",
+      "markerNative": [
+        15,
+        26
+      ],
+      "markerOwner": "Near hand",
+      "actualVisibleMarker": false,
+      "visibleMask": [
+        [
+          14,
+          23
+        ],
+        [
+          13,
+          24
+        ],
+        [
+          14,
+          24
+        ],
+        [
+          13,
+          25
+        ]
+      ],
+      "individualLayerPixels": 21,
+      "visibleBootPixels": 4,
+      "occludedPixels": 17,
+      "visibleBootCentroid": [
+        13.5,
+        24
+      ],
+      "bottomEdgeCentroid": [
+        13,
+        25
+      ],
+      "physicalWorld": [
+        18.35,
+        26.275
+      ],
+      "nativeMarkerWorld": null,
+      "reason": "other visible layer owns physical sole coordinate"
+    },
+    {
+      "direction": "right",
+      "position": 4,
+      "frame": 5,
+      "side": "left",
+      "role": "Far boot",
+      "markerNative": [
+        14,
+        26
+      ],
+      "markerOwner": "Near hand",
+      "actualVisibleMarker": false,
+      "visibleMask": [
+        [
+          13,
+          23
+        ],
+        [
+          12,
+          24
+        ],
+        [
+          13,
+          24
+        ],
+        [
+          12,
+          25
+        ]
+      ],
+      "individualLayerPixels": 21,
+      "visibleBootPixels": 4,
+      "occludedPixels": 17,
+      "visibleBootCentroid": [
+        12.5,
+        24
+      ],
+      "bottomEdgeCentroid": [
+        12,
+        25
+      ],
+      "physicalWorld": [
+        18.35,
+        26.275
+      ],
+      "nativeMarkerWorld": null,
+      "reason": "other visible layer owns physical sole coordinate"
+    },
+    {
+      "direction": "right",
+      "position": 4,
+      "frame": 5,
+      "side": "right",
+      "role": "Near boot",
+      "markerNative": [
+        18,
+        30
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          17,
+          27
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          19,
+          27
+        ],
+        [
+          20,
+          27
+        ],
+        [
+          16,
+          28
+        ],
+        [
+          17,
+          28
+        ],
+        [
+          18,
+          28
+        ],
+        [
+          19,
+          28
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          21,
+          28
+        ],
+        [
+          16,
+          29
+        ],
+        [
+          17,
+          29
+        ],
+        [
+          18,
+          29
+        ],
+        [
+          19,
+          29
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          21,
+          29
+        ],
+        [
+          17,
+          30
+        ],
+        [
+          18,
+          30
+        ],
+        [
+          19,
+          30
+        ],
+        [
+          20,
+          30
+        ],
+        [
+          21,
+          30
+        ]
+      ],
+      "individualLayerPixels": 21,
+      "visibleBootPixels": 21,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        18.61904761904762,
+        28.571428571428573
+      ],
+      "bottomEdgeCentroid": [
+        19,
+        30
+      ],
+      "physicalWorld": [
+        22.35,
+        29.725
+      ],
+      "nativeMarkerWorld": [
+        22,
+        30
+      ],
+      "reason": null
+    },
+    {
+      "direction": "right",
+      "position": 5,
+      "frame": 6,
+      "side": "right",
+      "role": "Near boot",
+      "markerNative": [
+        17,
+        30
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          18,
+          27
+        ],
+        [
+          19,
+          27
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          16,
+          28
+        ],
+        [
+          17,
+          28
+        ],
+        [
+          18,
+          28
+        ],
+        [
+          19,
+          28
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          15,
+          29
+        ],
+        [
+          16,
+          29
+        ],
+        [
+          17,
+          29
+        ],
+        [
+          18,
+          29
+        ],
+        [
+          19,
+          29
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          16,
+          30
+        ],
+        [
+          17,
+          30
+        ],
+        [
+          18,
+          30
+        ],
+        [
+          19,
+          30
+        ],
+        [
+          20,
+          30
+        ]
+      ],
+      "individualLayerPixels": 21,
+      "visibleBootPixels": 19,
+      "occludedPixels": 2,
+      "visibleBootCentroid": [
+        17.736842105263158,
+        28.736842105263158
+      ],
+      "bottomEdgeCentroid": [
+        18,
+        30
+      ],
+      "physicalWorld": [
+        22.35,
+        29.725
+      ],
+      "nativeMarkerWorld": [
+        22,
+        30
+      ],
+      "reason": null
+    },
+    {
+      "direction": "right",
+      "position": 6,
+      "frame": 7,
+      "side": "right",
+      "role": "Near boot",
+      "markerNative": [
+        16,
+        30
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          15,
+          27
+        ],
+        [
+          16,
+          27
+        ],
+        [
+          17,
+          27
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          14,
+          28
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          16,
+          28
+        ],
+        [
+          17,
+          28
+        ],
+        [
+          18,
+          28
+        ],
+        [
+          19,
+          28
+        ],
+        [
+          14,
+          29
+        ],
+        [
+          15,
+          29
+        ],
+        [
+          16,
+          29
+        ],
+        [
+          17,
+          29
+        ],
+        [
+          18,
+          29
+        ],
+        [
+          19,
+          29
+        ],
+        [
+          15,
+          30
+        ],
+        [
+          16,
+          30
+        ],
+        [
+          17,
+          30
+        ],
+        [
+          18,
+          30
+        ],
+        [
+          19,
+          30
+        ]
+      ],
+      "individualLayerPixels": 21,
+      "visibleBootPixels": 21,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        16.61904761904762,
+        28.571428571428573
+      ],
+      "bottomEdgeCentroid": [
+        17,
+        30
+      ],
+      "physicalWorld": [
+        22.35,
+        29.725
+      ],
+      "nativeMarkerWorld": [
+        22,
+        30
+      ],
+      "reason": null
+    },
+    {
+      "direction": "right",
+      "position": 7,
+      "frame": 8,
+      "side": "right",
+      "role": "Near boot",
+      "markerNative": [
+        15,
+        30
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          14,
+          27
+        ],
+        [
+          15,
+          27
+        ],
+        [
+          16,
+          27
+        ],
+        [
+          17,
+          27
+        ],
+        [
+          13,
+          28
+        ],
+        [
+          14,
+          28
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          16,
+          28
+        ],
+        [
+          17,
+          28
+        ],
+        [
+          18,
+          28
+        ],
+        [
+          13,
+          29
+        ],
+        [
+          14,
+          29
+        ],
+        [
+          15,
+          29
+        ],
+        [
+          16,
+          29
+        ],
+        [
+          17,
+          29
+        ],
+        [
+          18,
+          29
+        ],
+        [
+          14,
+          30
+        ],
+        [
+          15,
+          30
+        ],
+        [
+          16,
+          30
+        ],
+        [
+          17,
+          30
+        ],
+        [
+          18,
+          30
+        ]
+      ],
+      "individualLayerPixels": 21,
+      "visibleBootPixels": 21,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        15.619047619047619,
+        28.571428571428573
+      ],
+      "bottomEdgeCentroid": [
+        16,
+        30
+      ],
+      "physicalWorld": [
+        22.35,
+        29.725
+      ],
+      "nativeMarkerWorld": [
+        22,
+        30
+      ],
+      "reason": null
+    },
+    {
+      "direction": "up-right",
+      "position": 0,
+      "frame": 1,
+      "side": "left",
+      "role": "Far boot",
+      "markerNative": [
+        15,
+        26
+      ],
+      "markerOwner": "Far boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          14,
+          23
+        ],
+        [
+          15,
+          23
+        ],
+        [
+          16,
+          23
+        ],
+        [
+          13,
+          24
+        ],
+        [
+          14,
+          24
+        ],
+        [
+          15,
+          24
+        ],
+        [
+          16,
+          24
+        ],
+        [
+          13,
+          25
+        ],
+        [
+          14,
+          25
+        ],
+        [
+          15,
+          25
+        ],
+        [
+          16,
+          25
+        ],
+        [
+          14,
+          26
+        ],
+        [
+          15,
+          26
+        ],
+        [
+          16,
+          26
+        ]
+      ],
+      "individualLayerPixels": 19,
+      "visibleBootPixels": 14,
+      "occludedPixels": 5,
+      "visibleBootCentroid": [
+        14.714285714285714,
+        24.5
+      ],
+      "bottomEdgeCentroid": [
+        15,
+        26
+      ],
+      "physicalWorld": [
+        15.222182540694797,
+        25.949390334559013
+      ],
+      "nativeMarkerWorld": [
+        15,
+        26
+      ],
+      "reason": null
+    },
+    {
+      "direction": "up-right",
+      "position": 0,
+      "frame": 1,
+      "side": "right",
+      "role": "Near boot",
+      "markerNative": [
+        17,
+        30
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          16,
+          27
+        ],
+        [
+          17,
+          27
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          19,
+          27
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          16,
+          28
+        ],
+        [
+          17,
+          28
+        ],
+        [
+          18,
+          28
+        ],
+        [
+          19,
+          28
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          15,
+          29
+        ],
+        [
+          16,
+          29
+        ],
+        [
+          17,
+          29
+        ],
+        [
+          18,
+          29
+        ],
+        [
+          19,
+          29
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          16,
+          30
+        ],
+        [
+          17,
+          30
+        ],
+        [
+          18,
+          30
+        ]
+      ],
+      "individualLayerPixels": 19,
+      "visibleBootPixels": 19,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        17.42105263157895,
+        28.42105263157895
+      ],
+      "bottomEdgeCentroid": [
+        17,
+        30
+      ],
+      "physicalWorld": [
+        17.272792206135787,
+        29.803122292025694
+      ],
+      "nativeMarkerWorld": [
+        17,
+        30
+      ],
+      "reason": null
+    },
+    {
+      "direction": "up-right",
+      "position": 1,
+      "frame": 2,
+      "side": "left",
+      "role": "Far boot",
+      "markerNative": [
+        15,
+        26
+      ],
+      "markerOwner": "Far boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          14,
+          23
+        ],
+        [
+          15,
+          23
+        ],
+        [
+          16,
+          23
+        ],
+        [
+          13,
+          24
+        ],
+        [
+          14,
+          24
+        ],
+        [
+          15,
+          24
+        ],
+        [
+          16,
+          24
+        ],
+        [
+          17,
+          24
+        ],
+        [
+          13,
+          25
+        ],
+        [
+          14,
+          25
+        ],
+        [
+          15,
+          25
+        ],
+        [
+          16,
+          25
+        ],
+        [
+          14,
+          26
+        ],
+        [
+          15,
+          26
+        ],
+        [
+          16,
+          26
+        ]
+      ],
+      "individualLayerPixels": 19,
+      "visibleBootPixels": 15,
+      "occludedPixels": 4,
+      "visibleBootCentroid": [
+        14.866666666666667,
+        24.466666666666665
+      ],
+      "bottomEdgeCentroid": [
+        15,
+        26
+      ],
+      "physicalWorld": [
+        15.222182540694796,
+        25.949390334559013
+      ],
+      "nativeMarkerWorld": [
+        15.707106781186546,
+        25.646446609406727
+      ],
+      "reason": null
+    },
+    {
+      "direction": "up-right",
+      "position": 2,
+      "frame": 3,
+      "side": "left",
+      "role": "Far boot",
+      "markerNative": [
+        14,
+        27
+      ],
+      "markerOwner": "Far boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          13,
+          24
+        ],
+        [
+          14,
+          24
+        ],
+        [
+          15,
+          24
+        ],
+        [
+          16,
+          24
+        ],
+        [
+          12,
+          25
+        ],
+        [
+          13,
+          25
+        ],
+        [
+          14,
+          25
+        ],
+        [
+          15,
+          25
+        ],
+        [
+          16,
+          25
+        ],
+        [
+          17,
+          25
+        ],
+        [
+          12,
+          26
+        ],
+        [
+          13,
+          26
+        ],
+        [
+          14,
+          26
+        ],
+        [
+          15,
+          26
+        ],
+        [
+          16,
+          26
+        ],
+        [
+          13,
+          27
+        ],
+        [
+          14,
+          27
+        ],
+        [
+          15,
+          27
+        ]
+      ],
+      "individualLayerPixels": 19,
+      "visibleBootPixels": 18,
+      "occludedPixels": 1,
+      "visibleBootCentroid": [
+        14.277777777777779,
+        25.38888888888889
+      ],
+      "bottomEdgeCentroid": [
+        14,
+        27
+      ],
+      "physicalWorld": [
+        15.2221825406948,
+        25.949390334559013
+      ],
+      "nativeMarkerWorld": [
+        15.414213562373096,
+        26.292893218813454
+      ],
+      "reason": null
+    },
+    {
+      "direction": "up-right",
+      "position": 3,
+      "frame": 4,
+      "side": "left",
+      "role": "Far boot",
+      "markerNative": [
+        13,
+        27
+      ],
+      "markerOwner": "Far boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          12,
+          24
+        ],
+        [
+          13,
+          24
+        ],
+        [
+          14,
+          24
+        ],
+        [
+          15,
+          24
+        ],
+        [
+          11,
+          25
+        ],
+        [
+          12,
+          25
+        ],
+        [
+          13,
+          25
+        ],
+        [
+          14,
+          25
+        ],
+        [
+          15,
+          25
+        ],
+        [
+          16,
+          25
+        ],
+        [
+          11,
+          26
+        ],
+        [
+          12,
+          26
+        ],
+        [
+          13,
+          26
+        ],
+        [
+          14,
+          26
+        ],
+        [
+          15,
+          26
+        ],
+        [
+          16,
+          26
+        ],
+        [
+          12,
+          27
+        ],
+        [
+          13,
+          27
+        ],
+        [
+          14,
+          27
+        ]
+      ],
+      "individualLayerPixels": 19,
+      "visibleBootPixels": 19,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        13.421052631578947,
+        25.42105263157895
+      ],
+      "bottomEdgeCentroid": [
+        13,
+        27
+      ],
+      "physicalWorld": [
+        15.222182540694797,
+        25.94939033455901
+      ],
+      "nativeMarkerWorld": [
+        15.121320343559642,
+        25.939339828220177
+      ],
+      "reason": null
+    },
+    {
+      "direction": "up-right",
+      "position": 4,
+      "frame": 5,
+      "side": "left",
+      "role": "Far boot",
+      "markerNative": [
+        12,
+        27
+      ],
+      "markerOwner": "Far boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          11,
+          24
+        ],
+        [
+          12,
+          24
+        ],
+        [
+          13,
+          24
+        ],
+        [
+          14,
+          24
+        ],
+        [
+          10,
+          25
+        ],
+        [
+          11,
+          25
+        ],
+        [
+          12,
+          25
+        ],
+        [
+          13,
+          25
+        ],
+        [
+          14,
+          25
+        ],
+        [
+          15,
+          25
+        ],
+        [
+          10,
+          26
+        ],
+        [
+          11,
+          26
+        ],
+        [
+          12,
+          26
+        ],
+        [
+          13,
+          26
+        ],
+        [
+          14,
+          26
+        ],
+        [
+          15,
+          26
+        ],
+        [
+          11,
+          27
+        ],
+        [
+          12,
+          27
+        ],
+        [
+          13,
+          27
+        ]
+      ],
+      "individualLayerPixels": 19,
+      "visibleBootPixels": 19,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        12.421052631578947,
+        25.42105263157895
+      ],
+      "bottomEdgeCentroid": [
+        12,
+        27
+      ],
+      "physicalWorld": [
+        15.2221825406948,
+        25.949390334559013
+      ],
+      "nativeMarkerWorld": [
+        14.828427124746192,
+        25.585786437626904
+      ],
+      "reason": null
+    },
+    {
+      "direction": "up-right",
+      "position": 4,
+      "frame": 5,
+      "side": "right",
+      "role": "Near boot",
+      "markerNative": [
+        20,
+        28
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          18,
+          26
+        ],
+        [
+          19,
+          26
+        ],
+        [
+          22,
+          26
+        ],
+        [
+          23,
+          26
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          19,
+          27
+        ],
+        [
+          20,
+          27
+        ],
+        [
+          21,
+          27
+        ],
+        [
+          22,
+          27
+        ],
+        [
+          23,
+          27
+        ],
+        [
+          19,
+          28
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          21,
+          28
+        ]
+      ],
+      "individualLayerPixels": 19,
+      "visibleBootPixels": 13,
+      "occludedPixels": 6,
+      "visibleBootCentroid": [
+        20.384615384615383,
+        26.923076923076923
+      ],
+      "bottomEdgeCentroid": [
+        20,
+        28
+      ],
+      "physicalWorld": [
+        22.929646455628166,
+        26.974695167279506
+      ],
+      "nativeMarkerWorld": [
+        22.82842712474619,
+        26.585786437626904
+      ],
+      "reason": null
+    },
+    {
+      "direction": "up-right",
+      "position": 5,
+      "frame": 6,
+      "side": "right",
+      "role": "Near boot",
+      "markerNative": [
+        19,
+        29
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          18,
+          26
+        ],
+        [
+          19,
+          26
+        ],
+        [
+          20,
+          26
+        ],
+        [
+          17,
+          27
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          19,
+          27
+        ],
+        [
+          20,
+          27
+        ],
+        [
+          21,
+          27
+        ],
+        [
+          22,
+          27
+        ],
+        [
+          17,
+          28
+        ],
+        [
+          18,
+          28
+        ],
+        [
+          19,
+          28
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          21,
+          28
+        ],
+        [
+          22,
+          28
+        ],
+        [
+          18,
+          29
+        ],
+        [
+          19,
+          29
+        ],
+        [
+          20,
+          29
+        ]
+      ],
+      "individualLayerPixels": 19,
+      "visibleBootPixels": 18,
+      "occludedPixels": 1,
+      "visibleBootCentroid": [
+        19.333333333333332,
+        27.5
+      ],
+      "bottomEdgeCentroid": [
+        19,
+        29
+      ],
+      "physicalWorld": [
+        22.929646455628166,
+        26.974695167279506
+      ],
+      "nativeMarkerWorld": [
+        22.535533905932738,
+        27.23223304703363
+      ],
+      "reason": null
+    },
+    {
+      "direction": "up-right",
+      "position": 6,
+      "frame": 7,
+      "side": "right",
+      "role": "Near boot",
+      "markerNative": [
+        19,
+        29
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          18,
+          26
+        ],
+        [
+          19,
+          26
+        ],
+        [
+          20,
+          26
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          17,
+          27
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          19,
+          27
+        ],
+        [
+          20,
+          27
+        ],
+        [
+          21,
+          27
+        ],
+        [
+          22,
+          27
+        ],
+        [
+          17,
+          28
+        ],
+        [
+          18,
+          28
+        ],
+        [
+          19,
+          28
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          21,
+          28
+        ],
+        [
+          22,
+          28
+        ],
+        [
+          18,
+          29
+        ],
+        [
+          19,
+          29
+        ],
+        [
+          20,
+          29
+        ]
+      ],
+      "individualLayerPixels": 19,
+      "visibleBootPixels": 19,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        19.42105263157895,
+        27.42105263157895
+      ],
+      "bottomEdgeCentroid": [
+        19,
+        29
+      ],
+      "physicalWorld": [
+        22.929646455628166,
+        26.974695167279506
+      ],
+      "nativeMarkerWorld": [
+        23.242640687119284,
+        26.878679656440358
+      ],
+      "reason": null
+    },
+    {
+      "direction": "up-right",
+      "position": 7,
+      "frame": 8,
+      "side": "right",
+      "role": "Near boot",
+      "markerNative": [
+        18,
+        29
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          17,
+          26
+        ],
+        [
+          18,
+          26
+        ],
+        [
+          19,
+          26
+        ],
+        [
+          20,
+          26
+        ],
+        [
+          16,
+          27
+        ],
+        [
+          17,
+          27
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          19,
+          27
+        ],
+        [
+          20,
+          27
+        ],
+        [
+          21,
+          27
+        ],
+        [
+          16,
+          28
+        ],
+        [
+          17,
+          28
+        ],
+        [
+          18,
+          28
+        ],
+        [
+          19,
+          28
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          21,
+          28
+        ],
+        [
+          17,
+          29
+        ],
+        [
+          18,
+          29
+        ],
+        [
+          19,
+          29
+        ]
+      ],
+      "individualLayerPixels": 19,
+      "visibleBootPixels": 19,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        18.42105263157895,
+        27.42105263157895
+      ],
+      "bottomEdgeCentroid": [
+        18,
+        29
+      ],
+      "physicalWorld": [
+        22.929646455628166,
+        26.974695167279506
+      ],
+      "nativeMarkerWorld": [
+        22.949747468305834,
+        26.525126265847085
+      ],
+      "reason": null
+    },
+    {
+      "direction": "up",
+      "position": 0,
+      "frame": 1,
+      "side": "left",
+      "role": "Near boot",
+      "markerNative": [
+        13,
+        27
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          12,
+          24
+        ],
+        [
+          13,
+          24
+        ],
+        [
+          14,
+          24
+        ],
+        [
+          15,
+          24
+        ],
+        [
+          12,
+          25
+        ],
+        [
+          13,
+          25
+        ],
+        [
+          14,
+          25
+        ],
+        [
+          15,
+          25
+        ],
+        [
+          16,
+          25
+        ],
+        [
+          12,
+          26
+        ],
+        [
+          13,
+          26
+        ],
+        [
+          14,
+          26
+        ],
+        [
+          15,
+          26
+        ],
+        [
+          16,
+          26
+        ],
+        [
+          11,
+          27
+        ],
+        [
+          12,
+          27
+        ],
+        [
+          13,
+          27
+        ],
+        [
+          14,
+          27
+        ],
+        [
+          15,
+          27
+        ],
+        [
+          16,
+          27
+        ]
+      ],
+      "individualLayerPixels": 20,
+      "visibleBootPixels": 20,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        13.75,
+        25.65
+      ],
+      "bottomEdgeCentroid": [
+        13.5,
+        27
+      ],
+      "physicalWorld": [
+        12.55,
+        26.825
+      ],
+      "nativeMarkerWorld": [
+        13,
+        27
+      ],
+      "reason": null
+    },
+    {
+      "direction": "up",
+      "position": 0,
+      "frame": 1,
+      "side": "right",
+      "role": "Far boot",
+      "markerNative": [
+        19,
+        29
+      ],
+      "markerOwner": "Far boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          18,
+          26
+        ],
+        [
+          19,
+          26
+        ],
+        [
+          20,
+          26
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          19,
+          27
+        ],
+        [
+          20,
+          27
+        ],
+        [
+          21,
+          27
+        ],
+        [
+          22,
+          27
+        ],
+        [
+          18,
+          28
+        ],
+        [
+          19,
+          28
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          21,
+          28
+        ],
+        [
+          22,
+          28
+        ],
+        [
+          17,
+          29
+        ],
+        [
+          18,
+          29
+        ],
+        [
+          19,
+          29
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          21,
+          29
+        ],
+        [
+          22,
+          29
+        ]
+      ],
+      "individualLayerPixels": 20,
+      "visibleBootPixels": 20,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        19.75,
+        27.65
+      ],
+      "bottomEdgeCentroid": [
+        19.5,
+        29
+      ],
+      "physicalWorld": [
+        19.45,
+        28.825
+      ],
+      "nativeMarkerWorld": [
+        19,
+        29
+      ],
+      "reason": null
+    },
+    {
+      "direction": "up",
+      "position": 1,
+      "frame": 2,
+      "side": "left",
+      "role": "Near boot",
+      "markerNative": [
+        13,
+        27
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          12,
+          24
+        ],
+        [
+          13,
+          24
+        ],
+        [
+          14,
+          24
+        ],
+        [
+          15,
+          24
+        ],
+        [
+          12,
+          25
+        ],
+        [
+          13,
+          25
+        ],
+        [
+          14,
+          25
+        ],
+        [
+          15,
+          25
+        ],
+        [
+          16,
+          25
+        ],
+        [
+          12,
+          26
+        ],
+        [
+          13,
+          26
+        ],
+        [
+          14,
+          26
+        ],
+        [
+          15,
+          26
+        ],
+        [
+          16,
+          26
+        ],
+        [
+          11,
+          27
+        ],
+        [
+          12,
+          27
+        ],
+        [
+          13,
+          27
+        ],
+        [
+          14,
+          27
+        ],
+        [
+          15,
+          27
+        ],
+        [
+          16,
+          27
+        ]
+      ],
+      "individualLayerPixels": 20,
+      "visibleBootPixels": 20,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        13.75,
+        25.65
+      ],
+      "bottomEdgeCentroid": [
+        13.5,
+        27
+      ],
+      "physicalWorld": [
+        12.55,
+        26.825
+      ],
+      "nativeMarkerWorld": [
+        13,
+        26.5
+      ],
+      "reason": null
+    },
+    {
+      "direction": "up",
+      "position": 2,
+      "frame": 3,
+      "side": "left",
+      "role": "Near boot",
+      "markerNative": [
+        13,
+        28
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          12,
+          25
+        ],
+        [
+          13,
+          25
+        ],
+        [
+          14,
+          25
+        ],
+        [
+          15,
+          25
+        ],
+        [
+          12,
+          26
+        ],
+        [
+          13,
+          26
+        ],
+        [
+          14,
+          26
+        ],
+        [
+          15,
+          26
+        ],
+        [
+          16,
+          26
+        ],
+        [
+          12,
+          27
+        ],
+        [
+          13,
+          27
+        ],
+        [
+          14,
+          27
+        ],
+        [
+          15,
+          27
+        ],
+        [
+          16,
+          27
+        ],
+        [
+          11,
+          28
+        ],
+        [
+          12,
+          28
+        ],
+        [
+          13,
+          28
+        ],
+        [
+          14,
+          28
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          16,
+          28
+        ]
+      ],
+      "individualLayerPixels": 20,
+      "visibleBootPixels": 20,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        13.75,
+        26.65
+      ],
+      "bottomEdgeCentroid": [
+        13.5,
+        28
+      ],
+      "physicalWorld": [
+        12.55,
+        26.825
+      ],
+      "nativeMarkerWorld": [
+        13,
+        27
+      ],
+      "reason": null
+    },
+    {
+      "direction": "up",
+      "position": 3,
+      "frame": 4,
+      "side": "left",
+      "role": "Near boot",
+      "markerNative": [
+        13,
+        28
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          12,
+          25
+        ],
+        [
+          13,
+          25
+        ],
+        [
+          14,
+          25
+        ],
+        [
+          15,
+          25
+        ],
+        [
+          12,
+          26
+        ],
+        [
+          13,
+          26
+        ],
+        [
+          14,
+          26
+        ],
+        [
+          15,
+          26
+        ],
+        [
+          16,
+          26
+        ],
+        [
+          12,
+          27
+        ],
+        [
+          13,
+          27
+        ],
+        [
+          14,
+          27
+        ],
+        [
+          15,
+          27
+        ],
+        [
+          16,
+          27
+        ],
+        [
+          11,
+          28
+        ],
+        [
+          12,
+          28
+        ],
+        [
+          13,
+          28
+        ],
+        [
+          14,
+          28
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          16,
+          28
+        ]
+      ],
+      "individualLayerPixels": 20,
+      "visibleBootPixels": 20,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        13.75,
+        26.65
+      ],
+      "bottomEdgeCentroid": [
+        13.5,
+        28
+      ],
+      "physicalWorld": [
+        12.55,
+        26.825
+      ],
+      "nativeMarkerWorld": [
+        13,
+        26.5
+      ],
+      "reason": null
+    },
+    {
+      "direction": "up",
+      "position": 4,
+      "frame": 5,
+      "side": "left",
+      "role": "Near boot",
+      "markerNative": [
+        13,
+        29
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          12,
+          26
+        ],
+        [
+          13,
+          26
+        ],
+        [
+          14,
+          26
+        ],
+        [
+          15,
+          26
+        ],
+        [
+          12,
+          27
+        ],
+        [
+          13,
+          27
+        ],
+        [
+          14,
+          27
+        ],
+        [
+          15,
+          27
+        ],
+        [
+          16,
+          27
+        ],
+        [
+          12,
+          28
+        ],
+        [
+          13,
+          28
+        ],
+        [
+          14,
+          28
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          16,
+          28
+        ],
+        [
+          11,
+          29
+        ],
+        [
+          12,
+          29
+        ],
+        [
+          13,
+          29
+        ],
+        [
+          14,
+          29
+        ],
+        [
+          15,
+          29
+        ],
+        [
+          16,
+          29
+        ]
+      ],
+      "individualLayerPixels": 20,
+      "visibleBootPixels": 20,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        13.75,
+        27.65
+      ],
+      "bottomEdgeCentroid": [
+        13.5,
+        29
+      ],
+      "physicalWorld": [
+        12.55,
+        26.825
+      ],
+      "nativeMarkerWorld": [
+        13,
+        27
+      ],
+      "reason": null
+    },
+    {
+      "direction": "up",
+      "position": 4,
+      "frame": 5,
+      "side": "right",
+      "role": "Far boot",
+      "markerNative": [
+        19,
+        27
+      ],
+      "markerOwner": "Far boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          18,
+          24
+        ],
+        [
+          19,
+          24
+        ],
+        [
+          20,
+          24
+        ],
+        [
+          21,
+          24
+        ],
+        [
+          18,
+          25
+        ],
+        [
+          19,
+          25
+        ],
+        [
+          20,
+          25
+        ],
+        [
+          21,
+          25
+        ],
+        [
+          22,
+          25
+        ],
+        [
+          18,
+          26
+        ],
+        [
+          19,
+          26
+        ],
+        [
+          20,
+          26
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          22,
+          26
+        ],
+        [
+          17,
+          27
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          19,
+          27
+        ],
+        [
+          20,
+          27
+        ],
+        [
+          21,
+          27
+        ],
+        [
+          22,
+          27
+        ]
+      ],
+      "individualLayerPixels": 20,
+      "visibleBootPixels": 20,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        19.75,
+        25.65
+      ],
+      "bottomEdgeCentroid": [
+        19.5,
+        27
+      ],
+      "physicalWorld": [
+        19.45,
+        24.825
+      ],
+      "nativeMarkerWorld": [
+        19,
+        25
+      ],
+      "reason": null
+    },
+    {
+      "direction": "up",
+      "position": 5,
+      "frame": 6,
+      "side": "right",
+      "role": "Far boot",
+      "markerNative": [
+        19,
+        27
+      ],
+      "markerOwner": "Far boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          18,
+          24
+        ],
+        [
+          19,
+          24
+        ],
+        [
+          20,
+          24
+        ],
+        [
+          21,
+          24
+        ],
+        [
+          18,
+          25
+        ],
+        [
+          19,
+          25
+        ],
+        [
+          20,
+          25
+        ],
+        [
+          21,
+          25
+        ],
+        [
+          22,
+          25
+        ],
+        [
+          18,
+          26
+        ],
+        [
+          19,
+          26
+        ],
+        [
+          20,
+          26
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          22,
+          26
+        ],
+        [
+          17,
+          27
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          19,
+          27
+        ],
+        [
+          20,
+          27
+        ],
+        [
+          21,
+          27
+        ],
+        [
+          22,
+          27
+        ]
+      ],
+      "individualLayerPixels": 20,
+      "visibleBootPixels": 20,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        19.75,
+        25.65
+      ],
+      "bottomEdgeCentroid": [
+        19.5,
+        27
+      ],
+      "physicalWorld": [
+        19.45,
+        24.825
+      ],
+      "nativeMarkerWorld": [
+        19,
+        24.5
+      ],
+      "reason": null
+    },
+    {
+      "direction": "up",
+      "position": 6,
+      "frame": 7,
+      "side": "right",
+      "role": "Far boot",
+      "markerNative": [
+        19,
+        28
+      ],
+      "markerOwner": "Far boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          18,
+          25
+        ],
+        [
+          19,
+          25
+        ],
+        [
+          20,
+          25
+        ],
+        [
+          21,
+          25
+        ],
+        [
+          18,
+          26
+        ],
+        [
+          19,
+          26
+        ],
+        [
+          20,
+          26
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          22,
+          26
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          19,
+          27
+        ],
+        [
+          20,
+          27
+        ],
+        [
+          21,
+          27
+        ],
+        [
+          22,
+          27
+        ],
+        [
+          17,
+          28
+        ],
+        [
+          18,
+          28
+        ],
+        [
+          19,
+          28
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          21,
+          28
+        ],
+        [
+          22,
+          28
+        ]
+      ],
+      "individualLayerPixels": 20,
+      "visibleBootPixels": 20,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        19.75,
+        26.65
+      ],
+      "bottomEdgeCentroid": [
+        19.5,
+        28
+      ],
+      "physicalWorld": [
+        19.45,
+        24.825
+      ],
+      "nativeMarkerWorld": [
+        19,
+        25
+      ],
+      "reason": null
+    },
+    {
+      "direction": "up",
+      "position": 7,
+      "frame": 8,
+      "side": "right",
+      "role": "Far boot",
+      "markerNative": [
+        19,
+        28
+      ],
+      "markerOwner": "Far boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          18,
+          25
+        ],
+        [
+          19,
+          25
+        ],
+        [
+          20,
+          25
+        ],
+        [
+          21,
+          25
+        ],
+        [
+          18,
+          26
+        ],
+        [
+          19,
+          26
+        ],
+        [
+          20,
+          26
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          22,
+          26
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          19,
+          27
+        ],
+        [
+          20,
+          27
+        ],
+        [
+          21,
+          27
+        ],
+        [
+          22,
+          27
+        ],
+        [
+          17,
+          28
+        ],
+        [
+          18,
+          28
+        ],
+        [
+          19,
+          28
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          21,
+          28
+        ],
+        [
+          22,
+          28
+        ]
+      ],
+      "individualLayerPixels": 20,
+      "visibleBootPixels": 20,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        19.75,
+        26.65
+      ],
+      "bottomEdgeCentroid": [
+        19.5,
+        28
+      ],
+      "physicalWorld": [
+        19.45,
+        24.825
+      ],
+      "nativeMarkerWorld": [
+        19,
+        24.5
+      ],
+      "reason": null
+    },
+    {
+      "direction": "up-left",
+      "position": 0,
+      "frame": 1,
+      "side": "left",
+      "role": "Near boot",
+      "markerNative": [
+        12,
+        28
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          10,
+          25
+        ],
+        [
+          9,
+          26
+        ],
+        [
+          10,
+          26
+        ],
+        [
+          11,
+          26
+        ],
+        [
+          14,
+          26
+        ],
+        [
+          9,
+          27
+        ],
+        [
+          10,
+          27
+        ],
+        [
+          11,
+          27
+        ],
+        [
+          12,
+          27
+        ],
+        [
+          13,
+          27
+        ],
+        [
+          14,
+          27
+        ],
+        [
+          11,
+          28
+        ],
+        [
+          12,
+          28
+        ],
+        [
+          13,
+          28
+        ]
+      ],
+      "individualLayerPixels": 19,
+      "visibleBootPixels": 14,
+      "occludedPixels": 5,
+      "visibleBootCentroid": [
+        11.357142857142858,
+        26.785714285714285
+      ],
+      "bottomEdgeCentroid": [
+        12,
+        28
+      ],
+      "physicalWorld": [
+        11.898780669118024,
+        28.388908729652602
+      ],
+      "nativeMarkerWorld": [
+        12,
+        28
+      ],
+      "reason": null
+    },
+    {
+      "direction": "up-left",
+      "position": 0,
+      "frame": 1,
+      "side": "right",
+      "role": "Far boot",
+      "markerNative": [
+        20,
+        27
+      ],
+      "markerOwner": "Far boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          18,
+          24
+        ],
+        [
+          19,
+          24
+        ],
+        [
+          20,
+          24
+        ],
+        [
+          21,
+          24
+        ],
+        [
+          17,
+          25
+        ],
+        [
+          18,
+          25
+        ],
+        [
+          19,
+          25
+        ],
+        [
+          20,
+          25
+        ],
+        [
+          21,
+          25
+        ],
+        [
+          22,
+          25
+        ],
+        [
+          17,
+          26
+        ],
+        [
+          18,
+          26
+        ],
+        [
+          19,
+          26
+        ],
+        [
+          20,
+          26
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          22,
+          26
+        ],
+        [
+          19,
+          27
+        ],
+        [
+          20,
+          27
+        ],
+        [
+          21,
+          27
+        ]
+      ],
+      "individualLayerPixels": 19,
+      "visibleBootPixels": 19,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        19.57894736842105,
+        25.42105263157895
+      ],
+      "bottomEdgeCentroid": [
+        20,
+        27
+      ],
+      "physicalWorld": [
+        19.606244584051392,
+        27.36360389693211
+      ],
+      "nativeMarkerWorld": [
+        20,
+        27
+      ],
+      "reason": null
+    },
+    {
+      "direction": "up-left",
+      "position": 1,
+      "frame": 2,
+      "side": "left",
+      "role": "Near boot",
+      "markerNative": [
+        13,
+        29
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          13,
+          26
+        ],
+        [
+          14,
+          26
+        ],
+        [
+          10,
+          27
+        ],
+        [
+          11,
+          27
+        ],
+        [
+          12,
+          27
+        ],
+        [
+          13,
+          27
+        ],
+        [
+          14,
+          27
+        ],
+        [
+          15,
+          27
+        ],
+        [
+          10,
+          28
+        ],
+        [
+          11,
+          28
+        ],
+        [
+          12,
+          28
+        ],
+        [
+          13,
+          28
+        ],
+        [
+          14,
+          28
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          12,
+          29
+        ],
+        [
+          13,
+          29
+        ],
+        [
+          14,
+          29
+        ]
+      ],
+      "individualLayerPixels": 19,
+      "visibleBootPixels": 17,
+      "occludedPixels": 2,
+      "visibleBootCentroid": [
+        12.705882352941176,
+        27.58823529411765
+      ],
+      "bottomEdgeCentroid": [
+        13,
+        29
+      ],
+      "physicalWorld": [
+        11.898780669118024,
+        28.388908729652602
+      ],
+      "nativeMarkerWorld": [
+        12.292893218813452,
+        28.646446609406727
+      ],
+      "reason": null
+    },
+    {
+      "direction": "up-left",
+      "position": 2,
+      "frame": 3,
+      "side": "left",
+      "role": "Near boot",
+      "markerNative": [
+        13,
+        29
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          11,
+          26
+        ],
+        [
+          12,
+          26
+        ],
+        [
+          13,
+          26
+        ],
+        [
+          14,
+          26
+        ],
+        [
+          10,
+          27
+        ],
+        [
+          11,
+          27
+        ],
+        [
+          12,
+          27
+        ],
+        [
+          13,
+          27
+        ],
+        [
+          14,
+          27
+        ],
+        [
+          15,
+          27
+        ],
+        [
+          10,
+          28
+        ],
+        [
+          11,
+          28
+        ],
+        [
+          12,
+          28
+        ],
+        [
+          13,
+          28
+        ],
+        [
+          14,
+          28
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          12,
+          29
+        ],
+        [
+          13,
+          29
+        ],
+        [
+          14,
+          29
+        ]
+      ],
+      "individualLayerPixels": 19,
+      "visibleBootPixels": 19,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        12.578947368421053,
+        27.42105263157895
+      ],
+      "bottomEdgeCentroid": [
+        13,
+        29
+      ],
+      "physicalWorld": [
+        11.898780669118024,
+        28.388908729652602
+      ],
+      "nativeMarkerWorld": [
+        11.585786437626904,
+        28.292893218813454
+      ],
+      "reason": null
+    },
+    {
+      "direction": "up-left",
+      "position": 3,
+      "frame": 4,
+      "side": "left",
+      "role": "Near boot",
+      "markerNative": [
+        14,
+        29
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          12,
+          26
+        ],
+        [
+          13,
+          26
+        ],
+        [
+          14,
+          26
+        ],
+        [
+          15,
+          26
+        ],
+        [
+          11,
+          27
+        ],
+        [
+          12,
+          27
+        ],
+        [
+          13,
+          27
+        ],
+        [
+          14,
+          27
+        ],
+        [
+          15,
+          27
+        ],
+        [
+          16,
+          27
+        ],
+        [
+          11,
+          28
+        ],
+        [
+          12,
+          28
+        ],
+        [
+          13,
+          28
+        ],
+        [
+          14,
+          28
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          16,
+          28
+        ],
+        [
+          13,
+          29
+        ],
+        [
+          14,
+          29
+        ],
+        [
+          15,
+          29
+        ]
+      ],
+      "individualLayerPixels": 19,
+      "visibleBootPixels": 19,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        13.578947368421053,
+        27.42105263157895
+      ],
+      "bottomEdgeCentroid": [
+        14,
+        29
+      ],
+      "physicalWorld": [
+        11.898780669118025,
+        28.3889087296526
+      ],
+      "nativeMarkerWorld": [
+        11.878679656440358,
+        27.939339828220177
+      ],
+      "reason": null
+    },
+    {
+      "direction": "up-left",
+      "position": 4,
+      "frame": 5,
+      "side": "left",
+      "role": "Near boot",
+      "markerNative": [
+        15,
+        30
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          13,
+          27
+        ],
+        [
+          14,
+          27
+        ],
+        [
+          15,
+          27
+        ],
+        [
+          16,
+          27
+        ],
+        [
+          12,
+          28
+        ],
+        [
+          13,
+          28
+        ],
+        [
+          14,
+          28
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          16,
+          28
+        ],
+        [
+          17,
+          28
+        ],
+        [
+          12,
+          29
+        ],
+        [
+          13,
+          29
+        ],
+        [
+          14,
+          29
+        ],
+        [
+          15,
+          29
+        ],
+        [
+          16,
+          29
+        ],
+        [
+          17,
+          29
+        ],
+        [
+          14,
+          30
+        ],
+        [
+          15,
+          30
+        ],
+        [
+          16,
+          30
+        ]
+      ],
+      "individualLayerPixels": 19,
+      "visibleBootPixels": 19,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        14.578947368421053,
+        28.42105263157895
+      ],
+      "bottomEdgeCentroid": [
+        15,
+        30
+      ],
+      "physicalWorld": [
+        11.898780669118024,
+        28.3889087296526
+      ],
+      "nativeMarkerWorld": [
+        12.17157287525381,
+        28.585786437626904
+      ],
+      "reason": null
+    },
+    {
+      "direction": "up-left",
+      "position": 4,
+      "frame": 5,
+      "side": "right",
+      "role": "Far boot",
+      "markerNative": [
+        17,
+        26
+      ],
+      "markerOwner": "Far boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          16,
+          23
+        ],
+        [
+          17,
+          23
+        ],
+        [
+          18,
+          23
+        ],
+        [
+          16,
+          24
+        ],
+        [
+          17,
+          24
+        ],
+        [
+          18,
+          24
+        ],
+        [
+          19,
+          24
+        ],
+        [
+          16,
+          25
+        ],
+        [
+          17,
+          25
+        ],
+        [
+          18,
+          25
+        ],
+        [
+          19,
+          25
+        ],
+        [
+          16,
+          26
+        ],
+        [
+          17,
+          26
+        ],
+        [
+          18,
+          26
+        ]
+      ],
+      "individualLayerPixels": 19,
+      "visibleBootPixels": 14,
+      "occludedPixels": 5,
+      "visibleBootCentroid": [
+        17.285714285714285,
+        24.5
+      ],
+      "bottomEdgeCentroid": [
+        17,
+        26
+      ],
+      "physicalWorld": [
+        13.949390334559014,
+        24.535176772185917
+      ],
+      "nativeMarkerWorld": [
+        14.17157287525381,
+        24.585786437626904
+      ],
+      "reason": null
+    },
+    {
+      "direction": "up-left",
+      "position": 5,
+      "frame": 6,
+      "side": "right",
+      "role": "Far boot",
+      "markerNative": [
+        17,
+        26
+      ],
+      "markerOwner": "Far boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          16,
+          23
+        ],
+        [
+          17,
+          23
+        ],
+        [
+          18,
+          23
+        ],
+        [
+          15,
+          24
+        ],
+        [
+          16,
+          24
+        ],
+        [
+          17,
+          24
+        ],
+        [
+          18,
+          24
+        ],
+        [
+          19,
+          24
+        ],
+        [
+          16,
+          25
+        ],
+        [
+          17,
+          25
+        ],
+        [
+          18,
+          25
+        ],
+        [
+          19,
+          25
+        ],
+        [
+          16,
+          26
+        ],
+        [
+          17,
+          26
+        ],
+        [
+          18,
+          26
+        ]
+      ],
+      "individualLayerPixels": 19,
+      "visibleBootPixels": 15,
+      "occludedPixels": 4,
+      "visibleBootCentroid": [
+        17.133333333333333,
+        24.466666666666665
+      ],
+      "bottomEdgeCentroid": [
+        17,
+        26
+      ],
+      "physicalWorld": [
+        13.949390334559013,
+        24.535176772185917
+      ],
+      "nativeMarkerWorld": [
+        13.464466094067262,
+        24.23223304703363
+      ],
+      "reason": null
+    },
+    {
+      "direction": "up-left",
+      "position": 6,
+      "frame": 7,
+      "side": "right",
+      "role": "Far boot",
+      "markerNative": [
+        18,
+        27
+      ],
+      "markerOwner": "Far boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          16,
+          24
+        ],
+        [
+          17,
+          24
+        ],
+        [
+          18,
+          24
+        ],
+        [
+          19,
+          24
+        ],
+        [
+          15,
+          25
+        ],
+        [
+          16,
+          25
+        ],
+        [
+          17,
+          25
+        ],
+        [
+          18,
+          25
+        ],
+        [
+          19,
+          25
+        ],
+        [
+          20,
+          25
+        ],
+        [
+          16,
+          26
+        ],
+        [
+          17,
+          26
+        ],
+        [
+          18,
+          26
+        ],
+        [
+          19,
+          26
+        ],
+        [
+          20,
+          26
+        ],
+        [
+          17,
+          27
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          19,
+          27
+        ]
+      ],
+      "individualLayerPixels": 19,
+      "visibleBootPixels": 18,
+      "occludedPixels": 1,
+      "visibleBootCentroid": [
+        17.72222222222222,
+        25.38888888888889
+      ],
+      "bottomEdgeCentroid": [
+        18,
+        27
+      ],
+      "physicalWorld": [
+        13.949390334559013,
+        24.535176772185917
+      ],
+      "nativeMarkerWorld": [
+        13.757359312880716,
+        24.878679656440358
+      ],
+      "reason": null
+    },
+    {
+      "direction": "up-left",
+      "position": 7,
+      "frame": 8,
+      "side": "right",
+      "role": "Far boot",
+      "markerNative": [
+        19,
+        27
+      ],
+      "markerOwner": "Far boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          17,
+          24
+        ],
+        [
+          18,
+          24
+        ],
+        [
+          19,
+          24
+        ],
+        [
+          20,
+          24
+        ],
+        [
+          16,
+          25
+        ],
+        [
+          17,
+          25
+        ],
+        [
+          18,
+          25
+        ],
+        [
+          19,
+          25
+        ],
+        [
+          20,
+          25
+        ],
+        [
+          21,
+          25
+        ],
+        [
+          16,
+          26
+        ],
+        [
+          17,
+          26
+        ],
+        [
+          18,
+          26
+        ],
+        [
+          19,
+          26
+        ],
+        [
+          20,
+          26
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          19,
+          27
+        ],
+        [
+          20,
+          27
+        ]
+      ],
+      "individualLayerPixels": 19,
+      "visibleBootPixels": 19,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        18.57894736842105,
+        25.42105263157895
+      ],
+      "bottomEdgeCentroid": [
+        19,
+        27
+      ],
+      "physicalWorld": [
+        13.949390334559014,
+        24.535176772185917
+      ],
+      "nativeMarkerWorld": [
+        14.050252531694168,
+        24.525126265847085
+      ],
+      "reason": null
+    },
+    {
+      "direction": "left",
+      "position": 0,
+      "frame": 1,
+      "side": "left",
+      "role": "Near boot",
+      "markerNative": [
+        14,
+        30
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          12,
+          27
+        ],
+        [
+          13,
+          27
+        ],
+        [
+          14,
+          27
+        ],
+        [
+          15,
+          27
+        ],
+        [
+          11,
+          28
+        ],
+        [
+          12,
+          28
+        ],
+        [
+          13,
+          28
+        ],
+        [
+          14,
+          28
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          16,
+          28
+        ],
+        [
+          11,
+          29
+        ],
+        [
+          12,
+          29
+        ],
+        [
+          13,
+          29
+        ],
+        [
+          14,
+          29
+        ],
+        [
+          15,
+          29
+        ],
+        [
+          16,
+          29
+        ],
+        [
+          11,
+          30
+        ],
+        [
+          12,
+          30
+        ],
+        [
+          13,
+          30
+        ],
+        [
+          14,
+          30
+        ],
+        [
+          15,
+          30
+        ]
+      ],
+      "individualLayerPixels": 21,
+      "visibleBootPixels": 21,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        13.380952380952381,
+        28.571428571428573
+      ],
+      "bottomEdgeCentroid": [
+        13,
+        30
+      ],
+      "physicalWorld": [
+        13.649999999999999,
+        29.725
+      ],
+      "nativeMarkerWorld": [
+        14,
+        30
+      ],
+      "reason": null
+    },
+    {
+      "direction": "left",
+      "position": 0,
+      "frame": 1,
+      "side": "right",
+      "role": "Far boot",
+      "markerNative": [
+        18,
+        26
+      ],
+      "markerOwner": "Near hand",
+      "actualVisibleMarker": false,
+      "visibleMask": [
+        [
+          19,
+          23
+        ],
+        [
+          20,
+          24
+        ],
+        [
+          16,
+          26
+        ]
+      ],
+      "individualLayerPixels": 21,
+      "visibleBootPixels": 3,
+      "occludedPixels": 18,
+      "visibleBootCentroid": [
+        18.333333333333332,
+        24.333333333333332
+      ],
+      "bottomEdgeCentroid": [
+        16,
+        26
+      ],
+      "physicalWorld": [
+        17.650000000000002,
+        26.275
+      ],
+      "nativeMarkerWorld": null,
+      "reason": "other visible layer owns physical sole coordinate"
+    },
+    {
+      "direction": "left",
+      "position": 1,
+      "frame": 2,
+      "side": "left",
+      "role": "Near boot",
+      "markerNative": [
+        15,
+        30
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          13,
+          27
+        ],
+        [
+          14,
+          27
+        ],
+        [
+          15,
+          27
+        ],
+        [
+          12,
+          28
+        ],
+        [
+          13,
+          28
+        ],
+        [
+          14,
+          28
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          16,
+          28
+        ],
+        [
+          17,
+          28
+        ],
+        [
+          12,
+          29
+        ],
+        [
+          13,
+          29
+        ],
+        [
+          14,
+          29
+        ],
+        [
+          15,
+          29
+        ],
+        [
+          16,
+          29
+        ],
+        [
+          17,
+          29
+        ],
+        [
+          12,
+          30
+        ],
+        [
+          13,
+          30
+        ],
+        [
+          14,
+          30
+        ],
+        [
+          15,
+          30
+        ],
+        [
+          16,
+          30
+        ]
+      ],
+      "individualLayerPixels": 21,
+      "visibleBootPixels": 20,
+      "occludedPixels": 1,
+      "visibleBootCentroid": [
+        14.3,
+        28.65
+      ],
+      "bottomEdgeCentroid": [
+        14,
+        30
+      ],
+      "physicalWorld": [
+        13.649999999999999,
+        29.725
+      ],
+      "nativeMarkerWorld": [
+        14,
+        30
+      ],
+      "reason": null
+    },
+    {
+      "direction": "left",
+      "position": 2,
+      "frame": 3,
+      "side": "left",
+      "role": "Near boot",
+      "markerNative": [
+        16,
+        30
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          14,
+          27
+        ],
+        [
+          15,
+          27
+        ],
+        [
+          16,
+          27
+        ],
+        [
+          17,
+          27
+        ],
+        [
+          13,
+          28
+        ],
+        [
+          14,
+          28
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          16,
+          28
+        ],
+        [
+          17,
+          28
+        ],
+        [
+          18,
+          28
+        ],
+        [
+          13,
+          29
+        ],
+        [
+          14,
+          29
+        ],
+        [
+          15,
+          29
+        ],
+        [
+          16,
+          29
+        ],
+        [
+          17,
+          29
+        ],
+        [
+          18,
+          29
+        ],
+        [
+          13,
+          30
+        ],
+        [
+          14,
+          30
+        ],
+        [
+          15,
+          30
+        ],
+        [
+          16,
+          30
+        ],
+        [
+          17,
+          30
+        ]
+      ],
+      "individualLayerPixels": 21,
+      "visibleBootPixels": 21,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        15.380952380952381,
+        28.571428571428573
+      ],
+      "bottomEdgeCentroid": [
+        15,
+        30
+      ],
+      "physicalWorld": [
+        13.649999999999999,
+        29.725
+      ],
+      "nativeMarkerWorld": [
+        14,
+        30
+      ],
+      "reason": null
+    },
+    {
+      "direction": "left",
+      "position": 3,
+      "frame": 4,
+      "side": "left",
+      "role": "Near boot",
+      "markerNative": [
+        17,
+        30
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          15,
+          27
+        ],
+        [
+          16,
+          27
+        ],
+        [
+          17,
+          27
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          14,
+          28
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          16,
+          28
+        ],
+        [
+          17,
+          28
+        ],
+        [
+          18,
+          28
+        ],
+        [
+          19,
+          28
+        ],
+        [
+          14,
+          29
+        ],
+        [
+          15,
+          29
+        ],
+        [
+          16,
+          29
+        ],
+        [
+          17,
+          29
+        ],
+        [
+          18,
+          29
+        ],
+        [
+          19,
+          29
+        ],
+        [
+          14,
+          30
+        ],
+        [
+          15,
+          30
+        ],
+        [
+          16,
+          30
+        ],
+        [
+          17,
+          30
+        ],
+        [
+          18,
+          30
+        ]
+      ],
+      "individualLayerPixels": 21,
+      "visibleBootPixels": 21,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        16.38095238095238,
+        28.571428571428573
+      ],
+      "bottomEdgeCentroid": [
+        16,
+        30
+      ],
+      "physicalWorld": [
+        13.649999999999999,
+        29.725
+      ],
+      "nativeMarkerWorld": [
+        14,
+        30
+      ],
+      "reason": null
+    },
+    {
+      "direction": "left",
+      "position": 4,
+      "frame": 5,
+      "side": "left",
+      "role": "Near boot",
+      "markerNative": [
+        18,
+        30
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          16,
+          27
+        ],
+        [
+          17,
+          27
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          19,
+          27
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          16,
+          28
+        ],
+        [
+          17,
+          28
+        ],
+        [
+          18,
+          28
+        ],
+        [
+          19,
+          28
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          15,
+          29
+        ],
+        [
+          16,
+          29
+        ],
+        [
+          17,
+          29
+        ],
+        [
+          18,
+          29
+        ],
+        [
+          19,
+          29
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          15,
+          30
+        ],
+        [
+          16,
+          30
+        ],
+        [
+          17,
+          30
+        ],
+        [
+          18,
+          30
+        ],
+        [
+          19,
+          30
+        ]
+      ],
+      "individualLayerPixels": 21,
+      "visibleBootPixels": 21,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        17.38095238095238,
+        28.571428571428573
+      ],
+      "bottomEdgeCentroid": [
+        17,
+        30
+      ],
+      "physicalWorld": [
+        13.649999999999999,
+        29.725
+      ],
+      "nativeMarkerWorld": [
+        14,
+        30
+      ],
+      "reason": null
+    },
+    {
+      "direction": "left",
+      "position": 4,
+      "frame": 5,
+      "side": "right",
+      "role": "Far boot",
+      "markerNative": [
+        14,
+        26
+      ],
+      "markerOwner": "Far boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          11,
+          26
+        ],
+        [
+          14,
+          26
+        ]
+      ],
+      "individualLayerPixels": 21,
+      "visibleBootPixels": 2,
+      "occludedPixels": 19,
+      "visibleBootCentroid": [
+        12.5,
+        26
+      ],
+      "bottomEdgeCentroid": [
+        12.5,
+        26
+      ],
+      "physicalWorld": [
+        9.65,
+        26.275
+      ],
+      "nativeMarkerWorld": [
+        10,
+        26
+      ],
+      "reason": null
+    },
+    {
+      "direction": "left",
+      "position": 5,
+      "frame": 6,
+      "side": "right",
+      "role": "Far boot",
+      "markerNative": [
+        15,
+        26
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": false,
+      "visibleMask": [
+        [
+          12,
+          26
+        ]
+      ],
+      "individualLayerPixels": 21,
+      "visibleBootPixels": 1,
+      "occludedPixels": 20,
+      "visibleBootCentroid": [
+        12,
+        26
+      ],
+      "bottomEdgeCentroid": [
+        12,
+        26
+      ],
+      "physicalWorld": [
+        9.65,
+        26.275
+      ],
+      "nativeMarkerWorld": null,
+      "reason": "other visible layer owns physical sole coordinate"
+    },
+    {
+      "direction": "left",
+      "position": 6,
+      "frame": 7,
+      "side": "right",
+      "role": "Far boot",
+      "markerNative": [
+        16,
+        26
+      ],
+      "markerOwner": "Near hand",
+      "actualVisibleMarker": false,
+      "visibleMask": [
+        [
+          18,
+          24
+        ],
+        [
+          18,
+          25
+        ]
+      ],
+      "individualLayerPixels": 21,
+      "visibleBootPixels": 2,
+      "occludedPixels": 19,
+      "visibleBootCentroid": [
+        18,
+        24.5
+      ],
+      "bottomEdgeCentroid": [
+        18,
+        25
+      ],
+      "physicalWorld": [
+        9.65,
+        26.275
+      ],
+      "nativeMarkerWorld": null,
+      "reason": "other visible layer owns physical sole coordinate"
+    },
+    {
+      "direction": "left",
+      "position": 7,
+      "frame": 8,
+      "side": "right",
+      "role": "Far boot",
+      "markerNative": [
+        17,
+        26
+      ],
+      "markerOwner": "Near hand",
+      "actualVisibleMarker": false,
+      "visibleMask": [
+        [
+          18,
+          23
+        ],
+        [
+          19,
+          24
+        ]
+      ],
+      "individualLayerPixels": 21,
+      "visibleBootPixels": 2,
+      "occludedPixels": 19,
+      "visibleBootCentroid": [
+        18.5,
+        23.5
+      ],
+      "bottomEdgeCentroid": [
+        19,
+        24
+      ],
+      "physicalWorld": [
+        9.650000000000002,
+        26.275
+      ],
+      "nativeMarkerWorld": null,
+      "reason": "other visible layer owns physical sole coordinate"
+    },
+    {
+      "direction": "down-left",
+      "position": 0,
+      "frame": 1,
+      "side": "left",
+      "role": "Near boot",
+      "markerNative": [
+        17,
+        30
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          15,
+          27
+        ],
+        [
+          16,
+          27
+        ],
+        [
+          17,
+          27
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          14,
+          28
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          16,
+          28
+        ],
+        [
+          17,
+          28
+        ],
+        [
+          18,
+          28
+        ],
+        [
+          19,
+          28
+        ],
+        [
+          14,
+          29
+        ],
+        [
+          15,
+          29
+        ],
+        [
+          16,
+          29
+        ],
+        [
+          17,
+          29
+        ],
+        [
+          18,
+          29
+        ],
+        [
+          19,
+          29
+        ],
+        [
+          14,
+          30
+        ],
+        [
+          15,
+          30
+        ],
+        [
+          16,
+          30
+        ],
+        [
+          17,
+          30
+        ],
+        [
+          18,
+          30
+        ],
+        [
+          15,
+          31
+        ],
+        [
+          16,
+          31
+        ]
+      ],
+      "individualLayerPixels": 23,
+      "visibleBootPixels": 23,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        16.304347826086957,
+        28.782608695652176
+      ],
+      "bottomEdgeCentroid": [
+        15.5,
+        31
+      ],
+      "physicalWorld": [
+        16.7778174593052,
+        30.050609665440987
+      ],
+      "nativeMarkerWorld": [
+        17,
+        30
+      ],
+      "reason": null
+    },
+    {
+      "direction": "down-left",
+      "position": 0,
+      "frame": 1,
+      "side": "right",
+      "role": "Far boot",
+      "markerNative": [
+        15,
+        26
+      ],
+      "markerOwner": "Near shin",
+      "actualVisibleMarker": false,
+      "visibleMask": [
+        [
+          13,
+          23
+        ],
+        [
+          14,
+          23
+        ],
+        [
+          15,
+          23
+        ],
+        [
+          12,
+          24
+        ],
+        [
+          13,
+          24
+        ],
+        [
+          14,
+          24
+        ],
+        [
+          12,
+          25
+        ],
+        [
+          13,
+          25
+        ],
+        [
+          14,
+          25
+        ],
+        [
+          12,
+          26
+        ],
+        [
+          13,
+          26
+        ],
+        [
+          14,
+          26
+        ],
+        [
+          13,
+          27
+        ],
+        [
+          14,
+          27
+        ]
+      ],
+      "individualLayerPixels": 23,
+      "visibleBootPixels": 14,
+      "occludedPixels": 9,
+      "visibleBootCentroid": [
+        13.285714285714286,
+        24.857142857142858
+      ],
+      "bottomEdgeCentroid": [
+        13.5,
+        27
+      ],
+      "physicalWorld": [
+        14.727207793864215,
+        26.196877707974306
+      ],
+      "nativeMarkerWorld": null,
+      "reason": "other visible layer owns physical sole coordinate"
+    },
+    {
+      "direction": "down-left",
+      "position": 1,
+      "frame": 2,
+      "side": "left",
+      "role": "Near boot",
+      "markerNative": [
+        17,
+        30
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          15,
+          27
+        ],
+        [
+          16,
+          27
+        ],
+        [
+          17,
+          27
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          14,
+          28
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          16,
+          28
+        ],
+        [
+          17,
+          28
+        ],
+        [
+          18,
+          28
+        ],
+        [
+          19,
+          28
+        ],
+        [
+          14,
+          29
+        ],
+        [
+          15,
+          29
+        ],
+        [
+          16,
+          29
+        ],
+        [
+          17,
+          29
+        ],
+        [
+          18,
+          29
+        ],
+        [
+          19,
+          29
+        ],
+        [
+          14,
+          30
+        ],
+        [
+          15,
+          30
+        ],
+        [
+          16,
+          30
+        ],
+        [
+          17,
+          30
+        ],
+        [
+          18,
+          30
+        ],
+        [
+          15,
+          31
+        ],
+        [
+          16,
+          31
+        ]
+      ],
+      "individualLayerPixels": 23,
+      "visibleBootPixels": 23,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        16.304347826086957,
+        28.782608695652176
+      ],
+      "bottomEdgeCentroid": [
+        15.5,
+        31
+      ],
+      "physicalWorld": [
+        16.777817459305204,
+        30.050609665440987
+      ],
+      "nativeMarkerWorld": [
+        16.292893218813454,
+        30.353553390593273
+      ],
+      "reason": null
+    },
+    {
+      "direction": "down-left",
+      "position": 2,
+      "frame": 3,
+      "side": "left",
+      "role": "Near boot",
+      "markerNative": [
+        18,
+        29
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          16,
+          26
+        ],
+        [
+          17,
+          26
+        ],
+        [
+          18,
+          26
+        ],
+        [
+          19,
+          26
+        ],
+        [
+          15,
+          27
+        ],
+        [
+          16,
+          27
+        ],
+        [
+          17,
+          27
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          19,
+          27
+        ],
+        [
+          20,
+          27
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          16,
+          28
+        ],
+        [
+          17,
+          28
+        ],
+        [
+          18,
+          28
+        ],
+        [
+          19,
+          28
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          15,
+          29
+        ],
+        [
+          16,
+          29
+        ],
+        [
+          17,
+          29
+        ],
+        [
+          18,
+          29
+        ],
+        [
+          19,
+          29
+        ],
+        [
+          16,
+          30
+        ],
+        [
+          17,
+          30
+        ]
+      ],
+      "individualLayerPixels": 23,
+      "visibleBootPixels": 23,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        17.304347826086957,
+        27.782608695652176
+      ],
+      "bottomEdgeCentroid": [
+        16.5,
+        30
+      ],
+      "physicalWorld": [
+        16.7778174593052,
+        30.050609665440987
+      ],
+      "nativeMarkerWorld": [
+        16.585786437626904,
+        29.707106781186546
+      ],
+      "reason": null
+    },
+    {
+      "direction": "down-left",
+      "position": 3,
+      "frame": 4,
+      "side": "left",
+      "role": "Near boot",
+      "markerNative": [
+        19,
+        29
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          17,
+          26
+        ],
+        [
+          18,
+          26
+        ],
+        [
+          16,
+          27
+        ],
+        [
+          17,
+          27
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          19,
+          27
+        ],
+        [
+          20,
+          27
+        ],
+        [
+          21,
+          27
+        ],
+        [
+          16,
+          28
+        ],
+        [
+          17,
+          28
+        ],
+        [
+          18,
+          28
+        ],
+        [
+          19,
+          28
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          21,
+          28
+        ],
+        [
+          16,
+          29
+        ],
+        [
+          17,
+          29
+        ],
+        [
+          18,
+          29
+        ],
+        [
+          19,
+          29
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          17,
+          30
+        ],
+        [
+          18,
+          30
+        ]
+      ],
+      "individualLayerPixels": 23,
+      "visibleBootPixels": 21,
+      "occludedPixels": 2,
+      "visibleBootCentroid": [
+        18.19047619047619,
+        27.952380952380953
+      ],
+      "bottomEdgeCentroid": [
+        17.5,
+        30
+      ],
+      "physicalWorld": [
+        16.7778174593052,
+        30.050609665440987
+      ],
+      "nativeMarkerWorld": [
+        16.878679656440358,
+        30.06066017177982
+      ],
+      "reason": null
+    },
+    {
+      "direction": "down-left",
+      "position": 4,
+      "frame": 5,
+      "side": "left",
+      "role": "Near boot",
+      "markerNative": [
+        20,
+        29
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          20,
+          26
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          17,
+          27
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          19,
+          27
+        ],
+        [
+          20,
+          27
+        ],
+        [
+          21,
+          27
+        ],
+        [
+          22,
+          27
+        ],
+        [
+          17,
+          28
+        ],
+        [
+          18,
+          28
+        ],
+        [
+          19,
+          28
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          21,
+          28
+        ],
+        [
+          22,
+          28
+        ],
+        [
+          17,
+          29
+        ],
+        [
+          18,
+          29
+        ],
+        [
+          19,
+          29
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          21,
+          29
+        ],
+        [
+          18,
+          30
+        ],
+        [
+          19,
+          30
+        ]
+      ],
+      "individualLayerPixels": 23,
+      "visibleBootPixels": 21,
+      "occludedPixels": 2,
+      "visibleBootCentroid": [
+        19.38095238095238,
+        27.952380952380953
+      ],
+      "bottomEdgeCentroid": [
+        18.5,
+        30
+      ],
+      "physicalWorld": [
+        16.7778174593052,
+        30.050609665440987
+      ],
+      "nativeMarkerWorld": [
+        17.17157287525381,
+        30.414213562373096
+      ],
+      "reason": null
+    },
+    {
+      "direction": "down-left",
+      "position": 4,
+      "frame": 5,
+      "side": "right",
+      "role": "Far boot",
+      "markerNative": [
+        12,
+        28
+      ],
+      "markerOwner": "Far boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          10,
+          25
+        ],
+        [
+          11,
+          25
+        ],
+        [
+          12,
+          25
+        ],
+        [
+          13,
+          25
+        ],
+        [
+          9,
+          26
+        ],
+        [
+          10,
+          26
+        ],
+        [
+          11,
+          26
+        ],
+        [
+          12,
+          26
+        ],
+        [
+          13,
+          26
+        ],
+        [
+          14,
+          26
+        ],
+        [
+          9,
+          27
+        ],
+        [
+          10,
+          27
+        ],
+        [
+          11,
+          27
+        ],
+        [
+          12,
+          27
+        ],
+        [
+          13,
+          27
+        ],
+        [
+          14,
+          27
+        ],
+        [
+          9,
+          28
+        ],
+        [
+          10,
+          28
+        ],
+        [
+          11,
+          28
+        ],
+        [
+          12,
+          28
+        ],
+        [
+          13,
+          28
+        ],
+        [
+          10,
+          29
+        ],
+        [
+          11,
+          29
+        ]
+      ],
+      "individualLayerPixels": 23,
+      "visibleBootPixels": 23,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        11.304347826086957,
+        26.782608695652176
+      ],
+      "bottomEdgeCentroid": [
+        10.5,
+        29
+      ],
+      "physicalWorld": [
+        9.070353544371834,
+        29.025304832720494
+      ],
+      "nativeMarkerWorld": [
+        9.171572875253808,
+        29.414213562373096
+      ],
+      "reason": null
+    },
+    {
+      "direction": "down-left",
+      "position": 5,
+      "frame": 6,
+      "side": "right",
+      "role": "Far boot",
+      "markerNative": [
+        13,
+        27
+      ],
+      "markerOwner": "Far boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          11,
+          24
+        ],
+        [
+          12,
+          24
+        ],
+        [
+          13,
+          24
+        ],
+        [
+          14,
+          24
+        ],
+        [
+          10,
+          25
+        ],
+        [
+          11,
+          25
+        ],
+        [
+          12,
+          25
+        ],
+        [
+          13,
+          25
+        ],
+        [
+          14,
+          25
+        ],
+        [
+          15,
+          25
+        ],
+        [
+          10,
+          26
+        ],
+        [
+          11,
+          26
+        ],
+        [
+          12,
+          26
+        ],
+        [
+          13,
+          26
+        ],
+        [
+          14,
+          26
+        ],
+        [
+          15,
+          26
+        ],
+        [
+          10,
+          27
+        ],
+        [
+          11,
+          27
+        ],
+        [
+          12,
+          27
+        ],
+        [
+          13,
+          27
+        ],
+        [
+          14,
+          27
+        ],
+        [
+          11,
+          28
+        ],
+        [
+          12,
+          28
+        ]
+      ],
+      "individualLayerPixels": 23,
+      "visibleBootPixels": 23,
+      "occludedPixels": 0,
+      "visibleBootCentroid": [
+        12.304347826086957,
+        25.782608695652176
+      ],
+      "bottomEdgeCentroid": [
+        11.5,
+        28
+      ],
+      "physicalWorld": [
+        9.070353544371834,
+        29.025304832720494
+      ],
+      "nativeMarkerWorld": [
+        9.464466094067262,
+        28.76776695296637
+      ],
+      "reason": null
+    },
+    {
+      "direction": "down-left",
+      "position": 6,
+      "frame": 7,
+      "side": "right",
+      "role": "Far boot",
+      "markerNative": [
+        13,
+        27
+      ],
+      "markerOwner": "Far boot",
+      "actualVisibleMarker": true,
+      "visibleMask": [
+        [
+          11,
+          24
+        ],
+        [
+          12,
+          24
+        ],
+        [
+          13,
+          24
+        ],
+        [
+          14,
+          24
+        ],
+        [
+          10,
+          25
+        ],
+        [
+          11,
+          25
+        ],
+        [
+          12,
+          25
+        ],
+        [
+          13,
+          25
+        ],
+        [
+          14,
+          25
+        ],
+        [
+          10,
+          26
+        ],
+        [
+          11,
+          26
+        ],
+        [
+          12,
+          26
+        ],
+        [
+          13,
+          26
+        ],
+        [
+          14,
+          26
+        ],
+        [
+          10,
+          27
+        ],
+        [
+          11,
+          27
+        ],
+        [
+          12,
+          27
+        ],
+        [
+          13,
+          27
+        ],
+        [
+          14,
+          27
+        ],
+        [
+          11,
+          28
+        ],
+        [
+          12,
+          28
+        ]
+      ],
+      "individualLayerPixels": 23,
+      "visibleBootPixels": 21,
+      "occludedPixels": 2,
+      "visibleBootCentroid": [
+        12.047619047619047,
+        25.80952380952381
+      ],
+      "bottomEdgeCentroid": [
+        11.5,
+        28
+      ],
+      "physicalWorld": [
+        9.070353544371834,
+        29.025304832720494
+      ],
+      "nativeMarkerWorld": [
+        8.757359312880714,
+        29.121320343559642
+      ],
+      "reason": null
+    },
+    {
+      "direction": "down-left",
+      "position": 7,
+      "frame": 8,
+      "side": "right",
+      "role": "Far boot",
+      "markerNative": [
+        14,
+        27
+      ],
+      "markerOwner": "Near boot",
+      "actualVisibleMarker": false,
+      "visibleMask": [
+        [
+          12,
+          24
+        ],
+        [
+          13,
+          24
+        ],
+        [
+          14,
+          24
+        ],
+        [
+          11,
+          25
+        ],
+        [
+          12,
+          25
+        ],
+        [
+          13,
+          25
+        ],
+        [
+          14,
+          25
+        ],
+        [
+          11,
+          26
+        ],
+        [
+          12,
+          26
+        ],
+        [
+          13,
+          26
+        ],
+        [
+          14,
+          26
+        ],
+        [
+          11,
+          27
+        ],
+        [
+          12,
+          27
+        ],
+        [
+          13,
+          27
+        ],
+        [
+          12,
+          28
+        ],
+        [
+          13,
+          28
+        ]
+      ],
+      "individualLayerPixels": 23,
+      "visibleBootPixels": 16,
+      "occludedPixels": 7,
+      "visibleBootCentroid": [
+        12.5,
+        25.8125
+      ],
+      "bottomEdgeCentroid": [
+        12.5,
+        28
+      ],
+      "physicalWorld": [
+        9.070353544371834,
+        29.025304832720494
+      ],
+      "nativeMarkerWorld": null,
+      "reason": "other visible layer owns physical sole coordinate"
+    }
+  ],
+  "note": "Actual ownership via per-frame layer rendering and composite reconstruction. Visible marker exact physical sole native pixel only. Bottom/centroid reported separately as geometric proxies, not validated ground contact when marker hidden. Frame-onset pixel quantization may drift; no claim of subframe contact."
+}
