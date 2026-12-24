@@ -1,0 +1,3 @@
+# Material contrast — native A/B sübutları
+
+Bax [hesabat](../../docs/MATERIAL-CONTRAST-PRO.az.md). `sarcophagus-same-ramp-contact.mjs`: əvvəlki CC0 sarkofaq, eyni əvvəlki 4 material anchor + eyni 8 approved Willow detail RGB, legacy 3 reversal → guarded 0. `real-material-contact.mjs`: CC0 mangrove canopy/trunk, original native slate və farmstead roof, strict imtinalar ayrıca JSON; heç biri production showcase kimi təqdim edilmir. `organic-edit/` orijinal native qaya əl konturu/fasetləri; `scene/` real Willow engine proof. CC0 mənbə [əvvəlki provenance](../reference-visible-surface/sources.json). PNG-lər yalnız QA və art istiqaməti üçün, qaynaq art dəyişdirilməyib.

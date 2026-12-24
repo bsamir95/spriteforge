@@ -1,0 +1,116 @@
+{
+  "oldCollapsed": 0,
+  "oldReversed": 3,
+  "contactContrast": {
+    "baseline": {
+      "edges": 122,
+      "strongEdges": 122,
+      "reversedEdges": 3,
+      "reversedStrongEdges": 3,
+      "collapsedStrongEdges": 0,
+      "skippedPartialContacts": 0,
+      "internalNearCollapsedStrongEdges": 0
+    },
+    "proposed": {
+      "edges": 122,
+      "strongEdges": 122,
+      "reversedEdges": 0,
+      "reversedStrongEdges": 0,
+      "collapsedStrongEdges": 0,
+      "skippedPartialContacts": 0,
+      "internalNearCollapsedStrongEdges": 0
+    }
+  },
+  "exactMaskPixels": 292,
+  "changed": 292,
+  "unselectedExactPixels": 732,
+  "alphaExact": true,
+  "sourceUnchanged": true,
+  "splitUnchanged": true,
+  "allPaletteColorsInWillow": true,
+  "usedColors": [
+    "#eac58a",
+    "#f1d79a",
+    "#e0b969",
+    "#d9a36a",
+    "#b18b52",
+    "#896047",
+    "#342a32"
+  ],
+  "selectedSourceColors": [
+    "#f2c44d",
+    "#f8e060",
+    "#c0a040",
+    "#aa8834",
+    "#807020",
+    "#68541f",
+    "#403000"
+  ],
+  "requestedTargetColors": [
+    "#342a32",
+    "#694936",
+    "#896047",
+    "#b18b52",
+    "#d9a36a",
+    "#e0b969",
+    "#eac58a",
+    "#f1d79a"
+  ],
+  "detailContrast": {
+    "baseline": {
+      "distinctEdges": 428,
+      "collapsedEdges": 86,
+      "strongEdges": 428,
+      "collapsedStrongEdges": 86,
+      "reversedStrongEdges": 0,
+      "collapsedStrongFraction": 0.2009
+    },
+    "proposed": {
+      "distinctEdges": 428,
+      "collapsedEdges": 0,
+      "strongEdges": 428,
+      "collapsedStrongEdges": 0,
+      "reversedStrongEdges": 0,
+      "collapsedStrongFraction": 0
+    }
+  },
+  "wholeImageCollapsedEdges": 0,
+  "wholeImageReversedEdges": 0,
+  "mapping": [
+    {
+      "from": "#807020",
+      "to": "#b18b52",
+      "pixels": 61
+    },
+    {
+      "from": "#aa8834",
+      "to": "#d9a36a",
+      "pixels": 58
+    },
+    {
+      "from": "#68541f",
+      "to": "#896047",
+      "pixels": 57
+    },
+    {
+      "from": "#403000",
+      "to": "#342a32",
+      "pixels": 40
+    },
+    {
+      "from": "#c0a040",
+      "to": "#e0b969",
+      "pixels": 35
+    },
+    {
+      "from": "#f2c44d",
+      "to": "#eac58a",
+      "pixels": 21
+    },
+    {
+      "from": "#f8e060",
+      "to": "#f1d79a",
+      "pixels": 20
+    }
+  ]
+}

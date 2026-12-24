@@ -1,0 +1,109 @@
+{
+  "name": "mangrove-trunk",
+  "source": "sample/reference-visible-surface/mangrove2.png",
+  "material": "wood",
+  "detail": [
+    "#342a32",
+    "#503c42",
+    "#694936",
+    "#896047",
+    "#b47b52",
+    "#d9a36a"
+  ],
+  "ramp": [
+    "#342a32",
+    "#694936",
+    "#896047",
+    "#b47b52"
+  ],
+  "note": "Explicit brown trunk only, black/shadow excluded, CC0 frozen source",
+  "colors": [
+    "#2f271e",
+    "#2f2b1b",
+    "#2a201c",
+    "#523a14",
+    "#4d3812",
+    "#302311",
+    "#3b270d",
+    "#5a4119",
+    "#6a5227"
+  ],
+  "sourceSHA256": "8a9f53c9b01c8a309948617b9111413d15adfdf0f59038a4a67580edca74bab7",
+  "maskPixels": 97,
+  "dimensions": [
+    32,
+    32
+  ],
+  "scope": "review-defined RGB only",
+  "refusals": [
+    {
+      "mode": "absolute-lightness",
+      "refined": 2,
+      "error": "No ordered detail palette assignment can preserve the reviewed strong fixed contacts"
+    },
+    {
+      "mode": "relative-lightness",
+      "refined": 2,
+      "error": "No ordered detail palette assignment can preserve the reviewed strong fixed contacts"
+    }
+  ],
+  "outputs": [
+    {
+      "n": "abs-base",
+      "interior": {
+        "strong": 81,
+        "collapsed": 57,
+        "reversed": 0
+      },
+      "contact": {
+        "strong": 117,
+        "collapsed": 0,
+        "reversed": 2
+      },
+      "outside": 927
+    },
+    {
+      "n": "abs-detail",
+      "interior": {
+        "strong": 81,
+        "collapsed": 11,
+        "reversed": 0
+      },
+      "contact": {
+        "strong": 117,
+        "collapsed": 0,
+        "reversed": 1
+      },
+      "outside": 927
+    },
+    {
+      "n": "rel-base",
+      "interior": {
+        "strong": 81,
+        "collapsed": 6,
+        "reversed": 0
+      },
+      "contact": {
+        "strong": 117,
+        "collapsed": 0,
+        "reversed": 2
+      },
+      "outside": 927
+    },
+    {
+      "n": "rel-detail",
+      "interior": {
+        "strong": 81,
+        "collapsed": 6,
+        "reversed": 0
+      },
+      "contact": {
+        "strong": 117,
+        "collapsed": 1,
+        "reversed": 3
+      },
+      "outside": 927
+    }
+  ],
+  "sourceUnchanged": true
+}

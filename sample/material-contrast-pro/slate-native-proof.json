@@ -1,0 +1,93 @@
+{
+  "name": "slate-native",
+  "source": "sample/asset-production-pro/pilot3/slate.png",
+  "material": "stone",
+  "colors": [
+    "#51505b",
+    "#6b6870",
+    "#8a8580",
+    "#ada49a",
+    "#d1c5b0"
+  ],
+  "detail": [
+    "#342a32",
+    "#51505b",
+    "#6b6870",
+    "#8a8580",
+    "#ada49a",
+    "#d1c5b0"
+  ],
+  "ramp": [
+    "#51505b",
+    "#6b6870",
+    "#8a8580",
+    "#ada49a"
+  ],
+  "note": "Original project native slate, exact stone-only scope, existing correct control",
+  "sourceSHA256": "54fc1b5997c0a92b03bd8e56d6c3b8ed4f44836ffc755fe53ff00c5a7d93f236",
+  "maskPixels": 1113,
+  "dimensions": [
+    56,
+    52
+  ],
+  "scope": "review-defined RGB only",
+  "outputs": [
+    {
+      "n": "abs-base",
+      "interior": {
+        "strong": 572,
+        "collapsed": 49,
+        "reversed": 0
+      },
+      "contact": {
+        "strong": 364,
+        "collapsed": 0,
+        "reversed": 0
+      },
+      "outside": 1799
+    },
+    {
+      "n": "abs-detail",
+      "interior": {
+        "strong": 572,
+        "collapsed": 0,
+        "reversed": 0
+      },
+      "contact": {
+        "strong": 364,
+        "collapsed": 0,
+        "reversed": 0
+      },
+      "outside": 1799
+    },
+    {
+      "n": "rel-base",
+      "interior": {
+        "strong": 572,
+        "collapsed": 111,
+        "reversed": 0
+      },
+      "contact": {
+        "strong": 364,
+        "collapsed": 0,
+        "reversed": 2
+      },
+      "outside": 1799
+    },
+    {
+      "n": "rel-detail",
+      "interior": {
+        "strong": 572,
+        "collapsed": 77,
+        "reversed": 0
+      },
+      "contact": {
+        "strong": 364,
+        "collapsed": 0,
+        "reversed": 0
+      },
+      "outside": 1799
+    }
+  ],
+  "sourceUnchanged": true
+}

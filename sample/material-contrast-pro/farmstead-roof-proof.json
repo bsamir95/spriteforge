@@ -1,0 +1,97 @@
+{
+  "name": "farmstead-roof",
+  "source": "sample/asset-production-pro/pilot14-mature-buildings/farmstead-0.png",
+  "material": "roof",
+  "colors": [
+    "#9d6957",
+    "#936453",
+    "#aa7962",
+    "#a5725d",
+    "#80564c",
+    "#cca184",
+    "#674c45",
+    "#b57d64"
+  ],
+  "detail": [
+    "#342a32",
+    "#503c42",
+    "#633e49",
+    "#94534d",
+    "#bd7459",
+    "#de9b70",
+    "#eac58a"
+  ],
+  "ramp": [
+    "#503c42",
+    "#94534d",
+    "#bd7459",
+    "#de9b70"
+  ],
+  "note": "Original Pilot14 farmstead, reviewed terracotta RGB scope; source palette differs from Willow",
+  "sourceSHA256": "e4c5d293d9b05a55fb4ffbe8701011cfce7f2f3fd50b0498de904fff0181768c",
+  "maskPixels": 4371,
+  "dimensions": [
+    144,
+    128
+  ],
+  "scope": "review-defined RGB only",
+  "outputs": [
+    {
+      "n": "abs-base",
+      "interior": {
+        "strong": 1834,
+        "collapsed": 149,
+        "reversed": 0
+      },
+      "contact": {
+        "strong": 183,
+        "collapsed": 0,
+        "reversed": 2
+      },
+      "outside": 14061
+    },
+    {
+      "n": "abs-detail",
+      "interior": {
+        "strong": 1834,
+        "collapsed": 149,
+        "reversed": 0
+      },
+      "contact": {
+        "strong": 183,
+        "collapsed": 0,
+        "reversed": 0
+      },
+      "outside": 14061
+    },
+    {
+      "n": "rel-base",
+      "interior": {
+        "strong": 1834,
+        "collapsed": 412,
+        "reversed": 0
+      },
+      "contact": {
+        "strong": 183,
+        "collapsed": 0,
+        "reversed": 4
+      },
+      "outside": 14061
+    },
+    {
+      "n": "rel-detail",
+      "interior": {
+        "strong": 1834,
+        "collapsed": 1,
+        "reversed": 0
+      },
+      "contact": {
+        "strong": 183,
+        "collapsed": 0,
+        "reversed": 2
+      },
+      "outside": 14061
+    }
+  ],
+  "sourceUnchanged": true
+}
