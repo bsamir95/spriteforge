@@ -2,6 +2,10 @@
 
 Köhnə hazır personajlar və 24-klip standart dəst saxlanır. Geniş paket və yeni alətlər ayrıca seçimdir. **Texniki keçid dizayn təsdiqi deyil.** Yoxlamanın və sürət ölçməsinin həddi aşağıda ayrıca göstərilir.
 
+## 24 dekabr 2026 — original native pilot
+
+[Character Animation Original Pro](CHARACTER-ANIMATION-ORIGINAL-PRO.az.md): 4 müəllif çəkdiyi native 32×32 görünüş, hərəsində 18 lay, existing rig motion reused və 104 kadr. Explicit Scene Editor walkSpeed/anchor, held playback və Animation Board caption düzəlişi; actual Godot/Phaser 24px/s, Phaser sampled contact 0.24px. Geyim variantları və editable source exact. Bədii məhdudiyyətlər və 85/85 əlaqəli test ayrıca sənəddə.
+
 ## Animasiya mərhələsinin yekunu
 
 - **Bone curve editor** seçilmiş sümüyün X, Y və ya dönmə kanalını real kadr vaxtına görə önizləyir. Tətbiq aralıq FK açarlarını yazır; mövcud açarları dəyişmək ayrıca seçimdir. IK həlli və piksel kadrları dəyişmir.

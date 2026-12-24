@@ -1,0 +1,125 @@
+{
+  "sourceZIPUnchanged": true,
+  "temporaryOnly": true,
+  "originalOrder": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "heldOrder": [
+    4,
+    5,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "records": [
+    {
+      "target": "godot",
+      "frames": [
+        {
+          "image": "player-28.png",
+          "duration": 95,
+          "event": "step_near"
+        },
+        {
+          "image": "player-29.png",
+          "duration": 95
+        },
+        {
+          "image": "player-28.png",
+          "duration": 95,
+          "event": "step_near"
+        },
+        {
+          "image": "player-30.png",
+          "duration": 95
+        },
+        {
+          "image": "player-31.png",
+          "duration": 95
+        },
+        {
+          "image": "player-32.png",
+          "duration": 95,
+          "event": "step_far"
+        },
+        {
+          "image": "player-33.png",
+          "duration": 95
+        },
+        {
+          "image": "player-34.png",
+          "duration": 95
+        },
+        {
+          "image": "player-35.png",
+          "duration": 95
+        }
+      ],
+      "anchor": [
+        16,
+        29
+      ],
+      "speed": 24
+    },
+    {
+      "target": "phaser",
+      "frames": [
+        {
+          "image": "player-28.png",
+          "duration": 95,
+          "event": "step_near"
+        },
+        {
+          "image": "player-29.png",
+          "duration": 95
+        },
+        {
+          "image": "player-28.png",
+          "duration": 95,
+          "event": "step_near"
+        },
+        {
+          "image": "player-30.png",
+          "duration": 95
+        },
+        {
+          "image": "player-31.png",
+          "duration": 95
+        },
+        {
+          "image": "player-32.png",
+          "duration": 95,
+          "event": "step_far"
+        },
+        {
+          "image": "player-33.png",
+          "duration": 95
+        },
+        {
+          "image": "player-34.png",
+          "duration": 95
+        },
+        {
+          "image": "player-35.png",
+          "duration": 95
+        }
+      ],
+      "anchor": [
+        16,
+        29
+      ],
+      "speed": 24
+    }
+  ]
+}

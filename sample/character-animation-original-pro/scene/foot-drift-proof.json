@@ -1,0 +1,710 @@
+{
+  "sourceUnchanged": true,
+  "method": "Exact solved skeleton joint positions + authored timestamp displacement; actual Phaser sampled frame transition positions add same joint offsets, discrete fixed-step/RAF timing (not subframe/visible sole tracking)",
+  "results": [
+    {
+      "direction": "down",
+      "tag": "walk",
+      "boneId": "near-foot",
+      "start": 0,
+      "end": 3,
+      "authoredSpeed": 24,
+      "authoredJointDrift": 0,
+      "atLegacyGodotSpeed": 23.939999999999998,
+      "atLegacyPhaserSpeed": 24.510000000000005,
+      "positions": [
+        [
+          20,
+          28
+        ],
+        [
+          20,
+          25.72
+        ],
+        [
+          20,
+          23.44
+        ],
+        [
+          20,
+          21.16
+        ]
+      ],
+      "actualPhaserOnsetWindows": [
+        {
+          "startTime": 761.7999999999302,
+          "drift": 0.24000000000006594,
+          "sampledPositions": [
+            [
+              244,
+              155.80000000000027
+            ],
+            [
+              244,
+              158.2000000000003
+            ],
+            [
+              244,
+              160.60000000000034
+            ],
+            [
+              244,
+              162.60000000000036
+            ]
+          ]
+        }
+      ],
+      "maxSampledRuntimeJointDrift": 0.24000000000006594
+    },
+    {
+      "direction": "down",
+      "tag": "walk",
+      "boneId": "far-foot",
+      "start": 4,
+      "end": 7,
+      "authoredSpeed": 24,
+      "authoredJointDrift": 3.552713678800501e-15,
+      "atLegacyGodotSpeed": 23.939999999999998,
+      "atLegacyPhaserSpeed": 24.510000000000005,
+      "positions": [
+        [
+          12,
+          28
+        ],
+        [
+          12,
+          25.72
+        ],
+        [
+          12,
+          23.439999999999998
+        ],
+        [
+          12,
+          21.16
+        ]
+      ],
+      "actualPhaserOnsetWindows": [
+        {
+          "startTime": 378.5999999999767,
+          "drift": 0.24000000000006594,
+          "sampledPositions": [
+            [
+              244,
+              146.60000000000014
+            ],
+            [
+              244,
+              149.00000000000017
+            ],
+            [
+              244,
+              151.4000000000002
+            ],
+            [
+              244,
+              153.40000000000023
+            ]
+          ]
+        },
+        {
+          "startTime": 1145.0999999999767,
+          "drift": 0.15999999999993975,
+          "sampledPositions": [
+            [
+              244,
+              165.0000000000004
+            ],
+            [
+              244,
+              167.40000000000043
+            ],
+            [
+              244,
+              169.40000000000046
+            ],
+            [
+              244,
+              171.8000000000005
+            ]
+          ]
+        }
+      ],
+      "maxSampledRuntimeJointDrift": 0.24000000000006594
+    },
+    {
+      "direction": "down",
+      "tag": "run",
+      "boneId": "near-foot",
+      "start": 0,
+      "end": 2,
+      "authoredSpeed": 30.769230769230766,
+      "authoredJointDrift": 0,
+      "positions": [
+        [
+          20,
+          27
+        ],
+        [
+          20,
+          25
+        ],
+        [
+          20,
+          23
+        ]
+      ]
+    },
+    {
+      "direction": "down",
+      "tag": "run",
+      "boneId": "far-foot",
+      "start": 4,
+      "end": 6,
+      "authoredSpeed": 30.769230769230766,
+      "authoredJointDrift": 0,
+      "positions": [
+        [
+          12,
+          27
+        ],
+        [
+          12,
+          25
+        ],
+        [
+          12,
+          23
+        ]
+      ]
+    },
+    {
+      "direction": "left",
+      "tag": "walk",
+      "boneId": "near-foot",
+      "start": 0,
+      "end": 3,
+      "authoredSpeed": 24,
+      "authoredJointDrift": 1.7763568394002505e-15,
+      "atLegacyGodotSpeed": 23.94,
+      "atLegacyPhaserSpeed": 24.51,
+      "positions": [
+        [
+          12,
+          26
+        ],
+        [
+          14.279999999999998,
+          26
+        ],
+        [
+          16.56,
+          26
+        ],
+        [
+          18.84,
+          26
+        ]
+      ],
+      "actualPhaserOnsetWindows": [
+        {
+          "startTime": 759.2000000000698,
+          "drift": 0.23999999999972488,
+          "sampledPositions": [
+            [
+              301.20000000000107,
+              164
+            ],
+            [
+              298.8000000000012,
+              164
+            ],
+            [
+              296.40000000000134,
+              164
+            ],
+            [
+              294.40000000000146,
+              164
+            ]
+          ]
+        }
+      ],
+      "maxSampledRuntimeJointDrift": 0.23999999999972488
+    },
+    {
+      "direction": "left",
+      "tag": "walk",
+      "boneId": "far-foot",
+      "start": 4,
+      "end": 7,
+      "authoredSpeed": 24,
+      "authoredJointDrift": 1.7763568394002505e-15,
+      "atLegacyGodotSpeed": 23.94,
+      "atLegacyPhaserSpeed": 24.51,
+      "positions": [
+        [
+          11,
+          26
+        ],
+        [
+          13.279999999999998,
+          26
+        ],
+        [
+          15.559999999999999,
+          26
+        ],
+        [
+          17.84,
+          26
+        ]
+      ],
+      "actualPhaserOnsetWindows": [
+        {
+          "startTime": 376.10000000009313,
+          "drift": 0.23999999999972488,
+          "sampledPositions": [
+            [
+              310.40000000000055,
+              164
+            ],
+            [
+              308.0000000000007,
+              164
+            ],
+            [
+              305.6000000000008,
+              164
+            ],
+            [
+              303.60000000000093,
+              164
+            ]
+          ]
+        },
+        {
+          "startTime": 1142.7000000000698,
+          "drift": 0.16000000000025238,
+          "sampledPositions": [
+            [
+              292.0000000000016,
+              164
+            ],
+            [
+              289.6000000000017,
+              164
+            ],
+            [
+              287.60000000000184,
+              164
+            ],
+            [
+              285.200000000002,
+              164
+            ]
+          ]
+        }
+      ],
+      "maxSampledRuntimeJointDrift": 0.23999999999972488
+    },
+    {
+      "direction": "left",
+      "tag": "run",
+      "boneId": "near-foot",
+      "start": 0,
+      "end": 2,
+      "authoredSpeed": 30.769230769230766,
+      "authoredJointDrift": 1.7763568394002505e-15,
+      "positions": [
+        [
+          11.999999999999998,
+          27
+        ],
+        [
+          13.999999999999998,
+          27
+        ],
+        [
+          16,
+          27
+        ]
+      ]
+    },
+    {
+      "direction": "left",
+      "tag": "run",
+      "boneId": "far-foot",
+      "start": 4,
+      "end": 6,
+      "authoredSpeed": 30.769230769230766,
+      "authoredJointDrift": 3.972054645195637e-15,
+      "positions": [
+        [
+          11.999999999999998,
+          27
+        ],
+        [
+          14,
+          26.999999999999996
+        ],
+        [
+          16,
+          27
+        ]
+      ]
+    },
+    {
+      "direction": "right",
+      "tag": "walk",
+      "boneId": "near-foot",
+      "start": 0,
+      "end": 3,
+      "authoredSpeed": 24,
+      "authoredJointDrift": 0,
+      "atLegacyGodotSpeed": 23.939999999999998,
+      "atLegacyPhaserSpeed": 24.509999999999998,
+      "positions": [
+        [
+          19,
+          26
+        ],
+        [
+          16.72,
+          26
+        ],
+        [
+          14.440000000000001,
+          26
+        ],
+        [
+          12.159999999999998,
+          26
+        ]
+      ],
+      "actualPhaserOnsetWindows": [
+        {
+          "startTime": 760.3000000000466,
+          "drift": 0.24000000000006594,
+          "sampledPositions": [
+            [
+              193.80000000000027,
+              164
+            ],
+            [
+              196.2000000000003,
+              164
+            ],
+            [
+              198.60000000000034,
+              164
+            ],
+            [
+              200.60000000000036,
+              164
+            ]
+          ]
+        }
+      ],
+      "maxSampledRuntimeJointDrift": 0.24000000000006594
+    },
+    {
+      "direction": "right",
+      "tag": "walk",
+      "boneId": "far-foot",
+      "start": 4,
+      "end": 7,
+      "authoredSpeed": 24,
+      "authoredJointDrift": 0,
+      "atLegacyGodotSpeed": 23.939999999999998,
+      "atLegacyPhaserSpeed": 24.510000000000005,
+      "positions": [
+        [
+          20,
+          26
+        ],
+        [
+          17.72,
+          26
+        ],
+        [
+          15.440000000000001,
+          26
+        ],
+        [
+          13.16,
+          26
+        ]
+      ],
+      "actualPhaserOnsetWindows": [
+        {
+          "startTime": 378.9000000000233,
+          "drift": 0.24000000000006594,
+          "sampledPositions": [
+            [
+              184.60000000000014,
+              164
+            ],
+            [
+              187.00000000000017,
+              164
+            ],
+            [
+              189.4000000000002,
+              164
+            ],
+            [
+              191.40000000000023,
+              164
+            ]
+          ]
+        },
+        {
+          "startTime": 1144.8000000000466,
+          "drift": 0.15999999999993975,
+          "sampledPositions": [
+            [
+              203.0000000000004,
+              164
+            ],
+            [
+              205.40000000000043,
+              164
+            ],
+            [
+              207.40000000000046,
+              164
+            ],
+            [
+              209.8000000000005,
+              164
+            ]
+          ]
+        }
+      ],
+      "maxSampledRuntimeJointDrift": 0.24000000000006594
+    },
+    {
+      "direction": "right",
+      "tag": "run",
+      "boneId": "near-foot",
+      "start": 0,
+      "end": 2,
+      "authoredSpeed": 30.769230769230766,
+      "authoredJointDrift": 3.552713678800501e-15,
+      "positions": [
+        [
+          19,
+          27
+        ],
+        [
+          17,
+          27
+        ],
+        [
+          14.999999999999998,
+          27
+        ]
+      ]
+    },
+    {
+      "direction": "right",
+      "tag": "run",
+      "boneId": "far-foot",
+      "start": 4,
+      "end": 6,
+      "authoredSpeed": 30.769230769230766,
+      "authoredJointDrift": 3.552713678800501e-15,
+      "positions": [
+        [
+          19,
+          27
+        ],
+        [
+          17,
+          26.999999999999996
+        ],
+        [
+          14.999999999999998,
+          27
+        ]
+      ]
+    },
+    {
+      "direction": "up",
+      "tag": "walk",
+      "boneId": "near-foot",
+      "start": 0,
+      "end": 3,
+      "authoredSpeed": 24,
+      "authoredJointDrift": 1.000000082740371e-8,
+      "atLegacyGodotSpeed": 23.940000010000002,
+      "atLegacyPhaserSpeed": 24.510000010000002,
+      "positions": [
+        [
+          12,
+          20.00000001
+        ],
+        [
+          12,
+          22.28
+        ],
+        [
+          12,
+          24.56
+        ],
+        [
+          12,
+          26.84
+        ]
+      ],
+      "actualPhaserOnsetWindows": [
+        {
+          "startTime": 757.4000000000233,
+          "drift": 0.2400000099997328,
+          "sampledPositions": [
+            [
+              244,
+              267.20000000000107
+            ],
+            [
+              244,
+              264.8000000000012
+            ],
+            [
+              244,
+              262.40000000000134
+            ],
+            [
+              244,
+              260.40000000000146
+            ]
+          ]
+        }
+      ],
+      "maxSampledRuntimeJointDrift": 0.2400000099997328
+    },
+    {
+      "direction": "up",
+      "tag": "walk",
+      "boneId": "far-foot",
+      "start": 4,
+      "end": 7,
+      "authoredSpeed": 24,
+      "authoredJointDrift": 1.0000004380117389e-8,
+      "atLegacyGodotSpeed": 23.940000010000002,
+      "atLegacyPhaserSpeed": 24.510000010000002,
+      "positions": [
+        [
+          20,
+          20.00000001
+        ],
+        [
+          20,
+          22.28
+        ],
+        [
+          20,
+          24.559999999999995
+        ],
+        [
+          20,
+          26.84
+        ]
+      ],
+      "actualPhaserOnsetWindows": [
+        {
+          "startTime": 374.29999999993015,
+          "drift": 0.2400000099997328,
+          "sampledPositions": [
+            [
+              244,
+              276.40000000000055
+            ],
+            [
+              244,
+              274.0000000000007
+            ],
+            [
+              244,
+              271.6000000000008
+            ],
+            [
+              244,
+              269.60000000000093
+            ]
+          ]
+        },
+        {
+          "startTime": 1141.1999999999534,
+          "drift": 0.15999999000007392,
+          "sampledPositions": [
+            [
+              244,
+              258.0000000000016
+            ],
+            [
+              244,
+              255.6000000000017
+            ],
+            [
+              244,
+              253.60000000000167
+            ],
+            [
+              244,
+              251.20000000000164
+            ]
+          ]
+        }
+      ],
+      "maxSampledRuntimeJointDrift": 0.2400000099997328
+    },
+    {
+      "direction": "up",
+      "tag": "run",
+      "boneId": "near-foot",
+      "start": 0,
+      "end": 2,
+      "authoredSpeed": 30.769230769230766,
+      "authoredJointDrift": 0,
+      "positions": [
+        [
+          12,
+          23
+        ],
+        [
+          12,
+          25
+        ],
+        [
+          12,
+          27
+        ]
+      ]
+    },
+    {
+      "direction": "up",
+      "tag": "run",
+      "boneId": "far-foot",
+      "start": 4,
+      "end": 6,
+      "authoredSpeed": 30.769230769230766,
+      "authoredJointDrift": 3.552713678800501e-15,
+      "positions": [
+        [
+          20,
+          23
+        ],
+        [
+          20,
+          24.999999999999996
+        ],
+        [
+          20,
+          27
+        ]
+      ]
+    }
+  ]
+}

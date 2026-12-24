@@ -1,0 +1,40 @@
+{
+  "walkSpeed": 24,
+  "runSpeed": 30.769230769230766,
+  "paletteColors": 14,
+  "alpha": "binary",
+  "edges": [],
+  "maxIK": {
+    "down": 3.972054645195637e-15,
+    "up": 1.000000082740371e-8,
+    "right": 3.972054645195637e-15,
+    "left": 5.0242958677880805e-15
+  },
+  "contactDrift": {
+    "down": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "up": [
+      1.000000082740371e-8,
+      1.0000007932831068e-8,
+      0,
+      3.552713678800501e-15
+    ],
+    "right": [
+      0,
+      0,
+      0,
+      3.552713678800501e-15
+    ],
+    "left": [
+      3.552713678800501e-15,
+      3.552713678800501e-15,
+      1.7763568394002505e-15,
+      3.972054645195637e-15
+    ]
+  },
+  "limitation": "Edge-contact-free render does not prove no off-canvas disconnected art. Contact checks at frame starts only. Water animation is a pose-and-can demonstration without liquid FX; axial leg posing compresses silhouette at several fast poses, so visual acceptance is not professional-grade."
+}

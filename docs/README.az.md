@@ -65,6 +65,8 @@ Bu mənbə **0.5.0 inkişaf versiyasıdır**; son yayımlanmış mənbə versiya
 
 ## Personaj və animasiya studiyası
 
+[Orijinal dörd istiqamətli native personaj pilotu](CHARACTER-ANIMATION-ORIGINAL-PRO.az.md): ayrıca layer art, rig motion, explicit oyun sürəti/anchor, Godot/Phaser actual, 85/85 əlaqəli test.
+
 ![Spriteforge-da yaradılmış dörd redaktə olunan personaj](images/native/character-cast.png)
 
 1. **Kömək → Personaj qurucusunu aç** seç. Hazır şablonla başla və ya öz 4/8 görünüşünü layihədən, PNG-dən, yaxud boş kətandan yığ. Diaqonal görünüşləri özün çəkirsən. Təkqatlı PNG avtomatik hissələrə bölünmür.

@@ -1,0 +1,215 @@
+{
+  "assets": {
+    "down": "01fba7df-01c",
+    "up": "7dd864fe-4f4",
+    "right": "2508aa14-3db",
+    "left": "b5dbfb77-713"
+  },
+  "metrics": {
+    "down": {
+      "bounds": {
+        "x": 8,
+        "y": 3,
+        "w": 17,
+        "h": 27
+      },
+      "layers": [
+        "Far thigh",
+        "Far shin",
+        "Far boot",
+        "Far upper sleeve",
+        "Far forearm",
+        "Far glove",
+        "Near thigh",
+        "Near shin",
+        "Near boot",
+        "Tunic",
+        "Backpack",
+        "Face",
+        "Hair",
+        "Hood",
+        "Near upper sleeve",
+        "Near forearm",
+        "Near glove",
+        "Watering can"
+      ],
+      "sha256": "7387524f5b0e69fccaace69220efe5b03dc3e1ba8eb5a9fcb73433a045f17acc",
+      "opaque": 317,
+      "wateringCanHidden": true
+    },
+    "up": {
+      "bounds": {
+        "x": 8,
+        "y": 3,
+        "w": 17,
+        "h": 27
+      },
+      "layers": [
+        "Far thigh",
+        "Far shin",
+        "Far boot",
+        "Near thigh",
+        "Near shin",
+        "Near boot",
+        "Far upper sleeve",
+        "Far forearm",
+        "Far glove",
+        "Near upper sleeve",
+        "Near forearm",
+        "Near glove",
+        "Tunic",
+        "Backpack",
+        "Face",
+        "Hair",
+        "Hood",
+        "Watering can"
+      ],
+      "sha256": "19265bc2e45344ed6b7936a76d3b5c75629e9571026efe45f48452439884da9b",
+      "opaque": 317,
+      "wateringCanHidden": true
+    },
+    "right": {
+      "bounds": {
+        "x": 9,
+        "y": 3,
+        "w": 14,
+        "h": 27
+      },
+      "layers": [
+        "Far thigh",
+        "Far shin",
+        "Far boot",
+        "Far upper sleeve",
+        "Far forearm",
+        "Far glove",
+        "Near thigh",
+        "Near shin",
+        "Near boot",
+        "Tunic",
+        "Backpack",
+        "Face",
+        "Hair",
+        "Hood",
+        "Near upper sleeve",
+        "Near forearm",
+        "Near glove",
+        "Watering can"
+      ],
+      "sha256": "069b026bb973dd0f429e6baf782c380fc9502126581eb79fb82dd87675dc32be",
+      "opaque": 258,
+      "wateringCanHidden": true
+    },
+    "left": {
+      "bounds": {
+        "x": 8,
+        "y": 3,
+        "w": 15,
+        "h": 27
+      },
+      "layers": [
+        "Far thigh",
+        "Far shin",
+        "Far boot",
+        "Far upper sleeve",
+        "Far forearm",
+        "Far glove",
+        "Near thigh",
+        "Near shin",
+        "Near boot",
+        "Tunic",
+        "Backpack",
+        "Face",
+        "Hair",
+        "Hood",
+        "Near upper sleeve",
+        "Near forearm",
+        "Near glove",
+        "Watering can"
+      ],
+      "sha256": "beae3ce178a8ac2bcac25e198df75dc9f3b0ae1751dc46a7afd3fb845604d0d3",
+      "opaque": 273,
+      "wateringCanHidden": true
+    }
+  },
+  "handPivots": {
+    "down": {
+      "Far glove": [
+        10,
+        25
+      ],
+      "Near glove": [
+        22,
+        25
+      ]
+    },
+    "up": {
+      "Far glove": [
+        22,
+        25
+      ],
+      "Near glove": [
+        10,
+        25
+      ]
+    },
+    "right": {
+      "Far glove": [
+        19,
+        25
+      ],
+      "Near glove": [
+        13,
+        25
+      ]
+    },
+    "left": {
+      "Far glove": [
+        12,
+        25
+      ],
+      "Near glove": [
+        18,
+        25
+      ]
+    }
+  },
+  "palette": {
+    "d": "#342a32",
+    "s": "#503c42",
+    "h": "#694936",
+    "b": "#896047",
+    "k": "#b47b52",
+    "p": "#d9a36a",
+    "q": "#eac58a",
+    "g": "#28483d",
+    "m": "#3e6548",
+    "l": "#58804d",
+    "v": "#79a15a",
+    "e": "#51505b",
+    "f": "#6b6870",
+    "t": "#8a8580",
+    "o": "#633e49",
+    "r": "#94534d",
+    "u": "#bd7459",
+    "y": "#e0b969"
+  },
+  "version": "V2 independent side profile and hidden watering can",
+  "equipmentPivots": {
+    "down": [
+      16,
+      22
+    ],
+    "up": [
+      16,
+      22
+    ],
+    "right": [
+      16,
+      22
+    ],
+    "left": [
+      15,
+      22
+    ]
+  }
+}

@@ -58,6 +58,8 @@ The lantern test changed **189 metal-tone pixels** and left all **805 wood and g
 
 ## Character & Animation Studio
 
+[Original four-view native character pilot (AZ)](docs/CHARACTER-ANIMATION-ORIGINAL-PRO.az.md): custom layered artwork, existing rig motion, explicit scene walk speed and authored anchor, verified held frames, actual Godot/Phaser and editable source. Visual acceptance remains separate.
+
 Build an editable pixel-art character, give it a set of game actions, and export it without flattening your source project.
 
 ![Four native character variants: orchard keeper, harbor knight, Ashridge runner, and lamplight courier](docs/images/native/character-cast.png)
