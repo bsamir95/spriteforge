@@ -32,3 +32,5 @@ node sample/character-scene-carry-pro/surface-parity.mjs /tmp/three-carry/scene-
 ```
 
 Actual SDK/CLI/REST/compact lean MCP preview PNG and both engine ZIPs match final fixture hashes across all four surfaces, read-only. Evidence `surface-parity.json`, no duplicate image base64. Focused directional carry 2/2, runtime unsupported carry tag negative rejects; latest broad regression recorded separately.
+
+Full regression: 762 total, 761 pass, 0 fail, 1 existing skip; actual node --test --test-concurrency=6 tests/*.test.js (538432.06ms).

@@ -258,3 +258,5 @@ Scene Native Carry Pro full regression: 760 total, 759 pass, 0 fail, 1 existing 
 
 ## Dec24 — Scene Directional Carry Pro
 Baza e1b2188, work/scene-directional-carry-pro. Opt-in three (down/left/right) exact native 72 action frames, real Godot/Phaser F three rounds/12 events, side AABB + collision/approach constraints, same prop variant only on release. Phaser native opaque pixels exact after half-texel camera fix, 7 actual native screenshots; static 121856 compare, 993 ±1 on alpha edges only. Combined field actor scene carries with byte-identical tested ZIPs, Dig/Water source clips only, real field world state next. Docs SCENE-DIRECTIONAL-CARRY-PRO.az.md. No push.
+
+Scene Directional Carry Pro full regression: 762 total, 761 pass, 0 fail, 1 existing skip.
