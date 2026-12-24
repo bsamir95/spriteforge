@@ -1,0 +1,101 @@
+{
+  "projectHash": "74e542c6b056ad401b7354f2a78ec72cb8f5169386ffa055bd25a609f9c19c32",
+  "actualFrames": 4,
+  "actualVisiblePalmContacts": 8,
+  "maxProjectedArmLengthDrift": 4.440892098500626e-16,
+  "maxContinuousGripError": 1.7763568394002505e-15,
+  "sourceEightMembersStructurallyExact": true,
+  "oldFiveCompositesExact": true,
+  "rootFeetHeadAndTorsoExact": true,
+  "bodyCelOverrides": 0,
+  "records": [
+    {
+      "frame": 5,
+      "actualPalmContact": [
+        true,
+        true
+      ],
+      "lengths": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "collisionComponents": [
+        81
+      ],
+      "bounds": {
+        "x": 4,
+        "y": 1,
+        "w": 8,
+        "h": 13
+      }
+    },
+    {
+      "frame": 6,
+      "actualPalmContact": [
+        true,
+        true
+      ],
+      "lengths": [
+        1.0000000000000002,
+        2,
+        1.0000000000000004,
+        2
+      ],
+      "collisionComponents": [
+        83
+      ],
+      "bounds": {
+        "x": 4,
+        "y": 1,
+        "w": 9,
+        "h": 13
+      }
+    },
+    {
+      "frame": 7,
+      "actualPalmContact": [
+        true,
+        true
+      ],
+      "lengths": [
+        1.0000000000000002,
+        2,
+        1.0000000000000004,
+        2
+      ],
+      "collisionComponents": [
+        83
+      ],
+      "bounds": {
+        "x": 4,
+        "y": 1,
+        "w": 9,
+        "h": 13
+      }
+    },
+    {
+      "frame": 8,
+      "actualPalmContact": [
+        true,
+        true
+      ],
+      "lengths": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "collisionComponents": [
+        81
+      ],
+      "bounds": {
+        "x": 4,
+        "y": 1,
+        "w": 8,
+        "h": 13
+      }
+    }
+  ]
+}

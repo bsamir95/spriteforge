@@ -1,0 +1,87 @@
+{
+  "visit": [
+    "5f0eb22f-58a-005",
+    "5f0eb22f-58a-006",
+    "5f0eb22f-58a-007",
+    "5f0eb22f-58a-008"
+  ],
+  "expected": [
+    "5f0eb22f-58a-005",
+    "5f0eb22f-58a-006",
+    "5f0eb22f-58a-007",
+    "5f0eb22f-58a-008"
+  ],
+  "timing": [
+    200,
+    220,
+    300,
+    280
+  ],
+  "events": [
+    "crate_grip",
+    "crate_lifted",
+    null,
+    "crate_lowered"
+  ],
+  "sockets": [
+    [
+      {
+        "name": "left-grip",
+        "x": 10,
+        "y": 9,
+        "angle": 0
+      },
+      {
+        "name": "right-grip",
+        "x": 6,
+        "y": 9,
+        "angle": 0
+      }
+    ],
+    [
+      {
+        "name": "left-grip",
+        "x": 9.999999999999998,
+        "y": 8,
+        "angle": 0
+      },
+      {
+        "name": "right-grip",
+        "x": 5.999999999999998,
+        "y": 8,
+        "angle": 0
+      }
+    ],
+    [
+      {
+        "name": "left-grip",
+        "x": 9.999999999999998,
+        "y": 8,
+        "angle": 0
+      },
+      {
+        "name": "right-grip",
+        "x": 5.999999999999998,
+        "y": 8,
+        "angle": 0
+      }
+    ],
+    [
+      {
+        "name": "left-grip",
+        "x": 10,
+        "y": 9,
+        "angle": 0
+      },
+      {
+        "name": "right-grip",
+        "x": 6,
+        "y": 9,
+        "angle": 0
+      }
+    ]
+  ],
+  "loop": false,
+  "key": "grip-clip_12_5f0eb22f-58a_crate-lift",
+  "frameCount": 4
+}

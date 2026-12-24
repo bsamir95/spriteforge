@@ -1,0 +1,123 @@
+{
+  "visit": [
+    "f80fffc4-08d-009",
+    "f80fffc4-08d-010",
+    "f80fffc4-08d-011",
+    "f80fffc4-08d-012",
+    "f80fffc4-08d-013",
+    "f80fffc4-08d-014"
+  ],
+  "expected": [
+    "f80fffc4-08d-009",
+    "f80fffc4-08d-010",
+    "f80fffc4-08d-011",
+    "f80fffc4-08d-012",
+    "f80fffc4-08d-013",
+    "f80fffc4-08d-014"
+  ],
+  "timing": [
+    140,
+    130,
+    170,
+    260,
+    130,
+    170
+  ],
+  "events": [
+    "crate_grip",
+    null,
+    "crate_lifted",
+    null,
+    null,
+    "crate_lowered"
+  ],
+  "sockets": [
+    [
+      {
+        "name": "left-grip",
+        "x": 20,
+        "y": 20,
+        "angle": 0
+      },
+      {
+        "name": "right-grip",
+        "x": 12,
+        "y": 20,
+        "angle": 0
+      }
+    ],
+    [
+      {
+        "name": "left-grip",
+        "x": 20,
+        "y": 18,
+        "angle": 0
+      },
+      {
+        "name": "right-grip",
+        "x": 12,
+        "y": 18.000000000000004,
+        "angle": 0
+      }
+    ],
+    [
+      {
+        "name": "left-grip",
+        "x": 20,
+        "y": 16.999999999999996,
+        "angle": 0
+      },
+      {
+        "name": "right-grip",
+        "x": 12,
+        "y": 16.999999999999996,
+        "angle": 0
+      }
+    ],
+    [
+      {
+        "name": "left-grip",
+        "x": 20,
+        "y": 16.999999999999996,
+        "angle": 0
+      },
+      {
+        "name": "right-grip",
+        "x": 12,
+        "y": 16.999999999999996,
+        "angle": 0
+      }
+    ],
+    [
+      {
+        "name": "left-grip",
+        "x": 20,
+        "y": 18,
+        "angle": 0
+      },
+      {
+        "name": "right-grip",
+        "x": 12,
+        "y": 18.000000000000004,
+        "angle": 0
+      }
+    ],
+    [
+      {
+        "name": "left-grip",
+        "x": 20,
+        "y": 20,
+        "angle": 0
+      },
+      {
+        "name": "right-grip",
+        "x": 12,
+        "y": 20,
+        "angle": 0
+      }
+    ]
+  ],
+  "loop": false,
+  "key": "grip-clip_12_f80fffc4-08d_crate-lift",
+  "frameCount": 6
+}
