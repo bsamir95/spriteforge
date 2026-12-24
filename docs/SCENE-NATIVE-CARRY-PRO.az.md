@@ -38,3 +38,5 @@ node sample/character-scene-carry-pro/surface-parity.mjs /tmp/sf-carry-proof/sce
 3. Prior world runtime, source palette, native pixel density, test and backup retained. Main/push/release yalnız ayrıca təsdiqlə.
 
 Actual SDK/CLI/REST/compact lean MCP surface parity: same saved editable scene, scene preview PNG and both Godot/Phaser ZIP bytes exact through all four (image delivered separately in lean MCP; no duplicated image base64), source/version unchanged. Proof `evidence/surface-parity.json`. Two focused native carry tests PASS, including four tampered saved archive probes. Desktop/mobile actual UI proof. Full suite result recorded separately when finished.
+
+Full regression: 760 ümumi, 759 keçdi, 0 uğursuz, 1 əvvəlki skip (373365.6 ms), actual node --test --test-concurrency=6 tests/*.test.js.
