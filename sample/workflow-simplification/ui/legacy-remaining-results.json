@@ -1,0 +1,162 @@
+{
+  "additionalCheckers": 24,
+  "passed": 23,
+  "blocked": 1,
+  "failedFunctionalAssertions": 0,
+  "results": [
+    {
+      "checker": "adaptive-palette-browser",
+      "exitCode": 0,
+      "status": "passed",
+      "log": "workflow-simplification-qa/legacy/adaptive-palette-browser/log.txt"
+    },
+    {
+      "checker": "approx-grid-browser",
+      "exitCode": 0,
+      "status": "passed",
+      "log": "workflow-simplification-qa/legacy/approx-grid-browser/log.txt"
+    },
+    {
+      "checker": "component-reshape-ui",
+      "exitCode": 0,
+      "status": "passed",
+      "log": "workflow-simplification-qa/legacy/component-reshape-ui/log.txt"
+    },
+    {
+      "checker": "material-detail-browser",
+      "exitCode": 0,
+      "status": "passed",
+      "log": "workflow-simplification-qa/legacy/material-detail-browser/log.txt"
+    },
+    {
+      "checker": "ordered-contrast-browser",
+      "exitCode": 0,
+      "status": "passed",
+      "log": "workflow-simplification-qa/legacy/ordered-contrast-browser/log.txt"
+    },
+    {
+      "checker": "pixel-diagnostics-browser",
+      "exitCode": 0,
+      "status": "passed",
+      "log": "workflow-simplification-qa/legacy/pixel-diagnostics-browser/log.txt"
+    },
+    {
+      "checker": "pixel-grid-browser",
+      "exitCode": 0,
+      "status": "passed",
+      "log": "workflow-simplification-qa/legacy/pixel-grid-browser/log.txt"
+    },
+    {
+      "checker": "pixel-grid-prop-browser",
+      "exitCode": 0,
+      "status": "passed",
+      "log": "workflow-simplification-qa/legacy/pixel-grid-prop-browser/log.txt"
+    },
+    {
+      "checker": "reference-boundary-browser",
+      "exitCode": 0,
+      "status": "passed",
+      "log": "workflow-simplification-qa/legacy/reference-boundary-browser/log.txt"
+    },
+    {
+      "checker": "reference-draft-browser",
+      "exitCode": 0,
+      "status": "passed",
+      "log": "workflow-simplification-qa/legacy/reference-draft-browser/log.txt"
+    },
+    {
+      "checker": "reference-lasso-ui",
+      "exitCode": 0,
+      "status": "passed",
+      "log": "workflow-simplification-qa/legacy/reference-lasso-ui/log.txt",
+      "firstExitCode": 1,
+      "firstAttemptReason": "intentional disabled route visibility; assertion now requires one disabled control"
+    },
+    {
+      "checker": "reference-material-browser",
+      "exitCode": 0,
+      "status": "passed",
+      "log": "workflow-simplification-qa/legacy/reference-material-browser/log.txt"
+    },
+    {
+      "checker": "reference-multiface-browser",
+      "exitCode": 0,
+      "status": "passed",
+      "log": "workflow-simplification-qa/legacy/reference-multiface-browser/log.txt"
+    },
+    {
+      "checker": "reference-multiface-fit-browser",
+      "exitCode": 0,
+      "status": "passed",
+      "log": "workflow-simplification-qa/legacy/reference-multiface-fit-browser/log.txt"
+    },
+    {
+      "checker": "reference-multipart-browser",
+      "exitCode": 0,
+      "status": "passed",
+      "log": "workflow-simplification-qa/legacy/reference-multipart-browser/log.txt"
+    },
+    {
+      "checker": "reference-plane-browser",
+      "exitCode": 0,
+      "status": "passed",
+      "log": "workflow-simplification-qa/legacy/reference-plane-browser/log.txt"
+    },
+    {
+      "checker": "reference-reshape-flow",
+      "exitCode": 0,
+      "status": "passed",
+      "log": "workflow-simplification-qa/legacy/reference-reshape-flow/log.txt",
+      "firstExitCode": 1,
+      "firstAttemptReason": "invocation provided output directory instead of optional config JSON; rerun built-in fixture"
+    },
+    {
+      "checker": "reference-style-adapt-browser",
+      "exitCode": 0,
+      "status": "passed",
+      "log": "workflow-simplification-qa/legacy/reference-style-adapt-browser/log.txt"
+    },
+    {
+      "checker": "reference-style-fit-browser",
+      "exitCode": 0,
+      "status": "passed",
+      "log": "workflow-simplification-qa/legacy/reference-style-fit-browser/log.txt"
+    },
+    {
+      "checker": "reference-vision-provider-browser",
+      "exitCode": 0,
+      "status": "passed",
+      "log": "workflow-simplification-qa/legacy/reference-vision-provider-browser/log.txt"
+    },
+    {
+      "checker": "reference-vision-refinement-browser",
+      "exitCode": 0,
+      "status": "passed",
+      "log": "workflow-simplification-qa/legacy/reference-vision-refinement-browser/log.txt"
+    },
+    {
+      "checker": "seeded-segmentation-browser",
+      "exitCode": 0,
+      "status": "passed",
+      "log": "workflow-simplification-qa/legacy/seeded-segmentation-browser/log.txt"
+    },
+    {
+      "checker": "style-finish-profile-ui",
+      "exitCode": 0,
+      "status": "passed",
+      "log": "workflow-simplification-qa/legacy/style-finish-profile-ui/log.txt"
+    },
+    {
+      "checker": "watermill-reference",
+      "exitCode": 1,
+      "status": "blocked",
+      "log": "workflow-simplification-qa/legacy/watermill-reference/log.txt",
+      "reason": "Historical required external/oracle fixture missing: view-6.png, wheel-only.png, mill-proof.json. No test assertion ran; no synthetic substitution."
+    }
+  ],
+  "priorPassedLegacyCheckers": 8,
+  "priorPassedIndependentAgent": 2,
+  "totalMigratedCheckers": 34,
+  "totalPassed": 33,
+  "totalBlocked": 1
+}

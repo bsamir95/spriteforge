@@ -1,3 +1,4 @@
+import {showReferenceStudioAll} from './reference-studio-navigation.js'
 import assert from 'node:assert/strict'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {join,resolve} from 'node:path'
@@ -25,7 +26,7 @@ try{
    const done=async p=>{const r=await(await p).json();assert.ok(r.ok,r.error?.message);return r}
    const importPng=async (name,bytes)=>{const imp=pending('image.import');await page.locator('#import').setInputFiles({name:name+'.png',mimeType:'image/png',buffer:bytes});const imported=await done(imp);const id=imported.result.assetId
     await page.waitForFunction(id=>import('/app.js').then(a=>a.s.id===id&&a.s.p.assets.some(a=>a.id===id)),id);return imported.result.asset}
-   const open=async()=>{const entry=page.locator('#reference-studio-entry');if(!await entry.isVisible())await page.locator('[data-do=toggleleft]').click();await entry.click();await page.getByRole('dialog',{name:await t('Reference Studio'),exact:true}).getByRole('button',{name:await t('Separate marked material parts'),exact:true}).click();return page.getByRole('dialog',{name:await t('Separate marked material parts'),exact:true})}
+   const open=async()=>{const entry=page.locator('#reference-studio-entry');if(!await entry.isVisible())await page.locator('[data-do=toggleleft]').click();await entry.click();await showReferenceStudioAll(page);await page.getByRole('dialog',{name:await t('Reference Studio'),exact:true}).getByRole('button',{name:await t('Separate marked material parts'),exact:true}).click();return page.getByRole('dialog',{name:await t('Separate marked material parts'),exact:true})}
    const btn=async(d,key)=>d.getByRole('button',{name:await t(key),exact:true})
    const coords=async(d,x,y)=>{await d.getByLabel(await t('Native X coordinate'),{exact:true}).fill(String(x));await d.getByLabel(await t('Native Y coordinate'),{exact:true}).fill(String(y));await (await btn(d,'Mark native coordinate')).click()}
    const seed=async(d,img,p,w,h)=>{await img.scrollIntoViewIfNeeded();const box=await img.boundingBox(),position={x:(p.x+.5)*box.width/w,y:(p.y+.5)*box.height/h};if(az)await img.tap({position});else await img.click({position})}

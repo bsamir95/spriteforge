@@ -1,3 +1,4 @@
+import {showReferenceStudioAll} from './reference-studio-navigation.js'
 import assert from 'node:assert/strict'
 import {mkdir} from 'node:fs/promises'
 import {chromium} from 'playwright'
@@ -50,7 +51,7 @@ try {
       await page.reload()
       const entry=page.locator('#reference-studio-entry')
       if(!await entry.isVisible())await page.locator('[data-do=toggleleft]').click()
-      await entry.click()
+      await entry.click();await showReferenceStudioAll(page)
       const studio=page.getByRole('dialog',{name:'Reference Studio'})
       await b(studio,'Suggest a sprite part').click()
       const panel=page.getByRole('dialog',{name:'Suggest a sprite part'})
@@ -190,7 +191,7 @@ try {
       assert.deepEqual(errors,[])
       const priorMask=(await call('render.preview',{assetId,selection:true})).result.data
       if(!await entry.isVisible())await page.locator('[data-do=toggleleft]').click()
-      await entry.click()
+      await entry.click();await showReferenceStudioAll(page)
       await b(studio,'Suggest a sprite part').click()
       await ask(7,8)
       await mode.selectOption('additional')
@@ -216,7 +217,7 @@ try {
       const scoped=await call('workspace.inspect')
       await page.reload()
       if(!await entry.isVisible())await page.locator('[data-do=toggleleft]').click()
-      await entry.click()
+      await entry.click();await showReferenceStudioAll(page)
       await b(studio,'Suggest a sprite part').click()
       const swatches=panel.getByText('Add exact colors in canvas selection',{exact:true})
       assert.ok(await swatches.isHidden())

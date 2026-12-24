@@ -1,3 +1,4 @@
+import {showReferenceStudioAll} from './reference-studio-navigation.js'
 import assert from 'node:assert/strict'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {join,resolve} from 'node:path'
@@ -36,7 +37,7 @@ try{
     await page.waitForFunction(id=>import('/app.js').then(a=>a.s.id===id&&a.s.p.assets.some(a=>a.id===id)),id)
     const before=await api('workspace.inspect'),renderBefore=(await api('render.preview',{assetId:id})).result.data
     const entry=page.locator('#reference-studio-entry');if(!await entry.isVisible())await page.locator('[data-do=toggleleft]').click()
-    await entry.click();await page.getByRole('dialog',{name:await t('Reference Studio'),exact:true}).getByRole('button',{name:await t('Inspect project style fit'),exact:true}).click()
+    await entry.click();await showReferenceStudioAll(page);await page.getByRole('dialog',{name:await t('Reference Studio'),exact:true}).getByRole('button',{name:await t('Inspect project style fit'),exact:true}).click()
     const panel=page.getByRole('dialog',{name:await t('Inspect project style fit'),exact:true})
     const perspective=panel.getByLabel(await t('Declared source perspective (optional)'),{exact:true})
     const light=panel.getByLabel(await t('Declared source lighting (optional)'),{exact:true})

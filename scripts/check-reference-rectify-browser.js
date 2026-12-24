@@ -1,3 +1,4 @@
+import {showReferenceStudioAll} from './reference-studio-navigation.js'
 import assert from 'node:assert/strict'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {join,resolve} from 'node:path'
@@ -25,7 +26,7 @@ try {
    await page.waitForFunction(id=>import('/app.js').then(a=>a.s.id===id&&a.s.p.assets.some(a=>a.id===id)),id)
    const before=await api('workspace.inspect'),original=(await api('render.preview',{assetId:id})).result.data
    const entry=page.locator('#reference-studio-entry');if(!await entry.isVisible())await page.locator('[data-do=toggleleft]').click()
-   await entry.click();const label=await t('Rectify one visible flat face')
+   await entry.click();await showReferenceStudioAll(page);const label=await t('Rectify one visible flat face')
    await page.getByRole('dialog',{name:await t('Reference Studio'),exact:true}).getByRole('button',{name:label,exact:true}).click()
    const d=page.getByRole('dialog',{name:label,exact:true});await d.waitFor()
    const btn=async key=>d.getByRole('button',{name:await t(key),exact:true}),field=async key=>d.getByLabel(await t(key),{exact:true})

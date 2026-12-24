@@ -1,3 +1,4 @@
+import {showReferenceStudioAll} from './reference-studio-navigation.js'
 import assert from 'node:assert/strict'
 import {mkdtemp,rm,readFile,mkdir,writeFile} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
@@ -32,7 +33,7 @@ try {
    }
    const ws=await api('workspace.inspect'),entry=page.locator('#reference-studio-entry')
    if(!await entry.isVisible())await page.locator('[data-do=toggleleft]').click()
-   await entry.click()
+   await entry.click();await showReferenceStudioAll(page)
    const label=await t('Assemble three visible faces')
    await page.getByRole('dialog',{name:await t('Reference Studio'),exact:true}).getByRole('button',{name:label,exact:true}).click()
    const d=page.getByRole('dialog',{name:label,exact:true}),btn=async key=>d.getByRole('button',{name:await t(key),exact:true}),field=async key=>d.getByLabel(await t(key),{exact:true})

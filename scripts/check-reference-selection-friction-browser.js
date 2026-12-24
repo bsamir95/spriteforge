@@ -1,3 +1,4 @@
+import {showReferenceStudioAll} from './reference-studio-navigation.js'
 import assert from 'node:assert/strict'
 import {mkdir,writeFile} from 'node:fs/promises'
 import {join} from 'node:path'
@@ -25,8 +26,8 @@ const wait=tool=>page.waitForResponse(r=>r.request().method()==='POST'&&r.reques
 const done=async(pending)=>{const r=await(await pending).json();assert.ok(r.ok,r.error?.message);return r}
 async function click(scope,name){await b(scope,name).click();actions.push(name)}
 async function studio(){
-  await page.locator('#reference-studio-entry').click()
-  actions.push('Open Reference Studio')
+  await page.locator('#reference-studio-entry').click();await showReferenceStudioAll(page)
+  actions.push('Open Reference Studio','All Reference Studio tools')
   return page.getByRole('dialog',{name:'Reference Studio'})
 }
 try{

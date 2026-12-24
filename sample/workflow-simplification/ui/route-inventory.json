@@ -1,0 +1,262 @@
+{
+  "baselineDisplayEntries": 36,
+  "baselineDistinctRoutes": 35,
+  "currentDisplayEntries": 35,
+  "currentDistinctRoutes": 35,
+  "missing": [],
+  "new": [],
+  "baselineDuplicate": {
+    "materialRegions": [
+      "Suggest material areas",
+      "Separate several reviewed parts"
+    ]
+  },
+  "routes": [
+    {
+      "key": "adaptivePalette",
+      "oldLabels": [
+        "Adaptive shared palette"
+      ],
+      "newLabel": "Adaptive shared palette"
+    },
+    {
+      "key": "approxGrid",
+      "oldLabels": [
+        "Review approximate pixel grid"
+      ],
+      "newLabel": "Review approximate pixel grid"
+    },
+    {
+      "key": "componentReshape",
+      "oldLabels": [
+        "Reshape component"
+      ],
+      "newLabel": "Reshape component"
+    },
+    {
+      "key": "detailContrast",
+      "oldLabels": [
+        "Detail contrast"
+      ],
+      "newLabel": "Detail contrast"
+    },
+    {
+      "key": "export",
+      "oldLabels": [
+        "Export asset"
+      ],
+      "newLabel": "Export asset"
+    },
+    {
+      "key": "materialFinish",
+      "oldLabels": [
+        "Material finish"
+      ],
+      "newLabel": "Material finish"
+    },
+    {
+      "key": "materialRamp",
+      "oldLabels": [
+        "Material tones"
+      ],
+      "newLabel": "Material tones"
+    },
+    {
+      "key": "materialRegions",
+      "oldLabels": [
+        "Suggest material areas",
+        "Separate several reviewed parts"
+      ],
+      "newLabel": "Suggest material areas"
+    },
+    {
+      "key": "pixelDiagnostics",
+      "oldLabels": [
+        "Inspect pixel defects"
+      ],
+      "newLabel": "Inspect pixel defects"
+    },
+    {
+      "key": "pixelRefinement",
+      "oldLabels": [
+        "Recover native pixel grid"
+      ],
+      "newLabel": "Recover native pixel grid"
+    },
+    {
+      "key": "protectedRegions",
+      "oldLabels": [
+        "Protected areas"
+      ],
+      "newLabel": "Protected areas"
+    },
+    {
+      "key": "referenceComponent",
+      "oldLabels": [
+        "Separate component"
+      ],
+      "newLabel": "Separate component"
+    },
+    {
+      "key": "referenceImport",
+      "oldLabels": [
+        "Prepare reference image"
+      ],
+      "newLabel": "Prepare reference image"
+    },
+    {
+      "key": "referenceKeepColors",
+      "oldLabels": [
+        "Keep selected colors"
+      ],
+      "newLabel": "Keep selected colors"
+    },
+    {
+      "key": "referenceLasso",
+      "oldLabels": [
+        "Freehand lasso"
+      ],
+      "newLabel": "Freehand lasso"
+    },
+    {
+      "key": "referenceLassoAdd",
+      "oldLabels": [
+        "Add with lasso"
+      ],
+      "newLabel": "Add with lasso"
+    },
+    {
+      "key": "referenceLassoRemove",
+      "oldLabels": [
+        "Subtract with lasso"
+      ],
+      "newLabel": "Subtract with lasso"
+    },
+    {
+      "key": "referenceMaterial",
+      "oldLabels": [
+        "Suggest material layers"
+      ],
+      "newLabel": "Suggest material layers"
+    },
+    {
+      "key": "referenceMultiCapture",
+      "oldLabels": [
+        "Separate captured selections"
+      ],
+      "newLabel": "Separate captured selections"
+    },
+    {
+      "key": "referenceMultiface",
+      "oldLabels": [
+        "Assemble three visible faces"
+      ],
+      "newLabel": "Assemble three visible faces"
+    },
+    {
+      "key": "referencePartSuggestions",
+      "oldLabels": [
+        "Suggest a sprite part"
+      ],
+      "newLabel": "Suggest a sprite part"
+    },
+    {
+      "key": "referencePlane",
+      "oldLabels": [
+        "Project one visible flat face"
+      ],
+      "newLabel": "Project one visible flat face"
+    },
+    {
+      "key": "referenceRectify",
+      "oldLabels": [
+        "Rectify one visible flat face"
+      ],
+      "newLabel": "Rectify one visible flat face"
+    },
+    {
+      "key": "referenceRepair",
+      "oldLabels": [
+        "Repair missing pixels from matching part"
+      ],
+      "newLabel": "Repair missing pixels from matching part"
+    },
+    {
+      "key": "referenceReshape",
+      "oldLabels": [
+        "Separate and reshape"
+      ],
+      "newLabel": "Separate and reshape"
+    },
+    {
+      "key": "referenceSegmentation",
+      "oldLabels": [
+        "Separate marked material parts"
+      ],
+      "newLabel": "Separate marked material parts"
+    },
+    {
+      "key": "referenceSelect",
+      "oldLabels": [
+        "Select on canvas"
+      ],
+      "newLabel": "Select on canvas"
+    },
+    {
+      "key": "referenceSelectAdd",
+      "oldLabels": [
+        "Add rectangle to selection"
+      ],
+      "newLabel": "Add rectangle to selection"
+    },
+    {
+      "key": "referenceSelectRemove",
+      "oldLabels": [
+        "Remove rectangle from selection"
+      ],
+      "newLabel": "Remove rectangle from selection"
+    },
+    {
+      "key": "referenceStyleAdapt",
+      "oldLabels": [
+        "Adapt full material tones"
+      ],
+      "newLabel": "Adapt full material tones"
+    },
+    {
+      "key": "referenceStyleFit",
+      "oldLabels": [
+        "Inspect project style fit"
+      ],
+      "newLabel": "Inspect project style fit"
+    },
+    {
+      "key": "referenceStyleParts",
+      "oldLabels": [
+        "Match several parts to project style"
+      ],
+      "newLabel": "Match several parts to project style"
+    },
+    {
+      "key": "referenceTrimTransparent",
+      "oldLabels": [
+        "Trim transparent from selection"
+      ],
+      "newLabel": "Trim transparent from selection"
+    },
+    {
+      "key": "referenceVision",
+      "oldLabels": [
+        "Vision proposal review"
+      ],
+      "newLabel": "Vision proposal review"
+    },
+    {
+      "key": "saveProjectFile",
+      "oldLabels": [
+        "Download editable project"
+      ],
+      "newLabel": "Download editable project"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {showReferenceStudioAll} from './reference-studio-navigation.js'
 import assert from 'node:assert/strict'
 import { mkdir } from 'node:fs/promises'
 import { chromium } from 'playwright'
@@ -68,7 +69,7 @@ try{
       await page.reload()
       const entry=page.locator('#reference-studio-entry')
       if(!await entry.isVisible())await page.locator('[data-do=toggleleft]').click()
-      await entry.click()
+      await entry.click();await showReferenceStudioAll(page)
       const studio=page.getByRole('dialog',{name:'Reference Studio'})
       await b(studio,'Material tones').click()
       const panel=page.getByRole('dialog',{name:'Material tones'})

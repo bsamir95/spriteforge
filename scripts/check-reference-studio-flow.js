@@ -1,3 +1,4 @@
+import {showReferenceStudioAll} from './reference-studio-navigation.js'
 import assert from 'node:assert/strict'
 import { readFile, mkdir } from 'node:fs/promises'
 import { chromium } from 'playwright'
@@ -20,7 +21,7 @@ try {
     }
     const open=async()=>{
       await library()
-      await page.locator('#reference-studio-entry').click()
+      await page.locator('#reference-studio-entry').click();await showReferenceStudioAll(page)
       const flow=page.getByRole('dialog',{name:'Reference Studio'})
       await flow.waitFor()
       assert.equal(await flow.evaluate(n=>n.scrollWidth<=n.clientWidth+1),true)

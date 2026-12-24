@@ -1,3 +1,4 @@
+import {showReferenceStudioAll} from './reference-studio-navigation.js'
 import assert from 'node:assert/strict'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {join,resolve} from 'node:path'
@@ -25,7 +26,7 @@ try{
    const pending=tool=>page.waitForResponse(r=>r.url().endsWith('/api/call')&&r.request().postDataJSON()?.tool===tool)
    const done=async p=>{const r=await(await p).json();assert.ok(r.ok,r.error?.message);return r}
    const importPng=async(name,bytes)=>{const imp=pending('image.import');await page.locator('#import').setInputFiles({name:name+'.png',mimeType:'image/png',buffer:bytes});const imported=await done(imp),id=imported.result.assetId;await page.waitForFunction(id=>import('/app.js').then(a=>a.s.id===id&&a.s.p.assets.some(a=>a.id===id)),id);return imported.result.asset}
-   const open=async()=>{const entry=page.locator('#reference-studio-entry');if(!await entry.isVisible())await page.locator('[data-do=toggleleft]').click();await entry.click();await page.getByRole('dialog',{name:await t('Reference Studio'),exact:true}).getByRole('button',{name:await t('Adapt full material tones'),exact:true}).click();const d=page.getByRole('dialog',{name:await t('Adapt full material tones'),exact:true});await d.waitFor();await page.waitForFunction(()=>!document.querySelector('.reference-style-adapt-dialog').hasAttribute('aria-busy'));return d}
+   const open=async()=>{const entry=page.locator('#reference-studio-entry');if(!await entry.isVisible())await page.locator('[data-do=toggleleft]').click();await entry.click();await showReferenceStudioAll(page);await page.getByRole('dialog',{name:await t('Reference Studio'),exact:true}).getByRole('button',{name:await t('Adapt full material tones'),exact:true}).click();const d=page.getByRole('dialog',{name:await t('Adapt full material tones'),exact:true});await d.waitFor();await page.waitForFunction(()=>!document.querySelector('.reference-style-adapt-dialog').hasAttribute('aria-busy'));return d}
    const selectLayer=async(d,index,layerId)=>{const req=pending('reference_style.swatches');await d.getByLabel(await t('Layer'),{exact:true}).nth(index).selectOption(layerId);await done(req);await page.waitForFunction(()=>!document.querySelector('.reference-style-adapt-dialog').hasAttribute('aria-busy'))}
    const btn=async(d,key)=>d.getByRole('button',{name:await t(key),exact:true})
    const imported=await importPng('Heldout tree',tree)

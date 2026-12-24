@@ -1,3 +1,4 @@
+import {showReferenceStudioAll} from './reference-studio-navigation.js'
 import assert from 'node:assert/strict'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {join,resolve} from 'node:path'
@@ -14,7 +15,7 @@ try{
  const page=await browser.newPage({viewport:{width:1440,height:1000}})
  const errors=[];page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(15000)
  await page.goto(server.url);await page.waitForFunction(()=>import('/app.js').then(a=>!!a.s.p))
- await page.locator('#reference-studio-entry').click()
+ await page.locator('#reference-studio-entry').click();await showReferenceStudioAll(page)
  await page.getByRole('dialog',{name:'Reference Studio',exact:true}).getByRole('button',{name:'Recover native pixel grid',exact:true}).click()
  const d=page.getByRole('dialog',{name:'Recover native pixel grid',exact:true})
  await d.getByLabel('Reference PNG or JPEG file').setInputFiles({name:'Native cart exact 4x.png',mimeType:'image/png',buffer:original})

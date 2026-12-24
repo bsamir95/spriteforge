@@ -1,3 +1,4 @@
+import {showReferenceStudioAll} from './reference-studio-navigation.js'
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright'
 import {PNG} from 'pngjs'
@@ -13,7 +14,7 @@ try {
   const openStudio=async()=>{
    const entry=page.locator('#reference-studio-entry')
    if(!await entry.isVisible())await page.locator('[data-do=toggleleft]').click()
-   await entry.click();return page.getByRole('dialog',{name:'Reference Studio'})
+   await entry.click();await showReferenceStudioAll(page);return page.getByRole('dialog',{name:'Reference Studio'})
   }
   const openCapture=async()=>{
    await button(await openStudio(),'Separate captured selections').click()

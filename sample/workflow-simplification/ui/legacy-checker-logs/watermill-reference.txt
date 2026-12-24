@@ -1,0 +1,15 @@
+node:internal/fs/promises:1345
+  return new FileHandle(await PromisePrototypeThen(
+                        ^
+
+Error: ENOENT: no such file or directory, open '../workflow-simplification-qa/legacy/watermill-reference/view-6.png'
+    at async open (node:internal/fs/promises:1345:25)
+    at async readFile (node:internal/fs/promises:2003:14)
+    at async file:///workspace/scratch/b68c645bfaee/sf-refinement-next/scripts/check-watermill-reference.js:11:14 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '../workflow-simplification-qa/legacy/watermill-reference/view-6.png'
+}
+
+Node.js v24.24.0

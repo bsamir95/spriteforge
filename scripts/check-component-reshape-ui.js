@@ -1,3 +1,4 @@
+import {showReferenceStudioAll} from './reference-studio-navigation.js'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
@@ -16,7 +17,7 @@ try {
     const open=async()=>{
       if(width===390&&!await page.locator('#reference-studio-entry').isVisible())
         await page.locator('[data-do=toggleleft]').click()
-      await page.locator('#reference-studio-entry').click()
+      await page.locator('#reference-studio-entry').click();await showReferenceStudioAll(page)
       const panel=page.getByRole('dialog',{name:'Reference Studio'})
       await panel.waitFor()
       return panel

@@ -1,3 +1,4 @@
+import {showReferenceStudioAll} from './reference-studio-navigation.js'
 import assert from 'node:assert/strict'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {join,resolve} from 'node:path'
@@ -25,7 +26,7 @@ try{
    const t=key=>page.evaluate(async key=>(await import('/i18n.js')).t(key),key)
    const pending=tool=>page.waitForResponse(r=>r.url().endsWith('/api/call')&&r.request().postDataJSON()?.tool===tool)
    const done=async p=>{const r=await(await p).json();assert.ok(r.ok,r.error?.message);return r}
-   const open=async()=>{const entry=page.locator('#reference-studio-entry');if(!await entry.isVisible())await page.locator('[data-do=toggleleft]').click();await entry.click();await page.getByRole('dialog',{name:await t('Reference Studio'),exact:true}).getByRole('button',{name:await t('Inspect pixel defects'),exact:true}).click();return page.getByRole('dialog',{name:await t('Inspect pixel defects'),exact:true})}
+   const open=async()=>{const entry=page.locator('#reference-studio-entry');if(!await entry.isVisible())await page.locator('[data-do=toggleleft]').click();await entry.click();await showReferenceStudioAll(page);await page.getByRole('dialog',{name:await t('Reference Studio'),exact:true}).getByRole('button',{name:await t('Inspect pixel defects'),exact:true}).click();return page.getByRole('dialog',{name:await t('Inspect pixel defects'),exact:true})}
    const before=await api('workspace.inspect'),d=await open(),btn=async key=>d.getByRole('button',{name:await t(key),exact:true})
    await d.getByLabel(await t('Reference PNG or JPEG file'),{exact:true}).setInputFiles({name:'Instrumented native cart.png',mimeType:'image/png',buffer:input})
    const p0=pending('pixel_refinement.diagnostic_inspect');await (await btn('Inspect diagnostic marks')).click();const i0=await done(p0)

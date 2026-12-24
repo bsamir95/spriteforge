@@ -1,3 +1,4 @@
+import {showReferenceStudioAll} from './reference-studio-navigation.js'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { PNG } from 'pngjs'
@@ -16,7 +17,7 @@ try {
     const open=async()=>{
       if(width===390&&!await page.locator('#reference-studio-entry').isVisible())
         await page.locator('[data-do=toggleleft]').click()
-      await page.locator('#reference-studio-entry').click()
+      await page.locator('#reference-studio-entry').click();await showReferenceStudioAll(page)
       const panel=page.getByRole('dialog',{name:'Reference Studio'})
       await panel.waitFor()
       return panel
@@ -31,7 +32,9 @@ try {
       await project.waitFor({state:'hidden'})
       let flow=await open()
       assert.equal(await button(flow,'Reshape component').isDisabled(),true)
-      assert.equal(await button(flow,'Trim transparent from selection').count(),0)
+      // The advanced inventory deliberately lists unavailable routes; without a selection the operation must remain disabled.
+      assert.equal(await button(flow,'Trim transparent from selection').count(),1)
+      assert.equal(await button(flow,'Trim transparent from selection').isDisabled(),true)
       await button(flow,'Prepare reference image').click()
       const prep=page.getByRole('dialog',{name:'Prepare reference image'})
       const source=new PNG({width:24,height:24});source.data.fill(0)

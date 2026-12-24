@@ -1,3 +1,4 @@
+import {showReferenceStudioAll} from './reference-studio-navigation.js'
 import assert from 'node:assert/strict'
 import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -25,7 +26,7 @@ try{
     const studio=async()=>{
       const entry=page.locator('#reference-studio-entry')
       if(width===390&&!await entry.isVisible())await page.locator('[data-do=toggleleft]').click()
-      await entry.click()
+      await entry.click();await showReferenceStudioAll(page)
       return page.getByRole('dialog',{name:'Reference Studio'})
     }
     try{

@@ -1,3 +1,4 @@
+import {showReferenceStudioAll} from './reference-studio-navigation.js'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
@@ -24,7 +25,7 @@ try{
    const pending=tool=>page.waitForResponse(r=>r.url().endsWith('/api/call')&&r.request().postDataJSON()?.tool===tool)
    const done=async p=>{const r=await(await p).json();assert.ok(r.ok,r.error?.message);return r}
    const importPng=async(name,bytes)=>{const imp=pending('image.import');await page.locator('#import').setInputFiles({name:name+'.png',mimeType:'image/png',buffer:bytes});const imported=await done(imp),id=imported.result.assetId;await page.waitForFunction(id=>import('/app.js').then(a=>a.s.id===id&&a.s.p.assets.some(a=>a.id===id)),id);return imported.result.asset}
-   const open=async()=>{const entry=page.locator('#reference-studio-entry');if(!await entry.isVisible())await page.locator('[data-do=toggleleft]').click();await entry.click();await page.getByRole('dialog',{name:await t('Reference Studio'),exact:true}).getByRole('button',{name:await t('Project one visible flat face'),exact:true}).click();const d=page.getByRole('dialog',{name:await t('Project one visible flat face'),exact:true});await d.waitFor();await page.waitForFunction(()=>!document.querySelector('.reference-plane-dialog').hasAttribute('aria-busy'));return d}
+   const open=async()=>{const entry=page.locator('#reference-studio-entry');if(!await entry.isVisible())await page.locator('[data-do=toggleleft]').click();await entry.click();await showReferenceStudioAll(page);await page.getByRole('dialog',{name:await t('Reference Studio'),exact:true}).getByRole('button',{name:await t('Project one visible flat face'),exact:true}).click();const d=page.getByRole('dialog',{name:await t('Project one visible flat face'),exact:true});await d.waitFor();await page.waitForFunction(()=>!document.querySelector('.reference-plane-dialog').hasAttribute('aria-busy'));return d}
    const btn=async(d,key)=>d.getByRole('button',{name:await t(key),exact:true})
    const archive={data:source.toString('base64')},pre=await api('editable_asset.preview',archive),restored=await change('editable_asset.restore',{...archive,fingerprint:pre.result.fingerprint,expectedVersion:pre.version},true),a=restored.asset
    const before=await api('workspace.inspect'),original=(await api('render.preview',{assetId:a.id})).result.data,meta=(await api('asset.inspect',{assetId:a.id})).result.asset,d=await open()

@@ -1,3 +1,4 @@
+import {showReferenceStudioAll} from './reference-studio-navigation.js'
 import assert from 'node:assert/strict'
 import {createServer} from 'node:http'
 import {once} from 'node:events'
@@ -61,7 +62,7 @@ try{
    await page.reload()
    const entry=page.locator('#reference-studio-entry')
    if(!await entry.isVisible())await page.locator('[data-do=toggleleft]').click()
-   await entry.click()
+   await entry.click();await showReferenceStudioAll(page)
    const listing=wait('reference_vision.provider_list')
    await b(page.getByRole('dialog',{name:'Reference Studio'}),'Vision proposal review').click()
    const list=await(await listing).json();assert.ok(list.ok,list.error?.message)

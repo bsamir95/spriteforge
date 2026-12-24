@@ -1,3 +1,4 @@
+import {showReferenceStudioAll} from './reference-studio-navigation.js'
 import assert from 'node:assert/strict'
 import {mkdir} from 'node:fs/promises'
 import {chromium} from 'playwright'
@@ -48,7 +49,7 @@ try{
    const open=async()=>{
     const entry=page.locator('#reference-studio-entry')
     if(!await entry.isVisible())await page.locator('[data-do=toggleleft]').click()
-    await entry.click()
+    await entry.click();await showReferenceStudioAll(page)
     const loading=wait('reference_material.eligibility')
     await b(page.getByRole('dialog',{name:'Reference Studio'}),'Suggest material layers').click()
     const eligible=await(await loading).json();assert.ok(eligible.ok,eligible.error?.message)

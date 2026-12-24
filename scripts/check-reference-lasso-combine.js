@@ -1,3 +1,4 @@
+import {showReferenceStudioAll} from './reference-studio-navigation.js'
 import assert from 'node:assert/strict'
 import {mkdir} from 'node:fs/promises'
 import {join} from 'node:path'
@@ -39,7 +40,7 @@ try{
    await page.reload()
    const open=async()=>{
     if(!await page.locator('#reference-studio-entry').isVisible())await page.locator('[data-do=toggleleft]').click()
-    await page.locator('#reference-studio-entry').click()
+    await page.locator('#reference-studio-entry').click();await showReferenceStudioAll(page)
     return page.getByRole('dialog',{name:'Reference Studio'})
    }
    const draw=async(points)=>{

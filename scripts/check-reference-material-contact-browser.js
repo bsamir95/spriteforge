@@ -1,3 +1,4 @@
+import {showReferenceStudioAll} from './reference-studio-navigation.js'
 import assert from 'node:assert/strict'
 import {mkdir,readFile,writeFile,mkdtemp,rm} from 'node:fs/promises'
 import {join,resolve} from 'node:path'
@@ -44,7 +45,7 @@ try{
    const sp=(await api('reference_component.preview',splitReq)).result
    const split=await change('reference_component.apply',{...splitReq,fingerprint:sp.fingerprint},true)
    assert.equal((await api('render.preview',{assetId:split.assetId})).result.data,original)
-   const open=async()=>{const entry=page.locator('#reference-studio-entry');if(!await entry.isVisible())await page.locator('[data-do=toggleleft]').click();await entry.click();await page.getByRole('dialog',{name:await t('Reference Studio'),exact:true}).getByRole('button',{name:await t('Adapt full material tones'),exact:true}).click();const d=page.getByRole('dialog',{name:await t('Adapt full material tones'),exact:true});await d.waitFor();await page.waitForFunction(()=>!document.querySelector('.reference-style-adapt-dialog').hasAttribute('aria-busy'));return d}
+   const open=async()=>{const entry=page.locator('#reference-studio-entry');if(!await entry.isVisible())await page.locator('[data-do=toggleleft]').click();await entry.click();await showReferenceStudioAll(page);await page.getByRole('dialog',{name:await t('Reference Studio'),exact:true}).getByRole('button',{name:await t('Adapt full material tones'),exact:true}).click();const d=page.getByRole('dialog',{name:await t('Adapt full material tones'),exact:true});await d.waitFor();await page.waitForFunction(()=>!document.querySelector('.reference-style-adapt-dialog').hasAttribute('aria-busy'));return d}
    const btn=async(d,key)=>d.getByRole('button',{name:await t(key),exact:true})
    const field=async(d,key)=>d.getByLabel(await t(key),{exact:true})
    const configure=async(d,colors)=>{
