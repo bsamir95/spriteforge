@@ -6,8 +6,11 @@ import { testServer } from './test-server.js'
 
 const out = resolve(process.argv[2] ?? 'output/anatomy-browser')
 await mkdir(out, { recursive: true })
-const source = await readFile('sample/character-animation-original-pro/motion/worker-motion.spriteforge')
-const proof = JSON.parse(await readFile('sample/character-animation-original-pro/motion/proof.json', 'utf8'))
+const v4 = process.env.SF_ANATOMY_FIXTURE === 'v4'
+const fixture = v4 ? 'sample/character-motion-foundation-pro' : 'sample/character-animation-original-pro/motion'
+const linkedBelow = v4 ? 0 : 3, singleBelow = v4 ? 0 : 1, contactEnd = v4 ? 2 : 3
+const source = await readFile(join(fixture,'worker-motion.spriteforge'))
+const proof = JSON.parse(await readFile(join(fixture,'proof.json'), 'utf8'))
 const server = await testServer()
 const call = async (tool, args) => {
   const response = await fetch(server.url + '/api/call', { method: 'POST', headers: { 'content-type': 'application/json', connection: 'close' },
@@ -56,11 +59,11 @@ try {
       await dialog.getByText(await t('Planted-foot drift not checked.'), { exact: true }).waitFor()
       await field('measureFoot').check()
       await field('boneId').selectOption('near-foot')
-      await field('stanceEnd').fill('4')
+      await field('stanceEnd').fill(String(contactEnd + 1))
       await field('vy').fill('24')
       const contact = await run()
       assert.equal(contact.args.anatomy, undefined)
-      assert.deepEqual(contact.args.contacts, [{ tag: 'walk', boneId: 'near-foot', start: 0, end: 3, velocity: [0, 24], axis: 'xy' }])
+      assert.deepEqual(contact.args.contacts, [{ tag: 'walk', boneId: 'near-foot', start: 0, end: contactEnd, velocity: [0, 24], axis: 'xy' }])
       assert.ok(contact.result.validation.contacts[0].drift < 1e-6)
       await field('measureFoot').uncheck()
       await field('measureAnatomy').check()
@@ -72,17 +75,17 @@ try {
       const reviewed = await run()
       assert.equal(reviewed.args.linkedSet, true)
       assert.deepEqual(reviewed.args.anatomy, { parts: [{ name: 'Selected artwork', layerNames: ['Far boot', 'Near boot'], tags: ['walk'], minVisibleLayers: 2 }] })
-      assert.equal(reviewed.result.validation.anatomy.parts[0].belowThreshold, 3)
+      assert.equal(reviewed.result.validation.anatomy.parts[0].belowThreshold, linkedBelow)
       assert.equal(reviewed.result.validation.anatomy.parts[0].framesChecked, 32)
       await dialog.getByText(await t('Below minimum: {below}/{checked} positions; not comparable: {unavailable}.',
-        { below: 3, checked: 32, unavailable: 0 }), { exact: true }).waitFor()
-      assert.match(await dialog.locator('#anatomyAuditReview').innerText(), new RegExp(await t('fully occluded')))
+        { below: linkedBelow, checked: 32, unavailable: 0 }), { exact: true }).waitFor()
+      if (!v4) assert.match(await dialog.locator('#anatomyAuditReview').innerText(), new RegExp(await t('fully occluded')))
       await dialog.locator('#anatomyAuditReview').scrollIntoViewIfNeeded()
       await page.screenshot({ path: join(out, 'anatomy-' + width + '.png') })
       assert.equal(await dialog.evaluate(n => n.scrollWidth > n.clientWidth + 1), false)
       await field('linkedSet').uncheck()
       let single = await run()
-      assert.equal(single.result.validation.anatomy.parts[0].belowThreshold, 1)
+      assert.equal(single.result.validation.anatomy.parts[0].belowThreshold, singleBelow)
       assert.equal(single.result.validation.anatomy.parts[0].framesChecked, 8)
       await field('anatomyMin').selectOption('1')
       single = await run()
@@ -94,7 +97,7 @@ try {
       assert.equal(restore.result.validation.anatomy, undefined)
       assert.equal((await call('workspace.inspect', { projectId })).version, version)
       assert.deepEqual(errors, [])
-      report.push({ width, language: width === 390 ? 'az' : 'en', linked: '3/32', selected: '1/8', explicitOverlap: '0/8',
+      report.push({ width, language: width === 390 ? 'az' : 'en', linked: linkedBelow + '/32', selected: singleBelow + '/8', explicitOverlap: '0/8',
         contactDrift: contact.result.validation.contacts[0].drift, noWrites: true })
     } finally { await page.close() }
   }

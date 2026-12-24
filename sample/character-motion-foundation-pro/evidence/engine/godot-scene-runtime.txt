@@ -1,0 +1,9 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS: scene uses native editable Terrain TileMapLayer (120 cells), with no flattened backdrop.
+PASS right walk→idle 80 observed physics samples, 8 distinct positions, speed=23.9996337890625
+PASS left walk→idle 80 observed physics samples, 8 distinct positions, speed=23.9996337890625
+PASS down walk→idle 80 observed physics samples, 8 distinct positions, speed=23.9996337890625
+PASS up walk→idle 80 observed physics samples, 8 distinct positions, speed=23.9996337890625
+PASS physical well collision stop y=192.998504638672
+PASS native scene 120 TileMapLayer cells, 12 props, player Y-sort, explicit speed, four directional animation states, 32 observed frame positions

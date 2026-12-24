@@ -1,0 +1,340 @@
+{
+  "A": {
+    "reason": "V4 candidate A: up foot sole partial occlusion at q0 made world centroid drift >0.5px, and second profile passing depth gap exceeded Down; did not accept.",
+    "summary": {
+      "down": {
+        "soleMetrics": [
+          {
+            "leg": "near",
+            "start": 0,
+            "end": 2,
+            "maxDrift": 0.4399999999999977,
+            "unmeasurable": []
+          },
+          {
+            "leg": "far",
+            "start": 4,
+            "end": 6,
+            "maxDrift": 0.4399999999999977,
+            "unmeasurable": []
+          }
+        ],
+        "gaps": [
+          4.100000000000001,
+          2.6199999999999974,
+          0.759999999999998,
+          2.599999999999998,
+          4.100000000000001,
+          2.6199999999999974,
+          0.759999999999998,
+          2.599999999999998
+        ],
+        "bootMin": 28,
+        "zeroOneBoot": 0,
+        "zeroBothThighs": 0,
+        "headY": [
+          13,
+          14,
+          12,
+          13,
+          13,
+          14,
+          12,
+          13
+        ]
+      },
+      "up": {
+        "soleMetrics": [
+          {
+            "leg": "near",
+            "start": 0,
+            "end": 2,
+            "maxDrift": 0.666033032213867,
+            "unmeasurable": []
+          },
+          {
+            "leg": "far",
+            "start": 4,
+            "end": 6,
+            "maxDrift": 1.0925200226998122,
+            "unmeasurable": []
+          }
+        ],
+        "gaps": [
+          4.699999999999999,
+          1.8200000000000003,
+          0.5599999999999987,
+          3.5,
+          4.699999999999999,
+          1.8200000000000003,
+          0.5599999999999987,
+          3.5
+        ],
+        "bootMin": 28,
+        "zeroOneBoot": 0,
+        "zeroBothThighs": 0,
+        "headY": [
+          13,
+          14,
+          12,
+          13,
+          13,
+          14,
+          12,
+          13
+        ]
+      },
+      "right": {
+        "soleMetrics": [
+          {
+            "leg": "near",
+            "start": 0,
+            "end": 3,
+            "maxDrift": 0.4399999999999977,
+            "unmeasurable": []
+          },
+          {
+            "leg": "far",
+            "start": 4,
+            "end": 7,
+            "maxDrift": 0.4399999999999977,
+            "unmeasurable": []
+          }
+        ],
+        "gaps": [
+          8.2,
+          4.3199999999999985,
+          0.5599999999999987,
+          5.140000000000001,
+          6.199999999999999,
+          2.3199999999999985,
+          2.5599999999999987,
+          7.140000000000001
+        ],
+        "bootMin": 27,
+        "zeroOneBoot": 0,
+        "zeroBothThighs": 0,
+        "headY": [
+          13,
+          14,
+          12,
+          13,
+          13,
+          14,
+          12,
+          13
+        ]
+      },
+      "left": {
+        "soleMetrics": [
+          {
+            "leg": "near",
+            "start": 0,
+            "end": 3,
+            "maxDrift": 0.4399999999999995,
+            "unmeasurable": []
+          },
+          {
+            "leg": "far",
+            "start": 4,
+            "end": 7,
+            "maxDrift": 0.4399999999999995,
+            "unmeasurable": []
+          }
+        ],
+        "gaps": [
+          8.2,
+          4.32,
+          0.5599999999999987,
+          5.140000000000001,
+          6.199999999999999,
+          2.3200000000000003,
+          2.5599999999999987,
+          7.140000000000001
+        ],
+        "bootMin": 27,
+        "zeroOneBoot": 0,
+        "zeroBothThighs": 0,
+        "headY": [
+          13,
+          14,
+          12,
+          13,
+          13,
+          14,
+          12,
+          13
+        ]
+      }
+    }
+  },
+  "B": {
+    "reason": "Symmetric side phase and rear near boot correction passed, but rear far contact still covered one sole pixel (.666px), profile far swing 6 pixels visible. Refine arm x and recovery path.",
+    "summary": {
+      "down": {
+        "soleMetrics": [
+          {
+            "leg": "near",
+            "start": 0,
+            "end": 2,
+            "maxDrift": 0.4399999999999977,
+            "unmeasurable": []
+          },
+          {
+            "leg": "far",
+            "start": 4,
+            "end": 6,
+            "maxDrift": 0.4399999999999977,
+            "unmeasurable": []
+          }
+        ],
+        "gaps": [
+          4.100000000000001,
+          2.6199999999999974,
+          0.759999999999998,
+          2.599999999999998,
+          4.100000000000001,
+          2.6199999999999974,
+          0.759999999999998,
+          2.599999999999998
+        ],
+        "bootMin": 28,
+        "zeroOneBoot": 0,
+        "zeroBothThighs": 0,
+        "headY": [
+          13,
+          14,
+          12,
+          13,
+          13,
+          14,
+          12,
+          13
+        ]
+      },
+      "up": {
+        "soleMetrics": [
+          {
+            "leg": "near",
+            "start": 0,
+            "end": 2,
+            "maxDrift": 0.4399999999999977,
+            "unmeasurable": []
+          },
+          {
+            "leg": "far",
+            "start": 4,
+            "end": 6,
+            "maxDrift": 0.666033032213867,
+            "unmeasurable": []
+          }
+        ],
+        "gaps": [
+          4.699999999999999,
+          1.8200000000000003,
+          0.5599999999999987,
+          3.5,
+          4.699999999999999,
+          1.8200000000000003,
+          0.5599999999999987,
+          3.5
+        ],
+        "bootMin": 28,
+        "zeroOneBoot": 0,
+        "zeroBothThighs": 0,
+        "headY": [
+          13,
+          14,
+          12,
+          13,
+          13,
+          14,
+          12,
+          13
+        ]
+      },
+      "right": {
+        "soleMetrics": [
+          {
+            "leg": "near",
+            "start": 0,
+            "end": 3,
+            "maxDrift": 0.4399999999999977,
+            "unmeasurable": []
+          },
+          {
+            "leg": "far",
+            "start": 4,
+            "end": 7,
+            "maxDrift": 0.4399999999999977,
+            "unmeasurable": []
+          }
+        ],
+        "gaps": [
+          7.199999999999999,
+          3.3199999999999985,
+          0.4599999999999991,
+          6.140000000000001,
+          7.199999999999999,
+          3.3199999999999985,
+          0.4599999999999991,
+          6.140000000000001
+        ],
+        "bootMin": 25,
+        "zeroOneBoot": 0,
+        "zeroBothThighs": 0,
+        "headY": [
+          13,
+          14,
+          12,
+          13,
+          13,
+          14,
+          12,
+          13
+        ]
+      },
+      "left": {
+        "soleMetrics": [
+          {
+            "leg": "near",
+            "start": 0,
+            "end": 3,
+            "maxDrift": 0.4399999999999995,
+            "unmeasurable": []
+          },
+          {
+            "leg": "far",
+            "start": 4,
+            "end": 7,
+            "maxDrift": 0.4399999999999995,
+            "unmeasurable": []
+          }
+        ],
+        "gaps": [
+          7.199999999999999,
+          3.3200000000000003,
+          0.4599999999999991,
+          6.140000000000001,
+          7.199999999999999,
+          3.3200000000000003,
+          0.4599999999999991,
+          6.140000000000001
+        ],
+        "bootMin": 26,
+        "zeroOneBoot": 0,
+        "zeroBothThighs": 0,
+        "headY": [
+          13,
+          14,
+          12,
+          13,
+          13,
+          14,
+          12,
+          13
+        ]
+      }
+    }
+  }
+}

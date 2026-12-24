@@ -1,0 +1,46 @@
+{
+  "frames": 104,
+  "priorNonWalkExact": 72,
+  "walkChanged": 32,
+  "dummyClothedJointsExact": 32,
+  "neutralSourceExact": 4,
+  "originalV3AllFramesExact": true,
+  "sourceFileProtected": true,
+  "readOnly": true,
+  "nativeSheetSHA": "1469bae58681ce7d5bc638fb98e24d943a4790af8ae9335f5e758be9bfe6db38",
+  "qa": {
+    "checked": 104,
+    "abstained": 0,
+    "belowThresholds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "colorCandidates": 0,
+    "fragmentFrames": 0,
+    "paletteOutsideFrames": 0
+  },
+  "perDir": {
+    "down": {
+      "walkChanged": 8,
+      "nonWalkExact": 18,
+      "dummyPoseExact": 8
+    },
+    "up": {
+      "walkChanged": 8,
+      "nonWalkExact": 18,
+      "dummyPoseExact": 8
+    },
+    "right": {
+      "walkChanged": 8,
+      "nonWalkExact": 18,
+      "dummyPoseExact": 8
+    },
+    "left": {
+      "walkChanged": 8,
+      "nonWalkExact": 18,
+      "dummyPoseExact": 8
+    }
+  }
+}

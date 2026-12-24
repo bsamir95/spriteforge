@@ -1,5 +1,5 @@
 {
-  "scope": "Explicit original worker 8-frame walk; projection-axis gap and head/arm markers are not inferred anatomical quality. Arm comparison only projects joint order, not occlusion/shape.",
+  "scope": "Explicit original worker 8-frame walk; projection-axis gap and head/arm markers are not inferred anatomical quality. Arm comparison projects local hand displacement relative to each shoulder (not absolute screen hand order), not occlusion/shape.",
   "readOnly": true,
   "sourceProtected": true,
   "rows": [
@@ -41,6 +41,7 @@
           "headY": 13,
           "legDifference": 3,
           "armDifference": 2,
+          "armSwingDifference": 2,
           "nearFoot": [
             19,
             27
@@ -80,6 +81,7 @@
           "headY": 13,
           "legDifference": -0.28000000000000114,
           "armDifference": 2,
+          "armSwingDifference": 2,
           "nearFoot": [
             19,
             24.72
@@ -119,6 +121,7 @@
           "headY": 12,
           "legDifference": -3.5599999999999987,
           "armDifference": 0,
+          "armSwingDifference": 0,
           "nearFoot": [
             19,
             22.44
@@ -158,6 +161,7 @@
           "headY": 13,
           "legDifference": -3.5,
           "armDifference": -1,
+          "armSwingDifference": -1,
           "nearFoot": [
             19,
             23
@@ -197,6 +201,7 @@
           "headY": 13,
           "legDifference": -3,
           "armDifference": -2,
+          "armSwingDifference": -2,
           "nearFoot": [
             19,
             24
@@ -236,6 +241,7 @@
           "headY": 13,
           "legDifference": 0.28000000000000114,
           "armDifference": -2,
+          "armSwingDifference": -2,
           "nearFoot": [
             19,
             25
@@ -275,6 +281,7 @@
           "headY": 12,
           "legDifference": 3.5599999999999987,
           "armDifference": 0,
+          "armSwingDifference": 0,
           "nearFoot": [
             19,
             26
@@ -314,6 +321,7 @@
           "headY": 13,
           "legDifference": 3.5,
           "armDifference": 1,
+          "armSwingDifference": 1,
           "nearFoot": [
             19,
             26.5
@@ -385,6 +393,7 @@
           "headY": 13,
           "legDifference": 3.5,
           "armDifference": -2,
+          "armSwingDifference": -2,
           "nearFoot": [
             13,
             23
@@ -424,6 +433,7 @@
           "headY": 13,
           "legDifference": 0.21999999999999886,
           "armDifference": -2,
+          "armSwingDifference": -2,
           "nearFoot": [
             13,
             25.28
@@ -463,6 +473,7 @@
           "headY": 12,
           "legDifference": -3.0599999999999987,
           "armDifference": 0,
+          "armSwingDifference": 0,
           "nearFoot": [
             13,
             27.56
@@ -502,6 +513,7 @@
           "headY": 13,
           "legDifference": -4,
           "armDifference": 1,
+          "armSwingDifference": 1,
           "nearFoot": [
             13,
             27.5
@@ -541,6 +553,7 @@
           "headY": 13,
           "legDifference": -3.5,
           "armDifference": 2,
+          "armSwingDifference": 2,
           "nearFoot": [
             13,
             26.5
@@ -580,6 +593,7 @@
           "headY": 13,
           "legDifference": -0.21999999999999886,
           "armDifference": 2,
+          "armSwingDifference": 2,
           "nearFoot": [
             13,
             25.5
@@ -619,6 +633,7 @@
           "headY": 12,
           "legDifference": 3.0599999999999987,
           "armDifference": 0,
+          "armSwingDifference": 0,
           "nearFoot": [
             13,
             24.5
@@ -658,6 +673,7 @@
           "headY": 13,
           "legDifference": 4,
           "armDifference": -1,
+          "armSwingDifference": -1,
           "nearFoot": [
             13,
             23.5
@@ -712,7 +728,7 @@
         ],
         "contactArmOppositeProjected": [
           true,
-          false
+          true
         ],
         "passingVsDownGap": [
           -2,
@@ -729,6 +745,7 @@
           "headY": 13,
           "legDifference": 7.24,
           "armDifference": -12,
+          "armSwingDifference": -7,
           "nearFoot": [
             20,
             27
@@ -768,6 +785,7 @@
           "headY": 13,
           "legDifference": 3.2799999999999976,
           "armDifference": -10,
+          "armSwingDifference": -5,
           "nearFoot": [
             17.72,
             27
@@ -807,6 +825,7 @@
           "headY": 12,
           "legDifference": -1.2799999999999976,
           "armDifference": -8,
+          "armSwingDifference": -3,
           "nearFoot": [
             15.440000000000001,
             27
@@ -846,6 +865,7 @@
           "headY": 13,
           "legDifference": -5.039999999999999,
           "armDifference": -6,
+          "armSwingDifference": -1,
           "nearFoot": [
             13.16,
             27
@@ -885,6 +905,7 @@
           "headY": 13,
           "legDifference": -5.24,
           "armDifference": -4,
+          "armSwingDifference": 1,
           "nearFoot": [
             13.76,
             26
@@ -924,6 +945,7 @@
           "headY": 13,
           "legDifference": -1.2799999999999976,
           "armDifference": -6,
+          "armSwingDifference": -1,
           "nearFoot": [
             15.440000000000001,
             25
@@ -963,6 +985,7 @@
           "headY": 12,
           "legDifference": 3.2799999999999976,
           "armDifference": -8,
+          "armSwingDifference": -3,
           "nearFoot": [
             17.72,
             25
@@ -1002,6 +1025,7 @@
           "headY": 13,
           "legDifference": 7.039999999999999,
           "armDifference": -10,
+          "armSwingDifference": -5,
           "nearFoot": [
             19.2,
             26
@@ -1056,7 +1080,7 @@
         ],
         "contactArmOppositeProjected": [
           true,
-          false
+          true
         ],
         "passingVsDownGap": [
           -2,
@@ -1073,6 +1097,7 @@
           "headY": 13,
           "legDifference": 7.240000000000002,
           "armDifference": -12,
+          "armSwingDifference": -7,
           "nearFoot": [
             11,
             27
@@ -1112,6 +1137,7 @@
           "headY": 13,
           "legDifference": 3.2799999999999976,
           "armDifference": -10,
+          "armSwingDifference": -5,
           "nearFoot": [
             13.280000000000001,
             27
@@ -1151,6 +1177,7 @@
           "headY": 12,
           "legDifference": -1.2799999999999976,
           "armDifference": -8,
+          "armSwingDifference": -3,
           "nearFoot": [
             15.559999999999999,
             27
@@ -1190,6 +1217,7 @@
           "headY": 13,
           "legDifference": -5.039999999999999,
           "armDifference": -6,
+          "armSwingDifference": -1,
           "nearFoot": [
             17.84,
             27
@@ -1229,6 +1257,7 @@
           "headY": 13,
           "legDifference": -5.240000000000002,
           "armDifference": -4,
+          "armSwingDifference": 1,
           "nearFoot": [
             17.240000000000002,
             26
@@ -1268,6 +1297,7 @@
           "headY": 13,
           "legDifference": -1.2799999999999976,
           "armDifference": -6,
+          "armSwingDifference": -1,
           "nearFoot": [
             15.559999999999999,
             25
@@ -1307,6 +1337,7 @@
           "headY": 12,
           "legDifference": 3.2799999999999976,
           "armDifference": -8,
+          "armSwingDifference": -3,
           "nearFoot": [
             13.280000000000001,
             25
@@ -1346,6 +1377,7 @@
           "headY": 13,
           "legDifference": 7.039999999999999,
           "armDifference": -10,
+          "armSwingDifference": -5,
           "nearFoot": [
             11.8,
             26
