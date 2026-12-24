@@ -11,12 +11,12 @@ import {StdioClientTransport} from '@modelcontextprotocol/sdk/client/stdio.js'
 import {studio} from '../../../sdk.js'
 import {decode,region,png} from '../../../core/raster.js'
 import {testServer} from '../../../scripts/test-server.js'
-const refined=process.argv.includes('--B'),read=n=>readFileSync(new URL((refined?'../side-refinement/':'../')+n,import.meta.url)),proof=JSON.parse(read('proof.json')),sha=b=>createHash('sha256').update(b).digest('hex')
+const micro=process.argv.includes('--C'),refined=process.argv.includes('--B'),read=n=>readFileSync(new URL((micro?'../side-refinement/occlusion-study/':refined?'../side-refinement/':'../')+n,import.meta.url)),proof=JSON.parse(read('proof.json')),sha=b=>createHash('sha256').update(b).digest('hex')
 const src=read('herbalist.spriteforge'),tmp=mkdtempSync(join(tmpdir(),'sf-turntable-')),db=join(tmp,'turn.sqlite'),app=studio({database:db}),client=new Client({name:'native-turntable',version:'1'}),env={...process.env,SPRITEFORGE_DB:db};let server
 try{
  assert.equal(sha(src),proof.projectHash)
  const r=await app.call('project.import_file',{data:src.toString('base64')});assert.ok(r.ok);const projectId=r.result.id,assetId=proof.linked.down
- assert.equal(sha(readFileSync(new URL(refined?'../herbalist.spriteforge':'../../character-profile-motion-pro/arm-study/turntable.spriteforge',import.meta.url))),proof.sourceHash)
+ assert.equal(sha(readFileSync(new URL(micro?'../side-refinement/herbalist.spriteforge':refined?'../herbalist.spriteforge':'../../character-profile-motion-pro/arm-study/turntable.spriteforge',import.meta.url))),proof.sourceHash)
  const asset=(await app.call('asset.inspect',{projectId,assetId})).result.asset
  const args={projectId,assetId,tags:[asset.frames[0].tag||'Idle'],columns:1}
  const sdk=await app.call('character.export_direction_set',args);assert.ok(sdk.ok,sdk.error?.message)
@@ -37,5 +37,5 @@ try{
  server=await testServer(db);const http=await fetch(server.url+'/api/call',{method:'POST',headers:{'content-type':'application/json',connection:'close'},body:JSON.stringify({tool:'character.export_direction_set',args})});assert.equal(http.status,200);compare((await http.json()).result)
  await client.connect(new StdioClientTransport({command:process.execPath,args:['mcp.js','--compact','--lean'],env}));const {projectId:pid,...rest}=args,m=await client.callTool({name:'system.invoke',arguments:{tool:'character.export_direction_set',projectId:pid,args:rest}});assert.ok(m.structuredContent.ok);compare(m.structuredContent.result)
  assert.deepEqual(read('herbalist.spriteforge'),src)
- console.log(JSON.stringify({candidate:refined?'B':'V7',nativeCanvas:[32,32],directions:meta.directions,frames:8,bonesPerView:16,layersPerView:16,anchor:[16,29],sourceUnchanged:true,sourceAndBaselineRenderExact:true,solvedJointsExact:true,sdkCliRestMcpExact:true,sha256:sha(z['sheet.png'])},null,2))
+ console.log(JSON.stringify({candidate:micro?'C':refined?'B':'V7',nativeCanvas:[32,32],directions:meta.directions,frames:8,bonesPerView:16,layersPerView:16,anchor:[16,29],sourceUnchanged:true,sourceAndBaselineRenderExact:true,solvedJointsExact:true,sdkCliRestMcpExact:true,sha256:sha(z['sheet.png'])},null,2))
 }finally{await client.close();await server?.stop();app.close();rmSync(tmp,{recursive:true,force:true,maxRetries:5,retryDelay:50})}
