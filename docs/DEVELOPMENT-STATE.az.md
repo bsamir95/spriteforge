@@ -296,3 +296,5 @@ Audit edilən əvvəlki `ae2dcf0`; beş branch və 133 commit faktiki GitHub mai
 ## Dec25 — Optional Python Analysis pilotu
 
 Audit `work/release-integrity-pro` `acc1117f269bf7b49acfa4e507909f80fdbc45c7` ayrıca saxlanılıb; ondan `work/optional-python-analysis-pro` yaradılıb. İstəyə bağlı `SPRITEFORGE_PYTHON_ANALYSIS=1` lokal OpenCV/NumPy worker (Python 3.12.16), core Node.js default dəyişməz. Read-only `python_analysis.health/inspect`, native frame SHA, kontur/connected components, holes/perimeter/bounds/centroid/alpha/palette, frame IoU/baseline; max 512px, 8 frame, 1MP ümumi, 5s bounded subprocess, no shell/URL/model/secret. Actual ring fixture + 32px native herbalist walk (8 frame, 21 rəng, baseline 28–29px), SDK/CLI/REST/MCP identical, actual EN1440/AZ390 browser, missing Python fail-safe, clean installed package and default quick start. Bax `docs/PYTHON-ANALYSIS.az.md`. No automatic ML, install or push; real Windows/macOS Python ayrıca yoxlanmalıdır.
+
+Optional Python Analysis tam reqressiya: **805 total / 804 pass / 0 fail / 1 əvvəlki optional skip**.
