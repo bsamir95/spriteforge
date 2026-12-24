@@ -6,10 +6,10 @@ import {chromium} from 'playwright'
 import {studio} from '../sdk.js'
 import {decode} from '../core/raster.js'
 import {testServer} from './test-server.js'
-const profileName=process.env.SF_BALANCED_BODY_PROFILE,artDirection=['1','B','C'].includes(process.env.SF_ART_DIRECTION_PROFILE)
-const fixture=artDirection?('sample/character-art-direction-pro'+(process.env.SF_ART_DIRECTION_PROFILE==='B'?'/side-refinement':process.env.SF_ART_DIRECTION_PROFILE==='C'?'/side-refinement/occlusion-study':'')):profileName?'sample/character-balanced-body-pro':process.env.SF_CHARACTER_ART_FIXTURE??'sample/character-animation-original-pro/art',out=resolve(process.argv[2]??'output/original-character-browser')
+const profileName=process.env.SF_BALANCED_BODY_PROFILE,artDirection=['1','B','C','rig'].includes(process.env.SF_ART_DIRECTION_PROFILE),rigProof=process.env.SF_ART_DIRECTION_PROFILE==='rig'
+const fixture=rigProof?'sample/character-dimensional-rig-pro/native-skin':artDirection?('sample/character-art-direction-pro'+(process.env.SF_ART_DIRECTION_PROFILE==='B'?'/side-refinement':process.env.SF_ART_DIRECTION_PROFILE==='C'?'/side-refinement/occlusion-study':'')):profileName?'sample/character-balanced-body-pro':process.env.SF_CHARACTER_ART_FIXTURE??'sample/character-animation-original-pro/art',out=resolve(process.argv[2]??'output/original-character-browser')
 await mkdir(out,{recursive:true})
-const source=await readFile(join(fixture,artDirection?'herbalist.spriteforge':profileName?'balanced-body-pro.spriteforge':'worker-original.spriteforge'))
+const source=await readFile(join(fixture,rigProof?'canonical-skin.spriteforge':artDirection?'herbalist.spriteforge':profileName?'balanced-body-pro.spriteforge':'worker-original.spriteforge'))
 const raw=JSON.parse(await readFile(join(fixture,'proof.json'),'utf8')),profile=profileName?raw.profiles.find(p=>p.id===profileName):null
 if(profileName)assert.ok(profile,'Unknown native body profile')
 const directions=['down','left','right','up']
@@ -123,7 +123,7 @@ try{
    assert.equal((await api('workspace.inspect')).version,stateBefore.version)
    for(const [dir,id] of Object.entries(proof.assets))assert.deepEqual((await render(id)).data,expected[dir].data)
    assert.deepEqual(errors,[])
-   report.push({nativeCanvas:[nativeW,nativeH],profile:artDirection?'herbalist-32x32-'+process.env.SF_ART_DIRECTION_PROFILE:profileName??'original-worker',width,locale:az?'az':'en',distinctViews:4,editableLayersPerView:proof.metrics.down.layers.length,source:'SDK-authored original art, UI constructor imported editable original project (not new UI drawing)',sourcePixelsExact:true,sdkPreviewExact:true,createRevision:1,reviewInvalidated:true,manualPixelChange:changed,manualFrame:stroke.args.frame,frameDurations:editedAsset.frames.map(f=>f.duration),previewBoardDuration:end,previewNoWrite:true,captionFrameExact:true,oneUndo:true,dialogOverflow,boardOverflow,uiDocumentOverflow:await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)})
+   report.push({nativeCanvas:[nativeW,nativeH],profile:rigProof?'canonical-32x32-rig-fit':artDirection?'herbalist-32x32-'+process.env.SF_ART_DIRECTION_PROFILE:profileName??'original-worker',width,locale:az?'az':'en',distinctViews:4,editableLayersPerView:proof.metrics.down.layers.length,source:'SDK-authored original art, UI constructor imported editable original project (not new UI drawing)',sourcePixelsExact:true,sdkPreviewExact:true,createRevision:1,reviewInvalidated:true,manualPixelChange:changed,manualFrame:stroke.args.frame,frameDurations:editedAsset.frames.map(f=>f.duration),previewBoardDuration:end,previewNoWrite:true,captionFrameExact:true,oneUndo:true,dialogOverflow,boardOverflow,uiDocumentOverflow:await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)})
   }finally{await page.close();await sdk.close();await server.stop()}
  }
  await writeFile(join(out,'report.json'),JSON.stringify(report,null,2)+'\n')

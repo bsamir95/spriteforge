@@ -1,0 +1,37 @@
+{
+  "sourceHash": "5e05ebcd3c52503c0c6b950ba831b5de5759dd38f833f46e74adbe543a1f3fd6",
+  "sourceUnchanged": true,
+  "assetId": "b41b873e-f59",
+  "direction": "left",
+  "physicalPose": "left elbow 45°",
+  "nativeAlias": "near-hand",
+  "handBefore": [
+    15,
+    25
+  ],
+  "nativeHandTarget": [
+    12,
+    24
+  ],
+  "actualHand": [
+    12,
+    24
+  ],
+  "allProjectedJointsExact": true,
+  "nativeChangedLayers": [
+    "Far boot",
+    "Near thigh",
+    "Torso",
+    "Near hand",
+    "Near forearm"
+  ],
+  "neutralHash": "d677930d12b65fcbef7bc97af7ab71d9cf32170468ec6b5b9df83b4727fbfbb0",
+  "posedHash": "b238905b00cf078dae5241b1a39d6ceb0e9f6ddee6bb0b24a253c5a7eac6797c",
+  "projectHash": "39bb6cfc33c690cd0e8611fb22299c4165a88e593c8586db1e977d3802a13107",
+  "portableReopenExact": true,
+  "connectedComponents": [
+    188
+  ],
+  "outsidePixels": [],
+  "limitation": "Manual projected FK target and native redraw of a single pose, not automatic 3D rig deformation or a playback clip."
+}

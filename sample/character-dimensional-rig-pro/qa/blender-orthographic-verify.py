@@ -4,7 +4,7 @@ Run: blender -b --python this.py -- canonical-rig.json output-directory
 """
 import bpy, json, math, sys
 from pathlib import Path
-from mathutils import Vector
+from mathutils import Vector, Quaternion
 from bpy_extras.object_utils import world_to_camera_view
 from math import sin,cos,radians
 args=sys.argv[sys.argv.index("--")+1:]
@@ -79,8 +79,23 @@ for i,d in enumerate(dirs):
   record['joints'][j['id']]=check(arm.matrix_world@local,j['position'])
  for v in landmarks: record['landmarks'][v['id']]=check(marks[v['id']].matrix_world.translation,v['position'])
  results[d]=record
+# Independent physical elbow bend: left-hand bone spans elbow→wrist.
+# Rotate quaternion about the canonical sagittal world axis; verify Blender
+# actual pose tail in all camera directions, not a translated point.
+arm.rotation_euler=(0,0,0);bpy.context.view_layer.update()
+hand=arm.pose.bones['left-hand']
+local_axis=hand.bone.matrix_local.to_quaternion().inverted()@Vector((1,0,0))
+hand.rotation_mode='QUATERNION';hand.rotation_quaternion=Quaternion(local_axis,radians(45))
+E=ids['left-forearm']['position'];H=ids['left-hand']['position']
+dx,dy,dz=[H[i]-E[i] for i in range(3)];t=radians(45)
+posed=[E[0]+dx,E[1]+dy*cos(t)-dz*sin(t),E[2]+dy*sin(t)+dz*cos(t)]
+pose_results={}
+for i,d in enumerate(dirs):
+ yaw=radians(i*45);arm.rotation_euler=(0,0,yaw);bpy.context.view_layer.update()
+ pose_results[d]=check(arm.matrix_world@hand.tail,posed)
+hand.rotation_quaternion=Quaternion((1,0,0,0))
 arm.rotation_euler=(0,0,0);bpy.context.view_layer.update()
 bpy.ops.wm.save_as_mainfile(filepath=str((out/'canonical-rig-guide.blend').resolve()),compress=True)
-report={'blenderVersion':bpy.app.version_string,'actualBones':len(ad.bones),'camera':'orthographic','canvas':[w,h],'testedViews':len(results),'jointSamples':len(joints)*len(results),'landmarkSamples':len(landmarks)*len(results),'maxErrorPixels':max_error,'records':results}
+report={'blenderVersion':bpy.app.version_string,'actualBones':len(ad.bones),'camera':'orthographic','canvas':[w,h],'testedViews':len(results),'jointSamples':len(joints)*len(results),'landmarkSamples':len(landmarks)*len(results),'maxErrorPixels':max_error,'records':results,'actualPhysicalLeftElbowBend45':pose_results}
 (out/'blender-projection-proof.json').write_text(json.dumps(report,indent=2)+'\n')
 print('PASS actual Blender',len(ad.bones), 'bones',len(results),'views, max projection error',max_error)

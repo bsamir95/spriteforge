@@ -1,0 +1,39 @@
+{
+  "candidate": "canonical 3D projection skin diagnostic",
+  "nativeCanvas": [
+    32,
+    32
+  ],
+  "directions": [
+    "down",
+    "left",
+    "right",
+    "up",
+    "down-left",
+    "down-right",
+    "up-left",
+    "up-right"
+  ],
+  "frames": 8,
+  "bonesPerView": 16,
+  "layersPerView": 16,
+  "anchor": [
+    16,
+    29
+  ],
+  "eyeCountByDirection": {
+    "down": 2,
+    "left": 1,
+    "right": 1,
+    "up": 0,
+    "down-left": 2,
+    "down-right": 2,
+    "up-left": 0,
+    "up-right": 0
+  },
+  "sourceUnchanged": true,
+  "sourceAndBaselineRenderExact": true,
+  "solvedJointsExact": true,
+  "sdkCliRestMcpExact": true,
+  "sha256": "3c1665a0d5647e2f24fe220833c3460c9ea53db39cd9f0314d9b8e1737a4a8c4"
+}

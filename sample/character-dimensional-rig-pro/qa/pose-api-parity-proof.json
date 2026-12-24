@@ -1,0 +1,87 @@
+{
+  "pose": "physical left elbow flex",
+  "views": [
+    {
+      "direction": "down",
+      "physicalJoint": "left-hand",
+      "alias": "near-hand",
+      "solvedNative": [
+        23,
+        23
+      ],
+      "joints": 16
+    },
+    {
+      "direction": "down-right",
+      "physicalJoint": "left-hand",
+      "alias": "far-hand",
+      "solvedNative": [
+        24,
+        20
+      ],
+      "joints": 16
+    },
+    {
+      "direction": "right",
+      "physicalJoint": "left-hand",
+      "alias": "far-hand",
+      "solvedNative": [
+        20,
+        17
+      ],
+      "joints": 16
+    },
+    {
+      "direction": "up-right",
+      "physicalJoint": "left-hand",
+      "alias": "far-hand",
+      "solvedNative": [
+        14,
+        17
+      ],
+      "joints": 16
+    },
+    {
+      "direction": "up",
+      "physicalJoint": "left-hand",
+      "alias": "near-hand",
+      "solvedNative": [
+        9,
+        18
+      ],
+      "joints": 16
+    },
+    {
+      "direction": "up-left",
+      "physicalJoint": "left-hand",
+      "alias": "near-hand",
+      "solvedNative": [
+        8,
+        21
+      ],
+      "joints": 16
+    },
+    {
+      "direction": "left",
+      "physicalJoint": "left-hand",
+      "alias": "near-hand",
+      "solvedNative": [
+        12,
+        24
+      ],
+      "joints": 16
+    },
+    {
+      "direction": "down-left",
+      "physicalJoint": "left-hand",
+      "alias": "near-hand",
+      "solvedNative": [
+        18,
+        24
+      ],
+      "joints": 16
+    }
+  ],
+  "allSdkCliRestMcpPoseExact": true,
+  "sourceUnchanged": true
+}
