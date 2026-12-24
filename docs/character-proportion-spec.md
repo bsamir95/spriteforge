@@ -58,3 +58,21 @@ Bu, bizim seçilmiş dövr və adlandırma şablonumuzdur, digər 4/6 kadr dövr
 ## 5. Qəbul və sərhədlər
 
 Rəsmin təmizliyi, çəki transferi, ayağın dayaq/swing oxunaqlılığı, baş və qol təbiiliyi, dövr keçidi, dünya miqyası və material/üslub ayrıca qiymətləndirilsin. Kadrların bağlı olması, eyni RGB və QA keçməsi yalnız texniki qəbul sübutudur. Baş və ayaq xətti sərt rəqəm hədəfinə çatmaq üçün insan siluetini pisləşdirmə. Bədii 8.5 hədəfi yalnız real vizual baxışla; zəif nəticəni gizlətmə və uydurma bal vermə. Yalnız təsdiqlənmiş pilotdan sonra əlavə animasiya növlərinə keç.
+
+## 6. 24 dekabr — tile-relative balanslı insan profilləri (owner correction)
+
+V5-də birayaqlı qısa görünüşü düzəltmək üçün ayaqlar uzadıldı, amma istifadəçi bütöv bədən balansını haqlı olaraq rədd etdi. Ayaq hündürlüyünü maksimum artırmaq qəbul meyarı deyil. Yeni istinad [Slynyrd Pixelblog 55 — Top Down Character Animation](https://www.slynyrd.com/blog/2025/3/24/pixelblog-55-top-down-character-animation): ayrı istiqamətlərin anatomiyasını bir səhnədə müqayisə et, sonra dairəvi turntable ilə bütün bədəni yoxla. Qol/ayaq qalınlığı və həcmi, başın xüsusiyyəti, çiyin pivotu və siluet fazalar arasında uyğun qalsın. Bu, əvvəlki 32px pilot üçün sərt 1–2px en fərqini universal etməməyi daha vacib edir.
+
+**Tile unit canvas footprint-dir; insanın kvadrat və ya düzbucaqlı olması deyil.** 16px tile pilotu:
+
+| Profil | Native canvas | Başlanğıc bədii istiqamət |
+| --- | --- | --- |
+| 1×1 | 16×16 | Sıx, stilizə olunmuş kiçik humanoid; baş rahat oxunsun, qollar və ayaqlar forma kimi qalmalıdır. |
+| 1×2 | 16×32 | Hündür, lakin balanslı dar insan; 1×1-i vertikal dartmaq olmaz. Təbii baş, çiyin, bel, bud, baldır, ayaq və əl. |
+| 2×2 | 32×32 | Geniş canvas, orijinal native detallı insan və fərqli bədən tipləri. İri canvas avtomatik iri baş, uzun ayaq və ya 2× upscale demək deyil. |
+
+Hər profil üçün `tileSize`, `footprint`, native canvas, görünən siluet, layihə perspektivi, material palette, integer native pivot/ground anchor, eyni anatomik layer role-ları, hər istiqamətin head/neck/shoulder/elbow/hand/hip/knee/ankle koordinatları, bədən profili və variant parametrləri qeyd edilməlidir. Bütün istiqamətlər eyni canvas və immutable identity saxlayır. Neutral bədən üçün baş-gövdə-ayaq: profilə görə balanslı regional həcm, sabit qol/ayaq qalınlığı, hamar native pixel clusters. Ölçülərin hər biri öz 1:1 rəsmi olmalıdır, 16px-dən 32px-ə pixel böyütmə yeni detailed Sprite deyil. Fərqli ölçü və bədən tipli istifadəçinin rig-i export/animasiya üçün ayrıca native rebind tələb edə bilər.
+
+Mövcud `character.preview_direction_set/create_direction_set` hər set-in eyni ölçülü 4/8 istiqamətini bağlayır; `skeleton.reuse` yalnız eyni canvas qəbul edir. `character.retarget_dimensions_set` eyni cell-də raster retarget edir, yeni 1×1/1×2/2×2 native model yaratmır. Ona görə müxtəlif ölçülər üçün ümumi schema və draw primitives, native hər profile rig, ortaq **məna səviyyəli fazalar** (contact/down/passing/swing) seçilməlidir. 24px/s tək ölçülü pilot məhdudiyyətidir; hər profilin addım uzunluğu və oyun miqyası öz native vahidində ölçülür. Bir asset-i ölçüsünü dəyişdirib digər profil kimi təqdim etmə.
+
+**Yeni iş ardıcıllığı:** (1) yalnız balanslı neytral maneken + sadə geyimli dörd view və native turntable, (2) eyni profile fərqli kişi/qadın/lean-stocky və geyim variantı, (3) explicit native rig/rest pivots, (4) real motion phase at one profile, (5) ikinci profile eyni məna fazasını yenidən qurub hərəkət və render test, (6) dörd/sonra səkkiz direction, idle/walk/run/iş klipləri yalnız bədən vizual qəbulundan sonra. Neytral forma razılaşdırılmadan 104 frame redraw etmək olmaz. QA ölçü və pivotun texniki davamlılığını yoxlayır; insan siluetinin vizual qəbulunu avtomatik pro elan etmir.
