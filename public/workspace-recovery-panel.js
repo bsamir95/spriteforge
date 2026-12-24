@@ -22,6 +22,7 @@ export function openWorkspaceRecovery({ dialog, esc, switchProject, toast }) {
       '<p class="muted" id="workspace-recovery-date"></p>' +
       '<label class="control">' + esc(t('Name for recovered copy')) + '<input name="copyName" type="text" maxlength="96" disabled></label></div>',
     '<p class="muted">' + esc(t('64 MiB workspace limit. A project that exceeds the editable-project size limit cannot be copied in the browser.')) + '</p>',
+    '<p class="muted">' + esc(t('For larger workspaces or full-history recovery, use the local CLI. No history is deleted.')) + ' <code>workspace-backup</code> / <code>workspace-restore</code>.</p>',
     '<p role="status" id="workspace-recovery-status"></p>',
   ].join(''), 'Inspect backup', async ({ workspace, source, copyName }) => {
     if (workspace.size > backupLimit) throw Error(t('Workspace backup exceeds the 64 MiB browser limit'))

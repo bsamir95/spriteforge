@@ -5,14 +5,29 @@ const [name, args = '{}', out] = process.argv.slice(2)
 try {
   if (name === 'make') (await import('./core/quick.js')).quick()
   else if (name === 'serve') await import('./server.js')
+  else if (name === 'workspace-backup' || name === 'workspace-restore') {
+    const { copyWorkspaceFile } = await import('./core/workspace-disk-copy.js')
+    const { defaultPath } = await import('./core/store.js')
+    const tail = process.argv.slice(3)
+    const restoring = name === 'workspace-restore'
+    if (restoring ? tail.length !== 2 : tail.length < 1 || tail.length > 2 || (tail.length === 2 && tail[1] !== '--compact'))
+      throw Error(restoring ? 'Usage: workspace-restore <backup.sqlite> <new-workspace.sqlite>' : 'Usage: workspace-backup <new-backup.sqlite> [--compact] (source: SPRITEFORGE_DB)')
+    const result = await copyWorkspaceFile(restoring ? tail[0] : defaultPath, restoring ? tail[1] : tail[0], { restore: restoring, compact: !restoring && tail[1] === '--compact' })
+    console.log(JSON.stringify({ ok: true, result }, null, 2))
+  }
   else if (!name || name === 'list')
     console.log(
       list()
         .map((t) => t.name)
         .join('\n'),
     )
-  else if (name === 'help')
-    console.log(JSON.stringify(list().find((t) => t.name === args) || list(), null, 2))
+  else if (name === 'help') {
+    const local = {
+      'workspace-backup': 'workspace-backup <new-backup.sqlite> [--compact] (source: SPRITEFORGE_DB)',
+      'workspace-restore': 'workspace-restore <backup.sqlite> <new-workspace.sqlite>',
+    }
+    console.log(JSON.stringify(local[args] ? { name:args, usage:local[args] } : list().find((t) => t.name === args) || list(), null, 2))
+  }
   else {
     let params = JSON.parse(args === '-' ? readFileSync(0, 'utf8') : args)
     let r = await new Engine().execute(name, params)

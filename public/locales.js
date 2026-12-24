@@ -2662,6 +2662,7 @@ export const translations = {
   "Name for recovered copy": ["Bərpa edilmiş nüsxənin adı", "Имя восстановленной копии"],
   "64 MiB workspace limit. A project that exceeds the editable-project size limit cannot be copied in the browser.": ["Ehtiyat nüsxə limiti 64 MiB-dir. Redaktə edilə bilən layihə faylı limitini aşan layihə brauzerdə kopyalana bilmir.", "Резервная копия ограничена 64 МиБ. Проект, превышающий лимит редактируемого файла, нельзя скопировать в браузере."],
   "Inspect backup": ["Ehtiyat nüsxəni yoxla", "Проверить резервную копию"],
+  "For larger workspaces or full-history recovery, use the local CLI. No history is deleted.": ["Daha böyük iş sahələri və ya bütün tarixçənin bərpası üçün yerli CLI-dən istifadə edin. Heç bir tarixçə silinmir.", "Для больших рабочих пространств или восстановления полной истории используйте локальный CLI. История не удаляется."],
   "Workspace backup exceeds the 64 MiB browser limit": ["Ehtiyat nüsxə brauzerin 64 MiB limitini aşır", "Резервная копия превышает браузерный лимит в 64 МиБ"],
   "Project recovered as a new copy": ["Layihə yeni nüsxə kimi bərpa edildi", "Проект восстановлен как новая копия"],
   "Recover as new project": ["Yeni layihə kimi bərpa et", "Восстановить как новый проект"],

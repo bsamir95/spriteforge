@@ -23,6 +23,9 @@ export default async (page, url) => {
   await api('project.create', { name: 'Another saved project' })
   await page.goto(url)
   await open()
+  await dialog.getByText('For larger workspaces or full-history recovery, use the local CLI. No history is deleted.', { exact: false }).waitFor()
+  await dialog.getByText('workspace-backup', { exact: true }).waitFor()
+  await dialog.getByText('workspace-restore', { exact: true }).waitFor()
   const downloaded = page.waitForEvent('download')
   await button('Download workspace backup').click()
   const saved = await downloaded
