@@ -24,8 +24,21 @@ function run(name,command,args,{test=false,timeout=240000}={}){
   return writeFile(join(out,result.log),log)
 }
 await run('python-health',python,['-c','import numpy, cv2; print(numpy.__version__, cv2.__version__)'])
-const files=(await readdir('tests')).filter(f=>/^(?:reference-|pixel-grid-|material-(?:relief|mask)|optional-python-analysis|python-).*\.test\.js$/.test(f)).sort().map(f=>'tests/'+f)
+const files=(await readdir('tests')).filter(f=>/^(?:reference-|pixel-grid-|material-(?:relief|mask|sample)|optional-python-analysis|python-).*\.test\.js$/.test(f)).sort().map(f=>'tests/'+f)
 if(cases[0].ok) await run('independent-pixel-evidence',python,['scripts/reference-06-readiness/verify-native-evidence.py',join(out,'independent-pixel-evidence.json')])
+if(cases[0].ok){
+  for(const [name,source] of [['heldout-materials','sample/reference-06-workflow/heldout-materials'],['seed-cap-stress','sample/reference-06-workflow/seed-cap-stress']]){
+    const replay=join(out,name)
+    await run(name+'-replay',process.execPath,['scripts/reference-06-workflow/disconnected-holdout.js',source,replay])
+    if(cases.at(-1).ok){
+      await run(name+'-opencv',python,['scripts/reference-06-workflow/verify-disconnected-holdout.py',replay])
+      await run(name+'-layer-runtime',process.execPath,['scripts/reference-06-workflow/verify-isolated-layers.js',replay,join(replay,'python-layer-runtime-proof.json')])
+    }
+  }
+  const greenhouse=join(out,'greenhouse-upper-bound')
+  await run('greenhouse-upper-bound-replay',process.execPath,['scripts/reference-06-workflow/greenhouse-connected-upper-bound.js',greenhouse])
+  if(cases.at(-1).ok)await run('greenhouse-upper-bound-opencv',python,['scripts/reference-06-workflow/verify-greenhouse-upper-bound.py',greenhouse])
+}
 if(cases[0].ok) await run('native-and-optional-python',process.execPath,['--test','--test-reporter=tap',...files],{test:true,timeout:360000})
 const browsers=[
   'check-reference-studio-flow',
@@ -39,6 +52,9 @@ const browsers=[
   'check-reference-vision-refinement-browser',
   'check-native-region-volume-browser',
   'check-material-mask-plane-browser',
+  'check-disconnected-segmentation-browser',
+  'check-reference-quick-start-browser',
+  'check-python-analysis-browser',
 ]
 process.env.SPRITEFORGE_FLOW_SCREENSHOTS=join(out,'check-reference-studio-flow')
 for(const name of browsers) await run(name,process.execPath,['scripts/'+name+'.js',join(out,name)])

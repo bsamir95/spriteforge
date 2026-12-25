@@ -1,0 +1,133 @@
+{
+  "scope": "Known greenhouse only; truth-assisted oracle upper bound",
+  "numpy": "2.5.5",
+  "opencv": "5.1.0",
+  "components": 142,
+  "listed": 128,
+  "omittedPurePixels": 14,
+  "rankedReviewBudgets": [
+    {
+      "criterion": "aggregate85",
+      "reviewedCandidates": 17,
+      "approvedClicks": 17,
+      "ids": [
+        "a3ea5d09acaff82064833f990995dc9d82c57e6589b81219171409362e11ec51",
+        "37815d7efdbb44ad0333aa3b87abb4be94b6af42c12e1c7a644b7249de380eeb",
+        "32ba8e66d804ade8d3380f7b690d2eebcd61eeb6d87e0cf81fe1c1031d9d582c",
+        "7d971f6ae19e30a6e0c422b5d9fcc445b09329658a6f720f2f58f69ba425969a",
+        "20fa97e2d53a8a4a3d920122af4f2f0432831c7625aaca30c1af80125107c3c1",
+        "ffcfab4ad04d86b4c94291c27003f5956dbf4da176e9271aaae9d4fbe91c0e06",
+        "b81be2ddf5e03ab2fba339ee29de6611d7658450a380ca61e00939c176c0cec9",
+        "0e0c830b3ba7d13c24c3e7b7f854d57e52003d7638e2e3b97660a1e4971c5402",
+        "82f8da889be4b9526ae77b4b5b36538f0437834f6235291f800e2b53b7622225",
+        "6065a94f2de2ce09f86bc955edaf15b9b018f498f0940c4db2f26a39d9425e63",
+        "e074c0f6593f9363e2341c6239b00a1fea4791b7ec8b76d3f3328e164a09d8b6",
+        "3ca221f4be35ba5ef944a774e906196e91325b7f29b48d2b1bedae7dc58e636e",
+        "5c85fddea5d94be46ee377b6efec0d0851ac04b4e4f00966dd24c5009ab2868a",
+        "7619b47e642d8bf77b9aa1be52a3e70f3b40188148f096232f1154f80dd04b5f",
+        "0ea118278e4c3677a8a5afdbb874defbf16e7a293005f22e82ab07f2abcfcaf0",
+        "6ea52fe27e5981926812a25514bdeb3ca06e8d1175bf32c3d8577d9efef9a205",
+        "24915124224b104313abc36c107b0dc58b885f5ed1cc23a15142e4e5d0974fd6"
+      ],
+      "metrics": [
+        {
+          "tp": 1882,
+          "fp": 0,
+          "fn": 248,
+          "precision": 1,
+          "coverage": 0.8835680751173709
+        },
+        {
+          "tp": 892,
+          "fp": 0,
+          "fn": 201,
+          "precision": 1,
+          "coverage": 0.8161024702653248
+        }
+      ],
+      "total": {
+        "tp": 2774,
+        "fp": 0,
+        "fn": 449,
+        "precision": 1,
+        "coverage": 0.8606887992553521
+      }
+    },
+    {
+      "criterion": "eachMaterial85",
+      "reviewedCandidates": 22,
+      "approvedClicks": 22,
+      "ids": [
+        "a3ea5d09acaff82064833f990995dc9d82c57e6589b81219171409362e11ec51",
+        "37815d7efdbb44ad0333aa3b87abb4be94b6af42c12e1c7a644b7249de380eeb",
+        "32ba8e66d804ade8d3380f7b690d2eebcd61eeb6d87e0cf81fe1c1031d9d582c",
+        "7d971f6ae19e30a6e0c422b5d9fcc445b09329658a6f720f2f58f69ba425969a",
+        "20fa97e2d53a8a4a3d920122af4f2f0432831c7625aaca30c1af80125107c3c1",
+        "ffcfab4ad04d86b4c94291c27003f5956dbf4da176e9271aaae9d4fbe91c0e06",
+        "b81be2ddf5e03ab2fba339ee29de6611d7658450a380ca61e00939c176c0cec9",
+        "0e0c830b3ba7d13c24c3e7b7f854d57e52003d7638e2e3b97660a1e4971c5402",
+        "82f8da889be4b9526ae77b4b5b36538f0437834f6235291f800e2b53b7622225",
+        "6065a94f2de2ce09f86bc955edaf15b9b018f498f0940c4db2f26a39d9425e63",
+        "e074c0f6593f9363e2341c6239b00a1fea4791b7ec8b76d3f3328e164a09d8b6",
+        "3ca221f4be35ba5ef944a774e906196e91325b7f29b48d2b1bedae7dc58e636e",
+        "5c85fddea5d94be46ee377b6efec0d0851ac04b4e4f00966dd24c5009ab2868a",
+        "7619b47e642d8bf77b9aa1be52a3e70f3b40188148f096232f1154f80dd04b5f",
+        "0ea118278e4c3677a8a5afdbb874defbf16e7a293005f22e82ab07f2abcfcaf0",
+        "6ea52fe27e5981926812a25514bdeb3ca06e8d1175bf32c3d8577d9efef9a205",
+        "24915124224b104313abc36c107b0dc58b885f5ed1cc23a15142e4e5d0974fd6",
+        "2df41307641e119fd3c348b759730c6d0f16a34489d8fd8ab4886aad1a399754",
+        "3e28b23fe35ca26894fc50800a63ddfda3015073d07c394d6c0f90e674c5da06",
+        "9f27d816a5e967a5e65607dae36872764d6c1b09bea327d7071d640ffed24f68",
+        "7a02c55ad7867868ca9f543db516476a7e412e1461a989f71486672faad28494",
+        "a5cb97299d18213262d9a25c2b6d6c84aefc44261e1cea55a1104780849e58ed"
+      ],
+      "metrics": [
+        {
+          "tp": 1987,
+          "fp": 0,
+          "fn": 143,
+          "precision": 1,
+          "coverage": 0.9328638497652583
+        },
+        {
+          "tp": 949,
+          "fp": 0,
+          "fn": 144,
+          "precision": 1,
+          "coverage": 0.868252516010979
+        }
+      ],
+      "total": {
+        "tp": 2936,
+        "fp": 0,
+        "fn": 287,
+        "precision": 1,
+        "coverage": 0.910952528699969
+      }
+    }
+  ],
+  "total": {
+    "strict": {
+      "tp": 1174,
+      "fp": 0,
+      "fn": 2049,
+      "precision": 1,
+      "coverage": 0.3642569035060503
+    },
+    "oracleReviewed": {
+      "tp": 3209,
+      "fp": 0,
+      "fn": 14,
+      "precision": 1,
+      "coverage": 0.9956562209121936
+    },
+    "oracleUncapped": {
+      "tp": 3223,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "coverage": 1
+    }
+  },
+  "exactNativeMasks": true
+}

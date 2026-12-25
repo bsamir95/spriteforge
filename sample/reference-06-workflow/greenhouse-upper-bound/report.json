@@ -1,0 +1,3920 @@
+{
+  "scope": "Known prior greenhouse only. Truth-assisted ORACLE upper bound, NOT blind or actual human-review performance. Candidate clicks counted but user evaluation unmeasured.",
+  "sourceSha256": "65f4a74a297321fd63e5832c4907cbddd693f9ea871caebade51c2a891d16890",
+  "seedMarks": 12,
+  "candidateClicks": 128,
+  "candidatesListed": 128,
+  "totalCandidates": 142,
+  "omittedCandidates": 14,
+  "omittedPurePixels": 14,
+  "rejectedMixedComponents": 0,
+  "selectedIds": [
+    "a3ea5d09acaff82064833f990995dc9d82c57e6589b81219171409362e11ec51",
+    "37815d7efdbb44ad0333aa3b87abb4be94b6af42c12e1c7a644b7249de380eeb",
+    "32ba8e66d804ade8d3380f7b690d2eebcd61eeb6d87e0cf81fe1c1031d9d582c",
+    "7d971f6ae19e30a6e0c422b5d9fcc445b09329658a6f720f2f58f69ba425969a",
+    "20fa97e2d53a8a4a3d920122af4f2f0432831c7625aaca30c1af80125107c3c1",
+    "ffcfab4ad04d86b4c94291c27003f5956dbf4da176e9271aaae9d4fbe91c0e06",
+    "b81be2ddf5e03ab2fba339ee29de6611d7658450a380ca61e00939c176c0cec9",
+    "0e0c830b3ba7d13c24c3e7b7f854d57e52003d7638e2e3b97660a1e4971c5402",
+    "82f8da889be4b9526ae77b4b5b36538f0437834f6235291f800e2b53b7622225",
+    "6065a94f2de2ce09f86bc955edaf15b9b018f498f0940c4db2f26a39d9425e63",
+    "e074c0f6593f9363e2341c6239b00a1fea4791b7ec8b76d3f3328e164a09d8b6",
+    "3ca221f4be35ba5ef944a774e906196e91325b7f29b48d2b1bedae7dc58e636e",
+    "5c85fddea5d94be46ee377b6efec0d0851ac04b4e4f00966dd24c5009ab2868a",
+    "7619b47e642d8bf77b9aa1be52a3e70f3b40188148f096232f1154f80dd04b5f",
+    "0ea118278e4c3677a8a5afdbb874defbf16e7a293005f22e82ab07f2abcfcaf0",
+    "6ea52fe27e5981926812a25514bdeb3ca06e8d1175bf32c3d8577d9efef9a205",
+    "24915124224b104313abc36c107b0dc58b885f5ed1cc23a15142e4e5d0974fd6",
+    "2df41307641e119fd3c348b759730c6d0f16a34489d8fd8ab4886aad1a399754",
+    "3e28b23fe35ca26894fc50800a63ddfda3015073d07c394d6c0f90e674c5da06",
+    "9f27d816a5e967a5e65607dae36872764d6c1b09bea327d7071d640ffed24f68",
+    "7a02c55ad7867868ca9f543db516476a7e412e1461a989f71486672faad28494",
+    "a5cb97299d18213262d9a25c2b6d6c84aefc44261e1cea55a1104780849e58ed",
+    "6f08f9ce2742fdae0a6f6bf8eeb40e9ddcd382043f79aa05aa5e2ab3f0ff95d8",
+    "43ab386166268e1e6c9ef2a745de6b8d7348de6a5e18e61de27afaa300658f4b",
+    "bb25b91ca183d2900c7476ff5bfb347f0c7bcdd9838e3331eaf70f8a82b2733d",
+    "1e3fe4ebf33553d59a03c34e2c48613c15668a4e7ddecbb47b8be9ecd20331ca",
+    "b6cf8f77c570da13ac306e077a3c9a04904416eaaf867e6603839148c36a4a61",
+    "da7d17d740ad6c0ce730d864698e64850bce4572556dd667691ce97a62476297",
+    "9620474d5d154811a3676a2c11ccbc845fb422378689bf8e45b0bd0ca384691b",
+    "30964f8a44d6085289323365536dbeef44cd74a1708ee009016d648bc37b162e",
+    "740ec18076f7c326ece2edab1da29c60e7f67f8f18b1ae501b6c3c52cfb00ed4",
+    "f2f699e5d8aeeca70a611d939aeac3dae0bf81681a2ac363d7cda05477e538d5",
+    "8e4a64258c3dbf67cea13a1eec5c137a860c2d5322172b34dc996d5c8acc4055",
+    "9b3e7b7d38255b402b77a41506fd23dfa209560c68aa203789c904fdfe2e47e7",
+    "86e9da3928127e3464c967890a64630b20a24fe4ed42d4d6730987fc3bd105b2",
+    "6c8325322a3a8006a6a5ed60da2f093a835872d61ad2211c53b3f5fd65849674",
+    "276f739341affbb74bd3ba8b6e643c4514378762af185b458bfe6b9bfc07c73b",
+    "f22cb0651571ffaed281dee9b69e3fb15b60f2366c9768719c4084e1420b7e30",
+    "ceae75c3a9745397790d67b6c8102898dda37c9f297d291a9dd3d08671d8d62f",
+    "28b32af794eb370599f490f7b0db58b25dc47c4178b9556282f5ebe2de05a8bb",
+    "046042c0a882542927745df9d7b11420a2a876d0d2187dd1e43b2b81aa39a32c",
+    "cff9c8ce78b66c57c2e7f13d9d02086f4b439c1e5d4bc9befcfd5dbd101d6795",
+    "d89afd533d1bcf22d850638a5bc6f643f06892c5144077f6c23fa632ef57da20",
+    "8f9f11a14651ae46f4a12ee7945a530e42b74542864c112f4d30aa3bb0b3b94c",
+    "00ff407667ec3df5b27a198358d72da000952469c7b7805c5f61b12c713d8a9d",
+    "7b531effbf8541ab64071b595e6e72183d3304fb228ce9e01841215394244afc",
+    "d2bb3ed482032087135888e4bae923c83672dbb24383211524b41e39e5c75352",
+    "92f739f73657da480be6e008606a33bcc72b3bb24713f416e6ad8beb5d9cebcd",
+    "fcf34445b001d1712d7c81a5b21430f1fec8baf940e4e708da0cde49d1b0e8d9",
+    "ddd778d3e8e1e295378e51d1b220d71cf27fb173777fe9d004f34793926a6ccc",
+    "fc0afbff4e7a19ac8ae7bf66caae0c926d6bffb905bb50220e69d69d85430a6b",
+    "5a12e7809001e4fea4cf6457f1d978d0daf10eea5b93da8421cfb392fdf396ef",
+    "773059f2aa1e23ddd284e5d168408027dd9116ceff90ab2388de4dcd96800f8b",
+    "00724975322a528ad839a0ff8ececa3aa9f1a978e23df0a4d3fdfa14f5446eb5",
+    "03e8017c6521c9131edc8799c9fd29f206458caffe5de8f3b2860764eccfb99a",
+    "49f794c88281f6857de154ba3a1c780873d8561daf92b4fe203c0d052d070e74",
+    "fa37d63947ea40c805be7c38065a3abef47f614a7c2a4cc83d7f65cac54d7b03",
+    "ed325af66f136c47225587c42ab0cacdf9e5e1cd4eb7dc2a564aa64842ab4cef",
+    "fa4713a8563126c2c77a9c0b4707d49ff201aae6279f9ac8d0df3c4ee743cbd9",
+    "6bab883b6d2ee94e40d1fa197f92c775771fa5e9d045b123ede969c86316606d",
+    "0003629f243ecfddcb12dd70fabecf65b36662768aff20bc52a047d32e3c3223",
+    "1ee49ef1da41d0eed0bb1657ea2e56d01d09a0a5ace9713e1202f8488cf0c171",
+    "d0c1e69eb7f8ed5f6e8cd3e7fb9948d97f9c13291fb39f677c2801aba65fa78f",
+    "bb1572cd38e4eabffa788709796522677e86b1b1fb44f0c59039a60c8ddf4a8c",
+    "8d5a40ddc36ffb097be571fe96640e623f232a9ca4ab18ed1f73061dfb3d465f",
+    "e52df463b454036f84834fd7f3b7e8a792063cba0232bdced89949a9ba5a98cc",
+    "4b71aca213183fc7eda6a6a524e5dd561ed8a13365c152471ce3eda476e0793e",
+    "26dc3b8bd66b624f18f4d6dea3348f09fe4b6cac6c63ad2b9657aa0c44d65712",
+    "c844be37edb91ba084fe3d18ec83867afd6927730cec520a9956ebf156a485e5",
+    "219c62c36cfd12a5b5cf91794aad2a13126c9e1c265408d0806df5f3c97f03d2",
+    "cc477d56a230e54becdf123369bda25caf19ba4a1683115487cbc9e36204fa0e",
+    "f4ca24938f39c0702337fc14a9e16b5d6cab6a0ed9bce3487780aa8453495fd1",
+    "577b1962a4bc0a43b84a24c9267941b8e21da7079cf3d5a91941f98233b2b4a4",
+    "3072f9fb0867e42e6c05819b7f2abb2ce38989210bd7fde1a99745e53671cc0f",
+    "b8e855ef06419ae3e7b7ba6377c82da92873d2918d4c77e3b9a25e47d93c3ff4",
+    "9a8dd538086bc04fcf37a644b26092b2a5cdeaa25694d1e97c91093e36d1446b",
+    "afd8db1cab4f49319b39c45789b5cb12613cdca6711d3afe8ba5feae89c22701",
+    "bac197d57fbb242b0f80ca9759f1bd17b30be6eec5dce16f1cd639ef3a18636b",
+    "a5db61de28b4afff8698e5888cead99c2bbe4b99de5cc55a01554a20f81c6c77",
+    "1fec03e9d0eb72d26e8c725bcf3b7cb2937c693db86e726d891f651dabeab8e2",
+    "191a838563582ee1629617ecb08f45baf9c1d291b4603556bba774945f7a47ff",
+    "3bdb7ed3728b65c2d6ed070e558f7f9ae64fb22507eef8cd26d9f573f191931d",
+    "78234372db5a27350eb9b6dc85b99a879091ffa4744c57b2907a99e89e86bf6a",
+    "2454856b9429ced995be3306bdfe9639592738d4b0daf9d55b2cd8745446b744",
+    "f7c7094afdb29f1c341955f89b99be0a758984216bb9f0cce3e06cc087542fd1",
+    "3c50adda970737643d6cd43d379fc53680044c808567ffd8b7366fbeea17c77f",
+    "f52d1ef71eacea943921dc12c6fcf1ba0b1722d1f0dcf386114ab66219447287",
+    "1ff0a9766761ffd8071ac10060abc1856a357ea8700b4131931676f476e1a747",
+    "1b435f0dfa2b003d6ebb0bff3b0b7b22bebf74074425989353f0a015a8f8926b",
+    "182b87ffaa133bb326cf9528ae40d46dc7b9e9b9f4c7f9799ee6ace9c147c869",
+    "891049f561b0840d5249627600506d8677f11bad807edc3daac3d6ce2c5c2e83",
+    "6c493d6e63974b07c6136bff97b137be822152765ef5aaea5c9ec1fb7f53f033",
+    "99dbb1a4e284233e2e0c286fbbab6f0038ba807f47c881bb92583a407075eb27",
+    "a8ab944d817c57830eea803a730349acceff7f80dbaffdc4639c26538a99d209",
+    "eb5a84ea390b88dc1960f4540e7e0c4183d55f560e6380a2f8fe0a07a68d2d3f",
+    "2186f7d5e58c691b76f27cccbc0380e68e4652b4822c0dba7fba0d415c49b728",
+    "1b40bdbdeaa4f694bbe82448b7b228e375999dc29a53e43cb968399183dd491a",
+    "c6f5a9e0f97a73ae3f135f102a930392465e594fe9eceebdd8eac051007fce96",
+    "a040a6cd5ea4a6ed7471f9a0d31be7fefb7fc19e09294b3bcecc5c3028fdef6e",
+    "ef8b1adde075195e34ee81d8776563ca4571bbc5152eb9a8b52c1020486e8fde",
+    "d75391e5687dc5df2e82996427fe96d63eed5afbef42317b51b595d186796243",
+    "6ca912932657705e4362a5cbcb29a86eaadebb93bfece26c49d06bfa607cee1c",
+    "76adbf4e3ff77fa7f9f353f2f51c2cb8b9bf144d3966b02f7df951418283758d",
+    "719bfef2016628c41af90644c5db0d1cd17a46fe5d8792501a92de605d3c91ed",
+    "fbdb0ab7521d8c55c796dded7663289409334abf91d4bde649cbfe9fd607a55a",
+    "87a4067232b2a10de8137433b1bfcd6b3b748c4c17fdce8e33214f33cf970c19",
+    "5bcc3c12037cb888b3acd548ffc8f1a78b6f576a3487a88c4c6b4d3649fe37e7",
+    "b42b36ea8ab049e2be30522f3e309486e12b37fcf08f9aab758799d38ad8723e",
+    "286747fcacb1b79cdb23f17417178b0107c2edb4100f3b82693f2c43fd95b50f",
+    "839648dc28d2927e7a0ceec77d64e61e3486ff0566dc0731a6b46c3d4e830c5c",
+    "a895f749b17cdbe4508af30b4120182e57c38102352763d8212e577767255048",
+    "6b85e05548e6ea6db1edfddcf9650343eeed1d6577dfdd8da48b98fb1d3e0025",
+    "cd2244b627d80b3c51e66bf9d9d44f7c896ffc92b1eef7d4a2a04f0e42a618e7",
+    "0d93ff25289c4531a981897b523512de9a8280a10a5639c495a4fa326bff60f4",
+    "4aeb85b57277b85bec8aa5638a3f8b0fbf3930e14fce5d40b13a97998910b312",
+    "8b6d8dafcef86dc6eb0682da269ef895064cce556c450613c761e10b6a3a7851",
+    "b67ff41fef830e47ac45d0ae323f3c54da0a2f9c4e8bb87a367a9438b5f4bcbe",
+    "dca1ee0e4b2276d3cf53972f31d4f22902a04c12d50759b8b2fbe74fe246298e",
+    "e59f512a884ebe9d902dff4b39633816278c1f9487b1c21ee69caee9e0fde9d6",
+    "64b40e575e72a4463c405ad8045bb92c249d1ba8dd195d10899be803fc576859",
+    "38c3dce6371bc20bda7c79ec9ec907cd3b61fce5e8d3cc5ec9e59b2429f14f0a",
+    "96e2715aa11a28a8d2fc87231604f43c89f702bd135c32cab61de3a48667ac71",
+    "d2d7bec92f5d7f8d3b5f1831e2a53bd9d32187112f80dd14979187d65a95baa4",
+    "3c8b8aceeb2d5d5141308e9725fb6d4440f7f59ae89234ca387e5f2d4d5b0ca8",
+    "c2844ac4622613baafa13660e2f71993c02dcd72dbae22df3c8510db1cc8f5bd",
+    "1b36edfbd5371821ef62540cf1725205a41aa17bfd9e9ca0c3c9fddc49d39341",
+    "2c175ad94d2c4a9dccd1923ea1eec730159f6f923f2046c01cd3e5a161270491",
+    "02768cf0363ce5a7d5be6729a07a727a59439a54e6474d0baa3d59be64a029a5"
+  ],
+  "reviewedBudgets": [
+    {
+      "criterion": "aggregate85",
+      "reviewedCandidates": 17,
+      "approvedClicks": 17,
+      "ids": [
+        "a3ea5d09acaff82064833f990995dc9d82c57e6589b81219171409362e11ec51",
+        "37815d7efdbb44ad0333aa3b87abb4be94b6af42c12e1c7a644b7249de380eeb",
+        "32ba8e66d804ade8d3380f7b690d2eebcd61eeb6d87e0cf81fe1c1031d9d582c",
+        "7d971f6ae19e30a6e0c422b5d9fcc445b09329658a6f720f2f58f69ba425969a",
+        "20fa97e2d53a8a4a3d920122af4f2f0432831c7625aaca30c1af80125107c3c1",
+        "ffcfab4ad04d86b4c94291c27003f5956dbf4da176e9271aaae9d4fbe91c0e06",
+        "b81be2ddf5e03ab2fba339ee29de6611d7658450a380ca61e00939c176c0cec9",
+        "0e0c830b3ba7d13c24c3e7b7f854d57e52003d7638e2e3b97660a1e4971c5402",
+        "82f8da889be4b9526ae77b4b5b36538f0437834f6235291f800e2b53b7622225",
+        "6065a94f2de2ce09f86bc955edaf15b9b018f498f0940c4db2f26a39d9425e63",
+        "e074c0f6593f9363e2341c6239b00a1fea4791b7ec8b76d3f3328e164a09d8b6",
+        "3ca221f4be35ba5ef944a774e906196e91325b7f29b48d2b1bedae7dc58e636e",
+        "5c85fddea5d94be46ee377b6efec0d0851ac04b4e4f00966dd24c5009ab2868a",
+        "7619b47e642d8bf77b9aa1be52a3e70f3b40188148f096232f1154f80dd04b5f",
+        "0ea118278e4c3677a8a5afdbb874defbf16e7a293005f22e82ab07f2abcfcaf0",
+        "6ea52fe27e5981926812a25514bdeb3ca06e8d1175bf32c3d8577d9efef9a205",
+        "24915124224b104313abc36c107b0dc58b885f5ed1cc23a15142e4e5d0974fd6"
+      ],
+      "metrics": [
+        {
+          "tp": 1882,
+          "fp": 0,
+          "fn": 248,
+          "precision": 1,
+          "coverage": 0.8835680751173709
+        },
+        {
+          "tp": 892,
+          "fp": 0,
+          "fn": 201,
+          "precision": 1,
+          "coverage": 0.8161024702653248
+        }
+      ],
+      "total": {
+        "tp": 2774,
+        "fp": 0,
+        "fn": 449,
+        "precision": 1,
+        "coverage": 0.8606887992553521
+      }
+    },
+    {
+      "criterion": "eachMaterial85",
+      "reviewedCandidates": 22,
+      "approvedClicks": 22,
+      "ids": [
+        "a3ea5d09acaff82064833f990995dc9d82c57e6589b81219171409362e11ec51",
+        "37815d7efdbb44ad0333aa3b87abb4be94b6af42c12e1c7a644b7249de380eeb",
+        "32ba8e66d804ade8d3380f7b690d2eebcd61eeb6d87e0cf81fe1c1031d9d582c",
+        "7d971f6ae19e30a6e0c422b5d9fcc445b09329658a6f720f2f58f69ba425969a",
+        "20fa97e2d53a8a4a3d920122af4f2f0432831c7625aaca30c1af80125107c3c1",
+        "ffcfab4ad04d86b4c94291c27003f5956dbf4da176e9271aaae9d4fbe91c0e06",
+        "b81be2ddf5e03ab2fba339ee29de6611d7658450a380ca61e00939c176c0cec9",
+        "0e0c830b3ba7d13c24c3e7b7f854d57e52003d7638e2e3b97660a1e4971c5402",
+        "82f8da889be4b9526ae77b4b5b36538f0437834f6235291f800e2b53b7622225",
+        "6065a94f2de2ce09f86bc955edaf15b9b018f498f0940c4db2f26a39d9425e63",
+        "e074c0f6593f9363e2341c6239b00a1fea4791b7ec8b76d3f3328e164a09d8b6",
+        "3ca221f4be35ba5ef944a774e906196e91325b7f29b48d2b1bedae7dc58e636e",
+        "5c85fddea5d94be46ee377b6efec0d0851ac04b4e4f00966dd24c5009ab2868a",
+        "7619b47e642d8bf77b9aa1be52a3e70f3b40188148f096232f1154f80dd04b5f",
+        "0ea118278e4c3677a8a5afdbb874defbf16e7a293005f22e82ab07f2abcfcaf0",
+        "6ea52fe27e5981926812a25514bdeb3ca06e8d1175bf32c3d8577d9efef9a205",
+        "24915124224b104313abc36c107b0dc58b885f5ed1cc23a15142e4e5d0974fd6",
+        "2df41307641e119fd3c348b759730c6d0f16a34489d8fd8ab4886aad1a399754",
+        "3e28b23fe35ca26894fc50800a63ddfda3015073d07c394d6c0f90e674c5da06",
+        "9f27d816a5e967a5e65607dae36872764d6c1b09bea327d7071d640ffed24f68",
+        "7a02c55ad7867868ca9f543db516476a7e412e1461a989f71486672faad28494",
+        "a5cb97299d18213262d9a25c2b6d6c84aefc44261e1cea55a1104780849e58ed"
+      ],
+      "metrics": [
+        {
+          "tp": 1987,
+          "fp": 0,
+          "fn": 143,
+          "precision": 1,
+          "coverage": 0.9328638497652583
+        },
+        {
+          "tp": 949,
+          "fp": 0,
+          "fn": 144,
+          "precision": 1,
+          "coverage": 0.868252516010979
+        }
+      ],
+      "total": {
+        "tp": 2936,
+        "fp": 0,
+        "fn": 287,
+        "precision": 1,
+        "coverage": 0.910952528699969
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "id": "a3ea5d09acaff82064833f990995dc9d82c57e6589b81219171409362e11ec51",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 241,
+      "bounds": {
+        "x": 60,
+        "y": 21,
+        "w": 26,
+        "h": 19
+      },
+      "anchor": {
+        "x": 75,
+        "y": 21
+      },
+      "selected": false
+    },
+    {
+      "id": "37815d7efdbb44ad0333aa3b87abb4be94b6af42c12e1c7a644b7249de380eeb",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 195,
+      "bounds": {
+        "x": 46,
+        "y": 13,
+        "w": 22,
+        "h": 15
+      },
+      "anchor": {
+        "x": 55,
+        "y": 13
+      },
+      "selected": false
+    },
+    {
+      "id": "32ba8e66d804ade8d3380f7b690d2eebcd61eeb6d87e0cf81fe1c1031d9d582c",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 183,
+      "bounds": {
+        "x": 52,
+        "y": 43,
+        "w": 22,
+        "h": 23
+      },
+      "anchor": {
+        "x": 57,
+        "y": 43
+      },
+      "selected": false
+    },
+    {
+      "id": "7d971f6ae19e30a6e0c422b5d9fcc445b09329658a6f720f2f58f69ba425969a",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 132,
+      "bounds": {
+        "x": 14,
+        "y": 26,
+        "w": 61,
+        "h": 6
+      },
+      "anchor": {
+        "x": 45,
+        "y": 26
+      },
+      "selected": false
+    },
+    {
+      "id": "20fa97e2d53a8a4a3d920122af4f2f0432831c7625aaca30c1af80125107c3c1",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 117,
+      "bounds": {
+        "x": 60,
+        "y": 13,
+        "w": 15,
+        "h": 15
+      },
+      "anchor": {
+        "x": 69,
+        "y": 13
+      },
+      "selected": false
+    },
+    {
+      "id": "ffcfab4ad04d86b4c94291c27003f5956dbf4da176e9271aaae9d4fbe91c0e06",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 86,
+      "bounds": {
+        "x": 11,
+        "y": 31,
+        "w": 17,
+        "h": 7
+      },
+      "anchor": {
+        "x": 15,
+        "y": 31
+      },
+      "selected": false
+    },
+    {
+      "id": "b81be2ddf5e03ab2fba339ee29de6611d7658450a380ca61e00939c176c0cec9",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 79,
+      "bounds": {
+        "x": 40,
+        "y": 30,
+        "w": 17,
+        "h": 7
+      },
+      "anchor": {
+        "x": 44,
+        "y": 30
+      },
+      "selected": false
+    },
+    {
+      "id": "0e0c830b3ba7d13c24c3e7b7f854d57e52003d7638e2e3b97660a1e4971c5402",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 78,
+      "bounds": {
+        "x": 26,
+        "y": 31,
+        "w": 16,
+        "h": 6
+      },
+      "anchor": {
+        "x": 29,
+        "y": 31
+      },
+      "selected": false
+    },
+    {
+      "id": "82f8da889be4b9526ae77b4b5b36538f0437834f6235291f800e2b53b7622225",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 78,
+      "bounds": {
+        "x": 19,
+        "y": 37,
+        "w": 46,
+        "h": 3
+      },
+      "anchor": {
+        "x": 41,
+        "y": 37
+      },
+      "selected": false
+    },
+    {
+      "id": "6065a94f2de2ce09f86bc955edaf15b9b018f498f0940c4db2f26a39d9425e63",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 77,
+      "bounds": {
+        "x": 41,
+        "y": 34,
+        "w": 33,
+        "h": 7
+      },
+      "anchor": {
+        "x": 54,
+        "y": 34
+      },
+      "selected": false
+    },
+    {
+      "id": "e074c0f6593f9363e2341c6239b00a1fea4791b7ec8b76d3f3328e164a09d8b6",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 67,
+      "bounds": {
+        "x": 45,
+        "y": 48,
+        "w": 4,
+        "h": 17
+      },
+      "anchor": {
+        "x": 45,
+        "y": 48
+      },
+      "selected": false
+    },
+    {
+      "id": "3ca221f4be35ba5ef944a774e906196e91325b7f29b48d2b1bedae7dc58e636e",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 60,
+      "bounds": {
+        "x": 59,
+        "y": 43,
+        "w": 10,
+        "h": 12
+      },
+      "anchor": {
+        "x": 59,
+        "y": 43
+      },
+      "selected": false
+    },
+    {
+      "id": "5c85fddea5d94be46ee377b6efec0d0851ac04b4e4f00966dd24c5009ab2868a",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 48,
+      "bounds": {
+        "x": 73,
+        "y": 51,
+        "w": 4,
+        "h": 13
+      },
+      "anchor": {
+        "x": 76,
+        "y": 51
+      },
+      "selected": false
+    },
+    {
+      "id": "7619b47e642d8bf77b9aa1be52a3e70f3b40188148f096232f1154f80dd04b5f",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 45,
+      "bounds": {
+        "x": 8,
+        "y": 37,
+        "w": 33,
+        "h": 3
+      },
+      "anchor": {
+        "x": 10,
+        "y": 37
+      },
+      "selected": false
+    },
+    {
+      "id": "0ea118278e4c3677a8a5afdbb874defbf16e7a293005f22e82ab07f2abcfcaf0",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 39,
+      "bounds": {
+        "x": 82,
+        "y": 48,
+        "w": 3,
+        "h": 14
+      },
+      "anchor": {
+        "x": 84,
+        "y": 48
+      },
+      "selected": false
+    },
+    {
+      "id": "6ea52fe27e5981926812a25514bdeb3ca06e8d1175bf32c3d8577d9efef9a205",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 38,
+      "bounds": {
+        "x": 55,
+        "y": 30,
+        "w": 10,
+        "h": 6
+      },
+      "anchor": {
+        "x": 58,
+        "y": 30
+      },
+      "selected": false
+    },
+    {
+      "id": "24915124224b104313abc36c107b0dc58b885f5ed1cc23a15142e4e5d0974fd6",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 37,
+      "bounds": {
+        "x": 78,
+        "y": 50,
+        "w": 3,
+        "h": 13
+      },
+      "anchor": {
+        "x": 79,
+        "y": 50
+      },
+      "selected": false
+    },
+    {
+      "id": "2df41307641e119fd3c348b759730c6d0f16a34489d8fd8ab4886aad1a399754",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 36,
+      "bounds": {
+        "x": 73,
+        "y": 41,
+        "w": 4,
+        "h": 11
+      },
+      "anchor": {
+        "x": 76,
+        "y": 41
+      },
+      "selected": false
+    },
+    {
+      "id": "3e28b23fe35ca26894fc50800a63ddfda3015073d07c394d6c0f90e674c5da06",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 36,
+      "bounds": {
+        "x": 45,
+        "y": 42,
+        "w": 12,
+        "h": 5
+      },
+      "anchor": {
+        "x": 45,
+        "y": 42
+      },
+      "selected": false
+    },
+    {
+      "id": "9f27d816a5e967a5e65607dae36872764d6c1b09bea327d7071d640ffed24f68",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 33,
+      "bounds": {
+        "x": 81,
+        "y": 36,
+        "w": 4,
+        "h": 12
+      },
+      "anchor": {
+        "x": 84,
+        "y": 36
+      },
+      "selected": false
+    },
+    {
+      "id": "7a02c55ad7867868ca9f543db516476a7e412e1461a989f71486672faad28494",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 30,
+      "bounds": {
+        "x": 79,
+        "y": 39,
+        "w": 5,
+        "h": 24
+      },
+      "anchor": {
+        "x": 81,
+        "y": 39
+      },
+      "selected": false
+    },
+    {
+      "id": "a5cb97299d18213262d9a25c2b6d6c84aefc44261e1cea55a1104780849e58ed",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 27,
+      "bounds": {
+        "x": 84,
+        "y": 37,
+        "w": 2,
+        "h": 25
+      },
+      "anchor": {
+        "x": 85,
+        "y": 37
+      },
+      "selected": false
+    },
+    {
+      "id": "6f08f9ce2742fdae0a6f6bf8eeb40e9ddcd382043f79aa05aa5e2ab3f0ff95d8",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 26,
+      "bounds": {
+        "x": 19,
+        "y": 35,
+        "w": 22,
+        "h": 3
+      },
+      "anchor": {
+        "x": 25,
+        "y": 35
+      },
+      "selected": false
+    },
+    {
+      "id": "43ab386166268e1e6c9ef2a745de6b8d7348de6a5e18e61de27afaa300658f4b",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 17,
+      "bounds": {
+        "x": 57,
+        "y": 41,
+        "w": 17,
+        "h": 1
+      },
+      "anchor": {
+        "x": 57,
+        "y": 41
+      },
+      "selected": false
+    },
+    {
+      "id": "bb25b91ca183d2900c7476ff5bfb347f0c7bcdd9838e3331eaf70f8a82b2733d",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 16,
+      "bounds": {
+        "x": 25,
+        "y": 40,
+        "w": 16,
+        "h": 1
+      },
+      "anchor": {
+        "x": 25,
+        "y": 40
+      },
+      "selected": false
+    },
+    {
+      "id": "1e3fe4ebf33553d59a03c34e2c48613c15668a4e7ddecbb47b8be9ecd20331ca",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 13,
+      "bounds": {
+        "x": 28,
+        "y": 11,
+        "w": 13,
+        "h": 1
+      },
+      "anchor": {
+        "x": 28,
+        "y": 11
+      },
+      "selected": false
+    },
+    {
+      "id": "b6cf8f77c570da13ac306e077a3c9a04904416eaaf867e6603839148c36a4a61",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 13,
+      "bounds": {
+        "x": 42,
+        "y": 11,
+        "w": 13,
+        "h": 1
+      },
+      "anchor": {
+        "x": 42,
+        "y": 11
+      },
+      "selected": false
+    },
+    {
+      "id": "da7d17d740ad6c0ce730d864698e64850bce4572556dd667691ce97a62476297",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 13,
+      "bounds": {
+        "x": 56,
+        "y": 11,
+        "w": 13,
+        "h": 1
+      },
+      "anchor": {
+        "x": 56,
+        "y": 11
+      },
+      "selected": false
+    },
+    {
+      "id": "9620474d5d154811a3676a2c11ccbc845fb422378689bf8e45b0bd0ca384691b",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 9,
+      "bounds": {
+        "x": 59,
+        "y": 58,
+        "w": 9,
+        "h": 1
+      },
+      "anchor": {
+        "x": 59,
+        "y": 58
+      },
+      "selected": false
+    },
+    {
+      "id": "30964f8a44d6085289323365536dbeef44cd74a1708ee009016d648bc37b162e",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 8,
+      "bounds": {
+        "x": 18,
+        "y": 58,
+        "w": 8,
+        "h": 1
+      },
+      "anchor": {
+        "x": 18,
+        "y": 58
+      },
+      "selected": false
+    },
+    {
+      "id": "740ec18076f7c326ece2edab1da29c60e7f67f8f18b1ae501b6c3c52cfb00ed4",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 7,
+      "bounds": {
+        "x": 28,
+        "y": 58,
+        "w": 7,
+        "h": 1
+      },
+      "anchor": {
+        "x": 28,
+        "y": 58
+      },
+      "selected": false
+    },
+    {
+      "id": "f2f699e5d8aeeca70a611d939aeac3dae0bf81681a2ac363d7cda05477e538d5",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 5,
+      "bounds": {
+        "x": 52,
+        "y": 58,
+        "w": 5,
+        "h": 1
+      },
+      "anchor": {
+        "x": 52,
+        "y": 58
+      },
+      "selected": false
+    },
+    {
+      "id": "8e4a64258c3dbf67cea13a1eec5c137a860c2d5322172b34dc996d5c8acc4055",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 4,
+      "bounds": {
+        "x": 75,
+        "y": 19,
+        "w": 2,
+        "h": 3
+      },
+      "anchor": {
+        "x": 75,
+        "y": 19
+      },
+      "selected": false
+    },
+    {
+      "id": "9b3e7b7d38255b402b77a41506fd23dfa209560c68aa203789c904fdfe2e47e7",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 4,
+      "bounds": {
+        "x": 9,
+        "y": 35,
+        "w": 2,
+        "h": 3
+      },
+      "anchor": {
+        "x": 10,
+        "y": 35
+      },
+      "selected": false
+    },
+    {
+      "id": "86e9da3928127e3464c967890a64630b20a24fe4ed42d4d6730987fc3bd105b2",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 3,
+      "bounds": {
+        "x": 86,
+        "y": 33,
+        "w": 2,
+        "h": 2
+      },
+      "anchor": {
+        "x": 86,
+        "y": 33
+      },
+      "selected": false
+    },
+    {
+      "id": "6c8325322a3a8006a6a5ed60da2f093a835872d61ad2211c53b3f5fd65849674",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 3,
+      "bounds": {
+        "x": 81,
+        "y": 36,
+        "w": 3,
+        "h": 1
+      },
+      "anchor": {
+        "x": 81,
+        "y": 36
+      },
+      "selected": false
+    },
+    {
+      "id": "276f739341affbb74bd3ba8b6e643c4514378762af185b458bfe6b9bfc07c73b",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 3,
+      "bounds": {
+        "x": 76,
+        "y": 38,
+        "w": 3,
+        "h": 1
+      },
+      "anchor": {
+        "x": 76,
+        "y": 38
+      },
+      "selected": false
+    },
+    {
+      "id": "f22cb0651571ffaed281dee9b69e3fb15b60f2366c9768719c4084e1420b7e30",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 3,
+      "bounds": {
+        "x": 74,
+        "y": 64,
+        "w": 3,
+        "h": 1
+      },
+      "anchor": {
+        "x": 74,
+        "y": 64
+      },
+      "selected": false
+    },
+    {
+      "id": "ceae75c3a9745397790d67b6c8102898dda37c9f297d291a9dd3d08671d8d62f",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 2,
+      "bounds": {
+        "x": 71,
+        "y": 14,
+        "w": 1,
+        "h": 2
+      },
+      "anchor": {
+        "x": 71,
+        "y": 14
+      },
+      "selected": false
+    },
+    {
+      "id": "28b32af794eb370599f490f7b0db58b25dc47c4178b9556282f5ebe2de05a8bb",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 2,
+      "bounds": {
+        "x": 24,
+        "y": 15,
+        "w": 1,
+        "h": 2
+      },
+      "anchor": {
+        "x": 24,
+        "y": 15
+      },
+      "selected": false
+    },
+    {
+      "id": "046042c0a882542927745df9d7b11420a2a876d0d2187dd1e43b2b81aa39a32c",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 2,
+      "bounds": {
+        "x": 38,
+        "y": 15,
+        "w": 1,
+        "h": 2
+      },
+      "anchor": {
+        "x": 38,
+        "y": 15
+      },
+      "selected": false
+    },
+    {
+      "id": "cff9c8ce78b66c57c2e7f13d9d02086f4b439c1e5d4bc9befcfd5dbd101d6795",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 2,
+      "bounds": {
+        "x": 52,
+        "y": 15,
+        "w": 1,
+        "h": 2
+      },
+      "anchor": {
+        "x": 52,
+        "y": 15
+      },
+      "selected": false
+    },
+    {
+      "id": "d89afd533d1bcf22d850638a5bc6f643f06892c5144077f6c23fa632ef57da20",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 2,
+      "bounds": {
+        "x": 66,
+        "y": 15,
+        "w": 1,
+        "h": 2
+      },
+      "anchor": {
+        "x": 66,
+        "y": 15
+      },
+      "selected": false
+    },
+    {
+      "id": "8f9f11a14651ae46f4a12ee7945a530e42b74542864c112f4d30aa3bb0b3b94c",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 2,
+      "bounds": {
+        "x": 22,
+        "y": 18,
+        "w": 1,
+        "h": 2
+      },
+      "anchor": {
+        "x": 22,
+        "y": 18
+      },
+      "selected": false
+    },
+    {
+      "id": "00ff407667ec3df5b27a198358d72da000952469c7b7805c5f61b12c713d8a9d",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 2,
+      "bounds": {
+        "x": 36,
+        "y": 18,
+        "w": 1,
+        "h": 2
+      },
+      "anchor": {
+        "x": 36,
+        "y": 18
+      },
+      "selected": false
+    },
+    {
+      "id": "7b531effbf8541ab64071b595e6e72183d3304fb228ce9e01841215394244afc",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 2,
+      "bounds": {
+        "x": 50,
+        "y": 18,
+        "w": 1,
+        "h": 2
+      },
+      "anchor": {
+        "x": 50,
+        "y": 18
+      },
+      "selected": false
+    },
+    {
+      "id": "d2bb3ed482032087135888e4bae923c83672dbb24383211524b41e39e5c75352",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 2,
+      "bounds": {
+        "x": 64,
+        "y": 18,
+        "w": 1,
+        "h": 2
+      },
+      "anchor": {
+        "x": 64,
+        "y": 18
+      },
+      "selected": false
+    },
+    {
+      "id": "92f739f73657da480be6e008606a33bcc72b3bb24713f416e6ad8beb5d9cebcd",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 2,
+      "bounds": {
+        "x": 20,
+        "y": 21,
+        "w": 1,
+        "h": 2
+      },
+      "anchor": {
+        "x": 20,
+        "y": 21
+      },
+      "selected": false
+    },
+    {
+      "id": "fcf34445b001d1712d7c81a5b21430f1fec8baf940e4e708da0cde49d1b0e8d9",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 2,
+      "bounds": {
+        "x": 34,
+        "y": 21,
+        "w": 1,
+        "h": 2
+      },
+      "anchor": {
+        "x": 34,
+        "y": 21
+      },
+      "selected": false
+    },
+    {
+      "id": "ddd778d3e8e1e295378e51d1b220d71cf27fb173777fe9d004f34793926a6ccc",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 2,
+      "bounds": {
+        "x": 48,
+        "y": 21,
+        "w": 1,
+        "h": 2
+      },
+      "anchor": {
+        "x": 48,
+        "y": 21
+      },
+      "selected": false
+    },
+    {
+      "id": "fc0afbff4e7a19ac8ae7bf66caae0c926d6bffb905bb50220e69d69d85430a6b",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 2,
+      "bounds": {
+        "x": 62,
+        "y": 21,
+        "w": 1,
+        "h": 2
+      },
+      "anchor": {
+        "x": 62,
+        "y": 21
+      },
+      "selected": false
+    },
+    {
+      "id": "5a12e7809001e4fea4cf6457f1d978d0daf10eea5b93da8421cfb392fdf396ef",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 2,
+      "bounds": {
+        "x": 18,
+        "y": 24,
+        "w": 1,
+        "h": 2
+      },
+      "anchor": {
+        "x": 18,
+        "y": 24
+      },
+      "selected": false
+    },
+    {
+      "id": "773059f2aa1e23ddd284e5d168408027dd9116ceff90ab2388de4dcd96800f8b",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 2,
+      "bounds": {
+        "x": 32,
+        "y": 24,
+        "w": 1,
+        "h": 2
+      },
+      "anchor": {
+        "x": 32,
+        "y": 24
+      },
+      "selected": false
+    },
+    {
+      "id": "00724975322a528ad839a0ff8ececa3aa9f1a978e23df0a4d3fdfa14f5446eb5",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 2,
+      "bounds": {
+        "x": 46,
+        "y": 24,
+        "w": 1,
+        "h": 2
+      },
+      "anchor": {
+        "x": 46,
+        "y": 24
+      },
+      "selected": false
+    },
+    {
+      "id": "03e8017c6521c9131edc8799c9fd29f206458caffe5de8f3b2860764eccfb99a",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 2,
+      "bounds": {
+        "x": 60,
+        "y": 24,
+        "w": 1,
+        "h": 2
+      },
+      "anchor": {
+        "x": 60,
+        "y": 24
+      },
+      "selected": false
+    },
+    {
+      "id": "49f794c88281f6857de154ba3a1c780873d8561daf92b4fe203c0d052d070e74",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 2,
+      "bounds": {
+        "x": 80,
+        "y": 25,
+        "w": 1,
+        "h": 2
+      },
+      "anchor": {
+        "x": 80,
+        "y": 25
+      },
+      "selected": false
+    },
+    {
+      "id": "fa37d63947ea40c805be7c38065a3abef47f614a7c2a4cc83d7f65cac54d7b03",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 2,
+      "bounds": {
+        "x": 81,
+        "y": 25,
+        "w": 1,
+        "h": 2
+      },
+      "anchor": {
+        "x": 81,
+        "y": 25
+      },
+      "selected": false
+    },
+    {
+      "id": "ed325af66f136c47225587c42ab0cacdf9e5e1cd4eb7dc2a564aa64842ab4cef",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 2,
+      "bounds": {
+        "x": 16,
+        "y": 26,
+        "w": 1,
+        "h": 2
+      },
+      "anchor": {
+        "x": 16,
+        "y": 26
+      },
+      "selected": false
+    },
+    {
+      "id": "fa4713a8563126c2c77a9c0b4707d49ff201aae6279f9ac8d0df3c4ee743cbd9",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 2,
+      "bounds": {
+        "x": 17,
+        "y": 26,
+        "w": 1,
+        "h": 2
+      },
+      "anchor": {
+        "x": 17,
+        "y": 26
+      },
+      "selected": false
+    },
+    {
+      "id": "6bab883b6d2ee94e40d1fa197f92c775771fa5e9d045b123ede969c86316606d",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 2,
+      "bounds": {
+        "x": 31,
+        "y": 26,
+        "w": 1,
+        "h": 2
+      },
+      "anchor": {
+        "x": 31,
+        "y": 26
+      },
+      "selected": false
+    },
+    {
+      "id": "0003629f243ecfddcb12dd70fabecf65b36662768aff20bc52a047d32e3c3223",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 2,
+      "bounds": {
+        "x": 85,
+        "y": 31,
+        "w": 1,
+        "h": 2
+      },
+      "anchor": {
+        "x": 85,
+        "y": 31
+      },
+      "selected": false
+    },
+    {
+      "id": "1ee49ef1da41d0eed0bb1657ea2e56d01d09a0a5ace9713e1202f8488cf0c171",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 2,
+      "bounds": {
+        "x": 86,
+        "y": 31,
+        "w": 1,
+        "h": 2
+      },
+      "anchor": {
+        "x": 86,
+        "y": 31
+      },
+      "selected": false
+    },
+    {
+      "id": "d0c1e69eb7f8ed5f6e8cd3e7fb9948d97f9c13291fb39f677c2801aba65fa78f",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 2,
+      "bounds": {
+        "x": 12,
+        "y": 32,
+        "w": 1,
+        "h": 2
+      },
+      "anchor": {
+        "x": 12,
+        "y": 32
+      },
+      "selected": false
+    },
+    {
+      "id": "bb1572cd38e4eabffa788709796522677e86b1b1fb44f0c59039a60c8ddf4a8c",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 2,
+      "bounds": {
+        "x": 13,
+        "y": 32,
+        "w": 1,
+        "h": 2
+      },
+      "anchor": {
+        "x": 13,
+        "y": 32
+      },
+      "selected": false
+    },
+    {
+      "id": "8d5a40ddc36ffb097be571fe96640e623f232a9ca4ab18ed1f73061dfb3d465f",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 2,
+      "bounds": {
+        "x": 27,
+        "y": 32,
+        "w": 1,
+        "h": 2
+      },
+      "anchor": {
+        "x": 27,
+        "y": 32
+      },
+      "selected": false
+    },
+    {
+      "id": "e52df463b454036f84834fd7f3b7e8a792063cba0232bdced89949a9ba5a98cc",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 2,
+      "bounds": {
+        "x": 41,
+        "y": 32,
+        "w": 1,
+        "h": 2
+      },
+      "anchor": {
+        "x": 41,
+        "y": 32
+      },
+      "selected": false
+    },
+    {
+      "id": "4b71aca213183fc7eda6a6a524e5dd561ed8a13365c152471ce3eda476e0793e",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 2,
+      "bounds": {
+        "x": 55,
+        "y": 32,
+        "w": 1,
+        "h": 2
+      },
+      "anchor": {
+        "x": 55,
+        "y": 32
+      },
+      "selected": false
+    },
+    {
+      "id": "26dc3b8bd66b624f18f4d6dea3348f09fe4b6cac6c63ad2b9657aa0c44d65712",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 2,
+      "bounds": {
+        "x": 11,
+        "y": 35,
+        "w": 1,
+        "h": 2
+      },
+      "anchor": {
+        "x": 11,
+        "y": 35
+      },
+      "selected": false
+    },
+    {
+      "id": "c844be37edb91ba084fe3d18ec83867afd6927730cec520a9956ebf156a485e5",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 2,
+      "bounds": {
+        "x": 84,
+        "y": 35,
+        "w": 2,
+        "h": 1
+      },
+      "anchor": {
+        "x": 84,
+        "y": 35
+      },
+      "selected": false
+    },
+    {
+      "id": "219c62c36cfd12a5b5cf91794aad2a13126c9e1c265408d0806df5f3c97f03d2",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 2,
+      "bounds": {
+        "x": 79,
+        "y": 37,
+        "w": 2,
+        "h": 1
+      },
+      "anchor": {
+        "x": 79,
+        "y": 37
+      },
+      "selected": false
+    },
+    {
+      "id": "cc477d56a230e54becdf123369bda25caf19ba4a1683115487cbc9e36204fa0e",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 2,
+      "bounds": {
+        "x": 74,
+        "y": 39,
+        "w": 2,
+        "h": 1
+      },
+      "anchor": {
+        "x": 74,
+        "y": 39
+      },
+      "selected": false
+    },
+    {
+      "id": "f4ca24938f39c0702337fc14a9e16b5d6cab6a0ed9bce3487780aa8453495fd1",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 2,
+      "bounds": {
+        "x": 76,
+        "y": 39,
+        "w": 2,
+        "h": 1
+      },
+      "anchor": {
+        "x": 76,
+        "y": 39
+      },
+      "selected": false
+    },
+    {
+      "id": "577b1962a4bc0a43b84a24c9267941b8e21da7079cf3d5a91941f98233b2b4a4",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 2,
+      "bounds": {
+        "x": 74,
+        "y": 40,
+        "w": 2,
+        "h": 1
+      },
+      "anchor": {
+        "x": 74,
+        "y": 40
+      },
+      "selected": false
+    },
+    {
+      "id": "3072f9fb0867e42e6c05819b7f2abb2ce38989210bd7fde1a99745e53671cc0f",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 2,
+      "bounds": {
+        "x": 74,
+        "y": 51,
+        "w": 2,
+        "h": 1
+      },
+      "anchor": {
+        "x": 74,
+        "y": 51
+      },
+      "selected": false
+    },
+    {
+      "id": "b8e855ef06419ae3e7b7ba6377c82da92873d2918d4c77e3b9a25e47d93c3ff4",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 1,
+      "bounds": {
+        "x": 70,
+        "y": 12,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 70,
+        "y": 12
+      },
+      "selected": false
+    },
+    {
+      "id": "9a8dd538086bc04fcf37a644b26092b2a5cdeaa25694d1e97c91093e36d1446b",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 1,
+      "bounds": {
+        "x": 70,
+        "y": 13,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 70,
+        "y": 13
+      },
+      "selected": false
+    },
+    {
+      "id": "afd8db1cab4f49319b39c45789b5cb12613cdca6711d3afe8ba5feae89c22701",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 1,
+      "bounds": {
+        "x": 71,
+        "y": 13,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 71,
+        "y": 13
+      },
+      "selected": false
+    },
+    {
+      "id": "bac197d57fbb242b0f80ca9759f1bd17b30be6eec5dce16f1cd639ef3a18636b",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 1,
+      "bounds": {
+        "x": 25,
+        "y": 14,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 25,
+        "y": 14
+      },
+      "selected": false
+    },
+    {
+      "id": "a5db61de28b4afff8698e5888cead99c2bbe4b99de5cc55a01554a20f81c6c77",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 1,
+      "bounds": {
+        "x": 39,
+        "y": 14,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 39,
+        "y": 14
+      },
+      "selected": false
+    },
+    {
+      "id": "1fec03e9d0eb72d26e8c725bcf3b7cb2937c693db86e726d891f651dabeab8e2",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 1,
+      "bounds": {
+        "x": 53,
+        "y": 14,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 53,
+        "y": 14
+      },
+      "selected": false
+    },
+    {
+      "id": "191a838563582ee1629617ecb08f45baf9c1d291b4603556bba774945f7a47ff",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 1,
+      "bounds": {
+        "x": 67,
+        "y": 14,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 67,
+        "y": 14
+      },
+      "selected": false
+    },
+    {
+      "id": "3bdb7ed3728b65c2d6ed070e558f7f9ae64fb22507eef8cd26d9f573f191931d",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 1,
+      "bounds": {
+        "x": 72,
+        "y": 15,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 72,
+        "y": 15
+      },
+      "selected": false
+    },
+    {
+      "id": "78234372db5a27350eb9b6dc85b99a879091ffa4744c57b2907a99e89e86bf6a",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 1,
+      "bounds": {
+        "x": 23,
+        "y": 16,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 23,
+        "y": 16
+      },
+      "selected": false
+    },
+    {
+      "id": "2454856b9429ced995be3306bdfe9639592738d4b0daf9d55b2cd8745446b744",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 1,
+      "bounds": {
+        "x": 72,
+        "y": 16,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 72,
+        "y": 16
+      },
+      "selected": false
+    },
+    {
+      "id": "f7c7094afdb29f1c341955f89b99be0a758984216bb9f0cce3e06cc087542fd1",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 1,
+      "bounds": {
+        "x": 73,
+        "y": 16,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 73,
+        "y": 16
+      },
+      "selected": false
+    },
+    {
+      "id": "3c50adda970737643d6cd43d379fc53680044c808567ffd8b7366fbeea17c77f",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 1,
+      "bounds": {
+        "x": 23,
+        "y": 17,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 23,
+        "y": 17
+      },
+      "selected": false
+    },
+    {
+      "id": "f52d1ef71eacea943921dc12c6fcf1ba0b1722d1f0dcf386114ab66219447287",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 1,
+      "bounds": {
+        "x": 37,
+        "y": 17,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 37,
+        "y": 17
+      },
+      "selected": false
+    },
+    {
+      "id": "1ff0a9766761ffd8071ac10060abc1856a357ea8700b4131931676f476e1a747",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 1,
+      "bounds": {
+        "x": 51,
+        "y": 17,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 51,
+        "y": 17
+      },
+      "selected": false
+    },
+    {
+      "id": "1b435f0dfa2b003d6ebb0bff3b0b7b22bebf74074425989353f0a015a8f8926b",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 1,
+      "bounds": {
+        "x": 65,
+        "y": 17,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 65,
+        "y": 17
+      },
+      "selected": false
+    },
+    {
+      "id": "182b87ffaa133bb326cf9528ae40d46dc7b9e9b9f4c7f9799ee6ace9c147c869",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 1,
+      "bounds": {
+        "x": 73,
+        "y": 17,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 73,
+        "y": 17
+      },
+      "selected": false
+    },
+    {
+      "id": "891049f561b0840d5249627600506d8677f11bad807edc3daac3d6ce2c5c2e83",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 1,
+      "bounds": {
+        "x": 74,
+        "y": 17,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 74,
+        "y": 17
+      },
+      "selected": false
+    },
+    {
+      "id": "6c493d6e63974b07c6136bff97b137be822152765ef5aaea5c9ec1fb7f53f033",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 1,
+      "bounds": {
+        "x": 74,
+        "y": 18,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 74,
+        "y": 18
+      },
+      "selected": false
+    },
+    {
+      "id": "99dbb1a4e284233e2e0c286fbbab6f0038ba807f47c881bb92583a407075eb27",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 1,
+      "bounds": {
+        "x": 75,
+        "y": 18,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 75,
+        "y": 18
+      },
+      "selected": false
+    },
+    {
+      "id": "a8ab944d817c57830eea803a730349acceff7f80dbaffdc4639c26538a99d209",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 1,
+      "bounds": {
+        "x": 21,
+        "y": 19,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 21,
+        "y": 19
+      },
+      "selected": false
+    },
+    {
+      "id": "eb5a84ea390b88dc1960f4540e7e0c4183d55f560e6380a2f8fe0a07a68d2d3f",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 1,
+      "bounds": {
+        "x": 76,
+        "y": 19,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 76,
+        "y": 19
+      },
+      "selected": false
+    },
+    {
+      "id": "2186f7d5e58c691b76f27cccbc0380e68e4652b4822c0dba7fba0d415c49b728",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 1,
+      "bounds": {
+        "x": 21,
+        "y": 20,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 21,
+        "y": 20
+      },
+      "selected": false
+    },
+    {
+      "id": "1b40bdbdeaa4f694bbe82448b7b228e375999dc29a53e43cb968399183dd491a",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 1,
+      "bounds": {
+        "x": 35,
+        "y": 20,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 35,
+        "y": 20
+      },
+      "selected": false
+    },
+    {
+      "id": "c6f5a9e0f97a73ae3f135f102a930392465e594fe9eceebdd8eac051007fce96",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 1,
+      "bounds": {
+        "x": 49,
+        "y": 20,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 49,
+        "y": 20
+      },
+      "selected": false
+    },
+    {
+      "id": "a040a6cd5ea4a6ed7471f9a0d31be7fefb7fc19e09294b3bcecc5c3028fdef6e",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 1,
+      "bounds": {
+        "x": 63,
+        "y": 20,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 63,
+        "y": 20
+      },
+      "selected": false
+    },
+    {
+      "id": "ef8b1adde075195e34ee81d8776563ca4571bbc5152eb9a8b52c1020486e8fde",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 1,
+      "bounds": {
+        "x": 74,
+        "y": 21,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 74,
+        "y": 21
+      },
+      "selected": false
+    },
+    {
+      "id": "d75391e5687dc5df2e82996427fe96d63eed5afbef42317b51b595d186796243",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 1,
+      "bounds": {
+        "x": 77,
+        "y": 21,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 77,
+        "y": 21
+      },
+      "selected": false
+    },
+    {
+      "id": "6ca912932657705e4362a5cbcb29a86eaadebb93bfece26c49d06bfa607cee1c",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 1,
+      "bounds": {
+        "x": 19,
+        "y": 22,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 19,
+        "y": 22
+      },
+      "selected": false
+    },
+    {
+      "id": "76adbf4e3ff77fa7f9f353f2f51c2cb8b9bf144d3966b02f7df951418283758d",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 1,
+      "bounds": {
+        "x": 73,
+        "y": 22,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 73,
+        "y": 22
+      },
+      "selected": false
+    },
+    {
+      "id": "719bfef2016628c41af90644c5db0d1cd17a46fe5d8792501a92de605d3c91ed",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 1,
+      "bounds": {
+        "x": 77,
+        "y": 22,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 77,
+        "y": 22
+      },
+      "selected": false
+    },
+    {
+      "id": "fbdb0ab7521d8c55c796dded7663289409334abf91d4bde649cbfe9fd607a55a",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 1,
+      "bounds": {
+        "x": 78,
+        "y": 22,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 78,
+        "y": 22
+      },
+      "selected": false
+    },
+    {
+      "id": "87a4067232b2a10de8137433b1bfcd6b3b748c4c17fdce8e33214f33cf970c19",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 1,
+      "bounds": {
+        "x": 19,
+        "y": 23,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 19,
+        "y": 23
+      },
+      "selected": false
+    },
+    {
+      "id": "5bcc3c12037cb888b3acd548ffc8f1a78b6f576a3487a88c4c6b4d3649fe37e7",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 1,
+      "bounds": {
+        "x": 33,
+        "y": 23,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 33,
+        "y": 23
+      },
+      "selected": false
+    },
+    {
+      "id": "b42b36ea8ab049e2be30522f3e309486e12b37fcf08f9aab758799d38ad8723e",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 1,
+      "bounds": {
+        "x": 47,
+        "y": 23,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 47,
+        "y": 23
+      },
+      "selected": false
+    },
+    {
+      "id": "286747fcacb1b79cdb23f17417178b0107c2edb4100f3b82693f2c43fd95b50f",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 1,
+      "bounds": {
+        "x": 61,
+        "y": 23,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 61,
+        "y": 23
+      },
+      "selected": false
+    },
+    {
+      "id": "839648dc28d2927e7a0ceec77d64e61e3486ff0566dc0731a6b46c3d4e830c5c",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 1,
+      "bounds": {
+        "x": 72,
+        "y": 23,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 72,
+        "y": 23
+      },
+      "selected": false
+    },
+    {
+      "id": "a895f749b17cdbe4508af30b4120182e57c38102352763d8212e577767255048",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 1,
+      "bounds": {
+        "x": 78,
+        "y": 23,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 78,
+        "y": 23
+      },
+      "selected": false
+    },
+    {
+      "id": "6b85e05548e6ea6db1edfddcf9650343eeed1d6577dfdd8da48b98fb1d3e0025",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 1,
+      "bounds": {
+        "x": 79,
+        "y": 23,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 79,
+        "y": 23
+      },
+      "selected": false
+    },
+    {
+      "id": "cd2244b627d80b3c51e66bf9d9d44f7c896ffc92b1eef7d4a2a04f0e42a618e7",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 1,
+      "bounds": {
+        "x": 71,
+        "y": 24,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 71,
+        "y": 24
+      },
+      "selected": false
+    },
+    {
+      "id": "0d93ff25289c4531a981897b523512de9a8280a10a5639c495a4fa326bff60f4",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 1,
+      "bounds": {
+        "x": 79,
+        "y": 24,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 79,
+        "y": 24
+      },
+      "selected": false
+    },
+    {
+      "id": "4aeb85b57277b85bec8aa5638a3f8b0fbf3930e14fce5d40b13a97998910b312",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 1,
+      "bounds": {
+        "x": 80,
+        "y": 24,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 80,
+        "y": 24
+      },
+      "selected": false
+    },
+    {
+      "id": "8b6d8dafcef86dc6eb0682da269ef895064cce556c450613c761e10b6a3a7851",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 1,
+      "bounds": {
+        "x": 17,
+        "y": 25,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 17,
+        "y": 25
+      },
+      "selected": false
+    },
+    {
+      "id": "b67ff41fef830e47ac45d0ae323f3c54da0a2f9c4e8bb87a367a9438b5f4bcbe",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 1,
+      "bounds": {
+        "x": 70,
+        "y": 25,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 70,
+        "y": 25
+      },
+      "selected": false
+    },
+    {
+      "id": "dca1ee0e4b2276d3cf53972f31d4f22902a04c12d50759b8b2fbe74fe246298e",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 1,
+      "bounds": {
+        "x": 69,
+        "y": 26,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 69,
+        "y": 26
+      },
+      "selected": false
+    },
+    {
+      "id": "e59f512a884ebe9d902dff4b39633816278c1f9487b1c21ee69caee9e0fde9d6",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 1,
+      "bounds": {
+        "x": 81,
+        "y": 27,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 81,
+        "y": 27
+      },
+      "selected": false
+    },
+    {
+      "id": "64b40e575e72a4463c405ad8045bb92c249d1ba8dd195d10899be803fc576859",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 1,
+      "bounds": {
+        "x": 82,
+        "y": 27,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 82,
+        "y": 27
+      },
+      "selected": false
+    },
+    {
+      "id": "38c3dce6371bc20bda7c79ec9ec907cd3b61fce5e8d3cc5ec9e59b2429f14f0a",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 1,
+      "bounds": {
+        "x": 15,
+        "y": 28,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 15,
+        "y": 28
+      },
+      "selected": false
+    },
+    {
+      "id": "96e2715aa11a28a8d2fc87231604f43c89f702bd135c32cab61de3a48667ac71",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 1,
+      "bounds": {
+        "x": 82,
+        "y": 28,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 82,
+        "y": 28
+      },
+      "selected": false
+    },
+    {
+      "id": "d2d7bec92f5d7f8d3b5f1831e2a53bd9d32187112f80dd14979187d65a95baa4",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 1,
+      "bounds": {
+        "x": 83,
+        "y": 28,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 83,
+        "y": 28
+      },
+      "selected": false
+    },
+    {
+      "id": "3c8b8aceeb2d5d5141308e9725fb6d4440f7f59ae89234ca387e5f2d4d5b0ca8",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 1,
+      "bounds": {
+        "x": 14,
+        "y": 29,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 14,
+        "y": 29
+      },
+      "selected": false
+    },
+    {
+      "id": "c2844ac4622613baafa13660e2f71993c02dcd72dbae22df3c8510db1cc8f5bd",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 1,
+      "bounds": {
+        "x": 83,
+        "y": 29,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 83,
+        "y": 29
+      },
+      "selected": false
+    },
+    {
+      "id": "1b36edfbd5371821ef62540cf1725205a41aa17bfd9e9ca0c3c9fddc49d39341",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 1,
+      "bounds": {
+        "x": 84,
+        "y": 29,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 84,
+        "y": 29
+      },
+      "selected": false
+    },
+    {
+      "id": "2c175ad94d2c4a9dccd1923ea1eec730159f6f923f2046c01cd3e5a161270491",
+      "partIndex": 1,
+      "partName": "Timber",
+      "pixels": 1,
+      "bounds": {
+        "x": 84,
+        "y": 30,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 84,
+        "y": 30
+      },
+      "selected": false
+    },
+    {
+      "id": "02768cf0363ce5a7d5be6729a07a727a59439a54e6474d0baa3d59be64a029a5",
+      "partIndex": 0,
+      "partName": "Glass",
+      "pixels": 1,
+      "bounds": {
+        "x": 85,
+        "y": 30,
+        "w": 1,
+        "h": 1
+      },
+      "anchor": {
+        "x": 85,
+        "y": 30
+      },
+      "selected": false
+    }
+  ],
+  "componentTruth": [
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 75,
+        "y": 21
+      },
+      "pixels": 241,
+      "target": 241,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 55,
+        "y": 13
+      },
+      "pixels": 195,
+      "target": 195,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 57,
+        "y": 43
+      },
+      "pixels": 183,
+      "target": 183,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 45,
+        "y": 26
+      },
+      "pixels": 132,
+      "target": 132,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 69,
+        "y": 13
+      },
+      "pixels": 117,
+      "target": 117,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 15,
+        "y": 31
+      },
+      "pixels": 86,
+      "target": 86,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 44,
+        "y": 30
+      },
+      "pixels": 79,
+      "target": 79,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 29,
+        "y": 31
+      },
+      "pixels": 78,
+      "target": 78,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 41,
+        "y": 37
+      },
+      "pixels": 78,
+      "target": 78,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 54,
+        "y": 34
+      },
+      "pixels": 77,
+      "target": 77,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 45,
+        "y": 48
+      },
+      "pixels": 67,
+      "target": 67,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 59,
+        "y": 43
+      },
+      "pixels": 60,
+      "target": 60,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 76,
+        "y": 51
+      },
+      "pixels": 48,
+      "target": 48,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 10,
+        "y": 37
+      },
+      "pixels": 45,
+      "target": 45,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 84,
+        "y": 48
+      },
+      "pixels": 39,
+      "target": 39,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 58,
+        "y": 30
+      },
+      "pixels": 38,
+      "target": 38,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 79,
+        "y": 50
+      },
+      "pixels": 37,
+      "target": 37,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 76,
+        "y": 41
+      },
+      "pixels": 36,
+      "target": 36,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 45,
+        "y": 42
+      },
+      "pixels": 36,
+      "target": 36,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 84,
+        "y": 36
+      },
+      "pixels": 33,
+      "target": 33,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 81,
+        "y": 39
+      },
+      "pixels": 30,
+      "target": 30,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 85,
+        "y": 37
+      },
+      "pixels": 27,
+      "target": 27,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 25,
+        "y": 35
+      },
+      "pixels": 26,
+      "target": 26,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 57,
+        "y": 41
+      },
+      "pixels": 17,
+      "target": 17,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 25,
+        "y": 40
+      },
+      "pixels": 16,
+      "target": 16,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 28,
+        "y": 11
+      },
+      "pixels": 13,
+      "target": 13,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 42,
+        "y": 11
+      },
+      "pixels": 13,
+      "target": 13,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 56,
+        "y": 11
+      },
+      "pixels": 13,
+      "target": 13,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 59,
+        "y": 58
+      },
+      "pixels": 9,
+      "target": 9,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 18,
+        "y": 58
+      },
+      "pixels": 8,
+      "target": 8,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 28,
+        "y": 58
+      },
+      "pixels": 7,
+      "target": 7,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 52,
+        "y": 58
+      },
+      "pixels": 5,
+      "target": 5,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 75,
+        "y": 19
+      },
+      "pixels": 4,
+      "target": 4,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 10,
+        "y": 35
+      },
+      "pixels": 4,
+      "target": 4,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 86,
+        "y": 33
+      },
+      "pixels": 3,
+      "target": 3,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 81,
+        "y": 36
+      },
+      "pixels": 3,
+      "target": 3,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 76,
+        "y": 38
+      },
+      "pixels": 3,
+      "target": 3,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 74,
+        "y": 64
+      },
+      "pixels": 3,
+      "target": 3,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 71,
+        "y": 14
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 24,
+        "y": 15
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 38,
+        "y": 15
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 52,
+        "y": 15
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 66,
+        "y": 15
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 22,
+        "y": 18
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 36,
+        "y": 18
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 50,
+        "y": 18
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 64,
+        "y": 18
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 20,
+        "y": 21
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 34,
+        "y": 21
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 48,
+        "y": 21
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 62,
+        "y": 21
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 18,
+        "y": 24
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 32,
+        "y": 24
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 46,
+        "y": 24
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 60,
+        "y": 24
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 80,
+        "y": 25
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 81,
+        "y": 25
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 16,
+        "y": 26
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 17,
+        "y": 26
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 31,
+        "y": 26
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 85,
+        "y": 31
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 86,
+        "y": 31
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 12,
+        "y": 32
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 13,
+        "y": 32
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 27,
+        "y": 32
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 41,
+        "y": 32
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 55,
+        "y": 32
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 11,
+        "y": 35
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 84,
+        "y": 35
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 79,
+        "y": 37
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 74,
+        "y": 39
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 76,
+        "y": 39
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 74,
+        "y": 40
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 74,
+        "y": 51
+      },
+      "pixels": 2,
+      "target": 2,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 70,
+        "y": 12
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 70,
+        "y": 13
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 71,
+        "y": 13
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 25,
+        "y": 14
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 39,
+        "y": 14
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 53,
+        "y": 14
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 67,
+        "y": 14
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 72,
+        "y": 15
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 23,
+        "y": 16
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 72,
+        "y": 16
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 73,
+        "y": 16
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 23,
+        "y": 17
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 37,
+        "y": 17
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 51,
+        "y": 17
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 65,
+        "y": 17
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 73,
+        "y": 17
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 74,
+        "y": 17
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 74,
+        "y": 18
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 75,
+        "y": 18
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 21,
+        "y": 19
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 76,
+        "y": 19
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 21,
+        "y": 20
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 35,
+        "y": 20
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 49,
+        "y": 20
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 63,
+        "y": 20
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 74,
+        "y": 21
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 77,
+        "y": 21
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 19,
+        "y": 22
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 73,
+        "y": 22
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 77,
+        "y": 22
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 78,
+        "y": 22
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 19,
+        "y": 23
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 33,
+        "y": 23
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 47,
+        "y": 23
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 61,
+        "y": 23
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 72,
+        "y": 23
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 78,
+        "y": 23
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 79,
+        "y": 23
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 71,
+        "y": 24
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 79,
+        "y": 24
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 80,
+        "y": 24
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 17,
+        "y": 25
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 70,
+        "y": 25
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 69,
+        "y": 26
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 81,
+        "y": 27
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 82,
+        "y": 27
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 15,
+        "y": 28
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 82,
+        "y": 28
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 83,
+        "y": 28
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 14,
+        "y": 29
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 83,
+        "y": 29
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 84,
+        "y": 29
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 84,
+        "y": 30
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 85,
+        "y": 30
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 13,
+        "y": 31
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 56,
+        "y": 31
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 64,
+        "y": 31
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 63,
+        "y": 32
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 62,
+        "y": 33
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 87,
+        "y": 33
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 11,
+        "y": 34
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 12,
+        "y": 34
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 26,
+        "y": 34
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 40,
+        "y": 34
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 61,
+        "y": 34
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 88,
+        "y": 34
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 1,
+      "anchor": {
+        "x": 60,
+        "y": 35
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    },
+    {
+      "partIndex": 0,
+      "anchor": {
+        "x": 86,
+        "y": 35
+      },
+      "pixels": 1,
+      "target": 1,
+      "pure": true
+    }
+  ],
+  "metrics": {
+    "strict": [
+      {
+        "tp": 719,
+        "fp": 0,
+        "fn": 1411,
+        "precision": 1,
+        "coverage": 0.33755868544600937
+      },
+      {
+        "tp": 455,
+        "fp": 0,
+        "fn": 638,
+        "precision": 1,
+        "coverage": 0.4162854528819762
+      }
+    ],
+    "oracleReviewed": [
+      {
+        "tp": 2125,
+        "fp": 0,
+        "fn": 5,
+        "precision": 1,
+        "coverage": 0.9976525821596244
+      },
+      {
+        "tp": 1084,
+        "fp": 0,
+        "fn": 9,
+        "precision": 1,
+        "coverage": 0.9917657822506862
+      }
+    ],
+    "oracleUncapped": [
+      {
+        "tp": 2130,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "coverage": 1
+      },
+      {
+        "tp": 1093,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "coverage": 1
+      }
+    ]
+  },
+  "total": {
+    "strict": {
+      "tp": 1174,
+      "fp": 0,
+      "fn": 2049,
+      "precision": 1,
+      "coverage": 0.3642569035060503
+    },
+    "oracleReviewed": {
+      "tp": 3209,
+      "fp": 0,
+      "fn": 14,
+      "precision": 1,
+      "coverage": 0.9956562209121936
+    },
+    "oracleUncapped": {
+      "tp": 3223,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "coverage": 1
+    }
+  },
+  "preservation": {
+    "sourceAndDuplicateExact": true,
+    "partImagesExact": true,
+    "undoExact": true
+  }
+}

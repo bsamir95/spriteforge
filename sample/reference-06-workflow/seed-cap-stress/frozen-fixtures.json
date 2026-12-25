@@ -1,0 +1,158 @@
+{
+  "scope": "Independent intentional seed-ceiling stress; not included in the six frozen diagnostic families.",
+  "rows": [
+    {
+      "slug": "observatory-glass-rack",
+      "dimensions": [
+        78,
+        65
+      ],
+      "sourceSha256": "ad3c05d12177e10dfa3402c8b5db1a8b563f8216da7a1f2fa1d0d129f257230f",
+      "archiveSha256": "72cc36e006981af03337e57186ec64eadecd9c30eedfcb5b44691ef9068324f2",
+      "parts": [
+        {
+          "name": "Brass lugs",
+          "seeds": [
+            {
+              "x": 7,
+              "y": 4
+            }
+          ],
+          "allowedColors": [
+            "#503c42",
+            "#b18b52",
+            "#e0b969",
+            "#f1d79a",
+            "#342a32"
+          ],
+          "reviewPoints": [
+            {
+              "x": 20,
+              "y": 4
+            },
+            {
+              "x": 33,
+              "y": 4
+            },
+            {
+              "x": 46,
+              "y": 4
+            },
+            {
+              "x": 59,
+              "y": 4
+            },
+            {
+              "x": 7,
+              "y": 60
+            },
+            {
+              "x": 20,
+              "y": 60
+            },
+            {
+              "x": 33,
+              "y": 60
+            },
+            {
+              "x": 46,
+              "y": 60
+            },
+            {
+              "x": 59,
+              "y": 60
+            }
+          ]
+        },
+        {
+          "name": "Glass panes",
+          "seeds": [
+            {
+              "x": 10,
+              "y": 13
+            }
+          ],
+          "allowedColors": [
+            "#31535a",
+            "#47777c",
+            "#70a2a0",
+            "#a4c7b8",
+            "#342a32"
+          ],
+          "reviewPoints": [
+            {
+              "x": 24,
+              "y": 13
+            },
+            {
+              "x": 38,
+              "y": 13
+            },
+            {
+              "x": 52,
+              "y": 13
+            },
+            {
+              "x": 10,
+              "y": 29
+            },
+            {
+              "x": 24,
+              "y": 29
+            },
+            {
+              "x": 38,
+              "y": 29
+            },
+            {
+              "x": 52,
+              "y": 29
+            },
+            {
+              "x": 10,
+              "y": 45
+            },
+            {
+              "x": 24,
+              "y": 45
+            },
+            {
+              "x": 38,
+              "y": 45
+            },
+            {
+              "x": 52,
+              "y": 45
+            }
+          ]
+        }
+      ],
+      "protected": [
+        {
+          "x": 10,
+          "y": 14,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "excluded": [],
+      "materialFull": [
+        200,
+        1188
+      ],
+      "materialBlocked": [
+        0,
+        1
+      ],
+      "unknownSwatchPixels": [
+        20,
+        30
+      ],
+      "truthPixels": [
+        200,
+        1187
+      ],
+      "artisticScore": null
+    }
+  ]
+}

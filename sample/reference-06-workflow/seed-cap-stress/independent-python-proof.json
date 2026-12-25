@@ -1,0 +1,90 @@
+{
+  "method": "Independent OpenCV BGRA PNG decode and connectedComponentsWithStats connectivity=4; NumPy exact source pixels, guard, disjoint assignment and metrics",
+  "numpy": "2.5.5",
+  "opencv": "5.1.0",
+  "assetFamilies": 1,
+  "componentCount": 22,
+  "totals": {
+    "strict": {
+      "tp": 118,
+      "fp": 0,
+      "fn": 1269
+    },
+    "discovery": {
+      "tp": 118,
+      "fp": 0,
+      "fn": 1269
+    },
+    "reviewed": {
+      "tp": 1387,
+      "fp": 0,
+      "fn": 0
+    },
+    "manualAdditionalMarkers": {
+      "tp": 713,
+      "fp": 0,
+      "fn": 674
+    },
+    "reviewedAtOldMarkerCap": {
+      "tp": 713,
+      "fp": 0,
+      "fn": 674
+    },
+    "blindAll": {
+      "tp": 1387,
+      "fp": 50,
+      "fn": 0
+    }
+  },
+  "families": [
+    {
+      "slug": "observatory-glass-rack",
+      "sourceAndDuplicateExact": true,
+      "guardedPixelsNeverAssigned": true,
+      "components": [
+        {
+          "part": "Brass lugs",
+          "candidateComponents": 10,
+          "eligibleResidualPixels": 200,
+          "selectedComponentPixels": 180
+        },
+        {
+          "part": "Glass panes",
+          "candidateComponents": 12,
+          "eligibleResidualPixels": 1119,
+          "selectedComponentPixels": 1089
+        }
+      ],
+      "strict": {
+        "tp": 118,
+        "fp": 0,
+        "fn": 1269
+      },
+      "discovery": {
+        "tp": 118,
+        "fp": 0,
+        "fn": 1269
+      },
+      "reviewed": {
+        "tp": 1387,
+        "fp": 0,
+        "fn": 0
+      },
+      "manualAdditionalMarkers": {
+        "tp": 713,
+        "fp": 0,
+        "fn": 674
+      },
+      "reviewedAtOldMarkerCap": {
+        "tp": 713,
+        "fp": 0,
+        "fn": 674
+      },
+      "blindAll": {
+        "tp": 1387,
+        "fp": 50,
+        "fn": 0
+      }
+    }
+  ]
+}

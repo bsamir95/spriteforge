@@ -1,0 +1,81 @@
+{
+  "id": "a8edec9f-870",
+  "name": "harbor-lantern · separated parts",
+  "category": "Imports",
+  "width": 42,
+  "height": 44,
+  "description": "",
+  "tags": [],
+  "favorite": false,
+  "projectId": "afe1ca01-04d",
+  "styleId": "main",
+  "styleVersion": 1,
+  "pixelScale": 1,
+  "tileSize": 16,
+  "worldScale": 32,
+  "perspective": "Three-quarter",
+  "created": "2026-12-25T11:47:55.647Z",
+  "modified": "2026-12-25T11:47:55.647Z",
+  "version": 1,
+  "source": "Duplicate",
+  "license": "Unspecified",
+  "provenance": "Local PNG",
+  "references": [
+    "33217c92-019"
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "frames": [
+    {
+      "duration": 125,
+      "tag": "Idle",
+      "overrides": {}
+    }
+  ],
+  "layers": [
+    {
+      "name": "harbor-lantern",
+      "id": "75cdce0a-7fe",
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "x": 0,
+      "y": 0,
+      "hasMask": false
+    },
+    {
+      "name": "Brass frame",
+      "id": "cbde45f9-694",
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "x": 0,
+      "y": 0,
+      "hasMask": false
+    },
+    {
+      "name": "Glazed panes",
+      "id": "3196a5ef-6c8",
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "x": 0,
+      "y": 0,
+      "hasMask": false
+    }
+  ],
+  "status": "Draft",
+  "approved": false,
+  "previewKey": "64891a98dc5d08867504a953",
+  "hasSelection": true,
+  "protectedRegionCount": 1
+}

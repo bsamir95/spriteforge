@@ -1,0 +1,521 @@
+{
+  "scope": "Original diagnostic native sprite families generated using public SpriteForge drawing SDK. Manual seed/review points fixed in geometry spec, source truth from layer ownership and explicit authored material colors; no arbitrary semantic recognition.",
+  "rows": [
+    {
+      "slug": "harbor-lantern",
+      "dimensions": [
+        42,
+        44
+      ],
+      "sourceSha256": "e9cd0400ab45cce005ae175301c05ce5601453715115eb84700cc767dc7b9818",
+      "archiveSha256": "2e1ccd6e6716d2b223eed7e493dc6c802f8f380210d8cbd2f839e33962cebf86",
+      "parts": [
+        {
+          "name": "Brass frame",
+          "seeds": [
+            {
+              "x": 15,
+              "y": 5
+            }
+          ],
+          "allowedColors": [
+            "#503c42",
+            "#b18b52",
+            "#e0b969",
+            "#f1d79a",
+            "#342a32"
+          ],
+          "reviewPoints": [
+            {
+              "x": 15,
+              "y": 34
+            },
+            {
+              "x": 27,
+              "y": 16
+            }
+          ]
+        },
+        {
+          "name": "Glazed panes",
+          "seeds": [
+            {
+              "x": 12,
+              "y": 16
+            }
+          ],
+          "allowedColors": [
+            "#31535a",
+            "#47777c",
+            "#70a2a0",
+            "#a4c7b8",
+            "#342a32"
+          ],
+          "reviewPoints": [
+            {
+              "x": 21,
+              "y": 16
+            },
+            {
+              "x": 12,
+              "y": 27
+            },
+            {
+              "x": 21,
+              "y": 27
+            }
+          ]
+        }
+      ],
+      "protected": [
+        {
+          "x": 13,
+          "y": 17,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "excluded": [
+        {
+          "x": 22,
+          "y": 28
+        }
+      ],
+      "materialFull": [
+        287,
+        143
+      ],
+      "materialBlocked": [
+        0,
+        2
+      ],
+      "unknownSwatchPixels": [
+        0,
+        24
+      ],
+      "truthPixels": [
+        287,
+        141
+      ],
+      "artisticScore": null
+    },
+    {
+      "slug": "cobbler-boots",
+      "dimensions": [
+        53,
+        35
+      ],
+      "sourceSha256": "18dcc982c78d54bb1e483572d4e9582a3f71316ff1f1e356ba0bb967f1210fc1",
+      "archiveSha256": "f4c44b945a7eee95c9df855cd9ebfe147def2a43a3f4876100d937f214b32cab",
+      "parts": [
+        {
+          "name": "Leather uppers",
+          "seeds": [
+            {
+              "x": 10,
+              "y": 13
+            }
+          ],
+          "allowedColors": [
+            "#694936",
+            "#896047",
+            "#b47b52",
+            "#d9a36a",
+            "#342a32"
+          ],
+          "reviewPoints": [
+            {
+              "x": 33,
+              "y": 14
+            }
+          ]
+        },
+        {
+          "name": "Metal buckles",
+          "seeds": [
+            {
+              "x": 12,
+              "y": 10
+            }
+          ],
+          "allowedColors": [
+            "#503c42",
+            "#b18b52",
+            "#e0b969",
+            "#f1d79a",
+            "#342a32"
+          ],
+          "reviewPoints": [
+            {
+              "x": 36,
+              "y": 10
+            }
+          ]
+        }
+      ],
+      "protected": [],
+      "excluded": [],
+      "materialFull": [
+        544,
+        40
+      ],
+      "materialBlocked": [
+        0,
+        0
+      ],
+      "unknownSwatchPixels": [
+        27,
+        0
+      ],
+      "truthPixels": [
+        544,
+        40
+      ],
+      "artisticScore": null
+    },
+    {
+      "slug": "apothecary-shelf",
+      "dimensions": [
+        71,
+        44
+      ],
+      "sourceSha256": "29e198b7dd333aacded2378a725a9db7347595fb61dc6d7bc19152fb42908762",
+      "archiveSha256": "14c5b488cf49e056ac787e47bfe2f2846c255e7fb3610b3671f90f52cde85c83",
+      "parts": [
+        {
+          "name": "Timber rails",
+          "seeds": [
+            {
+              "x": 14,
+              "y": 29
+            }
+          ],
+          "allowedColors": [
+            "#694936",
+            "#896047",
+            "#b47b52",
+            "#d9a36a",
+            "#eac58a",
+            "#342a32"
+          ],
+          "reviewPoints": [
+            {
+              "x": 8,
+              "y": 37
+            }
+          ]
+        },
+        {
+          "name": "Bottle glass",
+          "seeds": [
+            {
+              "x": 9,
+              "y": 15
+            }
+          ],
+          "allowedColors": [
+            "#31535a",
+            "#47777c",
+            "#70a2a0",
+            "#a4c7b8",
+            "#342a32"
+          ],
+          "reviewPoints": [
+            {
+              "x": 27,
+              "y": 17
+            },
+            {
+              "x": 48,
+              "y": 12
+            }
+          ]
+        }
+      ],
+      "protected": [
+        {
+          "x": 9,
+          "y": 29,
+          "width": 2,
+          "height": 1
+        }
+      ],
+      "excluded": [],
+      "materialFull": [
+        570,
+        585
+      ],
+      "materialBlocked": [
+        2,
+        0
+      ],
+      "unknownSwatchPixels": [
+        0,
+        47
+      ],
+      "truthPixels": [
+        568,
+        585
+      ],
+      "artisticScore": null
+    },
+    {
+      "slug": "herb-window-box",
+      "dimensions": [
+        68,
+        43
+      ],
+      "sourceSha256": "c091fb0477a03caac1c2728b927a4053a92d69a2951d376eafdd87cde350c725",
+      "archiveSha256": "94d2d07b9428f7017fcf2842ff8ea9195e11e127dd1c9f0755d870354dc30d3d",
+      "parts": [
+        {
+          "name": "Herb leaves",
+          "seeds": [
+            {
+              "x": 9,
+              "y": 12
+            }
+          ],
+          "allowedColors": [
+            "#28483d",
+            "#3e6548",
+            "#58804d",
+            "#79a15a",
+            "#a9bc72",
+            "#342a32"
+          ],
+          "reviewPoints": [
+            {
+              "x": 29,
+              "y": 12
+            },
+            {
+              "x": 50,
+              "y": 12
+            }
+          ]
+        },
+        {
+          "name": "Terracotta",
+          "seeds": [
+            {
+              "x": 8,
+              "y": 29
+            }
+          ],
+          "allowedColors": [
+            "#633e49",
+            "#94534d",
+            "#bd7459",
+            "#de9b70",
+            "#342a32"
+          ],
+          "reviewPoints": [
+            {
+              "x": 52,
+              "y": 36
+            }
+          ]
+        }
+      ],
+      "protected": [],
+      "excluded": [
+        {
+          "x": 8,
+          "y": 13
+        }
+      ],
+      "materialFull": [
+        219,
+        517
+      ],
+      "materialBlocked": [
+        1,
+        0
+      ],
+      "unknownSwatchPixels": [
+        16,
+        0
+      ],
+      "truthPixels": [
+        218,
+        517
+      ],
+      "artisticScore": null
+    },
+    {
+      "slug": "survey-compass",
+      "dimensions": [
+        48,
+        40
+      ],
+      "sourceSha256": "c3d04633c8012c321f18dfd426fab9dd188acf637d315e6a46a1c3faaca39400",
+      "archiveSha256": "0803913cd622f2c0fef584d4bab633f0bb1f695f5332225136b44523d0c6ce5e",
+      "parts": [
+        {
+          "name": "Brass casing",
+          "seeds": [
+            {
+              "x": 13,
+              "y": 8
+            }
+          ],
+          "allowedColors": [
+            "#503c42",
+            "#b18b52",
+            "#e0b969",
+            "#f1d79a",
+            "#342a32"
+          ],
+          "reviewPoints": [
+            {
+              "x": 24,
+              "y": 34
+            }
+          ]
+        },
+        {
+          "name": "Glass quadrants",
+          "seeds": [
+            {
+              "x": 13,
+              "y": 15
+            }
+          ],
+          "allowedColors": [
+            "#31535a",
+            "#47777c",
+            "#70a2a0",
+            "#a4c7b8",
+            "#342a32"
+          ],
+          "reviewPoints": [
+            {
+              "x": 25,
+              "y": 15
+            },
+            {
+              "x": 13,
+              "y": 25
+            },
+            {
+              "x": 25,
+              "y": 25
+            }
+          ]
+        }
+      ],
+      "protected": [
+        {
+          "x": 15,
+          "y": 16,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "excluded": [],
+      "materialFull": [
+        479,
+        221
+      ],
+      "materialBlocked": [
+        0,
+        1
+      ],
+      "unknownSwatchPixels": [
+        0,
+        18
+      ],
+      "truthPixels": [
+        479,
+        220
+      ],
+      "artisticScore": null
+    },
+    {
+      "slug": "fishing-rack",
+      "dimensions": [
+        75,
+        50
+      ],
+      "sourceSha256": "46cac0cc95fffda58186c31bfcf3bd12fd815738f2853a1a184ad83e2fe93127",
+      "archiveSha256": "4c9089c7938e5f2625f7e2382d62c4ae568350a59051b94f584283041e0c6871",
+      "parts": [
+        {
+          "name": "Timber support",
+          "seeds": [
+            {
+              "x": 9,
+              "y": 18
+            }
+          ],
+          "allowedColors": [
+            "#694936",
+            "#896047",
+            "#b47b52",
+            "#d9a36a",
+            "#eac58a",
+            "#342a32"
+          ],
+          "reviewPoints": [
+            {
+              "x": 59,
+              "y": 19
+            },
+            {
+              "x": 30,
+              "y": 7
+            }
+          ]
+        },
+        {
+          "name": "Rope coils",
+          "seeds": [
+            {
+              "x": 18,
+              "y": 24
+            }
+          ],
+          "allowedColors": [
+            "#b18b52",
+            "#e0b969",
+            "#f1d79a",
+            "#342a32"
+          ],
+          "reviewPoints": [
+            {
+              "x": 42,
+              "y": 31
+            }
+          ]
+        }
+      ],
+      "protected": [
+        {
+          "x": 6,
+          "y": 19,
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "excluded": [],
+      "materialFull": [
+        762,
+        328
+      ],
+      "materialBlocked": [
+        1,
+        0
+      ],
+      "unknownSwatchPixels": [
+        0,
+        28
+      ],
+      "truthPixels": [
+        761,
+        328
+      ],
+      "artisticScore": null
+    }
+  ]
+}

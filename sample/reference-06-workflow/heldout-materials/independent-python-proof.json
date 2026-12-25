@@ -1,0 +1,335 @@
+{
+  "method": "Independent OpenCV BGRA PNG decode and connectedComponentsWithStats connectivity=4; NumPy exact source pixels, guard, disjoint assignment and metrics",
+  "numpy": "2.5.5",
+  "opencv": "5.1.0",
+  "assetFamilies": 6,
+  "componentCount": 27,
+  "totals": {
+    "strict": {
+      "tp": 2449,
+      "fp": 0,
+      "fn": 2239
+    },
+    "discovery": {
+      "tp": 2449,
+      "fp": 0,
+      "fn": 2239
+    },
+    "reviewed": {
+      "tp": 4686,
+      "fp": 0,
+      "fn": 2
+    },
+    "manualAdditionalMarkers": {
+      "tp": 4686,
+      "fp": 0,
+      "fn": 2
+    },
+    "reviewedAtOldMarkerCap": {
+      "tp": 4686,
+      "fp": 0,
+      "fn": 2
+    },
+    "blindAll": {
+      "tp": 4688,
+      "fp": 160,
+      "fn": 0
+    }
+  },
+  "families": [
+    {
+      "slug": "harbor-lantern",
+      "sourceAndDuplicateExact": true,
+      "guardedPixelsNeverAssigned": true,
+      "components": [
+        {
+          "part": "Brass frame",
+          "candidateComponents": 2,
+          "eligibleResidualPixels": 181,
+          "selectedComponentPixels": 181
+        },
+        {
+          "part": "Glazed panes",
+          "candidateComponents": 4,
+          "eligibleResidualPixels": 124,
+          "selectedComponentPixels": 100
+        }
+      ],
+      "strict": {
+        "tp": 147,
+        "fp": 0,
+        "fn": 281
+      },
+      "discovery": {
+        "tp": 147,
+        "fp": 0,
+        "fn": 281
+      },
+      "reviewed": {
+        "tp": 428,
+        "fp": 0,
+        "fn": 0
+      },
+      "manualAdditionalMarkers": {
+        "tp": 428,
+        "fp": 0,
+        "fn": 0
+      },
+      "reviewedAtOldMarkerCap": {
+        "tp": 428,
+        "fp": 0,
+        "fn": 0
+      },
+      "blindAll": {
+        "tp": 428,
+        "fp": 24,
+        "fn": 0
+      }
+    },
+    {
+      "slug": "cobbler-boots",
+      "sourceAndDuplicateExact": true,
+      "guardedPixelsNeverAssigned": true,
+      "components": [
+        {
+          "part": "Leather uppers",
+          "candidateComponents": 2,
+          "eligibleResidualPixels": 299,
+          "selectedComponentPixels": 272
+        },
+        {
+          "part": "Metal buckles",
+          "candidateComponents": 1,
+          "eligibleResidualPixels": 20,
+          "selectedComponentPixels": 20
+        }
+      ],
+      "strict": {
+        "tp": 292,
+        "fp": 0,
+        "fn": 292
+      },
+      "discovery": {
+        "tp": 292,
+        "fp": 0,
+        "fn": 292
+      },
+      "reviewed": {
+        "tp": 584,
+        "fp": 0,
+        "fn": 0
+      },
+      "manualAdditionalMarkers": {
+        "tp": 584,
+        "fp": 0,
+        "fn": 0
+      },
+      "reviewedAtOldMarkerCap": {
+        "tp": 584,
+        "fp": 0,
+        "fn": 0
+      },
+      "blindAll": {
+        "tp": 584,
+        "fp": 27,
+        "fn": 0
+      }
+    },
+    {
+      "slug": "apothecary-shelf",
+      "sourceAndDuplicateExact": true,
+      "guardedPixelsNeverAssigned": true,
+      "components": [
+        {
+          "part": "Timber rails",
+          "candidateComponents": 1,
+          "eligibleResidualPixels": 285,
+          "selectedComponentPixels": 285
+        },
+        {
+          "part": "Bottle glass",
+          "candidateComponents": 3,
+          "eligibleResidualPixels": 437,
+          "selectedComponentPixels": 390
+        }
+      ],
+      "strict": {
+        "tp": 478,
+        "fp": 0,
+        "fn": 675
+      },
+      "discovery": {
+        "tp": 478,
+        "fp": 0,
+        "fn": 675
+      },
+      "reviewed": {
+        "tp": 1153,
+        "fp": 0,
+        "fn": 0
+      },
+      "manualAdditionalMarkers": {
+        "tp": 1153,
+        "fp": 0,
+        "fn": 0
+      },
+      "reviewedAtOldMarkerCap": {
+        "tp": 1153,
+        "fp": 0,
+        "fn": 0
+      },
+      "blindAll": {
+        "tp": 1153,
+        "fp": 47,
+        "fn": 0
+      }
+    },
+    {
+      "slug": "herb-window-box",
+      "sourceAndDuplicateExact": true,
+      "guardedPixelsNeverAssigned": true,
+      "components": [
+        {
+          "part": "Herb leaves",
+          "candidateComponents": 3,
+          "eligibleResidualPixels": 162,
+          "selectedComponentPixels": 146
+        },
+        {
+          "part": "Terracotta",
+          "candidateComponents": 1,
+          "eligibleResidualPixels": 61,
+          "selectedComponentPixels": 61
+        }
+      ],
+      "strict": {
+        "tp": 528,
+        "fp": 0,
+        "fn": 207
+      },
+      "discovery": {
+        "tp": 528,
+        "fp": 0,
+        "fn": 207
+      },
+      "reviewed": {
+        "tp": 735,
+        "fp": 0,
+        "fn": 0
+      },
+      "manualAdditionalMarkers": {
+        "tp": 735,
+        "fp": 0,
+        "fn": 0
+      },
+      "reviewedAtOldMarkerCap": {
+        "tp": 735,
+        "fp": 0,
+        "fn": 0
+      },
+      "blindAll": {
+        "tp": 735,
+        "fp": 16,
+        "fn": 0
+      }
+    },
+    {
+      "slug": "survey-compass",
+      "sourceAndDuplicateExact": true,
+      "guardedPixelsNeverAssigned": true,
+      "components": [
+        {
+          "part": "Brass casing",
+          "candidateComponents": 1,
+          "eligibleResidualPixels": 28,
+          "selectedComponentPixels": 28
+        },
+        {
+          "part": "Glass quadrants",
+          "candidateComponents": 5,
+          "eligibleResidualPixels": 180,
+          "selectedComponentPixels": 160
+        }
+      ],
+      "strict": {
+        "tp": 509,
+        "fp": 0,
+        "fn": 190
+      },
+      "discovery": {
+        "tp": 509,
+        "fp": 0,
+        "fn": 190
+      },
+      "reviewed": {
+        "tp": 697,
+        "fp": 0,
+        "fn": 2
+      },
+      "manualAdditionalMarkers": {
+        "tp": 697,
+        "fp": 0,
+        "fn": 2
+      },
+      "reviewedAtOldMarkerCap": {
+        "tp": 697,
+        "fp": 0,
+        "fn": 2
+      },
+      "blindAll": {
+        "tp": 699,
+        "fp": 18,
+        "fn": 0
+      }
+    },
+    {
+      "slug": "fishing-rack",
+      "sourceAndDuplicateExact": true,
+      "guardedPixelsNeverAssigned": true,
+      "components": [
+        {
+          "part": "Timber support",
+          "candidateComponents": 2,
+          "eligibleResidualPixels": 483,
+          "selectedComponentPixels": 483
+        },
+        {
+          "part": "Rope coils",
+          "candidateComponents": 2,
+          "eligibleResidualPixels": 139,
+          "selectedComponentPixels": 111
+        }
+      ],
+      "strict": {
+        "tp": 495,
+        "fp": 0,
+        "fn": 594
+      },
+      "discovery": {
+        "tp": 495,
+        "fp": 0,
+        "fn": 594
+      },
+      "reviewed": {
+        "tp": 1089,
+        "fp": 0,
+        "fn": 0
+      },
+      "manualAdditionalMarkers": {
+        "tp": 1089,
+        "fp": 0,
+        "fn": 0
+      },
+      "reviewedAtOldMarkerCap": {
+        "tp": 1089,
+        "fp": 0,
+        "fn": 0
+      },
+      "blindAll": {
+        "tp": 1089,
+        "fp": 28,
+        "fn": 0
+      }
+    }
+  ]
+}

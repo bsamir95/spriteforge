@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "name": "First-use driftwood · material ramp",
+  "description": "Local alpha cleanup, fit and project-palette mapping",
+  "image": "asset.png",
+  "width": 36,
+  "height": 23,
+  "pivot": [
+    18,
+    11.5
+  ],
+  "coordinateSpace": "top-left-canvas-pixels",
+  "frame": 0,
+  "source": "Duplicate",
+  "seed": null,
+  "renderer": null,
+  "rendererRevision": null,
+  "recipe": null,
+  "renderProfile": null,
+  "generatorPixelsChanged": null,
+  "bounds": {
+    "x": 2,
+    "y": 1,
+    "w": 32,
+    "h": 20
+  },
+  "margin": {
+    "left": 2,
+    "top": 1,
+    "right": 2,
+    "bottom": 2
+  },
+  "alpha": {
+    "transparent": 437,
+    "partial": 0,
+    "opaque": 391
+  },
+  "pixelGrid": null,
+  "palette": {
+    "colors": [
+      "#317148",
+      "#442624",
+      "#519142",
+      "#7c5037",
+      "#823848",
+      "#897786",
+      "#993e39",
+      "#c19462",
+      "#f99b45"
+    ],
+    "truncated": false,
+    "locked": false,
+    "outsidePalettePixels": 0
+  },
+  "sha256": {
+    "png": "27f9b884ada680d0dc24948987f9e2de5facf843ec18e3adeb4382bb61504112",
+    "rgba": "d6e48d6610ee4186014261807741403d2bd1eda55509b43efcb74b5b50e168fc"
+  }
+}

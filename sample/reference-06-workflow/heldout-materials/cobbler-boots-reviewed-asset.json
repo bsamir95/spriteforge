@@ -1,0 +1,80 @@
+{
+  "id": "9638d54b-b29",
+  "name": "cobbler-boots · separated parts",
+  "category": "Imports",
+  "width": 53,
+  "height": 35,
+  "description": "",
+  "tags": [],
+  "favorite": false,
+  "projectId": "dbd1f122-ce5",
+  "styleId": "main",
+  "styleVersion": 1,
+  "pixelScale": 1,
+  "tileSize": 16,
+  "worldScale": 32,
+  "perspective": "Three-quarter",
+  "created": "2026-12-25T11:47:55.712Z",
+  "modified": "2026-12-25T11:47:55.712Z",
+  "version": 1,
+  "source": "Duplicate",
+  "license": "Unspecified",
+  "provenance": "Local PNG",
+  "references": [
+    "a13b65e2-585"
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "frames": [
+    {
+      "duration": 125,
+      "tag": "Idle",
+      "overrides": {}
+    }
+  ],
+  "layers": [
+    {
+      "name": "cobbler-boots",
+      "id": "27bd9a72-f8d",
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "x": 0,
+      "y": 0,
+      "hasMask": false
+    },
+    {
+      "name": "Leather uppers",
+      "id": "62e71d04-c09",
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "x": 0,
+      "y": 0,
+      "hasMask": false
+    },
+    {
+      "name": "Metal buckles",
+      "id": "962a9fa8-8a8",
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "x": 0,
+      "y": 0,
+      "hasMask": false
+    }
+  ],
+  "status": "Draft",
+  "approved": false,
+  "previewKey": "8d04bbe505dc39b745f7d310",
+  "hasSelection": false
+}

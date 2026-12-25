@@ -1,0 +1,11 @@
+# Referansla ilk iş axını
+
+**Aşkarlanan problem:** Quick Start əvvəl vektor, xəritə və personaj üçün üç addım göstərirdi. Referans işi yalnız ümumi studiya qısayolu idi; importdan sonra kətanda seçim, material önbaxışı və PNG/JSON ixracına necə keçmək izah edilmirdi. Mobil pəncərədə workflow seçiləndə təlimat görünən hissənin altında qalırdı.
+
+**Düzəliş:** Dördüncü `Prepare a reference sprite` istiqaməti əlavə edildi. Mövcud Reference Studio alətlərindən istifadə edir. Referansı hazırla, seçimi çək, material tonlarını müqayisə et və nüsxəni ayrıca saxla, sonra aktiv sprite-ı ixrac et. Cari sprite adı göstərilir, mənşə və əlaqələr (provenance/lineage) yoxlanılır: Imports və Props kateqoriyasındakı grid bərpası, rectification, multiface nəticələri və əlaqəli nüsxələr də uyğun ola bilər. Uyğun statik referans sprite olmadıqda redaktə/ixrac qısayolları açılmır, material tonları yalnız uyğun seçilmiş rastr qatında görünür. Mobil mərhələ seçimi təlimatı görünən yerə gətirir. PNG hazırlığının rəngləri və ölçüləri dəyişə biləcəyi, gizli hissələri bərpa etmədiyi açıq qeyd olunur.
+
+**Real Chromium avtomatlaşdırması:** EN1440 və AZ390; təmiz server/browser, boş layihə UI, real 36×23 driftwood PNG, istifadəçinin gördüyü düymələr, seçim jesti, önbaxış, ayrı redaktə olunan nüsxə, UI ilə nüsxənin kateqoriyasını Props-a dəyişmə, ixrac mərkəzindən PNG+JSON, layihə arxivini UI vasitəsilə yenidən açma. Birbaşa API çağırışları yalnız müqayisə və yoxlama üçündür. Hər iki dil eyni 828 piksellik RGBA nəticəsi və hash verdi; hazırlığın saxladığı PNG önbaxışla, ixracın PNG-si material müqayisəsinin təsdiqlənən PNG-si ilə eynidir. Mənbə sprite və nümunə layihə qorunur; arxivdə iki ayrı sprite var. Kateqoriya dəyişsə də mənşə əlaqəsi düzgün ixrac target-ini saxladı. JS xətası və üfüqi daşma qeydə alınmadı. Mənşə guard-ının 2 ayrıca unit testi də keçdi (nüsxə zənciri, itkin əlaqə/dairəvi əlaqə, uyğun olmayan map/animasiya/vektor/skelet).
+
+Bu, bədii keyfiyyət qiymətləndirməsi və ya real yeni istifadəçinin 10–15 dəqiqəlik müstəqil sınağı deyil. Real istifadəçi müşahidəsi hələ tələb olunur. Rəng seçimi texniki smoke test üçündür; premium asset yaradılması iddiası yoxdur.
+
+Təkrar icra: `SPRITEFORGE_CHROMIUM=/path/to/chromium node scripts/check-reference-quick-start-browser.js <output-directory>`.

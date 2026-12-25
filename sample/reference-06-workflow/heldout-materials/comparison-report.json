@@ -1,0 +1,1748 @@
+{
+  "scope": "Six original authored diagnostic families, predeclared positive seeds and manual review points; explicit component review, not automated material recognition. No training. Truth excludes shared outline and protected/excluded target pixels.",
+  "frozenFixtureSha256": "142d3b640de760706f7c6c8fba62576942d20d5d76db13e74e9b4600940bc745",
+  "totals": {
+    "strict": {
+      "tp": 2449,
+      "fp": 0,
+      "fn": 2239,
+      "precision": 1,
+      "coverage": 0.5223976109215017
+    },
+    "discovery": {
+      "tp": 2449,
+      "fp": 0,
+      "fn": 2239,
+      "precision": 1,
+      "coverage": 0.5223976109215017
+    },
+    "reviewed": {
+      "tp": 4686,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1,
+      "coverage": 0.9995733788395904
+    },
+    "manualAdditionalMarkers": {
+      "tp": 4686,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1,
+      "coverage": 0.9995733788395904
+    },
+    "reviewedAtOldMarkerCap": {
+      "tp": 4686,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1,
+      "coverage": 0.9995733788395904
+    },
+    "blindAll": {
+      "tp": 4688,
+      "fp": 160,
+      "fn": 0,
+      "precision": 0.966996699669967,
+      "coverage": 1
+    }
+  },
+  "results": [
+    {
+      "slug": "harbor-lantern",
+      "sourceSha256": "e9cd0400ab45cce005ae175301c05ce5601453715115eb84700cc767dc7b9818",
+      "truthPixels": [
+        287,
+        141
+      ],
+      "materialBlocked": [
+        0,
+        2
+      ],
+      "unknownSwatchPixels": [
+        0,
+        24
+      ],
+      "candidates": [
+        {
+          "id": "caf999b54488fe29bb9cfb077f297bda803b85f6f2161636d43793246cf522e3",
+          "partIndex": 0,
+          "partName": "Brass frame",
+          "pixels": 147,
+          "bounds": {
+            "x": 9,
+            "y": 33,
+            "w": 24,
+            "h": 7
+          },
+          "anchor": {
+            "x": 11,
+            "y": 33
+          },
+          "selected": false
+        },
+        {
+          "id": "098e0db6ba78825f268c97dfcd126936946f80106fbbdcf0bfc4e379bc3ac21b",
+          "partIndex": 1,
+          "partName": "Glazed panes",
+          "pixels": 36,
+          "bounds": {
+            "x": 11,
+            "y": 25,
+            "w": 6,
+            "h": 6
+          },
+          "anchor": {
+            "x": 11,
+            "y": 25
+          },
+          "selected": false
+        },
+        {
+          "id": "b8cbeaa61e4e34ffc3dc51d59ed820d27ba245bf2f4a45f517dd2b268b86b4c2",
+          "partIndex": 1,
+          "partName": "Glazed panes",
+          "pixels": 35,
+          "bounds": {
+            "x": 20,
+            "y": 14,
+            "w": 5,
+            "h": 7
+          },
+          "anchor": {
+            "x": 20,
+            "y": 14
+          },
+          "selected": false
+        },
+        {
+          "id": "0189c4be4fba21e8f94c136f0bfccfff596e27181723870e62ce962187461da6",
+          "partIndex": 0,
+          "partName": "Brass frame",
+          "pixels": 34,
+          "bounds": {
+            "x": 27,
+            "y": 13,
+            "w": 2,
+            "h": 17
+          },
+          "anchor": {
+            "x": 27,
+            "y": 13
+          },
+          "selected": false
+        },
+        {
+          "id": "b86f41a6ab15cc35ee899d38ae8dd1bf1a36086bfd8e69a49eb1f65b4842e371",
+          "partIndex": 1,
+          "partName": "Glazed panes",
+          "pixels": 29,
+          "bounds": {
+            "x": 20,
+            "y": 25,
+            "w": 5,
+            "h": 6
+          },
+          "anchor": {
+            "x": 20,
+            "y": 25
+          },
+          "selected": false
+        },
+        {
+          "id": "dcda6b60134be9a5a525609e6dc48423373b39b7f9fe2b54b1454e36b637d3ab",
+          "partIndex": 1,
+          "partName": "Glazed panes",
+          "pixels": 24,
+          "bounds": {
+            "x": 35,
+            "y": 5,
+            "w": 3,
+            "h": 8
+          },
+          "anchor": {
+            "x": 35,
+            "y": 5
+          },
+          "selected": false
+        }
+      ],
+      "omittedCandidates": 0,
+      "selectedIds": [
+        "caf999b54488fe29bb9cfb077f297bda803b85f6f2161636d43793246cf522e3",
+        "0189c4be4fba21e8f94c136f0bfccfff596e27181723870e62ce962187461da6",
+        "b8cbeaa61e4e34ffc3dc51d59ed820d27ba245bf2f4a45f517dd2b268b86b4c2",
+        "098e0db6ba78825f268c97dfcd126936946f80106fbbdcf0bfc4e379bc3ac21b",
+        "b86f41a6ab15cc35ee899d38ae8dd1bf1a36086bfd8e69a49eb1f65b4842e371"
+      ],
+      "reviewLog": [
+        {
+          "partIndex": 0,
+          "point": {
+            "x": 15,
+            "y": 34
+          },
+          "status": "candidate",
+          "id": "caf999b54488fe29bb9cfb077f297bda803b85f6f2161636d43793246cf522e3"
+        },
+        {
+          "partIndex": 0,
+          "point": {
+            "x": 27,
+            "y": 16
+          },
+          "status": "candidate",
+          "id": "0189c4be4fba21e8f94c136f0bfccfff596e27181723870e62ce962187461da6"
+        },
+        {
+          "partIndex": 1,
+          "point": {
+            "x": 21,
+            "y": 16
+          },
+          "status": "candidate",
+          "id": "b8cbeaa61e4e34ffc3dc51d59ed820d27ba245bf2f4a45f517dd2b268b86b4c2"
+        },
+        {
+          "partIndex": 1,
+          "point": {
+            "x": 12,
+            "y": 27
+          },
+          "status": "candidate",
+          "id": "098e0db6ba78825f268c97dfcd126936946f80106fbbdcf0bfc4e379bc3ac21b"
+        },
+        {
+          "partIndex": 1,
+          "point": {
+            "x": 21,
+            "y": 27
+          },
+          "status": "candidate",
+          "id": "b86f41a6ab15cc35ee899d38ae8dd1bf1a36086bfd8e69a49eb1f65b4842e371"
+        }
+      ],
+      "seedMarks": 2,
+      "candidateClicks": 5,
+      "reviewedAtOldMarkerCapClicks": 5,
+      "manualMarkerCapApplied": false,
+      "manualAdditionalMarkerClicks": 5,
+      "metrics": {
+        "strict": {
+          "parts": [
+            {
+              "tp": 106,
+              "fp": 0,
+              "fn": 181,
+              "precision": 1,
+              "coverage": 0.3693379790940767
+            },
+            {
+              "tp": 41,
+              "fp": 0,
+              "fn": 100,
+              "precision": 1,
+              "coverage": 0.2907801418439716
+            }
+          ],
+          "tp": 147,
+          "fp": 0,
+          "fn": 281,
+          "precision": 1,
+          "coverage": 0.34345794392523366
+        },
+        "discovery": {
+          "parts": [
+            {
+              "tp": 106,
+              "fp": 0,
+              "fn": 181,
+              "precision": 1,
+              "coverage": 0.3693379790940767
+            },
+            {
+              "tp": 41,
+              "fp": 0,
+              "fn": 100,
+              "precision": 1,
+              "coverage": 0.2907801418439716
+            }
+          ],
+          "tp": 147,
+          "fp": 0,
+          "fn": 281,
+          "precision": 1,
+          "coverage": 0.34345794392523366
+        },
+        "reviewed": {
+          "parts": [
+            {
+              "tp": 287,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            },
+            {
+              "tp": 141,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            }
+          ],
+          "tp": 428,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "coverage": 1
+        },
+        "manualAdditionalMarkers": {
+          "parts": [
+            {
+              "tp": 287,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            },
+            {
+              "tp": 141,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            }
+          ],
+          "tp": 428,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "coverage": 1
+        },
+        "reviewedAtOldMarkerCap": {
+          "parts": [
+            {
+              "tp": 287,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            },
+            {
+              "tp": 141,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            }
+          ],
+          "tp": 428,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "coverage": 1
+        },
+        "blindAll": {
+          "parts": [
+            {
+              "tp": 287,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            },
+            {
+              "tp": 141,
+              "fp": 24,
+              "fn": 0,
+              "precision": 0.8545454545454545,
+              "coverage": 1
+            }
+          ],
+          "tp": 428,
+          "fp": 24,
+          "fn": 0,
+          "precision": 0.9469026548672567,
+          "coverage": 1
+        }
+      },
+      "sourceAndDuplicateExact": true,
+      "undoExact": true,
+      "protectionCounts": 1,
+      "excludedCount": 1,
+      "metGate": true
+    },
+    {
+      "slug": "cobbler-boots",
+      "sourceSha256": "18dcc982c78d54bb1e483572d4e9582a3f71316ff1f1e356ba0bb967f1210fc1",
+      "truthPixels": [
+        544,
+        40
+      ],
+      "materialBlocked": [
+        0,
+        0
+      ],
+      "unknownSwatchPixels": [
+        27,
+        0
+      ],
+      "candidates": [
+        {
+          "id": "fefdf469b58a9fcad8e229e9f2e1bce77f22db331f6bac29f36801d2cb063f28",
+          "partIndex": 0,
+          "partName": "Leather uppers",
+          "pixels": 272,
+          "bounds": {
+            "x": 29,
+            "y": 4,
+            "w": 18,
+            "h": 24
+          },
+          "anchor": {
+            "x": 31,
+            "y": 4
+          },
+          "selected": false
+        },
+        {
+          "id": "82fbdceaaf5fe7f84112e8002a8fcc8158675067aaeb7faff77521275af5c6f7",
+          "partIndex": 0,
+          "partName": "Leather uppers",
+          "pixels": 27,
+          "bounds": {
+            "x": 47,
+            "y": 3,
+            "w": 5,
+            "h": 7
+          },
+          "anchor": {
+            "x": 47,
+            "y": 3
+          },
+          "selected": false
+        },
+        {
+          "id": "399820f0d7c8d48b79bcb1fef03ced1b9d54b37f9e2a771e12c09868620353de",
+          "partIndex": 1,
+          "partName": "Metal buckles",
+          "pixels": 20,
+          "bounds": {
+            "x": 36,
+            "y": 9,
+            "w": 5,
+            "h": 4
+          },
+          "anchor": {
+            "x": 36,
+            "y": 9
+          },
+          "selected": false
+        }
+      ],
+      "omittedCandidates": 0,
+      "selectedIds": [
+        "fefdf469b58a9fcad8e229e9f2e1bce77f22db331f6bac29f36801d2cb063f28",
+        "399820f0d7c8d48b79bcb1fef03ced1b9d54b37f9e2a771e12c09868620353de"
+      ],
+      "reviewLog": [
+        {
+          "partIndex": 0,
+          "point": {
+            "x": 33,
+            "y": 14
+          },
+          "status": "candidate",
+          "id": "fefdf469b58a9fcad8e229e9f2e1bce77f22db331f6bac29f36801d2cb063f28"
+        },
+        {
+          "partIndex": 1,
+          "point": {
+            "x": 36,
+            "y": 10
+          },
+          "status": "candidate",
+          "id": "399820f0d7c8d48b79bcb1fef03ced1b9d54b37f9e2a771e12c09868620353de"
+        }
+      ],
+      "seedMarks": 2,
+      "candidateClicks": 2,
+      "reviewedAtOldMarkerCapClicks": 2,
+      "manualMarkerCapApplied": false,
+      "manualAdditionalMarkerClicks": 2,
+      "metrics": {
+        "strict": {
+          "parts": [
+            {
+              "tp": 272,
+              "fp": 0,
+              "fn": 272,
+              "precision": 1,
+              "coverage": 0.5
+            },
+            {
+              "tp": 20,
+              "fp": 0,
+              "fn": 20,
+              "precision": 1,
+              "coverage": 0.5
+            }
+          ],
+          "tp": 292,
+          "fp": 0,
+          "fn": 292,
+          "precision": 1,
+          "coverage": 0.5
+        },
+        "discovery": {
+          "parts": [
+            {
+              "tp": 272,
+              "fp": 0,
+              "fn": 272,
+              "precision": 1,
+              "coverage": 0.5
+            },
+            {
+              "tp": 20,
+              "fp": 0,
+              "fn": 20,
+              "precision": 1,
+              "coverage": 0.5
+            }
+          ],
+          "tp": 292,
+          "fp": 0,
+          "fn": 292,
+          "precision": 1,
+          "coverage": 0.5
+        },
+        "reviewed": {
+          "parts": [
+            {
+              "tp": 544,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            },
+            {
+              "tp": 40,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            }
+          ],
+          "tp": 584,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "coverage": 1
+        },
+        "manualAdditionalMarkers": {
+          "parts": [
+            {
+              "tp": 544,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            },
+            {
+              "tp": 40,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            }
+          ],
+          "tp": 584,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "coverage": 1
+        },
+        "reviewedAtOldMarkerCap": {
+          "parts": [
+            {
+              "tp": 544,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            },
+            {
+              "tp": 40,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            }
+          ],
+          "tp": 584,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "coverage": 1
+        },
+        "blindAll": {
+          "parts": [
+            {
+              "tp": 544,
+              "fp": 27,
+              "fn": 0,
+              "precision": 0.9527145359019265,
+              "coverage": 1
+            },
+            {
+              "tp": 40,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            }
+          ],
+          "tp": 584,
+          "fp": 27,
+          "fn": 0,
+          "precision": 0.955810147299509,
+          "coverage": 1
+        }
+      },
+      "sourceAndDuplicateExact": true,
+      "undoExact": true,
+      "protectionCounts": 0,
+      "excludedCount": 0,
+      "metGate": true
+    },
+    {
+      "slug": "apothecary-shelf",
+      "sourceSha256": "29e198b7dd333aacded2378a725a9db7347595fb61dc6d7bc19152fb42908762",
+      "truthPixels": [
+        568,
+        585
+      ],
+      "materialBlocked": [
+        2,
+        0
+      ],
+      "unknownSwatchPixels": [
+        0,
+        47
+      ],
+      "candidates": [
+        {
+          "id": "67e80e9d77004c1e4d2a362a00b40f274439ca0e410a2691f78d27cc1a6a8c05",
+          "partIndex": 0,
+          "partName": "Timber rails",
+          "pixels": 285,
+          "bounds": {
+            "x": 4,
+            "y": 36,
+            "w": 57,
+            "h": 5
+          },
+          "anchor": {
+            "x": 4,
+            "y": 36
+          },
+          "selected": false
+        },
+        {
+          "id": "0b17acecccf9ac5452975175838931d9c255f8f48244efc60427e6e387e4332a",
+          "partIndex": 1,
+          "partName": "Bottle glass",
+          "pixels": 195,
+          "bounds": {
+            "x": 45,
+            "y": 2,
+            "w": 11,
+            "h": 23
+          },
+          "anchor": {
+            "x": 48,
+            "y": 2
+          },
+          "selected": false
+        },
+        {
+          "id": "75bd4d7186ebd17750347d437fa3d51c5764034e815a403d5d1b9d90ea00e2b0",
+          "partIndex": 1,
+          "partName": "Bottle glass",
+          "pixels": 195,
+          "bounds": {
+            "x": 25,
+            "y": 4,
+            "w": 11,
+            "h": 23
+          },
+          "anchor": {
+            "x": 28,
+            "y": 4
+          },
+          "selected": false
+        },
+        {
+          "id": "a8b995155e044c9487d320f59f7081f8f164e280a92881a1a0d1b6c5486485e4",
+          "partIndex": 1,
+          "partName": "Bottle glass",
+          "pixels": 47,
+          "bounds": {
+            "x": 63,
+            "y": 26,
+            "w": 7,
+            "h": 9
+          },
+          "anchor": {
+            "x": 64,
+            "y": 26
+          },
+          "selected": false
+        }
+      ],
+      "omittedCandidates": 0,
+      "selectedIds": [
+        "67e80e9d77004c1e4d2a362a00b40f274439ca0e410a2691f78d27cc1a6a8c05",
+        "75bd4d7186ebd17750347d437fa3d51c5764034e815a403d5d1b9d90ea00e2b0",
+        "0b17acecccf9ac5452975175838931d9c255f8f48244efc60427e6e387e4332a"
+      ],
+      "reviewLog": [
+        {
+          "partIndex": 0,
+          "point": {
+            "x": 8,
+            "y": 37
+          },
+          "status": "candidate",
+          "id": "67e80e9d77004c1e4d2a362a00b40f274439ca0e410a2691f78d27cc1a6a8c05"
+        },
+        {
+          "partIndex": 1,
+          "point": {
+            "x": 27,
+            "y": 17
+          },
+          "status": "candidate",
+          "id": "75bd4d7186ebd17750347d437fa3d51c5764034e815a403d5d1b9d90ea00e2b0"
+        },
+        {
+          "partIndex": 1,
+          "point": {
+            "x": 48,
+            "y": 12
+          },
+          "status": "candidate",
+          "id": "0b17acecccf9ac5452975175838931d9c255f8f48244efc60427e6e387e4332a"
+        }
+      ],
+      "seedMarks": 2,
+      "candidateClicks": 3,
+      "reviewedAtOldMarkerCapClicks": 3,
+      "manualMarkerCapApplied": false,
+      "manualAdditionalMarkerClicks": 3,
+      "metrics": {
+        "strict": {
+          "parts": [
+            {
+              "tp": 283,
+              "fp": 0,
+              "fn": 285,
+              "precision": 1,
+              "coverage": 0.4982394366197183
+            },
+            {
+              "tp": 195,
+              "fp": 0,
+              "fn": 390,
+              "precision": 1,
+              "coverage": 0.3333333333333333
+            }
+          ],
+          "tp": 478,
+          "fp": 0,
+          "fn": 675,
+          "precision": 1,
+          "coverage": 0.41457068516912404
+        },
+        "discovery": {
+          "parts": [
+            {
+              "tp": 283,
+              "fp": 0,
+              "fn": 285,
+              "precision": 1,
+              "coverage": 0.4982394366197183
+            },
+            {
+              "tp": 195,
+              "fp": 0,
+              "fn": 390,
+              "precision": 1,
+              "coverage": 0.3333333333333333
+            }
+          ],
+          "tp": 478,
+          "fp": 0,
+          "fn": 675,
+          "precision": 1,
+          "coverage": 0.41457068516912404
+        },
+        "reviewed": {
+          "parts": [
+            {
+              "tp": 568,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            },
+            {
+              "tp": 585,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            }
+          ],
+          "tp": 1153,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "coverage": 1
+        },
+        "manualAdditionalMarkers": {
+          "parts": [
+            {
+              "tp": 568,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            },
+            {
+              "tp": 585,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            }
+          ],
+          "tp": 1153,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "coverage": 1
+        },
+        "reviewedAtOldMarkerCap": {
+          "parts": [
+            {
+              "tp": 568,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            },
+            {
+              "tp": 585,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            }
+          ],
+          "tp": 1153,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "coverage": 1
+        },
+        "blindAll": {
+          "parts": [
+            {
+              "tp": 568,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            },
+            {
+              "tp": 585,
+              "fp": 47,
+              "fn": 0,
+              "precision": 0.9256329113924051,
+              "coverage": 1
+            }
+          ],
+          "tp": 1153,
+          "fp": 47,
+          "fn": 0,
+          "precision": 0.9608333333333333,
+          "coverage": 1
+        }
+      },
+      "sourceAndDuplicateExact": true,
+      "undoExact": true,
+      "protectionCounts": 2,
+      "excludedCount": 0,
+      "metGate": true
+    },
+    {
+      "slug": "herb-window-box",
+      "sourceSha256": "c091fb0477a03caac1c2728b927a4053a92d69a2951d376eafdd87cde350c725",
+      "truthPixels": [
+        218,
+        517
+      ],
+      "materialBlocked": [
+        1,
+        0
+      ],
+      "unknownSwatchPixels": [
+        16,
+        0
+      ],
+      "candidates": [
+        {
+          "id": "142ee64898513931bf64d551e415e3527069e5d8273c29f4a46afa46213564ff",
+          "partIndex": 0,
+          "partName": "Herb leaves",
+          "pixels": 73,
+          "bounds": {
+            "x": 25,
+            "y": 5,
+            "w": 13,
+            "h": 10
+          },
+          "anchor": {
+            "x": 30,
+            "y": 5
+          },
+          "selected": false
+        },
+        {
+          "id": "36c9373e948f3645db2a66e1a717a71fb19828c41596ed059a162c4efe5b48eb",
+          "partIndex": 0,
+          "partName": "Herb leaves",
+          "pixels": 73,
+          "bounds": {
+            "x": 46,
+            "y": 5,
+            "w": 13,
+            "h": 10
+          },
+          "anchor": {
+            "x": 51,
+            "y": 5
+          },
+          "selected": false
+        },
+        {
+          "id": "20b5420df7823b7f91398feca95ba3a46858132b5f7a91435780da23ae76aed9",
+          "partIndex": 1,
+          "partName": "Terracotta",
+          "pixels": 61,
+          "bounds": {
+            "x": 45,
+            "y": 35,
+            "w": 15,
+            "h": 5
+          },
+          "anchor": {
+            "x": 47,
+            "y": 35
+          },
+          "selected": false
+        },
+        {
+          "id": "aaa0cb11bbfe2c19e2b538abc2f3b5209bcb62ec82b1d0f4ae1bdd406b295479",
+          "partIndex": 0,
+          "partName": "Herb leaves",
+          "pixels": 16,
+          "bounds": {
+            "x": 33,
+            "y": 29,
+            "w": 4,
+            "h": 4
+          },
+          "anchor": {
+            "x": 33,
+            "y": 29
+          },
+          "selected": false
+        }
+      ],
+      "omittedCandidates": 0,
+      "selectedIds": [
+        "142ee64898513931bf64d551e415e3527069e5d8273c29f4a46afa46213564ff",
+        "36c9373e948f3645db2a66e1a717a71fb19828c41596ed059a162c4efe5b48eb",
+        "20b5420df7823b7f91398feca95ba3a46858132b5f7a91435780da23ae76aed9"
+      ],
+      "reviewLog": [
+        {
+          "partIndex": 0,
+          "point": {
+            "x": 29,
+            "y": 12
+          },
+          "status": "candidate",
+          "id": "142ee64898513931bf64d551e415e3527069e5d8273c29f4a46afa46213564ff"
+        },
+        {
+          "partIndex": 0,
+          "point": {
+            "x": 50,
+            "y": 12
+          },
+          "status": "candidate",
+          "id": "36c9373e948f3645db2a66e1a717a71fb19828c41596ed059a162c4efe5b48eb"
+        },
+        {
+          "partIndex": 1,
+          "point": {
+            "x": 52,
+            "y": 36
+          },
+          "status": "candidate",
+          "id": "20b5420df7823b7f91398feca95ba3a46858132b5f7a91435780da23ae76aed9"
+        }
+      ],
+      "seedMarks": 2,
+      "candidateClicks": 3,
+      "reviewedAtOldMarkerCapClicks": 3,
+      "manualMarkerCapApplied": false,
+      "manualAdditionalMarkerClicks": 3,
+      "metrics": {
+        "strict": {
+          "parts": [
+            {
+              "tp": 72,
+              "fp": 0,
+              "fn": 146,
+              "precision": 1,
+              "coverage": 0.3302752293577982
+            },
+            {
+              "tp": 456,
+              "fp": 0,
+              "fn": 61,
+              "precision": 1,
+              "coverage": 0.8820116054158608
+            }
+          ],
+          "tp": 528,
+          "fp": 0,
+          "fn": 207,
+          "precision": 1,
+          "coverage": 0.7183673469387755
+        },
+        "discovery": {
+          "parts": [
+            {
+              "tp": 72,
+              "fp": 0,
+              "fn": 146,
+              "precision": 1,
+              "coverage": 0.3302752293577982
+            },
+            {
+              "tp": 456,
+              "fp": 0,
+              "fn": 61,
+              "precision": 1,
+              "coverage": 0.8820116054158608
+            }
+          ],
+          "tp": 528,
+          "fp": 0,
+          "fn": 207,
+          "precision": 1,
+          "coverage": 0.7183673469387755
+        },
+        "reviewed": {
+          "parts": [
+            {
+              "tp": 218,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            },
+            {
+              "tp": 517,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            }
+          ],
+          "tp": 735,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "coverage": 1
+        },
+        "manualAdditionalMarkers": {
+          "parts": [
+            {
+              "tp": 218,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            },
+            {
+              "tp": 517,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            }
+          ],
+          "tp": 735,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "coverage": 1
+        },
+        "reviewedAtOldMarkerCap": {
+          "parts": [
+            {
+              "tp": 218,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            },
+            {
+              "tp": 517,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            }
+          ],
+          "tp": 735,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "coverage": 1
+        },
+        "blindAll": {
+          "parts": [
+            {
+              "tp": 218,
+              "fp": 16,
+              "fn": 0,
+              "precision": 0.9316239316239316,
+              "coverage": 1
+            },
+            {
+              "tp": 517,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            }
+          ],
+          "tp": 735,
+          "fp": 16,
+          "fn": 0,
+          "precision": 0.9786950732356857,
+          "coverage": 1
+        }
+      },
+      "sourceAndDuplicateExact": true,
+      "undoExact": true,
+      "protectionCounts": 0,
+      "excludedCount": 1,
+      "metGate": true
+    },
+    {
+      "slug": "survey-compass",
+      "sourceSha256": "c3d04633c8012c321f18dfd426fab9dd188acf637d315e6a46a1c3faaca39400",
+      "truthPixels": [
+        479,
+        220
+      ],
+      "materialBlocked": [
+        0,
+        1
+      ],
+      "unknownSwatchPixels": [
+        0,
+        18
+      ],
+      "candidates": [
+        {
+          "id": "4a00f40336710c19e8847fdeb4fd994d21ad88ec36d9c4de2ab5f291998d6dde",
+          "partIndex": 1,
+          "partName": "Glass quadrants",
+          "pixels": 64,
+          "bounds": {
+            "x": 23,
+            "y": 12,
+            "w": 8,
+            "h": 8
+          },
+          "anchor": {
+            "x": 23,
+            "y": 12
+          },
+          "selected": false
+        },
+        {
+          "id": "5bf83171baac88e412441a83f5b364e8f5865554ba451d33fd75e240c7476923",
+          "partIndex": 1,
+          "partName": "Glass quadrants",
+          "pixels": 48,
+          "bounds": {
+            "x": 11,
+            "y": 23,
+            "w": 8,
+            "h": 6
+          },
+          "anchor": {
+            "x": 11,
+            "y": 23
+          },
+          "selected": false
+        },
+        {
+          "id": "518071eb77bb95faac6b9fb2eae35cdd2e1f3b05c88d8c17ba682d52826c2b6d",
+          "partIndex": 1,
+          "partName": "Glass quadrants",
+          "pixels": 48,
+          "bounds": {
+            "x": 23,
+            "y": 23,
+            "w": 8,
+            "h": 6
+          },
+          "anchor": {
+            "x": 23,
+            "y": 23
+          },
+          "selected": false
+        },
+        {
+          "id": "46af115a9fe1802017d3b0e09fec7b970eca3c8b43910c3b6470765a2cbb0372",
+          "partIndex": 0,
+          "partName": "Brass casing",
+          "pixels": 28,
+          "bounds": {
+            "x": 21,
+            "y": 34,
+            "w": 7,
+            "h": 4
+          },
+          "anchor": {
+            "x": 21,
+            "y": 34
+          },
+          "selected": false
+        },
+        {
+          "id": "07aaba2543268e3599ccceb3c20ce1e81760f6c86618d748b710cb73b9b6af09",
+          "partIndex": 1,
+          "partName": "Glass quadrants",
+          "pixels": 18,
+          "bounds": {
+            "x": 42,
+            "y": 5,
+            "w": 4,
+            "h": 7
+          },
+          "anchor": {
+            "x": 42,
+            "y": 5
+          },
+          "selected": false
+        },
+        {
+          "id": "0c12c732a234128fa01879f2c677540a394180582ac3133147d50ae98c8f23bd",
+          "partIndex": 1,
+          "partName": "Glass quadrants",
+          "pixels": 2,
+          "bounds": {
+            "x": 17,
+            "y": 19,
+            "w": 2,
+            "h": 1
+          },
+          "anchor": {
+            "x": 17,
+            "y": 19
+          },
+          "selected": false
+        }
+      ],
+      "omittedCandidates": 0,
+      "selectedIds": [
+        "46af115a9fe1802017d3b0e09fec7b970eca3c8b43910c3b6470765a2cbb0372",
+        "4a00f40336710c19e8847fdeb4fd994d21ad88ec36d9c4de2ab5f291998d6dde",
+        "5bf83171baac88e412441a83f5b364e8f5865554ba451d33fd75e240c7476923",
+        "518071eb77bb95faac6b9fb2eae35cdd2e1f3b05c88d8c17ba682d52826c2b6d"
+      ],
+      "reviewLog": [
+        {
+          "partIndex": 0,
+          "point": {
+            "x": 24,
+            "y": 34
+          },
+          "status": "candidate",
+          "id": "46af115a9fe1802017d3b0e09fec7b970eca3c8b43910c3b6470765a2cbb0372"
+        },
+        {
+          "partIndex": 1,
+          "point": {
+            "x": 25,
+            "y": 15
+          },
+          "status": "candidate",
+          "id": "4a00f40336710c19e8847fdeb4fd994d21ad88ec36d9c4de2ab5f291998d6dde"
+        },
+        {
+          "partIndex": 1,
+          "point": {
+            "x": 13,
+            "y": 25
+          },
+          "status": "candidate",
+          "id": "5bf83171baac88e412441a83f5b364e8f5865554ba451d33fd75e240c7476923"
+        },
+        {
+          "partIndex": 1,
+          "point": {
+            "x": 25,
+            "y": 25
+          },
+          "status": "candidate",
+          "id": "518071eb77bb95faac6b9fb2eae35cdd2e1f3b05c88d8c17ba682d52826c2b6d"
+        }
+      ],
+      "seedMarks": 2,
+      "candidateClicks": 4,
+      "reviewedAtOldMarkerCapClicks": 4,
+      "manualMarkerCapApplied": false,
+      "manualAdditionalMarkerClicks": 4,
+      "metrics": {
+        "strict": {
+          "parts": [
+            {
+              "tp": 451,
+              "fp": 0,
+              "fn": 28,
+              "precision": 1,
+              "coverage": 0.941544885177453
+            },
+            {
+              "tp": 58,
+              "fp": 0,
+              "fn": 162,
+              "precision": 1,
+              "coverage": 0.2636363636363636
+            }
+          ],
+          "tp": 509,
+          "fp": 0,
+          "fn": 190,
+          "precision": 1,
+          "coverage": 0.7281831187410587
+        },
+        "discovery": {
+          "parts": [
+            {
+              "tp": 451,
+              "fp": 0,
+              "fn": 28,
+              "precision": 1,
+              "coverage": 0.941544885177453
+            },
+            {
+              "tp": 58,
+              "fp": 0,
+              "fn": 162,
+              "precision": 1,
+              "coverage": 0.2636363636363636
+            }
+          ],
+          "tp": 509,
+          "fp": 0,
+          "fn": 190,
+          "precision": 1,
+          "coverage": 0.7281831187410587
+        },
+        "reviewed": {
+          "parts": [
+            {
+              "tp": 479,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            },
+            {
+              "tp": 218,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1,
+              "coverage": 0.990909090909091
+            }
+          ],
+          "tp": 697,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1,
+          "coverage": 0.9971387696709585
+        },
+        "manualAdditionalMarkers": {
+          "parts": [
+            {
+              "tp": 479,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            },
+            {
+              "tp": 218,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1,
+              "coverage": 0.990909090909091
+            }
+          ],
+          "tp": 697,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1,
+          "coverage": 0.9971387696709585
+        },
+        "reviewedAtOldMarkerCap": {
+          "parts": [
+            {
+              "tp": 479,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            },
+            {
+              "tp": 218,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1,
+              "coverage": 0.990909090909091
+            }
+          ],
+          "tp": 697,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1,
+          "coverage": 0.9971387696709585
+        },
+        "blindAll": {
+          "parts": [
+            {
+              "tp": 479,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            },
+            {
+              "tp": 220,
+              "fp": 18,
+              "fn": 0,
+              "precision": 0.9243697478991597,
+              "coverage": 1
+            }
+          ],
+          "tp": 699,
+          "fp": 18,
+          "fn": 0,
+          "precision": 0.9748953974895398,
+          "coverage": 1
+        }
+      },
+      "sourceAndDuplicateExact": true,
+      "undoExact": true,
+      "protectionCounts": 1,
+      "excludedCount": 0,
+      "metGate": true
+    },
+    {
+      "slug": "fishing-rack",
+      "sourceSha256": "46cac0cc95fffda58186c31bfcf3bd12fd815738f2853a1a184ad83e2fe93127",
+      "truthPixels": [
+        761,
+        328
+      ],
+      "materialBlocked": [
+        1,
+        0
+      ],
+      "unknownSwatchPixels": [
+        0,
+        28
+      ],
+      "candidates": [
+        {
+          "id": "ce0cc2d88e64a23457cf73c6f664421cbafb20f0332c72a5772cb2f3d61b14ec",
+          "partIndex": 0,
+          "partName": "Timber support",
+          "pixels": 279,
+          "bounds": {
+            "x": 56,
+            "y": 11,
+            "w": 9,
+            "h": 31
+          },
+          "anchor": {
+            "x": 56,
+            "y": 11
+          },
+          "selected": false
+        },
+        {
+          "id": "fd6ce3814ed60ce8a7f3ffbdc8f4a5f4237a36759dae3a543333ab4dc8defcc8",
+          "partIndex": 0,
+          "partName": "Timber support",
+          "pixels": 204,
+          "bounds": {
+            "x": 18,
+            "y": 5,
+            "w": 34,
+            "h": 6
+          },
+          "anchor": {
+            "x": 18,
+            "y": 5
+          },
+          "selected": false
+        },
+        {
+          "id": "f00833f1ef5572ad19c4d222581da4e84797401f19494354c74bfcc4dbef2c27",
+          "partIndex": 1,
+          "partName": "Rope coils",
+          "pixels": 111,
+          "bounds": {
+            "x": 41,
+            "y": 23,
+            "w": 13,
+            "h": 17
+          },
+          "anchor": {
+            "x": 48,
+            "y": 23
+          },
+          "selected": false
+        },
+        {
+          "id": "e7ae0d7935773e159e8b5ae275b8c587f689a013d2d10a7b4dbcdce7d6a64d5e",
+          "partIndex": 1,
+          "partName": "Rope coils",
+          "pixels": 28,
+          "bounds": {
+            "x": 69,
+            "y": 15,
+            "w": 4,
+            "h": 7
+          },
+          "anchor": {
+            "x": 69,
+            "y": 15
+          },
+          "selected": false
+        }
+      ],
+      "omittedCandidates": 0,
+      "selectedIds": [
+        "ce0cc2d88e64a23457cf73c6f664421cbafb20f0332c72a5772cb2f3d61b14ec",
+        "fd6ce3814ed60ce8a7f3ffbdc8f4a5f4237a36759dae3a543333ab4dc8defcc8",
+        "f00833f1ef5572ad19c4d222581da4e84797401f19494354c74bfcc4dbef2c27"
+      ],
+      "reviewLog": [
+        {
+          "partIndex": 0,
+          "point": {
+            "x": 59,
+            "y": 19
+          },
+          "status": "candidate",
+          "id": "ce0cc2d88e64a23457cf73c6f664421cbafb20f0332c72a5772cb2f3d61b14ec"
+        },
+        {
+          "partIndex": 0,
+          "point": {
+            "x": 30,
+            "y": 7
+          },
+          "status": "candidate",
+          "id": "fd6ce3814ed60ce8a7f3ffbdc8f4a5f4237a36759dae3a543333ab4dc8defcc8"
+        },
+        {
+          "partIndex": 1,
+          "point": {
+            "x": 42,
+            "y": 31
+          },
+          "status": "candidate",
+          "id": "f00833f1ef5572ad19c4d222581da4e84797401f19494354c74bfcc4dbef2c27"
+        }
+      ],
+      "seedMarks": 2,
+      "candidateClicks": 3,
+      "reviewedAtOldMarkerCapClicks": 3,
+      "manualMarkerCapApplied": false,
+      "manualAdditionalMarkerClicks": 3,
+      "metrics": {
+        "strict": {
+          "parts": [
+            {
+              "tp": 278,
+              "fp": 0,
+              "fn": 483,
+              "precision": 1,
+              "coverage": 0.36530880420499345
+            },
+            {
+              "tp": 217,
+              "fp": 0,
+              "fn": 111,
+              "precision": 1,
+              "coverage": 0.6615853658536586
+            }
+          ],
+          "tp": 495,
+          "fp": 0,
+          "fn": 594,
+          "precision": 1,
+          "coverage": 0.45454545454545453
+        },
+        "discovery": {
+          "parts": [
+            {
+              "tp": 278,
+              "fp": 0,
+              "fn": 483,
+              "precision": 1,
+              "coverage": 0.36530880420499345
+            },
+            {
+              "tp": 217,
+              "fp": 0,
+              "fn": 111,
+              "precision": 1,
+              "coverage": 0.6615853658536586
+            }
+          ],
+          "tp": 495,
+          "fp": 0,
+          "fn": 594,
+          "precision": 1,
+          "coverage": 0.45454545454545453
+        },
+        "reviewed": {
+          "parts": [
+            {
+              "tp": 761,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            },
+            {
+              "tp": 328,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            }
+          ],
+          "tp": 1089,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "coverage": 1
+        },
+        "manualAdditionalMarkers": {
+          "parts": [
+            {
+              "tp": 761,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            },
+            {
+              "tp": 328,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            }
+          ],
+          "tp": 1089,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "coverage": 1
+        },
+        "reviewedAtOldMarkerCap": {
+          "parts": [
+            {
+              "tp": 761,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            },
+            {
+              "tp": 328,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            }
+          ],
+          "tp": 1089,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "coverage": 1
+        },
+        "blindAll": {
+          "parts": [
+            {
+              "tp": 761,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            },
+            {
+              "tp": 328,
+              "fp": 28,
+              "fn": 0,
+              "precision": 0.9213483146067416,
+              "coverage": 1
+            }
+          ],
+          "tp": 1089,
+          "fp": 28,
+          "fn": 0,
+          "precision": 0.9749328558639212,
+          "coverage": 1
+        }
+      },
+      "sourceAndDuplicateExact": true,
+      "undoExact": true,
+      "protectionCounts": 1,
+      "excludedCount": 0,
+      "metGate": true
+    }
+  ],
+  "artisticScore": null
+}

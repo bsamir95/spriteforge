@@ -1,0 +1,798 @@
+{
+  "scope": "Six original authored diagnostic families, predeclared positive seeds and manual review points; explicit component review, not automated material recognition. No training. Truth excludes shared outline and protected/excluded target pixels.",
+  "frozenFixtureSha256": "e4a42f8cea3985ab97d645fae803b4e141019f903f577e105ccf4790080e0b40",
+  "totals": {
+    "strict": {
+      "tp": 118,
+      "fp": 0,
+      "fn": 1269,
+      "precision": 1,
+      "coverage": 0.08507570295602018
+    },
+    "discovery": {
+      "tp": 118,
+      "fp": 0,
+      "fn": 1269,
+      "precision": 1,
+      "coverage": 0.08507570295602018
+    },
+    "reviewed": {
+      "tp": 1387,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "coverage": 1
+    },
+    "manualAdditionalMarkers": {
+      "tp": 713,
+      "fp": 0,
+      "fn": 674,
+      "precision": 1,
+      "coverage": 0.5140591204037491
+    },
+    "reviewedAtOldMarkerCap": {
+      "tp": 713,
+      "fp": 0,
+      "fn": 674,
+      "precision": 1,
+      "coverage": 0.5140591204037491
+    },
+    "blindAll": {
+      "tp": 1387,
+      "fp": 50,
+      "fn": 0,
+      "precision": 0.965205288796103,
+      "coverage": 1
+    }
+  },
+  "results": [
+    {
+      "slug": "observatory-glass-rack",
+      "sourceSha256": "ad3c05d12177e10dfa3402c8b5db1a8b563f8216da7a1f2fa1d0d129f257230f",
+      "truthPixels": [
+        200,
+        1187
+      ],
+      "materialBlocked": [
+        0,
+        1
+      ],
+      "unknownSwatchPixels": [
+        20,
+        30
+      ],
+      "candidates": [
+        {
+          "id": "cde9a533e7b8d7192508ec4e44b3cc17ed5f3a20a95b5a2af7c82cea4a0bf30f",
+          "partIndex": 1,
+          "partName": "Glass panes",
+          "pixels": 99,
+          "bounds": {
+            "x": 22,
+            "y": 10,
+            "w": 9,
+            "h": 11
+          },
+          "anchor": {
+            "x": 22,
+            "y": 10
+          },
+          "selected": false
+        },
+        {
+          "id": "b4b1a973320edf719f47e715f2d12f7394e5e80ff9df5e24b0c6894adead5895",
+          "partIndex": 1,
+          "partName": "Glass panes",
+          "pixels": 99,
+          "bounds": {
+            "x": 36,
+            "y": 10,
+            "w": 9,
+            "h": 11
+          },
+          "anchor": {
+            "x": 36,
+            "y": 10
+          },
+          "selected": false
+        },
+        {
+          "id": "7a52a79e4d097e07b293b9d1c07dc8f2765da917ba58114f53771f9931113fbe",
+          "partIndex": 1,
+          "partName": "Glass panes",
+          "pixels": 99,
+          "bounds": {
+            "x": 50,
+            "y": 10,
+            "w": 9,
+            "h": 11
+          },
+          "anchor": {
+            "x": 50,
+            "y": 10
+          },
+          "selected": false
+        },
+        {
+          "id": "1f0ba7b7e8669a91c62088f55c7aa9183aa631227557bd5e8e07b607e02a5c7d",
+          "partIndex": 1,
+          "partName": "Glass panes",
+          "pixels": 99,
+          "bounds": {
+            "x": 8,
+            "y": 26,
+            "w": 9,
+            "h": 11
+          },
+          "anchor": {
+            "x": 8,
+            "y": 26
+          },
+          "selected": false
+        },
+        {
+          "id": "0cd67c2ab1bb989cec8466ce588c93b8a2ddb7a4eb5627423918afa0839c811a",
+          "partIndex": 1,
+          "partName": "Glass panes",
+          "pixels": 99,
+          "bounds": {
+            "x": 22,
+            "y": 26,
+            "w": 9,
+            "h": 11
+          },
+          "anchor": {
+            "x": 22,
+            "y": 26
+          },
+          "selected": false
+        },
+        {
+          "id": "5bba87f477532f9dfcf5eefe6e3d25550081c45ba0d99092d61d91cfaac8e4bb",
+          "partIndex": 1,
+          "partName": "Glass panes",
+          "pixels": 99,
+          "bounds": {
+            "x": 36,
+            "y": 26,
+            "w": 9,
+            "h": 11
+          },
+          "anchor": {
+            "x": 36,
+            "y": 26
+          },
+          "selected": false
+        },
+        {
+          "id": "cdf97ab038dd297da9d32b2e0ed57f745670a9befc58bc32fab4bbae3b986f2f",
+          "partIndex": 1,
+          "partName": "Glass panes",
+          "pixels": 99,
+          "bounds": {
+            "x": 50,
+            "y": 26,
+            "w": 9,
+            "h": 11
+          },
+          "anchor": {
+            "x": 50,
+            "y": 26
+          },
+          "selected": false
+        },
+        {
+          "id": "43358bd212c3eb6d3ac87c6ebbd3ba8f25f92ef400b2b496966285f5d933b4c6",
+          "partIndex": 1,
+          "partName": "Glass panes",
+          "pixels": 99,
+          "bounds": {
+            "x": 8,
+            "y": 42,
+            "w": 9,
+            "h": 11
+          },
+          "anchor": {
+            "x": 8,
+            "y": 42
+          },
+          "selected": false
+        },
+        {
+          "id": "f0fc4929d6d1e527eecef72607116febdf4b3201db763f8316dc5ef54e2146bd",
+          "partIndex": 1,
+          "partName": "Glass panes",
+          "pixels": 99,
+          "bounds": {
+            "x": 22,
+            "y": 42,
+            "w": 9,
+            "h": 11
+          },
+          "anchor": {
+            "x": 22,
+            "y": 42
+          },
+          "selected": false
+        },
+        {
+          "id": "2476b02dba8a82273d4606b7795cd6ad844a0768215cec9590053b8406b300bb",
+          "partIndex": 1,
+          "partName": "Glass panes",
+          "pixels": 99,
+          "bounds": {
+            "x": 36,
+            "y": 42,
+            "w": 9,
+            "h": 11
+          },
+          "anchor": {
+            "x": 36,
+            "y": 42
+          },
+          "selected": false
+        },
+        {
+          "id": "61dfb2b74856a8d1d265e6de32afa4d7d9277384406b019644b94efa68685751",
+          "partIndex": 1,
+          "partName": "Glass panes",
+          "pixels": 99,
+          "bounds": {
+            "x": 50,
+            "y": 42,
+            "w": 9,
+            "h": 11
+          },
+          "anchor": {
+            "x": 50,
+            "y": 42
+          },
+          "selected": false
+        },
+        {
+          "id": "e96445d220e3990758f7102347631683ddf52a5d9d9c43f2b88968c585747d5d",
+          "partIndex": 1,
+          "partName": "Glass panes",
+          "pixels": 30,
+          "bounds": {
+            "x": 69,
+            "y": 16,
+            "w": 5,
+            "h": 6
+          },
+          "anchor": {
+            "x": 69,
+            "y": 16
+          },
+          "selected": false
+        },
+        {
+          "id": "534fe458cd04300971bea012036646a7a8513032669d39ebc0b06d6eabd3e3f7",
+          "partIndex": 0,
+          "partName": "Brass lugs",
+          "pixels": 20,
+          "bounds": {
+            "x": 18,
+            "y": 3,
+            "w": 5,
+            "h": 4
+          },
+          "anchor": {
+            "x": 18,
+            "y": 3
+          },
+          "selected": false
+        },
+        {
+          "id": "57b3eaae495d93ce542b61b54ebcbfdc55aef97c40429b28d91a02d148344693",
+          "partIndex": 0,
+          "partName": "Brass lugs",
+          "pixels": 20,
+          "bounds": {
+            "x": 31,
+            "y": 3,
+            "w": 5,
+            "h": 4
+          },
+          "anchor": {
+            "x": 31,
+            "y": 3
+          },
+          "selected": false
+        },
+        {
+          "id": "783bfe94bd1391517961fc10c5bc1faf40414edb21eb477361fb8e29647c2fef",
+          "partIndex": 0,
+          "partName": "Brass lugs",
+          "pixels": 20,
+          "bounds": {
+            "x": 44,
+            "y": 3,
+            "w": 5,
+            "h": 4
+          },
+          "anchor": {
+            "x": 44,
+            "y": 3
+          },
+          "selected": false
+        },
+        {
+          "id": "21c46da678bac25fea8bac57d1a10f60bdbd93174f3d810d354c96326b1aedb7",
+          "partIndex": 0,
+          "partName": "Brass lugs",
+          "pixels": 20,
+          "bounds": {
+            "x": 57,
+            "y": 3,
+            "w": 5,
+            "h": 4
+          },
+          "anchor": {
+            "x": 57,
+            "y": 3
+          },
+          "selected": false
+        },
+        {
+          "id": "534336f8035b47f1166e11e975486933e1454aafa20ccaa57e218b25c102ae3e",
+          "partIndex": 0,
+          "partName": "Brass lugs",
+          "pixels": 20,
+          "bounds": {
+            "x": 70,
+            "y": 31,
+            "w": 4,
+            "h": 5
+          },
+          "anchor": {
+            "x": 70,
+            "y": 31
+          },
+          "selected": false
+        },
+        {
+          "id": "49e035cc3cd1ad172fe42bda41759e63ccb63f7fc23562349f94a600189a43f2",
+          "partIndex": 0,
+          "partName": "Brass lugs",
+          "pixels": 20,
+          "bounds": {
+            "x": 5,
+            "y": 59,
+            "w": 5,
+            "h": 4
+          },
+          "anchor": {
+            "x": 5,
+            "y": 59
+          },
+          "selected": false
+        },
+        {
+          "id": "df5b4c55e690f425087dbfa23d46bb15dc1686471fe1896dd62aa2664a487f5e",
+          "partIndex": 0,
+          "partName": "Brass lugs",
+          "pixels": 20,
+          "bounds": {
+            "x": 18,
+            "y": 59,
+            "w": 5,
+            "h": 4
+          },
+          "anchor": {
+            "x": 18,
+            "y": 59
+          },
+          "selected": false
+        },
+        {
+          "id": "51d9dd0ac447aefee03a4362614e493505081a32ad1669e6bbc3ffd307220425",
+          "partIndex": 0,
+          "partName": "Brass lugs",
+          "pixels": 20,
+          "bounds": {
+            "x": 31,
+            "y": 59,
+            "w": 5,
+            "h": 4
+          },
+          "anchor": {
+            "x": 31,
+            "y": 59
+          },
+          "selected": false
+        },
+        {
+          "id": "6ae2856e4554b472243596be99c6f78026892d66e3433a54a57b9a9a409fea32",
+          "partIndex": 0,
+          "partName": "Brass lugs",
+          "pixels": 20,
+          "bounds": {
+            "x": 44,
+            "y": 59,
+            "w": 5,
+            "h": 4
+          },
+          "anchor": {
+            "x": 44,
+            "y": 59
+          },
+          "selected": false
+        },
+        {
+          "id": "9c3db19471efea5886d662428df7233d3ed4694136c304038e225cddf86e9324",
+          "partIndex": 0,
+          "partName": "Brass lugs",
+          "pixels": 20,
+          "bounds": {
+            "x": 57,
+            "y": 59,
+            "w": 5,
+            "h": 4
+          },
+          "anchor": {
+            "x": 57,
+            "y": 59
+          },
+          "selected": false
+        }
+      ],
+      "omittedCandidates": 0,
+      "selectedIds": [
+        "534fe458cd04300971bea012036646a7a8513032669d39ebc0b06d6eabd3e3f7",
+        "57b3eaae495d93ce542b61b54ebcbfdc55aef97c40429b28d91a02d148344693",
+        "783bfe94bd1391517961fc10c5bc1faf40414edb21eb477361fb8e29647c2fef",
+        "21c46da678bac25fea8bac57d1a10f60bdbd93174f3d810d354c96326b1aedb7",
+        "49e035cc3cd1ad172fe42bda41759e63ccb63f7fc23562349f94a600189a43f2",
+        "df5b4c55e690f425087dbfa23d46bb15dc1686471fe1896dd62aa2664a487f5e",
+        "51d9dd0ac447aefee03a4362614e493505081a32ad1669e6bbc3ffd307220425",
+        "6ae2856e4554b472243596be99c6f78026892d66e3433a54a57b9a9a409fea32",
+        "9c3db19471efea5886d662428df7233d3ed4694136c304038e225cddf86e9324",
+        "cde9a533e7b8d7192508ec4e44b3cc17ed5f3a20a95b5a2af7c82cea4a0bf30f",
+        "b4b1a973320edf719f47e715f2d12f7394e5e80ff9df5e24b0c6894adead5895",
+        "7a52a79e4d097e07b293b9d1c07dc8f2765da917ba58114f53771f9931113fbe",
+        "1f0ba7b7e8669a91c62088f55c7aa9183aa631227557bd5e8e07b607e02a5c7d",
+        "0cd67c2ab1bb989cec8466ce588c93b8a2ddb7a4eb5627423918afa0839c811a",
+        "5bba87f477532f9dfcf5eefe6e3d25550081c45ba0d99092d61d91cfaac8e4bb",
+        "cdf97ab038dd297da9d32b2e0ed57f745670a9befc58bc32fab4bbae3b986f2f",
+        "43358bd212c3eb6d3ac87c6ebbd3ba8f25f92ef400b2b496966285f5d933b4c6",
+        "f0fc4929d6d1e527eecef72607116febdf4b3201db763f8316dc5ef54e2146bd",
+        "2476b02dba8a82273d4606b7795cd6ad844a0768215cec9590053b8406b300bb",
+        "61dfb2b74856a8d1d265e6de32afa4d7d9277384406b019644b94efa68685751"
+      ],
+      "reviewLog": [
+        {
+          "partIndex": 0,
+          "point": {
+            "x": 20,
+            "y": 4
+          },
+          "status": "candidate",
+          "id": "534fe458cd04300971bea012036646a7a8513032669d39ebc0b06d6eabd3e3f7"
+        },
+        {
+          "partIndex": 0,
+          "point": {
+            "x": 33,
+            "y": 4
+          },
+          "status": "candidate",
+          "id": "57b3eaae495d93ce542b61b54ebcbfdc55aef97c40429b28d91a02d148344693"
+        },
+        {
+          "partIndex": 0,
+          "point": {
+            "x": 46,
+            "y": 4
+          },
+          "status": "candidate",
+          "id": "783bfe94bd1391517961fc10c5bc1faf40414edb21eb477361fb8e29647c2fef"
+        },
+        {
+          "partIndex": 0,
+          "point": {
+            "x": 59,
+            "y": 4
+          },
+          "status": "candidate",
+          "id": "21c46da678bac25fea8bac57d1a10f60bdbd93174f3d810d354c96326b1aedb7"
+        },
+        {
+          "partIndex": 0,
+          "point": {
+            "x": 7,
+            "y": 60
+          },
+          "status": "candidate",
+          "id": "49e035cc3cd1ad172fe42bda41759e63ccb63f7fc23562349f94a600189a43f2"
+        },
+        {
+          "partIndex": 0,
+          "point": {
+            "x": 20,
+            "y": 60
+          },
+          "status": "candidate",
+          "id": "df5b4c55e690f425087dbfa23d46bb15dc1686471fe1896dd62aa2664a487f5e"
+        },
+        {
+          "partIndex": 0,
+          "point": {
+            "x": 33,
+            "y": 60
+          },
+          "status": "candidate",
+          "id": "51d9dd0ac447aefee03a4362614e493505081a32ad1669e6bbc3ffd307220425"
+        },
+        {
+          "partIndex": 0,
+          "point": {
+            "x": 46,
+            "y": 60
+          },
+          "status": "candidate",
+          "id": "6ae2856e4554b472243596be99c6f78026892d66e3433a54a57b9a9a409fea32"
+        },
+        {
+          "partIndex": 0,
+          "point": {
+            "x": 59,
+            "y": 60
+          },
+          "status": "candidate",
+          "id": "9c3db19471efea5886d662428df7233d3ed4694136c304038e225cddf86e9324"
+        },
+        {
+          "partIndex": 1,
+          "point": {
+            "x": 24,
+            "y": 13
+          },
+          "status": "candidate",
+          "id": "cde9a533e7b8d7192508ec4e44b3cc17ed5f3a20a95b5a2af7c82cea4a0bf30f"
+        },
+        {
+          "partIndex": 1,
+          "point": {
+            "x": 38,
+            "y": 13
+          },
+          "status": "candidate",
+          "id": "b4b1a973320edf719f47e715f2d12f7394e5e80ff9df5e24b0c6894adead5895"
+        },
+        {
+          "partIndex": 1,
+          "point": {
+            "x": 52,
+            "y": 13
+          },
+          "status": "candidate",
+          "id": "7a52a79e4d097e07b293b9d1c07dc8f2765da917ba58114f53771f9931113fbe"
+        },
+        {
+          "partIndex": 1,
+          "point": {
+            "x": 10,
+            "y": 29
+          },
+          "status": "candidate",
+          "id": "1f0ba7b7e8669a91c62088f55c7aa9183aa631227557bd5e8e07b607e02a5c7d"
+        },
+        {
+          "partIndex": 1,
+          "point": {
+            "x": 24,
+            "y": 29
+          },
+          "status": "candidate",
+          "id": "0cd67c2ab1bb989cec8466ce588c93b8a2ddb7a4eb5627423918afa0839c811a"
+        },
+        {
+          "partIndex": 1,
+          "point": {
+            "x": 38,
+            "y": 29
+          },
+          "status": "candidate",
+          "id": "5bba87f477532f9dfcf5eefe6e3d25550081c45ba0d99092d61d91cfaac8e4bb"
+        },
+        {
+          "partIndex": 1,
+          "point": {
+            "x": 52,
+            "y": 29
+          },
+          "status": "candidate",
+          "id": "cdf97ab038dd297da9d32b2e0ed57f745670a9befc58bc32fab4bbae3b986f2f"
+        },
+        {
+          "partIndex": 1,
+          "point": {
+            "x": 10,
+            "y": 45
+          },
+          "status": "candidate",
+          "id": "43358bd212c3eb6d3ac87c6ebbd3ba8f25f92ef400b2b496966285f5d933b4c6"
+        },
+        {
+          "partIndex": 1,
+          "point": {
+            "x": 24,
+            "y": 45
+          },
+          "status": "candidate",
+          "id": "f0fc4929d6d1e527eecef72607116febdf4b3201db763f8316dc5ef54e2146bd"
+        },
+        {
+          "partIndex": 1,
+          "point": {
+            "x": 38,
+            "y": 45
+          },
+          "status": "candidate",
+          "id": "2476b02dba8a82273d4606b7795cd6ad844a0768215cec9590053b8406b300bb"
+        },
+        {
+          "partIndex": 1,
+          "point": {
+            "x": 52,
+            "y": 45
+          },
+          "status": "candidate",
+          "id": "61dfb2b74856a8d1d265e6de32afa4d7d9277384406b019644b94efa68685751"
+        }
+      ],
+      "seedMarks": 2,
+      "candidateClicks": 20,
+      "reviewedAtOldMarkerCapClicks": 10,
+      "manualMarkerCapApplied": true,
+      "manualAdditionalMarkerClicks": 10,
+      "metrics": {
+        "strict": {
+          "parts": [
+            {
+              "tp": 20,
+              "fp": 0,
+              "fn": 180,
+              "precision": 1,
+              "coverage": 0.1
+            },
+            {
+              "tp": 98,
+              "fp": 0,
+              "fn": 1089,
+              "precision": 1,
+              "coverage": 0.08256107834877843
+            }
+          ],
+          "tp": 118,
+          "fp": 0,
+          "fn": 1269,
+          "precision": 1,
+          "coverage": 0.08507570295602018
+        },
+        "discovery": {
+          "parts": [
+            {
+              "tp": 20,
+              "fp": 0,
+              "fn": 180,
+              "precision": 1,
+              "coverage": 0.1
+            },
+            {
+              "tp": 98,
+              "fp": 0,
+              "fn": 1089,
+              "precision": 1,
+              "coverage": 0.08256107834877843
+            }
+          ],
+          "tp": 118,
+          "fp": 0,
+          "fn": 1269,
+          "precision": 1,
+          "coverage": 0.08507570295602018
+        },
+        "reviewed": {
+          "parts": [
+            {
+              "tp": 200,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            },
+            {
+              "tp": 1187,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "coverage": 1
+            }
+          ],
+          "tp": 1387,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "coverage": 1
+        },
+        "manualAdditionalMarkers": {
+          "parts": [
+            {
+              "tp": 120,
+              "fp": 0,
+              "fn": 80,
+              "precision": 1,
+              "coverage": 0.6
+            },
+            {
+              "tp": 593,
+              "fp": 0,
+              "fn": 594,
+              "precision": 1,
+              "coverage": 0.4995787700084246
+            }
+          ],
+          "tp": 713,
+          "fp": 0,
+          "fn": 674,
+          "precision": 1,
+          "coverage": 0.5140591204037491
+        },
+        "reviewedAtOldMarkerCap": {
+          "parts": [
+            {
+              "tp": 120,
+              "fp": 0,
+              "fn": 80,
+              "precision": 1,
+              "coverage": 0.6
+            },
+            {
+              "tp": 593,
+              "fp": 0,
+              "fn": 594,
+              "precision": 1,
+              "coverage": 0.4995787700084246
+            }
+          ],
+          "tp": 713,
+          "fp": 0,
+          "fn": 674,
+          "precision": 1,
+          "coverage": 0.5140591204037491
+        },
+        "blindAll": {
+          "parts": [
+            {
+              "tp": 200,
+              "fp": 20,
+              "fn": 0,
+              "precision": 0.9090909090909091,
+              "coverage": 1
+            },
+            {
+              "tp": 1187,
+              "fp": 30,
+              "fn": 0,
+              "precision": 0.9753492193919474,
+              "coverage": 1
+            }
+          ],
+          "tp": 1387,
+          "fp": 50,
+          "fn": 0,
+          "precision": 0.965205288796103,
+          "coverage": 1
+        }
+      },
+      "sourceAndDuplicateExact": true,
+      "undoExact": true,
+      "protectionCounts": 1,
+      "excludedCount": 0,
+      "metGate": true
+    }
+  ],
+  "artisticScore": null
+}

@@ -1,0 +1,81 @@
+{
+  "id": "2f8967ab-761",
+  "name": "survey-compass · separated parts",
+  "category": "Imports",
+  "width": 48,
+  "height": 40,
+  "description": "",
+  "tags": [],
+  "favorite": false,
+  "projectId": "ba8ff31e-e3b",
+  "styleId": "main",
+  "styleVersion": 1,
+  "pixelScale": 1,
+  "tileSize": 16,
+  "worldScale": 32,
+  "perspective": "Three-quarter",
+  "created": "2026-12-25T11:47:55.891Z",
+  "modified": "2026-12-25T11:47:55.891Z",
+  "version": 1,
+  "source": "Duplicate",
+  "license": "Unspecified",
+  "provenance": "Local PNG",
+  "references": [
+    "7657582e-ca7"
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "frames": [
+    {
+      "duration": 125,
+      "tag": "Idle",
+      "overrides": {}
+    }
+  ],
+  "layers": [
+    {
+      "name": "survey-compass",
+      "id": "c410e550-f22",
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "x": 0,
+      "y": 0,
+      "hasMask": false
+    },
+    {
+      "name": "Brass casing",
+      "id": "d6e9de66-d06",
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "x": 0,
+      "y": 0,
+      "hasMask": false
+    },
+    {
+      "name": "Glass quadrants",
+      "id": "b913464f-9d9",
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "x": 0,
+      "y": 0,
+      "hasMask": false
+    }
+  ],
+  "status": "Draft",
+  "approved": false,
+  "previewKey": "e2e898a9e56f9cbbc69f0d58",
+  "hasSelection": true,
+  "protectedRegionCount": 1
+}

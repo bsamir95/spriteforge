@@ -17,7 +17,7 @@ npm ci
 npm start
 ```
 
-[127.0.0.1:4173](http://127.0.0.1:4173) ünvanını açın. **Settings → General → Interface language** bölməsindən Azərbaycanca, English və ya Русский seçin. Standart dil ingiliscədir. **Kömək** düyməsində **İşə başlama** bələdçisini açın. Vektor obyekti, oynana bilən xəritə və personaj üçün üçaddımlı bələdçi var. Boş piksel kətanı üçün **Piksel rəsmi çək**, hazır şəkli redaktə etmək üçün **Reference Studio** düyməsini seçin. İki zəmin teksturanızı gətirmək üçün Tileset Creator-da **Öz PNG-lərinlə başla** seçin; hər plitə 32×32 pikseldir.
+[127.0.0.1:4173](http://127.0.0.1:4173) ünvanını açın. **Settings → General → Interface language** bölməsindən Azərbaycanca, English və ya Русский seçin. Standart dil ingiliscədir. **Kömək** düyməsində **İşə başlama** bələdçisini açın. Vektor obyekti, oynana bilən xəritə, personaj və referans spriti üçün üçaddımlı bələdçi var. Boş piksel kətanı üçün **Piksel rəsmi çək**, hazır şəkli redaktə etmək üçün **Reference Studio** düyməsini seçin. İki zəmin teksturanızı gətirmək üçün Tileset Creator-da **Öz PNG-lərinlə başla** seçin; hər plitə 32×32 pikseldir.
 
 ![SpriteForge-un dar ekranda Azərbaycanca Quick Start bələdçisi](images/native/quick-start-az.png)
 
@@ -95,5 +95,7 @@ node cli.js make oak,pine,tower --style cartoon --out woodland.zip
 **İstəyə bağlı Python Analysis:** əsas Node.js mühərriki Python tələb etmir; [ayrıca lokal OpenCV modulunu qoşmaq](PYTHON-ANALYSIS.az.md) mümkün olur. Kontur, komponent, palitra və kadr fərqlərini mənbəni dəyişdirmədən ölçür.
 
 ### 0.6 namizədinə hazırlıq
+
+[Ayrı material sahələrinin, Python qat analizinin, perspektiv diaqnostikasının və yeni referans Quick Start axınının faktiki sübutu](REFERENCE-06-WORKFLOW-PRO.az.md).
 
 Ortaq rənglərdə təhlükəsiz abstention, adlandırılmış material maskaları ilə relyef və alternativ piksel şəbəkələrinin təsdiqli bərpası. [Faktiki nəticələr, qalan məhdudiyyətlər və qəbul yoxlaması](REFERENCE-06-GUIDED-READINESS.az.md). Paket hələ 0.5.0; avtomatik semantik tanıma və premium nəticə iddiası yoxdur.
