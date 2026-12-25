@@ -69,3 +69,12 @@ Lokal öyrətmə araşdırması: [Material Learning Pro](MATERIAL-LEARNING-PRO.a
 ## Nightly Pro: əlavə read-only review rejimləri
 
 `python_analysis.review` vasitəsilə təsdiqlənmiş ortaq piksel şəbəkəsi, palitra sabitliyi, temporal kontur/loop/contact və terrain rastr təkrarı yoxlanılır. UI-da eyni analiz dialoqunun rejim seçimi, SDK/CLI/REST/MCP-də eyni core müqaviləsi. Bu alətlər mənbəni dəyişdirmir və semantik model deyil. Ətraflı istifadə, sınaq sübutları və məhdudiyyətlər: [Python Nightly Pro](PYTHON-NIGHTLY-PRO.az.md).
+
+### Ayrı material və animasiya qatının analizi
+
+`python_analysis.inspect` və `python_analysis.review` üçün istəyə bağlı `layerId` seçilə bilər. Əvvəl bütün kompozisiya ölçülürdü; məsələn, tam örtülü fon şüşə qatının ayrı pəncərə sahələrini gizlədə bilirdi. İndi native render-in ayrıca qat rejimi ölçülür: həmin qatın maskası və kadrdakı mövqeyi nəzərə alınır, digər qatların örtməsi, qatın görünürlüyü və kompozisiya opacity-si nəzərə alınmır. Bu, ekrandakı yekun görünüş deyil, şüurlu şəkildə seçilən ayrıca qatın diaqnostikasıdır. Qat göstərilmədikdə əvvəlki nəticə dəyişmir.
+
+- UI: AI idarəetmə mərkəzi → Python analizi (istəyə bağlı) → Analiz mənbəyi.
+- CLI: `node cli.js python_analysis.inspect '{"assetId":"...","layerId":"...","frames":[0]}'`
+- MCP və SDK: eyni optional layerId; cavabda `scope:"isolated-layer"`, layerId və native RGBA hash dəlili.
+- Kontur, boşluqlar, kompozisiyadan gizlənən material klasterləri, konkret geyim qatının kadrlararası hərəkəti ayrıca ölçülə bilər. Bədii qiymət və avtomatik düzəliş deyil.

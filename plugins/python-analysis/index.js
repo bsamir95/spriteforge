@@ -101,10 +101,14 @@ function validateReview(report,options,frames,width,height){
   }else check(r.width===width&&r.height===height&&r.tileSize===options.tileSize&&r.cols===width/options.tileSize&&r.rows===height/options.tileSize,'Invalid terrain review identity','PYTHON_ERROR')
   return r
 }
-function sourceFrames(c,a,indices){
+function sourceFrames(c,a,indices,layerId){
   check(a.width<=maxSide&&a.height<=maxSide&&a.width*a.height*indices.length<=maxPixels,'Choose at most 8 frames, 512 pixels per side, and 1 megapixel total')
   check(new Set(indices).size===indices.length&&indices.every(i=>i<a.frames.length),'Choose distinct existing frame indices')
-  return indices.map(index=>{const b=c.store.render(a,index);return {index,rgba:b.data.toString('base64'),sha256:digest(b.data)}})
+  // An explicit layer is rendered in native frame coordinates, including
+  // transforms and its mask, isolated from other layers. The standard
+  // renderer intentionally ignores layer visibility/opacity for isolation.
+  if(layerId!==undefined)check(a.layers.some(l=>l.id===layerId),'Choose an existing analysis layer')
+  return indices.map(index=>{const b=c.store.render(a,index,layerId);return {index,rgba:b.data.toString('base64'),sha256:digest(b.data)}})
 }
 function environment(){
   const out={}
@@ -132,30 +136,30 @@ export default function registerPythonAnalysis({register}){
     try{return {available:true,...invoke({command:'health'},healthSchema),limits:{maxSide,maxFrames,maxPixels,timeoutMs:5000}}}
     catch(error){return {available:false,code:error.code||'PYTHON_ERROR',message:error.message}}
   },'read')
-  register('python_analysis.inspect','Inspect selected native asset frames locally with Python/OpenCV: contour components, holes, exact colors, silhouette symmetry and relative frame drift. Read-only; no automatic artistic approval.',{
-    assetId:id,frames:z.array(int(0,239)).min(1).max(maxFrames).default([0]),alphaThreshold:int(1,255).default(128),
+  register('python_analysis.inspect','Inspect selected native asset frames locally with Python/OpenCV: contour components, holes, exact colors, silhouette symmetry and relative frame drift. Optional layerId isolates a native layer with frame placement and mask; visibility/opacity are ignored in this scope. Read-only; no automatic artistic approval.',{
+    assetId:id,layerId:id.optional(),frames:z.array(int(0,239)).min(1).max(maxFrames).default([0]),alphaThreshold:int(1,255).default(128),
   },{assetId:'cottage',frames:[0]},(c,o)=>{
     const a=findAsset(c.p,o.assetId)
-    const frames=sourceFrames(c,a,o.frames)
+    const frames=sourceFrames(c,a,o.frames,o.layerId)
     const report=invoke({command:'inspect',width:a.width,height:a.height,threshold:o.alphaThreshold,frames},reportSchema)
     check(report.width===a.width&&report.height===a.height&&report.threshold===o.alphaThreshold&&report.frames.length===frames.length&&
       report.frames.every((frame,i)=>frame.index===frames[i].index&&frame.rgbaSha256===frames[i].sha256&&frame.visible+frame.transparent===a.width*a.height&&frame.opaque+frame.partialAlpha===frame.visible)&&
       report.comparisons.length===frames.length-1&&report.comparisons.every((pair,i)=>pair.from===frames[0].index&&pair.to===frames[i+1].index),'Python report does not match native source','PYTHON_ERROR')
-    return {assetId:a.id,assetVersion:a.version,analysis:report,visualReview:'Human Review Required',
+    return {assetId:a.id,assetVersion:a.version,...(o.layerId?{layerId:o.layerId,scope:'isolated-layer'}:{}),analysis:report,visualReview:'Human Review Required',
       note:'Pixel evidence only. Frame shifts can be intentional; this is not semantic segmentation or automatic animation repair.'}
   },'read')
-  register('python_analysis.review','Optional local raster evidence: review a declared shared pixel lattice, palette excursions, temporal contour and contact candidates or aligned terrain repetition. Read-only; never applies corrections.',{
-    assetId:id,frames:frameIndices.default([0]),options:reviewOptions,
+  register('python_analysis.review','Optional local raster evidence: review a declared shared pixel lattice, palette excursions, temporal contour and contact candidates or aligned terrain repetition. Optional layerId isolates a native layer with frame placement and mask; visibility/opacity are ignored in this scope. Read-only; never applies corrections.',{
+    assetId:id,layerId:id.optional(),frames:frameIndices.default([0]),options:reviewOptions,
   },{assetId:'cottage',frames:[0],options:{mode:'motion'}},(c,o)=>{
     const a=findAsset(c.p,o.assetId), opts=o.options
     if(opts.mode==='grid')check(opts.phaseX<opts.scale&&opts.phaseY<opts.scale&&Math.floor((a.width-opts.phaseX)/opts.scale)>=3&&Math.floor((a.height-opts.phaseY)/opts.scale)>=3,'Grid phase and complete cell dimensions are invalid')
     if(opts.mode==='terrain')check(o.frames.length===1&&a.width%opts.tileSize===0&&a.height%opts.tileSize===0&&Math.min(a.width,a.height)>=2*opts.tileSize,'Terrain requires one raster with at least two complete aligned cells per side')
     if(opts.mode==='palette')check(o.frames.length>=3&&new Set(opts.approvedPalette.map(x=>x.join(','))).size===opts.approvedPalette.length,'Palette review requires at least three ordered frames and a unique approved palette')
     if(opts.mode==='motion'&&opts.pivots)check(opts.pivots.length===o.frames.length,'One pivot per chosen frame is required')
-    const frames=sourceFrames(c,a,o.frames)
+    const frames=sourceFrames(c,a,o.frames,o.layerId)
     const analysis=invoke({command:'review',width:a.width,height:a.height,frames,options:opts},reviewResult)
     check(analysis.mode===opts.mode&&analysis.width===a.width&&analysis.height===a.height&&analysis.sources.length===frames.length&&analysis.sources.every((f,i)=>f.index===frames[i].index&&f.rgbaSha256===frames[i].sha256),'Python report does not match native source','PYTHON_ERROR')
     analysis.report=validateReview(analysis.report,opts,frames,a.width,a.height)
-    return {assetId:a.id,assetVersion:a.version,analysis,visualReview:'Human Review Required',note:'Review evidence only; no artwork, pixel, or project changes. Frame ordinals in grid/palette reports map to sources in order.'}
+    return {assetId:a.id,assetVersion:a.version,...(o.layerId?{layerId:o.layerId,scope:'isolated-layer'}:{}),analysis,visualReview:'Human Review Required',note:'Review evidence only; no artwork, pixel, or project changes. Frame ordinals in grid/palette reports map to sources in order.'}
   },'read')
 }
