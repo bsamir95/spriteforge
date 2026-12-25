@@ -1,0 +1,26 @@
+Directions bytes default / lean wire / lean structured: 1910084 14720 12344
+Tileset bytes default / lean wire / lean structured: 894220 629049 5864
+✔ actual stdio lean summaries remove repeated rig frames and atlasData without losing IDs or images (4565.0906ms)
+✔ lean preserves downloadable ZIP bytes and full structured errors (1926.784256ms)
+✔ lean selected editable project export keeps exact archive once and exposes compact selection counts (2088.97314ms)
+✔ e9f24c2 baseline plus reviewed optional fields: every prior registered ID, schema, annotation, effect and full/compact startup retained (6521.550811ms)
+✔ legacy exact, filter, keyword, pagination and no-match responses stay unchanged (665.703872ms)
+✔ curated workflow intent returns actual exact tools, filters and pages without unrelated fallback (292.685169ms)
+✔ agent intent discovery parity: actual SDK, CLI, REST, compact lean MCP; read-only project state (3254.542561ms)
+{"supported":20,"negative":1,"baselineTop1":0,"baselineTop3":0,"baselineFalseMatches":0,"top1":20,"top3":20,"falseMatches":0}
+{"supported":24,"negative":8,"baselineTop1":0,"baselineTop3":0,"baselineFalseMatches":0,"top1":21,"top3":23,"falseMatches":0}
+✔ bounded task discovery improves frozen supported EN/AZ task set and independent holdout without routing unsupported requests (616.581281ms)
+{"name":"system.search","args":{"namespace":"timeline"},"oldText":157,"newText":1211,"oldWire":4645,"newWire":5857}
+{"name":"system.search","args":{"namespace":"terrain"},"oldText":155,"newText":1299,"oldWire":4212,"newWire":5522}
+{"name":"system.describe","args":{"tool":"timeline.preview_motion_pack"},"oldText":174,"newText":1123,"oldWire":4087,"newWire":5104}
+{"name":"system.describe","args":{"tool":"scene.stage.preview"},"oldText":165,"newText":726,"oldWire":6169,"newWire":6788}
+{"name":"system.describe","args":{"tool":"draw.native_path_preview"},"oldText":170,"newText":1064,"oldWire":5001,"newWire":5997}
+✔ actual compact lean MCP search text preserves page IDs and effects; describe exposes argument names with bounded extra bytes and exact full structured result (1034.730109ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11363.160137

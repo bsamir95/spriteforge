@@ -42,6 +42,27 @@ export function leanMcpResponse(response) {
   const summary = pick(result, ['assetId', 'assetIds', 'atlasId', 'count', 'name', 'preview',
     'fileName', 'mimeType', 'committed', 'ephemeralIds', 'reviewToken', 'reviewScope', 'unreviewedOutputs',
     'total', 'next', 'directionSet'])
+  // Text-first MCP clients must be able to discover exact IDs and required
+  // arguments even when the full structured result exceeds the text budget.
+  // Keep structuredContent unchanged; omit long duplicate descriptions and
+  // schemas from the text synopsis, not the paginated operation names.
+  if(response.tool==='system.search'&&Array.isArray(result.tools)){
+    summary.tools=result.tools.map(row=>pick(row,['name','effect']))
+    summary.detailHint='Descriptions remain in structuredContent. Use system.describe for a selected operation.'
+  }
+  if(response.tool==='system.describe'&&isObject(result.inputSchema)){
+    const fields=result.inputSchema.properties??{}
+    const required=result.inputSchema.required??[]
+    Object.assign(summary,pick(result,['name','description','effect']))
+    summary.required=required
+    summary.optional=Object.keys(fields).filter(key=>!required.includes(key))
+    summary.nestedRequired=Object.fromEntries(Object.entries(fields).flatMap(([key,schema])=>{
+      const direct=schema.required??schema.items?.required
+      return direct?.length?[[key,direct]]:[]
+    }))
+    if(isObject(result.example)&&JSON.stringify(result.example).length<=768)summary.example=result.example
+    summary.detailHint='Exact constraints and schemas remain in structuredContent. For full text use call parameters _meta: {"spriteforge/responseProfile":"full"} (not inside tool arguments).'
+  }
   if(response.tool==='python_analysis.review'&&result.analysis?.mode==='anatomy'){
     const report=result.analysis.report
     summary.anatomy={scope:report.scope,frames:report.frames.length,candidates:report.candidateCount,
