@@ -283,6 +283,14 @@ const entry=x=>{
   assert.ok(!schema.required?.includes('disconnectedReview'))
   delete schema.properties.disconnectedReview
  }
+ if(x.name==='modular_assembly.preview'||x.name==='modular_assembly.apply'){
+  const reviewed={'modular_assembly.preview':'1cc603a3189f3083d70c740dcadddaa0b916fc0390b7e0182b49af169ea982e0','modular_assembly.apply':'1b63278d048f8e13b10aca369259500fb04a92182c3f70cd1b757c2904bbadcd'}
+  assert.equal(hash(schema),reviewed[x.name],x.name+' reviewed socket raster contact opt-in')
+  const r=schema.properties.recipe
+  assert.deepEqual(r.properties.contactGuard,{type:'object',properties:{radius:{type:'integer',minimum:1,maximum:8},minPixels:{type:'integer',minimum:1,maximum:64}},required:['radius','minPixels'],additionalProperties:false})
+  assert.ok(!r.required?.includes('contactGuard'))
+  delete r.properties.contactGuard
+ }
  if(Object.hasOwn(referenceReadinessAdditions,x.name)){
   const [digest,field]=referenceReadinessAdditions[x.name]
   assert.equal(hash(schema),digest,x.name+' reviewed reference readiness opt-in')
@@ -460,7 +468,7 @@ test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID,
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):fullExpected
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709+1600+1987),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709+1600+1987+600),'startup contract payload grew')
   }finally{await c.close()}
  }
 })

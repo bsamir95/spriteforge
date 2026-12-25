@@ -6,7 +6,8 @@ import { testServer } from './test-server.js'
 import { studio } from '../sdk.js'
 const out=resolve(process.argv[2]??'output/modular-sockets-browser');await mkdir(out,{recursive:true})
 const server=await testServer();let browser
-const report={surfaces:[]}
+const guarded=process.env.SPRITEFORGE_CONTACT_GUARD==='1'
+const report={surfaces:[],...(guarded?{contactGuard:true}:{})}
 try{
  browser=await chromium.launch({executablePath:process.env.CHROMIUM||process.env.SPRITEFORGE_BROWSER_PATH||undefined,args:['--no-sandbox']})
  for(const viewportWidth of [1440,390]){
@@ -37,7 +38,7 @@ try{
     const [resp]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/api/call')&&r.request().postDataJSON()?.tool==='modular_component.register'),d.getByRole('button',{name:az?'Birləşmə nöqtələrini saxla':'Save component sockets',exact:true}).click()])
     const result=await resp.json();assert.ok(result.ok,result.error?.message);await d.waitFor({state:'hidden'});const inspect=await api('asset.inspect',{assetId:a.assetId});assert.deepEqual(inspect.result.asset.modularComponent,f.definition);assert.equal((await api('render.preview',{assetId:a.assetId})).result.data,old.result.data);assert.equal(inspect.version,old.version+1)
    }
-   const makeRecipe=(f)=>({name:'Attached house '+viewportWidth,width:72,height:64,category:'Props',pivot:[36,64],parts:[{sourceAssetId:f[0].assetId,layerIds:[f[0].layerId],x:12,y:18,sourceAnchor:[0,0],name:'Wall'},{sourceAssetId:f[1].assetId,layerIds:[f[1].layerId],attachment:{parentPart:0,parentSocket:'top',socket:'base'},name:'Roof'}]})
+   const makeRecipe=(f)=>({name:'Attached house '+viewportWidth,width:72,height:64,category:'Props',pivot:[36,64],...(guarded?{contactGuard:{radius:3,minPixels:2}}:{}),parts:[{sourceAssetId:f[0].assetId,layerIds:[f[0].layerId],x:12,y:18,sourceAnchor:[0,0],name:'Wall'},{sourceAssetId:f[1].assetId,layerIds:[f[1].layerId],attachment:{parentPart:0,parentSocket:'top',socket:'base'},name:'Roof'}]})
    const expected=(await sdk.call('modular_assembly.preview',{recipe:makeRecipe(native),expectedVersion:(await sdk.call('workspace.inspect')).version})).result
    const recipe=makeRecipe(actual),before=await api('workspace.inspect')
    await openProps();await click('modularAssembly');const d=page.getByRole('dialog',{name:az?'Modul konstruksiyası':'Modular construction',exact:true})
@@ -45,16 +46,29 @@ try{
    const rows=d.locator('.modular-part'),first=rows.nth(0);await first.locator('select').first().selectOption(actual[0].assetId);await first.locator('input[type=text]').fill('Wall');await first.getByLabel(az?'Hədəf X (px)':'Target X (px)',{exact:true}).fill('12');await first.getByLabel(az?'Hədəf Y (px)':'Target Y (px)',{exact:true}).fill('18')
    await d.getByRole('button',{name:az?'Hissə əlavə et':'Add part'}).click();const second=rows.nth(1);await second.locator('select').first().selectOption(actual[1].assetId);await second.locator('input[type=text]').fill('Roof');const attach=second.getByRole('checkbox',{name:az?'Əvvəlki hissəyə birləşdir':'Attach to an earlier part'});assert.ok(await attach.isEnabled());await attach.check()
    await second.getByLabel(az?'Üst hissə':'Parent part',{exact:true}).selectOption('1');await second.getByLabel(az?'Üst hissənin nöqtəsi':'Parent socket',{exact:true}).selectOption('top');await second.getByLabel(az?'Birləşən hissənin nöqtəsi':'Child socket',{exact:true}).selectOption('base')
+   if(guarded){
+    await d.getByRole('checkbox',{name:az?'Birləşmə nöqtəsində piksel təmasını yoxla':'Verify attachment pixel contact'}).check()
+    await field('Socket contact radius (px)','Birləşmə təmas radiusu (px)').fill('3')
+    await field('Minimum touching pixels','Minimum təmas pikselləri').fill('2')
+   }
    assert.ok(await second.getByRole('button',{name:az?'Hissəni yuxarı keçir':'Move part up'}).isDisabled());assert.ok(await first.getByRole('button',{name:az?'Hissəni sil':'Remove part'}).isDisabled())
    const preview=d.getByRole('button',{name:az?'Modul obyektə önizlə':'Preview modular asset'}),apply=d.getByRole('button',{name:az?'Modul qaralama yarat':'Create modular draft'})
    async function doPreview(){const [res]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/api/call')&&r.request().postDataJSON()?.tool==='modular_assembly.preview'),preview.click()]);const j=await res.json();assert.ok(j.ok,j.error?.message);await page.waitForFunction(()=>!document.querySelector('dialog[open] button.primary').disabled);return j}
-   const actualPreview=await doPreview();assert.deepEqual(actualPreview.result.recipe,recipe);assert.equal(actualPreview.result.data,expected.data);assert.deepEqual(actualPreview.result.partPlacements[1].origin,[20,6]);assert.equal(actualPreview.version,before.version);assert.equal(await d.locator('.modular-resolved li').count(),1)
-   await d.locator('.modular-resolved').scrollIntoViewIfNeeded();await page.screenshot({path:join(out,'attachment-preview-'+viewportWidth+'.png')});assert.ok(await d.evaluate(e=>e.scrollWidth<=e.clientWidth+1))
+   if(guarded){
+    await field('Minimum touching pixels','Minimum təmas pikselləri').fill('64')
+    const [reject]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/api/call')&&r.request().postDataJSON()?.tool==='modular_assembly.preview'),preview.click()])
+    const failure=await reject.json();assert.equal(failure.ok,false);assert.match(failure.error.message,/contact too small/)
+    await page.waitForFunction(expected=>document.querySelector('dialog[open] [role=status]').textContent.includes(expected),az?'birləşmə təması kifayət deyil':'Attachment contact too small')
+    assert.ok(await apply.isDisabled());assert.equal((await api('workspace.inspect')).version,before.version)
+    await field('Minimum touching pixels','Minimum təmas pikselləri').fill('2')
+   }
+   const actualPreview=await doPreview();assert.deepEqual(actualPreview.result.recipe,recipe);assert.equal(actualPreview.result.data,expected.data);assert.deepEqual(actualPreview.result.partPlacements[1].origin,[20,6]);assert.equal(actualPreview.version,before.version);assert.equal(await d.locator('.modular-resolved li').count(),guarded?2:1);if(guarded)assert.deepEqual(actualPreview.result.metrics.attachmentContacts,expected.metrics.attachmentContacts)
+   await d.locator('.modular-resolved').first().scrollIntoViewIfNeeded();await page.screenshot({path:join(out,'attachment-preview-'+viewportWidth+'.png')});assert.ok(await d.evaluate(e=>e.scrollWidth<=e.clientWidth+1))
    await d.locator('details summary').click();const [download]=await Promise.all([page.waitForEvent('download'),d.getByRole('button',{name:az?'Yoxlanmış resepti endir':'Download reviewed recipe'}).click()]);const file=join(out,'attached-'+viewportWidth+'.recipe.json');await download.saveAs(file);const json=JSON.parse(await readFile(file,'utf8'));assert.deepEqual(json.recipe,recipe)
-   await attach.uncheck();assert.ok(await apply.isDisabled());await field('Open recipe JSON','Resept JSON-unu aç').setInputFiles(file);await page.waitForFunction(expected=>document.querySelector('dialog[open] [role=status]').textContent===expected,az?'Resept yükləndi. Qaralama yaratmazdan əvvəl önizləməyə baxın.':'Recipe loaded. Preview before creating a draft.');assert.ok(await rows.nth(1).getByRole('checkbox',{name:az?'Əvvəlki hissəyə birləşdir':'Attach to an earlier part'}).isChecked())
-   assert.equal((await doPreview()).result.data,expected.data)
+   await attach.uncheck();if(guarded)await d.getByRole('checkbox',{name:az?'Birləşmə nöqtəsində piksel təmasını yoxla':'Verify attachment pixel contact'}).uncheck();assert.ok(await apply.isDisabled());await field('Open recipe JSON','Resept JSON-unu aç').setInputFiles(file);await page.waitForFunction(expected=>document.querySelector('dialog[open] [role=status]').textContent===expected,az?'Resept yükləndi. Qaralama yaratmazdan əvvəl önizləməyə baxın.':'Recipe loaded. Preview before creating a draft.');assert.ok(await rows.nth(1).getByRole('checkbox',{name:az?'Əvvəlki hissəyə birləşdir':'Attach to an earlier part'}).isChecked())
+   if(guarded)assert.ok(await d.getByRole('checkbox',{name:az?'Birləşmə nöqtəsində piksel təmasını yoxla':'Verify attachment pixel contact'}).isChecked());assert.equal((await doPreview()).result.data,expected.data)
    const [result]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/api/call')&&r.request().postDataJSON()?.tool==='modular_assembly.apply'),apply.click()]);const saved=await result.json();assert.ok(saved.ok,saved.error?.message);await d.waitFor({state:'hidden'});assert.equal((await api('render.preview',{assetId:saved.result.assetId})).result.data,expected.data);assert.equal(saved.version,before.version+1);await change('history.undo');await assert.rejects(api('render.preview',{assetId:saved.result.assetId}));assert.deepEqual(errors,[]);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
-   report.surfaces.push({viewportWidth,locale:az?'az':'en',registrationByPixelClick:true,sourceUnchanged:true,compatibleSockets:true,exactSdkPixels:true,resolvedOrigin:[20,6],parentOrderAndRemovalProtected:true,recipeDownloadReplay:true,oneUndo:true,noHorizontalOverflow:true})
+   report.surfaces.push({viewportWidth,locale:az?'az':'en',registrationByPixelClick:true,sourceUnchanged:true,compatibleSockets:true,exactSdkPixels:true,resolvedOrigin:[20,6],parentOrderAndRemovalProtected:true,recipeDownloadReplay:true,oneUndo:true,noHorizontalOverflow:true,...(guarded?{contactGuardRoundTrip:true,insufficientContactRejectedInUi:true,contacts:actualPreview.result.metrics.attachmentContacts}:{})})
   }finally{sdk.close();await page.close()}
  }
  await writeFile(join(out,'report.json'),JSON.stringify(report,null,2)+'\n');console.log('PASS: component socket registration by native pixel click, compatible attachment, reviewed recipe replay, exact SDK and one Undo, desktop + AZ390.')

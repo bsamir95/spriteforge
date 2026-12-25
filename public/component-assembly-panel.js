@@ -93,13 +93,17 @@ export function openModularAssembly({asset,assets,api,change,getVersion,sameProj
   const pivotFields=group(field('Pivot X (px)',pivotX),field('Pivot Y (px)',pivotY));pivotFields.hidden=true
   const collX=num(0,0,255),collY=num(0,0,255),collW=num(1,1,256),collH=num(1,1,256)
   const collFields=group(field('Collision X (px)',collX),field('Collision Y (px)',collY),field('Collision width (px)',collW),field('Collision height (px)',collH));collFields.hidden=true
+  const contactSwitch=Object.assign(el('input'),{type:'checkbox'})
+  const contactRadius=num(3,1,8),contactMin=num(2,1,64)
+  const contactFields=group(field('Socket contact radius (px)',contactRadius),field('Minimum touching pixels',contactMin));contactFields.hidden=true
+  contactSwitch.onchange=()=>{contactFields.hidden=!contactSwitch.checked}
   const details=el('details');details.className='modular-recipe';details.append(el('summary','Reusable recipe (JSON)'))
   const recipeText=el('textarea');recipeText.setAttribute('aria-label',t('Recipe JSON'));recipeText.spellcheck=false;recipeText.rows=5
   const rows=[];let approved=null,busy=false
   const initialVersion=getVersion()
   const clear=()=>{approved=null;commit.disabled=true;saveRecipe.disabled=true;pictures.replaceChildren();status.textContent=''}
   const same=()=>sameProject()&&getVersion()===initialVersion
-  const safe=async fn=>{if(busy)return;busy=true;work.inert=true;try{await fn()}catch(e){clear();status.textContent=t(e.message??String(e))}finally{busy=false;work.inert=false}}
+  const safe=async fn=>{if(busy)return;busy=true;work.inert=true;try{await fn()}catch(e){clear();const message=e.message??String(e),m=message.match(/^Attachment pixel contact too small: part (\d+) touches parent in (\d+) px; expected (\d+)$/);status.textContent=m?t('Attachment contact too small for part {index}: {pixels}/{minimum} pixels.',{index:m[1],pixels:m[2],minimum:m[3]}):t(message)}finally{busy=false;work.inert=false}}
   const verify=()=>{if(!same())throw Error(t('Project changed; reopen Modular construction.'))}
   const syncCanvas=()=>{
     pivotX.max=width.value;pivotY.max=height.value
@@ -185,7 +189,7 @@ export function openModularAssembly({asset,assets,api,change,getVersion,sameProj
   }
   function collect(){
     syncCanvas()
-    const needed=[name,category,width,height,...(custom.checked?[pivotX,pivotY]:[]),...(collisionSwitch.checked?[collX,collY,collW,collH]:[]),...rows.filter(r=>!r.attach.checked).flatMap(r=>[r.sx,r.sy,r.x,r.y])]
+    const needed=[name,category,width,height,...(custom.checked?[pivotX,pivotY]:[]),...(collisionSwitch.checked?[collX,collY,collW,collH]:[]),...(contactSwitch.checked?[contactRadius,contactMin]:[]),...rows.filter(r=>!r.attach.checked).flatMap(r=>[r.sx,r.sy,r.x,r.y])]
     if(!needed.every(n=>n.reportValidity()))return null
     const parts=rows.map((r,i)=>{
       const common={sourceAssetId:r.source.value,layerIds:selectedLayers(r),...(r.partName.value.trim()?{name:r.partName.value.trim()}:{})}
@@ -197,6 +201,7 @@ export function openModularAssembly({asset,assets,api,change,getVersion,sameProj
     if(parts.some(p=>!p.layerIds.length||p.layerIds.length>8)||parts.reduce((n,p)=>n+p.layerIds.length,0)>24)throw Error(t('Choose 1–8 layers per part, up to 24 layers in total.'))
     const result={name:name.value.trim(),category:category.value.trim(),width:width.valueAsNumber,height:height.valueAsNumber,
       pivot:[pivotX.valueAsNumber,pivotY.valueAsNumber],parts}
+    if(contactSwitch.checked){if(!parts.some(p=>p.attachment))throw Error(t('Choose at least one named attachment before verifying pixel contact'));result.contactGuard={radius:contactRadius.valueAsNumber,minPixels:contactMin.valueAsNumber}}
     if(collisionSwitch.checked){const [x,y,w,h]=[collX,collY,collW,collH].map(n=>n.valueAsNumber);if(x+w>result.width||y+h>result.height)throw Error(t('Collision must fit inside the output canvas.'));result.collision={x,y,width:w,height:h}}
     return result
   }
@@ -209,8 +214,9 @@ export function openModularAssembly({asset,assets,api,change,getVersion,sameProj
       const pair=(v,w,h)=>Array.isArray(v)&&v.length===2&&int(v[0],0,w)&&int(v[1],0,h)
       const known=(ob,keys)=>ob&&typeof ob==='object'&&!Array.isArray(ob)&&Object.keys(ob).every(k=>keys.includes(k))
       const text=(v)=>typeof v==='string'&&v.trim().length>0&&v.length<=96
-      if(!known(r,['name','width','height','category','pivot','collision','parts'])||!text(r.name)||!int(r.width,1,256)||!int(r.height,1,256)||r.category!==undefined&&!text(r.category)||r.pivot!==undefined&&!pair(r.pivot,r.width,r.height)||!Array.isArray(r.parts)||r.parts.length<1||r.parts.length>12)throw Error()
+      if(!known(r,['name','width','height','category','pivot','collision','parts','contactGuard'])||!text(r.name)||!int(r.width,1,256)||!int(r.height,1,256)||r.category!==undefined&&!text(r.category)||r.pivot!==undefined&&!pair(r.pivot,r.width,r.height)||!Array.isArray(r.parts)||r.parts.length<1||r.parts.length>12)throw Error()
       if(r.collision!==undefined){const c=r.collision;if(!known(c,['x','y','width','height'])||!int(c.x,0,r.width-1)||!int(c.y,0,r.height-1)||!int(c.width,1,r.width-c.x)||!int(c.height,1,r.height-c.y))throw Error()}
+      if(r.contactGuard!==undefined){const g=r.contactGuard;if(!known(g,['radius','minPixels'])||!int(g.radius,1,8)||!int(g.minPixels,1,64)||!r.parts.some(p=>p?.attachment))throw Error()}
       let total=0
       for(const [i,p] of r.parts.entries()){
         const a=sources.find(a=>a.id===p?.sourceAssetId)
@@ -224,6 +230,7 @@ export function openModularAssembly({asset,assets,api,change,getVersion,sameProj
       custom.checked=Boolean(r.pivot);pivotFields.hidden=!custom.checked;syncCanvas();if(r.pivot){pivotX.value=r.pivot[0];pivotY.value=r.pivot[1]}
       collisionSwitch.checked=Boolean(r.collision);collFields.hidden=!collisionSwitch.checked
       if(r.collision){const c=r.collision;[collX.value,collY.value,collW.value,collH.value]=[c.x,c.y,c.width,c.height]}
+      contactSwitch.checked=Boolean(r.contactGuard);contactFields.hidden=!contactSwitch.checked;contactRadius.value=r.contactGuard?.radius??3;contactMin.value=r.contactGuard?.minPixels??2
       list.replaceChildren();rows.length=0;for(const p of r.parts)addPart(p);clear();status.textContent=t('Recipe loaded. Preview before creating a draft.')
     }catch(error){clear();status.textContent=error.message===t('This recipe belongs to a different project.')||error.message===t('Project changed; reopen Modular construction.')?error.message:t('Invalid recipe or source layers are missing in this project.')}
   }
@@ -234,6 +241,7 @@ export function openModularAssembly({asset,assets,api,change,getVersion,sameProj
     const figure=el('figure'),img=el('img');img.src='data:image/png;base64,'+result.data;img.alt=t('Native composite preview');img.style.width=recipe.width+'px';img.style.height=recipe.height+'px'
     const caption=el('figcaption',t('Native composite: {width} × {height} px (1×).',recipe));figure.append(img,caption);pictures.append(figure)
     if(result.partPlacements?.some(p=>p.attachment)){const resolved=el('ul');resolved.className='modular-resolved';for(const p of result.partPlacements.filter(p=>p.attachment))resolved.append(el('li',t('Part {index}: resolved origin ({x}, {y}).',{index:p.partIndex+1,x:p.origin[0],y:p.origin[1]})));pictures.append(resolved)}
+    if(result.metrics.attachmentContacts?.length){const checked=el('ul');checked.className='modular-resolved';for(const c of result.metrics.attachmentContacts)checked.append(el('li',t('Part {index}: {pixels} touching pixels at the socket.',{index:c.partIndex+1,pixels:c.contactPixels})));pictures.append(checked)}
     recipeText.value=JSON.stringify({format:'spriteforge.modular-assembly.recipe.v1',projectId,recipe:result.recipe},null,2)
     approved={...args,fingerprint:result.fingerprint,recipeText:recipeText.value};commit.disabled=false;saveRecipe.disabled=false
     status.textContent=t('Parts: {partCount}. Layers: {layerCount}. Visible pixels: {visiblePixels}.',result.metrics)
@@ -253,7 +261,7 @@ export function openModularAssembly({asset,assets,api,change,getVersion,sameProj
   details.append(el('p','This recipe references the original project and its source layers. Preview again after loading.'),recipeText,saveRecipe,button('Load recipe',loadRecipe),field('Open recipe JSON',recipeFile))
   const controls=el('div');controls.className='modular-part-actions';controls.append(preview,commit)
   work.append(el('p','Use up to 12 parts and 24 layers. Review pivot and collision before use in a scene.'),field('Name',name),field('Category',category),group(field('Canvas width (px)',width),field('Canvas height (px)',height)),
-    toggle('Custom output pivot',custom),pivotFields,toggle('Set collision rectangle',collisionSwitch),collFields,
+    toggle('Custom output pivot',custom),pivotFields,toggle('Set collision rectangle',collisionSwitch),collFields,toggle('Verify attachment pixel contact',contactSwitch),contactFields,
     el('p','Parts are listed from back to front. Target X/Y position the selected source anchor at exact native pixels.'),list,add,controls,pictures,details,status)
   const header=el('header');header.className='modular-header';header.append(heading,button('Close',()=>dialog.close()))
   dialog.append(header,el('p','Combine reusable parts into one editable asset without scaling or altering the sources.'),work)

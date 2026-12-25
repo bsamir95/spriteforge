@@ -372,6 +372,8 @@ export interface ModularAssemblyRecipe {
   pivot?: [number, number]
   collision?: { x: number; y: number; width: number; height: number }
   parts: ModularAssemblyPart[]
+  /** Opt in to local selected-layer raster contact at each named socket. */
+  contactGuard?: { radius: number; minPixels: number }
 }
 export interface ModularAssemblyPreviewRequest { recipe: ModularAssemblyRecipe; expectedVersion: number; projectId?: string }
 export interface ModularAssemblyApplyRequest extends ModularAssemblyPreviewRequest { fingerprint: string }

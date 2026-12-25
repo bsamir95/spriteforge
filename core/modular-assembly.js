@@ -17,6 +17,7 @@ const recipeSchema=z.strictObject({
   pivot:nativePoint.optional(),
   collision:z.strictObject({x:int(0,maxSide),y:int(0,maxSide),width:int(1,maxSide),height:int(1,maxSide)}).optional(),
   parts:z.array(partSchema).min(1).max(24),
+  contactGuard:z.strictObject({radius:int(1,8),minPixels:int(1,64)}).optional(),
 })
 const shape={recipe:recipeSchema}
 const example={recipe:{name:'Cottage',width:128,height:112,pivot:[64,100],
@@ -60,16 +61,39 @@ function placedRaster(src,w,h,x,y){
   return image
 }
 function fits(b,x,y,w,h){return b.x+x>=0&&b.y+y>=0&&b.x+x+b.w<=w&&b.y+y+b.h<=h}
+// Verify actual selected, placed raster coverage near the resolved socket.
+ // Separate from global composite alpha: even if an unrelated overlapping
+ // sibling bridges a gap, it cannot satisfy this parent/child test.
+function socketContact(parent,child,w,h,target,{radius,minPixels}) {
+  const [tx,ty]=target
+  const near=(x,y)=>x>=0&&y>=0&&x<w&&y<h&&Math.abs(x-tx)<=radius&&Math.abs(y-ty)<=radius
+  const parentHits=new Set(),childHits=new Set()
+  let overlap=0
+  for(let y=Math.max(0,ty-radius);y<=Math.min(h-1,ty+radius);y++)
+    for(let x=Math.max(0,tx-radius);x<=Math.min(w-1,tx+radius);x++){
+      const i=y*w+x
+      if(!child[i])continue
+      if(parent[i])overlap++
+      for(const [dx,dy] of [[0,0],[-1,0],[1,0],[0,-1],[0,1]]){
+        const u=x+dx,v=y+dy,j=v*w+u
+        if(near(u,v)&&parent[j]){parentHits.add(j);childHits.add(i)}
+      }
+    }
+  const contactPixels=Math.min(parentHits.size,childHits.size)
+  return {target,contactPixels,parentPixels:parentHits.size,childPixels:childHits.size,overlapPixels:overlap,minPixels,radius}
+}
 function plan(c,o){
   check(o.expectedVersion!==undefined,'Pin the current project version before constructing modules')
   const {p,store,row}=c,{width:w,height:h,collision}=o.recipe
+  const guard=o.recipe.contactGuard
+  if(guard)check(o.recipe.parts.some(p=>p.attachment),'Choose at least one named attachment before verifying pixel contact')
   const pivot=o.recipe.pivot??[Math.floor(w/2),h]
   check(pivot[0]<=w&&pivot[1]<=h,'Native pivot is outside the output canvas')
   if(collision)check(collision.x+collision.width<=w&&collision.y+collision.height<=h,'Collision rectangle is outside the output canvas')
   const requested=o.recipe.parts.reduce((n,m)=>n+m.layerIds.length,0)
   check(requested<=maxLayers,'Assembled drafts can have at most 24 layers')
   const locked=p.style.locked?new Set(p.style.palette.map(v=>parseInt(v.slice(1),16))):null
-  const combined=bitmap(w,h),layers=[],placements=[],parts=[],partPlacements=[],usedNames=new Set(),metadata={},sourceStamps=[]
+  const combined=bitmap(w,h),layers=[],placements=[],parts=[],partPlacements=[],usedNames=new Set(),metadata={},sourceStamps=[],partMasks=[],attachmentContacts=[]
   for(const [partIndex,part] of o.recipe.parts.entries()){
     const a=findAsset(p,part.sourceAssetId);staticAsset(a)
     for(const key of scaleFields){
@@ -100,6 +124,7 @@ function plan(c,o){
     check(picked.size===part.layerIds.length,'Choose each source layer only once per part')
     const chosen=orderedLayers(a.layers,a.frames[0].layerOrder).filter(l=>picked.has(l.id))
     check(chosen.length===picked.size,'A requested source layer does not exist')
+    const mask=guard?new Uint8Array(w*h):null
     const partName=part.name??a.name
     parts.push({sourceAssetId:a.id,layerIds:chosen.map(l=>l.id),...(attachment?{attachment}:{x:part.x,y:part.y,sourceAnchor:anchor}),name:partName})
     for(const l of chosen){
@@ -120,6 +145,16 @@ function plan(c,o){
         sourceBounds:b,destinationBounds:{x:b.x+x,y:b.y+y,w:b.w,h:b.h},opacity:l.opacity})
       sourceStamps.push([a.id,a.version,a.width,a.height,l])
       blit(combined,image,0,0,l.opacity)
+      if(mask)for(let at=3,i=0;at<image.data.length;at+=4,i++)if(image.data[at]*l.opacity>=127.5)mask[i]=1
+    }
+    if(guard){
+      if(attachment){
+        const contact=socketContact(partMasks[attachment.parentPart],mask,w,h,target,guard)
+        check(contact.contactPixels>=guard.minPixels,
+          'Attachment pixel contact too small: part '+(partIndex+1)+' touches parent in '+contact.contactPixels+' px; expected '+guard.minPixels)
+        attachmentContacts.push({partIndex,parentPart:attachment.parentPart,...contact})
+      }
+      partMasks.push(mask)
     }
   }
   const box=bounds(combined)
@@ -128,14 +163,14 @@ function plan(c,o){
   let visiblePixels=0
   for(let i=3;i<combined.data.length;i+=4)if(combined.data[i])visiblePixels++
   const metrics={partCount:parts.length,layerCount:layers.length,visiblePixels,bounds:box,
-    pixelSha256:digest(combined.data),metadataReviewRequired:!collision}
-  const recipe={name:o.recipe.name,width:w,height:h,category:o.recipe.category,pivot,...(collision?{collision}:{}),parts}
+    pixelSha256:digest(combined.data),metadataReviewRequired:!collision,...(guard?{attachmentContacts}:{})}
+  const recipe={name:o.recipe.name,width:w,height:h,category:o.recipe.category,pivot,...(collision?{collision}:{}),parts,...(guard?{contactGuard:guard}:{})}
   const fingerprint=createHash('sha256').update(JSON.stringify(['modular-assembly-v1',p.id,row.version,recipe,metadata,
     p.style.locked,p.style.palette,sourceStamps,partPlacements,placements,metrics])).update(combined.data).digest('hex')
   return {recipe,layers,placements,partPlacements:partPlacements.map(({definition,...placement})=>placement),combined,metrics,metadata,fingerprint}
 }
 register('modular_assembly.preview',
-  'Inspect a reusable multi-source native raster assembly recipe. Parts are placed explicitly or by compatible named sockets on earlier parts and ordered bottom to top; independent source layer order, alpha and native pixel scale are preserved. No scaling, clipping, source edits or guessing collision. Returns one deterministic PNG and reviewed fingerprint.',
+  'Inspect a reusable multi-source native raster assembly recipe. Parts are placed explicitly or by compatible named sockets on earlier parts and ordered bottom to top; independent source layer order, alpha and native pixel scale are preserved. Optional contactGuard checks the selected parent/child pixels overlap or touch within the socket radius. No scaling, clipping, source edits or guessing collision. Returns one deterministic PNG and reviewed fingerprint.',
   shape,example,(c,o)=>{
     const r=plan(c,o)
     return {data:png(r.combined).toString('base64'),mimeType:'image/png',fingerprint:r.fingerprint,
