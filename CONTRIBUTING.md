@@ -1,6 +1,6 @@
 # Contributing to Spriteforge
 
-Use Node.js 24 and run `npm ci` from the repository root. Keep optional native dependencies enabled so npm can install the renderer for your platform.
+Use Node.js 24 and run `npm ci` from the repository root. Keep optional native dependencies enabled so npm can install the renderer for your platform. The complete development suite below requires the full Git checkout; the extracted source preview has a separate, smaller `npm run test:source` suite.
 
 ## Run checks
 
@@ -25,7 +25,7 @@ Include the OS, Node version, browser, steps and expected result in issue report
 
 1. Update the package version and lockfile together. Check that the install example in the README matches the package name.
 2. Run the checks above, review `npm audit` and inspect `npm pack --dry-run`.
-3. Run `npm run release:source` to generate the source ZIP and SHA-256 file in `output/release/`. The ZIP includes the lockfile, runtime templates, samples, docs, screenshots, tests, fixtures and GitHub workflow. Only approved tracked files are included. Run `node scripts/check-release-source.js` to install from a clean extraction, verify representative fixtures and real exports, and check deterministic repacking. For the full release check, also run `npm test` in a fresh extraction.
+3. Run `npm run release:source` to generate the curated source ZIP and SHA-256 file in `output/release/`. This is not the full Git checkout: it includes runnable code, lockfile, docs/screenshots, tests and selected, explicitly named native input fixtures. Historical project archives and research datasets are not included; documentation links to those reference the full checkout. `SOURCE-FILES.json` records the `curated-source-preview` profile and supported test list. Run `node scripts/check-release-source.js` to install from a clean extraction, run `npm run test:source`, verify real exports and deterministic repacking. Run **`npm test` only in the full Git checkout** for complete regression; the extracted source preview rejects that command rather than silently skipping historical fixtures. See [Runtime package and source preview](docs/RUNTIME-PACKAGE.md).
 4. Use `npm pack` for a local SDK and CLI package. The package is marked private to prevent accidental registry publication.
 
 For GitHub, commit the project files including dotfiles and the lockfile. Review `git status --short` and the staged file list before pushing. Keep databases, provider settings, generated output and dependencies out of commits.
