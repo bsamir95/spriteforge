@@ -1,0 +1,135 @@
+{
+  "scope": "Known authored layer ownership in 3 opaque native assets; not material inference or automatic masks from a flattened image.",
+  "results": [
+    {
+      "asset": "greenhouse",
+      "source": "architecture/greenhouse.sfasset.zip",
+      "sourceArchiveSha256": "84df2cd6c7aa2c8bda322b173b557d95d87fed8536da7a640ada667c768649e0",
+      "sourcePngSha256": "65f4a74a297321fd63e5832c4907cbddd693f9ea871caebade51c2a891d16890",
+      "layerName": "Pitched glass roof · lit left and shaded right planes",
+      "reviewedColors": [
+        "#342a32",
+        "#694936",
+        "#31535a",
+        "#d9a36a",
+        "#70a2a0",
+        "#a4c7b8",
+        "#47777c",
+        "#896047",
+        "#b47b52"
+      ],
+      "actualOpaqueTopmostPixels": 2088,
+      "legacy": {
+        "pixels": 1994,
+        "falseNegative": 94,
+        "falsePositive": 0,
+        "recall": 0.9549808429118773,
+        "maskSha256": "f976b80852a06461d9a77ff2a257f1595bad5b659148cdecbde736308c4a8cd7"
+      },
+      "topmost": {
+        "pixels": 2088,
+        "falseNegative": 0,
+        "falsePositive": 0,
+        "recall": 1,
+        "maskSha256": "39f77d0c0e2fe44ebab645ef69726651047def5b49d4bce74da3da6d1d6e1cc7",
+        "matchesIndependentTopmostLayerMask": true
+      },
+      "workspaceVersionUnchanged": true,
+      "sourceUnchanged": true,
+      "images": {
+        "source": "greenhouse-source.png",
+        "contributionOverlay": "greenhouse-contribution-overlay.png",
+        "ownershipOverlay": "greenhouse-topmost-overlay.png",
+        "contributionMask": "greenhouse-contribution-mask.png",
+        "ownershipMask": "greenhouse-topmost-mask.png",
+        "additionalOwnerPixels": "greenhouse-additional-owner-pixels.png",
+        "nativeBoard": "greenhouse-comparison-1x.png",
+        "enlargedBoard": "greenhouse-comparison-3x.png"
+      }
+    },
+    {
+      "asset": "anvil-tongs",
+      "source": "architecture/anvil-tongs.sfasset.zip",
+      "sourceArchiveSha256": "e9eb00a091976ba8b4492c64dc0555ca472f789688774e798ae5d3528d83a633",
+      "sourcePngSha256": "22a2f21978b18f4bdd2ab29d37546d2c9914af0bc1a61bd5188794de632ca765",
+      "layerName": "Forged faceplate and horn",
+      "reviewedColors": [
+        "#d1c5b0",
+        "#51505b",
+        "#ada49a",
+        "#8a8580"
+      ],
+      "actualOpaqueTopmostPixels": 150,
+      "legacy": {
+        "pixels": 148,
+        "falseNegative": 2,
+        "falsePositive": 0,
+        "recall": 0.9866666666666667,
+        "maskSha256": "35795bd18cfa055cd11c3ae92255e84561d11fb1e431e903e72c541693ffa085"
+      },
+      "topmost": {
+        "pixels": 150,
+        "falseNegative": 0,
+        "falsePositive": 0,
+        "recall": 1,
+        "maskSha256": "32d441c9f73140570da81bab41be14c1a5c03001a19f7803c05ab08318445e4a",
+        "matchesIndependentTopmostLayerMask": true
+      },
+      "workspaceVersionUnchanged": true,
+      "sourceUnchanged": true,
+      "images": {
+        "source": "anvil-tongs-source.png",
+        "contributionOverlay": "anvil-tongs-contribution-overlay.png",
+        "ownershipOverlay": "anvil-tongs-topmost-overlay.png",
+        "contributionMask": "anvil-tongs-contribution-mask.png",
+        "ownershipMask": "anvil-tongs-topmost-mask.png",
+        "additionalOwnerPixels": "anvil-tongs-additional-owner-pixels.png",
+        "nativeBoard": "anvil-tongs-comparison-1x.png",
+        "enlargedBoard": "anvil-tongs-comparison-3x.png"
+      }
+    },
+    {
+      "asset": "willow",
+      "source": "botany/willow.sfasset.zip",
+      "sourceArchiveSha256": "d18b9abbb9066d2dee36b57eeb1733e272c0e8eeca3cd5e0126825f8a8efa946",
+      "sourcePngSha256": "52138e98ddf5b4db88c622d8f98393764690422c58515875c52ae35d6bdf6900",
+      "layerName": "Main foliage or snow",
+      "reviewedColors": [
+        "#28483d",
+        "#3e6548",
+        "#58804d",
+        "#79a15a"
+      ],
+      "actualOpaqueTopmostPixels": 2007,
+      "legacy": {
+        "pixels": 1338,
+        "falseNegative": 669,
+        "falsePositive": 0,
+        "recall": 0.6666666666666666,
+        "maskSha256": "0d7d7dee7c4f266c7575530d8661e3a69a9f20d18cdd54630b1270d36870e852"
+      },
+      "topmost": {
+        "pixels": 2007,
+        "falseNegative": 0,
+        "falsePositive": 0,
+        "recall": 1,
+        "maskSha256": "a2ddf3ff512bb39a7ce3a6d32161aba7786812861a85ad7d159f73289f6456ac",
+        "matchesIndependentTopmostLayerMask": true
+      },
+      "workspaceVersionUnchanged": true,
+      "sourceUnchanged": true,
+      "images": {
+        "source": "willow-source.png",
+        "contributionOverlay": "willow-contribution-overlay.png",
+        "ownershipOverlay": "willow-topmost-overlay.png",
+        "contributionMask": "willow-contribution-mask.png",
+        "ownershipMask": "willow-topmost-mask.png",
+        "additionalOwnerPixels": "willow-additional-owner-pixels.png",
+        "nativeBoard": "willow-comparison-1x.png",
+        "enlargedBoard": "willow-comparison-3x.png"
+      }
+    }
+  ],
+  "productionArtChanged": false,
+  "automaticArtScore": false
+}

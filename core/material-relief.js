@@ -10,7 +10,7 @@ import { materials } from './content.js'
 const lights={'top-left':[-1,-1],top:[0,-1],'top-right':[1,-1],left:[-1,0],right:[1,0],
   'bottom-left':[-1,1],bottom:[0,1],'bottom-right':[1,1]}
 const rampSchema=z.array(rgb).min(3).max(8)
-const shape={...asset,layerId:id,guideAssetId:id,guideLayerId:id,baseColors:z.array(rgb).min(1).max(8),
+const shape={...asset,layerId:id,guideAssetId:id,guideLayerId:id,guidePlaneLayerId:id.optional(),baseColors:z.array(rgb).min(1).max(8),
   ramp:rampSchema.optional(),projectMaterial:z.enum(Object.keys(materials)).optional(),
   lightSource:z.enum(['manual','project']).default('manual'),light:z.enum(Object.keys(lights)).optional(),
   depth:int(1,8).default(4),radius:int(1,3).default(1),maxSteps:int(1,3).default(1),
@@ -76,7 +76,31 @@ function sourceGuide({p,store},o,a,layer){
     }
   }
   check(opaque>0,'Height guide has no opaque height pixels')
-  return {source,l,im,opaque}
+  // Optional labels are author-defined plane membership, not semantic
+  // inference or a physical normal. Grayscale values 1–255 are categorical
+  // IDs; their numeric magnitude has no geometric meaning. Exact matching
+  // alpha coverage ensures unknown pixels cannot silently become geometry.
+  let planes=null
+  if(o.guidePlaneLayerId){
+    const pl=findLayer(source,o.guidePlaneLayerId)
+    check(pl.id!==l.id&&(source.id!==a.id||pl.id!==layer.id),'Plane guide must be distinct from the height and target raster layers')
+    check(source.id!==a.id||!pl.visible,'Hide a same-asset plane guide layer before shading the artwork')
+    check(!pl.vector&&!pl.mask&&!pl.x&&!pl.y&&pl.opacity===1&&pl.blend==='normal'&&
+      !Object.keys(source.frames[0].overrides[pl.id]??{}).length,
+      'Plane guide requires a native static canvas-aligned raster without masks, transforms or overrides')
+    const planeImage=store.pixels(source,pl.pixels),labels=new Uint8Array(a.width*a.height),ids=new Set()
+    for(let i=0;i<labels.length;i++){
+      const at=i*4,v=planeImage.data[at],alpha=planeImage.data[at+3]
+      check(alpha===0||alpha===255,'Plane guide must be fully opaque grayscale or transparent')
+      check(alpha===im.data[at+3],'Plane guide must match height guide alpha coverage exactly')
+      if(alpha){
+        check(v>0&&v===planeImage.data[at+1]&&v===planeImage.data[at+2],'Plane guide requires opaque nonzero grayscale IDs (1–255)')
+        labels[i]=v;ids.add(v)
+      }
+    }
+    planes={layer:pl,image:planeImage,labels,count:ids.size}
+  }
+  return {source,l,im,opaque,planes}
 }
 
 /** Use the same visible-target invariant as native material brush: only a
@@ -119,15 +143,20 @@ function analyze(c,o){
   const Lx=lx/(horizontal*Math.SQRT2),Ly=ly/(horizontal*Math.SQRT2),Lz=1/Math.SQRT2
   const heightAt=(x,y)=>guide.im.data[(y*w+x)*4]
   const validAt=(x,y)=>x>=0&&x<w&&y>=0&&y<h&&!!valid[y*w+x]
+  const labelAt=(x,y)=>guide.planes?.labels[y*w+x]
   function derivative(x,y,dx,dy){
     // Every intermediate point must be valid, not merely the endpoints.
-    // Missing opposed samples imply unresolved slope, not artificial relief.
+    // Explicit plane labels forbid differences between independently
+    // authored local height origins, even where materials touch.
+    const own=labelAt(x,y)
     for(let d=1;d<=distance;d++){
-      if(!validAt(x-dx*d,y-dy*d)||!validAt(x+dx*d,y+dy*d))return null
+      const ax=x-dx*d,ay=y-dy*d,bx=x+dx*d,by=y+dy*d
+      if(!validAt(ax,ay)||!validAt(bx,by))return null
+      if(guide.planes&&(labelAt(ax,ay)!==own||labelAt(bx,by)!==own))return NaN
     }
     return (heightAt(x+dx*distance,y+dy*distance)-heightAt(x-dx*distance,y-dy*distance))*scale
   }
-  let matchingPixels=0,protectedPixels=0,coveredPixels=0,missingGuidePixels=0,boundaryPixels=0,
+  let matchingPixels=0,protectedPixels=0,coveredPixels=0,missingGuidePixels=0,boundaryPixels=0,planeBoundaryPixels=0,
     flatPixels=0,deadzonePixels=0,clampedPixels=0,changedPixels=0,lightenedPixels=0,darkenedPixels=0
   for(let i=0;i<valid.length;i++){
     const at=i*4,rgba=raw.data.readUInt32BE(at)
@@ -138,8 +167,12 @@ function analyze(c,o){
     if(!guide.im.data[at+3]){missingGuidePixels++;continue}
     const x=i%w,y=Math.floor(i/w)
     const dx=derivative(x,y,1,0),dy=derivative(x,y,0,1)
-    if(dx===null||dy===null)boundaryPixels++
-    const gx=dx??0,gy=dy??0
+    // NaN denotes a foreign-plane sample; null denotes another unresolved sample.
+    // Neither contributes to a gradient. A nonzero gradient from the valid
+    // orthogonal axis remains available, as in the legacy boundary behavior.
+    if(Number.isNaN(dx)||Number.isNaN(dy))planeBoundaryPixels++
+    if(!Number.isFinite(dx)||!Number.isFinite(dy))boundaryPixels++
+    const gx=Number.isFinite(dx)?dx:0,gy=Number.isFinite(dy)?dy:0
     if(gx===0&&gy===0){flatPixels++;continue}
     // Height-map normal N=(-gx,-gy,1) normalized. Fixed 45° distant
     // directional light. Subtract the flat-surface response so untouched
@@ -168,19 +201,21 @@ function analyze(c,o){
   check(visibleChanged===changedPixels,'Relief would change hidden pixels')
   const metrics={matchingPixels,geometryPixels,guideOpaquePixels:guide.opaque,protectedPixels,coveredPixels,
     missingGuidePixels,boundaryPixels,flatPixels,deadzonePixels,clampedPixels,changedPixels,
-    lightenedPixels,darkenedPixels,changedBounds:bounds(mask)}
+    lightenedPixels,darkenedPixels,changedBounds:bounds(mask),
+    ...(guide.planes?{planeCount:guide.planes.count,planeBoundaryPixels}:{})}
   const recipe={assetId:a.id,layerId:layer.id,guideAssetId:guide.source.id,guideLayerId:guide.l.id,
-    baseColors:bases,...(o.projectMaterial?{projectMaterial:o.projectMaterial}:{ramp}),
+    ...(guide.planes?{guidePlaneLayerId:guide.planes.layer.id}:{}),baseColors:bases,...(o.projectMaterial?{projectMaterial:o.projectMaterial}:{ramp}),
     lightSource:o.lightSource,...(o.lightSource==='manual'?{light}:{}),
     depth:o.depth,radius:o.radius,maxSteps:o.maxSteps,threshold:o.threshold}
   const fingerprint=createHash('sha256').update(JSON.stringify([recipe,ramp,light,p.style.locked,p.style.palette,
     layer.pixels,guide.l.pixels,a.selection,a.protectedRegions,metrics]))
-    .update(raw.data).update(guide.im.data).update(before.data).update(after.data).digest('hex')
+    .update(raw.data).update(guide.im.data)
+    .update(guide.planes?.image.data??Buffer.alloc(0)).update(before.data).update(after.data).digest('hex')
   return {a,layer,before,after,mask,replacement,recipe,metrics,ramp,light,fingerprint}
 }
 
 register('material_relief.preview',
-  'Preview directional native pixel relief using an explicitly authored same-size grayscale height guide and ordered material ramp. Central differences with valid opposed samples, Lambertian normal at fixed 45° light, quantized signed ramp shifts; flat height unchanged. Current selected opaque exact base colors only, no guide resizing, no noise/material recognition. Protected, covered and unrelated pixels untouched. Never writes.',
+  'Preview directional native pixel relief using an explicitly authored same-size grayscale height guide and ordered material ramp. Central differences with valid opposed samples, Lambertian normal at fixed 45° light, quantized signed ramp shifts; flat height unchanged. Current selected opaque exact base colors only, optional same-asset guidePlaneLayerId uses opaque nonzero grayscale IDs with exact height-guide alpha support; derivative samples never cross labelled plane boundaries. No guide resizing, noise/material recognition. Protected, covered and unrelated pixels untouched. Never writes.',
   shape,example,(c,o)=>{
     const {before,after,mask,recipe,metrics,ramp,light,fingerprint}=analyze(c,o)
     return {mimeType:'image/png',before:png64(before),after:png64(after),changedMask:png64(mask),

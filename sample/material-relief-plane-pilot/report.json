@@ -1,0 +1,132 @@
+{
+  "scope": "Three controlled local-height-plane tests on actual native architecture material surfaces; not physical reconstruction, shader render or aesthetic score",
+  "legacyOnly": false,
+  "results": [
+    {
+      "name": "castle",
+      "description": "Rear keep front/side seam; separately authored flat local-height controls on visible same-material stone faces.",
+      "dimensions": [
+        128,
+        120
+      ],
+      "explicitPlanePixels": [
+        105,
+        90
+      ],
+      "legacyFalseChanges": 30,
+      "legacyMetrics": {
+        "matchingPixels": 3907,
+        "geometryPixels": 195,
+        "guideOpaquePixels": 195,
+        "protectedPixels": 0,
+        "coveredPixels": 1816,
+        "missingGuidePixels": 1896,
+        "boundaryPixels": 52,
+        "flatPixels": 165,
+        "deadzonePixels": 0,
+        "clampedPixels": 0,
+        "changedPixels": 30,
+        "lightenedPixels": 30,
+        "darkenedPixels": 0,
+        "changedBounds": {
+          "x": 83,
+          "y": 32,
+          "w": 2,
+          "h": 15
+        }
+      },
+      "sourceSha256": "946e8bf9967c1afc46ca50161d792b19c8ea999703be2363d1ae341987b6472e",
+      "segmentedFalseChanges": 0,
+      "planeBoundaryPixels": 30,
+      "realSlopeChanges": 75,
+      "sourceUnchanged": true,
+      "labelsAndGuideUnchanged": true,
+      "undoRedoExact": true,
+      "portableExact": true
+    },
+    {
+      "name": "greenhouse",
+      "description": "Native sloping roof seam; local flat constant offsets are an analytic control, not inferred physical glass normals.",
+      "dimensions": [
+        96,
+        84
+      ],
+      "explicitPlanePixels": [
+        87,
+        107
+      ],
+      "legacyFalseChanges": 6,
+      "legacyMetrics": {
+        "matchingPixels": 1447,
+        "geometryPixels": 194,
+        "guideOpaquePixels": 194,
+        "protectedPixels": 0,
+        "coveredPixels": 0,
+        "missingGuidePixels": 1253,
+        "boundaryPixels": 78,
+        "flatPixels": 188,
+        "deadzonePixels": 0,
+        "clampedPixels": 0,
+        "changedPixels": 6,
+        "lightenedPixels": 6,
+        "darkenedPixels": 0,
+        "changedBounds": {
+          "x": 61,
+          "y": 18,
+          "w": 6,
+          "h": 8
+        }
+      },
+      "sourceSha256": "65f4a74a297321fd63e5832c4907cbddd693f9ea871caebade51c2a891d16890",
+      "segmentedFalseChanges": 0,
+      "planeBoundaryPixels": 6,
+      "realSlopeChanges": 64,
+      "sourceUnchanged": true,
+      "labelsAndGuideUnchanged": true,
+      "undoRedoExact": true,
+      "portableExact": true
+    },
+    {
+      "name": "anvil-tongs",
+      "description": "Waist and shaded side of cast iron. Local flat planes deliberately offset solely to probe false cross-region derivatives.",
+      "dimensions": [
+        48,
+        40
+      ],
+      "explicitPlanePixels": [
+        38,
+        25
+      ],
+      "legacyFalseChanges": 14,
+      "legacyMetrics": {
+        "matchingPixels": 385,
+        "geometryPixels": 63,
+        "guideOpaquePixels": 63,
+        "protectedPixels": 0,
+        "coveredPixels": 125,
+        "missingGuidePixels": 197,
+        "boundaryPixels": 39,
+        "flatPixels": 49,
+        "deadzonePixels": 0,
+        "clampedPixels": 0,
+        "changedPixels": 14,
+        "lightenedPixels": 14,
+        "darkenedPixels": 0,
+        "changedBounds": {
+          "x": 23,
+          "y": 19,
+          "w": 2,
+          "h": 7
+        }
+      },
+      "sourceSha256": "22a2f21978b18f4bdd2ab29d37546d2c9914af0bc1a61bd5188794de632ca765",
+      "segmentedFalseChanges": 0,
+      "planeBoundaryPixels": 14,
+      "realSlopeChanges": 11,
+      "sourceUnchanged": true,
+      "labelsAndGuideUnchanged": true,
+      "undoRedoExact": true,
+      "portableExact": true
+    }
+  ]
+}

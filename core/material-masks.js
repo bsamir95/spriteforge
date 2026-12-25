@@ -4,6 +4,7 @@ import { bitmap,bounds,check,png } from './raster.js'
 import { editable,findAsset,uid } from './store.js'
 import { materialRasterTarget } from './material-samples.js'
 import { protectedRasterMask } from './protected-regions.js'
+import { orderedLayers } from './layer-placement.js'
 
 const name=z.string().trim().min(1).max(64)
 const hash=z.string().regex(/^[a-f0-9]{64}$/)
@@ -12,7 +13,7 @@ export const materialMasksSchema=z.array(z.strictObject({id,name,mask:hash})).ma
     ctx.addIssue({code:'custom',message:'Duplicate named material mask'})
 })
 const recipe={...asset,layerIds:z.array(id).min(1).max(8),colors:z.array(rgb).min(1).max(256),
-  seeds:z.array(point).min(1).max(16).optional(),combine:z.enum(['replace','add','subtract','intersect']).default('replace')}
+  seeds:z.array(point).min(1).max(16).optional(),ownership:z.enum(['contribution','topmost']).default('contribution'),combine:z.enum(['replace','add','subtract','intersect']).default('replace')}
 const example={assetId:'drawing',layerIds:['ink'],colors:['#664432','#aa7755'],seeds:[[10,10]]}
 function target(p,assetId){
   const a=findAsset(p,assetId)
@@ -37,6 +38,35 @@ function listMasks(store,a){
     return {id:r.id,name:r.name,pixels:validateMaterialMask(b.data),bounds:bounds(b)}
   })
 }
+// Explicit topmost ownership, not color/material recognition. A selected
+// aligned opaque layer owns its visible exact pixel even if the underlying
+// RGB is identical. Never attribute blended/overlaid pixels to that layer.
+// Respect effective frame order, visibility, opacity, raster placement/masks
+// when detecting overlying coverage, just as the material brush does.
+function topmostEligibility(store,a,layers,raws,composite,colors,protectedMask){
+  const n=a.width*a.height,covered=new Uint8Array(n),owned=new Uint8Array(n)
+  const chosen=new Map(layers.map((l,i)=>[l.id,raws[i]]))
+  const frame=a.frames[0]
+  let remaining=chosen.size
+  for(const layer of [...orderedLayers(a.layers,frame.layerOrder)].reverse()){
+    const raw=chosen.get(layer.id)
+    if(!layer.visible||layer.opacity*(frame.overrides[layer.id]?.opacity??1)<=0)continue
+    const pixels=raw??store.render(a,0,layer.id)
+    for(let i=0;i<n;i++){
+      if(covered[i])continue
+      const at=4*i
+      if(!pixels.data[at+3])continue
+      covered[i]=1
+      if(raw&&!protectedMask?.[at+3]){
+        const rgba=raw.data.readUInt32BE(at)
+        if(colors.has(rgba)&&rgba===composite.data.readUInt32BE(at))owned[i]=1
+      }
+    }
+    if(raw&&--remaining===0)break
+  }
+  return owned
+}
+
 function plan(c,o){
   const {store,p}=c,a=target(p,o.assetId)
   check(new Set(o.layerIds).size===o.layerIds.length,'Choose distinct material layers')
@@ -47,12 +77,13 @@ function plan(c,o){
   const without=store.render(a,0,undefined,new Map(layers.map(l=>[l.id,bitmap(w,h)])))
   const colors=new Set(o.colors.map(s=>Number.parseInt(s.slice(1)+'ff',16)))
   const protectedMask=protectedRasterMask(store,a)?.data,old=a.selection?store.pixels(a,a.selection).data:null
-  const allowed=new Uint8Array(w*h)
+  const topmost=o.ownership==='topmost'
+  const allowed=topmost?topmostEligibility(store,a,layers,raws,composite,colors,protectedMask):new Uint8Array(w*h)
   let protectedPixels=0
   for(let i=0;i<allowed.length;i++){
     const at=i*4,shown=composite.data.readUInt32BE(at)
     if(protectedMask?.[at+3]){protectedPixels++;continue}
-    if(colors.has(shown)&&shown!==without.data.readUInt32BE(at)&&raws.some(r=>r.data.readUInt32BE(at)===shown))
+    if(!topmost&&colors.has(shown)&&shown!==without.data.readUInt32BE(at)&&raws.some(r=>r.data.readUInt32BE(at)===shown))
       allowed[i]=1
   }
   const candidate=new Uint8Array(w*h)
@@ -78,12 +109,16 @@ function plan(c,o){
     const selected=o.combine==='replace'?match:o.combine==='add'?prior||match:o.combine==='subtract'?prior&&!match:prior&&match
     if(selected&&!protectedMask?.[at+3]){mask.data.writeUInt32BE(0xffffffff,at);selectedPixels++}
   }
-  const fingerprint=createHash('sha256').update(JSON.stringify([a.id,w,h,[...o.layerIds].sort(),[...colors].sort(),o.seeds,o.combine]))
-    .update(composite.data).update(without.data).update(old??Buffer.alloc(0)).update(protectedMask??Buffer.alloc(0)).update(mask.data).digest('hex')
-  return {a,mask,composite,fingerprint,selectedPixels,candidatePixels,protectedPixels}
+  // Preserve the original contribution hash; explicitly pin a new policy
+  // and its exact eligibility in topmost mode to prevent cross-mode replay.
+  const digest=createHash('sha256').update(JSON.stringify([a.id,w,h,[...o.layerIds].sort(),[...colors].sort(),o.seeds,o.combine]))
+    .update(composite.data).update(without.data).update(old??Buffer.alloc(0)).update(protectedMask??Buffer.alloc(0)).update(mask.data)
+  if(topmost)digest.update('topmost-v1').update(allowed)
+  const fingerprint=digest.digest('hex')
+  return {a,mask,composite,fingerprint,selectedPixels,candidatePixels,protectedPixels,...(topmost?{ownership:'topmost'}:{})}
 }
-function metrics(r){return {fingerprint:r.fingerprint,selectedPixels:r.selectedPixels,candidatePixels:r.candidatePixels,protectedPixels:r.protectedPixels}}
-register('material_masks.preview','Preview a positive editable canvas mask using up to 256 exact visible opaque RGB colors contributed by the chosen aligned layers. Optional four-connected seeds, selection boolean operations, protected pixels excluded. Conservative: identical underneath pixels are omitted. No semantic material inference or edits.',recipe,example,(c,o)=>{
+function metrics(r){return {fingerprint:r.fingerprint,selectedPixels:r.selectedPixels,candidatePixels:r.candidatePixels,protectedPixels:r.protectedPixels,...(r.ownership?{ownership:r.ownership}:{})}}
+register('material_masks.preview','Preview a positive editable canvas mask using up to 256 exact visible opaque RGB colors contributed by the chosen aligned layers. Optional four-connected seeds, selection boolean operations, protected pixels excluded. Default contribution omits identical underneath pixels. Optional ownership: topmost selects exact opaque visible pixels of the named topmost layer even if underneath RGB matches, excluding overlying coverage. Neither mode infers semantic materials or edits art.',recipe,example,(c,o)=>{
   const r=plan(c,o), overlay={...r.composite,data:Buffer.from(r.composite.data)}
   for(let i=0;i<overlay.data.length;i+=4)if(r.mask.data[i+3]){
     const visible=overlay.data[i+3]>0
@@ -92,7 +127,7 @@ register('material_masks.preview','Preview a positive editable canvas mask using
   }
   return {mimeType:'image/png',data:png(overlay).toString('base64'),mask:png(r.mask).toString('base64'),...metrics(r)}
 },'read')
-register('material_masks.save','Save a reviewed named canvas-space material mask, independent of pixels and current selection. One Undo. Coordinate mask stays fixed during recolor; remove masks before resizing. Requires preview and expectedVersion.',{...recipe,name,fingerprint:hash},{...example,name:'Wood',fingerprint:'0'.repeat(64)},(c,o)=>{
+register('material_masks.save','Save a reviewed named canvas-space material mask, independent of pixels and current selection. One Undo. Coordinate mask stays fixed during recolor; remove masks before resizing. Requires preview and expectedVersion. Use the same explicit ownership mode as preview.',{...recipe,name,fingerprint:hash},{...example,name:'Wood',fingerprint:'0'.repeat(64)},(c,o)=>{
   check(o.expectedVersion!==undefined,'Pin the reviewed material mask version')
   const r=plan(c,o),a=r.a
   editable(a);check(r.fingerprint===o.fingerprint,'Material mask preview changed; preview again','CONFLICT')
