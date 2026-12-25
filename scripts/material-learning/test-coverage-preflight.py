@@ -44,6 +44,22 @@ class CoveragePreflightTests(unittest.TestCase):
         self.assertEqual(r["bySplitMaterial"]["train"]["vegetation"]["eligibleAuthors"],1)
         self.assertEqual(r["reviewedPixels"],23713);self.assertEqual(r["unassessedOpaquePixels"],9799)
         self.assertEqual(len(r["blockers"]),36)
+    def test_new_author_validation_and_test_candidates_still_block_fit(self):
+        root=HERE.parents[1]
+        m=json.loads((root/"sample/material-test-intake-dec25/combined-manifest.json").read_text())
+        r=coverage.summarize(m,root)
+        self.assertEqual((r["examples"],r["authorDomains"],r["sourceArchives"]),(93,12,19))
+        self.assertTrue(r["integrityVerified"]);self.assertFalse(r["admissionReady"])
+        self.assertEqual((r["reviewedPixels"],r["unassessedOpaquePixels"]),(26851,12312))
+        self.assertEqual(len(r["blockers"]),31);self.assertEqual(r["exactDuplicateCandidates"],[])
+        val=r["bySplitMaterial"]["validation"];test=r["bySplitMaterial"]["test"]
+        self.assertEqual((val["cloth"]["eligibleAuthors"],val["metal"]["eligibleAuthors"]),(2,2))
+        self.assertEqual((val["ceramic"]["eligibleAuthors"],val["stone"]["eligibleAuthors"]),(1,1))
+        self.assertEqual(test["metal"]["eligibleAuthors"],2)
+        self.assertEqual(test["cloth"]["byAuthor"]["alex's assets"]["pixels"],48)
+        self.assertEqual(test["cloth"]["eligibleAuthors"],1) # below 64 pixel gate
+        self.assertEqual(m["domains"]["pixel-boy-sparklin"]["split"],"validation")
+        self.assertEqual(m["domains"]["alexs-assets"]["split"],"test")
     def test_balanced_control_passes_and_missing_class_fails(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);m=fixture(root);r=coverage.summarize(m,root);self.assertTrue(r["admissionReady"],r["blockers"])
