@@ -146,25 +146,37 @@ const aliases = {
   stone: /stone|daş/i,
   snow: /snow|qar/i,
 }
+// An expected route is an assertion, not a fuzzy prompt or override. Accept
+// unknown canonical-looking IDs so unsupported requests return useful mismatch.
+export const expectedDescriptionKind=z.string().regex(/^[a-z][a-z0-9-]{0,63}$/).optional()
 register(
   'asset.create_from_description',
-  'Local keyword routing to procedural generators and template variants. Does not contact a model.',
+  'Local keyword routing to procedural generators and template variants. An optional expectedKind assertion (oak/pine, grass-material, or actual route ID) rejects mismatches before generation. Does not contact a model.',
   {
     ...options,
     width: int(16, 512).optional(),
     height: int(16, 512).optional(),
     prompt: z.string().trim().min(1).max(2000),
+    expectedKind: expectedDescriptionKind,
   },
   { prompt: 'Autumn oak tree' },
-  (c, o) => {
+  (c, {expectedKind,...o}) => {
     let kind =
       Object.keys(aliases).find((k) => aliases[k].test(o.prompt)) ||
       Object.keys(materials).find((k) => o.prompt.toLowerCase().includes(k))
+    const species=/pine|şam/i.test(o.prompt)?'pine':o.species
+    const resolvedKind=kind==='tree'?species:kind==='grassTexture'?'grass-material':kind
+    if(expectedKind!==undefined){
+      check(resolvedKind===expectedKind,
+        'Keyword route mismatch: expected '+expectedKind+'; resolved '+(resolvedKind??'none')+
+        '. No asset created. Choose an explicit supported generator or draw the intended subject.','ROUTE_MISMATCH')
+    }
+    const routed=made=>expectedKind===undefined?made:{...made,route:{expectedKind,resolvedKind,method:'local-keyword',verified:'explicit-assertion-only'}}
     if (kind === 'grassTexture')
-      return generate(
+      return routed(generate(
         { p: c.p, store: c.store },
         { ...o, kind: 'grass-material', width: o.width || 96, height: o.height || 96 },
-      )
+      ))
     const style =
       Object.keys({ pixel: 1, flat: 1, cartoon: 1, watercolor: 1, ink: 1, neon: 1 }).find((k) =>
         new RegExp('(^|[^a-z])' + k + '([^a-z]|$)', 'i').test(o.prompt),
@@ -183,15 +195,15 @@ register(
         : /spring|yaz/i.test(o.prompt)
           ? 'spring'
           : o.season
-    return generate(c, {
+    return routed(generate(c, {
       ...o,
       kind,
       style,
       season,
-      species: /pine|şam/i.test(o.prompt) ? 'pine' : o.species,
+      species,
       width: o.width || (kind === 'cottage' ? 192 : 96),
       height: o.height || (kind === 'cottage' ? 144 : 96),
-    })
+    }))
   },
 )
 register(

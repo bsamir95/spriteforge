@@ -1,5 +1,6 @@
 import { register, result, z, asset, tools, int, label } from './registry.js'
 import { findAsset, editable, describe } from './store.js'
+import { expectedDescriptionKind } from './generate.js'
 
 function run(ctx, tool, args) {
   let entry = tools.get(tool)
@@ -8,10 +9,10 @@ function run(ctx, tool, args) {
 
 register(
   'workflow.generate_asset_pack',
-  'Generate a bounded set of local prompt-based drafts. Each runs deterministic QA. Export explicitly after visual review.',
+  'Generate a bounded set of local prompt-based drafts. Each runs deterministic QA. Optional item expectedKind assertions reject a mismatched route atomically. Export explicitly after visual review.',
   {
     items: z
-      .array(z.strictObject({ name: label, prompt: z.string().min(1).max(500), category: label.optional() }))
+      .array(z.strictObject({ name: label, prompt: z.string().min(1).max(500), category: label.optional(), expectedKind: expectedDescriptionKind }))
       .min(1)
       .max(24),
     seed: int(0, 2147483600).default(42),
@@ -24,8 +25,8 @@ register(
     ],
   },
   (c, o) => {
-    let assets = o.items.map(({ name, prompt, category }, i) => {
-      const made = run(c, 'asset.create_from_description', { prompt, name, seed: o.seed + i })
+    let assets = o.items.map(({ name, prompt, category,expectedKind }, i) => {
+      const made = run(c, 'asset.create_from_description', { prompt, name, seed: o.seed + i,...(expectedKind===undefined?{}:{expectedKind}) })
       const a = findAsset(c.p, made.assetId)
       if (category) {
         if (!c.p.categories.includes(category)) c.p.categories.push(category)
@@ -33,7 +34,7 @@ register(
       }
       a.tags.push(o.collection)
       const { validation } = run(c, 'quality.validate_asset', { assetId: a.id })
-      return { assetId: a.id, name, preview: made.preview, validation }
+      return { assetId: a.id, name, preview: made.preview, validation,...(made.route?{route:made.route}:{}) }
     })
     return { assets, collection: o.collection, assetId: assets[0].assetId }
   },

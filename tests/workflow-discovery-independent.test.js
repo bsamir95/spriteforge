@@ -217,6 +217,14 @@ const entry=x=>{
   assert.ok(!player.required?.includes('walkProjectionY'))
   delete player.properties.walkProjectionY
  }
+ const routeAssertionHashes={'asset.create_from_description':'9ed8896ee9eeb13725d127471eff0a500007963aae8a353867e9604667778270','workflow.generate_asset_pack':'1cfd8c1bfd1adffe2b85a7c625954a2e0790219d1fee09bfbf9f60a00c7213bb'}
+ if(Object.hasOwn(routeAssertionHashes,x.name)){
+  assert.equal(hash(schema),routeAssertionHashes[x.name],x.name+' optional expected route assertion')
+  const parent=x.name==='asset.create_from_description'?schema:schema.properties.items.items
+  assert.deepEqual(parent.properties.expectedKind,{type:'string',pattern:'^[a-z][a-z0-9-]{0,63}$'})
+  assert.ok(!parent.required?.includes('expectedKind'))
+  delete parent.properties.expectedKind
+ }
  if(Object.hasOwn(additions,x.name)){
   assert.equal(hash(schema),additions[x.name],x.name+' reviewed additive input')
   const parent=x.name==='quality.audit_animation'?schema:schema.properties.scene.properties.player
@@ -251,7 +259,7 @@ test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID,
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):fullExpected
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600),'startup contract payload grew')
   }finally{await c.close()}
  }
 })
