@@ -402,3 +402,14 @@ dialog.forge {
 .rig-edit-controls select { width: auto; max-width: min(160px, 40vw); }
 .rig-edit-controls .rig-edit-hint { flex: 1 1 180px; color: var(--muted); }
 .rig-edit-controls button:disabled { opacity: .4; cursor: not-allowed; }
+
+#board.rig-editing[data-rig-operation="rotate"] { cursor: crosshair !important; }
+#board.rig-editing[data-rig-operation="ik"] { cursor: crosshair !important; }
+.rig-edit-controls label[hidden] { display: none; }
+.rig-edit-controls .rig-live { flex: 0 0 13em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; color: var(--text); }
+.rig-edit-controls .rig-live:empty { display: none; }
+@media (max-width: 740px) {
+  .rig-edit-controls { gap: 4px 8px; padding: 5px 7px; }
+  .rig-edit-controls .rig-edit-hint { flex-basis: 100%; }
+  .rig-edit-controls .rig-live { flex-basis: 100%; }
+}

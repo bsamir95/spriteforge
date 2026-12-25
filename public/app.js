@@ -11,7 +11,7 @@ import { bindMirrorGuides } from './mirror-guides.js'
 import { t, setLocale, animationLabel, errorText } from './i18n.js'
 import { readPreferences, applyTheme, browserValue, remember } from './preferences.js'
 import { clipOrder, clipSettings } from './clips.js'
-import { solveSkeleton } from './skeleton.js'
+import { solveSkeleton, skeletonContacts, skeletonToLocal, skeletonToWorld } from './skeleton.js'
 import { drawOnion, onionNeighbors, onionPreferences } from './onion-skin.js'
 export const $ = (s) => document.querySelector(s)
 export const esc = (x) =>
@@ -74,6 +74,7 @@ export const s = {
   selectMode: 'rectangle',
   tracks: true,
   rigEdit: false,
+  rigOperation: 'move',
   fg: '#f7c453',
   bg: '#221e32',
   grid: preferences.grid,
@@ -149,6 +150,8 @@ export function select(id) {
   if (drag?.tool === 'rig-joint') cancelCanvasDrag()
   s.rigEdit = false
   s.rigSelection = null
+  s.rigOperation = 'move'
+  s.rigChain = null
   s.clip = ''
   s.solo = false
   s.id = id
@@ -187,6 +190,8 @@ export async function switchProject(id) {
   if (drag?.tool === 'rig-joint') cancelCanvasDrag()
   s.rigEdit = false
   s.rigSelection = null
+  s.rigOperation = 'move'
+  s.rigChain = null
   s.projectId = id
   s.tabs = []
   s.id = null
@@ -458,17 +463,45 @@ function dock() {
     if (rigEditing(a)) {
       const controls = document.createElement('div')
       controls.className = 'rig-edit-controls'
-      controls.innerHTML = `<label>${esc(t('Selected bone'))}
+      const operation = rigOperation(a)
+      controls.innerHTML = `<label>${esc(t('Rig canvas action'))}
+        <select id="rigOperation" aria-label="${esc(t('Rig canvas action'))}" ${playing ? 'disabled' : ''}>
+          <option value="move">${esc(t('Move joint'))}</option>
+          <option value="rotate">${esc(t('Rotate FK bone'))}</option>
+          ${a.skeleton.chains.length ? `<option value="ik">${esc(t('Drag IK target'))}</option>` : ''}
+        </select></label>
+        <label ${operation === 'ik' ? 'hidden' : ''}>${esc(t('Selected bone'))}
         <select id="rigBone" aria-label="${esc(t('Selected bone'))}" ${playing ? 'disabled' : ''}>
           <option value="">${esc(t('Select a visible joint'))}</option>
           ${a.skeleton.bones.map(b => `<option value="${esc(b.id)}">${esc(b.id)}</option>`).join('')}
         </select></label>
-        ${B('rigBonePose', 'bone', 'Edit selected bone pose', 'outline', 'Edit selected bone pose')}
-        ${a.skeleton.chains.length ? B('ikTarget', 'crosshair', 'Edit IK target', 'outline', 'Edit IK target') : ''}
-        <span class="rig-edit-hint" role="status"></span>`
+        ${operation === 'ik' ? `<label>${esc(t('IK chain'))}
+          <select id="rigChain" aria-label="${esc(t('IK chain'))}" ${playing ? 'disabled' : ''}>
+            <option value="">${esc(t('Choose an IK chain'))}</option>
+            ${a.skeleton.chains.map(c => `<option value="${esc(c.id)}">${esc(c.id)}</option>`).join('')}
+          </select></label>` : ''}
+        ${operation !== 'ik' ? B('rigBonePose', 'bone', 'Edit selected bone pose', 'outline', 'Edit selected bone pose') : ''}
+        ${a.skeleton.chains.length && operation !== 'rotate' ? B('ikTarget', 'crosshair', 'Edit IK target', 'outline', 'Edit IK target') : ''}
+        <span class="rig-edit-hint" role="status"></span><output class="rig-live" aria-live="polite"></output>`
       $('#dock .timeline-selection-controls').after(controls)
+      $('#rigOperation').value = operation
+      $('#rigOperation').onchange = ({target}) => {
+        if (drag?.tool === 'rig-joint') cancelCanvasDrag()
+        s.rigOperation = target.value
+        dock()
+        layout()
+        renderSkeletonOverlay(a)
+        icons()
+      }
       $('#rigBone').onchange = ({ target }) => {
+        if (drag?.tool === 'rig-joint') cancelCanvasDrag()
         s.rigSelection = target.value ? { assetId: a.id, boneId: target.value } : null
+        refreshRigControls(a)
+        renderSkeletonOverlay(a)
+      }
+      if ($('#rigChain')) $('#rigChain').onchange = ({ target }) => {
+        if (drag?.tool === 'rig-joint') cancelCanvasDrag()
+        s.rigChain = target.value ? { assetId: a.id, chainId: target.value } : null
         refreshRigControls(a)
         renderSkeletonOverlay(a)
       }
@@ -570,6 +603,7 @@ function layout() {
       B('flat', 'blend', 'Toggle checkerboard')
     icons()
   }
+  if (rigEditing(a) && drag?.tool !== 'rig-joint') renderSkeletonOverlay(a)
 }
 const pendingPreview = new WeakMap()
 function showImage(url, canvas, alpha = 1) {
@@ -622,20 +656,71 @@ function selectedRigBone(a) {
 function activeRigTargets(a, index = s.frame) {
   return Object.keys(a.frames[index]?.ikTargets ?? {}).length > 0
 }
+function rigOperation(a) {
+  return s.rigOperation === 'ik' && !a.skeleton?.chains.length ? 'move' : s.rigOperation
+}
+function selectedRigChain(a) {
+  const id = s.rigChain?.assetId === a.id ? s.rigChain.chainId : null
+  return a.skeleton?.chains.find(c => c.id === id) ?? null
+}
+const roundRig = v => Math.round(v * 1000) / 1000
+const rigDegrees = r => r * 180 / Math.PI
+const rigAngleDelta = (a,b) => Math.atan2(Math.sin(a-b), Math.cos(a-b))
+function rigReadout(value = '') {
+  const out = $('.rig-live')
+  if (out) out.textContent = value
+}
 function refreshRigControls(a) {
   if (!rigEditing(a)) return
   const select = $('#rigBone'), edit = $('[data-do="rigBonePose"]'), hint = $('.rig-edit-hint')
-  const id = selectedRigBone(a)
+  const id = selectedRigBone(a), op = rigOperation(a), chain = selectedRigChain(a)
   if (select) { select.value = id ?? ''; select.disabled = Boolean(playing) }
+  if ($('#rigChain')) { $('#rigChain').value = chain?.id ?? ''; $('#rigChain').disabled = Boolean(playing) }
   if (edit) edit.disabled = !id || Boolean(playing)
-  if (hint) hint.textContent = t(activeRigTargets(a)
-    ? 'Joint translation is disabled while IK targets are active. Use Edit IK target.'
-    : 'Drag a joint to translate its local offset. Artwork updates on release.')
+  if (hint) hint.textContent = t(op === 'ik'
+    ? 'Select a chain and drag its target. Unreachable poses are not saved.'
+    : op === 'rotate'
+      ? activeRigTargets(a)
+        ? 'FK rotation is disabled while IK targets are active. Use Drag IK target.'
+        : 'Select a bone and drag the rotation handle. Artwork updates on release.'
+      : activeRigTargets(a)
+        ? 'Joint translation is disabled while IK targets are active. Use Edit IK target.'
+        : 'Drag a joint to translate its local offset. Artwork updates on release.')
+  if (op === 'rotate' && id) {
+    const limits=a.skeleton.bones.find(b=>b.id===id)?.rotationLimits
+    const angle=a.frames[s.frame].bonePose?.[id]?.degrees??0
+    rigReadout(t('Local angle: {angle}°',{angle:roundRig(Math.min(limits?.max??360,Math.max(limits?.min??-360,angle)))}))
+  }
+  else if (op === 'ik' && chain) rigReadout(t(a.frames[s.frame].ikTargets?.[chain.id] ? 'Pinned target' : 'Drag the end joint to pin a new target'))
+  else rigReadout()
 }
-function renderSkeletonOverlay(a, proposed) {
+// The rotation handle has a screen-space radius, and is placed inside the
+// artboard even for edge joints. Its orientation is only an interaction guide.
+function rigRotationHandle(a, joint, rect) {
+  const px = rect.width / a.width, py = rect.height / a.height
+  if (!(px>0&&py>0)) return null
+  const radius = Math.min(30, Math.max(12, Math.min(rect.width, rect.height) * .18))
+  const inside = p => p.x + .5 >= 0 && p.y + .5 >= 0 && p.x + .5 < a.width && p.y + .5 < a.height
+  if (!inside(joint)) return null
+  for (const shift of [0, Math.PI, Math.PI/2, -Math.PI/2]) {
+    const ang = joint.angle + shift
+    const length = radius / Math.hypot(px * Math.cos(ang),py * Math.sin(ang))
+    const point = {x:joint.x + Math.cos(ang)*length,y:joint.y + Math.sin(ang)*length}
+    if (inside(point)) return point
+  }
+  return null
+}
+function rigIKPoint(frame, chain, joints) {
+  const target = frame.ikTargets?.[chain.id]
+  if (!target) { const j = joints.get(chain.endId); return [j.x,j.y] }
+  return Array.isArray(target) ? target : skeletonToWorld({joint:joints.get(target.boneId),pivot:[0,0]},...target.offset)
+}
+function renderSkeletonOverlay(a, proposed, proposedFrame, invalid = false) {
   const bones = $('#skeleton-overlay')
-  const editing = rigEditing(a)
+  const editing = rigEditing(a), op = editing && rigOperation(a)
   $('#board').classList.toggle('rig-editing', editing)
+  $('#board').dataset.rigOperation = op || ''
+  delete bones.dataset.rigHandle
   bones.hidden = !((s.skeletonOverlay || editing) && s.mode === 'animation' && a?.skeleton)
   if (bones.hidden) return
   bones.width = a.width * 4
@@ -645,7 +730,8 @@ function renderSkeletonOverlay(a, proposed) {
   ctx.lineWidth = 0.35
   ctx.strokeStyle = proposed ? '#8ed7f8' : '#fde58a'
   ctx.fillStyle = '#d4fbff'
-  const joints = proposed ?? solveSkeleton(a.skeleton, a.frames[s.frame])
+  const frame = proposedFrame ?? a.frames[s.frame]
+  const joints = proposed ?? solveSkeleton(a.skeleton, frame)
   for (const bone of a.skeleton.bones) {
     const { x, y } = joints.get(bone.id)
     const parent = joints.get(bone.parentId)
@@ -657,7 +743,8 @@ function renderSkeletonOverlay(a, proposed) {
     }
     ctx.fillRect(x + 0.2, y + 0.2, 0.6, 0.6)
   }
-  const chosen = editing && selectedRigBone(a)
+  const chosen = editing && op !== 'ik' && selectedRigBone(a)
+  const rect = $('#board').getBoundingClientRect()
   if (chosen) {
     const {x,y} = joints.get(chosen)
     ctx.strokeStyle = '#ff835e'
@@ -667,6 +754,29 @@ function renderSkeletonOverlay(a, proposed) {
     ctx.stroke()
     ctx.fillStyle = '#ff835e'
     ctx.fillRect(x + .27, y + .27, .46, .46)
+    if (op === 'rotate' && !playing && !activeRigTargets(a)) {
+      const handle = rigRotationHandle(a,joints.get(chosen),rect)
+      if (handle) {
+        ctx.beginPath()
+        ctx.moveTo(x+.5,y+.5); ctx.lineTo(handle.x+.5,handle.y+.5);ctx.stroke()
+        ctx.beginPath(); ctx.arc(handle.x+.5,handle.y+.5,Math.max(.65,5*a.width/rect.width),0,Math.PI*2)
+        ctx.fill();ctx.stroke()
+        bones.dataset.rigHandle=JSON.stringify({operation:op,boneId:chosen,...handle})
+      }
+    }
+  }
+  if (op === 'ik' && !playing) {
+    const chain = selectedRigChain(a)
+    if (!chain) return
+    const [x,y]=rigIKPoint(frame,chain,joints), end=joints.get(chain.endId)
+    const r=Math.max(.65,5*a.width/Math.max(1,rect.width))
+    ctx.strokeStyle=invalid?'#ff566e':'#9bf1b7';ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=.35
+    ctx.beginPath();ctx.moveTo(end.x+.5,end.y+.5);ctx.lineTo(x+.5,y+.5);ctx.stroke()
+    ctx.beginPath();ctx.moveTo(x+.5-r,y+.5);ctx.lineTo(x+.5+r,y+.5)
+    ctx.moveTo(x+.5,y+.5-r);ctx.lineTo(x+.5,y+.5+r);ctx.stroke()
+    ctx.beginPath();ctx.arc(x+.5,y+.5,r,0,Math.PI*2);ctx.stroke()
+    if(x+.5>=0&&x+.5<a.width&&y+.5>=0&&y+.5<a.height)
+      bones.dataset.rigHandle=JSON.stringify({operation:op,chainId:chain.id,x,y})
   }
 }
 function renderImage() {
@@ -1297,19 +1407,50 @@ function setMirrorAxis(axis, value) {
 }
 const mirrorGuides = bindMirrorGuides({ board, container: $('#mirror-guides'),
   describe: describeMirrorAxis, setValue: setMirrorAxis, t })
-// Rig selection uses continuous canvas coordinates, not paint/tile snapping.
-// FK drag is an authored local translation, not inferred rotation or IK.
+// Use continuous canvas coordinates for all rig modes, never paint/tile snapping.
+function pointerRigPoint(e,d,a) {
+  return [(e.clientX-d.rectLeft)*a.width/d.rectWidth-.5,(e.clientY-d.rectTop)*a.height/d.rectHeight-.5]
+}
+function rigHitDistance(e,rect,a,p) {
+  return Math.hypot(e.clientX-rect.left-(p.x+.5)*rect.width/a.width,
+    e.clientY-rect.top-(p.y+.5)*rect.height/a.height)
+}
 function beginRigJoint(e, a) {
   if (e.button !== 0) return
   const cv = $('#canvas')
   if (!cv.dataset.url || cv.dataset.ready !== cv.dataset.url) return
   e.preventDefault()
-  const rect = board.getBoundingClientRect(), joints = solveSkeleton(a.skeleton, a.frames[s.frame])
+  const operation = rigOperation(a),rect=board.getBoundingClientRect(),frame=a.frames[s.frame],joints=solveSkeleton(a.skeleton,frame)
+  const common={tool:'rig-joint',operation,pointerId:e.pointerId,projectId:s.projectId,assetId:a.id,
+    version:s.version,frameIndex:s.frame,rectWidth:rect.width,rectHeight:rect.height,rectLeft:rect.left,rectTop:rect.top,
+    startX:e.clientX,startY:e.clientY}
+  if (operation === 'ik') {
+    const chain=selectedRigChain(a)
+    if(!chain) return
+    const [x,y]=rigIKPoint(frame,chain,joints)
+    if (x+.5<0||x+.5>=a.width||y+.5<0||y+.5>=a.height||rigHitDistance(e,rect,a,{x,y})>14) return
+    const target=frame.ikTargets?.[chain.id]
+    ws.setPointerCapture(e.pointerId)
+    drag={...common,chainId:chain.id,point:{x,y},target:target?structuredClone(target):null,
+      reference:target&&!Array.isArray(target)?{...joints.get(target.boneId)}:null,blocked:false}
+    return
+  }
+  const current=selectedRigBone(a)
+  if(operation==='rotate'&&current&&!activeRigTargets(a)){
+    const bone=a.skeleton.bones.find(b=>b.id===current),point=joints.get(current),handle=rigRotationHandle(a,point,rect)
+    if(handle&&rigHitDistance(e,rect,a,handle)<=12){
+      const pose=frame.bonePose?.[current]??{}
+      ws.setPointerCapture(e.pointerId)
+      const [x,y]=pointerRigPoint(e,common,a)
+      drag={...common,boneId:current,point,pose:{x:pose.x??0,y:pose.y??0,degrees:pose.degrees??0},
+        startAngle:Math.atan2(y-point.y,x-point.x),limits:bone.rotationLimits,
+        initialAngle:rigDegrees(point.angle-(joints.get(bone.parentId)?.angle??0)),blocked:false}
+      return
+    }
+  }
   const hit = a.skeleton.bones.map(b => {
     const point = joints.get(b.id)
-    const distance = Math.hypot(e.clientX - rect.left - (point.x + .5) * rect.width / a.width,
-      e.clientY - rect.top - (point.y + .5) * rect.height / a.height)
-    return { b, point, distance }
+    return { b, point, distance:rigHitDistance(e,rect,a,point) }
   }).filter(({point,distance}) => point.x + .5 >= 0 && point.x + .5 <= a.width &&
     point.y + .5 >= 0 && point.y + .5 <= a.height && distance <= 12)
     .sort((x,y) => x.distance - y.distance || Number(y.b.id === selectedRigBone(a)) - Number(x.b.id === selectedRigBone(a)))[0]
@@ -1322,37 +1463,65 @@ function beginRigJoint(e, a) {
   s.rigSelection = { assetId: a.id, boneId: hit.b.id }
   refreshRigControls(a)
   renderSkeletonOverlay(a)
+  if(operation==='rotate') return // selection is read-only; drag the explicit handle next.
   ws.setPointerCapture(e.pointerId)
   const parent = joints.get(hit.b.parentId)
-  const pose = a.frames[s.frame].bonePose?.[hit.b.id] ?? {}
-  drag = {
-    tool: 'rig-joint', pointerId: e.pointerId, projectId: s.projectId, assetId: a.id,
-    version: s.version, frameIndex: s.frame, boneId: hit.b.id, rectWidth: rect.width, rectHeight: rect.height, rectLeft: rect.left, rectTop: rect.top,
-    startX: e.clientX, startY: e.clientY, point: hit.point, parentAngle: parent?.angle ?? 0,
-    pose: { x: pose.x ?? 0, y: pose.y ?? 0, degrees: pose.degrees ?? 0 },
-    blocked: activeRigTargets(a)
-  }
+  const pose = frame.bonePose?.[hit.b.id] ?? {}
+  drag = {...common,boneId:hit.b.id,point:hit.point,parentAngle:parent?.angle??0,
+    pose:{x:pose.x??0,y:pose.y??0,degrees:pose.degrees??0},blocked:activeRigTargets(a)}
 }
 function sameRigDrag(d, a = asset()) {
   return rigEditing(a) && !playing && s.projectId === d.projectId && a.id === d.assetId &&
-    s.version === d.version && s.frame === d.frameIndex && selectedRigBone(a) === d.boneId &&
-    activeRigTargets(a) === d.blocked &&
+    s.version === d.version && s.frame === d.frameIndex && rigOperation(a)===d.operation &&
+    (d.operation==='ik'?selectedRigChain(a)?.id===d.chainId:selectedRigBone(a)===d.boneId&&activeRigTargets(a)===d.blocked) &&
     Math.abs(board.getBoundingClientRect().width - d.rectWidth) < 0.1 &&
     Math.abs(board.getBoundingClientRect().height - d.rectHeight) < 0.1 &&
     Math.abs(board.getBoundingClientRect().left - d.rectLeft) < 0.1 &&
     Math.abs(board.getBoundingClientRect().top - d.rectTop) < 0.1
 }
-function rigDragPose(d, e, a) {
-  if (Math.hypot(e.clientX - d.startX, e.clientY - d.startY) < 4) return null
-  const clamp = (v, max) => Math.max(0, Math.min(max, v))
-  const x = clamp(d.point.x + (e.clientX - d.startX) * a.width / d.rectWidth, a.width - 1) - d.point.x
-  const y = clamp(d.point.y + (e.clientY - d.startY) * a.height / d.rectHeight, a.height - 1) - d.point.y
-  const c = Math.cos(d.parentAngle), n = Math.sin(d.parentAngle)
-  const round = v => Math.round(v * 1000) / 1000
-  const pose = { x: round(d.pose.x + x*c + y*n), y: round(d.pose.y - x*n + y*c), degrees: d.pose.degrees }
-  if (Math.abs(pose.x) > 4096 || Math.abs(pose.y) > 4096 ||
-      (pose.x === d.pose.x && pose.y === d.pose.y)) return null
-  return pose
+function rigDragProposal(d,e,a) {
+  if (Math.hypot(e.clientX-d.startX,e.clientY-d.startY)<4) return null
+  const frame=a.frames[d.frameIndex]
+  const clamp=(v,max)=>Math.max(0,Math.min(max,v))
+  if(d.operation==='ik'){
+    const x=clamp(d.point.x+(e.clientX-d.startX)*a.width/d.rectWidth,a.width-1)
+    const y=clamp(d.point.y+(e.clientY-d.startY)*a.height/d.rectHeight,a.height-1)
+    const target=d.reference
+      ? {...d.target,offset:skeletonToLocal({joint:d.reference,pivot:[0,0]},x,y).map(roundRig)}
+      : [roundRig(x),roundRig(y)]
+    if(JSON.stringify(target)===JSON.stringify(d.target)) return null
+    const proposed={...frame,ikTargets:{...frame.ikTargets,[d.chainId]:target}}
+    try{
+      const joints=solveSkeleton(a.skeleton,proposed)
+      const error=Math.max(0,...skeletonContacts(a.skeleton,proposed,joints).map(c=>c.error))
+      // All active attachments, not only selected chain, must retain contact
+      // and required alignment. An invalid constrained proposal is guide-only.
+      const aligned=a.skeleton.chains.every(c=>{
+        const t=proposed.ikTargets[c.id]
+        return !t||Array.isArray(t)||!t.align||
+          Math.abs(rigDegrees(rigAngleDelta(joints.get(c.endId).angle,joints.get(t.boneId).angle)))<=.01
+      })
+      const valid=Number.isFinite(error)&&error<=.01&&aligned
+      return {frame:proposed,joints,target,valid,error}
+    }catch{return {valid:false}}
+  }
+  let pose={...d.pose}
+  if(d.operation==='rotate'){
+    const [x,y]=pointerRigPoint(e,d,a)
+    if(Math.hypot(x-d.point.x,y-d.point.y)<.2)return null
+    const angle=Math.atan2(y-d.point.y,x-d.point.x)
+    const proposed=d.initialAngle+rigDegrees(rigAngleDelta(angle,d.startAngle))
+    pose.degrees=roundRig(Math.max(-360,d.limits?.min??-360,Math.min(360,d.limits?.max??360,proposed)))
+    if(pose.degrees===d.pose.degrees)return null
+  }else{
+    const x=clamp(d.point.x+(e.clientX-d.startX)*a.width/d.rectWidth,a.width-1)-d.point.x
+    const y=clamp(d.point.y+(e.clientY-d.startY)*a.height/d.rectHeight,a.height-1)-d.point.y
+    const c=Math.cos(d.parentAngle),n=Math.sin(d.parentAngle)
+    pose.x=roundRig(d.pose.x+x*c+y*n);pose.y=roundRig(d.pose.y-x*n+y*c)
+    if(Math.abs(pose.x)>4096||Math.abs(pose.y)>4096||(pose.x===d.pose.x&&pose.y===d.pose.y))return null
+  }
+  const proposed={...frame,bonePose:{...frame.bonePose,[d.boneId]:pose}}
+  return {pose,frame:proposed,joints:solveSkeleton(a.skeleton,proposed),valid:true}
 }
 ws.onwheel = (e) => {
   if (asset() && !e.target.closest('#rail')) {
@@ -1410,11 +1579,11 @@ ws.onpointermove = (e) => {
   if (drag.tool === 'rig-joint') {
     if (!sameRigDrag(drag)) return cancelCanvasDrag()
     if (drag.blocked) return
-    const a = asset(), pose = rigDragPose(drag, e, a)
-    const frame = a.frames[s.frame]
-    renderSkeletonOverlay(a, pose
-      ? solveSkeleton(a.skeleton, { ...frame, bonePose: { ...frame.bonePose, [drag.boneId]: pose } })
-      : undefined)
+    const a=asset(),proposal=rigDragProposal(drag,e,a)
+    renderSkeletonOverlay(a,proposal?.joints,proposal?.frame,proposal?.valid===false)
+    if (!proposal) refreshRigControls(a)
+    else if(drag.operation==='rotate') rigReadout(t('Local angle: {angle}°',{angle:proposal.pose.degrees}))
+    else if(drag.operation==='ik') rigReadout(t(proposal.valid?'Contact error: {error} px':'IK target rejected',{error:roundRig(proposal.error??0)}))
     return
   }
   if (drag.tool === 'hand') {
@@ -1539,12 +1708,15 @@ ws.onpointerup = e => {
         toast('Joint translation is disabled while IK targets are active. Use Edit IK target.')
       return
     }
-    const pose = rigDragPose(d, e, a)
-    if (!pose) return
-    // The captured version is intentional: never write a stale drag, even if
-    // another operation is queued before this one.
-    return run(change('skeleton.pose', { assetId: d.assetId, index: d.frameIndex,
-      boneId: d.boneId, ...pose, expectedVersion: d.version }))
+    const proposal=rigDragProposal(d,e,a)
+    refreshRigControls(a)
+    if (!proposal) return
+    if(!proposal.valid)return toast('Unreachable or misaligned IK target; release cancels.')
+    // Captured version intentionally disallows a stale write even if queued.
+    const args={assetId:d.assetId,index:d.frameIndex,expectedVersion:d.version}
+    return run(d.operation==='ik'
+      ? change('skeleton.target',{...args,chainId:d.chainId,target:proposal.target})
+      : change('skeleton.pose',{...args,boneId:d.boneId,...proposal.pose}))
   }
   let { tool, points, color, right, previewUrl, layerId, selectMode } = drag
   drag = null
@@ -1639,12 +1811,13 @@ ws.onpointerup = e => {
   )
 }
 document.onkeydown = (e) => {
-  if (e.isComposing || e.altKey || $('dialog').open || e.target.closest('input,select,textarea,[contenteditable=true]')) return
+  if (e.isComposing || e.altKey || $('dialog').open) return
   let k = e.key.toLowerCase()
   if(k==='escape'&&(drag?.tool==='rig-joint'||(drag?.tool==='select'&&selectionLasso(drag.selectMode)))){
     e.preventDefault()
     return cancelCanvasDrag()
   }
+  if(e.target.closest('input,select,textarea,[contenteditable=true]'))return
   if(k==='escape'&&rigEditing()) { e.preventDefault(); return run(action('rigEdit')) }
   const timelineFrame = e.target.closest('.frames [data-do^="frame:"]')
   if (timelineFrame && (k === 'arrowleft' || k === 'arrowright') && asset()) {

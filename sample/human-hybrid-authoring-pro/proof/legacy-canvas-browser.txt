@@ -1,0 +1,9 @@
+START DRAG 1440 { x: 763.59375, y: 261.0598709823229, px: 10.6875, py: 10.6875 }
+DRAW VERIFIED 1440
+UNDO VERIFIED 1440
+ALL VERIFIED 1440
+START DRAG 390 { x: 229, y: 239.21539030917347, px: 4, py: 4 }
+DRAW VERIFIED 390
+UNDO VERIFIED 390
+ALL VERIFIED 390
+PASS native rig: canvas selection, rotated-parent drag, one undo, active IK abstention and paint, EN/AZ

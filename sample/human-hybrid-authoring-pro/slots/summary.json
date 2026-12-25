@@ -1,0 +1,108 @@
+{
+  "eventFramebufferScreenshots": [
+    {
+      "clip": "clip_12_3d0a4b73-be2_fish-reel",
+      "tag": "fish-reel",
+      "direction": "right",
+      "position": 2,
+      "event": "fishing_reel",
+      "opaque": 252,
+      "native": "events/clip_12_3d0a4b73-be2_fish-reel-2.png",
+      "nearest4x": "events/clip_12_3d0a4b73-be2_fish-reel-2-4x.png"
+    },
+    {
+      "clip": "clip_12_3d0a4b73-be2_dig",
+      "tag": "dig",
+      "direction": "right",
+      "position": 3,
+      "event": "dig_ground",
+      "opaque": 264,
+      "native": "events/clip_12_3d0a4b73-be2_dig-3.png",
+      "nearest4x": "events/clip_12_3d0a4b73-be2_dig-3-4x.png"
+    },
+    {
+      "clip": "clip_12_3d0a4b73-be2_water",
+      "tag": "water",
+      "direction": "right",
+      "position": 3,
+      "event": "pour",
+      "opaque": 273,
+      "native": "events/clip_12_3d0a4b73-be2_water-3.png",
+      "nearest4x": "events/clip_12_3d0a4b73-be2_water-3-4x.png"
+    },
+    {
+      "clip": "clip_12_3d0a4b73-be2_fish-cast",
+      "tag": "fish-cast",
+      "direction": "right",
+      "position": 3,
+      "event": "fishing_cast",
+      "opaque": 256,
+      "native": "events/clip_12_3d0a4b73-be2_fish-cast-3.png",
+      "nearest4x": "events/clip_12_3d0a4b73-be2_fish-cast-3-4x.png"
+    },
+    {
+      "clip": "clip_12_3d0a4b73-be2_chop",
+      "tag": "chop",
+      "direction": "right",
+      "position": 4,
+      "event": "chop_wood",
+      "opaque": 252,
+      "native": "events/clip_12_3d0a4b73-be2_chop-4.png",
+      "nearest4x": "events/clip_12_3d0a4b73-be2_chop-4-4x.png"
+    }
+  ],
+  "clipCount": 16,
+  "frameCount": 97,
+  "actualGodot": true,
+  "actualPhaser": true,
+  "engineAtlasAndMetadataExact": true,
+  "eventCallbacksExact": true,
+  "sourceIndicesExact": true,
+  "frameDurationsExact": true,
+  "godotZipHash": "d5e73e157a17ec23276e525812b4add1e01ff2483a75184330ad4f5f9ef3d9e4",
+  "phaserZipHash": "007adbfa2cc6a89ce401eb5e432b2ffc1dcaa00ead9e8cd9b3e5ff872f7d4e1f",
+  "atlasSha256": "1e077a5db923ea1fc5987b255ac6b82a0fd178d7a1e2e847216b5fbae316f65d",
+  "metadataSha256": "4ae56a4df4ab8d7aa7966ed7154be52466f3451bac3bb205f1cecb91413c032e",
+  "scopes": [
+    {
+      "direction": "right",
+      "tag": "fish-cast",
+      "frames": 7,
+      "eventPositions": [
+        {
+          "position": 3,
+          "event": "fishing_cast"
+        }
+      ]
+    },
+    {
+      "direction": "right",
+      "tag": "fish-wait",
+      "frames": 4,
+      "eventPositions": []
+    },
+    {
+      "direction": "right",
+      "tag": "fish-reel",
+      "frames": 6,
+      "eventPositions": [
+        {
+          "position": 2,
+          "event": "fishing_reel"
+        }
+      ]
+    },
+    {
+      "direction": "right",
+      "tag": "chop",
+      "frames": 8,
+      "eventPositions": [
+        {
+          "position": 4,
+          "event": "chop_wood"
+        }
+      ]
+    }
+  ],
+  "clarification": "Engine clips and event metadata observed at playback frame callbacks; game logic and independent scene interaction are not asserted."
+}

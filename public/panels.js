@@ -169,6 +169,7 @@ function rigEntries(a, l, p) {
         ...(validIkTriples(a.skeleton).length ? [['addIkChain', 'crosshair', 'Add IK chain']] : []),
         ['bonePose', 'bone', 'Edit bone pose'],
         ['motionPack','package-open','Append motion pack'],
+        ...(p.assets.some(x=>x.id!==a.id&&x.skeleton&&x.width===a.width&&x.height===a.height)?[['frameAppearance','shirt','Swap selected frame artwork']]:[]),
         ...(clipOrder(a, a.frames[s.frame].tag).length >= 2 && motionSources(p.assets, a, a.frames[s.frame].tag).length
           ? [['clipMotion', 'copy', 'Copy skeletal motion']] : []),
         ...(a.frames.length > 2 ? [['boneCurve', 'activity', 'Bone curve editor']] : []),
@@ -1739,6 +1740,55 @@ export async function panelAction(key, v, el) {
         },
       )
     }
+    case 'frameAppearance': {
+      const candidates=p.assets.filter(x=>x.id!==a.id&&x.skeleton&&x.width===a.width&&x.height===a.height&&!!x.skeleton.mirrorX===!!a.skeleton.mirrorX)
+      if(!candidates.length)return toast('Create another compatible character to use as an appearance source.')
+      const indices=s.frameSelection.size?[...s.frameSelection].sort((x,y)=>x-y):[s.frame],version=s.version
+      const ordinaryRaster=l=>!l.vector&&!l.attachment&&!l.mesh
+      const targets=a.layers.filter(l=>ordinaryRaster(l)&&!l.locked)
+      if(!targets.length)return toast('No editable raster layers for this operation.')
+      dialog('Swap selected frame artwork','shirt',
+        info(t('{count} frames selected',{count:indices.length}))+
+        opts('sourceAssetId','Appearance source',candidates.map(x=>[x.id,x.name]),candidates[0].id,x=>x)+
+        '<div data-appearance-frame></div><div data-appearance-pairs></div><button type="button" class="outline" data-appearance-add>'+esc(t('Add layer pair'))+'</button>'+
+        tick('replaceCels','Replace painted cels in this slot',false)+
+        info('Only selected frame pixels change. Bone poses, layer order, base art and other frames stay unchanged.')+
+        info('Match the artwork layers to the same rest skeleton and pivot. An incompatible source is rejected.'),
+        'Apply to selection',async f=>{
+          const layerPairs=[...form.querySelectorAll('[data-appearance-pair]')].map(row=>({targetLayerId:row.querySelector('[data-appearance-target]').value,sourceLayerId:row.querySelector('[data-appearance-source]').value})).filter(pair=>pair.targetLayerId||pair.sourceLayerId)
+          if(layerPairs.some(pair=>!pair.targetLayerId||!pair.sourceLayerId)){$('#err').textContent=t('Choose both layers in each pair.');return false}
+          if(new Set(layerPairs.map(x=>x.targetLayerId)).size!==layerPairs.length||new Set(layerPairs.map(x=>x.sourceLayerId)).size!==layerPairs.length){$('#err').textContent=t('Layer pairs must be one-to-one');return false}
+          if(!layerPairs.length){$('#err').textContent=t('Choose at least one layer replacement.');return false}
+          await change('character.swap_attachment',{assetId:a.id,expectedVersion:version,slot:'custom',sourceAssetId:f.sourceAssetId,sourceFrame:f.sourceFrame-1,layerPairs,indices,replaceCels:f.replaceCels})
+          setFrame(indices[0])
+        },true)
+      const form=$('dialog form'),pairs=form.querySelector('[data-appearance-pairs]'),addPair=form.querySelector('[data-appearance-add]')
+      let pairSerial=0
+      function appendPair(initialTarget=''){
+        if(pairs.children.length>=32)return
+        const source=candidates.find(x=>x.id===form.elements.sourceAssetId.value),ls=source.layers.filter(ordinaryRaster)
+        const key=pairSerial++,row=document.createElement('fieldset');row.dataset.appearancePair=''
+        const targetOptions=[['',t('Choose target layer')],...targets.map(l=>[l.id,l.name])]
+        const sourceOptions=[['',t('Choose source layer')],...ls.map(l=>[l.id,l.name])]
+        row.innerHTML=opts('appearanceTarget'+key,'Target artwork layer',targetOptions,initialTarget,x=>x)+
+          opts('appearanceSource'+key,'Source artwork layer',sourceOptions,'',x=>x)+
+          '<button type="button" class="outline" data-pair-remove>'+esc(t('Remove pair'))+'</button>'
+        row.querySelector('[name=appearanceTarget'+key+']').dataset.appearanceTarget=''
+        row.querySelector('[name=appearanceSource'+key+']').dataset.appearanceSource=''
+        pairs.append(row)
+        row.querySelector('[data-pair-remove]').onclick=()=>{row.remove();addPair.disabled=false}
+        addPair.disabled=pairs.children.length>=32
+      }
+      const drawMapping=()=>{
+        const source=candidates.find(x=>x.id===form.elements.sourceAssetId.value)
+        form.querySelector('[data-appearance-frame]').innerHTML=num('sourceFrame','Source frame',1,1,source.frames.length)
+        pairs.replaceChildren();pairSerial=0;appendPair(targets.some(l=>l.id===s.layer)?s.layer:'');$('#err').textContent=''
+      }
+      addPair.onclick=()=>appendPair();form.elements.sourceAssetId.onchange=drawMapping
+      form.addEventListener('change',()=>{$('#err').textContent=''})
+      drawMapping()
+      return
+    }
     case 'characterAppearance': {
       const sources = p.assets.filter((other) => other.id !== id && other.skeleton &&
         other.width === a.width && other.height === a.height &&
@@ -2530,23 +2580,47 @@ export async function panelAction(key, v, el) {
       const indices = [...s.frameSelection].sort((x, y) => x - y)
       if (!indices.length) return
       const version = s.version
+      const rigged=!!(a.skeleton||a.rigs?.length)
+      const bones=a.skeleton?.bones??[],chains=a.skeleton?.chains??[],rigs=a.rigs??[]
+      const scopeList=(items,prefix)=>items.map((item,i)=>'<label class="toggle"><input name="'+prefix+i+'" type="checkbox">'+esc(item.id)+'</label>').join('')
+      const scopeControls=rigged?'<fieldset data-select-scope hidden disabled>'+
+        tick('scopeEnabled','Choose specific pose channels',false)+
+        '<div data-scope-choices hidden>'+
+        (bones.length?'<details open><summary>'+esc(t('Bones'))+'</summary>'+scopeList(bones,'scopeBone')+
+          '<div class="split">'+tick('scopeX','Translate X',true)+tick('scopeY','Translate Y',true)+tick('scopeDegrees','Rotation',true)+'</div></details>':'')+
+        (chains.length?'<details><summary>'+esc(t('IK chains'))+'</summary>'+scopeList(chains,'scopeChain')+'</details>':'')+
+        (rigs.length?'<details><summary>'+esc(t('Legacy rig angles'))+'</summary>'+scopeList(rigs,'scopeRig')+'</details>':'')+
+        info('Existing IK can override selected FK angles. Unselected channels and drawings are preserved.')+'</div></fieldset>':''
       dialog('Edit selected frames', 'layers',
         info(t('{count} frames selected', { count: indices.length })) +
         opts('operation', 'Operation', [['update', 'Set frame timing or tag'], ['duplicate', 'Duplicate selected frames'],
-          ['apply-pose', 'Copy pose to selected frames'], ['delete', 'Delete selected frames']], 'update') +
+          ...(rigged?[['apply-pose', 'Copy pose to selected frames'],['reset-pose','Reset selected poses']]:[]), ['delete', 'Delete selected frames']], 'update') +
         '<fieldset data-select-op="update">' + tick('setDuration', 'Set duration', true) +
           num('duration', 'Duration (ms)', a.frames[s.frame].duration, 10, 10000) +
           tick('setTag', 'Set tag', false) + field('tag', 'Tag', a.frames[s.frame].tag || '', 'text', 'maxlength="64"') + '</fieldset>' +
         '<fieldset data-select-op="apply-pose" hidden disabled>' +
           num('source', 'Source frame', s.frame + 1, 1, a.frames.length) + info('Copies only the pose, not timing or artwork.') + '</fieldset>' +
+        '<p data-select-op="reset-pose" hidden>'+esc(t('Reset selected pose keys to the rest pose; drawings, timing and events stay unchanged.'))+'</p>'+
+        scopeControls+
         '<p data-select-op="delete" class="danger" hidden>' + esc(t('Deletes these frames. One Undo restores the entire selection.')) + '</p>',
         'Apply to selection', async (f) => {
+          const poseOp=['apply-pose','reset-pose'].includes(f.operation)
+          let poseScope
+          if(poseOp&&f.scopeEnabled){
+            const boneIds=bones.filter((_,i)=>f['scopeBone'+i]).map(b=>b.id),chainIds=chains.filter((_,i)=>f['scopeChain'+i]).map(c=>c.id),rigIds=rigs.filter((_,i)=>f['scopeRig'+i]).map(r=>r.id)
+            const channels=[...(f.scopeX?['x']:[]),...(f.scopeY?['y']:[]),...(f.scopeDegrees?['degrees']:[])]
+            if((!boneIds.length&&!chainIds.length&&!rigIds.length)||(boneIds.length&&!channels.length)){
+              $('#err').textContent=t('Select at least one pose channel.');return false
+            }
+            poseScope={...(boneIds.length?{boneIds,channels}:{}),...(chainIds.length?{chainIds}:{}),...(rigIds.length?{rigIds}:{})}
+          }
           const result = await change('timeline.selection', { assetId: a.id, expectedVersion: version, indices,
             operation: f.operation, ...(f.operation === 'update'
               ? { ...(f.setDuration ? { duration: f.duration } : {}), ...(f.setTag ? { tag: f.tag } : {}) }
-              : f.operation === 'apply-pose' ? { source: f.source - 1 } : {}) })
+              : f.operation === 'apply-pose' ? { source: f.source - 1 } : {}),...(poseScope?{poseScope}:{}) })
           s.frameSelection = new Set(result.indices)
           setFrame(result.indices[0] ?? Math.min(indices[0], asset().frames.length - 1))
+          if(result.poseReview?.ikControlled?.length||result.poseReview?.constrainedRotations?.length)toast('Some selected rotations are controlled by IK or limits; review the poses.')
         })
       const form = $('dialog form')
       const refresh = () => {
@@ -2556,6 +2630,9 @@ export async function panelAction(key, v, el) {
         }
         form.elements.duration.disabled = !form.elements.setDuration.checked
         form.elements.tag.disabled = !form.elements.setTag.checked
+        const scope=form.querySelector('[data-select-scope]')
+        if(scope){scope.hidden=!['apply-pose','reset-pose'].includes(form.elements.operation.value);scope.disabled=scope.hidden
+          const choices=scope.querySelector('[data-scope-choices]');choices.hidden=!form.elements.scopeEnabled.checked}
       }
       form.addEventListener('change', refresh)
       refresh()
@@ -3092,7 +3169,7 @@ export async function panelAction(key, v, el) {
       const index = s.frame
       dialog(
         'Edit IK target', 'crosshair',
-        opts('chainId', 'IK chain', a.skeleton.chains.map(({ id }) => [id, id])) +
+        opts('chainId', 'IK chain', a.skeleton.chains.map(({ id }) => [id, id]),s.rigChain?.assetId===a.id&&a.skeleton.chains.some(c=>c.id===s.rigChain.chainId)?s.rigChain.chainId:a.skeleton.chains[0].id) +
           opts('space', 'Target space', [['canvas', 'Canvas point'], ['bone', 'Follow bone']], 'canvas') +
           '<div id="targetBoneSettings">' +
           opts('boneId', 'Target bone', a.skeleton.bones.map(({ id }) => [id, id])) +

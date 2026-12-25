@@ -1,0 +1,19 @@
+✔ bone curve previews authored milliseconds read-only, preserves keyed channels, and undoes atomically (1137.693047ms)
+✔ hybrid cel preview and reset keep layer transforms and solved bone keys (1044.226806ms)
+✔ linked cels propagate pixel edits, preserve keys, and can be unlinked after reopening (268.202689ms)
+✔ skeletal traveler keeps planted feet in world space and waters with the same rig (2524.844584ms)
+✔ tool study keeps both grips on the axe through chop and changes tools cleanly (1283.785511ms)
+✔ Orchard Keeper reuses the humanoid with independent braid and coat animation (1212.10391ms)
+✔ custom artwork can reuse a template and author a skeleton from its own layers (286.179502ms)
+✔ farming study hands off a basket without slipping or changing poses across clips (2257.053451ms)
+✔ plant and harvest hand off crop artwork on their game event frames (1274.824803ms)
+✔ side-facing farm rigs reflect artwork and keep the hoe grip on contact (5764.645389ms)
+✔ rear Orchard Keeper boots remain visible in every walk and run frame (1740.54428ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19119.245158

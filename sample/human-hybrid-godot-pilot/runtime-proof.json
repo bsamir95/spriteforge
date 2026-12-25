@@ -1,0 +1,366 @@
+{
+  "clipEndLoopChecks": 6,
+  "clips": [
+    {
+      "loop": true,
+      "ms": 1570,
+      "occurrences": 5,
+      "tag": "idle",
+      "tracks": 136
+    },
+    {
+      "loop": true,
+      "ms": 800,
+      "occurrences": 8,
+      "tag": "walk",
+      "tracks": 136
+    },
+    {
+      "loop": true,
+      "ms": 520,
+      "occurrences": 8,
+      "tag": "run",
+      "tracks": 136
+    },
+    {
+      "loop": false,
+      "ms": 460,
+      "occurrences": 4,
+      "tag": "attack",
+      "tracks": 136
+    },
+    {
+      "loop": false,
+      "ms": 630,
+      "occurrences": 5,
+      "tag": "jump",
+      "tracks": 136
+    },
+    {
+      "loop": false,
+      "ms": 860,
+      "occurrences": 3,
+      "tag": "death",
+      "tracks": 136
+    }
+  ],
+  "display": "X11",
+  "drawOrderRestoredExact": true,
+  "editRestoredExact": true,
+  "exactOccurrenceFrames": 33,
+  "godotVersion": "4.8-stable (official)",
+  "jointMeasurements": 528,
+  "manualDrawOrderChangedRgbaPixels": 16.0,
+  "manualDrawOrderExact": true,
+  "manualEditChangedRgbaPixels": 53,
+  "maxAngleErrorRadians": 0.0000000785909985978606,
+  "maxPositionError": 0.00000269739825853321,
+  "occurrences": 33,
+  "perOccurrence": [
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "idle",
+      "durationMs": 200.0,
+      "event": null,
+      "frame": 0,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "idle",
+      "durationMs": 380.0,
+      "event": null,
+      "frame": 9,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "idle",
+      "durationMs": 250.0,
+      "event": null,
+      "frame": 10,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "idle",
+      "durationMs": 460.0,
+      "event": null,
+      "frame": 11,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "idle",
+      "durationMs": 280.0,
+      "event": null,
+      "frame": 12,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "walk",
+      "durationMs": 100.0,
+      "event": null,
+      "frame": 1,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "walk",
+      "durationMs": 100.0,
+      "event": null,
+      "frame": 2,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "walk",
+      "durationMs": 100.0,
+      "event": null,
+      "frame": 3,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "walk",
+      "durationMs": 100.0,
+      "event": null,
+      "frame": 4,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "walk",
+      "durationMs": 100.0,
+      "event": null,
+      "frame": 5,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "walk",
+      "durationMs": 100.0,
+      "event": null,
+      "frame": 6,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "walk",
+      "durationMs": 100.0,
+      "event": null,
+      "frame": 7,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "walk",
+      "durationMs": 100.0,
+      "event": null,
+      "frame": 8,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "run",
+      "durationMs": 65.0,
+      "event": "run_contact_left",
+      "frame": 13,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "run",
+      "durationMs": 65.0,
+      "event": "",
+      "frame": 14,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "run",
+      "durationMs": 65.0,
+      "event": "",
+      "frame": 15,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "run",
+      "durationMs": 65.0,
+      "event": "",
+      "frame": 16,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "run",
+      "durationMs": 65.0,
+      "event": "run_contact_right",
+      "frame": 17,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "run",
+      "durationMs": 65.0,
+      "event": "",
+      "frame": 18,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "run",
+      "durationMs": 65.0,
+      "event": "",
+      "frame": 19,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "run",
+      "durationMs": 65.0,
+      "event": "",
+      "frame": 20,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "attack",
+      "durationMs": 120.0,
+      "event": "anticipate",
+      "frame": 85,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "attack",
+      "durationMs": 90.0,
+      "event": "impact",
+      "frame": 86,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "attack",
+      "durationMs": 90.0,
+      "event": "impact",
+      "frame": 86,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "attack",
+      "durationMs": 160.0,
+      "event": "recover",
+      "frame": 87,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "jump",
+      "durationMs": 100.0,
+      "event": "crouch",
+      "frame": 88,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "jump",
+      "durationMs": 90.0,
+      "event": "takeoff",
+      "frame": 89,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "jump",
+      "durationMs": 160.0,
+      "event": "airborne",
+      "frame": 90,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "jump",
+      "durationMs": 160.0,
+      "event": "airborne",
+      "frame": 90,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "jump",
+      "durationMs": 120.0,
+      "event": "land",
+      "frame": 91,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "death",
+      "durationMs": 120.0,
+      "event": "stagger",
+      "frame": 92,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "death",
+      "durationMs": 140.0,
+      "event": "fall",
+      "frame": 93,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "death",
+      "durationMs": 600.0,
+      "event": "down",
+      "frame": 94,
+      "rgbaMismatch": 0
+    }
+  ],
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "skeletonBones": 16,
+  "sourceAsset": "77ebc419-f80",
+  "spriteLayers": 26,
+  "totalComparedPixels": 33792,
+  "totalRgbaMismatchPixels": 0,
+  "uniqueDrawOrders": 1,
+  "uniqueFrames": 31
+}

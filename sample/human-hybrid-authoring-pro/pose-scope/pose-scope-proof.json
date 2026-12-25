@@ -1,0 +1,251 @@
+{
+  "scope": "four existing authored cardinal walk views; selective local near-forearm x/y only; native QA diagnostic not artistic approval",
+  "inputSha256": "64876ba43050f45c26f98911624f2429f60707624d6d631dbeea9608d4a00e44",
+  "sourceUnchanged": true,
+  "portableExact": true,
+  "columns": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "nativeRows": "target frame 4 before/copy/reset; target frame 5 before/copy/reset",
+  "rows": [
+    {
+      "direction": "down",
+      "assetId": "d3572ce8-146",
+      "donorId": "ce1e5896-612",
+      "source": 1,
+      "indices": [
+        4,
+        5
+      ],
+      "selectedChannels": [
+        "x",
+        "y"
+      ],
+      "frameCount": 74,
+      "changedCompositePixels": [
+        16,
+        16
+      ],
+      "unselectedFrameRendersExact": 72,
+      "unselectedBoundLayerRendersExact": 28,
+      "copyReview": {
+        "checkedFrames": 2,
+        "maxContactError": 0,
+        "maxAlignmentError": 0,
+        "ikControlled": [],
+        "constrainedRotations": [],
+        "affected": {
+          "boneIds": [
+            "near-forearm"
+          ],
+          "channels": [
+            "x",
+            "y"
+          ],
+          "chainIds": [],
+          "rigIds": []
+        }
+      },
+      "resetReview": {
+        "checkedFrames": 2,
+        "maxContactError": 0,
+        "maxAlignmentError": 0,
+        "ikControlled": [],
+        "constrainedRotations": [],
+        "affected": {
+          "boneIds": [
+            "near-forearm"
+          ],
+          "channels": [
+            "x",
+            "y"
+          ],
+          "chainIds": [],
+          "rigIds": []
+        }
+      },
+      "sourceUnchanged": true,
+      "undoExact": true
+    },
+    {
+      "direction": "left",
+      "assetId": "5250cc0e-ecd",
+      "donorId": "a57422df-694",
+      "source": 1,
+      "indices": [
+        4,
+        5
+      ],
+      "selectedChannels": [
+        "x",
+        "y"
+      ],
+      "frameCount": 60,
+      "changedCompositePixels": [
+        31,
+        33
+      ],
+      "unselectedFrameRendersExact": 58,
+      "unselectedBoundLayerRendersExact": 28,
+      "copyReview": {
+        "checkedFrames": 2,
+        "maxContactError": 0,
+        "maxAlignmentError": 0,
+        "ikControlled": [],
+        "constrainedRotations": [],
+        "affected": {
+          "boneIds": [
+            "near-forearm"
+          ],
+          "channels": [
+            "x",
+            "y"
+          ],
+          "chainIds": [],
+          "rigIds": []
+        }
+      },
+      "resetReview": {
+        "checkedFrames": 2,
+        "maxContactError": 0,
+        "maxAlignmentError": 0,
+        "ikControlled": [],
+        "constrainedRotations": [],
+        "affected": {
+          "boneIds": [
+            "near-forearm"
+          ],
+          "channels": [
+            "x",
+            "y"
+          ],
+          "chainIds": [],
+          "rigIds": []
+        }
+      },
+      "sourceUnchanged": true,
+      "undoExact": true
+    },
+    {
+      "direction": "right",
+      "assetId": "1e48be36-e49",
+      "donorId": "d4b969d8-c34",
+      "source": 1,
+      "indices": [
+        4,
+        5
+      ],
+      "selectedChannels": [
+        "x",
+        "y"
+      ],
+      "frameCount": 85,
+      "changedCompositePixels": [
+        30,
+        33
+      ],
+      "unselectedFrameRendersExact": 83,
+      "unselectedBoundLayerRendersExact": 28,
+      "copyReview": {
+        "checkedFrames": 2,
+        "maxContactError": 0,
+        "maxAlignmentError": 0,
+        "ikControlled": [],
+        "constrainedRotations": [],
+        "affected": {
+          "boneIds": [
+            "near-forearm"
+          ],
+          "channels": [
+            "x",
+            "y"
+          ],
+          "chainIds": [],
+          "rigIds": []
+        }
+      },
+      "resetReview": {
+        "checkedFrames": 2,
+        "maxContactError": 0,
+        "maxAlignmentError": 0,
+        "ikControlled": [],
+        "constrainedRotations": [],
+        "affected": {
+          "boneIds": [
+            "near-forearm"
+          ],
+          "channels": [
+            "x",
+            "y"
+          ],
+          "chainIds": [],
+          "rigIds": []
+        }
+      },
+      "sourceUnchanged": true,
+      "undoExact": true
+    },
+    {
+      "direction": "up",
+      "assetId": "dca9a5f7-8db",
+      "donorId": "f319cc4e-311",
+      "source": 1,
+      "indices": [
+        4,
+        5
+      ],
+      "selectedChannels": [
+        "x",
+        "y"
+      ],
+      "frameCount": 21,
+      "changedCompositePixels": [
+        18,
+        18
+      ],
+      "unselectedFrameRendersExact": 19,
+      "unselectedBoundLayerRendersExact": 28,
+      "copyReview": {
+        "checkedFrames": 2,
+        "maxContactError": 0,
+        "maxAlignmentError": 0,
+        "ikControlled": [],
+        "constrainedRotations": [],
+        "affected": {
+          "boneIds": [
+            "near-forearm"
+          ],
+          "channels": [
+            "x",
+            "y"
+          ],
+          "chainIds": [],
+          "rigIds": []
+        }
+      },
+      "resetReview": {
+        "checkedFrames": 2,
+        "maxContactError": 0,
+        "maxAlignmentError": 0,
+        "ikControlled": [],
+        "constrainedRotations": [],
+        "affected": {
+          "boneIds": [
+            "near-forearm"
+          ],
+          "channels": [
+            "x",
+            "y"
+          ],
+          "chainIds": [],
+          "rigIds": []
+        }
+      },
+      "sourceUnchanged": true,
+      "undoExact": true
+    }
+  ]
+}

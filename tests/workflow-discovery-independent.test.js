@@ -151,6 +151,30 @@ const disconnectedReviewAdditions={
 }
 const entry=x=>{
  const schema=structuredClone(x.inputSchema)
+ // Reviewed selective pose copy/reset and frame-local attachment edits:
+ // exactly one new literal and explicitly optional fields in each existing tool.
+ if(x.name==='timeline.selection'){
+  assert.equal(hash(schema),'1a8a14b59e434f6cf9adb2049ffbc5be571e20339f6bb9355e298a8c6e3d9a48','reviewed pose selection input')
+  const ids=max=>({minItems:1,maxItems:max,type:'array',items:{type:'string',pattern:'^[a-zA-Z0-9_-]{1,64}$'}})
+  assert.deepEqual(schema.properties.poseScope,{type:'object',properties:{boneIds:ids(128),channels:{minItems:1,maxItems:3,type:'array',items:{type:'string',enum:['x','y','degrees']}},chainIds:ids(64),rigIds:ids(128)},additionalProperties:false})
+  assert.deepEqual(schema.properties.operation.enum,['update','duplicate','delete','apply-pose','reset-pose'])
+  assert.ok(!schema.required?.includes('poseScope'))
+  delete schema.properties.poseScope
+  schema.properties.operation.enum.pop()
+ }
+ if(x.name==='character.swap_attachment'){
+  assert.equal(hash(schema),'b3b913c1b4aeb2130219aba076f9f8f87ae74343e1d6faa94db7e490926edadf','reviewed frame-local attachment input')
+  const index={type:'integer',minimum:0,maximum:239},id={type:'string',pattern:'^[a-zA-Z0-9_-]{1,64}$'}
+  assert.deepEqual(schema.properties.indices,{minItems:1,maxItems:240,type:'array',items:index})
+  assert.deepEqual(schema.properties.sourceFrame,index)
+  assert.deepEqual(schema.properties.layerPairs,{minItems:1,maxItems:32,type:'array',items:{type:'object',properties:{targetLayerId:id,sourceLayerId:id},required:['targetLayerId','sourceLayerId'],additionalProperties:false}})
+  assert.equal(schema.properties.slot.enum.at(-1),'custom')
+  for(const key of ['indices','sourceFrame','layerPairs']){
+   assert.ok(!schema.required?.includes(key))
+   delete schema.properties[key]
+  }
+  schema.properties.slot.enum.pop()
+ }
  // Retarget is a reviewed opt-in on the existing motion pack commands only.
  // Strip only the new property before matching the original motion-pack hashes.
  const retargetInputs={
@@ -350,7 +374,7 @@ test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID,
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):fullExpected
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800),'startup contract payload grew')
   }finally{await c.close()}
  }
 })

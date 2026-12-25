@@ -3,16 +3,18 @@ import { updateClipOrders } from './clip-edit.js'
 import { bitmap, blit, bounds, check, png } from './raster.js'
 import { clipOrder, clipSettings } from './clips.js'
 import { findAsset } from './store.js'
+import { editSelectedPose, poseScopeSchema } from './pose-selection.js'
 
 edit(
   'timeline.selection',
-  'Atomically update, duplicate, delete, or copy a pose onto any selection of timeline frames. Frame indices begin at zero.',
+  'Atomically update, duplicate, delete, copy or reset a pose on selected timeline frames. Optional poseScope edits only chosen bone channels, IK chains or rotation groups; omitted source keys restore rest. Frame indices begin at zero.',
   {
     indices: z.array(frameIndex).min(1).max(240),
-    operation: z.enum(['update', 'duplicate', 'delete', 'apply-pose']),
+    operation: z.enum(['update', 'duplicate', 'delete', 'apply-pose', 'reset-pose']),
     duration: int(10, 60000).optional(),
     tag: label.optional(),
     source: frameIndex.optional(),
+    poseScope: poseScopeSchema,
   },
   { indices: [0, 2], operation: 'update', duration: 125 },
   (_, o, a) => {
@@ -20,7 +22,8 @@ edit(
     const selected = new Set(o.indices)
     check(selected.size === o.indices.length && [...selected].every((i) => previous[i]),
       'Choose valid frame indices without duplicates')
-    let indices = [...selected].sort((a, b) => a - b)
+    let indices = [...selected].sort((a, b) => a - b), poseReview
+    check(o.poseScope === undefined || ['apply-pose','reset-pose'].includes(o.operation), 'Pose scope is only for pose copy or reset')
     if (o.operation === 'duplicate') {
       check(previous.length + indices.length <= 240, '240 frame maximum')
       const copies = []
@@ -36,6 +39,8 @@ edit(
       check(selected.size < previous.length, 'Keep one frame')
       a.frames = previous.filter((_, index) => !selected.has(index))
       indices = []
+    } else if (o.operation === 'reset-pose' || (o.operation === 'apply-pose' && o.poseScope !== undefined)) {
+      poseReview = editSelectedPose(a, indices, o)
     } else if (o.operation === 'apply-pose') {
       const source = previous[o.source]
       check(source && (a.skeleton || a.rigs?.length), 'Choose a source frame and a rigged asset')
@@ -57,7 +62,7 @@ edit(
       }
     }
     updateClipOrders(a, previous)
-    return { indices }
+    return { indices, ...(poseReview ? {poseReview} : {}) }
   },
 )
 

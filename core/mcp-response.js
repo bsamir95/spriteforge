@@ -60,6 +60,16 @@ export function leanMcpResponse(response) {
       maxAlignmentError:result.maxAlignmentError,policy:result.retarget.policy}
     summary.note=result.note
   }
+  if(response.tool==='timeline.selection'&&result.poseReview){
+    const r=result.poseReview
+    summary.poseReview={checkedFrames:r.checkedFrames,maxContactError:r.maxContactError,maxAlignmentError:r.maxAlignmentError,
+      ikControlledFrames:r.ikControlled.length,constrainedRotationFrames:r.constrainedRotations.length,
+      boneCount:r.affected.boneIds.length,channels:r.affected.channels,chainCount:r.affected.chainIds.length,rigCount:r.affected.rigIds.length}
+  }
+  if(response.tool==='character.swap_attachment'&&Array.isArray(result.changedFrames)){
+    summary.appearance={changedFrameCount:result.changedFrames.length,changedLayerCount:result.changedLayers.length,
+      detachedLinkedCels:result.detachedLinkedCels,sourceFrame:result.sourceFrame,scope:'selected local pixels only'}
+  }
   if(response.tool==='quality.review_style_pack'){
     Object.assign(summary,pick(result,['status','detail','reviewedVersion','summary','flaggedFrameCount','entriesOmitted','detailHint']))
     summary.coverage={assetCount:result.coverage?.length??0,allAssets:result.coverage?.filter(row=>row.coverage==='all').length??0,sampledAssets:result.coverage?.filter(row=>row.coverage==='sampled').length??0}

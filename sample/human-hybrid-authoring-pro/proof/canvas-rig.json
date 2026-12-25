@@ -1,0 +1,84 @@
+[
+  {
+    "width": 1440,
+    "locale": "en",
+    "pointer": "mouse",
+    "source": "b3ede966-a29",
+    "fk": {
+      "parentDegrees": 30,
+      "localBefore": 5,
+      "localAfter": 25,
+      "limit": 25,
+      "worldAfter": 55
+    },
+    "worldTarget": [
+      19,
+      24
+    ],
+    "newTarget": [
+      11.866,
+      22.892
+    ],
+    "relativeTarget": {
+      "boneId": "near-hand",
+      "offset": [
+        -0.034,
+        -4.741
+      ],
+      "align": true
+    },
+    "relativeAnchorDegrees": -15.000000000000002,
+    "contactErrors": [
+      0,
+      0,
+      1.7763568394002505e-15,
+      3.972054645195637e-15
+    ],
+    "unreachableNoWrite": true,
+    "escapeNoWrite": true,
+    "undoExact": true,
+    "staleRejected": true,
+    "sourceExact": true
+  },
+  {
+    "width": 390,
+    "locale": "az",
+    "pointer": "touch",
+    "source": "b3ede966-a29",
+    "fk": {
+      "parentDegrees": 30,
+      "localBefore": 5,
+      "localAfter": 25,
+      "limit": 25,
+      "worldAfter": 55
+    },
+    "worldTarget": [
+      19,
+      24
+    ],
+    "newTarget": [
+      11.866,
+      22.892
+    ],
+    "relativeTarget": {
+      "boneId": "near-hand",
+      "offset": [
+        -0.034,
+        -4.741
+      ],
+      "align": true
+    },
+    "relativeAnchorDegrees": -15.000000000000002,
+    "contactErrors": [
+      0,
+      0,
+      1.7763568394002505e-15,
+      3.972054645195637e-15
+    ],
+    "unreachableNoWrite": true,
+    "escapeNoWrite": true,
+    "undoExact": true,
+    "staleRejected": null,
+    "sourceExact": true
+  }
+]

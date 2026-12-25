@@ -1,0 +1,12 @@
+✔ selected channels copy/reset are setup-relative and preserve other joints, IK, cels, order and events; undo/reopen exact (955.891963ms)
+✔ invalid, stale, duplicate and contact-breaking changes are rejected before any frame is persisted (211.781551ms)
+✔ scoped operation reports limited FK, preserves legacy rotation groups, and rejects new attachment-alignment failure (178.283371ms)
+✔ scope has exact SDK, CLI, REST and compact lean MCP mutation parity (2458.912907ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4495.189133

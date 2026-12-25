@@ -1,7 +1,8 @@
-import { asset, id, label, register, result, rgb, tools, update, z } from './registry.js'
+import { asset, frameIndex, id, label, register, result, rgb, tools, update, z } from './registry.js'
 import { bitmap, check, color, get, hex, map } from './raster.js'
 import { editable, findAsset, findLayer } from './store.js'
 import { framePlacements } from './layer-placement.js'
+import { clipSettings } from './clips.js'
 import { protectedRasterMask } from './protected-regions.js'
 import { bodyProfiles, retargetBody } from './body-profile.js'
 import { keyModularSecondary, secondaryDefaults } from './secondary-motion.js'
@@ -55,10 +56,83 @@ function slotLayer(character, name) {
   return layers[0]
 }
 
+// Apply local donor pixels to the selected target cels only.  A pose, skin
+// placement or visibility key is not a pixel drawing: it belongs to the target.
+// We require the same coordinate/rig contract rather than assuming that similar
+// layer names imply compatible anatomy, and never modify base art in this mode.
+function scopedAttachment({ p, store }, target, source, o) {
+  check(!target.styleFamily && !target.protectedRegions?.length, 'Scoped appearance requires an independent asset without protected regions')
+  check(new Set(o.indices).size === o.indices.length && o.indices.every((i) => target.frames[i]), 'Choose distinct existing target frames')
+  check(o.sourceFrame === undefined || source.frames[o.sourceFrame], 'Unknown source frame')
+  const facing = (a, i) => {
+    const authored = clipSettings(a, a.frames[i].tag)?.direction
+    const linked = Object.entries(a.directionSet?.members ?? {}).find(([, id]) => id === a.id)?.[0] ?? a.generator?.facing
+    check(!authored || authored === 'none' || !linked || authored === linked, 'Clip direction disagrees with the asset facing')
+    return authored && authored !== 'none' ? authored : linked ?? 'none'
+  }
+  const sourceFacings = new Set(o.sourceFrame === undefined
+    ? source.frames.map((_, i) => facing(source, i)) : [facing(source, o.sourceFrame)])
+  check(sourceFacings.size === 1, 'Donor base facing is ambiguous; choose a source frame')
+  check(o.indices.every((i) => sourceFacings.has(facing(target, i))), 'Choose artwork facing the same direction in the selected frames')
+  const pairs = o.slot === 'custom' ? o.layerPairs : slots[o.slot].flatMap((name) => {
+    // Adding/removing structural layers would affect every frame, so this
+    // scoped path never inserts a missing helmet or other part.
+    if (name === 'Temple helmet' &&
+      !target.layers.some((l) => l.name === name) && !source.layers.some((l) => l.name === name)) return []
+    return [{ targetLayerId: slotLayer(target, name).id, sourceLayerId: slotLayer(source, name).id }]
+  })
+  check(pairs?.length, 'Choose at least one explicit layer pair for a custom slot')
+  check(new Set(pairs.map((pair) => pair.targetLayerId)).size === pairs.length &&
+    new Set(pairs.map((pair) => pair.sourceLayerId)).size === pairs.length, 'Layer pairs must be one-to-one')
+  check(source.width * source.height * pairs.length <= 48000000, 'Scoped appearance exceeds pixel work limit')
+  const targetBones = new Map(target.skeleton.bones.map((b) => [b.id, b]))
+  const sourceBones = new Map(source.skeleton.bones.map((b) => [b.id, b]))
+  const allowed = p.style.locked ? new Set(p.style.palette.map((ink) => parseInt(ink.slice(1), 16))) : null
+  const changes = pairs.map(({ targetLayerId, sourceLayerId }) => {
+    const dest = findLayer(target, targetLayerId), art = findLayer(source, sourceLayerId)
+    editable(target, dest)
+    check(!dest.vector && !art.vector && !dest.attachment && !art.attachment &&
+      !target.rigs?.some((joint) => joint.layers.includes(dest.id)) &&
+      !source.rigs?.some((joint) => joint.layers.includes(art.id)), 'Scoped appearance supports rigid raster layers without legacy joints or sockets')
+    check(dest.x === art.x && dest.y === art.y && dest.mask === art.mask, 'Scoped appearance requires identical base placement and mask')
+    const d = target.skeleton.bindings.find((binding) => binding.layerId === dest.id)
+    const a = source.skeleton.bindings.find((binding) => binding.layerId === art.id)
+    check(!d && !a || d && a && !d.mesh && !a.mesh && d.boneId === a.boneId &&
+      d.pivot.every((v, i) => v === a.pivot[i]), 'Scoped appearance requires identical rigid bindings or two unbound layers')
+    for (let bone = d && targetBones.get(d.boneId); bone; bone = targetBones.get(bone.parentId)) {
+      const donor = sourceBones.get(bone.id)
+      check(donor && donor.parentId === bone.parentId && bone.offset.every((v, i) => v === donor.offset[i]),
+        'Incompatible rest pose for ' + dest.name)
+    }
+    const pixels = source.frames[o.sourceFrame]?.overrides[art.id]?.pixels ?? art.pixels
+    if (allowed) {
+      const data = store.pixels(source, pixels).data
+      for (let i = 0; i < data.length; i += 4) {
+        check(!data[i + 3] || allowed.has(data[i] << 16 | data[i + 1] << 8 | data[i + 2]), 'Donor cel contains colors outside the locked palette')
+      }
+    }
+    check(o.replaceCels || !o.indices.some((i) => target.frames[i].overrides[dest.id]?.pixels),
+      'Target ' + dest.name + ' has painted cels in the selection. Explicitly allow replacing them.')
+    return { dest, pixels }
+  })
+  let detachedLinkedCels = 0
+  for (const { dest, pixels } of changes) for (const i of o.indices) {
+    const f = target.frames[i]
+    const { celLink, ...rest } = f.overrides[dest.id] ?? {}
+    if (celLink) detachedLinkedCels++
+    f.overrides[dest.id] = { ...rest, pixels }
+  }
+  if (!target.references.includes(source.id)) target.references.push(source.id)
+  return { ...update(target, changes.map(({ dest }) => dest.id)), changedFrames: [...o.indices].sort((a,b) => a-b),
+    detachedLinkedCels, sourceFrame: o.sourceFrame ?? null }
+}
+
 register(
   'character.swap_attachment',
-  'Swap a modular character appearance slot from a compatible character asset. Preserve the target rig, pose timeline and all other artwork. Set replaceCels to replace individually painted cels in the chosen slot.',
-  { ...asset, sourceAssetId: id, slot: z.enum(Object.keys(slots)), replaceCels: z.boolean().default(false) },
+  'Swap a modular character appearance slot from a compatible character asset. Preserve the target rig, pose timeline and all other artwork. Set replaceCels to replace individually painted cels in the chosen slot. With indices, copy only local donor pixels into selected frames without changing their poses or layer keys; sourceFrame selects donor cel (omit for base), and custom requires explicit layerPairs.',
+  { ...asset, sourceAssetId: id, slot: z.enum([...Object.keys(slots), 'custom']), replaceCels: z.boolean().default(false),
+    indices: z.array(frameIndex).min(1).max(240).optional(), sourceFrame: frameIndex.optional(),
+    layerPairs: z.array(z.strictObject({ targetLayerId: id, sourceLayerId: id })).min(1).max(32).optional() },
   { assetId: 'character', sourceAssetId: 'wardrobe', slot: 'outfit' },
   ({ p, store }, o) => {
     const target = findAsset(p, o.assetId), source = findAsset(p, o.sourceAssetId)
@@ -68,6 +142,9 @@ register(
       'Appearance requires matching skeletal canvas sizes')
     check(Boolean(target.skeleton.mirrorX) === Boolean(source.skeleton.mirrorX), 'Choose artwork facing the same direction')
     const directions = (a) => [...new Set((a.clips ?? []).map(({ direction }) => direction))].sort().join(',')
+    check(o.slot === 'custom' ? o.indices && o.layerPairs : !o.layerPairs, 'Custom slot requires frame indices and explicit layer pairs')
+    check(o.sourceFrame === undefined || o.indices, 'A source frame requires selected target frames')
+    if (o.indices) return scopedAttachment({ p, store }, target, source, o)
     check(directions(target) === directions(source), 'Choose artwork facing the same direction')
     const targetBones = new Map(target.skeleton.bones.map((bone) => [bone.id, bone]))
     const sourceBones = new Map(source.skeleton.bones.map((bone) => [bone.id, bone]))
@@ -123,7 +200,7 @@ register(
       dest.blend = art.blend
       if (art.mask) dest.mask = art.mask
       else delete dest.mask
-      for (const cel of cels) delete cel.pixels
+      for (const cel of cels) { delete cel.pixels; delete cel.celLink }
     }
     if (!target.references.includes(source.id)) target.references.push(source.id)
     return update(target, changes.map(({ dest }) => dest.id))
