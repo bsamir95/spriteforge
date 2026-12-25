@@ -334,3 +334,5 @@ Bərpa yoxlandı, ayrıca work/native-asset-quality-pro branch açıldı. Beş m
 Baza GitHub fc8409d, yeni work/critic-refinement-pro. docs/CRITIC-REFINEMENT-PRO.az.md. Phase1 11/11 focus, real native two controlled pixel faults recovered exact Python→JS→SDK, natural tree/rock abstain, no art reward or production changes. Phase2 scene grammar next.
 
 - Critic Refinement Pro mərhələ 2–5: scene grammar 12→21 prop, 937 pix, real Phaser/Godot collision/motion parity. Hue locked abstention, ayrıca preview 700 pix/2 swatch; height 97 guide/27 known normal, 63 material relief, Godot CanvasTexture binding headless only. Context actual 763 pix, source/terrain/collision preserved. Müstəqil vizual 7,5 scene, 8,1 tree, 7,5 rock, reward=0; 64 namizəd: 6 reward/49 reject/9 quarantine. 27 yeni fokus sınaq, production registry/model unchanged.
+
+- Critic Refinement Pro yekun regression 880/879 pass/0 fail/1 optional skip; ayrıca route 4/4; runtime tarball 5 457 647 byte/452 file.
