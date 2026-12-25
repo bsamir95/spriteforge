@@ -1,0 +1,27 @@
+{
+  "scope": "actual compact lean MCP, isolated DB, real generated atlas and original layered building",
+  "autotile": {
+    "tool": "autotile.validate_tileset",
+    "versionUnchanged": true,
+    "validation": {
+      "status": "Passed",
+      "combinations": 256,
+      "unique": 47,
+      "empty": [],
+      "pairsChecked": 338,
+      "seams": 0,
+      "examples": [],
+      "errors": []
+    }
+  },
+  "building": {
+    "tool": "building_constructor.placement",
+    "versionUnchanged": true,
+    "anchor": [
+      71,
+      79
+    ],
+    "rectangles": 6,
+    "geometryExact": true
+  }
+}
