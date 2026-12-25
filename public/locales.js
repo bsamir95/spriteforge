@@ -1,5 +1,18 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Only mapped artwork is included": ["Yalnız uyğunlaşdırılmış rəsm daxil edilib", "Включены только сопоставленные рисунки"],
+  "Source layer order is not copied": ["Mənbə qat sırası köçürülməyib", "Порядок слоев источника не перенесен"],
+  "Mapped layer pairs: {count}": ["Uyğunlaşdırılmış qat cütləri: {count}", "Сопоставленные пары слоев: {count}"],
+  "Include chosen authored artwork": ["Seçilmiş müəllif rəsmlərini də köçür", "Включить выбранные авторские рисунки"],
+  "Only explicitly mapped source artwork and frame placement are copied into new frames. Existing target frames stay unchanged. Match existing rigid raster layers; no new parts are created.": ["Yalnız açıq uyğunlaşdırılmış mənbə rəsmi və kadr mövqeyi yeni kadrlara köçürülür. Mövcud hədəf kadrları dəyişmir. Eyni sərt rastr qatlarını seçin; yeni hissə yaradılmır.", "Только явно сопоставленные рисунки и их положение копируются в новые кадры. Старые кадры сохраняются. Нужны одинаковые жесткие растровые слои; новые части не создаются."],
+  "Map matching layer names": ["Eyni adlı qatları uyğunlaşdır", "Сопоставить одноименные слои"],
+  "Choose artwork layer": ["Rəsm qatını seçin", "Выберите слой рисунка"],
+  "Copy complete source layer order": ["Mənbənin tam qat sırasını köçür", "Копировать полный порядок слоев"],
+  "Layer order can be copied only when all source and target layers are mapped.": ["Qat sırası yalnız bütün mənbə və hədəf qatları uyğunlaşdırıldıqda köçürülür.", "Порядок копируется только при сопоставлении всех слоев."],
+  "Only selected source artwork is copied; unmapped details and gameplay are not transferred. Review the actual target preview.": ["Yalnız seçilmiş mənbə rəsmləri köçürülür. Digər detallar və oyun mexanikası daşınmır. Hədəf önbaxışını yoxlayın.", "Копируются только выбранные рисунки; другие детали и игровая логика не переносятся. Проверьте предпросмотр."],
+  "Selected authored artwork included": ["Seçilmiş müəllif rəsmi daxil edilib", "Выбранный авторский рисунок включен"],
+  "Some donor raster details omitted": ["Bəzi mənbə rastr detalları köçürülməyib", "Некоторые растровые детали источника не перенесены"],
+
   "Check visible boot sole too": ["Görünən çəkmə altını da yoxla", "Проверять также видимую подошву"],
   "Declared boot layer": ["Müəyyən edilmiş çəkmə qatı", "Указанный слой обуви"],
   "Visible sole tolerance · px": ["Görünən altlığın xəta həddi · px", "Допуск видимой подошвы · px"],

@@ -1,5 +1,6 @@
-// Copy authored skeletal motion onto a neutral target drawing without copying
-// the donor's pixels, rig attachments or other action-dependent metadata.
+// Copy authored skeletal motion onto a neutral target drawing. Explicit
+// optional artwork pairs add supported authored local raster channels; rigs,
+// attachments and unrelated action metadata are never copied.
 import { asset, edit, frameIndex, id, label, register, z } from './registry.js'
 import { bitmap, blit, bounds, check, png } from './raster.js'
 import { clipOrder, clipSettings } from './clips.js'
@@ -7,6 +8,7 @@ import { validateClips } from './clip-edit.js'
 import { rigSignature } from './clip-motion.js'
 import { skeletonContacts } from './skeleton.js'
 import { motionRetargetSchema, prepareMotionRetarget } from './motion-retarget.js'
+import { motionArtworkSchema, prepareMotionArtwork } from './motion-artwork.js'
 import { digest, editable, findAsset } from './store.js'
 
 const shape = {
@@ -14,6 +16,7 @@ const shape = {
   tags: z.array(label).min(1).max(16),
   targetFrame: frameIndex.default(0),
   retarget: motionRetargetSchema,
+  artwork: motionArtworkSchema,
 }
 const example = { assetId:'target', sourceAssetId:'motion-source', tags:['walk','run'], targetFrame:0 }
 const token = z.string().regex(/^[a-f0-9]{64}$/)
@@ -32,15 +35,19 @@ function neutral(frame) {
   return !has(frame.ikTargets) && Object.values(frame.bonePose ?? {}).every(
     p=>[p.x,p.y,p.degrees].every(v=>v===undefined || v===0))
 }
-function omitted(frames) {
+function omitted(frames, artwork) {
   const names=new Set()
   for(const f of frames) {
-    for(const o of Object.values(f.overrides ?? {})) {
+    for(const [layerId,o] of Object.entries(f.overrides ?? {})) {
+      if(artwork?.sourceIds.has(layerId)){
+        if(o.celLink!==undefined)names.add('donor-cel-link')
+        continue
+      }
       if(o.pixels!==undefined) names.add('donor-cel-pixels')
       if(o.celLink!==undefined) names.add('donor-cel-link')
       if(Object.keys(o).some(k=>k!=='pixels'&&k!=='celLink')) names.add('donor-layer-placement')
     }
-    if(has(f.layerOrder)) names.add('donor-layer-order')
+    if(has(f.layerOrder)&&!artwork?.summary.copyLayerOrder) names.add('donor-layer-order')
     if(has(f.rigAngles)) names.add('donor-legacy-rig-angles')
     if(f.gameplay!==undefined) names.add('donor-gameplay')
     if(f.sfx!==undefined) names.add('donor-sfx')
@@ -52,6 +59,7 @@ function omitted(frames) {
 function prepare(ctx, target, o) {
   editable(target)
   const source=findAsset(ctx.p,o.sourceAssetId), base=target.frames[o.targetFrame]
+  check(!(o.retarget&&o.artwork),'Authored artwork cannot be combined with retargeting')
   check(source.id!==target.id,'Choose a different authored motion source')
   check(source.skeleton && target.skeleton && target.skeleton.bindings.length &&
     (o.retarget||rigSignature(source)===rigSignature(target)),
@@ -64,6 +72,7 @@ function prepare(ctx, target, o) {
   const targetFacing=facing(target,base.tag), specs=[]
   if(o.retarget)check(targetFacing!=='none','Retarget requires a declared directional facing')
   const retarget=o.retarget?prepareMotionRetarget(source,target,o.retarget):null
+  const artwork=o.artwork?prepareMotionArtwork(ctx,source,target,o.artwork):null
   let total=0
   for(const tag of o.tags) {
     const sourceOrder=clipOrder(source,tag), settings=clipSettings(source,tag)
@@ -74,8 +83,8 @@ function prepare(ctx, target, o) {
     check(unique.length===source.frames.filter(f=>f.tag===tag).length,'Authored order omits clip frames: '+tag)
     const originals=unique.map(i=>source.frames[i])
     check(originals.some(f=>has(f.bonePose)||has(f.ikTargets)),'The source clip has no skeletal motion: '+tag)
-    const omittedChannels=omitted(originals)
-    const rasterDependent=omittedChannels.some(n=>['donor-cel-pixels','donor-cel-link','donor-layer-placement','donor-layer-order','donor-legacy-rig-angles'].includes(n))
+    const omittedChannels=omitted(originals,artwork)
+    const rasterDependent=omittedChannels.some(n=>['donor-cel-pixels',...(artwork?[]:['donor-cel-link']),'donor-layer-placement','donor-layer-order','donor-legacy-rig-angles'].includes(n))
     specs.push({tag,direction:settings?.direction??'none',loop:settings?.loop??true, sourceOrder,unique,omittedChannels,rasterDependent})
     total+=unique.length
   }
@@ -107,6 +116,7 @@ function prepare(ctx, target, o) {
         if(f.bonePose!==undefined)n.bonePose=structuredClone(f.bonePose)
         if(f.ikTargets!==undefined)n.ikTargets=structuredClone(f.ikTargets)
       }
+      if(artwork)artwork.copy(f,n)
       mapped.set(sourceIndex,frames.length)
       frames.push(n)
     }
@@ -140,6 +150,7 @@ function prepare(ctx, target, o) {
     row.staticRender=row.distinctRenders===1
     row.warnings=[
       ...(row.rasterDependent?['raster-dependent-donor']:[]),
+      ...(artwork?artwork.warnings():[]),
       ...(row.staticRender&&row.sourceOrder.length>1?['single-distinct-raster']:[]),
       ...(row.edgeFrames.length?['canvas-edge-contact']:[]),
       ...(row.blankFrames.length?['blank-frame']:[]),
@@ -151,22 +162,23 @@ function prepare(ctx, target, o) {
     delete row.mapped;delete row.unique
   }
   const reviewToken=digest(JSON.stringify({projectId:ctx.p.id,version:ctx.row.version,assetId:target.id,
-    sourceAssetId:source.id,targetFrame:o.targetFrame,tags:o.tags,rows,...(retarget?{retarget:retarget.summary}:{})}))
+    sourceAssetId:source.id,targetFrame:o.targetFrame,tags:o.tags,rows,...(retarget?{retarget:retarget.summary}:{}),...(artwork?{artwork:artwork.summary}:{})}))
   const metadata={columns,rows,frameCount:total,reviewedVersion:ctx.row.version,reviewToken,
-    maxContactError:Math.max(0,...rows.map(r=>r.maxContactError)),donorArtworkTransferred:false,targetCelLinksDetached,
+    maxContactError:Math.max(0,...rows.map(r=>r.maxContactError)),donorArtworkTransferred:!!artwork,targetCelLinksDetached,
     ...(retarget?{retarget:retarget.summary,maxAlignmentError:Math.max(0,...rows.map(r=>r.maxAlignmentError))}:{}),
-    note:'Only authored donor skeletal keys, clip order, timing and frame events are transferred. Target local drawing is reused; appended frame cels are independent of old linked cels. No donor artwork, props, contact gameplay or audio is synthesized.'}
+    ...(artwork?{artwork:artwork.summary}:{}),
+    note:artwork?'Only selected donor raster layers, local placement and opacity are copied to independent appended cels; absent donor cels use donor base pixels. Unmapped target layers retain the neutral target drawing. No attachments, layers, gameplay or audio synthesized. Review the resulting composition.':'Only authored donor skeletal keys, clip order, timing and frame events are transferred. Target local drawing is reused; appended frame cels are independent of old linked cels. No donor artwork, props, contact gameplay or audio is synthesized.'}
   return {frames,clips,metadata,strip}
 }
 register('timeline.preview_motion_pack',
-  'Preview adding selected named authored skeletal clips as new editable frames on a compatible neutral target drawing or an explicitly mapped proportion-only rig; preserve donor timing, event and playback order but never donor artwork or action props. Reports omitted donor channels and destination pixel evidence; no project writes.',
+  'Preview adding selected named authored skeletal clips as new editable frames on a compatible neutral target drawing or an explicitly mapped proportion-only rig; preserve donor timing, event and playback order with optional explicit exact-rig authored artwork pairs (local pixels, placement and opacity; donor fallback base; optional complete layer order). Reports omitted donor channels and destination pixel evidence; no project writes.',
   {...asset,...shape},example,
   (ctx,o)=>{
     const {metadata,strip}=prepare(ctx,findAsset(ctx.p,o.assetId),o)
     return {...metadata,mimeType:'image/png',fileName:'motion-pack-preview.png',data:png(strip).toString('base64')}
   },'read')
 edit('timeline.apply_motion_pack',
-  'Atomically append the reviewed compatible or explicitly retargeted authored motion pack, copying only skeletal keys, clip timing, frame events and playback order. Existing target artwork, clips and source are untouched. Requires exact preview token and project version.',
+  'Atomically append the reviewed compatible or explicitly retargeted authored motion pack, copying skeletal keys, clip timing, frame events and playback order, plus explicitly selected authored artwork on exact-compatible rigs only. Existing target artwork, clips and source are untouched. Requires exact preview token and project version.',
   {...shape,reviewToken:token},{...example,reviewToken:'0'.repeat(64),expectedVersion:1},
   (ctx,o,target)=>{
     check(o.expectedVersion!==undefined,'Preview the motion pack and include its reviewed project version')

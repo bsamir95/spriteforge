@@ -1,0 +1,185 @@
+{
+  "sourceHash": "6e8dded226c73bd6412e14c2ba106fa061edbc50e7c52d81273f82858dc4d441",
+  "sourceUnchanged": true,
+  "assetId": "ccd3e416-2e8",
+  "sourceAssetId": "77ebc419-f80",
+  "clips": [
+    "floor-pickup",
+    "floor-putdown",
+    "fish-cast",
+    "fish-wait",
+    "fish-reel"
+  ],
+  "oldFrameComparisons": 66,
+  "fullComparisons": 29,
+  "layerComparisons": 754,
+  "visiblePropFrames": 63,
+  "atlasOccurrences": 194,
+  "portableReopenExact": true,
+  "artwork": {
+    "layerPairs": [
+      {
+        "sourceLayerId": "0feed2b7-595",
+        "targetLayerId": "0feed2b7-595"
+      },
+      {
+        "sourceLayerId": "af03954a-c1a",
+        "targetLayerId": "af03954a-c1a"
+      },
+      {
+        "sourceLayerId": "99d5794a-ae4",
+        "targetLayerId": "99d5794a-ae4"
+      },
+      {
+        "sourceLayerId": "a5033e1d-477",
+        "targetLayerId": "a5033e1d-477"
+      },
+      {
+        "sourceLayerId": "026bcd3a-e50",
+        "targetLayerId": "026bcd3a-e50"
+      },
+      {
+        "sourceLayerId": "fb420ade-67f",
+        "targetLayerId": "fb420ade-67f"
+      },
+      {
+        "sourceLayerId": "e1e38721-33e",
+        "targetLayerId": "e1e38721-33e"
+      },
+      {
+        "sourceLayerId": "23442024-e5a",
+        "targetLayerId": "23442024-e5a"
+      },
+      {
+        "sourceLayerId": "9b921dc3-775",
+        "targetLayerId": "9b921dc3-775"
+      },
+      {
+        "sourceLayerId": "5c87fa91-429",
+        "targetLayerId": "5c87fa91-429"
+      },
+      {
+        "sourceLayerId": "a335a97c-2ce",
+        "targetLayerId": "a335a97c-2ce"
+      },
+      {
+        "sourceLayerId": "262223e1-456",
+        "targetLayerId": "262223e1-456"
+      },
+      {
+        "sourceLayerId": "ab00b6a1-e59",
+        "targetLayerId": "ab00b6a1-e59"
+      },
+      {
+        "sourceLayerId": "ba9fb6bd-ff0",
+        "targetLayerId": "ba9fb6bd-ff0"
+      },
+      {
+        "sourceLayerId": "a51104c9-410",
+        "targetLayerId": "a51104c9-410"
+      },
+      {
+        "sourceLayerId": "4ec31874-af3",
+        "targetLayerId": "4ec31874-af3"
+      },
+      {
+        "sourceLayerId": "4983632f-26b",
+        "targetLayerId": "4983632f-26b"
+      },
+      {
+        "sourceLayerId": "982de542-e8a",
+        "targetLayerId": "982de542-e8a"
+      },
+      {
+        "sourceLayerId": "0ae77206-f7f",
+        "targetLayerId": "0ae77206-f7f"
+      },
+      {
+        "sourceLayerId": "b811e735-e93",
+        "targetLayerId": "b811e735-e93"
+      },
+      {
+        "sourceLayerId": "6ac449a3-e38",
+        "targetLayerId": "6ac449a3-e38"
+      },
+      {
+        "sourceLayerId": "e7a356dd-8c9",
+        "targetLayerId": "e7a356dd-8c9"
+      },
+      {
+        "sourceLayerId": "68793b49-a7f",
+        "targetLayerId": "68793b49-a7f"
+      },
+      {
+        "sourceLayerId": "94d9eaf2-c4d",
+        "targetLayerId": "94d9eaf2-c4d"
+      },
+      {
+        "sourceLayerId": "2badb9ba-138",
+        "targetLayerId": "2badb9ba-138"
+      },
+      {
+        "sourceLayerId": "2fb6f58a-049",
+        "targetLayerId": "2fb6f58a-049"
+      }
+    ],
+    "copyLayerOrder": true,
+    "completeMapping": true,
+    "copiedPixels": "donor-frame-or-base",
+    "copiedPlacement": "donor-frame-x-y-opacity",
+    "explicitFrameCels": 527,
+    "baseFallbackCels": 227,
+    "detachedSourceCelLinks": 0
+  },
+  "selectedNames": [
+    "Far hand",
+    "Near hand",
+    "Wooden floor crate",
+    "Fishing rod",
+    "Fishing line",
+    "Fishing bobber"
+  ],
+  "partialWarnings": [
+    [
+      "floor-pickup",
+      [
+        "raster-dependent-donor",
+        "partial-artwork-transfer",
+        "donor-layer-order-not-copied"
+      ]
+    ],
+    [
+      "floor-putdown",
+      [
+        "raster-dependent-donor",
+        "partial-artwork-transfer",
+        "donor-layer-order-not-copied"
+      ]
+    ],
+    [
+      "fish-cast",
+      [
+        "raster-dependent-donor",
+        "partial-artwork-transfer",
+        "donor-layer-order-not-copied"
+      ]
+    ],
+    [
+      "fish-wait",
+      [
+        "raster-dependent-donor",
+        "partial-artwork-transfer",
+        "donor-layer-order-not-copied"
+      ]
+    ],
+    [
+      "fish-reel",
+      [
+        "raster-dependent-donor",
+        "partial-artwork-transfer",
+        "donor-layer-order-not-copied"
+      ]
+    ]
+  ],
+  "scope": "Exact compositing for complete mapping of this original compatible native source; partial mapping only guarantees chosen channels and requires visual review. Not live engine playback."
+}

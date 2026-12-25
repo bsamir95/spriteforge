@@ -872,8 +872,8 @@ function motionPackDialog(a,candidates,apply){
     info('Append selected skeletal clips to your own layered character. Existing clips and artwork stay unchanged.')+
     opts('sourceAssetId','Motion source',candidates.map(x=>[x.id,x.name]),candidates[0].id,label=>label)+
     opts('targetFrame','Neutral artwork frame',neutral,String(neutral.some(([i])=>Number(i)===s.frame)?s.frame:Number(neutral[0][0])),label=>label)+
-    '<div data-pack-mapping></div><div data-pack-tags></div>'+
-    info('Source cel drawings, equipment and other per-frame effects are not copied. Review the actual target preview before adding the motion.')+
+    '<div data-pack-mapping></div><div data-pack-tags></div><div data-pack-artwork></div>'+
+    '<p class="muted" data-pack-artwork-note>'+esc(t('Source cel drawings, equipment and other per-frame effects are not copied. Review the actual target preview before adding the motion.'))+'</p>'+
     '<button type="button" class="outline" data-pack-preview>'+esc(t('Preview'))+'</button>'+
     '<div data-pack-output role="status"></div>','Append selected clips',async f=>{
       const current=packArgs()
@@ -882,9 +882,53 @@ function motionPackDialog(a,candidates,apply){
       const first=r.rows?.[0]?.destinationOrder?.[0]
       if(Number.isInteger(first))setFrame(first)
     },true)
-  const projectId=s.projectId,form=$('dialog form'),output=form.querySelector('[data-pack-output]'),submit=form.querySelector('.primary'),previewButton=form.querySelector('[data-pack-preview]'),err=form.querySelector('#err'),packTags=form.querySelector('[data-pack-tags]'),mapping=form.querySelector('[data-pack-mapping]')
+  const projectId=s.projectId,form=$('dialog form'),output=form.querySelector('[data-pack-output]'),submit=form.querySelector('.primary'),previewButton=form.querySelector('[data-pack-preview]'),err=form.querySelector('#err'),packTags=form.querySelector('[data-pack-tags]'),mapping=form.querySelector('[data-pack-mapping]'),artwork=form.querySelector('[data-pack-artwork]'),artNote=form.querySelector('[data-pack-artwork-note]')
   const source=()=>candidates.find(x=>x.id===form.elements.sourceAssetId.value)
   const needsMapping=()=>rigGeometry(source())!==rigGeometry(a)
+  const artPairs=()=>[...artwork.querySelectorAll('[data-pack-art-pair]')].map(row=>({sourceLayerId:row.querySelector('[data-pack-art-source]').value,targetLayerId:row.querySelector('[data-pack-art-target]').value})).filter(pair=>pair.sourceLayerId||pair.targetLayerId)
+  const artOn=()=>!needsMapping()&&!!form.elements.packArtOn?.checked
+  let artSerial=0
+  function artEligible(asset,l){const binding=asset.skeleton.bindings.find(b=>b.layerId===l.id);return !l.vector&&!l.attachment&&!l.hasNativeContour&&!binding?.mesh&&!asset.layers.some(child=>child.attachment?.parentId===l.id)&&!asset.rigs?.some(r=>r.layers.includes(l.id))&&(asset.id!==a.id||!l.locked)}
+  function completeArtMap(pairs){return pairs.length===a.layers.length&&pairs.length===source().layers.length&&pairs.every(p=>p.sourceLayerId&&p.targetLayerId)&&new Set(pairs.map(p=>p.sourceLayerId)).size===pairs.length&&new Set(pairs.map(p=>p.targetLayerId)).size===pairs.length}
+  function refreshArtOrder(){const cb=form.elements.packArtOrder;if(!cb)return;const pairs=artPairs();cb.disabled=!completeArtMap(pairs);if(cb.disabled)cb.checked=false;const count=artwork.querySelector('[data-pack-art-count]');if(count)count.textContent=t('Mapped layer pairs: {count}',{count:pairs.filter(p=>p.sourceLayerId&&p.targetLayerId).length})}
+  function addArtPair(from='',to=''){
+    const box=artwork.querySelector('[data-pack-art-pairs]');if(!box||box.children.length>=256)return
+    const n=artSerial++,row=document.createElement('fieldset')
+    row.dataset.packArtPair=''
+    const options=asset=>[['',t('Choose artwork layer')],...asset.layers.filter(l=>artEligible(asset,l)).map(l=>[l.id,l.name])]
+    row.innerHTML=opts('packArtSource'+n,'Source artwork layer',options(source()),from,x=>x)+
+      opts('packArtTarget'+n,'Target artwork layer',options(a),to,x=>x)+
+      '<button type="button" class="outline" data-remove-art>'+esc(t('Remove pair'))+'</button>'
+    row.querySelector('[name=packArtSource'+n+']').dataset.packArtSource=''
+    row.querySelector('[name=packArtTarget'+n+']').dataset.packArtTarget=''
+    box.append(row);row.querySelector('[data-remove-art]').onclick=()=>{row.remove();refreshArtOrder();reset()}
+    refreshArtOrder()
+  }
+  function drawArtwork(){
+    artwork.innerHTML=needsMapping()?'':tick('packArtOn','Include chosen authored artwork',false)+
+      '<fieldset data-pack-art-controls hidden disabled>'+info('Only explicitly mapped source artwork and frame placement are copied into new frames. Existing target frames stay unchanged. Match existing rigid raster layers; no new parts are created.')+
+      '<details open data-pack-art-details><summary data-pack-art-count>'+esc(t('Mapped layer pairs: {count}',{count:0}))+'</summary><div data-pack-art-pairs></div></details><div class="split"><button type="button" class="outline" data-pack-art-add>'+esc(t('Add layer pair'))+'</button><button type="button" class="outline" data-pack-art-match>'+esc(t('Map matching layer names'))+'</button></div>'+
+      tick('packArtOrder','Copy complete source layer order',false)+
+      info('Layer order can be copied only when all source and target layers are mapped.')+'</fieldset>'
+    artSerial=0
+    if(needsMapping())return
+    addArtPair()
+    artwork.querySelector('[data-pack-art-add]').onclick=()=>{addArtPair();reset()}
+    artwork.querySelector('[data-pack-art-match]').onclick=()=>{
+      const box=artwork.querySelector('[data-pack-art-pairs]');box.replaceChildren();artSerial=0
+      for(const l of source().layers){
+        const matches=a.layers.filter(b=>b.name===l.name&&artEligible(a,b))
+        if(artEligible(source(),l)&&source().layers.filter(b=>b.name===l.name).length===1&&matches.length===1)addArtPair(l.id,matches[0].id)
+      }
+      if(!box.children.length)addArtPair()
+      refreshArtOrder();if(completeArtMap(artPairs()))artwork.querySelector('[data-pack-art-details]').open=false;reset()
+    }
+  }
+  function refreshArtwork(){
+    const fs=artwork.querySelector('[data-pack-art-controls]')
+    if(fs){fs.hidden=fs.disabled=!artOn();refreshArtOrder()}
+    artNote.textContent=t(artOn()?'Only selected source artwork is copied; unmapped details and gameplay are not transferred. Review the actual target preview.':'Source cel drawings, equipment and other per-frame effects are not copied. Review the actual target preview before adding the motion.')
+  }
   const boneOptions=()=>[['',t('Choose target bone')],...a.skeleton.bones.map(b=>[b.id,b.id])]
   const chainOptions=()=>[['',t('Not mapped')],...a.skeleton.chains.map(c=>[c.id,c.id])]
   const packArgs=()=>{
@@ -894,9 +938,16 @@ function motionPackDialog(a,candidates,apply){
       chainMap:source().skeleton.chains.flatMap((c,i)=>form.elements['packChain'+i].value?[{sourceChainId:c.id,targetChainId:form.elements['packChain'+i].value}]:[]),
       rootScale:Number(form.elements.packRootScale.value)
     }
+    if(artOn())args.artwork={layerPairs:artPairs(),copyLayerOrder:!!form.elements.packArtOrder?.checked}
     return args
   }
   const mappingError=()=>{
+    if(artOn()){
+      const pairs=artPairs()
+      if(!pairs.length||pairs.some(p=>!p.sourceLayerId||!p.targetLayerId))return 'Choose both layers in each pair.'
+      if(new Set(pairs.map(p=>p.sourceLayerId)).size!==pairs.length||new Set(pairs.map(p=>p.targetLayerId)).size!==pairs.length)return 'Layer pairs must be one-to-one'
+      if(form.elements.packArtOrder.checked&&!completeArtMap(pairs))return 'Layer order can be copied only when all source and target layers are mapped.'
+    }
     if(!needsMapping())return ''
     const {boneMap,chainMap,rootScale}=packArgs().retarget
     if(boneMap.some(b=>!b.targetBoneId)||new Set(boneMap.map(b=>b.targetBoneId)).size!==boneMap.length)return 'Map every source bone to a different target bone.'
@@ -913,6 +964,7 @@ function motionPackDialog(a,candidates,apply){
       info('Map the chains used by the chosen clips. Unmapped active IK is rejected.')+
       source().skeleton.chains.map((c,i)=>opts('packChain'+i,c.id,chainOptions(),a.skeleton.chains.some(x=>x.id===c.id)?c.id:'',x=>x)).join('')+
       '</details>'+field('packRootScale','Root motion scale',1,'number','min="0.125" max="8" step="any" required'):''
+    drawArtwork();refreshArtwork()
     packTags.innerHTML='<h3>'+esc(t('Available missing clips'))+'</h3>'+motionPackTags(source(),a).map(tag=>
       '<label class="toggle"><input type="checkbox" value="'+esc(tag)+'">'+esc(animationLabel(tag))+' · '+clipOrder(source(),tag).length+' '+esc(t('frames'))+'</label>').join('')
     reset()
@@ -922,6 +974,7 @@ function motionPackDialog(a,candidates,apply){
   packTags.addEventListener('change',reset)
   mapping.addEventListener('change',reset)
   mapping.addEventListener('input',reset)
+  artwork.addEventListener('change',()=>{refreshArtwork();reset()})
   updateTags()
   previewButton.onclick=async ()=>{
     reset()
@@ -933,11 +986,14 @@ function motionPackDialog(a,candidates,apply){
       const {result}=await api('timeline.preview_motion_pack',{assetId:a.id,...args},false)
       if(!form.isConnected||serial!==generation)return
       const summary=document.createElement('p');summary.textContent=t('Clips in preview')+': '+result.rows.length+' · '+t('Frames')+': '+result.frameCount;output.append(summary)
+      if(result.artwork){const note=document.createElement('p');note.textContent=t('Selected authored artwork included')+' · '+(args.artwork?.layerPairs.length??0)+' '+t('Layers');output.append(note)}
       if(result.retarget){const note=document.createElement('p');note.textContent=t('Retargeted bone motion; check shape and contact on your own artwork.');output.append(note)}
       if(result.targetCelLinksDetached){const note=document.createElement('p');note.textContent=t('New clip cel links are detached to preserve existing frames.');output.append(note)}
       const img=document.createElement('img');img.className='preview';img.alt=t('Motion pack preview on destination artwork');img.style.cssText='width:100%;height:auto;image-rendering:pixelated';img.src='data:image/png;base64,'+result.data;output.append(img)
       for(const row of result.rows){
-        const item=document.createElement('div');item.className='item';item.textContent=animationLabel(row.tag)+' · '+row.destinationOrder.length+' '+t('frames')+' · '+row.distinctRenders+' '+t('Distinct native drawings')+(row.rasterDependent?' · '+t('Pose only: source raster details omitted'):'')
+        const item=document.createElement('div');item.className='item';item.textContent=animationLabel(row.tag)+' · '+row.destinationOrder.length+' '+t('frames')+' · '+row.distinctRenders+' '+t('Distinct native drawings')+(row.rasterDependent?' · '+t(result.artwork?'Some donor raster details omitted':'Pose only: source raster details omitted'):'')
+        if(row.warnings?.includes('partial-artwork-transfer'))item.textContent+=' · '+t('Only mapped artwork is included')
+        if(row.warnings?.includes('donor-layer-order-not-copied'))item.textContent+=' · '+t('Source layer order is not copied')
         if(row.warnings?.includes('unreachable-ik-alignment'))item.textContent+=' · '+t('IK orientation cannot be preserved')
         if(row.warnings?.includes('retargeted-ik-not-world-lock'))item.textContent+=' · '+t('IK reach adapted; world contact is not locked')
         if(row.distinctRenders<=1)item.textContent+=' · '+t('No visible pose change in this preview')

@@ -1,0 +1,150 @@
+[
+  {
+    "width": 1440,
+    "locale": "en",
+    "canvas": 32,
+    "rows": [
+      {
+        "tag": "run",
+        "frames": 8,
+        "occurrences": 8,
+        "distinct": 8,
+        "warnings": [
+          "raster-dependent-donor"
+        ],
+        "maxContactError": 0
+      },
+      {
+        "tag": "floor-pickup",
+        "frames": 7,
+        "occurrences": 7,
+        "distinct": 7,
+        "warnings": [
+          "raster-dependent-donor",
+          "retargeted-ik-not-world-lock"
+        ],
+        "maxContactError": 3.552713678800501e-15
+      },
+      {
+        "tag": "attack",
+        "frames": 3,
+        "occurrences": 4,
+        "distinct": 3,
+        "warnings": [
+          "raster-dependent-donor"
+        ],
+        "maxContactError": 0
+      },
+      {
+        "tag": "jump",
+        "frames": 4,
+        "occurrences": 5,
+        "distinct": 4,
+        "warnings": [
+          "raster-dependent-donor"
+        ],
+        "maxContactError": 0
+      },
+      {
+        "tag": "death",
+        "frames": 3,
+        "occurrences": 3,
+        "distinct": 3,
+        "warnings": [
+          "raster-dependent-donor"
+        ],
+        "maxContactError": 0
+      }
+    ],
+    "oldLayersExact": true,
+    "sourceExact": true,
+    "portableExact": true,
+    "edges": 0,
+    "blank": 0,
+    "neutralHash": "8306afe0728aebbd3d3864e990e1e76bdb292238519f2f69894f7e0e5eb4d5ec",
+    "export": {
+      "godot": {
+        "clips": 6,
+        "occurrences": 28
+      },
+      "phaser": {
+        "clips": 6,
+        "occurrences": 28
+      }
+    }
+  },
+  {
+    "width": 390,
+    "locale": "az",
+    "canvas": 32,
+    "rows": [
+      {
+        "tag": "run",
+        "frames": 8,
+        "occurrences": 8,
+        "distinct": 8,
+        "warnings": [
+          "raster-dependent-donor"
+        ],
+        "maxContactError": 0
+      },
+      {
+        "tag": "floor-pickup",
+        "frames": 7,
+        "occurrences": 7,
+        "distinct": 7,
+        "warnings": [
+          "raster-dependent-donor",
+          "retargeted-ik-not-world-lock"
+        ],
+        "maxContactError": 3.552713678800501e-15
+      },
+      {
+        "tag": "attack",
+        "frames": 3,
+        "occurrences": 4,
+        "distinct": 3,
+        "warnings": [
+          "raster-dependent-donor"
+        ],
+        "maxContactError": 0
+      },
+      {
+        "tag": "jump",
+        "frames": 4,
+        "occurrences": 5,
+        "distinct": 4,
+        "warnings": [
+          "raster-dependent-donor"
+        ],
+        "maxContactError": 0
+      },
+      {
+        "tag": "death",
+        "frames": 3,
+        "occurrences": 3,
+        "distinct": 3,
+        "warnings": [
+          "raster-dependent-donor"
+        ],
+        "maxContactError": 0
+      }
+    ],
+    "oldLayersExact": true,
+    "sourceExact": true,
+    "portableExact": true,
+    "edges": 0,
+    "blank": 0,
+    "neutralHash": "8306afe0728aebbd3d3864e990e1e76bdb292238519f2f69894f7e0e5eb4d5ec",
+    "export": {
+      "godot": {
+        "clips": 6,
+        "occurrences": 28
+      },
+      "phaser": {
+        "clips": 6,
+        "occurrences": 28
+      }
+    }
+  }
+]

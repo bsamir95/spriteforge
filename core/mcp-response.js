@@ -58,6 +58,7 @@ export function leanMcpResponse(response) {
     if(result.retarget)summary.retarget={method:result.retarget.method,rootScale:result.retarget.rootScale,
       mappedBones:result.retarget.boneMap.length,mappedChains:result.retarget.chainMap.length,
       maxAlignmentError:result.maxAlignmentError,policy:result.retarget.policy}
+    if(result.artwork)summary.artwork={mappedLayers:result.artwork.layerPairs.length,completeMapping:result.artwork.completeMapping,copyLayerOrder:result.artwork.copyLayerOrder,explicitFrameCels:result.artwork.explicitFrameCels,baseFallbackCels:result.artwork.baseFallbackCels,detachedSourceCelLinks:result.artwork.detachedSourceCelLinks}
     summary.note=result.note
   }
   if(response.tool==='timeline.selection'&&result.poseReview){

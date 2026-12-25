@@ -182,6 +182,18 @@ const entry=x=>{
   'timeline.apply_motion_pack':'9d59f8de25c09b6bad154114e81375112eb3b03619468c760361a4916f2a8a6d',
  }
  if(Object.hasOwn(retargetInputs,x.name)){
+  // Additive, reviewed authored raster transfer on the same exact rig.
+  const artworkInputs={
+    'timeline.preview_motion_pack':'6584bf3e17057de921218c46e0030b859412174af728f38ee1a13d78f0c02910',
+    'timeline.apply_motion_pack':'ad4e426b9c28d6e207e904b05c39f1e3da0b89c24b7703efd90d12c5ebfdd9e3',
+  }
+  assert.equal(hash(schema),artworkInputs[x.name],x.name+' reviewed optional artwork input')
+  const layerId={type:'string',pattern:'^[a-zA-Z0-9_-]{1,64}$'}
+  assert.deepEqual(schema.properties.artwork,{type:'object',properties:{
+    layerPairs:{minItems:1,maxItems:256,type:'array',items:{type:'object',properties:{sourceLayerId:layerId,targetLayerId:layerId},required:['sourceLayerId','targetLayerId'],additionalProperties:false}},
+    copyLayerOrder:{default:false,type:'boolean'}},required:['layerPairs'],additionalProperties:false})
+  assert.ok(!schema.required?.includes('artwork'))
+  delete schema.properties.artwork
   assert.equal(hash(schema),retargetInputs[x.name],x.name+' reviewed optional retarget input')
   const id={type:'string',pattern:'^[a-zA-Z0-9_-]{1,64}$'}
   const pair=(from,to)=>({type:'object',properties:{[from]:id,[to]:id},required:[from,to],additionalProperties:false})
@@ -381,7 +393,7 @@ test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID,
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):fullExpected
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092),'startup contract payload grew')
   }finally{await c.close()}
  }
 })

@@ -1,0 +1,411 @@
+{
+  "scope": "Native independent manually authored action views, combined only exact identical overlapping identity, no generated new art",
+  "directions": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "common": [
+    "idle",
+    "walk",
+    "run",
+    "floor-pickup",
+    "floor-putdown",
+    "attack",
+    "jump",
+    "death"
+  ],
+  "verifiedFrames": 320,
+  "sources": {
+    "down": {
+      "sourceId": "8fc646f8-55e",
+      "inputSHA": "a97e434c474324f67287b6646296ff0195e430ce9a4a4092de03b6ca898303e2"
+    },
+    "left": {
+      "sourceId": "5c543945-b3d",
+      "inputSHA": "b448be47c5d028f35658f80e90ce8eecba14975c36cde105445b55e8948fee34"
+    },
+    "right": {
+      "sourceId": "77ebc419-f80",
+      "inputSHA": "6e8dded226c73bd6412e14c2ba106fa061edbc50e7c52d81273f82858dc4d441"
+    },
+    "up": {
+      "sourceId": "b06ee8f2-9c4",
+      "inputSHA": "4cbe4870d0c4bc65b2bc8b5bd4ac47579219327b7f807cadebcc32f6e4326f28"
+    }
+  },
+  "assets": [
+    {
+      "id": "c311183e-9e1",
+      "direction": "down",
+      "uniqueFrames": 95,
+      "clips": [
+        {
+          "tag": "idle",
+          "occurrences": 5,
+          "unique": 5,
+          "loop": true
+        },
+        {
+          "tag": "walk",
+          "occurrences": 8,
+          "unique": 8,
+          "loop": true
+        },
+        {
+          "tag": "run",
+          "occurrences": 8,
+          "unique": 8,
+          "loop": true
+        },
+        {
+          "tag": "floor-pickup",
+          "occurrences": 7,
+          "unique": 7,
+          "loop": false
+        },
+        {
+          "tag": "floor-putdown",
+          "occurrences": 5,
+          "unique": 5,
+          "loop": false
+        },
+        {
+          "tag": "carry-idle",
+          "occurrences": 4,
+          "unique": 4,
+          "loop": true
+        },
+        {
+          "tag": "carry-walk",
+          "occurrences": 8,
+          "unique": 8,
+          "loop": true
+        },
+        {
+          "tag": "dig",
+          "occurrences": 7,
+          "unique": 7,
+          "loop": false
+        },
+        {
+          "tag": "water",
+          "occurrences": 8,
+          "unique": 8,
+          "loop": false
+        },
+        {
+          "tag": "plant",
+          "occurrences": 7,
+          "unique": 7,
+          "loop": false
+        },
+        {
+          "tag": "harvest",
+          "occurrences": 7,
+          "unique": 7,
+          "loop": false
+        },
+        {
+          "tag": "attack",
+          "occurrences": 4,
+          "unique": 3,
+          "loop": false
+        },
+        {
+          "tag": "jump",
+          "occurrences": 5,
+          "unique": 4,
+          "loop": false
+        },
+        {
+          "tag": "death",
+          "occurrences": 3,
+          "unique": 3,
+          "loop": false
+        },
+        {
+          "tag": "fish-cast",
+          "occurrences": 7,
+          "unique": 7,
+          "loop": false
+        },
+        {
+          "tag": "fish-wait",
+          "occurrences": 4,
+          "unique": 4,
+          "loop": true
+        }
+      ]
+    },
+    {
+      "id": "b6fee2de-177",
+      "direction": "left",
+      "uniqueFrames": 87,
+      "clips": [
+        {
+          "tag": "idle",
+          "occurrences": 5,
+          "unique": 5,
+          "loop": true
+        },
+        {
+          "tag": "walk",
+          "occurrences": 8,
+          "unique": 8,
+          "loop": true
+        },
+        {
+          "tag": "run",
+          "occurrences": 8,
+          "unique": 8,
+          "loop": true
+        },
+        {
+          "tag": "floor-pickup",
+          "occurrences": 7,
+          "unique": 7,
+          "loop": false
+        },
+        {
+          "tag": "floor-putdown",
+          "occurrences": 5,
+          "unique": 5,
+          "loop": false
+        },
+        {
+          "tag": "carry-idle",
+          "occurrences": 4,
+          "unique": 4,
+          "loop": true
+        },
+        {
+          "tag": "carry-walk",
+          "occurrences": 8,
+          "unique": 8,
+          "loop": true
+        },
+        {
+          "tag": "dig",
+          "occurrences": 7,
+          "unique": 7,
+          "loop": false
+        },
+        {
+          "tag": "water",
+          "occurrences": 8,
+          "unique": 8,
+          "loop": false
+        },
+        {
+          "tag": "attack",
+          "occurrences": 4,
+          "unique": 3,
+          "loop": false
+        },
+        {
+          "tag": "jump",
+          "occurrences": 5,
+          "unique": 4,
+          "loop": false
+        },
+        {
+          "tag": "death",
+          "occurrences": 3,
+          "unique": 3,
+          "loop": false
+        },
+        {
+          "tag": "fish-cast",
+          "occurrences": 7,
+          "unique": 7,
+          "loop": false
+        },
+        {
+          "tag": "fish-wait",
+          "occurrences": 4,
+          "unique": 4,
+          "loop": true
+        },
+        {
+          "tag": "fish-reel",
+          "occurrences": 6,
+          "unique": 6,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "id": "e6de42dd-e8d",
+      "direction": "right",
+      "uniqueFrames": 95,
+      "clips": [
+        {
+          "tag": "idle",
+          "occurrences": 5,
+          "unique": 5,
+          "loop": true
+        },
+        {
+          "tag": "walk",
+          "occurrences": 8,
+          "unique": 8,
+          "loop": true
+        },
+        {
+          "tag": "run",
+          "occurrences": 8,
+          "unique": 8,
+          "loop": true
+        },
+        {
+          "tag": "floor-pickup",
+          "occurrences": 7,
+          "unique": 7,
+          "loop": false
+        },
+        {
+          "tag": "floor-putdown",
+          "occurrences": 5,
+          "unique": 5,
+          "loop": false
+        },
+        {
+          "tag": "carry-idle",
+          "occurrences": 4,
+          "unique": 4,
+          "loop": true
+        },
+        {
+          "tag": "carry-walk",
+          "occurrences": 8,
+          "unique": 8,
+          "loop": true
+        },
+        {
+          "tag": "dig",
+          "occurrences": 7,
+          "unique": 7,
+          "loop": false
+        },
+        {
+          "tag": "water",
+          "occurrences": 8,
+          "unique": 8,
+          "loop": false
+        },
+        {
+          "tag": "fish-cast",
+          "occurrences": 7,
+          "unique": 7,
+          "loop": false
+        },
+        {
+          "tag": "fish-wait",
+          "occurrences": 4,
+          "unique": 4,
+          "loop": true
+        },
+        {
+          "tag": "fish-reel",
+          "occurrences": 6,
+          "unique": 6,
+          "loop": false
+        },
+        {
+          "tag": "chop",
+          "occurrences": 8,
+          "unique": 8,
+          "loop": false
+        },
+        {
+          "tag": "attack",
+          "occurrences": 4,
+          "unique": 3,
+          "loop": false
+        },
+        {
+          "tag": "jump",
+          "occurrences": 5,
+          "unique": 4,
+          "loop": false
+        },
+        {
+          "tag": "death",
+          "occurrences": 3,
+          "unique": 3,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "id": "01f2bc7d-bc5",
+      "direction": "up",
+      "uniqueFrames": 43,
+      "clips": [
+        {
+          "tag": "idle",
+          "occurrences": 5,
+          "unique": 5,
+          "loop": true
+        },
+        {
+          "tag": "walk",
+          "occurrences": 8,
+          "unique": 8,
+          "loop": true
+        },
+        {
+          "tag": "run",
+          "occurrences": 8,
+          "unique": 8,
+          "loop": true
+        },
+        {
+          "tag": "attack",
+          "occurrences": 4,
+          "unique": 3,
+          "loop": false
+        },
+        {
+          "tag": "jump",
+          "occurrences": 5,
+          "unique": 4,
+          "loop": false
+        },
+        {
+          "tag": "death",
+          "occurrences": 3,
+          "unique": 3,
+          "loop": false
+        },
+        {
+          "tag": "floor-pickup",
+          "occurrences": 7,
+          "unique": 7,
+          "loop": false
+        },
+        {
+          "tag": "floor-putdown",
+          "occurrences": 5,
+          "unique": 5,
+          "loop": false
+        }
+      ]
+    }
+  ],
+  "nativeSheetOccurrences": 180,
+  "engineProof": {
+    "godot": {
+      "clips": 55,
+      "occurrences": 328
+    },
+    "phaser": {
+      "clips": 55,
+      "occurrences": 328
+    }
+  },
+  "sourceUnchanged": true,
+  "portableExact": true
+}
