@@ -162,6 +162,15 @@ const terrainCollisionAdditions={
 }
 const entry=x=>{
  const schema=structuredClone(x.inputSchema)
+ // Optional explicit humanoid roles; identity/default inputs remain intact.
+ const bodyRoleHashes={'skeleton.retarget_dimensions':'9783024089a4f4124c85f9514351c35e743895dad893751798876de1fc156e1c',
+   'character.retarget_dimensions_set':'e9b29a8be3a0986e31c2776b43c4d0b5709fc3e82fa708111843e76db533ea93'}
+ if(bodyRoleHashes[x.name]){
+  assert.equal(hash(schema),bodyRoleHashes[x.name],x.name+' reviewed optional body role declaration')
+  const ids=['head','hips','nearFoot','farFoot','nearHand','farHand']
+  assert.deepEqual(schema.properties.roles,{type:'object',properties:Object.fromEntries(ids.map(key=>[key,{type:'string',pattern:'^[a-zA-Z0-9_-]{1,64}$'}])),required:ids,additionalProperties:false,description:'Declare actual bone IDs for head and hips, and IK chain IDs (not endpoint bones) for the four independent humanoid limbs. Omit only when canonical endpoint bone IDs exist; arbitrary chain IDs are then resolved by endpoint.'})
+  assert.ok(!schema.required?.includes('roles'));delete schema.properties.roles
+ }
  if(x.name==='skeleton.reuse'){
   assert.equal(hash(schema),'a99534feab33319f541d7fab5be18eb3628e111757dc6a9a5954a8c62e36c137','reviewed explicit rig-only preparation input')
   assert.deepEqual(schema.properties.rigOnly,{type:'boolean'})
@@ -424,7 +433,7 @@ test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID,
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):fullExpected
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709+1600),'startup contract payload grew')
   }finally{await c.close()}
  }
 })

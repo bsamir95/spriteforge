@@ -5,6 +5,8 @@ import { clipOrder } from './clips.js'
 import { poseLibrarySchema, rotationLimitsSchema } from './rig-pose-schema.js'
 import { orderedIkChains, radians, skeletonContacts, solveSkeleton } from './skeleton.js'
 import { retargetBody } from './body-profile.js'
+import { resolveBodyRoles } from './body-roles.js'
+import { bodyRolesSchema } from './body-role-schema.js'
 import { directionSetMembers } from './direction-set.js'
 import { validateGameMetadata } from './game-metadata.js'
 import { validateLayerMesh } from './layer-mesh-schema.js'
@@ -442,18 +444,15 @@ edit(
 register(
   'skeleton.retarget_dimensions',
   'Create a separate raster humanoid variant with numeric width and height ratios. Keep the root, editable pixels, event timing and IK contacts. The operation rolls back if a contact is unreachable.',
-  { ...asset, name: label.optional(), scaleX: z.number().min(.7).max(1.3), scaleY: z.number().min(.7).max(1.3) },
+  { ...asset, name: label.optional(), scaleX: z.number().min(.7).max(1.3), scaleY: z.number().min(.7).max(1.3), roles: bodyRolesSchema.optional() },
   { assetId: 'character', name: 'Compact variant', scaleX: .94, scaleY: .86 },
   (context, o) => {
     const source = findAsset(context.p, o.assetId)
-    const bones = new Set(source.skeleton?.bones.map(({ id }) => id))
-    const chains = new Set(source.skeleton?.chains.map(({ id }) => id))
-    check(['head', 'hips', 'near-hand', 'far-hand', 'near-foot', 'far-foot'].every((id) => bones.has(id)) &&
-      ['near-hand', 'far-hand', 'near-foot', 'far-foot'].every((id) => chains.has(id)),
-    'Numeric body proportions require a compatible humanoid rig')
+    check(resolveBodyRoles(source.skeleton, o.roles),
+      'Numeric body proportions require a compatible humanoid rig; specify head, hips and four independent limb chains')
     const { assetId } = tools.get('asset.duplicate').run(context, { assetId: source.id, name: o.name || source.name.slice(0, 74) + ' proportions' })
     const target = findAsset(context.p, assetId)
-    retargetBody(target, context.store, [o.scaleX, o.scaleY])
+    retargetBody(target, context.store, [o.scaleX, o.scaleY], o.roles)
     // The custom rig no longer has a single generator recipe or membership in the source direction set.
     delete target.generator
     delete target.directionSet

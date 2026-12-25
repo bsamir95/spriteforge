@@ -1,0 +1,83 @@
+{
+  "archiveSHA256": "83598ed52694280fe00cc109018b6aebf87f49a3f1f7a0565ef69bd0be172115",
+  "oldGateRejects": 4,
+  "ratios": [
+    {
+      "scaleX": 0.94,
+      "scaleY": 0.94,
+      "ok": true
+    }
+  ],
+  "chosen": {
+    "scaleX": 0.94,
+    "scaleY": 0.94
+  },
+  "rows": [
+    {
+      "dir": "down",
+      "frames": 109,
+      "changed": 109,
+      "contacts": 236,
+      "relative": 19,
+      "transparent": 0,
+      "edge": 1,
+      "edgeFrames": [
+        48
+      ],
+      "sourceEdge": 1,
+      "sourceEdgeFrames": [
+        48
+      ]
+    },
+    {
+      "dir": "left",
+      "frames": 95,
+      "changed": 95,
+      "contacts": 252,
+      "relative": 19,
+      "transparent": 0,
+      "edge": 1,
+      "edgeFrames": [
+        48
+      ],
+      "sourceEdge": 1,
+      "sourceEdgeFrames": [
+        48
+      ]
+    },
+    {
+      "dir": "right",
+      "frames": 95,
+      "changed": 95,
+      "contacts": 252,
+      "relative": 19,
+      "transparent": 0,
+      "edge": 1,
+      "edgeFrames": [
+        48
+      ],
+      "sourceEdge": 1,
+      "sourceEdgeFrames": [
+        48
+      ]
+    },
+    {
+      "dir": "up",
+      "frames": 51,
+      "changed": 51,
+      "contacts": 52,
+      "relative": 7,
+      "transparent": 0,
+      "edge": 0,
+      "edgeFrames": [],
+      "sourceEdge": 0,
+      "sourceEdgeFrames": []
+    }
+  ],
+  "totalFrames": 350,
+  "totalContacts": 792,
+  "maxError": 5.617333549722722e-15,
+  "sourceUnchanged": true,
+  "oneUndoRedo": true,
+  "portableExact": 350
+}
