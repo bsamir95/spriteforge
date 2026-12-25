@@ -61,7 +61,7 @@ Yeni sadə giriş: **Hazırla → Seç → Redaktə et → Yoxla → İxrac et**
 
 Avtomatik hissə təklifi sınaq mərhələsindədir. Fənərdə metalın konturu taxta və şüşə ilə eyni rəngi paylaşdığı üçün avtomatik seçim nəticə vermədi. Əl ilə seçim və rəng filtri palitra hazırlığından sonra **189 metal pikselini** dəyişdi, taxta ilə şüşənin **805 pikseli** isə olduğu kimi qaldı.
 
-Bu mənbə **0.6 üçün lokal inkişaf namizədidir**, dəqiq paket versiyası `package.json`-dadır; son yayımlanmış mənbə versiyası **0.4.0** olaraq qalır. 25 dekabrda `a18079a7` kod ağacında Python və Tileset opt-in yolları daxil olmaqla **1003/1003 Node testi keçdi**, 0 fail/skip/cancelled. [Birləşdirilmiş sübut](HUMAN-TERRAIN-THIRD-MILESTONE.az.md). Bu fakt əvvəlki test saylarını əvəz edir, əlavə engine sınaqları bu saya yenidən toplanmır. İlk müstəqil istifadəçi, yeni Windows/macOS və remote CI namizəd sınağı hələ aparılmayıb. [Paket və buraxılış sərhədləri](RELEASE-06-FINAL-READINESS.az.md).
+Bu mənbə **0.6.0-rc.1 lokal buraxılış namizədidir**, dəqiq paket versiyası `package.json`-dadır; son yayımlanmış mənbə versiyası **0.4.0** olaraq qalır. 25 dekabrda `a18079a7` kod ağacında Python və Tileset opt-in yolları daxil olmaqla **1003/1003 Node testi keçdi**, 0 fail/skip/cancelled. [Birləşdirilmiş sübut](HUMAN-TERRAIN-THIRD-MILESTONE.az.md). Bu fakt əvvəlki test saylarını əvəz edir, əlavə engine sınaqları bu saya yenidən toplanmır. İlk müstəqil istifadəçi, yeni Windows/macOS və remote CI namizəd sınağı hələ aparılmayıb. [Paket və buraxılış sərhədləri](RELEASE-06-FINAL-READINESS.az.md).
 
 ## Personaj və animasiya studiyası
 

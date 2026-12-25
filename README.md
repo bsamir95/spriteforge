@@ -24,7 +24,7 @@ Bring your own PNG or JPEG into [Reference Studio](#reference-studio).
 
 ## Reference Studio
 
-**0.6 candidate work (local, not published):** reviewed disconnected material regions, shared-color abstention, named material-mask relief planes, explicit harmonic-grid alternatives, and source-loss overlays improve conservative local editing. [Workflow completion evidence (AZ)](docs/REFERENCE-06-WORKFLOW-PRO.az.md). The [readiness evidence and remaining limitations (AZ)](docs/REFERENCE-06-GUIDED-READINESS.az.md) distinguish exact controlled restoration from automatic semantic reconstruction.
+**0.6.0-rc.1 candidate (local, not published):** reviewed disconnected material regions, shared-color abstention, named material-mask relief planes, explicit harmonic-grid alternatives, and source-loss overlays improve conservative local editing. [Workflow completion evidence (AZ)](docs/REFERENCE-06-WORKFLOW-PRO.az.md). The [readiness evidence and remaining limitations (AZ)](docs/REFERENCE-06-GUIDED-READINESS.az.md) distinguish exact controlled restoration from automatic semantic reconstruction.
 
 The five-stage Reference Studio landing shows up to three contextual suggested actions; all existing tools are accessible in the workflow stages or the searchable **All Reference Studio tools** catalog. [Measured simplification study (AZ)](docs/WORKFLOW-SIMPLIFICATION-PRO.az.md).
 
@@ -257,7 +257,7 @@ Local procedural workflows use no paid services or API keys. OpenAI, ComfyUI, an
 
 ## Development and checks
 
-This source is a **local development candidate for 0.6**, not a published release, npm registry package, or desktop installer. Its exact package version is recorded in `package.json`; a green local check does not authorize publication. [0.5.0 preview notes](docs/RELEASE-0.5.0.md) · [Latest published source preview: 0.4.0](docs/RELEASE-0.4.0.md) · [Support matrix and roadmap](docs/ROADMAP.md)
+This source is a **local 0.6.0-rc.1 release candidate**, not a published release, npm registry package, or desktop installer. Its exact package version is recorded in `package.json`; a green local check does not authorize publication. [0.5.0 preview notes](docs/RELEASE-0.5.0.md) · [Latest published source preview: 0.4.0](docs/RELEASE-0.4.0.md) · [Support matrix and roadmap](docs/ROADMAP.md)
 
 In a complete Git checkout, run `npm test` for engine, renderer, and transport tests with their tracked fixtures. In a curated source-preview extraction, use `npm run test:source` for its supported representative fixture suite instead. GitHub Actions is configured for Windows, macOS, and Linux with Node.js 24, plus a Chromium editor check on Linux. See [Contributing](CONTRIBUTING.md) for browser tests and packaging.
 
