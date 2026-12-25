@@ -1,0 +1,194 @@
+{
+  "source": "sample/scene-editable-closure-pro/evidence/field-selected.spriteforge",
+  "sourceSha256": "6084db2822753a81910c0da1bac10afa4cf2853dda644ea1931aaef77db738a7",
+  "beforeHash": "aec6d733c3a0b39a4e3e17e173ef44d49f572d84e8654b95f4df0289cc022e60",
+  "afterHash": "3eee37abf0dcb769e83ced8b1c9c1aabd299c75fbbb6563faa6deac2d9b4bbc3",
+  "size": [
+    384,
+    320
+  ],
+  "originalProps": 12,
+  "newProps": 9,
+  "changedPixels": 937,
+  "protectedAndExistingPixelsUnchanged": true,
+  "terrainPlayerCollisionUnchanged": true,
+  "sourceUnchanged": true,
+  "portableExact": true,
+  "seedReplayExact": true,
+  "memberSummary": {
+    "woodland-fern": {
+      "layers": 3,
+      "colors": [
+        "#28483d",
+        "#3e6548",
+        "#58804d",
+        "#79a15a",
+        "#a9bc72"
+      ],
+      "opaquePixels": 253
+    },
+    "meadow-tuft": {
+      "layers": 2,
+      "colors": [
+        "#28483d",
+        "#3e6548",
+        "#58804d",
+        "#79a15a",
+        "#a9bc72"
+      ],
+      "opaquePixels": 136
+    },
+    "woodland-wildflower": {
+      "layers": 3,
+      "colors": [
+        "#3e6548",
+        "#58804d",
+        "#79a15a",
+        "#b18b52",
+        "#e0b969",
+        "#f1d79a"
+      ],
+      "opaquePixels": 178
+    }
+  },
+  "zones": [
+    {
+      "name": "woodland-edge-north",
+      "target": 3,
+      "accepted": [
+        {
+          "name": "meadow-tuft",
+          "x": 362,
+          "y": 109,
+          "anchor": [
+            10,
+            14
+          ]
+        },
+        {
+          "name": "woodland-fern",
+          "x": 302,
+          "y": 65,
+          "anchor": [
+            12,
+            18
+          ]
+        },
+        {
+          "name": "meadow-tuft",
+          "x": 342,
+          "y": 101,
+          "anchor": [
+            10,
+            14
+          ]
+        }
+      ],
+      "rejected": {
+        "protected": 1,
+        "artOverlap": 4
+      }
+    },
+    {
+      "name": "woodland-edge-south",
+      "target": 3,
+      "accepted": [
+        {
+          "name": "woodland-fern",
+          "x": 59,
+          "y": 302,
+          "anchor": [
+            12,
+            18
+          ]
+        },
+        {
+          "name": "meadow-tuft",
+          "x": 18,
+          "y": 280,
+          "anchor": [
+            10,
+            14
+          ]
+        },
+        {
+          "name": "woodland-fern",
+          "x": 13,
+          "y": 253,
+          "anchor": [
+            12,
+            18
+          ]
+        }
+      ],
+      "rejected": {}
+    },
+    {
+      "name": "path-verge",
+      "target": 3,
+      "accepted": [
+        {
+          "name": "woodland-wildflower",
+          "x": 224,
+          "y": 228,
+          "anchor": [
+            10,
+            18
+          ]
+        },
+        {
+          "name": "woodland-wildflower",
+          "x": 246,
+          "y": 250,
+          "anchor": [
+            10,
+            18
+          ]
+        },
+        {
+          "name": "meadow-tuft",
+          "x": 265,
+          "y": 284,
+          "anchor": [
+            10,
+            14
+          ]
+        }
+      ],
+      "rejected": {
+        "protected": 10,
+        "zone": 2
+      }
+    },
+    {
+      "name": "open-quiet-clearing",
+      "target": 0,
+      "accepted": [],
+      "rejected": {}
+    }
+  ],
+  "engine": {
+    "godot": {
+      "manifestUnchangedExceptProps": true,
+      "baselineEntries": 223,
+      "outputEntries": 232,
+      "json": [
+        "tileset.json",
+        "map.json",
+        "scene.json"
+      ],
+      "runtimeExecuted": false
+    },
+    "phaser": {
+      "manifestUnchangedExceptProps": true,
+      "baselineEntries": 222,
+      "outputEntries": 231,
+      "json": [
+        "assets/scene.json",
+        "assets/tileset.json",
+        "assets/map.json"
+      ],
+      "runtimeExecuted": false
+    }
+  }
+}

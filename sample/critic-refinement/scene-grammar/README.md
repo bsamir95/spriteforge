@@ -1,0 +1,8 @@
+# Willow Market — səhnə qrammatikası pilotu
+
+Bu, müstəqil runtime və ya yeni fırça deyil. `recipe.json` istifadəçi tərəfindən redaktə oluna bilən, mənbə hash-i ilə bağlanmış səhnə zonalarıdır. Zonada icazəli xanalar, fırça xətti, radius, üzv ailəsi, maksimum sıxlıq/say, minimum ara məsafə və seed göstərilir. Sakit zona heç vaxt doldurulmur. Mənbə səhnə, xəritə, oyunçu, əkin qarşılıqlı əlaqəsi və əvvəlki obyektlər qorunur.
+
+- Qrammatika hər zona üçün mövcud SDK `scene.prop_brush.preview` çağırışından real səhnə draft-ı yaradır. Yalnız şəffaflıq maskası ilə təsdiqlənmiş namizədlər qəbul edilir; mövcud obyekt və collision piksel izləri, yol xanası və 8px sərhəd, spawn, əkin və ayrıca qorunan xanalar istisna olunur.
+- Material və rəng uyğunlaşdırması üç əvvəlcədən çəkilmiş native, qatlı undergrowth arxivinin nüsxəsində mövcud `palette.map_layers` vasitəsilə açıq rəng xəritəsi ilə aparılır; dəyişməz alpha silueti, 1× ölçü və aktiv layihə palitrası yoxlanılır. Yeni rəsm və təkrar generator yoxdur.
+- Mənbə və JSON resepti ilə təkrar icra mümkündür: `node scripts/critic-refinement/scene-grammar.js`. `proof.json` faktiki yerləşdirmə və qorunma sübutudur; `comparison.png` solda öncə, sağda sonra eyni 1× kadrdır. Portable layihə və Godot/Phaser ZIP real yaddaşda yaradılıb yoxlanılır, iri təkrar arxivlər saxlanılmır.
+- Planlama statik binary tilemap və dekorativ props üçündür. Bütün oyun xəritələrinə aid ümumi kompozisiya öyrənməsi, continuous path overlay və carry zonalarının avtomatik qorunması deyil; bu rejimlər üçün pilot fail-closed davranır. Engine export fayllarının daxili məzmunu yoxlanıb, engine runtime bu pilotda işə salınmayıb. Premium təsdiqi və bədii bal verilmir.

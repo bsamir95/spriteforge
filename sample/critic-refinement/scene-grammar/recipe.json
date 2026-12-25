@@ -1,0 +1,362 @@
+{
+  "version": 1,
+  "source": "sample/scene-editable-closure-pro/evidence/field-selected.spriteforge",
+  "sourceSha256": "6084db2822753a81910c0da1bac10afa4cf2853dda644ea1931aaef77db738a7",
+  "sceneId": "846cd26d-038",
+  "sourceRenderSha256": "aec6d733c3a0b39a4e3e17e173ef44d49f572d84e8654b95f4df0289cc022e60",
+  "assetDirectory": "sample/asset-production-pro/pilot12-undergrowth",
+  "paletteMap": {
+    "#365b43": "#28483d",
+    "#45694b": "#3e6548",
+    "#506f4f": "#3e6548",
+    "#5b7d50": "#58804d",
+    "#7c9765": "#79a15a",
+    "#9bb278": "#a9bc72",
+    "#7d7c58": "#58804d",
+    "#b49b57": "#b18b52",
+    "#d2b86d": "#e0b969",
+    "#e7cd89": "#f1d79a"
+  },
+  "members": [
+    {
+      "name": "woodland-fern",
+      "anchor": [
+        12,
+        18
+      ]
+    },
+    {
+      "name": "meadow-tuft",
+      "anchor": [
+        10,
+        14
+      ]
+    },
+    {
+      "name": "woodland-wildflower",
+      "anchor": [
+        10,
+        18
+      ]
+    }
+  ],
+  "allowedTerrain": [
+    "0"
+  ],
+  "pathPadding": 8,
+  "quietCells": [
+    [
+      1,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      6,
+      0
+    ],
+    [
+      7,
+      0
+    ],
+    [
+      8,
+      0
+    ],
+    [
+      5,
+      8
+    ],
+    [
+      6,
+      8
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      5,
+      9
+    ],
+    [
+      6,
+      9
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      3,
+      9
+    ]
+  ],
+  "protectedCells": [
+    [
+      2,
+      4
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      3,
+      3
+    ]
+  ],
+  "zones": [
+    {
+      "name": "woodland-edge-north",
+      "cells": [
+        [
+          9,
+          1
+        ],
+        [
+          10,
+          1
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          11,
+          3
+        ]
+      ],
+      "members": [
+        "woodland-fern",
+        "meadow-tuft"
+      ],
+      "points": [
+        [
+          311,
+          67
+        ],
+        [
+          318,
+          84
+        ],
+        [
+          328,
+          94
+        ],
+        [
+          371,
+          96
+        ]
+      ],
+      "radius": 16,
+      "minSpacing": 19,
+      "maxCount": 3,
+      "density": 0.38,
+      "seed": 391,
+      "maxPerMember": 2
+    },
+    {
+      "name": "woodland-edge-south",
+      "cells": [
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          9
+        ]
+      ],
+      "members": [
+        "woodland-fern",
+        "meadow-tuft"
+      ],
+      "points": [
+        [
+          12,
+          220
+        ],
+        [
+          15,
+          249
+        ],
+        [
+          31,
+          284
+        ],
+        [
+          58,
+          300
+        ]
+      ],
+      "radius": 18,
+      "minSpacing": 26,
+      "maxCount": 3,
+      "density": 0.43,
+      "seed": 81
+    },
+    {
+      "name": "path-verge",
+      "cells": [
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          11,
+          4
+        ]
+      ],
+      "members": [
+        "meadow-tuft",
+        "woodland-wildflower"
+      ],
+      "points": [
+        [
+          220,
+          205
+        ],
+        [
+          241,
+          241
+        ],
+        [
+          261,
+          278
+        ],
+        [
+          366,
+          132
+        ]
+      ],
+      "radius": 18,
+      "minSpacing": 30,
+      "maxCount": 3,
+      "density": 0.43,
+      "seed": 220
+    },
+    {
+      "name": "open-quiet-clearing",
+      "cells": [
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "members": [],
+      "points": [],
+      "radius": 1,
+      "minSpacing": 1,
+      "maxCount": 0,
+      "density": 0,
+      "seed": 0
+    }
+  ]
+}

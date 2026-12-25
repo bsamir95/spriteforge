@@ -6,8 +6,9 @@ import {resolve,join,dirname} from 'node:path'
 import {once} from 'node:events'
 import {unzipSync} from 'fflate'
 import {chromium} from 'playwright'
-const [beforeZip,afterZip,target]=process.argv.slice(2)
-assert.ok(beforeZip&&afterZip&&target)
+const [beforeZip,afterZip,target,mode]=process.argv.slice(2)
+assert.ok(beforeZip&&afterZip&&target&&[undefined,'--decorative-additions'].includes(mode))
+const decorations=mode==='--decorative-additions'
 const out=resolve(target)
 await mkdir(out,{recursive:true})
 const temp=await mkdtemp(join(tmpdir(),'sf-native-quality-phaser-'))
@@ -39,12 +40,18 @@ try{
    await page.keyboard.down('ArrowRight');await page.waitForTimeout(700);await page.keyboard.up('ArrowRight');await page.waitForTimeout(100)
    const end=await state();assert.equal(errors.length,0,errors.join('\n'))
    const dx=end.x-s.x
-   results[name]={initial:s,motion:{dx,dy:end.y-s.y,clip:end.player?.clip,facing:end.player?.facing},errors}
+   results[name]={manifest,initial:s,motion:{dx,dy:end.y-s.y,clip:end.player?.clip,facing:end.player?.facing},errors}
   }finally{if(page)await page.close();server.kill();if(server.exitCode===null)await once(server,'exit')}
  }
- for(const k of ['world','cells','props','blocks','field'])assert.deepEqual(results.before.initial[k],results.after.initial[k],k+' changed')
+ for(const k of ['world','cells','blocks','field'])assert.deepEqual(results.before.initial[k],results.after.initial[k],k+' changed')
+ if(decorations){
+  const n=results.before.initial.props.length
+  assert.ok(results.after.initial.props.length>n)
+  assert.deepEqual(results.after.initial.props.slice(0,n),results.before.initial.props)
+  for(const p of results.after.manifest.props.slice(n))assert.ok(!p.collision&&(!p.collisionFootprints||!p.collisionFootprints.length),'decorative prop must not change collision')
+ }else assert.deepEqual(results.before.initial.props,results.after.initial.props,'props changed')
  assert.equal(results.before.motion.dx>0,results.after.motion.dx>0,'movement behavior changed')
  assert.ok(Math.abs(results.before.motion.dx-results.after.motion.dx)<3,'movement difference exceeds browser timing tolerance')
- const report={engine:'Phaser 4.0.0',before:{motion:results.before.motion,props:results.before.initial.props.length,totalCells:results.before.initial.cells.length},after:{motion:results.after.motion,props:results.after.initial.props.length,totalCells:results.after.initial.cells.length},sameTerrainCollisionAndProps:true,realBrowser:true,errors:0,scope:'Actual exported scene startup + right-key movement parity; not comprehensive gameplay.'}
+ const report={engine:'Phaser 4.0.0',before:{motion:results.before.motion,props:results.before.initial.props.length,totalCells:results.before.initial.cells.length},after:{motion:results.after.motion,props:results.after.initial.props.length,totalCells:results.after.initial.cells.length},...(decorations?{sameTerrainCollisionAndOriginalProps:true,decorativeProps:results.after.initial.props.length-results.before.initial.props.length}:{sameTerrainCollisionAndProps:true}),realBrowser:true,errors:0,scope:'Actual exported scene startup + right-key movement parity; not comprehensive gameplay.'}
  await writeFile(join(out,'phaser-proof.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report))
 }finally{await browser?.close();await rm(temp,{recursive:true,force:true})}

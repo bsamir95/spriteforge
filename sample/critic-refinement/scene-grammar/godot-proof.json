@@ -1,0 +1,30 @@
+{
+  "before": {
+    "blockers": 17,
+    "move": [
+      14.9997711181641,
+      0.0
+    ],
+    "moveFrames": 90,
+    "propCollision": true,
+    "props": 12,
+    "walkProjectionY": 0.5,
+    "walkSpeed": 10.0
+  },
+  "after": {
+    "blockers": 17,
+    "move": [
+      14.9997711181641,
+      0.0
+    ],
+    "moveFrames": 90,
+    "propCollision": true,
+    "props": 21,
+    "walkProjectionY": 0.5,
+    "walkSpeed": 10.0
+  },
+  "engine": "Godot 4.8",
+  "sameMovementAndCollision": true,
+  "decorativeProps": 9,
+  "scope": "Actual speed-aware runtime motion and one prop collision; not full gameplay verification."
+}
