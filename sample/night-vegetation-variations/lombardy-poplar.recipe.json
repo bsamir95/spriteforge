@@ -1,0 +1,65 @@
+{
+  "format": "spriteforge.modular-assembly.recipe.v1",
+  "projectId": "a13b76e0-c1a",
+  "recipe": {
+    "name": "River poplar · tall narrow crown",
+    "width": 64,
+    "height": 90,
+    "category": "Nature props",
+    "pivot": [
+      32,
+      81
+    ],
+    "collision": {
+      "x": 27,
+      "y": 75,
+      "width": 11,
+      "height": 6
+    },
+    "parts": [
+      {
+        "sourceAssetId": "6d8d5ab7-ea0",
+        "layerIds": [
+          "b39b5e14-774"
+        ],
+        "x": 32,
+        "y": 81,
+        "sourceAnchor": [
+          15,
+          7
+        ],
+        "name": "soil-shadow"
+      },
+      {
+        "sourceAssetId": "553812dc-6e7",
+        "layerIds": [
+          "b137517d-6e1"
+        ],
+        "x": 32,
+        "y": 81,
+        "sourceAnchor": [
+          10,
+          50
+        ],
+        "name": "slim-root"
+      },
+      {
+        "sourceAssetId": "9156857f-9d7",
+        "layerIds": [
+          "fd77f553-7cb",
+          "2005cf4f-c4f"
+        ],
+        "attachment": {
+          "parentPart": 1,
+          "parentSocket": "crown",
+          "socket": "bough"
+        },
+        "name": "poplar-crown"
+      }
+    ],
+    "contactGuard": {
+      "radius": 3,
+      "minPixels": 2
+    }
+  }
+}

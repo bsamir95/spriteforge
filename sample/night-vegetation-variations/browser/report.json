@@ -1,0 +1,73 @@
+{
+  "surfaces": [
+    {
+      "viewportWidth": 1440,
+      "locale": "en",
+      "registrationByPixelClick": true,
+      "sourceUnchanged": true,
+      "compatibleSockets": true,
+      "exactSdkPixels": true,
+      "resolvedOrigin": [
+        20,
+        6
+      ],
+      "parentOrderAndRemovalProtected": true,
+      "recipeDownloadReplay": true,
+      "oneUndo": true,
+      "noHorizontalOverflow": true,
+      "contactGuardRoundTrip": true,
+      "insufficientContactRejectedInUi": true,
+      "contacts": [
+        {
+          "partIndex": 1,
+          "parentPart": 0,
+          "target": [
+            36,
+            22
+          ],
+          "contactPixels": 14,
+          "parentPixels": 14,
+          "childPixels": 14,
+          "overlapPixels": 7,
+          "minPixels": 2,
+          "radius": 3
+        }
+      ]
+    },
+    {
+      "viewportWidth": 390,
+      "locale": "az",
+      "registrationByPixelClick": true,
+      "sourceUnchanged": true,
+      "compatibleSockets": true,
+      "exactSdkPixels": true,
+      "resolvedOrigin": [
+        20,
+        6
+      ],
+      "parentOrderAndRemovalProtected": true,
+      "recipeDownloadReplay": true,
+      "oneUndo": true,
+      "noHorizontalOverflow": true,
+      "contactGuardRoundTrip": true,
+      "insufficientContactRejectedInUi": true,
+      "contacts": [
+        {
+          "partIndex": 1,
+          "parentPart": 0,
+          "target": [
+            36,
+            22
+          ],
+          "contactPixels": 14,
+          "parentPixels": 14,
+          "childPixels": 14,
+          "overlapPixels": 7,
+          "minPixels": 2,
+          "radius": 3
+        }
+      ]
+    }
+  ],
+  "contactGuard": true
+}

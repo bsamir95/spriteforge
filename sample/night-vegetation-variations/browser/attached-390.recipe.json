@@ -1,0 +1,45 @@
+{
+  "format": "spriteforge.modular-assembly.recipe.v1",
+  "projectId": "woodland",
+  "recipe": {
+    "name": "Attached house 390",
+    "width": 72,
+    "height": 64,
+    "category": "Props",
+    "pivot": [
+      36,
+      64
+    ],
+    "parts": [
+      {
+        "sourceAssetId": "7517e64c-d96",
+        "layerIds": [
+          "ed03a96b-f18"
+        ],
+        "x": 12,
+        "y": 18,
+        "sourceAnchor": [
+          0,
+          0
+        ],
+        "name": "Wall"
+      },
+      {
+        "sourceAssetId": "5f8f230c-af6",
+        "layerIds": [
+          "718eaabf-8a6"
+        ],
+        "attachment": {
+          "parentPart": 0,
+          "parentSocket": "top",
+          "socket": "base"
+        },
+        "name": "Roof"
+      }
+    ],
+    "contactGuard": {
+      "radius": 3,
+      "minPixels": 2
+    }
+  }
+}

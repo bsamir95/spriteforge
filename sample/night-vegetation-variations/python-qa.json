@@ -1,0 +1,49 @@
+{
+  "scope": "independent raster QA only, not artistic assessment",
+  "assets": [
+    {
+      "slug": "weeping-willow",
+      "binaryAlpha": true,
+      "paletteExact": true,
+      "structureComponents4": 1,
+      "opaqueStructure": 2219,
+      "groundAnchorNearSupportPixels": 51,
+      "collisionFootprintOpaquePixels": 90,
+      "guardedJoints": 5,
+      "allDeclaredJointMetricsExact": true
+    },
+    {
+      "slug": "lombardy-poplar",
+      "binaryAlpha": true,
+      "paletteExact": true,
+      "structureComponents4": 1,
+      "opaqueStructure": 1131,
+      "groundAnchorNearSupportPixels": 63,
+      "collisionFootprintOpaquePixels": 56,
+      "guardedJoints": 1,
+      "allDeclaredJointMetricsExact": true
+    },
+    {
+      "slug": "storm-snag",
+      "binaryAlpha": true,
+      "paletteExact": true,
+      "structureComponents4": 1,
+      "opaqueStructure": 776,
+      "groundAnchorNearSupportPixels": 54,
+      "collisionFootprintOpaquePixels": 98,
+      "guardedJoints": 3,
+      "allDeclaredJointMetricsExact": true
+    },
+    {
+      "slug": "wind-shaped-poplar",
+      "binaryAlpha": true,
+      "paletteExact": true,
+      "structureComponents4": 1,
+      "opaqueStructure": 1379,
+      "groundAnchorNearSupportPixels": 63,
+      "collisionFootprintOpaquePixels": 56,
+      "guardedJoints": 3,
+      "allDeclaredJointMetricsExact": true
+    }
+  ]
+}
