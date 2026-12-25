@@ -362,3 +362,9 @@ Detail-preservation sonrası real Python+Chromium full regression: 899 test / 89
 
 ### 2026-12-25 — quiet terrain reuse audit
 Əvvəlki Pilot10-un altı editable native 32px tile-ı real SDK restore, eyni Willow grid, iki mövcud distribution variantı, 256→47 mask, 420 seam pair/0, replay exact, source scene/profile untouched. 0% current canonical palette, pure grass contrast 3,44%→0,42/0,33% amma 64px duplicate 21,88%→28,13/53,13%; rev7 vizual üstün, yeni generator təkrarlanmadı, transfer rejected. Generic authored rev4 metadata stone/grass, soil gameplay/collision iddia edilmir. Bax sample/style-terrain-reuse-pilot/README.az.md.
+
+### 2026-12-25 — selective existing contour (source-only)
+Reviewed upper-left shingle path native editable 52×56 well: 15 namizəd, 14 #342a32→#633e49, isolated 1 abstain; source/alpha/other layers/metadata/undo/reopen exact, actual existing scene raster 14 pixel substitution only (no engine run). Python geometry + JS independent proposal, existing SDK workflow. Copper can ambiguous ownership abstain. Vizual warmer rim, subtle; no premium/reward. Bax sample/python-selective-outline/README.az.md.
+
+### Temporal hysteresis — yeni avtomatik düzəlişdən imtina
+Read-only actual SDK + mövcud Python diaqnostika: V5 Orchard worker 520/520 native rigid layers match; 96 composite triplet actual clip order (idle/walk/run/water) 1654 ordinary RGB A-B-A, 0 isolated/strict, 0 author palette outside. 480 registered layer triplet 0 ordinary/isolated/strict. Right fish cast 14 ordinary, 0 isolated/strict, unlocked palette advisory 1858 visible pixels outside project palette. Source archive və workspace revision unchanged. Əvvəlki controlled 1px flicker testi mövcuddur. Təbii sabit layer qüsuru sübut olunmadığı üçün temporal repair əlavə edilmir; hərəkəti süni dondurmamaq, gələcək real reviewed problem əsasında işləmək lazımdır.
