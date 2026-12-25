@@ -1,13 +1,16 @@
 // Pure logical footprint geometry. No raster, projection, style or engine
 // dependency: renderers convert these integer cell coordinates at native scale.
 import { z } from 'zod'
+import { BUILDING_ROOF_FORMS, BUILDING_ROOF_COVERS } from './building-architecture.js'
 const sideMax=8
 const integer=(lo,hi)=>z.int().min(lo).max(hi)
 const roomId=z.string().regex(/^[A-Za-z0-9_-]{1,64}$/).refine(v=>v!=='__proto__','Reserved room ID')
 export const buildingRoomSchema=z.strictObject({
   id:roomId,x:integer(0,sideMax-1),y:integer(0,sideMax-1),
   width:integer(1,sideMax),height:integer(1,sideMax),
-  roof:z.enum(['gable-x','gable-y','hip','shed','flat']),
+  roof:z.enum(BUILDING_ROOF_FORMS),
+  roofCover:z.enum(BUILDING_ROOF_COVERS).optional(),
+  facade:z.enum(['timber','plaster','stone']).optional(),
   kind:z.enum(['room','porch','terrace']).default('room'),
   wallHeight:integer(12,48).default(34)
 })
@@ -78,11 +81,14 @@ export function normalizeBuildingPlan(input){
   for(const room of rooms){
     requirePlan(!names.has(room.id),'Duplicate building room ID')
     names.add(room.id)
+    requirePlan(room.kind!=='terrace'||!room.roofCover,'Terrace has no roof covering')
+    requirePlan(room.kind==='room'||!room.facade,'Facade material requires an enclosed room')
     requirePlan(room.x+room.width<=width&&room.y+room.height<=height,'Building room extends outside the footprint canvas')
     for(let y=room.y;y<room.y+room.height;y++)for(let x=room.x;x<room.x+room.width;x++){
       const i=y*width+x
       requirePlan(occupied[i]===null,'Building rooms overlap; use adjoining rectangles with unambiguous roof ownership')
-      occupied[i]={x,y,roomId:room.id,kind:room.kind,wallHeight:room.wallHeight,roof:room.roof}
+      occupied[i]={x,y,roomId:room.id,kind:room.kind,wallHeight:room.wallHeight,roof:room.roof,
+        ...(room.roofCover?{roofCover:room.roofCover}:{}),...(room.facade?{facade:room.facade}:{})}
     }
   }
   const cells=occupied.filter(Boolean)
