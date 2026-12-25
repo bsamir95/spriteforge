@@ -1,0 +1,41 @@
+{
+  "scope": "actual authored Run projection only; no automatic inference",
+  "rigidLinksAcrossPhysicalFrames": 112,
+  "posePointsExact": 1024,
+  "projectedLengthCandidatesWithRigidAuthoredLinks": 66,
+  "max3dError": 1.7763568394002505e-15,
+  "perDirection": [
+    {
+      "direction": "down",
+      "projectionCandidates": 10
+    },
+    {
+      "direction": "down-right",
+      "projectionCandidates": 3
+    },
+    {
+      "direction": "right",
+      "projectionCandidates": 4
+    },
+    {
+      "direction": "up-right",
+      "projectionCandidates": 11
+    },
+    {
+      "direction": "up",
+      "projectionCandidates": 20
+    },
+    {
+      "direction": "up-left",
+      "projectionCandidates": 11
+    },
+    {
+      "direction": "left",
+      "projectionCandidates": 4
+    },
+    {
+      "direction": "down-left",
+      "projectionCandidates": 3
+    }
+  ]
+}
