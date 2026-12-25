@@ -1,0 +1,310 @@
+{
+  "base": "46fd7073e42947f581e13d8acfb34f7f2f6e09ea",
+  "scope": "Independent agent generated user-style queries and preferred reviewed tool before evaluation; frozen prior to change. Not general language recognition.",
+  "rows": [
+    {
+      "query": "bring saved action clips plus their drawn objects onto this rig",
+      "expected": [
+        "timeline.preview_motion_pack"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "əlindəki əşya ilə birlikdə köhnə hərəkətləri bu skeletə daşı",
+      "expected": [
+        "timeline.preview_motion_pack"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "eyni skeletin qaçış və hoppanma paketini yeni personaja keçir",
+      "expected": [
+        "timeline.preview_motion_pack"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "preview compatible walk cycle on a new rig",
+      "expected": [
+        "timeline.preview_clip_motion"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "find broken anatomy across this animation",
+      "expected": [
+        "quality.audit_animation"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "gəzərkən ayaqların sürüşməsini yoxla",
+      "expected": [
+        "quality.audit_animation"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "show movement in the deep river water",
+      "expected": [
+        "terrain.world.motion_preview"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "xəritədə gölün suyunu hərəkətə gətir",
+      "expected": [
+        "terrain.world.motion_preview"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "Godot demo with animated water",
+      "expected": [
+        "terrain.world.motion_godot_export"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "check gaps between tiles",
+      "expected": [
+        "autotile.validate_tileset"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "fərqli formalı damla ferma evi qur",
+      "expected": [
+        "building_constructor.preview"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "preview a modular barn footprint",
+      "expected": [
+        "building_constructor.preview"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "draw my own curved pixel outline",
+      "expected": [
+        "draw.native_path_preview"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "sıfırdan öz daşımı çəkim",
+      "expected": [
+        "asset.create"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "inspect whether the sprite uses our project colors and size",
+      "expected": [
+        "reference_style.fit"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "referansın rəng və çalarlarını layihənin üslubuna çevir",
+      "expected": [
+        "reference_style.adapt_preview"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "find a smaller palette for this strip of animation",
+      "expected": [
+        "pixel_refinement.palette_preview"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "böyüdülmüş piksel şəklini orijinal tor ölçüsünə qaytar",
+      "expected": [
+        "pixel_refinement.grid_inspect"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "repair approximate grid from uneven enlarged pixels",
+      "expected": [
+        "pixel_refinement.approx_grid_preview"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "split marked wood and metal from a flat image",
+      "expected": [
+        "material_regions.preview"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "görünən yastı səthi düzbucaqlıya aç",
+      "expected": [
+        "reference_rectify.preview"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "save a selected editable project with everything it references",
+      "expected": [
+        "project.export_file"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "xəritəni personajla oynana bilən səhnə kimi ixrac et",
+      "expected": [
+        "scene.stage.export"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "compare style consistency of the whole asset pack",
+      "expected": [
+        "quality.review_style_pack"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "train a diffusion model by scraping Pinterest",
+      "expected": [],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "recover the invisible back of a sprite automatically",
+      "expected": [],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "create arbitrary photorealistic 3d meshes",
+      "expected": [],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "read a Godot scene and automatically sync all edits back",
+      "expected": [],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "write me a multiplayer network server from scratch",
+      "expected": [],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "müəlliflik hüququ ilə qorunan oyunun musiqisini eynilə çək",
+      "expected": [],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "tək bir şəkildən gizli tərəflərin həqiqi formasını avtomatik tap",
+      "expected": [],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "export a fully verified Unity animation controller from any character",
+      "expected": [],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    }
+  ]
+}

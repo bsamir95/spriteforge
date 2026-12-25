@@ -1,0 +1,231 @@
+{
+  "base": "46fd7073e42947f581e13d8acfb34f7f2f6e09ea",
+  "scope": "Task phrases measured before implementation; expected reviewed route/read/preview, not semantic execution. Empty expected denotes no registry path for recovering workspace SQLite from MCP.",
+  "rows": [
+    {
+      "query": "transfer action sprites with prop cels",
+      "expected": [
+        "timeline.preview_motion_pack"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "copy animation with artwork",
+      "expected": [
+        "timeline.preview_motion_pack"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "reuse fishing animation",
+      "expected": [
+        "timeline.preview_motion_pack"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "balıq tutma animasiyasını köçür",
+      "expected": [
+        "timeline.preview_motion_pack"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "su animasiyası",
+      "expected": [
+        "terrain.world.motion_preview",
+        "terrain.world.motion_atlas_preview"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "animate map water",
+      "expected": [
+        "terrain.world.motion_preview",
+        "terrain.world.motion_atlas_preview"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "animate a river on a map",
+      "expected": [
+        "terrain.world.motion_preview",
+        "terrain.world.motion_atlas_preview"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "build a house",
+      "expected": [
+        "building_constructor.preview"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "draw a cottage",
+      "expected": [
+        "draw.native_path_preview",
+        "building_constructor.preview"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "draw an original tree",
+      "expected": [
+        "draw.native_path_preview"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "create editable native prop",
+      "expected": [
+        "asset.create",
+        "draw.native_path_preview"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "export editable asset with dependencies",
+      "expected": [
+        "project.export_file"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "export game-ready scene",
+      "expected": [
+        "scene.stage.preview",
+        "scene.stage.export"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "recover project backup",
+      "expected": [],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "material style match",
+      "expected": [
+        "reference_style.adapt_preview",
+        "reference_style.fit"
+      ],
+      "baseline": {
+        "total": 2,
+        "top": [
+          "reference_style.preview",
+          "reference_style.adapt_apply"
+        ]
+      }
+    },
+    {
+      "query": "match my palette",
+      "expected": [
+        "reference_style.fit",
+        "reference_style.adapt_preview"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "şəkili üsluba uyğunlaşdır",
+      "expected": [
+        "reference_style.adapt_preview",
+        "reference_style.fit"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "reduce colors",
+      "expected": [
+        "pixel_refinement.palette_preview"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    },
+    {
+      "query": "remove isolated pixels",
+      "expected": [
+        "pixel_refinement.diagnostic_inspect",
+        "pixel_refinement.diagnostic_preview"
+      ],
+      "baseline": {
+        "total": 1,
+        "top": [
+          "image.cleanup"
+        ]
+      }
+    },
+    {
+      "query": "copy motion pack",
+      "expected": [
+        "timeline.preview_motion_pack"
+      ],
+      "baseline": {
+        "total": 1,
+        "top": [
+          "timeline.apply_motion_pack"
+        ]
+      }
+    },
+    {
+      "query": "remove flicker",
+      "expected": [
+        "quality.audit_animation"
+      ],
+      "baseline": {
+        "total": 0,
+        "top": []
+      }
+    }
+  ]
+}
