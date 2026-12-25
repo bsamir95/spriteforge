@@ -1,0 +1,67 @@
+{
+  "beforeSha256": "bc1d546023aaeef0f4cea4f154aaaafb37d461edb3ca1bc5fb3ea28fdda17c43",
+  "candidateSha256": "091836ccff2ac870f22245b3e4395bd94035263bb811eed7f6831170462f4c3c",
+  "exactRoundTrip": true,
+  "anchor": [
+    0.5,
+    0.875
+  ],
+  "collision": {
+    "x": 27,
+    "y": 61,
+    "width": 11,
+    "height": 10
+  },
+  "layerCount": 5,
+  "nativeOnly": true,
+  "baseline": {
+    "width": 64,
+    "height": 80,
+    "opaque": 2461,
+    "bounds": [
+      3,
+      4,
+      61,
+      74
+    ],
+    "contactPixels": 100,
+    "colors": {
+      "#342a32": 294,
+      "#58804d": 674,
+      "#28483d": 568,
+      "#3e6548": 435,
+      "#79a15a": 276,
+      "#a9bc72": 22,
+      "#896047": 44,
+      "#b47b52": 36,
+      "#694936": 79,
+      "#503c42": 27,
+      "#d9a36a": 6
+    }
+  },
+  "candidate": {
+    "width": 64,
+    "height": 80,
+    "opaque": 2266,
+    "bounds": [
+      2,
+      5,
+      61,
+      74
+    ],
+    "contactPixels": 107,
+    "colors": {
+      "#28483d": 436,
+      "#3e6548": 436,
+      "#58804d": 693,
+      "#79a15a": 326,
+      "#a9bc72": 27,
+      "#896047": 45,
+      "#b47b52": 52,
+      "#342a32": 120,
+      "#694936": 107,
+      "#d9a36a": 5,
+      "#503c42": 19
+    }
+  }
+}
