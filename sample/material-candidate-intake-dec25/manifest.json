@@ -1,0 +1,339 @@
+{
+  "policy": "New CC0 source intake, reviewed candidate native regions. No model fitting, reward, blind test promotion or production deployment. Previous 7 author domains excluded, exact RGBA duplicate check vs old 68 only; near-duplicate/independent second review remains pending. Wonki authored as CC0 no gen AI but partial alpha and edge artifacts quarantine. No ceramic label yet. No 8.5 art score implied.",
+  "retrievalDate": "2026-12-25",
+  "sources": {
+    "crumpaloo": {
+      "author": "Crumpaloo",
+      "page": "https://crumpaloo.itch.io/gagw",
+      "file": "crumpaloo-RPG-V1.0.png",
+      "originalListedName": "RPG V1.0.png",
+      "license": "CC0-1.0",
+      "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseEvidence": "Creator page CC0 link and CC0 metadata; creator explicitly indicates no generative AI used.",
+      "expectedSHA": "ef4f65f3971fa32dcb0c77ce53917e5da986e998ec8474f33b2dbbbf0eff6a51",
+      "scale": 1,
+      "bytes": 36241,
+      "originalWH": [
+        347,
+        309
+      ],
+      "partialAlphaOriginal": 0,
+      "exactRecoveryDifferentPixels": 0,
+      "nativeWH": [
+        347,
+        309
+      ],
+      "partialAlphaNative": 0
+    },
+    "wonki": {
+      "author": "Wonki Son",
+      "page": "https://wonki-son.itch.io/free-top-down-rocks-packs",
+      "file": "wonki-gray.png",
+      "originalListedName": "gray.png",
+      "license": "CC0-1.0",
+      "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseEvidence": "Creator page says Complete CC0; creator metadata says no generative AI. Native raster has partial-alpha and color artefacts, quarantined from training.",
+      "expectedSHA": "d0ea10d7e43c3b9f09eb1d85bcd7f8894b818399378253585b23b2c7f0c4c7e6",
+      "scale": 4,
+      "bytes": 95523,
+      "originalWH": [
+        1408,
+        960
+      ],
+      "partialAlphaOriginal": 99712,
+      "exactRecoveryDifferentPixels": 0,
+      "nativeWH": [
+        352,
+        240
+      ],
+      "partialAlphaNative": 6232
+    },
+    "newc42": {
+      "author": "Newc42",
+      "page": "https://newc-42.itch.io/medieval-fantasy-16-x-16-pixel-art-items",
+      "file": "newc42-items.png",
+      "originalListedName": "Normal .png file",
+      "license": "CC0-1.0",
+      "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenseEvidence": "Creator page directly links CC0; CC0 metadata and no generative AI. Creator identifies palette Nanner Pancakes.",
+      "expectedSHA": "269011c5cb34402db964c1e58ea3088e15cac9520b9973a9ee26762ce424c509",
+      "scale": 1,
+      "bytes": 7804,
+      "originalWH": [
+        176,
+        112
+      ],
+      "partialAlphaOriginal": 26,
+      "exactRecoveryDifferentPixels": 0,
+      "nativeWH": [
+        176,
+        112
+      ],
+      "partialAlphaNative": 26
+    }
+  },
+  "examples": [
+    {
+      "id": "crumpaloo-wizard-hat",
+      "authorDomain": "crumpaloo",
+      "family": "crumpaloo/wizard-hat",
+      "source": "crumpaloo-RPG-V1.0.png",
+      "sourceBoxXYXY": [
+        226,
+        51,
+        243,
+        68
+      ],
+      "material": "cloth",
+      "nativeWidth": 17,
+      "nativeHeight": 17,
+      "labeledOpaque": 92,
+      "unknownOpaque": 59,
+      "partialAlphaUnknown": 0,
+      "unknownPolicy": "unlabeled and all partial alpha excluded, never counted as correctly labeled",
+      "maskMethod": "manual polygon and local reviewed colors",
+      "reviewNote": "Purple pointed wizard hat cloth body; white trim and black outline remain unknown.",
+      "image": "examples/crumpaloo-wizard-hat.png",
+      "mask": "masks/crumpaloo-wizard-hat.png",
+      "pngSha256": "784430d780be5f4134dc76052875c5934c1d105c8f974adb7b82385c95d4bb80",
+      "rgbaSha256": "2c1cb38a08b92801664467ad1d4742e1af3a698ea56778b525f4cb9340d6128b",
+      "maskSha256": "75949e22fcc8cbeb67882f95876bc5524817bde69a75420e6b5930381441b524",
+      "split": "train-candidate-only-unpromoted"
+    },
+    {
+      "id": "crumpaloo-metal-ingot",
+      "authorDomain": "crumpaloo",
+      "family": "crumpaloo/metal-ingot",
+      "source": "crumpaloo-RPG-V1.0.png",
+      "sourceBoxXYXY": [
+        105,
+        103,
+        122,
+        120
+      ],
+      "material": "metal",
+      "nativeWidth": 17,
+      "nativeHeight": 17,
+      "labeledOpaque": 72,
+      "unknownOpaque": 38,
+      "partialAlphaUnknown": 0,
+      "unknownPolicy": "unlabeled and all partial alpha excluded, never counted as correctly labeled",
+      "maskMethod": "manual polygon and local reviewed colors",
+      "reviewNote": "Rectangular metal inventory bar, opaque central faces only.",
+      "image": "examples/crumpaloo-metal-ingot.png",
+      "mask": "masks/crumpaloo-metal-ingot.png",
+      "pngSha256": "f228dba966a6d250167eafab565dfcb3ff9bf3be5f4d7a4edec83f193858853d",
+      "rgbaSha256": "b95cce0c3166b5adcf91ce16342672a7edbbc8fe46166552afd487ea2e29d594",
+      "maskSha256": "522c4eb46bae5337a56df42cf264ce71b46211d3f0b4aaa311bed5923035ff75",
+      "split": "train-candidate-only-unpromoted"
+    },
+    {
+      "id": "crumpaloo-helmet-shell",
+      "authorDomain": "crumpaloo",
+      "family": "crumpaloo/helmet-shell",
+      "source": "crumpaloo-RPG-V1.0.png",
+      "sourceBoxXYXY": [
+        192,
+        0,
+        209,
+        17
+      ],
+      "material": "metal",
+      "nativeWidth": 17,
+      "nativeHeight": 17,
+      "labeledOpaque": 78,
+      "unknownOpaque": 54,
+      "partialAlphaUnknown": 0,
+      "unknownPolicy": "unlabeled and all partial alpha excluded, never counted as correctly labeled",
+      "maskMethod": "manual polygon and local reviewed colors",
+      "reviewNote": "Hard knight helmet shell; black outline and dark face aperture unknown.",
+      "image": "examples/crumpaloo-helmet-shell.png",
+      "mask": "masks/crumpaloo-helmet-shell.png",
+      "pngSha256": "0c9010a0a9243f48a45a5cfd28ff11f069bb5093b1bdce0556ebab679818eaab",
+      "rgbaSha256": "1a570d7f5d1a33ae5c426ba5a63968b0f7e6b7bccff679ee07d32ecab00e1d18",
+      "maskSha256": "c2ece48031572a2d6cdcf81ccd4ce3ae317cc65b6cd54feac2b084c14abb2f4d",
+      "split": "train-candidate-only-unpromoted"
+    },
+    {
+      "id": "newc42-short-sword-blade",
+      "authorDomain": "newc42",
+      "family": "newc42/short-sword-blade",
+      "source": "newc42-items.png",
+      "sourceBoxXYXY": [
+        16,
+        0,
+        32,
+        16
+      ],
+      "material": "metal",
+      "nativeWidth": 16,
+      "nativeHeight": 16,
+      "labeledOpaque": 11,
+      "unknownOpaque": 42,
+      "partialAlphaUnknown": 0,
+      "unknownPolicy": "unlabeled and all partial alpha excluded, never counted as correctly labeled",
+      "maskMethod": "manual polygon and local reviewed colors",
+      "reviewNote": "Only visible blade, not guard or grip/hilt.",
+      "image": "examples/newc42-short-sword-blade.png",
+      "mask": "masks/newc42-short-sword-blade.png",
+      "pngSha256": "c661f326ff9b9a20651a41a5f4d1c7750141e34ee9f05e191de65f02865a9f15",
+      "rgbaSha256": "6659a8ecdcfbffae18026d7fc71a55476757793c9b367a7aec035a68a5d9582c",
+      "maskSha256": "4c436038a3d8bf12eff3ec75c2e82f56cb95daa5b5f50996136c967a3e66ec0e",
+      "split": "train-candidate-only-unpromoted"
+    },
+    {
+      "id": "newc42-axe-blade",
+      "authorDomain": "newc42",
+      "family": "newc42/axe-blade",
+      "source": "newc42-items.png",
+      "sourceBoxXYXY": [
+        128,
+        0,
+        144,
+        16
+      ],
+      "material": "metal",
+      "nativeWidth": 16,
+      "nativeHeight": 16,
+      "labeledOpaque": 23,
+      "unknownOpaque": 73,
+      "partialAlphaUnknown": 0,
+      "unknownPolicy": "unlabeled and all partial alpha excluded, never counted as correctly labeled",
+      "maskMethod": "manual polygon and local reviewed colors",
+      "reviewNote": "Left cutting head only; handle and other overlapping shape unknown.",
+      "image": "examples/newc42-axe-blade.png",
+      "mask": "masks/newc42-axe-blade.png",
+      "pngSha256": "17601a35bafb547c7c119398a785fff585284ffad640efd59c0f497abcaf47cd",
+      "rgbaSha256": "d7a59273dd989fe013efe5aba2c7507353cc90784f3b5068b200351c7596e111",
+      "maskSha256": "344cfa4474a41ae384dc76316b0a9b846f99c0b8365fcd8a42a87658e28f533d",
+      "split": "train-candidate-only-unpromoted"
+    },
+    {
+      "id": "wonki-round-rock",
+      "authorDomain": "wonki",
+      "family": "wonki/rock-original-sheet-family",
+      "source": "wonki-gray.png",
+      "sourceBoxXYXY": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "material": "stone",
+      "nativeWidth": 32,
+      "nativeHeight": 32,
+      "labeledOpaque": 245,
+      "unknownOpaque": 109,
+      "partialAlphaUnknown": 112,
+      "unknownPolicy": "unlabeled and all partial alpha excluded, never counted as correctly labeled",
+      "maskMethod": "manual polygon with opaque interior and conservative fringe exclusion",
+      "reviewNote": "Central exposed round rock material; external noise, highlight, vegetation and partially transparent pixels unknown.",
+      "image": "examples/wonki-round-rock.png",
+      "mask": "masks/wonki-round-rock.png",
+      "pngSha256": "fca4ef084193c7d4334d0c3de41c84e35b7510641f300c137d93dc5558cc2325",
+      "rgbaSha256": "556cc7c96721dcdddd60d17642028aab9230b8637cd3c0ccf744775103bbb7d0",
+      "maskSha256": "149f1873d0ca82256ad65879c8d89c475643eb7bdc6f4e9aba08944b11a34b9e",
+      "split": "unassigned-quarantine"
+    },
+    {
+      "id": "wonki-fractured-rock",
+      "authorDomain": "wonki",
+      "family": "wonki/rock-original-sheet-family",
+      "source": "wonki-gray.png",
+      "sourceBoxXYXY": [
+        32,
+        32,
+        64,
+        64
+      ],
+      "material": "stone",
+      "nativeWidth": 32,
+      "nativeHeight": 32,
+      "labeledOpaque": 288,
+      "unknownOpaque": 65,
+      "partialAlphaUnknown": 97,
+      "unknownPolicy": "unlabeled and all partial alpha excluded, never counted as correctly labeled",
+      "maskMethod": "manual polygon with opaque interior and conservative fringe exclusion",
+      "reviewNote": "Central fractured rock native core, perimeter unknown.",
+      "image": "examples/wonki-fractured-rock.png",
+      "mask": "masks/wonki-fractured-rock.png",
+      "pngSha256": "f8da20912d1be11c6bba8fbf249264fdd8ca62f70bf76e255ae79d68e8e08dd2",
+      "rgbaSha256": "3772f77e715067947c50b3c4c3e42404eab3b97a814e025ea8d01b750969ead6",
+      "maskSha256": "6a281180f301c67bccc225ce14e26669bd03397420db626d420e048cd935a3fa",
+      "split": "unassigned-quarantine"
+    },
+    {
+      "id": "wonki-flat-rock",
+      "authorDomain": "wonki",
+      "family": "wonki/rock-original-sheet-family",
+      "source": "wonki-gray.png",
+      "sourceBoxXYXY": [
+        128,
+        64,
+        160,
+        96
+      ],
+      "material": "stone",
+      "nativeWidth": 32,
+      "nativeHeight": 32,
+      "labeledOpaque": 334,
+      "unknownOpaque": 70,
+      "partialAlphaUnknown": 110,
+      "unknownPolicy": "unlabeled and all partial alpha excluded, never counted as correctly labeled",
+      "maskMethod": "manual polygon with opaque interior and conservative fringe exclusion",
+      "reviewNote": "Flat rock planar central faceted material, perimeter unknown.",
+      "image": "examples/wonki-flat-rock.png",
+      "mask": "masks/wonki-flat-rock.png",
+      "pngSha256": "229499873ab39a9ae9f395d254104990a0cf54f6e36d1ce51683683df6f70016",
+      "rgbaSha256": "219ce3c844180964abe7f5fe01437bce97b50cb7f489f5e8bd5bc9e08f70bba5",
+      "maskSha256": "6c505685a69e852eec81cb86bef0ad2e254a997673a5903659b0516fc898bacb",
+      "split": "unassigned-quarantine"
+    },
+    {
+      "id": "wonki-small-rock",
+      "authorDomain": "wonki",
+      "family": "wonki/rock-original-sheet-family",
+      "source": "wonki-gray.png",
+      "sourceBoxXYXY": [
+        160,
+        64,
+        192,
+        96
+      ],
+      "material": "stone",
+      "nativeWidth": 32,
+      "nativeHeight": 32,
+      "labeledOpaque": 152,
+      "unknownOpaque": 49,
+      "partialAlphaUnknown": 73,
+      "unknownPolicy": "unlabeled and all partial alpha excluded, never counted as correctly labeled",
+      "maskMethod": "manual polygon with opaque interior and conservative fringe exclusion",
+      "reviewNote": "Small separate stone core, perimeter unknown.",
+      "image": "examples/wonki-small-rock.png",
+      "mask": "masks/wonki-small-rock.png",
+      "pngSha256": "02eab956152aebac91de2ad6a2ac460ab9d23d72501053b8c3fa989c2e3adf79",
+      "rgbaSha256": "2e69c224e7b55591d27ae0c47b14ac6b425301c99fd143837cf05de8e06ef0e9",
+      "maskSha256": "be9d1291e2b0042ce0232b233937924d56e9887587c4c02ff9d09e8de8597b5e",
+      "split": "unassigned-quarantine"
+    }
+  ],
+  "materialPixelCountsByAuthor": {
+    "crumpaloo": {
+      "cloth": 92,
+      "unknownOpaque": 151,
+      "partialAlphaUnknown": 0,
+      "metal": 150
+    },
+    "newc42": {
+      "metal": 34,
+      "unknownOpaque": 115,
+      "partialAlphaUnknown": 0
+    },
+    "wonki": {
+      "stone": 1019,
+      "unknownOpaque": 293,
+      "partialAlphaUnknown": 392
+    }
+  },
+  "trainingGate": "FAIL: no fresh independent validation/test authors, ceramic absent, stone quarantine, insufficient cross-author class balance; do not train or reward"
+}
