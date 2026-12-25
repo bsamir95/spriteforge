@@ -18,10 +18,16 @@ export function openReferenceSegmentation({asset,layer,api,change,sameTarget,get
   const mode=el('select');mode.append(new Option(t('Mark a part seed'),'seed'),new Option(t('Mark exclusion / barrier'),'exclude'),new Option(t('Add allowed source color'),'color'));mode.value='seed'
   const sharedPolicy=Object.assign(el('input'),{type:'checkbox'}),sharedLabel=el('label');sharedLabel.className='toggle';sharedPolicy.setAttribute('aria-label',t('Keep shared colors unassigned'));sharedLabel.append(sharedPolicy,document.createTextNode(t('Keep shared colors unassigned')))
   const sharedHint=el('p','Requires chosen source colors for every part. Any RGB used by multiple parts remains unassigned, and cannot be used as a seed.')
-  sharedPolicy.onchange=()=>{invalidate();sync()}
+  const disconnectedPolicy=Object.assign(el('input'),{type:'checkbox'}),disconnectedLabel=el('label');disconnectedLabel.className='toggle';disconnectedPolicy.setAttribute('aria-label',t('Review disconnected regions'));disconnectedLabel.append(disconnectedPolicy,document.createTextNode(t('Review disconnected regions')))
+  const disconnectedHint=el('p','Choose shared-color safety first. Disconnected regions with matching colors may belong to other objects. Review each one; unchecked regions remain unassigned.')
+  const candidateBox=el('section'),candidateSummary=el('p'),candidateList=el('div');candidateBox.className='segmentation-candidate-review';candidateBox.hidden=true;candidateBox.setAttribute('aria-label',t('Disconnected region review'));candidateSummary.setAttribute('role','status');candidateList.className='segmentation-candidates';candidateBox.append(el('h3','Disconnected region review'),el('p','Thumbnails show source context within each region’s bounds. Check the highlighted pixel and confirm the exact selection in a new preview before saving.'),candidateSummary,candidateList)
+  const candidateFocus=el('div');candidateFocus.className='segmentation-candidate-focus';candidateFocus.hidden=true;candidateFocus.setAttribute('aria-hidden','true');A.native.append(candidateFocus)
+  sharedPolicy.onchange=()=>{if(!sharedPolicy.checked)disconnectedPolicy.checked=false;invalidate();sync()}
+  disconnectedPolicy.onchange=()=>{invalidate();sync()}
   const activePart=el('select'),x=Object.assign(el('input'),{type:'number',min:0,max:asset.width-1,value:0,step:1,required:true}),y=Object.assign(el('input'),{type:'number',min:0,max:asset.height-1,value:0,step:1,required:true})
   const button=(key,fn)=>{const n=el('button',key);n.type='button';n.onclick=fn;return n}
   let busy=false,ready=false,initialVersion=null,review=null,parts=[{name:t('Part {number}',{number:1}),seeds:[],restrict:false,allowedText:''},{name:t('Part {number}',{number:2}),seeds:[],restrict:false,allowedText:''}],excluded=[],partIndex=0
+  let candidateResult=null,selectedIds=new Set()
   const markerColors=['#f2a34a','#4cb6d4','#be7bed','#74b85c','#ec7195','#e1d05e']
   const same=(a,b)=>a.x===b.x&&a.y===b.y
   const parseColors=p=>p.allowedText.trim().split(/[\s,;]+/).filter(Boolean).map(c=>c.toLowerCase())
@@ -29,7 +35,32 @@ export function openReferenceSegmentation({asset,layer,api,change,sameTarget,get
   const verify=()=>{if(!sameTarget()||initialVersion!==getVersion())throw Error(t('Source changed; reopen marked separation.'))}
   function resize(){for(const item of [A,B,C]){item.native.style.width=asset.width*Number(zoom.value)+'px';item.native.style.height=asset.height*Number(zoom.value)+'px'}}
   zoom.onchange=resize
-  function invalidate(){review=null;apply.disabled=true;B.figure.hidden=true;C.figure.hidden=true;overlay.removeAttribute('src');metrics.replaceChildren();rows.replaceChildren()}
+  function invalidate(keepCandidates=false){review=null;apply.disabled=true;B.figure.hidden=true;C.figure.hidden=true;overlay.removeAttribute('src');metrics.replaceChildren();rows.replaceChildren();candidateFocus.hidden=true
+    if(!keepCandidates){candidateResult=null;selectedIds.clear();candidateBox.hidden=true;candidateList.replaceChildren();candidateSummary.textContent=''}
+  }
+  function showCandidateSummary(pending=false){
+    if(!candidateResult)return
+    const n=selectedIds.size,pixels=candidateResult.candidates.filter(c=>selectedIds.has(c.id)).reduce((sum,c)=>sum+c.pixels,0)
+    candidateSummary.textContent=t('{shown} of {total} candidate regions · {selected} selected ({pixels} pixels)',{shown:candidateResult.candidates.length,total:candidateResult.totalCandidates,selected:n,pixels})+(candidateResult.omittedCandidates?' '+t('Some candidates are not shown; they remain unassigned.'):'')+(pending?' '+t('Selection changed. Preview again before saving.'):'')
+  }
+  function inspectCandidate(c){
+    const {x,y,w,h}=c.bounds;candidateFocus.style.left=x/asset.width*100+'%';candidateFocus.style.top=y/asset.height*100+'%';candidateFocus.style.width=w/asset.width*100+'%';candidateFocus.style.height=h/asset.height*100+'%';candidateFocus.hidden=false
+    candidateFocus.scrollIntoView({block:'center',inline:'center',behavior:'instant'})
+  }
+  function renderCandidates(result){
+    candidateResult=result;selectedIds=new Set(result.candidates.filter(c=>c.selected).map(c=>c.id));candidateList.replaceChildren();candidateBox.hidden=false
+    if(!result.candidates.length){candidateList.append(el('p','No disconnected candidate regions found.'));showCandidateSummary();return}
+    for(const c of result.candidates){
+      const card=el('div'),label=el('label'),checkbox=Object.assign(el('input'),{type:'checkbox',checked:selectedIds.has(c.id)}),caption=el('span'),details=el('small'),thumb=el('canvas')
+      card.className='segmentation-candidate-card';label.className='segmentation-candidate-label';caption.textContent=t('Assign region to {name}',{name:c.partName});details.textContent=t('{count} pixels · anchor ({x}, {y})',{count:c.pixels,x:c.anchor.x,y:c.anchor.y});checkbox.setAttribute('aria-label',caption.textContent+' · '+details.textContent);checkbox.dataset.candidateId=c.id
+      const {x,y,w,h}=c.bounds,dx=Math.max(0,x-2),dy=Math.max(0,y-2),dw=Math.min(asset.width,x+w+2)-dx,dh=Math.min(asset.height,y+h+2)-dy
+      thumb.width=dw;thumb.height=dh;const scale=Math.max(.05,Math.min(8,96/Math.max(dw,dh)));thumb.style.width=dw*scale+'px';thumb.style.height=dh*scale+'px';thumb.className='segmentation-candidate-thumb';thumb.setAttribute('aria-hidden','true');const ctx=thumb.getContext('2d');ctx.drawImage(sample,dx,dy,dw,dh,0,0,dw,dh)
+      const thumbWrap=el('div'),anchor=el('span');thumbWrap.className='segmentation-candidate-thumb-wrap';anchor.setAttribute('aria-hidden','true');anchor.className='segmentation-candidate-anchor';anchor.style.left=(c.anchor.x-dx+.5)*scale+'px';anchor.style.top=(c.anchor.y-dy+.5)*scale+'px';thumbWrap.append(thumb,anchor)
+      checkbox.onchange=()=>{if(checkbox.checked)selectedIds.add(c.id);else selectedIds.delete(c.id);invalidate(true);showCandidateSummary(true);status.textContent=t('Selection changed. Preview again before saving.');sync()}
+      label.append(checkbox,caption);card.append(thumbWrap,label,details,button('Locate region in source',()=>inspectCandidate(c)));candidateList.append(card)
+    }
+    showCandidateSummary()
+  }
   function markState(){
     const frag=document.createDocumentFragment()
     function mark(p,label,color){const n=el('span');n.textContent=label;n.style.setProperty('--mark-color',color);n.style.left=((p.x+.5)/asset.width*100)+'%';n.style.top=((p.y+.5)/asset.height*100)+'%';frag.append(n)}
@@ -40,6 +71,7 @@ export function openReferenceSegmentation({asset,layer,api,change,sameTarget,get
   function sync(){
     preview.disabled=busy||!ready||parts.some(p=>!p.name.trim()||!p.seeds.length)||(sharedPolicy.checked&&parts.some(p=>!p.restrict))
     apply.disabled=busy||!review
+    disconnectedPolicy.disabled=busy||!sharedPolicy.checked
     add.disabled=busy||parts.length>=6;activePart.disabled=busy||mode.value==='exclude'
     mark.disabled=busy||!ready
     clearExcluded.disabled=busy||!excluded.length
@@ -109,7 +141,7 @@ export function openReferenceSegmentation({asset,layer,api,change,sameTarget,get
   const mark=button('Mark native coordinate',()=>record(coordinate()))
   const clearExcluded=button('Clear exclusion marks',()=>{excluded=[];invalidate();markState()})
   const preview=button('Preview marked separation',()=>void run(async()=>{
-    verify();invalidate()
+    verify();invalidate(true)
     const names=parts.map(p=>p.name.trim().normalize('NFC').toLowerCase());if(names.some(n=>!n||asset.layers.some(l=>l.name.normalize('NFC').toLowerCase()===n))||new Set(names).size!==names.length)throw Error(t('Part names must be unique and different from existing layer names'))
     for(const p of parts.filter(p=>p.restrict)){const allowed=parseColors(p);if(!allowed.length||allowed.length>32||new Set(allowed).size!==allowed.length||allowed.some(c=>!/^#[a-f0-9]{6}$/.test(c)))throw Error(t('Choose 1–32 unique six-digit source colors per restricted part.'));if(p.seeds.some(s=>!allowed.includes(rgbAt(s).rgb)))throw Error(t('Each seed must belong to its part’s allowed source colors.'))}
     if(sharedPolicy.checked){
@@ -117,7 +149,7 @@ export function openReferenceSegmentation({asset,layer,api,change,sameTarget,get
       for(const p of parts)for(const color of parseColors(p))counts.set(color,(counts.get(color)??0)+1)
       if(parts.some(p=>p.seeds.some(s=>(counts.get(rgbAt(s).rgb)??0)>1)))throw Error(t('Seed RGB is shared between declared parts; choose an unambiguous material swatch'))
     }
-    const args={assetId:asset.id,layerId:layer.id,...(sharedPolicy.checked?{sharedColorPolicy:'residual'}:{}),parts:parts.map(p=>({name:p.name.trim(),seeds:p.seeds.map(s=>({...s})),...(p.restrict?{allowedColors:parseColors(p)}:{})})),excluded:excluded.map(p=>({...p})),expectedVersion:initialVersion}
+    const args={assetId:asset.id,layerId:layer.id,...(sharedPolicy.checked?{sharedColorPolicy:'residual'}:{}),...(disconnectedPolicy.checked?{disconnectedReview:{selectedIds:[...selectedIds]}}:{}),parts:parts.map(p=>({name:p.name.trim(),seeds:p.seeds.map(s=>({...s})),...(p.restrict?{allowedColors:parseColors(p)}:{})})),excluded:excluded.map(p=>({...p})),expectedVersion:initialVersion}
     const {result:r,version}=await api('reference_segmentation.preview',args)
     if(!modal.open)return;verify()
     if(version!==initialVersion)throw Error(t('Source changed; reopen marked separation.'))
@@ -130,6 +162,7 @@ export function openReferenceSegmentation({asset,layer,api,change,sameTarget,get
       const line=el('span');line.textContent=t('Shared-color residual pixels')+': '+c.sharedColorPixels;metrics.append(line)
       if(r.sharedColors.length){const swatches=el('span');swatches.textContent=t('Unassigned shared colors')+': '+r.sharedColors.join(', ');metrics.append(swatches)}
     }
+    if(r.disconnectedReview)renderCandidates(r.disconnectedReview)
     r.parts.forEach((p,i)=>{const row=el('div'),chip=el('span');chip.className='segmentation-overlay-chip';chip.style.background=r.overlayColors[i];row.append(chip,document.createTextNode(p.name+' · '+t('{count} pixels',{count:p.pixels})));rows.append(row)})
     if(r.status==='ready'&&r.canApply){review={...args,expectedVersion:version,fingerprint:r.fingerprint,approved:true};status.textContent=t('Reviewed parts are ready. Unassigned pixels remain in the copied source layer.')}
     else status.textContent=t('No safe separation proposal. Add different seeds or exclusion marks.')+(r.reason?' '+t(({'insufficient-boundary-evidence':'Insufficient boundary evidence.','insufficient-part-evidence':'One or more parts lack enough evidence beyond their seed pixels.','no-unassigned-remainder':'No source remainder; use manual extraction if all pixels belong to the marked parts.','layer-limit':'The copy would exceed the editable layer limit.'})[r.reason]??r.reason):'')+(r.weakParts?.length?' '+t('Weak parts: {names}',{names:r.weakParts.join(', ')}):'')
@@ -138,8 +171,9 @@ export function openReferenceSegmentation({asset,layer,api,change,sameTarget,get
   apply.className='primary'
   const controls=el('div');controls.className='modular-fields';controls.append(field('Mark mode',mode),field('Active marked part',activePart),field('Native X coordinate',x),field('Native Y coordinate',y),mark,clearExcluded,field('Pixel comparison zoom',zoom))
   const actions=el('div');actions.className='modular-part-actions';actions.append(preview,apply)
+  candidateBox.append(button('Preview selected regions',()=>{preview.click();pictures.scrollIntoView({block:'nearest'})}))
   const header=el('div');header.className='modular-header';header.append(el('h2','Separate marked material parts'),button('Close',()=>modal.close()))
-  body.append(partsList,add,sharedLabel,sharedHint,controls,markInfo,pictures,actions,status,metrics,rows)
+  body.append(partsList,add,sharedLabel,sharedHint,disconnectedLabel,disconnectedHint,controls,markInfo,pictures,actions,status,metrics,rows,candidateBox)
   modal.append(header,el('p','Name two to six parts yourself. Mark up to six representative opaque pixels per part, then review competing color and connectivity evidence. Mark other pixels as exclusions or barriers. For exact material boundaries, restrict a part to manually chosen source colors. Uncertain or unapproved colors stay in the original layer of the copy. No automatic material names.'),body)
   modal.addEventListener('close',()=>modal.remove(),{once:true});document.body.append(modal);modal.showModal();resize();updateParts()
   void run(async()=>{if(!sameTarget())return;const v=getVersion(),{result:r,version}=await api('render.preview',{assetId:asset.id,layerId:layer.id,frame:0,expectedVersion:v});if(!modal.open||!sameTarget())return

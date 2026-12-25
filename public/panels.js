@@ -571,6 +571,8 @@ async function pythonAnalysis() {
   dialog('Python analysis (optional)', 'scan-line',
     info('Local contour and frame analysis. Source pixels are not changed.') +
     `<p class="muted">${esc(a.name)} · OpenCV ${esc(health.opencv)}</p>` +
+    opts('analysisLayer','Analysis source', [['','Full composite'],...a.layers.map(l=>[l.id,l.name])], '', (text,value)=>value?text:t(text)) +
+    info('An isolated layer includes its mask and native frame placement, ignoring visibility and layer opacity.') +
     opts('mode','Analysis mode', [['inspect','Contour overview'],['grid','Shared pixel lattice'],['palette','Palette stability'],['motion','Motion review'],['terrain','Terrain raster review']], 'inspect') +
     split(num('start', 'Starting frame', s.frame+1, 1, a.frames.length), num('count', 'Frames to inspect', 1, 1, Math.min(8,a.frames.length))) +
     '<div data-review-mode="inspect">'+num('threshold', 'Alpha threshold', 128, 1, 255)+'</div>'+
@@ -598,7 +600,7 @@ async function pythonAnalysis() {
         }else if(f.mode==='motion')options={mode:f.mode,loop:f.motionLoop,binaryAlpha:f.binaryAlpha,maxArtifactPixels:f.artifactSize}
         else options={mode:'terrain',tileSize:f.tileSize}
         let r
-        try {({result:r}=await api('python_analysis.review',{assetId:a.id,frames,options},false))}
+        try {({result:r}=await api('python_analysis.review',{assetId:a.id,...(f.analysisLayer?{layerId:f.analysisLayer}:{}),frames,options},false))}
         catch(e){if(panel.isConnected&&epoch===requestEpoch)target.textContent='';throw e}
         if(!panel.isConnected||epoch!==requestEpoch)return false
         const q=r.analysis.report
@@ -626,7 +628,7 @@ async function pythonAnalysis() {
           '<details><summary>'+esc(t('Detailed measurements'))+'</summary>'+json(r.analysis)+'</details>'
         return false
       }
-      const {result:r}=await api('python_analysis.inspect',{assetId:a.id,frames,alphaThreshold:f.threshold},false)
+      const {result:r}=await api('python_analysis.inspect',{assetId:a.id,...(f.analysisLayer?{layerId:f.analysisLayer}:{}),frames,alphaThreshold:f.threshold},false)
       if (!panel.isConnected||epoch!==requestEpoch) return false
       const rows=r.analysis.frames.map(x=>`<div class="item"><strong>${esc(t('Frame'))} ${x.index+1}</strong> · ${esc(t('Visible pixels'))}: ${x.visible} · ${esc(t('Components'))}: ${x.components8} · ${esc(t('Enclosed holes'))}: ${x.holes4}<br><small>${esc(t('Partial alpha'))}: ${x.partialAlpha} · ${esc(t('Colors'))}: ${x.paletteColors} · ${esc(t('Baseline Y'))}: ${x.baselineY??'—'}</small></div>`).join('')
       const comparisons=r.analysis.comparisons.map(x=>`<div class="item"><strong>${esc(t('Frame comparison'))}: ${x.from+1} → ${x.to+1}</strong><br><small>${esc(t('Silhouette overlap'))}: ${x.silhouetteIoU===null?'—':`${Math.round(x.silhouetteIoU*100)}%`} · ${esc(t('Baseline change'))}: ${x.baselineDelta??'—'} px · ${esc(t('Centroid change'))}: ${x.centroidDelta?.join(', ')??'—'} px</small></div>`).join('')

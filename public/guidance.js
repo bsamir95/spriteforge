@@ -1,6 +1,8 @@
-import { $, B, I, s, asset, drawUI, icons, esc, action, run, toast, tools } from './app.js'
+import { $, B, I, s, asset, drawUI, icons, esc, action, run, toast, tools, layer } from './app.js'
 import { languages, setLocale, t } from './i18n.js'
 import { browserValue, defaults, readPreferences, remember, savePreferences } from './preferences.js'
+import { supportsDetailContrast } from './detail-contrast-panel.js'
+import { isReferenceGuideAsset } from './reference-guide-target.js'
 
 const label = (text) => esc(t(text))
 
@@ -223,6 +225,7 @@ const guidePaths=[
   ['draw','pen-tool','Draw a vector prop','Blank canvas to five linked looks'],
   ['map','map','Build a playable map','Tiles, props and an engine export'],
   ['character','clapperboard','Make a playable character','From poses to a game-ready sheet'],
+  ['reference','scan','Prepare a reference sprite','From reference image to editable asset and export'],
 ]
 
 function guideSteps(path) {
@@ -253,6 +256,28 @@ function guideSteps(path) {
       : 'Save your scene in Scene Editor before exporting it to a game.',
       ...(stage ? [target('sceneEditorSaved:'+a.id,'Open saved scene')] : [])],
   ]
+  if(path==='reference'){
+    // Origin or reviewed lineage, not a mutable Library category, determines
+    // whether this is an import/reference result worth guiding through export.
+    const imported = isReferenceGuideAsset(a,s.p?.assets)
+    const editable = imported && supportsDetailContrast(a,layer())
+    return [
+      ['Prepare reference image',
+        'Choose a PNG or JPEG, check transparency, dimensions and the project palette in Preview, then save the editable sprite. Preparation may change colors and dimensions; it does not recover hidden parts.',
+        ['referenceImport','Prepare reference image']],
+      ['Review and edit reference', editable
+        ? a.hasSelection
+          ? 'A selection is ready. Choose the material tones to change, compare them, then save a separate editable copy. Reopen Quick start to continue.'
+          : 'Drag over the target area on the canvas. Reopen Quick start to review material tones or use other Reference Studio tools.'
+        : 'Select your imported static sprite and an unlocked raster layer in the Asset Library before editing.',
+        ...(editable ? [target('referenceSelect','Select on canvas'), ...(a.hasSelection?[target('materialRamp','Material tones')]:[])] : []),
+        ...(imported ? [target('referenceStudio','Reference Studio')] : [])],
+      ['Export reference result', imported
+        ? 'The selected reference sprite is the export target. Save the editable project to retain layers. In Export Center choose Reusable asset · PNG + JSON for the game.'
+        : 'Select the imported reference sprite or its edited copy before exporting. Other assets will not be used here.',
+        ...(imported ? [target('export','Open export center'), target('saveProjectFile','Save editable project')] : [])],
+    ]
+  }
   return [
     ['Choose a character source','Start with a ready-to-edit template or bring your own views. A flat PNG stays one layer.',
       ['customCharacter','Open Character Creator']],
@@ -285,7 +310,8 @@ export function openGuide() {
         </button>`).join('')}
       </nav>
       <section class="guide-selected" aria-labelledby="guide-path-title">
-        <h3 id="guide-path-title"></h3>
+        <h3 id="guide-path-title" tabindex="-1"></h3>
+        <p id="guide-reference-target" class="muted" hidden></p>
         <ol class="guide-steps"></ol>
       </section>
       <div class="guide-secondary">
@@ -304,18 +330,28 @@ export function openGuide() {
   region.setAttribute('aria-live','polite')
   const nav=[...modal.querySelectorAll('[data-guide-path]')]
   let shownProject
-  function showPath(id){
+  function showPath(id,reveal=false){
     selectedGuidePath=id
     shownProject=s.projectId
     title.textContent=t(guidePaths.find(([key])=>key===id)[2])
+    const current=modal.querySelector('#guide-reference-target')
+    current.hidden=id!=='reference'
+    current.textContent=id==='reference'?(asset()?t('Current sprite: {name}',{name:asset().name}):t('No sprite open.')):''
     for(const b of nav)b.setAttribute('aria-pressed',String(b.dataset.guidePath===id))
     list.innerHTML=guideSteps(id).map(([heading,body,...actions],i)=>`<li><span class="guide-step-index" aria-hidden="true">0${i+1}</span><div>
       <h4>${label(heading)}</h4><p>${label(body)}</p>
       ${actions.length?`<div class="guide-step-actions">${actions.map(([key,name,assetId],j)=>`<button type="button" class="${i===0&&j===0?'primary':'outline'}" data-guide-open="${key}"${assetId?` data-guide-asset="${esc(assetId)}"`:''}>${label(name)}${I('arrow-right')}</button>`).join('')}</div>`:''}
       </div></li>`).join('')
     icons()
+    // On a narrow screen the workflow cards consume the modal's first view.
+    // Activating a path should reveal the instructions, not silently update
+    // content below the fold; the other paths remain accessible by scrolling up.
+    if(reveal&&matchMedia('(max-width:560px)').matches){
+      title.focus({preventScroll:true})
+      title.scrollIntoView({block:'start'})
+    }
   }
-  for(const b of nav)b.onclick=()=>showPath(b.dataset.guidePath)
+  for(const b of nav)b.onclick=()=>showPath(b.dataset.guidePath,true)
   // Delegate only within this guide so replacing the dialog retains no old callbacks.
   modal.querySelector('.guide-content').addEventListener('click',event=>{
     const button=event.target.closest('[data-guide-open]')

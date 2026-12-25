@@ -114,7 +114,7 @@ dialog.guidance {
 .guide-hero .guide-kicker { letter-spacing:.13em; font-size:10px; font-weight:700; color:var(--accent); }
 .guide-hero h3 { font-size:clamp(21px,4vw,30px); margin:4px 0 5px; line-height:1.18; }
 .guide-hero p { color:var(--text); }
-.guide-paths { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.guide-paths { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
 .guide-paths button { display:flex; justify-content:flex-start; align-items:center; gap:9px; padding:10px 8px;
   min-height:66px; border:1px solid var(--border); border-radius:9px; text-align:start; white-space:normal; min-width:0; }
 .guide-paths button[aria-pressed="true"] { border-color:var(--accent); background:var(--tint); }

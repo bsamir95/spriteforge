@@ -16,6 +16,7 @@ const files = {
   '/i18n.js': ['public/i18n.js', 'text/javascript'],
   '/preferences.js': ['public/preferences.js', 'text/javascript'],
   '/guidance.js': ['public/guidance.js', 'text/javascript'],
+  '/reference-guide-target.js': ['public/reference-guide-target.js', 'text/javascript'],
   '/preferences.css': ['public/preferences.css', 'text/css'],
   '/reference-window.js': ['public/reference-window.js', 'text/javascript'],
   '/reference-window.css': ['public/reference-window.css', 'text/css'],

@@ -34,6 +34,9 @@ try{
    for(const [key,n] of [['Face source X',24],['Face source Y',62],['Face source width',18],['Face source height',23],['Target top-left X',24],['Target top-left Y',65],['Target top-right X',41],['Target top-right Y',62],['Target bottom-left X',24],['Target bottom-left Y',88]])await d.getByLabel(await t(key),{exact:true}).fill(String(n))
    const capture=async()=>{const request=pending('reference_plane.preview');await preview.click();const response=await done(request);await d.getByAltText(await t('Projected visible face'),{exact:true}).waitFor();await page.waitForFunction(()=>!document.querySelector('.reference-plane-dialog').hasAttribute('aria-busy'));return response}
    const old=await capture();assert.equal(sha(old.result.after),legacySha);assert.equal(old.result.structure,undefined);assert.equal(old.version,before.version)
+   const exactLoss=(result,x)=>{const im=decode(Buffer.from(result.lostMask,'base64'));let n=0;for(let y=0;y<im.h;y++)for(let u=0;u<im.w;u++){const expected=u===x&&y>=62&&y<85;assert.equal(im.data[(y*im.w+u)*4+3],expected?255:0);if(expected)n++}assert.equal(n,23)}
+   exactLoss(old.result,32);await d.getByAltText(await t('Lost source pixels'),{exact:true}).waitFor();assert.ok((await d.locator('[data-lost-source-mask]').evaluate(e=>e.style.maskImage)).includes(old.result.lostMask));
+
    const pins=d.getByLabel(await t('Preserve source columns (optional)'),{exact:true}),consent=d.getByLabel(await t('I reviewed the texel loss and spatial metadata'),{exact:true})
    await consent.check();assert.ok(await save.isEnabled())
    const pick=d.getByLabel(await t('Click sets anchor or column'),{exact:true});await pick.selectOption('pin')
@@ -41,8 +44,9 @@ try{
    assert.equal(await pins.inputValue(),'32');assert.ok(await save.isDisabled());assert.equal(await d.locator('svg line').count(),1)
    const reviewed=await capture(),r=reviewed.result;assert.equal(reviewed.version,before.version);assert.equal(sha(r.after),expectedSha);assert.equal(r.structure.preservedTexelCount,23);assert.deepEqual(r.structure.preserveColumns,[32]);assert.deepEqual(r.structure.droppedColumns,[33]);assert.equal(r.structure.retainedColumns.length,17);assert.equal(r.metrics.droppedSourceTexels,23)
    await d.getByText(await t('Dropped source X ({count}): {columns}',{count:1,columns:'33'}),{exact:true}).waitFor()
+   exactLoss(r,33);assert.ok((await d.locator('[data-lost-source-mask]').evaluate(e=>e.style.maskImage)).includes(r.lostMask));await d.getByAltText(await t('Lost source pixels'),{exact:true}).scrollIntoViewIfNeeded();await d.locator('[data-lost-source-mask]').screenshot({path:join(out,'lost-overlay-'+width+'.png')})
    await d.getByLabel(await t('Pixel comparison zoom'),{exact:true}).selectOption('4');await consent.scrollIntoViewIfNeeded();await page.screenshot({path:join(out,'structure-preview-'+width+'.png')});assert.ok(!(await d.innerText()).includes('{columns}'))
-   for(const [key,data] of [['source',original],['legacy',old.result.after],['projected',r.after],['changed',r.changedMask]])await writeFile(join(out,key+'-'+width+'.png'),Buffer.from(data,'base64'))
+   for(const [key,data] of [['source',original],['legacy',old.result.after],['projected',r.after],['changed',r.changedMask],['legacy-lost',old.result.lostMask],['pinned-lost',r.lostMask]])await writeFile(join(out,key+'-'+width+'.png'),Buffer.from(data,'base64'))
    await consent.check();assert.ok(await save.isEnabled());await pins.fill('32,32');assert.ok(await save.isDisabled());await preview.click();await d.getByText(await t('Enter ascending unique integer source X columns, separated by commas.'),{exact:true}).waitFor();assert.equal((await api('workspace.inspect')).version,before.version)
    await pins.fill('23');await preview.click();await d.getByText(await t('Preserved columns must lie inside the source rectangle.'),{exact:true}).waitFor()
    await pins.fill('32.5');await preview.click();await d.getByText(await t('Enter ascending unique integer source X columns, separated by commas.'),{exact:true}).waitFor()
@@ -52,7 +56,7 @@ try{
    const copy=(await api('asset.inspect',{assetId:saved.result.assetId})).result.asset;for(const k of ['pivot','anchor','collision','width','height'])assert.deepEqual(copy[k],meta[k])
    await change('history.undo');assert.equal((await api('workspace.inspect')).result.assets.length,before.result.assets.length)
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[])
-   report.push({width,locale:az?'az':'en',fixture:'original native paired windows',metrics:r.metrics,structure:r.structure,metadataNeedsReview:r.metadataNeedsReview,malformedPinsRejected:true,legacyRGBAExact:true,pinnedRGBAExact:true,sourceMetadataProfileUnchanged:true,consentInvalidated:true,oneUndo:true,noOverflow:true})
+   report.push({width,locale:az?'az':'en',fixture:'original native paired windows',metrics:r.metrics,structure:r.structure,metadataNeedsReview:r.metadataNeedsReview,malformedPinsRejected:true,legacyRGBAExact:true,pinnedRGBAExact:true,legacyLossColumn32:true,pinRetains32LossColumn33:true,sourceMetadataProfileUnchanged:true,consentInvalidated:true,oneUndo:true,noOverflow:true})
   }finally{await page.close();await server.stop()}
  }
  await writeFile(join(out,'report.json'),JSON.stringify(report,null,2)+'\n');console.log('PASS: actual structure-preserving visible flat face projection, EN1440 + AZ390.')
