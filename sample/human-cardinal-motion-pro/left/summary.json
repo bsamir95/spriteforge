@@ -1,0 +1,38 @@
+{
+  "eventFramebufferScreenshots": [
+    {
+      "clip": "clip_12_e945f4f9-072_dig",
+      "tag": "dig",
+      "direction": "left",
+      "position": 3,
+      "event": "dig_ground",
+      "opaque": 276,
+      "native": "events/clip_12_e945f4f9-072_dig-3.png",
+      "nearest4x": "events/clip_12_e945f4f9-072_dig-3-4x.png"
+    },
+    {
+      "clip": "clip_12_e945f4f9-072_water",
+      "tag": "water",
+      "direction": "left",
+      "position": 3,
+      "event": "pour",
+      "opaque": 272,
+      "native": "events/clip_12_e945f4f9-072_water-3.png",
+      "nearest4x": "events/clip_12_e945f4f9-072_water-3-4x.png"
+    }
+  ],
+  "clipCount": 12,
+  "frameCount": 72,
+  "actualGodot": true,
+  "actualPhaser": true,
+  "engineAtlasAndMetadataExact": true,
+  "eventCallbacksExact": true,
+  "sourceIndicesExact": true,
+  "frameDurationsExact": true,
+  "godotZipHash": "75be78d9032107340f4e3889d44cb646d836b90c644d8c57b67fc5519d47603c",
+  "phaserZipHash": "9d0bb5faf7081936e9cd600ac4d135cedb3119d8ed45e54f34b92c18cad83237",
+  "atlasSha256": "b264544561f744a260ab87785629e8daa586576f37b8012d2e5866f39c987dc7",
+  "metadataSha256": "5693c14b08a3aa33f8c6f16ad9cdbaf7ad013ef9d1d38b1165efbe114f0509af",
+  "scopes": [],
+  "clarification": "Engine clips and event metadata observed at playback frame callbacks; game logic and independent scene interaction are not asserted."
+}

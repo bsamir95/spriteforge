@@ -1,0 +1,257 @@
+{
+  "sourceId": "a57422df-694",
+  "sourceHash": "64876ba43050f45c26f98911624f2429f60707624d6d631dbeea9608d4a00e44",
+  "donorHash": "6e8dded226c73bd6412e14c2ba106fa061edbc50e7c52d81273f82858dc4d441",
+  "assetId": "e945f4f9-072",
+  "originalFrames": 60,
+  "priorFramesExact": 60,
+  "totalFrames": 70,
+  "existingClips": 9,
+  "totalClips": 12,
+  "exportClips": 12,
+  "exportFrames": 72,
+  "sourceExact": true,
+  "originalArtExact": true,
+  "editableRestoreExact": true,
+  "engineAtlasExact": true,
+  "newFrames": 10,
+  "newClips": [
+    {
+      "tag": "attack",
+      "direction": "left",
+      "loop": false,
+      "order": [
+        60,
+        61,
+        61,
+        62
+      ]
+    },
+    {
+      "tag": "jump",
+      "direction": "left",
+      "loop": false,
+      "order": [
+        63,
+        64,
+        65,
+        65,
+        66
+      ]
+    },
+    {
+      "tag": "death",
+      "direction": "left",
+      "loop": false,
+      "order": [
+        67,
+        68,
+        69
+      ]
+    }
+  ],
+  "differences": [
+    {
+      "boneId": "far-hand",
+      "left": [
+        0,
+        5
+      ],
+      "right": [
+        1,
+        5
+      ]
+    },
+    {
+      "boneId": "near-hand",
+      "left": [
+        -1,
+        4
+      ],
+      "right": [
+        1,
+        4
+      ]
+    }
+  ],
+  "visual": [
+    {
+      "index": 60,
+      "visible": 239,
+      "edge": 0,
+      "partial": 0,
+      "components": [
+        239
+      ],
+      "bounds": {
+        "x": 10,
+        "y": 2,
+        "w": 12,
+        "h": 29
+      },
+      "rgbaSha256": "6afca1f9bc6ed697af2fdb50f42f2a2fcd7f9dab504b64106a6836d274333781"
+    },
+    {
+      "index": 61,
+      "visible": 250,
+      "edge": 0,
+      "partial": 0,
+      "components": [
+        250
+      ],
+      "bounds": {
+        "x": 6,
+        "y": 2,
+        "w": 17,
+        "h": 29
+      },
+      "rgbaSha256": "307aeb2ba63d8393e2aae1c4f35a844b4d5ddaed0267256b846e6ffc58c69e62"
+    },
+    {
+      "index": 62,
+      "visible": 248,
+      "edge": 0,
+      "partial": 0,
+      "components": [
+        248
+      ],
+      "bounds": {
+        "x": 8,
+        "y": 2,
+        "w": 14,
+        "h": 29
+      },
+      "rgbaSha256": "7de691bb4830967ab411a38ac5cf0443bfe9dcb4a985aa56de937655a5722a1b"
+    },
+    {
+      "index": 63,
+      "visible": 238,
+      "edge": 0,
+      "partial": 0,
+      "components": [
+        238
+      ],
+      "bounds": {
+        "x": 11,
+        "y": 3,
+        "w": 11,
+        "h": 28
+      },
+      "rgbaSha256": "ce9975c7dfd43320dcc236b6950d3a60551600d9e18f5aacfafb882d7990bed5"
+    },
+    {
+      "index": 64,
+      "visible": 250,
+      "edge": 0,
+      "partial": 0,
+      "components": [
+        250
+      ],
+      "bounds": {
+        "x": 10,
+        "y": 1,
+        "w": 12,
+        "h": 29
+      },
+      "rgbaSha256": "0dabcb06e4ac5a40b3fdb3be37921f7f3c14bb5dd08e0cdf4b3a4c898f38a8c5"
+    },
+    {
+      "index": 65,
+      "visible": 250,
+      "edge": 0,
+      "partial": 0,
+      "components": [
+        250
+      ],
+      "bounds": {
+        "x": 8,
+        "y": 1,
+        "w": 14,
+        "h": 28
+      },
+      "rgbaSha256": "62c194d6779d2c6ae8f73ebd26458f1c9f7a035fd6586ebd043a7dd3a82889f1"
+    },
+    {
+      "index": 66,
+      "visible": 236,
+      "edge": 0,
+      "partial": 0,
+      "components": [
+        236
+      ],
+      "bounds": {
+        "x": 11,
+        "y": 2,
+        "w": 11,
+        "h": 29
+      },
+      "rgbaSha256": "44dde47069fe1c94eae263c7e67cf68daa5ebb1da83dd0b9c34b14eab0ddd509"
+    },
+    {
+      "index": 67,
+      "visible": 248,
+      "edge": 0,
+      "partial": 0,
+      "components": [
+        248
+      ],
+      "bounds": {
+        "x": 7,
+        "y": 1,
+        "w": 15,
+        "h": 30
+      },
+      "rgbaSha256": "8483fdd58f24a29e44ca26c8551ec890aa876fdc06d025ed7e12a6eb979ddcc4"
+    },
+    {
+      "index": 68,
+      "visible": 248,
+      "edge": 0,
+      "partial": 0,
+      "components": [
+        248
+      ],
+      "bounds": {
+        "x": 4,
+        "y": 7,
+        "w": 25,
+        "h": 22
+      },
+      "rgbaSha256": "aa44c364c23c5a3327c4e04b8f824b4ba6f35d37837881df67577d76e8e8b3f8"
+    },
+    {
+      "index": 69,
+      "visible": 239,
+      "edge": 0,
+      "partial": 0,
+      "components": [
+        239
+      ],
+      "bounds": {
+        "x": 2,
+        "y": 19,
+        "w": 29,
+        "h": 11
+      },
+      "rgbaSha256": "5780b4eef724dc463eea0fa715d7d2d483fc209084e47f2d111e2b097c1e40ab"
+    }
+  ],
+  "support": {
+    "attackBootLayerPixelsExact": 6,
+    "nearSoles": {
+      "idle": 30,
+      "crouch": 30,
+      "takeoff": 29,
+      "airborne": 28,
+      "land": 30
+    },
+    "scope": "native layer-local sole rows, not world collision/physical jumping or visible ownership proof; opposite far boot may overlap"
+  },
+  "authoringTools": [
+    "timeline.frame",
+    "skeleton.pose",
+    "timeline.clip"
+  ],
+  "authoringCalls": 87,
+  "scope": "Hand-fitted left-side native articulated action study; unarmed attack, local jump poses, one-shot death. Native left layout and art retained. Only timing/event/hold data from authored right; no right pixels. Not premium artistic acceptance, no combat physics. Left fish/chop require independent prop and hand contact authoring, not included."
+}

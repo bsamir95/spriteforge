@@ -1,0 +1,6491 @@
+{
+  "sourceHashes": {
+    "combined": "64876ba43050f45c26f98911624f2429f60707624d6d631dbeea9608d4a00e44",
+    "right": "6e8dded226c73bd6412e14c2ba106fa061edbc50e7c52d81273f82858dc4d441"
+  },
+  "locomotion": [
+    {
+      "direction": "down",
+      "assetId": "ce1e5896-612",
+      "spec": {
+        "tag": "walk",
+        "boneId": "near-foot",
+        "start": 0,
+        "end": 4,
+        "velocity": [
+          0,
+          5
+        ],
+        "axis": "xy",
+        "sole": {
+          "layerId": "48d03ad5-11e",
+          "tolerance": 1
+        }
+      },
+      "contact": {
+        "assetId": "ce1e5896-612",
+        "tag": "walk",
+        "direction": "down",
+        "position": 1,
+        "index": 2,
+        "ms": 100,
+        "boneId": "near-foot",
+        "start": 0,
+        "end": 4,
+        "axis": "xy",
+        "velocity": [
+          0,
+          5
+        ],
+        "drift": 0.5,
+        "tolerance": 0.5,
+        "sole": {
+          "layerId": "48d03ad5-11e",
+          "method": "visible-bottom-row-centroid",
+          "anchor": [
+            16,
+            28
+          ],
+          "at": "frame-start",
+          "status": "measured",
+          "measuredPositions": 5,
+          "unknownPositions": 0,
+          "drift": 0.5,
+          "worstPosition": 1,
+          "tolerance": 1,
+          "records": [
+            {
+              "index": 1,
+              "position": 0,
+              "ms": 0,
+              "state": "measured",
+              "native": [
+                20,
+                29
+              ],
+              "pixels": 5,
+              "world": [
+                4,
+                1
+              ]
+            },
+            {
+              "index": 2,
+              "position": 1,
+              "ms": 100,
+              "state": "measured",
+              "native": [
+                20,
+                29
+              ],
+              "pixels": 5,
+              "world": [
+                4,
+                1.5
+              ]
+            },
+            {
+              "index": 3,
+              "position": 2,
+              "ms": 200,
+              "state": "measured",
+              "native": [
+                20,
+                28
+              ],
+              "pixels": 5,
+              "world": [
+                4,
+                1
+              ]
+            },
+            {
+              "index": 4,
+              "position": 3,
+              "ms": 300,
+              "state": "measured",
+              "native": [
+                20,
+                28
+              ],
+              "pixels": 5,
+              "world": [
+                4,
+                1.5
+              ]
+            },
+            {
+              "index": 5,
+              "position": 4,
+              "ms": 400,
+              "state": "measured",
+              "native": [
+                20,
+                27
+              ],
+              "pixels": 5,
+              "world": [
+                4,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "warnings": []
+    },
+    {
+      "direction": "down",
+      "assetId": "ce1e5896-612",
+      "spec": {
+        "tag": "walk",
+        "boneId": "far-foot",
+        "start": 4,
+        "end": 7,
+        "velocity": [
+          0,
+          5
+        ],
+        "axis": "xy",
+        "sole": {
+          "layerId": "5c0979b1-a7f",
+          "tolerance": 1
+        }
+      },
+      "contact": {
+        "assetId": "ce1e5896-612",
+        "tag": "walk",
+        "direction": "down",
+        "position": 5,
+        "index": 6,
+        "ms": 500,
+        "boneId": "far-foot",
+        "start": 4,
+        "end": 7,
+        "axis": "xy",
+        "velocity": [
+          0,
+          5
+        ],
+        "drift": 0.5,
+        "tolerance": 0.5,
+        "sole": {
+          "layerId": "5c0979b1-a7f",
+          "method": "visible-bottom-row-centroid",
+          "anchor": [
+            16,
+            28
+          ],
+          "at": "frame-start",
+          "status": "measured",
+          "measuredPositions": 4,
+          "unknownPositions": 0,
+          "drift": 0.5,
+          "worstPosition": 5,
+          "tolerance": 1,
+          "records": [
+            {
+              "index": 5,
+              "position": 4,
+              "ms": 400,
+              "state": "measured",
+              "native": [
+                14,
+                29
+              ],
+              "pixels": 5,
+              "world": [
+                -2,
+                1
+              ]
+            },
+            {
+              "index": 6,
+              "position": 5,
+              "ms": 500,
+              "state": "measured",
+              "native": [
+                14,
+                29
+              ],
+              "pixels": 5,
+              "world": [
+                -2,
+                1.5
+              ]
+            },
+            {
+              "index": 7,
+              "position": 6,
+              "ms": 600,
+              "state": "measured",
+              "native": [
+                14,
+                28
+              ],
+              "pixels": 5,
+              "world": [
+                -2,
+                1
+              ]
+            },
+            {
+              "index": 8,
+              "position": 7,
+              "ms": 700,
+              "state": "measured",
+              "native": [
+                14,
+                28
+              ],
+              "pixels": 5,
+              "world": [
+                -2,
+                1.5
+              ]
+            }
+          ]
+        }
+      },
+      "warnings": []
+    },
+    {
+      "direction": "down",
+      "assetId": "ce1e5896-612",
+      "spec": {
+        "tag": "run",
+        "boneId": "near-foot",
+        "start": 0,
+        "end": 2,
+        "velocity": [
+          0,
+          11.538461538461533
+        ],
+        "axis": "xy",
+        "sole": {
+          "layerId": "48d03ad5-11e",
+          "tolerance": 1
+        }
+      },
+      "contact": {
+        "assetId": "ce1e5896-612",
+        "tag": "run",
+        "direction": "down",
+        "position": 2,
+        "index": 15,
+        "ms": 130,
+        "boneId": "near-foot",
+        "start": 0,
+        "end": 2,
+        "axis": "xy",
+        "velocity": [
+          0,
+          11.538461538461533
+        ],
+        "drift": 0.5,
+        "tolerance": 0.5,
+        "sole": {
+          "layerId": "48d03ad5-11e",
+          "method": "visible-bottom-row-centroid",
+          "anchor": [
+            16,
+            28
+          ],
+          "at": "frame-start",
+          "status": "measured",
+          "measuredPositions": 3,
+          "unknownPositions": 0,
+          "drift": 0.5000000000000007,
+          "worstPosition": 2,
+          "tolerance": 1,
+          "records": [
+            {
+              "index": 13,
+              "position": 0,
+              "ms": 0,
+              "state": "measured",
+              "native": [
+                20,
+                29
+              ],
+              "pixels": 5,
+              "world": [
+                4,
+                1
+              ]
+            },
+            {
+              "index": 14,
+              "position": 1,
+              "ms": 65,
+              "state": "measured",
+              "native": [
+                20,
+                28
+              ],
+              "pixels": 5,
+              "world": [
+                4,
+                0.7499999999999997
+              ]
+            },
+            {
+              "index": 15,
+              "position": 2,
+              "ms": 130,
+              "state": "measured",
+              "native": [
+                20,
+                27
+              ],
+              "pixels": 5,
+              "world": [
+                4,
+                0.49999999999999933
+              ]
+            }
+          ]
+        }
+      },
+      "warnings": []
+    },
+    {
+      "direction": "down",
+      "assetId": "ce1e5896-612",
+      "spec": {
+        "tag": "run",
+        "boneId": "far-foot",
+        "start": 4,
+        "end": 6,
+        "velocity": [
+          0,
+          11.538461538461533
+        ],
+        "axis": "xy",
+        "sole": {
+          "layerId": "5c0979b1-a7f",
+          "tolerance": 1
+        }
+      },
+      "contact": {
+        "assetId": "ce1e5896-612",
+        "tag": "run",
+        "direction": "down",
+        "position": 6,
+        "index": 19,
+        "ms": 390,
+        "boneId": "far-foot",
+        "start": 4,
+        "end": 6,
+        "axis": "xy",
+        "velocity": [
+          0,
+          11.538461538461533
+        ],
+        "drift": 0.5,
+        "tolerance": 0.5,
+        "sole": {
+          "layerId": "5c0979b1-a7f",
+          "method": "visible-bottom-row-centroid",
+          "anchor": [
+            16,
+            28
+          ],
+          "at": "frame-start",
+          "status": "measured",
+          "measuredPositions": 3,
+          "unknownPositions": 0,
+          "drift": 0.5000000000000007,
+          "worstPosition": 6,
+          "tolerance": 1,
+          "records": [
+            {
+              "index": 17,
+              "position": 4,
+              "ms": 260,
+              "state": "measured",
+              "native": [
+                14,
+                29
+              ],
+              "pixels": 5,
+              "world": [
+                -2,
+                1
+              ]
+            },
+            {
+              "index": 18,
+              "position": 5,
+              "ms": 325,
+              "state": "measured",
+              "native": [
+                14,
+                28
+              ],
+              "pixels": 5,
+              "world": [
+                -2,
+                0.7499999999999997
+              ]
+            },
+            {
+              "index": 19,
+              "position": 6,
+              "ms": 390,
+              "state": "measured",
+              "native": [
+                14,
+                27
+              ],
+              "pixels": 5,
+              "world": [
+                -2,
+                0.49999999999999933
+              ]
+            }
+          ]
+        }
+      },
+      "warnings": []
+    },
+    {
+      "direction": "left",
+      "assetId": "a57422df-694",
+      "spec": {
+        "tag": "walk",
+        "boneId": "near-foot",
+        "start": 0,
+        "end": 4,
+        "velocity": [
+          -10,
+          0
+        ],
+        "axis": "xy",
+        "sole": {
+          "layerId": "8e28bd72-15f",
+          "tolerance": 1
+        }
+      },
+      "contact": {
+        "assetId": "a57422df-694",
+        "tag": "walk",
+        "direction": "left",
+        "position": 0,
+        "index": 1,
+        "ms": 0,
+        "boneId": "near-foot",
+        "start": 0,
+        "end": 4,
+        "axis": "xy",
+        "velocity": [
+          -10,
+          0
+        ],
+        "drift": 0,
+        "tolerance": 0.5,
+        "sole": {
+          "layerId": "8e28bd72-15f",
+          "method": "visible-bottom-row-centroid",
+          "anchor": [
+            16,
+            28
+          ],
+          "at": "frame-start",
+          "status": "measured",
+          "measuredPositions": 5,
+          "unknownPositions": 0,
+          "drift": 0,
+          "worstPosition": 0,
+          "tolerance": 1,
+          "records": [
+            {
+              "index": 1,
+              "position": 0,
+              "ms": 0,
+              "state": "measured",
+              "native": [
+                13,
+                30
+              ],
+              "pixels": 5,
+              "world": [
+                -3,
+                2
+              ]
+            },
+            {
+              "index": 2,
+              "position": 1,
+              "ms": 100,
+              "state": "measured",
+              "native": [
+                14,
+                30
+              ],
+              "pixels": 5,
+              "world": [
+                -3,
+                2
+              ]
+            },
+            {
+              "index": 3,
+              "position": 2,
+              "ms": 200,
+              "state": "measured",
+              "native": [
+                15,
+                30
+              ],
+              "pixels": 5,
+              "world": [
+                -3,
+                2
+              ]
+            },
+            {
+              "index": 4,
+              "position": 3,
+              "ms": 300,
+              "state": "measured",
+              "native": [
+                16,
+                30
+              ],
+              "pixels": 5,
+              "world": [
+                -3,
+                2
+              ]
+            },
+            {
+              "index": 5,
+              "position": 4,
+              "ms": 400,
+              "state": "measured",
+              "native": [
+                17,
+                30
+              ],
+              "pixels": 5,
+              "world": [
+                -3,
+                2
+              ]
+            }
+          ]
+        }
+      },
+      "warnings": []
+    },
+    {
+      "direction": "left",
+      "assetId": "a57422df-694",
+      "spec": {
+        "tag": "walk",
+        "boneId": "far-foot",
+        "start": 4,
+        "end": 7,
+        "velocity": [
+          -10,
+          0
+        ],
+        "axis": "xy",
+        "sole": {
+          "layerId": "5359e8c0-8bc",
+          "tolerance": 1
+        }
+      },
+      "contact": {
+        "assetId": "a57422df-694",
+        "tag": "walk",
+        "direction": "left",
+        "position": 4,
+        "index": 5,
+        "ms": 400,
+        "boneId": "far-foot",
+        "start": 4,
+        "end": 7,
+        "axis": "xy",
+        "velocity": [
+          -10,
+          0
+        ],
+        "drift": 0,
+        "tolerance": 0.5,
+        "sole": {
+          "layerId": "5359e8c0-8bc",
+          "method": "visible-bottom-row-centroid",
+          "anchor": [
+            16,
+            28
+          ],
+          "at": "frame-start",
+          "status": "not-comparable",
+          "measuredPositions": 0,
+          "unknownPositions": 4,
+          "drift": null,
+          "worstPosition": null,
+          "tolerance": 1,
+          "records": [
+            {
+              "index": 5,
+              "position": 4,
+              "ms": 400,
+              "state": "unknown",
+              "reason": "sole-occluded"
+            },
+            {
+              "index": 6,
+              "position": 5,
+              "ms": 500,
+              "state": "unknown",
+              "reason": "sole-occluded"
+            },
+            {
+              "index": 7,
+              "position": 6,
+              "ms": 600,
+              "state": "unknown",
+              "reason": "sole-occluded"
+            },
+            {
+              "index": 8,
+              "position": 7,
+              "ms": 700,
+              "state": "unknown",
+              "reason": "sole-occluded"
+            }
+          ]
+        }
+      },
+      "warnings": [
+        {
+          "assetId": "a57422df-694",
+          "tag": "walk",
+          "direction": "left",
+          "position": 4,
+          "index": 5,
+          "ms": 400,
+          "code": "sole-contact-not-comparable",
+          "severity": "warning",
+          "layerId": "5359e8c0-8bc",
+          "unknownPositions": 4
+        }
+      ]
+    },
+    {
+      "direction": "left",
+      "assetId": "a57422df-694",
+      "spec": {
+        "tag": "run",
+        "boneId": "near-foot",
+        "start": 0,
+        "end": 2,
+        "velocity": [
+          -23.076923076923077,
+          -3.552713678800501e-15
+        ],
+        "axis": "xy",
+        "sole": {
+          "layerId": "8e28bd72-15f",
+          "tolerance": 1
+        }
+      },
+      "contact": {
+        "assetId": "a57422df-694",
+        "tag": "run",
+        "direction": "left",
+        "position": 1,
+        "index": 14,
+        "ms": 65,
+        "boneId": "near-foot",
+        "start": 0,
+        "end": 2,
+        "axis": "xy",
+        "velocity": [
+          -23.076923076923077,
+          -3.552713678800501e-15
+        ],
+        "drift": 0.5,
+        "tolerance": 0.5,
+        "sole": {
+          "layerId": "8e28bd72-15f",
+          "method": "visible-bottom-row-centroid",
+          "anchor": [
+            16,
+            28
+          ],
+          "at": "frame-start",
+          "status": "measured",
+          "measuredPositions": 3,
+          "unknownPositions": 0,
+          "drift": 0.5,
+          "worstPosition": 1,
+          "tolerance": 1,
+          "records": [
+            {
+              "index": 13,
+              "position": 0,
+              "ms": 0,
+              "state": "measured",
+              "native": [
+                13,
+                30
+              ],
+              "pixels": 5,
+              "world": [
+                -3,
+                2
+              ]
+            },
+            {
+              "index": 14,
+              "position": 1,
+              "ms": 65,
+              "state": "measured",
+              "native": [
+                15,
+                30
+              ],
+              "pixels": 5,
+              "world": [
+                -2.5,
+                1.9999999999999998
+              ]
+            },
+            {
+              "index": 15,
+              "position": 2,
+              "ms": 130,
+              "state": "measured",
+              "native": [
+                16,
+                30
+              ],
+              "pixels": 5,
+              "world": [
+                -3,
+                1.9999999999999996
+              ]
+            }
+          ]
+        }
+      },
+      "warnings": []
+    },
+    {
+      "direction": "left",
+      "assetId": "a57422df-694",
+      "spec": {
+        "tag": "run",
+        "boneId": "far-foot",
+        "start": 4,
+        "end": 6,
+        "velocity": [
+          -23.076923076923077,
+          -3.552713678800501e-15
+        ],
+        "axis": "xy",
+        "sole": {
+          "layerId": "5359e8c0-8bc",
+          "tolerance": 1
+        }
+      },
+      "contact": {
+        "assetId": "a57422df-694",
+        "tag": "run",
+        "direction": "left",
+        "position": 5,
+        "index": 18,
+        "ms": 325,
+        "boneId": "far-foot",
+        "start": 4,
+        "end": 6,
+        "axis": "xy",
+        "velocity": [
+          -23.076923076923077,
+          -3.552713678800501e-15
+        ],
+        "drift": 0.5,
+        "tolerance": 0.5,
+        "sole": {
+          "layerId": "5359e8c0-8bc",
+          "method": "visible-bottom-row-centroid",
+          "anchor": [
+            16,
+            28
+          ],
+          "at": "frame-start",
+          "status": "not-comparable",
+          "measuredPositions": 0,
+          "unknownPositions": 3,
+          "drift": null,
+          "worstPosition": null,
+          "tolerance": 1,
+          "records": [
+            {
+              "index": 17,
+              "position": 4,
+              "ms": 260,
+              "state": "unknown",
+              "reason": "sole-occluded"
+            },
+            {
+              "index": 18,
+              "position": 5,
+              "ms": 325,
+              "state": "unknown",
+              "reason": "sole-occluded"
+            },
+            {
+              "index": 19,
+              "position": 6,
+              "ms": 390,
+              "state": "unknown",
+              "reason": "sole-occluded"
+            }
+          ]
+        }
+      },
+      "warnings": [
+        {
+          "assetId": "a57422df-694",
+          "tag": "run",
+          "direction": "left",
+          "position": 4,
+          "index": 17,
+          "ms": 260,
+          "code": "sole-contact-not-comparable",
+          "severity": "warning",
+          "layerId": "5359e8c0-8bc",
+          "unknownPositions": 3
+        }
+      ]
+    },
+    {
+      "direction": "up",
+      "assetId": "f319cc4e-311",
+      "spec": {
+        "tag": "walk",
+        "boneId": "near-foot",
+        "start": 0,
+        "end": 4,
+        "velocity": [
+          0,
+          -5
+        ],
+        "axis": "xy",
+        "sole": {
+          "layerId": "8f2d6349-fd9",
+          "tolerance": 1
+        }
+      },
+      "contact": {
+        "assetId": "f319cc4e-311",
+        "tag": "walk",
+        "direction": "up",
+        "position": 1,
+        "index": 2,
+        "ms": 100,
+        "boneId": "near-foot",
+        "start": 0,
+        "end": 4,
+        "axis": "xy",
+        "velocity": [
+          0,
+          -5
+        ],
+        "drift": 0.5,
+        "tolerance": 0.5,
+        "sole": {
+          "layerId": "8f2d6349-fd9",
+          "method": "visible-bottom-row-centroid",
+          "anchor": [
+            16,
+            28
+          ],
+          "at": "frame-start",
+          "status": "measured",
+          "measuredPositions": 5,
+          "unknownPositions": 0,
+          "drift": 0.5,
+          "worstPosition": 1,
+          "tolerance": 1,
+          "records": [
+            {
+              "index": 1,
+              "position": 0,
+              "ms": 0,
+              "state": "measured",
+              "native": [
+                13.5,
+                27
+              ],
+              "pixels": 6,
+              "world": [
+                -2.5,
+                -1
+              ]
+            },
+            {
+              "index": 2,
+              "position": 1,
+              "ms": 100,
+              "state": "measured",
+              "native": [
+                13.5,
+                27
+              ],
+              "pixels": 6,
+              "world": [
+                -2.5,
+                -1.5
+              ]
+            },
+            {
+              "index": 3,
+              "position": 2,
+              "ms": 200,
+              "state": "measured",
+              "native": [
+                13.5,
+                28
+              ],
+              "pixels": 6,
+              "world": [
+                -2.5,
+                -1
+              ]
+            },
+            {
+              "index": 4,
+              "position": 3,
+              "ms": 300,
+              "state": "measured",
+              "native": [
+                13.5,
+                28
+              ],
+              "pixels": 6,
+              "world": [
+                -2.5,
+                -1.5
+              ]
+            },
+            {
+              "index": 5,
+              "position": 4,
+              "ms": 400,
+              "state": "measured",
+              "native": [
+                13.5,
+                29
+              ],
+              "pixels": 6,
+              "world": [
+                -2.5,
+                -1
+              ]
+            }
+          ]
+        }
+      },
+      "warnings": []
+    },
+    {
+      "direction": "up",
+      "assetId": "f319cc4e-311",
+      "spec": {
+        "tag": "walk",
+        "boneId": "far-foot",
+        "start": 4,
+        "end": 7,
+        "velocity": [
+          0,
+          -5
+        ],
+        "axis": "xy",
+        "sole": {
+          "layerId": "6f27a747-70f",
+          "tolerance": 1
+        }
+      },
+      "contact": {
+        "assetId": "f319cc4e-311",
+        "tag": "walk",
+        "direction": "up",
+        "position": 5,
+        "index": 6,
+        "ms": 500,
+        "boneId": "far-foot",
+        "start": 4,
+        "end": 7,
+        "axis": "xy",
+        "velocity": [
+          0,
+          -5
+        ],
+        "drift": 0.5,
+        "tolerance": 0.5,
+        "sole": {
+          "layerId": "6f27a747-70f",
+          "method": "visible-bottom-row-centroid",
+          "anchor": [
+            16,
+            28
+          ],
+          "at": "frame-start",
+          "status": "measured",
+          "measuredPositions": 4,
+          "unknownPositions": 0,
+          "drift": 0.5,
+          "worstPosition": 5,
+          "tolerance": 1,
+          "records": [
+            {
+              "index": 5,
+              "position": 4,
+              "ms": 400,
+              "state": "measured",
+              "native": [
+                19.5,
+                27
+              ],
+              "pixels": 6,
+              "world": [
+                3.5,
+                -1
+              ]
+            },
+            {
+              "index": 6,
+              "position": 5,
+              "ms": 500,
+              "state": "measured",
+              "native": [
+                19.5,
+                27
+              ],
+              "pixels": 6,
+              "world": [
+                3.5,
+                -1.5
+              ]
+            },
+            {
+              "index": 7,
+              "position": 6,
+              "ms": 600,
+              "state": "measured",
+              "native": [
+                19.5,
+                28
+              ],
+              "pixels": 6,
+              "world": [
+                3.5,
+                -1
+              ]
+            },
+            {
+              "index": 8,
+              "position": 7,
+              "ms": 700,
+              "state": "measured",
+              "native": [
+                19.5,
+                28
+              ],
+              "pixels": 6,
+              "world": [
+                3.5,
+                -1.5
+              ]
+            }
+          ]
+        }
+      },
+      "warnings": []
+    },
+    {
+      "direction": "up",
+      "assetId": "f319cc4e-311",
+      "spec": {
+        "tag": "run",
+        "boneId": "near-foot",
+        "start": 0,
+        "end": 2,
+        "velocity": [
+          3.552713678800501e-15,
+          -11.538461538461537
+        ],
+        "axis": "xy",
+        "sole": {
+          "layerId": "8f2d6349-fd9",
+          "tolerance": 1
+        }
+      },
+      "contact": {
+        "assetId": "f319cc4e-311",
+        "tag": "run",
+        "direction": "up",
+        "position": 2,
+        "index": 15,
+        "ms": 130,
+        "boneId": "near-foot",
+        "start": 0,
+        "end": 2,
+        "axis": "xy",
+        "velocity": [
+          3.552713678800501e-15,
+          -11.538461538461537
+        ],
+        "drift": 0.5,
+        "tolerance": 0.5,
+        "sole": {
+          "layerId": "8f2d6349-fd9",
+          "method": "visible-bottom-row-centroid",
+          "anchor": [
+            16,
+            28
+          ],
+          "at": "frame-start",
+          "status": "measured",
+          "measuredPositions": 3,
+          "unknownPositions": 0,
+          "drift": 0.5000000000000002,
+          "worstPosition": 2,
+          "tolerance": 1,
+          "records": [
+            {
+              "index": 13,
+              "position": 0,
+              "ms": 0,
+              "state": "measured",
+              "native": [
+                13.5,
+                27
+              ],
+              "pixels": 6,
+              "world": [
+                -2.5,
+                -1
+              ]
+            },
+            {
+              "index": 14,
+              "position": 1,
+              "ms": 65,
+              "state": "measured",
+              "native": [
+                13.5,
+                28
+              ],
+              "pixels": 6,
+              "world": [
+                -2.4999999999999996,
+                -0.7499999999999999
+              ]
+            },
+            {
+              "index": 15,
+              "position": 2,
+              "ms": 130,
+              "state": "measured",
+              "native": [
+                13.5,
+                29
+              ],
+              "pixels": 6,
+              "world": [
+                -2.4999999999999996,
+                -0.4999999999999998
+              ]
+            }
+          ]
+        }
+      },
+      "warnings": []
+    },
+    {
+      "direction": "up",
+      "assetId": "f319cc4e-311",
+      "spec": {
+        "tag": "run",
+        "boneId": "far-foot",
+        "start": 4,
+        "end": 6,
+        "velocity": [
+          3.552713678800501e-15,
+          -11.538461538461537
+        ],
+        "axis": "xy",
+        "sole": {
+          "layerId": "6f27a747-70f",
+          "tolerance": 1
+        }
+      },
+      "contact": {
+        "assetId": "f319cc4e-311",
+        "tag": "run",
+        "direction": "up",
+        "position": 6,
+        "index": 19,
+        "ms": 390,
+        "boneId": "far-foot",
+        "start": 4,
+        "end": 6,
+        "axis": "xy",
+        "velocity": [
+          3.552713678800501e-15,
+          -11.538461538461537
+        ],
+        "drift": 0.5,
+        "tolerance": 0.5,
+        "sole": {
+          "layerId": "6f27a747-70f",
+          "method": "visible-bottom-row-centroid",
+          "anchor": [
+            16,
+            28
+          ],
+          "at": "frame-start",
+          "status": "measured",
+          "measuredPositions": 3,
+          "unknownPositions": 0,
+          "drift": 0.5000000000000002,
+          "worstPosition": 6,
+          "tolerance": 1,
+          "records": [
+            {
+              "index": 17,
+              "position": 4,
+              "ms": 260,
+              "state": "measured",
+              "native": [
+                19.5,
+                27
+              ],
+              "pixels": 6,
+              "world": [
+                3.5,
+                -1
+              ]
+            },
+            {
+              "index": 18,
+              "position": 5,
+              "ms": 325,
+              "state": "measured",
+              "native": [
+                19.5,
+                28
+              ],
+              "pixels": 6,
+              "world": [
+                3.5000000000000004,
+                -0.7499999999999999
+              ]
+            },
+            {
+              "index": 19,
+              "position": 6,
+              "ms": 390,
+              "state": "measured",
+              "native": [
+                19.5,
+                29
+              ],
+              "pixels": 6,
+              "world": [
+                3.5000000000000004,
+                -0.4999999999999998
+              ]
+            }
+          ]
+        }
+      },
+      "warnings": []
+    },
+    {
+      "direction": "right",
+      "assetId": "77ebc419-f80",
+      "spec": {
+        "tag": "walk",
+        "boneId": "near-foot",
+        "start": 4,
+        "end": 7,
+        "velocity": [
+          10,
+          0
+        ],
+        "axis": "xy",
+        "sole": {
+          "layerId": "fb420ade-67f",
+          "tolerance": 1
+        }
+      },
+      "contact": {
+        "assetId": "77ebc419-f80",
+        "tag": "walk",
+        "direction": "right",
+        "position": 4,
+        "index": 5,
+        "ms": 400,
+        "boneId": "near-foot",
+        "start": 4,
+        "end": 7,
+        "axis": "xy",
+        "velocity": [
+          10,
+          0
+        ],
+        "drift": 0,
+        "tolerance": 0.5,
+        "sole": {
+          "layerId": "fb420ade-67f",
+          "method": "visible-bottom-row-centroid",
+          "anchor": [
+            16,
+            28
+          ],
+          "at": "frame-start",
+          "status": "measured",
+          "measuredPositions": 4,
+          "unknownPositions": 0,
+          "drift": 0,
+          "worstPosition": 4,
+          "tolerance": 1,
+          "records": [
+            {
+              "index": 5,
+              "position": 4,
+              "ms": 400,
+              "state": "measured",
+              "native": [
+                19,
+                30
+              ],
+              "pixels": 5,
+              "world": [
+                3,
+                2
+              ]
+            },
+            {
+              "index": 6,
+              "position": 5,
+              "ms": 500,
+              "state": "measured",
+              "native": [
+                18,
+                30
+              ],
+              "pixels": 5,
+              "world": [
+                3,
+                2
+              ]
+            },
+            {
+              "index": 7,
+              "position": 6,
+              "ms": 600,
+              "state": "measured",
+              "native": [
+                17,
+                30
+              ],
+              "pixels": 5,
+              "world": [
+                3,
+                2
+              ]
+            },
+            {
+              "index": 8,
+              "position": 7,
+              "ms": 700,
+              "state": "measured",
+              "native": [
+                16,
+                30
+              ],
+              "pixels": 5,
+              "world": [
+                3,
+                2
+              ]
+            }
+          ]
+        }
+      },
+      "warnings": []
+    },
+    {
+      "direction": "right",
+      "assetId": "77ebc419-f80",
+      "spec": {
+        "tag": "walk",
+        "boneId": "far-foot",
+        "start": 0,
+        "end": 4,
+        "velocity": [
+          10,
+          0
+        ],
+        "axis": "xy",
+        "sole": {
+          "layerId": "99d5794a-ae4",
+          "tolerance": 1
+        }
+      },
+      "contact": {
+        "assetId": "77ebc419-f80",
+        "tag": "walk",
+        "direction": "right",
+        "position": 0,
+        "index": 1,
+        "ms": 0,
+        "boneId": "far-foot",
+        "start": 0,
+        "end": 4,
+        "axis": "xy",
+        "velocity": [
+          10,
+          0
+        ],
+        "drift": 0,
+        "tolerance": 0.5,
+        "sole": {
+          "layerId": "99d5794a-ae4",
+          "method": "visible-bottom-row-centroid",
+          "anchor": [
+            16,
+            28
+          ],
+          "at": "frame-start",
+          "status": "not-comparable",
+          "measuredPositions": 0,
+          "unknownPositions": 5,
+          "drift": null,
+          "worstPosition": null,
+          "tolerance": 1,
+          "records": [
+            {
+              "index": 1,
+              "position": 0,
+              "ms": 0,
+              "state": "unknown",
+              "reason": "sole-occluded"
+            },
+            {
+              "index": 2,
+              "position": 1,
+              "ms": 100,
+              "state": "unknown",
+              "reason": "sole-occluded"
+            },
+            {
+              "index": 3,
+              "position": 2,
+              "ms": 200,
+              "state": "unknown",
+              "reason": "sole-occluded"
+            },
+            {
+              "index": 4,
+              "position": 3,
+              "ms": 300,
+              "state": "unknown",
+              "reason": "sole-occluded"
+            },
+            {
+              "index": 5,
+              "position": 4,
+              "ms": 400,
+              "state": "unknown",
+              "reason": "sole-occluded"
+            }
+          ]
+        }
+      },
+      "warnings": [
+        {
+          "assetId": "77ebc419-f80",
+          "tag": "walk",
+          "direction": "right",
+          "position": 0,
+          "index": 1,
+          "ms": 0,
+          "code": "sole-contact-not-comparable",
+          "severity": "warning",
+          "layerId": "99d5794a-ae4",
+          "unknownPositions": 5
+        }
+      ]
+    },
+    {
+      "direction": "right",
+      "assetId": "77ebc419-f80",
+      "spec": {
+        "tag": "run",
+        "boneId": "near-foot",
+        "start": 4,
+        "end": 6,
+        "velocity": [
+          23.07692307692308,
+          0
+        ],
+        "axis": "xy",
+        "sole": {
+          "layerId": "fb420ade-67f",
+          "tolerance": 1
+        }
+      },
+      "contact": {
+        "assetId": "77ebc419-f80",
+        "tag": "run",
+        "direction": "right",
+        "position": 5,
+        "index": 18,
+        "ms": 325,
+        "boneId": "near-foot",
+        "start": 4,
+        "end": 6,
+        "axis": "xy",
+        "velocity": [
+          23.07692307692308,
+          0
+        ],
+        "drift": 0.5,
+        "tolerance": 0.5,
+        "sole": {
+          "layerId": "fb420ade-67f",
+          "method": "visible-bottom-row-centroid",
+          "anchor": [
+            16,
+            28
+          ],
+          "at": "frame-start",
+          "status": "measured",
+          "measuredPositions": 3,
+          "unknownPositions": 0,
+          "drift": 0.5,
+          "worstPosition": 5,
+          "tolerance": 1,
+          "records": [
+            {
+              "index": 17,
+              "position": 4,
+              "ms": 260,
+              "state": "measured",
+              "native": [
+                19,
+                30
+              ],
+              "pixels": 5,
+              "world": [
+                3,
+                2
+              ]
+            },
+            {
+              "index": 18,
+              "position": 5,
+              "ms": 325,
+              "state": "measured",
+              "native": [
+                17,
+                30
+              ],
+              "pixels": 5,
+              "world": [
+                2.5,
+                2
+              ]
+            },
+            {
+              "index": 19,
+              "position": 6,
+              "ms": 390,
+              "state": "measured",
+              "native": [
+                16,
+                30
+              ],
+              "pixels": 5,
+              "world": [
+                3.0000000000000004,
+                2
+              ]
+            }
+          ]
+        }
+      },
+      "warnings": []
+    },
+    {
+      "direction": "right",
+      "assetId": "77ebc419-f80",
+      "spec": {
+        "tag": "run",
+        "boneId": "far-foot",
+        "start": 0,
+        "end": 2,
+        "velocity": [
+          23.07692307692308,
+          0
+        ],
+        "axis": "xy",
+        "sole": {
+          "layerId": "99d5794a-ae4",
+          "tolerance": 1
+        }
+      },
+      "contact": {
+        "assetId": "77ebc419-f80",
+        "tag": "run",
+        "direction": "right",
+        "position": 1,
+        "index": 14,
+        "ms": 65,
+        "boneId": "far-foot",
+        "start": 0,
+        "end": 2,
+        "axis": "xy",
+        "velocity": [
+          23.07692307692308,
+          0
+        ],
+        "drift": 0.5,
+        "tolerance": 0.5,
+        "sole": {
+          "layerId": "99d5794a-ae4",
+          "method": "visible-bottom-row-centroid",
+          "anchor": [
+            16,
+            28
+          ],
+          "at": "frame-start",
+          "status": "not-comparable",
+          "measuredPositions": 0,
+          "unknownPositions": 3,
+          "drift": null,
+          "worstPosition": null,
+          "tolerance": 1,
+          "records": [
+            {
+              "index": 13,
+              "position": 0,
+              "ms": 0,
+              "state": "unknown",
+              "reason": "sole-occluded"
+            },
+            {
+              "index": 14,
+              "position": 1,
+              "ms": 65,
+              "state": "unknown",
+              "reason": "sole-occluded"
+            },
+            {
+              "index": 15,
+              "position": 2,
+              "ms": 130,
+              "state": "unknown",
+              "reason": "sole-occluded"
+            }
+          ]
+        }
+      },
+      "warnings": [
+        {
+          "assetId": "77ebc419-f80",
+          "tag": "run",
+          "direction": "right",
+          "position": 0,
+          "index": 13,
+          "ms": 0,
+          "code": "sole-contact-not-comparable",
+          "severity": "warning",
+          "layerId": "99d5794a-ae4",
+          "unknownPositions": 3
+        }
+      ]
+    }
+  ],
+  "stationary": [
+    {
+      "direction": "down",
+      "tag": "floor-pickup",
+      "frames": [
+        {
+          "index": 21,
+          "contacts": [
+            {
+              "chainId": "near-plant",
+              "target": [
+                19,
+                26
+              ],
+              "actual": [
+                19,
+                26
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                13,
+                26
+              ],
+              "actual": [
+                13,
+                26
+              ],
+              "error": 0
+            }
+          ]
+        },
+        {
+          "index": 22,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                22,
+                22
+              ],
+              "actual": [
+                22,
+                22
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                10,
+                22
+              ],
+              "actual": [
+                10,
+                22
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                19,
+                26
+              ],
+              "actual": [
+                19,
+                26
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                13,
+                26
+              ],
+              "actual": [
+                13.000000000000002,
+                26
+              ],
+              "error": 1.7763568394002505e-15
+            }
+          ]
+        },
+        {
+          "index": 23,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                22,
+                23
+              ],
+              "actual": [
+                22,
+                23
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                10,
+                23
+              ],
+              "actual": [
+                10,
+                23
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                19,
+                26
+              ],
+              "actual": [
+                19,
+                26
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                13,
+                26
+              ],
+              "actual": [
+                12.999999999999998,
+                25.999999999999996
+              ],
+              "error": 3.972054645195637e-15
+            }
+          ]
+        },
+        {
+          "index": 24,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                20,
+                25
+              ],
+              "actual": [
+                20,
+                25
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                12,
+                25
+              ],
+              "actual": [
+                12,
+                24.999999999999996
+              ],
+              "error": 3.552713678800501e-15
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                19,
+                26
+              ],
+              "actual": [
+                19,
+                26
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                13,
+                26
+              ],
+              "actual": [
+                12.999999999999998,
+                25.999999999999996
+              ],
+              "error": 3.972054645195637e-15
+            }
+          ]
+        },
+        {
+          "index": 25,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                20,
+                22
+              ],
+              "actual": [
+                20,
+                21.999999999999996
+              ],
+              "error": 3.552713678800501e-15
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                12,
+                21.999999999999996
+              ],
+              "actual": [
+                12,
+                21.999999999999996
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                19,
+                26
+              ],
+              "actual": [
+                19,
+                26
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                13,
+                26
+              ],
+              "actual": [
+                13,
+                26
+              ],
+              "error": 0
+            }
+          ]
+        },
+        {
+          "index": 26,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                20,
+                19
+              ],
+              "actual": [
+                20,
+                18.999999999999996
+              ],
+              "error": 3.552713678800501e-15
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                12,
+                18.999999999999996
+              ],
+              "actual": [
+                12,
+                18.999999999999996
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                19,
+                26
+              ],
+              "actual": [
+                19,
+                26
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                13,
+                26
+              ],
+              "actual": [
+                13,
+                26
+              ],
+              "error": 0
+            }
+          ]
+        },
+        {
+          "index": 27,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                20,
+                17
+              ],
+              "actual": [
+                20,
+                16.999999999999996
+              ],
+              "error": 3.552713678800501e-15
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                12,
+                16.999999999999996
+              ],
+              "actual": [
+                12,
+                16.999999999999996
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                19,
+                26
+              ],
+              "actual": [
+                19,
+                26
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                13,
+                26
+              ],
+              "actual": [
+                13,
+                26
+              ],
+              "error": 0
+            }
+          ]
+        }
+      ],
+      "feet": [
+        {
+          "assetId": "ce1e5896-612",
+          "tag": "floor-pickup",
+          "direction": "down",
+          "position": 0,
+          "index": 21,
+          "ms": 0,
+          "boneId": "near-foot",
+          "start": 0,
+          "end": 6,
+          "axis": "xy",
+          "velocity": [
+            0,
+            0
+          ],
+          "drift": 0,
+          "tolerance": 0.5,
+          "sole": {
+            "layerId": "48d03ad5-11e",
+            "method": "visible-bottom-row-centroid",
+            "anchor": [
+              16,
+              28
+            ],
+            "at": "frame-start",
+            "status": "not-comparable",
+            "measuredPositions": 3,
+            "unknownPositions": 4,
+            "drift": null,
+            "worstPosition": null,
+            "tolerance": 1,
+            "records": [
+              {
+                "index": 21,
+                "position": 0,
+                "ms": 0,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 22,
+                "position": 1,
+                "ms": 200,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 23,
+                "position": 2,
+                "ms": 320,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 24,
+                "position": 3,
+                "ms": 440,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 25,
+                "position": 4,
+                "ms": 600,
+                "state": "measured",
+                "native": [
+                  20,
+                  28
+                ],
+                "pixels": 5,
+                "world": [
+                  4,
+                  0
+                ]
+              },
+              {
+                "index": 26,
+                "position": 5,
+                "ms": 740,
+                "state": "measured",
+                "native": [
+                  20,
+                  28
+                ],
+                "pixels": 5,
+                "world": [
+                  4,
+                  0
+                ]
+              },
+              {
+                "index": 27,
+                "position": 6,
+                "ms": 860,
+                "state": "measured",
+                "native": [
+                  20,
+                  28
+                ],
+                "pixels": 5,
+                "world": [
+                  4,
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "assetId": "ce1e5896-612",
+          "tag": "floor-pickup",
+          "direction": "down",
+          "position": 2,
+          "index": 23,
+          "ms": 320,
+          "boneId": "far-foot",
+          "start": 0,
+          "end": 6,
+          "axis": "xy",
+          "velocity": [
+            0,
+            0
+          ],
+          "drift": 3.972054645195637e-15,
+          "tolerance": 0.5,
+          "sole": {
+            "layerId": "5c0979b1-a7f",
+            "method": "visible-bottom-row-centroid",
+            "anchor": [
+              16,
+              28
+            ],
+            "at": "frame-start",
+            "status": "not-comparable",
+            "measuredPositions": 3,
+            "unknownPositions": 4,
+            "drift": null,
+            "worstPosition": null,
+            "tolerance": 1,
+            "records": [
+              {
+                "index": 21,
+                "position": 0,
+                "ms": 0,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 22,
+                "position": 1,
+                "ms": 200,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 23,
+                "position": 2,
+                "ms": 320,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 24,
+                "position": 3,
+                "ms": 440,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 25,
+                "position": 4,
+                "ms": 600,
+                "state": "measured",
+                "native": [
+                  14,
+                  28
+                ],
+                "pixels": 5,
+                "world": [
+                  -2,
+                  0
+                ]
+              },
+              {
+                "index": 26,
+                "position": 5,
+                "ms": 740,
+                "state": "measured",
+                "native": [
+                  14,
+                  28
+                ],
+                "pixels": 5,
+                "world": [
+                  -2,
+                  0
+                ]
+              },
+              {
+                "index": 27,
+                "position": 6,
+                "ms": 860,
+                "state": "measured",
+                "native": [
+                  14,
+                  28
+                ],
+                "pixels": 5,
+                "world": [
+                  -2,
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "direction": "down",
+      "tag": "floor-putdown",
+      "frames": [
+        {
+          "index": 28,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                20,
+                17
+              ],
+              "actual": [
+                20,
+                16.999999999999996
+              ],
+              "error": 3.552713678800501e-15
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                12,
+                16.999999999999996
+              ],
+              "actual": [
+                12,
+                16.999999999999996
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                19,
+                26
+              ],
+              "actual": [
+                19,
+                26
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                13,
+                26
+              ],
+              "actual": [
+                13,
+                26
+              ],
+              "error": 0
+            }
+          ]
+        },
+        {
+          "index": 29,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                20,
+                21
+              ],
+              "actual": [
+                20,
+                21
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                12,
+                21
+              ],
+              "actual": [
+                12,
+                21.000000000000004
+              ],
+              "error": 3.552713678800501e-15
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                19,
+                26
+              ],
+              "actual": [
+                19,
+                26
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                13,
+                26
+              ],
+              "actual": [
+                13.000000000000002,
+                26
+              ],
+              "error": 1.7763568394002505e-15
+            }
+          ]
+        },
+        {
+          "index": 30,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                20,
+                25
+              ],
+              "actual": [
+                20,
+                25
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                12,
+                25
+              ],
+              "actual": [
+                12,
+                24.999999999999996
+              ],
+              "error": 3.552713678800501e-15
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                19,
+                26
+              ],
+              "actual": [
+                19,
+                26
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                13,
+                26
+              ],
+              "actual": [
+                12.999999999999998,
+                25.999999999999996
+              ],
+              "error": 3.972054645195637e-15
+            }
+          ]
+        },
+        {
+          "index": 31,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                22,
+                23
+              ],
+              "actual": [
+                22,
+                23
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                10,
+                23
+              ],
+              "actual": [
+                10,
+                23
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                19,
+                26
+              ],
+              "actual": [
+                19,
+                26
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                13,
+                26
+              ],
+              "actual": [
+                12.999999999999998,
+                25.999999999999996
+              ],
+              "error": 3.972054645195637e-15
+            }
+          ]
+        },
+        {
+          "index": 32,
+          "contacts": [
+            {
+              "chainId": "near-plant",
+              "target": [
+                19,
+                26
+              ],
+              "actual": [
+                19,
+                26
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                13,
+                26
+              ],
+              "actual": [
+                13,
+                26
+              ],
+              "error": 0
+            }
+          ]
+        }
+      ],
+      "feet": [
+        {
+          "assetId": "ce1e5896-612",
+          "tag": "floor-putdown",
+          "direction": "down",
+          "position": 0,
+          "index": 28,
+          "ms": 0,
+          "boneId": "near-foot",
+          "start": 0,
+          "end": 4,
+          "axis": "xy",
+          "velocity": [
+            0,
+            0
+          ],
+          "drift": 0,
+          "tolerance": 0.5,
+          "sole": {
+            "layerId": "48d03ad5-11e",
+            "method": "visible-bottom-row-centroid",
+            "anchor": [
+              16,
+              28
+            ],
+            "at": "frame-start",
+            "status": "not-comparable",
+            "measuredPositions": 2,
+            "unknownPositions": 3,
+            "drift": null,
+            "worstPosition": null,
+            "tolerance": 1,
+            "records": [
+              {
+                "index": 28,
+                "position": 0,
+                "ms": 0,
+                "state": "measured",
+                "native": [
+                  20,
+                  28
+                ],
+                "pixels": 5,
+                "world": [
+                  4,
+                  0
+                ]
+              },
+              {
+                "index": 29,
+                "position": 1,
+                "ms": 140,
+                "state": "measured",
+                "native": [
+                  20,
+                  28
+                ],
+                "pixels": 5,
+                "world": [
+                  4,
+                  0
+                ]
+              },
+              {
+                "index": 30,
+                "position": 2,
+                "ms": 270,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 31,
+                "position": 3,
+                "ms": 420,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 32,
+                "position": 4,
+                "ms": 580,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              }
+            ]
+          }
+        },
+        {
+          "assetId": "ce1e5896-612",
+          "tag": "floor-putdown",
+          "direction": "down",
+          "position": 2,
+          "index": 30,
+          "ms": 270,
+          "boneId": "far-foot",
+          "start": 0,
+          "end": 4,
+          "axis": "xy",
+          "velocity": [
+            0,
+            0
+          ],
+          "drift": 3.972054645195637e-15,
+          "tolerance": 0.5,
+          "sole": {
+            "layerId": "5c0979b1-a7f",
+            "method": "visible-bottom-row-centroid",
+            "anchor": [
+              16,
+              28
+            ],
+            "at": "frame-start",
+            "status": "not-comparable",
+            "measuredPositions": 2,
+            "unknownPositions": 3,
+            "drift": null,
+            "worstPosition": null,
+            "tolerance": 1,
+            "records": [
+              {
+                "index": 28,
+                "position": 0,
+                "ms": 0,
+                "state": "measured",
+                "native": [
+                  14,
+                  28
+                ],
+                "pixels": 5,
+                "world": [
+                  -2,
+                  0
+                ]
+              },
+              {
+                "index": 29,
+                "position": 1,
+                "ms": 140,
+                "state": "measured",
+                "native": [
+                  14,
+                  28
+                ],
+                "pixels": 5,
+                "world": [
+                  -2,
+                  0
+                ]
+              },
+              {
+                "index": 30,
+                "position": 2,
+                "ms": 270,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 31,
+                "position": 3,
+                "ms": 420,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 32,
+                "position": 4,
+                "ms": 580,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "direction": "down",
+      "tag": "fish-cast",
+      "status": "not-authored"
+    },
+    {
+      "direction": "down",
+      "tag": "fish-wait",
+      "status": "not-authored"
+    },
+    {
+      "direction": "down",
+      "tag": "fish-reel",
+      "status": "not-authored"
+    },
+    {
+      "direction": "left",
+      "tag": "floor-pickup",
+      "frames": [
+        {
+          "index": 21,
+          "contacts": [
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                16,
+                28
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        },
+        {
+          "index": 22,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                14,
+                24
+              ],
+              "actual": [
+                14,
+                24
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                14,
+                18
+              ],
+              "actual": [
+                14,
+                18
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                16,
+                28
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        },
+        {
+          "index": 23,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                14,
+                26
+              ],
+              "actual": [
+                14,
+                26
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                14,
+                20
+              ],
+              "actual": [
+                14,
+                20
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                16,
+                28
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        },
+        {
+          "index": 24,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                9,
+                27
+              ],
+              "actual": [
+                8.999999999999996,
+                27
+              ],
+              "error": 3.552713678800501e-15
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                9.999999999999996,
+                21.85
+              ],
+              "actual": [
+                9.999999999999996,
+                21.85
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                16,
+                28
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        },
+        {
+          "index": 25,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                9,
+                24
+              ],
+              "actual": [
+                9,
+                24
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                10,
+                18.85
+              ],
+              "actual": [
+                10,
+                18.85
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                16,
+                28
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        },
+        {
+          "index": 26,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                9,
+                21
+              ],
+              "actual": [
+                9,
+                21
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                10,
+                15.85
+              ],
+              "actual": [
+                10,
+                15.85
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                16,
+                28
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                15.999999999999998,
+                24
+              ],
+              "error": 1.7763568394002505e-15
+            }
+          ]
+        },
+        {
+          "index": 27,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                9,
+                19
+              ],
+              "actual": [
+                9,
+                19
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                10,
+                13.85
+              ],
+              "actual": [
+                10,
+                13.85
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                16,
+                28
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        }
+      ],
+      "feet": [
+        {
+          "assetId": "a57422df-694",
+          "tag": "floor-pickup",
+          "direction": "left",
+          "position": 0,
+          "index": 21,
+          "ms": 0,
+          "boneId": "near-foot",
+          "start": 0,
+          "end": 6,
+          "axis": "xy",
+          "velocity": [
+            0,
+            0
+          ],
+          "drift": 0,
+          "tolerance": 0.5,
+          "sole": {
+            "layerId": "8e28bd72-15f",
+            "method": "visible-bottom-row-centroid",
+            "anchor": [
+              16,
+              28
+            ],
+            "at": "frame-start",
+            "status": "measured",
+            "measuredPositions": 7,
+            "unknownPositions": 0,
+            "drift": 0,
+            "worstPosition": 0,
+            "tolerance": 1,
+            "records": [
+              {
+                "index": 21,
+                "position": 0,
+                "ms": 0,
+                "state": "measured",
+                "native": [
+                  15,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  -1,
+                  2
+                ]
+              },
+              {
+                "index": 22,
+                "position": 1,
+                "ms": 200,
+                "state": "measured",
+                "native": [
+                  15,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  -1,
+                  2
+                ]
+              },
+              {
+                "index": 23,
+                "position": 2,
+                "ms": 320,
+                "state": "measured",
+                "native": [
+                  15,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  -1,
+                  2
+                ]
+              },
+              {
+                "index": 24,
+                "position": 3,
+                "ms": 440,
+                "state": "measured",
+                "native": [
+                  15,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  -1,
+                  2
+                ]
+              },
+              {
+                "index": 25,
+                "position": 4,
+                "ms": 600,
+                "state": "measured",
+                "native": [
+                  15,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  -1,
+                  2
+                ]
+              },
+              {
+                "index": 26,
+                "position": 5,
+                "ms": 740,
+                "state": "measured",
+                "native": [
+                  15,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  -1,
+                  2
+                ]
+              },
+              {
+                "index": 27,
+                "position": 6,
+                "ms": 860,
+                "state": "measured",
+                "native": [
+                  15,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  -1,
+                  2
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "assetId": "a57422df-694",
+          "tag": "floor-pickup",
+          "direction": "left",
+          "position": 5,
+          "index": 26,
+          "ms": 740,
+          "boneId": "far-foot",
+          "start": 0,
+          "end": 6,
+          "axis": "xy",
+          "velocity": [
+            0,
+            0
+          ],
+          "drift": 1.7763568394002505e-15,
+          "tolerance": 0.5,
+          "sole": {
+            "layerId": "5359e8c0-8bc",
+            "method": "visible-bottom-row-centroid",
+            "anchor": [
+              16,
+              28
+            ],
+            "at": "frame-start",
+            "status": "not-comparable",
+            "measuredPositions": 0,
+            "unknownPositions": 7,
+            "drift": null,
+            "worstPosition": null,
+            "tolerance": 1,
+            "records": [
+              {
+                "index": 21,
+                "position": 0,
+                "ms": 0,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 22,
+                "position": 1,
+                "ms": 200,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 23,
+                "position": 2,
+                "ms": 320,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 24,
+                "position": 3,
+                "ms": 440,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 25,
+                "position": 4,
+                "ms": 600,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 26,
+                "position": 5,
+                "ms": 740,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 27,
+                "position": 6,
+                "ms": 860,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "direction": "left",
+      "tag": "floor-putdown",
+      "frames": [
+        {
+          "index": 28,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                9,
+                19
+              ],
+              "actual": [
+                9,
+                19
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                10,
+                13.85
+              ],
+              "actual": [
+                10,
+                13.85
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                16,
+                28
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        },
+        {
+          "index": 29,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                9,
+                24
+              ],
+              "actual": [
+                9,
+                24
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                10,
+                18.85
+              ],
+              "actual": [
+                10,
+                18.85
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                16,
+                28
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        },
+        {
+          "index": 30,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                9,
+                27
+              ],
+              "actual": [
+                8.999999999999996,
+                27
+              ],
+              "error": 3.552713678800501e-15
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                9.999999999999996,
+                21.85
+              ],
+              "actual": [
+                9.999999999999996,
+                21.85
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                16,
+                28
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        },
+        {
+          "index": 31,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                14,
+                26
+              ],
+              "actual": [
+                14,
+                26
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                14,
+                20
+              ],
+              "actual": [
+                14,
+                20
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                16,
+                28
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        },
+        {
+          "index": 32,
+          "contacts": [
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                16,
+                28
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        }
+      ],
+      "feet": [
+        {
+          "assetId": "a57422df-694",
+          "tag": "floor-putdown",
+          "direction": "left",
+          "position": 0,
+          "index": 28,
+          "ms": 0,
+          "boneId": "near-foot",
+          "start": 0,
+          "end": 4,
+          "axis": "xy",
+          "velocity": [
+            0,
+            0
+          ],
+          "drift": 0,
+          "tolerance": 0.5,
+          "sole": {
+            "layerId": "8e28bd72-15f",
+            "method": "visible-bottom-row-centroid",
+            "anchor": [
+              16,
+              28
+            ],
+            "at": "frame-start",
+            "status": "measured",
+            "measuredPositions": 5,
+            "unknownPositions": 0,
+            "drift": 0,
+            "worstPosition": 0,
+            "tolerance": 1,
+            "records": [
+              {
+                "index": 28,
+                "position": 0,
+                "ms": 0,
+                "state": "measured",
+                "native": [
+                  15,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  -1,
+                  2
+                ]
+              },
+              {
+                "index": 29,
+                "position": 1,
+                "ms": 140,
+                "state": "measured",
+                "native": [
+                  15,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  -1,
+                  2
+                ]
+              },
+              {
+                "index": 30,
+                "position": 2,
+                "ms": 270,
+                "state": "measured",
+                "native": [
+                  15,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  -1,
+                  2
+                ]
+              },
+              {
+                "index": 31,
+                "position": 3,
+                "ms": 420,
+                "state": "measured",
+                "native": [
+                  15,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  -1,
+                  2
+                ]
+              },
+              {
+                "index": 32,
+                "position": 4,
+                "ms": 580,
+                "state": "measured",
+                "native": [
+                  15,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  -1,
+                  2
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "assetId": "a57422df-694",
+          "tag": "floor-putdown",
+          "direction": "left",
+          "position": 0,
+          "index": 28,
+          "ms": 0,
+          "boneId": "far-foot",
+          "start": 0,
+          "end": 4,
+          "axis": "xy",
+          "velocity": [
+            0,
+            0
+          ],
+          "drift": 0,
+          "tolerance": 0.5,
+          "sole": {
+            "layerId": "5359e8c0-8bc",
+            "method": "visible-bottom-row-centroid",
+            "anchor": [
+              16,
+              28
+            ],
+            "at": "frame-start",
+            "status": "not-comparable",
+            "measuredPositions": 0,
+            "unknownPositions": 5,
+            "drift": null,
+            "worstPosition": null,
+            "tolerance": 1,
+            "records": [
+              {
+                "index": 28,
+                "position": 0,
+                "ms": 0,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 29,
+                "position": 1,
+                "ms": 140,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 30,
+                "position": 2,
+                "ms": 270,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 31,
+                "position": 3,
+                "ms": 420,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 32,
+                "position": 4,
+                "ms": 580,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "direction": "left",
+      "tag": "fish-cast",
+      "status": "not-authored"
+    },
+    {
+      "direction": "left",
+      "tag": "fish-wait",
+      "status": "not-authored"
+    },
+    {
+      "direction": "left",
+      "tag": "fish-reel",
+      "status": "not-authored"
+    },
+    {
+      "direction": "up",
+      "tag": "floor-pickup",
+      "status": "not-authored"
+    },
+    {
+      "direction": "up",
+      "tag": "floor-putdown",
+      "status": "not-authored"
+    },
+    {
+      "direction": "up",
+      "tag": "fish-cast",
+      "status": "not-authored"
+    },
+    {
+      "direction": "up",
+      "tag": "fish-wait",
+      "status": "not-authored"
+    },
+    {
+      "direction": "up",
+      "tag": "fish-reel",
+      "status": "not-authored"
+    },
+    {
+      "direction": "right",
+      "tag": "floor-pickup",
+      "frames": [
+        {
+          "index": 21,
+          "contacts": [
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                16,
+                28
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        },
+        {
+          "index": 22,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                18,
+                24
+              ],
+              "actual": [
+                18,
+                24
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                18,
+                18
+              ],
+              "actual": [
+                18,
+                18
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                15.999999999999998,
+                28
+              ],
+              "error": 1.7763568394002505e-15
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                15.999999999999998,
+                24.000000000000004
+              ],
+              "error": 3.972054645195637e-15
+            }
+          ]
+        },
+        {
+          "index": 23,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                18,
+                26
+              ],
+              "actual": [
+                18,
+                26
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                18,
+                20
+              ],
+              "actual": [
+                18,
+                20
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                16,
+                28
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        },
+        {
+          "index": 24,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                23,
+                27
+              ],
+              "actual": [
+                23.000000000000004,
+                27.000000000000004
+              ],
+              "error": 5.0242958677880805e-15
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                22.000000000000004,
+                22.000000000000004
+              ],
+              "actual": [
+                22,
+                22
+              ],
+              "error": 5.0242958677880805e-15
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                16,
+                28
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        },
+        {
+          "index": 25,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                23,
+                24
+              ],
+              "actual": [
+                23,
+                24
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                22,
+                19
+              ],
+              "actual": [
+                22,
+                19
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                15.999999999999998,
+                28
+              ],
+              "error": 1.7763568394002505e-15
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                15.999999999999998,
+                24.000000000000004
+              ],
+              "error": 3.972054645195637e-15
+            }
+          ]
+        },
+        {
+          "index": 26,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                23,
+                21
+              ],
+              "actual": [
+                23,
+                21
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                22,
+                16
+              ],
+              "actual": [
+                22,
+                15.999999999999998
+              ],
+              "error": 1.7763568394002505e-15
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                15.999999999999998,
+                28
+              ],
+              "error": 1.7763568394002505e-15
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        },
+        {
+          "index": 27,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                23,
+                19
+              ],
+              "actual": [
+                23,
+                19
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                22,
+                14
+              ],
+              "actual": [
+                22,
+                14
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                16,
+                28
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        }
+      ],
+      "feet": [
+        {
+          "assetId": "77ebc419-f80",
+          "tag": "floor-pickup",
+          "direction": "right",
+          "position": 1,
+          "index": 22,
+          "ms": 200,
+          "boneId": "near-foot",
+          "start": 0,
+          "end": 6,
+          "axis": "xy",
+          "velocity": [
+            0,
+            0
+          ],
+          "drift": 1.7763568394002505e-15,
+          "tolerance": 0.5,
+          "sole": {
+            "layerId": "fb420ade-67f",
+            "method": "visible-bottom-row-centroid",
+            "anchor": [
+              16,
+              28
+            ],
+            "at": "frame-start",
+            "status": "measured",
+            "measuredPositions": 7,
+            "unknownPositions": 0,
+            "drift": 0,
+            "worstPosition": 0,
+            "tolerance": 1,
+            "records": [
+              {
+                "index": 21,
+                "position": 0,
+                "ms": 0,
+                "state": "measured",
+                "native": [
+                  17,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "index": 22,
+                "position": 1,
+                "ms": 200,
+                "state": "measured",
+                "native": [
+                  17,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "index": 23,
+                "position": 2,
+                "ms": 320,
+                "state": "measured",
+                "native": [
+                  17,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "index": 24,
+                "position": 3,
+                "ms": 440,
+                "state": "measured",
+                "native": [
+                  17,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "index": 25,
+                "position": 4,
+                "ms": 600,
+                "state": "measured",
+                "native": [
+                  17,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "index": 26,
+                "position": 5,
+                "ms": 740,
+                "state": "measured",
+                "native": [
+                  17,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "index": 27,
+                "position": 6,
+                "ms": 860,
+                "state": "measured",
+                "native": [
+                  17,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  1,
+                  2
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "assetId": "77ebc419-f80",
+          "tag": "floor-pickup",
+          "direction": "right",
+          "position": 1,
+          "index": 22,
+          "ms": 200,
+          "boneId": "far-foot",
+          "start": 0,
+          "end": 6,
+          "axis": "xy",
+          "velocity": [
+            0,
+            0
+          ],
+          "drift": 3.972054645195637e-15,
+          "tolerance": 0.5,
+          "sole": {
+            "layerId": "99d5794a-ae4",
+            "method": "visible-bottom-row-centroid",
+            "anchor": [
+              16,
+              28
+            ],
+            "at": "frame-start",
+            "status": "not-comparable",
+            "measuredPositions": 0,
+            "unknownPositions": 7,
+            "drift": null,
+            "worstPosition": null,
+            "tolerance": 1,
+            "records": [
+              {
+                "index": 21,
+                "position": 0,
+                "ms": 0,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 22,
+                "position": 1,
+                "ms": 200,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 23,
+                "position": 2,
+                "ms": 320,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 24,
+                "position": 3,
+                "ms": 440,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 25,
+                "position": 4,
+                "ms": 600,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 26,
+                "position": 5,
+                "ms": 740,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 27,
+                "position": 6,
+                "ms": 860,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "direction": "right",
+      "tag": "floor-putdown",
+      "frames": [
+        {
+          "index": 28,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                23,
+                19
+              ],
+              "actual": [
+                23,
+                19
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                22,
+                14
+              ],
+              "actual": [
+                22,
+                14
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                16,
+                28
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        },
+        {
+          "index": 29,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                23,
+                24
+              ],
+              "actual": [
+                23,
+                24
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                22,
+                19
+              ],
+              "actual": [
+                22,
+                19
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                15.999999999999998,
+                28
+              ],
+              "error": 1.7763568394002505e-15
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                15.999999999999998,
+                24.000000000000004
+              ],
+              "error": 3.972054645195637e-15
+            }
+          ]
+        },
+        {
+          "index": 30,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                23,
+                27
+              ],
+              "actual": [
+                23.000000000000004,
+                27.000000000000004
+              ],
+              "error": 5.0242958677880805e-15
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                22.000000000000004,
+                22.000000000000004
+              ],
+              "actual": [
+                22,
+                22
+              ],
+              "error": 5.0242958677880805e-15
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                16,
+                28
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        },
+        {
+          "index": 31,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                18,
+                26
+              ],
+              "actual": [
+                18,
+                26
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                18,
+                20
+              ],
+              "actual": [
+                18,
+                20
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                16,
+                28
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        },
+        {
+          "index": 32,
+          "contacts": [
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                16,
+                28
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        }
+      ],
+      "feet": [
+        {
+          "assetId": "77ebc419-f80",
+          "tag": "floor-putdown",
+          "direction": "right",
+          "position": 1,
+          "index": 29,
+          "ms": 140,
+          "boneId": "near-foot",
+          "start": 0,
+          "end": 4,
+          "axis": "xy",
+          "velocity": [
+            0,
+            0
+          ],
+          "drift": 1.7763568394002505e-15,
+          "tolerance": 0.5,
+          "sole": {
+            "layerId": "fb420ade-67f",
+            "method": "visible-bottom-row-centroid",
+            "anchor": [
+              16,
+              28
+            ],
+            "at": "frame-start",
+            "status": "measured",
+            "measuredPositions": 5,
+            "unknownPositions": 0,
+            "drift": 0,
+            "worstPosition": 0,
+            "tolerance": 1,
+            "records": [
+              {
+                "index": 28,
+                "position": 0,
+                "ms": 0,
+                "state": "measured",
+                "native": [
+                  17,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "index": 29,
+                "position": 1,
+                "ms": 140,
+                "state": "measured",
+                "native": [
+                  17,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "index": 30,
+                "position": 2,
+                "ms": 270,
+                "state": "measured",
+                "native": [
+                  17,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "index": 31,
+                "position": 3,
+                "ms": 420,
+                "state": "measured",
+                "native": [
+                  17,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "index": 32,
+                "position": 4,
+                "ms": 580,
+                "state": "measured",
+                "native": [
+                  17,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  1,
+                  2
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "assetId": "77ebc419-f80",
+          "tag": "floor-putdown",
+          "direction": "right",
+          "position": 1,
+          "index": 29,
+          "ms": 140,
+          "boneId": "far-foot",
+          "start": 0,
+          "end": 4,
+          "axis": "xy",
+          "velocity": [
+            0,
+            0
+          ],
+          "drift": 3.972054645195637e-15,
+          "tolerance": 0.5,
+          "sole": {
+            "layerId": "99d5794a-ae4",
+            "method": "visible-bottom-row-centroid",
+            "anchor": [
+              16,
+              28
+            ],
+            "at": "frame-start",
+            "status": "not-comparable",
+            "measuredPositions": 0,
+            "unknownPositions": 5,
+            "drift": null,
+            "worstPosition": null,
+            "tolerance": 1,
+            "records": [
+              {
+                "index": 28,
+                "position": 0,
+                "ms": 0,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 29,
+                "position": 1,
+                "ms": 140,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 30,
+                "position": 2,
+                "ms": 270,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 31,
+                "position": 3,
+                "ms": 420,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 32,
+                "position": 4,
+                "ms": 580,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "direction": "right",
+      "tag": "fish-cast",
+      "frames": [
+        {
+          "index": 60,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                20,
+                22
+              ],
+              "actual": [
+                20,
+                22
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                17,
+                18
+              ],
+              "actual": [
+                17,
+                18
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                16,
+                28
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        },
+        {
+          "index": 61,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                20,
+                19
+              ],
+              "actual": [
+                20,
+                19
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                17,
+                18
+              ],
+              "actual": [
+                17,
+                18
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                16,
+                28
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        },
+        {
+          "index": 62,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                19,
+                17
+              ],
+              "actual": [
+                19,
+                17
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                17,
+                18
+              ],
+              "actual": [
+                17,
+                18
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                16,
+                28
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        },
+        {
+          "index": 63,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                21,
+                18
+              ],
+              "actual": [
+                21,
+                18
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                17,
+                19
+              ],
+              "actual": [
+                17,
+                19
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                15.999999999999998,
+                28
+              ],
+              "error": 1.7763568394002505e-15
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        },
+        {
+          "index": 64,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                21,
+                19
+              ],
+              "actual": [
+                21,
+                19
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                17,
+                19
+              ],
+              "actual": [
+                17,
+                19
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                15.999999999999998,
+                28
+              ],
+              "error": 1.7763568394002505e-15
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        },
+        {
+          "index": 65,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                20,
+                20
+              ],
+              "actual": [
+                20,
+                20
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                17,
+                18
+              ],
+              "actual": [
+                17,
+                18
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                16,
+                28
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        },
+        {
+          "index": 66,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                20,
+                20
+              ],
+              "actual": [
+                20,
+                20
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                17,
+                18
+              ],
+              "actual": [
+                17,
+                18
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                16,
+                28
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        }
+      ],
+      "feet": [
+        {
+          "assetId": "77ebc419-f80",
+          "tag": "fish-cast",
+          "direction": "right",
+          "position": 3,
+          "index": 63,
+          "ms": 445,
+          "boneId": "near-foot",
+          "start": 0,
+          "end": 6,
+          "axis": "xy",
+          "velocity": [
+            0,
+            0
+          ],
+          "drift": 1.7763568394002505e-15,
+          "tolerance": 0.5,
+          "sole": {
+            "layerId": "fb420ade-67f",
+            "method": "visible-bottom-row-centroid",
+            "anchor": [
+              16,
+              28
+            ],
+            "at": "frame-start",
+            "status": "measured",
+            "measuredPositions": 7,
+            "unknownPositions": 0,
+            "drift": 0,
+            "worstPosition": 0,
+            "tolerance": 1,
+            "records": [
+              {
+                "index": 60,
+                "position": 0,
+                "ms": 0,
+                "state": "measured",
+                "native": [
+                  17,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "index": 61,
+                "position": 1,
+                "ms": 180,
+                "state": "measured",
+                "native": [
+                  17,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "index": 62,
+                "position": 2,
+                "ms": 310,
+                "state": "measured",
+                "native": [
+                  17,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "index": 63,
+                "position": 3,
+                "ms": 445,
+                "state": "measured",
+                "native": [
+                  17,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "index": 64,
+                "position": 4,
+                "ms": 545,
+                "state": "measured",
+                "native": [
+                  17,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "index": 65,
+                "position": 5,
+                "ms": 665,
+                "state": "measured",
+                "native": [
+                  17,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "index": 66,
+                "position": 6,
+                "ms": 875,
+                "state": "measured",
+                "native": [
+                  17,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  1,
+                  2
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "assetId": "77ebc419-f80",
+          "tag": "fish-cast",
+          "direction": "right",
+          "position": 0,
+          "index": 60,
+          "ms": 0,
+          "boneId": "far-foot",
+          "start": 0,
+          "end": 6,
+          "axis": "xy",
+          "velocity": [
+            0,
+            0
+          ],
+          "drift": 0,
+          "tolerance": 0.5,
+          "sole": {
+            "layerId": "99d5794a-ae4",
+            "method": "visible-bottom-row-centroid",
+            "anchor": [
+              16,
+              28
+            ],
+            "at": "frame-start",
+            "status": "not-comparable",
+            "measuredPositions": 0,
+            "unknownPositions": 7,
+            "drift": null,
+            "worstPosition": null,
+            "tolerance": 1,
+            "records": [
+              {
+                "index": 60,
+                "position": 0,
+                "ms": 0,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 61,
+                "position": 1,
+                "ms": 180,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 62,
+                "position": 2,
+                "ms": 310,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 63,
+                "position": 3,
+                "ms": 445,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 64,
+                "position": 4,
+                "ms": 545,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 65,
+                "position": 5,
+                "ms": 665,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 66,
+                "position": 6,
+                "ms": 875,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "direction": "right",
+      "tag": "fish-wait",
+      "frames": [
+        {
+          "index": 67,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                20,
+                20
+              ],
+              "actual": [
+                20,
+                20
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                17,
+                18
+              ],
+              "actual": [
+                17,
+                18
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                16,
+                28
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        },
+        {
+          "index": 68,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                20,
+                20
+              ],
+              "actual": [
+                20,
+                20
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                17,
+                18
+              ],
+              "actual": [
+                17,
+                18
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                16,
+                28
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        },
+        {
+          "index": 69,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                20,
+                20
+              ],
+              "actual": [
+                20,
+                20
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                17,
+                18
+              ],
+              "actual": [
+                17,
+                18
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                16,
+                28
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        },
+        {
+          "index": 70,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                20,
+                20
+              ],
+              "actual": [
+                20,
+                20
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                17,
+                18
+              ],
+              "actual": [
+                17,
+                18
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                16,
+                28
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        }
+      ],
+      "feet": [
+        {
+          "assetId": "77ebc419-f80",
+          "tag": "fish-wait",
+          "direction": "right",
+          "position": 0,
+          "index": 67,
+          "ms": 0,
+          "boneId": "near-foot",
+          "start": 0,
+          "end": 3,
+          "axis": "xy",
+          "velocity": [
+            0,
+            0
+          ],
+          "drift": 0,
+          "tolerance": 0.5,
+          "sole": {
+            "layerId": "fb420ade-67f",
+            "method": "visible-bottom-row-centroid",
+            "anchor": [
+              16,
+              28
+            ],
+            "at": "frame-start",
+            "status": "measured",
+            "measuredPositions": 4,
+            "unknownPositions": 0,
+            "drift": 0,
+            "worstPosition": 0,
+            "tolerance": 1,
+            "records": [
+              {
+                "index": 67,
+                "position": 0,
+                "ms": 0,
+                "state": "measured",
+                "native": [
+                  17,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "index": 68,
+                "position": 1,
+                "ms": 300,
+                "state": "measured",
+                "native": [
+                  17,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "index": 69,
+                "position": 2,
+                "ms": 520,
+                "state": "measured",
+                "native": [
+                  17,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "index": 70,
+                "position": 3,
+                "ms": 780,
+                "state": "measured",
+                "native": [
+                  17,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  1,
+                  2
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "assetId": "77ebc419-f80",
+          "tag": "fish-wait",
+          "direction": "right",
+          "position": 0,
+          "index": 67,
+          "ms": 0,
+          "boneId": "far-foot",
+          "start": 0,
+          "end": 3,
+          "axis": "xy",
+          "velocity": [
+            0,
+            0
+          ],
+          "drift": 0,
+          "tolerance": 0.5,
+          "sole": {
+            "layerId": "99d5794a-ae4",
+            "method": "visible-bottom-row-centroid",
+            "anchor": [
+              16,
+              28
+            ],
+            "at": "frame-start",
+            "status": "not-comparable",
+            "measuredPositions": 0,
+            "unknownPositions": 4,
+            "drift": null,
+            "worstPosition": null,
+            "tolerance": 1,
+            "records": [
+              {
+                "index": 67,
+                "position": 0,
+                "ms": 0,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 68,
+                "position": 1,
+                "ms": 300,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 69,
+                "position": 2,
+                "ms": 520,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 70,
+                "position": 3,
+                "ms": 780,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "direction": "right",
+      "tag": "fish-reel",
+      "frames": [
+        {
+          "index": 71,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                20,
+                20
+              ],
+              "actual": [
+                20,
+                20
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                17,
+                18
+              ],
+              "actual": [
+                17,
+                18
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                16,
+                28
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        },
+        {
+          "index": 72,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                20,
+                17
+              ],
+              "actual": [
+                20,
+                17
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                21,
+                18
+              ],
+              "actual": [
+                21,
+                18
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                15.999999999999998,
+                28
+              ],
+              "error": 1.7763568394002505e-15
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        },
+        {
+          "index": 73,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                20,
+                16
+              ],
+              "actual": [
+                20,
+                15.999999999999998
+              ],
+              "error": 1.7763568394002505e-15
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                21,
+                17
+              ],
+              "actual": [
+                21,
+                17
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                15.999999999999998,
+                28
+              ],
+              "error": 1.7763568394002505e-15
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        },
+        {
+          "index": 74,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                20,
+                17
+              ],
+              "actual": [
+                20,
+                17
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                21,
+                18
+              ],
+              "actual": [
+                21,
+                18
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                15.999999999999998,
+                28
+              ],
+              "error": 1.7763568394002505e-15
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        },
+        {
+          "index": 75,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                20,
+                19
+              ],
+              "actual": [
+                20,
+                19
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                17,
+                18
+              ],
+              "actual": [
+                17,
+                18
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                16,
+                28
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        },
+        {
+          "index": 76,
+          "contacts": [
+            {
+              "chainId": "near-grip",
+              "target": [
+                20,
+                22
+              ],
+              "actual": [
+                20,
+                22
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-grip",
+              "target": [
+                17,
+                18
+              ],
+              "actual": [
+                17,
+                18
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "near-plant",
+              "target": [
+                16,
+                28
+              ],
+              "actual": [
+                16,
+                28
+              ],
+              "error": 0
+            },
+            {
+              "chainId": "far-plant",
+              "target": [
+                16,
+                24
+              ],
+              "actual": [
+                16,
+                24
+              ],
+              "error": 0
+            }
+          ]
+        }
+      ],
+      "feet": [
+        {
+          "assetId": "77ebc419-f80",
+          "tag": "fish-reel",
+          "direction": "right",
+          "position": 1,
+          "index": 72,
+          "ms": 140,
+          "boneId": "near-foot",
+          "start": 0,
+          "end": 5,
+          "axis": "xy",
+          "velocity": [
+            0,
+            0
+          ],
+          "drift": 1.7763568394002505e-15,
+          "tolerance": 0.5,
+          "sole": {
+            "layerId": "fb420ade-67f",
+            "method": "visible-bottom-row-centroid",
+            "anchor": [
+              16,
+              28
+            ],
+            "at": "frame-start",
+            "status": "measured",
+            "measuredPositions": 6,
+            "unknownPositions": 0,
+            "drift": 0,
+            "worstPosition": 0,
+            "tolerance": 1,
+            "records": [
+              {
+                "index": 71,
+                "position": 0,
+                "ms": 0,
+                "state": "measured",
+                "native": [
+                  17,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "index": 72,
+                "position": 1,
+                "ms": 140,
+                "state": "measured",
+                "native": [
+                  17,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "index": 73,
+                "position": 2,
+                "ms": 260,
+                "state": "measured",
+                "native": [
+                  17,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "index": 74,
+                "position": 3,
+                "ms": 400,
+                "state": "measured",
+                "native": [
+                  17,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "index": 75,
+                "position": 4,
+                "ms": 535,
+                "state": "measured",
+                "native": [
+                  17,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "index": 76,
+                "position": 5,
+                "ms": 705,
+                "state": "measured",
+                "native": [
+                  17,
+                  30
+                ],
+                "pixels": 5,
+                "world": [
+                  1,
+                  2
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "assetId": "77ebc419-f80",
+          "tag": "fish-reel",
+          "direction": "right",
+          "position": 0,
+          "index": 71,
+          "ms": 0,
+          "boneId": "far-foot",
+          "start": 0,
+          "end": 5,
+          "axis": "xy",
+          "velocity": [
+            0,
+            0
+          ],
+          "drift": 0,
+          "tolerance": 0.5,
+          "sole": {
+            "layerId": "99d5794a-ae4",
+            "method": "visible-bottom-row-centroid",
+            "anchor": [
+              16,
+              28
+            ],
+            "at": "frame-start",
+            "status": "not-comparable",
+            "measuredPositions": 0,
+            "unknownPositions": 6,
+            "drift": null,
+            "worstPosition": null,
+            "tolerance": 1,
+            "records": [
+              {
+                "index": 71,
+                "position": 0,
+                "ms": 0,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 72,
+                "position": 1,
+                "ms": 140,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 73,
+                "position": 2,
+                "ms": 260,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 74,
+                "position": 3,
+                "ms": 400,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 75,
+                "position": 4,
+                "ms": 535,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              },
+              {
+                "index": 76,
+                "position": 5,
+                "ms": 705,
+                "state": "unknown",
+                "reason": "sole-occluded"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "scope": "Explicit authored stance only; sole proxy, not physics. Source art unchanged.",
+  "controlledError": {
+    "sourceId": "77ebc419-f80",
+    "sourceProtected": true,
+    "clipPosition": 5,
+    "localRasterOffsetX": 2,
+    "before": {
+      "assetId": "a9ead01a-2b7",
+      "tag": "walk",
+      "direction": "right",
+      "position": 4,
+      "index": 5,
+      "ms": 400,
+      "boneId": "near-foot",
+      "start": 4,
+      "end": 7,
+      "axis": "xy",
+      "velocity": [
+        10,
+        0
+      ],
+      "drift": 0,
+      "tolerance": 0.5,
+      "sole": {
+        "layerId": "fb420ade-67f",
+        "method": "visible-bottom-row-centroid",
+        "anchor": [
+          16,
+          28
+        ],
+        "at": "frame-start",
+        "status": "measured",
+        "measuredPositions": 4,
+        "unknownPositions": 0,
+        "drift": 0,
+        "worstPosition": 4,
+        "tolerance": 1,
+        "records": [
+          {
+            "index": 5,
+            "position": 4,
+            "ms": 400,
+            "state": "measured",
+            "native": [
+              19,
+              30
+            ],
+            "pixels": 5,
+            "world": [
+              3,
+              2
+            ]
+          },
+          {
+            "index": 6,
+            "position": 5,
+            "ms": 500,
+            "state": "measured",
+            "native": [
+              18,
+              30
+            ],
+            "pixels": 5,
+            "world": [
+              3,
+              2
+            ]
+          },
+          {
+            "index": 7,
+            "position": 6,
+            "ms": 600,
+            "state": "measured",
+            "native": [
+              17,
+              30
+            ],
+            "pixels": 5,
+            "world": [
+              3,
+              2
+            ]
+          },
+          {
+            "index": 8,
+            "position": 7,
+            "ms": 700,
+            "state": "measured",
+            "native": [
+              16,
+              30
+            ],
+            "pixels": 5,
+            "world": [
+              3,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    "after": {
+      "assetId": "a9ead01a-2b7",
+      "tag": "walk",
+      "direction": "right",
+      "position": 4,
+      "index": 5,
+      "ms": 400,
+      "boneId": "near-foot",
+      "start": 4,
+      "end": 7,
+      "axis": "xy",
+      "velocity": [
+        10,
+        0
+      ],
+      "drift": 0,
+      "tolerance": 0.5,
+      "sole": {
+        "layerId": "fb420ade-67f",
+        "method": "visible-bottom-row-centroid",
+        "anchor": [
+          16,
+          28
+        ],
+        "at": "frame-start",
+        "status": "measured",
+        "measuredPositions": 4,
+        "unknownPositions": 0,
+        "drift": 2,
+        "worstPosition": 5,
+        "tolerance": 1,
+        "records": [
+          {
+            "index": 5,
+            "position": 4,
+            "ms": 400,
+            "state": "measured",
+            "native": [
+              19,
+              30
+            ],
+            "pixels": 5,
+            "world": [
+              3,
+              2
+            ]
+          },
+          {
+            "index": 6,
+            "position": 5,
+            "ms": 500,
+            "state": "measured",
+            "native": [
+              20,
+              30
+            ],
+            "pixels": 5,
+            "world": [
+              5,
+              2
+            ]
+          },
+          {
+            "index": 7,
+            "position": 6,
+            "ms": 600,
+            "state": "measured",
+            "native": [
+              17,
+              30
+            ],
+            "pixels": 5,
+            "world": [
+              3,
+              2
+            ]
+          },
+          {
+            "index": 8,
+            "position": 7,
+            "ms": 700,
+            "state": "measured",
+            "native": [
+              16,
+              30
+            ],
+            "pixels": 5,
+            "world": [
+              3,
+              2
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

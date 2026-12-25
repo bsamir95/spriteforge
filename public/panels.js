@@ -2822,6 +2822,10 @@ export async function panelAction(key, v, el) {
         opts('axis', 'Drift axis', [['xy', 'X and Y'], ['x', 'X only'], ['y', 'Y only']], 'xy') +
         info('Use inclusive positions in clip playback order, starting at 1, and signed world speed in sprite pixels per second. Leave both speeds at 0 for a stationary stance.') +
         info('This measures one bone in the selected view only, with a 0.5 px tolerance. With all directions on, the other views still get the visual checks.') +
+        tick('measureSole','Check visible boot sole too',false)+
+        '<fieldset id="soleAuditFields" hidden disabled>'+opts('soleLayer','Declared boot layer',[], '')+
+        field('soleTolerance','Visible sole tolerance · px',1,'number','min="0" max="64" step="0.1" required')+
+        info('Measures the lowest visible pixel row of the declared boot layer. Hidden or clipped soles are not comparable; physical contact is not inferred.')+'</fieldset>'+
         '</fieldset>' : ''
       const viewsFor = linked => linked
         ? Object.values(a.directionSet.members).map(id => p.assets.find(x => x.id === id)) : [a]
@@ -2841,7 +2845,7 @@ export async function panelAction(key, v, el) {
         (linkedDirectionSet(a) ? tick('linkedSet', 'Apply to all directions', true) : '') +
         tick('jitter', 'Look for single-frame shifts', true) + contactPanel + anatomyPanel +
         '<section id="animationAuditResult" aria-live="polite"></section>',
-        'Check', async ({ tag, linkedSet, jitter, measureFoot, boneId, stanceStart, stanceEnd, vx, vy, axis,
+        'Check', async ({ tag, linkedSet, jitter, measureFoot, boneId, stanceStart, stanceEnd, vx, vy, axis, measureSole,soleLayer,soleTolerance,
           measureAnatomy, anatomyLayer1, anatomyLayer2, anatomyMin }) => {
           const ticket = ++request
           const args = { assetId: a.id, tags: [tag], linkedSet: Boolean(linkedSet) }
@@ -2849,7 +2853,10 @@ export async function panelAction(key, v, el) {
             if (!bones.some(b => b.id === boneId) || !Number.isInteger(stanceStart) ||
               !Number.isInteger(stanceEnd) || stanceStart < 1 || stanceEnd > clipLength(a, tag) || stanceStart >= stanceEnd)
               throw Error(t('Choose two or more planted positions within this clip.'))
-            args.contacts = [{ tag, boneId, start: stanceStart - 1, end: stanceEnd - 1, velocity: [vx, vy], axis }]
+            if(measureSole&&(!a.skeleton.bindings.some(b=>b.layerId===soleLayer&&b.boneId===boneId)||!Number.isFinite(soleTolerance)||soleTolerance<0||soleTolerance>64))
+              throw Error(t('Choose a boot layer bound to this bone and a valid tolerance.'))
+            args.contacts = [{ tag, boneId, start: stanceStart - 1, end: stanceEnd - 1, velocity: [vx, vy], axis,
+              ...(measureSole?{sole:{layerId:soleLayer,tolerance:soleTolerance}}:{}) }]
           }
           if (jitter) args.jitter = {}
           if (measureAnatomy) {
@@ -2882,13 +2889,17 @@ export async function panelAction(key, v, el) {
             'Planted-foot drift: {drift} px / {tolerance} px at position {position} ({view}, {bone}, {axis}).',
             { drift: format(m.drift), tolerance: format(m.tolerance), position: m.position + 1, view: t(m.direction),
               bone: m.boneId, axis: m.axis.toUpperCase() },
-          ))).join('') : info('Planted-foot drift not checked.')
+          ))+(m.sole?'<section data-sole-review>'+
+            (m.sole.status==='measured'?info(t('Visible sole drift: {drift} px / {tolerance} px at position {position}.',{drift:format(m.sole.drift),tolerance:format(m.sole.tolerance),position:m.sole.worstPosition+1})):
+              info(t('Visible sole not comparable: {unknown} positions have no reliable measurement.',{unknown:m.sole.unknownPositions})))+
+            '<details><summary>'+esc(t('Measured sole positions'))+'</summary><ul>'+
+            m.sole.records.map(r=>'<li>'+esc(t('Playback position {position}',{position:r.position+1})+': '+(r.state==='measured'?r.native.map(format).join(', ')+' px · '+r.world.map(format).join(', ')+' px':t(r.reason)))+'</li>').join('')+'</ul></details></section>':'')).join('') : info('Planted-foot drift not checked.')
           const visibilityStates = { visible: 'visible', hidden: 'hidden', 'partly-occluded': 'partly occluded',
             occluded: 'fully occluded', 'empty-source': 'empty source', 'placed-empty': 'empty placed layer' }
           const directions = { down: 'Front (down)', up: 'Back (up)', left: 'Left', right: 'Right' }
           const anatomyIssueNames = { 'part-visibility-below-expectation': 'Part visibility below minimum',
             'anatomy-not-comparable': 'Visibility not comparable', 'part-color-reversal-candidate': 'Possible color reversal',
-            'small-fragment-candidate': 'Possible small disconnected fragment' }
+            'small-fragment-candidate': 'Possible small disconnected fragment', 'sole-drift':'Visible sole drift above tolerance','sole-contact-not-comparable':'Visible sole not comparable' }
           const visibilityReview = q.anatomy ? '<section id="anatomyAuditReview">' + info('Part visibility (review only)') +
             q.anatomy.parts.map(part => info(part.layerNames.join(' / ')) + '<p><strong>' + esc(t(
               'Below minimum: {below}/{checked} positions; not comparable: {unavailable}.',
@@ -2927,6 +2938,14 @@ export async function panelAction(key, v, el) {
           stanceStart.value = 1
           stanceEnd.value = Math.min(2, max)
         }
+        const {boneId,measureSole,soleLayer}=form.elements
+        const bound=new Set(a.skeleton.bindings.filter(b=>b.boneId===boneId.value).map(b=>b.layerId))
+        const available=a.layers.filter(l=>bound.has(l.id)&&!l.vector),prior=soleLayer.value
+        soleLayer.innerHTML=available.map(l=>'<option value="'+esc(l.id)+'">'+esc(l.name)+'</option>').join('')
+        if(available.some(l=>l.id===prior))soleLayer.value=prior
+        measureSole.disabled=!measureFoot.checked||!available.length
+        if(measureSole.disabled)measureSole.checked=false
+        const soleFields=$('#soleAuditFields');soleFields.hidden=soleFields.disabled=!measureSole.checked
       }
       const updateAnatomy = () => {
         if (!localNames.length) return
@@ -2948,7 +2967,7 @@ export async function panelAction(key, v, el) {
       }
       form.addEventListener('input', reset)
       form.addEventListener('change', ({ target }) => {
-        if (target.name === 'tag' || target.name === 'measureFoot') updateContact()
+        if (['tag','measureFoot','boneId','measureSole'].includes(target.name)) updateContact()
         if (['linkedSet', 'measureAnatomy', 'anatomyLayer1', 'anatomyLayer2'].includes(target.name)) updateAnatomy()
       })
       updateContact()

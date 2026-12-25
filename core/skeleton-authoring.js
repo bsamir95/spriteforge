@@ -117,8 +117,12 @@ function renameKey(record, before, after) {
 }
 function renameRigIds({p}, a, kind, before, after, linkedSet) {
   check(before !== after, 'Choose a different ID')
-  check(!a.directionSet || linkedSet, 'Rename the complete linked direction set explicitly')
-  check(a.directionSet || !linkedSet, 'Choose a linked directional character')
+  // A single duplicate intentionally carries directional lineage, but it is
+  // not a reciprocal member of that group. Only actual members require an
+  // atomic multi-view rename. Never rewrite the source group from a draft.
+  const linked = Object.values(a.directionSet?.members ?? {}).includes(a.id)
+  check(!linked || linkedSet, 'Rename the complete linked direction set explicitly')
+  check(linked || !linkedSet, 'Choose a linked directional character')
   const members = linkedSet ? directionSetMembers(p, a.id).assets : [a]
   // Validate every member before editing any. Generator role IDs also drive
   // procedural appearance and motion tools, so only authored rigs are supported.

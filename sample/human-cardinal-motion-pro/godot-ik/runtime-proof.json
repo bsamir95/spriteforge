@@ -1,0 +1,291 @@
+{
+  "alignedMeasurements": 19,
+  "clipEndLoopChecks": 4,
+  "clips": [
+    {
+      "loop": false,
+      "ms": 1110,
+      "occurrences": 7,
+      "tag": "floor-pickup",
+      "tracks": 152
+    },
+    {
+      "loop": false,
+      "ms": 780,
+      "occurrences": 5,
+      "tag": "floor-putdown",
+      "tracks": 152
+    },
+    {
+      "loop": true,
+      "ms": 720,
+      "occurrences": 4,
+      "tag": "carry-idle",
+      "tracks": 152
+    },
+    {
+      "loop": true,
+      "ms": 1000,
+      "occurrences": 8,
+      "tag": "carry-walk",
+      "tracks": 152
+    }
+  ],
+  "contactMeasurements": 92,
+  "display": "X11",
+  "exactOccurrenceFrames": 24,
+  "godotVersion": "4.8-stable (official)",
+  "initialPoseExact": true,
+  "jointMeasurements": 384,
+  "maxAlignmentErrorRadians": 0.000000149011619043904,
+  "maxAngleErrorRadians": 0.000000387430219461748,
+  "maxContactError": 0.00000269739825853321,
+  "maxPositionError": 0.00000269739825853321,
+  "noSolvedBoneTransformTracks": true,
+  "occurrences": 24,
+  "perOccurrence": [
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "floor-pickup",
+      "durationMs": 200.0,
+      "event": null,
+      "frame": 21,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "floor-pickup",
+      "durationMs": 120.0,
+      "event": null,
+      "frame": 22,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "floor-pickup",
+      "durationMs": 120.0,
+      "event": null,
+      "frame": 23,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "floor-pickup",
+      "durationMs": 160.0,
+      "event": "crate_grasp",
+      "frame": 24,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "floor-pickup",
+      "durationMs": 140.0,
+      "event": "crate_lifted",
+      "frame": 25,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "floor-pickup",
+      "durationMs": 120.0,
+      "event": null,
+      "frame": 26,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "floor-pickup",
+      "durationMs": 250.0,
+      "event": null,
+      "frame": 27,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "floor-putdown",
+      "durationMs": 140.0,
+      "event": null,
+      "frame": 28,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "floor-putdown",
+      "durationMs": 130.0,
+      "event": null,
+      "frame": 29,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "floor-putdown",
+      "durationMs": 150.0,
+      "event": "crate_grounded",
+      "frame": 30,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "floor-putdown",
+      "durationMs": 160.0,
+      "event": "crate_release",
+      "frame": 31,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "floor-putdown",
+      "durationMs": 200.0,
+      "event": null,
+      "frame": 32,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "carry-idle",
+      "durationMs": 180.0,
+      "event": null,
+      "frame": 33,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "carry-idle",
+      "durationMs": 180.0,
+      "event": null,
+      "frame": 34,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "carry-idle",
+      "durationMs": 180.0,
+      "event": null,
+      "frame": 35,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "carry-idle",
+      "durationMs": 180.0,
+      "event": null,
+      "frame": 36,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "carry-walk",
+      "durationMs": 125.0,
+      "event": null,
+      "frame": 37,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "carry-walk",
+      "durationMs": 125.0,
+      "event": null,
+      "frame": 38,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "carry-walk",
+      "durationMs": 125.0,
+      "event": null,
+      "frame": 39,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "carry-walk",
+      "durationMs": 125.0,
+      "event": null,
+      "frame": 40,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "carry-walk",
+      "durationMs": 125.0,
+      "event": null,
+      "frame": 41,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "carry-walk",
+      "durationMs": 125.0,
+      "event": null,
+      "frame": 42,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "carry-walk",
+      "durationMs": 125.0,
+      "event": null,
+      "frame": 43,
+      "rgbaMismatch": 0
+    },
+    {
+      "alphaMismatch": 0,
+      "bothVisibleRgbMismatch": 0,
+      "clip": "carry-walk",
+      "durationMs": 125.0,
+      "event": null,
+      "frame": 44,
+      "rgbaMismatch": 0
+    }
+  ],
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "skeletonBones": 16,
+  "sourceAsset": "77ebc419-f80",
+  "spriteLayers": 26,
+  "targetEditProbes": [
+    {
+      "changedPixels": 23,
+      "expectedMismatch": 0,
+      "independentFeetExact": true,
+      "maxContactError": 0.00000095367431640625,
+      "name": "world",
+      "restoredExact": true
+    },
+    {
+      "changedPixels": 5,
+      "expectedMismatch": 0,
+      "independentFeetExact": true,
+      "maxContactError": 0.00000095367431640625,
+      "name": "relative",
+      "restoredExact": true
+    }
+  ],
+  "totalComparedPixels": 24576,
+  "totalRgbaMismatchPixels": 0,
+  "uniqueDrawOrders": 1,
+  "uniqueFrames": 24,
+  "unreachableTargetRejectedNoWrite": true
+}

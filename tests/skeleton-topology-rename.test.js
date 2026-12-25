@@ -134,3 +134,27 @@ test('real four-view V3 FK/IK chain rename preserves 104 native frames and fails
   assert.deepEqual(readFileSync(file),data)
  }finally{e.store.db.close()}
 })
+
+test('single native directional draft can rename its own bone and chain without altering source group or raster',()=>{
+ const e=new Engine(':memory:'),file=new URL('../sample/character-anatomy-walk-pro/motion/worker-motion.spriteforge',import.meta.url)
+ try{
+  const p=run(e,'project.import_file',{data:readFileSync(file).toString('base64')}).result.id
+  const sourceId='7c735f60-dad',sourceBefore=snap(e,p)
+  const draft=run(e,'asset.duplicate',{projectId:p,assetId:sourceId,name:'Independent rig edit'}).result.assetId
+  const before=aOf(e,p,draft)
+  assert.ok(before.directionSet);assert.ok(!Object.values(before.directionSet.members).includes(draft))
+  checkFailure(e,p,'skeleton.rename_bone',{assetId:draft,boneId:'head',newBoneId:'custom-head',linkedSet:true})
+  const bone=run(e,'skeleton.rename_bone',{projectId:p,assetId:draft,boneId:'head',newBoneId:'custom-head'}).result
+  assert.deepEqual(bone.renamed.assetIds,[draft]);const afterBone=aOf(e,p,draft);proveUnchanged(e,before,afterBone)
+  const chain=run(e,'skeleton.rename_chain',{projectId:p,assetId:draft,chainId:'near-hand',newChainId:'custom-grip'}).result
+  assert.deepEqual(chain.renamed.assetIds,[draft]);const final=aOf(e,p,draft);proveUnchanged(e,afterBone,final)
+  assert.deepEqual(final.directionSet,before.directionSet)
+  for(const id of Object.keys(sourceBefore.assets))assert.deepEqual(aOf(e,p,id),sourceBefore.assets[id])
+  assert.equal(e.call('character.export_direction_set',{projectId:p,assetId:draft}).ok,false)
+  run(e,'history.undo',{projectId:p});assert.deepEqual(aOf(e,p,draft),afterBone)
+  run(e,'history.redo',{projectId:p});assert.deepEqual(aOf(e,p,draft),final)
+  const portable=run(e,'project.export_file',{projectId:p,assetIds:[draft]}).result.data
+  const reopened=run(e,'project.import_file',{data:portable}).result.id
+  assert.deepEqual(normalized(aOf(e,reopened,draft)),normalized(final))
+ }finally{e.store.db.close()}
+})

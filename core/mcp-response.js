@@ -98,6 +98,14 @@ export function leanMcpResponse(response) {
     if(isObject(result.validation.edgeContact))
       summary.validation.edgeContact=pick(result.validation.edgeContact,['policy','framesChecked','sourceEdgeFrames','framesWithPreservedContact','limitation'])
     const { issues, jitter } = result.validation
+    if(Array.isArray(result.validation.contacts)){
+      const soleContacts=result.validation.contacts.filter(row=>row.sole)
+      if(soleContacts.length)summary.validation.soleContacts={count:soleContacts.length,
+        measured:soleContacts.filter(row=>row.sole.status==='measured').length,
+        notComparable:soleContacts.filter(row=>row.sole.status==='not-comparable').length,
+        examples:soleContacts.slice(0,4).map(row=>({...pick(row,['assetId','tag','boneId','start','end']),
+          jointDrift:row.drift,...pick(row.sole,['layerId','status','drift','tolerance','unknownPositions','worstPosition'])}))}
+    }
     if (Array.isArray(issues) && issues.length) {
       summary.validation.issues = issues.slice(0, 2)
       summary.validation.issueCount = issues.length

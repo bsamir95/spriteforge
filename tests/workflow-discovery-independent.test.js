@@ -334,6 +334,13 @@ const entry=x=>{
   assert.ok(!parent.required?.includes('expectedKind'))
   delete parent.properties.expectedKind
  }
+ if(x.name==='quality.audit_animation'){
+  assert.equal(hash(schema),'98ef47fbbe467beed1552ea15aa9d9156d0a6cb6cd1880595c168fb6d5690950','reviewed optional visible sole diagnostic')
+  const contact=schema.properties.contacts.items
+  assert.deepEqual(contact.properties.sole,{type:'object',properties:{layerId:{type:'string',pattern:'^[a-zA-Z0-9_-]{1,64}$'},tolerance:{default:1,type:'number',minimum:0,maximum:64}},required:['layerId'],additionalProperties:false})
+  assert.ok(!contact.required.includes('sole'))
+  delete contact.properties.sole
+ }
  if(Object.hasOwn(additions,x.name)){
   assert.equal(hash(schema),additions[x.name],x.name+' reviewed additive input')
   const parent=x.name==='quality.audit_animation'?schema:schema.properties.scene.properties.player
@@ -374,7 +381,7 @@ test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID,
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):fullExpected
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300),'startup contract payload grew')
   }finally{await c.close()}
  }
 })

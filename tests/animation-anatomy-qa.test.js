@@ -34,7 +34,7 @@ function actor(run) {
   return { assetId, far, near, body, item }
 }
 const boots = { name: 'Shoes', layerNames: ['Far shoe', 'Near shoe'], minVisibleLayers: 2 }
-test('anatomy is the only optional input addition to the existing read-only animation tool', () => {
+test('anatomy and explicit sole are reviewed optional additions to the existing read-only animation tool', () => {
   const baseline = JSON.parse(readFileSync(new URL('./fixtures/workflow-tool-contracts-e9f24c2.json', import.meta.url)))
   const entry = baseline.full.find(x => x.name === 'quality.audit_animation')
   const tool = list().find(x => x.name === entry.name)
@@ -42,6 +42,10 @@ test('anatomy is the only optional input addition to the existing read-only anim
   assert.ok(input.properties.anatomy)
   assert.ok(!input.required.includes('anatomy'))
   delete input.properties.anatomy
+  const contact=input.properties.contacts.items
+  assert.deepEqual(contact.properties.sole,{type:'object',properties:{layerId:{type:'string',pattern:'^[a-zA-Z0-9_-]{1,64}$'},tolerance:{default:1,type:'number',minimum:0,maximum:64}},required:['layerId'],additionalProperties:false})
+  assert.ok(!contact.required.includes('sole'))
+  delete contact.properties.sole
   const hash = x => createHash('sha256').update(JSON.stringify(x)).digest('hex')
   assert.equal(hash(input), entry.input)
   assert.equal(hash(tool.outputSchema), entry.output)

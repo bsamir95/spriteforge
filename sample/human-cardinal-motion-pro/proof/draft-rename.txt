@@ -1,0 +1,12 @@
+✔ symbolic bone and IK chain rename preserves full native FK/IK, mesh, sockets and saved poses; undo/redo/export (837.748302ms)
+✔ actual native eight-view knight renames all views in one revision, no changed PNGs, while single-view rename is refused (12915.255177ms)
+✔ real four-view V3 FK/IK chain rename preserves 104 native frames and fails atomically when a member is approved (10666.625408ms)
+✔ single native directional draft can rename its own bone and chain without altering source group or raster (6085.691677ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31175.65398

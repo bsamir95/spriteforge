@@ -1882,3 +1882,21 @@ body.focus #first-use { display: none; }
 .segmentation-candidate-label{display:flex;align-items:center;gap:6px;min-height:44px;cursor:pointer}
 .segmentation-candidate-focus{position:absolute;box-sizing:border-box;outline:2px dashed #ffdf80;box-shadow:0 0 0 1px black;pointer-events:none}
 @media(max-width:580px){.segmentation-candidates{grid-template-columns:1fr}.segmentation-candidate-card{grid-template-columns:100px minmax(0,1fr)}.segmentation-candidate-thumb-wrap{justify-self:start}}
+
+/* Contact review stays within narrow dialogs, including nested sole fields. */
+#footAuditFields, #soleAuditFields, #anatomyAuditFields {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+  margin-inline: 0;
+}
+#footAuditFields .control, #soleAuditFields .control {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+#footAuditFields .control input, #footAuditFields .control select,
+#soleAuditFields .control input, #soleAuditFields .control select {
+  width: 100%;
+  box-sizing: border-box;
+}
+#footAuditFields p, #soleAuditFields p, [data-sole-review] { overflow-wrap: anywhere; }

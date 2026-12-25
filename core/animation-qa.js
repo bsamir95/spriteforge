@@ -1,5 +1,6 @@
 import { clipOrder, clipSettings } from './clips.js'
 import { anatomyCheck, auditAnatomy } from './animation-anatomy-qa.js'
+import { auditSole } from './contact-sole-qa.js'
 import { framePlacements } from './layer-placement.js'
 import { bitmap, blit, bounds, check, png, resize } from './raster.js'
 import { asset, frameIndex, id, int, label, point, register, rgb, unit, z } from './registry.js'
@@ -13,6 +14,7 @@ const contact = z.strictObject({
   velocity: z.tuple([z.number().min(-4096).max(4096), z.number().min(-4096).max(4096)]),
   axis: z.enum(['x', 'y', 'xy']).default('xy'),
   tolerance: z.number().min(0).max(64).default(0.5),
+  sole: z.strictObject({layerId:id,tolerance:z.number().min(0).max(64).default(1)}).optional(),
 })
 const grip = z.strictObject({
   assetId: id.optional(), tag: label, holderBoneId: id, supportBoneId: id, start: frameIndex, end: frameIndex,
@@ -240,14 +242,18 @@ function audit({ p, store }, o) {
     return measurement
   })
   const contacts = []
+  let solePixels=0
+  const spendSole=pixels=>{solePixels+=pixels;check(solePixels<=8000000,'Inspect fewer sole positions or smaller layers (8 megapixels per sole audit)')}
   for (const s of o.contacts) {
     check(s.start < s.end, 'A contact needs at least two clip positions')
     const first = resolve({ ...s, position: s.start })
     check(first.a.skeleton?.bones.some(({ id }) => id === s.boneId), 'Choose an existing contact bone')
     const axis = s.axis === 'x' ? [0] : s.axis === 'y' ? [1] : [0, 1]
     let startPoint, greatest = 0, worst = first.f
+    const samples=[]
     for (let position = s.start; position <= s.end; position++) {
       const { f } = resolve({ ...s, position })
+      if(s.sole)samples.push(f)
       const { x, y } = solveSkeleton(first.a.skeleton, first.a.frames[f.index]).get(s.boneId)
       const time = (f.ms - first.f.ms) / 1000
       const point = [x + time * s.velocity[0], y + time * s.velocity[1]]
@@ -257,6 +263,12 @@ function audit({ p, store }, o) {
     }
     const measurement = { ...worst, boneId: s.boneId, start: s.start, end: s.end, axis: s.axis, velocity: s.velocity,
       drift: greatest, tolerance: s.tolerance }
+    if(s.sole){
+      const sole=auditSole({store,a:first.a,s,samples,getImage,spend:spendSole})
+      measurement.sole=sole
+      if(sole.status==='not-comparable')issues.push({...first.f,code:'sole-contact-not-comparable',severity:'warning',layerId:sole.layerId,unknownPositions:sole.unknownPositions})
+      else if(sole.drift>sole.tolerance)issues.push({...resolve({...s,position:sole.worstPosition}).f,code:'sole-drift',severity:'warning',layerId:sole.layerId,drift:sole.drift,tolerance:sole.tolerance,start:s.start,end:s.end})
+    }
     contacts.push(measurement)
     if (greatest > s.tolerance) issues.push({ ...measurement, code: 'foot-drift', severity: 'warning' })
   }
@@ -362,6 +374,7 @@ function audit({ p, store }, o) {
     limitations: [
       'Canvas-edge contact is a clipping risk, not proof of lost pixels.',
       'Foot drift is measured at frame starts using authored contact ranges and world velocity.',
+      ...(o.contacts.some(c=>c.sole)?['Visible sole is only the declared boot layer’s lowest native pixel-row centroid minus native anchor plus authored trajectory at frame start. Occluded, clipped or unsupported pixels abstain; incomplete intervals have no sole drift result. This does not infer physical contact or accept artwork.']:[]),
       'Boundary and layer ordering checks require explicit expectations; deliberate motion and overlap are not otherwise judged.',
       'Jitter review only finds exact whole-sprite translations that revert on the next playback frame. Intentional bounce or impact may match; partial, redrawn or clipped motion is not assessed.',
       ...(palette ? ['Palette checks rendered RGB for every visible pixel; counts are per playback position. Examples show up to 24 frames and 8 colors per frame.'] : []),

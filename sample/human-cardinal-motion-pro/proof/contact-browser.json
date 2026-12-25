@@ -1,0 +1,140 @@
+[
+  {
+    "width": 1440,
+    "locale": "en",
+    "readOnly": true,
+    "records": [
+      {
+        "bone": "near-foot",
+        "status": "measured",
+        "jointDrift": 1.7763568394002505e-15,
+        "soleDrift": 0,
+        "unknown": 0,
+        "records": [
+          {
+            "index": 21,
+            "position": 0,
+            "ms": 0,
+            "state": "measured",
+            "native": [
+              17,
+              30
+            ],
+            "pixels": 5,
+            "world": [
+              1,
+              2
+            ]
+          },
+          {
+            "index": 22,
+            "position": 1,
+            "ms": 200,
+            "state": "measured",
+            "native": [
+              17,
+              30
+            ],
+            "pixels": 5,
+            "world": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "bone": "far-foot",
+        "status": "not-comparable",
+        "jointDrift": 3.972054645195637e-15,
+        "soleDrift": null,
+        "unknown": 2,
+        "records": [
+          {
+            "index": 21,
+            "position": 0,
+            "ms": 0,
+            "state": "unknown",
+            "reason": "sole-occluded"
+          },
+          {
+            "index": 22,
+            "position": 1,
+            "ms": 200,
+            "state": "unknown",
+            "reason": "sole-occluded"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "locale": "az",
+    "readOnly": true,
+    "records": [
+      {
+        "bone": "near-foot",
+        "status": "measured",
+        "jointDrift": 1.7763568394002505e-15,
+        "soleDrift": 0,
+        "unknown": 0,
+        "records": [
+          {
+            "index": 21,
+            "position": 0,
+            "ms": 0,
+            "state": "measured",
+            "native": [
+              17,
+              30
+            ],
+            "pixels": 5,
+            "world": [
+              1,
+              2
+            ]
+          },
+          {
+            "index": 22,
+            "position": 1,
+            "ms": 200,
+            "state": "measured",
+            "native": [
+              17,
+              30
+            ],
+            "pixels": 5,
+            "world": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "bone": "far-foot",
+        "status": "not-comparable",
+        "jointDrift": 3.972054645195637e-15,
+        "soleDrift": null,
+        "unknown": 2,
+        "records": [
+          {
+            "index": 21,
+            "position": 0,
+            "ms": 0,
+            "state": "unknown",
+            "reason": "sole-occluded"
+          },
+          {
+            "index": 22,
+            "position": 1,
+            "ms": 200,
+            "state": "unknown",
+            "reason": "sole-occluded"
+          }
+        ]
+      }
+    ]
+  }
+]
