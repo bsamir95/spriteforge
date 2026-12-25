@@ -1,0 +1,202 @@
+{
+  "scope": "local-guided-reference-technical-readiness",
+  "node": "v24.24.0",
+  "platform": "linux",
+  "cases": [
+    {
+      "name": "python-health",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 252,
+      "log": "python-health.log",
+      "ok": true
+    },
+    {
+      "name": "independent-pixel-evidence",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 373,
+      "log": "independent-pixel-evidence.log",
+      "ok": true
+    },
+    {
+      "name": "heldout-materials-replay",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 1959,
+      "log": "heldout-materials-replay.log",
+      "ok": true
+    },
+    {
+      "name": "heldout-materials-opencv",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 347,
+      "log": "heldout-materials-opencv.log",
+      "ok": true
+    },
+    {
+      "name": "heldout-materials-layer-runtime",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 3131,
+      "log": "heldout-materials-layer-runtime.log",
+      "ok": true
+    },
+    {
+      "name": "seed-cap-stress-replay",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 1734,
+      "log": "seed-cap-stress-replay.log",
+      "ok": true
+    },
+    {
+      "name": "seed-cap-stress-opencv",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 184,
+      "log": "seed-cap-stress-opencv.log",
+      "ok": true
+    },
+    {
+      "name": "seed-cap-stress-layer-runtime",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 1368,
+      "log": "seed-cap-stress-layer-runtime.log",
+      "ok": true
+    },
+    {
+      "name": "native-and-optional-python",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 105733,
+      "log": "native-and-optional-python.log",
+      "tests": 245,
+      "pass": 245,
+      "fail": 0,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "name": "check-reference-studio-flow",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 29075,
+      "log": "check-reference-studio-flow.log",
+      "ok": true
+    },
+    {
+      "name": "check-seeded-segmentation-browser",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 29074,
+      "log": "check-seeded-segmentation-browser.log",
+      "ok": true
+    },
+    {
+      "name": "check-approx-grid-browser",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 34689,
+      "log": "check-approx-grid-browser.log",
+      "ok": true
+    },
+    {
+      "name": "check-reference-plane-structure-browser",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 26406,
+      "log": "check-reference-plane-structure-browser.log",
+      "ok": true
+    },
+    {
+      "name": "check-reference-multiface-fit-browser",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 17767,
+      "log": "check-reference-multiface-fit-browser.log",
+      "ok": true
+    },
+    {
+      "name": "check-reference-rectify-browser",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 21936,
+      "log": "check-reference-rectify-browser.log",
+      "ok": true
+    },
+    {
+      "name": "check-reference-style-adapt-browser",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 21109,
+      "log": "check-reference-style-adapt-browser.log",
+      "ok": true
+    },
+    {
+      "name": "check-reference-vision-provider-browser",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 19540,
+      "log": "check-reference-vision-provider-browser.log",
+      "ok": true
+    },
+    {
+      "name": "check-reference-vision-refinement-browser",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 21068,
+      "log": "check-reference-vision-refinement-browser.log",
+      "ok": true
+    },
+    {
+      "name": "check-native-region-volume-browser",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 27678,
+      "log": "check-native-region-volume-browser.log",
+      "ok": true
+    },
+    {
+      "name": "check-material-mask-plane-browser",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 27676,
+      "log": "check-material-mask-plane-browser.log",
+      "ok": true
+    },
+    {
+      "name": "check-disconnected-segmentation-browser",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 60902,
+      "log": "check-disconnected-segmentation-browser.log",
+      "ok": true
+    },
+    {
+      "name": "check-reference-quick-start-browser",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 24426,
+      "log": "check-reference-quick-start-browser.log",
+      "ok": true
+    },
+    {
+      "name": "check-python-analysis-browser",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 15460,
+      "log": "check-python-analysis-browser.log",
+      "ok": true
+    }
+  ],
+  "passed": true,
+  "limitations": [
+    "No human first-use acceptance",
+    "No claim of premium visual quality or automatic semantic recognition",
+    "Vision provider browser proof uses loopback fixtures, not a live model",
+    "No version promotion or publication"
+  ]
+}

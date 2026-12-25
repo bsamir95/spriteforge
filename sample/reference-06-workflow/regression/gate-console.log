@@ -1,0 +1,23 @@
+PASS python-health  252ms
+PASS independent-pixel-evidence  373ms
+PASS heldout-materials-replay  1959ms
+PASS heldout-materials-opencv  347ms
+PASS heldout-materials-layer-runtime  3131ms
+PASS seed-cap-stress-replay  1734ms
+PASS seed-cap-stress-opencv  184ms
+PASS seed-cap-stress-layer-runtime  1368ms
+PASS native-and-optional-python 245 105733ms
+PASS check-reference-studio-flow  29075ms
+PASS check-seeded-segmentation-browser  29074ms
+PASS check-approx-grid-browser  34689ms
+PASS check-reference-plane-structure-browser  26406ms
+PASS check-reference-multiface-fit-browser  17767ms
+PASS check-reference-rectify-browser  21936ms
+PASS check-reference-style-adapt-browser  21109ms
+PASS check-reference-vision-provider-browser  19540ms
+PASS check-reference-vision-refinement-browser  21068ms
+PASS check-native-region-volume-browser  27678ms
+PASS check-material-mask-plane-browser  27676ms
+PASS check-disconnected-segmentation-browser  60902ms
+PASS check-reference-quick-start-browser  24426ms
+PASS check-python-analysis-browser  15460ms

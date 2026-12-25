@@ -1,0 +1,2426 @@
+[
+  {
+    "id": "spriteforge@0.5.0",
+    "name": "spriteforge",
+    "version": "0.5.0",
+    "size": 5974104,
+    "unpackedSize": 9913057,
+    "shasum": "09175df9f0a16aa742d5b04c55d7817a5cd64729",
+    "integrity": "sha512-eAVQTbJhG8BF5PM5Mfl/ZWNhIEI14vLIhMxMzfXk6U73jnFBSRGBslQHPJFB5tBBf6rYVMVryAR0/PX2SQ/Hlg==",
+    "filename": "spriteforge-0.5.0.tgz",
+    "files": [
+      {
+        "path": "CONTRIBUTING.md",
+        "size": 3746,
+        "mode": 420
+      },
+      {
+        "path": "LICENSE",
+        "size": 1081,
+        "mode": 420
+      },
+      {
+        "path": "README.md",
+        "size": 33062,
+        "mode": 420
+      },
+      {
+        "path": "cli.js",
+        "size": 2561,
+        "mode": 493
+      },
+      {
+        "path": "core/adaptive-palette-tools.js",
+        "size": 6605,
+        "mode": 420
+      },
+      {
+        "path": "core/adaptive-palette.js",
+        "size": 7785,
+        "mode": 420
+      },
+      {
+        "path": "core/advanced.js",
+        "size": 17865,
+        "mode": 420
+      },
+      {
+        "path": "core/animation-anatomy-qa.js",
+        "size": 11232,
+        "mode": 420
+      },
+      {
+        "path": "core/animation-qa.js",
+        "size": 21629,
+        "mode": 420
+      },
+      {
+        "path": "core/archetypes.js",
+        "size": 6812,
+        "mode": 420
+      },
+      {
+        "path": "core/art-v1.js",
+        "size": 32387,
+        "mode": 420
+      },
+      {
+        "path": "core/asset-contract.js",
+        "size": 6078,
+        "mode": 420
+      },
+      {
+        "path": "core/authored-tileset.js",
+        "size": 7957,
+        "mode": 420
+      },
+      {
+        "path": "core/automation.js",
+        "size": 14107,
+        "mode": 420
+      },
+      {
+        "path": "core/base-tile-atlas.js",
+        "size": 7523,
+        "mode": 420
+      },
+      {
+        "path": "core/body-profile.js",
+        "size": 8576,
+        "mode": 420
+      },
+      {
+        "path": "core/building-constructor-schema.js",
+        "size": 2368,
+        "mode": 420
+      },
+      {
+        "path": "core/building-constructor.js",
+        "size": 6484,
+        "mode": 420
+      },
+      {
+        "path": "core/building-footprint.js",
+        "size": 5195,
+        "mode": 420
+      },
+      {
+        "path": "core/building-render.js",
+        "size": 21224,
+        "mode": 420
+      },
+      {
+        "path": "core/building-scene-placement.js",
+        "size": 3207,
+        "mode": 420
+      },
+      {
+        "path": "core/cels.js",
+        "size": 718,
+        "mode": 420
+      },
+      {
+        "path": "core/character-appearance.js",
+        "size": 11278,
+        "mode": 420
+      },
+      {
+        "path": "core/character-variants.js",
+        "size": 12663,
+        "mode": 420
+      },
+      {
+        "path": "core/clip-cleanup.js",
+        "size": 6543,
+        "mode": 420
+      },
+      {
+        "path": "core/clip-edit.js",
+        "size": 1535,
+        "mode": 420
+      },
+      {
+        "path": "core/clip-motion.js",
+        "size": 5911,
+        "mode": 420
+      },
+      {
+        "path": "core/clips.js",
+        "size": 350,
+        "mode": 420
+      },
+      {
+        "path": "core/component-assembly.js",
+        "size": 7173,
+        "mode": 420
+      },
+      {
+        "path": "core/component-reshape.js",
+        "size": 6929,
+        "mode": 420
+      },
+      {
+        "path": "core/content.js",
+        "size": 10079,
+        "mode": 420
+      },
+      {
+        "path": "core/continuous-path-geometry.js",
+        "size": 2343,
+        "mode": 420
+      },
+      {
+        "path": "core/continuous-path-materials.js",
+        "size": 3318,
+        "mode": 420
+      },
+      {
+        "path": "core/continuous-path-schema.js",
+        "size": 2135,
+        "mode": 420
+      },
+      {
+        "path": "core/continuous-path-tools.js",
+        "size": 4176,
+        "mode": 420
+      },
+      {
+        "path": "core/continuous-path.js",
+        "size": 7151,
+        "mode": 420
+      },
+      {
+        "path": "core/curved-trail-tools.js",
+        "size": 1651,
+        "mode": 420
+      },
+      {
+        "path": "core/curved-trail.js",
+        "size": 9322,
+        "mode": 420
+      },
+      {
+        "path": "core/delivery.js",
+        "size": 11116,
+        "mode": 420
+      },
+      {
+        "path": "core/detail-contrast.js",
+        "size": 5476,
+        "mode": 420
+      },
+      {
+        "path": "core/direction-set.js",
+        "size": 23917,
+        "mode": 420
+      },
+      {
+        "path": "core/drawing-path.js",
+        "size": 9264,
+        "mode": 420
+      },
+      {
+        "path": "core/edit.js",
+        "size": 26999,
+        "mode": 420
+      },
+      {
+        "path": "core/editable-asset.js",
+        "size": 10897,
+        "mode": 420
+      },
+      {
+        "path": "core/editable-kit.js",
+        "size": 5551,
+        "mode": 420
+      },
+      {
+        "path": "core/elevation-pilot.js",
+        "size": 24803,
+        "mode": 420
+      },
+      {
+        "path": "core/elevation-waterfall-tools.js",
+        "size": 2436,
+        "mode": 420
+      },
+      {
+        "path": "core/elevation-waterfall.js",
+        "size": 6268,
+        "mode": 420
+      },
+      {
+        "path": "core/extended-actions.js",
+        "size": 6541,
+        "mode": 420
+      },
+      {
+        "path": "core/farm-carry.js",
+        "size": 1511,
+        "mode": 420
+      },
+      {
+        "path": "core/farm-plot.js",
+        "size": 2090,
+        "mode": 420
+      },
+      {
+        "path": "core/field-tools.js",
+        "size": 11490,
+        "mode": 420
+      },
+      {
+        "path": "core/foliage-clusters.js",
+        "size": 7018,
+        "mode": 420
+      },
+      {
+        "path": "core/frame-sfx.js",
+        "size": 3750,
+        "mode": 420
+      },
+      {
+        "path": "core/game-metadata.js",
+        "size": 6389,
+        "mode": 420
+      },
+      {
+        "path": "core/generate.js",
+        "size": 23503,
+        "mode": 420
+      },
+      {
+        "path": "core/generator-catalog.js",
+        "size": 8013,
+        "mode": 420
+      },
+      {
+        "path": "core/humanoid-actions.js",
+        "size": 4369,
+        "mode": 420
+      },
+      {
+        "path": "core/humanoid-rig.js",
+        "size": 4938,
+        "mode": 420
+      },
+      {
+        "path": "core/hybrid.js",
+        "size": 1438,
+        "mode": 420
+      },
+      {
+        "path": "core/illustration.js",
+        "size": 40555,
+        "mode": 420
+      },
+      {
+        "path": "core/index.js",
+        "size": 3659,
+        "mode": 420
+      },
+      {
+        "path": "core/item-kit.js",
+        "size": 15152,
+        "mode": 420
+      },
+      {
+        "path": "core/kit-edit-operations.js",
+        "size": 6182,
+        "mode": 420
+      },
+      {
+        "path": "core/kit-edit.js",
+        "size": 8627,
+        "mode": 420
+      },
+      {
+        "path": "core/knowledge.js",
+        "size": 2886,
+        "mode": 420
+      },
+      {
+        "path": "core/layer-mesh-schema.js",
+        "size": 512,
+        "mode": 420
+      },
+      {
+        "path": "core/layer-mesh-tools.js",
+        "size": 2179,
+        "mode": 420
+      },
+      {
+        "path": "core/layer-mesh.js",
+        "size": 4205,
+        "mode": 420
+      },
+      {
+        "path": "core/layer-placement.js",
+        "size": 2994,
+        "mode": 420
+      },
+      {
+        "path": "core/material-brush-preset-schema.js",
+        "size": 2317,
+        "mode": 420
+      },
+      {
+        "path": "core/material-brush-presets.js",
+        "size": 15236,
+        "mode": 420
+      },
+      {
+        "path": "core/material-brush.js",
+        "size": 11259,
+        "mode": 420
+      },
+      {
+        "path": "core/material-color-family.js",
+        "size": 1136,
+        "mode": 420
+      },
+      {
+        "path": "core/material-courses.js",
+        "size": 4899,
+        "mode": 420
+      },
+      {
+        "path": "core/material-detail-mapping.js",
+        "size": 6775,
+        "mode": 420
+      },
+      {
+        "path": "core/material-finish.js",
+        "size": 7225,
+        "mode": 420
+      },
+      {
+        "path": "core/material-local-groups.js",
+        "size": 2350,
+        "mode": 420
+      },
+      {
+        "path": "core/material-mask-validation.js",
+        "size": 386,
+        "mode": 420
+      },
+      {
+        "path": "core/material-masks.js",
+        "size": 13961,
+        "mode": 420
+      },
+      {
+        "path": "core/material-ramp.js",
+        "size": 9755,
+        "mode": 420
+      },
+      {
+        "path": "core/material-regions.js",
+        "size": 37989,
+        "mode": 420
+      },
+      {
+        "path": "core/material-relief.js",
+        "size": 17909,
+        "mode": 420
+      },
+      {
+        "path": "core/material-samples.js",
+        "size": 22734,
+        "mode": 420
+      },
+      {
+        "path": "core/mcp-response.js",
+        "size": 6535,
+        "mode": 420
+      },
+      {
+        "path": "core/metadata-budget.js",
+        "size": 12241,
+        "mode": 420
+      },
+      {
+        "path": "core/mirror-skeleton.js",
+        "size": 1765,
+        "mode": 420
+      },
+      {
+        "path": "core/modular-assembly.js",
+        "size": 10760,
+        "mode": 420
+      },
+      {
+        "path": "core/modular-component-schema.js",
+        "size": 922,
+        "mode": 420
+      },
+      {
+        "path": "core/modular-span.js",
+        "size": 7609,
+        "mode": 420
+      },
+      {
+        "path": "core/mossy-path-art.js",
+        "size": 6148,
+        "mode": 420
+      },
+      {
+        "path": "core/motion.js",
+        "size": 12408,
+        "mode": 420
+      },
+      {
+        "path": "core/native-contour.js",
+        "size": 7054,
+        "mode": 420
+      },
+      {
+        "path": "core/native-material.js",
+        "size": 636,
+        "mode": 420
+      },
+      {
+        "path": "core/natural-shore-art.js",
+        "size": 4322,
+        "mode": 420
+      },
+      {
+        "path": "core/nine-slice-godot.js",
+        "size": 4209,
+        "mode": 420
+      },
+      {
+        "path": "core/nine-slice-phaser.js",
+        "size": 3266,
+        "mode": 420
+      },
+      {
+        "path": "core/nine-slice.js",
+        "size": 4175,
+        "mode": 420
+      },
+      {
+        "path": "core/orchard-keeper.js",
+        "size": 2418,
+        "mode": 420
+      },
+      {
+        "path": "core/organic-boundary.js",
+        "size": 10078,
+        "mode": 420
+      },
+      {
+        "path": "core/organic-trail-art.js",
+        "size": 3170,
+        "mode": 420
+      },
+      {
+        "path": "core/pack.js",
+        "size": 5441,
+        "mode": 420
+      },
+      {
+        "path": "core/parts-player.js",
+        "size": 5385,
+        "mode": 420
+      },
+      {
+        "path": "core/phaser-scene/animated-prop-patch.js",
+        "size": 7439,
+        "mode": 420
+      },
+      {
+        "path": "core/phaser-scene/carry-patch.js",
+        "size": 24288,
+        "mode": 420
+      },
+      {
+        "path": "core/phaser-scene/cultivation-patch.js",
+        "size": 10741,
+        "mode": 420
+      },
+      {
+        "path": "core/phaser-scene/field-patch.js",
+        "size": 15416,
+        "mode": 420
+      },
+      {
+        "path": "core/phaser-scene/game.js",
+        "size": 12088,
+        "mode": 420
+      },
+      {
+        "path": "core/phaser-scene/index.html",
+        "size": 2177,
+        "mode": 420
+      },
+      {
+        "path": "core/phaser-scene/README.md",
+        "size": 1207,
+        "mode": 420
+      },
+      {
+        "path": "core/phaser-scene/serve.mjs",
+        "size": 1095,
+        "mode": 420
+      },
+      {
+        "path": "core/pixel-diagnostic-tools.js",
+        "size": 9573,
+        "mode": 420
+      },
+      {
+        "path": "core/pixel-effects.js",
+        "size": 6221,
+        "mode": 420
+      },
+      {
+        "path": "core/pixel-grid-approx-tools.js",
+        "size": 6822,
+        "mode": 420
+      },
+      {
+        "path": "core/pixel-grid-approx.js",
+        "size": 10493,
+        "mode": 420
+      },
+      {
+        "path": "core/pixel-grid-refinement.js",
+        "size": 5479,
+        "mode": 420
+      },
+      {
+        "path": "core/pixel-grid-tools.js",
+        "size": 5243,
+        "mode": 420
+      },
+      {
+        "path": "core/pixel-refinement-diagnostics.js",
+        "size": 9945,
+        "mode": 420
+      },
+      {
+        "path": "core/pixel-runs.js",
+        "size": 3179,
+        "mode": 420
+      },
+      {
+        "path": "core/production.js",
+        "size": 17085,
+        "mode": 420
+      },
+      {
+        "path": "core/project-dependencies.js",
+        "size": 14044,
+        "mode": 420
+      },
+      {
+        "path": "core/project-file-limits.js",
+        "size": 726,
+        "mode": 420
+      },
+      {
+        "path": "core/project-file.js",
+        "size": 23895,
+        "mode": 420
+      },
+      {
+        "path": "core/project-selection.js",
+        "size": 7349,
+        "mode": 420
+      },
+      {
+        "path": "core/prop-brush-preset-schema.js",
+        "size": 1414,
+        "mode": 420
+      },
+      {
+        "path": "core/prop-brush-presets.js",
+        "size": 5129,
+        "mode": 420
+      },
+      {
+        "path": "core/prop-kit-review.js",
+        "size": 5645,
+        "mode": 420
+      },
+      {
+        "path": "core/protected-regions.js",
+        "size": 4174,
+        "mode": 420
+      },
+      {
+        "path": "core/providers.js",
+        "size": 9297,
+        "mode": 420
+      },
+      {
+        "path": "core/quick.js",
+        "size": 2168,
+        "mode": 420
+      },
+      {
+        "path": "core/quiet-variant-distribution.js",
+        "size": 2997,
+        "mode": 420
+      },
+      {
+        "path": "core/raster.js",
+        "size": 13013,
+        "mode": 420
+      },
+      {
+        "path": "core/reference-component.js",
+        "size": 7213,
+        "mode": 420
+      },
+      {
+        "path": "core/reference-contour-refine.js",
+        "size": 4888,
+        "mode": 420
+      },
+      {
+        "path": "core/reference-decode.js",
+        "size": 5593,
+        "mode": 420
+      },
+      {
+        "path": "core/reference-import.js",
+        "size": 8125,
+        "mode": 420
+      },
+      {
+        "path": "core/reference-material-proposal.js",
+        "size": 11901,
+        "mode": 420
+      },
+      {
+        "path": "core/reference-material-style.js",
+        "size": 7269,
+        "mode": 420
+      },
+      {
+        "path": "core/reference-multi-component.js",
+        "size": 11405,
+        "mode": 420
+      },
+      {
+        "path": "core/reference-multiface.js",
+        "size": 10982,
+        "mode": 420
+      },
+      {
+        "path": "core/reference-plane.js",
+        "size": 10832,
+        "mode": 420
+      },
+      {
+        "path": "core/reference-rectify.js",
+        "size": 8307,
+        "mode": 420
+      },
+      {
+        "path": "core/reference-repair.js",
+        "size": 8319,
+        "mode": 420
+      },
+      {
+        "path": "core/reference-segmentation.js",
+        "size": 12286,
+        "mode": 420
+      },
+      {
+        "path": "core/reference-style-adapt.js",
+        "size": 19531,
+        "mode": 420
+      },
+      {
+        "path": "core/reference-style-fit.js",
+        "size": 7039,
+        "mode": 420
+      },
+      {
+        "path": "core/reference-vision.js",
+        "size": 20084,
+        "mode": 420
+      },
+      {
+        "path": "core/registry.js",
+        "size": 9320,
+        "mode": 420
+      },
+      {
+        "path": "core/reusable-asset-import.js",
+        "size": 11481,
+        "mode": 420
+      },
+      {
+        "path": "core/reusable-pack.js",
+        "size": 4159,
+        "mode": 420
+      },
+      {
+        "path": "core/rig-pose-schema.js",
+        "size": 838,
+        "mode": 420
+      },
+      {
+        "path": "core/safe-vector-svg.js",
+        "size": 8272,
+        "mode": 420
+      },
+      {
+        "path": "core/sandy-shore-art.js",
+        "size": 1211,
+        "mode": 420
+      },
+      {
+        "path": "core/scene-carry.js",
+        "size": 13547,
+        "mode": 420
+      },
+      {
+        "path": "core/scene-cultivation.js",
+        "size": 7911,
+        "mode": 420
+      },
+      {
+        "path": "core/scene-field.js",
+        "size": 12001,
+        "mode": 420
+      },
+      {
+        "path": "core/scene-godot-project.js",
+        "size": 102546,
+        "mode": 420
+      },
+      {
+        "path": "core/scene-path-overlay.js",
+        "size": 1639,
+        "mode": 420
+      },
+      {
+        "path": "core/scene-phaser-project.js",
+        "size": 17868,
+        "mode": 420
+      },
+      {
+        "path": "core/scene-prop-brush.js",
+        "size": 9643,
+        "mode": 420
+      },
+      {
+        "path": "core/scene-prop-variants.js",
+        "size": 7220,
+        "mode": 420
+      },
+      {
+        "path": "core/scene-stage.js",
+        "size": 25640,
+        "mode": 420
+      },
+      {
+        "path": "core/search-intents.js",
+        "size": 4272,
+        "mode": 420
+      },
+      {
+        "path": "core/secondary-motion.js",
+        "size": 4492,
+        "mode": 420
+      },
+      {
+        "path": "core/seeded-segmentation.js",
+        "size": 4547,
+        "mode": 420
+      },
+      {
+        "path": "core/selection-colors.js",
+        "size": 3167,
+        "mode": 420
+      },
+      {
+        "path": "core/skeleton-authoring.js",
+        "size": 22716,
+        "mode": 420
+      },
+      {
+        "path": "core/skeleton.js",
+        "size": 6091,
+        "mode": 420
+      },
+      {
+        "path": "core/stone-facets.js",
+        "size": 8065,
+        "mode": 420
+      },
+      {
+        "path": "core/store.js",
+        "size": 13558,
+        "mode": 420
+      },
+      {
+        "path": "core/studio.js",
+        "size": 16358,
+        "mode": 420
+      },
+      {
+        "path": "core/style-family-schema.js",
+        "size": 5852,
+        "mode": 420
+      },
+      {
+        "path": "core/style-family.js",
+        "size": 26712,
+        "mode": 420
+      },
+      {
+        "path": "core/style-pack-review.js",
+        "size": 9660,
+        "mode": 420
+      },
+      {
+        "path": "core/style-profile.js",
+        "size": 3409,
+        "mode": 420
+      },
+      {
+        "path": "core/terrain-world.js",
+        "size": 14605,
+        "mode": 420
+      },
+      {
+        "path": "core/terrain.js",
+        "size": 17868,
+        "mode": 420
+      },
+      {
+        "path": "core/tile-variant-overrides.js",
+        "size": 2086,
+        "mode": 420
+      },
+      {
+        "path": "core/tileset-godot-project.js",
+        "size": 9976,
+        "mode": 420
+      },
+      {
+        "path": "core/tileset-pilot.js",
+        "size": 37150,
+        "mode": 420
+      },
+      {
+        "path": "core/tileset-sync.js",
+        "size": 4168,
+        "mode": 420
+      },
+      {
+        "path": "core/tileset-tiled.js",
+        "size": 4102,
+        "mode": 420
+      },
+      {
+        "path": "core/timeline-selection.js",
+        "size": 12521,
+        "mode": 420
+      },
+      {
+        "path": "core/trail-material-art.js",
+        "size": 3782,
+        "mode": 420
+      },
+      {
+        "path": "core/transition-preview.js",
+        "size": 3511,
+        "mode": 420
+      },
+      {
+        "path": "core/traveler-axial-farm.js",
+        "size": 6889,
+        "mode": 420
+      },
+      {
+        "path": "core/traveler-axial-skeleton.js",
+        "size": 8667,
+        "mode": 420
+      },
+      {
+        "path": "core/traveler-axial.js",
+        "size": 6587,
+        "mode": 420
+      },
+      {
+        "path": "core/traveler-chop.js",
+        "size": 1548,
+        "mode": 420
+      },
+      {
+        "path": "core/traveler-skeleton.js",
+        "size": 12493,
+        "mode": 420
+      },
+      {
+        "path": "core/traveler.js",
+        "size": 12122,
+        "mode": 420
+      },
+      {
+        "path": "core/unity-export.js",
+        "size": 8773,
+        "mode": 420
+      },
+      {
+        "path": "core/vision-provider-adapters.js",
+        "size": 13225,
+        "mode": 420
+      },
+      {
+        "path": "core/vision-provider-workflow.js",
+        "size": 11837,
+        "mode": 420
+      },
+      {
+        "path": "core/waterway-art.js",
+        "size": 6636,
+        "mode": 420
+      },
+      {
+        "path": "core/waterway-bridge.js",
+        "size": 4993,
+        "mode": 420
+      },
+      {
+        "path": "core/waterway-motion-tools.js",
+        "size": 2154,
+        "mode": 420
+      },
+      {
+        "path": "core/waterway-motion.js",
+        "size": 2849,
+        "mode": 420
+      },
+      {
+        "path": "core/waterway-natural-art.js",
+        "size": 2404,
+        "mode": 420
+      },
+      {
+        "path": "core/waterway-pilot.js",
+        "size": 3065,
+        "mode": 420
+      },
+      {
+        "path": "core/workflows.js",
+        "size": 4465,
+        "mode": 420
+      },
+      {
+        "path": "core/workspace-backup.js",
+        "size": 3832,
+        "mode": 420
+      },
+      {
+        "path": "core/workspace-disk-copy.js",
+        "size": 10210,
+        "mode": 420
+      },
+      {
+        "path": "core/world-elevated-paths.js",
+        "size": 4830,
+        "mode": 420
+      },
+      {
+        "path": "core/world-engine-project.js",
+        "size": 17422,
+        "mode": 420
+      },
+      {
+        "path": "core/world-engine-tools.js",
+        "size": 895,
+        "mode": 420
+      },
+      {
+        "path": "core/world-ground-decor.js",
+        "size": 2482,
+        "mode": 420
+      },
+      {
+        "path": "core/world-material.js",
+        "size": 12679,
+        "mode": 420
+      },
+      {
+        "path": "core/world-motion-godot-tools.js",
+        "size": 714,
+        "mode": 420
+      },
+      {
+        "path": "core/world-motion-godot.js",
+        "size": 4902,
+        "mode": 420
+      },
+      {
+        "path": "core/world-water-motion-tools.js",
+        "size": 2578,
+        "mode": 420
+      },
+      {
+        "path": "core/world-water-motion.js",
+        "size": 2806,
+        "mode": 420
+      },
+      {
+        "path": "core/world-waterfall.js",
+        "size": 1289,
+        "mode": 420
+      },
+      {
+        "path": "docs/ANIMATION-GALLERY.md",
+        "size": 3723,
+        "mode": 420
+      },
+      {
+        "path": "docs/ANIMATION-STUDIO-STATUS.az.md",
+        "size": 8871,
+        "mode": 420
+      },
+      {
+        "path": "docs/ASSET-ART-CONTRACT.az.md",
+        "size": 5438,
+        "mode": 420
+      },
+      {
+        "path": "docs/ASSET-PRODUCTION-PILOT.az.md",
+        "size": 2007,
+        "mode": 420
+      },
+      {
+        "path": "docs/ASSET-PRODUCTION-PILOT2.az.md",
+        "size": 4435,
+        "mode": 420
+      },
+      {
+        "path": "docs/ASSET-PRODUCTION-PILOT3.az.md",
+        "size": 4717,
+        "mode": 420
+      },
+      {
+        "path": "docs/ASSET-PRODUCTION-PILOT4.az.md",
+        "size": 5202,
+        "mode": 420
+      },
+      {
+        "path": "docs/ASSET-PRODUCTION-PILOT5.az.md",
+        "size": 5605,
+        "mode": 420
+      },
+      {
+        "path": "docs/ASSET-PRODUCTION-PILOT6.az.md",
+        "size": 5600,
+        "mode": 420
+      },
+      {
+        "path": "docs/ASSET-PRODUCTION-PILOT7.az.md",
+        "size": 5916,
+        "mode": 420
+      },
+      {
+        "path": "docs/ASSET-PRODUCTION-PILOT8.az.md",
+        "size": 4751,
+        "mode": 420
+      },
+      {
+        "path": "docs/ASSET-PRODUCTION-PILOT9.az.md",
+        "size": 5858,
+        "mode": 420
+      },
+      {
+        "path": "docs/ASSET-PRODUCTION-PILOT10.az.md",
+        "size": 6021,
+        "mode": 420
+      },
+      {
+        "path": "docs/ASSET-PRODUCTION-PILOT11.az.md",
+        "size": 6055,
+        "mode": 420
+      },
+      {
+        "path": "docs/ASSET-PRODUCTION-PILOT12.az.md",
+        "size": 7092,
+        "mode": 420
+      },
+      {
+        "path": "docs/ASSET-PRODUCTION-PILOT14.az.md",
+        "size": 9210,
+        "mode": 420
+      },
+      {
+        "path": "docs/ASSET-PRODUCTION-PILOT15.az.md",
+        "size": 7219,
+        "mode": 420
+      },
+      {
+        "path": "docs/ASSET-PRODUCTION-PILOT16.az.md",
+        "size": 6170,
+        "mode": 420
+      },
+      {
+        "path": "docs/ASSET-PRODUCTION-PILOT17.az.md",
+        "size": 6388,
+        "mode": 420
+      },
+      {
+        "path": "docs/ASSET-PRODUCTION-PILOT18.az.md",
+        "size": 6714,
+        "mode": 420
+      },
+      {
+        "path": "docs/ASSET-PRODUCTION-PILOT19.az.md",
+        "size": 6902,
+        "mode": 420
+      },
+      {
+        "path": "docs/ASSET-PRODUCTION-PILOT20.az.md",
+        "size": 6070,
+        "mode": 420
+      },
+      {
+        "path": "docs/BLANK-ASSET-BENCHMARK-PRO.az.md",
+        "size": 13121,
+        "mode": 420
+      },
+      {
+        "path": "docs/CHARACTER-ANATOMY-WALK-PRO.az.md",
+        "size": 8317,
+        "mode": 420
+      },
+      {
+        "path": "docs/CHARACTER-ANIMATION-CATALOG-AUDIT.az.md",
+        "size": 6028,
+        "mode": 420
+      },
+      {
+        "path": "docs/CHARACTER-ANIMATION-ORIGINAL-PRO.az.md",
+        "size": 8669,
+        "mode": 420
+      },
+      {
+        "path": "docs/CHARACTER-ANIMATION-RECIPES.md",
+        "size": 19882,
+        "mode": 420
+      },
+      {
+        "path": "docs/CHARACTER-APPEARANCE-EIGHT-PRO.az.md",
+        "size": 3399,
+        "mode": 420
+      },
+      {
+        "path": "docs/CHARACTER-ARCHETYPE-PRO.az.md",
+        "size": 4109,
+        "mode": 420
+      },
+      {
+        "path": "docs/CHARACTER-ART-DIRECTION-PRO.az.md",
+        "size": 4280,
+        "mode": 420
+      },
+      {
+        "path": "docs/CHARACTER-BALANCED-BODY-PRO.az.md",
+        "size": 6668,
+        "mode": 420
+      },
+      {
+        "path": "docs/CHARACTER-COMPACT-RIG-PRO.az.md",
+        "size": 3177,
+        "mode": 420
+      },
+      {
+        "path": "docs/CHARACTER-CREATOR-STANDARD.az.md",
+        "size": 8926,
+        "mode": 420
+      },
+      {
+        "path": "docs/CHARACTER-DIMENSIONAL-RIG-PRO.az.md",
+        "size": 5240,
+        "mode": 420
+      },
+      {
+        "path": "docs/CHARACTER-DIMENSIONAL-WALK-PRO.az.md",
+        "size": 6087,
+        "mode": 420
+      },
+      {
+        "path": "docs/CHARACTER-DIRECTIONAL-ACTIONS-PRO.az.md",
+        "size": 5492,
+        "mode": 420
+      },
+      {
+        "path": "docs/CHARACTER-MOTION-FOUNDATION-PRO.az.md",
+        "size": 6693,
+        "mode": 420
+      },
+      {
+        "path": "docs/CHARACTER-NATIVE-ACTION-PRO.az.md",
+        "size": 6123,
+        "mode": 420
+      },
+      {
+        "path": "docs/CHARACTER-NATIVE-FIELD-PRO.az.md",
+        "size": 5138,
+        "mode": 420
+      },
+      {
+        "path": "docs/CHARACTER-NATIVE-INTERACTION-PRO.az.md",
+        "size": 7575,
+        "mode": 420
+      },
+      {
+        "path": "docs/CHARACTER-PROFILE-MOTION-PRO.az.md",
+        "size": 4806,
+        "mode": 420
+      },
+      {
+        "path": "docs/character-proportion-spec.md",
+        "size": 11804,
+        "mode": 420
+      },
+      {
+        "path": "docs/CHARACTER-RIG-PRO-NEXT.az.md",
+        "size": 4947,
+        "mode": 420
+      },
+      {
+        "path": "docs/CHARACTER-STYLIZED-WALK-PRO.az.md",
+        "size": 4556,
+        "mode": 420
+      },
+      {
+        "path": "docs/CHARACTER-V5-VISUAL-REJECTION.az.md",
+        "size": 1645,
+        "mode": 420
+      },
+      {
+        "path": "docs/CHARACTER-VISUAL-CRITICAL-AUDIT.az.md",
+        "size": 6915,
+        "mode": 420
+      },
+      {
+        "path": "docs/COMPONENT-ASSEMBLY.az.md",
+        "size": 2947,
+        "mode": 420
+      },
+      {
+        "path": "docs/CRITIC-REFINEMENT-PRO.az.md",
+        "size": 10871,
+        "mode": 420
+      },
+      {
+        "path": "docs/CURVE-PATH-STUDIO.az.md",
+        "size": 4559,
+        "mode": 420
+      },
+      {
+        "path": "docs/curved-trail-pilot.md",
+        "size": 1717,
+        "mode": 420
+      },
+      {
+        "path": "docs/DETAIL-CONTRAST.az.md",
+        "size": 2370,
+        "mode": 420
+      },
+      {
+        "path": "docs/DEVELOPMENT-STATE.az.md",
+        "size": 90968,
+        "mode": 420
+      },
+      {
+        "path": "docs/EDITABLE-ASSET-PACK.az.md",
+        "size": 2474,
+        "mode": 420
+      },
+      {
+        "path": "docs/EDITOR-DRAWING.md",
+        "size": 4813,
+        "mode": 420
+      },
+      {
+        "path": "docs/elevation-pilot.md",
+        "size": 3192,
+        "mode": 420
+      },
+      {
+        "path": "docs/FOLIAGE-CLUSTERS.az.md",
+        "size": 1944,
+        "mode": 420
+      },
+      {
+        "path": "docs/GAME-METADATA.az.md",
+        "size": 2534,
+        "mode": 420
+      },
+      {
+        "path": "docs/GUIDED-SHAPE-RECONSTRUCTION-PRO.az.md",
+        "size": 11241,
+        "mode": 420
+      },
+      {
+        "path": "docs/HYBRID-ANIMATION-PILOT.md",
+        "size": 5781,
+        "mode": 420
+      },
+      {
+        "path": "docs/images/native/carry.gif",
+        "size": 13100,
+        "mode": 420
+      },
+      {
+        "path": "docs/images/native/caspian-market.png",
+        "size": 54126,
+        "mode": 420
+      },
+      {
+        "path": "docs/images/native/character-cast.png",
+        "size": 25824,
+        "mode": 420
+      },
+      {
+        "path": "docs/images/native/dodge.gif",
+        "size": 5803,
+        "mode": 420
+      },
+      {
+        "path": "docs/images/native/field-kit.png",
+        "size": 20955,
+        "mode": 420
+      },
+      {
+        "path": "docs/images/native/guard.gif",
+        "size": 3888,
+        "mode": 420
+      },
+      {
+        "path": "docs/images/native/mining.gif",
+        "size": 12167,
+        "mode": 420
+      },
+      {
+        "path": "docs/images/native/quay-bell-styles.png",
+        "size": 29830,
+        "mode": 420
+      },
+      {
+        "path": "docs/images/native/quick-start-az.png",
+        "size": 62859,
+        "mode": 420
+      },
+      {
+        "path": "docs/images/native/quick-start-desktop.png",
+        "size": 101742,
+        "mode": 420
+      },
+      {
+        "path": "docs/images/native/reference-scene-ab-native.png",
+        "size": 423534,
+        "mode": 420
+      },
+      {
+        "path": "docs/images/native/reference-studio-lantern.png",
+        "size": 35869,
+        "mode": 420
+      },
+      {
+        "path": "docs/images/native/refinement-diagnostic-proof.png",
+        "size": 15736,
+        "mode": 420
+      },
+      {
+        "path": "docs/images/native/refinement-palette-proof.png",
+        "size": 11017,
+        "mode": 420
+      },
+      {
+        "path": "docs/INTELLIGENT-RECONSTRUCTION-PRO.az.md",
+        "size": 11730,
+        "mode": 420
+      },
+      {
+        "path": "docs/ITEM-KIT-CAMERA.az.md",
+        "size": 2816,
+        "mode": 420
+      },
+      {
+        "path": "docs/KEYWORD-ROUTE-GUARD.az.md",
+        "size": 2425,
+        "mode": 420
+      },
+      {
+        "path": "docs/KIT-EDIT.md",
+        "size": 4969,
+        "mode": 420
+      },
+      {
+        "path": "docs/LAYER-MESH.md",
+        "size": 1466,
+        "mode": 420
+      },
+      {
+        "path": "docs/LINKED-STYLE-FAMILIES.az.md",
+        "size": 8577,
+        "mode": 420
+      },
+      {
+        "path": "docs/LOCAL-STYLE-PILOT.md",
+        "size": 3853,
+        "mode": 420
+      },
+      {
+        "path": "docs/MATERIAL-APPEARANCE-V2.az.md",
+        "size": 5902,
+        "mode": 420
+      },
+      {
+        "path": "docs/MATERIAL-CONTRAST-PRO.az.md",
+        "size": 7428,
+        "mode": 420
+      },
+      {
+        "path": "docs/MATERIAL-COURSES.az.md",
+        "size": 2239,
+        "mode": 420
+      },
+      {
+        "path": "docs/MATERIAL-DATA-PRO.az.md",
+        "size": 6592,
+        "mode": 420
+      },
+      {
+        "path": "docs/MATERIAL-LEARNING-PRO.az.md",
+        "size": 15885,
+        "mode": 420
+      },
+      {
+        "path": "docs/MATERIAL-LEARNING-QUALITY-PRO.az.md",
+        "size": 11579,
+        "mode": 420
+      },
+      {
+        "path": "docs/MATERIAL-SHAPE-RECONSTRUCTION.az.md",
+        "size": 8412,
+        "mode": 420
+      },
+      {
+        "path": "docs/METADATA-SAFETY.az.md",
+        "size": 3674,
+        "mode": 420
+      },
+      {
+        "path": "docs/MODULAR-ASSET-CONSTRUCTION.az.md",
+        "size": 9747,
+        "mode": 420
+      },
+      {
+        "path": "docs/NATIVE-ASSET-QUALITY-PRO.az.md",
+        "size": 9594,
+        "mode": 420
+      },
+      {
+        "path": "docs/NATIVE-PIXEL-RUNS.az.md",
+        "size": 2133,
+        "mode": 420
+      },
+      {
+        "path": "docs/NATIVE-REGION-VOLUME-PRO.az.md",
+        "size": 9224,
+        "mode": 420
+      },
+      {
+        "path": "docs/NINE-SLICE.md",
+        "size": 1507,
+        "mode": 420
+      },
+      {
+        "path": "docs/PHASE-1-STABILITY.az.md",
+        "size": 2805,
+        "mode": 420
+      },
+      {
+        "path": "docs/PIXEL-ART-REFINEMENT.az.md",
+        "size": 12558,
+        "mode": 420
+      },
+      {
+        "path": "docs/PORTABLE-PROJECT-V2.az.md",
+        "size": 2167,
+        "mode": 420
+      },
+      {
+        "path": "docs/PORTABLE-STYLE-PROFILE.az.md",
+        "size": 2550,
+        "mode": 420
+      },
+      {
+        "path": "docs/PROCEDURAL-CATALOG.md",
+        "size": 3026,
+        "mode": 420
+      },
+      {
+        "path": "docs/PROCEDURAL-ITEM-PACK.md",
+        "size": 2370,
+        "mode": 420
+      },
+      {
+        "path": "docs/PROCEDURAL-VERTICAL-SLICE.az.md",
+        "size": 7392,
+        "mode": 420
+      },
+      {
+        "path": "docs/PROP-BRUSH-ADVERSARIAL-QA.az.md",
+        "size": 2566,
+        "mode": 420
+      },
+      {
+        "path": "docs/PROP-KIT-REVIEW.az.md",
+        "size": 2187,
+        "mode": 420
+      },
+      {
+        "path": "docs/PROVIDERS.md",
+        "size": 1741,
+        "mode": 420
+      },
+      {
+        "path": "docs/PYTHON-ANALYSIS.az.md",
+        "size": 8340,
+        "mode": 420
+      },
+      {
+        "path": "docs/PYTHON-NIGHTLY-PRO.az.md",
+        "size": 9924,
+        "mode": 420
+      },
+      {
+        "path": "docs/PYTHON-QUALITY-PROGRESS-DEC25.az.md",
+        "size": 6364,
+        "mode": 420
+      },
+      {
+        "path": "docs/PYTHON-STRUCTURAL-CONTOUR-PILOT.az.md",
+        "size": 4571,
+        "mode": 420
+      },
+      {
+        "path": "docs/PYTHON-STRUCTURAL-QUALITY-PRO.az.md",
+        "size": 19596,
+        "mode": 420
+      },
+      {
+        "path": "docs/QUALITY-AUDIT.az.md",
+        "size": 6306,
+        "mode": 420
+      },
+      {
+        "path": "docs/QUALITY-LEARNING-PRO.az.md",
+        "size": 13926,
+        "mode": 420
+      },
+      {
+        "path": "docs/README.az.md",
+        "size": 12198,
+        "mode": 420
+      },
+      {
+        "path": "docs/REFERENCE-06-GUIDED-READINESS.az.md",
+        "size": 8332,
+        "mode": 420
+      },
+      {
+        "path": "docs/REFERENCE-06-READINESS-AUDIT.az.md",
+        "size": 13580,
+        "mode": 420
+      },
+      {
+        "path": "docs/REFERENCE-06-WORKFLOW-PRO.az.md",
+        "size": 10147,
+        "mode": 420
+      },
+      {
+        "path": "docs/REFERENCE-CONTOUR-REVIEW.az.md",
+        "size": 4413,
+        "mode": 420
+      },
+      {
+        "path": "docs/REFERENCE-COTTAGE-PILOT.az.md",
+        "size": 2427,
+        "mode": 420
+      },
+      {
+        "path": "docs/REFERENCE-GUIDED-AND-MULTIPART.az.md",
+        "size": 3394,
+        "mode": 420
+      },
+      {
+        "path": "docs/REFERENCE-MATERIAL-INTELLIGENCE.az.md",
+        "size": 4446,
+        "mode": 420
+      },
+      {
+        "path": "docs/REFERENCE-MATERIAL-STYLE.az.md",
+        "size": 2841,
+        "mode": 420
+      },
+      {
+        "path": "docs/REFERENCE-MIXED-MATERIAL.az.md",
+        "size": 2777,
+        "mode": 420
+      },
+      {
+        "path": "docs/REFERENCE-MULTI-ANCHOR.az.md",
+        "size": 7896,
+        "mode": 420
+      },
+      {
+        "path": "docs/REFERENCE-MULTIFACE-PRO.az.md",
+        "size": 9740,
+        "mode": 420
+      },
+      {
+        "path": "docs/REFERENCE-PART-EFFICIENCY.az.md",
+        "size": 3083,
+        "mode": 420
+      },
+      {
+        "path": "docs/REFERENCE-PART-PILOT.az.md",
+        "size": 9293,
+        "mode": 420
+      },
+      {
+        "path": "docs/REFERENCE-PNG-PILOT.md",
+        "size": 13519,
+        "mode": 420
+      },
+      {
+        "path": "docs/REFERENCE-RESHAPE.az.md",
+        "size": 3144,
+        "mode": 420
+      },
+      {
+        "path": "docs/REFERENCE-SELECTION-EFFICIENCY.az.md",
+        "size": 4825,
+        "mode": 420
+      },
+      {
+        "path": "docs/REFERENCE-STUDIO-AUDIT.az.md",
+        "size": 7415,
+        "mode": 420
+      },
+      {
+        "path": "docs/REFERENCE-STUDIO-MILESTONE.az.md",
+        "size": 2647,
+        "mode": 420
+      },
+      {
+        "path": "docs/REFERENCE-STYLE-LANTERN.md",
+        "size": 4554,
+        "mode": 420
+      },
+      {
+        "path": "docs/REFERENCE-TO-GAME-ASSET.az.md",
+        "size": 11735,
+        "mode": 420
+      },
+      {
+        "path": "docs/REFERENCE-VISIBLE-SURFACE-PRO.az.md",
+        "size": 6536,
+        "mode": 420
+      },
+      {
+        "path": "docs/REFERENCE-VISION-STYLE.az.md",
+        "size": 3545,
+        "mode": 420
+      },
+      {
+        "path": "docs/RELEASE-0.4.0.md",
+        "size": 1281,
+        "mode": 420
+      },
+      {
+        "path": "docs/RELEASE-0.5.0.md",
+        "size": 2315,
+        "mode": 420
+      },
+      {
+        "path": "docs/RELEASE-INTEGRITY-PLAN.az.md",
+        "size": 7510,
+        "mode": 420
+      },
+      {
+        "path": "docs/RESEARCH.md",
+        "size": 3678,
+        "mode": 420
+      },
+      {
+        "path": "docs/REVIEWED-SELECTION-EXPANSION.az.md",
+        "size": 1535,
+        "mode": 420
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "size": 13067,
+        "mode": 420
+      },
+      {
+        "path": "docs/RUNTIME-PACKAGE.md",
+        "size": 3653,
+        "mode": 420
+      },
+      {
+        "path": "docs/SCENE-DIRECTIONAL-CARRY-PRO.az.md",
+        "size": 5975,
+        "mode": 420
+      },
+      {
+        "path": "docs/SCENE-EDITABLE-CLOSURE-PRO.az.md",
+        "size": 6405,
+        "mode": 420
+      },
+      {
+        "path": "docs/SCENE-EDITOR.md",
+        "size": 10728,
+        "mode": 420
+      },
+      {
+        "path": "docs/SCENE-INTERACTION-NEXT.az.md",
+        "size": 3050,
+        "mode": 420
+      },
+      {
+        "path": "docs/SCENE-NATIVE-CARRY-PRO.az.md",
+        "size": 6420,
+        "mode": 420
+      },
+      {
+        "path": "docs/SCENE-NATIVE-CULTIVATION-PRO.az.md",
+        "size": 5861,
+        "mode": 420
+      },
+      {
+        "path": "docs/SCENE-NATIVE-FIELD-PRO.az.md",
+        "size": 6343,
+        "mode": 420
+      },
+      {
+        "path": "docs/SCENE-NATIVE-THREE-FIELD-PRO.az.md",
+        "size": 4184,
+        "mode": 420
+      },
+      {
+        "path": "docs/SCENE-PROP-BRUSH.az.md",
+        "size": 2434,
+        "mode": 420
+      },
+      {
+        "path": "docs/SCENE-PROP-PRESETS.az.md",
+        "size": 3774,
+        "mode": 420
+      },
+      {
+        "path": "docs/SCENE-PROP-VARIANTS.az.md",
+        "size": 2092,
+        "mode": 420
+      },
+      {
+        "path": "docs/STONE-FACETS.az.md",
+        "size": 2846,
+        "mode": 420
+      },
+      {
+        "path": "docs/STYLE-DNA-PACK-PRO.az.md",
+        "size": 7688,
+        "mode": 420
+      },
+      {
+        "path": "docs/STYLE-FAMILY-SCORECARD.az.md",
+        "size": 6940,
+        "mode": 420
+      },
+      {
+        "path": "docs/STYLE-LETTERING-OFL.txt",
+        "size": 4477,
+        "mode": 420
+      },
+      {
+        "path": "docs/STYLE-PACK-RUNTIME.az.md",
+        "size": 5159,
+        "mode": 420
+      },
+      {
+        "path": "docs/STYLE-PROFILE-ACCEPTANCE.md",
+        "size": 3110,
+        "mode": 420
+      },
+      {
+        "path": "docs/STYLE-PROFILE-INTEGRATION.az.md",
+        "size": 12127,
+        "mode": 420
+      },
+      {
+        "path": "docs/TERRAIN-ART-QUALITY.az.md",
+        "size": 2014,
+        "mode": 420
+      },
+      {
+        "path": "docs/TERRAIN-FIRST-USE.az.md",
+        "size": 2687,
+        "mode": 420
+      },
+      {
+        "path": "docs/TERRAIN-LANDSCAPE.az.md",
+        "size": 4220,
+        "mode": 420
+      },
+      {
+        "path": "docs/TERRAIN-PRO-SPRINT.az.md",
+        "size": 6527,
+        "mode": 420
+      },
+      {
+        "path": "docs/TERRAIN-RECOVERY.az.md",
+        "size": 3264,
+        "mode": 420
+      },
+      {
+        "path": "docs/TERRAIN-WORLD.md",
+        "size": 11624,
+        "mode": 420
+      },
+      {
+        "path": "docs/TILESET-CREATOR.md",
+        "size": 28922,
+        "mode": 420
+      },
+      {
+        "path": "docs/VILLAGE-TERRAIN-PROOF.md",
+        "size": 2046,
+        "mode": 420
+      },
+      {
+        "path": "docs/VISION-PROVIDER-ADAPTERS.az.md",
+        "size": 3154,
+        "mode": 420
+      },
+      {
+        "path": "docs/VISION-PROVIDER.az.md",
+        "size": 8313,
+        "mode": 420
+      },
+      {
+        "path": "docs/WATER-MOTION.md",
+        "size": 3702,
+        "mode": 420
+      },
+      {
+        "path": "docs/WORKFLOW-REVIEW.md",
+        "size": 3533,
+        "mode": 420
+      },
+      {
+        "path": "docs/WORKFLOW-SIMPLIFICATION-PLAN.az.md",
+        "size": 5355,
+        "mode": 420
+      },
+      {
+        "path": "docs/WORKFLOW-SIMPLIFICATION-PRO.az.md",
+        "size": 7120,
+        "mode": 420
+      },
+      {
+        "path": "docs/WORKFLOW-TOOL-AUDIT.az.md",
+        "size": 3135,
+        "mode": 420
+      },
+      {
+        "path": "docs/WORKSPACE-RECOVERY.md",
+        "size": 5637,
+        "mode": 420
+      },
+      {
+        "path": "docs/WORLD-ENGINE-DEMO.md",
+        "size": 2004,
+        "mode": 420
+      },
+      {
+        "path": "mcp.js",
+        "size": 12814,
+        "mode": 493
+      },
+      {
+        "path": "package.json",
+        "size": 1827,
+        "mode": 420
+      },
+      {
+        "path": "plugins/python-analysis/grid_palette.py",
+        "size": 10240,
+        "mode": 420
+      },
+      {
+        "path": "plugins/python-analysis/index.js",
+        "size": 16598,
+        "mode": 420
+      },
+      {
+        "path": "plugins/python-analysis/motion_qa.py",
+        "size": 12348,
+        "mode": 420
+      },
+      {
+        "path": "plugins/python-analysis/requirements.txt",
+        "size": 122,
+        "mode": 420
+      },
+      {
+        "path": "plugins/python-analysis/terrain_qa.py",
+        "size": 6945,
+        "mode": 420
+      },
+      {
+        "path": "plugins/python-analysis/worker.py",
+        "size": 7836,
+        "mode": 420
+      },
+      {
+        "path": "public/adaptive-palette-panel.js",
+        "size": 9956,
+        "mode": 420
+      },
+      {
+        "path": "public/app.js",
+        "size": 65871,
+        "mode": 420
+      },
+      {
+        "path": "public/approx-grid-panel.js",
+        "size": 12351,
+        "mode": 420
+      },
+      {
+        "path": "public/building-constructor-panel.js",
+        "size": 16186,
+        "mode": 420
+      },
+      {
+        "path": "public/clip-cleanup-panel.js",
+        "size": 4604,
+        "mode": 420
+      },
+      {
+        "path": "public/component-assembly-panel.js",
+        "size": 31252,
+        "mode": 420
+      },
+      {
+        "path": "public/component-reshape-panel.js",
+        "size": 16261,
+        "mode": 420
+      },
+      {
+        "path": "public/curve-path-panel.js",
+        "size": 16138,
+        "mode": 420
+      },
+      {
+        "path": "public/detail-contrast-panel.js",
+        "size": 4722,
+        "mode": 420
+      },
+      {
+        "path": "public/draw-geometry.js",
+        "size": 2236,
+        "mode": 420
+      },
+      {
+        "path": "public/editable-asset-panel.js",
+        "size": 8353,
+        "mode": 420
+      },
+      {
+        "path": "public/forge.css",
+        "size": 6867,
+        "mode": 420
+      },
+      {
+        "path": "public/frame-sfx-panel.js",
+        "size": 4061,
+        "mode": 420
+      },
+      {
+        "path": "public/game-metadata-panel.js",
+        "size": 5948,
+        "mode": 420
+      },
+      {
+        "path": "public/generator.js",
+        "size": 21905,
+        "mode": 420
+      },
+      {
+        "path": "public/guidance.js",
+        "size": 18823,
+        "mode": 420
+      },
+      {
+        "path": "public/i18n.js",
+        "size": 2529,
+        "mode": 420
+      },
+      {
+        "path": "public/index.html",
+        "size": 4702,
+        "mode": 420
+      },
+      {
+        "path": "public/kit-edit-panel.js",
+        "size": 11615,
+        "mode": 420
+      },
+      {
+        "path": "public/locales.js",
+        "size": 676574,
+        "mode": 420
+      },
+      {
+        "path": "public/material-brush-studio.js",
+        "size": 50957,
+        "mode": 420
+      },
+      {
+        "path": "public/material-courses-panel.js",
+        "size": 7473,
+        "mode": 420
+      },
+      {
+        "path": "public/material-examples-panel.js",
+        "size": 4951,
+        "mode": 420
+      },
+      {
+        "path": "public/material-finish-panel.js",
+        "size": 5550,
+        "mode": 420
+      },
+      {
+        "path": "public/material-ramp-panel.js",
+        "size": 14473,
+        "mode": 420
+      },
+      {
+        "path": "public/material-regions-panel.js",
+        "size": 18990,
+        "mode": 420
+      },
+      {
+        "path": "public/mesh-panel.js",
+        "size": 4387,
+        "mode": 420
+      },
+      {
+        "path": "public/mirror-guides.js",
+        "size": 5158,
+        "mode": 420
+      },
+      {
+        "path": "public/modular-span-panel.js",
+        "size": 17847,
+        "mode": 420
+      },
+      {
+        "path": "public/native-path-panel.js",
+        "size": 18695,
+        "mode": 420
+      },
+      {
+        "path": "public/nine-slice-panel.css",
+        "size": 1055,
+        "mode": 420
+      },
+      {
+        "path": "public/nine-slice-panel.js",
+        "size": 7829,
+        "mode": 420
+      },
+      {
+        "path": "public/onion-skin.js",
+        "size": 1781,
+        "mode": 420
+      },
+      {
+        "path": "public/panels.js",
+        "size": 188663,
+        "mode": 420
+      },
+      {
+        "path": "public/part-preview-corrections.js",
+        "size": 8042,
+        "mode": 420
+      },
+      {
+        "path": "public/part-suggestions-panel.js",
+        "size": 19597,
+        "mode": 420
+      },
+      {
+        "path": "public/pixel-diagnostics-panel.js",
+        "size": 13968,
+        "mode": 420
+      },
+      {
+        "path": "public/pixel-effects-panel.js",
+        "size": 6929,
+        "mode": 420
+      },
+      {
+        "path": "public/pixel-refinement-panel.js",
+        "size": 8768,
+        "mode": 420
+      },
+      {
+        "path": "public/preferences.css",
+        "size": 6746,
+        "mode": 420
+      },
+      {
+        "path": "public/preferences.js",
+        "size": 1848,
+        "mode": 420
+      },
+      {
+        "path": "public/project-material-panel.js",
+        "size": 4497,
+        "mode": 420
+      },
+      {
+        "path": "public/protected-regions-panel.js",
+        "size": 4336,
+        "mode": 420
+      },
+      {
+        "path": "public/reference-component-panel.js",
+        "size": 3709,
+        "mode": 420
+      },
+      {
+        "path": "public/reference-guide-target.js",
+        "size": 1263,
+        "mode": 420
+      },
+      {
+        "path": "public/reference-guided-panel.js",
+        "size": 11155,
+        "mode": 420
+      },
+      {
+        "path": "public/reference-material-panel.js",
+        "size": 13580,
+        "mode": 420
+      },
+      {
+        "path": "public/reference-multiface-panel.js",
+        "size": 10474,
+        "mode": 420
+      },
+      {
+        "path": "public/reference-multipart-panel.js",
+        "size": 5806,
+        "mode": 420
+      },
+      {
+        "path": "public/reference-plane-panel.js",
+        "size": 12587,
+        "mode": 420
+      },
+      {
+        "path": "public/reference-rectify-panel.js",
+        "size": 9666,
+        "mode": 420
+      },
+      {
+        "path": "public/reference-repair-panel.js",
+        "size": 10549,
+        "mode": 420
+      },
+      {
+        "path": "public/reference-segmentation-panel.js",
+        "size": 22529,
+        "mode": 420
+      },
+      {
+        "path": "public/reference-studio-panel.js",
+        "size": 11206,
+        "mode": 420
+      },
+      {
+        "path": "public/reference-style-adapt-panel.js",
+        "size": 22405,
+        "mode": 420
+      },
+      {
+        "path": "public/reference-style-fit-panel.js",
+        "size": 11381,
+        "mode": 420
+      },
+      {
+        "path": "public/reference-style-panel.js",
+        "size": 8105,
+        "mode": 420
+      },
+      {
+        "path": "public/reference-vision-panel.js",
+        "size": 31777,
+        "mode": 420
+      },
+      {
+        "path": "public/reference-vision-refinement.js",
+        "size": 10919,
+        "mode": 420
+      },
+      {
+        "path": "public/reference-window.css",
+        "size": 1279,
+        "mode": 420
+      },
+      {
+        "path": "public/reference-window.js",
+        "size": 7607,
+        "mode": 420
+      },
+      {
+        "path": "public/scene-editor-panel.js",
+        "size": 94917,
+        "mode": 420
+      },
+      {
+        "path": "public/scene-player-clips.js",
+        "size": 6049,
+        "mode": 420
+      },
+      {
+        "path": "public/scene-prop-animation.js",
+        "size": 2778,
+        "mode": 420
+      },
+      {
+        "path": "public/selection-colors-panel.js",
+        "size": 4505,
+        "mode": 420
+      },
+      {
+        "path": "public/spriteforge.svg",
+        "size": 870,
+        "mode": 420
+      },
+      {
+        "path": "public/studio.css",
+        "size": 53625,
+        "mode": 420
+      },
+      {
+        "path": "public/style-family-example.svg",
+        "size": 1511,
+        "mode": 420
+      },
+      {
+        "path": "public/style-family.css",
+        "size": 2678,
+        "mode": 420
+      },
+      {
+        "path": "public/style-family.js",
+        "size": 22450,
+        "mode": 420
+      },
+      {
+        "path": "public/style-finish.js",
+        "size": 7417,
+        "mode": 420
+      },
+      {
+        "path": "public/style-lettering.js",
+        "size": 62155,
+        "mode": 420
+      },
+      {
+        "path": "public/style-palette.js",
+        "size": 5827,
+        "mode": 420
+      },
+      {
+        "path": "public/style-profile-panel.js",
+        "size": 5818,
+        "mode": 420
+      },
+      {
+        "path": "public/style-svg-import.js",
+        "size": 28850,
+        "mode": 420
+      },
+      {
+        "path": "public/terrain-world-panel.js",
+        "size": 22445,
+        "mode": 420
+      },
+      {
+        "path": "public/tileset-creator-panel.js",
+        "size": 64955,
+        "mode": 420
+      },
+      {
+        "path": "public/touch-icon.png",
+        "size": 43913,
+        "mode": 420
+      },
+      {
+        "path": "public/vector-sketch.js",
+        "size": 5786,
+        "mode": 420
+      },
+      {
+        "path": "public/workspace-recovery-panel.js",
+        "size": 5199,
+        "mode": 420
+      },
+      {
+        "path": "sample/cottage.png",
+        "size": 2167561,
+        "mode": 420
+      },
+      {
+        "path": "sample/PROMPTS.md",
+        "size": 3129,
+        "mode": 420
+      },
+      {
+        "path": "sample/woodland.png",
+        "size": 1834783,
+        "mode": 420
+      },
+      {
+        "path": "sdk.d.ts",
+        "size": 15484,
+        "mode": 420
+      },
+      {
+        "path": "sdk.js",
+        "size": 1880,
+        "mode": 420
+      },
+      {
+        "path": "server.js",
+        "size": 12906,
+        "mode": 420
+      }
+    ],
+    "entryCount": 482,
+    "bundled": []
+  }
+]

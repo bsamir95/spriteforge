@@ -69,3 +69,13 @@ Altı diaqnostik ailədən əczaxana rəfinin reviewed editable arxivi mövcud W
 - Bütün bunlar native placement/export dəlilidir, yeni bədii asset balı və avtomatik collision/anchor inference deyil.
 
 Təkrar icra və şəkillər: `sample/reference-06-workflow/engine-placement/README.az.md`.
+
+## Yekun faktiki regressiya (25 dekabr)
+
+- **Final sabit kod, tam suite:** `SPRITEFORGE_TEST_PYTHON=/path/to/venv/bin/python SPRITEFORGE_TILESET_ROUTE_CHECK=1 node --test --test-concurrency=5 tests/*.test.js` (Chromium path ayrıca konfiqurasiya olunmuşdu). **950 test, 950 pass, 0 fail, 0 skip**, 440.83 s. Buraya əvvəl şərti olan Tileset Creator route da daxildir. İlk development-time full run 950 total / 948 pass / 1 fail / 1 skip: yeni Quick Start import etdiyi browser module route həmin anda whitelist-ə əlavə olunmamışdı (404). Route düzəldildi, 3/3 focused regression keçdi, sonra bütün sabit suite bir dəfədə 950/950 keçdi. Hər iki log saxlanır.
+- Local readiness gate **23/23 mərhələ**: 245/245 fokus Node test (tam 950-nin tərkibində), 14 actual browser yoxlaması, Python health və 2 frozen material replay/topology/layer runtime daxil. Gate başladıqdan sonra ayrıca əlavə edilmiş greenhouse upper-bound replay və OpenCV verification hər ikisi keçdi; final CI script onları da işlədir, bu 2 yoxlamanı həmin 23 mərhələnin içinə saxta şəkildə saymırıq. GitHub remote CI bu branch-də işə salınmayıb.
+- Installed runtime clean npm: **5 974 104 packed / 9 913 057 unpacked B / 482 files**; native package, CLI, SDK, compact lean MCP, HTTP, optional Python, Godot/Phaser ZIP, Quick Start desktop/AZ mobil yoxlanıb. Ayrı local test tarball SHA256 `750d8bbc0230e3caba754b18ca4324b072d1fb7c455dd4f50bfb93b28d3ea718`, package version 0.5.0. Research dataset və 232 proof faylı runtime tarball-a daxil deyil.
+- 372 default public tools/19 compact startup; frozen schema registry 4/4. 3 optional Python tools əvvəlki kimi ayrıca aktivləşdirilir. No destructive edit, no automatic model deployment.
+- Bu nəticə **0.6 lokal beta namizədinin** texniki əsasını gücləndirir. 0.6 release hələ təsdiqlənməyib: real yeni istifadəçinin köməksiz acceptance-i, xarici müstəqil üslublar üzrə avtomatik tanıma və vizual keyfiyyət, exact candidate GitHub OS matrix ayrıca qalır.
+
+Tam loglar `sample/reference-06-workflow/regression/`. Mənbə branch-i və dörd əvvəlki ref müstəqil bare restore ilə doğrulanan Git bundle-da saxlanır; GitHub push/merge/release yoxdur.

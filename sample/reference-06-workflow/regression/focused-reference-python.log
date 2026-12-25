@@ -1,0 +1,1496 @@
+TAP version 13
+# Subtest: reviewed CC0 mangrove: 149 explicit colors, 384 exact mask texels, SDK/CLI/REST/MCP parity without project writes
+ok 1 - reviewed CC0 mangrove: 149 explicit colors, 384 exact mask texels, SDK/CLI/REST/MCP parity without project writes
+  ---
+  duration_ms: 7023.829561
+  type: 'test'
+  ...
+# Subtest: topmost ownership distinguishes identical lower color, same-RGB transparent upper overlap, holes and protection
+ok 2 - topmost ownership distinguishes identical lower color, same-RGB transparent upper overlap, holes and protection
+  ---
+  duration_ms: 2023.10799
+  type: 'test'
+  ...
+# Subtest: three real blank-benchmark archives recover top-owned pixels exactly, preserve original and undo
+ok 3 - three real blank-benchmark archives recover top-owned pixels exactly, preserve original and undo
+  ---
+  duration_ms: 807.514845
+  type: 'test'
+  ...
+# Subtest: explicit topmost mask preview SDK, CLI and compact MCP exact parity
+ok 4 - explicit topmost mask preview SDK, CLI and compact MCP exact parity
+  ---
+  duration_ms: 3663.384265
+  type: 'test'
+  ...
+# Subtest: topmost coverage follows masked upper layer and per-frame layer order; no stale same-color replay
+ok 5 - topmost coverage follows masked upper layer and per-frame layer order; no stale same-color replay
+  ---
+  duration_ms: 867.991219
+  type: 'test'
+  ...
+# Subtest: reviewed pixel refinement updates same named mask atomically, preserves protected old membership and other mask
+ok 6 - reviewed pixel refinement updates same named mask atomically, preserves protected old membership and other mask
+  ---
+  duration_ms: 1522.954687
+  type: 'test'
+  ...
+# Subtest: stale, missing, empty, non-binary and protected-only/no-op updates fail closed
+ok 7 - stale, missing, empty, non-binary and protected-only/no-op updates fail closed
+  ---
+  duration_ms: 550.883705
+  type: 'test'
+  ...
+# Subtest: named material mask review, stale conflict, native painting selection and portable exact archive
+ok 8 - named material mask review, stale conflict, native painting selection and portable exact archive
+  ---
+  duration_ms: 1157.016773
+  type: 'test'
+  ...
+# Subtest: same-size recolor reuses canvas geometry; all-match and boolean operations are explicit
+ok 9 - same-size recolor reuses canvas geometry; all-match and boolean operations are explicit
+  ---
+  duration_ms: 375.525974
+  type: 'test'
+  ...
+# Subtest: 149 reviewed RGBs of a genuine external mangrove form one exact 384-pixel named mask; original limits and guards remain
+ok 10 - 149 reviewed RGBs of a genuine external mangrove form one exact 384-pixel named mask; original limits and guards remain
+  ---
+  duration_ms: 575.104771
+  type: 'test'
+  ...
+# Subtest: mask-to-plane contract fails closed on overlap anywhere, uncovered height, unused mask, duplicate, mixed or partial alpha
+ok 11 - mask-to-plane contract fails closed on overlap anywhere, uncovered height, unused mask, duplicate, mixed or partial alpha
+  ---
+  duration_ms: 5.012517
+  type: 'test'
+  ...
+# Subtest: native SDK named planes: protected pixels, stale outside-height mask changes, and mutual exclusion are enforced
+ok 12 - native SDK named planes: protected pixels, stale outside-height mask changes, and mutual exclusion are enforced
+  ---
+  duration_ms: 2054.157726
+  type: 'test'
+  ...
+# Subtest: native castle reused named front and right regions, false 30→0 and actual slope equal to explicit grayscale guide
+ok 13 - native castle reused named front and right regions, false 30→0 and actual slope equal to explicit grayscale guide
+  ---
+  duration_ms: 1524.92685
+  type: 'test'
+  ...
+# Subtest: named material planes SDK, CLI and compact MCP share exact preview and reviewed apply
+ok 14 - named material planes SDK, CLI and compact MCP share exact preview and reviewed apply
+  ---
+  duration_ms: 3811.009306
+  type: 'test'
+  ...
+# Subtest: plane labels prevent false flat offsets and preserve genuine slope without crossing labels or changing legacy
+ok 15 - plane labels prevent false flat offsets and preserve genuine slope without crossing labels or changing legacy
+  ---
+  duration_ms: 2147.392868
+  type: 'test'
+  ...
+# Subtest: plane label contract rejects colored, zero, partial, mismatched alpha, self-alias and stale label review
+ok 16 - plane label contract rejects colored, zero, partial, mismatched alpha, self-alias and stale label review
+  ---
+  duration_ms: 584.456141
+  type: 'test'
+  ...
+# castle 30 [ 105, 90 ]
+# greenhouse 6 [ 87, 107 ]
+# anvil-tongs 14 [ 38, 25 ]
+# Subtest: native benchmark castle, greenhouse and anvil local-flat false shading 50→0 and genuine slope retained
+ok 17 - native benchmark castle, greenhouse and anvil local-flat false shading 50→0 and genuine slope retained
+  ---
+  duration_ms: 1989.586897
+  type: 'test'
+  ...
+# Subtest: SDK, CLI and compact MCP opt-in authored plane label parity and reviewed commit
+ok 18 - SDK, CLI and compact MCP opt-in authored plane label parity and reviewed commit
+  ---
+  duration_ms: 3652.98766
+  type: 'test'
+  ...
+# Subtest: explicit native slope gives opposite physically quantized directional relief, flat edges unchanged and exact preview/apply
+ok 19 - explicit native slope gives opposite physically quantized directional relief, flat edges unchanged and exact preview/apply
+  ---
+  duration_ms: 3004.527827
+  type: 'test'
+  ...
+# Subtest: flat or unresolved guide slopes make no invented texture, selection boundaries and radius holes are respected
+ok 20 - flat or unresolved guide slopes make no invented texture, selection boundaries and radius holes are respected
+  ---
+  duration_ms: 656.239484
+  type: 'test'
+  ...
+# Subtest: exact target material, protection, upper cover and partial alpha remain unchanged
+ok 21 - exact target material, protection, upper cover and partial alpha remain unchanged
+  ---
+  duration_ms: 774.423962
+  type: 'test'
+  ...
+# Subtest: strict guide geometry, ordered project ramps, canonical lighting and stale review are atomic
+ok 22 - strict guide geometry, ordered project ramps, canonical lighting and stale review are atomic
+  ---
+  duration_ms: 745.586156
+  type: 'test'
+  ...
+# Subtest: same-asset authored hidden guide stays editable and unchanged, visible guide is rejected
+ok 23 - same-asset authored hidden guide stays editable and unchanged, visible guide is rejected
+  ---
+  duration_ms: 506.495002
+  type: 'test'
+  ...
+# Subtest: SDK, CLI and compact-lean MCP share exact native relief preview and reviewed commit
+ok 24 - SDK, CLI and compact-lean MCP share exact native relief preview and reviewed commit
+  ---
+  duration_ms: 5917.622893
+  type: 'test'
+  ...
+# Subtest: donor repair siblings and ancestors cannot be independent reviewed material origins
+ok 25 - donor repair siblings and ancestors cannot be independent reviewed material origins
+  ---
+  duration_ms: 2613.720133
+  type: 'test'
+  ...
+# Subtest: different exact grid recoveries of the same uploaded raster are one appearance source after portable restore
+ok 26 - different exact grid recoveries of the same uploaded raster are one appearance source after portable restore
+  ---
+  duration_ms: 958.612626
+  type: 'test'
+  ...
+# Subtest: different reviewed preparation sizes of the same PNG share an exact input source identity
+ok 27 - different reviewed preparation sizes of the same PNG share an exact input source identity
+  ---
+  duration_ms: 601.311458
+  type: 'test'
+  ...
+# Subtest: opt-in hints use independent examples for unseen art, abstain outside examples and never write
+ok 28 - opt-in hints use independent examples for unseen art, abstain outside examples and never write
+  ---
+  duration_ms: 1311.260038
+  type: 'test'
+  ...
+# Subtest: examples require confirmation, survive native reopen, are not copied and can be removed
+ok 29 - examples require confirmation, survive native reopen, are not copied and can be removed
+  ---
+  duration_ms: 679.979224
+  type: 'test'
+  ...
+# Subtest: similar competing material vetoes a hint and duplicate ancestry does not supply evidence
+ok 30 - similar competing material vetoes a hint and duplicate ancestry does not supply evidence
+  ---
+  duration_ms: 406.286409
+  type: 'test'
+  ...
+# Subtest: a confirmed counterexample vetoes a misleading hint without becoming a new label
+ok 31 - a confirmed counterexample vetoes a misleading hint without becoming a new label
+  ---
+  duration_ms: 393.666936
+  type: 'test'
+  ...
+# Subtest: a learned hint abstains on a same-ink candidate crossing an authored protected boundary
+ok 32 - a learned hint abstains on a same-ink candidate crossing an authored protected boundary
+  ---
+  duration_ms: 301.404195
+  type: 'test'
+  ...
+# Subtest: default engine remains independent of Python and disabled plugin is not discoverable
+ok 33 - default engine remains independent of Python and disabled plugin is not discoverable
+  ---
+  duration_ms: 5719.836261
+  type: 'test'
+  ...
+# Subtest: explicit enable with missing interpreter is safe and never prevents normal editor operations
+ok 34 - explicit enable with missing interpreter is safe and never prevents normal editor operations
+  ---
+  duration_ms: 9292.447807
+  type: 'test'
+  ...
+# Actual authored 32px herbalist: eight walk frames, 21 RGB colors each, native baseline 28–29 px, source unchanged
+# Subtest: actual OpenCV topology and animation frame drift, SDK/CLI/REST/MCP parity, no writes
+ok 35 - actual OpenCV topology and animation frame drift, SDK/CLI/REST/MCP parity, no writes
+  ---
+  duration_ms: 34221.211713
+  type: 'test'
+  ...
+# Subtest: approximate inspect and review are read-only, explicitly acknowledged copy is one Undo, exact provenance survives reopen
+ok 36 - approximate inspect and review are read-only, explicitly acknowledged copy is one Undo, exact provenance survives reopen
+  ---
+  duration_ms: 1472.438388
+  type: 'test'
+  ...
+# Subtest: locked project palette is reported never snapped; canonical input and actual JPEG orientation
+ok 37 - locked project palette is reported never snapped; canonical input and actual JPEG orientation
+  ---
+  duration_ms: 687.560892
+  type: 'test'
+  ...
+# Subtest: SDK, CLI and compact lean MCP review exact same lossy PNG and editable copy
+ok 38 - SDK, CLI and compact lean MCP review exact same lossy PNG and editable copy
+  ---
+  duration_ms: 6209.249255
+  type: 'test'
+  ...
+# Subtest: corrupted NN with asymmetric transparent padding recovers explicit majority blocks and counts exact canonical losses
+ok 39 - corrupted NN with asymmetric transparent padding recovers explicit majority blocks and counts exact canonical losses
+  ---
+  duration_ms: 22.026598
+  type: 'test'
+  ...
+# Subtest: harmonic alternatives are reported, not picked; exact pathway stays separate
+ok 40 - harmonic alternatives are reported, not picked; exact pathway stays separate
+  ---
+  duration_ms: 44.103241
+  type: 'test'
+  ...
+# Subtest: mixed-size, native noisy, no-majority, flat and stripe evidence abstain
+ok 41 - mixed-size, native noisy, no-majority, flat and stripe evidence abstain
+  ---
+  duration_ms: 52.178843
+  type: 'test'
+  ...
+# Subtest: opaque partial crop and malformed or oversized input fail closed
+ok 42 - opaque partial crop and malformed or oversized input fail closed
+  ---
+  duration_ms: 1.431102
+  type: 'test'
+  ...
+# Subtest: four diverse original native shapes: default exact-first unchanged, explicit reviewed coarser harmonic recovers known original RGBA
+ok 43 - four diverse original native shapes: default exact-first unchanged, explicit reviewed coarser harmonic recovers known original RGBA
+  ---
+  duration_ms: 3203.149291
+  type: 'test'
+  ...
+# Subtest: exact source remains abstained, unresolved 2×2-vote tie refuses lossy alternate
+ok 44 - exact source remains abstained, unresolved 2×2-vote tie refuses lossy alternate
+  ---
+  duration_ms: 745.0447
+  type: 'test'
+  ...
+# Subtest: opt-in harmonic inspect/preview agree through actual SDK, CLI and compact lean MCP
+ok 45 - opt-in harmonic inspect/preview agree through actual SDK, CLI and compact lean MCP
+  ---
+  duration_ms: 6458.826287
+  type: 'test'
+  ...
+# Subtest: asymmetric native masks NN2/3/4/5/8/12 recover exact RGBA; divisor ambiguity remains explicit
+ok 46 - asymmetric native masks NN2/3/4/5/8/12 recover exact RGBA; divisor ambiguity remains explicit
+  ---
+  duration_ms: 147.164027
+  type: 'test'
+  ...
+# Subtest: uniform partial alpha preserved; noisy partial alpha and mixels abstain
+ok 47 - uniform partial alpha preserved; noisy partial alpha and mixels abstain
+  ---
+  duration_ms: 20.394455
+  type: 'test'
+  ...
+# Subtest: native art, stripes, solid, empty, actual JPEG and noisy pixels abstain
+ok 48 - native art, stripes, solid, empty, actual JPEG and noisy pixels abstain
+  ---
+  duration_ms: 108.831116
+  type: 'test'
+  ...
+# Subtest: clipped nontransparent blocks, invalid choices and oversized frames fail closed
+ok 49 - clipped nontransparent blocks, invalid choices and oversized frames fail closed
+  ---
+  duration_ms: 17.946985
+  type: 'test'
+  ...
+# Subtest: fully opaque asymmetric source accepts exact grid without padding
+ok 50 - fully opaque asymmetric source accepts exact grid without padding
+  ---
+  duration_ms: 0.885181
+  type: 'test'
+  ...
+# Subtest: reviewed exact grid public copy is editable, atomic, source unchanged, and survives portable reopen
+ok 51 - reviewed exact grid public copy is editable, atomic, source unchanged, and survives portable reopen
+  ---
+  duration_ms: 1738.157963
+  type: 'test'
+  ...
+# Subtest: JPEG abstention, explicit crop tampering, locked palette diagnostics and canonical data encoding
+ok 52 - JPEG abstention, explicit crop tampering, locked palette diagnostics and canonical data encoding
+  ---
+  duration_ms: 780.371317
+  type: 'test'
+  ...
+# Subtest: actual SDK, CLI and compact lean MCP produce identical recovered PNG and reviewed create copy
+ok 53 - actual SDK, CLI and compact lean MCP produce identical recovered PNG and reviewed create copy
+  ---
+  duration_ms: 6068.788178
+  type: 'test'
+  ...
+# Subtest: reviewed minority rescue is bound to exact source and reviewed color even if changed source has same majority
+ok 54 - reviewed minority rescue is bound to exact source and reviewed color even if changed source has same majority
+  ---
+  duration_ms: 3490.184152
+  type: 'test'
+  ...
+# Subtest: 3 original native assets with controlled corruption: explicit surviving detail recovered exactly, noise not promoted; one Undo and portable exact
+ok 55 - 3 original native assets with controlled corruption: explicit surviving detail recovered exactly, noise not promoted; one Undo and portable exact
+  ---
+  duration_ms: 3607.993442
+  type: 'test'
+  ...
+# Subtest: reject stale, fabricated, source-coordinate, duplicate, unsupported single noise and transparent/partial cells
+ok 56 - reject stale, fabricated, source-coordinate, duplicate, unsupported single noise and transparent/partial cells
+  ---
+  duration_ms: 2769.166931
+  type: 'test'
+  ...
+# Subtest: ambiguous harmonic and no-majority inputs abstain via existing grid; protected, hidden, occupied majority cannot be used
+ok 57 - ambiguous harmonic and no-majority inputs abstain via existing grid; protected, hidden, occupied majority cannot be used
+  ---
+  duration_ms: 1684.962849
+  type: 'test'
+  ...
+# Shared-grid exact ground-truth hashes 8/8 (7 original + sparse), one corrupted-frame tight crop 16×29 vs 32×32 reviewed canvas; original motion excursions 14, zero strict palette candidates; injected defect 1/1 located and existing JS palette restores it.
+# Subtest: optional native shared lattice and palette QA: actual authored frames + known injected defects
+ok 58 - optional native shared lattice and palette QA: actual authored frames + known injected defects
+  ---
+  duration_ms: 1101.519027
+  type: 'test'
+  ...
+# Subtest: optional Python measures actual isolated placed material/animation layers across all surfaces
+ok 59 - optional Python measures actual isolated placed material/animation layers across all surfaces
+  ---
+  duration_ms: 21450.300528
+  type: 'test'
+  ...
+# Subtest: read-only Python temporal alpha evidence, loop seam, and actual visible boot contact replay
+ok 60 - read-only Python temporal alpha evidence, loop seam, and actual visible boot contact replay
+  ---
+  duration_ms: 27060.737196
+  type: 'test'
+  ...
+# Grid, palette, motion, terrain: 4 modes × 4 surfaces + common core; no revisions or blobs changed.
+# Subtest: all four optional Python review modes agree across SDK, CLI, REST and compact lean MCP with no writes
+ok 61 - all four optional Python review modes agree across SDK, CLI, REST and compact lean MCP with no writes
+  ---
+  duration_ms: 30970.484832
+  type: 'test'
+  ...
+# Subtest: strict selective outline verifier rejects duplicate/overlong review points and rehashed unauthorized malformed packets
+ok 62 - strict selective outline verifier rejects duplicate/overlong review points and rehashed unauthorized malformed packets
+  ---
+  duration_ms: 2498.106152
+  type: 'test'
+  ...
+# Subtest: native well selective existing upper-left contour: 14 pixels, exact masks, same scene and reversible SDK
+ok 63 - native well selective existing upper-left contour: 14 pixels, exact masks, same scene and reversible SDK
+  ---
+  duration_ms: 2503.089015
+  type: 'test'
+  ...
+# Subtest: mask and version authorization; isolated contour, unapproved direction, protected and stale proposals fail closed
+ok 64 - mask and version authorization; isolated contour, unapproved direction, protected and stale proposals fail closed
+  ---
+  duration_ms: 1547.302007
+  type: 'test'
+  ...
+# Subtest: native proof command: anchored authored V5 rigid parts and controlled mutations
+ok 65 - native proof command: anchored authored V5 rigid parts and controlled mutations
+  ---
+  duration_ms: 12449.001008
+  type: 'test'
+  ...
+# Subtest: no false flags for permitted translation, transparent RGB, or intentional changes; clip and partial alpha abstain
+ok 66 - no false flags for permitted translation, transparent RGB, or intentional changes; clip and partial alpha abstain
+  ---
+  duration_ms: 165.551125
+  type: 'test'
+  ...
+# Subtest: malformed/ambiguous contracts fail closed; no guessed anchors or master
+ok 67 - malformed/ambiguous contracts fail closed; no guessed anchors or master
+  ---
+  duration_ms: 1666.214707
+  type: 'test'
+  ...
+# Subtest: Python detector abstains on holes, protection, foreign ownership, unreviewed candidates and stale commands
+ok 68 - Python detector abstains on holes, protection, foreign ownership, unreviewed candidates and stale commands
+  ---
+  duration_ms: 516.282182
+  type: 'test'
+  ...
+# Subtest: native old oak: two author-reviewed contour pixels only, exact copy, portable and one undo
+ok 69 - native old oak: two author-reviewed contour pixels only, exact copy, portable and one undo
+  ---
+  duration_ms: 2400.403796
+  type: 'test'
+  ...
+# Subtest: native rock abstains; protected native oak notch and stale preview cannot be applied
+ok 70 - native rock abstains; protected native oak notch and stale preview cannot be applied
+  ---
+  duration_ms: 1033.557304
+  type: 'test'
+  ...
+# Subtest: authored structural rock: native editable draw replay, source/shadow/metadata preserve and actual critic-scene replacement
+ok 71 - authored structural rock: native editable draw replay, source/shadow/metadata preserve and actual critic-scene replacement
+  ---
+  duration_ms: 46398.476454
+  type: 'test'
+  ...
+# Subtest: native terrain raster diagnostics: controlled seams, near-copy patterns, and real map crops
+ok 72 - native terrain raster diagnostics: controlled seams, near-copy patterns, and real map crops
+  ---
+  duration_ms: 6251.197488
+  type: 'test'
+  ...
+# Subtest: D blind first pass contour improvement and V2 explicit geometry remain independently verifiable
+ok 73 - D blind first pass contour improvement and V2 explicit geometry remain independently verifiable
+  ---
+  duration_ms: 2444.296208
+  type: 'test'
+  ...
+# Subtest: E blind first pass has no contour gain; V2 exact native overlap rejects atomically
+ok 74 - E blind first pass has no contour gain; V2 exact native overlap rejects atomically
+  ---
+  duration_ms: 1929.183804
+  type: 'test'
+  ...
+# Subtest: holdout-d frozen native SDK source, exclusive visible ownership, and protected pixel truth
+ok 75 - holdout-d frozen native SDK source, exclusive visible ownership, and protected pixel truth
+  ---
+  duration_ms: 68.178745
+  type: 'test'
+  ...
+# Subtest: holdout-e frozen native SDK source, exclusive visible ownership, and protected pixel truth
+ok 76 - holdout-e frozen native SDK source, exclusive visible ownership, and protected pixel truth
+  ---
+  duration_ms: 20.441375
+  type: 'test'
+  ...
+# Subtest: holdout-d frozen blind proposals: default contour mode exact guarded separation
+ok 77 - holdout-d frozen blind proposals: default contour mode exact guarded separation
+  ---
+  duration_ms: 2810.390681
+  type: 'test'
+  ...
+# Subtest: holdout-e frozen blind proposals: default contour mode exact guarded separation
+ok 78 - holdout-e frozen blind proposals: default contour mode exact guarded separation
+  ---
+  duration_ms: 1686.324906
+  type: 'test'
+  ...
+# Subtest: cabin true reviewed author masks: project material style preserves other pixels and matches preview exactly
+ok 79 - cabin true reviewed author masks: project material style preserves other pixels and matches preview exactly
+  ---
+  duration_ms: 2761.332053
+  type: 'test'
+  ...
+# Subtest: exact RGBA split on an editable copy, subtract protection, preserve source and undo copy as one action
+ok 80 - exact RGBA split on an editable copy, subtract protection, preserve source and undo copy as one action
+  ---
+  duration_ms: 1725.569143
+  type: 'test'
+  ...
+# Subtest: refuses empty or protected-only, full-layer and ambiguous overlap; refuses stale reviews
+ok 81 - refuses empty or protected-only, full-layer and ambiguous overlap; refuses stale reviews
+  ---
+  duration_ms: 797.875306
+  type: 'test'
+  ...
+# Subtest: CLI, SDK and native compact/lean MCP expose identical PNGs without duplicated response payloads
+ok 82 - CLI, SDK and native compact/lean MCP expose identical PNGs without duplicated response payloads
+  ---
+  duration_ms: 5089.779723
+  type: 'test'
+  ...
+# Subtest: combined preview and one-copy apply preserve handcart-style remaining artwork, anchors and transparency
+ok 83 - combined preview and one-copy apply preserve handcart-style remaining artwork, anchors and transparency
+  ---
+  duration_ms: 493.242789
+  type: 'test'
+  ...
+# Subtest: combined workflow rejects rest overlap, clear-but-protected destination, off-canvas and each stale pin
+ok 84 - combined workflow rejects rest overlap, clear-but-protected destination, off-canvas and each stale pin
+  ---
+  duration_ms: 392.957661
+  type: 'test'
+  ...
+# Subtest: combined CLI, SDK, REST and compact/lean MCP share all four exact PNGs and REST apply matches preview
+ok 85 - combined CLI, SDK, REST and compact/lean MCP share all four exact PNGs and REST apply matches preview
+  ---
+  duration_ms: 6235.450741
+  type: 'test'
+  ...
+# {"baseline":{"tp":275,"fp":0,"fn":103,"precision":1,"recall":0.7275132275132276},"refined":{"tp":354,"fp":0,"fn":24,"precision":1,"recall":0.9365079365079365},"metrics":{"addedPixels":79,"abstainedPixels":16,"contestedPixels":0,"unsafePixels":1,"excludedPixels":10,"parts":[{"name":"Panel A","addedPixels":39},{"name":"Panel B","addedPixels":40}]}}
+# Subtest: opt-in single boundary pass improves authored rim recall without changing base or hole/exclusion
+ok 86 - opt-in single boundary pass improves authored rim recall without changing base or hole/exclusion
+  ---
+  duration_ms: 2427.924712
+  type: 'test'
+  ...
+# Subtest: shared color between competing owners abstains; no iterative growth, guards or excluded pixels
+ok 87 - shared color between competing owners abstains; no iterative growth, guards or excluded pixels
+  ---
+  duration_ms: 15.404251
+  type: 'test'
+  ...
+# Subtest: unassigned same-color interior strip never grows merely from one side; contested and residual ownership remain open
+ok 88 - unassigned same-color interior strip never grows merely from one side; contested and residual ownership remain open
+  ---
+  duration_ms: 0.723568
+  type: 'test'
+  ...
+# Subtest: explicit subtract locks automatic refinement; a later explicit add still restores the authored pixel
+ok 89 - explicit subtract locks automatic refinement; a later explicit add still restores the authored pixel
+  ---
+  duration_ms: 739.970993
+  type: 'test'
+  ...
+# Subtest: authored overlap diagnostics identify all pairs and native coordinates before any refinement, without writes
+ok 90 - authored overlap diagnostics identify all pairs and native coordinates before any refinement, without writes
+  ---
+  duration_ms: 685.612714
+  type: 'test'
+  ...
+# Subtest: opt-in vision contour review is read-only and identical across SDK, CLI, REST and compact lean MCP
+ok 91 - opt-in vision contour review is read-only and identical across SDK, CLI, REST and compact lean MCP
+  ---
+  duration_ms: 7339.80641
+  type: 'test'
+  ...
+# Subtest: revised vision proposal binds exact review and original packet, returns draft only
+ok 92 - revised vision proposal binds exact review and original packet, returns draft only
+  ---
+  duration_ms: 2.264264
+  type: 'test'
+  ...
+# Subtest: JPEG signatures use bounded local decode and honor EXIF orientation
+ok 93 - JPEG signatures use bounded local decode and honor EXIF orientation
+  ---
+  duration_ms: 93.455375
+  type: 'test'
+  ...
+# Subtest: oversize, incomplete, multipicture, and unsupported formats reject before creating an asset
+ok 94 - oversize, incomplete, multipicture, and unsupported formats reject before creating an asset
+  ---
+  duration_ms: 1337.335143
+  type: 'test'
+  ...
+# Subtest: flat-edge JPEG preview saves precisely one editable sprite with unchanged PNG output metadata semantics
+ok 95 - flat-edge JPEG preview saves precisely one editable sprite with unchanged PNG output metadata semantics
+  ---
+  duration_ms: 1205.185345
+  type: 'test'
+  ...
+# Subtest: Reference Quick Start admits real imports/reviewed outputs, independent of mutable category
+ok 96 - Reference Quick Start admits real imports/reviewed outputs, independent of mutable category
+  ---
+  duration_ms: 1.073774
+  type: 'test'
+  ...
+# Subtest: Reference Quick Start does not route maps, animation, skeletal, vector-only or empty sprites into the static reference flow
+ok 97 - Reference Quick Start does not route maps, animation, skeletal, vector-only or empty sprites into the static reference flow
+  ---
+  duration_ms: 0.534433
+  type: 'test'
+  ...
+# {"kind":1,"single":{"tp":366,"fp":36,"fn":41,"precision":0.9104477611940298,"recall":0.8992628992628993,"corrections":77},"multi":{"tp":396,"fp":36,"fn":11,"precision":0.9166666666666666,"recall":0.972972972972973,"corrections":47},"guided":{"tp":407,"fp":0,"fn":0,"precision":1,"recall":1,"corrections":0},"status":"candidate"}
+# {"kind":2,"single":{"tp":236,"fp":30,"fn":0,"precision":0.8872180451127819,"recall":1,"corrections":30},"multi":{"tp":0,"fp":0,"fn":236,"precision":0,"recall":0,"corrections":236},"guided":{"tp":236,"fp":0,"fn":0,"precision":1,"recall":1,"corrections":0},"status":"candidate"}
+# Subtest: guided region on unseen flattened layered prop 1
+ok 98 - guided region on unseen flattened layered prop 1
+  ---
+  duration_ms: 1797.594388
+  type: 'test'
+  ...
+# Subtest: guided region on unseen flattened layered prop 2
+ok 99 - guided region on unseen flattened layered prop 2
+  ---
+  duration_ms: 503.768676
+  type: 'test'
+  ...
+# Subtest: conflicting foreground-background shared ink abstains, disjoint unused pixels cannot bridge
+ok 100 - conflicting foreground-background shared ink abstains, disjoint unused pixels cannot bridge
+  ---
+  duration_ms: 372.045173
+  type: 'test'
+  ...
+# Subtest: protected, occluded, partially transparent, excluded and disconnected colors cannot enter proposal; selection and cap enforced
+ok 101 - protected, occluded, partially transparent, excluded and disconnected colors cannot enter proposal; selection and cap enforced
+  ---
+  duration_ms: 346.103423
+  type: 'test'
+  ...
+# Subtest: large uncertain color boundary abstains and returns no partial mask
+ok 102 - large uncertain color boundary abstains and returns no partial mask
+  ---
+  duration_ms: 662.229849
+  type: 'test'
+  ...
+# Subtest: compact lean MCP delivers two exact images, no base64 JSON duplication and fingerprint select parity
+ok 103 - compact lean MCP delivers two exact images, no base64 JSON duplication and fingerprint select parity
+  ---
+  duration_ms: 2303.130111
+  type: 'test'
+  ...
+# Subtest: frozen unseen distiller: explicit reviewed masks separate four exact parts and preserve source across reopen/undo
+ok 104 - frozen unseen distiller: explicit reviewed masks separate four exact parts and preserve source across reopen/undo
+  ---
+  duration_ms: 2481.349878
+  type: 'test'
+  ...
+# Subtest: reference preview is read-only; reviewed draft is exact, palette-mapped and editable
+ok 105 - reference preview is read-only; reviewed draft is exact, palette-mapped and editable
+  ---
+  duration_ms: 2012.210564
+  type: 'test'
+  ...
+# Subtest: opaque, empty and invalid PNGs fail without a write
+ok 106 - opaque, empty and invalid PNGs fail without a write
+  ---
+  duration_ms: 410.417882
+  type: 'test'
+  ...
+# Subtest: solid-edge mode removes only connected background and keeps the matching color inside the subject
+ok 107 - solid-edge mode removes only connected background and keeps the matching color inside the subject
+  ---
+  duration_ms: 659.794277
+  type: 'test'
+  ...
+# Subtest: tolerance handles minor edge variation, but mixed borders and a missing subject are rejected
+ok 108 - tolerance handles minor edge variation, but mixed borders and a missing subject are rejected
+  ---
+  duration_ms: 481.897917
+  type: 'test'
+  ...
+# Subtest: palette layers flatten identically, and recoloring one leaves the other pixels untouched
+ok 109 - palette layers flatten identically, and recoloring one leaves the other pixels untouched
+  ---
+  duration_ms: 740.029275
+  type: 'test'
+  ...
+# Subtest: large palette split reports the layer limit without saving
+ok 110 - large palette split reports the layer limit without saving
+  ---
+  duration_ms: 581.190187
+  type: 'test'
+  ...
+# Subtest: scope follows the canvas selection, preserves same-swatch pixels elsewhere and undoes cleanly
+ok 111 - scope follows the canvas selection, preserves same-swatch pixels elsewhere and undoes cleanly
+  ---
+  duration_ms: 639.399478
+  type: 'test'
+  ...
+# Subtest: frozen material efficacy: legacy versus whole appearance and local prototype proposals, no tuning
+ok 112 - frozen material efficacy: legacy versus whole appearance and local prototype proposals, no tuning
+  ---
+  duration_ms: 28875.546274
+  type: 'test'
+  ...
+# Subtest: material-f native SDK source and exclusive authored material masks are frozen
+ok 113 - material-f native SDK source and exclusive authored material masks are frozen
+  ---
+  duration_ms: 180.263034
+  type: 'test'
+  ...
+# Subtest: material-g native SDK source and exclusive authored material masks are frozen
+ok 114 - material-g native SDK source and exclusive authored material masks are frozen
+  ---
+  duration_ms: 41.324348
+  type: 'test'
+  ...
+# Subtest: material-h native SDK source and exclusive authored material masks are frozen
+ok 115 - material-h native SDK source and exclusive authored material masks are frozen
+  ---
+  duration_ms: 21.580377
+  type: 'test'
+  ...
+# Subtest: 18 author-reviewed training selections: independent origins, opaque pixels, no heldout source reuse
+ok 116 - 18 author-reviewed training selections: independent origins, opaque pixels, no heldout source reuse
+  ---
+  duration_ms: 18.658384
+  type: 'test'
+  ...
+# {"syntheticCounts":{"sourcePixels":866,"safePixels":866,"protectedPixels":0,"unsafePixels":0,"classifiedPixels":864,"residualPixels":2,"abstainedSmallPixels":2,"abstainedUncertainPixels":0,"abstainedSharedPixels":0,"omittedBudgetPixels":0,"excludedMaterialsPixels":0,"groupsConsidered":32,"groupsTotal":33,"eligibleExamples":6},"syntheticGroups":[{"material":"wood","pixels":288,"regions":8},{"material":"glass","pixels":288,"regions":8},{"material":"metal","pixels":288,"regions":16}]}
+# Subtest: safe candidate grouping considers all disconnected groups, not top sixteen; protection/alpha/sibling pixels are barriers
+ok 117 - safe candidate grouping considers all disconnected groups, not top sixteen; protection/alpha/sibling pixels are barriers
+  ---
+  duration_ms: 29.486655
+  type: 'test'
+  ...
+# Subtest: without confirmed v2 examples, preview abstains, source equals unassigned remainder and apply cannot write
+ok 118 - without confirmed v2 examples, preview abstains, source equals unassigned remainder and apply cannot write
+  ---
+  duration_ms: 1589.866785
+  type: 'test'
+  ...
+# Subtest: confirmed v2 samples can produce material-only masks, no top16 cap, exact copy and rollback
+ok 119 - confirmed v2 samples can produce material-only masks, no top16 cap, exact copy and rollback
+  ---
+  duration_ms: 888.450647
+  type: 'test'
+  ...
+# Subtest: v2 eligibility excludes relocated exact crops and same-origin evidence; direct layer overlap remains residual
+ok 120 - v2 eligibility excludes relocated exact crops and same-origin evidence; direct layer overlap remains residual
+  ---
+  duration_ms: 1003.443085
+  type: 'test'
+  ...
+# Subtest: SDK, CLI, REST and compact/lean MCP eligibility and both material preview methods are byte-identical
+ok 121 - SDK, CLI, REST and compact/lean MCP eligibility and both material preview methods are byte-identical
+  ---
+  duration_ms: 10852.123387
+  type: 'test'
+  ...
+# {"globalPaletteMismatch":469,"reviewedMaterialMismatch":0,"changed":757}
+# Subtest: native reviewed material matching differs from global palette mapping, is exact, protected, source-preserving and one Undo
+ok 122 - native reviewed material matching differs from global palette mapping, is exact, protected, source-preserving and one Undo
+  ---
+  duration_ms: 1613.458612
+  type: 'test'
+  ...
+# Subtest: atomic rejection for duplicate layers, stale review, locked out-of-palette target and no-op without partial writes
+ok 123 - atomic rejection for duplicate layers, stale review, locked out-of-palette target and no-op without partial writes
+  ---
+  duration_ms: 959.996684
+  type: 'test'
+  ...
+# Subtest: isolated scope skips opaque overlap, protected and partial alpha; visible merged boundary warning is explicit
+ok 124 - isolated scope skips opaque overlap, protected and partial alpha; visible merged boundary warning is explicit
+  ---
+  duration_ms: 805.979955
+  type: 'test'
+  ...
+# Subtest: compact lean MCP returns exact native before/after images, swatches and copy parity
+ok 125 - compact lean MCP returns exact native before/after images, swatches and copy parity
+  ---
+  duration_ms: 3262.815809
+  type: 'test'
+  ...
+# Subtest: only eligible supported independent material choices appear in preview args
+ok 126 - only eligible supported independent material choices appear in preview args
+  ---
+  duration_ms: 1.803081
+  type: 'test'
+  ...
+# Subtest: missing opt-in, insufficient, unsupported, duplicated, stale inputs reject
+ok 127 - missing opt-in, insufficient, unsupported, duplicated, stale inputs reject
+  ---
+  duration_ms: 0.853784
+  type: 'test'
+  ...
+# Subtest: bounded material choice defaults and explicit narrowing
+ok 128 - bounded material choice defaults and explicit narrowing
+  ---
+  duration_ms: 2.050974
+  type: 'test'
+  ...
+# Subtest: experimental prototype method requires its independent eligibility and is never the default
+ok 129 - experimental prototype method requires its independent eligibility and is never the default
+  ---
+  duration_ms: 0.275234
+  type: 'test'
+  ...
+# Subtest: reviewed 3-part extraction makes one exact editable copy, preserves unknown residual, protection and one Undo
+ok 130 - reviewed 3-part extraction makes one exact editable copy, preserves unknown residual, protection and one Undo
+  ---
+  duration_ms: 1975.280464
+  type: 'test'
+  ...
+# Subtest: editable archive round-trip keeps separate parts and subsequent edits do not alter source or siblings
+ok 131 - editable archive round-trip keeps separate parts and subsequent edits do not alter source or siblings
+  ---
+  duration_ms: 1000.730873
+  type: 'test'
+  ...
+# Subtest: invalid groups, stale packet or names, protection/overlap and entire extraction fail atomically
+ok 132 - invalid groups, stale packet or names, protection/overlap and entire extraction fail atomically
+  ---
+  duration_ms: 1292.027143
+  type: 'test'
+  ...
+# Subtest: SDK and compact/lean stdio MCP return the exact one PNG contact sheet without binary duplication
+ok 133 - SDK and compact/lean stdio MCP return the exact one PNG contact sheet without binary duplication
+  ---
+  duration_ms: 3506.500781
+  type: 'test'
+  ...
+# Subtest: capture two lasso/rectangle selections without intermediate copies, exact mask extraction fills gaps across color families
+ok 134 - capture two lasso/rectangle selections without intermediate copies, exact mask extraction fills gaps across color families
+  ---
+  duration_ms: 675.486437
+  type: 'test'
+  ...
+# Subtest: mixed region and mask groups work; unsafe explicit masks and stale captured artwork are rejected
+ok 135 - mixed region and mask groups work; unsafe explicit masks and stale captured artwork are rejected
+  ---
+  duration_ms: 1060.692233
+  type: 'test'
+  ...
+# Subtest: manual capture omits only truly empty unguarded padding, rejects blank source over siblings or protection
+ok 136 - manual capture omits only truly empty unguarded padding, rejects blank source over siblings or protection
+  ---
+  duration_ms: 582.770204
+  type: 'test'
+  ...
+# Subtest: original wooden crate: native RGBA, each editable layer, actual SDK/CLI/REST/MCP and reversible draft
+ok 137 - original wooden crate: native RGBA, each editable layer, actual SDK/CLI/REST/MCP and reversible draft
+  ---
+  duration_ms: 8187.072882
+  type: 'test'
+  ...
+# Subtest: exact shared-edge ties and every invalid source remain non-destructive
+ok 138 - exact shared-edge ties and every invalid source remain non-destructive
+  ---
+  duration_ms: 1174.287719
+  type: 'test'
+  ...
+# Subtest: actual SpriteForge-authored original crate matches frozen native visual and 940 texels; source, layered draft, undo and portable reopen
+ok 139 - actual SpriteForge-authored original crate matches frozen native visual and 940 texels; source, layered draft, undo and portable reopen
+  ---
+  duration_ms: 1916.954573
+  type: 'test'
+  ...
+# Subtest: strict invalid geometry, full loss, partial alpha, overlap, protected selection and locked palette never create a draft
+ok 140 - strict invalid geometry, full loss, partial alpha, overlap, protected selection and locked palette never create a draft
+  ---
+  duration_ms: 652.306351
+  type: 'test'
+  ...
+# Subtest: direct anchor expands a color family beyond Magic Wand but excludes holes, neighbors and detached same-color pixels
+ok 141 - direct anchor expands a color family beyond Magic Wand but excludes holes, neighbors and detached same-color pixels
+  ---
+  duration_ms: 1757.263972
+  type: 'test'
+  ...
+# Subtest: never keeps an unsafe anchor when protection, transparency, too-small, canvas edge, or overlapping layers are present
+ok 142 - never keeps an unsafe anchor when protection, transparency, too-small, canvas edge, or overlapping layers are present
+  ---
+  duration_ms: 531.300468
+  type: 'test'
+  ...
+# Subtest: refuses a same-family one-edge join between substantial shapes and a whole-art candidate
+ok 143 - refuses a same-family one-edge join between substantial shapes and a whole-art candidate
+  ---
+  duration_ms: 982.042753
+  type: 'test'
+  ...
+# Subtest: partially transparent anchor pixels and adjoining mixed edges never produce a proposal
+ok 144 - partially transparent anchor pixels and adjoining mixed edges never produce a proposal
+  ---
+  duration_ms: 288.370216
+  type: 'test'
+  ...
+# Subtest: compact/lean MCP carries native overlay and mask independently, and one reviewed select restores the same mask
+ok 145 - compact/lean MCP carries native overlay and mask independently, and one reviewed select restores the same mask
+  ---
+  duration_ms: 2107.701197
+  type: 'test'
+  ...
+# Subtest: negative anchor refuses connected same ink and a short cut that still leaks around either endpoint
+ok 146 - negative anchor refuses connected same ink and a short cut that still leaks around either endpoint
+  ---
+  duration_ms: 544.52653
+  type: 'test'
+  ...
+# Subtest: complete straight or diagonal cuts separate chosen sides without painting pixels, and each trace is review-pinned
+ok 147 - complete straight or diagonal cuts separate chosen sides without painting pixels, and each trace is review-pinned
+  ---
+  duration_ms: 663.230035
+  type: 'test'
+  ...
+# Subtest: explicit closed loop keeps only its interior and refuses internal duplicates
+ok 148 - explicit closed loop keeps only its interior and refuses internal duplicates
+  ---
+  duration_ms: 666.542199
+  type: 'test'
+  ...
+# Subtest: invalid and ineffective cuts fail closed; a valid cut cannot include a named protection or mixed edge
+ok 149 - invalid and ineffective cuts fail closed; a valid cut cannot include a named protection or mixed edge
+  ---
+  duration_ms: 341.762269
+  type: 'test'
+  ...
+# Subtest: ordered polygons refine a candidate locally; one confirm and one Undo preserve source/protection and avoid preview writes
+ok 150 - ordered polygons refine a candidate locally; one confirm and one Undo preserve source/protection and avoid preview writes
+  ---
+  duration_ms: 255.711862
+  type: 'test'
+  ...
+# Subtest: empty and invalid polygon corrections refuse commit; later Add can restore a deliberate earlier Subtract
+ok 151 - empty and invalid polygon corrections refuse commit; later Add can restore a deliberate earlier Subtract
+  ---
+  duration_ms: 416.387126
+  type: 'test'
+  ...
+# Subtest: different-color bypass does not make the negative side eligible; Add cannot escape a chosen lasso limit
+ok 152 - different-color bypass does not make the negative side eligible; Add cannot escape a chosen lasso limit
+  ---
+  duration_ms: 694.20784
+  type: 'test'
+  ...
+# Subtest: distinct anchor islands are one exact mask; preview is read-only and one Undo restores the old mask
+ok 153 - distinct anchor islands are one exact mask; preview is read-only and one Undo restores the old mask
+  ---
+  duration_ms: 314.206043
+  type: 'test'
+  ...
+# Subtest: every extra anchor must be eligible and unique; absences never save a partial mask
+ok 154 - every extra anchor must be eligible and unique; absences never save a partial mask
+  ---
+  duration_ms: 357.398047
+  type: 'test'
+  ...
+# Subtest: individually safe anchors still abstain when their combined mask is too broad
+ok 155 - individually safe anchors still abstain when their combined mask is too broad
+  ---
+  duration_ms: 790.836431
+  type: 'test'
+  ...
+# Subtest: multi brush previews exact additions and removals, rejects unsafe pixels and commits in one Undo
+ok 156 - multi brush previews exact additions and removals, rejects unsafe pixels and commits in one Undo
+  ---
+  duration_ms: 330.759156
+  type: 'test'
+  ...
+# Subtest: explicit exact swatches refine only the saved canvas limit and cannot override protection or an inside rejected seed
+ok 157 - explicit exact swatches refine only the saved canvas limit and cannot override protection or an inside rejected seed
+  ---
+  duration_ms: 369.679461
+  type: 'test'
+  ...
+# Subtest: exact same-ink swatches in isolated lasso pockets are not silently added
+ok 158 - exact same-ink swatches in isolated lasso pockets are not silently added
+  ---
+  duration_ms: 265.746109
+  type: 'test'
+  ...
+# Subtest: actual plaque native planar projection matches oracle and frozen target on all transports; reviewed duplicate, metadata, source, Undo and reopen
+ok 159 - actual plaque native planar projection matches oracle and frozen target on all transports; reviewed duplicate, metadata, source, Undo and reopen
+  ---
+  duration_ms: 6548.607155
+  type: 'test'
+  ...
+# Subtest: independent original native timber panel with negative shear and positive shear, retained unrelated pixels; unsafe geometries and partial alpha refuse
+ok 160 - independent original native timber panel with negative shear and positive shear, retained unrelated pixels; unsafe geometries and partial alpha refuse
+  ---
+  duration_ms: 861.625928
+  type: 'test'
+  ...
+# Subtest: actual paired windows: exact old raster hash, pinned structure oracle, same SDK/CLI/REST/MCP, reviewed duplicate Undo and reopen
+ok 161 - actual paired windows: exact old raster hash, pinned structure oracle, same SDK/CLI/REST/MCP, reviewed duplicate Undo and reopen
+  ---
+  duration_ms: 11675.316415
+  type: 'test'
+  ...
+# Subtest: brute force column subsets and invalid pins, protected regions and clipping never mutate source
+ok 162 - brute force column subsets and invalid pins, protected regions and clipping never mutate source
+  ---
+  duration_ms: 1269.084187
+  type: 'test'
+  ...
+# Subtest: actual native paired window retains all selected structural texels under mild and strong projection; legacy remains unchanged
+ok 163 - actual native paired window retains all selected structural texels under mild and strong projection; legacy remains unchanged
+  ---
+  duration_ms: 2278.896415
+  type: 'test'
+  ...
+# Subtest: invalid or impossible required columns preserve project state; pins cannot bypass source protection
+ok 164 - invalid or impossible required columns preserve project state; pins cannot bypass source protection
+  ---
+  duration_ms: 648.471266
+  type: 'test'
+  ...
+# Subtest: lexicographically smallest optimal monotonic columns match exhaustive enumeration at small widths
+ok 165 - lexicographically smallest optimal monotonic columns match exhaustive enumeration at small widths
+  ---
+  duration_ms: 609.472717
+  type: 'test'
+  ...
+# Subtest: actual original native plaque projects exact target PNG; no new colors, no missing color; one editable copy and Undo
+ok 166 - actual original native plaque projects exact target PNG; no new colors, no missing color; one editable copy and Undo
+  ---
+  duration_ms: 2405.115509
+  type: 'test'
+  ...
+# Subtest: explicit plane geometry declaration, clip, reflection, width/height, shear, partial source and protection are rejected atomically
+ok 167 - explicit plane geometry declaration, clip, reflection, width/height, shear, partial source and protection are rejected atomically
+  ---
+  duration_ms: 862.291839
+  type: 'test'
+  ...
+# Subtest: rare full color disappearance rejected; unrelated same-layer native pixels preserved and collision refuses overwrite
+ok 168 - rare full color disappearance rejected; unrelated same-layer native pixels preserved and collision refuses overwrite
+  ---
+  duration_ms: 582.723182
+  type: 'test'
+  ...
+# Subtest: current review rejects metadata-only stale source and actual partially transparent rectangular texel
+ok 169 - current review rejects metadata-only stale source and actual partially transparent rectangular texel
+  ---
+  duration_ms: 1044.759388
+  type: 'test'
+  ...
+# Subtest: normal registered SDK projection, explicit rectangle independent of active selection, locked foreign source rejected
+ok 170 - normal registered SDK projection, explicit rectangle independent of active selection, locked foreign source rejected
+  ---
+  duration_ms: 594.099899
+  type: 'test'
+  ...
+# Subtest: provider-i freezes exclusive authored native ownership and original guard pixels
+ok 171 - provider-i freezes exclusive authored native ownership and original guard pixels
+  ---
+  duration_ms: 90.930313
+  type: 'test'
+  ...
+# Subtest: provider-j freezes exclusive authored native ownership and original guard pixels
+ok 172 - provider-j freezes exclusive authored native ownership and original guard pixels
+  ---
+  duration_ms: 19.021859
+  type: 'test'
+  ...
+# Subtest: provider-k freezes exclusive authored native ownership and original guard pixels
+ok 173 - provider-k freezes exclusive authored native ownership and original guard pixels
+  ---
+  duration_ms: 21.67544
+  type: 'test'
+  ...
+# Subtest: recorded blind analyst output: real loopback mock suggest, revise, review/apply and negative transport
+ok 174 - recorded blind analyst output: real loopback mock suggest, revise, review/apply and negative transport
+  ---
+  duration_ms: 14909.021811
+  type: 'test'
+  ...
+# Subtest: actual native stone face fits exhaustive affine oracle, transport parity, reviewed draft and reversible lifecycle
+ok 175 - actual native stone face fits exhaustive affine oracle, transport parity, reviewed draft and reversible lifecycle
+  ---
+  duration_ms: 7165.188097
+  type: 'test'
+  ...
+# Subtest: source aperture losses, nearest-center ties, invalid geometry and pixel guards are accurate and atomic
+ok 176 - source aperture losses, nearest-center ties, invalid geometry and pixel guards are accurate and atomic
+  ---
+  duration_ms: 1131.19283
+  type: 'test'
+  ...
+# Subtest: actual authored previously projected plaque rectifies into an editable new layer with exact original RGBs, one Undo and source untouched
+ok 177 - actual authored previously projected plaque rectifies into an editable new layer with exact original RGBs, one Undo and source untouched
+  ---
+  duration_ms: 1384.881281
+  type: 'test'
+  ...
+# Subtest: bounds, invalid geometry, intentional omitted edge, source alpha/protection/palette and complete color loss reject safely
+ok 178 - bounds, invalid geometry, intentional omitted edge, source alpha/protection/palette and complete color loss reject safely
+  ---
+  duration_ms: 563.519026
+  type: 'test'
+  ...
+# Subtest: actual paired gate posts and windows: exact missing-alpha repair, SDK CLI REST MCP parity and source/Undo/portable preservation
+ok 179 - actual paired gate posts and windows: exact missing-alpha repair, SDK CLI REST MCP parity and source/Undo/portable preservation
+  ---
+  duration_ms: 9825.608111
+  type: 'test'
+  ...
+# Subtest: context mismatch/mirror/offset/insufficient donor abstain; occupied, partial alpha, protected and sibling covered targets cannot silently write
+ok 180 - context mismatch/mirror/offset/insufficient donor abstain; occupied, partial alpha, protected and sibling covered targets cannot silently write
+  ---
+  duration_ms: 1040.382183
+  type: 'test'
+  ...
+# Subtest: explicit mirrored donor axes preserve exact multicolor context and locked palette rejects unapproved donor RGBs
+ok 181 - explicit mirrored donor axes preserve exact multicolor context and locked palette rejects unapproved donor RGBs
+  ---
+  duration_ms: 596.888668
+  type: 'test'
+  ...
+# Subtest: actual paired window donor restores controlled native missing pixels; wrong mirror/offset abstain; new copy and undo/reopen exact
+ok 182 - actual paired window donor restores controlled native missing pixels; wrong mirror/offset abstain; new copy and undo/reopen exact
+  ---
+  duration_ms: 1803.246168
+  type: 'test'
+  ...
+# Subtest: cross-asset mirror only restores opaque mapped selected pixels with exact context and transport parity
+ok 183 - cross-asset mirror only restores opaque mapped selected pixels with exact context and transport parity
+  ---
+  duration_ms: 3697.467298
+  type: 'test'
+  ...
+# Subtest: reject occupied/protected damage, mismatched/insufficient context, unresolved donor or feathered target
+ok 184 - reject occupied/protected damage, mismatched/insufficient context, unresolved donor or feathered target
+  ---
+  duration_ms: 836.285554
+  type: 'test'
+  ...
+# Subtest: flat same-RGB connected surface is not semantically split by spatial seed distance alone; explicit barrier permits separation
+ok 185 - flat same-RGB connected surface is not semantically split by spatial seed distance alone; explicit barrier permits separation
+  ---
+  duration_ms: 1352.093465
+  type: 'test'
+  ...
+# Subtest: material-guided segmentation preserves native alpha, outline uncertainty, protected artwork, holes, orphan and source
+ok 186 - material-guided segmentation preserves native alpha, outline uncertainty, protected artwork, holes, orphan and source
+  ---
+  duration_ms: 1015.197625
+  type: 'test'
+  ...
+# Subtest: six labels, deterministic seed ordering, invalid seeds, stale review and sibling overlap fail closed
+ok 187 - six labels, deterministic seed ordering, invalid seeds, stale review and sibling overlap fail closed
+  ---
+  duration_ms: 537.066196
+  type: 'test'
+  ...
+# Subtest: bounded native 256px six-label review keeps complete accounting and stable assignment
+ok 188 - bounded native 256px six-label review keeps complete accounting and stable assignment
+  ---
+  duration_ms: 1391.501735
+  type: 'test'
+  ...
+# {"width":256,"height":256,"labels":6,"seeds":36,"elapsedMs":601,"status":"ready","sourcePixels":64517,"safePixels":64516,"assignedPixels":64516,"residualPixels":1,"protectedPixels":0,"overlapPixels":0,"partialAlphaPixels":1,"nonContributingPixels":0,"excludedPixels":0,"colorRestrictedPixels":0,"unseededPixels":0,"ambiguousPixels":0}
+# Subtest: per-part exact RGB restrictions cannot cross unknown ink, disconnected allowed pixels stay residual, changed restriction invalidates review
+ok 189 - per-part exact RGB restrictions cannot cross unknown ink, disconnected allowed pixels stay residual, changed restriction invalidates review
+  ---
+  duration_ms: 610.717364
+  type: 'test'
+  ...
+# Subtest: unseeded exclusive swatches are proposals only; reviewed connected masks recover exact regions without leakage or composite changes
+ok 190 - unseeded exclusive swatches are proposals only; reviewed connected masks recover exact regions without leakage or composite changes
+  ---
+  duration_ms: 1708.039593
+  type: 'test'
+  ...
+# Subtest: candidate selection is bound to source, version, seed and exclusions; forged IDs and policies are rejected
+ok 191 - candidate selection is bound to source, version, seed and exclusions; forged IDs and policies are rejected
+  ---
+  duration_ms: 619.211765
+  type: 'test'
+  ...
+# Subtest: candidate packet bounded at 128; over-limit islands stay residual and no undisclosed assignment occurs
+ok 192 - candidate packet bounded at 128; over-limit islands stay residual and no undisclosed assignment occurs
+  ---
+  duration_ms: 532.686414
+  type: 'test'
+  ...
+# Subtest: SDK, CLI, compact MCP selected disconnected-region review have exact response and image parity
+ok 193 - SDK, CLI, compact MCP selected disconnected-region review have exact response and image parity
+  ---
+  duration_ms: 3576.768673
+  type: 'test'
+  ...
+# Subtest: shared explicit RGB cannot bridge otherwise unseeded native material islands; legacy contract preserved
+ok 194 - shared explicit RGB cannot bridge otherwise unseeded native material islands; legacy contract preserved
+  ---
+  duration_ms: 1042.681328
+  type: 'test'
+  ...
+# Subtest: shared seed and incomplete allowlists reject, unknown/shared/protection/exclusion counts cannot overlap
+ok 195 - shared seed and incomplete allowlists reject, unknown/shared/protection/exclusion counts cannot overlap
+  ---
+  duration_ms: 410.342401
+  type: 'test'
+  ...
+# Subtest: real flattened fence, explicit shared-color residual preview exact SDK/CLI/MCP parity
+ok 196 - real flattened fence, explicit shared-color residual preview exact SDK/CLI/MCP parity
+  ---
+  duration_ms: 3400.872514
+  type: 'test'
+  ...
+# Subtest: pure seeded segmentation is deterministic; shared flat regions abstain; explicit exclusions split flat fields
+ok 197 - pure seeded segmentation is deterministic; shared flat regions abstain; explicit exclusions split flat fields
+  ---
+  duration_ms: 5.905643
+  type: 'test'
+  ...
+# Subtest: public SDK/CLI/MCP reviewed masks preserve native composite, exact seed ownership, guards, one Undo and portable reopen
+ok 198 - public SDK/CLI/MCP reviewed masks preserve native composite, exact seed ownership, guards, one Undo and portable reopen
+  ---
+  duration_ms: 5624.042859
+  type: 'test'
+  ...
+# Subtest: public flat ambiguous field cannot save seed-only pseudo parts; explicit barrier can separate
+ok 199 - public flat ambiguous field cannot save seed-only pseudo parts; explicit barrier can separate
+  ---
+  duration_ms: 953.773303
+  type: 'test'
+  ...
+# Subtest: a clear third part cannot hide two seed-only ambiguous parts
+ok 200 - a clear third part cannot hide two seed-only ambiguous parts
+  ---
+  duration_ms: 585.858468
+  type: 'test'
+  ...
+# Subtest: ownership islands isolated by abstained shared ink also remain residual
+ok 201 - ownership islands isolated by abstained shared ink also remain residual
+  ---
+  duration_ms: 4.856902
+  type: 'test'
+  ...
+# Subtest: per-part reviewed RGB restrictions preserve unknown ink, reject mismatched seeds and never recolor or cross
+ok 202 - per-part reviewed RGB restrictions preserve unknown ink, reject mismatched seeds and never recolor or cross
+  ---
+  duration_ms: 590.161889
+  type: 'test'
+  ...
+# Subtest: opt-in detail palette preserves historical four-tone behavior, independent role contrast accounting and exact SDK CLI REST MCP parity
+ok 203 - opt-in detail palette preserves historical four-tone behavior, independent role contrast accounting and exact SDK CLI REST MCP parity
+  ---
+  duration_ms: 7343.630254
+  type: 'test'
+  ...
+# historical four-tone output 3dd15a3b088235f516dacf318f6ae6897a92a21f6c745bfce1a859e230e68abe
+# {"baseline":{"distinctEdges":202,"collapsedEdges":172,"strongEdges":202,"collapsedStrongEdges":172,"reversedStrongEdges":0,"collapsedStrongFraction":0.8515},"proposed":{"distinctEdges":202,"collapsedEdges":143,"strongEdges":202,"collapsedStrongEdges":143,"reversedStrongEdges":0,"collapsedStrongFraction":0.7079}}
+# Subtest: actual full-tone adaptation SDK CLI REST and compact lean MCP preserve exact three preview PNGs and editable copy
+ok 204 - actual full-tone adaptation SDK CLI REST and compact lean MCP preserve exact three preview PNGs and editable copy
+  ---
+  duration_ms: 7300.708937
+  type: 'test'
+  ...
+# Subtest: tone mapping is monotonic for 1,2,5,20 colors and narrow contrast does not stretch
+ok 205 - tone mapping is monotonic for 1,2,5,20 colors and narrow contrast does not stretch
+  ---
+  duration_ms: 20.479321
+  type: 'test'
+  ...
+# Subtest: review adapts all safe tones, preserves explicit pins, protection, metadata, partial alpha and source
+ok 206 - review adapts all safe tones, preserves explicit pins, protection, metadata, partial alpha and source
+  ---
+  duration_ms: 1430.46344
+  type: 'test'
+  ...
+# Subtest: malformed pins duplicate layers and locked target ramp are rejected; six-part schema bound
+ok 207 - malformed pins duplicate layers and locked target ramp are rejected; six-part schema bound
+  ---
+  duration_ms: 843.754599
+  type: 'test'
+  ...
+# Subtest: six named parts apply atomically, seventh rejected; overlapping raw pixels remain unchanged
+ok 208 - six named parts apply atomically, seventh rejected; overlapping raw pixels remain unchanged
+  ---
+  duration_ms: 604.625035
+  type: 'test'
+  ...
+# Subtest: actual sarcophagus reviewed fixed contact constraints and default legacy output, all transport parity
+ok 209 - actual sarcophagus reviewed fixed contact constraints and default legacy output, all transport parity
+  ---
+  duration_ms: 7202.442693
+  type: 'test'
+  ...
+# {"baseline":{"edges":122,"strongEdges":122,"reversedEdges":3,"reversedStrongEdges":3,"collapsedStrongEdges":0,"skippedPartialContacts":0,"internalNearCollapsedStrongEdges":0},"proposed":{"edges":122,"strongEdges":122,"reversedEdges":0,"reversedStrongEdges":0,"collapsedStrongEdges":0,"skippedPartialContacts":0,"internalNearCollapsedStrongEdges":0}}
+# Subtest: contact boundary oracle includes fixed pins, protected and other-layer opaque pixels, skips partial alpha
+ok 210 - contact boundary oracle includes fixed pins, protected and other-layer opaque pixels, skips partial alpha
+  ---
+  duration_ms: 1016.388751
+  type: 'test'
+  ...
+# Subtest: actual 7-tone sarcophagus default remains byte exact; impossible contact request refuses without mutation
+ok 211 - actual 7-tone sarcophagus default remains byte exact; impossible contact request refuses without mutation
+  ---
+  duration_ms: 1811.789721
+  type: 'test'
+  ...
+# Subtest: same 8 approved candidate colors and unchanged project ramp: fixed contacts preserved or no unsafe draft; source, mask and Undo verified
+ok 212 - same 8 approved candidate colors and unchanged project ramp: fixed contacts preserved or no unsafe draft; source, mask and Undo verified
+  ---
+  duration_ms: 775.414095
+  type: 'test'
+  ...
+# Subtest: guard metric distinguishes near-collapsed internal contrast from legacy distinct RGB
+ok 213 - guard metric distinguishes near-collapsed internal contrast from legacy distinct RGB
+  ---
+  duration_ms: 0.512591
+  type: 'test'
+  ...
+# Subtest: actual frozen five-tone slate: exact source restoration and 572 strong edge identities; all public transports and Undo/reopen
+ok 214 - actual frozen five-tone slate: exact source restoration and 572 strong edge identities; all public transports and Undo/reopen
+  ---
+  duration_ms: 7785.850699
+  type: 'test'
+  ...
+# Subtest: contrast restoration rejects flat, noisy, adequate, mismatched and unsupported tone evidence; pin/guard remain exact
+ok 215 - contrast restoration rejects flat, noisy, adequate, mismatched and unsupported tone evidence; pin/guard remain exact
+  ---
+  duration_ms: 1595.804324
+  type: 'test'
+  ...
+# Subtest: actual licensed external tree and anti-aliased fountain negative-control style fit: JSON transport parity, actor frame evidence and source unchanged
+ok 216 - actual licensed external tree and anti-aliased fountain negative-control style fit: JSON transport parity, actor frame evidence and source unchanged
+  ---
+  duration_ms: 11492.525011
+  type: 'test'
+  ...
+# Subtest: exact visible RGB membership and perceptual distances count partial alpha and ignore hidden RGB
+ok 217 - exact visible RGB membership and perceptual distances count partial alpha and ignore hidden RGB
+  ---
+  duration_ms: 1.733457
+  type: 'test'
+  ...
+# Subtest: exact palette counts survive distance budget without expensive all-color matching
+ok 218 - exact palette counts survive distance budget without expensive all-color matching
+  ---
+  duration_ms: 15.878314
+  type: 'test'
+  ...
+# Subtest: style fit requires human review even when metadata matches; reports user declarations, visible tile scale and exact grid without writes
+ok 219 - style fit requires human review even when metadata matches; reports user declarations, visible tile scale and exact grid without writes
+  ---
+  duration_ms: 1273.311482
+  type: 'test'
+  ...
+# Subtest: animated actor is compared only at the explicit selected frame, not inferred from clip
+ok 220 - animated actor is compared only at the explicit selected frame, not inferred from clip
+  ---
+  duration_ms: 882.740714
+  type: 'test'
+  ...
+# Subtest: style fit JSON is identical across SDK, CLI and compact lean MCP without a write
+ok 221 - style fit JSON is identical across SDK, CLI and compact lean MCP without a write
+  ---
+  duration_ms: 4568.302588
+  type: 'test'
+  ...
+# Subtest: frozen blind three-prop proposals: strict refusal then explicit guard subtraction preserves exact source, reports measured semantic errors
+ok 222 - frozen blind three-prop proposals: strict refusal then explicit guard subtraction preserves exact source, reports measured semantic errors
+  ---
+  duration_ms: 1956.624559
+  type: 'test'
+  ...
+# Subtest: correction packet binds actual reviewed masks and native evidence, reports guard status without a semantic or state change
+ok 223 - correction packet binds actual reviewed masks and native evidence, reports guard status without a semantic or state change
+  ---
+  duration_ms: 1561.699502
+  type: 'test'
+  ...
+# Subtest: SDK CLI REST and compact lean MCP expose the same correction packet, exactly one image
+ok 224 - SDK CLI REST and compact lean MCP expose the same correction packet, exactly one image
+  ---
+  duration_ms: 7016.548453
+  type: 'test'
+  ...
+# Subtest: configured loopback provider is explicit, read-only, one request, locally reviewed and stale-safe
+ok 225 - configured loopback provider is explicit, read-only, one request, locally reviewed and stale-safe
+  ---
+  duration_ms: 19157.623149
+  type: 'test'
+  ...
+# Subtest: native pixel edges are consistent at 1x, 2x, 4x and 8x
+ok 226 - native pixel edges are consistent at 1x, 2x, 4x and 8x
+  ---
+  duration_ms: 1.829595
+  type: 'test'
+  ...
+# Subtest: rectangles normalize reversed native corners and reject zero area
+ok 227 - rectangles normalize reversed native corners and reject zero area
+  ---
+  duration_ms: 0.402706
+  type: 'test'
+  ...
+# Subtest: polygon shape uses exact original vertices and rejects impossible operations
+ok 228 - polygon shape uses exact original vertices and rejects impossible operations
+  ---
+  duration_ms: 0.419091
+  type: 'test'
+  ...
+# Subtest: per-part draft undo is global and retains original model geometry/region IDs
+ok 229 - per-part draft undo is global and retains original model geometry/region IDs
+  ---
+  duration_ms: 0.528866
+  type: 'test'
+  ...
+# Subtest: geometry cap and malformed part do not mutate the draft
+ok 230 - geometry cap and malformed part do not mutate the draft
+  ---
+  duration_ms: 2.386253
+  type: 'test'
+  ...
+# Subtest: external-read success requires explicit host/model/version/packet consent; exact one mock POST, no project/audit writes
+ok 231 - external-read success requires explicit host/model/version/packet consent; exact one mock POST, no project/audit writes
+  ---
+  duration_ms: 1603.175052
+  type: 'test'
+  ...
+# Subtest: provider refusal/error, malformed or hostile proposal never applies and never leaks raw error
+ok 232 - provider refusal/error, malformed or hostile proposal never applies and never leaks raw error
+  ---
+  duration_ms: 1184.771362
+  type: 'test'
+  ...
+# Subtest: in-flight project version change discards provider response, no retry or extra persistent changes
+ok 233 - in-flight project version change discards provider response, no retry or extra persistent changes
+  ---
+  duration_ms: 378.533367
+  type: 'test'
+  ...
+# Subtest: revision requires exact existing reviewed fingerprint and explicit host consent before one request
+ok 234 - revision requires exact existing reviewed fingerprint and explicit host consent before one request
+  ---
+  duration_ms: 521.759003
+  type: 'test'
+  ...
+# Subtest: startup configuration cannot be replaced at runtime; timeout makes exactly one attempt and no persistent changes
+ok 235 - startup configuration cannot be replaced at runtime; timeout makes exactly one attempt and no persistent changes
+  ---
+  duration_ms: 2133.86491
+  type: 'test'
+  ...
+# Subtest: proposal preserves native geometry and binds to reviewed packet
+ok 236 - proposal preserves native geometry and binds to reviewed packet
+  ---
+  duration_ms: 21.423835
+  type: 'test'
+  ...
+# Subtest: oversized, invalid, executable and out-of-scope proposal wrappers refuse
+ok 237 - oversized, invalid, executable and out-of-scope proposal wrappers refuse
+  ---
+  duration_ms: 0.718982
+  type: 'test'
+  ...
+# Subtest: prompt requires exact fingerprint, native coordinates, abstention and user-review
+ok 238 - prompt requires exact fingerprint, native coordinates, abstention and user-review
+  ---
+  duration_ms: 0.478391
+  type: 'test'
+  ...
+# Subtest: overlap diagnostics summarize native pair coordinates without losing the raw message
+ok 239 - overlap diagnostics summarize native pair coordinates without losing the raw message
+  ---
+  duration_ms: 0.341684
+  type: 'test'
+  ...
+# Subtest: provider consent is explicit and bound to displayed startup destination/model
+ok 240 - provider consent is explicit and bound to displayed startup destination/model
+  ---
+  duration_ms: 0.469296
+  type: 'test'
+  ...
+# Subtest: local packet source, coordinates and numbered evidence bind a reviewed additive/subtractive proposal to exact editable masks
+ok 241 - local packet source, coordinates and numbered evidence bind a reviewed additive/subtractive proposal to exact editable masks
+  ---
+  duration_ms: 2661.596044
+  type: 'test'
+  ...
+# Subtest: malformed labels, polygons, dimensions, overlap and stale proposals fail read-only
+ok 242 - malformed labels, polygons, dimensions, overlap and stale proposals fail read-only
+  ---
+  duration_ms: 638.796117
+  type: 'test'
+  ...
+# Subtest: packet marks protected and visible overlap; local review cannot silently clip unsafe pixels
+ok 243 - packet marks protected and visible overlap; local review cannot silently clip unsafe pixels
+  ---
+  duration_ms: 873.138555
+  type: 'test'
+  ...
+# Subtest: SDK and compact/lean native MCP packet and JSON review return one image, no duplicated base64
+ok 244 - SDK and compact/lean native MCP packet and JSON review return one image, no duplicated base64
+  ---
+  duration_ms: 2826.624581
+  type: 'test'
+  ...
+# Subtest: explicit omitProtected subtracts only reviewed guards and binds opt-in to fingerprint
+ok 245 - explicit omitProtected subtracts only reviewed guards and binds opt-in to fingerprint
+  ---
+  duration_ms: 1676.396724
+  type: 'test'
+  ...
+1..245
+# tests 245
+# suites 0
+# pass 245
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 105447.943101
+
