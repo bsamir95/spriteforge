@@ -105,7 +105,7 @@ function prepare(style, { data, width, height, padding, alphaThreshold, backgrou
   if (layerMode === 'by-color') hash.update('reference:by-color:v1\0')
   const fingerprint = hash.update(pngBytes).digest('hex')
   return {
-    image, pngBytes, fingerprint,
+    image, pngBytes, fingerprint, sourceSha256: createHash('sha256').update(bytes).digest('hex'),
     metrics: { input: { width: original.w, height: original.h }, output: { width, height },
       inputFormat: format, inputOrientation: orientation, bounds: extent, paletteUsed: [...used], thresholdedPixels, recoloredPixels: recolored,
       backgroundRemovedPixels: edge?.removed ?? 0, backgroundColor: edge?.color ?? null,
@@ -136,13 +136,18 @@ register('reference.prepare_asset',
   { ...shape, name: label.default('Prepared reference'), fingerprint: z.string().regex(/^[a-f0-9]{64}$/) },
   { ...example, name: 'Prepared reference' }, ({ p, store }, args) => {
     check(args.expectedVersion !== undefined, 'Preview the reference before saving')
-    const { image, fingerprint, metrics } = prepare(p.style, args)
+    const { image, fingerprint, metrics, sourceSha256 } = prepare(p.style, args)
     check(args.fingerprint === fingerprint, 'Preview no longer matches the prepared sprite; preview again', 'CONFLICT')
     const parts = args.layerMode === 'by-color' ? layeredParts(image, metrics.layerColors) : [{ name: 'Reference raster', image }]
     const a = store.add(p, args.name, 'Imported', parts, {
       source: 'Prepared reference ' + metrics.inputFormat.toUpperCase(), description: args.background === 'flat-edge'
         ? 'Local solid-edge removal, alpha cleanup, fit and project-palette mapping'
         : 'Local alpha cleanup, fit and project-palette mapping',
+      // Source-only evidence follows the same exact uploaded bytes across
+      // canvas sizes and palette/background preparation. Preserve the existing
+      // preview fingerprint/response and avoid retaining the actual input.
+      provenance: JSON.stringify({format:'spriteforge.prepared-reference.v1',sourceSha256,
+        inputFormat:metrics.inputFormat,inputOrientation:metrics.inputOrientation}),
     })
     return { ...result(a), metrics }
   })

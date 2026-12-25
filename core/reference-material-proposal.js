@@ -1,5 +1,5 @@
 import {createHash} from 'node:crypto'
-import {sampleCandidates,materialAppearanceNames,materialAppearanceFeatures,matchMaterialAppearance} from './material-samples.js'
+import {sampleCandidates,sameMaterialOrigin,materialAppearanceNames,materialAppearanceFeatures,matchMaterialAppearance} from './material-samples.js'
 import {target as extractionTarget} from './reference-multi-component.js'
 import {groupMaterialPixels} from './material-local-groups.js'
 import {bitmap,blit,bounds,check,png} from './raster.js'
@@ -28,14 +28,14 @@ function sampleRows(c,source){
 // A pair is the classifier's minimum threshold, so verify it exactly. The
 // displayed larger count is conservative (a witnessed disjoint subset).
 function independentCount(rows){
- const origins=new Set(),pixels=new Set(),contents=new Set()
+ const chosen=[],pixels=new Set(),contents=new Set()
  for(const r of rows){
-  if(origins.has(r.origin)||pixels.has(r.sourcePixels)||contents.has(r.appearance.contentHash))continue
-  origins.add(r.origin);pixels.add(r.sourcePixels);contents.add(r.appearance.contentHash)
+  if(chosen.some(e=>sameMaterialOrigin(e,r))||pixels.has(r.sourcePixels)||contents.has(r.appearance.contentHash))continue
+  chosen.push(r);pixels.add(r.sourcePixels);contents.add(r.appearance.contentHash)
  }
- const pair=rows.some(a=>rows.some(b=>a.origin!==b.origin&&a.sourcePixels!==b.sourcePixels&&
+ const pair=rows.some(a=>rows.some(b=>!sameMaterialOrigin(a,b)&&a.sourcePixels!==b.sourcePixels&&
   a.appearance.contentHash!==b.appearance.contentHash))
- return Math.max(origins.size,pair?2:0)
+ return Math.max(chosen.length,pair?2:0)
 }
 function prototypeRows(rows){
  return rows.flatMap(r=>(r.appearanceAdjacencyPrototypes??[]).map(appearance=>({...r,appearance})))

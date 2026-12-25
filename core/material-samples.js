@@ -89,25 +89,54 @@ export function surroundingColors(raster,indices) {
   return sums.map(x=>Math.round(x/n*100000)/100000)
 }
 
-function root(p,a) {
-  const seen=new Set()
-  while(a.source==='Duplicate' && a.references?.length===1 && !seen.has(a.id) && p.assets[a.references[0]]) {
-    seen.add(a.id)
-    a=p.assets[a.references[0]]
+// A reviewed crop is evidence from its declared source family, not necessarily
+// an independent example. Follow all explicit asset references transitively:
+// repaired and assembled rasters can have multiple parents, and a generated
+// variant may not carry the "Duplicate" source label. A shared ancestor is
+// sufficient to prevent an independence claim. Keep unresolved reference IDs
+// as conservative origin keys; cycles must not fabricate distinct families.
+const inputOriginFormats=new Set(['spriteforge.exact-pixel-grid.v1','spriteforge.approx-pixel-grid.v1','spriteforge.pixel-cleanup.v1','spriteforge.prepared-reference.v1'])
+function originFamily(p,a) {
+  const seen=new Set(),roots=new Set(),keys=new Set(),pending=[a.id]
+  while(pending.length){
+    const current=pending.pop()
+    if(seen.has(current))continue
+    seen.add(current);keys.add('asset:'+current)
+    const node=p.assets[current]
+    // Grid, diagnostic and prepared copies can derive directly from the same uploaded
+    // bytes without an asset reference. Existing provenance records carry a
+    // source SHA256 in these explicitly versioned formats.
+    if(typeof node?.provenance==='string'&&node.provenance.startsWith('{')){
+      let provenance
+      try{provenance=JSON.parse(node.provenance)}catch{}
+      if(inputOriginFormats.has(provenance?.format)&&typeof provenance.sourceSha256==='string'&&
+          /^[a-f0-9]{64}$/.test(provenance.sourceSha256))keys.add('input:'+provenance.sourceSha256)
+    }
+    const parents=Array.isArray(node?.references)?node.references:[]
+    if(!parents.length)roots.add(current)
+    for(const parent of parents)pending.push(parent)
   }
-  return a.id
+  const family=[...(roots.size?roots:seen)].sort()
+  return {origin:family.length===1?family[0]:JSON.stringify(family),originKeys:[...keys].sort()}
+}
+export function sameMaterialOrigin(a,b){
+  if(a.origin===b.origin)return true
+  const keys=new Set(a.originKeys??['asset:'+a.origin])
+  return (b.originKeys??['asset:'+b.origin]).some(key=>keys.has(key))
 }
 
 export function sampleCandidates(p,asset,layer) {
-  const origin=root(p,asset), rows=[]
+  const target=originFamily(p,asset), rows=[]
   for(const source of Object.values(p.assets)) {
-    const sourceRoot=root(p,source)
-    if(sourceRoot===origin) continue
-    for(const rec of safeSamples(source)) {
+    const records=safeSamples(source)
+    if(!records.length)continue
+    const sourceFamily=originFamily(p,source)
+    if(sameMaterialOrigin(sourceFamily,target)) continue
+    for(const rec of records) {
       // Ignore carried snapshots whose layer was removed and exact source pixel reuse.
       if(rec.sourcePixels===layer.pixels || !source.layers.some(l=>l.id===rec.layerId)) continue
       if(rows.length>=128) return rows
-      rows.push({...rec,assetId:source.id,origin:sourceRoot})
+      rows.push({...rec,assetId:source.id,...sourceFamily})
     }
   }
   return rows
@@ -117,16 +146,16 @@ const distance=(a,b)=>a.reduce((sum,x,i)=>sum+Math.abs(x-b[i])*weights[i],0)
 export function matchMaterial(feature,rows,context) {
   const ranked=[]
   for(const material of materialNames){
-    const roots=new Map(), sourcePixels=new Set()
+    const chosen=[], sourcePixels=new Set()
     const sorted=rows.filter(e=>e.material===material)
       .map(e=>({...e,d:distance(feature,e.feature)})).sort((a,b)=>a.d-b.d || a.id.localeCompare(b.id))
     for(const e of sorted){
-      if(roots.has(e.origin)||sourcePixels.has(e.sourcePixels)) continue
-      roots.set(e.origin,e);sourcePixels.add(e.sourcePixels)
-      if(roots.size===2) break
+      if(chosen.some(r=>sameMaterialOrigin(r,e))||sourcePixels.has(e.sourcePixels)) continue
+      chosen.push(e);sourcePixels.add(e.sourcePixels)
+      if(chosen.length===2) break
     }
-    if(roots.size) {
-      const nearest=[...roots.values()]
+    if(chosen.length) {
+      const nearest=chosen
       ranked.push({material,nearest,score:nearest.reduce((s,e)=>s+e.d,0)/nearest.length})
     }
   }
@@ -282,12 +311,12 @@ export function matchMaterialAppearance(descriptor,rows,{local=false,grouping='f
  const reviewed=appearanceRows(rows).flatMap(row=>local?((grouping==='adjacency'?row.appearanceAdjacencyPrototypes:row.appearancePrototypes)??[]).map(appearance=>({...row,appearance})):row),ranked=[]
  const d=e=>appearanceDistance(descriptor,e.appearance)
  for(const material of materialAppearanceNames){
-  const chosen=[],origins=new Set(),pixels=new Set(),contents=new Set()
+  const chosen=[],pixels=new Set(),contents=new Set()
   const sorted=reviewed.filter(e=>e.material===material&&e.appearance.contentHash!==descriptor.contentHash)
    .map(e=>({...e,d:d(e)})).sort((a,b)=>a.d-b.d||a.id.localeCompare(b.id))
   for(const e of sorted){
-   if(origins.has(e.origin)||pixels.has(e.sourcePixels)||contents.has(e.appearance.contentHash))continue
-   chosen.push(e);origins.add(e.origin);pixels.add(e.sourcePixels);contents.add(e.appearance.contentHash)
+   if(chosen.some(r=>sameMaterialOrigin(r,e))||pixels.has(e.sourcePixels)||contents.has(e.appearance.contentHash))continue
+   chosen.push(e);pixels.add(e.sourcePixels);contents.add(e.appearance.contentHash)
    if(chosen.length===2)break
   }
   if(chosen.length)ranked.push({material,nearest:chosen,score:chosen.reduce((s,e)=>s+e.d,0)/chosen.length})
